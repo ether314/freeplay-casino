@@ -212,6 +212,83 @@
                 (loop (+ k 1))))))
     (plug-in-gauss RUN-NONINTERACTIVE image lv 1.0 1.0 0)))
 
+; Cloudreach: a bright sky tinted by the card's element (the palette's light color at the top, nearly white at the horizon), a low sun, a bank of cloud to stand on,
+; high puffs, birds from Uncommon, floating islands from Uncommon and a rainbow arch from Epic. Every shape is wholly inside the canvas or is clipped by its selection.
+; arch: the rainbow's outer radius as a fraction of W; archy: its centre's height as a fraction of H; bankshift: how far up (a fraction of H) the cloud bank sits.
+; The card uses 0.5, 0.8, 0.0; the pack label (pack-art.scm) lifts the bank above its ribbon and shrinks the arch.
+(define (sky-land image W H rarity r dark mid light glow arch archy bankshift)
+  (define u (/ W 768.0))
+  (define (tint c k) (list (ri (+ (car c) (* k (- 255 (car c))))) (ri (+ (cadr c) (* k (- 255 (cadr c))))) (ri (+ (caddr c) (* k (- 255 (caddr c)))))))
+  (let ((sk (new-layer image "sky" W H LAYER-MODE-NORMAL 92)))
+    (gimp-context-set-foreground (scale-color light 0.9))
+    (gimp-context-set-background (tint light 0.7))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.86)))
+  ; the sun, low behind where the creature stands
+  (let ((sn (new-layer image "sun" W H LAYER-MODE-SCREEN (min 100 (+ 58 (* 5 rarity))))))
+    (fill-ellipse image sn (* W 0.5) (* H 0.56) (* W 0.42) (* H 0.3) (scale-color glow 0.7) (* W 0.12))
+    (fill-ellipse image sn (* W 0.5) (* H 0.56) (* W 0.16) (* H 0.12) '(255 244 214) (* W 0.06)))
+  ; a rainbow arch behind the creature, from Epic up
+  (if (>= rarity 3)
+      (let ((rb (new-layer image "rainbow" W H LAYER-MODE-NORMAL (min 90 (+ 40 (* 8 rarity))))))
+        (let loop ((k 0) (cols (list '(255 70 76) '(255 150 52) '(255 222 84) '(96 214 116) '(84 164 255) '(172 112 240))))
+          (if (pair? cols)
+              (let* ((ro (- (* W arch) (* k W 0.02))) (ri2 (- ro (* W 0.02))) (cx (* W 0.5)) (cy (* H archy)))
+                (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx ro) (- cy ro) (* 2 ro) (* 2 ro))
+                (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx ri2) (- cy ri2) (* 2 ri2) (* 2 ri2))
+                (gimp-context-set-foreground (car cols))
+                (gimp-edit-fill rb FILL-FOREGROUND)
+                (loop (+ k 1) (cdr cols)))))
+        (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 (* H archy) W (* H (- 1.0 archy)))
+        (gimp-edit-clear rb)
+        (gimp-selection-none image)
+        (plug-in-gauss RUN-NONINTERACTIVE image rb 1.6 1.6 0)))
+  ; floating islands: a grassy top over an upside-down lump of rock
+  (if (>= rarity 1)
+      (let ((is (new-layer image "islands" W H LAYER-MODE-NORMAL 88)))
+        (let loop ((k 0))
+          (if (< k (if (>= rarity 3) 3 2))
+              (let* ((x (if (even? k) (between r (* W 0.1) (* W 0.24)) (between r (* W 0.76) (* W 0.9)))) (y (between r (* H 0.22) (* H 0.4))) (w (* W (between r 0.07 0.11))))
+                (fill-poly image is (list (- x w) y (+ x w) y (+ x (* w 0.45)) (+ y (* w 1.15)) x (+ y (* w 1.7)) (- x (* w 0.55)) (+ y (* w 1.0))) '(128 104 94))
+                (fill-ellipse image is x y w (* w 0.26) '(118 206 118) 0)
+                (fill-ellipse image is (- x (* w 0.2)) (- y (* w 0.06)) (* w 0.5) (* w 0.12) '(170 232 150) 0)
+                (loop (+ k 1)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image is 0.9 0.9 0)))
+  ; high puffs of cloud
+  (let ((pf (new-layer image "puffs" W H LAYER-MODE-NORMAL 78)))
+    (let loop ((k 0))
+      (if (< k (+ 5 rarity))
+          (let* ((x (between r (* W 0.06) (* W 0.94))) (y (between r (* H 0.06) (* H 0.52))) (rx (* W (between r 0.05 0.11))))
+            (fill-ellipse image pf x y rx (* rx 0.45) '(255 255 255) (* rx 0.3))
+            (fill-ellipse image pf (+ x (* rx 0.5)) (- y (* rx 0.18)) (* rx 0.6) (* rx 0.4) '(250 252 255) (* rx 0.25))
+            (fill-ellipse image pf (- x (* rx 0.55)) (+ y (* rx 0.05)) (* rx 0.55) (* rx 0.32) '(246 249 255) (* rx 0.2))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image pf (* W 0.008) (* W 0.008) 0))
+  ; birds
+  (if (>= rarity 1)
+      (let ((bd (new-layer image "birds" W H LAYER-MODE-NORMAL 60)))
+        (let loop ((k 0))
+          (if (< k (+ 3 rarity))
+              (let* ((x (between r (* W 0.12) (* W 0.88))) (y (between r (* H 0.12) (* H 0.46))) (s (* u (between r 3 5.5))))
+                (fill-poly image bd (list (- x (* 3 s)) (- y s) (- x (* 2.6 s)) (- y (* 1.45 s)) x (- y (* 0.4 s)) (+ x (* 2.6 s)) (- y (* 1.45 s)) (+ x (* 3 s)) (- y s) x (+ y (* 0.6 s))) '(60 80 112))
+                (loop (+ k 1)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image bd 0.7 0.7 0)))
+  ; the cloud bank underfoot: a darker back bank and a bright front one
+  (let ((bk (new-layer image "bank-back" W H LAYER-MODE-NORMAL 80)))
+    (let loop ((k 0))
+      (if (< k 7)
+          (let* ((x (* W (+ 0.04 (* k 0.15)))) (y (between r (* H (- 0.8 bankshift)) (* H (- 0.88 bankshift)))) (rx (* W (between r 0.12 0.2))))
+            (fill-ellipse image bk x y rx (* H 0.07) (tint light 0.62) (* rx 0.3))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image bk (* W 0.012) (* W 0.012) 0))
+  (let ((bf (new-layer image "bank-front" W H LAYER-MODE-NORMAL 94)))
+    (let loop ((k 0))
+      (if (< k 8)
+          (let* ((x (* W (+ 0.0 (* k 0.14)))) (y (between r (* H (- 0.9 bankshift)) (* H (- 0.98 bankshift)))) (rx (* W (between r 0.12 0.2))))
+            (fill-ellipse image bf x y rx (* H 0.08) '(255 255 255) (* rx 0.28))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image bf (* W 0.012) (* W 0.012) 0)))
+
 (define (paint-backdrop image W H rarity r dark mid light glow element theme)
   (let* ((bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
     (gimp-image-insert-layer image bg 0 -1)
@@ -277,6 +354,7 @@
     (if (equal? theme "frost") (frost-sky image W H rarity r light glow))
     (if (equal? theme "deep") (deep-sea image W H rarity r light glow))
     (if (equal? theme "cinder") (cinder-land image W H rarity r light glow))
+    (if (equal? theme "sky") (sky-land image W H rarity r dark mid light glow 0.5 0.8 0.0))
     ; the ground: a lit patch where the creature stands
     (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN 55)))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
@@ -306,7 +384,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -317,7 +395,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE

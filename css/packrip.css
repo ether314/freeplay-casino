@@ -66,6 +66,9 @@
 .pr-pack[data-set='cindervale'] { --pimg: url('../assets/packrip/cindervale/pack-sprout.webp'); }
 .pr-pack[data-set='cindervale'][data-tier='ember'] { --pimg: url('../assets/packrip/cindervale/pack-ember.webp'); }
 .pr-pack[data-set='cindervale'][data-tier='prism'] { --pimg: url('../assets/packrip/cindervale/pack-prism.webp'); }
+.pr-pack[data-set='cloudreach'] { --pimg: url('../assets/packrip/cloudreach/pack-sprout.webp'); }
+.pr-pack[data-set='cloudreach'][data-tier='ember'] { --pimg: url('../assets/packrip/cloudreach/pack-ember.webp'); }
+.pr-pack[data-set='cloudreach'][data-tier='prism'] { --pimg: url('../assets/packrip/cloudreach/pack-prism.webp'); }
 .pr-pack[data-dir='r'] { --sg: 1; --ox: 0%; }
 .pr-pack:focus-visible, .pr-card:focus-visible { outline: 3px solid var(--gold2); outline-offset: 4px; }
 .pr-float { position: absolute; inset: 0; animation: pr-bob 3.6s ease-in-out infinite; }
@@ -108,12 +111,16 @@
 .pr-card[data-set='cindervale'] { --bimg: url('../assets/packrip/cindervale/back-sprout.webp'); }
 .pr-card[data-set='cindervale'][data-tier='ember'] { --bimg: url('../assets/packrip/cindervale/back-ember.webp'); }
 .pr-card[data-set='cindervale'][data-tier='prism'] { --bimg: url('../assets/packrip/cindervale/back-prism.webp'); }
+.pr-card[data-set='cloudreach'] { --bimg: url('../assets/packrip/cloudreach/back-sprout.webp'); }
+.pr-card[data-set='cloudreach'][data-tier='ember'] { --bimg: url('../assets/packrip/cloudreach/back-ember.webp'); }
+.pr-card[data-set='cloudreach'][data-tier='prism'] { --bimg: url('../assets/packrip/cloudreach/back-prism.webp'); }
 /* the last card of every pack, the rarest, has a gold back */
 .pr-card[data-last='true'] { --bimg: url('../assets/packrip/glowfen/back-gold.webp'); }
 .pr-card[data-set='starfall'][data-last='true'] { --bimg: url('../assets/packrip/starfall/back-gold.webp'); }
 .pr-card[data-set='frostveil'][data-last='true'] { --bimg: url('../assets/packrip/frostveil/back-gold.webp'); }
 .pr-card[data-set='tidepool'][data-last='true'] { --bimg: url('../assets/packrip/tidepool/back-gold.webp'); }
 .pr-card[data-set='cindervale'][data-last='true'] { --bimg: url('../assets/packrip/cindervale/back-gold.webp'); }
+.pr-card[data-set='cloudreach'][data-last='true'] { --bimg: url('../assets/packrip/cloudreach/back-gold.webp'); }
 .pr-card { container-type: inline-size; }
 .pr-backshine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0.5; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.8), transparent 45%); }
 .pr-card .pr-face { transform: rotateY(180deg); }

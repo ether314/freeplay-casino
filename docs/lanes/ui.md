@@ -50752,3 +50752,76 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1717. Vision: `odds-split.cjs --paytable --widths 320` (repeat). Check: exit 0; NO-ODDS count recorded.
   1718. Vision: find the one extra 320 by 568 fold (set 1409 had 304, set 1482 has 305) with the set 1464 method: a scratch worktree of the set 1409 commit, `fold-check.cjs --width 320 --height 568` there, and a diff of the FOLD lines. Check: the route and the commit that moved it, written here.
 - Start: queue item 1716.
+
+## Set 1483 (items 1716 to 1718 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1716: `focus-return.cjs --width 320`: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1717: `odds-split.cjs --paytable --widths 320`: ODDS clean on 63 Paytable dialogs at 320 px, exit 0. NO-ODDS 39 of 63 is a count.
+- Item 1718: the extra 320 by 568 fold since set 1409 (304 then, 305 now). Method as set 1464: a scratch worktree of 3770c0d0 (set 1409), then a diff of the FOLD lines. Result: colorruns and colorrunsboost are new (Deal 615 px, fold 568); roulette is no longer a fold (it was one at set 1409 and is not now, after the roulette cross-lane changes in ffdfc945 and f0270ba3). Cause of the new pair: the Calm or Wild row added in `9f6a9dee` (games lane), the same pattern as the Cycle Count row in set 1467. Decision (kind 2): not fixed by the ui lane; logged as a request to the games lane in `docs/lanes/cross-lane.md` (set 1483). The scratch worktree was removed.
+- No game or shared file changed in this set beyond the cross-lane request line. Checks only.
+- Queue (open), new Vision items:
+  1719. Vision: `text-widows.cjs --widths 768`. Check: 0 one-word last lines, exit 0.
+  1720. Vision: `audit.cjs --ids colorruns,colorrunsboost,cyclecount --widths 320`. Check: AUDIT clean, exit 0 (the two Calm or Wild stages, checked for layout even though the fold is the games lane's).
+  1721. Vision: `odds-split.cjs --widths 320`. Check: ODDS clean, exit 0.
+- Start: queue item 1719.
+
+## Set 1484 (items 1719 to 1721 done; merge note)
+- weekly figure: not visible. five-hour figure: not visible
+- Merge: `origin/main` moved during the set 1483 ship; the one conflict was in `docs/lanes/cross-lane.md` (both sides were new lines). Both sides kept, the ui lane's line after main's art lane lines. Shipped as 436ff3be.
+- Item 1719: `text-widows.cjs --widths 768`: 1796 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1720: `audit.cjs --ids colorruns,colorrunsboost,cyclecount --widths 320`: AUDIT clean (3 game screens and the lobby), exit 0. The two Calm or Wild stages are clean on layout; the fold is the games lane's cross-lane request (set 1483).
+- Item 1721: `odds-split.cjs --widths 320`: ODDS clean on 329 game screens at 320 px, exit 0. NO-ODDS 139 of 329 is a count.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1722. Vision: `dot-start.cjs --paytable --widths 320`. Check: 0 findings, exit 0.
+  1723. Vision: `fold-check.cjs --width 390 --height 844 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: the four Calm or Wild routes measured at phone height; any fold named.
+  1724. Vision: `arcade-hud.cjs --widths 1024`. Check: exit 0, no overflow or null text.
+- Start: queue item 1722.
+
+## Set 1485 (items 1722 to 1724 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1722: `dot-start.cjs --paytable --widths 320`: 330 screens, 63 Paytable dialogs checked, 0 findings, exit 0.
+- Item 1723: `fold-check.cjs --width 390 --height 844 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 4 buttons measured, 0 folds at phone height, exit 0. The Calm or Wild rows fold only at the 320 by 568 and 360 by 740 heights (sets 1464 and 1483), not at the 390 by 844 phone.
+- Item 1724: `arcade-hud.cjs --widths 1024`: no overflow or null text on 9 arcade routes at 1024 px, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1725. Vision: `text-widows.cjs --widths 533 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: 0 one-word last lines, exit 0.
+  1726. Vision: `dot-start.cjs --widths 533 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: 0 findings, exit 0.
+  1727. Vision: `small-text.cjs --below 11 --width 320 --list`. Check: exit 0; any element named.
+- Start: queue item 1725.
+
+## Set 1486 (items 1725 to 1727 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1725: `text-widows.cjs --widths 533 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 680 measured, 0 one-word last lines, exit 0.
+- Item 1726: `dot-start.cjs --widths 533 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 4 screens, 0 findings, exit 0.
+- Item 1727: `small-text.cjs --below 11 --width 320 --list`: 0 text elements under 11 px across 333 routes, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1728. Vision: `audit.cjs --ids colorruns,colorrunsboost,cyclecount,cyclecountboost --widths 390`. Check: AUDIT clean, exit 0.
+  1729. Vision: `focus-return.cjs --width 390 --ids cyclecount,colorruns` (if the tool takes `--ids`; otherwise a full run, recorded). Check: exit 0.
+  1730. Vision: `name-check.cjs --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: exit 0.
+- Start: queue item 1728.
+
+## Set 1487 (items 1728 to 1730 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1728: `audit.cjs --ids colorruns,colorrunsboost,cyclecount,cyclecountboost --widths 390`: AUDIT clean (4 game screens and the lobby), exit 0.
+- Item 1729: `focus-return.cjs --width 390`: the tool takes no `--ids`, so the full run was used: 395 dialogs opened and closed by Escape, 0 with focus not returned, exit 0.
+- Item 1730: `name-check.cjs --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 4 tiles, 4 headings exact, 0 mismatches, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1731. Vision: `title-sizes.cjs` (repeat, full run). Check: at most two title sizes per width, exit 0.
+  1732. Vision: `landscape-check.cjs --viewports 667x375 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: sideways 0; any below-viewport count recorded.
+  1733. Vision: `picture-gap.cjs --min 10 --widths 533`. Check: 0 pictures closer than 10 px, exit 0.
+- Start: queue item 1731.
+
+## Set 1488 (items 1731 to 1733 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1731: `title-sizes.cjs` (full run): at 320 px 2 sizes (22px, 22.4px); at 390 px 2 sizes (26px, 22.4px); at 1280 px 2 sizes (26px, 30.4px). At most two per width, exit 0. Routes without a visible title: 19, 17, 20.
+- Item 1732: `landscape-check.cjs --viewports 667x375 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 4 screens, 0 sideways scroll, 0 dialogs with Close out of reach, 2 main actions below the 375 px viewport (cyclecount and cyclecountboost, Deal bottom 425 px), exit 1. The Cycle Count pair is the same Calm or Wild row issue (set 1467, cross-lane request queue 1674). Recorded as the landscape height limit; not fixed by the ui lane.
+- Item 1733: `picture-gap.cjs --min 10 --widths 533`: 101 of 332 routes with a picture, 0 closer than 10 px, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), new Vision items:
+  1734. Vision: `text-widows.cjs --widths 390` (repeat). Check: 0 one-word last lines, exit 0.
+  1735. Vision: `fold-check.cjs --width 533 --height 768 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: counts recorded; any fold named with its height.
+  1736. Vision: `odds-split.cjs --paytable --widths 390`. Check: exit 0; NO-ODDS count recorded.
+- Start: queue item 1734.

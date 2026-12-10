@@ -1,3 +1,26 @@
+## UI lane: Roll on the faces and pick games (Four, Five, Three and Two Faces, Face Pick, Double Pick, Triple Pick, Chuck-a-Luck and their boosts) is on screen on a phone held sideways at 568 by 320
+
+The bet panel takes the full width in that size and the picture and pick rows are drawn a little smaller, so the bet line and Roll fit on the screen. The routes below 320 px go from 103 to 87.
+
+## UI lane: Roll, Start and Deal on Dice Duel, Coin Streak, Ladder, Over Under and their boosts are on screen on a phone held sideways at 568 by 320
+
+The bet panel takes the full width in that size, so the chips sit over one bet line, and the pictures and pay pills are drawn a little smaller. The routes below 320 px go from 111 to 103.
+
+## UI lane: Roll on Top Die and its boost is on screen on a phone held sideways at 568 by 320
+
+The pick rows and dice sit on the left and the message and bet panel on the right in that size, so Roll fits on the screen. The routes below 320 px go from 113 to 111.
+## Games lane: Tile Flip and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before you deal (it locks once a round starts). Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 56 three-tile picks). Wild pays nothing for a pair of coins and moves the money to the star and crown pairs (6× and 2.2×; 6.5× and 2.3× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Flip on Coin Pattern and its boost is on screen on a phone held sideways at 568 by 320
+
+The pick rows and coins sit on the left and the message, pay row and bet panel on the right in that size, so Flip fits on the screen. The routes below 320 px go from 115 to 113.
+
+## UI lane: Flip on First Tail and its boost is on screen on a phone held sideways at 568 by 320
+
+The picks, the coins, the message, the pay pills and the bet panel sit in two columns in that size, so Flip and the bet line fit on the screen. The routes below 320 px go from 117 to 115.
+
 ## UI lane: Deal on Cluster Pop and its boost is on screen on a phone held sideways at 568 by 320
 
 The message, the colour row, the chips and the bet line are drawn a little smaller in that size, so Deal and the board both fit on the screen. The routes below 320 px go from 119 to 117.
@@ -226,6 +249,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A third set, **Frostveil**: 45 snow-and-aurora creatures on icy blue backdrops with drifting snow, snowflakes, aurora ribbons on the rarer cards and a snow drift underfoot, with its own Binder (FRV-001 to FRV-045), foil packs, snowflake card backs and gold last-card back. The set arrows now cycle through all three sets and each one names the set it goes to.
 - A fourth set, **Tidepool**: 45 reef-and-deep creatures in sunlit water with light shafts, bubbles, kelp and a sand floor, with its own Binder (TDP-001 to TDP-045), foil packs, starfish card backs and gold last-card back.
 - A fifth set, **Cindervale**: 45 creatures of a volcanic valley (CDV-001 to CDV-045) on smoldering red-black backdrops with a volcano, drifting ash smoke, rising embers and a lava river underfoot, with its own Binder, foil packs with a volcano and flame plume, flame-ring card backs and a gold last-card back. Same odds and 102% return as every set.
+- A sixth set, **Cloudreach**: 45 creatures of a sunlit sky (CLR-001 to CLR-045) on bright backdrops tinted by each creature's element (blue noon, golden sunrise, teal, coral sunset) with drifting puffs of cloud, a low sun, birds, floating islands from Uncommon up, a rainbow arch behind the rarer ones and a cloud bank underfoot, with its own Binder, foil packs (a bright sky with a rainbow, islands and a deep ribbon for each tier) and card backs (a ring of clouds around the compass star). It joins the set rack as a sixth mini pack.
 - Every foil pack was re-rendered for all five sets: richer, more saturated labels so the foil no longer washes them out, the foil's reflected light now follows each set's colors (no more olive cast on Cindervale's red pack), iridescent rainbow strips along the crimped seals, and a dark gold plate behind the card count so it reads.
 - The foil packs were re-rendered a second time, all fifteen: a faceted gem in the tier's color at each end of the ribbon (so Sprout, Ember and Prism read apart at a glance), "5 CARDS" moved up out of the bottom crimp so the ridges no longer print through it, a soft glow behind the set name, a torn-sheet perforation line under the top seal, a lit gradient on the ribbon, a sunburst that fades out from the mascot so the field behind it is deeper, and mascots drawn from sharper 1024 px renders. The foil itself changed too: both seals now have a serrated (pinked) edge like a sealed pack, and the gold lettering, the frame, the gems and the mascot's edge stand proud of the foil as if stamped, catching the light at their edges. Cindervale's volcano is lit from its crater with lava runs.
 - The set arrows are gone: a **set rack** of mini packs now stands beside the pack (GLF, STF, FRV, TDP, CDV), the chosen set lifted and ringed in gold. Tap one to switch; the left and right keys walk the ring, Home and End jump to the ends, and the mini packs follow the tier you picked (Sprout, Ember or Prism). Each chip is 44 px or larger and names its set and card count.

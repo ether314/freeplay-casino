@@ -8,7 +8,7 @@ import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
-import { SYMBOLS, PAYS, TILES, PICK, ARRANGEMENT, pairOf, returnFor } from './tileflip-math.js';
+import { SYMBOLS, PAYS, WILD_PAYS, TILES, PICK, ARRANGEMENT, pairOf, returnFor } from './tileflip-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const GLYPH = ['★', '♛', '◆', '●'];
@@ -16,12 +16,17 @@ const WORD = ['star', 'crown', 'gem', 'coin'];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
 export function mount(root, ctx) {
-  return mountTiles(root, ctx, { pays: PAYS, title: 'Tile Flip', pct: 96 });
+  return mountTiles(root, ctx, { pays: PAYS, wild: WILD_PAYS, title: 'Tile Flip', pct: 96 });
 }
 
 /** Shared by Tile Flip (96%) and its Boost (102%): the same board and rule, different pair pays. */
-export function mountTiles(root, ctx, { pays, title, pct }) {
+export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const RISK_KEY = 'freeplay.tileflip.risk.v1';
+  let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice (locked once a round is dealt)
+  try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
+  const tables = () => (risk === 'wild' ? wildPays : calmPays);
+  const payWord = (p) => (p === 0 ? 'nothing' : fmtX(p));
   let bet = 500;
   let busy = false; // a deal or a result is being shown
   let dead = false;
@@ -38,9 +43,19 @@ export function mountTiles(root, ctx, { pays, title, pct }) {
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
   const halfBtn = h('button', { class: 'btn btn-ghost', text: '½', 'aria-label': 'Halve bet', onclick: () => setBet(Math.floor(bet / 200) * 100) });
   const dblBtn = h('button', { class: 'btn btn-ghost', text: '2×', 'aria-label': 'Double bet', onclick: () => setBet(bet * 2) });
+  const riskBtns = [['calm', 'Calm'], ['wild', 'Wild']].map(([id, label]) => h('button', { class: 'tf-riskbtn', role: 'radio', 'data-risk': id, 'aria-checked': risk === id ? 'true' : 'false', text: label, onclick: () => pickRisk(id) }));
+  const riskRow = h('div', { class: 'tf-risk', role: 'radiogroup', 'aria-label': 'Pay table' }, riskBtns);
   const chipRow = h('div', { class: 'chips' }, CHIPS.map((v) => h('button', { class: 'chip c' + v, 'aria-label': 'Add ' + fmt(v), text: '₿' + v / 100, onclick: () => { sfx('chip'); setBet(bet + v); } })));
 
   const playing = () => !!round && !round.settled;
+  function pickRisk(id) {
+    if (busy || playing()) return;
+    risk = id;
+    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
+    sfx('chip');
+    hintEl.textContent = hintText();
+  }
   function setBet(v) {
     if (busy || playing()) return;
     bet = Math.max(0, Math.min(v, Math.floor(store.getState().balance / 100) * 100));
@@ -54,6 +69,7 @@ export function mountTiles(root, ctx, { pays, title, pct }) {
     halfBtn.disabled = !idle || bet < MIN_BET * 2;
     dblBtn.disabled = !idle || bet === 0;
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = !idle));
+    riskBtns.forEach((b) => (b.disabled = !idle));
     autoBtn.hidden = !playing();
     tiles.forEach((t, i) => (t.disabled = !playing() || busy || round.flipped.includes(i)));
   }
@@ -123,6 +139,7 @@ export function mountTiles(root, ctx, { pays, title, pct }) {
     const { stake, layout, flipped } = round;
     const syms = flipped.map((k) => layout[k]);
     const s = pairOf(syms);
+    const pays = tables();
     const ret = returnFor(stake, syms, pays);
     if (ret > 0) store.payout(ret);
     store.finishRound();
@@ -138,15 +155,15 @@ export function mountTiles(root, ctx, { pays, title, pct }) {
     } else if (ret < stake) {
       sfx('click');
       message.className = 'dice-message lose';
-      message.textContent = `A pair of ${WORD[s]}s pays ${fmtX(pays[s])}. ${quietLine(ret, stake)}.`;
+      message.textContent = `A pair of ${WORD[s]}s pays ${payWord(pays[s])}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `A pair of ${WORD[s]}s pays ${fmtX(pays[s])}. ${quietLine(ret, stake)}.`;
+      message.textContent = `A pair of ${WORD[s]}s pays ${payWord(pays[s])}. ${quietLine(ret, stake)}.`;
     } else {
       sfx(s === 0 ? 'tier' : 'cashout', 3);
       message.className = 'dice-message win';
-      message.textContent = `A pair of ${WORD[s]}s pays ${fmtX(pays[s])}! You win ${fmt(ret - stake)}.`;
+      message.textContent = `A pair of ${WORD[s]}s pays ${payWord(pays[s])}! You win ${fmt(ret - stake)}.`;
       coinShower(s === 0 ? 90 : 50);
       if (s === 0) winBanner('PAIR OF STARS', ret - stake);
     }
@@ -155,26 +172,29 @@ export function mountTiles(root, ctx, { pays, title, pct }) {
   }
 
   function showPaytable() {
-    const rows = SYMBOLS.map((_, s) => h('tr', {}, h('td', { text: `${GLYPH[s]} ${WORD[s]}` }), h('td', { text: fmtX(pays[s]) }), h('td', { text: '6 in 56 (10.71%)' })));
+    const rows = SYMBOLS.map((_, s) => h('tr', {}, h('td', { text: `${GLYPH[s]} ${WORD[s]}` }), h('td', { text: fmtX(calmPays[s]) }), h('td', { text: wildPays[s] === 0 ? 'Nothing' : fmtX(wildPays[s]) }), h('td', { text: '6 in 56 (10.71%)' })));
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
         h('p', { class: 'muted', text: 'Eight tiles lie face down: four symbols, two tiles of each, shuffled when you deal. You flip any three. If two of the three show the same symbol, that pair pays by its symbol, as a multiple of your stake with the stake back inside it. With no pair, the stake is lost.' }),
-        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Pair' }), h('th', { text: 'Pays' }), h('th', { text: 'Chance' }))), h('tbody', {}, rows)),
+        h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Pair' }), h('th', { text: 'Calm pays' }), h('th', { text: 'Wild pays' }), h('th', { text: 'Chance' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted small', text: 'A pair shows in 24 of the 56 possible three-tile picks (42.86%). Which tiles you tap changes nothing: the order behind them is random.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 56 equally likely picks. Any single session swings far from that.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
 
+  const hintText = () => `Eight tiles, four symbols. Flip any three: a pair pays by its symbol. ${risk === 'wild' ? 'Wild: a coin pair pays nothing, a star pair ' + fmtX(tables()[0]) + '.' : 'Calm: a star pair pays ' + fmtX(tables()[0]) + ', a coin pair ' + fmtX(tables()[3]) + '.'} A ${pct}% return either way; Space deals and flips.`;
+  const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
     h('section', { class: 'game tileflip' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       board,
       message,
+      riskRow,
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn, autoBtn)),
-      h('p', { class: 'hint', text: `Eight tiles, four symbols. Flip any three: a pair pays by its symbol, a star pair ${fmtX(pays[0])}. A ${pct}% return on average; Space deals and flips.` }),
+      hintEl,
     ),
   );
   return {

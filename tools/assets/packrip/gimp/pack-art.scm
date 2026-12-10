@@ -10,6 +10,7 @@
          (frost (and (> (length job) 10) (equal? (list-ref job 10) "frost")))
          (deep (and (> (length job) 10) (equal? (list-ref job 10) "deep")))
          (cinder (and (> (length job) 10) (equal? (list-ref job 10) "cinder")))
+         (sky (and (> (length job) 10) (equal? (list-ref job 10) "sky")))
          (W 1024) (H 1600) (r (rng-make seed))
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -32,6 +33,7 @@
       (plug-in-gauss RUN-NONINTERACTIVE image sh 14 14 0))
     ; pack rounds, round 3 (kept as the seals only): a holographic rainbow along the two crimp seals. The same spectrum over the whole label (17% and 6%) drowned
     ; the set's own colors (a red set went rainbow, then muddy green), so the iridescence stays on the foil's edges where it reads as a hologram strip.
+    ; round 19 (rejected): 10 instead of 22 dulled the seals and lost the hologram strip; the label did not change
     (let ((ho (new-layer image "holo" W H LAYER-MODE-SCREEN 22)))
       (gimp-context-set-gradient "Full saturation spectrum CCW")
       (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 0 W 190)
@@ -41,7 +43,7 @@
       (plug-in-gauss RUN-NONINTERACTIVE image ho 3 3 0))
     ; rays behind the mascot
     ; pack rounds, round 14: the 18 equal wedges read as flat beige bands across the whole label; they now alternate wide and narrow and fade out with the distance from the mascot (a radial layer mask), a sunburst that glows from the middle
-    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder) 26 42))))
+    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder sky) 26 42))))
       (let loop ((k 0))
         (if (< k 18)
             (let* ((a (* k (/ 6.2832 18))) (a2 (+ a (if (even? k) 0.15 0.06))) (R 1400))
@@ -137,6 +139,9 @@
                   (fill-ellipse image em x y rad rad (list 255 (ri (between r 100 200)) (ri (between r 30 80))) 0)
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image em 0.9 0.9 0)))
+    ; Cloudreach: the card backdrop's sky (a sun, a rainbow arch behind the mascot, floating islands, puffs, birds and a cloud bank), re-laid for the tall label:
+    ; a smaller arch centred behind the mascot's head and the bank lifted above the ribbon
+    (if sky (sky-land image W H 3 r dark mid mid glow 0.36 0.62 0.2))
     ; the mascot, with a halo of its own light
     (let* ((m (car (gimp-file-load-layer RUN-NONINTERACTIVE image mascot))))
       (gimp-image-insert-layer image m 0 -1)
@@ -145,7 +150,7 @@
       (let ((halo (car (gimp-layer-copy m FALSE))))
         (gimp-image-insert-layer image halo 0 -1)
         (gimp-context-set-foreground glow)
-        (if (or night frost deep cinder)
+        (if (or night frost deep cinder sky)
             ; blur the silhouette, keep its alpha as a mask, then fill: the glow stays around the mascot instead of flooding the night sky
             (begin
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)
@@ -162,6 +167,7 @@
               (gimp-layer-set-opacity halo 85)
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)))
         (gimp-image-lower-item image halo)))
+    ; pack rounds, round 21 (rejected): a second, tight aura (blur 14, the set's light color, 60%) changed the pack by 2.1% RMSE, render noise included, and nothing a player would see.
     ; pack rounds, round 5 (rejected): a soft drop shadow changed the picture by under 1%; a dark rim grown 16 px round the silhouette only outlined the floating props as dark specks.
     ; the crimp seals: darker bands with fine vertical ridges
     (let ((seal (new-layer image "seal" W H LAYER-MODE-NORMAL 100)))
@@ -179,8 +185,8 @@
               (gimp-edit-fill seal FILL-FOREGROUND)
               (loop (+ x 14)))))
       (gimp-selection-none image)
-      (gimp-layer-set-opacity seal 55)
-      (gimp-layer-set-mode seal LAYER-MODE-OVERLAY))
+      ; Cloudreach's sky covers the whole label, so an overlay left the seals pale: they are laid on in normal mode, deep blue
+      (if sky (begin (gimp-layer-set-opacity seal 78) (gimp-layer-set-mode seal LAYER-MODE-NORMAL)) (begin (gimp-layer-set-opacity seal 55) (gimp-layer-set-mode seal LAYER-MODE-OVERLAY))))
     ; pack rounds, round 9: the tear line the game cuts along (13.4% of the height, y 214) is marked as a pack's perforation: a row of short dashes and a notch at each edge
     (let ((pf (new-layer image "perforation" W H LAYER-MODE-NORMAL 88)))
       (let loop ((x 60))
@@ -233,6 +239,13 @@
           (gimp-context-set-gradient "FG to BG (RGB)")
           (gimp-edit-blend gold BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE 0 262 0 440)
           (gimp-selection-none image)
+          ; pack rounds, round 20: a four-point glint on the last letter's top corner, as if the light caught the gold
+          (let ((gl (new-layer image "glint" W H LAYER-MODE-SCREEN 100)) (cx (min 850 (- (/ (+ W tw) 2) 34))) (cy 300))
+            (fill-ellipse image gl cx cy 30 30 '(170 120 60) 0)
+            (fill-poly image gl (list cx (- cy 78) (+ cx 7) cy cx (+ cy 78) (- cx 7) cy) '(255 250 230))
+            (fill-poly image gl (list (- cx 100) cy cx (- cy 7) (+ cx 100) cy cx (+ cy 7)) '(255 250 230))
+            (fill-ellipse image gl cx cy 11 11 '(255 255 255) 0)
+            (plug-in-gauss RUN-NONINTERACTIVE image gl 1.2 1.2 0))
           (gimp-image-remove-layer image tx))))
     ; the tier ribbon and its text
     (let ((rb (new-layer image "ribbon" W H LAYER-MODE-NORMAL 100)))
@@ -241,8 +254,9 @@
       (gimp-edit-fill rb FILL-FOREGROUND)
       (gimp-selection-shrink image 8)
       ; pack rounds, round 10: the ribbon is lit from above, a bright top shading to a deep bottom (it was one flat color)
-      (gimp-context-set-foreground (scale-color mid 1.5))
-      (gimp-context-set-background (scale-color mid 0.72))
+      ; Cloudreach's mid color is a pale sky, which left the cream lettering unreadable: its ribbon is built from the deep dark color instead
+      (gimp-context-set-foreground (scale-color (if sky dark mid) 1.5))
+      (gimp-context-set-background (scale-color (if sky dark mid) 0.72))
       (gimp-context-set-gradient "FG to BG (RGB)")
       (gimp-edit-blend rb BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE 0 1216 0 1320)
       (gimp-selection-none image))
