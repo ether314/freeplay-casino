@@ -8537,6 +8537,13 @@ The queue has no unblocked item. Five new items, each with its check:
 - Still open in the Vision list: item 8 (the Lottery zoom at 360 by 800, a measured table at zoom 1.0 against 0.94). Next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1483 (2026-12-10): Vision 8, the Lottery zoom at 360 by 800 (measured; decision kept)
+- Measured with lotzoom.cjs (injected CSS, no file change), 49 numbers each:
+  - zoom 0.94 (shipped, UI-O1352-1): numbers 41 px on screen, 49 under 44 px; Draw bottom 879 px (fold 800).
+  - zoom 1.0 (trial): numbers 44 px, 0 under 44 px; Draw bottom 984 px.
+- DECISION: keep zoom 0.94. The 41 px numbers pass the WCAG 2.2 AA target minimum (24 px) but not this lane's 44 px check; zoom 1.0 buys the 44 px check for 105 px more scroll on the Draw, which is already off the fold at this size. The owner can reverse this in a line if they prefer the bigger numbers. Vision 8 closed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (after set 1477, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
