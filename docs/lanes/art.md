@@ -15228,6 +15228,16 @@ QUEUE 74 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/name-check.cjs` after a tile change. Check: exit 0.
 
 NEXT (queue 74, written 2026-12-10): (a) the 2x reads of Gear Train, Room Booking and Tide Pools.
+- (a) DONE, no change (2026-12-10), three tiles read at 2x: Gear Train ("Three meshed gears": three gears), Room Booking ("Five bookings sorted into rooms": five blocks), Tide Pools ("Six columns": six columns, the dips filled blue). All match.
+- (b) Not needed: no picture changed in queue 74.
+- (c) Standing `name-check` not needed: no tile changed.
+
+QUEUE 75 (written 2026-12-10, each item names its check):
+- (a) 2x reads of Map Colors, Tree Height and Heap Swaps (copy counts "Six regions", "Seven keys", "Seven keys"). Check: each read recorded here; a count mismatch fixed with its check.
+- (b) 2x reads of Balance Beam, Zigzag and Tangle (copy counts "Six chips", "Six bars", "Five shuffled tiles"). Check: as (a).
+- (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
+
+NEXT (queue 75, written 2026-12-10): (a) the 2x reads of Map Colors, Tree Height and Heap Swaps.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
