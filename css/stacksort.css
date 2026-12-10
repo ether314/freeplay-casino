@@ -1,0 +1,27 @@
+/* Stack Sort (games lane): the dealt row of six tiles, then the row after each pass through a stack, down to the sorted row. */
+.stacksort { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.stacksort .game-head { width: 100%; }
+.ss-board { width: 100%; max-width: 372px; min-height: 258px; padding: 10px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.ss-rows { display: flex; flex-direction: column; gap: 5px; }
+.ss-row { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 8px; }
+.ss-row small { font-weight: 800; font-size: 12px; color: var(--muted); }
+.ss-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.ss-tile { height: 31px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; font-family: var(--display); font-size: 18px; font-weight: 800; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4); }
+.ss-tile.empty { background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--line); box-shadow: none; }
+.ss-row.sorted .ss-tile { background: linear-gradient(180deg, #c8f2d8, #7fdca8); }
+.ss-row.sorted small { color: #7fdca8; }
+.ss-board.done[data-passes='0'] .ss-tile, .ss-board.done[data-passes='5'] .ss-tile { box-shadow: 0 0 10px rgba(255, 220, 120, 0.8); }
+.ss-risk { display: flex; gap: 8px; justify-content: center; }
+.ss-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.ss-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.ss-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .stacksort { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .stacksort .game-head { grid-column: 1 / -1; }
+  .stacksort .ss-board { grid-column: 1; grid-row: 2 / span 3; min-height: 0; }
+  .stacksort .ss-tile { height: 22px; font-size: 14px; }
+  .stacksort .dice-message, .stacksort .bj-panel, .stacksort .hint { grid-column: 2; width: 100%; margin: 0; }
+  .stacksort .hint { display: none; }
+  .stacksort .ss-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .stacksort .bj-panel { gap: 6px; }
+}

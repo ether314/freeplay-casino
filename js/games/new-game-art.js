@@ -113,3 +113,24 @@ export const artTreeHeight = () => {
   }
   return frame('tree', ...out);
 };
+
+export const artStackSort = () => {
+  // a stack of plates (the biggest numbers at the bottom) with an arrow carrying a sorted row out to the right
+  const plates = [[1, 40], [2, 52], [3, 64], [4, 76]];
+  const out = [];
+  plates.forEach(([n, w], i) => {
+    const y = 36 + i * 26, x = 74 - w / 2;
+    out.push(el('rect', { x, y, width: w, height: 22, rx: 6, fill: [GOLD, TEAL, PINK, PEACH][i], stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x: 74, y: y + 16, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 });
+    t.textContent = String(n);
+    out.push(t);
+  });
+  out.push(el('path', { d: 'M110 62 L160 62 M150 52 L162 62 L150 72', fill: 'none', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  ['1', '2', '3'].forEach((n, i) => {
+    out.push(el('rect', { x: 120 + i * 24, y: 92, width: 20, height: 24, rx: 5, fill: '#c8f2d8', stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x: 130 + i * 24, y: 109, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 });
+    t.textContent = n;
+    out.push(t);
+  });
+  return frame('stack', ...out);
+};
