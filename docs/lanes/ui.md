@@ -52455,3 +52455,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1696 item 3 (`landscape-check --viewports 667x375` on the five routes): 0 sideways, 0 main action below, 6 dialogs opened and 0 with Close out of reach. Pass.
 - set 1696 item 2 and 4: Mines at 320 by 568 at the real bottom was taken (mines-320-send.png); read in set 1697. Open.
 - Queue status (set 1696): item 3 done; items 1, 2, 4 partly open (read the remaining shots in set 1697).
+- set 1696 reads (667 by 375 and Mines 320 by 568, by eye): Multiplier Duo: the Deal button and bet row below the top bar, nothing hidden. Dice Race: the message just under the bar, the chips, bet row and Race in view. Mines at 320 by 568 at the real bottom: Start, the dock and the copy in view. Pass. Dice: by design (set 1693). Dice Run at 667 by 375: NOT read, carried into set 1697.
+- Set 1696 closed.
+
+## Set 1697 (written when set 1696 closed; each item names its check)
+1. Dice Run at 667 by 375 (`dicerun-667-s300.png`), read by eye: bet row and Roll in view below the top bar.
+2. "Your numbers" dialog at 667 by 375 (`audit.cjs shots --ids lobby --widths 667 --height 375`, then open the dialog via the existing focus-return flow, or read the lobby with the dialog closed): the dialog sits above the top bar and its Close is reachable (`landscape-check --viewports 667x375 --ids lobby` already reports Close out of reach 0; read it by eye once).
+3. Dice at 390 by 844 at the real bottom (`--scroll end`), read by eye: the Roll dock and the stat strip above it in view.
+4. Vision: list the portrait routes whose bet dock is sticky (the css rules around lines 1234 to 1320 and 1468) and check one screen each at 390 by 664 at scroll 300 for a dock that covers a control for good. Record the count.
+5. Close sets 1696 and 1697 with one line each.
+- Queue status (set 1697): none done. Start: item 1.
