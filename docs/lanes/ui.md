@@ -52851,4 +52851,5 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. Regression after set 1730: `node tools/ui/focus-contrast.cjs --width 844 --height 390 --ids mines,minesboost --list` and `node tools/ui/clip-scan.cjs --width 844 --height 390 --ids mines,minesboost --list`, both exit 0.
 2. The parked zoom trial from set 1729 item 2: on the `.game` landscape screens with zoom 0.75 or 0.8 (the rules near `css/app.css` lines 1630, 1638, 1736 and 2632 to 2704), what does a 0.9 zoom cost in folds? Check: `landscape-check --viewports 844x390,667x375` before and after one trial rule, counts recorded; a change is kept only if the fold count does not rise.
 3. Close set 1731 with one line each in these notes, then ship.
-- Queue status (set 1731): none done. Start: item 1.
+- set 1731 item 1 (regression after set 1730): focus contrast 0 of 36 under 3:1 on mines and minesboost at 844 by 390; clip scan 0 clipped. Both exit 0. Pass.
+- Queue status (set 1731): item 1 done. Next: item 2, the zoom trial.
