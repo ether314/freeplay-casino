@@ -2,6 +2,10 @@
 
 On a laptop or desktop at 150 to 249 percent screen scaling (a 2x MacBook, a 1.5x 1440p monitor) the Gem Rush logo (and the Boost logo) was drawn from a picture up to 1.7 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 1366 by 768 screen at 2x, 26 KB less on a 1440 by 900 screen at 2x, 31 KB less on 1080p at 1.5x. It reads 42.0 dB or better of a 41 dB target in all 660 combinations checked; size and layout are unchanged.
 
+## UI lane: the slot machines fit a phone held sideways at 667 by 375 and 844 by 390
+
+The same side-by-side layout as the short-phone slot cabinets now applies to phones held sideways 331 to 430 pixels tall: the reels sit on the left, the balance, win, bet and Turbo or Auto buttons and SPIN on the right. SPIN was 500 to 550 pixels below the bottom of the screen at those sizes; it is now in view. Sizes outside that band are unchanged.
+
 ## Art lane: the Gem Rush logo loads 20 to 40 KB less on a phone
 
 On a phone at 1.5x to 4x screen scaling the Gem Rush logo (and the Boost logo) was drawn from a picture up to 2.2 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 2x phone, 26 KB less at 2.6x, 22 KB less at 3x. It reads 42.5 dB or better of a 41 dB target at every scaling checked; size and layout are unchanged.

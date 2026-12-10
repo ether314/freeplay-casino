@@ -38,6 +38,15 @@ const ids = process.argv.includes('--ids')
 // printed as "known", not as a finding: keno and kenoboost (set 1570), mines and minesboost (set 1571), roulette and rouletteboost (set 1572).
 // A pair not in this list is a finding, and so is a known pair that moves.
 const KNOWN_OVERLAPS = {
+  // set 1406: the sticky bet docks at 412 by 915 (set 1392, the same accepted families as 390 by 844 and 568 by 320)
+  '412x915': {
+    mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
+    minesboost: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
+    keno: ['73 | Halve bet', '74 | Halve bet', '74 | Double bet', '75 | Double bet', '76 | Play', '77 | Play', '80 | Halve bet'],
+    kenoboost: ['73 | Halve bet', '74 | Halve bet', '74 | Double bet', '75 | Double bet', '76 | Play', '77 | Play', '80 | Halve bet'],
+    roulette: ['Bet on 0 | Undo', 'Bet on 0 | Clear', 'Bet on 0 | Repeat last', 'Bet on 0 | Spin', 'Bet on 3, red | Spin', 'Bet on 2, black | Repeat last', 'Bet on 2, black | Spin', 'Bet on 1, red | Repeat last'],
+    rouletteboost: ['Bet on 0 | Undo', 'Bet on 0 | Clear', 'Bet on 0 | Repeat last', 'Bet on 0 | Spin', 'Bet on 3, red | Spin', 'Bet on 2, black | Repeat last', 'Bet on 2, black | Spin', 'Bet on 1, red | Repeat last'],
+  },
   // set 1405: the sticky bet docks at 667x375 (set 1578, the ui lane's accepted trade-off) and roulette's dock; Pack Rip's rack is not listed (Blocked, set 1379)
   '667x375': {
     mines: ['Cell 6 | Add ₿10.00', 'Cell 7 | Add ₿10.00', 'Cell 8 | Add ₿10.00', 'Cell 9 | Add ₿50.00', 'Cell 10 | Add ₿50.00', 'Cell 11 | Add ₿10.00', 'Cell 12 | Add ₿10.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Double bet', 'Cell 16 | Clear', 'Cell 17 | Clear', 'Cell 18 | Clear', 'Cell 19 | Clear', 'Cell 20 | Start', 'Cell 21 | Double bet', 'Cell 21 | Clear', 'Cell 22 | Clear', 'Cell 23 | Clear', 'Cell 24 | Clear', 'Cell 25 | Start'],

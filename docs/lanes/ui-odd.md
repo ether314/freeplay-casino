@@ -7255,3 +7255,17 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The 412 by 915 census's dock pairs (38, set 1392): the same known-list treatment at 412 by 915 (roulette, keno, mines). Check: the census exits 0 with the entries added; the entries are the exact pair strings.
 - Next: item 5 (the 412 by 915 known list).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1406 (2026-12-10): the 412 by 915 dock pairs are known too (Vision 5 of set 1405)
+- KNOWN_OVERLAPS gains a '412x915' block: the exact 38 pairs of roulette and boost (8 each), keno and boost (7 each), mines and boost (4 each), the same accepted sticky docks.
+- Measured: overlap-check at 412 by 915 over all 379 routes: known 38, new pairs 0, exit 0. The census now answers the question it is for: a new pair fails it.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1406, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The overlap census at 390 by 844, 412 by 915, 568 by 320, 667 by 375 and 561 by 844 after each merge: exit 0 means only known pairs. Check: the five exit codes written here.
+5. The dock families (sticky bet docks) at 320 by 568 (portrait, the narrow bar): the known list covers it already (set 1585). Check: the census at 320 by 568 exit 0.
+- Next: item 4 (run the five census exit codes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
