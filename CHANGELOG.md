@@ -2,6 +2,16 @@
 
 The tiles 1 to 9 are dealt onto a 3×3 board, one at a time. The game reads the board in a spiral, clockwise from the top left and inwards, and marks each step up or down; the number of steps up pays. Reading 1 to 9 in order or 9 down to 1 is a 1-in-362,880 jackpot. 96.0000% exact over all 362,880 boards (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 4 ascents). The simulator checks the counts against the Eulerian numbers and Worpitzky's identity.
 
+## Art lane: the Rope Knots and Lantern Row pictures show the tile's counts
+
+The Rope Knots picture showed two ropes; the copy says seven ropes tied at 14 ends, so it now draws seven ropes between 14 ends. The Lantern Row picture showed eight lanterns; the copy says twelve, so it now draws twelve (two lit at each end, a dark run between).
+## Art lane: the Gem Rush win glows load 90 to 200 KB less on a small phone held sideways
+
+When a symbol wins on a small phone held sideways (568 by 320, 540 by 320, 600 by 375 and the like), the glow behind it now loads a picture sized to the glow as drawn, not one two to three times larger. A round of wins loads 87 to 206 KB less. It looks the same (44 dB or better of a 41 dB target).
+
+## Art lane: the Coin Towers picture shows the six-coin goal
+
+The picture had ten coins on four piles; the game starts with six coins and solves to 3-2-1. The picture now shows the 3-2-1 goal with six coins on three piles.
 ## Games lane: new game Elevator Stops and Elevator Stops Boost
 
 Six riders get into a lift and each presses one of eight floors at random, one rider at a time. The lift then stops once at every floor that was pressed, and the number of different floors pays; everyone pressing the same floor is the 1-in-32,768 jackpot. 96.0000% exact over all 262,144 button lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 4 stops). The simulator checks the counts against Stirling numbers of the second kind and inclusion-exclusion.
@@ -55,6 +65,10 @@ On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem 
 ## Games lane: new game Bridge Hands and Bridge Hands Boost
 
 Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
+## UI lane: Vault Rush's win line has a dark plate at 320 px, and the selected dice mode reads darker on a phone held sideways
+
+The Vault Rush win line sat over the 3D drum art with 4.0 to 4.3:1 contrast; it has a dark plate now. The selected Roll-under button in Dice is darker in the landscape band.
+
 ## UI lane: text on a phone held sideways passes the contrast check on every screen
 
 On 844 by 390 the lobby's decorative card pictures are hidden from screen readers, the selected lobby filter has darker text, and in the landscape band Baccarat's Player zone and Sic Bo's selected bet read at the WCAG level. The rules are at the end of `css/app.css`, and the lobby's art wrappers in `js/lobby.js` are marked decorative.
