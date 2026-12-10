@@ -1,3 +1,6 @@
+## Games lane: new game Bit Flip Lights and Bit Flip Lights Boost
+
+A 3×3 grid of lights starts dark and four presses are drawn at random; a press flips that light and the lights above, below, left and right of it. The number of lights on at the end pays; all dark and exactly 1 or 8 on are rare. 96.0000% exact over all 6,561 press lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when 4, 5 or 6 lights are on). The simulator checks every light pattern a second way with an exact Walsh-Hadamard XOR convolution.
 ## Art lane: Link Up shows seven links
 
 The lobby picture of Link Up and Link Up Boost now shows seven links among the eight points, to match the copy. It showed six. The game itself is unchanged.
