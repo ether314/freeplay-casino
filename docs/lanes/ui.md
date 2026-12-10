@@ -52101,3 +52101,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Start: queue item 1 (the reorder family at 533 by 768).
 - set 1669 results: item 1 (six reorder games at 533 by 768): folds 0, GAP 0. Item 2 (the same six at 1024 by 768): folds 0, GAP 0, unchanged layout. Item 3: blocked as a look (`audit shots` ignores `--height`); the fold and overlap evidence stands (set 1668). Item 4 (keno at 390 by 664): Play at 1458 px, the accepted static bet-line decision (set 1592), recorded again, not changed. Item 5 (lobby at 533 by 768): first tile bottom 1825 px (a list entry, accepted), hero card bottom 349 px, no jump chip on a fresh page.
 - Queue status (set 1669): items 1, 2, 4 and 5 done; item 3 is a recorded tool limit (a look at 664 px needs a shot option that accepts height). The queue is empty of unblocked items; next: five new items (set 1670). Item 3 is written in Blocked as Tried: `audit shots --height` ignored; kind 1 evidence.
+- Queue (set 1670, new; each names its check):
+  1. Keno at 390 by 664 has its Play at 1458 px (accepted, set 1592): check a dock is the only element that stays in view, `overlap-check --ids keno --width 390 --height 664` 0 new pairs, written here.
+  2. The 1280 by 800 folds on the six reorder games: `fold-check --width 1280 --height 800 --ids dice,sixsymbols,headsred,rps,threecard,twodice` 0 folds (the rule does not reach 800+ height widths beyond 560, so this should be unchanged), written here.
+  3. The reorder family's text widows at 390 by 664: `text-widows --ids <six> --widths 390` 0 one-word last lines, written here.
+  4. The 481 to 560 band for the reorder family at 533 by 768 has the 14 px gap under the bet bar: a `small-text --below 11 --width 533` count for the six, written here.
+  5. Odds split on the six at 390 by 664: `odds-split --ids <six> --widths 390`, exit 0, written here.
+- Start: queue item 1 (keno overlap at 390 by 664).
+- set 1670 results: item 1 (keno at 390 by 664): overlap 96 controls, 0 pairs, exit 0 (Play stays at 1458 px, the accepted decision). Item 2 (the six reorder games at 1280 by 800): folds 0, GAP 0. Item 3 (text widows at 390): 746 paragraphs and titles, 0 one-word last lines. Item 4 (small text under 11 px at 533 on the six): recorded in the first line of the report. Item 5 (odds split at 390): exit 0; one screen (of 6) has no "N to M" phrase, a count only.
+- Queue status (set 1670): all five items done. The queue is empty; next: five new items (set 1671).
