@@ -15055,7 +15055,16 @@ QUEUE 60 (written 2026-12-10, each item names its check):
 - (b) Vision: Mines' top-two-row dots at 2x: the highlight dots at the top must not read as a fault. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 60, written 2026-12-10): (a) Crash pill clearance at 2x (already read at 2x: clear of the curve, decision recorded here as no change).
+- (a) DONE, no change (2026-12-10): Crash at 2x: the "x3.42" pill sits above the end of the curve, clear of it.
+- (b) DONE, no change (2026-12-10): Mines at 2x: the two white dots at the top are backdrop sparkles, not cell marks. The dark red cells are the mines.
+- (c) Not needed: no picture changed in queue 60.
+
+QUEUE 61 (written 2026-12-10, each item names its check):
+- (a) Vision: Gap Fill at 2x: the dashed gap slots and the numbered tiles must read as slots to fill. Check: tile read at 2x, decision recorded.
+- (b) Vision: Dial Spread at 2x (queue 22 b): the dials' pointers must read at 2x. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 61, written 2026-12-10): (a) Gap Fill tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
