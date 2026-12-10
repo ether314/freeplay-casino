@@ -6354,3 +6354,12 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Checks: `landscape-check.cjs --ids lobby` at 568 by 320, 667 by 375 and 844 by 390: sideways 0, main action below 0, for each. Lobby only; no game route is in the band.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the queue is empty again. The next set takes a new item from the lane goal; the open Vision items 2 and 3 are in the games lane's files (set 1313 and 1307).
+
+## Set 1317 (2026-12-10): the lobby at phone portrait (390 by 844): measured; parked as a design decision
+- Measured (`lobby390.cjs`, `heroparts.cjs`): the hero card 210 px (139 to 349, with the 3D picture 70 px), the featured "claim" panel 240 px (367 to 607), the progress card (`.pg-card`, features lane) 547 px (693 to 1240), then the filters at 1318 and the first game tile at 1569 px. At 360 by 800 the tile is at 1619 px.
+- Reading: a player scrolls about two screens to reach the first game at phone portrait. This is the same layout question as the desktop stack in the Blocked notes (2026-12-08): the progress card's height, and whether the featured panel sits under the tiles. Both belong to the features lane's cards (`.pg-card`, `.claim`) and to a lobby order decision.
+- Decision (this lane, recorded): not changed here. Shortening the progress card or moving the featured panel changes the features lane's content and the lobby's order, which is more than a layout rule. A cross-lane change would need that lane's agreement on what the card shows at phone size.
+- Measured, not blocked: the phone's tile row itself is fine (291 px tall tiles at 390). Only the distance above them is the question.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Parked item (Blocked, kind 2 with a person's call for the order): the lobby's order at phone portrait. Unblocks: the features lane's progress-card height at phone size, then a lobby order decision (featured panel under the tiles, or a collapsed progress card).
+- Next: the queue is empty. The next set takes a new item from the lane goal.
