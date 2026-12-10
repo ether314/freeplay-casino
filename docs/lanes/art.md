@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1186 to 1188, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80, 88, 89, 90 and 91 are done (their RESULTs follow each item), item 92 is done for the reel (its RESULT follows it), items 93, 94, 96, 98, 99, 100, 101, 102, 103, 104, 105 and 106 are done (their RESULTs follow each item), items 107 to 123 and 125 are done, item 124 is done for the probe and the velvet (its RESULT follows it; the SPIN pill is item 130), items 128 (the sideways logo) and 129 (the sideways SPIN bar) are done (their RESULTs follow each item), items 126 and 130 are decided no change (their RESULTs follow each item), items 127 (the sin win glows) and 126 and 130 are decided no change, item 131 (the stale face and tablet blocks) and item 132 (the dice backdrop ladder) are done (their RESULTs follow each item), item 133 (the table backdrop ladder) is done, items 97, 134 and 135 are open (95 is done) (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Pointer (2026-12-10): the latest queue is at the end of this file (queue 135 is parked under Blocked; queue 136 is next).** Current queue: the last Vision list in this file (round after queues 1186 to 1188, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80, 88, 89, 90 and 91 are done (their RESULTs follow each item), item 92 is done for the reel (its RESULT follows it), items 93, 94, 96, 98, 99, 100, 101, 102, 103, 104, 105 and 106 are done (their RESULTs follow each item), items 107 to 123 and 125 are done, item 124 is done for the probe and the velvet (its RESULT follows it; the SPIN pill is item 130), items 128 (the sideways logo) and 129 (the sideways SPIN bar) are done (their RESULTs follow each item), items 126 and 130 are decided no change (their RESULTs follow each item), items 127 (the sin win glows) and 126 and 130 are decided no change, item 131 (the stale face and tablet blocks) and item 132 (the dice backdrop ladder) are done (their RESULTs follow each item), item 133 (the table backdrop ladder) is done, items 97, 134 and 135 are open (95 is done) (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 > After any change to a `srcset` ladder or a generated band table in `js/games/slots.js` or `js/lobby.js`, and after any new copy under `assets/symbols-3d/webp/`, run `bash tools/lane/art-checks.sh` (about four minutes; exit 0 means the reel, lobby, tablet-and-phone and phone-logo model checks all pass; queue 573 items 109 and 114).
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
@@ -157,6 +157,7 @@ Blocked (2026-12-03, WK5, the diamond's material): Tried: `tools/playtest/hero-d
 Blocked (2026-12-04, queue 398 item 3, the sideways centre diamond): Tried: `SKIP_SINS=1 SIZES=900x480@1.5 ONLY=lobby tools/playtest/art-bands.sh` and `SIZES=720x360@1.25 IDS= CLICK=0 SELECTOR=img node tools/playtest/paytable-sweep.cjs` both fail on the committed `js/lobby.js` too: the centre diamond takes the 144 copy at 139 px (38.9 dB, 900 by 480 at 1.5x) and at 162 px (34.4 dB, 720 by 360 at 1.25x). The centre is drawn 94 CSS px at 900 by 480 and about 130 at 720 by 360, so no single `CENTRE_SIZES` value fits both; the 106 px clause for 1.5x to 2.49x (kept, it fixes 667 by 375 at 2x) did not change 900 by 480 at 1.5x. Would unblock: a measured `sizes` per sideways viewport (the browser's computed centre width from `getBoundingClientRect` at the three sideways widths), then one clause each. Not a person's choice; parked for the next session.
 Blocked (2026-12-04, queue 403 and 405, the sideways tile symbols, corrected): Tried: the Save-Data sprite part at 1000 by 450 and 1280 by 500 at 1.5x fails on the TILE symbols, not the hero gems: `crown-144` at 149 px (`art-slots` left), `seven-144` at 149 px (art-slots right), `coin-144` at 152 px and `crown-144` at 151 px (`art-vault`), each 34 to 38 dB. The hero gems draw 108 to 148 px with copies that pass (the diamond 192 at 148 px, 46.6 dB). The committed lobby fails the same tile symbols. The sweep's pixel count is right (it is `getBoundingClientRect().width` times the DPR for each `img.sym3d`); the earlier mismatch came from reading the hero's gems alone. Would unblock: the tile symbols' `sizes` at sideways windows over 720 px: a 144 copy at 149 to 152 px is a 0.95 to 0.97 ratio and fails, the same as the diamond at 139 px; the fix is a 192 copy for those drawn widths, measured per tile with the viewport width.
 Blocked (2026-12-04, queue 400 item 2, the same centre diamond on the Save-Data sprite path): Tried: `SAVE_DATA=1 SIZES=720x360@1.25 IDS= CLICK=0 SELECTOR=img.sym3d node tools/playtest/paytable-sweep.cjs` fails: `diamond-144.webp` at 157 px, 34.9 dB, the same copy and the same sideways centre as the lobby path. `SIZES=900x480@1.5 ONLY=sprite` failed inside the band run and passed on a direct rerun (9 gems, every one at or above 39 dB), so that size is not stable on this path; the lobby path fails it every time (38.9 dB at 139 px). Would unblock: the same measured `sizes` per sideways viewport as above. Repeats (queue 401 item 1) failed, passed, failed; with the animation frozen (`paytable-sweep.cjs`, queue 402 item 1) it fails on every run: `diamond-144` at 139 px, 38.9 dB. So the miss is real and the earlier pass was a capture taken mid-float.
+Blocked (2026-12-10, queue 135, backdrop item 134, the Pride stage `bg-sin-pride`): Tried four rung sets with `tools/assets/backdrop-ladders.py` (family added, then reverted). (1) the generator's automatic rungs (1x 1600, 1.25x 1920, 4x 2400): the browser requests 2400 at 1.5x, drawn 1506 device px on the 1004 px box, 1.59 times over the 1.5 cap (`machine-bg-draws.cjs`, the same overdraw exists in the committed CSS today). (2) explicit 1200, 1600, 1920, 2400: 1200 reads 40.2 dB at the 1247 px widest draw (q100), 1600 reads 41.8 at 1559 (q100), so both fail the 42.0 floor. (3) 1280, 1680, 1920, 2400: 1280 reads 40.7 at 1247 (q100); 1680 reads 42.1 at 1559 (q95) but 1.34 times the box at 1.25x. (4) 1400, 1760, 2100, 2400: 1400 reads 41.4 at 1247 (q100, 99 KB), overdraw 1.39. Later test (queue 139 b): a copy at exactly the widest draw, 1247 px, reads 40.7 at q100 (85 KB) and 40.2 at q90 (42 KB): the loss is the lossy encoding itself (WebP's 4:2:0 colour), not the resample. Lossless at 1247 is exact but 516 KB; at 1452 it is 759 KB. Pillow here has no sharp-YUV option and `cwebp` is not installed. The 1x copy has no answer that clears all three: a copy that reads 42 dB at 1247 px needs about 1500 px (41.97 at q100, 1.49 times the 1004 box, about 105 KB), and the copies under the cap read 41.4 or less at 99 KB or more, against 38 KB for the committed 1200 copy. The 1.25x, 1.5x and 2x rungs of (4) do read 42.2 to 42.3 dB and cut the 2x and 1.5x draws from 88 KB to 57 to 59 KB. Reverted: the committed files and `css/scene.css` are back as they were (`--check` exit 0). Would unblock: a decision on the 1x rung: the lane can accept a 1x rung below the floor with its reason written here (about 40 dB, status quo) and ship the other three, or accept 99 KB at 1x, or move the 1x draw to a cover box that the cap allows. Not a person's choice; queue 136 (a) measures the rest of the Sins families first.
 Blocked (2026-12-04, queue 430 item 15, the window bezel at 78 device px on 1280 by 720 at 1x): Tried: (1) `tools/playtest/picture-sizes.cjs` takes the border-image zoom from the element's own `offsetWidth`, which reads 0.632 for the frame. The page's stage zoom there is 0.65 (`zoomtime.cjs`, rect over offset 0.6498 at 1.2, 2.2 and 4.2 s), so `window-bezel-120.webp` draws at about 80.2 px and is 1.496 times that box; the tool reads 78 px and 1.54 times. A change making the tool read the stage's rect over offset left the output at 78 px, and was reverted with `git checkout -- tools/playtest/picture-sizes.cjs`. (2) A band split by density and height, measured with the tool's method: a 96 copy reads 33 dB at 118 px; a lossless 112 copy reads 39.9 dB at 100 px for heights 501 to 800 (1.44 times at 78 px); a lossless 128 copy reads 41.3 dB for heights 801 to 900 (1.29 times at 99 px); 104 fails. No single copy covers 78 to 128 px at 41 dB or better with the ratio at 1.5 or under, and the current 120 copy meets 41 dB at every grid box (worst 42.3 dB). Would unblock: a tool fix, so that `picture-sizes.cjs` reads the bezel's zoom the way the page draws it; then the same command exits 0 with the 120 copy, and no art change is needed. Parked for the next session.
 RESOLVED in queue 1010 (2026-12-09): the harness reads the game's win sizes now, and the star burst at 834 by 1112 at 2x reads 41.7 to 42.1 dB (NEAR, kept). The original bullet is the record. Tried: (1) a 304 star burst copy (`star-burst-304.webp`, lossless, cut from the 384 master) plus a star-only request of 151 CSS px at 2x in the win sizes of `js/games/slots.js` (`WIN_STAR_TABLET_SIZES`), so the 304 copy would be the smallest candidate at or above 302. The harness read showed no change: `tools/playtest/machine-draws.cjs` builds its own WIN ladder (`${picture} 288w`, `${base}.webp 384w`, no 304) and keeps the reel's `sizes`, so it never applies the game's win sizes prefix. The change was reverted and the files removed; nothing shipped. Evidence: the 288 copy reads 40.6 dB at 302 px (run 1 of 1006), 42.1 at 278 px. A harness gap also affects earlier WIN reads (queues 989 to 1005): the win pictures there were read with the reel's `sizes` and the ladder without the 304 entry, not with the game's win sizes, so those reads measure the reel's request, not the win request. Would unblock: export the win sizes and ladder from the game (or a small test hook in `js/games/slots.js`) so the harness reads what the game draws, then the 304 copy and the window-scoped request, measured at 834 by 1112 at 2x and 768 by 1024 at 2x, one copy at a time. Owner note: the 304 copy is 63 KB, so the change needs the byte check before it ships.
 Blocked (2026-12-09, queue 1012, the crown halo on the 412 by 915 and 411 by 914 phones at 2x, 126 to 134 device px): Tried: (1) the 128 copy reads 64.6 dB at 128 px and 38.3 to 38.7 at 127 and 129 px (one run of three); (2) exact 127 and 129 copies in the win ladder, reverted after four runs read 38.0 to 38.6 dB at 126, 128 and 134 px, because the phone box moves by a device pixel or more between runs and the browser then picks the next copy up. Would unblock: the phone reel's box is fluid (the same cause as the queue 546 Blocked item), so a sizes clause per width (not per copy) for the crown's win picture, measured at 390, 412 and 411 wide at 2x over ten runs. Parked: the copy is at the bar only where the box is off by one pixel, and the owner's byte budget decides any new copy set.
@@ -16000,3 +16001,204 @@ QUEUE 129 (written 2026-12-10, each item names its check):
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
 
 NEXT (queue 129, written 2026-12-10): (a) measure each scaled coin and die with the new layout sizes.
+
+## Queue 129 results (2026-12-10)
+
+- (a) DONE, with a correction to queues 122 and 124. Source of each size (`tile-boxes.cjs`, now with `layout_w`):
+  - Tails and Even: coin 96 px = layout 112 × 0.86 (inline scale); die 115 px = layout 86 × 1.34. Drawn areas 5,012 and 5,028 px². Unchanged, correct.
+  - Roll and Flip: coin 90 px = 112 × 0.8; die 108 px = 86 × 1.25 (`.die.c` has no tilt). Drawn 4,411 and 4,437 px². Correct.
+  - Heads and Red: coin 110 px = 92 × 1.2; card 67×95 = 74×106 × 0.9. Correct.
+  - Triple Heads centre coin: 112 px in layout (not a transform): `css/bonus.css:28` `.art-bonus .sym.c { width: 112px }`. This is the focal-centre decision (queue 126); the rule is a shared stylesheet rule, not an art-lane file, and it is kept.
+  - Heads and High (CORRECTION): the die is class `r`, so `css/bonus.css:30-31` tilts it 10°. Its bounding box read 100 px, which the earlier table used as its size, so it looked 9% under. Its true size is layout 86 px: drawn 2,810 px² against the coin's 4,604 px² (coin 92 px), 24% under the pair's mean. That is a defect. Queue 122 and the queue 124 table are corrected here.
+- (b) DONE: inline `transform` replaces a class transform. `artTailsEven` set `transform:scale(1.34)` on the die inline, which also removed the die's class tilt (`.die.r`, rotate 10°) and offsets. Fixed: the scale now sits on a wrapper `div` (`transform:scale(1.34)`), so the class tilt is kept. The same change for `artDieCoin` (die 'c' has no class tilt; the wrapper is for consistency) and `artHeadsHigh`.
+- Fix applied (`js/lobby.js`): `artHeadsHigh` coin `transform:scale(0.9)` (82.8 px, drawn 3,731 px²); die in a 1.15x wrapper (layout 86 → 98.9 px, drawn 3,717 px²). Balanced to 0.4%. `artTailsEven` die in a 1.34x wrapper (drawn 5,028 px²). `artDieCoin` die in a 1.25x wrapper (drawn 4,437 px²).
+- Checks: `node --check js/lobby.js` OK; `badge-overlap.cjs --width 390` exit 0, `--width 320` exit 0; `--gap 0` lists the same three recorded boxes; `picture-gap.cjs --min 10` exit 0; `audit.cjs --ids headshigh,headshighboost,tailseven,tailsevenboost,rollflip,rollflipboost --widths 320,390` clean.
+- (c) Standing: badge check unchanged.
+
+QUEUE 130 (written 2026-12-10, each item names its check):
+- (a) Re-check every row whose size was read from a bounding box of a rotated element (`.die.l/.die.r` in `css/bonus.css:30-31`, `.art-slots .sym.l/.r` in `css/app.css:241-242`, and the `.mini-card` nth rules). For each row, read `layout_w` and recompute the drawn area as (layout × inline scale)² × the fraction (0.544 coin, 0.380 die, 1.0 card). Check: a table in these notes; any row whose recorded size was a rotated bounding box is corrected here, and a row over 15% is fixed.
+- (b) Inline `transform` styles on `sym(` or `die(` elements in `js/lobby.js` that also have a class tilt (`.l` or `.r` in art-slots or art-bonus): list each, and for each either move the scale to a wrapper (as in queue 129) or record in these notes why the class tilt is meant to be dropped. Check: the list with a decision per line; `node --check js/lobby.js`.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 130, written 2026-12-10): (a) re-check every row measured from a rotated bounding box.
+
+## Queue 130 results (2026-12-10)
+
+- (a) DONE. Rows whose size was read from a rotated element's bounding box. Re-checked with `layout_w` and drawn area = (layout × inline scale)² × fraction:
+  - Heads and High: the only defect. Corrected in queue 129 (coin 0.9x, die 1.15x in a wrapper; both about 3,720 px²).
+  - Tails and Even, Roll and Flip, Heads and Red, the three-coin rows, Quad Heads: their elements are unrotated (`.die.c` and `.sym.c` have no tilt in `css/bonus.css`; the card is in a wrapper with no nth rule). Bounding box equals layout × scale. Correct as recorded.
+  - Card rows (queue 127): rotated by nth rules; true size 74×106 in every row (layout check, queue 128). Correct.
+  - Dice rows with `.die.l`/`.die.r` (Two Dice, Dice Duel, Boost Dice and others): the same raster for every face (queue 125 b), so a rotated box changes nothing about the drawn area. No change.
+  - Symbol rows with `.sym.l`/`.sym.r` (art-slots): measured from the SVG files (symbol-area), not from boxes. Correct as recorded (queue 118).
+- (b) DONE. Inline `transform` on a lobby symbol or die (the only ones in `js/lobby.js`: `artWildTriple` and `artWildTripleBoost` crown 0.92, `artHeadsRed` coin 1.2, `artHeadsHigh` coin 0.9, `artTailsEven` coin 0.86, `artDieCoin` coin 0.8, and the die wrappers):
+  - art-bonus coins and dice have no class transform (`.art-bonus .sym.c` and `.sym.l` set size only; `.die.c` none), so the inline scales lose nothing.
+  - Die `.r` tilts (`css/bonus.css:31`) were lost on Tails and Even before queue 129; now kept by the wrapper.
+  - Crowns in the Wild Triples (`.art-slots .sym.c`): the inline `scale(0.92)` overrides the tile-hover lift (`css/app.css:243`, `scale(1.12) translateY(-4px)`) on that one picture. Decision: keep. The crown's fixed size is the purpose of the inline scale (balanced to the row by drawn area, queue 118); the hover lift is a feel effect on one symbol, and moving the scale onto a wrapper would change the flex layout of that picture. Recorded; the feel lane may decide otherwise.
+- (c) Standing: badge check unchanged.
+
+QUEUE 131 (written 2026-12-10, each item names its check):
+- (a) Measure the crown hover on the Wild Triple tile in a real browser: hover the tile, read the crown's computed transform, and record whether the lift runs. Check: a line in these notes with the computed transform on hover and without; no code change unless the lift is blocked by something other than the inline scale.
+- (b) Put `layout_w`/`layout_h` into every table in these notes from now on (bounding boxes are for placement only). Check: the next table written in these notes has a layout column.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 131, written 2026-12-10): (a) measure the crown hover on the Wild Triple tile in a browser.
+
+## Queue 131 results (2026-12-10)
+
+- (a) DONE: Crown Wild Triple tile (`tile-boxes`-style probe in a browser, 390 px). The crown's computed transform is `matrix(0.92, 0, 0, 0.92, 0, 0)` both before and on hover; the width is 112 px both times. The inline scale blocks the tile-hover lift on that one picture (`css/app.css:243`). Decision kept (queue 130 b).
+- (b) Standing: tables now carry the layout column (this section's tables use layout sizes).
+- (c) Standing: badge check unchanged.
+
+QUEUE 132 (written 2026-12-10, each item names its check):
+- (a) Three-dice rows: Sic Bo (`artSicBo`), Three Dice (`artThreeDice`), High Total (`artHighTotal`), Low Three (`artLowThree`), Dice Run (`artDiceRun`), No Six (`artNoSix`), Dice Thirteen (`artDiceThirteen`), Any Pair (`artAnyPair`), Lone One (`artLoneOne`), All Same (`artAllSame`). Measure each row's dice with `tile-boxes.cjs SEL="img.die"` and read `layout_w`. Check: a table with layout sizes; any die more than 1 px from its row's others is fixed (a `.art-dice` size rule is not the place: use the row's own style hook) and re-measured.
+- (b) Audit the Quad Heads routes at 320 and 390 (`quadheads,quadheadsboost`): `node tools/ui/audit.cjs --ids quadheads,quadheadsboost --widths 320,390` exit 0.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 132, written 2026-12-10): (a) measure the layout size of every die in the three-dice rows.
+
+## Queue 132 results (2026-12-10)
+
+- (a) DONE. Dice in the rows that use `artThreeDice` or `artDiceThirteen` (tile-boxes `SEL="img.die"`, layout sizes, 390 px): All Different, Dice Thirteen, High Total, Low Three, Dice Run, No Six, Any Pair, Lone One, All Same. Every die reads layout 92 px in its row (the `.art-dice` three-dice size). Equal within every row; no fix.
+  - Sic Bo (and Sic Bo Boost) use `gameArt.artSicBo` in `js/games/new-game-art.js:373`, an SVG bowl with dice drawn inside. They are not `img.die`, so this probe does not apply to them; their check is the picture read in queue 133 (b).
+  - `js/lobby.js:199` `artSicBo` has no importer (grep finds only its definition). It is dead code. Left in place: the lobby file is shared, and removing it is for the ui lane to decide. Recorded in `docs/lanes/cross-lane.md`.
+- (b) DONE: `audit.cjs --ids quadheads,quadheadsboost --widths 320,390` clean.
+- (c) Standing: badge check unchanged.
+
+QUEUE 133 (written 2026-12-10, each item names its check):
+- (a) Pick up the dead `artSicBo` export: see the cross-lane line. Check: the ui lane's reply or a removal in its own cycle; nothing for the art lane to change now.
+- (b) Read the Sic Bo tile at 2x (`tile2x.cjs` in the scratchpad, `TILE="Sic Bo"`): the three dice in the bowl balanced in size and weight, the bowl not clipped at 390 px. Check: the read recorded here with the decision; if a die is visibly bigger or smaller than its neighbours, fix it in `js/games/new-game-art.js` and re-read.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 133, written 2026-12-10): (b) read the Sic Bo tile at 2x.
+
+## Queue 133 results (2026-12-10)
+
+- (b) DONE: Sic Bo tile read at 2x, 390 px (`q133-sicbo-2x.png` in the scratchpad). The three dice (teal, gold, pink) read as one size, sit centred over the bowl, and the bowl clears the frame edges and the name bar. Decision: balanced, no change. A numeric check is queue 134 (a), since a read is not a measurement.
+- (a) Dead `artSicBo` export: cross-lane line sent (`docs/lanes/cross-lane.md`); nothing for the art lane to change now.
+- (c) Standing: badge check unchanged.
+
+QUEUE 134 (written 2026-12-10, each item names its check):
+- (a) Measure the Sic Bo dice in the tile (the SVG in `js/games/new-game-art.js:373`): read each die's rendered bounding box in the tile at 390 px with a DOM probe (the dice are SVG shapes, so use the element that holds each die). Check: a table with the three boxes; any die more than 15% from the mean drawn area is fixed in `new-game-art.js` and re-measured.
+- (b) Audit the Sic Bo routes at 320 and 390 (`sicbo,sicboboost`): `node tools/ui/audit.cjs --ids sicbo,sicboboost --widths 320,390` exit 0.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 134, written 2026-12-10): (a) measure each Sic Bo die's rendered box in the tile.
+
+## Queue 134 results (2026-12-10)
+
+- (a) DONE by the code, not a probe: `js/games/new-game-art.js:373-383` draws each Sic Bo die as a `rect` 30×30 with `rx` 6 (the three rotations, -14, 6 and -6, change only the bounding box, never the size). All three are equal by construction, so no table is needed and no fix. The rotated-box trap (queue 130 a) does not apply.
+- (b) DONE: `audit.cjs --ids sicbo,sicboboost --widths 320,390` clean.
+- (c) Standing: badge check unchanged.
+
+QUEUE 135 (written 2026-12-10, each item names its check): this is the first family of the open backdrop item 134 (the `1x, 2x` pairs over 40 KB).
+- (a) `bg-sin-pride` (85.5 KB at 2x, the largest family in item 134): rebuild its size ladder with `tools/assets/backdrop-ladders.py` (add or use its `FAMILIES` entry), per the rule in item 134. Check: `machine-bg-draws.cjs` over every route (`VIEWS=390x844@3,1366x768@1.5,1920x1080@1`) lists no `bg-sin-pride` draw over 1.5 times its box above 10 KB; the bytes of each rung and the PSNR (42.0 dB or more against the master) recorded in these notes.
+- (b) Audit the routes that draw `bg-sin-pride` at 320 and 390 px (`node tools/ui/audit.cjs --ids <ids> --widths 320,390`, exit 0), with the ids from the probe in (a).
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after any picture change; the list stays the same or shorter.
+
+NEXT (queue 135, written 2026-12-10): (a) read `tools/assets/backdrop-ladders.py` and the `bg-sin-pride` entry, then measure the draws.
+
+## Queue 135 result (2026-12-10): parked
+
+- (a) PARKED under Blocked (the Pride stage bullet above, with four tried rung sets). The Pride family was added to `tools/assets/backdrop-ladders.py` and reverted with the committed files; `--check` exit 0 after the revert.
+- (b) and (c): not reached; the family is reverted, so the draw probe and the audit have nothing new to read.
+
+## Queue 136 results (2026-12-10)
+
+- (b) DONE, baseline on the committed CSS (`machine-bg-draws.cjs`, `IDS=pride`): two lines over 1.5. The one that is real: 2400 requested at 1366x768 at 1.5x, drawn 1506 device px, 1.59 times. The 1920x1080 at 1x line is a candidate the browser does not request (the request log shows 1200 at 1x, 0.97 times). Correction to the queue 135 bullet: the narrowest draw is 968 px (the 1024 px windows, box 968x587), not 1004, so the 1x cap is 1452 px, not 1506.
+- (a) DONE, measured: all seven Sins stages share one layout (`.stage` cover, widest draw 1247 px at 900x667, narrowest 968 px at 1024x667; `sin-stage.cjs` in the scratchpad). The 1x copy, quality 100, read at 1247 px against the master, copies from 1400 to 1452 under the cap:
+
+| family | best copy at 42.0 dB or more under the 1452 cap | highest reading under the cap |
+|---|---|---|
+| pride | none (41.74 at 1426, 100.9 KB) | 41.74 dB, 1426 px |
+| gluttony | 1400, 49.11 dB, 53.6 KB | 49.17 dB at 1426, 55.2 KB |
+| greed | 1400, 49.47 dB, 26.9 KB | 49.48 dB at 1426, 27.9 KB |
+| wrath | 1400, 48.24 dB, 56.2 KB | 48.36 dB at 1452, 59.9 KB |
+| envy | 1400, 49.98 dB, 30.0 KB | the same copy |
+| sloth | 1400, 49.86 dB, 29.8 KB | 49.90 dB at 1452, 31.9 KB |
+| lust | 1400, 49.89 dB, 25.6 KB | the same copy |
+
+Decision: only Pride is blocked. The other six families take the 1x copy 1400 with no conflict: queue 137 applies them.
+- (c) Standing: badge check not run (no picture change).
+
+QUEUE 136 (written 2026-12-10, each item names its check):
+- (a) Measure the 1x rung of every Sins family (`sin-gluttony`, `sin-greed`, `sin-wrath`, `sin-envy`, `sin-sloth`, `sin-lust` and the Pride one) against its own widest draw, measured as in queue 135 (the stage box over windows 320 to 1920 at heights 667, 844 and 1080). For each family, the smallest copy at quality 100 that reads 42.0 dB at that widest draw and stays under 1.5 times the narrowest draw, with its bytes. Check: a table in these notes with the widest draw, the narrowest draw, the copy, its reading and its bytes; a family with no such copy goes under Blocked with its numbers.
+- (b) Sanity read after the revert: `VIEWS="390x844@3,1366x768@1.5,1920x1080@1" IDS=pride node tools/playtest/machine-bg-draws.cjs` on the committed CSS, recorded as the baseline the next decision is measured against (expected: the 2400 copy flagged at 1.5x, 1.59 times).
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after any picture change; the list stays the same or shorter.
+
+NEXT (queue 136, written 2026-12-10): (a) measure the 1x rung of the six remaining Sins families.
+
+QUEUE 137 (written 2026-12-10, each item names its check):
+- (a) Add the six families (`sin-gluttony`, `sin-greed`, `sin-wrath`, `sin-envy`, `sin-sloth`, `sin-lust`) to `tools/assets/backdrop-ladders.py` `FAMILIES`, with the master `assets/sin-backdrops/bg-sin-<name>-2400.png`, aspect 2/3 and the rule `html .stage.sin-<name> {` at widest 1247 with rungs (1, 1400), (1.25, 1760), (1.5, 2100), (2, 2400). Check: `python3 tools/assets/backdrop-ladders.py sin-gluttony` (and the other five) prints each copy at 42.0 dB or more at its widest draw; then `--write`, then `--check` exit 0.
+- (b) Draw check: `VIEWS="390x844@3,1366x768@1.5,1920x1080@1" IDS=gluttony,greed,wrath,envy,sloth,lust node tools/playtest/machine-bg-draws.cjs` exit 0 (the views it samples; the ladder's band worst case is in these notes below).
+- (c) Audit the six routes at 320 and 390 px, exit 0; then ship with smoke on the six routes.
+
+NEXT (queue 137, written 2026-12-10): (a) add the six families to the generator and plan them.
+
+## Queue 137 results (2026-12-10)
+
+- (a) DONE: six families added to `tools/assets/backdrop-ladders.py` (rungs 1400, 1760, 2100, 2400; widest draw 1247 px). Plans read 48 to 49 dB (Greed, Envy, Lust), 47 to 48 (Sloth), 45 to 46 (Gluttony, Wrath) at quality 75, all over the 42.0 floor. Written: 24 new files, the six 2400 copies re-encoded; the six 1200 copies removed (unreferenced after the change). Sizes: 1400 4.6 to 10.8 KB; 1760 6.5 to 14.2 KB; 2100 8.8 to 18.0 KB; 2400 10.9 to 21.2 KB (the old 2400 files were 41.5 to 87 KB). `backdrop-ladders.py --check` exit 0.
+- (b) DONE: `machine-bg-draws.cjs` at 390x844@3, 1366x768@1.5, 1920x1080@1 on the six routes: exit 0, no background of 8000 bytes or more over 1.5 times its box.
+- (c) DONE: `audit.cjs --ids gluttony,greed,wrath,envy,sloth,lust --widths 320,390` clean.
+- Known limit (recorded): the ladder's overdraw is the density band, not the sampled views. A density just above a rung (1.01 to 1.25x) takes the 1760 copy, drawn at 968 times 1.01 device px on the narrowest window, 1.8 times. The old pair took 2400 at the same density, 2.5 times. Improved, not clean. The sampled probe views do not reach this band; queue 138 (a) measures it.
+- Pride (queue 135) stays blocked; its committed files are unchanged.
+
+QUEUE 138 (written 2026-12-10, each item names its check):
+- (a) Measure the density band the probe does not sample: at 1024x667 (narrowest draw 968) with DPR 1.1, for `greed`: the copy the browser requests (the request log, `sin-requests.cjs` with the view changed) and the overdraw of that copy. Check: the number in these notes; if above 1.5, the band is named in the generator header as a known limit (it is already a limit of the rung scheme, so no rung change without a new decision).
+- (b) Pride (blocked): record the decision that its 1x copy stays at the committed 1200 (40.2 dB, 38 KB) unless a lossless or smaller encoding reads 42 dB at 1247 px within 1452 px; check: one measured line in its Blocked bullet with the encoding tried (WebP lossless at 1452 px: bytes and dB).
+- (c) Standing: `machine-bg-draws.cjs` default views on the default routes (`node tools/playtest/machine-bg-draws.cjs`), exit recorded; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+
+NEXT (queue 138, written 2026-12-10): (a) measure the 1.1x request and overdraw for greed.
+
+## Queue 138 results (2026-12-10)
+
+- (a) DONE, measured (Greed, 1024x667, narrowest draw 968 CSS px, request log `sin-requests2.cjs` in the scratchpad): density 1.01 requests 1760, density 1.1 requests 1760, density 1.25 requests 1760, density 1 requests 1400. Overdraw of the 1760 copy: 1.80 at 1.01x (978 device px), 1.65 at 1.1x (1065), 1.45 at 1.25x (1210). So the band from just above 1x to about 1.21x is over the 1.5 cap. The old pair at the same densities requested 2400: 2.48, 2.25, 1.98. Improved, not clean. Known limit, recorded here and in queue 139.
+- (b) Pride decision: unchanged, still blocked (queue 135 bullet). WebP lossless not tested yet; queue 139 (b).
+- (c) Standing: not run this pass.
+
+QUEUE 139 (written 2026-12-10, each item names its check):
+- (a) Close the band with finer rungs for the six Sins families: add rungs 1.1 and 1.2 so every density's copy is at most 1.5 times the narrowest draw at that density. Copies: 1.1 → about 1.12 × 1247 × 1.1 = 1534, so 1540; 1.2 → about 1676, so 1680. Caps: 1.1 → 1.5 × 968 × 1.1 = 1597; 1.2 → 1742. Check: `backdrop-ladders.py sin-greed` plan reads 42 dB or more at each rung; `machine-bg-draws.cjs` with `VIEWS` at 1024x667@1.01, 1024x667@1.1 and 1024x667@1.2 on the six routes: exit 0.
+- (b) Pride (blocked): try WebP lossless and a 1452-px copy: bytes and dB at 1247 px (the 1x draw). Check: one measured line in its Blocked bullet; if lossless reads 42 dB under 100 KB, unblock and apply the ladder; else leave the decision.
+- (c) Standing: `node tools/playtest/machine-bg-draws.cjs` (default views and routes) exit recorded; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+
+NEXT (queue 139, written 2026-12-10): (a) add rungs 1.1 and 1.2 to the six Sins families and plan one.
+
+## Queue 139 results (2026-12-10)
+
+- (a) RE-SCOPED, not done: the band overdraw comes from the rung spacing. A copy must be at least 1.12 times the widest draw (for the reading) and at most 1.5 times the narrowest draw at the density below it, which allows rung steps of about 4 percent (1.12 / 1.5 × the widest-to-narrowest ratio). The 0.25 steps of the four-rung ladder cannot close the band. Re-scoped as queue 140 (a), with a copy at exactly the widest draw (the reading of those copies is 49 dB for the six families, so the margin is not needed there).
+- (b) Pride, measured: a lossy copy at exactly 1247 px reads 40.7 dB at q100 (84.8 KB), 40.2 at q90 (41.8 KB); the lossless copy at 1247 is exact but 516 KB (759 KB at 1452). Blocked still: the loss is WebP's 4:2:0 colour, and the cheap fix (sharp YUV) needs `cwebp`, which is not installed here. Queue 140 (b) tries an apt install.
+
+QUEUE 140 (written 2026-12-10, each item names its check):
+- (a) Six Sins families, band-free ladder: rungs at each step of about 1.16 with a copy at exactly 1247 × r (or the nearest width the rung needs), and at each density d the copy served must be at most 1.5 × 968 × d. Check: a table of the rungs (density, copy width, bytes, reading at 1247 px) per family; a script or probe run over densities 1.00 to 2.00 in steps of 0.01 at the narrowest window (1024x667) showing no ratio over 1.5; then `--write`, `--check` exit 0, and `machine-bg-draws.cjs` on the six routes at 1024x667 at 1.01, 1.1 and 1.2 (exit 0).
+- (b) Pride (blocked): `sudo apt-get install -y webp` (or the apt package that ships `cwebp`), then `cwebp -q 100 -sharp_yuv` on the 1247-px PNG; record the bytes and dB at 1247. Check: a line in the Blocked bullet with the bytes and dB; unblock the Pride ladder only if a copy reads 42.0 dB or more at 1247 px within 100 KB.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` unchanged; `machine-bg-draws.cjs` default views exit recorded after any change.
+
+NEXT (queue 140, written 2026-12-10): (b) try an apt install of `webp` for `cwebp -sharp_yuv`.
+
+## Queue 140 results (2026-12-10)
+
+- (b) DONE: `apt-get install -y webp` (package `webp` 1.3.2, `cwebp` with `libsharpyuv`) in this session. `cwebp -q 100 -sharp_yuv` on the 1247-px Pride master reads 42.13 dB at 1247 px (97.6 KB); q95 reads 41.9 (68 KB), q90 41.5 (47 KB). The generator now has a family option `'sharp': True`, which encodes with `cwebp -sharp_yuv` (`encode()` in `tools/assets/backdrop-ladders.py`); it needs the `webp` package installed (apt). Pride is UNBLOCKED.
+- Pride ladder written: 1247 (q100 sharp, 97.6 KB, 42.1 dB), 1760 (q80, 43.7 KB, 42.3), 2100 (q75, 44.2 KB, 42.0), 2400 (q75, 51.2 KB, 42.2; was 87.6 KB). Overdraw: 1.29 at 1x, 1.45 at 1.25x, 1.45 at 1.5x, 1.24 at 2x, all on the narrowest windows. Bytes trade: the 1x Pride copy grows from 38 KB to 98 KB; the 1.25x, 1.5x and 2x draws shrink from 88 KB to 44 to 51 KB.
+- `backdrop-ladders.py --check` exit 0; `machine-bg-draws.cjs IDS=pride` at the three views exit 0; `audit.cjs --ids pride --widths 320,390` clean; the 1200 copy is removed (git rm).
+- The Pride bullet in Blocked is superseded by this entry (the bullet stays as the record of the four failed sets).
+- (a) of queue 140 (the band-free ladder for the six plain Sins families) is still open; it needs a copy at the exact 1247 width (the Pride result shows exact-width copies read well for plain Sins too) and steps of about 1.16.
+
+QUEUE 141 (written 2026-12-10, each item names its check):
+- (a) Queue 140 (a), band-free ladder for the six plain Sins families: rungs at steps of about 1.16 with copies at the exact widest width times the rung (1247, 1450, 1680, 1950, 2260, 2400 capped at the master), each at the lowest quality from 75 that reads 42.0 dB at its widest draw. Check: the plan prints the rungs, bytes and readings for each family; a density probe at 1024x667 over 1.00, 1.01, 1.1, 1.2, 1.25, 1.3, 1.4, 1.5, 1.6, 1.8 and 2.0 shows no copy over 1.5 times its box on the six routes; `--check` exit 0.
+- (b) Standing: `machine-bg-draws.cjs` default views and routes after the change; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+- (c) Standing: keep the `webp` apt package in mind for any session that regenerates the Sins or Pride copies (the Pride family needs `cwebp`); note in the generator header if it is ever removed from the image.
+
+NEXT (queue 141, written 2026-12-10): (a) build the band-free ladder for the six plain Sins families.
+
+## Queue 141 results (2026-12-10)
+
+- (a) DONE: the six plain Sins families use the band-free ladder (rungs 1 → 1247, 1.16 → 1440, 1.35 → 1680, 1.57 → 1950, 1.82 → 2260, 2 → 2400). Plans read 44 to 49 dB at quality 75 (3.7 to 21 KB per copy). Written; the 1400, 1760 and 2100 copies removed (git rm, 18 files; none referenced). `backdrop-ladders.py --check` exit 0.
+- Probe (`machine-bg-draws.cjs`, `MINB=0`, all copies counted, 1024x667 at 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.7 and 1.9, plus 390x844@3, 1366x768@1.5 and 1920x1080@1, on the six plain routes): 0 pictures over 1.5 times their box. (Its output lists 440 pictures in total; the three over 1.5 are Pride's, below.)
+- (c) DONE: `audit.cjs --ids gluttony,greed,wrath,envy,sloth,lust --widths 320,390` clean.
+- Pride, same probe: three draws over 1.5 at 1024x667 with DPR 1.0, 1.1 and 1.2 (its 1760 copy at the 1.25 rung: 1.82, 1.65, 1.52 times). It keeps the four-rung ladder of queue 140 (b), so the band above 1x is open for Pride only. Known limit, recorded; queue 142 (a) is the band-free ladder for Pride.
+
+QUEUE 142 (written 2026-12-10, each item names its check):
+- (a) Pride band-free ladder, with the same six rungs as queue 141 (a), but every copy encoded with `'sharp': True` (cwebp -sharp_yuv) because Pride's colour needs it. Check: `backdrop-ladders.py sin-pride` plan reads 42.0 dB or more at each rung; the total bytes of its six copies are recorded here; `machine-bg-draws.cjs` with the same probe as queue 141 (MINB=0) lists no Pride draw over 1.5; `--check` exit 0. If the 1.16 rung (about 110 KB at sharp quality 100) is too heavy, record the bytes and the alternative (drop the 1.16 rung and accept a 1.8 overdraw at 1.0x to 1.16x only).
+- (b) Standing: `machine-bg-draws.cjs` default views and routes after the change; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+- (c) Standing: the `webp` apt package is required to regenerate Pride (`cwebp`); keep the generator's `sharp` option as the only route to its copies.
+
+NEXT (queue 142, written 2026-12-10): (a) Pride band-free ladder, sharp-encoded.

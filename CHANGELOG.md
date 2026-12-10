@@ -1,3 +1,26 @@
+## Art lane: the six plain Sins stages load one of six copies that fits the screen density
+
+Gluttony, Greed, Wrath, Envy, Sloth and Lust now have six density copies (1247, 1440, 1680, 1950, 2260 and 2400 px), each about 4 to 21 KB. At every density from 1x to 2x the copy drawn is at most 1.5 times the box it fills, on the narrowest window. The previous four copies drew up to 2.5 times the box between a 1x and a 1.25x screen.
+
+## Art lane: the Pride stage backdrop has a 1x copy with sharp colour, and the Sins stages load smaller pictures
+
+All seven Sins stages now have four density copies (1247 or 1400, 1760, 2100 and 2400 px). The 2x and 3x phones load about 44 to 59 KB for Pride and Greed-sized pictures instead of 42 to 88 KB. A 1x desktop loads the 1400 copy (5 to 11 KB) for the six plain Sins, and 98 KB for Pride, which had to be encoded with sharp colour to pass the quality bar (it was 38 KB before).
+
+## Art lane: the Sins stage backdrops load smaller pictures on every screen density
+
+Each of the six Sins stages (Gluttony, Greed, Wrath, Envy, Sloth, Lust) now has four copies, 1400, 1760, 2100 and 2400 px, in place of the old 1200 and 2400 pair. A 2x or 3x phone loads the 2400 copy at about 10 to 21 KB instead of 42 to 88 KB; a 1x desktop loads 1400 (5 to 11 KB). Pride keeps its committed files: its 1x copy cannot read as clear as the others under the same size limit (see the notes).
+
+## UI lane: the header's sound button and its more button sit 8px apart
+
+On a desktop-sized screen, the sound button and the more button (the music, effects and volume menu) in the header were 6px apart, so a mouse click could land on the wrong one. They now sit 8px apart, the same spacing as the phone layouts.
+
+## Games lane: new game Bead String and Bead String Boost
+
+Twelve two-color beads are threaded onto a necklace one at a time. The game finds how symmetric it is: its period (the smallest turn that leaves the pattern unchanged) and whether it can also be flipped onto itself, and draws the mirror axes in gold. The pair pays; a plain necklace is the commonest result and all one color is the 1-in-2,048 jackpot. 96.0000% exact over all 4,096 strings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a plain necklace). The simulator checks the counts three other ways: Möbius inversion, dihedral orbits and per-reflection fixed counts.
+## Art lane: Heads and High balances its coin and die
+
+The die in Heads and High was drawn about a quarter smaller than its coin (its tilt had hidden the true size in the first measurement). The coin is now a little smaller and the die a little larger, so the two share the picture about evenly. Tails and Even and Roll and Flip keep their sizes; their dice now sit in a scaled wrapper, so each die keeps its tilt.
+
 ## Art lane: card tables, the roulette grid and the higher-or-lower slots load 30 to 44 KB less backdrop
 
 The table backdrop (the felt of every card game, the roulette grid, the card slots of the higher-or-lower games and the lobby's card tiles) was a `1x, 2x` pair, so any display above 1x took the 45 KB 2400 picture, even for a 110 by 160 card slot. Each density now has its own copy at quality 75: an Ace Hunt slot loads 0.7 to 2.8 KB, a felt or the roulette grid 4.2 KB at 1x, 8.4 KB at 1.5x and 12.6 KB at 2x and 3x, and the 2400 itself is 12.9 KB. Every copy reads 46 dB or better against the render, and the pages look the same (43 to 50 dB between new and old screenshots).
