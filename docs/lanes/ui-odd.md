@@ -6679,3 +6679,42 @@ These are the lane's calls, made so the next session does not repeat the failed 
 ## Set 1355 (2026-12-10): Vision 1 checked: the Dice height limit is unchanged on main
 - `css/dice.css` line 67 still reads `(max-width: 560px) and (max-height: 900px)`. The games lane's recent dice.css commits (dc0cf497, 2dd61d95) touched the label rule, not the height limit. Vision 1 stays parked, and the 412 by 915 Dice fold remains open for the games lane.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1357 (2026-12-10): Vision 4 and 5 done; six new games from the games lane fixed (UI-O1357-1)
+- Vision 4, the lobby at 412 by 915 (`lobby412.cjs`): hero bottom 607, filters 1258, first tile 1509 px (390 by 844: 1569). Recorded; no change.
+- Vision 5, the full 568 by 320 run after merging main: 26 below. Six were new, all from the games lane: Code Breaker and its boost (Deal 408 and 425 px), Magic Square and its boost (384 and 401 px), Subset Sum and its boost (408 px each).
+- Change (UI-O1357-1, app.css, end of file): the two-column arrangement of Latin Check (UI-O1326-1), for the three base classes (boosts share them): the head across both columns, the bet panel at the top of the right column at 88 percent zoom, the message under it, the rest on the left.
+- Checks: landscape-check 568 by 320 and 667 by 375 on the six routes: 0 below, sideways 0. Audit at 320 and 390 on the six routes: clean. Full 568 by 320 run after the change: 20 below, the baseline (359 screens, sideways 0). The report is refreshed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1358 (2026-12-10): the two other landscape heights on the merged tree: 15 below each, the known set
+- 667 by 375: 361 screens, 15 below, sideways 0, Close out of reach 0. 844 by 390: 361 screens, 15 below, sideways 0, Close out of reach 0.
+- Both lists are the known set (stage art, the sins group, gem and vault, Lottery). The three games added in set 1357 do not fold at either height.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1359 (2026-12-10): the new games (Code Breaker, Magic Square, Subset Sum and their boosts) pass the same checks as Latin Check
+- name-check, title-check, return-text (screen; no Paytable control on these routes), dialog-widows (12 dialogs, 0 one-word last lines), text-widows (2226 paragraphs and titles, 0), focus-return at 390 by 844 (12 dialogs, focus returned each time), keyboard (6 screens) and contrast at 390 and 1280 (12 screens): all clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1360 (2026-12-10): the 360 by 800 portrait fold on the merged tree: 6 folds, no new route
+- 360 routes, 359 action buttons measured, 6 folds: gem3d, gemhd, lottery, vaultrush (the stage art and Lottery, decided), play-money (the lobby's own page), and vaultboost (near the fold line; it flips between runs, as set 1352 recorded). The three new games (set 1357) do not fold at 360 by 800.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1361 (2026-12-10): Dice and its boost at 412 by 915: fixed by a one-line change in the games lane's dice.css (cross-lane)
+- Change: `css/dice.css` line 67, the phone block's height limit, from `max-height: 900px` to `940px`. The block only names `.game.dice` selectors, so it reaches Dice and Dice Boost and no other route. This is a new mechanism (the earlier attempts were overrides in app.css, set 1353), so it is not a third attempt at the same fix.
+- Measured: `fold-check --width 412 --height 915 --ids dice,boostdice`: 0 folds (from 1044 px). `--width 360 --height 800` and `--width 390 --height 844`: 0 folds on both. Audit at 320, 360 and 390 on dice and boostdice: clean.
+- Full 412 by 915 fold: 360 routes, 5 folds (from 7): baccarat and its boost (1010 px), diceduel and its boost (923 px), lottery (924 px). Those are the next items, each on its own rule.
+- Cross-lane: logged in docs/lanes/cross-lane.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1362 (2026-12-10): Dice Duel and its boost at 412 by 915: fixed (UI-O1362-1)
+- Change: the Dice Duel phone block in app.css (line 277, `.game.diceduel` selectors only) now runs to 940 px high instead of 900, the same change as set 1361 for Dice.
+- Measured: `fold-check` at 412 by 915, 390 by 844 and 360 by 800 on diceduel and diceduelboost: 0 folds (from 923 px at 412). Audit at 320, 360 and 390: clean.
+- Full 412 by 915 fold after this: Baccarat and its boost (1010 px) and Lottery (924 px) are the remaining folds at that size.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1363 (2026-12-10): Baccarat and its boost at 412 by 915: fixed (UI-O1363-1); the 412 by 915 fold is now Lottery only
+- Change: a 0.9 zoom on Baccarat and its boost in the band portrait, 381 to 420 px wide, 880 to 940 px high (app.css, end of file). The 390 by 844 layout is outside that band.
+- Measured: Baccarat and its boost at 412 by 915: 0 folds (from 1010 px). At 390 by 844: 0 folds (unchanged). Audit at 390 and 412: clean.
+- Full 412 by 915 fold: 360 routes, 359 action buttons measured, 1 fold: Lottery (924 px), the decided scroll (set 1329).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

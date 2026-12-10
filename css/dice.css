@@ -64,7 +64,7 @@
 /* UI-V81-decide: Dice's Roll folded at 390 by 844 (1046 px). On a short phone the chips and the Roll button are a little smaller (tap targets stay 44 px or more), this screen only */
 /* UI-W30-2: the Roll button is 180 px below the fold at 390 by 844. Measured blocks: the readout is two rows (159 px) with a lone third tile;
    three tiles in one row, the felt and the Roll button tighter. */
-@media (max-width: 560px) and (max-height: 900px) { .game.dice .chip { width: 48px; height: 48px; font-size: 13px; } .game.dice .bet-line > .btn-primary { min-height: 48px; padding-top: 12px; padding-bottom: 12px; }
+@media (max-width: 560px) and (max-height: 940px) { .game.dice .chip { width: 48px; height: 48px; font-size: 13px; } .game.dice .bet-line > .btn-primary { min-height: 48px; padding-top: 12px; padding-bottom: 12px; }
   body .game.dice .dice-readout { grid-template-columns: repeat(3, 1fr); gap: 6px; } body .game.dice .dice-readout > .dice-stat:last-child:nth-child(odd) { grid-column: auto; }
   .game.dice .dice-stat { padding: 4px 4px; } .game.dice .dice-stat strong { font-size: 20px; } .game.dice .dice-felt { padding: 14px 12px 12px; gap: 10px; }
   /* UI-W147-1: a label that wraps to two lines ("Payout on win") pushed its value down, so the three values did not share a line. Each label holds two lines, values align. */

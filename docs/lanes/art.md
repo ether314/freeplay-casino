@@ -14658,7 +14658,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 15, written 2026-12-10): (c) bands 90,000 and 91,500 px; then queue 16 (the rest of the page, from 93,000 px).
+NEXT (queue 18, written 2026-12-10): (c) the layout audit of every route this lane changed (queue 18 a and b are done).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14731,7 +14731,30 @@ Queue 14 (2026-12-10): (a) Lone One and All Same at 2x, no change. (b) bands 78,
 QUEUE 15 (written 2026-12-10): the rest of the page, the same method (one line per tile, a file changed only for a measured defect, a 2x read for any face or total too small at 1x). The page is 113,607 px tall.
 - (a) DONE, bands 84,000 and 85,500: no defect (Face Pick Boost, Five Faces, Heads and High, Heads and Red, Ace or King, Both Low, Both High read as their copy).
 - (b) DONE, bands 87,000 and 88,500: a defect, Exactly Two (three heads against "exactly two heads"), fixed with `artExactlyTwo` (two heads and a tails in the middle). Coin Match Three, Low Three, Card Run, Ace First read as their copy; Dice Run is too small to check at 1x.
-- (c) Q12 bands 90,000 and 91,500 px.
+- (c) DONE, bands 90,000 and 91,500: a defect, Cherry Scatter (and boost) showed the Triple Seven picture (7, heart, gold bars) and no cherries; fixed with `artCherryScatter` (a two-row window with red cherries in three cells). Star Pair, Vault Key, Four Dice Hands and Low Three Boost read as their copy.
 
 Queue 15 (a) bands 84,000 and 85,500 (2026-12-10): no defect.
 Queue 15 (b) bands 87,000 and 88,500 (2026-12-10): DEFECT Exactly Two (copy "exactly two heads", the picture showed three heads): fixed with `artExactlyTwo` (heads, tails, heads), wired for exactlytwo and exactlytwoboost. Tile read at 390, audit clean at 320 and 390.
+
+Queue 15 (c) bands 90,000 and 91,500 (2026-12-10): DEFECT Cherry Scatter (copy "two-row window · cherries pay anywhere", picture was the Triple Seven art with no cherries): fixed with `artCherryScatter` (a 3 by 2 window with red cherries), wired for cherryscatter and cherryscatterboost. Audit clean at 320 and 390.
+
+Queue 16 (2026-12-10), bands 93,000 to 103,500, the pairs read in order: 93,000 and 94,500 no defect (Longest Run and boost, Exactly Two Boost, Coin Match Three Boost, Double Heads Boost, Triple Heads Boost, Majority Coins Boost); 96,000 and 97,500 no defect (the boosted dice tiles on the table, whose copy names no face); 99,000 and 100,500 no defect (Mixed Coins Boost now shows heads and tails); 102,000 and 103,500: DEFECT Double Pick (copy "choose a face · both dice show it", two dice on different faces, the shared `artDice`): fixed with `artDoublePick` (two dice on one face, a dashed gold ring), wired for doublepick and doublepickboost; the rest (Any Pair Boost, Top Card Boost, Five Faces Boost, Both Low Boost, Both High Boost, Ace Hunt Boost, High Total Boost, No Six Boost, Either Big Boost) read as their copy.
+
+Queue 16, bands 105,000 to 109,500 (2026-12-10): 105,000 and 106,500 no defect (Double Pick Boost, Triple Pick and boost now match their faces; Pick a Rank, Pick a Suit, Pick a Color and boosts match); 108,000 and 109,500: DEFECT Three of a Color and boost (copy "three cards · all one color", the shared card fan showed A♠, K♥, Q♦ across both colours): fixed with `artThreeOfColor` (three red cards, A♦ K♥ Q♦), wired for threecolor and threecolorboost. The rest (Rock Paper Scissors and boost, 21 Plus Three and boost, First Tail and boost, Coin Pattern and boost) read as their copy.
+
+Queue 16, bands 111,000 and 112,500 (2026-12-10): DEFECT Random Walk (copy "three steps of plus or minus one", the picture was a coin with a multiplier tag and no steps; Random Walk Boost shared it): fixed with `artRandomWalk` (a number line with a three-step path ending one below the start), wired for walk and walkboost. The rest of the band (Random Walk Boost, Lucky Wheel Boost, Whack-a-Gem, Stack Tower, Quick Draw, Gem Catch, Gem Echo, High Striker, the pick-cards tile) read as their copy. Queue 16 complete: the whole lobby page has been read band by band, from 52,500 to 113,607 px (earlier bands in queue 12 and the lane's band list).
+
+QUEUE 17 (written 2026-12-10, each item names its check):
+- (a) DONE, no change: Lucky Wheel's copy says "one spin" and the wheel shows one spin. Original item: Lucky Wheel and Lucky Wheel Boost share `lobby.artWheel` with the other wheel tiles (Compass Pick, Orbit Match and Ring Echo were moved off it). Read the picture against the copy ("one spin"); give it a picture only if the copy names something the wheel does not show. Check: tile read at 390, audit on the luckywheel routes.
+- (b) DONE, a defect: Ladder and Ladder Boost (copy "climb five rungs") showed the coin with a multiplier tag; fixed with `artLadderRungs` (a ladder with five rungs and a marker). Original item: `lobby.artLadder` is the picture of Random Walk (moved off) and about three other tiles. Count its uses in `js/main.js` and read each tile against its copy; change only a tile whose copy the picture contradicts. Check: each changed tile read at 390, audit on its routes.
+- (c) DONE: picture-gap check exit 0, 101 of 360 routes measured, none closer than 10 px. Original item: `node tools/ui/picture-gap.cjs --min 10` (the art lane's new pictures must not sit close to the game's own frame). Check: the exit code is 0, or the gap is fixed in the art's own CSS.
+
+Queue 17 (2026-12-10): (a) Lucky Wheel: no change. (b) Ladder and Ladder Boost: DEFECT (copy "climb five rungs", picture a coin with a multiplier tag): fixed with `artLadderRungs` (a ladder with five rungs), wired for ladder and ladderboost; audit clean at 320 and 390. (c) picture-gap check: exit 0, none closer than 10 px.
+
+QUEUE 18 (written 2026-12-10, each item names its check):
+- (a) `lobby.artCoinFlip` (five tiles): read each tile against its copy (a coin flip, a coin with heads or tails). Change only a tile whose copy the picture contradicts. Check: each tile read at 390, audit on its routes.
+- (b) `lobby.artQuadHeads` (four tiles, Quad Heads and boost read fine earlier): read the other two against their copy. Check: each changed tile read at 390, audit on its routes.
+- (c) Layout audit of every route this lane changed this session: `node tools/ui/audit.cjs --ids <the list>` with the list written in the notes (run in the foreground, a time limit of ten minutes). Check: exit 0.
+
+Queue 18 (a) coin-flip tiles (2026-12-10): DEFECT Edge Walk (and boost) (copy "walk from 0 · reach +2 or -4 first", picture a single coin): fixed with `artEdgeWalk` (a number line from -4 to +2, start at 0, the two edges gold), wired for edgewalk and edgewalkboost; audit clean at 320 and 390. Coin Flip ("right call pays 2.04×", a coin) and First Tail (one coin) read as their copy, no change.
+Queue 18 (b) quad-heads tiles (2026-12-10): Quad Heads and boost (four coins, all heads), Longest Run and boost (four coins, a run of heads) read as their copy, no change.

@@ -1066,3 +1066,16 @@ Format: `date | lane | files | item unblocked | commit`
 2026-12-10 | art | `js/lobby.js` (the flat hero's `sizes` edges now `(max-width: 496px)` and `(min-width: 732px) and (max-width: 869px)`, which match its gem box classes; a `HERO_W` map; `bandSources` takes a class; the generated `CENTRE_BANDS` block gains the hero gems' and the side crown's bands; the side crown's `picture` in `sym3` takes `...bandSources(n, cls)`; about 14 lines changed) and `tools/assets/lobby-centre-bands.py`; unblocks art queue 573 item 80. Checks: `FLAT=1 node tools/playtest/lobby-symbol-sweep.cjs` over four windows and 101 densities reads 4,363 pairs and none under 41 dB (98 before), `python3 tools/assets/lobby-centre-bands.py --check` exits 0.
 
 - 2026-12-10 art lane: js/main.js, two entries only (exactlytwo and exactlytwoboost): art: gameArt.artExactlyTwo in place of lobby.artExactlyTwo; js/games/new-game-art.js: a new artExactlyTwo (heads, tails, heads), inserted before artOrbitMatch (art lane queue 15 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (cherryscatter and cherryscatterboost): art: gameArt.artCherryScatter in place of lobby.artTriple; js/games/new-game-art.js: a new artCherryScatter (a two-row window with cherries), inserted before artOrbitMatch (art lane queue 15 c). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (doublepick and doublepick-boost): art: gameArt.artDoublePick in place of lobby.artDice; js/games/new-game-art.js: a new artDoublePick (two dice on one face), inserted before artOrbitMatch (art lane queue 16). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (threecolor and threecolor-boost): art: gameArt.artThreeOfColor in place of lobby.artFiveCard; js/games/new-game-art.js: a new artThreeOfColor (three red cards), inserted before artOrbitMatch (art lane queue 16). Layout audit clean on both at 320 and 390.
+- 2026-12-10: lane ui-odd changed css/dice.css line 67 (the phone block's height limit, 900 to 940 px) so Dice and Dice Boost fit 412 by 915 (fold-check 0; audit clean). Games-lane selectors unchanged; see set 1361 in docs/lanes/ui-odd.md.
+
+- 2026-12-10 art lane: js/main.js, two entries only (walk and walk-boost): art: gameArt.artRandomWalk in place of lobby.artLadder; js/games/new-game-art.js: a new artRandomWalk (a number line with three steps), inserted before artOrbitMatch (art lane queue 16). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (ladder and ladder-boost): art: gameArt.artLadderRungs in place of lobby.artLadder; js/games/new-game-art.js: a new artLadderRungs (a ladder with five rungs), inserted before artOrbitMatch (art lane queue 17 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (edgewalk and edgewalk-boost): art: gameArt.artEdgeWalk in place of lobby.artCoinFlip; js/games/new-game-art.js: a new artEdgeWalk (a number line from -4 to +2), inserted before artOrbitMatch (art lane queue 18 a). Layout audit clean on both at 320 and 390.

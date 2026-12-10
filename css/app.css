@@ -274,7 +274,7 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 
 @media (min-width: 901px) and (max-height: 760px) { .game.dice, .game.diceduel, .game.threecard { zoom: 0.8; } }
 
-@media (max-width: 560px) and (max-height: 900px) { .game.diceduel .chip { width: 48px; height: 48px; font-size: 13px; } .game.diceduel .ck-dice .ck-die { width: 52px !important; height: 52px !important; font-size: 38px !important; } .game.diceduel .dice-stat { padding: 6px; gap: 2px; } .game.diceduel .dice-stat strong { font-size: 20px; } .game.diceduel .dice-message { padding: 0; } .game.diceduel .ck-dice { margin: 0; } body .game.diceduel .ck-pays.ck-pays { display: flex; flex-wrap: nowrap; gap: 6px; } }
+@media (max-width: 560px) and (max-height: 940px) { .game.diceduel .chip { width: 48px; height: 48px; font-size: 13px; } .game.diceduel .ck-dice .ck-die { width: 52px !important; height: 52px !important; font-size: 38px !important; } .game.diceduel .dice-stat { padding: 6px; gap: 2px; } .game.diceduel .dice-stat strong { font-size: 20px; } .game.diceduel .dice-message { padding: 0; } .game.diceduel .ck-dice { margin: 0; } body .game.diceduel .ck-pays.ck-pays { display: flex; flex-wrap: nowrap; gap: 6px; } }
 
 @media (min-width: 901px) and (max-height: 760px) { .game.dice :is(.dice-target, .label, .muted, .hint, .back, .dice-mode, .dice-message, .ck-pay, .dice-scale span, .btn, .chip), .game.diceduel :is(.label, .muted, .hint, .back, .dice-message, .ck-pay, .btn, .chip), .game.threecard :is(.label, .muted, .hint, .back, .dice-message, .btn, .chip, .ck-pay) { font-size: 16.4px; } }
 
@@ -2575,4 +2575,20 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 /* UI-O1352-2: Symmetry Grid and its boost at 360 by 800: the 0.94 group zoom (UI-O1352-1) left Deal at 806 px, so these two take 0.9 in the same narrow portrait band. */
 @media (orientation: portrait) and (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
   body .game:is(.symmetrygrid, .symmetrygridboost) { zoom: 0.9; }
+}
+
+/* UI-O1357-1: Code Breaker, Magic Square and Subset Sum (games lane, new in this lane's 568 by 320 run) and their boosts: the single-column stack put Deal 80 to 105 px below the fold. The same two-column arrangement as Latin Check (UI-O1326-1): the head across both columns, the board and the rest on the left, the bet panel at the top of the right column at 88 percent zoom and the message under it. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.codebreaker, .magicsquare, .subsetsum) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  body .game:is(.codebreaker, .magicsquare, .subsetsum) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.codebreaker, .magicsquare, .subsetsum) > :not(.game-head):not(.bj-panel):not(.dice-message) { grid-column: 1; }
+  body .game:is(.codebreaker, .magicsquare, .subsetsum) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: 100%; }
+  body .game:is(.codebreaker, .magicsquare, .subsetsum) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; width: 100%; zoom: 0.8; }
+  body .game:is(.codebreaker, .magicsquare, .subsetsum) .chips { zoom: 0.86; }
+  body .game:is(.codebreaker, .magicsquare, .subsetsum) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+}
+
+/* UI-O1363-1: Baccarat and its boost at 412 by 915 (a tall current phone): Deal sat 95 px below the fold (1010 px). The table and the bet panel take 0.9 zoom in this band only (portrait, 381 to 420 px wide, 880 to 940 px high). */
+@media (orientation: portrait) and (min-width: 381px) and (max-width: 420px) and (min-height: 880px) and (max-height: 940px) {
+  body .game:is(.baccarat, .baccaratboost) { zoom: 0.9; }
 }

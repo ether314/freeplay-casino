@@ -537,6 +537,90 @@ export const artExactlyTwo = () => {
   return frame('exactlytwo', ...coin(56, '₿'), ...coin(100, 'T'), ...coin(144, '₿'));
 };
 
+export const artCherryScatter = () => {
+  // a two-row window of reel cells: cherries land in scattered cells, the rest of the window is plain
+  const cherry = (cx, cy) => [
+    el('path', { d: `M${cx} ${cy - 10} Q${cx + 4} ${cy - 2} ${cx - 2} ${cy + 6}`, fill: 'none', stroke: '#2e7d32', 'stroke-width': 2.5 }),
+    el('circle', { cx: cx - 6, cy: cy + 8, r: 7, fill: '#d7263d', stroke: INK, 'stroke-width': 1.5 }),
+    el('circle', { cx: cx + 6, cy: cy + 8, r: 7, fill: '#d7263d', stroke: INK, 'stroke-width': 1.5 }),
+  ];
+  const out = [];
+  const marked = new Set([0, 4, 5]);
+  for (let i = 0; i < 6; i++) {
+    const x = 46 + (i % 3) * 36, y = 40 + Math.floor(i / 3) * 42;
+    out.push(el('rect', { x, y, width: 30, height: 36, rx: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
+    if (marked.has(i)) out.push(...cherry(x + 15, y + 18));
+  }
+  return frame('cherryscatter', ...out);
+};
+
+export const artDoublePick = () => {
+  // two dice on the same chosen face, a three: both show it, marked with a dashed gold ring
+  const PIPS = [[-5, -5], [0, 0], [5, 5]];
+  const die = (cx, cy) => {
+    const out = [el('rect', { x: cx - 16, y: cy - 16, width: 32, height: 32, rx: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 })];
+    PIPS.forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: cy + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [el('circle', { cx: 100, cy: 80, r: 50, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-dasharray': '4 5' })];
+  out.push(...die(84, 78), ...die(116, 78));
+  return frame('doublepick', ...out);
+};
+
+export const artThreeOfColor = () => {
+  // three cards that are all red (A♦, K♥, Q♦): one colour across the hand is what pays
+  const card = (x, rot, rank, suit) => {
+    const out = [el('rect', { x, y: 40, width: 50, height: 74, rx: 7, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2, transform: `rotate(${rot} ${x + 25} 77)` })];
+    const r = el('text', { x: x + 25, y: 74, 'text-anchor': 'middle', fill: '#c8102e', 'font-size': 26, 'font-weight': 800, transform: `rotate(${rot} ${x + 25} 77)` });
+    r.textContent = rank;
+    const s = el('text', { x: x + 25, y: 100, 'text-anchor': 'middle', fill: '#c8102e', 'font-size': 20, transform: `rotate(${rot} ${x + 25} 77)` });
+    s.textContent = suit;
+    out.push(r, s);
+    return out;
+  };
+  return frame('threeofcolor', ...card(38, -8, 'A', '♦'), ...card(76, 0, 'K', '♥'), ...card(114, 8, 'Q', '♦'));
+};
+
+export const artRandomWalk = () => {
+  // a number line with three steps of plus or minus one: up one, back, then down one, ending one below the start
+  const X = (k) => 100 + k * 26;
+  const path = [0, 1, 0, -1];
+  const out = [el('line', { x1: 22, y1: 100, x2: 178, y2: 100, stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-linecap': 'round' })];
+  for (let k = -3; k <= 3; k++) out.push(el('line', { x1: X(k), y1: 94, x2: X(k), y2: 106, stroke: '#d9c7ff', 'stroke-width': 2 }));
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = X(path[i]), b = X(path[i + 1]);
+    out.push(el('path', { d: `M${a} 92 Q${(a + b) / 2} 52 ${b} 92`, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  }
+  out.push(el('circle', { cx: X(0), cy: 100, r: 7, fill: PINK, stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: X(-1), cy: 100, r: 8, fill: TEAL, stroke: INK, 'stroke-width': 2 }));
+  return frame('walk', ...out);
+};
+
+export const artLadderRungs = () => {
+  // a ladder with five rungs, a figure marker on the third rung, the climb still to come above it
+  const out = [];
+  out.push(el('line', { x1: 74, y1: 30, x2: 74, y2: 124, stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round' }));
+  out.push(el('line', { x1: 126, y1: 30, x2: 126, y2: 124, stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round' }));
+  for (let i = 0; i < 5; i++) {
+    const y = 116 - i * 18;
+    out.push(el('line', { x1: 74, y1: y, x2: 126, y2: y, stroke: i === 2 ? PINK : '#d9c7ff', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  }
+  out.push(el('circle', { cx: 100, cy: 80, r: 7, fill: TEAL, stroke: INK, 'stroke-width': 2 }));
+  return frame('ladder', ...out);
+};
+
+export const artEdgeWalk = () => {
+  // a number line from -4 to +2: the walk starts at zero, and the two edges it can reach first are marked gold
+  const X = (k) => 40 + (k + 4) * 26;
+  const out = [el('line', { x1: X(-4), y1: 100, x2: X(2), y2: 100, stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-linecap': 'round' })];
+  for (let k = -4; k <= 2; k++) out.push(el('line', { x1: X(k), y1: 94, x2: X(k), y2: 106, stroke: '#d9c7ff', 'stroke-width': 2 }));
+  out.push(el('circle', { cx: X(0), cy: 100, r: 7, fill: PINK, stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: X(2), cy: 100, r: 9, fill: 'none', stroke: GOLD, 'stroke-width': 3 }));
+  out.push(el('circle', { cx: X(-4), cy: 100, r: 9, fill: 'none', stroke: GOLD, 'stroke-width': 3 }));
+  out.push(el('path', { d: `M${X(0)} 84 Q${X(1)} 50 ${X(2)} 84`, fill: 'none', stroke: GOLD, 'stroke-width': 2.5, 'stroke-dasharray': '3 4' }));
+  return frame('edgewalk', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
