@@ -52777,3 +52777,4 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Full audit after the sets 1720 to 1722 changes: `audit.cjs` clean, 375 game screens and the lobby, exit 0 (before the plaque change; the plaque change is limited to the 331 to 430 band and is in the next ship's smoke). `focus-return` at 667 by 375: 487 dialogs, 0 failures.
 5. Ship: `node tools/lane/ship.cjs --smoke dice,keno,slots,vaultrush,gem3d` (the plaque change is the only edit).
 - Queue status (set 1723): items 1 to 4 done; Lottery remains parked with the games lane's request.
+- Set 1723 closed: shipped in c4af9ba9 (smoke passed on dice, keno, slots, vaultrush, gem3d). The slot family is clean at all three landscape sizes; the only landscape limit left is Lottery (parked, games-lane request).
