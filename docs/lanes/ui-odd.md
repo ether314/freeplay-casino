@@ -5996,3 +5996,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Measured: gutter check (rightmost element) 551 px on all five; landscape check at 568 by 320 for the ten routes (both variants): main action below the viewport 0; sideways 0. Audit at 320 and 390 clean (7 game screens and the lobby).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vision items (1) stage routes, (3) Dragon Tiger caption placement, and (5) re-measure the 342 to 396 px group after the games lane's latest commits.
+
+## Set 1280 (2026-12-10): the arcade start overlay at 568 by 320 (9 routes cleared: Echo, Memory, Reaction, Catch, Dig, Lockpick, Stack, Strike, Whack)
+- Rule UI-O1280-1 (`body .mg .mg-overlay`, landscape, max-height 330 px; all nine arcade routes share it): overlay top padding 0, gap 2 px, title margin 0 and line height 1.1, the rules line at 12 px with 1.3 line height, the action row with no gap above, and the Start button 36 px tall. Nothing is removed; the rules text stays.
+- Measured: the Start button was at 302 to 348 px (Echo) and 293 to 333 px (Stack); it now ends at or above 320 px on all nine. Landscape check at 568 by 320: main action below the viewport 0; sideways 0.
+- Audit at 320 and 390 clean (5 game screens and the lobby). Arcade stat check (`tools/ui/arcade-hud.cjs`) at 320 and 390 clean on the nine routes.
+- Note for the features lane (the arcade files are theirs): these rules are in css/app.css (the ui lane's file) and apply to every arcade overlay at this size; no arcade file changed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items (1), (3) and the 372 px group (Catch, Dig, Lockpick, Stack, Strike, Whack) are now in the same arcade rule family; re-run the full landscape report next.
