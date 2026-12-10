@@ -7872,3 +7872,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: tap gap at 1280 by 900 on the card family, as a count (desktop pointer; recorded, not fixed). Check: pair count and list in the notes.
 - Next: item 6 (contrast at 1280 by 900 on the card family) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1449 (2026-12-10): Vision 6 to 10 at 1280 by 900 and 390 (clean, with one desktop count recorded)
+- Vision 6, contrast at 1280 on the 16 card-family routes: clean (16 screens).
+- Vision 7, focus-contrast at 1280 on the card family: 0 of 288 focused controls under 3:1 (0 with no outline).
+- Vision 8, overlap census at 1280 by 900 on the lobby: 409 controls, 0 overlapping pairs.
+- Vision 9, dialog widows at 390 on lottery and bridgehands Paytables: 3 dialogs, 7 paragraphs, 0 one-word last lines.
+- Vision 10, tap gap at 1280 by 900 on the 16 card-family routes: 48 pairs closer than 8 px. The pairs are the bet tools (the half, double and Clear buttons, 6 px apart) on bridgehands and dominolinks, and the Sound and more icons in the header (6 px). Decision: recorded, not changed. The 8 px gap is the phone bar (set 1431: 0 pairs at 390 by 844 on these routes); at desktop a mouse meets the 24 px pointer minimum, and the header icons belong to the shared chrome. Changing the bet tools is a games-lane file.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1449, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: tap gap at 1280 by 900 on the lobby, as a count (desktop; recorded, not fixed). Check: pair count and list in the notes.
+7. NEW: audit at 1280 by 900 on lottery (audit.cjs --widths 1280 --ids lottery). Check: clean.
+8. NEW: text widows at 844 by 390 on the card family (text-widows.cjs --widths 844 --ids ...). Check: 0 one-word last lines.
+9. NEW: overlap census at 844 by 390 on the lobby (overlap-check.cjs --width 844 --height 390 --ids lobby). Check: 0 new pairs.
+10. NEW: contrast at 390 on lottery (audit.cjs contrast --ids lottery --widths 390). Check: exit 0.
+- Next: item 6 (tap gap at 1280 by 900 on the lobby, as a count) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
