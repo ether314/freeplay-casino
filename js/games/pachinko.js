@@ -177,7 +177,7 @@ export function mount(root) {
       canvas.height = Math.round(H * dpr);
     }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paintBackdrop(g, (window.devicePixelRatio || 1) > 1.5 ? 'assets/bg-pegs-2400.webp' : 'assets/bg-pegs-1200.webp', W, H, () => {
+    paintBackdrop(g, (window.devicePixelRatio || 1) > 1.5 ? 'assets/bg-pegs-board-720.webp' : 'assets/bg-pegs-board-360.webp', W, H, () => {
       const bg = g.createLinearGradient(0, 0, 0, H);
       bg.addColorStop(0, '#2a1a6a');
       bg.addColorStop(1, '#07041a');

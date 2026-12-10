@@ -8,12 +8,22 @@
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 2
 rc=0
-checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders near-lossless-copies"
+checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders near-lossless-copies packrip-thumbs hosting-png-ignore track-turf-light pitch-turf-lift table-pool-green board-panels"
+# board-panels joined at queue 573 item 165 (the puzzle-board texture list in css/scene.css equals the boards the game stylesheets paint; about a second)
+# table-pool-green joined at queue 573 item 163 (the table masters keep their green light pool; about a second)
+# pitch-turf-lift joined at queue 573 item 161 (the Penalty pitch masters carry their lift and the two webp copies read 41.5 dB or better; about a second)
+# track-turf-light joined at queue 573 item 159 (the Horse Race turf masters carry their mown bands and the two webp copies match them; about a second)
+# hosting-png-ignore joined at queue 573 item 154 (firebase.json ignores the master PNGs under assets/*/ and no page code names one; about a second)
+# packrip-thumbs joined at queue 573 item 150 (the set rack chips' 24, 48 and 72 px copies, about 10 seconds); rerun `python3 tools/assets/packrip-thumbs.py --write` after a new set or pack picture
 [ "${1:-}" = "--all" ] && checks="$checks face-bands tablet-face-bands"
 # the measured boxes the backdrop ladders are read against must still be what the pages draw (queue 573 item 138; about 35 seconds)
 out=$(VERIFY=1 node tools/playtest/backdrop-boxes.cjs 2>&1); code=$?
 printf '%-22s exit %s  %s\n' "backdrop-boxes" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -E '^(STALE|GREW|fix:)' | head -8; }
+# no two different games draw the same lobby picture (queue 573 item 170; about 10 seconds)
+out=$(node tools/playtest/tile-dupes.cjs 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "tile-dupes" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -E '^(SHARED|page errors|only)' | head -8; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"

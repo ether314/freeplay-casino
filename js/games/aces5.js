@@ -113,7 +113,7 @@ export function mountFiveCardAces(root, ctx, { pay, title, subtitle, note }) {
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
       rowEl,
       message,
-      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two aces\u00a0· ${pay[2]}:1` }), h('span', { class: 'ck-pay', text: `Three aces\u00a0· ${pay[3]}:1` }), h('span', { class: 'ck-pay', text: `Four aces\u00a0· ${pay[4]}:1` })),
+      h('div', { class: 'ck-pays' }, h('span', { class: 'ck-pay', text: `Two aces\u00a0· ${pay[2]}:1` }), h('span', { class: 'ck-pay', text: `Three aces\u00a0· ${pay[3]}:1` }), h('span', { class: 'ck-pay', text: `Four aces\u00a0· ${pay[4].toLocaleString("en-US", { maximumFractionDigits: 2 })}:1` })),
       h('div', { class: 'bj-panel' }, chipRow, h('div', { class: 'bet-line' }, h('span', { class: 'label', text: 'BET' }), betEl, h('div', { class: 'dice-bet-tools' }, halfBtn, dblBtn, clearBtn), dealBtn)),
       h('p', { class: 'hint', text: note }),
     ),

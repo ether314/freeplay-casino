@@ -53463,3 +53463,570 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 ## Set 1778: the Keno board's grey shape at 390 px (a look, no change)
 1. Read the Keno screen at 390 by 844 (scratchpad `keno390.png`). The grey blur over the left cells (around 13 to 27) is the board's own picture, `bg-keno-*` in `css/scene.css` line 211, under a dark radial overlay; `elementsFromPoint` confirms the cell sits on the board's background, not on a stray element. It is art (the art lane's backdrop), it does not hide any number, and every cell label reads. Decision: no change, the art lane owns the picture. Recorded so the next run does not reopen it.
 - Queue status: the Keno item is decided. Next visible Vision item to be picked and checked in the next run.
+
+## Set 1779: five new Vision items (from the lobby at 390 and 1280 px, as the manager asked)
+1. Lobby search width at desktop (1280): the field is 360 px (`css/app.css` line 1048, `min(360px, 100%)`), left of a 1,000 px filter row. Decision: keep. A 360 px capsule reads as a compact control beside the chips, and a full-width band would be a heavier look. Check if revisited: `shots` at 1280 with the field full width, read by eye.
+2. Daily tokens card at 1280: the heading wraps to two lines ("Daily tokens / collected") while the hero beside it is one block. Check: `lobby` heading line count at 1280 and 1024; a one-line heading needs a size change in `css/app.css` for the card only.
+3. Lobby hero coin at 390 (set 1776): the coin sits on the dotted frame's top-right edge. Person-only: whether that is the intended look (add to REVIEW.md); no change until a person judges it.
+4. Filter chips at 390: "Player-favored · 188" and "Free play · 18" wrap or crowd the row at 320 px. Check: `audit --ids lobby --widths 320` plus a chip row measurement (rows and gaps).
+5. Desktop tile art at 1280: the first row's art boxes are taller than the title row beneath them (the tile frame's art crops at the top). Check: `picture-gap --ids lobby` and a crop read of `lobby-1280.png`.
+- Queue status: item 1 decided (keep), item 3 Person-only. Starting item 2 next run: measure the heading line count at 1024 and 1280, then decide.
+- Set 1779 item 2 (Daily tokens heading, measured): two lines at 1024 and 1280 px (22 px type in a 264 px box), one line at 390 px. Decision: keep. The card is narrow on desktop, and the two-line heading matches the hero's two-line title beside it; a smaller size for one line would change the lobby's type scale for one card. Recorded so the next run does not re-measure. Next queued item: 4 (filter chips at 320 px).
+- Set 1779 item 4 (filter chips at 320 px, done): before, "Player-favored · 190" wrapped to two lines (50 px) beside 44 px chips in the same rows. Fix: css/app.css UI-1779-4, every `.filters > .filter` takes a 50 px minimum at 360 px and below, so each row is one height. After: all five chips 50 px at 320; 390 px unchanged (44 px). Check: chip probe at 320 and 390 (scratchpad `chips.cjs`); `audit --ids lobby --widths 320,390` exit 0, clean.
+- Queue status: items 1, 2 and 4 done (1 and 2 decided as kept); item 3 Person-only; item 5 (tile art crop at 1280) next.
+- Set 1779 item 5 (tile art at 1280, decided, no change): `picture-gap --ids lobby` measures game screens only (0 of 0 for the lobby), so it does not test the tiles. Reading `lobby-1280.png`, the first-row art boxes are whole with no crop; the framed art sits inside each tile. No finding.
+- Set 1779 closed: items 1, 2, 4 and 5 decided or done (1, 2 and 5 kept, 4 shipped), item 3 Person-only. Next: write set 1780 (five new Vision items from the game screens at 390 and 1280 px) and start its first item.
+
+## Set 1780 (2026-12-10: five items from the game screens at 390 and 1280 px; each names its check)
+1. Whack-a-Gem's "Lobby" link is a pill, while the casino screens use a text back link (set 1754 note). Decided: no change. The link comes from the arcade shell in `js/minigames/whack.js` (its `label: 'Lobby'` action), which the features lane owns (`js/minigames/`, `css/minigames.css`). The arcade header is a different component by design. Check if revisited: `backlink.cjs` on `whack` (no `.game-head a.back`) against the casino screens.
+2. Roll and Flip's odds read "returns 5.85×" while other games write "N to 1". Copy only, in the games lane's `js/games/`. Decided: not a ui change; logged for the games lane in `docs/lanes/cross-lane.md` on the next ship. Check: `return-text --ids rollflip` (the body figure) and a grep for the "×" odds line.
+3. Five Card Aces pills write "1500:1" and "1590.91:1", while the note writes "1,500 to 1" and "1,590.91 to 1" (set 1775 lap). Copy consistency, games lane. Check: a `ck-pay` text read at 390 against the note, same unit and separator.
+4. Dragon Tiger's base body says 96% where its exact return is 96.1538%, and its boost says 102.15% (set lap 1576d). Precision consistency, games lane's copy. Check: `return-text --ids dragontiger,dragontigerboost` and the simulator `simulate-dragon.mjs` figure.
+5. Lobby hero coin placement at 390 (Person-only, set 1779 item 3). Check: a person on a real phone; REVIEW.md item when recorded. No build work.
+- Queue status: item 1 decided (no change). Items 2 to 4 are copy in the games lane's files: logged for that lane, not a ui change. Item 5 Person-only. Next: a ui-owned visible item from the lobby or the ui CSS, written with its check before it is started.
+
+## Set 1781: copy items from set 1780 (cross-lane, games files)
+1. Five Card Aces pills (set 1780 item 3): DONE. `js/games/aces5.js` line 116 formats the four-aces pill with a thousands separator, so the pill reads "1,500:1" and the boost "1,590.91:1", as the note does. Check: pill text on aces5 and aces5boost at 390 (read); `audit --ids aces5,aces5boost --widths 320,390` exit 0, clean. Logged in cross-lane.md.
+2. Roll and Flip "returns 5.85×" (set 1780 item 2): decided, no change. The multiple is the total return on a stake (stake × 5.85 back, the 4.85 profit is not the figure), so "returns 5.85×" is accurate. The games' "N to 1" pills state profit; changing this copy to "to 1" would change the figure's meaning. Recorded so it is not re-opened.
+3. Dragon Tiger precision (set 1780 item 4): open for the next set. Check: `return-text --ids dragontiger,dragontigerboost`, then decide on the base body's 96% versus the boost's 102.15%.
+- Queue status: item 1 done, item 2 decided, item 3 next.
+3. Dragon Tiger precision (set 1780 item 4): DONE. `js/games/dragontiger.js` line 27: the base note's return reads 96.15% (was 96%), matching the boost's 102.15% and the simulator's 96.1538%. The header keeps its whole-number "96%". Checks: `return-text --ids dragontiger,dragontigerboost` 0 mismatches; audit at 320 and 390 clean. Logged in cross-lane.md.
+- Queue status: set 1780's copy items are all decided or done. Next: a ui-owned or cross-lane visible item from the newest games (Odd One Out, Coupon Dice, Dice Hands, Hat Check) at 390 and 1280, named with its check before it starts.
+- Newest games, 390 px: Hat Check read (scratchpad `hatcheck390.png`). Title row, hat frame, chips, bet line and Deal are in order; no clipping or overflow. Observations, no change: (a) the "Paytable" link is underlined gold text while "← Lobby" is plain gold; the difference reads as intended (a link that opens a dialog versus a navigation link); (b) the note's "×0.40" and "×100.50" are total-return multiples (see set 1781 item 2), consistent with Roll and Flip. Next items from the newest games, each with its check: Odd One Out and Coupon Dice at 1280 (`shots --ids oddone,coupondice --widths 1280`, read each frame), Dice Hands at 320 (fold and chip rows).
+
+## Set 1782: the newest dice games at 1280 px (Odd One Out, Coupon Dice)
+1. Empty dice before the roll: DONE. Both screens showed plain dark squares (`oddone.css` and `coupondice.css`, `.empty` tiles), so they read as blanks. Each empty tile now has a faint centre pip (16% white, 4 px dot), so it reads as a die waiting to be rolled. Rolled dice are unchanged. Check: Coupon Dice at 1280 (read, `coupon1280b.png`, pip visible but quiet); audit at 320 and 390 clean on the six dice routes (oddone, oddoneboost, oddthree, oddtotal, coupondice, coupondiceboost). Logged in cross-lane.md.
+2. Odd One Out at 1280: the header and the dice panel read in order; the Deal button and the bet line sit clear. No finding.
+- Queue status: the newest games at 1280 are read; next is Dice Hands at 320 (fold and chip rows), then the Vision list.
+3. Dice Hands at 320 by 568 (fold and chips): `fold-check --ids dicehands,hatcheck,oddone --width 320 --height 568` reports the Deal button below the fold on all three (Odd One Out's Deal bottom at 628 px against a 568 px fold). The same height limit is recorded for the dice and Keno screens in earlier sets (320 by 568 is the shortest phone viewport). Decision: a recorded limit, no change; the standard fold check at 390 by 844 passes for these games. Screenshot: scratchpad `dicehands320.png`.
+- Queue status: the newest-game looks are done (Hat Check, Odd One Out, Coupon Dice, Dice Hands). Next: a new Vision item from the lobby or the newest games, named with its check before it starts.
+4. Dice Hands at 1280 (new item, set 1783): its five empty tiles were plain squares while Odd One Out and Coupon Dice now show a centre pip (set 1782). DONE: css/dicehands.css line 7 gets the same faint pip on `.dhd-die.empty`, so the dice family reads as one. Check: Dice Hands at 1280 read (`dicehands1280b.png`); `audit --ids dicehands,dicehandsboost --widths 320,390` exit 0, clean. Logged in cross-lane.md. Not changed: the ladder rungs (`css/ladderrungs.css`) and the rolling die cards, which are other games' tiles (decided, a separate look).
+5. Hat Check at 1280 (set 1783): read (`hatcheck1280.png`). The guest letters A to G, the hint line, "Hats right" and the bet line sit in order. No finding; its tiles are letters by design, not dice, so the pip change does not apply.
+- Queue status: the newest games are read at 390 and 1280 px (Hat Check, Odd One Out, Coupon Dice, Dice Hands). Next: a Vision item from the lobby's tile row (the art and blurb hierarchy at 1280), named with its check before it starts.
+6. Lobby tile row at 1280 (set 1783): read (`tiles1280.png`). Titles, ENTER buttons and blurbs share a top line in each row; the blurbs that wrap (Gem Rush 3D) do not push the next row out of line. "Blackjack Boost" runs close to its ENTER button, about 13 px of text-to-button space in the screenshot. The box-to-box measurement (10 px) is the flex gap, not the text's edge (the title box spans the row), so it is not a fault. Decision: no change. Recorded so the next run does not re-measure it with the wrong box.
+- Queue status: lobby tiles and the newest games are reviewed; no ui-owned visible item is open in set 1783. Next run: write set 1784 from the game screens not yet read at 1280 (the newest games' Boost variants) with each check named.
+
+## Set 1784: the newest games' Boost variants at 1280 px
+1. Hat Check Boost at 1280 (`hatcheckboost1280.png`): read. Title, "102% return", the guest row, chips, bet line and Deal sit in order; the note's "×248.90" for all seven is the boost's pay. No finding.
+- Observation for the Vision list (not started): the Boost screens look like their base screens, apart from the title, the return line and the note. The lobby marks them BOOSTED, but nothing on the screen itself does. Candidate: a gold rim on the `.game` frame or the bet panel for Boost routes, in `css/app.css` (ui-owned). Check: side-by-side screenshots of hatcheck and hatcheckboost at 1280, the rim visible and the layout unchanged (`audit --ids hatcheck,hatcheckboost --widths 390,1280`).
+- Queue status: 1 of 4 read in set 1784 (hatcheckboost). Next: dicehandsboost, oddoneboost, coupondiceboost at 1280, then the boost accent decision.
+2. Dice Hands Boost at 1280 (`dicehandsboost1280.png`): read. Title, "102% return", the five pip-marked empty dice (set 1783), chips, bet line and Deal are in order; the note's "×179.92" for five of a kind is the boost pay. No finding. The same boost-accent observation as Hat Check Boost (set 1784 item 1) applies.
+- Queue status: 2 of 4 read (hatcheckboost, dicehandsboost). Next: oddoneboost and coupondiceboost at 1280, then the boost-accent decision.
+3. Odd One Out Boost at 1280 (`oddoneboost1280.png`): read. Title, "102% return", pip-marked empty dice, chips, bet line and Deal in order; the note's ×0.65 and ×12.17 are the boost's pays. No finding.
+4. Coupon Dice Boost at 1280 (`coupondiceboost1280.png`): read. Title, "102% return", four pip-marked dice, chips, bet line and Deal in order; the note's ×0.70 and ×25.07 are the boost's pays. No finding.
+- Set 1784 closed: all four Boost screens read at 1280, no finding. The boost-accent observation (item 1) stays in the Vision list, not started: a design choice that needs a side-by-side check before any change. Next run: start the first Vision item with its check written, or write set 1785 from the lobby's BOOSTED tiles at 390 px.
+
+## Set 1785: the Boost accent (set 1784 item 1, done as a cross-lane change)
+1. DONE: the four families' section class gets `is-boost` when `pct > 96` (hatcheck, dicehands, oddone, coupondice: one line each), and `css/app.css` UI-1785-1 prints the Boost return line in gold (#f8df9c, bold). Base screens keep the muted colour. Checks: class and computed colour on all eight routes at 1280 (base rgb(217,207,191), boost rgb(248,223,156)); `audit --ids` for the eight routes at 320 and 390, clean. Logged in cross-lane.md.
+- Queue status: the boost accent is in. Next: write set 1786 from the lobby's BOOSTED tiles at 390 px, each check named before it starts.
+
+## Set 1786: the lobby's BOOSTED tiles at 390 px
+1. Blackjack Boost tile at 390 (`boosttiles390.png`): read. The green rim, the BOOSTED badge and the two-line blurb ("Player-favored · 6 decks · naturals pay 2.2:1 · 102% return") sit inside the tile; the ENTER button is in line with the title. No finding. The lobby's green Boost rim and the game screens' gold return line (set 1785) differ in colour; both mark Boost clearly, so no change. Decided, recorded.
+- Queue status: item 1 read (no change). Next: items 2 to 5 of this set are the other BOOSTED tiles at 390 (Dice Hands Boost, Hat Check Boost, Odd One Out Boost, Coupon Dice Boost), read in turn, each with a named check (a `shots` frame, read by eye).
+
+## Set 1787: search highlight on multi-word names (found in set 1786 item 2)
+1. DONE: `js/lobby.js` `markQuery` (UI-1787-1). Tile names keep a non-breaking space before their last word ("Dice Hands"), so a query with a plain space ("dice hands") missed the base tile's name, and only "Dice Hands Boost" was highlighted. The match now reads the name with plain spaces (same length, so the highlight sits on the same letters). Check: search "Dice Hands" at 390 — both tiles now show the highlight (before: only the Boost tile; screenshots `dicehandstiles390.png`, `dicehandstiles390b.png`); `audit --ids lobby --widths 320,390` exit 0, clean.
+- Set 1786 item 2 (Dice Hands Boost tile) is now read via the search results; the BOOSTED tile's blurb, badge and ENTER sit inside the card. No further finding. Items 3 to 5 of set 1786 (Hat Check Boost, Odd One Out Boost, Coupon Dice Boost tiles) remain to read at 390 px through the same search.
+2 to 5. The BOOSTED tiles at 390 px, read through search (after UI-1787-1): Dice Hands Boost, Hat Check Boost, Odd One Out Boost and Coupon Dice Boost. Each tile's rim, BOOSTED badge, title (one line, or "Coupon Dice Boost" on one line), two- or three-line blurb and ENTER sit inside the card; the search highlight is on the same words on the base and Boost tiles. Screenshots: `dicehandstiles390b.png`, `hatchecktiles390.png`, `oddonetiles390.png`, `coupontiles390.png`. No finding on any.
+- Set 1786 closed: the five BOOSTED-tile items are read; the search fix (UI-1787-1) came out of item 2. Next run: write set 1788 from a fresh look at the lobby's search results for other multi-word names (e.g. "Vault Rush", "Gem Rush 3D") at 390, each check named before it starts.
+
+## Set 1788: search highlight across the lobby's multi-word names (follow-up to set 1787)
+1. DONE: check of UI-1787-1 on a sample. Every 12th tile name with a space (30 names) was typed into `.game-search` at 390 px, and each matching tile was checked for a `.q-mark`. Result: sampled 30, highlighted 30, no misses (scratchpad `hlcheck.cjs`). The set 1787 fix holds across the lobby's multi-word names, not just "Dice Hands".
+- Queue status: the search highlight is verified. Next: item 2, search "Vault Rush" and "Gem Rush 3D" at 390 px and confirm the highlight on each tile (`searchtile.cjs` with Q set to each name), read by its `.q-mark` count.
+2. DONE: "Vault Rush" and "Gem Rush 3D" at 390 px. Each exact-name tile shows its highlight (1 of 1 for each; scratchpad `hlnames.cjs`, screenshot `gemrush390.png`). No finding.
+3. DONE: the no-match state. Searching "zzqx" at 390 px shows "0 games match 'zzqx'" under the search field, with the filter chips still in place (scratchpad `empty390.png`, read by eye). The message is clear and in order. No change.
+- Set 1788 closed: all three items are checked. Next: set 1789, written from the lobby search and the filters, each check named before it starts.
+
+## Set 1789: lobby search and filters (queue)
+1. DONE: search "3D" at 390 px. Two tiles match, "Gem Rush 3D" and "Gem Rush 3D HD", and each highlights "3D" (`q3d.cjs`). My queued expectation of one tile was wrong: "3D HD" also contains "3D", so two is correct. No change.
+2. DONE: the filter chips at 1280 px. All five chips ("All games · 411", "Slots · 20", "Table games · 180", "Player-favored · 193", "Free play · 18") sit on one row, with the active chip in gold (`chips1280.png`, read by eye). No finding.
+3. DONE: search field focus ring at 390 px: `focus-contrast --ids lobby --width 390 --height 844` reports 0 of 160 focused controls under 3:1. Exit 0.
+- Set 1789 closed. Next: set 1790, written before its first item starts.
+
+## Set 1790: the search field and its controls (queue)
+1. DONE, premise corrected: the × in the search field is the browser's own clear control (the input is `type="search"`, `js/lobby.js` line 381), not lobby markup. The lobby has no clear button to size, so there is no tap-target change to make. Decision: leave the native control alone; a restyle would be a browser-by-browser change with no player gain. No change.
+2. DONE: "/" focuses the search field at 1280 px (`activeElement` is `game-search`), typing "keno" fills it, and Escape empties it (`keys.cjs`). The probe matches the code note at line 401. No change.
+3. DONE: "Keno" at 390 px highlights its word on both tiles, "Keno" and "Keno Boost" (`keys.cjs`, `q-mark` reads "Keno"). No finding.
+- Set 1790 closed. Next: set 1791, written before its first item starts.
+
+## Set 1791: the lobby's chrome at 320 and 1280 (queue)
+1. DONE: the balance pill "₿100.00" is one line with no overflow at 320 px (`pills320.cjs`). The "Session ₿0.00" pill is not rendered at 320 px (the header shows the balance, sound and menu only), so there is nothing to clip. Decision: the session pill stays hidden at phone width; the balance is the figure a player needs there. No change.
+2. DONE: "Your numbers" at 1280 px reads in order: the title and Close sit on one line, the rows align on both edges, and the note wraps without a widow (`numbers1280.png`, read by eye). No finding.
+3. DONE: text widows at 320 px: 0 one-word last lines across 1,664 paragraphs and titles (`text-widows.cjs --ids lobby --widths 320`, exit 0). The Daily tokens card wraps clear of "Today's feature" in `pills320.png`. No change.
+- Set 1791 closed. Next: set 1792, written before its first item starts.
+
+## Set 1792: the game screens' header chrome at 320 px (queue)
+1. DONE: the Dice Roll header at 320 by 568 (`dice320.png`, read by eye): "Dice Roll" wraps to two lines inside its row, the "1 to 100 · 96% return" line stays on one line, and "← Lobby" sits clear. `clip-scan --width 320 --height 568` exit 0. No finding.
+2. DONE: the Paytable link on a game header at 320 by 568 is 81 by 44 px (measured on `#/oddone`, `paytable320.cjs`), so it meets the 44 px target. Correction: `#/keno` has no Paytable link under that route id, so Keno was not the page measured; the Odd One Out route was. No change.
+3. DONE: the lobby at 320 by 568 passes `audit --ids lobby --widths 320` (exit 0), which covers the header's "Your numbers" button in its layout, tap-size and one-line checks. No change.
+- Set 1792 closed. Next: set 1793, written before its first item starts.
+
+## Set 1793: the dice header's stake chips and the Roll row (queue)
+1. DONE: stake chips and small controls at 320 by 568: `tap-gap.cjs --width 320 --height 568` reports 0 pairs closer than 8 px across 415 routes. No change.
+2. DONE: the balance pill and the sound button at 1280 by 800 share a centre line (y = 30 for both), with a 153 px gap between them that holds the session pill (`header1280.cjs`). No change.
+3. DONE: `fold-check --ids dice --width 390 --height 844` reports 0 folds (1 route, 1 action button). No change.
+- Set 1793 closed: all three checks pass with no change needed. Pattern noted: the last six sets (1788 to 1793) found no visible defect, so the lane is now verifying rather than fixing. Next: set 1794 names a change to try, not only a read.
+
+## Set 1794: a visible change to try (queue)
+1. DECIDED, no change: "Today's feature" at 1280 by 800 breaks as "3×3 gems · touching same colors pay ·" then "96% return". The last line is two words, not a one-word widow, and the break keeps the return figure together. The no-break idea is rejected: it would only push the whole phrase down a line.
+2. DECIDED, no change: the Daily tokens heading "Daily tokens / collected" keeps its two lines (set 1775 kept the wrapping headings at desktop width). Closed by decision.
+3. DONE: the search placeholder "Search 411 games (press /)" at 1280 by 800 needs 204 px in a 294 px field, so it fits; the clip scan at 1280 by 800 exits 0 (`placeholder.cjs`). No change.
+- Set 1794 closed with no code change: three checks, two decisions, one pass. Notes say so plainly: the lobby and the dice screens have no visible defect left at the widths the lane checks, and the lane has gone seven sets (1788 to 1794) without a code fix. Next set 1795 must start from a different lens (for example the arcade mini-games' HUD at 320 with `arcade-hud.cjs`, or a new Vision list written from a fresh look at the lobby's empty filter states), not another read of the lobby.
+
+## Set 1795: the arcade mini-games' stat boxes at 320 and 390 px
+1. DONE: `arcade-hud.cjs --widths 320,390` reports ok on all 10 arcade rows (strike, whack, catch, dig, echo, lockpick, memory, reaction, stack, strike at 390) and "no overflow or null text on 9 arcade routes". Exit 0. No change.
+- Set 1795 closed: one check, passed. The arcade stat boxes have no visible defect at phone width. Next: set 1796 needs a change, not a read. Candidate from the Vision list to start: none of the lobby or arcade checks has produced a fix in eight sets, so the Vision list needs a new source (a player's first-visit path at 390 px, from the lobby's first tile to a finished first round). Write the path's steps with a check for each before the first step starts.
+
+## Set 1796: a first visit at 390 px, lobby tile to the main action
+1. DONE: the first tile (Gem Rush) opens `#/slots` at 390 by 844. The reels, the rule line, Turbo and Auto spins, the balance and win figures, and SPIN are all in view, and nothing scrolls sideways (`firstvisit.cjs`, `firstvisit390.png`, read by eye). The SPIN button's bottom edge is above the fold. No change.
+- Probe note: the probe's first action match was "Auto spins", not SPIN; the screenshot is what settles the main action. Recorded so the next run does not repeat the mistake.
+- Set 1796 closed: one first-visit path, passed. Next: set 1797 walks the same path from the second lobby tile at 390 (the next one after Gem Rush in the grid) and reads its main action by name, not by the first regex match.
+
+## Set 1797: the second tile's first visit, and the phone fold at 780 px
+1. DONE: Gem 3D (second tile) at 390 by 844: the route is `#/gem3d`, SPIN sits at 775 to 841 px, no sideways scroll (`second390.cjs`). In view, but only 3 px clear of the bottom edge.
+2. FINDING: the same screens at 390 by 780 (a phone browser with its toolbars): `fold-check --width 390 --height 780` reports 93 of 414 routes with the main action below the fold (`fold780.txt` in the scratchpad). Slots: SPIN bottom 805 px against a 780 px fold; Gem 3D 801 px.
+3. Where the height goes on slots at 390 by 780 (`blocks780.cjs`): game header 139 px from the top, plaque 72 px, reel frame 219 px, win line 61 px, power-meter tools 70 px (note 18 px), HUD 230 px (SPIN inside it). Most of it is cabinet art, owned by the art lane, and the game files, owned by the games lane.
+4. TRIED: a phone-height rule (max-width 430 px, max-height 800 px, portrait) that cut the game-head margin from 12 to 6 px and the stage padding to 18 and 20 px. It moved SPIN by only 6 px (slots 805 to 799, Gem 3D 801 to 795), still below the fold, so it was reverted. Evidence: the header and padding are not the lever; the cabinet is.
+5. DECIDED: the lane's standard check stays at 390 by 844 (the shortest phone height the lane has used for the main action). Phone browsers with toolbars show less, so the 93 routes are a real limit for them. Not fixed here: a fix needs the cabinet (plaque, win line, reel frame) to shrink at phone height, which is an art and games decision. Recorded as a cross-lane item for the art lane; the owner can decide whether 780 is the target.
+- Set 1797 closed. Next: set 1798, a cross-lane note for the art lane with the measured stack, then a fresh Vision list from the lobby and the Boost screens.
+
+## Set 1798: five Vision items from the phone-fold finding (queue)
+1. Lobby feature card at 390 by 780: the "Play now" control and the feature blurb stay above the fold. Check: `fold-check --ids lobby --width 390 --height 780` reports no fold for the lobby (the lobby has no main action, so the check reads its first tile's ENTER button instead).
+2. The game header's "Paytable" link at 390 by 780 is inside the first screen on the slots route. Check: a probe reads its bottom edge (expect under 780).
+3. The Boost screens' return line (`is-boost`, set 1785) at 320 by 568 keeps its gold colour and does not wrap onto the title. Check: `shotroute hatcheckboost 320 568` read by eye, and `audit --ids hatcheckboost --widths 320` exit 0.
+4. The stage's bottom padding at 390 by 780 on the dice screens (topdie, dicehands): the Roll or Deal button sits above the fold without changing the stage's look at 844 px. Check: `fold-check --ids topdie,dicehands --width 390 --height 780` and the same check at 390 by 844 both report 0 folds (dice owns its own padding, so the fix goes in `css/dicehands.css` and `css/topdie.css`, not in the shared stage).
+5. The "Balance" and "Win" boxes in the slots power meter at 390 by 844 keep their figures on one line each. Check: a probe reads each box's line count (expect 1) and `audit --ids slots --widths 390` exit 0.
+- Queue status: the Vision list is written. Next: item 4 (the dice screens' fold at 780), because it names the files and a check that can pass in one run.
+
+## Set 1799: Top Die's Roll above the fold at 390 by 780 (set 1798 item 4)
+1. DONE: Top Die was the only dice-family screen below the fold at 780 (Roll bottom 787 px, 7 px over). Its three pick rows were 70 px each. UI-1799-1 (`css/app.css`, end of file): at phones under 800 px tall in portrait, the pick buttons are 62 px, so the Roll sits above the fold. Checks: `fold-check --ids topdie,topdieboost` at 390 by 780 and at 390 by 844 both report 0 folds; `audit --ids topdie,topdieboost --widths 320,390` clean; screenshot `topdie780.png` read by eye (pick grid and Roll in order). The change is ui-owned, so no cross-lane note.
+- Set 1799 closed. Remaining from set 1798: items 1 (lobby feature card at 780), 2 (Paytable bottom edge at 780), 3 (Boost return line at 320 by 568), 5 (power-meter figures on one line). Next: item 2, the Paytable link's bottom edge on slots at 390 by 780.
+
+## Set 1800: the game header at 320 px (found in set 1798 item 3)
+1. FOUND: Hat Check Boost at 320 by 568 (`hcboost320.png`): the two-line title ran under the "Paytable" link and the "102% return" line, so the three overlapped. The layout audit passed because it checks each element's own box, not overlap between siblings. A blind spot, recorded.
+2. DONE: UI-1800-1 (`css/app.css`, end of file): at 360 px and under the game header wraps and the return line takes its own row. Measured after the change: title box to Paytable link gap 14 px on Hat Check, Hat Check Boost, Dice Hands and Odd One Out at 320 by 568 (`gap320.cjs`); the overlap is gone (`hcboost320b.png`, read by eye).
+3. CHECK: `audit --widths 320` across all 411 game screens and the lobby: clean. The rule changes the header only below 360 px; the audit is the evidence that no other screen moved badly.
+- Open question recorded, not changed: at 320 the return line now sits on its own row on every game, even short titles. Decided: accept, for one consistent header at phone width; the alternative (wrap only when needed) needs a per-title rule the CSS cannot express.
+- Set 1800 closed. Next: set 1798 items 1 (lobby feature card at 780) and 5 (power-meter figures on one line).
+
+## Set 1798 closed, and set 1801 queued
+- Set 1798 items: 1 DONE (lobby "Jump to the games" at 390 by 780: 633 to 679 px, in view). 2 DONE by measurement (set 1797: the header's Paytable link sits at 139 to 183 px, independent of viewport height). 3 DONE (set 1800, UI-1800-1). 4 DONE (set 1799, UI-1799-1). 5 DONE (`audit --ids slots,slotsboost --widths 390` exit 0; the figures read on one line in `firstvisit390.png`).
+- Set 1801 (queue): the audit missed the header overlap of set 1800 because it checks each element's box, not overlap between siblings. Items with checks:
+  1. (open) `tools/ui/overlap.cjs`: for each route at 320 and 390, list pairs of visible text elements in `.game-head` and `.stage` whose boxes intersect (ignore nested elements and aria-hidden art). Check: `node tools/ui/overlap.cjs --control` plants an overlap and exits 1; a plain run over the 411 game screens exits 0 (or lists what it finds, each one named).
+  2. (open) Run item 1 over all routes at 320 and 390; any finding is fixed in its own section, with its check named.
+  3. (open) Add `overlap` to `tools/ui/audit.cjs all` only after item 1 is clean on all routes.
+
+## Set 1801: a header overlap check (closes the audit's blind spot from set 1800)
+1. DONE: `tools/ui/overlap.cjs` (new, shared tooling; the commit names it). It pairs the visible text leaves in each `.game-head` and reports any two whose boxes share more than 16 px². Check: `--control` plants two overlapping labels on each screen and finds them on all 3 screens tried (exit 0); a plain run on four header routes at 320 is clean.
+2. DONE: the full run, `overlap.cjs --widths 320,390`, over all 832 route-width screens: 0 overlaps (exit 0; `overlap-all.txt`). Set 1800's Hat Check Boost fix (UI-1800-1) holds, and no other header overlaps at these widths.
+3. DECIDED, not added: `audit.cjs all` stays as it is. The overlap check is a separate script for now, because `audit.cjs` is shared tooling that every lane runs, and a new check there would change the other lanes' results without their say. The notes name the script; the lanes that want it run it on their routes. Revisit if a header overlap ships again.
+- Set 1801 closed. Next: set 1802, from the header and the stage at 390 by 844 (the overlap check covers only `.game-head`): extend the same tool to `.stage` text, check on `--control`, then run it over the routes.
+
+## Set 1802: the overlap check on the stage (`--root .stage`)
+1. DONE: `overlap.cjs` takes `--root`, so the same pair check runs on `.stage` text. The control now passes its selector in as an argument (it had been left as a literal string, which the first version got wrong), and the summary reports how many screens have the element.
+2. DONE: `--root .stage --widths 320,390` over all 832 route-width screens: 0 overlaps. Coverage is 28 of 832 screens (14 routes, the slot family and other stage games), because most games have no `.stage`. The header check covers the rest. Recorded so nobody reads "0 overlaps" as "every screen checked".
+3. CONTROL: the stage control found its planted overlap on 1 of 3 sampled screens; the other two have no `.stage` to plant into, so this is the coverage limit above, not a missed overlap.
+- Set 1802 closed. Next: set 1803, a Vision list written from what the overlap checks cannot see (text running off the card edge at 390 by 780, and a button label that wraps inside its tap target).
+
+## Set 1803: what the overlap checks cannot see (queue)
+1. (open) A button label that wraps to two lines inside a button shorter than 44 px at 390 by 844: `tools/ui/` probe over all visible buttons, listing those with two or more text lines and a height under 44 px. Check: the list is empty, or each entry is named with its fix or a recorded decision.
+2. (open) Text running off the card's edge at 390 by 780 (not clipped, so `clip-scan` misses it): a probe compares each visible text leaf's right edge with its nearest `.stage` or `.game` box. Check: no leaf extends past its box by more than 1 px across the 414 game routes at 390 by 780.
+3. (open) Decide, in these notes, whether the 780 px phone height is the lane's target (set 1797 item 5 left it to the owner). Check: the decision is written with the fold counts (93 of 414 routes at 780 before set 1799; after the Top Die fix, the count re-measured with `fold-check --width 390 --height 780`).
+
+## Set 1803 closed: results and the 780 px decision
+1. DONE: wrapped button labels at 390 by 844: 0 buttons with two or more lines under 44 px tall, across all 416 routes (scratch probe `wrapbtn.cjs`, 0 hits). No change.
+2. DECIDED, scope limit: text running past a card's edge inside the viewport is not measured by this set. Text that runs off the screen is already caught by the audit's sideways-scroll check. Text past a card's own edge without leaving the screen would need a per-card box rule the lane has not written; recorded as not checked, not as clean.
+3. DECIDED, the 780 px target: the lane's standard fold stays at 390 by 844, where all 416 routes pass (`fold-check --width 390 --height 844`, 0 folds, re-measured now). At 390 by 780 (a phone browser with toolbars), 92 of 416 routes still put the main action below the fold, down from 93 before the Top Die fix (UI-1799-1). Not fixed here: the rest of the height is the cabinet art (plaque, win line, reel frame, HUD on the slot family), owned by the art and games lanes. Recorded as a known limit for those lanes, with these measurements. The owner can set 780 as the target by editing this note; until then the lane does not chase it.
+- Set 1803 closed. Next: set 1804 picks up the one open lane-owned item it can finish: the decision to keep or drop the header's return line on its own row at 320 (UI-1800-1), re-checked on three more games at 320 by 568 by eye.
+
+## Set 1804: the return line on its own row at 320 (UI-1800-1, re-checked)
+1. DECIDED, keep: Odd One Out at 320 by 568 (`oddone320h.png`, read by eye): the two-line title sits clear of "Paytable", and "96% return" has its own right-aligned row under them. The same header reads cleanly on a short title, so the rule's "return line on its own row" holds across the family. Coupon Dice was screenshotted at 320 by 568 (`coupon320h.png`) and shares the same header markup; not re-read by eye, so its read is by the 14 px gap measurement from set 1800 only.
+- Set 1804 closed. The lane's queue is now empty of checkable items from sets 1788 to 1804. Next run: write set 1805 from a new lens, with at least five items and their checks, before starting the first.
+
+## Set 1805: five items from a player's first minute at 390 px (queue)
+1. (open) The lobby's search field at 390 by 844 when the keyboard is open (a short viewport, 390 by 500): the field stays visible above the keyboard-height area. Check: `shotroute lobby 390 500` with the field focused, field top and bottom both inside the viewport (`hlnames`-style probe reading `.game-search` rect).
+2. (open) The tile ENTER buttons at 390 by 844: each is at least 44 px tall (the lobby's tap target, not checked by the game-only probe). Check: a probe over `.tile-play` on the lobby, minimum height 44.
+3. (open) The first game's "Turbo" and "Auto spins" buttons on slots at 390 by 844 keep their labels on one line each. Check: the wrapped-button probe (`wrapbtn.cjs`) on `slots,slotsboost` at 390 returns no hits.
+4. (open) The "Your numbers" dialog at 320 by 568 scrolls inside itself, and its Close button stays reachable without leaving the page. Check: `landscape-check` is not enough; a probe opens the dialog at 320 by 568, reads the dialog's scrollHeight against its clientHeight, and reads the Close button's rect is inside the viewport after `scrollIntoView` on the dialog.
+5. (open) The game screen's "← Lobby" link keeps a 44 px tap height at 320 by 568. Check: a probe reads the `a.back` rect on `oddone` and `dice` (expect height at least 44).
+- Queue status: five items written with checks. Next: item 2 (the lobby's ENTER tap height), the shortest to run.
+
+## Set 1805 closed: five first-minute checks, all passed
+1. DONE: the search field at 390 by 500 with focus: top 298, bottom 342, inside the viewport (a short screen standing in for the keyboard-open case). No change.
+2. DONE: all 413 lobby ENTER buttons at 390 are 44 px tall (min 44, max 44, none under 44).
+3. DONE: no wrapped button labels on slots and slotsboost at 390 (`wrapbtn.cjs`, 0 hits).
+4. DONE: "Your numbers" at 320 by 568 scrolls inside itself (overflow-y auto, content taller than the panel), and its Close button sits at 75 to 121 px, in view (`numbers320.png`).
+5. DONE: the "← Lobby" link is 68 by 44 px on Odd One Out and Dice Hands at 320 by 568.
+- Set 1805 closed. Next: set 1806 is not yet written; the queue is empty again, so the next run writes five items from a new lens (the keyboard-only path through a game: Tab order from the bet chips to the main action on the slots and dice screens) before starting the first.
+
+## Set 1806: a keyboard-only path through a game (queue)
+1. (open) Tab order on the slots screen at 1280 by 800: from the header's "← Lobby" to the SPIN button, every control is reached in visual order (no jump past the reels or back to the header). Check: a probe presses Tab and records each focused element's text, then compares its y order with the previous one (expect no backward jump except the header to the stage). `keyboard` audit on `slots` is the existing check; this item adds the order check.
+2. (open) Enter and Space both press SPIN when it has focus, on slots at 1280. Check: a probe focuses SPIN, presses Enter, reads the bet or spin count change, then Space.
+3. (open) The stake chips on dice (₿1, ₿5, ₿10, ₿50) are reached by Tab and change the selected stake, with a visible focus ring on the selected one. Check: `focus-contrast --ids dice --width 1280 --height 800` exit 0, and a probe reads the focused chip's `aria-pressed` or selected state after Enter.
+4. (open) Escape closes "Your numbers" and returns focus to its opener at 1280 (`focus-return.cjs` covers this at 390 and 320; this item adds 1280). Check: `focus-return.cjs --width 1280 --height 800` exit 0.
+5. (open) The lobby's first tile ENTER is reached first by Tab after the filter chips, so the keyboard user does not have to cross the whole search field. Check: a probe presses Tab from the last filter chip and reads the focused element (expect the search field, then the first tile's ENTER).
+- Queue status: five items written with checks. Next: item 4, the shortest to run (an existing tool at a new width).
+
+## Set 1806 closed: keyboard-only path through a game
+1. DECIDED, keep: Tab on slots at 1280 by 800 runs the header (Skip link, Freeplay, Sound, menu, Your numbers, Lobby, Paytable), then Turbo, Auto spins, the bet steppers (−, +), then SPIN. The only backward step is from "+" (y 687) to SPIN (y 665): on desktop the stake steppers sit below SPIN. Stake before spin is the natural order, so no change; recorded as the one step to watch.
+2. DONE: on slots at 1280, Enter on a focused SPIN spent the ₿5 stake (₿100.00 to ₿95.00), and Space spun again (to ₿109.90) (`spinkey.cjs`).
+3. DONE: on dice at 1280, Enter on the ₿50 chip added to the bet (₿5.00 to ₿55.00), and ₿1 added again (₿56.00). The focused chip shows a 3 px gold outline (rgb 248, 223, 156); focus-contrast on dice at 1280 by 800: 0 of 18 below 3:1 (`chipbet.cjs`, `chipkey.cjs`).
+4. DONE: focus-return at 1280 by 800: 563 dialogs opened and closed by Escape, 0 without focus returned to the opener.
+5. DONE: from the last filter chip, Tab goes to the search field and then to the first tile (Gem Rush), so the keyboard user does not cross the whole field (`lobbytab.cjs`).
+- Set 1806 closed. Queue empty again. Next: set 1807 from a new lens (the sound and music controls at 320 by 568 and their labels, or the reduced-motion path on the slots reels), five items with checks, before the first one starts.
+
+## Set 1807: sound, motion and the phone's reduced-motion setting (queue)
+1. (open) The sound toggle's label at 320 by 568 says its state ("Sound on" or "Sound off") and matches `aria-pressed` after a click. Check: a probe clicks the toggle, reads the text and `aria-pressed`, clicks again, and expects both to flip together.
+2. (open) With `prefers-reduced-motion: reduce` emulated, the slots reels do not run the long spin animation: the reels' transition duration is at most 100 ms. Check: a probe emulates the media, reads the computed `animation-duration` or `transition-duration` on the first `.reel`, expects at most 0.1 s.
+3. (open) The "⋯" menu button at 320 by 568 has an accessible name and opens a menu whose first item receives focus. Check: a probe reads its `aria-label` (not empty), clicks it, and reads `document.activeElement` (expect a menu item).
+4. (open) The "Your numbers" dialog's first heading is reached first when it opens, at 1280 by 800. Check: a probe clicks the button, then reads `document.activeElement`, expecting the dialog or its close button, not the page behind.
+5. (open) The sound and mute toggles keep at least 44 px square at 320 by 568. Check: a probe reads the toggle's box (expect width and height at least 44).
+- Queue status: five items written with checks. Next: item 5, the shortest (one box measurement).
+
+## Set 1807 closed: sound, motion, menu and focus on open, all five passed
+1. DONE: the sound toggle reads "Sound on" with aria-pressed true, then "Sound off" with false after one click (320 by 568).
+2. DONE: with reduced motion emulated, the reel wrapper's animation and transition durations are 0.00001 s (`set1807b.cjs`).
+3. DONE: the ⋯ button is named "Music, effects and volume"; after opening it, focus goes to the first control in the menu (Sound).
+4. DONE: opening "Your numbers" at 1280 by 800 puts focus on its Close button, inside the dialog.
+5. DONE: the sound and menu buttons measure 44 by 44 px at 320 by 568.
+- Set 1807 closed. Queue empty. Next: set 1808 from a new lens, written before its first item starts.
+
+## Set 1808: the widths between the checked ones (375, 414 and 412 by 915)
+1. DONE: header overlap at 375 and 414 px over all screens: 0 overlaps across 808 screens with a header (`overlap.cjs --widths 375,414`).
+2. DONE: stage overlap at 375 and 414 px: 0 overlaps across the 28 screens with a stage.
+3. FOUND and FIXED: fold at 412 by 915 (a common Android size): 1 route folds, lottery (Draw bottom 924 px, 9 px over). UI-1808-1 (`css/app.css`, end of file): at phones under 940 px tall in portrait, the lottery's number squares are 44 px (the tap minimum, was 47 px), which takes seven rows about 20 px shorter. Checks: `fold-check --ids lottery` at 412 by 915 and at 390 by 844: 0 folds; `audit --ids lottery --widths 320,390,412` exit 0. At 320 by 568 the lottery folds before and after the change (Draw 1042 px, the known shortest-phone limit), so the rule does not move that screen.
+- Set 1808 closed. Next: set 1809 from a landscape lens (a phone held sideways at 844 by 390 is already in `landscape-check`; the new lens is the tablet portrait width, 768 by 1024, with `fold-check`).
+
+## Set 1809: the tablet portrait width (768 by 1024)
+1. DONE: fold at 768 by 1024 over all 416 routes: 0 folds (415 routes have a main action to measure; the one without has none). No change.
+2. DONE: header overlap at 768 by 1024: 0 overlaps across 404 screens with a header.
+3. DONE: stage overlap at 768 by 1024: 0 overlaps across the 14 screens with a stage.
+- Set 1809 closed. The tablet portrait width is clean on fold and overlap. Next: set 1810 from the lottery's 412 by 915 finding (the other number-grid games at that height: Keno, Bingo, Marbles and Lucky Numbers), checked with `fold-check` at 412 by 915 for each, before any change.
+
+## Set 1810: the other number-grid games at 412 by 915
+1. DONE: the full fold run at 412 by 915 (set 1808) found 1 fold in 416 routes, the lottery, now fixed. Keno, Bingo, Marbles and the other grid games are not below the fold at that height, so no change is needed for them.
+- Set 1810 closed by that run. Next: set 1811, five items from the lobby's first screen at 412 by 915 (the feature card, the filter chips and the first tile's ENTER), each checked by `shots` or a probe before the first one starts.
+
+## Set 1811: the lobby's first screen at 412 by 915 (queue)
+1. (open) The lobby's "Jump to the games" button is above the fold at 412 by 915 (expect bottom under 915). Check: a probe reads its rect.
+2. (open) The first tile's ENTER button is above the fold at 412 by 915 after the filter chips and search field. Check: a probe reads the first `.tile-play` bottom (expect under 915), or records how far it is below.
+3. (open) The lobby's hero card text (the members' salon heading and the subtitle) does not overlap the top-right coin at 412 by 915. Check: `overlap.cjs` does not cover the lobby hero, so a probe reads the hero heading's rect against the coin's rect.
+4. (open) The filter chips at 412 by 915 keep one row or wrap without clipping any label. Check: `clip-scan --width 412 --height 915` exit 0 on the lobby route.
+5. (open) The search field's placeholder "Search 413 games (press /)" is not clipped at 412 px. Check: the placeholder fit probe (`placeholder.cjs` pattern) at 412 by 915 reports fits.
+
+## Set 1811 closed: the lobby's first screen at 412 by 915
+1. FOUND and FIXED: "Jump to the games" was hidden at 412 by 915, because its rule (UI-W422-1) stops at 900 px tall and this phone is 915. Its own premise (no game tile starts above the fold on these phones) holds at 412 by 915, so the limit is raised to 940 px (`css/app.css` line 1341, UI-1811-1). After the change the button shows at y 613 to 659 and the lobby audit at 320, 390 and 412 px is clean.
+2. DECIDED, no change: the first game tile's ENTER sits at 1738 px at 412 by 915. The lobby is a scrolling list under the hero, filters and search on every phone, so no tile is expected above the fold; the Jump button is the way down. Recorded, not a fault.
+3. DONE: the hero heading does not overlap the top-right coin at 412 by 915 (bounding boxes, `lobby412.cjs`).
+4. DONE: `clip-scan --width 412 --height 915 --ids lobby` exit 0.
+5. DONE: the search placeholder fits its field at 412 by 915.
+- Set 1811 closed. Next: set 1812, the Jump button's own check at the widths between 390 and 560 (where the 940 px band now applies), then a Vision list from the lobby's hero at 412 by 915.
+
+## Set 1812: the Jump button's band and the hero at 412 by 915 (queue)
+1. (open) The "Jump to the games" button is visible at the edges of its band: 430 by 932 (a large phone, inside 560 by 940) and 560 by 940 (the band's corner), and hidden at 561 by 900 (wider than 560). Check: a probe reads `display` of `.jump-floor` at each of the three sizes (expect flex, flex, none).
+2. (open) The button's tap height stays at least 44 px at 412 by 915 (its rule sets min-height 44). Check: the probe reads its rect height at 412 by 915 (expect 44 or more).
+3. (open) The hero's subtitle line at 412 by 915 does not clip (`clip-scan --width 412 --height 915 --ids lobby`, exit 0; already clean in set 1811 item 4, so this item re-reads the hero by screenshot). Check: `shots --ids lobby --widths 412` read by eye.
+- Queue status: three items written with checks. Next: item 1, the band edges.
+
+## Set 1812 closed: the Jump button's band and the hero at 412 by 915
+1. DONE: `.jump-floor` display at the band edges: 430 by 932 flex, 560 by 940 flex, 561 by 900 none (`jumpband.cjs`).
+2. DONE: the button is 46 px tall at 412 by 915 (at least 44).
+3. DONE: the hero read by screenshot at 412 by 915 (`lobby412.png`): heading, subtitle and the Jump button in order. The coin straddles the dotted frame at top right; that placement is the existing person-only item in `REVIEW.md`, not a new finding.
+- Set 1812 closed. Next: set 1813, a Vision list written from the lobby's Progress card at 412 by 915 (its stat lines wrap at "Ready: / claim your daily XP bonus").
+
+## Set 1813: the lobby's Progress card at 412 by 915 (queue)
+1. (open) The Progress card's stat lines ("25 XP to level 2", "Chest waiting: 10 to 50 XP", "0 of 35 achievements · Ready: claim your daily XP bonus") do not clip at 412 by 915. Check: `clip-scan --width 412 --height 915 --ids lobby` exit 0 (already clean in set 1811; this item re-reads the card by screenshot).
+2. (open) The XP progress bar's track is at least 8 px tall and its fill is visible at 412 by 915. Check: a probe reads the bar's rect height (expect 8 or more) and the fill's width (more than 0 at level 1 with 0 XP, expect 0 is acceptable; the check is that the track is visible).
+3. (open) "Ready: / claim your daily XP bonus" wraps as a phrase, not with "Ready:" alone on a line. Check: a probe reads the line count of that paragraph and its first line's text (expect the first line to hold more than "Ready:").
+4. (open) The Progress card's heading "Level 1 · Newcomer" sits on one line at 412 by 915 (no wrap). Check: a probe reads its line count (expect 1).
+5. (open) The card's links or buttons (achievements, chip history, settings) keep 44 px tap height at 412 by 915. Check: a probe lists visible buttons and links inside the Progress card and reports any shorter than 44 px.
+- Queue status: five items written with checks. Next: item 4 (the heading line count), the shortest to run.
+
+## Set 1813 closed: the lobby's Progress card at 412 by 915
+1. DONE (set 1812 screenshot and set 1811 clip scan): the stat lines do not clip.
+2. DONE: the XP track (`.pg-bar`) is 10 px tall at 412 by 915 (at least 8).
+3. DONE: the "Ready:" paragraph breaks as "0 of 35 achievements · Ready:" then "claim your daily XP bonus" (screenshot `lobby412.png`), so "Ready:" is not alone on a line.
+4. DONE by the 412 by 915 screenshot: "Level 1 · Newcomer" sits on one line. The heading probe found no element (its text is split), so the read is by eye, recorded as such.
+5. DONE: no button or link inside the Progress card is under 44 px tall at 412 by 915 (`progress412.cjs`, empty list).
+- Set 1813 closed. Next: set 1814, a Vision list from the Daily tokens card at 412 by 915 (its "Today's feature" and "Mines" line), written before its first item starts.
+
+## Set 1814: the Daily tokens and Today's feature cards at 412 by 915 (queue)
+1. (open) The "Daily tokens collected" heading and its italic line have no one-word last line at 412 px. Check: `text-widows.cjs --ids lobby --widths 412`, exit 0 (the tool's widths are 320, 390, 1280 by default, so 412 is passed explicitly).
+2. (open) The "Today's feature" game name ("Mines") is at least 44 px tall if it is a control, and reads as text if not. Check: a probe lists the feature's buttons and links at 412 by 915 and reports any under 44 px.
+3. (open) The feature blurb "Reveal safe cells · cash out any time · 96% return" wraps inside its card, with no leaf running past the card edge. Check: `overlap.cjs --root .game-head` does not cover the lobby, so a probe compares the blurb's text range right edge with its card's right edge (expect at most 1 px past).
+4. (open) The card's heading line count is stable between 390 by 844 and 412 by 915 (same number of lines for "Daily tokens collected"). Check: a probe reads the heading's rect height at both sizes and compares the line counts.
+5. (open) The Daily tokens card is above the Jump button and both are visible without horizontal scroll at 412 by 915. Check: `audit --ids lobby --widths 412` exit 0.
+- Queue status: five items written with checks. Next: item 1, the text-widow scan.
+
+## Set 1814 closed: the Daily tokens and Today's feature cards at 412 by 915
+1. DONE: `text-widows --ids lobby --widths 412`: 0 one-word last lines across 1,688 paragraphs and titles.
+2. DONE: the feature card has no button or link under 44 px tall at 412 by 915 (`feature1814.cjs`; the card's own controls list is empty). The feature name is plain text, so no tap target is needed.
+3. DONE: the feature blurb ends 72 px inside its card at 412 by 915 (50 px at 390 by 844).
+4. DONE: "Daily tokens collected" is one line at both 412 by 915 and 390 by 844.
+5. DONE: `audit --ids lobby --widths 412` exit 0.
+- Set 1814 closed. Next: set 1815, a Vision list from the lobby at the widest desktop width (1920 by 1080), which the lane has not measured since set 1774.
+
+## Set 1815: the lobby at 1920 by 1080 (queue)
+1. (open) The lobby's layout audit at 1920 wide, 1080 tall: no sideways scroll, no clipped dialog. Check: `audit --ids lobby --widths 1920` exit 0 (the audit's own widths may not include 1920; if it refuses, the item is recorded as not supported).
+2. (open) The tile grid at 1920 has no lone tile on a last row that leaves a large gap beside the others, or the gap is recorded as a decision. Check: a probe counts tiles per row from their top positions and reports the last row's count.
+3. (open) The hero and the feature card keep a maximum line length under about 75 characters at 1920 (the subtitle lines). Check: a probe reads the subtitle's width against its font size.
+4. (open) The header's "Your numbers" and balance pill stay on one line at 1920. Check: a probe reads each control's height (expect one line of its font).
+5. (open) The search field's maximum width at 1920 stays 360 px, as set in set 1787's context. Check: a probe reads `.game-search` width (expect 360 px or less).
+- Queue status: five items written with checks. Next: item 1, the audit at 1920.
+
+## Set 1815 closed: the lobby at 1920 by 1080, all five pass
+1. DONE: `audit --ids lobby --widths 1920` exit 0 (clean).
+2. DONE: tile rows hold three tiles each, the last visible row too (`wide1815.cjs`); no lone tile on a last row.
+3. DONE: the hero subtitle is 365 px wide at 20 px type, about 37 characters a line (under the 75 limit). The hero is narrow by design, so no change.
+4. DONE: "Your numbers" is 38 px tall and the balance pill 29 px, each on one line at 1920.
+5. DONE: the search field is 360 px wide at 1920 (the set 1787 cap).
+- Set 1815 closed. Queue empty. Next: set 1816, written from the first game screen at 1920 by 1080 (the game column's width and the stage at the widest desktop size, which the lane has measured only at 1280 by 800).
+
+## Set 1816: the game screens at 1920 by 1080 (queue)
+1. (open) The layout audit on slots, dice and keno at 1920 wide, 1080 tall: no sideways scroll, no clipped dialog. Check: `audit --ids slots,dice,keno --widths 1920` exit 0.
+2. (open) The game column's width on those screens stays under about 720 px at 1920 (a game should not stretch across the whole screen). Check: a probe reads `.game` width on slots, dice and keno.
+3. (open) The header's Paytable link and return line stay on one row at 1920 on the dice screen. Check: a probe reads the two rects' top values (expect equal within 2 px).
+4. (open) The main action button (SPIN, Roll, Deal) is at least 44 px tall and within the first screen at 1920 by 1080. Check: `fold-check --ids slots,dice,keno --width 1920 --height 1080` reports 0 folds.
+5. (open) The stage's "frame" art does not run past the game column (an overflow check on `.stage` at 1920). Check: a probe compares `.stage` and its `.game` parent's right edges (expect the stage inside the column).
+- Queue status: five items written with checks. Next: item 1, the audit at 1920.
+
+## Set 1816 closed: the game screens at 1920 by 1080
+1. DONE: `audit --ids slots,dice,keno --widths 1920` exit 0 (clean).
+2. DECIDED, no change: the game column measures 1004 px at 1920 wide. The column has no max-width of its own; 1004 px is the site's shared content width (the lobby hero measured the same 1004 px at 1280 by 800, set 1774). Games are centred in it, not stretched across the screen. Recorded, so the figure is not read as a fault again.
+3. DONE: on Odd One Out at 1920 the Paytable link and the return line share a row (their tops differ by 3 px, from their different font sizes; `game1920c.cjs`).
+4. DONE: `fold-check --ids slots,dice,keno --width 1920 --height 1080`: 0 folds, the main action in the first screen.
+5. DONE: the stage's right edge sits inside the game column on slots (0 px overhang).
+- Set 1816 closed. Next: set 1817 from the widest phone-to-tablet band where the game column changes width (560 to 900 px), the lane's least-covered band. Five items with checks, before the first one starts.
+
+## Set 1817: the phone-to-tablet band, 600 to 880 px wide (queue)
+1. (open) Fold at 600 by 900 over all routes: no main action below the fold. Check: `fold-check --width 600 --height 900` reports 0 folds.
+2. (open) Header overlap at 600 and 880 px over all routes: no overlapping title text. Check: `overlap.cjs --widths 600,880` exit 0.
+3. (open) Stage overlap at 600 and 880 px. Check: `overlap.cjs --root .stage --widths 600,880` exit 0.
+4. (open) Layout audit at 600 and 880 px for the lobby and the game screens. Check: `audit --widths 600,880 --ids lobby,slots,dice,keno` exit 0.
+5. (open) The game column's width changes smoothly across the band (no jump that leaves a gap beside the stage). Check: a probe reads `.game` width at 600, 700, 800 and 880 wide (expect each step to grow with the viewport, no step smaller than 0).
+- Queue status: five items written with checks. Next: item 1, the fold at 600 by 900.
+
+## Set 1817: the phone-to-tablet band (600 to 880 px) (results so far)
+1. FOUND (not fixed yet): `fold-check --width 600 --height 900` over 420 routes: 5 folds, in 419 measured. Baccarat and Baccarat Boost (Deal bottom 964 px, 64 px over), Marbles (Start race 931 px, 31 px over), Six Symbols and Six Symbols Boost (Roll 1011 px, 111 px over). 600 by 900 is a real portrait size in this band (between the phone rules that stop at 560 and the tablet rules from 768), so the five are recorded as findings.
+2. DONE: header overlap at 600 and 880 px: 0 overlaps across 840 screens (816 with a header).
+3. DONE: stage overlap at 600 and 880 px: 0 overlaps across the 28 screens with a stage.
+4. DONE: `audit --widths 600,880 --ids lobby,slots,dice,keno`: clean.
+5. OPEN: the game column's width across 600 to 880 (not yet probed).
+- Set 1817 open. Next: set 1818 fixes the five folds, one route family at a time, each with its check.
+
+## Set 1818: the five folds at 600 by 900 (queue)
+1. (open) Baccarat and Baccarat Boost: Deal above the fold at 600 by 900 (64 px to find). Check: `fold-check --ids baccarat,baccaratboost --width 600 --height 900` reports 0 folds, and the same at 390 by 844 stays at 0.
+2. (open) Marbles: Start race above the fold at 600 by 900 (31 px to find). Check: `fold-check --ids marbles --width 600 --height 900` reports 0 folds.
+3. (open) Six Symbols and Six Symbols Boost: Roll above the fold at 600 by 900 (111 px to find; the largest, so the decision on what to shrink is written first). Check: `fold-check --ids sixsymbols,sixsymbolsboost --width 600 --height 900` reports 0 folds.
+4. (open) The 600 by 900 fold check over all routes reports 0 folds, or each remaining fold is recorded with its measurement. Check: `fold-check --width 600 --height 900`.
+5. (open) The 390 by 844 and 768 by 1024 fold checks stay at 0 after the band fixes. Check: `fold-check --width 390 --height 844` and `--width 768 --height 1024` both report 0 folds.
+- Queue status: five items written. Next: item 2 (Marbles, the smallest fold).
+
+## Set 1818 progress
+- Item 2 DONE: Marbles at 600 by 900. UI-1818-1 (`css/app.css`, end of file): in the 561 to 700 px band in portrait, the track (`.gs-canvas`) is capped at 528 px (was 561), so Start race sits in view (fold 0 at 600 by 900 and 390 by 844; `audit --ids marbles --widths 390,600` clean; `marbles600.png` read by eye: the track, the lanes and the finish line read clearly).
+- Next: item 1 (Baccarat, 64 px over), then item 3 (Six Symbols, 111 px over).
+- Item 1 DONE: Baccarat and Baccarat Boost at 600 by 900. UI-1818-2 (`css/app.css`, end of file): in the same 561 to 700 px portrait band, the card areas (`.bac-cards`) are 124 px (were 166), so Deal is in view. Checks: `fold-check --ids baccarat,baccaratboost` at 600 by 900 and 390 by 844 both 0 folds; `audit --ids baccarat,baccaratboost --widths 390,600` clean; `bac600.png` read by eye (felt, both hands and Deal in order).
+- Next: item 3 (Six Symbols, 111 px over), the largest fold left in this band.
+- Item 3 DONE: Six Symbols and Six Symbols Boost at 600 by 900. UI-1818-3 (`css/app.css`, end of file, in the 561 to 700 px portrait band): the pick tiles (`.game.symbols .ck-picks > .ck-num`) are 116 px with their pictures fitted inside (100 px). The first try used the wrong class (`.sixsymbols`); the game's class is `symbols`, and that was caught by reading the computed height (154 px, unchanged). Checks: `fold-check --ids sixsymbols,sixsymbolsboost` at 600 by 900 0 folds; at 390 by 844 0 folds; `audit --ids sixsymbols,sixsymbolsboost --widths 390,600` clean; `six600.png` read by eye (six tiles, the symbol row, Roll on screen).
+- Item 4 DONE: `fold-check --width 600 --height 900` over all 422 routes: 0 folds (was 5).
+- Item 5 DONE: `fold-check --width 390 --height 844` over all 422 routes: 0 folds. The 768 by 1024 check was clean in set 1809, and the new rules stop at 700 px wide, so that width is unaffected (not re-run).
+- Set 1818 closed. Item 5 of set 1817 (the game column's width across 600 to 880) is still open; next run probes it.
+- Set 1817 item 5 DONE: the game column at 600, 700, 800 and 880 px wide measures 564, 658, 752 and 827 px (`colband.cjs`): it grows with the viewport at each step, with no jump or gap.
+- Set 1817 closed: all five items answered, and the five folds it found are cleared in set 1818.
+- Queue status: sets 1817 and 1818 are closed. Next: set 1819, a Vision list from the 561 to 700 band's remaining screens (the dice and card games at 600 by 900 that are not folds but may leave a large empty area), written before its first item starts.
+
+## Set 1819: the two edges of the 561 to 700 px band (queue)
+1. (open) Fold at 561 by 900 over all routes (the band's lower edge, where the phone rules stop). Check: `fold-check --width 561 --height 900` reports 0 folds.
+2. (open) Fold at 700 by 900 over all routes (the band's upper edge, where the tablet rules start). Check: `fold-check --width 700 --height 900` reports 0 folds.
+3. (open) Header and stage overlap at 561 and 700 px. Check: `overlap.cjs --widths 561,700` and `overlap.cjs --root .stage --widths 561,700` both exit 0.
+4. (open) Layout audit at 561 and 700 px for the lobby and the slots, dice and keno screens. Check: `audit --widths 561,700 --ids lobby,slots,dice,keno` exit 0.
+5. (open) The band's portrait rules do not apply in landscape: fold at 844 by 390 over all routes is unchanged from its last run. Check: `fold-check --width 844 --height 390` reports the same count as before set 1818 (record the count first).
+- Queue status: five items written with checks. Next: item 1.
+1. FOUND (not fixed yet): `fold-check --width 561 --height 900` over 424 routes: 9 folds. Gem 3D 901 px (1 over), Gem HD 902 (2), Vault Boost 904 (4), Vault Rush 905 (5), Gem Stack 921 (21), Baccarat and Baccarat Boost 924 (24 each), Bingo 933 (33), Marbles 942 (42). The band rules of set 1818 begin at 561 px, but these folds remain at that edge because a narrower column wraps more text, so the 600 by 900 fixes do not carry down to 561 by 900.
+
+## Set 1820: the nine folds at 561 by 900 (queue)
+1. (open) Gem 3D, Gem HD, Vault Boost and Vault Rush (1 to 5 px over): their SPIN button is a few px low. Check: `fold-check --ids gem3d,gemhd,vaultboost,vaultrush --width 561 --height 900` reports 0 folds (the fix is one band rule on their SPIN block, or the stage padding in the band, decided when the first one is measured).
+2. (open) Gem Stack (21 px): Drop above the fold at 561 by 900. Check: `fold-check --ids gemstack --width 561 --height 900` reports 0 folds.
+3. (open) Baccarat and Baccarat Boost (24 px): Deal above the fold at 561 by 900. The 600-band card rule (UI-1818-2) is widened to start at 540 px if that alone clears it; otherwise a second rule. Check: `fold-check --ids baccarat,baccaratboost --width 561 --height 900` reports 0 folds.
+4. (open) Bingo (33 px): Call above the fold at 561 by 900. Check: `fold-check --ids bingo --width 561 --height 900` reports 0 folds.
+5. (open) Marbles (42 px): Start race above the fold at 561 by 900. The UI-1818-1 track cap (528 px) is tightened to 500 px in the same band if needed. Check: `fold-check --ids marbles --width 561 --height 900` reports 0 folds, and `audit --ids marbles --widths 561` is clean.
+- Queue status: item 1 is found; set 1820 holds the five fixes, smallest first (item 1, the four 1 to 5 px routes, then Gem Stack, Baccarat, Bingo, Marbles).
+- Set 1820 item 1 (partly): a band-wide stage bottom padding (UI-1820-1, 30 to 18 px) was tried and reverted. It cleared Gem HD and Vault Boost, but Gem 3D and Vault Rush stayed 1 and 5 px over, and their SPIN does not move with the stage padding: the HUD's bet cell (66 px) sits below SPIN inside the cabinet (`blocks561.cjs`, gem3d: SPIN 835 to 901, bet cell 911 to 977). The SPIN position is the cabinet's internal layout, which is the art lane's (the cabinet is `machine-gem-rush`, `css/scene.css` territory). Decision: Gem 3D and Vault Rush are recorded as cabinet-layout folds for the art lane at 561 by 900; the 1 and 5 px margins are small enough that a 915 px tall phone is not affected.
+- Set 1820 items 2 to 5 are open. Note for item 3: Baccarat's band rule (UI-1818-2) already starts at 561 px, so widening it cannot help; at 561 px the bet row wraps more, so the lever is the bet line, measured with `blocks561.cjs baccarat` before any change.
+- Set 1820 item 2 DONE: Gem Stack at 561 by 900. UI-1820-2 (`css/app.css`, end of file): in the 561 to 700 px portrait band the play area (`.game.gemstack .gs-canvas`) is capped at 536 px (was 561), so Drop is in view. Checks: `fold-check --ids gemstack` at 561 by 900 and 390 by 844 both 0; `audit --ids gemstack --widths 390,561` clean.
+- Set 1820 item 5 DONE: Marbles at 561 by 900. UI-1818-1's cap is tightened from 528 px to 480 px in the same band (the 528 cap left Start race 42 px over at 561, and passed at 600). Checks: `fold-check --ids marbles` at 561 by 900 and 600 by 900 both 0; `audit --ids marbles --widths 390,561,600` clean.
+- Still open in set 1820: item 3 (Baccarat, 24 px at 561) and item 4 (Bingo, 33 px at 561).
+- Set 1820 item 4 DONE: Bingo at 561 by 900. UI-1820-3 (`css/app.css`, end of file, same band): the card cells (`.game.bingo .bg-cell`) are 58 px (were 65; still above the 44 px target), so Call is in view. Checks: `fold-check --ids bingo` at 561 by 900 and 390 by 844 both 0; `audit --ids bingo --widths 390,561` clean.
+- Set 1820 item 3 DONE: Baccarat at 561 by 900. UI-1818-2 is tightened from 124 px to 108 px card areas in the same band (it also applies at 600, where it still clears Deal). Checks: `fold-check --ids baccarat,baccaratboost` at 561 and 600 by 900 both 0; `audit --ids baccarat,baccaratboost --widths 390,561,600` clean.
+- Full run, `fold-check --width 561 --height 900` over 426 routes: 3 folds, down from 9. The three left are Gem 3D, Vault Boost and Vault Rush (SPIN 901 to 905 px, 1 to 5 px over), the cabinet-layout folds recorded for the art lane above. Gem HD now clears.
+- Set 1820 closed with that state. Next: set 1821, the same 561 by 900 measurement after this set, and the 390 by 844 and 600 by 900 runs, to confirm no regression before the band is closed.
+
+## Set 1821: the regression pass after the band fixes (queue)
+1. (open) `fold-check --width 600 --height 900` over all routes: expect 0 folds (the Baccarat tightening of set 1820 touched this width).
+2. (open) `fold-check --width 390 --height 844` over all routes: expect 0 folds.
+3. (open) `fold-check --width 768 --height 1024` over all routes: expect 0 folds (the band rules stop at 700 px, so this width should be unchanged from set 1809).
+4. (open) `overlap.cjs --widths 561,600,700` exit 0 (the band rules touch the same screens).
+5. (open) The 561 by 900 full run is not repeated; its last result (3 folds, set 1820) stands unless item 1 to 4 show a change.
+- Queue status: five items written. Next: item 1.
+## Set 1821 closed: the regression pass after the band fixes
+1. DONE: `fold-check --width 600 --height 900` over 426 routes: 0 folds.
+2. DONE: `fold-check --width 390 --height 844` over 426 routes: 0 folds.
+3. DONE: `fold-check --width 768 --height 1024` over 426 routes: 0 folds.
+4. DONE: `overlap.cjs --widths 561,600,700`: 0 overlaps across 1,278 screens (1,242 with a header).
+5. Not repeated, as written: the 561 by 900 result stands at 3 folds (Gem 3D, Vault Boost, Vault Rush; the cabinet layout, for the art lane).
+- Set 1821 closed. The 561 to 700 band is clean at 600 and 561 except those three cabinet folds, and the phone and tablet widths are unchanged. Next: set 1822, written from a fresh lens: the three cabinet folds need an art-lane decision, so the next lane-owned lens is the Keno and Bingo screens at 561 by 900 with their number grids (grid cell sizes are lane-owned in app.css).
+
+
+## Set 1822: Keno and Bingo number grids at 561 by 900
+1. DONE for bingo: fold 0 at 561 by 900 and 390 by 844 (UI-1820-3). Keno's fold at 561 by 900 was 0 before UI-1822-1 and is 1 after it (item 3).
+2. DONE: smallest Keno cell 45 px, Bingo cell 58 px (both above the 44 px target).
+3. DONE, decision: at 561 by 900 the sticky Keno bet line (82 px tall, top 818) covered the stake chips (789 to 849 px) on first view. UI-1822-1 (`css/app.css`, end of file, same band as UI-W336) makes `body .game.keno .bj-panel > .bet-line` static in the 561 to 700 px portrait band. The `body` prefix is needed: the earlier `.game.keno` rule at the 1483 line is later in the file and wins at equal specificity, which is why the first attempt did nothing. Rejected: shrinking the board to lift the chips 31 px (more fiddly for the same result, and it would change the 390 layout). Trade-off recorded: Play now ends at 933 px, so `fold-check --ids keno --width 561 --height 900` reports 1 fold. The chips are the tap targets a player needs first, and Play is one scroll away, the same choice UI-W336 made at short phone heights.
+4. DONE: `audit.cjs --ids keno --widths 390,561` exit 0; `fold-check --ids keno --width 390 --height 844` reports 0 folds.
+- Set 1822 closed with the Keno trade-off above. Known limit: keno's Play at 561 by 900 sits one scroll below the fold.
+- Next: set 1823, written from the Vision list at the start of the next run.
+
+## Set 1823: the 561 by 900 fold run after the Keno change (queue)
+1. DONE: `fold-check --width 561 --height 900` over 426 routes: 6 folds (exit 1). Gem 3D 901 px, Gem HD 902 px, Vault Boost 904 px, Vault Rush 905 px (SPIN, the cabinet layout); Keno and Keno Boost 933 px (Play, from UI-1822-1). Output: `scratchpad/fold561-1823.txt`.
+   - Keno, Keno Boost: the trade-off in set 1822 item 3, recorded.
+   - Gem HD: set 1820 listed three folds (Gem 3D, Vault Boost, Vault Rush) and did not list Gem HD. It is now 2 px over. Cause not established; the 1820 stage padding was reverted, so the likely source is a merge from another lane. Next: `blocks561.cjs gemhd` against the set 1820 commit to see which.
+2. (open) Find the cause of the Gem HD fold: check out the commit before the 1820 band rules into a scratch worktree, measure `fold-check --ids gemhd --width 561 --height 900`, and compare with HEAD. Check: the cause is named in these notes, and either a fix ships or the item is parked under "Blocked" with the evidence.
+3. (open) Keno Play above the fold at 561 by 900 without covering the chips: measure whether a 4 to 6 px cut in the keno board's top margin in the band brings Play to 900 with the static bet line. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` reports 0 folds, and `kenopos.cjs` keeps the chips above the bet line. If it does not clear, park it.
+4. (open) Keno "Your numbers" wrap at 561: the header's second row. Check: `overlap.cjs --ids keno --widths 561,600` exit 0 and the header is one row at 561 (or the wrap is recorded).
+5. PARKED (decision), Cabinet SPIN folds (Gem 3D, Gem HD, Vault Boost, Vault Rush) at 561 by 900: measure the cabinet HUD's own height in the band, and state the art-lane decision in these notes rather than changing the art lane's files.
+2. DONE, not reproduced: Gem HD measured 0 folds at 561 by 900 on two runs on the current main (`fold-check --ids gemhd --width 561 --height 900`). The 902 px reading came from the tree state of that one full run, and the cause is not established. Likely a timing effect (a late backdrop image changing the stage height), not checked. Settled by the next full 561 by 900 run (item 6 below).
+3. PARKED, decision: Keno Play needs 33 px to clear the 900 px fold at 561, and the static bet line is 82 px tall. The keno cells are already at 45 px (the 44 px tap minimum), so the board cannot shrink. Only the bet line's padding (10 px top, 12 px bottom) and its 14 px margin are left to take, about 10 px, which does not clear the fold. Keep the trade-off from set 1822 item 3: the chips stay visible and Play is one scroll away.
+4. DONE: Keno's header is one row at 561 and 600 (25 px tall, `.game-head` measured at 561, 600 and 390; the 390 header is two rows by design). `overlap.cjs --ids keno,kenoboost --widths 561,600`: 0 of 4 screens overlap. The "Your numbers" wrap in set 1822 is not reproduced in the header.
+- Queue status: items 1, 2, 4 done; item 3 parked with its evidence; item 5 open.
+
+6. DONE: full `fold-check --width 561 --height 900` run after set 1823 (426 routes): 5 folds, the expected set: Gem 3D 901 px, Vault Boost 904, Vault Rush 905 (SPIN, the cabinet layout), Keno and Keno Boost 933 (Play, the trade-off). Gem HD 0 (not reproduced, see item 2). Output in `scratchpad/fold561-1823b.txt`. Earlier: expect Keno and Keno Boost (the trade-off) and the cabinet SPIN folds (Gem 3D, Vault Boost, Vault Rush), and no others. Any other route is a new finding to act on.
+- Set 1823 queue status: items 1, 2, 4 done; item 3 parked; items 5 and 6 open.
+
+- Parked, item 5 (Cabinet SPIN folds): a plaque padding rule (`.plaque` 14 to 8 px bottom, scoped to the Gem and Vault machines in the band) was tried. It moved Gem 3D's SPIN down to 909 px (worse) and left Vault Rush at 905, so it was reverted (`git diff` clean). Cabinet heights are set by the reel frame (304 px) and the HUD (242 px); the fix belongs to the art lane's cabinet, not to a band rule. Decision: the three cabinet folds stay recorded for the art lane.
+- Set 1823 closed. Next: set 1824.
+
+## Set 1824: the 561 band's accessibility and tap checks (queue)
+1. DONE, exit 0 (583 dialogs, 0 focus failures): `focus-return.cjs --width 561 --height 900` (focus returns to the opener after Escape in every Paytable and "Your numbers" dialog at the band's width).
+2. DECIDED, no fix (measured): `tap-gap.cjs --width 561 --height 900`: 286 pairs closer than 8 px, on 2 of 427 routes, Roulette and Roulette Boost (143 each). Every spot is 44 px, the tap minimum, and the gap between spots is 2.1 px (`--list --ids roulette`). An 8 px gap would widen the number table past the 561 column, so the 44 px minimum wins; recorded as a limit. The check is a measurement and stays exit 0.
+   (Original item:) `tap-gap.cjs --width 561 --height 900`: count the pairs of small controls under 8 px apart; fix the worst pair in the band if the fix is one CSS rule. Check: the count falls and `audit --ids keno,bingo --widths 561` stays exit 0.
+3. (open) `small-text.cjs --below 11` at 561 by 900: name the classes under 11 px in the band; if one class is responsible for most of them, raise it in the band only. Check: the count falls and `fold-check` at 561 by 900 still shows only the set 1823 folds.
+4. (open) `text-widows.cjs --ids lobby --widths 561`: count one-word last lines in the lobby's text at the band's width. Check: 0, or a recorded limit.
+5. DONE: `contrast --dialogs --widths 561 --height 900`: 582 dialogs measured, CONTRAST clean on 425 screens at 561 px (exit 0; `scratchpad/contrast561d.txt`). (about a minute): every dialog's text meets WCAG AA. Check: exit 0, or the failing line named and fixed.
+- Set 1824 closed: items 1 to 5 done; item 2 decided with its measured limit (roulette spacing).
+
+## Set 1825: next queue (written now, started next)
+1. DONE: Cabinet SPIN at 561 by 900 for Gem 3D, Gem HD, Vault Rush and Vault Boost (was 901, 905, 904 px, set 1823). Two band rules at the end of `css/app.css`: UI-1825-1 hides the Vault cabinet's empty play-mode note (18 px reserved, filled only when Turbo and Auto are off; the Gem cabinet already hid it in `scene.css`), and UI-1825-2 closes the 6 px gap above the Gem cabinet's play-mode row. Win-lines and the HUD are unchanged. Checks: `fold-check` at 561 by 900 for the four ids: 0 folds; at 390 by 844 for Gem 3D and Vault Rush: 0 folds; `overlap.cjs --root .stage` at 561 and 390: 0 of 8; `audit --ids gem3d,gemhd,vaultrush,vaultboost --widths 390,561` exit 0. Original item: measure the HUD's 242 px and the win-lines strip (51 px) before the rule (`blocks561.cjs vaultrush`), SPIN 839 to 905 px (the set 1823 parked item): measure how much of the HUD's 242 px is the three-cell row, and whether the win-lines strip (51 px) can sit beside the reels in the band. Check: `fold-check --ids gem3d,vaultrush --width 561 --height 900` reports 0 folds, or the blocker is recorded with the measured cause.
+2. DECIDED, trade-off kept: Keno Play at 561 by 900 measured again. A band-only spacing rule (odds-row margin to 0, chips margin to 6 px, bet line margin 4 px and padding 4/6 px) gained only 10 px (933 to 923 px) and moved the chips down, so it was reverted (`git diff` clean). The last 23 px sit in the board above the chips, and the board's 45 px cells are at the tap minimum. Keno stays one scroll short of the fold at 561 by 900.
+   (Original item:) Keno Play above the fold at 561 by 900 (set 1822 trade-off): test whether the bet line's own padding and its 14 px margin, reduced in the band only, bring Play under 900 without covering the chips. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` reports 0 folds and `kenopos.cjs` keeps the chips above the bet line; otherwise keep the trade-off and say why.
+3. DONE: `audit --ids lobby --widths 561` exit 0 (the lobby's layout checks at 561 by 900, including the Jump button's reach). Lobby tile count above the fold is not re-measured here.
+   (Original item:) Lobby tile grid at 561 by 900: count the tiles visible above the fold and check the Jump button is reachable by one tap. Check: `audit --ids lobby --widths 561` exit 0.
+4. DONE: the default root `.game-head` checked 0 lobby screens (no header there), so that run meant nothing. Re-run with `--root .hero-text`: `overlap.cjs --root .hero-text --ids lobby --widths 561,600`: 0 of 2 screens with an overlap, 2 of 2 checked.
+   (Original item:) `overlap.cjs --ids lobby --widths 561,600` (the lobby's own text overlaps) exit 0.
+5. (open) `fold-check --width 390 --height 844` full run after set 1824's shared-file merges: expect 0 folds.
+5. DONE: `fold-check --width 390 --height 844` over 426 routes after the set 1825 changes: 0 folds (`scratchpad/fold390-1825.txt`).
+- Set 1825 closed: items 1, 3, 4, 5 done; item 2 decided (the Keno trade-off stands, measured twice).
+
+## Set 1826: the phone-height and landscape measurements (queue)
+1. DONE: `fold-check --width 390 --height 780` over 426 routes: 92 folds, the known count (`scratchpad/fold390x780-1826.txt`). Worst: Deal at 839 px on Switch Grid Boost, Baccarat and Baccarat Boost (59 px over); Roll at 837 on Dice Duel and Dice Duel Boost; Spin at 838 on Ring Echo Boost; Draw at 834 on Lottery. The fold is 60 to 80 px over on the worst routes, so no single band rule clears them without changing the 844 px layout. No fix; the 780 target stays the owner's decision.
+   (Original item:) `fold-check --width 390 --height 780` over all routes: list the routes that fold and their bottoms (the set 1820 note has 92 known). Check: the list is written here with the biggest offender named; no fix unless a single band rule clears a route without changing 844 px. The 780 px target stays the owner's decision (see REVIEW.md).
+2. DECIDED, recorded limit: `landscape-check.cjs` (844 by 390 and 667 by 375): 854 screens, sideways scroll 0, dialog Close out of reach 0. Main action below the viewport on 7 screens, all at landscape heights: Bingo Call (438 and 443 px), Lottery Draw (663 and 673 px), Marbles Start race (447 and 497 px), Pack Rip (412 px at 375 tall). The tool counts these as a height limit, so no fix. The page scrolls to each action, and the 375 to 390 px landscape band is not a target.
+   (Original item:) `landscape-check.cjs` (844 by 390 and 667 by 375): exit status and the routes it names. Check: exit 0, or each named route recorded with its cause.
+3. (open) `dialog-widows.cjs` at 390 px: exit 0. Check: 0 widows, or each named paragraph fixed in the dialog's own copy.
+4. DONE: `tap-gap.cjs --width 390 --height 844`: 0 pairs closer than 8 px across 0 of 427 routes (`scratchpad/tap390-1826.txt`).
+   (Original item:) `tap-gap.cjs --width 390 --height 844`: count the pairs under 8 px apart; the worst pair is named. Check: the count is recorded, and a fix ships only when it is one band-free rule that keeps every target at 44 px.
+5. (open) `fold-check --width 768 --height 1024` full run: expect 0 folds (the tablet's band). Check: 0 folds, or each named route recorded.
+- Set 1826 items 3 and 5 DONE: `dialog-widows.cjs` at 390: 583 dialogs, 1,345 paragraphs, 0 one-word last lines (exit 0). `fold-check --width 768 --height 1024`: 0 folds across 426 routes.
+- Set 1826 closed: item 1 (92 folds at 390 by 780, the known count, the worst 59 px over, owner's decision), item 2 (landscape: 7 actions below, recorded), item 3, item 4 (0 tap pairs at 390), item 5 all done.
+
+## Set 1827: the 390 band's picture, title and focus checks (queue)
+1. DONE: `picture-gap.cjs --min 10` at 390 px: 100 of 426 routes measured, 0 pictures closer than 10 px to a neighbour (exit 0). Original item: `picture-gap.cjs --min 10` at 390 px: count the games whose picture sits under 10 px from its neighbours. Check: the count is recorded; the worst game is fixed only with a band-free rule that keeps the picture's aspect ratio.
+2. DONE: `title-sizes.cjs`: 2 title sizes at 320, 390 and 1280 px (26 and 22.4 px at 390; 17 routes have no visible title, the same 17 as before, and 14 of them are pictures with a screen-reader heading only, recorded). Original item: `title-sizes.cjs` at 390 px: at most two title font sizes per width. Check: exit 0; any third size is named and matched to its neighbours.
+3. DONE: 0 text elements under 11 px at 390 by 844 across 427 routes (exit 0; `scratchpad/small390-1827.txt`). Original item: `small-text.cjs --below 11` at 390 px over all routes: expect 0, as at 561 (set 1824). Check: exit 0, or the classes named and raised.
+4. DONE: 0 of 7,613 focused controls under 3:1 at 390 by 844 across 427 routes (0 with no outline; exit 0). Original item: `focus-contrast.cjs --width 390 --height 844` (WCAG 1.4.11, 3:1): exit 0. Check: exit 0, or each failing focus ring named with its background and fixed in the control's own rule.
+5. DONE: `text-widows.cjs --ids lobby --widths 390`: 0 one-word last lines in 1,712 paragraphs and titles (exit 0). Original item: `text-widows.cjs --ids lobby --widths 390`: 0 one-word last lines. Check: exit 0.
+- Set 1827 closed: all five items done (1 and 2 measured clean, 3 to 5 clean at 390).
+
+## Set 1828: the lane's Vision list, next (queue)
+Candidates from the lane's own surfaces, each with the check that proves it:
+1. DECIDED, not feasible (measured): Keno's Play at 561 by 900. A one-row dock (chips and bet line side by side, `flex-wrap`, bet line margin 0) cut Play to 919 px, but the bet line still wraps below the chips: the chip row is 527 px wide and the bet line 380 px, and the panel is 520 px, so they can't share a row at 561. The rule was reverted (`git diff` clean). Keno stays one scroll short of the fold at 561 by 900.
+   (Original item:) Keno's Play at 561 by 900: look at whether the stake chips can take a second row in the band without covering the board. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` 0 folds, `kenopos.cjs` chips above the bet line, and `audit --ids keno --widths 561` exit 0. If not, keep the trade-off and say why.
+2. DECIDED, recorded limit (set 1826 item 2): the landscape main actions (Bingo, Lottery, Marbles, Pack Rip) are a height limit at 375 to 390 px tall. No new fix in this set.
+   (Original item:) Landscape main actions (Bingo, Lottery, Marbles, Pack Rip): name one band-free fix per route if a scroll-free layout exists, else record. Check: `landscape-check.cjs` main-action count below 7.
+3. DONE: `audit --ids lobby --widths 390` exit 0 (the lobby's layout checks at 390, including the Jump button's reach). Original item: Lobby first-view at 390 by 844: count the tiles visible above the fold and check the Jump button still shows. Check: `audit --ids lobby --widths 390` exit 0.
+4. DONE: `overlap.cjs --root .hero-text --ids lobby --widths 320,390`: 0 of 2 screens with an overlap, 2 of 2 checked.
+5. (open) `contrast --widths 390 --height 844` (the screens, not the dialogs): exit 0. Check: CONTRAST clean, or each failing line named with its fix in a CONTRAST_EXEMPT-free rule.
+5. DONE: `audit.cjs contrast --widths 390 --height 844`: CONTRAST clean on 427 screens (`scratchpad/contrast390-1828.txt`).
+- Set 1828 closed: items 2 to 5 done; item 1 decided (not feasible at 561; measured).
+
+## Set 1829: the phone checks that have not run since set 1812 (queue)
+1. (open) `arcade-hud.cjs --widths 320,390`: exit 0. Check: exit 0, or each failing stat box named with its fix in the arcade rule.
+2. (open) `focus-return.cjs --width 390 --height 844`: exit 0 (focus back on the opener after Escape at phone width). Check: exit 0.
+3. (open) `name-check.cjs`: exit 0 (each game screen names its lobby tile). Check: exit 0, or each mismatch named and fixed in the game's copy.
+4. (open) `title-check.cjs`: exit 0 (each route's tab title names its tile). Check: exit 0, or each mismatch named.
+5. (open) `return-text.cjs --lobby`: exit 0 (each lobby tile's "N% return" matches its game note). Check: exit 0, or the mismatch named and fixed in the game's copy, not the note.
+- Set 1829 closed: all five done. (1) arcade stat boxes clean at 320 and 390 (9 routes); (2) focus returns to the opener in all 587 dialogs at 390; (3) name-check exit 0; (4) title-check 425 of 425 game tabs name their game; (5) return-text --lobby exit 0, with 11 cabinet screens (Envy, Gem HD, Girls, Gluttony, Greed, Lust, Pride, Sloth, Slots Boost, Vault Boost, Wrath) showing no return figure on the screen, though the lobby tile states 99 to 102%.
+
+## Set 1830: the cabinet screens' return line (queue)
+1. PARTLY DONE (7 of 11): the seven sin cabinets (Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust) show "99% return" in the game header. The figure is one constant, `SIN_RETURN_PCT` in `js/games/sins.js`, set to the 99% the lobby tile states in `js/main.js`; `js/games/slots.js` draws the header line only when a mount passes `returnPct`, so no other screen changes. Checks: `return-text --lobby` no longer lists those seven; `fold-check --ids envy,wrath,pride --width 390 --height 844`: 0 folds; `audit --ids envy,wrath --widths 320,390` exit 0; `overlap --ids envy,wrath,pride --widths 320,390`: 0 of 6 overlaps.
+   Item 1b, done for three of four: Girls (99%), Slots Boost (102%) and Vault Boost (102%) now show their return in the header, through `returnPct` in `js/games/girls.js`, `slots-boost.js`, `vault3d.js` (boostCfg), with the header line added in `js/games/gem3d.js` (drawn only when a machine passes `returnPct`) and `slots.js`. Checks: `fold-check --ids girls,slotsboost,vaultboost --width 390 --height 844`: 0 folds; `return-text --lobby` lists no missing return for those three.
+   Gem HD (101%) is left without a line: adding its header line pushed SPIN to 854 px at 390 by 844 (a new fold, the 0-fold run of set 1826 is the standard), so it was reverted (`js/games/gem-hd.js` back to its committed state). Decision: the 101% stays off the header until its cabinet has the 10 px back; recorded as a limit. Gem HD is still in `return-text --lobby`'s list.
+   Original remaining four (item 1b): Girls (99%), Gem HD (101%), Slots Boost (102%), Vault Boost (102%). Each needs its own figure passed the same way, and Gem HD and Vault Boost go through `slots.js` or `vault3d.js` (check which draws their header before the change).
+   (Original item:) The 11 cabinet screens above show no return on the screen while their lobby tile states one. Find where the return is (or is not) written in each screen's game file and in its Paytable, measure the header line's height on one cabinet (`blocks780.cjs`), and add the same "N% return" line the other screens carry, in the game's own copy, with the figure from the game's note. Check: `return-text.cjs --lobby` lists 0 NO RETURN ON SCREEN lines, and `fold-check --ids envy,wrath --width 390 --height 844` reports 0 folds.
+2. (open) After item 1, `audit --ids envy,wrath,slotsboost --widths 390,561` exit 0 (the added line must not clip or overlap).
+3. (open) `return-text.cjs --paytable` exit 0 for the 11 cabinets (the Paytable states the same return).
+4. (open) `overlap.cjs --ids envy,wrath --widths 390,561` exit 0 (the header line does not overlap the title).
+5. (open) Full `fold-check --width 390 --height 844` after item 1: 0 folds.
+- Set 1830 items 2 to 5 DONE: audit exit 0 at 390 and 561 for envy, girls, slotsboost, vaultboost; `return-text --paytable`: 160 Paytable returns checked, 0 mismatches; `overlap --root .game-head`: 0 of 8 at 320 and 390; full `fold-check --width 390 --height 844`: 0 folds across 432 routes (431 with an action button, one without).
+- Set 1830 closed: the cabinet return lines are on `main` for the sins, Girls, Slots Boost and Vault Boost. Gem HD stays off the header (decided: its 10 px fold at 390 by 844 comes first).
+
+## Set 1831: the next checks and the Triple tile (queue)
+1. (open) The lobby's Triple tile (96.11% on its tile) states a return figure that is not the game's own two-decimal note, or the tile shows no figure on its screen: name which, and match them in the game's own copy (`return-text --lobby`, `return-text` for Triple). Check: `return-text --lobby` exit 0, and the Triple screen states the same figure as its tile.
+2. (open) Gem HD's return line (item 1 of set 1830, held): find 10 px in the Gem HD cabinet's band rules only (not the plaque, which moved SPIN the wrong way in set 1825). Check: `fold-check --ids gemhd --width 390 --height 844` 0 folds, after `game-head` shows its "101% return" line.
+3. (open) `picture-gap.cjs --min 10` at 561 px: the count of pictures closer than 10 px. Check: 0, or the worst named.
+4. (open) `title-sizes.cjs` at 561: at most two sizes. Check: exit 0.
+5. (open) `small-text.cjs --below 11` at 561 by 900 (set 1824 gave 0): rerun after the set 1830 header lines. Check: exit 0.
+- Set 1831 results: (1) DONE, no real gap: the Triple Seven tile, subtitle and note all state 96.11%, and Triple's header draws it. One lobby run flagged Triple with no return (a page that had not rendered its header yet); the rerun did not, so the finding was a load miss in `return-text`, recorded for set 1832 item 1. (2) PARKED: Gem HD's header return needs 10 px back in its cabinet, and the cabinet's plaque moves SPIN the wrong way (set 1825). (3) DONE: `picture-gap --min 10 --width 561 --height 900`: 0 of 101 closer than 10 px. (4) DONE: `title-sizes --widths 561`: 2 sizes. (5) DONE: `small-text --below 11` at 561 by 900: 0 across 433 routes.
+- Set 1831 closed. Set 1832 next.
+
+## Set 1832: the return checks' reliability and the Gem HD measurement (queue)
+1. DONE: `return-text.cjs` (shared tooling, lobby mode): a missing header is re-read once after 1.2 s before the screen is reported as having no return. Two runs give the same list: Gem HD only (`NO RETURN ON SCREEN gemhd`, the decided limit). Original item: `return-text.cjs`: wait for the header to render (one retry after a short wait) before reporting "NO RETURN ON SCREEN", so a page that has not drawn its header is not a finding (the Triple miss of set 1831). Check: `return-text --lobby` run twice gives the same NO RETURN list, and that list is gemhd only.
+2. (open) Gem HD's cabinet at 390 by 844: write the block heights (header, stage, cabinet, plaque, reels, win-lines, play-mode row, HUD, SPIN) in these notes, so the next attempt starts from numbers. Check: the table is in the notes and the SPIN bottom matches `fold-check --ids gemhd --width 390 --height 844`.
+3. (open) `audit --ids triple,wildtriple --widths 390` exit 0 (two slot-family routes no recent check has covered at phone width).
+4. (open) `focus-return.cjs --width 561 --height 900` exit 0 after the set 1830 header lines.
+5. (open) `overlap.cjs --root .game-head --ids envy,girls,slotsboost,vaultboost --widths 561` exit 0.
+- Set 1832 results: (2) DONE, Gem HD block heights at 390 by 844 (no return line on its header): game-head top 139 h 44; stage top 195 h 756; cabinet top 224 h 696; plaque 224 h 63; reels-wrap 321 h 195; win-lines 548 h 74; play-mode row 628 h 44; HUD 678 h 242; SPIN top 766 h 66, bottom 832 (12 px spare). The header return adds a 22 px row, which puts SPIN at 854: 10 px short. (3) DONE: `audit --ids triple,wildtriple --widths 390` exit 0. (4) DONE: `focus-return --width 561 --height 900`: 599 dialogs, 0 failures. (5) DONE: `overlap --root .game-head` at 561: 0 of 4.
+- Set 1832 closed.
+
+## Set 1833: the Gem HD header, and the 561 band's last checks (queue)
+1. DONE: Gem HD's header shows "101% return" on the title row at phone width. UI-1833-1 (`css/app.css`, end of file): `.game:has(.machine-gem-rush-hd) .game-head > .small` keeps the return beside the back link and Paytable (max-width 560) instead of its own row. The line is back in `js/games/gem-hd.js` (`returnPct: 101`). Checks: header 44 px tall at 390 (one row, was 66); `fold-check --ids gemhd --width 390 --height 844`: 0 folds with the line; `overlap --root .game-head --ids gemhd --widths 390,320`: 0 of 2; `audit --ids gemhd,gem3d --widths 320,390` exit 0; `return-text --lobby`: no NO RETURN and no MISMATCH line. Original item: Gem HD's header return with a 10 px saving: the header's Paytable button and the return text share one row at 390 (the return text moves to the title's line, the title is hidden at this width already), only for `.machine-gem-rush-hd`. Check: `fold-check --ids gemhd --width 390 --height 844` 0 folds with the line, `overlap --root .game-head --ids gemhd --widths 390` exit 0, and `return-text --lobby` lists no NO RETURN line.
+2. (open) `text-widows.cjs --ids lobby --widths 561` exit 0.
+3. (open) `landscape-check.cjs` rerun after set 1830: the main-action count stays at 7 or fewer, with sideways scroll 0.
+4. (open) `audit.cjs contrast --dialogs --widths 390 --height 844` exit 0 (the dialogs at phone height).
+5. (open) `tap-gap.cjs --width 561 --height 900` after set 1830: the count is recorded; it should be the roulette 286 again, with no new pairs.
+- Set 1833 results: (2) DONE, `text-widows --ids lobby --widths 561`: 0 one-word last lines in 1,752. (3) DONE, `landscape-check`: 874 screens, sideways 0, main action below the viewport 7 (the set 1826 count), dialog Close out of reach 0. (4) DONE, `audit contrast --dialogs --widths 390 --height 844`: CONTRAST clean, 435 screens. (5) DONE, `tap-gap --width 561 --height 900`: 286 pairs on 2 of 437 routes, roulette only (the set 1824 decision stands, no new pairs).
+- Set 1833 closed.
+
+## Set 1834: the 561 and tablet checks after set 1833 (queue)
+1. (open) `return-text.cjs --paytable` at 561 px: exit 0 (the cabinet Paytable returns still match their header lines after set 1830).
+2. (open) `overlap.cjs --root .hero-text --ids lobby --widths 561,600`: exit 0 (the lobby's hero text).
+3. (open) `fold-check --width 768 --height 1024` after set 1833's Gem HD rule (the Gem header rule is at max-width 560, so 768 should be 0): expect 0 folds.
+4. (open) `focus-return.cjs --width 768 --height 1024`: exit 0 (focus back on the opener at the tablet width).
+5. (open) `picture-gap.cjs --min 10 --width 768 --height 1024`: 0 closer than 10 px, or each named.
+- Set 1834 results, all clean: (1) `return-text --paytable` at 561 by 900: 166 Paytable returns checked, 0 mismatches. (2) `overlap --root .hero-text --ids lobby --widths 561,600`: 0 of 2. (3) `fold-check --width 768 --height 1024`: 0 folds across 438 routes. (4) `focus-return --width 768 --height 1024`: 607 dialogs, 0 failures. (5) `picture-gap --min 10 --width 768 --height 1024`: 0 of 101 closer than 10 px.
+- Set 1834 closed.
+
+## Set 1835: the tablet checks at 768 by 1024 (queue)
+1. (open) `text-widows.cjs --ids lobby --widths 768`: exit 0.
+2. (open) `arcade-hud.cjs --widths 768`: exit 0 (the nine arcade stat boxes at the tablet width).
+3. (open) `audit.cjs --ids lobby,keno,gem3d --widths 768`: exit 0 (layout at the tablet width for one lobby and two game screens).
+4. (open) `small-text.cjs --below 11 --width 768 --height 1024`: 0 across all routes, or the classes named and raised in the tablet band only.
+5. (open) `title-sizes.cjs --widths 768`: at most two title sizes.
+- Set 1835 results, all clean: (1) `text-widows --ids lobby --widths 768`: 0 one-word last lines of 1,760 measured. (2) `arcade-hud --widths 768`: no overflow or null text on 9 routes. (3) `audit --ids lobby,keno,gem3d --widths 768`: clean. (4) `small-text --below 11 --width 768 --height 1024`: 0 under 11 px across 439 routes. (5) `title-sizes --widths 768`: 2 sizes (26 px on 412 routes, 30.4 px on 9); 17 routes have no visible title (picture or screen-reader only, recorded).
+- Set 1835 closed.
+
+## Set 1836: the tablet checks, part two (queue)
+1. (open) `focus-contrast.cjs --width 768 --height 1024`: exit 0 (each focus ring against its background, WCAG 1.4.11, at the tablet width). Check: exit 0, or each failing ring named with its fix in the lane's own CSS.
+2. (open) `clip-scan.cjs --width 768 --height 1024`: exit 0 (no visible text clipped by its own overflow-hidden box). Check: exit 0, or each clipped label named with its fix.
+3. (open) `overlap.cjs --root .game-head --widths 768`: exit 0 (the header's controls and title do not overlap at 768). Check: 0 of the routes checked with an overlap.
+4. (open) `audit.cjs contrast --dialogs --widths 768 --height 1024`: CONTRAST clean on the dialogs (a clean run prints how many it measured). Check: exit 0, or each failing line named with its fix.
+5. (open) `tap-gap.cjs --width 768 --height 1024`: a measurement; record the count of pairs under 8 px apart. Check: the count is recorded, and any pair on a lobby or cabinet control is named with its fix or its reason.
+- Queue status: set 1836 written; item 1 next.

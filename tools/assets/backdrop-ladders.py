@@ -64,15 +64,11 @@ OVERRIDES['keno-phone'] = {'master': 'assets/keno/bg-keno-2000.png', 'aspect': 0
 # the Catch lobby tile (queue 146 b): the tile draws 282 px on a desktop window (900 by 1080 at 1x), 315 (1280 by 800) and 352 to 502 on phones, so it takes the same width split as Keno: `catch-wide` (windows wider than 600 px, base 1.5 times 282 = 423) and `catch-phone` (up to 600 px, base 1.5 times 352 = 528; its css key is written without the space after the colon, `@media (max-width:600px)`, because the Keno phone rule has the same media text and the two keys must differ). The Catch game stage `.mg:has(.gc-field) .mg-stage` draws at 624 px at every window (json min and max), so it is planned automatically (`catch-stage`, like `pairs-stage`). Masters: `assets/catch/bg-catch-2400.png`.
 OVERRIDES['catch-wide'] = {'master': 'assets/catch/bg-catch-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-catch': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
 OVERRIDES['catch-phone'] = {'master': 'assets/catch/bg-catch-2400.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
-OVERRIDES['catch-stage'] = {'master': 'assets/catch/bg-catch-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.gc-field) .mg-stage': (624, None)}}
 # the Draw lobby tile and game stage (queue 146 b): the tile `.art.art-reaction` draws 282 px on a desktop window, 315 at 1280 and 352 to 442 on phones, the same grid as Catch, so it takes the same width split: `draw-wide` (base 423) and `draw-phone` (base 528). The phone key is `@media (max-width:600px) and (min-width:0px)`, a different text from the Keno and Catch keys, because keys must be unique. The Draw game stage `.mg:has(.qd-pad) .mg-stage` draws at 540 px at every window, planned automatically (`draw-stage`). Masters: `assets/draw/bg-draw-2400.png`.
 OVERRIDES['draw-wide'] = {'master': 'assets/draw/bg-draw-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-reaction': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
 OVERRIDES['draw-phone'] = {'master': 'assets/draw/bg-draw-2400.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:0px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
-OVERRIDES['draw-stage'] = {'master': 'assets/draw/bg-draw-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.qd-pad) .mg-stage': (540, None)}}
 # the Stack lobby tile is parked (queue 146 b, Blocked in docs/lanes/art.md): its copies read 38 to 42 dB in WebP at every rung, so only `stack-stage` is planned. The Stack stage `.mg:has(.st-board) .mg-stage` draws at 576 px at every window (json min and max), planned automatically (`stack-stage`). Masters: `assets/stack/bg-stack-2400.png`.
-OVERRIDES['stack-stage'] = {'master': 'assets/stack/bg-stack-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.st-board) .mg-stage': (576, None)}}
 # the Whack game stage (queue 146 b): `.mg:has(.wg-grid) .mg-stage` draws 540 to 594 px and the Strike stage `.mg:has(.hs-wrap) .mg-stage` 606 to 642 px (json box ranges), so each is planned automatically at its widest box. The lobby tile `.art.art-whack` stays on the whack family until its own check. Masters: `assets/whack/bg-whack-2400.png`.
-OVERRIDES['whack-stage'] = {'master': 'assets/whack/bg-whack-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.wg-grid) .mg-stage': (594, None)}}
 OVERRIDES['whack-strike'] = {'master': 'assets/whack/bg-whack-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.hs-wrap) .mg-stage': (642, None)}}
 # the Gem Stack lobby tile (queue 146 e, the 720 family): the tile `.art.art-gemstack` draws 282 px (900 by 1080), 315 (1280 by 800), 352 (390 wide) and 442 (480 wide) like the other tiles, so it takes the wide and phone split at a 1440 master (its largest file; the canvas game reads bg-gemstack-720 and -1440 by name, so the tile families use their own copy names `gemstack-wide` and `gemstack-phone`).
 OVERRIDES['gemstack-wide'] = {'master': 'assets/gemstack/bg-gemstack-1440.png', 'aspect': 2 / 3, 'rules': {'.art.art-gemstack': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1440)])}}
@@ -84,6 +80,12 @@ OVERRIDES['marbles-wide'] = {'master': 'assets/marbles/bg-marbles-1440.png', 'as
 OVERRIDES['marbles-phone'] = {'master': 'assets/marbles/bg-marbles-1440.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:6px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1440), (3.5, 1440), (4, 1440)])}}
 OVERRIDES['pusher-wide'] = {'master': 'assets/pusher/bg-pusher-1440.png', 'aspect': 2 / 3, 'rules': {'.art.art-coinpusher': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1440)])}}
 OVERRIDES['pusher-phone'] = {'master': 'assets/pusher/bg-pusher-1440.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:7px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1440), (3.5, 1440), (4, 1440)])}}
+# queue 147 d, the Dice lobby tile `.art.art-dice` (box 282 to 352 desktop and phone, 442 at 480 wide): the master is aspect 0.625 (not 2/3); the wide and phone split at the 2560 master
+OVERRIDES['dice-wide'] = {'master': 'assets/dice/bg-dice-2560.png', 'aspect': 0.625, 'sharp': True, 'rules': {'.art.art-dice': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
+OVERRIDES['dice-phone'] = {'master': 'assets/dice/bg-dice-2560.png', 'aspect': 0.625, 'sharp': True, 'rules': {'@media (max-width:600px) and (min-width:14px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
+# queue 147 c, the Table (Roulette-lobby) tile `.art.art-rl` (box 282 to 502): the wide and phone split; the table game's felt and roulette rules stay on the table family
+OVERRIDES['rl-wide'] = {'master': 'assets/table/bg-table-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-rl': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
+OVERRIDES['rl-phone'] = {'master': 'assets/table/bg-table-2400.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:13px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
 # queue 147 c, the Stadium (Penalty) lobby tile `.art.art-penalty` (box 247 to 502): the wide and phone split at the 2200 master; the penalty stage `.penalty .pen-stage` stays on the stadium family
 OVERRIDES['stadium-wide'] = {'master': 'assets/stadium/bg-stadium-2200.png', 'aspect': 2 / 3, 'rules': {'.art.art-penalty': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
 OVERRIDES['stadium-phone'] = {'master': 'assets/stadium/bg-stadium-2200.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:12px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
@@ -94,7 +96,7 @@ OVERRIDES['pegs-phone'] = {'master': 'assets/pegs/bg-pegs-2400.png', 'aspect': 2
 OVERRIDES['swap-wide'] = {'master': 'assets/swap/bg-swap-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-gemswap': (320, [(1.1, 423), (1.2, 465), (1.3, 508), (1.4, 550), (1.5, 593), (1.6, 634), (1.7, 676), (1.8, 719), (1.9, 761), (2, 804), (2.25, 846), (2.5, 951), (2.75, 1058), (3, 1164), (3.5, 1269), (4, 1480)])}}
 OVERRIDES['swap-phone'] = {'master': 'assets/swap/bg-swap-2400.png', 'aspect': 2 / 3, 'rules': {'@media (max-width:600px) and (min-width:10px)': (502, [(1.1, 528), (1.2, 580), (1.3, 634), (1.4, 686), (1.5, 740), (1.6, 792), (1.7, 844), (1.8, 898), (1.9, 950), (2, 1004), (2.25, 1056), (2.5, 1187), (2.75, 1320), (3, 1453), (3.5, 1584), (4, 1848)])}}
 # rules the probe finds under one family name that a later pass moved to a family of their own (both Gem Pairs rules now: `pairs-stage` and `pairs-tile`)
-DROP = {'pairs': ['.mg:has(.gp-grid) .mg-stage', '.art.art-memory'], 'keno': ['.art.art-keno'], 'catch': ['.art.art-catch', '.mg:has(.gc-field) .mg-stage'], 'draw': ['.art.art-reaction', '.mg:has(.qd-pad) .mg-stage'], 'stack': ['.mg:has(.st-board) .mg-stage'], 'gemstack': ['.art.art-gemstack'], 'lucky': ['.art.art-lottery'], 'marbles': ['.art.art-marbles'], 'pusher': ['.art.art-coinpusher'], 'swap': ['.art.art-gemswap'], 'pegs': ['.art.art-pachinko'], 'stadium': ['.art.art-penalty'],    'whack': ['.mg:has(.wg-grid) .mg-stage', '.mg:has(.hs-wrap) .mg-stage']}
+DROP = {'mines': ['.mn-screen .mn-grid', '.mg:has(.gd-grid) .mg-stage', '.art.art-mines'], 'breaker': ['.art.art-breaker'], 'pairs': ['.mg:has(.gp-grid) .mg-stage', '.art.art-memory'], 'keno': ['.art.art-keno'], 'catch': ['.art.art-catch', '.mg:has(.gc-field) .mg-stage'], 'draw': ['.art.art-reaction', '.mg:has(.qd-pad) .mg-stage'], 'stack': ['.mg:has(.st-board) .mg-stage'], 'gemstack': ['.art.art-gemstack'], 'lucky': ['.art.art-lottery'], 'marbles': ['.art.art-marbles'], 'pusher': ['.art.art-coinpusher'], 'swap': ['.art.art-gemswap', 'html .gw-board'], 'pegs': ['.art.art-pachinko'], 'stadium': ['.art.art-penalty'], 'table': ['.art.art-rl'], 'dice': ['.art.art-dice'],    'whack': ['.mg:has(.wg-grid) .mg-stage', '.mg:has(.hs-wrap) .mg-stage']}
 # the canvas games that draw a backdrop copy by name from js/ (paintBackdrop in js/backdrop.js: a `cover` picture over a W by H canvas at the page's density, so drawn max(W * d, H * d / aspect) device px wide):
 # family -> (W, H, [(highest density, copy width)]): the game's own file picks the copy by a density threshold. These copies are written, read at every STEPS density they serve and never pruned (item 136)
 CANVAS = {
@@ -404,6 +406,8 @@ def solve(fam):
 
 
 def main():
+    if '--density' in sys.argv:
+        return density_main()
     names = [a for a in sys.argv[1:] if not a.startswith('--')]
     do_check = '--check' in sys.argv
     write = '--write' in sys.argv
@@ -447,6 +451,60 @@ def main():
                 print(f'{fam}: {len(stale)} copies on disk that no rung uses ({" ".join(stale)}); --write --prune removes them (check that nothing else names them first)', file=sys.stderr)
     if write:
         open(CSS, 'w').write('\n'.join(want))
+    return 0
+
+
+
+# queue 152 (1): a cover-fit density report for the live tile rules, read from css/scene.css. A cover fit is limited by
+# whichever axis overflows (is cropped), so the copy's density on a box is min(copy_w / box_w, copy_h / box_h) per device pixel
+# (the cropped axis is not drawn at the larger ratio). Boxes are measured on the lobby (tools/assets/tile-views in the
+# lane's scratchpad: the painted art box), and each view takes the copy whose descriptor is the first at or above its DPR.
+# Informational: `--density` prints the report and exits 0; the gate (`--check`) does not read it until the tiles are fixed.
+TILE_VIEWS = {
+    # queue 192 item 2: the lobby selectors are .art.art-coinpusher and .art.art-pachinko, so the keys match the class names (the copies are 3:2 wide crops, see docs/lanes/art.md queue 191)
+    'coinpusher': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+                   (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
+    'pachinko': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+                 (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
+    'marbles': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+                (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
+    # 1.25x and 1.5x are in the list too (queue 153): the live rules serve a 1.25x and a 1.5x copy, and at those ratios the
+    # device box is 1.25 or 1.5 times the css box, so the cap is checked there as well.
+    'breaker': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+                (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
+    'mines': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+              (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
+}
+
+
+def live_list(sel):
+    """[(descriptor, file)] for the first `sel { background: image-set(...)` line in css/scene.css."""
+    for line in open(os.path.join(ROOT, 'css', 'scene.css'), encoding='utf-8'):
+        if line.startswith(sel + ' { background: image-set('):
+            body = line.split('image-set(', 1)[1].split(') center', 1)[0]
+            return [(float(d), f) for f, d in re.findall(r"url\('\.\./assets/([^']+)'\)\s*([\d.]+)x", body)]
+    return []
+
+
+def density_report(fam):
+    rows = []
+    for bw, bh, dpr in TILE_VIEWS[fam]:
+        lst = live_list('.art.art-' + fam)
+        if not lst:
+            rows.append((bw, bh, dpr, None, 'no live list'))
+            continue
+        pick = next((f for d, f in sorted(lst) if d >= dpr), sorted(lst)[-1][1])
+        cw, ch = Image.open(os.path.join(ROOT, 'assets', pick)).size
+        dens = min(cw / (bw * dpr), ch / (bh * dpr))  # the cover fit crops the overflowing axis: copy px per box px is the smaller ratio
+        rows.append((bw, bh, dpr, pick, round(dens, 2)))
+    return rows
+
+
+def density_main():
+    for fam in TILE_VIEWS:
+        print(f'{fam} tile, live rule (density per device pixel, cover fit):')
+        for bw, bh, dpr, pick, dens in density_report(fam):
+            print(f'  box {bw}x{bh} at {dpr}x: {pick} -> {dens}')
     return 0
 
 

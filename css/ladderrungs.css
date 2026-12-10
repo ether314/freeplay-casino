@@ -1,0 +1,28 @@
+/* Ladder Rungs (games lane): five dice in a row (a pip face as well as the number); the longest climb is outlined gold. */
+.ladderrungs { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ladderrungs .game-head { width: 100%; }
+.rng-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.rng-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.rng-die { aspect-ratio: 1 / 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; background: #fffdf6; border: 2px solid #1b1230; color: #1b1230; font-weight: 800; }
+.rng-die.empty { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+.rng-die b { font-size: 44px; line-height: 1; font-weight: 400; }
+.rng-die small { font-size: 13px; }
+.rng-die.scoring { background: #f2c75c; border-color: #fff3c4; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.rng-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
+.rng-risk { display: flex; gap: 8px; justify-content: center; }
+.rng-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.rng-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.rng-riskbtn:disabled { opacity: 0.6; }
+@media (max-width: 359px) { .rng-die b { font-size: 36px; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .ladderrungs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .ladderrungs .game-head { grid-column: 1 / -1; }
+  .ladderrungs .rng-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .ladderrungs .rng-die { aspect-ratio: 1 / 1; }
+  .ladderrungs .rng-die b { font-size: 30px; }
+  .ladderrungs .rng-hand { margin-top: 6px; }
+  .ladderrungs .dice-message, .ladderrungs .bj-panel, .ladderrungs .hint { grid-column: 2; width: 100%; margin: 0; }
+  .ladderrungs .hint { display: none; }
+  .ladderrungs .rng-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .ladderrungs .bj-panel { gap: 6px; }
+}

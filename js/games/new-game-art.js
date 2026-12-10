@@ -1231,3 +1231,232 @@ export const artDiceHands = () => {
   });
   return frame('dicehand', ...out);
 };
+
+export const artOddOne = () => {
+  // five dice, 3 3 5 5 and one lone 1: the odd one is outlined gold
+  const out = [];
+  const faces = [3, 5, 1, 3, 5];
+  const dots = { 1: [[0.5, 0.5]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    out.push(el('rect', { x, y: 56, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: i === 2 ? GOLD : '#7a6a90', 'stroke-width': i === 2 ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: 56 + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('oddone', ...out);
+};
+
+export const artCouponDice = () => {
+  // four dice showing 2 2 5 6: three different faces, the pair outlined gold
+  const out = [];
+  const faces = [2, 2, 5, 6];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 14 + i * 46;
+    out.push(el('rect', { x, y: 54, width: 38, height: 38, rx: 8, fill: '#fffdf6', stroke: i < 2 ? GOLD : '#7a6a90', 'stroke-width': i < 2 ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 38, cy: 54 + dy * 38, r: 4, fill: INK })));
+  });
+  return frame('coupon', ...out);
+};
+
+export const artDiceClimb = () => {
+  // five dice rising 1 2 4 5 then a drop to 3: the climb is outlined gold
+  const out = [];
+  const faces = [1, 2, 4, 5, 3];
+  const dots = { 1: [[0.5, 0.5]], 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    const y = 82 - i * 8 - (i === 4 ? -24 : 0);
+    out.push(el('rect', { x, y: y - 26, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: i < 4 ? GOLD : '#7a6a90', 'stroke-width': i < 4 ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: y - 26 + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('diceclimb', ...out);
+};
+
+export const artMailboxMix = () => {
+  // six mailboxes in a row with letters; three of them (a loop) outlined gold
+  const out = [];
+  const L = ['C', 'A', 'B', 'E', 'F', 'D'];
+  L.forEach((ch, i) => {
+    const x = 6 + i * 31;
+    out.push(el('rect', { x, y: 56, width: 27, height: 34, rx: 6, fill: '#e9edf5', stroke: i < 3 ? GOLD : '#7a8aa0', 'stroke-width': i < 3 ? 4 : 2 }));
+    out.push(el('rect', { x: x + 5, y: 62, width: 17, height: 4, rx: 2, fill: INK }));
+    out.push(el('text', { x: x + 13.5, y: 82, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: INK }, ch));
+  });
+  return frame('mailbox', ...out);
+};
+
+export const artPairingDice = () => {
+  // six dice showing 2 2 5 5 3 6: two pairs outlined gold
+  const out = [];
+  const faces = [2, 5, 3, 2, 6, 5];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 7 + (i % 3) * 39;
+    const y = 36 + Math.floor(i / 3) * 40;
+    const paired = f === 2 || f === 5;
+    out.push(el('rect', { x, y, width: 34, height: 34, rx: 7, fill: '#fffdf6', stroke: paired ? GOLD : '#7a6a90', 'stroke-width': paired ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 34, cy: y + dy * 34, r: 3.8, fill: INK })));
+  });
+  return frame('pairdice', ...out);
+};
+
+export const artLowDrop = () => {
+  // five dice 4 6 2 5 3: the lowest (the 2) outlined gold
+  const out = [];
+  const faces = [4, 6, 2, 5, 3];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    const low = i === 2;
+    out.push(el('rect', { x, y: low ? 66 : 50, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: low ? GOLD : '#7a6a90', 'stroke-width': low ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: (low ? 66 : 50) + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('lowdrop', ...out);
+};
+
+export const artRunDice = () => {
+  // five dice 3 6 6 6 2: the run of three sixes is outlined gold
+  const out = [];
+  const faces = [3, 6, 6, 6, 2];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    const run = i >= 1 && i <= 3;
+    out.push(el('rect', { x, y: 56, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: run ? GOLD : '#7a6a90', 'stroke-width': run ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: 56 + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('rundice', ...out);
+};
+
+export const artMirrorDice = () => {
+  // six dice 4 1 5 3 1 4 folded in the middle: the outer 4s and the 1s match, outlined gold
+  const out = [];
+  const faces = [4, 1, 5, 3, 1, 4];
+  const dots = { 1: [[0.5, 0.5]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]] };
+  faces.forEach((f, i) => {
+    const x = 6 + i * 31;
+    const m = i === 0 || i === 5 || i === 1 || i === 4;
+    out.push(el('rect', { x, y: 58, width: 27, height: 27, rx: 6, fill: '#fffdf6', stroke: m ? GOLD : '#7a6a90', 'stroke-width': m ? 3.5 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 27, cy: 58 + dy * 27, r: 3, fill: INK })));
+  });
+  out.push(el('path', { d: 'M80 44 L80 98', stroke: GOLD, 'stroke-width': 2, 'stroke-dasharray': '4 3', fill: 'none' }));
+  return frame('mirrordice', ...out);
+};
+
+export const artSumEdge = () => {
+  // three dice 6 6 5 (sum 17, an edge sum), all outlined gold
+  const out = [];
+  const faces = [6, 6, 5];
+  const dots = { 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 12 + i * 50;
+    out.push(el('rect', { x, y: 50, width: 42, height: 42, rx: 8, fill: '#fffdf6', stroke: GOLD, 'stroke-width': 4 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 42, cy: 50 + dy * 42, r: 4.2, fill: INK })));
+  });
+  return frame('sumedge', ...out);
+};
+
+export const artGapDice = () => {
+  // four dice in order 1 2 2 6: the biggest gap sits between the 2 and the 6, both outlined gold
+  const out = [];
+  const faces = [1, 2, 2, 6];
+  const dots = { 1: [[0.5, 0.5]], 2: [[0.28, 0.28], [0.72, 0.72]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 12 + i * 46 + (i === 3 ? 10 : 0);
+    const gold = i >= 1;
+    out.push(el('rect', { x, y: 54, width: 36, height: 36, rx: 8, fill: '#fffdf6', stroke: gold ? GOLD : '#7a6a90', 'stroke-width': gold ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 36, cy: 54 + dy * 36, r: 3.8, fill: INK })));
+  });
+  return frame('gapdice', ...out);
+};
+
+export const artSpreadDice = () => {
+  // four dice 1 3 4 6: the lowest and highest outlined gold, a bracket between them
+  const out = [];
+  const faces = [1, 3, 4, 6];
+  const dots = { 1: [[0.5, 0.5]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 12 + i * 46;
+    const edge = i === 0 || i === 3;
+    out.push(el('rect', { x, y: 50, width: 36, height: 36, rx: 8, fill: '#fffdf6', stroke: edge ? GOLD : '#7a6a90', 'stroke-width': edge ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 36, cy: 50 + dy * 36, r: 3.8, fill: INK })));
+  });
+  out.push(el('path', { d: 'M30 98 L30 104 L148 104 L148 98', stroke: GOLD, 'stroke-width': 3, fill: 'none' }));
+  return frame('spreaddice', ...out);
+};
+
+export const artEvenOddSplit = () => {
+  // six dice 2 4 6 1 3 5: the even dice outlined gold
+  const out = [];
+  const faces = [2, 4, 6, 1, 3, 5];
+  const dots = { 1: [[0.5, 0.5]], 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 7 + (i % 3) * 39;
+    const y = 36 + Math.floor(i / 3) * 40;
+    const even = f % 2 === 0;
+    out.push(el('rect', { x, y, width: 34, height: 34, rx: 7, fill: '#fffdf6', stroke: even ? GOLD : '#7a6a90', 'stroke-width': even ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 34, cy: y + dy * 34, r: 3.8, fill: INK })));
+  });
+  return frame('evenodd', ...out);
+};
+
+export const artSecondHigh = () => {
+  // four dice 6 5 3 2 in falling order: the top two outlined gold
+  const out = [];
+  const faces = [6, 5, 3, 2];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 12 + i * 46;
+    const y = 44 + i * 6;
+    const top = i < 2;
+    out.push(el('rect', { x, y, width: 36, height: 36, rx: 8, fill: '#fffdf6', stroke: top ? GOLD : '#7a6a90', 'stroke-width': top ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 36, cy: y + dy * 36, r: 3.8, fill: INK })));
+  });
+  return frame('secondhigh', ...out);
+};
+
+export const artDiceDifference = () => {
+  // two dice 6 and 2 with a bracket between them for the difference
+  const out = [];
+  const faces = [6, 2];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 22 + i * 62;
+    out.push(el('rect', { x, y: 46, width: 46, height: 46, rx: 9, fill: '#fffdf6', stroke: GOLD, 'stroke-width': 4 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 46, cy: 46 + dy * 46, r: 4.6, fill: INK })));
+  });
+  out.push(el('path', { d: 'M45 100 L45 106 L107 106 L107 100', stroke: GOLD, 'stroke-width': 3, fill: 'none' }));
+  return frame('dicediff', ...out);
+};
+
+export const artHeadsRow = () => {
+  // eight coins H T H H H T H T: the row of three heads outlined bright
+  const out = [];
+  const coins = ['H', 'T', 'H', 'H', 'H', 'T', 'H', 'T'];
+  coins.forEach((c, i) => {
+    const cx = 15 + i * 21;
+    const run = i >= 2 && i <= 4;
+    out.push(el('circle', { cx, cy: 70, r: 9, fill: c === 'H' ? '#f2c75c' : '#b9b2c9', stroke: run ? '#fff3c4' : INK, 'stroke-width': run ? 3.5 : 1.5 }));
+    const t = el('text', { x: cx, y: 74, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: INK });
+    t.textContent = c;
+    out.push(t);
+  });
+  return frame('headsrow', ...out);
+};
+
+export const artCardPair = () => {
+  // five playing cards 2 2 5 6 6 with red diamonds and black clubs: the two pairs outlined gold
+  const out = [];
+  const cards = [[2, 0], [2, 1], [5, 1], [6, 0], [6, 1]];
+  cards.forEach(([rank, color], i) => {
+    const x = 7 + i * 34;
+    const gold = rank === 2 || rank === 6;
+    out.push(el('rect', { x, y: 46, width: 30, height: 44, rx: 6, fill: '#fffdf6', stroke: gold ? GOLD : '#7a6a90', 'stroke-width': gold ? 3.5 : 2 }));
+    const r = el('text', { x: x + 15, y: 66, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: color ? INK : '#b3202a' });
+    r.textContent = String(rank);
+    const s = el('text', { x: x + 15, y: 84, 'text-anchor': 'middle', 'font-size': 15, fill: color ? INK : '#b3202a' });
+    s.textContent = color ? '\u2663' : '\u2666';
+    out.push(r, s);
+  });
+  return frame('cardpair', ...out);
+};

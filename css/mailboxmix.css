@@ -1,0 +1,36 @@
+/* Mailbox Mix (games lane): six mailboxes A to F in a row, the letter put in each under the box letter (colored by the letter); the longest loop of boxes is outlined gold. */
+.mailboxmix { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mailboxmix .game-head { width: 100%; }
+.mbx-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.mbx-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.mbx-guest { aspect-ratio: 1 / 1.7; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 0 8px; border-radius: 10px; border: 2px solid #1b1230; color: #1b1230; font-weight: 800; }
+.mbx-guest small { font-size: 14px; color: rgba(255, 255, 255, 0.85); }
+.mbx-guest.empty { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+.mbx-guest.empty small { color: rgba(255, 255, 255, 0.7); }
+.mbx-guest b { font-family: var(--display); font-size: 22px; }
+.mbx-guest:not(.empty) small { color: #1b1230; }
+.mbx-guest.h0 { background: #ffb3c0; }
+.mbx-guest.h1 { background: #ffd9a0; }
+.mbx-guest.h2 { background: #e8e08a; }
+.mbx-guest.h3 { background: #b8e6a0; }
+.mbx-guest.h4 { background: #9fe0c9; }
+.mbx-guest.h5 { background: #a9c4ff; }
+.mbx-guest.h6 { background: #d9b8f5; }
+.mbx-guest.right { outline: 3px solid #f2c75c; outline-offset: -1px; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.mbx-cap { text-align: center; font-size: 12px; color: var(--muted, #b9b2c9); margin-top: 8px; }
+.mbx-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 6px; }
+.mbx-risk { display: flex; gap: 8px; justify-content: center; }
+.mbx-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.mbx-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.mbx-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .mailboxmix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .mailboxmix .game-head { grid-column: 1 / -1; }
+  .mailboxmix .mbx-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .mailboxmix .mbx-guest { aspect-ratio: 1 / 1.2; }
+  .mailboxmix .mbx-cap { display: none; }
+  .mailboxmix .dice-message, .mailboxmix .bj-panel, .mailboxmix .hint { grid-column: 2; width: 100%; margin: 0; }
+  .mailboxmix .hint { display: none; }
+  .mailboxmix .mbx-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .mailboxmix .bj-panel { gap: 6px; }
+}

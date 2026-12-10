@@ -1,5 +1,5 @@
 {
- "bg-stack-stage": {
+ "bg-stack-box": {
   "aspect": 0.6667,
   "rules": {
    ".mg:has(.st-board) .mg-stage": {
@@ -10,7 +10,18 @@
    }
   }
  },
- "bg-catch-stage": {
+ "bg-mines-grid": {
+  "aspect": 1,
+  "rules": {
+   ".mn-screen .mn-grid": {
+    "max": 380,
+    "min": 264,
+    "maxAt": "mines@599",
+    "cover": true
+   }
+  }
+ },
+ "bg-catch-box": {
   "aspect": 0.6667,
   "rules": {
    ".mg:has(.gc-field) .mg-stage": {
@@ -21,7 +32,18 @@
    }
   }
  },
- "bg-whack-stage": {
+ "bg-dig-box": {
+  "aspect": 0.625,
+  "rules": {
+   ".mg:has(.gd-grid) .mg-stage": {
+    "max": 627.2,
+    "min": 576,
+    "maxAt": "dig@480",
+    "cover": true
+   }
+  }
+ },
+ "bg-whack-box": {
   "aspect": 0.6667,
   "rules": {
    ".mg:has(.wg-grid) .mg-stage": {
@@ -32,7 +54,7 @@
    }
   }
  },
- "bg-draw-stage": {
+ "bg-draw-box": {
   "aspect": 0.6667,
   "rules": {
    ".mg:has(.qd-pad) .mg-stage": {
@@ -43,18 +65,18 @@
    }
   }
  },
- "bg-whack-strike": {
+ "bg-swap-board": {
   "aspect": 0.6667,
   "rules": {
-   ".mg:has(.hs-wrap) .mg-stage": {
-    "max": 642,
-    "min": 606,
-    "maxAt": "strike@320",
+   "html .gw-board": {
+    "max": 570.1,
+    "min": 432.1,
+    "maxAt": "gemswap@480",
     "cover": true
    }
   }
  },
- "bg-stadium": {
+ "bg-stadium-wide": {
   "aspect": 0.9091,
   "rules": {
    ".art.art-penalty": {
@@ -62,16 +84,21 @@
     "min": 247.2,
     "maxAt": "lobby@540",
     "cover": true
-   },
-   ".penalty .pen-stage": {
-    "max": 384.6,
-    "min": 291.4,
-    "maxAt": "penalty@480",
+   }
+  }
+ },
+ "bg-stadium-phone": {
+  "aspect": 0.9091,
+  "rules": {
+   ".art.art-penalty": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
     "cover": true
    }
   }
  },
- "bg-marbles": {
+ "bg-marbles-wide": {
   "aspect": 1.5,
   "rules": {
    ".art.art-marbles": {
@@ -82,7 +109,18 @@
    }
   }
  },
- "bg-pegs": {
+ "bg-marbles-phone": {
+  "aspect": 1.5,
+  "rules": {
+   ".art.art-marbles": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   }
+  }
+ },
+ "bg-pegs-wide": {
   "aspect": 0.8333,
   "rules": {
    ".art.art-pachinko": {
@@ -90,16 +128,32 @@
     "min": 247.2,
     "maxAt": "lobby@540",
     "cover": true
-   },
-   "svg.pl-board": {
-    "max": 474.8,
-    "min": 302.8,
-    "maxAt": "plinko@599",
+   }
+  }
+ },
+ "bg-pegs-phone": {
+  "aspect": 0.8333,
+  "rules": {
+   ".art.art-pachinko": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
     "cover": true
    }
   }
  },
- "bg-pusher": {
+ "bg-pusher-wide": {
+  "aspect": 1.5,
+  "rules": {
+   ".art.art-coinpusher": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   }
+  }
+ },
+ "bg-pusher-phone": {
   "aspect": 1.5,
   "rules": {
    ".art.art-coinpusher": {
@@ -127,36 +181,29 @@
    }
   }
  },
- "bg-table": {
-  "aspect": 0.6667,
+ "bg-rl-wide": {
+  "aspect": 0.625,
   "rules": {
    ".art.art-rl": {
     "max": 501.6,
-    "min": 282,
+    "min": 300.8,
     "maxAt": "lobby@540",
-    "cover": true
-   },
-   ".felt, .rt-grid": {
-    "max": 1086,
-    "min": 325.6,
-    "maxAt": "roulette@320",
-    "cover": true
-   },
-   ".game .hl-slot:not(.felt .hl-slot)": {
-    "max": 240,
-    "min": 138,
-    "maxAt": "acehunt@320",
-    "cover": true
-   },
-   ".game.suithunt .hl-slot, .game.aceorking .hl-slot, .game.topcard .hl-slot, .game.bothlow .hl-slot, .game.bothhigh .hl-slot, .game.acehunt .hl-slot": {
-    "max": 240,
-    "min": 210,
-    "maxAt": "acehunt@320",
     "cover": true
    }
   }
  },
- "bg-dice": {
+ "bg-rl-phone": {
+  "aspect": 0.625,
+  "rules": {
+   ".art.art-rl": {
+    "max": 501.6,
+    "min": 300.8,
+    "maxAt": "lobby@540",
+    "cover": true
+   }
+  }
+ },
+ "bg-dice-wide": {
   "aspect": 0.625,
   "rules": {
    ".art.art-dice": {
@@ -164,17 +211,16 @@
     "min": 300.8,
     "maxAt": "lobby@540",
     "cover": true
-   },
-   ".game .ck-screen": {
-    "max": 734.4,
-    "min": 288,
-    "maxAt": "diceduel@599",
-    "cover": true
-   },
-   ".game.longestrun .lr-coins": {
-    "max": 1004,
-    "min": 288,
-    "maxAt": "longestrun@1366",
+   }
+  }
+ },
+ "bg-dice-phone": {
+  "aspect": 0.625,
+  "rules": {
+   ".art.art-dice": {
+    "max": 501.6,
+    "min": 300.8,
+    "maxAt": "lobby@540",
     "cover": true
    }
   }
@@ -297,18 +343,6 @@
     "min": 247.2,
     "maxAt": "lobby@540",
     "cover": true
-   },
-   ".mn-screen .mn-grid": {
-    "max": 380,
-    "min": 264,
-    "maxAt": "mines@599",
-    "cover": true
-   },
-   ".mg:has(.gd-grid) .mg-stage": {
-    "max": 528,
-    "min": 360,
-    "maxAt": "dig@599",
-    "cover": true
    }
   }
  },
@@ -334,7 +368,7 @@
    }
   }
  },
- "bg-lucky": {
+ "bg-lucky-wide": {
   "aspect": 1.5,
   "rules": {
    ".art.art-lottery": {
@@ -342,16 +376,21 @@
     "min": 247.2,
     "maxAt": "lobby@540",
     "cover": true
-   },
-   ".lottery .lt-panel": {
-    "max": 380,
-    "min": 316,
-    "maxAt": "lottery@480",
+   }
+  }
+ },
+ "bg-lucky-phone": {
+  "aspect": 1.5,
+  "rules": {
+   ".art.art-lottery": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
     "cover": true
    }
   }
  },
- "bg-swap": {
+ "bg-swap-wide": {
   "aspect": 0.6667,
   "rules": {
    ".art.art-gemswap": {
@@ -359,11 +398,100 @@
     "min": 282,
     "maxAt": "lobby@540",
     "cover": true
+   }
+  }
+ },
+ "bg-swap-phone": {
+  "aspect": 0.6667,
+  "rules": {
+   ".art.art-gemswap": {
+    "max": 501.6,
+    "min": 282,
+    "maxAt": "lobby@540",
+    "cover": true
+   }
+  }
+ },
+ "bg-whack-strike": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.hs-wrap) .mg-stage": {
+    "max": 642,
+    "min": 606,
+    "maxAt": "strike@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-stadium": {
+  "aspect": 0.9091,
+  "rules": {
+   ".penalty .pen-stage": {
+    "max": 384.6,
+    "min": 291.4,
+    "maxAt": "penalty@480",
+    "cover": true
+   }
+  }
+ },
+ "bg-pegs": {
+  "aspect": 0.8333,
+  "rules": {
+   "svg.pl-board": {
+    "max": 474.8,
+    "min": 302.8,
+    "maxAt": "plinko@599",
+    "cover": true
+   }
+  }
+ },
+ "bg-table": {
+  "aspect": 0.6667,
+  "rules": {
+   ".felt, .rt-grid": {
+    "max": 1086,
+    "min": 325.6,
+    "maxAt": "roulette@320",
+    "cover": true
    },
-   "html .gw-board": {
-    "max": 570.1,
-    "min": 432.1,
-    "maxAt": "gemswap@480",
+   ".game .hl-slot:not(.felt .hl-slot)": {
+    "max": 240,
+    "min": 138,
+    "maxAt": "acehunt@320",
+    "cover": true
+   },
+   ".game.suithunt .hl-slot, .game.aceorking .hl-slot, .game.topcard .hl-slot, .game.bothlow .hl-slot, .game.bothhigh .hl-slot, .game.acehunt .hl-slot": {
+    "max": 240,
+    "min": 210,
+    "maxAt": "acehunt@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-dice": {
+  "aspect": 0.625,
+  "rules": {
+   ".game .ck-screen": {
+    "max": 734.4,
+    "min": 288,
+    "maxAt": "diceduel@599",
+    "cover": true
+   },
+   ".game.longestrun .lr-coins": {
+    "max": 1004,
+    "min": 288,
+    "maxAt": "longestrun@1366",
+    "cover": true
+   }
+  }
+ },
+ "bg-lucky": {
+  "aspect": 1.5,
+  "rules": {
+   ".lottery .lt-panel": {
+    "max": 380,
+    "min": 316,
+    "maxAt": "lottery@480",
     "cover": true
    }
   }

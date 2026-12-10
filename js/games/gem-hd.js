@@ -6,5 +6,5 @@ import * as gem3d from './gem3d.js';
 export const HD_SPRITES = { cherry: 'ruby', lemon: 'topaz', grape: 'amethyst', bell: 'emerald', diamond: 'diamond', bar: 'bars', seven: 'seven', star: 'star', crown: 'crown' };
 
 export function mount(root, ctx) {
-  return gem3d.mount(root, ctx, { ...gem3d.DEFAULT_CFG, title: 'GEM RUSH 3D HD', paytableName: 'Gem Rush 3D HD', machineClass: 'machine-gem-rush-hd', sprites: HD_SPRITES });
+  return gem3d.mount(root, ctx, { ...gem3d.DEFAULT_CFG, title: 'GEM RUSH 3D HD', paytableName: 'Gem Rush 3D HD', returnPct: 101, machineClass: 'machine-gem-rush-hd', sprites: HD_SPRITES });
 }
