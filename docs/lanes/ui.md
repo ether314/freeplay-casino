@@ -53697,3 +53697,9 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. FOUND and FIXED: fold at 412 by 915 (a common Android size): 1 route folds, lottery (Draw bottom 924 px, 9 px over). UI-1808-1 (`css/app.css`, end of file): at phones under 940 px tall in portrait, the lottery's number squares are 44 px (the tap minimum, was 47 px), which takes seven rows about 20 px shorter. Checks: `fold-check --ids lottery` at 412 by 915 and at 390 by 844: 0 folds; `audit --ids lottery --widths 320,390,412` exit 0. At 320 by 568 the lottery folds before and after the change (Draw 1042 px, the known shortest-phone limit), so the rule does not move that screen.
 - Set 1808 closed. Next: set 1809 from a landscape lens (a phone held sideways at 844 by 390 is already in `landscape-check`; the new lens is the tablet portrait width, 768 by 1024, with `fold-check`).
 
+## Set 1809: the tablet portrait width (768 by 1024)
+1. DONE: fold at 768 by 1024 over all 416 routes: 0 folds (415 routes have a main action to measure; the one without has none). No change.
+2. DONE: header overlap at 768 by 1024: 0 overlaps across 404 screens with a header.
+3. DONE: stage overlap at 768 by 1024: 0 overlaps across the 14 screens with a stage.
+- Set 1809 closed. The tablet portrait width is clean on fold and overlap. Next: set 1810 from the lottery's 412 by 915 finding (the other number-grid games at that height: Keno, Bingo, Marbles and Lucky Numbers), checked with `fold-check` at 412 by 915 for each, before any change.
+
