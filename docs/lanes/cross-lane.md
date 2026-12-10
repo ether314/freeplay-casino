@@ -1012,6 +1012,7 @@ Format: `date | lane | files | item unblocked | commit`
 
 - 2026-12-10 art lane: js/games/new-game-art.js, artCheapestRoute only: the grid's rows start 16 units lower (y = 30 + row * 40, was 14), so the BOOSTED and NEW badges no longer cover the top row (art lane Q12 band 28). The Cheapest Route tiles (cheapestroute, cheapestrouteboost) are the only users; layout audit clean on both at 320 and 390.
 
+- 2026-12-10 art lane: css/packrip.css, the glitter image only: nine rules `.pr-face[data-set='<set>'].r-epic .pr-art::after, ... .r-legend .pr-art::after` point each set's Epic and Legend glitter at `assets/packrip/<set>/foil-glitter.webp` (Glowfen keeps the shared tile). Size, tilt, opacity and twinkle are unchanged. `packrip.cjs` (0 failed) and the layout audit on packrip are clean.
 - 2026-12-10 art lane: js/games/new-game-art.js, artLatinCheck only: the grid rows are 36 units high on a 40-unit pitch and start at y = 32 (was 14 on a 46 pitch), and the gold outlines move with them, so the BOOSTED badge no longer covers the top-left cell (art lane Q12 band 34). Users: latincheck and latincheckboost; layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/main.js, two entries only (balancebeam and balancebeamboost): art: gameArt.artBalanceBeam in place of lobby.artPickThree; js/games/new-game-art.js: a new artBalanceBeam (a seesaw with six chips), inserted before artRoundRobin (art lane Q12 band 36, a generic grid picture did not depict the game; queue Q14). Layout audit clean on both at 320 and 390.
