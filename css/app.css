@@ -2521,3 +2521,25 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.starpair, .starpairboost) > .sp-board, body .game:is(.starpair, .starpairboost) > .ck-pays { margin-top: 0 !important; }
   body .game:is(.starpair, .starpairboost) > .sp-board { zoom: 0.9; }
 }
+
+/* UI-O1323-1: Slide Puzzle and its boost at 568 by 320 (new in 9ab1a527; the boost shares the base class .slidepuzzle). The board (168 px) and the message (72 px) stack above the bet panel, and the bet line wraps, so Deal ends 408 px down. Use the Tower Moves layout (UI-O1309-1): the board on the left with the Calm/Wild row under it, the bet panel at the top of the right column at 90%, chips at 86%, bet-line gap zero, the message under the bet panel at 80%, and the board's picture capped at 100 px tall. The rule is keyed to the section class .slidepuzzle, because the board class .sp-board is shared with Star Pair. Check: landscape-check at 568 by 320 and 667 by 375 for both routes (set 1323). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.slidepuzzle) { display: grid !important; grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; justify-items: stretch; }
+  body .game:is(.slidepuzzle) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.slidepuzzle) > .sp-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.slidepuzzle) > .sp-board svg { max-height: 100px !important; height: 100px !important; width: auto !important; }
+  body .game:is(.slidepuzzle) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.9; margin: 0 !important; width: auto; }
+  body .game:is(.slidepuzzle) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; zoom: 0.8; }
+  body .game:is(.slidepuzzle) > .sp-risk { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.slidepuzzle) .chips { zoom: 0.86; }
+  body .game:is(.slidepuzzle) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.slidepuzzle) .bet-line > .dice-bet-tools, body .game:is(.slidepuzzle) .bet-line > .btn.big { margin-top: 0 !important; }
+}
+
+/* UI-O1326-1: Latin Check (games lane, 43051c8d) at phone landscape. The bet panel moves to the top of the right column at 88% zoom so its Deal button sits above 320 px at 568 by 320; the message goes under it. Board and risk row stay on the left. */
+@media (orientation: landscape) and (max-height: 430px) {
+  body .game:is(.latincheck) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: auto; }
+  body .game:is(.latincheck) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; zoom: 0.8; }
+  body .game:is(.latincheck) .chips { zoom: 0.86; }
+  body .game:is(.latincheck) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+}

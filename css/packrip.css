@@ -278,6 +278,11 @@
 
 
 @media (min-width: 700px) and (min-height: 940px) { .packrip { --pw: 250px; --cw: 268px; } }
+/* set 1615: at a short phone (560 px wide and 760 px tall or less) Rip pack sat 747 px down at 320 by 568 and 793 px at 390 by 664, below the fold.
+   The action row sticks to the bottom edge, as the other games' bet docks do (UI-B1297-1), so the button is in the first view and the pack scrolls under it. */
+@media (max-width: 560px) and (max-height: 760px) {
+  .packrip .pr-actions { position: sticky; bottom: 0; z-index: 6; background: rgba(20, 10, 40, 0.97); padding: 10px 10px 12px; box-shadow: 0 -8px 14px rgba(0, 0, 0, 0.35); }
+}
 @media (max-width: 340px) { .packrip { --pw: 150px; --cw: 156px; } .pr-tier b { font-size: 13px; } .pr-tier .pr-chase { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) {
   .pr-float, .pr-sheen, .pr-card.rise, .pr-card.deal, .pr-card.flipped[data-rarity='mythic'], .r-legend .pr-foil::after, .r-mythic .pr-foil::after, .pr-stage[data-charge]::before { animation: none; }
