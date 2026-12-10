@@ -2395,3 +2395,17 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.suithunt, .cherryscatter, .vaultkey, .dragontiger, .baccarat, .cyclecount, .switchgrid, .zigzag, .pickbox) .dice-bet-tools > .btn { min-height: 44px; height: 44px; min-width: 44px; }
 }
+
+/* UI-O1297-1: Stack Sort and its boost at 568 by 320 (new in 3e3a4a62; the boost shares the base class .stacksort). The board and the message stack above the bet panel, which starts at 194 px, so Deal ends at 408 px. Use the same two-column layout as Switch Grid (UI-O1283-1): the board on the left, the bet panel at the top of the right column, the Calm/Wild row under it (ss-risk), the message under the board, bet-line gaps and Deal margin zero, chips at 86%. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.stacksort) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
+  body .game:is(.stacksort) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.stacksort) > .ss-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.stacksort) > .bj-panel { grid-column: 2; grid-row: 2; }
+  body .game:is(.stacksort) > .ss-risk { grid-column: 2; grid-row: 3; margin: 0 !important; }
+  body .game:is(.stacksort) > .dice-message { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.stacksort) > p.hint { grid-column: 1 / -1; grid-row: 4; margin: 0 !important; }
+  body .game:is(.stacksort) .chips { zoom: 0.86; }
+  body .game:is(.stacksort) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.stacksort) .bet-line > .dice-bet-tools, body .game:is(.stacksort) .bet-line > .btn.big { margin-top: 0 !important; }
+}

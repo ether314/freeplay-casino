@@ -6127,3 +6127,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed from this run.
 - For the games lane (cross-lane): their new Stack Sort and Tree Height sections are below 320 px at 568 by 320; check their main action when they next touch the layout.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1297 (2026-12-10): Stack Sort and boost (new games from the games lane; 2 routes cleared)
+- Rule UI-O1297-1 (stacksort, base class shared by the boost): the Switch Grid layout (UI-O1283-1): board left, bet panel at the top of the right column, Calm/Wild under it, message under the board; bet-line gap and Deal margin zero; chips 86%.
+- Measured before the deal: Deal 205 to 265 px, Calm/Wild 269 to 313 px; main action below the viewport 0. After a deal (probe ssdeal.cjs clicks Deal): the board grows from 20 to 42 px before and 118 to 160 px after, and the rows do not move: Deal 205 to 265, Calm/Wild 269 to 313. The bet panel is taller than the board, so the board growth does not push the rows.
+- Screenshot checked (ss1297.png): Deal, the bet tools and Calm/Wild on screen; the puzzle board is a thin bar before the deal, as the game draws it.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Tree Height and boost (new in db8ea27d): measure the stack first.
