@@ -8582,6 +8582,17 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Fold check at 412 by 915 (fold-check.cjs --width 412 --height 915 on the card family and Lottery). Check: Lottery the only fold.
 3. Landscape sweep at 667 by 375 (landscape-check.cjs --viewports 667x375). Check: Lottery the only fold, as recorded in set 1436.
 
+## Set 1487 (2026-12-10): the standing checks after the set 1480 merge, all as recorded
+- Item 1, landscape at 568 by 320 on 17 card and Lottery routes: 17 below the viewport, sideways 0 (the decided set of set 1435).
+- Item 2, fold-check at 412 by 915: Lottery the only fold (Draw 924 px, the decided scroll).
+- Item 3, landscape at 667 by 375: Lottery's Draw 673 px, the only miss (the decided set of set 1436).
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1488 (three items; start item 1 next; park an item after two tries, with its evidence, in Blocked)
+1. Gem Rush and Vault Rush at 360 by 800 (decided scroll in set 1480). Re-try with the cabinet's own vertical space: a probe injects a smaller reel-frame and plaque height on the stage for 400 px and under and 820 px and under, measures SPIN bottom on gem3d, vaultrush. Check: fold-check at 360 by 800 on the four slot routes, overlap 0 and clip 0 at 360 by 800, audit at 360 on gem3d. Park after two tries if Vault Rush does not fit.
+2. Focus contrast at 375 by 667 on the 17 card and Lottery routes (focus-contrast.cjs --width 375 --height 667 --ids <17>). Check: 0 focus rings under 3:1.
+3. Tap gap at 360 by 800 on the four slot routes (tap-gap.cjs --width 360 --height 800 --ids gem3d,gemhd,vaultboost,vaultrush). Check: 0 pairs under 8 px, or each recorded.
+
 ## Vision list (refreshed after set 1483, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
