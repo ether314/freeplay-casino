@@ -1,3 +1,11 @@
+## UI lane: the arcade table's last column breaks words at word ends on a phone
+
+On phones up to 560px wide, the last column of the arcade and progress tables wraps at word ends, so "No scores yet" reads as three words instead of being split mid-word ("score / s"). A long unbroken string still wraps rather than overflowing. The layout audit on both routes at 360 and 390px is clean.
+
+## UI lane: the arcade hub's sort buttons do not overlap on a phone 400px wide or narrower
+
+On a phone 400px wide or narrower, the arcade table's four sort buttons are full-width blocks at least 44px tall, so they no longer overlap at 360px (one pair did). Nothing else moves at 320, 360 or 390px; the arcade screen's tap targets are all 44px or more and its layout audit is clean.
+
 ## UI lane: the arcade hub's links and back links are full touch targets on a tablet
 
 On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), the arcade hub's "Whack-a-Gem" and "N of 35 achievements" links are 44px tall, and the arcade game screens' Back link is 44px tall from 900px wide (it was 901px). No layout moves: no fold, overlap or clipped text on the arcade and its eleven game routes at 900 by 600.
