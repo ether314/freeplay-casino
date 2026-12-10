@@ -875,16 +875,17 @@ export const artSubsetSum = () => {
   const lit = new Set([1, 3, 5]);
   const out = [];
   nums.forEach((v, i) => {
-    const x = 14 + i * 30, y = 70;
+    // the row sits 8 units lower than it did, so the sum clears the BOOSTED pill in the corner (the boost shares this picture)
+    const x = 14 + i * 30, y = 78;
     out.push(el('rect', { x, y, width: 26, height: 36, rx: 6, fill: lit.has(i) ? GOLD : [PINK, SKY, TEAL][i % 3], stroke: lit.has(i) ? '#fff' : INK, 'stroke-width': lit.has(i) ? 3.5 : 2 }));
     const t = el('text', { x: x + 13, y: y + 25, 'text-anchor': 'middle', fill: INK, 'font-size': 18, 'font-weight': 800 });
     t.textContent = String(v);
     out.push(t);
   });
-  const sum = el('text', { x: 100, y: 46, 'text-anchor': 'middle', fill: '#fff', 'font-size': 26, 'font-weight': 800 });
+  const sum = el('text', { x: 100, y: 54, 'text-anchor': 'middle', fill: '#fff', 'font-size': 26, 'font-weight': 800 });
   sum.textContent = '2+3+5 = 10';
   out.push(sum);
-  [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 68, x2: 100, y2: 54, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
+  [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 76, x2: 100, y2: 62, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
   return frame('subset', ...out);
 };
 

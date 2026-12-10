@@ -15290,6 +15290,21 @@ QUEUE 79 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
 
 NEXT (queue 79, written 2026-12-10): (a) the 2x reads of Gem Dig, Keno and Scratch Card.
+- (a) DONE, no change (2026-12-10), three tiles read at 2x: Gem Dig ("dig for three gems": three gems uncovered on a 3 by 3 grid), Keno ("Pick 10 of 80": a 4 by 3 sample grid, the decision already recorded for Keno: a sample cannot show 80 cells), Scratch Card ("Scratch three of a kind": a six-symbol card, no match shown, and the copy promises no shown match). No count mismatch.
+- (b) Next: queue 79 (b), the 2x reads of Subset Sum's boost and Pick Three of Ten.
+
+NEXT (queue 79 b, written 2026-12-10): the 2x reads of Subset Sum's boost and Pick Three of Ten.
+- (b) DONE (2026-12-10), two tiles read at 2x:
+  - Subset Sum Boost ("six numbers, target 10"): six tiles. DEFECT, the sum "2+3+5 = 10" touched the BOOSTED pill. Fixed: `artSubsetSum` in `js/games/new-game-art.js`, the row and the sum moved down 8 units (the plain tile shares the picture). Re-read at 2x: clear. Audit `--ids subsetsum,subsetsumboost --widths 320,390` exit 0; picture-gap exit 0 (101 of 384). Changelog line added.
+  - Pick Three of Ten ("Pick three of ten"): a 5 by 2 grid of ten cells, three picked. No change.
+- (c) Not needed beyond the picture-gap run above.
+
+QUEUE 80 (written 2026-12-10, each item names its check):
+- (a) 2x reads of the remaining plain tiles that share a picture with a boost and carry a BOOSTED badge in the corner: find them with the corner-badge overlap idea (the boost tile's badge is wider than the NEW pill). Start with Dice Climb and Sum to Ten boosts. Check: each read recorded here; any overlap with the badge fixed with its check.
+- (b) 2x reads of Sic Bo's boost and Top Die's boost (count copy: "three dice"). Check: as (a).
+- (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
+
+NEXT (queue 80, written 2026-12-10): (a) the boost tiles with a BOOSTED badge over their picture, starting with Dice Climb and Sum to Ten.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

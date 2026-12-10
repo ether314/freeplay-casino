@@ -1,3 +1,7 @@
+## Art lane: the Subset Sum Boost picture clears its BOOSTED badge
+
+The sum above the tiles touched the BOOSTED badge. The picture moves down 8 units; the plain tile shares it.
+
 ## Art lane: the Tide Pools Boost picture clears its BOOSTED badge
 
 The BOOSTED badge covered the top-left cell of the Tide Pools picture. The grid now starts below the badge (the plain tile shares the picture).
