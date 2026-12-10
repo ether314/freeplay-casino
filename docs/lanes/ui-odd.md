@@ -6757,3 +6757,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - Full 568 by 320 run: 363 screens, 19 below, sideways 0 (from 20). Known set minus Symmetry Grid pair.
 - Vision 4 is done. Next: Vision 1 (coinflip, pickbox and boost at 568 by 320).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1368 (2026-12-10): Pick a Box and its boost at 568 by 320 (Vision 1, UI-O1365-2)
+- Measured first: Deal at 383 px (both routes), 63 px below the fold. The stack: pick grid 100 px, message 24, pays row 29, bet panel 110.
+- Change (UI-O1365-2, app.css end of file): the two-column arrangement of Latin Check (UI-O1326-1), at landscape up to 330 px high only. The pick grid and pays row go left; the bet panel takes 0.88 zoom at the top of the right column; the message sits under it at 0.8. The hint stays (left column, below the fold).
+- Measured: Pick a Box and boost at 568 by 320, 667 by 375 and 844 by 390: 0 below. Audit at 320 and 390: clean. text-widows: 0. focus-return at 568 by 320: clean.
+- Full 568 by 320 run: 363 screens, 16 below, sideways 0 (from 19). Remaining set: coinflip, envy, gem3d, gemhd, girls, gluttony, greed, lottery, lust, pride, sloth, slots and boost, vaultboost, vaultrush, wrath.
+- Coinflip is not a fold (fold-check reports a 0 px gap above its stage only). It is still in the landscape-check list at 568 by 320 (Deal below the viewport); it stays in Vision 1 with pickbox.
+- Vision 1 partly done; coinflip is the rest. Next: coinflip (Vision 1), then the sins group (Vision 2).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
