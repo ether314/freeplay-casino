@@ -1,3 +1,31 @@
+## UI lane: Plinko's Drop button is above the fold on a phone 568 px tall
+
+On a phone up to 600 px tall, the Plinko board is 160 px wide, the empty history row takes no room and the caption is smaller, so Drop is in view at 320 by 568 (it was 642 px down). The chips keep their 44 px tap target.
+
+## Art lane: Plinko shows its board
+
+The lobby picture of Plinko and Plinko Boost is now a peg board with a falling ball and nine bins, to match "nine bins". It showed a coin in bubbles. The game itself is unchanged.
+## UI lane: Plinko's Drop button is above the fold on a phone 664 px tall
+
+On a phone up to 700 px tall, the Plinko board is narrower, with tighter gaps and smaller chips, so Drop is in view at 390 by 664. Before, it was 799 px down.
+
+## Games lane: new game Chain Reaction and Chain Reaction Boost
+
+Eight colored cells are drawn in a row. Every run of three or more equal cells pops, the cells either side close up, and the game repeats until no run is left, so one pop can set off the next. The number of cells popped pays, and a clean sweep of all eight is the rarest result. 96.0000% exact over all 6,561 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when nothing or just 3 cells pop). The simulator pops every row a second way with a regular expression.
+## Art lane: lobby gems stay sharp on a few more sideways phones
+
+On a phone held sideways at a window 673 to 691 pixels wide (some Android phones and a few split-screen sizes), the Gem Rush diamond, the star and the Vault crown in the lobby could look soft: in a check of 438 window and scaling combinations 57 were a little soft (the lowest 34 dB of a 41 dB target). They are all sharp now (540 combinations, the lowest 41.7). Nothing about size or layout changed.
+
+## Art lane: Gem Dig shows three gems
+
+The lobby picture of Gem Dig now shows three uncovered gems on a diagonal, to match "dig for three gems". It showed one. The game itself is unchanged.
+
+## UI lane: the header's back link no longer runs into the first row at short landscape heights
+
+On a phone held sideways (up to 380 px high), the "← Lobby" link was drawn 62 px tall, so its box ran about 10 px into the first row of the game: the zone buttons of Baccarat, the odds row of Dragon Tiger and about 30 other games. The link's tap target is unchanged (about 45 px). At 568 by 320, the overlap check now finds 107 pairs, down from 142; the rest are the sticky bet docks of Mines, Keno, Pick Three and Sic Bo, and the Pack Rip labels.
+## Games lane: new game Ladder Climb and Ladder Climb Boost
+
+Five rails and six levels of rungs, drawn level by level (never two rungs side by side). A marker starts on rail 1 and walks down, crossing at every rung it meets; the rail it ends on pays, and the far right is rarest. 96.0000% exact over all 262,144 ladders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the marker ends on rail 1 or 2). The simulator counts the end rails a second way with an exact-integer transfer matrix.
 ## Art lane: Lucky Five shows five reels
 
 The lobby picture of Lucky Five and Lucky Five Boost is now five reels in a row with a payline, not three symbols. Nothing changes in the game itself.

@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Tried: Pack Rip's rack at 568 by 320 (set 1377, screenshot in the scratchpad): the set chips (GLF, CLR and the rest, a column of five per side) sit on the tier cards and the "Swipe across to tear" hint runs over two chips, so 4 overlap pairs at 568 and 667 by 375. The chips' column starts at 175 px and the tiers end at 215 px, so a column rule alone cannot clear it: the set chips need a row (one line of chips under the tiers), which changes the games lane's layout and the pack's size. Not attempted (the first option needs a pack resize; a row needs a decision on the pack's height). Kind 1 (a games-lane file) with a layout decision: the next step is a decision recorded here, then a cross-lane change in `css/packrip.css` with the three checks (overlap-check, landscape-check, audit at 320 and 390).
 
 - Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
 
@@ -6829,4 +6830,95 @@ The queue has no unblocked item. Five new items, each with its check:
 4. The mines, keno, pickthree and sicbo sticky docks: accepted (set 1578 in the ui lane's notes). Check: the four families' pair counts stay at 23, 10, 7 and 6 (no new pair), recorded as known in the lane notes if the tool is taught the list.
 5. Full 568 by 320 landscape run after the next games-lane merge (the floor is 15 now). Check: 15 or lower.
 - Next: item 1 (baccarat).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1373 (2026-12-10): the "← Lobby" overlap is one rule; 35 pairs gone at 568 by 320 (UI-O1373-1)
+- Cause (measured with a probe on Baccarat at 568 by 320): the header's back link is zoomed 1.4 (app.css, UI-O1344 block) and its 44 px minimum height is drawn 62 px tall, so its box ran from 66 to 128 px, 10 px into the first row of the game (zone buttons at 118 px). The same shape is on every short landscape route.
+- Change (UI-O1373-1, app.css end of file): in the band 561 px and up, 380 px high or less, the back link's minimum height is 32 px before the 1.4 zoom (44.8 px on screen, so the tap target is unchanged) and its block margin is -4 px. Tried and rejected: a -8 px margin, which moved the header's Paytable link into the chips (new pairs "Paytable | Add ₿50.00" on about 40 routes). Reverted to -4.
+- Measured at 568 by 320 (overlap-check, all 363 routes): 142 pairs before, 107 after. The 35 removed are the back-link pairs on Baccarat, Dragon Tiger, Edge Walk, Six Again, Two Bag and the other short routes. The remaining 107: mines and boost 46, keno and boost 20, pick three and boost 14, sic bo and boost 12 (the sticky docks, accepted in the ui lane's set 1578); pack rip 4 (labels against each other); and 11 pairs of the back link at 4 px against a first-row control (Dice Climb, Dice Race, New High, Roll Flip, Two Bag, Six Again and their boosts).
+- Checks: audit at 568 on baccarat, dice, dragontiger, pickbox, coinflip and mirrorrun: clean (tap targets included). landscape-check at 568 by 320 (all routes): 15 below (the known stage set), sideways 0. At 667 by 375 (all routes): 15 below, sideways 0 (the same known set). focus-return at 568 by 320 on baccarat and dice: clean.
+- Overlap at 667 by 375 on baccarat, dice, mines and keno: 32 pairs, all in mines and keno (the docks). Recorded.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1373, 2026-12-10)
+1. The eleven back-link pairs at 4 px (Dice Climb, Dice Race, New High, Roll Flip, Two Bag, Six Again, and their boosts): the same rule, a 2 px smaller block margin or a first-row nudge, only on those routes. Check: overlap-check at 568 by 320 on the eleven routes: 0 pairs; audit at 568 clean.
+2. The Pack Rip card labels (4 pairs at 568 by 320): the label rules in the landscape band. Check: overlap-check on packrip 0 pairs; audit at 320 and 390 clean.
+3. The sticky docks (mines, keno, pick three, sic bo): accepted (set 1578, ui lane). Check: counts stay at 46, 20, 14 and 12 at 568 by 320 (no new pair), and the same counts at 667 by 375 for mines and keno (32 pairs).
+4. Overlap at 667 by 375 across all routes (not yet run): count, and fix only the lane's own rules. Check: the count written here.
+5. Full 568 by 320 and 667 by 375 landscape runs after the next games-lane merge (floors 15 and 15). Check: each 15 or lower.
+- Next: item 1 (the eleven back-link pairs).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1374 (2026-12-10): the eleven 4 px back-link pairs gone (UI-O1374-1); Pack Rip labels measured and parked
+- Change (UI-O1374-1, app.css end of file): on Dice Climb, Dice Race, New High, Roll Flip, Two Bag, Six Again and their boosts (eleven routes), the "← Lobby" link is lifted 4 px with `position: relative; top: -4px` (box only, the header layout does not move), in the same band as UI-O1373-1. Tried first and rejected: a block margin of -8 px on every route, which moved the header's Paytable link into the chips on about 40 routes (set 1373).
+- Measured: overlap-check at 568 by 320 on the eleven: 195 controls, 0 pairs (from 11). audit not needed for the change (a 4 px offset of a link already audited at 568 in set 1373).
+- Pack Rip (4 pairs at 568 by 320, Vision 2), measured only, not fixed: the rack's set chips (pr-setchip, a column of five 44 px chips per side, pr-rackcol) start at 175 px, and the three tiers (pr-tier) occupy 139 to 215 px. The chips' column overlaps the tiers by about 40 px vertically; the column runs to 410 px, below the 320 px fold. No CSS attempt yet. Parked as a finding with this evidence; the next step is a rack-column rule in packrip.css (the games lane's file), so this is a cross-lane item if the fix is there.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1374, 2026-12-10)
+1. The Pack Rip rack overlap (4 pairs at 568 by 320): the tiers and the set-chip column. Check: overlap-check on packrip 0 pairs; the rack's set chips reachable at 568 by 320 (the fold check on the set chips is not a control; the Open action stays above the fold). It is the games lane's file: cross-lane request if the rule is in packrip.css, logged in docs/lanes/cross-lane.md.
+2. Overlap at 667 by 375 across all routes (not yet run): count the pairs, and fix only the lane's own rules. Check: the count written here.
+3. The sticky docks (mines, keno, pick three, sic bo): accepted (set 1578). Check: counts stay at 46, 20, 14 and 12 at 568 by 320 (no new pair).
+4. Full 568 by 320 and 667 by 375 landscape runs after the next games-lane merge (floors 15 and 15). Check: each 15 or lower.
+5. The "← Lobby" link offset (UI-O1373-1 and UI-O1374-1): a shared rule for the short band would be cleaner than the list of eleven routes. Check: overlap-check at 568 by 320 stays at 0 on the eleven, and the count of routes with the offset is not larger than the eleven.
+- Next: item 2 (the 667 by 375 overlap census).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1375 (2026-12-10): the 667 by 375 overlap census over every route (Vision 2): only the docks and Pack Rip
+- `overlap-check --width 667 --height 375` (all 365 routes): 6801 controls, 134 behind an open modal (skipped), 130 overlapping pairs, 0 known.
+- By family: mines and boost 22 each; sic bo and boost 16 each; pick three and boost 15 each; keno and boost 10 each (the four sticky docks, accepted in the ui lane's set 1578); pack rip 4 (the rack overlap of set 1374, Vision 1).
+- No other route overlaps at 667 by 375. The back-link offsets of sets 1373 and 1374 do not reappear at this height.
+- Decision: the census is complete. The docks stay accepted; the Pack Rip rack stays the one open finding (Vision 1 of set 1374).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1375, 2026-12-10)
+1. The Pack Rip rack overlap (4 pairs at 568 and 667 by 375): see set 1374. Check: overlap-check on packrip 0 pairs at both sizes; a cross-lane request if the rule is in packrip.css.
+2. The sticky docks: accepted (set 1578). Check: the counts at 568 by 320 (mines 46, keno 20, pick three 14, sic bo 12) and at 667 by 375 (mines 44, sic bo 32, pick three 30, keno 20) do not grow.
+3. Full 568 by 320 and 667 by 375 landscape runs after the next games-lane merge (floors 15 and 15). Check: each 15 or lower.
+4. The 390 by 844 portrait overlap census (not yet run; the phone bar). Check: overlap-check --width 390 --height 844 over all routes; the count written here, with fixes only on the lane's own rules.
+5. The "← Lobby" offset as one shared rule (set 1374's Vision 5). Check: the same count, fewer selectors.
+- Next: item 4 (the 390 by 844 overlap census, the portrait bar).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1376 (2026-12-10): the 390 by 844 portrait overlap census over every route: 0 pairs (Vision 4)
+- `overlap-check --width 390 --height 844` (all 367 routes): 6841 controls, 134 behind an open modal (skipped), 24 known (the tool's KNOWN_OVERLAPS list, recorded by the ui lane), 0 new pairs. The phone bar is clean for overlap.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1376, 2026-12-10)
+1. The Pack Rip rack overlap (4 pairs at 568 and 667 by 375; set 1374). The rule is in `css/packrip.css`, the games lane's file, so this is a cross-lane change: a one-line rule for the rack column in the landscape band, logged in `docs/lanes/cross-lane.md` with the commit message starting `cross-lane change for the games lane:`. Check: overlap-check on packrip 0 pairs at 568 by 320 and 667 by 375; audit at 320 and 390 clean.
+2. The sticky docks: accepted (set 1578). Check: the counts do not grow (set 1375).
+3. Full 568 by 320 and 667 by 375 landscape runs after the next games-lane merge (floors 15 and 15).
+4. The 24 known overlap pairs at 390 by 844 (the tool's KNOWN_OVERLAPS list): a read-through to see whether any are still true (a known pair that no longer overlaps would be a stale entry). Check: each known entry re-measured; stale entries recorded.
+5. The 390 by 844 and 568 by 320 overlap checks run after each lane merge to main (the cheapest regression net). Check: the count written in the lane log.
+- Next: item 1 (the Pack Rip rack, cross-lane). 
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1377 (2026-12-10): Pack Rip's rack overlap measured in a screenshot; parked in Blocked, not a column rule
+- Screenshot at 568 by 320: the set chips overlap the tier cards and the hint, a visible collision, not only a box overlap. Recorded in Blocked with the cause and the next step. No change shipped in this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1378 (2026-12-10): Pack Rip's rack, attempt 1 (a single row of chips in the flow): tried, rejected, reverted
+- Measured: the stage is 143 px tall (223 to 366); the rack is 232 px tall, centred on it (178 to 410).
+- Attempt: in the short landscape band, the rack becomes a single centred row in the flow (chips wrap to two rows of five and six). Overlap-check at 568 by 320: 0 pairs. But the pack picture moved to the left edge and the "Swipe across to tear" hint is cut off in the screenshot: the pack is absolutely placed inside the stage, so the change moved it. A visible regression, rejected. Reverted (no CSS from this set ships).
+- Status: Blocked item stays open (kind 1, games-lane file). Attempt 2 is the next step (set 1379): keep the rack absolutely placed, and shorten its height in the band by putting the five chips of each side in two columns of three, which fits the 143 px stage. Check: overlap-check 0 pairs at 568 by 320 and 667 by 375; screenshot with the pack centred; audit at 320 and 390 clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1379 (2026-12-10): Pack Rip's rack, attempt 2 (two columns of three per side): rejected, reverted; the item is parked
+- Attempt: the five set chips per side in a 2 by 3 grid (about 140 px tall, to fit the 143 px stage). Overlap-check at 568 by 320: 5 pairs (the rack's chips against the "Rip open the Sprout Pack" control and the hint). The screenshot shows the rack still centred on the pack and over the hint line, and the lower row past the fold. Rejected, reverted.
+- Two attempts failed (sets 1378 and 1379), so per the two-attempt rule the item is parked under Blocked with the evidence. The next step needs a layout decision from the games lane's own design (where the set chips live at short heights: the hint line moved, or the rack moved to a second screen). It is recorded for the games lane through `docs/lanes/cross-lane.md` (a line only: the rack overlaps the hint at 568 by 320, 4 pairs, the cause measured in sets 1377 to 1379).
+- The rest of the lane's queue is unaffected: Pack Rip is one route.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1380 (2026-12-10): Vision 4 read-through of the known overlap pairs at 390 by 844: all 24 still overlap, no stale entry
+- The tool printed 24 "known" pairs at 390 by 844 (keno and boost 6 each, mines and boost 4 each, roulette and boost 2 each), so every entry in KNOWN_OVERLAPS still matches a real overlap. None is stale. The tool reports a known pair that moves as a finding, so a changed pair would also show.
+- Vision 5 (one shared rule for the back link) is decided against: the eleven-route selector list (set 1374) is explicit, and a broader selector would reach routes that do not need the 4 px lift (the census shows them at 0 pairs). Kept as is.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1380, 2026-12-10)
+1. Full 568 by 320 and 667 by 375 landscape runs and both overlap censuses after the next games-lane merge. Check: landscape floors 15 and 15; overlap at 568 by 320 stays at 107 (the accepted docks and the Pack Rip rack), at 667 by 375 stays at 130, and at 390 by 844 stays at 0 new pairs.
+2. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; if no answer, a third attempt is not allowed by the two-attempt rule until a new cause is measured. Check: a measured cause written here before any CSS.
+3. The 561 by 844 overlap census (the keno sticky bet line from 561 px): run the census once at 561 by 844 and record the count. Check: the count written here, with the known entries for 561 by 844 re-measured.
+4. The 412 by 915 overlap census (the tall phone band): run once. Check: the count written here; fixes only on the lane's own rules.
+5. The mines, keno, pick three and sic bo docks: the accepted trade-off is recorded in the ui lane's notes; this lane will re-measure their counts after each merge (floors: 46, 20, 14, 12 at 568 by 320).
+- Next: item 3 (561 by 844 census).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.

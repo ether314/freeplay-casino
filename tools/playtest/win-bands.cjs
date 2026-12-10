@@ -39,7 +39,7 @@ const VIEWS = (process.env.VIEWS || DEFAULT_VIEWS).split(',').map((v) => {
 const SYMS = (process.env.SYMS || 'crown,diamond,star').split(',');
 const IDS = (process.env.IDS || 'slots').split(',');
 const MIN = +(process.env.MIN || 41), WAIT_MS = +(process.env.WAIT_MS || 3200), JOBS = +(process.env.JOBS || 4);
-const WIN_FILE = /-(halo|burst)(-(288|128|192|64))?\.webp/;
+const WIN_FILE = /-(halo|burst)(-\d+)?\.webp/;   // any copy size: the star burst has a 304 copy for the 801 to 900 px tablet (queue 573 item 93 found the probe skipping it)
 const reading = (px, file) => {
   if (!/-\d+\.webp$/.test(file)) return 99;   // the 384 master is its own reference
   const out = require('child_process').spawnSync('python3', [path.join(__dirname, 'win-psnr.py'), String(px), file], { encoding: 'utf8' }).stdout;

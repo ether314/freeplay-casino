@@ -717,6 +717,22 @@ export const artLuckyFive = () => {
   return frame('lucky5', ...out);
 };
 
+export const artPlinko = () => {
+  // a peg board with a ball falling through it, and nine bins at the foot: the centre bin is gold
+  const out = [];
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < r + 3; c++) {
+      out.push(el('circle', { cx: 100 + (c - (r + 2) / 2) * 16, cy: 30 + r * 14, r: 3, fill: '#ffe28a' }));
+    }
+  }
+  out.push(el('circle', { cx: 92, cy: 56, r: 6, fill: GOLD, stroke: '#8a5a00', 'stroke-width': 1.5 }));
+  for (let i = 0; i < 9; i++) {
+    const x = 12 + i * 20;
+    out.push(el('rect', { x, y: 110, width: 18, height: 26, rx: 3, fill: i === 4 ? GOLD : '#2a1648', stroke: i === 4 ? '#8a5a00' : '#5a3c86', 'stroke-width': 1.5 }));
+  }
+  return frame('plinko', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
@@ -883,4 +899,33 @@ export const artMirrorRun = () => {
   out.push(el('path', { d: 'M34 56 Q100 22 166 56', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '2 7' }));
   out.push(el('line', { x1: 100, y1: 30, x2: 100, y2: 58, stroke: '#fff', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0.8 }));
   return frame('mirror', ...out);
+};
+
+export const artLadderClimb = () => {
+  // five rails, a few rungs, and a gold path winding down from the left rail
+  const out = [];
+  const X = (i) => 28 + i * 36;
+  for (let i = 0; i < 5; i++) out.push(el('line', { x1: X(i), y1: 20, x2: X(i), y2: 130, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  const rungs = [[0, 40], [2, 52], [1, 70], [3, 62], [0, 92], [2, 100], [3, 112]];
+  rungs.forEach(([g, y]) => out.push(el('line', { x1: X(g), y1: y, x2: X(g + 1), y2: y, stroke: SKY, 'stroke-width': 5, 'stroke-linecap': 'round' })));
+  out.push(el('polyline', { points: `${X(0)},20 ${X(0)},40 ${X(1)},40 ${X(1)},70 ${X(2)},70 ${X(2)},100 ${X(3)},100 ${X(3)},112 ${X(4)},112 ${X(4)},130`, fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  out.push(el('circle', { cx: X(4), cy: 130, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('ladder', ...out);
+};
+
+export const artChainReact = () => {
+  // a row of eight tiles: the middle three popping gold, the rest closing in around them
+  const out = [];
+  const syms = ['A', 'B', 'B', 'B', 'A', 'A', 'C', 'C'];
+  syms.forEach((c, i) => {
+    const lit = i >= 1 && i <= 3;
+    const x = 8 + i * 23;
+    out.push(el('rect', { x, y: lit ? 52 : 60, width: 20, height: 30, rx: 5, fill: lit ? GOLD : [PINK, SKY, TEAL][c === 'A' ? 0 : c === 'B' ? 1 : 2], stroke: lit ? '#fff' : INK, 'stroke-width': lit ? 3 : 2 }));
+    const t = el('text', { x: x + 10, y: (lit ? 52 : 60) + 21, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 });
+    t.textContent = c;
+    out.push(t);
+  });
+  [[40, 40], [100, 34], [160, 40]].forEach(([x, y]) => out.push(el('path', { d: `M${x} ${y} l4 -10 l4 10 l-8 -6 l8 0 z`, fill: GOLD })));
+  out.push(el('path', { d: 'M52 108 q30 22 62 0', fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.8 }));
+  return frame('chain', ...out);
 };

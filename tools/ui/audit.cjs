@@ -524,6 +524,8 @@ const readTextLines = () => {
     if (!el || el.closest('script,style,svg,canvas,noscript,[aria-hidden="true"]')) continue;
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    // visually hidden text (a 1 px box with a clip, the sr-only pattern, set 1676): no pixels to judge
+    { const br = el.getBoundingClientRect(); if (br.width <= 1 && br.height <= 1) continue; }
     let op = 1;
     for (let p = el; p; p = p.parentElement) op *= parseFloat(getComputedStyle(p).opacity);
     if (op < 0.99) continue;

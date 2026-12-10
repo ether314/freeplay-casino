@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Current queue: the last Vision list in this file (round after queues 1186 to 1188, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80, 88, 89, 90 and 91 are done (their RESULTs follow each item), item 92 is done for the reel (its RESULT follows it), items 93, 94, 96 and 97 are open (95 is done) (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
+> **Current queue: the last Vision list in this file (round after queues 1186 to 1188, 2026-12-09; the round after queues 1076 to 1080 and queues 1081 to 1085 is spent; the older round after queues 560 to 564 is spent; queue 570 (items 1a and 2 parked under Blocked; item 3 done) and queue 573 at the end of this file are open: item 6 is parked under Blocked, items 7 to 12, 14 to 29 and 31 to 34, 36 to 38, 40, 41a, 41b, 41c, 42, 43, 44 and 45 are done, item 23's stage portrait is parked under Blocked, items 80, 88, 89, 90 and 91 are done (their RESULTs follow each item), item 92 is done for the reel (its RESULT follows it), items 93, 94 and 98 are done (their RESULTs follow each item), items 96, 97 and 99 are open (95 is done) (items 55, 78 withdrawn, 77, 79, 81, 82, 83, 84, 85, 86, 87, 72, 73, 76, 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75 and 13, 30, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70 are done: their RESULTs are under items 49, 61a, 61b, 61c, 61d, 61e, 71, 74, 75, 35, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 62, 63, 64, 65, 66, 67, 68, 69 and 70), item 39 is parked under Blocked; items 41a and 41b are done), and the queue 430 section near line 10200 (its "Next:" line is the pointer there; queue 430 is closed).** The "Queue, reset (2026-12-03)" section near line 4147 is older and superseded. Every "Next:" pointer in the rounds below is superseded by these. Start from the first open item in the current queue.
 
 ## Pack Rip, the trading-card pass (2026-12-09, owner's request: "cards like Yu-Gi-Oh, visually stunning, a stunning ripping process, keep making more packs and assets")
 
@@ -12077,7 +12077,12 @@ RESULT (95, 2026-12-10, DONE; cross-lane change for the games lane, logged in `d
 97. (queue 573 item 97, found by item 95) The reel's box is one pixel either way: the picture is drawn at its snapped rectangle (the left and right edges rounded separately), so a 95.4 or 102.8 CSS px wide cell is `floor` or `ceil` of its width times the density depending on the cell's position, and the layout width itself moves by 1/64 px (102.79688 or 102.8125). `reel-bands.py` reads one box (`floor(css * d + 0.5)`), so an exact copy (the 176 at 176 px reads 99 dB) reads 36 dB one pixel up. Measure the share of (window, density) pairs where the drawn widths of the five reel cells differ (windows 901 to 1920 wide, densities 1.0 to 2.5 at 0.05 steps, the sweep's `BOXES=1`), then decide: a one-pixel tolerance in the model for the copies that are not exact fits, or record it as the limit. Check: the measured share and the number of `REEL_BANDS` entries each choice costs are written here, and the choice's sweep (the item 95 sweep) reads 0 pairs under 41 dB or the rest are listed.
 96. (queue 573 item 96, found by item 92) The reel table above 2.49x on windows 901 px wide and up: a sideways iPhone Pro Max (932 by 430 and 926 by 428 at 3x) draws the crown and the diamond at 286 px from the 288 copy (40.6 and 39.9 dB). Try `RB_HI=3.0` in `reel-bands.py` for class A (or for all classes) and count the entries `REEL_BANDS` gains. Check: `machine-draws.cjs` at 932x430@3 and 926x428@3 reads no reel pair under 41 dB, `reel-bands.py --check` exits 0, and `REEL_BANDS` grows by under 80 entries (otherwise record the count here and decide).
 93. (queue 573 item 93, found by item 83) The win pictures at tablet and sideways windows: item 83 read the Gem Rush halos and bursts at eight phone views only. `VIEWS=768x1024@2,820x1180@2,844x390@3,915x412@2.625,800x360@3,1024x1366@2 node tools/playtest/win-bands.cjs` reads each five-of-a-kind win picture at those windows. Fix any under 41 dB with the item 83 method (`WIN_PHONE_SIZES` and `WIN_BAND_SIZES` in `js/games/slots.js`). Check: every picture reads 41 dB or better.
+RESULT (93, 2026-12-10, DONE, no change to the page; shared tooling change, `tools/playtest/win-bands.cjs`). `VIEWS=768x1024@2,820x1180@2,844x390@3,915x412@2.625,800x360@3,1024x1366@2 IDS=slots node tools/playtest/win-bands.cjs` reads 28 win pictures and exits 0: every one is 41 dB or better, and the lowest is `diamond-halo-288` at 250 px (41.0 dB, 768x1024@2 and 915x412@2.625, the item 83 floor). Sideways phones (844x390@3, 800x360@3) draw the 1x masters at 392 and 416 px (99 dB, exact fit); the tall tablets draw `star-burst-304` at 269 px (50.0 dB, 820x1180@2) and 293 px (47.3 dB, 1024x1366@2), and 768x1024@2 draws `star-burst-288` at 250 px (43.2 dB); slotsboost reads the same. The first run's exit 1 ("NO WIN PICTURE DRAWN" for the star at 820x1180@2 and 1024x1366@2) was a gap in the probe, not the page: its `WIN_FILE` filter listed the copy sizes (`288|128|192|64`) and so skipped `star-burst-304.webp`, which the page does draw on all five cells. The filter is now `/-(halo|burst)(-\d+)?\.webp/`, so a new copy size is read, not missed. No `js/games/slots.js` change was needed; nothing to log in `docs/lanes/cross-lane.md`.
 94. (queue 573 item 94, found by item 91) The lobby's non-symbol machine art on the real-device list: `ROUTES=lobby VIEWS=devices node tools/playtest/machine-draws.cjs` (the tiles' pictures, the roulette wheel, the crest, the logo and the lightbars at the 21 `DEVICES` views, about eight minutes, in the background) after items 55, 80 and 91 changed the lobby's sources. Check: no copy under 39 dB (the probe's exit code) and any pair from 39 to 41 is listed here with its view and box.
+RESULT (94, 2026-12-10, DONE, PASS, no change). `ROUTES=lobby VIEWS=devices node tools/playtest/machine-draws.cjs` (the 21 `DEVICES` views, in the background, after items 55, 80 and 91 changed the lobby's sources): 149 pairs, none under 41 dB, exit 0. No pair falls from 39 to 41, so there is nothing to list. The tiles, the roulette wheel, the crest, the logo and the lightbars are clean at every device's own density.
+98. (queue 573 item 98, found by item 91) The lobby's landscape windows 673 to 691 px wide and 500 px high or less are not banded: the centre box rises from 117.7 to 123.4 CSS px across them, between classes M (660 to 672 px) and H (692 to 840 px), so the old clauses serve them. `WINDOWS=673x390,680x390,685x390,691x390 DS=1.5,2,2.5,3 ASK=1 node tools/playtest/lobby-symbol-sweep.cjs` reads each pair. Fix any under 41 dB with a class edge in `tools/assets/lobby-centre-bands.py` (`LAND`, `BOX_RANGE`), `--write`, then `--check`. Check: no pair under 41 dB at those windows, `--check` exit 0.
+RESULT (98, 2026-12-10, DONE; cross-lane change for the ui lane, logged in `docs/lanes/cross-lane.md`: `js/lobby.js`; the generator is `tools/assets/lobby-centre-bands.py`). Before: `WINDOWS=673x390,676x390,680x390,684x390,688x390,691x390 DS=1.5,1.75,2,2.25,2.5,2.625,2.75,3` read 57 of 438 pairs under 41 dB (lowest 34.06): the Gem Rush centre `diamond-192` at 1.5x to 1.75x (35.0 to 40.4 dB) and `diamond-288` at 2.5x to 3x (34.6 to 39.6), `star-128` at 1.5x (36.9 to 37.9) and `star-192` at 2x to 2.25x (38.3 to 40.9), and the Vault crown `crown-144` at 174 px at 1.5x (34.06 at every width). The item 91 note had assumed this range read clean; it had not been swept. The box rises with the window, 116.3 CSS px at 673 to 124.0 at 691, so class N covers it as one range (116.0 to 124.5) with complete tables for `diamond/c`, `star/c` and `crown/c` (the Vault crown's box is 116.0); the side crown read clean there and is not banded. `BAND_W.N` is `(min-width: 673px) and (max-width: 691px) and (max-height: 500px)`, so M (660 to 672) and H (692 to 840) keep their edges. After: `lobby-centre-bands.py --check` exit 0 (19 kinds, `diamond/c#N` lowest 41.5, `star/c#N` 42.5, `crown/c#N` 41.5); the same six windows over 10 densities (1 to 3): 540 pairs, lowest 41.73, exit 0; the edge windows 672x390, 692x390, 673x500 and 691x320 over 5 densities: 165 pairs, lowest 41.73, exit 0.
+99. (queue 573 item 99, found by item 93) The Paytable's symbol icons (class P, 48 CSS px, the generated `PAYTABLE_BANDS` in `js/games/slots.js`) at the sideways and tablet windows item 93 used: `IDS=slots CLICK=1 SIZES=844x390@3,915x412@2.625,800x360@3,768x1024@2,820x1180@2,1024x1366@2 node tools/playtest/paytable-sweep.cjs`. Fix any copy under 41 dB with `tools/assets/reel-bands.py` (`PT_COPIES`, then `--write`). Check: every icon reads 41 dB or better, `reel-bands.py --check` exit 0.
 
 72 REPEAT (2026-12-08, same tool and views; the RESULT above from 2026-12-06 stands, and the six lobby flags are the same): `picture-sizes.cjs` on the lobby and the nine arcade and five table routes (`gemstack gembreaker bingo marbles lottery penalty gemswap pachinko coinpusher`; `blackjack baccarat roulette sicbo craps`) at 768 by 1024, 820 by 1180 and 900 by 600, at 1x, 1.5x and 2x (nine runs, reports in the session scratchpad). The 14 game routes drew no raster picture at load, so they measured nothing (after a deal is not measured). The lobby flags, 1.5 times or more over the drawn size: (a) `assets/machine/roulette-wheel.webp` (576 px) at 270 and 360 device px, 2.13x and 1.6x: kept by the decision of queue 409 item 2 (the smaller copies read 36 to 39 dB there); no change. (b) `assets/symbols-3d/webp/diamond-224` at 137 px (1.63x, 900 by 600 at 1.5x), `diamond-144` at 92 px (1.56x, 1x), and the 288 copies of diamond, coin, emerald, star and topaz at 176 to 181 px (1.59x to 1.63x, 900 by 600 at 2x): the lobby's `sym3` srcset (`js/lobby.js`, the ui lane's file) picks them where a 96 or 192 copy already exists. That is item 55's fix; not changed here. (c) `assets/machine/crest-gem-144.webp` and `crest-gem-boost-144.webp` at 94 px (1.52x and 1.53x, 900 by 600 at 1.5x): a 96 copy exists and is nearer the box; queued as item 77 (it needs a reading, not just a size). The tool flags only pictures over 1.5 times; the "under 0.9" half of this item is not in it, so it is not done (a new check would be needed; recorded, not built).
 80. (queue 573 item 80, found by item 72's flag (c); renumbered from 77, which another session used) The lobby crest at 94 device px at 1.5x (`crest-gem-144` and `crest-gem-boost-144`, 1.52x and 1.53x): the 96 copies (`crest-gem-96.webp`, `crest-gem-boost-96.webp`) are the nearest and smaller. Measure first: the reading of each 96 copy at 94 px and at 92 and 96 px (the probe of `machine-draws.cjs` if it reads the crest; otherwise `box`-style resample against the master `crest-gem.png`). If a 96 copy reads 41 dB or better at 92 to 96 px, change the 1.5x choice in the lobby's crest image-set (`js/lobby.js`, cross-lane for the ui lane) and log it in `docs/lanes/cross-lane.md`. If it reads under 41, record the reading and keep 144. Check: the crest reads 41 dB or better at 94 px, and the flagged list in item 72 loses both crest rows.
@@ -14754,7 +14759,150 @@ QUEUE 29 (written 2026-12-10, each item names its check):
 - (b) Six Count and Four Dice Hands share lobby.artFourDice (four dice). Read both at 390; the picture must show four dice. Check: two tile reads at 390.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) and (b). Check: exit 0, result recorded here.
 
-NEXT (queue 29, written 2026-12-10): (a) Triple Seven and Nudge Reels tiles at 390.
+- (a) DONE, no change (2026-12-10): Triple Seven and Nudge Reels show the same symbol set (heart, 7, gold bars) with no finished win, so nothing contradicts "nudge a near miss".
+- (b) DONE, no change (2026-12-10): Six Count and Four Dice Hands show four dice on a table with fitting faces.
+- (c) DONE (2026-12-10): picture-gap: pictures 101 of 362 routes; closer than 10 px: 0 (exit 0).
+
+QUEUE 30 (written 2026-12-10, each item names its check):
+- (a) Gap Fill's 1-to-9 slot labels (queue 3): read the tile at 390 again after the other lanes' changes to the shared CSS. Check: tile read at 390, audit on gapfill at 320 and 390.
+- (b) Vision: the shared lobby picture lobby.artOneDie (Dice Climb, Sum to Ten and boosts) uses one die where Dice Climb's copy says "a 1 or 2 busts". Read Dice Climb at 2x; if the one die cannot show a 1 or 2 clearly, leave it: the copy is about rolls, not the picture. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a). Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Gap Fill shows 2, 5 and 9 among dashed gaps at 390 (the labels are 1 to 9, as the game draws).
+- (b) DONE, decision (2026-12-10): Dice Climb at 2x shows dice on a table (faces 4 and 6 among them). The copy "a 1 or 2 busts" is about the rolls, not one face, so the picture stays. Recorded here, no change.
+- (c) DONE (2026-12-10): picture-gap: pictures 101 of 362 routes; closer than 10 px: 0 (exit 0).
+
+QUEUE 31 (written 2026-12-10, each item names its check):
+- (a) Vision: the two-tile shared pictures of the card games (artFiveCard, eight tiles) have been read; nothing left there. Vision: check the tile of Ace First at 2x for the arrow of turn order. Check: tile read at 2x, decision recorded.
+- (b) Vision: the Cherry Scatter tile (queue 15) reads at 390; check it at 2x for the red cherries against the cream frame. Check: tile read at 2x.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) or (b) if either changed anything. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Ace First's picture (A, K, Q cards) fits its copy at 390; the turn-order arrow in the item was not in the copy, so it was not added.
+- (b) DONE, no change (2026-12-10): Cherry Scatter at 2x reads as a 3 by 2 window with cherries, fitting "two-row window · cherries pay anywhere".
+- (c) Not needed: no picture changed in queue 31, so the picture-gap result above stands.
+
+QUEUE 32 (written 2026-12-10, each item names its check):
+- (a) Quick Draw at 2x: the green disc must read against the sunset (its copy is "tap on green"). Check: tile read at 2x, decision recorded.
+- (b) Stack Tower at 2x: the three slabs must read as a stack, not three separate bars. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Quick Draw at 2x: the green disc stands out against the purple sky.
+- (b) DONE, no change (2026-12-10): Stack Tower at 2x reads as three stacked slabs over the city.
+- (c) Not needed: no picture changed in queue 32.
+
+QUEUE 33 (written 2026-12-10, each item names its check):
+- (a) Gem Dig at 2x: the single lit gem in the dark grid must read as the find. Check: tile read at 2x, decision recorded.
+- (b) Lockpick at 2x: the three code digits (4, 7, 2) must read in their boxes. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE (2026-12-10): Gem Dig at 2x showed one gem among nine cells, but the copy says "dig for three gems". The picture is in `js/minigames/dig.js` (the features lane's file, so this is a cross-lane change of one line and one comment): the lobby `art` now uncovers cells 0, 4 and 8 (a diagonal). Read at 2x: three gems read as separate finds. Audit clean at 320 and 390 on dig. Shipped with this run.
+
+- (b) DONE, no change (2026-12-10): Lockpick at 2x shows the three digits 4, 7 and 2 in their boxes.
+- (c) DONE (2026-12-10): picture-gap after the Gem Dig change: exit 0, 101 of 364 routes, none under 10 px (the route count is 364 now; other lanes added routes).
+
+QUEUE 34 (written 2026-12-10, each item names its check):
+- (a) Vision: Whack-a-Gem at 2x: the four holes and the popped gem must read. Check: tile read at 2x, decision recorded.
+- (b) Vision: Gem Catch at 2x: the falling gems and the gold catcher must read. Check: tile read at 2x, decision recorded.
+- (c) Vision: High Striker at 2x: the marker bar must read as a bar that hits a target. Check: tile read at 2x, decision recorded.
+
+- (a) DONE, no change (2026-12-10): Whack-a-Gem at 2x shows four holes and one popped gem.
+- (b) DONE, no change (2026-12-10): Gem Catch at 2x shows three gems falling over a gold catcher.
+- (c) DONE, no change (2026-12-10): High Striker at 2x shows a gauge with a teal middle band and a sliding marker, fitting "stop the marker near the middle".
+
+QUEUE 35 (written 2026-12-10, each item names its check):
+- (a) Vision: Pick a Box (the plain tile, not the boost) at 2x: its six boxes must read, given the shared picture decision of queue 22. Check: tile read at 2x, decision recorded.
+- (b) Vision: Sum to Ten (plain) at 2x: the table of dice must read as rolls. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Pick a Box at 2x shows six boxes with one chosen in green ("six boxes"). A faint grey smear sits at the top left, part of the backdrop glow, and is left as is.
+- (b) DONE, no change (2026-12-10): Sum to Ten at 2x shows dice on a table, fitting "roll until 10".
+- (c) Not needed: no picture changed in queue 35.
+
+QUEUE 36 (written 2026-12-10, each item names its check):
+- (a) Gem Pairs at 2x: the memory cards must read as a pair game. Check: tile read at 2x, decision recorded.
+- (b) Vision: the Pick a Box backdrop smear (queue 35 a): confirm in the picture code that it is the backdrop glow and not a stray shape. Check: the source line named in the notes, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Gem Pairs at 2x shows a face-up gem card between two face-down cards.
+- (b) DONE, decision (2026-12-10): the Pick a Box smear is the `art-keno` backdrop glow (artPickBox in js/lobby.js uses the keno tile's class), not a stray shape. Left as is.
+- (c) Not needed: no picture changed in queue 36.
+
+QUEUE 37 (written 2026-12-10, each item names its check):
+- (a) Keno at 2x: the ball and grid must read as keno. Check: tile read at 2x, decision recorded.
+- (b) Crash at 2x: the rising line must read as a crash curve. Check: tile read at 2x, decision recorded.
+- (c) Mines at 2x: the mine and the safe cells must read. Check: tile read at 2x, decision recorded.
+
+- (a) DONE, no change (2026-12-10): Keno at 2x shows a grid of cells with the picks lit green ("Pick 10 of 80").
+- (b) DONE, no change (2026-12-10): Crash at 2x shows a rising curve with a multiplier pill ("cash out before it crashes").
+- (c) DONE, no change (2026-12-10): Mines at 2x shows safe green cells and dark mines in a grid ("reveal safe cells").
+
+QUEUE 38 (written 2026-12-10, each item names its check):
+- (a) Dice Race at 2x: the two dice on the chequered track must read as a race. Check: tile read at 2x, decision recorded.
+- (b) Tide Pools at 2x: the pools must read as pools in the copy's terms. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Dice Race at 2x shows two dice above two lanes with a chequered finish ("first to 10").
+- (b) DONE, no change (2026-12-10): Tide Pools at 2x shows six columns with blue water in the dips ("rain fills the dips").
+- (c) Not needed: no picture changed in queue 38.
+
+QUEUE 39 (written 2026-12-10, each item names its check):
+- (a) Vision: Dice Race's dice sit above the lanes, not on them. Decide whether to lower the dice onto the lanes; if so, change only the picture and check at 2x. Check: tile read at 2x, decision recorded.
+- (b) Vision: the Keno tile (queue 37 a) shows a 4 by 3 grid while the copy says 80 numbers. Decide whether a grid of 80 small cells reads; if not, leave it, since a sample grid is the picture's convention. Check: tile read at 390, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DECIDED, no change (2026-12-10): Dice Race's dice sit above the two lanes. The lanes and the chequered finish still read as a race at 2x, and moving the dice would change a shipped picture for no gain in reading. Rejected alternative: lower the dice onto the lanes.
+- (b) DECIDED, no change (2026-12-10): Keno shows a sample grid, not 80 cells. A grid of 80 small cells would not read at phone width; a sample grid with the picks lit is the picture's convention. Rejected alternative: draw all 80.
+
+QUEUE 40 (written 2026-12-10, each item names its check):
+- (a) Scratch Card at 2x: the scratch cover and the revealed symbols must read as a scratch card. Check: tile read at 2x, decision recorded.
+- (b) Plinko at 2x: the pegs and the falling ball must read as a plinko board. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Scratch Card at 2x shows a card of six symbols with a WILD crown, fitting "scratch three of a kind".
+- (b) DONE (2026-12-10): Plinko at 2x showed a coin in bubbles, with no peg board or bins, against "nine bins". Added `artPlinko` in `js/games/new-game-art.js` (a peg board, a falling ball, nine bins with the centre one gold), wired for plinko and plinkoboost in `js/main.js`. The old `lobby.artPlinko` in `js/lobby.js` (ui lane) is left unused by these tiles. Audit clean at 320 and 390.
+- (c) DONE (2026-12-10): picture-gap after the Plinko change: exit 0, 101 of 366 routes, none under 10 px.
+
+QUEUE 41 (written 2026-12-10, each item names its check):
+- (a) Vision: Scratch Card has no scratch cover (a silvered layer). The copy does not promise one; decide whether to add it. Check: tile read at 2x, decision recorded.
+- (b) Vision: Plinko's peg rows are cramped under the ball at 2x. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DECIDED, no change (2026-12-10): Scratch Card shows the revealed symbols, not a scratch cover. The copy ("scratch three of a kind") does not promise a cover, and the picture reads as a scratch card. Rejected alternative: add a silver cover.
+- (b) DONE, no change (2026-12-10): Plinko's pegs read as a board at 2x with the ball above the bins.
+
+QUEUE 42 (written 2026-12-10, each item names its check):
+- (a) Vision: Wheel-style tiles still on the lobby's shared art (lobby.artWheel). Count the tiles that use it now (grep) and read one at 390. Check: count recorded, tile read at 390, decision recorded.
+- (b) Vision: Dice Race's dice above the lanes (queue 39 a): no change. Nothing to do.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): only one tile still uses `lobby.artWheel`: Lucky Wheel (the wheel was split for Compass Pick, Orbit Match and Ring Echo earlier). Its picture is a coloured wheel at 2x, fitting "one spin".
+- (b) Nothing to do (2026-12-10).
+- (c) Not needed: no picture changed in queue 42.
+
+QUEUE 43 (written 2026-12-10, each item names its check):
+- (a) Vision: Lucky Wheel's wheel has no pointer. Decide whether a pointer helps the copy ("one spin"). Check: tile read at 2x, decision recorded.
+- (b) Vision: Quick Draw's disc (queue 32 a) and the Lucky Wheel share a green-and-gold look. Check: the two tiles read side by side at 2x; decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DECIDED, no change (2026-12-10): Lucky Wheel has no pointer. A spinning wheel reads as a spin without one, and a pointer would be a new element for a single tile. Rejected alternative: add a pointer.
+- (b) DECIDED, no change (2026-12-10): Quick Draw and Lucky Wheel share a green-and-gold palette but read as different games (a disc over a sunset; a coloured wheel on gold).
+
+QUEUE 44 (written 2026-12-10, each item names its check):
+- (a) Vision: the Lucky Wheel boosted tile's BOOSTED badge sits over the wheel's top edge at 390. Check: tile read at 390, decision recorded.
+- (b) Vision: count the lobby pictures with no text in them at all (only shapes): list them and read the three most abstract at 390. Check: list recorded, three tile reads at 390, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): at 390 the BOOSTED badge sits top left, clear of the wheel.
+
+- (b) DONE, no change (2026-12-10): three of the most abstract puzzle pictures read at 390. Hailstone (a jagged fall to 1), Subset Sum (2+3+5=10 over six numbers) and Magic Square (the 15-lines on a 1 to 9 grid, with the diagonal and middle row marked) all fit their copy.
+- (c) Not needed: no picture changed in queue 44.
+
+QUEUE 45 (written 2026-12-10, each item names its check):
+- (a) Coin Pattern at 390: the three-coin pattern must read as an ordered pick. Check: tile read at 390, decision recorded.
+- (b) Tile Flip at 2x: the flipped pink pair must read against the eight tiles. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 45, written 2026-12-10): (a) Coin Pattern tile at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
