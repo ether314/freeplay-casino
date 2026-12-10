@@ -26,6 +26,7 @@ export const SET_FLAVOR = {
   papermere: { kind: 'kite', color: '#e8553a', gravity: 55, drag: 1.7 }, // little paper kites, fluttering down slowly
   fairgleam: { kind: 'flag', color: '#ffd24a', gravity: 100, drag: 1.4 }, // little pennant flags, fluttering down
   glasshouse: { kind: 'frond', color: '#7fe3a6', gravity: 80, drag: 1.6 }, // little fern fronds, drifting down
+  rainshrine: { kind: 'bamboo', color: '#8fe0b8', gravity: 95, drag: 1.5 }, // little bamboo leaves, slanting down like rain
 };
 
 /** The drifting shapes, each drawn about (0, 0) at radius r with the canvas's own fill and stroke. */
@@ -42,6 +43,7 @@ const FLAVOR_SHAPES = {
   bolt(c, r) { c.beginPath(); c.moveTo(-r * 0.2, -r); c.lineTo(r * 0.6, -r); c.lineTo(r * 0.1, -r * 0.2); c.lineTo(r * 0.8, -r * 0.2); c.lineTo(-r * 0.6, r); c.lineTo(-r * 0.1, r * 0.1); c.lineTo(-r * 0.8, r * 0.1); c.closePath(); c.fill(); },
   crescent(c, r) { c.beginPath(); c.arc(0, 0, r, 0.81, Math.PI * 2 - 0.81); c.arc(r * 0.35, 0, r * 0.8, 5.15, 1.133, true); c.closePath(); c.fill(); },
   chevron(c, r) { c.beginPath(); c.moveTo(-r, r * 0.1); c.lineTo(0, -r * 0.9); c.lineTo(r, r * 0.1); c.lineTo(r, r * 0.55); c.lineTo(0, -r * 0.35); c.lineTo(-r, r * 0.55); c.closePath(); c.fill(); },
+  bamboo(c, r) { const P = [[0, -0.95], [0.22, -0.55], [0.34, -0.05], [0.27, 0.45], [0, 0.98], [-0.15, 0.45], [-0.26, -0.05], [-0.2, -0.55]]; c.beginPath(); P.forEach(([x, y], i) => (i ? c.lineTo(x * r * 1.5, y * r) : c.moveTo(x * r * 1.5, y * r))); c.closePath(); c.fill(); },
   frond(c, r) { const P = [[0.05, -0.9], [0.08, -0.6], [0.5, -0.32], [0.1, -0.25], [0.58, 0.05], [0.1, 0.12], [0.46, 0.46], [0.06, 0.5], [0, 0.95], [-0.06, 0.5], [-0.46, 0.46], [-0.1, 0.12], [-0.58, 0.05], [-0.1, -0.25], [-0.5, -0.32], [-0.08, -0.6], [-0.05, -0.9]]; c.beginPath(); P.forEach(([x, y], i) => (i ? c.lineTo(x * r, -y * r) : c.moveTo(x * r, -y * r))); c.closePath(); c.fill(); },
   flag(c, r) { c.beginPath(); c.moveTo(-r * 0.7, -r * 0.8); c.lineTo(r * 0.7, -r * 0.8); c.lineTo(r * 0.7, r * 0.8); c.lineTo(0, r * 0.3); c.lineTo(-r * 0.7, r * 0.8); c.closePath(); c.fill(); },
   kite(c, r) { c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.62, -r * 0.1); c.lineTo(0, r); c.lineTo(-r * 0.62, -r * 0.1); c.closePath(); c.fill(); c.globalAlpha *= 0.45; c.fillStyle = '#1b1230'; c.beginPath(); c.moveTo(0, -r); c.lineTo(0, r); c.lineTo(-r * 0.62, -r * 0.1); c.closePath(); c.fill(); },
