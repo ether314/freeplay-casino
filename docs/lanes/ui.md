@@ -51833,3 +51833,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1598): item 3 closed. Next: item 4 (fold-check at 1024 by 768 for the game screens), in two chunks. Start: that run.
 - set 1599 (queue 4 of set 1594): fold-check at 1024 by 768, all four chunks: 0 folds in every chunk (routes 97, 95 action buttons measured; 76, 76; 88, 87; 77, 74). The unmeasured action buttons are the screens with no action button in the fold-check list (recorded in set 1583's method, not counted as passes). Desktop tablet has no fold findings.
 - Queue status (set 1599): items 3 and 4 of set 1594 are closed. Next: write five new Vision items for the lane. Start: item 1 of those.
+- Queue (set 1600, new; each names its check):
+  1. The 1024 by 768 folds report counted the unmeasured action buttons as nothing. Make fold-check print the routes that have no measured button, so the count is named. Check: `fold-check --width 1024 --height 768 --ids <the 2 unmeasured>` names both routes; the chunk totals in this file are unchanged.
+  2. The lobby hero card at 1024 by 768 and 1280 by 800: measure the card's bottom and the first tile's bottom (the TILE line from set 1597). Check: both numbers in this file; the card is in the first view at both sizes.
+  3. Tap targets in the lobby's jump list at 320 (the list sits above the tiles, 1,450 px of sections in set 1597): run `audit --ids lobby --widths 320` and record that the jump chips are 44 px tall. Check: the audit line in this file.
+  4. The Paytable dialogs at 1024 by 768: run `odds-split --paytable --widths 1024` and record the split count. Check: the count in this file; any split is a finding.
+  5. Keyboard path through the lobby at 1024 by 768 (the tile links are reached by Tab in order). Check: `audit keyboard --ids lobby --widths 1024` exits 0.
+- Start: queue item 1 (name the unmeasured routes in fold-check).
