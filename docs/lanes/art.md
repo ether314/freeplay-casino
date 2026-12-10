@@ -14743,7 +14743,13 @@ QUEUE 28 (written 2026-12-10, each item names its check):
 - (b) Quad Heads ("all four heads pays") is the picture that Longest Run used before queue 25 (c). Read Quad Heads at 390 and confirm it shows four matching heads. Check: tile read at 390, audit on quadheads at 320 and 390.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) and (b). Check: exit 0, result recorded here.
 
-NEXT (queue 28, written 2026-12-10): (a) Dice Roll and Repeat Roll tiles at 390.
+- (a) DONE, no change (2026-12-10): Dice Roll ("pick your odds") and Repeat Roll ("roll until a face repeats") both show dice on a table at 390.
+- (b) DONE, no change (2026-12-10): Quad Heads shows four matching heads at 390, which fits "all four heads pays".
+- (c) DONE (2026-12-10): picture-gap: pictures 101 of 362 routes; closer than 10 px: 0 (exit 0).
+
+QUEUE 29 is written when queue 28 closes: the next Vision items are the arcade tiles' copy-to-picture check (Gem Dig, High Striker and Lockpick were read at 390 in band 114,000; add any that were not).
+
+NEXT (queue 28 closed; queue 29 to write): the lane's next item from Vision.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
