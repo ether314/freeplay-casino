@@ -1,4 +1,4 @@
-// Lobby tiles whose picture has a shape under the tile's BOOSTED badge (art lane, queue 80).
+// Lobby tiles whose picture has a shape under the tile's BOOSTED badge (art lane, queue 80; partial overlap, queue 81 b).
 // Usage: node tools/assets/badge-overlap.cjs [--width 390]
 // For every lobby tile with a BOOSTED badge, each SVG shape in the tile's picture is measured;
 // a shape that overlaps the badge's box is listed. Exit 0 when none overlaps, 1 when any does.
@@ -46,7 +46,9 @@ const srv = http.createServer((q, r) => {
         // a shape counts when its own centre sits under the badge, so a long line or arc that only passes the corner does not
         const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
         const centreIn = cx >= br.left && cx <= br.right && cy >= br.top && cy <= br.bottom;
-        if (ow * oh >= 16 && centreIn) {
+        // a partial overlap also counts: the shape covers more than half the badge's width or height (queue 81 b)
+        const partial = ow > 0 && oh > 0 && (ow > br.width / 2 || oh > br.height / 2);
+        if ((ow * oh >= 16 && centreIn) || partial) {
           hits.push(`${s.tagName.toLowerCase()}${s.textContent && s.tagName.toLowerCase() === 'text' ? ' "' + s.textContent.trim() + '"' : ''}`);
         }
       }

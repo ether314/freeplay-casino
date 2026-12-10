@@ -15320,6 +15320,16 @@ NEXT (queue 81, written 2026-12-10): (a) the 2x read of Dice Race Boost and New 
 - (b) Next: queue 81 (b), the stricter partial-overlap screen in `tools/assets/badge-overlap.cjs`.
 
 NEXT (queue 81 b, written 2026-12-10): add a partial-overlap test to `tools/assets/badge-overlap.cjs`: a shape whose box overlaps the badge by more than half the badge's width or height counts. Check: the screen exit 0 on the current tree, or the named tiles read at 2x in the next queue.
+- (b) DONE (2026-12-10): `tools/assets/badge-overlap.cjs` now also counts a partial overlap (a shape covering more than half the badge's width or height). First run: one tile, Magic Square Boost. Read at 2x: DEFECT, the BOOSTED pill covered the top-left corner (about 11 by 14 units) of the 3 by 3 grid. Fixed: `artMagicSquare` in `js/games/new-game-art.js`, the grid starts at x 40 (was 28), the outline and diagonal move with it (+12 units). Trade-off, recorded: the grid now sits about 6 units right of centre; the alternative (compressing the rows to 34 units) was rejected because it makes the cells uneven. Re-run of the screen: none at 390 px. Audit `--ids magicsquare,magicsquareboost --widths 320,390` exit 0; picture-gap exit 0 (100 of 384). Changelog line added.
+- (c) Not needed beyond the runs above.
+- Limit (unchanged): the screen still misses a shape that covers less than half the badge's width or height in a corner; keep the 2x read as the real check.
+
+QUEUE 82 (written 2026-12-10, each item names its check):
+- (a) Run the stricter screen after each art change (`node tools/assets/badge-overlap.cjs --width 390`), and at 320 px too. Check: exit 0 at both widths, recorded here.
+- (b) 2x reads of the boost tiles whose pictures sit at the top-left corner and that the screen cannot judge: Lucky Five Boost and Plinko Boost (the boards start high). Check: each read recorded here; a defect fixed with its check.
+- (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
+
+NEXT (queue 82, written 2026-12-10): (a) the screen at 390 and 320 px.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
