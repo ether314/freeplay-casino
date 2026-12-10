@@ -15756,7 +15756,15 @@ QUEUE 118 (written 2026-12-10, each item names its check):
 - (b) With the working lookup, measure the drawn-area ratio of the three Wild Triple Boost symbols and record it in these notes. Check: a ratio per symbol; any symbol more than 15% off the mean is fixed with the audit at 320 and 390.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 
-NEXT (queue 118, written 2026-12-10): (a) make `tools/assets/tile-boxes.cjs`, a committed tile-lookup script that prints the symbol boxes of a named lobby tile.
+- (a) DONE (2026-12-10): `tools/assets/tile-boxes.cjs` committed. It uses Playwright's `hasText` locator (the same lookup the capture scripts use). `TILE="Wild crowns"` prints the three symbol boxes: seven 107 px, crown 112 px, cherry-fruit 107 px. The earlier textContent probe was the fault, not the page.
+- (b) DONE (2026-12-10): `tools/assets/symbol-area.cjs` committed; it counts opaque pixels of each symbol SVG on a 200×200 canvas. Result: seven 15,296 px (−13.8% from the mean of 17,748), crown 20,267 px (+14.2%), cherry-fruit 17,681 px (−0.4%). All within the 15% tolerance, so NO CHANGE. The crown sits just under the line; if the crown is ever enlarged, re-run this first.
+
+QUEUE 119 (written 2026-12-10, each item names its check):
+- (a) Run `node tools/assets/symbol-area.cjs` on every symbol the lobby's picture functions use with a three-symbol row (seven, crown, bar, bell, cherry, bell-gold, diamond, coin), grouped by row. Check: a table in these notes; any row whose members differ by more than 15% from their mean is fixed in `js/lobby.js` with the audit at 320 and 390.
+- (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 119, written 2026-12-10): (a) run the symbol-area tool on the lobby's three-symbol rows and record the table.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
