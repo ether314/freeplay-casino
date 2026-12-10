@@ -8891,6 +8891,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Queue for set 1523 (start item 1 next)
+1. Lottery number grid at 360 by 800 (carried from set 1522 item 3): 8 columns in the 360 by 800 portrait band only. Check: `node tools/ui/tap-size.cjs --width 360 --height 800 --ids lottery` counts 0 `lt-num` under 44 px, and `node tools/ui/fold-check.cjs --width 360 --height 800 --ids lottery` shows Draw at 901 px or less.
+2. The 360 by 800 tap census, the pick-rank and compass buttons (41 px wide in the pickrank, compasspick and geartrain groups, from the 0.94 zoom of UI-O1352-1): check a width fix only (a grid or min-width change in that band), the fold census at 360 by 800 both halves unchanged from set 1520 (315 and 71 under 44 px before; no new FOLD line).
+3. Vision: a 561 by 844 Slots text check after 1522: the labels in the other HUD groups (win-lines, pm-btn span) at 0.8 zoom; `small-text.cjs --below 11` returns 0 on every route in the band, and the audit at 480, 561, 700 stays clean.
+
+## Set 1522 (2026-12-10)
+- Item 1 (320 by 568 fold census, two halves): not a committed bar. It ran portrait 320 wide by 568 tall, and printed 177 and 184 folds. The committed short-phone bar is landscape 568 by 320 (checked in earlier sets). This item was a size mistake in my queue, so it is closed; no change made.
+- Item 2 (Slots and Slots Boost small text at 561 by 844): six HUD labels at 10.4 px (13 px in CSS at the 0.8 zoom of UI-O1518-1). Rule UI-O1522-1 in css/app.css: 14 px in CSS in the same band (11.2 px on screen). Checks: fold-check 480, 561, 700 at 844: `folds 0`; small-text at 561 below 11: `0 across 0 of 2 routes`; overlap-check at 561 by 844: `overlapping pairs 0`; audit at 480, 561, 700: `AUDIT: clean (2 game screens and the lobby)`.
+- Item 3 (Lottery number grid): not started, carried to set 1523 item 1.
+
 ## Queue for set 1522 (start item 1 next)
 1. Small-phone census at 320 by 568, two halves: `node tools/ui/fold-check.cjs --width 320 --height 568` per half. Check: folds recorded by route; any new one named with its base comparison.
 2. Slots and Slots Boost text at 561 by 844 after the 0.8 zoom: `node tools/ui/small-text.cjs --width 561 --height 844 --below 11 --ids slots,slotsboost`. Check: sizes under 11 px named; a font-size fix only on a label the zoom alone takes under 11 px.
