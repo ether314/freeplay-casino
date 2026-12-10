@@ -15064,7 +15064,16 @@ QUEUE 61 (written 2026-12-10, each item names its check):
 - (b) Vision: Dial Spread at 2x (queue 22 b): the dials' pointers must read at 2x. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 61, written 2026-12-10): (a) Gap Fill tile at 2x.
+- (a) DONE, no change (2026-12-10): Gap Fill at 2x shows dashed empty slots with 2, 5 and 9 placed among them.
+- (b) DONE, no change (2026-12-10): Dial Spread at 2x: three dials with pointers and the spread bracket read. The dial faces touch; a cosmetic gap was considered and left, since it does not hurt reading.
+- (c) Not needed: no picture changed in queue 61.
+
+QUEUE 62 (written 2026-12-10, each item names its check):
+- (a) Vision: Pick Three of Ten at 2x: the ten cells with three green picks must read as a choice of three. Check: tile read at 2x, decision recorded.
+- (b) Vision: Triple Pick at 2x: the three dice in a dashed ring must read as the same face. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 62, written 2026-12-10): (a) Pick Three of Ten tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
