@@ -46,6 +46,11 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
     radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.8px),
     linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.38) 46%, transparent 62%);
   background-size: 34px 34px, 27px 27px, 41px 41px, 23px 23px, 100% 100%; }
+/* Before the first card is bought the nine cells showed bare cream squares (scratch.css hides the foil whenever the grid is not live). They now show the same
+   foil, toned down a little and with no hover lift, so the grid reads as a card waiting to be bought. A finished card has every foil `.gone`, so it still shows
+   its symbols; buying clears `.gone` and the grid goes live at full colour. */
+.sc-grid:not(.live) .sc-foil:not(.gone) { display: block; filter: saturate(0.8) brightness(0.88); }
+.sc-grid:not(.live) .sc-cell:hover .sc-foil:not(.gone) { filter: saturate(0.8) brightness(0.88); }
 
 .hr-track .hr-lane .hr-horse { width: 46px; height: 34px; top: 2px; border-radius: 0; box-shadow: none; font-size: 10px; line-height: 1; padding-top: 1px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
 .hr-track .hr-lane:nth-child(1) .hr-horse { background: radial-gradient(circle at 50% 50%, #fff 0 9px, transparent 10px) no-repeat, url('../assets/horse-1.svg') center / 100% 100% no-repeat !important; }
