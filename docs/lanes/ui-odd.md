@@ -7523,3 +7523,9 @@ The queue has no unblocked item. Five new items, each with its check:
 - New games at phone widths: audit at 320 and 390 clean; tap-size at 390 by 844: 0 under 44 px. Lobby tile clip at 360: 389 tiles, 0 clipped.
 - Vision 6 (the card family's restack, Blocked) now covers eight routes with the same template (Bridge Hands, Lantern Row, Rope Knots, Domino Links, Elevator Stops, Seating Chart, Tile Spiral, and each boost form). Decided scroll at 568 by 320 stands.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1430 (2026-12-10): the queued checks on the latest merge; the card restack is handed to another session and dropped from this queue
+- Restack: a note from another session (session 3) says the card bet-line restack now belongs to it. I drop it from this lane's queue; the card family stays a decided scroll at 568 by 320 (sets 1423 and 1429) and is recorded under Blocked for the record.
+- landscape-check 568 by 320 on the latest merge: 393 screens, sideways 0, main action below 15. The same family and Lottery folds as set 1429; no new fold.
+- The only js change since set 1429 is Domino Links' picture (`js/games/new-game-art.js`, five dominoes instead of four). Checks: audit on dominolinks at 320 and 390 clean; tile clip at 360 px: 389 tiles, 0 clipped; picture-gap: 0 under 10 px.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
