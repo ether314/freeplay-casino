@@ -5,6 +5,7 @@
 #
 # Run from the repo root:  blender -b --python tools/assets/pitch-backdrop.py -- assets/pitch/bg-pitch-1500.png
 #                          blender -b --python tools/assets/pitch-backdrop.py -- assets/pitch/bg-pitch-3000.png hd
+#                          blender -b --python tools/assets/pitch-backdrop.py -- assets/pitch/bg-pitch-400.png size=400x135
 import math
 import os
 import sys
@@ -14,8 +15,11 @@ from mathutils import Vector
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 HD = 'hd' in argv
-OUT = os.path.abspath(next((a for a in argv if a != 'hd'), 'assets/pitch/bg-pitch-1500.png'))
+SIZE = next((a[5:] for a in argv if a.startswith('size=')), None)  # size=400x135: render at the stage's own box (queue 149)
+OUT = os.path.abspath(next((a for a in argv if a != 'hd' and not a.startswith('size=')), 'assets/pitch/bg-pitch-1500.png'))
 W, H = (3000, 1000) if HD else (1500, 500)
+if SIZE:
+    W, H = (int(v) for v in SIZE.split('x'))
 SVG_W, SVG_H = 1200.0, 400.0
 WORLD_W, WORLD_H = 60.0, 20.0
 

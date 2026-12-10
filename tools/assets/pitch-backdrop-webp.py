@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WebP copies of the pitch backdrop (art lane, manager decision 2026-12-09), from the Blender renders of tools/assets/pitch-backdrop.py:
-  assets/bg-pitch-1500.webp  from assets/pitch/bg-pitch-1500.png  (1500 by 800, the 1x felt)
-  assets/bg-pitch-3000.webp  from assets/pitch/bg-pitch-3000.png  (3000 by 1600, the 2x felt)
+  assets/bg-pitch-400.webp  from assets/pitch/bg-pitch-400.png  (400 by 135, the 1x felt at the stage's box, 395 by 133)
+  assets/bg-pitch-720.webp  from assets/pitch/bg-pitch-720.png  (720 by 252, the 2x felt at the phone box, 358 by 125 css)
 Quality 90 (method 6). Run from the repo root: python3 tools/assets/pitch-backdrop-webp.py   (needs Pillow with WebP support)
 """
 import os
@@ -10,8 +10,8 @@ import sys
 from PIL import Image
 
 PAIRS = [
-    (os.path.join("assets", "pitch", "bg-pitch-1500.png"), os.path.join("assets", "bg-pitch-1500.webp")),
-    (os.path.join("assets", "pitch", "bg-pitch-3000.png"), os.path.join("assets", "bg-pitch-3000.webp")),
+    (os.path.join("assets", "pitch", "bg-pitch-400.png"), os.path.join("assets", "bg-pitch-400.webp")),
+    (os.path.join("assets", "pitch", "bg-pitch-720.png"), os.path.join("assets", "bg-pitch-720.webp")),
 ]
 QUALITY = 90
 
