@@ -6086,3 +6086,67 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (6 game screens and the lobby). The landscape audit has no tap-size rule, so these exceptions are recorded here.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vision items 2 to 5 (text widows, focus return, name and title, return text), in that order.
+
+## Set 1292 (2026-12-10): Vision items 2 to 5 run; all clean (no change)
+- Item 2, text widows (`tools/ui/text-widows.cjs`, 320, 390 and 1280 px): 5388 paragraphs and titles measured; one-word last lines 0.
+- Item 3, focus return (`tools/ui/focus-return.cjs`, 390 px): dialogs opened and closed by Escape 395; focus not returned to the opener 0.
+- Item 4, name and title (`tools/ui/name-check.cjs`, `tools/ui/title-check.cjs`): name check exit 0; title check 329 game routes, mismatches 0.
+- Item 5, return text (`tools/ui/return-text.cjs`): 332 routes; 291 with a header return; body returns checked 319; mismatches 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue has no UI-only item left. The remaining below-fold routes need games-lane or features-lane changes (logged in cross-lane), or are the recorded stage trade-off (Slots, sins, gem and vault stages). The recorded tap-size exceptions (set 1291) need the bet panel at full size. The next Vision set is written from the lane goal in the next run.
+
+## Set 1293 (2026-12-10): new Vision items (from the lane goal) and the first two started
+- New Vision items (each with its check):
+  1. Keyboard reach on every game screen (`tools/ui/audit.cjs keyboard`): run; check = exit 0. DONE in set 1293.
+  2. Portrait fold check after the landscape rules (`tools/ui/fold-check.cjs` at 390 by 844): run; check = folds 0. DONE in set 1293.
+  3. Small text at 390 px on the reworked routes (`tools/ui/small-text.cjs --below 11`): a measurement; list the classes under 11 px and decide whether any is a reworked route's (copy size in its own rule).
+  4. Picture gap at 390 px (`tools/ui/picture-gap.cjs --min 10`): exits 1 on any gap under 10 px; check = exit 0 after any art change.
+  5. Arcade stat boxes at 320 and 390 after the overlay rule (`tools/ui/arcade-hud.cjs`): check = exit 0 (run in set 1280; repeat after any arcade change).
+- Keyboard reach (item 1): clean, 332 screens.
+- Portrait fold check (item 2): 334 routes, 327 action buttons measured, folds 0; stages measured 100, gaps above the stage outside the band 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: item 3 (small text at 390 on the reworked routes).
+
+## Set 1294 (2026-12-10): Vision items 3 to 5 run; all clean (no change)
+- Item 3, small text at 390 px (`tools/ui/small-text.cjs --below 11`): 0 text elements under 11 px across 335 routes.
+- Item 4, picture gap at 390 px (`tools/ui/picture-gap.cjs --min 10`): 101 pictures on 334 routes; closer than 10 px: 0.
+- Item 5, arcade stat boxes (`tools/ui/arcade-hud.cjs --widths 320,390`): exit 0, no overflow or null text on the nine arcade routes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Vision list has no open item in this lane's files; the next run writes a new set from the lane goal.
+
+## Set 1295 (2026-12-10): decision recorded: no further cross-lane layout edits from this lane
+- Decision: the remaining below-fold routes (the games lane's Symmetry Grid, Lottery, and the Calm/Wild rows of Domino Chain, Compass Pick, Orbit Match and Ring Echo; the features lane's arcade art; the stage art) need changes to the owning lane's section layout or art. Making them here would reshape another lane's design without that lane's review. Each is logged in docs/lanes/cross-lane.md for its owner, with the measurement. This lane does not make those edits.
+- Alternative rejected: a minimal cross-lane CSS change to the games' sections. The measurements show the bet panel and the section's own layout hold the rows down, so a CSS-only change moved them by a few pixels (set 1288).
+- Lane state: UI-only queue empty; all lane checks clean (sets 1289 to 1294). 20 routes below the viewport at 568 by 320 (last full run); a fresh run is the next check.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1296 (2026-12-10): full landscape run: 24 below (corrects the 20 in sets 1290 and 1295)
+- Full run at 568 by 320: 337 screens; 24 routes with the main action below the viewport; sideways 0; close out of reach 0.
+- Cleared since set 1281: Switch Grid and boost, Zigzag and boost (the Calm/Wild row work in sets 1283 to 1286).
+- Newly listed: Stack Sort and boost (bottom in the report), Tree Height and boost. These are new games from the games lane (commits 3e3a4a62 and db8ea27d), not regressions from this lane's rules. The "20" in sets 1290 and 1295 was a subtraction from the last full run and left out these new routes.
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed from this run.
+- For the games lane (cross-lane): their new Stack Sort and Tree Height sections are below 320 px at 568 by 320; check their main action when they next touch the layout.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1297 (2026-12-10): Stack Sort and boost (new games from the games lane; 2 routes cleared)
+- Rule UI-O1297-1 (stacksort, base class shared by the boost): the Switch Grid layout (UI-O1283-1): board left, bet panel at the top of the right column, Calm/Wild under it, message under the board; bet-line gap and Deal margin zero; chips 86%.
+- Measured before the deal: Deal 205 to 265 px, Calm/Wild 269 to 313 px; main action below the viewport 0. After a deal (probe ssdeal.cjs clicks Deal): the board grows from 20 to 42 px before and 118 to 160 px after, and the rows do not move: Deal 205 to 265, Calm/Wild 269 to 313. The bet panel is taller than the board, so the board growth does not push the rows.
+- Screenshot checked (ss1297.png): Deal, the bet tools and Calm/Wild on screen; the puzzle board is a thin bar before the deal, as the game draws it.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Tree Height and boost (new in db8ea27d): measure the stack first.
+
+## Set 1298 (2026-12-10): Tree Height and boost (new games from the games lane; 2 routes cleared)
+- Rule UI-O1298-1 (treeheight, base class shared by the boost): the two-column layout (board left, bet panel at the top of the right column, Calm/Wild under it, message under the board), bet panel at 90%, chips 86%, bet-line gap and Deal margin zero, and the tree drawing capped at 100 px tall in this size (the drawing's height follows its width, so a board zoom did not shrink it; the cap does).
+- Measured before and after a deal (thdeal.cjs): Deal 197 to 251 px; Calm/Wild 272 to 316 px. Main action below the viewport 0 (landscape check on both routes); sideways 0.
+- Screenshot checked (th1298e.png, after a deal): the tree, the keys, Deal and the Calm and Wild buttons on screen.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the games lane's two new games are now handled; the remaining 20 below-fold routes in the report are the recorded trade-offs and the games lane's layouts.
+
+## Set 1299 (2026-12-10): full landscape run: 20 below (from 24); the two new games cleared
+- Full run at 568 by 320: 337 screens; 20 routes with the main action below the viewport; sideways 0; close out of reach 0.
+- Cleared since set 1296: Stack Sort and boost (set 1297), Tree Height and boost (set 1298). Newly below: none.
+- Still below (20): the stage art (Slots, the sins group, the gem and vault stages; recorded trade-off), the games lane's Symmetry Grid and the Lottery, the Calm/Wild rows of Domino Chain, Compass Pick, Orbit Match and Ring Echo (games lane, cross-lane), and Pick Box (structural).
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed (20 rows plus the header).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

@@ -69,7 +69,7 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
    original radial gradients stay as the fallback colour. The arcade, crash, marbles, penalty and plinko stylesheets load after this file, so the
    selectors are a little more specific. */
 .art.art-penalty { background: image-set(url('../assets/bg-stadium-1100.webp') 1x, url('../assets/bg-stadium-2200.webp') 2x) center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #1f7a4a, #07201a 72%); }
-.art.art-marbles { background: url('../assets/bg-marbles.svg') center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-marbles { background: image-set(url('../assets/bg-marbles-720.webp') 1x, url('../assets/bg-marbles-1440.webp') 2x) center 30% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-pachinko { background: image-set(url('../assets/bg-pegs-1200.webp') 1x, url('../assets/bg-pegs-2400.webp') 2x) center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-plinko { background: image-set(url('../assets/bg-pegs-1200.webp') 1x, url('../assets/bg-pegs-2400.webp') 2x) center 20% / cover no-repeat, radial-gradient(circle at 50% 42%, #1b8fb0, #082a4a 72%); }
 .art.art-coinpusher { background: image-set(url('../assets/bg-pusher-720.webp') 1x, url('../assets/bg-pusher-1440.webp') 2x) center 55% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
@@ -77,17 +77,17 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
 .art.art-rl { background: image-set(url('../assets/bg-table-1200.webp') 1x, url('../assets/bg-table-2400.webp') 2x) center 35% / cover no-repeat, radial-gradient(circle at 50% 42%, #1fa070, #08301f 72%); } /* the 26 card-game tiles: the table's felt */
 .art.art-dice { background: image-set(url('../assets/bg-dice-1280.webp') 1x, url('../assets/bg-dice-2560.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #7b3fe4, #2a1260 70%); } /* the 32 dice tiles: a velvet tray */
 
-/* The seven Sins machines: an illustrated stage each (assets/bg-sin-<name>.svg, from tools/assets/backdrops.py) over the machine's own
+/* The seven Sins machines: an illustrated stage each (assets/bg-sin-<name>-1200.webp and -2400.webp, from tools/assets/sin-backdrop.py) over the machine's own
    gradient from sins.css, which stays as the fallback colour. sins.css loads after this file, so the selector starts with `html`. */
-html .stage.sin-pride { background: url('../assets/bg-sin-pride.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3a2a7a 0%, #1c1446 45%, #08051c 85%); }
-html .stage.sin-greed { background: url('../assets/bg-sin-greed.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #1e6a44 0%, #0c3a24 45%, #04150d 85%); }
-html .stage.sin-wrath { background: url('../assets/bg-sin-wrath.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #9a2a12 0%, #4a0e0a 45%, #140404 85%); }
-html .stage.sin-envy { background: url('../assets/bg-sin-envy.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3f7a2a 0%, #1f4016 45%, #081406 85%); }
+html .stage.sin-pride { background: linear-gradient(rgba(8, 6, 12, 0.4), rgba(8, 6, 12, 0.4)), image-set(url('../assets/bg-sin-pride-1200.webp') 1x, url('../assets/bg-sin-pride-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3a2a7a 0%, #1c1446 45%, #08051c 85%); }
+html .stage.sin-greed { background: linear-gradient(rgba(8, 6, 12, 0.4), rgba(8, 6, 12, 0.4)), image-set(url('../assets/bg-sin-greed-1200.webp') 1x, url('../assets/bg-sin-greed-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #1e6a44 0%, #0c3a24 45%, #04150d 85%); }
+html .stage.sin-wrath { background: linear-gradient(rgba(8, 6, 12, 0.4), rgba(8, 6, 12, 0.4)), image-set(url('../assets/bg-sin-wrath-1200.webp') 1x, url('../assets/bg-sin-wrath-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #9a2a12 0%, #4a0e0a 45%, #140404 85%); }
+html .stage.sin-envy { background: linear-gradient(rgba(8, 6, 12, 0.4), rgba(8, 6, 12, 0.4)), image-set(url('../assets/bg-sin-envy-1200.webp') 1x, url('../assets/bg-sin-envy-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3f7a2a 0%, #1f4016 45%, #081406 85%); }
 /* the Envy tagline is pale gold on the green stage: 4.46:1 at its lightest, so it is lifted to a near-white gold there (WCAG AA) */
 html .stage.sin-envy .win-lines { color: #fff6d6; }
-html .stage.sin-sloth { background: url('../assets/bg-sin-sloth.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #2e6464 0%, #163a3c 45%, #061416 85%); }
-html .stage.sin-gluttony { background: url('../assets/bg-sin-gluttony.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #7a3262 0%, #3c1632 45%, #120510 85%); }
-html .stage.sin-lust { background: url('../assets/bg-sin-lust.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #9a1c4a 0%, #4a0c24 45%, #14040a 85%); }
+html .stage.sin-sloth { background: linear-gradient(rgba(8, 6, 12, 0.4), rgba(8, 6, 12, 0.4)), image-set(url('../assets/bg-sin-sloth-1200.webp') 1x, url('../assets/bg-sin-sloth-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #2e6464 0%, #163a3c 45%, #061416 85%); }
+html .stage.sin-gluttony { background: linear-gradient(rgba(8, 6, 12, 0.4), rgba(8, 6, 12, 0.4)), image-set(url('../assets/bg-sin-gluttony-1200.webp') 1x, url('../assets/bg-sin-gluttony-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #7a3262 0%, #3c1632 45%, #120510 85%); }
+html .stage.sin-lust { background: linear-gradient(rgba(8, 6, 12, 0.4), rgba(8, 6, 12, 0.4)), image-set(url('../assets/bg-sin-lust-1200.webp') 1x, url('../assets/bg-sin-lust-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #9a1c4a 0%, #4a0c24 45%, #14040a 85%); }
 
 /* Every coin game (Coin Flip and the multi-coin games share .coin3d): the two faces are drawn coins (assets/coin-face-gold.svg and coin-face-cyan.svg, from tools/assets/coinfaces.py) with a milled edge
    and a beveled rim; the game's own "H" or "T" is still the text on top, now engraved. bonus.css loads after this file, so the selectors are a
@@ -195,8 +195,8 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mg:has(.gc-field) .mg-stage { background: image-set(url('../assets/bg-catch-1200.webp') 1x, url('../assets/bg-catch-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.st-board) .mg-stage { background: image-set(url('../assets/bg-stack-1200.webp') 1x, url('../assets/bg-stack-2400.webp') 2x) center 70% / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.wg-grid) .mg-stage { background: image-set(url('../assets/bg-whack-1200.webp') 1x, url('../assets/bg-whack-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.gp-grid) .mg-stage { background: url('../assets/bg-pairs.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.qd-pad) .mg-stage { background: url('../assets/bg-draw.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.gp-grid) .mg-stage { background: image-set(url('../assets/bg-pairs-1200.webp') 1x, url('../assets/bg-pairs-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.qd-pad) .mg-stage { background: image-set(url('../assets/bg-draw-1200.webp') 1x, url('../assets/bg-draw-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg .gc-field { background: none; }
 .mg:has(.gc-field) .mg-overlay,
 .mg:has(.st-board) .mg-overlay,
@@ -206,18 +206,18 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 
 .mn-screen .mn-grid { background: image-set(url('../assets/bg-mines-800.webp') 1x, url('../assets/bg-mines-1600.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .kn-screen .kn-board { background: linear-gradient(rgba(8, 14, 20, 0.7), rgba(8, 14, 20, 0.7)), image-set(url('../assets/bg-keno-1000.webp') 1x, url('../assets/bg-keno-2000.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
-.lottery .lt-panel { background: url('../assets/bg-lucky.svg') center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
+.lottery .lt-panel { background: linear-gradient(rgba(8, 10, 24, 0.5), rgba(8, 10, 24, 0.5)), image-set(url('../assets/bg-lucky-720.webp') 1x, url('../assets/bg-lucky-1440.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
 
 .art.art-catch { background: image-set(url('../assets/bg-catch-1200.webp') 1x, url('../assets/bg-catch-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-stack { background: image-set(url('../assets/bg-stack-1200.webp') 1x, url('../assets/bg-stack-2400.webp') 2x) center 70% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-whack { background: image-set(url('../assets/bg-whack-1200.webp') 1x, url('../assets/bg-whack-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
-.art.art-memory { background: url('../assets/bg-pairs.svg') center / cover no-repeat, radial-gradient(circle at 50% 42%, #5a1230, #1e0716 72%); }
-.art.art-reaction { background: url('../assets/bg-draw.svg') center 78% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+.art.art-memory { background: image-set(url('../assets/bg-pairs-1200.webp') 1x, url('../assets/bg-pairs-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #5a1230, #1e0716 72%); }
+.art.art-reaction { background: image-set(url('../assets/bg-draw-1200.webp') 1x, url('../assets/bg-draw-2400.webp') 2x) center 78% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-gemstack { background: image-set(url('../assets/bg-gemstack-720.webp') 1x, url('../assets/bg-gemstack-1440.webp') 2x) center 86% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-breaker { background: image-set(url('../assets/bg-breaker-720.webp') 1x, url('../assets/bg-breaker-1440.webp') 2x) center 80% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art.art-mines { background: image-set(url('../assets/bg-mines-800.webp') 1x, url('../assets/bg-mines-1600.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #5b3fd0, #1a0f4a 72%); }
 .art.art-keno { background: linear-gradient(rgba(8, 14, 20, 0.7), rgba(8, 14, 20, 0.7)), image-set(url('../assets/bg-keno-1000.webp') 1x, url('../assets/bg-keno-2000.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #1f9a6a, #0a3a2c 72%); }
-.art.art-lottery { background: url('../assets/bg-lucky.svg') center 38% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #0a0620 72%); }
+.art.art-lottery { background: image-set(url('../assets/bg-lucky-720.webp') 1x, url('../assets/bg-lucky-1440.webp') 2x) center 38% / cover no-repeat, radial-gradient(circle at 50% 42%, #3a2a7a, #0a0620 72%); }
 
 @container (min-width: 421px) and (max-width: 620px) {
   .hero-card.flat-hero .hero-gems { opacity: 1; width: 40%; right: 6px; }

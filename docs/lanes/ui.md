@@ -51581,3 +51581,178 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1914. Vision: 1024 px group 9 (minesboost, keno, kenoboost, dragontiger, dragontigerboost, chuckaluck), same three checks. Check: all three clean.
   1915. Vision: 1024 px group 10 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard), same three checks. Check: all three clean.
 - Start: queue item 1913.
+
+## Set 1553 (items 1913 done: 1024 px group 8)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1913 (hiloboost, scratch, scratchboost, plinko, plinkoboost, mines, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 686 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1914. Vision: 1024 px group 9 (minesboost, keno, kenoboost, dragontiger, dragontigerboost, chuckaluck), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1915. Vision: 1024 px group 10 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard), same three checks. Check: all three clean.
+  1916. Vision: 1024 px group 11 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie), same three checks. Check: all three clean.
+- Start: queue item 1914.
+
+## Set 1554 (items 1914 done: 1024 px group 9)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1914 (minesboost, keno, kenoboost, dragontiger, dragontigerboost, chuckaluck, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1915. Vision: 1024 px group 10 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1916. Vision: 1024 px group 11 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie), same three checks. Check: all three clean.
+  1917. Vision: 1024 px group 12 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo), same three checks. Check: all three clean.
+- Start: queue item 1915.
+
+## Set 1555 (items 1915 done: 1024 px group 10)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1915 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1916. Vision: 1024 px group 11 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1917. Vision: 1024 px group 12 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo), same three checks. Check: all three clean.
+  1918. Vision: 1024 px group 13 (colorruns, colorrunsboost, ... the next six in `audit.cjs list` after bingo), same three checks. Check: all three clean.
+- Start: queue item 1916.
+
+## Set 1556 (items 1916 done: 1024 px group 11)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1916 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1917. Vision: 1024 px group 12 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1918. Vision: 1024 px group 13 (the next six in `audit.cjs list` after bingo), same three checks. Check: all three clean.
+  1919. Vision: 1024 px group 14 (the six after that), same three checks. Check: all three clean.
+- Start: queue item 1917.
+
+## Set 1557 (items 1917 done: 1024 px group 12)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1917 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the 1024 px sweep continues in the `audit.cjs list` order from group 13 (marbles, lottery, penalty, gemswap, pachinko, coinpusher), in groups of six, using the same three checks.
+  1918. Vision: 1024 px group 13 (marbles through coinpusher). Check: all three clean, exit 0.
+  1919. Vision: 1024 px group 14 (fivecard through twodice). Check: all three clean.
+  1920. Vision: 1024 px group 15 (lucky5 through reddogboost). Check: all three clean.
+- Start: queue item 1918.
+
+## Set 1558 (items 1918 done: 1024 px group 13)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1918 (marbles, lottery, penalty, gemswap, pachinko, coinpusher, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1919. Vision: 1024 px group 14 (fivecard, fivecardboost, triple, pickbox, pickboxboost, twodice). Check: all three clean, exit 0.
+  1920. Vision: 1024 px group 15 (lucky5, tripleboost, nudge, nudgeboost, reddog, reddogboost). Check: all three clean.
+  1921. Vision: 1024 px group 16 (the next six after reddogboost in `audit.cjs list`). Check: all three clean.
+- Start: queue item 1919.
+
+## Set 1559 (items 1919 done: 1024 px group 14)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1919 (fivecard, fivecardboost, triple, pickbox, pickboxboost, twodice, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 693 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1920. Vision: 1024 px group 15 (lucky5, tripleboost, nudge, nudgeboost, reddog, reddogboost). Check: all three clean, exit 0.
+  1921. Vision: 1024 px group 16 (the next six after reddogboost in `audit.cjs list`). Check: all three clean.
+  1922. Vision: 1024 px group 17 (the six after that). Check: all three clean.
+- Start: queue item 1920.
+
+## Set 1560 (items 1920 done: 1024 px group 15)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1920 (lucky5, tripleboost, nudge, nudgeboost, reddog, reddogboost, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 700 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1921. Vision: 1024 px group 16 (sixes after reddogboost: sixsymbols, sixsymbolsboost, twodiceboost, ladder, ladderboost, overunder). Check: all three clean, exit 0.
+  1922. Vision: 1024 px group 17 (overunderboost, lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost). Check: all three clean.
+  1923. Vision: 1024 px group 18 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost). Check: all three clean.
+- Start: queue item 1921.
+
+## Set 1561 (items 1921 done: 1024 px group 16)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1921 (sixsymbols, sixsymbolsboost, twodiceboost, ladder, ladderboost, overunder, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1922. Vision: 1024 px group 17 (overunderboost, lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost). Check: all three clean, exit 0.
+  1923. Vision: 1024 px group 18 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost). Check: all three clean.
+  1924. Vision: 1024 px group 19 (the six after pickthreeboost in `audit.cjs list`). Check: all three clean.
+- Start: queue item 1922.
+
+## Set 1562 (items 1922 done: 1024 px group 17)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1922 (overunderboost, lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 691 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1923. Vision: 1024 px group 18 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost). Check: all three clean, exit 0.
+  1924. Vision: 1024 px group 19 (the six after pickthreeboost in `audit.cjs list`: threecolorboost through walk). Check: all three clean.
+  1925. Vision: 1024 px group 20 (the six after walk: walkboost through catch). Check: all three clean.
+- Start: queue item 1923.
+
+## Set 1563 (items 1923 done: 1024 px group 18)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1923 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 694 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1924. Vision: 1024 px group 19 (threecolorboost, firsttail, firsttailboost, coinpattern, coinpatternboost, walk). Check: all three clean, exit 0.
+  1925. Vision: 1024 px group 20 (walkboost, wheel, whack, stack, reaction, catch). Check: all three clean.
+  1926. Vision: 1024 px group 21 (the six after catch: chuckaluckboost is group 10, so use the next six in `audit.cjs list` after catch). Check: all three clean.
+- Start: queue item 1924.
+
+## Set 1564 (items 1924 done: 1024 px group 19)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1924 (threecolorboost, firsttail, firsttailboost, coinpattern, coinpatternboost, walk, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 695 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1925. Vision: 1024 px group 20 (walkboost, wheel, whack, stack, reaction, catch). Check: all three clean, exit 0.
+  1926. Vision: 1024 px group 21 (the six after catch in `audit.cjs list`). Check: all three clean.
+  1927. Vision: 1024 px group 22 (the six after that). Check: all three clean.
+- Start: queue item 1925.
+
+## Set 1565 (items 1925 to 1927 done: the 1024 px sweep is complete)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1925 (walkboost, wheel, whack, stack, reaction, catch, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 695 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- Item 1926 (echo, strike, lockpick, dig, memory, progress, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 773 measured, 0 one-word last lines, exit 0; dot-start 5 screens, 0 findings, exit 0 (the tool measures five; progress has no dot target).
+- Item 1927 (arcade, play-money, at 1024 px): audit AUDIT clean (2 game screens and the lobby), exit 0; text-widows 711 measured, 0 one-word last lines, exit 0.
+- Sweep result: the 1024 px rolling sweep of all 332 routes in `audit.cjs list` order is complete: audit clean in every group, widows 0 one-word last lines in every group, dot-start 0 findings in every group.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the sweeps are finished at 533 and 1024 px. The next work is a decision for this lane, recorded here as a Vision item with its check:
+  1928. Vision: the parked item UI-1649 (sixsymbols at 533 by 768, Roll bottom 1076 px). Check: name the stage that makes the button tall with a route-level measurement, and write its height here; a fix goes to the games lane as a cross-lane request if the stage is theirs.
+  1929. Vision: the Calm or Wild row folds (cyclecount, zigzag, dialspreadboost, colorruns; sets 1464, 1483). Check: the cross-lane requests (1674, 1718) answered in cross-lane.md, or the requests re-sent with the measured heights.
+  1930. Vision: the keno landscape item (queue 1343, parked under Blocked). Check: a measured landscape run at 844 by 390 on keno with the bet-row overlap either fixed or recorded with its figures.
+- Start: queue item 1928.
+
+## Set 1566 (item 1928 partly read; the measurement is still open)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1928 reading (by reading the files, not by a browser probe): the Six Symbols screen uses the shared `.bj-panel` bet panel with a `.bet-line` and a `.chips` row (`js/games/symbols.js` builds it; the rules are in `css/app.css` around lines 2137 to 2140, which make the panel a block with a wrapped bet line at the landscape and narrow widths). The tall part at 533 by 768 is most likely that bet panel stacked above the Roll button, but the stage height itself is not measured. An earlier browser probe for it was refused by the permission check (set 1457 of this lane's notes), so it is not repeated here.
+- Decision: 1928 stays open. It is not blocked on a decision; it needs a measurement path the permission check allows, which the lane does not work around. Recorded in Blocked as UI-1649 (set 1457).
+- No game or shared file changed in this set. Checks only (the file read).
+- Queue (open): 1929 and 1930 as written in set 1565; 1928 is open and waits for the measurement path above.
+- Start: queue item 1929.
+
+## Set 1567 (item 1929 checked: the Calm or Wild requests are unanswered)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1929: `docs/lanes/cross-lane.md` holds the ui lane's requests for the Cycle Count row (queue 1674, set 1466), the Color Runs row (queue 1718, set 1483), and the Switch Grid risk row (ui-odd, set 1248). No games-lane reply is logged in the file. The games-lane commits since (`9f6a9dee`, `e04b0569`, `c8ac47af`, `191b3e52`) did not change the stage layout, so the 360 by 740 and 320 by 568 folds are unchanged.
+- Decision (kind 2): the stage layout is the games lane's. The ui lane does not reflow it without a measured plan, and the 44 px minimum tap target on `.cc-riskbtn` rules out shrinking the row to fit. The requests stay open in the cross-lane log; this lane will re-check at its next pass over those routes.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): 1930 (keno landscape, the parked item) and 1928 (the sixsymbols measurement, open).
+  1930. Vision: the keno landscape item (queue 1343, parked under Blocked). Check: a measured landscape run at 844 by 390 on keno, with the bet-row overlap either fixed or recorded with its figures.
+- Start: queue item 1930.
+
+## Set 1568 (item 1930 checked: keno landscape)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1930: `landscape-check.cjs --viewports 844x390 --ids keno,kenoboost`: 2 screens, 0 sideways scroll, 0 main action below the 390 px viewport, 0 dialogs with Close out of reach, exit 0.
+- What this shows and what it does not: the landscape check measures sideways scroll, the main action's position and the dialog Close reach. It does not measure overlap between two controls, which is what the Blocked item (queue 1343, set 1214) describes (the `bet-amount` label and a dock button covering the ₿1 to ₿50 row). So the item stays parked under Blocked with this run added; its check for overlap is not in the tool set.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): 1928 (sixsymbols measurement, open) and the parked 1343 (keno overlap, needs an overlap check that the tool set lacks).
+  1931. Vision: write a small overlap check in `tools/ui/` (shared tooling): for each control pair in the `.bet-line` and dock of keno at 844 by 390, report any pair whose boxes intersect. Check: keno's pairs measured and the count named; exit 0 when none overlap.
+- Start: queue item 1931.
+
+## Set 1569 (item 1931 done: a new overlap check; 43 findings on 11 routes at 390 by 844)
+- weekly figure: not visible. five-hour figure: not visible
+- New tool, shared tooling (`tools/ui/overlap-check.cjs`, added in this set): for each route it measures every visible button, link, input, select, textarea and `[role=button]`, and reports each pair of controls whose boxes intersect by more than 2 px both ways. Nested pairs (a control inside another) are not counted. Options: `--ids`, `--width`, `--height`. Exit 1 on any pair.
+- Item 1931 run on keno and dice at 390 by 844: keno has 6 overlapping pairs (Halve bet and Double bet against the number cells 51 to 54, and Play against cell 53 and 54); dice 0.
+- Item 1932 run on every route at 390 by 844: 337 routes, 6371 controls measured, 43 overlapping pairs on 11 routes: progress 8, kenoboost 6, keno 6, dig 6, minesboost 4, mines 4, rouletteboost 2, roulette 2, echo 2, whack 1, strike 1, reaction 1.
+- Caveat, recorded before any fix: the check counts boxes, so a control under an open dialog or behind a sticky dock can be counted. Each pair must be looked at on a real render before it is called a bug. The keno pairs are the first to look at, because the parked Blocked item (queue 1343) describes the same bet row.
+- No game or shared file changed in this set. The new tool is committed.
+- Queue (open):
+  1933. Vision: keno and kenoboost at 390 by 844: read the bet row and the number grid in `js/games/keno.js` and its CSS, decide whether the 6 pairs are a real overlap or a box artifact, and record which. Check: each pair named as real or artifact with the reason; if real, the overlap fixed and `overlap-check.cjs --ids keno,kenoboost` exits 0.
+  1934. Vision: mines and minesboost at 390 by 844 (8 pairs): the same decision as 1933. Check: real or artifact per pair; `overlap-check.cjs --ids mines,minesboost` exit 0 after any fix.
+  1935. Vision: roulette, rouletteboost, dig, echo, strike, progress, reaction, whack (the other 17 pairs): the same decision. Check: each route real or artifact; exit 0 after any fix.
+- Start: queue item 1933.
+
+- set 1570 (queue 1933, keno and kenoboost at 390 by 844): decision, real by design, not a box artifact. The 6 pairs per route are the sticky bet line (`css/app.css` 1263 to 1269, `max-width: 560px`) pinned to the bottom of the screen at the top of the page, over board row 6 (cells 51 to 54). The board scrolls under the dock on purpose; the comment at css 1259 records why the whole panel was rejected (38% of the screen). Rejected alternative: a static dock (UI-W336 chose that below 320 by 700, where a sticky dock hid the bottom row). Kept as designed. Still open: the first view covers four tap targets, so the cells are reached by scrolling, not tapping. No change to the game files. Next: queue 1934 (mines, minesboost) with the same test.
+- set 1571 (queue 1934, mines and minesboost at 390 by 844, 8 pairs): decision, real by design. Each pair is an "Add ₿X" chip button over the bottom edge of the board by 6 px (48 px wide). The chip dock is sticky on phones (`css/app.css` 1227 to 1230, rule UI-B1297-1, which made the chip games' docks stick so Bet, Deal and Spin stay in reach), and the board scrolls under it; the scroll-padding rule at 1223 assumes that. Rejected alternative: a static dock, which lets the controls scroll away with the board. Kept as designed; no game files changed. Next: queue 1935.

@@ -1,3 +1,19 @@
+## Games lane: new game Heap Swaps and Heap Swaps Boost
+
+Seven keys numbered 1 to 7 are dealt in a random order and added one by one to a binary min-heap, drawn as a tree of seven places: each key takes the next free place and swaps with its parent while the parent is bigger, with a running swap count. The total swaps (0 to 10) pay by band: no swaps and nine or ten swaps are rare and pay most. 96.0000% exact over all 5,040 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 1 to 4 swaps). The simulator checks the heap property after every key and the swaps a second way, as the number of bigger ancestors.
+
+## UI lane: Deal and the Calm or Wild buttons on Tree Height and its boost are on screen at 568 by 320
+
+The tree is drawn a little smaller in that size, and the bet panel sits beside it, so Deal and the Calm or Wild row fit on the screen before and after a deal.
+
+## UI lane: Deal on Stack Sort and its boost is on screen on a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel at the top of the right column, with the Calm or Wild row under it, so Deal and the row fit on the screen. The layout holds after a deal.
+
+## Games lane: new game Stack Sort and Stack Sort Boost
+
+Six tiles numbered 1 to 6 are dealt in a random order and sent through a stack, pass after pass, until the row reads 1 2 3 4 5 6; every row is shown, down to the sorted one. The number of passes (0 to 5) pays: an already sorted row and a five-pass row are rare and pay most. 96.0000% exact over all 720 orders (102.0000% on the Boost, already sorted 17.22× and five passes 8.62×), with a Calm or Wild pay table of the same return (Wild pays nothing for one or two passes). The simulator checks the stack pass a second way by the recursion s(L n R) = s(L) s(R) n, and the count of one-pass orders against the Catalan number 132.
+
 ## Games lane: new game Tree Height and Tree Height Boost
 
 Seven keys numbered 1 to 7 are dealt in a random order and each is dropped into a binary search tree (smaller to the left, bigger to the right), drawn as it grows. The height of the finished tree pays: a balanced tree (height 3) and a bare chain (height 7) are rare and pay most. 96.0000% exact over all 5,040 orders (102.0000% on the Boost, a balanced tree 10.26× and a chain 22×), with a Calm or Wild pay table of the same return (Wild pays nothing for height 4). The simulator also counts the orders by height a second way, by recursion on the root.
