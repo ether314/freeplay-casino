@@ -53628,3 +53628,8 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. CONTROL: the stage control found its planted overlap on 1 of 3 sampled screens; the other two have no `.stage` to plant into, so this is the coverage limit above, not a missed overlap.
 - Set 1802 closed. Next: set 1803, a Vision list written from what the overlap checks cannot see (text running off the card edge at 390 by 780, and a button label that wraps inside its tap target).
 
+## Set 1803: what the overlap checks cannot see (queue)
+1. (open) A button label that wraps to two lines inside a button shorter than 44 px at 390 by 844: `tools/ui/` probe over all visible buttons, listing those with two or more text lines and a height under 44 px. Check: the list is empty, or each entry is named with its fix or a recorded decision.
+2. (open) Text running off the card's edge at 390 by 780 (not clipped, so `clip-scan` misses it): a probe compares each visible text leaf's right edge with its nearest `.stage` or `.game` box. Check: no leaf extends past its box by more than 1 px across the 414 game routes at 390 by 780.
+3. (open) Decide, in these notes, whether the 780 px phone height is the lane's target (set 1797 item 5 left it to the owner). Check: the decision is written with the fold counts (93 of 414 routes at 780 before set 1799; after the Top Die fix, the count re-measured with `fold-check --width 390 --height 780`).
+
