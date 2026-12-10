@@ -14935,7 +14935,16 @@ QUEUE 48 (written 2026-12-10, each item names its check):
 - (b) Vision: Bracket at 2x: the bracket lines must read as a knockout bracket. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 48, written 2026-12-10): (a) Balance Beam tile at 2x.
+- (a) DONE, no change (2026-12-10): Balance Beam at 2x shows six chips, four on one side and two on the other ("lopsided").
+- (b) DONE, no change (2026-12-10): Bracket at 2x shows eight leaves under a tree ("eight teams drawn").
+- (c) Not needed: no picture changed in queue 48.
+
+QUEUE 49 (written 2026-12-10, each item names its check):
+- (a) Vision: Cycle Count at 2x: the cycle of nodes must read as a cycle. Check: tile read at 2x, decision recorded.
+- (b) Vision: Tangle at 2x: the crossing strands must read as a tangle. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 49, written 2026-12-10): (a) Cycle Count tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
