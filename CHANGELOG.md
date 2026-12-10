@@ -6,6 +6,10 @@ Three heaps of 1 to 7 sticks are drawn at random, then the game plays the winnin
 
 The hero now shows its heading, "Welcome to the House", in the short landscape band, and the search count moves out of the way for the screen reader only. The first row of game tiles starts on the screen at 568 by 320 instead of just under it.
 
+## Art lane: the card and table felt has a soft lamp pool
+
+The green felt behind the card games (Blackjack, Roulette, Baccarat, Three Card, Suit Hunt, Dragon Tiger and the rest of the felt tables) has a soft warm light over its centre, so the table reads as lit from above. Text contrast on those screens is unchanged and still passes the audit.
+
 ## Games lane: new game Pancake Sort and Pancake Sort Boost
 
 Six numbered pancakes are stacked in a random order, then the game sorts them the shortest way, flip by flip: a gold spatula slides under the top k pancakes and turns them over, with a running flip count. The fewest flips (0 to 7) pay: an already sorted stack and the two hardest stacks (7 flips) are the rarest and pay most. 96.0000% exact over all 720 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 3 or 4 flips). The simulator checks the flip counts a second way by iterative deepening, and that every solution played sorts the stack in exactly that many flips.
