@@ -1,3 +1,6 @@
+## Games lane: new game Bridge Hands and Bridge Hands Boost
+
+Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
 ## UI lane: Coin Towers and its boost fit a 568 by 320 phone
 
 Coin Towers and its boost (new in the games lane) keep their Deal in view on a phone held sideways, with the same arrangement as Stable Match.

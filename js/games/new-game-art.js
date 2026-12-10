@@ -1027,3 +1027,17 @@ export const artCoinTowers = () => {
   out.push(el('path', { d: 'M24 128 H176', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.7 }));
   return frame('coins', ...out);
 };
+
+export const artBridgeHands = () => {
+  // a fan of five cards with suit marks, three of one suit
+  const out = [];
+  const marks = ['♠', '♥', '♠', '♦', '♠'];
+  marks.forEach((m, i) => {
+    const x = 18 + i * 32;
+    out.push(el('rect', { x, y: 46 + Math.abs(i - 2) * 4, width: 28, height: 44, rx: 6, fill: '#fffdf6', stroke: i % 2 === 0 ? GOLD : INK, 'stroke-width': i % 2 === 0 ? 3.5 : 2 }));
+    const t = el('text', { x: x + 14, y: 76 + Math.abs(i - 2) * 4, 'text-anchor': 'middle', fill: m === '♥' || m === '♦' ? '#c4283c' : INK, 'font-size': 24, 'font-weight': 800 });
+    t.textContent = m;
+    out.push(t);
+  });
+  return frame('hand', ...out);
+};
