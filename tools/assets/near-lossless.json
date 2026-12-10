@@ -1202,5 +1202,152 @@
   "master": "assets/symbols-3d/topaz.png",
   "path": "assets/symbols-3d/webp/topaz.webp",
   "reading": 44.1
+ },
+ "window-bezel-200.webp": {
+  "border": {
+   "bands": [
+    [
+     "zs",
+     1.69,
+     2.19
+    ]
+   ],
+   "family": null,
+   "kind": "bezel",
+   "mode": "lossless",
+   "width": 200
+  },
+  "boxes": [
+   140,
+   150,
+   151,
+   160,
+   162,
+   170,
+   173,
+   184,
+   185,
+   197,
+   210
+  ],
+  "bytes": 8260,
+  "level": 60,
+  "path": "assets/machine/window-bezel-200.webp",
+  "reading": 41.8
+ },
+ "window-bezel-256.webp": {
+  "border": {
+   "bands": [
+    [
+     "zs",
+     2.19,
+     2.94
+    ]
+   ],
+   "family": null,
+   "kind": "bezel",
+   "mode": "lossless",
+   "width": 256
+  },
+  "boxes": [
+   181,
+   191,
+   194,
+   201,
+   205,
+   211,
+   216,
+   221,
+   222,
+   227,
+   231,
+   235,
+   238,
+   247,
+   248,
+   259,
+   272,
+   284
+  ],
+  "bytes": 11996,
+  "level": 60,
+  "path": "assets/machine/window-bezel-256.webp",
+  "reading": 41.8
+ },
+ "window-bezel-312.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     1.69,
+     2.94
+    ]
+   ],
+   "family": null,
+   "kind": "bezel",
+   "mode": "lossless",
+   "width": 312
+  },
+  "boxes": [
+   216,
+   231,
+   247,
+   262,
+   278,
+   293,
+   309,
+   324,
+   339,
+   355
+  ],
+  "bytes": 21026,
+  "level": 60,
+  "path": "assets/machine/window-bezel-312.webp",
+  "reading": 42.0
+ },
+ "window-bezel-336.webp": {
+  "border": {
+   "bands": [
+    [
+     "zs",
+     2.94,
+     4.0
+    ]
+   ],
+   "family": null,
+   "kind": "bezel",
+   "mode": "lossless",
+   "width": 336
+  },
+  "boxes": [
+   241,
+   251,
+   259,
+   261,
+   270,
+   271,
+   281,
+   291,
+   292,
+   296,
+   301,
+   302,
+   309,
+   311,
+   313,
+   321,
+   324,
+   333,
+   335,
+   346,
+   358,
+   370,
+   383,
+   395
+  ],
+  "bytes": 24972,
+  "level": 80,
+  "path": "assets/machine/window-bezel-336.webp",
+  "reading": 41.2
  }
 }

@@ -16,6 +16,10 @@ The lossless border-image bands of the Gem Rush plaque (tools/playtest/plaque-bo
 every box its band draws, with the checkers' own `measure`) are planned the same way (queue 573 item 141); there the pick needs BORDER_TARGET (45.0 dB, three
 above the page gate's 42.0 less the 2.5 dB offset measured in the page) at every box of the band, and the checkers read the written files themselves.
 
+The window bezel's lossless copies (tools/playtest/bezel-boxes.py, queue 573 item 145; a list BANDS, so its own adapter) are planned too: the pick keeps the checker's whole-copy reading at
+BEZEL_TARGET (41.2 dB, 0.2 over the checker's gate; the copies are cut at 1.1 to 1.5 times their box, so their reading is the resample's and a level costs 0.1 to 0.5 dB) and the encoding's own error against the lossless copy at
+BEZEL_ENCODE (45.0 dB over the ring's pixels). The 408 px copy (the 3x phone's) reads 41.09 and has no room.
+
 The lossy q95 frame bands (tools/playtest/frame-boxes.py) get the other treatment: `cwebp -sharp_yuv -q N` for N from 60 to 95 (steps of 5), the lowest N whose reading is at least the shipped copy's at every box of its band and at least the checker's gate (41.0), written in place when it saves 12 percent. The frame has no in-page reader, so "at least as good as the shipped file by the same measure" is the rule, not an absolute target.
 
 Written copies are recorded in tools/assets/near-lossless.json (level, bytes, lowest reading, boxes), and `--check` re-measures each from
@@ -53,6 +57,10 @@ BORDER_FLOOR = 41.5
 SHARP_BORDERS = {"frame": "frame-boxes.py"}  # lossy (q95) border bands re-encoded with `cwebp -sharp_yuv` (queue 573 item 144): the frame is saturated gold on an opaque ring, where sharp-YUV colour reads 0.6 dB higher at 28 percent fewer bytes
 SHARP_QS = (60, 65, 70, 75, 80, 85, 90, 95)
 BORDERS = {"plaque": "plaque-boxes.py"}  # the frame bands (frame-boxes.py has the same API) are left out: no in-page reader (like plaque-draws.cjs) confirms their ring reading, and the 2.5 dB offset below was measured on the plaque only
+BEZEL = "bezel-boxes.py"  # queue 573 item 145: the window bezel's lossless copies (a list BANDS, not the plaque and frame API); read with that checker's own boxes and psnr
+BEZEL_TARGET = 41.2  # the checker's whole-copy reading (gate 41.0 in bezel-boxes.py) plus 0.2 dB: the copies are lossless and read 41.1 to 42.4 there, so the pick may cost 0.4 dB at most
+BEZEL_FLOOR = 41.0
+BEZEL_ENCODE = 45.0  # and the encoding's own error alone, over the ring's opaque pixels at the copy's size (as plaque-draws.cjs reads a plaque: the copy against its own lossless version), 3 dB over the page gate 42.0
 MIN_SAVE = 0.12
 MIN_BYTES = 12000
 # Copies the band models (tools/assets/reel-bands.py, lobby-centre-bands.py, logo-*-bands.py, the css face and tablet blocks) read as lossless
@@ -290,7 +298,68 @@ def plan_sharp(job):
     return name, info, None
 
 
+def load_bezel():
+    spec = importlib.util.spec_from_file_location("bezel_boxes", os.path.join(ROOT, "tools", "playtest", BEZEL))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def bezel_jobs():
+    mod = load_bezel()
+    for width, group, lo, hi in mod.BANDS:
+        yield ("bezel", None, None, width, "lossless", [[group, lo, hi]])
+
+
+def bezel_reading(mod, master, copy, boxes):
+    return min(mod.psnr(mod.over_ground(mod.prem(master, (d, d))), mod.over_ground(mod.prem(copy, (d, d)))) for d in boxes)
+
+
+def ring_reading(a, b):
+    """The error of one encoding against its own lossless copy, over the pixels either one draws (alpha above 0), composited over the ground."""
+    pa, pb = over(a), over(b)
+    keep = (np.asarray(a)[..., 3] > 0) | (np.asarray(b)[..., 3] > 0)
+    d = pa[keep] - pb[keep]
+    mse = float((d ** 2).mean())
+    return 99.0 if mse == 0 else 10 * math.log10(255 * 255 / mse)
+
+
+def plan_bezel(job):
+    _, _, _, width, mode, bands = job
+    mod = load_bezel()
+    path = os.path.join(ROOT, mod.MACHINE, f"window-bezel-{width}.webp")
+    name = os.path.basename(path)
+    if not os.path.exists(path) or not is_lossless(path):
+        return name, None, "missing or not lossless"
+    cur = os.path.getsize(path)
+    if cur < MIN_BYTES:
+        return name, None, f"under {MIN_BYTES} bytes"
+    master = Image.open(os.path.join(ROOT, mod.MACHINE, "window-bezel.png")).convert("RGBA")
+    group, lo, hi = bands[0]
+    bx = mod.boxes(group, lo, hi)
+    src = mod.prem(master, (width, width))  # cut as window-bezel-sizes.py cuts it
+    lossless_copy = Image.open(path).convert("RGBA")
+    now = bezel_reading(mod, master, lossless_copy, bx)
+    rows, best = [], None
+    for lv in LEVELS:
+        data = encode(src, lv)
+        enc = Image.open(__import__("io").BytesIO(data)).convert("RGBA")
+        r = bezel_reading(mod, master, enc, bx)
+        e = ring_reading(lossless_copy, enc)
+        rows.append((lv, len(data), r))
+        if r >= BEZEL_TARGET and e >= BEZEL_ENCODE and (best is None or len(data) < best[1]):
+            best = (lv, len(data), r, data)
+    info = {"name": name, "bytes": cur, "now": now, "boxes": bx, "rows": rows, "path": os.path.relpath(path, ROOT),
+            "border": {"kind": "bezel", "family": None, "width": width, "mode": mode, "bands": bands}}
+    if best and best[1] <= cur * (1 - MIN_SAVE):
+        info["pick"] = {"level": best[0], "bytes": best[1], "reading": best[2]}
+        info["data"] = best[3]
+    return name, info, None
+
+
 def plan_job(job):
+    if job[0] == "bezel":
+        return plan_bezel(job)
     if job[0] == "sharp":
         return plan_sharp(job)
     return plan_border(job) if job[0] == "border" else plan_one(job)
@@ -310,10 +379,16 @@ def check():
             continue
         if "border" in e:
             b = e["border"]
-            mod = load_border(b["kind"])
-            master = Image.open(os.path.join(ROOT, mod.MASTERS[b["family"]])).convert("RGBA")
-            r = mod.measure(master, Image.open(p).convert("RGBA"), e["boxes"])[1]
-            floor = mod.TARGET if b.get("sharp") else BORDER_FLOOR
+            if b["kind"] == "bezel":
+                mod = load_bezel()
+                master = Image.open(os.path.join(ROOT, mod.MACHINE, "window-bezel.png")).convert("RGBA")
+                r = bezel_reading(mod, master, Image.open(p).convert("RGBA"), e["boxes"])
+                floor = BEZEL_FLOOR
+            else:
+                mod = load_border(b["kind"])
+                master = Image.open(os.path.join(ROOT, mod.MASTERS[b["family"]])).convert("RGBA")
+                r = mod.measure(master, Image.open(p).convert("RGBA"), e["boxes"])[1]
+                floor = mod.TARGET if b.get("sharp") else BORDER_FLOOR
         else:
             master = Image.open(os.path.join(ROOT, e["master"])).convert("RGBA")
             r = reading(master, Image.open(p).convert("RGBA"), e["boxes"], {})
@@ -335,6 +410,10 @@ def main():
     if "--no-borders" not in sys.argv:
         for j in border_jobs():
             if not args or os.path.basename(border_path(load_border(j[1]), j[2], j[3], j[4])) in args:
+                jobs.append(j)
+    if "--no-bezel" not in sys.argv and "--no-borders" not in sys.argv:
+        for j in bezel_jobs():
+            if not args or f"window-bezel-{j[3]}.webp" in args:
                 jobs.append(j)
     if "--no-sharp" not in sys.argv:
         for j in sharp_jobs():
