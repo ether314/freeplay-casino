@@ -6558,3 +6558,19 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Vision 2, the topbar at 390 by 844: the sound button 94 by 44 px. Meets the target.
 - Next: Vision 3 (Paytable focus at 568 by 320).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1342 (2026-12-10): Vision 3, 4 and 5 checked (no change)
+- Vision 3, Paytable focus at 568 by 320 (`focus-return.cjs --width 568 --height 320 --ids slots,latincheck`): 4 dialogs opened and closed by Escape, focus returned to the opener each time. Clean. (The check covers focus return; a Tab trap inside the open dialog is not measured.)
+- Vision 4, the lobby's text widows (`text-widows.cjs --ids lobby` at 320, 390 and 1280): 0 one-word last lines in 4248 paragraphs and titles. Clean.
+- Vision 5, the lobby tile names and blurbs at 320 by 640 (`tilename.cjs`): 698 measured, 0 clipped. Clean.
+- The Vision list is empty of unchecked items. New list below.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1342)
+1. Lobby tile art at 320 px: the tile's art frame keeps its aspect ratio (no squashed art). Check: a probe over `.tile-frame` at 320 finds no frame whose width/height differs from the first tile's by more than 4%.
+2. The Paytable dialog at 320 by 568 landscape: its Close button stays inside the viewport without scroll. Check: `landscape-check.cjs --viewports 568x320 --ids slots,latincheck` reports Close out of reach 0 (it already does; add `dice` and `roundrobin` to the list).
+3. The search count (`.search-count`, visually hidden in landscape) is still announced to screen readers: a `role=status` or `aria-live` on it. Check: a probe finds `aria-live` on `.search-count` at 390 by 844.
+4. Keyboard focus outline on the lobby tiles at 320 (a tile focused by Tab shows an outline). Check: `audit.cjs keyboard --ids lobby` reports clean at 320.
+5. The lobby's "Today's pick" pill on tiles: the pill's text at 320 is 11 px or larger. Check: `small-text.cjs --below 11 --width 320 --height 640 --ids lobby` counts 0 pill elements.
+
+- Next: Vision 1 (lobby tile art aspect ratio at 320).
