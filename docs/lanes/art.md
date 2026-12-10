@@ -16081,3 +16081,16 @@ QUEUE 134 (written 2026-12-10, each item names its check):
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
 
 NEXT (queue 134, written 2026-12-10): (a) measure each Sic Bo die's rendered box in the tile.
+
+## Queue 134 results (2026-12-10)
+
+- (a) DONE by the code, not a probe: `js/games/new-game-art.js:373-383` draws each Sic Bo die as a `rect` 30×30 with `rx` 6 (the three rotations, -14, 6 and -6, change only the bounding box, never the size). All three are equal by construction, so no table is needed and no fix. The rotated-box trap (queue 130 a) does not apply.
+- (b) DONE: `audit.cjs --ids sicbo,sicboboost --widths 320,390` clean.
+- (c) Standing: badge check unchanged.
+
+QUEUE 135 (written 2026-12-10, each item names its check): this is the first family of the open backdrop item 134 (the `1x, 2x` pairs over 40 KB).
+- (a) `bg-sin-pride` (85.5 KB at 2x, the largest family in item 134): rebuild its size ladder with `tools/assets/backdrop-ladders.py` (add or use its `FAMILIES` entry), per the rule in item 134. Check: `machine-bg-draws.cjs` over every route (`VIEWS=390x844@3,1366x768@1.5,1920x1080@1`) lists no `bg-sin-pride` draw over 1.5 times its box above 10 KB; the bytes of each rung and the PSNR (42.0 dB or more against the master) recorded in these notes.
+- (b) Audit the routes that draw `bg-sin-pride` at 320 and 390 px (`node tools/ui/audit.cjs --ids <ids> --widths 320,390`, exit 0), with the ids from the probe in (a).
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after any picture change; the list stays the same or shorter.
+
+NEXT (queue 135, written 2026-12-10): (a) read `tools/assets/backdrop-ladders.py` and the `bg-sin-pride` entry, then measure the draws.
