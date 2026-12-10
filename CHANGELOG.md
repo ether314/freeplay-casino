@@ -1,3 +1,6 @@
+## Art lane: Plinko shows its board
+
+The lobby picture of Plinko and Plinko Boost is now a peg board with a falling ball and nine bins, to match "nine bins". It showed a coin in bubbles. The game itself is unchanged.
 ## UI lane: Plinko's Drop button is above the fold on a phone 664 px tall
 
 On a phone up to 700 px tall, the Plinko board is narrower, with tighter gaps and smaller chips, so Drop is in view at 390 by 664. Before, it was 799 px down. Phones 568 px tall still show it below the fold.
