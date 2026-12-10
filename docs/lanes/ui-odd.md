@@ -6775,3 +6775,19 @@ The queue has no unblocked item. Five new items, each with its check:
 - Full 568 by 320 run: 363 screens, 16 below, sideways 0. Coin Flip left the list. One route, blackjackboost, appeared in this run only (Deal 642 px in the full sweep); it measures 0 folds alone (`fold-check`, `landscape-check --ids blackjackboost,blackjack`: 0 below in both). Recorded as a sweep flake: the next full run checks it again. If it folds again, it goes to Vision with its own measurement.
 - Vision 1 is done (pickbox and coinflip). Next: Vision 2, the sins group at 568 by 320 (envy, greed, gluttony, lust, pride, sloth, wrath).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1370 (2026-12-10): Vision 2 and 3 measured (stage screens, scroll decided in set 1333); the 667 by 375 regression run is clean
+- Vision 2 and 3, measured at 568 by 320 with `fold-check`: Spin bottoms envy, greed, gluttony, lust, pride, sloth, wrath 805 px; gem3d 865; gemhd 847; vaultboost 856; vaultrush 866. These are stage screens whose picture is about 700 px tall at short heights. The fix is a shorter stage picture, which is the art lane's file (the request is in `docs/lanes/cross-lane.md`, 2026-12-04). Set 1333 decided the scroll for stage screens, and these numbers confirm it is 480 to 550 px short, not a few pixels. Decision: stays as decided. Not a fix in this lane. Vision 2 and 3 are closed by that decision; the cross-lane request stands.
+- Full 667 by 375 run on the merged tree (after sets 1365 to 1369): 363 screens, 15 below, sideways 0. The list is the known set from set 1358 (envy, gem3d, gemhd, girls, gluttony, greed, lottery, lust, pride, sloth, slots, slots boost, vaultboost, vaultrush, wrath). No regression from the 568 by 320 changes; the new layouts apply only up to 330 px high (and up to 430 px for the sets 1365 zoom rules, which 667 by 375 does not reach for the two-column routes: 375 px is above 330 but the rules at 430 px are tested in set 1365's notes).
+- Blackjack Boost: not below in this run (the set 1369 full run listed it once; two isolated checks measured 0).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1370, 2026-12-10)
+The queue has no unblocked item. Five new items, each with its check:
+1. Full 568 by 320 run again after the next games-lane merge. Check: the count is 16 or lower, with blackjackboost not in the list; a new route gets its own rule in its own section (set 1365 pattern).
+2. Two-column routes at 390 by 844 (portrait) are unaffected by the landscape-only rules. Check: `fold-check --width 390 --height 844` on mirrorrun, pairingup, symmetrygrid, pickbox, coinflip and boosts: 0 folds.
+3. Overlap check at 568 by 320 on the new two-column routes (the arrangement can put the right column over the left). Check: `tools/ui/overlap` (or the equivalent probe in the scratchpad) reports 0 overlapping pairs on the twelve routes.
+4. Text widows at 568 by 320 on the new two-column routes (the bet panel is narrower under the zoom). Check: `text-widows --ids <the twelve> --widths 568` reports 0 one-word last lines.
+5. The lobby at 568 by 320 after the new games (their tiles): the first tile's PLAY stays in view (the lobby figure is 282 to 567 px, set 1357's probe). Check: `lobbytap` or the lobby probe reports the first tile's PLAY bottom at or under 320 px on the new tile count, or the figure is recorded as a finding.
+- Next: item 2 (390 by 844 regression for the twelve routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
