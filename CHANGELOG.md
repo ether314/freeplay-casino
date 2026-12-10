@@ -1,6 +1,14 @@
-## Art lane: the Mines lobby tile is cut to its own box
+## UI lane: Bingo's card keeps 44px cells on a short landscape phone
 
-The Mines lobby tile was a 720 pixel picture squeezed into a short box, so the browser drew about 2.7 times more picture than it showed. At a desktop tile width the tile now uses a copy cut to the tile's shape (395 pixels wide at 1x, 784 at 2x, with the same picture). The picture is the same as before, and the browser now shows it at its own size instead of throwing most of it away.
+On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), Bingo puts its card on the left and the caller and Call button on the right, as the tablet band does, and its cells stay 44px square. Call moves up from 882px to 493px. It is still below the fold at this size; the rest of the stack is recorded in the lane notes.
+## Art lane: the Gem Breaker lobby tile on a 125 percent desktop is cut to its box
+
+On a desktop screen set to 125 percent, the Gem Breaker tile now uses a copy cut to its own shape (494 pixels wide) instead of a copy about 2.4 times its box. The picture reads the same (42.5 dB or better at the desktop tile sizes). Phones keep their own copy, so nothing changes there.
+
+## Art lane: the Mines lobby tile's 2x copy is cut to its own box
+
+On a double-density screen the Mines lobby tile now uses a 784 pixel copy cut to the tile's shape, instead of a copy up to 2.1 times its box. The picture is the same. The 1x screens keep their previous copy.
+
 ## UI lane: the gem and coin games' Launch and Drop fit on a short landscape phone
 
 On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), Gem Breaker, Gem Stack and Coin Pusher put the board or pusher on the left and the controls on the right, as the tablet band does. Launch and Drop now sit above the fold (they were at 822 to 870px), and Marble Race's Start race sits at 402px, down from 924px.
