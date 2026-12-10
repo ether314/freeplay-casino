@@ -1,0 +1,29 @@
+/* Heap Swaps (games lane): seven keys added to a binary min-heap, drawn as a tree of seven places; a swap lights the two places. */
+.heapswaps { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.heapswaps .game-head { width: 100%; }
+.hp-board { width: 100%; max-width: 372px; padding: 10px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.hp-keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.hp-key { height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; font-family: var(--display); font-size: 20px; font-weight: 800; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); }
+.hp-key.empty { background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--line); box-shadow: none; }
+.hp-svg { display: block; width: 100%; height: auto; margin-top: 8px; }
+.hp-edge { stroke: rgba(255, 255, 255, 0.45); stroke-width: 2.5; }
+.hp-edge.on { stroke: #f2c75c; stroke-width: 4; }
+.hp-node circle { fill: #fffdf6; stroke: #1b1230; stroke-width: 2; }
+.hp-node text { fill: #1b1230; font-family: var(--display); font-size: 16px; font-weight: 800; }
+.hp-node.hot circle { fill: #ffe9a8; stroke: #fff; stroke-width: 3; }
+.hp-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
+.hp-board.done[data-swaps='0'] .hp-node circle { fill: #f2c75c; }
+.hp-risk { display: flex; gap: 8px; justify-content: center; }
+.hp-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.hp-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.hp-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .heapswaps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .heapswaps .game-head { grid-column: 1 / -1; }
+  .heapswaps .hp-board { grid-column: 1; grid-row: 2 / span 3; }
+  .heapswaps .hp-key { height: 26px; font-size: 16px; }
+  .heapswaps .dice-message, .heapswaps .bj-panel, .heapswaps .hint { grid-column: 2; width: 100%; margin: 0; }
+  .heapswaps .hint { display: none; }
+  .heapswaps .hp-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .heapswaps .bj-panel { gap: 6px; }
+}
