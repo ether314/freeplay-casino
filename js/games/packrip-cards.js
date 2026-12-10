@@ -246,6 +246,15 @@ const LIST_GLASSHOUSE = {
   mythic: [['The Glasshouse Queen', 350, 0, 7], ['The Orchid Hart', 304, 3, 7]],
 };
 
+const LIST_RAINSHRINE = {
+  common: [['Dropkit', 205, 0, 0], ['Puddlet', 188, 2, 6], ['Sluicelet', 228, 3, 6], ['Fogkit', 172, 1, 5], ['Bambulet', 128, 4, 4], ['Culmkit', 142, 0, 1], ['Lanternlet', 8, 2, 5], ['Umbrellet', 350, 1, 2], ['Eavelet', 300, 3, 0], ['Roofkit', 262, 4, 5], ['Gongkit', 48, 0, 4], ['Cedarlet', 108, 2, 0], ['Beadlet', 195, 1, 6], ['Ripplet', 215, 3, 4], ['Tasselkit', 332, 4, 2]],
+  uncommon: [['Gutter Frog', 150, 3, 6], ['Rain Fox', 215, 4, 0], ['Bamboo Pup', 135, 1, 0], ['Lantern Owl', 52, 4, 5], ['Umbrella Bat', 300, 3, 2], ['Pond Newt', 170, 1, 4], ['Shrine Crane', 232, 1, 5], ['Bell Wren', 55, 1, 2], ['Cedar Hare', 118, 4, 0], ['Moss Toad', 100, 0, 6], ['Gong Boar', 355, 1, 1], ['Haze Lamb', 245, 0, 1]],
+  rare: [['Shrine Stag', 345, 1, 3], ['Mist Lynx', 220, 3, 0], ['Temple Ram', 275, 2, 1], ['Rain Heron', 190, 4, 5], ['Bamboo Drake', 150, 2, 4], ['Lantern Wolf', 10, 4, 0], ['Downpour Ray', 235, 2, 6], ['Bell Bat', 310, 0, 2]],
+  epic: [['Cloudburst Roc', 215, 3, 5], ['Jade Wyrm', 155, 3, 1], ['Gate Hart', 350, 2, 3], ['Lacquer Salamander', 358, 0, 6], ['Storm Hound', 262, 3, 1]],
+  legend: [['Mistmane Lion', 205, 2, 0], ['Rainshrine Drake', 150, 4, 1], ['Lacquer Phoenix', 5, 3, 2]],
+  mythic: [['The Shrine Queen', 50, 0, 7], ['The Bamboo Hart', 140, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -273,6 +282,7 @@ export const SETS = [
   { id: 'papermere', name: 'Papermere', code: 'PPM', creatures: build(LIST_PAPERMERE, 'papermere') },
   { id: 'fairgleam', name: 'Fairgleam', code: 'FGL', creatures: build(LIST_FAIRGLEAM, 'fairgleam') },
   { id: 'glasshouse', name: 'Glasshouse', code: 'GLH', creatures: build(LIST_GLASSHOUSE, 'glasshouse') },
+  { id: 'rainshrine', name: 'Rainshrine', code: 'RNS', creatures: build(LIST_RAINSHRINE, 'rainshrine') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -634,7 +644,26 @@ const CLOSER_GLASS = [
   ['Its halo is a ring of pale glass.', 'Few have seen its halo light the whole house.'],
 ];
 const GRAND_GLASS = ['Every window in the house brightens when it wakes.', 'The rain stops and the whole glasshouse holds its breath.', 'It is seen once in a hundred springs.'];
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER], fairgleam: [OPENER_FAIR, CLOSER_FAIR, GRAND_FAIR], glasshouse: [OPENER_GLASS, CLOSER_GLASS, GRAND_GLASS]};
+const OPENER_SHRINE = {
+  ember: ['It warms itself by the lantern flame.', 'It curls up beside the incense.', 'It glows like a coal in the rain.'],
+  aurum: ['It shines like a coin in the offering box.', 'It follows the lantern light down the steps.', 'It naps in a patch of weak sun.'],
+  grove: ['It grows between the bamboo stalks.', 'It hides in the thickest grove.', 'It sways when no wind blows.'],
+  gale: ['It rides the wind through the bamboo.', 'It makes the wind chimes ring.', 'It whistles through the hollow stalks.'],
+  tide: ['It splashes in the stone basin.', 'It drinks from the dripping eaves.', 'It dances in every puddle on the steps.'],
+  umbra: ['It waits behind the gate after dark.', 'It sleeps under the shrine roof.', 'It slips between the lantern shadows.'],
+};
+const CLOSER_SHRINE = [
+  ['Its ears twitch at every raindrop.', 'Its ears catch the sound of far bells.'],
+  ['Its horns are worn smooth as river stone.', 'Its horns hold a few drops of rain.'],
+  ['Its wings shed the rain in beads.', 'Its wings are as light as a bamboo leaf.'],
+  ['Its antlers are wound with red cord.', 'Its antlers hold a little rain.'],
+  ['Its tail sweeps the steps clean.', 'Its tail curls like a bamboo shoot.'],
+  ['Its crest rises like a young shoot.', 'Its crest bows when the bell rings.'],
+  ['Its fins ripple like rain on a pond.', 'It swims through the mist as if it were a pond.'],
+  ['Its halo is a ring of lantern light.', 'Few have seen its halo light the whole shrine.'],
+];
+const GRAND_SHRINE = ['Every lantern on the steps flares when it wakes.', 'The rain stops and the whole shrine holds its breath.', 'It is seen once in a hundred rains.'];
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER], fairgleam: [OPENER_FAIR, CLOSER_FAIR, GRAND_FAIR], glasshouse: [OPENER_GLASS, CLOSER_GLASS, GRAND_GLASS], rainshrine: [OPENER_SHRINE, CLOSER_SHRINE, GRAND_SHRINE]};
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 
