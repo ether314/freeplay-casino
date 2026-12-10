@@ -1,3 +1,7 @@
+## UI lane: Lottery's numbers are easier to tap on tablets
+
+On tablets (900 to 1100px wide and 700px tall or more), the Lottery's 49 numbers are laid out in nine columns instead of seven, so each button can be 44px, the size the phone layout already uses. The grid is shorter in rows, so the Draw button stays on screen.
+
 ## Art lane: the Pride stage backdrop uses the same six band-free copies
 
 Pride now has six density copies (1247 px sharp-coloured at 98 KB for 1x, then 1440, 1680, 1950, 2260 and 2400 px at 48 to 55 KB). The 1x to 1.2x screens no longer draw one copy at 1.8 times its box.

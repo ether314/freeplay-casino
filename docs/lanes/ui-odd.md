@@ -8017,3 +8017,24 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: clip scan at 1024 by 768 on lottery (clip-scan.cjs --width 1024 --height 768 --ids lottery). Check: exit 0.
 - Next: item 6 (the Lottery's 9-column grid test at 1024 by 768) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1456 (2026-12-10): Vision 6 done: the Lottery's number grid at 1024 by 768 on nine columns (UI-O1456-1, kept)
+- The tablet rule (900 to 1100 px wide, 700 px tall or more): `.lt-grid` nine columns and `.lt-num` 44 px. Lottery is the only user of `.lt-grid` (js/games/lottery.js).
+- Measured at 1024 by 768 on lottery: tap size 52 pointer targets, 0 under 44 px (was 49 of 49 under 44 px at 39 px). Overlap 0 pairs. Fold: the Draw ends above 768 px (0 folds; set 1455 measured 787 px with the seven-column grid). Audit clean.
+- Not affected: 844 by 390, 667 by 375 and every phone width (the rule starts at 900 px); 1280 by 900 (wider than 1100 px).
+- Kept as a visible layout change at tablet widths; CHANGELOG entry at the top of CHANGELOG.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1456, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the Lottery's 9-column tablet grid at 900 by 700 and 1100 by 800 (the rule's edges): tap size 0 under 44 px, overlap 0, fold 0. Check: all three hold at both edges.
+7. NEW: tap size at 1024 by 768 on the card family, as a count (recorded, not fixed unless under 24 px). Check: count recorded.
+8. NEW: focus-contrast at 1024 by 768 on the lobby (focus-contrast.cjs --width 1024 --height 768 --ids lobby). Check: 0 focus rings under 3:1.
+9. NEW: text widows at 1024 on the lobby (text-widows.cjs --widths 1024 --ids lobby). Check: 0 one-word last lines.
+10. NEW: clip scan at 1024 by 768 on lottery (clip-scan.cjs --width 1024 --height 768 --ids lottery). Check: exit 0.
+- Next: item 6 (the rule's edges at 900 by 700 and 1100 by 800) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
