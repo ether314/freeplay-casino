@@ -53734,3 +53734,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. DONE: the hero read by screenshot at 412 by 915 (`lobby412.png`): heading, subtitle and the Jump button in order. The coin straddles the dotted frame at top right; that placement is the existing person-only item in `REVIEW.md`, not a new finding.
 - Set 1812 closed. Next: set 1813, a Vision list written from the lobby's Progress card at 412 by 915 (its stat lines wrap at "Ready: / claim your daily XP bonus").
 
+## Set 1813: the lobby's Progress card at 412 by 915 (queue)
+1. (open) The Progress card's stat lines ("25 XP to level 2", "Chest waiting: 10 to 50 XP", "0 of 35 achievements · Ready: claim your daily XP bonus") do not clip at 412 by 915. Check: `clip-scan --width 412 --height 915 --ids lobby` exit 0 (already clean in set 1811; this item re-reads the card by screenshot).
+2. (open) The XP progress bar's track is at least 8 px tall and its fill is visible at 412 by 915. Check: a probe reads the bar's rect height (expect 8 or more) and the fill's width (more than 0 at level 1 with 0 XP, expect 0 is acceptable; the check is that the track is visible).
+3. (open) "Ready: / claim your daily XP bonus" wraps as a phrase, not with "Ready:" alone on a line. Check: a probe reads the line count of that paragraph and its first line's text (expect the first line to hold more than "Ready:").
+4. (open) The Progress card's heading "Level 1 · Newcomer" sits on one line at 412 by 915 (no wrap). Check: a probe reads its line count (expect 1).
+5. (open) The card's links or buttons (achievements, chip history, settings) keep 44 px tap height at 412 by 915. Check: a probe lists visible buttons and links inside the Progress card and reports any shorter than 44 px.
+- Queue status: five items written with checks. Next: item 4 (the heading line count), the shortest to run.
+
