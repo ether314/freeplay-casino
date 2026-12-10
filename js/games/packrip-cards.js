@@ -142,6 +142,16 @@ const LIST_GEARWICK = {
   mythic: [['The Gearwick Queen', 46, 1, 7], ['The Grand Clockwork Hart', 182, 3, 7]],
 };
 
+// The eighth set, Sandmere: 45 creatures of a desert at golden hour (dunes, oases, mesas and a low sun), same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
+const LIST_SANDMERE = {
+  common: [['Dunekit', 48, 0, 0], ['Sandlet', 52, 2, 4], ['Grainpup', 30, 4, 0], ['Miragit', 185, 0, 2], ['Cactling', 125, 3, 5], ['Pebblit', 22, 4, 1], ['Scarabit', 175, 1, 2], ['Duskit', 285, 0, 0], ['Wadipip', 210, 2, 6], ['Fennit', 45, 1, 0], ['Sunbun', 56, 1, 4], ['Rosepup', 340, 0, 0], ['Drifit', 38, 3, 2], ['Heatwisp', 12, 0, 5], ['Oasipip', 150, 2, 5]],
+  uncommon: [['Sand Fox', 45, 1, 0], ['Dune Cat', 40, 1, 4], ['Mesa Hare', 20, 1, 0], ['Canyon Wren', 14, 0, 2], ['Sunfinch', 54, 0, 5], ['Wadi Seal', 205, 3, 6], ['Oasis Frog', 138, 0, 6], ['Dusk Owl', 285, 0, 2], ['Scarab Newt', 172, 3, 4], ['Cactus Moth', 128, 0, 2], ['Rosewind Pup', 342, 0, 0], ['Hump Lamb', 38, 2, 1]],
+  rare: [['Mirage Stag', 186, 1, 3], ['Sandstorm Lynx', 34, 2, 0], ['Mesa Ram', 18, 2, 1], ['Dusk Bat', 275, 1, 2], ['Sun Drake', 50, 3, 1], ['Dune Wolf', 28, 2, 0], ['Wadi Ray', 208, 2, 6], ['Redrock Boar', 14, 4, 1]],
+  epic: [['Dune Bull', 32, 2, 1], ['Mirage Roc', 184, 1, 2], ['Saguaro Hart', 130, 3, 3], ['Sandglass Wyrm', 52, 0, 4], ['Sunset Salamander', 352, 3, 4]],
+  legend: [['Sunmane Lion', 50, 2, 5], ['Dunewalker Drake', 24, 3, 1], ['Duskwing Phoenix', 288, 1, 2]],
+  mythic: [['The Sandmere Queen', 50, 1, 7], ['The Golden Hour Hart', 350, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -158,6 +168,7 @@ export const SETS = [
   { id: 'cindervale', name: 'Cindervale', code: 'CDV', creatures: build(LIST_CINDERVALE, 'cindervale') },
   { id: 'cloudreach', name: 'Cloudreach', code: 'CLR', creatures: build(LIST_CLOUDREACH, 'cloudreach') },
   { id: 'gearwick', name: 'Gearwick', code: 'GWK', creatures: build(LIST_GEARWICK, 'gearwick') },
+  { id: 'sandmere', name: 'Sandmere', code: 'SMD', creatures: build(LIST_SANDMERE, 'sandmere') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -309,8 +320,27 @@ const CLOSER_GEAR = [
   ['Its halo is a spinning ring of gears.', 'Few have seen its halo chime.'],
 ];
 const GRAND_GEAR = ['Every clock in the town strikes at once.', 'The whole workshop falls silent when it wakes.', 'Its first tick is heard once in a hundred years.'];
+const OPENER_SAND = {
+  ember: ['Its coat glows like a coal at sundown.', 'It leaves warm tracks in the sand.', 'It basks on the hottest rock at noon.'],
+  aurum: ['Its coat is the color of the dunes at golden hour.', 'It shines brighter the lower the sun sinks.', 'Gold dust falls from it when it shakes.'],
+  grove: ['It carries a tiny cactus on its back.', 'Wherever it sleeps, a flower opens.', 'It drinks only what the dawn leaves.'],
+  gale: ['It rides the hot wind across the dunes.', 'It vanishes into the heat shimmer.', 'Its steps never mark the sand.'],
+  tide: ['It finds water where nobody else can.', 'It keeps a little oasis in its footprints.', 'It is cool as a pool in the shade of a palm.'],
+  umbra: ['It wakes when the dunes turn violet.', 'It follows the first star across the sand.', 'It sleeps through the hottest hours.'],
+};
+const CLOSER_SAND = [
+  ['Its big ears catch the cool of the evening.', 'Its ears turn toward every distant sound.'],
+  ['Its horns curl like the crest of a dune.', 'Its horns are polished by the wind.'],
+  ['Its wings spread like a sail on the dunes.', 'Its wings glide over the heat.'],
+  ['Its antlers are branches of pale desert wood.', 'Birds shelter in its antlers at noon.'],
+  ['Its tail sweeps away its own tracks.', 'Its tail curls like a wave of sand.'],
+  ['Its crest flares like a desert sunrise.', 'Its crest rustles like dry grass.'],
+  ['Its fins swim through the sand like water.', 'It surfs the dunes on its fins.'],
+  ['Its halo is a ring of low sunlight.', 'Few have seen its halo at midday.'],
+];
+const GRAND_SAND = ['The dunes go quiet when it passes.', 'Its shadow stretches to the edge of the desert.', 'It is seen once in a thousand sunsets.'];
 // each set's lore tables: [openers by element, closers by feature, grand lines for Legend and Mythic]
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR] };
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND] };
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 

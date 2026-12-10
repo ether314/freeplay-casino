@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool) or "cinder" (Cindervale); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick) or "dune" (Sandmere); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -390,6 +390,121 @@
             (loop (+ k 1)))))
     (plug-in-gauss RUN-NONINTERACTIVE image bf (* W 0.012) (* W 0.012) 0)))
 
+; Sandmere: a desert at golden hour. A dusk sky from violet to amber, a low sun, thin rose clouds, far mesas, three dune ridges each lit along its crest, a few
+; cacti, a shimmer along the horizon and blown sand; from Epic up the first stars come out. The creature stands on the front dune (y 0.81 of the height).
+(define (ridge-pts W H base amp freq phase)
+  (let loop ((k 0) (acc '()))
+    (if (> k 24)
+        (append (reverse acc) (list (* W 1.1) (* H 1.1) (* W -0.1) (* H 1.1)))
+        (loop (+ k 1) (cons (+ (* H base) (* H amp (sin (+ phase (* freq (/ k 24.0) 6.2832))))) (cons (+ (* W -0.1) (* W 1.2 (/ k 24.0))) acc))))))
+
+(define (dune-ridge image layer W H base amp freq phase top bottom depth)
+  (let ((pts (ridge-pts W H base amp freq phase)))
+    (gimp-image-select-polygon image CHANNEL-OP-REPLACE (length pts) (list->vector pts))
+    (gimp-context-set-foreground top)
+    (gimp-context-set-background bottom)
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-edit-blend layer BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H (- base amp)) (* W 0.5) (* H (+ base depth)))
+    (gimp-selection-none image)))
+
+; the sunlit crest of a ridge: the ridge's shape minus itself pushed down a little leaves a thin bright band along the top
+(define (dune-crest image layer W H base amp freq phase thick color)
+  (let ((pts (ridge-pts W H base amp freq phase)) (low (ridge-pts W H (+ base thick) amp freq phase)))
+    (gimp-image-select-polygon image CHANNEL-OP-REPLACE (length pts) (list->vector pts))
+    (gimp-image-select-polygon image CHANNEL-OP-SUBTRACT (length low) (list->vector low))
+    (gimp-context-set-foreground color)
+    (gimp-edit-fill layer FILL-FOREGROUND)
+    (gimp-selection-none image)))
+
+(define (dune-land image W H rarity r light glow)
+  (define u (/ W 768.0))
+  ; the sky in three steps: deep violet overhead, rose in the middle, amber at the horizon
+  (let ((sk (new-layer image "dusk" W H LAYER-MODE-NORMAL 97)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(46 26 90))
+    (gimp-context-set-background '(214 86 118))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 0 W (* H 0.46))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.46))
+    (gimp-context-set-foreground '(214 86 118))
+    (gimp-context-set-background '(255 166 76))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 (* H 0.46) W (* H 0.54))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.46) (* W 0.5) (* H 0.66))
+    (gimp-selection-none image))
+  ; the element's own light, soft and low, so a card still belongs to its element
+  (let ((tn (new-layer image "element" W H LAYER-MODE-SCREEN (+ 16 (* 2 rarity)))))
+    (fill-ellipse image tn (* W 0.5) (* H 0.5) (* W 0.32) (* H 0.26) (scale-color glow 0.55) (* W 0.12)))
+  ; the low sun, a glow and a pale disc, behind where the creature stands
+  (let ((sn (new-layer image "sun" W H LAYER-MODE-SCREEN (+ 40 (* 3 rarity)))))
+    (fill-ellipse image sn (* W 0.5) (* H 0.64) (* W 0.36) (* H 0.2) '(255 150 84) (* W 0.1))
+    (fill-ellipse image sn (* W 0.5) (* H 0.64) (* W 0.14) (* H 0.09) '(255 226 164) (* W 0.04)))
+  ; thin rose clouds, long and flat, lit from below
+  (let ((cl (new-layer image "streaks" W H LAYER-MODE-SCREEN 58)))
+    (let loop ((k 0))
+      (if (< k (+ 6 rarity))
+          (let* ((x (between r (* W 0.05) (* W 0.95))) (y (between r (* H 0.08) (* H 0.5))) (len (* W (between r 0.1 0.26))))
+            (fill-ellipse image cl x y len (* H (between r 0.006 0.014)) (list 255 (ri (between r 96 140)) (ri (between r 110 150))) (* H 0.01))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image cl (* W 0.02) (* W 0.004) 0))
+  ; the first stars, once the card is rare enough
+  (if (>= rarity 3)
+      (let ((st (new-layer image "stars" W H LAYER-MODE-SCREEN 85)))
+        (let loop ((k 0))
+          (if (< k 34)
+              (let ((rad (max 1.0 (* u (between r 0.8 1.7)))))
+                (fill-ellipse image st (between r 0 W) (between r 0 (* H 0.28)) rad rad (scale-color '(255 244 224) (between r 0.5 1.0)) 0)
+                (loop (+ k 1)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image st 0.5 0.5 0)))
+  ; far mesas: flat-topped, hazy rose
+  (if (>= rarity 1)
+      (let ((ms (new-layer image "mesas" W H LAYER-MODE-NORMAL 74)))
+        (let loop ((k 0))
+          (if (< k (if (>= rarity 3) 3 2))
+              (let* ((x (if (even? k) (between r (* W 0.02) (* W 0.2)) (between r (* W 0.68) (* W 0.9)))) (w (* W (between r 0.13 0.2))) (h (* H (between r 0.05 0.09))) (y (* H 0.66)))
+                (fill-poly image ms (list x y (+ x (* w 0.08)) (- y h) (+ x (* w 0.86)) (- y h) (+ x w) y) '(160 84 100))
+                (loop (+ k 1)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image ms 1.4 1.4 0)))
+  ; the heat shimmer along the horizon
+  (let ((sh (new-layer image "shimmer" W H LAYER-MODE-SCREEN 38)))
+    (let loop ((k 0))
+      (if (< k 7)
+          (begin
+            (fill-ellipse image sh (between r (* W 0.2) (* W 0.8)) (* H (between r 0.62 0.68)) (* W (between r 0.15 0.34)) (max 1.5 (* u 1.3)) '(255 214 150) 1)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image sh (* W 0.01) 1.2 0))
+  (let ((d1 (new-layer image "dune-back" W H LAYER-MODE-NORMAL 96)) (c1 (new-layer image "crest-back" W H LAYER-MODE-NORMAL 70)) (ph (* 6.28 (r))))
+    (dune-ridge image d1 W H 0.66 0.018 1.3 ph '(196 98 96) '(118 56 82) 0.16)
+    (dune-crest image c1 W H 0.66 0.018 1.3 ph (* H 0.006) '(255 196 140))
+    (plug-in-gauss RUN-NONINTERACTIVE image c1 0.8 0.8 0))
+  ; small cacti on the middle ridge, dark violet against the glow
+  (if (>= rarity 1)
+      (let ((cc (new-layer image "cacti" W H LAYER-MODE-NORMAL 82)))
+        (let loop ((k 0) (xs (if (>= rarity 3) (list 0.1 0.9 0.26) (list 0.1 0.9))))
+          (if (pair? xs)
+              (let* ((x (* W (car xs))) (y (* H (+ 0.7 (* 0.01 k)))) (s (* H (between r 0.9 1.15))) (col '(86 52 84)))
+                (fill-ellipse image cc x (- y (* s 0.05)) (* W 0.011) (* s 0.055) col 0)
+                (fill-ellipse image cc (- x (* W 0.026)) (- y (* s 0.055)) (* W 0.008) (* s 0.022) col 0)
+                (fill-ellipse image cc (- x (* W 0.017)) (- y (* s 0.03)) (* W 0.012) (* s 0.007) col 0)
+                (fill-ellipse image cc (+ x (* W 0.026)) (- y (* s 0.075)) (* W 0.008) (* s 0.02) col 0)
+                (fill-ellipse image cc (+ x (* W 0.017)) (- y (* s 0.052)) (* W 0.012) (* s 0.007) col 0)
+                (loop (+ k 1) (cdr xs)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image cc 0.9 0.9 0)))
+  (let ((d2 (new-layer image "dune-mid" W H LAYER-MODE-NORMAL 97)) (c2 (new-layer image "crest-mid" W H LAYER-MODE-NORMAL 74)) (ph (* 6.28 (r))))
+    (dune-ridge image d2 W H 0.735 0.022 1.7 ph '(226 130 88) '(150 72 76) 0.18)
+    (dune-crest image c2 W H 0.735 0.022 1.7 ph (* H 0.007) '(255 208 150))
+    (plug-in-gauss RUN-NONINTERACTIVE image c2 0.8 0.8 0))
+  (let ((d3 (new-layer image "dune-front" W H LAYER-MODE-NORMAL 98)) (c3 (new-layer image "crest-front" W H LAYER-MODE-NORMAL 78)) (ph (* 6.28 (r))))
+    (dune-ridge image d3 W H 0.8 0.02 1.1 ph '(252 176 100) '(212 110 78) 0.2)
+    (dune-crest image c3 W H 0.8 0.02 1.1 ph (* H 0.008) '(255 224 168))
+    (plug-in-gauss RUN-NONINTERACTIVE image c3 0.8 0.8 0))
+  ; sand lifted off the crests by the wind: short streaks (every shape at least a pixel tall: a sub-pixel selection is empty, and an empty selection fills the whole layer)
+  (let ((bs (new-layer image "blown" W H LAYER-MODE-SCREEN 46)))
+    (let loop ((k 0))
+      (if (< k (+ 46 (* 8 rarity)))
+          (begin
+            (fill-ellipse image bs (between r 0 W) (* H (between r 0.7 0.98)) (max 2.0 (* u (between r 2.5 9))) (max 1.0 (* u (between r 0.5 1.0))) '(255 230 182) 0)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image bs 0.5 0.5 0)))
+
 (define (paint-backdrop image W H rarity r dark mid light glow element theme)
   (let* ((bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
     (gimp-image-insert-layer image bg 0 -1)
@@ -457,8 +572,9 @@
     (if (equal? theme "cinder") (cinder-land image W H rarity r light glow))
     (if (equal? theme "sky") (sky-land image W H rarity r dark mid light glow 0.5 0.8 0.0))
     (if (equal? theme "gear") (gear-works image W H rarity r light glow))
+    (if (equal? theme "dune") (dune-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN 55)))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 55))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 (define (compose-one job)
@@ -486,7 +602,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -497,7 +613,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
@@ -509,7 +625,7 @@
         (gimp-drawable-levels bl HISTOGRAM-VALUE 0.62 1.0 TRUE 1.0 0.0 1.0 TRUE)
         (plug-in-gauss RUN-NONINTERACTIVE image bl (* W 0.03) (* W 0.03) 0)
         (gimp-layer-set-mode bl LAYER-MODE-SCREEN)
-        (gimp-layer-set-opacity bl 38))
+        (gimp-layer-set-opacity bl (if (equal? theme "dune") 22 38)))
       (let ((flat2 (car (gimp-image-flatten image))))
         (plug-in-rgb-noise RUN-NONINTERACTIVE image flat2 TRUE FALSE 0.07 0.07 0.07 0)
         (gimp-image-scale-full image size size INTERPOLATION-CUBIC)
