@@ -15100,7 +15100,16 @@ QUEUE 65 (written 2026-12-10, each item names its check):
 - (b) Standing check: `node tools/ui/small-text.cjs --below 11` (the visible text under 11 px at 390). Check: the count recorded here; no change unless an art label is the cause.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 65, written 2026-12-10): (a) the arcade stat-box check.
+- (a) DONE (2026-12-10): `node tools/ui/arcade-hud.cjs --widths 320,390` exits 0: no overflow or null text on 9 arcade routes at 320 and 390 px.
+- (b) DONE (2026-12-10): `node tools/ui/small-text.cjs --below 11` exits 0: 0 CSS sizes under 11 px across 371 routes.
+- (c) Not needed: no picture changed in queue 65.
+
+QUEUE 66 (written 2026-12-10, each item names its check):
+- (a) Standing check: `node tools/ui/landscape-check.cjs` (every route at 844 by 390 and 667 by 375). Check: the sideways-scroll and button counts recorded here; an art picture is changed only if it causes a finding.
+- (b) Standing check: `node tools/ui/text-widows.cjs` (one-word last lines). Check: count recorded here; no art change unless a picture label causes it.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 66, written 2026-12-10): (a) the landscape check.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
