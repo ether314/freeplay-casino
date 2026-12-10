@@ -285,6 +285,20 @@ export const artCycleCount = () => {
   return frame('cycle', ...out);
 };
 
+export const artTangle = () => {
+  // five tiles at the top, the same five shuffled at the bottom, joined by strings that cross each other
+  const xs = [34, 67, 100, 133, 166];
+  const perm = [3, 0, 4, 1, 2];
+  const cols = [GOLD, TEAL, SKY, PINK, PEACH];
+  const out = [];
+  perm.forEach((to, i) => out.push(el('line', { x1: xs[i], y1: 36, x2: xs[to], y2: 114, stroke: '#d9c7ff', 'stroke-width': 3, 'stroke-linecap': 'round' })));
+  xs.forEach((x, i) => {
+    out.push(el('circle', { cx: x, cy: 36, r: 9, fill: cols[i], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('circle', { cx: x, cy: 114, r: 9, fill: cols[perm.indexOf(i)], stroke: INK, 'stroke-width': 2 }));
+  });
+  return frame('tangle', ...out);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
