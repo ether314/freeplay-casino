@@ -53798,3 +53798,31 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. DONE: the stage's right edge sits inside the game column on slots (0 px overhang).
 - Set 1816 closed. Next: set 1817 from the widest phone-to-tablet band where the game column changes width (560 to 900 px), the lane's least-covered band. Five items with checks, before the first one starts.
 
+## Set 1817: the phone-to-tablet band, 600 to 880 px wide (queue)
+1. (open) Fold at 600 by 900 over all routes: no main action below the fold. Check: `fold-check --width 600 --height 900` reports 0 folds.
+2. (open) Header overlap at 600 and 880 px over all routes: no overlapping title text. Check: `overlap.cjs --widths 600,880` exit 0.
+3. (open) Stage overlap at 600 and 880 px. Check: `overlap.cjs --root .stage --widths 600,880` exit 0.
+4. (open) Layout audit at 600 and 880 px for the lobby and the game screens. Check: `audit --widths 600,880 --ids lobby,slots,dice,keno` exit 0.
+5. (open) The game column's width changes smoothly across the band (no jump that leaves a gap beside the stage). Check: a probe reads `.game` width at 600, 700, 800 and 880 wide (expect each step to grow with the viewport, no step smaller than 0).
+- Queue status: five items written with checks. Next: item 1, the fold at 600 by 900.
+
+## Set 1817: the phone-to-tablet band (600 to 880 px) (results so far)
+1. FOUND (not fixed yet): `fold-check --width 600 --height 900` over 420 routes: 5 folds, in 419 measured. Baccarat and Baccarat Boost (Deal bottom 964 px, 64 px over), Marbles (Start race 931 px, 31 px over), Six Symbols and Six Symbols Boost (Roll 1011 px, 111 px over). 600 by 900 is a real portrait size in this band (between the phone rules that stop at 560 and the tablet rules from 768), so the five are recorded as findings.
+2. DONE: header overlap at 600 and 880 px: 0 overlaps across 840 screens (816 with a header).
+3. DONE: stage overlap at 600 and 880 px: 0 overlaps across the 28 screens with a stage.
+4. DONE: `audit --widths 600,880 --ids lobby,slots,dice,keno`: clean.
+5. OPEN: the game column's width across 600 to 880 (not yet probed).
+- Set 1817 open. Next: set 1818 fixes the five folds, one route family at a time, each with its check.
+
+## Set 1818: the five folds at 600 by 900 (queue)
+1. (open) Baccarat and Baccarat Boost: Deal above the fold at 600 by 900 (64 px to find). Check: `fold-check --ids baccarat,baccaratboost --width 600 --height 900` reports 0 folds, and the same at 390 by 844 stays at 0.
+2. (open) Marbles: Start race above the fold at 600 by 900 (31 px to find). Check: `fold-check --ids marbles --width 600 --height 900` reports 0 folds.
+3. (open) Six Symbols and Six Symbols Boost: Roll above the fold at 600 by 900 (111 px to find; the largest, so the decision on what to shrink is written first). Check: `fold-check --ids sixsymbols,sixsymbolsboost --width 600 --height 900` reports 0 folds.
+4. (open) The 600 by 900 fold check over all routes reports 0 folds, or each remaining fold is recorded with its measurement. Check: `fold-check --width 600 --height 900`.
+5. (open) The 390 by 844 and 768 by 1024 fold checks stay at 0 after the band fixes. Check: `fold-check --width 390 --height 844` and `--width 768 --height 1024` both report 0 folds.
+- Queue status: five items written. Next: item 2 (Marbles, the smallest fold).
+
+## Set 1818 progress
+- Item 2 DONE: Marbles at 600 by 900. UI-1818-1 (`css/app.css`, end of file): in the 561 to 700 px band in portrait, the track (`.gs-canvas`) is capped at 528 px (was 561), so Start race sits in view (fold 0 at 600 by 900 and 390 by 844; `audit --ids marbles --widths 390,600` clean; `marbles600.png` read by eye: the track, the lanes and the finish line read clearly).
+- Next: item 1 (Baccarat, 64 px over), then item 3 (Six Symbols, 111 px over).
+
