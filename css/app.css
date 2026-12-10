@@ -1096,6 +1096,8 @@ body .bac-zone-odds { text-wrap: balance; }
      A row with a link is 44 px tall and the link fills it, so the tap area stays in its own row (set 1576: the 15 px padding still reached past the row at 561 px). */
   .pg-page .pg-table tbody td:has(> a) { height: 44px; padding-top: 0; padding-bottom: 0; vertical-align: middle; }
   .pg-page .pg-table tbody td > a { display: block; margin: 0 -4px; padding: 13px 4px; }
+  /* set 1607: a paragraph link's 15 px tap area reaches past the 14 px gap to the next paragraph, so "Try next" (Whack-a-Gem) overlapped the achievements link at 768 by 1024 (10 px, the pair in overlap-check's json). 26 px below the paragraph keeps the two tap areas apart */
+  .pg-page p.arcade-next { margin-bottom: 26px; }
   /* UI-V9bq-5: paragraph links grow their tap area up and down only, so the box stays inside the 16px gutter */
   .pg-page p a { padding: 15px 0; margin: -15px 0; }
   .pg-page .arcade-sort { min-width: 44px; }
