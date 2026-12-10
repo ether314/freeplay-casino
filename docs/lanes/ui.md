@@ -52540,3 +52540,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1702 item 4 (`title-sizes`): 2 sizes per width (320: 22px and 22.4px; 390: 26px and 22.4px; 1280: 26px and 30.4px), within the limit of two. The 18 to 19 routes with no visible title are the picture-titled and page routes already recorded. Pass.
 - set 1702 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
 - Queue status (set 1702): items 1 to 4 done; item 5 done by this entry. Next: set 1703 from the Vision list; the first Vision item is the Keno Play reach at 320 by 568 (accepted in set 1701), so set 1703 starts from new Vision items written when it opens.
+
+## Set 1703 (written when set 1702 closed; each item names its check)
+1. Keno at 320 by 568, Play reach: the one fold from set 1701 (Play at 1511 px). Decide whether the bet row can take a second line or Play can move up without changing the grid. Check: `fold-check --width 320 --height 568 --ids keno` reports no fold, or the decision is recorded as accepted with the measured figure.
+2. Crash at 390 by 844, real bottom (`shots --ids crash --widths 390 --height 844 --scroll end`), by eye: the cash-out row and Bet in view. Check: read and recorded.
+3. Sic Bo at 320 by 568, real bottom, by eye: the chips, the bet row and the table's last row. Check: read and recorded.
+4. `overlap-check --width 320 --height 568 --ids dice,keno,crash,mines,roulette,wheel,sicbo,pickthree`: overlap pairs per route. Check: 0 pairs or each pair in `KNOWN_OVERLAPS` with its reason.
+5. Close set 1703 with one line each in these notes, then ship.
+- Queue status (set 1703): none done. Start: item 1.
