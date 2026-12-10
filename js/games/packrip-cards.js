@@ -255,6 +255,15 @@ const LIST_RAINSHRINE = {
   mythic: [['The Shrine Queen', 50, 0, 7], ['The Bamboo Hart', 140, 3, 7]],
 };
 
+const LIST_ARCHIVALE = {
+  common: [['Tomelet', 40, 0, 0], ['Quillkit', 215, 1, 5], ['Dustlet', 270, 2, 0], ['Hingelet', 350, 3, 6], ['Bindlet', 130, 0, 4], ['Foliolet', 55, 1, 1], ['Scrollet', 185, 2, 5], ['Lampkit', 20, 3, 0], ['Ladderkit', 230, 4, 4], ['Stampkit', 300, 0, 6], ['Marginet', 100, 1, 2], ['Glosskit', 335, 2, 4], ['Vellumkit', 48, 3, 5], ['Cardlet', 200, 4, 1], ['Sealet', 10, 0, 2]],
+  uncommon: [['Ink Cat', 225, 3, 0], ['Page Moth', 55, 4, 2], ['Lamp Owl', 28, 2, 5], ['Scribe Fox', 350, 4, 0], ['Dust Mouse', 275, 0, 0], ['Binding Newt', 135, 1, 4], ['Quill Wren', 160, 1, 5], ['Tome Toad', 110, 0, 6], ['Ledger Hare', 45, 2, 0], ['Candle Pup', 15, 1, 0], ['Shelf Bat', 300, 3, 2], ['Ink Seal', 205, 2, 6]],
+  rare: [['Archive Stag', 345, 1, 3], ['Folio Lynx', 170, 2, 0], ['Lectern Ram', 280, 2, 1], ['Reading Heron', 185, 4, 5], ['Vellum Drake', 140, 4, 1], ['Ink Wolf', 240, 4, 0], ['Index Ray', 50, 3, 6], ['Wax Bat', 320, 0, 2]],
+  epic: [['Codex Roc', 210, 3, 5], ['Grimoire Wyrm', 160, 3, 1], ['Atlas Hart', 20, 2, 3], ['Lamplit Salamander', 50, 0, 6], ['Archivist Hound', 265, 3, 1]],
+  legend: [['Quillmane Lion', 225, 2, 0], ['Tomewing Drake', 350, 4, 1], ['Candle Phoenix', 35, 3, 2]],
+  mythic: [['The Archive Queen', 50, 0, 7], ['The Folio Hart', 140, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -283,6 +292,7 @@ export const SETS = [
   { id: 'fairgleam', name: 'Fairgleam', code: 'FGL', creatures: build(LIST_FAIRGLEAM, 'fairgleam') },
   { id: 'glasshouse', name: 'Glasshouse', code: 'GLH', creatures: build(LIST_GLASSHOUSE, 'glasshouse') },
   { id: 'rainshrine', name: 'Rainshrine', code: 'RNS', creatures: build(LIST_RAINSHRINE, 'rainshrine') },
+  { id: 'archivale', name: 'Archivale', code: 'ARV', creatures: build(LIST_ARCHIVALE, 'archivale') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -663,7 +673,26 @@ const CLOSER_SHRINE = [
   ['Its halo is a ring of lantern light.', 'Few have seen its halo light the whole shrine.'],
 ];
 const GRAND_SHRINE = ['Every lantern on the steps flares when it wakes.', 'The rain stops and the whole shrine holds its breath.', 'It is seen once in a hundred rains.'];
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER], fairgleam: [OPENER_FAIR, CLOSER_FAIR, GRAND_FAIR], glasshouse: [OPENER_GLASS, CLOSER_GLASS, GRAND_GLASS], rainshrine: [OPENER_SHRINE, CLOSER_SHRINE, GRAND_SHRINE]};
+const OPENER_LIBRARY = {
+  ember: ['It sleeps beside the reading lamp.', 'It warms the ink in its well.', 'It glows like the last coal in the grate.'],
+  aurum: ['It shines like gilt on an old spine.', 'It sits on a gold-edged page.', 'It follows the lamp from shelf to shelf.'],
+  grove: ['It nests in the ivy on the top shelf.', 'It smells of old paper and green ink.', 'It curls up in the fern by the window.'],
+  gale: ['It rides the draft between the stacks.', 'It turns pages when no one reads.', 'It whistles through the keyhole.'],
+  tide: ['It dips its tail in the inkwell.', 'It drinks from a leaking ink pot.', 'It swims through the dust in the moonlight.'],
+  umbra: ['It reads by the light of the moon.', 'It hides in the stacks after closing.', 'It slips between the shelf shadows.'],
+};
+const CLOSER_LIBRARY = [
+  ['Its ears twitch at every turned page.', 'Its ears catch a whisper from the stacks.'],
+  ['Its horns are worn smooth as a bookend.', 'Its horns hold a spare bookmark.'],
+  ['Its wings shed dust like old pages.', 'Its wings are as light as a loose leaf.'],
+  ['Its antlers are hung with ribbon markers.', 'Its antlers hold a few stray pages.'],
+  ['Its tail ends in a pen nib.', 'Its tail curls like a quill.'],
+  ['Its crest is a fan of feather quills.', 'Its crest rises when a book is opened.'],
+  ['Its fins ripple like turning pages.', 'It swims through the stacks as if they were water.'],
+  ['Its halo is a ring of lamplight.', 'Few have seen its halo light the whole library.'],
+];
+const GRAND_LIBRARY = ['Every lamp in the library flares when it wakes.', 'Every book on the shelves opens at once.', 'It is seen once in a hundred winters.'];
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER], fairgleam: [OPENER_FAIR, CLOSER_FAIR, GRAND_FAIR], glasshouse: [OPENER_GLASS, CLOSER_GLASS, GRAND_GLASS], rainshrine: [OPENER_SHRINE, CLOSER_SHRINE, GRAND_SHRINE], archivale: [OPENER_LIBRARY, CLOSER_LIBRARY, GRAND_LIBRARY]};
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 
