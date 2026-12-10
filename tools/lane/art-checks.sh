@@ -8,7 +8,8 @@
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 2
 rc=0
-checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders near-lossless-copies packrip-thumbs"
+checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders near-lossless-copies packrip-thumbs hosting-png-ignore"
+# hosting-png-ignore joined at queue 573 item 154 (firebase.json ignores the master PNGs under assets/*/ and no page code names one; about a second)
 # packrip-thumbs joined at queue 573 item 150 (the set rack chips' 24, 48 and 72 px copies, about 10 seconds); rerun `python3 tools/assets/packrip-thumbs.py --write` after a new set or pack picture
 [ "${1:-}" = "--all" ] && checks="$checks face-bands tablet-face-bands"
 # the measured boxes the backdrop ladders are read against must still be what the pages draw (queue 573 item 138; about 35 seconds)

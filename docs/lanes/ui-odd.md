@@ -8840,8 +8840,8 @@ The queue has no unblocked item. Five new items, each with its check:
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
 ## Queue for set 1509 (start item 1 next; the landscape bars are the committed bars, so these come first)
-1. Scratch and Scratch Boost at 844 by 390 and 667 by 375 (Buy card 648 and 658 px): the tablet band's two-column rule for scratch (UI-O1494-3, a 900 by 600 pattern) extended to landscape phones 600 to 900 px wide and 430 px tall or shorter. Check: landscape-check at 844 by 390 and 667 by 375 for scratch and scratchboost: 0 below; overlap-check 0 pairs at both sizes.
-2. Plinko and Plinko Boost at 844 by 390 and 667 by 375 (Drop 699 and 709 px): measure the stack first (kids568 pattern at each size), then the same landscape-phone rule as item 1 if the drop board and the Drop control separate into two columns. Check: 0 below at both sizes; overlap 0.
+1. (DONE in set 1509, UI-O1509-1: 0 below at both bars, overlap 0, tap under 44 px 0, clip 0) Scratch and Scratch Boost at 844 by 390 and 667 by 375 (Buy card 648 and 658 px): the tablet band's two-column rule for scratch (UI-O1494-3, a 900 by 600 pattern) extended to landscape phones 600 to 900 px wide and 430 px tall or shorter. Check: landscape-check at 844 by 390 and 667 by 375 for scratch and scratchboost: 0 below; overlap-check 0 pairs at both sizes.
+2. (DONE in set 1509, UI-O1509-2: 0 below at both bars, overlap 0) Plinko and Plinko Boost at 844 by 390 and 667 by 375 (Drop 699 and 709 px): measure the stack first (kids568 pattern at each size), then the same landscape-phone rule as item 1 if the drop board and the Drop control separate into two columns. Check: 0 below at both sizes; overlap 0.
 3. Horses and Horses Boost at 844 by 390 and 667 by 375 (Race 614 and 624 px): the same measure-then-rule step. Check: 0 below at both sizes; overlap 0.
 
 ## Queue for set 1508 (start item 1 next)

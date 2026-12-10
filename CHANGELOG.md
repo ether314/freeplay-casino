@@ -2,6 +2,20 @@
 
 - Six dice folded in the middle; each facing pair that matches pays by count and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 
+## UI lane: Plinko's Drop fits on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Plinko and Plinko Boost put the board on the left and the bet panel with Drop on the right. Drop now sits above the fold at both sizes (it was at 699 and 709px), with no overlaps.
+## Art lane: a Firebase deploy no longer uploads the art generators' master PNGs
+
+The next `firebase deploy` uploads 148 MB instead of 278 MB: 113 large master images that the art tools keep next to the game's pictures (`assets/<game>/bg-*.png`, `assets/dice/die-*.png` and the like, 130 MB) were published with every deploy and no page loads them. They are now left out in `firebase.json` (`assets/*/*.png`; the Apple touch icon stays). All 418 routes were visited on a copy of the site without them: nothing failed to load. `python3 tools/assets/hosting-png-ignore.py --check` keeps it true. Nothing was deployed.
+
+## UI lane: Scratch and Scratch Boost's Buy card fits on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Scratch and Scratch Boost put the card on the left and the Buy card panel on the right, as on a tablet. Buy card now sits above the fold at both sizes (it was at 648 and 658px), with no overlaps and no touch target under 44px.
+
+## Art lane: the Gem Breaker lobby tile on a 150 percent screen is a whole, smaller picture
+
+On a screen set to 150 percent, the Gem Breaker tile now uses a 550 pixel copy of the whole picture, instead of a 960 pixel copy that was up to 2.4 times its box. The smallest tile reads 42.9 dB (it was 39.4), the widest 43.4 (it was 45.6), and the copy is 9.6 KB on disk (it was 21.6 KB). Other screens keep their copies.
 ## Games lane: new game Run Dice and Run Dice Boost
 
 - Five dice in a row; the longest run of one face pays and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.

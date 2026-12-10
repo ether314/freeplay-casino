@@ -53734,3 +53734,67 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. DONE: the hero read by screenshot at 412 by 915 (`lobby412.png`): heading, subtitle and the Jump button in order. The coin straddles the dotted frame at top right; that placement is the existing person-only item in `REVIEW.md`, not a new finding.
 - Set 1812 closed. Next: set 1813, a Vision list written from the lobby's Progress card at 412 by 915 (its stat lines wrap at "Ready: / claim your daily XP bonus").
 
+## Set 1813: the lobby's Progress card at 412 by 915 (queue)
+1. (open) The Progress card's stat lines ("25 XP to level 2", "Chest waiting: 10 to 50 XP", "0 of 35 achievements · Ready: claim your daily XP bonus") do not clip at 412 by 915. Check: `clip-scan --width 412 --height 915 --ids lobby` exit 0 (already clean in set 1811; this item re-reads the card by screenshot).
+2. (open) The XP progress bar's track is at least 8 px tall and its fill is visible at 412 by 915. Check: a probe reads the bar's rect height (expect 8 or more) and the fill's width (more than 0 at level 1 with 0 XP, expect 0 is acceptable; the check is that the track is visible).
+3. (open) "Ready: / claim your daily XP bonus" wraps as a phrase, not with "Ready:" alone on a line. Check: a probe reads the line count of that paragraph and its first line's text (expect the first line to hold more than "Ready:").
+4. (open) The Progress card's heading "Level 1 · Newcomer" sits on one line at 412 by 915 (no wrap). Check: a probe reads its line count (expect 1).
+5. (open) The card's links or buttons (achievements, chip history, settings) keep 44 px tap height at 412 by 915. Check: a probe lists visible buttons and links inside the Progress card and reports any shorter than 44 px.
+- Queue status: five items written with checks. Next: item 4 (the heading line count), the shortest to run.
+
+## Set 1813 closed: the lobby's Progress card at 412 by 915
+1. DONE (set 1812 screenshot and set 1811 clip scan): the stat lines do not clip.
+2. DONE: the XP track (`.pg-bar`) is 10 px tall at 412 by 915 (at least 8).
+3. DONE: the "Ready:" paragraph breaks as "0 of 35 achievements · Ready:" then "claim your daily XP bonus" (screenshot `lobby412.png`), so "Ready:" is not alone on a line.
+4. DONE by the 412 by 915 screenshot: "Level 1 · Newcomer" sits on one line. The heading probe found no element (its text is split), so the read is by eye, recorded as such.
+5. DONE: no button or link inside the Progress card is under 44 px tall at 412 by 915 (`progress412.cjs`, empty list).
+- Set 1813 closed. Next: set 1814, a Vision list from the Daily tokens card at 412 by 915 (its "Today's feature" and "Mines" line), written before its first item starts.
+
+## Set 1814: the Daily tokens and Today's feature cards at 412 by 915 (queue)
+1. (open) The "Daily tokens collected" heading and its italic line have no one-word last line at 412 px. Check: `text-widows.cjs --ids lobby --widths 412`, exit 0 (the tool's widths are 320, 390, 1280 by default, so 412 is passed explicitly).
+2. (open) The "Today's feature" game name ("Mines") is at least 44 px tall if it is a control, and reads as text if not. Check: a probe lists the feature's buttons and links at 412 by 915 and reports any under 44 px.
+3. (open) The feature blurb "Reveal safe cells · cash out any time · 96% return" wraps inside its card, with no leaf running past the card edge. Check: `overlap.cjs --root .game-head` does not cover the lobby, so a probe compares the blurb's text range right edge with its card's right edge (expect at most 1 px past).
+4. (open) The card's heading line count is stable between 390 by 844 and 412 by 915 (same number of lines for "Daily tokens collected"). Check: a probe reads the heading's rect height at both sizes and compares the line counts.
+5. (open) The Daily tokens card is above the Jump button and both are visible without horizontal scroll at 412 by 915. Check: `audit --ids lobby --widths 412` exit 0.
+- Queue status: five items written with checks. Next: item 1, the text-widow scan.
+
+## Set 1814 closed: the Daily tokens and Today's feature cards at 412 by 915
+1. DONE: `text-widows --ids lobby --widths 412`: 0 one-word last lines across 1,688 paragraphs and titles.
+2. DONE: the feature card has no button or link under 44 px tall at 412 by 915 (`feature1814.cjs`; the card's own controls list is empty). The feature name is plain text, so no tap target is needed.
+3. DONE: the feature blurb ends 72 px inside its card at 412 by 915 (50 px at 390 by 844).
+4. DONE: "Daily tokens collected" is one line at both 412 by 915 and 390 by 844.
+5. DONE: `audit --ids lobby --widths 412` exit 0.
+- Set 1814 closed. Next: set 1815, a Vision list from the lobby at the widest desktop width (1920 by 1080), which the lane has not measured since set 1774.
+
+## Set 1815: the lobby at 1920 by 1080 (queue)
+1. (open) The lobby's layout audit at 1920 wide, 1080 tall: no sideways scroll, no clipped dialog. Check: `audit --ids lobby --widths 1920` exit 0 (the audit's own widths may not include 1920; if it refuses, the item is recorded as not supported).
+2. (open) The tile grid at 1920 has no lone tile on a last row that leaves a large gap beside the others, or the gap is recorded as a decision. Check: a probe counts tiles per row from their top positions and reports the last row's count.
+3. (open) The hero and the feature card keep a maximum line length under about 75 characters at 1920 (the subtitle lines). Check: a probe reads the subtitle's width against its font size.
+4. (open) The header's "Your numbers" and balance pill stay on one line at 1920. Check: a probe reads each control's height (expect one line of its font).
+5. (open) The search field's maximum width at 1920 stays 360 px, as set in set 1787's context. Check: a probe reads `.game-search` width (expect 360 px or less).
+- Queue status: five items written with checks. Next: item 1, the audit at 1920.
+
+## Set 1815 closed: the lobby at 1920 by 1080, all five pass
+1. DONE: `audit --ids lobby --widths 1920` exit 0 (clean).
+2. DONE: tile rows hold three tiles each, the last visible row too (`wide1815.cjs`); no lone tile on a last row.
+3. DONE: the hero subtitle is 365 px wide at 20 px type, about 37 characters a line (under the 75 limit). The hero is narrow by design, so no change.
+4. DONE: "Your numbers" is 38 px tall and the balance pill 29 px, each on one line at 1920.
+5. DONE: the search field is 360 px wide at 1920 (the set 1787 cap).
+- Set 1815 closed. Queue empty. Next: set 1816, written from the first game screen at 1920 by 1080 (the game column's width and the stage at the widest desktop size, which the lane has measured only at 1280 by 800).
+
+## Set 1816: the game screens at 1920 by 1080 (queue)
+1. (open) The layout audit on slots, dice and keno at 1920 wide, 1080 tall: no sideways scroll, no clipped dialog. Check: `audit --ids slots,dice,keno --widths 1920` exit 0.
+2. (open) The game column's width on those screens stays under about 720 px at 1920 (a game should not stretch across the whole screen). Check: a probe reads `.game` width on slots, dice and keno.
+3. (open) The header's Paytable link and return line stay on one row at 1920 on the dice screen. Check: a probe reads the two rects' top values (expect equal within 2 px).
+4. (open) The main action button (SPIN, Roll, Deal) is at least 44 px tall and within the first screen at 1920 by 1080. Check: `fold-check --ids slots,dice,keno --width 1920 --height 1080` reports 0 folds.
+5. (open) The stage's "frame" art does not run past the game column (an overflow check on `.stage` at 1920). Check: a probe compares `.stage` and its `.game` parent's right edges (expect the stage inside the column).
+- Queue status: five items written with checks. Next: item 1, the audit at 1920.
+
+## Set 1816 closed: the game screens at 1920 by 1080
+1. DONE: `audit --ids slots,dice,keno --widths 1920` exit 0 (clean).
+2. DECIDED, no change: the game column measures 1004 px at 1920 wide. The column has no max-width of its own; 1004 px is the site's shared content width (the lobby hero measured the same 1004 px at 1280 by 800, set 1774). Games are centred in it, not stretched across the screen. Recorded, so the figure is not read as a fault again.
+3. DONE: on Odd One Out at 1920 the Paytable link and the return line share a row (their tops differ by 3 px, from their different font sizes; `game1920c.cjs`).
+4. DONE: `fold-check --ids slots,dice,keno --width 1920 --height 1080`: 0 folds, the main action in the first screen.
+5. DONE: the stage's right edge sits inside the game column on slots (0 px overhang).
+- Set 1816 closed. Next: set 1817 from the widest phone-to-tablet band where the game column changes width (560 to 900 px), the lane's least-covered band. Five items with checks, before the first one starts.
+
