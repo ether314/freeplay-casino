@@ -291,7 +291,7 @@
 .pr-face[data-set='fairgleam'] { --ornp: polygon(15% 5%, 85% 5%, 85% 95%, 50% 62%, 15% 95%); --ornc: #1f8f8a; }
 .pr-face[data-set='glasshouse'] { --ornp: polygon(54% 97%, 56% 81%, 90% 67%, 58% 63%, 96% 47%, 58% 44%, 87% 26%, 55% 24%, 50% 1%, 45% 24%, 13% 26%, 42% 44%, 4% 47%, 42% 63%, 10% 67%, 44% 81%, 46% 97%); --ornc: #1f8a5c; }
 .pr-face[data-set='rainshrine'] { --ornp: polygon(80% 6%, 75% 33%, 61% 60%, 39% 80%, 6% 94%, 19% 64%, 34% 37%, 55% 17%); --ornc: #b8322e; }
-.pr-face[data-set='archivale'] { --ornp: polygon(4% 94%, 32% 83%, 62% 79%, 63% 63%, 77% 64%, 90% 44%, 96% 6%, 73% 18%, 51% 18%, 47% 33%, 31% 29%, 15% 61%); --ornc: #c9a24a; }
+.pr-face[data-set='archivale'] { --ornp: polygon(7% 94%, 29% 72%, 45% 71%, 63% 71%, 65% 58%, 76% 57%, 85% 40%, 96% 6%, 73% 16%, 54% 17%, 51% 30%, 35% 30%, 29% 53%, 26% 69%, 4% 92%); --ornc: #c9a24a; }
 .pr-face .pr-orb { left: 84.7%; top: 5.13%; width: 7.5cqw; height: 7.5cqw; border-radius: 50%; background: var(--oimg, none) center / contain no-repeat, radial-gradient(circle at 35% 30%, #fff, var(--e1) 25%, var(--e2) 65%, var(--e3)); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
 .e-ember .pr-orb { --oimg: url('../assets/packrip/orb-ember.webp'); } .e-aurum .pr-orb { --oimg: url('../assets/packrip/orb-aurum.webp'); } .e-grove .pr-orb { --oimg: url('../assets/packrip/orb-grove.webp'); }
 .e-gale .pr-orb { --oimg: url('../assets/packrip/orb-gale.webp'); } .e-tide .pr-orb { --oimg: url('../assets/packrip/orb-tide.webp'); } .e-umbra .pr-orb { --oimg: url('../assets/packrip/orb-umbra.webp'); }

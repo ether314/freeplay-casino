@@ -38,7 +38,7 @@
 (define (back-quill image layer x y a len w c1 c2)
   (let* ((ca (cos a)) (sa (sin a)) (k (* len 0.5)))
     (define (pt p s) (let ((u (* (car p) k s)) (v (* (cadr p) w 0.5 s))) (list (+ x (* u ca) (- (* v sa))) (+ y (* u sa) (* v ca)))))
-    (define (qw s c) (fill-poly image layer (apply append (map (lambda (p) (pt p s)) '((-0.98 0.0) (-0.55 0.18) (-0.18 0.46) (0.0 0.3) (0.14 0.47) (0.5 0.38) (0.98 0.04) (0.6 -0.08) (0.36 -0.32) (0.16 -0.2) (0.02 -0.42) (-0.5 -0.24)))) c))
+    (define (qw s c) (fill-poly image layer (apply append (map (lambda (p) (pt p s)) '((-1.0 0.08) (-0.5 0.08) (-0.3 0.2) (-0.1 0.4) (0.06 0.28) (0.2 0.4) (0.5 0.3) (1.0 0.08) (0.62 -0.08) (0.4 -0.3) (0.22 -0.2) (0.04 -0.38) (-0.28 -0.18) (-0.5 -0.08) (-1.0 -0.08)))) c))
     (qw 1.0 c1)
     (qw 0.5 c2)))
 
