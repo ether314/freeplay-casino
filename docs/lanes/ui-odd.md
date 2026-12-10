@@ -7425,3 +7425,9 @@ The queue has no unblocked item. Five new items, each with its check:
 - audit.cjs contrast on bridgehands and bridgehandsboost: clean, 4 screens at 390 and 1280 px (exit 0). audit.cjs keyboard (set 1417): clean.
 - Vision 9 is done for the current routes. It runs again on any new route (item 7).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1419 (2026-12-10): Vision 8 and 10, the newest routes at 360 by 800 and the lobby tiles at 360 (no code change)
+- audit.cjs at 360 by 800 on bridgehands and bridgehandsboost: clean. tap-size at 360 by 800: no targets under 44 px on either route.
+- Lobby tile clip at 360: 381 tiles, 0 clipped, sideways 0.
+- Vision 8 and 10 are done for the current routes; both run again on any new route or tile (items 7 and 10).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
