@@ -6040,3 +6040,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Structural: the pick grid draws its own full-width frame, so a column split needs a change to the frame in pickbox.js or its CSS, which is the games lane's. Logged for the games lane in cross-lane notes.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vision item 1 (the stage rule) or a fresh set of Vision items, written into this file from the lane goal.
+
+## Set 1286 (2026-12-10): the Calm/Wild row on Switch Grid and Zigzag is wholly on screen
+- Rule UI-O1286-1: the board drawn at 80% in this size on both routes (base classes; boosts share them). The board set the height of the row above the Calm/Wild row, so the row sat at 315 px (Switch Grid) and 312 px (Zigzag), partly below the fold. Now it is at 276 to 320 and 274 to 318 px: wholly visible. Deal stays on screen.
+- Measured: landscape check at 568 by 320 for the four routes (both variants): main action below the viewport 0; sideways 0. Audit at 320 and 390 clean.
+- The two trade-offs recorded in sets 1283 and 1284 are closed for the Calm/Wild row; the message under the board stays below the fold (feedback text).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: fresh Vision items (set 1287).

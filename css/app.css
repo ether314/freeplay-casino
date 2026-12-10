@@ -2379,3 +2379,9 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.zigzag) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.zigzag) .bet-line > .dice-bet-tools, body .game:is(.zigzag) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1286-1: the Calm/Wild row (the games lane's risk row) under the bet panel on Switch Grid and Zigzag at 568 by 320. The board sets the height of the row above, so the row started at 315 px and was partly below the fold. Draw the board at 80% in this size (its tiles or bars keep their proportions), so the row sits at about 274 px and is wholly visible. The base classes are named; boosts share them. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.switchgrid) > .sg-board { zoom: 0.8; }
+  body .game:is(.zigzag) > .zz-board { zoom: 0.8; }
+}

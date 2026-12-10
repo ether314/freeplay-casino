@@ -1,3 +1,7 @@
+## UI lane: the Calm or Wild row on Switch Grid and Zigzag is wholly on screen at 568 by 320
+
+The board is drawn a little smaller in that size, so the row under the bet panel fits on the screen beside Deal. The routes below 320 px are unchanged.
+
 ## UI lane: Deal on Zigzag and its boost is on screen on a phone held sideways at 568 by 320
 
 The board sits on the left and the bet panel at the top of the right column, so Deal fits on the screen. The message moves under the board. The routes below 320 px go from 22 to 20.

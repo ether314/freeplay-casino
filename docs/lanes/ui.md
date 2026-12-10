@@ -51498,3 +51498,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1903. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1904. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1902.
+
+## Set 1545 (items 1902 and 1903 done; the rolling 533 px sweep of the route list is complete)
+- weekly figure: not visible. five-hour figure: not visible
+- The rolling 533 px sweep (sets 1737 to 1544) covered the whole `audit.cjs list` order, 332 routes, in groups of six. The last two routes, `arcade` and `play-money`, are non-game pages; they are checked here.
+- Item 1902: `audit.cjs --ids arcade,play-money --widths 533`: AUDIT clean (2 game screens and the lobby), exit 0.
+- Item 1903: `text-widows.cjs --widths 533 --ids arcade,play-money`: 703 measured, 0 one-word last lines, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next Vision items (the sweep is done, so the next sets take a new width or a new check):
+  1904. Vision: the same rolling sweep at 1024 px, in groups of six, starting from the top of `audit.cjs list`: `audit.cjs --ids <six> --widths 1024`. Check: AUDIT clean in each group, exit 0; the groups done recorded by their first id.
+  1905. Vision: `text-widows.cjs --widths 1024` on the same groups as 1904. Check: 0 one-word last lines, exit 0.
+  1906. Vision: `dot-start.cjs --widths 1024` on the same groups as 1904. Check: 0 findings, exit 0.
+- Start: queue item 1904 (the first group at 1024 px: slots, gem3d, vaultrush, blackjack, blackjackboost, diceclimb).
