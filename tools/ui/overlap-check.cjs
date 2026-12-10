@@ -78,7 +78,9 @@ const MEASURE = () => {
     return r.width > 2 && r.height > 2;
   });
   const label = (e) => ((e.getAttribute('aria-label') || e.textContent || e.id || e.className || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 40));
-  const pairs = [];
+  // set 1607: the parent's class is printed with a pair in --json, so a pair can be traced to its element
+  const where = (e) => (e.closest('[class]') && e.parentElement ? (e.parentElement.tagName + '.' + String(e.parentElement.className).split(' ')[0]) : e.tagName);
+  const pairs = [], parentsOut = [];
   for (let i = 0; i < els.length; i++) {
     for (let j = i + 1; j < els.length; j++) {
       const a = els[i], b = els[j];
@@ -86,10 +88,10 @@ const MEASURE = () => {
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
       const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
       const oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
-      if (ox > 2 && oy > 2) pairs.push(`${label(a)} | ${label(b)} (${Math.round(ox)} by ${Math.round(oy)} px)`);
+      if (ox > 2 && oy > 2) { pairs.push(`${label(a)} | ${label(b)} (${Math.round(ox)} by ${Math.round(oy)} px)`); parentsOut.push([where(a), where(b)]); }
     }
   }
-  return { controls: els.length, pairs, covered };
+  return { controls: els.length, pairs, covered, parents: parentsOut };
 };
 
 (async () => {
@@ -105,10 +107,10 @@ const MEASURE = () => {
     const res = await pg.evaluate(MEASURE);
     controls += res.controls;
     covered += res.covered;
-    for (const p of res.pairs) {
+    for (const [pi, p] of res.pairs.entries()) {
       const label = p.replace(/ \(\d+ by \d+ px\)$/, '');
       // set 1590: a count in parentheses ("This week (4)") is matched as "(N)", so a week's new count does not turn a known pair into a finding
-      rows.push({ route: id || 'lobby', pair: label, known: false });
+      rows.push({ route: id || 'lobby', pair: label, known: false, parents: res.parents[pi] });
       if ((KNOWN_OVERLAPS[`${WIDTH}x${HEIGHT}`]?.[id] || []).some((k) => k.replace(/\(\d+\)/g, '(N)') === label.replace(/\(\d+\)/g, '(N)'))) { knownCount++; rows[rows.length - 1].known = true; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
       overlaps++; console.log(`OVERLAP ${(id || 'lobby').padEnd(20)} ${p}`);
     }
