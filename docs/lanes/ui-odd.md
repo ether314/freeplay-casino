@@ -8860,7 +8860,7 @@ The queue has no unblocked item. Five new items, each with its check:
 
 ## Queue for set 1512 (start item 1 next; the four board games' overlaps at 844 by 390, all pre-existing)
 1. (DONE in set 1512, UI-O1512-1: 0 pairs at 844 by 390 and 667 by 375, 0 folds, tap 0, clip 0) Roulette and Roulette Boost at 844 by 390 (16 pairs each: chips over the number tiles, Undo over Clear): measure the bet area's stack, then a landscape-band layout that keeps each chip and tool button off its neighbours. Check: overlap-check 0 pairs at 844 by 390 on roulette and roulette boost; tap-size 0 under 44 px.
-2. Pick Three and Pick Three Boost at 844 by 390 (20 pairs each). Check: as item 1.
+2. (DONE in set 1512, UI-O1512-2: 0 pairs at 844 by 390, 0 folds, tap 0) Pick Three and Pick Three Boost at 844 by 390 (20 pairs each). Check: as item 1.
 3. Sic Bo, Sic Bo Boost, Keno and Keno Boost at 844 by 390 (16, 16, 10, 10 pairs). Check: as item 1, then the overlap census on half A at 844 by 390 with 0 pairs.
 
 ## Queue for set 1511 (start item 1 next; the three remaining landscape-bar folds)

@@ -1,3 +1,7 @@
+## UI lane: Pick Three's bet panel no longer covers the picks on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Pick Three and Pick Three Boost put the bet panel beside the number picks, not over them. The overlaps were 20 pairs per route at 844 by 390; there are now none.
+
 ## UI lane: Roulette's bet panel no longer covers the table on a landscape phone
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Roulette and Roulette Boost put the bet panel beside the table, not over it, so the chips and tools no longer overlap the number tiles. The overlaps were 16 pairs per route at 844 by 390; there are now none, and Spin is on screen.
