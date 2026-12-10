@@ -198,6 +198,8 @@ const GAMES = [
   { id: 'ladderclimbboost', name: 'Ladder Climb Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five rails, six levels · the far rail pays 5.27× · 102% return', mod: lazy('./games/ladderclimb-boost.js'), art: gameArt.artLadderClimb },
   { id: 'chainreact', name: 'Chain Reaction', cat: 'table', badge: 'NEW', blurb: 'Eight colored cells · runs of three pop and the gap closes · the bigger the chain, the more it pays · 96% return', mod: lazy('./games/chainreact.js'), art: gameArt.artChainReact },
   { id: 'chainreactboost', name: 'Chain Reaction Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · eight colored cells · a clean sweep pays 43.62× · 102% return', mod: lazy('./games/chainreact-boost.js'), art: gameArt.artChainReact },
+  { id: 'waterjugs', name: 'Water Jugs', cat: 'table', badge: 'NEW', blurb: 'A 3-unit and a 5-unit jug, six random moves · the water left pays · 96% return', mod: lazy('./games/waterjugs.js'), art: gameArt.artWaterJugs },
+  { id: 'waterjugsboost', name: 'Water Jugs Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 3-unit and a 5-unit jug · a rare total pays 158.66× · 102% return', mod: lazy('./games/waterjugs-boost.js'), art: gameArt.artWaterJugs },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -377,8 +379,8 @@ const GAMES = [
   { id: 'threecolorboost', name: 'Three of a Color Boost', cat: 'bonus', blurb: 'Player-favored · three cards · all one color pays 3.34× · 102% return', mod: lazy('./games/threecolor-boost.js'), art: gameArt.artThreeOfColor },
   { id: 'firsttail', name: 'First Tail', cat: 'table', blurb: 'Pick the flip of the first tail · up to six coins · 96% return', mod: lazy('./games/firsttail.js'), art: gameArt.artFirstTail },
   { id: 'firsttailboost', name: 'First Tail Boost', cat: 'bonus', blurb: 'Player-favored · pick the flip of the first tail · 102% return', mod: lazy('./games/firsttail-boost.js'), art: gameArt.artFirstTail },
-  { id: 'coinpattern', name: 'Coin Pattern', cat: 'table', blurb: 'Pick a pattern of three coins in order · 96% return', mod: lazy('./games/coinpattern.js'), art: lobby.artCoinMatch3 },
-  { id: 'coinpatternboost', name: 'Coin Pattern Boost', cat: 'bonus', blurb: 'Player-favored · pick a pattern of three coins · 102% return', mod: lazy('./games/coinpattern-boost.js'), art: lobby.artCoinMatch3 },
+  { id: 'coinpattern', name: 'Coin Pattern', cat: 'table', blurb: 'Pick a pattern of three coins in order · 96% return', mod: lazy('./games/coinpattern.js'), art: gameArt.artCoinPattern },
+  { id: 'coinpatternboost', name: 'Coin Pattern Boost', cat: 'bonus', blurb: 'Player-favored · pick a pattern of three coins · 102% return', mod: lazy('./games/coinpattern-boost.js'), art: gameArt.artCoinPattern },
   { id: 'walk', name: 'Random Walk', cat: 'table', blurb: 'Three steps of plus or minus one · predict where you end · 96% return', mod: lazy('./games/walk.js'), art: gameArt.artRandomWalk },
   { id: 'walkboost', name: 'Random Walk Boost', cat: 'bonus', blurb: 'Player-favored · three steps · predict where you end · 102% return', mod: lazy('./games/walk-boost.js'), art: gameArt.artRandomWalk },
   { id: 'wheel', name: 'Lucky Wheel', cat: 'bonus', blurb: 'Player-favored · 102% return · one spin', mod: lazy('./games/wheel.js'), art: lobby.artWheel },
@@ -594,6 +596,8 @@ TRACK_FOR.ladderclimb = 'lounge';
 TRACK_FOR.ladderclimbboost = 'lounge';
 TRACK_FOR.chainreact = 'lounge';
 TRACK_FOR.chainreactboost = 'lounge';
+TRACK_FOR.waterjugs = 'lounge';
+TRACK_FOR.waterjugsboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

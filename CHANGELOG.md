@@ -1,6 +1,20 @@
+## Games lane: new game Water Jugs and Water Jugs Boost
+
+A 3-unit jug and a 5-unit jug start empty and six random moves are drawn: fill a jug, empty a jug, or pour one into the other. The total water left in the two jugs pays; totals of 1 and 7 are very rare, and 4 cannot happen in six moves. 96.0000% exact over all 46,656 lists of moves (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the jugs end empty or full). The simulator checks the totals against a dynamic program over the 24 jug states.
+## Art lane: sharper Gem Rush reels on a 3x phone held sideways
+
+On a large phone held sideways at three times screen scaling (an iPhone Pro Max at 932 by 430), the Gem Rush diamond and crown on the reels were a little soft (about 40 dB of a 41 dB target). They are now drawn from the sharpest picture at every scaling up to 3x, and the win glow pictures too. Nothing about size or layout changed.
+
+## Art lane: Coin Pattern shows an ordered pattern
+
+The lobby picture of Coin Pattern and Coin Pattern Boost is now three coins in order, tail, heads, tail, with an arrow, not three identical coins. The game itself is unchanged.
 ## UI lane: Plinko's Drop button is above the fold on a phone 568 px tall
 
 On a phone up to 600 px tall, the Plinko board is 160 px wide, the empty history row takes no room and the caption is smaller, so Drop is in view at 320 by 568 (it was 642 px down). The chips keep their 44 px tap target.
+
+## UI lane: Pack Rip's set rack no longer runs together on a phone held sideways
+
+At 568 by 320, the set codes on the side of Pack Rip are spaced so none overlaps the next. The codes stay readable; they are shorter at that height only.
 
 ## Art lane: Plinko shows its board
 

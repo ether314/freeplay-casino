@@ -10,6 +10,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const HEIGHT = Number((process.argv.includes('--height') && process.argv[process.argv.indexOf('--height') + 1]) || 844);
 const WIDTH = Number((process.argv.includes('--width') && process.argv[process.argv.indexOf('--width') + 1]) || 390);
+// --seed-recent (set 1682): the lobby's Recently played chips render, as in overlap-check.
 const BELOW = Number((process.argv.includes('--below') && process.argv[process.argv.indexOf('--below') + 1]) || 11);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, r) => {
@@ -72,6 +73,8 @@ const SMALL = `((below) => {
       const id = ids[next++];
       const ctx = await b.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
       const pg = await ctx.newPage();
+      // set 1682: --seed-recent stores four game ids in freeplay.recent before each page's scripts run, so the lobby's Recently played chips render.
+      if (process.argv.includes('--seed-recent')) await ctx.addInitScript(() => { try { localStorage.setItem('freeplay.recent', JSON.stringify(['packrip', 'keno', 'dice', 'slots'])); } catch (e) { /* private window */ } });
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
       // UI-L486-1: 1.2 s, not 0.4 s. The 3D wheel replaces the 2D one after the page loads; at 0.4 s, under six workers, the 2D labels
       // (9.2 units) were still drawn and were counted (the roulette and rouletteboost counts)
