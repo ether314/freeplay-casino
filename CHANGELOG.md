@@ -1,3 +1,14 @@
+## Art lane: the Keno backdrop's lottery balls are soft glowing balls, not a jagged pale smear
+
+Behind the Keno board (and on the lobby's Keno tile) the glass cage's balls were flat pastel discs with saw-toothed edges, which showed as a pale smear behind a few numbers on a phone. They are now soft, slightly dimmer balls with smooth edges, the numbers read the same, and the Keno page loads less: the board's picture on a 3x phone is 36 KB (was 62 KB), and the whole set of Keno backdrops is 27 percent smaller. The step is `python3 tools/assets/keno-balls-soften.py`, run on the Blender masters.
+
+## Art lane: the Gem Breaker lobby tile's 2x copy is a whole, smaller picture
+
+On a double-density screen the Gem Breaker lobby tile now uses an 840 pixel copy of the whole picture, instead of a 1200 pixel copy about twice its box. It reads 44.7 dB or better at every phone tile width (the old copy read 45.1 to 46.0), and it is drawn on fewer pixels. The copy is 18 KB on disk. The 1x and 1.25x screens keep their copies.
+
+## Games lane: new game Low Card Drop and Low Card Drop Boost
+
+- Five dice; the lowest face shown pays and the lowest dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: the Pack Rip set rack loads a copy of each pack picture that fits its chip
 
 The nine small pack pictures beside the pack on Pack Rip were 200 px files (9 to 13 KB each, 95 KB together, more than half of the page) drawn 18 px wide, and they read soft on a 2x or 3x screen. Each set's pack now has 24, 48 and 72 px copies, and a phone or laptop takes the one for its screen density (the 200 px copy stays for the densest screens). The chips look sharper, and the page loads 89 KB on a 1x screen (was 171), 116 KB at 2x and 152 KB at 3x. A new check, `python3 tools/assets/packrip-thumbs.py --check`, keeps every copy at 42 dB or better against the full picture, and is part of `tools/lane/art-checks.sh`.
@@ -9,9 +20,9 @@ On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 56
 
 On a desktop screen set to 125 percent, the Gem Breaker tile now uses a copy cut to its own shape (494 pixels wide) instead of a copy about 2.4 times its box. The picture reads the same (42.5 dB or better at the desktop tile sizes). Phones keep their own copy, so nothing changes there.
 
-## Art lane: the Mines lobby tile's 2x copy is cut to its own box
+## Art lane: the Mines lobby tile's 2x copy is a sharper, full picture
 
-On a double-density screen the Mines lobby tile now uses a 784 pixel copy cut to the tile's shape, instead of a copy up to 2.1 times its box. The picture is the same. The 1x screens keep their previous copy.
+On a double-density screen the Mines lobby tile now uses a 960 pixel copy of the whole picture, which reads 43 dB or better at every phone tile width (the previous 1200 copy read 42 to 43.6). The tile shows more of the picture's detail on phones, and the copy is a little larger on disk (39 KB against 17 KB). The 1x screens keep their copy.
 
 ## UI lane: the gem and coin games' Launch and Drop fit on a short landscape phone
 

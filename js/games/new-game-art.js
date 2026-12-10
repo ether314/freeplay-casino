@@ -1299,3 +1299,17 @@ export const artPairingDice = () => {
   });
   return frame('pairdice', ...out);
 };
+
+export const artLowDrop = () => {
+  // five dice 4 6 2 5 3: the lowest (the 2) outlined gold
+  const out = [];
+  const faces = [4, 6, 2, 5, 3];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    const low = i === 2;
+    out.push(el('rect', { x, y: low ? 66 : 50, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: low ? GOLD : '#7a6a90', 'stroke-width': low ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: (low ? 66 : 50) + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('lowdrop', ...out);
+};
