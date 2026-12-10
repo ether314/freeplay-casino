@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reel background loads 76 KB less on a phone held sideways at 2x
+
+On a phone held sideways (601 to 900 px wide, 430 px high or less) at 1.5x to 3x, the velvet behind the reels now loads its 26 KB copy instead of the 102 KB one: the reel window is smaller there than the width suggests, and the smaller copy reads 41 to 44 dB of a 41 dB target. A new check, `tools/playtest/machine-bg-draws.cjs`, reads the machine's background pictures at each window and density.
+
 ## Art lane: the Crown Wild Triple picture shows a cherry
 
 The Boost pays three cherries, but the picture showed a gem on the right reel. It now shows the game's cherry symbol there, beside the 7 and the wild crown. The plain Crown Wild Triple shares the picture.
