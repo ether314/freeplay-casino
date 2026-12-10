@@ -52247,3 +52247,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Lobby chips at 568 by 320 (landscape): `overlap-check --ids lobby --width 568 --height 320 --seed-recent`. Check: 0 overlapping pairs.
 5. Plinko at 1280 by 800 (the desktop board after the 600 px rule): `fold-check --ids plinko --width 1280 --height 800` and `overlap-check --ids plinko --width 1280 --height 800`. Check: 0 folds and 0 pairs.
 - Queue status (set 1682): none done. Start: item 1.
+- set 1682 item 1 (seeded lobby small-text and contrast): `--seed-recent` added to `tools/ui/small-text.cjs` and `tools/ui/audit.cjs` (an init script per page, the same four ids as overlap-check). Results: small text under 11 px on the lobby at 320, with the seed and without: none. Contrast on the lobby at 320 with the seed: clean (1 screen). The seed reaches the chips through the same storage key the overlap check proved (384 controls against 380); the contrast run does not print a control count, so the chips' own contrast is covered by the collector, not counted separately.
+- Queue status (set 1682): item 1 done. Next: item 2 (Pack Rip rack at 568 by 320).
