@@ -56,8 +56,18 @@ const MEASURE = `(() => {
   const boardCell = !btn && !tile ? [...document.querySelectorAll('.gw-cell, .pen-zone')].filter(vis).pop() : null;
   const stage = [...document.querySelectorAll('.ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt')].find(vis);
   // the gap is to whatever sits directly above the stage: the game header, or a pick row between them
-  let above = stage ? stage.previousElementSibling : null;
-  while (above && !vis(above)) above = above.previousElementSibling;
+  // by position, not DOM order: a reordered screen (a flex column with CSS order, sets 1666 and 1667) puts the bet bar
+  // between the header and the stage, and the nearest element above the stage is the one whose bottom is lowest
+  // among those that end at or above the stage's top
+  let above = null;
+  if (stage && stage.parentElement) {
+    const top = stage.getBoundingClientRect().top;
+    for (const el of stage.parentElement.children) {
+      if (el === stage || !vis(el)) continue;
+      const b = el.getBoundingClientRect().bottom;
+      if (b <= top + 1 && (!above || b > above.getBoundingClientRect().bottom)) above = el;
+    }
+  }
   return {
     button: btn ? { label: btn.textContent.trim(), bottom: Math.round(btn.getBoundingClientRect().bottom) } : pageCtl ? { label: 'page: first control', bottom: Math.round(pageCtl.getBoundingClientRect().bottom) } : boardCell ? { label: 'board: last cell', bottom: Math.round(boardCell.getBoundingClientRect().bottom) } : tile ? { label: 'tile: ' + tile.textContent.trim().slice(0, 20), bottom: Math.round(tile.getBoundingClientRect().bottom) } : null,
     hero: (() => { const hc = [...document.querySelectorAll('.hero-card')].find(vis); return hc ? Math.round(hc.getBoundingClientRect().bottom) : null; })(),
