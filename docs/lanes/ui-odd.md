@@ -7,6 +7,7 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 ## Blocked
 
+- Parked (2026-12-10, set 1423): the games lane's two-column card template (Bridge Hands, Lantern Row, Rope Knots; Deal bottom 408 to 425 px at 568 by 320, the same `.bj-panel` and chips). The two attempts in the Bridge Hands entry apply to the whole family, so it is parked as one item: decided scroll at 568 by 320. Unblock: a bet-line restack in the games lane's card CSS (logged in `docs/lanes/cross-lane.md`).
 - Tried (2026-12-10, sets 1415, 1417 to 1420; parked): Bridge Hands and Bridge Hands Boost at 568 by 320, Deal 88 to 105 px below the fold. Attempt 1 (zoom the bet panel 0.75 and the board 0.85, app.css): fits (0 below, 0 overlap), but 7 chips and buttons per route drop to 33 to 36 px (baseline 0 under 44 px). Attempt 2 (board only, zoom 0.7): Deal does not move (408 px), because the bet panel is the height driver. Evidence: tap-size, landscape-check and overlap-check, set 1415. Set 1420 analysed the games lane's own landscape grid: a wider column still leaves the panel's bottom near 364 px. Parked by the two-attempt rule. Unblock: a bet-line restack in `css/bridgehands.css` (games lane, logged in `docs/lanes/cross-lane.md`). Re-checked on 2026-12-10 after the cross-session request to make the change: the same two attempts are the record, so the item stays parked.
 - Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
 
@@ -7457,4 +7458,23 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1422 (2026-12-10): focus-ring contrast on the Bridge Hands routes (clean, no code change)
 - focus-contrast.cjs at 390 by 844 and 568 by 320 on bridgehands and bridgehandsboost: 0 of 36 focused controls under 3:1 at each size (exit 0).
 - Vision 7 (keyboard and contrast on the newest routes) now also covers focus-ring contrast for them.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1423 (2026-12-10): the queued sweeps on the merged tree (36 commits since set 1415; new routes lanternrow, ropeknots)
+- landscape-check 568 by 320: 385 screens, sideways 0, main action below 7: bridgehands, bridgehandsboost, lanternrow, lanternrowboost, ropeknots, ropeknotsboost (Deal 408 to 425 px, the family decision above) and lottery (Draw 661 px, decided).
+- landscape-check 667 by 375: 385 screens, sideways 0, main action below 1: lottery (decided).
+- fold-check 412 by 915: lottery only (Draw 924 px, decided).
+- New routes at phone widths: audit at 320 and 390 clean (4 screens); tap-size at 390 by 844: 0 under 44 px; focus-return at 390: exit 0; overlap-check at 568 by 320: 0 pairs (72 controls).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1423, 2026-12-10)
+1. Done in set 1423: the 568 by 320 and 667 by 375 sweeps. Next: after the next merge that changes js or css.
+2. Done in set 1423: the 412 by 915 fold check (Lottery only).
+3. The Pack Rip stage height (UI-O1409-1): re-measure after the next merge. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after the next merge. Check: exit 0 at each width.
+5. Newest routes (lanternrow, ropeknots, bridgehands and their boost forms): done in set 1423 at 320 and 390 and 568 by 320; repeat on any new route.
+6. Lobby tile clip at 360 px after any tile change. Check: clip count 0.
+7. Keyboard and contrast on the newest routes. Check: both clean (Bridge Hands done in set 1422; card family to run next).
+8. The card family's bet-line restack (games lane). Check: landscape-check 0 below at 568 by 320, tap-size 0 under 44 px, overlap-check 0 new pairs. Waits on the games lane.
+- Next: run item 7 on the card family (keyboard and contrast on lanternrow and ropeknots).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
