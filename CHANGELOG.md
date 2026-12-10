@@ -1,3 +1,7 @@
+## Art lane: 26 leftover Keno, Mines, Gem Swap, Whack, Stack, Stadium, Breaker and Table backdrop files removed
+
+Twenty-six backdrop pictures (396 KB) from before each game's pictures were cut to its own sizes were still in the site folder and no page used them; they are gone. Every one of the 420 routes was visited afterwards and nothing failed to load. The backdrop size table (`tools/assets/backdrop-boxes.json`) lost 7 rules that no longer matched anything.
+
 ## Art lane: a Firebase deploy no longer uploads the art generators' master PNGs
 
 The next `firebase deploy` uploads 148 MB instead of 278 MB: 113 large master images that the art tools keep next to the game's pictures (`assets/<game>/bg-*.png`, `assets/dice/die-*.png` and the like, 130 MB) were published with every deploy and no page loads them. They are now left out in `firebase.json` (`assets/*/*.png`; the Apple touch icon stays). All 418 routes were visited on a copy of the site without them: nothing failed to load. `python3 tools/assets/hosting-png-ignore.py --check` keeps it true. Nothing was deployed.
