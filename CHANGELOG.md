@@ -1,3 +1,10 @@
+## Art lane: Plinko shows its board
+
+The lobby picture of Plinko and Plinko Boost is now a peg board with a falling ball and nine bins, to match "nine bins". It showed a coin in bubbles. The game itself is unchanged.
+## UI lane: Plinko's Drop button is above the fold on a phone 664 px tall
+
+On a phone up to 700 px tall, the Plinko board is narrower, with tighter gaps and smaller chips, so Drop is in view at 390 by 664. Before, it was 799 px down. Phones 568 px tall still show it below the fold.
+
 ## Games lane: new game Chain Reaction and Chain Reaction Boost
 
 Eight colored cells are drawn in a row. Every run of three or more equal cells pops, the cells either side close up, and the game repeats until no run is left, so one pop can set off the next. The number of cells popped pays, and a clean sweep of all eight is the rarest result. 96.0000% exact over all 6,561 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when nothing or just 3 cells pop). The simulator pops every row a second way with a regular expression.

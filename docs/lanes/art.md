@@ -14840,7 +14840,60 @@ QUEUE 38 (written 2026-12-10, each item names its check):
 - (b) Tide Pools at 2x: the pools must read as pools in the copy's terms. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 38, written 2026-12-10): (a) Dice Race tile at 2x.
+- (a) DONE, no change (2026-12-10): Dice Race at 2x shows two dice above two lanes with a chequered finish ("first to 10").
+- (b) DONE, no change (2026-12-10): Tide Pools at 2x shows six columns with blue water in the dips ("rain fills the dips").
+- (c) Not needed: no picture changed in queue 38.
+
+QUEUE 39 (written 2026-12-10, each item names its check):
+- (a) Vision: Dice Race's dice sit above the lanes, not on them. Decide whether to lower the dice onto the lanes; if so, change only the picture and check at 2x. Check: tile read at 2x, decision recorded.
+- (b) Vision: the Keno tile (queue 37 a) shows a 4 by 3 grid while the copy says 80 numbers. Decide whether a grid of 80 small cells reads; if not, leave it, since a sample grid is the picture's convention. Check: tile read at 390, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DECIDED, no change (2026-12-10): Dice Race's dice sit above the two lanes. The lanes and the chequered finish still read as a race at 2x, and moving the dice would change a shipped picture for no gain in reading. Rejected alternative: lower the dice onto the lanes.
+- (b) DECIDED, no change (2026-12-10): Keno shows a sample grid, not 80 cells. A grid of 80 small cells would not read at phone width; a sample grid with the picks lit is the picture's convention. Rejected alternative: draw all 80.
+
+QUEUE 40 (written 2026-12-10, each item names its check):
+- (a) Scratch Card at 2x: the scratch cover and the revealed symbols must read as a scratch card. Check: tile read at 2x, decision recorded.
+- (b) Plinko at 2x: the pegs and the falling ball must read as a plinko board. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Scratch Card at 2x shows a card of six symbols with a WILD crown, fitting "scratch three of a kind".
+- (b) DONE (2026-12-10): Plinko at 2x showed a coin in bubbles, with no peg board or bins, against "nine bins". Added `artPlinko` in `js/games/new-game-art.js` (a peg board, a falling ball, nine bins with the centre one gold), wired for plinko and plinkoboost in `js/main.js`. The old `lobby.artPlinko` in `js/lobby.js` (ui lane) is left unused by these tiles. Audit clean at 320 and 390.
+- (c) DONE (2026-12-10): picture-gap after the Plinko change: exit 0, 101 of 366 routes, none under 10 px.
+
+QUEUE 41 (written 2026-12-10, each item names its check):
+- (a) Vision: Scratch Card has no scratch cover (a silvered layer). The copy does not promise one; decide whether to add it. Check: tile read at 2x, decision recorded.
+- (b) Vision: Plinko's peg rows are cramped under the ball at 2x. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DECIDED, no change (2026-12-10): Scratch Card shows the revealed symbols, not a scratch cover. The copy ("scratch three of a kind") does not promise a cover, and the picture reads as a scratch card. Rejected alternative: add a silver cover.
+- (b) DONE, no change (2026-12-10): Plinko's pegs read as a board at 2x with the ball above the bins.
+
+QUEUE 42 (written 2026-12-10, each item names its check):
+- (a) Vision: Wheel-style tiles still on the lobby's shared art (lobby.artWheel). Count the tiles that use it now (grep) and read one at 390. Check: count recorded, tile read at 390, decision recorded.
+- (b) Vision: Dice Race's dice above the lanes (queue 39 a): no change. Nothing to do.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): only one tile still uses `lobby.artWheel`: Lucky Wheel (the wheel was split for Compass Pick, Orbit Match and Ring Echo earlier). Its picture is a coloured wheel at 2x, fitting "one spin".
+- (b) Nothing to do (2026-12-10).
+- (c) Not needed: no picture changed in queue 42.
+
+QUEUE 43 (written 2026-12-10, each item names its check):
+- (a) Vision: Lucky Wheel's wheel has no pointer. Decide whether a pointer helps the copy ("one spin"). Check: tile read at 2x, decision recorded.
+- (b) Vision: Quick Draw's disc (queue 32 a) and the Lucky Wheel share a green-and-gold look. Check: the two tiles read side by side at 2x; decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DECIDED, no change (2026-12-10): Lucky Wheel has no pointer. A spinning wheel reads as a spin without one, and a pointer would be a new element for a single tile. Rejected alternative: add a pointer.
+- (b) DECIDED, no change (2026-12-10): Quick Draw and Lucky Wheel share a green-and-gold palette but read as different games (a disc over a sunset; a coloured wheel on gold).
+
+QUEUE 44 (written 2026-12-10, each item names its check):
+- (a) Vision: the Lucky Wheel boosted tile's BOOSTED badge sits over the wheel's top edge at 390. Check: tile read at 390, decision recorded.
+- (b) Vision: count the lobby pictures with no text in them at all (only shapes): list them and read the three most abstract at 390. Check: list recorded, three tile reads at 390, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): at 390 the BOOSTED badge sits top left, clear of the wheel.
+
+NEXT (queue 44, written 2026-12-10): (b) list the lobby pictures with no text, read the three most abstract at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
