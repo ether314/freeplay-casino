@@ -8517,6 +8517,20 @@ The queue has no unblocked item. Five new items, each with its check:
 - Still folding at 360 by 800 (not changed; each is a separate item): gem3d SPIN 822, gemhd SPIN 821, vaultboost SPIN 837, vaultrush SPIN 866, play-money first control 817. Lottery Draw 879 is the decided scroll.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1479-1480 (2026-12-10): the slot machines' SPIN at 360 by 800 (UI-O1480-1, shipped in part)
+- Probe (foldprobe.cjs, hudprobe.cjs): the four folds (Gem Rush 822 px, Gem Rush HD 811, Vault Boost 827, Vault Rush 866 by fold-check) share one stack: the cabinet stage is 745 to 792 px tall, and the HUD holds the balance and win cells, then SPIN, then the bet cell.
+- Tried 1, `.hud` grid: SPIN and the bet cell side by side on one row (grid-column auto). Bet cell moved up 76 px but SPIN did not move (it sits above the bet cell in the stack), so no fold closed. Reverted. Tried: one attempt, no fold change.
+- Tried 2, compaction injected by probe (trialcss.cjs, no file change): HUD padding and gap, plaque, pm-tools and frame. The frame change moved SPIN down and was dropped. Best combination (HUD padding 8 by 12 px, gap 6px, margin 4px; pm-tools margin 4px; plaque margin 4px): Gem Rush 806, Gem Rush HD 795, Vault Boost 801, Vault Rush 840.
+- SHIPPED (UI-O1480-1, band 400 px and under by 820 px and under): fold-check at 360 by 800: Gem Rush HD fits (811 to 807 px; the probe said 795, the difference is stage-specific rules, so the declarations carry !important); Gem Rush 806; Vault Boost 801 (1 px over); Vault Rush 840. Overlap 0 pairs at 360 by 800 (six routes) and at 320 by 568 (four routes); clip 0 of 6 routes at 360 by 800; audit at 360 on Gem Rush HD and Vault Boost clean.
+- DECISION: Gem Rush, Vault Boost (1 px) and Vault Rush stay as a decided scroll at 360 by 800, a secondary bar. Closing them needs the cabinet's reel art and frame heights changed, which is a layout change to the machine art (another lane's stage assets) for one secondary size; not done here. Vault Rush needs about 40 px; Gem Rush about 6 px. Recorded here so the next session does not repeat the trials.
+- At 320 by 568 (portrait, outside the committed bars) the four routes were already folded and still are (decided scroll).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1481 (2026-12-10): Vision 7, the 375 by 667 fold on the card family and Lottery (measured, decided scroll)
+- fold-check at 375 by 667, 17 routes: 11 fold. Deal bottoms: Bridge Hands and boost 696 px, Elevator Stops and boost 718, Rope Knots and boost 769, Tile Spiral and boost 766, Weighing Scale and boost 718; Lottery Draw 984. Lantern Row, Lantern Row boost, Domino Links, Domino Links boost, Seating Chart and boost fit (6 routes).
+- DECISION: 375 by 667 is the old small-phone portrait (outside the committed bars 390 by 844 and 412 by 915, and the secondary 360 by 800). The same card family already scrolls at 360 by 640 (set 1477). Not changed: closing 11 folds here needs a stack change in each card's template (css/bridgehands.css and the card games' files, games lane), not an app.css tweak. Recorded for the games lane in docs/lanes/cross-lane.md if it is ever wanted.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (after set 1477, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.

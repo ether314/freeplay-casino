@@ -1,6 +1,9 @@
 ## Art lane: the Catch lobby tile and game stage load pictures for their size
 
 The Catch lobby tile drew a 720 px picture up to 2.6 times its box, and the game stage drew 800 to 2400 px copies. The tile now has a ladder for wider windows and one for phones, and the stage has its own ladder for the 624 px stage. Old copies are removed.
+## UI lane: the slot machine's SPIN sits higher on short small phones
+
+On phones 400px wide or narrower and 820px tall or shorter, the slot machine's HUD, bet tools and plaque have a little less space, so SPIN sits about 15 to 25px higher. Gem Rush HD now fits the 360 by 800 phone screen, and Vault Rush Boost is 1px short of it. Phones 390px wide and wider are unchanged.
 
 ## UI lane: long game titles fit the 360 by 800 phone screen
 
