@@ -1313,3 +1313,17 @@ export const artLowDrop = () => {
   });
   return frame('lowdrop', ...out);
 };
+
+export const artRunDice = () => {
+  // five dice 3 6 6 6 2: the run of three sixes is outlined gold
+  const out = [];
+  const faces = [3, 6, 6, 6, 2];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    const run = i >= 1 && i <= 3;
+    out.push(el('rect', { x, y: 56, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: run ? GOLD : '#7a6a90', 'stroke-width': run ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: 56 + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('rundice', ...out);
+};
