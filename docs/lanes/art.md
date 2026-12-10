@@ -16819,3 +16819,21 @@ QUEUE 200 (Vision, written from the lane goal, each with its check; the queue's 
 RESULT queue 200 (1), 2026-12-10: `bash tools/lane/art-checks.sh` exit 1 on the first run: `backdrop-boxes` reported one STALE rule (`.mn-screen .mn-grid`, 'no element matches at mines@599'). The documented fix (MERGE=1 ROUTES=mines, then VERIFY=1 PRUNE=1) regrouped the Mines entries under `bg-mines` (the grid and the tile, both 1:1 aspect) and pruned the old `bg-mines-grid` key. The grid's rule is still in the file, under `bg-mines`, with its measured 264 to 380 px range. The second run of the whole script: exit 0, all 16 checks exit 0.
 
 RESULT queue 200 (2), 2026-12-10: `python3 tools/assets/backdrop-ladders.py --check` (all families): exit 0, 45 RESULT lines, no FINDING, no traceback. (The Mines and Breaker tile rules and the Pusher, Pegs, Marbles, Stadium, Gem Stack and Lucky wide families are outside its gate by DROP, as noted in queues 190 and 191.)
+
+RESULT queue 200 (3), 2026-12-10: the lobby strict sweep, one run per family and rule (`tile-sweep.cjs --family F --rule R --strict`, exit codes, rows, rows under 38 dB):
+| family | base | phone | band |
+|---|---|---|---|
+| breaker | exit 0, 18 rows, 0 under | exit 0, 8, 0 | exit 0, 3, 0 |
+| mines | exit 0, 18, 0 | none (no line) | exit 0, 3, 0 |
+| dice | exit 0, 18, 0 | exit 0, 8, 0 | none |
+| memory (Pairs) | exit 0, 18, 0 | none | none |
+| keno | exit 0, 18, 0 | none | none |
+| catch | exit 0, 18, 0 | exit 0, 8, 0 | none |
+| draw | exit 0, 18, 0 | exit 0, 8, 0 | none |
+| table | exit 0, 18, 0 | exit 0, 8, 0 | none |
+| swap | exit 0, 18, 0 | exit 0, 8, 0 | none |
+Total: 22 strict runs, all exit 0, 0 rows under 38 dB in any of them (the sweep's base rows are base-rule copies; the phone and band rows are their own media lines). Wide families (pusher, pegs, marbles, stadium, gem stack, lucky) are not in the strict sweep; their full-picture table is in queue 199.
+QUEUE 201 (open, each with its check):
+1. Girl illustrations (queue 200 item 4): find the girls' routes (`grep -l 'girl' js/*.js`), read each girl's rendered box in the live page (the probe in the scratchpad, `dice-box.cjs`, as the model), then measure the largest copy in `assets/girls/` against its master at that box with `tile-render-check.cjs`. Check: a reading per girl recorded here, 38 dB or better, or listed under REVIEW.md.
+2. Whack, Stack and Crash stay parked (Person-only, REVIEW.md). Not a queue item to work on.
+3. (Vision) A lobby-wide `tile-sweep.cjs --all --strict` mode that runs every family and rule above in one command and prints the table, so the next session can repeat queue 200 item 3 in one call. Check: the command exits 0 and prints 22 rows of exit codes.
