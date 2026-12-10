@@ -9,7 +9,7 @@ const server = http.createServer((req, res) => {
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'newart-'));
-const IDS = ['geartrain', 'cheapestroute', 'symmetrygrid', 'mirrormaze', 'tidepools', 'roombooking', 'mapcolors', 'hailstone', 'treeheight', 'stacksort', 'heapswaps', 'linkup', 'towermoves', 'pancakesort', 'nimheaps', 'slidepuzzle', 'latincheck', 'roundrobin'];
+const IDS = ['geartrain', 'cheapestroute', 'symmetrygrid', 'mirrormaze', 'tidepools', 'roombooking', 'mapcolors', 'hailstone', 'treeheight', 'stacksort', 'heapswaps', 'linkup', 'towermoves', 'pancakesort', 'nimheaps', 'slidepuzzle', 'latincheck', 'roundrobin', 'codebreaker'];
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -42,7 +42,7 @@ server.listen(0, '127.0.0.1', async () => {
         styles.add(info.cls);
         if (suffix === '') await tile.screenshot({ path: path.join(outDir, `${id}-${width}.png`) });
       }
-      check(styles.size === 18, `${width}px: eighteen different pictures (${[...styles].join(', ')})`);
+      check(styles.size === 19, `${width}px: nineteen different pictures (${[...styles].join(', ')})`);
       await page.context().close();
     }
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));

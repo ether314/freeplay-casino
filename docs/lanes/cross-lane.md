@@ -1049,3 +1049,7 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/main.js, two entries only (sicbo and sicboboost): art: gameArt.artSicBo in place of lobby.artSicBo; js/games/new-game-art.js: a new artSicBo (three dice in a bowl), inserted before artTopDie (art lane queue 6 c). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/main.js, four entries only (orbitmatch, orbitmatchboost, ringecho, ringechoboost): art: gameArt.artOrbitMatch and gameArt.artRingEcho in place of lobby.artWheel; js/games/new-game-art.js: new artOrbitMatch and artRingEcho, inserted before artTopDie (art lane Q12 bands 39 and 40). Layout audit clean on all four at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (dominochain and dominochainboost): art: gameArt.artDominoChain in place of lobby.artTwoDice; js/games/new-game-art.js: a new artDominoChain (three dominoes on a ring), inserted before artOrbitMatch (art lane Q12 band 42). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (tileflip and tileflipboost): art: gameArt.artTileFlip in place of lobby.artPickBox; js/games/new-game-art.js: a new artTileFlip (eight tiles, three flipped with a pair), inserted before artOrbitMatch (art lane queue 8 b). Layout audit clean on both at 320 and 390.

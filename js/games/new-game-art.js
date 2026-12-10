@@ -383,6 +383,36 @@ export const artSicBo = () => {
   return frame('sicbo', ...out);
 };
 
+export const artDominoChain = () => {
+  // three dominoes in a chain on an oval gold ring: each domino is two halves with spots
+  const SPOTS = { 0: [], 1: [[0, 0]], 2: [[-4, -4], [4, 4]], 3: [[-4, -4], [0, 0], [4, 4]], 4: [[-4, -4], [4, -4], [-4, 4], [4, 4]], 5: [[-4, -4], [4, -4], [0, 0], [-4, 4], [4, 4]], 6: [[-4, -4], [4, -4], [-4, 0], [4, 0], [-4, 4], [4, 4]] };
+  const half = (cx, cy, n) => SPOTS[n].map(([dx, dy]) => el('circle', { cx: cx + dx, cy: cy + dy, r: 2.2, fill: INK }));
+  const domino = (x, y, a, b) => [
+    el('rect', { x, y, width: 40, height: 22, rx: 5, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }),
+    el('line', { x1: x + 20, y1: y + 2, x2: x + 20, y2: y + 20, stroke: INK, 'stroke-width': 1.5 }),
+    ...half(x + 10, y + 11, a), ...half(x + 30, y + 11, b),
+  ];
+  const out = [el('ellipse', { cx: 100, cy: 92, rx: 82, ry: 30, fill: 'none', stroke: GOLD, 'stroke-width': 4 })];
+  out.push(...domino(36, 66, 6, 3), ...domino(80, 60, 5, 2), ...domino(124, 66, 4, 4));
+  return frame('dominochain', ...out);
+};
+
+export const artTileFlip = () => {
+  // eight tiles in two rows of four: three are flipped face up, two of them a matching pair, the rest stay face down
+  const out = [];
+  for (let i = 0; i < 8; i++) {
+    const x = 34 + (i % 4) * 36, y = 40 + Math.floor(i / 4) * 40;
+    const up = i === 1 ? PINK : i === 2 ? TEAL : i === 5 ? PINK : null;
+    if (up) {
+      out.push(el('rect', { x, y, width: 30, height: 32, rx: 6, fill: up, stroke: INK, 'stroke-width': 2 }));
+      out.push(el('circle', { cx: x + 15, cy: y + 16, r: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 1.5 }));
+    } else {
+      out.push(el('rect', { x, y, width: 30, height: 32, rx: 6, fill: '#3b2a5e', stroke: GOLD, 'stroke-width': 2 }));
+    }
+  }
+  return frame('tileflip', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
@@ -462,4 +492,22 @@ export const artRoundRobin = () => {
     out.push(t);
   }
   return frame('robin', ...out);
+};
+
+export const artCodeBreaker = () => {
+  // a secret row (hidden, with one peg revealed) over a guess row, with a black and a white mark beside the guess
+  const cols = [PINK, SKY, TEAL];
+  const out = [];
+  [[16, [0, 1, 2], true], [78, [0, 2, 1], false]].forEach(([y, row, hidden]) => {
+    row.forEach((c, i) => {
+      const x = 22 + i * 52;
+      out.push(el('rect', { x, y, width: 44, height: 44, rx: 10, fill: hidden && i > 0 ? '#3a2f55' : cols[c], stroke: INK, 'stroke-width': 2 }));
+      const t = el('text', { x: x + 22, y: y + 31, 'text-anchor': 'middle', fill: hidden && i > 0 ? '#bbb' : INK, 'font-size': 24, 'font-weight': 800 });
+      t.textContent = hidden && i > 0 ? '?' : String(c + 1);
+      out.push(t);
+    });
+  });
+  out.push(el('circle', { cx: 190, cy: 90, r: 9, fill: '#0c0a12', stroke: '#fff', 'stroke-width': 3 }));
+  out.push(el('circle', { cx: 190, cy: 114, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2 }));
+  return frame('code', ...out);
 };

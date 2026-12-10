@@ -184,6 +184,8 @@ const GAMES = [
   { id: 'latincheckboost', name: 'Latin Check Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 3 by 3 grid of three symbols · a Latin square pays 163.56× · 102% return', mod: lazy('./games/latincheck-boost.js'), art: gameArt.artLatinCheck },
   { id: 'roundrobin', name: 'Round Robin', cat: 'table', badge: 'NEW', blurb: 'Five players, ten matches · a tie at the top pays most · 96% return', mod: lazy('./games/roundrobin.js'), art: gameArt.artRoundRobin },
   { id: 'roundrobinboost', name: 'Round Robin Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five players, ten matches · everyone level pays 10.67× · 102% return', mod: lazy('./games/roundrobin-boost.js'), art: gameArt.artRoundRobin },
+  { id: 'codebreaker', name: 'Code Breaker', cat: 'table', badge: 'NEW', blurb: 'A secret code and a guess · black and white marks · cracking it pays most · 96% return', mod: lazy('./games/codebreaker.js'), art: gameArt.artCodeBreaker },
+  { id: 'codebreakerboost', name: 'Code Breaker Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a secret code and a guess · a cracked code pays 25.44× · 102% return', mod: lazy('./games/codebreaker-boost.js'), art: gameArt.artCodeBreaker },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
@@ -205,14 +207,14 @@ const GAMES = [
   { id: 'colorrunsboost', name: 'Color Runs Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · seven gems · one run pays 224.38× · 102% return', mod: lazy('./games/colorruns-boost.js'), art: gameArt.artColorRuns },
   { id: 'orbitmatch', name: 'Orbit Match', cat: 'table', badge: 'NEW', blurb: 'Two rings · the inner ring turns to its best match · 96% return', mod: lazy('./games/orbitmatch.js'), art: gameArt.artOrbitMatch },
   { id: 'orbitmatchboost', name: 'Orbit Match Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · two rings · six matches pay 145.52× · 102% return', mod: lazy('./games/orbitmatch-boost.js'), art: gameArt.artOrbitMatch },
-  { id: 'tileflip', name: 'Tile Flip', cat: 'table', badge: 'NEW', blurb: 'Flip three of eight tiles · a pair pays · 96% return', mod: lazy('./games/tileflip.js'), art: lobby.artPickBox },
-  { id: 'tileflipboost', name: 'Tile Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · flip three of eight tiles · star pair 5.5× · 102% return', mod: lazy('./games/tileflip-boost.js'), art: lobby.artPickBox },
+  { id: 'tileflip', name: 'Tile Flip', cat: 'table', badge: 'NEW', blurb: 'Flip three of eight tiles · a pair pays · 96% return', mod: lazy('./games/tileflip.js'), art: gameArt.artTileFlip },
+  { id: 'tileflipboost', name: 'Tile Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · flip three of eight tiles · star pair 5.5× · 102% return', mod: lazy('./games/tileflip-boost.js'), art: gameArt.artTileFlip },
   { id: 'multiplierduo', name: 'Multiplier Duo', cat: 'table', badge: 'NEW', blurb: 'Prize card × multiplier card · up to 24× · 96% return', mod: lazy('./games/multiplierduo.js'), art: lobby.artPickBox },
   { id: 'multiplierduoboost', name: 'Multiplier Duo Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · prize × multiplier · up to 27× · 102% return', mod: lazy('./games/multiplierduo-boost.js'), art: lobby.artPickBox },
   { id: 'ringecho', name: 'Ring Echo', cat: 'table', badge: 'NEW', blurb: '12-segment ring · neighbors echo · 96% return', mod: lazy('./games/ringecho.js'), art: gameArt.artRingEcho },
   { id: 'ringechoboost', name: 'Ring Echo Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · 12-segment ring · big segment 4.72× · 102% return', mod: lazy('./games/ringecho-boost.js'), art: gameArt.artRingEcho },
-  { id: 'dominochain', name: 'Domino Chain', cat: 'table', badge: 'NEW', blurb: 'Three dominoes · rings and chains pay · 96% return', mod: lazy('./games/dominochain.js'), art: lobby.artTwoDice },
-  { id: 'dominochainboost', name: 'Domino Chain Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three dominoes · a ring pays 39.27× · 102% return', mod: lazy('./games/dominochain-boost.js'), art: lobby.artTwoDice },
+  { id: 'dominochain', name: 'Domino Chain', cat: 'table', badge: 'NEW', blurb: 'Three dominoes · rings and chains pay · 96% return', mod: lazy('./games/dominochain.js'), art: gameArt.artDominoChain },
+  { id: 'dominochainboost', name: 'Domino Chain Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three dominoes · a ring pays 39.27× · 102% return', mod: lazy('./games/dominochain-boost.js'), art: gameArt.artDominoChain },
   { id: 'clusterpop', name: 'Cluster Pop', cat: 'table', badge: 'NEW', blurb: '3×3 gems · touching same colors pay · 96% return', mod: lazy('./games/clusterpop.js'), art: gameArt.artClusterPop },
   { id: 'clusterpopboost', name: 'Cluster Pop Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · 3×3 gems · all nine of a color pays 8,234.22× · 102% return', mod: lazy('./games/clusterpop-boost.js'), art: gameArt.artClusterPop },
   { id: 'packrip', name: 'Pack Rip', cat: 'bonus', badge: 'NEW', blurb: 'Player-favored · rip a pack · five cards, rarest last · 102% return', mod: lazy('./games/packrip.js'), art: lobby.artPackRip },
@@ -566,6 +568,8 @@ TRACK_FOR.latincheck = 'lounge';
 TRACK_FOR.latincheckboost = 'lounge';
 TRACK_FOR.roundrobin = 'lounge';
 TRACK_FOR.roundrobinboost = 'lounge';
+TRACK_FOR.codebreaker = 'lounge';
+TRACK_FOR.codebreakerboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

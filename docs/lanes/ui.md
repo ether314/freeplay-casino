@@ -51930,3 +51930,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. The text-widows check on packrip at 320 (its dock rule changed the layout). Check: `text-widows --ids packrip --widths 320` 0 one-word last lines.
   5. The phone audit (`audit --ids packrip,arcade --widths 320,390`) after sets 1615 and 1628. Check: exit 0.
 - Start: queue item 1 (overlap at 1024 for arcade and packrip).
+- set 1630 (queue of set 1629, items 1 to 5, all run): (1) overlap at 1024 by 768 on arcade and packrip: 0 pairs. (2) fold-check at 390 by 844 on progress and arcade: 0 folds. (3) `audit contrast --ids packrip --widths 390`: clean (1 screen). (4) `text-widows --ids packrip --widths 320`: 711 paragraphs and titles measured, 0 one-word last lines. (5) `audit --ids packrip,arcade --widths 320,390`: clean (2 game screens and the lobby), exit 0.
+- Queue status (set 1630): all five items of set 1629 are done. The queue is empty again. Next: five new items.
+- Queue (set 1631, new; each names its check):
+  1. Keno's Play at 390 by 664 is a fold (set 1592, static bet line). Try a 40 px board bottom margin only at max-height 664 so the Play row moves up without covering cells: check `fold-check --width 390 --height 664 --ids keno` 0 folds, and `overlap-check --width 390 --height 664 --ids keno` 0 pairs.
+  2. The 1280 by 800 overlap sweep (set 1574) was run before sets 1607 and 1615: re-run it in four chunks. Check: each chunk's summary line in this file.
+  3. The play-money page (no pg-page control, NO-BUTTON in set 1628) has its first control unmeasured: find its first `a`/`button` by markup and add it to fold-check's list. Check: `fold-check --ids play-money` names it with a bottom.
+  4. Lobby hero card at 320 by 568 is 320 px bottom (set 1597): try a 4 px lower hero padding bottom only if the first tile is unchanged. Check: the TILE line in this file unchanged and the hero bottom recorded.
+  5. Text widows on the lobby at 320 (the narrowest phone; set 1606 covered 768). Check: `text-widows --ids lobby --widths 320` 0 one-word last lines.
+- Start: queue item 2 (1280 by 800 overlap sweep).

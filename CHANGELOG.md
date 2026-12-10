@@ -1,3 +1,7 @@
+## Games lane: new game Code Breaker and Code Breaker Boost
+
+A secret code and a guess, each of three pegs in four colours (every peg also has a shape and a number), are drawn at random and shown peg by peg. The guess is scored with black marks (right colour, right place) and white marks (right colour, wrong place), and the outcome pays: cracking the code (three black) is the rarest and pays most. 96.0000% exact over all 4,096 pairs (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for no marks, one white or one black). The simulator scores every pair a second way with the classic formula, and checks that scoring is symmetric and that two black with one white never happens.
+
 ## Games lane: new game Round Robin and Round Robin Boost
 
 Five players, A to E, play every other player once: ten matches, each won by either player with equal chance, drawn one at a time as an arrow from the winner to the loser on a ring of five, with a win count beside each player. The table is judged by the best score and how many players share it: a lone champion (4 wins), a lone leader (3 wins), two tied at 3, three tied at 3, or everyone level at 2-2. 96.0000% exact over all 1,024 sets of results (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a lone champion or leader). The simulator checks Landau's condition for tournaments on every set, the 120 transitive and 24 regular labeled tournaments on five players, and that two players never both win 4.
@@ -12,6 +16,14 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 ## Art lane: Color Runs has its runs on its tile
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: Tile Flip shows eight tiles
+
+The Tile Flip and Tile Flip Boost tiles show eight tiles, three of them flipped, as the tile's text says. The tiles' text and layout are unchanged.
+
+## Art lane: Domino Chain shows dominoes
+
+The Domino Chain and Domino Chain Boost tiles show three dominoes in a chain on a gold ring, as their text says, not two dice. The tiles' text and layout are unchanged.
 
 ## Art lane: Orbit Match and Ring Echo have their own pictures
 
