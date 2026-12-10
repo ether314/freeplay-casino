@@ -1,3 +1,7 @@
+## Games lane: new game Card Pair Draw and Card Pair Draw Boost
+
+- Five cards drawn from twelve (numbers 1 to 6 in red and black); pairs and a single color pay, and the pairs are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Heads Row and Heads Row Boost
 
 - Eight coins in a row; the longest row of heads pays and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
