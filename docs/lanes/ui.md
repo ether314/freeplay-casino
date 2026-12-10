@@ -52634,3 +52634,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. `node tools/ui/keyboard`: not a tool; instead `node tools/ui/focus-return.cjs --width 320 --height 568` already passed (set 1704). Record that the keyboard path was covered there.
 5. Close set 1709 with one line each in these notes, then ship.
 - Queue status (set 1709): none done. Start: item 3 (the audit), since items 1, 2 and 4 are decisions recorded above.
+- set 1709 item 1 (Keno's Play reach): decided and recorded. Six cells across at 320 px is the widest grid that keeps every cell at the 44 px tap target, so the board stays as it is. Play is in the sticky bet line. No change.
+- set 1709 item 2 (the "This session" wrap): parked. The fix is in js/main.js (shared, every route), so it needs the whole-lobby smoke test; the gain is small and the wrap reads cleanly. Not a block; recorded for a later section.
+- set 1709 item 3 (`node tools/ui/audit.cjs` default layout, every route at six widths): AUDIT clean, 371 game screens and the lobby, exit 0. Pass; no change.
+- set 1709 item 4: covered by `focus-return --width 320 --height 568` (set 1704, 475 dialogs, 0 failures). Pass.
+- set 1709 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+- Queue status (set 1709): all done. Next: write set 1710 from the Vision list.
