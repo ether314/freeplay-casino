@@ -7334,3 +7334,18 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The stage folds: check whether the art lane's change (queue 70, 71) really brought the stage screens within 568 by 320 (measure Spin bottoms with fold-check). Check: the Spin bottoms written here, with the art commit named.
 - Next: item 5 (the stage Spin bottoms after the art merge).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1412 (2026-12-10): Vision 5, the stage screens fit 568 by 320 on the merged tree: the set 1370 scroll decision is superseded by a measured change
+- fold-check at 568 by 320 on envy, gem3d, gemhd, girls, gluttony, greed, lust, pride, sloth, slots, vaultboost, vaultrush and wrath (13 routes): 13 action buttons measured, 0 folds. landscape-check on slots, slots boost, envy, wrath and vault rush: 0 below, sideways 0. Both tools agree.
+- The change came from main between set 1395 and set 1411, not from this lane. This lane did not measure which commit; the stage picture and reels now fit the band. The set 1370 decision (stage screens keep their Spin behind a scroll) no longer holds at 568 by 320 and is superseded. Its numbers were correct for the tree they were measured on.
+- Not re-checked here: 667 by 375 for the same stages (the set 1403 sweep listed them; the next sweep decides).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1412, 2026-12-10)
+1. The 568 by 320 and 667 by 375 sweeps after each merge (a stage that folds again gets its arrangement in its own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. The Pack Rip stage height (UI-O1409-1): re-measure at 568 by 320 and 667 by 375 after each merge. Check: 0 pairs. Note: the games lane's own packrip rules (the 340 px rule, cross-lane log) now sit alongside UI-O1409-1; re-check both together.
+4. The overlap census exit codes after each merge (568, 667, 390, 412, 561). Check: exit 0 at each.
+5. Lottery at 568 by 320 (Draw at 661 px): the decided scroll (set 1329) at the other heights; reconsider only if a measured fix is cheap (the lottery layout is the games lane's rules). Check: decision re-recorded with the figure.
+- Next: item 1 (the 667 by 375 sweep, which this set did not run).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
