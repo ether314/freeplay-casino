@@ -53683,3 +53683,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. (open) The sound and mute toggles keep at least 44 px square at 320 by 568. Check: a probe reads the toggle's box (expect width and height at least 44).
 - Queue status: five items written with checks. Next: item 5, the shortest (one box measurement).
 
+## Set 1807 closed: sound, motion, menu and focus on open, all five passed
+1. DONE: the sound toggle reads "Sound on" with aria-pressed true, then "Sound off" with false after one click (320 by 568).
+2. DONE: with reduced motion emulated, the reel wrapper's animation and transition durations are 0.00001 s (`set1807b.cjs`).
+3. DONE: the ⋯ button is named "Music, effects and volume"; after opening it, focus goes to the first control in the menu (Sound).
+4. DONE: opening "Your numbers" at 1280 by 800 puts focus on its Close button, inside the dialog.
+5. DONE: the sound and menu buttons measure 44 by 44 px at 320 by 568.
+- Set 1807 closed. Queue empty. Next: set 1808 from a new lens, written before its first item starts.
+
