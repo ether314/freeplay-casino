@@ -52944,3 +52944,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 2. The sticky-bar exemption already covers text fully inside an opaque bar (audit.cjs, the set 953 rule). Record in the set 1739 limit that the Roulette numbers 16 and 19 are partly under the bar, so the exemption does not reach them; the limit is correct as written.
 3. Close set 1742: one line each, then ship.
 - Queue status (set 1742): none done. Start: item 1.
+- set 1742 item 1 (done): `tools/ui/audit.cjs contrast --dialogs` opens each screen's "Your numbers" and its Paytable and samples the text inside the dialog's box (six pixels in from its border). First run (the box test on the centre only): 32 lines on 387 screens, all Paytable table cells cut by the dialog's bottom edge and sampled on its gold border (Stable Match, Stable Match Boost, Nim Heaps, Subset Sum Boost, Tile Spiral Boost, Pairing Up Boost, Code Breaker Boost); a screenshot of Stable Match showed the cell text readable, so those were false findings. Fixed in the tool, not the game: a line counts only when all of it is inside the dialog, six pixels in. Result: `contrast --dialogs --widths 390`: 506 dialogs measured on 387 screens, clean, exit 0. Limit recorded: a table row cut by a scrolling dialog's bottom edge is not judged; it is judged when scrolled into view. Not run at 844 by 390 yet (set 1743 candidate).
+- set 1742 item 2 (sticky-bar exemption): the audit's exemption covers text fully inside an opaque sticky bar (set 953). The Roulette numbers 16 and 19 are only partly under the dock, so the exemption does not reach them, and the set 1739 limit stands as written.
+- Queue status (set 1742): items 1 and 2 done; item 3 is this line. Next: write set 1743 from the Vision list.
+
+## Set 1743 (written when set 1742 closed; each item names its check)
+1. Dialog contrast on a phone held sideways: `node tools/ui/audit.cjs contrast --dialogs --widths 844 --height 390`, exit 0 or each line named with its fix.
+2. One line in `docs/lanes/README.md` (the layout-audit list) for `contrast --dialogs`. Check: `grep -n "contrast --dialogs" docs/lanes/README.md` finds it.
+3. Close set 1743: one line each, then ship.
+- set 1743 item 1 (dialog contrast at 844 by 390): 510 dialogs measured on 389 screens, clean, exit 0. Pass.
+- set 1743 item 2: the `contrast --dialogs` line is in `docs/lanes/README.md` under the layout-audit list, after `clip-scan`. Check: the grep finds it (done).
+- Queue status (set 1743): both done. Next: write set 1744 from the Vision list.
+
+## Set 1744 (written when set 1743 closed; each item names its check)
+1. A full regression run at 390 by 844 after sets 1724 to 1743: `node tools/ui/audit.cjs all --widths 390 --report <scratchpad>/all390.txt` (layout, contrast, keyboard, about eight minutes; run in the background with one wait for its exit, as the rules require). Check: `ALL: clean`, exit 0, or each finding named with its fix.
+2. Close set 1744: one line each, then ship.
+- Queue status (set 1744): none done. Start: item 1.
