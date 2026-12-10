@@ -1,3 +1,7 @@
+## UI lane: Deal on Compass Pick, Domino Chain, Orbit Match, Ring Echo and their boosts is on screen on a phone held sideways at 568 by 320
+
+The bet line is drawn a little smaller in that size, so Deal and Spin fit on the screen for all eight routes. The routes below 320 px go from 80 to 72.
+
 ## UI lane: Roll on Heads Red, Rock Paper Scissors, Three Card and their boosts is on screen on a phone held sideways at 568 by 320
 
 The picture, pick and felt rows are drawn a little smaller in that size, so Roll and the bet line fit on the screen for five of these routes. The routes below 320 px go from 85 to 80.
