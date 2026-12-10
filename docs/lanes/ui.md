@@ -52877,3 +52877,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. Close set 1734 with one line each in these notes, then ship.
 - set 1734 item 2 (lobby at 568 by 320 and 667 by 375, `landscape-check` LOBBY lines): first tile top 282 px at both sizes; PLAY bottom 567 px at 568 by 320 and 587 px at 667 by 375. Same stack as 844 by 390, so the same decision as item 1 applies. No change; the figures are recorded.
 - Queue status (set 1734): both items done. Next: write set 1735 from the Vision list.
+
+## Set 1735 (written when set 1734 closed; each item names its check)
+1. Portrait layout audit after sets 1724 to 1734: `node tools/ui/audit.cjs --widths 320,390` (foreground, under three minutes), exit 0. Check: exit 0 and the summary line recorded.
+2. Fold check at 390 by 844 after the same sets: `node tools/ui/fold-check.cjs`, folds 0 recorded (the Mines and roulette rules changed only in landscape and at max-height 600, so this should stay 0).
+3. Close set 1735 with one line each in these notes, then ship.
+- set 1735 item 1 (portrait audit at 320 and 390): clean, 381 game screens and the lobby, exit 0. Pass.
+- set 1735 item 2 (fold check at 390 by 844): 0 folds across 384 routes (383 action buttons measured, 101 stages), exit 0. Pass. `hiloboost` prints NO-BUTTON: the route has no single main action button at that size; it was not a fold, and the tool's own note says so. Recorded, not changed.
+- Queue status (set 1735): both checks pass; item 3 is this line. Next: write set 1736 from the Vision list.
