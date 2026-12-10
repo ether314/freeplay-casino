@@ -8892,6 +8892,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Queue for set 1533 (start item 1 next)
+1. Short landscape bar 568 by 320: the chip compaction (chips at 31 to 35 px, bet buttons at 31 to 35 px, the Keno cells at 22 px). Measure first which rule sets each size (the `.chip` and `.btn` rules in the 568 by 320 landscape band at css/app.css near lines 450, 1398, 2705 to 2713 and the card-family compaction of UI-O1503-1), then decide per control. Check: a change that raises a chip or button to 40 px or more with `fold-check --width 568 --height 320` showing no new FOLD line on the 14 most-affected routes (keno, twodice, chuckaluck, repeatroll, diceclimb, twobag, overunder, rollflip, sixagain, pickrank, triplepick, picksuit, walk, coinpattern). If it adds a fold, revert and park under Blocked.
+2. Tap census at 1024 by 768 (the tablet landscape bar, the same check as set 1531 item 1 at 768 by 1024): `tap-size --width 1024 --height 768`, two halves. Check: the count under 44 px by kind recorded; a fix only where a control's own rule causes it.
+3. Vision: the 561 by 844 bar's tap census (two halves): `tap-size --width 561 --height 844`. Check: the count under 44 px by route recorded; the Slots and Slots Boost counts are 0 after set 1519's zoom counter-sizing, others named.
+
+## Set 1532 (2026-12-10)
+- Item 1 (fold census at 1024 by 768, two halves): half a `folds 0`, half b `folds 0`; 198 routes each.
+- Item 1 overlap (same bar, two halves): half a `overlapping pairs 0` (3778 controls); half b `overlapping pairs 0` (3223 controls, 134 behind an open modal and skipped).
+- Item 2 (568 by 320 tap census, two halves): half a `under 44 px: 1053` of 2653, half b `under 44 px: 1463` of 2274. By size: chips 31 to 35 px (about 600 targets), bet buttons 31 to 35 px (about 300), Keno cells 22 px (54), pm-row buttons and Chuck-a-luck numbers 35 to 42 px. By route, the most: keno and boost 27 each, twodice and boost 19 each, chuckaluck and boost 13 each, repeatroll and boost 13 each, diceclimb and boost 12 each, pickrank and boost 21 each, triplepick and boost 13 each, picksuit and boost 12 each, walk and boost 12 each. Decided: these are the compaction rules that keep the main action above the fold at this bar (the tightest of the committed bars). Not changed this set. Queued as set 1533 item 1, to measure which rule sets each size first.
+- Item 3 (768 by 1024 tap census after UI-O1531-1, two halves): half a `under 44 px: 0` (2666 targets), half b `under 44 px: 0` (2296 targets).
+
 ## Queue for set 1532 (start item 1 next)
 1. Fold census at 1024 by 768 (the tablet landscape bar), two halves (carried from set 1531 item 2): `fold-check --width 1024 --height 768 --ids <half>` and `overlap-check` the same way. Check: 0 folds and 0 overlapping pairs, or each named with a base comparison.
 2. Tap census at 568 by 320, two halves (carried from set 1531 item 3): `tap-size --width 568 --height 320 --ids <half>`. Check: the count under 44 px by kind recorded; a zoom effect named, and no fix that adds height to a bar with a fold.
