@@ -1641,7 +1641,7 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (min-width: 561px) and (max-height: 380px) { body .game.acefirst, body .game.acehunt, body .game.aceorking, body .game.aces5, body .game.alldiff, body .game.allsame, body .game.anypair, body .game.bellbonus, body .game.bigdie, body .game.bothbig, body .game.craps, body .game.dicerun, body .game.dicethirteen, body .game.doubles, body .game.eitherbig, body .game.exactlytwo, body .game.faces, body .game.headshigh, body .game.hightotal, body .game.loneone, body .game.lowdice, body .game.lowthree, body .game.neighbour, body .game.nosix, body .game.odddie, body .game.oddtotal, body .game.pickcolor, body .game.pickrank, body .game.picksuit, body .game.plus3, body .game.reddog, body .game.redfive, body .game.sevenoreleven, body .game.sixcount, body .game.smalldoubles, body .game.starpair, body .game.tailseven, body .game.topcard, body .game.triple, body .game.tworeel, body .game.walk, body .game.wildtriple { zoom: 0.7; } }
 @media (min-width: 561px) and (max-height: 380px) { body .game.fivecard, body .game.stardouble, body .game.plus3, body .game.reddog, body .game.starpair, body .game.walk { zoom: 0.65; } }
 /* UI-set-755-1: on a phone held sideways the lobby hero took 257 px, so the first row of game tiles started at 471 px on a 390 px screen (no tile visible without a scroll). From 561 px wide and 420 px high or less the hero keeps only its coin, as a 96 px strip (the claim text and the hero text are hidden there): the first row starts at 310 px at 844 by 390 and at 361 px at 667 by 375. The hero is unchanged in portrait and taller windows. */
-@media (min-width: 561px) and (max-height: 420px) { .hero .claim { display: none !important; } .hero-card .hero-text { display: none !important; } .hero-card { height: 96px !important; min-height: 0 !important; } }
+@media (min-width: 561px) and (max-height: 420px) { .hero .claim { display: none !important; } .hero-card .hero-text { display: block !important; } .hero-card .hero-eyebrow, .hero-card .hero-text p { display: none !important; } .hero-card .hero-text h1 { font-size: 26px; margin: 0; line-height: 1.1; } .hero-card { height: 96px !important; min-height: 0 !important; } }
 /* Set 1041 (item 860): on a phone held sideways (667 by 375) the first game tile sat 417 px down, under the top bar, the hero, the filter bar (two rows, 96 px)
    and the search box. The filter chips stay 44 px tall (the tap rule) and scroll sideways on one row (52 px saved); the section title "The Gaming Floor" is hidden
    visually (still read by screen readers, the lane's usual pattern for headings), 42 px saved. The tile then starts at 323 px. Rejected: shrinking the chips below 44 px. */
@@ -2472,3 +2472,29 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.towermoves) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.towermoves) .bet-line > .dice-bet-tools, body .game:is(.towermoves) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1310-1: the top bar at portrait widths from 561 to 760 px (a folded foldable, a small tablet). At 667 by 844 it wrapped to 107 px tall with the sound button on a second row (the audit at --widths 667). Hide the sound text label (its aria-label stays; the icon remains), and take the brand and the balance pill down a size, so the bar keeps one row. Check: top-bar children on one row at 580, 640, 667 and 760 by 844 (topbar probe), and `audit.cjs --widths 580,640,667,760` clean for the topbar. */
+@media (orientation: portrait) and (min-width: 561px) and (max-width: 760px) {
+  .topbar .sound-label { display: none; }
+  .topbar .brand-name { font-size: 18px; }
+  .topbar .crown-ico { width: 22px; height: 22px; }
+  .topbar .pill { font-size: 15px; }
+  .topbar { gap: 8px; }
+  .topbar .icon-btn.numbers-btn { letter-spacing: 0.06em; padding: 7px 8px; }
+  .topbar .pill .bal-num { min-width: 4.5rem; }
+  .topbar { padding-left: 16px; padding-right: 16px; }
+  .topbar .brand-name { font-size: 16px; }
+  .topbar .crown-ico { display: none; }
+  .topbar .pill { font-size: 14px; }
+  .step { width: 44px; height: 44px; } /* UI-O1311-1: the bet steppers were 34 px from 561 to 760 px portrait (the 44 px size applied at 560 px and under only); Slots' - and + measured 34 px at 667 by 844 */
+}
+
+/* UI-O1313-1: the lobby at 568 by 320 (a phone held sideways) showed no game tile on the first screen: the hero (80 to 176 px), the filters (200 to 244), the result count (246 to 267) and the search field (271 to 315) left the first tile at 323 px, under the 320 px edge. In this size the result count is kept for screen readers and taken out of the flow, and the search row's top gap closes, so the first tile row starts above the fold. Check: the first `.tile` top at 568 by 320 is under 300 px (set 1314, lobby probe `lobbyl.cjs`). */
+@media (orientation: landscape) and (max-height: 420px) {
+  .lobby .search-count, .view .search-count, .search-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .search-row { margin-top: 0 !important; }
+  .hero { margin-bottom: 6px; }
+  .lobby > .section-head { margin-top: 8px !important; }
+}
+
+/* UI-O1313-2: the lobby at 568 by 320 (a phone held sideways) showed a coin and a dotted frame with no name: the brand is hidden below 640 px wide, and the hero text was hidden in this size. Keep the hero's heading in the 96 px hero (26 px, one line); the eyebrow and the paragraph stay hidden to save the height. Check: the screenshot at 568 by 320 shows the title (set 1314). */

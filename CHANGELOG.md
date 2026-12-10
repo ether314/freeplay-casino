@@ -1,3 +1,27 @@
+## Games lane: new game Nim Heaps and Nim Heaps Boost
+
+Three heaps of 1 to 7 sticks are drawn at random, then the game plays the winning move of the game of Nim for you if there is one (a move that leaves the other player a position they cannot win from), taking the fewest sticks it can, and shows it. The number of sticks that move takes (1 to 7) pays, and a lost position (the heap sizes XOR to 0) pays a little. 96.0000% exact over all 343 positions (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a lost position or a move of 1 to 3 sticks). The simulator checks the winning moves a second way by a brute-force search of the whole game.
+
+## UI lane: the lobby on a phone held sideways (568 by 320) shows its name and the first row of games
+
+The hero now shows its heading, "Welcome to the House", in the short landscape band, and the search count moves out of the way for the screen reader only. The first row of game tiles starts on the screen at 568 by 320 instead of just under it.
+
+## Games lane: new game Pancake Sort and Pancake Sort Boost
+
+Six numbered pancakes are stacked in a random order, then the game sorts them the shortest way, flip by flip: a gold spatula slides under the top k pancakes and turns them over, with a running flip count. The fewest flips (0 to 7) pay: an already sorted stack and the two hardest stacks (7 flips) are the rarest and pay most. 96.0000% exact over all 720 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 3 or 4 flips). The simulator checks the flip counts a second way by iterative deepening, and that every solution played sorts the stack in exactly that many flips.
+
+## UI lane: the bet steppers on Slots and its boost are 44 px at portrait widths from 561 to 760 px
+
+The minus and plus buttons used to be 34 px wide on a tablet held upright. They are now the same 44 px as on a phone.
+
+## UI lane: the top bar stays on one row on a portrait tablet or a folded phone (561 to 760 px wide)
+
+At widths from 561 to 760 px held upright, the sound button used to drop onto a second row. The sound text label and the crown are hidden there, the balance and brand are a little smaller, and the side padding is narrower, so the sound and menu buttons stay on the first row. The buttons keep their names for screen readers.
+
+## Art lane: the gem backdrop's core glows through the glass
+
+The gem backdrop (Gem Swap, Gem 3D, Gem HD and the gem reels) has a warm glow in front of its centre gem, so the light reads through the faceted glass rather than as a solid bead. The other gems and the layout are unchanged.
+
 ## UI lane: Cycle Count and Baccarat fit a phone held sideways at 667 by 375, and Tower Moves fits at 568 by 320
 
 Cycle Count and Baccarat now use their sideways layout at this height too, so their Deal and bet buttons stay on screen. Baccarat's bet buttons are a little larger. Tower Moves and its boost are laid out like Link Up: the board sits on the left, the bet panel at the top of the right column, and Deal and the Calm or Wild buttons fit on the screen.

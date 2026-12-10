@@ -77,6 +77,43 @@ for row in range(8):
         bpy.context.active_object.data.materials.append(rivet)
 
 # the light: a warm spot from above and in front, its cone and pool across the lower wall
+def halo_plane(name, colour, strength, radius, loc):
+    """A soft warm glow behind the coin shelf: a plane whose emission fades to transparent at its edge (Object coordinates)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nd = nt.nodes
+    nd.clear()
+    out = nd.new('ShaderNodeOutputMaterial')
+    tc = nd.new('ShaderNodeTexCoord')
+    grad = nd.new('ShaderNodeTexGradient')
+    grad.gradient_type = 'SPHERICAL'
+    fade = nd.new('ShaderNodeMapRange')
+    fade.clamp = True
+    fade.inputs['From Min'].default_value = 0.5
+    fade.inputs['From Max'].default_value = 1.0
+    fade.inputs['To Min'].default_value = 0.0
+    fade.inputs['To Max'].default_value = 1.0
+    trans = nd.new('ShaderNodeBsdfTransparent')
+    em = nd.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = (*colour, 1.0)
+    em.inputs['Strength'].default_value = strength
+    mix = nd.new('ShaderNodeMixShader')
+    nt.links.new(tc.outputs['Object'], grad.inputs['Vector'])
+    nt.links.new(grad.outputs['Fac'], fade.inputs['Value'])
+    nt.links.new(fade.outputs['Result'], mix.inputs['Fac'])
+    nt.links.new(trans.outputs['BSDF'], mix.inputs[1])
+    nt.links.new(em.outputs['Emission'], mix.inputs[2])
+    nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=(math.radians(90), 0, 0))
+    p = bpy.context.active_object
+    p.scale = (radius * 2, radius * 2, 1.0)
+    p.data.materials.append(m)
+
+
+# a warm glow behind the coin shelf, between the back plate and the coins
+halo_plane('shelf_glow', (1.0, 0.7, 0.3), 0.3, 3.4, (0.0, -0.1, 0.5))
+
 bpy.ops.object.light_add(type='SPOT', location=(0.0, -14.0, 16.0))
 spot = bpy.context.active_object
 spot.data.energy = 9000

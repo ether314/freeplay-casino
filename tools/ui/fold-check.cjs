@@ -47,12 +47,15 @@ const MEASURE = `(() => {
   // "0 folds" hid Scratch Card Boost's button at 850 px, 6 px below the fold at 390 by 844.
   const ACTIONS = ['roll', 'spin', 'deal', 'draw', 'flip', 'play', 'walk', 'pick', 'start', 'bet', 'race', 'start race', 'call', 'launch', 'drop', 'drop a ball', 'drop a coin', 'buy card'];
   const btn = [...document.querySelectorAll('button')].find((e) => vis(e) && ACTIONS.includes(e.textContent.trim().toLowerCase()));
+  // set 1587: the lobby has no action button, so its first game tile's Play link is measured (the lobby's first action)
+  const tile = !btn ? [...document.querySelectorAll('.tile-play')].find(vis) : null;
   const stage = [...document.querySelectorAll('.ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt')].find(vis);
   // the gap is to whatever sits directly above the stage: the game header, or a pick row between them
   let above = stage ? stage.previousElementSibling : null;
   while (above && !vis(above)) above = above.previousElementSibling;
   return {
-    button: btn ? { label: btn.textContent.trim(), bottom: Math.round(btn.getBoundingClientRect().bottom) } : null,
+    button: btn ? { label: btn.textContent.trim(), bottom: Math.round(btn.getBoundingClientRect().bottom) } : tile ? { label: 'tile: ' + tile.textContent.trim().slice(0, 20), bottom: Math.round(tile.getBoundingClientRect().bottom) } : null,
+    hero: (() => { const hc = [...document.querySelectorAll('.hero-card')].find(vis); return hc ? Math.round(hc.getBoundingClientRect().bottom) : null; })(),
     gap: above && stage ? Math.round(stage.getBoundingClientRect().top - above.getBoundingClientRect().bottom) : null,
     above: above ? String(above.className).slice(0, 24) : null,
   };
@@ -84,7 +87,9 @@ const MEASURE = `(() => {
   for (const { id, r } of rows) {
     if (r.button) {
       withButton++;
-      if (r.button.bottom > FOLD) { folds++; console.log(`FOLD ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px (fold ${FOLD})`); }
+      // set 1588: the lobby's first tile is a list entry below its hero by design (set 1587), so it is printed as TILE and is not a fold
+      if (r.button.label.startsWith('tile:') && r.button.bottom > FOLD) { console.log(`TILE ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px (fold ${FOLD}, accepted: a list entry); hero card bottom ${r.hero} px`); }
+      else if (r.button.bottom > FOLD) { folds++; console.log(`FOLD ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px (fold ${FOLD})`); }
       else if (CLEARANCE && FOLD - r.button.bottom < CLEARANCE) { clear++; console.log(`CLEAR ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px, ${FOLD - r.button.bottom} px to the fold (minimum ${CLEARANCE})`); }
     }
     if (r.gap !== null) {

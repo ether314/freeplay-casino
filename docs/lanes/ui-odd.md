@@ -6275,3 +6275,100 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 3. Full 568 by 320 and 667 by 375 landscape checks after item 1: 20 and 15 below, sideways 0.
 
 - Next: item 1 of set 1310.
+
+## Set 1310 (2026-12-10): the top bar stays on one row at portrait 561 to 760 px (UI-O1310-1)
+- Finding (set 1309, audit at 667 by 844): the top bar wrapped to 107 px tall and the sound button dropped to a second row (on dice, slots and towermoves too, so pre-existing for that width).
+- Measured first (topbar probe, `top667.cjs`): brand 134, balance pills 294, sound 116, "Your numbers" 120, gaps 24 and side padding 40, against 667 px. About 60 px short.
+- Rule UI-O1310-1 (portrait, 561 to 760 px only): the sound text label hidden (its aria-label stays; the icon stays); the crown hidden (decorative); brand 16 px; balance pills 14 px with the number's minimum width at 4.5 rem; gap 8 px; the "Your numbers" button at 6% letter spacing and 8 px side padding; side padding 16 px. Tried first and kept out: hiding the balance's session-net figure (information) and the sound "more" button (the volume controls).
+- Measured after: one row (bar 61 px tall) at 580, 640, 667, 700 and 760 px.
+- Checks: `audit.cjs --widths 580,640,667,700,760 --ids dice,slots,towermoves`: `AUDIT: clean (3 game screens and the lobby)`, exit 0. `audit.cjs --widths 1024 --ids dice,slots,towermoves`: clean, exit 0 (the rule stops at 760 px). Full 568 by 320 landscape check: 20 below, the same 20, sideways 0 (the rule is portrait-only, so this run is a confirmation).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Note: the sound label is hidden at these widths, so a visible "Sound" caption is gone there; the icon and aria-label stay. A person may prefer the caption back at 700 px and up (Person-only: REVIEW.md item not added; this is a judgement the lane recorded here).
+
+## Queue for set 1311 (three items, each with its check; start item 1 next)
+1. The 561 px edge: `node tools/ui/audit.cjs --widths 561,600 --ids dice,lobby` exits 0 (the band starts at 561).
+2. The full phone audit at 580 and 667, all routes, in the background with a wait for its exit: `node tools/ui/audit.cjs --widths 580,667` exits 0 (about 2 minutes per width at this size; record the output file).
+3. The top-bar probe on the lobby at 667 by 844 (not a game): one row.
+
+- Next: item 1 of set 1311.
+
+## Set 1311 (2026-12-10): checks on the portrait top bar (UI-O1310-1); all clean
+- Item 1 (561 and 600 px, dice and lobby): `audit.cjs --widths 561,600 --ids dice,lobby`: clean, exit 0.
+- Item 2 (full phone audit, all routes): `audit.cjs --widths 580`: `AUDIT: clean (339 game screens and the lobby)`, exit 0; `audit.cjs --widths 667`: same result, exit 0. Each ran in the background with a wait for its exit.
+- Item 3 (lobby top bar at 667 by 844): one row, 61 px tall.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1312 (three items, each with its check; start item 1 next)
+1. Lobby at 561 to 760 px portrait (the hero and the progress card): `audit.cjs --widths 580,667 --ids lobby` exits 0 and `top667.cjs lobby` shows the first tile row above 600 px. If the hero is over 260 px at 667 by 844, shrink its art box (css/app.css).
+2. Landscape 568 by 320 full run with the topbar rule in place (done in set 1310, 20 below). Record the list again at the next full run only.
+3. The 667 by 844 pill tap sizes: `tapsize.cjs` at portrait 667 (not landscape) on the lobby and three games: no control under 44 px. Report only; no CSS change unless a control is under 44.
+
+- Next: item 1 of set 1312.
+
+## Set 1312 (2026-12-10): lobby at portrait 580 and 667; tap sizes at portrait 667 by 844 on every route; the Slots steppers fixed (UI-O1311-1)
+- Item 1 (lobby at 580 and 667 by 844): the hero is 512 px tall, the progress card 453 px, and the first tile row starts at 1402 px. The audit is clean. Decision: no change. The hero is a designed art panel on the shared lobby files (the other ui session's lobby work); the page scrolls, and no control is cut off by the fold on the lobby's own measures. Recorded, not changed.
+- Item 3 (tap sizes at portrait 667 by 844, every route): `tapportrait-all.txt`: 338 routes ok, except Roulette and its boost, whose number cells measure 40 by 38 px (board cells, not bet tools; the same cells are 33 by 38 px at 568 by 320). Roulette's board is the games lane's layout; recorded in the Vision list.
+- Finding fixed (UI-O1311-1): the bet steppers on Slots and its boost measured 34 px at 667 by 844. The 44 px size applied only at 560 px and under. The rule now also applies from 561 to 760 px portrait (in the UI-O1310-1 band). Re-measured: Slots, its boost and the lobby pass; `audit.cjs --widths 580,667 --ids slots,slotsboost,dice`: clean, exit 0.
+- Item 2 (full landscape run): the portrait rules cannot reach landscape, and set 1310 already ran the full 568 by 320 check (20 below, the same routes). Not run again.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1312)
+1. Roulette's number cells at portrait 561 to 760 px: 40 by 38 px. A board-cell change in the games lane's layout (roulette.js and its css). Check: tapportrait.cjs on roulette shows no cell under 44 px tall. Games-lane change; not made here.
+2. The lobby's hero at portrait 561 to 760 px is 512 px tall (above). A design call for the ui session that owns the lobby; no change here.
+
+- Next: the queue is empty. The next run takes Vision 1 only with the games lane's agreement, or starts a new set from the lane goal.
+
+## Set 1313 (2026-12-10): Roulette's portrait number spots: tried, no effect, reverted (parked)
+- Tried: a 44 px minimum height on `.rt-grid .spot` at portrait 561 to 760 px (UI-O1312-1). Measured after at 667 by 844: the spots stayed 40 by 38 px. Their rows are 54 CSS px from the spots' own content (the grid zoom is 0.7, so 54 px draws as 38), so a minimum height below that does nothing. Reverted; css/app.css carries no change from this try.
+- Parked: a 44 px drawn height needs the spots' content or padding smaller, or the board zoomed to 0.8 (a 14-row board grows by about 40 px at a time); both change the board's own design (the games lane's layout). Recorded as Vision item 1 (set 1312); no change made.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The lane starts a new set from the lane goal.
+
+## Set 1314 (2026-12-10): the lobby on a phone held sideways (568 by 320): name, hero and the first tile row (UI-O1313-1, UI-O1313-2)
+- Finding (measured, `lobbyl.cjs`): at 568 by 320 the lobby showed a coin and a dotted frame with no name (the brand is hidden below 640 px wide, and the hero text was hidden in this size), and its first game tile started at 323 px, under the 320 px edge. The lobby's own landscape line in the report said so too (`first tile top 323 px`).
+- Stack before: hero 80 to 176; a 24 px gap; filters 200 to 244; result count 246 to 267; search 271 to 315; first tile 323.
+- UI-O1313-1 (landscape, max-height 330): the result count is taken out of the layout (kept for screen readers); the search row's top margin is zero; the hero's bottom margin is 6 px; the lobby's section-head top margin is 8 px (from 24). Measured: filters 184 to 228; first tile 282 (38 px on the screen).
+- UI-O1313-2 (landscape, width 561 and up, max-height 420): the hero's heading stays (26 px, one line; the eyebrow and paragraph stay hidden). Screenshot (`lobby1314-568.png`): "Welcome to the House" in the hero, the filters and the search, and the top of the first tiles.
+- Checks: `landscape-check.cjs --viewports 568x320 --ids lobby`: first tile 282 px, sideways 0, main action below the viewport 0. The same at 667 by 375: sideways 0, below 0 (the tile stays at 323 there: the tile-row rule is in the 330 px band only, a recorded limit). Full 568 by 320 run: 343 screens, 20 below, the same 20 as set 1301, sideways 0.
+- Not changed: at 667 by 375 the first tile still starts at 323 (the 330 px band does not reach 375 px high). A 375-high band would need the same stack check; left as a Vision item.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1314)
+1. The lobby at 667 by 375: the first tile row starts at 323 px. Extend the set 1313 lobby rules to the 380 px band, then measure the same way (lobbyl.cjs at 667 by 375). Check: first tile under 300 px.
+2. Roulette's number cells at portrait 561 to 760 px: 40 by 38 px (board, games lane; parked in set 1313).
+3. The bet tools at 568 by 320 under 44 px (parked in set 1307).
+
+- Next: item 1 of the Vision list (lobby at 667 by 375).
+
+## Set 1315 (2026-12-10): Vision 1: the lobby at 667 by 375 (the 380 px landscape band for the set 1313 rules)
+- Change: the set 1313 lobby rules (result count out of the flow, search top margin zero, hero bottom margin 6 px, section-head top margin 8 px) now apply to landscape heights up to 380 px (from 330). Nothing else changes; the hero heading rule was already at 420 px.
+- Measured (`lobbyl667.cjs`): first tile at 282 px (was 323), 324 px tall; the filters 184 to 228.
+- Checks: `landscape-check.cjs --viewports 568x320 --ids lobby`: first tile 282, sideways 0, below 0. `--viewports 667x375 --ids lobby`: sideways 0, below 0. The 390-high phone (844 by 390) is outside the band and was not changed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision 2 and 3 are parked in the games lane's files (set 1313 and set 1307). The queue is empty; the next set takes a new item from the lane goal.
+
+## Set 1316 (2026-12-10): the lobby's landscape rules reach 420 px high (a 844 by 390 phone)
+- Measured (`lobbyl844.cjs`) before the change: at 844 by 390 the first tile started at 318 px (72 px on the screen), outside the 380 px band of set 1315.
+- Change: the lobby's landscape band (UI-O1313-1) now runs to 420 px high, the same band as the hero heading (UI-O1313-2). It touches only the lobby's hero margin, search row, result count and section head.
+- Measured after: first tile 277 px at 844 by 390 (from 318); 282 px at 568 by 320 and 667 by 375 (unchanged).
+- Checks: `landscape-check.cjs --ids lobby` at 568 by 320, 667 by 375 and 844 by 390: sideways 0, main action below 0, for each. Lobby only; no game route is in the band.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty again. The next set takes a new item from the lane goal; the open Vision items 2 and 3 are in the games lane's files (set 1313 and 1307).
+
+## Set 1317 (2026-12-10): the lobby at phone portrait (390 by 844): measured; parked as a design decision
+- Measured (`lobby390.cjs`, `heroparts.cjs`): the hero card 210 px (139 to 349, with the 3D picture 70 px), the featured "claim" panel 240 px (367 to 607), the progress card (`.pg-card`, features lane) 547 px (693 to 1240), then the filters at 1318 and the first game tile at 1569 px. At 360 by 800 the tile is at 1619 px.
+- Reading: a player scrolls about two screens to reach the first game at phone portrait. This is the same layout question as the desktop stack in the Blocked notes (2026-12-08): the progress card's height, and whether the featured panel sits under the tiles. Both belong to the features lane's cards (`.pg-card`, `.claim`) and to a lobby order decision.
+- Decision (this lane, recorded): not changed here. Shortening the progress card or moving the featured panel changes the features lane's content and the lobby's order, which is more than a layout rule. A cross-lane change would need that lane's agreement on what the card shows at phone size.
+- Measured, not blocked: the phone's tile row itself is fine (291 px tall tiles at 390). Only the distance above them is the question.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Parked item (Blocked, kind 2 with a person's call for the order): the lobby's order at phone portrait. Unblocks: the features lane's progress-card height at phone size, then a lobby order decision (featured panel under the tiles, or a collapsed progress card).
+- Next: the queue is empty. The next set takes a new item from the lane goal.
+
+## Set 1318 (2026-12-10): decision on the phone-portrait lobby order (parked item from set 1317): keep the order; no change
+- Checked the lobby's block tree at 390 by 844 (`lobbytop.cjs`): the lobby's children are the hero (with the featured `.claim` panel inside it), the jump button, the progress card (`.pg-card`), the section head (title and filters), the result count, the search row and one `.tiles` container that holds all 340 games.
+- Option 1, moved the featured panel and the progress card below the tiles with CSS order: rejected. The tiles are one container, so the panel would sit after all 340 games, where nobody reaches it. The featured panel is a promotion; that would hide it.
+- Option 2, collapse the progress card's detail rows at phone portrait with CSS: rejected for this lane. Its rows are the features lane's markup and copy (`pg-recap`, `pg-next`, `pg-chest-card`, `pg-open`), and hiding them by CSS would drop content the features lane ships.
+- Decision (this lane): no change to the phone-portrait lobby order. The first game is at 1569 px at 390 by 844; the tiles themselves are fine, and the distance above them is the features lane's content. If the owner wants the card shorter, that is a features-lane change to its markup, recorded in the cross-lane log as a request, not made here.
+- Parked item closed as a decision (kind 2, this lane's call). Nothing else depends on it.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The next set takes a new item from the lane goal.

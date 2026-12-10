@@ -98,6 +98,7 @@ const MEASURE = () => {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
   let overlaps = 0, controls = 0, covered = 0, knownCount = 0;
+  const rows = [];
   for (const id of ids) {
     await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
@@ -106,12 +107,16 @@ const MEASURE = () => {
     covered += res.covered;
     for (const p of res.pairs) {
       const label = p.replace(/ \(\d+ by \d+ px\)$/, '');
-      if ((KNOWN_OVERLAPS[`${WIDTH}x${HEIGHT}`]?.[id] || []).includes(label)) { knownCount++; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
+      // set 1590: a count in parentheses ("This week (4)") is matched as "(N)", so a week's new count does not turn a known pair into a finding
+      rows.push({ route: id || 'lobby', pair: label, known: false });
+      if ((KNOWN_OVERLAPS[`${WIDTH}x${HEIGHT}`]?.[id] || []).some((k) => k.replace(/\(\d+\)/g, '(N)') === label.replace(/\(\d+\)/g, '(N)'))) { knownCount++; rows[rows.length - 1].known = true; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
       overlaps++; console.log(`OVERLAP ${(id || 'lobby').padEnd(20)} ${p}`);
     }
   }
   await b.close();
   srv.close();
+  const jsonAt = process.argv.indexOf('--json');
+  if (jsonAt > -1) fs.writeFileSync(process.argv[jsonAt + 1], JSON.stringify(rows, null, 1) + '\n');
   console.log(`overlap-check: ${ids.length} routes at ${WIDTH} by ${HEIGHT} px; controls measured ${controls}; behind an open modal, skipped ${covered}; known ${knownCount}; overlapping pairs ${overlaps}`);
   process.exit(overlaps ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });
