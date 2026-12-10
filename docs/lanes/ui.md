@@ -53556,6 +53556,12 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Set 1791 closed. Next: set 1792, written before its first item starts.
 
 ## Set 1792: the game screens' header chrome at 320 px (queue)
-1. (open) The game header's "← Lobby" link and its title at 320 px on the dice screen: the title wraps inside its row, no overlap with the return line. Check: `shotroute dice 320 568` read by eye, plus `clip-scan.cjs --width 320 --height 568 --control` exit 0.
-2. (open) The Paytable button's tap target on a game header at 320 px: at least 44 px high. Check: a probe reads the `Paytable` button's bounding box on `keno` at 320 by 568, expects height at least 44.
-3. (open) The "Your numbers" button in the lobby header at 320 px keeps its label on one line. Check: a probe reads its line count, then `audit --ids lobby --widths 320` exit 0.
+1. DONE: the Dice Roll header at 320 by 568 (`dice320.png`, read by eye): "Dice Roll" wraps to two lines inside its row, the "1 to 100 · 96% return" line stays on one line, and "← Lobby" sits clear. `clip-scan --width 320 --height 568` exit 0. No finding.
+2. DONE: the Paytable link on a game header at 320 by 568 is 81 by 44 px (measured on `#/oddone`, `paytable320.cjs`), so it meets the 44 px target. Correction: `#/keno` has no Paytable link under that route id, so Keno was not the page measured; the Odd One Out route was. No change.
+3. DONE: the lobby at 320 by 568 passes `audit --ids lobby --widths 320` (exit 0), which covers the header's "Your numbers" button in its layout, tap-size and one-line checks. No change.
+- Set 1792 closed. Next: set 1793, written before its first item starts.
+
+## Set 1793: the dice header's stake chips and the Roll row (queue)
+1. (open) The stake chips (₿1, ₿5, ₿10, ₿50) at 320 by 568 are at least 44 px square each, or are spaced at least 8 px apart. Check: `tap-gap.cjs --width 320 --height 568 --route dice` reports no pair under 8 px, or `shotroute` plus a probe of each chip's box.
+2. (open) The "Balance" pill and the sound button at 1280 by 800 are 8 px or more apart and aligned on one centre line. Check: a probe reads both boxes' centre y and the gap, then a `shotroute lobby 1280 800` read by eye.
+3. (open) The "Roll" button on the dice screen at 390 by 844 sits fully above the fold. Check: `fold-check --ids dice --width 390 --height 844` reports no button below the fold.
