@@ -53071,3 +53071,10 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby at 1280 by 800: the top bar's balance chip does not wrap. Check: `node tools/ui/overlap-check.cjs --width 1280 --height 800 --ids lobby` exit 0 and the chip height measured at 1 line.
 5. Mines at 390 by 844: the readout and the first grid row are both visible without scrolling. Check: `node tools/ui/fold-check.cjs --ids mines` folds 0.
 - Queue status: item 1 starts now.
+
+### Manager request (2026-12-10, session 013AwwL9KPXrxjdV225NLmXW): card bet-line restack at 568 by 320
+- Target: the Bridge Hands family (Bridge Hands, Bridge Hands Boost, and the Lantern Row and Rope Knots card template the same panel drives), Deal below the fold at 568 by 320.
+- Measured before (set 1752 check, css/bridgehands.css landscape band, the page as shipped): `.bj-panel` top 194, height 214; chips row 44 px; `.bet-line` 164 px tall in a 259 px column (amount 244 to 280, tools 292 to 336, Deal 348 to 408).
+- Tried (this request, not committed): a two-column grid for `.bet-line`: label and amount in column 1, tools in column 2, Deal spanning both columns. Result: `.bet-line` 110 px; Deal 294 to 354, 34 px below the fold. Saves 54 px, leaves 34 px. Same evidence as the earlier parked attempts (sets 1415 and 1420): zooming the panel drops chips to 33 px.
+- Decision: parked, not shipped. A partial restack would move the Deal but not into view, and making the Deal 44 px would still leave it about 18 px below the fold. The fit needs the chips and the Deal in different rows of the panel, a markup change in the games lane's template, not a CSS-only restack. This is the third failed attempt on this item (the two zoom attempts in set 1415 and 1420 plus this one), so the rule parks it.
+- The manager's fallback is taken: the next Vision item. Cross-lane log: no change made, so no line in `docs/lanes/cross-lane.md`.
