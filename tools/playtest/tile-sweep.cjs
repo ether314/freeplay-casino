@@ -29,6 +29,7 @@ const VIEWS = [
 const FAMILIES = {
   mines: { master: 'assets/mines/bg-mines-1600.png', selector: '.art.art-mines' },
   breaker: { master: 'assets/breaker/bg-breaker-1440.png', selector: '.art.art-breaker' },
+  dice: { master: 'assets/dice/bg-dice-2560.png', selector: '.art.art-dice' },
 };
 
 function args() {
@@ -46,20 +47,24 @@ function viewsFor(rule) {
 
 // [{ d: descriptor, file }] from the first base rule line of the family's selector in css/scene.css.
 // The rule line for a selector: the base rule, or the media line that repeats it (`phone` is max-width 600 px, `band` 355 to 370 px).
+// The media text is matched by its max-width or min-width part only: the phone lines differ in their minimum (18px for Breaker, 14px for Dice).
 const MEDIA = {
-  base: '',
-  phone: '@media (max-width:600px) and (min-width:18px) { ',
-  band: '@media (min-width:355px) and (max-width:370px) { ',
+  base: /^/,
+  phone: /^@media \(max-width:600px\)[^{]*\{ /,
+  band: /^@media \(min-width:355px\) and \(max-width:370px\) \{ /,
 };
 
 function ruleLine(selector, rule) {
   const css = fs.readFileSync(path.join(ROOT, 'css', 'scene.css'), 'utf8').split('\n');
-  return css.find((l) => l.startsWith(MEDIA[rule] + selector + ' { background: image-set('));
+  return css.find((l) => {
+    const m = l.match(MEDIA[rule]);
+    return m && l.slice(m[0].length).startsWith(selector + ' { background: image-set(');
+  });
 }
 
 function liveList(selector, rule) {
   const line = ruleLine(selector, rule);
-  if (!line) throw new Error(`no base rule for ${selector}`);
+  if (!line) return [];  // this family has no such media line (Mines has no phone line): the caller says so and skips it
   const body = line.split('image-set(')[1].split(') center')[0];
   const out = [];
   const re = /url\('\.\.\/assets\/([^']+)'\)\s*([\d.]+)x/g;
@@ -89,7 +94,7 @@ function measure(copyFile, masterFile, w, h, dpr, pos) {
 
 function main() {
   const { family, only, rule, strict, floor } = args();
-  if (!MEDIA[rule] && rule !== 'base') throw new Error(`--rule must be base, phone or band`);
+  if (!MEDIA[rule]) throw new Error(`--rule must be base, phone or band`);
   const fams = family ? [family] : Object.keys(FAMILIES);
   const onlyKey = only ? only.split(',').map(Number) : null;
   let rows = 0;
@@ -97,6 +102,10 @@ function main() {
   for (const fam of fams) {
     const { master, selector } = FAMILIES[fam];
     const list = liveList(selector, rule);
+    if (!list.length) {
+      console.log(`${rule}\t${fam}\tno ${rule} line for ${selector} in css/scene.css: skipped`);
+      continue;
+    }
     const pos = positionOf(selector, rule);
     for (const [w, h, dpr] of viewsFor(rule)) {
       if (onlyKey && !(onlyKey[0] === w && onlyKey[1] === dpr)) continue;
