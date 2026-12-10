@@ -36,6 +36,10 @@ At 568 by 320, the ten set codes are one row across the top of the stage, each a
 
 At 568 by 320, the set codes on the side of Pack Rip are spaced so none overlaps the next. The codes stay readable; they are shorter at that height only.
 
+## UI lane: a game's result line no longer paints over the top bar when the page scrolls
+
+On Keno and the other games with a result line, scrolling under the top bar hid the coin counter behind the message at 320 by 568. The top bar now stays above the message; dialogs still open above everything.
+
 ## UI lane: the Recently played chips put the game category on its own line
 
 On phones up to 480 px wide, each chip in Jump back in shows the game name on one line and its category (for example PLAYER-FAVORED) below it, instead of breaking at the hyphen.
