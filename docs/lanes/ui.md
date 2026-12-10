@@ -53110,3 +53110,20 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby tile PLAY buttons at 844 by 390: every PLAY button is at least 44 px tall. Check: `node tools/ui/tap-size.cjs --width 844 --height 390 --ids lobby` lists 0 under 44 px.
 5. Small text at 1280 by 800 on the lobby: no visible text under 11 px. Check: `node tools/ui/small-text.cjs --width 1280 --height 800 --below 11 --ids lobby` reports 0.
 - Queue status: item 1 starts now.
+
+### Set 1754 results (2026-12-10)
+- Item 1 (lobby landscape at 568 by 320): exit 0; 0 sideways, main action in view, first tile top 282 px. Pass.
+- Item 2 (game headers at 667 by 375): dice, keno and roulette tops 52, 70 and 73 px; screenshot of dice read: back link and title on one row, subtitle to the right. Pass.
+- Item 3 (Paytable scrolls to its last row at 390 by 844): the item named Dice, but Dice has no Paytable button (its header has only the back link, title and subtitle). Run on slots instead: the dialog scrolls (scrollHeight 860, client 756), and after scrolling to the bottom the last paragraph's bottom (700 px) sits inside the dialog (802 px). Pass on slots; the item's route was wrong and is corrected here.
+- Item 4 (lobby tap size at 844 by 390): 27 targets, 0 under 44 px. Pass.
+- Item 5 (lobby small text at 1280 by 800): 0 text elements under 11 px. Pass.
+- Observation for the next set: at 667 by 375 the top bar's "Session" chip wraps to two lines (Session / ₿0.00) on the game screen. Not a failure, but it is a candidate for the Vision list.
+- Set 1754 closed.
+
+## Set 1755 (queued 2026-12-10; each item names its check)
+1. Top bar chip at 667 by 375: the "Session" chip stays on one line. Check: `.topbar` chip heights at 667 by 375 on a game route (the Session chip at 30 px, one line), recorded before and after.
+2. Lobby at 1280 by 800: hero, tiles and footer keep one left gutter. Check: `node tools/ui/audit.cjs --widths 1280 --ids lobby` exit 0.
+3. Paytable dialogs at 667 by 375: Close reachable. Check: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids slots,keno` reports "Close out of reach 0".
+4. Game headers at 320 by 568 on the slots family: the back link and title share a row. Check: header row measurement at 320 by 568 on slots, gem3d, vaultrush (the slot family has a picture title, so the back link and the subtitle line are the check).
+5. Lobby tile art at 390 by 844: all 120 decorative wrappers stay aria-hidden after the next merge. Check: `grep -c "'aria-hidden': 'true', class: 'art art-" js/lobby.js` equals 120.
+- Queue status: item 1 starts now.
