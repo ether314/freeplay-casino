@@ -1,3 +1,7 @@
+## Games lane: new game Coin Towers and Coin Towers Boost
+
+Six coins are dropped one at a time onto six piles, then the towers play Bulgarian solitaire: one coin comes off every pile and the coins taken make a new pile, round after round, until the staircase 3-2-1 appears. The number of rounds it takes pays. 96.0000% exact over all 46,656 drops (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when it takes 6 rounds). The simulator recounts every drop on the 11-state partition graph.
+
 ## Games lane: new game Longest Climb and Longest Climb Boost
 
 The tiles 1 to 9 are shuffled into a row and the game lights the longest climb: the most tiles that can be picked left to right with each bigger than the last. Its length pays; a row that climbs all the way, or falls all the way, is a 1-in-362,880 jackpot. 96.0000% exact over all 362,880 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the longest climb is 3 or 4). The simulator checks every count against the Robinson-Schensted correspondence.
