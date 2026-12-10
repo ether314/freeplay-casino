@@ -14747,9 +14747,12 @@ QUEUE 28 (written 2026-12-10, each item names its check):
 - (b) DONE, no change (2026-12-10): Quad Heads shows four matching heads at 390, which fits "all four heads pays".
 - (c) DONE (2026-12-10): picture-gap: pictures 101 of 362 routes; closer than 10 px: 0 (exit 0).
 
-QUEUE 29 is written when queue 28 closes: the next Vision items are the arcade tiles' copy-to-picture check (Gem Dig, High Striker and Lockpick were read at 390 in band 114,000; add any that were not).
+QUEUE 29 (written 2026-12-10, each item names its check):
+- (a) Triple Seven and Nudge Reels share lobby.artTriple (three reels). Read both at 390; Nudge's copy names a near miss, so the picture must not show a finished win that contradicts it. Check: two tile reads at 390.
+- (b) Six Count and Four Dice Hands share lobby.artFourDice (four dice). Read both at 390; the picture must show four dice. Check: two tile reads at 390.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) and (b). Check: exit 0, result recorded here.
 
-NEXT (queue 28 closed; queue 29 to write): the lane's next item from Vision.
+NEXT (queue 29, written 2026-12-10): (a) Triple Seven and Nudge Reels tiles at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
