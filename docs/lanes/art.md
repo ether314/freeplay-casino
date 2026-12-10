@@ -16019,3 +16019,37 @@ QUEUE 130 (written 2026-12-10, each item names its check):
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
 
 NEXT (queue 130, written 2026-12-10): (a) re-check every row measured from a rotated bounding box.
+
+## Queue 130 results (2026-12-10)
+
+- (a) DONE. Rows whose size was read from a rotated element's bounding box. Re-checked with `layout_w` and drawn area = (layout × inline scale)² × fraction:
+  - Heads and High: the only defect. Corrected in queue 129 (coin 0.9x, die 1.15x in a wrapper; both about 3,720 px²).
+  - Tails and Even, Roll and Flip, Heads and Red, the three-coin rows, Quad Heads: their elements are unrotated (`.die.c` and `.sym.c` have no tilt in `css/bonus.css`; the card is in a wrapper with no nth rule). Bounding box equals layout × scale. Correct as recorded.
+  - Card rows (queue 127): rotated by nth rules; true size 74×106 in every row (layout check, queue 128). Correct.
+  - Dice rows with `.die.l`/`.die.r` (Two Dice, Dice Duel, Boost Dice and others): the same raster for every face (queue 125 b), so a rotated box changes nothing about the drawn area. No change.
+  - Symbol rows with `.sym.l`/`.sym.r` (art-slots): measured from the SVG files (symbol-area), not from boxes. Correct as recorded (queue 118).
+- (b) DONE. Inline `transform` on a lobby symbol or die (the only ones in `js/lobby.js`: `artWildTriple` and `artWildTripleBoost` crown 0.92, `artHeadsRed` coin 1.2, `artHeadsHigh` coin 0.9, `artTailsEven` coin 0.86, `artDieCoin` coin 0.8, and the die wrappers):
+  - art-bonus coins and dice have no class transform (`.art-bonus .sym.c` and `.sym.l` set size only; `.die.c` none), so the inline scales lose nothing.
+  - Die `.r` tilts (`css/bonus.css:31`) were lost on Tails and Even before queue 129; now kept by the wrapper.
+  - Crowns in the Wild Triples (`.art-slots .sym.c`): the inline `scale(0.92)` overrides the tile-hover lift (`css/app.css:243`, `scale(1.12) translateY(-4px)`) on that one picture. Decision: keep. The crown's fixed size is the purpose of the inline scale (balanced to the row by drawn area, queue 118); the hover lift is a feel effect on one symbol, and moving the scale onto a wrapper would change the flex layout of that picture. Recorded; the feel lane may decide otherwise.
+- (c) Standing: badge check unchanged.
+
+QUEUE 131 (written 2026-12-10, each item names its check):
+- (a) Measure the crown hover on the Wild Triple tile in a real browser: hover the tile, read the crown's computed transform, and record whether the lift runs. Check: a line in these notes with the computed transform on hover and without; no code change unless the lift is blocked by something other than the inline scale.
+- (b) Put `layout_w`/`layout_h` into every table in these notes from now on (bounding boxes are for placement only). Check: the next table written in these notes has a layout column.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 131, written 2026-12-10): (a) measure the crown hover on the Wild Triple tile in a browser.
+
+## Queue 131 results (2026-12-10)
+
+- (a) DONE: Crown Wild Triple tile (`tile-boxes`-style probe in a browser, 390 px). The crown's computed transform is `matrix(0.92, 0, 0, 0.92, 0, 0)` both before and on hover; the width is 112 px both times. The inline scale blocks the tile-hover lift on that one picture (`css/app.css:243`). Decision kept (queue 130 b).
+- (b) Standing: tables now carry the layout column (this section's tables use layout sizes).
+- (c) Standing: badge check unchanged.
+
+QUEUE 132 (written 2026-12-10, each item names its check):
+- (a) Three-dice rows: Sic Bo (`artSicBo`), Three Dice (`artThreeDice`), High Total (`artHighTotal`), Low Three (`artLowThree`), Dice Run (`artDiceRun`), No Six (`artNoSix`), Dice Thirteen (`artDiceThirteen`), Any Pair (`artAnyPair`), Lone One (`artLoneOne`), All Same (`artAllSame`). Measure each row's dice with `tile-boxes.cjs SEL="img.die"` and read `layout_w`. Check: a table with layout sizes; any die more than 1 px from its row's others is fixed (a `.art-dice` size rule is not the place: use the row's own style hook) and re-measured.
+- (b) Audit the Quad Heads routes at 320 and 390 (`quadheads,quadheadsboost`): `node tools/ui/audit.cjs --ids quadheads,quadheadsboost --widths 320,390` exit 0.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 132, written 2026-12-10): (a) measure the layout size of every die in the three-dice rows.
