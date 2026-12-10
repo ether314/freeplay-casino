@@ -36,12 +36,20 @@ const ids = process.argv.includes('--ids')
 // printed as "known", not as a finding: keno and kenoboost (set 1570), mines and minesboost (set 1571), roulette and rouletteboost (set 1572).
 // A pair not in this list is a finding, and so is a known pair that moves.
 const KNOWN_OVERLAPS = {
-  keno: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],
-  kenoboost: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],
-  mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
-  minesboost: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
-  roulette: ['Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
-  rouletteboost: ['Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
+  // keyed by width x height; the 390 by 844 pairs are the bet docks of set 1570 to 1572
+  '390x844': {
+    keno: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],
+    kenoboost: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],
+    mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
+    minesboost: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
+    roulette: ['Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
+    rouletteboost: ['Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
+  },
+  // set 1582: at 561 by 844 the keno bet line (sticky from 561 px, UI-V32-1) covers the Add chips and Play at first view
+  '561x844': {
+    keno: ['Add ₿5.00 | Halve bet', 'Add ₿10.00 | Double bet', 'Add ₿10.00 | Play', 'Add ₿50.00 | Play'],
+    kenoboost: ['Add ₿5.00 | Halve bet', 'Add ₿10.00 | Double bet', 'Add ₿10.00 | Play', 'Add ₿50.00 | Play'],
+  },
 };
 // Runs in the page: the visible controls with their boxes, then every overlapping pair that is not nested.
 const MEASURE = () => {
@@ -87,7 +95,7 @@ const MEASURE = () => {
     covered += res.covered;
     for (const p of res.pairs) {
       const label = p.replace(/ \(\d+ by \d+ px\)$/, '');
-      if ((KNOWN_OVERLAPS[id] || []).includes(label)) { knownCount++; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
+      if ((KNOWN_OVERLAPS[`${WIDTH}x${HEIGHT}`]?.[id] || []).includes(label)) { knownCount++; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
       overlaps++; console.log(`OVERLAP ${(id || 'lobby').padEnd(20)} ${p}`);
     }
   }
