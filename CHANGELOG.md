@@ -1,3 +1,7 @@
+## Games lane: new game Link Up and Link Up Boost
+
+Eight points stand on a ring and seven links are drawn at random among the 28 possible pairs, one at a time. Points joined by links form groups; the biggest group is lit gold and its size (3 to 8) pays, so a scattered picture is rare and pays most. 96.0000% exact over all 1,184,040 sets of links (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the biggest group is 7). The simulator checks the groups a second way by breadth-first search, and the all-connected count against the number of spanning trees of eight points, 8^6 = 262,144.
+
 ## Games lane: new game Heap Swaps and Heap Swaps Boost
 
 Seven keys numbered 1 to 7 are dealt in a random order and added one by one to a binary min-heap, drawn as a tree of seven places: each key takes the next free place and swaps with its parent while the parent is bigger, with a running swap count. The total swaps (0 to 10) pay by band: no swaps and nine or ten swaps are rare and pay most. 96.0000% exact over all 5,040 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 1 to 4 swaps). The simulator checks the heap property after every key and the swaps a second way, as the number of bigger ancestors.
