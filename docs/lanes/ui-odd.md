@@ -6460,3 +6460,17 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Two attempts at the bet tools now failed (set 1327 and this set). Parked under Blocked with the evidence. Each route's bet line would need its own grid check, which is a games-lane layout change.
 - Next: the Vision list (set 1328), item 1 (Roulette cells at 561 to 760 px portrait) is in the games lane's file, so item 2 (the lobby's filter chips at 320 px) is next.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1331 (2026-12-10): Vision 2 and 3 checked (no change); new Vision list
+- Vision 2, the lobby's small tap targets at 320 by 640 and 390 by 844 (`lobbytap.cjs`): none under 44 px in the first 1200 px of the page. No change.
+- Vision 3, the dialog Close buttons (`closetap.cjs`): 95 by 46 px on `slots` and `latincheck` at 568 by 320 and 390 by 844. Three routes (dice, blackjack, roulette) did not open a Paytable with the selector used, so the check covers two routes only; it is recorded as partial, not as clean for all.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1331)
+1. Dice, blackjack and roulette's Paytable opener: find its selector (the probe missed it) and extend the Close check to all routes at 568 by 320 and 390 by 844. Check: `closetap.cjs` lists a 44 px Close on every route it opens.
+2. Lottery's number grid at 667 by 375 (parked, set 1329): try a 40 px square at this width only, with the Draw row kept in view. Check: `landscape-check.cjs --viewports 667x375 --ids lottery` shows Draw above 375, and `tapsize.cjs lottery` lists no grid square under 36 px.
+3. The lobby's first tile row at 390 by 844 (1569 px, set 1317): a short "Play now" strip under the hero that links to the first game, without moving the progress card (features lane). Check: `lobby390.cjs` reports the first tile under 1200 px.
+4. Stage screens at 667 by 375 (parked, set 1328): a per-screen "Spin" sticky bar (a fixed button at the bottom of the viewport) for the Slots family only. Check: `below667.cjs slots` reports Spin visible within the viewport.
+5. Bet-line tools (parked, set 1330): one route at a time, a grid with Deal beside the tools, starting with `sumtoten` and its boost (the one measured case that worked). Check: `landscape-check.cjs --viewports 568x320 --ids sumtoten,sumtotenboost` stays at 0 below, and `tapsize.cjs sumtoten` lists no tool under 44 px.
+
+- Next: Vision 1 (the Paytable opener selector on dice, blackjack and roulette).
