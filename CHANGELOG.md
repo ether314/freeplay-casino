@@ -1,3 +1,10 @@
+## Games lane: new game Chain Reaction and Chain Reaction Boost
+
+Eight colored cells are drawn in a row. Every run of three or more equal cells pops, the cells either side close up, and the game repeats until no run is left, so one pop can set off the next. The number of cells popped pays, and a clean sweep of all eight is the rarest result. 96.0000% exact over all 6,561 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when nothing or just 3 cells pop). The simulator pops every row a second way with a regular expression.
+## Art lane: lobby gems stay sharp on a few more sideways phones
+
+On a phone held sideways at a window 673 to 691 pixels wide (some Android phones and a few split-screen sizes), the Gem Rush diamond, the star and the Vault crown in the lobby could look soft: in a check of 438 window and scaling combinations 57 were a little soft (the lowest 34 dB of a 41 dB target). They are all sharp now (540 combinations, the lowest 41.7). Nothing about size or layout changed.
+
 ## Art lane: Gem Dig shows three gems
 
 The lobby picture of Gem Dig now shows three uncovered gems on a diagonal, to match "dig for three gems". It showed one. The game itself is unchanged.
