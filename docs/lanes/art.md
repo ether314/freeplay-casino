@@ -14713,10 +14713,10 @@ QUEUE 24 (written 2026-12-10, each item names its check):
 
 QUEUE 25 (written 2026-12-10, each item names its check):
 - (a) Vision: the lobby tiles of the nine arcade mini-games (Gem Echo, High Striker, Lockpick, Gem Dig, Gem Pairs and the others) share one frame style. Read two more arcade tiles at 390 and record whether any picture shows its copy's object. Check: tile read at 390 per tile, audit on those routes at 320 and 390.
-- (b) Vision: the boosted tiles that share a plain tile's picture are already recorded as a decision (queue 4 b). Re-check two of them at 2x for legibility of the boost badge over the picture. Check: tile read at 2x.
+- (b) DONE (2026-12-10): First Tail at 2x (the plain tile, with its NEW badge): the six coins and the ringed tail read, and the badge sits clear of the picture. No change.
 - (c) DONE (2026-12-10): Longest Run and its boost showed four heads, the same as Quad Heads, but the copy names the longest run of heads. Added `artLongestRun` in `js/games/new-game-art.js` (a tail, then a ringed run of three heads) and wired both tiles in `js/main.js`. Read at 390; audit clean at 320 and 390 on longestrun and longestrunboost.
 
-NEXT (queue 25, written 2026-12-10): (a) two more arcade tiles at 390.
+NEXT (queue 25, written 2026-12-10): (a) two more arcade tiles at 390 (not yet read: pick two arcade tiles whose copy names an object).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
