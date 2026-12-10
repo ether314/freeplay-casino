@@ -5838,3 +5838,13 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 111 to 103. Newly below: none. Audit at 320 and 390 clean (7 screens). Screenshots checked (ou568.png, ld568.png: Roll and Start on screen).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the remaining routes below 320 px at 568 by 320 (103 in the report), starting with the 426 to 460 px rows in docs/lanes/reports/landscape568x320-main-bottom.txt, measured with stack.cjs first.
+
+## Set 1259 (2026-12-10): the faces and pick family (16 routes cleared)
+- Rule UI-O1259-1: the bet panel of Four, Five, Three and Two Faces, Face Pick, Double Pick, Triple Pick and Chuck-a-Luck (with boosts) is split into halves by the 430 px rule, so the bet line stood 164 px tall. Full-width panel (display block), bet line gaps 2 px, chips at 80%, Deal padding 10 px.
+- Rule UI-O1259-2 and -3: the picture row at 80% with 4 px top margin and no bottom margin, the pay pills at 80%, the pick row at 80% (85% then 80%). Faces routes end at 320 px exactly.
+- Rule UI-O1259-4 (Chuck-a-Luck): its section class is "chuck", not the route id, so the rules name `.chuck`. Bet line at 88%, pick row at 75% with no bottom margin.
+- Rule UI-O1259-5 (Double Pick, Triple Pick): the face row at 80% with 4 px top and 8 px bottom margin (the 8 px keeps the face buttons clear of the board rim in screenshot dp568.png); bet line at 88%.
+- Count 103 to 87. Newly below: none. Audit at 320 and 390 clean (7 screens). Screenshots checked (dp568.png, ck568.png: Roll on screen).
+- Trade-off recorded: the pick row and face row are drawn at 75 to 80%, so their buttons are about 35 px tall at this size. The audit does not cover this size.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Chuck-a-Luck is done; the remaining 87 routes are in docs/lanes/reports/landscape568x320-main-bottom.txt. Next group: the 438 to 467 px routes (Symmetry Grid, Six Symbols, Heads Red, Rock Paper Scissors, Three Card, Two Dice), measured with stack.cjs first.

@@ -2092,3 +2092,42 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.overunder, .overunderboost) .ck-screen { margin-bottom: 0 !important; }
   body .game:is(.overunder, .overunderboost) .bet-line { zoom: 0.9; }
 }
+
+/* UI-O1259-1: the faces and pick family at 568 by 320 (Four Faces, Five Faces, Three Faces, Two Faces, Face Pick, Double Pick, Triple Pick, Chuck-a-Luck and their boosts): the bet panel is split into halves by the 430 px rule, so the bet line stands 164 px tall and Deal ends 432 to 459 px down. Give the panel the full width, as in set 1258, with the chips drawn at 80% and the bet line gaps and Deal padding trimmed. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel { display: block; max-width: none; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1259-2: the faces and pick family after the full-width bet panel: the picture row (dice and message) drawn at 80% with its top margin cut to 4 px, the pay pills at 80%, and the pick row at 85%. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-screen { zoom: 0.8; margin-top: 4px !important; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-pays { zoom: 0.8; margin-top: 0 !important; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-picks { zoom: 0.85; }
+}
+
+/* UI-O1259-3: the same family, 4 px over after 1259-2: the picture row loses its bottom margin and the pick row is drawn at 80%. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-screen { margin-bottom: 0 !important; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-picks { zoom: 0.8; }
+}
+
+/* UI-O1259-4: Chuck-a-Luck and boost (their section class is "chuck", not the route id) at 568 by 320: the same full-width bet panel and trims as the faces family in 1259-1 to 1259-3, with the bet line drawn at 90% so Deal clears the edge. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.chuck) .bj-panel { display: block; max-width: none; }
+  body .game:is(.chuck) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
+  body .game:is(.chuck) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.chuck) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+  body .game:is(.chuck) .ck-screen { zoom: 0.8; margin-top: 4px !important; margin-bottom: 0 !important; }
+  body .game:is(.chuck) .ck-pays { zoom: 0.8; margin-top: 0 !important; }
+  body .game:is(.chuck) .ck-picks { zoom: 0.75; margin-bottom: 0 !important; }
+  body .game:is(.chuck) .bet-line { zoom: 0.88; }
+}
+
+/* UI-O1259-5: Double Pick, Triple Pick and boosts at 568 by 320: the face row (44 px, 14 px margins) is drawn at 80% with 4 px margins, and the bet line at 88%, so Deal ends above 320 px. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .dp-faces { margin: 4px 0 8px !important; zoom: 0.8; }
+  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .bj-panel > .bet-line { zoom: 0.88; }
+}
