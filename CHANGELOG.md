@@ -1,3 +1,7 @@
+## Games lane: new game Sum Edge and Sum Edge Boost
+
+- Three dice; the sum pays by how far it is from the middle. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Mirror Dice and Mirror Dice Boost
 
 - Six dice folded in the middle; each facing pair that matches pays by count and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
