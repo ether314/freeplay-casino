@@ -15531,7 +15531,20 @@ QUEUE 98 (written 2026-12-10, each item names its check):
 - (b) Read Cheapest Route Boost at 320 px, where the 3 CSS px gap may close. Check: recorded; a real overlap fixed with its audit at 320.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` after any fix. Check: exit 0.
 
-NEXT (queue 98, written 2026-12-10): (a) read the next four BOOSTED tiles after Cheapest Route Boost.
+- (a) DONE (2026-12-10), four BOOSTED tiles read at 390 px with their own copy:
+  - Symmetry Grid Boost ("a light and dark grid · all eight symmetries pay"): 3×3 grid with a mirror line. Matches. Badge clear. No change.
+  - Mirror Maze Boost ("a beam and mirrors · a long path pays"): beam path through mirrors. Matches. Top-left cell clears the pill by about 7 CSS px. No change.
+  - Tide Pools Boost ("six columns and rain · a flood pays"): six columns, three rows (the grid moved below the pill in an earlier fix). Matches. No change.
+  - Room Booking Boost ("five bookings and rooms · one room pays"): five booking blocks. Matches. Top-left block clears the pill by about 5 px, the margin already recorded as a decision. No change.
+- (b) DONE (2026-12-10): Cheapest Route Boost read at 320 px: the grid clears the pill by about 10 CSS px. No change.
+- Remaining: BOOSTED tiles after Room Booking Boost in `js/main.js` order.
+
+QUEUE 99 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order (after Room Booking Boost), at 390 px with their own copy. Check: each read recorded; a count or symbol defect fixed with its audit and picture-gap.
+- (b) Record, at 390 px, the gap between the BOOSTED pill and the nearest picture shape for every BOOSTED tile, as a measurement; any gap under 3 CSS px goes in this file with the tile name. Check: a table of gaps in these notes; no overlap left.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+NEXT (queue 99, written 2026-12-10): (a) read the next four BOOSTED tiles after Room Booking Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
