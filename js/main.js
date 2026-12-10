@@ -248,6 +248,8 @@ const GAMES = [
   { id: 'mailboxmixboost', name: 'Mailbox Mix Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six mailboxes, loops pay · six loops pays 128.5× · 102% return', mod: lazy('./games/mailboxmix-boost.js'), art: gameArt.artMailboxMix },
   { id: 'pairingdice', name: 'Pairing Dice', cat: 'table', badge: 'NEW', blurb: 'Six dice pair up by face, and the number of pairs pays · three pairs pays 5.46× · 96% return', mod: lazy('./games/pairingdice.js'), art: gameArt.artPairingDice },
   { id: 'pairingdiceboost', name: 'Pairing Dice Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six dice, pairs pay · three pairs pays 6.47× · 102% return', mod: lazy('./games/pairingdice-boost.js'), art: gameArt.artPairingDice },
+  { id: 'lowdrop', name: 'Low Card Drop', cat: 'table', badge: 'NEW', blurb: 'Five dice, and the lowest face shown pays · a lowest 6 pays 279.66× · 96% return', mod: lazy('./games/lowdrop.js'), art: gameArt.artLowDrop },
+  { id: 'lowdropboost', name: 'Low Card Drop Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five dice, the lowest face pays · a lowest 6 pays 578.72× · 102% return', mod: lazy('./games/lowdrop-boost.js'), art: gameArt.artLowDrop },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -694,6 +696,8 @@ TRACK_FOR.mailboxmix = 'lounge';
 TRACK_FOR.mailboxmixboost = 'lounge';
 TRACK_FOR.pairingdice = 'lounge';
 TRACK_FOR.pairingdiceboost = 'lounge';
+TRACK_FOR.lowdrop = 'lounge';
+TRACK_FOR.lowdropboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

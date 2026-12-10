@@ -1,3 +1,7 @@
+## Games lane: new game Low Card Drop and Low Card Drop Boost
+
+- Five dice; the lowest face shown pays and the lowest dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Pairing Dice and Pairing Dice Boost
 
 - Six dice pair up by face; the number of pairs pays and the paired dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
