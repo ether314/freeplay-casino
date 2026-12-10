@@ -6591,3 +6591,18 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 5. The Paytable dialog at 320 by 568 landscape on the new games: Close reachable with the dialog scrolled to its end. Check: `landscape-check.cjs --viewports 568x320 --ids roundrobinboost,latincheckboost` shows Close out of reach 0.
 
 - Next: Vision 1 (the new games at 1280 by 800).
+
+## Set 1344 (2026-12-10): Vision 1 to 5 done; no change
+- Vision 1, the audit at 1280 on the four newest games: clean.
+- Vision 2 and 5, the landscape checks at 667 by 375 (latincheck, roundrobin) and 568 by 320 (the boosts' Close): 0 below, sideways 0, Close out of reach 0.
+- Vision 3, the full 667 by 375 run after merging main: 15 below, the known set (353 screens, sideways 0). No new route.
+- Vision 4, the phone fold check over all games (`fold-check.cjs`): 352 routes, 348 action buttons measured, folds 0.
+- The Vision list is checked. The open work is the parked set (bet tools and chips, Lottery, the stage screens), which needs a bet-panel layout project and is in the Blocked notes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the lane needs a decision from the parked set. The next unblocked candidate is a bet-panel layout for the zoomed games (set 1330's grid worked on sumtoten; the next step is one more route group at a time, each checked with its own landscape run).
+
+## Set 1345 (2026-12-10): bet-panel grid group 2 (diceclimb and its boost): not applicable; parked with the width limit
+- Measured at 568 by 320 (`bl.cjs diceclimb`): the bet line is already one row (BET, amount, the three tools and Deal), 318 px wide at the route's 0.75 zoom. The tools draw at 33 px tall.
+- A grid does not help: the bet line is one row, not a stack. A 44 px tool needs the tool row about 33 px wider than the panel (130 px of tools become about 170 px), which pushes the row past 318 px. A height-only fix (min-height in drawn px) would leave the tools 33 px wide, so the target stays under 44 px on one side.
+- Decision: the 44 px tool target is met only where the panel has room (Sum to Ten, set 1334). diceclimb and its boost stay at 33 px tools, recorded with this reason. The landscape check on these routes passes (0 below, sideways 0), so the main action is not affected.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
