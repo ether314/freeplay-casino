@@ -51731,3 +51731,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue (open): 1930 (keno landscape, the parked item) and 1928 (the sixsymbols measurement, open).
   1930. Vision: the keno landscape item (queue 1343, parked under Blocked). Check: a measured landscape run at 844 by 390 on keno, with the bet-row overlap either fixed or recorded with its figures.
 - Start: queue item 1930.
+
+## Set 1568 (item 1930 checked: keno landscape)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1930: `landscape-check.cjs --viewports 844x390 --ids keno,kenoboost`: 2 screens, 0 sideways scroll, 0 main action below the 390 px viewport, 0 dialogs with Close out of reach, exit 0.
+- What this shows and what it does not: the landscape check measures sideways scroll, the main action's position and the dialog Close reach. It does not measure overlap between two controls, which is what the Blocked item (queue 1343, set 1214) describes (the `bet-amount` label and a dock button covering the ₿1 to ₿50 row). So the item stays parked under Blocked with this run added; its check for overlap is not in the tool set.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): 1928 (sixsymbols measurement, open) and the parked 1343 (keno overlap, needs an overlap check that the tool set lacks).
+  1931. Vision: write a small overlap check in `tools/ui/` (shared tooling): for each control pair in the `.bet-line` and dock of keno at 844 by 390, report any pair whose boxes intersect. Check: keno's pairs measured and the count named; exit 0 when none overlap.
+- Start: queue item 1931.
