@@ -53391,3 +53391,10 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby at 844 by 390 (landscape): the dialog title-row rule does not apply (it is under 560 px width only), so the landscape dialogs are unchanged. Check: the Your numbers footer top at 844 by 390 recorded (expected: unchanged).
 5. Paytable Close on a phone held sideways at 667 by 375 (the rule is width-scoped, so Close stays in the footer): Close reachable. Check: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids slots` reports Close out of reach 0.
 - Queue status: item 1 starts now.
+
+### Set 1771 results (2026-12-10, item 3 pending its background run)
+- Item 1 (pride Paytable title row at 320 by 568): the title wraps to two lines (46 to 104 px); Close 199 to 294 px, inside the dialog (16 to 304 px); no overflow. Pass.
+- Item 2 (Your numbers and pride at 320 by 568): scrollWidth 284 equals clientWidth 284 (no sideways overflow). Pass.
+- Item 3 (focus ring on Close, focus-contrast at 390 by 844): running in the background at the time of writing.
+- Item 4 (Your numbers footer at 844 by 390): unchanged, as expected (the rule is under 560 px width). Close is at the end of the dialog's scroll (bottom 1,020 px against a 347 px box), reached by scrolling, as the landscape check's "Close out of reach 0" already records. Pass for "unchanged".
+- Item 5 (landscape Paytable at 667 by 375, slots): landscape-check exit 0; 2 dialogs opened; Close out of reach 0. Pass.
