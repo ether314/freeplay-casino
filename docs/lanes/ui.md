@@ -51714,3 +51714,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1929. Vision: the Calm or Wild row folds (cyclecount, zigzag, dialspreadboost, colorruns; sets 1464, 1483). Check: the cross-lane requests (1674, 1718) answered in cross-lane.md, or the requests re-sent with the measured heights.
   1930. Vision: the keno landscape item (queue 1343, parked under Blocked). Check: a measured landscape run at 844 by 390 on keno with the bet-row overlap either fixed or recorded with its figures.
 - Start: queue item 1928.
+
+## Set 1566 (item 1928 partly read; the measurement is still open)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1928 reading (by reading the files, not by a browser probe): the Six Symbols screen uses the shared `.bj-panel` bet panel with a `.bet-line` and a `.chips` row (`js/games/symbols.js` builds it; the rules are in `css/app.css` around lines 2137 to 2140, which make the panel a block with a wrapped bet line at the landscape and narrow widths). The tall part at 533 by 768 is most likely that bet panel stacked above the Roll button, but the stage height itself is not measured. An earlier browser probe for it was refused by the permission check (set 1457 of this lane's notes), so it is not repeated here.
+- Decision: 1928 stays open. It is not blocked on a decision; it needs a measurement path the permission check allows, which the lane does not work around. Recorded in Blocked as UI-1649 (set 1457).
+- No game or shared file changed in this set. Checks only (the file read).
+- Queue (open): 1929 and 1930 as written in set 1565; 1928 is open and waits for the measurement path above.
+- Start: queue item 1929.
