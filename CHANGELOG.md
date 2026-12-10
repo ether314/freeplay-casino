@@ -1,3 +1,7 @@
+## UI lane: Roll on Sum to Ten and its boost is on screen on a phone held sideways at 568 by 320
+
+The pick rows and dice sit on the left and the total, message and bet panel on the right in that size, so Roll fits on the screen. The routes below 320 px go from 50 to 48.
+
 ## UI lane: Deal on the 342 px family (Bracket, Balance Beam, Cheapest Route, Gap Fill, Gear Train, Tide Pools, Tangle, Mirror Maze, Room Booking, Map Colours, Hailstone and their boosts) is on screen on a phone held sideways at 568 by 320
 
 The Calm or Wild row sits under the board in that size, so the bet panel and Deal move up onto the screen. The routes below 320 px go from 72 to 50.
