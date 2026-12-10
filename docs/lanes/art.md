@@ -16040,3 +16040,16 @@ QUEUE 131 (written 2026-12-10, each item names its check):
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
 
 NEXT (queue 131, written 2026-12-10): (a) measure the crown hover on the Wild Triple tile in a browser.
+
+## Queue 131 results (2026-12-10)
+
+- (a) DONE: Crown Wild Triple tile (`tile-boxes`-style probe in a browser, 390 px). The crown's computed transform is `matrix(0.92, 0, 0, 0.92, 0, 0)` both before and on hover; the width is 112 px both times. The inline scale blocks the tile-hover lift on that one picture (`css/app.css:243`). Decision kept (queue 130 b).
+- (b) Standing: tables now carry the layout column (this section's tables use layout sizes).
+- (c) Standing: badge check unchanged.
+
+QUEUE 132 (written 2026-12-10, each item names its check):
+- (a) Three-dice rows: Sic Bo (`artSicBo`), Three Dice (`artThreeDice`), High Total (`artHighTotal`), Low Three (`artLowThree`), Dice Run (`artDiceRun`), No Six (`artNoSix`), Dice Thirteen (`artDiceThirteen`), Any Pair (`artAnyPair`), Lone One (`artLoneOne`), All Same (`artAllSame`). Measure each row's dice with `tile-boxes.cjs SEL="img.die"` and read `layout_w`. Check: a table with layout sizes; any die more than 1 px from its row's others is fixed (a `.art-dice` size rule is not the place: use the row's own style hook) and re-measured.
+- (b) Audit the Quad Heads routes at 320 and 390 (`quadheads,quadheadsboost`): `node tools/ui/audit.cjs --ids quadheads,quadheadsboost --widths 320,390` exit 0.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 132, written 2026-12-10): (a) measure the layout size of every die in the three-dice rows.
