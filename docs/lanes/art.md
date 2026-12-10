@@ -15670,7 +15670,18 @@ QUEUE 109 (written 2026-12-10, each item names its check):
 - (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 109, written 2026-12-10): (a) read the next four BOOSTED tiles after Hailstone Boost.
+- (a) DONE (2026-12-10), four BOOSTED tiles after Bracket Boost in `js/main.js` order, read at 390 px:
+  - Balance Beam Boost ("six chips on a seesaw"): four chips on one side and two on the other. Matches. Badge clear. No change.
+  - Cycle Count Boost ("five tiles in five slots"): tiles 1 to 5 round a ring of five slots. Matches. Badge clear. No change.
+  - Tangle Boost ("five shuffled tiles"): the queue 101 fix holds; the top-left node clears the pill. No change.
+  - Zigzag Boost ("six bars · no turns"): six points, five bars between them, the same as the earlier decision for Zigzag (six points read as six bars). No change.
+
+QUEUE 110 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Zigzag Boost, at 390 px with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 110, written 2026-12-10): (a) read the next four BOOSTED tiles after Zigzag Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
