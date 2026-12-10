@@ -2,7 +2,7 @@
 
 /* illustrated stage backdrops */
 .stage.gem { background: url('../assets/bg-gem.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #6a2fc9 0%, #321a80 40%, #120a38 80%); }
-.stage.vault { background: url('../assets/bg-vault.svg') center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #a65a0a 0%, #4a2608 45%, #160a10 85%); }
+.stage.vault { background: linear-gradient(rgba(10, 6, 4, 0.35), rgba(10, 6, 4, 0.35)), image-set(url('../assets/bg-vault-1200.webp') 1x, url('../assets/bg-vault-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #a65a0a 0%, #4a2608 45%, #160a10 85%); }
 
 .felt, .rt-grid { background: var(--noise), image-set(url('../assets/bg-table-1200.webp') 1x, url('../assets/bg-table-2400.webp') 2x) center / cover no-repeat padding-box, radial-gradient(ellipse at 50% 30%, #1fb07a, #0c5a40 62%, #073a2a) padding-box, linear-gradient(145deg, #7a4b22, #c8924a 25%, #4a2a10 55%, #b07a38 80%, #5a3414) border-box; }
 
@@ -238,7 +238,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
 .art.art-gemswap { background: url('../assets/bg-swap.svg') center 60% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 
-.game.vaultkey .vk-cards, .game.vaultkey .vk-doors { background: url('../assets/bg-vault.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
+.game.vaultkey .vk-cards, .game.vaultkey .vk-doors { background: image-set(url('../assets/bg-vault-1200.webp') 1x, url('../assets/bg-vault-2400.webp') 2x) center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 .game.cherryscatter .cs-reels { background: url('../assets/bg-gem.svg') center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 .game.longestrun .lr-coins { background: image-set(url('../assets/bg-dice-1280.webp') 1x, url('../assets/bg-dice-2560.webp') 2x) center / cover no-repeat, #2a1260; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 /* the blank pieces' question marks are set inline (#6a648e on #2a2740, 2.6:1 over the picture): a lighter lavender that is still dim, 5:1. Any game's blank piece: Longest Run's coins, First Tail's and Coin Pattern's tiles, Walk's steps (2026-11-24) */
@@ -1753,7 +1753,7 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 
 .mg:has(.ge-grid) .mg-stage { background: url('../assets/bg-gem.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.hs-wrap) .mg-stage { background: url('../assets/bg-whack.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.lp-digit) .mg-stage { background: linear-gradient(rgba(14, 6, 28, 0.5), rgba(14, 6, 28, 0.5)), url('../assets/bg-vault.svg') center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.lp-digit) .mg-stage { background: linear-gradient(rgba(14, 6, 28, 0.5), rgba(14, 6, 28, 0.5)), image-set(url('../assets/bg-vault-1200.webp') 1x, url('../assets/bg-vault-2400.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.ge-grid) .mg-overlay, .mg:has(.hs-wrap) .mg-overlay, .mg:has(.lp-digit) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 .mg-stage:has(.mg-overlay:not([hidden])) .lp-try { visibility: hidden; }
 /* Gem Dig (the features lane's, on main from 2026-11-23): the rock face of the Mines backdrop, since the game digs for gems in a field. Same pattern as the three stages above. */
