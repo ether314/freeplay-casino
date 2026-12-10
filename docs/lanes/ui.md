@@ -53884,3 +53884,13 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. DONE: `audit.cjs --ids keno --widths 390,561` exit 0; `fold-check --ids keno --width 390 --height 844` reports 0 folds.
 - Set 1822 closed with the Keno trade-off above. Known limit: keno's Play at 561 by 900 sits one scroll below the fold.
 - Next: set 1823, written from the Vision list at the start of the next run.
+
+## Set 1823: the 561 by 900 fold run after the Keno change (queue)
+1. DONE: `fold-check --width 561 --height 900` over 426 routes: 6 folds (exit 1). Gem 3D 901 px, Gem HD 902 px, Vault Boost 904 px, Vault Rush 905 px (SPIN, the cabinet layout); Keno and Keno Boost 933 px (Play, from UI-1822-1). Output: `scratchpad/fold561-1823.txt`.
+   - Keno, Keno Boost: the trade-off in set 1822 item 3, recorded.
+   - Gem HD: set 1820 listed three folds (Gem 3D, Vault Boost, Vault Rush) and did not list Gem HD. It is now 2 px over. Cause not established; the 1820 stage padding was reverted, so the likely source is a merge from another lane. Next: `blocks561.cjs gemhd` against the set 1820 commit to see which.
+2. (open) Find the cause of the Gem HD fold: check out the commit before the 1820 band rules into a scratch worktree, measure `fold-check --ids gemhd --width 561 --height 900`, and compare with HEAD. Check: the cause is named in these notes, and either a fix ships or the item is parked under "Blocked" with the evidence.
+3. (open) Keno Play above the fold at 561 by 900 without covering the chips: measure whether a 4 to 6 px cut in the keno board's top margin in the band brings Play to 900 with the static bet line. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` reports 0 folds, and `kenopos.cjs` keeps the chips above the bet line. If it does not clear, park it.
+4. (open) Keno "Your numbers" wrap at 561: the header's second row. Check: `overlap.cjs --ids keno --widths 561,600` exit 0 and the header is one row at 561 (or the wrap is recorded).
+5. (open) Cabinet SPIN folds (Gem 3D, Gem HD, Vault Boost, Vault Rush) at 561 by 900: measure the cabinet HUD's own height in the band, and state the art-lane decision in these notes rather than changing the art lane's files.
+- Queue status: item 1 done. Next: item 2 (Gem HD cause).
