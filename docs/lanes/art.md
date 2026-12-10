@@ -15724,7 +15724,15 @@ QUEUE 114 (written 2026-12-10, each item names its check):
 - (b) Record the 320 px read of the Two From the Bag and Crown Wild Triple pictures (both changed in this session), since their rows are the tightest at the narrow width. Check: each read recorded; a clipped or overlapping shape fixed with `tools/ui/audit.cjs --ids twobag,twobagboost,wildtriple,wildtripleboost --widths 320`.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 
-NEXT (queue 114, written 2026-12-10): (a) read the two least-read plain tiles at 390 px with their plain copy.
+- (a) DONE (2026-12-10): the least-read plain tiles were tied at two mentions (Water Jugs, Longest Climb, Coin Towers, Tile Spiral). Water Jugs ("A 3-unit and a 5-unit jug"): two jugs, the right one taller. Matches. Longest Climb ("Nine shuffled tiles"): tiles 1 to 9. Matches. No change.
+- (b) DONE (2026-12-10): 320 px reads. Two From the Bag ("Six balls, two red"): six balls, two red, four blue, clear of the PLAY pill. Matches. No change. Crown Wild Triple Boost ("three cherries"): DECISION, no change. The right reel is the game's `cherry.svg` symbol, which draws a red faceted shape closer to a heart than a cherry. The picture matches the game's own symbol (`js/games/wildtriple-math.js` pays on `cherry`), so the copy and the picture agree within the game. Recorded here as a known look, not a defect. A new cherry symbol would be a symbol-art change for the art lane's own asset folder: a queue item, not a fix in this pass. Audit `--ids twobag,twobagboost,wildtriple,wildtripleboost --widths 320` exit 0.
+
+QUEUE 115 (written 2026-12-10, each item names its check):
+- (a) Make a cherry symbol that reads as a cherry (two red round fruits on green stems) as `assets/symbols/cherry-fruit.svg` in `tools/assets/`, and show it on the Crown Wild Triple Boost tile only, not the game reels. Check: tile read at 2x; audit `--ids wildtriple,wildtripleboost --widths 320,390`; the game's own reels still use `cherry.svg` (unchanged file). Decision to be recorded: the tile shows the cherry, the game keeps its symbol.
+- (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 115, written 2026-12-10): (a) draw the cherry symbol for the Crown Wild Triple Boost tile.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
