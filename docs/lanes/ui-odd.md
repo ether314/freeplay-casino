@@ -6766,3 +6766,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - Coinflip is not a fold (fold-check reports a 0 px gap above its stage only). It is still in the landscape-check list at 568 by 320 (Deal below the viewport); it stays in Vision 1 with pickbox.
 - Vision 1 partly done; coinflip is the rest. Next: coinflip (Vision 1), then the sins group (Vision 2).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1369 (2026-12-10): Coin Flip and its boost at 568 by 320 (Vision 1 finished, UI-O1365-3)
+- Measured first: Flip at 479 px (159 px below the fold). The bet panel is 261 px wide in the stack and its own children stack vertically (label, amount, tools, Flip), so it is 152 px tall.
+- Change (UI-O1365-3, app.css end of file): the Latin Check two-column arrangement (UI-O1326-1), at landscape up to 330 px high only. The coin and mode buttons go left; the bet panel takes 0.88 zoom at the top of the right column. Flip now sits at 251 px (bet panel bottom).
+- Measured: landscape-check 568 by 320, 667 by 375 and 844 by 390 on coinflip and coinflipboost: 0 below. Audit at 320 and 390 on coinflip: clean (the id `coinflipboost` is not a route; the boost shares the base class). text-widows: 0. focus-return at 568 by 320: clean.
+- Screenshot at 568 by 320 (scratchpad): Flip, chips and the tools are visible; the payout text is cut below the fold (scrolled, like the other stacks).
+- Full 568 by 320 run: 363 screens, 16 below, sideways 0. Coin Flip left the list. One route, blackjackboost, appeared in this run only (Deal 642 px in the full sweep); it measures 0 folds alone (`fold-check`, `landscape-check --ids blackjackboost,blackjack`: 0 below in both). Recorded as a sweep flake: the next full run checks it again. If it folds again, it goes to Vision with its own measurement.
+- Vision 1 is done (pickbox and coinflip). Next: Vision 2, the sins group at 568 by 320 (envy, greed, gluttony, lust, pride, sloth, wrath).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

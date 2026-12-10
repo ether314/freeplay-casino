@@ -1,6 +1,10 @@
 ## Art lane: Twin Reels shows its reels
 
 The lobby picture of Twin Reels and Twin Reels Boost is now two cream reels with a gold bar in each, over a gold payline. Before, it showed a pile of gold bars with no reels. Nothing changes in the game itself.
+## UI lane: Mirror Run, Pairing Up, Symmetry Grid, Pick a Box and Coin Flip fit a 568 by 320 phone
+
+The bet panel and chips of Mirror Run, Pairing Up, Symmetry Grid and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320; Symmetry Grid's message is a little smaller too. Pick a Box and its boost move to the two-column landscape layout (Latin Check's arrangement), so the bet panel sits beside the pick grid. Coin Flip and its boost move to the same arrangement, with the Flip button above the fold at 568 by 320. Nothing changes on other screen sizes or in the games themselves.
+
 ## UI lane: Six Symbols and its boost put Roll above the fold at 481 to 560 px
 
 The same reorder as Dice Roll: at 481 to 560 px wide, the bet bar (chips, bet, Roll) sits under the title and above the dice stage. Roll was 1076 px down at 533 by 768 and is in view now. Both Six Symbols routes; audit clean at 481, 533 and 560.
@@ -8,9 +12,6 @@ The same reorder as Dice Roll: at 481 to 560 px wide, the bet bar (chips, bet, R
 ## UI lane: Dice Roll puts its Roll button above the fold at 481 to 560 px
 
 On a phone held upright at 481 to 560 px wide (a large phone or a small tablet), the chips, the bet and Roll sit right under the game title, above the board. Before, Roll was 835 px down at 533 by 768. The rest of the game is unchanged, and the other games in this band are not changed yet.
-## UI lane: Mirror Run, Pairing Up, Symmetry Grid and Pick a Box fit a 568 by 320 phone
-
-The bet panel and chips of Mirror Run, Pairing Up, Symmetry Grid and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320; Symmetry Grid's message is a little smaller too. Pick a Box and its boost move to the two-column landscape layout (Latin Check's arrangement), so the bet panel sits beside the pick grid. Nothing changes on other screen sizes or in the games themselves.
 
 ## Art lane: lobby gems stay sharp on a phone held sideways
 
