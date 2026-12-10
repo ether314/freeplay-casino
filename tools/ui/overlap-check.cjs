@@ -106,7 +106,8 @@ const MEASURE = () => {
     covered += res.covered;
     for (const p of res.pairs) {
       const label = p.replace(/ \(\d+ by \d+ px\)$/, '');
-      if ((KNOWN_OVERLAPS[`${WIDTH}x${HEIGHT}`]?.[id] || []).includes(label)) { knownCount++; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
+      // set 1590: a count in parentheses ("This week (4)") is matched as "(N)", so a week's new count does not turn a known pair into a finding
+      if ((KNOWN_OVERLAPS[`${WIDTH}x${HEIGHT}`]?.[id] || []).some((k) => k.replace(/\(\d+\)/g, '(N)') === label.replace(/\(\d+\)/g, '(N)'))) { knownCount++; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
       overlaps++; console.log(`OVERLAP ${(id || 'lobby').padEnd(20)} ${p}`);
     }
   }
