@@ -14725,7 +14725,18 @@ QUEUE 26 (written 2026-12-10, each item names its check):
 - (b) Whack-a-Gem ("tap on green" family): read the tile at 390; the picture should show a hole or a gem that pops up. Check: tile read at 390, audit on whack at 320 and 390.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) and (b). Check: exit 0, result recorded here.
 
-NEXT (queue 26, written 2026-12-10): (a) Gem Catch tile at 390.
+- (a) DONE, no change (2026-12-10): Gem Catch shows three gems over a gold catcher ("catch the gems").
+- (b) DONE, no change (2026-12-10): Whack-a-Gem shows four holes with one gem up (its copy is "30 seconds"; the first capture by "tap on green" was Quick Draw, so use the tile's own copy when capturing).
+- (c) DONE (2026-12-10): picture-gap exits 0, 100 of 362 routes, none under 10 px (the count was 101 on the earlier run; it moved with other lanes' changes, not this lane's).
+
+QUEUE 27 (written 2026-12-10, each item names its check):
+- (a) Tile capture: each capture must match on the tile's own copy, since copy shared with another tile ("tap on green") can pick the wrong tile. Add a line to the notes' capture recipe. Check: the notes name the rule.
+- (b) Lobby pictures of the four table games with the same blurb family (Lucky Five, Same Color Pair, Coin Streak, Dice Duel): read each at 390, record whether the picture shows its copy. Check: four tile reads at 390.
+- (c) Re-run the audit on any route changed in (b). Check: audit exit 0 at 320 and 390.
+
+CAPTURE RULE (2026-12-10): `TILE="<text>"` matches the first tile whose text contains it. Use copy that appears only on the tile, not copy another tile shares ("tap on green" hits Quick Draw, not Whack-a-Gem). Check the picture is the one you asked for before you read it.
+
+NEXT (queue 27, written 2026-12-10): (b) the four table games with the same blurb family.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
