@@ -2472,3 +2472,18 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.towermoves) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.towermoves) .bet-line > .dice-bet-tools, body .game:is(.towermoves) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1310-1: the top bar at portrait widths from 561 to 760 px (a folded foldable, a small tablet). At 667 by 844 it wrapped to 107 px tall with the sound button on a second row (the audit at --widths 667). Hide the sound text label (its aria-label stays; the icon remains), and take the brand and the balance pill down a size, so the bar keeps one row. Check: top-bar children on one row at 580, 640, 667 and 760 by 844 (topbar probe), and `audit.cjs --widths 580,640,667,760` clean for the topbar. */
+@media (orientation: portrait) and (min-width: 561px) and (max-width: 760px) {
+  .topbar .sound-label { display: none; }
+  .topbar .brand-name { font-size: 18px; }
+  .topbar .crown-ico { width: 22px; height: 22px; }
+  .topbar .pill { font-size: 15px; }
+  .topbar { gap: 8px; }
+  .topbar .icon-btn.numbers-btn { letter-spacing: 0.06em; padding: 7px 8px; }
+  .topbar .pill .bal-num { min-width: 4.5rem; }
+  .topbar { padding-left: 16px; padding-right: 16px; }
+  .topbar .brand-name { font-size: 16px; }
+  .topbar .crown-ico { display: none; }
+  .topbar .pill { font-size: 14px; }
+}
