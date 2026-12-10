@@ -232,7 +232,11 @@
       (gimp-selection-none image)
       (gimp-layer-set-opacity fr 85))
     ; title, in a gold gradient with a dark rim
-    (let* ((tx (car (gimp-text-fontname image -1 0 0 title 0 TRUE (cond ((> (string-length title) 9) 116) ((> (string-length title) 8) 132) ((> (string-length title) 7) 148) (else 168)) PIXELS "Cinzel Bold")))
+    ; the size follows the letter count, then a title wider than 860 px (inside the gold frame; GLOOMWOOD is nine wide letters) is scaled down to fit
+    (let* ((sz (cond ((> (string-length title) 9) 116) ((> (string-length title) 8) 132) ((> (string-length title) 7) 148) (else 168)))
+           (tx (car (gimp-text-fontname image -1 0 0 title 0 TRUE sz PIXELS "Cinzel Bold")))
+           (tw0 (car (gimp-drawable-width tx)))
+           (fit (if (> tw0 860) (gimp-text-layer-set-font-size tx (* sz (/ 860.0 tw0)) PIXELS) 0))
            (tw (car (gimp-drawable-width tx))))
       (gimp-layer-set-offsets tx (/ (- W tw) 2) 262)
       (let ((rim (new-layer image "rim" W H LAYER-MODE-NORMAL 100)))
