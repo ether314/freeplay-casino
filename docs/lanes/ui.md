@@ -52492,3 +52492,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Vision: list the routes whose bet dock is pinned at 560 px wide and up (the rule at css/app.css line 1468 and the rule at line 1237) and check one screen each at 667 by 375 at scroll 300, by eye. Record the count only.
 5. Close set 1699 with one line each in the notes.
 - Queue status (set 1699): none done. Start: item 1.
+- set 1699 item 1 (roulette at 390 by 844, end of page, by eye): the table's bottom row and the 2:1 bets in view above the pinned panel, the panel's chips, Undo, Clear, Repeat last and Spin in view. Pass.
+- set 1699 item 2 (Keno at 667 by 375, scroll 300, by eye): the bet row sits below the number grid's last row; nothing covered. Pass.
+- set 1699 item 3 (`landscape-check --viewports 667x375` on keno, kenoboost, roulette, mines, dice): 5 screens, 0 sideways, 0 main action below, 5 dialogs opened and 0 with Close out of reach. Pass.
+- Queue status (set 1699): items 1 to 3 done; item 4 (Vision count) and item 5 (close) open.
