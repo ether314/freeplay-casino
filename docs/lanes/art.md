@@ -16511,3 +16511,9 @@ QUEUE 167 (next section, each item with its check):
 1. Breaker 1x below 250 css: at a phone at 240 css the 1x box is 240 by 188 device px: read the 720 Breaker copy (the live 1x) at 240 by 188 and at the 1x box 250 by 188 (already 40.1). Check: readings; any under 42 recorded under Blocked (kind 2).
 2. Mines 1x at 240 css: the live 720 copy (a whole square) at 240 by 188, the same question. Check: reading in these notes.
 3. Whack, Stack and Crash stay parked (Person-only, REVIEW.md: a simpler texture).
+
+RESULT queue 167 (1)(2), 2026-12-10, DONE: the 1x 720 copies at 240 by 188 device px read Breaker 45.5 dB and Mines 44.5 dB (density 3.0 for both). At 250 px Mines reads 44.5 and Breaker 40.1 (the known decision, Blocked above). No new copy.
+QUEUE 168 (next section, each item with its check):
+1. Full width sweep of both tiles: the probe (`tile-views`) at the viewport widths 360, 480, 600, 620, 700, 830, 860, 900, 960, 1000, 1100 and 1280 at 1x, 1.25x, 1.5x and 2x, recording each box's width and the copy requested. Check: a table in these notes (tile, DPR, width, box, copy), and every combination that requests a copy not in the density report is listed under Blocked or fixed.
+2. Breaker 1x at the 250 css box (40.1 dB): try a whole-picture copy at 780 (between the 720 and 960) for that box only with its density at 3.1; a kind-2 decision if it does not reach 42.0. Check: the reading in these notes.
+3. Whack, Stack and Crash stay parked (Person-only, REVIEW.md: a simpler texture).
