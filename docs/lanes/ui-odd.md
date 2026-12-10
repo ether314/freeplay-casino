@@ -7560,3 +7560,8 @@ The queue has no unblocked item. Five new items, each with its check:
 - tap-size.cjs at 320 by 640 on the lobby: 36 pointer targets checked, 2 search clear buttons checked, 0 taps landing on a target under 44 px.
 - Vision 9 is done for the lobby at 320 px.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1434 (2026-12-10): Vision 10, focus return on the dialogs at 568 by 320 (clean, no code change)
+- focus-return.cjs at 568 by 320 on bridgehands, lanternrow, lottery and roulette: 6 dialogs opened and closed by Escape, 0 not opened, 0 with focus lost (exit 0).
+- Vision 10 is done for these four routes. Repeat on any new route with a Paytable.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
