@@ -14651,6 +14651,12 @@ Q12 band 38 (55,500 to 57,000 px, 2026-12-10): Gap Fill Boost fine. Compass Pick
 QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) Q12 bands 39 and 40 (57,000 to 60,000 px), one line per tile, a file changed only for a measured defect.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
-- (c) Sic Bo and its boost share artSicBo, a three-dice row like artThreeDice. Give Sic Bo its own picture (three dice in a bowl), check: tile read at 390, audit on sicbo and sicboboost.
-NEXT (queue 6, 2026-12-10): (c) Sic Bo, then (a) bands 39 and 40.
+- (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
+NEXT (queue 6, 2026-12-10): (a) bands 39 and 40; then queue 7.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
+Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
+
+QUEUE 7 (written 2026-12-10, each item names its check):
+- (a) Chuck-a-luck and Chuck-a-luck Boost use `lobby.artChuck`. Read the picture at tile size; if it is the generic three-dice row, give it a cage picture (three dice in a spinning cage), check: tile read at 390, audit on chuckaluck and chuckaluckboost.
+- (b) Six Symbols and its boost use `lobby.artSixSymbols` (three symbols on a dice-shaped tile). Read the picture at tile size, check whether the symbols read; fix only a measured defect, check: tile read at 390, audit on symbols and symbolsboost.
+- (c) Q12 bands 41 and 42 (60,000 to 63,000 px), one line per tile, a file changed only for a measured defect.

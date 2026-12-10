@@ -369,6 +369,20 @@ export const artDiceRace = () => {
   return frame('diceRace', ...out);
 };
 
+export const artSicBo = () => {
+  // three dice tumbling in a dark bowl: the bowl is drawn first, the dice sit over its rim
+  const PIPS = { 3: [[-5, -5], [0, 0], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]] };
+  const die = (cx, cy, face, fill, rot) => {
+    const g = [el('rect', { x: cx - 15, y: cy - 15, width: 30, height: 30, rx: 6, fill, stroke: INK, 'stroke-width': 2, transform: `rotate(${rot} ${cx} ${cy})` })];
+    PIPS[face].forEach(([dx, dy]) => g.push(el('circle', { cx: cx + dx * 1.5, cy: cy + dy * 1.5, r: 2.5, fill: INK, transform: `rotate(${rot} ${cx} ${cy})` })));
+    return g;
+  };
+  const out = [el('path', { d: 'M40 58 Q100 150 160 58 Z', fill: '#2a1648', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' })];
+  out.push(...die(70, 50, 5, TEAL, -14), ...die(100, 40, 3, GOLD, 6), ...die(130, 52, 4, PINK, -6));
+  out.push(el('path', { d: 'M40 58 Q100 150 160 58', fill: 'none', stroke: GOLD, 'stroke-width': 2.5 }));
+  return frame('sicbo', ...out);
+};
+
 export const artTopDie = () => {
   // three dice in a row; the highest face (a six) is lit gold, so the picture shows which die is the top one
   const PIPS = { 2: [[-5, -5], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 6: [[-5, -5], [5, -5], [-5, 0], [5, 0], [-5, 5], [5, 5]] };

@@ -51,13 +51,15 @@ const MEASURE = `(() => {
   // set 1587: the lobby has no action button, so its first game tile's Play link is measured (the lobby's first action)
   const tile = !btn ? [...document.querySelectorAll('.tile-play')].find(vis) : null;
   // set 1610: a game whose play is its board (Gem Swap's gems, Penalty's zones) has no action button; its last cell is measured instead
+  // set 1628: a list page (progress, arcade, play-money) has no action, so its first visible control is measured (printed as 'page: first control')
+  const pageCtl = !btn && !tile && ![...document.querySelectorAll('.gw-cell, .pen-zone')].some(vis) ? [...document.querySelectorAll('.pg-page a, .pg-page button, .arcade-page a, .arcade-page button')].find(vis) : null;
   const boardCell = !btn && !tile ? [...document.querySelectorAll('.gw-cell, .pen-zone')].filter(vis).pop() : null;
   const stage = [...document.querySelectorAll('.ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt')].find(vis);
   // the gap is to whatever sits directly above the stage: the game header, or a pick row between them
   let above = stage ? stage.previousElementSibling : null;
   while (above && !vis(above)) above = above.previousElementSibling;
   return {
-    button: btn ? { label: btn.textContent.trim(), bottom: Math.round(btn.getBoundingClientRect().bottom) } : boardCell ? { label: 'board: last cell', bottom: Math.round(boardCell.getBoundingClientRect().bottom) } : tile ? { label: 'tile: ' + tile.textContent.trim().slice(0, 20), bottom: Math.round(tile.getBoundingClientRect().bottom) } : null,
+    button: btn ? { label: btn.textContent.trim(), bottom: Math.round(btn.getBoundingClientRect().bottom) } : pageCtl ? { label: 'page: first control', bottom: Math.round(pageCtl.getBoundingClientRect().bottom) } : boardCell ? { label: 'board: last cell', bottom: Math.round(boardCell.getBoundingClientRect().bottom) } : tile ? { label: 'tile: ' + tile.textContent.trim().slice(0, 20), bottom: Math.round(tile.getBoundingClientRect().bottom) } : null,
     hero: (() => { const hc = [...document.querySelectorAll('.hero-card')].find(vis); return hc ? Math.round(hc.getBoundingClientRect().bottom) : null; })(),
     jump: (() => { const j = [...document.querySelectorAll('.jump-chip')].find(vis); return j ? Math.round(j.getBoundingClientRect().bottom) : null; })(),
     gap: above && stage ? Math.round(stage.getBoundingClientRect().top - above.getBoundingClientRect().bottom) : null,
