@@ -1,3 +1,7 @@
+## Games lane: new game Tightrope and Tightrope Boost
+
+A marker stands in the middle of a rope with three steps each side and is moved by up to 14 coin flips, one step per flip. Reaching either end drops it off and stops the walk, which can only happen on an odd step (3 to 13); the step it falls on, or staying on for all 14, pays. 96.0000% exact over all 16,384 flip lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a fall on step 3). The simulator recounts every list with a dynamic program with absorbing edges.
+
 ## Games lane: new game Bead String and Bead String Boost
 
 Twelve two-color beads are threaded onto a necklace one at a time. The game finds how symmetric it is: its period (the smallest turn that leaves the pattern unchanged) and whether it can also be flipped onto itself, and draws the mirror axes in gold. The pair pays; a plain necklace is the commonest result and all one color is the 1-in-2,048 jackpot. 96.0000% exact over all 4,096 strings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a plain necklace). The simulator checks the counts three other ways: Möbius inversion, dihedral orbits and per-reflection fixed counts.
