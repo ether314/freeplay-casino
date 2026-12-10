@@ -15215,6 +15215,19 @@ QUEUE 73 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/audit.cjs --ids walk,walkboost --widths 320,390` after the Random Walk fix (the game screens, not just the tile). Check: exit 0.
 
 NEXT (queue 73, written 2026-12-10): (c) the audit on the Random Walk routes, then (a).
+- (c) DONE (2026-12-10): `audit.cjs --ids walk,walkboost --widths 320,390`: exit 0.
+- (a) DONE (2026-12-10), three tiles read at 2x (copy in quotes):
+  - Chain Reaction, "Eight colored cells, runs of three pop": eight cells, the middle three popping. No change.
+  - Mirror Run, "Seven symbols in a row": seven symbols. No change.
+  - Ladder Climb, "Five rails, six levels of rungs": DEFECT, seven rungs at seven heights where the game has six levels. Fixed: `artLadderClimb` in `js/games/new-game-art.js`, six evenly spaced levels with one rung each, the marker path walked from the rungs (the same rule as the game: it crosses at each rung that touches its rail). Re-read at 2x: five rails, six levels, path ends on a rail. Audit `--ids ladderclimb,ladderclimbboost --widths 320,390` exit 0; picture-gap exit 0 (100 of 384 routes, none under 10 px). Changelog line added.
+- (b) Next: the 2x reads of the next three unread count tiles from the list: Gear Train, Room Booking and Tide Pools (no read in these notes).
+
+QUEUE 74 (written 2026-12-10, each item names its check):
+- (a) 2x reads of Gear Train, Room Booking and Tide Pools against their copy (`TILE="<copy>" tile2x.cjs`). Check: each read recorded here; a count mismatch fixed with its check.
+- (b) Standing: `node tools/ui/audit.cjs --ids <the routes of any fixed tile> --widths 320,390` and `picture-gap.cjs --min 10` after each picture fix. Check: exit 0, recorded here.
+- (c) Standing: `node tools/ui/name-check.cjs` after a tile change. Check: exit 0.
+
+NEXT (queue 74, written 2026-12-10): (a) the 2x reads of Gear Train, Room Booking and Tide Pools.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

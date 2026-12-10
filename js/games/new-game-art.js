@@ -921,14 +921,24 @@ export const artMirrorRun = () => {
 };
 
 export const artLadderClimb = () => {
-  // five rails, a few rungs, and a gold path winding down from the left rail
+  // five rails, six levels of rungs (one rung per level, never two side by side), and a gold path walked down from the left rail
   const out = [];
   const X = (i) => 28 + i * 36;
+  const LY = (l) => 40 + l * 16;
+  const gaps = [0, 2, 1, 3, 0, 2]; // the rung on each level joins rail g to rail g + 1
   for (let i = 0; i < 5; i++) out.push(el('line', { x1: X(i), y1: 20, x2: X(i), y2: 130, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
-  const rungs = [[0, 40], [2, 52], [1, 70], [3, 62], [0, 92], [2, 100], [3, 112]];
-  rungs.forEach(([g, y]) => out.push(el('line', { x1: X(g), y1: y, x2: X(g + 1), y2: y, stroke: SKY, 'stroke-width': 5, 'stroke-linecap': 'round' })));
-  out.push(el('polyline', { points: `${X(0)},20 ${X(0)},40 ${X(1)},40 ${X(1)},70 ${X(2)},70 ${X(2)},100 ${X(3)},100 ${X(3)},112 ${X(4)},112 ${X(4)},130`, fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  out.push(el('circle', { cx: X(4), cy: 130, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  gaps.forEach((g, l) => out.push(el('line', { x1: X(g), y1: LY(l), x2: X(g + 1), y2: LY(l), stroke: SKY, 'stroke-width': 5, 'stroke-linecap': 'round' })));
+  // the marker starts on rail 0 and crosses at every rung that touches its rail
+  let c = 0;
+  const pts = [[X(0), 20]];
+  gaps.forEach((g, l) => {
+    pts.push([X(c), LY(l)]);
+    if (g === c) c = g + 1; else if (g + 1 === c) c = g;
+    pts.push([X(c), LY(l)]);
+  });
+  pts.push([X(c), 130]);
+  out.push(el('polyline', { points: pts.map(([x, y]) => `${x},${y}`).join(' '), fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  out.push(el('circle', { cx: X(c), cy: 130, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
   return frame('ladder', ...out);
 };
 
