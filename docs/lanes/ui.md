@@ -52620,3 +52620,6 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Vision: the lobby coin over the welcome frame at 320 by 568 is decoration; measure its overlap with the frame's text (`getBoundingClientRect` against the title) and record. Check: no text under the coin; recorded.
 5. Close set 1708 with one line each in these notes, then ship.
 - Queue status (set 1708): none done. Start: item 1.
+- set 1708 item 1 (Sic Bo at 320 by 568, true scroll 0, `getBoundingClientRect`): the top bar's bottom edge is at 105 css px and the chip row's top at 374 css px. No overlap. The clipped edge seen in set 1704 was the shot tool's scrolled view, not the page at scroll 0. Pass; no change, so item 2 is not needed.
+- set 1708 item 3 (true scroll 0 on Keno, Crash, Wheel and Dice at 320 by 568): bar bottom 105 px; chip rows at 1377 (Keno, below the fold and reached by scrolling), 376 (Crash), 446 (Wheel), 211 (Dice). None overlaps the bar. Pass; no change.
+- Queue status (set 1708): items 1 to 3 done; item 2 not needed; item 4 (lobby coin measurement) and item 5 (close) open.
