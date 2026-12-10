@@ -204,6 +204,8 @@ const GAMES = [
   { id: 'bitflipboost', name: 'Bit Flip Lights Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 3×3 grid of lights · all dark pays 8.06× · 102% return', mod: lazy('./games/bitflip-boost.js'), art: gameArt.artBitFlip },
   { id: 'stablematch', name: 'Stable Marriage', cat: 'table', badge: 'NEW', blurb: 'Three men, three women, ranked lists · count the stable matchings · 96% return', mod: lazy('./games/stablematch.js'), art: gameArt.artStableMatch },
   { id: 'stablematchboost', name: 'Stable Marriage Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three men, three women · a rare match pays 33.18× · 102% return', mod: lazy('./games/stablematch-boost.js'), art: gameArt.artStableMatch },
+  { id: 'parkinglot', name: 'Parking Lot', cat: 'table', badge: 'NEW', blurb: 'Six cars, six spots on a one-way street · the cars turned away pay · 96% return', mod: lazy('./games/parkinglot.js'), art: gameArt.artParkingLot },
+  { id: 'parkinglotboost', name: 'Parking Lot Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six cars, six spots · a gridlock pays 363.92× · 102% return', mod: lazy('./games/parkinglot-boost.js'), art: gameArt.artParkingLot },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -606,6 +608,8 @@ TRACK_FOR.bitflip = 'lounge';
 TRACK_FOR.bitflipboost = 'lounge';
 TRACK_FOR.stablematch = 'lounge';
 TRACK_FOR.stablematchboost = 'lounge';
+TRACK_FOR.parkinglot = 'lounge';
+TRACK_FOR.parkinglotboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
