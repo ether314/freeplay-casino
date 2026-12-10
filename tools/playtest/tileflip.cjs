@@ -27,14 +27,22 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => errors.push(String(e.message)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     fs.mkdirSync(outDir, { recursive: true });
-    for (const v of [{ route: 'tileflip', pays: math.PAYS, pct: 96 }, { route: 'tileflipboost', pays: math.BOOST_PAYS, pct: 102 }]) {
+    for (const v of [{ route: 'tileflip', pays: math.PAYS, pct: 96, risk: 'calm' }, { route: 'tileflip', pays: math.WILD_PAYS, pct: 96, risk: 'wild' }, { route: 'tileflipboost', pays: math.BOOST_PAYS, pct: 102, risk: 'calm' }, { route: 'tileflipboost', pays: math.BOOST_WILD_PAYS, pct: 102, risk: 'wild' }]) {
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
+      await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
       await page.reload({ waitUntil: 'load' });
       await page.waitForSelector('.tf-board');
       await page.waitForTimeout(400);
+      await page.locator(`.tf-riskbtn[data-risk="${v.risk}"]`).click();
+      check((await page.locator(`.tf-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' table selected');
       let wallet = await balance(page);
       for (let i = 0; i < 8; i++) {
         await page.getByRole('button', { name: 'Deal', exact: true }).click();
+        // the deal must start a round: the board leaves its finished state and every tile is face down again
+        await page.waitForFunction(() => !document.querySelector('.tf-board.done') && [...document.querySelectorAll('.tf-tile')].every((t) => /face down/.test(t.getAttribute('aria-label'))), null, { timeout: 4000 }).catch(async () => {
+          const d = await page.evaluate(() => ({ msg: document.querySelector('.dice-message').textContent, done: !!document.querySelector('.tf-board.done'), deal: document.querySelector('.btn-primary.big').textContent + (document.querySelector('.btn-primary.big').disabled ? ' (disabled)' : ''), tiles: [...document.querySelectorAll('.tf-tile')].map((t) => t.getAttribute('aria-label')).join(' | '), bal: JSON.parse(localStorage.getItem('freeplay.v1')).balance }));
+          throw new Error(`round ${i} on ${v.route} (${v.risk}): the Deal click did not start a round: ` + JSON.stringify(d));
+        });
         const picks = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - 0.5).slice(0, 3);
         for (const k of picks) await page.locator(`.tf-tile[data-i="${k}"]`).click();
         await finished(page);

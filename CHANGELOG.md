@@ -1,6 +1,9 @@
 ## UI lane: Roll on Top Die and its boost is on screen on a phone held sideways at 568 by 320
 
 The pick rows and dice sit on the left and the message and bet panel on the right in that size, so Roll fits on the screen. The routes below 320 px go from 113 to 111.
+## Games lane: Tile Flip and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before you deal (it locks once a round starts). Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 56 three-tile picks). Wild pays nothing for a pair of coins and moves the money to the star and crown pairs (6× and 2.2×; 6.5× and 2.3× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
 
 ## UI lane: Flip on Coin Pattern and its boost is on screen on a phone held sideways at 568 by 320
 
