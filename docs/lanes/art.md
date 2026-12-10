@@ -15241,6 +15241,16 @@ QUEUE 75 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
 
 NEXT (queue 75, written 2026-12-10): (a) the 2x reads of Map Colors, Tree Height and Heap Swaps.
+- (a) DONE, no change (2026-12-10), three tiles read at 2x: Map Colors ("Six regions": six nodes), Tree Height ("Seven keys": seven nodes in a search tree), Heap Swaps ("Seven keys into a min-heap": seven nodes, the root smallest and each parent below its children). All match.
+- (b) Next: the 2x reads of Balance Beam, Zigzag and Tangle (queue 75 (b)).
+- (c) Not needed: no picture changed in queue 75 (a).
+
+QUEUE 76 (written 2026-12-10, each item names its check):
+- (a) (queue 75 b) 2x reads of Balance Beam ("Six chips"), Zigzag ("Six bars") and Tangle ("Five shuffled tiles"). Check: each read recorded here; a count mismatch fixed with its check.
+- (b) 2x reads of Subset Sum ("Six numbers"), Latin Check ("A 3 by 3 grid of three symbols") and Nim Heaps ("Three heaps"). Check: as (a).
+- (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
+
+NEXT (queue 76, written 2026-12-10): (a) the 2x reads of Balance Beam, Zigzag and Tangle.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
