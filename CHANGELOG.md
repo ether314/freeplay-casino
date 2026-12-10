@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush machine frame loads 17 KB less on a 3x phone
+
+The golden frame around the reels is stored as one picture per screen density; twelve of those pictures (the base and the Boost frame, 480 to 816 px wide) are re-encoded with sharper colour handling and are 120 KB smaller in all (a 3x phone's frame goes from 39 KB to 22 KB), reading at least as well as before against the source art. Side-by-side screenshots of the machine look the same.
+
 ## Art lane: the Stadium (Penalty) lobby tile loads a picture for its width
 
 The Penalty lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The penalty stage is unchanged.
