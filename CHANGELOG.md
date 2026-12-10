@@ -1,6 +1,10 @@
+## Art lane: eight more lobby tiles stop sharing a picture
+
+Repeat Roll, Seven or Eleven, Same Half, Low Dice, Three Faces, Odd Die, Four Faces, Face Pick, Ace or King, Majority Coins, Pick a Coin and Coin Match Three each showed the same dice, card or coins as another game. They now differ (other faces, an ace and a king, dim and overlapping coins), and a new check fails if two different games ever draw the same lobby picture.
+
 ## Art lane: Let It Ride, 21 Plus Three and Nudge Reels have their own lobby pictures
 
-These three tiles shared a picture with Card Run and Triple Seven. Let It Ride now shows a pair of jacks, 21 Plus Three three sevens, and Nudge Reels two sevens and the gold bars (a near miss). Every lobby picture now belongs to one game and its Boost twin.
+These three tiles shared a picture with Card Run and Triple Seven. Let It Ride now shows a pair of jacks, 21 Plus Three three sevens, and Nudge Reels two sevens and the gold bars (a near miss).
 
 ## Art lane: Repeat Roll and Six Count have their own lobby pictures
 
