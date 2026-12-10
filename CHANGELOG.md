@@ -1,6 +1,10 @@
+## UI lane: the gem and coin games' Launch and Drop fit on a short landscape phone
+
+On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), Gem Breaker, Gem Stack and Coin Pusher put the board or pusher on the left and the controls on the right, as the tablet band does. Launch and Drop now sit above the fold (they were at 822 to 870px), and Marble Race's Start race sits at 402px, down from 924px.
+
 ## UI lane: the card games' Deal fits on a short landscape phone
 
-On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), the card games' bet panel sits beside the board, as it does on a tablet, and their titles stay on one line. Deal now sits above the fold on all 18 card games (Bridge Hands, Domino Links, Elevator Stops, Lantern Row, Rope Knots, Seating Chart, Tile Spiral, Weighing Scale and the Boost versions, plus Bead String). Crash keeps its layout.
+On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), the card games' bet panel sits beside the board, as it does on a tablet, and their titles stay on one line. Deal now sits above the fold on all 18 card games (Bridge Hands, Domino Links, Elevator Stops, Lantern Row, Rope Knots, Seating Chart, Tile Spiral, Weighing Scale and the Boost versions, plus Bead String, Scratch and Scratch Boost). Crash keeps its layout.
 
 ## Games lane: new game Pairing Dice and Pairing Dice Boost
 
