@@ -1,3 +1,7 @@
+## Art lane: Lucky Five shows symbols on its reels before the first spin
+
+Lucky Five and Lucky Five Boost showed fifteen empty cream squares until the first spin. The reels now rest on a set of symbols that pays nothing, so the game looks ready to play and nothing looks like a win you did not play.
+
 ## Art lane: Horse Race lanes show mown turf stripes
 
 The six Horse Race lanes were flat green bars. The turf picture now has soft light and dark mown bands across the track and a gentle shade along the top edge, so the lanes look like grass. The start line, the checkered finish, the horses and their numbers are unchanged.
