@@ -7499,3 +7499,19 @@ The queue has no unblocked item. Five new items, each with its check:
 - 385 tiles, 0 clipped, sideways 0 (the earlier figure was 381 tiles; the lobby now lists the new card games).
 - The static server on port 8808 had stopped and was restarted for this check; the check itself is unchanged.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1428 (2026-12-10): the 844 by 390 landscape sweep on the merged tree: Lottery only (decided), sideways 0
+- landscape-check 844 by 390: 391 screens, sideways 0, main action below 1: lottery (Draw 663 px, decided). The card family (Lantern Row, Rope Knots, Bridge Hands) fits at this height.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1428, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls (Lottery, the card family at 568) are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: exit 0 at each width.
+5. Lobby tile clip at 360 px after any tile change (the static server on 8808 must be up first). Check: clip count 0.
+6. The card family's bet-line restack (games lane, Blocked). Check: landscape-check 0 below at 568 by 320, tap-size 0 under 44 px, overlap-check 0 new pairs.
+7. New lobby tiles or routes: audit, fold-check, focus-return, tap-size, keyboard and contrast at 390 by 844 and 320. Check: all clean, or the defect named and fixed.
+8. Lobby at 568 by 320: the PLAY line sits below the first screen (a recorded finding, no change). Decision: keep it; a list scrolls. Check: re-record only if the lobby layout changes.
+- Next: items 1 to 5 wait for the next merge that touches js or css; items 6 and 8 are decided or blocked; item 7 runs on any new route.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

@@ -232,6 +232,7 @@ of a few minutes.
 - `node tools/ui/focus-contrast.cjs [--width N --height N]` checks each focus ring's colour against the background beside it (WCAG 1.4.11, 3:1); it exits 1 on any. Every route, about five minutes.
 - `node tools/ui/tap-gap.cjs [--width N --height N --gap 8 --small 44]` counts pairs of small controls (shorter side under 44 px) that sit under 8 px apart without touching; it is a measurement and exits 0.
 - `node tools/ui/clip-scan.cjs [--width N --height N --control]` finds visible text clipped by its own overflow-hidden box, measured on the text's own rectangle; it exits 1 on any. `--control` plants a clipped label to prove the scan sees one.
+- `node tools/ui/audit.cjs contrast --dialogs [--widths N --height H]` also opens "Your numbers" and each Paytable and checks their text against WCAG AA (set 1742); a clean run prints how many dialogs it measured.
   that has one, and exits 1 when any is closer than `--min` px. It is a measurement, not part of `all`; it takes about a minute.
 - `node tools/ui/arcade-hud.cjs [--widths 320,390] [--control]` checks the nine arcade mini-games' stat boxes: each label and value
   must sit inside its box (measured by text extent, so a value that runs out of its box is seen), and the start card must not print
