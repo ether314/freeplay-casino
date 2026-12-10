@@ -52048,3 +52048,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Overlap at 768 by 1024 on the new routes: `overlap-check --ids <new> --width 768 --height 1024`, 0 new pairs, written here.
   5. Fold-check at 768 by 1024 on the new routes: folds written here.
 - Start: queue item 1 (keyboard at 320 on the new routes).
+- set 1663 (queue of set 1662): keyboard at 320 by 568 on the 20 new routes: clean (20 screens), exit 0. Text widows at 320: 788 paragraphs and titles, 0 one-word last lines. Landscape check at 844 by 390: 20 screens, 0 sideways scroll, 0 main action below the viewport, 40 dialogs with Close in reach. Overlap at 768 by 1024: 360 controls, 0 pairs. Fold-check at 768 by 1024: 20 action buttons, 0 folds.
+- Queue status (set 1663): all five items done. The queue is empty; next: five new items (set 1664). The Blocked items UI-1649 and UI-1656 stay parked with their evidence.
