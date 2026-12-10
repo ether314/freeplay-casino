@@ -606,8 +606,11 @@
 (define (bloom-clump image layer W H cx cy rad color r n)
   (let loop ((k 0))
     (if (< k n)
-        (let* ((a (between r 0 6.2832)) (d (* rad (between r 0.0 0.8))) (x (+ cx (* d (cos a)))) (y (+ cy (* d (sin a) 0.75))) (s (max 2.0 (* rad (between r 0.25 0.5)))))
-          (fill-ellipse image layer x y s (max 2.0 (* s 0.85)) (scale-color color (between r 0.9 1.08)) (max 1.0 (* s 0.25)))
+        (let* ((a (between r 0 6.2832)) (d (* rad (between r 0.0 0.8))) (x0 (+ cx (* d (cos a)))) (y0 (+ cy (* d (sin a) 0.75))) (s (max 2.0 (* rad (between r 0.25 0.5)))) (ry (max 2.0 (* s 0.85)))
+               ; an ellipse wholly off the canvas gives an empty selection, and an empty selection fills the whole layer: pull such a clump back to the edge
+               (x (cond ((<= (+ x0 s) 1.0) (* s 0.5)) ((>= (- x0 s) (- W 1.0)) (- W (* s 0.5))) (else x0)))
+               (y (cond ((<= (+ y0 ry) 1.0) (* ry 0.5)) ((>= (- y0 ry) (- H 1.0)) (- H (* ry 0.5))) (else y0))))
+          (fill-ellipse image layer x y s ry (scale-color color (between r 0.9 1.08)) (max 1.0 (* s 0.25)))
           (loop (+ k 1))))))
 
 ; a tapered branch from (x0, y0) to (x1, y1), w wide at the root
