@@ -567,6 +567,20 @@ export const artDoublePick = () => {
   return frame('doublepick', ...out);
 };
 
+export const artThreeOfColor = () => {
+  // three cards that are all red (A♦, K♥, Q♦): one colour across the hand is what pays
+  const card = (x, rot, rank, suit) => {
+    const out = [el('rect', { x, y: 40, width: 50, height: 74, rx: 7, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2, transform: `rotate(${rot} ${x + 25} 77)` })];
+    const r = el('text', { x: x + 25, y: 74, 'text-anchor': 'middle', fill: '#c8102e', 'font-size': 26, 'font-weight': 800, transform: `rotate(${rot} ${x + 25} 77)` });
+    r.textContent = rank;
+    const s = el('text', { x: x + 25, y: 100, 'text-anchor': 'middle', fill: '#c8102e', 'font-size': 20, transform: `rotate(${rot} ${x + 25} 77)` });
+    s.textContent = suit;
+    out.push(r, s);
+    return out;
+  };
+  return frame('threeofcolor', ...card(38, -8, 'A', '♦'), ...card(76, 0, 'K', '♥'), ...card(114, 8, 'Q', '♦'));
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
