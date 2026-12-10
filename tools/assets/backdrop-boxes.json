@@ -1,0 +1,465 @@
+{
+ "bg-stadium": {
+  "aspect": 0.9091,
+  "rules": {
+   ".art.art-penalty": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".penalty .pen-stage": {
+    "max": 384.6,
+    "min": 291.4,
+    "maxAt": "penalty@480",
+    "cover": true
+   }
+  }
+ },
+ "bg-marbles": {
+  "aspect": 1.5,
+  "rules": {
+   ".art.art-marbles": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   }
+  }
+ },
+ "bg-pegs": {
+  "aspect": 0.8333,
+  "rules": {
+   ".art.art-pachinko": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   "svg.pl-board": {
+    "max": 474.8,
+    "min": 302.8,
+    "maxAt": "plinko@599",
+    "cover": true
+   }
+  }
+ },
+ "bg-pusher": {
+  "aspect": 1.5,
+  "rules": {
+   ".art.art-coinpusher": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   }
+  }
+ },
+ "bg-crash": {
+  "aspect": 0.5333,
+  "rules": {
+   ".art.art-crash": {
+    "max": 501.6,
+    "min": 352.5,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".crash .crash-view": {
+    "max": 640,
+    "min": 288,
+    "maxAt": "crash@768",
+    "cover": true
+   }
+  }
+ },
+ "bg-table": {
+  "aspect": 0.6667,
+  "rules": {
+   ".art.art-rl": {
+    "max": 501.6,
+    "min": 282,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".felt, .rt-grid": {
+    "max": 1086,
+    "min": 325.6,
+    "maxAt": "roulette@320",
+    "cover": true
+   },
+   ".game .hl-slot:not(.felt .hl-slot)": {
+    "max": 240,
+    "min": 138,
+    "maxAt": "acehunt@320",
+    "cover": true
+   },
+   ".game.suithunt .hl-slot, .game.aceorking .hl-slot, .game.topcard .hl-slot, .game.bothlow .hl-slot, .game.bothhigh .hl-slot, .game.acehunt .hl-slot": {
+    "max": 240,
+    "min": 210,
+    "maxAt": "acehunt@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-dice": {
+  "aspect": 0.625,
+  "rules": {
+   ".art.art-dice": {
+    "max": 501.6,
+    "min": 300.8,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".game .ck-screen": {
+    "max": 734.4,
+    "min": 288,
+    "maxAt": "diceduel@599",
+    "cover": true
+   },
+   ".game.longestrun .lr-coins": {
+    "max": 1004,
+    "min": 288,
+    "maxAt": "longestrun@1366",
+    "cover": true
+   }
+  }
+ },
+ "bg-catch": {
+  "aspect": 0.6667,
+  "rules": {
+   ".art.art-catch": {
+    "max": 501.6,
+    "min": 282,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".mg:has(.gc-field) .mg-stage": {
+    "max": 624,
+    "min": 624,
+    "maxAt": "catch@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-stack": {
+  "aspect": 0.6667,
+  "rules": {
+   ".art.art-stack": {
+    "max": 501.6,
+    "min": 282,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".mg:has(.st-board) .mg-stage": {
+    "max": 576,
+    "min": 576,
+    "maxAt": "stack@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-whack": {
+  "aspect": 0.6667,
+  "rules": {
+   ".art.art-whack": {
+    "max": 501.6,
+    "min": 282,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".mg:has(.wg-grid) .mg-stage": {
+    "max": 594,
+    "min": 540,
+    "maxAt": "whack@480",
+    "cover": true
+   },
+   ".mg:has(.hs-wrap) .mg-stage": {
+    "max": 642,
+    "min": 606,
+    "maxAt": "strike@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-pairs": {
+  "aspect": 0.6667,
+  "rules": {
+   ".art.art-memory": {
+    "max": 501.6,
+    "min": 282,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".mg:has(.gp-grid) .mg-stage": {
+    "max": 540,
+    "min": 540,
+    "maxAt": "memory@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-draw": {
+  "aspect": 0.6667,
+  "rules": {
+   ".art.art-reaction": {
+    "max": 501.6,
+    "min": 282,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".mg:has(.qd-pad) .mg-stage": {
+    "max": 540,
+    "min": 540,
+    "maxAt": "reaction@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-gemstack": {
+  "aspect": 1.5,
+  "rules": {
+   ".art.art-gemstack": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   }
+  }
+ },
+ "bg-breaker": {
+  "aspect": 1.5,
+  "rules": {
+   ".art.art-breaker": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   }
+  }
+ },
+ "bg-mines": {
+  "aspect": 1,
+  "rules": {
+   ".art.art-mines": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".mn-screen .mn-grid": {
+    "max": 380,
+    "min": 264,
+    "maxAt": "mines@599",
+    "cover": true
+   },
+   ".mg:has(.gd-grid) .mg-stage": {
+    "max": 528,
+    "min": 360,
+    "maxAt": "dig@599",
+    "cover": true
+   }
+  }
+ },
+ "bg-keno": {
+  "aspect": 0.8,
+  "rules": {
+   ".art.art-keno": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".kn-screen .kn-board": {
+    "max": 1099.7,
+    "min": 524.8,
+    "maxAt": "keno@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-lucky": {
+  "aspect": 1.5,
+  "rules": {
+   ".art.art-lottery": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   ".lottery .lt-panel": {
+    "max": 380,
+    "min": 316,
+    "maxAt": "lottery@480",
+    "cover": true
+   }
+  }
+ },
+ "bg-swap": {
+  "aspect": 0.6667,
+  "rules": {
+   ".art.art-gemswap": {
+    "max": 501.6,
+    "min": 282,
+    "maxAt": "lobby@540",
+    "cover": true
+   },
+   "html .gw-board": {
+    "max": 570.1,
+    "min": 432.1,
+    "maxAt": "gemswap@480",
+    "cover": true
+   }
+  }
+ },
+ "bg-gem": {
+  "aspect": 0.6667,
+  "rules": {
+   ".stage.gem": {
+    "max": 1325,
+    "min": 1035.9,
+    "maxAt": "gem3d@600",
+    "cover": true
+   },
+   ".game.stardouble .sd-reels": {
+    "max": 1004,
+    "min": 288,
+    "maxAt": "stardouble@1366",
+    "cover": true
+   },
+   ".game.cherryscatter .cs-reels": {
+    "max": 1004,
+    "min": 288,
+    "maxAt": "cherryscatter@1366",
+    "cover": true
+   },
+   ".mg:has(.ge-grid) .mg-stage": {
+    "max": 555.6,
+    "min": 540,
+    "maxAt": "echo@480",
+    "cover": true
+   }
+  }
+ },
+ "bg-vault": {
+  "aspect": 0.6667,
+  "rules": {
+   ".stage.vault": {
+    "max": 1332.7,
+    "min": 1014,
+    "maxAt": "vaultrush@600",
+    "cover": true
+   },
+   ".game.vaultkey .vk-cards, .game.vaultkey .vk-doors": {
+    "max": 1004,
+    "min": 288,
+    "maxAt": "vaultkey@1366",
+    "cover": true
+   },
+   ".mg:has(.lp-digit) .mg-stage": {
+    "max": 540,
+    "min": 540,
+    "maxAt": "lockpick@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-sin-pride": {
+  "aspect": 0.6667,
+  "rules": {
+   "html .stage.sin-pride": {
+    "max": 1245.4,
+    "min": 995.2,
+    "maxAt": "pride@600",
+    "cover": true
+   }
+  }
+ },
+ "bg-sin-greed": {
+  "aspect": 0.6667,
+  "rules": {
+   "html .stage.sin-greed": {
+    "max": 1245.4,
+    "min": 995.2,
+    "maxAt": "greed@600",
+    "cover": true
+   }
+  }
+ },
+ "bg-sin-wrath": {
+  "aspect": 0.6667,
+  "rules": {
+   "html .stage.sin-wrath": {
+    "max": 1245.4,
+    "min": 995.2,
+    "maxAt": "wrath@600",
+    "cover": true
+   }
+  }
+ },
+ "bg-sin-envy": {
+  "aspect": 0.6667,
+  "rules": {
+   "html .stage.sin-envy": {
+    "max": 1245.4,
+    "min": 995.2,
+    "maxAt": "envy@600",
+    "cover": true
+   }
+  }
+ },
+ "bg-sin-sloth": {
+  "aspect": 0.6667,
+  "rules": {
+   "html .stage.sin-sloth": {
+    "max": 1245.4,
+    "min": 995.2,
+    "maxAt": "sloth@600",
+    "cover": true
+   }
+  }
+ },
+ "bg-sin-gluttony": {
+  "aspect": 0.6667,
+  "rules": {
+   "html .stage.sin-gluttony": {
+    "max": 1245.4,
+    "min": 995.2,
+    "maxAt": "gluttony@600",
+    "cover": true
+   }
+  }
+ },
+ "bg-sin-lust": {
+  "aspect": 0.6667,
+  "rules": {
+   "html .stage.sin-lust": {
+    "max": 1245.4,
+    "min": 995.2,
+    "maxAt": "lust@600",
+    "cover": true
+   }
+  }
+ },
+ "bg-track": {
+  "aspect": 0.0714,
+  "rules": {
+   ".hr-track .hr-lane": {
+    "max": 528,
+    "min": 260,
+    "maxAt": "horses@599",
+    "cover": false
+   }
+  }
+ },
+ "bg-pitch": {
+  "aspect": 0.3333,
+  "rules": {
+   ".penalty .pen-pitch": {
+    "max": 395.2,
+    "min": 288,
+    "maxAt": "penalty@599",
+    "cover": false
+   }
+  }
+ }
+}
