@@ -1,3 +1,7 @@
+## Art lane: the Horse Race lane loads 4 KB instead of 22 KB
+
+The lane's turf picture came as one big copy at any screen sharper than 1x (21.7 KB). It now comes in seven sizes, one per screen density, and a phone at 3x loads 4 KB. The picture looks the same.
+
 ## Art lane: one-die lobby tiles sit in the middle of the ring
 
 The nine tiles that show a single die (Three Faces, Four Faces, Odd Die, Big Die, Face Pick, Dice Climb and the others) drew it on the ring's top edge. The die now sits in the ring's centre.
