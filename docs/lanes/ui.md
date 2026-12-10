@@ -53609,3 +53609,10 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Open question recorded, not changed: at 320 the return line now sits on its own row on every game, even short titles. Decided: accept, for one consistent header at phone width; the alternative (wrap only when needed) needs a per-title rule the CSS cannot express.
 - Set 1800 closed. Next: set 1798 items 1 (lobby feature card at 780) and 5 (power-meter figures on one line).
 
+## Set 1798 closed, and set 1801 queued
+- Set 1798 items: 1 DONE (lobby "Jump to the games" at 390 by 780: 633 to 679 px, in view). 2 DONE by measurement (set 1797: the header's Paytable link sits at 139 to 183 px, independent of viewport height). 3 DONE (set 1800, UI-1800-1). 4 DONE (set 1799, UI-1799-1). 5 DONE (`audit --ids slots,slotsboost --widths 390` exit 0; the figures read on one line in `firstvisit390.png`).
+- Set 1801 (queue): the audit missed the header overlap of set 1800 because it checks each element's box, not overlap between siblings. Items with checks:
+  1. (open) `tools/ui/overlap.cjs`: for each route at 320 and 390, list pairs of visible text elements in `.game-head` and `.stage` whose boxes intersect (ignore nested elements and aria-hidden art). Check: `node tools/ui/overlap.cjs --control` plants an overlap and exits 1; a plain run over the 411 game screens exits 0 (or lists what it finds, each one named).
+  2. (open) Run item 1 over all routes at 320 and 390; any finding is fixed in its own section, with its check named.
+  3. (open) Add `overlap` to `tools/ui/audit.cjs all` only after item 1 is clean on all routes.
+
