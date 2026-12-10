@@ -7402,3 +7402,26 @@ The queue has no unblocked item. Five new items, each with its check:
 6. Bridge Hands and Bridge Hands Boost at 568 by 320: decided scroll (set 1415); a bet-line redesign would be a new item with a check (landscape-check 0 below, tap-size 0 under 44 px, overlap-check 0 new pairs).
 - Next: wait for the next merge for items 1 to 4.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1417 (2026-12-10): Bridge Hands and Bridge Hands Boost verified at phone widths (no code change)
+- audit.cjs at 320 and 390: clean. fold-check at 390 by 844: 0 folds. focus-return at 390: exit 0. text-widows at 320 and 390: 0 one-word last lines. tap-size at 390 by 844: 0 targets under 44 px. audit keyboard: clean. small-text under 11 px: none listed for the two routes.
+- Vision items 6 and 8 to 11 stay as the set 1415 and set 1416 decisions; no code change is needed at phone widths.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1417, 2026-12-10)
+1. The 568 by 320 and 667 by 375 landscape sweeps after each merge. Check: fold lists written here (Lottery and Bridge Hands are decided scrolls).
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height (UI-O1409-1) with the games lane's 340 px rule: re-measure after each merge. Check: 0 pairs at 568 by 320 and 667 by 375 (census in set 1416: 0 pairs).
+4. The overlap census after each merge. Check: exit 0 at each width.
+5. Lottery at 568 by 320 and 667 by 375: decided scroll (sets 1414 and 1415).
+6. Bridge Hands and Bridge Hands Boost at 568 by 320: decided scroll (set 1415); a bet-line redesign is a new item with its check.
+7. Newest games at phone widths: after each games-lane merge, run audit.cjs, fold-check, focus-return and tap-size at 390 by 844 on the new routes. Check: all clean, or the defect named and fixed.
+8. Newest games at 360 by 800: audit and tap-size on the new routes. Check: clean, or fixed in app.css.
+9. Keyboard and contrast on the newest routes (audit.cjs keyboard, then contrast in the background). Check: both clean.
+10. Lobby tile clip at 360 px for any new tile. Check: no clipped tile title or blurb.
+- Next: items 1 to 4 wait for the next merge; item 7 runs on any new route.
+
+## Set 1418 (2026-12-10): Vision 9, contrast and keyboard on the Bridge Hands screens (no code change)
+- audit.cjs contrast on bridgehands and bridgehandsboost: clean, 4 screens at 390 and 1280 px (exit 0). audit.cjs keyboard (set 1417): clean.
+- Vision 9 is done for the current routes. It runs again on any new route (item 7).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
