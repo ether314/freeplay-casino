@@ -1,3 +1,7 @@
+## Art lane: lobby gems stay sharp on a few more sideways phones
+
+On a phone held sideways at a window 673 to 691 pixels wide (some Android phones and a few split-screen sizes), the Gem Rush diamond, the star and the Vault crown in the lobby could look soft: in a check of 438 window and scaling combinations 57 were a little soft (the lowest 34 dB of a 41 dB target). They are all sharp now (540 combinations, the lowest 41.7). Nothing about size or layout changed.
+
 ## Games lane: new game Ladder Climb and Ladder Climb Boost
 
 Five rails and six levels of rungs, drawn level by level (never two rungs side by side). A marker starts on rail 1 and walks down, crossing at every rung it meets; the rail it ends on pays, and the far right is rarest. 96.0000% exact over all 262,144 ladders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the marker ends on rail 1 or 2). The simulator counts the end rails a second way with an exact-integer transfer matrix.
