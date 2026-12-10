@@ -19,11 +19,14 @@ copy are one entry there whatever their box, and the 0.00003 wide slivers at a r
 
 Usage (from the repo root; needs Pillow and numpy):
     python3 tools/assets/reel-bands.py            # prints the table as JavaScript and the before/after summary
+    python3 tools/assets/reel-bands.py --write    # puts REEL_BANDS, WIN_BANDS and PAYTABLE_BANDS into js/games/slots.js (the ladders are read from that file's srcset: queue 573 item 95)
     python3 tools/assets/reel-bands.py --check    # exits 1 when the model finds a reading under 41 dB left after the bands, or when js/games/slots.js differs (about 80 seconds)
 """
+import json
 import math
 import os
 import re
+import subprocess
 import sys
 
 import numpy as np
@@ -60,6 +63,42 @@ CLASSES = {
 WIN_OF = {'wincrown': 'crown', 'windiamond': 'diamond', 'winbars': 'gems', 'wingems': 'gems', 'winstar': 'star', 'winseven': 'sevengem'}
 DESKTOP = ('A', 'B1', 'B2', 'C')
 _masters, _cache = {}, {}
+SLOTS = os.path.join(ROOT, 'js', 'games', 'slots.js')
+REEL_GROUPS = ('crown', 'gems', 'diamond', 'star', 'sevengem')
+
+
+def page_ladders():
+    """The copies each reel symbol's `srcset` offers, read from the page itself (queue 573 item 95): the `const srcset = ...` expression of js/games/slots.js is run in node for each symbol file,
+    so the model cannot drift from the page again (the tablet items added the diamond's 176, 195 and 206 copies and the gems' 117, 119 and 234, and this model went on assuming the older ladders:
+    at 1.75x on a 95.4 px reel the page took `diamond-176` at 167 px, 39.9 dB, which the model read as `diamond-192`)."""
+    src = open(SLOTS).read()
+    m = re.search(r'  const srcset = (SHARP_AT_1X\.has\(file\).*?);\n  return h\(\'img\'', src, re.S)
+    sharp = re.search(r'const SHARP_AT_1X = new Set\((\[.*?\])\);', src).group(1)
+    exact = re.search(r'const EXACT_234 = new Set\((\[.*?\])\);', src).group(1)
+    if not m:
+        raise SystemExit('tools/assets/reel-bands.py: the srcset expression of js/games/slots.js was not found')
+    files = sorted({s for g in REEL_GROUPS for s in GROUPS[g][0]})
+    js_src = (f"const SHARP_AT_1X = new Set({sharp}), EXACT_234 = new Set({exact}); const out = {{}};"
+              f"for (const file of {json.dumps(files)}) {{ const base = 'b/' + file; const srcset = {m.group(1)}; out[file] = [...new Set([...srcset.matchAll(/ (\\d+)w/g)].map((x) => +x[1]))].sort((a, b) => a - b); }}"
+              "console.log(JSON.stringify(out));")
+    return json.loads(subprocess.run(['node', '-e', js_src], capture_output=True, text=True, check=True).stdout)
+
+
+LADDERS = None
+
+
+def ladders_of(g):
+    """{symbol: its copies} for a group: a reel group's symbols have the ladders of the page's srcset (they differ inside a group), the win and Paytable groups one ladder"""
+    global LADDERS
+    if g in REEL_GROUPS:
+        if LADDERS is None:
+            LADDERS = page_ladders()
+        return {s: LADDERS[s] for s in GROUPS[g][0]}
+    return {s: GROUPS[g][1] for s in GROUPS[g][0]}
+
+
+def union_of(g):
+    return sorted({w for l in ladders_of(g).values() for w in l})
 
 
 def comp(im, size):
@@ -90,6 +129,11 @@ def worst(group, w, box):
     return min(reading(s, w, box) for s in GROUPS[group][0])
 
 
+def worst_pick(group, request, box):
+    """the lowest reading over the group's symbols, each at the copy its own srcset gives for `request`"""
+    return min(reading(s, pick(l, request), box) for s, l in ladders_of(group).items())
+
+
 def natural_intervals(css, ask, lo, hi, cands):
     pts = {lo, hi}
     for b in range(int(css * lo) - 1, int(css * hi) + 3):
@@ -107,12 +151,18 @@ def natural_intervals(css, ask, lo, hi, cands):
 
 
 def best_copy(group, cands, box, nbrs=()):
-    """The smallest copy at or above the box that reads GOOD at the box and TARGET at each box in `nbrs` (the box across an interval end that is a box edge, where the density of the edge
-    itself belongs to both bands and the browser may draw either box: queue 573 item 68)."""
+    """The smallest copy `w` of the group's copies at or above the box, such that a request just under `w` draws, in every symbol of the group (each has its own srcset: queue 573 item 95),
+    a copy that reads GOOD at the box and TARGET at each box in `nbrs` (the box across an interval end that is a box edge, where the density of the edge itself belongs to both bands
+    and the browser may draw either box: queue 573 item 68). With one ladder for the group this is the smallest copy that reads GOOD for every symbol."""
+    lad = ladders_of(group)
+    def pick_all(w):
+        return [(s, pick(l, w)) for s, l in lad.items()]
+    def low(w):
+        return min([reading(s, c, box) for s, c in pick_all(w)] + [reading(s, c, n) for s, c in pick_all(w) for n in nbrs])
     for w in cands:
-        if w >= box and worst(group, w, box) >= GOOD and all(worst(group, w, n) >= TARGET for n in nbrs):
+        if w >= box and all(reading(s, c, box) >= GOOD and all(reading(s, c, n) >= TARGET for n in nbrs) for s, c in pick_all(w)):
             return w
-    return max((w for w in cands if w >= box), key=lambda w: min([worst(group, w, box)] + [worst(group, w, n) for n in nbrs]))
+    return max((w for w in cands if w >= box), key=low)
 
 
 def box_at(css, d):
@@ -139,11 +189,11 @@ def bands_for(css, g, rules):
     """-> (entries [(lo, hi, request)], natural intervals under TARGET, lowest natural reading) for one class and group, `rules` being [(ask, lo, hi)].
     Adjacent poor intervals that take the same copy are one entry whatever their box (a request only has to land between the copy below and the copy itself, so a different box
     does not matter once each box reads GOOD with that copy; queue 573 item 65: the reel table had required the same box since item 46)."""
-    cands = GROUPS[g][1]
+    cands = union_of(g)
     poor = []
     for ask, lo, hi in rules:
         for a, c, w, b in natural_intervals(css, ask, lo, hi, cands):
-            v = worst(g, w, b)
+            v = worst_pick(g, ask * (a + c) / 2, b)   # each symbol at the copy its own srcset gives
             if v < TARGET:
                 at_lo, at_hi = a <= lo + 1e-12, c >= hi - 1e-12
                 # an end that is a box edge (the box below it differs from the box above it) and lies inside the regime: the box on the far side must read TARGET with this copy too
@@ -218,23 +268,21 @@ def ask_at(table, cid, rg, d):
 
 def win_model(table, cid, g, d, banded=True):
     css = CLASSES[cid][0]
-    cands = GROUPS[g][1]
     for lo, hi, L in (table.get('W' + cid, {}).get(g, []) if banded else []):
         if lo <= d <= hi:
-            return worst(g, pick(cands, L * d), int(math.floor(css * d + 0.5)))
+            return worst_pick(g, L * d, int(math.floor(css * d + 0.5)))
     ask = ask_at(table, cid, WIN_OF[g], d)
-    return None if ask is None else worst(g, pick(cands, ask * d), int(math.floor(css * d + 0.5)))
+    return None if ask is None else worst_pick(g, ask * d, int(math.floor(css * d + 0.5)))
 
 
 def model(table, cid, g, d):
     css, groups = CLASSES[cid]
-    cands = GROUPS[g][1]
     for lo, hi, L in table.get(cid, {}).get(g, []):
         if lo <= d <= hi:
-            return worst(g, pick(cands, L * d), int(math.floor(css * d + 0.5)))
+            return worst_pick(g, L * d, int(math.floor(css * d + 0.5)))
     for ask, lo, hi in groups[g]:
         if lo <= d <= hi:
-            return worst(g, pick(cands, ask * d), int(math.floor(css * d + 0.5)))
+            return worst_pick(g, ask * d, int(math.floor(css * d + 0.5)))
     return None
 
 
@@ -280,7 +328,7 @@ def main():
     for cid, (css, groups) in CLASSES.items():
         for g in groups:
             lo = min(r[1] for r in groups[g]); hi = max(r[2] for r in groups[g])
-            edges = [(b + 0.5) / css for b in range(int(css * lo) - 1, int(css * hi) + 3)] + [w / ask for ask, _, _ in groups[g] for w in GROUPS[g][1]]
+            edges = [(b + 0.5) / css for b in range(int(css * lo) - 1, int(css * hi) + 3)] + [w / ask for ask, _, _ in groups[g] for w in union_of(g)]
             before = after = strips = 0
             d = lo
             while d <= hi + 1e-9:
@@ -332,6 +380,14 @@ def main():
     print(js(table))
     print(js_win(table))
     print(js_pt(table))
+    if '--write' in sys.argv:   # queue 573 item 95: the three tables go into js/games/slots.js in place
+        src = open(SLOTS).read()
+        for name, text in (('REEL_BANDS', js(table)), ('WIN_BANDS', js_win(table)), ('PAYTABLE_BANDS', js_pt(table))):
+            src, n = re.subn(r'const %s = \{.*?\n\};' % name, lambda m: text, src, count=1, flags=re.S)
+            if n != 1:
+                raise SystemExit(f'no {name} block in js/games/slots.js')
+        open(SLOTS, 'w').write(src)
+        print('wrote', SLOTS, file=sys.stderr)
     if '--check' in sys.argv:
         src = open(os.path.join(ROOT, 'js', 'games', 'slots.js')).read()
         m = re.search(r'const REEL_BANDS = \{.*?\n\};', src, re.S)
