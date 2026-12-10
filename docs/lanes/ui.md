@@ -51864,3 +51864,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1609): items 2, 3, 4 and 5 of set 1606 are done. Remaining: item 1 (hand check of gemswap and penalty's action, the NO-BUTTON routes). Start: that check.
 - set 1610 (queue 1 of set 1600 / NO-BUTTON item): gemswap and penalty have no action button; their play is the board (gems, penalty zones). `fold-check` now measures the last visible `.gw-cell` or `.pen-zone` for such a route (printed as "board: last cell"). Result at 390 by 844, 390 by 664 and 1024 by 768: both routes measured, 0 folds, so the last row of each board is within the first view at all three sizes. The NO-BUTTON pair is closed.
 - Queue status (set 1610): all items of sets 1600 and 1606 are done. Next: write the next five items. Start: write them and begin item 1.
+- Queue (set 1611, new; each names its check):
+  1. Board-only games (`gw-cell`, `pen-zone`, and the other games with no action button, now listed by NO-BUTTON): run `fold-check` on all routes at 320 by 568 and record the NO-BUTTON list there. Check: the list and counts written here.
+  2. Overlap sweep at 320 by 568 for the arcade and dock routes is recorded (set 1578). Re-run it on the arcade route only after the 768 spacing change to confirm nothing moved at 320. Check: `overlap-check --width 320 --height 568 --ids arcade` exit 0 or the pair named.
+  3. The `arcade-next` spacing (26 px at 768 and below, set 1607) at 390 by 844: a screenshot-free check that the achievements line is still in the first view. Check: `fold-check --ids arcade --width 390 --height 844` shows no FOLD for the arcade's action, or the fold named.
+  4. Keyboard across the portrait-tablet dock routes (keno, mines, roulette) at 768 by 1024: `audit keyboard --ids keno,mines,roulette --widths 768` exits 0.
+  5. Contrast on the arcade route after the spacing change: `audit contrast --ids arcade --widths 390` exit 0.
+- Start: queue item 1 (NO-BUTTON list at 320 by 568).
