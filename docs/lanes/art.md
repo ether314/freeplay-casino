@@ -15178,6 +15178,16 @@ QUEUE 70 (written 2026-12-10, each item names its check):
 - (c) Vision: read one lobby tile per round at 390 px against its copy (the 2x read is the default for a tile whose copy names a count). Check: each read recorded here; a measured mismatch is fixed with its check.
 
 NEXT (queue 70, written 2026-12-10): (a) re-run the 30 routes alone.
+- (a) DONE (2026-12-10): the 15 routes that read below the viewport in the queue 66 sweep, run alone at both sizes (30 runs): 28 pass. Only lottery's Draw button stays below (bottom 673 px at 667 by 375, 663 px at 844 by 390). So the sweep's 30 was load-sensitive, and the real finding is one route.
+- (b) Decision (2026-12-10): no art picture sets the lottery height (queue 67 (a) measured no picture above Draw: its top is at 603 px at 844 by 390). The layout belongs to the games lane and the ui lane, so the art lane does not change it. One line in `docs/lanes/cross-lane.md` tells them.
+- (c) Not needed: no picture changed in queue 70.
+
+QUEUE 71 (written 2026-12-10, each item names its check):
+- (a) Standing check: `node tools/ui/landscape-check.cjs --ids lobby,lottery` at both sizes, once a fix lands on lottery's Draw. Check: Draw bottom at or above the viewport edge.
+- (b) Standing check: `node tools/ui/audit.cjs --ids lobby --widths 320,390` (the lobby tiles this lane's pictures sit in). Check: exit 0, recorded here.
+- (c) Vision: read one lobby tile per round at 2x (`tile2x.cjs`) against its copy, starting with the newest art tiles in `js/main.js`. Check: each read recorded here; a measured mismatch fixed with its check.
+
+NEXT (queue 71, written 2026-12-10): (b) the lobby layout audit (exit 0).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
