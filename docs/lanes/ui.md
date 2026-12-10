@@ -52039,3 +52039,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Small text under 11 px at 320 on the new routes: `small-text --below 11 --width 320`, count written here.
   5. Contrast at 1280 on the 20 new routes: `audit contrast --ids <new> --widths 1280`, exit 0, written here.
 - Start: queue item 1 (the lobby keyboard at 390).
+- set 1662 (queue of set 1661): lobby keyboard at 390 by 844: clean, exit 0. Overlap at 1024 by 768 on the 20 new routes: 360 controls, 0 pairs. Fold-check at 1024 by 768: 20 action buttons, 0 folds. Small text under 11 px at 320 on the new routes: 0. Contrast at 1280 on the new routes: clean (20 screens), exit 0.
+- Queue status (set 1662): all five items done. The queue is empty; next: five new items (set 1663), starting with the first one the notes list.
+- Queue (set 1663, new; each names its check):
+  1. Keyboard at 320 by 568 on the 20 new routes: `audit keyboard --ids <new> --widths 320`, exit 0, written here.
+  2. Text widows at 320 on the new routes: `text-widows --ids <new> --widths 320`, 0 one-word last lines, written here.
+  3. Landscape check on the new routes: `landscape-check --viewports 844x390`, the count of sideways scrolls written here (target 0).
+  4. Overlap at 768 by 1024 on the new routes: `overlap-check --ids <new> --width 768 --height 1024`, 0 new pairs, written here.
+  5. Fold-check at 768 by 1024 on the new routes: folds written here.
+- Start: queue item 1 (keyboard at 320 on the new routes).
