@@ -52151,3 +52151,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1673): items 1 and 2 done. Items 3 (lobby at 390 by 664), 4 (Pack Rip at 390 by 664) and 5 (Rock Paper Scissors Boost at 320 by 568) remain. Start: item 3.
 - set 1673 item 3 (the lobby at 390 by 664, read by eye): the hero card ("Welcome to the House"), the daily tokens card with today's feature, and the "Jump to the games" button, in that order, nothing clipped. The coin on the hero's top edge is decorative art (art lane), not a layout fault. No change.
 - Queue status (set 1673): items 1 to 3 done. Items 4 (Pack Rip at 390 by 664) and 5 (Rock Paper Scissors Boost at 320 by 568) remain. Start: item 4.
+- set 1673 item 4 (Pack Rip at 390 by 664, read by eye): the title, the three set tabs, the pack with its tear prompt and the card column, and the pinned action row ("Rip pack" and "Binder 0/81") at the bottom, in view. Nothing clipped. No change.
+- Queue status (set 1673): items 1 to 4 done. Item 5 (Rock Paper Scissors Boost at 320 by 568) remains. Start: item 5.
