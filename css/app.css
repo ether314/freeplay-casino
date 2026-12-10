@@ -2409,3 +2409,18 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.stacksort) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.stacksort) .bet-line > .dice-bet-tools, body .game:is(.stacksort) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1298-1: Tree Height and its boost at 568 by 320 (new in db8ea27d; the boost shares the base class .treeheight). The tree board (188 px from 118) and the message stack above the bet panel, which starts at 194 px, so Deal ends at 408 px. Use the two-column layout (board left, bet panel at the top of the right column, Calm/Wild under it, message under the board); the board is drawn at 80% and the bet panel at 90% in this size, so the Calm/Wild row (th-risk) fits the fold. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.treeheight) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
+  body .game:is(.treeheight) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.treeheight) > .th-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.treeheight) > .th-board svg { height: 100px !important; width: auto !important; max-width: 100%; }
+  body .game:is(.treeheight) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.9; }
+  body .game:is(.treeheight) > .th-risk { grid-column: 2; grid-row: 3; margin: 0 !important; }
+  body .game:is(.treeheight) > .dice-message { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.treeheight) > p.hint { grid-column: 1 / -1; grid-row: 4; margin: 0 !important; }
+  body .game:is(.treeheight) .chips { zoom: 0.86; }
+  body .game:is(.treeheight) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.treeheight) .bet-line > .dice-bet-tools, body .game:is(.treeheight) .bet-line > .btn.big { margin-top: 0 !important; }
+}

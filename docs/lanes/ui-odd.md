@@ -6135,3 +6135,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (4 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Tree Height and boost (new in db8ea27d): measure the stack first.
+
+## Set 1298 (2026-12-10): Tree Height and boost (new games from the games lane; 2 routes cleared)
+- Rule UI-O1298-1 (treeheight, base class shared by the boost): the two-column layout (board left, bet panel at the top of the right column, Calm/Wild under it, message under the board), bet panel at 90%, chips 86%, bet-line gap and Deal margin zero, and the tree drawing capped at 100 px tall in this size (the drawing's height follows its width, so a board zoom did not shrink it; the cap does).
+- Measured before and after a deal (thdeal.cjs): Deal 197 to 251 px; Calm/Wild 272 to 316 px. Main action below the viewport 0 (landscape check on both routes); sideways 0.
+- Screenshot checked (th1298e.png, after a deal): the tree, the keys, Deal and the Calm and Wild buttons on screen.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the games lane's two new games are now handled; the remaining 20 below-fold routes in the report are the recorded trade-offs and the games lane's layouts.
