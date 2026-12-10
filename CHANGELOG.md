@@ -1,3 +1,7 @@
+## UI lane: Three Card Poker, Rock Paper Scissors, Heads Red and Two Dice put their bet bar under the title on short phones
+
+On phones up to 560 px wide and 800 px tall, the bet bar (chips, bet, the Deal, Play or Roll button) sits under the title and above the table, as in Dice Roll and Six Symbols. Before, the button was 713 to 794 px down at 390 by 664 and 320 by 568, below the fold. Taller phones are unchanged.
+
 ## Art lane: Twin Reels shows its reels
 
 The lobby picture of Twin Reels and Twin Reels Boost is now two cream reels with a gold bar in each, over a gold payline. Before, it showed a pile of gold bars with no reels. Nothing changes in the game itself.
