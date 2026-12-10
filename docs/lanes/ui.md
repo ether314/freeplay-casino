@@ -51671,3 +51671,63 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1923. Vision: 1024 px group 18 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost). Check: all three clean.
   1924. Vision: 1024 px group 19 (the six after pickthreeboost in `audit.cjs list`). Check: all three clean.
 - Start: queue item 1922.
+
+## Set 1562 (items 1922 done: 1024 px group 17)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1922 (overunderboost, lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 691 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1923. Vision: 1024 px group 18 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost). Check: all three clean, exit 0.
+  1924. Vision: 1024 px group 19 (the six after pickthreeboost in `audit.cjs list`: threecolorboost through walk). Check: all three clean.
+  1925. Vision: 1024 px group 20 (the six after walk: walkboost through catch). Check: all three clean.
+- Start: queue item 1923.
+
+## Set 1563 (items 1923 done: 1024 px group 18)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1923 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 694 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1924. Vision: 1024 px group 19 (threecolorboost, firsttail, firsttailboost, coinpattern, coinpatternboost, walk). Check: all three clean, exit 0.
+  1925. Vision: 1024 px group 20 (walkboost, wheel, whack, stack, reaction, catch). Check: all three clean.
+  1926. Vision: 1024 px group 21 (the six after catch: chuckaluckboost is group 10, so use the next six in `audit.cjs list` after catch). Check: all three clean.
+- Start: queue item 1924.
+
+## Set 1564 (items 1924 done: 1024 px group 19)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1924 (threecolorboost, firsttail, firsttailboost, coinpattern, coinpatternboost, walk, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 695 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1925. Vision: 1024 px group 20 (walkboost, wheel, whack, stack, reaction, catch). Check: all three clean, exit 0.
+  1926. Vision: 1024 px group 21 (the six after catch in `audit.cjs list`). Check: all three clean.
+  1927. Vision: 1024 px group 22 (the six after that). Check: all three clean.
+- Start: queue item 1925.
+
+## Set 1565 (items 1925 to 1927 done: the 1024 px sweep is complete)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1925 (walkboost, wheel, whack, stack, reaction, catch, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 695 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- Item 1926 (echo, strike, lockpick, dig, memory, progress, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 773 measured, 0 one-word last lines, exit 0; dot-start 5 screens, 0 findings, exit 0 (the tool measures five; progress has no dot target).
+- Item 1927 (arcade, play-money, at 1024 px): audit AUDIT clean (2 game screens and the lobby), exit 0; text-widows 711 measured, 0 one-word last lines, exit 0.
+- Sweep result: the 1024 px rolling sweep of all 332 routes in `audit.cjs list` order is complete: audit clean in every group, widows 0 one-word last lines in every group, dot-start 0 findings in every group.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the sweeps are finished at 533 and 1024 px. The next work is a decision for this lane, recorded here as a Vision item with its check:
+  1928. Vision: the parked item UI-1649 (sixsymbols at 533 by 768, Roll bottom 1076 px). Check: name the stage that makes the button tall with a route-level measurement, and write its height here; a fix goes to the games lane as a cross-lane request if the stage is theirs.
+  1929. Vision: the Calm or Wild row folds (cyclecount, zigzag, dialspreadboost, colorruns; sets 1464, 1483). Check: the cross-lane requests (1674, 1718) answered in cross-lane.md, or the requests re-sent with the measured heights.
+  1930. Vision: the keno landscape item (queue 1343, parked under Blocked). Check: a measured landscape run at 844 by 390 on keno with the bet-row overlap either fixed or recorded with its figures.
+- Start: queue item 1928.
+
+## Set 1566 (item 1928 partly read; the measurement is still open)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1928 reading (by reading the files, not by a browser probe): the Six Symbols screen uses the shared `.bj-panel` bet panel with a `.bet-line` and a `.chips` row (`js/games/symbols.js` builds it; the rules are in `css/app.css` around lines 2137 to 2140, which make the panel a block with a wrapped bet line at the landscape and narrow widths). The tall part at 533 by 768 is most likely that bet panel stacked above the Roll button, but the stage height itself is not measured. An earlier browser probe for it was refused by the permission check (set 1457 of this lane's notes), so it is not repeated here.
+- Decision: 1928 stays open. It is not blocked on a decision; it needs a measurement path the permission check allows, which the lane does not work around. Recorded in Blocked as UI-1649 (set 1457).
+- No game or shared file changed in this set. Checks only (the file read).
+- Queue (open): 1929 and 1930 as written in set 1565; 1928 is open and waits for the measurement path above.
+- Start: queue item 1929.
+
+## Set 1567 (item 1929 checked: the Calm or Wild requests are unanswered)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1929: `docs/lanes/cross-lane.md` holds the ui lane's requests for the Cycle Count row (queue 1674, set 1466), the Color Runs row (queue 1718, set 1483), and the Switch Grid risk row (ui-odd, set 1248). No games-lane reply is logged in the file. The games-lane commits since (`9f6a9dee`, `e04b0569`, `c8ac47af`, `191b3e52`) did not change the stage layout, so the 360 by 740 and 320 by 568 folds are unchanged.
+- Decision (kind 2): the stage layout is the games lane's. The ui lane does not reflow it without a measured plan, and the 44 px minimum tap target on `.cc-riskbtn` rules out shrinking the row to fit. The requests stay open in the cross-lane log; this lane will re-check at its next pass over those routes.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): 1930 (keno landscape, the parked item) and 1928 (the sixsymbols measurement, open).
+  1930. Vision: the keno landscape item (queue 1343, parked under Blocked). Check: a measured landscape run at 844 by 390 on keno, with the bet-row overlap either fixed or recorded with its figures.
+- Start: queue item 1930.

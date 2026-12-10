@@ -1,10 +1,10 @@
 bottom_px	route
-346	switchgrid
-346	switchgridboost
 383	pickbox
 383	pickboxboost
-384	zigzag
-384	zigzagboost
+408	stacksort
+408	stacksortboost
+408	treeheight
+408	treeheightboost
 432	symmetrygrid
 449	symmetrygridboost
 479	coinflip

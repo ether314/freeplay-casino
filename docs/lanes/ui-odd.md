@@ -6119,3 +6119,19 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Alternative rejected: a minimal cross-lane CSS change to the games' sections. The measurements show the bet panel and the section's own layout hold the rows down, so a CSS-only change moved them by a few pixels (set 1288).
 - Lane state: UI-only queue empty; all lane checks clean (sets 1289 to 1294). 20 routes below the viewport at 568 by 320 (last full run); a fresh run is the next check.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1296 (2026-12-10): full landscape run: 24 below (corrects the 20 in sets 1290 and 1295)
+- Full run at 568 by 320: 337 screens; 24 routes with the main action below the viewport; sideways 0; close out of reach 0.
+- Cleared since set 1281: Switch Grid and boost, Zigzag and boost (the Calm/Wild row work in sets 1283 to 1286).
+- Newly listed: Stack Sort and boost (bottom in the report), Tree Height and boost. These are new games from the games lane (commits 3e3a4a62 and db8ea27d), not regressions from this lane's rules. The "20" in sets 1290 and 1295 was a subtraction from the last full run and left out these new routes.
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed from this run.
+- For the games lane (cross-lane): their new Stack Sort and Tree Height sections are below 320 px at 568 by 320; check their main action when they next touch the layout.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1297 (2026-12-10): Stack Sort and boost (new games from the games lane; 2 routes cleared)
+- Rule UI-O1297-1 (stacksort, base class shared by the boost): the Switch Grid layout (UI-O1283-1): board left, bet panel at the top of the right column, Calm/Wild under it, message under the board; bet-line gap and Deal margin zero; chips 86%.
+- Measured before the deal: Deal 205 to 265 px, Calm/Wild 269 to 313 px; main action below the viewport 0. After a deal (probe ssdeal.cjs clicks Deal): the board grows from 20 to 42 px before and 118 to 160 px after, and the rows do not move: Deal 205 to 265, Calm/Wild 269 to 313. The bet panel is taller than the board, so the board growth does not push the rows.
+- Screenshot checked (ss1297.png): Deal, the bet tools and Calm/Wild on screen; the puzzle board is a thin bar before the deal, as the game draws it.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Tree Height and boost (new in db8ea27d): measure the stack first.

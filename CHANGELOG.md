@@ -1,3 +1,7 @@
+## UI lane: Deal on Stack Sort and its boost is on screen on a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel at the top of the right column, with the Calm or Wild row under it, so Deal and the row fit on the screen. The layout holds after a deal.
+
 ## Games lane: new game Stack Sort and Stack Sort Boost
 
 Six tiles numbered 1 to 6 are dealt in a random order and sent through a stack, pass after pass, until the row reads 1 2 3 4 5 6; every row is shown, down to the sorted one. The number of passes (0 to 5) pays: an already sorted row and a five-pass row are rare and pay most. 96.0000% exact over all 720 orders (102.0000% on the Boost, already sorted 17.22× and five passes 8.62×), with a Calm or Wild pay table of the same return (Wild pays nothing for one or two passes). The simulator checks the stack pass a second way by the recursion s(L n R) = s(L) s(R) n, and the count of one-pass orders against the Catalan number 132.
