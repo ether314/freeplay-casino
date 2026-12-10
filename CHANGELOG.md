@@ -1,3 +1,7 @@
+## Games lane: new game Rolling Die and Rolling Die Boost
+
+A die starts with the 1 on top and is rolled six times, each roll one square north, south, west or east at random. After each roll the number on top is noted; the six numbers are added, and how far the total is from 21 pays, with a far-off total the rare result. 96.0000% exact over all 4,096 roll lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a total 0 or 1 from 21). The simulator recounts every total with a dynamic program over the die's orientations as rotation matrices.
+
 ## Games lane: new game Tightrope and Tightrope Boost
 
 A marker stands in the middle of a rope with three steps each side and is moved by up to 14 coin flips, one step per flip. Reaching either end drops it off and stops the walk, which can only happen on an odd step (3 to 13); the step it falls on, or staying on for all 14, pays. 96.0000% exact over all 16,384 flip lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a fall on step 3). The simulator recounts every list with a dynamic program with absorbing edges.
