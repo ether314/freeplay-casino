@@ -2,6 +2,10 @@
 
 On a laptop or desktop at 150 to 249 percent screen scaling (a 2x MacBook, a 1.5x 1440p monitor) the Gem Rush logo (and the Boost logo) was drawn from a picture up to 1.7 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 1366 by 768 screen at 2x, 26 KB less on a 1440 by 900 screen at 2x, 31 KB less on 1080p at 1.5x. It reads 42.0 dB or better of a 41 dB target in all 660 combinations checked; size and layout are unchanged.
 
+## UI lane: the keyboard focus ring on Gem Rush Boost is white, so it reads on the orange stage
+
+On Gem Rush Boost the gold focus ring sat on an orange stage at 2.83:1; it is white now (3.7:1). The rule is in `css/app.css`, and a new check, `tools/ui/focus-contrast.cjs`, measures every route's focus ring.
+
 ## UI lane: the slot machines fit a phone held sideways at 667 by 375 and 844 by 390
 
 The same side-by-side layout as the short-phone slot cabinets now applies to phones held sideways 331 to 430 pixels tall: the reels sit on the left, the balance, win, bet and Turbo or Auto buttons and SPIN on the right. SPIN was 500 to 550 pixels below the bottom of the screen at those sizes; it is now in view. Sizes outside that band are unchanged.
