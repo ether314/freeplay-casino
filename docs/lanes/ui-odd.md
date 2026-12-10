@@ -6574,3 +6574,20 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 5. The lobby's "Today's pick" pill on tiles: the pill's text at 320 is 11 px or larger. Check: `small-text.cjs --below 11 --width 320 --height 640 --ids lobby` counts 0 pill elements.
 
 - Next: Vision 1 (lobby tile art aspect ratio at 320).
+
+## Set 1343 (2026-12-10): Vision 1 to 5 checked; no change
+- Vision 1, tile art frames at 320 by 640: 349 frames, all 1.5 wide to high. Clean.
+- Vision 2, Close reachability at 568 by 320 on slots, latincheck, dice and roundrobin: Close out of reach 0. The one main action below the viewport is slots' SPIN (841 px bottom), the known stage-art case (set 1328).
+- Vision 3, the search count: `aria-live="polite"` at 390 by 844. Clean.
+- Vision 4, the lobby keyboard audit at 320: clean. Vision 5, the lobby small text at 320 by 640: 0 under 11 px. Clean.
+- Reading: the checks I can run from the layout side now find nothing new on the lobby or the new games. The open items are the parked ones (bet tools and chips, Lottery, the stage screens), each with its evidence in the Blocked notes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1343)
+1. A desktop check (1280 by 800) of the four newest games' layouts: the board and the bet panel side by side, no sideways scroll. Check: `audit.cjs --widths 1280 --ids latincheck,latincheckboost,roundrobin,roundrobinboost` is clean.
+2. The 667 by 375 landscape check on the new games (Latin Check and Round Robin were measured at 568 and 667 in set 1335; re-run after the next games-lane merge). Check: `landscape-check.cjs --viewports 667x375 --ids latincheck,roundrobin` shows 0 below.
+3. A full 667 by 375 run after the next merge of main, to confirm the 15-route baseline (set 1328). Check: the count is 15 or lower, and no route is new.
+4. A full 390 by 844 fold run (`fold-check.cjs`) over all games, to confirm each main action is above 844 px. Check: folds 0 across all routes it measures.
+5. The Paytable dialog at 320 by 568 landscape on the new games: Close reachable with the dialog scrolled to its end. Check: `landscape-check.cjs --viewports 568x320 --ids roundrobinboost,latincheckboost` shows Close out of reach 0.
+
+- Next: Vision 1 (the new games at 1280 by 800).
