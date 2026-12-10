@@ -1,3 +1,7 @@
+## Art lane: Repeat Roll and Six Count have their own lobby pictures
+
+Repeat Roll showed the same two dice as Dice Roll, and Six Count the same four sixes as Four Dice Hands. Repeat Roll now shows two dice with the same face, and Six Count four dice with three sixes.
+
 ## Art lane: Ace First has its own lobby picture
 
 Ace First and Ace First Boost showed the same three face-up cards as Card Run and Let It Ride. Their tiles now show one ace of spades beside two face-down cards.

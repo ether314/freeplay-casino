@@ -146,6 +146,10 @@ export const artDieCoin = () => h('div', { 'aria-hidden': 'true', class: 'art ar
 // the newest games (art lane, 2026-11-23): each tile shows its own game, not the card fan the older card games share
 // four dice, for Six Count (art lane, 2026-11-24): the tile had two dice for a four-dice game
 export const artFourDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));
+// Repeat Roll: two dice that show the same face, a repeat (art lane, queue 573 item 168)
+export const artRepeatRoll = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 4), die('r', 4));
+// Six Count: four dice, three of them sixes, so the count is three (art lane, queue 573 item 168); Four Dice Hands keeps four sixes, its top hand
+export const artSixCount = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 2], [4, 6]].map(([n, f]) => die('x' + n, f))));
 // three dice that sum to ten (4 + 3 + 3), for Sum to Ten and its Boost (art lane, queue 573 item 166): the tile shared Dice Climb's single die
 export const artSumToTen = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-three' }, h('div', { class: 'art-rays' }), die('l', 4), die('c', 3), die('r', 3));
 export const artThreeDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-three' }, h('div', { class: 'art-rays' }), die('l', 2), die('c', 5), die('r', 4));
@@ -219,7 +223,6 @@ export const artSixSymbols = () => h('div', { 'aria-hidden': 'true', class: 'art
 export const artLadder = () => h('div', { 'aria-hidden': 'true', class: 'art art-vault' }, h('div', { class: 'art-rays' }), sym('coin', 'c'), h('span', { class: 'bubble b1', text: '2.93×' }));
 export const artOverUnder = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 3), die('r', 4));
 export const artSameColour = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('7', '♥', true), miniCard('9', '♠', false));
-export const artSixCount = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 6), die('r', 6));
 export const artCoinStreak = () => h('div', { 'aria-hidden': 'true', class: 'art art-vault' }, h('div', { class: 'art-rays' }), h('div', { class: 'streak5' }, [0, 1, 2, 3, 4].map((i) => sym('coin', 'k' + i))), h('span', { class: 'bubble b1', text: '30.72×' })); // five flips
 export const artDiceDuel = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 2));
 export const artPickThree = () => h('div', { 'aria-hidden': 'true', class: 'art art-keno' }, h('div', { class: 'art-rays' }), h('div', { class: 'kn-tile' }, [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => h('span', { class: 'kn-t' + (n === 3 || n === 7 || n === 9 ? ' on' : '') }))));
