@@ -978,3 +978,5 @@ Format: `date | lane | files | item unblocked | commit`
 2026-12-10 | art | `css/scene.css` lines 197, 213 and 1755: the Whack-a-Gem backdrop (`.art.art-whack` lobby tile, the whack and High Striker minigame stages) now uses `image-set` of `assets/bg-whack-1200.webp` (1x) and `assets/bg-whack-2400.webp` (2x), rendered in Blender (tools/assets/whack-backdrop.py) instead of `assets/bg-whack.svg`. The SVG is unreferenced now; `tools/assets/backdrops.py` still writes it.
 
 - Set 1282 (ui-odd, 2026-12-10): the Dragon Tiger caption "Pick a side and a stake, then deal." is drawn inside the table, so at 568x320 it falls below the fold while the side buttons, table and Deal stay on screen. A caption placed above the table would be a dragontiger.js change (games lane).
+
+- Set 1283 (ui-odd, 2026-12-10): Switch Grid now has Deal on screen at 568x320 (CSS only, css/app.css UI-O1283-1). Its Calm/Wild row (sg-risk) sits under the bet panel and is partly below the fold, and the message is under the board, below the fold. The games lane may move these if the row must be fully visible.
