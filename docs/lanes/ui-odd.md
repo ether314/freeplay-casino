@@ -6067,3 +6067,14 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Partly below the fold (logged for the games lane in set 1288): Symmetry Grid (bottom 493), Domino Chain (342, boost 359), Compass Pick (378, boost 395), Orbit Match (373, boost 384), Ring Echo (380).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: no UI-only item is left in the queue for these rows; the remaining below-fold routes need games-lane changes (logged) or are the recorded stage trade-off.
+
+## Set 1290 (2026-12-10): Slots confirmed structural; new Vision items written
+- Measured (kids.cjs, slots, .cabinet): the cabinet is a fixed machine drawing 788 px tall (plaque 79, frame 318 with reels 270). Spin sits below the reels, near 841 px. Bringing it to 320 would need the whole cabinet at about 0.38 scale, which puts its buttons below the 44 px tap size. Structural, as set 1277 recorded.
+- Vision items (new, each with its check, all in this lane's files):
+  1. Tap sizes at 568 by 320 on the reworked routes: the Cycle Count and Baccarat Deal and bet buttons are now 54 px or less tall; check that each stays at 44 px or more (measure with the audit's tap-size rule at 568 by 320, or a probe).
+  2. Text widows at 568 by 320 on the reworked routes: `node tools/ui/text-widows.cjs` at 320 px; fix any new one-word last line from the reworked layouts (their copy in this file).
+  3. Paytable and "Your numbers" focus return at 390 px for the reworked routes: `node tools/ui/focus-return.cjs`; exits 0 needed.
+  4. Name and title check for every game route: `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`; exits 0 needed.
+  5. Return text at 568 by 320 on the reworked routes: `node tools/ui/return-text.cjs`; exits 0 needed (copy only, in the game's file, named in the commit).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision item 1 (tap sizes at 568 by 320 on the reworked routes), then 2 to 5 in order.
