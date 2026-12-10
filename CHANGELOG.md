@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reels load half the picture bytes on a phone held sideways
+
+On a phone held sideways (an iPhone at 844 by 390, 740 by 360 and the like, 480 to 900 px wide and 430 px high or less) the reel pictures now load copies sized to the reel as it is drawn, not the largest ones. A sideways 3x phone loads 155 to 274 KB less (six to eight symbols: 319 to 165 KB at 844 by 390, 448 to 174 KB at 740 by 360). They stay as sharp (44 dB or better of a 41 dB target); size and layout are unchanged.
+
 ## Art lane: the Gem Rush win glows load 17 to 32 KB less per symbol on laptops
 
 When the crown, amethyst, emerald, ruby or topaz wins on a laptop (or a landscape phone at about 2.6x), its glow now loads a 256 pixel picture of 48 to 58 KB instead of the 70 to 80 KB one. It draws at the same size and sharpness (49 dB or better against a 41 dB target); a round with all five loads about 110 KB less.
