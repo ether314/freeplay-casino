@@ -11,7 +11,7 @@
 
 .art-gemstack { background: radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 .art-gemstack .gs-mini { position: relative; z-index: 2; display: grid; gap: 6px; justify-items: center; }
-.art-gemstack .gs-mini span { display: block; width: 110px; height: 24px; border-radius: 9px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45); }
+.art-gemstack .gs-mini span { display: block; width: 110px; height: 24px; border-radius: 9px; box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.35), inset 0 -4px 0 rgba(0, 0, 0, 0.25), 0 8px 16px rgba(0, 0, 0, 0.45); }
 .art-gemstack .gs-mini span:nth-child(1) { background: linear-gradient(#22d283, #0b6a43); width: 88px; }
 .art-gemstack .gs-mini span:nth-child(2) { background: linear-gradient(#ffd24a, #8a5a00); width: 106px; }
 .art-gemstack .gs-mini span:nth-child(3) { background: linear-gradient(#ff5d6c, #8a1a2a); width: 124px; }
