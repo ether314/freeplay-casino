@@ -1,3 +1,11 @@
+## UI lane: Play on Heads and Red Boost is on screen on a phone held sideways at 568 by 320
+
+The header title and subtitle are drawn a little smaller in that size, so Play fits on the screen. The routes below 320 px go from 46 to 45.
+
+## UI lane: Roll on Two Dice and Two Dice Boost is on screen on a phone held sideways at 568 by 320
+
+The header title and subtitle are drawn a little smaller in that size, and the pick and picture rows are trimmed, so Roll fits on the screen for both. The routes below 320 px go from 48 to 46.
+
 ## UI lane: Roll on Sum to Ten and its boost is on screen on a phone held sideways at 568 by 320
 
 The pick rows and dice sit on the left and the total, message and bet panel on the right in that size, so Roll fits on the screen. The routes below 320 px go from 50 to 48.

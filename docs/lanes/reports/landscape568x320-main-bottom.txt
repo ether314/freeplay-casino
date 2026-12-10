@@ -1,7 +1,4 @@
 bottom_px	route
-327	twodice
-330	headsredboost
-344	twodiceboost
 346	switchgrid
 346	switchgridboost
 348	echo

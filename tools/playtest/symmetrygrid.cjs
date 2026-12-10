@@ -5,6 +5,7 @@ const http = require('http'), fs = require('fs'), os = require('os'), path = req
 const { chromium } = require('playwright');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
+  if (req.url.startsWith('/reset-wallet')) { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><title>reset</title>'); return; } // a bare page for resetting the wallet
   const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
@@ -39,8 +40,11 @@ server.listen(0, '127.0.0.1', async () => {
       await page.screenshot({ path: path.join(outDir, v.route + '-ready-390.png') });
       for (const risk of ['calm', 'wild']) {
         // a fresh ₿100 wallet for each table: sixteen ₿5 deals on a table that pays nothing most of the time could otherwise drain it and stop a deal from starting
+        // reset the wallet from a bare same-origin page: reloading the game page itself lets its unload save overwrite the reset
+        const here = page.url();
+        await page.goto(base + 'reset-wallet', { waitUntil: 'load' });
         await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
-        await page.reload({ waitUntil: 'load' });
+        await page.goto(here, { waitUntil: 'load' });
         await page.waitForSelector('.sg2-board');
         await page.waitForTimeout(400);
         await page.locator(`.sg2-riskbtn[data-risk="${risk}"]`).click();
