@@ -1,3 +1,7 @@
+## Art lane: the Gem Breaker lobby tile on a 125 percent desktop is cut to its box
+
+On a desktop screen set to 125 percent, the Gem Breaker tile now uses a copy cut to its own shape (494 pixels wide) instead of a copy about 2.4 times its box. The picture reads the same (42.5 dB or better at the desktop tile sizes). Phones keep their own copy, so nothing changes there.
+
 ## Art lane: the Mines lobby tile is cut to its own box
 
 The Mines lobby tile was a 720 pixel picture squeezed into a short box, so the browser drew about 2.7 times more picture than it showed. At a desktop tile width the tile now uses a copy cut to the tile's shape (395 pixels wide at 1x, 784 at 2x, with the same picture). The picture is the same as before, and the browser now shows it at its own size instead of throwing most of it away.
