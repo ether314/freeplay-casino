@@ -1,3 +1,6 @@
+## Games lane: new game Coupon Dice and Coupon Dice Boost
+
+- Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: the Dice lobby tile loads a picture for its width
 
 The Dice lobby tile drew an 800 px picture up to 2.8 times its box on desktop. It now has a ladder for wider windows and one for phones, encoded with sharp colour so the detail reads at each size. The dice game's pictures are unchanged.
