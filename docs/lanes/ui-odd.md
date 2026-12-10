@@ -7483,3 +7483,9 @@ The queue has no unblocked item. Five new items, each with its check:
 - audit.cjs keyboard on lanternrow and ropeknots: clean (2 screens). audit.cjs contrast at 390 and 1280 on the same routes: clean (4 screens).
 - Vision 7 is done for lanternrow and ropeknots. Still open for the family: the restack (Vision 8), which waits on the games lane.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1425 (2026-12-10): Vision 3, Pack Rip re-measured on the merged tree (clean, no code change)
+- overlap-check packrip at 568 by 320: 0 pairs (24 controls). At 667 by 375: 0 pairs.
+- landscape-check packrip at 568 by 320: 0 below, sideways 0, dialogs 2, Close out of reach 0. The games lane's 340 px rule and UI-O1409-1 hold together.
+- Vision 3 is done for this merge. Next: re-measure after the next merge that touches css/packrip.css.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
