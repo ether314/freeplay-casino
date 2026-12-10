@@ -513,6 +513,18 @@ export const artOver14 = () => {
   return frame('over14', ...out);
 };
 
+export const artMixedCoins = () => {
+  // two coins that landed differently: the left one shows heads (the ₿ mark), the right one shows tails (a plain face marked T)
+  const coin = (cx, face) => {
+    const out = [el('circle', { cx, cy: 76, r: 26, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }), el('circle', { cx, cy: 76, r: 19, fill: 'none', stroke: '#8a5a00', 'stroke-width': 2 })];
+    const t = el('text', { x: cx, y: 85, 'text-anchor': 'middle', fill: '#8a5a00', 'font-size': 24, 'font-weight': 800 });
+    t.textContent = face;
+    out.push(t);
+    return out;
+  };
+  return frame('mixedcoins', ...coin(74, '₿'), ...coin(126, 'T'));
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
