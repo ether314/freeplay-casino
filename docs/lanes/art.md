@@ -14649,10 +14649,10 @@ Queue 5 (b) Gem Stack (2026-12-10): tile read at 390, clean; the bars are larger
 Q12 band 38 (55,500 to 57,000 px, 2026-12-10): Gap Fill Boost fine. Compass Pick: DEFECT, the tile says "the needle lands" but the picture was a plain wheel with no needle, and it reused the shared `artWheel`. Fixed: `artCompassPick` in `js/games/new-game-art.js` (a four-segment disc with a gold centre and a needle that has landed on one direction), wired in `js/main.js` for compasspick and compasspickboost. Re-read at tile size, clean; audit clean at 320 and 390. Compass Pick Boost shares the picture with its plain tile (the same game with a different pay table, as in queue 4 b). Color Runs and its boost: fine.
 
 QUEUE 6 (written 2026-12-10, each item names its check):
-- (a) Q12 bands 39 and 40 (57,000 to 60,000 px), one line per tile, a file changed only for a measured defect.
+- (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 6, 2026-12-10): (a) bands 39 and 40; then queue 7.
+NEXT (queue 7, 2026-12-10): (a) Chuck-a-luck, then (b) Six Symbols, then (c) bands 41 and 42.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14660,3 +14660,7 @@ QUEUE 7 (written 2026-12-10, each item names its check):
 - (a) Chuck-a-luck and Chuck-a-luck Boost use `lobby.artChuck`. Read the picture at tile size; if it is the generic three-dice row, give it a cage picture (three dice in a spinning cage), check: tile read at 390, audit on chuckaluck and chuckaluckboost.
 - (b) Six Symbols and its boost use `lobby.artSixSymbols` (three symbols on a dice-shaped tile). Read the picture at tile size, check whether the symbols read; fix only a measured defect, check: tile read at 390, audit on symbols and symbolsboost.
 - (c) Q12 bands 41 and 42 (60,000 to 63,000 px), one line per tile, a file changed only for a measured defect.
+
+Q12 band 39 (57,000 px, 2026-12-10): Color Runs Boost fine. Orbit Match and Orbit Match Boost: DEFECT, the tile says "two rings, the inner ring turns" but the picture was the plain shared wheel. Fixed: `artOrbitMatch` (an outer ring of six symbols, a dashed inner ring of six, one outer symbol ringed). Ring Echo and Ring Echo Boost: DEFECT, the tile says "12-segment ring" but the picture was a four-segment wheel. Fixed: `artRingEcho` (twelve alternating segments, one lit with its two echoes). Tile Flip and its boost: fine. Multiplier Duo and boost: the boost title wraps to two lines, a text matter the audit passes; picture fine. Domino Chain (band 40): fine.
+Q12 band 40 (58,500 px): Domino Chain fine; the rest of the band is the band 39 tiles.
+Shared-wheel note: Compass Pick, Orbit Match and Ring Echo were all `lobby.artWheel`; each now has its own picture. Boost tiles keep their plain tile's picture (as decided in queue 4 b).

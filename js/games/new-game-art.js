@@ -383,6 +383,36 @@ export const artSicBo = () => {
   return frame('sicbo', ...out);
 };
 
+export const artOrbitMatch = () => {
+  // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
+  const C = [100, 76];
+  const at = (r, deg) => [C[0] + r * Math.cos((deg * Math.PI) / 180), C[1] + r * Math.sin((deg * Math.PI) / 180)];
+  const out = [];
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 50, fill: 'none', stroke: GOLD, 'stroke-width': 3 }));
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 28, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-dasharray': '4 4' }));
+  const outer = [PINK, TEAL, GOLD, SKY, PINK, TEAL];
+  outer.forEach((c, i) => { const [x, y] = at(50, i * 60 - 90); out.push(el('circle', { cx: x, cy: y, r: 8, fill: c, stroke: INK, 'stroke-width': 2 })); });
+  const inner = [TEAL, SKY, PINK, GOLD, TEAL, SKY];
+  inner.forEach((c, i) => { const [x, y] = at(28, i * 60 - 60); out.push(el('circle', { cx: x, cy: y, r: 6, fill: c, stroke: INK, 'stroke-width': 2 })); });
+  const [mx, my] = at(50, -90);
+  out.push(el('circle', { cx: mx, cy: my, r: 12, fill: 'none', stroke: '#ffffff', 'stroke-width': 2.5 }));
+  return frame('orbitmatch', ...out);
+};
+
+export const artRingEcho = () => {
+  // a ring of twelve segments in two alternating colours, with one segment lit and its two neighbours echoing it
+  const C = [100, 76], R = 52, r = 24;
+  const at = (rad, deg) => [C[0] + rad * Math.sin((deg * Math.PI) / 180), C[1] - rad * Math.cos((deg * Math.PI) / 180)];
+  const out = [];
+  for (let i = 0; i < 12; i++) {
+    const a0 = i * 30, a1 = (i + 1) * 30;
+    const [x0, y0] = at(R, a0), [x1, y1] = at(R, a1), [x2, y2] = at(r, a1), [x3, y3] = at(r, a0);
+    const lit = i === 3 ? GOLD : i === 2 || i === 4 ? '#ffe9a8' : i % 2 ? PINK : TEAL;
+    out.push(el('path', { d: `M${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 0 0 ${x3},${y3} Z`, fill: lit, stroke: INK, 'stroke-width': 1.5 }));
+  }
+  return frame('ringecho', ...out);
+};
+
 export const artTopDie = () => {
   // three dice in a row; the highest face (a six) is lit gold, so the picture shows which die is the top one
   const PIPS = { 2: [[-5, -5], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 6: [[-5, -5], [5, -5], [-5, 0], [5, 0], [-5, 5], [5, 5]] };
