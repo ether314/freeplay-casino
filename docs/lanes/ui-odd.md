@@ -7489,3 +7489,8 @@ The queue has no unblocked item. Five new items, each with its check:
 - landscape-check packrip at 568 by 320: 0 below, sideways 0, dialogs 2, Close out of reach 0. The games lane's 340 px rule and UI-O1409-1 hold together.
 - Vision 3 is done for this merge. Next: re-measure after the next merge that touches css/packrip.css.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1426 (2026-12-10): Vision 4, the overlap census at five sizes on the merged tree: 0 new pairs at each
+- overlap-check exit 0 with 0 overlapping pairs at 568 by 320 (385 routes, 92 known), 667 by 375 (84 known), 390 by 844 (24 known), 412 by 915 (38 known) and 561 by 844 (8 known).
+- Vision 4 is done for this merge. Next: after the next merge that touches js or css.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
