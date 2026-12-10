@@ -6372,3 +6372,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Parked item closed as a decision (kind 2, this lane's call). Nothing else depends on it.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the queue is empty. The next set takes a new item from the lane goal.
+
+## Set 1319 (2026-12-10): lobby checks; one audit finding fixed in js/main.js (cross-lane, logged)
+- Checks on the lobby after sets 1314 to 1316: text widows at 320 px (`text-widows.cjs --ids lobby`): 0 one-word last lines (4152 measured). Landscape at 844 by 390 (`landscape-check --ids lobby`): sideways 0, below 0. Tap sizes (`tapsize.cjs lobby` at 568 by 320): ok.
+- Finding: the phone audit at 320 (`audit.cjs --widths 320,390,667 --ids lobby`) flagged a middle dot starting a line in the High Striker tile blurb ("· five swings").
+- Fix (cross-lane, one line in js/main.js line 368, logged in docs/lanes/cross-lane.md): non-breaking spaces around the two middle dots; the words are unchanged. Re-audit: clean.
+- Whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, because js/main.js reaches every route): exit 0, 342 routes with no errors. The run overlapped a merge of origin/main into the working tree; the ship's own smoke re-checks the merged tree.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty; the next set takes a new item from the lane goal.
