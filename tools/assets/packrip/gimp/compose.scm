@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "shrine" (Rainshrine, round 56), "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -793,8 +793,9 @@
     (if (equal? theme "paper") (paper-land image W H rarity r light glow))
     (if (equal? theme "fair") (fair-land image W H rarity r light glow))
     (if (equal? theme "glass") (glass-land image W H rarity r light glow))
+    (if (equal? theme "shrine") (shrine-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 55))))))))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 (if (equal? theme "shrine") 28 55)))))))))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -1729,6 +1730,160 @@
                   (fill-ellipse image gl x y q q (if (even? k) '(255 236 160) '(220 250 240)) 0)))
             (loop (+ k 1)))))))
 
+;; Rainshrine (round 56): a rain-washed bamboo shrine. A slate-blue sky paling to mist at the horizon, hazy bamboo far off, a lacquer-red gate (the one strong red) across the path, stone lanterns with a warm glow (from Uncommon), wet stone steps with ripples, dark bamboo with drooping leaf sprays at the edges, rain streaks and mist. The optional last argument is the pack label's, as in glass-land.
+; a long bamboo leaf from (x, y) along angle a, `len` long and `w` wide
+(define (shrine-leaf image layer x y a len w c)
+  (let ((p (lambda (dx dy) (rot-pt x y (* len dx) (* w dy) a))))
+    (safe-poly image layer (append (p 0.0 0.0) (p 0.28 0.5) (p 0.7 0.34) (p 1.0 0.0) (p 0.62 -0.3) (p 0.25 -0.46)) c)))
+
+; a bamboo branch from (x, y) along angle a, `len` long, with six pairs of leaves (dark ones and lit ones) and one at the tip
+(define (shrine-spray image layer x y a len u dark light)
+  (let* ((ca (cos a)) (sa (sin a)))
+    (glass-bar image layer x y (+ x (* ca len)) (+ y (* sa len)) (* u 2.4) dark)
+    (let loop ((k 1))
+      (if (<= k 6)
+          (let* ((t (/ k 6.0)) (px (+ x (* ca len t))) (py (+ y (* sa len t))) (ll (* len 0.4 (- 1.15 (* 0.5 t)))))
+            (shrine-leaf image layer px py (+ a 0.8) ll (* ll 0.3) dark)
+            (shrine-leaf image layer px py (- a 0.8) ll (* ll 0.3) light)
+            (loop (+ k 1)))))
+    (shrine-leaf image layer (+ x (* ca len)) (+ y (* sa len)) a (* len 0.36) (* len 0.1) dark)))
+
+; a bamboo stalk of width w from y0 to y1 with a lit left edge in lc and a dark node band every `seg`
+(define (shrine-stalk image layer x y0 y1 w c lc seg u)
+  (glass-bar image layer x y0 x y1 w c)
+  (glass-bar image layer (- x (* w 0.28)) y0 (- x (* w 0.28)) y1 (* w 0.2) lc)
+  (let loop ((y (+ y0 seg)))
+    (if (< y y1)
+        (begin (glass-bar image layer x y x (+ y (* u 4)) (* w 1.2) (scale-color c 0.55))
+               (loop (+ y seg))))))
+
+; a gate: two lacquer-red posts with black feet (at cx -+ px), a lower tie beam, a red under-beam and a black top beam with its ends swept up, the top beam at ys and the feet at yg
+(define (shrine-gate image layer cx ys yg px u)
+  (let* ((red '(188 40 36)) (shade '(122 26 28)) (ink '(30 26 32)) (pw (* u 30)) (th (* u 26)) (ext (+ px (* u 74))))
+    (glass-bar image layer (- cx px) ys (- cx px) yg pw red)
+    (glass-bar image layer (+ cx px) ys (+ cx px) yg pw red)
+    (glass-bar image layer (+ (- cx px) (* pw 0.28)) ys (+ (- cx px) (* pw 0.28)) yg (* pw 0.3) shade)
+    (glass-bar image layer (+ (+ cx px) (* pw 0.28)) ys (+ (+ cx px) (* pw 0.28)) yg (* pw 0.3) shade)
+    (glass-bar image layer (- cx px) (- yg (* u 40)) (- cx px) yg (* pw 1.15) ink)
+    (glass-bar image layer (+ cx px) (- yg (* u 40)) (+ cx px) yg (* pw 1.15) ink)
+    (glass-bar image layer (- cx px (* u 22)) (+ ys (* (- yg ys) 0.26)) (+ cx px (* u 22)) (+ ys (* (- yg ys) 0.26)) (* th 0.62) red)
+    (glass-bar image layer (- cx (* ext 0.8)) (+ ys (* th 0.95)) (+ cx (* ext 0.8)) (+ ys (* th 0.95)) (* th 0.7) red)
+    (safe-poly image layer (list (- cx ext) (- ys (* th 1.55)) (- cx (* ext 0.78)) (- ys (* th 0.4)) (+ cx (* ext 0.78)) (- ys (* th 0.4)) (+ cx ext) (- ys (* th 1.55))
+                                 (+ cx (* ext 0.96)) (- ys (* th 0.15)) (+ cx (* ext 0.78)) (+ ys (* th 0.55)) (- cx (* ext 0.78)) (+ ys (* th 0.55)) (- cx (* ext 0.96)) (- ys (* th 0.15))) ink)))
+
+; a stone lantern of height s standing at (x, yg): base, post, a slab, the fire box with a warm window, a roof and a jewel; the window's glow goes on layer gl
+(define (shrine-lantern image layer gl x yg s)
+  (let ((st '(96 110 122)) (dk '(54 64 76)) (lt '(150 170 184)))
+    (fill-poly image layer (list (- x (* s 0.2)) yg (+ x (* s 0.2)) yg (+ x (* s 0.15)) (- yg (* s 0.1)) (- x (* s 0.15)) (- yg (* s 0.1))) dk)
+    (fill-poly image layer (list (- x (* s 0.06)) (- yg (* s 0.1)) (+ x (* s 0.06)) (- yg (* s 0.1)) (+ x (* s 0.06)) (- yg (* s 0.46)) (- x (* s 0.06)) (- yg (* s 0.46))) st)
+    (fill-poly image layer (list (- x (* s 0.2)) (- yg (* s 0.46)) (+ x (* s 0.2)) (- yg (* s 0.46)) (+ x (* s 0.17)) (- yg (* s 0.53)) (- x (* s 0.17)) (- yg (* s 0.53))) lt)
+    (fill-poly image layer (list (- x (* s 0.15)) (- yg (* s 0.53)) (+ x (* s 0.15)) (- yg (* s 0.53)) (+ x (* s 0.15)) (- yg (* s 0.8)) (- x (* s 0.15)) (- yg (* s 0.8))) st)
+    (fill-poly image layer (list (- x (* s 0.08)) (- yg (* s 0.59)) (+ x (* s 0.08)) (- yg (* s 0.59)) (+ x (* s 0.08)) (- yg (* s 0.74)) (- x (* s 0.08)) (- yg (* s 0.74))) '(255 200 100))
+    (fill-poly image layer (list (- x (* s 0.29)) (- yg (* s 0.8)) (+ x (* s 0.29)) (- yg (* s 0.8)) (+ x (* s 0.13)) (- yg (* s 0.93)) (- x (* s 0.13)) (- yg (* s 0.93))) dk)
+    (fill-ellipse image layer x (- yg (* s 0.97)) (* s 0.045) (* s 0.045) lt 0)
+    (fill-ellipse image gl x (- yg (* s 0.66)) (* s 0.55) (* s 0.45) '(170 100 36) (* s 0.3))))
+
+; a ripple: a thin pale ring (rx wide, ry high) on the layer
+(define (shrine-ripple image layer x y rx ry c)
+  (gimp-context-set-foreground c)
+  (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- x rx) (- y ry) (* 2 rx) (* 2 ry))
+  (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (+ (- x rx) 2.5) (+ (- y ry) 1.2) (- (* 2 rx) 5) (- (* 2 ry) 2.4))
+  (gimp-edit-fill layer FILL-FOREGROUND)
+  (gimp-selection-none image))
+
+(define (shrine-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define fy (if (pair? opt) -0.1 0.0))
+  (define sy (if (pair? opt) 0.11 0.0))
+  (define yg (* H (+ 0.8 fy)))
+  (define cx (* W 0.5))
+  ; the sky: slate blue at the top, pale mist at the horizon
+  (let ((sk (new-layer image "shrine-sky" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(70 92 110))
+    (gimp-context-set-background '(176 198 208))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) yg))
+  ; hazy bamboo far off: pale blue-green stalks (five on a Common, eight at most)
+  (let ((fb (new-layer image "shrine-far" W H LAYER-MODE-NORMAL 62)))
+    (let loop ((k 0) (xs (list 0.06 0.14 0.21 0.79 0.86 0.94 0.34 0.66)))
+      (if (and (pair? xs) (< k (+ 5 rarity)))
+          (begin (shrine-stalk image fb (* W (car xs)) (* H -0.02) yg (* u (+ 11 (* 3 (modulo k 3)))) '(112 146 146) '(152 180 178) (* H (+ 0.12 (* 0.02 (modulo k 3)))) u)
+                 (loop (+ k 1) (cdr xs))))))
+  (let ((ms (new-layer image "shrine-mist-far" W H LAYER-MODE-SCREEN 60)))
+    (fill-ellipse image ms cx (* H (+ 0.74 fy)) (* W 0.75) (* H 0.12) '(120 150 160) (* W 0.12)))
+  ; the gate
+  (let ((gt (new-layer image "shrine-gate" W H LAYER-MODE-NORMAL 100)))
+    (shrine-gate image gt cx (* H (+ 0.22 sy)) yg (* W 0.27) u))
+  ; the floor: wet stone steps in perspective, riser shadows, a lit nosing on each, and the joints running to a point
+  (let ((fl (new-layer image "shrine-floor" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(78 96 110))
+    (gimp-context-set-background '(24 34 46))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 yg W (- H yg))
+    (gimp-edit-blend fl BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) yg (* W 0.5) H)
+    (gimp-selection-none image)
+    (let loop ((k 0))
+      (if (< k 6)
+          (let* ((y0 (+ yg (* H 0.016 (expt k 1.55)))) (y1 (+ yg (* H 0.016 (expt (+ k 1) 1.55)))) (rh (* (- y1 y0) 0.34)))
+            (glass-bar image fl 0 (+ y0 (* rh 0.5)) W (+ y0 (* rh 0.5)) rh '(16 24 34))
+            (glass-bar image fl 0 (+ y0 rh (* u 1.2)) W (+ y0 rh (* u 1.2)) (* u 2.4) '(150 174 190))
+            (loop (+ k 1)))))
+    (let loop ((j -5))
+      (if (<= j 5)
+          (begin (glass-bar image fl (+ cx (* j W 0.05)) yg (+ cx (* j W 0.2)) H (* u 1.6) '(40 54 68))
+                 (loop (+ j 1))))))
+  ; stone lanterns with a warm window, from Uncommon (two on a Rare, and the glow grows)
+  (if (>= rarity 1)
+      (let ((ln (new-layer image "shrine-lanterns" W H LAYER-MODE-NORMAL 100)) (lg (new-layer image "shrine-lantern-glow" W H LAYER-MODE-SCREEN (+ 55 (* 4 rarity)))))
+        (shrine-lantern image ln lg (* W 0.095) (+ yg (* H 0.014)) (* H 0.2))
+        (shrine-lantern image ln lg (* W 0.905) (+ yg (* H 0.014)) (* H 0.2))
+        (if (>= rarity 3)
+            (begin (shrine-lantern image ln lg (* W 0.3) (+ yg (* H 0.004)) (* H 0.1))
+                   (shrine-lantern image ln lg (* W 0.7) (+ yg (* H 0.004)) (* H 0.1))))))
+  ; a red smear of the gate on the wet steps, and a pale sky sheen
+  (let ((sh (new-layer image "shrine-sheen" W H LAYER-MODE-SCREEN 55)))
+    (glass-bar image sh (- cx (* W 0.27)) yg (- cx (* W 0.27)) (+ yg (* H 0.15)) (* u 24) '(120 28 26))
+    (glass-bar image sh (+ cx (* W 0.27)) yg (+ cx (* W 0.27)) (+ yg (* H 0.15)) (* u 24) '(120 28 26))
+    (fill-ellipse image sh cx (+ yg (* H 0.07)) (* W 0.4) (* H 0.03) '(96 126 142) (* W 0.05))
+    (plug-in-gauss RUN-NONINTERACTIVE image sh (* u 9) (* u 22) 0))
+  ; ripples on the steps
+  (let ((rp (new-layer image "shrine-ripples" W H LAYER-MODE-SCREEN 70)))
+    (let loop ((k 0))
+      (if (< k (+ 3 rarity))
+          (let* ((x (between r (* W 0.1) (* W 0.9))) (y (between r (+ yg (* H 0.04)) (* H 0.96))) (rx (* u (between r 18 46))))
+            (shrine-ripple image rp x y rx (* rx 0.28) '(176 204 220))
+            (shrine-ripple image rp x y (* rx 0.55) (* rx 0.16) '(140 170 188))
+            (loop (+ k 1))))))
+  ; dark bamboo at both edges, with drooping leaf sprays (one, two from Rare, three from Legend on each side)
+  (let ((bm (new-layer image "shrine-bamboo" W H LAYER-MODE-NORMAL 100)))
+    (shrine-stalk image bm (* W 0.025) (* H -0.05) (* H 1.02) (* u 36) '(20 52 48) '(84 144 112) (* H 0.2) u)
+    (shrine-stalk image bm (* W 0.975) (* H -0.05) (* H 1.02) (* u 36) '(24 58 52) '(84 144 112) (* H 0.17) u)
+    (shrine-spray image bm (* W 0.03) (* H (+ 0.16 (* sy 0.6))) 0.55 (* H 0.27) u '(16 58 48) '(70 150 104))
+    (shrine-spray image bm (* W 0.97) (* H (+ 0.2 (* sy 0.6))) (- 3.14159265 0.5) (* H 0.25) u '(18 62 52) '(70 150 104))
+    (if (>= rarity 2)
+        (begin (shrine-spray image bm (* W 0.03) (* H (+ 0.46 (* sy 0.4))) 0.3 (* H 0.22) u '(16 58 48) '(70 150 104))
+               (shrine-spray image bm (* W 0.97) (* H (+ 0.5 (* sy 0.4))) (- 3.14159265 0.35) (* H 0.2) u '(18 62 52) '(70 150 104))))
+    (if (>= rarity 4)
+        (begin (shrine-spray image bm (* W 0.03) (* H (+ 0.74 (* fy 0.6))) 0.1 (* H 0.18) u '(16 58 48) '(70 150 104))
+               (shrine-spray image bm (* W 0.97) (* H (+ 0.7 (* fy 0.6))) (- 3.14159265 0.15) (* H 0.17) u '(18 62 52) '(70 150 104)))))
+  ; rain: thin slanting streaks, more on the rarer cards; mist on the steps and, from Epic, higher up; warm motes near the lanterns
+  (let ((rn (new-layer image "shrine-rain" W H LAYER-MODE-SCREEN 52)) (ms (new-layer image "shrine-mist" W H LAYER-MODE-SCREEN (+ 28 (* 3 rarity)))) (gl (new-layer image "shrine-motes" W H LAYER-MODE-SCREEN 100)))
+    (let loop ((k 0))
+      (if (< k (+ 70 (* 10 rarity)))
+          (let* ((x (between r (* W -0.05) W)) (y (between r 0 (* H 0.95))) (ln (* u (between r 30 62))))
+            (glass-bar image rn x y (+ x (* ln 0.16)) (+ y ln) (* u 1.5) '(176 202 220))
+            (loop (+ k 1)))))
+    (fill-ellipse image ms cx yg (* W 0.6) (* H 0.07) '(110 140 152) (* W 0.1))
+    (if (>= rarity 3) (fill-ellipse image ms cx (* H (+ 0.6 fy)) (* W 0.5) (* H 0.05) '(90 120 134) (* W 0.08)))
+    (if (>= rarity 1)
+        (let loop ((k 0))
+          (if (< k (+ 4 (* 2 rarity)))
+              (let* ((x (if (even? k) (between r (* W 0.04) (* W 0.2)) (between r (* W 0.8) (* W 0.96)))) (y (* H (between r (+ 0.45 fy) (+ 0.78 fy)))) (q (* u (between r 1.6 3.0))))
+                (fill-ellipse image gl x y (* q 3.0) (* q 3.0) '(110 70 24) (* q 2.0))
+                (fill-ellipse image gl x y q q '(255 220 150) 0)
+                (loop (+ k 1))))))
+    (plug-in-gauss RUN-NONINTERACTIVE image rn 0.6 0.6 0)))
+
 (define (compose-one job)
   (let* ((id (list-ref job 0)) (in-path (list-ref job 1)) (out-path (list-ref job 2)) (size (list-ref job 3))
          (rarity (list-ref job 4)) (seed (list-ref job 5)) (dark (list-ref job 6)) (mid (list-ref job 7))
@@ -1754,7 +1909,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass" "shrine"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -1765,7 +1920,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) ((equal? theme "shrine") 42) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE

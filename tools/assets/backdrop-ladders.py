@@ -41,6 +41,18 @@ MARGIN = 1.12
 STEPS = [1, 1.25, 1.5, 2, 2.5, 3, 4]
 # the widths a copy may have: a spread from 320 up, plus the widths the old 1x and 2x files had (so an existing file is reused where it fits)
 AVAIL = [320, 480, 640, 720, 800, 960, 1000, 1100, 1200, 1280, 1400, 1440, 1500, 1600, 1920, 2000, 2200, 2400, 2560, 2800, 3000]
+# families whose ladder another pass fixed by hand (queue 137 to 142 of the art lane, the Sins stages): explicit rungs and, for Pride, sharp-YUV colour (`cwebp -sharp_yuv`, since Pillow's lossy encoder reads 40.7 dB at best at its 1247 px box).
+# Their rungs steps are about 1.16 so every density's copy stays under 1.5 times the narrowest draw (968 px at 1024x667); the planner below leaves them as they are and only writes and checks them.
+_SIN_RUNGS = [(1, 1247), (1.16, 1440), (1.35, 1680), (1.57, 1950), (1.82, 2260), (2, 2400)]
+OVERRIDES = {
+    'sin-pride': {'sharp': True, 'rules': {'html .stage.sin-pride': (1247, _SIN_RUNGS)}},
+    'sin-gluttony': {'rules': {'html .stage.sin-gluttony': (1247, _SIN_RUNGS)}},
+    'sin-greed': {'rules': {'html .stage.sin-greed': (1247, _SIN_RUNGS)}},
+    'sin-wrath': {'rules': {'html .stage.sin-wrath': (1247, _SIN_RUNGS)}},
+    'sin-envy': {'rules': {'html .stage.sin-envy': (1247, _SIN_RUNGS)}},
+    'sin-sloth': {'rules': {'html .stage.sin-sloth': (1247, _SIN_RUNGS)}},
+    'sin-lust': {'rules': {'html .stage.sin-lust': (1247, _SIN_RUNGS)}},
+}
 
 
 def load_families():
@@ -62,6 +74,10 @@ def load_families():
         rules = {sel: (g['max'], None) for sel, g in v['rules'].items() if g['cover']}
         if rules:
             out[name] = {'master': os.path.relpath(path, ROOT), 'aspect': v['aspect'], 'rules': rules}
+    for name, o in OVERRIDES.items():
+        if name in out:
+            out[name]['rules'].update(o['rules'])
+            out[name]['sharp'] = o.get('sharp', False)
     return out
 
 
@@ -113,7 +129,17 @@ def cut(fam, w):
     return m if w == m.size[0] else m.resize((w, int(round(w * FAMILIES[fam]['aspect']))), Image.LANCZOS)
 
 
-def encode(im, q):
+def encode(im, q, sharp=False):
+    # sharp: libwebp's sharp-YUV colour conversion through `cwebp` (apt package `webp`); Pillow has no such option (queue 140 b)
+    if sharp:
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = os.path.join(d, 'in.png'), os.path.join(d, 'out.webp')
+            im.save(src, 'PNG')
+            subprocess.run(['cwebp', '-quiet', '-q', str(q), '-sharp_yuv', '-m', '6', src, '-o', dst], check=True)
+            with open(dst, 'rb') as f:
+                return f.read()
     buf = io.BytesIO()
     im.save(buf, 'WEBP', quality=q, method=6)
     return buf.getvalue()
@@ -121,7 +147,7 @@ def encode(im, q):
 
 def encoded(fam, w, q):
     if (fam, w, q) not in _enc:
-        _enc[(fam, w, q)] = encode(cut(fam, w), q)
+        _enc[(fam, w, q)] = encode(cut(fam, w), q, FAMILIES[fam].get('sharp', False))
     return _enc[(fam, w, q)]
 
 
@@ -161,7 +187,12 @@ def plan(fam):
     """-> ({selector: [(descriptor, copy width)]}, {copy width: (quality, bytes, widest box in device px, reading there)})"""
     top = master_top(fam)
     rules, hard = {}, {}
-    for sel, (box, _x) in FAMILIES[fam]['rules'].items():
+    for sel, (box, explicit) in FAMILIES[fam]['rules'].items():
+        if explicit is not None:
+            rules[sel] = list(explicit)
+            for d, w in explicit:
+                hard[w] = max(hard.get(w, 0), min(int(round(box * d)), top))
+            continue
         rungs = []
         for d in STEPS:
             b = min(int(round(box * d)), top)
@@ -255,7 +286,13 @@ def check(fam):
 
 
 def solve(fam):
-    rules, copies = plan(fam)
+    try:
+        rules, copies = plan(fam)
+    except FileNotFoundError as e:
+        if FAMILIES[fam].get('sharp'):
+            print(f'{fam}: {e.filename or "cwebp"} is not installed (apt package webp): the sharp-YUV copies are not planned or written here', file=sys.stderr)
+            return fam, {}, {}
+        raise
     return fam, rules, copies
 
 
@@ -293,7 +330,7 @@ def main():
                 open(path_of(fam, w), 'wb').write(data)
             want = wanted_css(fam, want, rules)
             print(f'{fam}: wrote {len(copies)} copies ({total} bytes) and the css/scene.css lists')
-        stale = orphans(fam, set(copies))
+        stale = orphans(fam, set(copies)) if copies else []
         if stale:
             if '--prune' in sys.argv and write:
                 for fn in stale:
