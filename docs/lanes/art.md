@@ -15158,6 +15158,36 @@ QUEUE 68 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,slots,girls,envy` (the four tallest art screens). Check: sideways 0; record the main-action count for those four beside the queue 67 (a) figures.
 
 NEXT (queue 68, written 2026-12-10): (a) the smoke batching fix.
+- (a) DONE (2026-12-10): `tools/playtest/smoke.cjs` now gives each route its own browser (launched and closed for that route). The change was made after two other attempts failed: one browser per job, relaunched when closed (still failed at 6 jobs), and the first 60-route batch at 6 jobs with the shared browser (13 failures). Check passed: `chunk-00` (60 routes) at SMOKE_JOBS=6 exits 0 with 0 errors.
+- (b) DONE (2026-12-10): whole lobby, 372 routes plus the lobby, in seven batches of 60 at SMOKE_JOBS=6 with SMOKE_STRICT=1: every batch exits 0; 0 browser-closed errors; 0 real page or console errors. This closes queue 67 (b), which was parked under Blocked.
+- (c) Standing check: run and recorded in the next line.
+
+QUEUE 69 (written 2026-12-10, each item names its check):
+- (a) Record the landscape check for the four tallest art screens: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,slots,girls,envy`. Check: sideways 0 and the main-action count for those four, beside the queue 67 (a) figures.
+- (b) Read the arcade and landscape changes once the smoke tool is committed: `node tools/ui/picture-gap.cjs --min 10` (no picture has changed since queue 67, so this is a standing re-check). Check: exit 0, result recorded here.
+- (c) Vision: re-read one lobby tile per round at 390 px against its copy, starting with the tiles not yet read at 2x in this lane's notes (the tile list from `node tools/ui/name-check.cjs --list` if it exists, else the `GAMES` table in `js/main.js`). Check: each tile's read recorded here; a measured mismatch fixed with its check.
+
+NEXT (queue 69, written 2026-12-10): (a) the landscape check for the four tallest art screens.
+- (a) DONE (2026-12-10): `landscape-check --ids lobby,slots,girls,envy` at 667 by 375 and 844 by 390, run alone: sideways 0, main action below 0, Close out of reach 0. The full sweep had reported all four below (slots 887 and 909 px, girls 874 and 875, envy 874 and 874). So the 30 in the queue 66 (a) sweep is load-sensitive, not a fixed layout fault. Decision: record it as a measurement issue. Queue 70 (a) re-runs those 30 routes alone to settle it.
+- (b) DONE (2026-12-10): `picture-gap.cjs --min 10`: exit 0, 101 of 378 routes with a picture, 0 closer than 10 px. No picture changed.
+- (c) Not needed in this queue; the Vision read is queue 70 (c).
+
+QUEUE 70 (written 2026-12-10, each item names its check):
+- (a) Settle the queue 66 (a) count: run `node tools/ui/landscape-check.cjs --ids <the 30 routes listed in queue 66 (a)>` alone at both sizes. Check: the count is 0 (load) or the named routes are listed with a bottom edge; record which.
+- (b) If (a) finds real routes below the viewport, measure the picture box above the button on those routes with `lc/pic-height.cjs` (scratchpad) and fix only an art picture that sets the height. Check: the route's button top is at or above the viewport bottom, and the picture-gap check exits 0.
+- (c) Vision: read one lobby tile per round at 390 px against its copy (the 2x read is the default for a tile whose copy names a count). Check: each read recorded here; a measured mismatch is fixed with its check.
+
+NEXT (queue 70, written 2026-12-10): (a) re-run the 30 routes alone.
+- (a) DONE (2026-12-10): the 15 routes that read below the viewport in the queue 66 sweep, run alone at both sizes (30 runs): 28 pass. Only lottery's Draw button stays below (bottom 673 px at 667 by 375, 663 px at 844 by 390). So the sweep's 30 was load-sensitive, and the real finding is one route.
+- (b) Decision (2026-12-10): no art picture sets the lottery height (queue 67 (a) measured no picture above Draw: its top is at 603 px at 844 by 390). The layout belongs to the games lane and the ui lane, so the art lane does not change it. One line in `docs/lanes/cross-lane.md` tells them.
+- (c) Not needed: no picture changed in queue 70.
+
+QUEUE 71 (written 2026-12-10, each item names its check):
+- (a) Standing check: `node tools/ui/landscape-check.cjs --ids lobby,lottery` at both sizes, once a fix lands on lottery's Draw. Check: Draw bottom at or above the viewport edge.
+- (b) Standing check: `node tools/ui/audit.cjs --ids lobby --widths 320,390` (the lobby tiles this lane's pictures sit in). Check: exit 0, recorded here.
+- (c) Vision: read one lobby tile per round at 2x (`tile2x.cjs`) against its copy, starting with the newest art tiles in `js/main.js`. Check: each read recorded here; a measured mismatch fixed with its check.
+
+NEXT (queue 71, written 2026-12-10): (b) the lobby layout audit (exit 0).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

@@ -1,10 +1,21 @@
 ## Games lane: new game Bridge Hands and Bridge Hands Boost
 
 Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
+## UI lane: Coin Towers and its boost fit a 568 by 320 phone
+
+Coin Towers and its boost (new in the games lane) keep their Deal in view on a phone held sideways, with the same arrangement as Stable Match.
+
+## UI lane: Pack Rip's set row no longer lands on the tier cards or the hint on a phone held sideways
+
+On a short landscape phone the pack stage now has room for its set row, so the row sits between the tier cards and the pack. The Rip button moves further down the page; it was already behind a scroll there.
 
 ## Art lane: the Gem Rush logo loads 12 to 35 KB less on laptops and desktops at 1.5x to 2.5x
 
 On a laptop or desktop at 150 to 249 percent screen scaling (a 2x MacBook, a 1.5x 1440p monitor) the Gem Rush logo (and the Boost logo) was drawn from a picture up to 1.7 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 1366 by 768 screen at 2x, 26 KB less on a 1440 by 900 screen at 2x, 31 KB less on 1080p at 1.5x. It reads 42.0 dB or better of a 41 dB target in all 660 combinations checked; size and layout are unchanged.
+
+## UI lane: the keyboard focus ring on Gem Rush Boost is white, so it reads on the orange stage
+
+On Gem Rush Boost the gold focus ring sat on an orange stage at 2.83:1; it is white now (3.7:1). The rule is in `css/app.css`, and a new check, `tools/ui/focus-contrast.cjs`, measures every route's focus ring.
 
 ## UI lane: the slot machines fit a phone held sideways at 667 by 375 and 844 by 390
 

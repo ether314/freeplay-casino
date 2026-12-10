@@ -72,13 +72,18 @@ server.listen(0, '127.0.0.1', async () => {
     const ids = ['', ...(GAMES.length === 1 && GAMES[0] === 'all' ? await lobbyIds(browser, base) : GAMES)];
     const queue = [...ids];
     const results = {};
+    // one browser per route: a browser or page that dies in a long run at six or more jobs made every later route
+    // fail with "browser has been closed" (art lane queue 67 b), though each of those routes passes alone
     const worker = async () => {
       while (queue.length) {
         const id = queue.shift();
+        const own = await chromium.launch();
         try {
-          results[id] = await playOne(browser, base, id);
+          results[id] = await playOne(own, base, id);
         } catch (e) {
           results[id] = { clicks: 0, errors: ['fatal: ' + e.message] };
+        } finally {
+          await own.close().catch(() => {});
         }
         if (PROGRESS) fs.appendFileSync(PROGRESS, JSON.stringify({ id, ...results[id] }) + '\n');
       }

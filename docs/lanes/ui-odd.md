@@ -6,7 +6,6 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
-- Tried: Pack Rip's rack at 568 by 320 (set 1377, screenshot in the scratchpad): the set chips (GLF, CLR and the rest, a column of five per side) sit on the tier cards and the "Swipe across to tear" hint runs over two chips, so 4 overlap pairs at 568 and 667 by 375. The chips' column starts at 175 px and the tiers end at 215 px, so a column rule alone cannot clear it: the set chips need a row (one line of chips under the tiers), which changes the games lane's layout and the pack's size. Not attempted (the first option needs a pack resize; a row needs a decision on the pack's height). Kind 1 (a games-lane file) with a layout decision: the next step is a decision recorded here, then a cross-lane change in `css/packrip.css` with the three checks (overlap-check, landscape-check, audit at 320 and 390).
 
 - Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
 
@@ -7284,4 +7283,69 @@ The queue has no unblocked item. Five new items, each with its check:
 4. The overlap census exit codes after each merge (568, 667, 390, 412). Check: exit 0 at each except the Pack Rip pairs at 667; written here.
 5. The 561 by 844 census with the known list (the keno sticky line, set 1582). Check: exit 0 written here.
 - Next: item 5 (the 561 by 844 census with the known list).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1408 (2026-12-10): Vision 5, the 561 by 844 census with the known list: exit 0, known 8, new 0
+- No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1408, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): the only overlap finding left at 667 by 375. Wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The overlap census exit codes after each merge (568, 667, 390, 412, 561). Check: exit 0 at each, except the Pack Rip pairs at 667; written here.
+5. Lane cadence: between games-lane merges the lane has no unblocked code item. Check: at each merge, items 1, 2 and 4 run; if all pass, the notes say so and the lane waits for the next merge.
+- Next: wait for the next games-lane merge, then items 1, 2 and 4.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1409 (2026-12-10): Pack Rip's rack, third attempt, with a measured cause: the stage is too short for its rack (UI-O1409-1); the Blocked item is resolved
+- Cause (measured in set 1377 and this set): the rack is 232 px tall and centred on the pack stage, which is 143 px tall, so it runs 45 px above the stage (into the tier cards) and 45 px below (over the hint). The two earlier attempts changed the rack's shape; neither changed the stage, so neither could fit it.
+- Change (UI-O1409-1, cross-lane change for the games lane's packrip.css through app.css, one rule): in the short landscape band the pack stage takes a minimum height of 240 px, so the rack sits inside it.
+- Measured: overlap-check at 568 by 320 and 667 by 375 on Pack Rip: 0 pairs (from 4 at 667 and the set 1683 entries at 568, now not needed). audit at 568 and 667: clean. landscape-check at 568 by 320, 667 by 375 and 844 by 390 on Pack Rip: 0 below (the Rip button is 585 px at 568 by 320, 97 px lower than before; it was already behind a scroll at 488 px). focus-return at 568 by 320: clean.
+- Trade-off recorded: the Rip button sits 97 px lower in this band. Alternative rejected: a 216 px minimum (the rack would just touch the tiers, 73 px lower instead of 97); not measured, kept at 240 for the clean gap.
+- Blocked item resolved: removed from the Blocked section. Cross-lane note to the games lane: a one-rule change in app.css, not in packrip.css.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1409, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. The Pack Rip stage height (UI-O1409-1): if a later games-lane change moves the rack, re-measure the overlap at 568 by 320 and 667 by 375. Check: 0 pairs.
+4. The overlap census exit codes after each merge (568, 667, 390, 412, 561). Check: exit 0 at each.
+5. The Rip button's reach at 568 by 320 (585 px): a sticky Rip control was decided against for stage screens (set 1333); re-check the decision with the Pack Rip numbers. Check: the decision recorded again, with the figure.
+- Next: wait for the next games-lane merge, then items 1, 2 and 4.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1410 (2026-12-10): the stale Pack Rip known entry removed from the overlap tool (568 by 320)
+- The set 1683 entry (Pack Rip's set row, known at 568 by 320) described pairs that UI-O1409-1 removed. The tool does not report a known pair that stops overlapping, so the entry would have stayed silently. Removed. Pack Rip at 568 by 320: 0 pairs, exit 0 with no known entry.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1411 (2026-12-10): the full 568 by 320 sweep after the Pack Rip change and a main merge: 379 screens, 3 below; Coin Towers and its boost fixed (UI-O1411-1)
+- Sweep: below cointowers 408 px, cointowersboost 425 px (both new from the games lane), and lottery (Draw at 661 px, the decided scroll). The stage folds that were on the list in set 1395 (envy, gem3d, gemhd, girls, gluttony, greed, lust, pride, sloth, slots and boost, vaultboost, vaultrush, wrath) are not below in this sweep: art-lane changes on main (queue 70 and 71) appear to have brought the stage picture within the 568 by 320 band. Not measured in detail here; it is a result, and the next sweep confirms it.
+- Change (UI-O1411-1, app.css end of file): Coin Towers and its boost take the Stable Match zoom (panel and message 0.75, board 0.85) in the band up to 330 px high.
+- Measured: landscape-check at 568 by 320 and 667 by 375 on the two: 0 below. overlap-check at 568 by 320: 0 pairs. fold-check at 360 by 800 and 390 by 844: 0 folds. Audit at 320 and 390 on Coin Towers: clean.
+- Lottery stays the decided scroll at 568 by 320 (set 1329); no change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1411, 2026-12-10)
+1. The 568 by 320 sweep after each merge (new folds get their arrangement in their own section; a stage screen that stops folding is recorded as a result, with its cause if known). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. The Pack Rip stage height (UI-O1409-1): re-measure the overlap at 568 by 320 and 667 by 375 after each merge. Check: 0 pairs.
+4. The overlap census exit codes after each merge (568, 667, 390, 412, 561). Check: exit 0 at each.
+5. The stage folds: check whether the art lane's change (queue 70, 71) really brought the stage screens within 568 by 320 (measure Spin bottoms with fold-check). Check: the Spin bottoms written here, with the art commit named.
+- Next: item 5 (the stage Spin bottoms after the art merge).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1412 (2026-12-10): Vision 5, the stage screens fit 568 by 320 on the merged tree: the set 1370 scroll decision is superseded by a measured change
+- fold-check at 568 by 320 on envy, gem3d, gemhd, girls, gluttony, greed, lust, pride, sloth, slots, vaultboost, vaultrush and wrath (13 routes): 13 action buttons measured, 0 folds. landscape-check on slots, slots boost, envy, wrath and vault rush: 0 below, sideways 0. Both tools agree.
+- The change came from main between set 1395 and set 1411, not from this lane. This lane did not measure which commit; the stage picture and reels now fit the band. The set 1370 decision (stage screens keep their Spin behind a scroll) no longer holds at 568 by 320 and is superseded. Its numbers were correct for the tree they were measured on.
+- Not re-checked here: 667 by 375 for the same stages (the set 1403 sweep listed them; the next sweep decides).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1412, 2026-12-10)
+1. The 568 by 320 and 667 by 375 sweeps after each merge (a stage that folds again gets its arrangement in its own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. The Pack Rip stage height (UI-O1409-1): re-measure at 568 by 320 and 667 by 375 after each merge. Check: 0 pairs. Note: the games lane's own packrip rules (the 340 px rule, cross-lane log) now sit alongside UI-O1409-1; re-check both together.
+4. The overlap census exit codes after each merge (568, 667, 390, 412, 561). Check: exit 0 at each.
+5. Lottery at 568 by 320 (Draw at 661 px): the decided scroll (set 1329) at the other heights; reconsider only if a measured fix is cheap (the lottery layout is the games lane's rules). Check: decision re-recorded with the figure.
+- Next: item 1 (the 667 by 375 sweep, which this set did not run).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.

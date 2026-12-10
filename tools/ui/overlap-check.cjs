@@ -69,7 +69,6 @@ const KNOWN_OVERLAPS = {
     pickthreeboost: ['Number 2 | Halve bet', 'Number 2 | Double bet', 'Number 3 | Double bet', 'Number 3 | Clear', 'Number 4 | Clear', 'Number 5 | Draw', 'Number 10 | Draw'],
     sicbo: ['Big 11–17 | Halve bet', 'Big 11–17 | Double bet', '1 | Double bet', '1 | Clear', '1 | Roll', '2 | Roll'],
     sicboboost: ['Big 11–17 | Halve bet', 'Big 11–17 | Double bet', '1 | Double bet', '1 | Clear', '1 | Roll', '2 | Roll'],
-    packrip: ['Rip open the Sprout Pack for ₿1.00 | Cindervale set, 45 cards, CDV', 'Rip open the Sprout Pack for ₿1.00 | Cloudreach set, 45 cards, CLR'],
   },
   // keyed by width x height; the 390 by 844 pairs are the bet docks of set 1570 to 1572
   '390x844': {
