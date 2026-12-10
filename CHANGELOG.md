@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush logo loads 12 to 35 KB less on laptops and desktops at 1.5x to 2.5x
+
+On a laptop or desktop at 150 to 249 percent screen scaling (a 2x MacBook, a 1.5x 1440p monitor) the Gem Rush logo (and the Boost logo) was drawn from a picture up to 1.7 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 1366 by 768 screen at 2x, 26 KB less on a 1440 by 900 screen at 2x, 31 KB less on 1080p at 1.5x. It reads 42.0 dB or better of a 41 dB target in all 660 combinations checked; size and layout are unchanged.
+
 ## Art lane: the Gem Rush logo loads 20 to 40 KB less on a phone
 
 On a phone at 1.5x to 4x screen scaling the Gem Rush logo (and the Boost logo) was drawn from a picture up to 2.2 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 2x phone, 26 KB less at 2.6x, 22 KB less at 3x. It reads 42.5 dB or better of a 41 dB target at every scaling checked; size and layout are unchanged.
