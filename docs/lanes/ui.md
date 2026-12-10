@@ -52675,3 +52675,8 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 5. The lobby hero's height (REVIEW.md, the owner's question on a shorter hero on short screens): person-only, left unchanged. It does not block the lane.
 - Set 1713 closed: items 1 to 4 pass; item 5 recorded as person-only.
 - Queue status: the phone-layout checks pass across every route. The next real work is a decision the lane can make: none is open in the queue. The next session should pick a new Vision item from the goal (for example, a measured landscape-height rule for the slot family, or a new arcade-stat check) and write it with its check.
+
+## Set 1714 (written when the queue was empty; each item names its check)
+1. Slots family at 568 by 320: a half zoom on `.game.slots .stage` at max-height 330 px landscape. Tried (attempt 1): the stage fell from 847 to about 496 px, and SPIN moved from 775 to 517 to 550 px, still below the 320 px viewport. A zoom that reaches the viewport (about 0.3) takes the HUD labels below 11 px. Reverted (no change shipped). Blocked: "Tried" recorded; a second attempt would be the same trade-off. Parked; the side-by-side layout is the games lane's request in `docs/lanes/cross-lane.md`.
+2. Check on attempt 1 (small-text at 568 by 320 on the slots family): not run, since the rule was reverted before it was needed.
+- Queue status (set 1714): item 1 parked with its evidence; no unblocked item left in this section. Next: write a new Vision section from the goal.
