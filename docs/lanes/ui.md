@@ -51114,3 +51114,63 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1807. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1808. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1806.
+
+## Set 1513 (items 1806 to 1808 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1806: `audit.cjs --ids dialspreadboost,bracket,bracketboost,balancebeam,balancebeamboost,cyclecount --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1807: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1808: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after cyclecount in `audit.cjs list`:
+  1809. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1810. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1811. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1809.
+
+## Set 1514 (items 1809 to 1811 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1809: `audit.cjs --ids cyclecountboost,tangle,tangleboost,zigzag,zigzagboost,gapfill --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1810: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1811: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after gapfill in `audit.cjs list`:
+  1812. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1813. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1814. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1812.
+
+## Set 1515 (items 1812 to 1814 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1812: `audit.cjs --ids gapfillboost,compasspick,compasspickboost,colorruns,colorrunsboost,orbitmatch --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1813: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1814: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after orbitmatch in `audit.cjs list`:
+  1815. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1816. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1817. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1815.
+
+## Set 1516 (items 1815 to 1817 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1815: `audit.cjs --ids orbitmatchboost,tileflip,tileflipboost,multiplierduo,multiplierduoboost,ringecho --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1816: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1817: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after ringecho in `audit.cjs list`:
+  1818. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1819. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1820. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1818.
+
+## Set 1517 (items 1818 to 1820 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1818: `audit.cjs --ids ringechoboost,dominochain,dominochainboost,clusterpop,clusterpopboost,packrip --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1819: `text-widows.cjs --widths 533` on the same six: 686 measured, 0 one-word last lines, exit 0.
+- Item 1820: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after packrip in `audit.cjs list`:
+  1821. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1822. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1823. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1821.

@@ -2234,3 +2234,9 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.twodice) .game-head h1:not(.sr) { font-size: 21px; white-space: nowrap; }
   body .game:is(.twodice) .game-head > span.muted { font-size: 12px; }
 }
+
+/* UI-O1267-1: Heads Red and Heads Red Boost at 568 by 320. The boost shares the base class; its title ("Heads Red Boost") wraps in the header (51 px, 17 px more than a one-line header). Draw the title at 21 px and the subtitle at 12 px in this size, as in UI-O1266-3, so the header is one line tall. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.headsred) .game-head h1:not(.sr) { font-size: 21px; }
+  body .game:is(.headsred) .game-head > span.muted { font-size: 12px; }
+}
