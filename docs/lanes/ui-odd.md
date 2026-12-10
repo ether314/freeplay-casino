@@ -6658,3 +6658,11 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Decision on the 360 bar: the stage art (Gem, Vault, Envy) and the Lottery keep the scroll at 360 by 800, the same decision as at 390 by 844 landscape (set 1346). They are the recorded floor, not regressions.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Correction (same set, rerun on the merged tree): the 360 by 800 fold count is 5, not 8: gem3d, gemhd, lottery and vaultrush (the stage art and Lottery, the parked decision above) and play-money (the lobby's own page, not a game). Envy and Vault Boost fold on some runs and not others (near the fold line), so the count is stated as 5 to 8.
+
+## Set 1353 (2026-12-10): a new phone size, 412 by 915 (a current Pixel-class screen): Dice and its boost fold; parked after two attempts
+- `fold-check --width 412 --height 915`: 358 routes, 7 folds: Dice and Dice Boost (Roll at 1044 px), Baccarat and its boost (1010 px), Dice Duel and its boost (923 px), Lottery (924 px). At 390 by 844 Dice passes (0 folds).
+- Cause for Dice (measured with `d412.cjs`, `dp412.cjs`, `bj412.cjs`): the Dice rules in `css/dice.css` (the UI-V81-decide and UI-W30-2 block, games lane's file) apply only up to 900 px high. At 915 high the chips stay 60 px (not 48), the readout falls back to two rows (159 px), and the bet line wraps so Roll takes a full 56 px row beneath the fold. The 900 px boundary is the cause; 412 wide is not.
+- Attempts (in `css/app.css`, UI-O1353-1, reverted): a 901 to 940 px band copying the block's declarations (readout three tiles, chips 48 px, Roll 48 px, stat and felt padding, bet-line gap 6 px). Readout fixed (159 to 95 px), but Roll still folded at 412 by 915 (Roll bottom 932 px). Two attempts, so the item is parked.
+- Next (for a person or the games lane): make the Dice block's height limit depend on the viewport's height in dice.css (a 940 px ceiling, or no height limit for the chip and Roll sizes), then re-run `fold-check --width 412 --height 915 --ids dice,boostdice`. Baccarat (1010 px) and Dice Duel (923 px) need the same look at their own rules.
+- Decision: 412 by 915 is recorded as a finding for the owner. It is not part of the 390 by 844 bar. The lane's changes stay reverted; nothing shipped for this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
