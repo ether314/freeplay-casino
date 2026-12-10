@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush crown stays sharp on small tablet windows
+
+On a narrow window 601 to 660 pixels wide at about 110 to 120 percent scaling (a half-width browser window or a small tablet with the page zoomed in), the Gem Rush crown on the reels was a little soft in 160 of 542,700 window and scaling combinations checked (the lowest 39 dB of a 41 dB target). It now reads 41.1 dB or better in all of them; the diamond, the gems and the layout are unchanged.
+
 ## Art lane: smaller Gem Rush reel pictures on a 3x phone held sideways
 
 On a large phone held sideways at three times screen scaling, the Gem Rush diamond and crown on the reels now load a mid-size picture instead of the largest one: about 34 KB less per load. They stay sharp (43.5 dB of a 41 dB target). Nothing about size or layout changed.
