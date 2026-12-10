@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "cave" (Gemhollow, round 44), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -884,7 +884,7 @@
                 (loop (+ k 1) (cdr xs) (cdr cs)))))
         (plug-in-gauss RUN-NONINTERACTIVE image gg 0.6 0.6 0))))
 
-;; Gemhollow (round 44): a crystal cave. A deep indigo wall that warms to violet and teal at the floor, a shaft of white-gold light from an opening above, stalactites, far crystal groups on the horizon, two giant crystal clusters
+;; Gemhollow (round 45): a crystal cave. A deep indigo wall that warms to violet and teal at the floor, a shaft of white-gold light from an opening above, stalactites, far crystal groups on the horizon, two giant crystal clusters
 ; at the edges (the trunks and lollipops of this set), a glossy dark floor with a violet crest, loose gems, and glow-worm lights. The optional last argument shifts the clusters down by that fraction of the height, as sweet-land's does.
 ; a hexagonal crystal standing on (x, y): a left and a right facet in two tones, leaning by `lean` px at the top; wholly or partly on the canvas
 (define (cave-crystal image layer x y w h lean c1 c2)

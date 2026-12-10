@@ -661,7 +661,7 @@ class Build:
             "sun": (principled("msun", (1.0, 0.62, 0.12, 1), rough=0.18, metal=1.0, coat=0.3),),
             "star": (emissive("mst", hsl(48, 1.0, 0.72), 4.0),),
             "cog": (principled("mbr", hsl(38, 0.75, 0.45), rough=0.3, metal=1.0, coat=0.3),),
-            # round 44 (Gemhollow): violet, cyan and magenta crystal glass, and a white-gold tip
+            # round 45 (Gemhollow): violet, cyan and magenta crystal glass, and a white-gold tip
             "crystal": tuple(principled(n, hsl(h_, sa, li), rough=0.05, coat=1.0, trans=0.25, emit=hsl(h_, 0.85, 0.5), estr=0.7) for n, h_, sa, li in (("xvi", 272, 0.8, 0.58), ("xcy", 186, 0.85, 0.52), ("xmg", 318, 0.8, 0.6))) + (principled("xwg", hsl(46, 0.9, 0.78), rough=0.12, metal=1.0, coat=0.4),),
             # round 43 (Sweetmoor): strawberry, mint and lemon gumdrop glass, and a cream sugar white
             "candy": tuple(principled(n, hsl(h_, sa, li), rough=0.16, coat=0.9, sss=0.18, emit=hsl(h_, 0.8, 0.52), estr=0.22) for n, h_, sa, li in (("gst", 350, 0.85, 0.62), ("gmt", 150, 0.6, 0.62), ("glm", 52, 0.95, 0.66))) + (principled("gcr", hsl(40, 0.5, 0.93), rough=0.3, sss=0.3, emit=hsl(40, 0.4, 0.8), estr=0.25),),

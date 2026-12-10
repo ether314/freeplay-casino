@@ -10,7 +10,7 @@
             (loop (+ k 1) (cons (+ cy (* lx (sin b)) (* ly (cos b))) (cons (+ cx (* lx (cos b)) (- (* ly (sin b)))) pts))))
           (fill-poly image layer (reverse pts) color)))))
 
-; round 44: a crystal for the card backs, drawn along angle a from its base (x, y): length len, width w, a light and a dark facet
+; round 45: a crystal for the card backs, drawn along angle a from its base (x, y): length len, width w, a light and a dark facet
 (define (back-shard image layer x y a len w c1 c2)
   (let* ((ca (cos a)) (sa (sin a)))
     (define (pt u v) (list (+ x (* u ca) (- (* v sa))) (+ y (* u sa) (* v ca))))
