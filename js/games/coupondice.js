@@ -155,7 +155,7 @@ export function mountCoupon(root, ctx, { pays: calmPays, wild: wildPays, title, 
   const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
-    h('section', { class: 'game coupondice' },
+    h('section', { class: 'game coupondice' + (pct > 96 ? ' is-boost' : '') },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       board,
       message,

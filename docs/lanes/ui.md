@@ -53512,3 +53512,10 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Queue status: 1 of 4 read in set 1784 (hatcheckboost). Next: dicehandsboost, oddoneboost, coupondiceboost at 1280, then the boost accent decision.
 2. Dice Hands Boost at 1280 (`dicehandsboost1280.png`): read. Title, "102% return", the five pip-marked empty dice (set 1783), chips, bet line and Deal are in order; the note's "×179.92" for five of a kind is the boost pay. No finding. The same boost-accent observation as Hat Check Boost (set 1784 item 1) applies.
 - Queue status: 2 of 4 read (hatcheckboost, dicehandsboost). Next: oddoneboost and coupondiceboost at 1280, then the boost-accent decision.
+3. Odd One Out Boost at 1280 (`oddoneboost1280.png`): read. Title, "102% return", pip-marked empty dice, chips, bet line and Deal in order; the note's ×0.65 and ×12.17 are the boost's pays. No finding.
+4. Coupon Dice Boost at 1280 (`coupondiceboost1280.png`): read. Title, "102% return", four pip-marked dice, chips, bet line and Deal in order; the note's ×0.70 and ×25.07 are the boost's pays. No finding.
+- Set 1784 closed: all four Boost screens read at 1280, no finding. The boost-accent observation (item 1) stays in the Vision list, not started: a design choice that needs a side-by-side check before any change. Next run: start the first Vision item with its check written, or write set 1785 from the lobby's BOOSTED tiles at 390 px.
+
+## Set 1785: the Boost accent (set 1784 item 1, done as a cross-lane change)
+1. DONE: the four families' section class gets `is-boost` when `pct > 96` (hatcheck, dicehands, oddone, coupondice: one line each), and `css/app.css` UI-1785-1 prints the Boost return line in gold (#f8df9c, bold). Base screens keep the muted colour. Checks: class and computed colour on all eight routes at 1280 (base rgb(217,207,191), boost rgb(248,223,156)); `audit --ids` for the eight routes at 320 and 390, clean. Logged in cross-lane.md.
+- Queue status: the boost accent is in. Next: write set 1786 from the lobby's BOOSTED tiles at 390 px, each check named before it starts.
