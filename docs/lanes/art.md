@@ -16351,4 +16351,20 @@ RESULT queue 148 (a), the lobby sweep, 2026-12-10 (`sin-requests3.cjs`, PAT `bg-
 | keno, catch, draw, gemstack, marbles, lucky, stadium, swap, pegs, pusher, rl, dice (wide and phone) | 1.50 | 1.19 | 1.43 | within the cap |
 | blackjack card (136 / 272) | 1.24 | 1.24 | 1.24 | within the cap |
 Every over-cap row on the lobby is one of the five parked tiles. Next: (b), the game stages.
-NEXT (queue 148): (b) the game stages, route by route (`sin-requests2.cjs` with ROUTE and PAT `bg-`, at 1280 by 800 at 1x and 390 by 844 at 2x).
+RESULT queue 148 (b), the game stages, 2026-12-10 (`sin-requests2.cjs` for the copy each route requests; `stage-boxes.cjs` for the painting element's CSS box; overdraw = copy / (box × DPR); the 1x column is 1280 by 800 at 1x, the 2x column is 390 by 844 at 2x, where the box is the device width):
+| stage | 1x: copy / device box | 2x (390 by 844): copy / device box | status |
+|---|---|---|---|
+| catch stage (`catch`) | 800 / 528 = 1.52 | 1400 / 652 = 2.15 | over |
+| draw stage (`reaction`) | 640 / 528 = 1.21 | 1280 / 652 = 1.96 | over |
+| stack stage (`stack`) | 800 / 528 = 1.52 | 1400 / 652 = 2.15 | over |
+| whack stage (`whack`) | 800 / 528 = 1.52 | 1400 / 652 = 2.15 | over |
+| pegs board (canvas, 360 logical) (`pachinko`) | 1200 / 360 = 3.33 | 2400 / 720 = 3.33 | over |
+| stadium pen-stage (`penalty`) | 480 / 380 = 1.26 | 960 / 716 = 1.34 | within |
+| stadium pitch (`penalty`) | 1500 / 395 = 3.80 | 3000 / 716 = 4.19 | over |
+| gem swap board (`gemswap`) | 800 / 380 = 2.11 | 1280 / 716 = 1.79 | over |
+| dig stage (`dig`) | 800 / 528 = 1.52 | 1200 / 652 = 1.84 | over |
+| mines grid (`mines`) | 720 / 330 = 2.18 | 960 / 528 = 1.82 | over |
+Reading: the stage rows over the cap are catch, draw (2x), stack, whack, dig, pegs, stadium pitch, gem swap and mines grid. Only the stadium pen-stage is within the cap at both widths. The table felt requests no backdrop of its own on `rl`; the only file it requests there is the dice tile, already within the cap.
+QUEUE 149 (from the stage sweep, each over the 1.5 cap, written in the order to take them): (1) stadium pitch, `.penalty .pen-pitch` (bg-pitch-1500 / -3000 over a 395 by 133 box, 3.8 and 4.2): cut pitch copies to the box, check with `stage-boxes.cjs` and the request log; (2) pegs board, `js/games/pachinko.js:180` paints a 1200 or 2400 file into a 360 logical canvas: a cross-lane change in the games lane's file to a 360 and 720 copy (named in the commit); (3) gem swap board (`html .gw-board`, 800 at 380 is 2.11, 1280 at 358 at 2x is 1.79); (4) mines grid (`.mn-screen .mn-grid`, 720 at 330 is 2.18, 960 at 264 at 2x is 1.82), a stage, not the parked tile; (5) catch, draw, stack, whack and dig stages (1x and 2x both over: 1.52 to 2.15): the same width-split ladder used for the tiles, with the stage's own box as the narrow copy, checked by `backdrop-ladders.py --check` and the request log.
+Parked tiles (Blocked, unchanged): stack, whack, breaker, mines, crash.
+NEXT (queue 149): (1) stadium pitch.
