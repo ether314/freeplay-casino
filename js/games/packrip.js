@@ -191,6 +191,7 @@ export function mount(root, ctx) {
     fx.rays(x, y, { color: col, ms: 1100, strength: 0.45, count: 12 });
     fx.burst(x, y, { color: col, count: 60, speed: 430, spread: 2.7, kinds: ['spark', 'star', 'conf'] });
     fx.burst(x, y, { color: '#fff7d6', count: 22, speed: 280, spread: 3.4, kinds: ['spark'] });
+    fx.flavor(x, y, set.id, 26, { spread: 2.9, speed: 380, fountain: true }); // the set's own shapes fountain up out of the tear
   }
 
   const headSub = h('span', { class: 'muted small', text: `${set.name} set · 5 cards · 102% return` });
@@ -348,7 +349,10 @@ export function mount(root, ctx) {
       stage.dataset.charge = RARITY_IDS[r];
       sfx('tension', BEAT[r]);
       if (fxOn()) { const { x, y } = centerOf(el); fx.rays(x, y, { color: r === 5 ? 'rainbow' : RARITY_LIGHT[r], ms: BEAT[r] + 500, strength: 0.3 + r * 0.07, count: 12 + r }); }
+      // the set's own shapes hang round the shaking card while it waits (a few every 280 ms, more for a rarer card)
+      const weather = fxOn() ? setInterval(() => { if (dead) return; const { x, y } = centerOf(el); fx.flavor(x + (Math.random() - 0.5) * 150, y + (Math.random() - 0.5) * 190, set.id, 3 + r, { speed: 110, life: 1.6 }); }, 280) : 0;
       await wait(BEAT[r]);
+      clearInterval(weather);
       if (dead) return;
     }
     // is this creature new to the binder?
@@ -370,6 +374,7 @@ export function mount(root, ctx) {
     flipSound(r, fast);
     revealFx(r, el, fast);
     if (completes) toast(`Binder: every ${RARITIES[r].name} card found!`);
+    if (completes && fxOn()) { const { x, y } = centerOf(el); fx.flavor(x, y, set.id, 70, { speed: 440 }); } // a finished rarity: a shower of the set's shapes
     pending.idx = i + 1;
     const shown = pending.cards.slice(0, pending.idx);
     const sumX = shown.reduce((a, c) => a + RARITIES[c.rarity].x, 0);
@@ -413,6 +418,7 @@ export function mount(root, ctx) {
     if (r >= 2) fx.rays(x, y, { color: col, ms: [0, 0, 900, 1300, 1900, 2800][r], strength: 0.22 + r * 0.08, count: 10 + r * 2 });
     fx.burst(x, y, { color: col, count: [5, 16, 30, 52, 90, 150][r], speed: 260 + r * 60, spread: Math.PI * 2, gravity: 380, kinds: r >= 4 ? ['star', 'spark', 'conf'] : ['spark', 'star'] });
     if (r === 5) fx.burst(x, y, { color: '#ffffff', count: 40, speed: 520, spread: Math.PI * 2, gravity: 200, kinds: ['star'], size: 1.4 });
+    fx.flavor(x, y, set.id, [0, 0, 0, 14, 26, 44][r]); // the set's own shapes (petals, embers, bubbles ...) drift out of the card
   }
 
   function flipSound(r, fast) {

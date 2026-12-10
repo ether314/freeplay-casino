@@ -1011,3 +1011,41 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: css/hilo.css, the lobby High-Low tile picture only: `.art-hilo .c1` translateX -38px (was -30) and `.art-hilo .c2` translateX 38px (was 30), so the queen's heart clears the seven (art lane Q12 band 10). Layout audit clean on hilo and hiloboost at 320 and 390.
 
 - 2026-12-10 art lane: js/games/new-game-art.js, artCheapestRoute only: the grid's rows start 16 units lower (y = 30 + row * 40, was 14), so the BOOSTED and NEW badges no longer cover the top row (art lane Q12 band 28). The Cheapest Route tiles (cheapestroute, cheapestrouteboost) are the only users; layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: css/packrip.css, the glitter image only: nine rules `.pr-face[data-set='<set>'].r-epic .pr-art::after, ... .r-legend .pr-art::after` point each set's Epic and Legend glitter at `assets/packrip/<set>/foil-glitter.webp` (Glowfen keeps the shared tile). Size, tilt, opacity and twinkle are unchanged. `packrip.cjs` (0 failed) and the layout audit on packrip are clean.
+- 2026-12-10 art lane: js/games/new-game-art.js, artLatinCheck only: the grid rows are 36 units high on a 40-unit pitch and start at y = 32 (was 14 on a 46 pitch), and the gold outlines move with them, so the BOOSTED badge no longer covers the top-left cell (art lane Q12 band 34). Users: latincheck and latincheckboost; layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (balancebeam and balancebeamboost): art: gameArt.artBalanceBeam in place of lobby.artPickThree; js/games/new-game-art.js: a new artBalanceBeam (a seesaw with six chips), inserted before artRoundRobin (art lane Q12 band 36, a generic grid picture did not depict the game; queue Q14). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/games/packrip-fx.js (SET_FLAVOR, FLAVOR_SHAPES, `fx.flavor`, and `drag` and `life` options on `burst`; a particle without `drag` keeps its old physics) and one line in `revealFx` in js/games/packrip.js: Epic, Legend and Mythic reveals throw the set's own shapes (petals, embers, bubbles ...). Reduced motion draws nothing. `tools/playtest/packrip-flavor.cjs` (new) and `packrip.cjs` pass; layout audit on packrip clean.
+- 2026-12-10 art lane: js/main.js, two entries only (bracket and bracketboost): art: gameArt.artBracket in place of lobby.artPickThree; js/games/new-game-art.js: a new artBracket (eight seeds in a knockout tree with a gold champion), inserted before artRoundRobin (art lane Q14 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (cyclecount and cyclecountboost): art: gameArt.artCycleCount in place of lobby.artPickThree; js/games/new-game-art.js: a new artCycleCount (five numbered tiles on a dashed loop), inserted before artRoundRobin (art lane Q14 c). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (tangle and tangleboost): art: gameArt.artTangle in place of lobby.artPickThree; js/games/new-game-art.js: a new artTangle (five tiles shuffled with crossing strings), inserted before artRoundRobin (art lane Q14 d). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (zigzag and zigzagboost): art: gameArt.artZigzag in place of lobby.artPickThree; js/games/new-game-art.js: a new artZigzag (six points on a zigzag path), inserted before artRoundRobin (art lane Q14 e). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (gapfill and gapfillboost): art: gameArt.artGapFill in place of lobby.artPickThree; js/games/new-game-art.js: a new artGapFill (nine slots, dashed gaps), inserted before artRoundRobin (art lane Q14 f). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (colorruns and colorrunsboost): art: gameArt.artColorRuns in place of lobby.artPickThree; js/games/new-game-art.js: a new artColorRuns (seven gems in colour runs), inserted before artRoundRobin (art lane Q14 g). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/games/packrip.js `tearFx` (one line) and `fx.flavor`'s options in js/games/packrip-fx.js: tearing a pack also throws the set's shapes in a fountain (see the line above). `packrip-flavor.cjs` and `packrip.cjs` pass; layout audit on packrip clean.
+- 2026-12-10 art lane: js/main.js, two entries only (clusterpop and clusterpopboost): art: gameArt.artClusterPop in place of lobby.artPickThree; js/games/new-game-art.js: a new artClusterPop (3×3 gems, touching gold group ringed), inserted before artRoundRobin (art lane Q14 h). Layout audit clean on both at 320 and 390.
+- 2026-12-10: lane ui-odd added UI-O1335-1 in css/app.css so Round Robin and its boost fit 568 by 320 (landscape-check: 0 below, audit clean). Games lane file untouched.
+
+- 2026-12-10 art lane: js/games/packrip-fx.js (Glowfen's flavor, fireflies) and js/games/packrip.js `flipNext` (one line: a finished rarity throws 70 of the set's shapes next to the toast). `packrip-flavor.cjs` and `packrip.cjs` pass; layout audit on packrip clean.
+- 2026-12-10 art lane: js/games/new-game-art.js, artGapFill only: the slot labels now run 1 to 9 to match the game's draw (they ran 2 to 10 and the 10 overflowed its slot). Art lane Q12 band 37. Layout audit clean on gapfill and gapfillboost at 320 and 390.
+
+- 2026-12-10 art lane: js/games/packrip.js `flipNext` (the charge-up wait): a `setInterval` of `fx.flavor` calls trickles the set's shapes round the shaking card, cleared when the wait ends. `packrip-flavor.cjs` (forced top rarities) and `packrip.cjs` pass; layout audit on packrip clean.
+- 2026-12-10 art lane: js/main.js, two entries only (dicerace and diceraceboost): art: gameArt.artDiceRace in place of lobby.artDice; js/games/new-game-art.js: a new artDiceRace (two dice on a race track), inserted before artRoundRobin (art lane queue 5 a). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: css/arcade.css, the .art-gemstack .gs-mini rules only: the three bars of the Gem Stack tile are about 1.5 times larger (art lane queue 5 b). Layout audit clean on gemstack at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (compasspick and compasspickboost): art: gameArt.artCompassPick in place of lobby.artWheel; js/games/new-game-art.js: a new artCompassPick (a disc with a needle), inserted before artRoundRobin (art lane Q12 band 38). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (topdie and topdieboost): art: gameArt.artTopDie in place of lobby.artThreeDice; js/games/new-game-art.js: a new artTopDie (three dice, the highest lit), inserted before artCompassPick (art lane queue 6 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (sicbo and sicboboost): art: gameArt.artSicBo in place of lobby.artSicBo; js/games/new-game-art.js: a new artSicBo (three dice in a bowl), inserted before artTopDie (art lane queue 6 c). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, four entries only (orbitmatch, orbitmatchboost, ringecho, ringechoboost): art: gameArt.artOrbitMatch and gameArt.artRingEcho in place of lobby.artWheel; js/games/new-game-art.js: new artOrbitMatch and artRingEcho, inserted before artTopDie (art lane Q12 bands 39 and 40). Layout audit clean on all four at 320 and 390.

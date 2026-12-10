@@ -1067,7 +1067,11 @@ server.listen(0, '127.0.0.1', async () => {
       const oddsFindings = [];
       // item 1426: the NO-ODDS counts (a screen or dialog with no "N to M" phrase at all) are information, printed before the ALL line, never a finding
       const oddsInfo = [];
-      for (const args of [oddsArgs, payArgs]) {
+      // set 1618: odds-split knows game screens only, so the non-game pages (lobby, progress, arcade, play-money) are not passed to it; an --ids list with only those skips the odds checks
+      const NON_GAME = ['lobby', 'progress', 'arcade', 'play-money'];
+      const oddsIds = opt.ids ? String(opt.ids).split(',').map((x) => x.trim()).filter((x) => x && !NON_GAME.includes(x)) : null;
+      if (oddsIds) { oddsArgs.splice(oddsArgs.indexOf('--ids'), 2, '--ids', oddsIds.join(',')); payArgs.splice(payArgs.indexOf('--ids'), 2, '--ids', oddsIds.join(',')); }
+      for (const args of (oddsIds && !oddsIds.length ? [] : [oddsArgs, payArgs])) {
         const r = require('child_process').spawnSync(process.execPath, args, { encoding: 'utf8' });
         for (const l of (r.stdout || '').split('\n')) { const m = /^NO-ODDS: (\d+) of (\d+) (game screens|Paytable dialogs)/.exec(l); if (m) oddsInfo.push(`info     odds: ${m[1]} of ${m[2]} ${m[3]} have no "N to M" phrase`); }
         oddsFindings.push(...(r.stdout || '').split('\n').filter((l) => /^split /.test(l)).map((l) => `odds     ${l.replace(/^split\s+/, '').trim()}`));

@@ -5,6 +5,54 @@ A secret code and a guess, each of three pegs in four colours (every peg also ha
 ## Games lane: new game Round Robin and Round Robin Boost
 
 Five players, A to E, play every other player once: ten matches, each won by either player with equal chance, drawn one at a time as an arrow from the winner to the loser on a ring of five, with a win count beside each player. The table is judged by the best score and how many players share it: a lone champion (4 wins), a lone leader (3 wins), two tied at 3, three tied at 3, or everyone level at 2-2. 96.0000% exact over all 1,024 sets of results (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a lone champion or leader). The simulator checks Landau's condition for tournaments on every set, the 120 transitive and 24 regular labeled tournaments on five players, and that two players never both win 4.
+## Art lane: Bracket and Cycle Count tiles show their own pictures
+
+The Bracket and Cycle Count tiles (and their boosts) show a knockout tree and a ring of numbered tiles on a loop, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: Cluster Pop shows its touching group
+
+The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the touching group of one colour lit, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: Color Runs has its runs on its tile
+
+The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: Orbit Match and Ring Echo have their own pictures
+
+The Orbit Match tiles show two rings of symbols, and the Ring Echo tiles show a twelve-segment ring, as their text says. They no longer share the plain wheel picture. The tiles' text and layout are unchanged.
+
+## Art lane: Sic Bo has a bowl on its tile
+
+The Sic Bo and Sic Bo Boost tiles show three dice tumbling in a bowl, not the generic three-dice row. The tiles' text and layout are unchanged.
+
+## Art lane: Top Die has its own picture
+
+The Top Die and Top Die Boost tiles show three dice with the highest one lit, not the generic three-dice row. The tiles' text and layout are unchanged.
+
+## Art lane: Compass Pick has a needle on its tile
+
+The Compass Pick and Compass Pick Boost tiles show a four-segment disc with a needle that has landed on one direction, as the tile's text says. The tiles' text and layout are unchanged.
+
+## Art lane: Gem Stack bars are larger on its tile
+
+The Gem Stack tile's three bars are about 1.5 times larger, so they fill the picture. The tile's text and layout are unchanged.
+
+## Art lane: Dice Race has its own picture
+
+The Dice Race and Dice Race Boost tiles show two dice on a race track with a chequered finish, not the same dice picture as Dice Roll. The tiles' text and layout are unchanged.
+
+## Art lane: Gap Fill has a row of slots on its tile
+
+The Gap Fill and Gap Fill Boost tiles show a row of nine number slots with gaps, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: Balance Beam has a seesaw on its tile
+
+The Balance Beam and Balance Beam Boost tiles show a seesaw with chips on it, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: the Latin Check tiles' grid clears the badge
+
+On the Latin Check and Latin Check Boost tiles, the grid of symbols sits a little lower and its cells sit a little closer, so the NEW or BOOSTED badge no longer covers its top-left cell. The tiles' text and layout are unchanged.
+
 ## UI lane: Latin Check and its boost fit a phone held sideways at 568 by 320
 
 The bet panel moves to the top of the right column with the message under it, so Deal is on the screen at 568 by 320 and 667 by 375. The board and the Calm or Wild row stay on the left.
@@ -460,6 +508,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A fourth set, **Tidepool**: 45 reef-and-deep creatures in sunlit water with light shafts, bubbles, kelp and a sand floor, with its own Binder (TDP-001 to TDP-045), foil packs, starfish card backs and gold last-card back.
 - A fifth set, **Cindervale**: 45 creatures of a volcanic valley (CDV-001 to CDV-045) on smoldering red-black backdrops with a volcano, drifting ash smoke, rising embers and a lava river underfoot, with its own Binder, foil packs with a volcano and flame plume, flame-ring card backs and a gold last-card back. Same odds and 102% return as every set.
 - A tenth set, **Dawnpetal**: 45 creatures of a cherry-blossom grove at dawn (DWP-001 to DWP-045) on backdrops of a lavender sky warming to peach, a low pale sun, two lines of far hills with small blossom trees, big pink canopies on dark plum branches and trunks framing the top corners, a green meadow carpeted with petals, small daisies and petals drifting through the air, tinted by each creature's element, with cherry blossoms, loose petals, gold sparks, pollen and (from Epic) rings of petal light round the creatures. Its card backs wear a ring of ten cherry blossoms round the compass star; its three foil packs are rose, peach and lavender with the blossom grove on the label. The rack now holds ten sets (five chips a column), which is as many as it takes. Same odds and 102% return as every set.
+- Pack Rip: each set's Epic and Legend cards now sparkle with their own shapes, not one shared tile of stars. Starfall throws five-point stars, Frostveil snow flakes, Tidepool bubbles, Cindervale embers, Cloudreach clouds, Gearwick cogs, Sandmere grains of sand, Gloomwood leaves and Dawnpetal petals; Glowfen keeps its stars. Only the picture changed: the size, the tilt and the twinkle are the same.
+- Pack Rip: an Epic, Legend or Mythic card turning over now throws its set's own shapes out of the card: stars over Starfall, snow flakes over Frostveil, rising bubbles over Tidepool, rising embers over Cindervale, clouds over Cloudreach, falling cogs over Gearwick, grains of sand over Sandmere, leaves over Gloomwood and petals over Dawnpetal. A Mythic throws the most. Tearing a pack throws a smaller fountain of the same shapes, and a few drift round the card while it shakes before it turns. Glowfen throws rising fireflies, a card that finishes a rarity in the Binder throws a bigger shower, and nothing moves with reduced motion on.
 - A ninth set, **Gloomwood**: 45 creatures of a twilight forest (GLM-001 to GLM-045) on backdrops of a deep teal night between three depths of tree trunks, mist, a pale moon, hanging lanterns, ferns, glowing mushrooms and fireflies, tinted by each creature's element, with glowing mushrooms, small lanterns, fireflies and (from Epic) rings of firefly light round the creatures. Its card backs wear a wreath of leaves with lantern beads; its three foil packs are deep teal, lantern amber and moon violet. The set rack takes up to ten sets, five chips a column (a smaller picture, and the code alone on the narrowest phones).
 - An eighth set, **Sandmere**: 45 creatures of a desert at golden hour (SMD-001 to SMD-045) on backdrops of a violet-to-amber dusk sky, a low sun, far mesas, three dunes with sunlit crests, small cacti and blown sand (the first stars from Epic), tinted by each creature's element, with rose-quartz crystals, sandstone pebbles, gold sparks and (from Epic) rings of low sunlight round the creatures. Its card backs wear a sunburst of rays and beads; its three foil packs are sunlit sand, sunset rose and dusk violet. The set rack fills its eight places.
 - A seventh set, **Gearwick**: 45 creatures of a brass clockwork workshop (GWK-001 to GWK-045) on backdrops of big turning cogs, a clock face, riveted pipes with steam and a brass rail, tinted by each creature's element, with cogs, steam puffs, gold sparks and (from Epic) a great ring of teeth round the creatures. Its card backs wear a ring of toothed brass; its three foil packs are brass, copper and verdigris. The set rack now holds up to eight sets, four chips a column.
