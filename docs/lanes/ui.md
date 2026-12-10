@@ -53326,3 +53326,12 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby at 667 by 375: the hero card is at least 300 px wide. Check: `.hero-card` width recorded at 667 by 375.
 5. Keno Paytable: Keno has no Paytable button, so the item is closed as not applicable; the Keno header has only the back link, title and subtitle. Check: none needed; recorded.
 - Queue status: item 1 starts now.
+
+### Set 1767 results (2026-12-10)
+- Item 1 (Close against the dialog top, slots Paytable at 390 by 844): FINDING. Dialog box 42 to 802 px; Close button 838 to 884 px (viewport 844). The Close sits in `.modal-actions` (bottom 904 px), the footer at the end of the dialog's scrolling content (css/app.css 577 and 579, sticky at bottom -26px, and 657 to 658 for the phone band). At the top of the dialog the footer is below the first view; it pins only once the dialog is scrolled to its end. So Close is reachable by scrolling, not in the first view. Decision: no change in this set (the fix moves the Paytable's layout); queued as set 1768 item 1.
+- Items 2 to 5: not run in this set; carried to set 1767's follow-up list below.
+
+## Set 1768 (queued 2026-12-10; each item names its check)
+1. Phone Paytable Close in the first view: on the phone band (max-width 560 px), put the dialog's Close in the title row, and keep the footer for the rest. Files: css/app.css (the phone rules around 657 to 661) and the Paytable markup only if the Close needs a class (js/ui.js or the game's paytable builder; say which in the commit). Check: the Close top is inside the dialog's box on slots at 390 by 844 (`closetop.cjs` in the scratchpad, re-run), and `node tools/ui/focus-return.cjs --width 390 --height 844` exit 0.
+2. Set 1767 items 2 to 5 (carried, unchanged): the clear button's tap size after typing (lobby, 390 by 844); the game subtitle's sideways scroll at 390 (dice, keno, roulette); the hero card width at 667 by 375; Keno has no Paytable, so that item is closed as not applicable.
+- Queue status: item 1 starts now.
