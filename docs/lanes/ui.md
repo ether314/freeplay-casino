@@ -53358,3 +53358,12 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Tile PLAY labels at 320 by 568: the PLAY label is one word and fits its button. Check: `.tile-play` text width ≤ button width at 320 by 568 (recorded).
 5. Contrast of the phone Paytable Close (new position, over the gold title row background): ≥ 4.5:1. Check: `node tools/ui/audit.cjs contrast --dialogs --widths 390 --ids slots` exit 0.
 - Queue status: item 1 starts now.
+
+### Set 1769 results (2026-12-10)
+- Item 1 (Paytable Close on a second game): cointowers Paytable at 390 by 844, Close 120 to 166 px, inside the dialog (42 to 802) and in view. Pass for one more game; other games' Paytable openers are not found by the selector used (plinko, roulette, baccarat, blackjack, craps show none), so the Paytable set is recorded as two games measured.
+- Item 2 (Your numbers footer at 390 by 844): FINDING, then FIXED. Close was at 1,304 to 1,350 px (a long scroll). The same phone title-row rule now covers any dialog whose footer holds only one button (css/app.css, UI-1768-1): Close moves to 99 to 145 px, in view. Screenshot read after a 1.5 s wait: title, Close at the right on its own line, body below. (A first screenshot at 0.5 s caught the dialog mid-transition; not a fault.)
+- Item 3 (claim at 1024 by 768): display flex, 301 px tall. Pass.
+- Item 4 (tile PLAY labels at 320 by 568): 200 labels checked, none overflowing or taller than 60 px. Pass.
+- Item 5 (contrast of the dialogs at 390, lobby and slots): clean. Pass.
+- Checks after the widened rule: focus-return 390 by 844 exit 0 (523 dialogs); audit 390 on slots, dice, lobby clean; dialog-widows 390 exit 0 (523 dialogs, 0 one-word last lines).
+- Set 1769 closed.
