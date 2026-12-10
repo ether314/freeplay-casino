@@ -52710,3 +52710,4 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Keno desktop board at 1280 by 800 after set 1709 (no change expected): the 80-cell grid and the sticky bet line in view. Check: one shot, read and recorded.
 5. `node tools/ui/title-sizes.cjs` at 1280 after the arcade reads (regression): at most two title sizes per width. Check: exit 0 with the count recorded.
 - Queue status (set 1717): all five open; start with item 5 (a measurement, quickest), then item 1.
+- set 1717 item 5 (`title-sizes`, 1280): 374 routes, 2 title sizes (26px on 346, 30.4px on 9), within the limit of two. Pass.
