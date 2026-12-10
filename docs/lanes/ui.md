@@ -52895,3 +52895,8 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - set 1736 item 2 (focus return at 667 by 375): exit 0; 499 dialogs opened and closed by Escape, 0 not opened, 0 without focus returned. Pass.
 - set 1736 item 3 (name and title checks): both exit 0. Pass.
 - Queue status (set 1736): all four done (item 4 is this line). Next: write set 1737 from the Vision list.
+
+## Set 1737 (written when set 1736 closed; each item names its check)
+1. Mines in landscape: the mode row (`.dice-modes`) sits below the fold at 844 by 390 (top 417 to 443 px after set 1730). Check: a Tab walk at 844 by 390 reaches the mode buttons, and each is reachable with a scroll (`scrollIntoView` gives a rectangle inside the viewport after scrolling). Recorded as the result; a fix is a layout change only if a mode cannot be reached.
+2. Set 1737 close: one line each in these notes, then ship.
+- Queue status (set 1737): none done. Start: item 1.
