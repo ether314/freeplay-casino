@@ -53598,3 +53598,7 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. The "Balance" and "Win" boxes in the slots power meter at 390 by 844 keep their figures on one line each. Check: a probe reads each box's line count (expect 1) and `audit --ids slots --widths 390` exit 0.
 - Queue status: the Vision list is written. Next: item 4 (the dice screens' fold at 780), because it names the files and a check that can pass in one run.
 
+## Set 1799: Top Die's Roll above the fold at 390 by 780 (set 1798 item 4)
+1. DONE: Top Die was the only dice-family screen below the fold at 780 (Roll bottom 787 px, 7 px over). Its three pick rows were 70 px each. UI-1799-1 (`css/app.css`, end of file): at phones under 800 px tall in portrait, the pick buttons are 62 px, so the Roll sits above the fold. Checks: `fold-check --ids topdie,topdieboost` at 390 by 780 and at 390 by 844 both report 0 folds; `audit --ids topdie,topdieboost --widths 320,390` clean; screenshot `topdie780.png` read by eye (pick grid and Roll in order). The change is ui-owned, so no cross-lane note.
+- Set 1799 closed. Remaining from set 1798: items 1 (lobby feature card at 780), 2 (Paytable bottom edge at 780), 3 (Boost return line at 320 by 568), 5 (power-meter figures on one line). Next: item 2, the Paytable link's bottom edge on slots at 390 by 780.
+
