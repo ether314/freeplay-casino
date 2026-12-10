@@ -7529,3 +7529,23 @@ The queue has no unblocked item. Five new items, each with its check:
 - landscape-check 568 by 320 on the latest merge: 393 screens, sideways 0, main action below 15. The same family and Lottery folds as set 1429; no new fold.
 - The only js change since set 1429 is Domino Links' picture (`js/games/new-game-art.js`, five dominoes instead of four). Checks: audit on dominolinks at 320 and 390 clean; tile clip at 360 px: 389 tiles, 0 clipped; picture-gap: 0 under 10 px.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1431 (2026-12-10): tap-gap on the card family at 390 by 844: 0 pairs (no code change)
+- tap-gap.cjs at 390 by 844 on the 14 card-family routes (the eight card games and boosts, plus the new four with boosts): 0 pairs closer than 8 px, exit 0.
+- Five new Vision items, from the lane goal (phone width and desktop width), each with its check, are written under the Vision list below.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1431, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: exit 0 at each width.
+5. Lobby tile clip at 360 px after any tile change. Check: clip count 0.
+6. The card family's bet-line restack: handed to another session (its note of this turn); off this lane's queue.
+7. New routes: audit, fold-check, focus-return, tap-size, tap-gap, keyboard and contrast at 390 by 844 and 320. Check: all clean, or the defect named and fixed.
+8. NEW (set 1431): tap-gap at 568 by 320 on every route (the census measures overlaps, not the 8 px gap between small controls). Check: pairs listed; fix any pair under 8 px in app.css only.
+9. NEW: tap-size at 320 px on the lobby's chips and filters (lobby.js is shared; app.css only). Check: targets under 44 px named; fix in app.css.
+10. NEW: focus-return at 568 by 320 on the Paytable dialogs (the sweep measures 390 only). Check: exit 0.
+11. NEW: the desktop width (1280 by 900) lobby hero: measure the first tile row against the fold with the existing fold-check at that width. Check: the first tile row's top and a note of its fold figure, no change unless it overlaps the hero.
+- Next: item 8 (tap-gap at 568 by 320 on every route) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

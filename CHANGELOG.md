@@ -1,3 +1,7 @@
+## Games lane: new game Weighing Scale and Weighing Scale Boost
+
+Ten weights marked 1 to 10 are put on the left or right pan of a scale one at a time, each on its own side at random. The weights add up to 55, so the pans can never balance; the beam tips and the size of the tip pays in eight bands, with a big tip the rare result. 96.0000% exact over all 1,024 placements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a tip of 1 to 11). The simulator checks every tip count against a generating function.
+
 ## Art lane: the Domino Links picture shows five dominoes
 
 The picture had four dominoes; the game deals five, and the copy says five three-color dominoes. It now draws five, each half two-tone, with the two gold links kept. The plain Domino Links shares the picture.
