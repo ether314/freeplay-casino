@@ -1,28 +1,10 @@
 #!/usr/bin/env python3
-"""WebP copies of the breaker backdrop (art lane, manager decision 2026-12-09), from the Blender renders of tools/assets/breaker-backdrop.py:
-  assets/bg-breaker-720.webp  from assets/breaker/bg-breaker-720.png  (720 by 1080, the 1x felt)
-  assets/bg-breaker-1440.webp  from assets/breaker/bg-breaker-1440.png  (1440 by 2160, the 2x felt)
-Quality 90 (method 6). Run from the repo root: python3 tools/assets/breaker-backdrop-webp.py   (needs Pillow with WebP support)
-"""
+"""The breaker backdrop's density ladder is now built by tools/assets/backdrop-ladders.py (queue 573 item 134 moved every backdrop from a fixed 1x and 2x pair to one copy per density).
+This wrapper keeps the old command working:  python3 tools/assets/breaker-backdrop-webp.py [--write | --check]   (no flag prints the plan and writes nothing)
+Family: breaker. Master: assets/breaker/bg-breaker-1440.png, the Blender render of tools/assets/breaker-backdrop.py."""
 import os
+import runpy
 import sys
 
-from PIL import Image
-
-PAIRS = [
-    (os.path.join("assets", "breaker", "bg-breaker-720.png"), os.path.join("assets", "bg-breaker-720.webp")),
-    (os.path.join("assets", "breaker", "bg-breaker-1440.png"), os.path.join("assets", "bg-breaker-1440.webp")),
-]
-QUALITY = 90
-
-
-def main():
-    for src, out in PAIRS:
-        im = Image.open(src).convert("RGB")
-        im.save(out, "WEBP", quality=QUALITY, method=6)
-        print(f"{os.path.basename(out)}: {os.path.getsize(out)} bytes ({im.size[0]} by {im.size[1]})")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+sys.argv = [os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backdrop-ladders.py'), 'breaker'] + sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name='__main__')

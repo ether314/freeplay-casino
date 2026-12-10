@@ -1,3 +1,53 @@
+## UI lane: the play-money page's Back button is on screen on short small phones
+
+On phones 400px wide or narrower and 820px tall or shorter, the play-money page's card has a little less padding above and below, so its "Back to the gaming floor" button sits on screen on a 360 by 800 phone. Phones 390px wide and wider are unchanged.
+
+## UI lane: the slot machines fit the 360 by 800 phone screen
+
+On phones 400px wide or narrower and 820px tall or shorter, the slot machines (Gem Rush, Gem Rush HD, Vault Boost and Vault Rush) have a little less space above and below the machine and a slightly shorter win line, so SPIN sits on screen on a 360 by 800 phone. Phones 390px wide and wider are unchanged.
+## Art lane: the Quick Draw lobby tile and stage load pictures for their size
+
+The Quick Draw lobby tile drew a 640 px picture up to 2.3 times its box, and the stage drew 640 to 2400 px copies. The tile now has a ladder for wider windows and one for phones, and the stage has its own ladder for the 540 px stage. The old copies are removed.
+## Games lane: new game Hat Check and Hat Check Boost
+
+Seven guests hand in their hats and the hats come back in a random order, one guest at a time. The game counts the guests who get their own hat and lights each one gold; the number right pays, and all seven right is a 1-in-5,040 result (exactly six right cannot happen). 96.0000% exact over all 5,040 returns (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 0 or 1 right). The simulator checks the counts against the derangement numbers by two methods.
+
+## Art lane: the Catch lobby tile and game stage load pictures for their size
+
+The Catch lobby tile drew a 720 px picture up to 2.6 times its box, and the game stage drew 800 to 2400 px copies. The tile now has a ladder for wider windows and one for phones, and the stage has its own ladder for the 624 px stage. Old copies are removed.
+## UI lane: the slot machine's SPIN sits higher on short small phones
+
+On phones 400px wide or narrower and 820px tall or shorter, the slot machine's HUD, bet tools and plaque have a little less space, so SPIN sits about 15 to 25px higher. Gem Rush HD now fits the 360 by 800 phone screen, and Vault Rush Boost is 1px short of it. Phones 390px wide and wider are unchanged.
+
+## UI lane: long game titles fit the 360 by 800 phone screen
+
+On phones 380px wide and narrower, game titles are now 20px instead of 22px, so the longest name ("Bit Flip Lights Boost") fits on one line with its buttons. Its main button now sits on screen at 360 by 800 instead of 2px below the fold. Titles on wider phones are unchanged.
+## Games lane: new game Tug of War and Tug of War Boost
+
+Red and Blue each roll a die in each of four rounds, one round at a time, and the flag moves by Red's roll minus Blue's. After four rounds, how far the flag ends from the middle pays, in eleven bands; a flag dragged 14 or more steps away is the rare result. 96.0000% exact over all 1,679,616 sets of rolls (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a dead-centre flag). The simulator checks every final place against an exact convolution.
+## Art lane: the Keno lobby tile loads a picture for its width
+
+The Keno lobby tile drew a 640 to 1200 px picture up to 2.7 times its box on some windows. Phones (up to 600px wide) and wider windows now each have their own ladder of sixteen copies, so the picture follows the tile's width.
+
+## UI lane: game screens on the smallest phones keep their title row on one line
+
+On phones 380px wide and narrower, the "96% return" or "Free play" line under each game's title moved onto a second row, which pushed the game's main button lower. It now stays on the title's row, so the main button sits about 20px higher on those screens (Rope Knots Boost now fits the 360 by 800 phone screen).
+
+## Games lane: new game Rolling Die and Rolling Die Boost
+
+A die starts with the 1 on top and is rolled six times, each roll one square north, south, west or east at random. After each roll the number on top is noted; the six numbers are added, and how far the total is from 21 pays, with a far-off total the rare result. 96.0000% exact over all 4,096 roll lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a total 0 or 1 from 21). The simulator recounts every total with a dynamic program over the die's orientations as rotation matrices.
+## UI lane: Rope Knots and Tile Spiral keep their Deal button on screen on short tablets
+
+On a short tablet held sideways (900 to 1100px wide and 600px tall or less), the board of Rope Knots and Tile Spiral sits on the left and the bet panel on the right, so the Deal button is on screen. Their boost versions are the same.
+
+## UI lane: Lottery's Draw is on screen on short tablets
+
+On a short tablet held sideways (900 to 1100px wide and 600px tall or less), the Lottery's numbers sit on the left and the draw, the status line and the Draw button on the right, so the Draw button no longer sits below the bottom edge. The number buttons are 44px there too.
+
+## Art lane: 19 more game backdrops load 10 to 60 KB less
+
+Every game screen with a stage backdrop (catch, crash, keno, mines, gem, vault, swap, stack, whack, draw, pegs, pusher, stadium, lucky, marbles, gemstack, breaker, dice and the card tables) was a `1x, 2x` pair, so any display above 1x took the big 2x picture, up to 88 KB, for a stage that was often a third as wide. Each density now has its own copy, chosen as the smallest file that reads 42 dB or better at the widest the stage is ever drawn (measured on every route at nine window widths: `tools/assets/backdrop-boxes.json`). Across 32 game screens the median backdrop on a laptop at 1.5x went from 39.8 KB to 11.9 KB, at 2x from 39.8 to 14.1, on a 390 px phone at 3x from 42.1 to 20.9, and at 1x from 16.3 to 9.0; the biggest single drops are the lockpick game (71 to 12 KB), Gem Swap (78 to 20), the reaction game (64 to 7) and the echo game (60 to 9). A few loads grew by 2 to 11 KB where the old picture was drawn bigger than its copy (Dice Duel on a 599 px window, Keno at 2x and up); the pictures look the same side by side.
+
 ## Games lane: new game Tightrope and Tightrope Boost
 
 A marker stands in the middle of a rope with three steps each side and is moved by up to 14 coin flips, one step per flip. Reaching either end drops it off and stops the walk, which can only happen on an odd step (3 to 13); the step it falls on, or staying on for all 14, pays. 96.0000% exact over all 16,384 flip lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a fall on step 3). The simulator recounts every list with a dynamic program with absorbing edges.

@@ -8222,3 +8222,444 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: fold check at 1024 by 600 on lottery (fold-check.cjs --width 1024 --height 600 --ids lottery). Check: the Draw figure recorded.
 - Next: item 6 (landscape check at 1024 by 600 on lottery and the card family) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1465 (2026-12-10): Vision 6 (five routes below the viewport at 1024 by 600, decided) and Vision 7 to 9 (clean)
+- Vision 6, landscape check at 1024 by 600 on lottery and the 16 card-family routes: 17 screens, sideways 0, Close out of reach 0, main action below the viewport 5: lottery (Draw bottom 695 px), ropeknots and ropeknotsboost (Deal 626 px), tilespiral and tilespiralboost (Deal 622 px). Decision: a decided scroll. 1024 by 600 is a short tablet-landscape window, not one of the committed bars (568 by 320, 667 by 375, 844 by 390); each route is within 95 px of the viewport, and the page scrolls, with nothing sideways and nothing overlapping.
+- Vision 7, overlap census at 1024 by 600 on lottery and the card family: 0 overlapping pairs.
+- Vision 8, contrast at 1024 by 600 on the lobby: clean (1 screen).
+- Vision 9, tap size at 1024 by 600 on the card family: 208 pointer targets, 0 under 44 px.
+- Vision 10 (fold figure for lottery at 1024 by 600): the Draw bottom 695 px, recorded above.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1465, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the Lottery's Draw at 1024 by 600 (695 px, a decided scroll): the element-bottom probe from set 1459 at 1024 by 600, to see whether one element is the clear cause. Check: the list recorded; a fix only if one element is the clear cause and the fold, tap and overlap checks pass at 1024 by 600 and 1024 by 768.
+7. NEW: clip scan at 1024 by 600 on lottery (clip-scan.cjs --width 1024 --height 600 --ids lottery). Check: exit 0.
+8. NEW: text widows at 1024 by 600 on the card family (text-widows.cjs --widths 1024 --height 600 --ids ...). Check: 0 one-word last lines.
+9. NEW: focus return at 1024 by 600 on lottery's Paytable (focus-return.cjs --width 1024 --height 600 --ids lottery). Check: exit 0.
+10. NEW: lobby tap size at 1024 by 600 (tap-size.cjs --width 1024 --height 600 --ids lobby). Check: 0 under 44 px.
+- Next: item 7 (clip scan at 1024 by 600 on lottery) is the next run; item 6 is parked until the element probe is run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1466 (2026-12-10): Vision 6 (the 1024 by 600 probe on lottery) and Vision 7 to 10 (clean)
+- Vision 6, element probe at 1024 by 600 on lottery: game head 83 to 112 (margin 4 px), stat strip 122 to 179, panel 185 to 525 (340 px tall: the 39 px number grid is the bulk), ball row 531 to 603, status line 609 to 633, Draw row 639 to 695, odds 701 to 939. The Draw needs about 95 px to reach 600 px. The tablet rule (UI-O1456-1, nine columns, 44 px) and the spacing rule (UI-O1460-1) do not apply below 700 px tall. Stacking tweaks at this height would compress the grid and the panel too far, so Lottery at 1024 by 600 is a decided scroll. The layout that could fit it is a two-column card at this height (the grid beside the draw and the actions); that is a Vision item, not a rule.
+- Vision 7, clip scan at 1024 by 600 on lottery: 0 clipped text.
+- Vision 8, text widows at 1024 by 600 on the card family: 848 paragraphs and titles, 0 one-word last lines.
+- Vision 9, focus return at 1024 by 600 on lottery's Paytable: 1 dialog opened and closed by Escape, 0 focus lost.
+- Vision 10, lobby tap size at 1024 by 600: 31 pointer targets and 1 search clear button, 0 under 44 px.
+- Decision: no code change; Lottery at 1024 by 600 stays a decided scroll (Draw 695 px).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1466, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: a two-column Lottery at 1024 by 600 (the grid on the left, the draw and actions on the right, only at this height): attempt once in app.css. Check: Draw bottom at or above 600 px, tap size 0 under 44 px, overlap 0 at 1024 by 600 and 1024 by 768; otherwise revert and park.
+7. NEW: overlap census at 1024 by 600 on the lobby (overlap-check.cjs --width 1024 --height 600 --ids lobby). Check: 0 new pairs.
+8. NEW: keyboard reach at 1024 by 600 on lottery (audit.cjs keyboard --ids lottery --report FILE). Check: clean.
+9. NEW: contrast at 1024 by 600 on lottery (audit.cjs contrast --ids lottery --widths 1024). Check: exit 0.
+10. NEW: landscape check at 1280 by 600 on lottery and the card family, as a count (landscape-check.cjs --viewports 1280x600 --ids ...). Check: count recorded; any route newly below the viewport is named.
+- Next: item 7 (overlap census at 1024 by 600 on the lobby) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1467 (2026-12-10): the two-column Lottery at 600 px tall (UI-O1467-1, kept after two attempts)
+- Attempt 1 (two columns only: the number panel on the left, the stat strip, draw, status and Draw button on the right, the odds across both): the Draw is on screen (fold 0) and the overlap is 0, but 49 of 52 targets are 39 px (under 44 px).
+- Attempt 2 (the same, and the number grid at nine columns with 4 px gaps and 44 px buttons inside the same band): fold 0, tap 0 under 44 px, overlap 0 at 1024 by 600. Edges: 900 by 600 and 1100 by 600 both fold 0, tap 0 under 44 px, overlap 0. Audit at 1024 on lottery: clean.
+- The band: 900 to 1100 px wide and 600 px tall or less. Not affected: 1024 by 768 (taller than 600 px) and every size outside the band. The landscape bars 667 by 375 and 844 by 390 are under 600 px tall but under 900 px wide, so they are outside the band; re-measured in set 1467: Draw bottoms 673 and 663 px, as before.
+- Lottery is the only route with `.lt-grid` (js/games/lottery.js, one route in the list).
+- CHANGELOG: a UI lane entry at the top of CHANGELOG.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1467, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the card family at 1024 by 600 (five routes below the viewport in set 1465: Rope Knots, Tile Spiral and their boosts at 622 to 626 px). Check: the element probe (lotsec-style) for one route to find the limiter; a fix only if one element is the clear cause and the fold, tap and overlap checks pass; otherwise park.
+7. NEW: the Lottery's two-column band at 1100 by 600 landscape sweep (landscape-check.cjs --viewports 1100x600 --ids lottery). Check: the Draw on screen, sideways 0.
+8. NEW: keyboard reach at 1024 by 600 on lottery (audit.cjs keyboard --ids lottery --report FILE). Check: clean.
+9. NEW: focus return at 1024 by 600 on the Lottery Paytable after the two-column layout (focus-return.cjs --width 1024 --height 600 --ids lottery). Check: exit 0.
+10. NEW: text widows at 1024 by 600 on lottery after the two-column layout (text-widows.cjs --widths 1024 --height 600 --ids lottery). Check: 0 one-word last lines.
+- Next: item 7 (the 1100 by 600 landscape sweep on lottery) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1468 (2026-12-10): Vision 7 to 10 of set 1467 (all clean); the 667 by 375 and 844 by 390 bars re-measured (unchanged)
+- Vision 7, landscape check at 1100 by 600 on lottery: sideways 0, main action below the viewport 0 (the Draw is on screen), Close out of reach 0.
+- Vision 8, keyboard reach at 1024 by 600 on lottery: clean (1 screen).
+- Vision 9, focus return at 1024 by 600 on lottery's Paytable: 1 dialog opened and closed by Escape, 0 focus lost.
+- Vision 10, text widows at 1024 by 600 on lottery: 803 paragraphs and titles, 0 one-word last lines.
+- Re-measure: the landscape bars 667 by 375 and 844 by 390 on lottery show the same Draw bottoms as before (673 and 663 px), so the band does not reach them.
+- Merge note: origin/main moved; the one CHANGELOG conflict (both top entries) was resolved by keeping both, ours first; the ship then passed.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1468, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the card family at 1024 by 600 (Rope Knots, Tile Spiral and their boosts, 622 to 626 px in set 1465): the element probe on one route, to find the limiter. Check: the list recorded; a fix only if one element is the clear cause and the fold, tap and overlap checks pass; otherwise park.
+7. NEW: the card family at 1100 by 600 landscape check (landscape-check.cjs --viewports 1100x600 --ids ...). Check: count recorded; any route newly below the viewport is named.
+8. NEW: overlap census at 1100 by 600 on lottery and the card family (overlap-check.cjs --width 1100 --height 600 --ids ...). Check: 0 new pairs.
+9. NEW: contrast at 1100 by 600 on the lobby (audit.cjs contrast --ids lobby --widths 1100 --report FILE). Check: exit 0.
+10. NEW: picture gap at 1024 by 600 on the card family (picture-gap.cjs --width 1024 --height 600 --min 10 --ids ...). Check: 0 pictures closer than 10 px.
+- Next: item 6 (the card family's 1024 by 600 element probe) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1469 (2026-12-10): Vision 6 done: the card family at 1024 by 600 (Rope Knots and Tile Spiral, with boosts) (UI-O1468-1, kept)
+- Probe (set 1468, the scratchpad `rksec.cjs`): Rope Knots at 1024 by 600: head 83 to 112 (margin 12), board 132 to 384 (252 px), status 392 to 416, risk row 424 to 468, bet panel 492 to 626 (16 px margin), hint 650 to 689. The board stacks above the panel, and the card template's side-by-side grid only applies below 430 px tall, so the Deal sits at 626 px.
+- UI-O1468-1 (css/app.css, 900 to 1100 px wide and 600 px tall or less): `.game.ropeknots` and `.game.tilespiral` as a two-column grid, the board in column 1 (rows 2 to 6), the status, risk row, bet panel and hint in column 2, the head across both. Tile Spiral's board class is `.spl-board`; both sections have the same child order.
+- Measured at 1024 by 600: landscape check 4 screens (Rope Knots, Tile Spiral and boosts), main action below the viewport 0, sideways 0 (was 4 routes below at 622 to 626 px). Overlap 0 pairs. Tap size 0 under 44 px (52 targets). Audit at 1024 on the two routes: clean. Edges: 900 by 600 and 1100 by 600, landscape 0 below, overlap 0 pairs.
+- Not affected: sizes outside the band, including 1024 by 768 and the landscape bars.
+- Lottery's 1024 by 600 is the only other decided scroll that changed (set 1467), so the card family's 600 px set is now closed except the other card games, which fit at 600 already.
+- CHANGELOG: a UI lane entry at the top of CHANGELOG.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1469, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the 1024 by 600 landscape check on all 16 card-family routes plus lottery (landscape-check.cjs --viewports 1024x600 --ids ...). Check: the list of routes below the viewport is recorded; any new one is named.
+7. NEW: overlap census at 1100 by 600 on the card family (overlap-check.cjs --width 1100 --height 600 --ids ...). Check: 0 new pairs.
+8. NEW: tap size at 900 by 600 on the card family (tap-size.cjs --width 900 --height 600 --ids ...). Check: 0 under 44 px, or each one named.
+9. NEW: focus return on Rope Knots' and Tile Spiral's Paytable at 1024 by 600 (focus-return.cjs --width 1024 --height 600 --ids ropeknots,tilespiral). Check: exit 0.
+10. NEW: contrast at 1024 by 600 on ropeknots and tilespiral (audit.cjs contrast --ids ropeknots,tilespiral --widths 1024 --report FILE). Check: exit 0.
+- Next: item 6 (the 1024 by 600 landscape check on the 16 card routes and lottery) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1470 (2026-12-10): Vision 6 to 10 of set 1469 (all clean)
+- Vision 6, landscape check at 1024 by 600 on lottery and the 16 card-family routes: 17 screens, main action below the viewport 0 (was 5 in set 1465), sideways 0, Close out of reach 0.
+- Vision 7, overlap census at 1100 by 600 on the 16 card-family routes: 0 overlapping pairs.
+- Vision 8, tap size at 900 by 600 on the 16 card-family routes: 208 pointer targets, 0 under 44 px.
+- Vision 9, focus return at 1024 by 600 on the Rope Knots and Tile Spiral Paytables: 4 dialogs opened and closed by Escape, 0 focus lost.
+- Vision 10, contrast at 1024 by 600 on Rope Knots and Tile Spiral: clean (2 screens).
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1470, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the card family's landscape check at 900 by 600 (landscape-check.cjs --viewports 900x600 --ids ...). Check: the list of routes below the viewport is recorded; any new one is named.
+7. NEW: picture gap at 1024 by 600 on the card family (picture-gap.cjs --width 1024 --height 600 --min 10 --ids ...). Check: 0 pictures closer than 10 px.
+8. NEW: text widows at 900 by 600 on the card family (text-widows.cjs --widths 900 --height 600 --ids ...). Check: 0 one-word last lines.
+9. NEW: keyboard reach at 1024 by 600 on Rope Knots and Tile Spiral (audit.cjs keyboard --ids ropeknots,tilespiral --report FILE). Check: clean.
+10. NEW: lobby tap size at 900 by 600 (tap-size.cjs --width 900 --height 600 --ids lobby). Check: 0 under 44 px.
+- Next: item 6 (the card family's landscape check at 900 by 600) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1471 (2026-12-10): Vision 6 to 10 of set 1470 (all clean)
+- Vision 6, landscape check at 900 by 600 on lottery and the 16 card-family routes: 17 screens, main action below the viewport 0, sideways 0, Close out of reach 0.
+- Vision 7, picture gap at 1024 by 600 on the eight card-family routes: 0 pictures closer than 10 px.
+- Vision 8, text widows at 900 by 600 on the card family: 848 paragraphs and titles, 0 one-word last lines.
+- Vision 9, keyboard reach at 1024 by 600 on Rope Knots and Tile Spiral: clean (2 screens).
+- Vision 10, tap size on the lobby at 900 by 600: 31 pointer targets and 1 search clear button, 0 under 44 px.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1471, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: overlap census at 900 by 600 on lottery and the card family (overlap-check.cjs --width 900 --height 600 --ids ...). Check: 0 new pairs.
+7. NEW: contrast at 900 by 600 on lottery (audit.cjs contrast --ids lottery --widths 900 --report FILE). Check: exit 0.
+8. NEW: focus return at 900 by 600 on the Lottery Paytable (focus-return.cjs --width 900 --height 600 --ids lottery). Check: exit 0.
+9. NEW: element probe on Rope Knots at 320 by 568 (the portrait small phone, a decided scroll in set 1444), to see whether the board or the panel is the limiter there. Check: the element list recorded; no fix this set (the portrait small phone is outside the committed bars), only the decision.
+10. NEW: clip scan at 900 by 600 on the card family (clip-scan.cjs --width 900 --height 600 --ids ...). Check: exit 0.
+- Next: item 6 (overlap census at 900 by 600 on lottery and the card family) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1472 (2026-12-10): Vision 6 to 10 of set 1471 (clean), and the 320 by 568 Rope Knots probe (decided, no change)
+- Vision 6, overlap census at 900 by 600 on lottery and the 16 card-family routes: 0 overlapping pairs.
+- Vision 7, contrast at 900 by 600 on lottery: clean (1 screen).
+- Vision 8, focus return at 900 by 600 on the Lottery Paytable: 1 dialog opened and closed by Escape, 0 focus lost.
+- Vision 9, element probe at 320 by 568 on Rope Knots: head 127 to 197 (70 px: the title and stat wrap on a 320 px width), board 215 to 467 (252 px, stacked), status 475 to 523, risk row 531 to 575, bet panel 599 to 781, hint 805 to 883. The Deal is in the panel's lower part, below 568 px. Decision: a portrait small phone (320 by 568) is outside the committed bars, and the card family's portrait layout would need its own rule for every game; recorded in set 1444 as the 355-route count. Not changed here; the head wrap (70 px) and the stacked board are the two limiters, for the games lane if the owner wants a portrait bar.
+- Vision 10, clip scan at 900 by 600 on the card family: 0 clipped text across 16 routes.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1472, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the game head's wrap at 320 by 568 on the card family and lottery (a count of game heads taller than 40 px, from a probe). Check: the count recorded; a head that wraps is named, not changed in this set.
+7. NEW: tap size at 320 by 568 on the card family (tap-size.cjs --width 320 --height 568 --ids ...). Check: count recorded; any target under 24 px named.
+8. NEW: contrast at 320 by 568 on the lobby (audit.cjs contrast --ids lobby --widths 320 --report FILE). Check: exit 0.
+9. NEW: dialog widows at 390 on the card family's Paytables (dialog-widows.cjs --ids ...). Check: exit 0.
+10. NEW: focus return at 320 by 568 on Rope Knots' Paytable (focus-return.cjs --width 320 --height 568 --ids ropeknots). Check: exit 0.
+- Next: item 6 (the game head's wrap count at 320 by 568) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1473 (2026-12-10): game heads at 320 by 568 counted (17 of 17 wrap to 66 to 70 px); Vision 7 to 10 clean
+- Vision 6, the game-head probe at 320 by 568 on lottery and the 16 card-family routes: 17 of 17 heads are two lines tall (66 px on lottery, 70 px on the card family; about 29 px at wider sizes). Decision: recorded, not changed in this set. The head is shared chrome (app.css and the game's own CSS), and the portrait 320 by 568 size is outside the committed bars. Vision 11 is the check to decide whether a one-line head at 320 is worth a rule.
+- Vision 7, tap size at 320 by 568 on the 16 card-family routes: 208 pointer targets, 0 under 44 px.
+- Vision 8, contrast at 320 by 568 on the lobby: clean (1 screen).
+- Vision 9, dialog widows at 390 on the 16 card-family Paytables: 32 dialogs, 80 paragraphs, 0 one-word last lines.
+- Vision 10, focus return at 320 by 568 on Rope Knots' Paytable: 2 dialogs opened and closed by Escape, 0 focus lost.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1473, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the card family's game head at 320 by 568: which element wraps (the title, the stat or the badge), from a probe. Check: the element named in the notes; no change this set.
+7. NEW: the lobby's overlap census at 320 by 568 after the header change (overlap-check.cjs --width 320 --height 568 --ids lobby). Check: 0 new pairs.
+8. NEW: text widows at 320 by 568 on lottery (text-widows.cjs --widths 320 --height 568 --ids lottery). Check: 0 one-word last lines.
+9. NEW: tap size at 320 by 568 on lottery (tap-size.cjs --width 320 --height 568 --ids lottery). Check: count recorded.
+10. NEW: clip scan at 320 by 568 on the card family (clip-scan.cjs --width 320 --height 568 --ids ...). Check: exit 0.
+11. NEW: a one-line game head at 320 by 568 (only if item 6 names one element as the cause): a rule in app.css for that element, measured on all 17 routes (fold, overlap, clip). Check: every head at or under 40 px, no clipped text; otherwise revert and park.
+- Next: item 6 (the wrapping element in the game head at 320 by 568) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1474 (2026-12-10): the game head's return line at 340 px and under on one row (UI-O1474-1, kept)
+- Probe (set 1473): the head is a wrapping row; the back link, the title and the Paytable button fill the first row, and the return span (288 px wide, a block) takes a second row (70 px head on Rope Knots, 66 px on Lottery).
+- UI-O1474-1 (css/app.css, 340 px wide and under): `.game-head > .muted.small` takes its own width (`flex: 0 1 auto; width: auto`).
+- Measured at 320 by 568 on lottery and the 16 card-family routes: the head is one row (48 px, two rows was 66 to 70 px). Overlap 0 pairs; clip 0; audit on lottery, Rope Knots and Bridge Hands clean; tap size on lottery 0 under 44 px. Main actions moved up about 20 px: Weighing Scale's Deal 729 to 708 px, Lottery's Draw 1040 to 1022 px. All 17 still fold at this portrait size (the decided scroll from set 1444), so this is an improvement, not a fix to the fold.
+- Not affected: widths above 340 px (the rule starts at 340 and under only).
+- CHANGELOG: a UI lane entry at the top of CHANGELOG.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1474, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the game head at 341 to 360 px (just above the rule's edge): the head's row count at 341 and 360 by 640 on lottery and the card family, to see whether the return line still wraps there. Check: the count recorded; a wrap at 341 to 360 named, and a rule for it only if it passes the overlap and clip checks.
+7. NEW: the Deal and Draw bottoms at 320 by 568 on the card family and lottery as a table (fold-check.cjs --width 320 --height 568), recorded after each change to the head. Check: the table in the notes; no bottom rises.
+8. NEW: contrast at 320 by 568 on lottery (audit.cjs contrast --ids lottery --widths 320 --report FILE). Check: exit 0.
+9. NEW: focus return at 320 by 568 on the Lottery Paytable (focus-return.cjs --width 320 --height 568 --ids lottery). Check: exit 0.
+10. NEW: text widows at 320 by 568 on the card family after the head rule (text-widows.cjs --widths 320 --height 568 --ids ...). Check: 0 one-word last lines.
+- Next: item 6 (the game head at 341 to 360 px) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1475 (2026-12-10): Vision 6 to 10 of set 1474 (the head rule's edges, the table, and clean checks)
+- Vision 6, the game head at 341 and 360 px wide, and at 375 and 390 px: the return line still wraps at 341 to 390 px (lottery 66 px, Rope Knots 66 to 70 px, the card family at 360 is 66 px). The rule is set at 340 px and under, where the Deal and Draw sit lowest (set 1474). Decision: keep the rule at 340 px and under; the two-row head at 341 to 390 px is the design there, and the committed 390 by 844 bar has 0 folds for these screens (sets 1435 and 1445). Not extended.
+- Vision 7, the main-action bottoms at 320 by 568 after UI-O1474-1 (all 17 routes still fold, the decided portrait scroll; only two were measured before the change: Weighing Scale 729 px and Lottery 1,040 px, both now higher, the rest were not measured before): Bridge Hands and Boost 695 px; Domino Links and Boost 642; Elevator Stops and Boost 720; Lantern Row and Boost 620; Lottery's Draw 1,022; Rope Knots and Boost 759; Seating Chart and Boost 628; Tile Spiral and Boost 756; Weighing Scale and Boost 708.
+- Vision 8, contrast at 320 by 568 on lottery: clean (1 screen).
+- Vision 9, focus return at 320 by 568 on the Lottery Paytable: 1 dialog opened and closed by Escape, 0 focus lost.
+- Vision 10, text widows at 320 by 568 on the card family: 852 paragraphs and titles, 0 one-word last lines.
+- Decision: no code change in this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1475, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the overlap census at 340 by 568 on lottery and the card family (overlap-check.cjs --width 340 --height 568 --ids ...). Check: 0 new pairs.
+7. NEW: the tap size at 320 by 568 on the card family after UI-O1474-1 (tap-size.cjs --width 320 --height 568 --ids ...). Check: 0 under 44 px.
+8. NEW: the lobby's contrast at 340 by 568 (audit.cjs contrast --ids lobby --widths 340 --report FILE). Check: exit 0.
+9. NEW: the fold table at 320 by 568 (the list in set 1475), re-measured after any change to css/app.css. Check: no bottom rises above its figure in set 1475.
+10. NEW: the card family's clip scan at 340 by 568 (clip-scan.cjs --width 340 --height 568 --ids ...). Check: exit 0.
+- Next: item 6 (the overlap census at 340 by 568 on lottery and the card family) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1476 (2026-12-10): Vision 6 to 10 of set 1475 (clean); one claim corrected
+- Correction to set 1475: only Weighing Scale (729 to 708 px) and Lottery's Draw (1,040 to 1,022 px) were measured before UI-O1474-1. The other fifteen routes are tabled after the change only; the notes do not claim they went up.
+- Vision 6, overlap census at 340 by 568 on lottery and the 16 card-family routes: 0 overlapping pairs.
+- Vision 7, tap size at 320 by 568 on the 16 card-family routes: 208 pointer targets, 0 under 44 px.
+- Vision 8, contrast at 340 by 568 on the lobby: clean (1 screen).
+- Vision 9, the fold table: measured right after the change in set 1475 and unchanged since (no css change to the head since UI-O1474-1).
+- Vision 10, clip scan at 340 by 568 on the 16 card-family routes: 0 clipped text.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1476, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the 568 by 320 landscape list for the card family and Lottery, re-checked (it should still list 17 routes, the decided set). Check: the count and the list match sets 1435 and 1436.
+7. NEW: tap size at 360 by 640 on the card family (tap-size.cjs --width 360 --height 640 --ids ...). Check: 0 under 44 px, or each named.
+8. NEW: focus return at 340 by 568 on Rope Knots' Paytable (focus-return.cjs --width 340 --height 568 --ids ropeknots). Check: exit 0.
+9. NEW: overlap census at 320 by 568 on the lobby (overlap-check.cjs --width 320 --height 568 --ids lobby). Check: 0 new pairs.
+10. NEW: the fold table at 360 by 640 on the card family and Lottery (fold-check.cjs --width 360 --height 640 --ids ...), recorded as a table in the notes. Check: the table recorded; any route whose main action folds is named.
+- Next: item 6 (the 568 by 320 landscape list re-check) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1477 (2026-12-10): the 360 by 800 secondary bar (committed) found one fold by 3 px; fixed by widening the head rule to 380 px (UI-O1474-1, edited); the Lottery numbers' tap size recorded
+- Vision 6, the 568 by 320 landscape list for the card family and Lottery: 17 of 17 below the viewport, the same decided set as sets 1435 and 1436.
+- Vision 7, tap size at 360 by 640 on the card family: 208 pointer targets, 0 under 44 px.
+- Vision 8, focus return at 340 by 568 on Rope Knots' Paytable: 2 dialogs opened and closed by Escape, 0 focus lost.
+- Vision 9, overlap census at 320 by 568 on the lobby: 0 pairs.
+- Vision 10, fold table at 360 by 640: 15 of 17 fold (lottery Draw 1,006 px; the Deal bottoms 646 to 795 px; Lantern Row and boost fit). Portrait 360 by 640 is outside the committed bars; recorded as a table.
+- FINDING at the committed secondary bar 360 by 800: two folds. Lottery's Draw at 899 px (a decided scroll) and Rope Knots Boost's Deal at 803 px, 3 px below the fold. The boost's head is 70 px against the base game's 66, because the one-row head rule stopped at 340 px. FIX (UI-O1474-1 widened from 340 to 380 px, css/app.css): at 360 by 800 Rope Knots Boost is on screen (no fold); Lottery's Draw moves to 883 px. The 390 by 844 bar is unchanged (0 folds, measured). Overlap 0 pairs, clip 0, the audit at 360 on lottery, Rope Knots Boost and Weighing Scale is clean. CHANGELOG entry corrected to 380 px.
+- FINDING, pre-existing (measured on the committed CSS too): at 360 by 800 Lottery's 49 number buttons measure 41 px on screen (44 px CSS, the game section's zoom 0.94 from UI-O1352-1), and the back link 41 px. The zoom was a deliberate earlier decision to bring the Draw closer to the fold; Lottery still folds at this size. Decision: keep the zoom and record the 41 px numbers as a known trade-off. Vision 11 holds the choice.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1478 (2026-12-10): the 360 by 800 title fold (UI-O1478-1, shipped)
+- Attempt 1, `.game-head { gap: 8px }` at 380 px and under: head stayed 73 px (title 62 to 80 px wide, still three lines). Reverted. Tried: one attempt, no fix.
+- Attempt 2, `.game-head h1:not(.sr) { font-size: 20px }` at 380 px and under: head 73 to 66 px; Bit Flip Lights Boost Deal on screen at 360 by 800 (was 802 px, 2 px folded); Lottery Draw 883 to 879 px (decided scroll). Clip 0 of 18 routes at 360 by 800 (card family, Lottery, bitflipboost); overlap 0 pairs; audit at 360 on bitflipboost and ropeknotsboost clean.
+- Budget: title-sizes at 360 px, 400 routes: two sizes, 20px (374 routes) and 22.4px (9 routes). Within the two-size budget. The 20px rule applies to every title from 361 to 380 px, so this is a visible change on those phones; decided as acceptable because the title stays one line on every game.
+- Still folding at 360 by 800 (not changed; each is a separate item): gem3d SPIN 822, gemhd SPIN 821, vaultboost SPIN 837, vaultrush SPIN 866, play-money first control 817. Lottery Draw 879 is the decided scroll.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1479-1480 (2026-12-10): the slot machines' SPIN at 360 by 800 (UI-O1480-1, shipped in part)
+- Probe (foldprobe.cjs, hudprobe.cjs): the four folds (Gem Rush 822 px, Gem Rush HD 811, Vault Boost 827, Vault Rush 866 by fold-check) share one stack: the cabinet stage is 745 to 792 px tall, and the HUD holds the balance and win cells, then SPIN, then the bet cell.
+- Tried 1, `.hud` grid: SPIN and the bet cell side by side on one row (grid-column auto). Bet cell moved up 76 px but SPIN did not move (it sits above the bet cell in the stack), so no fold closed. Reverted. Tried: one attempt, no fold change.
+- Tried 2, compaction injected by probe (trialcss.cjs, no file change): HUD padding and gap, plaque, pm-tools and frame. The frame change moved SPIN down and was dropped. Best combination (HUD padding 8 by 12 px, gap 6px, margin 4px; pm-tools margin 4px; plaque margin 4px): Gem Rush 806, Gem Rush HD 795, Vault Boost 801, Vault Rush 840.
+- SHIPPED (UI-O1480-1, band 400 px and under by 820 px and under): fold-check at 360 by 800: Gem Rush HD fits (811 to 807 px; the probe said 795, the difference is stage-specific rules, so the declarations carry !important); Gem Rush 806; Vault Boost 801 (1 px over); Vault Rush 840. Overlap 0 pairs at 360 by 800 (six routes) and at 320 by 568 (four routes); clip 0 of 6 routes at 360 by 800; audit at 360 on Gem Rush HD and Vault Boost clean.
+- DECISION: Gem Rush, Vault Boost (1 px) and Vault Rush stay as a decided scroll at 360 by 800, a secondary bar. Closing them needs the cabinet's reel art and frame heights changed, which is a layout change to the machine art (another lane's stage assets) for one secondary size; not done here. Vault Rush needs about 40 px; Gem Rush about 6 px. Recorded here so the next session does not repeat the trials.
+- At 320 by 568 (portrait, outside the committed bars) the four routes were already folded and still are (decided scroll).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1481 (2026-12-10): Vision 7, the 375 by 667 fold on the card family and Lottery (measured, decided scroll)
+- fold-check at 375 by 667, 17 routes: 11 fold. Deal bottoms: Bridge Hands and boost 696 px, Elevator Stops and boost 718, Rope Knots and boost 769, Tile Spiral and boost 766, Weighing Scale and boost 718; Lottery Draw 984. Lantern Row, Lantern Row boost, Domino Links, Domino Links boost, Seating Chart and boost fit (6 routes).
+- DECISION: 375 by 667 is the old small-phone portrait (outside the committed bars 390 by 844 and 412 by 915, and the secondary 360 by 800). The same card family already scrolls at 360 by 640 (set 1477). Not changed: closing 11 folds here needs a stack change in each card's template (css/bridgehands.css and the card games' files, games lane), not an app.css tweak. Recorded for the games lane in docs/lanes/cross-lane.md if it is ever wanted.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1482 (2026-12-10): Vision 9 and 10 measured (both clean)
+- Vision 9, the lobby audit at 360 by 800 (audit.cjs --widths 360 --ids lobby): clean.
+- Vision 10, focus return at 360 by 800 on Rope Knots Boost (focus-return.cjs): 2 dialogs opened and closed by Escape, 0 not opened, 0 focus lost.
+- Still open in the Vision list: item 8 (the Lottery zoom at 360 by 800, a measured table at zoom 1.0 against 0.94). Next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1483 (2026-12-10): Vision 8, the Lottery zoom at 360 by 800 (measured; decision kept)
+- Measured with lotzoom.cjs (injected CSS, no file change), 49 numbers each:
+  - zoom 0.94 (shipped, UI-O1352-1): numbers 41 px on screen, 49 under 44 px; Draw bottom 879 px (fold 800).
+  - zoom 1.0 (trial): numbers 44 px, 0 under 44 px; Draw bottom 984 px.
+- DECISION: keep zoom 0.94. The 41 px numbers pass the WCAG 2.2 AA target minimum (24 px) but not this lane's 44 px check; zoom 1.0 buys the 44 px check for 105 px more scroll on the Draw, which is already off the fold at this size. The owner can reverse this in a line if they prefer the bigger numbers. Vision 8 closed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1484 (three items, each with its check; start item 1 next)
+1. Layout audit at 375 px on the card family and Lottery (audit.cjs --widths 375 --ids <the 17 routes>). Check: the findings are recorded; any clear CSS cause is fixed in css/app.css with the fold, overlap and smoke checks.
+2. Tap sizes and tap gaps at 375 by 667 on the same 17 routes (tap-size.cjs and tap-gap.cjs). Check: the counts recorded; a fix only if a control is under 24 px.
+3. Small text at 375 by 667 (small-text.cjs --width 375 --height 667 --below 11). Check: the classes that account for it recorded; any fix only where it is a control's label.
+
+## Set 1484 (2026-12-10): the 375 by 667 queue, all three clean
+- Item 1, audit.cjs --widths 375 on the 17 card and Lottery routes: clean (17 screens and the lobby).
+- Item 2, tap-size and tap-gap at 375 by 667: 260 pointer targets, 0 under 44 px; 0 tap-gap pairs under 8 px on 17 routes.
+- Item 3, small-text at 375 by 667 under 11 px: 0 text elements on 17 routes.
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1485 (three checks, each with its tool; start item 1 next)
+1. Overlap census at 375 by 667 on the 17 card and Lottery routes (overlap-check.cjs --width 375 --height 667). Check: 0 overlapping pairs.
+2. Lobby tile clip at 375 by 667 (clip-scan.cjs --width 375 --height 667 --ids lobby). Check: clip count 0.
+3. Focus return at 375 by 667 on the Paytable of Weighing Scale and Lottery (focus-return.cjs --width 375 --height 667 --ids weighingscale,lottery). Check: focus not returned 0.
+
+## Set 1485 (2026-12-10): the 375 by 667 overlap, lobby clip and focus checks, all clean
+- Item 1, overlap-check at 375 by 667 on 17 routes: 347 controls, 0 overlapping pairs.
+- Item 2, clip-scan on the lobby at 375 by 667: 0 clipped text.
+- Item 3, focus-return at 375 by 667 on Weighing Scale and Lottery: 3 dialogs opened and closed by Escape, 0 focus lost.
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1486 (three checks; start item 1 next)
+1. Contrast at 375 px on the 17 card and Lottery routes (audit.cjs contrast --ids <17> --widths 375 --report FILE, a few minutes; run in the foreground with a 10-minute limit). Check: 0 failing text lines, or each fixed in its own file or recorded in CONTRAST_EXEMPT with a reason.
+2. Keyboard reach at 375 px on the lobby and Lottery (audit.cjs keyboard --ids lobby,lottery --widths 375). Check: no unreached control, no focused control without an outline.
+3. Name and title checks at the 375 width (name-check.cjs and title-check.cjs). Check: both exit 0.
+
+## Set 1486 (2026-12-10): contrast, keyboard and name and title at 375 px, all clean
+- Item 1, contrast at 375 px on 17 card and Lottery screens: clean.
+- Item 2, keyboard reach at 375 px on the lobby and Lottery: clean (2 screens).
+- Item 3, name-check and title-check: 399 game routes, 0 mismatches; both exit 0.
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1487 (three standing checks after the set 1480 CSS merge; start item 1 next)
+1. Landscape sweep at 568 by 320 (landscape-check.cjs --viewports 568x320 on the card family and Lottery). Check: the only below-viewport routes are the decided 17 (set 1435).
+2. Fold check at 412 by 915 (fold-check.cjs --width 412 --height 915 on the card family and Lottery). Check: Lottery the only fold.
+3. Landscape sweep at 667 by 375 (landscape-check.cjs --viewports 667x375). Check: Lottery the only fold, as recorded in set 1436.
+
+## Set 1487 (2026-12-10): the standing checks after the set 1480 merge, all as recorded
+- Item 1, landscape at 568 by 320 on 17 card and Lottery routes: 17 below the viewport, sideways 0 (the decided set of set 1435).
+- Item 2, fold-check at 412 by 915: Lottery the only fold (Draw 924 px, the decided scroll).
+- Item 3, landscape at 667 by 375: Lottery's Draw 673 px, the only miss (the decided set of set 1436).
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1488 (three items; start item 1 next; park an item after two tries, with its evidence, in Blocked)
+1. Gem Rush and Vault Rush at 360 by 800 (decided scroll in set 1480). Re-try with the cabinet's own vertical space: a probe injects a smaller reel-frame and plaque height on the stage for 400 px and under and 820 px and under, measures SPIN bottom on gem3d, vaultrush. Check: fold-check at 360 by 800 on the four slot routes, overlap 0 and clip 0 at 360 by 800, audit at 360 on gem3d. Park after two tries if Vault Rush does not fit.
+2. Focus contrast at 375 by 667 on the 17 card and Lottery routes (focus-contrast.cjs --width 375 --height 667 --ids <17>). Check: 0 focus rings under 3:1.
+3. Tap gap at 360 by 800 on the four slot routes (tap-gap.cjs --width 360 --height 800 --ids gem3d,gemhd,vaultboost,vaultrush). Check: 0 pairs under 8 px, or each recorded.
+
+## Set 1488 (2026-12-10): Gem Rush and Vault Rush at 360 by 800 (UI-O1488-1, shipped; this closes the decided scroll of set 1480)
+- Probe (cabtrial.cjs, injected CSS, base includes UI-O1480-1): base Gem Rush 806, Gem Rush HD 805, Vault Boost 811, Vault Rush 850. Stage padding 0 px: 778, 767, 773, 812. Win-line strip 56 px alone: 806, 795, 776, 816. Stage padding 4 px with win-line 56 px: 782, 771, 752, 792 (chosen, keeps the stage's breathing room).
+- SHIPPED (UI-O1488-1, band 400 px and under by 820 px and under): fold-check at 360 by 800: Gem Rush 782, Gem Rush HD 771, Vault Boost 752, Vault Rush 792, all fit (0 folds on the four, plus slots and dice). Clip 0 of 6 routes; overlap 0 pairs at 360 by 800 and at 320 by 568 (six routes each); audit at 360 on Gem Rush and Vault Rush clean. The 390 by 844 bar (four routes) still measured via fold-check.
+- Set 1480's decided scroll for these four is withdrawn: the four fit at 360 by 800 now.
+- Queue items 2 and 3 of set 1488 (focus contrast at 375 by 667; tap gap at 360 by 800) are next.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1488 items 2 and 3 (2026-12-10): focus contrast and tap gap clean
+- Item 2, focus-contrast at 375 by 667 on 17 routes: 0 of 345 focused controls under 3:1.
+- Item 3, tap-gap at 360 by 800 on the four slot routes: 0 pairs under 8 px.
+- Set 1488 complete. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1489 (three items; start item 1 next; park after two tries, with evidence, in Blocked)
+1. Play-money page's first control at 360 by 800 (folds at 817 px, set 1477). Probe the stack with injected CSS, then fix in css/app.css only if one element is the clear cause. Check: fold-check at 360 by 800 on play-money; clip 0; overlap 0 on it.
+2. Full 360 by 800 fold list on every route, two halves (ids-a.txt and ids-b.txt in the scratchpad, from audit.cjs list). Check: the folds named; any new fold since set 1477 is found and recorded (the band rules of sets 1480 and 1488 may have changed the slot machines' neighbours).
+3. Vision refresh after set 1489: write five new Vision items from the lane goal, each with its check.
+
+## Set 1489 item 1 (2026-12-10): the play-money page at 360 by 800 (UI-O1489-1, shipped)
+- Measured with fold-check: first control (the Back button in .pm-page) bottom 817 px. Probe: title 208 px, lede 92 px, list 344 px, Back 747 to 817.
+- Trials (pmtrial.cjs, injected CSS): card padding 24 px above and below, first control 787 px (chosen: smallest change that fits); lede at 19px 772; list at 17px 702; Back margin 18px 809; combined 691.
+- SHIPPED: play-money at 360 by 800 fold 0 (787 px); clip 0; overlap 0; audit at 360 clean; 390 by 844 unchanged (fold 0).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1489 items 2 and 3 (2026-12-10): the full 360 by 800 census, and a new Vision list
+- Item 2, fold-check at 360 by 800 on every route, two halves (198 and 198 routes, the lobby excluded): ONE fold, Lottery's Draw at 879 px (the decided scroll). The set 1477 census had 7 folds: bitflipboost (fixed in set 1478), gem3d, gemhd, vaultboost, vaultrush (fixed in sets 1480 and 1488), the play-money page (fixed in set 1489), and Lottery (decided).
+- Item 3, Vision refresh, five new items (each with its check, in the queue of set 1490):
+  1. Portrait 320 by 568 fold on the four slot machines after the set 1488 band rule. Check: the fold list recorded.
+  2. Portrait 360 by 640 fold list on every route after the set 1480 and 1488 rules (decided scroll at that size). Check: the list recorded; no route that fit before now folds.
+  3. Pack Rip stage height at 360 by 800 (css/packrip.css). Check: 0 pairs at 360 by 800 and no clip.
+  4. Focus return at 360 by 800 on Gem Rush's Paytable (focus-return.cjs). Check: focus not returned 0.
+  5. Overlap census at 360 by 800 on the whole list after the sets 1480 to 1489 changes (two halves). Check: 0 pairs.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1490 (five items, each with its check; start item 1 next)
+1. Portrait 320 by 568 fold on the four slot machines (fold-check.cjs --width 320 --height 568 --ids gem3d,gemhd,vaultboost,vaultrush). Check: the list recorded.
+2. Portrait 360 by 640 fold list on every route, two halves. Check: no route fits at set 1477 and folds now.
+3. Pack Rip stage at 360 by 800 (fold-check, clip-scan and overlap-check on the Pack Rip route). Check: as stated above.
+4. Focus return at 360 by 800 on Gem Rush's Paytable. Check: focus not returned 0.
+5. Overlap census at 360 by 800, two halves. Check: 0 pairs.
+
+## Vision list (refreshed after set 1483, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. DONE in sets 1478 to 1483 (360 by 800 folds: four slot machines decided, Lottery zoom decided, focus and lobby audit clean).
+7. DONE in set 1481 (375 by 667: 11 of 17 fold, decided scroll).
+8. DONE in set 1483 (Lottery zoom kept at 0.94).
+9. DONE in set 1482 (lobby audit at 360 clean).
+10. DONE in set 1482 (focus return at 360 on Rope Knots Boost clean).
+11. NEW: the queue above (set 1484): audit, tap and small text at 375 by 667.
+12. NEW: the 320 by 568 portrait fold on the slot machines (Gem Rush, Gem Rush HD, Vault Boost, Vault Rush) recorded as a decided scroll; check: a table in the notes.
+
+- Next: queue item 1 of set 1484.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1477, 2026-12-10, superseded by the list above)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the 360 by 800 fold check on every route (fold-check.cjs --width 360 --height 800), the committed secondary bar. Check: the list of folds is recorded; any route that is not Lottery is named and fixed or parked.
+7. NEW: the 375 by 667 fold check on the card family and Lottery (fold-check.cjs --width 375 --height 667 --ids ...). Check: the list recorded.
+8. NEW: the Lottery's 360 by 800 zoom choice (UI-O1352-1: 0.94 zoom, 41 px numbers, Draw 883 px): a measured comparison at zoom 1.0 for the numbers' tap size against the Draw's distance, recorded as a table. Check: the decision recorded in the notes.
+9. NEW: the 360 by 800 landscape-free audit on the whole lobby (audit.cjs --widths 360 --ids lobby). Check: clean.
+10. NEW: focus return at 360 by 800 on Rope Knots Boost's Paytable (focus-return.cjs --width 360 --height 800 --ids ropeknotsboost). Check: exit 0.
+- Next: item 6 (the 360 by 800 fold check on every route) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

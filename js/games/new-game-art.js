@@ -1183,3 +1183,38 @@ export const artTightrope = () => {
   out.push(el('path', { d: 'M24 44 H140 M132 36 L142 44 L132 52', fill: 'none', stroke: SKY, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return frame('tightrope', ...out);
 };
+
+export const artRollingDie = () => {
+  // a die showing a 5 on top with a curved arrow for the roll and two pale trail dice behind it
+  const out = [];
+  [[24, 86, 0.35], [58, 70, 0.55]].forEach(([x, y, o]) => out.push(el('rect', { x, y, width: 34, height: 34, rx: 8, fill: '#fffdf6', stroke: INK, 'stroke-width': 2.5, opacity: o })));
+  out.push(el('rect', { x: 104, y: 44, width: 60, height: 60, rx: 12, fill: '#fffdf6', stroke: INK, 'stroke-width': 3 }));
+  [[120, 60], [148, 60], [134, 74], [120, 88], [148, 88]].forEach(([cx, cy]) => out.push(el('circle', { cx, cy, r: 5.5, fill: INK })));
+  out.push(el('path', { d: 'M30 56 Q70 22 104 40 M96 28 L106 41 L92 46', fill: 'none', stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('rolldie', ...out);
+};
+
+export const artTugOfWar = () => {
+  // a rope with a gold flag pulled towards the red end, blue pullers on the left and red on the right
+  const out = [];
+  out.push(el('line', { x1: 14, y1: 80, x2: 186, y2: 80, stroke: '#e8d8b0', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+  out.push(el('line', { x1: 100, y1: 62, x2: 100, y2: 98, stroke: 'rgba(255,255,255,0.7)', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  [[30, '#6f9bff'], [52, '#6f9bff']].forEach(([x, c]) => out.push(el('circle', { cx: x, cy: 66, r: 9, fill: c, stroke: INK, 'stroke-width': 2.5 })));
+  [[148, '#ff7a88'], [170, '#ff7a88']].forEach(([x, c]) => out.push(el('circle', { cx: x, cy: 66, r: 9, fill: c, stroke: INK, 'stroke-width': 2.5 })));
+  out.push(el('path', { d: 'M122 80 V52 L146 60 L122 68', fill: GOLD, stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+  return frame('tug', ...out);
+};
+
+export const artHatCheck = () => {
+  // a row of hooks with colored hats, three of them hung back on the hook above their own tag (outlined gold)
+  const out = [];
+  const cols = [PINK, SKY, TEAL, PEACH, GOLD, '#fffdf6', PINK];
+  cols.forEach((c, i) => {
+    const x = 16 + i * 25;
+    const right = i === 1 || i === 4 || i === 5;
+    out.push(el('rect', { x: x - 2, y: 84, width: 22, height: 24, rx: 5, fill: 'rgba(255,255,255,0.1)', stroke: right ? GOLD : 'rgba(255,255,255,0.4)', 'stroke-width': right ? 3.5 : 2 }));
+    out.push(el('path', { d: `M${x - 3} 70 q12 -26 24 0 z`, fill: c, stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+    out.push(el('rect', { x: x - 6, y: 68, width: 30, height: 6, rx: 3, fill: c, stroke: INK, 'stroke-width': 2.5 }));
+  });
+  return frame('hats', ...out);
+};

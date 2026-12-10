@@ -1,0 +1,26 @@
+/* Rolling Die (games lane): six roll cards (arrow for the direction rolled, big number for the top face), the running total and the distance from 21. */
+.rollingdie { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.rollingdie .game-head { width: 100%; }
+.rdl-board { width: 100%; max-width: 372px; padding: 12px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.rdl-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.rdl-card { aspect-ratio: 1 / 1.55; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4px 0 6px; border-radius: 9px; background: #fffdf6; border: 2px solid #1b1230; color: #1b1230; }
+.rdl-card.empty { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.5); }
+.rdl-card small { font-size: 10px; font-weight: 800; }
+.rdl-dir { font-size: 20px; font-weight: 800; line-height: 1; color: #3a6ee0; }
+.rdl-top { font-family: var(--display); font-size: 26px; font-weight: 800; line-height: 1; }
+.rdl-sum { text-align: center; font-weight: 800; font-size: 17px; color: var(--text); margin-top: 10px; }
+.rdl-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 4px; }
+.rdl-risk { display: flex; gap: 8px; justify-content: center; }
+.rdl-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.rdl-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.rdl-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .rollingdie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .rollingdie .game-head { grid-column: 1 / -1; }
+  .rollingdie .rdl-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px 8px; }
+  .rollingdie .rdl-card { aspect-ratio: 1 / 1.2; }
+  .rollingdie .dice-message, .rollingdie .bj-panel, .rollingdie .hint { grid-column: 2; width: 100%; margin: 0; }
+  .rollingdie .hint { display: none; }
+  .rollingdie .rdl-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .rollingdie .bj-panel { gap: 6px; }
+}

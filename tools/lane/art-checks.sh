@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The art lane's seven model checks (queue 573 item 109; the phone logo check joined at item 114, the sideways SPIN bar check at item 129, the sideways logo check at item 128, the backdrop ladders at item 133). Run it after any change to a `srcset` ladder or band table in js/games/slots.js or
+# The art lane's seven model checks and the backdrop box verify (queue 573 item 138; queue 573 item 109; the phone logo check joined at item 114, the sideways SPIN bar check at item 129, the sideways logo check at item 128, the backdrop ladders at item 133). Run it after any change to a `srcset` ladder or band table in js/games/slots.js or
 # js/lobby.js, and after any new copy under assets/symbols-3d/webp/ (every generator chooses from the copies on disk, so a new copy can change
 # all of them, not only the one for the page it was made for: item 102's 304 copies left the lobby block stale for one merge).
 #   bash tools/lane/art-checks.sh        # about ten minutes (run it in the background); exits 0 when all seven pass, 1 when any fails (each one's own exit code is printed)
@@ -10,6 +10,10 @@ cd "$(git rev-parse --show-toplevel)" || exit 2
 rc=0
 checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders"
 [ "${1:-}" = "--all" ] && checks="$checks face-bands tablet-face-bands"
+# the measured boxes the backdrop ladders are read against must still be what the pages draw (queue 573 item 138; about 35 seconds)
+out=$(VERIFY=1 node tools/playtest/backdrop-boxes.cjs 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "backdrop-boxes" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -E '^(STALE|GREW)' | head -6; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"

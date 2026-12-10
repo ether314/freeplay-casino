@@ -2739,16 +2739,51 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 /* UI-O1450-1: the header's sound toggle and its more button sit 6 px apart at 1280 by 900 (tools/ui/tap-gap.cjs: one pair on the lobby, both lobby and card routes). A gap of 8 px puts them on the same 8 px bar as the phone layouts. Set 1450. */
 .topbar .sound { gap: 8px; }
 
-/* UI-1768-1: on phones the dialog's Close sits in its title row, so it is in the first view (set 1767: the Paytable's footer sat at 838 to 884 px at 390 by 844, below the fold; set 1769: Your numbers at 1304 to 1350 px). The body follows the title row. Scope: a dialog with a paytable, or whose footer holds one button (its Close). Other dialogs are unchanged. */
-@media (max-width: 560px) {
-  .modal:has(.paytable), .modal:has(> .modal-actions > .btn:only-child) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
-  .modal:has(.paytable) > h2, .modal:has(> .modal-actions > .btn:only-child) > h2 { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
-  .modal:has(.paytable) .modal-actions, .modal:has(> .modal-actions > .btn:only-child) > .modal-actions { position: static; margin: 0 0 0 auto; padding: 0; background: none; bottom: auto; flex: 0 0 auto; }
-  .modal:has(.paytable) > .modal-body, .modal:has(> .modal-actions > .btn:only-child) > .modal-body { flex: 0 0 100%; margin-top: 14px; order: 1; }
-}
+/* UI-1768-1 (set 1773 widened it to every width): a dialog whose footer holds one button (its Close) shows the Close in the title row, and the body follows. js/ui.js puts that footer first in the DOM, so the focus order matches the screen (set 1772: Tab reached Close last). Dialogs with more buttons are unchanged. */
+.modal:has(> .modal-actions > .btn:only-child) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+.modal:has(> .modal-actions > .btn:only-child) > h2 { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+.modal:has(> .modal-actions > .btn:only-child) > .modal-actions { position: static; margin: 0 0 0 auto; padding: 0; background: none; bottom: auto; flex: 0 0 auto; }
+.modal:has(> .modal-actions > .btn:only-child) > .modal-body { flex: 0 0 100%; margin-top: 14px; }
+.modal:has(.paytable) > h2 { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+.modal:has(.paytable) .modal-actions { position: static; margin: 0 0 0 auto; padding: 0; background: none; bottom: auto; flex: 0 0 auto; }
+.modal:has(.paytable) > .modal-body { flex: 0 0 100%; margin-top: 14px; }
 
 /* UI-O1456-1: at tablet widths (900 to 1100 px, 700 px tall or more) Lottery's 49 numbers sit in nine columns, six rows, so 44 px buttons fit without the taller seven-row grid pushing the Draw below 768 px (set 1455 measured Draw at 787 px with 7 rows of 44 px). Set 1456. */
 @media (min-width: 900px) and (max-width: 1100px) and (min-height: 700px) { body .lt-grid { grid-template-columns: repeat(9, 1fr); } body .lt-num { min-width: 44px; min-height: 44px; } }
 
 /* UI-O1460-1: at tablet widths 700 px tall or less (900 to 1100 px wide) the Lottery's Draw button sat at 737 px at 900 by 700 (set 1457). The probe (set 1459) found the space above it: the game head's 12 px margin and the section's 12 px row gap, six times over. The gaps drop to 4 and 6 px, the same values lottery.css uses in its small band, so the Draw ends at or above 700 px. Set 1460. */
 @media (min-width: 900px) and (max-width: 1100px) and (max-height: 700px) { body .game.lottery { gap: 6px; } body .game.lottery .game-head { margin-bottom: 4px; } }
+
+/* UI-O1467-1: at tablet widths 600 px tall or less (900 to 1100 px wide) Lottery's number grid sits in the left column and its draw, status and actions in the right, so the Draw button is on screen at 1024 by 600 (set 1466 measured it at 695 px in one column). Set 1467. */
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 600px) {
+  body .game.lottery { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  body .game.lottery > .game-head { grid-column: 1 / -1; }
+  body .game.lottery > .lt-panel { grid-column: 1; grid-row: 2 / span 5; }
+  body .game.lottery > .gs-hud, body .game.lottery > .lt-draw-wrap, body .game.lottery > .dice-message, body .game.lottery > .gs-actions { grid-column: 2; }
+  body .game.lottery > .lt-odds { grid-column: 1 / -1; }
+  body .game.lottery .lt-grid { grid-template-columns: repeat(9, 1fr); gap: 4px; }
+  body .game.lottery .lt-num { min-width: 44px; min-height: 44px; }
+}
+
+/* UI-O1468-1: at tablet widths 600 px tall or less (900 to 1100 px wide) Rope Knots and Tile Spiral (and their boosts) stack the 252 px board above the bet panel, so the Deal sat at 622 to 626 px at 1024 by 600 (set 1465). The board goes in the left column and the status, risk row, bet panel and hint in the right, as the Lottery's band does (UI-O1467-1). Set 1468. */
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 600px) {
+  body .game.ropeknots, body .game.tilespiral { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  body .game.ropeknots > .game-head, body .game.tilespiral > .game-head { grid-column: 1 / -1; }
+  body .game.ropeknots > .rkn-board, body .game.tilespiral > .spl-board { grid-column: 1; grid-row: 2 / span 5; }
+  body .game.ropeknots > :is(.dice-message, .rkn-risk, .bj-panel, .hint), body .game.tilespiral > :is(.dice-message, .spl-risk, .bj-panel, .hint) { grid-column: 2; }
+}
+
+/* UI-O1474-1: at 380 px and under the game head wraps its return line ("96% return", "Free play ...") onto a second row, 20 to 24 px taller on every game screen (set 1473: 17 of 17 heads at 66 to 70 px). The return line takes only its own width, so the head fits one row where the title and the back and Paytable buttons leave room. Set 1474. */
+@media (max-width: 380px) { .game-head > .muted.small { flex: 0 1 auto; width: auto; min-width: 0; } }
+
+/* UI-O1478-1: at 380 px and under the title of the longest game names (Bit Flip Lights Boost) takes three lines, the head 73 px, and the Deal sits at 802 px on the 360 by 800 bar (set 1477). A 20 px title in that band keeps the head to 66 px, so Bit Flip Lights Boost fits the 360 by 800 bar. Set 1478; the title budget at 360 px stays at two sizes (20 px and 22.4 px). */
+@media (max-width: 380px) { .game-head h1:not(.sr) { font-size: 20px; } }
+
+/* UI-O1480-1: on a phone 400 px wide or narrower and 820 px tall or shorter, the slot machine stacks its HUD, bet tools and plaque with less space, so the SPIN button sits about 15 to 25 px higher (Gem Rush HD 821 to 795 px, Vault Rush Boost 837 to 801 px at 360 by 800; set 1480). Gem Rush and Vault Rush still fold there (806 and 840 px) and are recorded as a decided scroll. The 390 by 844 bar is taller than 820 px and is unchanged. */
+@media (max-width: 400px) and (max-height: 820px) { .hud { padding: 8px 12px !important; gap: 6px !important; margin-top: 4px !important; } .pm-tools { margin-top: 4px !important; margin-bottom: 4px !important; } .plaque { margin-bottom: 4px !important; } }
+
+/* UI-O1488-1: on a phone 400 px wide or narrower and 820 px tall or shorter, the slot machine stage keeps 4 px above and below (not 28 and 30 px) and its win-line strip is 56 px tall, so SPIN bottoms at 752 to 792 px on Gem Rush, Gem Rush HD, Vault Boost and Vault Rush at 360 by 800 (set 1488). Those four were 806, 805, 811 and 850 px before, so they fit that bar now. The 390 by 844 and 412 by 915 bars are taller than 820 px and are unchanged. */
+@media (max-width: 400px) and (max-height: 820px) { .stage { padding-top: 4px !important; padding-bottom: 4px !important; } .win-lines { height: 56px !important; min-height: 0 !important; } }
+
+/* UI-O1489-1: on a phone 400 px wide or narrower and 820 px tall or shorter, the play-money page's card has 24 px of padding above and below (not 40 px), so its Back to the gaming floor button sits on screen at 360 by 800 (set 1489): the first control bottoms at 787 px, was 817. The 390 by 844 and 412 by 915 bars are taller than 820 px and are unchanged. */
+@media (max-width: 400px) and (max-height: 820px) { .pm-page { margin-top: 14px !important; padding-top: 24px !important; padding-bottom: 24px !important; } }
