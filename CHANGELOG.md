@@ -1,3 +1,7 @@
+## UI lane: Scratch and Scratch Boost's Buy card fits on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Scratch and Scratch Boost put the card on the left and the Buy card panel on the right, as on a tablet. Buy card now sits above the fold at both sizes (it was at 648 and 658px), with no overlaps and no touch target under 44px.
+
 ## Art lane: the Keno backdrop's lottery balls are soft glowing balls, not a jagged pale smear
 
 Behind the Keno board (and on the lobby's Keno tile) the glass cage's balls were flat pastel discs with saw-toothed edges, which showed as a pale smear behind a few numbers on a phone. They are now soft, slightly dimmer balls with smooth edges, the numbers read the same, and the Keno page loads less: the board's picture on a 3x phone is 36 KB (was 62 KB), and the whole set of Keno backdrops is 27 percent smaller. The step is `python3 tools/assets/keno-balls-soften.py`, run on the Blender masters.
