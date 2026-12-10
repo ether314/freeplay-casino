@@ -53934,4 +53934,13 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. DONE: `tap-gap.cjs --width 390 --height 844`: 0 pairs closer than 8 px across 0 of 427 routes (`scratchpad/tap390-1826.txt`).
    (Original item:) `tap-gap.cjs --width 390 --height 844`: count the pairs under 8 px apart; the worst pair is named. Check: the count is recorded, and a fix ships only when it is one band-free rule that keeps every target at 44 px.
 5. (open) `fold-check --width 768 --height 1024` full run: expect 0 folds (the tablet's band). Check: 0 folds, or each named route recorded.
-- Queue status: items 1, 2 and 4 done or decided; items 3 and 5 open.
+- Set 1826 items 3 and 5 DONE: `dialog-widows.cjs` at 390: 583 dialogs, 1,345 paragraphs, 0 one-word last lines (exit 0). `fold-check --width 768 --height 1024`: 0 folds across 426 routes.
+- Set 1826 closed: item 1 (92 folds at 390 by 780, the known count, the worst 59 px over, owner's decision), item 2 (landscape: 7 actions below, recorded), item 3, item 4 (0 tap pairs at 390), item 5 all done.
+
+## Set 1827: the 390 band's picture, title and focus checks (queue)
+1. (open) `picture-gap.cjs --min 10` at 390 px: count the games whose picture sits under 10 px from its neighbours. Check: the count is recorded; the worst game is fixed only with a band-free rule that keeps the picture's aspect ratio.
+2. (open) `title-sizes.cjs` at 390 px: at most two title font sizes per width. Check: exit 0; any third size is named and matched to its neighbours.
+3. (open) `small-text.cjs --below 11` at 390 px over all routes: expect 0, as at 561 (set 1824). Check: exit 0, or the classes named and raised.
+4. (open) `focus-contrast.cjs --width 390 --height 844` (WCAG 1.4.11, 3:1): exit 0. Check: exit 0, or each failing focus ring named with its background and fixed in the control's own rule.
+5. (open) `text-widows.cjs --ids lobby --widths 390`: 0 one-word last lines. Check: exit 0.
+- Queue status: set 1827 written; item 1 next.
