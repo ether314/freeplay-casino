@@ -52912,3 +52912,9 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. DONE 2026-12-10: `audit.cjs contrast --widths 844 --height 390` found 14 lines under AA across 383 screens. Fixed: the lobby's decorative card pictures (120 `.art` wrappers in `js/lobby.js`) now carry `aria-hidden`, which the contrast check exempts by its own rule, and screen readers skip the rank letters; the selected lobby filter's text is `#140b00` (was `#2b1700`, 4.33:1); in the landscape band Baccarat's Player zone and odds and Sic Bo's selected bet are fixed in `css/app.css` (cross-lane line added). Result: `contrast --widths 844 --height 390`: clean, 383 screens, exit 0. Portrait lobby audit at 320 and 390: clean.
 2. Keyboard reach at 844 by 390 (`mines,slots,dice,keno`): clean, 4 screens, exit 0. Pass.
 3. Close set 1738: this line. Next: write set 1739 from the Vision list.
+
+## Set 1739 (written when set 1738 closed; each item names its check)
+1. Text contrast at 667 by 375 (the other phone held sideways): `node tools/ui/audit.cjs contrast --widths 667 --height 375 --report <scratchpad>/contrast667.txt`, exit 0 or each line named with its fix (a fix in the lane's own CSS, or a cross-lane line for a games file).
+2. Text contrast at 320 by 568 (the narrowest phone) on every route: `node tools/ui/audit.cjs contrast --widths 320 --report <scratchpad>/contrast320.txt`, exit 0 or each line named with its fix.
+3. Close set 1739: one line each, then ship.
+- Queue status (set 1739): none done. Start: item 1.
