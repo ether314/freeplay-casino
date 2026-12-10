@@ -50825,3 +50825,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1735. Vision: `fold-check.cjs --width 533 --height 768 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`. Check: counts recorded; any fold named with its height.
   1736. Vision: `odds-split.cjs --paytable --widths 390`. Check: exit 0; NO-ODDS count recorded.
 - Start: queue item 1734.
+
+## Set 1489 (items 1734 to 1736 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1734: `text-widows.cjs --widths 390`: 1793 paragraphs and titles measured, 0 one-word last lines, exit 0.
+- Item 1735: `fold-check.cjs --width 533 --height 768 --ids colorruns,colorrunsboost,cyclecount,cyclecountboost`: 4 buttons measured, 0 folds, exit 0.
+- Item 1736: `odds-split.cjs --paytable --widths 390`: ODDS clean on 63 Paytable dialogs at 390 px, exit 0. NO-ODDS 39 of 63 is a count.
+- No game or shared file changed in this set. Checks only.
+- Queue status: the queue is nearly all checks on routes already measured. Next sets should take a route group not yet sampled at 533 px in this lane's notes, or a Vision item that changes a file the ui lane owns. Queue (open):
+  1737. Vision: list the routes never checked at 533 px in this lane's notes (search the notes for each id), and run `audit.cjs` on the first group of six at 533 px. Check: AUDIT clean, exit 0, the ids written here.
+  1738. Vision: `text-widows.cjs --widths 533` on the same six routes as 1737. Check: 0 one-word last lines, exit 0.
+  1739. Vision: `dot-start.cjs --widths 533` on the same six routes. Check: 0 findings, exit 0.
+- Start: queue item 1737.
