@@ -15387,6 +15387,14 @@ NEXT (queue 86, written 2026-12-10): (a) the badge check on Mirror Run Boost and
 - (c) Next: queue 86 (c), the 320 px read of the three tallest pictures.
 
 NEXT (queue 86 c, written 2026-12-10): the 320 px read of Dial Spread, Balance Beam and Bracket.
+- (c) DONE, no change (2026-12-10), at 320 by 568 (`lc`-style copy of the capture script, scratchpad `lobby/tile320.cjs`): Dial Spread (three dials in the picture), Balance Beam (six chips, the beam inside the picture), Bracket (eight leaves inside the picture). None clipped.
+
+QUEUE 87 (written 2026-12-10, each item names its check):
+- (a) 320 px reads of the four tallest boost pictures with the BOOSTED badge (Tide Pools Boost, Magic Square Boost, Subset Sum Boost, Ladder Climb Boost). Check: each read recorded here; a clipped shape or a badge overlap at 320 fixed with its check.
+- (b) Make the 320 px badge screen part of the notes' standing check: run `node tools/assets/badge-overlap.cjs --width 320` after every fix. Check: exit 0, recorded here.
+- (c) Vision: the Dice Climb picture's dice faces (queue 84 a kept them); re-read them at 2x and decide whether a face shows 1 or 2 pips; if none, add one die showing a 1 in the picture. Check: a 2x read with a 1 or 2 face visible; audit exit 0 on dicecllimb and dicecllimbboost.
+
+NEXT (queue 87, written 2026-12-10): (a) the 320 px reads of the four tall boost pictures.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
