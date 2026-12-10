@@ -1,3 +1,5 @@
+> **Retired 2026-12-10.** The SVG generator `tools/assets/backdrops.py` and the flat `assets/bg-*.svg` files are gone. Stage backdrops are now rendered in Blender, one script per ship (`tools/assets/<name>-backdrop.py`), and converted to WebP by its `-webp.py`. The SVG steps below are kept for history only.
+
 # Adding art for a game (art lane how-to)
 
 Written from the 2026-11-22 session, in which every mistake below was made once and a guard now catches it. The lane's goal, open items and

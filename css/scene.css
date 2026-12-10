@@ -77,7 +77,7 @@ svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a
 .art.art-rl { background: image-set(url('../assets/bg-table-1200.webp') 1x, url('../assets/bg-table-2400.webp') 2x) center 35% / cover no-repeat, radial-gradient(circle at 50% 42%, #1fa070, #08301f 72%); } /* the 26 card-game tiles: the table's felt */
 .art.art-dice { background: image-set(url('../assets/bg-dice-1280.webp') 1x, url('../assets/bg-dice-2560.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 42%, #7b3fe4, #2a1260 70%); } /* the 32 dice tiles: a velvet tray */
 
-/* The seven Sins machines: an illustrated stage each (assets/bg-sin-<name>.svg, from tools/assets/backdrops.py) over the machine's own
+/* The seven Sins machines: an illustrated stage each (assets/bg-sin-<name>-1200.webp and -2400.webp, from tools/assets/sin-backdrop.py) over the machine's own
    gradient from sins.css, which stays as the fallback colour. sins.css loads after this file, so the selector starts with `html`. */
 html .stage.sin-pride { background: linear-gradient(rgba(8, 6, 12, 0.4), rgba(8, 6, 12, 0.4)), image-set(url('../assets/bg-sin-pride-1200.webp') 1x, url('../assets/bg-sin-pride-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #3a2a7a 0%, #1c1446 45%, #08051c 85%); }
 html .stage.sin-greed { background: linear-gradient(rgba(8, 6, 12, 0.4), rgba(8, 6, 12, 0.4)), image-set(url('../assets/bg-sin-greed-1200.webp') 1x, url('../assets/bg-sin-greed-2400.webp') 2x) center bottom / cover no-repeat, radial-gradient(ellipse at 50% 30%, #1e6a44 0%, #0c3a24 45%, #04150d 85%); }
