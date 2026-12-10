@@ -6224,3 +6224,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 3. Stage art at 568 by 320 (Slots, sins, gem and vault stages): trade-off recorded in set 1281; reopen only if a stage can shrink without dropping a button under 44 px.
 4. Pick Box at 568 by 320: structural (full-width pick frame); needs a games-lane change.
 5. Tap sizes on the chips at 568 by 320 (32 to 40 px after zoom): recorded exception on Cycle Count and four routes (set 1291). Check the exception list still matches `tapsize.cjs`.
+
+## Set 1306 (2026-12-10): focus return at 568 by 320 on the new games; pass; Vision items 2 to 5 are not this lane's to change
+- Item 1 (Vision 1): `focus-return.cjs --width 568 --height 320 --ids <six>`: 12 dialogs opened and closed by Escape; not opened 0; focus not returned 0. Exit 0.
+- Vision 2 to 4 are games-lane or structural (Calm/Wild rows of the four boosts, stage art, Pick Box). They stay as recorded in set 1295 (decision: no further cross-lane layout edits from this lane) and cross-lane.md. Not started.
+- Vision 5 (chip tap sizes): the exception list from set 1291 still holds on the routes that have chips; no change made, since a fix would move the rows back below the fold.
+- Lane state: the UI-only queue has no unblocked item. Every check run in sets 1302 to 1306 is clean on the three new games and on the 20-route list. Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the lane's Vision list has no further UI-only item in its own files. The next session starts from this list, and it can reopen Vision 2 to 4 only after the owning lane changes the game's layout or art.
