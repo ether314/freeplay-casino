@@ -1918,7 +1918,10 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.plus3, .plus3boost) .plus3-table { margin: 4px 0 !important; }
   body .game:is(.plus3, .plus3boost) .pr-slot { zoom: 0.85; }
   body .game:is(.plus3, .plus3boost) .ck-pays { row-gap: 0 !important; }
-  body .game:is(.walk, .walkboost) .wk-picks { margin: 4px 0 !important; zoom: 0.9; }
+  body .game:is(.walk, .walkboost) .wk-picks { margin: 4px 0 !important; zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
+  body .game:is(.allsame, .smalldoubles, .nosix, .dicethirteen, .headshigh, .tailseven, .aceorking, .sevenoreleven, .samehalf, .exactlytwo, .lowthree, .dicerun, .acefirst) { zoom: 1; }
+  body .game:is(.allsame, .smalldoubles, .nosix, .dicethirteen, .headshigh, .tailseven, .aceorking, .sevenoreleven, .samehalf, .exactlytwo, .lowthree, .dicerun, .acefirst) .bj-panel > .bet-line { row-gap: 4px; }
+  body .game:is(.allsame, .smalldoubles, .nosix, .dicethirteen, .headshigh, .tailseven, .aceorking, .sevenoreleven, .samehalf, .exactlytwo, .lowthree, .dicerun, .acefirst) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
   body .game:is(.walk, .walkboost) .wk-steps { margin: 4px 0 !important; zoom: 0.8; }
   body .game:is(.walk, .walkboost) .ck-pays { row-gap: 0 !important; }
 }
@@ -1952,6 +1955,9 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.fivecard, .triple, .wildtriple) { zoom: 1; }
   body .game:is(.fivecard, .triple, .wildtriple) .bj-panel > .bet-line { row-gap: 4px; }
   body .game:is(.fivecard, .triple, .wildtriple) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+  body .game:is(.walk, .starpair, .tworeel, .neighbour, .alldiff, .redfive, .faces, .aces5, .hightotal, .lowdice, .topcard, .oddtotal, .bigdie, .odddie, .bothbig, .eitherbig, .justonebig, .loneone, .anypair) { zoom: 1; }
+  body .game:is(.walk, .starpair, .tworeel, .neighbour, .alldiff, .redfive, .faces, .aces5, .hightotal, .lowdice, .topcard, .oddtotal, .bigdie, .odddie, .bothbig, .eitherbig, .justonebig, .loneone, .anypair) .bj-panel > .bet-line { row-gap: 4px; }
+  body .game:is(.walk, .starpair, .tworeel, .neighbour, .alldiff, .redfive, .faces, .aces5, .hightotal, .lowdice, .topcard, .oddtotal, .bigdie, .odddie, .bothbig, .eitherbig, .justonebig, .loneone, .anypair) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
   body .game:is(.edgewalk, .rollflip, .twobag) { zoom: 1; }
   body .game:is(.edgewalk, .rollflip, .twobag) .bj-panel > .bet-line { row-gap: 4px; }
 }
