@@ -1,3 +1,7 @@
+## Art lane: the Mines lobby tile is sharper on desktop and at 125 percent
+
+The Mines tile picks a larger copy of its picture at 1x and at 125 and 150 percent screens. Every desktop width now reads 38 dB or better against the full picture in Chromium, where some were 35 to 37 dB. The phone bands and the 2x copy are unchanged.
+
 ## Art lane: the Penalty Shootout pitch is lit grass, not a dark slab
 
 The grass under the goal was almost black-green. It is now a brighter turf with soft mown bands; the goal line and the penalty box markings, the keeper and the ball are unchanged.
