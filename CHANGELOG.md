@@ -1,3 +1,7 @@
+## UI lane: Roll on Top Die and its boost is on screen on a phone held sideways at 568 by 320
+
+The pick rows and dice sit on the left and the message and bet panel on the right in that size, so Roll fits on the screen. The routes below 320 px go from 113 to 111.
+
 ## UI lane: Flip on Coin Pattern and its boost is on screen on a phone held sideways at 568 by 320
 
 The pick rows and coins sit on the left and the message, pay row and bet panel on the right in that size, so Flip fits on the screen. The routes below 320 px go from 115 to 113.

@@ -46,8 +46,6 @@ bottom_px	route
 384	zigzagboost
 396	sumtoten
 396	sumtotenboost
-415	topdie
-415	topdieboost
 421	diceduel
 421	diceduelboost
 426	coinstreak
