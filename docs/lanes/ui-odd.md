@@ -7803,3 +7803,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: tap gap at 320 by 568 on the card family (tap-gap.cjs --width 320 --height 568 --ids ...). Check: pair count recorded; any increase is named.
 - Next: item 6 (keyboard reach at 390 on the card family) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1446 (2026-12-10): Vision 6 to 10 (all clean, no code change)
+- Vision 6, keyboard reach at 390 on the 16 card-family routes: clean (16 screens).
+- Vision 7, small text at 390 across all 395 routes: 0 text elements under 11 px. The tool was checked for sensitivity first: at 14 px it finds 8 elements on lottery, so the zero is real.
+- Vision 8, text widows at 412 on the lobby: 1,584 paragraphs and titles, 0 one-word last lines.
+- Vision 9, clip scan at 412 by 915 on the lobby: 0 clipped text, 0 truncated with an ellipsis.
+- Vision 10, tap gap at 320 by 568 on the 16 card-family routes: 0 pairs under 8 px.
+- Decision: no code change; all five pass.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1446, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: overlap census at 1280 by 900 on the card family (overlap-check.cjs --width 1280 --height 900 --ids ...). Check: 0 new pairs.
+7. NEW: contrast at 1280 on the lobby (audit.cjs contrast --ids lobby --widths 1280). Check: exit 0.
+8. NEW: fold check at 1280 by 900 on the card family (fold-check.cjs --width 1280 --height 900 --ids ...). Check: a count recorded; the desktop bar is a measurement, not a fix.
+9. NEW: focus return at 1280 by 900 on weighingscale's Paytable (focus-return.cjs --width 1280 --height 900 --ids weighingscale). Check: exit 0.
+10. NEW: small text at 1280 by 900 on the lobby (small-text.cjs --width 1280 --height 900 --ids lobby). Check: any class under 11 px is named.
+- Next: item 6 (overlap census at 1280 by 900 on the card family) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
