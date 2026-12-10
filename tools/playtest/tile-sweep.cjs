@@ -38,7 +38,7 @@ function args() {
 
 // The rows each rule serves: the phone line takes the 282 and 352 css boxes, the band the 360 css box at three densities.
 function viewsFor(rule) {
-  if (rule === 'phone') return VIEWS.filter(([w]) => w === 282 || w === 352);
+  if (rule === 'phone') return [[352, 188, 1], [282, 188, 1], ...VIEWS.filter(([w]) => w === 282 || w === 352)];
   if (rule === 'band') return [[360, 188, 1], [360, 188, 1.25], [360, 188, 1.5]];
   return VIEWS;
 }
