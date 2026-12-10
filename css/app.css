@@ -2131,3 +2131,24 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .dp-faces { margin: 4px 0 8px !important; zoom: 0.8; }
   body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .bj-panel > .bet-line { zoom: 0.88; }
 }
+
+/* UI-O1260-1: Six Symbols, Heads Red, Rock Paper Scissors, Three Card, Two Dice and their boosts at 568 by 320: the bet panel is split into halves by the 430 px rule, so the bet line stands 152 to 164 px tall and Deal ends 438 to 467 px down. Give the panel the full width (as UI-O1259-1), with the chips at 80%, bet line gaps and Deal padding trimmed. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.sixsymbols, .sixsymbolsboost, .headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bj-panel { display: block; max-width: none; }
+  body .game:is(.sixsymbols, .sixsymbolsboost, .headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
+  body .game:is(.sixsymbols, .sixsymbolsboost, .headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.sixsymbols, .sixsymbolsboost, .headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* UI-O1260-2: Six Symbols and boost (their section class is "symbols") at 568 by 320: the full-width bet panel of UI-O1260-1 with the picture row drawn at 80% and the pick row at 80%, so Deal clears the edge. Heads Red's symbol row is drawn at 80% too. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.symbols) .bj-panel { display: block; max-width: none; }
+  body .game:is(.symbols) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
+  body .game:is(.symbols) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.symbols) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+  body .game:is(.symbols) .ck-screen { zoom: 0.8; margin-bottom: 0 !important; }
+  body .game:is(.symbols) .ck-picks { zoom: 0.8; }
+  body .game:is(.symbols) .ck-pays { zoom: 0.8; margin-top: 0 !important; }
+  body .game:is(.symbols) .bet-line { zoom: 0.85; }
+  body .game:is(.headsred, .headsredboost) .hl-row { zoom: 0.8; }
+}
