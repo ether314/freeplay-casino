@@ -15419,6 +15419,15 @@ QUEUE 89 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` and `--width 320` after any fix. Check: exit 0 at both.
 
 NEXT (queue 89, written 2026-12-10): (a) the Keno Boost bubble gap, measured.
+- (a) DONE, decision (2026-12-10): measured at 2x (crop of the tile, `lobby/q89-kenob-crop.png`): the Keno backdrop's blurred bubbles sit behind the BOOSTED pill's right end, about 15 px at 2x (about 7 CSS px) at 390 px. They come from the raster backdrop `assets/bg-keno-*.webp` (css/scene.css, `.art.art-keno`), not from the picture code. Decision: no change. The pill is opaque and on top, the text reads, and re-rendering the backdrop is a larger pass than this lane's item. Reopen only with a new backdrop.
+- (b) DONE, no change (2026-12-10): Bit Flip Lights (plain; "A 3×3 grid of lights, four random presses"): nine lights in a 3 by 3 grid with a press marker; the lit count in this sample state is not a copy claim. Matches.
+
+QUEUE 90 (written 2026-12-10, each item names its check):
+- (a) Plain tiles at 390 px not yet read at 2x in these notes: find them with `grep -c "<name>" docs/lanes/art.md` for each `art: gameArt.` name, and read three with zero mentions. Check: each read recorded here; a count mismatch fixed with its check.
+- (b) Keno backdrop: note in `REVIEW.md` (not a person item; a record) that the bubbles sit behind the BOOSTED pill at 390 px, with the measurement above, for the ui or art owner to decide. Check: the line is in REVIEW.md.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+NEXT (queue 90, written 2026-12-10): (a) find three unread plain tiles and read them at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
