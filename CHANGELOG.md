@@ -87,6 +87,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: 13 more card and dice games have full-size chips and buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips, pick buttons and bet tools on All Same, Small Doubles, No Six, Dice Thirteen, Heads High, Tail Seven, Ace or King, Seven or Eleven, Same Half, Exactly Two, Low Three, Dice Run and Ace First, and their boosts, are 44 px, not 31 to 36 px. The Deal or Roll button stays above the bottom edge.
+
 ## UI lane: 19 more card and dice games have full-size chips and buttons on a short landscape phone
 
 On a phone held sideways about 320 px tall (568 by 320), the bet chips, pick buttons and bet tools on Walk, Star Pair, Two Reel, Neighbour, All Different, Red Five, Faces, Aces Five, High Total, Low Dice, Top Card, Odd Total, Big Die, Odd Die, Both Big, Either Big, Just One Big, Lone One and Any Pair, and their boosts, are 44 px, not 31 to 36 px. The Deal, Roll or Walk button stays above the bottom edge.
