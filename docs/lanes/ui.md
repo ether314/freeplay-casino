@@ -52647,3 +52647,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 3. `landscape-check --viewports 568x320` (the iPhone SE landscape size): 375 screens, 0 sideways, 0 dialogs with Close out of reach, 19 main actions below the 320 px viewport. Check: each route listed and its cause recorded; a family with one shared cause goes to set 1711.
 4. Close set 1710 with one line each in these notes, then ship.
 - Queue status (set 1710): items 1 to 3 done; item 4 open.
+
+## Set 1711 (written when set 1710 closed; each item names its check)
+1. Slots family at 568 by 320, measured (`slots-land.cjs` scratch script, `getBoundingClientRect`): the `.stage` (the cabinet, reels, title and HUD) is 847 px tall (114 to 961) and SPIN sits at 775 to 841 px on slots, slotsboost, vaultboost, vaultrush and gem3d; at 739 to 805 px on girls, sloth and lust. The stage has no height limit in landscape, so the reels set the height.
+2. Fix options, weighed: (a) a zoom on `.stage` at max-height 430 px: 0.5 still leaves SPIN at about 390 px, and a zoom that fits (about 0.36) takes the HUD text below 11 px, which breaks the small-text rule; (b) a side-by-side landscape layout (reels left, HUD and SPIN right): a rebuild of the shared slot kit (`js/games/slotkit.js`, the games lane's file), not a ui rule. Decision: neither now. Accepted as a limit of the 568 by 320 size, recorded in `KNOWN` terms: SPIN is reached by scrolling, the same as the other limits recorded in sets 1701 and 1703. The side-by-side layout goes to the games lane as a request in `docs/lanes/cross-lane.md`.
+3. Check: `landscape-check --viewports 568x320` lists these routes with the same cause (picture height); the count of 19 is unchanged by this set and is recorded in set 1710.
+4. Close set 1711 with one line each in these notes, then ship.
+- Queue status (set 1711): items 1 and 2 done; item 3 done by set 1710's run; item 4 open.
