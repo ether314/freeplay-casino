@@ -15264,6 +15264,16 @@ QUEUE 77 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
 
 NEXT (queue 77, written 2026-12-10): (a) the 2x reads of Pairing Up, Stable Marriage and Parking Lot.
+- (a) DONE, no change (2026-12-10), three tiles read at 2x: Pairing Up ("Four people, four jobs": A to D and 1 to 4), Stable Marriage ("Three men, three women": A to C and X to Z), Parking Lot ("Six cars, six spots": six spots, four cars and two empty in this sample state). All match.
+- (b) Not needed: no art tile for a boost is missing; Mirror Run's and Chain Reaction's boosts share their plain tile's picture (decided in queue 4 b), so nothing new to read.
+- (c) Not needed: no picture changed.
+
+QUEUE 78 (written 2026-12-10, each item names its check):
+- (a) 2x reads of Tide Pools' boost, Dial Spread's and Bracket ("Eight teams drawn"). Check: each read recorded here; a count mismatch fixed with its check.
+- (b) 2x reads of Cycle Count ("Five tiles in five slots") and Round Robin ("Five players, ten matches"). Check: as (a).
+- (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
+
+NEXT (queue 78, written 2026-12-10): (a) the 2x reads of Tide Pools' boost, Dial Spread and Bracket.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
