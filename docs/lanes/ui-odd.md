@@ -6158,3 +6158,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (4 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the Vision list (no UI-only item left). The other session's note named Tree Height and Heap Swaps; both are now checked.
+
+## Set 1301 (2026-12-10): full landscape run after Heap Swaps: still 20 below, none new
+- Full run at 568 by 320: 339 screens; 20 routes with the main action below the viewport; sideways 0; close out of reach 0.
+- Newly below: none. Cleared: none in this run (the Heap Swaps and Tree Height routes, and Stack Sort, are not on the list).
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed (20 rows plus the header).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the same 20 as set 1299 (stage art, games-lane layouts, Pick Box). No UI-only item is left in the queue.

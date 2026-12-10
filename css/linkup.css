@@ -1,0 +1,24 @@
+/* Link Up (games lane): eight numbered points on a ring and seven links; the biggest connected group is lit gold. */
+.linkup { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.linkup .game-head { width: 100%; }
+.lu-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.lu-svg { display: block; width: 100%; height: auto; }
+.lu-link { stroke: rgba(255, 255, 255, 0.5); stroke-width: 2.5; stroke-linecap: round; }
+.lu-link.on { stroke: #f2c75c; stroke-width: 4; }
+.lu-pt circle { stroke: #1b1230; stroke-width: 2; }
+.lu-pt text { fill: #1b1230; font-family: var(--display); font-size: 16px; font-weight: 800; }
+.lu-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
+.lu-risk { display: flex; gap: 8px; justify-content: center; }
+.lu-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.lu-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.lu-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .linkup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .linkup .game-head { grid-column: 1 / -1; }
+  .linkup .lu-board { grid-column: 1; grid-row: 2 / span 3; }
+  .linkup .lu-svg { max-height: 190px; }
+  .linkup .dice-message, .linkup .bj-panel, .linkup .hint { grid-column: 2; width: 100%; margin: 0; }
+  .linkup .hint { display: none; }
+  .linkup .lu-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .linkup .bj-panel { gap: 6px; }
+}
