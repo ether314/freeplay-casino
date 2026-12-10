@@ -15445,7 +15445,69 @@ QUEUE 91 (written 2026-12-10, each item names its check):
 - (b) Plain tiles: read three more unread names (Bridge Hands, Rope Knots, Lantern Row) at 2x. Check: each read recorded here; a count mismatch fixed with its check.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` after the next fix. Check: exit 0.
 
-NEXT (queue 91, written 2026-12-10): (a) the cross-lane.md line for the Keno backdrop.
+- (b) DONE (2026-12-10), three plain tiles read at 2x:
+  - Bridge Hands ("Five cards dealt"): five cards, mixed suits. Matches. No change.
+  - Rope Knots ("Seven ropes, 14 ends tied at random"): DEFECT, the picture showed two ropes. Fixed: `artRopeKnots` now draws seven ropes between 14 ends. Re-read at 2x: matches.
+  - Lantern Row ("Twelve lanterns, lit or dark"): DEFECT, the picture showed eight lanterns. Fixed: `artLanternRow` now draws twelve (two lit at each end, eight dark between). Re-read at 2x: matches.
+  - Checks: audit `--ids ropeknots,ropeknotsboost,lanternrow,lanternrowboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 and 320 px clean. Changelog line added.
+- (c) Standing: badge screen at 390 and 320 px clean (above).
+
+QUEUE 92 (written 2026-12-10, each item names its check):
+- (a) Find three plain tiles with zero mentions in these notes (`grep -c "<name>" docs/lanes/art.md` for each `art: gameArt.` name in `js/main.js`) and read them at 2x. Check: each read recorded here; a count mismatch fixed with its check.
+- (b) Read Rope Knots and Lantern Row at 320 px (`scratchpad/lobby/tile320.cjs`), since their dark runs and seven strands are tightest on a narrow phone. Check: each read recorded; a measured defect fixed with audit at 320.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` after any fix. Check: exit 0.
+
+- (a) DONE (2026-12-10), three plain tiles read at 2x (the three with fewest mentions):
+  - Elevator Stops ("Six riders press one of eight floors"): eight floors, three lit where the lift stops, arrow above. The six riders are not drawn, but no number in the picture contradicts the copy. No change.
+  - Code Breaker ("A secret code and a guess · black and white marks"): a guess row with one black and one white mark. Matches. No change.
+  - Symmetry Grid ("A light and dark grid · turned and flipped"): 3×3 light and dark grid with a mirror line. Matches. No change.
+- (b) DONE (2026-12-10): Rope Knots and Lantern Row read at 320 px. The rope reads clearly; the lantern row's dark run is countable as eight dashed shapes. No change.
+- (c) Standing: badge screen at 390 and 320 px clean (queue 91 b).
+
+QUEUE 93 (written 2026-12-10, each item names its check):
+- (a) Read the next three plain tiles with the fewest mentions in these notes (after Slide Puzzle, Symmetry Grid's neighbours; use the same node count from queue 92 a) at 2x. Check: each read recorded here; a count mismatch fixed with its check.
+- (b) Read the BOOSTED tiles Rope Knots Boost and Lantern Row Boost at 2x with their own copy (`TILE="Seven ropes, random knots"`, `TILE="Player-favored · twelve lanterns"`). Their picture is the plain one, so this checks the badge only. Check: each read recorded; badge clear at 390.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+- (a) DONE (2026-12-10), three plain tiles read at 2x (not read before in these notes):
+  - Hailstone ("Halve or triple plus one down to 1"): a jagged path falling to the baseline at 1. Matches. No change.
+  - Color Runs ("Seven gems · fewer runs of one color pay more"): seven gems, with bars under them in runs of 2, 1, 3 and 1, the same as the colours. Matches. No change.
+  - Slide Puzzle ("A 2 by 3 sliding puzzle"): two rows of three, one blank. Matches. No change.
+- (b) DONE (2026-12-10): Rope Knots Boost and Lantern Row Boost read at 390 px with their own copy. The BOOSTED pill is clear of the picture in both; the pictures are the plain ones. No change.
+- (c) Standing: badge screen at 390 and 320 px clean (queue 91 b).
+
+QUEUE 94 (written 2026-12-10, each item names its check):
+- (a) Read Mirror Maze and Pack Rip at 2x, and the next plain tile with the fewest mentions after them (rank with the node count from queue 93 a). Check: each read recorded here; a count mismatch fixed with its check.
+- (b) Read Bridge Hands Boost, Color Runs Boost and Slide Puzzle Boost at 2x with their own copy, for the BOOSTED pill. Check: each read recorded; badge clear at 390.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+- (a) DONE (2026-12-10), three plain tiles read at 2x:
+  - Mirror Maze ("A beam bounces off mirrors · more bounces pay more"): a 3×3 grid with mirrors and a beam path. Matches. No change.
+  - Pack Rip ("five cards, rarest last"): three foil packs from three sets, each marked 5 CARDS. The creatures and set names are the project's own (`tools/assets/packrip/*.py`, README "original creatures"). No change.
+  - Pancake Sort ("Six pancakes sorted by flips"): six numbered pancakes and a spatula. Matches. No change.
+- (b) DONE (2026-12-10), BOOSTED tiles read at 390 px with their own copy:
+  - Bridge Hands Boost, Color Runs Boost: the pill is clear. No change.
+  - Slide Puzzle Boost: DEFECT, the top-left tile "2" touched the pill's bottom-right corner (about 13 by 3 CSS px). The screen `badge-overlap.cjs` missed it: the overlap is a corner of one tile, which is the recorded limit. Fixed: `artSlidePuzzle` moves the board down 8 units (`y = 32 + row * 52`). Re-read at 2x: clear, about 11 CSS px gap. Audit `--ids slidepuzzle,slidepuzzleboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 and 320 px exit 0. Changelog line added.
+- (c) Standing: badge screen at 390 and 320 px exit 0 (above).
+
+QUEUE 95 (written 2026-12-10, each item names its check):
+- (a) Read every BOOSTED tile whose plain tile's picture has a top-left element (the corner the pill covers), with its own copy, at 390 px, in the order `js/main.js` lists them. Check: each read recorded; a corner touch fixed with audit and picture-gap.
+- (b) Sharpen the standing badge screen: add a rule for a shape whose bounding box has any point inside the pill's rectangle, and report what it finds (expected: the Slide Puzzle picture is now clear). Check: the screen runs, and the Slide Puzzle Boost read at 390 px is still clear.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+- (a) PARTLY DONE (2026-12-10), the first four BOOSTED tiles in `js/main.js` read at 390 px with their own copy:
+  - Roll and Flip Boost ("a die sets the coin count"): one die and one coin. Matches. Badge clear. No change.
+  - Two From the Bag Boost ("six balls, two red"): DEFECT, the picture had three balls. Fixed: `artBalls` in `js/lobby.js` (shared with the plain Two From the Bag) now draws six balls, two red and four blue, in two rows of three at 48 px (`ball(colour, size)`; the first try at 64 px wrapped to three rows and was clipped, so it was re-done). Re-read at 2x: clear of the pill and inside the frame. Audit `--ids twobag,twobagboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 exit 0. Changelog and cross-lane lines added.
+  - Six Again Boost ("a six rolls again · reach 10"): dice on a ring, the top die showing a six. Matches. No change.
+  - Let It Ride Boost ("three bets · pair of tens"): three cards. Matches. No change.
+  - Remaining: BOOSTED tiles 5 to 61 in `js/main.js` order, read at 390 px.
+
+QUEUE 96 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order (after Let It Ride Boost), at 390 px with their own copy. Check: each read recorded; a count or corner defect fixed with its audit and picture-gap.
+- (b) Sharpen the standing badge screen (`tools/assets/badge-overlap.cjs`): a shape whose bounding box has any point inside the pill rectangle counts as a hit. Check: the screen still exits 0 at 390 and 320, and the Slide Puzzle Boost and Two From the Bag Boost reads stay clear.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+NEXT (queue 96, written 2026-12-10): (a) read the next four BOOSTED tiles after Let It Ride Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
