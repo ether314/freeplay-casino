@@ -67,19 +67,16 @@ def halo_disc(name, colour, strength, radius, loc):
     em = nd.new('ShaderNodeEmission')
     em.inputs['Color'].default_value = colour
     em.inputs['Strength'].default_value = strength
-    mapping = nd.new('ShaderNodeMapping')
-    mapping.inputs['Location'].default_value = (-0.5, -0.5, 0.0)  # centre the gradient on the plane, not its corner
-    fade = nd.new('ShaderNodeValToRGB')
-    fc = fade.color_ramp
-    fc.elements[0].position = 0.5  # the gradient is 0.5 at the plane's edge: transparent there
-    fc.elements[0].color = (0.0, 0.0, 0.0, 1.0)
-    fc.elements[1].position = 1.0  # and 1 at the centre: full emission
-    fc.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+    fade = nd.new('ShaderNodeMapRange')  # the gradient is 0.5 at the plane's edge (transparent) and 1 at the centre (full)
+    fade.clamp = True
+    fade.inputs['From Min'].default_value = 0.5
+    fade.inputs['From Max'].default_value = 1.0
+    fade.inputs['To Min'].default_value = 0.0
+    fade.inputs['To Max'].default_value = 1.0
     mix = nd.new('ShaderNodeMixShader')
-    nt.links.new(texc.outputs['Generated'], mapping.inputs['Vector'])
-    nt.links.new(mapping.outputs['Vector'], grad.inputs['Vector'])
-    nt.links.new(grad.outputs['Fac'], fade.inputs['Fac'])
-    nt.links.new(fade.outputs['Color'], mix.inputs['Fac'])
+    nt.links.new(texc.outputs['Object'], grad.inputs['Vector'])  # object space: the plane is centred on zero, so the gradient is round
+    nt.links.new(grad.outputs['Fac'], fade.inputs['Value'])
+    nt.links.new(fade.outputs['Result'], mix.inputs['Fac'])
     nt.links.new(trans.outputs['BSDF'], mix.inputs[1])
     nt.links.new(em.outputs['Emission'], mix.inputs[2])
     nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
@@ -176,10 +173,9 @@ elif MOTIF == 'flames':
         bpy.ops.mesh.primitive_cone_add(radius1=r0, radius2=0.0, depth=h, location=(x, 4.8, -4.2 + h / 2), vertices=16)
         bpy.context.active_object.data.materials.append(emit_mat('flame', ACCENT, 0.16))
 elif MOTIF == 'twin':
-    # envy: two soft glows side by side, mirrored about the centre
-    for sx in (-2.3, 2.3):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=1.7, location=(sx, 4.9, -1.2), segments=48, ring_count=24)
-        bpy.context.active_object.data.materials.append(emit_mat('twin', ACCENT, 0.22))
+    # envy: two soft glows side by side, mirrored about the centre (soft halo planes, as greed and lust)
+    for sx in (-3.3, 3.3):
+        halo_disc('twin', ACCENT, 0.5, 1.7, (sx, 4.9, -1.2))
 elif MOTIF == 'bands':
     # sloth: slow horizontal bands across the frame, thin and far apart
     for z in (-3.4, -2.2, -1.0, 0.2, 1.4, 2.6):

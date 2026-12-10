@@ -1093,8 +1093,9 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (max-width: 768px) {
   .pg-page td a, .pg-page .arcade-sort { padding: 15px 4px; margin: -15px -4px; }
   /* UI-1935-1: the 44 px tap area of a table link reached 11 px into the next row (rows were 33 px), so each mini-game name overlapped the one below.
-     A row with a link is at least 44 px tall, so the tap area stays in its own row. */
-  .pg-page tbody td:has(> a) { height: 44px; }
+     A row with a link is 44 px tall and the link fills it, so the tap area stays in its own row (set 1576: the 15 px padding still reached past the row at 561 px). */
+  .pg-page .pg-table tbody td:has(> a) { height: 44px; padding-top: 0; padding-bottom: 0; vertical-align: middle; }
+  .pg-page .pg-table tbody td > a { display: block; margin: 0 -4px; padding: 13px 4px; }
   /* UI-V9bq-5: paragraph links grow their tap area up and down only, so the box stays inside the 16px gutter */
   .pg-page p a { padding: 15px 0; margin: -15px 0; }
   .pg-page .arcade-sort { min-width: 44px; }

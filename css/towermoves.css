@@ -1,0 +1,25 @@
+/* Tower Moves (games lane): four numbered disks on three pegs, solved one move at a time onto the goal peg. */
+.towermoves { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.towermoves .game-head { width: 100%; }
+.tm-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.tm-svg { display: block; width: 100%; height: auto; }
+.tm-disk rect { stroke: #1b1230; stroke-width: 2; }
+.tm-disk text { fill: #1b1230; font-family: var(--display); font-size: 15px; font-weight: 800; }
+.tm-disk.hot rect { stroke: #fff; stroke-width: 3; }
+.tm-peglabel { fill: var(--muted); font-size: 12px; font-weight: 800; }
+.tm-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
+.tm-board.done[data-moves='0'] .tm-disk rect { stroke: #fff; }
+.tm-risk { display: flex; gap: 8px; justify-content: center; }
+.tm-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.tm-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.tm-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .towermoves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .towermoves .game-head { grid-column: 1 / -1; }
+  .towermoves .tm-board { grid-column: 1; grid-row: 2 / span 3; }
+  .towermoves .tm-svg { max-height: 180px; }
+  .towermoves .dice-message, .towermoves .bj-panel, .towermoves .hint { grid-column: 2; width: 100%; margin: 0; }
+  .towermoves .hint { display: none; }
+  .towermoves .tm-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .towermoves .bj-panel { gap: 6px; }
+}
