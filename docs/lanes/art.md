@@ -14840,7 +14840,24 @@ QUEUE 38 (written 2026-12-10, each item names its check):
 - (b) Tide Pools at 2x: the pools must read as pools in the copy's terms. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 38, written 2026-12-10): (a) Dice Race tile at 2x.
+- (a) DONE, no change (2026-12-10): Dice Race at 2x shows two dice above two lanes with a chequered finish ("first to 10").
+- (b) DONE, no change (2026-12-10): Tide Pools at 2x shows six columns with blue water in the dips ("rain fills the dips").
+- (c) Not needed: no picture changed in queue 38.
+
+QUEUE 39 (written 2026-12-10, each item names its check):
+- (a) Vision: Dice Race's dice sit above the lanes, not on them. Decide whether to lower the dice onto the lanes; if so, change only the picture and check at 2x. Check: tile read at 2x, decision recorded.
+- (b) Vision: the Keno tile (queue 37 a) shows a 4 by 3 grid while the copy says 80 numbers. Decide whether a grid of 80 small cells reads; if not, leave it, since a sample grid is the picture's convention. Check: tile read at 390, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DECIDED, no change (2026-12-10): Dice Race's dice sit above the two lanes. The lanes and the chequered finish still read as a race at 2x, and moving the dice would change a shipped picture for no gain in reading. Rejected alternative: lower the dice onto the lanes.
+- (b) DECIDED, no change (2026-12-10): Keno shows a sample grid, not 80 cells. A grid of 80 small cells would not read at phone width; a sample grid with the picks lit is the picture's convention. Rejected alternative: draw all 80.
+
+QUEUE 40 (written 2026-12-10, each item names its check):
+- (a) Scratch Card at 2x: the scratch cover and the revealed symbols must read as a scratch card. Check: tile read at 2x, decision recorded.
+- (b) Plinko at 2x: the pegs and the falling ball must read as a plinko board. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 40, written 2026-12-10): (a) Scratch Card tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
