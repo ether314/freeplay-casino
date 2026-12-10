@@ -52131,3 +52131,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Start: queue item 1 (Rock Paper Scissors at 320 by 568).
 - set 1672 item 1 (Rock Paper Scissors at 320 by 568, read by eye): title (wrapping to two lines, which is fine), chips, bet row with Play, then the three pick buttons. Order correct, nothing clipped.
 - Queue status (set 1672): item 1 done. Items 2 to 5 remain. Start: item 2 (Two Dice at 390 by 664).
+- set 1672 item 2 (Two Dice at 390 by 664, read by eye): title, chips, bet row with Roll, the stage, then the total picks ("Your total", 2 to 7 showing). Order correct and nothing clipped.
+- Queue status (set 1672): items 1 and 2 done. Items 3 (Heads Red at 390 by 664), 4 (Three Card Poker at 320 by 568) and 5 (Six Symbols Boost at 390 by 664) remain. Start: item 3.
+- set 1672 item 3 (Heads and Red at 390 by 664, read by eye): title, chips, bet row with Play, then the coin and card stage with its caption. Order correct.
+- Queue status (set 1672): items 1 to 3 done. Items 4 (Three Card Poker at 320 by 568) and 5 (Six Symbols Boost at 390 by 664) remain.
+- set 1672 item 4 (Three Card Poker at 320 by 568, read by eye): title (two lines), chips, bet row with Deal, then the dealer's table. Order correct. The visible "ANTE" label is hidden by the ≤340 px rule at css/app.css line 1191, the same recorded decision as Six Symbols (set 1671 item 2).
+- Queue status (set 1672): items 1 to 4 done. Item 5 (Six Symbols Boost at 390 by 664) remains. Start: item 5.
