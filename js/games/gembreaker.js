@@ -270,7 +270,7 @@ export function mount(root) {
     bg.addColorStop(1, '#07041a');
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
-    paintBackdrop(g, 'assets/bg-breaker.svg', W, H, () => {}); // the gradient above stays underneath as the fallback
+    paintBackdrop(g, (window.devicePixelRatio || 1) > 1.5 ? 'assets/bg-breaker-1440.webp' : 'assets/bg-breaker-720.webp', W, H, () => {}); // the gradient above stays underneath as the fallback
 
     // bricks
     for (const b of bricks) {
