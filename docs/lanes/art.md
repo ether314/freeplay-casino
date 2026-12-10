@@ -14674,7 +14674,15 @@ QUEUE 21 (written 2026-12-10, each item names its check):
 
 - (a) DONE Q12 band coverage (2026-12-10): the page ends at 115,593 px, so bands 112,500 (read earlier) and 114,000 (Gem Echo, High Striker, Lockpick, Gem Dig, Gem Pairs) cover the tail. No defect: each picture matches its copy at 390. Page-end coverage is complete.
 
-NEXT (queue 21, written 2026-12-10): (b) Boosted tiles that share a plain tile's picture: confirm each boost's copy names the same game, and fix only a measured mismatch. Check: tile read at 390 and name-check on the changed routes.
+- (b) DONE (2026-12-10): every boost is named after its plain game. `node tools/ui/name-check.cjs` exits 0 (359 tiles, 0 mismatches) and `node tools/ui/title-check.cjs` exits 0 (359 game titles, 0 mismatches). No picture change.
+- (c) Queue 21 (c) stays logged for the games lane (Six Symbols copy, see cross-lane.md).
+
+QUEUE 22 (written 2026-12-10, each item names its check):
+- (a) Switch Grid Boost shares lobby.artPickBox with Pick a Box Boost. Read both at 390. If Switch Grid Boost's picture does not show a switch or grid, give it its own picture in new-game-art.js. Check: tile read at 390, audit on switchgridboost and pickboxboost at 320 and 390.
+- (b) Dial Spread Boost uses lobby.artThreeDice. Read it at 390; if it does not show a spread of dials, give it a picture. Check: tile read at 390, audit on dialspreadboost at 320 and 390.
+- (c) Run `node tools/ui/picture-gap.cjs --min 10` on the lobby after queues 20 and 21 (exit 0 expected). Check: exit 0, result in these notes.
+
+NEXT (queue 22, written 2026-12-10): (a) Switch Grid Boost picture.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
