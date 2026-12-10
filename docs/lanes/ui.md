@@ -52471,3 +52471,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1697): items 1 and 3 done; item 2 partly (by-eye read open); item 4 (Vision, dock count) and item 5 (close) open.
 - set 1697 item 4 (sticky portrait docks, scroll 300 at 390 by 664, by eye): Crash: the auto cash-out row, chips and Bet all in view; nothing covered. Pass. Roulette: the pinned bet panel covers the lower rows of the number table (rows 2 and 3 of the layout), a real cost of the pinned dock. FIX (css/app.css, last rule): at 560 px wide and 600 px tall or less, the roulette panel's chips are 40 px and its padding smaller. At 320 by 568 the table shows more above the dock; the lower rows stay under it (the layout of Undo, Clear and Repeat would need a change to shrink further; not done). fold-check roulette at 390 by 664: 0 folds; overlap-check at 320 by 568: 0 pairs. Partial improvement, recorded.
 - Queue status (set 1697): item 4 partly (Roulette improved, not cleared; Crash and the rest of the dock family: Sic Bo and Pick Three taken, not yet read). Item 5 open.
+
+## Set 1698 (written when set 1697 was half closed; each item names its check)
+1. Read Sic Bo and Pick Three at 390 by 664 scroll 300 (`sicbo-390-s300.png`, `pickthree-390-s300.png`): record whether the pinned dock covers a control or a table row for good.
+2. Roulette at 390 by 664 scroll 300 after the set 1697 rule (not applied above 600 px tall, so the table should be unchanged): read by eye to confirm that the rule did not reach this size. Record.
+3. Roulette at 320 by 568: the lower table rows are under the dock. Decide whether to shrink Undo, Clear and Repeat (the bet row) at 600 px tall or less, or leave it; record the decision with the measured dock height before and after.
+4. Close set 1697 item 2 (the "Your numbers" dialog at 667 by 375 by eye) with the same shot method or record "not read".
+5. Close sets 1697 and 1698 with one line each in the notes.
+- Queue status (set 1698): none done. Start: item 1.
