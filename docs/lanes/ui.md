@@ -52306,3 +52306,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Keno and Keno Boost at 414 by 736 (portrait, the phone size added in set 1685): `fold-check --ids keno,kenoboost --width 414 --height 736`. Record the Play position; the Keno bet row is below the fold by the set 1592 decision. No change.
 5. Lobby first screen at 360 by 740 (seeded), read by eye: `audit shots --ids lobby --widths 360 --height 740 --seed-recent`. Check: readable, nothing clipped; record.
 - Queue status (set 1686): none done. Start: item 1.
+- set 1686 item 1 (contrast on the merged tree): lobby at 320 by 568 seeded: clean; lobby at 390 seeded: clean; Pack Rip swipe hint at 568 by 320: clean. Pass.
+- set 1686 item 2 (Plinko at 360 by 740): 0 folds. Pass.
+- set 1686 item 3 (Pack Rip small text at 568 by 320): none under 11 px. Pass.
+- set 1686 item 4 (Keno and Keno Boost at 414 by 736): Play at 1289 px, below the fold. The accepted set 1592 decision (the Keno bet row is below the fold on phones). No change.
+- set 1686 item 5 (seeded lobby at 360 by 740, read by eye): the hero, the daily card, the feature and "Jump back in" with the Pack Rip and Keno chips are readable and nothing is clipped. Finding: the chip names wrap ("Pack / Rip") and the category label breaks at the hyphen ("PLAYER- / FAVORED"). Recorded as set 1687 item 1.
+
+## Set 1687 (written when set 1686 closed; each item names its check)
+1. Jump chips at 360 px wide (seeded): the chip's name and category wrap on two lines. Look at the `.jump-chip` and `.jump-cat` rules in `css/app.css` (the lobby is ui-owned, `js/lobby.js` chip markup). A fix at widths up to 380 px: a `white-space: nowrap` on `.jump-name` and a smaller `.jump-cat` letter-spacing, or the category on its own line. Check: `audit shots --ids lobby --widths 360 --height 740 --seed-recent` read by eye, `overlap-check --ids lobby --width 360 --height 740 --seed-recent` 0 pairs, and `small-text --below 11 --width 360 --ids lobby --seed-recent` no line under 11 px.
+2. The same chips at 320 by 568 (read by eye): the same rule must hold at the narrower width. Check: `shots --ids lobby --widths 320 --height 568 --seed-recent`.
+3. Jump chips' tap size: measure the chip height at 390 by 664 (seeded) with `overlap-check`'s control count and the chip box (or by eye); if a chip is under 44 px, raise `.jump-chip` min-height to 44 px. Check: a screenshot read by eye, 0 pairs.
+4. Lobby at 1280 by 800 seeded (desktop): `shots --ids lobby --widths 1280 --height 800 --seed-recent`, read by eye: the chips in their row, nothing crowded. Check: read by eye.
+5. Vision: the Keno Play below the fold on phones (set 1592) is the largest open layout question for a phone player. Write its options in the notes (move Play above the grid; a sticky Play; a smaller grid at short phones) with the cost of each, and pick one only if the games lane agrees in `docs/lanes/cross-lane.md`. Check: the options written with the measured figures.
+- Queue status (set 1687): none done. Start: item 1.
