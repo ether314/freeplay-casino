@@ -5951,3 +5951,12 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (4 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Baccarat (644) and its boost, the Lottery (661), then the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs first.
+
+## Set 1274 (2026-12-10): Baccarat and boost (2 routes cleared)
+- Rule UI-O1274-1 (baccarat, base class shared by the boost): the three bet zones in one row at the top of a 232 px left column (zone name 15 px, odds 11 px so the names fit a third of the column), the table under them, the message and road below; the bet panel at the top of the right column; chips 86%; bet-line gap and Deal margin zero.
+- The owner's decision (set 1234, card size 84 px) is kept: the table is NOT scaled. The table's cards sit partly below the fold in this size; recorded as a trade-off, since the bet zones and Deal are on screen.
+- Tried and reverted within the set: zones at fixed 56 px height clipped their text; zones at full width overlapped the chips column. Both fixed in the rule.
+- Measured: Deal bottom 644 to 320 or less on both routes; sideways 0. Screenshot checked (bc1274d.png): zones readable, chips clear, Deal on screen.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Lottery (661), then the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs first.
