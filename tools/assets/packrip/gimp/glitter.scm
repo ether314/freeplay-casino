@@ -21,6 +21,7 @@
    ((equal? kind "petal") (glitter-poly image layer x y a t '((-0.6 . 0) (-0.1 . 0.5) (0.5 . 0.4) (0.9 . 0) (0.5 . -0.4) (-0.1 . -0.5)) color))
    ((equal? kind "leaf") (glitter-poly image layer x y a t '((-0.9 . 0) (-0.2 . 0.45) (0.6 . 0.3) (1.0 . 0) (0.6 . -0.3) (-0.2 . -0.45)) color))
    ((equal? kind "ember") (glitter-poly image layer x y a (* t 0.25) '((0 . -1.0) (0.5 . -0.1) (0.45 . 0.5) (0 . 0.8) (-0.45 . 0.5) (-0.5 . -0.1)) color))
+   ((equal? kind "shard") (glitter-poly image layer x y a t '((0 . -1) (0.5 . -0.45) (0.5 . 0.5) (0 . 1) (-0.5 . 0.5) (-0.5 . -0.45)) color))
    ((equal? kind "sprinkle")
     (begin
       (glitter-poly image layer x y a t '((-0.8 . -0.2) (0.8 . -0.2) (0.8 . 0.2) (-0.8 . 0.2)) color)
@@ -56,6 +57,7 @@
         ((equal? kind "bubble") (list '(190 240 255) '(230 255 255)))
         ((equal? kind "ember") (list '(255 170 70) '(255 120 50)))
         ((equal? kind "cloud") (list '(255 255 255) '(235 246 255)))
+        ((equal? kind "shard") (list (quote (206 176 255)) (quote (170 240 255)) (quote (255 240 190))))
         ((equal? kind "sprinkle") (list (quote (255 130 160)) (quote (140 240 200)) (quote (255 232 140))))
         ((equal? kind "grain") (list '(255 214 120) '(255 176 140)))
         ((equal? kind "star") (list '(255 244 190) '(200 214 255)))
