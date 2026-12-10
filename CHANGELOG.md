@@ -1,3 +1,7 @@
+## Art lane: Ace First has its own lobby picture
+
+Ace First and Ace First Boost showed the same three face-up cards as Card Run and Let It Ride. Their tiles now show one ace of spades beside two face-down cards.
+
 ## Art lane: Sum to Ten has its own lobby picture
 
 Sum to Ten and Sum to Ten Boost showed the same single die as Dice Climb. Their tiles now show three dice that add up to ten (4, 3 and 3).
