@@ -2170,12 +2170,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.symbols) .bj-panel { display: block; max-width: none; }
   body .game:is(.symbols) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
-  body .game:is(.symbols) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.symbols) .bj-panel > .chips { zoom: 1; }
   body .game:is(.symbols) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
   body .game:is(.symbols) .ck-screen { zoom: 0.8; margin-bottom: 0 !important; }
   body .game:is(.symbols) .ck-picks { zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.symbols) .ck-pays { zoom: 0.8; margin-top: 0 !important; }
-  body .game:is(.symbols) .bet-line { zoom: 0.85; }
+  body .game:is(.symbols) .bet-line { zoom: 1; }
   body .game:is(.headsred, .headsredboost) .hl-row { zoom: 0.8; }
 }
 
