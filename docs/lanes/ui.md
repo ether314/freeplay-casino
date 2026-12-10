@@ -52510,3 +52510,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1700 item 2 (Wheel at 390 by 844, end of page, by eye): the table, the bet panel and Spin in view above the copy. Pass.
 - set 1700 item 3 (Wheel landscape 667 by 375): the landscape check result is above; recorded in the commit.
 - Queue status (set 1700): items 1 and 2 done; item 3 by the check above; items 4 (Crash at 320 by 568 end) and 5 (close) open.
+- set 1700 item 4 (Crash at 320 by 568, scroll end, by eye, `crash-320-s953.png`): the bet panel's chips, ½, 2×, Clear, the Bet button and Profit are all in view above the copy, and nothing is covered. Pass.
+- set 1700 item 5: set 1700 closed with items 1 to 4 above (item 3 by the landscape check).
+
+## Set 1701 (written when set 1700 closed; each item names its check)
+1. `node tools/ui/fold-check.cjs --width 320 --height 568 --ids dice,keno,crash,mines,roulette,wheel,sicbo,pickthree`: record any game whose main action sits below the fold, and any gap above it outside 8 to 24 px. Check: the output is recorded; a fold is fixed or recorded as accepted with its reason.
+2. `node tools/ui/small-text.cjs --below 11 --width 320 --height 568 --ids dice,keno,crash,mines,roulette,wheel,sicbo,pickthree`: record the classes and sizes that account for any text under 11 px. Check: the count is recorded; no change unless a class is a control label.
+3. Wheel at 320 by 568, scroll end (`shots --ids wheel --widths 320 --height 568 --scroll end`), by eye: Spin and the segment table in view above the copy. Check: read the shot and record pass or the cause.
+4. Set 1697 item 2 (the "Your numbers" dialog at 667 by 375, by eye): open it with `shots` or a dialog shot at that size and read it. Check: read and recorded; if the shot cannot be taken, record "not read" with the reason.
+5. Close set 1701 with one line each in these notes, then ship the notes (`node tools/lane/ship.cjs`, no smoke needed for notes-only).
+- Queue status (set 1701): none done. Start: item 1.
