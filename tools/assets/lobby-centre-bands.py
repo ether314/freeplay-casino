@@ -15,6 +15,12 @@ placed first in the tile's `picture`, with the condition `(min-width: 340px) and
 else the pick is the old one. The tilted side sprites (92 px layout, tilted 10 degrees) are not here: their `sizes` ask 107 px, so their copies are 1.16 times the drawn size or
 more and read 43 dB or better at every density (tools/playtest/lobby-symbol-sweep.cjs reads them with the layout box).
 
+Queue 573 item 80 adds the flat hero's three sprite gems that have bands (`diamond/g1`, `crown/g2`, `coin/g3`; the seven, g4, read 41 dB or better everywhere). The hero's box follows the window's width only
+(measured at heights 700 to 1024, FLAT=1 of tools/playtest/lobby-symbol-sweep.cjs): the large class, 150, 118, 104 and 92 CSS px, is a window up to 496 px wide and one from 732 to 869 px; the small class,
+96, 82, 84 and 72 px, is one from 497 to 731 px and one from 870 px up. Each hero entry carries its class (`L` or `S`), and `bandSources` turns it into a media list for that class's widths. The existing pick is the
+`sizes` the hero asks (`heroGems` in js/lobby.js) against the sprite's srcset, read for both large windows (they ask different sizes for the diamond and the crown) and the union of their poor densities is banded;
+the diamond is read from 1.00 to 2.49 (from 2.5x its own sources take over).
+
 Usage (from the repo root; needs Pillow and numpy; about a minute):
     python3 tools/assets/lobby-centre-bands.py            # prints the bands and the readings before and after
     python3 tools/assets/lobby-centre-bands.py --write    # rewrites the block in js/lobby.js
@@ -67,7 +73,28 @@ def diamond(d, eps=1.0, narrow=False):
     return pick([136, 192, 288, 384], 124 * d * eps)
 
 
-KINDS = {'crown/c': ('crown', 116.0, crown), 'diamond/c': ('diamond', 124.0, diamond)}
+# the flat hero's gems (queue 573 item 80): the `sizes` of `heroGems` per window class (LA a window up to 496 px wide, LB one from 732 to 869 px, S the rest), against the sprite's srcset
+HERO_SIZES = {
+    'diamond': {'LA': lambda d: 158 if d >= 1.5 else (156 if d <= 1.49 else 100), 'LB': lambda d: 150, 'S': lambda d: 100},
+    'crown': {'LA': lambda d: 129 if d <= 1.2 else 118, 'LB': lambda d: 118, 'S': lambda d: 86},
+    'coin': {'LA': lambda d: 104, 'LB': lambda d: 104, 'S': lambda d: 88},
+}
+HERO_LADDER = {'diamond': [136, 192, 288, 384], 'crown': [128, 144, 174, 180, 192, 232, 256, 384], 'coin': [128, 144, 192, 288, 384]}
+HERO_BOX = {'L': {'diamond': 150.0, 'crown': 118.0, 'coin': 104.0}, 'S': {'diamond': 96.0, 'crown': 82.0, 'coin': 84.0}}
+HERO_CLASSES = {'L': ('LA', 'LB'), 'S': ('S',)}
+
+
+def hero_existing(sym, sub):
+    def f(d, eps=1.0, narrow=False):
+        return pick(HERO_LADDER[sym], HERO_SIZES[sym][sub](d) * d * eps)
+    return f
+
+
+# kind: (symbol, layout box, the existing picks, lowest density, highest density, hero class or None)
+KINDS = {'crown/c': ('crown', 116.0, [crown], 1.0, 3.0, None), 'diamond/c': ('diamond', 124.0, [diamond], 1.0, 3.0, None)}
+for _sym, _g, _hi in (('diamond', 'g1', 2.49), ('crown', 'g2', 3.0), ('coin', 'g3', 3.0)):
+    for _k in ('L', 'S'):
+        KINDS[f'{_sym}/{_g}#{_k}'] = (_sym, HERO_BOX[_k][_sym], [hero_existing(_sym, _sub) for _sub in HERO_CLASSES[_k]], 1.0, _hi, _k)
 
 
 def sizes_on_disk(sym):
@@ -84,13 +111,13 @@ def stem(sym, w):
 
 
 def bands_for(kind):
-    sym, box, existing = KINDS[kind]
+    sym, box, existing, d_lo, d_hi, tag = KINDS[kind]
     files = sizes_on_disk(sym)
-    n = int(round((D_HI - D_LO) / STEP))
+    n = int(round((d_hi - d_lo) / STEP))
     bad = []
     for i in range(n + 1):
-        d = round(D_LO + i * STEP, 4)
-        if any(rb.reading(sym, existing(d, e, n), int(box * d + 0.5)) < TARGET for e in (1.0, EPS) for n in (False, True)):
+        d = round(d_lo + i * STEP, 4)
+        if any(rb.reading(sym, ex(d, e, nr), int(box * d + 0.5)) < TARGET for ex in existing for e in (1.0, EPS) for nr in (False, True)):
             bad.append(d)
     # the replacement: from each bad density the file that covers the most consecutive bad densities (it is no upscale, no more than twice the drawn size, and reads GOOD or
     # better at the drawn size of each); of equal reach the smaller file. A long run of one file keeps the table short.
@@ -115,15 +142,21 @@ def bands_for(kind):
         i += best[0]
     out = []
     for lo, hi, w in runs:
-        out.append([round(lo - STEP, 4), round(hi + STEP, 4), stem(sym, w)])   # one step outward each way: the replacement is checked there too
+        out.append([round(lo - STEP, 4), round(hi + STEP, 4), stem(sym, w)] + ([tag] if tag else []))   # one step outward each way: the replacement is checked there too
     return out
 
 
 def block(bands):
-    lines = [START, '// [min density, max density, file] for each tile centre on a window 340 px wide and up and 501 px high and up (`bandSources` adds the condition); the first band that matches the density is taken']
+    lines = [START, '// [min density, max density, file] for each tile centre on a window 340 px wide and up and 501 px high and up (`bandSources` adds the condition), and [.., class] for the flat hero\'s gems (class L or S: see HERO_W); the first band that matches the density is taken']
     lines.append('const CENTRE_BANDS = {')
+    keys = []
     for k in KINDS:
-        lines.append(f"  '{k}': [" + ', '.join(f"[{lo}, {hi}, '{f}']" for lo, hi, f in bands[k]) + '],')
+        key = k.split('#')[0]
+        if key not in keys:
+            keys.append(key)
+    for key in keys:
+        entries = [e for k in KINDS if k.split('#')[0] == key for e in bands[k]]
+        lines.append(f"  '{key}': [" + ', '.join('[' + ', '.join([str(e[0]), str(e[1]), f"'{e[2]}'"] + ([f"'{e[3]}'"] if len(e) > 3 else [])) + ']' for e in entries) + '],')
     lines.append('};')
     lines.append(END)
     return '\n'.join(lines)
@@ -135,29 +168,30 @@ def parse_block(src):
         return None
     body = src[a:b + len(END)]
     out = {}
-    for m in re.finditer(r"'([a-z]+/[a-z])': \[((?:\[[^\]]*\](?:, )?)*)\]", body):
-        out[m.group(1)] = [[float(x), float(y), f] for x, y, f in re.findall(r"\[([\d.]+), ([\d.]+), '([^']+)'\]", m.group(2))]
+    for m in re.finditer(r"'([a-z]+/[a-z0-9]+)': \[((?:\[[^\]]*\](?:, )?)*)\]", body):
+        out[m.group(1)] = [[float(x), float(y), f, (t or None)] for x, y, f, t in re.findall(r"\[([\d.]+), ([\d.]+), '([^']+)'(?:, '([LS])')?\]", m.group(2))]
     return body, out
 
 
 def final_pick(kind, bands, d):
-    for lo, hi, f in bands:
-        if lo <= d <= hi:
+    sym, _box, existing, _lo, _hi, tag = KINDS[kind]
+    for lo, hi, f, *t in bands:
+        if lo <= d <= hi and (not tag or (t and t[0] == tag)):
             return f
-    sym, _box, existing = KINDS[kind]
-    return [stem(sym, existing(d, e, n)) for e in (1.0, EPS) for n in (False, True)]
+    return [stem(sym, ex(d, e, nr)) for ex in existing for e in (1.0, EPS) for nr in (False, True)]
 
 
 def reading_of(kind, f, d):
-    sym, box, _ = KINDS[kind]
+    sym, box, *_ = KINDS[kind]
     m = re.match(r'^' + re.escape(sym) + r'(?:-(\d+))?$', f)
     return rb.reading(sym, int(m.group(1)) if m.group(1) else 384, int(box * d + 0.5))
 
 
 def under(kind, bands, step=0.001):
-    bad, low, n = [], 99.0, int(round((D_HI - D_LO) / step))
+    d_lo, d_hi = KINDS[kind][3], KINDS[kind][4]
+    bad, low, n = [], 99.0, int(round((d_hi - d_lo) / step))
     for i in range(n + 1):
-        d = round(D_LO + i * step, 4)
+        d = round(d_lo + i * step, 4)
         f = final_pick(kind, bands, d)
         v = min(reading_of(kind, x, d) for x in (f if isinstance(f, list) else [f]))
         low = min(low, v)
@@ -180,8 +214,8 @@ def main():
         if not ok:
             print('the block in js/lobby.js is not what --write makes')
         for k in KINDS:
-            bad, low = under(k, have.get(k, []))
-            print(f'{k}: {len(have.get(k, []))} bands, lowest {low:.1f} dB, {len(bad)} densities under {TARGET:g}')
+            bad, low = under(k, have.get(k.split('#')[0], []))
+            print(f'{k}: {len([e for e in have.get(k.split("#")[0], []) if not KINDS[k][5] or e[3] == KINDS[k][5]])} bands, lowest {low:.1f} dB, {len(bad)} densities under {TARGET:g}')
             if bad:
                 failed = True
                 print('   ', bad[:10])
@@ -195,10 +229,10 @@ def main():
     for k in KINDS:
         before, low0 = under(k, [])
         after, low1 = under(k, bands[k])
-        print(f'{k}: {len(before)} of 2001 densities under {TARGET:g} dB before (lowest {low0:.1f}), {len(after)} after (lowest {low1:.1f}); {len(bands[k])} bands')
-        for lo, hi, f in bands[k]:
-            sym, box, existing = KINDS[k]
-            print(f'    {lo} to {hi}: {f}  (was {stem(sym, existing((lo + hi) / 2))})')
+        print(f'{k}: {len(before)} of {int(round((KINDS[k][4] - KINDS[k][3]) / 0.001)) + 1} densities under {TARGET:g} dB before (lowest {low0:.1f}), {len(after)} after (lowest {low1:.1f}); {len(bands[k])} bands')
+        for lo, hi, f, *t in bands[k]:
+            sym, box, existing, *_ = KINDS[k]
+            print(f'    {lo} to {hi}: {f}  (was {stem(sym, existing[0]((lo + hi) / 2))})')
     if '--write' in sys.argv:
         new = block(bands)
         if START in src:
