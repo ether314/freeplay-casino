@@ -2,6 +2,13 @@
 
 Three men and three women each rank the other side at random. The game runs the man-proposing Gale-Shapley method one proposal at a time, shows the matching it reaches and counts how many stable matchings the lists have (1, 2 or 3). The pair (stable matchings, men who got their first choice) pays; three stable matchings is rare. 96.0000% exact over all 46,656 sets of lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a single stable matching with 1 or 2 first choices). The simulator finds the stable matchings by brute force and checks that Gale-Shapley is stable and man-optimal on every set.
 
+## UI lane: Bit Flip and its boost fit a 568 by 320 phone; the landscape check waits for each screen
+
+Bit Flip and its boost (new in the games lane) now keep their Deal in view on a phone held sideways. The landscape check (a shared tool) waits for each screen before it measures, which removes a false fold on Blackjack Boost in full sweeps.
+
+## UI lane: the game header sits higher on short landscape phones, and three new games fit 568 by 320
+
+On a phone held sideways (up to 380 px high), a game's header row now sits 14 px higher, under the top bar, so the "← Lobby" link no longer runs into the first row of the game (Baccarat's bet zones, Dragon Tiger's odds). The link's tap target is unchanged. Chain Reaction and its boost, Ladder Climb and its boost, and Water Jugs and its boost, which were new in the games lane, now fit a 568 by 320 phone: their Deal is in view.
 ## Games lane: new game Bit Flip Lights and Bit Flip Lights Boost
 
 A 3×3 grid of lights starts dark and four presses are drawn at random; a press flips that light and the lights above, below, left and right of it. The number of lights on at the end pays; all dark and exactly 1 or 8 on are rare. 96.0000% exact over all 6,561 press lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when 4, 5 or 6 lights are on). The simulator checks every light pattern a second way with an exact Walsh-Hadamard XOR convolution.
@@ -49,6 +56,10 @@ At 568 by 320, the ten set codes are one row across the top of the stage, each a
 ## UI lane: Pack Rip's set rack no longer runs together on a phone held sideways
 
 At 568 by 320, the set codes on the side of Pack Rip are spaced so none overlaps the next. The codes stay readable; they are shorter at that height only.
+
+## UI lane: Roulette's bet panel is shorter on short phones
+
+On phones up to 600 px tall, the pinned bet panel has smaller chips and less padding, so more of the number table stays in view while a bet is placed. Spin, Undo, Clear and Repeat are unchanged.
 
 ## UI lane: a game's result line no longer paints over the top bar when the page scrolls
 
