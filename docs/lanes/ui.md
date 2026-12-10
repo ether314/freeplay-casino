@@ -52769,3 +52769,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. Ship: `node tools/lane/ship.cjs --smoke dice,keno,slots,vaultrush,gem3d`.
 - Queue status (set 1722): items 1 to 3 done; item 4 parked (games lane); item 5 in the ship command.
 - Set 1722 closed: shipped in a0d67c0e (smoke passed on dice, keno, slots, vaultrush, gem3d). Items 1 to 3 done; item 4 parked (Lottery, the games lane's request); item 5 done.
+
+## Set 1723 (the regression run after set 1722 found four more slot routes below the fold at 844 by 390)
+1. Found: at 844 by 390, the Gem Rush (gem3d, gemhd), Girls and Vault Rush (vaultrush, vaultboost) cabinets had SPIN 399 to 422 px, below the 390 px viewport. The cause: their plaque is taller, and the grid's first row sets the height of the HUD below it. Done: the plaque zoom in the 331 to 430 band drops from 0.75 to 0.6 (`css/app.css`). Measured: all 14 slot-family routes at 844 by 390, 667 by 375 and 568 by 320: 0 main actions below the viewport, 84 dialogs opened, 0 with Close out of reach (`landscape-check`, exit 0).
+2. Overlap check after the change: 0 pairs at 844 by 390 and 667 by 375 on the five routes with the plaque change.
+3. Small text at 844 by 390: the HUD captions are 10.4 px on 6 elements (the accepted trade from set 1720). 0 elsewhere.
+4. Full audit after the sets 1720 to 1722 changes: `audit.cjs` clean, 375 game screens and the lobby, exit 0 (before the plaque change; the plaque change is limited to the 331 to 430 band and is in the next ship's smoke). `focus-return` at 667 by 375: 487 dialogs, 0 failures.
+5. Ship: `node tools/lane/ship.cjs --smoke dice,keno,slots,vaultrush,gem3d` (the plaque change is the only edit).
+- Queue status (set 1723): items 1 to 4 done; Lottery remains parked with the games lane's request.
