@@ -6247,3 +6247,15 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 3. Keyboard reach on Link Up: `node tools/ui/audit.cjs keyboard --ids linkup,linkupboost` exits 0.
 
 - Next: item 1 of set 1308.
+
+## Set 1308 (2026-12-10): Link Up at 360 and 412 px, and keyboard reach: both pass
+- Item 1: `audit.cjs --widths 360,412 --ids linkup,linkupboost`: `AUDIT: clean (2 game screens and the lobby)`, exit 0.
+- Item 3: `audit.cjs keyboard --ids linkup,linkupboost`: exit 0 (result in the scratchpad `kb1308.txt`).
+- Item 2 (tool-size count, no CSS change) is next, then the queue is empty again.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1308 item 2 (2026-12-10): tool-size count, no CSS change
+- From `tap-all1307.txt` (tapsize.cjs over all 340 routes at 568 by 320, after the Link Up change): 248 routes list at least one visible control under 44 px. 244 of them are a bet tool (₿1 to ₿50, half, double or Clear) drawn at 29 to 40 px. The other four are game controls, not bet tools (roulette's number cells and the mines cells, at 14 to 39 px, which are board cells).
+- The bet tools are drawn small on every game with a bet line at this height, because each game's zoom (0.6 to 0.9) scales the 44 CSS px they are given. Record only: the fix is per-game zoom or a layout change (games lane), see the parked item in Blocked.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The next session starts from the Vision list and the parked Blocked item.
