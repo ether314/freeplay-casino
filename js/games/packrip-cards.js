@@ -229,6 +229,14 @@ const LIST_PAPERMERE = {
   legend: [['Foldmane Lion', 48, 2, 5], ['Paperwing Drake', 8, 2, 2], ['Kirigami Phoenix', 222, 4, 2]],
   mythic: [['The Papermere Queen', 20, 0, 7], ['The Origami Hart', 225, 3, 7]],
 };
+const LIST_FAIRGLEAM = {
+  common: [['Balloonet', 350, 0, 0], ['Tumblet', 188, 1, 5], ['Poplet', 52, 2, 0], ['Gigglet', 300, 3, 6], ['Jugglet', 132, 0, 4], ['Pennantkit', 215, 4, 1], ['Bumperkit', 10, 1, 2], ['Stiltlet', 172, 2, 5], ['Ticketlet', 262, 3, 4], ['Hooplet', 78, 4, 6], ['Trapezit', 335, 0, 1], ['Jestlet', 205, 3, 2], ['Cymbalet', 35, 4, 5], ['Skittlet', 150, 1, 6], ['Barkit', 285, 2, 4]],
+  uncommon: [['Ring Cat', 25, 3, 0], ['Midway Pup', 208, 1, 0], ['Tent Fox', 8, 4, 0], ['Popcorn Owl', 50, 2, 5], ['Juggler Frog', 140, 4, 6], ['Bumper Seal', 232, 0, 6], ['Stilt Heron', 185, 3, 5], ['Trapeze Wren', 320, 1, 2], ['Hoop Hare', 110, 2, 0], ['Barker Parrot', 358, 4, 2], ['Tumble Newt', 168, 2, 4], ['Jester Finch', 270, 3, 2]],
+  rare: [['Carousel Stag', 40, 1, 3], ['Midway Lynx', 242, 2, 0], ['Circus Ram', 292, 2, 1], ['Cannon Boar', 15, 1, 1], ['Highwire Drake', 145, 4, 4], ['Big Top Wolf', 198, 4, 0], ['Calliope Ray', 58, 3, 6], ['Funhouse Bat', 318, 0, 2]],
+  epic: [['Ferris Roc', 212, 0, 5], ['Midway Wyrm', 160, 4, 1], ['Calliope Hart', 352, 2, 3], ['Fire Salamander', 30, 0, 6], ['Ringmaster Hound', 268, 3, 1]],
+  legend: [['Grandstand Lion', 48, 1, 5], ['Big Top Drake', 190, 2, 2], ['Trapeze Phoenix', 330, 3, 2]],
+  mythic: [['The Fairgleam Queen', 12, 0, 7], ['The Carousel Hart', 228, 3, 7]],
+};
 
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
@@ -255,6 +263,7 @@ export const SETS = [
   { id: 'hollowmoon', name: 'Hollowmoon', code: 'HLM', creatures: build(LIST_HOLLOWMOON, 'hollowmoon') },
   { id: 'neonvale', name: 'Neonvale', code: 'NNV', creatures: build(LIST_NEONVALE, 'neonvale') },
   { id: 'papermere', name: 'Papermere', code: 'PPM', creatures: build(LIST_PAPERMERE, 'papermere') },
+  { id: 'fairgleam', name: 'Fairgleam', code: 'FGL', creatures: build(LIST_FAIRGLEAM, 'fairgleam') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -578,7 +587,26 @@ const CLOSER_PAPER = [
   ['Its halo is a ring cut from the finest paper.', 'Few have seen its halo unfold.'],
 ];
 const GRAND_PAPER = ['Every page in the library turns when it wakes.', 'The pages hold still to watch it.', 'It is seen once in a hundred books.'];
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER]};
+const OPENER_FAIR = {
+  ember: ['It glows like a lamp over the midway.', 'It smells faintly of hot cinnamon.', 'It warms its paws on a string of bulbs.'],
+  aurum: ['It shines like a brass band in the sun.', 'It follows the sound of the calliope.', 'It sparkles whenever the music starts.'],
+  grove: ['It hides in the hay behind the tents.', 'It nibbles clover at the edge of the lot.', 'It grows tall on the grass by the gate.'],
+  gale: ['It drifts over the fair like a lost balloon.', 'It rides the breeze above the big top.', 'It whistles along the rows of flags.'],
+  tide: ['It splashes in the trough behind the stalls.', 'It hums with the fountain by the carousel.', 'It leaves little puddles on the midway.'],
+  umbra: ['It naps in the shadow of the big wheel.', 'It waits behind the curtain after the show.', 'It slips between the tents when the lights go down.'],
+};
+const CLOSER_FAIR = [
+  ['Its ears pick up every cheer from the crowd.', 'Its ears droop when the music stops.'],
+  ['Its horns are tipped with little bells.', 'Its horns hold a string of tiny flags.'],
+  ['Its wings flutter like flags in the wind.', 'Its wings flash over the tent poles.'],
+  ['Its antlers are hung with paper lanterns.', 'Its antlers carry a row of tiny bulbs.'],
+  ['Its tail is as striped as a tent.', 'Its tail twirls like a baton.'],
+  ['Its crest flaps like a pennant.', 'Its crest stands up at the sound of a drum.'],
+  ['Its fins ripple like bunting in a breeze.', 'It swims through the lamplight as if it were a pond.'],
+  ['Its halo is a ring of bright bulbs.', 'Few have seen its halo light the whole fair.'],
+];
+const GRAND_FAIR = ['Every bulb on the midway turns toward it when it wakes.', 'The music stops and the whole fair holds its breath.', 'It is seen once in a hundred summers.'];
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER], fairgleam: [OPENER_FAIR, CLOSER_FAIR, GRAND_FAIR]};
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 
