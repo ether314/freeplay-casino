@@ -6394,3 +6394,12 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Checks: `landscape-check --viewports 568x320 --ids <four>`: 0 below. `--viewports 667x375 --ids <four>`: 0 below. `audit.cjs --widths 320,390 --ids <four>`: clean, exit 0. Full 568 by 320 run: 347 screens, 20 below, the same 20 as the baseline (set 1301), sideways 0; the four new routes are cleared.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the queue is empty. The next set takes a new item from the lane goal.
+
+## Set 1322 (2026-12-10): full 667 by 375 run: 17 below; Star Pair and its boost (existing games) are the two new rows; fixed (UI-O1322-1)
+- Full 667 by 375 run (349 screens): 17 below, sideways 0. The 15 in set 1309 plus starpair and starpairboost. The starpair pair was 1 px under the edge (Deal 376 px at 375).
+- Also at 568 by 320 Star Pair was already below (331 px), before this set: it was not on the list in set 1321, so the 568 result changed with the games lane's merge. Recorded: the baseline is now 22 at 568, not 20, until this fix.
+- Rule UI-O1322-1 (landscape, max-height 380 px): the board and the odds row lose their 4 px top margins; the board is at 90% zoom in this band. Measured: Deal 326 px at 568 by 320 (was 331) and 368 px or less at 667 by 375 (was 376). Tried first and kept out: the odds row on one line (three pills are wider than the panel's columns, so it still wraps) and a grid of three columns (no effect).
+- Checks: landscape-check at 568 by 320 and 667 by 375 for starpair and starpairboost: 0 below, sideways 0. Phone audit at 320 and 390 for both: clean (see the audit output). Tap sizes: the board cells measure 37 px and the bet tools 29 px, the known zoom issue (recorded in set 1307), not new.
+- Trade-off recorded: the board cells go from 42 to 37 px drawn at 568 by 320 (the zoom), so the cells are a little smaller in this size.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The next set takes a new item from the lane goal; the full 568 run needs re-measuring to confirm 20 (done at the next full run).

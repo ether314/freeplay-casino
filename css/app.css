@@ -2515,3 +2515,9 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.nimheaps, .pancakesort) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.nimheaps, .pancakesort) .bet-line > .dice-bet-tools, body .game:is(.nimheaps, .pancakesort) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1322-1: Star Pair and its boost at 667 by 375 (the full run of set 1322 had Deal 1 px under the edge: 376 px). Its board and its odds row carry 4 px top margins; in the landscape band up to 380 px high they are removed, which brings Deal to about 368 px. Check: landscape-check at 667 by 375 and 568 by 320 for both routes shows 0 below (set 1322). */
+@media (orientation: landscape) and (max-height: 380px) {
+  body .game:is(.starpair, .starpairboost) > .sp-board, body .game:is(.starpair, .starpairboost) > .ck-pays { margin-top: 0 !important; }
+  body .game:is(.starpair, .starpairboost) > .sp-board { zoom: 0.9; }
+}
