@@ -7119,3 +7119,7 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The 360 by 800 fold check after each merge. Check: the fold list written here.
 - Next: a fresh 568 by 320 sweep after the next merge (item 1).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1395 (2026-12-10): the full 568 by 320 sweep after UI-O1394-1: 375 screens, 15 below (the known stage set), sideways 0
+- The four new folds are gone. The 15 remaining are the decided set (stage art and the sins group, gem and vault, Slots, Lottery).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
