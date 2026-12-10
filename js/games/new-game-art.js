@@ -581,6 +581,21 @@ export const artThreeOfColor = () => {
   return frame('threeofcolor', ...card(38, -8, 'A', '♦'), ...card(76, 0, 'K', '♥'), ...card(114, 8, 'Q', '♦'));
 };
 
+export const artRandomWalk = () => {
+  // a number line with three steps of plus or minus one: up one, back, then down one, ending one below the start
+  const X = (k) => 100 + k * 26;
+  const path = [0, 1, 0, -1];
+  const out = [el('line', { x1: 22, y1: 100, x2: 178, y2: 100, stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-linecap': 'round' })];
+  for (let k = -3; k <= 3; k++) out.push(el('line', { x1: X(k), y1: 94, x2: X(k), y2: 106, stroke: '#d9c7ff', 'stroke-width': 2 }));
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = X(path[i]), b = X(path[i + 1]);
+    out.push(el('path', { d: `M${a} 92 Q${(a + b) / 2} 52 ${b} 92`, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  }
+  out.push(el('circle', { cx: X(0), cy: 100, r: 7, fill: PINK, stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: X(-1), cy: 100, r: 8, fill: TEAL, stroke: INK, 'stroke-width': 2 }));
+  return frame('walk', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];

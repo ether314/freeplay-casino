@@ -1072,3 +1072,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/main.js, two entries only (doublepick and doublepick-boost): art: gameArt.artDoublePick in place of lobby.artDice; js/games/new-game-art.js: a new artDoublePick (two dice on one face), inserted before artOrbitMatch (art lane queue 16). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/main.js, two entries only (threecolor and threecolor-boost): art: gameArt.artThreeOfColor in place of lobby.artFiveCard; js/games/new-game-art.js: a new artThreeOfColor (three red cards), inserted before artOrbitMatch (art lane queue 16). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (walk and walk-boost): art: gameArt.artRandomWalk in place of lobby.artLadder; js/games/new-game-art.js: a new artRandomWalk (a number line with three steps), inserted before artOrbitMatch (art lane queue 16). Layout audit clean on both at 320 and 390.
