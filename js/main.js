@@ -192,6 +192,8 @@ const GAMES = [
   { id: 'subsetsumboost', name: 'Subset Sum Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six numbers, target 10 · ten or more subsets pay 69.23× · 102% return', mod: lazy('./games/subsetsum-boost.js'), art: gameArt.artSubsetSum },
   { id: 'pairingup', name: 'Pairing Up', cat: 'table', badge: 'NEW', blurb: 'Four people, four jobs, random links · the biggest pairing pays · 96% return', mod: lazy('./games/pairingup.js'), art: gameArt.artPairingUp },
   { id: 'pairingupboost', name: 'Pairing Up Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four people, four jobs · many ways to pair everyone pays 24.42× · 102% return', mod: lazy('./games/pairingup-boost.js'), art: gameArt.artPairingUp },
+  { id: 'mirrorrun', name: 'Mirror Run', cat: 'table', badge: 'NEW', blurb: 'Seven symbols in a row · the longest run that reads the same backwards pays · 96% return', mod: lazy('./games/mirrorrun.js'), art: gameArt.artMirrorRun },
+  { id: 'mirrorrunboost', name: 'Mirror Run Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · seven symbols in a row · a whole-row mirror pays 7× · 102% return', mod: lazy('./games/mirrorrun-boost.js'), art: gameArt.artMirrorRun },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
@@ -582,6 +584,8 @@ TRACK_FOR.subsetsum = 'lounge';
 TRACK_FOR.subsetsumboost = 'lounge';
 TRACK_FOR.pairingup = 'lounge';
 TRACK_FOR.pairingupboost = 'lounge';
+TRACK_FOR.mirrorrun = 'lounge';
+TRACK_FOR.mirrorrunboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
