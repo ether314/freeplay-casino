@@ -51551,3 +51551,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1911. Vision: 1024 px group 6 (pride, greed, wrath, envy, sloth, gluttony), same three checks. Check: all three clean.
   1912. Vision: 1024 px group 7 (lust, girls, gemhd, boostdice, coinflip, hilo), same three checks. Check: all three clean.
 - Start: queue item 1910.
+
+## Set 1550 (items 1910 done: 1024 px group 5)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1910 (rouletteboost, dice, crash, crashboost, slotsboost, vaultboost, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 685 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1911. Vision: 1024 px group 6 (pride, greed, wrath, envy, sloth, gluttony), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1912. Vision: 1024 px group 7 (lust, girls, gemhd, boostdice, coinflip, hilo), same three checks. Check: all three clean.
+  1913. Vision: 1024 px group 8 (hiloboost, scratch, scratchboost, plinko, plinkoboost, mines), same three checks. Check: all three clean.
+- Start: queue item 1911.
