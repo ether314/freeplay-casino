@@ -61,6 +61,10 @@ On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem 
 ## Games lane: new game Bridge Hands and Bridge Hands Boost
 
 Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
+## UI lane: Vault Rush's win line has a dark plate at 320 px, and the selected dice mode reads darker on a phone held sideways
+
+The Vault Rush win line sat over the 3D drum art with 4.0 to 4.3:1 contrast; it has a dark plate now. The selected Roll-under button in Dice is darker in the landscape band.
+
 ## UI lane: text on a phone held sideways passes the contrast check on every screen
 
 On 844 by 390 the lobby's decorative card pictures are hidden from screen readers, the selected lobby filter has darker text, and in the landscape band Baccarat's Player zone and Sic Bo's selected bet read at the WCAG level. The rules are at the end of `css/app.css`, and the lobby's art wrappers in `js/lobby.js` are marked decorative.
