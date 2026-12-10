@@ -8,6 +8,10 @@ On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a game sc
 ## Games lane: new game Coupon Dice and Coupon Dice Boost
 
 - Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the Stadium penalty pitch loads a copy cut to its box
+
+- The pitch under the Penalty Shootout is drawn at its own size (400 by 135 at 1x, 720 by 252 at 2x) instead of a 1500 and a 3000 pixel copy stretched into a box about 395 by 133 css pixels. Each copy is now about 1.01 times its box, down from 3.8 and 4.2. The pitch lines still land on the same spots.
+
 ## Art lane: the Dice lobby tile loads a picture for its width
 
 The Dice lobby tile drew an 800 px picture up to 2.8 times its box on desktop. It now has a ladder for wider windows and one for phones, encoded with sharp colour so the detail reads at each size. The dice game's pictures are unchanged.
