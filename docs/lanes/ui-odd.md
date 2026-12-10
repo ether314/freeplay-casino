@@ -6078,3 +6078,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
   5. Return text at 568 by 320 on the reworked routes: `node tools/ui/return-text.cjs`; exits 0 needed (copy only, in the game's file, named in the commit).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vision item 1 (tap sizes at 568 by 320 on the reworked routes), then 2 to 5 in order.
+
+## Set 1291 (2026-12-10): tap sizes at 568 by 320 (Vision item 1): bet tools raised to 44 px; two recorded exceptions
+- Probe (tapsize, visible buttons in the game area under 44 px): the bet tools (½, 2×, Clear) were 38 to 44 px, and the chips 32 to 40 px wide and tall, on the reworked routes.
+- Rule UI-O1291-1: the bet tools at 44 px minimum height and width in this size (Suit Hunt, Cherry Scatter, Vault Key, Dragon Tiger, Baccarat, Cycle Count, Switch Grid, Zigzag, Pick Box). The main actions and the risk rows stay on screen (landscape check: main action below the viewport 0; sideways 0 on eight screens).
+- Recorded exceptions (not changed, with the reason): (a) the chips on Cherry Scatter, Vault Key, Dragon Tiger and Baccarat are 32 to 38 px, because their 86% scale keeps the chip row beside the tools; (b) Cycle Count's tools and chips are 40 px, because its bet panel is at 90% so its Calm/Wild row fits the fold (set 1287). Bringing either to 44 px moves the row or the chips back over the bet tools. A fix needs the bet panel laid out at full size, which is the layout change set 1287 avoided.
+- Audit at 320 and 390 clean (6 game screens and the lobby). The landscape audit has no tap-size rule, so these exceptions are recorded here.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items 2 to 5 (text widows, focus return, name and title, return text), in that order.
