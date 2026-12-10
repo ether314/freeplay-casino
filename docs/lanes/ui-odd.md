@@ -8891,6 +8891,15 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Queue for set 1521 (start item 1 next)
+1. Counter-size the 360 by 800 band's zoomed controls: in the portrait band (max-width 380, min-height 760, max-height 820, the UI-O1351-1 and UI-O1352-1 rules at css/app.css ~2576 to 2684, which zoom the games to 0.94 and 0.8), set the zoomed `.btn`, `.lt-num`, `a.back`, `.pr-rank` and `.cp2-dir` to min-height 47px (44 px after the 0.94 zoom). Check: `node tools/ui/fold-check.cjs --width 360 --height 800` per half prints no new FOLD line (Lottery excepted, decided), and `node tools/ui/tap-size.cjs --width 360 --height 800` per half counts fewer under 44 px than the set 1520 numbers (315 and 71). If folds move, revert and park under Blocked with the numbers.
+2. Small-phone census at 320 by 568, two halves (carried from set 1520 item 2).
+3. Slots and Slots Boost text at 561 by 844 after the 0.8 zoom (carried from set 1520 item 3).
+
+## Set 1520 (2026-12-10)
+- Item 1 (360 by 800 tap census, two halves): half a `under 44 px: 315` of 2663 targets; half b `under 44 px: 71` of 2279. Almost all are 41 px tall (a 44 px control zoomed 0.94 by UI-O1352-1 and UI-O1351-1 in the 360 by 800 band, so 44 times 0.94 is 41). By route, half a: lottery 50, bingo 26, diceclimb and boost 9 each, switchgrid and boost 7 each, geartrain and boost 7 each; half b: pickrank and boost 17 each, compasspick and boost 15 each, hailstoneboost 7. Cause: the zoom, which is the decided fold fix of set 1352. Not fixed in this set. Carried to set 1521 item 1 as a counter-size, with the fold check that makes it safe.
+- Set 1520 item 2 and item 3: not started, carried to set 1521.
+
 ## Queue for set 1520 (start item 1 next)
 1. Tap census at 360 by 800, two halves: `node tools/ui/tap-size.cjs --width 360 --height 800` run per half with --ids. Check: the count under 44 px by kind recorded; fix only a control's own rule.
 2. Small-phone census at 320 by 568, two halves: `node tools/ui/fold-check.cjs --width 320 --height 568` per half. Check: folds recorded by route; any new one named with its base comparison.
