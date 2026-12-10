@@ -8921,6 +8921,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (Keno at 568 by 320): carried to set 1549.
 - Item 3 (the 568 by 320 census): carried to set 1549.
 
+## Set 1549 (2026-12-10)
+- Item 1 (Keno and Keno Boost at 568 by 320): decided, no change. Folds 0 and the bet tools already 44 px; the only 54 misses are the 22 px board cells (`kn-cell`), the recorded density decision (set 1512). Evidence: tap-size by kind `54 x button.kn-cell 22x22`.
+- Item 2 PASS (Edge Walk, Roll Flip, Two Bag and boosts at zoom 1): the boosts ended at 328 px, 8 px under the fold. Probe (scratch `stack.cjs`) showed the gap of 12 px between the bet tools (ends at 272) and the big button (starts at 284) inside `.bet-line`. Change: `body .game:is(.edgewalk, .rollflip, .twobag) .bj-panel > .bet-line { row-gap: 4px; }` plus zoom 1 for the three classes (css/app.css, 330 px landscape band). After: fold-check `folds 0`, overlap-check `overlapping pairs 0`, tap-size 0 under 44 px on these six routes.
+- Group (30 routes, 568 by 320): folds 0, overlaps 0, tap-size `under 44 px: 56` (was 112; was 286 before set 1548). Landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1549.txt`).
+- Item 3 (tap census halves): carried to set 1550.
+
+## Queue for set 1550 (start item 1 next)
+1. Five Card, Triple and Wild Triple (both forms) at zoom 0.9 with 8 misses each: the same row-gap probe as set 1549 (`stack.cjs`, R=fivecard), then zoom 1 if the bottom button fits. Check: fold-check 0, overlap-check 0, tap-size under 44 px 0 on these six routes, landscape-check clean.
+2. The 56 remaining misses in the group: sort by route with `tap-size --ids <group>` and pick the next family with a row-gap or margin cause. Check: the count per route recorded, no route increased.
+3. Tap census at 568 by 320 after set 1550 items 1 and 2, halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
+
 ## Queue for set 1549 (start item 1 next)
 1. Keno and Keno Boost at 568 by 320: probe the bet-tool chain (`prchain.cjs`, R=keno), then one zoom or margin rule in the 330 px landscape band that leaves the bet tools 44 px and the Play button above the fold. Check: fold-check, overlap-check and tap-size on keno and kenoboost, 0 folds, 0 overlaps, 0 under 44 px on the bet tools.
 2. Edge Walk, Roll Flip and Two Bag at 568 by 320: the 8 px they lack at zoom 1 (boost folds): probe the stack above the Walk button (`gz.cjs` shows the primary button bottom; compare the header and track margins) and trim one margin so zoom 1 fits. Check: fold-check 0 with zoom 1 on all three families, then tap-size under 44 px drop.
