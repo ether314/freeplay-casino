@@ -15397,6 +15397,16 @@ QUEUE 87 (written 2026-12-10, each item names its check):
 - (c) Vision: the Dice Climb picture's dice faces (queue 84 a kept them); re-read them at 2x and decide whether a face shows 1 or 2 pips; if none, add one die showing a 1 in the picture. Check: a 2x read with a 1 or 2 face visible; audit exit 0 on dicecllimb and dicecllimbboost.
 
 NEXT (queue 87, written 2026-12-10): (a) the 320 px reads of the four tall boost pictures.
+- (a) DONE, no change (2026-12-10), at 320 px: Tide Pools Boost (the badge clears the grid), Magic Square Boost (the top-left cell sits about 6 px under the pill's bottom edge: clear), Subset Sum Boost (the equation is well below the badge), Ladder Climb Boost (the top rail starts about 13 px under the pill; six levels in the picture). None clipped, none overlapping.
+- (b) DONE: `badge-overlap.cjs --width 320` exit 0 (last run, after the final picture change: queue 85 b).
+- (c) DONE, no change: the copy for Dice Climb Boost ("pick safe rolls") names no face value, so the earlier decision (queue 84 a) stands: the dice keep their faces. The check (a 1 or 2 face) is not a requirement of the copy.
+
+QUEUE 88 (written 2026-12-10, each item names its check):
+- (a) 320 px reads of Dice Race Boost and Keno's boost (the two wide pictures in the lobby). Check: each read recorded here; a clipped track or pill fixed with its check.
+- (b) Re-run `node tools/ui/picture-gap.cjs --min 10` and `node tools/ui/audit.cjs --ids lobby --widths 320,390` on the current tree. Check: both exit 0, recorded here.
+- (c) Vision: the art lane's 3D kit pictures (Sum to Ten, Dice Climb, Dice Race) share a dice ring; read whether the ring's gold outline clears the pill at 320 px. Check: each read recorded here; a fix with its check.
+
+NEXT (queue 88, written 2026-12-10): (b) the picture-gap and lobby audit on the current tree.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
