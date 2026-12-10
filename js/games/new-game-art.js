@@ -1183,3 +1183,13 @@ export const artTightrope = () => {
   out.push(el('path', { d: 'M24 44 H140 M132 36 L142 44 L132 52', fill: 'none', stroke: SKY, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return frame('tightrope', ...out);
 };
+
+export const artRollingDie = () => {
+  // a die showing a 5 on top with a curved arrow for the roll and two pale trail dice behind it
+  const out = [];
+  [[24, 86, 0.35], [58, 70, 0.55]].forEach(([x, y, o]) => out.push(el('rect', { x, y, width: 34, height: 34, rx: 8, fill: '#fffdf6', stroke: INK, 'stroke-width': 2.5, opacity: o })));
+  out.push(el('rect', { x: 104, y: 44, width: 60, height: 60, rx: 12, fill: '#fffdf6', stroke: INK, 'stroke-width': 3 }));
+  [[120, 60], [148, 60], [134, 74], [120, 88], [148, 88]].forEach(([cx, cy]) => out.push(el('circle', { cx, cy, r: 5.5, fill: INK })));
+  out.push(el('path', { d: 'M30 56 Q70 22 104 40 M96 28 L106 41 L92 46', fill: 'none', stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('rolldie', ...out);
+};
