@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip foil packs, step one: paint each tier's label with GIMP (tools/assets/packrip/gimp/pack-art.scm).
 
-    python3 tools/assets/packrip/pack_art.py RAWDIR OUTDIR [--tiers sprout,ember,prism] [--mascots 0,74,78] [--set starfall|frostveil|tidepool|cindervale|cloudreach]
+    python3 tools/assets/packrip/pack_art.py RAWDIR OUTDIR [--tiers sprout,ember,prism] [--mascots 0,74,78] [--set starfall|frostveil|tidepool|cindervale|cloudreach|gearwick]
 
 RAWDIR holds the Blender creature renders (NN.png); OUTDIR gets label-<tier>.png (1024 by 1600). Step two is packs.py (Blender).
 """
@@ -38,6 +38,11 @@ CLOUDREACH = {
     "ember": ("CLOUDREACH", "EMBER PACK", "5 CARDS", (150, 52, 98), (255, 164, 150), (255, 240, 224), (255, 220, 150)),
     "prism": ("CLOUDREACH", "PRISM PACK", "5 CARDS", (62, 44, 160), (170, 150, 255), (246, 238, 255), (255, 226, 250)),
 }
+GEARWICK = {
+    "sprout": ("GEARWICK", "SPROUT PACK", "5 CARDS", (40, 26, 6), (170, 120, 40), (255, 236, 170), (255, 214, 120)),
+    "ember": ("GEARWICK", "EMBER PACK", "5 CARDS", (50, 16, 12), (190, 96, 70), (255, 214, 190), (255, 170, 120)),
+    "prism": ("GEARWICK", "PRISM PACK", "5 CARDS", (6, 40, 40), (36, 150, 132), (200, 250, 235), (170, 255, 230)),
+}
 STARFALL = {
     "sprout": ("STARFALL", "SPROUT PACK", "5 CARDS", (2, 10, 40), (14, 62, 138), (150, 215, 255), (150, 240, 230)),
     "ember": ("STARFALL", "EMBER PACK", "5 CARDS", (30, 6, 42), (130, 34, 122), (255, 182, 204), (255, 160, 120)),
@@ -49,10 +54,10 @@ def main():
     a = sys.argv[1:]
     raw, out = a[0], a[1]
     setid = a[a.index("--set") + 1] if "--set" in a else "glowfen"
-    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH}[setid]
-    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky"}.get(setid, "")
+    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK}[setid]
+    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear"}.get(setid, "")
     tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
-    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else {"glowfen": [0, 74, 78], "starfall": [3, 48, 52], "frostveil": [0, 40, 43], "tidepool": [0, 40, 43], "cindervale": [0, 40, 43], "cloudreach": [10, 40, 43]}[setid]
+    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else {"glowfen": [0, 74, 78], "starfall": [3, 48, 52], "frostveil": [0, 40, 43], "tidepool": [0, 40, 43], "cindervale": [0, 40, 43], "cloudreach": [10, 40, 43], "gearwick": [3, 40, 43]}[setid]
     os.makedirs(out, exist_ok=True)
     jobs = []
     for i, t in enumerate(tiers):

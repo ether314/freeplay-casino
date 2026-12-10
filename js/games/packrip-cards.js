@@ -133,6 +133,15 @@ const LIST_CLOUDREACH = {
   mythic: [['The Cloudreach Queen', 205, 1, 7], ['The Skyglass Crown Hart', 275, 3, 7]],
 };
 
+const LIST_GEARWICK = {
+  common: [['Tickit', 118, 0, 0], ['Cogling', 118, 2, 4], ['Sprocket', 214, 0, 0], ['Windup', 214, 3, 2], ['Gearpup', 14, 0, 4], ['Rivetkit', 46, 2, 0], ['Springlet', 46, 3, 5], ['Boltmouse', 20, 0, 0], ['Pendulet', 182, 1, 0], ['Tinwhisk', 182, 2, 4], ['Cogkit', 20, 3, 2], ['Brasspip', 46, 0, 5], ['Clickit', 46, 2, 5], ['Whirligig', 280, 2, 0], ['Bobbin', 14, 3, 6]],
+  uncommon: [['Gear Fox', 46, 1, 0], ['Tick Tock Cat', 46, 1, 4], ['Spring Hare', 280, 1, 0], ['Copper Wren', 14, 0, 2], ['Brass Finch', 118, 0, 5], ['Piston Seal', 118, 3, 6], ['Piston Frog', 214, 0, 6], ['Clockwork Owl', 214, 0, 2], ['Valve Newt', 14, 3, 4], ['Rivet Moth', 46, 0, 2], ['Winder Pup', 46, 0, 0], ['Cuckoo Lamb', 20, 2, 1]],
+  rare: [['Boiler Stag', 14, 1, 3], ['Chrono Lynx', 46, 2, 0], ['Cog Ram', 46, 2, 1], ['Pendulum Bat', 20, 1, 2], ['Steam Drake', 182, 3, 1], ['Dial Wolf', 182, 2, 0], ['Flywheel Ray', 20, 2, 6], ['Anvil Boar', 46, 4, 1]],
+  epic: [['Tempo Bull', 14, 2, 1], ['Escapement Roc', 46, 1, 2], ['Mainspring Hart', 46, 3, 3], ['Gearwork Wyrm', 20, 0, 4], ['Brasswing Salamander', 182, 3, 4]],
+  legend: [['Chrono Lion', 46, 2, 5], ['Boilerheart Drake', 14, 3, 1], ['Tickwing Phoenix', 182, 1, 2]],
+  mythic: [['The Gearwick Queen', 46, 1, 7], ['The Grand Clockwork Hart', 182, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -148,6 +157,7 @@ export const SETS = [
   { id: 'tidepool', name: 'Tidepool', code: 'TDP', creatures: build(LIST_TIDEPOOL, 'tidepool') },
   { id: 'cindervale', name: 'Cindervale', code: 'CDV', creatures: build(LIST_CINDERVALE, 'cindervale') },
   { id: 'cloudreach', name: 'Cloudreach', code: 'CLR', creatures: build(LIST_CLOUDREACH, 'cloudreach') },
+  { id: 'gearwick', name: 'Gearwick', code: 'GWK', creatures: build(LIST_GEARWICK, 'gearwick') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -280,8 +290,27 @@ const CLOSER_CLOUD = [
   ['Its halo glows like the sun through a cloud.', 'Few have seen its halo flare.'],
 ];
 const GRAND_CLOUD = ['The whole sky goes quiet when it passes.', 'Every cloud parts to let it through.', 'Its song is heard once in a thousand sunrises.'];
+const OPENER_GEAR = {
+  ember: ['It runs hot on a boiler of glowing coals.', 'Steam hisses from its copper seams.', 'Its little furnace glows through the vents.'],
+  aurum: ['It polishes its brass every morning.', 'It ticks in time with the town clock.', 'Its gears are gilded and never rust.'],
+  grove: ['It keeps a tiny garden in its gear box.', 'Ivy winds through its springs.', 'It oils its joints with morning dew.'],
+  gale: ['It whirs like a windmill in a breeze.', 'Its fans spin up before a storm.', 'It spins its tail like a propeller.'],
+  tide: ['It drips and ticks like a water clock.', 'It sloshes with every step.', 'It runs on a trickle of clear water.'],
+  umbra: ['It winds itself down at dusk.', 'It ticks softly in the dark.', 'It hums to itself in the quiet workshop.'],
+};
+const CLOSER_GEAR = [
+  ['Its ears are two little brass bells.', 'Its ears pivot on tiny hinges.'],
+  ['Its horns are twisted springs.', 'Its horns unwind with a soft ping.'],
+  ['Its wings are fans of thin copper.', 'Its wings flap in perfect time.'],
+  ['Its antlers are branching pipes.', 'Steam curls from its antler tips.'],
+  ['Its tail is a coiled mainspring.', 'Its tail ticks as it wags.'],
+  ['Its crest is a row of tiny cogs.', 'Its crest spins when it is happy.'],
+  ['Its fins are polished fans.', 'It swims through the air on whirring fins.'],
+  ['Its halo is a spinning ring of gears.', 'Few have seen its halo chime.'],
+];
+const GRAND_GEAR = ['Every clock in the town strikes at once.', 'The whole workshop falls silent when it wakes.', 'Its first tick is heard once in a hundred years.'];
 // each set's lore tables: [openers by element, closers by feature, grand lines for Legend and Mythic]
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD] };
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR] };
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 

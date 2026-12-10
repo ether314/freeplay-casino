@@ -759,6 +759,79 @@ def cinder_props(c, rng, fit):
     return props
 
 
+def cog_mesh(name, center, outer, root, teeth, thick, mat, rot=None, hole=0.0):
+    """A toothed wheel standing in the x-z plane (facing the camera): `outer` is the tooth tip radius, `root` the radius between the teeth, `hole` an inner radius (0 for a solid wheel)."""
+    bm = bmesh.new()
+    n = teeth * 4
+    ring = []
+    for t in range(teeth):
+        a0 = t * 2 * math.pi / teeth
+        step = 2 * math.pi / teeth
+        for k, (da, r) in enumerate(((0.0, root), (0.18, outer), (0.50, outer), (0.68, root))):
+            ring.append((a0 + da * step, r))
+    top = [bm.verts.new((math.cos(a) * r, -thick, math.sin(a) * r)) for a, r in ring]
+    bot = [bm.verts.new((math.cos(a) * r, thick, math.sin(a) * r)) for a, r in ring]
+    if hole > 0:
+        itop = [bm.verts.new((math.cos(a) * hole, -thick, math.sin(a) * hole)) for a, _ in ring]
+        ibot = [bm.verts.new((math.cos(a) * hole, thick, math.sin(a) * hole)) for a, _ in ring]
+    else:
+        ctop = bm.verts.new((0, -thick * 1.2, 0))
+        cbot = bm.verts.new((0, thick * 1.2, 0))
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((top[i], top[j], bot[j], bot[i]))
+        if hole > 0:
+            bm.faces.new((top[i], top[j], itop[j], itop[i]))
+            bm.faces.new((bot[j], bot[i], ibot[i], ibot[j]))
+            bm.faces.new((itop[j], itop[i], ibot[i], ibot[j]))
+        else:
+            bm.faces.new((top[i], top[j], ctop))
+            bm.faces.new((bot[j], bot[i], cbot))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.transform(bm, matrix=xform(center, (1, 1, 1), rot), verts=bm.verts)
+    return to_obj(name, bm, mat, smooth=False)
+
+
+def gear_props(c, rng, fit):
+    """Gearwick's props: brass, copper and steel cogs, puffs of steam, gold sparks and bolts, and from Epic a big ring of teeth behind the creature."""
+    hw, z0, z1 = fit
+    props = []
+    metals = [(42, 0.72, 0.50), (22, 0.70, 0.46), (200, 0.12, 0.70), (46, 0.85, 0.58)]  # brass, copper, steel, bright gold
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.6, 1.25)
+        if i % 3 == 0:  # a cog, brass, copper or steel, turned a little off square
+            h, sat, lum = metals[rng.randrange(0, 4)]
+            m = principled("cog", hsl(h, sat, lum), rough=0.32, metal=1.0, emit=hsl(h, sat, lum * 0.9), estr=0.55)
+            teeth = rng.choice((8, 10, 12))
+            r = 0.3 * s
+            props.append(cog_mesh("cog", P, r, r * 0.78, teeth, 0.03 * s, m, rot_euler(rng.uniform(-0.5, 0.5), 0, rng.uniform(0, 3)), hole=r * 0.3))
+        elif i % 3 == 1:  # a puff of steam: three soft spheres
+            m = principled("steam", (0.93, 0.93, 0.95, 1), rough=0.9, emit=(0.8, 0.82, 0.88, 1), estr=0.3)
+            for dx, dz, k in ((0.0, 0.0, 1.0), (0.12, 0.05, 0.75), (-0.1, 0.09, 0.6)):
+                r = 0.13 * s * k
+                props.append(ell("steam", P + Vector((dx * s, 0, dz * s)), (r, r, r), m, seg=12, rings=8))
+        else:  # a gold spark
+            props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.uniform(38, 50), 1.0, 0.68), 8.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    for i in range(14 + c["rarity"] * 6):  # tiny gold bolts and rivets
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        r = rng.uniform(0.016, 0.04)
+        props.append(ell("bolt", P, (r, r, r), emissive("bolt", hsl(rng.uniform(36, 48), 0.9, 0.7), 10.0), seg=8, rings=6))
+    if c["rarity"] >= 3:  # a big ring of teeth behind the creature, a wheel of a great clock
+        m = principled("bigcog", hsl(42, 0.75, 0.46), rough=0.3, metal=1.0, emit=hsl(42, 0.8, 0.5), estr=0.9)
+        props.append(cog_mesh("bigcog", Vector((0, 0.9, 0.95)), 1.85, 1.62, 16, 0.025, m, hole=1.52))
+        if c["rarity"] >= 5:
+            m2 = principled("bigcog2", hsl(22, 0.7, 0.5), rough=0.3, metal=1.0, emit=hsl(22, 0.8, 0.5), estr=0.9)
+            props.append(cog_mesh("bigcog2", Vector((0, 0.95, 0.95)), 2.35, 2.12, 20, 0.02, m2, hole=2.0))
+    return props
+
+
 def cloud_props(c, rng, fit):
     """Cloudreach's props: puffs of cloud, sun-gold sparkles, drifting feathers and, from Epic, a stack of thin rainbow rings."""
     hw, z0, z1 = fit
@@ -814,6 +887,8 @@ def spawn_props(c, rng, fit):
         return cinder_props(c, rng, fit)
     if c.get("set") == "cloudreach":
         return cloud_props(c, rng, fit)
+    if c.get("set") == "gearwick":
+        return gear_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit

@@ -212,6 +212,107 @@
                 (loop (+ k 1))))))
     (plug-in-gauss RUN-NONINTERACTIVE image lv 1.0 1.0 0)))
 
+; Gearwick: a brass workshop. A bronze wall, big dim cogs turning behind the creature, a clock face (a ring with hour ticks, and hands from Epic), pipes with
+; wisps of steam, a riveted floor with a brass rail, gold sparks, and a glow in the card's element color so every element keeps its own tint.
+; A cog may run off the canvas: GIMP clips the polygon selection to the image.
+(define (cog-pts W H cx cy outer root teeth rot)
+  (let ((step (/ 6.283185 teeth)))
+    (let loop ((t 0) (acc '()))
+      (if (>= t teeth)
+          (reverse acc)
+          (loop (+ t 1)
+                (let add ((ds '((0.0 . 0) (0.18 . 1) (0.5 . 1) (0.68 . 0))) (acc acc))
+                  (if (null? ds)
+                      acc
+                      (let* ((a (+ rot (* step (+ t (car (car ds)))))) (rr (if (= (cdr (car ds)) 1) outer root)))
+                        (add (cdr ds) (cons (+ cy (* rr (sin a))) (cons (+ cx (* rr (cos a))) acc)))))))))))
+
+(define (fill-cog image layer W H cx cy outer root teeth rot hole color)
+  (gimp-context-set-foreground color)
+  (let ((pts (cog-pts W H cx cy outer root teeth rot)))
+    (gimp-image-select-polygon image CHANNEL-OP-REPLACE (length pts) (list->vector pts))
+    (if (and (> hole 0) (> cx hole) (> cy hole) (< (+ cx hole) W) (< (+ cy hole) H))
+        (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx hole) (- cy hole) (* 2 hole) (* 2 hole)))
+    (gimp-edit-fill layer FILL-FOREGROUND)
+    (gimp-selection-none image)))
+
+(define (gear-works image W H rarity r light glow)
+  (define u (/ W 768.0))
+  (let ((wl (new-layer image "works" W H LAYER-MODE-NORMAL 66)))
+    (gimp-context-set-foreground '(22 14 8))
+    (gimp-context-set-background '(112 72 32))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-edit-blend wl BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.05) (* W 0.5) (* H 0.9)))
+  ; the element's glow behind the creature
+  (let ((tg (new-layer image "elementglow" W H LAYER-MODE-SCREEN 46)))
+    (fill-ellipse image tg (* W 0.5) (* H 0.46) (* W 0.4) (* H 0.32) glow (* W 0.12)))
+  ; big cogs turning behind, dim bronze with a darker rim ring
+  (let ((cg (new-layer image "cogs" W H LAYER-MODE-NORMAL 92)))
+    (fill-cog image cg W H (* W 0.1) (* H 0.3) (* W 0.3) (* W 0.26) 14 0.2 (* W 0.07) '(150 98 42))
+    (fill-cog image cg W H (* W 0.92) (* H 0.2) (* W 0.27) (* W 0.235) 12 0.5 (* W 0.06) '(138 90 38))
+    (fill-cog image cg W H (* W 0.55) (* H 0.02) (* W 0.2) (* W 0.175) 10 0.9 (* W 0.05) '(128 82 36))
+    (if (>= rarity 2)
+        (begin
+          (fill-cog image cg W H (* W 0.9) (* H 0.66) (* W 0.2) (* W 0.175) 10 0.1 (* W 0.045) '(142 92 40))
+          (fill-cog image cg W H (* W 0.06) (* H 0.74) (* W 0.17) (* W 0.148) 9 0.4 (* W 0.04) '(130 84 36))))
+    (plug-in-gauss RUN-NONINTERACTIVE image cg 1.2 1.2 0))
+  (let ((cr (new-layer image "cograms" W H LAYER-MODE-SCREEN 50)))
+    (fill-cog image cr W H (* W 0.1) (* H 0.3) (* W 0.3) (* W 0.26) 14 0.2 (* W 0.285) '(255 214 130))
+    (plug-in-gauss RUN-NONINTERACTIVE image cr 2.0 2.0 0))
+  ; the clock face behind the creature: a ring of brass, twelve hour ticks, hands from Epic
+  (let ((ck (new-layer image "clockface" W H LAYER-MODE-SCREEN (min 100 (+ 52 (* 5 rarity))))) (cx (* W 0.5)) (cy (* H 0.43)) (R (* W 0.36)))
+    (gimp-context-set-foreground '(255 218 140))
+    (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx R) (- cy R) (* 2 R) (* 2 R))
+    (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx R (* u -5)) (- cy R (* u -5)) (- (* 2 R) (* u 10)) (- (* 2 R) (* u 10)))
+    (gimp-edit-fill ck FILL-FOREGROUND)
+    (gimp-selection-none image)
+    (let loop ((k 0))
+      (if (< k 12)
+          (let* ((a (* k 0.5235988)) (r1 (* R (if (= 0 (modulo k 3)) 0.84 0.9))) (r2 (* R 0.97)) (w (* u (if (= 0 (modulo k 3)) 5 3)))
+                 (ca (cos a)) (sa (sin a)))
+            (fill-poly image ck (list (- (+ cx (* r1 sa)) (* w ca)) (+ (- cy (* r1 ca)) (* w sa)) (+ (+ cx (* r1 sa)) (* w ca)) (- (- cy (* r1 ca)) (* w sa))
+                                      (+ (+ cx (* r2 sa)) (* w ca)) (- (- cy (* r2 ca)) (* w sa)) (- (+ cx (* r2 sa)) (* w ca)) (+ (- cy (* r2 ca)) (* w sa))) '(255 218 140))
+            (loop (+ k 1)))))
+    (if (>= rarity 3)
+        (begin
+          (fill-poly image ck (list (- cx (* u 4)) cy (+ cx (* u 4)) cy (+ cx (* u 2)) (- cy (* R 0.62)) (- cx (* u 2)) (- cy (* R 0.62))) '(255 218 140))
+          (fill-poly image ck (list cx (- cy (* u 4)) cx (+ cy (* u 4)) (+ cx (* R 0.46)) (+ cy (* u 3)) (+ cx (* R 0.46)) (- cy (* u 3))) '(255 218 140))))
+    (plug-in-gauss RUN-NONINTERACTIVE image ck 0.8 0.8 0))
+  ; pipes across the top and down the left, riveted
+  (let ((pp (new-layer image "pipes" W H LAYER-MODE-NORMAL 86)))
+    (fill-poly image pp (list 0 (* H 0.105) W (* H 0.105) W (* H 0.15) 0 (* H 0.15)) '(92 58 26))
+    (fill-poly image pp (list 0 (* H 0.112) W (* H 0.112) W (* H 0.122) 0 (* H 0.122)) '(206 150 70))
+    (fill-poly image pp (list (* W 0.04) (* H 0.15) (* W 0.09) (* H 0.15) (* W 0.09) (* H 0.72) (* W 0.04) (* H 0.72)) '(84 52 24))
+    (fill-poly image pp (list (* W 0.046) (* H 0.15) (* W 0.054) (* H 0.15) (* W 0.054) (* H 0.72) (* W 0.046) (* H 0.72)) '(196 142 64))
+    (let loop ((k 0))
+      (if (< k 9)
+          (begin
+            (fill-ellipse image pp (* W (+ 0.08 (* k 0.115))) (* H 0.1275) (* u 4.5) (* u 4.5) '(226 178 96) 0)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image pp 0.7 0.7 0))
+  ; steam from the pipe joints
+  (let ((sm (new-layer image "steam" W H LAYER-MODE-NORMAL 22)))
+    (let loop ((k 0))
+      (if (< k 8)
+          (let* ((x (between r (* W 0.08) (* W 0.92))) (y (between r (* H 0.14) (* H 0.34))) (rx (between r (* W 0.05) (* W 0.12))))
+            (fill-ellipse image sm x y rx (* rx 0.7) '(235 230 222) (* W 0.04))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image sm (* W 0.03) (* W 0.03) 0))
+  ; the floor: riveted plate with a brass rail
+  (let ((fl (new-layer image "plate" W H LAYER-MODE-NORMAL 96)))
+    (fill-ellipse image fl (* W 0.5) (* H 1.02) (* W 0.82) (* H 0.2) '(66 40 20) (* W 0.03)))
+  (let ((rl (new-layer image "rail" W H LAYER-MODE-SCREEN 70)))
+    (fill-ellipse image rl (* W 0.5) (* H 0.935) (* W 0.6) (* H 0.012) '(214 160 74) (* W 0.012))
+    (plug-in-gauss RUN-NONINTERACTIVE image rl 0.8 0.8 0))
+  ; gold sparks in the air
+  (let ((sp (new-layer image "sparks" W H LAYER-MODE-SCREEN 100)))
+    (let loop ((k 0))
+      (if (< k (+ 34 (* 9 rarity)))
+          (let* ((rad (max 1.2 (* u (between r 1.0 3.6)))) (x (between r (+ rad 4) (- W rad 4))) (y (between r (+ rad 4) (* H 0.88))))
+            (fill-ellipse image sp x y rad rad (list 255 (ri (between r 170 225)) (ri (between r 70 130))) 0)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image sp 0.6 0.6 0)))
+
 ; Cloudreach: a bright sky tinted by the card's element (the palette's light color at the top, nearly white at the horizon), a low sun, a bank of cloud to stand on,
 ; high puffs, birds from Uncommon, floating islands from Uncommon and a rainbow arch from Epic. Every shape is wholly inside the canvas or is clipped by its selection.
 ; arch: the rainbow's outer radius as a fraction of W; archy: its centre's height as a fraction of H; bankshift: how far up (a fraction of H) the cloud bank sits.
@@ -355,6 +456,7 @@
     (if (equal? theme "deep") (deep-sea image W H rarity r light glow))
     (if (equal? theme "cinder") (cinder-land image W H rarity r light glow))
     (if (equal? theme "sky") (sky-land image W H rarity r dark mid light glow 0.5 0.8 0.0))
+    (if (equal? theme "gear") (gear-works image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
     (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN 55)))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
@@ -384,7 +486,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -395,7 +497,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
