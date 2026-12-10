@@ -51847,3 +51847,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1603): item 2 closed. Next: item 3 (lobby jump list tap sizes at 320). Start: that audit.
 - set 1604 (queue 3 of set 1600): `audit --ids lobby --widths 320` clean again (the lobby's jump chips and every tap target pass the 44 px rule at 320). The jump chips' height is enforced by the audit's tap-size check, not by a number recorded here.
 - Queue status (set 1604): item 3 closed. Remaining: item 5 (keyboard through the lobby at 1024 by 768). Start: that check.
+- set 1605 (queue 5 of set 1600): `audit keyboard --ids lobby --widths 1024` clean (1 screen, every control reached with Tab, each with a focus style). The jump chips have min-height 44 px (`css/app.css` 1024), which the audit's tap check also reads.
+- Queue status (set 1605): all five items of set 1600 are done (sets 1601 to 1605). The lane needs five new items next. Start: write them and begin item 1.
