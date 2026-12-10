@@ -1,3 +1,7 @@
+## Art lane: the Catch lobby tile and game stage load pictures for their size
+
+The Catch lobby tile drew a 720 px picture up to 2.6 times its box, and the game stage drew 800 to 2400 px copies. The tile now has a ladder for wider windows and one for phones, and the stage has its own ladder for the 624 px stage. Old copies are removed.
+
 ## Art lane: the Keno lobby tile loads a picture for its width
 
 The Keno lobby tile drew a 640 to 1200 px picture up to 2.7 times its box on some windows. Phones (up to 600px wide) and wider windows now each have their own ladder of sixteen copies, so the picture follows the tile's width.
