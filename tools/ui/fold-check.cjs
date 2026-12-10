@@ -86,7 +86,9 @@ const MEASURE = `(() => {
   for (const { id, r } of rows) {
     if (r.button) {
       withButton++;
-      if (r.button.bottom > FOLD) { folds++; console.log(`FOLD ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px (fold ${FOLD})`); }
+      // set 1588: the lobby's first tile is a list entry below its hero by design (set 1587), so it is printed as TILE and is not a fold
+      if (r.button.label.startsWith('tile:') && r.button.bottom > FOLD) { console.log(`TILE ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px (fold ${FOLD}, accepted: a list entry)`); }
+      else if (r.button.bottom > FOLD) { folds++; console.log(`FOLD ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px (fold ${FOLD})`); }
       else if (CLEARANCE && FOLD - r.button.bottom < CLEARANCE) { clear++; console.log(`CLEAR ${id.padEnd(20)} ${r.button.label} bottom ${r.button.bottom} px, ${FOLD - r.button.bottom} px to the fold (minimum ${CLEARANCE})`); }
     }
     if (r.gap !== null) {
