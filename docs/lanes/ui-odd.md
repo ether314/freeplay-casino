@@ -8753,6 +8753,19 @@ The queue has no unblocked item. Five new items, each with its check:
 4. The clip census at 1024 by 600 (two halves) after the generic rule. Check: 0 clipped routes.
 5. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button at least 44 px wide.
 
+## Set 1498 (2026-12-10): the phone bar, the tablet band edges and the landscape sweeps (all as recorded)
+- 390 by 844 fold census, two halves: 0 folds (198 + 198).
+- 900 by 700 fold census, two halves: 0 folds. 1100 by 600 fold census, two halves: 0 folds.
+- Landscape 844 by 390 and 667 by 375 on the card family, Lottery and the four slot machines (21 screens): only Lottery's Draw below the viewport (663 and 673 px), the decided set. The tablet rules do not reach these widths (below 900).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1499 (five items from the Vision list; start item 1 next)
+1. Tap sizes on the tablet band (900 by 600, tap-size.cjs, two halves, after the generic rule). Check: the count under 44 px recorded; a fix only where a control's own rule causes it.
+2. 412 by 915 fold census on the current tree (two halves). Check: Lottery the only fold (set 1487).
+3. Overlap census at 1100 by 600 (two halves). Check: 0 pairs.
+4. Clip census at 1024 by 600 (two halves). Check: 0 clipped routes.
+5. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under (arctrial.cjs in the scratchpad). Check: 0 overlapping sort pairs and every sort button 44 px or wider.
+
 ## Vision list (refreshed after set 1493, superseded by the list above)
 1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
 2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.
