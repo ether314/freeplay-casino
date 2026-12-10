@@ -13,7 +13,7 @@ A family (FAMILIES, read from tools/assets/backdrop-boxes.json and the PNG maste
 aspect, and for each rule (the selector text before ` {` on its line in css/scene.css) the widest width its `cover` background is drawn at, measured by tools/playtest/backdrop-boxes.cjs over every
 route and nine window widths (and by hand at the widths between 481 and 598 px for the lobby tile): a `cover` background draws as wide as max(box width, box height over the picture's aspect), so a
 tall box draws it much wider than the box. A rule whose background is not `cover` (bg-pitch's pitch, bg-track's lane) is left out and keeps its pair. Re-run the probe (`MERGE=1 ...`, see its header)
-when a layout changes.
+when a layout changes; `VERIFY=1 node tools/playtest/backdrop-boxes.cjs` (35 seconds, part of tools/lane/art-checks.sh) says when it has to be.
 
 Usage (from the repo root; needs Pillow with WebP support and numpy):
     python3 tools/assets/backdrop-ladders.py dice            # prints the plan: each copy's quality, bytes and reading, and each rule's list (nothing is written)
@@ -112,7 +112,7 @@ def load_families():
             out[name] = {'master': os.path.relpath(path, ROOT), 'aspect': v['aspect'], 'rules': rules}
     for name, sels in DROP.items():
         for sel in sels:
-            out[name]['rules'].pop(sel, None)
+            out.get(name, {'rules': {}})['rules'].pop(sel, None)
     for name in [n for n, f in out.items() if not f['rules'] and n not in OVERRIDES]:
         del out[name]
     for name, o in OVERRIDES.items():
