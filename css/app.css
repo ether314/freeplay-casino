@@ -2693,5 +2693,10 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 /* UI-set-1722-1: the slot cabinet's side-by-side landscape layout (set 1720) also applies to a phone held sideways 331 to 430 px tall (667 by 375 and 844 by 390), where SPIN sat 500 to 550 px below the fold. Reels and HUD scale up from the 320 px size. */
 @media (orientation: landscape) and (min-height: 331px) and (max-height: 430px) { body .stage { padding: 6px 10px; } body .stage .cabinet { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px; align-items: start; } body .stage .cabinet > .plaque { grid-column: 1; grid-row: 1; zoom: 0.6; justify-self: center; } body .stage .cabinet > .frame { grid-column: 1; grid-row: 2; zoom: 0.62; } body .stage .cabinet > .win-lines { grid-column: 1; grid-row: 3; } body .stage .cabinet > .pm-tools { grid-column: 2; grid-row: 1; zoom: 0.8; } body .stage .cabinet > .hud { grid-column: 2; grid-row: 2; zoom: 0.8; } body .stage .cabinet > .hud > .hud-cell.bet { grid-column: 1 / -1; } }
 
+/* UI-O1409-1: Pack Rip's set rack at 568 by 320 (cross-lane change for the games lane's packrip.css, third attempt on the Blocked item from set 1379, with the cause measured in set 1409): the rack is 232 px tall and centred on the pack stage, which is 143 px tall, so the rack runs 45 px above the stage (into the tier cards) and 45 px below it (over the hint). The stage takes a minimum height of 240 px in the short landscape band, so the rack sits inside it. The page scrolls below the stage as it already does; the Rip action stays where it is in the flow. */
+@media (orientation: landscape) and (max-height: 430px) {
+  body .game.packrip .pr-stage { min-height: 240px; }
+}
+
 /* UI-1724-2: Gem Rush Boost's stage is orange (rgb 205, 105, 55, scene.css). The gold focus ring measured 2.83:1 against it (WCAG 1.4.11 needs 3:1), on Turbo, Auto spins, the bet steppers and SPIN. White measures 3.7:1. Checked by tools/ui/focus-contrast.cjs. */
 .stage.machine-gem-rush.boost :focus-visible { outline-color: #fff; }
