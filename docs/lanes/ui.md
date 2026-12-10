@@ -53997,9 +53997,9 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 - Set 1832 closed.
 
 ## Set 1833: the Gem HD header, and the 561 band's last checks (queue)
-1. (open) Gem HD's header return with a 10 px saving: the header's Paytable button and the return text share one row at 390 (the return text moves to the title's line, the title is hidden at this width already), only for `.machine-gem-rush-hd`. Check: `fold-check --ids gemhd --width 390 --height 844` 0 folds with the line, `overlap --root .game-head --ids gemhd --widths 390` exit 0, and `return-text --lobby` lists no NO RETURN line.
+1. DONE: Gem HD's header shows "101% return" on the title row at phone width. UI-1833-1 (`css/app.css`, end of file): `.game:has(.machine-gem-rush-hd) .game-head > .small` keeps the return beside the back link and Paytable (max-width 560) instead of its own row. The line is back in `js/games/gem-hd.js` (`returnPct: 101`). Checks: header 44 px tall at 390 (one row, was 66); `fold-check --ids gemhd --width 390 --height 844`: 0 folds with the line; `overlap --root .game-head --ids gemhd --widths 390,320`: 0 of 2; `audit --ids gemhd,gem3d --widths 320,390` exit 0; `return-text --lobby`: no NO RETURN and no MISMATCH line. Original item: Gem HD's header return with a 10 px saving: the header's Paytable button and the return text share one row at 390 (the return text moves to the title's line, the title is hidden at this width already), only for `.machine-gem-rush-hd`. Check: `fold-check --ids gemhd --width 390 --height 844` 0 folds with the line, `overlap --root .game-head --ids gemhd --widths 390` exit 0, and `return-text --lobby` lists no NO RETURN line.
 2. (open) `text-widows.cjs --ids lobby --widths 561` exit 0.
 3. (open) `landscape-check.cjs` rerun after set 1830: the main-action count stays at 7 or fewer, with sideways scroll 0.
 4. (open) `audit.cjs contrast --dialogs --widths 390 --height 844` exit 0 (the dialogs at phone height).
 5. (open) `tap-gap.cjs --width 561 --height 900` after set 1830: the count is recorded; it should be the roulette 286 again, with no new pairs.
-- Queue status: set 1833 written; item 1 next.
+- Queue status: item 1 done; items 2 to 5 next.
