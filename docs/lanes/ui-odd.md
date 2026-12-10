@@ -8531,6 +8531,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - DECISION: 375 by 667 is the old small-phone portrait (outside the committed bars 390 by 844 and 412 by 915, and the secondary 360 by 800). The same card family already scrolls at 360 by 640 (set 1477). Not changed: closing 11 folds here needs a stack change in each card's template (css/bridgehands.css and the card games' files, games lane), not an app.css tweak. Recorded for the games lane in docs/lanes/cross-lane.md if it is ever wanted.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1482 (2026-12-10): Vision 9 and 10 measured (both clean)
+- Vision 9, the lobby audit at 360 by 800 (audit.cjs --widths 360 --ids lobby): clean.
+- Vision 10, focus return at 360 by 800 on Rope Knots Boost (focus-return.cjs): 2 dialogs opened and closed by Escape, 0 not opened, 0 focus lost.
+- Still open in the Vision list: item 8 (the Lottery zoom at 360 by 800, a measured table at zoom 1.0 against 0.94). Next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (after set 1477, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
