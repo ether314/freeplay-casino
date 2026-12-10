@@ -1,3 +1,14 @@
+## Art lane: Horse Race lanes show mown turf stripes
+
+The six Horse Race lanes were flat green bars. The turf picture now has soft light and dark mown bands across the track and a gentle shade along the top edge, so the lanes look like grass. The start line, the checkered finish, the horses and their numbers are unchanged.
+
+## Art lane: Scratch Card shows its gold foil before you buy a card
+
+Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Roulette stays inside the screen at 667 by 375
+
+The landscape two-column layout for Roulette and Roulette Boost now starts at 760px wide. At 667 by 375 the table (495px) and the bet panel (452px) cannot share the screen, so the page scrolled 123px sideways; that screen keeps its earlier layout.
 ## Art lane: the lobby tiles on a 360 px phone at 125 percent read sharper
 
 On a phone about 360 px wide set to 125 percent, the Gem Breaker and Mines lobby tiles now use whole-picture copies sized for that tile (540 and 640 pixels), which read 41.7 dB or better and 42 or better respectively, where the old copies read 41.7 and 39.1. Phones on either side of that width keep their copies.
