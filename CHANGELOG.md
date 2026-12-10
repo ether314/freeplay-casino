@@ -1,3 +1,7 @@
+## Art lane: the Gem Breaker lobby tile's 2x copy is a whole, smaller picture
+
+On a double-density screen the Gem Breaker lobby tile now uses an 840 pixel copy of the whole picture, instead of a 1200 pixel copy about twice its box. It reads 44.7 dB or better at every phone tile width (the old copy read 45.1 to 46.0), and it is drawn on fewer pixels. The copy is 18 KB on disk. The 1x and 1.25x screens keep their copies.
+
 ## Games lane: new game Low Card Drop and Low Card Drop Boost
 
 - Five dice; the lowest face shown pays and the lowest dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
