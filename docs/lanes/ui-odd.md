@@ -7478,3 +7478,8 @@ The queue has no unblocked item. Five new items, each with its check:
 8. The card family's bet-line restack (games lane). Check: landscape-check 0 below at 568 by 320, tap-size 0 under 44 px, overlap-check 0 new pairs. Waits on the games lane.
 - Next: run item 7 on the card family (keyboard and contrast on lanternrow and ropeknots).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1424 (2026-12-10): Vision 7 on the card family: keyboard and contrast clean (no code change)
+- audit.cjs keyboard on lanternrow and ropeknots: clean (2 screens). audit.cjs contrast at 390 and 1280 on the same routes: clean (4 screens).
+- Vision 7 is done for lanternrow and ropeknots. Still open for the family: the restack (Vision 8), which waits on the games lane.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
