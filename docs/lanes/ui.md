@@ -52891,4 +52891,7 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 2. Focus return at 667 by 375 (`node tools/ui/focus-return.cjs --width 667 --height 375`), exit 0, after the set 1730 Mines change (Mines has a Paytable and "Your numbers"). Check: exit 0 with the count recorded.
 3. Name and title checks (`node tools/ui/name-check.cjs`, `node tools/ui/title-check.cjs`), exit 0 each. Check: both exit 0.
 4. Close set 1736 with one line each in these notes, then ship.
-- Queue status (set 1736): none done. Start: item 1.
+- set 1736 item 1 (return text): lobby exit 0 (381 tiles; 355 state a return; 342 compared with the header; 4 with the note; 0 mismatches reported). Paytable exit 0 (269 games have no Paytable control, nothing checked there). Pass.
+- set 1736 item 2 (focus return at 667 by 375): exit 0; 499 dialogs opened and closed by Escape, 0 not opened, 0 without focus returned. Pass.
+- set 1736 item 3 (name and title checks): both exit 0. Pass.
+- Queue status (set 1736): all four done (item 4 is this line). Next: write set 1737 from the Vision list.
