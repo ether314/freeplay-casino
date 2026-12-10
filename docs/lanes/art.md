@@ -16638,3 +16638,5 @@ QUEUE 181 (open, each with its check):
 1. Mines phone band (355 to 370 px, line 235): its 1x is still 720. Measure the 800 copy at 352 css 1x in the browser (`tile-sweep` method, with --pos center). Check: a row in these notes; if it reads 38 dB or better, change the band's 1x to bg-mines-800.webp (cross-lane line) and ship.
 2. Breaker desktop rows (queue 177 and 178): the 800 Breaker copy is the Mines lesson's candidate. Measure bg-breaker-800.webp at 263, 315 and 282 css 1.25x and 1.5x with `center 80%`. Check: a table in these notes; a 38 dB or better row becomes a rule change, as for Mines.
 3. Whack, Stack and Crash stay parked (Person-only, REVIEW.md). Not a queue item to work on.
+
+RESULT queue 181 (1), 2026-12-10: at the 355 to 370 px phone band's 1x boxes, the 720 reads 37.4 dB at 352 css and 39.8 at 360; the 800 reads 43.6 at 352 and 43.5 at 360. Shipped: the band's 1x slot is now bg-mines-800.webp (css line 235). Only the 1x slot changed; the band's 1.25x (640) and 1.5x (600-15) are unchanged.
