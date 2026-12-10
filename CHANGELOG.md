@@ -1,3 +1,7 @@
+## Art lane: Sum to Ten has its own lobby picture
+
+Sum to Ten and Sum to Ten Boost showed the same single die as Dice Climb. Their tiles now show three dice that add up to ten (4, 3 and 3).
+
 ## Games lane: new game Card Pair Draw and Card Pair Draw Boost
 
 - Five cards drawn from twelve (numbers 1 to 6 in red and black); pairs and a single color pay, and the pairs are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
