@@ -15788,7 +15788,15 @@ QUEUE 122 (written 2026-12-10, each item names its check):
 - (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 122, written 2026-12-10): (a) measure the coin and die row (Heads and High) with tile-boxes.
+- (a) DONE (2026-12-10), measured: Heads and High row. Coin: box 92 px, about 4,600 px² drawn (symbol-area 54%). Die (`assets/dice/die-6-192.webp`, box 100 px): about 3,800 px² drawn (symbol-area 15,207 px of 40,000). Pair mean about 4,200 px²: coin +9%, die −9%, both inside 15%. No change. The Heads and High Boost shares the picture.
+- Process: `tools/assets/symbol-area.cjs` now also measures raster art given as a path (`dice/die-6-192.webp`), so dice and other WebP pictures can be checked with the same rule.
+
+QUEUE 123 (written 2026-12-10, each item names its check):
+- (a) Run the row check for every picture that pairs a raster die with a symbol or card, across the lobby (`grep -l "die('" js/lobby.js`): list each row's members with tile-boxes and symbol-area, and record each row's max deviation. Check: a table in these notes; any row over 15% fixed with the same style hook and re-measured.
+- (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 123, written 2026-12-10): (a) table the die-with-symbol and die-with-card rows across the lobby.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
