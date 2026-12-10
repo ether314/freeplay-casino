@@ -52137,3 +52137,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1672): items 1 to 3 done. Items 4 (Three Card Poker at 320 by 568) and 5 (Six Symbols Boost at 390 by 664) remain.
 - set 1672 item 4 (Three Card Poker at 320 by 568, read by eye): title (two lines), chips, bet row with Deal, then the dealer's table. Order correct. The visible "ANTE" label is hidden by the ≤340 px rule at css/app.css line 1191, the same recorded decision as Six Symbols (set 1671 item 2).
 - Queue status (set 1672): items 1 to 4 done. Item 5 (Six Symbols Boost at 390 by 664) remains. Start: item 5.
+- set 1672 item 5 (Six Symbols Boost at 390 by 664, read by eye): title, chips, bet row with Roll, the stage with its caption, then "Your symbol". Order correct.
+- Set 1672 is done: all five items read by eye, no fault found, no change. The by-eye reads of the reorder family at short heights are complete for dice, Six Symbols (and boost), Heads and Red, Two Dice, Three Card Poker and Rock Paper Scissors.
+- Queue (set 1673, new; each names its check):
+  1. Keno Boost at 390 by 664 read by eye: `audit shots --ids kenoboost --widths 390 --height 664`, the layout written here.
+  2. Two Dice Boost at 390 by 664 read by eye: `audit shots --ids twodiceboost --widths 390 --height 664`, the order written here.
+  3. The lobby's first screen at 390 by 664 read by eye: `audit shots --ids lobby --widths 390 --height 664`, the hero and first tiles written here.
+  4. Pack Rip at 390 by 664 read by eye: `audit shots --ids packrip --widths 390 --height 664`, the Rip button position and the sticky row written here.
+  5. Rock Paper Scissors Boost at 320 by 568 read by eye: `audit shots --ids rpsboost --widths 320 --height 568`, the order written here.
+- Start: queue item 1 (Keno Boost at 390 by 664).
