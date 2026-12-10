@@ -6637,3 +6637,9 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Change (app.css, the two blocks only): the Cycle Count block and the Baccarat block now run to 420 px high, the same band as the lobby and the hero heading. Nothing else changes.
 - Measured after: 844 by 390: Baccarat and Cycle Count pass (0 below). The full run: 15 below, the known set, sideways 0, Close out of reach 0. 568 by 320 and 667 by 375 for the four routes: 0 below, sideways 0.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1350 (2026-12-10): phone portrait at 360 by 800: 45 main actions below the fold, recorded and not adopted as a bar
+- `fold-check.cjs --width 360 --height 800` over 356 routes: 355 action buttons measured, 45 folds. The folds are the games whose board or bet panel is tall at phone width (for example Baccarat and its boost at 839 px, Bingo at 829, Cheapest Route at 829, Dice Climb at 833, Coin Pusher at 803).
+- Decision: the 390 by 844 portrait bar (REVIEW.md, and every fold check since set 1317) stays the lane's phone bar. REVIEW.md names no 360 by 800 size. Adopting it would mean reworking about 45 layouts at a size the project has not chosen; that is a person's call about which phone sizes count, so it is recorded for the owner in the notes and not made here.
+- The 390 by 844 fold check is unchanged: 0 folds (set 1332 and set 1344).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
