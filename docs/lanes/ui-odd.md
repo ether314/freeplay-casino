@@ -5960,3 +5960,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (4 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the Lottery (661), then the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs first.
+
+## Set 1275 (2026-12-10): the Lottery (661): structural, measured and recorded (no shipped change)
+- Measured (stack.cjs): the HUD (58 px, top 126), the number grid (lt-panel, 278 px, top 195), the draw strip (68 px), the message (24 px), then the action row (gs-actions, 60 px, top 601, bottom 661). The odds table follows at 673.
+- The action row starts at 601 px because the number grid (244 px of playing surface) sits above it. Putting the actions beside the grid would need the grid in a column of its own; the grid's numbers cannot be scaled down without changing the playing surface, and the grid alone is taller than the viewport minus the header.
+- Structural: a fix means a redesign of the grid's layout (the games lane's file, lottery.js and its css), or accepting scroll to Draw. Recorded for the games lane in docs/lanes/cross-lane.md.
+- Count stays at 33 (Lottery was one of them). Nothing shipped in this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath). Measure one (Envy) with stack.cjs before any change; these may be a shared layout, so one rule could clear all eight.
