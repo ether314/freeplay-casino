@@ -1,3 +1,7 @@
+## UI lane: Your numbers' mini-game table has 44 px tap areas that no longer overlap on a phone
+
+On a phone up to 768 px wide, each mini-game name in the Mini-game table of Your numbers had a 44 px tap area that reached into the row below, so neighbouring names overlapped. A row with a name is now at least 44 px tall, so each tap area stays in its own row.
+
 ## Games lane: new game Heap Swaps and Heap Swaps Boost
 
 Seven keys numbered 1 to 7 are dealt in a random order and added one by one to a binary min-heap, drawn as a tree of seven places: each key takes the next free place and swaps with its parent while the parent is bigger, with a running swap count. The total swaps (0 to 10) pay by band: no swaps and nine or ten swaps are rare and pay most. 96.0000% exact over all 5,040 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 1 to 4 swaps). The simulator checks the heap property after every key and the swaps a second way, as the number of bigger ancestors.
