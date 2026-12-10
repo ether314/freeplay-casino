@@ -14903,10 +14903,15 @@ QUEUE 45 (written 2026-12-10, each item names its check):
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
 - (a) DONE (2026-12-10): Coin Pattern showed three identical coins (the Coin Match Three picture, `lobby.artCoinMatch3`), for copy that says "a pattern of three coins in order". Added `artCoinPattern` in `js/games/new-game-art.js` (tail, heads, tail in order, with a gold arrow under them), wired for coinpattern and coinpatternboost in `js/main.js`. Read at 390; audit clean at 320 and 390. Coin Match Three keeps its picture.
-- (b) Tile Flip at 2x: NEXT, not yet read.
+- (b) DONE, no change (2026-12-10): Tile Flip at 2x shows eight tiles with three flipped, a pink pair among them ("flip three of eight · a pair pays").
 - (c) DONE (2026-12-10): picture-gap after the Coin Pattern change: exit 0, 100 of 366 routes, none under 10 px.
 
-NEXT (queue 45, written 2026-12-10): (b) Tile Flip tile at 2x.
+QUEUE 46 (written 2026-12-10, each item names its check):
+- (a) Vision: the two-coin shared picture lobby.artCoinFlip now has only Coin Flip and First Tail's old link (fixed in queue 23). Count the tiles that still use lobby.artCoinFlip and read one at 390. Check: count recorded, tile read at 390, decision recorded.
+- (b) Vision: Ladder Boost (artLadderRungs) and Random Walk (walk) read at 2x together: the rungs and the number line must read as different games. Check: two tile reads at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 46, written 2026-12-10): (a) count the lobby.artCoinFlip tiles.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
