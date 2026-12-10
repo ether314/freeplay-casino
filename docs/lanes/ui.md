@@ -52755,3 +52755,4 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. Re-measure the 0.85 zoom on the slot HUD at 568 by 320 (set 1720 item 3 was not measured): if SPIN still fits inside 320 px, the captions go to 11 px; if not, record the measured bottom. Check: the SPIN bottom and the caption size recorded.
 4. Close set 1721 with one line each in these notes, then ship.
 - Queue status (set 1721): none done. Start: item 3 (quickest, same file).
+- set 1721 item 3 (0.85 zoom on the slot HUD at 568 by 320, measured): the captions reach 11 px and the small-text check is clean, but SPIN's bottom is at 331 px, 11 px past the 320 px viewport. A trim of the HUD cell padding and SPIN height (4 px and 56 px) moved SPIN to 282 to 330: no gain, reverted. Decision: keep 0.8 (SPIN at 266 to 319, captions at 10.4 px), the trade recorded in set 1720. Pass as measured; the 0.85 option is closed.
