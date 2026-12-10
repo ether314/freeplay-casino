@@ -10,6 +10,19 @@
             (loop (+ k 1) (cons (+ cy (* lx (sin b)) (* ly (cos b))) (cons (+ cx (* lx (cos b)) (- (* ly (sin b)))) pts))))
           (fill-poly image layer (reverse pts) color)))))
 
+; round 40: a rank mark, n gems in a row on a shallow arc over a thin bar (one gem a Sprout, three an Ember, five a Prism crown); (x, y) is the middle gem
+(define (rank-mark image layer x y n color core)
+  (let loop ((k 0))
+    (if (< k n)
+        (let* ((off (- k (/ (- n 1) 2))) (mid (- 1 (/ (abs off) (max 1 (/ (- n 1) 2))))) (h (+ 15 (* 9 mid))) (w (* h 0.64))
+               (gx (+ x (* off 58))) (gy (- y (* 9 mid))))
+          (fill-poly image layer (list gx (- gy h) (+ gx w) gy gx (+ gy h) (- gx w) gy) color)
+          (fill-poly image layer (list gx (- gy (* h 0.5)) (+ gx (* w 0.45)) gy gx (+ gy (* h 0.5)) (- gx (* w 0.45)) gy) core)
+          (loop (+ k 1)))))
+  (if (> n 1)
+      (let ((half (+ (* 29 (- n 1)) 20)))
+        (fill-poly image layer (list (- x half) (+ y 17) (+ x half) (+ y 17) (+ x half) (+ y 21) (- x half) (+ y 21)) color))))
+
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
          (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (clean (or (equal? theme "bloom") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
@@ -285,6 +298,13 @@
       (fill-ellipse image st cx cy 34 34 '(255 246 205) 0)
       (fill-ellipse image st cx cy 18 18 light 0)
       (plug-in-gauss RUN-NONINTERACTIVE image st 1 1 0))
+    ; the pack tier's rank mark above and below the medallion (only the nine newer sets pass a tier; Glowfen's backs and the gold back stay as they were)
+    (let ((tier (if (> (length job) 8) (list-ref job 8) 0)))
+      (if (> tier 0)
+          (let ((rk (new-layer image "rank" W H LAYER-MODE-NORMAL 96)) (n (+ 1 (* 2 (- tier 1)))))
+            (rank-mark image rk cx 160 n glow '(255 252 238))
+            (rank-mark image rk cx 748 n glow '(255 252 238))
+            (plug-in-gauss RUN-NONINTERACTIVE image rk 0.7 0.7 0))))
     ; the set name above and below
     (let* ((tx (car (gimp-text-fontname image -1 0 0 title 0 TRUE 50 PIXELS "Cinzel Bold")))
            (tw (car (gimp-drawable-width tx))))
