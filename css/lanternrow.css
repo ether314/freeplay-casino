@@ -1,0 +1,25 @@
+/* Lantern Row (games lane): twelve lanterns (filled dot = lit, ring = dark); the longest dark gap is outlined. */
+.lanternrow { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lanternrow .game-head { width: 100%; }
+.lnt-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.lnt-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.lnt-lamp { aspect-ratio: 1 / 1.5; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 2px solid rgba(255, 255, 255, 0.25); font-size: 17px; font-weight: 800; }
+.lnt-lamp.empty { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.15); }
+.lnt-lamp.on { background: #f2c75c; border-color: #fff3c4; color: #1b1230; box-shadow: 0 0 10px rgba(242, 199, 92, 0.5); }
+.lnt-lamp.off { background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.6); }
+.lnt-lamp.gap { outline: 3px solid #86bdff; outline-offset: 1px; background: rgba(134, 189, 255, 0.28); color: #fff; }
+.lnt-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 10px; }
+.lnt-risk { display: flex; gap: 8px; justify-content: center; }
+.lnt-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.lnt-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.lnt-riskbtn:disabled { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .lnt-lamp { transition: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .lanternrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .lanternrow .game-head { grid-column: 1 / -1; }
+  .lanternrow .lnt-board { grid-column: 1; grid-row: 2 / span 3; }
+  .lanternrow .dice-message, .lanternrow .bj-panel, .lanternrow .hint { grid-column: 2; width: 100%; margin: 0; }
+  .lanternrow .hint { display: none; }
+  .lanternrow .lnt-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .lanternrow .bj-panel { gap: 6px; }
+}
