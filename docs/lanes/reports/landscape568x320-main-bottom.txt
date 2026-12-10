@@ -1,15 +1,6 @@
 bottom_px	route
 346	switchgrid
 346	switchgridboost
-348	echo
-348	memory
-348	reaction
-372	catch
-372	dig
-372	lockpick
-372	stack
-372	strike
-372	whack
 383	pickbox
 383	pickboxboost
 384	zigzag
