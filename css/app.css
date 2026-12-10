@@ -2566,3 +2566,13 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: portrait) and (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
   body .game:is(.baccarat, .baccaratboost) { zoom: 0.94; }
 }
+
+/* UI-O1352-1: the 360 by 800 phone portrait fold (secondary bar, set 1351): the games whose main action sat 0 to 60 px below 800 px get the same 0.94 zoom as Baccarat (UI-O1351-1), in the same narrow portrait band only. */
+@media (orientation: portrait) and (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game:is(.symmetrygrid,.symmetrygridboost,.bingo,.cheapestroute,.cheapestrouteboost,.coinpusher,.compasspick,.compasspickboost,.diceclimb,.diceduel,.diceduelboost,.geartrain,.geartrainboost,.gem3d,.gembreaker,.gemhd,.gemstack,.hailstone,.hailstoneboost,.horses,.horsesboost,.latincheck,.latincheckboost,.lottery,.magicsquare,.magicsquareboost,.mapcolors,.mapcolorsboost,.mirrormaze,.mirrormazeboost,.nudge,.pickrank,.pickrankboost,.stacksort,.stacksortboost,.switchgrid,.switchgridboost,.symmetrygrid,.symmetrygridboost,.tidepools,.tidepoolsboost,.treeheight,.treeheightboost,.vaultboost,.vaultrush) { zoom: 0.94; }
+}
+
+/* UI-O1352-2: Symmetry Grid and its boost at 360 by 800: the 0.94 group zoom (UI-O1352-1) left Deal at 806 px, so these two take 0.9 in the same narrow portrait band. */
+@media (orientation: portrait) and (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game:is(.symmetrygrid, .symmetrygridboost) { zoom: 0.9; }
+}
