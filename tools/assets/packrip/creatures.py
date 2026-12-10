@@ -413,6 +413,12 @@ def fold_mesh(name, center, w, thick, mat, rot=None):
     return to_obj(name, bm, mat, smooth=False)
 
 
+def flag_mesh(name, center, w, thick, mat, rot=None):
+    """Round 52 (Fairgleam): a flat bunting flag with a swallowtail notch at its far end (+z), `w` wide; centered on `center`."""
+    pts = [(-0.6, -0.8), (0.6, -0.8), (0.6, 0.8), (0.0, 0.3), (-0.6, 0.8)]
+    return flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in pts], thick, center, mat, rot)
+
+
 def cube_obj(name, center, s, mat, rot=None):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=2.0)
@@ -725,6 +731,15 @@ class Build:
                 self.add(fold_mesh("cf", Vector((x, y - 0.03, zt + 0.06 + ww * 0.55)), ww, 0.012, cols[i], rot=rot_euler(0, (i - 2) * 0.2, 0)))
                 if mid > 0.4:  # a second, smaller kite above the first on the three tallest
                     self.add(fold_mesh("cf2", Vector((x, y - 0.03, zt + 0.06 + ww * 0.55 + 0.3)), ww * 0.7, 0.012, cols[(i + 1) % 5], rot=rot_euler(0, (i - 2) * 0.2 + 0.3, 0)))
+        elif kind == "bunting":  # a plum band and five swallowtail flags: tomato in the middle, teal beside it, butter outside
+            tm, tl, bt, pl = self.trim_mats("bunting")
+            band(pl)
+            cols = [bt, tl, tm, tl, bt]
+            for i, x, y, h_, mid in tips:
+                ww = 0.28 + 0.1 * mid
+                self.add(flag_mesh("cb", Vector((x, y - 0.03, zt + 0.04 + ww * 0.45)), ww, 0.014, cols[i], rot=rot_euler(0, (i - 2) * 0.2, 0)))
+                if mid > 0.4:  # a second flag above the first on the three tallest
+                    self.add(flag_mesh("cb2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.45 + 0.24)), ww * 0.75, 0.014, cols[(i + 1) % 5], rot=rot_euler(0, (i - 2) * 0.2, 0)))
         elif kind == "flame":
             obs = principled("cobs", (0.06, 0.04, 0.05, 1), rough=0.12, metal=0.6, coat=0.8)
             fl = emissive("cfl", hsl(24, 1.0, 0.55), 6.0)
@@ -800,6 +815,8 @@ class Build:
             "cog": (principled("mbr", hsl(38, 0.75, 0.45), rough=0.3, metal=1.0, coat=0.3),),
             # round 45 (Gemhollow): violet, cyan and magenta crystal glass, and a white-gold tip
             "crystal": tuple(principled(n, hsl(h_, sa, li), rough=0.05, coat=1.0, trans=0.25, emit=hsl(h_, 0.85, 0.5), estr=0.7) for n, h_, sa, li in (("xvi", 272, 0.8, 0.58), ("xcy", 186, 0.85, 0.52), ("xmg", 318, 0.8, 0.6))) + (principled("xwg", hsl(46, 0.9, 0.78), rough=0.12, metal=1.0, coat=0.4),),
+            # round 52 (Fairgleam): tomato, teal and butter-yellow cloth, and a plum band
+            "bunting": (principled("btm", hsl(6, 0.82, 0.5), rough=0.7, emit=hsl(6, 0.9, 0.42), estr=0.45), principled("btl", hsl(176, 0.7, 0.4), rough=0.7, emit=hsl(176, 0.8, 0.35), estr=0.4), principled("btb", hsl(48, 0.92, 0.62), rough=0.7, emit=hsl(48, 0.95, 0.55), estr=0.45), principled("btp", hsl(290, 0.35, 0.24), rough=0.5, coat=0.3)),
             # round 50 (Papermere): washi paper in vermilion, indigo and gold leaf, and an ink-dark band
             "fold": (principled("fvm", hsl(8, 0.8, 0.52), rough=0.8, emit=hsl(8, 0.9, 0.45), estr=0.4), principled("fin", hsl(226, 0.55, 0.45), rough=0.8, emit=hsl(226, 0.7, 0.4), estr=0.35), principled("fgo", hsl(42, 0.8, 0.55), rough=0.28, metal=1.0, coat=0.2), principled("fik", hsl(228, 0.4, 0.2), rough=0.5, coat=0.3)),
             # round 49 (Neonvale): magenta, cyan and yellow neon tube light, and a dark steel band
@@ -838,6 +855,8 @@ class Build:
             self.add(chevron_mesh("mn", base + d * L * 0.45, L * (0.55 + 0.25 * mid) + 0.05, 0.03, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "fold":  # a folded paper kite in vermilion, indigo or gold leaf, its point along d
             self.add(fold_mesh("mf", base + d * L * 0.45, L * (0.6 + 0.25 * mid) + 0.06, 0.012, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
+        elif kind == "bunting":  # a swallowtail flag in tomato, teal or butter yellow, its notch along d
+            self.add(flag_mesh("mbf", base + d * L * 0.45, L * (0.55 + 0.22 * mid) + 0.06, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "moon":  # a crescent moon in plum, orange or cream, its tips along d
             self.add(crescent_mesh("mm", base + d * L * 0.45, L * (0.42 + 0.16 * mid) + 0.03, 0.03, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "bolt":  # a lightning bolt in yellow, cyan-white or white-hot
@@ -996,7 +1015,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -1616,6 +1635,47 @@ def paper_props(c, rng, fit):
     return props
 
 
+def fair_props(c, rng, fit):
+    """Fairgleam's props: balloons on strings, bunting flags, warm bulbs, confetti squares, sparks and, from Epic, a hoop of bulbs (butter yellow, and a second teal one from Mythic)."""
+    hw, z0, z1 = fit
+    props = []
+    cols = [(6, 0.82, 0.5), (176, 0.7, 0.45), (48, 0.92, 0.62), (320, 0.6, 0.6)]
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.45, z)))
+        s = rng.uniform(0.85, 1.4)
+        hh, sa, li = cols[int(rng.uniform(0, 4)) % 4]
+        fm = principled("fp", hsl(hh, sa, li), rough=0.35, coat=0.5, emit=hsl(hh, sa, li * 0.9), estr=0.4)
+        if i % 3 == 0:  # a balloon with a string and a knot
+            props.append(ell("bal", P, (0.085 * s, 0.085 * s, 0.1 * s), fm, seg=16, rings=10))
+            props.append(tube("bstr", [P - Vector((0, 0, 0.1 * s)), P - Vector((0.02, 0, 0.4 * s))], [0.004, 0.004], principled("bs", (0.9, 0.9, 0.9, 1), rough=0.6), seg=4))
+        elif i % 3 == 1:  # a flag
+            props.append(flag_mesh("flg", P, 0.16 * s, 0.01, fm, rot=rot_euler(rng.uniform(-0.3, 0.3), rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6))))
+        else:  # a flat confetti square
+            q = 0.05 * s
+            props.append(flat_poly_mesh("conf", [(-q, -q), (q, -q), (q, q), (-q, q)], 0.006, P, fm, rot=rot_euler(rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 3))))
+    for i in range(10 + c["rarity"] * 3):  # warm bulbs
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        props.append(ell("bulb", P, (0.026, 0.026, 0.026), emissive("bulbm", hsl(rng.choice((40, 46, 30)), 0.95, 0.68), 6.0), seg=8, rings=6))
+    for i in range(2 + c["rarity"] * 2):  # pale sparks
+        P = Vector((rng.uniform(-2.5, 2.5), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        s = rng.uniform(0.6, 1.2)
+        props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(48, 0.8, 0.9), 6.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    if c["rarity"] >= 3:  # a hoop of bulbs behind the creature: butter yellow, and a second, wider teal one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.04, major_segments=96, minor_segments=8, location=(0, 0.1, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.55, 1)
+            ob.data.materials.append(emissive("hoop", hsl(48 if k == 0 else 176, 0.95, 0.6), 3.4))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -1648,6 +1708,8 @@ def spawn_props(c, rng, fit):
         return neon_props(c, rng, fit)
     if c.get("set") == "papermere":
         return paper_props(c, rng, fit)
+    if c.get("set") == "fairgleam":
+        return fair_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit

@@ -21,6 +21,7 @@
          (moon (and (> (length job) 10) (equal? (list-ref job 10) "moon")))
          (neon (and (> (length job) 10) (equal? (list-ref job 10) "neon")))
          (paper (and (> (length job) 10) (equal? (list-ref job 10) "paper")))
+         (fair (and (> (length job) 10) (equal? (list-ref job 10) "fair")))
          (W 1024) (H 1600) (r (rng-make seed))
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -53,7 +54,7 @@
       (plug-in-gauss RUN-NONINTERACTIVE image ho 3 3 0))
     ; rays behind the mascot
     ; pack rounds, round 14: the 18 equal wedges read as flat beige bands across the whole label; they now alternate wide and narrow and fade out with the distance from the mascot (a radial layer mask), a sunburst that glows from the middle
-    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper) 26 42))))
+    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper fair) 26 42))))
       (let loop ((k 0))
         (if (< k 18)
             (let* ((a (* k (/ 6.2832 18))) (a2 (+ a (if (even? k) 0.15 0.06))) (R 1400))
@@ -190,6 +191,8 @@
     (if neon (neon-land image W H 3 r light glow 0.19))
     ; Papermere: the card backdrop's washi paper landscape (a vermilion sun, cranes, indigo paper ridges, pines, a creased ground, confetti), at the Epic level
     (if paper (paper-land image W H 3 r light glow 0.19))
+    ; Fairgleam: the card backdrop's carnival at dusk (ferris wheel, striped tents, bunting, balloons, a plum ground), at the Epic level
+    (if fair (fair-land image W H 3 r light glow 0.19))
     ; the mascot, with a halo of its own light
     (let* ((m (car (gimp-file-load-layer RUN-NONINTERACTIVE image mascot))))
       (gimp-image-insert-layer image m 0 -1)
@@ -198,7 +201,7 @@
       (let ((halo (car (gimp-layer-copy m FALSE))))
         (gimp-image-insert-layer image halo 0 -1)
         (gimp-context-set-foreground glow)
-        (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper)
+        (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper fair)
             ; blur the silhouette, keep its alpha as a mask, then fill: the glow stays around the mascot instead of flooding the night sky
             (begin
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)
