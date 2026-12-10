@@ -210,6 +210,8 @@ const GAMES = [
   { id: 'longestclimbboost', name: 'Longest Climb Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · nine shuffled tiles · a full climb pays 19,142.85× · 102% return', mod: lazy('./games/longestclimb-boost.js'), art: gameArt.artLongestClimb },
   { id: 'cointowers', name: 'Coin Towers', cat: 'table', badge: 'NEW', blurb: 'Six coins on six piles, then Bulgarian solitaire to 3-2-1 · the rounds it takes pay · 96% return', mod: lazy('./games/cointowers.js'), art: gameArt.artCoinTowers },
   { id: 'cointowersboost', name: 'Coin Towers Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six coins, Bulgarian solitaire · a quick staircase pays 9.46× · 102% return', mod: lazy('./games/cointowers-boost.js'), art: gameArt.artCoinTowers },
+  { id: 'bridgehands', name: 'Bridge Hands', cat: 'table', badge: 'NEW', blurb: 'Five cards dealt · how they split among the suits pays · a flush pays 100.8× · 96% return', mod: lazy('./games/bridgehands.js'), art: gameArt.artBridgeHands },
+  { id: 'bridgehandsboost', name: 'Bridge Hands Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five cards, suit shapes · a flush pays 118.41× · 102% return', mod: lazy('./games/bridgehands-boost.js'), art: gameArt.artBridgeHands },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -618,6 +620,8 @@ TRACK_FOR.longestclimb = 'lounge';
 TRACK_FOR.longestclimbboost = 'lounge';
 TRACK_FOR.cointowers = 'lounge';
 TRACK_FOR.cointowersboost = 'lounge';
+TRACK_FOR.bridgehands = 'lounge';
+TRACK_FOR.bridgehandsboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
