@@ -51899,3 +51899,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Start: queue item 5 (text widows on the list pages).
 - set 1620 (queue 5 of set 1619): `text-widows --ids arcade,progress --widths 390`: 822 paragraphs and titles measured, 0 one-word last lines.
 - Queue status (set 1620): item 5 done. Next: item 4 (fold-check for gemswap and penalty at 390 by 844 on each chunk, which only covers two routes, so the check is those two routes at that height). Start: that check.
+- set 1621 (queue 4 of set 1619): fold-check at 390 by 844 for gemswap and penalty (the two board-only routes, set 1610): both measured, 0 folds. The board's last cell is in the first view at phone height too.
+- Queue status (set 1621): item 4 done. Items 1 (Pack Rip's shorter pack), 2 (the jump-list rule read from CSS) and 3 (the four background `all` halves) remain. Start: item 2 (read the jump-list rule from CSS).
