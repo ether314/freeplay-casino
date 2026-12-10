@@ -2316,3 +2316,22 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.dragontiger) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.dragontiger) .bet-line > .dice-bet-tools, body .game:is(.dragontiger) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1274-1: Baccarat and its boost at 568 by 320 (the boost shares the base class .baccarat). The table (284 px), the road row and the three bet zones stack above the bet panel, which starts at 480 px, so Deal sits at 644 px. The owner kept Baccarat's card size at 84 px (set 1234), so the table is NOT scaled here. Put the three bet zones at the top of a left column, the table under them and the message and road below, and the bet panel at the top of a right column. Deal is then at about 282 px; the table's cards sit partly below the fold, which is recorded in the lane notes. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.baccarat) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
+  body .game:is(.baccarat) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.baccarat) > .bac-zones { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.baccarat) > .bac-zones { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px; width: 100%; min-width: 0; }
+  body .game:is(.baccarat) > .bac-zones > button { height: auto !important; min-height: 56px; min-width: 0; padding-left: 2px !important; padding-right: 2px !important; }
+  body .game:is(.baccarat) > .bac-zones .bac-zone-name { font-size: 15px; white-space: nowrap; }
+  body .game:is(.baccarat) > .bac-zones .bac-zone-odds { font-size: 11px; }
+  body .game:is(.baccarat) > .felt { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.baccarat) > .dice-message { grid-column: 1; grid-row: 4; margin: 0 !important; }
+  body .game:is(.baccarat) > .bac-road-row { grid-column: 1; grid-row: 5; margin: 0 !important; }
+  body .game:is(.baccarat) > .bj-panel { grid-column: 2; grid-row: 2 / span 3; }
+  body .game:is(.baccarat) > p.hint { grid-column: 1 / -1; grid-row: 6; margin: 0 !important; }
+  body .game:is(.baccarat) .chips { zoom: 0.86; }
+  body .game:is(.baccarat) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.baccarat) .bet-line > .dice-bet-tools, body .game:is(.baccarat) .bet-line > .btn.big { margin-top: 0 !important; }
+}

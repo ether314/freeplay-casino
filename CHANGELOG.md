@@ -1,3 +1,7 @@
+## UI lane: Deal on Baccarat and its boost is on screen on a phone held sideways at 568 by 320
+
+The three bet zones sit in one row above the table, and the bet panel beside them, so Deal fits on the screen. The table keeps its card size. The routes below 320 px go from 35 to 33.
+
 ## UI lane: Deal on Dragon Tiger and its boost is on screen on a phone held sideways at 568 by 320
 
 The Dragon and Tiger buttons sit in one row above a smaller table, and the bet panel beside them, so Deal fits on the screen. The routes below 320 px go from 37 to 35.
