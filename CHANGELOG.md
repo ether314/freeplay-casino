@@ -8,6 +8,10 @@ On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a game sc
 ## Games lane: new game Coupon Dice and Coupon Dice Boost
 
 - Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the Pegs board backdrop loads a copy cut to its board
+
+- The Pachinko board's backdrop is cut to the board's own 360 by 540 box (360 by 540 at 1x, 720 by 1080 at 2x) from the same centre crop the board already shows, instead of a 1200 or 2400 pixel copy cropped down on every paint. Overdraw falls from 3.33 to 1.0 at both widths. The picture is unchanged.
+
 ## Art lane: the Stadium penalty pitch loads a copy cut to its box
 
 - The pitch under the Penalty Shootout is drawn at its own size (400 by 135 at 1x, 720 by 252 at 2x) instead of a 1500 and a 3000 pixel copy stretched into a box about 395 by 133 css pixels. Each copy is now about 1.01 times its box, down from 3.8 and 4.2. The pitch lines still land on the same spots.
