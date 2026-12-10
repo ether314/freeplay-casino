@@ -2301,3 +2301,18 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.vaultkey) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.vaultkey) .bet-line > .dice-bet-tools, body .game:is(.vaultkey) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1273-1: Dragon Tiger and its boost at 568 by 320 (the boost shares the base class .dragontiger). The bet panel sat at 420 px under the table (288 px) and the stacked side buttons (98 px), so Deal was at 524 px. Put the two side buttons in one row at the top of a left column, the table (scaled to 60%) under them and the message below, and the bet panel at the top of a right column. Deal is then at about 282 px, and the side buttons stay on screen. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.dragontiger) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
+  body .game:is(.dragontiger) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.dragontiger) > .dice-modes { grid-column: 1; grid-row: 2; margin: 0 !important; display: flex !important; flex-direction: row !important; gap: 4px; }
+  body .game:is(.dragontiger) > .dice-modes > button { flex: 1 1 0; min-width: 0; height: 40px; }
+  body .game:is(.dragontiger) > .felt { grid-column: 1; grid-row: 3; margin: 0 !important; zoom: 0.6; }
+  body .game:is(.dragontiger) > .dice-message { grid-column: 1; grid-row: 4; margin: 0 !important; }
+  body .game:is(.dragontiger) > .bj-panel { grid-column: 2; grid-row: 2 / span 3; }
+  body .game:is(.dragontiger) > p.hint { grid-column: 1 / -1; grid-row: 5; margin: 0 !important; }
+  body .game:is(.dragontiger) .chips { zoom: 0.86; }
+  body .game:is(.dragontiger) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.dragontiger) .bet-line > .dice-bet-tools, body .game:is(.dragontiger) .bet-line > .btn.big { margin-top: 0 !important; }
+}

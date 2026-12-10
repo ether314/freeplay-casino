@@ -1,3 +1,7 @@
+## UI lane: Deal on Dragon Tiger and its boost is on screen on a phone held sideways at 568 by 320
+
+The Dragon and Tiger buttons sit in one row above a smaller table, and the bet panel beside them, so Deal fits on the screen. The routes below 320 px go from 37 to 35.
+
 ## UI lane: Deal on Vault Key and its boost is on screen on a phone held sideways at 568 by 320
 
 The key cards, doors and message sit in a left column and the bet panel beside them, so Deal fits on the screen. The routes below 320 px go from 39 to 37.
