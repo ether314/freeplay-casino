@@ -54048,5 +54048,18 @@ Written at the close of set 1836. The width is a tablet's full portrait screen; 
 3. (open) `audit.cjs --ids lobby,keno,gem3d --widths 1024`: exit 0 (layout at 1024 for one lobby and two game screens). Check: exit 0.
 4. (open) `overlap.cjs --root .game-head --widths 1024`: 0 screens with an overlap. Check: 0 of the screens with the header.
 5. (open) `audit.cjs contrast --dialogs --widths 1024 --height 1366`: CONTRAST clean on the dialogs. Check: exit 0, or each failing line named with its fix.
-- Queue status: set 1838 written; item 1 next.
+- Set 1838 results, all clean: (1) `text-widows --ids lobby --widths 1024`: 0 one-word last lines of 1,760. (2) `title-sizes --widths 1024`: 2 sizes (26 px on 412 routes, 30.4 px on 9). (3) `audit --ids lobby,keno,gem3d --widths 1024`: clean. (4) `overlap --root .game-head --widths 1024`: 0 of 438 screens. (5) `audit contrast --dialogs --widths 1024 --height 1366`: 606 dialogs and 437 screens clean.
+- Set 1838 closed.
+
+## Set 1839: the desktop checks at 1920 by 1080 (queue)
+The lobby's widest desktop width; not measured since set 1774.
+1. (open) `audit.cjs --ids lobby --widths 1920`: exit 0 (layout of the lobby at the widest desktop width). Check: exit 0.
+2. (open) `fold-check.cjs --width 1920 --height 1080`: 0 folds, or each named with its reason.
+3. (open) `text-widows.cjs --ids lobby --widths 1920`: 0 one-word last lines, or each named.
+4. (open) `overlap.cjs --root .hero-text --ids lobby --widths 1920`: 0 of the lobby's hero text overlapping its art.
+5. (open) `tap-gap.cjs --width 1920 --height 1080`: a measurement; record the count and name any pair on a lobby or cabinet control with its fix.
+- Set 1839 results: (1) `audit --ids lobby --widths 1920`: clean. (2) `fold-check --width 1920 --height 1080`: 0 folds across 438 routes; one earlier run measured 437 buttons (a one-off load miss; the rerun measured 438). (3) `text-widows --ids lobby --widths 1920`: 0 of 1,760. (4) `overlap --root .hero-text --ids lobby --widths 1920`: 0 of 1. (5) `tap-gap --width 1920 --height 1080`: 800 pairs on 398 routes before the fix. The pairs are the bet tools (Half, Double, Clear: `.dice-bet-tools`, 6 px in `css/dice.css`) and the Crash auto cash-out pills (`.crash-autos`, 6 px in `css/crash.css`). Fixed by UI-1839-1 (`css/app.css`, appended: both gaps 8 px from 1100 px up). After: tap-gap 0 pairs on 439 routes; audit at 1100 and 1920 on crash, acefirst, dice, lobby clean; fold-check 0 folds.
+- Set 1839 closed. Set 1840 queued next, from the Vision list, at the start of the next run.
+
+
 

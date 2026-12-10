@@ -1918,7 +1918,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.plus3, .plus3boost) .plus3-table { margin: 4px 0 !important; }
   body .game:is(.plus3, .plus3boost) .pr-slot { zoom: 0.85; }
   body .game:is(.plus3, .plus3boost) .ck-pays { row-gap: 0 !important; }
-  body .game:is(.walk, .walkboost) .wk-picks { margin: 4px 0 !important; zoom: 0.9; }
+  body .game:is(.walk, .walkboost) .wk-picks { margin: 4px 0 !important; zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.walk, .walkboost) .wk-steps { margin: 4px 0 !important; zoom: 0.8; }
   body .game:is(.walk, .walkboost) .ck-pays { row-gap: 0 !important; }
 }
@@ -1949,7 +1949,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.pickrank, .pickrankboost) { zoom: 1; }
   body .game:is(.pickcolor, .pickcolorboost, .picksuit, .picksuitboost) { zoom: 1; }
   body .game:is(.repeatroll, .repeatrollboost, .diceclimb, .diceclimbboost, .twobag, .twobagboost, .newhigh, .newhighboost, .rollflip, .rollflipboost, .sixagain, .sixagainboost, .edgewalk, .edgewalkboost, .craps, .crapsboost, .reddog, .reddogboost, .sixcount, .sixcountboost, .doubles, .doublesboost, .acehunt, .acehuntboost, .wildtripleboost) { zoom: 1; }
-  body .game:is(.fivecard, .triple, .wildtriple) { zoom: 0.9; }
+  body .game:is(.fivecard, .triple, .wildtriple) { zoom: 1; }
+  body .game:is(.fivecard, .triple, .wildtriple) .bj-panel > .bet-line { row-gap: 4px; }
+  body .game:is(.fivecard, .triple, .wildtriple) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+  body .game:is(.walk, .starpair, .tworeel, .neighbour, .alldiff, .redfive, .faces, .aces5, .hightotal, .lowdice, .topcard, .oddtotal, .bigdie, .odddie, .bothbig, .eitherbig, .justonebig, .loneone, .anypair) { zoom: 1; }
+  body .game:is(.walk, .starpair, .tworeel, .neighbour, .alldiff, .redfive, .faces, .aces5, .hightotal, .lowdice, .topcard, .oddtotal, .bigdie, .odddie, .bothbig, .eitherbig, .justonebig, .loneone, .anypair) .bj-panel > .bet-line { row-gap: 4px; }
+  body .game:is(.walk, .starpair, .tworeel, .neighbour, .alldiff, .redfive, .faces, .aces5, .hightotal, .lowdice, .topcard, .oddtotal, .bigdie, .odddie, .bothbig, .eitherbig, .justonebig, .loneone, .anypair) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
   body .game:is(.edgewalk, .rollflip, .twobag) { zoom: 1; }
   body .game:is(.edgewalk, .rollflip, .twobag) .bj-panel > .bet-line { row-gap: 4px; }
 }
@@ -2004,7 +2009,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 /* UI-O1247-4: Repeat Roll and Switch Grid at 568 by 320: Repeat Roll's pick and dice rows have 14px margins that collapse, and its die and bet button are tall, so Roll ends 44px below the edge; Switch Grid's 196px grid is the main height, so Deal ends 36px below. Trim the margins and draw the dice and grid a little smaller. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.repeatroll, .repeatrollboost) .rr-picks { margin: 4px 0 !important; zoom: 0.85; }
+  body .game:is(.repeatroll, .repeatrollboost) .rr-picks { margin: 4px 0 !important; zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.repeatroll, .repeatrollboost) .rr-dice { margin: 4px 0 !important; }
   body .game:is(.repeatroll, .repeatrollboost) .rr-die { zoom: 0.8; }
   body .game:is(.repeatroll, .repeatrollboost, .switchgrid, .switchgridboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
@@ -2931,3 +2936,6 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-1836-1: at the tablet width the Your numbers button wraps under Sound on; the row gap is 8 px (was 6 px), so the two tap targets are 8 px apart. Portrait 701 to 900 px only: the 561 to 700 band keeps its 900 px fold budget. */
 @media (min-width: 701px) and (max-width: 900px) and (orientation: portrait) { .topbar { row-gap: 8px; } }
+
+/* UI-1839-1: at desktop widths the bet tools (Half, Double, Clear) and the Crash auto cash-out pills sit 6 px apart; 8 px from 1100 px up. Phone and tablet spacing is unchanged. */
+@media (min-width: 1100px) { body .dice-bet-tools, body .crash-autos { gap: 8px; } }
