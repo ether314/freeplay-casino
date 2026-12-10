@@ -1,3 +1,7 @@
+## Art lane: the Pride stage backdrop uses the same six band-free copies
+
+Pride now has six density copies (1247 px sharp-coloured at 98 KB for 1x, then 1440, 1680, 1950, 2260 and 2400 px at 48 to 55 KB). The 1x to 1.2x screens no longer draw one copy at 1.8 times its box.
+
 ## Art lane: the six plain Sins stages load one of six copies that fits the screen density
 
 Gluttony, Greed, Wrath, Envy, Sloth and Lust now have six density copies (1247, 1440, 1680, 1950, 2260 and 2400 px), each about 4 to 21 KB. At every density from 1x to 2x the copy drawn is at most 1.5 times the box it fills, on the narrowest window. The previous four copies drew up to 2.5 times the box between a 1x and a 1.25x screen.

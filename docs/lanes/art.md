@@ -16202,3 +16202,17 @@ QUEUE 142 (written 2026-12-10, each item names its check):
 - (c) Standing: the `webp` apt package is required to regenerate Pride (`cwebp`); keep the generator's `sharp` option as the only route to its copies.
 
 NEXT (queue 142, written 2026-12-10): (a) Pride band-free ladder, sharp-encoded.
+
+## Queue 142 results (2026-12-10)
+
+- (a) DONE: Pride uses the six band-free rungs, sharp-encoded (`cwebp -sharp_yuv`). Plan: 1247 q100 97.6 KB (42.1 dB); 1440 q90 54.8 KB (42.1 dB at 1447); 1680 q85 49.4 KB (42.1 at 1683); 1950 q80 48.6 KB (42.2 at 1958); 2260 q75 47.8 KB (42.0 at 2270); 2400 q75 51.2 KB (42.2). Total 349 KB across the six; a density loads one of them (48 to 98 KB). Written; 1760 and 2100 copies removed (git rm). `--check` exit 0.
+- Probe (`machine-bg-draws.cjs`, `MINB=0`, the eleven views of queue 141): 0 pictures over 1.5 times their box. Pride's band is closed.
+- `audit.cjs --ids pride --widths 320,390` clean.
+- The Pride bullet in Blocked is superseded (queue 140 b, unblocked there; the four failed sets are its record). The Sins band-overdraw limit is closed for all seven families.
+
+QUEUE 143 (written 2026-12-10, each item names its check): next family of backdrop item 134, `bg-pairs` (83.2 KB at 2x), then the rest of the list in item 134.
+- (a) Find the `bg-pairs` CSS rule(s) in `css/scene.css` (`grep -n "bg-pairs" css/scene.css`) and the route ids that draw them (`grep -n "pairs" js/main.js`). Measure the stage's widest and narrowest drawn widths over windows 320 to 1920 at heights 667, 844 and 1080, as for the Sins (`sin-stage.cjs` in the scratchpad, with `ROUTE`, `CLS` and `ASPECT` set for the family). Check: a table with the widest and narrowest draw and the rule's line start in these notes.
+- (b) Plan the family with the band-free rungs (1 → widest, then steps of about 1.16 up to 2, the last at the master width) in `tools/assets/backdrop-ladders.py`; the `sharp` option only if a copy needs it (test with the plan first). Check: the plan reads 42.0 dB or more at each rung; `--write`; `--check` exit 0; remove the old copies that nothing references.
+- (c) Probe (`machine-bg-draws.cjs`, `MINB=0`, the eleven views on the family's routes) exit 0; audit the routes at 320 and 390 px.
+
+NEXT (queue 143, written 2026-12-10): (a) measure the `bg-pairs` stage's draw widths.
