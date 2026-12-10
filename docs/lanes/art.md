@@ -15708,7 +15708,15 @@ QUEUE 112 (written 2026-12-10, each item names its check):
 - (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 112, written 2026-12-10): (a) confirm the count of BOOSTED tiles is still 63 and re-check any tile whose art changed on `main` since queue 111.
+- (a) DONE (2026-12-10): the BOOSTED count is still 63 on `main` at 52f36c906. No art file (`js/games/new-game-art.js`, `js/lobby.js`) changed on `main` since the queue 111 pass, so no tile needs a re-read. No change.
+- (b) DONE (2026-12-10): whole-lobby layout checks on the current tree: `node tools/ui/audit.cjs --ids lobby --widths 320,390` exit 0; `node tools/ui/picture-gap.cjs --min 10` exit 0; `node tools/assets/badge-overlap.cjs --width 320` exit 0.
+
+QUEUE 113 (written 2026-12-10, each item names its check):
+- (a) Run the full lobby with the three art checks at 390 and 320 px from one command (`tools/ui/landscape-check.cjs --ids lobby` plus `tools/ui/clip-scan.cjs --width 390` for clipped picture text). Check: each exit code recorded; any clipped text fixed with its audit.
+- (b) Read the Vision-list tiles that have no BOOSTED pair (plain-only tiles with a picture and no boost) at 390 px for the first time in these notes, four at a time, with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+
+NEXT (queue 113, written 2026-12-10): (a) run the landscape and clipped-text checks on the lobby.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
