@@ -1,3 +1,7 @@
+## UI lane: the bet buttons on the reworked 568 by 320 routes stay inside the side gutter
+
+The ½, 2× and Clear buttons on Suit Hunt, Cherry Scatter, Vault Key, Dragon Tiger and Baccarat, and their boosts, sit inside the 16 px side gutter in that size, instead of at the screen edge. Their main buttons are unchanged.
+
 ## Games lane: Ring Echo and its Boost get a Calm or Wild ring
 
 Pick Calm or Wild before each spin. Same return on both (96.0000%, or 102.0000% on the Boost, exact over the 12 stops): the values on the ring add to the same total. Wild has two big segments (1.76× and 4× — 4.36× on the Boost) and half the stops pay nothing; Calm has five small segments and one big one. The ring redraws when you switch, the Paytable lists both rings, and the choice is remembered in this browser. The column gap is 2 px tighter so Spin stays above the fold.
