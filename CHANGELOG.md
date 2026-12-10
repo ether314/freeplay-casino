@@ -1,3 +1,14 @@
+## Art lane: the puzzle boards are lit from above instead of flat dark boxes
+
+About seventy puzzle games (and their Boost versions) opened on a plain dark rectangle. Each board now has a soft violet light from above and a faint woven texture; the slots, labels and numbers are unchanged and as readable as before.
+
+## Games lane: new game Heads Row and Heads Row Boost
+
+- Eight coins in a row; the longest row of heads pays and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the arcade start cards show their backdrop art
+
+The start and game-over cards on Gem Dig, Stack Tower, Gem Catch, Whack-a-Gem, Quick Draw, Gem Pairs, Gem Echo and High Striker were almost solid navy, so the game's picture only appeared after Start. The card is now dark behind its words and lighter towards the edges, so the skyline, holes, webs and hills show. The text is as readable as before.
+
 ## Art lane: the table felt is lit green, not a grey smudge
 
 The light pool in the middle of the felt on Blackjack, Baccarat, High-Low, Dragon Tiger, Sic Bo, Craps, Three Card Poker and the other table games was a patch of warm grey. It is now the felt's own green under a lamp. Text is as readable as before.
