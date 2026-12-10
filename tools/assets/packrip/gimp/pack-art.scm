@@ -161,7 +161,7 @@
     ; Dawnpetal: the card backdrop's cherry-blossom grove at dawn (lavender sky, low sun, far hills, blossom canopies, trunks, petal meadow), at the Epic level
     (if bloom
         (begin
-          (bloom-land image W H 3 r light glow)
+          (bloom-land image W H 3 r light glow 0.19)
           ; the foil's softbox washes a pale picture to fog, so the dawn sky is multiplied deeper on the label (the card keeps its bright sky)
           (let ((dp (new-layer image "deepen" W H LAYER-MODE-MULTIPLY 100)))
             (gimp-context-set-foreground '(212 196 242))
