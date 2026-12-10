@@ -53835,3 +53835,20 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Set 1817 closed: all five items answered, and the five folds it found are cleared in set 1818.
 - Queue status: sets 1817 and 1818 are closed. Next: set 1819, a Vision list from the 561 to 700 band's remaining screens (the dice and card games at 600 by 900 that are not folds but may leave a large empty area), written before its first item starts.
 
+## Set 1819: the two edges of the 561 to 700 px band (queue)
+1. (open) Fold at 561 by 900 over all routes (the band's lower edge, where the phone rules stop). Check: `fold-check --width 561 --height 900` reports 0 folds.
+2. (open) Fold at 700 by 900 over all routes (the band's upper edge, where the tablet rules start). Check: `fold-check --width 700 --height 900` reports 0 folds.
+3. (open) Header and stage overlap at 561 and 700 px. Check: `overlap.cjs --widths 561,700` and `overlap.cjs --root .stage --widths 561,700` both exit 0.
+4. (open) Layout audit at 561 and 700 px for the lobby and the slots, dice and keno screens. Check: `audit --widths 561,700 --ids lobby,slots,dice,keno` exit 0.
+5. (open) The band's portrait rules do not apply in landscape: fold at 844 by 390 over all routes is unchanged from its last run. Check: `fold-check --width 844 --height 390` reports the same count as before set 1818 (record the count first).
+- Queue status: five items written with checks. Next: item 1.
+1. FOUND (not fixed yet): `fold-check --width 561 --height 900` over 424 routes: 9 folds. Gem 3D 901 px (1 over), Gem HD 902 (2), Vault Boost 904 (4), Vault Rush 905 (5), Gem Stack 921 (21), Baccarat and Baccarat Boost 924 (24 each), Bingo 933 (33), Marbles 942 (42). The band rules of set 1818 begin at 561 px, but these folds remain at that edge because a narrower column wraps more text, so the 600 by 900 fixes do not carry down to 561 by 900.
+
+## Set 1820: the nine folds at 561 by 900 (queue)
+1. (open) Gem 3D, Gem HD, Vault Boost and Vault Rush (1 to 5 px over): their SPIN button is a few px low. Check: `fold-check --ids gem3d,gemhd,vaultboost,vaultrush --width 561 --height 900` reports 0 folds (the fix is one band rule on their SPIN block, or the stage padding in the band, decided when the first one is measured).
+2. (open) Gem Stack (21 px): Drop above the fold at 561 by 900. Check: `fold-check --ids gemstack --width 561 --height 900` reports 0 folds.
+3. (open) Baccarat and Baccarat Boost (24 px): Deal above the fold at 561 by 900. The 600-band card rule (UI-1818-2) is widened to start at 540 px if that alone clears it; otherwise a second rule. Check: `fold-check --ids baccarat,baccaratboost --width 561 --height 900` reports 0 folds.
+4. (open) Bingo (33 px): Call above the fold at 561 by 900. Check: `fold-check --ids bingo --width 561 --height 900` reports 0 folds.
+5. (open) Marbles (42 px): Start race above the fold at 561 by 900. The UI-1818-1 track cap (528 px) is tightened to 500 px in the same band if needed. Check: `fold-check --ids marbles --width 561 --height 900` reports 0 folds, and `audit --ids marbles --widths 561` is clean.
+- Queue status: item 1 is found; set 1820 holds the five fixes, smallest first (item 1, the four 1 to 5 px routes, then Gem Stack, Baccarat, Bingo, Marbles).
+
