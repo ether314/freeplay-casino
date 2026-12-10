@@ -6346,3 +6346,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Checks: `landscape-check.cjs --viewports 568x320 --ids lobby`: first tile 282, sideways 0, below 0. `--viewports 667x375 --ids lobby`: sideways 0, below 0. The 390-high phone (844 by 390) is outside the band and was not changed.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vision 2 and 3 are parked in the games lane's files (set 1313 and set 1307). The queue is empty; the next set takes a new item from the lane goal.
+
+## Set 1316 (2026-12-10): the lobby's landscape rules reach 420 px high (a 844 by 390 phone)
+- Measured (`lobbyl844.cjs`) before the change: at 844 by 390 the first tile started at 318 px (72 px on the screen), outside the 380 px band of set 1315.
+- Change: the lobby's landscape band (UI-O1313-1) now runs to 420 px high, the same band as the hero heading (UI-O1313-2). It touches only the lobby's hero margin, search row, result count and section head.
+- Measured after: first tile 277 px at 844 by 390 (from 318); 282 px at 568 by 320 and 667 by 375 (unchanged).
+- Checks: `landscape-check.cjs --ids lobby` at 568 by 320, 667 by 375 and 844 by 390: sideways 0, main action below 0, for each. Lobby only; no game route is in the band.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty again. The next set takes a new item from the lane goal; the open Vision items 2 and 3 are in the games lane's files (set 1313 and 1307).
