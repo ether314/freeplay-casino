@@ -52934,4 +52934,7 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 2. Clip scan at 667 by 375: `node tools/ui/clip-scan.cjs --width 667 --height 375 --list`, exit 0 or each route named.
 3. Focus contrast at 320 by 568 after set 1739: `node tools/ui/focus-contrast.cjs --width 320 --height 568 --list`, exit 0 or each control named.
 4. Close set 1741: one line each, then ship.
-- Queue status (set 1741): none done. Start: item 1.
+- set 1741 item 1 (tap gap at 320 by 568): 0 pairs across 387 routes, exit 0. Pass.
+- set 1741 item 2 (clip scan at 667 by 375): 0 clipped across 387 routes, exit 0. Pass.
+- set 1741 item 3 (focus contrast at 320 by 568): 0 of 6,893 focused controls under 3:1 across 387 routes, exit 0. Pass.
+- Queue status (set 1741): all three pass; item 4 is this line. Next: write set 1742 from the Vision list.
