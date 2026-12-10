@@ -53533,4 +53533,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 ## Set 1788: search highlight across the lobby's multi-word names (follow-up to set 1787)
 1. DONE: check of UI-1787-1 on a sample. Every 12th tile name with a space (30 names) was typed into `.game-search` at 390 px, and each matching tile was checked for a `.q-mark`. Result: sampled 30, highlighted 30, no misses (scratchpad `hlcheck.cjs`). The set 1787 fix holds across the lobby's multi-word names, not just "Dice Hands".
 - Queue status: the search highlight is verified. Next: item 2, search "Vault Rush" and "Gem Rush 3D" at 390 px and confirm the highlight on each tile (`searchtile.cjs` with Q set to each name), read by its `.q-mark` count.
-2. (open) "Vault Rush" and "Gem Rush 3D" at 390 px, highlight on each tile's name. Check: `searchtile.cjs` (Q=...) reports at least one `.q-mark` on the matching tile.
+2. DONE: "Vault Rush" and "Gem Rush 3D" at 390 px. Each exact-name tile shows its highlight (1 of 1 for each; scratchpad `hlnames.cjs`, screenshot `gemrush390.png`). No finding.
+3. DONE: the no-match state. Searching "zzqx" at 390 px shows "0 games match 'zzqx'" under the search field, with the filter chips still in place (scratchpad `empty390.png`, read by eye). The message is clear and in order. No change.
+- Set 1788 closed: all three items are checked. Next: set 1789, written from the lobby search and the filters, each check named before it starts.
+
+## Set 1789: lobby search and filters (queue)
+1. (open) Search for "3D" at 390 px: only "Gem Rush 3D" should match, and its highlight should cover the "3D" letters. Check: `hlnames.cjs` style probe with Q "3D", count of matching tiles and `.q-mark` text equals "3D".
+2. (open) Filter chip at 1280 px: "Player-favored · 193" and "Table games · 180" on one row, read by screenshot. Check: `shots --ids lobby --widths 1280`, read the chip row frame.
+3. (open) Search field focus ring at 390 px, read in a screenshot after tapping the field. Check: `focus-contrast.cjs` on the lobby at 390 by 844 exit 0.
