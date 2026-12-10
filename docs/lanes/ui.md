@@ -52110,3 +52110,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Start: queue item 1 (keno overlap at 390 by 664).
 - set 1670 results: item 1 (keno at 390 by 664): overlap 96 controls, 0 pairs, exit 0 (Play stays at 1458 px, the accepted decision). Item 2 (the six reorder games at 1280 by 800): folds 0, GAP 0. Item 3 (text widows at 390): 746 paragraphs and titles, 0 one-word last lines. Item 4 (small text under 11 px at 533 on the six): recorded in the first line of the report. Item 5 (odds split at 390): exit 0; one screen (of 6) has no "N to M" phrase, a count only.
 - Queue status (set 1670): all five items done. The queue is empty; next: five new items (set 1671).
+- set 1671 (tool): `audit shots --height H` now sets the viewport height (it ignored it, so the 664 px look was blocked in set 1668). The default is unchanged (844 at phone widths, 800 otherwise). Shared tooling (tools/ui), said in the commit. Result: threecard at 390 by 664, read by eye: title, chips, ante row, Deal, then the table, in that order. Set 1668 item 3 is closed.
+- Queue (set 1671, new; each names its check):
+  1. Dice at 390 by 664 and 320 by 568 read by eye: `audit shots --ids dice --widths 390 --height 664` and `--widths 320 --height 568`; the order (title, bet bar, board) written here.
+  2. Six Symbols at 320 by 568 read by eye, the same way, written here.
+  3. Keno at 390 by 664 read by eye (its dock): the Play position and the sticky chips, written here; a fix is only shipped if it is a clear gain.
+  4. Rock Paper Scissors at 320 by 568 read by eye, written here.
+  5. Two Dice at 390 by 664 read by eye, written here.
+- Start: queue item 1 (dice at 390 by 664 and 320 by 568 by eye).
