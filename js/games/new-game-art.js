@@ -1257,3 +1257,17 @@ export const artCouponDice = () => {
   });
   return frame('coupon', ...out);
 };
+
+export const artDiceClimb = () => {
+  // five dice rising 1 2 4 5 then a drop to 3: the climb is outlined gold
+  const out = [];
+  const faces = [1, 2, 4, 5, 3];
+  const dots = { 1: [[0.5, 0.5]], 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]] };
+  faces.forEach((f, i) => {
+    const x = 8 + i * 37;
+    const y = 82 - i * 8 - (i === 4 ? -24 : 0);
+    out.push(el('rect', { x, y: y - 26, width: 32, height: 32, rx: 7, fill: '#fffdf6', stroke: i < 4 ? GOLD : '#7a6a90', 'stroke-width': i < 4 ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 32, cy: y - 26 + dy * 32, r: 3.6, fill: INK })));
+  });
+  return frame('diceclimb', ...out);
+};
