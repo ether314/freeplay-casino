@@ -7826,3 +7826,72 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: small text at 1280 by 900 on the lobby (small-text.cjs --width 1280 --height 900 --ids lobby). Check: any class under 11 px is named.
 - Next: item 6 (overlap census at 1280 by 900 on the card family) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1447 (2026-12-10): Vision 6 to 10 at 1280 by 900 (all clean, no code change)
+- Vision 6, overlap census at 1280 by 900 on the 16 card-family routes: 288 controls, 0 overlapping pairs.
+- Vision 7, contrast at 1280 on the lobby: clean (1 screen).
+- Vision 8, fold check at 1280 by 900 on the 16 card-family routes and lottery: 17 action buttons measured, 0 folds.
+- Vision 9, focus return at 1280 by 900 on weighingscale's Paytable: 2 dialogs opened and closed by Escape, 0 focus lost.
+- Vision 10, small text at 1280 by 900 on the lobby: 0 text elements under 11 px.
+- Decision: no code change; all five pass.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1447, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: tap-size at 1280 by 900 on the card family, as a count (a desktop pointer, so the count is recorded, not fixed). Check: count and list in the notes.
+7. NEW: clip scan at 1280 by 900 on the card family (clip-scan.cjs --width 1280 --height 900 --ids ...). Check: exit 0.
+8. NEW: text widows at 1280 on the card family (text-widows.cjs --widths 1280 --ids ...). Check: 0 one-word last lines.
+9. NEW: keyboard reach at 1280 by 900 on the lobby (audit.cjs keyboard --ids lobby --report FILE). Check: clean.
+10. NEW: picture gap at 1280 by 900 on the card family (picture-gap.cjs --width 1280 --height 900 --min 10 --ids ...). Check: count of gaps under 10 px recorded.
+- Next: item 6 (tap-size at 1280 by 900 on the card family, as a count) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1448 (2026-12-10): Vision 6 (a desktop count) and Vision 7 to 10 (clean)
+- Vision 6, tap-size at 1280 by 900 on the 16 card-family routes: 208 pointer targets (the list run counts 257 with the search and the links), 80 under 44 px. The smallest target is 68 by 24 px (a back link), and none has a side under 24 px, the WCAG 2.5.8 minimum for a pointer. Decision: recorded, not changed. 44 px is the touch bar the lane commits to (390 by 844 and 412 by 915), and a desktop pointer meets AA at 24 px. The 80 are the board and pick buttons at 40 to 47 px and the 81 by 26 px links, all above 24 px.
+- Vision 7, clip scan at 1280 by 900 on the card family: 0 clipped text (0 truncated with an ellipsis).
+- Vision 8, text widows at 1280 on the card family: 840 paragraphs and titles, 0 one-word last lines.
+- Vision 9, keyboard reach at 1280 by 900 on the lobby: clean (1 screen).
+- Vision 10, picture gap at 1280 by 900 on eight card-family routes: 0 pictures closer than 10 px.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1448, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: contrast at 1280 by 900 on the card family (audit.cjs contrast --ids ... --widths 1280 --report FILE). Check: exit 0.
+7. NEW: focus-contrast at 1280 by 900 on the card family (focus-contrast.cjs --width 1280 --height 900 --ids ...). Check: 0 focus rings under 3:1.
+8. NEW: overlap census at 1280 by 900 on the lobby (overlap-check.cjs --width 1280 --height 900 --ids lobby). Check: 0 new pairs.
+9. NEW: dialog widows at 390 on lottery and bridgehands Paytables (dialog-widows.cjs --ids lottery,bridgehands). Check: exit 0.
+10. NEW: tap gap at 1280 by 900 on the card family, as a count (desktop pointer; recorded, not fixed). Check: pair count and list in the notes.
+- Next: item 6 (contrast at 1280 by 900 on the card family) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1449 (2026-12-10): Vision 6 to 10 at 1280 by 900 and 390 (clean, with one desktop count recorded)
+- Vision 6, contrast at 1280 on the 16 card-family routes: clean (16 screens).
+- Vision 7, focus-contrast at 1280 on the card family: 0 of 288 focused controls under 3:1 (0 with no outline).
+- Vision 8, overlap census at 1280 by 900 on the lobby: 409 controls, 0 overlapping pairs.
+- Vision 9, dialog widows at 390 on lottery and bridgehands Paytables: 3 dialogs, 7 paragraphs, 0 one-word last lines.
+- Vision 10, tap gap at 1280 by 900 on the 16 card-family routes: 48 pairs closer than 8 px. The pairs are the bet tools (the half, double and Clear buttons, 6 px apart) on bridgehands and dominolinks, and the Sound and more icons in the header (6 px). Decision: recorded, not changed. The 8 px gap is the phone bar (set 1431: 0 pairs at 390 by 844 on these routes); at desktop a mouse meets the 24 px pointer minimum, and the header icons belong to the shared chrome. Changing the bet tools is a games-lane file.
+- Decision: no code change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1449, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: tap gap at 1280 by 900 on the lobby, as a count (desktop; recorded, not fixed). Check: pair count and list in the notes.
+7. NEW: audit at 1280 by 900 on lottery (audit.cjs --widths 1280 --ids lottery). Check: clean.
+8. NEW: text widows at 844 by 390 on the card family (text-widows.cjs --widths 844 --ids ...). Check: 0 one-word last lines.
+9. NEW: overlap census at 844 by 390 on the lobby (overlap-check.cjs --width 844 --height 390 --ids lobby). Check: 0 new pairs.
+10. NEW: contrast at 390 on lottery (audit.cjs contrast --ids lottery --widths 390). Check: exit 0.
+- Next: item 6 (tap gap at 1280 by 900 on the lobby, as a count) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

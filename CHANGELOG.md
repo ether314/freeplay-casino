@@ -1,3 +1,6 @@
+## Games lane: new game Bead String and Bead String Boost
+
+Twelve two-color beads are threaded onto a necklace one at a time. The game finds how symmetric it is: its period (the smallest turn that leaves the pattern unchanged) and whether it can also be flipped onto itself, and draws the mirror axes in gold. The pair pays; a plain necklace is the commonest result and all one color is the 1-in-2,048 jackpot. 96.0000% exact over all 4,096 strings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a plain necklace). The simulator checks the counts three other ways: Möbius inversion, dihedral orbits and per-reflection fixed counts.
 ## Art lane: Heads and High balances its coin and die
 
 The die in Heads and High was drawn about a quarter smaller than its coin (its tilt had hidden the true size in the first measurement). The coin is now a little smaller and the die a little larger, so the two share the picture about evenly. Tails and Even and Roll and Flip keep their sizes; their dice now sit in a scaled wrapper, so each die keeps its tilt.
