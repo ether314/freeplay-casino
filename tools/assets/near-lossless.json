@@ -183,6 +183,432 @@
   "path": "assets/symbols-3d/webp/emerald.webp",
   "reading": 44.0
  },
+ "gemrush-frame-band-480.webp": {
+  "border": {
+   "bands": [
+    [
+     "zs",
+     1.9375,
+     2.0625
+    ]
+   ],
+   "family": "base",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 480
+  },
+  "boxes": [
+   326,
+   351,
+   401
+  ],
+  "bytes": 11714,
+  "level": 80,
+  "path": "assets/machine/gemrush-frame-band-480.webp",
+  "reading": 41.6
+ },
+ "gemrush-frame-band-496.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     1.3125,
+     1.8125
+    ],
+    [
+     "zs",
+     2.0625,
+     2.3125
+    ]
+   ],
+   "family": "base",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 496
+  },
+  "boxes": [
+   345,
+   346,
+   367,
+   373,
+   376,
+   395,
+   408,
+   426,
+   439,
+   451
+  ],
+  "bytes": 11414,
+  "level": 85,
+  "path": "assets/machine/gemrush-frame-band-496.webp",
+  "reading": 41.7
+ },
+ "gemrush-frame-band-560.webp": {
+  "border": {
+   "bands": [
+    [
+     "zs",
+     2.3125,
+     2.5625
+    ]
+   ],
+   "family": "base",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 560
+  },
+  "boxes": [
+   387,
+   408,
+   417,
+   439,
+   476,
+   502
+  ],
+  "bytes": 17700,
+  "level": 85,
+  "path": "assets/machine/gemrush-frame-band-560.webp",
+  "reading": 42.4
+ },
+ "gemrush-frame-band-624.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     1.8125,
+     2.8125
+    ],
+    [
+     "zs",
+     2.5625,
+     3.3125
+    ]
+   ],
+   "family": "base",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 624
+  },
+  "boxes": [
+   428,
+   448,
+   461,
+   469,
+   470,
+   483,
+   489,
+   502,
+   505,
+   509,
+   527,
+   530,
+   533,
+   549,
+   552,
+   564,
+   571,
+   577,
+   596,
+   602,
+   627,
+   652,
+   658,
+   690
+  ],
+  "bytes": 15698,
+  "level": 85,
+  "path": "assets/machine/gemrush-frame-band-624.webp",
+  "reading": 41.6
+ },
+ "gemrush-frame-band-752.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     2.8125,
+     3.8125
+    ],
+    [
+     "zs",
+     3.3125,
+     null
+    ]
+   ],
+   "family": "base",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 752
+  },
+  "boxes": [
+   550,
+   571,
+   591,
+   592,
+   611,
+   614,
+   632,
+   636,
+   652,
+   658,
+   677,
+   680,
+   702,
+   721,
+   727,
+   752,
+   777,
+   784,
+   802,
+   815,
+   846,
+   878,
+   909,
+   940
+  ],
+  "bytes": 21562,
+  "level": 85,
+  "path": "assets/machine/gemrush-frame-band-752.webp",
+  "reading": 41.1
+ },
+ "gemrush-frame-band-816.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     3.8125,
+     null
+    ]
+   ],
+   "family": "base",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 816
+  },
+  "boxes": [
+   972,
+   1003
+  ],
+  "bytes": 36278,
+  "level": 90,
+  "path": "assets/machine/gemrush-frame-band-816.webp",
+  "reading": 42.0
+ },
+ "gemrush-frame-boost-band-448.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     1.1875,
+     1.8125
+    ],
+    [
+     "zs",
+     1.8125,
+     2.0625
+    ]
+   ],
+   "family": "boost",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 448
+  },
+  "boxes": [
+   306,
+   313,
+   326,
+   329,
+   345,
+   351,
+   376,
+   401,
+   408,
+   439
+  ],
+  "bytes": 8390,
+  "level": 80,
+  "path": "assets/machine/gemrush-frame-boost-band-448.webp",
+  "reading": 41.9
+ },
+ "gemrush-frame-boost-band-496.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     1.8125,
+     2.0625
+    ],
+    [
+     "zs",
+     2.0625,
+     2.5625
+    ]
+   ],
+   "family": "boost",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 496
+  },
+  "boxes": [
+   346,
+   367,
+   373,
+   387,
+   395,
+   408,
+   417,
+   426,
+   439,
+   451,
+   470,
+   476,
+   502
+  ],
+  "bytes": 13960,
+  "level": 90,
+  "path": "assets/machine/gemrush-frame-boost-band-496.webp",
+  "reading": 41.5
+ },
+ "gemrush-frame-boost-band-624.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     2.0625,
+     2.8125
+    ],
+    [
+     "zs",
+     2.5625,
+     3.5625
+    ]
+   ],
+   "family": "boost",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 624
+  },
+  "boxes": [
+   428,
+   448,
+   461,
+   469,
+   483,
+   489,
+   505,
+   509,
+   527,
+   530,
+   533,
+   549,
+   550,
+   552,
+   564,
+   571,
+   577,
+   592,
+   596,
+   602,
+   614,
+   627,
+   652,
+   658,
+   677,
+   690,
+   702
+  ],
+  "bytes": 19792,
+  "level": 90,
+  "path": "assets/machine/gemrush-frame-boost-band-624.webp",
+  "reading": 41.8
+ },
+ "gemrush-frame-boost-band-704.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     2.8125,
+     3.5625
+    ]
+   ],
+   "family": "boost",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 704
+  },
+  "boxes": [
+   721,
+   752,
+   784,
+   815,
+   846,
+   878
+  ],
+  "bytes": 24062,
+  "level": 85,
+  "path": "assets/machine/gemrush-frame-boost-band-704.webp",
+  "reading": 41.4
+ },
+ "gemrush-frame-boost-band-736.webp": {
+  "border": {
+   "bands": [
+    [
+     "zs",
+     3.9375,
+     null
+    ]
+   ],
+   "family": "boost",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 736
+  },
+  "boxes": [
+   652,
+   702,
+   802
+  ],
+  "bytes": 22584,
+  "level": 85,
+  "path": "assets/machine/gemrush-frame-boost-band-736.webp",
+  "reading": 41.1
+ },
+ "gemrush-frame-boost-band-816.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     3.5625,
+     null
+    ]
+   ],
+   "family": "boost",
+   "kind": "frame",
+   "mode": "q95",
+   "sharp": true,
+   "width": 816
+  },
+  "boxes": [
+   909,
+   940,
+   972,
+   1003
+  ],
+  "bytes": 36184,
+  "level": 90,
+  "path": "assets/machine/gemrush-frame-boost-band-816.webp",
+  "reading": 41.8
+ },
  "gemrush-plaque-band-480-lossless.webp": {
   "border": {
    "bands": [
