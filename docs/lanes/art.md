@@ -14925,7 +14925,16 @@ QUEUE 47 (written 2026-12-10, each item names its check):
 - (b) Vision: Cheapest Route (artCheapestRoute) at 2x: the route graph must read as a route. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 47, written 2026-12-10): (b) Cheapest Route tile at 2x.
+- (a) DONE, no change (2026-12-10): Lone One and All Same at 390 both show three dice on a table, All Same with three matching faces.
+- (b) DONE, no change (2026-12-10): Cheapest Route at 2x shows a grid of toll numbers with a gold path through it.
+- (c) Not needed: no picture changed in queue 47.
+
+QUEUE 48 (written 2026-12-10, each item names its check):
+- (a) Vision: Balance Beam at 2x: the beam with the weights must read as balance. Check: tile read at 2x, decision recorded.
+- (b) Vision: Bracket at 2x: the bracket lines must read as a knockout bracket. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 48, written 2026-12-10): (a) Balance Beam tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
