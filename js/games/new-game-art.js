@@ -477,6 +477,30 @@ export const artNewHigh = () => {
   return frame('newhigh', ...out);
 };
 
+export const artPickThreeOfTen = () => {
+  // ten cells in two rows of five; three are picked and lit green, the rest stay grey
+  const picked = new Set([1, 4, 7]);
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    const x = 36 + (i % 5) * 26, y = 54 + Math.floor(i / 5) * 30;
+    out.push(el('rect', { x, y, width: 20, height: 22, rx: 5, fill: picked.has(i) ? '#22d283' : '#8a8a96', stroke: INK, 'stroke-width': 1.5 }));
+  }
+  return frame('pickthreeoften', ...out);
+};
+
+export const artTriplePick = () => {
+  // three dice all showing the chosen face, a three, with a gold ring marking that face as the pick
+  const PIPS = [[-5, -5], [0, 0], [5, 5]];
+  const die = (cx, cy) => {
+    const out = [el('rect', { x: cx - 16, y: cy - 16, width: 32, height: 32, rx: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 })];
+    PIPS.forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: cy + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [el('circle', { cx: 100, cy: 80, r: 60, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-dasharray': '4 5' })];
+  out.push(...die(66, 76), ...die(100, 76), ...die(134, 76));
+  return frame('triplepick', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];

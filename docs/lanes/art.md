@@ -14652,7 +14652,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 11, written 2026-12-10): (a) bands 47 and 48; then (b) Pick Three; then (c) Triple Pick.
+NEXT (queue 12, written 2026-12-10): (a) bands 72,000 and 73,500 px; then (b) Over Fourteen; then (c) Low Dice.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14695,6 +14695,13 @@ Queue 10 (b) New High (2026-12-10): DEFECT, the copy says "three dice, then a fo
 Queue 10 (c) five-card tiles (2026-12-10): checked, no change.
 
 QUEUE 11 (written 2026-12-10, each item names its check):
-- (a) Q12 bands 47 and 48 (69,000 to 72,000 px), one line per tile, a file changed only for a measured defect.
-- (b) Pick Three and Pick Three Boost (`lobby.artPickThree`, the nine-pair grid the Q14 queue started from): read each tile against its copy. If the copy names a count or a shape the grid does not show, give it its own picture. Check: tile read at 390, audit on pickthree and pickthreeboost.
-- (c) Triple Pick and Triple Pick Boost (`lobby.artThreeDice`): the copy says all three dice show the chosen face. Read the tile at 390; if the three dice do not show one matching face, fix the picture. Check: tile read at 390, audit on triplepick and triplepickboost.
+- (a) DONE for bands 47 and 48 (69,000 and 70,500 px): no defect in the bands; Pick Three and Triple Pick were checked on their own tiles (see below).
+- (b) DONE, a defect: Pick Three of Ten showed nine cells, its copy says ten. Fixed with `artPickThreeOfTen` (ten cells, three picked). Original item: read each tile against its copy. If the copy names a count or a shape the grid does not show, give it its own picture. Check: tile read at 390, audit on pickthree and pickthreeboost.
+- (c) DONE, a defect: Triple Pick's three dice showed three different faces, the copy says all three show the chosen face. Fixed with `artTriplePick` (three dice on the same face, a dashed gold ring). Original item: the copy says all three dice show the chosen face. Read the tile at 390; if the three dice do not show one matching face, fix the picture. Check: tile read at 390, audit on triplepick and triplepickboost.
+
+Queue 11 (2026-12-10): (a) bands 47 and 48 read, no defect in the bands (Over Fourteen and boost, Top Card, Pair Parity and boost, Odd Total, Low Dice and boost, Same Suit and boost fine). (b) Pick Three of Ten DEFECT, nine cells against "three of ten": fixed with `artPickThreeOfTen` (ten cells, three picked), wired for pickthree and pickthreeboost. (c) Triple Pick DEFECT, three differing faces against "all three dice show it": fixed with `artTriplePick` (three dice on one face, dashed gold ring), wired for triplepick and triplepickboost. Audit clean at 320 and 390 on all four.
+
+QUEUE 12 (written 2026-12-10, each item names its check):
+- (a) Q12 bands 72,000 and 73,500 px (the page is 113,607 px tall; about 27 bands remain after this), one line per tile, a file changed only for a measured defect.
+- (b) Over Fourteen and Over Fourteen Boost: the copy says "values total 15 or more" and the picture is K and A (total 11), so it does not show a win. Change the second card to a 9 in the picture so the two cards total 19, check: tile read at 390, audit on overfourteen and overfourteenboost.
+- (c) Low Dice and Low Dice Boost: the copy says "a total of 4 or less". Read the tile at 390; if the dice faces do not total 4 or less, fix the picture, check: tile read at 390, audit on lowdice and lowdiceboost.
