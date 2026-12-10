@@ -7062,3 +7062,17 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The 360 by 800 portrait bar (secondary, set 1351) after the new routes: `fold-check --width 360 --height 800` over every route. Check: the fold count written here; each new fold gets its rule in its own section.
 - Next: item 5 (the 360 by 800 fold check over every route).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1391 (2026-12-10): Vision 5, the 360 by 800 fold check over every route: 9 folds, 4 of them the new Ladder Climb and Stable Match pair (UI-O1391-1 fixed)
+- Fold check at 360 by 800 on the merged tree: 372 routes, 9 folds: gem3d, gemhd, vaultrush (stage art, decided, set 1333), lottery (decided, set 1329), play-money (the lobby's own page, set 1360), and the new routes ladderclimb and its boost (Deal 805), stablematch and its boost (Deal 803).
+- Change (UI-O1391-1, app.css end of file): the narrow portrait band's 0.94 zoom (UI-O1352-1) for the four new routes. Measured: fold-check at 360 by 800 on the four: 0 folds; at 390 by 844: 0 folds; overlap-check at 360 by 800 on the four: 0 pairs; audit at 360 on ladderclimb and stablematch: clean. The full 360 by 800 fold count is now 6 (the decided set), from 9.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1391, 2026-12-10)
+1. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge. Check: counts hold (0 new pairs at 390 by 844; 38 dock pairs at 412 by 915; Lottery the only fold at 412 by 915; 15 below at 667 by 375; 6 folds at 360 by 800, the decided set).
+2. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+3. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375 and 1381.
+4. The overlap census at 412 by 915 over the games lane's newest routes (the docks and any new pair). Check: the count written here; fixes only on the lane's own rules.
+5. The 360 by 800 fold check repeated after each games-lane merge; a new fold gets its rule in its own section (the narrow band's zoom, UI-O1352-1). Check: the fold list written here.
+- Next: item 4 (the 412 by 915 overlap census over the newest routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
