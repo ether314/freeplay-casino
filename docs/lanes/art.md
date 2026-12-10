@@ -15188,6 +15188,16 @@ QUEUE 71 (written 2026-12-10, each item names its check):
 - (c) Vision: read one lobby tile per round at 2x (`tile2x.cjs`) against its copy, starting with the newest art tiles in `js/main.js`. Check: each read recorded here; a measured mismatch fixed with its check.
 
 NEXT (queue 71, written 2026-12-10): (b) the lobby layout audit (exit 0).
+- (b) DONE (2026-12-10): `audit.cjs --ids lobby --widths 320,390` exit 1 on one finding: Bit Flip Lights' blurb, a middle dot starting a line at 320 px ("dom presses · the lights"). Fixed with a non-breaking space before the dot in `js/main.js` (copy unchanged). Cross-lane change for the games lane, logged in `docs/lanes/cross-lane.md`. Re-audit `--ids lobby,bitflip --widths 320,390`: exit 0. The whole lobby then passed again (372 routes plus the lobby, seven batches, exit 0 each, 0 errors), because `js/main.js` reaches every route.
+- (c) Not run this round: the 2x tile read is queue 71 (c) for the next round.
+- (a) Not needed: lottery did not change; see queue 70 (b).
+
+QUEUE 72 (written 2026-12-10, each item names its check):
+- (a) Vision: read the newest art tiles at 2x (`tile2x.cjs`) against their copy, one per round, starting with the most recent art tiles in `js/main.js` (`art: gameArt.`). Check: each read recorded here; a measured mismatch fixed with its check.
+- (b) Standing check: `node tools/ui/dot-start.cjs` or `audit.cjs --ids lobby --widths 320,390` after any blurb change. Check: exit 0, recorded here.
+- (c) Standing check: `node tools/ui/text-widows.cjs` after the next art copy change. Check: 0 one-word last lines, recorded here.
+
+NEXT (queue 72, written 2026-12-10): (a) the 2x read of the newest art tile.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
