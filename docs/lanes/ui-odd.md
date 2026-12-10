@@ -7226,3 +7226,16 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The lobby at 844 by 390 and 667 by 375 (the first tile and PLAY lines, the lobby probe) after the new tiles. Check: figures written here.
 - Next: item 5 (the lobby at the two landscape heights).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1404 (2026-12-10): Vision 5, the lobby at the two landscape heights: first tile top 277 px and PLAY bottom 563 px at 844 by 390; first tile top 282 px and PLAY bottom 587 px at 667 by 375
+- Both are lists below their first screen, as on 568 by 320 (set 1388). No control is covered by a dock; no change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1404, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. The lane's queue is recurring checks until the next games-lane merge. Check: at the next merge, the sweeps of item 1 and item 2 run and their counts are written here.
+- Next: wait for the next games-lane merge (item 1 and 2), then run them.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
