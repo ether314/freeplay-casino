@@ -52349,3 +52349,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1688 items 2 to 4 (end-of-page Keno, read by eye): 390 by 664: bet row with Play visible at the end (item 1). 414 by 736 and 320 by 568: at scroll 900 the page was not at its end at 320, so the end was re-taken at scroll 2000: the bet row with Play visible. Keno Boost at 390 by 664: bet row with Play visible. Desktop 1280 by 800: bet row, Play and paytable in place. Pass.
 - FINDING (set 1688, found in the 320 by 568 end shot): the Keno message ("Pick 10 numbers, then play.") painted over the coin counter in the top bar when scrolled, because `.dice-message` is z 61 and `.topbar` was z 20. Fix (css/app.css, last rule): `.topbar { z-index: 62 }`. Re-taken: the message is under the top bar, the bet row and Play in view. Modals (z 80) and toasts (z 90) still draw above. focus-return at 390 by 844: run after the change.
 - Queue status (set 1688): items 1 to 4 done; item 5 (record the Keno decision) done by this entry: Keno's Play is reached at the page end, and the message no longer overlaps the top bar. Next: set 1689.
+
+## Set 1689 (written when set 1688 closed; each item names its check)
+1. The top-bar fix on the other result-line games: `audit.cjs shots --ids dice,plinko,mines --widths 320 --height 568 --scroll 2000`, read by eye: no message or result line paints over the top bar. Fix only where one does.
+2. The top-bar fix on the arcade stat boxes (`node tools/ui/arcade-hud.cjs --widths 320,390`): exit 0 after the z change.
+3. The keyboard check after the top-bar change: `node tools/ui/audit.cjs keyboard --report <scratchpad file>` in the background, then read the report: no new control that Tab never reaches.
+4. The seeded lobby scrolled to its end at 320 by 568 (`shots --ids lobby --widths 320 --height 568 --seed-recent --scroll 2000`), read by eye: the footer and the Play money link in view and not under the top bar.
+5. Vision: the Mines dock (UI-1675a, parked) at 390 by 664 scrolled to its end, read by eye, to see whether the set 1675 caption collision still shows after the top-bar change. Record the look; no change without a measured reason.
+- Queue status (set 1689): none done. Start: item 1.
