@@ -2197,7 +2197,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .ck-pays { margin-top: 0 !important; }
   body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .ck-screen { margin-bottom: 0 !important; }
-  body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bj-panel > .chips { zoom: 0.7; }
+  body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bj-panel > .chips { zoom: 1; }
 }
 
 /* UI-O1261-3: the last of the four: the Two Dice pick row at 70%, the Three Card felt at 65%, and the Heads Red boost's picture row at 80%. */

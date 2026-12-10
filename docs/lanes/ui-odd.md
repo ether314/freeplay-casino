@@ -8896,6 +8896,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 (390 by 844 check on the changed routes: diceduel, overunder, chuckaluck and boost, coinstreak, ladder): fold-check `folds 0` (6 routes, 0 gap misses); tap-size `under 44 px: 0` (74 targets). The zoom rules sit in the 330 px landscape band only, so the committed bar is unchanged.
 - Items 1 and 2: carried, not started in this set.
 
+## Queue for set 1543 (start item 1 next)
+1. Six Symbols chips at 31 by 31 px and the bottom buttons of the Two Dice family (the rest of the 36 under-44 px targets in the eight-route check: rps and boost 6 each, Two Dice, Heads Red and Three Card 4 each): probe with `chipzoom.cjs` (R=sixsymbols) and `btnchain.cjs` (R=twodice) for the bet-line zoom, then the same fold, overlap and tap checks.
+2. Tap census at 568 by 320 after sets 1537 to 1542, two halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts per route recorded against the set 1532 numbers (1021 and 1463).
+3. Standing check of the committed bars after sets 1533 to 1542: `fold-check --width 390 --height 844` and `tap-size --width 390 --height 844` on the touched families (the chip and pick-row routes above). Check: 0 folds and 0 under 44 px.
+
+## Set 1542 (2026-12-10)
+- Two Dice, Heads Red, Rock Paper Scissors and Three Card (and boosts; 8 routes) at 568 by 320. The chip row (`.bj-panel > .chips`) was at zoom 0.7 (css/app.css line 2200). Probe (`chipzoom.cjs`, R=twodice): zoom 0.8 gives 35 px chips and Roll 229 px; zoom 1 gives 44 px and Roll 238 px.
+- Change: line 2200 `zoom: 1` (was 0.7). Checks: fold-check `folds 0`, `gaps ... outside the band 0`; overlap-check `overlapping pairs 0`; landscape-check no BELOW or SIDEWAYS line; tap-size under 44 px down from 68 to 36 (rps and boost 6 each; Two Dice, Heads Red and Three Card 4 each left).
+- A first attempt used the wrong value (`0.8`); the sed matched nothing and the figures above are the baseline, which is why the check ran against HEAD first.
+
 ## Queue for set 1542 (start item 1 next)
 1. The chips of Two Dice and Two Dice Boost (31 by 31 and 35 by 35 px, 8 per route pair) and the bottom buttons (35 to 37 px tall, 93 px wide Roll included): the 0.8 chip zoom of the 330 band (`body .game:is(.twodice, ...) .bj-panel > .chips`, css/app.css line 2200) and the bet-line zoom beside it. Probe `chipzoom.cjs` with R=twodice, then the same fold, overlap and tap checks on twodice, twodiceboost, sixsymbols, sixsymbolsboost.
 2. The Six Symbols chips (31 by 31 px, 8 per pair, css/app.css line 2165 and the bet-line zoom of the same group): the same check, one family at a time.
