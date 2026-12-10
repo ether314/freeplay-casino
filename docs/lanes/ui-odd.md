@@ -6491,3 +6491,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 2. Vision 5 (the bet line for `sumtoten` and its boost, the one measured case that worked): try the grid for these two routes only, with the counter-zoom groups for them alone. Check: `landscape-check.cjs --viewports 568x320 --ids sumtoten,sumtotenboost` shows 0 below and no sideways scroll, and `tapsize.cjs sumtoten sumtotenboost` lists no tool under 44 px. If either fails, revert and park.
 3. A full 568 by 320 run after the merge (the report is refreshed when the count changes). Check: the count stays at 20 or drops, and no new route appears.
 - Next: queue item 1.
+
+## Set 1334 (2026-12-10): queue item 2 done for Sum to Ten and its boost (UI-O1334-1)
+- Change: the bet line of `sumtoten` and `sumtotenboost` at landscape 330 px high is a grid (BET and amount on row 1, tools and Deal on row 2), and the tools are counter-zoomed 1.25 over the route's 0.8 zoom. The tools draw at 44 px (measured 44 by 44) and Deal stays at 244 to 292 px.
+- Checks: `landscape-check.cjs --viewports 568x320 --ids sumtoten,sumtotenboost`: screens 2, sideways 0, below 0, Close out of reach 0. `tapsize.cjs sumtoten sumtotenboost`: the ½, 2× and Clear tools are no longer listed.
+- Not changed: the chip buttons (₿1 to ₿50, 35 px drawn, a different control). Still under 44 px; parked as a separate item.
+- Other routes: unchanged; the grid rule names only these two classes. The full 568 run is queue item 3.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
