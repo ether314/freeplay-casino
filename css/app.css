@@ -2535,3 +2535,11 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.slidepuzzle) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.slidepuzzle) .bet-line > .dice-bet-tools, body .game:is(.slidepuzzle) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1326-1: Latin Check (games lane, 43051c8d) at phone landscape. The bet panel moves to the top of the right column at 88% zoom so its Deal button sits above 320 px at 568 by 320; the message goes under it. Board and risk row stay on the left. */
+@media (orientation: landscape) and (max-height: 430px) {
+  body .game:is(.latincheck) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: auto; }
+  body .game:is(.latincheck) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; zoom: 0.8; }
+  body .game:is(.latincheck) .chips { zoom: 0.86; }
+  body .game:is(.latincheck) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+}
