@@ -8735,7 +8735,25 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Full 900 by 600 overlap census on the current tree (two halves) after the Bingo and Pack Rip rules. Check: 0 pairs.
 3. A Vision refresh after set 1497 (five items, each with its check).
 
-## Vision list (refreshed after set 1493)
+## Set 1497 (2026-12-10): the tablet census after sets 1494 to 1496 (items 1 and 2, clean)
+- 900 by 600 fold census, two halves: 0 folds (set 1495 had 95 before the generic rule, 2 after it; Bingo and Pack Rip fixed in set 1496).
+- 1024 by 600 fold census, two halves: 0 folds (base 99 + 18 folds before this session's tablet rules).
+- 1024 by 600 overlap census, two halves: 0 pairs (198 + 198 routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1498 (three checks; start item 1 next)
+1. The committed phone bar, 390 by 844: a full fold census on the current tree (two halves). Check: the list is the set 1445 result (0 folds), or each new fold is named and checked against the band rules (none should reach 390 by 844: the band rules stop at 820 tall and 400 wide, or 900 wide).
+2. The tablet band edges: 900 by 700 and 1100 by 600 fold census, two halves (the band rule covers 900 to 1100 wide, 700 tall or less). Check: 0 folds on either; any fold named.
+3. The landscape phone sweep at 844 by 390 and 667 by 375 after the set 1494 to 1496 changes (their widths are below 900, so they should be unchanged). Check: landscape-check lists only the recorded decided set.
+
+## Vision list (refreshed after set 1497)
+1. Pick a longer-tail tablet check: the tablet band at 900 to 1100 by 600 to 700 for tap sizes on the generic-rule games (tap-size.cjs, two halves). Check: under 44 px count recorded; a fix only if a control's own rule is the cause.
+2. The 412 by 915 fold census after the set 1480 to 1496 changes. Check: Lottery the only fold (set 1487).
+3. The overlap census at 1100 by 600 (band edge, two halves). Check: 0 pairs.
+4. The clip census at 1024 by 600 (two halves) after the generic rule. Check: 0 clipped routes.
+5. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button at least 44 px wide.
+
+## Vision list (refreshed after set 1493, superseded by the list above)
 1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
 2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.
 3. Tablet landscape 900 by 600 card family and Lottery: confirm the Deal and Draw (the two-column rules of sets 1467 and 1468) still sit on screen after the set 1492 change. Check: fold list 0.
