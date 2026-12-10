@@ -6530,3 +6530,22 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Vision 4, the back link on game screens (`stack.cjs`-style measure at 568 by 320): the link draws 49 px tall (the header's zoom). It already meets the 44 px target. Decided: no change, since a shorter link would only shrink the target.
 - Vision 5 (the Round Robin and Latin Check boards): both routes already pass `landscape-check` at 568 by 320 (the main action is above 320 px). The Calm or Wild row is not the main action and sits below the fold on these two; decided to leave it, since its check was about the main action only.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1339 (2026-12-10): the new games' checks (Latin Check, Round Robin and their boosts): all clean
+- name-check, title-check, return-text (screen and Paytable), dialog-widows, text-widows, focus-return at 390 by 844: exit 0 on all four routes.
+- contrast at 390 and 1280 (`audit.cjs contrast`): clean, 8 screens. keyboard (`audit.cjs keyboard`): clean, 4 screens.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1340 (each with its check; start item 1 next)
+1. Small text at 390 by 844 on the new games (`small-text.cjs --below 11 --width 390 --height 844 --ids latincheck,latincheckboost,roundrobin,roundrobinboost`): count the elements under 11 px; a fix only where a class of this lane's rules is the cause. Check: the count is recorded, and any change keeps the four routes' fold check clean.
+2. Picture gap (`picture-gap.cjs --min 10 --ids latincheck,roundrobin`): record the gap above and below each picture at 390; fix only a gap under 10 px. Check: the command exits 0.
+3. Full phone-portrait audit for the two games' widths at 580 and 667 (`audit.cjs --widths 580,667 --ids latincheck,latincheckboost,roundrobin,roundrobinboost`). Check: AUDIT clean.
+
+## Vision list (after set 1340)
+1. The lobby filter row at 390 by 844: the search box's height against the 44 px target (lobby tap sweep found no small target at 390 in set 1331, so measure the search field only). Check: `lobbytap.cjs` lists nothing under 44 px including the search input.
+2. The topbar's sound button label at 390 px: confirm the icon-only state keeps a 44 px target. Check: `top667.cjs lobby 390 844` lists the sound button at 44 px or more.
+3. Dialog focus trap on the Paytable at 568 by 320: Tab stays inside the dialog while it is open. Check: `focus-return.cjs --width 568 --height 320 --ids slots,latincheck` exits 0.
+4. Winner-free celebrations: the lobby hero's "Welcome" text fits at 320 by 568 (landscape) without wrapping to three lines. Check: `text-widows.cjs --ids lobby` at 320 exits 0 and the hero h1 is one or two lines.
+5. Lobby tile name line at 320 px: the longest game name fits on two lines without clipping. Check: `name-check.cjs --ids` on the lobby tile text (measured with a scratch probe) shows no clipped tile name.
+
+- Next: queue item 1.
