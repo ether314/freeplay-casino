@@ -13,6 +13,10 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
 
+## Art lane: Domino Chain shows dominoes
+
+The Domino Chain and Domino Chain Boost tiles show three dominoes in a chain on a gold ring, as their text says, not two dice. The tiles' text and layout are unchanged.
+
 ## Art lane: Orbit Match and Ring Echo have their own pictures
 
 The Orbit Match tiles show two rings of symbols, and the Ring Echo tiles show a twelve-segment ring, as their text says. They no longer share the plain wheel picture. The tiles' text and layout are unchanged.
