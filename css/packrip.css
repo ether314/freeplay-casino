@@ -270,4 +270,7 @@
 .art-pr .pr-tp.prism { transform: rotate(10deg) translateX(-18%); }
 .art-pr .pr-tp.ember { z-index: 3; transform: translateY(-3%) scale(1.07); }
 /* Binder banner (art lane, 2026-12-10): the set's three pack creatures in one picture at the top of the dialog; decoration only (alt is empty), 4 to 1 */
-.pr-banner { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; margin: 0 0 8px; border-radius: 10px; border: 1px solid rgba(214, 164, 65, 0.55); background: #120a1c; }
+.pr-bannerbox { position: relative; margin: 0 0 8px; }
+.pr-banner { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; margin: 0; border-radius: 10px; border: 1px solid rgba(214, 164, 65, 0.55); background: #120a1c; }
+/* the set-complete seal (art lane, 2026-12-10): stamped on the banner's right corner once every card of the set is found; a marker, not a prize */
+.pr-complete { position: absolute; right: 6px; bottom: -12px; width: 26%; max-width: 110px; height: auto; aspect-ratio: 1; transform: rotate(-9deg); filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
