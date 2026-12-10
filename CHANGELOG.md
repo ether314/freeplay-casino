@@ -1,3 +1,9 @@
+## Games lane: new game Link Up and Link Up Boost
+
+Eight points stand on a ring and seven links are drawn at random among the 28 possible pairs, one at a time. Points joined by links form groups; the biggest group is lit gold and its size (3 to 8) pays, so a scattered picture is rare and pays most. 96.0000% exact over all 1,184,040 sets of links (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the biggest group is 7). The simulator checks the groups a second way by breadth-first search, and the all-connected count against the number of spanning trees of eight points, 8^6 = 262,144.
+## UI lane: Deal and the Calm or Wild buttons on Heap Swaps and its boost are on screen at 568 by 320
+
+The heap is drawn a little smaller in that size, and the bet panel sits beside it, so Deal and the Calm or Wild row fit on the screen.
 ## UI lane: Your numbers' mini-game table has 44 px tap areas that no longer overlap on a phone
 
 On a phone up to 768 px wide, each mini-game name in the Mini-game table of Your numbers had a 44 px tap area that reached into the row below, so neighbouring names overlapped. A row with a name is now at least 44 px tall, so each tap area stays in its own row.

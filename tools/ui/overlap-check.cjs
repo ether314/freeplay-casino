@@ -35,7 +35,12 @@ const ids = process.argv.includes('--ids')
 // Runs in the page: the visible controls with their boxes, then every overlapping pair that is not nested.
 const MEASURE = () => {
   const sel = 'button, a[href], input, select, textarea, [role="button"]';
+  // An open modal, a Bw splash, or an arcade intro card (.mg-overlay, inset over its stage) covers the page: the controls behind it cannot be tapped, so only the topmost overlay's controls are measured.
+  const overlays = [...document.querySelectorAll('.modal-backdrop, .bw, dialog[open], .mg-overlay:not([hidden])')].filter((o) => getComputedStyle(o).display !== 'none');
+  const top = overlays.length ? overlays[overlays.length - 1] : null;
+  let covered = 0;
   const els = [...document.querySelectorAll(sel)].filter((e) => {
+    if (top && !top.contains(e)) { covered++; return false; }
     if (e.offsetParent === null && getComputedStyle(e).position !== 'fixed') return false;
     const cs = getComputedStyle(e);
     if (cs.visibility === 'hidden' || cs.display === 'none') return false;
@@ -54,7 +59,7 @@ const MEASURE = () => {
       if (ox > 2 && oy > 2) pairs.push(`${label(a)} | ${label(b)} (${Math.round(ox)} by ${Math.round(oy)} px)`);
     }
   }
-  return { controls: els.length, pairs };
+  return { controls: els.length, pairs, covered };
 };
 
 (async () => {
@@ -62,16 +67,17 @@ const MEASURE = () => {
   const port = srv.address().port;
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
-  let overlaps = 0, controls = 0;
+  let overlaps = 0, controls = 0, covered = 0;
   for (const id of ids) {
     await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
     const res = await pg.evaluate(MEASURE);
     controls += res.controls;
+    covered += res.covered;
     for (const p of res.pairs) { overlaps++; console.log(`OVERLAP ${(id || 'lobby').padEnd(20)} ${p}`); }
   }
   await b.close();
   srv.close();
-  console.log(`overlap-check: ${ids.length} routes at ${WIDTH} by ${HEIGHT} px; controls measured ${controls}; overlapping pairs ${overlaps}`);
+  console.log(`overlap-check: ${ids.length} routes at ${WIDTH} by ${HEIGHT} px; controls measured ${controls}; behind an open modal, skipped ${covered}; overlapping pairs ${overlaps}`);
   process.exit(overlaps ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });

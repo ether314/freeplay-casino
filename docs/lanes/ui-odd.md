@@ -6150,3 +6150,18 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Still below (20): the stage art (Slots, the sins group, the gem and vault stages; recorded trade-off), the games lane's Symmetry Grid and the Lottery, the Calm/Wild rows of Domino Chain, Compass Pick, Orbit Match and Ring Echo (games lane, cross-lane), and Pick Box (structural).
 - The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed (20 rows plus the header).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1300 (2026-12-10): Heap Swaps and boost (new games from the games lane; 2 routes cleared)
+- Rule UI-O1300-1 (heapswaps, base class shared by the boost): the Tree Height layout (UI-O1298-1): board left, bet panel at the top of the right column (90%), Calm/Wild under it, message under the board; chips 86%; bet-line gap and Deal margin zero; the heap drawing capped at 72 px tall in this size.
+- Measured before and after a deal (hpdeal.cjs): Deal 197 to 251 px; Calm/Wild 272 to 316 px, both unchanged by the deal. Main action below the viewport 0 on both routes (landscape check); sideways 0.
+- Screenshot checked (hp1300.png, after a deal): the heap, its keys and the swap count, Deal and Calm/Wild on screen.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Vision list (no UI-only item left). The other session's note named Tree Height and Heap Swaps; both are now checked.
+
+## Set 1301 (2026-12-10): full landscape run after Heap Swaps: still 20 below, none new
+- Full run at 568 by 320: 339 screens; 20 routes with the main action below the viewport; sideways 0; close out of reach 0.
+- Newly below: none. Cleared: none in this run (the Heap Swaps and Tree Height routes, and Stack Sort, are not on the list).
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed (20 rows plus the header).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the same 20 as set 1299 (stage art, games-lane layouts, Pick Box). No UI-only item is left in the queue.
