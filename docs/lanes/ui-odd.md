@@ -5808,3 +5808,77 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 119 to 117. Newly below: none. Audit at 320 and 390 clean (6 screens). Screenshot checked (cp568.png: Deal on screen, board and bet line readable).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 407 to 415 px routes (First Tail and boost, Coin Pattern and boost, Top Die and boost), measured with stack.cjs and cols.cjs first.
+
+## Set 1255 (2026-12-09): First Tail and Boost (2 routes cleared)
+- Rule UI-O1255-1 (First Tail and boost): the single column was 407 px tall (pick row, coin row, message, six pay pills, bet panel that wraps to 2 rows in half the width). Split the game into two columns, as in the 408 px family: the pick row and coins on the left (rows 2 to 4), the message, pay pills (80%) and bet panel on the right, with the 14 px inline row margins drawn at 4 px and the bet panel stacked to full column width. Deal now ends above 320 px.
+- Not needed: the 80% zoom on the pick row, which was measured and dropped (the left column already fits).
+- Count 117 to 115. Newly below: none. Audit at 320 and 390 clean (5 screens). Screenshot checked (ft568.png: Flip on screen, pick buttons and bet line readable).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Coin Pattern and boost (412 px), then Top Die and boost (415 px), then the 421 to 426 px band (Dice Duel, Coin Streak, Ladder, Over Under).
+
+## Set 1256 (2026-12-09): Coin Pattern and Boost (2 routes cleared)
+- Rule UI-O1256-1 (Coin Pattern and boost): the same two-column split as First Tail. The pick rows (zoom 80%: they wrap to four rows in the 220 px column) and coins on the left, the message, pay row and bet panel on the right. Single column was 412 px; Flip now ends above 320 px.
+- Tried first without the 80% zoom on the picks: the pick rows took 168 px in the left column and Flip ended at 371 px. The zoom brings them to 101 px.
+- Trade-off recorded: at this size the pick buttons draw about 35 px tall (zoom of a 44 px minimum). The audit only runs at 320 and 390 px, so it does not cover this size; the screenshot (cp256.png) shows them readable.
+- Count 115 to 113. Newly below: none. Audit at 320 and 390 clean (5 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Top Die and boost (415 px), then the 421 to 426 px band (Dice Duel, Coin Streak, Ladder, Over Under).
+
+## Set 1257 (2026-12-10): Top Die and Boost (2 routes cleared)
+- Rule UI-O1257-1 (Top Die and boost): the same two-column split. Pick rows (80%, four rows in the 220 px column) and the die row on the left; the message and the bet panel on the right. Single column was 415 px; Roll is now on screen (td568.png).
+- Count 113 to 111. Newly below: none. Audit at 320 and 390 clean (5 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 421 to 426 px band (Dice Duel and boost, Coin Streak and boost, Ladder and boost, Over Under and boost), measured with stack.cjs first.
+
+## Set 1258 (2026-12-10): the 421 to 426 px band (Dice Duel, Coin Streak, Ladder, Over Under and boosts; 8 routes cleared)
+- Rule UI-O1258-1: the bet panel of these routes is split into two halves by the 430 px rule (chips and bet line side by side), which wraps the bet line into a tall stack. Full-width panel (display block) for the eight routes: Ladder and Coin Streak 426 to 366 px, Dice Duel 421 to 361 px, Over Under 426 to 366 px.
+- Rule UI-O1258-2: chip row at 80%, bet line gaps 2 px and Deal padding 10 px (all eight); pay pills and the dice picture at 80% (Dice Duel, Over Under); the ladder picture at 70% (Ladder, Coin Streak).
+- Rule UI-O1258-3 (Over Under only): pay row and picture row without gaps, bet line at 90%, and the dice row at 80%. This ends at 320 px exactly as needed.
+- Trade-off recorded: the Over Under dice picture is drawn small at that size (about 22 px per die). It is readable in the screenshot (ou568.png) but small; a later section can decide whether to keep it.
+- Count 111 to 103. Newly below: none. Audit at 320 and 390 clean (7 screens). Screenshots checked (ou568.png, ld568.png: Roll and Start on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the remaining routes below 320 px at 568 by 320 (103 in the report), starting with the 426 to 460 px rows in docs/lanes/reports/landscape568x320-main-bottom.txt, measured with stack.cjs first.
+
+## Set 1259 (2026-12-10): the faces and pick family (16 routes cleared)
+- Rule UI-O1259-1: the bet panel of Four, Five, Three and Two Faces, Face Pick, Double Pick, Triple Pick and Chuck-a-Luck (with boosts) is split into halves by the 430 px rule, so the bet line stood 164 px tall. Full-width panel (display block), bet line gaps 2 px, chips at 80%, Deal padding 10 px.
+- Rule UI-O1259-2 and -3: the picture row at 80% with 4 px top margin and no bottom margin, the pay pills at 80%, the pick row at 80% (85% then 80%). Faces routes end at 320 px exactly.
+- Rule UI-O1259-4 (Chuck-a-Luck): its section class is "chuck", not the route id, so the rules name `.chuck`. Bet line at 88%, pick row at 75% with no bottom margin.
+- Rule UI-O1259-5 (Double Pick, Triple Pick): the face row at 80% with 4 px top and 8 px bottom margin (the 8 px keeps the face buttons clear of the board rim in screenshot dp568.png); bet line at 88%.
+- Count 103 to 87. Newly below: none. Audit at 320 and 390 clean (7 screens). Screenshots checked (dp568.png, ck568.png: Roll on screen).
+- Trade-off recorded: the pick row and face row are drawn at 75 to 80%, so their buttons are about 35 px tall at this size. The audit does not cover this size.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Chuck-a-Luck is done; the remaining 87 routes are in docs/lanes/reports/landscape568x320-main-bottom.txt. Next group: the 438 to 467 px routes (Symmetry Grid, Six Symbols, Heads Red, Rock Paper Scissors, Three Card, Two Dice), measured with stack.cjs first.
+
+## Set 1260 (2026-12-10): the 432 to 467 px group (Six Symbols cleared; four routes improved)
+- Rule UI-O1260-1 (Six Symbols, Heads Red, Rock Paper Scissors, Three Card, Two Dice and boosts): the bet panel is split into halves by the 430 px rule, so the bet line stood 152 to 164 px tall. Full-width panel, bet line gaps 2 px, chips at 80%, Deal padding 10 px. Improved every route: Heads Red 380/397, Rock Paper Scissors 377/382, Three Card 396, Two Dice 391/408 (were 438 to 467), Six Symbols 435 to 336.
+- Rule UI-O1260-2 (Six Symbols and boost; the section class is "symbols"): the same panel rule on `.symbols`, the picture and pick rows at 80%, the pay row at 80%, and the bet line at 85%. Six Symbols and boost cleared (from 336 px, now under 320).
+- Rule UI-O1260-2 (Heads Red): the symbol row at 80%.
+- Still below (the next items): Heads Red 360/377, Rock Paper Scissors 377/382, Three Card 396, Two Dice 391/408. Each has a tall picture or pick block above its bet line (Heads Red's symbol row, Rock Paper Scissors' hand row, Three Card's felt, Two Dice's stat row and pick row). Measure each with stack.cjs and trim the largest block first.
+- Symmetry Grid and boost (432 px) hold the games lane's risk row (`.sg2-risk`, 44 px) below the board. It is the same class of block as the switch grid risk row in set 1248; it stays recorded in cross-lane.md, not changed here.
+- Count 87 to 85. Newly below: none. Audit at 320 and 390 is run before the ship (see the commit).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the four routes above (measured), then the 466 to 470 px group (Heads Red, Two Dice, Three Card).
+
+## Set 1261 (2026-12-10): the four routes left from set 1260 (Heads Red, Rock Paper Scissors, Three Card, Two Dice; five routes cleared)
+- Rules UI-O1261-1 to -4: the picture, pick, felt and bet-line blocks of these routes drawn at 65 to 80%, the pay row and picture row margins cut to 0, and the chip rows at 70%.
+- Cleared: Heads Red, Rock Paper Scissors and its boost, Three Card and its boost.
+- Still below (the next items): Heads Red boost 330 px (its symbol row zoom changed nothing, so the block is elsewhere; measure with stack.cjs, then betkids.cjs), Two Dice 327 px and Two Dice boost 344 px (the pick row, stat row and bet line; the boost has an extra row).
+- Count 85 to 80. Newly below: none. Audit at 320 and 390 clean (7 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the three routes above, then the 430 to 470 px routes listed in docs/lanes/reports/landscape568x320-main-bottom.txt.
+
+## Set 1263 (2026-12-10): Compass Pick, Domino Chain, Orbit Match, Ring Echo and boosts (8 routes cleared)
+- Rule UI-O1263-1: the bet line of these eight routes wrapped to three rows (116 px in the controls column). Drawn at 85% with Deal padding 10 px. Cleared the base routes (336 px) and the boosts (353 px to 329 px after this rule).
+- Rule UI-O1263-2: the chip row at 80% on the four games. Cleared the boosts (329 px to under 320).
+- Finding (affects earlier sets): a boost route shares its base game's section class. The section of `dominochainboost` is `game dominochain`; the same is true for compasspick, orbitmatch and ringecho (checked at runtime with cls.cjs). A selector that names only the `...boost` class never matches. Set 1262 (Two Dice Boost, Heads Red Boost) had such rules and measured no change, and was reverted. Name the base class, and name the boost only in a test that needs the difference, not in the layout rules.
+- Count 80 to 72. Newly below: none. Audit at 320 and 390 clean (7 screens). Screenshot checked (cpb568.png: Spin on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 342 px group (Balance Beam, Bracket, Cheapest Route, Gap Fill, Gear Train, Hailstone, Map Colours, Mirror Maze, Room Booking, Tangle, Tide Pools and boosts), which holds the games lane's risk rows (see the notes for set 1248 and cross-lane.md); measure each with stack.cjs, then Two Dice (327), Heads Red Boost (330) and Two Dice Boost (344).
+
+## Set 1264 (2026-12-10): the 342 px family (22 routes cleared with boosts; 11 base games)
+- Rule UI-O1264-1: the games' risk rows (`[class*="-risk"]`, a 44 px row of Calm and Wild buttons in the controls column) sat under the bet panel and pushed Deal to 342 px. The board's column has room under the board, so the risk row now sits in the board's column under the board (grid placement, row 3), and the bet panel takes both rows of the controls column. Nothing in the games files changed; the risk rows keep their DOM place and their classes.
+- The risk row needed a 14 px nudge (position relative) to clear the board's frame. The board is drawn larger than its grid row, so a margin on the row did not move it (measured: margins 12, 26 and 42 px all put the row at 222 px; align-self start did not help).
+- Count 72 to 50 (the 342 px family, all with boosts). Newly below: none. Audit at 320 and 390 clean (5 screens). Screenshot checked (br568e.png: Calm and Wild under the board, Deal on screen).
+- Recorded for the games lane: the risk row's placement is now the lobby's CSS, not the game's. If the games lane changes its class names, the rule `[class*="-risk"]` still matches any "-risk" class, but a new risk row that is not a direct child of the section would not move.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 36 remaining routes are in docs/lanes/reports/landscape568x320-main-bottom.txt. Start with Two Dice (327), Heads Red Boost (330), Two Dice Boost (344), then the 383 to 396 px routes (Pick Box, Zigzag, Sum to Ten), measured with stack.cjs first.

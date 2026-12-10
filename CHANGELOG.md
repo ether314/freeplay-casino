@@ -1,3 +1,45 @@
+## UI lane: Deal on the 342 px family (Bracket, Balance Beam, Cheapest Route, Gap Fill, Gear Train, Tide Pools, Tangle, Mirror Maze, Room Booking, Map Colours, Hailstone and their boosts) is on screen on a phone held sideways at 568 by 320
+
+The Calm or Wild row sits under the board in that size, so the bet panel and Deal move up onto the screen. The routes below 320 px go from 72 to 50.
+
+## Games lane: Multiplier Duo and its Boost get a Calm or Wild card set
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 100 pairs): the average prize times the average multiplier is unchanged. Wild has seven blank prize cards in ten and puts the money in three bigger prizes (0.6×, 1.2×, 3×; 3.3× on the Boost) and a single ×11 multiplier, so the best pair pays 33× (36.3× on the Boost). The Paytable lists both card sets side by side; the choice is remembered in this browser.
+## UI lane: Deal on Compass Pick, Domino Chain, Orbit Match, Ring Echo and their boosts is on screen on a phone held sideways at 568 by 320
+
+The bet line is drawn a little smaller in that size, so Deal and Spin fit on the screen for all eight routes. The routes below 320 px go from 80 to 72.
+
+## UI lane: Roll on Heads Red, Rock Paper Scissors, Three Card and their boosts is on screen on a phone held sideways at 568 by 320
+
+The picture, pick and felt rows are drawn a little smaller in that size, so Roll and the bet line fit on the screen for five of these routes. The routes below 320 px go from 85 to 80.
+
+## UI lane: Six Symbols and its boost are on screen on a phone held sideways at 568 by 320
+
+The bet panel takes the full width in that size, and the picture, pick and pay rows are drawn a little smaller, so Roll fits on the screen. Heads Red, Rock Paper Scissors, Three Card and Two Dice move up but are not on the screen yet. The routes below 320 px go from 87 to 85.
+
+## UI lane: Roll on the faces and pick games (Four, Five, Three and Two Faces, Face Pick, Double Pick, Triple Pick, Chuck-a-Luck and their boosts) is on screen on a phone held sideways at 568 by 320
+
+The bet panel takes the full width in that size and the picture and pick rows are drawn a little smaller, so the bet line and Roll fit on the screen. The routes below 320 px go from 103 to 87.
+
+## UI lane: Roll, Start and Deal on Dice Duel, Coin Streak, Ladder, Over Under and their boosts are on screen on a phone held sideways at 568 by 320
+
+The bet panel takes the full width in that size, so the chips sit over one bet line, and the pictures and pay pills are drawn a little smaller. The routes below 320 px go from 111 to 103.
+
+## UI lane: Roll on Top Die and its boost is on screen on a phone held sideways at 568 by 320
+
+The pick rows and dice sit on the left and the message and bet panel on the right in that size, so Roll fits on the screen. The routes below 320 px go from 113 to 111.
+## Games lane: Tile Flip and its Boost get a Calm or Wild pay table
+
+Pick Calm or Wild before you deal (it locks once a round starts). Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 56 three-tile picks). Wild pays nothing for a pair of coins and moves the money to the star and crown pairs (6× and 2.2×; 6.5× and 2.3× on the Boost). The Paytable shows both columns; the choice is remembered in this browser.
+
+## UI lane: Flip on Coin Pattern and its boost is on screen on a phone held sideways at 568 by 320
+
+The pick rows and coins sit on the left and the message, pay row and bet panel on the right in that size, so Flip fits on the screen. The routes below 320 px go from 115 to 113.
+
+## UI lane: Flip on First Tail and its boost is on screen on a phone held sideways at 568 by 320
+
+The picks, the coins, the message, the pay pills and the bet panel sit in two columns in that size, so Flip and the bet line fit on the screen. The routes below 320 px go from 117 to 115.
+
 ## UI lane: Deal on Cluster Pop and its boost is on screen on a phone held sideways at 568 by 320
 
 The message, the colour row, the chips and the bet line are drawn a little smaller in that size, so Deal and the board both fit on the screen. The routes below 320 px go from 119 to 117.
