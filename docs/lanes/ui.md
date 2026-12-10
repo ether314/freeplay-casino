@@ -52005,3 +52005,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1652): item 1 done. Items 2 to 5 of set 1649 done in sets 1650 and 1651. The queue is empty; next: five new items.
 - set 1653 (the parked UI-1649 item, re-measured with the lane's tools, no probe): sixsymbols and sixsymbolsboost at 533 by 768: Roll at 1076 px (fold). At 390 by 664 and 320 by 568 Roll is also below the fold (722 and 733 px), and at 390 by 844 and 1024 by 768 it is in view. Two CSS attempts (a sticky panel; the keno pattern with a sticky bet line) did not move Roll, because the bet line is the last child of its game. Both reverted. Blocked (kind 1, a games-lane file): recorded in the Blocked section with the next step, parked after two failed tries.
 - Queue status (set 1653): the parked item is re-measured and parked with evidence. The queue is empty; next: five new items.
+- Queue (set 1654, new; each names its check):
+  1. Heads Red, Rock Paper Scissors, Three Card and Two Dice (the same bet-panel family as sixsymbols, set 1653): measure Roll or Pick at 533 by 768 with `fold-check`. Check: the families' bottoms written here; any FOLD is recorded in Blocked with the same evidence.
+  2. The 533 by 768 band in general: count folds across all routes in four chunks (the one band the phone rules do not cover). Check: the four folds totals written here.
+  3. Overlap at 533 by 768 on all routes in four chunks. Check: each chunk's summary line here.
+  4. The text widows at 533 px on the lobby and game headers (the band check). Check: `text-widows --ids lobby,dice,keno,packrip --widths 533` 0 one-word last lines.
+  5. The 533 px audit on dice, keno and packrip (`audit --ids dice,keno,packrip --widths 533`). Check: exit 0 written here.
+- Start: queue item 1 (the same bet-panel family at 533 by 768).
