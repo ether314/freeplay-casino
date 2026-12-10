@@ -223,13 +223,45 @@ export const artLatinCheck = () => {
   const grid = [0, 1, 2, 1, 1, 0, 2, 0, 1];
   const out = [];
   grid.forEach((v, i) => {
-    const x = 30 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
-    out.push(el('rect', { x, y, width: 40, height: 40, rx: 8, fill: [PINK, SKY, TEAL][v], stroke: INK, 'stroke-width': 2 }));
-    const t = el('text', { x: x + 20, y: y + 28, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
+    const x = 30 + (i % 3) * 46, y = 32 + Math.floor(i / 3) * 40; // rows start lower and sit closer: the BOOSTED badge covered the top row
+    out.push(el('rect', { x, y, width: 40, height: 36, rx: 8, fill: [PINK, SKY, TEAL][v], stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x: x + 20, y: y + 25, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
     t.textContent = String(v + 1);
     out.push(t);
   });
-  out.push(el('rect', { x: 26, y: 10, width: 140, height: 48, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
-  out.push(el('rect', { x: 118, y: 10, width: 48, height: 140, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
+  out.push(el('rect', { x: 26, y: 28, width: 140, height: 44, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
+  out.push(el('rect', { x: 118, y: 28, width: 48, height: 120, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
   return frame('latin', ...out);
+};
+
+export const artBalanceBeam = () => {
+  // a seesaw: the beam tilts with its left end low, four chips on the low side and two on the high side
+  const chip = (x, y, fill) => el('circle', { cx: x, cy: y, r: 8, fill, stroke: INK, 'stroke-width': 2 });
+  return frame('balance',
+    el('polygon', { points: '100,66 88,118 112,118', fill: '#d9c7ff' }),
+    el('line', { x1: 40, y1: 80, x2: 160, y2: 50, stroke: GOLD, 'stroke-width': 8, 'stroke-linecap': 'round' }),
+    el('rect', { x: 60, y: 116, width: 80, height: 6, rx: 3, fill: '#d9c7ff' }),
+    chip(44, 66, PINK), chip(56, 66, TEAL), chip(44, 54, SKY), chip(56, 54, PINK),
+    chip(146, 40, TEAL), chip(158, 40, SKY));
+};
+
+export const artRoundRobin = () => {
+  // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
+  const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
+  const beats = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3], [2, 4], [3, 4], [3, 0], [4, 0], [4, 1]];
+  const out = [];
+  beats.forEach(([a, b]) => {
+    const [x1, y1] = P(a), [x2, y2] = P(b);
+    out.push(el('line', { x1, y1, x2, y2, stroke: 'rgba(255,255,255,0.5)', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+    out.push(el('polygon', { points: `${mx + ux * 7},${my + uy * 7} ${mx - ux * 5 - uy * 6},${my - uy * 5 + ux * 6} ${mx - ux * 5 + uy * 6},${my - uy * 5 - ux * 6}`, fill: '#fff' }));
+  });
+  for (let p = 0; p < 5; p++) {
+    const [x, y] = P(p);
+    out.push(el('circle', { cx: x, cy: y, r: 11, fill: p === 0 || p === 3 ? GOLD : [TEAL, PINK, SKY, PEACH, TEAL][p], stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x, y: y + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 });
+    t.textContent = 'ABCDE'[p];
+    out.push(t);
+  }
+  return frame('robin', ...out);
 };
