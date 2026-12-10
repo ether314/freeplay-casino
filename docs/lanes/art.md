@@ -15110,6 +15110,14 @@ QUEUE 66 (written 2026-12-10, each item names its check):
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
 NEXT (queue 66, written 2026-12-10): (a) the landscape check.
+- (a) DONE (2026-12-10): `node tools/ui/landscape-check.cjs` exits 1 on one finding type only. Sideways scroll 0 on 742 screens at two phone sizes; dialogs opened 944, Close out of reach 0. Main action below the viewport: 30 (game screens such as envy, gem3d, gemhd, girls, slots, vaultrush, lust, wrath, and lottery's Draw at 663 to 673 px, at 667 by 375 and 844 by 390). The check's own note records the button count as a height limit, not a fixed pass. No art change: I did not confirm that a picture sets the height of these screens, so queue 67 (a) measures that.
+- (b) DONE (2026-12-10): `node tools/ui/text-widows.cjs` exits 0: one-word last lines 0 of 5943 paragraphs and titles, at 320, 390 and 1280 px.
+- (c) Not needed: no picture changed in queue 66.
+
+QUEUE 67 (written 2026-12-10, each item names its check):
+- (a) Measure whether a picture sets the height of the landscape "main action below" screens: at 844 by 390, read the picture's box and the SPIN button's top on envy, gem3d, girls and slots. Check: a table of picture bottom and SPIN top for each route in these notes. If a picture is the cause, shorten only that picture's box (art-owned CSS or SVG viewBox), then re-run the landscape check (30 is the baseline; it must not rise).
+- (b) Standing check: whole-lobby smoke, `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (about six minutes, run in the background with a pid wait). Check: exit 0; result recorded here. It does not gate a push.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
