@@ -1,3 +1,7 @@
+## UI lane: Pack Rip's set row no longer lands on the tier cards or the hint on a phone held sideways
+
+On a short landscape phone the pack stage now has room for its set row, so the row sits between the tier cards and the pack. The Rip button moves further down the page; it was already behind a scroll there.
+
 ## Art lane: the Gem Rush logo loads 12 to 35 KB less on laptops and desktops at 1.5x to 2.5x
 
 On a laptop or desktop at 150 to 249 percent screen scaling (a 2x MacBook, a 1.5x 1440p monitor) the Gem Rush logo (and the Boost logo) was drawn from a picture up to 1.7 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 1366 by 768 screen at 2x, 26 KB less on a 1440 by 900 screen at 2x, 31 KB less on 1080p at 1.5x. It reads 42.0 dB or better of a 41 dB target in all 660 combinations checked; size and layout are unchanged.
