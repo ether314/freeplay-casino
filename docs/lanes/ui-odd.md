@@ -6004,3 +6004,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Note for the features lane (the arcade files are theirs): these rules are in css/app.css (the ui lane's file) and apply to every arcade overlay at this size; no arcade file changed.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vision items (1), (3) and the 372 px group (Catch, Dig, Lockpick, Stack, Strike, Whack) are now in the same arcade rule family; re-run the full landscape report next.
+
+## Set 1281 (2026-12-10): full landscape run confirms the count
+- Full run at 568 by 320: 24 routes below the viewport (33 at set 1278). Cleared since: the nine arcade routes (Echo, Memory, Reaction, Catch, Dig, Lockpick, Stack, Strike, Whack). Newly below: none. Sideways 0; Close out of reach 0.
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed (24 rows plus the header).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Still below (24): Switch Grid (346, games lane's risk row), Pick Box (383, structural), Zigzag (384, structural), Symmetry Grid (432 and 449, games lane's controls), the Lottery (661, structural), Slots and the sins and gem/vault stage routes (structural, set 1277).
+- Next: Vision items (1) the stage rule and (3) the Dragon Tiger caption; both are decisions the lane has recorded as trade-offs unless a cheaper rule appears.
