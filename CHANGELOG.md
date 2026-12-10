@@ -1,3 +1,7 @@
+## Games lane: new game Parking Lot and Parking Lot Boost
+
+Six cars arrive one after another at a one-way street with six spots. Each car wants a random spot, drives forward from it to the first free one and parks, or drives off if there is none. The number of cars turned away pays; every car parking is the commonest result, and a street where five cars are turned away is a 1-in-46,656 gridlock. 96.0000% exact over all 46,656 lists of wishes (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when 0 or 1 cars are turned away). The simulator recounts every list with a dynamic program over the sets of taken spots and checks the 7 to the 5th power lists where every car parks.
+
 ## Games lane: new game Stable Marriage and Stable Marriage Boost
 
 Three men and three women each rank the other side at random. The game runs the man-proposing Gale-Shapley method one proposal at a time, shows the matching it reaches and counts how many stable matchings the lists have (1, 2 or 3). The pair (stable matchings, men who got their first choice) pays; three stable matchings is rare. 96.0000% exact over all 46,656 sets of lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a single stable matching with 1 or 2 first choices). The simulator finds the stable matchings by brute force and checks that Gale-Shapley is stable and man-optimal on every set.
