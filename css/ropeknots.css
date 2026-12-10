@@ -1,0 +1,30 @@
+/* Rope Knots (games lane): seven numbered ropes, the knots tied one by one, then the loops they made. */
+.ropeknots { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ropeknots .game-head { width: 100%; }
+.rkn-board { width: 100%; max-width: 372px; padding: 10px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.rkn-ropes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.rkn-rope { display: flex; align-items: center; justify-content: center; height: 30px; border-radius: 15px; background: var(--rope, #ffd777); color: #1b1230; font-family: var(--display); font-weight: 800; font-size: 15px; border: 2px solid #1b1230; }
+.rkn-knots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+.rkn-knot { min-height: 24px; padding: 3px 6px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); text-align: center; font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--muted, #b9b2c9); }
+.rkn-knot.tied { color: var(--text); background: rgba(134, 189, 255, 0.16); border-color: rgba(134, 189, 255, 0.5); }
+.rkn-knot.now { outline: 2px solid #f2c75c; }
+.rkn-status { text-align: center; font-size: 13px; font-weight: 700; color: var(--text); margin-top: 8px; min-height: 18px; }
+.rkn-loops { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; min-height: 26px; }
+.rkn-loop { padding: 3px 10px; border-radius: 999px; background: var(--rope, #ffd777); color: #1b1230; font-weight: 800; font-size: 13px; border: 2px solid #1b1230; }
+.rkn-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 6px; }
+.rkn-risk { display: flex; gap: 8px; justify-content: center; }
+.rkn-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.rkn-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.rkn-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .ropeknots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .ropeknots .game-head { grid-column: 1 / -1; }
+  .ropeknots .rkn-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px 8px; }
+  .ropeknots .rkn-rope { height: 24px; }
+  .ropeknots .rkn-knots { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 4px; }
+  .ropeknots .rkn-status { margin-top: 3px; }
+  .ropeknots .dice-message, .ropeknots .bj-panel, .ropeknots .hint { grid-column: 2; width: 100%; margin: 0; }
+  .ropeknots .hint { display: none; }
+  .ropeknots .rkn-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .ropeknots .bj-panel { gap: 6px; }
+}

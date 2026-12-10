@@ -2665,7 +2665,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.bitflip, .bitflipboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.8; margin: 0 !important; width: 100%; }
 }
 /* UI-1697 item 4: a short phone (600 px tall or less, 560 px wide or less): the roulette bet dock is pinned at the bottom, so its chips and padding shrink, and more of the number table stays in view while a bet is placed. */
-@media (max-width: 560px) and (max-height: 600px) { body .game.roulette .bj-panel { padding: 6px 8px 8px; } body .game.roulette .bj-panel .chips .chip { width: 40px; height: 40px; font-size: 12px; } body .game.roulette .bj-panel .chips { gap: 6px; } }
+@media (max-width: 560px) and (max-height: 600px) { body .game.roulette .bj-panel { padding: 6px 8px 8px; } body .game.roulette .bj-panel .chips .chip { width: 44px; height: 44px; font-size: 12px; } body .game.roulette .bj-panel .chips { gap: 8px; } }
 
 /* UI-O1391-1: Ladder Climb, Stable Match and their boosts (games lane, new in this lane's run, set 1391) at the 360 by 800 portrait bar: their Deal sat 803 to 805 px, 3 to 5 px below the fold. The 0.94 zoom of the narrow portrait band (UI-O1352-1) for these four. */
 @media (orientation: portrait) and (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
@@ -2706,3 +2706,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 /* UI-1724-2: Gem Rush Boost's stage is orange (rgb 205, 105, 55, scene.css). The gold focus ring measured 2.83:1 against it (WCAG 1.4.11 needs 3:1), on Turbo, Auto spins, the bet steppers and SPIN. White measures 3.7:1. Checked by tools/ui/focus-contrast.cjs. */
 .stage.machine-gem-rush.boost :focus-visible { outline-color: #fff; }
+
+/* UI-1725-1: Roulette's bet chips at 320 by 568 (this rule, max-height 600) were 40 px with 6 px between them: tools/ui/tap-gap.cjs counts 3 pairs on roulette and 3 on rouletteboost. The gap is 8 px now. */
+/* UI-1725-1: Gem Dig's 5 by 5 grid at 320 px (features lane's minigames.css, gap 6px): its cells are under 44 px there, and tools/ui/tap-gap.cjs found 6 px between neighbours. An override here keeps the features lane's file as it is. */
+@media (max-width: 340px) { body .gd-grid { gap: 8px; } }

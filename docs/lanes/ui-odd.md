@@ -7368,3 +7368,22 @@ The queue has no unblocked item. Five new items, each with its check:
 - Rejected: `tap-size.cjs --width 568 --height 320 --ids lottery` went from 0 targets under 44 px to 33 (32 number balls at 35 by 35, one button at 98 by 37), and `overlap-check` found 2 new pairs (Number 20 and Number 30 against Quick pick). The 0.7 zoom shrinks the balls below the 44 px bar.
 - Decision: revert, keep the Lottery fold as the decided scroll at 568 by 320 (as at 667 and 844). Alternative for later (Vision): a two-column layout without zooming the draw wrap, so the balls keep 44 px.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1415 (2026-12-10): sweeps on the merged tree; Bridge Hands is a new fold at 568 by 320; Lottery's second rule is rejected
+- 568 by 320 sweep: 381 screens, sideways 0, main action below 3: lottery (Draw 661 px, the decided scroll), bridgehands (Deal 408 px) and bridgehandsboost (Deal 425 px). The two Bridge Hands routes are new from the games lane (8080ca9a8).
+- Tried for Bridge Hands: (a) bet panel and message zoom 0.75, board 0.85 (the Ladder Climb pattern). It fits (0 below, 0 overlap), but 7 bet chips and buttons per route drop to 33 to 36 px (the baseline had none). Rejected. (b) board only zoom 0.7: Deal did not move (408 px), because the board is not the height driver. Rejected.
+- Decision: Bridge Hands at 568 by 320 is a decided scroll. The height is the bet line (164 px: amount, bet tools, a 60 px Deal inside a 259 px column). Fitting it needs a restacked layout (Vision 8), not a zoom.
+- Lottery at 568 by 320, second try: a two-column rule with the draw wrap unzoomed. Draw 354 px (still below), 26 balls under 44 px, 2 overlaps. Rejected; Lottery stays the decided scroll at 568 by 320.
+- 667 by 375 sweep: 381 screens, sideways 0, main action below 1 (lottery, decided). Bridge Hands fits here.
+- 412 by 915 fold check: lottery only (Draw 924 px, decided).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1415, 2026-12-10)
+1. Done in set 1415: the 568 by 320 and 667 by 375 sweeps. Next run: after the next merge.
+2. Done in set 1415: the 412 by 915 fold check (Lottery only).
+3. The Pack Rip stage height (UI-O1409-1) with the games lane's 340 px rule: re-measure after each merge. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census exit codes after each merge (568, 667, 390, 412, 561). Check: exit 0 at each.
+5. Lottery at 568 by 320 and 667 by 375: decided scroll (sets 1414 and 1415). Check: decision re-recorded if the figures change.
+6. Bridge Hands and Bridge Hands Boost at 568 by 320: a restacked layout (bet line in two columns, or the panel beside the board) that keeps the bet chips at 44 px. Check: landscape-check 0 below, tap-size 0 under 44 px, overlap-check 0 new pairs.
+- Next: wait for the next merge for items 3 and 4; take item 6 next.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

@@ -200,7 +200,7 @@ const GAMES = [
   { id: 'chainreactboost', name: 'Chain Reaction Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · eight colored cells · a clean sweep pays 43.62× · 102% return', mod: lazy('./games/chainreact-boost.js'), art: gameArt.artChainReact },
   { id: 'waterjugs', name: 'Water Jugs', cat: 'table', badge: 'NEW', blurb: 'A 3-unit and a 5-unit jug, six random moves · the water left pays · 96% return', mod: lazy('./games/waterjugs.js'), art: gameArt.artWaterJugs },
   { id: 'waterjugsboost', name: 'Water Jugs Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 3-unit and a 5-unit jug · a rare total pays 158.66× · 102% return', mod: lazy('./games/waterjugs-boost.js'), art: gameArt.artWaterJugs },
-  { id: 'bitflip', name: 'Bit Flip Lights', cat: 'table', badge: 'NEW', blurb: 'A 3×3 grid of lights, four random presses · the lights left on pay · 96% return', mod: lazy('./games/bitflip.js'), art: gameArt.artBitFlip },
+  { id: 'bitflip', name: 'Bit Flip Lights', cat: 'table', badge: 'NEW', blurb: 'A 3×3 grid of lights, four random presses · the lights left on pay · 96% return', mod: lazy('./games/bitflip.js'), art: gameArt.artBitFlip },
   { id: 'bitflipboost', name: 'Bit Flip Lights Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 3×3 grid of lights · all dark pays 8.06× · 102% return', mod: lazy('./games/bitflip-boost.js'), art: gameArt.artBitFlip },
   { id: 'stablematch', name: 'Stable Marriage', cat: 'table', badge: 'NEW', blurb: 'Three men, three women, ranked lists · count the stable matchings · 96% return', mod: lazy('./games/stablematch.js'), art: gameArt.artStableMatch },
   { id: 'stablematchboost', name: 'Stable Marriage Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three men, three women · a rare match pays 33.18× · 102% return', mod: lazy('./games/stablematch-boost.js'), art: gameArt.artStableMatch },
@@ -212,6 +212,10 @@ const GAMES = [
   { id: 'cointowersboost', name: 'Coin Towers Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six coins, Bulgarian solitaire · a quick staircase pays 9.46× · 102% return', mod: lazy('./games/cointowers-boost.js'), art: gameArt.artCoinTowers },
   { id: 'bridgehands', name: 'Bridge Hands', cat: 'table', badge: 'NEW', blurb: 'Five cards dealt · how they split among the suits pays · a flush pays 100.8× · 96% return', mod: lazy('./games/bridgehands.js'), art: gameArt.artBridgeHands },
   { id: 'bridgehandsboost', name: 'Bridge Hands Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five cards, suit shapes · a flush pays 118.41× · 102% return', mod: lazy('./games/bridgehands-boost.js'), art: gameArt.artBridgeHands },
+  { id: 'ropeknots', name: 'Rope Knots', cat: 'table', badge: 'NEW', blurb: 'Seven ropes, 14 ends tied at random · the loops they make pay · 96% return', mod: lazy('./games/ropeknots.js'), art: gameArt.artRopeKnots },
+  { id: 'ropeknotsboost', name: 'Rope Knots Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · seven ropes, random knots · seven loops pay 7,288.9× · 102% return', mod: lazy('./games/ropeknots-boost.js'), art: gameArt.artRopeKnots },
+  { id: 'lanternrow', name: 'Lantern Row', cat: 'table', badge: 'NEW', blurb: 'Twelve lanterns, lit or dark · the longest dark gap pays · 96% return', mod: lazy('./games/lanternrow.js'), art: gameArt.artLanternRow },
+  { id: 'lanternrowboost', name: 'Lantern Row Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · twelve lanterns · a long dark gap pays 44.44× · 102% return', mod: lazy('./games/lanternrow-boost.js'), art: gameArt.artLanternRow },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -622,6 +626,10 @@ TRACK_FOR.cointowers = 'lounge';
 TRACK_FOR.cointowersboost = 'lounge';
 TRACK_FOR.bridgehands = 'lounge';
 TRACK_FOR.bridgehandsboost = 'lounge';
+TRACK_FOR.ropeknots = 'lounge';
+TRACK_FOR.ropeknotsboost = 'lounge';
+TRACK_FOR.lanternrow = 'lounge';
+TRACK_FOR.lanternrowboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
