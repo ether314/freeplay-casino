@@ -1,4 +1,81 @@
 {
+ "bg-stack-box": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.st-board) .mg-stage": {
+    "max": 576,
+    "min": 576,
+    "maxAt": "stack@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-mines-grid": {
+  "aspect": 1,
+  "rules": {
+   ".mn-screen .mn-grid": {
+    "max": 380,
+    "min": 264,
+    "maxAt": "mines@599",
+    "cover": true
+   }
+  }
+ },
+ "bg-catch-box": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.gc-field) .mg-stage": {
+    "max": 624,
+    "min": 624,
+    "maxAt": "catch@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-dig-box": {
+  "aspect": 0.625,
+  "rules": {
+   ".mg:has(.gd-grid) .mg-stage": {
+    "max": 627.2,
+    "min": 576,
+    "maxAt": "dig@480",
+    "cover": true
+   }
+  }
+ },
+ "bg-whack-box": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.wg-grid) .mg-stage": {
+    "max": 594,
+    "min": 540,
+    "maxAt": "whack@480",
+    "cover": true
+   }
+  }
+ },
+ "bg-draw-box": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.qd-pad) .mg-stage": {
+    "max": 540,
+    "min": 540,
+    "maxAt": "reaction@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-swap-board": {
+  "aspect": 0.6667,
+  "rules": {
+   "html .gw-board": {
+    "max": 570.1,
+    "min": 432.1,
+    "maxAt": "gemswap@480",
+    "cover": true
+   }
+  }
+ },
  "bg-stadium-wide": {
   "aspect": 0.9091,
   "rules": {
@@ -266,18 +343,6 @@
     "min": 247.2,
     "maxAt": "lobby@540",
     "cover": true
-   },
-   ".mn-screen .mn-grid": {
-    "max": 380,
-    "min": 264,
-    "maxAt": "mines@599",
-    "cover": true
-   },
-   ".mg:has(.gd-grid) .mg-stage": {
-    "max": 528,
-    "min": 360,
-    "maxAt": "dig@599",
-    "cover": true
    }
   }
  },
@@ -343,50 +408,6 @@
     "max": 501.6,
     "min": 282,
     "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-stack-stage": {
-  "aspect": 0.6667,
-  "rules": {
-   ".mg:has(.st-board) .mg-stage": {
-    "max": 576,
-    "min": 576,
-    "maxAt": "stack@320",
-    "cover": true
-   }
-  }
- },
- "bg-catch-stage": {
-  "aspect": 0.6667,
-  "rules": {
-   ".mg:has(.gc-field) .mg-stage": {
-    "max": 624,
-    "min": 624,
-    "maxAt": "catch@320",
-    "cover": true
-   }
-  }
- },
- "bg-whack-stage": {
-  "aspect": 0.6667,
-  "rules": {
-   ".mg:has(.wg-grid) .mg-stage": {
-    "max": 594,
-    "min": 540,
-    "maxAt": "whack@480",
-    "cover": true
-   }
-  }
- },
- "bg-draw-stage": {
-  "aspect": 0.6667,
-  "rules": {
-   ".mg:has(.qd-pad) .mg-stage": {
-    "max": 540,
-    "min": 540,
-    "maxAt": "reaction@320",
     "cover": true
    }
   }
@@ -471,17 +492,6 @@
     "max": 380,
     "min": 316,
     "maxAt": "lottery@480",
-    "cover": true
-   }
-  }
- },
- "bg-swap": {
-  "aspect": 0.6667,
-  "rules": {
-   "html .gw-board": {
-    "max": 570.1,
-    "min": 432.1,
-    "maxAt": "gemswap@480",
     "cover": true
    }
   }
