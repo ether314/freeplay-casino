@@ -2216,3 +2216,21 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.sumtoten) > .bj-panel { grid-column: 2; grid-row: 4; display: block; max-width: none; }
 }
 
+
+/* UI-O1266-1: Two Dice and Two Dice Boost at 568 by 320. Their section class is "twodice" (the boost shares it), so these rules name the base class. 327 px for the base game: the pick row's top margin goes to 0, the message's margins to 0, and the stat row is drawn at 65%. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.twodice) .ck-picks { margin-top: 0 !important; }
+  body .game:is(.twodice) .dice-message { margin: 0 !important; }
+  body .game:is(.twodice) .dice-stat { zoom: 0.65; }
+}
+
+/* UI-O1266-2: Two Dice, a second trim (4 px over after 1266-1): the picture row's padding is cut to 0 at the top and bottom. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.twodice) .ck-screen { padding-top: 0 !important; padding-bottom: 0 !important; }
+}
+
+/* UI-O1266-3: Two Dice Boost's title ("Two Dice Boost") wraps to two lines in the header, 17 px taller than a one-line header. The boost shares the base class, so the title is drawn at 21 px on the base route too, in this size only, so the boost's title sits on one line. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.twodice) .game-head h1:not(.sr) { font-size: 21px; white-space: nowrap; }
+  body .game:is(.twodice) .game-head > span.muted { font-size: 12px; }
+}
