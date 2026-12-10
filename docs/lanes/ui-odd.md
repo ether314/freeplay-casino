@@ -8896,6 +8896,15 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 (390 by 844 check on the changed routes: diceduel, overunder, chuckaluck and boost, coinstreak, ladder): fold-check `folds 0` (6 routes, 0 gap misses); tap-size `under 44 px: 0` (74 targets). The zoom rules sit in the 330 px landscape band only, so the committed bar is unchanged.
 - Items 1 and 2: carried, not started in this set.
 
+## Queue for set 1542 (start item 1 next)
+1. The chips of Two Dice and Two Dice Boost (31 by 31 and 35 by 35 px, 8 per route pair) and the bottom buttons (35 to 37 px tall, 93 px wide Roll included): the 0.8 chip zoom of the 330 band (`body .game:is(.twodice, ...) .bj-panel > .chips`, css/app.css line 2200) and the bet-line zoom beside it. Probe `chipzoom.cjs` with R=twodice, then the same fold, overlap and tap checks on twodice, twodiceboost, sixsymbols, sixsymbolsboost.
+2. The Six Symbols chips (31 by 31 px, 8 per pair, css/app.css line 2165 and the bet-line zoom of the same group): the same check, one family at a time.
+3. Tap census at 568 by 320 after sets 1537 to 1541, two halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts per route recorded against the set 1532 numbers (1021 and 1463).
+
+## Set 1541 (2026-12-10)
+- Two Dice pick numbers at 568 by 320: 40 px wide (the rule at css/app.css line 1377, `body .game.twodice .ck-picks > .ck-num { width: 40px; flex: 0 0 40px }`, which outranks the 1402 rule; the 1402 change to `flex: 0 0 44px` is kept and is now consistent). Line 1377's width and flex set to 44 px. Probe (`cknumcss.cjs`): 44 px wide, the row (263 px wide) wraps with `gap: 4px`.
+- Checks at 568 by 320 for twodice, twodiceboost, sixsymbols, sixsymbolsboost: fold-check `folds 0`, `gaps ... outside the band 0`; overlap-check `overlapping pairs 0`; landscape-check no BELOW or SIDEWAYS line; tap-size under 44 px down from 54 to 32 (all `ck-num` now at 44 px; left: the chips at 31 to 35 px and the bottom buttons at 35 to 37 px, queued as set 1542 items 1 and 2).
+
 ## Queue for set 1541 (start item 1 next)
 1. The pick-number width at 568 by 320 for Two Dice, Two Dice Boost, Six Symbols and its boost (`button.ck-num` 40 by 44 px, 22 per route set; the 50 px CSS width of the twodice rule at css/app.css line 1375 and the zoom of the pick row now at 1): find which rule holds the width to 40 px on screen and make it 44 px. Check: `tap-size --width 568 --height 320 --ids twodice,twodiceboost,sixsymbols,sixsymbolsboost` counts no `ck-num` under 44 px, with `fold-check` 0 folds and `overlap-check` 0 pairs.
 2. The chips of Six Symbols and Two Dice at 31 to 35 px (the 0.8 chip zoom in the 330 band, css/app.css line 2165 and 2200): the chip-zoom probe (`chipzoom.cjs` with R=sixsymbols and R=twodice) for zoom 1, then the same check.
