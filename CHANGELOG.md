@@ -1,3 +1,7 @@
+## Art lane: the Gem Pairs lobby tile loads the picture for its own size
+
+The Gem Pairs lobby tile used to load a 1200 px picture at 1x and a 2400 px picture at 1.25x and 2x, drawn at 2.7 to 6.8 times their box. It now has sixteen density copies (420 to 1470 px, 10 to 25 KB) that stay within 1.5 times the narrowest box at every screen density. The game stage uses its own seven copies (queue 143).
+
 ## Art lane: the Gem Pairs game stage loads smaller pictures
 
 The Gem Pairs game stage now has seven density copies (640 to 2400 px, 15 to 44 KB). On a 2x screen it loads the 1280 px copy (23 KB) instead of the 2400 px copy (83 KB). The lobby tile is unchanged.

@@ -56,6 +56,11 @@ FAMILIES = {
         'master': 'assets/sin-backdrops/bg-sin-pride-2400.png', 'aspect': 2 / 3, 'sharp': True,
         'rules': {'html .stage.sin-pride {': (1247, [(1, 1247), (1.16, 1440), (1.35, 1680), (1.57, 1950), (1.82, 2260), (2, 2400)])},
     },
+    # the Gem Pairs lobby tile (queue 144 a): `.art.art-memory` is drawn 282 px (900x1080, the narrowest box 263 by 188) to 442 px (480x667) at every density, a 1.57 spread. Each copy is 420 px times the previous descriptor, so a density's narrowest draw is at most 1.5 times its copy, and the widest draw upscales by at most 1.15. The browser's request log had 1200 at 1x and 2400 at 1.25x and 2x (2.7 to 6.8 times the box)
+    'pairs-tile': {
+        'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3,
+        'rules': {'.art.art-memory {': (442, [(1.1, 420), (1.2, 462), (1.3, 504), (1.4, 546), (1.5, 588), (1.6, 630), (1.7, 672), (1.8, 714), (1.9, 756), (2, 798), (2.25, 840), (2.5, 945), (2.75, 1050), (3, 1155), (3.5, 1260), (4, 1470)])},
+    },
     # the Gem Pairs game stage (queue 143): a cover background drawn at 540 px at every window (height-driven, the box is 360 px tall), so the automatic rungs keep every density within 1.4 times the box (margin 1.12 times the step). The lobby tile (`.art.art-memory`, drawn 282 to 442 px) is not in this family: its spread is 1.57, so no single copy keeps both ends under 1.5 (queue 144)
     'pairs-stage': {
         'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3,

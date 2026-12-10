@@ -16234,3 +16234,18 @@ QUEUE 144 (written 2026-12-10, each item names its check):
 - (d) Standing: `machine-bg-draws.cjs` default views and routes after any change; `badge-overlap.cjs --width 390 --gap 0` unchanged.
 
 NEXT (queue 144, written 2026-12-10): (a) measure the Gem Pairs lobby tile's requested copy and its drawn box.
+
+## Queue 144 results (2026-12-10)
+
+- (a) DONE. Measured: the lobby request log (`sin-requests3.cjs`, the lobby scrolled first) had the tile on `bg-pairs-1200` at 1x (900x1080 and 1920x1080, the narrow and wide boxes 282 and 442: 4.3 and 2.7 times) and `bg-pairs-2400` at 1.25x and 2x (6.8 and 4.3 times at the narrow box). The probe `machine-bg-draws.cjs IDS=lobby` did NOT list the tile, so its lobby result missed it: a gap in the probe, recorded (the request log is the authority; see queue 145 b).
+- Family `pairs-tile`: rungs of about 1.1, each copy 420 px times the previous descriptor (420 at 1.1x, 462 at 1.2x ... 1470 at 4x). Plan: sixteen copies, 10 to 25 KB, each at 42.1 dB or more at its widest box (q80 to q95). Written; `--check` exit 0.
+- Requests after the change (the same log): 1x → 420 (1.49 times the narrow box, 1.05 times upscale at the wide box), 1.25x → 504 (1.43 and 1.10), 2x → 798 (1.41). `audit.cjs --ids lobby --widths 320,390` clean. The old `bg-pairs-1200` and `bg-pairs-2400` files are removed (no references).
+- The game stage (queue 143) is unchanged.
+
+QUEUE 145 (written 2026-12-10, each item names its check):
+- (a) Probe gap: `machine-bg-draws.cjs` misses the Gem Pairs tile on the lobby (the request log showed it, the probe did not). Find out why (the element's background-image is an `image-set` behind a gradient; check whether the probe reads the `.art` element's layers or only its `::before`), and fix the probe for `image-set` on `.art` children. Check: the probe lists `div.art.art-memory` at 1x with `bg-pairs-1200` (before the change) when run against a scratch copy of the old CSS, and reports no draw over 1.5 after the change.
+- (b) Lobby blackjack cards: `blackjack-card.webp` (330 px) and `blackjack-card-272-q95.webp` (272 px) on the `.mini-card.mini-3d::before` draws, over 1.5 times their box at 1024x667 and up (the probe's list in queue 144 notes). Check: the request log per density at 1024x667, 1366x768 and 1920x1080 for `PAT=blackjack`; the ratio per copy; a ladder (`blackjack-card-<w>`) if over 1.5.
+- (c) Lobby dice tile `div.art.art-dice.art-one` (`bg-dice-640.webp`): check whether it is the dice ladder's rung (queue 132) or a lobby override; record the ratio at 900x1080 and 1920x1080.
+- (d) Standing: `machine-bg-draws.cjs` default views and routes after any change; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+
+NEXT (queue 145, written 2026-12-10): (a) find why the probe misses the Gem Pairs lobby tile.
