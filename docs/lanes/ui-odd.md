@@ -6453,3 +6453,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Item 3, the lobby's small text at 568 by 320 (`small-text.cjs --below 11 --width 568 --height 320 --ids lobby`): 0 elements under 11 px. No change needed.
 - Next: item 2 (the bet line's height at 568 by 320).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1330 (2026-12-10): bet line as a grid with the tools and Deal on one row, tools counter-zoomed to 44 px: tried, reverted (parked)
+- Measured on `sumtoten` at 568 by 320 (`bl.cjs`): the bet line stacks BET and the amount, the tools (35 px drawn), then Deal (48 px) 93 px tall in all. As a grid (BET and amount on row 1, tools and Deal on row 2) with the counter-zoom it was 82 px, the tools 44 px, Deal at 244 to 292 px. On that route it worked.
+- Full run at 568 by 320 with the rules on all routes: 198 below (from 20) and sideways 8. The grid broke most of the bet lines (the counter-zoom makes the tool row wider than the panel on routes with three tools, and the other routes' bet lines differ). Reverted (`git checkout -- css/app.css`).
+- Two attempts at the bet tools now failed (set 1327 and this set). Parked under Blocked with the evidence. Each route's bet line would need its own grid check, which is a games-lane layout change.
+- Next: the Vision list (set 1328), item 1 (Roulette cells at 561 to 760 px portrait) is in the games lane's file, so item 2 (the lobby's filter chips at 320 px) is next.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
