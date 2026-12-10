@@ -52702,3 +52702,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. Attempt 2 (not shipped): shorten the reels from `aspect-ratio: 1 / 3` to about `1 / 1.6` at max-height 330 px landscape. Estimate from the reel width (about 100 px at 568 px wide): the reels fall from about 300 to about 160 px, and the stage to about 700 px, so SPIN lands near 390 px, still below the 320 px viewport. It also shows fewer than three symbols per reel, which changes what a player sees on the reels. Rejected on both counts; not applied.
 2. Status: the slot family at 568 by 320 is parked under "Blocked" with two tries (set 1714 zoom, set 1716 reel ratio), both short of the viewport. The fix is the side-by-side landscape layout, a games-lane change in `js/games/slotkit.js`, already requested in `docs/lanes/cross-lane.md`. Not a person-only item and not a ui-lane change; it stays with the games lane.
 - Queue status (set 1716): item 1 rejected with the reason; item 2 recorded. No open item in the ui lane's queue.
+
+## Set 1717 (the Vision list written from the goal, since the queue is empty; each item names its check)
+1. Lobby "Jump back in" chips at 1280 by 800, seeded with recent games, read by eye: the category and name sit on one line each, with no clipped label. Check: `shots --ids lobby --widths 1280 --height 800 --seed-recent`, read the shot; recorded.
+2. "Your numbers" dialog at 1280 by 800, read by eye: the rows and the close control in view, no value clipped. Check: one dialog shot via the focus-return opener, read and recorded.
+3. A bonus game's Paytable at 1280 by 800 (`vaultrush`, which has a titled Paytable), read by eye: the title, the odds rows and Close in view. Check: one shot, read and recorded.
+4. Keno desktop board at 1280 by 800 after set 1709 (no change expected): the 80-cell grid and the sticky bet line in view. Check: one shot, read and recorded.
+5. `node tools/ui/title-sizes.cjs` at 1280 after the arcade reads (regression): at most two title sizes per width. Check: exit 0 with the count recorded.
+- Queue status (set 1717): all five open; start with item 5 (a measurement, quickest), then item 1.
