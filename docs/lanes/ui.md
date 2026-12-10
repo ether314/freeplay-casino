@@ -52526,3 +52526,17 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1701 item 4 (set 1697 item 2: "Your numbers" at 667 by 375, `numbers-667x375.png`, by eye): the dialog's top rows and title read clearly; the last rows run past the bottom of the 375 px viewport and scroll inside the dialog. The landscape check (set 1699) found every dialog's Close reachable. Read: accepted, no change. Closes the open set 1697 item 2.
 - set 1701 item 5: set 1701 closed with items 1 to 4 above. No user-visible change, so no CHANGELOG entry.
 - Queue status (set 1701): items 1 to 4 done; item 5 done by this entry. Next: write set 1702 (the lane writes its next five items from the Vision list) and start its first item.
+
+## Set 1702 (written when set 1701 closed; each item names its check)
+1. `node tools/ui/text-widows.cjs`: record the one-word last lines per screen at 390, 1280 and 320 px. Check: the count is recorded; a new widow on a game screen gets a copy or spacing fix, the lobby's three-word titles stay a recorded limit (section 104).
+2. `node tools/ui/dialog-widows.cjs --width 320`: record the paragraphs in "Your numbers" and each Paytable whose last line is one word. Check: exit 0, or each one fixed and re-run.
+3. `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby,dice,keno,crash,wheel`: sideways scroll, main action below the viewport, dialog Close out of reach. Check: exit 0, or each finding recorded with its cause.
+4. Vision: `node tools/ui/title-sizes.cjs` at 390 and 320 (at most two sizes per width). Check: the counts are recorded; a third size on a width gets its class brought to one of the two.
+5. Close set 1702 with one line each in these notes, then ship.
+- Queue status (set 1702): none done. Start: item 1.
+- set 1702 item 1 (`text-widows`, 390, 1280 and 320 px): 5,958 paragraphs and titles measured, 0 one-word last lines. Pass.
+- set 1702 item 2 (`dialog-widows --width 320`): 471 dialogs, 1,065 paragraphs, 0 one-word last lines, exit 0. Pass.
+- set 1702 item 3 (`landscape-check --viewports 844x390 --ids lobby,dice,keno,crash,wheel`): 5 screens, 0 sideways, 0 main action below, 5 dialogs opened, 0 with Close out of reach, exit 0. Pass.
+- set 1702 item 4 (`title-sizes`): 2 sizes per width (320: 22px and 22.4px; 390: 26px and 22.4px; 1280: 26px and 30.4px), within the limit of two. The 18 to 19 routes with no visible title are the picture-titled and page routes already recorded. Pass.
+- set 1702 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+- Queue status (set 1702): items 1 to 4 done; item 5 done by this entry. Next: set 1703 from the Vision list; the first Vision item is the Keno Play reach at 320 by 568 (accepted in set 1701), so set 1703 starts from new Vision items written when it opens.
