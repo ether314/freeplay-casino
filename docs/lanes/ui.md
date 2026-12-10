@@ -53954,4 +53954,13 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 3. DONE: `audit --ids lobby --widths 390` exit 0 (the lobby's layout checks at 390, including the Jump button's reach). Original item: Lobby first-view at 390 by 844: count the tiles visible above the fold and check the Jump button still shows. Check: `audit --ids lobby --widths 390` exit 0.
 4. DONE: `overlap.cjs --root .hero-text --ids lobby --widths 320,390`: 0 of 2 screens with an overlap, 2 of 2 checked.
 5. (open) `contrast --widths 390 --height 844` (the screens, not the dialogs): exit 0. Check: CONTRAST clean, or each failing line named with its fix in a CONTRAST_EXEMPT-free rule.
-- Queue status: items 1 to 4 done or decided; item 5 running (screen contrast at 390 by 844, `scratchpad/contrast390-1828.txt`).
+5. DONE: `audit.cjs contrast --widths 390 --height 844`: CONTRAST clean on 427 screens (`scratchpad/contrast390-1828.txt`).
+- Set 1828 closed: items 2 to 5 done; item 1 decided (not feasible at 561; measured).
+
+## Set 1829: the phone checks that have not run since set 1812 (queue)
+1. (open) `arcade-hud.cjs --widths 320,390`: exit 0. Check: exit 0, or each failing stat box named with its fix in the arcade rule.
+2. (open) `focus-return.cjs --width 390 --height 844`: exit 0 (focus back on the opener after Escape at phone width). Check: exit 0.
+3. (open) `name-check.cjs`: exit 0 (each game screen names its lobby tile). Check: exit 0, or each mismatch named and fixed in the game's copy.
+4. (open) `title-check.cjs`: exit 0 (each route's tab title names its tile). Check: exit 0, or each mismatch named.
+5. (open) `return-text.cjs --lobby`: exit 0 (each lobby tile's "N% return" matches its game note). Check: exit 0, or the mismatch named and fixed in the game's copy, not the note.
+- Queue status: set 1829 written; item 1 next.
