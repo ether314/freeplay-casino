@@ -6922,3 +6922,34 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The mines, keno, pick three and sic bo docks: the accepted trade-off is recorded in the ui lane's notes; this lane will re-measure their counts after each merge (floors: 46, 20, 14, 12 at 568 by 320).
 - Next: item 3 (561 by 844 census).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1381 (2026-12-10): Vision 3 and 4, the 561 by 844 and 412 by 915 overlap censuses
+- 561 by 844 (all 367 routes): 0 new pairs, 8 known (the keno sticky bet line, set 1582, already in KNOWN_OVERLAPS). Clean.
+- 412 by 915 (all 367 routes): 38 pairs, 0 known. All 38 are the sticky bet docks: roulette and boost 8 each, keno and boost 7 each, mines and boost 4 each. Roulette's dock is the one set 1572 accepted at 390 by 844 (where the tool lists it as known); at 412 by 915 the same dock reaches these pairs and is not yet in the known list. Recorded as the same accepted family, not a new finding. No fix: the dock is the ui lane's trade-off (set 1578).
+- The tool does not list the 412 by 915 pairs as known. Decision: leave KNOWN_OVERLAPS unchanged in this set (adding the 38 would hide any future move of the same pairs; a size-keyed list entry is a decision for the tool's owner, recorded here for the next run).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1381, 2026-12-10)
+1. Full landscape runs (568 by 320, 667 by 375) and the overlap censuses (568 by 320, 667 by 375, 390 by 844, 561 by 844, 412 by 915) after the next games-lane merge. Check: the counts in sets 1375 to 1381 hold (floors 15 and 15; 107, 130, 0, 0 new, 38).
+2. The 412 by 915 dock pairs (38): a size-keyed KNOWN_OVERLAPS entry for 412x915, to be decided and logged by the tool's owner (the ui lane's tools). Check: the tool prints the 38 as known and any new pair is a finding.
+3. Pack Rip's rack (Blocked): wait for the games lane's reply in cross-lane.md; no third CSS attempt without a measured new cause.
+4. Lobby overlap census at 412 by 915 and 561 by 844 (the lobby is not in the census's game list; the tool lists it as the 'lobby' route). Check: the lobby's count written here.
+5. The phone tap-size check across the 561 and 412 bands (the back-link change of set 1373 reaches every short landscape route, so its tap target should be re-measured there). Check: tap-size on the back link at 568 by 320 and 667 by 375 at or above 44 px.
+- Next: item 5 (back-link tap size).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1382 (2026-12-10): the back-link change of sets 1373 and 1374 is reverted: it shrank the tap target below the lane's 44 px bar
+- Found by tap-size at 568 by 320: the header's "← Lobby" link on Dice Climb measured 71 by 34 px (a tap target under 44 px). The 1373 change set its minimum height to 32 px before the 1.4 zoom, but the game's own zoom (about 0.75 on these routes) scales the link down again, so the target is 34 px on screen, not 44.8. The original 44 px minimum gives about 46 px on the same route. The overlap was bought with a tap target, which is the wrong trade for this lane's bar.
+- Reverted: the UI-O1373-1 and UI-O1374-1 rules are removed from `css/app.css`; the CHANGELOG entry for the back link is removed.
+- Measured after the revert: tap-size at 568 by 320 on diceclimb, dice and baccarat: no `a.back` under 44 px (the back link is not in the list). The overlap of the back link against the first row returns on about 35 routes at 568 by 320 (the set 1372 census: 142 pairs). That is the trade-off the lane accepts now: the 44 px target is kept.
+- The overlap itself is a finding for later: the fix is space above the first row at short landscape heights (a few pixels of top margin on the game's first row in the band), not a smaller link. Recorded as Vision 1 below. It moves every route's first row, so it needs the full landscape runs (floors 15 and 15) before it ships.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1382, 2026-12-10)
+1. Space above the first row at short landscape heights (568 by 320 and 667 by 375 only): a top margin of 4 to 6 px on the game's first row in the band, so the back link's 44 px box clears it. Check: overlap-check at 568 by 320 back-link pairs go to 0 on the routes the census named (about 35); tap-size keeps every back link at 44 px or more; landscape-check floors 15 and 15 hold (the fold moves by the margin).
+2. The 390 by 844 and 412 by 915 censuses stay as in set 1381 (0 new; 38 dock pairs). Check: the same counts after item 1.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+4. The sticky docks (mines, keno, pick three, sic bo, roulette at 412 by 915): accepted (set 1578). Check: counts stay as recorded in sets 1375 and 1381.
+5. Full runs after the next games-lane merge. Check: as above.
+- Next: item 1 (the top margin on the first row in the short band), measured first with a probe.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

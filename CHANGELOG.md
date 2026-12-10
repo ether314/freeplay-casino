@@ -1,3 +1,7 @@
+## Art lane: Stack Sort shows six tiles
+
+The lobby picture of Stack Sort and Stack Sort Boost now shows six tiles, four in the stack and two sorted, to match "six tiles". It showed seven. The game itself is unchanged.
+
 ## Games lane: new game Water Jugs and Water Jugs Boost
 
 A 3-unit jug and a 5-unit jug start empty and six random moves are drawn: fill a jug, empty a jug, or pour one into the other. The total water left in the two jugs pays; totals of 1 and 7 are very rare, and 4 cannot happen in six moves. 96.0000% exact over all 46,656 lists of moves (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the jugs end empty or full). The simulator checks the totals against a dynamic program over the 24 jug states.
@@ -42,9 +46,6 @@ On a phone held sideways at a window 673 to 691 pixels wide (some Android phones
 
 The lobby picture of Gem Dig now shows three uncovered gems on a diagonal, to match "dig for three gems". It showed one. The game itself is unchanged.
 
-## UI lane: the header's back link no longer runs into the first row at short landscape heights
-
-On a phone held sideways (up to 380 px high), the "← Lobby" link was drawn 62 px tall, so its box ran about 10 px into the first row of the game: the zone buttons of Baccarat, the odds row of Dragon Tiger and about 30 other games. The link's tap target is unchanged (about 45 px). At 568 by 320, the overlap check now finds 107 pairs, down from 142; the rest are the sticky bet docks of Mines, Keno, Pick Three and Sic Bo, and the Pack Rip labels.
 ## Games lane: new game Ladder Climb and Ladder Climb Boost
 
 Five rails and six levels of rungs, drawn level by level (never two rungs side by side). A marker starts on rail 1 and walks down, crossing at every rung it meets; the rail it ends on pays, and the far right is rarest. 96.0000% exact over all 262,144 ladders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the marker ends on rail 1 or 2). The simulator counts the end rails a second way with an exact-integer transfer matrix.
