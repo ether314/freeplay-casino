@@ -53341,3 +53341,20 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Measured: slots Paytable at 390 by 844, Close 93 to 139 px, inside the dialog box (42 to 802 px) and in the first view (was 838 to 884 px, below the fold). Screenshot read: title on its own line, Close at its right, body below.
 - Checks: focus-return at 390 by 844 exit 0 (523 dialogs, Escape closes, focus returned every time); audit at 390 on slots, dice, lobby clean; dialog-widows at 390 exit 0 (523 dialogs, 0 one-word last lines).
 - Decision: the Close moves into the title row on phones only, not on the wide layout (where the footer already sits at the dialog's end and is in view).
+
+### Set 1768 results (2026-12-10)
+- Item 1 (phone Paytable Close in the first view): shipped `4c7c69bd`; Close 93 to 139 px inside the dialog box. Pass.
+- Item 2a (search clear button after typing, lobby at 390 by 844): the tap-size tool checks the search clear button as one of its 23 targets (`search clear buttons checked 1`), 0 under 44 px. Pass as the tool measures it.
+- Item 2b (sideways scroll on game headers, dice, keno, roulette at 390): audit clean. Pass.
+- Item 2c (hero card width at 667 by 375): 627 px, over 300. Pass.
+- Item 2d (Keno Paytable): N/A, Keno has no Paytable button (set 1766 item 5).
+- Set 1768 closed.
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Set 1769 (queued 2026-12-10; each item names its check)
+1. The Paytable's Close button in the phone title row (set 1768): check it on a second game's Paytable at 390 by 844 that has a long title (plinko or cointowers if they have one, else the first game with a Paytable), recorded: Close inside the dialog box, in view.
+2. Phone dialogs other than the Paytable: "Your numbers" at 390 by 844 still has its footer in view. Check: the Your numbers dialog's footer Close top and bottom within 844, recorded (not a change unless it is out of view).
+3. Lobby hero at 1024 by 768: the claim line is visible (not display none). Check: `.hero .claim` display and height at 1024 by 768 recorded.
+4. Tile PLAY labels at 320 by 568: the PLAY label is one word and fits its button. Check: `.tile-play` text width ≤ button width at 320 by 568 (recorded).
+5. Contrast of the phone Paytable Close (new position, over the gold title row background): ≥ 4.5:1. Check: `node tools/ui/audit.cjs contrast --dialogs --widths 390 --ids slots` exit 0.
+- Queue status: item 1 starts now.
