@@ -1,3 +1,7 @@
+## Art lane: the Mines lobby tile is cut to its own box
+
+The Mines lobby tile was a 720 pixel picture squeezed into a short box, so the browser drew about 2.7 times more picture than it showed. At a desktop tile width the tile now uses a copy cut to the tile's shape (395 pixels wide at 1x, 784 at 2x, with the same picture). The picture is the same as before, and the browser now shows it at its own size instead of throwing most of it away.
+
 ## Games lane: new game Pairing Dice and Pairing Dice Boost
 
 - Six dice pair up by face; the number of pairs pays and the paired dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
