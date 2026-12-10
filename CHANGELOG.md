@@ -1,3 +1,7 @@
+## UI lane: Six Symbols and its boost are on screen on a phone held sideways at 568 by 320
+
+The bet panel takes the full width in that size, and the picture, pick and pay rows are drawn a little smaller, so Roll fits on the screen. Heads Red, Rock Paper Scissors, Three Card and Two Dice move up but are not on the screen yet. The routes below 320 px go from 87 to 85.
+
 ## UI lane: Roll on the faces and pick games (Four, Five, Three and Two Faces, Face Pick, Double Pick, Triple Pick, Chuck-a-Luck and their boosts) is on screen on a phone held sideways at 568 by 320
 
 The bet panel takes the full width in that size and the picture and pick rows are drawn a little smaller, so the bet line and Roll fit on the screen. The routes below 320 px go from 103 to 87.
