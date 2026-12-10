@@ -448,6 +448,20 @@ def page_mesh(name, center, w, thick, mat, rot=None):
     return flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in ((-0.5, -0.7), (0.5, -0.62), (0.46, 0.7), (-0.54, 0.62))], thick, center, mat, rot)
 
 
+ACORN_PTS = [(0.0, -1.0), (0.12, -0.85), (0.38, -0.5), (0.5, -0.05), (0.5, 0.18), (0.6, 0.22), (0.62, 0.4), (0.45, 0.66), (0.1, 0.78), (0.06, 1.0), (-0.04, 1.0), (-0.1, 0.78), (-0.45, 0.66), (-0.62, 0.4), (-0.6, 0.22), (-0.5, 0.18), (-0.5, -0.05), (-0.38, -0.5), (-0.12, -0.85)]
+ACORN_CAP_PTS = [(-0.6, 0.2), (0.6, 0.2), (0.62, 0.4), (0.45, 0.66), (0.1, 0.78), (0.06, 1.0), (-0.04, 1.0), (-0.1, 0.78), (-0.45, 0.66), (-0.62, 0.4)]
+
+
+def acorn_mesh(name, center, w, thick, mat, rot=None):
+    """Round 62 (Rootholm): a flat acorn, cap and stem at +z and the nut's point at -z, `w` long; centered on `center`."""
+    return flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in ACORN_PTS], thick, center, mat, rot)
+
+
+def acorn_cap_mesh(name, center, w, thick, mat, rot=None):
+    """Round 62 (Rootholm): the cap and stem of the same acorn, a little proud of the nut so a darker cap shows on it (same `center`, `w` and `rot`)."""
+    return flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in ACORN_CAP_PTS], thick, center - Vector((0, thick * 1.2, 0)), mat, rot)
+
+
 def cube_obj(name, center, s, mat, rot=None):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=2.0)
@@ -769,6 +783,21 @@ class Build:
                 self.add(flag_mesh("cb", Vector((x, y - 0.03, zt + 0.04 + ww * 0.45)), ww, 0.014, cols[i], rot=rot_euler(0, (i - 2) * 0.2, 0)))
                 if mid > 0.4:  # a second flag above the first on the three tallest
                     self.add(flag_mesh("cb2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.45 + 0.24)), ww * 0.75, 0.014, cols[(i + 1) % 5], rot=rot_euler(0, (i - 2) * 0.2, 0)))
+        elif kind == "acorn":  # a dark-root band and five acorns, cap up: chestnut in the middle, green beside it, tan outside, each under a darker cap
+            ag, ap, ar, ak, ac = self.trim_mats("acorn")
+            band(ak)
+            cols = [ag, ap, ar, ap, ag]
+            for i, x, y, h_, mid in tips:
+                ww = 0.44 + 0.14 * mid
+                c0 = Vector((x, y - 0.03, zt + 0.04 + ww * 0.45))
+                rt = rot_euler(0, (i - 2) * 0.24, 0)
+                self.add(acorn_mesh("cam", c0, ww, 0.014, cols[i], rot=rt))
+                self.add(acorn_cap_mesh("cac", c0, ww, 0.014, ac, rot=rt))
+                if mid > 0.4:  # a second, smaller acorn above the first on the three tallest
+                    c1 = Vector((x, y - 0.03, zt + 0.04 + ww * 0.45 + 0.3))
+                    rt1 = rot_euler(0, (i - 2) * 0.24 + 0.22, 0)
+                    self.add(acorn_mesh("cam2", c1, ww * 0.72, 0.014, cols[(i + 1) % 5], rot=rt1))
+                    self.add(acorn_cap_mesh("cac2", c1, ww * 0.72, 0.014, ac, rot=rt1))
         elif kind == "quill":  # an ink-dark band and five feather quills: pale gold in the middle, burgundy beside it, ink blue outside
             qg, qb, qi, qk = self.trim_mats("quill")
             band(qk)
@@ -874,6 +903,8 @@ class Build:
             # round 52 (Fairgleam): tomato, teal and butter-yellow cloth, and a plum band
             "bunting": (principled("btm", hsl(6, 0.82, 0.5), rough=0.7, emit=hsl(6, 0.9, 0.42), estr=0.45), principled("btl", hsl(176, 0.7, 0.4), rough=0.7, emit=hsl(176, 0.8, 0.35), estr=0.4), principled("btb", hsl(48, 0.92, 0.62), rough=0.7, emit=hsl(48, 0.95, 0.55), estr=0.45), principled("btp", hsl(290, 0.35, 0.24), rough=0.5, coat=0.3)),
             # round 59 (Archivale): pale-gold, burgundy and ink-blue feather quills, and an ink-dark band
+            # round 62 (Rootholm): tan, olive-green and chestnut acorns, a dark-root band and a darker cap
+            "acorn": (principled("acn", hsl(34, 0.62, 0.55), rough=0.4, coat=0.4, emit=hsl(34, 0.7, 0.4), estr=0.3), principled("acg", hsl(84, 0.55, 0.42), rough=0.4, coat=0.4, emit=hsl(84, 0.7, 0.3), estr=0.3), principled("acr", hsl(18, 0.7, 0.34), rough=0.4, coat=0.4, emit=hsl(18, 0.8, 0.26), estr=0.3), principled("ack", hsl(26, 0.4, 0.14), rough=0.5, metal=0.2, coat=0.5), principled("acc", hsl(28, 0.5, 0.24), rough=0.55, coat=0.2)),
             "quill": (principled("qug", hsl(44, 0.7, 0.72), rough=0.35, coat=0.5, emit=hsl(44, 0.8, 0.55), estr=0.45), principled("qub", hsl(346, 0.7, 0.3), rough=0.35, coat=0.5, emit=hsl(346, 0.8, 0.28), estr=0.35), principled("qui", hsl(226, 0.65, 0.34), rough=0.35, coat=0.5, emit=hsl(226, 0.8, 0.3), estr=0.4), principled("quk", hsl(250, 0.2, 0.1), rough=0.25, metal=0.4, coat=0.8)),
             # round 56 (Rainshrine): jade, pale green and lacquer red bamboo leaves, and an ink-black band
             "bamboo": (principled("bmj", hsl(150, 0.55, 0.36), rough=0.4, coat=0.5, emit=hsl(150, 0.7, 0.28), estr=0.35), principled("bmp", hsl(96, 0.5, 0.6), rough=0.4, coat=0.5, emit=hsl(96, 0.7, 0.44), estr=0.4), principled("bml", hsl(4, 0.8, 0.42), rough=0.3, coat=0.8, emit=hsl(4, 0.85, 0.34), estr=0.4), principled("bmk", hsl(240, 0.15, 0.1), rough=0.25, metal=0.4, coat=0.8)),
@@ -919,6 +950,11 @@ class Build:
             self.add(fold_mesh("mf", base + d * L * 0.45, L * (0.6 + 0.25 * mid) + 0.06, 0.012, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "bunting":  # a swallowtail flag in tomato, teal or butter yellow, its notch along d
             self.add(flag_mesh("mbf", base + d * L * 0.45, L * (0.55 + 0.22 * mid) + 0.06, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
+        elif kind == "acorn":  # an acorn in tan, olive green or chestnut under a darker cap, its cap along d
+            ac0 = base + d * L * 0.45
+            aw = L * (0.7 + 0.26 * mid) + 0.09
+            self.add(acorn_mesh("mam", ac0, aw, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
+            self.add(acorn_cap_mesh("mac", ac0, aw, 0.014, mats[4], rot=rot))
         elif kind == "quill":  # a feather quill in pale gold, burgundy or ink blue, its tip along d
             self.add(quill_mesh("mqm", base + d * L * 0.45, L * (0.72 + 0.28 * mid) + 0.09, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "bamboo":  # a bamboo leaf in jade, pale green or lacquer red, its tip along d
@@ -1083,7 +1119,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -1866,6 +1902,49 @@ def library_props(c, rng, fit):
     return props
 
 
+def burrow_props(c, rng, fit):
+    """Rootholm's props: acorns under darker caps, little red-capped mushrooms, glow-spore orbs, fireflies, pale sparks, and from Epic a hoop of moss-green light (and an amber one from Mythic)."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.45, z)))
+        s = rng.uniform(0.85, 1.4)
+        if i % 3 == 0:  # an acorn
+            hh, sa, li = rng.choice(((34, 0.62, 0.55), (84, 0.55, 0.42), (18, 0.7, 0.36)))
+            am = principled("apn", hsl(hh, sa, li), rough=0.4, coat=0.4, emit=hsl(hh, sa + 0.1, li * 0.7), estr=0.35)
+            cm = principled("apc", hsl(28, 0.5, 0.24), rough=0.55, coat=0.2)
+            rt = rot_euler(rng.uniform(-0.3, 0.3), rng.uniform(-0.6, 0.6), rng.uniform(-0.8, 0.8))
+            props.append(acorn_mesh("pam", P, 0.34 * s, 0.012, am, rot=rt))
+            props.append(acorn_cap_mesh("pac", P, 0.34 * s, 0.012, cm, rot=rt))
+        elif i % 3 == 1:  # a little mushroom: a cream stalk under a red cap
+            props.append(ell("pms", P, (0.026 * s, 0.026 * s, 0.05 * s), principled("pst", hsl(40, 0.4, 0.86), rough=0.6, emit=hsl(40, 0.5, 0.6), estr=0.3), seg=10, rings=6))
+            props.append(ell("pmc", P + Vector((0, 0, 0.05 * s)), (0.07 * s, 0.07 * s, 0.04 * s), principled("pcp", hsl(2, 0.75, 0.46), rough=0.45, coat=0.3, emit=hsl(2, 0.85, 0.34), estr=0.35), seg=12, rings=6))
+        else:  # a glow-spore orb: soft green-gold, with a paler heart
+            props.append(ell("spo", P, (0.06 * s, 0.06 * s, 0.07 * s), emissive("spm", hsl(rng.choice((78, 90, 62)), 0.85, 0.56), 4.0), seg=12, rings=8))
+            props.append(ell("sph", P, (0.03 * s, 0.03 * s, 0.035 * s), emissive("spk", hsl(66, 0.8, 0.86), 5.0), seg=8, rings=6))
+    for i in range(10 + c["rarity"] * 3):  # fireflies in the dark of the burrow
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        props.append(ell("ffl", P, (0.024, 0.024, 0.024), emissive("ffm", hsl(rng.choice((60, 74, 44)), 0.9, 0.66), 6.0), seg=8, rings=6))
+    for i in range(2 + c["rarity"] * 2):  # pale sparks
+        P = Vector((rng.uniform(-2.5, 2.5), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        s = rng.uniform(0.6, 1.2)
+        props.append(star_mesh("spark5", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk5", hsl(64, 0.5, 0.92), 6.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    if c["rarity"] >= 3:  # a hoop of moss-green light behind the creature, and a wider amber one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.04, major_segments=96, minor_segments=8, location=(0, 0.1, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.55, 1)
+            ob.data.materials.append(emissive("hoop", hsl(96 if k == 0 else 34, 0.6 if k == 0 else 0.85, 0.62 if k == 0 else 0.58), 3.2))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -1906,6 +1985,8 @@ def spawn_props(c, rng, fit):
         return shrine_props(c, rng, fit)
     if c.get("set") == "archivale":
         return library_props(c, rng, fit)
+    if c.get("set") == "rootholm":
+        return burrow_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
