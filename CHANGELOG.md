@@ -1,3 +1,7 @@
+## Art lane: Stack Sort shows six tiles
+
+The lobby picture of Stack Sort and Stack Sort Boost now shows six tiles, four in the stack and two sorted, to match "six tiles". It showed seven. The game itself is unchanged.
+
 ## Games lane: new game Water Jugs and Water Jugs Boost
 
 A 3-unit jug and a 5-unit jug start empty and six random moves are drawn: fill a jug, empty a jug, or pour one into the other. The total water left in the two jugs pays; totals of 1 and 7 are very rare, and 4 cannot happen in six moves. 96.0000% exact over all 46,656 lists of moves (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the jugs end empty or full). The simulator checks the totals against a dynamic program over the 24 jug states.
