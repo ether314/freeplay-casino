@@ -71,34 +71,43 @@ const take = (route, W, rows) => {
 srv.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
-  const queue = [...WORK.keys()];
-  const worker = async () => {
-    while (queue.length) {
-      const route = queue.shift();
-      try {
-        const ctx = await b.newContext({ viewport: { width: 800, height: HEIGHT }, deviceScaleFactor: 1 });
-        const pg = await ctx.newPage();
-        await pg.goto(base + '#/' + (route === 'lobby' ? '' : route), { waitUntil: 'load' });
-        await pg.waitForTimeout(900);
-        if (route === 'lobby') {   // the lazy tiles render once they have been scrolled past, at any window width: do it once before the widths, so a run at one width finds them
+  // one route at its widths; `slow` multiplies every wait (the retry below: a lazy lobby tile that had not rendered yet when the first pass read it)
+  const runRoute = async (route, slow) => {
+    try {
+      const ctx = await b.newContext({ viewport: { width: 800, height: HEIGHT }, deviceScaleFactor: 1 });
+      const pg = await ctx.newPage();
+      await pg.goto(base + '#/' + (route === 'lobby' ? '' : route), { waitUntil: 'load' });
+      await pg.waitForTimeout(900 * slow);
+      if (route === 'lobby') {   // the lazy tiles render once they have been scrolled past, at any window width: do it once before the widths, so a run at one width finds them
+        const total = await pg.evaluate(() => document.documentElement.scrollHeight);
+        for (let y = 0; y < total; y += Math.max(300, HEIGHT - 100)) { await pg.evaluate((y) => window.scrollTo(0, y), y); await pg.waitForTimeout(150 * slow); }
+        await pg.evaluate(() => window.scrollTo(0, 0));
+      }
+      for (const W of [...WORK.get(route)].sort((x, y) => x - y)) {
+        await pg.setViewportSize({ width: W, height: HEIGHT });
+        await pg.waitForTimeout(180 * slow);
+        if (route === 'lobby') {
           const total = await pg.evaluate(() => document.documentElement.scrollHeight);
-          for (let y = 0; y < total; y += Math.max(300, HEIGHT - 100)) { await pg.evaluate((y) => window.scrollTo(0, y), y); await pg.waitForTimeout(150); }
-          await pg.evaluate(() => window.scrollTo(0, 0));
+          for (let y = 0; y < total; y += Math.max(300, HEIGHT - 100)) { await pg.evaluate((y) => window.scrollTo(0, y), y); await pg.waitForTimeout(90 * slow); }
+          await pg.waitForTimeout(150 * slow);
         }
-        for (const W of [...WORK.get(route)].sort((x, y) => x - y)) {
-          await pg.setViewportSize({ width: W, height: HEIGHT });
-          await pg.waitForTimeout(180);
-          if (route === 'lobby') {
-            const total = await pg.evaluate(() => document.documentElement.scrollHeight);
-            for (let y = 0; y < total; y += Math.max(300, HEIGHT - 100)) { await pg.evaluate((y) => window.scrollTo(0, y), y); await pg.waitForTimeout(90); }
-          }
-          take(route, W, await pg.evaluate(extract, [ASPECT]));
-        }
-        await ctx.close();
-      } catch (e) { console.error('route', route, 'failed:', String(e).slice(0, 120)); }
-    }
+        take(route, W, await pg.evaluate(extract, [ASPECT]));
+      }
+      await ctx.close();
+    } catch (e) { console.error('route', route, 'failed:', String(e).slice(0, 120)); }
   };
-  await Promise.all(Array.from({ length: JOBS }, worker));
+  const runAll = async (routes, slow) => {
+    const queue = [...routes];
+    const worker = async () => { while (queue.length) await runRoute(queue.shift(), slow); };
+    await Promise.all(Array.from({ length: JOBS }, worker));
+  };
+  await runAll(WORK.keys(), 1);
+  if (VERIFY) {   // a rule with no element at its recorded window is read once more, three times slower, before it is called stale (a lazy lobby tile can miss the first pass on a busy machine)
+    const held = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    const again = new Set();
+    for (const [fam, f] of Object.entries(held)) for (const [sel, g] of Object.entries(f.rules)) if (!agg[fam]?.rules[sel]) again.add(g.maxAt.split('@')[0]);
+    if (again.size) await runAll(again, 3);
+  }
   if (VERIFY) {
     const held = JSON.parse(fs.readFileSync(OUT, 'utf8'));
     let bad = 0, n = 0;

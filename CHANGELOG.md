@@ -1,3 +1,7 @@
+## Art lane: the lobby loads 300 KB less on a 3x phone
+
+On a phone at 3x density (a 390 by 844 screen and the like), scrolling the whole lobby now loads 1,104 KB of pictures instead of 1,403 KB (21 percent less): the roulette wheel (187 to 114 KB), the Gem Rush tile (142 to 90 KB) and the seven 3D symbols (32 to 69 KB each, about half that now) were stored lossless and read 60 to 75 dB against their masters, so they are re-encoded near-lossless and still read 43 dB or better at every size they are drawn at (the lane's bar is 42). The two pictures look the same side by side, and the smooth gradients keep every shade. Screens at 1x and 1.5x load the same as before. New generator `tools/assets/near-lossless-copies.py`, checked in `tools/lane/art-checks.sh`.
+
 ## UI lane: the slot machine's SPIN sits higher on short small phones
 
 On phones 400px wide or narrower and 820px tall or shorter, the slot machine's HUD, bet tools and plaque have a little less space, so SPIN sits about 15 to 25px higher. Gem Rush HD now fits the 360 by 800 phone screen, and Vault Rush Boost is 1px short of it. Phones 390px wide and wider are unchanged.
