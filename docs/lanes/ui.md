@@ -53827,4 +53827,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Next: item 1 (Baccarat, 64 px over), then item 3 (Six Symbols, 111 px over).
 - Item 1 DONE: Baccarat and Baccarat Boost at 600 by 900. UI-1818-2 (`css/app.css`, end of file): in the same 561 to 700 px portrait band, the card areas (`.bac-cards`) are 124 px (were 166), so Deal is in view. Checks: `fold-check --ids baccarat,baccaratboost` at 600 by 900 and 390 by 844 both 0 folds; `audit --ids baccarat,baccaratboost --widths 390,600` clean; `bac600.png` read by eye (felt, both hands and Deal in order).
 - Next: item 3 (Six Symbols, 111 px over), the largest fold left in this band.
+- Item 3 DONE: Six Symbols and Six Symbols Boost at 600 by 900. UI-1818-3 (`css/app.css`, end of file, in the 561 to 700 px portrait band): the pick tiles (`.game.symbols .ck-picks > .ck-num`) are 116 px with their pictures fitted inside (100 px). The first try used the wrong class (`.sixsymbols`); the game's class is `symbols`, and that was caught by reading the computed height (154 px, unchanged). Checks: `fold-check --ids sixsymbols,sixsymbolsboost` at 600 by 900 0 folds; at 390 by 844 0 folds; `audit --ids sixsymbols,sixsymbolsboost --widths 390,600` clean; `six600.png` read by eye (six tiles, the symbol row, Roll on screen).
+- Item 4 DONE: `fold-check --width 600 --height 900` over all 422 routes: 0 folds (was 5).
+- Item 5 DONE: `fold-check --width 390 --height 844` over all 422 routes: 0 folds. The 768 by 1024 check was clean in set 1809, and the new rules stop at 700 px wide, so that width is unaffected (not re-run).
+- Set 1818 closed. Item 5 of set 1817 (the game column's width across 600 to 880) is still open; next run probes it.
+- Set 1817 item 5 DONE: the game column at 600, 700, 800 and 880 px wide measures 564, 658, 752 and 827 px (`colband.cjs`): it grows with the viewport at each step, with no jump or gap.
+- Set 1817 closed: all five items answered, and the five folds it found are cleared in set 1818.
+- Queue status: sets 1817 and 1818 are closed. Next: set 1819, a Vision list from the 561 to 700 band's remaining screens (the dice and card games at 600 by 900 that are not folds but may leave a large empty area), written before its first item starts.
 
