@@ -124,8 +124,8 @@ halo_plane('shelf_glow', (1.0, 0.7, 0.3), 0.3, 3.4, (0.0, -0.1, 0.5))
 bpy.ops.object.light_add(type='SPOT', location=(0.0, -14.0, 16.0))
 spot = bpy.context.active_object
 spot.data.energy = 9000
-spot.data.spot_size = math.radians(42)
-spot.data.spot_blend = 0.9
+spot.data.spot_size = math.radians(float(os.environ.get('SPOT_DEG', '42')))  # a narrower cone flattens the pool into an ellipse on the wall (queue 194)
+spot.data.spot_blend = float(os.environ.get('SPOT_BLEND', '0.9'))
 spot.data.color = (1.0, 0.82, 0.5)
 spot.rotation_euler = (math.radians(50), 0.0, 0.0)
 bpy.ops.object.light_add(type='AREA', location=(0.0, -6.0, -6.0))
