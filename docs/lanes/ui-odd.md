@@ -7565,3 +7565,8 @@ The queue has no unblocked item. Five new items, each with its check:
 - focus-return.cjs at 568 by 320 on bridgehands, lanternrow, lottery and roulette: 6 dialogs opened and closed by Escape, 0 not opened, 0 with focus lost (exit 0).
 - Vision 10 is done for these four routes. Repeat on any new route with a Paytable.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1435 (2026-12-10): Vision 11, the desktop lobby hero at 1280 by 900: the first tile row starts below the fold (decided, no change)
+- The first lobby tile's top is at 929 px (its bottom at 1254 px) at 1280 by 900. The earlier finding (set 819) put the first row at 891 px. The lobby is a list, so the first row below the fold is kept, as at 568 by 320 and 667 by 375. Decision: no change to the hero.
+- Vision 11 is done. Its check is recorded, and it re-runs after any hero or filter change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
