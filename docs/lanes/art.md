@@ -15359,6 +15359,10 @@ QUEUE 84 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` and `--width 320` after each fix. Check: exit 0 at both.
 
 NEXT (queue 84, written 2026-12-10): (a) the 2x reads of Dice Climb Boost and Sum to Ten Boost.
+- (a) DONE, no change (2026-12-10), two tiles read at 2x: Dice Climb Boost ("pick safe rolls": a dice ring with four dice; the copy names no count, and the earlier recorded decision keeps the dice faces), Sum to Ten Boost ("roll until 10": the same dice ring; no count in the copy). The badge is clear of the ring in both.
+- (b) Next: queue 84 (b), Latin Check Boost and Cheapest Route Boost.
+
+NEXT (queue 84 b, written 2026-12-10): the 2x reads of Latin Check Boost and Cheapest Route Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
