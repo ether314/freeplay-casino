@@ -254,3 +254,21 @@ export const artRoundRobin = () => {
   }
   return frame('robin', ...out);
 };
+
+export const artCodeBreaker = () => {
+  // a secret row (hidden, with one peg revealed) over a guess row, with a black and a white mark beside the guess
+  const cols = [PINK, SKY, TEAL];
+  const out = [];
+  [[16, [0, 1, 2], true], [78, [0, 2, 1], false]].forEach(([y, row, hidden]) => {
+    row.forEach((c, i) => {
+      const x = 22 + i * 52;
+      out.push(el('rect', { x, y, width: 44, height: 44, rx: 10, fill: hidden && i > 0 ? '#3a2f55' : cols[c], stroke: INK, 'stroke-width': 2 }));
+      const t = el('text', { x: x + 22, y: y + 31, 'text-anchor': 'middle', fill: hidden && i > 0 ? '#bbb' : INK, 'font-size': 24, 'font-weight': 800 });
+      t.textContent = hidden && i > 0 ? '?' : String(c + 1);
+      out.push(t);
+    });
+  });
+  out.push(el('circle', { cx: 190, cy: 90, r: 9, fill: '#0c0a12', stroke: '#fff', 'stroke-width': 3 }));
+  out.push(el('circle', { cx: 190, cy: 114, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2 }));
+  return frame('code', ...out);
+};
