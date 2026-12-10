@@ -15560,7 +15560,14 @@ QUEUE 100 (written 2026-12-10, each item names its check):
 - (b) Read the next four BOOSTED tiles in `js/main.js` order (after Heap Swaps Boost), at 390 px with their own copy. Check: each read recorded; a count or symbol defect fixed with its audit and picture-gap.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
 
-NEXT (queue 100, written 2026-12-10): (a) add the `--gap N` rule to `tools/assets/badge-overlap.cjs`.
+- (a) DONE (2026-12-10): `--gap N` added to `tools/assets/badge-overlap.cjs` (default screen unchanged). It reports each BOOSTED tile whose nearest picture shape is within N CSS px of the pill, by bounding box. Results at 390 px: `--gap 40` lists 69 tiles (control: the rule sees shapes); `--gap 3` lists 11 (for example Cheapest Route Boost 3.0 px, Mirror Maze Boost 3.0 px, Tide Pools Boost 3.0 px); `--gap 0` lists 7 touching by bounding box: Nim Heaps Boost, Code Breaker Boost, Ladder Climb Boost, Rope Knots Boost, Elevator Stops Boost, Hailstone Boost, Tangle Boost. The default overlap screen still exits 0. Bounding boxes are conservative, so the 2x read decides (queue 101 a).
+
+QUEUE 101 (written 2026-12-10, each item names its check):
+- (a) Read the seven tiles that touch the pill by bounding box (`--gap 0`, list above) at 2x with their own copy. Rope Knots Boost is already read clear by eye: its box corner is empty. For each, record: touching in the picture or only in the box. Check: each read recorded here; a real touch fixed with audit at 320 and 390 and the overlap screen at 390 and 320.
+- (b) Carry-over of queue 100 (b): read the next four BOOSTED tiles in `js/main.js` order after Heap Swaps Boost, at 390 px with their own copy. Check: each read recorded; a count or symbol defect fixed with its audit and picture-gap.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` and the default screen after any fix. Check: the default exits 0; the gap list shrinks or stays the same only for bounding-box-only cases.
+
+NEXT (queue 101, written 2026-12-10): (a) read Nim Heaps Boost and Code Breaker Boost at 2x against the pill.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
