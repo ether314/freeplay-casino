@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush title plaque loads 57 KB less on a 3x phone
+
+On a phone at 3x density, the Gem Rush machine page loads 454 KB of machine pictures instead of 511 KB (11 percent less): the title plaque's border picture was stored lossless (131 KB) and is now near-lossless (73 KB), and it still reads 45.6 dB against its master in the page (the lane's floor is 42). The Boost plaque's two smallest copies shrink too (up to half), and every other screen size loads the same as before.
+
 ## UI lane: the slot machines' SPIN is on screen on a short tablet
 
 On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a slot machine's reels now sit on the left and its balance, win, bet and SPIN on the right, the same layout the phone uses sideways. At 900 by 600, SPIN was about 400px below the fold; it is on screen now. Fifteen slot machines fit that band that did not before. Phones and larger screens are unchanged.

@@ -183,6 +183,99 @@
   "path": "assets/symbols-3d/webp/emerald.webp",
   "reading": 44.0
  },
+ "gemrush-plaque-band-480-lossless.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     2.8125,
+     null
+    ],
+    [
+     "zs",
+     3.5625,
+     null
+    ]
+   ],
+   "family": "base",
+   "kind": "plaque",
+   "mode": "lossless",
+   "width": 480
+  },
+  "boxes": [
+   357,
+   369,
+   382,
+   385,
+   394,
+   398,
+   411,
+   424,
+   436,
+   440,
+   455,
+   470,
+   474,
+   485,
+   493,
+   512,
+   531,
+   549,
+   568,
+   587,
+   606
+  ],
+  "bytes": 73376,
+  "level": 40,
+  "path": "assets/machine/gemrush-plaque-band-480-lossless.webp",
+  "reading": 48.2
+ },
+ "gemrush-plaque-boost-band-152-lossless.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     null,
+     1.0625
+    ]
+   ],
+   "family": "boost",
+   "kind": "plaque",
+   "mode": "lossless",
+   "width": 152
+  },
+  "boxes": [
+   152
+  ],
+  "bytes": 8260,
+  "level": 40,
+  "path": "assets/machine/gemrush-plaque-boost-band-152-lossless.webp",
+  "reading": 46.1
+ },
+ "gemrush-plaque-boost-band-208-lossless.webp": {
+  "border": {
+   "bands": [
+    [
+     "z1",
+     1.0625,
+     1.4375
+    ]
+   ],
+   "family": "boost",
+   "kind": "plaque",
+   "mode": "lossless",
+   "width": 208
+  },
+  "boxes": [
+   171,
+   189,
+   208
+  ],
+  "bytes": 17726,
+  "level": 60,
+  "path": "assets/machine/gemrush-plaque-boost-band-208-lossless.webp",
+  "reading": 45.7
+ },
  "roulette-wheel.webp": {
   "boxes": [
    540,
