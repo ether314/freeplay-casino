@@ -537,6 +537,23 @@ export const artExactlyTwo = () => {
   return frame('exactlytwo', ...coin(56, '₿'), ...coin(100, 'T'), ...coin(144, '₿'));
 };
 
+export const artCherryScatter = () => {
+  // a two-row window of reel cells: cherries land in scattered cells, the rest of the window is plain
+  const cherry = (cx, cy) => [
+    el('path', { d: `M${cx} ${cy - 10} Q${cx + 4} ${cy - 2} ${cx - 2} ${cy + 6}`, fill: 'none', stroke: '#2e7d32', 'stroke-width': 2.5 }),
+    el('circle', { cx: cx - 6, cy: cy + 8, r: 7, fill: '#d7263d', stroke: INK, 'stroke-width': 1.5 }),
+    el('circle', { cx: cx + 6, cy: cy + 8, r: 7, fill: '#d7263d', stroke: INK, 'stroke-width': 1.5 }),
+  ];
+  const out = [];
+  const marked = new Set([0, 4, 5]);
+  for (let i = 0; i < 6; i++) {
+    const x = 46 + (i % 3) * 36, y = 40 + Math.floor(i / 3) * 42;
+    out.push(el('rect', { x, y, width: 30, height: 36, rx: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
+    if (marked.has(i)) out.push(...cherry(x + 15, y + 18));
+  }
+  return frame('cherryscatter', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
