@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere) or "wood" (Gloomwood); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -601,6 +601,118 @@
             (loop (+ k 1)))))
     (plug-in-gauss RUN-NONINTERACTIVE image ff 0.5 0.5 0)))
 
+; Dawnpetal: a cherry-blossom grove at dawn. A lavender sky warming to peach at the horizon, a low pale sun from Uncommon, two lines of far hills with small blossom trees, big blossom canopies and
+; dark plum branches framing the top corners, trunks at the edges, a green meadow carpeted with petals, and petals drifting in the air. Every small shape keeps at least a pixel (see wood-land).
+(define (bloom-clump image layer W H cx cy rad color r n)
+  (let loop ((k 0))
+    (if (< k n)
+        (let* ((a (between r 0 6.2832)) (d (* rad (between r 0.0 0.8))) (x0 (+ cx (* d (cos a)))) (y0 (+ cy (* d (sin a) 0.75))) (s (max 2.0 (* rad (between r 0.25 0.5)))) (ry (max 2.0 (* s 0.85)))
+               ; an ellipse wholly off the canvas gives an empty selection, and an empty selection fills the whole layer: pull such a clump back to the edge
+               (x (cond ((<= (+ x0 s) 1.0) (* s 0.5)) ((>= (- x0 s) (- W 1.0)) (- W (* s 0.5))) (else x0)))
+               (y (cond ((<= (+ y0 ry) 1.0) (* ry 0.5)) ((>= (- y0 ry) (- H 1.0)) (- H (* ry 0.5))) (else y0))))
+          (fill-ellipse image layer x y s ry (scale-color color (between r 0.9 1.08)) (max 1.0 (* s 0.25)))
+          (loop (+ k 1))))))
+
+; a tapered branch from (x0, y0) to (x1, y1), w wide at the root
+(define (bloom-branch image layer x0 y0 x1 y1 w color)
+  (let* ((dx (- x1 x0)) (dy (- y1 y0)) (len (max 1.0 (sqrt (+ (* dx dx) (* dy dy))))) (nx (/ (- dy) len)) (ny (/ dx len)) (w (max 1.0 w)))
+    (fill-poly image layer (list (+ x0 (* nx w)) (+ y0 (* ny w)) (+ x1 (* nx w 0.3)) (+ y1 (* ny w 0.3)) (- x1 (* nx w 0.3)) (- y1 (* ny w 0.3)) (- x0 (* nx w)) (- y0 (* ny w))) color)))
+
+(define (bloom-land image W H rarity r light glow)
+  (define u (/ W 768.0))
+  (let ((sk (new-layer image "dawn-sky" W H LAYER-MODE-NORMAL 97)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(122 142 224))
+    (gimp-context-set-background '(250 206 204))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.72)))
+  ; the warm light low on the horizon
+  (let ((dg (new-layer image "dawn-glow" W H LAYER-MODE-SCREEN 62)))
+    (fill-ellipse image dg (* W 0.5) (* H 0.7) (* W 0.55) (* H 0.2) '(255 206 168) (* W 0.1)))
+  ; the element's own light, soft and low, so a card still belongs to its element
+  (let ((tn (new-layer image "element" W H LAYER-MODE-SCREEN (+ 12 (* 2 rarity)))))
+    (fill-ellipse image tn (* W 0.5) (* H 0.5) (* W 0.3) (* H 0.26) (scale-color glow 0.5) (* W 0.12)))
+  ; a pale low sun, from Uncommon
+  (if (>= rarity 1)
+      (let ((sn (new-layer image "sun" W H LAYER-MODE-SCREEN 80)))
+        (fill-ellipse image sn (* W 0.27) (* H 0.64) (* W 0.17) (* W 0.17) '(255 190 150) (* W 0.12))
+        (fill-ellipse image sn (* W 0.27) (* H 0.64) (* W 0.05) (* W 0.05) '(255 244 214) (* W 0.012))))
+  ; two lines of far hills
+  (let ((h1 (new-layer image "hills-far" W H LAYER-MODE-NORMAL 92)) (h2 (new-layer image "hills-near" W H LAYER-MODE-NORMAL 94)))
+    (dune-ridge image h1 W H 0.62 0.03 1.3 (between r 0 6) '(176 168 226) '(226 208 238) 0.1)
+    (dune-ridge image h2 W H 0.7 0.035 1.8 (between r 0 6) '(142 186 190) '(184 216 204) 0.1))
+  ; small blossom trees on the near hills, from Uncommon
+  (if (>= rarity 1)
+      (let ((ft (new-layer image "far-trees" W H LAYER-MODE-NORMAL 88)))
+        (let loop ((k 0) (xs (list 0.1 0.9 0.2 0.82 0.34 0.68)))
+          (if (and (pair? xs) (< k (+ 3 (quotient rarity 2))))
+              (let* ((x (* W (car xs))) (y (* H (between r 0.64 0.7))) (rad (* u (between r 34 52))))
+                (fill-ellipse image ft x (+ y (* rad 0.7)) (max 1.5 (* u 2.5)) (* rad 0.6) '(110 80 100) 0)
+                (bloom-clump image ft W H x y rad '(250 188 212) r 9)
+                (loop (+ k 1) (cdr xs)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image ft 1.0 1.0 0)))
+  (let ((m1 (new-layer image "mist" W H LAYER-MODE-SCREEN 36)))
+    (fill-ellipse image m1 (* W 0.5) (* H 0.74) (* W 0.6) (* H 0.045) '(255 226 224) (* W 0.05))
+    (plug-in-gauss RUN-NONINTERACTIVE image m1 (* W 0.03) (* W 0.012) 0))
+  ; dark plum trunks at the edges
+  (let ((tr (new-layer image "trunks" W H LAYER-MODE-NORMAL 96)))
+    (fill-poly image tr (list (* W -0.02) (* H -0.05) (* W 0.075) (* H -0.05) (* W 0.1) (* H 1.05) (* W -0.04) (* H 1.05)) '(116 72 94))
+    (fill-poly image tr (list (* W 0.95) (* H -0.05) (* W 1.02) (* H -0.05) (* W 1.04) (* H 1.05) (* W 0.93) (* H 1.05)) '(104 64 86))
+    (plug-in-gauss RUN-NONINTERACTIVE image tr 1.0 1.0 0))
+  ; branches reaching in from both sides, then the canopies on them
+  (let ((br (new-layer image "branches" W H LAYER-MODE-NORMAL 96)))
+    (bloom-branch image br (* W 0.02) (* H 0.2) (* W 0.36) (* H 0.09) (* u 13) '(104 64 86))
+    (bloom-branch image br (* W 0.2) (* H 0.14) (* W 0.3) (* H 0.2) (* u 6) '(104 64 86))
+    (bloom-branch image br (* W 0.98) (* H 0.26) (* W 0.66) (* H 0.12) (* u 12) '(98 60 82))
+    (bloom-branch image br (* W 0.8) (* H 0.18) (* W 0.7) (* H 0.26) (* u 6) '(98 60 82))
+    (plug-in-gauss RUN-NONINTERACTIVE image br 0.8 0.8 0))
+  (let ((cb (new-layer image "canopy-back" W H LAYER-MODE-NORMAL 94)))
+    (bloom-clump image cb W H (* W 0.12) (* H 0.07) (* W 0.2) '(238 146 188) r 26)
+    (bloom-clump image cb W H (* W 0.86) (* H 0.09) (* W 0.2) '(238 146 188) r 26)
+    (plug-in-gauss RUN-NONINTERACTIVE image cb 2.0 2.0 0))
+  (let ((cf (new-layer image "canopy-front" W H LAYER-MODE-NORMAL 96)))
+    (bloom-clump image cf W H (* W 0.1) (* H 0.09) (* W 0.17) '(255 184 212) r 22)
+    (bloom-clump image cf W H (* W 0.3) (* H 0.1) (* W 0.1) '(255 190 214) r 12)
+    (bloom-clump image cf W H (* W 0.88) (* H 0.11) (* W 0.17) '(255 184 212) r 22)
+    (bloom-clump image cf W H (* W 0.68) (* H 0.13) (* W 0.1) '(255 190 214) r 12)
+    (plug-in-gauss RUN-NONINTERACTIVE image cf 1.0 1.0 0))
+  (let ((ch (new-layer image "canopy-light" W H LAYER-MODE-SCREEN 70)))
+    (bloom-clump image ch W H (* W 0.08) (* H 0.05) (* W 0.11) '(120 60 80) r 12)
+    (bloom-clump image ch W H (* W 0.9) (* H 0.07) (* W 0.11) '(120 60 80) r 12)
+    (plug-in-gauss RUN-NONINTERACTIVE image ch 2.0 2.0 0))
+  ; the meadow, with a carpet of petals
+  (let ((fl (new-layer image "meadow" W H LAYER-MODE-NORMAL 96)) (pc (new-layer image "petal-carpet" W H LAYER-MODE-NORMAL 90)))
+    (fill-poly image fl (list (* W -0.1) (* H 0.82) (* W 0.3) (* H 0.795) (* W 0.7) (* H 0.795) (* W 1.1) (* H 0.82) (* W 1.1) (* H 1.1) (* W -0.1) (* H 1.1)) '(150 204 152))
+    (gimp-context-set-foreground '(160 212 156))
+    (gimp-context-set-background '(72 130 112))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 (* H 0.79) W (* H 0.3))
+    (gimp-edit-blend fl BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.79) (* W 0.5) (* H 1.0))
+    (gimp-selection-none image)
+    (let loop ((k 0))
+      (if (< k (+ 30 (* 8 rarity)))
+          (let* ((x (between r 0 W)) (y (* H (between r 0.82 1.0))) (s (max 2.0 (* u (between r 4 9)))))
+            (fill-ellipse image pc x y s (max 1.0 (* s 0.4)) (list 255 (ri (between r 186 214)) (ri (between r 206 228))) 0)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image pc 0.5 0.5 0))
+  ; small white daisies in the grass, from Uncommon
+  (if (>= rarity 1)
+      (let ((ds (new-layer image "daisies" W H LAYER-MODE-NORMAL 94)))
+        (let loop ((k 0) (xs (list 0.16 0.84 0.26 0.74)))
+          (if (and (pair? xs) (< k (+ 2 (quotient rarity 2))))
+              (let* ((x (* W (car xs))) (y (* H (between r 0.86 0.93))) (dr (max 2.5 (* u (between r 6 10)))))
+                (fill-ellipse image ds x y dr (max 1.2 (* dr 0.5)) '(255 250 246) 0)
+                (fill-ellipse image ds x y (max 1.2 (* dr 0.32)) (max 1.0 (* dr 0.2)) '(255 214 96) 0)
+                (loop (+ k 1) (cdr xs)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image ds 0.4 0.4 0)))
+  ; petals drifting in the air
+  (let ((pt (new-layer image "petals" W H LAYER-MODE-NORMAL 92)))
+    (let loop ((k 0))
+      (if (< k (+ 26 (* 8 rarity)))
+          (let* ((x (between r 0 W)) (y (* H (between r 0.05 0.9))) (s (max 2.0 (* u (between r 3.5 8)))) (a (between r 0 3.1416)))
+            (fill-poly image pt (list (+ x (* s (cos a))) (+ y (* s (sin a))) (+ x (* s 0.55 (cos (+ a 1.5708)))) (+ y (* s 0.55 (sin (+ a 1.5708)))) (- x (* s (cos a))) (- y (* s (sin a))) (- x (* s 0.55 (cos (+ a 1.5708)))) (- y (* s 0.55 (sin (+ a 1.5708))))) (list 255 (ri (between r 188 222)) (ri (between r 208 232))))
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image pt 0.5 0.5 0)))
+
 (define (paint-backdrop image W H rarity r dark mid light glow element theme)
   (let* ((bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
     (gimp-image-insert-layer image bg 0 -1)
@@ -670,8 +782,9 @@
     (if (equal? theme "gear") (gear-works image W H rarity r light glow))
     (if (equal? theme "dune") (dune-land image W H rarity r light glow))
     (if (equal? theme "wood") (wood-land image W H rarity r light glow))
+    (if (equal? theme "bloom") (bloom-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 55)))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 55))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 (define (compose-one job)
@@ -699,7 +812,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -710,7 +823,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
