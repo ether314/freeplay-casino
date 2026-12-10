@@ -12,6 +12,7 @@
       "**/.*/**",
       "**/node_modules/**",
       "tools/**",
+      "assets/*/*.png",
       "dist/**",
       "Dockerfile",
       "docker-compose.yml",
