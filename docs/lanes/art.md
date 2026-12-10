@@ -14658,7 +14658,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 18, written 2026-12-10): (a) the coin-flip picture (`artCoinFlip`, 5 tiles), then (b) `artQuadHeads` (4 tiles), then (c) a layout audit of every route this lane changed.
+NEXT (queue 18, written 2026-12-10): (c) the layout audit of every route this lane changed (queue 18 a and b are done).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14755,3 +14755,6 @@ QUEUE 18 (written 2026-12-10, each item names its check):
 - (a) `lobby.artCoinFlip` (five tiles): read each tile against its copy (a coin flip, a coin with heads or tails). Change only a tile whose copy the picture contradicts. Check: each tile read at 390, audit on its routes.
 - (b) `lobby.artQuadHeads` (four tiles, Quad Heads and boost read fine earlier): read the other two against their copy. Check: each changed tile read at 390, audit on its routes.
 - (c) Layout audit of every route this lane changed this session: `node tools/ui/audit.cjs --ids <the list>` with the list written in the notes (run in the foreground, a time limit of ten minutes). Check: exit 0.
+
+Queue 18 (a) coin-flip tiles (2026-12-10): DEFECT Edge Walk (and boost) (copy "walk from 0 · reach +2 or -4 first", picture a single coin): fixed with `artEdgeWalk` (a number line from -4 to +2, start at 0, the two edges gold), wired for edgewalk and edgewalkboost; audit clean at 320 and 390. Coin Flip ("right call pays 2.04×", a coin) and First Tail (one coin) read as their copy, no change.
+Queue 18 (b) quad-heads tiles (2026-12-10): Quad Heads and boost (four coins, all heads), Longest Run and boost (four coins, a run of heads) read as their copy, no change.
