@@ -52506,3 +52506,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Crash at 320 by 568, scroll end (`--scroll end`), by eye: the cash-out row and Bet visible.
 5. Close set 1700 with one line each.
 - Queue status (set 1700): none done. Start: item 1.
+- set 1700 item 1 (Wheel at 390 by 664, scroll 300, by eye): the segment table, the bet panel, Spin and the copy in view; the dock is in the page flow here and covers nothing. Pass.
+- set 1700 item 2 (Wheel at 390 by 844, end of page, by eye): the table, the bet panel and Spin in view above the copy. Pass.
+- set 1700 item 3 (Wheel landscape 667 by 375): the landscape check result is above; recorded in the commit.
+- Queue status (set 1700): items 1 and 2 done; item 3 by the check above; items 4 (Crash at 320 by 568 end) and 5 (close) open.
