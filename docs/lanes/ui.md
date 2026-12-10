@@ -54071,4 +54071,15 @@ Set 1839 measured the lobby and the folds at 1920; this set runs the rest of the
 3. (open) `focus-return.cjs --width 1920 --height 1080`: exit 0 (focus back on the opener after Escape at the widest desktop width).
 4. (open) `picture-gap.cjs --min 10 --width 1920 --height 1080`: 0 closer than 10 px, or each named.
 5. (open) `title-sizes.cjs --widths 1920`: at most two title sizes.
-- Queue status: set 1840 written; item 1 next.
+- Set 1840 results, all clean: (1) `overlap --root .game-head --widths 1920`: 0 of 438 screens. (2) `small-text --below 11 --width 1920 --height 1080`: 0 under 11 px. (3) `focus-return --width 1920 --height 1080`: 607 dialogs, 0 focus failures. (4) `picture-gap --min 10 --width 1920 --height 1080`: 0 of 100 closer than 10 px. (5) `title-sizes --widths 1920`: 2 sizes (26 px on 412 routes, 30.4 px on 9).
+- Set 1840 closed.
+
+## Set 1841: the landscape tablet and the clip and focus checks (queue)
+Written at the close of set 1840. The lane has run the landscape checks at phone size (844 by 390) only, and the tablet landscape size (1024 by 768) is not yet measured.
+1. (open) `clip-scan.cjs --width 1920 --height 1080`: exit 0 (no visible text clipped by its own overflow-hidden box at the widest desktop width). Check: exit 0, or each clipped label named with its fix.
+2. (open) `landscape-check.cjs --viewports 1024x768`: sideways scroll 0, and each main action below the viewport named with its reason. Check: 0 sideways scroll; the count of main actions below the viewport recorded.
+3. (open) `small-text.cjs --below 11 --width 1024 --height 768`: 0 under 11 px, or the classes named and raised in the tablet landscape band only.
+4. (open) `focus-contrast.cjs --width 1920 --height 1080`: exit 0 (each focus ring at least 3:1 against its background, at the widest desktop width). Check: exit 0.
+5. (open) `audit.cjs --ids lobby,keno,gem3d --widths 1024 --height 768`: exit 0 (layout at tablet landscape for one lobby and two game screens). Check: exit 0.
+- Queue status: set 1841 written; item 1 next.
+
