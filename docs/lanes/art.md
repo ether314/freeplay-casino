@@ -15346,6 +15346,15 @@ NEXT (queue 83, written 2026-12-10): (a) the 2x read of the plain Lucky Five til
 - (b) Next: queue 83 (b), Pick Three of Ten Boost and Gap Fill Boost.
 
 NEXT (queue 83 b, written 2026-12-10): the 2x reads of Pick Three of Ten Boost and Gap Fill Boost.
+- (b) DONE, no change (2026-12-10), two tiles read at 2x: Pick Three of Ten Boost ("Pick three of ten · two match pays": ten cells, three picked, badge clear), Gap Fill (plain; the boost shares it: "Three numbers from 1 to 9": three numbers among nine slots). Both match.
+- (c) Not needed.
+
+QUEUE 84 (written 2026-12-10, each item names its check):
+- (a) 2x reads of the boost tiles whose copy names a shape or count and that the earlier rounds did not read: Dice Climb Boost, Sum to Ten Boost. Check: each read recorded here; a count mismatch fixed with its check.
+- (b) 2x reads of Latin Check Boost and Subset Sum Boost (done: queue 79 b; skip), Cheapest Route Boost ("route" shape). Check: as (a).
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` and `--width 320` after each fix. Check: exit 0 at both.
+
+NEXT (queue 84, written 2026-12-10): (a) the 2x reads of Dice Climb Boost and Sum to Ten Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
