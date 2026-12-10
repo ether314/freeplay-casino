@@ -53454,3 +53454,8 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Done: css/app.css UI-1776-1 (phone block): two-pill `.ck-pays` rows share one row at 361 px and wider. Before: Lone One and Lone One Boost (2 rows) and Rising (2 rows) stacked 1 over 1 at 390. After: 1 row each. Tried first with equal-width shares, which broke the dot rule at 320 on four routes (doubleace, doubleaceboost, doubles, tripleheads); natural width fixed that. Rising at 320 still wraps its second pill, so the rule starts at 361 px and 320 keeps the old stack (clean). Evidence: pill-row probe (scratchpad pills.cjs), audit on eight two-pill routes at 320 and 390 clean, full audit at 390 clean (401 screens).
 - Rejected: changing the game files (the games lane's markup) — not needed, the rule is in the ui lane's own CSS.
 - Queue status: the cross-lane item is shipped. Next visible Vision item to be picked and checked in the next run.
+
+## Set 1777: three-pill odds grid aligns (the Nudge Reels item from the games lane's cross-lane request)
+1. Done: css/app.css UI-1776-2 — the two-column `.ck-pays` grid (three or more pills, phone widths) stretches its cells instead of centring them. Before, Nudge Reels' pills at 390 by 844 sat at left edges 16 and 199 with tops 371/408/446/483 and heights 30 and 49/69 (the last row's pills were ragged). After: the same two columns, every pill 175 px wide, a row's pills share one top and one height.
+   Check: pill probe (scratchpad `nudgepills.cjs`) shows aligned columns; full `audit --widths 390` clean (401 screens and the lobby); full `audit --widths 320` clean (401 screens and the lobby).
+2. Queue status: the pill rows are done. Next visible Vision item to be picked and checked in the next run.
