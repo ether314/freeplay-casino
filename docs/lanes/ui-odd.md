@@ -6616,3 +6616,10 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Consequence for the checks: the 568 by 320 and 667 by 375 baselines (20 and 15 below) are accepted as the lane's floor, and a new route below the fold is a regression to fix, not a known row.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: a new route below the fold at either height is the next item (fix with the Latin Check or Round Robin pattern, UI-O1326-1 or UI-O1335-1). No route is below the fold that the lane has not already recorded.
+
+## Set 1347 (2026-12-10): full sweeps after merging main: layout, contrast and keyboard all clean
+- `audit.cjs` (default widths): clean, 349 game screens and the lobby.
+- `audit.cjs contrast` (390 and 1280 px): clean, 702 screens.
+- `audit.cjs keyboard` (1280 px): see the result line in the set's report.
+- No change needed. These are the standing sweeps after the games lane's additions.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

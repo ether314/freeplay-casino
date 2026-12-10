@@ -52,7 +52,7 @@ const MEASURE = `(() => {
   const tile = !btn ? [...document.querySelectorAll('.tile-play')].find(vis) : null;
   // set 1610: a game whose play is its board (Gem Swap's gems, Penalty's zones) has no action button; its last cell is measured instead
   // set 1628: a list page (progress, arcade, play-money) has no action, so its first visible control is measured (printed as 'page: first control')
-  const pageCtl = !btn && !tile && ![...document.querySelectorAll('.gw-cell, .pen-zone')].some(vis) ? [...document.querySelectorAll('.pg-page a, .pg-page button, .arcade-page a, .arcade-page button')].find(vis) : null;
+  const pageCtl = !btn && !tile && ![...document.querySelectorAll('.gw-cell, .pen-zone')].some(vis) ? [...document.querySelectorAll('.pg-page a, .pg-page button, .arcade-page a, .arcade-page button, .pm-page a, .pm-page button')].find(vis) : null;
   const boardCell = !btn && !tile ? [...document.querySelectorAll('.gw-cell, .pen-zone')].filter(vis).pop() : null;
   const stage = [...document.querySelectorAll('.ck-screen, .cf-screen, .mn-screen, .dt-felt, .dice-felt')].find(vis);
   // the gap is to whatever sits directly above the stage: the game header, or a pick row between them
