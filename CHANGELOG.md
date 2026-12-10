@@ -1,3 +1,6 @@
+## Games lane: Multiplier Duo and its Boost get a Calm or Wild card set
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 100 pairs): the average prize times the average multiplier is unchanged. Wild has seven blank prize cards in ten and puts the money in three bigger prizes (0.6×, 1.2×, 3×; 3.3× on the Boost) and a single ×11 multiplier, so the best pair pays 33× (36.3× on the Boost). The Paytable lists both card sets side by side; the choice is remembered in this browser.
 ## UI lane: Deal on Compass Pick, Domino Chain, Orbit Match, Ring Echo and their boosts is on screen on a phone held sideways at 568 by 320
 
 The bet line is drawn a little smaller in that size, so Deal and Spin fit on the screen for all eight routes. The routes below 320 px go from 80 to 72.
