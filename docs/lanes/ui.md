@@ -53928,8 +53928,10 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 ## Set 1826: the phone-height and landscape measurements (queue)
 1. DONE: `fold-check --width 390 --height 780` over 426 routes: 92 folds, the known count (`scratchpad/fold390x780-1826.txt`). Worst: Deal at 839 px on Switch Grid Boost, Baccarat and Baccarat Boost (59 px over); Roll at 837 on Dice Duel and Dice Duel Boost; Spin at 838 on Ring Echo Boost; Draw at 834 on Lottery. The fold is 60 to 80 px over on the worst routes, so no single band rule clears them without changing the 844 px layout. No fix; the 780 target stays the owner's decision.
    (Original item:) `fold-check --width 390 --height 780` over all routes: list the routes that fold and their bottoms (the set 1820 note has 92 known). Check: the list is written here with the biggest offender named; no fix unless a single band rule clears a route without changing 844 px. The 780 px target stays the owner's decision (see REVIEW.md).
-2. (open) `landscape-check.cjs` (844 by 390 and 667 by 375): exit status and the routes it names. Check: exit 0, or each named route recorded with its cause.
+2. DECIDED, recorded limit: `landscape-check.cjs` (844 by 390 and 667 by 375): 854 screens, sideways scroll 0, dialog Close out of reach 0. Main action below the viewport on 7 screens, all at landscape heights: Bingo Call (438 and 443 px), Lottery Draw (663 and 673 px), Marbles Start race (447 and 497 px), Pack Rip (412 px at 375 tall). The tool counts these as a height limit, so no fix. The page scrolls to each action, and the 375 to 390 px landscape band is not a target.
+   (Original item:) `landscape-check.cjs` (844 by 390 and 667 by 375): exit status and the routes it names. Check: exit 0, or each named route recorded with its cause.
 3. (open) `dialog-widows.cjs` at 390 px: exit 0. Check: 0 widows, or each named paragraph fixed in the dialog's own copy.
-4. (open) `tap-gap.cjs --width 390 --height 844`: count the pairs under 8 px apart; the worst pair is named. Check: the count is recorded, and a fix ships only when it is one band-free rule that keeps every target at 44 px.
+4. DONE: `tap-gap.cjs --width 390 --height 844`: 0 pairs closer than 8 px across 0 of 427 routes (`scratchpad/tap390-1826.txt`).
+   (Original item:) `tap-gap.cjs --width 390 --height 844`: count the pairs under 8 px apart; the worst pair is named. Check: the count is recorded, and a fix ships only when it is one band-free rule that keeps every target at 44 px.
 5. (open) `fold-check --width 768 --height 1024` full run: expect 0 folds (the tablet's band). Check: 0 folds, or each named route recorded.
-- Queue status: item 1 done; item 2 next.
+- Queue status: items 1, 2 and 4 done or decided; items 3 and 5 open.
