@@ -1041,3 +1041,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/main.js, two entries only (dicerace and diceraceboost): art: gameArt.artDiceRace in place of lobby.artDice; js/games/new-game-art.js: a new artDiceRace (two dice on a race track), inserted before artRoundRobin (art lane queue 5 a). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: css/arcade.css, the .art-gemstack .gs-mini rules only: the three bars of the Gem Stack tile are about 1.5 times larger (art lane queue 5 b). Layout audit clean on gemstack at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (compasspick and compasspickboost): art: gameArt.artCompassPick in place of lobby.artWheel; js/games/new-game-art.js: a new artCompassPick (a disc with a needle), inserted before artRoundRobin (art lane Q12 band 38). Layout audit clean on both at 320 and 390.
