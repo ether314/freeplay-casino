@@ -8901,6 +8901,16 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Tap census at 568 by 320 after sets 1537 to 1542, two halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts per route recorded against the set 1532 numbers (1021 and 1463).
 3. Standing check of the committed bars after sets 1533 to 1542: `fold-check --width 390 --height 844` and `tap-size --width 390 --height 844` on the touched families (the chip and pick-row routes above). Check: 0 folds and 0 under 44 px.
 
+## Set 1545 (2026-12-10)
+- Item 1 (tap census at 568 by 320, after sets 1537 to 1544, halves from `ids-a.txt` and `ids-b.txt`): half a `under 44 px: 911` of 2675 targets (set 1536: 1021); half b `under 44 px: 1287` of 2274 (set 1532: 1463). Scratchpad `tap1545a.txt`, `tap1545b.txt`. Top kinds: bet chips at 29 to 35 px (about 75 percent of the misses), Keno cells 22 px (decided density), Pick Rank and Pick Suit bet buttons at 31 to 35 px, `a.back` 66 by 43 px. Top routes: keno and boost 27 each, pickrank and boost 21 each, then 9 to 13 each across the card and dice families (repeatroll, diceclimb, twobag, newhigh, rollflip, sixagain, edgewalk, craps, fivecard, triple, reddog, sixcount, doubles, acehunt, wildtriple, picksuit, walk, coinpattern, starpair, pickcolor, tworeel, neighbour, alldiff, redfive, faces, aces5, hightotal, lowdice, topcard, oddtotal, bigdie).
+- Decided: the Keno cells (22 px) stay as recorded density; the 22 px cell is the board's size at 568 by 320, not a chip-zoom issue.
+- Items 2 and 3 of set 1544's queue: not started; carried to set 1546.
+
+## Queue for set 1546 (start item 1 next)
+1. Chip zoom on the card and dice families at 568 by 320, start with the two halves' largest non-Keno routes (pickrank and boost, 21 each; repeatroll and boost, 13 each): `chipzoom.cjs` probe for each family's `.bj-panel > .chips` zoom, one rule per family in the 330 px landscape band, then the fold, overlap and tap checks. Check: that route's `tap-size` under 44 px 0.
+2. Pick Rank and Pick Suit bet buttons (31 to 35 px) and `a.back` at 66 by 43 px in the same band: probe with `btnchain.cjs` (R=pickrank). Check: the same route's tap-size count and the back control's height.
+3. Tap census at 412 by 915 and 390 by 844 after set 1546 items 1 and 2, the Six Symbols and Two Dice routes from set 1544 (`tap-size --width 412 --height 915 --ids <those routes>`). Check: under 44 px 0 on those routes.
+
 ## Set 1544 (2026-12-10)
 - Item 1 PASS (Two Dice family, 568 by 320: headsred, headsredboost, rps, rpsboost, threecard, threecardboost, twodice, twodiceboost): `.bet-line` zoom 0.88 (line 2193) and 0.8 (line 2212) set to 1, then `.rps-hands` zoom 0.85 to 1 (line 2186, the Rock, Paper and Scissors hand buttons at 39 px tall). Checks: fold-check `folds 0`, `gaps ... outside the band 0`; overlap-check `overlapping pairs 0`; landscape-check exit 0 with no BELOW or SIDEWAYS (scratchpad `ls1544.txt`); tap-size `under 44 px: 0` (was 6: rps and rpsboost, 3 buttons each at 39 px). Standing check at 390 by 844 on the same eight routes: fold-check `folds 0`, tap-size `under 44 px: 0`. The zoom rules sit in the 330 px landscape band only.
 - Items 2 and 3: carried, not started in this set.
