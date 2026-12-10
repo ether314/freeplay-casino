@@ -5920,3 +5920,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - The report file docs/lanes/reports/landscape568x320-main-bottom.txt still lists the set-1267 run; the next full run refreshes it.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Cyclecount (485) and cherry scatter (487), then the rest of the 479 to 661 group; each measured with stack.cjs before a change.
+
+## Set 1270 (2026-12-10): Cycle Count and boost (2 routes cleared)
+- Rule UI-O1270-1 (cyclecount, base class shared by the boost): the header stays on one line in this size (title 21 px, status 12 px; the 1168 rule had put the title on its own row), the board takes the left column, the bet panel the top of the right column, the message sits under the board, and the risk row under the bet panel. Bet line gap and Deal margin zero (as set 1269): without it Deal sat at 332 px.
+- Measured: Deal bottom 485 to 320 or less on both routes; sideways 0. Screenshot checked (cc1270b.png): Deal and the bet tools on screen; the pick boxes and the Paytable link visible.
+- Audit at 320 and 390 clean (4 screens).
+- Report file not refreshed (next full run).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Cherry Scatter (487) and its boost (504), then Vault Key (527), Dragon Tiger (584) and Baccarat (644); each measured with stack.cjs first.
