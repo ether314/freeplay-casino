@@ -52195,3 +52195,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1677): item 1 done (set 1676 and this run). Start: item 2 (keyboard at 320 on the six).
 - set 1677 results: item 2 (keyboard at 320 on the six reorder games): clean (6 screens), exit 0. Item 3 (text widows at 533 on the six): 746 paragraphs and titles, 0 one-word last lines. Item 4 (overlap at 320 by 568 on the six): 113 controls, 0 pairs, 0 known. Item 5 closed (set 1670).
 - Queue status (set 1677): all five items done. The queue is empty; next: five new items (set 1678). The reorder family is now checked for fold, overlap, contrast, keyboard, widows, dialog widows, focus return and tap targets at its short-phone sizes.
+- set 1678 (the five queue items, written and run in this set):
+  1. Contrast at 320 on the 20 newest routes: clean (20 screens), exit 0.
+  2. Small text under 11 px at 320 on every route: 0 across 363 routes, exit 0.
+  3. Title check on every game route: 359 of 359 names its game, mismatches 0, exit 0.
+  4. Fold-check at 1280 by 800 on slots, sloth, plinko, mines and keno: 5 action buttons, 0 folds, exit 0.
+  5. Name check (every game heading and Paytable title): exit 0 (progress and the rest).
+- Queue status (set 1678): all five done. The queue is empty; next: five new items (set 1679).
+- set 1679: checked `docs/lanes/cross-lane.md` and `games.md` for a games-lane answer to the set 1678 request (Mines, Plinko, Sloth). None yet. Decision (kind 2, this round): the three folds stay as recorded; no game file is changed by the ui lane without the games lane's answer, because each option is a markup change to a game's own layout, not a fix to the ui lane's CSS. The next run re-checks the log and acts on an answer. Blocked items unchanged: UI-1656 (reorder family now done for dice, Six Symbols and the card games; Mines, Plinko, Sloth wait on the games lane), UI-1675a (Mines), UI-1675b (Plinko).
+- Queue status (set 1679): empty of unblocked items. Next: five new items when the games lane answers, or at the next run if the log is still silent.

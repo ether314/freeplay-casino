@@ -14776,7 +14776,44 @@ QUEUE 31 (written 2026-12-10, each item names its check):
 - (b) Vision: the Cherry Scatter tile (queue 15) reads at 390; check it at 2x for the red cherries against the cream frame. Check: tile read at 2x.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) or (b) if either changed anything. Check: exit 0, result recorded here.
 
-NEXT (queue 31, written 2026-12-10): (b) Cherry Scatter tile at 2x.
+- (a) DONE, no change (2026-12-10): Ace First's picture (A, K, Q cards) fits its copy at 390; the turn-order arrow in the item was not in the copy, so it was not added.
+- (b) DONE, no change (2026-12-10): Cherry Scatter at 2x reads as a 3 by 2 window with cherries, fitting "two-row window · cherries pay anywhere".
+- (c) Not needed: no picture changed in queue 31, so the picture-gap result above stands.
+
+QUEUE 32 (written 2026-12-10, each item names its check):
+- (a) Quick Draw at 2x: the green disc must read against the sunset (its copy is "tap on green"). Check: tile read at 2x, decision recorded.
+- (b) Stack Tower at 2x: the three slabs must read as a stack, not three separate bars. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Quick Draw at 2x: the green disc stands out against the purple sky.
+- (b) DONE, no change (2026-12-10): Stack Tower at 2x reads as three stacked slabs over the city.
+- (c) Not needed: no picture changed in queue 32.
+
+QUEUE 33 (written 2026-12-10, each item names its check):
+- (a) Gem Dig at 2x: the single lit gem in the dark grid must read as the find. Check: tile read at 2x, decision recorded.
+- (b) Lockpick at 2x: the three code digits (4, 7, 2) must read in their boxes. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+- (a) DONE (2026-12-10): Gem Dig at 2x showed one gem among nine cells, but the copy says "dig for three gems". The picture is in `js/minigames/dig.js` (the features lane's file, so this is a cross-lane change of one line and one comment): the lobby `art` now uncovers cells 0, 4 and 8 (a diagonal). Read at 2x: three gems read as separate finds. Audit clean at 320 and 390 on dig. Shipped with this run.
+
+- (b) DONE, no change (2026-12-10): Lockpick at 2x shows the three digits 4, 7 and 2 in their boxes.
+- (c) DONE (2026-12-10): picture-gap after the Gem Dig change: exit 0, 101 of 364 routes, none under 10 px (the route count is 364 now; other lanes added routes).
+
+QUEUE 34 (written 2026-12-10, each item names its check):
+- (a) Vision: Whack-a-Gem at 2x: the four holes and the popped gem must read. Check: tile read at 2x, decision recorded.
+- (b) Vision: Gem Catch at 2x: the falling gems and the gold catcher must read. Check: tile read at 2x, decision recorded.
+- (c) Vision: High Striker at 2x: the marker bar must read as a bar that hits a target. Check: tile read at 2x, decision recorded.
+
+- (a) DONE, no change (2026-12-10): Whack-a-Gem at 2x shows four holes and one popped gem.
+- (b) DONE, no change (2026-12-10): Gem Catch at 2x shows three gems falling over a gold catcher.
+- (c) DONE, no change (2026-12-10): High Striker at 2x shows a gauge with a teal middle band and a sliding marker, fitting "stop the marker near the middle".
+
+QUEUE 35 (written 2026-12-10, each item names its check):
+- (a) Vision: Pick a Box (the plain tile, not the boost) at 2x: its six boxes must read, given the shared picture decision of queue 22. Check: tile read at 2x, decision recorded.
+- (b) Vision: Sum to Ten (plain) at 2x: the table of dice must read as rolls. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 35, written 2026-12-10): (a) Pick a Box tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
