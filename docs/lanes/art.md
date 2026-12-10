@@ -16068,3 +16068,16 @@ QUEUE 133 (written 2026-12-10, each item names its check):
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
 
 NEXT (queue 133, written 2026-12-10): (b) read the Sic Bo tile at 2x.
+
+## Queue 133 results (2026-12-10)
+
+- (b) DONE: Sic Bo tile read at 2x, 390 px (`q133-sicbo-2x.png` in the scratchpad). The three dice (teal, gold, pink) read as one size, sit centred over the bowl, and the bowl clears the frame edges and the name bar. Decision: balanced, no change. A numeric check is queue 134 (a), since a read is not a measurement.
+- (a) Dead `artSicBo` export: cross-lane line sent (`docs/lanes/cross-lane.md`); nothing for the art lane to change now.
+- (c) Standing: badge check unchanged.
+
+QUEUE 134 (written 2026-12-10, each item names its check):
+- (a) Measure the Sic Bo dice in the tile (the SVG in `js/games/new-game-art.js:373`): read each die's rendered bounding box in the tile at 390 px with a DOM probe (the dice are SVG shapes, so use the element that holds each die). Check: a table with the three boxes; any die more than 15% from the mean drawn area is fixed in `new-game-art.js` and re-measured.
+- (b) Audit the Sic Bo routes at 320 and 390 (`sicbo,sicboboost`): `node tools/ui/audit.cjs --ids sicbo,sicboboost --widths 320,390` exit 0.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 134, written 2026-12-10): (a) measure each Sic Bo die's rendered box in the tile.
