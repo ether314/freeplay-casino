@@ -2,6 +2,22 @@
 
 On a phone held sideways (an iPhone at 844 by 390, 740 by 360 and the like, 480 to 900 px wide and 430 px high or less) the reel pictures now load copies sized to the reel as it is drawn, not the largest ones. A sideways 3x phone loads 155 to 274 KB less (six to eight symbols: 319 to 165 KB at 844 by 390, 448 to 174 KB at 740 by 360). They stay as sharp (44 dB or better of a 41 dB target); size and layout are unchanged.
 
+## Art lane: the Lucky Five picture shows three lines
+
+The Lucky Five tile drew one payline under five reels; the game pays on three lines. Each reel now shows three symbols with three gold paylines.
+
+## Art lane: the Magic Square Boost picture clears its BOOSTED badge
+
+The BOOSTED badge covered the top-left corner of the magic square picture. The grid moves right so its corner clears the badge (the plain tile shares the picture).
+
+## Art lane: the Subset Sum Boost picture clears its BOOSTED badge
+
+The sum above the tiles touched the BOOSTED badge. The picture moves down 8 units; the plain tile shares it.
+
+## Art lane: the Tide Pools Boost picture clears its BOOSTED badge
+
+The BOOSTED badge covered the top-left cell of the Tide Pools picture. The grid now starts below the badge (the plain tile shares the picture).
+
 ## Art lane: the Gem Rush win glows load 17 to 32 KB less per symbol on laptops
 
 When the crown, amethyst, emerald, ruby or topaz wins on a laptop (or a landscape phone at about 2.6x), its glow now loads a 256 pixel picture of 48 to 58 KB instead of the 70 to 80 KB one. It draws at the same size and sharpness (49 dB or better against a 41 dB target); a round with all five loads about 110 KB less.
@@ -27,6 +43,10 @@ On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem 
 ## Games lane: new game Bridge Hands and Bridge Hands Boost
 
 Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
+## UI lane: Mines on a phone held sideways has a larger grid, and its bet dock sits beside it
+
+On 667 by 375 and 844 by 390 the Mines grid was 28 px wide, so its cells were 14 px and the bet dock sat over it. The grid is 18 to 21 px cells now, its labels stay at 11 px or more, the message and bet dock sit in the right-hand column, and Start stays in view. At 568 by 320 the screen keeps its previous layout. The rules are at the end of `css/app.css`.
+
 ## UI lane: roulette's bet chips are 44 px with wider gaps, and Gem Dig's grid has wider gaps, on a 320 px phone
 
 On a 320 by 568 phone the roulette bet chips were 40 px and sat 6 px apart; they are 44 px with 8 px between them, and the Gem Dig cells sit 8 px apart too. Rules are at the end of `css/app.css`.
@@ -837,6 +857,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A twelfth set, **Gemhollow**: 45 creatures of a crystal cave (GMH-001 to GMH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a deep indigo wall, a shaft of white-gold light from an opening in the roof, stalactites, far groups of crystals, two giant crystal clusters at the edges, a glassy floor strewn with loose gems and lit by glow-worms. Each rarity wears the set's own faceted crystals: on the Uncommon to Epic heads, in a plume behind the Legend, and as a white-gold band of five crystals on the Mythic. Three foil packs in indigo (Sprout a cyan Common, Ember the gold Glowstone Phoenix, Prism the Gemhollow Queen), four card backs with a ring of ten crystals, a shard glitter for the Epic and Legend holo, and a shower of violet shards when a rare card turns over. Play money only; the return is still 102%.
 - A thirteenth set, **Stormcrest**: 45 creatures of a storm coast (STC-001 to STC-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a slate sky of thunderheads, a forked bolt of lightning above a dark sea, a headland with a red-and-white lighthouse whose beam sweeps the clouds, columns of basalt at both edges, a wet shore and slanting rain. Each rarity wears the set's own lightning bolts: on the Uncommon to Epic heads, in a plume behind the Legend, and as a steel band of five bolts on the Mythic. Three foil packs in storm blue (Sprout a yellow Common, Ember the cyan Lightning Drake, Prism the Stormcrest Queen), four card backs with a ring of ten bolts in the rain, a bolt glitter for the Epic and Legend holo, and a fall of little yellow bolts when a rare card turns over. Play money only; the return is still 102%.
 - A fourteenth set, **Hollowmoon**: 45 creatures of a moonlit pumpkin patch (HLM-001 to HLM-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a plum night sky with a huge orange harvest moon, bats, crooked trees (one with a glowing lantern), a soil ground with orange pumpkins in front, ground fog and green wisps. Each rarity wears the set's own crescent moons: on the Uncommon to Epic heads, in a plume behind the Legend, and as a dark iron band of five crescents on the Mythic. Three foil packs in plum (Sprout an orange Common, Ember the blue Moonwing Drake, Prism the Hollowmoon Queen), four card backs with a ring of ten crescent moons and little pumpkins, a crescent glitter for the Epic and Legend holo, and a fall of little orange moons when a rare card turns over. Play money only; the return is still 102%.
+- A fifteenth set, **Neonvale**: 45 creatures of a neon city at night (NNV-001 to NNV-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a magenta-black sky over glass towers with lit windows, glowing ring and chevron signs, antennas and a wet street with cyan lane dashes and drifting lights. Each rarity wears the set's own neon chevrons: on the Uncommon to Epic heads, in a plume behind the Legend, and on a dark steel band on the Mythic. Three foil packs in violet and magenta (Sprout a yellow Common, Ember the Laserwing Drake, Prism the Neonvale Queen), four card backs with a ring of ten chevrons, a chevron glitter for the Epic and Legend holo, and a fall of little magenta chevrons when a rare card turns over. Play money only; the return is still 102%.
+- Pack Rip cards: a small shape of the set's own kind sits on each side of the card's name, in the set's color (a flame for Cindervale, a cog for Gearwick, a bolt for Stormcrest, a crescent for Hollowmoon, a chevron for Neonvale, a rainbow sprinkle for Sweetmoor, and so on for all fifteen sets). It shows on the big card, not on the small ones in the Binder and the row of revealed cards.
 - Pack Rip: on a short, narrow phone (320 px wide, up to 720 px tall) the All chip, which opens the sheet of every set, now sits at the top of the right-hand column of the set rack, where the pinned Rip panel no longer covers it.
 - Pack Rip: the card backs of the nine newer sets now show the pack's tier by shape as well as by color: one gem above and below the medallion on a Sprout pack's cards, three on an Ember pack's and a five-gem crown on a Prism pack's. Glowfen's backs and the gold back of a pack's last card are unchanged.
 - Pack Rip: a Mythic card's picture now has a slow glint of light that sweeps across its upper part, where the crown stands, every few seconds. It is on the full card only (not the small Binder tiles) and is off with reduced motion.

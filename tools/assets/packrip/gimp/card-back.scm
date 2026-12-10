@@ -18,6 +18,14 @@
     (fill-poly image layer (poly (pt 0 (* w -0.5)) (pt 0 0) (pt (* len 0.64) 0) (pt len 0) (pt (* len 0.64) (* w -0.43))) c1)
     (fill-poly image layer (poly (pt 0 0) (pt 0 (* w 0.5)) (pt (* len 0.64) (* w 0.43)) (pt len 0) (pt (* len 0.64) 0)) c2)))
 
+; round 49 (Neonvale): a neon chevron (an arrow head) of length `len` and width `w` pointing along angle `a`, centered on (x, y): the whole chevron in c1 and a smaller one inside it in c2
+(define (back-chevron image layer x y a len w c1 c2)
+  (let* ((ca (cos a)) (sa (sin a)) (k (* len 0.5)))
+    (define (pt p s) (let ((u (* (cadr p) k s)) (v (* (car p) w s))) (list (+ x (* u ca) (- (* v sa))) (+ y (* u sa) (* v ca)))))
+    (define (chev s c) (fill-poly image layer (apply append (map (lambda (p) (pt p s)) '((-1.0 -0.1) (0.0 0.9) (1.0 -0.1) (1.0 -0.55) (0.0 0.35) (-1.0 -0.55)))) c))
+    (chev 1.0 c1)
+    (chev 0.55 c2)))
+
 ; round 48 (Hollowmoon): a crescent moon of outer radius `r` whose tips point along angle `a`, its middle (the outer arc's far side) on (x, y): c1 for the whole, c2 for a thin inner rim
 (define (back-crescent image layer x y a r c1 c2)
   (let* ((ca (cos a)) (sa (sin a)))
@@ -54,7 +62,7 @@
 
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (moon (equal? theme "moon")) (clean (or (equal? theme "moon") (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (moon (equal? theme "moon")) (neon (equal? theme "neon")) (clean (or (equal? theme "neon") (equal? theme "moon") (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -422,6 +430,33 @@
                       (begin
                         (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) (if (even? k) '(130 70 24) '(40 110 80)) (* rad 1.6))
                         (fill-ellipse image gl x y rad rad (if (even? k) '(255 214 150) '(190 255 220)) 0)))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
+    ; Neonvale: a ring of ten neon chevrons round the compass star (pointing outward, magenta and cyan in turn, a pale bead between each pair, a thin ring) and drifting light dots (wholly inside the canvas, clear of the title bands)
+    (if neon
+        (let ((nv (new-layer image "chevrons" W H LAYER-MODE-NORMAL 96)) (gl (new-layer image "neon-glow" W H LAYER-MODE-SCREEN 100)))
+          (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx 214) (- cy 214) 428 428)
+          (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx 210) (- cy 210) 420 420)
+          (gimp-context-set-foreground '(214 226 255))
+          (gimp-edit-fill nv FILL-FOREGROUND)
+          (gimp-selection-none image)
+          (let loop ((k 0))
+            (if (< k 10)
+                (let* ((a (* k 0.628319)) (xc (+ cx (* 244 (cos a)))) (yc (+ cy (* 244 (sin a)))) (ab (+ a 0.314159)) (xb (+ cx (* 214 (cos ab)))) (yb (+ cy (* 214 (sin ab)))))
+                  (fill-ellipse image gl xc yc 52 52 (if (even? k) '(140 30 110) '(30 110 140)) 30)
+                  (if (even? k)
+                      (back-chevron image nv xc yc a 74 60 '(255 90 214) '(255 200 240))
+                      (back-chevron image nv xc yc a 74 60 '(96 232 255) '(210 250 255)))
+                  (fill-ellipse image nv xb yb 7 7 '(255 245 170) 0)
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image nv 0.5 0.5 0)
+          (let loop ((k 0))
+            (if (< k 40)
+                (let* ((rad (between r 2.2 4.6)) (x (between r (+ rad 16) (- W rad 16))) (y (between r (+ rad 136) (- 746 rad))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 84000)
+                      (begin
+                        (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) (list-ref (list '(110 30 100) '(30 90 110) '(110 100 30)) (modulo k 3)) (* rad 1.6))
+                        (fill-ellipse image gl x y rad rad (list-ref (list '(255 150 230) '(160 245 255) '(255 245 160)) (modulo k 3)) 0)))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
     ; the compass star: eight points, long on the axes

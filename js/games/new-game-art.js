@@ -60,9 +60,10 @@ export const artTidePools = () => {
   const out = [];
   heights.forEach((hh, c) => {
     for (let r = 0; r < 3; r++) {
-      const x = 14 + c * 29, y = 14 + (2 - r) * 34;
-      if (r < hh) out.push(el('rect', { x, y, width: 26, height: 31, rx: 5, fill: GOLD, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 1.5 }));
-      else if (r < hh + water[c]) out.push(el('rect', { x, y, width: 26, height: 31, rx: 5, fill: '#4aa8ff', 'fill-opacity': 0.85, stroke: '#bfe0ff', 'stroke-width': 1.2 }));
+      // the grid starts below the BOOSTED pill in the corner (the boost tile shares this picture)
+      const x = 14 + c * 29, y = 30 + (2 - r) * 29;
+      if (r < hh) out.push(el('rect', { x, y, width: 26, height: 26, rx: 5, fill: GOLD, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 1.5 }));
+      else if (r < hh + water[c]) out.push(el('rect', { x, y, width: 26, height: 26, rx: 5, fill: '#4aa8ff', 'fill-opacity': 0.85, stroke: '#bfe0ff', 'stroke-width': 1.2 }));
     }
   });
   out.push(el('line', { x1: 8, y1: 118, x2: 192, y2: 118, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
@@ -706,16 +707,20 @@ export const artLongestRun = () => {
 };
 
 export const artLuckyFive = () => {
-  // five reels in a row, each showing one symbol, a gold payline under them: five reels, one line of three
+  // five reels, each showing three symbols, and three gold paylines across the three rows (the game pays on three lines)
   const out = [];
   const colours = [GOLD, TEAL, PINK, GOLD, SKY];
+  const rowY = [58, 72, 86];
   [0, 1, 2, 3, 4].forEach((i) => {
     const cx = 36 + i * 32;
     out.push(el('rect', { x: cx - 13, y: 40, width: 26, height: 60, rx: 5, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
     out.push(el('rect', { x: cx - 9, y: 45, width: 18, height: 50, rx: 3, fill: '#2a1648' }));
-    out.push(el('circle', { cx, cy: 70, r: 7, fill: colours[i], stroke: '#8a5a00', 'stroke-width': 1.5 }));
   });
-  out.push(el('line', { x1: 20, y1: 116, x2: 180, y2: 116, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  rowY.forEach((y) => out.push(el('line', { x1: 20, y1: y, x2: 180, y2: y, stroke: GOLD, 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0.9 })));
+  [0, 1, 2, 3, 4].forEach((i) => {
+    const cx = 36 + i * 32;
+    rowY.forEach((y, r) => out.push(el('circle', { cx, cy: y, r: 5.5, fill: colours[(i + r) % 5], stroke: '#8a5a00', 'stroke-width': 1.2 })));
+  });
   return frame('lucky5', ...out);
 };
 
@@ -857,14 +862,15 @@ export const artMagicSquare = () => {
   const tones = [GOLD, PEACH, TEAL, SKY, PINK, PEACH, GOLD, TEAL, SKY];
   const out = [];
   grid.forEach((v, i) => {
-    const x = 28 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
+    // the grid starts at x 40, clear of the BOOSTED pill in the corner (the boost tile shares this picture)
+    const x = 40 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
     out.push(el('rect', { x, y, width: 40, height: 40, rx: 8, fill: tones[v - 1] || GOLD, stroke: INK, 'stroke-width': 2 }));
     const t = el('text', { x: x + 20, y: y + 28, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
     t.textContent = String(v);
     out.push(t);
   });
-  out.push(el('rect', { x: 24, y: 56, width: 140, height: 48, rx: 12, fill: 'none', stroke: '#fff', 'stroke-width': 4 }));
-  out.push(el('line', { x1: 48, y1: 34, x2: 144, y2: 126, stroke: GOLD, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.85 }));
+  out.push(el('rect', { x: 36, y: 56, width: 140, height: 48, rx: 12, fill: 'none', stroke: '#fff', 'stroke-width': 4 }));
+  out.push(el('line', { x1: 60, y1: 34, x2: 156, y2: 126, stroke: GOLD, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.85 }));
   return frame('magic', ...out);
 };
 
@@ -874,16 +880,17 @@ export const artSubsetSum = () => {
   const lit = new Set([1, 3, 5]);
   const out = [];
   nums.forEach((v, i) => {
-    const x = 14 + i * 30, y = 70;
+    // the row sits 8 units lower than it did, so the sum clears the BOOSTED pill in the corner (the boost shares this picture)
+    const x = 14 + i * 30, y = 78;
     out.push(el('rect', { x, y, width: 26, height: 36, rx: 6, fill: lit.has(i) ? GOLD : [PINK, SKY, TEAL][i % 3], stroke: lit.has(i) ? '#fff' : INK, 'stroke-width': lit.has(i) ? 3.5 : 2 }));
     const t = el('text', { x: x + 13, y: y + 25, 'text-anchor': 'middle', fill: INK, 'font-size': 18, 'font-weight': 800 });
     t.textContent = String(v);
     out.push(t);
   });
-  const sum = el('text', { x: 100, y: 46, 'text-anchor': 'middle', fill: '#fff', 'font-size': 26, 'font-weight': 800 });
+  const sum = el('text', { x: 100, y: 54, 'text-anchor': 'middle', fill: '#fff', 'font-size': 26, 'font-weight': 800 });
   sum.textContent = '2+3+5 = 10';
   out.push(sum);
-  [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 68, x2: 100, y2: 54, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
+  [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 76, x2: 100, y2: 62, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
   return frame('subset', ...out);
 };
 
