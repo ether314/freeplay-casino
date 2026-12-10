@@ -16721,3 +16721,5 @@ QUEUE 190 (open, each with its check):
 2. More families for the sweep: Pusher (`.art.art-coinpusher`, bg-pusher-1440), Pegs (`.art.art-pachinko`, bg-pegs-2400), Marbles (`.art.art-marbles`, bg-marbles-1440). Master paths from backdrop-ladders.py's OVERRIDES. Check: each base strict sweep exits 0 or its under-38 rows go to REVIEW.md.
 3. The sweep's tile-render-check runs each row in its own browser page: time it, and if a family exceeds about four minutes, split its rules into separate runs in the notes. Check: the notes give the time per family.
 4. Whack, Stack and Crash stay parked (Person-only, REVIEW.md). Not a queue item to work on.
+
+RESULT queue 190 (1), 2026-12-10: phone rows, strict, exit 0 each: dice 8 rows (39.2 to 42.4 dB), catch 8 (all pass; 352 css 1x 43.9, 282 css 1x 39.8), draw 8 (all pass; 352 css 1x 42.0, 282 css 1x 40.3; its position is `center 78%`, read from the rule). Memory and Keno have no phone line in css/scene.css: skipped. Band rows: none of the five families has a band line: 0 rows each, exit 0.
