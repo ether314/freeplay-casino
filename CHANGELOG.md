@@ -1,3 +1,7 @@
+## UI lane: game screens on the smallest phones keep their title row on one line
+
+On phones 340px wide and narrower, the "96% return" or "Free play" line under each game's title moved onto a second row, which pushed the game's main button lower. It now stays on the title's row, so every main button sits about 20px higher on those screens.
+
 ## UI lane: Rope Knots and Tile Spiral keep their Deal button on screen on short tablets
 
 On a short tablet held sideways (900 to 1100px wide and 600px tall or less), the board of Rope Knots and Tile Spiral sits on the left and the bet panel on the right, so the Deal button is on screen. Their boost versions are the same.

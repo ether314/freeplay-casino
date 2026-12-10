@@ -8430,3 +8430,25 @@ The queue has no unblocked item. Five new items, each with its check:
 11. NEW: a one-line game head at 320 by 568 (only if item 6 names one element as the cause): a rule in app.css for that element, measured on all 17 routes (fold, overlap, clip). Check: every head at or under 40 px, no clipped text; otherwise revert and park.
 - Next: item 6 (the wrapping element in the game head at 320 by 568) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1474 (2026-12-10): the game head's return line at 340 px and under on one row (UI-O1474-1, kept)
+- Probe (set 1473): the head is a wrapping row; the back link, the title and the Paytable button fill the first row, and the return span (288 px wide, a block) takes a second row (70 px head on Rope Knots, 66 px on Lottery).
+- UI-O1474-1 (css/app.css, 340 px wide and under): `.game-head > .muted.small` takes its own width (`flex: 0 1 auto; width: auto`).
+- Measured at 320 by 568 on lottery and the 16 card-family routes: the head is one row (48 px, two rows was 66 to 70 px). Overlap 0 pairs; clip 0; audit on lottery, Rope Knots and Bridge Hands clean; tap size on lottery 0 under 44 px. Main actions moved up about 20 px: Weighing Scale's Deal 729 to 708 px, Lottery's Draw 1040 to 1022 px. All 17 still fold at this portrait size (the decided scroll from set 1444), so this is an improvement, not a fix to the fold.
+- Not affected: widths above 340 px (the rule starts at 340 and under only).
+- CHANGELOG: a UI lane entry at the top of CHANGELOG.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1474, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the game head at 341 to 360 px (just above the rule's edge): the head's row count at 341 and 360 by 640 on lottery and the card family, to see whether the return line still wraps there. Check: the count recorded; a wrap at 341 to 360 named, and a rule for it only if it passes the overlap and clip checks.
+7. NEW: the Deal and Draw bottoms at 320 by 568 on the card family and lottery as a table (fold-check.cjs --width 320 --height 568), recorded after each change to the head. Check: the table in the notes; no bottom rises.
+8. NEW: contrast at 320 by 568 on lottery (audit.cjs contrast --ids lottery --widths 320 --report FILE). Check: exit 0.
+9. NEW: focus return at 320 by 568 on the Lottery Paytable (focus-return.cjs --width 320 --height 568 --ids lottery). Check: exit 0.
+10. NEW: text widows at 320 by 568 on the card family after the head rule (text-widows.cjs --widths 320 --height 568 --ids ...). Check: 0 one-word last lines.
+- Next: item 6 (the game head at 341 to 360 px) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
