@@ -1,3 +1,7 @@
+## UI lane: the play-money page's Back button is on screen on short small phones
+
+On phones 400px wide or narrower and 820px tall or shorter, the play-money page's card has a little less padding above and below, so its "Back to the gaming floor" button sits on screen on a 360 by 800 phone. Phones 390px wide and wider are unchanged.
+
 ## UI lane: the slot machines fit the 360 by 800 phone screen
 
 On phones 400px wide or narrower and 820px tall or shorter, the slot machines (Gem Rush, Gem Rush HD, Vault Boost and Vault Rush) have a little less space above and below the machine and a slightly shorter win line, so SPIN sits on screen on a 360 by 800 phone. Phones 390px wide and wider are unchanged.

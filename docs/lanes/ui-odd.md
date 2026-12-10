@@ -8610,6 +8610,12 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Full 360 by 800 fold list on every route, two halves (ids-a.txt and ids-b.txt in the scratchpad, from audit.cjs list). Check: the folds named; any new fold since set 1477 is found and recorded (the band rules of sets 1480 and 1488 may have changed the slot machines' neighbours).
 3. Vision refresh after set 1489: write five new Vision items from the lane goal, each with its check.
 
+## Set 1489 item 1 (2026-12-10): the play-money page at 360 by 800 (UI-O1489-1, shipped)
+- Measured with fold-check: first control (the Back button in .pm-page) bottom 817 px. Probe: title 208 px, lede 92 px, list 344 px, Back 747 to 817.
+- Trials (pmtrial.cjs, injected CSS): card padding 24 px above and below, first control 787 px (chosen: smallest change that fits); lede at 19px 772; list at 17px 702; Back margin 18px 809; combined 691.
+- SHIPPED: play-money at 360 by 800 fold 0 (787 px); clip 0; overlap 0; audit at 360 clean; 390 by 844 unchanged (fold 0).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (refreshed after set 1483, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
