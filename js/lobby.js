@@ -211,11 +211,17 @@ export const artBingo = () => h('div', { 'aria-hidden': 'true', class: 'art art-
 // an ace turned up beside two face-down cards, for Ace First and its Boost (art lane, queue 573 item 167): the game turns cards until the first ace; the tile shared Let It Ride, Card Run and 21 Plus Three's three face-up cards
 export const artAceFirst = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), h('div', { class: 'mini-card back', 'aria-hidden': 'true' }), h('div', { class: 'mini-card back', 'aria-hidden': 'true' }));
 export const artFiveCard = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), miniCard('K', '♥', true), miniCard('Q', '♦', true));
+// Let It Ride: a pair of jacks and a low card, the hand you ride on (art lane, queue 573 item 169); Card Run keeps A, K, Q, a run
+export const artLetItRide = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('J', '♠', false), miniCard('J', '♦', true), miniCard('4', '♣', false));
+// 21 Plus Three: three sevens, which add to 21 and are the side bet's three of a kind (art lane, queue 573 item 169)
+export const artPlusThree = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('7', '♥', true), miniCard('7', '♠', false), miniCard('7', '♦', true));
 // a fan of four or five cards (art lane, 2026-11-24): the cards overlap and fan out, so five fit a 282 px picture (the .art-fan rules in css/scene.css)
 const fanCards = (cards) => h('div', { class: `art art-rl art-fan art-fan${cards.length}` }, h('div', { class: 'art-rays' }), cards.map(([r, s, red]) => miniCard(r, s, red)));
 export const artFive5 = () => fanCards([['A', '♠', false], ['K', '♥', true], ['5', '♦', true], ['9', '♣', false], ['2', '♥', true]]);
 export const artPickBox = () => h('div', { 'aria-hidden': 'true', class: 'art art-keno' }, h('div', { class: 'art-rays' }), h('div', { class: 'kn-tile' }, [1, 2, 3, 4, 5, 6].map((n) => h('span', { class: 'kn-t' + (n === 3 ? ' on' : '') }))));
 export const artTriple = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('cherry', 'l'), sym('seven', 'c'), sym('bar', 'r'));
+// Nudge Reels: two sevens and a bar, the near miss the game lets you nudge (art lane, queue 573 item 169)
+export const artNudge = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('seven', 'c'), sym('bar', 'r'));
 export const artTwoDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 4), die('r', 4));
 export const artLucky5 = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('star', 'l'), sym('diamond', 'c'), sym('grape', 'r'));
 export const artRedDog = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('4', '♦', true), miniCard('J', '♣', false));
