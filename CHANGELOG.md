@@ -2,6 +2,19 @@
 
 On a narrow window 601 to 660 pixels wide at about 110 to 120 percent scaling (a half-width browser window or a small tablet with the page zoomed in), the Gem Rush crown on the reels was a little soft in 160 of 542,700 window and scaling combinations checked (the lowest 39 dB of a 41 dB target). It now reads 41.1 dB or better in all of them; the diamond, the gems and the layout are unchanged.
 
+## UI lane: Bit Flip and its boost fit a 568 by 320 phone; the landscape check waits for each screen
+
+Bit Flip and its boost (new in the games lane) now keep their Deal in view on a phone held sideways. The landscape check (a shared tool) waits for each screen before it measures, which removes a false fold on Blackjack Boost in full sweeps.
+
+## UI lane: the game header sits higher on short landscape phones, and three new games fit 568 by 320
+
+On a phone held sideways (up to 380 px high), a game's header row now sits 14 px higher, under the top bar, so the "← Lobby" link no longer runs into the first row of the game (Baccarat's bet zones, Dragon Tiger's odds). The link's tap target is unchanged. Chain Reaction and its boost, Ladder Climb and its boost, and Water Jugs and its boost, which were new in the games lane, now fit a 568 by 320 phone: their Deal is in view.
+## Games lane: new game Bit Flip Lights and Bit Flip Lights Boost
+
+A 3×3 grid of lights starts dark and four presses are drawn at random; a press flips that light and the lights above, below, left and right of it. The number of lights on at the end pays; all dark and exactly 1 or 8 on are rare. 96.0000% exact over all 6,561 press lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when 4, 5 or 6 lights are on). The simulator checks every light pattern a second way with an exact Walsh-Hadamard XOR convolution.
+## Art lane: Link Up shows seven links
+
+The lobby picture of Link Up and Link Up Boost now shows seven links among the eight points, to match the copy. It showed six. The game itself is unchanged.
 ## Art lane: smaller Gem Rush reel pictures on a 3x phone held sideways
 
 On a large phone held sideways at three times screen scaling, the Gem Rush diamond and crown on the reels now load a mid-size picture instead of the largest one: about 34 KB less per load. They stay sharp (43.5 dB of a 41 dB target). Nothing about size or layout changed.
@@ -43,6 +56,14 @@ At 568 by 320, the ten set codes are one row across the top of the stage, each a
 ## UI lane: Pack Rip's set rack no longer runs together on a phone held sideways
 
 At 568 by 320, the set codes on the side of Pack Rip are spaced so none overlaps the next. The codes stay readable; they are shorter at that height only.
+
+## UI lane: Roulette's bet panel is shorter on short phones
+
+On phones up to 600 px tall, the pinned bet panel has smaller chips and less padding, so more of the number table stays in view while a bet is placed. Spin, Undo, Clear and Repeat are unchanged.
+
+## UI lane: a game's result line no longer paints over the top bar when the page scrolls
+
+On Keno and the other games with a result line, scrolling under the top bar hid the coin counter behind the message at 320 by 568. The top bar now stays above the message; dialogs still open above everything.
 
 ## UI lane: the Recently played chips put the game category on its own line
 

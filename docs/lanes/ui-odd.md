@@ -6953,3 +6953,56 @@ The queue has no unblocked item. Five new items, each with its check:
 5. Full runs after the next games-lane merge. Check: as above.
 - Next: item 1 (the top margin on the first row in the short band), measured first with a probe.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1383 (2026-12-10): the game header sits 14 px higher in the short band (UI-O1383-1): the back-link overlap is gone on the routes the census named
+- Probe and reasoning: the header row (`.game > .game-head`) sits at 80 px, 22 px under the top bar; the back link's 44 px box reaches 119 px. Lifting the header row 14 px (relative offset, so nothing below moves and the fold is unchanged) puts the link above the first row (118 px). The 4 px and 6 px lifts left 3 to 6 px on Dice Climb, Two Bag and Six Again; 10 px left 3; 14 px left 0.
+- Measured: overlap-check at 568 by 320 on eight back-link routes (Baccarat, Dragon Tiger, Dice Climb, Two Bag, Six Again, Star Pair and their boosts): 0 pairs (from about 35 routes in the set 1372 census). tap-size: no back link under 44 px (set 1382 kept the 44 px target). Full 568 by 320 overlap: 92 pairs, all in the four docks (mines, keno, pick three, sic bo); the Pack Rip pairs are not in the full list at this size.
+- Vision 1 is done. The back link's tap target stays at 44 px.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1384 (2026-12-10): three new games from the games lane fit 568 by 320 (UI-O1384-1 Ladder Climb and Water Jugs, UI-O1384-2 Chain Reaction)
+- New routes in the full 568 by 320 run (games lane, merged): chainreact and boost (Deal 432 and 449), ladderclimb and boost (408 and 425), waterjugs and boost (408 each). Their layouts are the message-above-panel stack.
+- Ladder Climb and Water Jugs (UI-O1384-1): the bet panel and the message take 0.75 zoom, the board 0.85, in the band up to 330 px high. Deal in view.
+- Chain Reaction (UI-O1384-2): the Latin Check two-column arrangement (board, message, risk on the left; the bet panel at 0.8 at the top of the right column). Deal in view.
+- Measured: landscape-check 568 by 320 and 667 by 375 on the six new routes: 0 below, sideways 0. overlap-check at 568 by 320 on the six: 0 pairs. Audit at 320 and 390 on three of them: clean. fold-check at 390 by 844: 0 folds. text-widows at 568: 0.
+- Full 568 by 320 run: 369 screens, 16 below. Fifteen are the known stage set; the sixteenth is blackjackboost, which showed "Deal bottom 642 px" in this full sweep and 0 below when measured alone (the same flake as set 1369: it appears in some full sweeps only). Recorded as a sweep artefact; Vision 2 checks it next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1384, 2026-12-10)
+1. The blackjackboost sweep flake: find what the full sweep does before that route (state carried from the previous route, or a dialog). Check: the route's Deal measured in the full sweep order, or a note that it is only in that order.
+2. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge (floors 15 at 568 by 320, 15 at 667 by 375). Check: the counts hold; new routes get their own section.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375 and 1381.
+5. The new routes' overlap census at 412 by 915 (roulette, keno, mines, and the six new routes): the census once, the count written here. Check: the count, fixes only on the lane's own rules.
+- Next: item 1 (the blackjackboost sweep flake).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1385 (2026-12-10): Vision 1, the blackjackboost sweep flake: a timing artefact of the measurement, not a layout fault
+- The landscape check opens a fresh page per route (the comment at its line 50 names the same flake, M2: blackjackboost read 698 px in an older sweep). In the full sweep of set 1384 it read Deal at 642 px; run alone, and in the order blackjack then blackjackboost, it reads 0 below, twice.
+- Decision: a measurement artefact. The route has the same layout in every run it is measured alone; the full sweep reads the Deal before the route's first layout settles (a timing race on a route with a larger first paint). No layout change is made. The tool is not changed in this set.
+- Floor for the full 568 by 320 sweep: 15 known, plus blackjackboost in some full sweeps only (recorded). A later set may add a wait for the route's first paint in the tool (a shared tool: the ui lane's to make, with the commit message naming it).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1385, 2026-12-10)
+1. The shared landscape check's wait for first paint (the blackjackboost flake): add a wait for the route's main action before the measurement, in `tools/ui/landscape-check.cjs` (a shared tool, a small change with the reason in the commit message). Check: three full 568 by 320 sweeps in a row list blackjackboost in none or all of them, never one.
+2. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge (floors 15 at 568 by 320, 15 at 667 by 375). Check: the counts hold; new routes get their own section.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375 and 1381.
+5. The new routes' overlap census at 412 by 915 (roulette, keno, mines and the six games of set 1384): the count written here. Check: the count, fixes only on the lane's own rules.
+- Next: item 1 (the wait for first paint in the landscape check).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1386 (2026-12-10): the landscape check waits for each screen (tool change); Bit Flip and its boost fit 568 by 320 (UI-O1386-1)
+- Tool change (shared, `tools/ui/landscape-check.cjs`): after the fixed 1 s wait, the check waits up to 6 s for the route's `.game` or `.tile` and then 400 ms before it measures. Reason: the blackjackboost false fold of sets 1369 and 1384 (642 px in a full sweep, 0 alone). Checked: the full 568 by 320 sweep in set 1386 does not list blackjackboost; the sweep of set 1384 did, before the wait. One sweep is not proof: the next full sweeps decide (Vision 1 of set 1387).
+- New route from the games lane: bitflip and bitflipboost (Deal 384 and 401 px). Same shape as Chain Reaction (message above the bet panel). UI-O1386-1: the Chain Reaction arrangement (board, message and risk on the left; the bet panel at 0.8 on the right, top). Measured: landscape-check 568 by 320 and 667 by 375: 0 below; overlap-check 568 by 320: 0 pairs; audit at 320 and 390: clean; fold-check at 390 by 844: 0 folds.
+- Full 568 by 320 sweep after both changes: 371 screens, 15 below (the known stage set), sideways 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1386, 2026-12-10)
+1. Two more full 568 by 320 sweeps in a row, to confirm the wait removed the blackjackboost flake. Check: blackjackboost absent from both; the floor 15 holds.
+2. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge. Check: counts hold; new routes get their own section.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375 and 1381.
+5. The 412 by 915 census of the new routes (set 1384 and 1386 games). Check: the count written here; fixes only on the lane's own rules.
+- Next: item 1 (two more full sweeps).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
