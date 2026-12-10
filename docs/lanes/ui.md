@@ -53697,3 +53697,20 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. FOUND and FIXED: fold at 412 by 915 (a common Android size): 1 route folds, lottery (Draw bottom 924 px, 9 px over). UI-1808-1 (`css/app.css`, end of file): at phones under 940 px tall in portrait, the lottery's number squares are 44 px (the tap minimum, was 47 px), which takes seven rows about 20 px shorter. Checks: `fold-check --ids lottery` at 412 by 915 and at 390 by 844: 0 folds; `audit --ids lottery --widths 320,390,412` exit 0. At 320 by 568 the lottery folds before and after the change (Draw 1042 px, the known shortest-phone limit), so the rule does not move that screen.
 - Set 1808 closed. Next: set 1809 from a landscape lens (a phone held sideways at 844 by 390 is already in `landscape-check`; the new lens is the tablet portrait width, 768 by 1024, with `fold-check`).
 
+## Set 1809: the tablet portrait width (768 by 1024)
+1. DONE: fold at 768 by 1024 over all 416 routes: 0 folds (415 routes have a main action to measure; the one without has none). No change.
+2. DONE: header overlap at 768 by 1024: 0 overlaps across 404 screens with a header.
+3. DONE: stage overlap at 768 by 1024: 0 overlaps across the 14 screens with a stage.
+- Set 1809 closed. The tablet portrait width is clean on fold and overlap. Next: set 1810 from the lottery's 412 by 915 finding (the other number-grid games at that height: Keno, Bingo, Marbles and Lucky Numbers), checked with `fold-check` at 412 by 915 for each, before any change.
+
+## Set 1810: the other number-grid games at 412 by 915
+1. DONE: the full fold run at 412 by 915 (set 1808) found 1 fold in 416 routes, the lottery, now fixed. Keno, Bingo, Marbles and the other grid games are not below the fold at that height, so no change is needed for them.
+- Set 1810 closed by that run. Next: set 1811, five items from the lobby's first screen at 412 by 915 (the feature card, the filter chips and the first tile's ENTER), each checked by `shots` or a probe before the first one starts.
+
+## Set 1811: the lobby's first screen at 412 by 915 (queue)
+1. (open) The lobby's "Jump to the games" button is above the fold at 412 by 915 (expect bottom under 915). Check: a probe reads its rect.
+2. (open) The first tile's ENTER button is above the fold at 412 by 915 after the filter chips and search field. Check: a probe reads the first `.tile-play` bottom (expect under 915), or records how far it is below.
+3. (open) The lobby's hero card text (the members' salon heading and the subtitle) does not overlap the top-right coin at 412 by 915. Check: `overlap.cjs` does not cover the lobby hero, so a probe reads the hero heading's rect against the coin's rect.
+4. (open) The filter chips at 412 by 915 keep one row or wrap without clipping any label. Check: `clip-scan --width 412 --height 915` exit 0 on the lobby route.
+5. (open) The search field's placeholder "Search 413 games (press /)" is not clipped at 412 px. Check: the placeholder fit probe (`placeholder.cjs` pattern) at 412 by 915 reports fits.
+
