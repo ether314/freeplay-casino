@@ -53335,3 +53335,9 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. Phone Paytable Close in the first view: on the phone band (max-width 560 px), put the dialog's Close in the title row, and keep the footer for the rest. Files: css/app.css (the phone rules around 657 to 661) and the Paytable markup only if the Close needs a class (js/ui.js or the game's paytable builder; say which in the commit). Check: the Close top is inside the dialog's box on slots at 390 by 844 (`closetop.cjs` in the scratchpad, re-run), and `node tools/ui/focus-return.cjs --width 390 --height 844` exit 0.
 2. Set 1767 items 2 to 5 (carried, unchanged): the clear button's tap size after typing (lobby, 390 by 844); the game subtitle's sideways scroll at 390 (dice, keno, roulette); the hero card width at 667 by 375; Keno has no Paytable, so that item is closed as not applicable.
 - Queue status: item 1 starts now.
+
+### Set 1768 item 1 (2026-12-10): phone Paytable Close in the first view
+- Change: css/app.css, the block tagged UI-1768-1 at the end of the file, a phone rule (max-width 560px) scoped to `.modal:has(.paytable)`: the dialog becomes a wrapping flex row; the title takes the row; the Close (the footer's button) sits at the title row's right; the body follows at 100 % width. Other dialogs are untouched. No JS change.
+- Measured: slots Paytable at 390 by 844, Close 93 to 139 px, inside the dialog box (42 to 802 px) and in the first view (was 838 to 884 px, below the fold). Screenshot read: title on its own line, Close at its right, body below.
+- Checks: focus-return at 390 by 844 exit 0 (523 dialogs, Escape closes, focus returned every time); audit at 390 on slots, dice, lobby clean; dialog-widows at 390 exit 0 (523 dialogs, 0 one-word last lines).
+- Decision: the Close moves into the title row on phones only, not on the wide layout (where the footer already sits at the dialog's end and is in view).
