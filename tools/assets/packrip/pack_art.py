@@ -39,9 +39,9 @@ CLOUDREACH = {
     "prism": ("CLOUDREACH", "PRISM PACK", "5 CARDS", (62, 44, 160), (170, 150, 255), (246, 238, 255), (255, 226, 250)),
 }
 GEARWICK = {
-    "sprout": ("GEARWICK", "SPROUT PACK", "5 CARDS", (40, 26, 6), (170, 120, 40), (255, 236, 170), (255, 214, 120)),
+    "sprout": ("GEARWICK", "SPROUT PACK", "5 CARDS", (40, 26, 6), (150, 98, 26), (255, 236, 170), (255, 214, 120)),
     "ember": ("GEARWICK", "EMBER PACK", "5 CARDS", (50, 16, 12), (190, 96, 70), (255, 214, 190), (255, 170, 120)),
-    "prism": ("GEARWICK", "PRISM PACK", "5 CARDS", (6, 40, 40), (36, 150, 132), (200, 250, 235), (170, 255, 230)),
+    "prism": ("GEARWICK", "PRISM PACK", "5 CARDS", (6, 40, 40), (22, 112, 100), (200, 250, 235), (170, 255, 230)),
 }
 SANDMERE = {
     "sprout": ("SANDMERE", "SPROUT PACK", "5 CARDS", (84, 40, 10), (196, 112, 30), (255, 232, 176), (255, 210, 120)),
