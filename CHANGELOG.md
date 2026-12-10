@@ -1,3 +1,7 @@
+## Art lane: the Gem Breaker lobby tile on a 150 percent screen is a whole, smaller picture
+
+On a screen set to 150 percent, the Gem Breaker tile now uses a 550 pixel copy of the whole picture, instead of a 960 pixel copy that was up to 2.4 times its box. The smallest tile reads 42.9 dB (it was 39.4), the widest 43.4 (it was 45.6), and the copy is 9.6 KB on disk (it was 21.6 KB). Other screens keep their copies.
+
 ## Art lane: the Gem Breaker lobby tile's 2x copy is a whole, smaller picture
 
 On a double-density screen the Gem Breaker lobby tile now uses an 840 pixel copy of the whole picture, instead of a 1200 pixel copy about twice its box. It reads 44.7 dB or better at every phone tile width (the old copy read 45.1 to 46.0), and it is drawn on fewer pixels. The copy is 18 KB on disk. The 1x and 1.25x screens keep their copies.
