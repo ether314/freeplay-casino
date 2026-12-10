@@ -15645,7 +15645,18 @@ QUEUE 107 (written 2026-12-10, each item names its check):
 - (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 107, written 2026-12-10): (a) read the next four BOOSTED tiles after Rope Knots Boost.
+- (a) DONE (2026-12-10), four BOOSTED tiles after Rope Knots Boost in `js/main.js` order, read at 390 px:
+  - Lantern Row Boost ("twelve lanterns"): the queue 91 fix holds (twelve). Badge clear. No change.
+  - Elevator Stops Boost ("six riders, eight floors"): eight floors. Matches. The arrow clears the pill by about 2.5 CSS px (recorded in queue 101). No change.
+  - Tile Spiral Boost ("nine tiles, spiral reading"): a 3×3 of nine tiles with a spiral path. Matches. Badge clear. No change.
+  - Domino Links Boost ("five three-color dominoes"): DEFECT, the picture had four dominoes (eight halves). The game deals five. Fixed: `artDominoLinks` draws five dominoes (pitch 36, each 26 units wide, 2:1 halves), with the two gold links kept. Re-read at 2x: five dominoes, badge clear. The plain Domino Links shares the picture. Audit `--ids dominolinks,dominolinksboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 exit 0.
+
+QUEUE 108 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Domino Links Boost, at 390 px with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 108, written 2026-12-10): (a) read the next four BOOSTED tiles after Domino Links Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

@@ -1,3 +1,7 @@
+## Art lane: the Domino Links picture shows five dominoes
+
+The picture had four dominoes; the game deals five, and the copy says five three-color dominoes. It now draws five, each half two-tone, with the two gold links kept. The plain Domino Links shares the picture.
+
 ## Art lane: the Stable Marriage picture clears the BOOSTED pill
 
 The left column of men (A, B, C) came within a pixel of the BOOSTED pill at phone width. The column moves 3 units right, so the pill and the circles have a clear gap. The plain Stable Marriage shares the picture and moves with it.
