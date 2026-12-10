@@ -7549,3 +7549,9 @@ The queue has no unblocked item. Five new items, each with its check:
 11. NEW: the desktop width (1280 by 900) lobby hero: measure the first tile row against the fold with the existing fold-check at that width. Check: the first tile row's top and a note of its fold figure, no change unless it overlaps the hero.
 - Next: item 8 (tap-gap at 568 by 320 on every route) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1432 (2026-12-10): Vision 8, tap-gap at 568 by 320 on every route: a finding, recorded as a decision (no code change)
+- tap-gap.cjs at 568 by 320, all 395 routes: 1,847 pairs closer than 8 px (not touching), across 283 routes. Exit 0 (a measurement).
+- The worst are Roulette and Roulette Boost (143 pairs each, board spots 2 to 3 px apart, Coin Pattern, Two Dice and Pick Rank (about 21 to 24 each). Roulette's spots are already under the 44 px target at this height, so widening the gap would shrink the board. Decision: keep the board as it is at 568 by 320; the 8 px gap is not a bar that these small game boards can meet at that height without shrinking their taps. Not changed.
+- The 8 px gap is recorded per route with `tools/ui/tap-gap.cjs --list`. A fix belongs to each game's own file, not to app.css, so it is logged for the owning games lane as a finding (no cross-lane edit).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
