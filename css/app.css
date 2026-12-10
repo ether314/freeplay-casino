@@ -2622,16 +2622,6 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.coinflip, .coinflipboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: 100%; }
 }
 
-/* UI-O1373-1: the header's back link at 568 by 320 and the other short landscape phones (561 px and up, 380 px high or less). The link is zoomed 1.4 (UI-O1344 block) and its 44 px minimum height is drawn at 62 px, so its box reached 128 px and ran 10 px into the first row of the game (the zone buttons of Baccarat and the odds rows of about 40 routes; set 1372 census). The minimum is 32 px before the 1.4 zoom, which is 44.8 px on screen: the tap target is unchanged, the box is not taller than the 44 px target. */
-@media (min-width: 561px) and (max-height: 380px) {
-  body .game-head a.back { min-height: 32px; margin-block: -4px; }
-}
-
-/* UI-O1374-1: the "← Lobby" link on eleven short landscape routes (Dice Climb, Dice Race, New High, Roll Flip, Two Bag, Six Again and their boosts) still ran 4 px into a first-row control after UI-O1373-1 (set 1373). Lifting the link 4 px with a relative offset moves only its box, not the header's layout (a block margin of -8 px moved the Paytable link on about 40 routes). The offset applies at the same band as UI-O1373-1 and only to these routes. */
-@media (min-width: 561px) and (max-height: 380px) {
-  body .game:is(.diceclimb, .diceclimbboost, .dicerace, .newhigh, .newhighboost, .rollflip, .rollflipboost, .twobag, .twobagboost, .sixagain, .sixagainboost) .game-head a.back { position: relative; top: -4px; }
-}
-
 /* UI-1680-1 (set 1680, Vision 1): Plinko on a phone 700 px tall or less: a narrower board, tighter gaps and smaller chips, so Drop shows above the fold */
 @media (max-width: 560px) and (max-height: 700px) { body .game.plinko .pl-screen { width: min(220px, 100%); gap: 6px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
 /* UI-1681 item 2: a phone 600 px tall or less (320 by 568): the Plinko board and chips shrink further, so Drop is above the fold. */
@@ -2640,3 +2630,9 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (max-width: 560px) and (max-height: 600px) { body .game.plinko .pl-last { min-height: 0; } body .game.plinko .pl-screen { width: min(160px, 100%); gap: 4px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; } }
 /* UI-1681 item 2 (attempt 3): at 600 px tall or less the Plinko caption is 18 px with no margin, and the chip row sits closer to it. */
 @media (max-width: 560px) and (max-height: 600px) { body .game.plinko .dice-message { font-size: 18px; line-height: 1.25; margin: 0; } body .game.plinko .bj-panel { margin-top: 0; } }
+/* UI-1685 item 5: phones 601 to 760 px tall (414 by 736 and similar; shorter phones keep the 600 px rule): the same Plinko sizes as the 700 px rule above, so Drop is in view. */
+@media (max-width: 560px) and (min-height: 601px) and (max-height: 760px) { body .game.plinko .pl-screen { width: min(220px, 100%); gap: 6px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
+/* UI-1687 item 1: on the two-column jump chips (phones up to 480 px wide) the category sits on its own line, so "PLAYER-FAVORED" does not break at its hyphen. */
+@media (max-width: 480px) { .jump-list > .jump-chip { flex-wrap: wrap; row-gap: 0; } .jump-list > .jump-chip > .jump-cat { flex-basis: 100%; } }
+/* UI-1688 item 2: the top bar stays above the result and bet lines (z 61, 62) when a page scrolls under it, so a message no longer paints over the coin counter at 320 by 568. Modals (80) and toasts (90) still draw above it. */
+.topbar { z-index: 62; }
