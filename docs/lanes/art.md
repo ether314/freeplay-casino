@@ -14891,7 +14891,9 @@ QUEUE 44 (written 2026-12-10, each item names its check):
 - (b) Vision: count the lobby pictures with no text in them at all (only shapes): list them and read the three most abstract at 390. Check: list recorded, three tile reads at 390, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 44, written 2026-12-10): (a) Lucky Wheel badge at 390.
+- (a) DONE, no change (2026-12-10): at 390 the BOOSTED badge sits top left, clear of the wheel.
+
+NEXT (queue 44, written 2026-12-10): (b) list the lobby pictures with no text, read the three most abstract at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
