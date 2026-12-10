@@ -413,6 +413,7 @@ export function mount(root, ctx) {
     if (r >= 2) fx.rays(x, y, { color: col, ms: [0, 0, 900, 1300, 1900, 2800][r], strength: 0.22 + r * 0.08, count: 10 + r * 2 });
     fx.burst(x, y, { color: col, count: [5, 16, 30, 52, 90, 150][r], speed: 260 + r * 60, spread: Math.PI * 2, gravity: 380, kinds: r >= 4 ? ['star', 'spark', 'conf'] : ['spark', 'star'] });
     if (r === 5) fx.burst(x, y, { color: '#ffffff', count: 40, speed: 520, spread: Math.PI * 2, gravity: 200, kinds: ['star'], size: 1.4 });
+    fx.flavor(x, y, set.id, [0, 0, 0, 14, 26, 44][r]); // the set's own shapes (petals, embers, bubbles ...) drift out of the card
   }
 
   function flipSound(r, fast) {

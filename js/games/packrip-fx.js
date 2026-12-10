@@ -6,6 +6,31 @@ import { reducedMotion } from '../ui.js';
 export const enabled = () => !reducedMotion();
 /** The light each rarity gives off, rarest last. */
 export const RARITY_LIGHT = ['#d6dcea', '#9be8b8', '#7cc4ff', '#c99bff', '#ffd56a', '#ff8fd0'];
+/** What each set throws when a rare card turns over (the shapes of its glitter tile): a kind, its color, the gravity it drifts under (negative rises) and the drag that makes it float. Glowfen has none and keeps sparks and stars. */
+export const SET_FLAVOR = {
+  starfall: { kind: 'fall', color: '#ffe9a0', gravity: 60, drag: 1.5 },
+  frostveil: { kind: 'flake', color: '#d8f4ff', gravity: 70, drag: 1.5 },
+  tidepool: { kind: 'bubble', color: '#a8ecff', gravity: -150, drag: 1.4 },
+  cindervale: { kind: 'ember', color: '#ff8a3d', gravity: -130, drag: 1.3 },
+  cloudreach: { kind: 'cloud', color: '#ffffff', gravity: -40, drag: 1.6 },
+  gearwick: { kind: 'cog', color: '#ffc46b', gravity: 300, drag: 1.1 },
+  sandmere: { kind: 'grain', color: '#ffd9a0', gravity: 150, drag: 1.2 },
+  gloomwood: { kind: 'leaf', color: '#a6e86b', gravity: 110, drag: 1.4 },
+  dawnpetal: { kind: 'petal', color: '#ffb3d1', gravity: 90, drag: 1.4 },
+};
+
+/** The drifting shapes, each drawn about (0, 0) at radius r with the canvas's own fill and stroke. */
+const FLAVOR_SHAPES = {
+  fall(c, r) { c.beginPath(); for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * 0.42 : r; const a = -Math.PI / 2 + (i * Math.PI) / 5; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill(); },
+  petal(c, r) { c.beginPath(); c.ellipse(0, 0, r * 1.15, r * 0.65, 0, 0, 6.3); c.fill(); },
+  leaf(c, r) { c.beginPath(); c.moveTo(-r * 1.2, 0); c.quadraticCurveTo(0, -r * 0.9, r * 1.2, 0); c.quadraticCurveTo(0, r * 0.9, -r * 1.2, 0); c.fill(); },
+  flake(c, r) { c.beginPath(); for (let i = 0; i < 3; i++) { const a = (i * Math.PI) / 3; c.moveTo(Math.cos(a) * r, Math.sin(a) * r); c.lineTo(-Math.cos(a) * r, -Math.sin(a) * r); } c.stroke(); },
+  bubble(c, r) { c.beginPath(); c.arc(0, 0, r * 0.9, 0, 6.3); c.stroke(); c.beginPath(); c.arc(-r * 0.3, -r * 0.3, Math.max(0.8, r * 0.18), 0, 6.3); c.fill(); },
+  ember(c, r) { c.beginPath(); c.arc(0, 0, r * 0.5, 0, 6.3); c.fill(); c.globalAlpha *= 0.35; c.beginPath(); c.arc(0, 0, r, 0, 6.3); c.fill(); },
+  grain(c, r) { c.fillRect(-r * 0.45, -r * 0.45, r * 0.9, r * 0.9); },
+  cog(c, r) { c.beginPath(); c.arc(0, 0, r * 0.7, 0, 6.3); c.fill(); for (let i = 0; i < 8; i++) { c.rotate(Math.PI / 4); c.fillRect(-r * 0.2, r * 0.6, r * 0.4, r * 0.4); } },
+  cloud(c, r) { c.beginPath(); c.arc(-r * 0.6, 0.1 * r, r * 0.55, 0, 6.3); c.arc(0, -r * 0.15, r * 0.7, 0, 6.3); c.arc(r * 0.6, 0.1 * r, r * 0.5, 0, 6.3); c.fill(); },
+};
 
 export function makeFx(host) {
   const canvas = document.createElement('canvas');
@@ -31,19 +56,26 @@ export function makeFx(host) {
   const colorOf = (c, t) => (c === 'rainbow' ? `hsl(${Math.round((t * 360) % 360)} 95% 68%)` : c);
 
   /** A burst of `count` sparks, stars and confetti from (x, y) in the host's own pixels. */
-  function burst(x, y, { color = '#ffd56a', count = 40, speed = 340, spread = Math.PI * 2, angle = -Math.PI / 2, gravity = 520, kinds = ['spark', 'star'], size: sz = 1 } = {}) {
+  function burst(x, y, { color = '#ffd56a', count = 40, speed = 340, spread = Math.PI * 2, angle = -Math.PI / 2, gravity = 520, kinds = ['spark', 'star'], size: sz = 1, drag, life = 0 } = {}) {
     if (!enabled()) return;
     size();
     for (let i = 0; i < count; i++) {
       const a = angle + (Math.random() - 0.5) * spread;
       const v = speed * (0.35 + Math.random() * 0.75);
       parts.push({
-        x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: gravity, life: 0, max: 0.7 + Math.random() * 0.9,
+        x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: gravity, life: 0, max: life ? life * (0.75 + Math.random() * 0.5) : 0.7 + Math.random() * 0.9, d: drag,
         s: (2 + Math.random() * 4) * sz, kind: kinds[i % kinds.length], rot: Math.random() * 6.3, vr: (Math.random() - 0.5) * 9,
         c: color, hue: Math.random(),
       });
     }
     start();
+  }
+
+  /** The set's own particles (petals, embers, bubbles ...) drifting out of (x, y); nothing for a set with no flavor. */
+  function flavor(x, y, setId, count) {
+    const f = SET_FLAVOR[setId];
+    if (!f || !count) return;
+    burst(x, y, { color: f.color, count, speed: 300, spread: Math.PI * 2, gravity: f.gravity, kinds: [f.kind], size: 1.9, drag: f.drag, life: 2.3 });
   }
 
   /** Turning rays of light behind the card for `ms` milliseconds. */
@@ -104,7 +136,8 @@ export function makeFx(host) {
     for (const p of parts) {
       p.life += dt;
       p.vy += p.g * dt;
-      p.vx *= 1 - 0.8 * dt;
+      p.vx *= 1 - (p.d || 0.8) * dt;
+      if (p.d) p.vy *= 1 - p.d * dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.rot += p.vr * dt;
@@ -113,6 +146,7 @@ export function makeFx(host) {
       ctx.globalAlpha = Math.min(1, k * 1.6);
       ctx.fillStyle = colorOf(p.c, p.hue + p.life * 0.4);
       if (p.kind === 'star') star(ctx, p.x, p.y, p.s * (0.6 + k), p.rot);
+      else if (FLAVOR_SHAPES[p.kind]) { ctx.save(); ctx.translate(p.x + Math.sin(p.life * 4 + p.hue * 9) * 5, p.y); ctx.rotate(p.rot); ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1.2; FLAVOR_SHAPES[p.kind](ctx, p.s * (0.7 + k * 0.5)); ctx.restore(); }
       else if (p.kind === 'conf') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillRect(-p.s, -p.s * 0.4, p.s * 2, p.s * 0.8); ctx.restore(); }
       else { ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 0.55 * (0.4 + k), 0, 6.3); ctx.fill(); }
     }
@@ -126,6 +160,7 @@ export function makeFx(host) {
   return {
     canvas,
     burst,
+    flavor,
     rays,
     clear() { parts = []; beams = []; if (raf) cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, canvas.width, canvas.height); },
     destroy() { parts = []; beams = []; if (raf) cancelAnimationFrame(raf); raf = 0; canvas.remove(); },

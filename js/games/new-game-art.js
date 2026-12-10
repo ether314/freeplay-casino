@@ -326,6 +326,32 @@ export const artGapFill = () => {
   return frame('gapfill', ...out);
 };
 
+export const artColorRuns = () => {
+  // seven gems in a row, grouped into runs of one colour: a bar under each run, so the picture shows the runs
+  const cols = [PINK, PINK, TEAL, GOLD, GOLD, GOLD, SKY];
+  const out = [];
+  cols.forEach((c, i) => out.push(el('circle', { cx: 32 + i * 27, cy: 66, r: 11, fill: c, stroke: INK, 'stroke-width': 2 })));
+  [[0, 1], [2, 2], [3, 5], [6, 6]].forEach(([a, b]) => {
+    out.push(el('line', { x1: 32 + a * 27 - 9, y1: 96, x2: 32 + b * 27 + 9, y2: 96, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  });
+  return frame('colorruns', ...out);
+};
+
+export const artClusterPop = () => {
+  // a 3 by 3 grid of gems: the touching group of gold gems is ringed, the others are mixed colours
+  const grid = [[GOLD, GOLD, TEAL], [SKY, GOLD, PINK], [TEAL, SKY, PINK]];
+  const cluster = new Set(['0,0', '0,1', '1,1']);
+  const out = [];
+  grid.forEach((row, r) => row.forEach((c, k) => {
+    const x = 70 + k * 30, y = 30 + r * 30;
+    if (cluster.has(`${r},${k}`)) out.push(el('circle', { cx: x, cy: y, r: 16, fill: GOLD, opacity: 0.35 }));
+  }));
+  grid.forEach((row, r) => row.forEach((c, k) => {
+    out.push(el('circle', { cx: 70 + k * 30, cy: 30 + r * 30, r: 11, fill: c, stroke: INK, 'stroke-width': 2 }));
+  }));
+  return frame('clusterpop', ...out);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
