@@ -8544,7 +8544,29 @@ The queue has no unblocked item. Five new items, each with its check:
 - DECISION: keep zoom 0.94. The 41 px numbers pass the WCAG 2.2 AA target minimum (24 px) but not this lane's 44 px check; zoom 1.0 buys the 44 px check for 105 px more scroll on the Draw, which is already off the fold at this size. The owner can reverse this in a line if they prefer the bigger numbers. Vision 8 closed.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
-## Vision list (after set 1477, 2026-12-10)
+## Queue for set 1484 (three items, each with its check; start item 1 next)
+1. Layout audit at 375 px on the card family and Lottery (audit.cjs --widths 375 --ids <the 17 routes>). Check: the findings are recorded; any clear CSS cause is fixed in css/app.css with the fold, overlap and smoke checks.
+2. Tap sizes and tap gaps at 375 by 667 on the same 17 routes (tap-size.cjs and tap-gap.cjs). Check: the counts recorded; a fix only if a control is under 24 px.
+3. Small text at 375 by 667 (small-text.cjs --width 375 --height 667 --below 11). Check: the classes that account for it recorded; any fix only where it is a control's label.
+
+## Vision list (refreshed after set 1483, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. DONE in sets 1478 to 1483 (360 by 800 folds: four slot machines decided, Lottery zoom decided, focus and lobby audit clean).
+7. DONE in set 1481 (375 by 667: 11 of 17 fold, decided scroll).
+8. DONE in set 1483 (Lottery zoom kept at 0.94).
+9. DONE in set 1482 (lobby audit at 360 clean).
+10. DONE in set 1482 (focus return at 360 on Rope Knots Boost clean).
+11. NEW: the queue above (set 1484): audit, tap and small text at 375 by 667.
+12. NEW: the 320 by 568 portrait fold on the slot machines (Gem Rush, Gem Rush HD, Vault Boost, Vault Rush) recorded as a decided scroll; check: a table in the notes.
+
+- Next: queue item 1 of set 1484.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1477, 2026-12-10, superseded by the list above)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
 3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
