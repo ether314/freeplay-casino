@@ -52640,3 +52640,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1709 item 4: covered by `focus-return --width 320 --height 568` (set 1704, 475 dialogs, 0 failures). Pass.
 - set 1709 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
 - Queue status (set 1709): all done. Next: write set 1710 from the Vision list.
+
+## Set 1710 (written when set 1709 closed; each item names its check)
+1. Paytable title copy: the dialog titles read "${title} paytable" in lowercase across about a hundred games (the house style; Pack Rip and Vault Rush follow it too). Decision: keep the style, it is consistent; a copy change across the games lane is theirs, not this lane's. Record only.
+2. `audit.cjs contrast` (every lobby and game screen at 390 and 1280 px): clean, 746 screens, exit 0. Pass.
+3. `landscape-check --viewports 568x320` (the iPhone SE landscape size): 375 screens, 0 sideways, 0 dialogs with Close out of reach, 19 main actions below the 320 px viewport. Check: each route listed and its cause recorded; a family with one shared cause goes to set 1711.
+4. Close set 1710 with one line each in these notes, then ship.
+- Queue status (set 1710): items 1 to 3 done; item 4 open.
