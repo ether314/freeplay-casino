@@ -1,3 +1,7 @@
+## Games lane: new game Spread Dice and Spread Dice Boost
+
+- Four dice; the spread from the lowest to the highest face pays and those dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Art lane: the Breaker lobby tile is sharper at 125 percent
 
 The Breaker tile uses a larger copy of its picture at 125 percent screens on desktop and on phones. The 263 and 282 px boxes now read 38 dB or better against the full picture in Chromium (they read 37 dB). The 1x, 1.5x and band copies are unchanged.

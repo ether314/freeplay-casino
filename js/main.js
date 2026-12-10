@@ -258,6 +258,8 @@ const GAMES = [
   { id: 'sumedgeboost', name: 'Sum Edge Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three dice, far sums pay · an edge sum pays 11.44× · 102% return', mod: lazy('./games/sumedge-boost.js'), art: gameArt.artSumEdge },
   { id: 'gapdice', name: 'Gap Dice', cat: 'table', badge: 'NEW', blurb: 'Four dice put in order, and the biggest gap between neighbors pays · a gap of 5 pays 10× · 96% return', mod: lazy('./games/gapdice.js'), art: gameArt.artGapDice },
   { id: 'gapdiceboost', name: 'Gap Dice Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four dice in order, big gaps pay · all alike pays 20.17× · 102% return', mod: lazy('./games/gapdice-boost.js'), art: gameArt.artGapDice },
+  { id: 'spreaddice', name: 'Spread Dice', cat: 'table', badge: 'NEW', blurb: 'Four dice, and the spread from the lowest to the highest face pays · a spread of 0 pays 30.51× · 96% return', mod: lazy('./games/spreaddice.js'), art: gameArt.artSpreadDice },
+  { id: 'spreaddiceboost', name: 'Spread Dice Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four dice, the spread pays · a spread of 0 pays 30.67× · 102% return', mod: lazy('./games/spreaddice-boost.js'), art: gameArt.artSpreadDice },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -714,6 +716,8 @@ TRACK_FOR.sumedge = 'lounge';
 TRACK_FOR.sumedgeboost = 'lounge';
 TRACK_FOR.gapdice = 'lounge';
 TRACK_FOR.gapdiceboost = 'lounge';
+TRACK_FOR.spreaddice = 'lounge';
+TRACK_FOR.spreaddiceboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
