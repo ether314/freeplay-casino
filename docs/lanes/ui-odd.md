@@ -8957,6 +8957,15 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 PASS (the 13 routes above plus their boosts, 26 routes): zoom 1, a 4px bet-line row gap and a wrapping dice-bet-tools row in the 330 px landscape band (css/app.css, the rule placed before Walk's). After: fold-check `folds 0`, overlap-check `overlapping pairs 0`, tap-size `under 44 px: 0`, landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1554.txt`).
 - Item 3 (Vision, 412 by 915 Two Dice and Six Symbols check): carried to set 1555.
 
+## Set 1555 (2026-12-10)
+- Item 1 PASS (Coin Pattern and boost, 568 by 320): the pattern buttons (`.cp-picks`, zoom 0.8) and the screen (zoom 0.8 from the 561 px band rule, line 1655) were at 0.8. Change: a 330 px landscape band block (css/app.css, after the coinpattern grid rules) with zoom 1 for the screen and the pick column. After: fold-check `folds 0`, overlap-check `overlapping pairs 0`, tap-size `under 44 px: 0` (was 11 each), landscape-check clean at 568 by 320 and 667 by 375 (scratchpad `ls1555.txt`).
+- Items 2 and 3 carried to set 1556.
+
+## Queue for set 1556 (start item 1 next)
+1. The half a list at 8 to 9 misses (Bell Bonus and boost, Star Double and boost, Sum to Ten and boost, Let It Ride and boost, Coin Flip, Pick Box and boost, Nudge and boost, Same Color and boost, Rising and boost, Symmetry Grid and boost, Tree Height and boost, Heap Swaps and boost, Link Up and boost, Tower Moves and boost, Pancake Sort): probe one (`prchain.cjs`, R=bellbonus), then one landscape-band rule per family, then fold, overlap, landscape and tap checks. Check: each family's tap-size under 44 px at 0, 0 folds, 0 overlaps.
+2. Tap census at 568 by 320 after set 1556 item 1, both halves. Check: counts recorded against 643 and 833 (set 1554).
+3. Vision: the 412 by 915 tap check on the Two Dice and Six Symbols routes (set 1544 queue item 2). Check: under 44 px 0 on those routes.
+
 ## Queue for set 1555 (start item 1 next)
 1. Coin Pattern and boost (11 misses each at 568 by 320): probe with `prchain.cjs` (R=coinpattern) for the zoom chain, one landscape-band rule for the family, then fold, overlap, landscape and tap checks. Check: 0 folds, 0 overlaps, 0 under 44 px on both routes.
 2. The half a list at 8 to 9 misses (Bell Bonus, Star Double, Sum to Ten, Let It Ride, Coin Flip, Pick Box, Nudge, Same Color, Rising, Symmetry Grid, Tree Height, Heap Swaps, Link Up, Tower Moves, Pancake Sort): the next family to fix in the same way, after probing one of them. Check: the family's tap-size under 44 px drops, 0 folds, 0 overlaps.
