@@ -53143,3 +53143,22 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Keno Paytable at 320 by 568: no paragraph ends on one word. Check: `node tools/ui/dialog-widows.cjs --widths 320` exit 0 if the flag exists, else a measurement at 390 recorded.
 5. Lobby hero at 320 by 568: the eyebrow, heading and copy share the left edge. Check: a measured left edge of `.hero-text` children at 320 by 568 within 1 px.
 - Queue status: item 1 starts now.
+
+### Correction to set 1755 item 5 (2026-12-10)
+- The aria-hidden count is 121, not 120: another lane added one wrapper. All 121 `art` wrappers in js/lobby.js carry `aria-hidden`. Item 5 passes on the corrected figure.
+
+### Set 1756 results (2026-12-10)
+- Item 1 (gem3d and vaultrush headers at 320 by 568): back link and Paytable share one row on both (top 127, 44 px tall). Pass.
+- Item 2 (lobby audit at 390): clean. Pass.
+- Item 3 (arcade stat boxes in the landscape band): NOT MEASURED. `arcade-hud.cjs` takes widths only, no height, so the landscape band cannot be checked with it. Recorded as a tool limit; the 320 check stays clean.
+- Item 4 (dialog widows at 320): 519 dialogs, 0 one-word last lines. Pass.
+- Item 5 (lobby hero left edges at 320 by 568): eyebrow, heading and copy all at 36 px. Pass.
+- Set 1756 closed.
+
+## Set 1757 (queued 2026-12-10; each item names its check)
+1. arcade-hud.cjs: add a `--height` option (default 568) so the landscape band can be checked. Check: `node tools/ui/arcade-hud.cjs --widths 667 --height 375` exit 0, and `--control` still exits 1.
+2. Lobby at 667 by 375: the hero card stays under the top bar with no overlap. Check: `node tools/ui/overlap-check.cjs --width 667 --height 375 --ids lobby` exit 0.
+3. Game headers at 1024 by 768 (tablet): the back link and title keep one row. Check: the header row script at 1024 by 768 on dice, keno and roulette.
+4. Keno at 390 by 844: the bet line is in view when the dock is at rest. Check: `node tools/ui/fold-check.cjs --ids keno` folds 0.
+5. Lobby tile PLAY at 1024 by 768: each PLAY button is at least 44 px tall. Check: `node tools/ui/tap-size.cjs --width 1024 --height 768 --ids lobby` reports 0 under 44 px.
+- Queue status: item 1 starts now.
