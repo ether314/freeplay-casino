@@ -8694,6 +8694,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - SHIPPED (UI-O1494-1, band 900 to 1100 wide and 700 tall or less): Deal on screen at 900 by 600 (338), 1024 by 600 (fold 0) and 1100 by 700 (282). Overlap 0 at 900 by 600 and 1100 by 700 (two routes each, 36 controls); clip 0; tap size 0 under 44 px on 26 targets; audit at 900 clean.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1494 item 2 (2026-12-10): the Wheel and Marble Race on a tablet (UI-O1494-2, shipped)
+- Probe: the Wheel is one column (screen 115 to 416, dice panel 417 to 599, bet panel with chips from 611; Spin 670 to 719 at 1100 by 700). Marble Race is one column (track 179 to 604, standings, message, Start race 677 to 722 at 1100 by 700).
+- Trial (wmtrial.cjs, injected, two columns: wheel or track left, controls right): Wheel Spin 282 at 900 by 600 and 242 at 1100 by 700 (base 851 and 719); Marble Race Start race 505 at 900 by 600 and 406 at 1100 by 700 (base 934 and 722).
+- SHIPPED (UI-O1494-2, the same band as UI-O1494-1): fold 0 at 900 by 600, 1100 by 700, 1024 by 600 and 900 by 700; overlap 0 at 900 by 600 and 1100 by 700 (28 controls); clip 0; audit at 900 clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (refreshed after set 1493)
 1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
 2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.

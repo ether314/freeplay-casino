@@ -1,3 +1,7 @@
+## UI lane: the Wheel and Marble Race keep their main button on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), the Wheel puts its wheel on the left and its chips and Spin on the right, and Marble Race puts its track on the left and its controls and Start race on the right. Spin and Start race were below the fold and are on screen now. Phones and larger screens are unchanged.
+
 ## UI lane: Baccarat's Deal is on screen on a short tablet
 
 On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), Baccarat and Baccarat Boost put the Player and Banker table on the left and the chips, bet and Deal on the right. Deal was about 700px down the screen and is on screen now. Phones and larger screens are unchanged.
