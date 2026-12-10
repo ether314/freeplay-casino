@@ -21,6 +21,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Slots and Slots Boost keep SPIN on screen at 480 to 700 px wide
+
+On a phone or small tablet held upright that is 480 to 700 px wide and 800 to 900 px tall, the slot cabinet is scaled to 80% so the SPIN button sits above the bottom edge (it was 852 to 901 px down, under the screen). The reels, the HUD buttons and the Auto spins control are smaller in that band; their tap targets stay at 44 px.
+
 ## UI lane: Rope Knots and Bead String keep their Deal on screen at 360 by 800
 
 On phones up to 380 px wide, held upright, the header above each game's board is 2 px shorter. The Deal of Rope Knots, Rope Knots Boost, Bead String and Bead String Boost now sits above the bottom edge at 360 by 800 (it was 1 to 2 px below it). Other games' headers move up the same 2 px at this width only.
