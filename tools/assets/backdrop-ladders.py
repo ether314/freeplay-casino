@@ -51,6 +51,11 @@ FAMILIES = {
             '.game .hl-slot:not(.felt .hl-slot) {': (264, None),
         },
     },
+    # the Pride stage (queue 140 b): its 1x copy needs sharp-YUV colour (cwebp -sharp_yuv at quality 100 reads 42.1 dB at 1247 px, 98 KB; Pillow's lossy encoder reads 40.7 at best). Its 1x draw at exactly the widest width (1247) has an overdraw of 1.29 at the narrowest window (968)
+    'sin-pride': {
+        'master': 'assets/sin-backdrops/bg-sin-pride-2400.png', 'aspect': 2 / 3, 'sharp': True,
+        'rules': {'html .stage.sin-pride {': (1247, [(1, 1247), (1.25, 1760), (1.5, 2100), (2, 2400)])},
+    },
     # the Sins stages (queue 137): a cover background, widest draw 1247 px (900x667), narrowest 968 (1024x667). The 1x copy 1400 reads 48 to 50 dB at 1247 px (queue 136); Pride cannot (41.7 at best, blocked)
     'sin-gluttony': {
         'master': 'assets/sin-backdrops/bg-sin-gluttony-2400.png', 'aspect': 2 / 3,
@@ -146,7 +151,17 @@ def cut(fam, w):
     return m if w == m.size[0] else m.resize((w, int(round(w * FAMILIES[fam]['aspect']))), Image.LANCZOS)
 
 
-def encode(im, q):
+def encode(im, q, sharp=False):
+    # sharp: libwebp's sharp-YUV colour conversion through `cwebp` (apt package `webp`); Pillow has no such option. Needed where 4:2:0 colour costs the floor (queue 140 b).
+    if sharp:
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = os.path.join(d, 'in.png'), os.path.join(d, 'out.webp')
+            im.save(src, 'PNG')
+            subprocess.run(['cwebp', '-quiet', '-q', str(q), '-sharp_yuv', '-m', '6', src, '-o', dst], check=True)
+            with open(dst, 'rb') as f:
+                return f.read()
     buf = io.BytesIO()
     im.save(buf, 'WEBP', quality=q, method=6)
     return buf.getvalue()
@@ -157,7 +172,7 @@ def plan(fam):
     for w, b in sorted(hardest(fam).items()):
         base = cut(fam, w)
         for q in range(QMIN, 101, 5):
-            data = encode(base, q)
+            data = encode(base, q, FAMILIES[fam].get('sharp', False))
             r = reading(fam, Image.open(io.BytesIO(data)).convert('RGB'), b)
             if r >= FLOOR or q == 100:
                 out[w] = (q, data, b, r)

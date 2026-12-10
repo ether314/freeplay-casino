@@ -16172,3 +16172,18 @@ QUEUE 140 (written 2026-12-10, each item names its check):
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` unchanged; `machine-bg-draws.cjs` default views exit recorded after any change.
 
 NEXT (queue 140, written 2026-12-10): (b) try an apt install of `webp` for `cwebp -sharp_yuv`.
+
+## Queue 140 results (2026-12-10)
+
+- (b) DONE: `apt-get install -y webp` (package `webp` 1.3.2, `cwebp` with `libsharpyuv`) in this session. `cwebp -q 100 -sharp_yuv` on the 1247-px Pride master reads 42.13 dB at 1247 px (97.6 KB); q95 reads 41.9 (68 KB), q90 41.5 (47 KB). The generator now has a family option `'sharp': True`, which encodes with `cwebp -sharp_yuv` (`encode()` in `tools/assets/backdrop-ladders.py`); it needs the `webp` package installed (apt). Pride is UNBLOCKED.
+- Pride ladder written: 1247 (q100 sharp, 97.6 KB, 42.1 dB), 1760 (q80, 43.7 KB, 42.3), 2100 (q75, 44.2 KB, 42.0), 2400 (q75, 51.2 KB, 42.2; was 87.6 KB). Overdraw: 1.29 at 1x, 1.45 at 1.25x, 1.45 at 1.5x, 1.24 at 2x, all on the narrowest windows. Bytes trade: the 1x Pride copy grows from 38 KB to 98 KB; the 1.25x, 1.5x and 2x draws shrink from 88 KB to 44 to 51 KB.
+- `backdrop-ladders.py --check` exit 0; `machine-bg-draws.cjs IDS=pride` at the three views exit 0; `audit.cjs --ids pride --widths 320,390` clean; the 1200 copy is removed (git rm).
+- The Pride bullet in Blocked is superseded by this entry (the bullet stays as the record of the four failed sets).
+- (a) of queue 140 (the band-free ladder for the six plain Sins families) is still open; it needs a copy at the exact 1247 width (the Pride result shows exact-width copies read well for plain Sins too) and steps of about 1.16.
+
+QUEUE 141 (written 2026-12-10, each item names its check):
+- (a) Queue 140 (a), band-free ladder for the six plain Sins families: rungs at steps of about 1.16 with copies at the exact widest width times the rung (1247, 1450, 1680, 1950, 2260, 2400 capped at the master), each at the lowest quality from 75 that reads 42.0 dB at its widest draw. Check: the plan prints the rungs, bytes and readings for each family; a density probe at 1024x667 over 1.00, 1.01, 1.1, 1.2, 1.25, 1.3, 1.4, 1.5, 1.6, 1.8 and 2.0 shows no copy over 1.5 times its box on the six routes; `--check` exit 0.
+- (b) Standing: `machine-bg-draws.cjs` default views and routes after the change; `badge-overlap.cjs --width 390 --gap 0` unchanged.
+- (c) Standing: keep the `webp` apt package in mind for any session that regenerates the Sins or Pride copies (the Pride family needs `cwebp`); note in the generator header if it is ever removed from the image.
+
+NEXT (queue 141, written 2026-12-10): (a) build the band-free ladder for the six plain Sins families.
