@@ -52768,3 +52768,4 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lottery at 667 by 375 and 844 by 390: Draw still below the fold (673 and 663 px). Same limit as at 568 by 320 (set 1721 item 1); parked on the games lane's request in `cross-lane.md`.
 5. Ship: `node tools/lane/ship.cjs --smoke dice,keno,slots,vaultrush,gem3d`.
 - Queue status (set 1722): items 1 to 3 done; item 4 parked (games lane); item 5 in the ship command.
+- Set 1722 closed: shipped in a0d67c0e (smoke passed on dice, keno, slots, vaultrush, gem3d). Items 1 to 3 done; item 4 parked (Lottery, the games lane's request); item 5 done.
