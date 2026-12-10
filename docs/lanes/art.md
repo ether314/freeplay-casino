@@ -14658,7 +14658,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 18, written 2026-12-10): (c) the layout audit of every route this lane changed (queue 18 a and b are done).
+NEXT (queue 19, written 2026-12-10): (a) Crash tile against its copy; then (b) the arcade tiles; then (c) the changed pictures at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14758,3 +14758,12 @@ QUEUE 18 (written 2026-12-10, each item names its check):
 
 Queue 18 (a) coin-flip tiles (2026-12-10): DEFECT Edge Walk (and boost) (copy "walk from 0 · reach +2 or -4 first", picture a single coin): fixed with `artEdgeWalk` (a number line from -4 to +2, start at 0, the two edges gold), wired for edgewalk and edgewalkboost; audit clean at 320 and 390. Coin Flip ("right call pays 2.04×", a coin) and First Tail (one coin) read as their copy, no change.
 Queue 18 (b) quad-heads tiles (2026-12-10): Quad Heads and boost (four coins, all heads), Longest Run and boost (four coins, a run of heads) read as their copy, no change.
+
+Queue 18 (c) layout audit of every route this lane changed (2026-12-10): clean, 77 game screens and the lobby at 320 and 390.
+Whole-lobby smoke, `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (2026-12-10, after the picture changes): exit 0, 358 route entries, every one "errors: none". Run in the background with one wait for its exit.
+Contrast audit on the 45 changed routes (`node tools/ui/audit.cjs contrast --ids ... --report`, 2026-12-10): clean, 104 screens at 390 and 1280 px, exit 0.
+
+QUEUE 19 (written 2026-12-10, each item names its check):
+- (a) Crash and Crash Boost share `lobby.artCrash` (a rising line with a multiplier pill). Read the tile against its copy ("cash out before it crashes"); change only a measured defect. Check: tile read at 390, audit on crash and crashboost.
+- (b) Arcade tiles (Whack-a-Gem, Stack Tower, Quick Draw, Gem Catch, Gem Echo, High Striker, the "Today's pick" tile): read each against its copy at 390. Fix only a measured defect. Check: tile read at 390, audit on each changed route.
+- (c) The changed pictures at 2x (Cluster Pop, Orbit Match, Ring Echo, Domino Chain, Cherry Scatter): read each at 2x for legibility; fix only a measured defect. Check: 2x tile read, audit on the routes changed.
