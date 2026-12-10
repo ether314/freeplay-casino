@@ -235,8 +235,8 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
    caption, found at 2x on 2026-11-29). The message gets its own dark plate, so the rim stops behind it and the text reads on a solid colour. */
 .game .ck-screen > .dice-message { background: rgba(16, 4, 12, 0.8); border-radius: 10px; padding: 3px 12px; }
 
-html .gw-board { background: url('../assets/bg-swap.svg') center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
-.art.art-gemswap { background: url('../assets/bg-swap.svg') center 60% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
+html .gw-board { background: image-set(url('../assets/bg-swap-1200.webp') 1x, url('../assets/bg-swap-2400.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
+.art.art-gemswap { background: image-set(url('../assets/bg-swap-1200.webp') 1x, url('../assets/bg-swap-2400.webp') 2x) center 60% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 
 .game.vaultkey .vk-cards, .game.vaultkey .vk-doors { background: image-set(url('../assets/bg-vault-1200.webp') 1x, url('../assets/bg-vault-2400.webp') 2x) center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }
 .game.cherryscatter .cs-reels { background: image-set(url('../assets/bg-gem-1200.webp') 1x, url('../assets/bg-gem-2400.webp') 2x) center / cover no-repeat, #1a0f3a; border: 2px solid rgba(247, 201, 72, 0.4); border-radius: 18px; }

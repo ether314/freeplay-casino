@@ -1,6 +1,9 @@
 ## UI lane: Deal on Zigzag and its boost is on screen on a phone held sideways at 568 by 320
 
 The board sits on the left and the bet panel at the top of the right column, so Deal fits on the screen. The message moves under the board. The routes below 320 px go from 22 to 20.
+## Games lane: the README names each game's Wild table
+
+The README rows of the fifteen older games that gained a Calm or Wild choice (Cycle Count, Zigzag, Gap Fill, Dial Spread, Balance Beam, Tangle, Bracket, Switch Grid, Orbit Match, Compass Pick, Color Runs, Tile Flip, Multiplier Duo, Ring Echo, Domino Chain, and each Boost) now state the Wild table and that its return equals the Calm one.
 
 ## UI lane: Deal on Switch Grid and its boost is on screen on a phone held sideways at 568 by 320
 
