@@ -1,3 +1,7 @@
+## Art lane: smaller Gem Rush reel pictures on a 3x phone held sideways
+
+On a large phone held sideways at three times screen scaling, the Gem Rush diamond and crown on the reels now load a mid-size picture instead of the largest one: about 34 KB less per load. They stay sharp (43.5 dB of a 41 dB target). Nothing about size or layout changed.
+
 ## Art lane: sharper Gem Rush reels on a 3x phone held sideways
 
 On a large phone held sideways at three times screen scaling (an iPhone Pro Max at 932 by 430), the Gem Rush diamond and crown on the reels were a little soft (about 40 dB of a 41 dB target). They are now drawn from the sharpest picture at every scaling up to 3x, and the win glow pictures too. Nothing about size or layout changed.
