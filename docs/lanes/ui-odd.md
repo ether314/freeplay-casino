@@ -8526,6 +8526,11 @@ The queue has no unblocked item. Five new items, each with its check:
 - At 320 by 568 (portrait, outside the committed bars) the four routes were already folded and still are (decided scroll).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1481 (2026-12-10): Vision 7, the 375 by 667 fold on the card family and Lottery (measured, decided scroll)
+- fold-check at 375 by 667, 17 routes: 11 fold. Deal bottoms: Bridge Hands and boost 696 px, Elevator Stops and boost 718, Rope Knots and boost 769, Tile Spiral and boost 766, Weighing Scale and boost 718; Lottery Draw 984. Lantern Row, Lantern Row boost, Domino Links, Domino Links boost, Seating Chart and boost fit (6 routes).
+- DECISION: 375 by 667 is the old small-phone portrait (outside the committed bars 390 by 844 and 412 by 915, and the secondary 360 by 800). The same card family already scrolls at 360 by 640 (set 1477). Not changed: closing 11 folds here needs a stack change in each card's template (css/bridgehands.css and the card games' files, games lane), not an app.css tweak. Recorded for the games lane in docs/lanes/cross-lane.md if it is ever wanted.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (after set 1477, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
