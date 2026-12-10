@@ -2,6 +2,17 @@
 
 On a phone at 3x density, the Gem Rush machine page loads 454 KB of machine pictures instead of 511 KB (11 percent less): the title plaque's border picture was stored lossless (131 KB) and is now near-lossless (73 KB), and it still reads 45.6 dB against its master in the page (the lane's floor is 42). The Boost plaque's two smallest copies shrink too (up to half), and every other screen size loads the same as before.
 
+## Art lane: the Gem Swap lobby tile loads a picture for its width
+
+The Gem Swap lobby tile drew an 800 px picture up to 2.8 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's board picture is unchanged.
+## UI lane: the Wheel and Marble Race keep their main button on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), the Wheel puts its wheel on the left and its chips and Spin on the right, and Marble Race puts its track on the left and its controls and Start race on the right. Spin and Start race were below the fold and are on screen now. Phones and larger screens are unchanged.
+
+## UI lane: Baccarat's Deal is on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), Baccarat and Baccarat Boost put the Player and Banker table on the left and the chips, bet and Deal on the right. Deal was about 700px down the screen and is on screen now. Phones and larger screens are unchanged.
+
 ## UI lane: the slot machines' SPIN is on screen on a short tablet
 
 On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a slot machine's reels now sit on the left and its balance, win, bet and SPIN on the right, the same layout the phone uses sideways. At 900 by 600, SPIN was about 400px below the fold; it is on screen now. Fifteen slot machines fit that band that did not before. Phones and larger screens are unchanged.
