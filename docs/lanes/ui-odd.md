@@ -7666,3 +7666,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: return-text on the four new card games (return-text.cjs --ids ...). Check: exit 0, each header return matches its note.
 - Next: item 6 (focus-contrast at 390 on the card family) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1440 (2026-12-10): Vision 6 to 10 (all clean, no code change)
+- Vision 6, focus-contrast at 390 by 844 on the 16 card-family routes: 0 of 288 focused controls under 3:1 (0 with no outline).
+- Vision 7, tap-gap at 412 by 915 on the lobby: 0 pairs under 8 px.
+- Vision 8, clip-scan at 390 by 844 on the 16 card-family routes: 0 clipped text (0 truncated with an ellipsis).
+- Vision 9, fold-check at 844 by 390 on the card family and lottery: only lottery is listed (Draw bottom 663 px, decided).
+- Vision 10, return-text on the five new card routes (elevatorstops, tilespiral, dominolinks, seatingchart, weighingscale): 5 routes, 5 with a header return, 0 mismatches.
+- Decision: no code change; all five pass.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1440, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: overlap census at 844 by 390 on the card family (overlap-check.cjs --width 844 --height 390 --ids ...). Check: 0 new pairs.
+7. NEW: tap-size at 844 by 390 on the card family's main action buttons (tap-size.cjs --width 844 --height 390 --ids ...). Check: 0 targets under 44 px, or each one named.
+8. NEW: focus return at 844 by 390 on lottery's Paytable (focus-return.cjs --width 844 --height 390 --ids lottery). Check: exit 0.
+9. NEW: keyboard reach at 390 on the lobby (audit.cjs keyboard --ids lobby). Check: clean.
+10. NEW: small text at 390 on lottery (small-text.cjs --ids lottery). Check: any class under 11 px is named and logged.
+- Next: item 6 (overlap census at 844 by 390 on the card family) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
