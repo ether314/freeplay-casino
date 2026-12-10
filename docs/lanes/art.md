@@ -15544,7 +15544,19 @@ QUEUE 99 (written 2026-12-10, each item names its check):
 - (b) Record, at 390 px, the gap between the BOOSTED pill and the nearest picture shape for every BOOSTED tile, as a measurement; any gap under 3 CSS px goes in this file with the tile name. Check: a table of gaps in these notes; no overlap left.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
 
-NEXT (queue 99, written 2026-12-10): (a) read the next four BOOSTED tiles after Room Booking Boost.
+- (a) DONE (2026-12-10), four BOOSTED tiles read at 390 px with their own copy:
+  - Map Colors Boost ("six regions and colors"): six nodes in three colours. Matches. The top-left node clears the pill by about 5 CSS px. No change.
+  - Tree Height Boost ("a search tree of seven keys"): keys 1 to 7 in a tree. Matches. No change.
+  - Stack Sort Boost ("sort six tiles through a stack"): six tiles, a stack and an arrow. Matches. No change.
+  - Heap Swaps Boost ("seven keys into a min-heap"): keys 1 to 7 in a heap. Matches. No change.
+- (b) REPLACED by a script rule (2026-12-10): a hand-measured gap table for 61 tiles costs too much per run, so queue 100 (a) adds the rule to `badge-overlap.cjs` instead.
+
+QUEUE 100 (written 2026-12-10, each item names its check):
+- (a) Add a `--gap N` rule to `tools/assets/badge-overlap.cjs` that reports each BOOSTED tile with any picture shape within N CSS px of the pill at 390 px (default off). Check: `--gap 3` runs and lists the tiles with a gap under 3 px, and it exits 0 when the list is empty; `--gap 0` gives the same result as the overlap screen.
+- (b) Read the next four BOOSTED tiles in `js/main.js` order (after Heap Swaps Boost), at 390 px with their own copy. Check: each read recorded; a count or symbol defect fixed with its audit and picture-gap.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+NEXT (queue 100, written 2026-12-10): (a) add the `--gap N` rule to `tools/assets/badge-overlap.cjs`.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
