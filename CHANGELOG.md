@@ -1,6 +1,10 @@
 ## Art lane: the Gem Breaker lobby tile on a phone at 125 percent is a whole, smaller picture
 
 On a phone screen set to 125 percent, the Gem Breaker tile now uses a 500 pixel copy of the whole picture, instead of an 800 copy that was up to 2.3 times its box. The phone tile reads 43.5 to 44.3 dB (it was 42.9 to 45.6), with density at most 1.42 (it was 2.27), and the copy is 8 KB on disk (it was 11.5 KB). The desktop and other screens keep their copies.
+## UI lane: Horses' Race button fits on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Horses and Horses Boost put the track and the picks on the left and the bet panel with Race on the right. Race now sits above the fold at both sizes (it was at 614 and 624px), with no overlaps.
+
 ## UI lane: Plinko's Drop fits on a landscape phone
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Plinko and Plinko Boost put the board on the left and the bet panel with Drop on the right. Drop now sits above the fold at both sizes (it was at 699 and 709px), with no overlaps.
