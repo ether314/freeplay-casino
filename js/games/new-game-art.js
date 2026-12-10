@@ -587,9 +587,11 @@ export const artRandomWalk = () => {
   const path = [0, 1, 0, -1];
   const out = [el('line', { x1: 22, y1: 100, x2: 178, y2: 100, stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-linecap': 'round' })];
   for (let k = -3; k <= 3; k++) out.push(el('line', { x1: X(k), y1: 94, x2: X(k), y2: 106, stroke: '#d9c7ff', 'stroke-width': 2 }));
+  // the second step goes back the way it came, so it hops under the line: three arcs show, not two on top of each other
   for (let i = 0; i < path.length - 1; i++) {
     const a = X(path[i]), b = X(path[i + 1]);
-    out.push(el('path', { d: `M${a} 92 Q${(a + b) / 2} 52 ${b} 92`, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    const d = i === 1 ? `M${a} 108 Q${(a + b) / 2} 146 ${b} 108` : `M${a} 92 Q${(a + b) / 2} 52 ${b} 92`;
+    out.push(el('path', { d, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
   }
   out.push(el('circle', { cx: X(0), cy: 100, r: 7, fill: PINK, stroke: INK, 'stroke-width': 2 }));
   out.push(el('circle', { cx: X(-1), cy: 100, r: 8, fill: TEAL, stroke: INK, 'stroke-width': 2 }));

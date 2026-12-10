@@ -1,3 +1,7 @@
+## Art lane: the Random Walk tile shows all three steps
+
+The tile drew its second step on top of the first, so two arcs showed for three steps. The return step now hops under the line.
+
 ## Games lane: new game Rope Knots and Rope Knots Boost
 
 Seven ropes lie in a bag with 14 ends. The ends are tied together in random pairs, one knot at a time, and the ropes close into loops that the game names. The number of loops pays; one loop is the commonest result and seven loops, every rope tied to itself, happens once in 135,135. 96.0000% exact over all 135,135 pairings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 1 or 2 loops). The simulator checks the counts against a recurrence and the polynomial x(x+2)...(x+12).
