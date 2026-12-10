@@ -52796,4 +52796,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. The three new checks in `docs/lanes/README.md` under "Layout audit": one line each (`focus-contrast`, `tap-gap`, `clip-scan`), so the next session finds them. Check: `grep -n "focus-contrast\|tap-gap\|clip-scan" docs/lanes/README.md` finds all three.
 - set 1725 item 1 (focus contrast at 320 by 568): 0 of 6,785 focused controls under 3:1 across 381 routes, exit 0. Pass; no change.
 - set 1725 item 2 (tap gap at 320 by 568, small targets): 7 pairs across 3 routes before the change: roulette and rouletteboost (6 px between 40 px bet chips, three pairs each) and dig (6 px between 5 by 5 grid cells). Fixed in `css/app.css` (the roulette rule at max-height 600 gap 6 to 8 px; `body .gd-grid` gap 8 px under 340 px, which keeps the features lane's `css/minigames.css` as it is). After: 0 pairs, exit 0. Audit at 320 and 390 for roulette, rouletteboost, dig and keno: clean, exit 0; overlap-check 0 pairs. The chips stay 40 px (under the 44 px target size at this width, recorded as the accepted size: a 44 px chip would add 4 px to the short-phone row, and the tool's 8 px spacing is the rule this item checks).
-- Queue status (set 1725): items 1 and 2 done. Next: item 3 (clip scan at 390 by 844), item 4 (focus contrast at 1280 by 800), item 5 (README lines).
+- set 1725 item 3 (clip scan at 390 by 844): 0 clipped text elements across 381 routes, exit 0. Pass; no change.
+- set 1725 item 4 (focus contrast at 1280 by 800): 0 of 6,784 focused controls under 3:1 across 381 routes, exit 0. Pass; no change.
+- set 1725 item 5 (`docs/lanes/README.md`, the layout-audit list): the three new checks are one line each after `picture-gap`. Check: `grep -n "focus-contrast\|tap-gap\|clip-scan" docs/lanes/README.md` finds all three (done).
+- Queue status (set 1725): all five done. Next: write set 1726 from the Vision list.
+
+## Set 1726 (written when set 1725 closed; the set 1724 checks at the sizes not yet run; each item names its check)
+1. Tap size at 320 by 568 (the existing `tools/ui/tap-size.cjs --width 320 --height 568`, every route): the count of targets under 44 px that a tap lands on. Check: the count is recorded; each class with more than five is named here with its rule. A fix is a CSS change in the lane's own files only.
+2. Clip scan at 844 by 390 (landscape phone): `node tools/ui/clip-scan.cjs --width 844 --height 390 --list`, exit 0, or each route named with its fix.
+3. Focus contrast at 667 by 375 (landscape phone): `node tools/ui/focus-contrast.cjs --width 667 --height 375 --list`, exit 0, or each control named with its fix.
+4. Clip scan at 1280 by 800 (desktop): `node tools/ui/clip-scan.cjs --width 1280 --height 800 --list`, exit 0, or each route named with its fix.
+5. Close set 1726 with one line each in these notes, then ship.
+- set 1726 item 1 (tap size at 320 by 568, every route): 8 targets under 44 px, all roulette and rouletteboost bet chips at 40 by 40 (4 each), the set 1725 size. Fixed: the roulette rule at max-height 600 sets the chips to 44 by 44 (`css/app.css`). Re-measured on the two routes: 0 targets under 44 px; `landscape-check --viewports 320x568`: 0 main actions below the viewport, 0 sideways; `overlap-check` at 320 by 568: 0 pairs. Pass after the change. Full re-run at 320 by 568 after the change: 4,780 pointer targets, 0 under 44 px (exit 0).
+- set 1726 item 2 (clip scan at 844 by 390): 0 clipped text elements across 383 routes, exit 0. Pass; no change.
+- set 1726 item 3 (focus contrast at 667 by 375): 0 of 6,822 focused controls under 3:1 across 383 routes, exit 0. Pass; no change.
+- set 1726 item 4 (clip scan at 1280 by 800): 0 clipped text elements across 383 routes, exit 0. Pass; no change.
+- Queue status (set 1726): all four done; item 5 (the close line) is this line. Next: write set 1727 from the Vision list.

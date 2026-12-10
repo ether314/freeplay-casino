@@ -229,6 +229,9 @@ of a few minutes.
 - `node tools/ui/title-check.cjs` checks that every game route's browser tab title names the game its lobby tile names. It exits 1 on a mismatch.
 - `node tools/ui/dialog-widows.cjs` counts the paragraphs in "Your numbers" and each game's Paytable at 390 px whose last line holds one word. It exits 1 on any.
 - `node tools/ui/picture-gap.cjs [--min 10]` measures the gap above and below each game's picture at 390 px on every route
+- `node tools/ui/focus-contrast.cjs [--width N --height N]` checks each focus ring's colour against the background beside it (WCAG 1.4.11, 3:1); it exits 1 on any. Every route, about five minutes.
+- `node tools/ui/tap-gap.cjs [--width N --height N --gap 8 --small 44]` counts pairs of small controls (shorter side under 44 px) that sit under 8 px apart without touching; it is a measurement and exits 0.
+- `node tools/ui/clip-scan.cjs [--width N --height N --control]` finds visible text clipped by its own overflow-hidden box, measured on the text's own rectangle; it exits 1 on any. `--control` plants a clipped label to prove the scan sees one.
   that has one, and exits 1 when any is closer than `--min` px. It is a measurement, not part of `all`; it takes about a minute.
 - `node tools/ui/arcade-hud.cjs [--widths 320,390] [--control]` checks the nine arcade mini-games' stat boxes: each label and value
   must sit inside its box (measured by text extent, so a value that runs out of its box is seen), and the start card must not print

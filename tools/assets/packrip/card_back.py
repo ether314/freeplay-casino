@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip card backs: one per pack tier, and a gold one for the last card of every pack, painted with GIMP (tools/assets/packrip/gimp/card-back.scm).
 
-    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism,gold] [--set starfall|frostveil|tidepool|cindervale|cloudreach|gearwick|sandmere|gloomwood|dawnpetal|sweetmoor|gemhollow|stormcrest]
+    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism,gold] [--set starfall|frostveil|tidepool|cindervale|cloudreach|gearwick|sandmere|gloomwood|dawnpetal|sweetmoor|gemhollow|stormcrest|hollowmoon]
 
 OUTDIR gets back-<tier>.png (640 by 896); webp.sh-style conversion is done by the caller (`convert ... -quality 86`).
 """
@@ -85,6 +85,12 @@ STORMCREST = {
     "prism": ("STORMCREST", (8, 34, 44), (40, 130, 140), (206, 250, 244), (150, 255, 210)),
     "gold": ("STORMCREST", (36, 24, 6), (128, 92, 20), (255, 232, 160), (255, 214, 110)),
 }
+HOLLOWMOON = {
+    "sprout": ("HOLLOWMOON", (26, 10, 48), (98, 46, 112), (250, 228, 208), (255, 178, 72)),
+    "ember": ("HOLLOWMOON", (52, 16, 22), (176, 70, 48), (255, 228, 200), (255, 190, 110)),
+    "prism": ("HOLLOWMOON", (10, 34, 40), (36, 128, 120), (206, 250, 238), (170, 255, 210)),
+    "gold": ("HOLLOWMOON", (36, 24, 6), (128, 92, 20), (255, 232, 160), (255, 214, 110)),
+}
 STARFALL = {
     "sprout": ("STARFALL", (2, 8, 34), (12, 38, 104), (170, 225, 255), (160, 245, 235)),
     "ember": ("STARFALL", (22, 5, 34), (84, 22, 92), (255, 192, 204), (255, 170, 130)),
@@ -97,8 +103,8 @@ def main():
     a = sys.argv[1:]
     out = a[0]
     setid = a[a.index("--set") + 1] if "--set" in a else "glowfen"
-    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST}[setid]
-    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm"}.get(setid, "")
+    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST, "hollowmoon": HOLLOWMOON}[setid]
+    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm", "hollowmoon": "moon"}.get(setid, "")
     tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
     os.makedirs(out, exist_ok=True)
     jobs = []
