@@ -51996,3 +51996,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. A lobby layout check at 390 by 844 for the new tiles' count (the `.tiles` rule, set 1637): the number of tiles in the lobby changed with the new games. Check: the tile count from `text-widows --ids lobby` or the lobby's tile count line, written here.
   5. Keyboard on the new routes at 390: `audit keyboard --ids <new routes> --widths 390` exit 0. Check: exit 0 written here.
 - Start: queue item 2 (new routes at the 390 by 844 overlap sweep).
+- set 1650 (queue 2, 3 and 5 of set 1649, the 20 routes added since set 1575: codebreaker, latincheck, linkup, magicsquare, nimheaps, pancakesort, roundrobin, slidepuzzle, subsetsum, towermoves, each with its boost): overlap at 390 by 844: 360 controls, 0 pairs, exit 0. Fold-check at 390 by 844: 20 routes, 20 action buttons measured, 0 folds. Keyboard at 390: clean (20 screens). Route list kept in the scratchpad (`/tmp/ui-new-routes.txt`).
+- Queue status (set 1650): items 2, 3 and 5 of set 1649 done. Items 1 (the title wait) and 4 (the lobby tile count) remain. Start: item 4 (the lobby's tile count with the new games).
