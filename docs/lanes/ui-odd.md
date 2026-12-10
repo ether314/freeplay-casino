@@ -8688,6 +8688,12 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Wheel and marbles at 1100 by 700 (Spin 719, Start race 722): the same probe. Check as item 1.
 3. Gem Breaker, Gem Stack, coin pusher and scratch (boost) at 1100 by 700 and 1024 by 600: a probe per route; park any route that needs a file in another lane after two tries, with the evidence.
 
+## Set 1494 item 1 (2026-12-10): Baccarat and boost on a tablet (UI-O1494-1, shipped)
+- Probe: the felt is 340 px tall (124 to 464), the road row 26 px, the zones 74 px, and the bet panel (chips 60, bet 74) starts at 580, so Deal sits at 654 to 714 px. The same at 900 by 600 and 1100 by 700 (both fold; base tree folds too).
+- Trials (bactrial.cjs, injected CSS): felt 310 px: Deal 684 at both bands (still a fold at 900 by 600); felt 300 px: 674; zones 64 px: 704; felt 310 with zones 66: 676. Two-column layout (felt left, chips, bet and Deal right, the head across both): Deal 282 at 1100 by 700 and 338 at 900 by 600 (chosen: it fixes both bands, as the card games do).
+- SHIPPED (UI-O1494-1, band 900 to 1100 wide and 700 tall or less): Deal on screen at 900 by 600 (338), 1024 by 600 (fold 0) and 1100 by 700 (282). Overlap 0 at 900 by 600 and 1100 by 700 (two routes each, 36 controls); clip 0; tap size 0 under 44 px on 26 targets; audit at 900 clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (refreshed after set 1493)
 1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
 2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.
