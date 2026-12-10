@@ -53910,5 +53910,13 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
    (Original item:) `tap-gap.cjs --width 561 --height 900`: count the pairs of small controls under 8 px apart; fix the worst pair in the band if the fix is one CSS rule. Check: the count falls and `audit --ids keno,bingo --widths 561` stays exit 0.
 3. (open) `small-text.cjs --below 11` at 561 by 900: name the classes under 11 px in the band; if one class is responsible for most of them, raise it in the band only. Check: the count falls and `fold-check` at 561 by 900 still shows only the set 1823 folds.
 4. (open) `text-widows.cjs --ids lobby --widths 561`: count one-word last lines in the lobby's text at the band's width. Check: 0, or a recorded limit.
-5. (in progress, audit running, result not yet read) `contrast --dialogs --widths 561 --height 900` (about a minute): every dialog's text meets WCAG AA. Check: exit 0, or the failing line named and fixed.
-- Queue status: items 1 to 4 done or decided; item 5 running (the dialog contrast audit, saved as `scratchpad/contrast561d.txt`).
+5. DONE: `contrast --dialogs --widths 561 --height 900`: 582 dialogs measured, CONTRAST clean on 425 screens at 561 px (exit 0; `scratchpad/contrast561d.txt`). (about a minute): every dialog's text meets WCAG AA. Check: exit 0, or the failing line named and fixed.
+- Set 1824 closed: items 1 to 5 done; item 2 decided with its measured limit (roulette spacing).
+
+## Set 1825: next queue (written now, started next)
+1. (open) Cabinet SPIN at 561 by 900 for Gem 3D and Vault Rush (the set 1823 parked item): measure how much of the HUD's 242 px is the three-cell row, and whether the win-lines strip (51 px) can sit beside the reels in the band. Check: `fold-check --ids gem3d,vaultrush --width 561 --height 900` reports 0 folds, or the blocker is recorded with the measured cause.
+2. (open) Keno Play above the fold at 561 by 900 (set 1822 trade-off): test whether the bet line's own padding and its 14 px margin, reduced in the band only, bring Play under 900 without covering the chips. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` reports 0 folds and `kenopos.cjs` keeps the chips above the bet line; otherwise keep the trade-off and say why.
+3. (open) Lobby tile grid at 561 by 900: count the tiles visible above the fold and check the Jump button is reachable by one tap. Check: `audit --ids lobby --widths 561` exit 0.
+4. (open) `overlap.cjs --ids lobby --widths 561,600` (the lobby's own text overlaps) exit 0.
+5. (open) `fold-check --width 390 --height 844` full run after set 1824's shared-file merges: expect 0 folds.
+- Queue status: set 1825 written; item 1 next.
