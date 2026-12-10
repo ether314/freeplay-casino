@@ -1385,8 +1385,9 @@
 
 (define (paper-land image W H rarity r light glow . opt)
   (define u (/ W 768.0))
-  (define dy (if (pair? opt) (* H (car opt)) 0.0))
-  (define fy (/ dy H))
+  ; on the pack label (the optional argument given) the window shows only the top 0.16 to 0.74 of the picture, so the ridges and the ground move up into it (fy) and the sky things move down below the title (sy)
+  (define fy (if (pair? opt) -0.1 0.0))
+  (define sy (if (pair? opt) 0.11 0.0))
   ; the sky: cream overhead, peach toward the horizon
   (let ((sk (new-layer image "paper-sky" W H LAYER-MODE-NORMAL 100)))
     (gimp-context-set-gradient "FG to BG (RGB)")
@@ -1395,12 +1396,12 @@
     (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.78)))
   ; a vermilion paper sun, high and to the right, so the creature's own colors never sit on it
   (let ((sn (new-layer image "paper-sun" W H LAYER-MODE-NORMAL 100)))
-    (fill-ellipse image sn (* W 0.76) (+ (* H 0.26) (* dy 0.5)) (* W 0.105) (* W 0.105) '(216 69 44) 0)
+    (fill-ellipse image sn (* W 0.76) (* H (+ 0.26 sy)) (* W 0.105) (* W 0.105) '(216 69 44) 0)
     (paper-drop image sn (* u 4) (* u 5) (* u 5) 40))
   ; scalloped clouds
   (let ((cl (new-layer image "paper-clouds" W H LAYER-MODE-NORMAL 100)))
-    (paper-cloud image cl (* W 0.2) (+ (* H 0.2) (* dy 0.4)) (* W 0.075))
-    (paper-cloud image cl (* W 0.88) (+ (* H 0.5) (* dy 0.5)) (* W 0.055))
+    (paper-cloud image cl (* W 0.2) (* H (+ 0.2 sy)) (* W 0.075))
+    (paper-cloud image cl (* W 0.88) (* H (+ 0.5 (* sy 0.5))) (* W 0.055))
     (paper-drop image cl (* u 3) (* u 5) (* u 5) 34))
   ; the far ridge, pale blue paper
   (let ((fr (new-layer image "paper-far" W H LAYER-MODE-NORMAL 100)))
@@ -1408,20 +1409,20 @@
     (paper-drop image fr 0 (- (* u 5)) (* u 5) 40))
   ; a band of cream mist between the far and the middle ridge
   (let ((ms (new-layer image "paper-mist" W H LAYER-MODE-NORMAL 55)))
-    (fill-ellipse image ms (* W 0.5) (+ (* H 0.68) (* dy 0.6)) (* W 0.6) (* H 0.035) '(255 246 226) (* W 0.08)))
+    (fill-ellipse image ms (* W 0.5) (* H (+ 0.68 fy)) (* W 0.6) (* H 0.035) '(255 246 226) (* W 0.08)))
   ; the middle ridge, a stronger indigo
   (let ((mr (new-layer image "paper-mid" W H LAYER-MODE-NORMAL 100)))
     (dune-ridge image mr W H (+ 0.7 fy) 0.05 1.0 (between r 0 6) '(98 122 188) '(74 96 164) 0.2)
     (paper-drop image mr 0 (- (* u 6)) (* u 6) 45))
   ; origami cranes in the sky, one in vermilion
   (let ((cr (new-layer image "paper-cranes" W H LAYER-MODE-NORMAL 100)))
-    (paper-crane image cr (* W 0.3) (+ (* H 0.14) (* dy 0.3)) (* W 0.078) '(255 250 236) '(228 210 182))
-    (paper-crane image cr (* W 0.47) (+ (* H 0.24) (* dy 0.3)) (* W 0.055) '(255 250 236) '(228 210 182))
-    (if (>= rarity 2) (paper-crane image cr (* W 0.12) (+ (* H 0.38) (* dy 0.4)) (* W 0.05) '(232 92 62) '(176 58 40)))
-    (if (>= rarity 4) (paper-crane image cr (* W 0.6) (+ (* H 0.09) (* dy 0.3)) (* W 0.04) '(255 250 236) '(228 210 182)))
+    (paper-crane image cr (* W 0.3) (* H (+ 0.14 sy)) (* W 0.078) '(255 250 236) '(228 210 182))
+    (paper-crane image cr (* W 0.47) (* H (+ 0.24 sy)) (* W 0.055) '(255 250 236) '(228 210 182))
+    (if (>= rarity 2) (paper-crane image cr (* W 0.12) (* H (+ 0.38 sy)) (* W 0.05) '(232 92 62) '(176 58 40)))
+    (if (>= rarity 4) (paper-crane image cr (* W 0.6) (* H (+ 0.09 sy)) (* W 0.04) '(255 250 236) '(228 210 182)))
     (paper-drop image cr (* u 3) (* u 5) (* u 4) 46))
   ; paper pines at the edges
-  (let ((tr (new-layer image "paper-pines" W H LAYER-MODE-NORMAL 100)) (yb (+ (* H 0.84) dy)))
+  (let ((tr (new-layer image "paper-pines" W H LAYER-MODE-NORMAL 100)) (yb (* H (+ 0.84 fy))))
     (paper-pine image tr (* W 0.05) yb (* W 0.13) (* H 0.4) '(64 138 124) '(38 100 92) '(70 44 40))
     (paper-pine image tr (* W 0.16) (+ yb (* H 0.01)) (* W 0.1) (* H 0.27) '(78 150 132) '(46 110 98) '(70 44 40))
     (paper-pine image tr (* W 0.94) yb (* W 0.12) (* H 0.34) '(64 138 124) '(38 100 92) '(70 44 40))
