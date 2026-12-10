@@ -8802,7 +8802,7 @@ The queue has no unblocked item. Five new items, each with its check:
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
 ## Queue for set 1504 (start item 1 next)
-1. Scratch Boost at 568 by 320 (Buy card at 328 px, 8 px over): a band rule for its buy-card button (44 px) or the panel's gap. Check: fold-check on scratch and scratchboost at 568 by 320 shows no fold.
+1. DONE (set 1504): Scratch and Scratch Boost at 568 by 320: the header's return line is 12 px in the short-landscape rule (it wrapped to three lines and pushed the Buy card to 328 px). fold-check 0 folds on both; overlap 0 and clip 0 on the 20 card and scratch routes.
 2. The gem and coin games at 568 by 320 (Gem Breaker, Coin Pusher, Gem Stack, Marble Race, Bingo, Gem Swap): each main action is 536 to 924 px, so they need the stack compressed. Trial first: the same two-column pattern (the 900 band's gs-screen rules, UI-O1494-3 and UI-O1496-1 as the model) at 568 by 320. Check: the Launch, Drop, Start race and Call buttons at or above 320 px for each, or the list of what remains recorded. If two attempts fail, park with the figures.
 3. Pack Rip and Play money at 568 by 320 (Rip pack 628, first control 565). Check: fold 0 or the figures recorded; Pack Rip's stage at least 240 px tall.
 4. The overlap census at 568 by 320 (two halves). Check: 0 overlapping pairs.
