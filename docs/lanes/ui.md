@@ -52550,3 +52550,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1703): none done. Start: item 1.
 - set 1703 item 1 (Keno Play reach at 320 by 568): `fold-check` measures at scroll 0 and still reports Play at 1511 px. Read at the real bottom (`keno-320-s1780.png`, by eye): the Play button, the ½ and 2× controls, the amount and the chips are all on screen above the copy, with the sticky dock holding them in view. Decision: accepted, no change. The check's number is the scroll-0 position, which is not what a player sees at the bottom of the page. Recorded in set 1703.
 - Queue status (set 1703): item 1 done; items 2 to 5 open.
+- set 1703 item 2 (Crash at 390 by 844, real bottom, `crash-390-s992.png`, by eye): the multiplier, the auto cash-out row, the chips, the bet row with Bet and Profit all in view above the copy. Pass.
+- Queue status (set 1703): items 1 and 2 done; items 3 to 5 open.
