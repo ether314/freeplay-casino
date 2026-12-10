@@ -6380,3 +6380,17 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, because js/main.js reaches every route): exit 0, 342 routes with no errors. The run overlapped a merge of origin/main into the working tree; the ship's own smoke re-checks the merged tree.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the queue is empty; the next set takes a new item from the lane goal.
+
+## Set 1320 (2026-12-10): small text at 568 by 320 (measured); the chip font change tried and reverted (a trade-off)
+- Measured (`small-text.cjs --below 11 --width 568 --height 320`): 2202 text elements under 11 px across 246 of 347 routes, drawn after the game zoom. Most are chip values (8.4 to 9.6 px), the odds labels (ck-pay, 8.5 to 10.4 px) and the hints and labels (9.1 px).
+- Tried: the landscape chip font from 12 to 14 px (the 44 px chip in the 430 px band). Small text fell to 1834 elements across 222 routes. But the full 568 by 320 fold check went to 25 below: the same 24 plus blackjackboost, whose bet row moves down with the bigger numerals. Reverted (set 1321 shows the count back at the baseline).
+- Decision: keep the chip font at 12 px. A fold on the lane's main action is the lane's standing check; the legibility gain is one step short of the 11 px floor, so the trade-off is recorded: the drawn text stays 8 to 10 px on these routes, the owner's floor is not met at 568 by 320, and a person may choose otherwise (Person-only, not blocking).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1321 (2026-12-10): Nim Heaps and Pancake Sort (new in the games lane) at 568 by 320 (UI-O1320-1)
+- Before: the full 568 by 320 check listed 24 below, including the four new routes nimheaps, nimheapsboost, pancakesort and pancakesortboost (their bet line wraps to 164 px under a 96 px message; Deal ends 400 px or more down).
+- Rule UI-O1320-1 (both base classes; the boosts share them): the Tower Moves layout (UI-O1309-1): board left with Calm/Wild under it, bet panel at 90% at the top of the right column, chips at 86%, bet-line gap zero, message under the bet panel at 80% zoom, the board's picture capped at 100 px.
+- Measured after: Nim Heaps message ends at 302 px, Pancake Sort at 305 px (the first try at 85% ended Nim at 325 px, so it went to 80%). Main action on screen on all four routes at 568 by 320 and 667 by 375; sideways 0.
+- Checks: `landscape-check --viewports 568x320 --ids <four>`: 0 below. `--viewports 667x375 --ids <four>`: 0 below. `audit.cjs --widths 320,390 --ids <four>`: clean, exit 0. Full 568 by 320 run: 347 screens, 20 below, the same 20 as the baseline (set 1301), sideways 0; the four new routes are cleared.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The next set takes a new item from the lane goal.

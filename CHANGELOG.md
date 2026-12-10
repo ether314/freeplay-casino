@@ -1,3 +1,6 @@
+## UI lane: Nim Heaps and Pancake Sort, with their boosts, fit a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel on the right, with the message under it, so Deal and the Calm or Wild buttons are on the screen.
 ## UI lane: Arcade's "Try next" line has more space below it on tablets and phones
 
 The link in "Try next" (its tap area reached into the achievements line below at 768 px wide) now has 26 px below it instead of 14 px, so the two tap areas no longer overlap.
