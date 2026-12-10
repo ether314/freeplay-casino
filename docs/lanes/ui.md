@@ -51875,3 +51875,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1612): item 1 done. Next: item 2 (arcade overlap at 320 by 568 after the spacing change). Start: that check.
 - set 1613 (queue 2 to 5 of set 1611): (2) arcade at 320 by 568: the "Plays | This week (0)" pair is known (set 1590 matches the count), 0 new pairs. (3) arcade's fold at 390 by 844: arcade has no action button (a list page, NO-BUTTON, set 1612), so it reports 0 measured and is not a pass: the arcade's first view is its list, as the lobby's is (set 1587). (4) `audit keyboard --ids keno,mines,roulette --widths 768`: clean (3 screens). (5) `audit contrast --ids arcade --widths 390`: clean (1 screen at 390 px).
 - Queue status (set 1613): items 2 to 5 of set 1611 are done. The queue is empty again; write five new items next. Start: write them and begin the first.
+- Queue (set 1614, new; each names its check):
+  1. Pack Rip's action at 320 by 568: packrip has no `.btn` action in fold-check's list (NO-BUTTON, set 1612). Find its pack tap target and its bottom at 320 by 568 by the markup in `js/games/packrip.js`. Check: the target's bottom written here; a FOLD line is a finding.
+  2. The arcade's "Try next" link at 390 by 844: confirm the 26 px gap (set 1607) leaves the achievements line on the first view. Check: `overlap-check --ids arcade` 0 pairs at 390 by 844 and `audit --ids arcade --widths 390` clean.
+  3. The overlap sweep at 390 by 844 after any merge from this run: the 24 known pairs must not grow. Check: `overlap-check --ids <all four chunks>` 24 known, 0 pairs, each chunk's line in this file.
+  4. The lobby's jump list at 390 by 844: measure whether the first jump chip is above the fold. Check: `fold-check` does not measure jump chips, so write the chip's bottom from `overlap-check --json` boxes or record the gap.
+  5. A full `audit all --ids dice,keno,packrip` run in the background with the lane-waiting pid procedure (docs/lanes/README.md), to confirm the overlap gate inside `all` works end to end (set 1575). Check: the ALL line in the report file.
+- Start: queue item 1 (Pack Rip's action at 320 by 568).
