@@ -1,3 +1,11 @@
+## UI lane: Draw on Suit Hunt and its boost is on screen on a phone held sideways at 568 by 320
+
+The suit picks keep the full width, and the bet panel moves up beside them, so Draw fits on the screen. The routes below 320 px go from 45 to 43.
+
+## UI lane: Deal on Cycle Count and its boost is on screen on a phone held sideways at 568 by 320
+
+The header stays on one line, and the bet panel moves up beside the board, so Deal fits on the screen. The routes below 320 px go from 43 to 41.
+
 ## UI lane: Play on Heads and Red Boost is on screen on a phone held sideways at 568 by 320
 
 The header title and subtitle are drawn a little smaller in that size, so Play fits on the screen. The routes below 320 px go from 46 to 45.
