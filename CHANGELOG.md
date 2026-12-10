@@ -1,3 +1,7 @@
+## Games lane: new game Pairing Up and Pairing Up Boost
+
+Four people (A to D) and four jobs (1 to 4): each of the 16 possible pairs is a link or not, each on its own with equal chance, drawn one link at a time. The game finds the biggest set of links with nobody and no job used twice, lights it gold, and if everyone can be paired counts the different ways. The result pays by band: a very sparse picture and everyone paired in many ways are rare and pay most. 96.0000% exact over all 65,536 sets of links (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the biggest pairing is 3 or everyone can be paired in just 1 or 2 ways). The simulator finds the biggest pairing a second way by brute force and by König's theorem (smallest vertex cover), and the number of ways as the permanent.
+
 ## Games lane: new game Subset Sum and Subset Sum Boost
 
 Six numbers from 1 to 9 are drawn at random and the target is 10. Every subset of the six tiles whose numbers add to exactly 10 is a hit and gets a chip (equal numbers are different tiles, so a draw can have up to 15 hits). The number of hits pays by band, and many hits are rare and pay most. 96.0000% exact over all 531,441 draws (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 0 to 2 hits). The simulator counts the hits a second way by dynamic programming (the coefficient of x^10 in the product of 1 + x^number) and checks that the hits over all draws add up to a closed form, 1,519,605.
