@@ -1,3 +1,7 @@
+## Art lane: the Stadium (Penalty) lobby tile loads a picture for its width
+
+The Penalty lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The penalty stage is unchanged.
+
 ## Art lane: the Pegs lobby tile loads a picture for its width
 
 The Pegs (Plinko) lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The plinko board is unchanged.
