@@ -1,3 +1,7 @@
+## UI lane: Horses' Race button fits on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Horses and Horses Boost put the track and the picks on the left and the bet panel with Race on the right. Race now sits above the fold at both sizes (it was at 614 and 624px), with no overlaps.
+
 ## UI lane: Plinko's Drop fits on a landscape phone
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Plinko and Plinko Boost put the board on the left and the bet panel with Drop on the right. Drop now sits above the fold at both sizes (it was at 699 and 709px), with no overlaps.
