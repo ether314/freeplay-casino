@@ -1,5 +1,6 @@
 // Counts the drawn (opaque) pixels of each named symbol SVG on a 200x200 canvas (art lane, queue 118 b).
 // Usage: node tools/assets/symbol-area.cjs seven crown cherry-fruit
+// A name with a dot is taken as a path under assets/symbols (e.g. ../dice/die-6-192.webp) for raster art.
 // Renders each file from the repo's assets/symbols folder, served from the same origin so the canvas is readable.
 const http = require('http');
 const fs = require('fs');
@@ -12,9 +13,10 @@ if (!names.length) { console.error('name one or more symbols, e.g. seven crown c
 const srv = http.createServer((q, r) => {
   const u = new URL(q.url, 'http://x');
   if (u.pathname === '/__area') {
-    const f = u.searchParams.get('f').replace(/[^a-z0-9-]/gi, '');
+    const f = u.searchParams.get('f');
+    const src = f.includes('.') ? '/assets/' + f.replace(/\.\.\//g, '').replace(/^\//, '') : '/assets/symbols/' + f.replace(/[^a-z0-9-]/gi, '') + '.svg';
     r.writeHead(200, { 'content-type': 'text/html' });
-    r.end(`<html><body style="margin:0"><canvas id=c width=200 height=200></canvas><script>const im=new Image();im.onload=()=>{document.getElementById('c').getContext('2d').drawImage(im,0,0,200,200);window.done=1;};im.src='/assets/symbols/${f}.svg';</script></body></html>`);
+    r.end(`<html><body style="margin:0"><canvas id=c width=200 height=200></canvas><script>const im=new Image();im.onload=()=>{document.getElementById('c').getContext('2d').drawImage(im,0,0,200,200);window.done=1;};im.src='${src}';</script></body></html>`);
     return;
   }
   const p = path.join(ROOT, decodeURIComponent(u.pathname));

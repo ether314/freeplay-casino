@@ -337,13 +337,14 @@ BAR_EXTRA = [1.0375, 1.04, 1.045, 1.0499, 1.0905, 1.0995, 1.2405, 1.2495, 1.4905
 
 
 def bar_holes(rules):
-    """Densities from 0.5x to 3.99x (every 0.0005x) at which the bar's picked copy is not a bar copy, at widths 601, 680 and 760 and heights 320, 501 and 1000: the count."""
+    """Densities from 0.5x to 3.99x (every 0.0005x) at which the bar's picked copy is not a bar copy (`-bar-`, or `-sbar-` for the sideways windows), at widths 601, 680 and 760 and heights 320, 501 and 1000: the count."""
     n = 0
     for kind in ('spin', 'boost'):
         for W in (601, 680, 760):
             for H in (320, 501, 1000):
                 for i in range(6980):
-                    if '-bar-' not in fb.effective(rules, kind, W, H, round(0.5 + 0.0005 * i, 4)):
+                    c = fb.effective(rules, kind, W, H, round(0.5 + 0.0005 * i, 4))
+                    if '-bar-' not in c and '-sbar-' not in c:   # the sideways bar copies of queue 573 item 129 are named spin-gem-sbar-<width>
                         n += 1
     return n
 

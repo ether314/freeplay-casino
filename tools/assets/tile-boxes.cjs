@@ -1,5 +1,5 @@
 // Prints the drawn symbol boxes (width and height, CSS px) of one lobby tile at 390 px (art lane, queue 118 a).
-// Usage: TILE="Wild crowns" node tools/assets/tile-boxes.cjs
+// Usage: TILE="Wild crowns" node tools/assets/tile-boxes.cjs   (SEL=".mini-card, img.sym" to choose the elements; default img.sym)
 // TILE is a text that appears on the wanted tile (its blurb or name); the first matching tile is measured.
 // Uses Playwright's hasText locator, the same lookup the capture scripts use (it found tiles that a textContent probe did not).
 const http = require('http');
@@ -30,10 +30,11 @@ const srv = http.createServer((q, r) => {
   const loc = pg.locator('.tile', { hasText: want }).first();
   if (!(await loc.count())) { console.error(`no tile has the text "${want}"`); process.exitCode = 1; }
   else {
-    const boxes = await loc.evaluate((tile) => [...tile.querySelectorAll('img.sym')].map((i) => {
+    const sel = process.env.SEL || 'img.sym';
+    const boxes = await loc.evaluate((tile, sel) => [...tile.querySelectorAll(sel)].map((i) => {
       const r = i.getBoundingClientRect();
-      return { src: i.getAttribute('src'), w: Math.round(r.width), h: Math.round(r.height) };
-    }));
+      return { tag: i.className.baseVal !== undefined ? i.className.baseVal : i.className, src: i.getAttribute('src'), w: Math.round(r.width), h: Math.round(r.height) };
+    }), sel);
     console.log(JSON.stringify(boxes, null, 1));
   }
   await b.close();
