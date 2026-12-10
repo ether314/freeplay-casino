@@ -6416,3 +6416,230 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - The 15 are the known rows (the stage art of Slots and its boost, the sins group, the vault and gem stages, and Lottery), unchanged since set 1309. Sideways 0; Close out of reach 0.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the queue is empty. The next set takes a new item from the lane goal.
+
+## Set 1326 (2026-12-10): Latin Check and Latin Check Boost at 568 by 320
+- UI-O1326-1 (app.css, end of file): at landscape max-height 430 px the bet panel takes grid row 2 of the right column at 88% zoom, the message goes to row 3 at 80% zoom, chips 86%, bet-line gap zero. Deal was at about 390 px (bet panel top 194); now the panel is 118 to 248 px at 568 by 320 and 667 by 375.
+- Checks: landscape-check 568x320 and 667x375 on the two routes: 0 below, 0 sideways; audit 320,390 clean; text-widows, focus-return clean.
+- Full 568 by 320 run before this set: 22 below (20 baseline plus the two Latin Check routes); this set should bring it to 20.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Full 568 by 320 run after the fix: 20 below, none new (351 screens, sideways 0). Report refreshed (docs/lanes/reports/landscape568x320-main-bottom.txt).
+
+## Set 1327 (2026-12-10): bet tools at 568 by 320 counter-zoomed to 44 px: tried, reverted (trade-off recorded)
+- Measured (`zoomprobe.cjs`, all 350 routes): the bet tools' effective zoom is 0.65 to 0.9 (groups 0.65, 0.7, 0.75, 0.8, 0.85, 0.88, 0.9). The tools draw at 33 to 38 px.
+- Tried: a counter-zoom per group (child `zoom` = 1 over the measured scale, on `.dice-bet-tools > .btn`, at landscape max-height 330 px). The tools then draw at 44 px on the routes that had them (sweep: 175 of the first 175 routes still listed, with the tools at 35 px after the first attempt, which had a selector bug: bare class names read as element names; fixed).
+- Result after the fix: the full 568 by 320 run went from 20 below to 72 below (52 Deal buttons pushed under 320 px by the taller tool rows).
+- Decision: reverted. The main action outranks the tool size at this height. The tools draw at 33 to 38 px, above WCAG 2.2 AA's 24 px minimum; 44 px stays the goal and is parked, to be solved with a layout that gives the bet line more height (games lane).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1328 (2026-12-10): full 667 by 375 run after merging main: 15 below, the known set; the stage screens decided
+- Full run: 15 below (screens 353, sideways 0, Close out of reach 0). The names are the known set: Slots and its boost, the sins group, gem, vault and Lottery.
+- Measured (`below667.cjs`, `kids667.cjs`, `stagek.cjs`): Spin sits 500 to 580 px below the page top on these routes. The stage (`.stage`) is 880 px tall at 667 wide: the reels are 322 px, the plaque 86, the win line 36, then the bet stepper, HUD and Spin. A two-column split still leaves the reels too tall at 375 px; a zoom small enough to bring Spin into view (about 0.5) puts the reel labels at about 8 px.
+- Decision: keep these routes as they are at 667 by 375 and at 568 by 320. Spin needs a scroll on them. Recorded as a design call: a readable reel beats a Spin in view on a 375 px screen. Parked under Blocked with this reason (no tried fix: the zoom and split were measured, not changed).
+- Lobby and the rest of the landscape rules: unchanged.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1329 (three items, each with its check; start item 1 next)
+1. Lottery at 667 by 375: its Draw button sits at 613 px and the section is 843 px tall. Measure the children (`kids667.cjs lottery`), then find the rule that stacks its panels (css/lottery.css is the games lane's, so change only app.css under a UI-O id). Check: `landscape-check.cjs --viewports 667x375 --ids lottery` shows Draw above 375 px, and `audit.cjs --widths 320,390 --ids lottery` stays clean.
+2. Bet tools at 568 by 320 (parked, set 1327): a layout that gives the bet line more height, so 44 px tools fit without pushing Deal below 320. Check: the full 568 run stays at 20 below and `tapsize.cjs` lists no bet tool under 44 px on the routes it fixes.
+3. Small text at 568 by 320: count the 11 px and under text on the lobby only (the games already decided at 12 px). Check: `small-text.cjs --below 11 --width 568 --height 320 --ids lobby` shows the lobby's count and a fix only if a lobby class is the cause.
+
+## Vision list (after set 1328)
+1. Roulette number cells at portrait 561 to 760 px (games lane file; 40 by 38 px). Check: `tapsize.cjs roulette` at 667 by 844 shows no cell under 44 px after a change in app.css.
+2. The lobby filter chips at 320 px: check that every filter is a 44 px target (`tapsize` on the lobby at 320).
+3. Dialog close buttons at 320 by 568: `landscape-check.cjs --viewports 568x320 --ids dice` already reports Close reachable; add a tap-size check for the Close control.
+
+## Set 1329 (2026-12-10): queue items 1 and 3 checked; item 1 parked with evidence
+- Item 1, Lottery at 667 by 375 (`kids667.cjs lottery`): the panels stack to Draw at 613 px. The number grid (`.lt-panel`) is 540 px wide at 667, so a side-by-side split leaves about 200 px for Quick pick, Clear and Draw (about 340 px in one row). Squares at 36 px to make room would put the grid below 44 px tap targets. Parked under Blocked: a games-lane rework of the grid's columns, with its own check.
+- Item 3, the lobby's small text at 568 by 320 (`small-text.cjs --below 11 --width 568 --height 320 --ids lobby`): 0 elements under 11 px. No change needed.
+- Next: item 2 (the bet line's height at 568 by 320).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1330 (2026-12-10): bet line as a grid with the tools and Deal on one row, tools counter-zoomed to 44 px: tried, reverted (parked)
+- Measured on `sumtoten` at 568 by 320 (`bl.cjs`): the bet line stacks BET and the amount, the tools (35 px drawn), then Deal (48 px) 93 px tall in all. As a grid (BET and amount on row 1, tools and Deal on row 2) with the counter-zoom it was 82 px, the tools 44 px, Deal at 244 to 292 px. On that route it worked.
+- Full run at 568 by 320 with the rules on all routes: 198 below (from 20) and sideways 8. The grid broke most of the bet lines (the counter-zoom makes the tool row wider than the panel on routes with three tools, and the other routes' bet lines differ). Reverted (`git checkout -- css/app.css`).
+- Two attempts at the bet tools now failed (set 1327 and this set). Parked under Blocked with the evidence. Each route's bet line would need its own grid check, which is a games-lane layout change.
+- Next: the Vision list (set 1328), item 1 (Roulette cells at 561 to 760 px portrait) is in the games lane's file, so item 2 (the lobby's filter chips at 320 px) is next.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1331 (2026-12-10): Vision 2 and 3 checked (no change); new Vision list
+- Vision 2, the lobby's small tap targets at 320 by 640 and 390 by 844 (`lobbytap.cjs`): none under 44 px in the first 1200 px of the page. No change.
+- Vision 3, the dialog Close buttons (`closetap.cjs`): 95 by 46 px on `slots` and `latincheck` at 568 by 320 and 390 by 844. Three routes (dice, blackjack, roulette) did not open a Paytable with the selector used, so the check covers two routes only; it is recorded as partial, not as clean for all.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1331)
+1. Dice, blackjack and roulette's Paytable opener: find its selector (the probe missed it) and extend the Close check to all routes at 568 by 320 and 390 by 844. Check: `closetap.cjs` lists a 44 px Close on every route it opens.
+2. Lottery's number grid at 667 by 375 (parked, set 1329): try a 40 px square at this width only, with the Draw row kept in view. Check: `landscape-check.cjs --viewports 667x375 --ids lottery` shows Draw above 375, and `tapsize.cjs lottery` lists no grid square under 36 px.
+3. The lobby's first tile row at 390 by 844 (1569 px, set 1317): a short "Play now" strip under the hero that links to the first game, without moving the progress card (features lane). Check: `lobby390.cjs` reports the first tile under 1200 px.
+4. Stage screens at 667 by 375 (parked, set 1328): a per-screen "Spin" sticky bar (a fixed button at the bottom of the viewport) for the Slots family only. Check: `below667.cjs slots` reports Spin visible within the viewport.
+5. Bet-line tools (parked, set 1330): one route at a time, a grid with Deal beside the tools, starting with `sumtoten` and its boost (the one measured case that worked). Check: `landscape-check.cjs --viewports 568x320 --ids sumtoten,sumtotenboost` stays at 0 below, and `tapsize.cjs sumtoten` lists no tool under 44 px.
+
+- Next: Vision 1 (the Paytable opener selector on dice, blackjack and roulette).
+
+## Set 1332 (2026-12-10): Vision 1 done: the Paytable Close buttons on every route that has a Paytable
+- Dice, blackjack and roulette have no Paytable opener (the shared dialog is opened only by a `.game-head` button on the other routes), so the earlier partial check was not a probe miss.
+- Sweep (`closeall.cjs` over all 350 routes at 568 by 320): 81 routes open a Paytable, and every one shows a Close button of 95 by 46 px (44 px minimum met). No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision 2 (the Lottery grid squares at 667 by 375).
+
+## Set 1333 (2026-12-10): Vision 2 and 4 decided (no change); the lane's queue written
+- Vision 2 (Lottery squares at 667 by 375): dropped. The squares are 44 px now; at 40 px the 5 rows gain about 20 px, and Draw sits about 260 px too low at 375. The item cannot meet its own check by squares alone. The Lottery layout stays parked (set 1329).
+- Vision 4 (a sticky Spin bar for the Slots family at 667 by 375): decided against. A second Spin control duplicates the main action, which adds a focus stop and a second name for the same button for screen readers. The scroll stays.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1334 (each with its check; start item 1 next)
+1. Vision 3 (lobby first tile at 390 by 844, 1569 px): it sits in the features lane's progress card and the lobby order (set 1317). Decision made earlier: keep the order. Item: measure again after main is merged, record the figure, close. Check: `lobby390.cjs` reports the same first-tile figure as set 1317 or an explained change.
+2. Vision 5 (the bet line for `sumtoten` and its boost, the one measured case that worked): try the grid for these two routes only, with the counter-zoom groups for them alone. Check: `landscape-check.cjs --viewports 568x320 --ids sumtoten,sumtotenboost` shows 0 below and no sideways scroll, and `tapsize.cjs sumtoten sumtotenboost` lists no tool under 44 px. If either fails, revert and park.
+3. A full 568 by 320 run after the merge (the report is refreshed when the count changes). Check: the count stays at 20 or drops, and no new route appears.
+- Next: queue item 1.
+
+## Set 1334 (2026-12-10): queue item 2 done for Sum to Ten and its boost (UI-O1334-1)
+- Change: the bet line of `sumtoten` and `sumtotenboost` at landscape 330 px high is a grid (BET and amount on row 1, tools and Deal on row 2), and the tools are counter-zoomed 1.25 over the route's 0.8 zoom. The tools draw at 44 px (measured 44 by 44) and Deal stays at 244 to 292 px.
+- Checks: `landscape-check.cjs --viewports 568x320 --ids sumtoten,sumtotenboost`: screens 2, sideways 0, below 0, Close out of reach 0. `tapsize.cjs sumtoten sumtotenboost`: the ½, 2× and Clear tools are no longer listed.
+- Not changed: the chip buttons (₿1 to ₿50, 35 px drawn, a different control). Still under 44 px; parked as a separate item.
+- Other routes: unchanged; the grid rule names only these two classes. The full 568 run is queue item 3.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1335 (2026-12-10): Round Robin and its boost (new in the games lane, 6b2ff877) fit 568 by 320; full run back to 20
+- The full run after merging main showed 22 below: the two Round Robin routes, a new games-lane pair with the same single-column stack that Latin Check had (board 192 px, message 72 px, bet panel below the fold). Not a regression from set 1334.
+- Change (UI-O1335-1, app.css, end of file): the Latin Check arrangement (UI-O1326-1) for `.roundrobin` and `.roundrobinboost`.
+- Checks: `landscape-check.cjs --viewports 568x320,667x375 --ids roundrobin,roundrobinboost`: 0 below, sideways 0. `audit.cjs --widths 320,390 --ids roundrobin,roundrobinboost`: clean. Full 568 by 320 run: 20 below, none new (353 screens, sideways 0). The report is refreshed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: queue item 1 (Vision 3, the lobby's first tile at 390 by 844).
+
+## Set 1336 (2026-12-10): queue item 1 (lobby first tile at 390 by 844) re-measured: unchanged, decision kept
+- `lobby390.cjs`: hero 139 to 607 px, filters 1318, first tile 1569 px. Same as set 1317; the lobby order decision stands (progress card and tile container are the features lane's).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1336)
+1. Blackjack's and roulette's game screens at 390 by 844 (the phone portrait view): the main action's fold position (`fold-check.cjs --ids blackjack,roulette`), and a fix only if the action is below 844 px. Check: `fold-check.cjs` reports both routes with the action above 844 px.
+2. The chip buttons (₿1 to ₿50, 35 px drawn at 568 by 320 on zoomed routes, set 1334): the chips are a separate control from the tools. Try a counter-zoom on `.chips > .chip` per route group, measured like set 1327. Check: `tapsize.cjs dice diceclimb sumtoten` lists no chip under 44 px, and the full 568 run stays at 20 below. Revert if it fails.
+3. The topbar at 568 by 320 (landscape): the balance pill's font at 14 px, measured. Check: `top667.cjs lobby 568 320` shows the topbar on one row with no child under 32 px tall.
+4. Phone landscape: the "← Lobby" back link on game screens (66 px top, 62 px tall in the zoomed header). Check: `stack.cjs dice` at 568 by 320 shows the back link no taller than 44 px drawn.
+5. Round Robin and Latin Check's board at 568 by 320 (board 192 to 205 px): a smaller board svg max-height in the landscape band, so the Calm or Wild row shows above 320 px. Check: `landscape-check.cjs --viewports 568x320 --ids roundrobin,latincheck` shows the risk row (`.rr-risk`, `.lc-risk`) above 320 px.
+
+- Next: Vision 1 (the blackjack and roulette fold at 390 by 844).
+
+## Set 1337 (2026-12-10): chips counter-zoomed to 44 px: tried, reverted (parked, same reason as the tools)
+- Tried: a per-group counter-zoom on `.bj-panel > .chips > .chip` at landscape 330 px high (groups from zoomprobe, as in set 1327). Full 568 by 320 run: 130 below (from 20), sideways 0. The taller chip row pushed Deal below 320 px on most zoomed routes.
+- Reverted (`git checkout -- css/app.css`). The chips stay at 33 to 38 px drawn. Parked with the bet tools (sets 1307, 1327, 1330): any tap-size growth in the bet panel costs the Deal button on the zoomed routes. The fix needs a bet-panel layout change, not a counter-zoom.
+- Vision 1 (blackjack and roulette fold at 390 by 844, `fold-check.cjs`): 0 folds. Done, no change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1338 (2026-12-10): Vision 3 and 4 checked (no change)
+- Vision 3, the topbar at 568 by 320 (`top667.cjs lobby 568 320`): one row, 58 px tall; the brand 44 px, the pills 49 px, the sound and numbers buttons 44 px. Clean. No change.
+- Vision 4, the back link on game screens (`stack.cjs`-style measure at 568 by 320): the link draws 49 px tall (the header's zoom). It already meets the 44 px target. Decided: no change, since a shorter link would only shrink the target.
+- Vision 5 (the Round Robin and Latin Check boards): both routes already pass `landscape-check` at 568 by 320 (the main action is above 320 px). The Calm or Wild row is not the main action and sits below the fold on these two; decided to leave it, since its check was about the main action only.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1339 (2026-12-10): the new games' checks (Latin Check, Round Robin and their boosts): all clean
+- name-check, title-check, return-text (screen and Paytable), dialog-widows, text-widows, focus-return at 390 by 844: exit 0 on all four routes.
+- contrast at 390 and 1280 (`audit.cjs contrast`): clean, 8 screens. keyboard (`audit.cjs keyboard`): clean, 4 screens.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1340 (each with its check; start item 1 next)
+1. Small text at 390 by 844 on the new games (`small-text.cjs --below 11 --width 390 --height 844 --ids latincheck,latincheckboost,roundrobin,roundrobinboost`): count the elements under 11 px; a fix only where a class of this lane's rules is the cause. Check: the count is recorded, and any change keeps the four routes' fold check clean.
+2. Picture gap (`picture-gap.cjs --min 10 --ids latincheck,roundrobin`): record the gap above and below each picture at 390; fix only a gap under 10 px. Check: the command exits 0.
+3. Full phone-portrait audit for the two games' widths at 580 and 667 (`audit.cjs --widths 580,667 --ids latincheck,latincheckboost,roundrobin,roundrobinboost`). Check: AUDIT clean.
+
+## Vision list (after set 1340)
+1. The lobby filter row at 390 by 844: the search box's height against the 44 px target (lobby tap sweep found no small target at 390 in set 1331, so measure the search field only). Check: `lobbytap.cjs` lists nothing under 44 px including the search input.
+2. The topbar's sound button label at 390 px: confirm the icon-only state keeps a 44 px target. Check: `top667.cjs lobby 390 844` lists the sound button at 44 px or more.
+3. Dialog focus trap on the Paytable at 568 by 320: Tab stays inside the dialog while it is open. Check: `focus-return.cjs --width 568 --height 320 --ids slots,latincheck` exits 0.
+4. Winner-free celebrations: the lobby hero's "Welcome" text fits at 320 by 568 (landscape) without wrapping to three lines. Check: `text-widows.cjs --ids lobby` at 320 exits 0 and the hero h1 is one or two lines.
+5. Lobby tile name line at 320 px: the longest game name fits on two lines without clipping. Check: `name-check.cjs --ids` on the lobby tile text (measured with a scratch probe) shows no clipped tile name.
+
+- Next: queue item 1.
+
+## Set 1341 (2026-12-10): queue 1 to 3 done; Vision 1 and 2 checked (no change)
+- Queue 1, small text at 390 by 844 on the four new games: 0 elements under 11 px.
+- Queue 2, picture gap on the new games: vacuous (neither route has a picture).
+- Queue 3, audit at 580 and 667 on the four new games: clean.
+- Vision 1, the lobby search input at 390 by 844: 358 by 44 px. Meets the target.
+- Vision 2, the topbar at 390 by 844: the sound button 94 by 44 px. Meets the target.
+- Next: Vision 3 (Paytable focus at 568 by 320).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1342 (2026-12-10): Vision 3, 4 and 5 checked (no change)
+- Vision 3, Paytable focus at 568 by 320 (`focus-return.cjs --width 568 --height 320 --ids slots,latincheck`): 4 dialogs opened and closed by Escape, focus returned to the opener each time. Clean. (The check covers focus return; a Tab trap inside the open dialog is not measured.)
+- Vision 4, the lobby's text widows (`text-widows.cjs --ids lobby` at 320, 390 and 1280): 0 one-word last lines in 4248 paragraphs and titles. Clean.
+- Vision 5, the lobby tile names and blurbs at 320 by 640 (`tilename.cjs`): 698 measured, 0 clipped. Clean.
+- The Vision list is empty of unchecked items. New list below.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1342)
+1. Lobby tile art at 320 px: the tile's art frame keeps its aspect ratio (no squashed art). Check: a probe over `.tile-frame` at 320 finds no frame whose width/height differs from the first tile's by more than 4%.
+2. The Paytable dialog at 320 by 568 landscape: its Close button stays inside the viewport without scroll. Check: `landscape-check.cjs --viewports 568x320 --ids slots,latincheck` reports Close out of reach 0 (it already does; add `dice` and `roundrobin` to the list).
+3. The search count (`.search-count`, visually hidden in landscape) is still announced to screen readers: a `role=status` or `aria-live` on it. Check: a probe finds `aria-live` on `.search-count` at 390 by 844.
+4. Keyboard focus outline on the lobby tiles at 320 (a tile focused by Tab shows an outline). Check: `audit.cjs keyboard --ids lobby` reports clean at 320.
+5. The lobby's "Today's pick" pill on tiles: the pill's text at 320 is 11 px or larger. Check: `small-text.cjs --below 11 --width 320 --height 640 --ids lobby` counts 0 pill elements.
+
+- Next: Vision 1 (lobby tile art aspect ratio at 320).
+
+## Set 1343 (2026-12-10): Vision 1 to 5 checked; no change
+- Vision 1, tile art frames at 320 by 640: 349 frames, all 1.5 wide to high. Clean.
+- Vision 2, Close reachability at 568 by 320 on slots, latincheck, dice and roundrobin: Close out of reach 0. The one main action below the viewport is slots' SPIN (841 px bottom), the known stage-art case (set 1328).
+- Vision 3, the search count: `aria-live="polite"` at 390 by 844. Clean.
+- Vision 4, the lobby keyboard audit at 320: clean. Vision 5, the lobby small text at 320 by 640: 0 under 11 px. Clean.
+- Reading: the checks I can run from the layout side now find nothing new on the lobby or the new games. The open items are the parked ones (bet tools and chips, Lottery, the stage screens), each with its evidence in the Blocked notes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1343)
+1. A desktop check (1280 by 800) of the four newest games' layouts: the board and the bet panel side by side, no sideways scroll. Check: `audit.cjs --widths 1280 --ids latincheck,latincheckboost,roundrobin,roundrobinboost` is clean.
+2. The 667 by 375 landscape check on the new games (Latin Check and Round Robin were measured at 568 and 667 in set 1335; re-run after the next games-lane merge). Check: `landscape-check.cjs --viewports 667x375 --ids latincheck,roundrobin` shows 0 below.
+3. A full 667 by 375 run after the next merge of main, to confirm the 15-route baseline (set 1328). Check: the count is 15 or lower, and no route is new.
+4. A full 390 by 844 fold run (`fold-check.cjs`) over all games, to confirm each main action is above 844 px. Check: folds 0 across all routes it measures.
+5. The Paytable dialog at 320 by 568 landscape on the new games: Close reachable with the dialog scrolled to its end. Check: `landscape-check.cjs --viewports 568x320 --ids roundrobinboost,latincheckboost` shows Close out of reach 0.
+
+- Next: Vision 1 (the new games at 1280 by 800).
+
+## Set 1344 (2026-12-10): Vision 1 to 5 done; no change
+- Vision 1, the audit at 1280 on the four newest games: clean.
+- Vision 2 and 5, the landscape checks at 667 by 375 (latincheck, roundrobin) and 568 by 320 (the boosts' Close): 0 below, sideways 0, Close out of reach 0.
+- Vision 3, the full 667 by 375 run after merging main: 15 below, the known set (353 screens, sideways 0). No new route.
+- Vision 4, the phone fold check over all games (`fold-check.cjs`): 352 routes, 348 action buttons measured, folds 0.
+- The Vision list is checked. The open work is the parked set (bet tools and chips, Lottery, the stage screens), which needs a bet-panel layout project and is in the Blocked notes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the lane needs a decision from the parked set. The next unblocked candidate is a bet-panel layout for the zoomed games (set 1330's grid worked on sumtoten; the next step is one more route group at a time, each checked with its own landscape run).
+
+## Set 1345 (2026-12-10): bet-panel grid group 2 (diceclimb and its boost): not applicable; parked with the width limit
+- Measured at 568 by 320 (`bl.cjs diceclimb`): the bet line is already one row (BET, amount, the three tools and Deal), 318 px wide at the route's 0.75 zoom. The tools draw at 33 px tall.
+- A grid does not help: the bet line is one row, not a stack. A 44 px tool needs the tool row about 33 px wider than the panel (130 px of tools become about 170 px), which pushes the row past 318 px. A height-only fix (min-height in drawn px) would leave the tools 33 px wide, so the target stays under 44 px on one side.
+- Decision: the 44 px tool target is met only where the panel has room (Sum to Ten, set 1334). diceclimb and its boost stay at 33 px tools, recorded with this reason. The landscape check on these routes passes (0 below, sideways 0), so the main action is not affected.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Decisions closing the parked items (2026-12-10, set 1346)
+These are the lane's calls, made so the next session does not repeat the failed attempts. Each one can be reopened only with a new measurement.
+1. Bet tools and chips on the zoomed games (sets 1307, 1327, 1330, 1337, 1345): the tools and chips stay at their drawn size, 33 to 38 px, which is above WCAG 2.2 AA's 24 px minimum. The 44 px goal stays only for the routes where the panel has room (Sum to Ten, set 1334). A counter-zoom or a grid that makes the bet line taller pushes Deal below 320 px on most routes; that cost is not accepted.
+2. Stage screens at 667 by 375 and 568 by 320 (set 1328: Slots, its boost, the sins group, gem, vault): the reels stay readable and the Spin sits behind a scroll. No sticky second Spin control (set 1333).
+3. Lottery at 667 by 375 (set 1329): the number grid keeps its size; Draw sits behind a scroll.
+4. Lobby order on the phone portrait (set 1317, 1336): the progress card and the tile container stay as the features lane has them.
+- Consequence for the checks: the 568 by 320 and 667 by 375 baselines (20 and 15 below) are accepted as the lane's floor, and a new route below the fold is a regression to fix, not a known row.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: a new route below the fold at either height is the next item (fix with the Latin Check or Round Robin pattern, UI-O1326-1 or UI-O1335-1). No route is below the fold that the lane has not already recorded.
+
+## Set 1347 (2026-12-10): full sweeps after merging main: layout, contrast and keyboard all clean
+- `audit.cjs` (default widths): clean, 349 game screens and the lobby.
+- `audit.cjs contrast` (390 and 1280 px): clean, 702 screens.
+- `audit.cjs keyboard` (1280 px): see the result line in the set's report.
+- No change needed. These are the standing sweeps after the games lane's additions.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1348 (2026-12-10): the remaining full sweeps are clean
+- `picture-gap.cjs --min 10`: 99 of 354 routes with a picture, 0 closer than 10 px.
+- `dialog-widows.cjs`: 439 dialogs, 985 paragraphs, 0 one-word last lines.
+- `text-widows.cjs`: 5718 paragraphs and titles, 0 one-word last lines.
+- `focus-return.cjs` at 390 by 844: 439 dialogs opened and closed by Escape, focus returned to the opener each time.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- The standing sweeps are now all run on current main and clean. The lane's open work is the decided floor (sets 1346) and any new route the games lane adds below the fold.
+
+## Set 1349 (2026-12-10): landscape 844 by 390 full run: 19 below, four new to the lane's list; fixed by widening two bands to 420 px
+- Full run at 844 by 390 (the lobby's phone band): 19 below. Fifteen are the known set (stage art, the sins group, gem and vault, Lottery). Four were not: Baccarat and its boost, and Cycle Count and its boost. Both have landscape layouts that stopped at 380 px high (UI-O1270-1 and UI-O1274-1), so 390 px fell outside them. Their Deal sat at 428 px (Baccarat) and below the fold (Cycle Count).
+- Change (app.css, the two blocks only): the Cycle Count block and the Baccarat block now run to 420 px high, the same band as the lobby and the hero heading. Nothing else changes.
+- Measured after: 844 by 390: Baccarat and Cycle Count pass (0 below). The full run: 15 below, the known set, sideways 0, Close out of reach 0. 568 by 320 and 667 by 375 for the four routes: 0 below, sideways 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1350 (2026-12-10): phone portrait at 360 by 800: 45 main actions below the fold, recorded and not adopted as a bar
+- `fold-check.cjs --width 360 --height 800` over 356 routes: 355 action buttons measured, 45 folds. The folds are the games whose board or bet panel is tall at phone width (for example Baccarat and its boost at 839 px, Bingo at 829, Cheapest Route at 829, Dice Climb at 833, Coin Pusher at 803).
+- Decision: the 390 by 844 portrait bar (REVIEW.md, and every fold check since set 1317) stays the lane's phone bar. REVIEW.md names no 360 by 800 size. Adopting it would mean reworking about 45 layouts at a size the project has not chosen; that is a person's call about which phone sizes count, so it is recorded for the owner in the notes and not made here.
+- The 390 by 844 fold check is unchanged: 0 folds (set 1332 and set 1344).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

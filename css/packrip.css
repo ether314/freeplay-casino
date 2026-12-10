@@ -226,6 +226,16 @@
 /* glitter: a fine speck-and-sparkle tile (assets/packrip/foil-glitter.webp, tools/assets/packrip/glitter.py) screened over the picture of epic and legend cards; it slides with the tilt and twinkles */
 .r-epic .pr-art::after, .r-legend .pr-art::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: url('../assets/packrip/foil-glitter.webp') calc(var(--mx, 50%) * 1.6) calc(var(--my, 50%) * 1.6) / 64% auto repeat; mix-blend-mode: screen; opacity: 0.5; animation: pr-glit 2.6s ease-in-out infinite; }
 .r-legend .pr-art::after { background-size: 52% auto; opacity: 0.7; animation-duration: 2s; }
+/* round 30: each set's glitter carries a few larger shapes of its own (assets/packrip/<set>/foil-glitter.webp, glitter.py with a kind); Glowfen keeps the shared tile above. Only the image changes: size, tilt, opacity and twinkle come from the rules above */
+.pr-face[data-set='starfall'].r-epic .pr-art::after, .pr-face[data-set='starfall'].r-legend .pr-art::after { background-image: url('../assets/packrip/starfall/foil-glitter.webp'); }
+.pr-face[data-set='frostveil'].r-epic .pr-art::after, .pr-face[data-set='frostveil'].r-legend .pr-art::after { background-image: url('../assets/packrip/frostveil/foil-glitter.webp'); }
+.pr-face[data-set='tidepool'].r-epic .pr-art::after, .pr-face[data-set='tidepool'].r-legend .pr-art::after { background-image: url('../assets/packrip/tidepool/foil-glitter.webp'); }
+.pr-face[data-set='cindervale'].r-epic .pr-art::after, .pr-face[data-set='cindervale'].r-legend .pr-art::after { background-image: url('../assets/packrip/cindervale/foil-glitter.webp'); }
+.pr-face[data-set='cloudreach'].r-epic .pr-art::after, .pr-face[data-set='cloudreach'].r-legend .pr-art::after { background-image: url('../assets/packrip/cloudreach/foil-glitter.webp'); }
+.pr-face[data-set='gearwick'].r-epic .pr-art::after, .pr-face[data-set='gearwick'].r-legend .pr-art::after { background-image: url('../assets/packrip/gearwick/foil-glitter.webp'); }
+.pr-face[data-set='sandmere'].r-epic .pr-art::after, .pr-face[data-set='sandmere'].r-legend .pr-art::after { background-image: url('../assets/packrip/sandmere/foil-glitter.webp'); }
+.pr-face[data-set='gloomwood'].r-epic .pr-art::after, .pr-face[data-set='gloomwood'].r-legend .pr-art::after { background-image: url('../assets/packrip/gloomwood/foil-glitter.webp'); }
+.pr-face[data-set='dawnpetal'].r-epic .pr-art::after, .pr-face[data-set='dawnpetal'].r-legend .pr-art::after { background-image: url('../assets/packrip/dawnpetal/foil-glitter.webp'); }
 @keyframes pr-glit { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.85; } }
 /* the Mythic holo seal: a round foil stamp in the picture's lower left corner (tools/assets/packrip/stamp.py), its colors slowly turning */
 .r-mythic .pr-art::after { content: ''; position: absolute; left: 3.4%; bottom: 3%; width: 17.5%; aspect-ratio: 1; pointer-events: none; background: url('../assets/packrip/foil-stamp.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)); animation: pr-seal 5.5s ease-in-out infinite; }

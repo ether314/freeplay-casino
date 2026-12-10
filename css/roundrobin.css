@@ -1,0 +1,26 @@
+/* Round Robin (games lane): five players on a ring, an arrow for each match from the winner to the loser, a win count beside each player. */
+.roundrobin { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.roundrobin .game-head { width: 100%; }
+.rr-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.rr-svg { display: block; width: 100%; height: auto; }
+.rr-match { stroke: rgba(255, 255, 255, 0.4); stroke-width: 2; stroke-linecap: round; }
+.rr-arrow { fill: #fff; }
+.rr-player circle { stroke: #1b1230; stroke-width: 2.5; }
+.rr-player text { fill: #1b1230; font-family: var(--display); font-size: 18px; font-weight: 800; }
+.rr-player.lead circle { stroke: #fff; stroke-width: 3.5; }
+.rr-wins { fill: var(--text); font-size: 13px; font-weight: 800; }
+.rr-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
+.rr-risk { display: flex; gap: 8px; justify-content: center; }
+.rr-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.rr-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.rr-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .roundrobin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .roundrobin .game-head { grid-column: 1 / -1; }
+  .roundrobin .rr-board { grid-column: 1; grid-row: 2 / span 3; }
+  .roundrobin .rr-svg { max-height: 180px; }
+  .roundrobin .dice-message, .roundrobin .bj-panel, .roundrobin .hint { grid-column: 2; width: 100%; margin: 0; }
+  .roundrobin .hint { display: none; }
+  .roundrobin .rr-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .roundrobin .bj-panel { gap: 6px; }
+}

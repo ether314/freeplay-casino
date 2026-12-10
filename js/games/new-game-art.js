@@ -28,7 +28,7 @@ export const artCheapestRoute = () => {
   const tone = ['#d9f5e4', '#fff0c4', '#ffd7c4'];
   const cells = [];
   tolls.forEach((t, i) => {
-    const x = 30 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 40;
+    const x = 30 + (i % 3) * 46, y = 30 + Math.floor(i / 3) * 40; // 16 units lower: the BOOSTED and NEW badges cover the old top row
     cells.push(el('rect', { x, y, width: 40, height: 34, rx: 7, fill: tone[t - 1], stroke: path.has(i) ? GOLD : 'none', 'stroke-width': 4 }));
     const text = el('text', { x: x + 20, y: y + 24, 'text-anchor': 'middle', fill: INK, 'font-size': 20, 'font-weight': 800 });
     text.textContent = String(t);
@@ -223,13 +223,396 @@ export const artLatinCheck = () => {
   const grid = [0, 1, 2, 1, 1, 0, 2, 0, 1];
   const out = [];
   grid.forEach((v, i) => {
-    const x = 30 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
-    out.push(el('rect', { x, y, width: 40, height: 40, rx: 8, fill: [PINK, SKY, TEAL][v], stroke: INK, 'stroke-width': 2 }));
-    const t = el('text', { x: x + 20, y: y + 28, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
+    const x = 30 + (i % 3) * 46, y = 32 + Math.floor(i / 3) * 40; // rows start lower and sit closer: the BOOSTED badge covered the top row
+    out.push(el('rect', { x, y, width: 40, height: 36, rx: 8, fill: [PINK, SKY, TEAL][v], stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x: x + 20, y: y + 25, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
     t.textContent = String(v + 1);
     out.push(t);
   });
-  out.push(el('rect', { x: 26, y: 10, width: 140, height: 48, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
-  out.push(el('rect', { x: 118, y: 10, width: 48, height: 140, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
+  out.push(el('rect', { x: 26, y: 28, width: 140, height: 44, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
+  out.push(el('rect', { x: 118, y: 28, width: 48, height: 120, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
   return frame('latin', ...out);
+};
+
+export const artBalanceBeam = () => {
+  // a seesaw: the beam tilts with its left end low, four chips on the low side and two on the high side
+  const chip = (x, y, fill) => el('circle', { cx: x, cy: y, r: 8, fill, stroke: INK, 'stroke-width': 2 });
+  return frame('balance',
+    el('polygon', { points: '100,66 88,118 112,118', fill: '#d9c7ff' }),
+    el('line', { x1: 40, y1: 80, x2: 160, y2: 50, stroke: GOLD, 'stroke-width': 8, 'stroke-linecap': 'round' }),
+    el('rect', { x: 60, y: 116, width: 80, height: 6, rx: 3, fill: '#d9c7ff' }),
+    chip(44, 66, PINK), chip(56, 66, TEAL), chip(44, 54, SKY), chip(56, 54, PINK),
+    chip(146, 40, TEAL), chip(158, 40, SKY));
+};
+
+export const artBracket = () => {
+  // eight seeds drawn at the bottom and knocked out pair by pair up to a champion at the top of a knockout tree
+  const seeds = [GOLD, TEAL, SKY, PINK, PEACH, TEAL, SKY, GOLD];
+  const lines = [];
+  const all = [];
+  let nodes = seeds.map((fill, i) => ({ x: 26 + i * 22, y: 124, fill }));
+  all.push(...nodes);
+  while (nodes.length > 1) {
+    const next = [];
+    for (let k = 0; k < nodes.length; k += 2) {
+      const a = nodes[k], b = nodes[k + 1];
+      const ny = a.y - 26;
+      lines.push(el('polyline', { points: `${a.x},${a.y - 7} ${a.x},${ny} ${b.x},${ny} ${b.x},${b.y - 7}`, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      const parent = { x: (a.x + b.x) / 2, y: ny, fill: '#d9c7ff' };
+      next.push(parent);
+      all.push(parent);
+    }
+    nodes = next;
+  }
+  all[all.length - 1].fill = GOLD;
+  const dots = all.map((n) => el('circle', { cx: n.x, cy: n.y, r: n.y === 20 ? 10 : 6, fill: n.fill, stroke: INK, 'stroke-width': 2 }));
+  return frame('bracket', ...lines, ...dots);
+};
+
+export const artCycleCount = () => {
+  // five tiles on a ring, joined by a dashed loop: the tiles are followed round the cycles
+  const cx = 100, cy = 76, R = 44;
+  const out = [el('circle', { cx, cy, r: R, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 3, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round' })];
+  const cols = [GOLD, TEAL, SKY, PINK, PEACH];
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+    const x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+    out.push(el('rect', { x: x - 12, y: y - 12, width: 24, height: 24, rx: 6, fill: cols[i], stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x, y: y + 6, 'text-anchor': 'middle', fill: INK, 'font-size': 16, 'font-weight': 800 });
+    t.textContent = String(i + 1);
+    out.push(t);
+  }
+  return frame('cycle', ...out);
+};
+
+export const artTangle = () => {
+  // five tiles at the top, the same five shuffled at the bottom, joined by strings that cross each other
+  const xs = [34, 67, 100, 133, 166];
+  const perm = [3, 0, 4, 1, 2];
+  const cols = [GOLD, TEAL, SKY, PINK, PEACH];
+  const out = [];
+  perm.forEach((to, i) => out.push(el('line', { x1: xs[i], y1: 36, x2: xs[to], y2: 114, stroke: '#d9c7ff', 'stroke-width': 3, 'stroke-linecap': 'round' })));
+  xs.forEach((x, i) => {
+    out.push(el('circle', { cx: x, cy: 36, r: 9, fill: cols[i], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('circle', { cx: x, cy: 114, r: 9, fill: cols[perm.indexOf(i)], stroke: INK, 'stroke-width': 2 }));
+  });
+  return frame('tangle', ...out);
+};
+
+export const artZigzag = () => {
+  // six bars joined into one path that zigs and zags: each turn is a dot, so the picture shows the count of turns
+  const pts = [0, 1, 2, 3, 4, 5].map((i) => [30 + i * 26, i % 2 ? 110 : 40]);
+  const out = [el('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: GOLD, 'stroke-width': 6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })];
+  pts.forEach(([x, y], i) => out.push(el('circle', { cx: x, cy: y, r: 6, fill: [PINK, TEAL, SKY][i % 3], stroke: INK, 'stroke-width': 2 })));
+  return frame('zigzag', ...out);
+};
+
+export const artGapFill = () => {
+  // a number line of nine slots: three numbers are placed, the empty slots between them are the gaps
+  const placed = { 1: GOLD, 4: TEAL, 8: PINK };
+  const out = [];
+  for (let i = 0; i < 9; i++) {
+    const x = 22 + i * 19.5, y = 60;
+    if (placed[i] !== undefined) {
+      out.push(el('rect', { x, y, width: 16, height: 26, rx: 4, fill: placed[i], stroke: INK, 'stroke-width': 2 }));
+      const t = el('text', { x: x + 8, y: y + 19, 'text-anchor': 'middle', fill: INK, 'font-size': 15, 'font-weight': 800 });
+      t.textContent = String(i + 1);
+      out.push(t);
+    } else {
+      out.push(el('rect', { x, y, width: 16, height: 26, rx: 4, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-dasharray': '3 3' }));
+    }
+  }
+  out.push(el('line', { x1: 22, y1: 98, x2: 178, y2: 98, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('gapfill', ...out);
+};
+
+export const artColorRuns = () => {
+  // seven gems in a row, grouped into runs of one colour: a bar under each run, so the picture shows the runs
+  const cols = [PINK, PINK, TEAL, GOLD, GOLD, GOLD, SKY];
+  const out = [];
+  cols.forEach((c, i) => out.push(el('circle', { cx: 32 + i * 27, cy: 66, r: 11, fill: c, stroke: INK, 'stroke-width': 2 })));
+  [[0, 1], [2, 2], [3, 5], [6, 6]].forEach(([a, b]) => {
+    out.push(el('line', { x1: 32 + a * 27 - 9, y1: 96, x2: 32 + b * 27 + 9, y2: 96, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  });
+  return frame('colorruns', ...out);
+};
+
+export const artClusterPop = () => {
+  // a 3 by 3 grid of gems: the touching group of gold gems is ringed, the others are mixed colours
+  const grid = [[GOLD, GOLD, TEAL], [SKY, GOLD, PINK], [TEAL, SKY, PINK]];
+  const cluster = new Set(['0,0', '0,1', '1,1']);
+  const out = [];
+  grid.forEach((row, r) => row.forEach((c, k) => {
+    const x = 70 + k * 30, y = 30 + r * 30;
+    if (cluster.has(`${r},${k}`)) out.push(el('circle', { cx: x, cy: y, r: 16, fill: GOLD, opacity: 0.35 }));
+  }));
+  grid.forEach((row, r) => row.forEach((c, k) => {
+    out.push(el('circle', { cx: 70 + k * 30, cy: 30 + r * 30, r: 11, fill: c, stroke: INK, 'stroke-width': 2 }));
+  }));
+  return frame('clusterpop', ...out);
+};
+
+export const artDiceRace = () => {
+  // two dice on a race track: each die stands on its own lane, and a chequered line marks the finish
+  const pipsFor = { 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]], 3: [[-5, -5], [0, 0], [5, 5]] };
+  const die = (cx, cy, face, fill) => {
+    const out = [el('rect', { x: cx - 16, y: cy - 16, width: 32, height: 32, rx: 6, fill, stroke: INK, 'stroke-width': 2 })];
+    pipsFor[face].forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: cy + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [];
+  out.push(el('line', { x1: 24, y1: 84, x2: 170, y2: 84, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  out.push(el('line', { x1: 24, y1: 116, x2: 170, y2: 116, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  for (let i = 0; i < 4; i++) out.push(el('rect', { x: 170, y: 84 + i * 8, width: 8, height: 8, fill: i % 2 ? '#ffffff' : INK }));
+  out.push(...die(74, 60, 5, TEAL));
+  out.push(...die(128, 60, 3, PINK));
+  return frame('diceRace', ...out);
+};
+
+export const artSicBo = () => {
+  // three dice tumbling in a dark bowl: the bowl is drawn first, the dice sit over its rim
+  const PIPS = { 3: [[-5, -5], [0, 0], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]] };
+  const die = (cx, cy, face, fill, rot) => {
+    const g = [el('rect', { x: cx - 15, y: cy - 15, width: 30, height: 30, rx: 6, fill, stroke: INK, 'stroke-width': 2, transform: `rotate(${rot} ${cx} ${cy})` })];
+    PIPS[face].forEach(([dx, dy]) => g.push(el('circle', { cx: cx + dx * 1.5, cy: cy + dy * 1.5, r: 2.5, fill: INK, transform: `rotate(${rot} ${cx} ${cy})` })));
+    return g;
+  };
+  const out = [el('path', { d: 'M40 58 Q100 150 160 58 Z', fill: '#2a1648', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' })];
+  out.push(...die(70, 50, 5, TEAL, -14), ...die(100, 40, 3, GOLD, 6), ...die(130, 52, 4, PINK, -6));
+  out.push(el('path', { d: 'M40 58 Q100 150 160 58', fill: 'none', stroke: GOLD, 'stroke-width': 2.5 }));
+  return frame('sicbo', ...out);
+};
+
+export const artDominoChain = () => {
+  // three dominoes in a chain on an oval gold ring: each domino is two halves with spots
+  const SPOTS = { 0: [], 1: [[0, 0]], 2: [[-4, -4], [4, 4]], 3: [[-4, -4], [0, 0], [4, 4]], 4: [[-4, -4], [4, -4], [-4, 4], [4, 4]], 5: [[-4, -4], [4, -4], [0, 0], [-4, 4], [4, 4]], 6: [[-4, -4], [4, -4], [-4, 0], [4, 0], [-4, 4], [4, 4]] };
+  const half = (cx, cy, n) => SPOTS[n].map(([dx, dy]) => el('circle', { cx: cx + dx, cy: cy + dy, r: 2.2, fill: INK }));
+  const domino = (x, y, a, b) => [
+    el('rect', { x, y, width: 40, height: 22, rx: 5, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }),
+    el('line', { x1: x + 20, y1: y + 2, x2: x + 20, y2: y + 20, stroke: INK, 'stroke-width': 1.5 }),
+    ...half(x + 10, y + 11, a), ...half(x + 30, y + 11, b),
+  ];
+  const out = [el('ellipse', { cx: 100, cy: 92, rx: 82, ry: 30, fill: 'none', stroke: GOLD, 'stroke-width': 4 })];
+  out.push(...domino(36, 66, 6, 3), ...domino(80, 60, 5, 2), ...domino(124, 66, 4, 4));
+  return frame('dominochain', ...out);
+};
+
+export const artTileFlip = () => {
+  // eight tiles in two rows of four: three are flipped face up, two of them a matching pair, the rest stay face down
+  const out = [];
+  for (let i = 0; i < 8; i++) {
+    const x = 34 + (i % 4) * 36, y = 40 + Math.floor(i / 4) * 40;
+    const up = i === 1 ? PINK : i === 2 ? TEAL : i === 5 ? PINK : null;
+    if (up) {
+      out.push(el('rect', { x, y, width: 30, height: 32, rx: 6, fill: up, stroke: INK, 'stroke-width': 2 }));
+      out.push(el('circle', { cx: x + 15, cy: y + 16, r: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 1.5 }));
+    } else {
+      out.push(el('rect', { x, y, width: 30, height: 32, rx: 6, fill: '#3b2a5e', stroke: GOLD, 'stroke-width': 2 }));
+    }
+  }
+  return frame('tileflip', ...out);
+};
+
+export const artMultiplierDuo = () => {
+  // a prize card and a multiplier card side by side: the prize is a gold star, the multiplier reads ×4
+  const out = [
+    el('rect', { x: 52, y: 40, width: 44, height: 64, rx: 7, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2, transform: 'rotate(-8 74 72)' }),
+    el('rect', { x: 104, y: 40, width: 44, height: 64, rx: 7, fill: GOLD, stroke: INK, 'stroke-width': 2, transform: 'rotate(8 126 72)' }),
+    el('circle', { cx: 74, cy: 72, r: 9, fill: PINK, stroke: INK, 'stroke-width': 1.5, transform: 'rotate(-8 74 72)' }),
+  ];
+  const mult = el('text', { x: 126, y: 80, 'text-anchor': 'middle', fill: INK, 'font-size': 18, 'font-weight': 800, transform: 'rotate(8 126 72)' });
+  mult.textContent = '×4';
+  out.push(mult);
+  return frame('multiplierduo', ...out);
+};
+
+export const artVaultKey = () => {
+  // a vault door with six spokes and a hub, and a small key beside it: find the key, then pick a door
+  const C = [96, 76];
+  const out = [el('circle', { cx: C[0], cy: C[1], r: 38, fill: '#3b2a5e', stroke: GOLD, 'stroke-width': 5 })];
+  for (let i = 0; i < 6; i++) {
+    const a = (i * 60 * Math.PI) / 180;
+    out.push(el('line', { x1: C[0], y1: C[1], x2: C[0] + 26 * Math.cos(a), y2: C[1] + 26 * Math.sin(a), stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  }
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 7, fill: GOLD, stroke: INK, 'stroke-width': 1.5 }));
+  out.push(el('circle', { cx: 156, cy: 110, r: 7, fill: 'none', stroke: GOLD, 'stroke-width': 3 }));
+  out.push(el('line', { x1: 163, y1: 110, x2: 180, y2: 110, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  out.push(el('line', { x1: 176, y1: 110, x2: 176, y2: 117, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('vaultkey', ...out);
+};
+
+export const artStarPair = () => {
+  // ten tiles in two rows of five, two of them gold stars (the pair), the rest face down
+  const star = (cx, cy) => {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? 3.2 : 7, a = (i * 36 - 90) * Math.PI / 180;
+      pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+    }
+    return el('polygon', { points: pts.join(' '), fill: INK, stroke: INK, 'stroke-width': 1 });
+  };
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    const x = 32 + (i % 5) * 28, y = 46 + Math.floor(i / 5) * 32;
+    const isStar = i === 1 || i === 7;
+    out.push(el('rect', { x, y, width: 22, height: 26, rx: 5, fill: isStar ? GOLD : '#3b2a5e', stroke: isStar ? INK : GOLD, 'stroke-width': 2 }));
+    if (isStar) out.push(star(x + 11, y + 13));
+  }
+  return frame('starpair', ...out);
+};
+
+export const artNewHigh = () => {
+  // three dice set the high, and a fourth die waits below in a dashed outline: it is the one that must beat the high
+  const PIPS = { 2: [[-5, -5], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]], 6: [[-5, -5], [5, -5], [-5, 0], [5, 0], [-5, 5], [5, 5]] };
+  const die = (cx, cy, face, fill) => {
+    const out = [el('rect', { x: cx - 15, y: cy - 15, width: 30, height: 30, rx: 6, fill, stroke: INK, 'stroke-width': 2 })];
+    PIPS[face].forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.5, cy: cy + dy * 1.5, r: 2.5, fill: INK })));
+    return out;
+  };
+  const out = [...die(64, 56, 2, TEAL), ...die(100, 50, 5, GOLD), ...die(136, 56, 4, PINK)];
+  out.push(el('rect', { x: 84, y: 102, width: 32, height: 32, rx: 6, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+  const q = el('text', { x: 100, y: 124, 'text-anchor': 'middle', fill: '#d9c7ff', 'font-size': 20, 'font-weight': 800 });
+  q.textContent = '?';
+  out.push(q);
+  return frame('newhigh', ...out);
+};
+
+export const artPickThreeOfTen = () => {
+  // ten cells in two rows of five; three are picked and lit green, the rest stay grey
+  const picked = new Set([1, 4, 7]);
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    const x = 36 + (i % 5) * 26, y = 54 + Math.floor(i / 5) * 30;
+    out.push(el('rect', { x, y, width: 20, height: 22, rx: 5, fill: picked.has(i) ? '#22d283' : '#8a8a96', stroke: INK, 'stroke-width': 1.5 }));
+  }
+  return frame('pickthreeoften', ...out);
+};
+
+export const artTriplePick = () => {
+  // three dice all showing the chosen face, a three, with a gold ring marking that face as the pick
+  const PIPS = [[-5, -5], [0, 0], [5, 5]];
+  const die = (cx, cy) => {
+    const out = [el('rect', { x: cx - 16, y: cy - 16, width: 32, height: 32, rx: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 })];
+    PIPS.forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: cy + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [el('circle', { cx: 100, cy: 80, r: 60, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-dasharray': '4 5' })];
+  out.push(...die(66, 76), ...die(100, 76), ...die(134, 76));
+  return frame('triplepick', ...out);
+};
+
+export const artOrbitMatch = () => {
+  // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
+  const C = [100, 76];
+  const at = (r, deg) => [C[0] + r * Math.cos((deg * Math.PI) / 180), C[1] + r * Math.sin((deg * Math.PI) / 180)];
+  const out = [];
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 50, fill: 'none', stroke: GOLD, 'stroke-width': 3 }));
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 28, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-dasharray': '4 4' }));
+  const outer = [PINK, TEAL, GOLD, SKY, PINK, TEAL];
+  outer.forEach((c, i) => { const [x, y] = at(50, i * 60 - 90); out.push(el('circle', { cx: x, cy: y, r: 8, fill: c, stroke: INK, 'stroke-width': 2 })); });
+  const inner = [TEAL, SKY, PINK, GOLD, TEAL, SKY];
+  inner.forEach((c, i) => { const [x, y] = at(28, i * 60 - 60); out.push(el('circle', { cx: x, cy: y, r: 6, fill: c, stroke: INK, 'stroke-width': 2 })); });
+  const [mx, my] = at(50, -90);
+  out.push(el('circle', { cx: mx, cy: my, r: 12, fill: 'none', stroke: '#ffffff', 'stroke-width': 2.5 }));
+  return frame('orbitmatch', ...out);
+};
+
+export const artRingEcho = () => {
+  // a ring of twelve segments in two alternating colours, with one segment lit and its two neighbours echoing it
+  const C = [100, 76], R = 52, r = 24;
+  const at = (rad, deg) => [C[0] + rad * Math.sin((deg * Math.PI) / 180), C[1] - rad * Math.cos((deg * Math.PI) / 180)];
+  const out = [];
+  for (let i = 0; i < 12; i++) {
+    const a0 = i * 30, a1 = (i + 1) * 30;
+    const [x0, y0] = at(R, a0), [x1, y1] = at(R, a1), [x2, y2] = at(r, a1), [x3, y3] = at(r, a0);
+    const lit = i === 3 ? GOLD : i === 2 || i === 4 ? '#ffe9a8' : i % 2 ? PINK : TEAL;
+    out.push(el('path', { d: `M${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 0 0 ${x3},${y3} Z`, fill: lit, stroke: INK, 'stroke-width': 1.5 }));
+  }
+  return frame('ringecho', ...out);
+};
+
+export const artTopDie = () => {
+  // three dice in a row; the highest face (a six) is lit gold, so the picture shows which die is the top one
+  const PIPS = { 2: [[-5, -5], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 6: [[-5, -5], [5, -5], [-5, 0], [5, 0], [-5, 5], [5, 5]] };
+  const die = (cx, face, fill, lit) => {
+    const out = [];
+    if (lit) out.push(el('rect', { x: cx - 21, y: 39, width: 42, height: 42, rx: 9, fill: GOLD, opacity: 0.45 }));
+    out.push(el('rect', { x: cx - 16, y: 44, width: 32, height: 32, rx: 6, fill, stroke: INK, 'stroke-width': 2 }));
+    PIPS[face].forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: 60 + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [...die(62, 2, TEAL, false), ...die(100, 6, GOLD, true), ...die(138, 4, PINK, false)];
+  return frame('topdie', ...out);
+};
+
+export const artCompassPick = () => {
+  // a four-segment compass disc with a gold needle that has landed on one direction
+  const C = [100, 76], R = 54;
+  const at = (deg, r) => [C[0] + r * Math.sin((deg * Math.PI) / 180), C[1] - r * Math.cos((deg * Math.PI) / 180)];
+  const cols = [PINK, TEAL, GOLD, '#7b3fe4'];
+  const out = [];
+  cols.forEach((c, i) => {
+    const [x0, y0] = at(i * 90, R), [x1, y1] = at((i + 1) * 90, R);
+    out.push(el('path', { d: `M${C[0]},${C[1]} L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z`, fill: c, stroke: INK, 'stroke-width': 2 }));
+  });
+  const [tx, ty] = at(35, 46), [bx1, by1] = at(35 - 90, 6), [bx2, by2] = at(35 + 90, 6);
+  out.push(el('polygon', { points: `${tx},${ty} ${C[0] + bx1 - C[0]},${by1} ${bx2},${by2}`, fill: INK, stroke: INK, 'stroke-width': 1 }));
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('compasspick', ...out);
+};
+
+export const artRoundRobin = () => {
+  // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
+  const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
+  const beats = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3], [2, 4], [3, 4], [3, 0], [4, 0], [4, 1]];
+  const out = [];
+  beats.forEach(([a, b]) => {
+    const [x1, y1] = P(a), [x2, y2] = P(b);
+    out.push(el('line', { x1, y1, x2, y2, stroke: 'rgba(255,255,255,0.5)', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+    out.push(el('polygon', { points: `${mx + ux * 7},${my + uy * 7} ${mx - ux * 5 - uy * 6},${my - uy * 5 + ux * 6} ${mx - ux * 5 + uy * 6},${my - uy * 5 - ux * 6}`, fill: '#fff' }));
+  });
+  for (let p = 0; p < 5; p++) {
+    const [x, y] = P(p);
+    out.push(el('circle', { cx: x, cy: y, r: 11, fill: p === 0 || p === 3 ? GOLD : [TEAL, PINK, SKY, PEACH, TEAL][p], stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x, y: y + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 });
+    t.textContent = 'ABCDE'[p];
+    out.push(t);
+  }
+  return frame('robin', ...out);
+};
+
+export const artCodeBreaker = () => {
+  // a secret row (hidden, with one peg revealed) over a guess row, with a black and a white mark beside the guess
+  const cols = [PINK, SKY, TEAL];
+  const out = [];
+  [[16, [0, 1, 2], true], [78, [0, 2, 1], false]].forEach(([y, row, hidden]) => {
+    row.forEach((c, i) => {
+      const x = 22 + i * 52;
+      out.push(el('rect', { x, y, width: 44, height: 44, rx: 10, fill: hidden && i > 0 ? '#3a2f55' : cols[c], stroke: INK, 'stroke-width': 2 }));
+      const t = el('text', { x: x + 22, y: y + 31, 'text-anchor': 'middle', fill: hidden && i > 0 ? '#bbb' : INK, 'font-size': 24, 'font-weight': 800 });
+      t.textContent = hidden && i > 0 ? '?' : String(c + 1);
+      out.push(t);
+    });
+  });
+  out.push(el('circle', { cx: 190, cy: 90, r: 9, fill: '#0c0a12', stroke: '#fff', 'stroke-width': 3 }));
+  out.push(el('circle', { cx: 190, cy: 114, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2 }));
+  return frame('code', ...out);
+};
+
+export const artMagicSquare = () => {
+  // the 3 by 3 magic square 2 7 6 / 9 5 1 / 4 3 8, the middle row and the diagonal outlined in gold
+  const grid = [2, 7, 6, 9, 5, 1, 4, 3, 8];
+  const tones = [GOLD, PEACH, TEAL, SKY, PINK, PEACH, GOLD, TEAL, SKY];
+  const out = [];
+  grid.forEach((v, i) => {
+    const x = 28 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
+    out.push(el('rect', { x, y, width: 40, height: 40, rx: 8, fill: tones[v - 1] || GOLD, stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x: x + 20, y: y + 28, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
+    t.textContent = String(v);
+    out.push(t);
+  });
+  out.push(el('rect', { x: 24, y: 56, width: 140, height: 48, rx: 12, fill: 'none', stroke: '#fff', 'stroke-width': 4 }));
+  out.push(el('line', { x1: 48, y1: 34, x2: 144, y2: 126, stroke: GOLD, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.85 }));
+  return frame('magic', ...out);
 };
