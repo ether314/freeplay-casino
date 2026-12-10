@@ -225,7 +225,7 @@ if MOTIF == 'rays':
         bpy.ops.mesh.primitive_cube_add(size=1, location=(cx, base[1], cz))
         r = bpy.context.active_object
         r.scale = (0.05, 0.02, L / 2)
-        r.rotation_euler = (0.0, -ang, 0.0)
+        r.rotation_euler = (0.0, ang, 0.0)  # Ry(ang) maps local +Z to (sin ang, cos ang): the bar points along its midpoint's direction
         r.data.materials.append(ray_mat('ray', ACCENT, 0.9 + 0.2 * (i % 3)))
 elif MOTIF == 'discs':
     # greed: two soft coin-like glows low in the frame (no cylinder geometry: the old discs read as faceted)
