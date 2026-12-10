@@ -8873,10 +8873,21 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 done: tap sizes at 844 by 390 on the routes changed in set 1512 (eight routes): 120 targets under 44 px, all Keno board cells at 32 px (the decided density); 0 elsewhere.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1514 (2026-12-10): the landscape sweep after set 1512 (as recorded)
+- Fold sweep at 844 by 390 and 667 by 375, both halves: the recorded list only (Bingo, Marble Race and Lottery at both bars; Pack Rip at 667 by 375, parked). One new problem found and fixed: Roulette at 667 by 375 scrolled 123 px sideways (the table 495 px and the panel 452 px cannot share 667 px); the rule now starts at 760 px wide (UI-O1512-1).
+- Lobby at 844 by 390 and 667 by 375: clip 0, overlap 0.
+- Keno board cells: kept at 32 px (decided density). A wider board column gave 36 px but 4 overlapping pairs (844) and 6 (667): reverted.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1515 (start item 1 next)
+1. Pack Rip at 667 by 375 (parked, 412 px): a cross-lane change to css/packrip.css, which the games lane owns. Its .pr-stage minimum is calc(var(--cw) * 1.4 + 18px), so at 380 px tall or shorter the stage gets a shorter minimum (a fixed 180 px) in a media query that touches only that rule. The cross-lane rule applies: commit starts "cross-lane change for the ui lane:"; one line in docs/lanes/cross-lane.md. Check: fold-check and overlap-check at 667 by 375 for packrip (Rip pack above the fold, 0 pairs); stage at 844 by 390 unchanged.
+2. The 412 by 915 fold census, two halves, after sets 1503 to 1514. Check: Lottery the only fold.
+3. The 390 by 844 overlap census, two halves, after the same sets. Check: 0 pairs.
+
 ## Queue for set 1514 (start item 1 next)
 1. (DONE in set 1514: both halves; the recorded list only: Bingo, Marble Race, Lottery at both bars, Pack Rip at 667 by 375. One new problem found and fixed: Roulette at 667 by 375 scrolled 123 px sideways; the rule now starts at 760 px wide.) Fold sweep at 844 by 390 and 667 by 375 over the full list (landscape-check.cjs, both halves, both sizes; the corrected labels). Check: the list is the recorded one (Bingo, Marble Race, Pack Rip at 667 by 375, Lottery) with no new route.
 2. The lobby at 844 by 390 and 667 by 375: clip-scan and overlap-check on the lobby route. Check: 0 clipped text and 0 overlapping pairs at each size.
-3. Keno's board cells (32 px at 844 by 390; 35 px recorded as the density decision): a trial that keeps 35 px or more with the bet bar beside the board, the board taking its own height cap. Check: tap-size shows cells at 35 px or more and overlap 0 at both bars; if not, keep the decision and record it.
+3. (DECIDED in set 1514: keep 32 px cells. A 1.1 to 0.9 board column gives 36 px cells but 4 overlapping pairs at 844 by 390 and 6 at 667 by 375; reverted to the even split, 0 pairs. Item 2 (lobby at both bars: clip 0, overlap 0) done in the same set.) Keno's board cells (32 px at 844 by 390; 35 px recorded as the density decision): a trial that keeps 35 px or more with the bet bar beside the board, the board taking its own height cap. Check: tap-size shows cells at 35 px or more and overlap 0 at both bars; if not, keep the decision and record it.
 
 ## Queue for set 1513 (start item 1 next)
 1. Overlap census at 844 by 390, two halves, after sets 1511 and 1512. Check: 0 pairs in half B (done before) and 0 in half A; any pair named and fixed or recorded with its figures.
