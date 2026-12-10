@@ -14700,7 +14700,14 @@ QUEUE 23 (written 2026-12-10, each item names its check):
 - (b) DONE, no change (2026-12-10): Dice Climb Boost and Sum to Ten Boost show a table of dice; the copy (pick safe rolls, roll until 10) fits.
 - (a) PARTLY DONE (2026-12-10): the pictures used by three or more tiles were read against their copy. artFiveCard (eight tiles): Card Run reads correctly (three cards in a run), the rest are card games; no change. artTriple, artQuadHeads (four coins), artFourDice, artDice: count matches the copy. artCoinFlip: First Tail's copy names up to six coins and its picture was one coin, a measured mismatch. Fixed: `artFirstTail` in `js/games/new-game-art.js` (six coins, the first tail ringed), wired for firsttail and firsttailboost in `js/main.js`. Read at 390; audit clean at 320 and 390. Coin Flip keeps artCoinFlip. The artCoinMatch and artCoinFlip entries other than these are not yet read at 390 (Q23 a open).
 
-NEXT (queue 23, written 2026-12-10): (a) read the rest of artFiveCard's eight tiles at 390 (Let It Ride, Ace First, 21 Plus Three and boosts) and artCoinMatch, then close (a).
+- (a) DONE (2026-12-10): artFiveCard's eight tiles (Card Run, Let It Ride, Ace First, 21 Plus Three and boosts) all show three cards, which fits each copy; Card Run's copy is three cards. artCoinMatch (Coin Match Three) shows three coins, fits "all the same". No change.
+
+QUEUE 24 (written 2026-12-10, each item names its check):
+- (a) Gem Echo's tile was cut at the top of band 114,000 px. Capture the full tile at 390 and read it. Check: tile read at 390, audit on gemecho at 320 and 390.
+- (b) Coin Flip (artCoinFlip) is used by one tile now; read it at 390 against 'right call pays 2.04×'. Check: tile read at 390, audit on coinflip at 320 and 390.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after queue 23's changes. Check: exit 0, result recorded here.
+
+NEXT (queue 24, written 2026-12-10): (a) Gem Echo full tile at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
