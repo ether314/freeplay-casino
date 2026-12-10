@@ -1,3 +1,7 @@
+## Art lane: Dial Spread shows three dials
+
+The lobby picture of Dial Spread and Dial Spread Boost is now three digit dials under a gold bracket, not three dice. Nothing changes in the game itself.
+
 ## Art lane: Switch Grid shows a grid of lights
 
 The lobby picture of Switch Grid and Switch Grid Boost is now a 3 by 3 grid of lights in a scrambled pattern, not the six-box picture of Pick a Box. Nothing changes in the game itself.
