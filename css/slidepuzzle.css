@@ -1,0 +1,24 @@
+/* Slide Puzzle (games lane): a two by three board of numbered tiles and a blank, solved one slide at a time. */
+.slidepuzzle { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.slidepuzzle .game-head { width: 100%; }
+.sp-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.sp-svg { display: block; width: 100%; height: auto; }
+.sp-tile rect { stroke: #1b1230; stroke-width: 2.5; }
+.sp-tile text { fill: #1b1230; font-family: var(--display); font-size: 38px; font-weight: 800; }
+.sp-tile.hot rect { stroke: #fff; stroke-width: 4; }
+.sp-blank { fill: rgba(255, 255, 255, 0.05); stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 5; }
+.sp-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
+.sp-risk { display: flex; gap: 8px; justify-content: center; }
+.sp-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.sp-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.sp-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .slidepuzzle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .slidepuzzle .game-head { grid-column: 1 / -1; }
+  .slidepuzzle .sp-board { grid-column: 1; grid-row: 2 / span 3; }
+  .slidepuzzle .sp-svg { max-height: 170px; }
+  .slidepuzzle .dice-message, .slidepuzzle .bj-panel, .slidepuzzle .hint { grid-column: 2; width: 100%; margin: 0; }
+  .slidepuzzle .hint { display: none; }
+  .slidepuzzle .sp-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .slidepuzzle .bj-panel { gap: 6px; }
+}
