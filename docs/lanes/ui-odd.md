@@ -8723,6 +8723,18 @@ The queue has no unblocked item. Five new items, each with its check:
 1. Bingo at 900 by 600 (Call at 892 px): its call button is not in a bet panel, so the generic rule does not reach it. Probe the stack; a band rule only if one element is the cause. Check: fold 0 at 900 by 600; overlap 0; audit at 900 on bingo.
 2. Pack Rip at 900 by 600 (Rip pack at 651 px): the set rack and pack stage (css/app.css has the UI-O1409-1 landscape rule for 568 by 320). Probe, then a band rule. Check: fold 0 at 900 by 600 and 1024 by 600; overlap 0.
 
+## Set 1496 (2026-12-10): Bingo and Pack Rip on a tablet (UI-O1496-1 and -2, shipped)
+- Bingo probe: the card (bg-card, 419 px) and then the caller, toggle, Call row at 832 to 892 px (900 by 600). Trial, two columns (card left, controls right): Call 446 at 900 by 600, 354 at 1024 by 600 and 1100 by 700 (base 892, 666, 666).
+- Pack Rip probe: the pack stage (253 px) then tiers, pips, message and the Rip pack row at 591 to 651 px (900 by 600). Trial, two columns (pack left, controls right): Rip pack 414 at 900 by 600, 390 at 1024 by 600 and 1100 by 700 (base 651, 651, 690).
+- SHIPPED (UI-O1496-1 and -2): fold 0 for both at 900 by 600, 1024 by 600 and 1100 by 700; overlap 0 at 900 by 600 and 1100 by 700 (36 and 24 controls); clip 0; audit at 900 clean on each; tap size 0 under 44 px on 30 and 18 targets.
+- With these, the 900 by 600 list of set 1495 (95 folds before the generic rule) has no fold in the measured list (2 remaining, both fixed here). The 1100 by 700 list had none.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1497 (three items; start item 1 next)
+1. Full 900 by 600 and 1024 by 600 fold census on the current tree (two halves each), each fold confirmed alone. Check: the list is empty or each remaining fold has a Blocked or queued item.
+2. Full 900 by 600 overlap census on the current tree (two halves) after the Bingo and Pack Rip rules. Check: 0 pairs.
+3. A Vision refresh after set 1497 (five items, each with its check).
+
 ## Vision list (refreshed after set 1493)
 1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
 2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.
