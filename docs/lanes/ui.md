@@ -52715,3 +52715,6 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Queue status (set 1717): items 4 and 5 done; items 1, 2 and 3 open.
 - set 1717 item 2 ("Your numbers" at 1280 by 800, `numbers-1280.png`, by eye): the title, all eleven rows with right-aligned values, the honesty callout and the "Your limits" row with Save are in view; the "This session" value sits on one line at this width. The dialog scrolls for the rest (Speed tools). Pass; no change.
 - set 1717 item 3 (Vault Rush Paytable at 1280 by 800, `vaultrush-paytable-1280.png`, by eye): the title, the symbol table and the rules read cleanly. The last line of the Hold & Win text is cut at the bottom edge at scroll 0, but the dialog is a scrolling box (`.modal`, scrollHeight 909 against 716 visible), so it is reached by scrolling, as the Close control is. Pass; no change.
+- set 1717 item 1 (lobby "Jump back in" at 1280 by 800, seeded with `--seed-recent`, `lobby-1280-1.png`, by eye): the four chips (Pack Rip, Keno, Dice Roll, Gem Rush) each show the name and its category on one line, with no clipped label. Pass; no change.
+- set 1717 closed: items 1 to 5 pass (items 1 to 4 read by eye, item 5 measured). No code changed, so no CHANGELOG entry.
+- Queue status (set 1717): all done. Next: write set 1718 from the goal when the owner redirects, or continue the Vision list.
