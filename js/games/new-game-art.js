@@ -1369,3 +1369,18 @@ export const artGapDice = () => {
   });
   return frame('gapdice', ...out);
 };
+
+export const artSpreadDice = () => {
+  // four dice 1 3 4 6: the lowest and highest outlined gold, a bracket between them
+  const out = [];
+  const faces = [1, 3, 4, 6];
+  const dots = { 1: [[0.5, 0.5]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 12 + i * 46;
+    const edge = i === 0 || i === 3;
+    out.push(el('rect', { x, y: 50, width: 36, height: 36, rx: 8, fill: '#fffdf6', stroke: edge ? GOLD : '#7a6a90', 'stroke-width': edge ? 4 : 2 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 36, cy: 50 + dy * 36, r: 3.8, fill: INK })));
+  });
+  out.push(el('path', { d: 'M30 98 L30 104 L148 104 L148 98', stroke: GOLD, 'stroke-width': 3, fill: 'none' }));
+  return frame('spreaddice', ...out);
+};

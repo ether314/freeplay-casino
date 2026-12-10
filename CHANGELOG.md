@@ -1,3 +1,7 @@
+## Games lane: new game Spread Dice and Spread Dice Boost
+
+- Four dice; the spread from the lowest to the highest face pays and those dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Gap Dice and Gap Dice Boost
 
 - Four dice put in order; the biggest gap between neighbors pays and the dice beside it are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.

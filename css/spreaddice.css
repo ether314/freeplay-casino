@@ -1,0 +1,28 @@
+/* Spread Dice (games lane): four dice in a row (a pip face as well as the number); the dice that make the hand are outlined gold; the hand is named underneath. */
+.spreaddice { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.spreaddice .game-head { width: 100%; }
+.spd-board { width: 100%; max-width: 300px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.spd-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.spd-die { aspect-ratio: 1 / 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; background: #fffdf6; border: 2px solid #1b1230; color: #1b1230; font-weight: 800; }
+.spd-die.empty { background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 4px, transparent 4.5px) center / 26px 26px no-repeat, rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+.spd-die b { font-size: 44px; line-height: 1; font-weight: 400; }
+.spd-die small { font-size: 13px; }
+.spd-die.scoring { background: #f2c75c; border-color: #fff3c4; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.spd-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
+.spd-risk { display: flex; gap: 8px; justify-content: center; }
+.spd-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.spd-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.spd-riskbtn:disabled { opacity: 0.6; }
+@media (max-width: 359px) { .spd-die b { font-size: 36px; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .spreaddice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .spreaddice .game-head { grid-column: 1 / -1; }
+  .spreaddice .spd-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .spreaddice .spd-die { aspect-ratio: 1 / 1; }
+  .spreaddice .spd-die b { font-size: 30px; }
+  .spreaddice .spd-hand { margin-top: 6px; }
+  .spreaddice .dice-message, .spreaddice .bj-panel, .spreaddice .hint { grid-column: 2; width: 100%; margin: 0; }
+  .spreaddice .hint { display: none; }
+  .spreaddice .spd-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .spreaddice .bj-panel { gap: 6px; }
+}
