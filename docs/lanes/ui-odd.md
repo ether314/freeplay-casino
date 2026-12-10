@@ -5928,3 +5928,35 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Report file not refreshed (next full run).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Cherry Scatter (487) and its boost (504), then Vault Key (527), Dragon Tiger (584) and Baccarat (644); each measured with stack.cjs first.
+
+## Set 1271 (2026-12-10): Cherry Scatter and boost (2 routes cleared)
+- Rule UI-O1271-1 (cherryscatter, base class shared by the boost): the reels, message and pays form a 232 px left column; the bet panel takes the right column from the top. The reels are drawn at 84% (zoom) so they fit the column, the chips at 86% so the ₿50 chip clears the half-bet button, and the bet-line gap and Spin margin are zero. The first try (270 px column) scrolled sideways by 9 px and clipped Clear; this size fixed both.
+- Measured: Spin bottom 487 to 320 or less on both routes; sideways 0. Screenshot checked (cs1271c.png): Spin and the bet tools on screen, the reel art and the message visible; the pays row is below the fold (secondary, recorded).
+- Audit at 320 and 390 clean (4 screens).
+- Report file not refreshed (next full run).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vault Key (527) and its boost, then Dragon Tiger (584), Baccarat (644), the Lottery (661) and the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs before any change.
+
+## Set 1272 (2026-12-10): Vault Key and boost (2 routes cleared)
+- Rule UI-O1272-1 (vaultkey, base class shared by the boost): the same two-column split as Cherry Scatter (UI-O1271-1): the key cards and doors (both at 84%) and the message and pays in a 232 px left column; the bet panel at the top of the right column; chips at 86%; the bet-line gap and Deal margin zero.
+- Measured: Deal bottom 467 to 320 or less on both routes; sideways 0. Screenshot checked (vk1272.png): Deal and the bet tools on screen; the cards and doors whole.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Dragon Tiger (584) and its boost (601), Baccarat (644), the Lottery (661) and the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs first.
+
+## Set 1273 (2026-12-10): Dragon Tiger and boost (2 routes cleared)
+- Rule UI-O1273-1 (dragontiger, base class shared by the boost): the side buttons (Dragon, Tiger) in one row at the top of a left column, the table at 60% under them, the message below; the bet panel at the top of the right column; chips 86%; bet-line gap and Deal margin zero.
+- Tried first and reverted within the set: the side buttons under the table (stacked, 98 px) put them below the fold, so a player could not pick a side without scrolling. The row layout keeps them on screen.
+- Measured: Deal bottom 584 to 320 or less on both routes; sideways 0. Screenshot checked (dt1273b.png): both side buttons, the table, Deal and the bet tools on screen; only the table's caption is below the fold.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Baccarat (644) and its boost, the Lottery (661), then the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs first.
+
+## Set 1274 (2026-12-10): Baccarat and boost (2 routes cleared)
+- Rule UI-O1274-1 (baccarat, base class shared by the boost): the three bet zones in one row at the top of a 232 px left column (zone name 15 px, odds 11 px so the names fit a third of the column), the table under them, the message and road below; the bet panel at the top of the right column; chips 86%; bet-line gap and Deal margin zero.
+- The owner's decision (set 1234, card size 84 px) is kept: the table is NOT scaled. The table's cards sit partly below the fold in this size; recorded as a trade-off, since the bet zones and Deal are on screen.
+- Tried and reverted within the set: zones at fixed 56 px height clipped their text; zones at full width overlapped the chips column. Both fixed in the rule.
+- Measured: Deal bottom 644 to 320 or less on both routes; sideways 0. Screenshot checked (bc1274d.png): zones readable, chips clear, Deal on screen.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Lottery (661), then the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs first.

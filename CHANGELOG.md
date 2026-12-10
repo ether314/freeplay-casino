@@ -1,3 +1,19 @@
+## UI lane: Deal on Baccarat and its boost is on screen on a phone held sideways at 568 by 320
+
+The three bet zones sit in one row above the table, and the bet panel beside them, so Deal fits on the screen. The table keeps its card size. The routes below 320 px go from 35 to 33.
+
+## UI lane: Deal on Dragon Tiger and its boost is on screen on a phone held sideways at 568 by 320
+
+The Dragon and Tiger buttons sit in one row above a smaller table, and the bet panel beside them, so Deal fits on the screen. The routes below 320 px go from 37 to 35.
+
+## UI lane: Deal on Vault Key and its boost is on screen on a phone held sideways at 568 by 320
+
+The key cards, doors and message sit in a left column and the bet panel beside them, so Deal fits on the screen. The routes below 320 px go from 39 to 37.
+
+## UI lane: Spin on Cherry Scatter and its boost is on screen on a phone held sideways at 568 by 320
+
+The reels and message sit in a left column and the bet panel beside them, so Spin fits on the screen. The routes below 320 px go from 41 to 39.
+
 ## UI lane: Draw on Suit Hunt and its boost is on screen on a phone held sideways at 568 by 320
 
 The suit picks keep the full width, and the bet panel moves up beside them, so Draw fits on the screen. The routes below 320 px go from 45 to 43.
@@ -293,6 +309,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - The foil packs were re-rendered a second time, all fifteen: a faceted gem in the tier's color at each end of the ribbon (so Sprout, Ember and Prism read apart at a glance), "5 CARDS" moved up out of the bottom crimp so the ridges no longer print through it, a soft glow behind the set name, a torn-sheet perforation line under the top seal, a lit gradient on the ribbon, a sunburst that fades out from the mascot so the field behind it is deeper, and mascots drawn from sharper 1024 px renders. The foil itself changed too: both seals now have a serrated (pinked) edge like a sealed pack, and the gold lettering, the frame, the gems and the mascot's edge stand proud of the foil as if stamped, catching the light at their edges. Cindervale's volcano is lit from its crater with lava runs.
 - The five older sets' foil packs were re-rendered a third time: a four-point glint on the corner of each title (as on Cloudreach's packs), and a soft rim of the set's own light round each mascot's edge, so the creature separates from the busy field. The new packs differ from the old by a few percent, mostly at the title and the mascot.
 - Each Pack Rip set's Binder now opens on a banner: that set's Common, Mythic and Legend pack creatures side by side on their own backdrops, the Mythic with its halo in the middle. The picture is decoration only; the dialog's title and set line still name the set and the count.
+- When every card of a set has been found, its Binder banner wears a gold "Complete" seal. It marks a finished collection and nothing else: no prize, no payout.
 - The set arrows are gone: a **set rack** of mini packs now stands beside the pack (GLF, STF, FRV, TDP, CDV), the chosen set lifted and ringed in gold. Tap one to switch; the left and right keys walk the ring, Home and End jump to the ends, and the mini packs follow the tier you picked (Sprout, Ember or Prism). Each chip is 44 px or larger and names its set and card count.
 - Mythic cards wear a **holo seal**: a round foil stamp (a gold rim of beads around a rainbow sunburst with a white eight-point star) in the lower left corner of the picture, its colors slowly turning. It stays still, without the turning, when you ask for reduced motion.
 
