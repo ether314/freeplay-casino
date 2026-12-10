@@ -14652,7 +14652,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 10, written 2026-12-10): (a) bands 45 and 46; then (b) New High's fourth die; then (c) the five-card tiles.
+NEXT (queue 11, written 2026-12-10): (a) bands 47 and 48; then (b) Pick Three; then (c) Triple Pick.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14686,6 +14686,15 @@ Queue 9 (c) Triple Heads (2026-12-10): three gold coins showing the heads face r
 Queue 9 (a) pick-box tiles (2026-12-10): Pick a Box (six boxes, as its copy says) and Switch Grid (grid of lights) read, no change. Three DEFECTS, each on the shared `artPickBox` (a six-box grid) while the copy names a different thing: Multiplier Duo and boost (copy: prize card × multiplier card) fixed with `artMultiplierDuo` (a prize card and a "×4" card); Vault Key and boost (copy: find the key, pick a vault door) fixed with `artVaultKey` (a vault door with six spokes and a key); Star Pair (copy: ten tiles, two stars) fixed with `artStarPair` (ten tiles, two gold stars). Wired in `js/main.js` for each pair. Audit clean at 320 and 390 on all six routes. Note: the capture script matches a tile by substring, so "Star Pair" first matched Tile Flip Boost's copy; the Star Pair tile was read by its copy "Ten tiles".
 
 QUEUE 10 (written 2026-12-10, each item names its check):
-- (a) Q12 bands 45 and 46 (66,000 to 69,000 px), one line per tile, a file changed only for a measured defect.
-- (b) New High and New High Boost: the copy says "three dice, then a fourth" and the picture is three dice (`lobby.artThreeDice`). Give New High its own picture with a fourth die added, check: tile read at 390, audit on newhigh and newhighboost.
-- (c) Five-card tiles (`lobby.artFiveCard`, ten tiles): read each tile against its copy (five cards, the count the copy names). Fix a count or card mismatch as above. Check: tile read at 390, audit on the pair fixed.
+- (a) DONE Q12 bands 45 and 46 (66,000 to 69,000 px): no defect; High Total, Odd Three, Same Suit, Thirteen and the five-card tiles read as their copy.
+- (b) DONE, a fourth die added (`artNewHigh`, see below). Original item: New High and New High Boost: the copy says "three dice, then a fourth" and the picture is three dice (`lobby.artThreeDice`). Give New High its own picture with a fourth die added, check: tile read at 390, audit on newhigh and newhighboost.
+- (c) DONE, no change: the five-card tiles (`lobby.artFiveCard`) read against their copy: Five Card Aces and boost (two or more aces, shows two), Red Five and boost (five cards), Face Cards and boost (three cards). Original item: read each tile against its copy.
+
+Queue 10 (a) bands 45 and 46 (2026-12-10): no defect.
+Queue 10 (b) New High (2026-12-10): DEFECT, the copy says "three dice, then a fourth" and the picture showed three dice. Fixed: `artNewHigh` (three dice set, and a dashed fourth die with a "?" for the draw). Wired in `js/main.js` for newhigh and newhighboost. Tile read at 390, audit clean at 320 and 390.
+Queue 10 (c) five-card tiles (2026-12-10): checked, no change.
+
+QUEUE 11 (written 2026-12-10, each item names its check):
+- (a) Q12 bands 47 and 48 (69,000 to 72,000 px), one line per tile, a file changed only for a measured defect.
+- (b) Pick Three and Pick Three Boost (`lobby.artPickThree`, the nine-pair grid the Q14 queue started from): read each tile against its copy. If the copy names a count or a shape the grid does not show, give it its own picture. Check: tile read at 390, audit on pickthree and pickthreeboost.
+- (c) Triple Pick and Triple Pick Boost (`lobby.artThreeDice`): the copy says all three dice show the chosen face. Read the tile at 390; if the three dice do not show one matching face, fix the picture. Check: tile read at 390, audit on triplepick and triplepickboost.

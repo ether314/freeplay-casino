@@ -1055,3 +1055,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/main.js, two entries only (tileflip and tileflipboost): art: gameArt.artTileFlip in place of lobby.artPickBox; js/games/new-game-art.js: a new artTileFlip (eight tiles, three flipped with a pair), inserted before artOrbitMatch (art lane queue 8 b). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/main.js, six entries only (multiplierduo, multiplierduoboost, vaultkey, vaultkeyboost, starpair, starpairboost): art: gameArt.artMultiplierDuo, artVaultKey and artStarPair in place of lobby.artPickBox; js/games/new-game-art.js: three new pictures (artMultiplierDuo, artVaultKey, artStarPair), inserted before artOrbitMatch (art lane queue 9 a). Layout audit clean on all six at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (newhigh and newhighboost): art: gameArt.artNewHigh in place of lobby.artThreeDice; js/games/new-game-art.js: a new artNewHigh (three dice and a dashed fourth), inserted before artOrbitMatch (art lane queue 10 b). Layout audit clean on both at 320 and 390.
