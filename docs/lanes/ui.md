@@ -53728,3 +53728,9 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. (open) The hero's subtitle line at 412 by 915 does not clip (`clip-scan --width 412 --height 915 --ids lobby`, exit 0; already clean in set 1811 item 4, so this item re-reads the hero by screenshot). Check: `shots --ids lobby --widths 412` read by eye.
 - Queue status: three items written with checks. Next: item 1, the band edges.
 
+## Set 1812 closed: the Jump button's band and the hero at 412 by 915
+1. DONE: `.jump-floor` display at the band edges: 430 by 932 flex, 560 by 940 flex, 561 by 900 none (`jumpband.cjs`).
+2. DONE: the button is 46 px tall at 412 by 915 (at least 44).
+3. DONE: the hero read by screenshot at 412 by 915 (`lobby412.png`): heading, subtitle and the Jump button in order. The coin straddles the dotted frame at top right; that placement is the existing person-only item in `REVIEW.md`, not a new finding.
+- Set 1812 closed. Next: set 1813, a Vision list written from the lobby's Progress card at 412 by 915 (its stat lines wrap at "Ready: / claim your daily XP bonus").
+
