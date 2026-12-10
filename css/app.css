@@ -1285,6 +1285,10 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 560px) and (max-height: 760px) {
   .game.keno .bj-panel > .bet-line { position: static; }
 }
+/* UI-1822-1: the same decision at the band's width (561 to 700 px wide, up to 940 px tall, portrait): at 561 by 900 the sticky bet line covered the stake chips on first view (set 1822); static, the chips and Play sit in the page's flow */
+@media (min-width: 561px) and (max-width: 700px) and (max-height: 940px) and (orientation: portrait) {
+  body .game.keno .bj-panel > .bet-line { position: static; }
+}
 
 @media (max-width: 560px) { .rt-grid .spot .lbl { pointer-events: none; } }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
