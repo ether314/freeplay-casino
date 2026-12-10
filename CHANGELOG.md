@@ -1,3 +1,7 @@
+## Art lane: Twin Reels shows its reels
+
+The lobby picture of Twin Reels and Twin Reels Boost is now two cream reels with a gold bar in each, over a gold payline. Before, it showed a pile of gold bars with no reels. Nothing changes in the game itself.
+
 ## UI lane: Dice Roll puts its Roll button above the fold at 481 to 560 px
 
 On a phone held upright at 481 to 560 px wide (a large phone or a small tablet), the chips, the bet and Roll sit right under the game title, above the board. Before, Roll was 835 px down at 533 by 768. The rest of the game is unchanged, and the other games in this band are not changed yet.

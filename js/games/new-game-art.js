@@ -621,6 +621,22 @@ export const artEdgeWalk = () => {
   return frame('edgewalk', ...out);
 };
 
+export const artTwinReels = () => {
+  // two reel windows showing the same symbol, a gold bar in each: one line, a matching pair
+  const bar = (cx, cy) => [
+    el('rect', { x: cx - 18, y: cy - 9, width: 36, height: 18, rx: 3, fill: GOLD, stroke: '#8a5a00', 'stroke-width': 2 }),
+    el('rect', { x: cx - 14, y: cy - 5, width: 28, height: 4, rx: 2, fill: '#fff3c4' }),
+  ];
+  const out = [];
+  [70, 130].forEach((cx) => {
+    out.push(el('rect', { x: cx - 26, y: 46, width: 52, height: 60, rx: 8, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: cx - 20, y: 52, width: 40, height: 48, rx: 5, fill: '#2a1648' }));
+    out.push(...bar(cx, 76));
+  });
+  out.push(el('line', { x1: 40, y1: 118, x2: 160, y2: 118, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('tworeel', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];

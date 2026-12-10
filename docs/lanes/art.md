@@ -14665,7 +14665,14 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 20, written 2026-12-10): (c) Twin Reels gold bars at 2x.
+- (c) DONE (`artTwinReels`: two cream reels, each with a gold bar in a dark window, and a gold payline under them). The original tile at 2x showed a pile of gold bars with no reels, so the picture was rebuilt. Read at 2x, the reels and bars show. Audit clean at 320 and 390 on tworeel and tworeelboost. Shipped.
+
+QUEUE 21 (written 2026-12-10, each item names its check):
+- (a) Q12 band coverage: list every lobby band from 112,500 px to the end of the page, read the tiles in each, and record the band in the notes. Check: a one-line entry per band, and any defect fixed with its own check.
+- (b) Boosted tiles that share a plain tile's picture: confirm each boost's copy names the same game (title and blurb), and fix only a measured mismatch. Check: tile read at 390 and name-check on the changed routes.
+- (c) Six Symbols copy says "three dice" but the picture shows none. This is a copy line in the games lane's file, so do not edit it; record it in cross-lane.md for the games lane. Check: the cross-lane line exists.
+
+NEXT (queue 21, written 2026-12-10): (a) Q12 band coverage from 112,500 px.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
