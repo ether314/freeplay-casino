@@ -1,3 +1,7 @@
+## UI lane: the bet steppers on Slots and its boost are 44 px at portrait widths from 561 to 760 px
+
+The minus and plus buttons used to be 34 px wide on a tablet held upright. They are now the same 44 px as on a phone.
+
 ## UI lane: the top bar stays on one row on a portrait tablet or a folded phone (561 to 760 px wide)
 
 At widths from 561 to 760 px held upright, the sound button used to drop onto a second row. The sound text label and the crown are hidden there, the balance and brand are a little smaller, and the side padding is narrower, so the sound and menu buttons stay on the first row. The buttons keep their names for screen readers.
