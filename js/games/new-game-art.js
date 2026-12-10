@@ -152,9 +152,9 @@ export const artHeapSwaps = () => {
 };
 
 export const artLinkUp = () => {
-  // eight points on a ring, seven links: a group of five lit gold, a pair and a lone point apart
+  // eight points on a ring, seven links: a group of four lit gold with a chord across it, a pair and a lone point apart
   const P = (p) => [100 + 46 * Math.sin((p * Math.PI) / 4), 66 - 46 * Math.cos((p * Math.PI) / 4)];
-  const links = [[0, 2], [2, 5], [5, 7], [0, 7], [1, 4], [4, 4], [3, 6]].filter(([a, b]) => a !== b);
+  const links = [[0, 2], [2, 5], [5, 7], [0, 7], [1, 4], [0, 5], [3, 6]].filter(([a, b]) => a !== b);
   const gold = new Set([0, 2, 5, 7]);
   const out = links.map(([a, b]) => el('line', { x1: P(a)[0], y1: P(a)[1], x2: P(b)[0], y2: P(b)[1], stroke: gold.has(a) && gold.has(b) ? GOLD : 'rgba(255,255,255,0.55)', 'stroke-width': gold.has(a) && gold.has(b) ? 5 : 3, 'stroke-linecap': 'round' }));
   for (let p = 0; p < 8; p++) {
@@ -168,9 +168,9 @@ export const artLinkUp = () => {
 };
 
 export const artTowerMoves = () => {
-  // three pegs: the finished tower of four disks on the right, a lone disk in the middle, two disks on the left
+  // three pegs with the finished tower of four disks on the right: four disks in all, as the copy says
   const out = [el('rect', { x: 14, y: 124, width: 172, height: 6, rx: 3, fill: '#8a6a3a' })];
-  [[44, [3, 1]], [100, [2]], [156, [3, 2, 1, 0]]].forEach(([x, disks]) => {
+  [[44, []], [100, []], [156, [3, 2, 1, 0]]].forEach(([x, disks]) => {
     out.push(el('rect', { x: x - 2, y: 34, width: 4, height: 90, rx: 2, fill: x === 156 ? GOLD : '#8a6a3a' }));
     disks.forEach((d, lvl) => out.push(el('rect', { x: x - (14 + d * 6), y: 124 - (lvl + 1) * 18, width: 28 + d * 12, height: 16, rx: 6, fill: [GOLD, TEAL, SKY, PINK][d], stroke: INK, 'stroke-width': 2 })));
   });
@@ -178,12 +178,12 @@ export const artTowerMoves = () => {
 };
 
 export const artPancakeSort = () => {
-  // a stack of five pancakes, smallest on top, with the spatula under the top two
-  const sizes = [2, 4, 3, 5, 1];
+  // a stack of six pancakes (the copy says six), out of order, with the spatula under the top two
+  const sizes = [2, 4, 3, 6, 5, 1];
   const out = [];
   sizes.forEach((s, i) => {
     const w = 36 + s * 16, y = 22 + i * 20;
-    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#c26d3a', '#a65a30'][s - 1], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#c26d3a', '#a65a30', '#8a4a2a'][s - 1], stroke: INK, 'stroke-width': 2 }));
     const t = el('text', { x: 100, y: y + 13, 'text-anchor': 'middle', fill: INK, 'font-size': 12, 'font-weight': 800 });
     t.textContent = String(s);
     out.push(t);
@@ -960,4 +960,31 @@ export const artWaterJugs = () => {
   out.push(el('path', { d: 'M92 46 q10 -16 22 0', fill: 'none', stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
   out.push(el('path', { d: 'M110 40 l6 8 l-10 2 z', fill: GOLD }));
   return frame('jugs', ...out);
+};
+
+export const artBitFlip = () => {
+  // a 3x3 grid of lights, a plus-shaped group lit gold around the middle
+  const out = [];
+  const on = new Set([1, 3, 4, 5, 7]);
+  for (let i = 0; i < 9; i++) {
+    const x = 50 + (i % 3) * 32, y = 24 + Math.floor(i / 3) * 32;
+    out.push(el('rect', { x, y, width: 28, height: 28, rx: 7, fill: on.has(i) ? GOLD : 'rgba(255,255,255,0.12)', stroke: on.has(i) ? '#fff' : 'rgba(255,255,255,0.4)', 'stroke-width': on.has(i) ? 3 : 2 }));
+  }
+  out.push(el('circle', { cx: 100, cy: 70, r: 6, fill: INK }));
+  return frame('flip', ...out);
+};
+
+export const artStableMatch = () => {
+  // three people on each side joined by gold pairing lines
+  const out = [];
+  const Y = (i) => 34 + i * 34;
+  [[0, 1], [1, 0], [2, 2]].forEach(([a, b]) => out.push(el('line', { x1: 52, y1: Y(a), x2: 148, y2: Y(b), stroke: GOLD, 'stroke-width': 6, 'stroke-linecap': 'round' })));
+  [[0, 0], [1, 2], [2, 1]].forEach(([a, b]) => out.push(el('line', { x1: 52, y1: Y(a), x2: 148, y2: Y(b), stroke: 'rgba(255,255,255,0.4)', 'stroke-width': 2.5, 'stroke-linecap': 'round' })));
+  for (let i = 0; i < 3; i++) {
+    out.push(el('circle', { cx: 52, cy: Y(i), r: 12, fill: [GOLD, TEAL, SKY][i], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('circle', { cx: 148, cy: Y(i), r: 12, fill: [PINK, PEACH, '#fffdf6'][i], stroke: INK, 'stroke-width': 2 }));
+    const a = el('text', { x: 52, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 }); a.textContent = 'ABC'[i]; out.push(a);
+    const b = el('text', { x: 148, y: Y(i) + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 }); b.textContent = 'XYZ'[i]; out.push(b);
+  }
+  return frame('match', ...out);
 };

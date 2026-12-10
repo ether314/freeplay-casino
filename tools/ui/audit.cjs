@@ -483,10 +483,13 @@ async function shots(browser, base) {
       await page.goto(base + '#/' + (id === 'lobby' ? '' : id), { waitUntil: 'load' });
       await page.waitForTimeout(1500);
       const tall = await page.evaluate(() => document.documentElement.scrollHeight);
-      for (let f = 0; f < folds && f * h < tall; f++) {
-        await page.evaluate((y) => window.scrollTo(0, y), f * h);
+      // set 1688: --scroll Y takes one screenshot at scroll position Y (a sticky dock shows only once the page is scrolled); the file name gets -sY
+      const at = opt.scroll ? [opt.scroll === 'end' ? await page.evaluate(() => document.documentElement.scrollHeight) : Number(opt.scroll)] : null; // set 1691: --scroll end goes to the real bottom
+      for (let f = 0; f < (at ? 1 : folds) && (at ? true : f * h < tall); f++) {
+        const y = at ? at[0] : f * h;
+        await page.evaluate((yy) => window.scrollTo(0, yy), y);
         await page.waitForTimeout(250);
-        const file = path.join(out, `${id}-${w}-${f + 1}.png`);
+        const file = path.join(out, at ? `${id}-${w}-s${y}.png` : `${id}-${w}-${f + 1}.png`);
         await page.screenshot({ path: file });
         console.log(file);
       }
@@ -691,9 +694,11 @@ async function contrast(browser, base) {
   const findings = [];
   let screens = 0;
   for (const w of widths) {
-    const h = w < 700 ? 844 : 900;
+    const h = opt.height ? Number(opt.height) : w < 700 ? 844 : 900; // set 1685: --height H sets the viewport height in contrast too (it was ignored)
     await workers(ids, WORKERS, async () => {
       const page = await browser.newPage({ viewport: { width: w, height: h } });
+      // set 1685: --seed-recent in contrast too (the set 1682 seed was added to shots by mistake)
+      if (process.argv.includes('--seed-recent')) await page.addInitScript(() => { try { localStorage.setItem('freeplay.recent', JSON.stringify(['packrip', 'keno', 'dice', 'slots'])); } catch (e) { /* private window */ } });
       // AUDIT_MEDIA_CONTRAST=more measures the lobby as a person who asks for more contrast sees it (UI-V460-5); unset, nothing changes
       if (process.env.AUDIT_MEDIA_CONTRAST) await page.emulateMedia({ contrast: process.env.AUDIT_MEDIA_CONTRAST });
       const ctx = { page, id: 'lobby' };
