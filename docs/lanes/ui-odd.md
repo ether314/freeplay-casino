@@ -6143,3 +6143,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (4 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the games lane's two new games are now handled; the remaining 20 below-fold routes in the report are the recorded trade-offs and the games lane's layouts.
+
+## Set 1299 (2026-12-10): full landscape run: 20 below (from 24); the two new games cleared
+- Full run at 568 by 320: 337 screens; 20 routes with the main action below the viewport; sideways 0; close out of reach 0.
+- Cleared since set 1296: Stack Sort and boost (set 1297), Tree Height and boost (set 1298). Newly below: none.
+- Still below (20): the stage art (Slots, the sins group, the gem and vault stages; recorded trade-off), the games lane's Symmetry Grid and the Lottery, the Calm/Wild rows of Domino Chain, Compass Pick, Orbit Match and Ring Echo (games lane, cross-lane), and Pick Box (structural).
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed (20 rows plus the header).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

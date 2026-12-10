@@ -1,10 +1,6 @@
 bottom_px	route
 383	pickbox
 383	pickboxboost
-408	stacksort
-408	stacksortboost
-408	treeheight
-408	treeheightboost
 432	symmetrygrid
 449	symmetrygridboost
 479	coinflip
