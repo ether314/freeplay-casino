@@ -478,6 +478,8 @@ async function shots(browser, base) {
       const phone = w < 700;
       const h = opt.height ? Number(opt.height) : phone ? 844 : 800; // --height H sets the viewport height (set 1671); the default is unchanged
       const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: phone ? 2 : 1 });
+      // set 1682: --seed-recent stores four game ids in freeplay.recent before the page's scripts run, so the lobby's Recently played chips render.
+      if (process.argv.includes('--seed-recent')) await page.addInitScript(() => { try { localStorage.setItem('freeplay.recent', JSON.stringify(['packrip', 'keno', 'dice', 'slots'])); } catch (e) { /* private window */ } });
       await page.goto(base + '#/' + (id === 'lobby' ? '' : id), { waitUntil: 'load' });
       await page.waitForTimeout(1500);
       const tall = await page.evaluate(() => document.documentElement.scrollHeight);
