@@ -10,11 +10,11 @@
 .gemstack .hint { max-width: 420px; }
 
 .art-gemstack { background: radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
-.art-gemstack .gs-mini { position: relative; z-index: 2; display: grid; gap: 4px; justify-items: center; }
-.art-gemstack .gs-mini span { display: block; width: 74px; height: 16px; border-radius: 6px; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45); }
-.art-gemstack .gs-mini span:nth-child(1) { background: linear-gradient(#22d283, #0b6a43); width: 58px; }
-.art-gemstack .gs-mini span:nth-child(2) { background: linear-gradient(#ffd24a, #8a5a00); width: 70px; }
-.art-gemstack .gs-mini span:nth-child(3) { background: linear-gradient(#ff5d6c, #8a1a2a); width: 82px; }
+.art-gemstack .gs-mini { position: relative; z-index: 2; display: grid; gap: 6px; justify-items: center; }
+.art-gemstack .gs-mini span { display: block; width: 110px; height: 24px; border-radius: 9px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45); }
+.art-gemstack .gs-mini span:nth-child(1) { background: linear-gradient(#22d283, #0b6a43); width: 88px; }
+.art-gemstack .gs-mini span:nth-child(2) { background: linear-gradient(#ffd24a, #8a5a00); width: 106px; }
+.art-gemstack .gs-mini span:nth-child(3) { background: linear-gradient(#ff5d6c, #8a1a2a); width: 124px; }
 
 .art-coinpusher { background: radial-gradient(circle at 50% 42%, #3a2a7a, #07041a 72%); }
 /* On a short desktop screen the Coin Pusher is zoomed so its Drop a coin button is in view: at full size it sits at 769 to 829 px, half cut at 1280 by 800

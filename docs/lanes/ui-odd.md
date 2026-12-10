@@ -6498,3 +6498,23 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Not changed: the chip buttons (₿1 to ₿50, 35 px drawn, a different control). Still under 44 px; parked as a separate item.
 - Other routes: unchanged; the grid rule names only these two classes. The full 568 run is queue item 3.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1335 (2026-12-10): Round Robin and its boost (new in the games lane, 6b2ff877) fit 568 by 320; full run back to 20
+- The full run after merging main showed 22 below: the two Round Robin routes, a new games-lane pair with the same single-column stack that Latin Check had (board 192 px, message 72 px, bet panel below the fold). Not a regression from set 1334.
+- Change (UI-O1335-1, app.css, end of file): the Latin Check arrangement (UI-O1326-1) for `.roundrobin` and `.roundrobinboost`.
+- Checks: `landscape-check.cjs --viewports 568x320,667x375 --ids roundrobin,roundrobinboost`: 0 below, sideways 0. `audit.cjs --widths 320,390 --ids roundrobin,roundrobinboost`: clean. Full 568 by 320 run: 20 below, none new (353 screens, sideways 0). The report is refreshed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: queue item 1 (Vision 3, the lobby's first tile at 390 by 844).
+
+## Set 1336 (2026-12-10): queue item 1 (lobby first tile at 390 by 844) re-measured: unchanged, decision kept
+- `lobby390.cjs`: hero 139 to 607 px, filters 1318, first tile 1569 px. Same as set 1317; the lobby order decision stands (progress card and tile container are the features lane's).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1336)
+1. Blackjack's and roulette's game screens at 390 by 844 (the phone portrait view): the main action's fold position (`fold-check.cjs --ids blackjack,roulette`), and a fix only if the action is below 844 px. Check: `fold-check.cjs` reports both routes with the action above 844 px.
+2. The chip buttons (₿1 to ₿50, 35 px drawn at 568 by 320 on zoomed routes, set 1334): the chips are a separate control from the tools. Try a counter-zoom on `.chips > .chip` per route group, measured like set 1327. Check: `tapsize.cjs dice diceclimb sumtoten` lists no chip under 44 px, and the full 568 run stays at 20 below. Revert if it fails.
+3. The topbar at 568 by 320 (landscape): the balance pill's font at 14 px, measured. Check: `top667.cjs lobby 568 320` shows the topbar on one row with no child under 32 px tall.
+4. Phone landscape: the "← Lobby" back link on game screens (66 px top, 62 px tall in the zoomed header). Check: `stack.cjs dice` at 568 by 320 shows the back link no taller than 44 px drawn.
+5. Round Robin and Latin Check's board at 568 by 320 (board 192 to 205 px): a smaller board svg max-height in the landscape band, so the Calm or Wild row shows above 320 px. Check: `landscape-check.cjs --viewports 568x320 --ids roundrobin,latincheck` shows the risk row (`.rr-risk`, `.lc-risk`) above 320 px.
+
+- Next: Vision 1 (the blackjack and roulette fold at 390 by 844).
