@@ -8891,6 +8891,15 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Queue for set 1520 (start item 1 next)
+1. Tap census at 360 by 800, two halves: `node tools/ui/tap-size.cjs --width 360 --height 800` run per half with --ids. Check: the count under 44 px by kind recorded; fix only a control's own rule.
+2. Small-phone census at 320 by 568, two halves: `node tools/ui/fold-check.cjs --width 320 --height 568` per half. Check: folds recorded by route; any new one named with its base comparison.
+3. Slots and Slots Boost text at 561 by 844 after the 0.8 zoom: `node tools/ui/small-text.cjs --width 561 --height 844 --below 11 --ids slots,slotsboost`. Check: the sizes under 11 px named; a fix only where the zoom alone makes a label under 11 px (a font-size rule on that label in the band, not a change to the zoom).
+
+## Set 1519 (2026-12-10)
+- Set 1519 item 1 (Slots and Slots Boost at 561 by 844): done. Rule UI-O1518-1 in css/app.css, band 480 to 700 px wide and 800 to 900 px tall, zoom 0.8 on `.game.slots` and `.game.slotsboost` `.stage .cabinet`, with the HUD `.step` and `.pm-btn` counter-sized to 55 px (44 px after the zoom). Measured: zoom 1 SPIN bottom 886 (561), 890 (640), 901 (700), 865 (480). Zoom 0.88 gave 836 (561), 816 (640), 852 (700), so 0.88 and 0.85 left 700 px under the fold; zoom 0.8 gave 752 to 822 at every width in the band (480, 520, 580, 620, 660, 700). Checks: fold-check 480, 561, 700 at 844: `folds 0`; tap-size at 561 by 844: `a tap lands on a target under 44 px: 0` (zoom alone gave 8: four 35 px steps, four 35 px pm buttons); audit at 480, 561, 700: `AUDIT: clean (2 game screens and the lobby)`; overlap-check at 561 by 844: `overlapping pairs 0`; clip-scan: `clipped text ... 0`.
+- Slots Boost's fold was not a regression: the base commit 22ff7bfb9 folds the same 886 px. Recorded here; the bisect in set 1517 item 1 is not needed.
+
 ## Queue for set 1519 (start item 1 next)
 1. Slots and Slots Boost at 561 by 844 (SPIN bottom 886 px, fold 844; the base commit 22ff7bfb9 folds the same 886 px, so it is not a regression): a rule for 480 to 700 px wide and 800 to 900 px tall in css/app.css that tightens the slot cabinet's stack. Check: `node tools/ui/fold-check.cjs --width 561 --height 844 --ids slots,slotsboost` prints no FOLD line, and `node tools/ui/audit.cjs --widths 561 --ids slots,slotsboost` exits 0. If the rule cannot clear it in two tries, park it under Blocked with the evidence.
 2. Tap census at 360 by 800, two halves: `node tools/ui/tap-size.cjs --width 360 --height 800` by half. Check: the count under 44 px by kind recorded; fix only a control's own rule.
