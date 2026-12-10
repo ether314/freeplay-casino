@@ -51979,3 +51979,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Keyboard on the lobby at 390 (tab order through the tiles): `audit keyboard --ids lobby --widths 390` exit 0. Check: exit 0 written here.
   5. `return-text --lobby` after the lobby changes this run: 0 mismatches. Check: the mismatches line written here.
 - Start: queue item 4 (lobby keyboard at 390).
+- set 1644 (queue 4 and 5 of set 1643): `audit keyboard --ids lobby --widths 390`: clean (1 screen). `return-text --lobby`: `mismatches 0`, exit 0 (329 lobby tiles state a return; 316 compared with the header, 4 with the note).
+- Queue status (set 1644): items 4 and 5 done. Items 1 to 3 remain. Start: item 3 (arcade audit at 320).
