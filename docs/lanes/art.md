@@ -14690,7 +14690,14 @@ QUEUE 22 (written 2026-12-10, each item names its check):
 
 - (b) DONE (2026-12-10): Dial Spread and Dial Spread Boost showed three dice, but the copy says "three digit dials". Added `artDialSpread` in `js/games/new-game-art.js` (three dial faces with pointers and a gold spread bracket) and wired both tiles in `js/main.js`. Read at 390; audit clean at 320 and 390 on dialspread and dialspreadboost. Shipped with this run.
 
-NEXT (queue 22, written 2026-12-10): (c) picture-gap run on the lobby.
+- (c) DONE (2026-12-10): `node tools/ui/picture-gap.cjs --min 10` exits 0: 101 of 362 routes with a picture, none closer than 10 px.
+
+QUEUE 23 (written 2026-12-10, each item names its check):
+- (a) Shared pictures: list each `lobby.art*` or `gameArt.art*` used by three or more tiles (`grep -o "art: [a-zA-Z.]*" js/main.js | sort | uniq -c | sort -rn`). For each, read two of its tiles at 390; give a tile its own picture only where its copy names something the picture does not show. Check: tile read at 390 per tile, audit on each changed route at 320 and 390.
+- (b) Dice Climb Boost and Sum to Ten Boost share lobby.artOneDie. Read both at 390; the copy must name a die. Check: tile read at 390, audit on diceclimbboost and sumtotenboost.
+- (c) After (a) and (b), run `node tools/ui/picture-gap.cjs --min 10` again. Check: exit 0, result recorded here.
+
+NEXT (queue 23, written 2026-12-10): (a) shared pictures used by three or more tiles.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
