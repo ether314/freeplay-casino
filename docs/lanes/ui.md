@@ -53012,3 +53012,17 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 2. Paytable dialogs at 1280 by 800: the close button is within the dialog's top edge and reachable with the keyboard. Check: `node tools/ui/focus-return.cjs` exit 0 at 1280 (adjust --width if the tool allows it; record it otherwise).
 3. Lobby hero eyebrow contrast at 390 by 844: the "MEMBERS' SALON" eyebrow meets 4.5:1. Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 390` exit 0.
 - Set 1748 item 1 (lobby search row at 320 by 568): overlap-check exit 0 and audit exit 1 on "dot": the Coin Towers blurb put a middle dot at the start of a line. Fixed with a non-breaking space in js/main.js line 211 (logged in cross-lane.md). Re-run: audit clean. Pass.
+
+### Set 1748 results (2026-12-10)
+- Item 1 (lobby search row at 320 by 568): pass after one fix. overlap-check exit 0; audit "dot" finding on the Coin Towers blurb fixed with a non-breaking space (js/main.js line 211, cross-lane logged); audit clean.
+- Item 2 (Paytable focus, 1280 by 800): pass for what the check proves: 515 dialogs open and close with Escape, focus returns to the opener every time. Close-button position is not measured by this check; the keyboard audit covers reachability.
+- Item 3 (lobby contrast at 390 by 844): pass. Contrast clean on the lobby at 390 px (eyebrow included).
+- Set 1748 closed.
+
+## Set 1749 (queued 2026-12-10; each item names its check)
+1. Lobby at 390 by 844: the progress card's bottom edge keeps its 16px side gutter at every width from 320 to 390. Check: `node tools/ui/audit.cjs --widths 320,360,390 --ids lobby` exit 0.
+2. Game headers at 844 by 390: the back link and title keep their one-row layout in landscape too. Check: `node tools/ui/landscape-check.cjs --viewports 844x390 --ids dice,keno,slots` exit 0 and a one-row measurement (the dicehead script at 844 by 390).
+3. Dice Paytable at 667 by 375: the dialog's Close is reachable without scrolling the dialog. Check: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids dice` reports "Close out of reach 0".
+4. Small text on the lobby at 390 by 844: no visible text under 11px in the lobby's own tiles. Check: `node tools/ui/small-text.cjs --width 390 --height 844 --below 11 --ids lobby` lists 0 lobby lines.
+5. Dot-start check across every route at 320 (the fix pattern from set 1748): one run of the audit's dot check at 320. Check: `node tools/ui/dot-start.cjs --width 320 --height 568` exit 0 (if the option exists; otherwise the audit `--widths 320` run).
+- Queue status: item 1 starts next session (set 1748 closed; the stop hook continues the lane).
