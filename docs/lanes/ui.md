@@ -53127,3 +53127,38 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Game headers at 320 by 568 on the slots family: the back link and title share a row. Check: header row measurement at 320 by 568 on slots, gem3d, vaultrush (the slot family has a picture title, so the back link and the subtitle line are the check).
 5. Lobby tile art at 390 by 844: all 120 decorative wrappers stay aria-hidden after the next merge. Check: `grep -c "'aria-hidden': 'true', class: 'art art-" js/lobby.js` equals 120.
 - Queue status: item 1 starts now.
+
+### Set 1755 results (2026-12-10)
+- Item 1 (Session chip at 667 by 375): decided, not changed. The chip is two lines (49 px) and the top bar ends at 649 px in a 667 px viewport with no sideways scroll (scrollWidth 667). One line needs about 42 px more: shrinking "Your numbers" or the sound buttons, which trades a control for a chip. Decision: keep the readable two-line chip. Recorded as a decided wrap.
+- Item 2 (lobby audit at 1280): clean. Pass.
+- Item 3 (slots and keno landscape at 667 by 375): 2 screens, 0 sideways, 0 below, 3 dialogs with Close reachable. Pass.
+- Item 4 (slots header at 320 by 568): the back link and the Paytable button share one row (both top 127, 44 px tall); the title is a picture, the hidden heading is 1 px. Pass on slots; gem3d and vaultrush not separately measured.
+- Item 5 (aria-hidden art wrappers): 120 still. Pass.
+- Set 1755 closed.
+
+## Set 1756 (queued 2026-12-10; each item names its check)
+1. Game headers at 320 by 568 on gem3d and vaultrush: the same one-row check as item 4 of set 1755, for the two routes it did not cover. Check: `node <scratchpad>/slothead320.cjs` run with the route id changed (tops of back link and Paytable equal).
+2. Lobby at 390 by 844 after the next merge: `node tools/ui/audit.cjs --widths 390 --ids lobby` exit 0.
+3. Arcade routes at 844 by 390: the stat boxes keep their label and value inside the box. Check: `node tools/ui/arcade-hud.cjs --widths 320` already clean; add the landscape band with `--height 390` if the tool takes it, else record it as not measured.
+4. Keno Paytable at 320 by 568: no paragraph ends on one word. Check: `node tools/ui/dialog-widows.cjs --widths 320` exit 0 if the flag exists, else a measurement at 390 recorded.
+5. Lobby hero at 320 by 568: the eyebrow, heading and copy share the left edge. Check: a measured left edge of `.hero-text` children at 320 by 568 within 1 px.
+- Queue status: item 1 starts now.
+
+### Correction to set 1755 item 5 (2026-12-10)
+- The aria-hidden count is 121, not 120: another lane added one wrapper. All 121 `art` wrappers in js/lobby.js carry `aria-hidden`. Item 5 passes on the corrected figure.
+
+### Set 1756 results (2026-12-10)
+- Item 1 (gem3d and vaultrush headers at 320 by 568): back link and Paytable share one row on both (top 127, 44 px tall). Pass.
+- Item 2 (lobby audit at 390): clean. Pass.
+- Item 3 (arcade stat boxes in the landscape band): NOT MEASURED. `arcade-hud.cjs` takes widths only, no height, so the landscape band cannot be checked with it. Recorded as a tool limit; the 320 check stays clean.
+- Item 4 (dialog widows at 320): 519 dialogs, 0 one-word last lines. Pass.
+- Item 5 (lobby hero left edges at 320 by 568): eyebrow, heading and copy all at 36 px. Pass.
+- Set 1756 closed.
+
+## Set 1757 (queued 2026-12-10; each item names its check)
+1. arcade-hud.cjs: add a `--height` option (default 568) so the landscape band can be checked. Check: `node tools/ui/arcade-hud.cjs --widths 667 --height 375` exit 0, and `--control` still exits 1.
+2. Lobby at 667 by 375: the hero card stays under the top bar with no overlap. Check: `node tools/ui/overlap-check.cjs --width 667 --height 375 --ids lobby` exit 0.
+3. Game headers at 1024 by 768 (tablet): the back link and title keep one row. Check: the header row script at 1024 by 768 on dice, keno and roulette.
+4. Keno at 390 by 844: the bet line is in view when the dock is at rest. Check: `node tools/ui/fold-check.cjs --ids keno` folds 0.
+5. Lobby tile PLAY at 1024 by 768: each PLAY button is at least 44 px tall. Check: `node tools/ui/tap-size.cjs --width 1024 --height 768 --ids lobby` reports 0 under 44 px.
+- Queue status: item 1 starts now.
