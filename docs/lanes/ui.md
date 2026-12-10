@@ -53651,3 +53651,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. (open) The game screen's "← Lobby" link keeps a 44 px tap height at 320 by 568. Check: a probe reads the `a.back` rect on `oddone` and `dice` (expect height at least 44).
 - Queue status: five items written with checks. Next: item 2 (the lobby's ENTER tap height), the shortest to run.
 
+## Set 1805 closed: five first-minute checks, all passed
+1. DONE: the search field at 390 by 500 with focus: top 298, bottom 342, inside the viewport (a short screen standing in for the keyboard-open case). No change.
+2. DONE: all 413 lobby ENTER buttons at 390 are 44 px tall (min 44, max 44, none under 44).
+3. DONE: no wrapped button labels on slots and slotsboost at 390 (`wrapbtn.cjs`, 0 hits).
+4. DONE: "Your numbers" at 320 by 568 scrolls inside itself (overflow-y auto, content taller than the panel), and its Close button sits at 75 to 121 px, in view (`numbers320.png`).
+5. DONE: the "← Lobby" link is 68 by 44 px on Odd One Out and Dice Hands at 320 by 568.
+- Set 1805 closed. Next: set 1806 is not yet written; the queue is empty again, so the next run writes five items from a new lens (the keyboard-only path through a game: Tab order from the bet chips to the main action on the slots and dice screens) before starting the first.
+
