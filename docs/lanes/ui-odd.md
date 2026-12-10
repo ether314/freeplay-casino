@@ -5882,3 +5882,19 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Recorded for the games lane: the risk row's placement is now the lobby's CSS, not the game's. If the games lane changes its class names, the rule `[class*="-risk"]` still matches any "-risk" class, but a new risk row that is not a direct child of the section would not move.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 36 remaining routes are in docs/lanes/reports/landscape568x320-main-bottom.txt. Start with Two Dice (327), Heads Red Boost (330), Two Dice Boost (344), then the 383 to 396 px routes (Pick Box, Zigzag, Sum to Ten), measured with stack.cjs first.
+
+## Set 1265 (2026-12-10): Sum to Ten and Boost (2 routes cleared); Pick Box and Zigzag recorded as structural
+- Rule UI-O1265-1 (Sum to Ten and boost): the single column (pick rows 136 px, ten dice 106 px, total, message, bet panel) split into two columns, the pick rows and dice on the left (260 px column, drawn at 70%), the total, message and bet panel on the right. Roll on screen (st568.png). 396 px before.
+- Tried and reverted, Pick Box (383 px): the boxes need the full width (six boxes in one row, about 500 px). In a 220 px column they overlap the right column's message and pay row (pb568 screenshot showed the overlap). Reverted. Structural: a 2-row box grid would cost about the same height it saves. Record for a later decision (the boxes' layout is the features/games lane's).
+- Tried and reverted, Zigzag (384 px): the games' risk row moved under the board overlaps the board's bars, because the board is 190 px tall and the bet panel spans two rows. Moving the risk row into the right column leaves about 30 px over. Structural; it is the same risk-row class as set 1264 but the board is taller. Record for the games lane (the risk row and board height).
+- Count 50 to 48. Newly below: none. Audit at 320 and 390 clean (3 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the 48 routes in docs/lanes/reports/landscape568x320-main-bottom.txt. Start with Two Dice (327), Heads Red Boost (330), Two Dice Boost (344); then the structural ones are recorded. Vision items for a later section are in the lane notes.
+
+## Set 1266 (2026-12-10): Two Dice and Two Dice Boost (2 routes cleared)
+- Finding, again: the Two Dice boost's section class is `twodice` (shared with the base). The rules of set 1262 named `.twodiceboost` and did nothing. Rules here name `.twodice`.
+- Rules UI-O1266-1 and -2 (Two Dice): the pick row's top margin and the message's margins at 0, the stat row at 65%, and the picture row's padding at 0. Base route cleared (327 to under 320).
+- Rule UI-O1266-3 (Two Dice, both): the header title at 21 px on one line and the subtitle at 12 px. The boost's title ("Two Dice Total Boost") wrapped to two lines (46 px header), which cost 15 px. A `white-space: nowrap` on the subtitle made the page scroll sideways (sideways 1), so it was removed; the subtitle wraps in two lines and the header is still short enough. Trade-off: the base route's title and subtitle are smaller in this size only.
+- Count 48 to 46. Newly below: none. Audit at 320 and 390 clean (4 screens). Screenshot checked (tdb568.png: Roll on screen, title on one line).
+- Still below: Heads Red Boost (330), and the structural routes recorded in set 1265 (Pick Box, Zigzag) plus the 342 to 396 px routes in the report. Heads Red Boost's title may wrap the same way; measure with stack.cjs before any change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

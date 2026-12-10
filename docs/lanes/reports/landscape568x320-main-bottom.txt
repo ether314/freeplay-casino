@@ -1,7 +1,5 @@
 bottom_px	route
-327	twodice
 330	headsredboost
-344	twodiceboost
 346	switchgrid
 346	switchgridboost
 348	echo
@@ -17,8 +15,6 @@ bottom_px	route
 383	pickboxboost
 384	zigzag
 384	zigzagboost
-396	sumtoten
-396	sumtotenboost
 432	symmetrygrid
 449	symmetrygridboost
 471	suithunt

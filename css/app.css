@@ -2204,3 +2204,33 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.balancebeam, .bracket, .cheapestroute, .gapfill, .geartrain, .tidepools, .tangle, .mirrormaze, .roombooking, .mapcolors, .hailstone) > [class*="-risk"] { grid-column: 1; grid-row: 3; margin: 0 !important; position: relative; top: 14px; }
   body .game:is(.balancebeam, .bracket, .cheapestroute, .gapfill, .geartrain, .tidepools, .tangle, .mirrormaze, .roombooking, .mapcolors, .hailstone) > .bj-panel { grid-column: 2; grid-row: 2 / span 2; }
 }
+
+/* UI-O1265-1: Sum to Ten and boost at 568 by 320: a single column of pick rows, a ten-die row, a total, a message and the bet panel, 396 px tall, so Deal ends 76 px below the edge. Split the game into two columns: the picks and the dice on the left, the total, the message and the bet panel on the right, with the picks drawn at 80% and the 14 px row margins at 4 px. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.sumtoten) { display: grid !important; grid-template-columns: 260px minmax(0, 1fr) !important; column-gap: 12px; row-gap: 4px; align-items: start; }
+  body .game:is(.sumtoten) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.sumtoten) > .st-picks { grid-column: 1; grid-row: 2 / span 2; margin: 4px 0 !important; zoom: 0.7; }
+  body .game:is(.sumtoten) > .st-dice { grid-column: 1; grid-row: 4; margin: 4px 0 !important; zoom: 0.7; }
+  body .game:is(.sumtoten) > .st-total { grid-column: 2; grid-row: 2; margin: 0 !important; }
+  body .game:is(.sumtoten) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; }
+  body .game:is(.sumtoten) > .bj-panel { grid-column: 2; grid-row: 4; display: block; max-width: none; }
+}
+
+
+/* UI-O1266-1: Two Dice and Two Dice Boost at 568 by 320. Their section class is "twodice" (the boost shares it), so these rules name the base class. 327 px for the base game: the pick row's top margin goes to 0, the message's margins to 0, and the stat row is drawn at 65%. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.twodice) .ck-picks { margin-top: 0 !important; }
+  body .game:is(.twodice) .dice-message { margin: 0 !important; }
+  body .game:is(.twodice) .dice-stat { zoom: 0.65; }
+}
+
+/* UI-O1266-2: Two Dice, a second trim (4 px over after 1266-1): the picture row's padding is cut to 0 at the top and bottom. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.twodice) .ck-screen { padding-top: 0 !important; padding-bottom: 0 !important; }
+}
+
+/* UI-O1266-3: Two Dice Boost's title ("Two Dice Boost") wraps to two lines in the header, 17 px taller than a one-line header. The boost shares the base class, so the title is drawn at 21 px on the base route too, in this size only, so the boost's title sits on one line. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.twodice) .game-head h1:not(.sr) { font-size: 21px; white-space: nowrap; }
+  body .game:is(.twodice) .game-head > span.muted { font-size: 12px; }
+}
