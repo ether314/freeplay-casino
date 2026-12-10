@@ -2144,7 +2144,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.chuck) .bj-panel { display: block; max-width: none; }
   body .game:is(.chuck) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
-  body .game:is(.chuck) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.chuck) .bj-panel > .chips { zoom: 1; }
   body .game:is(.chuck) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
   body .game:is(.chuck) .ck-screen { zoom: 0.8; margin-top: 4px !important; margin-bottom: 0 !important; }
   body .game:is(.chuck) .ck-pays { zoom: 0.8; margin-top: 0 !important; }

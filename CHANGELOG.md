@@ -1,3 +1,7 @@
+## Art lane: Sum to Ten has its own lobby picture
+
+Sum to Ten and Sum to Ten Boost showed the same single die as Dice Climb. Their tiles now show three dice that add up to ten (4, 3 and 3).
+
 ## Games lane: new game Card Pair Draw and Card Pair Draw Boost
 
 - Five cards drawn from twelve (numbers 1 to 6 in red and black); pairs and a single color pay, and the pairs are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
@@ -58,6 +62,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Chuck-a-luck's chips are full size on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on Chuck-a-luck and its boost are 44 px across, not 35 px. The Roll button and the rest of the screen stay where they were.
 
 ## UI lane: the bet steppers on the slot-style machines are 44 px on a tablet held upright at 761 to 800 px wide
 

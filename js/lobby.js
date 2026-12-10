@@ -146,6 +146,8 @@ export const artDieCoin = () => h('div', { 'aria-hidden': 'true', class: 'art ar
 // the newest games (art lane, 2026-11-23): each tile shows its own game, not the card fan the older card games share
 // four dice, for Six Count (art lane, 2026-11-24): the tile had two dice for a four-dice game
 export const artFourDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));
+// three dice that sum to ten (4 + 3 + 3), for Sum to Ten and its Boost (art lane, queue 573 item 166): the tile shared Dice Climb's single die
+export const artSumToTen = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-three' }, h('div', { class: 'art-rays' }), die('l', 4), die('c', 3), die('r', 3));
 export const artThreeDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-three' }, h('div', { class: 'art-rays' }), die('l', 2), die('c', 5), die('r', 4));
 export const artSuitPair = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♥', true), miniCard('2', '♥', true));
 export const artColourPair = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♠', false), miniCard('2', '♣', false));
