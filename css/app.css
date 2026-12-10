@@ -2257,3 +2257,18 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.suithunt) .bet-line > .dice-bet-tools, body .game:is(.suithunt) .bet-line > .btn.big { margin-top: 0 !important; }
   body .game:is(.suithunt) > p.hint { grid-column: 1 / -1; grid-row: 6; margin: 0 !important; }
 }
+
+/* UI-O1270-1: Cycle Count and its boost at 568 by 320 (the boost shares the base class .cyclecount). The header wraps to 111 px (the title takes its own row, the status a third), and the bet panel sits under the board in the lower row, so Deal is at 485 px. Keep the header on one line (title 21 px, status 12 px, one row), put the board on the left and the bet panel at the top of the right column, the message under the board and the risk row under the bet panel. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.cyclecount) .game-head { flex-wrap: nowrap !important; }
+  body .game:is(.cyclecount) .game-head h1:not(.sr) { flex-basis: auto !important; font-size: 21px; white-space: nowrap; }
+  body .game:is(.cyclecount) .game-head > span.muted { font-size: 12px; }
+  body .game:is(.cyclecount) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.cyclecount) > .cc-board { grid-column: 1; grid-row: 2; }
+  body .game:is(.cyclecount) > .bj-panel { grid-column: 2; grid-row: 2; }
+  body .game:is(.cyclecount) > .dice-message { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.cyclecount) > .cc-risk { grid-column: 2; grid-row: 3; margin: 0 !important; }
+  body .game:is(.cyclecount) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.cyclecount) .bet-line > .dice-bet-tools, body .game:is(.cyclecount) .bet-line > .btn.big { margin-top: 0 !important; }
+  body .game:is(.cyclecount) > p.hint { grid-column: 1 / -1; grid-row: 4; margin: 0 !important; }
+}
