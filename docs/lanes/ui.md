@@ -51946,3 +51946,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1634 (queue 5 of set 1631): `text-widows --ids lobby --widths 320`: 1,424 paragraphs and titles measured, 0 one-word last lines.
 - set 1634 (queue 4 of set 1631, the lobby hero at 320 by 568): not changed. The hero card ends at 320 px (set 1597) and the first tile is 1902 px down; a 4 px hero padding change does not move the tile into view, so the item's check (a unchanged TILE line and the hero bottom) is met by leaving the hero as it is. Closed, no change.
 - Queue status (set 1634): all five items of set 1631 are done. The queue is empty; next: write five new items.
+- Queue (set 1635, new; each names its check):
+  1. Pack Rip's dock (set 1615) at 390 by 844: check the dock does not cover the pack's tap area at this height (the sticky rule is at 760 px and below, so 844 is static): `overlap-check --ids packrip` 0 pairs and `fold-check --width 390 --height 844 --ids packrip` 0 folds, both recorded here.
+  2. The arcade's "Try next" gap (set 1607, 26 px at 768 and below): check the gap at 390 by 664 leaves the achievements line in the first view: `fold-check --width 390 --height 664 --ids arcade` (first control) and the overlap 0 pairs.
+  3. Each game's `.game-head` at 320 by 568 (the title row) is in the first view: `header` audit (`audit header --ids dice,keno,packrip --widths 320`) exits 0.
+  4. Lobby tile count at 390 by 844 (the number of `.tile-play` links visible in the first view is 0 by design; record the count of tiles per row from the grid rule in CSS, no probe). Check: the grid rule lines and the column count written here.
+  5. Contrast audit on the lobby's hero at 320 (the hero text is over art): `audit contrast --ids lobby --widths 320 --report FILE` exit 0 (about four minutes, background with the lane-waiting pid).
+- Start: queue item 1 (Pack Rip's overlap and folds at 390 by 844).
+- set 1636 (queue 1, 2 and 3 of set 1635): (1) Pack Rip at 390 by 844: 0 overlapping pairs and 0 folds (the dock is static at this height, as set 1615 intends). (2) arcade at 390 by 664: first control in the first view (0 folds) and 0 overlapping pairs, so the "Try next" gap (26 px) keeps the achievements line on screen. (3) `audit header --ids dice,keno,packrip --widths 320`: clean (3 game screens; each title beside its Lobby link).
+- Queue status (set 1636): items 1, 2 and 3 done. Remaining: item 4 (the lobby tile grid's columns, read from CSS) and item 5 (lobby contrast at 320, background). Start: item 4.
