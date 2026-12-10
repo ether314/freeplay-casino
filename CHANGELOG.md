@@ -1,3 +1,10 @@
+## Art lane: the Gem Breaker lobby tile on a 1.25x screen is cut to its box
+
+On a screen set to 125 percent, the Gem Breaker tile was drawn from a copy about 2.4 times its box. The 1.25x copy is now a 494 pixel picture cut to the tile's shape (42.5 dB or better at each of its three tile sizes), so the browser has less picture to throw away. Nothing else about the tile changed.
+
+## Art lane: the Mines lobby tile is cut to its own box
+
+The Mines lobby tile was a 720 pixel picture squeezed into a short box, so the browser drew about 2.7 times more picture than it showed. At a desktop tile width the tile now uses a copy cut to the tile's shape (395 pixels wide at 1x, 784 at 2x, with the same picture). The picture is the same as before, and the browser now shows it at its own size instead of throwing most of it away.
 ## UI lane: the gem and coin games' Launch and Drop fit on a short landscape phone
 
 On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), Gem Breaker, Gem Stack and Coin Pusher put the board or pusher on the left and the controls on the right, as the tablet band does. Launch and Drop now sit above the fold (they were at 822 to 870px), and Marble Race's Start race sits at 402px, down from 924px.
