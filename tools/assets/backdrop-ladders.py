@@ -55,8 +55,10 @@ OVERRIDES = {
 }
 # the Gem Pairs game stage (queue 143 b): its own family `pairs-stage` (copies assets/bg-pairs-stage-<width>.webp from the same master as `pairs`), a cover background drawn at 540 px at every window (height-driven: the box is 360 px tall)
 OVERRIDES['pairs-stage'] = {'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.gp-grid) .mg-stage': (540, [(1, 640), (1.25, 800), (1.5, 960), (2, 1280), (2.5, 1600), (3, 1920), (4, 2400)])}}
-# rules the probe finds under one family name that a later pass moved to a family of their own
-DROP = {'pairs': ['.mg:has(.gp-grid) .mg-stage']}
+# the Gem Pairs lobby tile (queue 144 a): `.art.art-memory` is drawn 282 to 442 px at every density, a 1.57 spread; each copy is 420 px times the previous descriptor, so a density's narrowest draw is at most 1.5 times its copy (the probe's 501.6 px at a 540 px window is a wider tile than that pass measured at 480x667; item 136 reads it)
+OVERRIDES['pairs-tile'] = {'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3, 'rules': {'.art.art-memory': (442, [(1.1, 420), (1.2, 462), (1.3, 504), (1.4, 546), (1.5, 588), (1.6, 630), (1.7, 672), (1.8, 714), (1.9, 756), (2, 798), (2.25, 840), (2.5, 945), (2.75, 1050), (3, 1155), (3.5, 1260), (4, 1470)])}}
+# rules the probe finds under one family name that a later pass moved to a family of their own (both Gem Pairs rules now: `pairs-stage` and `pairs-tile`)
+DROP = {'pairs': ['.mg:has(.gp-grid) .mg-stage', '.art.art-memory']}
 
 
 def load_families():
@@ -81,6 +83,8 @@ def load_families():
     for name, sels in DROP.items():
         for sel in sels:
             out[name]['rules'].pop(sel, None)
+    for name in [n for n, f in out.items() if not f['rules'] and n not in OVERRIDES]:
+        del out[name]
     for name, o in OVERRIDES.items():
         if name not in out:
             out[name] = {'master': o['master'], 'aspect': o['aspect'], 'rules': {}}
