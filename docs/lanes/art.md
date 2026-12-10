@@ -14716,7 +14716,14 @@ QUEUE 25 (written 2026-12-10, each item names its check):
 - (b) DONE (2026-12-10): First Tail at 2x (the plain tile, with its NEW badge): the six coins and the ringed tail read, and the badge sits clear of the picture. No change.
 - (c) DONE (2026-12-10): Longest Run and its boost showed four heads, the same as Quad Heads, but the copy names the longest run of heads. Added `artLongestRun` in `js/games/new-game-art.js` (a tail, then a ringed run of three heads) and wired both tiles in `js/main.js`. Read at 390; audit clean at 320 and 390 on longestrun and longestrunboost.
 
-NEXT (queue 25, written 2026-12-10): (a) two more arcade tiles at 390 (not yet read: pick two arcade tiles whose copy names an object).
+- (a) DONE, no change (2026-12-10): Stack Tower (three slabs over a city, "stack the slabs") and Quick Draw (a green disc, "tap on green") both read at 390 and fit their copy.
+
+QUEUE 26 (written 2026-12-10, each item names its check):
+- (a) Gem Catch ("catch the gems"): read the tile at 390; if the picture does not show gems falling or a catch, give it one. Check: tile read at 390, audit on catch at 320 and 390.
+- (b) Whack-a-Gem ("tap on green" family): read the tile at 390; the picture should show a hole or a gem that pops up. Check: tile read at 390, audit on whack at 320 and 390.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) and (b). Check: exit 0, result recorded here.
+
+NEXT (queue 26, written 2026-12-10): (a) Gem Catch tile at 390.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
