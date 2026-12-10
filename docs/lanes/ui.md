@@ -53993,4 +53993,13 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 3. (open) `audit --ids triple,wildtriple --widths 390` exit 0 (two slot-family routes no recent check has covered at phone width).
 4. (open) `focus-return.cjs --width 561 --height 900` exit 0 after the set 1830 header lines.
 5. (open) `overlap.cjs --root .game-head --ids envy,girls,slotsboost,vaultboost --widths 561` exit 0.
-- Queue status: item 1 done (tool change in `tools/ui/return-text.cjs`, lobby mode only); items 2 to 5 next.
+- Set 1832 results: (2) DONE, Gem HD block heights at 390 by 844 (no return line on its header): game-head top 139 h 44; stage top 195 h 756; cabinet top 224 h 696; plaque 224 h 63; reels-wrap 321 h 195; win-lines 548 h 74; play-mode row 628 h 44; HUD 678 h 242; SPIN top 766 h 66, bottom 832 (12 px spare). The header return adds a 22 px row, which puts SPIN at 854: 10 px short. (3) DONE: `audit --ids triple,wildtriple --widths 390` exit 0. (4) DONE: `focus-return --width 561 --height 900`: 599 dialogs, 0 failures. (5) DONE: `overlap --root .game-head` at 561: 0 of 4.
+- Set 1832 closed.
+
+## Set 1833: the Gem HD header, and the 561 band's last checks (queue)
+1. (open) Gem HD's header return with a 10 px saving: the header's Paytable button and the return text share one row at 390 (the return text moves to the title's line, the title is hidden at this width already), only for `.machine-gem-rush-hd`. Check: `fold-check --ids gemhd --width 390 --height 844` 0 folds with the line, `overlap --root .game-head --ids gemhd --widths 390` exit 0, and `return-text --lobby` lists no NO RETURN line.
+2. (open) `text-widows.cjs --ids lobby --widths 561` exit 0.
+3. (open) `landscape-check.cjs` rerun after set 1830: the main-action count stays at 7 or fewer, with sideways scroll 0.
+4. (open) `audit.cjs contrast --dialogs --widths 390 --height 844` exit 0 (the dialogs at phone height).
+5. (open) `tap-gap.cjs --width 561 --height 900` after set 1830: the count is recorded; it should be the roulette 286 again, with no new pairs.
+- Queue status: set 1833 written; item 1 next.
