@@ -52654,3 +52654,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 3. Check: `landscape-check --viewports 568x320` lists these routes with the same cause (picture height); the count of 19 is unchanged by this set and is recorded in set 1710.
 4. Close set 1711 with one line each in these notes, then ship.
 - Queue status (set 1711): items 1 and 2 done; item 3 done by set 1710's run; item 4 open.
+- set 1711 item 4 and set 1710 item 4 (close): both closed. Set 1710: items 1 to 3 pass, item 1 a decision (Paytable copy kept), item 3 recorded (19 actions below 320 px landscape, all in the slots and picture families, set 1711). Set 1711: items 1 to 3 done, item 2 accepted as a limit.
+
+## Set 1712 (written when set 1711 closed; each item names its check)
+1. Keyboard path (`audit.cjs keyboard`, every screen at 1280 px): run and recorded. DONE: KEYBOARD clean, 372 screens, exit 0. Pass.
+2. Contrast at 320 by 568 for the lobby and the Pack Rip swipe hint (`audit.cjs contrast --widths 320 --height 568 --ids lobby,packrip`): clean or each failure fixed in its colour token. Check: exit 0.
+3. Small text under 11 px on the lobby at 1280 by 800 (`small-text.cjs --below 11 --width 1280 --height 800 --ids lobby`): record; no change unless a control label is under 11 px.
+4. Close set 1712 with one line each in these notes, then ship.
+- Queue status (set 1712): item 1 done; items 2 to 4 open.
