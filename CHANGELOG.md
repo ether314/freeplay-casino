@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush machine frame loads 17 KB less on a 3x phone
+
+The golden frame around the reels is stored as one picture per screen density; twelve of those pictures (the base and the Boost frame, 480 to 816 px wide) are re-encoded with sharper colour handling and are 120 KB smaller in all (a 3x phone's frame goes from 39 KB to 22 KB), reading at least as well as before against the source art. Side-by-side screenshots of the machine look the same.
+
 ## Art lane: the Boost slot machine's title plaque is sharper on phones at 2x and up
 
 The border of the Gem Rush Boost title plaque was a double-compressed copy that read 38 dB against its master on a phone at 3x (the lane's floor is 42). It is now a near-lossless copy that reads 45 dB there, 26 KB heavier (43 to 70 KB), on screens at 2.06x and up.
