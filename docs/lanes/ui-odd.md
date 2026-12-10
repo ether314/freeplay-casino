@@ -6679,3 +6679,10 @@ These are the lane's calls, made so the next session does not repeat the failed 
 ## Set 1355 (2026-12-10): Vision 1 checked: the Dice height limit is unchanged on main
 - `css/dice.css` line 67 still reads `(max-width: 560px) and (max-height: 900px)`. The games lane's recent dice.css commits (dc0cf497, 2dd61d95) touched the label rule, not the height limit. Vision 1 stays parked, and the 412 by 915 Dice fold remains open for the games lane.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1357 (2026-12-10): Vision 4 and 5 done; six new games from the games lane fixed (UI-O1357-1)
+- Vision 4, the lobby at 412 by 915 (`lobby412.cjs`): hero bottom 607, filters 1258, first tile 1509 px (390 by 844: 1569). Recorded; no change.
+- Vision 5, the full 568 by 320 run after merging main: 26 below. Six were new, all from the games lane: Code Breaker and its boost (Deal 408 and 425 px), Magic Square and its boost (384 and 401 px), Subset Sum and its boost (408 px each).
+- Change (UI-O1357-1, app.css, end of file): the two-column arrangement of Latin Check (UI-O1326-1), for the three base classes (boosts share them): the head across both columns, the bet panel at the top of the right column at 88 percent zoom, the message under it, the rest on the left.
+- Checks: landscape-check 568 by 320 and 667 by 375 on the six routes: 0 below, sideways 0. Audit at 320 and 390 on the six routes: clean. Full 568 by 320 run after the change: 20 below, the baseline (359 screens, sideways 0). The report is refreshed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
