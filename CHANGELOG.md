@@ -1,3 +1,6 @@
+## Art lane: the Coin Towers picture shows the six-coin goal
+
+The picture had ten coins on four piles; the game starts with six coins and solves to 3-2-1. The picture now shows the 3-2-1 goal with six coins on three piles.
 ## Games lane: new game Elevator Stops and Elevator Stops Boost
 
 Six riders get into a lift and each presses one of eight floors at random, one rider at a time. The lift then stops once at every floor that was pressed, and the number of different floors pays; everyone pressing the same floor is the 1-in-32,768 jackpot. 96.0000% exact over all 262,144 button lists (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 4 stops). The simulator checks the counts against Stirling numbers of the second kind and inclusion-exclusion.
