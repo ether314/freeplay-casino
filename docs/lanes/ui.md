@@ -53938,9 +53938,18 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Set 1826 closed: item 1 (92 folds at 390 by 780, the known count, the worst 59 px over, owner's decision), item 2 (landscape: 7 actions below, recorded), item 3, item 4 (0 tap pairs at 390), item 5 all done.
 
 ## Set 1827: the 390 band's picture, title and focus checks (queue)
-1. (open) `picture-gap.cjs --min 10` at 390 px: count the games whose picture sits under 10 px from its neighbours. Check: the count is recorded; the worst game is fixed only with a band-free rule that keeps the picture's aspect ratio.
-2. (open) `title-sizes.cjs` at 390 px: at most two title font sizes per width. Check: exit 0; any third size is named and matched to its neighbours.
-3. (open) `small-text.cjs --below 11` at 390 px over all routes: expect 0, as at 561 (set 1824). Check: exit 0, or the classes named and raised.
-4. (open) `focus-contrast.cjs --width 390 --height 844` (WCAG 1.4.11, 3:1): exit 0. Check: exit 0, or each failing focus ring named with its background and fixed in the control's own rule.
-5. (open) `text-widows.cjs --ids lobby --widths 390`: 0 one-word last lines. Check: exit 0.
-- Queue status: set 1827 written; item 1 next.
+1. DONE: `picture-gap.cjs --min 10` at 390 px: 100 of 426 routes measured, 0 pictures closer than 10 px to a neighbour (exit 0). Original item: `picture-gap.cjs --min 10` at 390 px: count the games whose picture sits under 10 px from its neighbours. Check: the count is recorded; the worst game is fixed only with a band-free rule that keeps the picture's aspect ratio.
+2. DONE: `title-sizes.cjs`: 2 title sizes at 320, 390 and 1280 px (26 and 22.4 px at 390; 17 routes have no visible title, the same 17 as before, and 14 of them are pictures with a screen-reader heading only, recorded). Original item: `title-sizes.cjs` at 390 px: at most two title font sizes per width. Check: exit 0; any third size is named and matched to its neighbours.
+3. DONE: 0 text elements under 11 px at 390 by 844 across 427 routes (exit 0; `scratchpad/small390-1827.txt`). Original item: `small-text.cjs --below 11` at 390 px over all routes: expect 0, as at 561 (set 1824). Check: exit 0, or the classes named and raised.
+4. DONE: 0 of 7,613 focused controls under 3:1 at 390 by 844 across 427 routes (0 with no outline; exit 0). Original item: `focus-contrast.cjs --width 390 --height 844` (WCAG 1.4.11, 3:1): exit 0. Check: exit 0, or each failing focus ring named with its background and fixed in the control's own rule.
+5. DONE: `text-widows.cjs --ids lobby --widths 390`: 0 one-word last lines in 1,712 paragraphs and titles (exit 0). Original item: `text-widows.cjs --ids lobby --widths 390`: 0 one-word last lines. Check: exit 0.
+- Set 1827 closed: all five items done (1 and 2 measured clean, 3 to 5 clean at 390).
+
+## Set 1828: the lane's Vision list, next (queue)
+Candidates from the lane's own surfaces, each with the check that proves it:
+1. (open) Keno's Play at 561 by 900 (the one recorded fold among the ui-owned screens): look at whether the stake chips can take a second row in the band without covering the board. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` 0 folds, `kenopos.cjs` chips above the bet line, and `audit --ids keno --widths 561` exit 0. If not, keep the trade-off and say why.
+2. (open) Landscape main actions (Bingo, Lottery, Marbles, Pack Rip): name one band-free fix per route if a scroll-free layout exists, else record. Check: `landscape-check.cjs` main-action count below 7.
+3. (open) Lobby first-view at 390 by 844: count the tiles visible above the fold and check the Jump button still shows. Check: `audit --ids lobby --widths 390` exit 0.
+4. (open) `overlap.cjs --root .hero-text --ids lobby --widths 320,390`: exit 0 at the two narrowest phone widths.
+5. (open) `contrast --widths 390 --height 844` (the screens, not the dialogs): exit 0. Check: CONTRAST clean, or each failing line named with its fix in a CONTRAST_EXEMPT-free rule.
+- Queue status: set 1828 written; item 1 next.
