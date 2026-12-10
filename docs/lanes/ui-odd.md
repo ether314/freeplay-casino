@@ -7123,3 +7123,93 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1395 (2026-12-10): the full 568 by 320 sweep after UI-O1394-1: 375 screens, 15 below (the known stage set), sideways 0
 - The four new folds are gone. The 15 remaining are the decided set (stage art and the sins group, gem and vault, Slots, Lottery).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1396 (2026-12-10): Vision 2 checked on the merged tree: 390 by 844 overlap 0 new pairs (375 routes); 667 by 375 sweep 375 screens, 15 below (the known set), sideways 0
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1396, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. A phone-width text-widows run over the whole list at 390 px (the widows bar in the lane's tools). Check: 0 one-word last lines written here.
+- Next: item 5 (text widows at 390 across the list).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1397 (2026-12-10): Vision 5, text widows at 390 px across the list: 2000 paragraphs and titles, 0 one-word last lines
+- `text-widows.cjs --widths 390`: exit 0. No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1397, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. Text widows at 320 and 568 px across the list (the same check at the two narrow bars). Check: 0 one-word last lines at each, written here.
+- Next: item 5 (text widows at 320 and 568 across the list).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1398 (2026-12-10): Vision 5, text widows at 320 and 568 px across the list: 4009 paragraphs and titles, 0 one-word last lines
+- `text-widows.cjs --widths 320,568`: exit 0. No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1398, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. Focus return on the newest routes (the Paytable and "Your numbers" dialogs at 390 px). Check: `focus-return --width 390 --height 844` exits 0 on the routes added since set 1381, written here.
+- Next: item 5 (focus return on the newest routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1399 (2026-12-10): Vision 5, focus return at 390 by 844 on the newest routes (Chain Reaction, Ladder Climb, Water Jugs, Bit Flip, Parking Lot, Stable Match and boosts): 24 dialogs opened and closed by Escape, focus returned to the opener each time
+- `focus-return.cjs --width 390 --height 844` on the twelve routes: exit 0. No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1399, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. The keyboard check (Tab reaches every control; focus outlined) on the newest routes at 1280 px. Check: `audit.cjs keyboard --ids <newest> --report FILE` exits 0, written here.
+- Next: item 5 (keyboard check on the newest routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1400 (2026-12-10): Vision 5, keyboard check on the six newest game screens (Chain Reaction, Ladder Climb, Water Jugs, Bit Flip, Parking Lot, Stable Match): clean
+- `audit.cjs keyboard` at 1280 px: 6 screens, every visible control reached by Tab, every focused control outlined. Exit 0. No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1400, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. Contrast check (WCAG AA) on the newest screens at 390 and 1280 px (`audit.cjs contrast --ids <newest>`). Check: exit 0, written here.
+- Next: item 5 (contrast on the newest screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1401 (2026-12-10): Vision 5, contrast on the six newest screens at 390 and 1280 px: 12 screens, clean
+- `audit.cjs contrast --ids <six newest>`: exit 0. No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1401, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. The phone-width picture gap (`picture-gap.cjs --min 10`) on the newest routes that have a picture. Check: exit 0, written here.
+- Next: item 5 (picture gap on the newest routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1402 (2026-12-10): Vision 5, the picture gap at 390 px: 101 routes with a picture, 0 closer than 10 px
+- `picture-gap.cjs --min 10`: exit 0. No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1402, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The sticky docks: accepted (set 1578). Check: counts as in sets 1375, 1381, 1392.
+5. The landscape check at 844 by 390 (the other landscape height) on the merged tree. Check: the below list written here; new folds named.
+- Next: item 5 (844 by 390 sweep).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
