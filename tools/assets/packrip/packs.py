@@ -156,6 +156,7 @@ def render(tier):
     nt.links.new(bump.outputs["Normal"], emboss.inputs["Normal"])
     nt.links.new(emboss.outputs["Normal"], bsdf.inputs["Normal"])
     bsdf.inputs["Metallic"].default_value = METAL
+    # pack rounds, round 23 (rejected): a roughness per tier (Sprout 0.42, Ember 0.34, Prism 0.24) changed the packs by 2.2% and 2.9% RMSE against a 1.4% noise floor (Ember, unchanged, moved 1.4%); the three read the same side by side. The tiers already read apart by their ribbon, gems, mascot and softbox ramp.
     bsdf.inputs["Roughness"].default_value = 0.34
     bsdf.inputs["Coat Weight"].default_value = COAT
     bsdf.inputs["Coat Roughness"].default_value = 0.1
