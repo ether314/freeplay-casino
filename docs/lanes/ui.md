@@ -51701,3 +51701,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1926. Vision: 1024 px group 21 (the six after catch in `audit.cjs list`). Check: all three clean.
   1927. Vision: 1024 px group 22 (the six after that). Check: all three clean.
 - Start: queue item 1925.
+
+## Set 1565 (items 1925 to 1927 done: the 1024 px sweep is complete)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1925 (walkboost, wheel, whack, stack, reaction, catch, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 695 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- Item 1926 (echo, strike, lockpick, dig, memory, progress, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 773 measured, 0 one-word last lines, exit 0; dot-start 5 screens, 0 findings, exit 0 (the tool measures five; progress has no dot target).
+- Item 1927 (arcade, play-money, at 1024 px): audit AUDIT clean (2 game screens and the lobby), exit 0; text-widows 711 measured, 0 one-word last lines, exit 0.
+- Sweep result: the 1024 px rolling sweep of all 332 routes in `audit.cjs list` order is complete: audit clean in every group, widows 0 one-word last lines in every group, dot-start 0 findings in every group.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the sweeps are finished at 533 and 1024 px. The next work is a decision for this lane, recorded here as a Vision item with its check:
+  1928. Vision: the parked item UI-1649 (sixsymbols at 533 by 768, Roll bottom 1076 px). Check: name the stage that makes the button tall with a route-level measurement, and write its height here; a fix goes to the games lane as a cross-lane request if the stage is theirs.
+  1929. Vision: the Calm or Wild row folds (cyclecount, zigzag, dialspreadboost, colorruns; sets 1464, 1483). Check: the cross-lane requests (1674, 1718) answered in cross-lane.md, or the requests re-sent with the measured heights.
+  1930. Vision: the keno landscape item (queue 1343, parked under Blocked). Check: a measured landscape run at 844 by 390 on keno with the bet-row overlap either fixed or recorded with its figures.
+- Start: queue item 1928.
