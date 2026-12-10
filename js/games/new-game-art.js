@@ -703,6 +703,20 @@ export const artLongestRun = () => {
   return frame('longestrun', ...out);
 };
 
+export const artLuckyFive = () => {
+  // five reels in a row, each showing one symbol, a gold payline under them: five reels, one line of three
+  const out = [];
+  const colours = [GOLD, TEAL, PINK, GOLD, SKY];
+  [0, 1, 2, 3, 4].forEach((i) => {
+    const cx = 36 + i * 32;
+    out.push(el('rect', { x: cx - 13, y: 40, width: 26, height: 60, rx: 5, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: cx - 9, y: 45, width: 18, height: 50, rx: 3, fill: '#2a1648' }));
+    out.push(el('circle', { cx, cy: 70, r: 7, fill: colours[i], stroke: '#8a5a00', 'stroke-width': 1.5 }));
+  });
+  out.push(el('line', { x1: 20, y1: 116, x2: 180, y2: 116, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('lucky5', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
@@ -869,4 +883,16 @@ export const artMirrorRun = () => {
   out.push(el('path', { d: 'M34 56 Q100 22 166 56', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '2 7' }));
   out.push(el('line', { x1: 100, y1: 30, x2: 100, y2: 58, stroke: '#fff', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0.8 }));
   return frame('mirror', ...out);
+};
+
+export const artLadderClimb = () => {
+  // five rails, a few rungs, and a gold path winding down from the left rail
+  const out = [];
+  const X = (i) => 28 + i * 36;
+  for (let i = 0; i < 5; i++) out.push(el('line', { x1: X(i), y1: 20, x2: X(i), y2: 130, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  const rungs = [[0, 40], [2, 52], [1, 70], [3, 62], [0, 92], [2, 100], [3, 112]];
+  rungs.forEach(([g, y]) => out.push(el('line', { x1: X(g), y1: y, x2: X(g + 1), y2: y, stroke: SKY, 'stroke-width': 5, 'stroke-linecap': 'round' })));
+  out.push(el('polyline', { points: `${X(0)},20 ${X(0)},40 ${X(1)},40 ${X(1)},70 ${X(2)},70 ${X(2)},100 ${X(3)},100 ${X(3)},112 ${X(4)},112 ${X(4)},130`, fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  out.push(el('circle', { cx: X(4), cy: 130, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('ladder', ...out);
 };
