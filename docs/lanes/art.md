@@ -15622,7 +15622,19 @@ QUEUE 105 (written 2026-12-10, each item names its check):
 - (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 105, written 2026-12-10): (a) read the next four BOOSTED tiles after Chain Reaction Boost.
+- (a) DONE (2026-12-10), BOOSTED tiles after Chain Reaction Boost in `js/main.js` order, read at 390 px:
+  - Water Jugs Boost ("a 3-unit and a 5-unit jug"): two jugs, the right one taller. Matches. Badge clear. No change.
+  - Bit Flip Lights Boost ("a 3×3 grid of lights"): nine cells in a 3×3 grid, lit and dark. Matches. Badge clear. No change.
+  - Stable Marriage Boost ("three men, three women"): three on each side. Matches. DEFECT (near-touch): the left circle came within 0.7 px of the pill. Fixed: `artStableMatch` moves the left column 3 units right (`const LX = 55`). Re-read: clear, about 3.5 CSS px. The plain Stable Marriage shares the picture. Audit `--ids stablematch,stablematchboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 exit 0.
+  - Parking Lot Boost ("six cars, six spots"): six spots, four cars parked and two empty, a car driving forward. The game has six spots and six cars arriving one after another, so a mid-round snapshot is a valid depiction. No change (a sample-picture decision, like Keno's).
+- (b) Standing corner check: `--gap 0` now lists the three bounding-box-only cases (Rope Knots Boost, Elevator Stops Boost, Hailstone Boost); Stable Marriage Boost is no longer listed.
+
+QUEUE 106 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Parking Lot Boost, at 390 px with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 106, written 2026-12-10): (a) read the next four BOOSTED tiles after Parking Lot Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

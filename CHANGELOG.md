@@ -1,3 +1,7 @@
+## Art lane: the Stable Marriage picture clears the BOOSTED pill
+
+The left column of men (A, B, C) came within a pixel of the BOOSTED pill at phone width. The column moves 3 units right, so the pill and the circles have a clear gap. The plain Stable Marriage shares the picture and moves with it.
+
 ## Art lane: four BOOSTED pictures clear their badge
 
 Nim Heaps Boost, Code Breaker Boost, Ladder Climb Boost and Tangle Boost each had a picture shape touching the BOOSTED pill at phone width. The pictures sit a few units lower, so each has a clear gap under the pill. The plain tiles share these pictures and move with them.
