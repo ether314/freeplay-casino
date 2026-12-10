@@ -53262,3 +53262,76 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby hero at 1024 by 768: the eyebrow and heading share the left edge. Check: `.hero-text` children left edges at 1024 by 768 within 1 px, recorded.
 5. Contrast of the lobby at 667 by 375: `node tools/ui/audit.cjs contrast --ids lobby --widths 667 --height 375` exit 0.
 - Queue status: item 1 starts now.
+
+### Set 1763 results (2026-12-10)
+- Item 1 (Keno Play at 390 by 844): Play at 779 to 832 px inside the first view, page 1,707 px tall. At 320 by 568 the same button is at 1,461 px in a 1,780 px page (set 1762). The phone-portrait width shows Play in the first view; the 320 width does not. Recorded.
+- Item 2 (lobby pills at 667 by 375): balance chip 40 px; the Session chip is 49 px (two lines). The item's "30 px" premise was wrong at this width (30 px is the 1280 figure). Decided wrap, as in set 1755 item 1. Recorded.
+- Item 3 (clip scan at 667 by 375): exit 0; 0 of 397 routes with clipped text. Pass.
+- Item 4 (hero left edges at 1024 by 768): eyebrow, heading and copy all at 62 px. Pass.
+- Item 5 (lobby contrast at 667 by 375): clean. Pass.
+- Set 1763 closed.
+
+## Set 1764 (queued 2026-12-10; each item names its check)
+1. Keno at 320 by 568: a decision on the Play position. The page is 1,780 px tall and Play is below the fold; the sticky bet line is the candidate. Check: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids keno` reports "main action below the viewport 0" after the change, or the decision is recorded with the measurement.
+2. Lobby at 390 by 844: the search field's placeholder is visible (not clipped by the input width). Check: `.search-row input` width and the placeholder's rendered width measured, recorded; a placeholder wider than the input is a finding.
+3. Lobby at 1280 by 800: the top bar's "Your numbers" button is 120 px wide (set 1759): re-check after the next merge. Check: `.numbers-btn` width recorded.
+4. Dice route at 390 by 844: the subtitle "1 to 100 · 96% return" is one line. Check: `.game-head .muted.small` height 20 px at 390 by 844, recorded.
+5. Lobby at 844 by 390: the top bar's Session chip is one line in landscape (it is wider at 844). Check: `.topbar .pill` height recorded at 844 by 390; a two-line chip is recorded as decided if it wraps.
+- Queue status: item 1 starts now.
+
+### Set 1764 results (2026-12-10)
+- Item 1 (Keno at 320 by 568): decided, no change. Play is at 1,461 px in a 1,780 px page and moves with the scroll (1,000 px of scroll brings it into view). The bet line is static on short phones by decision UI-W336 (css/app.css line 1277: a sticky bet line covered the board's bottom row at 320 by 700). The landscape-check finding is the known consequence. Recorded.
+- Item 2 (lobby search at 390 by 844): input 358 px wide, placeholder "Search 393 games" about 142 px. Pass.
+- Item 3 (Your numbers width at 1280): 120 px. Pass.
+- Item 4 (dice subtitle at 390 by 844): 20 px, one line. Pass.
+- Item 5 (top-bar pills at 844 by 390): 40 px and 30 px; the Session chip is one line in landscape. Pass.
+- Set 1764 closed.
+
+## Set 1765 (queued 2026-12-10; each item names its check)
+1. Lobby at 320 by 568: the search placeholder fits its input (358 px at 390 by 844, so at 320 check the input width). Check: `.search-row input` width at 320 by 568 minus the placeholder width ≥ 0, recorded.
+2. Game headers at 844 by 390 on the slot family (gem3d, vaultrush): the back link and the Paytable share one row in landscape. Check: header tops measured with the slothead script at 844 by 390.
+3. Lobby hero at 390 by 844: the heading wraps to at most two lines. Check: `.hero h1` height at 390 by 844 ≤ 2 lines (≤ 2 × line-height).
+4. Keno at 390 by 844: the Play button is in the first view (set 1763 item 1 measured 779 to 832 px). Re-check after the next merge. Check: `keno390.cjs` Play bottom ≤ 844.
+5. Lobby tap size at 320 by 568: 0 lobby targets under 44 px. Check: `node tools/ui/tap-size.cjs --width 320 --height 568 --ids lobby`.
+- Queue status: item 1 starts now.
+
+### Set 1765 results (2026-12-10)
+- Item 1 (search input at 320 by 568): input 288 px, placeholder about 142 px. Pass.
+- Item 2 (slot headers at 844 by 390): gem3d and vaultrush, back link 84 px and Paytable 83 px (one row). Pass.
+- Item 3 (hero heading at 390 by 844): 63 px, two lines. Pass.
+- Item 4 (Keno Play in the first view at 390 by 844): Play 779 to 832 px, inside 844 px. Pass.
+- Item 5 (lobby tap size at 320 by 568): 17 targets, 0 under 44 px. Pass.
+- Set 1765 closed.
+
+## Set 1766 (queued 2026-12-10; each item names its check)
+1. Lobby at 1280 by 800: the search row's input is at least 280 px wide. Check: `.search-row input` width recorded at 1280 by 800.
+2. Game headers at 1024 by 768 on the slot family (gem3d, vaultrush): one row for the back link and the Paytable. Check: the slothead measurement at 1024 by 768, tops within 3 px.
+3. Lobby tile PLAY buttons at 1280 by 800: each PLAY is at least 44 px tall. Check: `node tools/ui/tap-size.cjs --width 1280 --height 800 --ids lobby` reports 0 under 44 px.
+4. Lobby hero at 568 by 320: the hero's heading stays on one or two lines and above the first tile. Check: `.hero h1` lines and the hero bottom ≤ the first tile top at 568 by 320, recorded.
+5. Keno Paytable at 390 by 844: the dialog's Close reaches the top edge of the dialog without scrolling. Check: `node tools/ui/focus-return.cjs --width 390 --height 844` exit 0 (the tool already opens the Paytable), plus the Close's top ≥ the dialog's top, recorded.
+- Queue status: item 1 starts now.
+
+### Set 1766 results (2026-12-10)
+- Item 1 (search input at 1280 by 800): 360 px. Pass.
+- Item 2 (slot headers at 1024 by 768): gem3d and vaultrush, back link 84 px and Paytable 83 px (one row). Pass.
+- Item 3 (lobby tap size at 1280 by 800): 46 targets, 0 under 44 px. Pass.
+- Item 4 (hero at 568 by 320): heading two lines; hero bottom 176 px, first tile top 282 px. Pass.
+- Item 5 (Paytable at 390 by 844): the item named Keno, which has no Paytable; the check was run on the whole screen set instead. focus-return exit 0 at 390 by 844: 523 dialogs open and close with Escape, focus returned every time. Close-top against dialog-top NOT measured; recorded as partly measured.
+- Set 1766 closed.
+
+## Set 1767 (queued 2026-12-10; each item names its check)
+1. Close-top measurement (set 1766 item 5 remainder): on the slots Paytable at 390 by 844, the Close button's top is at or below the dialog's top. Check: a one-off measurement recorded (Close top, dialog top).
+2. Lobby at 390 by 844: the search row's clear button (when text is typed) keeps 44 px. Check: `node tools/ui/tap-size.cjs --width 390 --height 844 --ids lobby` reports 0 under 44 px after typing "a" into the search (a one-off run recorded).
+3. Game headers at 390 by 844 for dice, keno, roulette: the subtitle is never wider than the screen (no sideways scroll). Check: `node tools/ui/audit.cjs --widths 390 --ids dice,keno,roulette` exit 0.
+4. Lobby at 667 by 375: the hero card is at least 300 px wide. Check: `.hero-card` width recorded at 667 by 375.
+5. Keno Paytable: Keno has no Paytable button, so the item is closed as not applicable; the Keno header has only the back link, title and subtitle. Check: none needed; recorded.
+- Queue status: item 1 starts now.
+
+### Set 1767 results (2026-12-10)
+- Item 1 (Close against the dialog top, slots Paytable at 390 by 844): FINDING. Dialog box 42 to 802 px; Close button 838 to 884 px (viewport 844). The Close sits in `.modal-actions` (bottom 904 px), the footer at the end of the dialog's scrolling content (css/app.css 577 and 579, sticky at bottom -26px, and 657 to 658 for the phone band). At the top of the dialog the footer is below the first view; it pins only once the dialog is scrolled to its end. So Close is reachable by scrolling, not in the first view. Decision: no change in this set (the fix moves the Paytable's layout); queued as set 1768 item 1.
+- Items 2 to 5: not run in this set; carried to set 1767's follow-up list below.
+
+## Set 1768 (queued 2026-12-10; each item names its check)
+1. Phone Paytable Close in the first view: on the phone band (max-width 560 px), put the dialog's Close in the title row, and keep the footer for the rest. Files: css/app.css (the phone rules around 657 to 661) and the Paytable markup only if the Close needs a class (js/ui.js or the game's paytable builder; say which in the commit). Check: the Close top is inside the dialog's box on slots at 390 by 844 (`closetop.cjs` in the scratchpad, re-run), and `node tools/ui/focus-return.cjs --width 390 --height 844` exit 0.
+2. Set 1767 items 2 to 5 (carried, unchanged): the clear button's tap size after typing (lobby, 390 by 844); the game subtitle's sideways scroll at 390 (dice, keno, roulette); the hero card width at 667 by 375; Keno has no Paytable, so that item is closed as not applicable.
+- Queue status: item 1 starts now.
