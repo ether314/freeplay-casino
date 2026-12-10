@@ -41,8 +41,8 @@ const GAMES = [
   { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.2:1 · 102% return', mod: lazy('./games/blackjack-boost.js'), art: lobby.artBlackjack },
   { id: 'diceclimb', name: 'Dice Climb', cat: 'table', blurb: 'Pick safe rolls · a 1 or 2 busts · 96% return', mod: lazy('./games/diceclimb.js'), art: lobby.artOneDie },
   { id: 'diceclimbboost', name: 'Dice Climb Boost', cat: 'bonus', blurb: 'Player-favored · pick safe rolls · 102% return', mod: lazy('./games/diceclimb-boost.js'), art: lobby.artOneDie },
-  { id: 'sumtoten', name: 'Sum to Ten', cat: 'table', blurb: 'Roll until 10 · predict the rolls · 96% return', mod: lazy('./games/sumtoten.js'), art: lobby.artOneDie },
-  { id: 'sumtotenboost', name: 'Sum to Ten Boost', cat: 'bonus', blurb: 'Player-favored · roll until 10 · 102% return', mod: lazy('./games/sumtoten-boost.js'), art: lobby.artOneDie },
+  { id: 'sumtoten', name: 'Sum to Ten', cat: 'table', blurb: 'Roll until 10 · predict the rolls · 96% return', mod: lazy('./games/sumtoten.js'), art: lobby.artSumToTen },
+  { id: 'sumtotenboost', name: 'Sum to Ten Boost', cat: 'bonus', blurb: 'Player-favored · roll until 10 · 102% return', mod: lazy('./games/sumtoten-boost.js'), art: lobby.artSumToTen },
   { id: 'dicerace', name: 'Dice Race', cat: 'table', blurb: 'You vs the house · first to 10 · 96% return', mod: lazy('./games/dicerace.js'), art: gameArt.artDiceRace },
   { id: 'diceraceboost', name: 'Dice Race Boost', cat: 'bonus', blurb: 'Player-favored · you vs the house · first to 10 · 102% return', mod: lazy('./games/dicerace-boost.js'), art: gameArt.artDiceRace },
   { id: 'newhigh', name: 'New High', cat: 'table', blurb: 'Three dice, then a fourth · beat the high · 96% return', mod: lazy('./games/newhigh.js'), art: gameArt.artNewHigh },
@@ -268,6 +268,8 @@ const GAMES = [
   { id: 'dicedifferenceboost', name: 'Dice Difference Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · two dice, the difference pays · a difference of 5 pays 4.78× · 102% return', mod: lazy('./games/dicedifference-boost.js'), art: gameArt.artDiceDifference },
   { id: 'headsrow', name: 'Heads Row', cat: 'table', badge: 'NEW', blurb: 'Eight coins, and the longest row of heads pays · all eight heads pays 16.46× · 96% return', mod: lazy('./games/headsrow.js'), art: gameArt.artHeadsRow },
   { id: 'headsrowboost', name: 'Heads Row Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · eight coins, rows of heads pay · all eight heads pays 21.02× · 102% return', mod: lazy('./games/headsrow-boost.js'), art: gameArt.artHeadsRow },
+  { id: 'cardpair', name: 'Card Pair Draw', cat: 'table', badge: 'NEW', blurb: 'Five cards drawn from twelve, and pairs or one color pay · all one color pays 10.36× · 96% return', mod: lazy('./games/cardpair.js'), art: gameArt.artCardPair },
+  { id: 'cardpairboost', name: 'Card Pair Draw Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five cards from twelve, pairs pay · all one color pays 11.32× · 102% return', mod: lazy('./games/cardpair-boost.js'), art: gameArt.artCardPair },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -734,6 +736,8 @@ TRACK_FOR.dicedifference = 'lounge';
 TRACK_FOR.dicedifferenceboost = 'lounge';
 TRACK_FOR.headsrow = 'lounge';
 TRACK_FOR.headsrowboost = 'lounge';
+TRACK_FOR.cardpair = 'lounge';
+TRACK_FOR.cardpairboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

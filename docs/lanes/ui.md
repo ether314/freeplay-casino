@@ -54002,4 +54002,13 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 3. (open) `landscape-check.cjs` rerun after set 1830: the main-action count stays at 7 or fewer, with sideways scroll 0.
 4. (open) `audit.cjs contrast --dialogs --widths 390 --height 844` exit 0 (the dialogs at phone height).
 5. (open) `tap-gap.cjs --width 561 --height 900` after set 1830: the count is recorded; it should be the roulette 286 again, with no new pairs.
-- Queue status: item 1 done; items 2 to 5 next.
+- Set 1833 results: (2) DONE, `text-widows --ids lobby --widths 561`: 0 one-word last lines in 1,752. (3) DONE, `landscape-check`: 874 screens, sideways 0, main action below the viewport 7 (the set 1826 count), dialog Close out of reach 0. (4) DONE, `audit contrast --dialogs --widths 390 --height 844`: CONTRAST clean, 435 screens. (5) DONE, `tap-gap --width 561 --height 900`: 286 pairs on 2 of 437 routes, roulette only (the set 1824 decision stands, no new pairs).
+- Set 1833 closed.
+
+## Set 1834: the 561 and tablet checks after set 1833 (queue)
+1. (open) `return-text.cjs --paytable` at 561 px: exit 0 (the cabinet Paytable returns still match their header lines after set 1830).
+2. (open) `overlap.cjs --root .hero-text --ids lobby --widths 561,600`: exit 0 (the lobby's hero text).
+3. (open) `fold-check --width 768 --height 1024` after set 1833's Gem HD rule (the Gem header rule is at max-width 560, so 768 should be 0): expect 0 folds.
+4. (open) `focus-return.cjs --width 768 --height 1024`: exit 0 (focus back on the opener at the tablet width).
+5. (open) `picture-gap.cjs --min 10 --width 768 --height 1024`: 0 closer than 10 px, or each named.
+- Queue status: set 1834 written; item 1 next.
