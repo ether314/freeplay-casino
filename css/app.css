@@ -2781,3 +2781,12 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-O1480-1: on a phone 400 px wide or narrower and 820 px tall or shorter, the slot machine stacks its HUD, bet tools and plaque with less space, so the SPIN button sits about 15 to 25 px higher (Gem Rush HD 821 to 795 px, Vault Rush Boost 837 to 801 px at 360 by 800; set 1480). Gem Rush and Vault Rush still fold there (806 and 840 px) and are recorded as a decided scroll. The 390 by 844 bar is taller than 820 px and is unchanged. */
 @media (max-width: 400px) and (max-height: 820px) { .hud { padding: 8px 12px !important; gap: 6px !important; margin-top: 4px !important; } .pm-tools { margin-top: 4px !important; margin-bottom: 4px !important; } .plaque { margin-bottom: 4px !important; } }
+
+/* UI-O1488-1: on a phone 400 px wide or narrower and 820 px tall or shorter, the slot machine stage keeps 4 px above and below (not 28 and 30 px) and its win-line strip is 56 px tall, so SPIN bottoms at 752 to 792 px on Gem Rush, Gem Rush HD, Vault Boost and Vault Rush at 360 by 800 (set 1488). Those four were 806, 805, 811 and 850 px before, so they fit that bar now. The 390 by 844 and 412 by 915 bars are taller than 820 px and are unchanged. */
+@media (max-width: 400px) and (max-height: 820px) { .stage { padding-top: 4px !important; padding-bottom: 4px !important; } .win-lines { height: 56px !important; min-height: 0 !important; } }
+
+/* UI-O1489-1: on a phone 400 px wide or narrower and 820 px tall or shorter, the play-money page's card has 24 px of padding above and below (not 40 px), so its Back to the gaming floor button sits on screen at 360 by 800 (set 1489): the first control bottoms at 787 px, was 817. The 390 by 844 and 412 by 915 bars are taller than 820 px and are unchanged. */
+@media (max-width: 400px) and (max-height: 820px) { .pm-page { margin-top: 14px !important; padding-top: 24px !important; padding-bottom: 24px !important; } }
+
+/* UI-O1491-1: on a phone 400 px wide or narrower and 820 px tall or shorter, the Mines board is 232 px wide (not 264) with 4 px between its screen blocks, so the 3, 5 and 10 mines row sits at 549 to 595 px, above the bet panel that docks at 600 px at 360 by 800. Before, the row was at 592 to 638 and the panel hid its buttons until the player scrolled (set 1491). The 390 by 844 bar is taller than 820 px and is unchanged. */
+@media (max-width: 400px) and (max-height: 820px) { .game.mines .mn-grid { width: 232px !important; } .game.mines .mn-screen { gap: 4px !important; } }

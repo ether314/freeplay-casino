@@ -122,9 +122,10 @@ def main():
     jobs = []
     for i, t in enumerate(tiers):
         title, tier, sub, d, m, l, g = table[t]
-        jobs.append('("%s" "%s" "%s" "%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d%s)' % (
+        size = int(round(920 * (float(os.environ.get("PACK_PRISM_SCALE", "1.15")) if t == "prism" else 1.0)))  # round 58: the Prism tier's mascot can run bigger (a narrower egg)
+        jobs.append('("%s" "%s" "%s" "%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d "%s" %d)' % (
             os.path.join(out, "label-%s.png" % t), os.path.join(raw, "%02d.png" % mascots[list(table).index(t)]), title, tier, sub,
-            *d, *m, *l, *g, 777 + i * 13, ' "%s"' % theme if theme else ""))
+            *d, *m, *l, *g, 777 + i * 13, theme, size))
     jobs_path = os.path.join(tempfile.mkdtemp(prefix="prpack-"), "jobs.scm")
     with open(jobs_path, "w") as f:
         f.write("(define *pack-jobs* '(\n" + "\n".join(jobs) + "\n))\n")
