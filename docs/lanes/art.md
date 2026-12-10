@@ -15330,6 +15330,18 @@ QUEUE 82 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
 
 NEXT (queue 82, written 2026-12-10): (a) the screen at 390 and 320 px.
+- (a) DONE (2026-12-10): the screen is clean at 390 and 320 px (`badge-overlap.cjs`, exit 0 at both).
+- (b) DONE (2026-12-10), two tiles read at 2x:
+  - Plinko Boost ("drop a ball · nine bins"): nine bins, the board clear of the BOOSTED pill. No change.
+  - Lucky Five Boost ("five reels · three lines"): DEFECT, one payline under five reels; the game pays on three paylines. Fixed: `artLuckyFive` in `js/games/new-game-art.js`, each reel shows three symbols and three gold paylines run across the rows (behind the symbols). Re-read at 2x: five reels, three lines. Audit `--ids lucky5,lucky5boost --widths 320,390` exit 0; picture-gap exit 0 (101 of 384); badge screen clean at 390. Changelog line added.
+- (c) Not needed beyond the runs above.
+
+QUEUE 83 (written 2026-12-10, each item names its check):
+- (a) 2x reads of the plain tiles whose copy names a count the picture may not show: Lucky Five ("three lines", the same picture as its boost: check the plain tile reads the new picture), Keno ("Pick 10 of 80" has a recorded decision), Twin Reels ("two reels"). Check: each read recorded here; a count mismatch fixed with its check.
+- (b) Read the rest of the boost tiles whose copy names a count, starting with Pick Three of Ten Boost and Subset Sum's sibling Gap Fill Boost. Check: as (a).
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` and `--width 320` after each fix. Check: exit 0 at both.
+
+NEXT (queue 83, written 2026-12-10): (a) the 2x read of the plain Lucky Five tile (the picture changed for both).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

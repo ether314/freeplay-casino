@@ -1,3 +1,7 @@
+## Art lane: the Lucky Five picture shows three lines
+
+The Lucky Five tile drew one payline under five reels; the game pays on three lines. Each reel now shows three symbols with three gold paylines.
+
 ## Art lane: the Magic Square Boost picture clears its BOOSTED badge
 
 The BOOSTED badge covered the top-left corner of the magic square picture. The grid moves right so its corner clears the badge (the plain tile shares the picture).

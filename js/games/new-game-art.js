@@ -707,16 +707,20 @@ export const artLongestRun = () => {
 };
 
 export const artLuckyFive = () => {
-  // five reels in a row, each showing one symbol, a gold payline under them: five reels, one line of three
+  // five reels, each showing three symbols, and three gold paylines across the three rows (the game pays on three lines)
   const out = [];
   const colours = [GOLD, TEAL, PINK, GOLD, SKY];
+  const rowY = [58, 72, 86];
   [0, 1, 2, 3, 4].forEach((i) => {
     const cx = 36 + i * 32;
     out.push(el('rect', { x: cx - 13, y: 40, width: 26, height: 60, rx: 5, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
     out.push(el('rect', { x: cx - 9, y: 45, width: 18, height: 50, rx: 3, fill: '#2a1648' }));
-    out.push(el('circle', { cx, cy: 70, r: 7, fill: colours[i], stroke: '#8a5a00', 'stroke-width': 1.5 }));
   });
-  out.push(el('line', { x1: 20, y1: 116, x2: 180, y2: 116, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  rowY.forEach((y) => out.push(el('line', { x1: 20, y1: y, x2: 180, y2: y, stroke: GOLD, 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0.9 })));
+  [0, 1, 2, 3, 4].forEach((i) => {
+    const cx = 36 + i * 32;
+    rowY.forEach((y, r) => out.push(el('circle', { cx, cy: y, r: 5.5, fill: colours[(i + r) % 5], stroke: '#8a5a00', 'stroke-width': 1.2 })));
+  });
   return frame('lucky5', ...out);
 };
 
