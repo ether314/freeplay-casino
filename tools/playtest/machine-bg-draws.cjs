@@ -34,6 +34,13 @@ srv.listen(0, '127.0.0.1', async () => {
     const pg = await ctx.newPage();
     await pg.goto(base + '#/' + id, { waitUntil: 'load' });
     await pg.waitForTimeout(1400);
+    // the lobby renders its tile art as the page scrolls (queue 145 a): without a scroll the tiles below the fold are not in the DOM, so their pictures were never read
+    if (id === 'lobby' || process.env.SCROLL === '1') {
+      const hh = await pg.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < hh; y += 500) { await pg.evaluate((yy) => window.scrollTo(0, yy), y); await pg.waitForTimeout(50); }
+      await pg.evaluate(() => window.scrollTo(0, 0));
+      await pg.waitForTimeout(400);
+    }
     if (BIGWIN) {
       await pg.evaluate(async () => {
         const m = await import('./js/fx.js');
