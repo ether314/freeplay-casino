@@ -1,6 +1,13 @@
 ## Games lane: new game Tug of War and Tug of War Boost
 
 Red and Blue each roll a die in each of four rounds, one round at a time, and the flag moves by Red's roll minus Blue's. After four rounds, how far the flag ends from the middle pays, in eleven bands; a flag dragged 14 or more steps away is the rare result. 96.0000% exact over all 1,679,616 sets of rolls (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a dead-centre flag). The simulator checks every final place against an exact convolution.
+## Art lane: the Keno lobby tile loads a picture for its width
+
+The Keno lobby tile drew a 640 to 1200 px picture up to 2.7 times its box on some windows. Phones (up to 600px wide) and wider windows now each have their own ladder of sixteen copies, so the picture follows the tile's width.
+
+## UI lane: game screens on the smallest phones keep their title row on one line
+
+On phones 380px wide and narrower, the "96% return" or "Free play" line under each game's title moved onto a second row, which pushed the game's main button lower. It now stays on the title's row, so the main button sits about 20px higher on those screens (Rope Knots Boost now fits the 360 by 800 phone screen).
 
 ## Games lane: new game Rolling Die and Rolling Die Boost
 
