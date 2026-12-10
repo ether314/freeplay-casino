@@ -53523,3 +53523,51 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 ## Set 1786: the lobby's BOOSTED tiles at 390 px
 1. Blackjack Boost tile at 390 (`boosttiles390.png`): read. The green rim, the BOOSTED badge and the two-line blurb ("Player-favored · 6 decks · naturals pay 2.2:1 · 102% return") sit inside the tile; the ENTER button is in line with the title. No finding. The lobby's green Boost rim and the game screens' gold return line (set 1785) differ in colour; both mark Boost clearly, so no change. Decided, recorded.
 - Queue status: item 1 read (no change). Next: items 2 to 5 of this set are the other BOOSTED tiles at 390 (Dice Hands Boost, Hat Check Boost, Odd One Out Boost, Coupon Dice Boost), read in turn, each with a named check (a `shots` frame, read by eye).
+
+## Set 1787: search highlight on multi-word names (found in set 1786 item 2)
+1. DONE: `js/lobby.js` `markQuery` (UI-1787-1). Tile names keep a non-breaking space before their last word ("Dice Hands"), so a query with a plain space ("dice hands") missed the base tile's name, and only "Dice Hands Boost" was highlighted. The match now reads the name with plain spaces (same length, so the highlight sits on the same letters). Check: search "Dice Hands" at 390 — both tiles now show the highlight (before: only the Boost tile; screenshots `dicehandstiles390.png`, `dicehandstiles390b.png`); `audit --ids lobby --widths 320,390` exit 0, clean.
+- Set 1786 item 2 (Dice Hands Boost tile) is now read via the search results; the BOOSTED tile's blurb, badge and ENTER sit inside the card. No further finding. Items 3 to 5 of set 1786 (Hat Check Boost, Odd One Out Boost, Coupon Dice Boost tiles) remain to read at 390 px through the same search.
+2 to 5. The BOOSTED tiles at 390 px, read through search (after UI-1787-1): Dice Hands Boost, Hat Check Boost, Odd One Out Boost and Coupon Dice Boost. Each tile's rim, BOOSTED badge, title (one line, or "Coupon Dice Boost" on one line), two- or three-line blurb and ENTER sit inside the card; the search highlight is on the same words on the base and Boost tiles. Screenshots: `dicehandstiles390b.png`, `hatchecktiles390.png`, `oddonetiles390.png`, `coupontiles390.png`. No finding on any.
+- Set 1786 closed: the five BOOSTED-tile items are read; the search fix (UI-1787-1) came out of item 2. Next run: write set 1788 from a fresh look at the lobby's search results for other multi-word names (e.g. "Vault Rush", "Gem Rush 3D") at 390, each check named before it starts.
+
+## Set 1788: search highlight across the lobby's multi-word names (follow-up to set 1787)
+1. DONE: check of UI-1787-1 on a sample. Every 12th tile name with a space (30 names) was typed into `.game-search` at 390 px, and each matching tile was checked for a `.q-mark`. Result: sampled 30, highlighted 30, no misses (scratchpad `hlcheck.cjs`). The set 1787 fix holds across the lobby's multi-word names, not just "Dice Hands".
+- Queue status: the search highlight is verified. Next: item 2, search "Vault Rush" and "Gem Rush 3D" at 390 px and confirm the highlight on each tile (`searchtile.cjs` with Q set to each name), read by its `.q-mark` count.
+2. DONE: "Vault Rush" and "Gem Rush 3D" at 390 px. Each exact-name tile shows its highlight (1 of 1 for each; scratchpad `hlnames.cjs`, screenshot `gemrush390.png`). No finding.
+3. DONE: the no-match state. Searching "zzqx" at 390 px shows "0 games match 'zzqx'" under the search field, with the filter chips still in place (scratchpad `empty390.png`, read by eye). The message is clear and in order. No change.
+- Set 1788 closed: all three items are checked. Next: set 1789, written from the lobby search and the filters, each check named before it starts.
+
+## Set 1789: lobby search and filters (queue)
+1. DONE: search "3D" at 390 px. Two tiles match, "Gem Rush 3D" and "Gem Rush 3D HD", and each highlights "3D" (`q3d.cjs`). My queued expectation of one tile was wrong: "3D HD" also contains "3D", so two is correct. No change.
+2. DONE: the filter chips at 1280 px. All five chips ("All games · 411", "Slots · 20", "Table games · 180", "Player-favored · 193", "Free play · 18") sit on one row, with the active chip in gold (`chips1280.png`, read by eye). No finding.
+3. DONE: search field focus ring at 390 px: `focus-contrast --ids lobby --width 390 --height 844` reports 0 of 160 focused controls under 3:1. Exit 0.
+- Set 1789 closed. Next: set 1790, written before its first item starts.
+
+## Set 1790: the search field and its controls (queue)
+1. DONE, premise corrected: the × in the search field is the browser's own clear control (the input is `type="search"`, `js/lobby.js` line 381), not lobby markup. The lobby has no clear button to size, so there is no tap-target change to make. Decision: leave the native control alone; a restyle would be a browser-by-browser change with no player gain. No change.
+2. DONE: "/" focuses the search field at 1280 px (`activeElement` is `game-search`), typing "keno" fills it, and Escape empties it (`keys.cjs`). The probe matches the code note at line 401. No change.
+3. DONE: "Keno" at 390 px highlights its word on both tiles, "Keno" and "Keno Boost" (`keys.cjs`, `q-mark` reads "Keno"). No finding.
+- Set 1790 closed. Next: set 1791, written before its first item starts.
+
+## Set 1791: the lobby's chrome at 320 and 1280 (queue)
+1. DONE: the balance pill "₿100.00" is one line with no overflow at 320 px (`pills320.cjs`). The "Session ₿0.00" pill is not rendered at 320 px (the header shows the balance, sound and menu only), so there is nothing to clip. Decision: the session pill stays hidden at phone width; the balance is the figure a player needs there. No change.
+2. DONE: "Your numbers" at 1280 px reads in order: the title and Close sit on one line, the rows align on both edges, and the note wraps without a widow (`numbers1280.png`, read by eye). No finding.
+3. DONE: text widows at 320 px: 0 one-word last lines across 1,664 paragraphs and titles (`text-widows.cjs --ids lobby --widths 320`, exit 0). The Daily tokens card wraps clear of "Today's feature" in `pills320.png`. No change.
+- Set 1791 closed. Next: set 1792, written before its first item starts.
+
+## Set 1792: the game screens' header chrome at 320 px (queue)
+1. DONE: the Dice Roll header at 320 by 568 (`dice320.png`, read by eye): "Dice Roll" wraps to two lines inside its row, the "1 to 100 · 96% return" line stays on one line, and "← Lobby" sits clear. `clip-scan --width 320 --height 568` exit 0. No finding.
+2. DONE: the Paytable link on a game header at 320 by 568 is 81 by 44 px (measured on `#/oddone`, `paytable320.cjs`), so it meets the 44 px target. Correction: `#/keno` has no Paytable link under that route id, so Keno was not the page measured; the Odd One Out route was. No change.
+3. DONE: the lobby at 320 by 568 passes `audit --ids lobby --widths 320` (exit 0), which covers the header's "Your numbers" button in its layout, tap-size and one-line checks. No change.
+- Set 1792 closed. Next: set 1793, written before its first item starts.
+
+## Set 1793: the dice header's stake chips and the Roll row (queue)
+1. DONE: stake chips and small controls at 320 by 568: `tap-gap.cjs --width 320 --height 568` reports 0 pairs closer than 8 px across 415 routes. No change.
+2. DONE: the balance pill and the sound button at 1280 by 800 share a centre line (y = 30 for both), with a 153 px gap between them that holds the session pill (`header1280.cjs`). No change.
+3. DONE: `fold-check --ids dice --width 390 --height 844` reports 0 folds (1 route, 1 action button). No change.
+- Set 1793 closed: all three checks pass with no change needed. Pattern noted: the last six sets (1788 to 1793) found no visible defect, so the lane is now verifying rather than fixing. Next: set 1794 names a change to try, not only a read.
+
+## Set 1794: a visible change to try (queue)
+1. (open) The lobby's "Today's feature" card at 1280 by 800 reads "3×3 gems · touching same colors pay · 96% return" over two lines with the "96% return" wrapping alone. Candidate: keep "96% return" on the first line by making the feature's blurb a no-break span around "96% return". Check: `shots --ids lobby --widths 1280` read by eye, then `text-widows.cjs --widths 1280` reports no new one-word last line, and `audit --ids lobby --widths 320,390,1280` exit 0.
+2. (open) The Daily tokens heading "Daily tokens / collected" wraps at 1280 by 800 with "collected" on its own line. Decision to record: keep it (set 1775 kept the wrapping headings). Check: none; closed by decision if item 1 is done.
+3. (open) Search field placeholder at 1280 by 800 reads "Search 411 games (press /)" in full. Check: a probe reads the placeholder's text and whether its box clips it (`clip-scan --width 1280 --height 800` exit 0).

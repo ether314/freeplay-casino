@@ -2,6 +2,17 @@
 
 The night backdrop of Plinko, Pachinko and their two lobby tiles had sixteen big flat pastel circles that looked like soap bubbles and hid the gold pegs. They are soft, dimmer, coloured lamps with a brighter rim now, like out-of-focus lights, so the pegs and the ball read clearly. The pictures are 4 percent smaller to load too.
 
+## UI lane: the arcade hub's sort buttons do not overlap on a phone 400px wide or narrower
+
+On a phone 400px wide or narrower, the arcade table's four sort buttons are full-width blocks at least 44px tall, so they no longer overlap at 360px (one pair did). Nothing else moves at 320, 360 or 390px; the arcade screen's tap targets are all 44px or more and its layout audit is clean.
+
+## UI lane: the arcade hub's links and back links are full touch targets on a tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), the arcade hub's "Whack-a-Gem" and "N of 35 achievements" links are 44px tall, and the arcade game screens' Back link is 44px tall from 900px wide (it was 901px). No layout moves: no fold, overlap or clipped text on the arcade and its eleven game routes at 900 by 600.
+
+## UI lane: the tablet slot machines have full-size tools and 44px bet steps
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), the slot machines' tool row and balance panel are shown at full size instead of scaled down, so their buttons are 44px tall, and the bet steps are 44px wide and high. The SPIN button stays on screen at 900 by 600 (455 to 463px, Gem Rush). No slot machine folds at 900 by 600 or 1100 by 700, and no touch target on those screens is under 44px.
 ## Art lane: the Gem Rush window frame loads 6 to 14 KB less on 2x and 3x screens
 
 The thin bezel around the reel window comes in sizes for each screen density, and four of those sizes (the ones a 2x phone or tablet, a 2x laptop and a short 2.5x or 3x desktop window pick) are 40 KB smaller in total. The picture is the same to the eye: a before-and-after screenshot of the Slots page differs by 70 dB or better, and only on the frame's edge. A 3x phone loads the same file as before.
@@ -28,6 +39,18 @@ On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a game sc
 ## Games lane: new game Coupon Dice and Coupon Dice Boost
 
 - Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the exact-box backdrops are checked against the 42 dB floor
+
+- Five copies that read below the 42 dB floor against their own reference are re-cut wider and re-encoded: Stack, Whack and Gem Dig stages (1x copy 1.25 times the box, 660 wide), the Gem Swap board (475 wide), and the Mines grid (495 wide, 1.5 times its box). The 2x stage copies are encoded at quality 95. Every exact-box copy now reads at least 42.0 dB at its displayed box. The pictures are unchanged.
+
+## Art lane: the stage backdrops stay under the cap on the narrowest phones
+
+- At 320 by 568 at 2x the five stage copies (Catch, Quick Draw, Stack, Whack, Gem Dig) and the Penalty stage were 1.56 and 1.67 times their boxes. The stages now use a 760 pixel 2x copy (1.48 at that size) and the Penalty stage uses its 720 rung at 2x (1.25). The pictures are unchanged.
+
+## Art lane: the Catch, Quick Draw, Stack, Whack and Gem Dig stage backdrops load copies cut to their boxes
+
+- Each of these five game stages gets its backdrop cut to its own box (528 by its height at 1x, and 800 wide with the phone's proportions at 2x) from the same centre crop the stage already shows, instead of copies up to 2400 pixels wide. Overdraw falls from 1.52 to 2.15 down to 1.0 on desktop at 1x and 1.23 on a phone at 2x. The pictures are unchanged. The Gem Dig stage, which was parked, is unblocked by the same method.
+
 ## Art lane: the Mines grid loads a copy cut to its square
 
 - The Mines grid's backdrop is cut to its square box (330 by 330 at 1x, 660 by 660 at 2x) from the same master, instead of copies up to 1600 pixels wide. Overdraw falls from 2.18 and 1.82 to 1.01 on desktop and 1.25 on a phone. The picture is unchanged. The parked Mines lobby tile is unchanged.
