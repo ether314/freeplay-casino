@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -785,9 +785,103 @@
     (if (equal? theme "dune") (dune-land image W H rarity r light glow))
     (if (equal? theme "wood") (wood-land image W H rarity r light glow))
     (if (equal? theme "bloom") (bloom-land image W H rarity r light glow))
+    (if (equal? theme "sweet") (sweet-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 55))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 55)))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
+
+;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
+; (the trunks of this set), gumdrops, and a frosting ground strewn with sprinkles. The optional last argument shifts the lollipop heads down by that fraction of the height, as bloom-land's does for the pack label.
+(define (sweet-sprinkle image layer x y a len w color)
+  (let ((cx (* len (cos a))) (cy (* len (sin a))) (sx (* w (- (sin a)))) (sy (* w (cos a))))
+    (fill-poly image layer (list (+ x cx sx) (+ y cy sy) (+ x cx (- sx)) (+ y cy (- sy)) (- x cx sx) (- y cy sy) (+ (- x cx) sx) (+ (- y cy) sy)) color)))
+
+; a lollipop: a cream stick down from the disc, and a disc of alternating rings (a peppermint target)
+(define (sweet-lolly image layer x y r len c1 c2)
+  (let ((sw (max 1.5 (* r 0.1))))
+    (fill-poly image layer (list (- x sw) (+ y (* r 0.7)) (+ x sw) (+ y (* r 0.7)) (+ x (* sw 0.8)) (+ y len) (- x (* sw 0.8)) (+ y len)) '(250 238 214))
+    (let loop ((k 0))
+      (if (< k 6)
+          (let ((rr (* r (- 1.0 (* k 0.17)))))
+            (fill-ellipse image layer x y rr rr (if (even? k) c1 c2) (max 0.5 (* r 0.012)))
+            (loop (+ k 1)))))))
+
+; a gumdrop: a dome (its lower half sinks into the ground) with a shine
+(define (sweet-gumdrop image layer x y s color)
+  (fill-ellipse image layer x y s (* s 0.82) color (max 0.5 (* s 0.08)))
+  (fill-ellipse image layer (- x (* s 0.3)) (- y (* s 0.36)) (* s 0.24) (* s 0.15) (scale-color color 1.3) (max 0.5 (* s 0.1))))
+
+(define (sweet-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define dy (if (pair? opt) (* H (car opt)) 0.0))
+  (let ((sk (new-layer image "candy-sky" W H LAYER-MODE-NORMAL 97)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(168 226 212))
+    (gimp-context-set-background '(255 238 218))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) (* H 0.72)))
+  ; the warm light low on the horizon
+  (let ((dg (new-layer image "sugar-glow" W H LAYER-MODE-SCREEN 58)))
+    (fill-ellipse image dg (* W 0.5) (* H 0.7) (* W 0.55) (* H 0.2) '(255 206 214) (* W 0.1)))
+  ; the element's own light, soft and low, so a card still belongs to its element
+  (let ((tn (new-layer image "element" W H LAYER-MODE-SCREEN (+ 12 (* 2 rarity)))))
+    (fill-ellipse image tn (* W 0.5) (* H 0.5) (* W 0.3) (* H 0.26) (scale-color glow 0.5) (* W 0.12)))
+  ; a peppermint sun, from Uncommon: rings of strawberry and white
+  (if (>= rarity 1)
+      (let ((sn (new-layer image "peppermint-sun" W H LAYER-MODE-NORMAL 80)))
+        (sweet-lolly image sn (* W 0.3) (* H 0.55) (* W 0.1) 0 '(255 255 255) '(255 150 176))
+        (let ((gl (new-layer image "sun-glow" W H LAYER-MODE-SCREEN 50)))
+          (fill-ellipse image gl (* W 0.3) (* H 0.55) (* W 0.17) (* W 0.17) '(255 196 206) (* W 0.08)))))
+  ; cotton-candy clouds: pink and pale blue puffs
+  (let ((cl (new-layer image "cotton-clouds" W H LAYER-MODE-NORMAL 84)))
+    (bloom-clump image cl W H (* W 0.62) (* H 0.2) (* W 0.13) '(255 204 224) r 12)
+    (bloom-clump image cl W H (* W 0.8) (* H 0.3) (* W 0.1) '(206 230 252) r 9)
+    (bloom-clump image cl W H (* W 0.45) (* H 0.34) (* W 0.08) '(255 214 230) r 8)
+    (plug-in-gauss RUN-NONINTERACTIVE image cl (* W 0.004) (* W 0.004) 0))
+  ; two lines of frosting hills: strawberry cream far, mint near
+  (let ((h1 (new-layer image "hills-far" W H LAYER-MODE-NORMAL 92)) (h2 (new-layer image "hills-near" W H LAYER-MODE-NORMAL 94)))
+    (dune-ridge image h1 W H 0.62 0.03 1.3 (between r 0 6) '(246 176 198) '(252 214 224) 0.1)
+    (dune-ridge image h2 W H 0.7 0.035 1.8 (between r 0 6) '(140 212 184) '(190 236 210) 0.1))
+  ; gumdrops on the near hills, from Uncommon
+  (if (>= rarity 1)
+      (let ((gd (new-layer image "far-gumdrops" W H LAYER-MODE-NORMAL 90)))
+        (let loop ((k 0) (xs (list 0.14 0.88 0.26 0.76 0.36 0.64)) (cs (list '(255 120 150) '(255 226 110) '(160 130 230) '(255 150 100) '(120 210 170) '(255 120 150))))
+          (if (and (pair? xs) (< k (+ 3 (quotient rarity 2))))
+              (let* ((x (* W (car xs))) (y (* H (between r 0.7 0.74))) (s (* u (between r 16 26))))
+                (sweet-gumdrop image gd x y s (car cs))
+                (loop (+ k 1) (cdr xs) (cdr cs)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image gd 0.8 0.8 0)))
+  (let ((m1 (new-layer image "mist" W H LAYER-MODE-SCREEN 34)))
+    (fill-ellipse image m1 (* W 0.5) (* H 0.74) (* W 0.6) (* H 0.045) '(255 232 232) (* W 0.05))
+    (plug-in-gauss RUN-NONINTERACTIVE image m1 (* W 0.03) (* W 0.012) 0))
+  ; two giant lollipops at the edges, their heads partly out of the frame
+  (let ((lp (new-layer image "lollipops" W H LAYER-MODE-NORMAL 96)))
+    (sweet-lolly image lp (* W 0.05) (+ dy (* H 0.2)) (* W 0.2) (* H 1.0) '(255 126 156) '(255 250 244))
+    (sweet-lolly image lp (* W 0.95) (+ dy (* H 0.24)) (* W 0.17) (* H 1.0) '(118 214 176) '(255 250 244))
+    (plug-in-gauss RUN-NONINTERACTIVE image lp 0.6 0.6 0))
+  (let ((sh (new-layer image "lolly-shine" W H LAYER-MODE-SCREEN 60)))
+    (fill-ellipse image sh (* W 0.0) (+ dy (* H 0.12)) (* W 0.07) (* W 0.05) '(255 255 255) (* W 0.03))
+    (fill-ellipse image sh (* W 0.91) (+ dy (* H 0.17)) (* W 0.06) (* W 0.04) '(255 255 255) (* W 0.03)))
+  ; the frosting ground: a creamy field with a wavy icing edge, shaded toward the front
+  (let* ((ph (between r 0 6)) (fl (new-layer image "frosting" W H LAYER-MODE-NORMAL 96)) (ic (new-layer image "icing-edge" W H LAYER-MODE-NORMAL 80)))
+    (dune-ridge image fl W H 0.81 0.012 2.2 ph '(255 244 240) '(240 190 208) 0.28)
+    (dune-crest image ic W H 0.81 0.012 2.2 ph 0.012 '(255 255 255)))
+  ; sprinkles on the ground, in six colors
+  (let ((sp (new-layer image "sprinkles" W H LAYER-MODE-NORMAL 92)) (pal (list '(255 110 150) '(118 214 176) '(255 220 100) '(160 130 230) '(255 150 100) '(110 190 250))))
+    (let loop ((k 0))
+      (if (< k (+ 40 (* 8 rarity)))
+          (let* ((x (between r 0 W)) (y (* H (between r 0.84 1.0))) (c (list-ref pal (modulo k 6))))
+            (sweet-sprinkle image sp x y (between r 0 3.14) (max 2.0 (* u (between r 5 9))) (max 1.0 (* u 1.7)) c)
+            (loop (+ k 1)))))
+    (plug-in-gauss RUN-NONINTERACTIVE image sp 0.4 0.4 0))
+  ; gumdrops on the ground, from Uncommon
+  (if (>= rarity 1)
+      (let ((gg (new-layer image "ground-gumdrops" W H LAYER-MODE-NORMAL 94)))
+        (let loop ((k 0) (xs (list 0.1 0.9 0.2 0.8)) (cs (list '(255 226 110) '(160 130 230) '(255 120 150) '(118 214 176))))
+          (if (and (pair? xs) (< k (+ 2 (quotient rarity 2))))
+              (let* ((x (* W (car xs))) (y (* H (between r 0.9 0.96))) (s (* u (between r 18 30))))
+                (sweet-gumdrop image gg x y s (car cs))
+                (loop (+ k 1) (cdr xs) (cdr cs)))))
+        (plug-in-gauss RUN-NONINTERACTIVE image gg 0.6 0.6 0))))
 
 (define (compose-one job)
   (let* ((id (list-ref job 0)) (in-path (list-ref job 1)) (out-path (list-ref job 2)) (size (list-ref job 3))
@@ -814,7 +908,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -825,7 +919,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
