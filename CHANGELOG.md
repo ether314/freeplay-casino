@@ -1,6 +1,13 @@
 ## Art lane: the Domino Links picture shows five dominoes
 
 The picture had four dominoes; the game deals five, and the copy says five three-color dominoes. It now draws five, each half two-tone, with the two gold links kept. The plain Domino Links shares the picture.
+## Art lane: the Gem Rush logo loads 23 to 50 KB less on a phone held sideways
+
+On a phone held sideways (481 px wide and up, 430 px high or less) at 1.5x to 4x, the Gem Rush and Boost logos now load a picture cut to the size they are drawn at: 42 KB less at 568 by 320 at 2x, 38 KB at 667 by 375, 50 KB at 740 by 360 at 3x, 46 KB at 844 by 390 and 23 KB at 932 by 430 (Boost 17 to 36 KB). They read 41.7 dB or better of a 41 dB target at every density. `tools/assets/logo-side-bands.py --check` is the sixth check in `bash tools/lane/art-checks.sh`.
+
+## Art lane: the SPIN button loads about 100 KB less on a phone held sideways at 2x and up
+
+On a phone held sideways (601 to 760 px wide, 430 px high or less) at 1.5x to 3.99x, the SPIN bar of Gem Rush and Boost now loads a picture cut to its smaller size: 57 KB less at 1.5x, 61 KB at 2x, 102 KB at 2.5x, 126 KB at 3x and 136 KB at 3.5x (Boost 61 to 142 KB). It looks the same. `bash tools/lane/art-checks.sh` now runs a fifth check, `spin-side-bar-copies.py --check`.
 
 ## Art lane: the Stable Marriage picture clears the BOOSTED pill
 
