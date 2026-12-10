@@ -44,6 +44,16 @@
 .pr-setchip:hover { opacity: 1; }
 .pr-setchip[aria-checked='true'] { opacity: 1; color: var(--gold2); border-color: var(--gold); background: rgba(227, 180, 94, 0.18); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.4), 0 0 18px rgba(255, 213, 106, 0.4); transform: translateY(-3px); }
 .pr-setchip:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
+/* round 42: the All chip of a rack with more than ten sets (and the chosen set's look while it is not one of the nine shown), and the picker sheet */
+.pr-setchip.on { opacity: 1; color: var(--gold2); border-color: var(--gold); background: rgba(227, 180, 94, 0.18); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.4), 0 0 18px rgba(255, 213, 106, 0.4); transform: translateY(-3px); }
+.pr-glyph { background: radial-gradient(circle, currentColor 1.8px, transparent 2.4px) center / 7px 7px; opacity: 0.85; }
+.pr-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.pr-picktile { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px; padding: 8px 4px 6px; border: 1px solid var(--line, rgba(255, 255, 255, 0.14)); border-radius: 12px; background: rgba(20, 12, 40, 0.5); color: inherit; font: inherit; cursor: pointer; }
+.pr-picktile:hover { background: rgba(227, 180, 94, 0.12); }
+.pr-picktile:focus-visible { outline: 3px solid var(--gold2); outline-offset: 2px; }
+.pr-picktile[aria-current='true'] { color: var(--gold2); border-color: var(--gold); background: rgba(227, 180, 94, 0.18); box-shadow: 0 0 0 2px rgba(227, 180, 94, 0.4); }
+.pr-pickimg { display: block; width: 52px; height: auto; aspect-ratio: 200 / 312; border-radius: 4px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55)); }
+.pr-pickname { font-weight: 800; font-size: 13px; line-height: 1.2; text-align: center; }
 /* five or more sets: three chips fit a column on the shortest stage (232 px at 320 wide), so the picture shrinks and the 44 px chip stays */
 .pr-rack[data-n='5'], .pr-rack[data-n='6'] { --sw: 46px; }
 .pr-rack[data-n='5'] .pr-rackcol, .pr-rack[data-n='6'] .pr-rackcol { gap: 6px; }

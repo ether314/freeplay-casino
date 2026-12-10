@@ -2642,3 +2642,17 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.chainreact, .chainreactboost) > :not(.game-head):not(.bj-panel) { grid-column: 1; }
   body .game:is(.chainreact, .chainreactboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.8; margin: 0 !important; width: 100%; }
 }
+/* UI-1680-1 (set 1680, Vision 1): Plinko on a phone 700 px tall or less: a narrower board, tighter gaps and smaller chips, so Drop shows above the fold */
+@media (max-width: 560px) and (max-height: 700px) { body .game.plinko .pl-screen { width: min(220px, 100%); gap: 6px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
+/* UI-1681 item 2: a phone 600 px tall or less (320 by 568): the Plinko board and chips shrink further, so Drop is above the fold. */
+@media (max-width: 560px) and (max-height: 600px) { body .game.plinko .pl-screen { width: min(190px, 100%); } body .game.plinko .bj-panel .chips .chip { width: 40px; height: 40px; font-size: 11px; } }
+/* UI-1681 item 2 (attempt 2): at 600 px tall or less the empty history row no longer holds 26 px, the board is 160 px and the chips keep the 44 px tap target. */
+@media (max-width: 560px) and (max-height: 600px) { body .game.plinko .pl-last { min-height: 0; } body .game.plinko .pl-screen { width: min(160px, 100%); gap: 4px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; } }
+/* UI-1681 item 2 (attempt 3): at 600 px tall or less the Plinko caption is 18 px with no margin, and the chip row sits closer to it. */
+@media (max-width: 560px) and (max-height: 600px) { body .game.plinko .dice-message { font-size: 18px; line-height: 1.25; margin: 0; } body .game.plinko .bj-panel { margin-top: 0; } }
+/* UI-1685 item 5: phones 601 to 760 px tall (414 by 736 and similar; shorter phones keep the 600 px rule): the same Plinko sizes as the 700 px rule above, so Drop is in view. */
+@media (max-width: 560px) and (min-height: 601px) and (max-height: 760px) { body .game.plinko .pl-screen { width: min(220px, 100%); gap: 6px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
+/* UI-1687 item 1: on the two-column jump chips (phones up to 480 px wide) the category sits on its own line, so "PLAYER-FAVORED" does not break at its hyphen. */
+@media (max-width: 480px) { .jump-list > .jump-chip { flex-wrap: wrap; row-gap: 0; } .jump-list > .jump-chip > .jump-cat { flex-basis: 100%; } }
+/* UI-1688 item 2: the top bar stays above the result and bet lines (z 61, 62) when a page scrolls under it, so a message no longer paints over the coin counter at 320 by 568. Modals (80) and toasts (90) still draw above it. */
+.topbar { z-index: 62; }

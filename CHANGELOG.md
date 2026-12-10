@@ -1,6 +1,24 @@
 ## UI lane: the game header sits higher on short landscape phones, and three new games fit 568 by 320
 
 On a phone held sideways (up to 380 px high), a game's header row now sits 14 px higher, under the top bar, so the "← Lobby" link no longer runs into the first row of the game (Baccarat's bet zones, Dragon Tiger's odds). The link's tap target is unchanged. Chain Reaction and its boost, Ladder Climb and its boost, and Water Jugs and its boost, which were new in the games lane, now fit a 568 by 320 phone: their Deal is in view.
+## Art lane: Link Up shows seven links
+
+The lobby picture of Link Up and Link Up Boost now shows seven links among the eight points, to match the copy. It showed six. The game itself is unchanged.
+## Art lane: smaller Gem Rush reel pictures on a 3x phone held sideways
+
+On a large phone held sideways at three times screen scaling, the Gem Rush diamond and crown on the reels now load a mid-size picture instead of the largest one: about 34 KB less per load. They stay sharp (43.5 dB of a 41 dB target). Nothing about size or layout changed.
+
+## Art lane: Pancake Sort shows six pancakes
+
+The lobby picture of Pancake Sort and Pancake Sort Boost now shows six pancakes, to match "six pancakes". It showed five. The game itself is unchanged.
+
+## Art lane: Tower Moves shows four disks
+
+The lobby picture of Tower Moves and Tower Moves Boost now shows the four disks of a finished tower on one peg, to match "four disks on three pegs". It showed seven. The game itself is unchanged.
+
+## Art lane: Stack Sort shows six tiles
+
+The lobby picture of Stack Sort and Stack Sort Boost now shows six tiles, four in the stack and two sorted, to match "six tiles". It showed seven. The game itself is unchanged.
 
 ## Games lane: new game Water Jugs and Water Jugs Boost
 
@@ -12,6 +30,10 @@ On a large phone held sideways at three times screen scaling (an iPhone Pro Max 
 ## Art lane: Coin Pattern shows an ordered pattern
 
 The lobby picture of Coin Pattern and Coin Pattern Boost is now three coins in order, tail, heads, tail, with an arrow, not three identical coins. The game itself is unchanged.
+## UI lane: Plinko's Drop button is above the fold on a phone 736 px tall
+
+On phones 601 to 760 px tall (414 by 736 and similar), Plinko uses the same smaller board and chips as the shorter phones, so Drop is in view. It was 819 px down.
+
 ## UI lane: Plinko's Drop button is above the fold on a phone 568 px tall
 
 On a phone up to 600 px tall, the Plinko board is 160 px wide, the empty history row takes no room and the caption is smaller, so Drop is in view at 320 by 568 (it was 642 px down). The chips keep their 44 px tap target.
@@ -23,6 +45,14 @@ At 568 by 320, the ten set codes are one row across the top of the stage, each a
 ## UI lane: Pack Rip's set rack no longer runs together on a phone held sideways
 
 At 568 by 320, the set codes on the side of Pack Rip are spaced so none overlaps the next. The codes stay readable; they are shorter at that height only.
+
+## UI lane: a game's result line no longer paints over the top bar when the page scrolls
+
+On Keno and the other games with a result line, scrolling under the top bar hid the coin counter behind the message at 320 by 568. The top bar now stays above the message; dialogs still open above everything.
+
+## UI lane: the Recently played chips put the game category on its own line
+
+On phones up to 480 px wide, each chip in Jump back in shows the game name on one line and its category (for example PLAYER-FAVORED) below it, instead of breaking at the hyphen.
 
 ## Art lane: Plinko shows its board
 

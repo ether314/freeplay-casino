@@ -115,8 +115,8 @@ export const artTreeHeight = () => {
 };
 
 export const artStackSort = () => {
-  // a stack of plates (the biggest numbers at the bottom) with an arrow carrying a sorted row out to the right
-  const plates = [[1, 40], [2, 52], [3, 64], [4, 76]];
+  // six tiles: four still in the stack (the biggest at the bottom) and two already sorted, carried out to the right by the arrow
+  const plates = [[3, 40], [4, 52], [5, 64], [6, 76]];
   const out = [];
   plates.forEach(([n, w], i) => {
     const y = 36 + i * 26, x = 74 - w / 2;
@@ -126,7 +126,7 @@ export const artStackSort = () => {
     out.push(t);
   });
   out.push(el('path', { d: 'M110 62 L160 62 M150 52 L162 62 L150 72', fill: 'none', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  ['1', '2', '3'].forEach((n, i) => {
+  ['1', '2'].forEach((n, i) => {
     out.push(el('rect', { x: 120 + i * 24, y: 92, width: 20, height: 24, rx: 5, fill: '#c8f2d8', stroke: INK, 'stroke-width': 2 }));
     const t = el('text', { x: 130 + i * 24, y: 109, 'text-anchor': 'middle', fill: INK, 'font-size': 13, 'font-weight': 800 });
     t.textContent = n;
@@ -152,9 +152,9 @@ export const artHeapSwaps = () => {
 };
 
 export const artLinkUp = () => {
-  // eight points on a ring, seven links: a group of five lit gold, a pair and a lone point apart
+  // eight points on a ring, seven links: a group of four lit gold with a chord across it, a pair and a lone point apart
   const P = (p) => [100 + 46 * Math.sin((p * Math.PI) / 4), 66 - 46 * Math.cos((p * Math.PI) / 4)];
-  const links = [[0, 2], [2, 5], [5, 7], [0, 7], [1, 4], [4, 4], [3, 6]].filter(([a, b]) => a !== b);
+  const links = [[0, 2], [2, 5], [5, 7], [0, 7], [1, 4], [0, 5], [3, 6]].filter(([a, b]) => a !== b);
   const gold = new Set([0, 2, 5, 7]);
   const out = links.map(([a, b]) => el('line', { x1: P(a)[0], y1: P(a)[1], x2: P(b)[0], y2: P(b)[1], stroke: gold.has(a) && gold.has(b) ? GOLD : 'rgba(255,255,255,0.55)', 'stroke-width': gold.has(a) && gold.has(b) ? 5 : 3, 'stroke-linecap': 'round' }));
   for (let p = 0; p < 8; p++) {
@@ -168,9 +168,9 @@ export const artLinkUp = () => {
 };
 
 export const artTowerMoves = () => {
-  // three pegs: the finished tower of four disks on the right, a lone disk in the middle, two disks on the left
+  // three pegs with the finished tower of four disks on the right: four disks in all, as the copy says
   const out = [el('rect', { x: 14, y: 124, width: 172, height: 6, rx: 3, fill: '#8a6a3a' })];
-  [[44, [3, 1]], [100, [2]], [156, [3, 2, 1, 0]]].forEach(([x, disks]) => {
+  [[44, []], [100, []], [156, [3, 2, 1, 0]]].forEach(([x, disks]) => {
     out.push(el('rect', { x: x - 2, y: 34, width: 4, height: 90, rx: 2, fill: x === 156 ? GOLD : '#8a6a3a' }));
     disks.forEach((d, lvl) => out.push(el('rect', { x: x - (14 + d * 6), y: 124 - (lvl + 1) * 18, width: 28 + d * 12, height: 16, rx: 6, fill: [GOLD, TEAL, SKY, PINK][d], stroke: INK, 'stroke-width': 2 })));
   });
@@ -178,12 +178,12 @@ export const artTowerMoves = () => {
 };
 
 export const artPancakeSort = () => {
-  // a stack of five pancakes, smallest on top, with the spatula under the top two
-  const sizes = [2, 4, 3, 5, 1];
+  // a stack of six pancakes (the copy says six), out of order, with the spatula under the top two
+  const sizes = [2, 4, 3, 6, 5, 1];
   const out = [];
   sizes.forEach((s, i) => {
     const w = 36 + s * 16, y = 22 + i * 20;
-    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#c26d3a', '#a65a30'][s - 1], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#c26d3a', '#a65a30', '#8a4a2a'][s - 1], stroke: INK, 'stroke-width': 2 }));
     const t = el('text', { x: 100, y: y + 13, 'text-anchor': 'middle', fill: INK, 'font-size': 12, 'font-weight': 800 });
     t.textContent = String(s);
     out.push(t);

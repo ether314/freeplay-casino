@@ -201,21 +201,34 @@ export function mount(root, ctx) {
     try { localStorage.setItem(SET_KEY, set.id); } catch { /* blocked storage: the choice is just not remembered */ }
     sfx('chip');
     showPack();
-    const chip = stage.querySelector(`.pr-setchip[data-set="${set.id}"]`);
+    const chip = stage.querySelector(`.pr-setchip[data-set="${set.id}"]`) || stage.querySelector('.pr-more');
     if (chip) chip.focus({ preventScroll: true });
   }
 
-  // the set rack (queue 5, 2026-12-09): every set's pack beside the pack on the stage, the chosen one lifted; it follows the tier's pack art
+  // the set rack (queue 5, 2026-12-09): every set's pack beside the pack on the stage, the chosen one lifted; it follows the tier's pack art.
+  // Round 42: the rack takes ten chips. With more than ten sets it shows the first nine and a tenth "All" chip that opens a sheet of every set
+  // (and wears the chosen set's pack and code while that set is not one of the nine), so a new set needs no layout work
+  const RACK_SLOTS = 10;
   function buildRack() {
-    const half = Math.ceil(SETS.length / 2);
+    const many = SETS.length > RACK_SLOTS;
+    const shown = many ? SETS.slice(0, RACK_SLOTS - 1) : SETS;
+    const half = Math.ceil((many ? RACK_SLOTS : SETS.length) / 2);
     const chip = (s) => h('button', { class: 'pr-setchip', role: 'radio', 'aria-checked': s === set ? 'true' : 'false', 'data-set': s.id, title: `${s.name}: ${s.creatures.length} cards`, 'aria-label': `${s.name} set, ${s.creatures.length} cards, ${s.code}`, onclick: () => switchSet(s) },
       h('img', { class: 'pr-chipimg', src: `assets/packrip/${s.id}/pack-${tier.id}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }),
       h('span', { class: 'pr-chipcode', text: s.code }));
-    const rack = h('div', { class: 'pr-rack', role: 'radiogroup', 'aria-label': 'Card set', 'data-n': String(SETS.length) },
-      h('div', { class: 'pr-rackcol' }, SETS.slice(0, half).map(chip)),
-      h('div', { class: 'pr-rackcol' }, SETS.slice(half).map(chip)));
+    const hidden = many && !shown.includes(set);
+    const moreChip = () => h('button', { class: 'pr-setchip pr-more' + (hidden ? ' on' : ''), 'aria-haspopup': 'dialog', title: `All ${SETS.length} sets`, 'aria-label': hidden ? `${set.name} set, ${set.code}. Choose from all ${SETS.length} sets` : `Choose from all ${SETS.length} sets`, onclick: openPicker },
+      hidden ? h('img', { class: 'pr-chipimg', src: `assets/packrip/${set.id}/pack-${tier.id}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }) : h('span', { class: 'pr-chipimg pr-glyph', 'aria-hidden': 'true' }),
+      h('span', { class: 'pr-chipcode', text: hidden ? set.code : 'ALL' }));
+    const left = shown.slice(0, half).map(chip);
+    const right = shown.slice(half).map(chip);
+    if (many) right.push(moreChip());
+    const rack = h('div', { class: 'pr-rack', role: 'radiogroup', 'aria-label': 'Card set', 'data-n': String(many ? RACK_SLOTS : SETS.length) },
+      h('div', { class: 'pr-rackcol' }, left),
+      h('div', { class: 'pr-rackcol' }, right));
     // radio-group keys, as the tier row: arrows move to the neighbouring set and choose it, Home and End jump to the ends
     rack.addEventListener('keydown', (e) => {
+      if (e.target.closest('.pr-more')) return; // the All chip is a button: Enter and Space open the sheet, arrows stay with the radios
       const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
       let k = SETS.indexOf(set);
       if (e.key in keys) k = (k + keys[e.key] + SETS.length) % SETS.length;
@@ -226,6 +239,23 @@ export function mount(root, ctx) {
       switchSet(SETS[k]);
     });
     return rack;
+  }
+
+  // the picker sheet: every set as a tile (its pack, name, code and how many cards the Binder holds); a tile closes the sheet through its Close button, so the dialog's own focus return runs
+  async function openPicker() {
+    if (busy || phase !== 'ready' || dead) return;
+    let picked = null;
+    const tile = (s) => {
+      const b = readBinder(s.id);
+      const found = s.creatures.filter((c) => b[c.id]).length;
+      return h('button', { class: 'pr-picktile', 'data-set': s.id, 'aria-current': s === set ? 'true' : 'false', 'aria-label': `${s.name} set, ${s.code}, ${found} of ${s.creatures.length} cards found${s === set ? ', chosen' : ''}`,
+        onclick: (e) => { picked = s; e.currentTarget.closest('.modal').querySelector('.modal-actions button').click(); } },
+        h('img', { class: 'pr-pickimg', src: `assets/packrip/${s.id}/pack-${tier.id}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }),
+        h('span', { class: 'pr-pickname', text: s.name }),
+        h('span', { class: 'muted small', text: `${s.code} · ${found}/${s.creatures.length}` }));
+    };
+    await modal({ title: 'Choose a card set', className: 'pr-pick', body: h('div', { class: 'pr-picker', role: 'group', 'aria-label': 'Card sets' }, SETS.map(tile)), actions: [{ label: 'Close', value: true, primary: true }] });
+    if (picked && picked !== set) switchSet(picked);
   }
 
   function showPack() {
