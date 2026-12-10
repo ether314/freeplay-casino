@@ -6423,3 +6423,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Full 568 by 320 run before this set: 22 below (20 baseline plus the two Latin Check routes); this set should bring it to 20.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Full 568 by 320 run after the fix: 20 below, none new (351 screens, sideways 0). Report refreshed (docs/lanes/reports/landscape568x320-main-bottom.txt).
+
+## Set 1327 (2026-12-10): bet tools at 568 by 320 counter-zoomed to 44 px: tried, reverted (trade-off recorded)
+- Measured (`zoomprobe.cjs`, all 350 routes): the bet tools' effective zoom is 0.65 to 0.9 (groups 0.65, 0.7, 0.75, 0.8, 0.85, 0.88, 0.9). The tools draw at 33 to 38 px.
+- Tried: a counter-zoom per group (child `zoom` = 1 over the measured scale, on `.dice-bet-tools > .btn`, at landscape max-height 330 px). The tools then draw at 44 px on the routes that had them (sweep: 175 of the first 175 routes still listed, with the tools at 35 px after the first attempt, which had a selector bug: bare class names read as element names; fixed).
+- Result after the fix: the full 568 by 320 run went from 20 below to 72 below (52 Deal buttons pushed under 320 px by the taller tool rows).
+- Decision: reverted. The main action outranks the tool size at this height. The tools draw at 33 to 38 px, above WCAG 2.2 AA's 24 px minimum; 44 px stays the goal and is parked, to be solved with a layout that gives the bet line more height (games lane).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
