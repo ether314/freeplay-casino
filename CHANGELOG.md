@@ -1,3 +1,17 @@
+## UI lane: the slot machines' SPIN is on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a slot machine's reels now sit on the left and its balance, win, bet and SPIN on the right, the same layout the phone uses sideways. At 900 by 600, SPIN was about 400px below the fold; it is on screen now. Fifteen slot machines fit that band that did not before. Phones and larger screens are unchanged.
+## Art lane: the Coin Pusher lobby tile loads a picture for its width
+
+The Coin Pusher lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's own picture is unchanged.
+
+## Art lane: the Marbles lobby tile loads a picture for its width
+
+The Marbles lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's own picture is unchanged.
+
+## Art lane: the Lucky Numbers lobby tile loads a picture for its width
+
+The Lucky Numbers lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's own picture is unchanged.
 ## Art lane: the lobby loads 300 KB less on a 3x phone
 
 On a phone at 3x density (a 390 by 844 screen and the like), scrolling the whole lobby now loads 1,104 KB of pictures instead of 1,403 KB (21 percent less): the roulette wheel (187 to 114 KB), the Gem Rush tile (142 to 90 KB) and the seven 3D symbols (32 to 69 KB each, about half that now) were stored lossless and read 60 to 75 dB against their masters, so they are re-encoded near-lossless and still read 43 dB or better at every size they are drawn at (the lane's bar is 42). The two pictures look the same side by side, and the smooth gradients keep every shade. Screens at 1x and 1.5x load the same as before. New generator `tools/assets/near-lossless-copies.py`, checked in `tools/lane/art-checks.sh`.

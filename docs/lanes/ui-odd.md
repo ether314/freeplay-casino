@@ -8663,7 +8663,27 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Re-run the full 360 by 800 census (two halves) after set 1491. Check: the remaining pairs are only keno, roulette and arcade (the recorded classes); no new route.
 3. Tablet check at 900 by 600 after the band rules: fold-check on the slot machines and Mines (the band rules do not reach them, so the check should show no change). Check: fold list unchanged from set 1476.
 
-## Vision list (refreshed after set 1483, 2026-12-10)
+## Set 1492 (2026-12-10): roulette, the 360 by 800 census, and a real tablet finding at 900 by 600 (UI-O1492-1, shipped)
+- Item 1, roulette at 360 by 800: the zero tile sits under the docked bet bar at rest (746 to 794 px) and is clear after scrolling Spin to the bottom (522 to 570 px). Same sticky-bar class as keno. DECISION: keep.
+- Item 2, the 360 by 800 census after set 1491 (two halves): 31 pairs left, all in recorded classes: keno and boost 24 (sticky bar, decided), roulette and boost 6 (decided), arcade 1 (parked). Mines is clear (fixed in set 1491).
+- Item 3, fold-check at 900 by 600 on the slot machines and Mines: the four slot machines folded by 368 to 405 px (978 to 1005 px), a real finding in a mission band (900 to 1100 wide, 600 to 700 tall). Not reachable by this session's phone rules (they stop at 400 px wide), so it predates them. Probe: the cabinet stacks in one column, and its reel frame is 549 px tall.
+- FIX (UI-O1492-1, css/app.css): on 900 to 1100 wide and 700 tall or less, the slot cabinet takes the two-column grid that the phone sideways uses (set 1722): reels left (frame zoom 0.7), balance, win, bet and SPIN right. Trials (tabtrial.cjs, injected): SPIN 407, 399, 413, 413 at 900 by 600 (zoom 0.62, 0.70 and 0.80 gave the same SPIN).
+- Measured after the change: 900 by 600 full list (two halves): folds 103 against 116 before (98 + 18); 15 routes fixed (envy, gem3d, gemhd, girls, gluttony, greed, lust, plinko, pride, sloth, slots, slotsboost, vaultboost, vaultrush, wrath); no route newly folds (the two dragontigerboost and plinkoboost lines that differed were a flaky NO-BUTTON in the long run; the pre-change tree gives the same 626 and 743 px). Overlap 0 and clip 0 on the 15 at 900 by 600; audit at 900 clean (gem3d, slots, plinko); fold 0 for the 15 at 1100 by 700; fold 0 on the four slot routes at 900 by 700, 1024 by 600 and 1100 by 700.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1493 (three items; start item 1 next)
+1. Full 1024 by 600 fold census against the pre-change tree (two halves; base worktree at c226c363e, removed afterwards). Check: no route newly folds at 1024 by 600 that fitted before; the fixed list named.
+2. Full 1100 by 700 fold census against the pre-change tree, the same method. Check: the same.
+3. Vision refresh after set 1493 (five new items with checks).
+
+## Vision list (refreshed after set 1493)
+1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
+2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.
+3. Tablet landscape 900 by 600 card family and Lottery: confirm the Deal and Draw (the two-column rules of sets 1467 and 1468) still sit on screen after the set 1492 change. Check: fold list 0.
+4. The Lottery at 900 by 600 and 1100 by 700 (Draw on screen per sets 1460 and 1467). Check: fold 0.
+5. Phone 390 by 844 full census after sets 1480 to 1492 (the committed bar; the band rules should not reach it). Check: folds only the recorded ones (none expected).
+
+## Vision list (refreshed after set 1483, 2026-12-10, superseded by the list above)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
 3. The Pack Rip stage height after each merge that touches css/packrip.css.

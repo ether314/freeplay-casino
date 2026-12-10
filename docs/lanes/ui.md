@@ -53425,3 +53425,17 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby at 390 by 844: the Your numbers dialog opens with focus on its first control (Close) — recorded.
 5. Keyboard audit for the dialog set: `node tools/ui/audit.cjs keyboard --report <scratchpad>/kb.txt` (background, about two minutes) exit 0.
 - Queue status: item 1 starts next.
+
+### Set 1773 results (2026-12-10)
+- Item 1 (done): js/ui.js builder puts a one-button footer first in the DOM; css/app.css UI-1768-1 keeps the Close in the title row at every width. Tab from the title reaches Close first at 390 by 844. The original premise "Close at the bottom at 1024 by 768" is superseded: the Close sits top right in the title row at 1024 by 768 (checked on the screenshot), by the set 1768 to 1769 decision.
+- Item 2 (done): multi-button dialogs keep the footer last (constructed-dialog check: one-button dialog is `display: flex`, two-button is block).
+- Item 3 (done): focus-return exit 0 at 390 by 844 (527 dialogs), 1280 by 800 (515), and 320 by 568 (531 dialogs, 0 focus failures). Dialog widows at 390: 531 dialogs, 1,215 paragraphs, 0 one-word last lines, exit 0.
+- Item 4 (done): Your numbers opens with focus on Close (Tab measurement, set 1773).
+- Item 5 (done): keyboard audit exit 0, clean (398 screens).
+- Whole-lobby smoke for the builder change (js/ui.js reaches every route): batches 00 to 03, 400 routes, all `"errors": "none"`, exit 0 each.
+- Queue status: set 1773 complete. Next: write set 1774 from the Vision list (see the lane backlog) and start its first item in the same turn.
+
+## Set 1774 (queued 2026-12-10; each item names its check)
+1. Standing item 0b (arcade main control below an 800 px-tall desktop window): `node tools/ui/fold-check.cjs --width 1280 --height 800` exit 0, 0 folds across 404 routes, 101 stages measured, 0 gaps outside 8 to 24 px. Pass; item 0b closed as already fixed.
+2. Standing item 4 (Top Die pill separators at 390): `node tools/ui/audit.cjs --ids topdie,topdieboost --widths 390` exit 0, clean (2 game screens and the lobby). Pass; item 4 closed.
+- Queue status: the standing items are closed. Next: take the first Vision item that changes what a player sees (the lane notes' Vision list), with its check, in the next run. This set is verification only: no visible change shipped in set 1774.
