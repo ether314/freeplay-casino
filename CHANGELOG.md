@@ -63,6 +63,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Chuck-a-luck's chips are full size on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on Chuck-a-luck and its boost are 44 px across, not 35 px. The Roll button and the rest of the screen stay where they were.
+
 ## UI lane: the bet steppers on the slot-style machines are 44 px on a tablet held upright at 761 to 800 px wide
 
 The + and − bet steppers on Slots, Gem 3D, Vault Rush, the seven sins, Girls and their boosts were 34 px across on a tablet about 768 px wide, one step past the phone band. They are now 44 px, so they are easier to tap. The page layout and the Deal do not move at that width.
