@@ -52357,3 +52357,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. The seeded lobby scrolled to its end at 320 by 568 (`shots --ids lobby --widths 320 --height 568 --seed-recent --scroll 2000`), read by eye: the footer and the Play money link in view and not under the top bar.
 5. Vision: the Mines dock (UI-1675a, parked) at 390 by 664 scrolled to its end, read by eye, to see whether the set 1675 caption collision still shows after the top-bar change. Record the look; no change without a measured reason.
 - Queue status (set 1689): none done. Start: item 1.
+- set 1689 item 1 (Dice, Plinko, Mines at 320 by 568, scrolled to 2000): Mines and Plinko read by eye: clean, nothing over the top bar; Dice's shot was taken and not read in this set. Pass for Mines and Plinko; Dice read in set 1690 item 1.
+- set 1689 item 2 (arcade stat boxes, `arcade-hud.cjs --widths 320,390`): exit 0. Pass.
+- set 1689 item 3 (keyboard reachability, all screens, after the top-bar change): `audit.cjs keyboard`: clean (366 screens), exit 0. Pass.
+- set 1689 item 4 (seeded lobby at 320 by 568 scrolled to 2000, read by eye): the tiles clear the top bar; the screen is mid-list, not the footer. Pass for the top-bar rule; the footer was not reached in this set.
+- set 1689 item 5 (Mines dock at 390 by 664, scrolled to 2000, read by eye): the bet row, chips, Start and the caption all in view below the top bar; the set 1675 caption collision does not show at the page end. Recorded; no change.
+
+## Set 1690 (written when set 1689 closed; each item names its check)
+1. Dice at 320 by 568 scrolled to 2000, read by eye (`shots --ids dice --widths 320 --height 568 --scroll 2000`): no message over the top bar.
+2. The lobby footer at 320 by 568 (`shots --ids lobby --widths 320 --height 568 --scroll 4000`, read by eye): the footer and the Play money link in view and clear of the top bar.
+3. Every seeded lobby overlap at 390 by 844 (`overlap-check --ids lobby --width 390 --height 844 --seed-recent`): 0 pairs.
+4. Pack Rip at 320 by 568 scrolled to 2000, read by eye (the rack row and the card): no overlap with the top bar.
+5. Vision: the Keno message scroll position at 390 by 664 (read by eye after the top-bar change): confirm the message stays under the top bar the same way as at 320; record.
+- Queue status (set 1690): none done. Start: item 1.
