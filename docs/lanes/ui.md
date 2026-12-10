@@ -52266,3 +52266,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1683): item 1 done. Next: item 2 (swipe hint at 568 by 320): this is now a trade-off, so item 2 becomes "show the hint in the stage's top corner in place of the price line", checked by eye.
 - set 1683 item 2 (swipe hint at 568 by 320): the hint moved to `top: 60px; left: 8px` at `max-height: 340px` (it had been below the visible stage). Screenshot read by eye: the hint is readable below the chip row, over the card's lower edge, the same overlay the phone layout uses. overlap-check 0 pairs (2 known). Decision: kept.
 - Queue status (set 1683): items 1 and 2 done. Next: item 3 (lobby at 568 by 320, seeded fold-check).
+- set 1683 item 3 (seeded lobby at 568 by 320): `fold-check --ids lobby --width 568 --height 320 --seed-recent` (the new option, shared tool, committed): the first jump chip's bottom at 258 px, inside the 320 px fold; 0 folds. Pass.
+- set 1683 item 4 (Plinko at 1280 by 800, read by eye): the board, the chips, the BET row with Drop and the hint in order; the 600 px rule does not reach this size. Pass, no change.
+- set 1683 item 5 (landscape Keno, 568 by 320): `landscape-check --viewports 568x320 --ids keno,kenoboost`: 2 screens, 0 sideways, 0 main action below, 0 dialog out of reach. Pass.
+
+## Set 1684 (written when set 1683 closed; each item names its check)
+1. Lobby chips at 320 by 568 (portrait, seeded): `fold-check --ids lobby --width 320 --height 568 --seed-recent`. Record the chip's bottom; change nothing unless a chip is clipped.
+2. Pack Rip and its boost at 568 by 320 after the set row change: `overlap-check --ids packrip,packripboost --width 568 --height 320` (the boost id is checked by `audit.cjs list` first). Check: 0 pairs beyond the 2 known.
+3. Lobby contrast with the seeded chips at 390: `audit.cjs contrast --ids lobby --widths 390 --seed-recent`. Check: clean.
+4. Pack Rip small text at 568 by 320: `small-text.cjs --below 11 --width 568 --height 320 --ids packrip`. The set codes are 11 px; the check should show none under 11 px. If the swipe hint is under 11 px, raise it to 11 px in the 340 px rule.
+5. Title and name checks after the Pack Rip rule changes: `title-check.cjs` and `name-check.cjs`. Check: both exit 0.
+- Queue status (set 1684): none done. Start: item 1.
