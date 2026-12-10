@@ -14972,7 +14972,11 @@ QUEUE 52 (written 2026-12-10, each item names its check):
 - (b) Vision: Tower Moves at 2x: the discs on the pegs must read as a tower of discs. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 52, written 2026-12-10): (a) Heap Swaps and Stack Sort tiles at 2x.
+- (a) DONE (2026-12-10): Heap Swaps at 2x shows a seven-node heap ("seven keys"), no change. Stack Sort showed four plates in the stack and three sorted tiles, seven in all, against "six tiles". Fixed in `artStackSort` (`js/games/new-game-art.js`): four plates (3 to 6, biggest at the bottom) and two sorted tiles (1, 2), six in all. Read at 2x; audit clean at 320 and 390 on stacksort and stacksortboost.
+- (b) Tower Moves at 2x: NEXT, not yet read.
+- (c) DONE (2026-12-10): picture-gap after the Stack Sort change: exit 0 (see the run).
+
+NEXT (queue 52, written 2026-12-10): (b) Tower Moves tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
