@@ -32,6 +32,17 @@ const ids = process.argv.includes('--ids')
   : [''].concat(execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
     .split('\n').map((s) => s.trim()).filter(Boolean));
 
+// Accepted overlaps at 390 by 844, by route and exact label pair. Each is a sticky bet dock (the board scrolls under it on purpose) and is
+// printed as "known", not as a finding: keno and kenoboost (set 1570), mines and minesboost (set 1571), roulette and rouletteboost (set 1572).
+// A pair not in this list is a finding, and so is a known pair that moves.
+const KNOWN_OVERLAPS = {
+  keno: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],
+  kenoboost: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],
+  mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
+  minesboost: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
+  roulette: ['Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
+  rouletteboost: ['Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
+};
 // Runs in the page: the visible controls with their boxes, then every overlapping pair that is not nested.
 const MEASURE = () => {
   const sel = 'button, a[href], input, select, textarea, [role="button"]';
@@ -67,17 +78,21 @@ const MEASURE = () => {
   const port = srv.address().port;
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
-  let overlaps = 0, controls = 0, covered = 0;
+  let overlaps = 0, controls = 0, covered = 0, knownCount = 0;
   for (const id of ids) {
     await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
     const res = await pg.evaluate(MEASURE);
     controls += res.controls;
     covered += res.covered;
-    for (const p of res.pairs) { overlaps++; console.log(`OVERLAP ${(id || 'lobby').padEnd(20)} ${p}`); }
+    for (const p of res.pairs) {
+      const label = p.replace(/ \(\d+ by \d+ px\)$/, '');
+      if ((KNOWN_OVERLAPS[id] || []).includes(label)) { knownCount++; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
+      overlaps++; console.log(`OVERLAP ${(id || 'lobby').padEnd(20)} ${p}`);
+    }
   }
   await b.close();
   srv.close();
-  console.log(`overlap-check: ${ids.length} routes at ${WIDTH} by ${HEIGHT} px; controls measured ${controls}; behind an open modal, skipped ${covered}; overlapping pairs ${overlaps}`);
+  console.log(`overlap-check: ${ids.length} routes at ${WIDTH} by ${HEIGHT} px; controls measured ${controls}; behind an open modal, skipped ${covered}; known ${knownCount}; overlapping pairs ${overlaps}`);
   process.exit(overlaps ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });

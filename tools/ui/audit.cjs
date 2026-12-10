@@ -12,7 +12,7 @@
 //   node tools/ui/audit.cjs contrast --report FILE  text under WCAG AA on the pixels behind it, at 390 and 1280 px (about 3 min); --widths 320 checks other widths (viewport 844 px tall under 700 px wide)
 //   AUDIT_NO_WEBGL=1 node tools/ui/audit.cjs contrast --ids lobby --widths 320   the same check with WebGL off (the flat hero of a 3D hero)
 //   node tools/ui/audit.cjs keyboard --report FILE  every control reached with Tab, each with a focus style (about 2 min); --widths 390 checks other widths (default 1280)
-//   node tools/ui/audit.cjs all --report FILE       check, contrast and keyboard in turn (about eight minutes; run it in the background)
+//   node tools/ui/audit.cjs all --report FILE       check, contrast, keyboard, the control overlap check (390 by 844) and the odds, header and HUD checks in turn (run it in the background)
 //   node tools/ui/audit.cjs list                  every game route id, in lobby order
 //   node tools/ui/audit.cjs source --report FILE  money wording in the strings of js/ ("dollar" anywhere; "play money" only in the disclosure); no browser
 //   node tools/ui/audit.cjs centre --report FILE  each game's stage at 1280 px within 24 px of the centre of the controls under it (about a minute)
@@ -1073,9 +1073,14 @@ server.listen(0, '127.0.0.1', async () => {
         oddsFindings.push(...(r.stdout || '').split('\n').filter((l) => /^split /.test(l)).map((l) => `odds     ${l.replace(/^split\s+/, '').trim()}`));
         if (r.status !== 0 && !oddsFindings.some((f) => f.includes('exited'))) oddsFindings.push(`odds     odds-split.cjs exited ${r.status}: ${(r.stderr || r.stdout || '').trim().slice(0, 200)}`);
       }
-      const lines = [...layout.findings, ...contrasts.findings, ...keys.findings, ...headers.findings, ...oddsFindings, ...hudFindings].sort();
+      // the control overlap check (tools/ui/overlap-check.cjs) at 390 by 844 px: each OVERLAP line is a finding; the accepted pairs print as "known" and are not
+      const ovArgs = [path.join(__dirname, 'overlap-check.cjs'), ...(opt.ids ? ['--ids', String(opt.ids)] : [])];
+      const ov = require('child_process').spawnSync(process.execPath, ovArgs, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+      const overlapFindings = (ov.stdout || '').split('\n').filter((l) => /^OVERLAP /.test(l)).map((l) => `overlap  ${l.replace(/^OVERLAP\s+/, '').trim()}`);
+      if (ov.status !== 0 && !overlapFindings.length) overlapFindings.push(`overlap  overlap-check.cjs exited ${ov.status}: ${(ov.stderr || ov.stdout || '').trim().slice(0, 200)}`);
+      const lines = [...layout.findings, ...contrasts.findings, ...keys.findings, ...headers.findings, ...oddsFindings, ...hudFindings, ...overlapFindings].sort();
       for (const k of KNOWN_LIMITS) if (layout.accepted[k.sel]) lines.push(`known    ${k.sel.padEnd(24)} x${layout.accepted[k.sel]}  ${k.why}`);
-      const total = layout.findings.length + contrasts.findings.length + keys.findings.length + headers.findings.length + oddsFindings.length + hudFindings.length;
+      const total = layout.findings.length + contrasts.findings.length + keys.findings.length + headers.findings.length + oddsFindings.length + hudFindings.length + overlapFindings.length;
       lines.push(...oddsInfo);
       if (halfNote) lines.push('info     ' + halfNote);
       lines.push(total ? `ALL: ${total} finding(s): layout ${layout.findings.length}, contrast ${contrasts.findings.length}, keyboard ${keys.findings.length}, header ${headers.findings.length}, odds ${oddsFindings.length}, arcade HUD ${hudFindings.length}` :`ALL: clean (layout ${layout.screens} screens, contrast ${contrasts.screens} screens, keyboard ${keys.screens} screens, arcade HUD 9 routes)`);
