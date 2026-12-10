@@ -192,3 +192,13 @@ export const artPancakeSort = () => {
   out.push(el('rect', { x: 164, y: 59, width: 26, height: 8, rx: 4, fill: GOLD }));
   return frame('pancake', ...out);
 };
+
+export const artNimHeaps = () => {
+  // three rows of sticks (5, 3 and 6) with the top two sticks of the last row lit: the winning move
+  const rows = [[5, GOLD, 0], [3, TEAL, 0], [6, SKY, 2]];
+  const out = [];
+  rows.forEach(([n, color, lit], r) => {
+    for (let i = 0; i < n; i++) out.push(el('rect', { x: 22 + i * 26, y: 16 + r * 34, width: 18, height: 28, rx: 6, fill: i >= n - lit ? '#fff' : color, stroke: i >= n - lit ? GOLD : INK, 'stroke-width': i >= n - lit ? 4 : 2 }));
+  });
+  return frame('nim', ...out);
+};
