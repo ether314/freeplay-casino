@@ -52580,3 +52580,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1705 item 3 (`small-text --below 11 --width 390 --height 844`, all 373 routes): 0 text elements under 11 px. Pass.
 - set 1705 item 4 (`arcade-hud --widths 320,390`): no overflow or null text on 9 arcade routes at 320 and 390 px, exit 0. Pass.
 - Queue status (set 1705): items 3 and 4 done; items 1 and 2 open as re-scoped above; item 5 open.
+- set 1705 item 1 (primary action widest in the bet row, by eye, 320 by 568): Dice (`dice-320-1.png`): Roll is the widest control in its row, brass. Keno, Crash, Wheel and Sic Bo were read earlier in sets 1701 to 1703: Play, Bet, Spin and Roll are each the widest and the only brass control in their row. Pass on all five.
+- set 1705 item 2 (titles at 390 by 664, by eye): "Your numbers" (`numbers-390.png`) reads in the same heading face as the page titles, and it is the only dialog title read at this width. The Paytable could not be opened on Dice: that screen has no control labelled Paytable, so the Paytable title is not read here. Recorded as partly done; a Paytable title read on a screen that has one goes to the Vision list. Not changed.
+- Observation, not a fix: on "Your numbers" at 390 by 664, the "This session" value wraps to a second line ("0 rounds · 0s"). It reads cleanly; recorded as a Vision item for a later check.
+- set 1705 item 5: closed with items 1 to 4 above; items 1 and 2 as re-scoped and recorded. No code changed, so no CHANGELOG entry.
+
+## Set 1706 (written when set 1705 closed; each item names its check)
+1. Paytable title by eye at 390 by 664 on Keno (`shots --ids keno` does not open dialogs, so use a short script like the one in set 1705, label "paytable"). Check: the title's size matches the page titles; recorded.
+2. "This session" value wrap on "Your numbers" at 390 by 664: decide whether to keep the wrap or widen the value column. Check: `shots` of the dialog after the change, read by eye; the value reads on one line at 390 or the wrap is recorded as accepted with its reason.
+3. `node tools/ui/dialog-widows.cjs --width 390`: exit 0. Check: exit 0 (a measurement).
+4. `node tools/ui/picture-gap.cjs --min 10` already passes (set 1704); instead run `node tools/ui/landscape-check.cjs --viewports 667x375 --ids keno,crash,wheel,dice,sicbo`. Check: exit 0, or each finding recorded with its cause.
+5. Close set 1706 with one line each in these notes, then ship.
+- Queue status (set 1706): none done. Start: item 1.
