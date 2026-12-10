@@ -8891,6 +8891,15 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Queue for set 1524 (start item 1 next)
+1. The pick-rank and compass buttons at 360 by 800 (41 px wide: pickrank and boost, compasspick and boost, geartrain; the 0.94 zoom of UI-O1352-1): measure the grid that holds them (`.pr-rank`, `.cp2-dir`) the way set 1523 measured Lottery (grid width, track width, min-width before zoom). Check: a width-only fix (no height change) that leaves `fold-check --width 360 --height 800` on those routes with no new FOLD line, and `tap-size --width 360 --height 800 --ids pickrank,compasspick,geartrain` counts fewer under 44 px than 14, 15 and 4.
+2. Standing census at 390 by 844 after sets 1518 to 1523 (the committed bar; the new rules are 480 to 700 px and 380 px and under, so it should be unchanged): `fold-check --width 390 --height 844` per half, and `tap-size` per half. Check: 0 folds and the tap count at 390 by 844 unchanged from set 1516 (0 under 44 px).
+3. Keno at 667 by 375, the 8 overlapping pairs (parked since set 1512): name the two controls of each pair with `overlap-check --width 667 --height 375 --ids keno,kenoboost`, and try a bet-row move in the 600 to 900 by 430 band only. Check: 0 pairs at 667 by 375 and still 0 at 844 by 390.
+
+## Set 1523 (2026-12-10)
+- Item 1 (Lottery number grid at 360 by 800, 8 columns): measured. 8 columns move Draw from 901 to 814 px, still under the fold it needs, but the cells stay 41 px visual: the Lottery panel is 315 px wide after the 0.94 zoom, so eight tracks are 40 px before the zoom and the 44 px minimum is squeezed. Seven columns would fit 44 px cells but add a row (49 numbers) and push Draw lower, a fold regression. Decided: keep nine columns (41 px cells, the 3 px tap gap recorded). The 8-column Draw gain (901 to 814) is not taken because it does not clear the fold and it shrinks the cells.
+- The probe that tested it: `lotgrid.cjs` and `lotgrid2.cjs` in the scratchpad; no change to the repo.
+
 ## Queue for set 1523 (start item 1 next)
 1. Lottery number grid at 360 by 800 (carried from set 1522 item 3): 8 columns in the 360 by 800 portrait band only. Check: `node tools/ui/tap-size.cjs --width 360 --height 800 --ids lottery` counts 0 `lt-num` under 44 px, and `node tools/ui/fold-check.cjs --width 360 --height 800 --ids lottery` shows Draw at 901 px or less.
 2. The 360 by 800 tap census, the pick-rank and compass buttons (41 px wide in the pickrank, compasspick and geartrain groups, from the 0.94 zoom of UI-O1352-1): check a width fix only (a grid or min-width change in that band), the fold census at 360 by 800 both halves unchanged from set 1520 (315 and 71 under 44 px before; no new FOLD line).
