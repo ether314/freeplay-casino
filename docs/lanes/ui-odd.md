@@ -6422,3 +6422,4 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Checks: landscape-check 568x320 and 667x375 on the two routes: 0 below, 0 sideways; audit 320,390 clean; text-widows, focus-return clean.
 - Full 568 by 320 run before this set: 22 below (20 baseline plus the two Latin Check routes); this set should bring it to 20.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Full 568 by 320 run after the fix: 20 below, none new (351 screens, sideways 0). Report refreshed (docs/lanes/reports/landscape568x320-main-bottom.txt).
