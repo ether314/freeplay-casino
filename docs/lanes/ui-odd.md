@@ -8789,7 +8789,18 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 done: the sort buttons at 412 by 915 and 561 by 844 (arcade): 0 overlapping pairs and 0 targets under 44 px.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
-## Queue for set 1502 (start item 1 next; the three are standing checks from the Vision list, run after each merge that touches css)
+## Set 1502 (2026-12-10): the standing checks (done)
+- Item 1 done: lobby clip at 360 by 800 and 412 by 915: 0 clipped text.
+- Item 2 done: landscape sweep at 568 by 320, 667 by 375 and 844 by 390 over all 396 routes (594 screens at 3 sizes): sideways scroll 0; dialogs with Close out of reach 0. Main action below the viewport: 2 at 667 by 375 and 844 by 390 (Lottery's Draw only, the decided scroll), and 19 at 568 by 320 (17 card family plus Lottery in the first half; beadstring and beadstringboost in the second). The 568 by 320 entries are a new finding: this size was not in the committed landscape bars (844 by 390 and 667 by 375), so it is recorded here as a decided scroll for this set, with the Deal at 408 to 425 px (88 to 105 px below the 320 px fold). Rejected: a stack-compression fix in this set, because it needs a compact landscape band for the card games (name bar, table and bet panel) that is larger than one CSS rule. Queued as set 1503 item 1 (a real attempt, not a decided scroll).
+- Item 3 (Pack Rip stage at 568 by 320 and 667 by 375): not run in this set; it moves to set 1503 item 2.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1503 (start item 1 next)
+1. The card family at 568 by 320 (19 routes in set 1502): a compact landscape band for games at 320 px tall or shorter in css/app.css (the name bar and table compact, the bet panel's Deal at or above 320 px). Check: fold-check at 568 by 320 on bridgehands, lanternrow, ropeknots, seatingchart, weighingscale and beadstring (each with its boost) shows Deal bottom at or under 320 px, or the list of what remains is recorded. If two attempts fail, park it under Blocked with the figures.
+2. Pack Rip stage height at 568 by 320 and 667 by 375 (picture-gap.cjs on the pack-rip routes). Check: no new fold; the stage at least 240 px tall.
+3. Overlap census at 568 by 320 (two halves). Check: 0 overlapping pairs, and any pair named and fixed.
+
+## Queue for set 1502 (done, kept for the record)
 1. The lobby tile clip at 360 and 412 px (clip-scan.cjs on the lobby route). Check: clipped text 0 at each width.
 2. The landscape sweeps at 568 by 320, 667 by 375 and 844 by 390 on the card family, Lottery and the slot machines (landscape-check.cjs with the three viewports). Check: only the decided scrolls are listed (Lottery Draw at 667 by 375 and 844 by 390).
 3. The Pack Rip stage height at 568 by 320 and 667 by 375 (picture-gap.cjs, or fold-check, on pack-rip routes). Check: no new fold, and the stage is at least 240 px tall.
