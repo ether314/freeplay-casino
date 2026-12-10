@@ -5912,3 +5912,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count stays at 45. Nothing shipped in this set.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the remaining 43 routes in docs/lanes/reports/landscape568x320-main-bottom.txt, starting with the 471 px routes (arcade and the rest). Each needs stack.cjs before any change; arcade routes are in css/minigames.css, the features lane's file, so they need a cross-lane line if touched.
+
+## Set 1269 (2026-12-10): Suit Hunt and boost (2 routes cleared; first of the 471 px group)
+- Rule UI-O1269-1 (suithunt, base class shared by the boost): the four suit picks keep the full width; the message, the pays and the reel sit in a 200 px left column; the bet panel takes the right column from the top of the picks. The bet line's flex gap and the Draw button's top margin are zero in this size (the 12 px gaps put Draw at 330 px). Draw is at its bottom edge at 318 px.
+- Measured: Draw bottom 471 to 318 px (both routes). Sideways 0. Screenshot checked (sh1269e.png): Draw and the bet controls on screen; the pays line and the hint are below the fold (secondary text, recorded).
+- Audit at 320 and 390 clean (4 screens).
+- The report file docs/lanes/reports/landscape568x320-main-bottom.txt still lists the set-1267 run; the next full run refreshes it.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Cyclecount (485) and cherry scatter (487), then the rest of the 479 to 661 group; each measured with stack.cjs before a change.
