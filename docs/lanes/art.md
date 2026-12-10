@@ -14972,10 +14972,15 @@ QUEUE 52 (written 2026-12-10, each item names its check):
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
 - (a) DONE (2026-12-10): Heap Swaps at 2x shows a seven-node heap ("seven keys"), no change. Stack Sort showed four plates in the stack and three sorted tiles, seven in all, against "six tiles". Fixed in `artStackSort` (`js/games/new-game-art.js`): four plates (3 to 6, biggest at the bottom) and two sorted tiles (1, 2), six in all. Read at 2x; audit clean at 320 and 390 on stacksort and stacksortboost.
-- (b) Tower Moves at 2x: NEXT, not yet read.
-- (c) DONE (2026-12-10): picture-gap after the Stack Sort change: exit 0 (see the run).
+- (b) DONE (2026-12-10): Tower Moves at 2x showed seven disks (two left, one middle, four right) against "four disks on three pegs". Fixed in `artTowerMoves` (`js/games/new-game-art.js`): the finished tower of four disks on the right peg, the other two pegs empty. Read at 2x; audit clean at 320 and 390 on towermoves and towermovesboost.
+- (c) DONE (2026-12-10): picture-gap after the Stack Sort and Tower Moves changes: exit 0, none under 10 px (see the run).
 
-NEXT (queue 52, written 2026-12-10): (b) Tower Moves tile at 2x.
+QUEUE 53 (written 2026-12-10, each item names its check):
+- (a) Vision: Pancake Sort at 2x: the five pancakes and the spatula must read as a stack being sorted. Check: tile read at 2x, decision recorded.
+- (b) Vision: count every new-game picture against its copy's number (the Stack Sort and Tower Moves kind of mismatch): grep the copy numbers and the disk, tile or dice counts. Check: list of mismatches recorded, each fixed or decided.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 53, written 2026-12-10): (a) Pancake Sort tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
