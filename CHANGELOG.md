@@ -1,3 +1,7 @@
+## Games lane: new game Water Jugs and Water Jugs Boost
+
+A 3-unit jug and a 5-unit jug start empty and six random moves are drawn: fill a jug, empty a jug, or pour one into the other. The total water left in the two jugs pays; totals of 1 and 7 are very rare, and 4 cannot happen in six moves. 96.0000% exact over all 46,656 lists of moves (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the jugs end empty or full). The simulator checks the totals against a dynamic program over the 24 jug states.
+
 ## Games lane: new game Chain Reaction and Chain Reaction Boost
 
 Eight colored cells are drawn in a row. Every run of three or more equal cells pops, the cells either side close up, and the game repeats until no run is left, so one pop can set off the next. The number of cells popped pays, and a clean sweep of all eight is the rarest result. 96.0000% exact over all 6,561 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when nothing or just 3 cells pop). The simulator pops every row a second way with a regular expression.
