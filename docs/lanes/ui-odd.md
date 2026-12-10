@@ -7,6 +7,7 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 ## Blocked
 
+- Tried (2026-12-10, sets 1415, 1417 to 1420; parked): Bridge Hands and Bridge Hands Boost at 568 by 320, Deal 88 to 105 px below the fold. Attempt 1 (zoom the bet panel 0.75 and the board 0.85, app.css): fits (0 below, 0 overlap), but 7 chips and buttons per route drop to 33 to 36 px (baseline 0 under 44 px). Attempt 2 (board only, zoom 0.7): Deal does not move (408 px), because the bet panel is the height driver. Evidence: tap-size, landscape-check and overlap-check, set 1415. Set 1420 analysed the games lane's own landscape grid: a wider column still leaves the panel's bottom near 364 px. Parked by the two-attempt rule. Unblock: a bet-line restack in `css/bridgehands.css` (games lane, logged in `docs/lanes/cross-lane.md`). Re-checked on 2026-12-10 after the cross-session request to make the change: the same two attempts are the record, so the item stays parked.
 - Tried (2026-12-08, set 819): the lobby's desktop stack at 1280 by 900 puts the first tile row at 891 to 1216 px. Stack: hero 83 to 364, progress card (`.pg-card`, features-lane content) 390 to 705, filters 784 to 819, search 829 to 875, tiles from 891. Removing the first row's overshoot needs about 316 px. Collapsing the progress card to a summary line saves about 265 px, not enough alone; moving it beside the hero is a lobby layout decision that touches the features lane's card. Decision: the stack stays for now. Unblocks: a features-lane decision on the progress card's height, then a ui-lane layout change measured with `audit.cjs centre`.
 
 - RESOLVED on main (2026-12-08, by the other ui session, CHANGELOG top entry; `fold-check.cjs` now reports 0 folds at 390 by 844): baccarat's Deal sits 45 px below the fold at 390 by 844 (`baccaratboost`, also `baccarat`, `dice`, `boostdice` at 41 to 49 px). Two attempts, both short: spacing in `css/app.css` alone gives 885 px (14 px short); spacing plus `.bac-zone` min-height 52, `.bac-cards` min-height 76, `.bac-felt` gap 8 and panel gap 8 gives 857 px (13 px short). The rest needs a stage-height edit in `css/baccarat.css` and `js/games/baccarat.js` (games lane), not a few-line cross-lane fix. Unblocks: a games-lane change to the baccarat stage height, or a decision to accept the overshoot under the 2026-11-24 table-game decision in `docs/lanes/ui.md`.
@@ -7436,4 +7437,19 @@ The queue has no unblocked item. Five new items, each with its check:
 - The games lane's own landscape grid (css/bridgehands.css, max-height 430 px) already puts the board in column 1 and the message and bet panel in column 2 (about 259 px wide). The panel is 214 px tall from 194 px.
 - A wider column 2 would put the bet amount and the tools on one row (about 44 px saved), which still leaves the panel's bottom near 364 px, 44 px below the fold. Shrinking the board does not move the panel (set 1415).
 - Decision: Bridge Hands at 568 by 320 stays a decided scroll. A real fit needs the games lane to restack the bet line (for example the Deal beside the tools at this height), which is its file, so this is logged as a request, not changed here.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1421 (2026-12-10): Bridge Hands parked by the two-attempt rule; tap-gap check on the two routes (clean)
+- tap-gap.cjs at 568 by 320 on bridgehands and bridgehandsboost: 0 pairs closer than 8 px across 2 routes (exit 0).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1421, 2026-12-10)
+1. The 568 by 320 and 667 by 375 landscape sweeps after each merge. Check: fold lists written here (Lottery and Bridge Hands are the decided scrolls).
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height (UI-O1409-1) re-measured after each merge. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: exit 0 at each width.
+5. Newest routes (any new route from the games lane): audit, fold-check, focus-return, tap-size and tap-gap at 390 by 844 and 568 by 320. Check: all clean, or the defect named and fixed.
+6. Lobby tile clip at 360 px after any tile change. Check: clip count 0.
+7. Keyboard and contrast on the newest routes. Check: both clean.
+- Next: wait for the next merge for items 1 to 4; items 5 to 7 run on any new route or tile.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
