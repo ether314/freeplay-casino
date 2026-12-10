@@ -51959,3 +51959,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1637): item 4 done. Remaining: item 5 (lobby contrast at 320, background). Start: that run.
 - set 1638 (queue 5 of set 1635): `audit contrast --ids lobby --widths 320` clean (1 screen at 320 px), exit 0, run in the background with the lane-waiting pid.
 - Queue status (set 1638): all five items of set 1635 are done. The queue is empty; next: five new items.
+- Queue (set 1639, new; each names its check):
+  1. Picture gap check (`picture-gap.cjs --min 10`, not in `audit all`) on all routes at 390 (about a minute): any picture closer than 10 px to its neighbour is a finding. Check: the count and names written here.
+  2. Title sizes per width (`title-sizes.cjs`) on the lobby and the three game screens already checked (dice, keno, packrip): at most two sizes per width. Check: the output line per width written here.
+  3. Small text under 11 px at 390 on the arcade and progress pages (`small-text.cjs --below 11 --width 390`). Check: the count written here; any class under 11 px is a finding with its name.
+  4. Name-check on the new Pack Rip dock labels: `name-check --ids packrip` exit 0 (the dock change, set 1615, did not rename the heading). Check: exit 0 written here.
+  5. Title check (`title-check --ids packrip,arcade,progress`) exit 0 (browser tab titles unchanged). Check: exit 0 written here.
+- Start: queue item 4 (name-check on packrip).
