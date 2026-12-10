@@ -15507,7 +15507,31 @@ QUEUE 96 (written 2026-12-10, each item names its check):
 - (b) Sharpen the standing badge screen (`tools/assets/badge-overlap.cjs`): a shape whose bounding box has any point inside the pill rectangle counts as a hit. Check: the screen still exits 0 at 390 and 320, and the Slide Puzzle Boost and Two From the Bag Boost reads stay clear.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
 
-NEXT (queue 96, written 2026-12-10): (a) read the next four BOOSTED tiles after Let It Ride Boost.
+- (a) DONE (2026-12-10), four more BOOSTED tiles read at 390 px with their own copy:
+  - Edge Walk Boost ("walk from 0 · reach an edge first"): a walk line with an edge circle at each end and a marker. Matches. No change.
+  - Chuck-a-luck Boost ("three dice · two matches"): three dice. Matches. No change.
+  - Nudge Reels Boost ("nudge a near miss"): heart, 7 and gold bars, a near-miss sample. Matches. No change.
+  - Crown Wild Triple Boost ("wild crowns · three cherries 17.94 to 1"): DEFECT, the right reel showed a gem, and the copy pays on cherries. Fixed: `artWildTriple` in `js/lobby.js` (shared with the plain Crown Wild Triple) now uses `sym('cherry', 'r')`, the game's own cherry symbol (`js/games/wildtriple-math.js` pays on `cherry`). Re-read at 2x: matches. Audit `--ids wildtriple,wildtripleboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 exit 0. Changelog and cross-lane lines added.
+  - Remaining: BOOSTED tiles 9 to 61 in `js/main.js` order.
+
+QUEUE 97 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order (after Crown Wild Triple Boost), at 390 px with their own copy. Check: each read recorded; a count or symbol defect fixed with its audit and picture-gap.
+- (b) Sharpen the standing badge screen (`tools/assets/badge-overlap.cjs`): a shape whose bounding box has any point inside the pill rectangle counts as a hit. Check: the screen still exits 0 at 390 and 320, and the Slide Puzzle Boost, Two From the Bag Boost and Crown Wild Triple Boost reads stay clear.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+- (a) DONE (2026-12-10), four more BOOSTED tiles read at 390 px with their own copy:
+  - Bell Bonus Boost ("three reels · free spin on three bells"): three bells. Matches. Badge clear. No change.
+  - Switch Grid Boost ("scrambled lights · a dark grid pays"): a 3×3 grid of lit and dark cells. Matches. Badge clear. No change.
+  - Gear Train Boost ("three meshed gears"): three gears. Matches. Badge clear. No change.
+  - Cheapest Route Boost ("a grid of tolls · costs 12 and 13+"): a 3×3 grid of nine tolls. Matches. The top-left tile clears the pill by about 3 CSS px at 390 px, not an overlap; the same margin was accepted for Magic Square Boost (queue 81). No change.
+  - Remaining: BOOSTED tiles 13 to 61 in `js/main.js` order.
+
+QUEUE 98 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order (after Cheapest Route Boost), at 390 px with their own copy. Check: each read recorded; a count or symbol defect fixed with its audit and picture-gap.
+- (b) Read Cheapest Route Boost at 320 px, where the 3 CSS px gap may close. Check: recorded; a real overlap fixed with its audit at 320.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` after any fix. Check: exit 0.
+
+NEXT (queue 98, written 2026-12-10): (a) read the next four BOOSTED tiles after Cheapest Route Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

@@ -1,3 +1,6 @@
+## Art lane: the Crown Wild Triple picture shows a cherry
+
+The Boost pays three cherries, but the picture showed a gem on the right reel. It now shows the game's cherry symbol there, beside the 7 and the wild crown. The plain Crown Wild Triple shares the picture.
 ## Games lane: new game Domino Links and Domino Links Boost
 
 Five dominoes are dealt in a row, each end one of three colors (with a letter and a shape as well). Where the right end of a domino matches the left end of the next, a link joins them. The game counts the links and the longest chain; the pair pays, and a chain of four links is a 1-in-81 result. 96.0000% exact over all 59,049 deals (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for no links or one link). The simulator recounts every deal with a dynamic program.
