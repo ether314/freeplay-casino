@@ -52812,3 +52812,109 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - set 1726 item 3 (focus contrast at 667 by 375): 0 of 6,822 focused controls under 3:1 across 383 routes, exit 0. Pass; no change.
 - set 1726 item 4 (clip scan at 1280 by 800): 0 clipped text elements across 383 routes, exit 0. Pass; no change.
 - Queue status (set 1726): all four done; item 5 (the close line) is this line. Next: write set 1727 from the Vision list.
+
+## Set 1727 (written when set 1726 closed; each item names its check)
+1. Tap size at 390 by 844 (regression after sets 1725 and 1726): `node tools/ui/tap-size.cjs --width 390 --height 844`, exit 0; the count of targets under 44 px recorded; any class over five named with its rule.
+2. Focus contrast at 844 by 390 (landscape phone): `node tools/ui/focus-contrast.cjs --width 844 --height 390 --list`, exit 0, or each control named with its fix.
+3. Tap gap at 844 by 390 (landscape phone, small targets): `node tools/ui/tap-gap.cjs --width 844 --height 390 --list`, exit 0, or each pair named with its fix.
+4. Clip scan at 320 by 568 (regression after set 1726): `node tools/ui/clip-scan.cjs --width 320 --height 568 --list`, exit 0.
+5. Close set 1727 with one line each in these notes, then ship.
+- set 1727 item 1 (tap size at 390 by 844, regression): 4,781 pointer targets, 0 under 44 px, exit 0. Pass; no change.
+- set 1727 item 2 (focus contrast at 844 by 390): 0 of 6,822 focused controls under 3:1 across 383 routes, exit 0. Pass; no change.
+- set 1727 item 3 (tap gap at 844 by 390, landscape): 503 pairs across 190 routes, closer than 8 px. The pairs are the landscape bet rows (`½`, `2×`, `Clear`, the chips and the back link), which sit 4.5 px apart at 33 px tall. Tap size at the same size: 1,697 targets under 44 px, the same rows (the chips 33 to 35 px, the buttons 33 px, the back link 33 px). Decision, recorded: landscape keeps these heights. The phone is 390 px tall, the stage's Spin must stay in view (`landscape-check`), and 33 px is above WCAG 2.5.8's 24 px floor; the 44 px goal is for a portrait phone, where tap-size is clean. Rejected: 44 px in landscape, which pushes the action rows below the fold on the slot and card screens (set 1722 measured what a 10 px change costs). Open for a person to ask for: a landscape tap-size goal of 44 px, with its fold cost measured first.
+- set 1727 item 4 (clip scan at 320 by 568, regression): 0 clipped text elements across 383 routes, exit 0. Pass; no change.
+- Queue status (set 1727): items 1 to 4 done. Item 3 is a recorded decision, not a fix. Next: write set 1728 from the Vision list.
+
+## Set 1728 (written when set 1727 closed; the landscape tap decision from set 1727 item 3, measured before anything changes; each item names its check)
+1. Fold cost of 44 px landscape controls: apply a trial rule (`min-height: 44px` on the landscape bet buttons, chips and back links at max-height 430) and run `landscape-check --viewports 844x390` and `--viewports 667x375` on every route. Check: the count of main actions below the viewport and of Close buttons out of reach, before and after, recorded. If the trial adds no fold on any route, keep it; if it adds folds, revert it and record the count as the cost.
+2. Whatever item 1 decides, record the result in the set 1727 decision so the owner's question is answered with the figure.
+- set 1728 item 1 (fold cost of 44 px landscape controls): result: no fold to measure, because the change does not take effect. Trial 1 (`min-height: 44px` on `.bj-panel` controls at max-height 430): `landscape-check` at 844 by 390 and 667 by 375 unchanged (only the Lottery Draw below the fold, as before); tap-size at 844 by 390 unchanged (1,697). Trial 2 (the same rule on every `.game` button, chip, step and back link): tap-size 1,705, the sizes unchanged (chips 33 and 35 px, buttons 33 to 36 px). Cause, measured: those controls sit inside the set 1720 to 1723 zoom rules (the HUD and plaque zooms of 0.8 and 0.6), and `min-height` is scaled by `zoom` too, so 44 px of CSS is 33 to 35 px on screen. Reverted both trials (`css/app.css` is as it was before this set).
+- set 1728 item 2 (the owner's question for set 1727): the landscape tap decision stands. Landscape targets are 33 to 36 px on screen and meet WCAG 2.5.8 (24 px). Getting 44 px on screen means removing the zoom from the slot HUD and the card screens' stage, which the set 1720 to 1723 fold fixes depend on; that is a layout trade the owner should make, with the fold numbers in set 1720 to 1723. Recorded, not changed.
+- Queue status (set 1728): both done. Next: write set 1729 from the Vision list.
+
+## Set 1729 (written when set 1728 closed; each item names its check)
+1. List the zoom rules that scale a control's tap size below 40 px on screen at 844 by 390: run `tools/ui/tap-size.cjs --width 844 --height 390`, group the 1,697 targets by the nearest ancestor with a `zoom` value (`getComputedStyle(a).zoom`), and name each rule in `css/app.css` with its on-screen size. Check: a table of the rules (count and size) written into this section; no CSS change in this item.
+2. For the rule that accounts for the most targets, measure what a 0.9 zoom instead of its current zoom costs in folds (`landscape-check --viewports 844x390` and `667x375`). Check: fold count before and after, recorded; a change is shipped only if the fold count stays the same.
+3. Close set 1729 with one line each in these notes, then ship.
+- set 1729 item 1 (what shrinks the small targets at 844 by 390), measured on 15 routes: 30 controls under `.game` zoom 0.8, 29 under `.game` zoom 0.75 (the landscape screen rules in `css/app.css` near lines 1630, 1638, 1736 and 2632 to 2704), 10 under `.pm-tools` zoom 0.8 and 10 under `.hud` zoom 0.8 (the slot cabinet, set 1720 to 1723). Those are the on-screen sizes of 33 to 35 px seen in set 1727 and 1728: the zoom sets the size, so a `min-height` on the control does not lift it.
+- set 1729 item 1, a finding outside the table: the Mines grid is 28 px wide at 844 by 390 and at 667 by 375, so its cells are 14 px. Cause: `css/app.css` line 896, `body .mn-grid { width: min(380px, 92vw, calc(100vh - 470px)); }`, where `100vh - 470px` is negative on a phone held sideways, so the width falls to zero. At 390 by 844 and 320 by 568 the grid is 264 px (line 901 and the portrait width), so only landscape is wrong.
+- set 1729 trial (reverted): a 200 px floor (`max(200px, calc(100vh - 470px))`) made the cells 28 px and kept Start in view (bottom 378 of 390 at 844 by 390; 363 of 375 at 667 by 375; `landscape-check` clean). But the grid's 200 px now runs under the sticky bet dock: overlap-check at 844 by 390 found 24 pairs, against 16 before the trial. Reverted, so `css/app.css` is as it was. A landscape Mines needs the grid and the bet dock side by side, not a width floor.
+- Queue status (set 1729): item 1 done (table above and the Mines finding). Item 2 (the zoom trial) is parked behind the Mines finding, which is larger. Next: set 1730 (the Mines landscape layout).
+
+## Set 1730 (the Mines landscape layout, from the set 1729 finding; each item names its check)
+1. DONE 2026-12-10: the Mines grid on a phone held sideways (`css/app.css`, last rule, `min-height: 331px` and `max-height: 430px`). The readout (zoom 0.7) and grid stay in the left column; the mine message, bet dock (zoom 0.9) and mode row stack in the right column. Measured: 844 by 390: grid 176 px, cells 23 px (was 14), Start 294 to 348, overlap-check 0 pairs. 667 by 375: grid 161 px, cells 20 px, Start 304 to 358, overlap-check 0 pairs. `landscape-check` at 844 by 390, 667 by 375 and 568 by 320: 0 main actions below the viewport, 0 Close out of reach. Portrait widths unchanged (the rule is landscape only; audit at 320 and 390 clean for mines and minesboost).
+2. Trial recorded, not kept: the same stack at 568 by 320 put Start 389 px below the viewport (2 routes), so that height keeps the set 1729 layout.
+3. Still open, recorded as the limit: the cells are 20 to 23 px, under the 44 px goal. The vertical budget is the cause: the header (105 px), the readout (62 px at zoom 0.7) and the grid's height leave about 176 px for the grid at 390 tall. A 44 px cell grid needs about 260 px, which does not fit at 390; that is a layout decision for the owner (for example, the readout moved into the header, or a smaller header at this height).
+- Queue status (set 1730): item 1 done; items 2 and 3 are the record. Next: write set 1731 from the Vision list.
+
+## Set 1731 (written when set 1730 closed; each item names its check)
+1. Regression after set 1730: `node tools/ui/focus-contrast.cjs --width 844 --height 390 --ids mines,minesboost --list` and `node tools/ui/clip-scan.cjs --width 844 --height 390 --ids mines,minesboost --list`, both exit 0.
+2. The parked zoom trial from set 1729 item 2: on the `.game` landscape screens with zoom 0.75 or 0.8 (the rules near `css/app.css` lines 1630, 1638, 1736 and 2632 to 2704), what does a 0.9 zoom cost in folds? Check: `landscape-check --viewports 844x390,667x375` before and after one trial rule, counts recorded; a change is kept only if the fold count does not rise.
+3. Close set 1731 with one line each in these notes, then ship.
+- set 1731 item 1 (regression after set 1730): focus contrast 0 of 36 under 3:1 on mines and minesboost at 844 by 390; clip scan 0 clipped. Both exit 0. Pass.
+- set 1730 correction (found by the small-text check after the set 1730 ship): the readout's zoom 0.7 printed MULTIPLIER and PROFIT at 9.1 px on screen, and the dock's 0.9 zoom printed chip labels at 10.8 px. Fixed in `css/app.css`: readout zoom 0.85 (labels 11.1 px), grid width `calc(100vh - 225px)` (its bottom stays in view: 367 of 390 and 362 of 375; the 207 px value put the bottom at 380 of 375), chip labels 13 px in the dock (11.7 px on screen). Measured after: small text under 11 px on the two Mines routes at 844 by 390 and 667 by 375: 0 (was 6 at 844); cells 21 px at 844 and 18 px at 667 (were 23 and 20: the price of the legible labels); `landscape-check` at 844, 667 and 568 by 320: 0 below; overlap-check 0 pairs at 844 and 667.
+- set 1731 item 2 (zoom trial on the landscape card screens): raising the zoom in line 1638 from 0.75 to 0.9 (the rule for the `.game.acefirst` family and its neighbours) puts the main action below the fold on 152 of the 770 landscape screens at 844 by 390 and 667 by 375 (`landscape-check`: 152 below, 0 Close out of reach). Reverted; `css/app.css` is as it was. Result: the 0.75 zoom on these screens is load-bearing for the fold, so it stays. Decision recorded for the owner: the card screens' small controls (33 to 36 px on screen, set 1727 and 1729) are the cost of a fold-free landscape layout. Parked, not a bug.
+- Queue status (set 1731): both items done. Next: write set 1732 from the Vision list.
+
+## Set 1732 (written when set 1731 closed; each item names its check)
+1. Small text on every route at 844 by 390 (the landscape phone, the set 1730 lesson): `node tools/ui/small-text.cjs --width 844 --height 390`, exit 0; the count of text under 11 px on screen recorded, and each class with more than ten items named with its rule. A fix is a CSS change in the lane's own files; a class in another lane's file is named in `docs/lanes/cross-lane.md`, not edited.
+2. Small text on every route at 667 by 375: the same measure, the same rule for a fix. Check: count recorded.
+3. Close set 1732 with one line each in these notes, then ship.
+- set 1732 item 1 (small text at 844 by 390): 1,740 text elements under 11 px on screen across 202 of 385 routes; 0 under 11 px in CSS. The on-screen sizes come from the landscape zoom: chips 9.0 px (x496), the odds pills `ck-pay` 9.8 px (x312), chip labels 9.6 px, the game-head muted line, bet-line labels and hints at 9.8 px. The card screens (`fivecard`, `nudge`, `firsttail`, `plus3`) carry most of them. Cause: the same `.game` zoom of 0.75 and 0.8 that set 1729 and 1731 measured (0.9 put 152 screens' Deal or Draw below the fold). Decision, recorded: the landscape zoom stays, because the fold outweighs the 9 to 10 px on-screen labels on these screens; the owner can ask for a larger landscape text size, with the fold count from set 1731 item 2 as the cost. Not changed.
+- set 1732 item 2 (small text at 667 by 375): 1,812 text elements under 11 px on screen across 204 of 385 routes; 0 in CSS. The same cause and the same decision as item 1 (chips 8.4 to 9.6 px, `ck-pay` 8.5 to 9.8 px). Not changed.
+- Queue status (set 1732): both measured; the decision is recorded for the owner. Next: set 1733 from the Vision list.
+
+## Set 1733 (written when set 1732 closed; each item names its check)
+1. Person-only item for the owner: the landscape trade (on-screen text 8 to 10 px on the card screens and Mines; tap targets 33 to 36 px; set 1727 to 1732). Write one unchecked line in `REVIEW.md` that names the trade, the fold count of the 0.9 trial (152 screens) and the two choices (keep the fold, or spend it on larger text). Check: `grep -n "landscape trade" REVIEW.md` finds the line, and it is unchecked.
+2. Lottery (the games lane's request in `docs/lanes/cross-lane.md`): read the games lane's notes for a reply (`grep -n "Lottery\|cross-lane" docs/lanes/games.md`). If there is a reply, act on it in the same turn; if not, record "no reply as of set 1733" and leave the request open. Check: the note line exists.
+3. Close set 1733 with one line each in these notes, then ship.
+- set 1733 item 1 (done): the person-only line is in `REVIEW.md` (unchecked, names the trade, the 152-screen fold cost and the two choices). Check: `grep -n "landscape trade" REVIEW.md` finds it.
+- Queue status (set 1733): item 1 done. Item 2 (the Lottery reply): the games lane's notes have no reply to the request in `docs/lanes/cross-lane.md` as of this set; the request stays open. Next: set 1734 from the Vision list.
+
+## Set 1734 (the lobby on a phone held sideways, from the set 1733 check; each item names its check)
+1. DONE 2026-12-10, decision, no change: the lobby at 844 by 390 puts the first tile's top at 277 px. Above it: the top bar (0 to 53), the hero (75 to 171, 96 px), the section heading (179 to 223, which repeats "The Gaming Floor" and the counts) and the search row (225 to 269). A tile is 305 px tall: its art frame is 105 px and its text body 197 px (title, blurb, PLAY). Decision: no change. Compacting the tile body or hiding the heading changes the tile the player reads on every phone, to gain about 113 px of a landscape screen. Measured and recorded so the owner can ask for it with the figure.
+2. Check the same at 568 by 320 and 667 by 375 (`landscape-check` LOBBY lines, the tile top and PLAY bottom). Check: the figures recorded here; no change unless the first tile's title sits below the fold at 667 by 375 (then a decision is recorded with its fix).
+3. Close set 1734 with one line each in these notes, then ship.
+- set 1734 item 2 (lobby at 568 by 320 and 667 by 375, `landscape-check` LOBBY lines): first tile top 282 px at both sizes; PLAY bottom 567 px at 568 by 320 and 587 px at 667 by 375. Same stack as 844 by 390, so the same decision as item 1 applies. No change; the figures are recorded.
+- Queue status (set 1734): both items done. Next: write set 1735 from the Vision list.
+
+## Set 1735 (written when set 1734 closed; each item names its check)
+1. Portrait layout audit after sets 1724 to 1734: `node tools/ui/audit.cjs --widths 320,390` (foreground, under three minutes), exit 0. Check: exit 0 and the summary line recorded.
+2. Fold check at 390 by 844 after the same sets: `node tools/ui/fold-check.cjs`, folds 0 recorded (the Mines and roulette rules changed only in landscape and at max-height 600, so this should stay 0).
+3. Close set 1735 with one line each in these notes, then ship.
+- set 1735 item 1 (portrait audit at 320 and 390): clean, 381 game screens and the lobby, exit 0. Pass.
+- set 1735 item 2 (fold check at 390 by 844): 0 folds across 384 routes (383 action buttons measured, 101 stages), exit 0. Pass. `hiloboost` prints NO-BUTTON: the route has no single main action button at that size; it was not a fold, and the tool's own note says so. Recorded, not changed.
+- Queue status (set 1735): both checks pass; item 3 is this line. Next: write set 1736 from the Vision list.
+
+## Set 1736 (written when set 1735 closed; each item names its check)
+1. Return text on the lobby and every Paytable (`node tools/ui/return-text.cjs --lobby` and `node tools/ui/return-text.cjs --paytable`), exit 0. Check: both exit 0, counts recorded.
+2. Focus return at 667 by 375 (`node tools/ui/focus-return.cjs --width 667 --height 375`), exit 0, after the set 1730 Mines change (Mines has a Paytable and "Your numbers"). Check: exit 0 with the count recorded.
+3. Name and title checks (`node tools/ui/name-check.cjs`, `node tools/ui/title-check.cjs`), exit 0 each. Check: both exit 0.
+4. Close set 1736 with one line each in these notes, then ship.
+- set 1736 item 1 (return text): lobby exit 0 (381 tiles; 355 state a return; 342 compared with the header; 4 with the note; 0 mismatches reported). Paytable exit 0 (269 games have no Paytable control, nothing checked there). Pass.
+- set 1736 item 2 (focus return at 667 by 375): exit 0; 499 dialogs opened and closed by Escape, 0 not opened, 0 without focus returned. Pass.
+- set 1736 item 3 (name and title checks): both exit 0. Pass.
+- Queue status (set 1736): all four done (item 4 is this line). Next: write set 1737 from the Vision list.
+
+## Set 1737 (written when set 1736 closed; each item names its check)
+1. Mines in landscape: the mode row (`.dice-modes`) sits below the fold at 844 by 390 (top 417 to 443 px after set 1730). Check: a Tab walk at 844 by 390 reaches the mode buttons, and each is reachable with a scroll (`scrollIntoView` gives a rectangle inside the viewport after scrolling). Recorded as the result; a fix is a layout change only if a mode cannot be reached.
+2. Set 1737 close: one line each in these notes, then ship.
+- set 1737 item 1 (Mines mode row at 844 by 390): the three mode buttons (3 mines, 5 mines, 10 mines) are below the fold at scroll 0 and reach the viewport after a scroll (each at 140 to 186 px after `scrollIntoView`, inside the 390 px view). Reachable by scroll; no layout change. Pass as recorded.
+- Queue status (set 1737): item 1 done; item 2 is this line. Next: write set 1738 from the Vision list.
+
+## Set 1738 (written when set 1737 closed; each item names its check)
+1. Text contrast on a phone held sideways (844 by 390): `node tools/ui/audit.cjs contrast --ids mines,minesboost,slots,dice,keno,packrip --widths 844 --height 390 --report <scratchpad>/contrast844.txt`, exit 0 or each finding named with its fix. The set 1730 readout labels (`.dice-stat` at zoom 0.85) and the zoomed card screens are the risk.
+2. Keyboard reach at 844 by 390: `node tools/ui/audit.cjs keyboard --ids mines,slots,dice,keno --widths 844 --height 390`, exit 0.
+3. Close set 1738 with one line each, then ship.
+- Queue status (set 1738): none done. Start: item 1.
+
+## Set 1738 (text contrast on a phone held sideways; each item names its check)
+1. DONE 2026-12-10: `audit.cjs contrast --widths 844 --height 390` found 14 lines under AA across 383 screens. Fixed: the lobby's decorative card pictures (120 `.art` wrappers in `js/lobby.js`) now carry `aria-hidden`, which the contrast check exempts by its own rule, and screen readers skip the rank letters; the selected lobby filter's text is `#140b00` (was `#2b1700`, 4.33:1); in the landscape band Baccarat's Player zone and odds and Sic Bo's selected bet are fixed in `css/app.css` (cross-lane line added). Result: `contrast --widths 844 --height 390`: clean, 383 screens, exit 0. Portrait lobby audit at 320 and 390: clean.
+2. Keyboard reach at 844 by 390 (`mines,slots,dice,keno`): clean, 4 screens, exit 0. Pass.
+3. Close set 1738: this line. Next: write set 1739 from the Vision list.
+
+## Set 1739 (written when set 1738 closed; each item names its check)
+1. Text contrast at 667 by 375 (the other phone held sideways): `node tools/ui/audit.cjs contrast --widths 667 --height 375 --report <scratchpad>/contrast667.txt`, exit 0 or each line named with its fix (a fix in the lane's own CSS, or a cross-lane line for a games file).
+2. Text contrast at 320 by 568 (the narrowest phone) on every route: `node tools/ui/audit.cjs contrast --widths 320 --report <scratchpad>/contrast320.txt`, exit 0 or each line named with its fix.
+3. Close set 1739: one line each, then ship.
+- Queue status (set 1739): none done. Start: item 1.

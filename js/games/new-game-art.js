@@ -60,9 +60,10 @@ export const artTidePools = () => {
   const out = [];
   heights.forEach((hh, c) => {
     for (let r = 0; r < 3; r++) {
-      const x = 14 + c * 29, y = 14 + (2 - r) * 34;
-      if (r < hh) out.push(el('rect', { x, y, width: 26, height: 31, rx: 5, fill: GOLD, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 1.5 }));
-      else if (r < hh + water[c]) out.push(el('rect', { x, y, width: 26, height: 31, rx: 5, fill: '#4aa8ff', 'fill-opacity': 0.85, stroke: '#bfe0ff', 'stroke-width': 1.2 }));
+      // the grid starts below the BOOSTED pill in the corner (the boost tile shares this picture)
+      const x = 14 + c * 29, y = 30 + (2 - r) * 29;
+      if (r < hh) out.push(el('rect', { x, y, width: 26, height: 26, rx: 5, fill: GOLD, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 1.5 }));
+      else if (r < hh + water[c]) out.push(el('rect', { x, y, width: 26, height: 26, rx: 5, fill: '#4aa8ff', 'fill-opacity': 0.85, stroke: '#bfe0ff', 'stroke-width': 1.2 }));
     }
   });
   out.push(el('line', { x1: 8, y1: 118, x2: 192, y2: 118, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
@@ -587,9 +588,11 @@ export const artRandomWalk = () => {
   const path = [0, 1, 0, -1];
   const out = [el('line', { x1: 22, y1: 100, x2: 178, y2: 100, stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-linecap': 'round' })];
   for (let k = -3; k <= 3; k++) out.push(el('line', { x1: X(k), y1: 94, x2: X(k), y2: 106, stroke: '#d9c7ff', 'stroke-width': 2 }));
+  // the second step goes back the way it came, so it hops under the line: three arcs show, not two on top of each other
   for (let i = 0; i < path.length - 1; i++) {
     const a = X(path[i]), b = X(path[i + 1]);
-    out.push(el('path', { d: `M${a} 92 Q${(a + b) / 2} 52 ${b} 92`, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    const d = i === 1 ? `M${a} 108 Q${(a + b) / 2} 146 ${b} 108` : `M${a} 92 Q${(a + b) / 2} 52 ${b} 92`;
+    out.push(el('path', { d, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
   }
   out.push(el('circle', { cx: X(0), cy: 100, r: 7, fill: PINK, stroke: INK, 'stroke-width': 2 }));
   out.push(el('circle', { cx: X(-1), cy: 100, r: 8, fill: TEAL, stroke: INK, 'stroke-width': 2 }));
@@ -704,16 +707,20 @@ export const artLongestRun = () => {
 };
 
 export const artLuckyFive = () => {
-  // five reels in a row, each showing one symbol, a gold payline under them: five reels, one line of three
+  // five reels, each showing three symbols, and three gold paylines across the three rows (the game pays on three lines)
   const out = [];
   const colours = [GOLD, TEAL, PINK, GOLD, SKY];
+  const rowY = [58, 72, 86];
   [0, 1, 2, 3, 4].forEach((i) => {
     const cx = 36 + i * 32;
     out.push(el('rect', { x: cx - 13, y: 40, width: 26, height: 60, rx: 5, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }));
     out.push(el('rect', { x: cx - 9, y: 45, width: 18, height: 50, rx: 3, fill: '#2a1648' }));
-    out.push(el('circle', { cx, cy: 70, r: 7, fill: colours[i], stroke: '#8a5a00', 'stroke-width': 1.5 }));
   });
-  out.push(el('line', { x1: 20, y1: 116, x2: 180, y2: 116, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  rowY.forEach((y) => out.push(el('line', { x1: 20, y1: y, x2: 180, y2: y, stroke: GOLD, 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0.9 })));
+  [0, 1, 2, 3, 4].forEach((i) => {
+    const cx = 36 + i * 32;
+    rowY.forEach((y, r) => out.push(el('circle', { cx, cy: y, r: 5.5, fill: colours[(i + r) % 5], stroke: '#8a5a00', 'stroke-width': 1.2 })));
+  });
   return frame('lucky5', ...out);
 };
 
@@ -855,14 +862,15 @@ export const artMagicSquare = () => {
   const tones = [GOLD, PEACH, TEAL, SKY, PINK, PEACH, GOLD, TEAL, SKY];
   const out = [];
   grid.forEach((v, i) => {
-    const x = 28 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
+    // the grid starts at x 40, clear of the BOOSTED pill in the corner (the boost tile shares this picture)
+    const x = 40 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
     out.push(el('rect', { x, y, width: 40, height: 40, rx: 8, fill: tones[v - 1] || GOLD, stroke: INK, 'stroke-width': 2 }));
     const t = el('text', { x: x + 20, y: y + 28, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
     t.textContent = String(v);
     out.push(t);
   });
-  out.push(el('rect', { x: 24, y: 56, width: 140, height: 48, rx: 12, fill: 'none', stroke: '#fff', 'stroke-width': 4 }));
-  out.push(el('line', { x1: 48, y1: 34, x2: 144, y2: 126, stroke: GOLD, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.85 }));
+  out.push(el('rect', { x: 36, y: 56, width: 140, height: 48, rx: 12, fill: 'none', stroke: '#fff', 'stroke-width': 4 }));
+  out.push(el('line', { x1: 60, y1: 34, x2: 156, y2: 126, stroke: GOLD, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.85 }));
   return frame('magic', ...out);
 };
 
@@ -872,16 +880,17 @@ export const artSubsetSum = () => {
   const lit = new Set([1, 3, 5]);
   const out = [];
   nums.forEach((v, i) => {
-    const x = 14 + i * 30, y = 70;
+    // the row sits 8 units lower than it did, so the sum clears the BOOSTED pill in the corner (the boost shares this picture)
+    const x = 14 + i * 30, y = 78;
     out.push(el('rect', { x, y, width: 26, height: 36, rx: 6, fill: lit.has(i) ? GOLD : [PINK, SKY, TEAL][i % 3], stroke: lit.has(i) ? '#fff' : INK, 'stroke-width': lit.has(i) ? 3.5 : 2 }));
     const t = el('text', { x: x + 13, y: y + 25, 'text-anchor': 'middle', fill: INK, 'font-size': 18, 'font-weight': 800 });
     t.textContent = String(v);
     out.push(t);
   });
-  const sum = el('text', { x: 100, y: 46, 'text-anchor': 'middle', fill: '#fff', 'font-size': 26, 'font-weight': 800 });
+  const sum = el('text', { x: 100, y: 54, 'text-anchor': 'middle', fill: '#fff', 'font-size': 26, 'font-weight': 800 });
   sum.textContent = '2+3+5 = 10';
   out.push(sum);
-  [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 68, x2: 100, y2: 54, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
+  [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 76, x2: 100, y2: 62, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
   return frame('subset', ...out);
 };
 
@@ -919,14 +928,24 @@ export const artMirrorRun = () => {
 };
 
 export const artLadderClimb = () => {
-  // five rails, a few rungs, and a gold path winding down from the left rail
+  // five rails, six levels of rungs (one rung per level, never two side by side), and a gold path walked down from the left rail
   const out = [];
   const X = (i) => 28 + i * 36;
+  const LY = (l) => 40 + l * 16;
+  const gaps = [0, 2, 1, 3, 0, 2]; // the rung on each level joins rail g to rail g + 1
   for (let i = 0; i < 5; i++) out.push(el('line', { x1: X(i), y1: 20, x2: X(i), y2: 130, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
-  const rungs = [[0, 40], [2, 52], [1, 70], [3, 62], [0, 92], [2, 100], [3, 112]];
-  rungs.forEach(([g, y]) => out.push(el('line', { x1: X(g), y1: y, x2: X(g + 1), y2: y, stroke: SKY, 'stroke-width': 5, 'stroke-linecap': 'round' })));
-  out.push(el('polyline', { points: `${X(0)},20 ${X(0)},40 ${X(1)},40 ${X(1)},70 ${X(2)},70 ${X(2)},100 ${X(3)},100 ${X(3)},112 ${X(4)},112 ${X(4)},130`, fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  out.push(el('circle', { cx: X(4), cy: 130, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  gaps.forEach((g, l) => out.push(el('line', { x1: X(g), y1: LY(l), x2: X(g + 1), y2: LY(l), stroke: SKY, 'stroke-width': 5, 'stroke-linecap': 'round' })));
+  // the marker starts on rail 0 and crosses at every rung that touches its rail
+  let c = 0;
+  const pts = [[X(0), 20]];
+  gaps.forEach((g, l) => {
+    pts.push([X(c), LY(l)]);
+    if (g === c) c = g + 1; else if (g + 1 === c) c = g;
+    pts.push([X(c), LY(l)]);
+  });
+  pts.push([X(c), 130]);
+  out.push(el('polyline', { points: pts.map(([x, y]) => `${x},${y}`).join(' '), fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  out.push(el('circle', { cx: X(c), cy: 130, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
   return frame('ladder', ...out);
 };
 

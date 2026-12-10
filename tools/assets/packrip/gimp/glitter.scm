@@ -23,6 +23,8 @@
    ((equal? kind "ember") (glitter-poly image layer x y a (* t 0.25) '((0 . -1.0) (0.5 . -0.1) (0.45 . 0.5) (0 . 0.8) (-0.45 . 0.5) (-0.5 . -0.1)) color))
    ((equal? kind "shard") (glitter-poly image layer x y a t '((0 . -1) (0.5 . -0.45) (0.5 . 0.5) (0 . 1) (-0.5 . 0.5) (-0.5 . -0.45)) color))
    ((equal? kind "crescent") (glitter-poly image layer x y a t '((0.69 . 0.72) (0.18 . 0.98) (-0.39 . 0.92) (-0.83 . 0.55) (-1.00 . 0.00) (-0.83 . -0.55) (-0.39 . -0.92) (0.18 . -0.98) (0.69 . -0.72) (0.30 . -0.80) (-0.08 . -0.68) (-0.35 . -0.39) (-0.45 . 0.00) (-0.35 . 0.39) (-0.08 . 0.68) (0.30 . 0.80)) color))
+   ((equal? kind "fold") (glitter-poly image layer x y a t '((0 . -1.0) (0.62 . -0.1) (0 . 1.0) (-0.62 . -0.1)) color))
+   ((equal? kind "chevron") (glitter-poly image layer x y a t '((-1.0 . -0.1) (0.0 . 0.9) (1.0 . -0.1) (1.0 . -0.55) (0.0 . 0.35) (-1.0 . -0.55)) color))
    ((equal? kind "bolt") (glitter-poly image layer x y a t '((-0.05 . 1.0) (-0.5 . -0.1) (-0.08 . -0.1) (-0.3 . -1.0) (0.5 . 0.15) (0.1 . 0.15) (0.4 . 1.0)) color))
    ((equal? kind "sprinkle")
     (begin
@@ -61,6 +63,8 @@
         ((equal? kind "cloud") (list '(255 255 255) '(235 246 255)))
         ((equal? kind "shard") (list (quote (206 176 255)) (quote (170 240 255)) (quote (255 240 190))))
         ((equal? kind "crescent") (list (quote (255 176 70)) (quote (255 234 176)) (quote (214 160 255))))
+        ((equal? kind "fold") (list (quote (255 150 118)) (quote (255 226 146)) (quote (255 246 228))))
+        ((equal? kind "chevron") (list (quote (255 110 220)) (quote (110 235 255)) (quote (255 240 130))))
         ((equal? kind "bolt") (list (quote (255 226 90)) (quote (170 236 255)) (quote (255 250 214))))
         ((equal? kind "sprinkle") (list (quote (255 130 160)) (quote (140 240 200)) (quote (255 232 140))))
         ((equal? kind "grain") (list '(255 214 120) '(255 176 140)))

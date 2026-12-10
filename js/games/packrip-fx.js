@@ -22,6 +22,8 @@ export const SET_FLAVOR = {
   gemhollow: { kind: 'shard', color: '#bfa8ff', gravity: 60, drag: 1.2 }, // crystal shards, drifting down slowly
   stormcrest: { kind: 'bolt', color: '#ffe96a', gravity: 140, drag: 1.3 }, // little lightning bolts, falling
   hollowmoon: { kind: 'crescent', color: '#ffc266', gravity: 90, drag: 1.3 }, // little harvest moons, turning as they fall
+  neonvale: { kind: 'chevron', color: '#ff6ad8', gravity: 110, drag: 1.3 }, // little neon arrows, falling
+  papermere: { kind: 'kite', color: '#e8553a', gravity: 55, drag: 1.7 }, // little paper kites, fluttering down slowly
 };
 
 /** The drifting shapes, each drawn about (0, 0) at radius r with the canvas's own fill and stroke. */
@@ -37,6 +39,8 @@ const FLAVOR_SHAPES = {
   sprinkle(c, r) { c.lineCap = 'round'; c.lineWidth = Math.max(1.6, r * 0.5); c.beginPath(); c.moveTo(-r * 0.8, 0); c.lineTo(r * 0.8, 0); c.stroke(); },
   bolt(c, r) { c.beginPath(); c.moveTo(-r * 0.2, -r); c.lineTo(r * 0.6, -r); c.lineTo(r * 0.1, -r * 0.2); c.lineTo(r * 0.8, -r * 0.2); c.lineTo(-r * 0.6, r); c.lineTo(-r * 0.1, r * 0.1); c.lineTo(-r * 0.8, r * 0.1); c.closePath(); c.fill(); },
   crescent(c, r) { c.beginPath(); c.arc(0, 0, r, 0.81, Math.PI * 2 - 0.81); c.arc(r * 0.35, 0, r * 0.8, 5.15, 1.133, true); c.closePath(); c.fill(); },
+  chevron(c, r) { c.beginPath(); c.moveTo(-r, r * 0.1); c.lineTo(0, -r * 0.9); c.lineTo(r, r * 0.1); c.lineTo(r, r * 0.55); c.lineTo(0, -r * 0.35); c.lineTo(-r, r * 0.55); c.closePath(); c.fill(); },
+  kite(c, r) { c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.62, -r * 0.1); c.lineTo(0, r); c.lineTo(-r * 0.62, -r * 0.1); c.closePath(); c.fill(); c.globalAlpha *= 0.45; c.fillStyle = '#1b1230'; c.beginPath(); c.moveTo(0, -r); c.lineTo(0, r); c.lineTo(-r * 0.62, -r * 0.1); c.closePath(); c.fill(); },
   shard(c, r) { c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.5, -r * 0.4); c.lineTo(r * 0.5, r * 0.45); c.lineTo(0, r); c.lineTo(-r * 0.5, r * 0.45); c.lineTo(-r * 0.5, -r * 0.4); c.closePath(); c.fill(); c.globalAlpha *= 0.5; c.fillRect(-r * 0.12, -r * 0.7, r * 0.24, r * 1.4); },
   cloud(c, r) { c.beginPath(); c.arc(-r * 0.6, 0.1 * r, r * 0.55, 0, 6.3); c.arc(0, -r * 0.15, r * 0.7, 0, 6.3); c.arc(r * 0.6, 0.1 * r, r * 0.5, 0, 6.3); c.fill(); },
 };

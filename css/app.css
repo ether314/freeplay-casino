@@ -179,7 +179,7 @@ html { scroll-padding-top: 140px; }
 .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 96px; height: 1px; background: linear-gradient(90deg, #e3b45e, rgba(227, 180, 94, 0)); }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; }
 .filter { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 240, 220, 0.08), rgba(255, 240, 220, 0.02)); border-radius: 99px; padding: 7px 18px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; }
-.filter.on { background: var(--brass); border-color: #f8df9c; color: #2b1700; box-shadow: 0 0 16px rgba(227, 180, 94, 0.4); font-weight: 800; }
+.filter.on { background: var(--brass); border-color: #f8df9c; color: #140b00; box-shadow: 0 0 16px rgba(227, 180, 94, 0.4); font-weight: 800; }
 @media (hover: hover) { .filter:not(.on):hover { border-color: rgba(227, 180, 94, 0.75); color: #f8df9c; } } /* UI-L153-1: an unselected filter shows a gold edge on hover */
 /* UI-W272-2: the lobby category filters had no press state (press-sweep at 390: transform and shadow unchanged). Same 2 px sink as the other picks. */
 body .filter:active:not(:disabled) { transform: translateY(2px); }
@@ -2710,3 +2710,24 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 /* UI-1725-1: Roulette's bet chips at 320 by 568 (this rule, max-height 600) were 40 px with 6 px between them: tools/ui/tap-gap.cjs counts 3 pairs on roulette and 3 on rouletteboost. The gap is 8 px now. */
 /* UI-1725-1: Gem Dig's 5 by 5 grid at 320 px (features lane's minigames.css, gap 6px): its cells are under 44 px there, and tools/ui/tap-gap.cjs found 6 px between neighbours. An override here keeps the features lane's file as it is. */
 @media (max-width: 340px) { body .gd-grid { gap: 8px; } }
+
+/* UI-1730-1: Mines on a phone held sideways, 667 by 375 and 844 by 390 (at 568 by 320 the stack puts Start below the fold, so that height keeps the set 1729 layout). The readout and the grid stay in the left column; the mine message, the bet dock and the mode row stack in the right column, so nothing sits below the fold and the grid is not squeezed under the sticky dock. */
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 430px) {
+  body .game.mines { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 14px; align-items: start; }
+  body .game.mines > .game-head { grid-column: 1 / -1; }
+  body .game.mines > .mn-screen { display: contents; }
+  body .game.mines .mn-readout { grid-column: 1; grid-row: 2; zoom: 0.85; justify-self: center; }
+  body .game.mines .mn-grid { grid-column: 1; grid-row: 3; justify-self: center; width: min(380px, 92vw, calc(100vh - 225px)); }
+  body .game.mines > .bj-panel .chip { font-size: 13px; } /* the dock's 0.9 zoom would print 12 px chip labels at 10.8 px */
+  body .game.mines .dice-message { grid-column: 2; grid-row: 2; }
+  body .game.mines > .bj-panel { grid-column: 2; grid-row: 3; position: static; max-width: none; margin-top: 0; zoom: 0.9; }
+  body .game.mines > .dice-modes { grid-column: 2; grid-row: 4; }
+  body .game.mines > .hint { grid-column: 1 / -1; }
+}
+
+/* UI-1738-1: text contrast on a phone held sideways (tools/ui/audit.cjs contrast --widths 844 --height 390). Baccarat's Player zone name and odds, and Sic Bo's Small and Big labels, fell under 4.5:1 on their own colours; the fix is here, not in the games lane's css/baccarat.css or sicbo.css, and is limited to the landscape band. */
+@media (orientation: landscape) and (max-height: 430px) {
+  body .game:is(.baccarat, .baccaratboost) .bac-zone.bac-player { background: linear-gradient(180deg, #2a62dd, #17398f); }
+  body .game:is(.baccarat, .baccaratboost) .bac-zone-odds { color: #fff; }
+  body .game:is(.sicbo, .sicboboost) .sb-bet.on { color: #140b00; }
+}

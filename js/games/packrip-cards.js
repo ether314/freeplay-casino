@@ -212,6 +212,24 @@ const LIST_HOLLOWMOON = {
   mythic: [['The Hollowmoon Queen', 300, 0, 7], ['The Moonlit Hart', 52, 3, 7]],
 };
 
+// The fifteenth set, Neonvale: 45 creatures of a neon city at night (glass towers, glowing signs, rain-slick streets), same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
+const LIST_NEONVALE = {
+  common: [['Pixlet', 190, 0, 0], ['Blinkit', 305, 1, 5], ['Neonkit', 325, 2, 0], ['Chiplet', 55, 3, 6], ['Bytelet', 120, 0, 4], ['Gleamit', 200, 4, 1], ['Lumilet', 48, 1, 2], ['Fluxlet', 175, 2, 6], ['Buzzlet', 52, 0, 2], ['Wirelet', 14, 4, 4], ['Diodelet', 8, 3, 1], ['Hexlet', 160, 3, 0], ['Glitchit', 60, 2, 4], ['Tubelet', 215, 1, 1], ['Flickit', 180, 4, 5]],
+  uncommon: [['Neon Cat', 315, 3, 0], ['Pixel Pup', 195, 1, 0], ['Chrome Fox', 228, 4, 0], ['Wire Wren', 285, 2, 5], ['Laser Moth', 15, 3, 2], ['Circuit Hare', 130, 2, 0], ['Signal Frog', 50, 4, 6], ['Cyber Lamb', 245, 0, 1], ['Static Newt', 172, 1, 6], ['Holo Owl', 300, 4, 5], ['Arcade Seal', 215, 2, 6], ['Synth Finch', 335, 0, 5]],
+  rare: [['Chrome Stag', 205, 1, 3], ['Laser Lynx', 20, 2, 0], ['Glitch Ram', 290, 2, 1], ['Cyber Bat', 310, 3, 2], ['Plasma Drake', 140, 4, 4], ['Hologram Wolf', 185, 4, 0], ['Data Ray', 235, 1, 6], ['Turbo Boar', 10, 1, 1]],
+  epic: [['Neon Roc', 320, 3, 5], ['Circuit Wyrm', 150, 4, 1], ['Gridline Hart', 262, 2, 3], ['Plasma Salamander', 28, 0, 6], ['Chrome Hound', 205, 3, 1]],
+  legend: [['Neonmane Lion', 330, 2, 5], ['Laserwing Drake', 190, 2, 2], ['Synth Phoenix', 40, 4, 2]],
+  mythic: [['The Neonvale Queen', 320, 0, 7], ['The Skyline Hart', 200, 3, 7]],
+};
+const LIST_PAPERMERE = {
+  common: [['Foldlet', 12, 0, 0], ['Creaselet', 192, 1, 5], ['Pleatkit', 105, 2, 0], ['Scraplet', 55, 3, 6], ['Origlet', 225, 0, 4], ['Pagelet', 300, 4, 1], ['Inklet', 262, 1, 2], ['Washilet', 335, 2, 6], ['Tuftlet', 130, 3, 4], ['Quillet', 40, 4, 5], ['Snipkit', 355, 0, 2], ['Sheetlet', 175, 4, 6], ['Gluelet', 85, 1, 1], ['Tapelet', 205, 2, 2], ['Stamplet', 20, 3, 5]],
+  uncommon: [['Paper Cat', 32, 3, 0], ['Fold Fox', 18, 4, 0], ['Kite Pup', 212, 1, 0], ['Crane Wren', 190, 2, 5], ['Scroll Owl', 300, 4, 5], ['Pleat Moth', 58, 3, 2], ['Ink Frog', 150, 3, 6], ['Wash Lamb', 255, 0, 1], ['Quill Hare', 125, 3, 0], ['Pulp Newt', 172, 1, 6], ['Stamp Seal', 228, 2, 6], ['Paper Finch', 342, 0, 5]],
+  rare: [['Origami Stag', 8, 1, 3], ['Pleated Lynx', 236, 2, 0], ['Folio Ram', 285, 2, 1], ['Ink Bat', 315, 3, 2], ['Kirigami Drake', 140, 4, 4], ['Scroll Wolf', 195, 4, 0], ['Washi Ray', 48, 1, 6], ['Paper Boar', 352, 1, 1]],
+  epic: [['Crane Roc', 205, 3, 5], ['Kirigami Wyrm', 165, 4, 1], ['Folio Hart', 30, 2, 3], ['Pulp Salamander', 330, 0, 6], ['Origami Hound', 262, 3, 1]],
+  legend: [['Foldmane Lion', 48, 2, 5], ['Paperwing Drake', 8, 2, 2], ['Kirigami Phoenix', 222, 4, 2]],
+  mythic: [['The Papermere Queen', 20, 0, 7], ['The Origami Hart', 225, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -235,6 +253,8 @@ export const SETS = [
   { id: 'gemhollow', name: 'Gemhollow', code: 'GMH', creatures: build(LIST_GEMHOLLOW, 'gemhollow') },
   { id: 'stormcrest', name: 'Stormcrest', code: 'STC', creatures: build(LIST_STORMCREST, 'stormcrest') },
   { id: 'hollowmoon', name: 'Hollowmoon', code: 'HLM', creatures: build(LIST_HOLLOWMOON, 'hollowmoon') },
+  { id: 'neonvale', name: 'Neonvale', code: 'NNV', creatures: build(LIST_NEONVALE, 'neonvale') },
+  { id: 'papermere', name: 'Papermere', code: 'PPM', creatures: build(LIST_PAPERMERE, 'papermere') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -520,7 +540,45 @@ const CLOSER_MOON = [
   ['Its halo is the shape of the harvest moon.', 'Few have seen its halo rise over the patch.'],
 ];
 const GRAND_MOON = ['Every lantern in the patch burns brighter when it wakes.', 'The moon leans down to look at it.', 'It is seen once in a hundred harvests.'];
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON]};
+const OPENER_NEON = {
+  ember: ['It hums like a sign about to flicker on.', 'It glows red at the end of a long night.', 'It warms the wet street where it sits.'],
+  aurum: ['It buzzes with a bright yellow glow.', 'It lights up the alley like a lamp.', 'It blinks to the beat of a far-off song.'],
+  grove: ['It hides in the planter above the noodle stand.', 'It hums to the vines on the rooftop.', 'It grows toward every sign it sees.'],
+  gale: ['It rides the warm air between the towers.', 'It slips through the crowd without a sound.', 'It whistles along the wires.'],
+  tide: ['It splashes through every puddle on the street.', 'It hums with the rain on the glass.', 'It leaves little ripples of light behind.'],
+  umbra: ['It naps in the shadow between two signs.', 'It waits where the lights give out.', 'Its glow arrives a moment after it does.'],
+};
+const CLOSER_NEON = [
+  ['Its ears pick up the city hum.', 'Its ears flicker with each passing sign.'],
+  ['Its horns glow like two thin tubes of light.', 'Its horns hum when the power surges.'],
+  ['Its wings beat in time with the traffic.', 'Its wings leave a trail of faint light.'],
+  ['Its antlers carry a string of tiny lights.', 'Its antlers hum like a wire in the wind.'],
+  ['Its tail trails sparks across the pavement.', 'Its tail blinks on and off.'],
+  ['Its crest stands up like an antenna.', 'Its crest flashes when it is pleased.'],
+  ['Its fins ripple like a banner of light.', 'It swims through the puddles as if they were the sky.'],
+  ['Its halo is a ring of pure neon.', 'Few have seen its halo light the whole street.'],
+];
+const GRAND_NEON = ['Every sign in the city turns toward it when it wakes.', 'The streets go quiet and the lights lean in.', 'It is seen once in a hundred nights.'];
+const OPENER_PAPER = {
+  ember: ['It was folded from a scrap of bright paper.', 'It warms the page it sits on.', 'It curls at the edges when it is happy.'],
+  aurum: ['It was cut from a sheet of gold leaf.', 'It rustles like a page in the sun.', 'It folds itself flat to nap in a book.'],
+  grove: ['It sprouted from a pressed leaf.', 'It hides between the pages of an old herbal.', 'It unfolds a little more every spring.'],
+  gale: ['It drifts on the draft from an open window.', 'It rides a breath of air across the desk.', 'It flutters down the hall like a dropped note.'],
+  tide: ['It was dried by the stream after a wash.', 'It sails the washbasin on a boat of its own.', 'Ripples follow it across the page.'],
+  umbra: ['It hides in the fold of a shadowed page.', 'It rests where the ink runs deepest.', 'It slips between the lines of a letter.'],
+};
+const CLOSER_PAPER = [
+  ['Its ears are sharp-creased triangles.', 'Its ears flap like two loose pages.'],
+  ['Its horns are rolled tight like little scrolls.', 'Its horns were folded with great care.'],
+  ['Its wings crease and uncrease as it flies.', 'Its wings are folded from a single sheet.'],
+  ['Its antlers were cut with a very small pair of scissors.', 'Its antlers branch like a paper snowflake.'],
+  ['Its tail is a long thin ribbon of paper.', 'Its tail curls like a turning page.'],
+  ['Its crest is a row of tiny folded fans.', 'Its crest stands up when it is proud.'],
+  ['Its fins are paper fans that ripple in the water.', 'It swims through the page like a fish through a pond.'],
+  ['Its halo is a ring cut from the finest paper.', 'Few have seen its halo unfold.'],
+];
+const GRAND_PAPER = ['Every page in the library turns when it wakes.', 'The pages hold still to watch it.', 'It is seen once in a hundred books.'];
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER]};
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 

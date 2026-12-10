@@ -91,22 +91,23 @@ const PAYTABLE_SIZES = Object.fromEntries(Object.entries(PAYTABLE_BANDS).map(([g
 // leaves its strips.
 const WIN_BANDS = {
   A: {
-    crown: [[1.27369, 1.28406, 162.643], [1.28422, 1.29454, 161.318], [1.31552, 1.32599, 157.486]],
-    diamond: [[2.59433, 2.60483, 129.252], [2.6153, 2.91928, 121.418], [2.92977, 2.95073, 114.276], [2.98219, 2.99266, 112.471]],
+    crown: [[1.27369, 1.28406, 150.132], [1.28422, 1.29454, 148.909], [1.31552, 1.32599, 145.371], [2.65723, 2.6782, 101.96], [2.68867, 2.69474, 101.051]],
+    gems: [[2.66771, 2.6782, 119.718], [2.68867, 2.69474, 118.884]],
     star: [[2.98218, 2.99267, 112.471]],
   },
   B1: {
-    diamond: [[2.40765, 2.41739, 139.273], [2.42711, 2.70922, 130.833], [2.71896, 2.7384, 123.136], [2.7676, 2.77731, 121.192]],
+    crown: [[2.46602, 2.48549, 109.865], [2.4952, 2.49757, 108.958]],
+    gems: [[2.47575, 2.48549, 129.0], [2.4952, 2.49757, 128.185]],
     star: [[2.76759, 2.77732, 121.192], [2.78704, 2.79678, 120.348], [2.8065, 2.80976, 119.653]],
   },
   B2: {
-    crown: [[1.03669, 1.04273, 200.056], [1.04523, 1.05128, 198.425], [1.07082, 1.07692, 193.692]],
-    diamond: [[2.11177, 2.12031, 158.787], [2.12883, 2.37627, 149.164], [2.38482, 2.40187, 140.389], [2.42748, 2.436, 138.173]],
+    crown: [[1.03669, 1.04273, 184.667], [1.04523, 1.05128, 183.162], [1.07082, 1.07692, 178.793], [2.16296, 2.18004, 125.259]],
+    gems: [[2.1715, 2.18004, 147.074]],
     star: [[2.42747, 2.43601, 138.173], [2.44453, 2.45308, 137.21]],
   },
   C: {
-    crown: [[0.82992, 0.83561, 249.77], [0.83675, 0.84246, 247.736], [0.85725, 0.86301, 241.824]],
-    diamond: [[1.69057, 1.69741, 198.348], [1.70423, 1.90232, 186.328], [1.90916, 1.92281, 175.367], [1.94331, 1.95013, 172.598]],
+    crown: [[0.82992, 0.83561, 230.557], [0.83675, 0.84246, 228.679], [0.85725, 0.86301, 223.222], [1.73155, 1.74522, 156.467], [1.75204, 1.75343, 155.186]],
+    gems: [[1.73838, 1.74522, 183.718], [1.75204, 1.75343, 182.572]],
     star: [[1.9433, 1.95014, 172.598], [1.95696, 1.9638, 171.395], [1.97062, 1.97261, 170.419]],
   },
 };
@@ -127,6 +128,10 @@ const GEM_WIN_PICTURES = Object.fromEntries(
 
 // the halos that also have a 128 px copy (`<name>-128.webp`), for the 114 device px cell of a 2x phone (sixty-third queue, item 1)
 const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo', 'crown-halo']);
+// queue 573 item 120 (art lane, cross-lane change for the games lane): the same five halos also have a lossless 256 copy (`<name>-256.webp`, 48 to 58 KB), which a sideways 3x phone (180 to 191 px) and a 1x or 2x laptop (up to 256 px) draw in place of the 65 to 80 KB master or the 288
+const WIN_256 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo', 'crown-halo']);
+// queue 573 item 125 (art lane, cross-lane change for the games lane): the halos whose lossless 288 copy is heavier than the 384 master drop the 288 rung (diamond 58,012 against 19,406 bytes, bars 60,406 against 42,280, seven 23,698 against 14,814, and the four gems 70 to 80 KB against 65 to 73 KB); the master is the reference, so what the 288 served the master serves, in fewer bytes. The crown (80,488 against 80,650) and the star burst (30,196 against 42,644) keep it
+const WIN_NO_288 = new Set(['diamond-halo', 'bars-halo', 'seven-halo', 'emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo']);
 // the crown's halo has no 64 rung (queue 397 item 2, art lane, cross-lane change for the games lane): at 390 by 844, 1x its 64 copy reads 38.1 dB at 63 px, under the bar,
 // and its 128 copy reads 51.0. At 2x (114 px) the 128 copy reads 43.9, the range the four gem halos above already accept, and it replaces the 80 KB 288 there.
 const NO_64 = new Set(['crown-halo']);
@@ -268,9 +273,15 @@ const spriteImg = (file, alt, sym, forPaytable = false) => {
   // 1.17 leaves 13), 1.05 for the star and the seven gem (1.04 leaves 10, the star alone passes at 1.03). Queue 751 (art lane, 2026-12-09, against today's copy set): the crown is 1.22 (1.18 leaves 715 pairs under 41 dB, 1.22 leaves none); the diamond stays 1.18 (none); the star and seven gem stay 1.05 (none). Under 320 px it keeps the old requests (the clauses after it); a width between 600 and 601 px (a zoomed window) takes the 125 px request as before.
   const PHONE_K = file === 'crown' ? 1.22 : file === 'diamond' ? 1.18 : file === 'star' || file === 'seven-gem' ? 1.05 : 1.1;
   const PHONE_BOX = `(min-width: 320px) and (max-width: 600px) min(calc(${(18.8 * PHONE_K).toFixed(3)}vw - ${(16.3975 * PHONE_K).toFixed(3)}px), calc(${(17.599 * PHONE_K).toFixed(3)}vw - ${(9.992 * PHONE_K).toFixed(3)}px))`;
+  // queue 573 item 121 (art lane, cross-lane change for the games lane, 2026-12-10): a phone or small tablet held sideways, 480 to 900 px wide, draws the reel far under the width formulas above. `body .stage .cabinet > .frame` is zoomed 0.62 on a landscape window 331 to 430 px high and 0.5 on one 330 px
+  // high or less (css/app.css, UI-set-1720 and 1722), so 844 by 390 draws the reel at 63.8 CSS px (191 device px at 3x), not the 138.5 TABLET_BOX asks for (the layout box the formulas describe; the browser's request is in CSS px of the page, so a zoom has to be put into it by hand): the 384 master was
+  // drawn at 2.0 to 2.8 times its box on every sideways phone (844 by 390 at 3x: 319 KB for six symbols). The drawn box is the smaller of two lines in each height class (a least-squares fit to every width from 480 to 900, largest miss 0.008 px; tools/assets/tablet-reel-bands.py SIDE_T_LINES and
+  // SIDE_S_LINES), and the request is that box times PHONE_K: the smallest margins that leave no width from 480 to 900 and no density from 1.0x to 4.0x under 41 dB are the phone's (gems 1.10, crown 1.22, diamond 1.18, star 1.03, seven gem 1.05; bars 1.03, which PHONE_K rounds up to the gems' 1.10).
+  const SIDE_T_BOX = `(orientation: landscape) and (min-width: 480px) and (max-width: 900px) and (min-height: 331px) and (max-height: 430px) min(calc(${(9.089 * PHONE_K).toFixed(3)}vw - ${(11.2357 * PHONE_K).toFixed(3)}px), calc(${(8.545 * PHONE_K).toFixed(3)}vw - ${(8.3339 * PHONE_K).toFixed(3)}px))`;
+  const SIDE_S_BOX = `(orientation: landscape) and (min-width: 480px) and (max-width: 900px) and (min-height: 240px) and (max-height: 330px) min(calc(${(10.001 * PHONE_K).toFixed(3)}vw - ${(10.4134 * PHONE_K).toFixed(3)}px), calc(${(9.4 * PHONE_K).toFixed(3)}vw - ${(7.2047 * PHONE_K).toFixed(3)}px))`;
   const baseSizes = SHARP_AT_1X.has(file)
-    ? `${TABLET_BOX}, ${PHONE_BOX}, (min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${bands}`
-    : `${TABLET_BOX}, ${PHONE_BOX}, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${bands}`;
+    ? `${SIDE_T_BOX}, ${SIDE_S_BOX}, ${TABLET_BOX}, ${PHONE_BOX}, (min-resolution: 1.1dppx) and (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 740px) 95px, (max-resolution: 1.49dppx) and (min-width: 901px) and (max-height: 900px) 117px, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, (min-width: 500px) and (max-width: 900px) and (max-resolution: 1.1dppx) 190px, ${bands}`
+    : `${SIDE_T_BOX}, ${SIDE_S_BOX}, ${TABLET_BOX}, ${PHONE_BOX}, ${SHORT}, ${PHONE_1X}, ${NARROW_2X}, ${MID_2X}, ${PHONE_2X}, ${bands}`;
   // the desktop reel's density bands (REEL_BANDS) come first. The bars share the gems' table (queue 573 item 48, art lane, cross-lane change for the games lane,
   // 2026-12-06): without it they read 40.0 to 40.9 dB at 255 of 10,001 densities from 1.0x to 2.0x on windows up to 740 px high and 192 on 801 to 900 px high.
   const reelBands = file === 'diamond' ? REEL_SIZES.diamond : file === 'crown' ? REEL_SIZES.crown : file === 'star' ? REEL_SIZES.star : file === 'seven-gem' ? REEL_SIZES.sevengem : SHARP_AT_1X.has(file) ? REEL_SIZES.gems : '';
@@ -471,8 +482,9 @@ export function mount(root, ctx) {
                 // art lane, queues 170 and 174 (cross-lane change): every halo takes its lossless 288 in this slot. Their 192 copies read 33 to 41 dB
                 // against the truth from 103 to 234 px (the 192 grid misaligns at any width but 192), and the lossy masters read 33 to 40 dB at 234 to 293 px;
                 // the lossless 288 and 384 master read 48 to 55 dB and exact, so the halos draw from them.
+                WIN_256.has(name) ? `${picture.replace('-288.webp', '-256.webp')} 256w` : null,
                 cell.dataset.sym === 'star' ? `${picture.replace('-288.webp', '-304.webp')} 304w` : null,
-                `${picture} 288w`,
+                WIN_NO_288.has(name) ? null : `${picture} 288w`,
                 `${master} 384w`,
               ];
               cell.srcset = ladder.filter(Boolean).join(', ');
