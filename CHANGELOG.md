@@ -1,3 +1,7 @@
+## Games lane: Multiplier Duo and its Boost get a Calm or Wild card set
+
+Pick Calm or Wild before each deal. Same return on both (96.0000%, or 102.0000% on the Boost, exact over all 100 pairs): the average prize times the average multiplier is unchanged. Wild has seven blank prize cards in ten and puts the money in three bigger prizes (0.6×, 1.2×, 3×; 3.3× on the Boost) and a single ×11 multiplier, so the best pair pays 33× (36.3× on the Boost). The Paytable lists both card sets side by side; the choice is remembered in this browser.
+
 ## UI lane: Roll on Heads Red, Rock Paper Scissors, Three Card and their boosts is on screen on a phone held sideways at 568 by 320
 
 The picture, pick and felt rows are drawn a little smaller in that size, so Roll and the bet line fit on the screen for five of these routes. The routes below 320 px go from 85 to 80.

@@ -12,6 +12,10 @@
 .md-x { font-size: 30px; font-weight: 800; color: var(--gold2); }
 @media (max-width: 360px) { .md-card { width: 100px; height: 128px; } .md-card b { font-size: 28px; } }
 @media (prefers-reduced-motion: reduce) { .md-card { transition: none; } .md-card[data-state='big'] { transform: none; } }
+.md-risk { display: flex; gap: 8px; justify-content: center; }
+.md-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.md-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.md-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .multiplierduo { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .multiplierduo .game-head { grid-column: 1 / -1; }
@@ -19,5 +23,6 @@
   .multiplierduo .md-card { width: 92px; height: 116px; }
   .multiplierduo .dice-message, .multiplierduo .bj-panel, .multiplierduo .hint { grid-column: 2; width: 100%; margin: 0; }
   .multiplierduo .hint { display: none; }
+  .multiplierduo .md-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .multiplierduo .bj-panel { gap: 6px; }
 }
