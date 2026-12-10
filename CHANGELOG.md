@@ -1,10 +1,14 @@
+## UI lane: Rope Knots and Tile Spiral keep their Deal button on screen on short tablets
+
+On a short tablet held sideways (900 to 1100px wide and 600px tall or less), the board of Rope Knots and Tile Spiral sits on the left and the bet panel on the right, so the Deal button is on screen. Their boost versions are the same.
+
 ## UI lane: Lottery's Draw is on screen on short tablets
 
 On a short tablet held sideways (900 to 1100px wide and 600px tall or less), the Lottery's numbers sit on the left and the draw, the status line and the Draw button on the right, so the Draw button no longer sits below the bottom edge. The number buttons are 44px there too.
 
 ## Art lane: 19 more game backdrops load 10 to 60 KB less
 
-Every game screen with a stage backdrop (catch, crash, keno, mines, gem, vault, swap, stack, whack, draw, pegs, pusher, stadium, lucky, marbles, gemstack, breaker, dice and the card tables) was a `1x, 2x` pair, so any display above 1x took the big 2x picture, up to 88 KB, for a stage that was often a third as wide. Each density now has its own copy, chosen as the smallest file that reads 42 dB or better at the widest the stage is ever drawn (measured on every route at nine window widths: `tools/assets/backdrop-boxes.json`). Across 32 game screens the median backdrop on a laptop at 1.5x went from 44.6 KB to 11.9 KB, at 2x from 45.9 to 14.1, on a 390 px phone at 3x from 45.9 to 20.9, and at 1x from 18.4 to 9.0; the biggest single drops are the lockpick game (71 to 12 KB), Gem Swap (78 to 20), the reaction game (64 to 7) and the echo game (60 to 9). A few loads grew by 2 to 11 KB where the old picture was drawn bigger than its copy (Dice Duel on a 599 px window, Keno at 2x and up); the pictures look the same side by side.
+Every game screen with a stage backdrop (catch, crash, keno, mines, gem, vault, swap, stack, whack, draw, pegs, pusher, stadium, lucky, marbles, gemstack, breaker, dice and the card tables) was a `1x, 2x` pair, so any display above 1x took the big 2x picture, up to 88 KB, for a stage that was often a third as wide. Each density now has its own copy, chosen as the smallest file that reads 42 dB or better at the widest the stage is ever drawn (measured on every route at nine window widths: `tools/assets/backdrop-boxes.json`). Across 32 game screens the median backdrop on a laptop at 1.5x went from 39.8 KB to 11.9 KB, at 2x from 39.8 to 14.1, on a 390 px phone at 3x from 42.1 to 20.9, and at 1x from 16.3 to 9.0; the biggest single drops are the lockpick game (71 to 12 KB), Gem Swap (78 to 20), the reaction game (64 to 7) and the echo game (60 to 9). A few loads grew by 2 to 11 KB where the old picture was drawn bigger than its copy (Dice Duel on a 599 px window, Keno at 2x and up); the pictures look the same side by side.
 
 ## Games lane: new game Tightrope and Tightrope Boost
 
