@@ -52129,3 +52129,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Three Card Poker at 320 by 568 read by eye: `audit shots --ids threecard --widths 320 --height 568`, the order written here.
   5. Sixsymbols boost at 390 by 664 read by eye: `audit shots --ids sixsymbolsboost --widths 390 --height 664`, the order written here.
 - Start: queue item 1 (Rock Paper Scissors at 320 by 568).
+- set 1672 item 1 (Rock Paper Scissors at 320 by 568, read by eye): title (wrapping to two lines, which is fine), chips, bet row with Play, then the three pick buttons. Order correct, nothing clipped.
+- Queue status (set 1672): item 1 done. Items 2 to 5 remain. Start: item 2 (Two Dice at 390 by 664).
