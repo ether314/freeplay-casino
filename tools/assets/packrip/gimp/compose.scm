@@ -2202,7 +2202,7 @@
             (if (> (r) 0.55) (fill-ellipse image pb (- x (* q 0.25)) (- y (* q 0.25)) (* q 0.4) (* q 0.28) (scale-color (lib-pick r cols) 1.5) 0))
             (loop (+ k 1))))))
   ; the round window and its daylight
-  (let ((win (new-layer image "bur-window" W H LAYER-MODE-NORMAL 100)) (wg (new-layer image "bur-day-glow" W H LAYER-MODE-SCREEN 70)))
+  (let ((win (new-layer image "bur-window" W H LAYER-MODE-NORMAL 100)) (wg (new-layer image "bur-day-glow" W H LAYER-MODE-SCREEN (if (pair? opt) 42 70))))
     (bur-window image win wg cx cy rr u))
   ; hanging roots over the whole roof, and a thick root pillar at each edge
   (let ((rt (new-layer image "bur-roots" W H LAYER-MODE-NORMAL 100)))
@@ -2260,7 +2260,7 @@
         (if (>= rarity 2) (bur-jar image sh (* W 0.965) ys (* u 28) '(200 52 48)))))
   ; hanging lanterns, from Uncommon
   (if (>= rarity 1)
-      (let ((lp (new-layer image "bur-lanterns" W H LAYER-MODE-NORMAL 100)) (lg (new-layer image "bur-lantern-glow" W H LAYER-MODE-SCREEN (+ 55 (* 4 rarity)))))
+      (let ((lp (new-layer image "bur-lanterns" W H LAYER-MODE-NORMAL 100)) (lg (new-layer image "bur-lantern-glow" W H LAYER-MODE-SCREEN (if (pair? opt) 30 (+ 55 (* 4 rarity))))))
         (bur-lantern image lp lg (* W 0.27) (* H -0.02) (* H (+ 0.2 (* sy 0.4))) (* H 0.2))
         (bur-lantern image lp lg (* W 0.73) (* H -0.02) (* H (+ 0.16 (* sy 0.4))) (* H 0.2))))
   ; red-capped mushrooms in the moss, more of them on the rarer cards
@@ -2285,7 +2285,7 @@
                 (bur-mushroom image fm fr x y (* H 0.075) '(236 232 200))
                 (loop (+ k 1)))))))
   ; daylight from the window across the floor
-  (let ((bm (new-layer image "bur-beams" W H LAYER-MODE-SCREEN 34)) (y0 (+ cy (* rr 0.6))))
+  (let ((bm (new-layer image "bur-beams" W H LAYER-MODE-SCREEN (if (pair? opt) 16 34))) (y0 (+ cy (* rr 0.6))))
     (fill-poly image bm (list (- cx (* rr 0.8)) y0 (- cx (* rr 0.05)) y0 (+ cx (* W 0.3)) H (- cx (* W 0.06)) H) '(150 140 80))
     (fill-poly image bm (list (+ cx (* rr 0.1)) y0 (+ cx (* rr 0.85)) y0 (+ cx (* W 0.66)) H (+ cx (* W 0.32)) H) '(130 124 70))
     (plug-in-gauss RUN-NONINTERACTIVE image bm (* u 14) (* u 14) 0))
