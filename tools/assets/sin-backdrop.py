@@ -86,6 +86,39 @@ def halo_disc(name, colour, strength, radius, loc):
     p.data.materials.append(m)
 
 
+def ray_mat(name, colour, strength):
+    """An emission that is bright at a ray's base and dim at its tip: Object Z runs -0.5 (base) to 0.5 (tip) on a unit cube."""
+    colour = (*colour, 1.0) if len(colour) == 3 else colour
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nd = nt.nodes
+    nd.clear()
+    out = nd.new('ShaderNodeOutputMaterial')
+    tc = nd.new('ShaderNodeTexCoord')
+    sep = nd.new('ShaderNodeSeparateXYZ')
+    mr = nd.new('ShaderNodeMapRange')
+    mr.clamp = True
+    mr.inputs['From Min'].default_value = -0.5
+    mr.inputs['From Max'].default_value = 0.5
+    mr.inputs['To Min'].default_value = 0.0
+    mr.inputs['To Max'].default_value = 1.0
+    ramp = nd.new('ShaderNodeValToRGB')
+    rc = ramp.color_ramp
+    rc.elements[0].position = 0.0
+    rc.elements[0].color = (*colour[:3], 1.0)
+    rc.elements[1].position = 1.0
+    rc.elements[1].color = (colour[0] * 0.12, colour[1] * 0.12, colour[2] * 0.12, 1.0)
+    em = nd.new('ShaderNodeEmission')
+    em.inputs['Strength'].default_value = strength
+    nt.links.new(tc.outputs['Object'], sep.inputs['Vector'])
+    nt.links.new(sep.outputs['Z'], mr.inputs['Value'])
+    nt.links.new(mr.outputs['Result'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], em.inputs['Color'])
+    nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+    return m
+
+
 def emit_mat(name, colour, strength):
     colour = (*colour, 1.0) if len(colour) == 3 else colour
     m = bpy.data.materials.new(name)
@@ -159,7 +192,7 @@ if MOTIF == 'rays':
         r = bpy.context.active_object
         r.scale = (0.05, 0.02, L / 2)
         r.rotation_euler = (0.0, -ang, 0.0)
-        r.data.materials.append(emit_mat('ray', ACCENT, 0.12 + 0.05 * (i % 3)))
+        r.data.materials.append(ray_mat('ray', ACCENT, 0.9 + 0.2 * (i % 3)))
 elif MOTIF == 'discs':
     # greed: two soft coin-like glows low in the frame (no cylinder geometry: the old discs read as faceted)
     halo_disc('greed_outer', ACCENT, 0.35, 2.9, (0.0, 4.9, -2.6))
