@@ -686,6 +686,23 @@ export const artFirstTail = () => {
   return frame('firsttail', ...out);
 };
 
+export const artLongestRun = () => {
+  // four coins with a tail first, then a run of three heads, the run ringed: the longest run of heads
+  const out = [];
+  const faces = ['T', 'H', 'H', 'H'];
+  const cx0 = 52, step = 32;
+  out.push(el('circle', { cx: cx0 + 1 * step + step, cy: 74, r: 28, fill: 'none', stroke: TEAL, 'stroke-width': 3, 'stroke-dasharray': '4 3' }));
+  faces.forEach((f, i) => {
+    const cx = cx0 + i * step, cy = 74;
+    const tail = f === 'T';
+    out.push(el('circle', { cx, cy, r: 13, fill: tail ? '#fbf6e9' : GOLD, stroke: tail ? INK : '#8a5a00', 'stroke-width': 2 }));
+    const t = el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 });
+    t.textContent = tail ? 'T' : '\u20BF';
+    out.push(t);
+  });
+  return frame('longestrun', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
