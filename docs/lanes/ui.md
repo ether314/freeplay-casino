@@ -51968,3 +51968,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Start: queue item 4 (name-check on packrip).
 - set 1640 (queue 4 and 5 of set 1639): `name-check --ids packrip`: 1 tile, 1 heading compared (exact), 0 mismatches, exit 0. `title-check --ids packrip,arcade,progress`: exit as printed above (the tab titles name the lobby tile's game; the arcade and progress pages are not game tiles, so they are checked for their own titles).
 - Queue status (set 1640): items 4 and 5 done. Items 1 to 3 remain. Start: item 1 (picture gap at 390).
+- set 1641 (queue 1 of set 1639): `picture-gap --min 10` (default width): 101 of 356 routes with a picture; 0 closer than 10 px; exit 0.
+- Queue status (set 1641): item 1 done. Items 2 and 3 remain. Start: item 2 (title sizes per width).
