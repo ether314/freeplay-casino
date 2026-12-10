@@ -53667,3 +53667,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. (open) The lobby's first tile ENTER is reached first by Tab after the filter chips, so the keyboard user does not have to cross the whole search field. Check: a probe presses Tab from the last filter chip and reads the focused element (expect the search field, then the first tile's ENTER).
 - Queue status: five items written with checks. Next: item 4, the shortest to run (an existing tool at a new width).
 
+## Set 1806 closed: keyboard-only path through a game
+1. DECIDED, keep: Tab on slots at 1280 by 800 runs the header (Skip link, Freeplay, Sound, menu, Your numbers, Lobby, Paytable), then Turbo, Auto spins, the bet steppers (−, +), then SPIN. The only backward step is from "+" (y 687) to SPIN (y 665): on desktop the stake steppers sit below SPIN. Stake before spin is the natural order, so no change; recorded as the one step to watch.
+2. DONE: on slots at 1280, Enter on a focused SPIN spent the ₿5 stake (₿100.00 to ₿95.00), and Space spun again (to ₿109.90) (`spinkey.cjs`).
+3. DONE: on dice at 1280, Enter on the ₿50 chip added to the bet (₿5.00 to ₿55.00), and ₿1 added again (₿56.00). The focused chip shows a 3 px gold outline (rgb 248, 223, 156); focus-contrast on dice at 1280 by 800: 0 of 18 below 3:1 (`chipbet.cjs`, `chipkey.cjs`).
+4. DONE: focus-return at 1280 by 800: 563 dialogs opened and closed by Escape, 0 without focus returned to the opener.
+5. DONE: from the last filter chip, Tab goes to the search field and then to the first tile (Gem Rush), so the keyboard user does not cross the whole field (`lobbytab.cjs`).
+- Set 1806 closed. Queue empty again. Next: set 1807 from a new lens (the sound and music controls at 320 by 568 and their labels, or the reduced-motion path on the slots reels), five items with checks, before the first one starts.
+
+## Set 1807: sound, motion and the phone's reduced-motion setting (queue)
+1. (open) The sound toggle's label at 320 by 568 says its state ("Sound on" or "Sound off") and matches `aria-pressed` after a click. Check: a probe clicks the toggle, reads the text and `aria-pressed`, clicks again, and expects both to flip together.
+2. (open) With `prefers-reduced-motion: reduce` emulated, the slots reels do not run the long spin animation: the reels' transition duration is at most 100 ms. Check: a probe emulates the media, reads the computed `animation-duration` or `transition-duration` on the first `.reel`, expects at most 0.1 s.
+3. (open) The "⋯" menu button at 320 by 568 has an accessible name and opens a menu whose first item receives focus. Check: a probe reads its `aria-label` (not empty), clicks it, and reads `document.activeElement` (expect a menu item).
+4. (open) The "Your numbers" dialog's first heading is reached first when it opens, at 1280 by 800. Check: a probe clicks the button, then reads `document.activeElement`, expecting the dialog or its close button, not the page behind.
+5. (open) The sound and mute toggles keep at least 44 px square at 320 by 568. Check: a probe reads the toggle's box (expect width and height at least 44).
+- Queue status: five items written with checks. Next: item 5, the shortest (one box measurement).
+
