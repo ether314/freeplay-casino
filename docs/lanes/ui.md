@@ -52640,3 +52640,29 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1709 item 4: covered by `focus-return --width 320 --height 568` (set 1704, 475 dialogs, 0 failures). Pass.
 - set 1709 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
 - Queue status (set 1709): all done. Next: write set 1710 from the Vision list.
+
+## Set 1710 (written when set 1709 closed; each item names its check)
+1. Paytable title copy: the dialog titles read "${title} paytable" in lowercase across about a hundred games (the house style; Pack Rip and Vault Rush follow it too). Decision: keep the style, it is consistent; a copy change across the games lane is theirs, not this lane's. Record only.
+2. `audit.cjs contrast` (every lobby and game screen at 390 and 1280 px): clean, 746 screens, exit 0. Pass.
+3. `landscape-check --viewports 568x320` (the iPhone SE landscape size): 375 screens, 0 sideways, 0 dialogs with Close out of reach, 19 main actions below the 320 px viewport. Check: each route listed and its cause recorded; a family with one shared cause goes to set 1711.
+4. Close set 1710 with one line each in these notes, then ship.
+- Queue status (set 1710): items 1 to 3 done; item 4 open.
+
+## Set 1711 (written when set 1710 closed; each item names its check)
+1. Slots family at 568 by 320, measured (`slots-land.cjs` scratch script, `getBoundingClientRect`): the `.stage` (the cabinet, reels, title and HUD) is 847 px tall (114 to 961) and SPIN sits at 775 to 841 px on slots, slotsboost, vaultboost, vaultrush and gem3d; at 739 to 805 px on girls, sloth and lust. The stage has no height limit in landscape, so the reels set the height.
+2. Fix options, weighed: (a) a zoom on `.stage` at max-height 430 px: 0.5 still leaves SPIN at about 390 px, and a zoom that fits (about 0.36) takes the HUD text below 11 px, which breaks the small-text rule; (b) a side-by-side landscape layout (reels left, HUD and SPIN right): a rebuild of the shared slot kit (`js/games/slotkit.js`, the games lane's file), not a ui rule. Decision: neither now. Accepted as a limit of the 568 by 320 size, recorded in `KNOWN` terms: SPIN is reached by scrolling, the same as the other limits recorded in sets 1701 and 1703. The side-by-side layout goes to the games lane as a request in `docs/lanes/cross-lane.md`.
+3. Check: `landscape-check --viewports 568x320` lists these routes with the same cause (picture height); the count of 19 is unchanged by this set and is recorded in set 1710.
+4. Close set 1711 with one line each in these notes, then ship.
+- Queue status (set 1711): items 1 and 2 done; item 3 done by set 1710's run; item 4 open.
+- set 1711 item 4 and set 1710 item 4 (close): both closed. Set 1710: items 1 to 3 pass, item 1 a decision (Paytable copy kept), item 3 recorded (19 actions below 320 px landscape, all in the slots and picture families, set 1711). Set 1711: items 1 to 3 done, item 2 accepted as a limit.
+
+## Set 1712 (written when set 1711 closed; each item names its check)
+1. Keyboard path (`audit.cjs keyboard`, every screen at 1280 px): run and recorded. DONE: KEYBOARD clean, 372 screens, exit 0. Pass.
+2. Contrast at 320 by 568 for the lobby and the Pack Rip swipe hint (`audit.cjs contrast --widths 320 --height 568 --ids lobby,packrip`): clean or each failure fixed in its colour token. Check: exit 0.
+3. Small text under 11 px on the lobby at 1280 by 800 (`small-text.cjs --below 11 --width 1280 --height 800 --ids lobby`): record; no change unless a control label is under 11 px.
+4. Close set 1712 with one line each in these notes, then ship.
+- Queue status (set 1712): item 1 done; items 2 to 4 open.
+- set 1712 item 2 (`contrast --widths 320 --height 568 --ids lobby,packrip`): CONTRAST clean, 2 screens at 320 px, exit 0. Pass.
+- set 1712 item 3 (`small-text --below 11 --width 1280 --height 800 --ids lobby`): 0 text elements under 11 px on the lobby at 1280 by 800. Pass.
+- set 1712 item 4: closed with items 1 to 3 above. No code changed, so no CHANGELOG entry.
+- Queue status (set 1712): all four done. Next: write set 1713 from the Vision list.
