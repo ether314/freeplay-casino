@@ -53922,4 +53922,13 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. DONE: the default root `.game-head` checked 0 lobby screens (no header there), so that run meant nothing. Re-run with `--root .hero-text`: `overlap.cjs --root .hero-text --ids lobby --widths 561,600`: 0 of 2 screens with an overlap, 2 of 2 checked.
    (Original item:) `overlap.cjs --ids lobby --widths 561,600` (the lobby's own text overlaps) exit 0.
 5. (open) `fold-check --width 390 --height 844` full run after set 1824's shared-file merges: expect 0 folds.
-- Queue status: items 1 to 4 done or decided (item 2 is a decision); item 5 next.
+5. DONE: `fold-check --width 390 --height 844` over 426 routes after the set 1825 changes: 0 folds (`scratchpad/fold390-1825.txt`).
+- Set 1825 closed: items 1, 3, 4, 5 done; item 2 decided (the Keno trade-off stands, measured twice).
+
+## Set 1826: the phone-height and landscape measurements (queue)
+1. (open) `fold-check --width 390 --height 780` over all routes: list the routes that fold and their bottoms (the set 1820 note has 92 known). Check: the list is written here with the biggest offender named; no fix unless a single band rule clears a route without changing 844 px. The 780 px target stays the owner's decision (see REVIEW.md).
+2. (open) `landscape-check.cjs` (844 by 390 and 667 by 375): exit status and the routes it names. Check: exit 0, or each named route recorded with its cause.
+3. (open) `dialog-widows.cjs` at 390 px: exit 0. Check: 0 widows, or each named paragraph fixed in the dialog's own copy.
+4. (open) `tap-gap.cjs --width 390 --height 844`: count the pairs under 8 px apart; the worst pair is named. Check: the count is recorded, and a fix ships only when it is one band-free rule that keeps every target at 44 px.
+5. (open) `fold-check --width 768 --height 1024` full run: expect 0 folds (the tablet's band). Check: 0 folds, or each named route recorded.
+- Queue status: set 1826 written; item 1 next.
