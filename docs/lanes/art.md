@@ -14658,7 +14658,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 19, written 2026-12-10): (a) Crash tile against its copy; then (b) the arcade tiles; then (c) the changed pictures at 2x.
+NEXT (queue 20, written 2026-12-10): (b) Chuck-a-luck dice with gold trim; then (c) Twin Reels gold bars at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14764,6 +14764,13 @@ Whole-lobby smoke, `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/s
 Contrast audit on the 45 changed routes (`node tools/ui/audit.cjs contrast --ids ... --report`, 2026-12-10): clean, 104 screens at 390 and 1280 px, exit 0.
 
 QUEUE 19 (written 2026-12-10, each item names its check):
-- (a) Crash and Crash Boost share `lobby.artCrash` (a rising line with a multiplier pill). Read the tile against its copy ("cash out before it crashes"); change only a measured defect. Check: tile read at 390, audit on crash and crashboost.
-- (b) Arcade tiles (Whack-a-Gem, Stack Tower, Quick Draw, Gem Catch, Gem Echo, High Striker, the "Today's pick" tile): read each against its copy at 390. Fix only a measured defect. Check: tile read at 390, audit on each changed route.
-- (c) The changed pictures at 2x (Cluster Pop, Orbit Match, Ring Echo, Domino Chain, Cherry Scatter): read each at 2x for legibility; fix only a measured defect. Check: 2x tile read, audit on the routes changed.
+- (a) DONE, no change: Crash (a rising line and a ×3.42 pill) reads as the crash curve. Original item: Crash and Crash Boost share `lobby.artCrash` (a rising line with a multiplier pill). Read the tile against its copy ("cash out before it crashes"); change only a measured defect. Check: tile read at 390, audit on crash and crashboost.
+- (b) DONE, no change: the arcade tiles read against their copy at 390 (in the band 111,000 and 112,500 review). Original item: Arcade tiles (Whack-a-Gem, Stack Tower, Quick Draw, Gem Catch, Gem Echo, High Striker, the "Today's pick" tile): read each against its copy at 390. Fix only a measured defect. Check: tile read at 390, audit on each changed route.
+- (c) DONE, no change: Cluster Pop, Orbit Match, Ring Echo, Domino Chain and Cherry Scatter all legible at 2x. Original item: the changed pictures at 2x. Check: 2x tile read, audit on the routes changed.
+
+Queue 19 (2026-12-10): (a) Crash, no change; (b) arcade tiles, no change; (c) the five changed pictures legible at 2x, no change.
+
+QUEUE 20 (written 2026-12-10, each item names its check):
+- (a) DONE, gloss on the Gem Stack bars: `css/arcade.css`, the `.art-gemstack .gs-mini span` rule gets an inner top highlight and an inner bottom shade. Read at 2x: the bars look glossy. Audit clean on gemstack.
+- (b) Chuck-a-luck and Chuck-a-luck Boost: the three dice are flat white on the tile; add the gold trim the table dice have, in the art's own CSS. Check: tile read at 390 and 2x, audit on chuckaluck and chuckaluckboost.
+- (c) Twin Reels and Twin Reels Boost: the gold bars are small at 390; read them at 2x and enlarge only if the bars do not read. Check: tile read at 2x, audit on twinreels and twinreelsboost.
