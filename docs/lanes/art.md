@@ -15811,7 +15811,16 @@ QUEUE 124 (written 2026-12-10, each item names its check):
 - (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 124, written 2026-12-10): (a) list the lobby rows with two different element types and table their drawn areas.
+- (a) DONE (2026-12-10). The lobby rows that mix two element types are four (grep of `sym(`, `die(`, `miniCard(` on one line in `js/lobby.js`): Heads and High (coin + die, measured queue 122, 9% in tolerance), Heads and Red (coin + card, fixed queue 121), Tails and Even and Roll and Flip (fixed queue 123). The Scratch Card tile (`artScratch`, six different symbols in a three-column grid) is the one mixed grid left. Its cells are the same size, so the spread is shape: star 13,300 px² (−24.5% from the six-symbol mean of 17,609), coin 21,751 (+23.5%), others within ±15%. Decision: no change. The six symbols are the game's own reel symbols, drawn at one size on the game screen; scaling the star up or the coin down would make the lobby picture disagree with the reel. Rule kept for picture rows of three; a grid of six different symbols is recorded, not rescaled.
+- (b) Standing check, 2026-12-10: `badge-overlap.cjs --width 390 --gap 0` lists the same three recorded boxes (Rope Knots Boost, Elevator Stops Boost, Hailstone Boost), no new one. Passes the "same or shorter" rule.
+- (c) Standing check, 2026-12-10: `badge-overlap.cjs --width 390` exit 0, `--width 320` exit 0, `picture-gap.cjs --min 10` exit 0.
+
+QUEUE 125 (written 2026-12-10, each item names its check):
+- (a) Scratch Card cell check in the game itself: open `scratch` at 390 px and read the six reel symbols' rendered boxes (tile-boxes-style probe on the game screen, not the lobby). Check: the lobby picture and the game screen show the same six symbols at equal size; if the game shows a different size, record it here. No picture change unless the check shows a mismatch.
+- (b) Three-dice rows: all dice faces share one raster per face (`die-N-192.webp`). Measure `die-1` against `die-6` with symbol-area.cjs and record whether any face differs from the others by more than 15%. Check: the table is in these notes; a face over 15% is fixed with a style hook on the die and re-measured.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+
+NEXT (queue 125, written 2026-12-10): (a) open the Scratch Card game at 390 px and compare its six reel symbols' rendered boxes with the lobby picture.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
