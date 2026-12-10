@@ -324,3 +324,5 @@
 .pr-banner { display: block; width: 100%; height: auto; aspect-ratio: 4 / 1; margin: 0; border-radius: 10px; border: 1px solid rgba(214, 164, 65, 0.55); background: #120a1c; }
 /* the set-complete seal (art lane, 2026-12-10): stamped on the banner's right corner once every card of the set is found; a marker, not a prize */
 .pr-complete { position: absolute; right: 6px; bottom: -12px; width: 26%; max-width: 110px; height: auto; aspect-ratio: 1; transform: rotate(-9deg); filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6)); pointer-events: none; }
+/* UI-1682 item 2: a landscape phone 340 px tall or less (568 by 320): the set rack's chips lose their vertical padding and the gaps shrink, so the chip labels no longer run into the next chip. */
+@media (max-height: 340px) { .pr-rackcol { gap: 2px; } .pr-setchip { min-height: 0; padding: 1px 0; } .pr-chipimg { width: calc(var(--sw) - 18px); } }

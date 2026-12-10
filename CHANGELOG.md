@@ -12,6 +12,10 @@ The lobby picture of Coin Pattern and Coin Pattern Boost is now three coins in o
 
 On a phone up to 600 px tall, the Plinko board is 160 px wide, the empty history row takes no room and the caption is smaller, so Drop is in view at 320 by 568 (it was 642 px down). The chips keep their 44 px tap target.
 
+## UI lane: Pack Rip's set rack no longer runs together on a phone held sideways
+
+At 568 by 320, the set codes on the side of Pack Rip are spaced so none overlaps the next. The codes stay readable; they are shorter at that height only.
+
 ## Art lane: Plinko shows its board
 
 The lobby picture of Plinko and Plinko Boost is now a peg board with a falling ball and nine bins, to match "nine bins". It showed a coin in bubbles. The game itself is unchanged.
