@@ -5904,3 +5904,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 46 to 45. Newly below: none. Audit at 320 and 390 clean (4 screens). Screenshot checked (hrb568.png: Play on screen, title on one line).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 45 routes in docs/lanes/reports/landscape568x320-main-bottom.txt. Pick Box (383) and Zigzag (384) are structural (set 1265). Next to measure: the symmetrygrid family (432 to 467 px; the games lane's sg2-risk row), then the 471 px and larger routes (arcade and other groups; arcade CSS belongs to the features lane in css/minigames.css).
+
+## Set 1268 (2026-12-10): Symmetry Grid and boost (2 routes): structural, measured and recorded
+- Measured (stack.cjs, betkids.cjs): the board (top 118, 263 px) sits in rows 2 to 4 of column 1. The controls column's row heights are 96 px (dice message) and 214 px (the bet panel). The bet panel's chips row (44 px) sits above a bet line of 164 px: the amount line (36 px), the bet tools (44 px) and Deal (60 px, bottom 432 px). Deal's bottom can only reach 320 px if the bet line starts at 260 px or less, and the chips row alone puts it at 268 px.
+- Tried and reverted: a 72% zoom on `.sg2-board` (UI-O1268-1). The board shrank to 191 px and the grid rows followed, but the bet panel kept its height and Deal stayed at 432 px. Reverted; no change shipped.
+- Structural: the fix is a redesign of the games lane's controls (chips out of the panel, or the amount and tools side by side with Deal), which is the games lane's. Recorded in cross-lane notes for the games lane (no game file changed).
+- Count stays at 45. Nothing shipped in this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the remaining 43 routes in docs/lanes/reports/landscape568x320-main-bottom.txt, starting with the 471 px routes (arcade and the rest). Each needs stack.cjs before any change; arcade routes are in css/minigames.css, the features lane's file, so they need a cross-lane line if touched.
