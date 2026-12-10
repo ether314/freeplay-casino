@@ -1011,3 +1011,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: css/hilo.css, the lobby High-Low tile picture only: `.art-hilo .c1` translateX -38px (was -30) and `.art-hilo .c2` translateX 38px (was 30), so the queen's heart clears the seven (art lane Q12 band 10). Layout audit clean on hilo and hiloboost at 320 and 390.
 
 - 2026-12-10 art lane: js/games/new-game-art.js, artCheapestRoute only: the grid's rows start 16 units lower (y = 30 + row * 40, was 14), so the BOOSTED and NEW badges no longer cover the top row (art lane Q12 band 28). The Cheapest Route tiles (cheapestroute, cheapestrouteboost) are the only users; layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: css/packrip.css, the glitter image only: nine rules `.pr-face[data-set='<set>'].r-epic .pr-art::after, ... .r-legend .pr-art::after` point each set's Epic and Legend glitter at `assets/packrip/<set>/foil-glitter.webp` (Glowfen keeps the shared tile). Size, tilt, opacity and twinkle are unchanged. `packrip.cjs` (0 failed) and the layout audit on packrip are clean.
