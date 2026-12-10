@@ -1,3 +1,7 @@
+## UI lane: Six Symbols and its boost put Roll above the fold at 481 to 560 px
+
+The same reorder as Dice Roll: at 481 to 560 px wide, the bet bar (chips, bet, Roll) sits under the title and above the dice stage. Roll was 1076 px down at 533 by 768 and is in view now. Both Six Symbols routes; audit clean at 481, 533 and 560.
+
 ## UI lane: Dice Roll puts its Roll button above the fold at 481 to 560 px
 
 On a phone held upright at 481 to 560 px wide (a large phone or a small tablet), the chips, the bet and Roll sit right under the game title, above the board. Before, Roll was 835 px down at 533 by 768. The rest of the game is unchanged, and the other games in this band are not changed yet.
