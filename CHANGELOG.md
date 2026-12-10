@@ -1,3 +1,7 @@
+## UI lane: Rope Knots and Tile Spiral keep their Deal button on screen on short tablets
+
+On a short tablet held sideways (900 to 1100px wide and 600px tall or less), the board of Rope Knots and Tile Spiral sits on the left and the bet panel on the right, so the Deal button is on screen. Their boost versions are the same.
+
 ## UI lane: Lottery's Draw is on screen on short tablets
 
 On a short tablet held sideways (900 to 1100px wide and 600px tall or less), the Lottery's numbers sit on the left and the draw, the status line and the Draw button on the right, so the Draw button no longer sits below the bottom edge. The number buttons are 44px there too.

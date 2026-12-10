@@ -2763,3 +2763,11 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
   body .game.lottery .lt-grid { grid-template-columns: repeat(9, 1fr); gap: 4px; }
   body .game.lottery .lt-num { min-width: 44px; min-height: 44px; }
 }
+
+/* UI-O1468-1: at tablet widths 600 px tall or less (900 to 1100 px wide) Rope Knots and Tile Spiral (and their boosts) stack the 252 px board above the bet panel, so the Deal sat at 622 to 626 px at 1024 by 600 (set 1465). The board goes in the left column and the status, risk row, bet panel and hint in the right, as the Lottery's band does (UI-O1467-1). Set 1468. */
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 600px) {
+  body .game.ropeknots, body .game.tilespiral { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  body .game.ropeknots > .game-head, body .game.tilespiral > .game-head { grid-column: 1 / -1; }
+  body .game.ropeknots > .rkn-board, body .game.tilespiral > .spl-board { grid-column: 1; grid-row: 2 / span 5; }
+  body .game.ropeknots > :is(.dice-message, .rkn-risk, .bj-panel, .hint), body .game.tilespiral > :is(.dice-message, .spl-risk, .bj-panel, .hint) { grid-column: 2; }
+}

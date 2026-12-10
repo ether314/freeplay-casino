@@ -8314,3 +8314,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: picture gap at 1024 by 600 on the card family (picture-gap.cjs --width 1024 --height 600 --min 10 --ids ...). Check: 0 pictures closer than 10 px.
 - Next: item 6 (the card family's 1024 by 600 element probe) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1469 (2026-12-10): Vision 6 done: the card family at 1024 by 600 (Rope Knots and Tile Spiral, with boosts) (UI-O1468-1, kept)
+- Probe (set 1468, the scratchpad `rksec.cjs`): Rope Knots at 1024 by 600: head 83 to 112 (margin 12), board 132 to 384 (252 px), status 392 to 416, risk row 424 to 468, bet panel 492 to 626 (16 px margin), hint 650 to 689. The board stacks above the panel, and the card template's side-by-side grid only applies below 430 px tall, so the Deal sits at 626 px.
+- UI-O1468-1 (css/app.css, 900 to 1100 px wide and 600 px tall or less): `.game.ropeknots` and `.game.tilespiral` as a two-column grid, the board in column 1 (rows 2 to 6), the status, risk row, bet panel and hint in column 2, the head across both. Tile Spiral's board class is `.spl-board`; both sections have the same child order.
+- Measured at 1024 by 600: landscape check 4 screens (Rope Knots, Tile Spiral and boosts), main action below the viewport 0, sideways 0 (was 4 routes below at 622 to 626 px). Overlap 0 pairs. Tap size 0 under 44 px (52 targets). Audit at 1024 on the two routes: clean. Edges: 900 by 600 and 1100 by 600, landscape 0 below, overlap 0 pairs.
+- Not affected: sizes outside the band, including 1024 by 768 and the landscape bars.
+- Lottery's 1024 by 600 is the only other decided scroll that changed (set 1467), so the card family's 600 px set is now closed except the other card games, which fit at 600 already.
+- CHANGELOG: a UI lane entry at the top of CHANGELOG.md.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1469, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: the 1024 by 600 landscape check on all 16 card-family routes plus lottery (landscape-check.cjs --viewports 1024x600 --ids ...). Check: the list of routes below the viewport is recorded; any new one is named.
+7. NEW: overlap census at 1100 by 600 on the card family (overlap-check.cjs --width 1100 --height 600 --ids ...). Check: 0 new pairs.
+8. NEW: tap size at 900 by 600 on the card family (tap-size.cjs --width 900 --height 600 --ids ...). Check: 0 under 44 px, or each one named.
+9. NEW: focus return on Rope Knots' and Tile Spiral's Paytable at 1024 by 600 (focus-return.cjs --width 1024 --height 600 --ids ropeknots,tilespiral). Check: exit 0.
+10. NEW: contrast at 1024 by 600 on ropeknots and tilespiral (audit.cjs contrast --ids ropeknots,tilespiral --widths 1024 --report FILE). Check: exit 0.
+- Next: item 6 (the 1024 by 600 landscape check on the 16 card routes and lottery) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
