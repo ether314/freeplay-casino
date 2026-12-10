@@ -15019,7 +15019,16 @@ QUEUE 56 (written 2026-12-10, each item names its check):
 - (b) Vision: Room Booking at 2x: the five bookings and the room lanes must read. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 56, written 2026-12-10): (a) Round Robin matches at 2x.
+- (a) DONE, no change (2026-12-10): Round Robin at 2x shows ten arrows, one for each pair of five players (the code has ten matches), with A and D lit gold as the level leaders.
+- (b) DONE, no change (2026-12-10): Room Booking at 2x shows five bookings across the room lanes.
+- (c) Not needed: no picture changed in queue 56.
+
+QUEUE 57 (written 2026-12-10, each item names its check):
+- (a) Vision: Dice Race's boost (diceraceboost) reads the same as the plain tile at 390; check that its copy's "102%" is the only difference the player sees, and record it. Check: tile read at 390, decision recorded.
+- (b) Vision: Lucky Wheel and Compass Pick (both wheels) read at 2x side by side. Check: two tile reads at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 57, written 2026-12-10): (b) Lucky Wheel and Compass Pick at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
