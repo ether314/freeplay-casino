@@ -15480,7 +15480,21 @@ QUEUE 94 (written 2026-12-10, each item names its check):
 - (b) Read Bridge Hands Boost, Color Runs Boost and Slide Puzzle Boost at 2x with their own copy, for the BOOSTED pill. Check: each read recorded; badge clear at 390.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
 
-NEXT (queue 94, written 2026-12-10): (a) read Mirror Maze and Pack Rip at 2x.
+- (a) DONE (2026-12-10), three plain tiles read at 2x:
+  - Mirror Maze ("A beam bounces off mirrors · more bounces pay more"): a 3×3 grid with mirrors and a beam path. Matches. No change.
+  - Pack Rip ("five cards, rarest last"): three foil packs from three sets, each marked 5 CARDS. The creatures and set names are the project's own (`tools/assets/packrip/*.py`, README "original creatures"). No change.
+  - Pancake Sort ("Six pancakes sorted by flips"): six numbered pancakes and a spatula. Matches. No change.
+- (b) DONE (2026-12-10), BOOSTED tiles read at 390 px with their own copy:
+  - Bridge Hands Boost, Color Runs Boost: the pill is clear. No change.
+  - Slide Puzzle Boost: DEFECT, the top-left tile "2" touched the pill's bottom-right corner (about 13 by 3 CSS px). The screen `badge-overlap.cjs` missed it: the overlap is a corner of one tile, which is the recorded limit. Fixed: `artSlidePuzzle` moves the board down 8 units (`y = 32 + row * 52`). Re-read at 2x: clear, about 11 CSS px gap. Audit `--ids slidepuzzle,slidepuzzleboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 and 320 px exit 0. Changelog line added.
+- (c) Standing: badge screen at 390 and 320 px exit 0 (above).
+
+QUEUE 95 (written 2026-12-10, each item names its check):
+- (a) Read every BOOSTED tile whose plain tile's picture has a top-left element (the corner the pill covers), with its own copy, at 390 px, in the order `js/main.js` lists them. Check: each read recorded; a corner touch fixed with audit and picture-gap.
+- (b) Sharpen the standing badge screen: add a rule for a shape whose bounding box has any point inside the pill's rectangle, and report what it finds (expected: the Slide Puzzle picture is now clear). Check: the screen runs, and the Slide Puzzle Boost read at 390 px is still clear.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+NEXT (queue 95, written 2026-12-10): (a) read the BOOSTED tiles' corners, starting with the first BOOSTED tile in `js/main.js`.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

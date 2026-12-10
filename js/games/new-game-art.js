@@ -209,7 +209,7 @@ export const artSlidePuzzle = () => {
   const cells = [2, 3, 1, 4, 0, 5];
   const out = [];
   cells.forEach((v, i) => {
-    const x = 28 + (i % 3) * 52, y = 24 + Math.floor(i / 3) * 52;
+    const x = 28 + (i % 3) * 52, y = 32 + Math.floor(i / 3) * 52;
     if (!v) { out.push(el('rect', { x, y, width: 46, height: 46, rx: 9, fill: 'rgba(255,255,255,0.08)', stroke: 'rgba(255,255,255,0.4)', 'stroke-width': 2, 'stroke-dasharray': '5 4' })); return; }
     out.push(el('rect', { x, y, width: 46, height: 46, rx: 9, fill: [GOLD, TEAL, PINK, SKY, PEACH][v - 1], stroke: v === 4 ? '#fff' : INK, 'stroke-width': v === 4 ? 4 : 2 }));
     const t = el('text', { x: x + 23, y: y + 32, 'text-anchor': 'middle', fill: INK, 'font-size': 24, 'font-weight': 800 });
@@ -1103,4 +1103,19 @@ export const artElevatorStops = () => {
   }
   out.push(el('path', { d: 'M20 28 L100 28 M92 20 L102 28 L92 36', fill: 'none', stroke: SKY, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return frame('lift', ...out);
+};
+
+export const artTileSpiral = () => {
+  // a 3x3 board of tiles with a gold spiral path through them
+  const out = [];
+  const cols = [PINK, SKY, TEAL, PEACH, '#fffdf6', PINK, SKY, TEAL, GOLD];
+  for (let i = 0; i < 9; i++) {
+    const x = 56 + (i % 3) * 30, y = 24 + Math.floor(i / 3) * 30;
+    out.push(el('rect', { x, y, width: 26, height: 26, rx: 6, fill: cols[i], stroke: INK, 'stroke-width': 2 }));
+  }
+  const c = (i) => [69 + (i % 3) * 30, 37 + Math.floor(i / 3) * 30];
+  const pts = [0, 1, 2, 5, 8, 7, 6, 3, 4].map((i) => c(i).join(',')).join(' ');
+  out.push(el('polyline', { points: pts, fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  out.push(el('circle', { cx: c(4)[0], cy: c(4)[1], r: 6, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('spiral', ...out);
 };
