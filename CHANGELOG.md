@@ -1,3 +1,7 @@
+## UI lane: the slot machines fit a phone held sideways at 667 by 375 and 844 by 390
+
+The same side-by-side layout as the short-phone slot cabinets now applies to phones held sideways 331 to 430 pixels tall: the reels sit on the left, the balance, win, bet and Turbo or Auto buttons and SPIN on the right. SPIN was 500 to 550 pixels below the bottom of the screen at those sizes; it is now in view. Sizes outside that band are unchanged.
+
 ## UI lane: Longest Climb and Longest Climb Boost show Deal on a short phone held sideways
 
 On a phone held sideways 320 pixels tall or less, the board sits on the left and the bet panel on the right, so Deal is in view (it was below the bottom of the screen). The "BET" label is slightly smaller at that size. Other sizes are unchanged.
