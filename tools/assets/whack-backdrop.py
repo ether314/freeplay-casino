@@ -62,8 +62,14 @@ bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 4.0, 0), rotation=(math.r
 bpy.context.active_object.data.materials.append(wall)
 
 # the awning: red and cream stripes across the top, in front of the wall
-red = material('red', (0.62, 0.06, 0.12, 1.0), roughness=0.6, emission=(0.62, 0.06, 0.12, 1.0), strength=0.18)
-cream = material('cream', (0.92, 0.82, 0.62, 1.0), roughness=0.6, emission=(0.92, 0.82, 0.62, 1.0), strength=0.14)
+red = material('red', (0.62, 0.06, 0.12, 1.0), roughness=0.6)  # Q9: diffuse, lit by the area light below
+cream = material('cream', (0.92, 0.82, 0.62, 1.0), roughness=0.6)
+bpy.ops.object.light_add(type='AREA', location=(0.0, -6.0, 9.0))
+key = bpy.context.active_object
+key.data.energy = 900
+key.data.size = 10
+key.data.color = (1.0, 0.9, 0.75)
+key.rotation_euler = (math.radians(60), 0.0, 0.0)
 for k in range(10):
     x = -7.5 + k * 1.5 + 0.75
     box((x, -1.0, 4.4), (0.75, 0.5, 0.6), red if k % 2 == 0 else cream)

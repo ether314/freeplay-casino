@@ -1,9 +1,18 @@
 ; Pack Rip card backs (art lane), painted in GIMP 2.10 batch mode at 640 by 896: a tier-colored field, a fine diamond lattice, a ring of petals around a
 ; compass star with a glow, the set name above and below, and a double gold border with diamond corners. One back per pack tier.
 ; Job: (out title dark mid light glow seed [theme]); theme "night" (Starfall) adds a star field and a crescent moon cradling the compass star; theme "frost" (Frostveil) adds drifting snow and a six-armed snowflake; theme "deep" (Tidepool) bubble rings and a starfish; theme "cinder" (Cindervale) a ring of flame tongues and embers; theme "sky" (Cloudreach) a ring of cloud puffs and sparkles; theme "gear" (Gearwick) a ring of toothed brass; theme "dune" (Sandmere) a sunburst of rays and beads; theme "wood" (Gloomwood) a wreath of leaves with lantern beads and fireflies; theme "gold" (the last card's back) only applies the same flood fix and a softer glow, so the field keeps its depth. Needs compose.scm's helpers (the driver loads it first). Run through tools/assets/packrip/card_back.py.
+; a petal: an elongated ellipse (a polygon of twelve points) whose long axis points along angle b, its middle d from (x, y)
+(define (bloom-petal image layer x y b d ra rb color)
+  (let* ((cx (+ x (* d (cos b)))) (cy (+ y (* d (sin b)))))
+    (let loop ((k 0) (pts '()))
+      (if (< k 12)
+          (let* ((t (* k 0.523599)) (lx (* ra (cos t))) (ly (* rb (sin t))))
+            (loop (+ k 1) (cons (+ cy (* lx (sin b)) (* ly (cos b))) (cons (+ cx (* lx (cos b)) (- (* ly (sin b)))) pts))))
+          (fill-poly image layer (reverse pts) color)))))
+
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (clean (or (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (clean (or (equal? theme "bloom") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -231,6 +240,36 @@
                       (begin
                         (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) '(60 80 16) (* rad 1.6))
                         (fill-ellipse image gl x y rad rad '(236 255 150) 0)))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
+    ; Dawnpetal: a ring of ten cherry blossoms round the compass star (five petals and a gold heart each, a bud between each pair, a thin ring) and drifting petals (wholly inside the canvas, clear of the title bands)
+    (if bloom
+        (let ((bl (new-layer image "blossoms" W H LAYER-MODE-NORMAL 96)) (gl (new-layer image "petal-glow" W H LAYER-MODE-SCREEN 100)))
+          (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx 214) (- cy 214) 428 428)
+          (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx 210) (- cy 210) 420 420)
+          (gimp-context-set-foreground '(255 214 230))
+          (gimp-edit-fill bl FILL-FOREGROUND)
+          (gimp-selection-none image)
+          (let loop ((k 0))
+            (if (< k 10)
+                (let* ((a (* k 0.628319)) (x (+ cx (* 214 (cos a)))) (y (+ cy (* 214 (sin a)))) (ab (+ a 0.314159)) (xb (+ cx (* 214 (cos ab)))) (yb (+ cy (* 214 (sin ab)))))
+                  (fill-ellipse image gl x y 44 44 '(150 50 96) 28)
+                  (let ploop ((j 0))
+                    (if (< j 5)
+                        (begin
+                          (bloom-petal image bl x y (+ a (* j 1.256637)) 19 19 12 '(255 204 226))
+                          (ploop (+ j 1)))))
+                  (fill-ellipse image bl x y 8 8 '(255 226 140) 0)
+                  (fill-ellipse image bl xb yb 7 7 '(255 236 244) 0)
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image bl 0.5 0.5 0)
+          (let loop ((k 0))
+            (if (< k 34)
+                (let* ((rad (between r 3.0 6.0)) (x (between r (+ rad 16) (- W rad 16))) (y (between r (+ rad 136) (- 746 rad))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 84000)
+                      (begin
+                        (fill-ellipse image gl x y (* rad 2.4) (* rad 2.4) '(110 40 70) (* rad 1.6))
+                        (fill-ellipse image gl x y rad (* rad 0.6) '(255 214 230) 0)))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
     ; the compass star: eight points, long on the axes

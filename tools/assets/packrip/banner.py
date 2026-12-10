@@ -25,6 +25,7 @@ SETS = {
     "gearwick": ([3, 42, 43], (40, 26, 6), (170, 120, 40)),
     "sandmere": ([3, 42, 43], (58, 24, 92), (222, 110, 96)),
     "gloomwood": ([9, 42, 43], (4, 16, 30), (24, 84, 80)),
+    "dawnpetal": ([1, 42, 43], (70, 36, 104), (240, 150, 180)),
 }
 W, H, PW = 960, 240, 300  # banner size, panel width
 
@@ -42,6 +43,10 @@ def banner(setid, out_dir, tmp):
     common, legend, mythic = ids
     base = os.path.join(tmp, "%s-base.png" % setid)
     run(["convert", "-size", "%dx%d" % (W, H), "radial-gradient:%s-%s" % (rgb(mid), rgb(dark)), base])
+    # round 27: one shared backdrop under the three panels, the Mythic's own backdrop stretched across the whole width and blurred 16 px. The old radial gradient left dark vertical gaps where the
+    # panels' edges faded out (Glowfen's green, purple and orange most); now the fades end on the same picture, so the panorama reads as one scene. (The gradient above stays as the fallback base.)
+    art0 = os.path.join(ROOT, "assets", "packrip", setid, "art", "%02d.webp" % mythic)
+    run(["convert", art0, "-resize", "%dx%d!" % (W, W), "-crop", "%dx%d+0+%d" % (W, H, int(W * 0.5 - H * 0.5)), "+repage", "-blur", "0x16", "-modulate", "82,110", base])
     mask = os.path.join(tmp, "mask.png")
     # a mask that is 1 across the panel and fades to 0 over its outer 110 px on both sides
     run(["convert", "-size", "%dx%d" % (PW, H), "xc:", "-fx", "min(1,min(i,w-1-i)/70)", "-colorspace", "Gray", mask])
