@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush reels load 60 to 100 KB less on tablets and 2x laptops
+
+On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem Rush reel gems, bars, crown and diamond now load a mid-size picture instead of the largest one: about 86 KB less on an 834 by 1194 tablet and 98 KB less on a 1024 by 1366 one (with the earlier diamond and crown changes). They stay sharp (42.5 dB or better of a 41 dB target); size and layout are unchanged.
+
 ## Games lane: new game Bridge Hands and Bridge Hands Boost
 
 Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
