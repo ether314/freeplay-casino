@@ -53550,6 +53550,12 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Set 1790 closed. Next: set 1791, written before its first item starts.
 
 ## Set 1791: the lobby's chrome at 320 and 1280 (queue)
-1. (open) The balance pill "₿100.00" and the "Session ₿0.00" pill at 320 px: each text stays on one line and inside its pill. Check: a probe reads each pill's `scrollWidth` against `clientWidth` and its line count (expect one line, no overflow), then a screenshot read by eye.
-2. (open) "Your numbers" at 1280 px: its title and the first two rows sit in order with no clipping. Check: `shots --ids lobby --widths 1280` frame after opening "Your numbers" (`shotroute` with a click on the button), read by eye.
-3. (open) The "Daily tokens collected" card at 320 px: its heading and body text wrap without overlapping the "Today's feature" block. Check: `text-widows.cjs` at 320 reports no new one-word last line, and a screenshot read by eye.
+1. DONE: the balance pill "₿100.00" is one line with no overflow at 320 px (`pills320.cjs`). The "Session ₿0.00" pill is not rendered at 320 px (the header shows the balance, sound and menu only), so there is nothing to clip. Decision: the session pill stays hidden at phone width; the balance is the figure a player needs there. No change.
+2. DONE: "Your numbers" at 1280 px reads in order: the title and Close sit on one line, the rows align on both edges, and the note wraps without a widow (`numbers1280.png`, read by eye). No finding.
+3. DONE: text widows at 320 px: 0 one-word last lines across 1,664 paragraphs and titles (`text-widows.cjs --ids lobby --widths 320`, exit 0). The Daily tokens card wraps clear of "Today's feature" in `pills320.png`. No change.
+- Set 1791 closed. Next: set 1792, written before its first item starts.
+
+## Set 1792: the game screens' header chrome at 320 px (queue)
+1. (open) The game header's "← Lobby" link and its title at 320 px on the dice screen: the title wraps inside its row, no overlap with the return line. Check: `shotroute dice 320 568` read by eye, plus `clip-scan.cjs --width 320 --height 568 --control` exit 0.
+2. (open) The Paytable button's tap target on a game header at 320 px: at least 44 px high. Check: a probe reads the `Paytable` button's bounding box on `keno` at 320 by 568, expects height at least 44.
+3. (open) The "Your numbers" button in the lobby header at 320 px keeps its label on one line. Check: a probe reads its line count, then `audit --ids lobby --widths 320` exit 0.
