@@ -1,0 +1,34 @@
+/* Tug of War (games lane): four round cards (Red's and Blue's rolls and the move), a flag on a track with Blue on the left and Red on the right, and the flag's place. */
+.tugofwar { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.tugofwar .game-head { width: 100%; }
+.tgw-board { width: 100%; max-width: 372px; padding: 12px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.tgw-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.tgw-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 2px 6px; border-radius: 9px; background: #fffdf6; border: 2px solid #1b1230; color: #1b1230; font-weight: 800; }
+.tgw-card.empty { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.5); min-height: 74px; }
+.tgw-card small { font-size: 11px; }
+.tgw-red { color: #c4283c; font-size: 14px; }
+.tgw-blue { color: #2a5fd0; font-size: 14px; }
+.tgw-move { font-family: var(--display); font-size: 22px; line-height: 1.1; }
+.tgw-track { position: relative; height: 18px; margin: 14px 6px 4px; border-radius: 9px; background: linear-gradient(90deg, rgba(42, 95, 208, 0.55), rgba(255, 255, 255, 0.12) 50%, rgba(196, 40, 60, 0.55)); border: 1px solid rgba(255, 255, 255, 0.25); }
+.tgw-mid { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; background: rgba(255, 255, 255, 0.7); }
+.tgw-flag { position: absolute; left: 50%; top: -12px; font-size: 26px; line-height: 1; color: #f2c75c; transform: translateX(-50%); transition: left 0.3s ease; }
+.tgw-ends { display: flex; justify-content: space-between; margin: 0 8px; font-size: 12px; font-weight: 800; }
+.tgw-ends .b { color: #8fb4ff; }
+.tgw-ends .r { color: #ff8b95; }
+.tgw-sum { text-align: center; font-weight: 800; font-size: 17px; color: var(--text); margin-top: 8px; }
+.tgw-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 4px; }
+.tgw-risk { display: flex; gap: 8px; justify-content: center; }
+.tgw-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.tgw-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.tgw-riskbtn:disabled { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .tgw-flag { transition: none; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .tugofwar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .tugofwar .game-head { grid-column: 1 / -1; }
+  .tugofwar .tgw-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px 8px; }
+  .tugofwar .tgw-card.empty { min-height: 54px; }
+  .tugofwar .dice-message, .tugofwar .bj-panel, .tugofwar .hint { grid-column: 2; width: 100%; margin: 0; }
+  .tugofwar .hint { display: none; }
+  .tugofwar .tgw-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .tugofwar .bj-panel { gap: 6px; }
+}
