@@ -52370,3 +52370,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Pack Rip at 320 by 568 scrolled to 2000, read by eye (the rack row and the card): no overlap with the top bar.
 5. Vision: the Keno message scroll position at 390 by 664 (read by eye after the top-bar change): confirm the message stays under the top bar the same way as at 320; record.
 - Queue status (set 1690): none done. Start: item 1.
+- set 1690 item 1 (Dice at 320 by 568, scroll 2000, read by eye): the content scrolls under the top bar with no message painted over it. Pass.
+- set 1690 item 2 (lobby footer at 320 by 568): NOT reached: at scroll 4000 the page is still mid-list (the tiles). The footer needs a larger scroll; carried into set 1691 item 1.
+- set 1690 item 3 (seeded lobby overlap at 390 by 844): 388 controls, 0 pairs. Pass.
+- set 1690 item 4 (Pack Rip at 320 by 568, scroll 2000, read by eye): the pack copy, Rip pack and Binder below the top bar, nothing over it. Pass.
+- set 1690 item 5 (Keno at 390 by 664, scroll 2000, read by eye): the result message sits below the top bar in view; nothing overlaps. Pass.
+
+## Set 1691 (written when set 1690 closed; each item names its check)
+1. The lobby footer at 320 by 568 (`shots --ids lobby --widths 320 --height 568 --scroll 20000`, the browser clamps to the end), read by eye: the footer and Play money link in view, clear of the top bar.
+2. The same footer at 390 by 844 (`--widths 390 --height 844 --scroll 20000`), read by eye.
+3. Lobby sideways check after the top-bar change (`landscape-check --viewports 844x390 --ids lobby`): 0 sideways, 0 main action below.
+4. Title and name checks (`title-check.cjs`, `name-check.cjs`): both exit 0, unchanged by the z change (a regression guard).
+5. Vision: the Keno scroll position at 320 by 568 where the message sits right under the top bar's edge: check whether any part of the message's text is cut by the bar's bottom edge; if so, record the measured overlap and leave it (the message is under the bar by design when scrolled).
+- Queue status (set 1691): none done. Start: item 1.
