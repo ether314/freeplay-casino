@@ -14664,7 +14664,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 20, written 2026-12-10): (b) Chuck-a-luck dice with gold trim; then (c) Twin Reels gold bars at 2x.
+NEXT (queue 20, written 2026-12-10): (c) Twin Reels gold bars at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14778,5 +14778,7 @@ Queue 19 (2026-12-10): (a) Crash, no change; (b) arcade tiles, no change; (c) th
 
 QUEUE 20 (written 2026-12-10, each item names its check):
 - (a) DONE, gloss on the Gem Stack bars: `css/arcade.css`, the `.art-gemstack .gs-mini span` rule gets an inner top highlight and an inner bottom shade. Read at 2x: the bars look glossy. Audit clean on gemstack.
-- (b) Chuck-a-luck and Chuck-a-luck Boost: the three dice are flat white on the tile; add the gold trim the table dice have, in the art's own CSS. Check: tile read at 390 and 2x, audit on chuckaluck and chuckaluckboost.
+- (b) DONE, `css/chuckaluck.css`, the `.art-chuck .ck-mini` rule gets a 2 px gold border (read at 2x: the trim shows, the dice still read). Original item: Chuck-a-luck and Chuck-a-luck Boost: the three dice are flat white on the tile; add the gold trim the table dice have, in the art's own CSS. Check: tile read at 390 and 2x, audit on chuckaluck and chuckaluckboost.
 - (c) Twin Reels and Twin Reels Boost: the gold bars are small at 390; read them at 2x and enlarge only if the bars do not read. Check: tile read at 2x, audit on twinreels and twinreelsboost.
+
+Queue 20 (b) Chuck-a-luck dice gold trim (2026-12-10): done, read at 2x, audit clean at 320 and 390 on chuckaluck and chuckaluckboost.

@@ -11,6 +11,6 @@
 .chuck .bj-panel { margin-top: 0; }
 .art-chuck { background: radial-gradient(circle at 50% 42%, #c07a20, #4a2a06 72%); }
 .art-chuck .ck-tile { position: relative; z-index: 2; display: flex; gap: 8px; }
-.art-chuck .ck-mini { width: 52px; height: 52px; border-radius: 12px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; display: grid; place-items: center; font-size: 46px; line-height: 1; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45); }
+.art-chuck .ck-mini { width: 52px; height: 52px; box-sizing: border-box; border: 2px solid #d9b25a; border-radius: 12px; background: linear-gradient(180deg, #fffdf6, #efe7d0); color: #1b1230; display: grid; place-items: center; font-size: 46px; line-height: 1; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45); }
 .art-chuck .ck-mini.tilt-l { transform: rotate(-10deg); }
 .art-chuck .ck-mini.tilt-r { transform: rotate(9deg); }
