@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush logo loads 20 to 40 KB less on a phone
+
+On a phone at 1.5x to 4x screen scaling the Gem Rush logo (and the Boost logo) was drawn from a picture up to 2.2 times too big. It now loads the smallest picture that stays sharp: 35 KB less on a 2x phone, 26 KB less at 2.6x, 22 KB less at 3x. It reads 42.5 dB or better of a 41 dB target at every scaling checked; size and layout are unchanged.
+
 ## Games lane: new game Coin Towers and Coin Towers Boost
 
 Six coins are dropped one at a time onto six piles, then the towers play Bulgarian solitaire: one coin comes off every pile and the coins taken make a new pile, round after round, until the staircase 3-2-1 appears. The number of rounds it takes pays. 96.0000% exact over all 46,656 drops (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when it takes 6 rounds). The simulator recounts every drop on the 11-state partition graph.
