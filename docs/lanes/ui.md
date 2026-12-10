@@ -54020,4 +54020,13 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 3. (open) `audit.cjs --ids lobby,keno,gem3d --widths 768`: exit 0 (layout at the tablet width for one lobby and two game screens).
 4. (open) `small-text.cjs --below 11 --width 768 --height 1024`: 0 across all routes, or the classes named and raised in the tablet band only.
 5. (open) `title-sizes.cjs --widths 768`: at most two title sizes.
-- Queue status: set 1835 written; item 1 next.
+- Set 1835 results, all clean: (1) `text-widows --ids lobby --widths 768`: 0 one-word last lines of 1,760 measured. (2) `arcade-hud --widths 768`: no overflow or null text on 9 routes. (3) `audit --ids lobby,keno,gem3d --widths 768`: clean. (4) `small-text --below 11 --width 768 --height 1024`: 0 under 11 px across 439 routes. (5) `title-sizes --widths 768`: 2 sizes (26 px on 412 routes, 30.4 px on 9); 17 routes have no visible title (picture or screen-reader only, recorded).
+- Set 1835 closed.
+
+## Set 1836: the tablet checks, part two (queue)
+1. (open) `focus-contrast.cjs --width 768 --height 1024`: exit 0 (each focus ring against its background, WCAG 1.4.11, at the tablet width). Check: exit 0, or each failing ring named with its fix in the lane's own CSS.
+2. (open) `clip-scan.cjs --width 768 --height 1024`: exit 0 (no visible text clipped by its own overflow-hidden box). Check: exit 0, or each clipped label named with its fix.
+3. (open) `overlap.cjs --root .game-head --widths 768`: exit 0 (the header's controls and title do not overlap at 768). Check: 0 of the routes checked with an overlap.
+4. (open) `audit.cjs contrast --dialogs --widths 768 --height 1024`: CONTRAST clean on the dialogs (a clean run prints how many it measured). Check: exit 0, or each failing line named with its fix.
+5. (open) `tap-gap.cjs --width 768 --height 1024`: a measurement; record the count of pairs under 8 px apart. Check: the count is recorded, and any pair on a lobby or cabinet control is named with its fix or its reason.
+- Queue status: set 1836 written; item 1 next.
