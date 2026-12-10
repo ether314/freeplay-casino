@@ -52592,3 +52592,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. `node tools/ui/picture-gap.cjs --min 10` already passes (set 1704); instead run `node tools/ui/landscape-check.cjs --viewports 667x375 --ids keno,crash,wheel,dice,sicbo`. Check: exit 0, or each finding recorded with its cause.
 5. Close set 1706 with one line each in these notes, then ship.
 - Queue status (set 1706): none done. Start: item 1.
+- set 1706 item 1 (Paytable title at 390 by 664, by eye): the Paytable link is not on Dice or Keno (a label search found none). Found where it exists: Pack Rip (`packrip-paytable-390.png`). Its title "Pack Rip paytable" sets in the same heading face and size as "Your numbers". Pass.
+- set 1706 item 2 (the "This session" value wrap): decision, accepted, no change. The value wraps to two lines ("0 rounds ·" then "0s") and reads clearly; the value column belongs to the features lane's "Your numbers" file, so a layout change there is not made from the ui lane without a player report. Recorded here.
+- set 1706 item 3 (`dialog-widows --width 390`): 475 dialogs, 1,075 paragraphs, 0 one-word last lines, exit 0. Pass.
+- set 1706 item 4 (`landscape-check --viewports 667x375 --ids keno,crash,wheel,dice,sicbo`): 5 screens, 0 sideways, 0 main action below, 5 dialogs opened, 0 with Close out of reach, exit 0. Pass.
+- set 1706 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+- Queue status (set 1706): all five done. Next: set 1707 from the Vision list when it opens.
