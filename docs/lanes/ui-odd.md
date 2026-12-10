@@ -6086,3 +6086,30 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (6 game screens and the lobby). The landscape audit has no tap-size rule, so these exceptions are recorded here.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Vision items 2 to 5 (text widows, focus return, name and title, return text), in that order.
+
+## Set 1292 (2026-12-10): Vision items 2 to 5 run; all clean (no change)
+- Item 2, text widows (`tools/ui/text-widows.cjs`, 320, 390 and 1280 px): 5388 paragraphs and titles measured; one-word last lines 0.
+- Item 3, focus return (`tools/ui/focus-return.cjs`, 390 px): dialogs opened and closed by Escape 395; focus not returned to the opener 0.
+- Item 4, name and title (`tools/ui/name-check.cjs`, `tools/ui/title-check.cjs`): name check exit 0; title check 329 game routes, mismatches 0.
+- Item 5, return text (`tools/ui/return-text.cjs`): 332 routes; 291 with a header return; body returns checked 319; mismatches 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue has no UI-only item left. The remaining below-fold routes need games-lane or features-lane changes (logged in cross-lane), or are the recorded stage trade-off (Slots, sins, gem and vault stages). The recorded tap-size exceptions (set 1291) need the bet panel at full size. The next Vision set is written from the lane goal in the next run.
+
+## Set 1293 (2026-12-10): new Vision items (from the lane goal) and the first two started
+- New Vision items (each with its check):
+  1. Keyboard reach on every game screen (`tools/ui/audit.cjs keyboard`): run; check = exit 0. DONE in set 1293.
+  2. Portrait fold check after the landscape rules (`tools/ui/fold-check.cjs` at 390 by 844): run; check = folds 0. DONE in set 1293.
+  3. Small text at 390 px on the reworked routes (`tools/ui/small-text.cjs --below 11`): a measurement; list the classes under 11 px and decide whether any is a reworked route's (copy size in its own rule).
+  4. Picture gap at 390 px (`tools/ui/picture-gap.cjs --min 10`): exits 1 on any gap under 10 px; check = exit 0 after any art change.
+  5. Arcade stat boxes at 320 and 390 after the overlay rule (`tools/ui/arcade-hud.cjs`): check = exit 0 (run in set 1280; repeat after any arcade change).
+- Keyboard reach (item 1): clean, 332 screens.
+- Portrait fold check (item 2): 334 routes, 327 action buttons measured, folds 0; stages measured 100, gaps above the stage outside the band 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: item 3 (small text at 390 on the reworked routes).
+
+## Set 1294 (2026-12-10): Vision items 3 to 5 run; all clean (no change)
+- Item 3, small text at 390 px (`tools/ui/small-text.cjs --below 11`): 0 text elements under 11 px across 335 routes.
+- Item 4, picture gap at 390 px (`tools/ui/picture-gap.cjs --min 10`): 101 pictures on 334 routes; closer than 10 px: 0.
+- Item 5, arcade stat boxes (`tools/ui/arcade-hud.cjs --widths 320,390`): exit 0, no overflow or null text on the nine arcade routes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Vision list has no open item in this lane's files; the next run writes a new set from the lane goal.

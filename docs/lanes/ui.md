@@ -51581,3 +51581,93 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1914. Vision: 1024 px group 9 (minesboost, keno, kenoboost, dragontiger, dragontigerboost, chuckaluck), same three checks. Check: all three clean.
   1915. Vision: 1024 px group 10 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard), same three checks. Check: all three clean.
 - Start: queue item 1913.
+
+## Set 1553 (items 1913 done: 1024 px group 8)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1913 (hiloboost, scratch, scratchboost, plinko, plinkoboost, mines, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 686 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1914. Vision: 1024 px group 9 (minesboost, keno, kenoboost, dragontiger, dragontigerboost, chuckaluck), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1915. Vision: 1024 px group 10 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard), same three checks. Check: all three clean.
+  1916. Vision: 1024 px group 11 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie), same three checks. Check: all three clean.
+- Start: queue item 1914.
+
+## Set 1554 (items 1914 done: 1024 px group 9)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1914 (minesboost, keno, kenoboost, dragontiger, dragontigerboost, chuckaluck, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1915. Vision: 1024 px group 10 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1916. Vision: 1024 px group 11 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie), same three checks. Check: all three clean.
+  1917. Vision: 1024 px group 12 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo), same three checks. Check: all three clean.
+- Start: queue item 1915.
+
+## Set 1555 (items 1915 done: 1024 px group 10)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1915 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1916. Vision: 1024 px group 11 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1917. Vision: 1024 px group 12 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo), same three checks. Check: all three clean.
+  1918. Vision: 1024 px group 13 (colorruns, colorrunsboost, ... the next six in `audit.cjs list` after bingo), same three checks. Check: all three clean.
+- Start: queue item 1916.
+
+## Set 1556 (items 1916 done: 1024 px group 11)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1916 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1917. Vision: 1024 px group 12 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1918. Vision: 1024 px group 13 (the next six in `audit.cjs list` after bingo), same three checks. Check: all three clean.
+  1919. Vision: 1024 px group 14 (the six after that), same three checks. Check: all three clean.
+- Start: queue item 1917.
+
+## Set 1557 (items 1917 done: 1024 px group 12)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1917 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the 1024 px sweep continues in the `audit.cjs list` order from group 13 (marbles, lottery, penalty, gemswap, pachinko, coinpusher), in groups of six, using the same three checks.
+  1918. Vision: 1024 px group 13 (marbles through coinpusher). Check: all three clean, exit 0.
+  1919. Vision: 1024 px group 14 (fivecard through twodice). Check: all three clean.
+  1920. Vision: 1024 px group 15 (lucky5 through reddogboost). Check: all three clean.
+- Start: queue item 1918.
+
+## Set 1558 (items 1918 done: 1024 px group 13)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1918 (marbles, lottery, penalty, gemswap, pachinko, coinpusher, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1919. Vision: 1024 px group 14 (fivecard, fivecardboost, triple, pickbox, pickboxboost, twodice). Check: all three clean, exit 0.
+  1920. Vision: 1024 px group 15 (lucky5, tripleboost, nudge, nudgeboost, reddog, reddogboost). Check: all three clean.
+  1921. Vision: 1024 px group 16 (the next six after reddogboost in `audit.cjs list`). Check: all three clean.
+- Start: queue item 1919.
+
+## Set 1559 (items 1919 done: 1024 px group 14)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1919 (fivecard, fivecardboost, triple, pickbox, pickboxboost, twodice, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 693 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1920. Vision: 1024 px group 15 (lucky5, tripleboost, nudge, nudgeboost, reddog, reddogboost). Check: all three clean, exit 0.
+  1921. Vision: 1024 px group 16 (the next six after reddogboost in `audit.cjs list`). Check: all three clean.
+  1922. Vision: 1024 px group 17 (the six after that). Check: all three clean.
+- Start: queue item 1920.
+
+## Set 1560 (items 1920 done: 1024 px group 15)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1920 (lucky5, tripleboost, nudge, nudgeboost, reddog, reddogboost, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 700 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1921. Vision: 1024 px group 16 (sixes after reddogboost: sixsymbols, sixsymbolsboost, twodiceboost, ladder, ladderboost, overunder). Check: all three clean, exit 0.
+  1922. Vision: 1024 px group 17 (overunderboost, lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost). Check: all three clean.
+  1923. Vision: 1024 px group 18 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost). Check: all three clean.
+- Start: queue item 1921.
+
+## Set 1561 (items 1921 done: 1024 px group 16)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1921 (sixsymbols, sixsymbolsboost, twodiceboost, ladder, ladderboost, overunder, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1922. Vision: 1024 px group 17 (overunderboost, lucky5boost, samecolor, samecolorboost, sixcount, sixcountboost). Check: all three clean, exit 0.
+  1923. Vision: 1024 px group 18 (coinstreak, coinstreakboost, diceduel, diceduelboost, pickthree, pickthreeboost). Check: all three clean.
+  1924. Vision: 1024 px group 19 (the six after pickthreeboost in `audit.cjs list`). Check: all three clean.
+- Start: queue item 1922.
