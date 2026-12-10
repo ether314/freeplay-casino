@@ -11,8 +11,8 @@ green bars. Blender is not installed in the cloud session, so this post-processe
 Everything is in fractions of the width and height, so both masters (1400 by 100 and 2800 by 200) get the same picture. A PNG text chunk, `track-turf-light`,
 stops a second run from stacking the effect. Run from the repo root, then rebuild the copies:
   python3 tools/assets/track-turf-light.py            (writes both masters)
-  python3 tools/assets/track-backdrop-webp.py         (rebuilds assets/bg-track-1400.webp and -2800.webp)
-  python3 tools/assets/track-turf-light.py --check    (exit 0 when both masters carry the chunk, the bands read and each webp copy is at 42 dB or better against its master)
+  python3 tools/assets/track-backdrop-webp.py         (rebuilds the density ladder, assets/bg-track-<width>.webp, from the 2800 master)
+  python3 tools/assets/track-turf-light.py --check    (exit 0 when both masters carry the chunk and the bands read; the copies are checked against the 2800 master by `python3 tools/assets/backdrop-ladders.py --check`, family `track`)
 """
 import os
 import sys
@@ -87,13 +87,9 @@ def check():
         turf = m.sum(axis=0) > 0.5 * a.shape[0]
         c = cols[turf]
         spread = (np.percentile(c, 97) - np.percentile(c, 3)) / np.mean(c)
-        copy = os.path.join("assets", os.path.basename(p).replace(".png", ".webp"))
-        c_im = Image.open(copy).convert("RGB")
-        mse = ((a - np.asarray(c_im).astype(float)) ** 2).mean()
-        db = 99.0 if mse == 0 else 10.0 * np.log10(255.0 ** 2 / mse)
-        ok = has and spread >= 0.10 and db >= 42.0
+        ok = has and spread >= 0.10
         bad += 0 if ok else 1
-        print(f"{os.path.basename(p)}: chunk {'yes' if has else 'NO'}, band spread {spread * 100:.1f}% of the luma (needs 10%), {copy} reads {db:.1f} dB against it (needs 42), {'ok' if ok else 'FAIL'}")
+        print(f"{os.path.basename(p)}: chunk {'yes' if has else 'NO'}, band spread {spread * 100:.1f}% of the luma (needs 10%), {'ok' if ok else 'FAIL'}")
     print("RESULT track-turf-light:", "0 findings" if not bad else f"{bad} finding(s)")
     return 1 if bad else 0
 

@@ -27,9 +27,9 @@ svg.pl-board { background: radial-gradient(ellipse at 50% 0%, rgba(123, 63, 228,
 svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a flat fill on .pl-ball; the gradient is defined in plinko.js, and the flat gold is the fallback */
 .crash .crash-view { background: radial-gradient(ellipse at 50% 100%, rgba(123, 63, 228, 0.22), rgba(0, 0, 0, 0.35) 78%), image-set(url('../assets/bg-crash-960.webp') 1x, url('../assets/bg-crash-1100.webp') 1.25x, url('../assets/bg-crash-1280.webp') 1.5x, url('../assets/bg-crash-1500.webp') 2x, url('../assets/bg-crash-1920.webp') 2.5x, url('../assets/bg-crash-2200.webp') 3x, url('../assets/bg-crash-2400.webp') 4x) center / cover no-repeat, #0a0624; }
 
-/* Horse Race lanes: turf with a start line and a checkered finish strip (assets/bg-track-1400.webp, 2x bg-track-2800.webp), stretched to the lane so the finish
+/* Horse Race lanes: turf with a start line and a checkered finish strip (assets/bg-track-<width>.webp, one copy per density from the 2800 master, tools/assets/backdrop-ladders.py family `track`), stretched to the lane so the finish
    stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
-.hr-track .hr-lane { background: image-set(url('../assets/bg-track-1400.webp') 1x, url('../assets/bg-track-2800.webp') 2x) 0 0 / 100% 100% no-repeat, #0f5e3a; }
+.hr-track .hr-lane { background: image-set(url('../assets/bg-track-640.webp') 1x, url('../assets/bg-track-800.webp') 1.25x, url('../assets/bg-track-960.webp') 1.5x, url('../assets/bg-track-1280.webp') 2x, url('../assets/bg-track-1600.webp') 2.5x, url('../assets/bg-track-1920.webp') 3x, url('../assets/bg-track-2400.webp') 4x) 0 0 / 100% 100% no-repeat, #0f5e3a; }
 
 /* Bet chips: app.css meant each chip to have white edge spots (the wedges in .chip::before), but masked them with `radial-gradient(circle, ...)`. A bare `circle`
    sizes to the farthest corner, so its 74% mark sat at about 31 px from the centre, outside the 30 px chip, and the whole layer was masked away: the spots never

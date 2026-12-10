@@ -24,6 +24,10 @@ printf '%-22s exit %s  %s\n' "backdrop-boxes" "$code" "$(printf '%s\n' "$out" | 
 out=$(node tools/playtest/tile-dupes.cjs 2>&1); code=$?
 printf '%-22s exit %s  %s\n' "tile-dupes" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -E '^(SHARED|page errors|only)' | head -8; }
+# the Horse Race lane is no wider than the 528 px its backdrop ladder is read at (queue 573 item 172; about 15 seconds)
+out=$(node tools/playtest/track-lane-width.cjs 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "track-lane-width" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | head -6; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
