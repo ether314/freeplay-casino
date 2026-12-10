@@ -1,3 +1,19 @@
+## Art lane: lobby gems stay sharp on more screens
+
+The lobby's gem pictures (the flat hero's diamond, crown and coin that show on a device with no 3D, the Gem 3D tile's side crown and the Vault tile's centre crown) are now sharp at every screen density from 1x to 3x, including odd ones such as 1.16x and 1.8x, where some copies were a little soft. Nothing about size or layout changed.
+
+## Games lane: new game Subset Sum and Subset Sum Boost
+
+Six numbers from 1 to 9 are drawn at random and the target is 10. Every subset of the six tiles whose numbers add to exactly 10 is a hit and gets a chip (equal numbers are different tiles, so a draw can have up to 15 hits). The number of hits pays by band, and many hits are rare and pay most. 96.0000% exact over all 531,441 draws (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 0 to 2 hits). The simulator counts the hits a second way by dynamic programming (the coefficient of x^10 in the product of 1 + x^number) and checks that the hits over all draws add up to a closed form, 1,519,605.
+
+## Games lane: new game Magic Square and Magic Square Boost
+
+The numbers 1 to 9 are dealt at random onto a three by three board, one cell at a time. The board has eight lines (three rows, three columns, two diagonals); every line whose numbers add to 15 is magic and outlined in gold, and the number of magic lines (0 to 8) pays. Eight is a true magic square, 8 arrangements in 362,880. 96.0000% exact over all 362,880 arrangements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when no line is magic). The simulator counts the lines a second way, by the eight triples of numbers that add to 15, and checks the 8 magic squares (all with 5 in the middle) and the total of magic lines, 276,480.
+
+## Games lane: new game Code Breaker and Code Breaker Boost
+
+A secret code and a guess, each of three pegs in four colours (every peg also has a shape and a number), are drawn at random and shown peg by peg. The guess is scored with black marks (right colour, right place) and white marks (right colour, wrong place), and the outcome pays: cracking the code (three black) is the rarest and pays most. 96.0000% exact over all 4,096 pairs (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for no marks, one white or one black). The simulator scores every pair a second way with the classic formula, and checks that scoring is symmetric and that two black with one white never happens.
+
 ## Games lane: new game Round Robin and Round Robin Boost
 
 Five players, A to E, play every other player once: ten matches, each won by either player with equal chance, drawn one at a time as an arrow from the winner to the loser on a ring of five, with a win count beside each player. The table is judged by the best score and how many players share it: a lone champion (4 wins), a lone leader (3 wins), two tied at 3, three tied at 3, or everyone level at 2-2. 96.0000% exact over all 1,024 sets of results (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a lone champion or leader). The simulator checks Landau's condition for tournaments on every set, the 120 transitive and 24 regular labeled tournaments on five players, and that two players never both win 4.
@@ -12,6 +28,54 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 ## Art lane: Color Runs has its runs on its tile
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
+
+## Art lane: Exactly Two shows two heads
+
+The Exactly Two and Exactly Two Boost tiles show three coins with exactly two heads, as their text says (they showed three). The tiles' text and layout are unchanged.
+
+## Art lane: Mixed Coins shows heads and tails
+
+The Mixed Coins and Mixed Coins Boost tiles show one heads coin and one tails coin, as their text says (they showed two heads). The tiles' text and layout are unchanged.
+
+## Art lane: Over Fourteen shows a winning pair
+
+The Over Fourteen and Over Fourteen Boost tiles show a king and a nine, a total of 19, as their text says (they showed a king and an ace). The tiles' text and layout are unchanged.
+
+## Art lane: Pick Three of Ten and Triple Pick show what their text says
+
+The Pick Three of Ten tiles show ten cells with three picked, and the Triple Pick tiles show three dice on one face. The tiles' text and layout are unchanged.
+
+## Art lane: New High shows a fourth die
+
+The New High and New High Boost tiles show three dice and a dashed fourth die waiting to be drawn, as their text says. The tiles' text and layout are unchanged.
+
+## Art lane: Multiplier Duo, Vault Key and Star Pair show their own pictures
+
+The Multiplier Duo, Vault Key and Star Pair tiles (and their boosts) show a prize card and a multiplier card, a vault door with a key, and ten tiles with two stars, as their text says, instead of the shared six-box grid. The tiles' text and layout are unchanged.
+
+## Art lane: Tile Flip shows eight tiles
+
+The Tile Flip and Tile Flip Boost tiles show eight tiles, three of them flipped, as the tile's text says. The tiles' text and layout are unchanged.
+
+## Art lane: Domino Chain shows dominoes
+
+The Domino Chain and Domino Chain Boost tiles show three dominoes in a chain on a gold ring, as their text says, not two dice. The tiles' text and layout are unchanged.
+
+## Art lane: Orbit Match and Ring Echo have their own pictures
+
+The Orbit Match tiles show two rings of symbols, and the Ring Echo tiles show a twelve-segment ring, as their text says. They no longer share the plain wheel picture. The tiles' text and layout are unchanged.
+
+## Art lane: Sic Bo has a bowl on its tile
+
+The Sic Bo and Sic Bo Boost tiles show three dice tumbling in a bowl, not the generic three-dice row. The tiles' text and layout are unchanged.
+
+## Art lane: Top Die has its own picture
+
+The Top Die and Top Die Boost tiles show three dice with the highest one lit, not the generic three-dice row. The tiles' text and layout are unchanged.
+
+## Art lane: Compass Pick has a needle on its tile
+
+The Compass Pick and Compass Pick Boost tiles show a four-segment disc with a needle that has landed on one direction, as the tile's text says. The tiles' text and layout are unchanged.
 
 ## Art lane: Gem Stack bars are larger on its tile
 

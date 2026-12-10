@@ -1041,3 +1041,28 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/main.js, two entries only (dicerace and diceraceboost): art: gameArt.artDiceRace in place of lobby.artDice; js/games/new-game-art.js: a new artDiceRace (two dice on a race track), inserted before artRoundRobin (art lane queue 5 a). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: css/arcade.css, the .art-gemstack .gs-mini rules only: the three bars of the Gem Stack tile are about 1.5 times larger (art lane queue 5 b). Layout audit clean on gemstack at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (compasspick and compasspickboost): art: gameArt.artCompassPick in place of lobby.artWheel; js/games/new-game-art.js: a new artCompassPick (a disc with a needle), inserted before artRoundRobin (art lane Q12 band 38). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (topdie and topdieboost): art: gameArt.artTopDie in place of lobby.artThreeDice; js/games/new-game-art.js: a new artTopDie (three dice, the highest lit), inserted before artCompassPick (art lane queue 6 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (sicbo and sicboboost): art: gameArt.artSicBo in place of lobby.artSicBo; js/games/new-game-art.js: a new artSicBo (three dice in a bowl), inserted before artTopDie (art lane queue 6 c). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, four entries only (orbitmatch, orbitmatchboost, ringecho, ringechoboost): art: gameArt.artOrbitMatch and gameArt.artRingEcho in place of lobby.artWheel; js/games/new-game-art.js: new artOrbitMatch and artRingEcho, inserted before artTopDie (art lane Q12 bands 39 and 40). Layout audit clean on all four at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (dominochain and dominochainboost): art: gameArt.artDominoChain in place of lobby.artTwoDice; js/games/new-game-art.js: a new artDominoChain (three dominoes on a ring), inserted before artOrbitMatch (art lane Q12 band 42). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (tileflip and tileflipboost): art: gameArt.artTileFlip in place of lobby.artPickBox; js/games/new-game-art.js: a new artTileFlip (eight tiles, three flipped with a pair), inserted before artOrbitMatch (art lane queue 8 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, six entries only (multiplierduo, multiplierduoboost, vaultkey, vaultkeyboost, starpair, starpairboost): art: gameArt.artMultiplierDuo, artVaultKey and artStarPair in place of lobby.artPickBox; js/games/new-game-art.js: three new pictures (artMultiplierDuo, artVaultKey, artStarPair), inserted before artOrbitMatch (art lane queue 9 a). Layout audit clean on all six at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (newhigh and newhighboost): art: gameArt.artNewHigh in place of lobby.artThreeDice; js/games/new-game-art.js: a new artNewHigh (three dice and a dashed fourth), inserted before artOrbitMatch (art lane queue 10 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, six entries only (pickthree, pickthreeboost, triplepick, triplepickboost): art: gameArt.artPickThreeOfTen and gameArt.artTriplePick in place of lobby.artPickThree and lobby.artThreeDice; js/games/new-game-art.js: two new pictures (artPickThreeOfTen, artTriplePick), inserted before artOrbitMatch (art lane queue 11 b and c). Layout audit clean on all four at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (over14 and over14boost): art: gameArt.artOver14 in place of lobby.artOver14; js/games/new-game-art.js: a new artOver14 (K and 9, total 19), inserted before artOrbitMatch (art lane queue 12 b). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (mixedcoins and mixedcoinsboost): art: gameArt.artMixedCoins in place of lobby.artMixedCoins; js/games/new-game-art.js: a new artMixedCoins (a heads coin and a tails coin), inserted before artOrbitMatch (art lane queue 13 a). Layout audit clean on both at 320 and 390.
+2026-12-10 | art | `js/lobby.js` (the flat hero's `sizes` edges now `(max-width: 496px)` and `(min-width: 732px) and (max-width: 869px)`, which match its gem box classes; a `HERO_W` map; `bandSources` takes a class; the generated `CENTRE_BANDS` block gains the hero gems' and the side crown's bands; the side crown's `picture` in `sym3` takes `...bandSources(n, cls)`; about 14 lines changed) and `tools/assets/lobby-centre-bands.py`; unblocks art queue 573 item 80. Checks: `FLAT=1 node tools/playtest/lobby-symbol-sweep.cjs` over four windows and 101 densities reads 4,363 pairs and none under 41 dB (98 before), `python3 tools/assets/lobby-centre-bands.py --check` exits 0.
+
+- 2026-12-10 art lane: js/main.js, two entries only (exactlytwo and exactlytwoboost): art: gameArt.artExactlyTwo in place of lobby.artExactlyTwo; js/games/new-game-art.js: a new artExactlyTwo (heads, tails, heads), inserted before artOrbitMatch (art lane queue 15 b). Layout audit clean on both at 320 and 390.

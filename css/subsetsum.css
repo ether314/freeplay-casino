@@ -1,0 +1,27 @@
+/* Subset Sum (games lane): six numbered tiles, and a chip for each subset of them that adds to the target. */
+.subsetsum { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.subsetsum .game-head { width: 100%; }
+.sb-board { width: 100%; max-width: 372px; padding: 12px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.sb-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+.sb-tile { aspect-ratio: 3 / 4; max-height: 70px; display: flex; align-items: center; justify-content: center; border-radius: 11px; color: #1b1230; font-family: var(--display); font-size: 30px; font-weight: 800; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4); }
+.sb-tile.empty { background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--line); box-shadow: none; }
+.sb-target { margin-top: 10px; font-size: 13px; font-weight: 800; color: var(--muted); }
+.sb-hits { display: flex; flex-wrap: wrap; gap: 5px; min-height: 66px; margin-top: 5px; align-content: flex-start; }
+.sb-hit { padding: 2px 9px; border-radius: 12px; background: #f2c75c; color: #1b1230; font-weight: 800; font-size: 14px; }
+.sb-hit.none { background: rgba(255, 255, 255, 0.12); color: var(--muted); }
+.sb-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 4px; }
+.sb-risk { display: flex; gap: 8px; justify-content: center; }
+.sb-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.sb-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.sb-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .subsetsum { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .subsetsum .game-head { grid-column: 1 / -1; }
+  .subsetsum .sb-board { grid-column: 1; grid-row: 2 / span 3; }
+  .subsetsum .sb-tile { max-height: 52px; font-size: 24px; }
+  .subsetsum .sb-hits { min-height: 50px; }
+  .subsetsum .dice-message, .subsetsum .bj-panel, .subsetsum .hint { grid-column: 2; width: 100%; margin: 0; }
+  .subsetsum .hint { display: none; }
+  .subsetsum .sb-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .subsetsum .bj-panel { gap: 6px; }
+}

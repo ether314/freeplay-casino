@@ -369,6 +369,234 @@ export const artDiceRace = () => {
   return frame('diceRace', ...out);
 };
 
+export const artSicBo = () => {
+  // three dice tumbling in a dark bowl: the bowl is drawn first, the dice sit over its rim
+  const PIPS = { 3: [[-5, -5], [0, 0], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]] };
+  const die = (cx, cy, face, fill, rot) => {
+    const g = [el('rect', { x: cx - 15, y: cy - 15, width: 30, height: 30, rx: 6, fill, stroke: INK, 'stroke-width': 2, transform: `rotate(${rot} ${cx} ${cy})` })];
+    PIPS[face].forEach(([dx, dy]) => g.push(el('circle', { cx: cx + dx * 1.5, cy: cy + dy * 1.5, r: 2.5, fill: INK, transform: `rotate(${rot} ${cx} ${cy})` })));
+    return g;
+  };
+  const out = [el('path', { d: 'M40 58 Q100 150 160 58 Z', fill: '#2a1648', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' })];
+  out.push(...die(70, 50, 5, TEAL, -14), ...die(100, 40, 3, GOLD, 6), ...die(130, 52, 4, PINK, -6));
+  out.push(el('path', { d: 'M40 58 Q100 150 160 58', fill: 'none', stroke: GOLD, 'stroke-width': 2.5 }));
+  return frame('sicbo', ...out);
+};
+
+export const artDominoChain = () => {
+  // three dominoes in a chain on an oval gold ring: each domino is two halves with spots
+  const SPOTS = { 0: [], 1: [[0, 0]], 2: [[-4, -4], [4, 4]], 3: [[-4, -4], [0, 0], [4, 4]], 4: [[-4, -4], [4, -4], [-4, 4], [4, 4]], 5: [[-4, -4], [4, -4], [0, 0], [-4, 4], [4, 4]], 6: [[-4, -4], [4, -4], [-4, 0], [4, 0], [-4, 4], [4, 4]] };
+  const half = (cx, cy, n) => SPOTS[n].map(([dx, dy]) => el('circle', { cx: cx + dx, cy: cy + dy, r: 2.2, fill: INK }));
+  const domino = (x, y, a, b) => [
+    el('rect', { x, y, width: 40, height: 22, rx: 5, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 }),
+    el('line', { x1: x + 20, y1: y + 2, x2: x + 20, y2: y + 20, stroke: INK, 'stroke-width': 1.5 }),
+    ...half(x + 10, y + 11, a), ...half(x + 30, y + 11, b),
+  ];
+  const out = [el('ellipse', { cx: 100, cy: 92, rx: 82, ry: 30, fill: 'none', stroke: GOLD, 'stroke-width': 4 })];
+  out.push(...domino(36, 66, 6, 3), ...domino(80, 60, 5, 2), ...domino(124, 66, 4, 4));
+  return frame('dominochain', ...out);
+};
+
+export const artTileFlip = () => {
+  // eight tiles in two rows of four: three are flipped face up, two of them a matching pair, the rest stay face down
+  const out = [];
+  for (let i = 0; i < 8; i++) {
+    const x = 34 + (i % 4) * 36, y = 40 + Math.floor(i / 4) * 40;
+    const up = i === 1 ? PINK : i === 2 ? TEAL : i === 5 ? PINK : null;
+    if (up) {
+      out.push(el('rect', { x, y, width: 30, height: 32, rx: 6, fill: up, stroke: INK, 'stroke-width': 2 }));
+      out.push(el('circle', { cx: x + 15, cy: y + 16, r: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 1.5 }));
+    } else {
+      out.push(el('rect', { x, y, width: 30, height: 32, rx: 6, fill: '#3b2a5e', stroke: GOLD, 'stroke-width': 2 }));
+    }
+  }
+  return frame('tileflip', ...out);
+};
+
+export const artMultiplierDuo = () => {
+  // a prize card and a multiplier card side by side: the prize is a gold star, the multiplier reads ×4
+  const out = [
+    el('rect', { x: 52, y: 40, width: 44, height: 64, rx: 7, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2, transform: 'rotate(-8 74 72)' }),
+    el('rect', { x: 104, y: 40, width: 44, height: 64, rx: 7, fill: GOLD, stroke: INK, 'stroke-width': 2, transform: 'rotate(8 126 72)' }),
+    el('circle', { cx: 74, cy: 72, r: 9, fill: PINK, stroke: INK, 'stroke-width': 1.5, transform: 'rotate(-8 74 72)' }),
+  ];
+  const mult = el('text', { x: 126, y: 80, 'text-anchor': 'middle', fill: INK, 'font-size': 18, 'font-weight': 800, transform: 'rotate(8 126 72)' });
+  mult.textContent = '×4';
+  out.push(mult);
+  return frame('multiplierduo', ...out);
+};
+
+export const artVaultKey = () => {
+  // a vault door with six spokes and a hub, and a small key beside it: find the key, then pick a door
+  const C = [96, 76];
+  const out = [el('circle', { cx: C[0], cy: C[1], r: 38, fill: '#3b2a5e', stroke: GOLD, 'stroke-width': 5 })];
+  for (let i = 0; i < 6; i++) {
+    const a = (i * 60 * Math.PI) / 180;
+    out.push(el('line', { x1: C[0], y1: C[1], x2: C[0] + 26 * Math.cos(a), y2: C[1] + 26 * Math.sin(a), stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  }
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 7, fill: GOLD, stroke: INK, 'stroke-width': 1.5 }));
+  out.push(el('circle', { cx: 156, cy: 110, r: 7, fill: 'none', stroke: GOLD, 'stroke-width': 3 }));
+  out.push(el('line', { x1: 163, y1: 110, x2: 180, y2: 110, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  out.push(el('line', { x1: 176, y1: 110, x2: 176, y2: 117, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('vaultkey', ...out);
+};
+
+export const artStarPair = () => {
+  // ten tiles in two rows of five, two of them gold stars (the pair), the rest face down
+  const star = (cx, cy) => {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? 3.2 : 7, a = (i * 36 - 90) * Math.PI / 180;
+      pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+    }
+    return el('polygon', { points: pts.join(' '), fill: INK, stroke: INK, 'stroke-width': 1 });
+  };
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    const x = 32 + (i % 5) * 28, y = 46 + Math.floor(i / 5) * 32;
+    const isStar = i === 1 || i === 7;
+    out.push(el('rect', { x, y, width: 22, height: 26, rx: 5, fill: isStar ? GOLD : '#3b2a5e', stroke: isStar ? INK : GOLD, 'stroke-width': 2 }));
+    if (isStar) out.push(star(x + 11, y + 13));
+  }
+  return frame('starpair', ...out);
+};
+
+export const artNewHigh = () => {
+  // three dice set the high, and a fourth die waits below in a dashed outline: it is the one that must beat the high
+  const PIPS = { 2: [[-5, -5], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]], 6: [[-5, -5], [5, -5], [-5, 0], [5, 0], [-5, 5], [5, 5]] };
+  const die = (cx, cy, face, fill) => {
+    const out = [el('rect', { x: cx - 15, y: cy - 15, width: 30, height: 30, rx: 6, fill, stroke: INK, 'stroke-width': 2 })];
+    PIPS[face].forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.5, cy: cy + dy * 1.5, r: 2.5, fill: INK })));
+    return out;
+  };
+  const out = [...die(64, 56, 2, TEAL), ...die(100, 50, 5, GOLD), ...die(136, 56, 4, PINK)];
+  out.push(el('rect', { x: 84, y: 102, width: 32, height: 32, rx: 6, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+  const q = el('text', { x: 100, y: 124, 'text-anchor': 'middle', fill: '#d9c7ff', 'font-size': 20, 'font-weight': 800 });
+  q.textContent = '?';
+  out.push(q);
+  return frame('newhigh', ...out);
+};
+
+export const artPickThreeOfTen = () => {
+  // ten cells in two rows of five; three are picked and lit green, the rest stay grey
+  const picked = new Set([1, 4, 7]);
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    const x = 36 + (i % 5) * 26, y = 54 + Math.floor(i / 5) * 30;
+    out.push(el('rect', { x, y, width: 20, height: 22, rx: 5, fill: picked.has(i) ? '#22d283' : '#8a8a96', stroke: INK, 'stroke-width': 1.5 }));
+  }
+  return frame('pickthreeoften', ...out);
+};
+
+export const artTriplePick = () => {
+  // three dice all showing the chosen face, a three, with a gold ring marking that face as the pick
+  const PIPS = [[-5, -5], [0, 0], [5, 5]];
+  const die = (cx, cy) => {
+    const out = [el('rect', { x: cx - 16, y: cy - 16, width: 32, height: 32, rx: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 })];
+    PIPS.forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: cy + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [el('circle', { cx: 100, cy: 80, r: 60, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-dasharray': '4 5' })];
+  out.push(...die(66, 76), ...die(100, 76), ...die(134, 76));
+  return frame('triplepick', ...out);
+};
+
+export const artOver14 = () => {
+  // a king and a nine: values total 19, so the pair is over fourteen
+  const card = (x, rot, label, suitFill) => {
+    const r = el('rect', { x, y: 40, width: 56, height: 80, rx: 7, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2, transform: `rotate(${rot} ${x + 28} 80)` });
+    const t = el('text', { x: x + 28, y: 92, 'text-anchor': 'middle', fill: suitFill, 'font-size': 34, 'font-weight': 800, transform: `rotate(${rot} ${x + 28} 80)` });
+    t.textContent = label;
+    return [r, t];
+  };
+  const out = [...card(56, -8, 'K', '#c8102e'), ...card(96, 8, '9', INK)];
+  return frame('over14', ...out);
+};
+
+export const artMixedCoins = () => {
+  // two coins that landed differently: the left one shows heads (the ₿ mark), the right one shows tails (a plain face marked T)
+  const coin = (cx, face) => {
+    const out = [el('circle', { cx, cy: 76, r: 26, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }), el('circle', { cx, cy: 76, r: 19, fill: 'none', stroke: '#8a5a00', 'stroke-width': 2 })];
+    const t = el('text', { x: cx, y: 85, 'text-anchor': 'middle', fill: '#8a5a00', 'font-size': 24, 'font-weight': 800 });
+    t.textContent = face;
+    out.push(t);
+    return out;
+  };
+  return frame('mixedcoins', ...coin(74, '₿'), ...coin(126, 'T'));
+};
+
+export const artExactlyTwo = () => {
+  // three coins with exactly two heads: the outer two show heads (the ₿ mark), the middle one shows tails (a plain face marked T)
+  const coin = (cx, face) => {
+    const out = [el('circle', { cx, cy: 76, r: 24, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }), el('circle', { cx, cy: 76, r: 17, fill: 'none', stroke: '#8a5a00', 'stroke-width': 2 })];
+    const t = el('text', { x: cx, y: 84, 'text-anchor': 'middle', fill: '#8a5a00', 'font-size': 22, 'font-weight': 800 });
+    t.textContent = face;
+    out.push(t);
+    return out;
+  };
+  return frame('exactlytwo', ...coin(56, '₿'), ...coin(100, 'T'), ...coin(144, '₿'));
+};
+
+export const artOrbitMatch = () => {
+  // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
+  const C = [100, 76];
+  const at = (r, deg) => [C[0] + r * Math.cos((deg * Math.PI) / 180), C[1] + r * Math.sin((deg * Math.PI) / 180)];
+  const out = [];
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 50, fill: 'none', stroke: GOLD, 'stroke-width': 3 }));
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 28, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-dasharray': '4 4' }));
+  const outer = [PINK, TEAL, GOLD, SKY, PINK, TEAL];
+  outer.forEach((c, i) => { const [x, y] = at(50, i * 60 - 90); out.push(el('circle', { cx: x, cy: y, r: 8, fill: c, stroke: INK, 'stroke-width': 2 })); });
+  const inner = [TEAL, SKY, PINK, GOLD, TEAL, SKY];
+  inner.forEach((c, i) => { const [x, y] = at(28, i * 60 - 60); out.push(el('circle', { cx: x, cy: y, r: 6, fill: c, stroke: INK, 'stroke-width': 2 })); });
+  const [mx, my] = at(50, -90);
+  out.push(el('circle', { cx: mx, cy: my, r: 12, fill: 'none', stroke: '#ffffff', 'stroke-width': 2.5 }));
+  return frame('orbitmatch', ...out);
+};
+
+export const artRingEcho = () => {
+  // a ring of twelve segments in two alternating colours, with one segment lit and its two neighbours echoing it
+  const C = [100, 76], R = 52, r = 24;
+  const at = (rad, deg) => [C[0] + rad * Math.sin((deg * Math.PI) / 180), C[1] - rad * Math.cos((deg * Math.PI) / 180)];
+  const out = [];
+  for (let i = 0; i < 12; i++) {
+    const a0 = i * 30, a1 = (i + 1) * 30;
+    const [x0, y0] = at(R, a0), [x1, y1] = at(R, a1), [x2, y2] = at(r, a1), [x3, y3] = at(r, a0);
+    const lit = i === 3 ? GOLD : i === 2 || i === 4 ? '#ffe9a8' : i % 2 ? PINK : TEAL;
+    out.push(el('path', { d: `M${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 0 0 ${x3},${y3} Z`, fill: lit, stroke: INK, 'stroke-width': 1.5 }));
+  }
+  return frame('ringecho', ...out);
+};
+
+export const artTopDie = () => {
+  // three dice in a row; the highest face (a six) is lit gold, so the picture shows which die is the top one
+  const PIPS = { 2: [[-5, -5], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 6: [[-5, -5], [5, -5], [-5, 0], [5, 0], [-5, 5], [5, 5]] };
+  const die = (cx, face, fill, lit) => {
+    const out = [];
+    if (lit) out.push(el('rect', { x: cx - 21, y: 39, width: 42, height: 42, rx: 9, fill: GOLD, opacity: 0.45 }));
+    out.push(el('rect', { x: cx - 16, y: 44, width: 32, height: 32, rx: 6, fill, stroke: INK, 'stroke-width': 2 }));
+    PIPS[face].forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: 60 + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [...die(62, 2, TEAL, false), ...die(100, 6, GOLD, true), ...die(138, 4, PINK, false)];
+  return frame('topdie', ...out);
+};
+
+export const artCompassPick = () => {
+  // a four-segment compass disc with a gold needle that has landed on one direction
+  const C = [100, 76], R = 54;
+  const at = (deg, r) => [C[0] + r * Math.sin((deg * Math.PI) / 180), C[1] - r * Math.cos((deg * Math.PI) / 180)];
+  const cols = [PINK, TEAL, GOLD, '#7b3fe4'];
+  const out = [];
+  cols.forEach((c, i) => {
+    const [x0, y0] = at(i * 90, R), [x1, y1] = at((i + 1) * 90, R);
+    out.push(el('path', { d: `M${C[0]},${C[1]} L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z`, fill: c, stroke: INK, 'stroke-width': 2 }));
+  });
+  const [tx, ty] = at(35, 46), [bx1, by1] = at(35 - 90, 6), [bx2, by2] = at(35 + 90, 6);
+  out.push(el('polygon', { points: `${tx},${ty} ${C[0] + bx1 - C[0]},${by1} ${bx2},${by2}`, fill: INK, stroke: INK, 'stroke-width': 1 }));
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('compasspick', ...out);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
@@ -388,4 +616,58 @@ export const artRoundRobin = () => {
     out.push(t);
   }
   return frame('robin', ...out);
+};
+
+export const artCodeBreaker = () => {
+  // a secret row (hidden, with one peg revealed) over a guess row, with a black and a white mark beside the guess
+  const cols = [PINK, SKY, TEAL];
+  const out = [];
+  [[16, [0, 1, 2], true], [78, [0, 2, 1], false]].forEach(([y, row, hidden]) => {
+    row.forEach((c, i) => {
+      const x = 22 + i * 52;
+      out.push(el('rect', { x, y, width: 44, height: 44, rx: 10, fill: hidden && i > 0 ? '#3a2f55' : cols[c], stroke: INK, 'stroke-width': 2 }));
+      const t = el('text', { x: x + 22, y: y + 31, 'text-anchor': 'middle', fill: hidden && i > 0 ? '#bbb' : INK, 'font-size': 24, 'font-weight': 800 });
+      t.textContent = hidden && i > 0 ? '?' : String(c + 1);
+      out.push(t);
+    });
+  });
+  out.push(el('circle', { cx: 190, cy: 90, r: 9, fill: '#0c0a12', stroke: '#fff', 'stroke-width': 3 }));
+  out.push(el('circle', { cx: 190, cy: 114, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2 }));
+  return frame('code', ...out);
+};
+
+export const artMagicSquare = () => {
+  // the 3 by 3 magic square 2 7 6 / 9 5 1 / 4 3 8, the middle row and the diagonal outlined in gold
+  const grid = [2, 7, 6, 9, 5, 1, 4, 3, 8];
+  const tones = [GOLD, PEACH, TEAL, SKY, PINK, PEACH, GOLD, TEAL, SKY];
+  const out = [];
+  grid.forEach((v, i) => {
+    const x = 28 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
+    out.push(el('rect', { x, y, width: 40, height: 40, rx: 8, fill: tones[v - 1] || GOLD, stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x: x + 20, y: y + 28, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
+    t.textContent = String(v);
+    out.push(t);
+  });
+  out.push(el('rect', { x: 24, y: 56, width: 140, height: 48, rx: 12, fill: 'none', stroke: '#fff', 'stroke-width': 4 }));
+  out.push(el('line', { x1: 48, y1: 34, x2: 144, y2: 126, stroke: GOLD, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.85 }));
+  return frame('magic', ...out);
+};
+
+export const artSubsetSum = () => {
+  // six number tiles with three of them (2, 3 and 5) lit and the sum 10 above
+  const nums = [7, 2, 9, 3, 4, 5];
+  const lit = new Set([1, 3, 5]);
+  const out = [];
+  nums.forEach((v, i) => {
+    const x = 14 + i * 30, y = 70;
+    out.push(el('rect', { x, y, width: 26, height: 36, rx: 6, fill: lit.has(i) ? GOLD : [PINK, SKY, TEAL][i % 3], stroke: lit.has(i) ? '#fff' : INK, 'stroke-width': lit.has(i) ? 3.5 : 2 }));
+    const t = el('text', { x: x + 13, y: y + 25, 'text-anchor': 'middle', fill: INK, 'font-size': 18, 'font-weight': 800 });
+    t.textContent = String(v);
+    out.push(t);
+  });
+  const sum = el('text', { x: 100, y: 46, 'text-anchor': 'middle', fill: '#fff', 'font-size': 26, 'font-weight': 800 });
+  sum.textContent = '2+3+5 = 10';
+  out.push(sum);
+  [1, 3, 5].forEach((i) => out.push(el('line', { x1: 27 + i * 30, y1: 68, x2: 100, y2: 54, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' })));
+  return frame('subset', ...out);
 };
