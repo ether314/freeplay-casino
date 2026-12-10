@@ -28,7 +28,7 @@ export const artCheapestRoute = () => {
   const tone = ['#d9f5e4', '#fff0c4', '#ffd7c4'];
   const cells = [];
   tolls.forEach((t, i) => {
-    const x = 30 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 40;
+    const x = 30 + (i % 3) * 46, y = 30 + Math.floor(i / 3) * 40; // 16 units lower: the BOOSTED and NEW badges cover the old top row
     cells.push(el('rect', { x, y, width: 40, height: 34, rx: 7, fill: tone[t - 1], stroke: path.has(i) ? GOLD : 'none', 'stroke-width': 4 }));
     const text = el('text', { x: x + 20, y: y + 24, 'text-anchor': 'middle', fill: INK, 'font-size': 20, 'font-weight': 800 });
     text.textContent = String(t);
@@ -216,4 +216,20 @@ export const artSlidePuzzle = () => {
     out.push(t);
   });
   return frame('slide', ...out);
+};
+
+export const artLatinCheck = () => {
+  // a three by three grid of three symbols; the first row and the last column are complete and outlined in gold
+  const grid = [0, 1, 2, 1, 1, 0, 2, 0, 1];
+  const out = [];
+  grid.forEach((v, i) => {
+    const x = 30 + (i % 3) * 46, y = 14 + Math.floor(i / 3) * 46;
+    out.push(el('rect', { x, y, width: 40, height: 40, rx: 8, fill: [PINK, SKY, TEAL][v], stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x: x + 20, y: y + 28, 'text-anchor': 'middle', fill: INK, 'font-size': 22, 'font-weight': 800 });
+    t.textContent = String(v + 1);
+    out.push(t);
+  });
+  out.push(el('rect', { x: 26, y: 10, width: 140, height: 48, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
+  out.push(el('rect', { x: 118, y: 10, width: 48, height: 140, rx: 12, fill: 'none', stroke: GOLD, 'stroke-width': 4 }));
+  return frame('latin', ...out);
 };

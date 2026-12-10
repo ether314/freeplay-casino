@@ -6380,3 +6380,45 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Whole-lobby smoke test (`GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1`, because js/main.js reaches every route): exit 0, 342 routes with no errors. The run overlapped a merge of origin/main into the working tree; the ship's own smoke re-checks the merged tree.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the queue is empty; the next set takes a new item from the lane goal.
+
+## Set 1320 (2026-12-10): small text at 568 by 320 (measured); the chip font change tried and reverted (a trade-off)
+- Measured (`small-text.cjs --below 11 --width 568 --height 320`): 2202 text elements under 11 px across 246 of 347 routes, drawn after the game zoom. Most are chip values (8.4 to 9.6 px), the odds labels (ck-pay, 8.5 to 10.4 px) and the hints and labels (9.1 px).
+- Tried: the landscape chip font from 12 to 14 px (the 44 px chip in the 430 px band). Small text fell to 1834 elements across 222 routes. But the full 568 by 320 fold check went to 25 below: the same 24 plus blackjackboost, whose bet row moves down with the bigger numerals. Reverted (set 1321 shows the count back at the baseline).
+- Decision: keep the chip font at 12 px. A fold on the lane's main action is the lane's standing check; the legibility gain is one step short of the 11 px floor, so the trade-off is recorded: the drawn text stays 8 to 10 px on these routes, the owner's floor is not met at 568 by 320, and a person may choose otherwise (Person-only, not blocking).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1321 (2026-12-10): Nim Heaps and Pancake Sort (new in the games lane) at 568 by 320 (UI-O1320-1)
+- Before: the full 568 by 320 check listed 24 below, including the four new routes nimheaps, nimheapsboost, pancakesort and pancakesortboost (their bet line wraps to 164 px under a 96 px message; Deal ends 400 px or more down).
+- Rule UI-O1320-1 (both base classes; the boosts share them): the Tower Moves layout (UI-O1309-1): board left with Calm/Wild under it, bet panel at 90% at the top of the right column, chips at 86%, bet-line gap zero, message under the bet panel at 80% zoom, the board's picture capped at 100 px.
+- Measured after: Nim Heaps message ends at 302 px, Pancake Sort at 305 px (the first try at 85% ended Nim at 325 px, so it went to 80%). Main action on screen on all four routes at 568 by 320 and 667 by 375; sideways 0.
+- Checks: `landscape-check --viewports 568x320 --ids <four>`: 0 below. `--viewports 667x375 --ids <four>`: 0 below. `audit.cjs --widths 320,390 --ids <four>`: clean, exit 0. Full 568 by 320 run: 347 screens, 20 below, the same 20 as the baseline (set 1301), sideways 0; the four new routes are cleared.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The next set takes a new item from the lane goal.
+
+## Set 1322 (2026-12-10): full 667 by 375 run: 17 below; Star Pair and its boost (existing games) are the two new rows; fixed (UI-O1322-1)
+- Full 667 by 375 run (349 screens): 17 below, sideways 0. The 15 in set 1309 plus starpair and starpairboost. The starpair pair was 1 px under the edge (Deal 376 px at 375).
+- Also at 568 by 320 Star Pair was already below (331 px), before this set: it was not on the list in set 1321, so the 568 result changed with the games lane's merge. Recorded: the baseline is now 22 at 568, not 20, until this fix.
+- Rule UI-O1322-1 (landscape, max-height 380 px): the board and the odds row lose their 4 px top margins; the board is at 90% zoom in this band. Measured: Deal 326 px at 568 by 320 (was 331) and 368 px or less at 667 by 375 (was 376). Tried first and kept out: the odds row on one line (three pills are wider than the panel's columns, so it still wraps) and a grid of three columns (no effect).
+- Checks: landscape-check at 568 by 320 and 667 by 375 for starpair and starpairboost: 0 below, sideways 0. Phone audit at 320 and 390 for both: clean (see the audit output). Tap sizes: the board cells measure 37 px and the bet tools 29 px, the known zoom issue (recorded in set 1307), not new.
+- Trade-off recorded: the board cells go from 42 to 37 px drawn at 568 by 320 (the zoom), so the cells are a little smaller in this size.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The next set takes a new item from the lane goal; the full 568 run needs re-measuring to confirm 20 (done at the next full run).
+
+## Set 1323 (2026-12-10): full 568 by 320 run: 22 below (the baseline 20 plus Slide Puzzle and its boost, new in 9ab1a527); fixed (UI-O1323-1)
+- Full run (349 screens): 22 below, sideways 0. The two new rows are slidepuzzle and slidepuzzleboost (Deal 408 px). Star Pair is not on the list (set 1322 fixed it).
+- Rule UI-O1323-1 (base class .slidepuzzle, shared by the boost; keyed to the section class because the board class .sp-board is shared with Star Pair): the Tower Moves layout (UI-O1309-1), board left with Calm/Wild under it, bet panel at 90% at the top of the right column, chips at 86%, bet-line gap zero, message under the bet panel at 80%, the board's picture capped at 100 px.
+- Measured after: Deal and Calm/Wild on screen at 568 by 320 and 667 by 375 (sideways 0); the message ends at 302 px.
+- Checks: landscape-check at 568 by 320 and 667 by 375 for the four routes (slidepuzzle, slidepuzzleboost, starpair, starpairboost): 0 below. Phone audit at 320 and 390 for the four: clean, exit 0. Full 568 by 320 run after the change: 349 screens, 20 below, the baseline, sideways 0, no new rows.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The next set takes a new item from the lane goal.
+
+## Set 1324 (2026-12-10): full 667 by 375 run after merging main: 15 below, none new (351 screens)
+- The 15 are the known rows (the stage art of Slots and its boost, the sins group, the vault and gem stages, and Lottery), unchanged since set 1309. Sideways 0; Close out of reach 0.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The next set takes a new item from the lane goal.
+
+## Set 1326 (2026-12-10): Latin Check and Latin Check Boost at 568 by 320
+- UI-O1326-1 (app.css, end of file): at landscape max-height 430 px the bet panel takes grid row 2 of the right column at 88% zoom, the message goes to row 3 at 80% zoom, chips 86%, bet-line gap zero. Deal was at about 390 px (bet panel top 194); now the panel is 118 to 248 px at 568 by 320 and 667 by 375.
+- Checks: landscape-check 568x320 and 667x375 on the two routes: 0 below, 0 sideways; audit 320,390 clean; text-widows, focus-return clean.
+- Full 568 by 320 run before this set: 22 below (20 baseline plus the two Latin Check routes); this set should bring it to 20.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

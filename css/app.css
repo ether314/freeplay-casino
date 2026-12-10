@@ -255,6 +255,7 @@ body .game .dice-message.win, body .game .dice-message.lose { background: rgba(8
 .mini-card .ms { font-size: 34px; }
 .mini-card:nth-of-type(2) { transform: rotate(-10deg) translateX(14px); }
 .mini-card:nth-of-type(3) { transform: rotate(9deg) translateX(-14px); }
+.art-rl .mini-card:nth-of-type(2) { transform: rotate(-10deg) translateX(-6px); } /* Let It Ride: the ace's spade clears the king */
 @media (hover: hover) { .tile:hover .mini-card:nth-of-type(2) { transform: rotate(-16deg) translateX(4px); } }
 @media (hover: hover) { .tile:hover .mini-card:nth-of-type(3) { transform: rotate(15deg) translateX(-4px); } }
 .mini-chips { position: absolute; z-index: 3; right: 20%; bottom: 14px; display: flex; flex-direction: column-reverse; }
@@ -1096,6 +1097,8 @@ body .bac-zone-odds { text-wrap: balance; }
      A row with a link is 44 px tall and the link fills it, so the tap area stays in its own row (set 1576: the 15 px padding still reached past the row at 561 px). */
   .pg-page .pg-table tbody td:has(> a) { height: 44px; padding-top: 0; padding-bottom: 0; vertical-align: middle; }
   .pg-page .pg-table tbody td > a { display: block; margin: 0 -4px; padding: 13px 4px; }
+  /* set 1607: a paragraph link's 15 px tap area reaches past the 14 px gap to the next paragraph, so "Try next" (Whack-a-Gem) overlapped the achievements link at 768 by 1024 (10 px, the pair in overlap-check's json). 26 px below the paragraph keeps the two tap areas apart */
+  .pg-page p.arcade-next { margin-bottom: 26px; }
   /* UI-V9bq-5: paragraph links grow their tap area up and down only, so the box stays inside the 16px gutter */
   .pg-page p a { padding: 15px 0; margin: -15px 0; }
   .pg-page .arcade-sort { min-width: 44px; }
@@ -2498,3 +2501,45 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 
 /* UI-O1313-2: the lobby at 568 by 320 (a phone held sideways) showed a coin and a dotted frame with no name: the brand is hidden below 640 px wide, and the hero text was hidden in this size. Keep the hero's heading in the 96 px hero (26 px, one line); the eyebrow and the paragraph stay hidden to save the height. Check: the screenshot at 568 by 320 shows the title (set 1314). */
+
+/* UI-O1320-1: Nim Heaps and Pancake Sort (new in the games lane; their boosts share the base classes) at 568 by 320. Both stack a tall board and a message above the bet panel, and the bet line wraps, so Deal ends 400 px or more down (Nim Heaps: board 168 px, message 96, bet line 164; Pancake Sort: board 174, message 72). Use the Tower Moves layout (UI-O1309-1): the board on the left with the Calm/Wild row under it, the bet panel at the top of the right column at 90% with chips at 86%, bet-line gap zero, the message under the bet panel, and the board's picture capped at 100 px tall. Check: landscape-check at 568 by 320 for both routes and their boosts (set 1321). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.nimheaps, .pancakesort) { display: grid !important; grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; justify-items: stretch; }
+  body .game:is(.nimheaps, .pancakesort) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.nimheaps) > .nh-board, body .game:is(.pancakesort) > .pk-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.nimheaps) > .nh-board svg, body .game:is(.pancakesort) > .pk-board svg { max-height: 100px !important; height: 100px !important; width: auto !important; }
+  body .game:is(.nimheaps, .pancakesort) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.9; margin: 0 !important; width: auto; }
+  body .game:is(.nimheaps, .pancakesort) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; zoom: 0.8; }
+  body .game:is(.nimheaps) > .nh-risk, body .game:is(.pancakesort) > .pk-risk { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.nimheaps, .pancakesort) .chips { zoom: 0.86; }
+  body .game:is(.nimheaps, .pancakesort) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.nimheaps, .pancakesort) .bet-line > .dice-bet-tools, body .game:is(.nimheaps, .pancakesort) .bet-line > .btn.big { margin-top: 0 !important; }
+}
+
+/* UI-O1322-1: Star Pair and its boost at 667 by 375 (the full run of set 1322 had Deal 1 px under the edge: 376 px). Its board and its odds row carry 4 px top margins; in the landscape band up to 380 px high they are removed, which brings Deal to about 368 px. Check: landscape-check at 667 by 375 and 568 by 320 for both routes shows 0 below (set 1322). */
+@media (orientation: landscape) and (max-height: 380px) {
+  body .game:is(.starpair, .starpairboost) > .sp-board, body .game:is(.starpair, .starpairboost) > .ck-pays { margin-top: 0 !important; }
+  body .game:is(.starpair, .starpairboost) > .sp-board { zoom: 0.9; }
+}
+
+/* UI-O1323-1: Slide Puzzle and its boost at 568 by 320 (new in 9ab1a527; the boost shares the base class .slidepuzzle). The board (168 px) and the message (72 px) stack above the bet panel, and the bet line wraps, so Deal ends 408 px down. Use the Tower Moves layout (UI-O1309-1): the board on the left with the Calm/Wild row under it, the bet panel at the top of the right column at 90%, chips at 86%, bet-line gap zero, the message under the bet panel at 80%, and the board's picture capped at 100 px tall. The rule is keyed to the section class .slidepuzzle, because the board class .sp-board is shared with Star Pair. Check: landscape-check at 568 by 320 and 667 by 375 for both routes (set 1323). */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.slidepuzzle) { display: grid !important; grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; justify-items: stretch; }
+  body .game:is(.slidepuzzle) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.slidepuzzle) > .sp-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.slidepuzzle) > .sp-board svg { max-height: 100px !important; height: 100px !important; width: auto !important; }
+  body .game:is(.slidepuzzle) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.9; margin: 0 !important; width: auto; }
+  body .game:is(.slidepuzzle) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; zoom: 0.8; }
+  body .game:is(.slidepuzzle) > .sp-risk { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.slidepuzzle) .chips { zoom: 0.86; }
+  body .game:is(.slidepuzzle) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.slidepuzzle) .bet-line > .dice-bet-tools, body .game:is(.slidepuzzle) .bet-line > .btn.big { margin-top: 0 !important; }
+}
+
+/* UI-O1326-1: Latin Check (games lane, 43051c8d) at phone landscape. The bet panel moves to the top of the right column at 88% zoom so its Deal button sits above 320 px at 568 by 320; the message goes under it. Board and risk row stay on the left. */
+@media (orientation: landscape) and (max-height: 430px) {
+  body .game:is(.latincheck) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: auto; }
+  body .game:is(.latincheck) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; zoom: 0.8; }
+  body .game:is(.latincheck) .chips { zoom: 0.86; }
+  body .game:is(.latincheck) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+}

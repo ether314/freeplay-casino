@@ -1,6 +1,35 @@
+## UI lane: Latin Check and its boost fit a phone held sideways at 568 by 320
+
+The bet panel moves to the top of the right column with the message under it, so Deal is on the screen at 568 by 320 and 667 by 375. The board and the Calm or Wild row stay on the left.
+
+## UI lane: Slide Puzzle and its boost fit a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel on the right, with the message under it, so Deal and the Calm or Wild buttons are on the screen.
+## Art lane: the Cheapest Route tiles' grid clears the badge
+
+On the Cheapest Route and Cheapest Route Boost tiles, the grid of tolls sits a little lower, so the NEW or BOOSTED badge no longer covers its top-left corner. The tiles' text and layout are unchanged.
+
+## Games lane: new game Latin Check and Latin Check Boost
+
+A three by three grid of three symbols (the digits 1, 2 and 3, each also a shape and a colour), every cell drawn on its own. A row or a column is complete when it holds all three symbols once each; every complete line is outlined in gold, and the number of complete lines (0 to 6) pays. Six complete lines is a Latin square, 12 grids in 19,683; exactly five cannot happen. 96.0000% exact over all 19,683 grids (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for none or one complete line). The simulator counts the lines a second way and checks the 12 Latin squares, that no grid has exactly five complete lines, and the total number of complete lines (26,244).
+
+## UI lane: Nim Heaps and Pancake Sort, with their boosts, fit a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel on the right, with the message under it, so Deal and the Calm or Wild buttons are on the screen.
+## Art lane: the High-Low lobby tile shows the queen's suit
+
+On the High-Low tile, the seven no longer hides the queen's heart. The two cards sit a little further apart, and they still nearly touch. The tile's text and layout are unchanged.
+
+## UI lane: Arcade's "Try next" line has more space below it on tablets and phones
+
+The link in "Try next" (its tap area reached into the achievements line below at 768 px wide) now has 26 px below it instead of 14 px, so the two tap areas no longer overlap.
 ## Games lane: new game Slide Puzzle and Slide Puzzle Boost
 
 A two by three sliding puzzle: five numbered tiles and a blank. The game deals one of the 360 solvable arrangements at random and solves it the shortest way, sliding one tile into the blank at a time, with a running move count. The fewest moves (0 to 21) pay by band: an almost solved board and a very hard one (20 or 21 moves) are rarest and pay most. 96.0000% exact over all 360 arrangements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 8 to 15 moves). The simulator checks the move counts a second way by IDA* with the Manhattan-distance heuristic, that the solvable arrangements are exactly those with an even number of inversions, and that every solution played is legal and shortest.
+
+## Art lane: the lobby's card-fan tiles show every ace's suit
+
+On the ten card tiles that show three fanned cards (Let It Ride, Card Run, Ace First, 21 Plus Three, Three of a Color and their boosts), the ace now sits a little further left, so the king no longer hides its suit. The tiles' text and layout are unchanged.
 
 ## Games lane: new game Nim Heaps and Nim Heaps Boost
 

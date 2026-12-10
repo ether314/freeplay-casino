@@ -1,0 +1,25 @@
+/* Latin Check (games lane): a three by three grid of three symbols; every complete row and column gets a gold outline. */
+.latincheck { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.latincheck .game-head { width: 100%; }
+.lc-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.lc-svg { display: block; width: 100%; height: auto; }
+.lc-cell rect { stroke: #1b1230; stroke-width: 2.5; }
+.lc-glyph { fill: #1b1230; font-size: 21px; font-weight: 800; }
+.lc-num { fill: #1b1230; font-family: var(--display); font-size: 30px; font-weight: 800; }
+.lc-empty { fill: rgba(255, 255, 255, 0.05); stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 5; }
+.lc-line { fill: none; stroke: #f2c75c; stroke-width: 4; }
+.lc-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
+.lc-risk { display: flex; gap: 8px; justify-content: center; }
+.lc-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.lc-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.lc-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .latincheck { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .latincheck .game-head { grid-column: 1 / -1; }
+  .latincheck .lc-board { grid-column: 1; grid-row: 2 / span 3; }
+  .latincheck .lc-svg { max-height: 190px; }
+  .latincheck .dice-message, .latincheck .bj-panel, .latincheck .hint { grid-column: 2; width: 100%; margin: 0; }
+  .latincheck .hint { display: none; }
+  .latincheck .lc-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .latincheck .bj-panel { gap: 6px; }
+}

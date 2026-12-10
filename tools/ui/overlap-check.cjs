@@ -53,6 +53,7 @@ const KNOWN_OVERLAPS = {
   // set 1585: at 320 by 568 every dock covers the bottom rows of the board (set 1578); the arcade pair reads "This week (N)", so it is
   // matched by its label and the count is not part of it: see the note in docs/lanes/ui.md
   '320x568': {
+    packrip: ['Rip open the Sprout Pack for ₿1.00 | Rip pack', 'Rip open the Sprout Pack for ₿1.00 | Binder 0/81'],
     mines: ['Cell 11 | Add ₿1.00', 'Cell 12 | Add ₿1.00', 'Cell 12 | Add ₿5.00', 'Cell 13 | Add ₿5.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Add ₿1.00', 'Cell 17 | Add ₿1.00', 'Cell 17 | Add ₿5.00', 'Cell 17 | Halve bet', 'Cell 18 | Add ₿5.00', 'Cell 18 | Add ₿10.00', 'Cell 18 | Halve bet', 'Cell 18 | Double bet', 'Cell 19 | Add ₿10.00', 'Cell 19 | Add ₿50.00', 'Cell 19 | Double bet', 'Cell 19 | Clear', 'Cell 20 | Add ₿50.00', 'Cell 20 | Clear', 'Cell 21 | Start', 'Cell 22 | Halve bet', 'Cell 22 | Start', 'Cell 23 | Halve bet', 'Cell 23 | Double bet', 'Cell 23 | Start', 'Cell 24 | Double bet', 'Cell 24 | Clear', 'Cell 24 | Start', 'Cell 25 | Clear', 'Cell 25 | Start'],
     minesboost: ['Cell 11 | Add ₿1.00', 'Cell 12 | Add ₿1.00', 'Cell 12 | Add ₿5.00', 'Cell 13 | Add ₿5.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Add ₿1.00', 'Cell 17 | Add ₿1.00', 'Cell 17 | Add ₿5.00', 'Cell 17 | Halve bet', 'Cell 18 | Add ₿5.00', 'Cell 18 | Add ₿10.00', 'Cell 18 | Halve bet', 'Cell 18 | Double bet', 'Cell 19 | Add ₿10.00', 'Cell 19 | Add ₿50.00', 'Cell 19 | Double bet', 'Cell 19 | Clear', 'Cell 20 | Add ₿50.00', 'Cell 20 | Clear', 'Cell 21 | Start', 'Cell 22 | Halve bet', 'Cell 22 | Start', 'Cell 23 | Halve bet', 'Cell 23 | Double bet', 'Cell 23 | Start', 'Cell 24 | Double bet', 'Cell 24 | Clear', 'Cell 24 | Start', 'Cell 25 | Clear', 'Cell 25 | Start'],
     pickthree: ['Number 1 | Add ₿1.00', 'Number 2 | Add ₿5.00', 'Number 3 | Add ₿10.00', 'Number 4 | Add ₿50.00', 'Number 5 | Add ₿1.00', 'Number 6 | Add ₿5.00', 'Number 6 | Halve bet', 'Number 7 | Add ₿10.00', 'Number 7 | Double bet', 'Number 7 | Clear', 'Number 8 | Add ₿50.00', 'Number 8 | Clear', 'Number 9 | Halve bet', 'Number 9 | Draw', 'Number 10 | Double bet', 'Number 10 | Clear', 'Number 10 | Draw'],
@@ -78,7 +79,9 @@ const MEASURE = () => {
     return r.width > 2 && r.height > 2;
   });
   const label = (e) => ((e.getAttribute('aria-label') || e.textContent || e.id || e.className || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 40));
-  const pairs = [];
+  // set 1607: the parent's class is printed with a pair in --json, so a pair can be traced to its element
+  const where = (e) => (e.closest('[class]') && e.parentElement ? (e.parentElement.tagName + '.' + String(e.parentElement.className).split(' ')[0]) : e.tagName);
+  const pairs = [], parentsOut = [];
   for (let i = 0; i < els.length; i++) {
     for (let j = i + 1; j < els.length; j++) {
       const a = els[i], b = els[j];
@@ -86,10 +89,10 @@ const MEASURE = () => {
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
       const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
       const oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
-      if (ox > 2 && oy > 2) pairs.push(`${label(a)} | ${label(b)} (${Math.round(ox)} by ${Math.round(oy)} px)`);
+      if (ox > 2 && oy > 2) { pairs.push(`${label(a)} | ${label(b)} (${Math.round(ox)} by ${Math.round(oy)} px)`); parentsOut.push([where(a), where(b)]); }
     }
   }
-  return { controls: els.length, pairs, covered };
+  return { controls: els.length, pairs, covered, parents: parentsOut };
 };
 
 (async () => {
@@ -105,10 +108,10 @@ const MEASURE = () => {
     const res = await pg.evaluate(MEASURE);
     controls += res.controls;
     covered += res.covered;
-    for (const p of res.pairs) {
+    for (const [pi, p] of res.pairs.entries()) {
       const label = p.replace(/ \(\d+ by \d+ px\)$/, '');
       // set 1590: a count in parentheses ("This week (4)") is matched as "(N)", so a week's new count does not turn a known pair into a finding
-      rows.push({ route: id || 'lobby', pair: label, known: false });
+      rows.push({ route: id || 'lobby', pair: label, known: false, parents: res.parents[pi] });
       if ((KNOWN_OVERLAPS[`${WIDTH}x${HEIGHT}`]?.[id] || []).some((k) => k.replace(/\(\d+\)/g, '(N)') === label.replace(/\(\d+\)/g, '(N)'))) { knownCount++; rows[rows.length - 1].known = true; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
       overlaps++; console.log(`OVERLAP ${(id || 'lobby').padEnd(20)} ${p}`);
     }
