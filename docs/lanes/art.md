@@ -15352,6 +15352,51 @@ NEXT (queue 83, written 2026-12-10): (a) the 2x read of the plain Lucky Five til
 - (b) Next: queue 83 (b), Pick Three of Ten Boost and Gap Fill Boost.
 
 NEXT (queue 83 b, written 2026-12-10): the 2x reads of Pick Three of Ten Boost and Gap Fill Boost.
+- (b) DONE, no change (2026-12-10), two tiles read at 2x: Pick Three of Ten Boost ("Pick three of ten · two match pays": ten cells, three picked, badge clear), Gap Fill (plain; the boost shares it: "Three numbers from 1 to 9": three numbers among nine slots). Both match.
+- (c) Not needed.
+
+QUEUE 84 (written 2026-12-10, each item names its check):
+- (a) 2x reads of the boost tiles whose copy names a shape or count and that the earlier rounds did not read: Dice Climb Boost, Sum to Ten Boost. Check: each read recorded here; a count mismatch fixed with its check.
+- (b) 2x reads of Latin Check Boost and Subset Sum Boost (done: queue 79 b; skip), Cheapest Route Boost ("route" shape). Check: as (a).
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` and `--width 320` after each fix. Check: exit 0 at both.
+
+NEXT (queue 84, written 2026-12-10): (a) the 2x reads of Dice Climb Boost and Sum to Ten Boost.
+- (a) DONE, no change (2026-12-10), two tiles read at 2x: Dice Climb Boost ("pick safe rolls": a dice ring with four dice; the copy names no count, and the earlier recorded decision keeps the dice faces), Sum to Ten Boost ("roll until 10": the same dice ring; no count in the copy). The badge is clear of the ring in both.
+- (b) Next: queue 84 (b), Latin Check Boost and Cheapest Route Boost.
+
+NEXT (queue 84 b, written 2026-12-10): the 2x reads of Latin Check Boost and Cheapest Route Boost.
+- (b) DONE, no change (2026-12-10), two tiles read at 2x: Latin Check Boost ("a 3 by 3 grid of three symbols"; the badge clears the top row), Cheapest Route ("A grid of tolls": a 3 by 3 grid of tolls with the cheapest route outlined; the boost shares its picture pattern). Both match.
+- (c) Not needed.
+
+QUEUE 85 (written 2026-12-10, each item names its check):
+- (a) Re-read the three art tiles changed this session at 2x (Ladder Climb, Tide Pools Boost, Magic Square Boost) in one pass, to confirm no later merge reverted a fix. Check: each read matches its changelog line; a reverted fix is re-applied with its check.
+- (b) Run `node tools/assets/badge-overlap.cjs` at 390 and 320 px and record the result. Check: exit 0 at both.
+- (c) Standing: `node tools/ui/audit.cjs --ids tidepoolsboost,magicsquareboost,ladderclimbboost,subsetsumboost,lucky5boost --widths 320,390` (the five boosts changed this session). Check: exit 0, recorded here.
+
+NEXT (queue 85, written 2026-12-10): (a) the 2x re-read of the three changed tiles.
+- (a) DONE (2026-12-10), the three changed tiles re-read at 2x on the current tree: Magic Square Boost (the grid clears the BOOSTED pill; the top-left cell is about 3 px right of the pill's edge, tight but not overlapping), Tide Pools Boost (the badge clears the grid), Ladder Climb (six levels of rungs, the marker path on its rungs). No fix reverted.
+- (b) DONE: `badge-overlap.cjs` exit 0 at 390 and 320 px.
+- (c) DONE: `audit.cjs --ids tidepoolsboost,magicsquareboost,ladderclimbboost,subsetsumboost,lucky5boost --widths 320,390` exit 0.
+
+QUEUE 86 (written 2026-12-10, each item names its check). Vision list (from the lane goal, for the boost pictures that are still unread):
+- (a) 2x reads of Mirror Run Boost and Chain Reaction Boost (same pictures as their plain tiles, read in queue 73; the badge is the only thing to check). Check: the badge clears each picture; recorded here.
+- (b) 2x reads of Gear Train Boost and Room Booking Boost (queue 74 read the plain tiles). Check: as (a).
+- (c) Vision: a phone-width (320 px) read of the three tallest pictures (the Dial Spread faces, the Balance Beam, the Bracket tree) to confirm they fit their tiles at 320. Check: each read recorded here; a clipped shape fixed with its check.
+
+NEXT (queue 86, written 2026-12-10): (a) the badge check on Mirror Run Boost and Chain Reaction Boost.
+- (a) DONE, no change (2026-12-10): Mirror Run Boost ("seven symbols in a row": seven symbols; the badge clears them) and Chain Reaction Boost ("eight colored cells": eight cells, the popping run; the badge clears them).
+- (b) DONE, no change (2026-12-10): Gear Train Boost ("three meshed gears": three gears; the badge clears them), Room Booking Boost ("five bookings and rooms": five blocks; the top-left block clears the pill by about 5 px).
+- (c) Next: queue 86 (c), the 320 px read of the three tallest pictures.
+
+NEXT (queue 86 c, written 2026-12-10): the 320 px read of Dial Spread, Balance Beam and Bracket.
+- (c) DONE, no change (2026-12-10), at 320 by 568 (`lc`-style copy of the capture script, scratchpad `lobby/tile320.cjs`): Dial Spread (three dials in the picture), Balance Beam (six chips, the beam inside the picture), Bracket (eight leaves inside the picture). None clipped.
+
+QUEUE 87 (written 2026-12-10, each item names its check):
+- (a) 320 px reads of the four tallest boost pictures with the BOOSTED badge (Tide Pools Boost, Magic Square Boost, Subset Sum Boost, Ladder Climb Boost). Check: each read recorded here; a clipped shape or a badge overlap at 320 fixed with its check.
+- (b) Make the 320 px badge screen part of the notes' standing check: run `node tools/assets/badge-overlap.cjs --width 320` after every fix. Check: exit 0, recorded here.
+- (c) Vision: the Dice Climb picture's dice faces (queue 84 a kept them); re-read them at 2x and decide whether a face shows 1 or 2 pips; if none, add one die showing a 1 in the picture. Check: a 2x read with a 1 or 2 face visible; audit exit 0 on dicecllimb and dicecllimbboost.
+
+NEXT (queue 87, written 2026-12-10): (a) the 320 px reads of the four tall boost pictures.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
