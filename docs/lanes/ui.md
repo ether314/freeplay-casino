@@ -51722,3 +51722,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - No game or shared file changed in this set. Checks only (the file read).
 - Queue (open): 1929 and 1930 as written in set 1565; 1928 is open and waits for the measurement path above.
 - Start: queue item 1929.
+
+## Set 1567 (item 1929 checked: the Calm or Wild requests are unanswered)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1929: `docs/lanes/cross-lane.md` holds the ui lane's requests for the Cycle Count row (queue 1674, set 1466), the Color Runs row (queue 1718, set 1483), and the Switch Grid risk row (ui-odd, set 1248). No games-lane reply is logged in the file. The games-lane commits since (`9f6a9dee`, `e04b0569`, `c8ac47af`, `191b3e52`) did not change the stage layout, so the 360 by 740 and 320 by 568 folds are unchanged.
+- Decision (kind 2): the stage layout is the games lane's. The ui lane does not reflow it without a measured plan, and the 44 px minimum tap target on `.cc-riskbtn` rules out shrinking the row to fit. The requests stay open in the cross-lane log; this lane will re-check at its next pass over those routes.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): 1930 (keno landscape, the parked item) and 1928 (the sixsymbols measurement, open).
+  1930. Vision: the keno landscape item (queue 1343, parked under Blocked). Check: a measured landscape run at 844 by 390 on keno, with the bet-row overlap either fixed or recorded with its figures.
+- Start: queue item 1930.
