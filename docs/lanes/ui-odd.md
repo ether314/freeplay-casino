@@ -6896,3 +6896,9 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1377 (2026-12-10): Pack Rip's rack overlap measured in a screenshot; parked in Blocked, not a column rule
 - Screenshot at 568 by 320: the set chips overlap the tier cards and the hint, a visible collision, not only a box overlap. Recorded in Blocked with the cause and the next step. No change shipped in this set.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1378 (2026-12-10): Pack Rip's rack, attempt 1 (a single row of chips in the flow): tried, rejected, reverted
+- Measured: the stage is 143 px tall (223 to 366); the rack is 232 px tall, centred on it (178 to 410).
+- Attempt: in the short landscape band, the rack becomes a single centred row in the flow (chips wrap to two rows of five and six). Overlap-check at 568 by 320: 0 pairs. But the pack picture moved to the left edge and the "Swipe across to tear" hint is cut off in the screenshot: the pack is absolutely placed inside the stage, so the change moved it. A visible regression, rejected. Reverted (no CSS from this set ships).
+- Status: Blocked item stays open (kind 1, games-lane file). Attempt 2 is the next step (set 1379): keep the rack absolutely placed, and shorten its height in the band by putting the five chips of each side in two columns of three, which fits the 143 px stage. Check: overlap-check 0 pairs at 568 by 320 and 667 by 375; screenshot with the pack centred; audit at 320 and 390 clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
