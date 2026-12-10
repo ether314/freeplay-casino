@@ -1,0 +1,83 @@
+// Checks that no two visible controls on a route overlap. For each route it takes every visible
+// button, link, input, select and textarea (and any [role=button]), measures its box, and reports each
+// pair of controls whose boxes intersect by more than 2 px in both directions. A control inside another
+// control (a button in a link, say) is not a pair; neither is a control and a label it is named by.
+//
+// Usage: node tools/ui/overlap-check.cjs [--ids a,b] [--width 844] [--height 390]
+//   --ids     limits the run to those routes ('lobby' is the empty route); without it, every route
+//   --width   and --height set the viewport (default 390 by 844, a phone held upright)
+// Prints one OVERLAP row per pair and a summary line. Exits 1 when any pair overlaps, 0 otherwise.
+// Added in set 1569 of the ui lane: the landscape check measures sideways scroll and reach, not overlap,
+// so it could not see the keno bet row described in the Blocked item (queue 1343).
+const http = require('http'), fs = require('fs'), path = require('path');
+const { execFileSync } = require('child_process');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '../..');
+const arg = (name, def) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : def);
+const WIDTH = Number(arg('--width', 390));
+const HEIGHT = Number(arg('--height', 844));
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
+const srv = http.createServer((q, r) => {
+  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
+  if (p.endsWith('/')) p += 'index.html';
+  fs.readFile(p, (e, d) => {
+    if (e) { r.writeHead(404); r.end(); return; }
+    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
+    r.end(d);
+  });
+});
+const ids = process.argv.includes('--ids')
+  ? process.argv[process.argv.indexOf('--ids') + 1].split(',').map((s) => (s.trim() === 'lobby' ? '' : s.trim())).filter((s, i, a) => a.indexOf(s) === i)
+  : [''].concat(execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), 'list'], { cwd: ROOT, encoding: 'utf8' })
+    .split('\n').map((s) => s.trim()).filter(Boolean));
+
+// Runs in the page: the visible controls with their boxes, then every overlapping pair that is not nested.
+const MEASURE = () => {
+  const sel = 'button, a[href], input, select, textarea, [role="button"]';
+  // An open modal, a Bw splash, or an arcade intro card (.mg-overlay, inset over its stage) covers the page: the controls behind it cannot be tapped, so only the topmost overlay's controls are measured.
+  const overlays = [...document.querySelectorAll('.modal-backdrop, .bw, dialog[open], .mg-overlay:not([hidden])')].filter((o) => getComputedStyle(o).display !== 'none');
+  const top = overlays.length ? overlays[overlays.length - 1] : null;
+  let covered = 0;
+  const els = [...document.querySelectorAll(sel)].filter((e) => {
+    if (top && !top.contains(e)) { covered++; return false; }
+    if (e.offsetParent === null && getComputedStyle(e).position !== 'fixed') return false;
+    const cs = getComputedStyle(e);
+    if (cs.visibility === 'hidden' || cs.display === 'none') return false;
+    const r = e.getBoundingClientRect();
+    return r.width > 2 && r.height > 2;
+  });
+  const label = (e) => ((e.getAttribute('aria-label') || e.textContent || e.id || e.className || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 40));
+  const pairs = [];
+  for (let i = 0; i < els.length; i++) {
+    for (let j = i + 1; j < els.length; j++) {
+      const a = els[i], b = els[j];
+      if (a.contains(b) || b.contains(a)) continue;
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+      const oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+      if (ox > 2 && oy > 2) pairs.push(`${label(a)} | ${label(b)} (${Math.round(ox)} by ${Math.round(oy)} px)`);
+    }
+  }
+  return { controls: els.length, pairs, covered };
+};
+
+(async () => {
+  await new Promise((ok) => srv.listen(0, ok));
+  const port = srv.address().port;
+  const b = await chromium.launch();
+  const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
+  let overlaps = 0, controls = 0, covered = 0;
+  for (const id of ids) {
+    await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
+    await pg.waitForTimeout(1200);
+    const res = await pg.evaluate(MEASURE);
+    controls += res.controls;
+    covered += res.covered;
+    for (const p of res.pairs) { overlaps++; console.log(`OVERLAP ${(id || 'lobby').padEnd(20)} ${p}`); }
+  }
+  await b.close();
+  srv.close();
+  console.log(`overlap-check: ${ids.length} routes at ${WIDTH} by ${HEIGHT} px; controls measured ${controls}; behind an open modal, skipped ${covered}; overlapping pairs ${overlaps}`);
+  process.exit(overlaps ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(2); });

@@ -61,8 +61,21 @@ light = nd.new('ShaderNodeEmission')
 light.inputs['Color'].default_value = (0.55, 1.0, 0.92, 1.0)
 light.inputs['Strength'].default_value = 0.22
 mix = nd.new('ShaderNodeMixShader')
-nt.links.new(texc.outputs['Object'], vor.inputs['Vector'])
-nt.links.new(texc.outputs['Object'], vor2.inputs['Vector'])
+# warp the cell coordinates with a noise field, so the caustic edges wander like light on water, not a net
+noise = nd.new('ShaderNodeTexNoise')
+noise.inputs['Scale'].default_value = 2.5
+noise.inputs['Detail'].default_value = 3.0
+scale_v = nd.new('ShaderNodeVectorMath')
+scale_v.operation = 'SCALE'
+scale_v.inputs['Scale'].default_value = 0.35
+warp = nd.new('ShaderNodeVectorMath')
+warp.operation = 'ADD'
+nt.links.new(texc.outputs['Object'], noise.inputs['Vector'])
+nt.links.new(noise.outputs['Color'], scale_v.inputs[0])
+nt.links.new(texc.outputs['Object'], warp.inputs[0])
+nt.links.new(scale_v.outputs['Vector'], warp.inputs[1])
+nt.links.new(warp.outputs['Vector'], vor.inputs['Vector'])
+nt.links.new(warp.outputs['Vector'], vor2.inputs['Vector'])
 nt.links.new(vor2.outputs['Distance'], edge.inputs[0])
 nt.links.new(vor.outputs['Distance'], edge.inputs[1])
 nt.links.new(edge.outputs['Value'], ramp.inputs['Fac'])
