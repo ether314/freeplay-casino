@@ -53722,3 +53722,9 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. DONE: the search placeholder fits its field at 412 by 915.
 - Set 1811 closed. Next: set 1812, the Jump button's own check at the widths between 390 and 560 (where the 940 px band now applies), then a Vision list from the lobby's hero at 412 by 915.
 
+## Set 1812: the Jump button's band and the hero at 412 by 915 (queue)
+1. (open) The "Jump to the games" button is visible at the edges of its band: 430 by 932 (a large phone, inside 560 by 940) and 560 by 940 (the band's corner), and hidden at 561 by 900 (wider than 560). Check: a probe reads `display` of `.jump-floor` at each of the three sizes (expect flex, flex, none).
+2. (open) The button's tap height stays at least 44 px at 412 by 915 (its rule sets min-height 44). Check: the probe reads its rect height at 412 by 915 (expect 44 or more).
+3. (open) The hero's subtitle line at 412 by 915 does not clip (`clip-scan --width 412 --height 915 --ids lobby`, exit 0; already clean in set 1811 item 4, so this item re-reads the hero by screenshot). Check: `shots --ids lobby --widths 412` read by eye.
+- Queue status: three items written with checks. Next: item 1, the band edges.
+
