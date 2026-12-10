@@ -1041,3 +1041,13 @@ export const artBridgeHands = () => {
   });
   return frame('hand', ...out);
 };
+
+export const artRopeKnots = () => {
+  // a closed loop of rope with a knot, and a small loop beside it
+  const out = [];
+  out.push(el('ellipse', { cx: 72, cy: 70, rx: 46, ry: 32, fill: 'none', stroke: GOLD, 'stroke-width': 8 }));
+  out.push(el('ellipse', { cx: 150, cy: 78, rx: 20, ry: 16, fill: 'none', stroke: TEAL, 'stroke-width': 7 }));
+  out.push(el('circle', { cx: 118, cy: 70, r: 9, fill: PINK, stroke: INK, 'stroke-width': 3 }));
+  out.push(el('circle', { cx: 72, cy: 38, r: 7, fill: SKY, stroke: INK, 'stroke-width': 3 }));
+  return frame('rope', ...out);
+};
