@@ -2103,7 +2103,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 
 /* UI-O1258-2: the same band at 568 by 320, after the full-width bet panel: the bet line and its Deal button sit in a little less room, the chip row is drawn at 80%, the pay pills at 80%, and the dice and ladder pictures at 80%. Each is a child of the game, so the rule reaches only these routes. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bj-panel > .chips { zoom: 1; }
   body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bet-line { row-gap: 2px; column-gap: 8px; }
   body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
   body .game:is(.diceduel, .diceduelboost, .overunder, .overunderboost) .ck-pays { zoom: 0.8; }
