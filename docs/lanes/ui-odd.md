@@ -8549,6 +8549,17 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Tap sizes and tap gaps at 375 by 667 on the same 17 routes (tap-size.cjs and tap-gap.cjs). Check: the counts recorded; a fix only if a control is under 24 px.
 3. Small text at 375 by 667 (small-text.cjs --width 375 --height 667 --below 11). Check: the classes that account for it recorded; any fix only where it is a control's label.
 
+## Set 1484 (2026-12-10): the 375 by 667 queue, all three clean
+- Item 1, audit.cjs --widths 375 on the 17 card and Lottery routes: clean (17 screens and the lobby).
+- Item 2, tap-size and tap-gap at 375 by 667: 260 pointer targets, 0 under 44 px; 0 tap-gap pairs under 8 px on 17 routes.
+- Item 3, small-text at 375 by 667 under 11 px: 0 text elements on 17 routes.
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1485 (three checks, each with its tool; start item 1 next)
+1. Overlap census at 375 by 667 on the 17 card and Lottery routes (overlap-check.cjs --width 375 --height 667). Check: 0 overlapping pairs.
+2. Lobby tile clip at 375 by 667 (clip-scan.cjs --width 375 --height 667 --ids lobby). Check: clip count 0.
+3. Focus return at 375 by 667 on the Paytable of Weighing Scale and Lottery (focus-return.cjs --width 375 --height 667 --ids weighingscale,lottery). Check: focus not returned 0.
+
 ## Vision list (refreshed after set 1483, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
