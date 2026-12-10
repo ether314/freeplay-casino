@@ -58,6 +58,30 @@ const check = (ok, msg) => { console.log((ok ? 'ok: ' : 'FAIL: ') + msg); if (!o
   };
   check((await tear('dawnpetal')) > 0, 'tearing a Dawnpetal pack throws petals');
   check((await tear('glowfen')) === 0, 'tearing a Glowfen pack throws fireflies, not petals');
+  // end to end: with the draw stubbed to the top of every slot's weights (a Prism pack: three Epics, a Legend, a Mythic), the first card shakes, and while it shakes the set's shapes are painted
+  {
+    const pg = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+    pg.on('pageerror', (e) => errs.push(e.message));
+    await pg.addInitScript(() => {
+      crypto.getRandomValues = (b) => { b[0] = 4294959999; return b; }; // % 10000 = 9999: the last weight of every slot
+      window.__n = 0; const o = CanvasRenderingContext2D.prototype.ellipse; CanvasRenderingContext2D.prototype.ellipse = function (...a) { window.__n++; return o.apply(this, a); };
+    });
+    await pg.goto(base + '#/packrip', { waitUntil: 'load' });
+    await pg.waitForSelector('.pr-setchip');
+    await pg.locator('.pr-setchip[data-set="dawnpetal"]').click();
+    await pg.getByRole('radio', { name: /Prism/ }).click();
+    await pg.waitForTimeout(300);
+    await pg.locator('.btn-primary.big').first().click(); // Rip pack
+    await pg.waitForSelector('.pr-card', { timeout: 8000 });
+    let idle = -1; // wait for the tear's petals to finish (the ellipse count stops growing)
+    for (let t = 0; t < 40; t++) { const n = await pg.evaluate(() => window.__n); if (n === idle) break; idle = n; await pg.waitForTimeout(400); }
+    await pg.locator('.btn-primary.big').first().click(); // Flip
+    await pg.waitForSelector('.pr-card.charging', { timeout: 3000 }).then(() => check(true, 'a stubbed top-rarity card shakes before it turns'), () => check(false, 'a stubbed top-rarity card shakes before it turns'));
+    await pg.waitForTimeout(700);
+    const during = (await pg.evaluate(() => window.__n)) - idle;
+    check(during > 0, `while the card shakes the set's shapes are painted (${during} petal draws)`);
+    await pg.context().close();
+  }
   check(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
   await browser.close(); srv.close();
   process.exit(failed ? 1 : 0);
