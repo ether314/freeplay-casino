@@ -52423,3 +52423,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Landscape Pack Rip at 844 by 390 (scroll 300), read by eye: the rack and card, the Rip button in view.
 5. Record the Dice-family and stat-strip results in the notes and close set 1693 and 1694 with one line each.
 - Queue status (set 1694): none done. Start: item 1.
+- set 1694 item 1 (Dice Run at 844 by 390): screenshot taken in set 1693 (dicerun-844-s300.png), NOT read yet. Open.
+- set 1694 item 2 (stat-strip routes): the grep `MULTIPLIER|WIN CHANCE` in js/games finds three files: dice.js, mines.js, multiplierduo.js. Per-route landscape shots not yet taken. Open; the list is the deliverable.
+- set 1694 item 3 (Dice Race tap targets at 390): `audit.cjs --ids dicerace --widths 390`: clean, exit 0. Pass.
+- set 1694 item 4 (Pack Rip at 844 by 390, scroll 300, read by eye): the Rip pack and Binder in view below the top bar; the rack labels sit beside the slots. Pass.
+- set 1694 item 5: open items (1 and 2) carried into set 1695.
+
+## Set 1695 (written when set 1694 closed; each item names its check)
+1. Read Dice Run (dicerun-844-s300.png) by eye: the bet row and Roll in view below the top bar.
+2. Take `shots --ids dice,mines,multiplierduo --widths 844 --height 390 --scroll 300` and read each: record whether any stat text (MULTIPLIER, WIN CHANCE, PROFIT ON WIN) is hidden by the pinned bet dock. Record the result per route; no change unless a stat is hidden for good (not only while scrolled).
+3. If a route's stat is hidden for good at 844 by 390 (the dock covers it at the page end too): find its landscape rule (the family at css/app.css lines 452 to 466) and fix the smallest thing; check the same shot, `landscape-check --viewports 844x390 --ids <route>`, and `overlap-check`.
+4. Vision: check the Mines landscape dock (844 by 390, scroll 300) read by eye, since mines.js is in the stat-strip list.
+5. Close set 1694 and 1695 with one line each in the notes and a CHANGELOG line for any fix.
+- Queue status (set 1695): none done. Start: item 1.
