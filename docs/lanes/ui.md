@@ -51486,3 +51486,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1900. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1901. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1899.
+
+## Set 1544 (items 1899 to 1901 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1899: `audit.cjs --ids echo,strike,lockpick,dig,memory,progress --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1900: `text-widows.cjs --widths 533` on the same six: 765 measured (the count is higher because `progress` is in the group and its "Your numbers" page carries more paragraphs), 0 one-word last lines, exit 0.
+- Item 1901: `dot-start.cjs --widths 533` on the same six: 5 screens (one of the six has no dot-start target on its screen; the tool counts only screens it can measure), 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after progress in `audit.cjs list`:
+  1902. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1903. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1904. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1902.

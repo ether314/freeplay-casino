@@ -6033,3 +6033,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (4 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Pick Box (383): measure with the same layout (set 1265 found its boxes need the full width; test the bet panel on the right with the boxes on the left at their own width before giving up).
+
+## Set 1285 (2026-12-10): Pick Box (383): the 3 by 2 box grid tried and reverted (structural stays)
+- Measured (stack.cjs): the six boxes sit in one row across the full width (pb-grid, top 114, 100 px), then the message (24 px) and the pays (30 px), so the bet panel starts at 273 px and Deal ends at 383 px.
+- Tried: the boxes in a 3 by 2 grid in a 232 px left column, the bet panel at the top of the right column. The purple frame (the pick grid's own panel) stayed full width, so the boxes overlapped the bet panel and its chips (screenshot pb1285.png). Reverted; css/app.css unchanged.
+- Structural: the pick grid draws its own full-width frame, so a column split needs a change to the frame in pickbox.js or its CSS, which is the games lane's. Logged for the games lane in cross-lane notes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision item 1 (the stage rule) or a fresh set of Vision items, written into this file from the lane goal.

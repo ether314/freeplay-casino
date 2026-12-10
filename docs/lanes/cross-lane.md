@@ -984,3 +984,5 @@ Format: `date | lane | files | item unblocked | commit`
 2026-12-10 | art | `css/scene.css` lines 196 and 212: the Stack tower backdrop (`.art.art-stack` lobby tile and the stack minigame stage) now uses `image-set` of `assets/bg-stack-1200.webp` (1x) and `assets/bg-stack-2400.webp` (2x), rendered in Blender (tools/assets/stack-backdrop.py) instead of `assets/bg-stack.svg`. The SVG is unreferenced now; `tools/assets/backdrops.py` still writes it.
 
 - Set 1284 (ui-odd, 2026-12-10): Zigzag now has Deal on screen at 568x320 (CSS only, UI-O1284-1), with the Calm/Wild row (zz-risk) under the bet panel, partly below the fold, and the message under the board. The same trade-off as Switch Grid (set 1283).
+
+- Set 1285 (ui-odd, 2026-12-10): Pick Box stays below the fold at 568x320. Its pick grid draws one full-width frame, so the bet panel cannot sit beside the boxes without a change to pickbox.js or its CSS (games lane). No CSS change shipped.
