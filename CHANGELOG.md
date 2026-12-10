@@ -27,6 +27,10 @@ On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem 
 ## Games lane: new game Bridge Hands and Bridge Hands Boost
 
 Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
+## UI lane: Mines on a phone held sideways has a larger grid and its bet dock beside it
+
+On 667 by 375 and 844 by 390 the Mines grid was 28 px wide, so its cells were 14 px and the bet dock sat over it. The grid is 20 to 23 px cells now, the message and bet dock sit in the right-hand column, and Start stays in view. At 568 by 320 the screen keeps its previous layout. The rules are at the end of `css/app.css`.
+
 ## UI lane: roulette's bet chips are 44 px with wider gaps, and Gem Dig's grid has wider gaps, on a 320 px phone
 
 On a 320 by 568 phone the roulette bet chips were 40 px and sat 6 px apart; they are 44 px with 8 px between them, and the Gem Dig cells sit 8 px apart too. Rules are at the end of `css/app.css`.
