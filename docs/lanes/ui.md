@@ -51983,3 +51983,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1644): items 4 and 5 done. Items 1 to 3 remain. Start: item 3 (arcade audit at 320).
 - set 1645 (queue 3 of set 1643): `audit --ids arcade --widths 320`: clean, exit 0.
 - Queue status (set 1645): item 3 done. Items 1 (the title markup for 20 routes, read from source) and 2 (the lobby title limit, the recorded section 104) remain. Start: item 2.
+- set 1646 (queue 2 of set 1643): `text-widows --ids lobby --widths 320`: 1,440 paragraphs and titles measured, 0 one-word last lines (the three-word tile titles are wrapped by the `nbsp` rule of set 1406 and the recorded section 104 limit does not show as a one-word line here).
+- Queue status (set 1646): items 2, 3, 4 and 5 of set 1643 done. Item 1 (the title markup of the 20 routes) remains. Start: item 1.
