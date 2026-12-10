@@ -34,6 +34,14 @@
     (flg 1.0 c1)
     (flg 0.5 c2)))
 
+;; round 53 (Glasshouse): a fern frond of length `len` and width `w` pointing along angle `a` (its tip on the outer end), centered on (x, y): the whole frond in c1 and a smaller one inside it in c2
+(define (back-frond image layer x y a len w c1 c2)
+  (let* ((ca (cos a)) (sa (sin a)) (k (* len 0.5)))
+    (define (pt p s) (let ((u (* (car p) k s)) (v (* (cadr p) w 0.5 s))) (list (+ x (* u ca) (- (* v sa))) (+ y (* u sa) (* v ca)))))
+    (define (frd s c) (fill-poly image layer (apply append (map (lambda (p) (pt p s)) '((-0.9 0.08) (-0.6 0.13) (-0.32 0.82) (-0.25 0.16) (0.05 0.96) (0.12 0.16) (0.46 0.76) (0.5 0.1) (0.95 0.0) (0.5 -0.1) (0.46 -0.76) (0.12 -0.16) (0.05 -0.96) (-0.25 -0.16) (-0.32 -0.82) (-0.6 -0.13) (-0.9 -0.08)))) c))
+    (frd 1.0 c1)
+    (frd 0.5 c2)))
+
 ; round 50 (Papermere): a folded paper kite of length `len` and width `w` pointing along angle `a`, centered on (x, y): four facets that meet in a crease, the left-top and right-bottom ones in c1 and the others in c2
 (define (back-fold image layer x y a len w c1 c2)
   (let* ((ca (cos a)) (sa (sin a)) (k (* len 0.5)))
@@ -94,7 +102,7 @@
 
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (moon (equal? theme "moon")) (neon (equal? theme "neon")) (paper (equal? theme "paper")) (fair (equal? theme "fair")) (clean (or (equal? theme "fair") (equal? theme "paper") (equal? theme "neon") (equal? theme "moon") (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (moon (equal? theme "moon")) (neon (equal? theme "neon")) (paper (equal? theme "paper")) (fair (equal? theme "fair")) (glass (equal? theme "glass")) (clean (or (equal? theme "glass") (equal? theme "fair") (equal? theme "paper") (equal? theme "neon") (equal? theme "moon") (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -514,6 +522,32 @@
                   (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 84000)
                       (begin
                         (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) '(120 84 30) (* rad 1.6))
+                        (fill-ellipse image gl x y rad rad '(255 236 170) 0)))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
+    ; Glasshouse: a ring of ten fern fronds round the compass star (pointing outward, emerald and light green in turn, a pale bead between each pair, a thin pale ring) and drifting pollen (wholly inside the canvas, clear of the title bands)
+    (if glass
+        (let ((fv (new-layer image "fronds" W H LAYER-MODE-NORMAL 100)) (gl (new-layer image "glass-glow" W H LAYER-MODE-SCREEN 100)))
+          (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx 214) (- cy 214) 428 428)
+          (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx 210) (- cy 210) 420 420)
+          (gimp-context-set-foreground '(224 242 226))
+          (gimp-edit-fill fv FILL-FOREGROUND)
+          (gimp-selection-none image)
+          (let loop ((k 0))
+            (if (< k 10)
+                (let* ((a (* k 0.628319)) (xc (+ cx (* 244 (cos a)))) (yc (+ cy (* 244 (sin a)))) (ab (+ a 0.314159)) (xb (+ cx (* 214 (cos ab)))) (yb (+ cy (* 214 (sin ab)))))
+                  (fill-ellipse image gl xc yc 50 50 (if (even? k) '(10 80 52) '(60 110 30)) 28)
+                  (if (even? k)
+                      (back-frond image fv xc yc a 96 62 '(30 140 90) '(120 220 150))
+                      (back-frond image fv xc yc a 96 62 '(96 190 90) '(236 250 170)))
+                  (fill-ellipse image fv xb yb 7 7 '(236 246 236) 0)
+                  (loop (+ k 1)))))
+          (let loop ((k 0))
+            (if (< k 40)
+                (let* ((rad (between r 2.2 4.6)) (x (between r (+ rad 16) (- W rad 16))) (y (between r (+ rad 136) (- 746 rad))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 84000)
+                      (begin
+                        (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) '(100 90 30) (* rad 1.6))
                         (fill-ellipse image gl x y rad rad '(255 236 170) 0)))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))

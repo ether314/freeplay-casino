@@ -140,7 +140,7 @@ const GAMES = [
   { id: 'acehunt', name: 'Ace Hunt', cat: 'table', blurb: 'One card · find an ace · 11.5× · 96% return', mod: lazy('./games/acehunt.js'), art: lobby.artAceHunt },
   { id: 'suithunt', name: 'Suit Hunt', cat: 'table', blurb: 'Pick a suit · one card · 2.84× · 96% return', mod: lazy('./games/suithunt.js'), art: lobby.artSuitHunt },
   { id: 'wildtriple', name: 'Crown Wild Triple', cat: 'slots', blurb: 'Three reels · one line · crowns are wild · 95.90% return', mod: lazy('./games/wildtriple.js'), art: lobby.artWildTriple },
-  { id: 'wildtripleboost', name: 'Crown Wild Triple Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · wild crowns · three cherries 17.94 to 1 · 102% return', mod: lazy('./games/wildtriple-boost.js'), art: lobby.artWildTriple },
+  { id: 'wildtripleboost', name: 'Crown Wild Triple Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · wild crowns · three cherries 17.94 to 1 · 102% return', mod: lazy('./games/wildtriple-boost.js'), art: lobby.artWildTripleBoost },
   { id: 'bellbonus', name: 'Bell Bonus', cat: 'slots', blurb: 'Three reels · three bells give a free spin · 96.03% return', mod: lazy('./games/bellbonus.js'), art: lobby.artBellBonus },
   { id: 'bellbonusboost', name: 'Bell Bonus Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three reels · free spin on three bells · 102% return', mod: lazy('./games/bellbonus-boost.js'), art: lobby.artBellBonus },
   { id: 'stardouble', name: 'Star Double', cat: 'slots', blurb: 'Three reels · stars are wild and double a win · 96.18% return', mod: lazy('./games/stardouble.js'), art: lobby.artStarDouble },
@@ -224,6 +224,8 @@ const GAMES = [
   { id: 'dominolinksboost', name: 'Domino Links Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five three-color dominoes · a full chain pays 17.02× · 102% return', mod: lazy('./games/dominolinks-boost.js'), art: gameArt.artDominoLinks },
   { id: 'seatingchart', name: 'Seating Chart', cat: 'table', badge: 'NEW', blurb: 'Five couples seated at random in ten seats · the couples side by side pay · 96% return', mod: lazy('./games/seatingchart.js'), art: gameArt.artSeatingChart },
   { id: 'seatingchartboost', name: 'Seating Chart Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five couples, ten seats · all together pays 85.1× · 102% return', mod: lazy('./games/seatingchart-boost.js'), art: gameArt.artSeatingChart },
+  { id: 'weighingscale', name: 'Weighing Scale', cat: 'table', badge: 'NEW', blurb: 'Ten weights on two pans · the size of the tip pays · 96% return', mod: lazy('./games/weighingscale.js'), art: gameArt.artWeighingScale },
+  { id: 'weighingscaleboost', name: 'Weighing Scale Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · ten weights, two pans · a big tip pays 16.02× · 102% return', mod: lazy('./games/weighingscale-boost.js'), art: gameArt.artWeighingScale },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -646,6 +648,8 @@ TRACK_FOR.dominolinks = 'lounge';
 TRACK_FOR.dominolinksboost = 'lounge';
 TRACK_FOR.seatingchart = 'lounge';
 TRACK_FOR.seatingchartboost = 'lounge';
+TRACK_FOR.weighingscale = 'lounge';
+TRACK_FOR.weighingscaleboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

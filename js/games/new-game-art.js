@@ -1146,3 +1146,15 @@ export const artSeatingChart = () => {
   out.push(el('path', { d: 'M12 50 q10 -16 20 0 M63 50 q10 -16 20 0', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
   return frame('seats', ...out);
 };
+
+export const artWeighingScale = () => {
+  // a tilted beam on a post with two pans holding numbered weights, the right pan lower
+  const out = [];
+  out.push(el('rect', { x: 96, y: 52, width: 8, height: 62, rx: 3, fill: 'rgba(255,255,255,0.6)' }));
+  out.push(el('rect', { x: 70, y: 112, width: 60, height: 8, rx: 4, fill: 'rgba(255,255,255,0.6)' }));
+  out.push(el('line', { x1: 40, y1: 42, x2: 160, y2: 62, stroke: GOLD, 'stroke-width': 8, 'stroke-linecap': 'round' }));
+  out.push(el('path', { d: 'M20 62 Q42 92 64 62 Z', fill: 'rgba(255,255,255,0.12)', stroke: '#fff', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  out.push(el('path', { d: 'M136 82 Q158 112 180 82 Z', fill: 'rgba(255,255,255,0.12)', stroke: '#fff', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  [[30, 56, TEAL], [46, 56, SKY], [138, 76, PEACH], [154, 76, PINK], [170, 76, GOLD]].forEach(([x, y, c]) => out.push(el('rect', { x, y, width: 12, height: 12, rx: 3, fill: c, stroke: INK, 'stroke-width': 2 })));
+  return frame('scale', ...out);
+};

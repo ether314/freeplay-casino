@@ -2,6 +2,26 @@
 
 Every dice game's screen and the lobby's dice tiles took the 75.7 KB 2560 picture on any display above 1x, for a box of 576 to 1194 device pixels (a 390 by 844 phone at 3x drew 1074 px, 2.4 times; a 1366 by 768 laptop at 1.5x 780 px, 3.3 times). Each density now has its own copy, from 11.4 KB at 1x to 33.8 KB at 4x: a 3x phone loads 22.6 KB, a 2x screen 13.7 KB, a 1.5x laptop 11.6 KB, a 1x desktop 11.4 KB (was 27.4). Each copy reads 42 dB or better at the widest box it draws, and the page looks the same (45.6 to 48.7 dB between new and old screenshots). 96 routes use the backdrop. The generated Gem Rush SPIN, logo and coin rules in `css/scene.css` were regenerated too: they had gone stale (the stylesheet is 9.4 KB smaller).
 
+## Art lane: the coin and die pictures balance their sizes
+
+The Tails and Even and Roll and Flip pictures drew the coin much larger than the die (or the reverse). Measured by drawn area, the coin is now a little smaller and the die a little larger in both, so the two share each picture about evenly. The Boost tiles share the pictures and change with them.
+
+## Art lane: the Heads and Red picture balances the coin and the card
+
+The card was drawn about twice the coin's area, so the coin looked small beside it. The coin is now drawn larger and the card smaller, so the two share the picture about evenly. The Heads and Red Boost shares the picture and changes with it.
+
+## Art lane: the Crown Wild Triple pictures balance the crown with its neighbours
+
+The crown was drawn about a fifth larger than the 7 and the cherries in both the plain and the Boost Crown Wild Triple tiles. It is now drawn at 92%, so the three symbols sit within 15% of their average size.
+
+## Art lane: the Crown Wild Triple Boost picture shows cherries
+
+The Boost's right reel showed a red faceted symbol that reads as a heart. It now shows a pair of cherries with stems and a leaf, drawn for this tile (`assets/symbols/cherry-fruit.svg`). The game's own reels keep their symbol, and the plain Crown Wild Triple is unchanged.
+
+## Games lane: new game Weighing Scale and Weighing Scale Boost
+
+Ten weights marked 1 to 10 are put on the left or right pan of a scale one at a time, each on its own side at random. The weights add up to 55, so the pans can never balance; the beam tips and the size of the tip pays in eight bands, with a big tip the rare result. 96.0000% exact over all 1,024 placements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a tip of 1 to 11). The simulator checks every tip count against a generating function.
+
 ## Art lane: the Domino Links picture shows five dominoes
 
 The picture had four dominoes; the game deals five, and the copy says five three-color dominoes. It now draws five, each half two-tone, with the two gold links kept. The plain Domino Links shares the picture.
@@ -937,6 +957,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A fifteenth set, **Neonvale**: 45 creatures of a neon city at night (NNV-001 to NNV-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a magenta-black sky over glass towers with lit windows, glowing ring and chevron signs, antennas and a wet street with cyan lane dashes and drifting lights. Each rarity wears the set's own neon chevrons: on the Uncommon to Epic heads, in a plume behind the Legend, and on a dark steel band on the Mythic. Three foil packs in violet and magenta (Sprout a yellow Common, Ember the Laserwing Drake, Prism the Neonvale Queen), four card backs with a ring of ten chevrons, a chevron glitter for the Epic and Legend holo, and a fall of little magenta chevrons when a rare card turns over. Play money only; the return is still 102%.
 - A sixteenth set, **Papermere**: 45 creatures of a paper-craft landscape (PPM-001 to PPM-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of layered paper: a cream sky with a red paper sun, scalloped clouds and folded cranes, three ridges of indigo paper casting soft shadows, paper pines, a creased ground and confetti. Each rarity wears the set's own folded paper kites: on the Uncommon to Epic heads, in a plume behind the Legend, and on an ink band on the Mythic. Three light foil packs (Sprout a yellow Common, Ember the blue Kirigami Phoenix, Prism the Papermere Queen), four card backs with a ring of ten folded kites, a kite glitter for the Epic and Legend holo, and a slow fall of little red kites when a rare card turns over. Play money only; the return is still 102%.
 - A seventeenth set, **Fairgleam**: 45 creatures of a carnival fairground at dusk (FGL-001 to FGL-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of striped red, teal and cream tents, a lit ferris wheel, strings of bunting, balloons and falling confetti under a teal-to-plum sky. Each rarity wears the set's own swallowtail flags: on the Uncommon to Epic heads, in a plume behind the Legend, and on a band on the Mythic. Three foil packs (Sprout a red Common, Ember the Big Top Drake, Prism the Fairgleam Queen), four card backs with a ring of ten flags, a bunting glitter for the Epic and Legend holo, and a slow fall of little yellow flags when a rare card turns over. Play money only; the return is still 102%.
+- An eighteenth set, **Glasshouse**: 45 creatures of a Victorian conservatory (GLH-001 to GLH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a tall arched glass window with white iron ribs, fern fronds arching in from the corners, orchids, a tiled floor, mist and drifting pollen. Each rarity wears the set's own fern fronds: on the Uncommon to Epic heads, in a plume behind the Legend, and on a pale iron band on the Mythic. Three foil packs (Sprout a yellow Common, Ember the Rainforest Drake, Prism the Glasshouse Queen), four card backs with a ring of ten fronds, a frond glitter for the Epic and Legend holo, and a slow fall of little green fronds when a rare card turns over. Play money only; the return is still 102%.
 - The two little shapes beside a Legend's or a Mythic's name now twinkle in turn every few seconds (left, then right); they stay still on lower rarities and with reduced motion. Play money only; nothing about the odds changed.
 - Pack Rip cards: a small shape of the set's own kind sits on each side of the card's name, in the set's color (a flame for Cindervale, a cog for Gearwick, a bolt for Stormcrest, a crescent for Hollowmoon, a chevron for Neonvale, a rainbow sprinkle for Sweetmoor, and so on for all fifteen sets). It shows on the big card, not on the small ones in the Binder and the row of revealed cards.
 - Pack Rip: on a short, narrow phone (320 px wide, up to 720 px tall) the All chip, which opens the sheet of every set, now sits at the top of the right-hand column of the set rack, where the pinned Rip panel no longer covers it.
