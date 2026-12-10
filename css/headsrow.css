@@ -1,0 +1,28 @@
+/* Heads Row (games lane): eight coins in a row (a pip face as well as the number); the dice that make the hand are outlined gold; the hand is named underneath. */
+.headsrow { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.headsrow .game-head { width: 100%; }
+.hrw-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.hrw-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.hrw-die { aspect-ratio: 1 / 1.4; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50% / 40%; background: #fffdf6; border: 2px solid #1b1230; color: #1b1230; font-weight: 800; }
+.hrw-die.empty { background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 4px, transparent 4.5px) center / 26px 26px no-repeat, rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+.hrw-die b { font-size: 26px; line-height: 1; font-weight: 400; }
+.hrw-die small { font-size: 13px; }
+.hrw-die.scoring { background: #f2c75c; border-color: #fff3c4; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.hrw-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
+.hrw-risk { display: flex; gap: 8px; justify-content: center; }
+.hrw-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.hrw-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.hrw-riskbtn:disabled { opacity: 0.6; }
+@media (max-width: 359px) { .hrw-die b { font-size: 20px; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .headsrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .headsrow .game-head { grid-column: 1 / -1; }
+  .headsrow .hrw-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .headsrow .hrw-die { aspect-ratio: 1 / 1; }
+  .headsrow .hrw-die b { font-size: 30px; }
+  .headsrow .hrw-hand { margin-top: 6px; }
+  .headsrow .dice-message, .headsrow .bj-panel, .headsrow .hint { grid-column: 2; width: 100%; margin: 0; }
+  .headsrow .hint { display: none; }
+  .headsrow .hrw-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .headsrow .bj-panel { gap: 4px; }
+}

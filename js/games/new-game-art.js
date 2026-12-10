@@ -1428,3 +1428,18 @@ export const artDiceDifference = () => {
   out.push(el('path', { d: 'M45 100 L45 106 L107 106 L107 100', stroke: GOLD, 'stroke-width': 3, fill: 'none' }));
   return frame('dicediff', ...out);
 };
+
+export const artHeadsRow = () => {
+  // eight coins H T H H H T H T: the row of three heads outlined bright
+  const out = [];
+  const coins = ['H', 'T', 'H', 'H', 'H', 'T', 'H', 'T'];
+  coins.forEach((c, i) => {
+    const cx = 15 + i * 21;
+    const run = i >= 2 && i <= 4;
+    out.push(el('circle', { cx, cy: 70, r: 9, fill: c === 'H' ? '#f2c75c' : '#b9b2c9', stroke: run ? '#fff3c4' : INK, 'stroke-width': run ? 3.5 : 1.5 }));
+    const t = el('text', { x: cx, y: 74, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: INK });
+    t.textContent = c;
+    out.push(t);
+  });
+  return frame('headsrow', ...out);
+};

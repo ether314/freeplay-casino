@@ -1,3 +1,7 @@
+## Games lane: new game Heads Row and Heads Row Boost
+
+- Eight coins in a row; the longest row of heads pays and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Dice Difference and Dice Difference Boost
 
 - Two dice; the difference between them pays and both dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
