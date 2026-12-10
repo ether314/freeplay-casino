@@ -2,6 +2,10 @@
 
 At widths from 561 to 760 px held upright, the sound button used to drop onto a second row. The sound text label and the crown are hidden there, the balance and brand are a little smaller, and the side padding is narrower, so the sound and menu buttons stay on the first row. The buttons keep their names for screen readers.
 
+## Art lane: the gem backdrop's core glows through the glass
+
+The gem backdrop (Gem Swap, Gem 3D, Gem HD and the gem reels) has a warm glow in front of its centre gem, so the light reads through the faceted glass rather than as a solid bead. The other gems and the layout are unchanged.
+
 ## UI lane: Cycle Count and Baccarat fit a phone held sideways at 667 by 375, and Tower Moves fits at 568 by 320
 
 Cycle Count and Baccarat now use their sideways layout at this height too, so their Deal and bet buttons stay on screen. Baccarat's bet buttons are a little larger. Tower Moves and its boost are laid out like Link Up: the board sits on the left, the bet panel at the top of the right column, and Deal and the Calm or Wild buttons fit on the screen.
