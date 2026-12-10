@@ -15716,7 +15716,15 @@ QUEUE 113 (written 2026-12-10, each item names its check):
 - (b) Read the Vision-list tiles that have no BOOSTED pair (plain-only tiles with a picture and no boost) at 390 px for the first time in these notes, four at a time, with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 
-NEXT (queue 113, written 2026-12-10): (a) run the landscape and clipped-text checks on the lobby.
+- (a) DONE (2026-12-10): `node tools/ui/landscape-check.cjs --ids lobby` exit 0 (sideways 0; main action below the viewport 0; dialogs 2, Close out of reach 0). `node tools/ui/clip-scan.cjs --width 390` exit 0 (clipped text 0 across 393 routes).
+- (b) DONE (2026-12-10): the plain-only set is empty (every plain tile has a BOOSTED twin), so (b) was re-aimed at the least-read plain tiles. Two read at 390 px with their plain copy: Tile Spiral ("Nine tiles on a 3×3 board, read in a spiral"): the spiral path over a 3×3 of nine tiles. Matches. No change. Seating Chart ("Five couples seated at random in ten seats"): ten seats in five couples, arcs over two couples. Matches. No change.
+
+QUEUE 114 (written 2026-12-10, each item names its check):
+- (a) Read the next two least-read plain tiles (the rank in `docs/lanes/art.md` mentions: run the ranking snippet from queue 113 b again) at 390 px with their plain copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Record the 320 px read of the Two From the Bag and Crown Wild Triple pictures (both changed in this session), since their rows are the tightest at the narrow width. Check: each read recorded; a clipped or overlapping shape fixed with `tools/ui/audit.cjs --ids twobag,twobagboost,wildtriple,wildtripleboost --widths 320`.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+
+NEXT (queue 114, written 2026-12-10): (a) read the two least-read plain tiles at 390 px with their plain copy.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
