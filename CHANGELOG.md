@@ -56,6 +56,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: the bet steppers on the slot-style machines are 44 px on a tablet held upright at 761 to 800 px wide
+
+The + and − bet steppers on Slots, Gem 3D, Vault Rush, the seven sins, Girls and their boosts were 34 px across on a tablet about 768 px wide, one step past the phone band. They are now 44 px, so they are easier to tap. The page layout and the Deal do not move at that width.
+
 ## UI lane: Dice, Dragon Tiger and their boosts sit closer to their header on a landscape phone
 
 On a landscape phone 600 px wide or more, the gap between the header and the board is now 24 px or less for the dice family and Dragon Tiger (it was 26 to 30 px). The board and the Deal do not move.
