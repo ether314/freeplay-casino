@@ -16053,3 +16053,18 @@ QUEUE 132 (written 2026-12-10, each item names its check):
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
 
 NEXT (queue 132, written 2026-12-10): (a) measure the layout size of every die in the three-dice rows.
+
+## Queue 132 results (2026-12-10)
+
+- (a) DONE. Dice in the rows that use `artThreeDice` or `artDiceThirteen` (tile-boxes `SEL="img.die"`, layout sizes, 390 px): All Different, Dice Thirteen, High Total, Low Three, Dice Run, No Six, Any Pair, Lone One, All Same. Every die reads layout 92 px in its row (the `.art-dice` three-dice size). Equal within every row; no fix.
+  - Sic Bo (and Sic Bo Boost) use `gameArt.artSicBo` in `js/games/new-game-art.js:373`, an SVG bowl with dice drawn inside. They are not `img.die`, so this probe does not apply to them; their check is the picture read in queue 133 (b).
+  - `js/lobby.js:199` `artSicBo` has no importer (grep finds only its definition). It is dead code. Left in place: the lobby file is shared, and removing it is for the ui lane to decide. Recorded in `docs/lanes/cross-lane.md`.
+- (b) DONE: `audit.cjs --ids quadheads,quadheadsboost --widths 320,390` clean.
+- (c) Standing: badge check unchanged.
+
+QUEUE 133 (written 2026-12-10, each item names its check):
+- (a) Pick up the dead `artSicBo` export: see the cross-lane line. Check: the ui lane's reply or a removal in its own cycle; nothing for the art lane to change now.
+- (b) Read the Sic Bo tile at 2x (`tile2x.cjs` in the scratchpad, `TILE="Sic Bo"`): the three dice in the bowl balanced in size and weight, the bowl not clipped at 390 px. Check: the read recorded here with the decision; if a die is visibly bigger or smaller than its neighbours, fix it in `js/games/new-game-art.js` and re-read.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 133, written 2026-12-10): (b) read the Sic Bo tile at 2x.
