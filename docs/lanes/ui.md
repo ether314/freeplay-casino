@@ -52552,3 +52552,14 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1703): item 1 done; items 2 to 5 open.
 - set 1703 item 2 (Crash at 390 by 844, real bottom, `crash-390-s992.png`, by eye): the multiplier, the auto cash-out row, the chips, the bet row with Bet and Profit all in view above the copy. Pass.
 - Queue status (set 1703): items 1 and 2 done; items 3 to 5 open.
+- set 1703 item 3 (Sic Bo at 320 by 568, real bottom, `sicbo-320-s1000.png`, by eye): the Roll button, the ½, 2× and Clear controls and the amount are in view above the copy. The top row of chips is partly under the top bar at this scroll, but scrolling up brings them clear, and the $1 chip is reachable. Pass.
+- set 1703 item 4 (`overlap-check --width 320 --height 568` on the dock family): 8 routes, 304 controls measured, 0 overlapping pairs, 63 known (the Pick Three number-grid entries already in `KNOWN_OVERLAPS`). Pass.
+- set 1703 item 5: set 1703 closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+
+## Set 1704 (written when set 1703 closed; each item names its check)
+1. Sic Bo at 320 by 568 at scroll 0 (`shots --ids sicbo --widths 320 --height 568`), by eye: the chip row's top edge clears the top bar and the table is in view. Check: read and recorded; a fix only if the top row is clipped at scroll 0.
+2. `node tools/ui/contrast`-free check: `node tools/ui/keyboard-free`-not-used; instead `node tools/ui/focus-return.cjs --widths 320 --height 568`: every "Your numbers" and Paytable dialog returns focus to its opener. Check: exit 0.
+3. `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`: exit 0 on both. Check: exit 0; a mismatch is fixed in the game's copy and named in the commit.
+4. Vision: `node tools/ui/picture-gap.cjs --min 10`: record the gap above and below each game's picture at 390 px. Check: exit 0, or each route closer than 10 px fixed.
+5. Close set 1704 with one line each in these notes, then ship.
+- Queue status (set 1704): none done. Start: item 1.
