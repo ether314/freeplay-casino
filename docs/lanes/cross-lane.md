@@ -1024,3 +1024,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/main.js, two entries only (tangle and tangleboost): art: gameArt.artTangle in place of lobby.artPickThree; js/games/new-game-art.js: a new artTangle (five tiles shuffled with crossing strings), inserted before artRoundRobin (art lane Q14 d). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/main.js, two entries only (zigzag and zigzagboost): art: gameArt.artZigzag in place of lobby.artPickThree; js/games/new-game-art.js: a new artZigzag (six points on a zigzag path), inserted before artRoundRobin (art lane Q14 e). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (gapfill and gapfillboost): art: gameArt.artGapFill in place of lobby.artPickThree; js/games/new-game-art.js: a new artGapFill (nine slots, dashed gaps), inserted before artRoundRobin (art lane Q14 f). Layout audit clean on both at 320 and 390.
