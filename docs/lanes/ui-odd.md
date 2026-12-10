@@ -5984,3 +5984,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Vision items (new, from the lane goal, each with its check): (1) a stage rule for the stage routes that keeps the buttons at 44 px and moves the stage's hint text into the cabinet's free space; check: the landscape check and the audit both clean. (2) Widen the bet panel's right column on the fixed-height routes so Clear is never at the screen edge; check: the 16 px gutter in the audit at 568 px. (3) A Dragon Tiger caption that sits above the table, so the table's caption is on screen; check: landscape check and screenshot. (4) A full landscape run to refresh docs/lanes/reports/landscape568x320-main-bottom.txt, which still lists routes cleared since set 1267; check: the report's count matches the run. (5) Measure the 342 to 396 px structural set again after the games lane's latest commits; check: stack.cjs before and after.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the Vision item (4), a full landscape run in the background with a lane-wait, to refresh the report.
+
+## Set 1278 (2026-12-10): full landscape run refreshed the report (Vision item 4)
+- Full run at 568 by 320: 33 routes below the viewport (45 at set 1267). Cleared since: Baccarat and boost, Cherry Scatter and boost, Cycle Count and boost, Dragon Tiger and boost, Heads Red Boost, Suit Hunt and boost, Vault Key and boost. Newly below: none. Sideways 0; Close out of reach 0.
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed from this run (33 rows plus the header).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision items (1), (2), (3) and (5) in set 1277; the stage routes stay the recorded trade-off.
