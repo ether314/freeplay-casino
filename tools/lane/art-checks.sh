@@ -8,7 +8,8 @@
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 2
 rc=0
-checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders near-lossless-copies packrip-thumbs hosting-png-ignore track-turf-light pitch-turf-lift"
+checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders near-lossless-copies packrip-thumbs hosting-png-ignore track-turf-light pitch-turf-lift table-pool-green"
+# table-pool-green joined at queue 573 item 163 (the table masters keep their green light pool; about a second)
 # pitch-turf-lift joined at queue 573 item 161 (the Penalty pitch masters carry their lift and the two webp copies read 41.5 dB or better; about a second)
 # track-turf-light joined at queue 573 item 159 (the Horse Race turf masters carry their mown bands and the two webp copies match them; about a second)
 # hosting-png-ignore joined at queue 573 item 154 (firebase.json ignores the master PNGs under assets/*/ and no page code names one; about a second)

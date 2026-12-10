@@ -1,3 +1,11 @@
+## Art lane: the table felt is lit green, not a grey smudge
+
+The light pool in the middle of the felt on Blackjack, Baccarat, High-Low, Dragon Tiger, Sic Bo, Craps, Three Card Poker and the other table games was a patch of warm grey. It is now the felt's own green under a lamp. Text is as readable as before.
+
+## Games lane: new game Dice Difference and Dice Difference Boost
+
+- Two dice; the difference between them pays and both dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Second Highest and Second Highest Boost
 
 - Four dice; the second highest face pays and the top two dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.

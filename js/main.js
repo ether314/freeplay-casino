@@ -264,6 +264,8 @@ const GAMES = [
   { id: 'evenoddsplitboost', name: 'Even Odd Split Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six dice, lopsided splits pay · all one parity pays 11.64× · 102% return', mod: lazy('./games/evenoddsplit-boost.js'), art: gameArt.artEvenOddSplit },
   { id: 'secondhigh', name: 'Second Highest', cat: 'table', badge: 'NEW', blurb: 'Four dice, and the second highest face pays · a second highest of 1 pays 8× · 96% return', mod: lazy('./games/secondhigh.js'), art: gameArt.artSecondHigh },
   { id: 'secondhighboost', name: 'Second Highest Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four dice, the second highest pays · a second highest of 1 pays 8.01× · 102% return', mod: lazy('./games/secondhigh-boost.js'), art: gameArt.artSecondHigh },
+  { id: 'dicedifference', name: 'Dice Difference', cat: 'table', badge: 'NEW', blurb: 'Two dice, and the difference between them pays · a difference of 5 pays 3.78× · 96% return', mod: lazy('./games/dicedifference.js'), art: gameArt.artDiceDifference },
+  { id: 'dicedifferenceboost', name: 'Dice Difference Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · two dice, the difference pays · a difference of 5 pays 4.78× · 102% return', mod: lazy('./games/dicedifference-boost.js'), art: gameArt.artDiceDifference },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -726,6 +728,8 @@ TRACK_FOR.evenoddsplit = 'lounge';
 TRACK_FOR.evenoddsplitboost = 'lounge';
 TRACK_FOR.secondhigh = 'lounge';
 TRACK_FOR.secondhighboost = 'lounge';
+TRACK_FOR.dicedifference = 'lounge';
+TRACK_FOR.dicedifferenceboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';

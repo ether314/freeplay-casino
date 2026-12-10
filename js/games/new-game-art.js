@@ -1414,3 +1414,17 @@ export const artSecondHigh = () => {
   });
   return frame('secondhigh', ...out);
 };
+
+export const artDiceDifference = () => {
+  // two dice 6 and 2 with a bracket between them for the difference
+  const out = [];
+  const faces = [6, 2];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  faces.forEach((f, i) => {
+    const x = 22 + i * 62;
+    out.push(el('rect', { x, y: 46, width: 46, height: 46, rx: 9, fill: '#fffdf6', stroke: GOLD, 'stroke-width': 4 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 46, cy: 46 + dy * 46, r: 4.6, fill: INK })));
+  });
+  out.push(el('path', { d: 'M45 100 L45 106 L107 106 L107 100', stroke: GOLD, 'stroke-width': 3, fill: 'none' }));
+  return frame('dicediff', ...out);
+};
