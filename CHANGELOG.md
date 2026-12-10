@@ -1,3 +1,7 @@
+## Art lane: the Slide Puzzle picture clears the BOOSTED pill
+
+On Slide Puzzle Boost the top-left tile touched the corner of the BOOSTED pill at phone width. The board now sits 8 units lower, so the pill and the tiles have a clear gap. The plain Slide Puzzle shares the picture and moves with it.
+
 ## Art lane: the Rope Knots and Lantern Row pictures show the tile's counts
 
 The Rope Knots picture showed two ropes; the copy says seven ropes tied at 14 ends, so it now draws seven ropes between 14 ends. The Lantern Row picture showed eight lanterns; the copy says twelve, so it now draws twelve (two lit at each end, a dark run between).
