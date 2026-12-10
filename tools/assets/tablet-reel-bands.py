@@ -61,10 +61,15 @@ def k_in_slots(mode='tablet'):
     src = open(os.path.join(ROOT, 'js', 'games', 'slots.js')).read()
     const = MODES[mode]['const']
     m = re.search(r"const " + const + r" = file === 'crown' \|\| file === 'diamond' \? ([\d.]+) : file === 'star' \|\| file === 'seven-gem' \? ([\d.]+) : ([\d.]+);", src)
+    if m:
+        cd, ss, gm = map(float, m.groups())
+        return {**{s: gm for s in ('amethyst', 'emerald', 'topaz', 'ruby', 'bars')}, 'crown': cd, 'diamond': cd, 'star': ss, 'seven-gem': ss}
+    # the phone margin has its own crown and diamond values since queue 573 item 83: `file === 'crown' ? 1.22 : file === 'diamond' ? 1.18 : file === 'star' || file === 'seven-gem' ? 1.05 : 1.1`
+    m = re.search(r"const " + const + r" = file === 'crown' \? ([\d.]+) : file === 'diamond' \? ([\d.]+) : file === 'star' \|\| file === 'seven-gem' \? ([\d.]+) : ([\d.]+);", src)
     if not m:
         raise SystemExit(const + ' not found in js/games/slots.js')
-    cd, ss, gm = map(float, m.groups())
-    return {**{s: gm for s in ('amethyst', 'emerald', 'topaz', 'ruby', 'bars')}, 'crown': cd, 'diamond': cd, 'star': ss, 'seven-gem': ss}
+    cr, di, ss, gm = map(float, m.groups())
+    return {**{s: gm for s in ('amethyst', 'emerald', 'topaz', 'ruby', 'bars')}, 'crown': cr, 'diamond': di, 'star': ss, 'seven-gem': ss}
 
 
 def sim(args):
