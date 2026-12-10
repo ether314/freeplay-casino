@@ -52202,3 +52202,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Fold-check at 1280 by 800 on slots, sloth, plinko, mines and keno: 5 action buttons, 0 folds, exit 0.
   5. Name check (every game heading and Paytable title): exit 0 (progress and the rest).
 - Queue status (set 1678): all five done. The queue is empty; next: five new items (set 1679).
+- set 1679: checked `docs/lanes/cross-lane.md` and `games.md` for a games-lane answer to the set 1678 request (Mines, Plinko, Sloth). None yet. Decision (kind 2, this round): the three folds stay as recorded; no game file is changed by the ui lane without the games lane's answer, because each option is a markup change to a game's own layout, not a fix to the ui lane's CSS. The next run re-checks the log and acts on an answer. Blocked items unchanged: UI-1656 (reorder family now done for dice, Six Symbols and the card games; Mines, Plinko, Sloth wait on the games lane), UI-1675a (Mines), UI-1675b (Plinko).
+- Queue status (set 1679): empty of unblocked items. Next: five new items when the games lane answers, or at the next run if the log is still silent.
