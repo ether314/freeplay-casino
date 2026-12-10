@@ -1,3 +1,7 @@
+## Games lane: new game Hat Check and Hat Check Boost
+
+Seven guests hand in their hats and the hats come back in a random order, one guest at a time. The game counts the guests who get their own hat and lights each one gold; the number right pays, and all seven right is a 1-in-5,040 result (exactly six right cannot happen). 96.0000% exact over all 5,040 returns (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 0 or 1 right). The simulator checks the counts against the derangement numbers by two methods.
+
 ## Games lane: new game Tug of War and Tug of War Boost
 
 Red and Blue each roll a die in each of four rounds, one round at a time, and the flag moves by Red's roll minus Blue's. After four rounds, how far the flag ends from the middle pays, in eleven bands; a flag dragged 14 or more steps away is the rare result. 96.0000% exact over all 1,679,616 sets of rolls (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a dead-centre flag). The simulator checks every final place against an exact convolution.
