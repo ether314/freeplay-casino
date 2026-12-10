@@ -2656,3 +2656,11 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (max-width: 480px) { .jump-list > .jump-chip { flex-wrap: wrap; row-gap: 0; } .jump-list > .jump-chip > .jump-cat { flex-basis: 100%; } }
 /* UI-1688 item 2: the top bar stays above the result and bet lines (z 61, 62) when a page scrolls under it, so a message no longer paints over the coin counter at 320 by 568. Modals (80) and toasts (90) still draw above it. */
 .topbar { z-index: 62; }
+
+/* UI-O1386-1: Bit Flip and its boost at 568 by 320 (games lane, new in this lane's run, set 1386): the message stacks above the bet panel (the panel starts at 170 px, its Deal at 384 and 401 px). The Chain Reaction arrangement (UI-O1384-2): the board, the message and the risk row on the left, the bet panel at 80 percent zoom at the top of the right column. Landscape up to 330 px high only. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.bitflip, .bitflipboost) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  body .game:is(.bitflip, .bitflipboost) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.bitflip, .bitflipboost) > :not(.game-head):not(.bj-panel) { grid-column: 1; }
+  body .game:is(.bitflip, .bitflipboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.8; margin: 0 !important; width: 100%; }
+}
