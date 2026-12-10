@@ -6047,3 +6047,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - The two trade-offs recorded in sets 1283 and 1284 are closed for the Calm/Wild row; the message under the board stays below the fold (feedback text).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: fresh Vision items (set 1287).
+
+## Set 1287 (2026-12-10): Cycle Count's Calm/Wild row wholly on screen
+- Rule UI-O1287-1 (cyclecount, base class shared by the boost): the bet panel at 90% in this size. Its height (190 px) set the row height, so the Calm/Wild row (cc-risk) sat at 312 to 356 px, 8 px below the fold. Now 260 to 304 px. Deal is about 54 px tall (still a tap target).
+- Measured: landscape check at 568 by 320 (both variants): main action below the viewport 0; sideways 0. Screenshot checked (cc1287.png): Deal, the bet tools and Calm/Wild all on screen. Audit at 320 and 390 clean.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the Vision list for set 1288 (the stage routes stay the recorded trade-off; the message under the board on Switch Grid and Zigzag is feedback text and stays below the fold).

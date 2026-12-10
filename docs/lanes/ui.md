@@ -51510,3 +51510,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1905. Vision: `text-widows.cjs --widths 1024` on the same groups as 1904. Check: 0 one-word last lines, exit 0.
   1906. Vision: `dot-start.cjs --widths 1024` on the same groups as 1904. Check: 0 findings, exit 0.
 - Start: queue item 1904 (the first group at 1024 px: slots, gem3d, vaultrush, blackjack, blackjackboost, diceclimb).
+
+## Set 1546 (items 1904 to 1906 done: first group at 1024 px)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1904: `audit.cjs --ids slots,gem3d,vaultrush,blackjack,blackjackboost,diceclimb --widths 1024`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1905: `text-widows.cjs --widths 1024` on the same six: 683 measured, 0 one-word last lines, exit 0.
+- Item 1906: `dot-start.cjs --widths 1024` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open): the 1024 px sweep continues in groups of six from `audit.cjs list` (group 1 done: slots to diceclimb).
+  1907. Vision: 1024 px group 2 (diceclimbboost, sumtoten, sumtotenboost, dicerace, diceraceboost, newhigh): `audit.cjs`, `text-widows.cjs`, `dot-start.cjs`, all at `--widths 1024`. Check: all three clean, exit 0.
+  1908. Vision: 1024 px group 3 (newhighboost, rollflip, rollflipboost, twobag, twobagboost, sixagain), same three checks. Check: all three clean.
+  1909. Vision: 1024 px group 4 (sixagainboost, letitride, letitrideboost, edgewalk, edgewalkboost, roulette), same three checks. Check: all three clean.
+- Start: queue item 1907.
