@@ -53262,3 +53262,19 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby hero at 1024 by 768: the eyebrow and heading share the left edge. Check: `.hero-text` children left edges at 1024 by 768 within 1 px, recorded.
 5. Contrast of the lobby at 667 by 375: `node tools/ui/audit.cjs contrast --ids lobby --widths 667 --height 375` exit 0.
 - Queue status: item 1 starts now.
+
+### Set 1763 results (2026-12-10)
+- Item 1 (Keno Play at 390 by 844): Play at 779 to 832 px inside the first view, page 1,707 px tall. At 320 by 568 the same button is at 1,461 px in a 1,780 px page (set 1762). The phone-portrait width shows Play in the first view; the 320 width does not. Recorded.
+- Item 2 (lobby pills at 667 by 375): balance chip 40 px; the Session chip is 49 px (two lines). The item's "30 px" premise was wrong at this width (30 px is the 1280 figure). Decided wrap, as in set 1755 item 1. Recorded.
+- Item 3 (clip scan at 667 by 375): exit 0; 0 of 397 routes with clipped text. Pass.
+- Item 4 (hero left edges at 1024 by 768): eyebrow, heading and copy all at 62 px. Pass.
+- Item 5 (lobby contrast at 667 by 375): clean. Pass.
+- Set 1763 closed.
+
+## Set 1764 (queued 2026-12-10; each item names its check)
+1. Keno at 320 by 568: a decision on the Play position. The page is 1,780 px tall and Play is below the fold; the sticky bet line is the candidate. Check: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids keno` reports "main action below the viewport 0" after the change, or the decision is recorded with the measurement.
+2. Lobby at 390 by 844: the search field's placeholder is visible (not clipped by the input width). Check: `.search-row input` width and the placeholder's rendered width measured, recorded; a placeholder wider than the input is a finding.
+3. Lobby at 1280 by 800: the top bar's "Your numbers" button is 120 px wide (set 1759): re-check after the next merge. Check: `.numbers-btn` width recorded.
+4. Dice route at 390 by 844: the subtitle "1 to 100 · 96% return" is one line. Check: `.game-head .muted.small` height 20 px at 390 by 844, recorded.
+5. Lobby at 844 by 390: the top bar's Session chip is one line in landscape (it is wider at 844). Check: `.topbar .pill` height recorded at 844 by 390; a two-line chip is recorded as decided if it wraps.
+- Queue status: item 1 starts now.
