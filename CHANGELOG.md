@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush win glows load 17 to 32 KB less per symbol on laptops
+
+When the crown, amethyst, emerald, ruby or topaz wins on a laptop (or a landscape phone at about 2.6x), its glow now loads a 256 pixel picture of 48 to 58 KB instead of the 70 to 80 KB one. It draws at the same size and sharpness (49 dB or better against a 41 dB target); a round with all five loads about 110 KB less.
+
 ## Art lane: the Gem Rush reels load 60 to 100 KB less on tablets and 2x laptops
 
 On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem Rush reel gems, bars, crown and diamond now load a mid-size picture instead of the largest one: about 86 KB less on an 834 by 1194 tablet and 98 KB less on a 1024 by 1366 one (with the earlier diamond and crown changes). They stay sharp (42.5 dB or better of a 41 dB target); size and layout are unchanged.

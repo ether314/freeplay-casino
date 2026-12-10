@@ -91,22 +91,27 @@ const PAYTABLE_SIZES = Object.fromEntries(Object.entries(PAYTABLE_BANDS).map(([g
 // leaves its strips.
 const WIN_BANDS = {
   A: {
-    crown: [[1.27369, 1.28406, 162.643], [1.28422, 1.29454, 161.318], [1.31552, 1.32599, 157.486]],
+    crown: [[1.27369, 1.28406, 150.132], [1.28422, 1.29454, 148.909], [1.31552, 1.32599, 145.371], [2.65723, 2.6782, 101.96], [2.68867, 2.69474, 101.051]],
     diamond: [[2.59433, 2.60483, 129.252], [2.6153, 2.91928, 121.418], [2.92977, 2.95073, 114.276], [2.98219, 2.99266, 112.471]],
+    gems: [[2.66771, 2.6782, 101.76], [2.68867, 2.69474, 101.051]],
     star: [[2.98218, 2.99267, 112.471]],
   },
   B1: {
+    crown: [[2.46602, 2.48549, 109.865], [2.4952, 2.49757, 108.958]],
     diamond: [[2.40765, 2.41739, 139.273], [2.42711, 2.70922, 130.833], [2.71896, 2.7384, 123.136], [2.7676, 2.77731, 121.192]],
+    gems: [[2.47575, 2.48549, 109.65], [2.4952, 2.49757, 108.958]],
     star: [[2.76759, 2.77732, 121.192], [2.78704, 2.79678, 120.348], [2.8065, 2.80976, 119.653]],
   },
   B2: {
-    crown: [[1.03669, 1.04273, 200.056], [1.04523, 1.05128, 198.425], [1.07082, 1.07692, 193.692]],
+    crown: [[1.03669, 1.04273, 184.667], [1.04523, 1.05128, 183.162], [1.07082, 1.07692, 178.793], [2.16296, 2.18004, 125.259]],
     diamond: [[2.11177, 2.12031, 158.787], [2.12883, 2.37627, 149.164], [2.38482, 2.40187, 140.389], [2.42748, 2.436, 138.173]],
+    gems: [[2.1715, 2.18004, 125.013]],
     star: [[2.42747, 2.43601, 138.173], [2.44453, 2.45308, 137.21]],
   },
   C: {
-    crown: [[0.82992, 0.83561, 249.77], [0.83675, 0.84246, 247.736], [0.85725, 0.86301, 241.824]],
+    crown: [[0.82992, 0.83561, 230.557], [0.83675, 0.84246, 228.679], [0.85725, 0.86301, 223.222], [1.73155, 1.74522, 156.467], [1.75204, 1.75343, 155.186]],
     diamond: [[1.69057, 1.69741, 198.348], [1.70423, 1.90232, 186.328], [1.90916, 1.92281, 175.367], [1.94331, 1.95013, 172.598]],
+    gems: [[1.73838, 1.74522, 156.16], [1.75204, 1.75343, 155.186]],
     star: [[1.9433, 1.95014, 172.598], [1.95696, 1.9638, 171.395], [1.97062, 1.97261, 170.419]],
   },
 };
@@ -127,6 +132,8 @@ const GEM_WIN_PICTURES = Object.fromEntries(
 
 // the halos that also have a 128 px copy (`<name>-128.webp`), for the 114 device px cell of a 2x phone (sixty-third queue, item 1)
 const WIN_128 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo', 'crown-halo']);
+// queue 573 item 120 (art lane, cross-lane change for the games lane): the same five halos also have a lossless 256 copy (`<name>-256.webp`, 48 to 58 KB), which a sideways 3x phone (180 to 191 px) and a 1x or 2x laptop (up to 256 px) draw in place of the 65 to 80 KB master or the 288
+const WIN_256 = new Set(['emerald-halo', 'topaz-halo', 'ruby-halo', 'amethyst-halo', 'crown-halo']);
 // the crown's halo has no 64 rung (queue 397 item 2, art lane, cross-lane change for the games lane): at 390 by 844, 1x its 64 copy reads 38.1 dB at 63 px, under the bar,
 // and its 128 copy reads 51.0. At 2x (114 px) the 128 copy reads 43.9, the range the four gem halos above already accept, and it replaces the 80 KB 288 there.
 const NO_64 = new Set(['crown-halo']);
@@ -471,6 +478,7 @@ export function mount(root, ctx) {
                 // art lane, queues 170 and 174 (cross-lane change): every halo takes its lossless 288 in this slot. Their 192 copies read 33 to 41 dB
                 // against the truth from 103 to 234 px (the 192 grid misaligns at any width but 192), and the lossy masters read 33 to 40 dB at 234 to 293 px;
                 // the lossless 288 and 384 master read 48 to 55 dB and exact, so the halos draw from them.
+                WIN_256.has(name) ? `${picture.replace('-288.webp', '-256.webp')} 256w` : null,
                 cell.dataset.sym === 'star' ? `${picture.replace('-288.webp', '-304.webp')} 304w` : null,
                 `${picture} 288w`,
                 `${master} 384w`,
