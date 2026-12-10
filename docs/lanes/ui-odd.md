@@ -7570,3 +7570,30 @@ The queue has no unblocked item. Five new items, each with its check:
 - The first lobby tile's top is at 929 px (its bottom at 1254 px) at 1280 by 900. The earlier finding (set 819) put the first row at 891 px. The lobby is a list, so the first row below the fold is kept, as at 568 by 320 and 667 by 375. Decision: no change to the hero.
 - Vision 11 is done. Its check is recorded, and it re-runs after any hero or filter change.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1436 (2026-12-10): the queued checks on the latest merge (six commits; Weighing Scale joins the card family); clean apart from the decided scrolls, no code change
+- Merge: `origin/main` moved by six commits, two changed files (`js/lobby.js` +2 lines, `js/main.js` +2/-1 lines: the Weighing Scale entry). Weighing Scale (`js/games/weighingscale.js`) uses `.bj-panel`, so it sits in the card family.
+- 568 by 320 sweep: 17 below. Lottery, and 16 card-family routes (Deal 408 to 425 px), all the decided scrolls. Sideways 0, Close out of reach 0.
+- 667 by 375 sweep: Lottery only (Draw bottom 673 px). Decided. Lobby first tile top 282 px.
+- 844 by 390 sweep: Lottery only (Draw bottom 663 px). Decided. Lobby first tile top 277 px.
+- 412 by 915 fold check (set 1435 merge): Lottery only (Draw bottom 924 px). Decided.
+- Weighing Scale at 320 and 390 (audit, both routes): clean. Tap-size at 390: 0 under 44 px. Focus return at 390: exit 0. Tile clip at 390 (lobby): 391 tiles, 0 clipped, sideways 0.
+- Overlap census at 568 by 320: 395 routes, 7,371 controls, 0 new pairs, 92 known.
+- Decision: no code change. The card-family restack stays with the other session; the Lottery scrolls stay as decided.
+- Vision list refreshed below. Items 1 to 5 and 7 are standing checks; 8 to 11 are done (sets 1432 to 1435).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1436, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed (Lottery; the card family at 568 by 320).
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 px after any tile change. Check: clip count 0.
+6. Standing check on new card games: audit at 320 and 390 and tap-size at 390. Check: clean (done for Weighing Scale in set 1436).
+7. NEW: tap-gap at 390 by 844 on the Weighing Scale routes (weighingscale, weighingscaleboost). Check: 0 pairs under 8 px, or each one listed.
+8. NEW: contrast at 390 on the Weighing Scale routes (`audit.cjs contrast --ids weighingscale,weighingscaleboost --widths 390`). Check: exit 0.
+9. NEW: dialog widows at 390 on the Weighing Scale Paytable and "Your numbers" (`dialog-widows.cjs --ids`). Check: exit 0.
+10. NEW: small text at 390 on the card family (`small-text.cjs --below 11`), naming the classes. Check: a measurement; any new class under 11 px is named and logged.
+11. NEW: picture gap at 390 on the Domino Links picture (`picture-gap.cjs --min 10 --ids`). Check: 0 gaps under 10 px.
+- Next: item 7 (tap-gap on Weighing Scale at 390) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
