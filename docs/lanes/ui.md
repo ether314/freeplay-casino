@@ -53001,3 +53001,14 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 2. Lobby landscape tile count: at 844 by 390 the first row of tiles has at least one tile visible without scrolling the hero. Check: `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby` exit 0 with the tile count recorded.
 3. Game headers at 320 by 568: the "← Lobby" link and the title do not wrap to a second row. Check: the header row measurement from the 1280 script applied at 320 (tops within 3px, one visible row).
 - Queue status: item 1 starts now.
+
+### Set 1747 results (2026-12-10)
+- Item 1 (lobby first tile above the fold at 390 by 844): NOT achieved, decision recorded. The lobby's first tile top is at 1,569 px. Between the hero (ends 607 px... bottom 607) and the tiles sit the jump-floor button (633 px), the progress card (693 to 1240 px, 547 px tall), the section head (1263 to 1470 px) and the search row (1509 to 1553 px). Moving the progress card is a content decision (what the player sees first), not a CSS change, so I keep the content and close the item as a recorded limit. Check result: fold-check shows the first tile bottom at 1,818 px; this is the honest figure.
+- Item 2 (landscape lobby, first tile visible at 844 by 390): pass. landscape-check exit 0; first tile top 277 px (inside 390); its PLAY bottom at 563 px needs a scroll, as recorded in the landscape lobby decision.
+- Item 3 (game headers at 320 by 568): pass. The back link and the title share one row (their extents overlap). The muted subtitle ("1 to 100 · 96% return") sits on a line of its own by design. Checked on dice, keno, slots, roulette, blackjack, lottery, baccarat, sicbo and mines.
+
+## Set 1748 (queued 2026-12-10; each item names its check)
+1. Lobby search field at 320 by 568: the search row is within the 16px side gutter and does not overflow. Check: `node tools/ui/overlap-check.cjs --width 320 --height 568 --ids lobby` exit 0 and `node tools/ui/audit.cjs --widths 320 --ids lobby` exit 0.
+2. Paytable dialogs at 1280 by 800: the close button is within the dialog's top edge and reachable with the keyboard. Check: `node tools/ui/focus-return.cjs` exit 0 at 1280 (adjust --width if the tool allows it; record it otherwise).
+3. Lobby hero eyebrow contrast at 390 by 844: the "MEMBERS' SALON" eyebrow meets 4.5:1. Check: `node tools/ui/audit.cjs contrast --ids lobby --widths 390` exit 0.
+- Queue status: item 1 starts now.
