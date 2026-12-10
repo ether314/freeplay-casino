@@ -1,3 +1,7 @@
+## Art lane: the Marbles lobby tile loads a picture for its width
+
+The Marbles lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's own picture is unchanged.
+
 ## Art lane: the Lucky Numbers lobby tile loads a picture for its width
 
 The Lucky Numbers lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The game's own picture is unchanged.
