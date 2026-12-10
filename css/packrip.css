@@ -327,4 +327,4 @@
 /* UI-1682 item 2: a landscape phone 340 px tall or less (568 by 320): the set rack's chips lose their vertical padding and the gaps shrink, so the chip labels no longer run into the next chip. */
 @media (max-height: 340px) { .pr-rackcol { gap: 2px; } .pr-setchip { min-height: 0; padding: 1px 0; } .pr-chipimg { width: calc(var(--sw) - 18px); } }
 /* UI-1683 item 1 (attempt 2): a landscape phone 340 px tall or less: the set rack becomes one row across the top of the stage, so each set chip keeps its 44 px height. */
-@media (max-height: 340px) { .pr-rack { top: 0; bottom: auto; left: 50%; transform: translateX(-50%); width: min(100%, 540px); } .pr-rack .pr-rackcol { flex-direction: row; gap: 4px; } .pr-setchip { min-height: 44px; width: 44px; padding: 2px 0; } .pr-chipimg { display: none; } .pr-swipe { top: auto; bottom: 4px; } }
+@media (max-height: 340px) { .pr-rack { top: 0; bottom: auto; left: 50%; transform: translateX(-50%); width: min(100%, 540px); } .pr-rack .pr-rackcol { flex-direction: row; gap: 4px; } .pr-setchip { min-height: 44px; width: 44px; padding: 2px 0; } .pr-chipimg { display: none; } .pr-swipe { top: 60px; left: 8px; transform: none; } }
