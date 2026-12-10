@@ -192,6 +192,16 @@ const LIST_GEMHOLLOW = {
   mythic: [['The Gemhollow Queen', 322, 1, 7], ['The Heartstone Hart', 188, 3, 7]],
 };
 
+// The thirteenth set, Stormcrest: 45 creatures of a storm coast (thunderheads, lightning, a lighthouse, cliffs and surf), same fields as above. Rarity counts 15, 12, 8, 5, 3, 2.
+const LIST_STORMCREST = {
+  common: [['Drizzlet', 190, 0, 0], ['Puddlit', 125, 0, 2], ['Gustlet', 178, 4, 0], ['Thunderlet', 52, 2, 6], ['Zaplet', 58, 3, 5], ['Mistkit', 200, 0, 4], ['Gullit', 230, 0, 0], ['Barnaclet', 150, 4, 1], ['Foamlet', 185, 0, 0], ['Squallit', 268, 3, 2], ['Cragkit', 40, 1, 4], ['Buoylet', 8, 2, 5], ['Tidekit', 352, 1, 0], ['Sparklit', 48, 1, 0], ['Rainpip', 255, 2, 2]],
+  uncommon: [['Storm Fox', 55, 1, 0], ['Surf Hare', 182, 1, 4], ['Gull Wren', 205, 1, 0], ['Petrel Finch', 240, 0, 2], ['Harbor Seal', 210, 0, 5], ['Reef Frog', 140, 3, 6], ['Squall Newt', 110, 0, 6], ['Spark Moth', 60, 0, 2], ['Rain Pup', 225, 3, 4], ['Mist Lamb', 195, 0, 2], ['Brine Cat', 28, 0, 0], ['Cloud Owl', 262, 2, 1]],
+  rare: [['Bolt Stag', 54, 1, 3], ['Lightning Lynx', 50, 2, 0], ['Cliff Ram', 235, 2, 1], ['Raven Bat', 285, 1, 2], ['Kelp Drake', 148, 3, 1], ['Gale Wolf', 188, 2, 0], ['Storm Ray', 215, 2, 6], ['Cairn Boar', 20, 4, 1]],
+  epic: [['Thunder Bull', 48, 2, 1], ['Squall Roc', 200, 1, 2], ['Harbor Hart', 230, 3, 3], ['Tempest Wyrm', 272, 0, 4], ['Voltaic Salamander', 58, 3, 4]],
+  legend: [['Stormmane Lion', 56, 2, 5], ['Lightning Drake', 185, 3, 1], ['Thunder Phoenix', 50, 1, 2]],
+  mythic: [['The Stormcrest Queen', 292, 1, 7], ['The Lighthouse Hart', 205, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -213,6 +223,7 @@ export const SETS = [
   { id: 'dawnpetal', name: 'Dawnpetal', code: 'DWP', creatures: build(LIST_DAWNPETAL, 'dawnpetal') },
   { id: 'sweetmoor', name: 'Sweetmoor', code: 'SWT', creatures: build(LIST_SWEETMOOR, 'sweetmoor') },
   { id: 'gemhollow', name: 'Gemhollow', code: 'GMH', creatures: build(LIST_GEMHOLLOW, 'gemhollow') },
+  { id: 'stormcrest', name: 'Stormcrest', code: 'STC', creatures: build(LIST_STORMCREST, 'stormcrest') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -459,8 +470,27 @@ const CLOSER_CAVE = [
   ['Its halo is a ring of cut crystal.', 'Few have seen its halo flash in the dark.'],
 ];
 const GRAND_CAVE = ['Every crystal in the hollow hums when it wakes.', 'The whole cave lights up when it walks in.', 'It is seen once in a hundred echoes.'];
+const OPENER_STORM = {
+  ember: ['It warms its paws on the lighthouse lamp.', 'It sparks wherever it scratches the rock.', 'It crackles after the thunder rolls by.'],
+  aurum: ['It chases the flash before the thunder.', 'It shines when the lightning strikes.', 'It follows the lighthouse beam along the shore.'],
+  grove: ['It hides from the rain under the sea grass.', 'It sleeps in the dry hollow of a cliff.', 'Kelp tangles around its feet.'],
+  gale: ['It rides the squall over the waves.', 'It leans into the wind and does not blink.', 'It whistles along the edge of the cliff.'],
+  tide: ['It surfs the swell into the harbor.', 'It listens to the surf pound the rocks.', 'It leaves little puddles on the stones.'],
+  umbra: ['It waits in the dark between two flashes.', 'It counts the seconds from the flash to the thunder.', 'Its shadow stretches long across the wet rock.'],
+};
+const CLOSER_STORM = [
+  ['Its ears catch the first far thunder.', 'Its ears flatten in the gale.'],
+  ['Its horns draw the lightning gently down.', 'Its horns hum before a storm.'],
+  ['Its wings beat against the wind.', 'Its wings throw spray as it banks.'],
+  ['Its antlers are branches of driftwood.', 'Its antlers crackle on stormy nights.'],
+  ['Its tail zigzags like a bolt.', 'Its tail drips with salt water.'],
+  ['Its crest stands up in the wind.', 'Its crest is combed by the gale.'],
+  ['Its fins slice through the surf.', 'It races the waves to the shore.'],
+  ['Its halo flickers like a far flash.', 'Few have seen its halo light the clouds.'],
+];
+const GRAND_STORM = ['Every wave on the coast bows when it wakes.', 'The sea goes quiet and the lamp burns brighter.', 'It is seen once in a hundred storms.'];
 // each set's lore tables: [openers by element, closers by feature, grand lines for Legend and Mythic]
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE]};
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM]};
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 
