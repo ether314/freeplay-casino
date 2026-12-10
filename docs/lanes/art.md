@@ -14697,7 +14697,10 @@ QUEUE 23 (written 2026-12-10, each item names its check):
 - (b) Dice Climb Boost and Sum to Ten Boost share lobby.artOneDie. Read both at 390; the copy must name a die. Check: tile read at 390, audit on diceclimbboost and sumtotenboost.
 - (c) After (a) and (b), run `node tools/ui/picture-gap.cjs --min 10` again. Check: exit 0, result recorded here.
 
-NEXT (queue 23, written 2026-12-10): (a) shared pictures used by three or more tiles.
+- (b) DONE, no change (2026-12-10): Dice Climb Boost and Sum to Ten Boost show a table of dice; the copy (pick safe rolls, roll until 10) fits.
+- (a) PARTLY DONE (2026-12-10): the pictures used by three or more tiles were read against their copy. artFiveCard (eight tiles): Card Run reads correctly (three cards in a run), the rest are card games; no change. artTriple, artQuadHeads (four coins), artFourDice, artDice: count matches the copy. artCoinFlip: First Tail's copy names up to six coins and its picture was one coin, a measured mismatch. Fixed: `artFirstTail` in `js/games/new-game-art.js` (six coins, the first tail ringed), wired for firsttail and firsttailboost in `js/main.js`. Read at 390; audit clean at 320 and 390. Coin Flip keeps artCoinFlip. The artCoinMatch and artCoinFlip entries other than these are not yet read at 390 (Q23 a open).
+
+NEXT (queue 23, written 2026-12-10): (a) read the rest of artFiveCard's eight tiles at 390 (Let It Ride, Ace First, 21 Plus Three and boosts) and artCoinMatch, then close (a).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
