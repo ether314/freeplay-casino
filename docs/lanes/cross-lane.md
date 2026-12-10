@@ -1037,6 +1037,7 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/games/packrip-fx.js (Glowfen's flavor, fireflies) and js/games/packrip.js `flipNext` (one line: a finished rarity throws 70 of the set's shapes next to the toast). `packrip-flavor.cjs` and `packrip.cjs` pass; layout audit on packrip clean.
 - 2026-12-10 art lane: js/games/new-game-art.js, artGapFill only: the slot labels now run 1 to 9 to match the game's draw (they ran 2 to 10 and the 10 overflowed its slot). Art lane Q12 band 37. Layout audit clean on gapfill and gapfillboost at 320 and 390.
 
+- 2026-12-10 art lane: js/games/packrip.js `flipNext` (the charge-up wait): a `setInterval` of `fx.flavor` calls trickles the set's shapes round the shaking card, cleared when the wait ends. `packrip-flavor.cjs` (forced top rarities) and `packrip.cjs` pass; layout audit on packrip clean.
 - 2026-12-10 art lane: js/main.js, two entries only (dicerace and diceraceboost): art: gameArt.artDiceRace in place of lobby.artDice; js/games/new-game-art.js: a new artDiceRace (two dice on a race track), inserted before artRoundRobin (art lane queue 5 a). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: css/arcade.css, the .art-gemstack .gs-mini rules only: the three bars of the Gem Stack tile are about 1.5 times larger (art lane queue 5 b). Layout audit clean on gemstack at 320 and 390.
