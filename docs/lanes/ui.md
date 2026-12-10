@@ -52118,3 +52118,6 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Rock Paper Scissors at 320 by 568 read by eye, written here.
   5. Two Dice at 390 by 664 read by eye, written here.
 - Start: queue item 1 (dice at 390 by 664 and 320 by 568 by eye).
+- set 1671 item 1 (dice at 390 by 664, read by eye): title, chips, bet row with Roll, then the board. Correct order and nothing clipped.
+- set 1671 item 2 (Six Symbols at 320 by 568, read by eye): title, chips, bet row, Roll, the stage. The visible "BET" label is absent at 320 px: the existing rule at css/app.css line 1191 (max-width 340, a bet row with `.dice-bet-tools`) makes the label visually hidden to fit the row, and screen readers still read it. Decision (kind 2): kept as it is; it predates this set and the row fits.
+- Queue status (set 1671): items 1 and 2 done. Items 3 (keno at 390 by 664), 4 (Rock Paper Scissors at 320 by 568) and 5 (Two Dice at 390 by 664) carried to the next set.
