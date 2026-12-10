@@ -182,6 +182,8 @@ const GAMES = [
   { id: 'slidepuzzleboost', name: 'Slide Puzzle Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 2 by 3 sliding puzzle · the hardest pays 19.05× · 102% return', mod: lazy('./games/slidepuzzle-boost.js'), art: gameArt.artSlidePuzzle },
   { id: 'latincheck', name: 'Latin Check', cat: 'table', badge: 'NEW', blurb: 'A 3 by 3 grid of three symbols · count the complete rows and columns · 96% return', mod: lazy('./games/latincheck.js'), art: gameArt.artLatinCheck },
   { id: 'latincheckboost', name: 'Latin Check Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a 3 by 3 grid of three symbols · a Latin square pays 163.56× · 102% return', mod: lazy('./games/latincheck-boost.js'), art: gameArt.artLatinCheck },
+  { id: 'roundrobin', name: 'Round Robin', cat: 'table', badge: 'NEW', blurb: 'Five players, ten matches · a tie at the top pays most · 96% return', mod: lazy('./games/roundrobin.js'), art: gameArt.artRoundRobin },
+  { id: 'roundrobinboost', name: 'Round Robin Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · five players, ten matches · everyone level pays 10.67× · 102% return', mod: lazy('./games/roundrobin-boost.js'), art: gameArt.artRoundRobin },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
@@ -562,6 +564,8 @@ TRACK_FOR.slidepuzzle = 'lounge';
 TRACK_FOR.slidepuzzleboost = 'lounge';
 TRACK_FOR.latincheck = 'lounge';
 TRACK_FOR.latincheckboost = 'lounge';
+TRACK_FOR.roundrobin = 'lounge';
+TRACK_FOR.roundrobinboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
