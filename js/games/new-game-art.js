@@ -717,6 +717,22 @@ export const artLuckyFive = () => {
   return frame('lucky5', ...out);
 };
 
+export const artPlinko = () => {
+  // a peg board with a ball falling through it, and nine bins at the foot: the centre bin is gold
+  const out = [];
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < r + 3; c++) {
+      out.push(el('circle', { cx: 100 + (c - (r + 2) / 2) * 16, cy: 30 + r * 14, r: 3, fill: '#ffe28a' }));
+    }
+  }
+  out.push(el('circle', { cx: 92, cy: 56, r: 6, fill: GOLD, stroke: '#8a5a00', 'stroke-width': 1.5 }));
+  for (let i = 0; i < 9; i++) {
+    const x = 12 + i * 20;
+    out.push(el('rect', { x, y: 110, width: 18, height: 26, rx: 3, fill: i === 4 ? GOLD : '#2a1648', stroke: i === 4 ? '#8a5a00' : '#5a3c86', 'stroke-width': 1.5 }));
+  }
+  return frame('plinko', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];

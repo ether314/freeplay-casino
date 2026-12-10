@@ -14857,7 +14857,16 @@ QUEUE 40 (written 2026-12-10, each item names its check):
 - (b) Plinko at 2x: the pegs and the falling ball must read as a plinko board. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 40, written 2026-12-10): (a) Scratch Card tile at 2x.
+- (a) DONE, no change (2026-12-10): Scratch Card at 2x shows a card of six symbols with a WILD crown, fitting "scratch three of a kind".
+- (b) DONE (2026-12-10): Plinko at 2x showed a coin in bubbles, with no peg board or bins, against "nine bins". Added `artPlinko` in `js/games/new-game-art.js` (a peg board, a falling ball, nine bins with the centre one gold), wired for plinko and plinkoboost in `js/main.js`. The old `lobby.artPlinko` in `js/lobby.js` (ui lane) is left unused by these tiles. Audit clean at 320 and 390.
+- (c) DONE (2026-12-10): picture-gap after the Plinko change: exit 0, 101 of 366 routes, none under 10 px.
+
+QUEUE 41 (written 2026-12-10, each item names its check):
+- (a) Vision: Scratch Card has no scratch cover (a silvered layer). The copy does not promise one; decide whether to add it. Check: tile read at 2x, decision recorded.
+- (b) Vision: Plinko's peg rows are cramped under the ball at 2x. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 41, written 2026-12-10): (b) Plinko peg spacing at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
