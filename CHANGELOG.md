@@ -2,6 +2,9 @@
 
 On a phone at three times screen scaling and on larger high-density windows, the Gem Rush logo (and the Boost logo) now loads a copy closer to the size it is drawn at, instead of the largest one: about 60 KB less on a 932 by 430 phone and 24 KB less on an 844 by 390 phone. It stays sharp (44.9 dB or better of a 41 dB target); size and layout are unchanged.
 
+## Games lane: new game Parking Lot and Parking Lot Boost
+
+Six cars arrive one after another at a one-way street with six spots. Each car wants a random spot, drives forward from it to the first free one and parks, or drives off if there is none. The number of cars turned away pays; every car parking is the commonest result, and a street where five cars are turned away is a 1-in-46,656 gridlock. 96.0000% exact over all 46,656 lists of wishes (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when 0 or 1 cars are turned away). The simulator recounts every list with a dynamic program over the sets of taken spots and checks the 7 to the 5th power lists where every car parks.
 ## UI lane: Ladder Climb and Stable Match fit a 360 by 800 phone
 
 Ladder Climb, Stable Match and their boosts (new in the games lane) draw their Deal above the fold on a 360 by 800 phone: the narrow portrait band takes the same 94 percent zoom as Baccarat. 390 by 844 is unchanged.
