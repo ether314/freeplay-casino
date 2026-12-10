@@ -1,6 +1,33 @@
 ## Games lane: new game Lucky Seven Pairs and Lucky Seven Pairs Boost
 
 - Six dice in three pairs; each pair adding to 7 or 11 pays by count and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the Horse Race lane loads 4 KB instead of 22 KB
+
+The lane's turf picture came as one big copy at any screen sharper than 1x (21.7 KB). It now comes in seven sizes, one per screen density, and a phone at 3x loads 4 KB. The picture looks the same.
+
+## Art lane: one-die lobby tiles sit in the middle of the ring
+
+The nine tiles that show a single die (Three Faces, Four Faces, Odd Die, Big Die, Face Pick, Dice Climb and the others) drew it on the ring's top edge. The die now sits in the ring's centre.
+
+## Art lane: eight more lobby tiles stop sharing a picture
+
+Repeat Roll, Seven or Eleven, Same Half, Low Dice, Three Faces, Odd Die, Four Faces, Face Pick, Ace or King, Majority Coins, Pick a Coin and Coin Match Three each showed the same dice, card or coins as another game. They now differ (other faces, an ace and a king, dim and overlapping coins), and a new check fails if two different games ever draw the same lobby picture.
+
+## Art lane: Let It Ride, 21 Plus Three and Nudge Reels have their own lobby pictures
+
+These three tiles shared a picture with Card Run and Triple Seven. Let It Ride now shows a pair of jacks, 21 Plus Three three sevens, and Nudge Reels two sevens and the gold bars (a near miss).
+
+## Art lane: Repeat Roll and Six Count have their own lobby pictures
+
+Repeat Roll showed the same two dice as Dice Roll, and Six Count the same four sixes as Four Dice Hands. Repeat Roll now shows two dice with the same face, and Six Count four dice with three sixes.
+
+## Art lane: Ace First has its own lobby picture
+
+Ace First and Ace First Boost showed the same three face-up cards as Card Run and Let It Ride. Their tiles now show one ace of spades beside two face-down cards.
+
+## Art lane: Sum to Ten has its own lobby picture
+
+Sum to Ten and Sum to Ten Boost showed the same single die as Dice Climb. Their tiles now show three dice that add up to ten (4, 3 and 3).
 
 ## Games lane: new game Card Pair Draw and Card Pair Draw Boost
 
@@ -62,6 +89,42 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: 19 more card and dice games have full-size chips and buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips, pick buttons and bet tools on Walk, Star Pair, Two Reel, Neighbour, All Different, Red Five, Faces, Aces Five, High Total, Low Dice, Top Card, Odd Total, Big Die, Odd Die, Both Big, Either Big, Just One Big, Lone One and Any Pair, and their boosts, are 44 px, not 31 to 36 px. The Deal, Roll or Walk button stays above the bottom edge.
+
+## UI lane: Repeat Roll and its boost have full-size pick buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the six roll-count buttons on Repeat Roll and Repeat Roll Boost are 44 px tall, not 35 px. The buttons wrap onto a second row when they need the room, and the Roll button stays above the bottom edge.
+
+## UI lane: the card and dice games have fuller chips and buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips and pick buttons on Repeat Roll, Dice Climb, Two Bag, New High, Roll Flip, Six Again, Edge Walk, Craps, Five Card, Triple, Red Dog, Six Count, Doubles, Ace Hunt and Wild Triple are closer to full size. Every button is 44 px or more, not 31 to 35 px, and the Deal, Roll or Walk button stays above the bottom edge.
+
+## UI lane: Pick Rank, Pick Color, Pick Suit and their boosts have full-size chips and buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips, the pick buttons and the bet tools on Pick Rank, Pick Color, Pick Suit and their boosts are 44 px, not 31 px. The Deal button stays above the bottom edge.
+
+## UI lane: Two Dice, Heads Red, Rock Paper Scissors and Three Card have full-size chips on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on these games and their boosts are 44 px across, not 31 to 35 px. The bet buttons, and Rock, Paper and Scissors' hand buttons, are full size too. The Roll or Deal button stays above the bottom edge.
+
+## UI lane: Two Dice and Six Symbols have full-height pick numbers on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the pick numbers of Two Dice, Two Dice Boost, Six Symbols and its boost are 44 px tall and wide, not 31 px tall and 40 px wide. The row wraps onto a second line when it needs the room. The bet chips and the bet buttons under them are full size too, and the Roll button stays above the bottom edge.
+
+## UI lane: the face-pick games have full-size chips and pick numbers on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips and the pick numbers on Face Picks, Four, Five and Three Faces, Two Faces, Double Pick, Triple Pick and their boosts are 44 px, not 35 to 42 px, and Double and Triple Pick's dice faces and bet buttons are 44 px too. The pick row wraps onto a second line when it needs the room. The Roll or Deal button stays above the bottom edge.
+
+## UI lane: Dice Duel, Coin Streak, Ladder and Over-Under have full-size chips on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on these four games and their boosts are 44 px across, not 35 px. On Over-Under the mode buttons and the bet buttons are 44 px tall too. The Roll or Deal button stays above the bottom edge.
+
+## UI lane: Chuck-a-luck's chips are full size on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on Chuck-a-luck and its boost are 44 px across, not 35 px, and its pick numbers are 44 px tall, not 33 px. The pick row wraps onto a second line when it needs the room, and the bet buttons under the board are 44 px tall too. The Roll button stays above the bottom edge.
 
 ## UI lane: the bet steppers on the slot-style machines are 44 px on a tablet held upright at 761 to 800 px wide
 
@@ -1396,6 +1459,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - An eighteenth set, **Glasshouse**: 45 creatures of a Victorian conservatory (GLH-001 to GLH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a tall arched glass window with white iron ribs, fern fronds arching in from the corners, orchids, a tiled floor, mist and drifting pollen. Each rarity wears the set's own fern fronds: on the Uncommon to Epic heads, in a plume behind the Legend, and on a pale iron band on the Mythic. Three foil packs (Sprout a yellow Common, Ember the Rainforest Drake, Prism the Glasshouse Queen), four card backs with a ring of ten fronds, a frond glitter for the Epic and Legend holo, and a slow fall of little green fronds when a rare card turns over. Play money only; the return is still 102%.
 - A nineteenth set, **Rainshrine**: 45 creatures of a rain-washed bamboo shrine (RNS-001 to RNS-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a slate-blue sky and mist, a lacquer-red gate across the path, stone lanterns with a warm glow, wet stone steps with ripples, dark bamboo at the edges with drooping leaves, and falling rain. Each rarity wears the set's own bamboo leaves: on the Uncommon to Epic heads, in a plume behind the Legend, and on an ink-black band on the Mythic. Three foil packs (Sprout a red Lanternlet, Ember the Mistmane Lion, Prism the Shrine Queen), four card backs with a ring of ten bamboo leaves, a bamboo-leaf glitter for the Epic and Legend holo, and a slow slant of little bamboo leaves when a rare card turns over. Play money only; the return is still 102%.
 - A twentieth set, **Archivale**: 45 creatures of a moonlit library (ARV-001 to ARV-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of an ink-blue hall with a tall arched window and a full moon, far shelves of books in the dark, bookcases at both edges with colored spines and pale-gold bands, a burgundy carpet with gold diamonds running to the window, moonbeams, brass lamps with green shades, loose pages drifting, open books floating and a rolling ladder on the rarer cards. Each rarity wears the set's own feather quills: on the Uncommon to Epic heads, in a fan behind the Legend, and as a dark band of five quills on the Mythic. Three foil packs in library green, burgundy and ink blue (Sprout a violet Common, Ember the blue Quillmane Lion, Prism the gold Archive Queen), four card backs with a ring of ten quills, a quill glitter for the Epic and Legend holo, and a fall of little gold quills when a rare card turns over. With twenty sets the rack still shows nine and an All chip. Play money only; the return is still 102%.
+- Pack Rip: every pack's foil crimp now carries a row of small stamps of its set's own shape (stars on Glowfen and Starfall, snowflakes on Frostveil, cogs on Gearwick, leaves on Gloomwood, quills on Archivale and so on), top and bottom, so the sixty packs no longer share one plain rib. The label stays the star at the rack's size. Play money only; the return is still 102%.
+- Pack Rip: the Prism packs of Gearwick, Rainshrine and Archivale now show the set's Hart (a cyan, a green and a green droplet with a crown) instead of a yellow Queen, so the row of twenty Prism packs no longer has five yellow Queens. Play money only; the return is still 102%.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Sprout pack's picture is bigger and bolder in eight sets. Cloudreach, Gearwick, Sandmere, Gloomwood, Dawnpetal, Sweetmoor, Gemhollow and Neonvale showed a small winged creature on the label; each now shows a big round or wide creature with ears or a tail, in a color that stands off its pack (Pillowpip, Whirligig, Duskit, Sporepup, Pollenpup, Caramelit, Lumit and Bytelet), and the three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Prism pack's picture is 15 percent bigger in all nineteen sets. The Mythic on the Prism label (a round, haloed creature with a crown) was about two thirds the size of the Ember pack's Legend, so the Prism row read smaller than the other two at the size the rack and the lobby tile draw. The creature now fills more of the label window, with its crown and halo still clear of the set name, and the ribbon text always sits on top of the creature's floor ring (Cloudreach's "PRISM PACK" was crossed by the ring until this). Play money only; the return is still 102%.

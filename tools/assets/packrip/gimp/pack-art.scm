@@ -4,6 +4,7 @@
 ; Theme "night" (Starfall) adds a star field and a crescent moon, theme "frost" (Frostveil) snow and snowflakes, theme "cinder" (Cindervale) a volcano and embers; both confine the mascot's halo to the mascot's own glow.
 (define (pack-art-job job here)
   (load (string-append here "/compose.scm"))
+  (load (string-append here "/glitter.scm"))
   (let* ((out (list-ref job 0)) (mascot (list-ref job 1)) (title (list-ref job 2)) (tier (list-ref job 3)) (sub (list-ref job 4))
          (dark (list-ref job 5)) (mid (list-ref job 6)) (light (list-ref job 7)) (glow (list-ref job 8)) (seed (list-ref job 9))
          (night (and (> (length job) 10) (equal? (list-ref job 10) "night")))
@@ -25,6 +26,7 @@
          (glass (and (> (length job) 10) (equal? (list-ref job 10) "glass")))
          (shrine (and (> (length job) 10) (equal? (list-ref job 10) "shrine")))
          (library (and (> (length job) 10) (equal? (list-ref job 10) "library")))
+         (stamp (if (> (length job) 12) (list-ref job 12) ""))
          (W 1024) (H 1600) (r (rng-make seed))
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -261,6 +263,18 @@
       (gimp-selection-none image)
       ; Cloudreach's sky covers the whole label, so an overlay left the seals pale: they are laid on in normal mode, deep blue
       (if sky (begin (gimp-layer-set-opacity seal 78) (gimp-layer-set-mode seal LAYER-MODE-NORMAL)) (begin (gimp-layer-set-opacity seal 55) (gimp-layer-set-mode seal LAYER-MODE-OVERLAY))))
+    ; pack rounds, round 60: a row of the set's own shape (the glitter kinds of glitter.scm) stamped along the middle of each crimp seal, sixteen a row and alternately turned, a dark shadow under a pale face,
+    ; so the packs of two sets differ at the crimp as well as in the label; packs.py's label-brightness bump raises them
+    (if (> (string-length stamp) 0)
+        (let ((st (new-layer image "stamps" W H LAYER-MODE-NORMAL 78)))
+          (let loop ((k 0))
+            (if (< k 16)
+                (let* ((x (+ 32 (* k 64))) (t (if (even? k) -0.35 0.35)))
+                  (glitter-flavor image st stamp (+ x 2.5) 98 26 t (scale-color dark 0.3))
+                  (glitter-flavor image st stamp (+ x 2.5) 1513 26 t (scale-color dark 0.3))
+                  (glitter-flavor image st stamp x 95 26 t (scale-color light 1.0))
+                  (glitter-flavor image st stamp x 1510 26 t (scale-color light 1.0))
+                  (loop (+ k 1)))))))
     ; pack rounds, round 9: the tear line the game cuts along (13.4% of the height, y 214) is marked as a pack's perforation: a row of short dashes and a notch at each edge
     (let ((pf (new-layer image "perforation" W H LAYER-MODE-NORMAL 88)))
       (let loop ((x 60))

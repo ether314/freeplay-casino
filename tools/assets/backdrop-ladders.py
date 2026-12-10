@@ -53,6 +53,8 @@ OVERRIDES = {
     'sin-sloth': {'rules': {'html .stage.sin-sloth': (1247, _SIN_RUNGS)}},
     'sin-lust': {'rules': {'html .stage.sin-lust': (1247, _SIN_RUNGS)}},
 }
+# the Horse Race lane (queue 573 item 172, closing item 137): `.hr-track .hr-lane` is a 14 to 1 strip (the 2800 by 200 master; the aspect is height over width) stretched to the lane with `0 0 / 100% 100%`, so it is not `cover` and the probe skips it; the lane is 528 by 38 CSS px at every window from 600 px up and 260 to 366 px wide below that (measured on horses and horsesboost at ten window widths), so one ladder is read at 528 px. `tools/playtest/track-lane-width.cjs` fails if a lane grows past 528.5 px
+OVERRIDES['track'] = {'master': 'assets/track/bg-track-2800.png', 'aspect': 1 / 14, 'rules': {'.hr-track .hr-lane': (528, [(1, 640), (1.25, 800), (1.5, 960), (2, 1280), (2.5, 1600), (3, 1920), (4, 2400)])}}
 # the Gem Pairs game stage (queue 143 b): its own family `pairs-stage` (copies assets/bg-pairs-stage-<width>.webp from the same master as `pairs`), a cover background drawn at 540 px at every window (height-driven: the box is 360 px tall)
 OVERRIDES['pairs-stage'] = {'master': 'assets/pairs/bg-pairs-2400.png', 'aspect': 2 / 3, 'rules': {'.mg:has(.gp-grid) .mg-stage': (540, [(1, 640), (1.25, 800), (1.5, 960), (2, 1280), (2.5, 1600), (3, 1920), (4, 2400)])}}
 # the Gem Pairs lobby tile (queue 144 a): `.art.art-memory` is drawn 282 to 442 px at every density, a 1.57 spread; each copy is 420 px times the previous descriptor, so a density's narrowest draw is at most 1.5 times its copy (the probe's 501.6 px at a 540 px window is a wider tile than that pass measured at 480x667; item 136 reads it)
@@ -461,6 +463,13 @@ def main():
 # lane's scratchpad: the painted art box), and each view takes the copy whose descriptor is the first at or above its DPR.
 # Informational: `--density` prints the report and exits 0; the gate (`--check`) does not read it until the tiles are fixed.
 TILE_VIEWS = {
+    # queue 192 item 2: the lobby selectors are .art.art-coinpusher and .art.art-pachinko, so the keys match the class names (the copies are 3:2 wide crops, see docs/lanes/art.md queue 191)
+    'coinpusher': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+                   (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
+    'pachinko': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+                 (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
+    'marbles': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),
+                (263, 188, 1.5), (315, 188, 1.5), (442, 188, 1.5), (352, 188, 1.25), (282, 188, 1.25), (352, 188, 1.5), (282, 188, 1.5), (352, 188, 2), (282, 188, 2)],
     # 1.25x and 1.5x are in the list too (queue 153): the live rules serve a 1.25x and a 1.5x copy, and at those ratios the
     # device box is 1.25 or 1.5 times the css box, so the cap is checked there as well.
     'breaker': [(263, 188, 1), (315, 188, 1), (442, 188, 1), (263, 188, 1.25), (315, 188, 1.25), (442, 188, 1.25),

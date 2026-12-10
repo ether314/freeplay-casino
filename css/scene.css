@@ -27,9 +27,9 @@ svg.pl-board { background: radial-gradient(ellipse at 50% 0%, rgba(123, 63, 228,
 svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a flat fill on .pl-ball; the gradient is defined in plinko.js, and the flat gold is the fallback */
 .crash .crash-view { background: radial-gradient(ellipse at 50% 100%, rgba(123, 63, 228, 0.22), rgba(0, 0, 0, 0.35) 78%), image-set(url('../assets/bg-crash-960.webp') 1x, url('../assets/bg-crash-1100.webp') 1.25x, url('../assets/bg-crash-1280.webp') 1.5x, url('../assets/bg-crash-1500.webp') 2x, url('../assets/bg-crash-1920.webp') 2.5x, url('../assets/bg-crash-2200.webp') 3x, url('../assets/bg-crash-2400.webp') 4x) center / cover no-repeat, #0a0624; }
 
-/* Horse Race lanes: turf with a start line and a checkered finish strip (assets/bg-track-1400.webp, 2x bg-track-2800.webp), stretched to the lane so the finish
+/* Horse Race lanes: turf with a start line and a checkered finish strip (assets/bg-track-<width>.webp, one copy per density from the 2800 master, tools/assets/backdrop-ladders.py family `track`), stretched to the lane so the finish
    stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
-.hr-track .hr-lane { background: image-set(url('../assets/bg-track-1400.webp') 1x, url('../assets/bg-track-2800.webp') 2x) 0 0 / 100% 100% no-repeat, #0f5e3a; }
+.hr-track .hr-lane { background: image-set(url('../assets/bg-track-640.webp') 1x, url('../assets/bg-track-800.webp') 1.25x, url('../assets/bg-track-960.webp') 1.5x, url('../assets/bg-track-1280.webp') 2x, url('../assets/bg-track-1600.webp') 2.5x, url('../assets/bg-track-1920.webp') 3x, url('../assets/bg-track-2400.webp') 4x) 0 0 / 100% 100% no-repeat, #0f5e3a; }
 
 /* Bet chips: app.css meant each chip to have white edge spots (the wedges in .chip::before), but masked them with `radial-gradient(circle, ...)`. A bare `circle`
    sizes to the farthest corner, so its 74% mark sat at about 31 px from the centre, outside the 30 px chip, and the whole layer was masked away: the spots never
@@ -215,7 +215,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mg:has(.gp-grid) .mg-overlay,
 .mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.9) 58%, rgba(14, 6, 28, 0.5) 100%); }
 
-.mn-screen .mn-grid { background: image-set(url('../assets/bg-mines-grid-495.webp') 1x, url('../assets/bg-mines-grid-660.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
+.mn-screen .mn-grid { background: image-set(url('../assets/bg-mines-800.webp') 1x, url('../assets/bg-mines-grid-660.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .kn-screen .kn-board { background: radial-gradient(ellipse at 50% 50%, rgba(8, 14, 20, 0.72) 0%, rgba(8, 14, 20, 0.7) 50%, rgba(8, 14, 20, 0.5) 100%), image-set(url('../assets/bg-keno-1280.webp') 1x, url('../assets/bg-keno-1600.webp') 1.25x, url('../assets/bg-keno-1920.webp') 1.5x, url('../assets/bg-keno-2000.webp') 4x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .lottery .lt-panel { background: linear-gradient(rgba(8, 10, 24, 0.5), rgba(8, 10, 24, 0.5)), image-set(url('../assets/bg-lucky-480.webp') 1x, url('../assets/bg-lucky-640.webp') 1.5x, url('../assets/bg-lucky-960.webp') 2x, url('../assets/bg-lucky-1100.webp') 2.5x, url('../assets/bg-lucky-1280.webp') 3x, url('../assets/bg-lucky-1440.webp') 4x) center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
 
@@ -1899,6 +1899,8 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 button.mb-pick { color: #0b0614; }
 
 .art-dice .die.c { transform: translateY(-14px) rotate(2deg); z-index: 3; }
+/* a lone die (Three Faces, Odd Die, Big Die, Dice Climb and the other one-die tiles) sits in the middle of the ring, not on its top edge: the -14px lift is for the middle die of three (art lane, queue 573 item 171) */
+.art-dice .die.c:only-of-type { transform: translateY(16px) rotate(2deg); }
 .art.art-echo .ge-tile { inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 132px; height: 132px; }
 .art-rl .rps-row { position: relative; z-index: 2; display: flex; gap: 12px; }
 .art-rl .rps-hand { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; line-height: 1; background: radial-gradient(circle at 35% 30%, #fff6c8, #f0b43a 70%); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
@@ -2603,8 +2605,10 @@ body:has(.stage.machine-gem-rush.boost) .bw.gem-tier .bw-inner::after { backgrou
 /* UI-L207-2: a WIN above about ₿1,000 (₿12,500.00 is 152 px at 30 px) is wider than the WIN cell (112 px at 320, 145 px at 390) and spilled into the next cell. The games set the class long on the amount when its text is over eight characters (cross-lane request, docs/lanes/cross-lane.md). At 18 px the longest amount (₿999,999.00, 176 px at 30 px) is 106 px and fits at 320. The default 30 px is unchanged for shorter amounts. */
 .machine-gem-rush .hud-cell.win .win-amount.long { font-size: 18px; }
 
-/* Puzzle boards (art lane, queue 573 item 165): the 68 boards that each game stylesheet paints as the same flat `background: rgba(8, 6, 10, 0.55)` panel get a violet light from above and a faint
+/* Puzzle boards (art lane, queue 573 item 165): the 70 boards that each game stylesheet paints as the same flat `background: rgba(8, 6, 10, 0.55)` panel get a violet light from above and a faint
    woven slate, as `background-image` only, so each game's own colour, border and radius stay. Regenerate the list with `python3 tools/assets/board-panels.py --write` when a game adds a board. */
-body :is(.bb-board, .bds-board, .bf-board, .bhd-board, .br-board, .cb-board, .cc-board, .cot-board, .cp-board, .cpn-board, .cr-board, .crx-board, .dfd-board, .dhd-board, .dml-board, .ds-board, .elv-board, .eos-board, .gap-board, .gt-board, .hch-board, .hp-board, .hs-board, .lc-board, .ldc-board, .lgc-board, .lnt-board, .low-board, .lu-board, .mbx-board, .mc-board, .mir-board, .mm-board, .mr-board, .ms-board, .nh-board, .odd-board, .pk-board, .pkl-board, .prd-board, .pu-board, .rb-board, .rdc-board, .rdl-board, .rkn-board, .rng-board, .rr-board, .sb-board, .sch-board, .sed-board, .sg-board, .sg2-board, .shg-board, .sm-board, .sp-board, .spd-board, .spl-board, .ss-board, .tf-board, .tg-board, .tgw-board, .th-board, .tm-board, .tp-board, .trp-board, .wjg-board, .wsc-board, .zz-board) {
+body :is(.bb-board, .bds-board, .bf-board, .bhd-board, .br-board, .cb-board, .cc-board, .cot-board, .cp-board, .cpd-board, .cpn-board, .cr-board, .crx-board, .dfd-board, .dhd-board, .dml-board, .ds-board, .elv-board, .eos-board, .gap-board, .gt-board, .hch-board, .hp-board, .hrw-board, .hs-board, .lc-board, .ldc-board, .lgc-board, .lnt-board, .low-board, .lu-board, .mbx-board, .mc-board, .mir-board, .mm-board, .mr-board, .ms-board, .nh-board, .odd-board, .pk-board, .pkl-board, .prd-board, .pu-board, .rb-board, .rdc-board, .rdl-board, .rkn-board, .rng-board, .rr-board, .sb-board, .sch-board, .sed-board, .sg-board, .sg2-board, .shg-board, .sm-board, .sp-board, .spd-board, .spl-board, .ss-board, .tf-board, .tg-board, .tgw-board, .th-board, .tm-board, .tp-board, .trp-board, .wjg-board, .wsc-board, .zz-board) {
   background-image: radial-gradient(ellipse 90% 65% at 50% 0%, rgba(150, 110, 230, 0.28), transparent 72%), repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 6px);
 }
+/* A face-down lobby tile card (art lane, queue 573 item 167): the violet diamond back of the Three Card Poker tile, drawn on `.mini-card`, with a gold hairline. */
+.art .mini-card.back { background: repeating-linear-gradient(45deg, #2a1a6a 0 6px, #3d2a86 6px 12px); box-shadow: inset 0 0 0 3px rgba(247, 201, 72, 0.85), 0 10px 20px rgba(0, 0, 0, 0.45); }

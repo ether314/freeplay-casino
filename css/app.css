@@ -1374,7 +1374,7 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 /* UI-O1078-1: Two Dice's eleven numbers in one row (44 px tall, 50 px wide) on a phone held sideways. UI-O1034-1 set six to a row, so they took two rows (116 px of picks). The Pick label keeps its own line. Measured at 667 by 375: see the set 1078 notes. Portrait unchanged. */
 @media (orientation: landscape) and (max-height: 430px) { body .game.twodice .ck-picks > .ck-num, body .game.twodiceboost .ck-picks > .ck-num { flex: 0 0 auto; width: 50px; min-width: 0; height: 44px; min-height: 44px; } body .game.twodice .chips, body .game.twodiceboost .chips { flex-wrap: nowrap; gap: 4px; } body .game.twodice .dice-stat, body .game.twodiceboost .dice-stat { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: 0; height: 44px; } body .game.twodice .dice-stat > *, body .game.twodiceboost .dice-stat > * { margin: 0; } body .game.twodice .ck-die, body .game.twodiceboost .ck-die { width: 56px; height: 56px; } body .game.twodice .ck-screen, body .game.twodiceboost .ck-screen { padding-top: 6px; padding-bottom: 6px; min-height: 0; height: auto; } body .game.twodice .dice-message, body .game.twodiceboost .dice-message { margin: 2px 0; padding-top: 0; padding-bottom: 0; } }
 /* UI-O1125-1: Two Dice's Pick label sat on its own line above the eleven numbers (set 1110 left it there). On a phone held sideways the label sits beside the numbers, and the numbers are 40 px wide (from 50) so the row fits. Measured at 667 by 375: see the set 1129 notes. Portrait unchanged. */
-@media (orientation: landscape) and (max-height: 430px) { body .game.twodice .ck-picks, body .game.twodiceboost .ck-picks { flex-wrap: nowrap; align-items: center; gap: 4px; } body .game.twodice .ck-picks > .label, body .game.twodiceboost .ck-picks > .label { flex: 0 0 auto; width: auto; margin: 0 4px 0 0; } body .game.twodice .ck-picks > .ck-num, body .game.twodiceboost .ck-picks > .ck-num { width: 40px; flex: 0 0 40px; min-width: 0; } }
+@media (orientation: landscape) and (max-height: 430px) { body .game.twodice .ck-picks, body .game.twodiceboost .ck-picks { flex-wrap: nowrap; align-items: center; gap: 4px; } body .game.twodice .ck-picks > .label, body .game.twodiceboost .ck-picks > .label { flex: 0 0 auto; width: auto; margin: 0 4px 0 0; } body .game.twodice .ck-picks > .ck-num, body .game.twodiceboost .ck-picks > .ck-num { width: 44px; flex: 0 0 44px; min-width: 0; } }
 @media (orientation: landscape) and (max-height: 430px) and (max-width: 600px) { body .game.twodice .ck-picks, body .game.twodiceboost .ck-picks { flex-wrap: wrap; } body .game.twodice .ck-picks > .label, body .game.twodiceboost .ck-picks > .label { width: 100%; } }
 /* UI-O1128-1: Dragon Tiger on a phone held sideways. The Dragon | Tiger mode row sat as its own 46 px row above the bet panel (Deal 412 px down). The section is a grid here: the felt and the modes sit side by side (the modes stacked in a 150 px column beside the felt), and the bet panel and hint span the width. Measured at 667 by 375: see the set 1139 notes. Portrait unchanged. */
 @media (orientation: landscape) and (max-height: 430px) { body .game.dragontiger, body .game.dragontigerboost { display: grid; grid-template-columns: minmax(0, 1fr) 150px; column-gap: 10px; row-gap: 4px; align-items: center; } body .game.dragontiger > .game-head, body .game.dragontigerboost > .game-head, body .game.dragontiger > .bj-panel, body .game.dragontigerboost > .bj-panel, body .game.dragontiger > .hint, body .game.dragontigerboost > .hint { grid-column: 1 / -1; } body .game.dragontiger > .dt-felt, body .game.dragontigerboost > .dt-felt { grid-column: 1; grid-row: 2; } body .game.dragontiger > .dice-modes, body .game.dragontigerboost > .dice-modes { grid-column: 2; grid-row: 2; grid-template-columns: 1fr; gap: 6px; } }
@@ -1399,7 +1399,7 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 /* UI-O1032-1: Dice Duel's two dice rows sat one above the other on a phone held sideways (the screen was 459 px tall, Roll 788 px down). Each stat now sits beside its dice, two columns: the screen is 276 px and Roll is 605 px down at 667 by 375. */
 @media (orientation: landscape) and (max-height: 430px) { .game.diceduel .ck-screen { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; align-items: center; } }
 /* UI-O1034-1: Two Dice on a phone held sideways: dice 84 px instead of 110, and the eleven numbers in two rows of six at 44 px (still a full tap target). Roll 681 to 639 px at 667 by 375. The stat panel stays below the picks: it sits outside the dice screen, so moving it is a markup change, not a rule. */
-@media (orientation: landscape) and (max-height: 430px) { .game.twodice .ck-die { width: 84px; height: 84px; } .game.twodice .ck-picks > .ck-num { flex: 0 0 calc((100% - 40px) / 6); min-width: 0; height: 44px; min-height: 44px; } }
+@media (orientation: landscape) and (max-height: 430px) { .game.twodice .ck-die { width: 84px; height: 84px; } .game.twodice .ck-picks > .ck-num { flex: 0 0 44px; min-width: 0; height: 44px; min-height: 44px; } }
 /* UI-O1035-1: Chuck-a-Luck's three dice at 84 px instead of 110 on a phone held sideways (the dice were the tallest block). Roll 622 to 596 px at 667 by 375. */
 @media (orientation: landscape) and (max-height: 430px) { .game.chuck .ck-die { width: 84px; height: 84px; } }
 /* UI-O1036-1: Over or Under's two dice at 84 px instead of 110 on a phone held sideways (the dice were the tallest block). Roll 543 to 517 px at 667 by 375 (measured below). */
@@ -1918,7 +1918,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.plus3, .plus3boost) .plus3-table { margin: 4px 0 !important; }
   body .game:is(.plus3, .plus3boost) .pr-slot { zoom: 0.85; }
   body .game:is(.plus3, .plus3boost) .ck-pays { row-gap: 0 !important; }
-  body .game:is(.walk, .walkboost) .wk-picks { margin: 4px 0 !important; zoom: 0.9; }
+  body .game:is(.walk, .walkboost) .wk-picks { margin: 4px 0 !important; zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.walk, .walkboost) .wk-steps { margin: 4px 0 !important; zoom: 0.8; }
   body .game:is(.walk, .walkboost) .ck-pays { row-gap: 0 !important; }
 }
@@ -1946,6 +1946,17 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .pr-slot { zoom: 0.85; }
   body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .ck-pays { margin-top: 0 !important; }
   body .game:is(.pickcolor, .pickcolorboost, .pickrank, .pickrankboost, .picksuit, .picksuitboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
+  body .game:is(.pickrank, .pickrankboost) { zoom: 1; }
+  body .game:is(.pickcolor, .pickcolorboost, .picksuit, .picksuitboost) { zoom: 1; }
+  body .game:is(.repeatroll, .repeatrollboost, .diceclimb, .diceclimbboost, .twobag, .twobagboost, .newhigh, .newhighboost, .rollflip, .rollflipboost, .sixagain, .sixagainboost, .edgewalk, .edgewalkboost, .craps, .crapsboost, .reddog, .reddogboost, .sixcount, .sixcountboost, .doubles, .doublesboost, .acehunt, .acehuntboost, .wildtripleboost) { zoom: 1; }
+  body .game:is(.fivecard, .triple, .wildtriple) { zoom: 1; }
+  body .game:is(.fivecard, .triple, .wildtriple) .bj-panel > .bet-line { row-gap: 4px; }
+  body .game:is(.fivecard, .triple, .wildtriple) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+  body .game:is(.walk, .starpair, .tworeel, .neighbour, .alldiff, .redfive, .faces, .aces5, .hightotal, .lowdice, .topcard, .oddtotal, .bigdie, .odddie, .bothbig, .eitherbig, .justonebig, .loneone, .anypair) { zoom: 1; }
+  body .game:is(.walk, .starpair, .tworeel, .neighbour, .alldiff, .redfive, .faces, .aces5, .hightotal, .lowdice, .topcard, .oddtotal, .bigdie, .odddie, .bothbig, .eitherbig, .justonebig, .loneone, .anypair) .bj-panel > .bet-line { row-gap: 4px; }
+  body .game:is(.walk, .starpair, .tworeel, .neighbour, .alldiff, .redfive, .faces, .aces5, .hightotal, .lowdice, .topcard, .oddtotal, .bigdie, .odddie, .bothbig, .eitherbig, .justonebig, .loneone, .anypair) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+  body .game:is(.edgewalk, .rollflip, .twobag) { zoom: 1; }
+  body .game:is(.edgewalk, .rollflip, .twobag) .bj-panel > .bet-line { row-gap: 4px; }
 }
 
 /* UI-O1245-1: Craps and Craps Boost at 568 by 320: the felt is 174px tall and its dice 71px, so Flip, Roll or Throw ends about 35px below the edge. Trim the felt's padding, draw the dice at 80% and close the bet button padding. */
@@ -1998,7 +2009,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 /* UI-O1247-4: Repeat Roll and Switch Grid at 568 by 320: Repeat Roll's pick and dice rows have 14px margins that collapse, and its die and bet button are tall, so Roll ends 44px below the edge; Switch Grid's 196px grid is the main height, so Deal ends 36px below. Trim the margins and draw the dice and grid a little smaller. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.repeatroll, .repeatrollboost) .rr-picks { margin: 4px 0 !important; zoom: 0.85; }
+  body .game:is(.repeatroll, .repeatrollboost) .rr-picks { margin: 4px 0 !important; zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.repeatroll, .repeatrollboost) .rr-dice { margin: 4px 0 !important; }
   body .game:is(.repeatroll, .repeatrollboost) .rr-die { zoom: 0.8; }
   body .game:is(.repeatroll, .repeatrollboost, .switchgrid, .switchgridboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
@@ -2103,27 +2114,27 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 
 /* UI-O1258-2: the same band at 568 by 320, after the full-width bet panel: the bet line and its Deal button sit in a little less room, the chip row is drawn at 80%, the pay pills at 80%, and the dice and ladder pictures at 80%. Each is a child of the game, so the rule reaches only these routes. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bj-panel > .chips { zoom: 1; }
   body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bet-line { row-gap: 2px; column-gap: 8px; }
   body .game:is(.diceduel, .diceduelboost, .coinstreak, .coinstreakboost, .ladder, .ladderboost, .overunder, .overunderboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
   body .game:is(.diceduel, .diceduelboost, .overunder, .overunderboost) .ck-pays { zoom: 0.8; }
   body .game:is(.diceduel, .diceduelboost, .overunder, .overunderboost) .ck-screen { zoom: 0.8; }
   body .game:is(.ladder, .ladderboost, .coinstreak, .coinstreakboost) .lad-ladder { zoom: 0.7; }
-  body .game:is(.overunder, .overunderboost) .dice-panel { zoom: 0.8; }
+  body .game:is(.overunder, .overunderboost) .dice-panel { zoom: 1; }
 }
 
 /* UI-O1258-3: Over Under and boost at 568 by 320, 7 px over after the trims above: the pay row and the picture row lose their gaps and the bet line is drawn at 90%. */
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.overunder, .overunderboost) .ck-pays { margin-top: 0 !important; }
   body .game:is(.overunder, .overunderboost) .ck-screen { margin-bottom: 0 !important; }
-  body .game:is(.overunder, .overunderboost) .bet-line { zoom: 0.9; }
+  body .game:is(.overunder, .overunderboost) .bet-line { zoom: 1; }
 }
 
 /* UI-O1259-1: the faces and pick family at 568 by 320 (Four Faces, Five Faces, Three Faces, Two Faces, Face Pick, Double Pick, Triple Pick, Chuck-a-Luck and their boosts): the bet panel is split into halves by the 430 px rule, so the bet line stands 164 px tall and Deal ends 432 to 459 px down. Give the panel the full width, as in set 1258, with the chips drawn at 80% and the bet line gaps and Deal padding trimmed. */
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel { display: block; max-width: none; }
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
-  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bj-panel > .chips { zoom: 1; }
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
 }
 
@@ -2131,31 +2142,31 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-screen { zoom: 0.8; margin-top: 4px !important; }
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-pays { zoom: 0.8; margin-top: 0 !important; }
-  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-picks { zoom: 0.85; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-picks { zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
 }
 
 /* UI-O1259-3: the same family, 4 px over after 1259-2: the picture row loses its bottom margin and the pick row is drawn at 80%. */
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-screen { margin-bottom: 0 !important; }
-  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-picks { zoom: 0.8; }
+  body .game:is(.facepick, .facepickboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .threefaces, .threefacesboost, .twofaces, .twofacesboost, .doublepick, .doublepickboost, .triplepick, .triplepickboost, .chuckaluck, .chuckaluckboost) .ck-picks { zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
 }
 
 /* UI-O1259-4: Chuck-a-Luck and boost (their section class is "chuck", not the route id) at 568 by 320: the same full-width bet panel and trims as the faces family in 1259-1 to 1259-3, with the bet line drawn at 90% so Deal clears the edge. */
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.chuck) .bj-panel { display: block; max-width: none; }
   body .game:is(.chuck) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
-  body .game:is(.chuck) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.chuck) .bj-panel > .chips { zoom: 1; }
   body .game:is(.chuck) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
   body .game:is(.chuck) .ck-screen { zoom: 0.8; margin-top: 4px !important; margin-bottom: 0 !important; }
   body .game:is(.chuck) .ck-pays { zoom: 0.8; margin-top: 0 !important; }
-  body .game:is(.chuck) .ck-picks { zoom: 0.75; margin-bottom: 0 !important; }
-  body .game:is(.chuck) .bet-line { zoom: 0.88; }
+  body .game:is(.chuck) .ck-picks { zoom: 1; margin-bottom: 0 !important; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
+  body .game:is(.chuck) .bet-line { zoom: 1; }
 }
 
 /* UI-O1259-5: Double Pick, Triple Pick and boosts at 568 by 320: the face row (44 px, 14 px margins) is drawn at 80% with 4 px margins, and the bet line at 88%, so Deal ends above 320 px. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .dp-faces { margin: 4px 0 8px !important; zoom: 0.8; }
-  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .bj-panel > .bet-line { zoom: 0.88; }
+  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .dp-faces { margin: 4px 0 8px !important; zoom: 1; }
+  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .bj-panel > .bet-line { zoom: 1; }
 }
 
 /* UI-O1260-1: Six Symbols, Heads Red, Rock Paper Scissors, Three Card, Two Dice and their boosts at 568 by 320: the bet panel is split into halves by the 430 px rule, so the bet line stands 152 to 164 px tall and Deal ends 438 to 467 px down. Give the panel the full width (as UI-O1259-1), with the chips at 80%, bet line gaps and Deal padding trimmed. */
@@ -2170,12 +2181,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.symbols) .bj-panel { display: block; max-width: none; }
   body .game:is(.symbols) .bj-panel > .bet-line { margin: 0; flex-wrap: wrap; row-gap: 2px; column-gap: 8px; }
-  body .game:is(.symbols) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.symbols) .bj-panel > .chips { zoom: 1; }
   body .game:is(.symbols) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
   body .game:is(.symbols) .ck-screen { zoom: 0.8; margin-bottom: 0 !important; }
-  body .game:is(.symbols) .ck-picks { zoom: 0.8; }
+  body .game:is(.symbols) .ck-picks { zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.symbols) .ck-pays { zoom: 0.8; margin-top: 0 !important; }
-  body .game:is(.symbols) .bet-line { zoom: 0.85; }
+  body .game:is(.symbols) .bet-line { zoom: 1; }
   body .game:is(.headsred, .headsredboost) .hl-row { zoom: 0.8; }
 }
 
@@ -2183,33 +2194,33 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.headsred, .headsredboost) .ck-screen { zoom: 0.8; }
   body .game:is(.headsred, .headsredboost) .ck-pays { zoom: 0.8; }
-  body .game:is(.rps, .rpsboost) .rps-hands { margin: 4px 0 !important; zoom: 0.85; }
+  body .game:is(.rps, .rpsboost) .rps-hands { margin: 4px 0 !important; zoom: 1; }
   body .game:is(.rps, .rpsboost) .ck-screen { zoom: 0.8; }
   body .game:is(.rps, .rpsboost) .ck-pays { zoom: 0.8; }
   body .game:is(.threecard, .threecardboost) .tcp-felt { zoom: 0.75; }
   body .game:is(.twodice, .twodiceboost) .ck-picks { margin-top: 4px !important; }
   body .game:is(.twodice, .twodiceboost) .ck-screen { zoom: 0.8; }
   body .game:is(.twodice, .twodiceboost) .dice-stat { zoom: 0.8; }
-  body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bet-line { zoom: 0.88; }
+  body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bet-line { zoom: 1; }
 }
 
 /* UI-O1261-2: the same four routes, a second trim: the pay rows lose their top margin, the picture rows their bottom margin and the chip rows are drawn at 70%. */
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .ck-pays { margin-top: 0 !important; }
   body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .ck-screen { margin-bottom: 0 !important; }
-  body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bj-panel > .chips { zoom: 0.7; }
+  body .game:is(.headsred, .headsredboost, .rps, .rpsboost, .threecard, .threecardboost, .twodice, .twodiceboost) .bj-panel > .chips { zoom: 1; }
 }
 
 /* UI-O1261-3: the last of the four: the Two Dice pick row at 70%, the Three Card felt at 65%, and the Heads Red boost's picture row at 80%. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.twodice, .twodiceboost) .ck-picks { zoom: 0.7; }
+  body .game:is(.twodice, .twodiceboost) .ck-picks { zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.threecard, .threecardboost) .tcp-felt { zoom: 0.65; }
   body .game:is(.headsredboost) .ck-screen { zoom: 0.75; }
 }
 
 /* UI-O1261-4: the rest of the four, a last trim: the bet line of Three Card and Two Dice at 80%, and the Heads Red boost's symbol row at 80%. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.threecard, .threecardboost, .twodice, .twodiceboost) .bet-line { zoom: 0.8; }
+  body .game:is(.threecard, .threecardboost, .twodice, .twodiceboost) .bet-line { zoom: 1; }
   body .game:is(.headsredboost) .hl-row { zoom: 0.8; }
   body .game:is(.twodice, .twodiceboost) .dice-stat { zoom: 0.7; }
 }
@@ -2922,3 +2933,9 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-O1531-1: the bet steppers (.step) were 34 px at 761 to 800 px portrait, just past the 561 to 760 band of UI-O1311-1, so the slot-style machines (Slots, Gem 3D, Vault Rush, the seven sins, Girls and their boosts) had 28 targets under 44 px on the 768 by 1024 tablet bar (set 1531). */
 @media (orientation: portrait) and (min-width: 761px) and (max-width: 800px) { .step { width: 44px; height: 44px; } }
+
+/* UI-1836-1: at the tablet width the Your numbers button wraps under Sound on; the row gap is 8 px (was 6 px), so the two tap targets are 8 px apart. Portrait 701 to 900 px only: the 561 to 700 band keeps its 900 px fold budget. */
+@media (min-width: 701px) and (max-width: 900px) and (orientation: portrait) { .topbar { row-gap: 8px; } }
+
+/* UI-1839-1: at desktop widths the bet tools (Half, Double, Clear) and the Crash auto cash-out pills sit 6 px apart; 8 px from 1100 px up. Phone and tablet spacing is unchanged. */
+@media (min-width: 1100px) { body .dice-bet-tools, body .crash-autos { gap: 8px; } }
