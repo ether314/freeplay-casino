@@ -1,3 +1,6 @@
+## Games lane: new game Pairing Dice and Pairing Dice Boost
+
+- Six dice pair up by face; the number of pairs pays and the paired dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: Plinko and Pachinko get soft, glowing lights behind the pegs instead of flat bubbles
 
 The night backdrop of Plinko, Pachinko and their two lobby tiles had sixteen big flat pastel circles that looked like soap bubbles and hid the gold pegs. They are soft, dimmer, coloured lamps with a brighter rim now, like out-of-focus lights, so the pegs and the ball read clearly. The pictures are 4 percent smaller to load too.
