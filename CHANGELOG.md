@@ -1,3 +1,7 @@
+## UI lane: about ninety games keep their main button on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a game screen with a bet panel now puts the panel on the right and the game on the left, so its Deal, Roll, Flip or Spin button is on screen. At 900 by 600, about ninety games had that button below the fold; now two do (Bingo and Pack Rip). Phones and larger screens are unchanged.
+
 ## UI lane: seven more games keep their main button on screen on a short tablet
 
 On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), Baccarat, Wheel, Marble Race, Gem Breaker, Gem Stack, Coin Pusher and Scratch put the playing area on the left and the controls on the right, so the main button (Deal, Spin, Start race, Launch, Drop, Buy card) is on screen. Phones and larger screens are unchanged.
