@@ -15780,7 +15780,15 @@ QUEUE 121 (written 2026-12-10, each item names its check):
 - (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 121, written 2026-12-10): (a) measure the card's drawn area so the Heads and Red row is measured, not estimated.
+- (a) DONE (2026-12-10), measured, and the earlier estimate was wrong. `tools/assets/tile-boxes.cjs` now takes `SEL` (default `img.sym`; use `SEL=".mini-card, img.sym"`). Before: coin box 92 px (about 54% drawn, so about 4,600 px²); card box 91 × 117 px, mostly filled (about 9,600 px²). The coin was 35% under the pair's mean, the card 35% over: DEFECT, the queue 120 estimate ("close") was wrong. Fixed: `artHeadsRed` draws the coin at 1.2x and the card in a 0.9x wrapper. After: coin box 110 px (about 6,600 px²), card box 67 × 95 px (about 5,700 px²), both about 7% from the mean. Re-read at 2x: balanced. Audit `--ids headsred,headsredboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 exit 0. Changelog and cross-lane lines added. The Boost shares the picture; the audit id is the plain one, so the Boost is covered by the shared function, not a separate read (recorded).
+- Process note: `symbol-area.cjs` measures SVG files only. A CSS card is measured from its box (tile-boxes) with the fill fraction estimated; the card estimate is good to about 10%, which is enough for a 15% rule.
+
+QUEUE 122 (written 2026-12-10, each item names its check):
+- (a) Measure the other mixed rows the same way (the coin with a die: `artHeadsHigh`, and the Heads and High Boost), with `tile-boxes.cjs` for the die's box. Check: recorded boxes and the 15% rule; a row outside tolerance fixed with the audit at 320 and 390.
+- (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 122, written 2026-12-10): (a) measure the coin and die row (Heads and High) with tile-boxes.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

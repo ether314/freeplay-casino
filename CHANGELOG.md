@@ -1,3 +1,7 @@
+## Art lane: the Heads and Red picture balances the coin and the card
+
+The card was drawn about twice the coin's area, so the coin looked small beside it. The coin is now drawn larger and the card smaller, so the two share the picture about evenly. The Heads and Red Boost shares the picture and changes with it.
+
 ## Art lane: the Crown Wild Triple pictures balance the crown with its neighbours
 
 The crown was drawn about a fifth larger than the 7 and the cherries in both the plain and the Boost Crown Wild Triple tiles. It is now drawn at 92%, so the three symbols sit within 15% of their average size.

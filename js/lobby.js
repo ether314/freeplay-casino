@@ -276,7 +276,8 @@ export const artThreeFaces = () => h('div', { 'aria-hidden': 'true', class: 'art
 export const artFourFaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 3)); // one die (art lane, 2026-11-24)
 export const artFivefaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 5)); // one die (art lane, 2026-11-24)
 export const artHeadsHigh = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), die('r', 6));
-export const artHeadsRed = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), miniCard('7', '♦', true));
+// coin and red card balanced by measured drawn area (art lane, queue 121): the coin was 35% under the pair's mean, the card 35% over; the coin is drawn 1.2x and the card 0.9x
+export const artHeadsRed = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l', 'transform:scale(1.2)'), h('div', { style: 'transform:scale(0.9)' }, miniCard('7', '♦', true)));
 export const artTailsEven = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'c'), die('r', 4));
 export const artAceOrKing = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false)); // one card (art lane, 2026-11-24)
 export const artBothLow = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('2', '♣', false), miniCard('4', '♦', true));
