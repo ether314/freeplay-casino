@@ -6,6 +6,9 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Bingo at 844 by 390 and 667 by 375 (set 1511): Call 438 and 443 px (884 and 894 base). UI-O1511-3 keeps the card in the left column with 44 px cells; overlap 0, tap 0. Still 48 to 68 px below the bar: the right column (stat strip 120 px, caller 92 px, toggle 44 px, Call area 116 px) needs about 50 px cut. Next try: the stat strip in one row and the caller ball at 60 px in this band. Parked after this try (three tries at the two bars and 568 by 320).
+- Marble Race at 844 by 390 and 667 by 375 (set 1511): Start race 497 and 447 px (926 and 936 base). UI-O1511-4 puts the track left and the controls right; overlap 0, tap 0. Still below the bar: the track is 391 px tall, so a track height cap at this band is the next try, parked after two tries (568 by 320 and the bars).
+
 - Pack Rip at 667 by 375 (set 1511): Rip pack 412 px (640 base; 844 by 390 now passes, UI-O1511-1 with its compaction). Tried twice, parked: (1) a 200 px stage minimum at 380 px tall or shorter (UI-O1511-2): no change, because the stage's height also comes from its calc(var(--cw)) minimum in css/packrip.css (a games-lane file, not edited); reverted. (2) the tier and pip compaction at this size gave 412 px. Needs the stage's own height (packrip.css) at short heights: a cross-lane change for the games lane, to be decided next set, or a decided scroll.
 
 - (Set 1510, the landscape bars) none parked yet.
@@ -8851,8 +8854,8 @@ The queue has no unblocked item. Five new items, each with its check:
 
 ## Queue for set 1511 (start item 1 next; the three remaining landscape-bar folds)
 1. (844 by 390 DONE, UI-O1511-1 with compaction; 667 by 375 PARKED at 412 px, see Blocked) Pack Rip at 844 by 390 and 667 by 375 (Rip pack 630 and 640 px): the tablet two-column pattern (UI-O1496-2) in the landscape band 600 to 900 px wide and 430 px tall or shorter. At 568 by 320 it overlapped (7 pairs); the wider columns here may not. Check: landscape-check 0 below at both bars; overlap-check 0 pairs; if it overlaps, record and park.
-2. Bingo at 844 by 390 and 667 by 375 (Call 884 and 894 px): the 480 to 700 rule (UI-O1505-2, card in the left column, cells 44 px) extended to the landscape band. Check: Call at or above the bar; tap-size 0 under 44 px; overlap 0.
-3. Marble Race at 844 by 390 and 667 by 375 (Start race 926 and 936 px): the landscape-band marbles two-column rule (UI-O1504-2 pattern). Check: Start race above the bar, overlap 0, tap 0 under 44 px.
+2. (PARKED in set 1511, see Blocked: Call 438 and 443 px, improved) Bingo at 844 by 390 and 667 by 375 (Call 884 and 894 px): the 480 to 700 rule (UI-O1505-2, card in the left column, cells 44 px) extended to the landscape band. Check: Call at or above the bar; tap-size 0 under 44 px; overlap 0.
+3. (PARKED in set 1511, see Blocked: Start race 497 and 447 px, improved) Marble Race at 844 by 390 and 667 by 375 (Start race 926 and 936 px): the landscape-band marbles two-column rule (UI-O1504-2 pattern). Check: Start race above the bar, overlap 0, tap 0 under 44 px.
 
 ## Queue for set 1509 (start item 1 next; the landscape bars are the committed bars, so these come first)
 1. (DONE in set 1509, UI-O1509-1: 0 below at both bars, overlap 0, tap under 44 px 0, clip 0) Scratch and Scratch Boost at 844 by 390 and 667 by 375 (Buy card 648 and 658 px): the tablet band's two-column rule for scratch (UI-O1494-3, a 900 by 600 pattern) extended to landscape phones 600 to 900 px wide and 430 px tall or shorter. Check: landscape-check at 844 by 390 and 667 by 375 for scratch and scratchboost: 0 below; overlap-check 0 pairs at both sizes.
