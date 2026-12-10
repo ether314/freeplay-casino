@@ -50873,3 +50873,15 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1747. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
   1748. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
 - Start: queue item 1746 (the six ids are read from `audit.cjs list` at the start of the set).
+
+## Set 1493 (items 1746 to 1748 done)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1746: `audit.cjs --ids sixagainboost,letitride,letitrideboost,edgewalk,edgewalkboost,roulette --widths 533`: AUDIT clean (6 game screens and the lobby), exit 0.
+- Item 1747: `text-widows.cjs --widths 533` on the same six: 690 measured, 0 one-word last lines, exit 0.
+- Item 1748: `dot-start.cjs --widths 533` on the same six: 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open), next rolling group, the six routes after roulette in `audit.cjs list` (ids read from the list at the start of the set):
+  1749. Vision: `audit.cjs --ids <next six> --widths 533`. Check: AUDIT clean, exit 0.
+  1750. Vision: `text-widows.cjs --widths 533` on the same six. Check: 0 one-word last lines, exit 0.
+  1751. Vision: `dot-start.cjs --widths 533` on the same six. Check: 0 findings, exit 0.
+- Start: queue item 1749.
