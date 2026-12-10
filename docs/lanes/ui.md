@@ -52085,3 +52085,9 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Pack Rip at 390 by 664: the Rip button's bottom and the sticky row, `fold-check --ids packrip --width 390 --height 664`, written here.
   5. Lobby at 390 by 664: the TILE and hero lines after main's changes, written here.
 - Start: queue item 1 (dice and sixsymbols at 390 by 664 and 320 by 568 on main).
+- set 1668 item 1: dice and sixsymbols (and boost) at 390 by 664 and 320 by 568 on main after the rebase: folds 0, GAP 0 (3 routes each size).
+- set 1668 item 2 (decision, kind 2): headsred, rps, threecard and twodice folded at 390 by 664 (Play 742, Play 713, Deal 792, Roll 794 px) and at 320 by 568. Their markup matches dice (`game <name>` with a direct `.bj-panel` and `.game-head`), so the reorder rule now covers them too (same width and height limits, 800 px). Measured after the change: folds 0 at 390 by 664, 320 by 568, 533 by 768 and 390 by 844 (6 routes); GAP 0. Audit (320, 390, 533, 560, six routes): clean. Overlap at 390 by 664 and 320 by 568 (four routes): 0 pairs. Not yet read by eye at 664 px: `audit shots` ignores `--height` (it shows 844 px), so the reordered look at 664 px is the fold-check and overlap evidence only. Recorded as an open look, not a blocker.
+- set 1668 item 3 (the 20 newest routes at 390 by 844 with the position measure): not run in this set; the queue item is carried to set 1669.
+- set 1668 item 4: Pack Rip at 390 by 664: 1 route, folds 0, GAP 0.
+- set 1668 item 5: lobby at 390 by 664: first tile bottom 1792 px (a list entry, accepted, set 1587), hero card bottom 332 px, no jump chip on a fresh page (unchanged from set 1651 baseline).
+- Queue status (set 1668): items 1, 2, 4 and 5 done. Item 3 carried. The UI-1656 family is now covered for dice, sixsymbols, headsred, rps, threecard and twodice; keno-style docks and other families are not in this rule.
