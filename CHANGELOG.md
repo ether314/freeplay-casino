@@ -49,6 +49,10 @@ At 568 by 320, the ten set codes are one row across the top of the stage, each a
 
 At 568 by 320, the set codes on the side of Pack Rip are spaced so none overlaps the next. The codes stay readable; they are shorter at that height only.
 
+## UI lane: Roulette's bet panel is shorter on short phones
+
+On phones up to 600 px tall, the pinned bet panel has smaller chips and less padding, so more of the number table stays in view while a bet is placed. Spin, Undo, Clear and Repeat are unchanged.
+
 ## UI lane: a game's result line no longer paints over the top bar when the page scrolls
 
 On Keno and the other games with a result line, scrolling under the top bar hid the coin counter behind the message at 320 by 568. The top bar now stays above the message; dialogs still open above everything.
