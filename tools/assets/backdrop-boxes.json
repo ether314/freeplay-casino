@@ -1,4 +1,15 @@
 {
+ "bg-pairs-stage": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.gp-grid) .mg-stage": {
+    "max": 540.0,
+    "min": 540.0,
+    "maxAt": "memory@320",
+    "cover": true
+   }
+  }
+ },
  "bg-stadium": {
   "aspect": 0.9091,
   "rules": {
@@ -181,19 +192,13 @@
    }
   }
  },
- "bg-pairs": {
+ "bg-pairs-tile": {
   "aspect": 0.6667,
   "rules": {
    ".art.art-memory": {
     "max": 501.6,
-    "min": 282,
+    "min": 300.8,
     "maxAt": "lobby@540",
-    "cover": true
-   },
-   ".mg:has(.gp-grid) .mg-stage": {
-    "max": 540,
-    "min": 540,
-    "maxAt": "memory@320",
     "cover": true
    }
   }
