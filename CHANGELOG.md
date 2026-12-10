@@ -1,6 +1,14 @@
+## Games lane: new game Slide Puzzle and Slide Puzzle Boost
+
+A two by three sliding puzzle: five numbered tiles and a blank. The game deals one of the 360 solvable arrangements at random and solves it the shortest way, sliding one tile into the blank at a time, with a running move count. The fewest moves (0 to 21) pay by band: an almost solved board and a very hard one (20 or 21 moves) are rarest and pay most. 96.0000% exact over all 360 arrangements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 8 to 15 moves). The simulator checks the move counts a second way by IDA* with the Manhattan-distance heuristic, that the solvable arrangements are exactly those with an even number of inversions, and that every solution played is legal and shortest.
+
 ## Games lane: new game Nim Heaps and Nim Heaps Boost
 
 Three heaps of 1 to 7 sticks are drawn at random, then the game plays the winning move of the game of Nim for you if there is one (a move that leaves the other player a position they cannot win from), taking the fewest sticks it can, and shows it. The number of sticks that move takes (1 to 7) pays, and a lost position (the heap sizes XOR to 0) pays a little. 96.0000% exact over all 343 positions (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a lost position or a move of 1 to 3 sticks). The simulator checks the winning moves a second way by a brute-force search of the whole game.
+
+## Art lane: the whack booth's awning is lit
+
+The whack backdrop's awning is cloth now, not a flat glow: red and cream stripes with shading and a scalloped edge, lit by one soft light above the booth. The bulbs and the wall are unchanged. Layout and contrast are unchanged.
 
 ## Art lane: the pride backdrop's rays fan from the base
 
