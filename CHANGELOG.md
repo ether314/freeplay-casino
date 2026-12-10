@@ -2,6 +2,10 @@
 
 Three heaps of 1 to 7 sticks are drawn at random, then the game plays the winning move of the game of Nim for you if there is one (a move that leaves the other player a position they cannot win from), taking the fewest sticks it can, and shows it. The number of sticks that move takes (1 to 7) pays, and a lost position (the heap sizes XOR to 0) pays a little. 96.0000% exact over all 343 positions (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a lost position or a move of 1 to 3 sticks). The simulator checks the winning moves a second way by a brute-force search of the whole game.
 
+## Art lane: the pride backdrop's rays fan from the base
+
+The pride backdrop's rays now start at the bottom centre and fan out, bright at the base and dimmer at the tips. Before, each ray pointed the wrong way, so the fan did not start at the base. Pride's layout and contrast are unchanged.
+
 ## UI lane: the lobby on a phone held sideways (568 by 320) shows its name and the first row of games
 
 The hero now shows its heading, "Welcome to the House", in the short landscape band, and the search count moves out of the way for the screen reader only. The first row of game tiles starts on the screen at 568 by 320 instead of just under it.
