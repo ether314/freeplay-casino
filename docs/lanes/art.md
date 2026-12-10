@@ -15248,6 +15248,10 @@ QUEUE 76 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
 
 NEXT (queue 76, written 2026-12-10): (a) the 2x reads of Balance Beam, Zigzag and Tangle.
+- (a) DONE, no change (2026-12-10), three tiles read at 2x: Balance Beam ("Six chips on a seesaw": four chips left, two right, the beam tipped to the heavier side), Zigzag ("Six bars": six positions, five legs), Tangle ("Five shuffled tiles": five tiles per row, the crossings shown). All match. Note: Zigzag's six points are read as the six bars; a reader could count five legs, so if a player-facing mismatch is reported, relabel the copy, not the picture.
+- (b) Next: queue 76 (b), the 2x reads of Subset Sum, Latin Check and Nim Heaps.
+
+NEXT (queue 76 b, written 2026-12-10): the 2x reads of Subset Sum, Latin Check and Nim Heaps.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
