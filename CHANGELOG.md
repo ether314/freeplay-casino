@@ -1,3 +1,7 @@
+## Art lane: the coin and die pictures balance their sizes
+
+The Tails and Even and Roll and Flip pictures drew the coin much larger than the die (or the reverse). Measured by drawn area, the coin is now a little smaller and the die a little larger in both, so the two share each picture about evenly. The Boost tiles share the pictures and change with them.
+
 ## Art lane: the Heads and Red picture balances the coin and the card
 
 The card was drawn about twice the coin's area, so the coin looked small beside it. The coin is now drawn larger and the card smaller, so the two share the picture about evenly. The Heads and Red Boost shares the picture and changes with it.

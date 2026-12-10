@@ -15796,7 +15796,22 @@ QUEUE 123 (written 2026-12-10, each item names its check):
 - (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 123, written 2026-12-10): (a) table the die-with-symbol and die-with-card rows across the lobby.
+- (a) DONE (2026-12-10). Mixed rows (a die with a coin, symbol or card) are two in the lobby: Tails and Even (line 281, `artTailsEven`) and Roll and Flip (line 145, `artDieCoin`); Heads and High (`artHeadsHigh`) was measured in queue 122; Heads and Red in queue 121. Table of drawn areas (coin 0.544 of its box, die 0.380 of its box, from symbol-area):
+  | row | before (box px → drawn px²) | max deviation from mean | after | max deviation |
+  |---|---|---|---|---|
+  | Tails and Even (coin 112, die 100) | coin 6,822 / die 3,802 | 28% | coin 96 → 5,012 / die 115 → 5,028 | 0.2% |
+  | Roll and Flip (coin 112, die 86) | coin 6,822 / die 2,810 | 42% | coin 90 → 4,411 / die 108 → 4,437 | 0.3% |
+  | Heads and High (coin 92, die 100) | coin 4,600 / die 3,802 | 9% | unchanged | 9% (in tolerance) |
+  | Heads and Red (coin 92, card ~9,600) | coin 4,600 / card 9,600 | 35% → fixed in queue 121 | coin 110 → 6,600 / card 67×95 → ~5,700 | ~7% |
+  Fixes: `artTailsEven` coin 0.86x, die 1.34x (the die lays out at 86 px in this row, so 1.15x was not enough: measured, not assumed); `artDieCoin` die 1.25x, coin 0.8x. Audit `--ids tailseven,tailsevenboost,rollflip,rollflipboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 exit 0. The Boost tiles share both functions. Re-read at 2x: Tails and Even balanced.
+- Note on the earlier estimate: the queue 120 Heads and Red estimate ("close") was wrong; the measurement caught it. Keep measuring rows rather than estimating them.
+
+QUEUE 124 (written 2026-12-10, each item names its check):
+- (a) Measure the single-element rows the eye compares against a neighbour in other tiles: the pairs of two same-type pictures in one tile (for example Dice Duel, Two Faces) are the same kind of row. Start with the tiles whose picture has two different element types (grep `sym(` and `die(` on one line in `js/lobby.js`), and table each row's drawn areas. Check: a table in these notes; any row over 15% fixed with the same style hook and re-measured.
+- (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 124, written 2026-12-10): (a) list the lobby rows with two different element types and table their drawn areas.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
