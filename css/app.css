@@ -2266,7 +2266,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 
 /* UI-O1270-1: Cycle Count and its boost at 568 by 320 (the boost shares the base class .cyclecount). The header wraps to 111 px (the title takes its own row, the status a third), and the bet panel sits under the board in the lower row, so Deal is at 485 px. Keep the header on one line (title 21 px, status 12 px, one row), put the board on the left and the bet panel at the top of the right column, the message under the board and the risk row under the bet panel. */
-@media (orientation: landscape) and (max-height: 380px) {
+@media (orientation: landscape) and (max-height: 420px) {
   body .game:is(.cyclecount) .game-head { flex-wrap: nowrap !important; }
   body .game:is(.cyclecount) .game-head h1:not(.sr) { flex-basis: auto !important; font-size: 21px; white-space: nowrap; }
   body .game:is(.cyclecount) .game-head > span.muted { font-size: 12px; }
@@ -2325,7 +2325,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 
 /* UI-O1274-1: Baccarat and its boost at 568 by 320 (the boost shares the base class .baccarat). The table (284 px), the road row and the three bet zones stack above the bet panel, which starts at 480 px, so Deal sits at 644 px. The owner kept Baccarat's card size at 84 px (set 1234), so the table is NOT scaled here. Put the three bet zones at the top of a left column, the table under them and the message and road below, and the bet panel at the top of a right column. Deal is then at about 282 px; the table's cards sit partly below the fold, which is recorded in the lane notes. */
-@media (orientation: landscape) and (max-height: 380px) {
+@media (orientation: landscape) and (max-height: 420px) {
   body .game:is(.baccarat) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
   body .game:is(.baccarat) > .game-head { grid-column: 1 / -1; }
   body .game:is(.baccarat) > .bac-zones { grid-column: 1; grid-row: 2; margin: 0 !important; }
