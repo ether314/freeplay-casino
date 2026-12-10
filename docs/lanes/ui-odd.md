@@ -6530,3 +6530,64 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Vision 4, the back link on game screens (`stack.cjs`-style measure at 568 by 320): the link draws 49 px tall (the header's zoom). It already meets the 44 px target. Decided: no change, since a shorter link would only shrink the target.
 - Vision 5 (the Round Robin and Latin Check boards): both routes already pass `landscape-check` at 568 by 320 (the main action is above 320 px). The Calm or Wild row is not the main action and sits below the fold on these two; decided to leave it, since its check was about the main action only.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1339 (2026-12-10): the new games' checks (Latin Check, Round Robin and their boosts): all clean
+- name-check, title-check, return-text (screen and Paytable), dialog-widows, text-widows, focus-return at 390 by 844: exit 0 on all four routes.
+- contrast at 390 and 1280 (`audit.cjs contrast`): clean, 8 screens. keyboard (`audit.cjs keyboard`): clean, 4 screens.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1340 (each with its check; start item 1 next)
+1. Small text at 390 by 844 on the new games (`small-text.cjs --below 11 --width 390 --height 844 --ids latincheck,latincheckboost,roundrobin,roundrobinboost`): count the elements under 11 px; a fix only where a class of this lane's rules is the cause. Check: the count is recorded, and any change keeps the four routes' fold check clean.
+2. Picture gap (`picture-gap.cjs --min 10 --ids latincheck,roundrobin`): record the gap above and below each picture at 390; fix only a gap under 10 px. Check: the command exits 0.
+3. Full phone-portrait audit for the two games' widths at 580 and 667 (`audit.cjs --widths 580,667 --ids latincheck,latincheckboost,roundrobin,roundrobinboost`). Check: AUDIT clean.
+
+## Vision list (after set 1340)
+1. The lobby filter row at 390 by 844: the search box's height against the 44 px target (lobby tap sweep found no small target at 390 in set 1331, so measure the search field only). Check: `lobbytap.cjs` lists nothing under 44 px including the search input.
+2. The topbar's sound button label at 390 px: confirm the icon-only state keeps a 44 px target. Check: `top667.cjs lobby 390 844` lists the sound button at 44 px or more.
+3. Dialog focus trap on the Paytable at 568 by 320: Tab stays inside the dialog while it is open. Check: `focus-return.cjs --width 568 --height 320 --ids slots,latincheck` exits 0.
+4. Winner-free celebrations: the lobby hero's "Welcome" text fits at 320 by 568 (landscape) without wrapping to three lines. Check: `text-widows.cjs --ids lobby` at 320 exits 0 and the hero h1 is one or two lines.
+5. Lobby tile name line at 320 px: the longest game name fits on two lines without clipping. Check: `name-check.cjs --ids` on the lobby tile text (measured with a scratch probe) shows no clipped tile name.
+
+- Next: queue item 1.
+
+## Set 1341 (2026-12-10): queue 1 to 3 done; Vision 1 and 2 checked (no change)
+- Queue 1, small text at 390 by 844 on the four new games: 0 elements under 11 px.
+- Queue 2, picture gap on the new games: vacuous (neither route has a picture).
+- Queue 3, audit at 580 and 667 on the four new games: clean.
+- Vision 1, the lobby search input at 390 by 844: 358 by 44 px. Meets the target.
+- Vision 2, the topbar at 390 by 844: the sound button 94 by 44 px. Meets the target.
+- Next: Vision 3 (Paytable focus at 568 by 320).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1342 (2026-12-10): Vision 3, 4 and 5 checked (no change)
+- Vision 3, Paytable focus at 568 by 320 (`focus-return.cjs --width 568 --height 320 --ids slots,latincheck`): 4 dialogs opened and closed by Escape, focus returned to the opener each time. Clean. (The check covers focus return; a Tab trap inside the open dialog is not measured.)
+- Vision 4, the lobby's text widows (`text-widows.cjs --ids lobby` at 320, 390 and 1280): 0 one-word last lines in 4248 paragraphs and titles. Clean.
+- Vision 5, the lobby tile names and blurbs at 320 by 640 (`tilename.cjs`): 698 measured, 0 clipped. Clean.
+- The Vision list is empty of unchecked items. New list below.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1342)
+1. Lobby tile art at 320 px: the tile's art frame keeps its aspect ratio (no squashed art). Check: a probe over `.tile-frame` at 320 finds no frame whose width/height differs from the first tile's by more than 4%.
+2. The Paytable dialog at 320 by 568 landscape: its Close button stays inside the viewport without scroll. Check: `landscape-check.cjs --viewports 568x320 --ids slots,latincheck` reports Close out of reach 0 (it already does; add `dice` and `roundrobin` to the list).
+3. The search count (`.search-count`, visually hidden in landscape) is still announced to screen readers: a `role=status` or `aria-live` on it. Check: a probe finds `aria-live` on `.search-count` at 390 by 844.
+4. Keyboard focus outline on the lobby tiles at 320 (a tile focused by Tab shows an outline). Check: `audit.cjs keyboard --ids lobby` reports clean at 320.
+5. The lobby's "Today's pick" pill on tiles: the pill's text at 320 is 11 px or larger. Check: `small-text.cjs --below 11 --width 320 --height 640 --ids lobby` counts 0 pill elements.
+
+- Next: Vision 1 (lobby tile art aspect ratio at 320).
+
+## Set 1343 (2026-12-10): Vision 1 to 5 checked; no change
+- Vision 1, tile art frames at 320 by 640: 349 frames, all 1.5 wide to high. Clean.
+- Vision 2, Close reachability at 568 by 320 on slots, latincheck, dice and roundrobin: Close out of reach 0. The one main action below the viewport is slots' SPIN (841 px bottom), the known stage-art case (set 1328).
+- Vision 3, the search count: `aria-live="polite"` at 390 by 844. Clean.
+- Vision 4, the lobby keyboard audit at 320: clean. Vision 5, the lobby small text at 320 by 640: 0 under 11 px. Clean.
+- Reading: the checks I can run from the layout side now find nothing new on the lobby or the new games. The open items are the parked ones (bet tools and chips, Lottery, the stage screens), each with its evidence in the Blocked notes.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1343)
+1. A desktop check (1280 by 800) of the four newest games' layouts: the board and the bet panel side by side, no sideways scroll. Check: `audit.cjs --widths 1280 --ids latincheck,latincheckboost,roundrobin,roundrobinboost` is clean.
+2. The 667 by 375 landscape check on the new games (Latin Check and Round Robin were measured at 568 and 667 in set 1335; re-run after the next games-lane merge). Check: `landscape-check.cjs --viewports 667x375 --ids latincheck,roundrobin` shows 0 below.
+3. A full 667 by 375 run after the next merge of main, to confirm the 15-route baseline (set 1328). Check: the count is 15 or lower, and no route is new.
+4. A full 390 by 844 fold run (`fold-check.cjs`) over all games, to confirm each main action is above 844 px. Check: folds 0 across all routes it measures.
+5. The Paytable dialog at 320 by 568 landscape on the new games: Close reachable with the dialog scrolled to its end. Check: `landscape-check.cjs --viewports 568x320 --ids roundrobinboost,latincheckboost` shows Close out of reach 0.
+
+- Next: Vision 1 (the new games at 1280 by 800).
