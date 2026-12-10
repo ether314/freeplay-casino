@@ -1,3 +1,7 @@
+## Art lane: Horse Race lanes show mown turf stripes
+
+The six Horse Race lanes were flat green bars. The turf picture now has soft light and dark mown bands across the track and a gentle shade along the top edge, so the lanes look like grass. The start line, the checkered finish, the horses and their numbers are unchanged.
+
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
