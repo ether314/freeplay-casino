@@ -983,3 +983,5 @@ Format: `date | lane | files | item unblocked | commit`
 - Set 1283 (ui-odd, 2026-12-10): Switch Grid now has Deal on screen at 568x320 (CSS only, css/app.css UI-O1283-1). Its Calm/Wild row (sg-risk) sits under the bet panel and is partly below the fold, and the message is under the board, below the fold. The games lane may move these if the row must be fully visible.
 
 - Set 1284 (ui-odd, 2026-12-10): Zigzag now has Deal on screen at 568x320 (CSS only, UI-O1284-1), with the Calm/Wild row (zz-risk) under the bet panel, partly below the fold, and the message under the board. The same trade-off as Switch Grid (set 1283).
+
+- Set 1285 (ui-odd, 2026-12-10): Pick Box stays below the fold at 568x320. Its pick grid draws one full-width frame, so the bet panel cannot sit beside the boxes without a change to pickbox.js or its CSS (games lane). No CSS change shipped.
