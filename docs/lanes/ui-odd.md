@@ -7420,3 +7420,8 @@ The queue has no unblocked item. Five new items, each with its check:
 9. Keyboard and contrast on the newest routes (audit.cjs keyboard, then contrast in the background). Check: both clean.
 10. Lobby tile clip at 360 px for any new tile. Check: no clipped tile title or blurb.
 - Next: items 1 to 4 wait for the next merge; item 7 runs on any new route.
+
+## Set 1418 (2026-12-10): Vision 9, contrast and keyboard on the Bridge Hands screens (no code change)
+- audit.cjs contrast on bridgehands and bridgehandsboost: clean, 4 screens at 390 and 1280 px (exit 0). audit.cjs keyboard (set 1417): clean.
+- Vision 9 is done for the current routes. It runs again on any new route (item 7).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
