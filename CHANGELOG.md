@@ -1,3 +1,6 @@
+## UI lane: Mines shows its mine-count buttons on a 360 by 800 phone
+
+On phones 400px wide or narrower and 820px tall or shorter, the Mines board is a little narrower, so the "3 mines / 5 mines / 10 mines" buttons are above the bet panel and no longer hidden under it until you scroll. Phones 390px wide and wider are unchanged.
 ## Art lane: the Gem Stack lobby tile loads a picture for its width
 
 The Gem Stack lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones, so the picture follows the tile's width. The game's own picture is unchanged.
