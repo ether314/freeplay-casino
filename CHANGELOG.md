@@ -1,3 +1,6 @@
+## Games lane: new game Sum Edge and Sum Edge Boost
+
+- Three dice; the sum pays by how far it is from the middle. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## UI lane: Bingo's Call and Marble Race's Start race move up on a landscape phone
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter, Bingo's card sits beside the caller and Call, and Marble Race's track sits beside its stats and Start race. Call moves from 884 to 438px (844 by 390) and Start race from 926 to 497px; both are still just below the bar and are recorded in the lane notes.
