@@ -34,6 +34,9 @@ const FAMILIES = {
   keno: { master: 'assets/keno/bg-keno-2000.png', selector: '.art.art-keno' },
   catch: { master: 'assets/catch/bg-catch-2400.png', selector: '.art.art-catch' },
   draw: { master: 'assets/draw/bg-draw-2400.png', selector: '.art.art-reaction' },
+  // Pusher, Pegs and Marbles are not here (queue 190): their live copies are 423 by 282 designed wide crops, a different
+  // framing from the 2:3 master (the glow sits high in the wide frame), so the master's cover is the wrong reference and they
+  // read 19 to 21 dB. They are measured against no reference until their source is found.
 };
 
 function args() {
