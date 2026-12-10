@@ -14901,7 +14901,11 @@ QUEUE 45 (written 2026-12-10, each item names its check):
 - (b) Tile Flip at 2x: the flipped pink pair must read against the eight tiles. Check: tile read at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 45, written 2026-12-10): (a) Coin Pattern tile at 390.
+- (a) DONE (2026-12-10): Coin Pattern showed three identical coins (the Coin Match Three picture, `lobby.artCoinMatch3`), for copy that says "a pattern of three coins in order". Added `artCoinPattern` in `js/games/new-game-art.js` (tail, heads, tail in order, with a gold arrow under them), wired for coinpattern and coinpatternboost in `js/main.js`. Read at 390; audit clean at 320 and 390. Coin Match Three keeps its picture.
+- (b) Tile Flip at 2x: NEXT, not yet read.
+- (c) DONE (2026-12-10): picture-gap after the Coin Pattern change: exit 0, 100 of 366 routes, none under 10 px.
+
+NEXT (queue 45, written 2026-12-10): (b) Tile Flip tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

@@ -1,3 +1,7 @@
+## Art lane: Coin Pattern shows an ordered pattern
+
+The lobby picture of Coin Pattern and Coin Pattern Boost is now three coins in order, tail, heads, tail, with an arrow, not three identical coins. The game itself is unchanged.
+
 ## Art lane: Plinko shows its board
 
 The lobby picture of Plinko and Plinko Boost is now a peg board with a falling ball and nine bins, to match "nine bins". It showed a coin in bubbles. The game itself is unchanged.
