@@ -1,3 +1,7 @@
+## Art lane: the Boost slot machine's title plaque is sharper on phones at 2x and up
+
+The border of the Gem Rush Boost title plaque was a double-compressed copy that read 38 dB against its master on a phone at 3x (the lane's floor is 42). It is now a near-lossless copy that reads 45 dB there, 26 KB heavier (43 to 70 KB), on screens at 2.06x and up.
+
 ## Art lane: the Pegs lobby tile loads a picture for its width
 
 The Pegs (Plinko) lobby tile drew a 640 px picture up to 2.3 times its box on desktop. It now has a ladder for wider windows and one for phones. The plinko board is unchanged.
