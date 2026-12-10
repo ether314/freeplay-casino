@@ -14628,7 +14628,8 @@ Q14 (g) Color Runs (2026-12-10): picture read at tile size, clean. `artColorRuns
 Q14 (h) Cluster Pop (2026-12-10): picture read at tile size. The gold halo behind the cluster is faint on the gold backdrop, but the group reads as three gold gems in a 3×3 grid; accepted. `artClusterPop`, wired for clusterpop and clusterpopboost. Layout audit clean at 320 and 390. Shipped. Queue 3 done.
 
 QUEUE 4 (written 2026-12-10, each item names its check):
-- (a) Boost Dice: the dice-table picture is reused by about eight tiles (Vision list). Give Boost Dice its own picture, check: tile read at 390, layout audit on its two routes.
+- (a) DONE, no change (2026-12-10): Boost Dice already has its own picture (`artBoostDice`: two white and purple dice on a bonus backdrop), read at tile size. The shared `artDice` is still used by Dice Roll, Dice Race (and boost), and Double Pick (and boost); that is the remaining sameness, recorded for a later section.
 - (b) Crash and Crash Boost, Scratch Card and Triple Seven: pairs that share a picture. Give each boosted tile a picture that differs from its plain one, check: tile read at 390, audit on the pair.
 - (c) Horse tiles: the picture is sparse. Add one element that shows a race (a track line with the horses), check: tile read at 390, audit on the horse routes.
 - Then Q12 band 37 (54,000 to 55,500 px) and on, one line per tile.
+Q15 (a) Boost Dice (2026-12-10): checked, its picture is distinct from `artDice`; no change. Notes-only ship.
