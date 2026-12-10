@@ -53459,3 +53459,7 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. Done: css/app.css UI-1776-2 — the two-column `.ck-pays` grid (three or more pills, phone widths) stretches its cells instead of centring them. Before, Nudge Reels' pills at 390 by 844 sat at left edges 16 and 199 with tops 371/408/446/483 and heights 30 and 49/69 (the last row's pills were ragged). After: the same two columns, every pill 175 px wide, a row's pills share one top and one height.
    Check: pill probe (scratchpad `nudgepills.cjs`) shows aligned columns; full `audit --widths 390` clean (401 screens and the lobby); full `audit --widths 320` clean (401 screens and the lobby).
 2. Queue status: the pill rows are done. Next visible Vision item to be picked and checked in the next run.
+
+## Set 1778: the Keno board's grey shape at 390 px (a look, no change)
+1. Read the Keno screen at 390 by 844 (scratchpad `keno390.png`). The grey blur over the left cells (around 13 to 27) is the board's own picture, `bg-keno-*` in `css/scene.css` line 211, under a dark radial overlay; `elementsFromPoint` confirms the cell sits on the board's background, not on a stray element. It is art (the art lane's backdrop), it does not hide any number, and every cell label reads. Decision: no change, the art lane owns the picture. Recorded so the next run does not reopen it.
+- Queue status: the Keno item is decided. Next visible Vision item to be picked and checked in the next run.
