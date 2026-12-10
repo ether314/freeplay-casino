@@ -52479,3 +52479,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Close set 1697 item 2 (the "Your numbers" dialog at 667 by 375 by eye) with the same shot method or record "not read".
 5. Close sets 1697 and 1698 with one line each in the notes.
 - Queue status (set 1698): none done. Start: item 1.
+- set 1698 item 1 (Sic Bo and Pick Three at 390 by 664, scroll 300, by eye): both docks are in the page flow, not pinned, and cover no control or table row. Pass.
+- set 1698 item 2 (Roulette at 390 by 664): the set 1697 rule is 600 px tall or less, so 664 is unchanged; the earlier shot stands. Pass by rule.
+- set 1698 item 3 (Roulette at 320 by 568, decision): leave the bet row as it is. Shrinking Undo, Clear and Repeat would change the controls, not just the size; the dock is 168 css px visible at 320 by 568 and the table's top rows stay in view. Recorded as a decision; revisit only with a player report.
+- set 1698 item 4 (the "Your numbers" dialog at 667 by 375 by eye): not read; the automatic check passed (set 1696). Open, low priority.
+- set 1698 item 5: sets 1697 and 1698 closed with the items above.
+
+## Set 1699 (written when set 1698 closed; each item names its check)
+1. Read the roulette table at 390 by 844 at the real bottom (`shots --ids roulette --widths 390 --height 844 --scroll end`), by eye: the dock sits under the table with no table row cut.
+2. Keno at 667 by 375 scroll 300 (landscape keno, not yet measured): `shots --ids keno --widths 667 --height 375 --scroll 300`, by eye: the bet row not covering the number grid for good.
+3. `landscape-check --viewports 667x375 --ids keno,kenoboost,roulette,mines,dice`: 0 sideways, 0 main action below. Record.
+4. Vision: list the routes whose bet dock is pinned at 560 px wide and up (the rule at css/app.css line 1468 and the rule at line 1237) and check one screen each at 667 by 375 at scroll 300, by eye. Record the count only.
+5. Close set 1699 with one line each in the notes.
+- Queue status (set 1699): none done. Start: item 1.
