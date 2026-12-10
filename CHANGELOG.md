@@ -8,9 +8,9 @@ On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem 
 ## Games lane: new game Bridge Hands and Bridge Hands Boost
 
 Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
-## UI lane: roulette's bet chips and Gem Dig's grid have wider gaps on a 320 px phone
+## UI lane: roulette's bet chips are 44 px with wider gaps, and Gem Dig's grid has wider gaps, on a 320 px phone
 
-On a 320 by 568 phone the roulette bet chips sat 6 px apart and the Gem Dig cells 6 px apart; both are 8 px now. Rules are at the end of `css/app.css`.
+On a 320 by 568 phone the roulette bet chips were 40 px and sat 6 px apart; they are 44 px with 8 px between them, and the Gem Dig cells sit 8 px apart too. Rules are at the end of `css/app.css`.
 
 ## UI lane: Coin Towers and its boost fit a 568 by 320 phone
 
