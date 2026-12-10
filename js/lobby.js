@@ -6,7 +6,7 @@ import { progressCard } from './features/progress.js';
 import { dailyPickId, PICK_XP } from './features/pick.js';
 import { bestNote } from './features/arcade.js';
 
-const sym = (n, cls = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false', loading: 'lazy' });
+const sym = (n, cls = '', style = '') => h('img', { class: 'sym ' + cls, src: `assets/symbols/${n}.svg`, alt: '', draggable: 'false', loading: 'lazy', ...(style ? { style } : {}) });
 // The rendered 3D symbols (assets/symbols-3d/): used on the tiles and the hero, where they should look like the reels.
 // the tiles and the hero fallback use lossless WebP copies of the reel sprites (the same image, about a third of the bytes: tools/assets/tile-sprites.sh); the games' 3D reels still load the PNGs
 // three files per sprite: the 144 px copy goes to 1x screens, where a symbol is drawn at about 110 device px (round one hundred and fifty-three, MZ section 3); the 288 px copy goes to screens that need no more than that (`sizes` says how wide the picture is drawn: 130 px at most; the hero's fallback gems are drawn up to 158 px, a little soft at 2x,
@@ -223,10 +223,10 @@ export const artDoubles = () => h('div', { 'aria-hidden': 'true', class: 'art ar
 export const artAceHunt = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false)); // one card (art lane, 2026-11-24)
 export const artSuitHunt = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('Q', '♠', false)); // one card (art lane, 2026-11-24)
 export const artPackRip = () => h('div', { 'aria-hidden': 'true', class: 'art art-pr' }, h('div', { class: 'art-rays' }), ...[['sprout', 'cloudreach'], ['ember', 'glowfen'], ['prism', 'starfall']].map(([t, set]) => h('img', { class: 'pr-tp ' + t, src: `assets/packrip/${set}/pack-${t}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }))); // Pack Rip (art lane, 2026-12-09): three foil packs from three sets (Cloudreach, Glowfen, Starfall), Glowfen's Ember in front, so the tile shows there is more than one set
-// the right reel shows a cherry, for Crown Wild Triple Boost's three-cherries pay (art lane, 2026-12-10): the picture had a gem there
-export const artWildTriple = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c'), sym('cherry', 'r'));
+// the right reel shows a cherry, for Crown Wild Triple Boost's three-cherries pay (art lane, 2026-12-10): the picture had a gem there; the crown is scaled to 0.92 so its drawn area sits within 15% of the row (symbol-area, queue 119)
+export const artWildTriple = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c', 'transform:scale(0.92)'), sym('cherry', 'r'));
 // Crown Wild Triple Boost (art lane, 2026-12-10): the right reel shows a drawn cherry pair, not the game's cherry.svg symbol, which reads as a heart; the game's reels keep cherry.svg
-export const artWildTripleBoost = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c'), sym('cherry-fruit', 'r'));
+export const artWildTripleBoost = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c', 'transform:scale(0.92)'), sym('cherry-fruit', 'r'));
 export const artBellBonus = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('bell-gold', 'l'), sym('bell-gold', 'c'), sym('bell-gold', 'r'));
 export const artStarDouble = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('star', 'l'), sym('star', 'c'), sym('seven', 'r'));
 export const artRising = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('4', '♣', false), miniCard('7', '♥', true), miniCard('K', '♠', false));

@@ -15764,7 +15764,16 @@ QUEUE 119 (written 2026-12-10, each item names its check):
 - (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 119, written 2026-12-10): (a) run the symbol-area tool on the lobby's three-symbol rows and record the table.
+- (a) DONE (2026-12-10): `tools/assets/symbol-area.cjs` run on every symbol the lobby uses (opaque px; mean of the set 16,677): seven 15,296 (−8.3%), crown 20,267 (+21.5%), bar 12,365 (−25.9%), bell-gold 15,670 (−6.0%), bell 20,102 (+20.5%), cherry 15,321 (−8.1%), cherry-fruit 17,681 (+6.0%), diamond 14,938 (−10.4%), star 13,300 (−20.3%), coin 21,751 (+30.4%), grape 15,596 (−6.5%), lemon 17,842 (+7.0%). Rows are what the eye compares, so the check is per row, mean of the row's own symbols: artTriple (cherry, seven, bar) max −13.7%, OK. artSixSymbols (cherry, seven, diamond) OK. artStarDouble (star, star, seven) OK. artBellBonus (bell-gold ×3) equal. artWildTriple (seven, crown, cherry) and artWildTripleBoost (seven, crown, cherry-fruit): crown +19.5% and +14.2% over their own means: DEFECT for the plain row (over 15%).
+- (a, fix) DONE: the crown is drawn at 0.92 in both rows (`sym(name, cls, style)` gains an optional style in `js/lobby.js`). Crown box 112 → 103 px. Row means now: plain (seven −3.9%, crown +7.7%, cherry −3.8%); Boost (seven −8.4%, crown +2.6%, cherry-fruit +5.8%). Re-read at 2x: balanced. Audit `--ids wildtriple,wildtripleboost --widths 320,390` exit 0; picture-gap exit 0; badge screen 390 exit 0.
+- Not in the table: coin (the largest, +30%) appears in rows of coins only (artCoinFlip, artTripleHeads, etc.) that are single symbols or mixed with dice and cards, so the per-row check does not apply to them. Recorded as a decision: no change.
+
+QUEUE 120 (written 2026-12-10, each item names its check):
+- (a) Check the mixed rows that pair a coin with a die or a card (artHeadsHigh: coin + die; artHeadsRed: coin + miniCard; artLadder: coin + bubble) at 2x, the coin's visual weight against the die or card. Check: recorded; a coin more than 15% over its neighbour's drawn area fixed by the same style hook (scale the coin, not the neighbour) with the audit at 320 and 390.
+- (b) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 120, written 2026-12-10): (a) read the coin-with-die and coin-with-card rows at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

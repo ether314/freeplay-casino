@@ -1,3 +1,7 @@
+## Art lane: the Crown Wild Triple pictures balance the crown with its neighbours
+
+The crown was drawn about a fifth larger than the 7 and the cherries in both the plain and the Boost Crown Wild Triple tiles. It is now drawn at 92%, so the three symbols sit within 15% of their average size.
+
 ## Art lane: the Crown Wild Triple Boost picture shows cherries
 
 The Boost's right reel showed a red faceted symbol that reads as a heart. It now shows a pair of cherries with stems and a leaf, drawn for this tile (`assets/symbols/cherry-fruit.svg`). The game's own reels keep their symbol, and the plain Crown Wild Triple is unchanged.
