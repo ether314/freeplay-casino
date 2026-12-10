@@ -1,3 +1,6 @@
+## Art lane: Switch Grid shows a grid of lights
+
+The lobby picture of Switch Grid and Switch Grid Boost is now a 3 by 3 grid of lights in a scrambled pattern, not the six-box picture of Pick a Box. Nothing changes in the game itself.
 ## UI lane: Three Card Poker, Rock Paper Scissors, Heads Red and Two Dice put their bet bar under the title on short phones
 
 On phones up to 560 px wide and 800 px tall, the bet bar (chips, bet, the Deal, Play or Roll button) sits under the title and above the table, as in Dice Roll and Six Symbols. Before, the button was 713 to 794 px down at 390 by 664 and 320 by 568, below the fold. Taller phones are unchanged.
