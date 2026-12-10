@@ -1,0 +1,169 @@
+# Catch backdrop (art lane, manager decision 2026-12-09: game backdrops, one per ship; bg-catch, the eighteenth).
+# A crystal cave: a deep blue-violet wall, pale light shafts falling from the top, a caustic pool at the bottom
+# and a few glowing orbs. Landscape 3 by 2 at 1200 by 800 (2400 by 1600 with hd), straight on and orthographic.
+# Rendered with Cycles, no lamps: everything is emissive. Deterministic.
+#
+# Run from the repo root:  blender -b --python tools/assets/catch-backdrop.py -- assets/catch/bg-catch-1200.png
+#                          blender -b --python tools/assets/catch-backdrop.py -- assets/catch/bg-catch-2400.png hd
+import math
+import os
+import sys
+
+import bpy
+
+argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+HD = 'hd' in argv
+OUT = os.path.abspath(next((a for a in argv if a != 'hd'), 'assets/catch/bg-catch-1200.png'))
+W, H = (2400, 1600) if HD else (1200, 800)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+scene.render.engine = 'CYCLES'
+scene.cycles.samples = 48
+scene.cycles.use_denoising = False  # this Blender build has no OpenImageDenoiser
+scene.render.resolution_x = W
+scene.render.resolution_y = H
+scene.render.resolution_percentage = 100
+scene.render.image_settings.file_format = 'PNG'
+scene.render.image_settings.color_mode = 'RGB'
+scene.view_settings.view_transform = 'Standard'
+world = bpy.data.worlds.new('world')
+scene.world = world
+world.use_nodes = True
+world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.01, 0.01, 0.04, 1.0)
+world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.2
+
+
+def emit_mat(name, colour, strength):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    p = m.node_tree.nodes['Principled BSDF']
+    p.inputs['Base Color'].default_value = colour
+    p.inputs['Emission Color'].default_value = colour
+    p.inputs['Emission Strength'].default_value = strength
+    return m
+
+
+def vertical_ramp_mat(name, stops, strength):
+    """An emission material whose colour runs along the object's local Y (dark at 0, pale at 1)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nd = nt.nodes
+    nd.clear()
+    out = nd.new('ShaderNodeOutputMaterial')
+    texc = nd.new('ShaderNodeTexCoord')
+    sep = nd.new('ShaderNodeSeparateXYZ')
+    ramp = nd.new('ShaderNodeValToRGB')
+    cr = ramp.color_ramp
+    cr.elements[0].position = stops[0][0]
+    cr.elements[0].color = stops[0][1]
+    cr.elements[1].position = stops[-1][0]
+    cr.elements[1].color = stops[-1][1]
+    for pos, col in stops[1:-1]:
+        e = cr.elements.new(pos)
+        e.color = col
+    emis = nd.new('ShaderNodeEmission')
+    emis.inputs['Strength'].default_value = strength
+    nt.links.new(texc.outputs['Generated'], sep.inputs['Vector'])
+    nt.links.new(sep.outputs['Y'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], emis.inputs['Color'])
+    nt.links.new(emis.outputs['Emission'], out.inputs['Surface'])
+    return m
+
+
+# the wall: a vertical gradient (deep violet at the top to a blue-violet glow low down) with a caustic
+# cell pattern (F2 minus F1) that fades in over the lower third, so there is no edge to see
+wall = bpy.data.materials.new('wall')
+wall.use_nodes = True
+nt = wall.node_tree
+nd = nt.nodes
+nd.clear()
+out = nd.new('ShaderNodeOutputMaterial')
+texc = nd.new('ShaderNodeTexCoord')
+sep = nd.new('ShaderNodeSeparateXYZ')
+grad = nd.new('ShaderNodeValToRGB')
+gc = grad.color_ramp
+gc.elements[0].position = 0.0
+gc.elements[0].color = (0.10, 0.06, 0.22, 1.0)
+gc.elements[1].position = 1.0
+gc.elements[1].color = (0.01, 0.01, 0.05, 1.0)
+for pos, col in ((0.45, (0.05, 0.03, 0.14, 1.0)),):
+    e = gc.elements.new(pos)
+    e.color = col
+gemit = nd.new('ShaderNodeEmission')
+gemit.inputs['Strength'].default_value = 1.0
+v1 = nd.new('ShaderNodeTexVoronoi')
+v1.feature = 'F1'
+v1.inputs['Scale'].default_value = 8.0
+v2 = nd.new('ShaderNodeTexVoronoi')
+v2.feature = 'F2'
+v2.inputs['Scale'].default_value = 8.0
+sub = nd.new('ShaderNodeMath')
+sub.operation = 'SUBTRACT'
+cramp = nd.new('ShaderNodeValToRGB')
+cc = cramp.color_ramp
+cc.elements[0].position = 0.0
+cc.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+cc.elements[1].position = 0.06
+cc.elements[1].color = (0.45, 0.70, 1.0, 1.0)
+mask = nd.new('ShaderNodeValToRGB')
+mc = mask.color_ramp
+mc.elements[0].position = 0.0
+mc.elements[0].color = (1.0, 1.0, 1.0, 1.0)
+mc.elements[1].position = 0.4
+mc.elements[1].color = (0.0, 0.0, 0.0, 1.0)
+mul = nd.new('ShaderNodeMixRGB')
+mul.blend_type = 'MULTIPLY'
+mul.inputs['Fac'].default_value = 1.0
+cemit = nd.new('ShaderNodeEmission')
+cemit.inputs['Strength'].default_value = 0.4
+add = nd.new('ShaderNodeAddShader')
+nt.links.new(texc.outputs['Generated'], sep.inputs['Vector'])
+nt.links.new(sep.outputs['Y'], grad.inputs['Fac'])
+nt.links.new(grad.outputs['Color'], gemit.inputs['Color'])
+nt.links.new(texc.outputs['Generated'], v1.inputs['Vector'])
+nt.links.new(texc.outputs['Generated'], v2.inputs['Vector'])
+nt.links.new(v1.outputs['Distance'], sub.inputs[0])
+nt.links.new(v2.outputs['Distance'], sub.inputs[1])
+nt.links.new(sub.outputs['Value'], cramp.inputs['Fac'])
+nt.links.new(sep.outputs['Y'], mask.inputs['Fac'])
+nt.links.new(cramp.outputs['Color'], mul.inputs['Color1'])
+nt.links.new(mask.outputs['Color'], mul.inputs['Color2'])
+nt.links.new(mul.outputs['Color'], cemit.inputs['Color'])
+nt.links.new(gemit.outputs['Emission'], add.inputs[0])
+nt.links.new(cemit.outputs['Emission'], add.inputs[1])
+nt.links.new(add.outputs['Shader'], out.inputs['Surface'])
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 6.0, 0), rotation=(math.radians(90), 0, 0))
+bpy.context.active_object.scale = (12.0, 8.0, 1.0)
+bpy.context.active_object.data.materials.append(wall)
+
+# the light shafts: pale columns falling from the top, each fading as it goes down
+shaft = vertical_ramp_mat('shaft', [
+    (0.0, (0.0, 0.0, 0.0, 1.0)),
+    (0.55, (0.30, 0.42, 0.60, 1.0)),
+    (1.0, (0.62, 0.78, 1.0, 1.0)),
+], 0.22)
+for x, tilt, w, y in [(-4.2, -0.10, 0.38, 4.6), (-1.6, -0.08, 0.55, 4.4), (1.2, 0.07, 0.48, 4.5), (3.9, 0.11, 0.30, 4.7)]:
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, 0.4), rotation=(math.radians(90), 0, tilt))
+    s = bpy.context.active_object
+    s.scale = (w, 9.0, 1.0)
+    s.data.materials.append(shaft)
+
+# the orbs: small warm-violet glows high in the cave, kept to the edges of the frame
+orb = emit_mat('orb', (0.75, 0.5, 1.0, 1.0), 0.9)
+for x, z, r in [(-4.9, 2.6, 0.13), (-3.4, 3.1, 0.09), (4.6, 2.9, 0.12), (3.3, 2.0, 0.08), (-5.2, -0.8, 0.10)]:
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=(x, 4.1, z), segments=32, ring_count=16)
+    bpy.context.active_object.data.materials.append(orb)
+
+# the camera: straight on and orthographic, the frame 3 by 2 (ortho scale is the width)
+bpy.ops.object.camera_add(location=(0.0, -20.0, 0.0), rotation=(math.radians(90), 0.0, 0.0))
+cam = bpy.context.active_object
+cam.data.type = 'ORTHO'
+cam.data.ortho_scale = 12.0
+scene.camera = cam
+
+scene.render.filepath = OUT
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+bpy.ops.render.render(write_still=True)
+print('wrote', OUT)
