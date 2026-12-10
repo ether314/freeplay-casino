@@ -14915,7 +14915,16 @@ QUEUE 46 (written 2026-12-10, each item names its check):
 - (b) Vision: Ladder Boost (artLadderRungs) and Random Walk (walk) read at 2x together: the rungs and the number line must read as different games. Check: two tile reads at 2x, decision recorded.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
 
-NEXT (queue 46, written 2026-12-10): (a) count the lobby.artCoinFlip tiles.
+- (a) DONE, no change (2026-12-10): only Coin Flip still uses `lobby.artCoinFlip` (read at 2x earlier, a single coin, fitting "right call").
+- (b) DONE, no change (2026-12-10): Ladder (five rungs with a marker) and Random Walk (a number line with two hops) read at 2x as different games.
+- (c) Not needed: no picture changed in queue 46.
+
+QUEUE 47 (written 2026-12-10, each item names its check):
+- (a) Vision: Lone One and All Same (queue 14) at 390 after the other lanes' shared CSS changes. Check: two tile reads at 390, decision recorded.
+- (b) Vision: Cheapest Route (artCheapestRoute) at 2x: the route graph must read as a route. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 47, written 2026-12-10): (b) Cheapest Route tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
