@@ -1,3 +1,6 @@
+## UI lane: Bingo's card keeps 44px cells on a short landscape phone
+
+On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), Bingo puts its card on the left and the caller and Call button on the right, as the tablet band does, and its cells stay 44px square. Call moves up from 882px to 493px. It is still below the fold at this size; the rest of the stack is recorded in the lane notes.
 ## Art lane: the Gem Breaker lobby tile on a 125 percent desktop is cut to its box
 
 On a desktop screen set to 125 percent, the Gem Breaker tile now uses a copy cut to its own shape (494 pixels wide) instead of a copy about 2.4 times its box. The picture reads the same (42.5 dB or better at the desktop tile sizes). Phones keep their own copy, so nothing changes there.
