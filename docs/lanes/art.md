@@ -14753,7 +14753,25 @@ QUEUE 29 (written 2026-12-10, each item names its check):
 - (b) Six Count and Four Dice Hands share lobby.artFourDice (four dice). Read both at 390; the picture must show four dice. Check: two tile reads at 390.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) and (b). Check: exit 0, result recorded here.
 
-NEXT (queue 29, written 2026-12-10): (a) Triple Seven and Nudge Reels tiles at 390.
+- (a) DONE, no change (2026-12-10): Triple Seven and Nudge Reels show the same symbol set (heart, 7, gold bars) with no finished win, so nothing contradicts "nudge a near miss".
+- (b) DONE, no change (2026-12-10): Six Count and Four Dice Hands show four dice on a table with fitting faces.
+- (c) DONE (2026-12-10): picture-gap: pictures 101 of 362 routes; closer than 10 px: 0 (exit 0).
+
+QUEUE 30 (written 2026-12-10, each item names its check):
+- (a) Gap Fill's 1-to-9 slot labels (queue 3): read the tile at 390 again after the other lanes' changes to the shared CSS. Check: tile read at 390, audit on gapfill at 320 and 390.
+- (b) Vision: the shared lobby picture lobby.artOneDie (Dice Climb, Sum to Ten and boosts) uses one die where Dice Climb's copy says "a 1 or 2 busts". Read Dice Climb at 2x; if the one die cannot show a 1 or 2 clearly, leave it: the copy is about rolls, not the picture. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a). Check: exit 0, result recorded here.
+
+- (a) DONE, no change (2026-12-10): Gap Fill shows 2, 5 and 9 among dashed gaps at 390 (the labels are 1 to 9, as the game draws).
+- (b) DONE, decision (2026-12-10): Dice Climb at 2x shows dice on a table (faces 4 and 6 among them). The copy "a 1 or 2 busts" is about the rolls, not one face, so the picture stays. Recorded here, no change.
+- (c) DONE (2026-12-10): picture-gap: pictures 101 of 362 routes; closer than 10 px: 0 (exit 0).
+
+QUEUE 31 (written 2026-12-10, each item names its check):
+- (a) Vision: the two-tile shared pictures of the card games (artFiveCard, eight tiles) have been read; nothing left there. Vision: check the tile of Ace First at 2x for the arrow of turn order. Check: tile read at 2x, decision recorded.
+- (b) Vision: the Cherry Scatter tile (queue 15) reads at 390; check it at 2x for the red cherries against the cream frame. Check: tile read at 2x.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` after (a) or (b) if either changed anything. Check: exit 0, result recorded here.
+
+NEXT (queue 31, written 2026-12-10): (b) Cherry Scatter tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
