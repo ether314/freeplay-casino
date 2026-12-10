@@ -8892,6 +8892,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Queue for set 1532 (start item 1 next)
+1. Fold census at 1024 by 768 (the tablet landscape bar), two halves (carried from set 1531 item 2): `fold-check --width 1024 --height 768 --ids <half>` and `overlap-check` the same way. Check: 0 folds and 0 overlapping pairs, or each named with a base comparison.
+2. Tap census at 568 by 320, two halves (carried from set 1531 item 3): `tap-size --width 568 --height 320 --ids <half>`. Check: the count under 44 px by kind recorded; a zoom effect named, and no fix that adds height to a bar with a fold.
+3. Tap census at 768 by 1024 after UI-O1531-1: `tap-size --width 768 --height 1024` on the two halves; the 14 slot-style routes are at 0, so the check is that the count stays at 0 on both halves.
+
+## Set 1531 (2026-12-10)
+- Item 1 (tap census at 768 by 1024, two halves): half a `under 44 px: 28`, all `button.step` 34 by 34 on Slots, Slots Boost, Gem 3D, Vault Rush and boost, Pride, Greed, Wrath, Envy, Gluttony, Sloth, Lust, Girls, Gem HD (two each). Half b `under 44 px: 0`. Cause: the bet steppers are 34 px from 761 px (the 44 px rule of UI-O1311-1 stops at 760 px portrait).
+- Fix UI-O1531-1 (css/app.css): `.step` 44 px at 761 to 800 px portrait. Checks on the 14 routes: tap-size 768 by 1024 `under 44 px: 0`; fold-check `folds 0`; overlap-check `overlapping pairs 0`; audit at 768 for 8 routes (slots, gem3d, vaultrush, slotsboost, pride, girls, gemhd, dice) `AUDIT: clean`.
+- Items 2 and 3: carried to set 1532.
+
 ## Queue for set 1531 (start item 1 next)
 1. Tap census at 768 by 1024 (the tablet portrait bar), two halves: `node tools/ui/tap-size.cjs --width 768 --height 1024 --ids <half>`. Check: the count under 44 px by kind and route recorded; a fix only where a control's own rule causes it.
 2. Fold census at 1024 by 768 (the tablet landscape bar), two halves: `node tools/ui/fold-check.cjs --width 1024 --height 768 --ids <half>` and `overlap-check` the same way. Check: 0 folds and 0 overlapping pairs, or each named with a base comparison.
