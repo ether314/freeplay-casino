@@ -401,6 +401,8 @@ class Build:
             self.epic_trim(CROWNS[OPT["--set"]])
         if c["rarity"] == 2 and CROWNS.get(OPT["--set"]):
             self.rare_mark(CROWNS[OPT["--set"]])
+        if c["rarity"] == 1 and CROWNS.get(OPT["--set"]):
+            self.rare_mark(CROWNS[OPT["--set"]], sides=(1,))
         return self
 
     # ---- face
@@ -684,10 +686,10 @@ class Build:
                 d = Vector((math.sin(th), 0, math.cos(th)))
                 self.trim_shape(kind, mats, centre, d, th, 0.44 - 0.05 * k, 1.0 if k == 1 else 0.0, w=1.5)
 
-    def rare_mark(self, kind):
-        """A Rare's mark (round 38): one of the set's shapes at each side of the head, the first rung of the ladder (Rare one shape, Epic a fan of three, Legend a plume, Mythic a crown)."""
+    def rare_mark(self, kind, sides=(-1, 1)):
+        """A Rare's mark (round 38): one of the set's shapes at each side of the head (Uncommon, round 39: the same shape on the right side only), the first rungs of the ladder (Uncommon one shape, Rare two, Epic a fan of three a side, Legend a plume, Mythic a crown)."""
         mats = self.trim_mats(kind)
-        for sx in (-1, 1):
+        for sx in sides:
             centre = Vector((sx * self.rx * 0.82, 0.0, self.zc + self.rz * 0.4))
             if kind == "cog":
                 self.add(cog_mesh("mc", centre + Vector((sx * 0.14, -0.1, 0.1)), 0.3, 0.24, 9, 0.05, mats[0], hole=0.09))
