@@ -95,18 +95,18 @@ gemit = nd.new('ShaderNodeEmission')
 gemit.inputs['Strength'].default_value = 1.0
 v1 = nd.new('ShaderNodeTexVoronoi')
 v1.feature = 'F1'
-v1.inputs['Scale'].default_value = 8.0
+v1.inputs['Scale'].default_value = 6.0
 v2 = nd.new('ShaderNodeTexVoronoi')
 v2.feature = 'F2'
-v2.inputs['Scale'].default_value = 8.0
+v2.inputs['Scale'].default_value = 6.0
 sub = nd.new('ShaderNodeMath')
 sub.operation = 'SUBTRACT'
 cramp = nd.new('ShaderNodeValToRGB')
 cc = cramp.color_ramp
 cc.elements[0].position = 0.0
-cc.elements[0].color = (0.0, 0.0, 0.0, 1.0)
-cc.elements[1].position = 0.06
-cc.elements[1].color = (0.45, 0.70, 1.0, 1.0)
+cc.elements[0].color = (0.45, 0.70, 1.0, 1.0)  # the lines (small F2 minus F1) are bright
+cc.elements[1].position = 0.035
+cc.elements[1].color = (0.0, 0.0, 0.0, 1.0)
 mask = nd.new('ShaderNodeValToRGB')
 mc = mask.color_ramp
 mc.elements[0].position = 0.0
@@ -124,8 +124,8 @@ nt.links.new(sep.outputs['Y'], grad.inputs['Fac'])
 nt.links.new(grad.outputs['Color'], gemit.inputs['Color'])
 nt.links.new(texc.outputs['Generated'], v1.inputs['Vector'])
 nt.links.new(texc.outputs['Generated'], v2.inputs['Vector'])
-nt.links.new(v1.outputs['Distance'], sub.inputs[0])
-nt.links.new(v2.outputs['Distance'], sub.inputs[1])
+nt.links.new(v2.outputs['Distance'], sub.inputs[0])  # F2 minus F1: near zero along the cell edges (the caustic lines)
+nt.links.new(v1.outputs['Distance'], sub.inputs[1])
 nt.links.new(sub.outputs['Value'], cramp.inputs['Fac'])
 nt.links.new(sep.outputs['Y'], mask.inputs['Fac'])
 nt.links.new(cramp.outputs['Color'], mul.inputs['Color1'])
