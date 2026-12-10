@@ -53975,4 +53975,13 @@ Candidates from the lane's own surfaces, each with the check that proves it:
 3. (open) `return-text.cjs --paytable` exit 0 for the 11 cabinets (the Paytable states the same return).
 4. (open) `overlap.cjs --ids envy,wrath --widths 390,561` exit 0 (the header line does not overlap the title).
 5. (open) Full `fold-check --width 390 --height 844` after item 1: 0 folds.
-- Queue status: item 1 done except Gem HD (decided, recorded); items 2 to 5 next.
+- Set 1830 items 2 to 5 DONE: audit exit 0 at 390 and 561 for envy, girls, slotsboost, vaultboost; `return-text --paytable`: 160 Paytable returns checked, 0 mismatches; `overlap --root .game-head`: 0 of 8 at 320 and 390; full `fold-check --width 390 --height 844`: 0 folds across 432 routes (431 with an action button, one without).
+- Set 1830 closed: the cabinet return lines are on `main` for the sins, Girls, Slots Boost and Vault Boost. Gem HD stays off the header (decided: its 10 px fold at 390 by 844 comes first).
+
+## Set 1831: the next checks and the Triple tile (queue)
+1. (open) The lobby's Triple tile (96.11% on its tile) states a return figure that is not the game's own two-decimal note, or the tile shows no figure on its screen: name which, and match them in the game's own copy (`return-text --lobby`, `return-text` for Triple). Check: `return-text --lobby` exit 0, and the Triple screen states the same figure as its tile.
+2. (open) Gem HD's return line (item 1 of set 1830, held): find 10 px in the Gem HD cabinet's band rules only (not the plaque, which moved SPIN the wrong way in set 1825). Check: `fold-check --ids gemhd --width 390 --height 844` 0 folds, after `game-head` shows its "101% return" line.
+3. (open) `picture-gap.cjs --min 10` at 561 px: the count of pictures closer than 10 px. Check: 0, or the worst named.
+4. (open) `title-sizes.cjs` at 561: at most two sizes. Check: exit 0.
+5. (open) `small-text.cjs --below 11` at 561 by 900 (set 1824 gave 0): rerun after the set 1830 header lines. Check: exit 0.
+- Queue status: set 1831 written; item 1 next.
