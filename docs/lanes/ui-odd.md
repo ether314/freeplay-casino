@@ -6011,3 +6011,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Still below (24): Switch Grid (346, games lane's risk row), Pick Box (383, structural), Zigzag (384, structural), Symmetry Grid (432 and 449, games lane's controls), the Lottery (661, structural), Slots and the sins and gem/vault stage routes (structural, set 1277).
 - Next: Vision items (1) the stage rule and (3) the Dragon Tiger caption; both are decisions the lane has recorded as trade-offs unless a cheaper rule appears.
+
+## Set 1282 (2026-12-10): Dragon Tiger caption (Vision item 3): tried, reverted, recorded
+- Tried: moving the message row above the table. The message row is empty on this screen; the caption "Pick a side and a stake, then deal." is drawn inside the table (felt), so moving the row changed nothing visible. Reverted; css/app.css unchanged.
+- Recorded trade-off: the caption sits below the fold in this size. The side buttons, the table, the bet controls and Deal are on screen; the caption is secondary text. A fix would be a change to dragontiger.js (the caption's place in the felt), which is the games lane's file, so it is logged for that lane rather than changed here.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision item (1), the stage rule, unless a cheaper rule appears; otherwise a fresh Vision list (the lane's notes hold the five items from set 1277).
