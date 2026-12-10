@@ -6196,3 +6196,17 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 1. Stage art at 568 by 320 (Slots, the sins group, the gem and vault stages): a fixed-height machine drawing keeps its main action under the fold. Recorded trade-off in set 1281; reopen only if a stage can shrink its drawing without dropping a button under 44 px.
 2. Pick Box at 568 by 320: the full-width pick frame keeps the bet panel below the fold. Needs a structural change to pickbox.js (games lane); logged in cross-lane.md.
 3. Keyboard and focus on the remaining odd routes after the Stack Sort, Tree Height and Heap Swaps additions: already run in set 1302/1303, nothing new.
+
+## Set 1304 (2026-12-10): landscape 667 by 375, gutter, tap sizes and Calm/Wild rows on the new games; all clean
+- Item 1, 667 by 375 (`landscape-check.cjs --viewports 667x375 --ids <six>`): 6 screens, sideways 0, main action below the viewport 0, dialogs opened 12, Close out of reach 0. Exit 0.
+- Item 2, gutter and tap sizes at 568 by 320 (`gutter.cjs` and `tapsize.cjs` on the six): rightmost overshoot 0 on each; no visible button under 44 px on each. Exit 0.
+- Item 3, Calm/Wild rows (`ssdeal.cjs`, `thdeal.cjs`, `hpdeal.cjs`, served from the repo root): Stack Sort Deal 205 to 265, rows 269 to 313; Tree Height and Heap Swaps Deal 197 to 251, rows 272 to 316. Unchanged after a deal. Main action and rows all above the 320 px line.
+- Probe note: `riskall.cjs` prints nothing for these games (they use no `-risk` class). The deal probes measure the rows directly. The http server must be started in the repo root; started in the scratchpad it served the wrong folder and timed out.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1305 (three items, each with its check; start item 1 next)
+1. Picture gap at 390 px on the six new routes: `node tools/ui/picture-gap.cjs --min 10` run on the six (or the full run if `--ids` is not accepted) exits 0.
+2. Portrait fold at 390 by 844 on the six: `node tools/ui/fold-check.cjs` prints no fold for the six; a fold on one of them means its main action sits below the first screen.
+3. Contrast on the six: `node tools/ui/audit.cjs contrast --report <file>` on the six, in the background with a wait for its exit. Exit 0.
+
+- Next: item 1 of set 1305 (picture gap on the six new routes).
