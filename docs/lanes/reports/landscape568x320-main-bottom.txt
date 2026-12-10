@@ -17,8 +17,6 @@ bottom_px	route
 383	pickboxboost
 384	zigzag
 384	zigzagboost
-396	sumtoten
-396	sumtotenboost
 432	symmetrygrid
 449	symmetrygridboost
 471	suithunt
