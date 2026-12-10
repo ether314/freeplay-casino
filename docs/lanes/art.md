@@ -15127,6 +15127,16 @@ QUEUE 67 (written 2026-12-10, each item names its check):
 - (a) Measure whether a picture sets the height of the landscape "main action below" screens: at 844 by 390, read the picture's box and the SPIN button's top on envy, gem3d, girls and slots. Check: a table of picture bottom and SPIN top for each route in these notes. If a picture is the cause, shorten only that picture's box (art-owned CSS or SVG viewBox), then re-run the landscape check (30 is the baseline; it must not rise).
 - (b) Standing check: whole-lobby smoke, `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs` (about six minutes, run in the background with a pid wait). Check: exit 0; result recorded here. It does not gate a push.
 - (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) changes a picture. Check: exit 0, result recorded here.
+- (a) DONE, no change (2026-12-10): measured the lowest picture box above the main action at 844 by 390 (page coordinates; scratchpad `lc/pic-height.cjs`). envy: picture bottom 640, SPIN top 800. girls: 640 and 800. gem3d: canvas bottom 746, SPIN top 896. slots: 659 and 835. lottery: no picture above Draw (Draw top 603). Every picture ends 150 px or more above its button, so no art picture sets the height. Decision: the 30 below-the-viewport results are layout (controls and text), owned by the ui lane; no art change, picture-gap not re-run.
+- (b) PARKED under Blocked (2026-12-10): the whole-lobby smoke test (`GAMES=all`). Tried: SMOKE_JOBS=12 (killed at 590 s with 221 browser-closed errors), SMOKE_JOBS=6 on 180 routes (72 errors), SMOKE_JOBS=3 on 60 routes (16 errors). Every route that reports "browser has been closed" passes when run alone (plinko, plinkoboost, kenoboost, pickthree, mines). The process also does not exit after its last route. Not a game error; see queue 68 (a).
+- (c) Not needed: no picture changed in queue 67.
+
+QUEUE 68 (written 2026-12-10, each item names its check):
+- (a) Fix the batching in the shared smoke tool (`tools/playtest/smoke.cjs`, belongs to no lane): give each route its own browser, or relaunch the browser after N routes, and exit when the last route ends. Check: `GAMES=<60 routes from chunk-00> SMOKE_JOBS=6 SMOKE_STRICT=1` exits on its own, with 0 "browser has been closed" errors. Name the change in the commit message.
+- (b) After (a), run the whole-lobby smoke in six batches of about 60 routes (`node tools/ui/audit.cjs list`, split), each with PROGRESS, and record the total here. Check: every route's errors "none" or a real game error named here.
+- (c) Standing: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby,slots,girls,envy` (the four tallest art screens). Check: sideways 0; record the main-action count for those four beside the queue 67 (a) figures.
+
+NEXT (queue 68, written 2026-12-10): (a) the smoke batching fix.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
