@@ -6623,3 +6623,11 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - `audit.cjs keyboard` (1280 px): see the result line in the set's report.
 - No change needed. These are the standing sweeps after the games lane's additions.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1348 (2026-12-10): the remaining full sweeps are clean
+- `picture-gap.cjs --min 10`: 99 of 354 routes with a picture, 0 closer than 10 px.
+- `dialog-widows.cjs`: 439 dialogs, 985 paragraphs, 0 one-word last lines.
+- `text-widows.cjs`: 5718 paragraphs and titles, 0 one-word last lines.
+- `focus-return.cjs` at 390 by 844: 439 dialogs opened and closed by Escape, focus returned to the opener each time.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- The standing sweeps are now all run on current main and clean. The lane's open work is the decided floor (sets 1346) and any new route the games lane adds below the fold.
