@@ -8914,6 +8914,59 @@ The queue has no unblocked item. Five new items, each with its check:
 - Pick Color and Pick Suit (and boosts) were on the same 0.7 band group as Pick Rank. Measured before: tap-size `under 44 px: 44` (picksuit and boost 12 each, pickcolor and boost 10 each), folds 0. Change: the same 330 px landscape band line, extended to `.pickcolor, .pickcolorboost, .picksuit, .picksuitboost`. After: fold-check `folds 0`, overlap-check `overlapping pairs 0`, tap-size `under 44 px: 0`, landscape-check at 568 by 320 and 667 by 375 with no BELOW or SIDEWAYS (scratchpad `ls1547.txt`).
 - Next item (set 1548): the Pick Rank group's remaining 0.7 zoom routes are done. The next family with 9 to 13 misses each is the card and dice group in the 561 to 380 band (repeatroll, diceclimb, twobag, newhigh, rollflip, sixagain, edgewalk, craps, fivecard, triple, reddog, sixcount, doubles, acehunt, wildtriple), zoom 0.75 and 0.7 at line 1657 and line 1663.
 
+## Set 1548 (2026-12-10)
+- Item 1 (the card and dice group at 568 by 320, 30 routes): before, tap-size `under 44 px: 286`, folds 0. The group's zoom lives in several different rules, so a single rule per family was not possible. Change: a 330 px landscape band rule, `body .game:is(<15 base classes and their boosts>) { zoom: 1; }`, then `body .game:is(.edgewalk, .rollflip, .twobag, .fivecard, .triple, .wildtriple) { zoom: 0.9; }`. The boost routes share their base section class (only the heading differs), so the boost cannot be targeted in CSS; that is why the 0.9 rule covers the base class and its boost. Attempts: zoom 1 for all gave 3 folds (Edge Walk, Roll Flip and Two Bag boosts at 328 px) and 6 px sideways scroll on Five Card, Triple and Wild Triple (both forms). Two Bag, Roll Flip and Edge Walk at 0.9 fold 0; Five Card, Triple and Wild Triple at 0.9 remove the scroll.
+- After: fold-check `folds 0`; overlap-check `overlapping pairs 0`; tap-size `under 44 px: 112` (was 286; Edge Walk, Roll Flip and Two Bag at 0.9 are the rest, 8 to 10 each); landscape-check at 568 by 320 and 667 by 375 with no BELOW or SIDEWAYS (scratchpad `ls1548.txt`).
+- Decided: the 0.9 zoom on the six base classes leaves about 100 targets at 36 to 40 px, the trade-off for keeping the primary action above the fold. A fix needs the per-route height of each game's bet area, not a zoom; parked as a Vision item.
+- Item 2 (Keno at 568 by 320): carried to set 1549.
+- Item 3 (the 568 by 320 census): carried to set 1549.
+
+## Set 1549 (2026-12-10)
+- Item 1 (Keno and Keno Boost at 568 by 320): decided, no change. Folds 0 and the bet tools already 44 px; the only 54 misses are the 22 px board cells (`kn-cell`), the recorded density decision (set 1512). Evidence: tap-size by kind `54 x button.kn-cell 22x22`.
+- Item 2 PASS (Edge Walk, Roll Flip, Two Bag and boosts at zoom 1): the boosts ended at 328 px, 8 px under the fold. Probe (scratch `stack.cjs`) showed the gap of 12 px between the bet tools (ends at 272) and the big button (starts at 284) inside `.bet-line`. Change: `body .game:is(.edgewalk, .rollflip, .twobag) .bj-panel > .bet-line { row-gap: 4px; }` plus zoom 1 for the three classes (css/app.css, 330 px landscape band). After: fold-check `folds 0`, overlap-check `overlapping pairs 0`, tap-size 0 under 44 px on these six routes.
+- Group (30 routes, 568 by 320): folds 0, overlaps 0, tap-size `under 44 px: 56` (was 112; was 286 before set 1548). Landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1549.txt`).
+- Item 3 (tap census halves): carried to set 1550.
+
+## Set 1550 (2026-12-10)
+- Item 1 (Five Card, Triple, Wild Triple, both forms, 568 by 320): tried zoom 1 with the row-gap trim (as set 1549). Folds 0 and overlaps 0, but the landscape-check reports 6 px sideways scroll on all six routes (the card row is wider than 568 at zoom 1). Tried zoom 0.95: 2 px sideways and 48 misses on six routes. Reverted to zoom 0.9, which has folds 0, no sideways scroll and 8 misses per route. The row-gap line stays (no effect on taps or folds, not a regression). Decided: 0.9 stays for these three families. Parked under Blocked as a card-row width fix (the card row is about 6 px too wide at zoom 1): Tried twice, evidence above.
+- Item 2 (the group's remaining misses): the group is 56 under 44 px, all in the Five Card family (48) and Repeat Roll (4 each for the two forms, zoom 0.85 on `.rr-pick` from the set 1548 change). Not started this set; carried to set 1551.
+- Item 3: carried to set 1551.
+
+## Queue for set 1551 (start item 1 next)
+1. Repeat Roll and boost at 568 by 320 (4 misses each, `.rr-picks` zoom 0.85 and the rr-pick buttons 32 px tall): probe with `prchain.cjs` (R=repeatroll), then one margin or zoom rule in the 330 px landscape band. Check: fold-check 0, overlap-check 0, landscape-check clean at 568 by 320 and 667 by 375, tap-size 0 under 44 px on these two routes.
+2. Five Card family card row width (6 px wider than 568 at zoom 1): probe the row's width with the same probe (R=fivecard) and find the card row's gap or card width; one rule that reduces the width by 6 px at zoom 1, then zoom 1 for the six routes. Check: landscape-check no SIDEWAYS, fold-check 0, tap-size 0 under 44 px.
+3. Tap census at 568 by 320 after set 1551 items 1 and 2, halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
+
+## Set 1551 (2026-12-10)
+- Item 1 PASS (Repeat Roll and boost, 568 by 320): the six roll-count buttons (`.rr-picks`) were at zoom 0.85 (css/app.css line 2008, the 330 px band rule). Change: zoom 1 with `flex-wrap: wrap; justify-content: center; row-gap: 4px`, the same pattern as the other pick rows. After: fold-check `folds 0`, overlap-check `overlapping pairs 0`, tap-size `under 44 px: 0` (was 4 each), landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1551.txt`).
+- Item 2 (Five Card card row, 6 px too wide at zoom 1): not started; carried to set 1552.
+- Item 3: carried to set 1552.
+
+## Set 1552 (2026-12-10)
+- Item 1 PASS (Five Card, Triple, Wild Triple and boosts at zoom 1): the 6 px sideways scroll at zoom 1 came from `.dice-bet-tools` (the half, double and clear row, 172 px wide), which overflowed the bet line on the right (scrollWidth 574 at 568). Probe: scratch `over.cjs`. Change: `body .game:is(.fivecard, .triple, .wildtriple) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }`, and the family's zoom 0.9 rule became zoom 1. The 0.9 record in set 1550 is superseded.
+- Group (30 routes, 568 by 320, all of the card and dice group): folds 0, overlaps 0, tap-size `under 44 px: 0` (was 56 after set 1549, 286 before set 1548), landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1552g.txt`).
+- Item 2 (the census): carried to set 1553.
+
+## Queue for set 1553 (start item 1 next)
+1. Tap census at 568 by 320 after sets 1537 to 1552, two halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
+2. From the census's by-route list, the next family with the most misses (after the group above). Probe its zoom chain with `prchain.cjs`, one landscape-band rule, then fold, overlap, landscape and tap checks. Check: that family's tap-size under 44 px drops, with 0 folds and 0 overlaps.
+3. Vision: the 412 by 915 tap check on the Two Dice and Six Symbols routes (set 1544 queue item 2). Check: under 44 px 0 on those routes.
+
+## Queue for set 1552 (start item 1 next)
+1. Five Card family card row (Five Card, Triple, Wild Triple and boosts; 568 by 320): find the 6 px overflow at zoom 1 with a probe of the card row's scrollWidth and its children's widths; a row gap or a card width change in the 330 px band. Check: landscape-check no SIDEWAYS at zoom 1, fold-check 0, tap-size under 44 px 0 on the six routes.
+2. Tap census at 568 by 320 after set 1552 item 1, halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
+3. Vision: the 412 by 915 tap check on the Two Dice and Six Symbols routes (set 1544 queue item 2). Check: under 44 px 0 on those routes.
+
+## Queue for set 1550 (start item 1 next)
+1. Five Card, Triple and Wild Triple (both forms) at zoom 0.9 with 8 misses each: the same row-gap probe as set 1549 (`stack.cjs`, R=fivecard), then zoom 1 if the bottom button fits. Check: fold-check 0, overlap-check 0, tap-size under 44 px 0 on these six routes, landscape-check clean.
+2. The 56 remaining misses in the group: sort by route with `tap-size --ids <group>` and pick the next family with a row-gap or margin cause. Check: the count per route recorded, no route increased.
+3. Tap census at 568 by 320 after set 1550 items 1 and 2, halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
+
+## Queue for set 1549 (start item 1 next)
+1. Keno and Keno Boost at 568 by 320: probe the bet-tool chain (`prchain.cjs`, R=keno), then one zoom or margin rule in the 330 px landscape band that leaves the bet tools 44 px and the Play button above the fold. Check: fold-check, overlap-check and tap-size on keno and kenoboost, 0 folds, 0 overlaps, 0 under 44 px on the bet tools.
+2. Edge Walk, Roll Flip and Two Bag at 568 by 320: the 8 px they lack at zoom 1 (boost folds): probe the stack above the Walk button (`gz.cjs` shows the primary button bottom; compare the header and track margins) and trim one margin so zoom 1 fits. Check: fold-check 0 with zoom 1 on all three families, then tap-size under 44 px drop.
+3. Tap census at 568 by 320 after set 1549 items 1 and 2, halves from `ids-a.txt` and `ids-b.txt`. Check: counts recorded against 911 and 1287 (set 1545).
+
 ## Queue for set 1548 (start item 1 next)
 1. Card and dice family in the 561 to 380 px band (css/app.css lines 1657 and 1663, zoom 0.75 and 0.7): probe `prchain.cjs` (env R=repeatroll, then diceclimb) for the zoom chain of each 44 px control, then one zoom 1 line in the 330 px landscape band for the family. Check: `fold-check --width 568 --height 320`, `overlap-check` and `tap-size` on the family's routes (repeatroll, diceclimb, twobag, newhigh, rollflip, sixagain, edgewalk, craps, fivecard, triple, reddog, sixcount, doubles, acehunt, wildtriple, and their boosts): 0 folds, 0 overlaps, 0 under 44 px, landscape-check clean.
 2. Keno and Keno Boost at 568 by 320 (the top two routes, 27 misses each, kn-cell 22 px): decided density, so only the bet tools and Play chips here. Probe the bet-tool chain; check: tap-size under 44 px on the bet tools 0.

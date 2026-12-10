@@ -27,9 +27,9 @@ svg.pl-board { background: radial-gradient(ellipse at 50% 0%, rgba(123, 63, 228,
 svg.pl-board .pl-ball { fill: url(#pl-ball-grad) #ffe28a; } /* plinko.css sets a flat fill on .pl-ball; the gradient is defined in plinko.js, and the flat gold is the fallback */
 .crash .crash-view { background: radial-gradient(ellipse at 50% 100%, rgba(123, 63, 228, 0.22), rgba(0, 0, 0, 0.35) 78%), image-set(url('../assets/bg-crash-960.webp') 1x, url('../assets/bg-crash-1100.webp') 1.25x, url('../assets/bg-crash-1280.webp') 1.5x, url('../assets/bg-crash-1500.webp') 2x, url('../assets/bg-crash-1920.webp') 2.5x, url('../assets/bg-crash-2200.webp') 3x, url('../assets/bg-crash-2400.webp') 4x) center / cover no-repeat, #0a0624; }
 
-/* Horse Race lanes: turf with a start line and a checkered finish strip (assets/bg-track-1400.webp, 2x bg-track-2800.webp), stretched to the lane so the finish
+/* Horse Race lanes: turf with a start line and a checkered finish strip (assets/bg-track-<width>.webp, one copy per density from the 2800 master, tools/assets/backdrop-ladders.py family `track`), stretched to the lane so the finish
    stays at the same share of its width. horses.css loads after this file, so the selector is a little more specific. */
-.hr-track .hr-lane { background: image-set(url('../assets/bg-track-1400.webp') 1x, url('../assets/bg-track-2800.webp') 2x) 0 0 / 100% 100% no-repeat, #0f5e3a; }
+.hr-track .hr-lane { background: image-set(url('../assets/bg-track-640.webp') 1x, url('../assets/bg-track-800.webp') 1.25x, url('../assets/bg-track-960.webp') 1.5x, url('../assets/bg-track-1280.webp') 2x, url('../assets/bg-track-1600.webp') 2.5x, url('../assets/bg-track-1920.webp') 3x, url('../assets/bg-track-2400.webp') 4x) 0 0 / 100% 100% no-repeat, #0f5e3a; }
 
 /* Bet chips: app.css meant each chip to have white edge spots (the wedges in .chip::before), but masked them with `radial-gradient(circle, ...)`. A bare `circle`
    sizes to the farthest corner, so its 74% mark sat at about 31 px from the centre, outside the 30 px chip, and the whole layer was masked away: the spots never
@@ -1899,6 +1899,8 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 button.mb-pick { color: #0b0614; }
 
 .art-dice .die.c { transform: translateY(-14px) rotate(2deg); z-index: 3; }
+/* a lone die (Three Faces, Odd Die, Big Die, Dice Climb and the other one-die tiles) sits in the middle of the ring, not on its top edge: the -14px lift is for the middle die of three (art lane, queue 573 item 171) */
+.art-dice .die.c:only-of-type { transform: translateY(16px) rotate(2deg); }
 .art.art-echo .ge-tile { inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 132px; height: 132px; }
 .art-rl .rps-row { position: relative; z-index: 2; display: flex; gap: 12px; }
 .art-rl .rps-hand { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; line-height: 1; background: radial-gradient(circle at 35% 30%, #fff6c8, #f0b43a 70%); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
