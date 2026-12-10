@@ -6339,3 +6339,10 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 3. The bet tools at 568 by 320 under 44 px (parked in set 1307).
 
 - Next: item 1 of the Vision list (lobby at 667 by 375).
+
+## Set 1315 (2026-12-10): Vision 1: the lobby at 667 by 375 (the 380 px landscape band for the set 1313 rules)
+- Change: the set 1313 lobby rules (result count out of the flow, search top margin zero, hero bottom margin 6 px, section-head top margin 8 px) now apply to landscape heights up to 380 px (from 330). Nothing else changes; the hero heading rule was already at 420 px.
+- Measured (`lobbyl667.cjs`): first tile at 282 px (was 323), 324 px tall; the filters 184 to 228.
+- Checks: `landscape-check.cjs --viewports 568x320 --ids lobby`: first tile 282, sideways 0, below 0. `--viewports 667x375 --ids lobby`: sideways 0, below 0. The 390-high phone (844 by 390) is outside the band and was not changed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Vision 2 and 3 are parked in the games lane's files (set 1313 and set 1307). The queue is empty; the next set takes a new item from the lane goal.
