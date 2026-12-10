@@ -34,6 +34,14 @@
     (flg 1.0 c1)
     (flg 0.5 c2)))
 
+;; round 59 (Archivale): a feather quill of length `len` and width `w` pointing along angle `a` (its tip on the outer end), centered on (x, y): the whole quill in c1 and a smaller one inside it in c2
+(define (back-quill image layer x y a len w c1 c2)
+  (let* ((ca (cos a)) (sa (sin a)) (k (* len 0.5)))
+    (define (pt p s) (let ((u (* (car p) k s)) (v (* (cadr p) w 0.5 s))) (list (+ x (* u ca) (- (* v sa))) (+ y (* u sa) (* v ca)))))
+    (define (qw s c) (fill-poly image layer (apply append (map (lambda (p) (pt p s)) '((-0.98 0.0) (-0.55 0.18) (-0.18 0.46) (0.0 0.3) (0.14 0.47) (0.5 0.38) (0.98 0.04) (0.6 -0.08) (0.36 -0.32) (0.16 -0.2) (0.02 -0.42) (-0.5 -0.24)))) c))
+    (qw 1.0 c1)
+    (qw 0.5 c2)))
+
 ;; round 56 (Rainshrine): a bamboo leaf of length `len` and width `w` pointing along angle `a` (its tip on the outer end), centered on (x, y): the whole leaf in c1 and a smaller one inside it in c2
 (define (back-bamboo image layer x y a len w c1 c2)
   (let* ((ca (cos a)) (sa (sin a)) (k (* len 0.5)))
@@ -110,7 +118,7 @@
 
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (moon (equal? theme "moon")) (neon (equal? theme "neon")) (paper (equal? theme "paper")) (fair (equal? theme "fair")) (glass (equal? theme "glass")) (shrine (equal? theme "shrine")) (clean (or (equal? theme "shrine") (equal? theme "glass") (equal? theme "fair") (equal? theme "paper") (equal? theme "neon") (equal? theme "moon") (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (moon (equal? theme "moon")) (neon (equal? theme "neon")) (paper (equal? theme "paper")) (fair (equal? theme "fair")) (glass (equal? theme "glass")) (shrine (equal? theme "shrine")) (library (equal? theme "library")) (clean (or (equal? theme "library") (equal? theme "shrine") (equal? theme "glass") (equal? theme "fair") (equal? theme "paper") (equal? theme "neon") (equal? theme "moon") (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -531,6 +539,32 @@
                       (begin
                         (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) '(120 84 30) (* rad 1.6))
                         (fill-ellipse image gl x y rad rad '(255 236 170) 0)))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
+    ; Archivale: a ring of ten feather quills round the compass star (pointing outward, pale gold and burgundy in turn, a pale bead between each pair, a thin pale ring) and a few lamp-lit dust motes (wholly inside the canvas, clear of the title bands)
+    (if library
+        (let ((qv (new-layer image "quills" W H LAYER-MODE-NORMAL 100)) (gl (new-layer image "library-glow" W H LAYER-MODE-SCREEN 100)))
+          (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx 214) (- cy 214) 428 428)
+          (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx 210) (- cy 210) 420 420)
+          (gimp-context-set-foreground '(240 226 190))
+          (gimp-edit-fill qv FILL-FOREGROUND)
+          (gimp-selection-none image)
+          (let loop ((k 0))
+            (if (< k 10)
+                (let* ((a (* k 0.628319)) (xc (+ cx (* 244 (cos a)))) (yc (+ cy (* 244 (sin a)))) (ab (+ a 0.314159)) (xb (+ cx (* 214 (cos ab)))) (yb (+ cy (* 214 (sin ab)))))
+                  (fill-ellipse image gl xc yc 50 50 (if (even? k) '(96 72 20) '(110 24 40)) 28)
+                  (if (even? k)
+                      (back-quill image qv xc yc a 120 64 '(222 184 92) '(255 236 176))
+                      (back-quill image qv xc yc a 120 64 '(150 36 62) '(240 150 170)))
+                  (fill-ellipse image qv xb yb 7 7 '(244 232 200) 0)
+                  (loop (+ k 1)))))
+          (let loop ((k 0))
+            (if (< k 40)
+                (let* ((rad (between r 2.2 4.6)) (x (between r (+ rad 16) (- W rad 16))) (y (between r (+ rad 136) (- 746 rad))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 84000)
+                      (begin
+                        (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) '(110 80 28) (* rad 1.6))
+                        (fill-ellipse image gl x y rad rad '(255 232 170) 0)))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
     ; Rainshrine: a ring of ten bamboo leaves round the compass star (pointing outward, jade and lacquer red in turn, a pale bead between each pair, a thin pale ring) and a few lantern-lit raindrops (wholly inside the canvas, clear of the title bands)

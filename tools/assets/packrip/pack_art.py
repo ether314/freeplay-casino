@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip foil packs, step one: paint each tier's label with GIMP (tools/assets/packrip/gimp/pack-art.scm).
 
-    python3 tools/assets/packrip/pack_art.py RAWDIR OUTDIR [--tiers sprout,ember,prism] [--mascots 0,74,78] [--set starfall|frostveil|tidepool|cindervale|cloudreach|gearwick|sandmere|gloomwood|dawnpetal|sweetmoor|gemhollow|stormcrest|hollowmoon|neonvale|papermere|fairgleam|glasshouse|rainshrine]
+    python3 tools/assets/packrip/pack_art.py RAWDIR OUTDIR [--tiers sprout,ember,prism] [--mascots 0,74,78] [--set starfall|frostveil|tidepool|cindervale|cloudreach|gearwick|sandmere|gloomwood|dawnpetal|sweetmoor|gemhollow|stormcrest|hollowmoon|neonvale|papermere|fairgleam|glasshouse|rainshrine|archivale]
 
 RAWDIR holds the Blender creature renders (NN.png); OUTDIR gets label-<tier>.png (1024 by 1600). Step two is packs.py (Blender).
 """
@@ -93,6 +93,11 @@ FAIRGLEAM = {
     "ember": ("FAIRGLEAM", "EMBER PACK", "5 CARDS", (58, 14, 28), (168, 50, 54), (255, 232, 214), (255, 200, 120)),
     "prism": ("FAIRGLEAM", "PRISM PACK", "5 CARDS", (34, 12, 60), (108, 50, 138), (246, 226, 255), (255, 190, 220)),
 }
+ARCHIVALE = {
+    "sprout": ("ARCHIVALE", "SPROUT PACK", "5 CARDS", (8, 40, 36), (24, 104, 84), (214, 248, 232), (160, 236, 200)),
+    "ember": ("ARCHIVALE", "EMBER PACK", "5 CARDS", (56, 10, 28), (150, 34, 60), (255, 226, 222), (255, 180, 160)),
+    "prism": ("ARCHIVALE", "PRISM PACK", "5 CARDS", (24, 24, 72), (70, 76, 160), (232, 236, 255), (190, 200, 255)),
+}
 RAINSHRINE = {
     "sprout": ("RAINSHRINE", "SPROUT PACK", "5 CARDS", (10, 38, 44), (28, 100, 104), (214, 244, 238), (150, 230, 200)),
     "ember": ("RAINSHRINE", "EMBER PACK", "5 CARDS", (62, 12, 20), (170, 40, 50), (255, 230, 222), (255, 190, 150)),
@@ -114,10 +119,10 @@ def main():
     a = sys.argv[1:]
     raw, out = a[0], a[1]
     setid = a[a.index("--set") + 1] if "--set" in a else "glowfen"
-    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST, "hollowmoon": HOLLOWMOON, "neonvale": NEONVALE, "papermere": PAPERMERE, "fairgleam": FAIRGLEAM, "glasshouse": GLASSHOUSE, "rainshrine": RAINSHRINE}[setid]
-    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm", "hollowmoon": "moon", "neonvale": "neon", "papermere": "paper", "fairgleam": "fair", "glasshouse": "glass", "rainshrine": "shrine"}.get(setid, "")
+    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST, "hollowmoon": HOLLOWMOON, "neonvale": NEONVALE, "papermere": PAPERMERE, "fairgleam": FAIRGLEAM, "glasshouse": GLASSHOUSE, "rainshrine": RAINSHRINE, "archivale": ARCHIVALE}[setid]
+    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm", "hollowmoon": "moon", "neonvale": "neon", "papermere": "paper", "fairgleam": "fair", "glasshouse": "glass", "rainshrine": "shrine", "archivale": "library"}.get(setid, "")
     tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
-    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else {"glowfen": [0, 74, 78], "starfall": [3, 48, 52], "frostveil": [0, 40, 43], "tidepool": [0, 40, 43], "cindervale": [0, 40, 43], "cloudreach": [13, 40, 43], "gearwick": [13, 42, 43], "sandmere": [7, 41, 43], "gloomwood": [8, 41, 43], "dawnpetal": [6, 40, 43], "sweetmoor": [6, 41, 43], "gemhollow": [8, 41, 43], "stormcrest": [3, 41, 43], "hollowmoon": [3, 40, 43], "neonvale": [4, 40, 44], "papermere": [4, 40, 43], "fairgleam": [0, 40, 43], "glasshouse": [2, 40, 43], "rainshrine": [6, 40, 43]}[setid]
+    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else {"glowfen": [0, 74, 78], "starfall": [3, 48, 52], "frostveil": [0, 40, 43], "tidepool": [0, 40, 43], "cindervale": [0, 40, 43], "cloudreach": [13, 40, 43], "gearwick": [13, 42, 43], "sandmere": [7, 41, 43], "gloomwood": [8, 41, 43], "dawnpetal": [6, 40, 43], "sweetmoor": [6, 41, 43], "gemhollow": [8, 41, 43], "stormcrest": [3, 41, 43], "hollowmoon": [3, 40, 43], "neonvale": [4, 40, 44], "papermere": [4, 40, 43], "fairgleam": [0, 40, 43], "glasshouse": [2, 40, 43], "rainshrine": [6, 40, 43], "archivale": [2, 40, 43]}[setid]
     os.makedirs(out, exist_ok=True)
     jobs = []
     for i, t in enumerate(tiers):

@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "shrine" (Rainshrine, round 56), "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "library" (Archivale, round 59), "shrine" (Rainshrine, round 56), "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -794,8 +794,9 @@
     (if (equal? theme "fair") (fair-land image W H rarity r light glow))
     (if (equal? theme "glass") (glass-land image W H rarity r light glow))
     (if (equal? theme "shrine") (shrine-land image W H rarity r light glow))
+    (if (equal? theme "library") (library-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 (if (equal? theme "shrine") 28 55)))))))))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 (if (equal? theme "shrine") 28 (if (equal? theme "library") 30 55))))))))))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -1884,6 +1885,198 @@
                 (loop (+ k 1))))))
     (plug-in-gauss RUN-NONINTERACTIVE image rn 0.6 0.6 0)))
 
+;; Archivale (round 59): a moonlit library. An ink-blue hall with a tall arched window and a moon at the back, far shelves of books in the dark, near shelves at both edges (colored spines with pale-gold bands),
+; a burgundy carpet running to the window over dark boards, moonbeams, brass lamps with green shades (from Uncommon), loose pages drifting (from Uncommon), open books floating (from Rare), a rolling ladder (from Epic)
+; and dust motes. The optional last argument is the pack label's, as in shrine-land.
+(define (lib-pick r lst) (list-ref lst (min (- (length lst) 1) (inexact->exact (floor (* (r) (length lst)))))))
+(define (lib-rect image layer x0 y0 x1 y1 c) (safe-poly image layer (list x0 y0 x1 y0 x1 y1 x0 y1) c))
+
+; a row of book spines standing on yb between x0 and x1, up to h high, `dim` darkening the row, u scaling the widths; a few spines carry a pale-gold band
+(define (lib-row image layer x0 x1 yb h u r dim)
+  (let ((cols '((112 28 46) (80 20 38) (36 52 108) (28 84 96) (34 72 58) (150 102 62) (92 46 104) (60 40 70) (176 140 70) (122 40 40))))
+    (let loop ((x x0))
+      (if (< x (- x1 (* u 9)))
+          (let* ((w (* u (between r 6 14))) (hh (* h (between r 0.6 0.94))) (c (scale-color (lib-pick r cols) dim)) (g (scale-color '(224 186 98) dim))
+                 (yt (- yb hh)) (y1 (+ yt (* hh 0.14))) (y2 (- yb (* hh 0.2))))
+            (if (> (r) 0.08)
+                (begin
+                  (lib-rect image layer x yt (+ x w) yb c)
+                  (lib-rect image layer x yt (+ x (* w 0.2)) yb (scale-color c 1.45))
+                  (if (> (r) 0.4) (lib-rect image layer x y1 (+ x w) (+ y1 (* u 2.2)) g))
+                  (if (> (r) 0.5) (lib-rect image layer x y2 (+ x w) (+ y2 (* u 2.2)) g))))
+            (loop (+ x w (* u 0.6))))))))
+
+; a bookcase from x0 to x1 and y0 to y1: dark wood, `rows` shelves of spines, a lit board under each row
+(define (lib-shelves image layer x0 x1 y0 y1 rows u r dim)
+  (let ((rh (/ (- y1 y0) rows)))
+    (lib-rect image layer x0 y0 x1 y1 (scale-color '(44 28 38) dim))
+    (let loop ((i 0))
+      (if (< i rows)
+          (let* ((yt (+ y0 (* rh i))) (yb (+ yt rh)))
+            (lib-rect image layer (+ x0 (* u 4)) (+ yt (* u 3)) (- x1 (* u 4)) (- yb (* u 4)) (scale-color '(14 12 26) dim))
+            (lib-row image layer (+ x0 (* u 5)) (- x1 (* u 5)) (- yb (* u 4)) (- rh (* u 9)) u r dim)
+            (lib-rect image layer x0 (- yb (* u 4)) x1 yb (scale-color '(96 64 44) dim))
+            (lib-rect image layer x0 (- yb (* u 4)) x1 (- yb (* u 2.6)) (scale-color '(152 110 70) dim))
+            (loop (+ i 1)))))))
+
+; the arched window: a stone frame, blue glass with a moon, mullions and a fan of bars in the arch; the moon's glow goes on layer gl
+(define (lib-window image layer gl cx ytop ybot w u)
+  (let* ((hw (/ w 2.0)) (ya (+ ytop hw)) (fr (* u 9)) (bar '(34 30 54)) (mx (+ cx (* hw 0.28))) (my (+ ytop (* hw 0.66))))
+    (fill-ellipse image layer cx ya (+ hw fr) (+ hw fr) '(46 40 66) 0)
+    (lib-rect image layer (- cx hw fr) ya (+ cx hw fr) ybot '(46 40 66))
+    (fill-ellipse image layer cx ya hw hw '(150 180 228) 0)
+    (lib-rect image layer (- cx hw) ya (+ cx hw) ybot '(118 150 210))
+    (lib-rect image layer (- cx hw) (+ ya (* hw 0.9)) (+ cx hw) ybot '(96 126 190))
+    (fill-ellipse image layer mx my (* hw 0.24) (* hw 0.24) '(248 250 255) 0)
+    (fill-ellipse image gl mx my (* hw 0.9) (* hw 0.9) '(70 92 150) (* hw 0.5))
+    (glass-bar image layer cx (- ytop (* u 4)) cx ybot (* u 5) bar)
+    (glass-bar image layer (- cx hw) (+ ya (* hw 0.55)) (+ cx hw) (+ ya (* hw 0.55)) (* u 5) bar)
+    (glass-bar image layer (- cx hw) (+ ya (* hw 1.15)) (+ cx hw) (+ ya (* hw 1.15)) (* u 5) bar)
+    (glass-bar image layer cx ya (+ cx (* hw 0.72)) (- ya (* hw 0.72)) (* u 4) bar)
+    (glass-bar image layer cx ya (- cx (* hw 0.72)) (- ya (* hw 0.72)) (* u 4) bar)
+    (glass-bar image layer (- cx hw) ya (- cx hw) ybot (* u 4) bar)
+    (glass-bar image layer (+ cx hw) ya (+ cx hw) ybot (* u 4) bar)))
+
+; a brass floor lamp of height s standing at (x, yg), with a green shade; the light under the shade goes on layer gl
+(define (lib-lamp image layer gl x yg s)
+  (let ((br '(184 138 60)) (dk '(92 60 28)))
+    (fill-ellipse image layer x (- yg (* s 0.015)) (* s 0.13) (* s 0.035) dk 0)
+    (glass-bar image layer x (- yg (* s 0.02)) x (- yg (* s 0.74)) (* s 0.035) br)
+    (fill-ellipse image layer x (- yg (* s 0.4)) (* s 0.04) (* s 0.025) dk 0)
+    (safe-poly image layer (list (- x (* s 0.065)) (- yg (* s 0.9)) (+ x (* s 0.065)) (- yg (* s 0.9)) (+ x (* s 0.19)) (- yg (* s 0.72)) (- x (* s 0.19)) (- yg (* s 0.72))) '(22 82 62))
+    (safe-poly image layer (list (- x (* s 0.065)) (- yg (* s 0.9)) (- x (* s 0.03)) (- yg (* s 0.9)) (- x (* s 0.12)) (- yg (* s 0.72)) (- x (* s 0.19)) (- yg (* s 0.72))) '(46 128 96))
+    (lib-rect image layer (- x (* s 0.19)) (- yg (* s 0.73)) (+ x (* s 0.19)) (- yg (* s 0.71)) br)
+    (fill-ellipse image layer x (- yg (* s 0.71)) (* s 0.15) (* s 0.03) '(255 220 140) 0)
+    (fill-ellipse image gl x (- yg (* s 0.6)) (* s 0.5) (* s 0.42) '(176 112 40) (* s 0.3))))
+
+; a rolling ladder: two rails from the floor at xf to the shelf at xt, with rungs
+(define (lib-ladder image layer xf yg xt yt u)
+  (let ((wd '(158 110 64)) (dk '(98 64 38)) (w (* u 18)))
+    (glass-bar image layer (- xf w) yg (- xt w) yt (* u 6) dk)
+    (glass-bar image layer (+ xf w) yg (+ xt w) yt (* u 6) wd)
+    (let loop ((k 1))
+      (if (< k 9)
+          (let* ((t (/ k 9.0)) (xc (+ xf (* (- xt xf) t))) (yc (+ yg (* (- yt yg) t))))
+            (glass-bar image layer (- xc w) yc (+ xc w) yc (* u 4) wd)
+            (loop (+ k 1)))))))
+
+; an open book of half-width about 1.1 s at (x, y), turned by a, with a cover color and a warm glow on layer gl
+(define (lib-book image layer gl x y s a cover)
+  (let ((p (lambda (lx ly) (rot-pt x y (* s lx) (* s ly) a))))
+    (safe-poly image layer (append (p -1.12 -0.5) (p 0.0 -0.38) (p 1.12 -0.5) (p 1.12 0.5) (p 0.0 0.62) (p -1.12 0.5)) cover)
+    (safe-poly image layer (append (p -1.0 -0.42) (p -0.03 -0.32) (p -0.03 0.5) (p -1.0 0.4)) '(236 222 184))
+    (safe-poly image layer (append (p 1.0 -0.42) (p 0.03 -0.32) (p 0.03 0.5) (p 1.0 0.4)) '(250 238 204))
+    (let loop ((k 0))
+      (if (< k 4)
+          (let* ((ly (+ -0.2 (* k 0.16))) (a1 (p -0.86 ly)) (b1 (p -0.18 (+ ly 0.03))) (a2 (p 0.18 (+ ly 0.03))) (b2 (p 0.86 ly)))
+            (glass-bar image layer (car a1) (cadr a1) (car b1) (cadr b1) (* s 0.045) '(150 128 104))
+            (glass-bar image layer (car a2) (cadr a2) (car b2) (cadr b2) (* s 0.045) '(160 138 112))
+            (loop (+ k 1)))))
+    (fill-ellipse image gl x y (* s 1.5) (* s 0.9) '(120 96 44) (* s 0.5))))
+
+; a loose page of height about 1.4 s at (x, y), turned by a
+(define (lib-page image layer x y s a)
+  (let ((p (lambda (lx ly) (rot-pt x y (* s lx) (* s ly) a))))
+    (safe-poly image layer (append (p -0.5 -0.7) (p 0.5 -0.62) (p 0.46 0.7) (p -0.54 0.62)) '(244 232 198))
+    (let loop ((k 0))
+      (if (< k 3)
+          (let* ((ly (+ -0.32 (* k 0.3))) (a1 (p -0.32 ly)) (b1 (p 0.3 (+ ly 0.02))))
+            (glass-bar image layer (car a1) (cadr a1) (car b1) (cadr b1) (* s 0.08) '(160 138 112))
+            (loop (+ k 1)))))))
+
+(define (library-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define fy (if (pair? opt) -0.1 0.0))
+  (define sy (if (pair? opt) 0.11 0.0))
+  (define yg (* H (+ 0.8 fy)))
+  (define cx (* W 0.5))
+  (define hw (* W 0.165))
+  (define ytop (* H (+ 0.07 sy)))
+  ; the wall: ink blue, a little paler toward the floor
+  (let ((wl (new-layer image "lib-wall" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(20 24 56))
+    (gimp-context-set-background '(56 46 84))
+    (gimp-edit-blend wl BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) yg))
+  ; far shelves across the whole back wall, dim
+  (let ((fs (new-layer image "lib-far" W H LAYER-MODE-NORMAL 100)))
+    (lib-shelves image fs 0 W (* H -0.02) yg 9 (* u 0.7) r 0.4))
+  ; the window and the moon's glow
+  (let ((win (new-layer image "lib-window" W H LAYER-MODE-NORMAL 100)) (wg (new-layer image "lib-moon-glow" W H LAYER-MODE-SCREEN 80)))
+    (lib-window image win wg cx ytop (+ yg (* H 0.01)) (* hw 2) u))
+  ; the floor: dark boards in perspective, a lit sheen under the window
+  (let ((fl (new-layer image "lib-floor" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(74 46 50))
+    (gimp-context-set-background '(20 14 28))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 yg W (- H yg))
+    (gimp-edit-blend fl BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) yg (* W 0.5) H)
+    (gimp-selection-none image)
+    (let loop ((j -6))
+      (if (<= j 6)
+          (begin (glass-bar image fl (+ cx (* j W 0.045)) yg (+ cx (* j W 0.2)) H (* u 1.6) '(34 22 32))
+                 (loop (+ j 1)))))
+    (let loop ((k 1))
+      (if (< k 5)
+          (let ((y (+ yg (* (- H yg) (/ (expt k 1.7) (expt 5 1.7))))))
+            (glass-bar image fl 0 y W y (* u 1.6) '(34 22 32))
+            (loop (+ k 1))))))
+  ; the carpet: a burgundy runner from the door to the window, gold edges and three gold diamonds
+  (let ((cp (new-layer image "lib-carpet" W H LAYER-MODE-NORMAL 100)) (x0 (* W 0.085)) (x1 (* W 0.46)))
+    (safe-poly image cp (list (- cx x0) yg (+ cx x0) yg (+ cx x1) H (- cx x1) H) '(108 24 44))
+    (safe-poly image cp (list (- cx (* x0 0.86)) yg (+ cx (* x0 0.86)) yg (+ cx (* x1 0.84)) H (- cx (* x1 0.84)) H) '(84 18 38))
+    (glass-bar image cp (- cx x0) yg (- cx x1) H (* u 5) '(200 160 80))
+    (glass-bar image cp (+ cx x0) yg (+ cx x1) H (* u 5) '(200 160 80))
+    (glass-bar image cp (- cx (* x0 0.86)) yg (- cx (* x1 0.84)) H (* u 2) '(150 44 66))
+    (glass-bar image cp (+ cx (* x0 0.86)) yg (+ cx (* x1 0.84)) H (* u 2) '(150 44 66))
+    (let loop ((t '(0.2 0.5 0.84)))
+      (if (pair? t)
+          (let* ((y (+ yg (* (- H yg) (car t)))) (wx (* 0.5 (+ x0 (* (- x1 x0) (car t))) 0.7)) (wy (* wx 0.3)))
+            (safe-poly image cp (list cx (- y wy) (+ cx wx) y cx (+ y wy) (- cx wx) y) '(188 148 72))
+            (safe-poly image cp (list cx (- y (* wy 0.5)) (+ cx (* wx 0.5)) y cx (+ y (* wy 0.5)) (- cx (* wx 0.5)) y) '(108 24 44))
+            (loop (cdr t))))))
+  ; near bookcases at both edges, standing on the floor
+  (let ((ns (new-layer image "lib-near" W H LAYER-MODE-NORMAL 100)))
+    (lib-shelves image ns 0 (* W 0.16) (* H -0.02) (+ yg (* H 0.03)) 8 u r 1.0)
+    (lib-shelves image ns (* W 0.84) W (* H -0.02) (+ yg (* H 0.03)) 8 u r 1.0))
+  ; a rolling ladder on the right bookcase (from Epic)
+  (if (>= rarity 3)
+      (let ((ld (new-layer image "lib-ladder" W H LAYER-MODE-NORMAL 100)))
+        (lib-ladder image ld (* W 0.76) (+ yg (* H 0.05)) (* W 0.8) (* H (+ 0.18 (* sy 0.4))) u)))
+  ; brass lamps with a green shade, from Uncommon
+  (if (>= rarity 1)
+      (let ((lp (new-layer image "lib-lamps" W H LAYER-MODE-NORMAL 100)) (lg (new-layer image "lib-lamp-glow" W H LAYER-MODE-SCREEN (+ 55 (* 4 rarity)))))
+        (lib-lamp image lp lg (* W 0.215) (+ yg (* H 0.035)) (* H 0.25))
+        (lib-lamp image lp lg (* W 0.785) (+ yg (* H 0.035)) (* H 0.25))))
+  ; moonbeams from the window across the floor
+  (let ((bm (new-layer image "lib-beams" W H LAYER-MODE-SCREEN 34)) (y0 (+ ytop hw (* hw 0.3))))
+    (fill-poly image bm (list (- cx (* hw 0.85)) y0 (- cx (* hw 0.05)) y0 (+ cx (* W 0.32)) H (- cx (* W 0.02)) H) '(96 120 190))
+    (fill-poly image bm (list (+ cx (* hw 0.12)) y0 (+ cx (* hw 0.9)) y0 (+ cx (* W 0.66)) H (+ cx (* W 0.36)) H) '(84 108 176))
+    (fill-ellipse image bm cx (+ yg (* H 0.08)) (* W 0.3) (* H 0.03) '(100 124 190) (* W 0.05))
+    (plug-in-gauss RUN-NONINTERACTIVE image bm (* u 14) (* u 14) 0))
+  ; floating open books, from Rare (one on a Rare, up to four on a Mythic)
+  (if (>= rarity 2)
+      (let ((bk (new-layer image "lib-books" W H LAYER-MODE-NORMAL 100)) (bg (new-layer image "lib-book-glow" W H LAYER-MODE-SCREEN 70)))
+        (lib-book image bk bg (* W 0.22) (* H (+ 0.33 (* sy 0.6))) (* W 0.062) -0.25 '(110 28 46))
+        (if (>= rarity 3) (lib-book image bk bg (* W 0.79) (* H (+ 0.27 (* sy 0.6))) (* W 0.056) 0.3 '(40 56 120)))
+        (if (>= rarity 4) (lib-book image bk bg (* W 0.14) (* H (+ 0.55 (* sy 0.4))) (* W 0.05) 0.2 '(30 80 62)))
+        (if (>= rarity 5) (lib-book image bk bg (* W 0.87) (* H (+ 0.5 (* sy 0.4))) (* W 0.05) -0.18 '(150 102 62)))))
+  ; loose pages drifting beside the middle, from Uncommon, and dust motes in the light
+  (if (>= rarity 1)
+      (let ((pg (new-layer image "lib-pages" W H LAYER-MODE-NORMAL 100)))
+        (let loop ((k 0))
+          (if (< k (+ 3 rarity))
+              (let* ((x (if (even? k) (between r (* W 0.2) (* W 0.36)) (between r (* W 0.64) (* W 0.8)))) (y (* H (between r (+ 0.2 (* sy 0.5)) (+ 0.7 (* fy 0.5))))))
+                (lib-page image pg x y (* u (between r 9 15)) (between r -0.9 0.9))
+                (loop (+ k 1)))))))
+  (let ((ms (new-layer image "lib-motes" W H LAYER-MODE-SCREEN 100)))
+    (let loop ((k 0))
+      (if (< k (+ 8 (* 3 rarity)))
+          (let* ((x (between r (* W 0.08) (* W 0.92))) (y (* H (between r 0.1 (+ 0.82 fy)))) (q (* u (between r 1.5 2.8))))
+            (fill-ellipse image ms x y (* q 3.0) (* q 3.0) (if (even? k) '(110 84 30) '(60 80 130)) (* q 2.0))
+            (fill-ellipse image ms x y q q (if (even? k) '(255 226 160) '(190 210 255)) 0)
+            (loop (+ k 1)))))))
+
 (define (compose-one job)
   (let* ((id (list-ref job 0)) (in-path (list-ref job 1)) (out-path (list-ref job 2)) (size (list-ref job 3))
          (rarity (list-ref job 4)) (seed (list-ref job 5)) (dark (list-ref job 6)) (mid (list-ref job 7))
@@ -1909,7 +2102,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass" "shrine"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass" "shrine" "library"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -1920,7 +2113,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) ((equal? theme "shrine") 42) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) ((equal? theme "shrine") 42) ((equal? theme "library") 46) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
