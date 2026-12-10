@@ -233,8 +233,8 @@ const LIST_FAIRGLEAM = {
   common: [['Balloonet', 350, 0, 0], ['Tumblet', 188, 1, 5], ['Poplet', 52, 2, 0], ['Gigglet', 300, 3, 6], ['Jugglet', 132, 0, 4], ['Pennantkit', 215, 4, 1], ['Bumperkit', 10, 1, 2], ['Stiltlet', 172, 2, 5], ['Ticketlet', 262, 3, 4], ['Hooplet', 78, 4, 6], ['Trapezit', 335, 0, 1], ['Jestlet', 205, 3, 2], ['Cymbalet', 35, 4, 5], ['Skittlet', 150, 1, 6], ['Barkit', 285, 2, 4]],
   uncommon: [['Ring Cat', 25, 3, 0], ['Midway Pup', 208, 1, 0], ['Tent Fox', 8, 4, 0], ['Popcorn Owl', 50, 2, 5], ['Juggler Frog', 140, 4, 6], ['Bumper Seal', 232, 0, 6], ['Stilt Heron', 185, 3, 5], ['Trapeze Wren', 320, 1, 2], ['Hoop Hare', 110, 2, 0], ['Barker Parrot', 358, 4, 2], ['Tumble Newt', 168, 2, 4], ['Jester Finch', 270, 3, 2]],
   rare: [['Carousel Stag', 40, 1, 3], ['Midway Lynx', 242, 2, 0], ['Circus Ram', 292, 2, 1], ['Cannon Boar', 15, 1, 1], ['Highwire Drake', 145, 4, 4], ['Big Top Wolf', 198, 4, 0], ['Calliope Ray', 58, 3, 6], ['Funhouse Bat', 318, 0, 2]],
-  epic: [['Ferris Roc', 212, 0, 5], ['Midway Wyrm', 160, 4, 1], ['Calliope Hart', 352, 2, 3], ['Fire Salamander', 30, 0, 6], ['Ringmaster Hound', 268, 3, 1]],
-  legend: [['Grandstand Lion', 48, 1, 5], ['Big Top Drake', 190, 2, 2], ['Trapeze Phoenix', 330, 3, 2]],
+  epic: [['Ferris Roc', 212, 0, 5], ['Midway Wyrm', 160, 4, 1], ['Calliope Hart', 352, 2, 3], ['Fire Salamander', 30, 0, 6], ['Ringmaster Bull', 268, 3, 1]],
+  legend: [['Grandstand Peacock', 48, 1, 5], ['Big Top Drake', 190, 2, 2], ['Trapeze Phoenix', 330, 3, 2]],
   mythic: [['The Fairgleam Queen', 12, 0, 7], ['The Carousel Hart', 228, 3, 7]],
 };
 
