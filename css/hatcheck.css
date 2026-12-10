@@ -1,0 +1,36 @@
+/* Hat Check (games lane): seven guests A to G in a row, the hat each is handed under their letter (colored by whose hat it is); a guest handed their own hat is outlined gold. */
+.hatcheck { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hatcheck .game-head { width: 100%; }
+.hch-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.hch-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.hch-guest { aspect-ratio: 1 / 1.7; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 0 8px; border-radius: 10px; border: 2px solid #1b1230; color: #1b1230; font-weight: 800; }
+.hch-guest small { font-size: 14px; color: rgba(255, 255, 255, 0.85); }
+.hch-guest.empty { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+.hch-guest.empty small { color: rgba(255, 255, 255, 0.7); }
+.hch-guest b { font-family: var(--display); font-size: 22px; }
+.hch-guest:not(.empty) small { color: #1b1230; }
+.hch-guest.h0 { background: #ffb3c0; }
+.hch-guest.h1 { background: #ffd9a0; }
+.hch-guest.h2 { background: #e8e08a; }
+.hch-guest.h3 { background: #b8e6a0; }
+.hch-guest.h4 { background: #9fe0c9; }
+.hch-guest.h5 { background: #a9c4ff; }
+.hch-guest.h6 { background: #d9b8f5; }
+.hch-guest.right { outline: 3px solid #f2c75c; outline-offset: -1px; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.hch-cap { text-align: center; font-size: 12px; color: var(--muted, #b9b2c9); margin-top: 8px; }
+.hch-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 6px; }
+.hch-risk { display: flex; gap: 8px; justify-content: center; }
+.hch-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.hch-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.hch-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .hatcheck { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .hatcheck .game-head { grid-column: 1 / -1; }
+  .hatcheck .hch-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .hatcheck .hch-guest { aspect-ratio: 1 / 1.2; }
+  .hatcheck .hch-cap { display: none; }
+  .hatcheck .dice-message, .hatcheck .bj-panel, .hatcheck .hint { grid-column: 2; width: 100%; margin: 0; }
+  .hatcheck .hint { display: none; }
+  .hatcheck .hch-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .hatcheck .bj-panel { gap: 6px; }
+}

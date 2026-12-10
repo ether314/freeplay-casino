@@ -181,19 +181,13 @@
    }
   }
  },
- "bg-pairs": {
+ "bg-pairs-tile": {
   "aspect": 0.6667,
   "rules": {
    ".art.art-memory": {
     "max": 501.6,
     "min": 282,
     "maxAt": "lobby@540",
-    "cover": true
-   },
-   ".mg:has(.gp-grid) .mg-stage": {
-    "max": 540,
-    "min": 540,
-    "maxAt": "memory@320",
     "cover": true
    }
   }
@@ -260,7 +254,7 @@
    }
   }
  },
- "bg-keno": {
+ "bg-keno-wide": {
   "aspect": 0.8,
   "rules": {
    ".art.art-keno": {
@@ -268,11 +262,16 @@
     "min": 247.2,
     "maxAt": "lobby@540",
     "cover": true
-   },
-   ".kn-screen .kn-board": {
-    "max": 1099.7,
-    "min": 524.8,
-    "maxAt": "keno@320",
+   }
+  }
+ },
+ "bg-keno-phone": {
+  "aspect": 0.8,
+  "rules": {
+   ".art.art-keno": {
+    "max": 501.6,
+    "min": 247.2,
+    "maxAt": "lobby@540",
     "cover": true
    }
   }
@@ -307,6 +306,28 @@
     "max": 570.1,
     "min": 432.1,
     "maxAt": "gemswap@480",
+    "cover": true
+   }
+  }
+ },
+ "bg-pairs-stage": {
+  "aspect": 0.6667,
+  "rules": {
+   ".mg:has(.gp-grid) .mg-stage": {
+    "max": 540,
+    "min": 540,
+    "maxAt": "memory@320",
+    "cover": true
+   }
+  }
+ },
+ "bg-keno": {
+  "aspect": 0.8,
+  "rules": {
+   ".kn-screen .kn-board": {
+    "max": 1099.7,
+    "min": 524.8,
+    "maxAt": "keno@320",
     "cover": true
    }
   }

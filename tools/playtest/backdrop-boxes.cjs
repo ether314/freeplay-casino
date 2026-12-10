@@ -6,6 +6,9 @@
 // Env: ROUTES (comma list; default every route of `node tools/ui/audit.cjs list` that does not end in `boost`, plus the lobby as `lobby`), WIDTHS (default 320,390,480,599,600,768,1024,1366,1920),
 //      HEIGHT (default 900), JOBS (default 4), OUT (default tools/assets/backdrop-boxes.json; `-` prints to stdout only), MERGE (1 folds the result into the file OUT already holds: the larger max and
 //      the smaller min of each rule, so a second run over other routes or widths adds to the first: `MERGE=1 ROUTES=lobby WIDTHS=500,520,540,560,580 node tools/playtest/backdrop-boxes.cjs`).
+// Verify (queue 573 item 138): `VERIFY=1 node tools/playtest/backdrop-boxes.cjs` re-measures only the route and window where each rule of the file has its max (about a minute), and exits 1 when a rule's drawn width there is
+//      more than 2 percent over the file's max, or the rule no longer matches there (the layout moved: re-run the whole probe, with MERGE=1 to keep what it already holds). It samples the places where the max was, so a box that grew
+//      elsewhere is the full probe's to find. CONTROL=0.9 lowers each max by that factor before comparing, to show the check can fail.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
@@ -36,7 +39,7 @@ const extract = ([aspects]) => {
       const bi = r.style.getPropertyValue('background-image') || r.style.background || '';
       const m = /image-set\([^)]*?\/(bg-[a-z0-9-]+?)-\d+\.webp/.exec(bi);
       if (!m) continue;
-      const fam = m[1], aspect = aspects[fam] || 0.625, cover = /cover/.test(r.style.getPropertyValue('background-size') || r.style.background || '');
+      const fam = m[1], aspect = aspects[fam] || aspects[fam.replace(/-[a-z]+$/, '')] || 0.625, cover = /cover/.test(r.style.getPropertyValue('background-size') || r.style.background || '');
       let els = [];
       try { els = document.querySelectorAll(r.selectorText); } catch (e) { continue; }
       for (const e of els) {
@@ -49,6 +52,13 @@ const extract = ([aspects]) => {
   for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch (e) { continue; } walk(rs); }
   return out;
 };
+const VERIFY = process.env.VERIFY === '1', CONTROL = +(process.env.CONTROL || 1);
+// route -> the widths to measure it at: every WIDTH in a full run, only where a rule has its max when verifying
+const WORK = new Map();
+if (VERIFY) {
+  const held = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+  for (const f of Object.values(held)) for (const g of Object.values(f.rules)) { const [r, w] = g.maxAt.split('@'); (WORK.get(r) ?? WORK.set(r, new Set()).get(r)).add(+w); }
+} else for (const r of ROUTES) WORK.set(r, new Set(WIDTHS));
 const agg = {};
 const take = (route, W, rows) => {
   for (const [sel, fam, d, cover, aspect] of rows) {
@@ -61,29 +71,59 @@ const take = (route, W, rows) => {
 srv.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
-  const queue = ROUTES.slice();
-  const worker = async () => {
-    while (queue.length) {
-      const route = queue.shift();
-      try {
-        const ctx = await b.newContext({ viewport: { width: 800, height: HEIGHT }, deviceScaleFactor: 1 });
-        const pg = await ctx.newPage();
-        await pg.goto(base + '#/' + (route === 'lobby' ? '' : route), { waitUntil: 'load' });
-        await pg.waitForTimeout(900);
-        for (const W of WIDTHS) {
-          await pg.setViewportSize({ width: W, height: HEIGHT });
-          await pg.waitForTimeout(180);
-          if (route === 'lobby') {
-            const total = await pg.evaluate(() => document.documentElement.scrollHeight);
-            for (let y = 0; y < total; y += Math.max(300, HEIGHT - 100)) { await pg.evaluate((y) => window.scrollTo(0, y), y); await pg.waitForTimeout(90); }
-          }
-          take(route, W, await pg.evaluate(extract, [ASPECT]));
+  // one route at its widths; `slow` multiplies every wait (the retry below: a lazy lobby tile that had not rendered yet when the first pass read it)
+  const runRoute = async (route, slow) => {
+    try {
+      const ctx = await b.newContext({ viewport: { width: 800, height: HEIGHT }, deviceScaleFactor: 1 });
+      const pg = await ctx.newPage();
+      await pg.goto(base + '#/' + (route === 'lobby' ? '' : route), { waitUntil: 'load' });
+      await pg.waitForTimeout(900 * slow);
+      if (route === 'lobby') {   // the lazy tiles render once they have been scrolled past, at any window width: do it once before the widths, so a run at one width finds them
+        const total = await pg.evaluate(() => document.documentElement.scrollHeight);
+        for (let y = 0; y < total; y += Math.max(300, HEIGHT - 100)) { await pg.evaluate((y) => window.scrollTo(0, y), y); await pg.waitForTimeout(150 * slow); }
+        await pg.evaluate(() => window.scrollTo(0, 0));
+      }
+      for (const W of [...WORK.get(route)].sort((x, y) => x - y)) {
+        await pg.setViewportSize({ width: W, height: HEIGHT });
+        await pg.waitForTimeout(180 * slow);
+        if (route === 'lobby') {
+          const total = await pg.evaluate(() => document.documentElement.scrollHeight);
+          for (let y = 0; y < total; y += Math.max(300, HEIGHT - 100)) { await pg.evaluate((y) => window.scrollTo(0, y), y); await pg.waitForTimeout(90 * slow); }
+          await pg.waitForTimeout(150 * slow);
         }
-        await ctx.close();
-      } catch (e) { console.error('route', route, 'failed:', String(e).slice(0, 120)); }
-    }
+        take(route, W, await pg.evaluate(extract, [ASPECT]));
+      }
+      await ctx.close();
+    } catch (e) { console.error('route', route, 'failed:', String(e).slice(0, 120)); }
   };
-  await Promise.all(Array.from({ length: JOBS }, worker));
+  const runAll = async (routes, slow) => {
+    const queue = [...routes];
+    const worker = async () => { while (queue.length) await runRoute(queue.shift(), slow); };
+    await Promise.all(Array.from({ length: JOBS }, worker));
+  };
+  await runAll(WORK.keys(), 1);
+  if (VERIFY) {   // a rule with no element at its recorded window is read once more, three times slower, before it is called stale (a lazy lobby tile can miss the first pass on a busy machine)
+    const held = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    const again = new Set();
+    for (const [fam, f] of Object.entries(held)) for (const [sel, g] of Object.entries(f.rules)) if (!agg[fam]?.rules[sel]) again.add(g.maxAt.split('@')[0]);
+    if (again.size) await runAll(again, 3);
+  }
+  if (VERIFY) {
+    const held = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    let bad = 0, n = 0;
+    for (const [fam, f] of Object.entries(held)) {
+      for (const [sel, g] of Object.entries(f.rules)) {
+        n++;
+        const m = agg[fam]?.rules[sel];
+        const want = g.max * CONTROL;
+        if (!m) { console.log(`STALE ${fam} ${sel}: no element matches at ${g.maxAt} (the file holds max ${g.max})`); bad++; continue; }
+        if (m.max > want * 1.02) { console.log(`GREW ${fam} ${sel}: ${m.max.toFixed(1)} px at ${m.maxAt}, the file holds ${want.toFixed(1)}`); bad++; }
+      }
+    }
+    console.log(`RESULT backdrop-boxes: ${n} rules re-measured at ${[...WORK.values()].reduce((a, w) => a + w.size, 0)} route and window pairs, ${bad} findings`);
+    await b.close(); srv.close();
+    process.exit(bad ? 1 : 0);
+  }
   const res = {};
   for (const [fam, f] of Object.entries(agg)) {
     res[fam] = { aspect: f.aspect, rules: Object.fromEntries(Object.entries(f.rules).map(([s, g]) => [s, { max: +g.max.toFixed(1), min: +g.min.toFixed(1), maxAt: g.maxAt, cover: !!g.cover }])) };
