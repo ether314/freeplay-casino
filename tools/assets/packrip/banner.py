@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Pack Rip Binder banners (art lane, 2026-12-10): one 960 by 240 panorama per set, shown at the top of the Binder dialog.
+
+    python3 tools/assets/packrip/banner.py [--sets glowfen,starfall] [--out DIR]
+
+It needs only ImageMagick (`convert`) and the composed card art already in the repo (assets/packrip/<set>/art/NN.webp): the set's three
+pack mascots (its Common, Legend and Mythic flagships, the same creatures the foil packs show) on three overlapping panels whose edges fade
+into each other, the Mythic in the middle and drawn last, over a field in the set's own colors. There is no lettering in the picture: the
+dialog's title and set line already name the set, and the creatures, names and art are this project's own. Writes assets/packrip/<set>/banner.webp.
+"""
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+# set: (pack mascot ids: Common, Legend, Mythic; field edge color, field middle color)
+SETS = {
+    "glowfen": ([0, 74, 78], (6, 40, 38), (22, 128, 104)),
+    "starfall": ([3, 48, 52], (2, 10, 40), (14, 62, 138)),
+    "frostveil": ([0, 40, 43], (4, 26, 54), (24, 104, 170)),
+    "tidepool": ([0, 40, 43], (2, 30, 46), (14, 116, 130)),
+    "cindervale": ([0, 40, 43], (26, 4, 8), (156, 38, 24)),
+    "cloudreach": ([10, 40, 43], (22, 84, 178), (112, 196, 255)),
+}
+W, H, PW = 960, 240, 300  # banner size, panel width
+
+
+def rgb(c):
+    return "rgb(%d,%d,%d)" % c
+
+
+def run(args):
+    subprocess.run(args, check=True)
+
+
+def banner(setid, out_dir, tmp):
+    ids, dark, mid = SETS[setid]
+    common, legend, mythic = ids
+    base = os.path.join(tmp, "%s-base.png" % setid)
+    run(["convert", "-size", "%dx%d" % (W, H), "radial-gradient:%s-%s" % (rgb(mid), rgb(dark)), base])
+    mask = os.path.join(tmp, "mask.png")
+    # a mask that is 1 across the panel and fades to 0 over its outer 110 px on both sides
+    run(["convert", "-size", "%dx%d" % (PW, H), "xc:", "-fx", "min(1,min(i,w-1-i)/70)", "-colorspace", "Gray", mask])
+    cur = base
+    # left Common, right Legend, then the Mythic on top in the middle
+    for n, (cid, cx, scale) in enumerate([(common, 170, 1.0), (legend, 790, 1.0), (mythic, 480, 1.12)]):
+        art = os.path.join(ROOT, "assets", "packrip", setid, "art", "%02d.webp" % cid)
+        panel = os.path.join(tmp, "panel-%d.png" % n)
+        # the art is a 384 px square and the creature fills rows 50 to 320 of it: scale the whole square so the creature fits the 240 px band
+        sz = int(round(PW * scale))
+        y0 = int(round(sz * 0.48 - H / 2))
+        run(["convert", art, "-resize", "%dx%d!" % (sz, sz), "-crop", "%dx%d+0+%d" % (sz, H, y0), "+repage", panel])
+        if scale != 1.0:
+            m = os.path.join(tmp, "mask-%d.png" % n)
+            run(["convert", "-size", "%dx%d" % (int(round(PW * scale)), H), "xc:", "-fx", "min(1,min(i,w-1-i)/80)", "-colorspace", "Gray", m])
+        else:
+            m = mask
+        keyed = os.path.join(tmp, "keyed-%d.png" % n)
+        run(["convert", panel, "(", m, ")", "-alpha", "off", "-compose", "copy_opacity", "-composite", keyed])
+        pw = int(round(PW * scale))
+        nxt = os.path.join(tmp, "step-%d.png" % n)
+        run(["convert", cur, keyed, "-geometry", "+%d+0" % (cx - pw // 2), "-compose", "over", "-composite", nxt])
+        cur = nxt
+    # a soft dark rim, so the panorama sits in the dialog like a picture
+    run(["convert", cur, "(", "-size", "%dx%d" % (W, H), "radial-gradient:none-rgba(0,0,0,0.55)", ")", "-compose", "over", "-composite",
+         "-quality", "84", "-define", "webp:method=6", os.path.join(out_dir, "banner.webp")])
+
+
+def main():
+    a = sys.argv[1:]
+    sets = a[a.index("--sets") + 1].split(",") if "--sets" in a else list(SETS)
+    import tempfile
+    for s in sets:
+        out_dir = a[a.index("--out") + 1] if "--out" in a else os.path.join(ROOT, "assets", "packrip", s)
+        os.makedirs(out_dir, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="prbanner-") as tmp:
+            banner(s, out_dir, tmp)
+        print("banner", s, os.path.getsize(os.path.join(out_dir, "banner.webp")), "bytes")
+
+
+main()
