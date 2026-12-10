@@ -52162,3 +52162,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Plinko at 390 by 664 read by eye: `audit shots --ids plinko --widths 390 --height 664`, the board and the drop button written here.
   5. Sloth at 390 by 664 read by eye: `audit shots --ids sloth --widths 390 --height 664`, the order written here.
 - Start: queue item 1 (Keno at 320 by 568).
+- set 1674 item 1 (Keno at 320 by 568, read by eye): title, the picked count, Quick pick and Clear, then the number grid in five columns, in view. Nothing clipped. No change.
+- Queue status (set 1674): item 1 done. Items 2 to 5 remain. Start: item 2 (Pack Rip Boost at 390 by 664, by the nearest id from `audit list`).
