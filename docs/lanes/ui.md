@@ -53622,3 +53622,9 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 3. DECIDED, not added: `audit.cjs all` stays as it is. The overlap check is a separate script for now, because `audit.cjs` is shared tooling that every lane runs, and a new check there would change the other lanes' results without their say. The notes name the script; the lanes that want it run it on their routes. Revisit if a header overlap ships again.
 - Set 1801 closed. Next: set 1802, from the header and the stage at 390 by 844 (the overlap check covers only `.game-head`): extend the same tool to `.stage` text, check on `--control`, then run it over the routes.
 
+## Set 1802: the overlap check on the stage (`--root .stage`)
+1. DONE: `overlap.cjs` takes `--root`, so the same pair check runs on `.stage` text. The control now passes its selector in as an argument (it had been left as a literal string, which the first version got wrong), and the summary reports how many screens have the element.
+2. DONE: `--root .stage --widths 320,390` over all 832 route-width screens: 0 overlaps. Coverage is 28 of 832 screens (14 routes, the slot family and other stage games), because most games have no `.stage`. The header check covers the rest. Recorded so nobody reads "0 overlaps" as "every screen checked".
+3. CONTROL: the stage control found its planted overlap on 1 of 3 sampled screens; the other two have no `.stage` to plant into, so this is the coverage limit above, not a missed overlap.
+- Set 1802 closed. Next: set 1803, a Vision list written from what the overlap checks cannot see (text running off the card edge at 390 by 780, and a button label that wraps inside its tap target).
+
