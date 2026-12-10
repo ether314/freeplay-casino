@@ -1,0 +1,29 @@
+/* Bridge Hands (games lane): five playing cards in a row, the suit tally under them and the shape named. */
+.bridgehands { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bridgehands .game-head { width: 100%; }
+.bhd-board { width: 100%; max-width: 372px; padding: 12px 8px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.bhd-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.bhd-card { aspect-ratio: 5 / 7; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 9px; border: 2px solid #1b1230; background: #fffdf6; font-family: var(--display); font-weight: 800; line-height: 1.05; }
+.bhd-card b { font-size: 20px; }
+.bhd-card span { font-size: 26px; }
+.bhd-card.empty { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+.bhd-card.s0, .bhd-card.s3 { color: #1b1230; }
+.bhd-card.s1, .bhd-card.s2 { color: #c4283c; }
+.bhd-tally { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.bhd-suit { text-align: center; padding: 4px 2px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); font-size: 15px; font-weight: 800; color: var(--text); }
+.bhd-suit.lit { background: #f2c75c; border-color: #fff3c4; color: #1b1230; }
+.bhd-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 8px; }
+.bhd-risk { display: flex; gap: 8px; justify-content: center; }
+.bhd-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.bhd-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.bhd-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .bridgehands { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .bridgehands .game-head { grid-column: 1 / -1; }
+  .bridgehands .bhd-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px 8px; }
+  .bridgehands .bhd-card { aspect-ratio: 5 / 6; }
+  .bridgehands .dice-message, .bridgehands .bj-panel, .bridgehands .hint { grid-column: 2; width: 100%; margin: 0; }
+  .bridgehands .hint { display: none; }
+  .bridgehands .bhd-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .bridgehands .bj-panel { gap: 6px; }
+}
