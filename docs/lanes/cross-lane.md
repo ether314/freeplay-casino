@@ -1031,3 +1031,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10 art lane: js/main.js, two entries only (colorruns and colorrunsboost): art: gameArt.artColorRuns in place of lobby.artPickThree; js/games/new-game-art.js: a new artColorRuns (seven gems in colour runs), inserted before artRoundRobin (art lane Q14 g). Layout audit clean on both at 320 and 390.
 
 - 2026-12-10 art lane: js/main.js, two entries only (clusterpop and clusterpopboost): art: gameArt.artClusterPop in place of lobby.artPickThree; js/games/new-game-art.js: a new artClusterPop (3×3 gems, touching gold group ringed), inserted before artRoundRobin (art lane Q14 h). Layout audit clean on both at 320 and 390.
+- 2026-12-10: lane ui-odd added UI-O1335-1 in css/app.css so Round Robin and its boost fit 568 by 320 (landscape-check: 0 below, audit clean). Games lane file untouched.
