@@ -15985,4 +15985,15 @@ QUEUE 128 (written 2026-12-10, each item names its check):
 - (b) Re-run the card check through the new layout sizes for the eleven rows in queue 127 (b). Check: a table in these notes, every card 74×106.
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after any picture change; the list stays the same or shorter.
 
-NEXT (queue 128, written 2026-12-10): (a) add layout sizes to `tools/assets/tile-boxes.cjs`.
+## Queue 128 results (2026-12-10)
+
+- (a) DONE: `tools/assets/tile-boxes.cjs` prints `layout_w`/`layout_h` (offsetWidth/offsetHeight, unaffected by transforms) beside the bounding box. `node --check` passes.
+- (b) DONE: all eleven card rows from queue 127 (b) read 74×106 in layout (Pick a Suit, Same Color Pair, Twin Cards, Pair Parity, Lucky Seven Cards, Double Ace, Flush Three, Both Low, Red Dog, Rising Three, Let It Ride). Confirms the rotation explanation: the card is the same size everywhere.
+- (c) Standing: badge check unchanged.
+
+QUEUE 129 (written 2026-12-10, each item names its check):
+- (a) Scale or layout? The coin rows (queue 126) and the Heads/Tails rows (queues 121-123) set coin and die sizes with `transform:scale(...)`. A transform changes the drawn size, so the bounding box is right for those (no rotation), but `layout_w` will show the unscaled size. Measure each scaled coin/die with the new tool and record both numbers. Check: a table in these notes; the drawn-area numbers in queues 121-126 stand if the bounding box equals layout × scale.
+- (b) The centre coin of the three-coin rows measured 112 px against 92 px. Find out whether that comes from a transform or from a layout rule (`layout_w` on that element). Check: one line in these notes naming the source; if it is a layout rule, the decision (focal centre, queue 126) is re-read against it.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 129, written 2026-12-10): (a) measure each scaled coin and die with the new layout sizes.
