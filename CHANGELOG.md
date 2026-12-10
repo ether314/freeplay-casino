@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush win glows load 90 to 200 KB less on a small phone held sideways
+
+When a symbol wins on a small phone held sideways (568 by 320, 540 by 320, 600 by 375 and the like), the glow behind it now loads a picture sized to the glow as drawn, not one two to three times larger. A round of wins loads 87 to 206 KB less. It looks the same (44 dB or better of a 41 dB target).
+
 ## Art lane: the diamond and bars win glows load 18 to 39 KB less
 
 When the diamond or the bars win on a laptop or a tablet, its glow now loads the original 19 KB or 42 KB picture instead of a re-cut 58 KB or 60 KB copy; the four gems save 5 to 7 KB each. The glow looks the same.
