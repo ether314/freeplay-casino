@@ -98,12 +98,15 @@
 .pr-pack[data-set='dawnpetal'] { --pimg: url('../assets/packrip/dawnpetal/pack-sprout.webp'); }
 .pr-pack[data-set='sweetmoor'] { --pimg: url('../assets/packrip/sweetmoor/pack-sprout.webp'); }
 .pr-pack[data-set='gemhollow'] { --pimg: url('../assets/packrip/gemhollow/pack-sprout.webp'); }
+.pr-pack[data-set='stormcrest'] { --pimg: url('../assets/packrip/stormcrest/pack-sprout.webp'); }
 .pr-pack[data-set='dawnpetal'][data-tier='ember'] { --pimg: url('../assets/packrip/dawnpetal/pack-ember.webp'); }
 .pr-pack[data-set='sweetmoor'][data-tier='ember'] { --pimg: url('../assets/packrip/sweetmoor/pack-ember.webp'); }
 .pr-pack[data-set='gemhollow'][data-tier='ember'] { --pimg: url('../assets/packrip/gemhollow/pack-ember.webp'); }
+.pr-pack[data-set='stormcrest'][data-tier='ember'] { --pimg: url('../assets/packrip/stormcrest/pack-ember.webp'); }
 .pr-pack[data-set='dawnpetal'][data-tier='prism'] { --pimg: url('../assets/packrip/dawnpetal/pack-prism.webp'); }
 .pr-pack[data-set='sweetmoor'][data-tier='prism'] { --pimg: url('../assets/packrip/sweetmoor/pack-prism.webp'); }
 .pr-pack[data-set='gemhollow'][data-tier='prism'] { --pimg: url('../assets/packrip/gemhollow/pack-prism.webp'); }
+.pr-pack[data-set='stormcrest'][data-tier='prism'] { --pimg: url('../assets/packrip/stormcrest/pack-prism.webp'); }
 .pr-pack[data-dir='r'] { --sg: 1; --ox: 0%; }
 .pr-pack:focus-visible, .pr-card:focus-visible { outline: 3px solid var(--gold2); outline-offset: 4px; }
 .pr-float { position: absolute; inset: 0; animation: pr-bob 3.6s ease-in-out infinite; }
@@ -161,12 +164,15 @@
 .pr-card[data-set='dawnpetal'] { --bimg: url('../assets/packrip/dawnpetal/back-sprout.webp'); }
 .pr-card[data-set='sweetmoor'] { --bimg: url('../assets/packrip/sweetmoor/back-sprout.webp'); }
 .pr-card[data-set='gemhollow'] { --bimg: url('../assets/packrip/gemhollow/back-sprout.webp'); }
+.pr-card[data-set='stormcrest'] { --bimg: url('../assets/packrip/stormcrest/back-sprout.webp'); }
 .pr-card[data-set='dawnpetal'][data-tier='ember'] { --bimg: url('../assets/packrip/dawnpetal/back-ember.webp'); }
 .pr-card[data-set='sweetmoor'][data-tier='ember'] { --bimg: url('../assets/packrip/sweetmoor/back-ember.webp'); }
 .pr-card[data-set='gemhollow'][data-tier='ember'] { --bimg: url('../assets/packrip/gemhollow/back-ember.webp'); }
+.pr-card[data-set='stormcrest'][data-tier='ember'] { --bimg: url('../assets/packrip/stormcrest/back-ember.webp'); }
 .pr-card[data-set='dawnpetal'][data-tier='prism'] { --bimg: url('../assets/packrip/dawnpetal/back-prism.webp'); }
 .pr-card[data-set='sweetmoor'][data-tier='prism'] { --bimg: url('../assets/packrip/sweetmoor/back-prism.webp'); }
 .pr-card[data-set='gemhollow'][data-tier='prism'] { --bimg: url('../assets/packrip/gemhollow/back-prism.webp'); }
+.pr-card[data-set='stormcrest'][data-tier='prism'] { --bimg: url('../assets/packrip/stormcrest/back-prism.webp'); }
 /* the last card of every pack, the rarest, has a gold back */
 .pr-card[data-last='true'] { --bimg: url('../assets/packrip/glowfen/back-gold.webp'); }
 .pr-card[data-set='starfall'][data-last='true'] { --bimg: url('../assets/packrip/starfall/back-gold.webp'); }
@@ -180,6 +186,7 @@
 .pr-card[data-set='dawnpetal'][data-last='true'] { --bimg: url('../assets/packrip/dawnpetal/back-gold.webp'); }
 .pr-card[data-set='sweetmoor'][data-last='true'] { --bimg: url('../assets/packrip/sweetmoor/back-gold.webp'); }
 .pr-card[data-set='gemhollow'][data-last='true'] { --bimg: url('../assets/packrip/gemhollow/back-gold.webp'); }
+.pr-card[data-set='stormcrest'][data-last='true'] { --bimg: url('../assets/packrip/stormcrest/back-gold.webp'); }
 .pr-card { container-type: inline-size; }
 .pr-backshine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0.5; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.8), transparent 45%); }
 .pr-card .pr-face { transform: rotateY(180deg); }
@@ -262,6 +269,7 @@
 .pr-face[data-set='dawnpetal'].r-epic .pr-art::after, .pr-face[data-set='dawnpetal'].r-legend .pr-art::after { background-image: url('../assets/packrip/dawnpetal/foil-glitter.webp'); }
 .pr-face[data-set='sweetmoor'].r-epic .pr-art::after, .pr-face[data-set='sweetmoor'].r-legend .pr-art::after { background-image: url('../assets/packrip/sweetmoor/foil-glitter.webp'); }
 .pr-face[data-set='gemhollow'].r-epic .pr-art::after, .pr-face[data-set='gemhollow'].r-legend .pr-art::after { background-image: url('../assets/packrip/gemhollow/foil-glitter.webp'); }
+.pr-face[data-set='stormcrest'].r-epic .pr-art::after, .pr-face[data-set='stormcrest'].r-legend .pr-art::after { background-image: url('../assets/packrip/stormcrest/foil-glitter.webp'); }
 @keyframes pr-glit { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.85; } }
 /* the Mythic holo seal: a round foil stamp in the picture's lower left corner (tools/assets/packrip/stamp.py), its colors slowly turning */
 .r-mythic .pr-art::after { content: ''; position: absolute; left: 3.4%; bottom: 3%; width: 17.5%; aspect-ratio: 1; pointer-events: none; background: url('../assets/packrip/foil-stamp.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)); animation: pr-seal 5.5s ease-in-out infinite; }

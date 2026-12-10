@@ -7269,3 +7269,19 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The dock families (sticky bet docks) at 320 by 568 (portrait, the narrow bar): the known list covers it already (set 1585). Check: the census at 320 by 568 exit 0.
 - Next: item 4 (run the five census exit codes).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1407 (2026-12-10): Vision 4, the overlap census exit codes on the merged tree
+- 568 by 320: exit 0, known 94, new 0 (the dock pairs and the Pack Rip set row of set 1683).
+- 667 by 375: exit 1, known 128, new 4. The four are Pack Rip's rack pairs at 667 by 375 (Blocked, set 1379), the only finding; the tool correctly does not know them at this size.
+- 390 by 844: exit 0, known 24, new 0. 412 by 915: exit 0, known 38, new 0 (set 1406).
+- Decision: the Pack Rip rack at 667 by 375 stays a finding under the Blocked item; it is not added to the known list, so the census keeps showing it until the games lane answers.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1407, 2026-12-10)
+1. The 568 by 320 sweep after each games-lane merge (new folds get their arrangement in their own section). Check: fold list written here.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold, or the new fold named and fixed.
+3. Pack Rip's rack (Blocked, set 1379): the only overlap finding left (4 pairs at 667 by 375; set 1683's known pairs at 568 by 320). Wait for the games lane's answer; no third CSS attempt without a measured cause.
+4. The overlap census exit codes after each merge (568, 667, 390, 412). Check: exit 0 at each except the Pack Rip pairs at 667; written here.
+5. The 561 by 844 census with the known list (the keno sticky line, set 1582). Check: exit 0 written here.
+- Next: item 5 (the 561 by 844 census with the known list).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
