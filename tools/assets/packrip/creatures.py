@@ -538,7 +538,7 @@ class Build:
                 prong(x, y, h_ * 0.8, gold)
                 self.add(star_mesh("cs", Vector((x, y - 0.02, zt + h_ * 0.8 + 0.1)), 0.12 + 0.1 * mid, 0.05 + 0.04 * mid, 0.03, em))
         elif kind == "ice":
-            ice = principled("cice", hsl(196, 0.55, 0.84), rough=0.06, coat=1.0, emit=hsl(196, 0.8, 0.7), estr=0.8, trans=0.35)
+            ice = principled("cice", hsl(204, 0.8, 0.58), rough=0.06, coat=1.0, emit=hsl(200, 0.9, 0.5), estr=0.6, trans=0.2)  # round 35: a deeper cyan, since pale ice vanished on Frostveil's pale sky
             band(principled("csil", hsl(200, 0.25, 0.85), rough=0.15, metal=1.0))
             for i, x, y, h_, mid in tips:
                 self.add(taper_ell("ci", Vector((x, y, zt + 0.05)), (0.075 + 0.02 * mid, 0.075, 0.2 + 0.08 * mid), ice, pinch=0.92, stretch=1.9))
