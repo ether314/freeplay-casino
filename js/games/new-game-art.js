@@ -369,6 +369,22 @@ export const artDiceRace = () => {
   return frame('diceRace', ...out);
 };
 
+export const artCompassPick = () => {
+  // a four-segment compass disc with a gold needle that has landed on one direction
+  const C = [100, 76], R = 54;
+  const at = (deg, r) => [C[0] + r * Math.sin((deg * Math.PI) / 180), C[1] - r * Math.cos((deg * Math.PI) / 180)];
+  const cols = [PINK, TEAL, GOLD, '#7b3fe4'];
+  const out = [];
+  cols.forEach((c, i) => {
+    const [x0, y0] = at(i * 90, R), [x1, y1] = at((i + 1) * 90, R);
+    out.push(el('path', { d: `M${C[0]},${C[1]} L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z`, fill: c, stroke: INK, 'stroke-width': 2 }));
+  });
+  const [tx, ty] = at(35, 46), [bx1, by1] = at(35 - 90, 6), [bx2, by2] = at(35 + 90, 6);
+  out.push(el('polygon', { points: `${tx},${ty} ${C[0] + bx1 - C[0]},${by1} ${bx2},${by2}`, fill: INK, stroke: INK, 'stroke-width': 1 }));
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('compasspick', ...out);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];
