@@ -1,3 +1,7 @@
+## Games lane: new game Weighing Scale and Weighing Scale Boost
+
+Ten weights marked 1 to 10 are put on the left or right pan of a scale one at a time, each on its own side at random. The weights add up to 55, so the pans can never balance; the beam tips and the size of the tip pays in eight bands, with a big tip the rare result. 96.0000% exact over all 1,024 placements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a tip of 1 to 11). The simulator checks every tip count against a generating function.
+
 ## Art lane: the Gem Rush logo loads 23 to 50 KB less on a phone held sideways
 
 On a phone held sideways (481 px wide and up, 430 px high or less) at 1.5x to 4x, the Gem Rush and Boost logos now load a picture cut to the size they are drawn at: 42 KB less at 568 by 320 at 2x, 38 KB at 667 by 375, 50 KB at 740 by 360 at 3x, 46 KB at 844 by 390 and 23 KB at 932 by 430 (Boost 17 to 36 KB). They read 41.7 dB or better of a 41 dB target at every density. `tools/assets/logo-side-bands.py --check` is the sixth check in `bash tools/lane/art-checks.sh`.
