@@ -52598,3 +52598,11 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1706 item 4 (`landscape-check --viewports 667x375 --ids keno,crash,wheel,dice,sicbo`): 5 screens, 0 sideways, 0 main action below, 5 dialogs opened, 0 with Close out of reach, exit 0. Pass.
 - set 1706 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
 - Queue status (set 1706): all five done. Next: set 1707 from the Vision list when it opens.
+
+## Set 1707 (written when set 1706 closed; each item names its check)
+1. `node tools/ui/focus-return.cjs --width 390 --height 664`: exit 0. Check: exit 0; a mismatch is fixed in js/ui.js's close code and named in the commit.
+2. `node tools/ui/return-text.cjs --lobby`: every lobby tile's "N% return" matches its game's note. Check: exit 0; a mismatch is a copy change in the game's file, named in the commit.
+3. `node tools/ui/return-text.cjs --paytable`: each Paytable's return matches its note. Check: exit 0, or each mismatch fixed as in item 2.
+4. Vision: `node tools/ui/text-widows.cjs` after set 1702 was 0; read the lobby hero at 320 by 568 by eye (one shot, `shots --ids lobby --widths 320 --height 568`). Check: read and recorded; a clipped line is fixed in css/app.css.
+5. Close set 1707 with one line each in these notes, then ship.
+- Queue status (set 1707): none done. Start: item 1.
