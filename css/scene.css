@@ -215,7 +215,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mg:has(.gp-grid) .mg-overlay,
 .mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.9) 58%, rgba(14, 6, 28, 0.5) 100%); }
 
-.mn-screen .mn-grid { background: image-set(url('../assets/bg-mines-grid-495.webp') 1x, url('../assets/bg-mines-grid-660.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
+.mn-screen .mn-grid { background: image-set(url('../assets/bg-mines-800.webp') 1x, url('../assets/bg-mines-grid-660.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .kn-screen .kn-board { background: radial-gradient(ellipse at 50% 50%, rgba(8, 14, 20, 0.72) 0%, rgba(8, 14, 20, 0.7) 50%, rgba(8, 14, 20, 0.5) 100%), image-set(url('../assets/bg-keno-1280.webp') 1x, url('../assets/bg-keno-1600.webp') 1.25x, url('../assets/bg-keno-1920.webp') 1.5x, url('../assets/bg-keno-2000.webp') 4x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .lottery .lt-panel { background: linear-gradient(rgba(8, 10, 24, 0.5), rgba(8, 10, 24, 0.5)), image-set(url('../assets/bg-lucky-480.webp') 1x, url('../assets/bg-lucky-640.webp') 1.5x, url('../assets/bg-lucky-960.webp') 2x, url('../assets/bg-lucky-1100.webp') 2.5x, url('../assets/bg-lucky-1280.webp') 3x, url('../assets/bg-lucky-1440.webp') 4x) center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
 
