@@ -326,6 +326,17 @@ export const artGapFill = () => {
   return frame('gapfill', ...out);
 };
 
+export const artColorRuns = () => {
+  // seven gems in a row, grouped into runs of one colour: a bar under each run, so the picture shows the runs
+  const cols = [PINK, PINK, TEAL, GOLD, GOLD, GOLD, SKY];
+  const out = [];
+  cols.forEach((c, i) => out.push(el('circle', { cx: 32 + i * 27, cy: 66, r: 11, fill: c, stroke: INK, 'stroke-width': 2 })));
+  [[0, 1], [2, 2], [3, 5], [6, 6]].forEach(([a, b]) => {
+    out.push(el('line', { x1: 32 + a * 27 - 9, y1: 96, x2: 32 + b * 27 + 9, y2: 96, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  });
+  return frame('colorruns', ...out);
+};
+
 export const artRoundRobin = () => {
   // five players on a ring joined by arrows from the winner to the loser, the two level leaders lit gold
   const P = (p) => [100 + 48 * Math.sin((p * 2 * Math.PI) / 5), 70 - 48 * Math.cos((p * 2 * Math.PI) / 5)];

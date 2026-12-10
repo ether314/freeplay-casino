@@ -5,6 +5,10 @@ Five players, A to E, play every other player once: ten matches, each won by eit
 
 The Bracket and Cycle Count tiles (and their boosts) show a knockout tree and a ring of numbered tiles on a loop, not a generic grid of cells. The tiles' text and layout are unchanged.
 
+## Art lane: Color Runs has its runs on its tile
+
+The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
+
 ## Art lane: Gap Fill has a row of slots on its tile
 
 The Gap Fill and Gap Fill Boost tiles show a row of nine number slots with gaps, not a generic grid of cells. The tiles' text and layout are unchanged.
