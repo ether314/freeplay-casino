@@ -7735,3 +7735,25 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: name-check and title-check after any new game is added (name-check.cjs, title-check.cjs). Check: exit 0 on both.
 - Next: item 6 (tap-gap at 844 by 390 on the card family) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1443 (2026-12-10): Vision 6 to 10 (clean), plus one finding at 320 by 568 portrait on the card family (decided, no code change)
+- Vision 6, tap-gap at 844 by 390 on the 16 card-family routes: 0 pairs under 8 px.
+- Vision 7, contrast at 844 by 390 on the lobby: clean (1 screen).
+- Vision 8, focus return at 320 by 640 on weighingscale's Paytable: 2 dialogs opened and closed by Escape, 0 focus lost.
+- Vision 9, landscape-check at 320 by 568 on the 16 card-family routes: sideways 0, Close out of reach 0, but the Deal bottom is 729 px on each (16 routes below the viewport). 320 by 568 is a small portrait phone, not a landscape bar. The lane's committed bar (390 by 844) passes on these routes, so the finding is recorded, not fixed. Decision: the card family's portrait layout at 320 by 568 is a scroll, not a bug (the page scrolls, the Deal is reachable, nothing overlaps, nothing sideways). A portrait rule would change the stacked panel for every card game in games-lane files, so it is not made here.
+- Decision recorded for the 320 by 568 portrait case: a finding, not a blocker. The check to revisit it is Vision 11.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1443, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW (set 1443): fold check at 320 by 568 (portrait) on every route: count each route whose main action is below the fold, and list them. Check: a count and a list in the notes; no change unless a route's main action is unreachable by scroll.
+7. NEW: tap-size at 844 by 390 on the lobby. Check: 0 targets under 44 px.
+8. NEW: focus return at 412 by 915 on lottery's Paytable. Check: exit 0.
+9. NEW: small text at 320 by 568 on the card family (small-text.cjs --width 320 --height 568 --ids ...). Check: named classes under 11 px, or 0.
+10. NEW: text widows at 320 by 568 on the card family (text-widows.cjs --widths 320 --ids ...). Check: 0 one-word last lines.
+- Next: item 6 (fold check at 320 by 568 on every route) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
