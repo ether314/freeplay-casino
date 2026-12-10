@@ -1,3 +1,7 @@
+## Art lane: Pancake Sort shows six pancakes
+
+The lobby picture of Pancake Sort and Pancake Sort Boost now shows six pancakes, to match "six pancakes". It showed five. The game itself is unchanged.
+
 ## Art lane: Tower Moves shows four disks
 
 The lobby picture of Tower Moves and Tower Moves Boost now shows the four disks of a finished tower on one peg, to match "four disks on three pegs". It showed seven. The game itself is unchanged.
