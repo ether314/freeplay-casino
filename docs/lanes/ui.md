@@ -52153,3 +52153,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1673): items 1 to 3 done. Items 4 (Pack Rip at 390 by 664) and 5 (Rock Paper Scissors Boost at 320 by 568) remain. Start: item 4.
 - set 1673 item 4 (Pack Rip at 390 by 664, read by eye): the title, the three set tabs, the pack with its tear prompt and the card column, and the pinned action row ("Rip pack" and "Binder 0/81") at the bottom, in view. Nothing clipped. No change.
 - Queue status (set 1673): items 1 to 4 done. Item 5 (Rock Paper Scissors Boost at 320 by 568) remains. Start: item 5.
+- set 1673 item 5 (Rock Paper Scissors Boost at 320 by 568, read by eye): the title (two lines), chips, bet row with Play, the three picks. Order correct, the same as Rock Paper Scissors (set 1672 item 1).
+- Set 1673 is done: all five read by eye, no fault, no change.
+- Queue (set 1674, new; each names its check):
+  1. Keno at 320 by 568 read by eye: `audit shots --ids keno --widths 320 --height 568`, the layout written here.
+  2. Pack Rip Boost at 390 by 664 read by eye: `audit shots --ids packripboost --widths 390 --height 664` (or the nearest id from `audit list`), the pinned action row written here.
+  3. Mines at 390 by 664 read by eye: `audit shots --ids mines --widths 390 --height 664`, the dock position written here (its sticky chips and bet, known pairs in set 1570).
+  4. Plinko at 390 by 664 read by eye: `audit shots --ids plinko --widths 390 --height 664`, the board and the drop button written here.
+  5. Sloth at 390 by 664 read by eye: `audit shots --ids sloth --widths 390 --height 664`, the order written here.
+- Start: queue item 1 (Keno at 320 by 568).
