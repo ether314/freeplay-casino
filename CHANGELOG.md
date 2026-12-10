@@ -1,6 +1,9 @@
 ## Art lane: the Mines lobby tile is sharper on desktop and at 125 percent
 
 The Mines tile picks a larger copy of its picture at 1x and at 125 and 150 percent screens. Every desktop width now reads 38 dB or better against the full picture in Chromium, where some were 35 to 37 dB. The phone bands and the 2x copy are unchanged.
+## Art lane: the Plinko and Pachinko backdrop lights sit further back
+
+The soft, out-of-focus lights behind the Plinko and Pachinko boards were still bright enough to read as bubbles over the pegs. They are now dimmer, so the pegs, the ball and the prize slots stand out.
 
 ## Art lane: the Penalty Shootout pitch is lit grass, not a dark slab
 
@@ -17,6 +20,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Rope Knots and Bead String keep their Deal on screen at 360 by 800
+
+On phones up to 380 px wide, held upright, the header above each game's board is 2 px shorter. The Deal of Rope Knots, Rope Knots Boost, Bead String and Bead String Boost now sits above the bottom edge at 360 by 800 (it was 1 to 2 px below it). Other games' headers move up the same 2 px at this width only.
 
 ## UI lane: Roulette stays inside the screen at 667 by 375
 

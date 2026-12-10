@@ -8891,6 +8891,18 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Queue for set 1519 (start item 1 next)
+1. Slots and Slots Boost at 561 by 844 (SPIN bottom 886 px, fold 844; the base commit 22ff7bfb9 folds the same 886 px, so it is not a regression): a rule for 480 to 700 px wide and 800 to 900 px tall in css/app.css that tightens the slot cabinet's stack. Check: `node tools/ui/fold-check.cjs --width 561 --height 844 --ids slots,slotsboost` prints no FOLD line, and `node tools/ui/audit.cjs --widths 561 --ids slots,slotsboost` exits 0. If the rule cannot clear it in two tries, park it under Blocked with the evidence.
+2. Tap census at 360 by 800, two halves: `node tools/ui/tap-size.cjs --width 360 --height 800` by half. Check: the count under 44 px by kind recorded; fix only a control's own rule.
+3. Small-phone census at 320 by 568, two halves: `node tools/ui/fold-check.cjs --width 320 --height 568` by half. Check: folds recorded by route; any new one named with its base comparison.
+
+## Set 1518 (2026-12-10)
+- Item 1 (Slots Boost at 561 by 844): the fold is on the base commit 22ff7bfb9 too (`SPIN bottom 886 px (fold 844)` for slots and slotsboost on both). Not a regression since the base. Not bisected; the fold predates the lane's sessions in this window. Moved to set 1519 item 1 as a fix, not a bisect.
+- Item 2 (Rope Knots and Bead String at 360 by 800): fixed in css/app.css, rule UI-O1517-1 (a 380 px and under portrait rule, the game head's bottom margin 12 to 10 px). `fold-check` on the four routes: no FOLD (Deal now clears the fold). Lottery Draw (901 px, base 879) stays. Decided: Lottery's Draw stays a recorded scroll at 360 by 800 (its panel stacks, no 2 px rule closes a 101 px gap).
+- Census at 360 by 800 after the rule, two halves: half a printed `folds 1` (Lottery only) on re-run; the first run printed Sum Total Boost's Roll at 807 px, which read 0 folds when run alone and did not repeat on the re-run. Half b `folds 0`. Batch readings of "action buttons measured" vary (196 to 198); the unmeasured ones are timing, not layout. Decided: the batch flip is recorded, not a regression.
+- Audit at 360 px on ropeknots, ropeknotsboost, beadstring, beadstringboost, dice, slots: `AUDIT: clean (6 game screens and the lobby)`, exit 0.
+- Changelog: "UI lane: Rope Knots and Bead String keep their Deal on screen at 360 by 800".
+
 ## Queue for set 1518 (start item 1 next)
 1. Slots Boost at 561 by 844 (carried over from set 1517; SPIN at 886 px, new since set 1502): bisect the commits since 22ff7bfb9 that touch css/app.css or css/slots.css, with a worktree per step, `node tools/ui/fold-check.cjs --width 561 --height 844 --ids slotsboost`, removed after. Check: the commit named; if it is this lane's, fixed in css/app.css; if another lane's, the cross-lane.md line stays.
 2. Rope Knots and Bead String Deal at 360 by 800 (801 to 802 px, 1 to 2 px under the fold; new since 22ff7bfb9, see set 1517). Check: `node tools/ui/fold-check.cjs --width 360 --height 800 --ids ropeknots,ropeknotsboost,beadstring,beadstringboost` prints no FOLD line. Try a rule for 380 px and under in css/app.css first (the game head's bottom spacing). If the cause is in the games lane's own css/ropeknots.css or css/beadstring.css, the fix stays with that lane (cross-lane.md line only).
