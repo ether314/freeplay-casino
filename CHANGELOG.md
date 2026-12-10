@@ -1,3 +1,7 @@
+## Art lane: lobby gems stay sharp on more screens
+
+The lobby's gem pictures (the flat hero's diamond, crown and coin that show on a device with no 3D, the Gem 3D tile's side crown and the Vault tile's centre crown) are now sharp at every screen density from 1x to 3x, including odd ones such as 1.16x and 1.8x, where some copies were a little soft. Nothing about size or layout changed.
+
 ## Games lane: new game Subset Sum and Subset Sum Boost
 
 Six numbers from 1 to 9 are drawn at random and the target is 10. Every subset of the six tiles whose numbers add to exactly 10 is a hit and gets a chip (equal numbers are different tiles, so a draw can have up to 15 hits). The number of hits pays by band, and many hits are rare and pay most. 96.0000% exact over all 531,441 draws (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 0 to 2 hits). The simulator counts the hits a second way by dynamic programming (the coefficient of x^10 in the product of 1 + x^number) and checks that the hits over all draws add up to a closed form, 1,519,605.
