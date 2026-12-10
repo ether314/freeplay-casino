@@ -1,3 +1,7 @@
+## Games lane: new game Second Highest and Second Highest Boost
+
+- Four dice; the second highest face pays and the top two dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Even Odd Split and Even Odd Split Boost
 
 - Six dice; the number of even faces pays, lopsided splits most, and the even dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.

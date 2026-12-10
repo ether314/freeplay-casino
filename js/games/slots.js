@@ -615,7 +615,7 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game slots' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: heading }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: heading }), ctx.returnPct ? h('span', { class: 'muted small', text: `${ctx.returnPct}% return` }) : null, h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       kit.stage,
       h('p', { class: 'hint', text: 'Space to spin · Turbo and Auto spins are optional and come with limits' }),
     ),
