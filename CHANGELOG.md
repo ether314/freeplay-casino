@@ -1,3 +1,7 @@
+## Games lane: new game Longest Climb and Longest Climb Boost
+
+The tiles 1 to 9 are shuffled into a row and the game lights the longest climb: the most tiles that can be picked left to right with each bigger than the last. Its length pays; a row that climbs all the way, or falls all the way, is a 1-in-362,880 jackpot. 96.0000% exact over all 362,880 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the longest climb is 3 or 4). The simulator checks every count against the Robinson-Schensted correspondence.
+
 ## Games lane: new game Parking Lot and Parking Lot Boost
 
 Six cars arrive one after another at a one-way street with six spots. Each car wants a random spot, drives forward from it to the first free one and parks, or drives off if there is none. The number of cars turned away pays; every car parking is the commonest result, and a street where five cars are turned away is a 1-in-46,656 gridlock. 96.0000% exact over all 46,656 lists of wishes (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when 0 or 1 cars are turned away). The simulator recounts every list with a dynamic program over the sets of taken spots and checks the 7 to the 5th power lists where every car parks.

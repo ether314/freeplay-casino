@@ -13,11 +13,11 @@ const server = http.createServer((req, res) => {
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'ladderclimb-'));
 const balance = (page) => page.evaluate(() => { const r = localStorage.getItem('freeplay.v1'); return r ? JSON.parse(r).balance : 10000; });
 const stateOf = (page) => page.evaluate(() => {
-  const b = document.querySelector('.lc-board');
-  return { ladder: b.dataset.ladder, end: Number(b.dataset.end), path: b.dataset.path, rungs: [...document.querySelectorAll('.lc-rung')].map((e) => `${e.dataset.level}:${e.dataset.gap}`), counter: document.querySelector('.lc-count').textContent, win: [...document.querySelectorAll('.lc-pay.win')].length };
+  const b = document.querySelector('.ldc-board');
+  return { ladder: b.dataset.ladder, end: Number(b.dataset.end), path: b.dataset.path, rungs: [...document.querySelectorAll('.ldc-rung')].map((e) => `${e.dataset.level}:${e.dataset.gap}`), counter: document.querySelector('.ldc-count').textContent, win: [...document.querySelectorAll('.ldc-pay.win')].length };
 });
 const digits = (row) => [...row].map(Number);
-const done = (page) => page.waitForFunction(() => document.querySelector('.lc-board.done') && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
+const done = (page) => page.waitForFunction(() => document.querySelector('.ldc-board.done') && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -35,15 +35,15 @@ server.listen(0, '127.0.0.1', async () => {
       await page.goto(base + 'reset-wallet', { waitUntil: 'load' });
       await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
-      await page.waitForSelector('.lc-board');
+      await page.waitForSelector('.ldc-board');
       await page.waitForTimeout(400);
-      await page.locator(`.lc-riskbtn[data-risk="${v.risk}"]`).click();
-      check((await page.locator(`.lc-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' table selected');
+      await page.locator(`.ldc-riskbtn[data-risk="${v.risk}"]`).click();
+      check((await page.locator(`.ldc-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' table selected');
       let wallet = await balance(page);
       for (let i = 0; i < 8; i++) {
-        await page.evaluate(() => document.querySelector('.lc-board').classList.remove('done'));
+        await page.evaluate(() => document.querySelector('.ldc-board').classList.remove('done'));
         await page.getByRole('button', { name: 'Deal', exact: true }).click();
-        await page.waitForFunction(() => document.querySelector('.lc-board.done') && document.querySelector('.lc-board').dataset.ladder !== undefined && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
+        await page.waitForFunction(() => document.querySelector('.ldc-board.done') && document.querySelector('.ldc-board').dataset.ladder !== undefined && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
         const r = await stateOf(page);
         const lad = digits(r.ladder);
         const want = [];
@@ -72,7 +72,7 @@ server.listen(0, '127.0.0.1', async () => {
     const rp = await rc.newPage();
     rp.on('pageerror', (e) => errors.push(String(e.message)));
     await rp.goto(base + '#/ladderclimb', { waitUntil: 'load' });
-    await rp.waitForSelector('.lc-board');
+    await rp.waitForSelector('.ldc-board');
     await rp.waitForTimeout(400);
     const w0 = await balance(rp);
     await rp.keyboard.press('Space');
