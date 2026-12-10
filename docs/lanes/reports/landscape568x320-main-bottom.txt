@@ -46,14 +46,6 @@ bottom_px	route
 384	zigzagboost
 396	sumtoten
 396	sumtotenboost
-421	diceduel
-421	diceduelboost
-426	coinstreak
-426	coinstreakboost
-426	ladder
-426	ladderboost
-426	overunder
-426	overunderboost
 432	symmetrygrid
 435	sixsymbols
 435	sixsymbolsboost

@@ -5829,3 +5829,12 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Count 113 to 111. Newly below: none. Audit at 320 and 390 clean (5 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the 421 to 426 px band (Dice Duel and boost, Coin Streak and boost, Ladder and boost, Over Under and boost), measured with stack.cjs first.
+
+## Set 1258 (2026-12-10): the 421 to 426 px band (Dice Duel, Coin Streak, Ladder, Over Under and boosts; 8 routes cleared)
+- Rule UI-O1258-1: the bet panel of these routes is split into two halves by the 430 px rule (chips and bet line side by side), which wraps the bet line into a tall stack. Full-width panel (display block) for the eight routes: Ladder and Coin Streak 426 to 366 px, Dice Duel 421 to 361 px, Over Under 426 to 366 px.
+- Rule UI-O1258-2: chip row at 80%, bet line gaps 2 px and Deal padding 10 px (all eight); pay pills and the dice picture at 80% (Dice Duel, Over Under); the ladder picture at 70% (Ladder, Coin Streak).
+- Rule UI-O1258-3 (Over Under only): pay row and picture row without gaps, bet line at 90%, and the dice row at 80%. This ends at 320 px exactly as needed.
+- Trade-off recorded: the Over Under dice picture is drawn small at that size (about 22 px per die). It is readable in the screenshot (ou568.png) but small; a later section can decide whether to keep it.
+- Count 111 to 103. Newly below: none. Audit at 320 and 390 clean (7 screens). Screenshots checked (ou568.png, ld568.png: Roll and Start on screen).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the remaining routes below 320 px at 568 by 320 (103 in the report), starting with the 426 to 460 px rows in docs/lanes/reports/landscape568x320-main-bottom.txt, measured with stack.cjs first.

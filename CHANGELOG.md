@@ -1,3 +1,7 @@
+## UI lane: Roll, Start and Deal on Dice Duel, Coin Streak, Ladder, Over Under and their boosts are on screen on a phone held sideways at 568 by 320
+
+The bet panel takes the full width in that size, so the chips sit over one bet line, and the pictures and pay pills are drawn a little smaller. The routes below 320 px go from 111 to 103.
+
 ## UI lane: Roll on Top Die and its boost is on screen on a phone held sideways at 568 by 320
 
 The pick rows and dice sit on the left and the message and bet panel on the right in that size, so Roll fits on the screen. The routes below 320 px go from 113 to 111.
