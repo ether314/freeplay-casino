@@ -105,7 +105,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 /* Penalty Shootout: a stadium behind the goal (floodlights, crowd and ad boards, seen through the net) and a perspective pitch with its
    box lines. penalty.css loads after this file, so the selectors are a little more specific. The ball, the keeper, the zones and the
    penalty spot are the game's own. */
-.penalty .pen-stage { background: image-set(url('../assets/bg-stadium-480.webp') 1x, url('../assets/bg-stadium-640.webp') 1.25x, url('../assets/bg-stadium-720.webp') 1.5x, url('../assets/bg-stadium-960.webp') 2x, url('../assets/bg-stadium-1100.webp') 2.5x, url('../assets/bg-stadium-1400.webp') 3x, url('../assets/bg-stadium-1920.webp') 4x) center / cover no-repeat; border-radius: 18px; }
+.penalty .pen-stage { background: image-set(url('../assets/bg-stadium-480.webp') 1x, url('../assets/bg-stadium-640.webp') 1.25x, url('../assets/bg-stadium-720.webp') 1.5x, url('../assets/bg-stadium-720.webp') 2x, url('../assets/bg-stadium-1100.webp') 2.5x, url('../assets/bg-stadium-1400.webp') 3x, url('../assets/bg-stadium-1920.webp') 4x) center / cover no-repeat; border-radius: 18px; }
 .penalty .pen-pitch { background: image-set(url('../assets/bg-pitch-400.webp') 1x, url('../assets/bg-pitch-720.webp') 2x) 0 0 / 100% 100% no-repeat, #1b7d4c; }
 /* penalty.css bleeds the pitch 2% past each side of the stage; at 390 px that ran 9 to 381px, outside the 16px gutter and wider than the goal above it. Phone widths stop it at the stage edge. */
 @media (max-width: 533px) { .penalty .pen-pitch { left: 0; right: 0; } }
@@ -198,11 +198,11 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .sound-more { padding: 6px 12px; font-size: 20px; line-height: 1; border-radius: 99px; }
 .sound-more[aria-expanded='true'] { border-color: rgba(247, 201, 72, 0.7); }
 
-.mg:has(.gc-field) .mg-stage { background: image-set(url('../assets/bg-catch-box-528.webp') 1x, url('../assets/bg-catch-box-800.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.st-board) .mg-stage { background: image-set(url('../assets/bg-stack-box-528.webp') 1x, url('../assets/bg-stack-box-800.webp') 2x) center 70% / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.wg-grid) .mg-stage { background: image-set(url('../assets/bg-whack-box-528.webp') 1x, url('../assets/bg-whack-box-800.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.gc-field) .mg-stage { background: image-set(url('../assets/bg-catch-box-528.webp') 1x, url('../assets/bg-catch-box-760.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.st-board) .mg-stage { background: image-set(url('../assets/bg-stack-box-660.webp') 1x, url('../assets/bg-stack-box-760.webp') 2x) center 70% / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.wg-grid) .mg-stage { background: image-set(url('../assets/bg-whack-box-660.webp') 1x, url('../assets/bg-whack-box-760.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.gp-grid) .mg-stage { background: image-set(url('../assets/bg-pairs-stage-640.webp') 1x, url('../assets/bg-pairs-stage-800.webp') 1.25x, url('../assets/bg-pairs-stage-960.webp') 1.5x, url('../assets/bg-pairs-stage-1280.webp') 2x, url('../assets/bg-pairs-stage-1600.webp') 2.5x, url('../assets/bg-pairs-stage-1920.webp') 3x, url('../assets/bg-pairs-stage-2400.webp') 4x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
-.mg:has(.qd-pad) .mg-stage { background: image-set(url('../assets/bg-draw-box-528.webp') 1x, url('../assets/bg-draw-box-800.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.qd-pad) .mg-stage { background: image-set(url('../assets/bg-draw-box-528.webp') 1x, url('../assets/bg-draw-box-760.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg .gc-field { background: none; }
 .mg:has(.gc-field) .mg-overlay,
 .mg:has(.st-board) .mg-overlay,
@@ -210,7 +210,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .mg:has(.gp-grid) .mg-overlay,
 .mg:has(.qd-pad) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 
-.mn-screen .mn-grid { background: image-set(url('../assets/bg-mines-grid-330.webp') 1x, url('../assets/bg-mines-grid-660.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
+.mn-screen .mn-grid { background: image-set(url('../assets/bg-mines-grid-495.webp') 1x, url('../assets/bg-mines-grid-660.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .kn-screen .kn-board { background: radial-gradient(ellipse at 50% 50%, rgba(8, 14, 20, 0.72) 0%, rgba(8, 14, 20, 0.7) 50%, rgba(8, 14, 20, 0.5) 100%), image-set(url('../assets/bg-keno-1280.webp') 1x, url('../assets/bg-keno-1600.webp') 1.25x, url('../assets/bg-keno-1920.webp') 1.5x, url('../assets/bg-keno-2000.webp') 4x) center / cover no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); }
 .lottery .lt-panel { background: linear-gradient(rgba(8, 10, 24, 0.5), rgba(8, 10, 24, 0.5)), image-set(url('../assets/bg-lucky-480.webp') 1x, url('../assets/bg-lucky-640.webp') 1.5x, url('../assets/bg-lucky-960.webp') 2x, url('../assets/bg-lucky-1100.webp') 2.5x, url('../assets/bg-lucky-1280.webp') 3x, url('../assets/bg-lucky-1440.webp') 4x) center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
 
@@ -246,7 +246,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
    caption, found at 2x on 2026-11-29). The message gets its own dark plate, so the rim stops behind it and the text reads on a solid colour. */
 .game .ck-screen > .dice-message { background: rgba(16, 4, 12, 0.8); border-radius: 10px; padding: 3px 12px; }
 
-html .gw-board { background: image-set(url('../assets/bg-swap-board-380.webp') 1x, url('../assets/bg-swap-board-760.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
+html .gw-board { background: image-set(url('../assets/bg-swap-board-475.webp') 1x, url('../assets/bg-swap-board-760.webp') 2x) center / cover no-repeat, linear-gradient(180deg, #24135e, #130a38); }
 .art.art-gemswap { background: image-set(url('../assets/bg-swap-wide-423.webp') 1.1x, url('../assets/bg-swap-wide-465.webp') 1.2x, url('../assets/bg-swap-wide-508.webp') 1.3x, url('../assets/bg-swap-wide-550.webp') 1.4x, url('../assets/bg-swap-wide-593.webp') 1.5x, url('../assets/bg-swap-wide-634.webp') 1.6x, url('../assets/bg-swap-wide-676.webp') 1.7x, url('../assets/bg-swap-wide-719.webp') 1.8x, url('../assets/bg-swap-wide-761.webp') 1.9x, url('../assets/bg-swap-wide-804.webp') 2x, url('../assets/bg-swap-wide-846.webp') 2.25x, url('../assets/bg-swap-wide-951.webp') 2.5x, url('../assets/bg-swap-wide-1058.webp') 2.75x, url('../assets/bg-swap-wide-1164.webp') 3x, url('../assets/bg-swap-wide-1269.webp') 3.5x, url('../assets/bg-swap-wide-1480.webp') 4x) center 60% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); }
 @media (max-width:600px) and (min-width:10px) { .art.art-gemswap { background: image-set(url('../assets/bg-swap-phone-528.webp') 1.1x, url('../assets/bg-swap-phone-580.webp') 1.2x, url('../assets/bg-swap-phone-634.webp') 1.3x, url('../assets/bg-swap-phone-686.webp') 1.4x, url('../assets/bg-swap-phone-740.webp') 1.5x, url('../assets/bg-swap-phone-792.webp') 1.6x, url('../assets/bg-swap-phone-844.webp') 1.7x, url('../assets/bg-swap-phone-898.webp') 1.8x, url('../assets/bg-swap-phone-950.webp') 1.9x, url('../assets/bg-swap-phone-1004.webp') 2x, url('../assets/bg-swap-phone-1056.webp') 2.25x, url('../assets/bg-swap-phone-1187.webp') 2.5x, url('../assets/bg-swap-phone-1320.webp') 2.75x, url('../assets/bg-swap-phone-1453.webp') 3x, url('../assets/bg-swap-phone-1584.webp') 3.5x, url('../assets/bg-swap-phone-1848.webp') 4x) center 60% / cover no-repeat, radial-gradient(circle at 50% 42%, #2a1a6a, #07041a 72%); } }
 
@@ -1884,7 +1884,7 @@ body:has(.stage.machine-gem-rush.boost) .fx-canvas:not(.star) { filter: hue-rota
 .mg:has(.ge-grid) .mg-overlay, .mg:has(.hs-wrap) .mg-overlay, .mg:has(.lp-digit) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 .mg-stage:has(.mg-overlay:not([hidden])) .lp-try { visibility: hidden; }
 /* Gem Dig (the features lane's, on main from 2026-11-23): the rock face of the Mines backdrop, since the game digs for gems in a field. Same pattern as the three stages above. */
-.mg:has(.gd-grid) .mg-stage { background: image-set(url('../assets/bg-dig-box-528.webp') 1x, url('../assets/bg-dig-box-800.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
+.mg:has(.gd-grid) .mg-stage { background: image-set(url('../assets/bg-dig-box-660.webp') 1x, url('../assets/bg-dig-box-760.webp') 2x) center / cover no-repeat, radial-gradient(circle at 50% 20%, #3b1f6b 0%, #1a0c33 70%); }
 .mg:has(.gd-grid) .mg-overlay { background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(14, 6, 28, 0.94) 0%, rgba(14, 6, 28, 0.96) 55%, rgba(14, 6, 28, 0.97) 100%); }
 
 /* Marble Race's picker numbers sit on pastel marbles (the audit measured 4.49:1 on the palest one, just under 4.5:1 after the new display face). A darker ink clears it. button.mb-pick outranks marbles.css. */

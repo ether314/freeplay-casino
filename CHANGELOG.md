@@ -35,6 +35,14 @@ On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a game sc
 ## Games lane: new game Coupon Dice and Coupon Dice Boost
 
 - Four dice; the number of different faces pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+## Art lane: the exact-box backdrops are checked against the 42 dB floor
+
+- Five copies that read below the 42 dB floor against their own reference are re-cut wider and re-encoded: Stack, Whack and Gem Dig stages (1x copy 1.25 times the box, 660 wide), the Gem Swap board (475 wide), and the Mines grid (495 wide, 1.5 times its box). The 2x stage copies are encoded at quality 95. Every exact-box copy now reads at least 42.0 dB at its displayed box. The pictures are unchanged.
+
+## Art lane: the stage backdrops stay under the cap on the narrowest phones
+
+- At 320 by 568 at 2x the five stage copies (Catch, Quick Draw, Stack, Whack, Gem Dig) and the Penalty stage were 1.56 and 1.67 times their boxes. The stages now use a 760 pixel 2x copy (1.48 at that size) and the Penalty stage uses its 720 rung at 2x (1.25). The pictures are unchanged.
+
 ## Art lane: the Catch, Quick Draw, Stack, Whack and Gem Dig stage backdrops load copies cut to their boxes
 
 - Each of these five game stages gets its backdrop cut to its own box (528 by its height at 1x, and 800 wide with the phone's proportions at 2x) from the same centre crop the stage already shows, instead of copies up to 2400 pixels wide. Overdraw falls from 1.52 to 2.15 down to 1.0 on desktop at 1x and 1.23 on a phone at 2x. The pictures are unchanged. The Gem Dig stage, which was parked, is unblocked by the same method.
