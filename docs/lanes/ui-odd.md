@@ -8795,7 +8795,25 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 (Pack Rip stage at 568 by 320 and 667 by 375): not run in this set; it moves to set 1503 item 2.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
-## Queue for set 1503 (start item 1 next)
+## Set 1503 (2026-12-10): the card family at 568 by 320 (item 1 done)
+- Rule UI-O1503-1 (css/app.css): at 480 to 700 px wide and 330 px tall or shorter, a game with a bet panel (.bj-panel) puts the panel in the right column (the tablet band's pattern, UI-O1495-1); the panel's row gap is 4 px and its Deal is 44 px tall; the game head gap is 8 px and the title 20 px. Crash games are excluded (their Bet folded at 434 px in two columns).
+- Result at 568 by 320: the 18 card games' Deal at or above the fold (base 408 to 425 px); overlaps 0; tap targets under 44 px 0; clipped text 0. Crash and Crash Boost: no fold (base also none).
+- Pre-existing folds at 568 by 320, confirmed alone on the committed stylesheet (not caused by this set): Bingo (Call 882 px), Coin Pusher (822), Gem Breaker (822), Gem Stack (870), Gem Swap (536), Marble Race (924), Scratch Boost (659 base, 328 now), Pack Rip (645 base, 628 now), Play money (565), Lottery (661, decided). Vault Boost folded only in a batch run; alone it is clean (a batch flip, as in set 1499).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1504 (2026-12-10): the short-landscape game screens (in progress)
+- Done: Scratch and Scratch Boost (header return line 12 px, UI-O1503-1; 0 folds, 0 overlaps, 0 clip). Gem Breaker, Gem Stack and Coin Pusher fit at 568 by 320 (Launch and Drop at or above the fold; UI-O1504-1; overlap 0, clip 0, tap under 44 px 0).
+- Marble Race: Start race 924 px (base) to 402 px (UI-O1504-2); still a fold. Next attempt (set 1505): a compact stat strip (the gs-hud) at short landscape, and the hint (78 px) under the track, so Start race sits at or above 320 px.
+- Bingo: the tablet two-column rule put the card in a narrower column; its cells fell to 42 px (under 44), so the rule was dropped (tap-size 15 under 44 px, recorded). Call stays at 882 px (base). Next attempt (set 1505): a shorter card (zoom on bg-card) that keeps cells at 44 px, plus the caller strip (92 px) compressed.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1504 (start item 1 next)
+1. DONE (set 1504): Scratch and Scratch Boost at 568 by 320: the header's return line is 12 px in the short-landscape rule (it wrapped to three lines and pushed the Buy card to 328 px). fold-check 0 folds on both; overlap 0 and clip 0 on the 20 card and scratch routes.
+2. (Set 1504 result: Gem Breaker, Gem Stack and Coin Pusher fit, 0 folds, UI-O1504-1; Marble Race's Start race at 402 px, still a fold, UI-O1504-2; Bingo left out of the rule, see the set 1504 record. The remaining work is below.) The gem and coin games at 568 by 320 (Gem Breaker, Coin Pusher, Gem Stack, Marble Race, Bingo, Gem Swap): each main action is 536 to 924 px, so they need the stack compressed. Trial first: the same two-column pattern (the 900 band's gs-screen rules, UI-O1494-3 and UI-O1496-1 as the model) at 568 by 320. Check: the Launch, Drop, Start race and Call buttons at or above 320 px for each, or the list of what remains recorded. If two attempts fail, park with the figures.
+3. Pack Rip and Play money at 568 by 320 (Rip pack 628, first control 565). Check: fold 0 or the figures recorded; Pack Rip's stage at least 240 px tall.
+4. The overlap census at 568 by 320 (two halves). Check: 0 overlapping pairs.
+
+## Queue for set 1503 (done, kept for the record)
 1. The card family at 568 by 320 (19 routes in set 1502): a compact landscape band for games at 320 px tall or shorter in css/app.css (the name bar and table compact, the bet panel's Deal at or above 320 px). Check: fold-check at 568 by 320 on bridgehands, lanternrow, ropeknots, seatingchart, weighingscale and beadstring (each with its boost) shows Deal bottom at or under 320 px, or the list of what remains is recorded. If two attempts fail, park it under Blocked with the figures.
 2. Pack Rip stage height at 568 by 320 and 667 by 375 (picture-gap.cjs on the pack-rip routes). Check: no new fold; the stage at least 240 px tall.
 3. Overlap census at 568 by 320 (two halves). Check: 0 overlapping pairs, and any pair named and fixed.

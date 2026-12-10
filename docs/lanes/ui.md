@@ -53609,3 +53609,22 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Open question recorded, not changed: at 320 the return line now sits on its own row on every game, even short titles. Decided: accept, for one consistent header at phone width; the alternative (wrap only when needed) needs a per-title rule the CSS cannot express.
 - Set 1800 closed. Next: set 1798 items 1 (lobby feature card at 780) and 5 (power-meter figures on one line).
 
+## Set 1798 closed, and set 1801 queued
+- Set 1798 items: 1 DONE (lobby "Jump to the games" at 390 by 780: 633 to 679 px, in view). 2 DONE by measurement (set 1797: the header's Paytable link sits at 139 to 183 px, independent of viewport height). 3 DONE (set 1800, UI-1800-1). 4 DONE (set 1799, UI-1799-1). 5 DONE (`audit --ids slots,slotsboost --widths 390` exit 0; the figures read on one line in `firstvisit390.png`).
+- Set 1801 (queue): the audit missed the header overlap of set 1800 because it checks each element's box, not overlap between siblings. Items with checks:
+  1. (open) `tools/ui/overlap.cjs`: for each route at 320 and 390, list pairs of visible text elements in `.game-head` and `.stage` whose boxes intersect (ignore nested elements and aria-hidden art). Check: `node tools/ui/overlap.cjs --control` plants an overlap and exits 1; a plain run over the 411 game screens exits 0 (or lists what it finds, each one named).
+  2. (open) Run item 1 over all routes at 320 and 390; any finding is fixed in its own section, with its check named.
+  3. (open) Add `overlap` to `tools/ui/audit.cjs all` only after item 1 is clean on all routes.
+
+## Set 1801: a header overlap check (closes the audit's blind spot from set 1800)
+1. DONE: `tools/ui/overlap.cjs` (new, shared tooling; the commit names it). It pairs the visible text leaves in each `.game-head` and reports any two whose boxes share more than 16 px². Check: `--control` plants two overlapping labels on each screen and finds them on all 3 screens tried (exit 0); a plain run on four header routes at 320 is clean.
+2. DONE: the full run, `overlap.cjs --widths 320,390`, over all 832 route-width screens: 0 overlaps (exit 0; `overlap-all.txt`). Set 1800's Hat Check Boost fix (UI-1800-1) holds, and no other header overlaps at these widths.
+3. DECIDED, not added: `audit.cjs all` stays as it is. The overlap check is a separate script for now, because `audit.cjs` is shared tooling that every lane runs, and a new check there would change the other lanes' results without their say. The notes name the script; the lanes that want it run it on their routes. Revisit if a header overlap ships again.
+- Set 1801 closed. Next: set 1802, from the header and the stage at 390 by 844 (the overlap check covers only `.game-head`): extend the same tool to `.stage` text, check on `--control`, then run it over the routes.
+
+## Set 1802: the overlap check on the stage (`--root .stage`)
+1. DONE: `overlap.cjs` takes `--root`, so the same pair check runs on `.stage` text. The control now passes its selector in as an argument (it had been left as a literal string, which the first version got wrong), and the summary reports how many screens have the element.
+2. DONE: `--root .stage --widths 320,390` over all 832 route-width screens: 0 overlaps. Coverage is 28 of 832 screens (14 routes, the slot family and other stage games), because most games have no `.stage`. The header check covers the rest. Recorded so nobody reads "0 overlaps" as "every screen checked".
+3. CONTROL: the stage control found its planted overlap on 1 of 3 sampled screens; the other two have no `.stage` to plant into, so this is the coverage limit above, not a missed overlap.
+- Set 1802 closed. Next: set 1803, a Vision list written from what the overlap checks cannot see (text running off the card edge at 390 by 780, and a button label that wraps inside its tap target).
+
