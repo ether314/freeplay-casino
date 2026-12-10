@@ -7826,3 +7826,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: small text at 1280 by 900 on the lobby (small-text.cjs --width 1280 --height 900 --ids lobby). Check: any class under 11 px is named.
 - Next: item 6 (overlap census at 1280 by 900 on the card family) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1447 (2026-12-10): Vision 6 to 10 at 1280 by 900 (all clean, no code change)
+- Vision 6, overlap census at 1280 by 900 on the 16 card-family routes: 288 controls, 0 overlapping pairs.
+- Vision 7, contrast at 1280 on the lobby: clean (1 screen).
+- Vision 8, fold check at 1280 by 900 on the 16 card-family routes and lottery: 17 action buttons measured, 0 folds.
+- Vision 9, focus return at 1280 by 900 on weighingscale's Paytable: 2 dialogs opened and closed by Escape, 0 focus lost.
+- Vision 10, small text at 1280 by 900 on the lobby: 0 text elements under 11 px.
+- Decision: no code change; all five pass.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1447, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: tap-size at 1280 by 900 on the card family, as a count (a desktop pointer, so the count is recorded, not fixed). Check: count and list in the notes.
+7. NEW: clip scan at 1280 by 900 on the card family (clip-scan.cjs --width 1280 --height 900 --ids ...). Check: exit 0.
+8. NEW: text widows at 1280 on the card family (text-widows.cjs --widths 1280 --ids ...). Check: 0 one-word last lines.
+9. NEW: keyboard reach at 1280 by 900 on the lobby (audit.cjs keyboard --ids lobby --report FILE). Check: clean.
+10. NEW: picture gap at 1280 by 900 on the card family (picture-gap.cjs --width 1280 --height 900 --min 10 --ids ...). Check: count of gaps under 10 px recorded.
+- Next: item 6 (tap-size at 1280 by 900 on the card family, as a count) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
