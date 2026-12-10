@@ -1,3 +1,7 @@
+## Games lane: new game Spread Dice and Spread Dice Boost
+
+- Four dice; the spread from the lowest to the highest face pays and those dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Art lane: the Breaker lobby tile is sharper at 125 percent
 
 The Breaker tile uses a larger copy of its picture at 125 percent screens on desktop and on phones. The 263 and 282 px boxes now read 38 dB or better against the full picture in Chromium (they read 37 dB). The 1x, 1.5x and band copies are unchanged.
@@ -27,7 +31,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 ## UI lane: Slots and Slots Boost keep SPIN on screen at 480 to 700 px wide
 
-On a phone or small tablet held upright that is 480 to 700 px wide and 800 to 900 px tall, the slot cabinet is scaled to 80% so the SPIN button sits above the bottom edge (it was 852 to 901 px down, under the screen). The reels, the HUD buttons and the Auto spins control are smaller in that band; their tap targets stay at 44 px.
+On a phone or small tablet held upright that is 480 to 700 px wide and 800 to 900 px tall, the slot cabinet is scaled to 80% so the SPIN button sits above the bottom edge (it was 852 to 901 px down, under the screen). The reels, the HUD buttons and the Auto spins control are smaller in that band; their tap targets stay at 44 px, and the HUD labels are set larger so they still read at 11 px or more.
 
 ## UI lane: Rope Knots and Bead String keep their Deal on screen at 360 by 800
 

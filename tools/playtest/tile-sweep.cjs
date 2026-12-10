@@ -33,13 +33,31 @@ const FAMILIES = {
 function args() {
   const a = process.argv.slice(2);
   const get = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
-  return { family: get('--family'), only: get('--only') };
+  return { family: get('--family'), only: get('--only'), rule: get('--rule') || 'base' };
+}
+
+// The rows each rule serves: the phone line takes the 282 and 352 css boxes, the band the 360 css box at three densities.
+function viewsFor(rule) {
+  if (rule === 'phone') return VIEWS.filter(([w]) => w === 282 || w === 352);
+  if (rule === 'band') return [[360, 188, 1], [360, 188, 1.25], [360, 188, 1.5]];
+  return VIEWS;
 }
 
 // [{ d: descriptor, file }] from the first base rule line of the family's selector in css/scene.css.
-function liveList(selector) {
+// The rule line for a selector: the base rule, or the media line that repeats it (`phone` is max-width 600 px, `band` 355 to 370 px).
+const MEDIA = {
+  base: '',
+  phone: '@media (max-width:600px) and (min-width:18px) { ',
+  band: '@media (min-width:355px) and (max-width:370px) { ',
+};
+
+function ruleLine(selector, rule) {
   const css = fs.readFileSync(path.join(ROOT, 'css', 'scene.css'), 'utf8').split('\n');
-  const line = css.find((l) => l.startsWith(selector + ' { background: image-set('));
+  return css.find((l) => l.startsWith(MEDIA[rule] + selector + ' { background: image-set('));
+}
+
+function liveList(selector, rule) {
+  const line = ruleLine(selector, rule);
   if (!line) throw new Error(`no base rule for ${selector}`);
   const body = line.split('image-set(')[1].split(') center')[0];
   const out = [];
@@ -50,9 +68,8 @@ function liveList(selector) {
 }
 
 // The position the rule names after `center` (Breaker: `center 80%`); Mines has none and is `center`.
-function positionOf(selector) {
-  const line = fs.readFileSync(path.join(ROOT, 'css', 'scene.css'), 'utf8').split('\n')
-    .find((l) => l.startsWith(selector + ' { background: image-set('));
+function positionOf(selector, rule) {
+  const line = ruleLine(selector, rule);
   // the position follows the image-set's closing bracket: `) center 80% / cover no-repeat` or `) center / cover no-repeat`
   const pos = line.match(/\) (center(?: \d+%)?) \//);
   return pos ? pos[1] : 'center';
@@ -70,20 +87,21 @@ function measure(copyFile, masterFile, w, h, dpr, pos) {
 }
 
 function main() {
-  const { family, only } = args();
+  const { family, only, rule } = args();
+  if (!MEDIA[rule] && rule !== 'base') throw new Error(`--rule must be base, phone or band`);
   const fams = family ? [family] : Object.keys(FAMILIES);
   const onlyKey = only ? only.split(',').map(Number) : null;
   let rows = 0;
   for (const fam of fams) {
     const { master, selector } = FAMILIES[fam];
-    const list = liveList(selector);
-    const pos = positionOf(selector);
-    for (const [w, h, dpr] of VIEWS) {
+    const list = liveList(selector, rule);
+    const pos = positionOf(selector, rule);
+    for (const [w, h, dpr] of viewsFor(rule)) {
       if (onlyKey && !(onlyKey[0] === w && onlyKey[1] === dpr)) continue;
       const pick = list.find((e) => e.d >= dpr) || list[list.length - 1];
       const db = measure(pick.file, master, w, h, dpr, pos);
       rows++;
-      console.log(`${fam}\t${w}x${h}\t${dpr}x\t${pos}\t${pick.file}\t${db.toFixed(2)} dB${db < 38 ? '\tUNDER 38' : ''}`);
+      console.log(`${rule}\t${fam}\t${w}x${h}\t${dpr}x\t${pos}\t${pick.file}\t${db.toFixed(2)} dB${db < 38 ? '\tUNDER 38' : ''}`);
     }
   }
   console.log(`rows: ${rows}`);
