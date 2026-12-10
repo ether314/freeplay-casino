@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip card backs: one per pack tier, and a gold one for the last card of every pack, painted with GIMP (tools/assets/packrip/gimp/card-back.scm).
 
-    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism,gold] [--set starfall|frostveil|tidepool|cindervale|cloudreach]
+    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism,gold] [--set starfall|frostveil|tidepool|cindervale|cloudreach|gearwick]
 
 OUTDIR gets back-<tier>.png (640 by 896); webp.sh-style conversion is done by the caller (`convert ... -quality 86`).
 """
@@ -43,6 +43,12 @@ CLOUDREACH = {
     "prism": ("CLOUDREACH", (24, 14, 74), (108, 88, 212), (228, 216, 255), (255, 222, 250)),
     "gold": ("CLOUDREACH", (36, 24, 6), (128, 92, 20), (255, 232, 160), (255, 214, 110)),
 }
+GEARWICK = {
+    "sprout": ("GEARWICK", (24, 14, 8), (112, 76, 42), (236, 204, 158), (255, 196, 120)),
+    "ember": ("GEARWICK", (52, 16, 12), (176, 88, 66), (255, 214, 190), (255, 176, 124)),
+    "prism": ("GEARWICK", (6, 38, 38), (34, 140, 126), (200, 250, 235), (170, 255, 230)),
+    "gold": ("GEARWICK", (36, 24, 6), (128, 92, 20), (255, 232, 160), (255, 214, 110)),
+}
 STARFALL = {
     "sprout": ("STARFALL", (2, 8, 34), (12, 38, 104), (170, 225, 255), (160, 245, 235)),
     "ember": ("STARFALL", (22, 5, 34), (84, 22, 92), (255, 192, 204), (255, 170, 130)),
@@ -55,8 +61,8 @@ def main():
     a = sys.argv[1:]
     out = a[0]
     setid = a[a.index("--set") + 1] if "--set" in a else "glowfen"
-    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH}[setid]
-    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky"}.get(setid, "")
+    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK}[setid]
+    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear"}.get(setid, "")
     tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
     os.makedirs(out, exist_ok=True)
     jobs = []

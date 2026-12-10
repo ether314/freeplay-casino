@@ -51581,3 +51581,23 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   1914. Vision: 1024 px group 9 (minesboost, keno, kenoboost, dragontiger, dragontigerboost, chuckaluck), same three checks. Check: all three clean.
   1915. Vision: 1024 px group 10 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard), same three checks. Check: all three clean.
 - Start: queue item 1913.
+
+## Set 1553 (items 1913 done: 1024 px group 8)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1913 (hiloboost, scratch, scratchboost, plinko, plinkoboost, mines, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 686 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1914. Vision: 1024 px group 9 (minesboost, keno, kenoboost, dragontiger, dragontigerboost, chuckaluck), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1915. Vision: 1024 px group 10 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard), same three checks. Check: all three clean.
+  1916. Vision: 1024 px group 11 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie), same three checks. Check: all three clean.
+- Start: queue item 1914.
+
+## Set 1554 (items 1914 done: 1024 px group 9)
+- weekly figure: not visible. five-hour figure: not visible
+- Item 1914 (minesboost, keno, kenoboost, dragontiger, dragontigerboost, chuckaluck, at 1024 px): audit AUDIT clean (6 game screens and the lobby), exit 0; text-widows 690 measured, 0 one-word last lines, exit 0; dot-start 6 screens, 0 findings, exit 0.
+- No game or shared file changed in this set. Checks only.
+- Queue (open):
+  1915. Vision: 1024 px group 10 (chuckaluckboost, horses, horsesboost, baccarat, baccaratboost, threecard), `audit.cjs`, `text-widows.cjs`, `dot-start.cjs` at `--widths 1024`. Check: all three clean, exit 0.
+  1916. Vision: 1024 px group 11 (threecardboost, sicbo, sicboboost, repeatroll, repeatrollboost, topdie), same three checks. Check: all three clean.
+  1917. Vision: 1024 px group 12 (topdieboost, craps, crapsboost, gemstack, gembreaker, bingo), same three checks. Check: all three clean.
+- Start: queue item 1915.
