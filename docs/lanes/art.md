@@ -15567,7 +15567,23 @@ QUEUE 101 (written 2026-12-10, each item names its check):
 - (b) Carry-over of queue 100 (b): read the next four BOOSTED tiles in `js/main.js` order after Heap Swaps Boost, at 390 px with their own copy. Check: each read recorded; a count or symbol defect fixed with its audit and picture-gap.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` and the default screen after any fix. Check: the default exits 0; the gap list shrinks or stays the same only for bounding-box-only cases.
 
-NEXT (queue 101, written 2026-12-10): (a) read Nim Heaps Boost and Code Breaker Boost at 2x against the pill.
+- (a) DONE (2026-12-10), the seven touching tiles read at 2x:
+  - Nim Heaps Boost: DEFECT, the top gold stick sat under the pill's right end. Fixed: `artNimHeaps` moves the rows down 6 units (`y: 30 + r * 34`). Re-read: clear, about 5 CSS px.
+  - Code Breaker Boost: DEFECT, the top-left tile sat under the pill. Fixed: `artCodeBreaker` moves the rows and marks down 6 units (30 and 92; marks at 104 and 128). Re-read: clear, about 5 CSS px. The plain Code Breaker shares the picture.
+  - Ladder Climb Boost: DEFECT, the top rail started on the pill's bottom edge. Fixed: `artLadderClimb` rails run from y 34 to 138 and the levels from 48 (spacing 16 unchanged). Re-read: clear, about 7 CSS px.
+  - Tangle Boost: DEFECT, the top-left node touched the pill's bottom-right corner. Fixed: `artTangle` moves both rows to y 44 and 120. Re-read: clear, about 9 CSS px.
+  - Elevator Stops Boost: the arrow sits about 2.5 CSS px under the pill, not touching. No change (accepted margin).
+  - Rope Knots Boost, Hailstone Boost: their bounding boxes touch the pill's corner, but the drawn strokes are clear by eye. No change.
+  - Checks: audit `--ids nimheaps,nimheapsboost,codebreaker,codebreakerboost,tangle,tangleboost,ladderclimb,ladderclimbboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 and 320 px exit 0. The gap rule at 0 px now lists only the three bounding-box-only cases above.
+  - The overlap screen missed all four (its rule needs a shape's centre under the badge or more than half its width), so the gap rule is the better standing check for the corner. Recorded here.
+- (b) Carry-over, still open: read the next four BOOSTED tiles in `js/main.js` order after Heap Swaps Boost (see queue 102 a).
+
+QUEUE 102 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Heap Swaps Boost, at 390 px with their own copy (the carry-over from queue 100 b and 101 b). Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Make the gap rule the standing corner check: run `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change and record any new tile it lists. Check: the list is the three bounding-box-only tiles (Rope Knots Boost, Elevator Stops Boost, Hailstone Boost) or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 102, written 2026-12-10): (a) read the next four BOOSTED tiles after Heap Swaps Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

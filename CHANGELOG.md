@@ -1,3 +1,7 @@
+## Art lane: four BOOSTED pictures clear their badge
+
+Nim Heaps Boost, Code Breaker Boost, Ladder Climb Boost and Tangle Boost each had a picture shape touching the BOOSTED pill at phone width. The pictures sit a few units lower, so each has a clear gap under the pill. The plain tiles share these pictures and move with them.
+
 ## Art lane: the Gem Rush reel background loads 76 KB less on a phone held sideways at 2x
 
 On a phone held sideways (601 to 900 px wide, 430 px high or less) at 1.5x to 3x, the velvet behind the reels now loads its 26 KB copy instead of the 102 KB one: the reel window is smaller there than the width suggests, and the smaller copy reads 41 to 44 dB of a 41 dB target. A new check, `tools/playtest/machine-bg-draws.cjs`, reads the machine's background pictures at each window and density.
