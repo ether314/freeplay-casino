@@ -1,3 +1,7 @@
+## UI lane: the slot machines' SPIN is on screen on a short tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), a slot machine's reels now sit on the left and its balance, win, bet and SPIN on the right, the same layout the phone uses sideways. At 900 by 600, SPIN was about 400px below the fold; it is on screen now. Fifteen slot machines fit that band that did not before. Phones and larger screens are unchanged.
+
 ## UI lane: Mines shows its mine-count buttons on a 360 by 800 phone
 
 On phones 400px wide or narrower and 820px tall or shorter, the Mines board is a little narrower, so the "3 mines / 5 mines / 10 mines" buttons are above the bet panel and no longer hidden under it until you scroll. Phones 390px wide and wider are unchanged.
