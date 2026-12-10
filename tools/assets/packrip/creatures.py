@@ -498,6 +498,8 @@ class Build:
             self.add(gem_mesh("fgem", loc + nor * 0.05, (0.15, 0.09, 0.22), m, rot_euler(0, 0, 0.0)))
 
     def crown(self):
+        if CROWNS.get(OPT["--set"]):
+            return self.set_crown(CROWNS[OPT["--set"]])
         top = self.top_point()
         gold = principled("gold", (1.0, 0.62, 0.12, 1), rough=0.18, metal=1.0, coat=0.3)
         zt = top.z - 0.3
@@ -511,6 +513,107 @@ class Build:
             self.add(tube("cp", pts, [0.1, 0.035], gold, seg=10))
             self.add(ell("cb", Vector((x, y, zt + h_ + 0.01)), (0.06, 0.06, 0.06), principled("cj", hsl(self.elem_hue + 170, 0.9, 0.6), rough=0.05, emit=hsl(self.elem_hue + 170, 0.9, 0.6), estr=2.0)))
         self.add(tube("cband", [Vector((-0.38, -0.02, zt)), Vector((-0.2, -0.11, zt - 0.02)), Vector((0, -0.14, zt - 0.03)), Vector((0.2, -0.11, zt - 0.02)), Vector((0.38, -0.02, zt))], [0.07] * 5, gold, seg=10))
+
+    def set_crown(self, kind):
+        """A Mythic's crown in the set's own shapes (Glowfen keeps the plain gold one above): a band and five tips, taller than the plain crown so it reads at card size."""
+        top = self.top_point()
+        zt = top.z - 0.3
+        first = len(self.parts)
+        tips = []
+        for i in range(5):
+            a = math.pi * (i / 4 - 0.5)
+            tips.append((i, math.sin(a) * 0.36, -math.cos(a) * 0.1 + 0.02, 0.42 + 0.2 * (1 - abs(i - 2) / 2.0), 1 - abs(i - 2) / 2.0))
+
+        def band(mat, r=0.07):
+            self.add(tube("cband", [Vector((-0.38, -0.02, zt)), Vector((-0.2, -0.11, zt - 0.02)), Vector((0, -0.14, zt - 0.03)), Vector((0.2, -0.11, zt - 0.02)), Vector((0.38, -0.02, zt))], [r] * 5, mat, seg=10))
+
+        def prong(x, y, h_, mat, r0=0.1, r1=0.035):
+            self.add(tube("cp", [Vector((x, y, zt)), Vector((x, y, zt + h_))], [r0, r1], mat, seg=10))
+
+        gold = principled("gold", (1.0, 0.62, 0.12, 1), rough=0.18, metal=1.0, coat=0.3)
+        if kind == "star":
+            em = emissive("cstar", hsl(48, 1.0, 0.72), 4.0)
+            band(gold)
+            for i, x, y, h_, mid in tips:
+                prong(x, y, h_ * 0.8, gold)
+                self.add(star_mesh("cs", Vector((x, y - 0.02, zt + h_ * 0.8 + 0.1)), 0.12 + 0.1 * mid, 0.05 + 0.04 * mid, 0.03, em))
+        elif kind == "ice":
+            ice = principled("cice", hsl(196, 0.55, 0.84), rough=0.06, coat=1.0, emit=hsl(196, 0.8, 0.7), estr=0.8, trans=0.35)
+            band(principled("csil", hsl(200, 0.25, 0.85), rough=0.15, metal=1.0))
+            for i, x, y, h_, mid in tips:
+                self.add(taper_ell("ci", Vector((x, y, zt + 0.05)), (0.075 + 0.02 * mid, 0.075, 0.2 + 0.08 * mid), ice, pinch=0.92, stretch=1.9))
+        elif kind == "coral":
+            coral = principled("ccor", hsl(10, 0.8, 0.58), rough=0.35, sss=0.2, coat=0.2)
+            pearl = principled("cpearl", (1.0, 0.96, 0.92, 1), rough=0.12, coat=1.0, sheen=1.0, emit=(1.0, 0.93, 0.9, 1), estr=0.15)
+            band(coral)
+            for i, x, y, h_, mid in tips:
+                prong(x, y, h_ * 0.8, coral)
+                self.add(ell("cpl", Vector((x, y, zt + h_ * 0.8 + 0.04)), (0.085, 0.085, 0.085), pearl))
+                if i in (1, 3):
+                    sx = x + (0.1 if i == 3 else -0.1)
+                    self.add(tube("cps", [Vector((x, y, zt + h_ * 0.4)), Vector((sx, y, zt + h_ * 0.4 + 0.2))], [0.05, 0.025], coral, seg=8))
+                    self.add(ell("cpl2", Vector((sx, y, zt + h_ * 0.4 + 0.22)), (0.055, 0.055, 0.055), pearl))
+        elif kind == "flame":
+            obs = principled("cobs", (0.06, 0.04, 0.05, 1), rough=0.12, metal=0.6, coat=0.8)
+            fl = emissive("cfl", hsl(24, 1.0, 0.55), 6.0)
+            fl2 = emissive("cfl2", hsl(46, 1.0, 0.7), 8.0)
+            band(obs, 0.08)
+            for i, x, y, h_, mid in tips:
+                prong(x, y, h_ * 0.4, obs)
+                self.add(taper_ell("cf", Vector((x, y, zt + h_ * 0.35)), (0.11, 0.08, 0.16 + 0.06 * mid), fl, pinch=0.95, stretch=1.9))
+                self.add(taper_ell("cf2", Vector((x, y - 0.03, zt + h_ * 0.35)), (0.06, 0.045, 0.1 + 0.04 * mid), fl2, pinch=0.95, stretch=1.7))
+        elif kind == "cloud":
+            cl = principled("ccl", (1, 1, 1, 1), rough=0.9, sss=0.5, emit=(0.9, 0.95, 1.0, 1), estr=0.35)
+            for k in range(7):
+                t = k / 6.0
+                self.add(ell("cc", Vector((-0.38 + 0.76 * t, -0.02 - 0.11 * math.sin(math.pi * t), zt - 0.02)), (0.09, 0.07, 0.07), cl))
+            for i, x, y, h_, mid in tips:
+                z0 = zt + 0.1 + 0.16 * mid
+                self.add(ell("cc1", Vector((x, y, z0 + 0.06)), (0.1, 0.08, 0.1), cl))
+                self.add(ell("cc2", Vector((x - 0.08, y, z0)), (0.08, 0.07, 0.08), cl))
+                self.add(ell("cc3", Vector((x + 0.08, y, z0)), (0.08, 0.07, 0.08), cl))
+        elif kind == "cog":
+            brass = principled("cbr", hsl(38, 0.75, 0.5), rough=0.25, metal=1.0, coat=0.3)
+            band(brass)
+            for i, x, y, h_, mid in tips:
+                prong(x, y, h_ * 0.55, brass)
+                big = 0.1 + 0.03 * mid
+                self.add(cog_mesh("cc", Vector((x, y - 0.03, zt + h_ * 0.55 + 0.1)), big, big * 0.75, 8, 0.03, brass, rot=rot_euler(0, i * 0.4, 0), hole=0.035))
+        elif kind == "sun":
+            amber = emissive("csun", hsl(36, 1.0, 0.6), 5.0)
+            band(gold)
+            cz = zt + 0.34
+            self.add(ell("csd", Vector((0, -0.08, cz)), (0.17, 0.07, 0.17), amber))
+            for k in range(9):
+                a = math.pi * k / 8.0
+                d = Vector((math.cos(a), 0, math.sin(a)))
+                far = 0.44 if k % 2 == 0 else 0.34
+                self.add(tube("cr", [Vector((0, -0.08, cz)) + d * 0.2, Vector((0, -0.08, cz)) + d * far], [0.04, 0.012], gold, seg=8))
+        elif kind == "leaf":
+            lf = principled("clf", hsl(100, 0.6, 0.45), rough=0.5, sss=0.4, emit=hsl(100, 0.8, 0.3), estr=0.3)
+            lamp = emissive("clamp", hsl(38, 1.0, 0.6), 6.0)
+            band(principled("cwd", hsl(28, 0.4, 0.22), rough=0.6), 0.06)
+            for i, x, y, h_, mid in tips:
+                self.add(taper_ell("cl", Vector((x * 0.9, y, zt + 0.05)), (0.09, 0.025, 0.2 + 0.07 * mid), lf, rot=rot_euler(0, (i - 2) * 0.32, 0), pinch=0.9, stretch=1.8))
+            self.add(ell("clm", Vector((0, -0.12, zt + 0.12)), (0.08, 0.08, 0.1), lamp))
+        elif kind == "bloom":
+            pink = principled("cpk", hsl(335, 0.85, 0.78), rough=0.4, sss=0.5, emit=hsl(335, 0.9, 0.6), estr=0.2)
+            ctr = emissive("cctr", hsl(46, 1.0, 0.65), 3.0)
+            wood = principled("cbk", hsl(20, 0.35, 0.25), rough=0.7)
+            band(wood, 0.06)
+            for i, x, y, h_, mid in tips:
+                prong(x, y, h_ * 0.7, wood, 0.05, 0.03)
+                c = Vector((x, y - 0.03, zt + h_ * 0.7 + 0.08))
+                s = 0.075 + 0.03 * mid
+                for k in range(5):
+                    th = k * 2 * math.pi / 5.0
+                    d = Vector((math.sin(th), 0, math.cos(th)))
+                    self.add(taper_ell("cpt", c + d * s * 0.5, (0.06 + 0.02 * mid, 0.025, 0.07 + 0.02 * mid), pink, rot=rot_euler(0, th, 0), pinch=0.5, stretch=1.3))
+                self.add(ell("cct", c, (0.04 + 0.01 * mid, 0.035, 0.04 + 0.01 * mid), ctr))
+        # round 35: at 1x the crown was a few pixels at card size; grow the whole group about its base so it fills the space under the halo
+        grow = Matrix.Translation(Vector((0, 0, zt))) @ Matrix.Diagonal((CROWN_GROW[0], CROWN_GROW[1], CROWN_GROW[2], 1.0)) @ Matrix.Translation(Vector((0, 0, -zt)))
+        for ob in self.parts[first:]:
+            ob.data.transform(grow)
 
     # ---- features (0 ears, 1 horns, 2 wings, 3 antlers, 4 tail, 5 crest, 6 fins, 7 halo)
     def f_ears(self):
@@ -613,6 +716,9 @@ def body_material_flat(col):
     return principled("lid", col, rough=0.34, sss=0.2, coat=0.3)
 
 
+# the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
+CROWN_GROW = (1.35, 1.3, 1.5)
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
