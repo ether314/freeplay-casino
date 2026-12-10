@@ -1,3 +1,7 @@
+## UI lane: the gem and coin games' Launch and Drop fit on a landscape phone
+
+On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Gem Breaker, Gem Stack and Coin Pusher put the board or pusher on the left and the controls on the right. Launch and Drop now sit above the fold at both sizes (they were at 824 to 882px), with no overlaps and no touch target under 44px.
+
 ## UI lane: Horses' Race button fits on a landscape phone
 
 On a landscape phone 600 to 900px wide and 430px tall or shorter (844 by 390 and 667 by 375), Horses and Horses Boost put the track and the picks on the left and the bet panel with Race on the right. Race now sits above the fold at both sizes (it was at 614 and 624px), with no overlaps.

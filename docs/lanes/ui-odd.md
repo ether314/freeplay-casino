@@ -6,6 +6,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- (Set 1510, the landscape bars) none parked yet.
+
 - Dice Race and Dice Race Boost at 568 by 320 (Race 437 px, both; base 437 and 454 on the set 1502 commit): Tried twice, parked as a decided scroll. (1) the two-column rule with the panel in the right column: Race 0 folds but 36-pair overlap in the set 1504 run (the bet tools in a narrow column), then 2 pairs at a 0.9/1.1 split, then 0 pairs at 0.75/1.25 with 8 chips at 37 px; (2) with the chips at 44 px minimum width: 0 small targets but 4 overlapping pairs. Reverted both (set 1508). A third layout would need the bet tools redrawn, not a CSS rule.
 
 - Bingo at 568 by 320 (set 1505): Call 882 px base, 493 px now (UI-O1505-2, kept: cells 44 px, 0 overlaps, 0 small targets). Still a fold: the right column stacks the stat strip (120 px), the caller (92 px), the toggle (44 px) and the Call area (116 px). Next try: compact the stat strip and the caller to one row each, keep the card at 44 px cells. Parked after two tries: the first (the tablet rule without the cell size) put cells at 42 px.
