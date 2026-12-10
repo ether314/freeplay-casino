@@ -634,7 +634,7 @@ const topmostAt = (points) => points.map((p) => {
     box: `${Math.round(b.left)},${Math.round(b.top)} ${Math.round(b.width)}x${Math.round(b.height)}`,
   };
 });
-async function contrastOf(page, where) {
+async function contrastOf(page, where, within) {
   const found = [];
   const total = await page.evaluate(() => document.documentElement.scrollHeight);
   const vh = await page.evaluate(() => innerHeight);
@@ -664,7 +664,12 @@ async function contrastOf(page, where) {
       return m ? { ...it, rects: m.rects } : it;
     });
     const png = await page.screenshot({ type: 'png' });
-    const judged = items.filter((it) => !CONTRAST_EXEMPT.some((e) => e.cls === it.cls));
+    // --dialogs (set 1742): only the text inside the dialog's own box counts; the table below a scrolling dialog is clipped, not shown
+    const box = within ? await page.evaluate((sel) => { const r = document.querySelector(sel) && document.querySelector(sel).getBoundingClientRect(); return r ? { l: r.left, t: r.top, r: r.right, b: r.bottom } : null; }, within) : null;
+    // a line is judged only when all of it lies inside the dialog's box, six pixels in from its border: a line cut by the dialog's bottom edge
+    // is sampled on the gold border, which read 2.9:1 on a clear row (Stable Match, Paytable, 390 by 844)
+    const inBox = (it) => !box || it.rects.every((r) => r.x >= box.l + 6 && r.x + r.w <= box.r - 6 && r.y >= box.t + 6 && r.y + r.h <= box.b - 6);
+    const judged = items.filter((it) => !CONTRAST_EXEMPT.some((e) => e.cls === it.cls) && inBox(it));
     const res = await page.evaluate(judgeLines, { dataUrl: 'data:image/png;base64,' + png.toString('base64'), items: judged, normal: CONTRAST_NORMAL, large: CONTRAST_LARGE });
     for (const r of res) {
       if (r.ratio >= r.need) continue;
@@ -685,6 +690,7 @@ async function settle(page) {
   await page.evaluate(() => document.fonts.ready).catch(() => {});
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().iterations === Infinity), null, { timeout: 4000 }).catch(() => {});
 }
+let dialogRuns = 0; // --dialogs (set 1742): how many dialogs were opened and measured, printed so a clean run is not an empty one
 async function contrast(browser, base) {
   const widths = opt.widths ? list(opt.widths).map(Number) : [390, 1280];
   const probe = await browser.newPage();
@@ -722,6 +728,23 @@ async function contrast(browser, base) {
         await settle(ctx.page);
         const again = await contrastOf(ctx.page, `${ctx.id}@${w}`);
         for (const f of first) if (again.some((g) => g.key === f.key)) findings.push(f.line);
+      }
+      // --dialogs (set 1742): the screen's "Your numbers" and its Paytable are opened and measured too; their text was never sampled before
+      if (process.argv.includes('--dialogs')) {
+        for (const name of [/^\s*Your numbers\s*$/, /paytable/i]) {
+          const btn = ctx.page.locator('button, a', { hasText: name }).first();
+          if (!(await btn.isVisible().catch(() => false))) continue;
+          await btn.click().catch(() => {});
+          await ctx.page.waitForTimeout(400);
+          const label = name.source.includes('Your') ? 'numbers' : 'paytable';
+          const opened = await ctx.page.locator('[role="dialog"], .modal').first().isVisible().catch(() => false);
+          if (!opened) continue;
+          const dl = await contrastOf(ctx.page, `${ctx.id}@${w} ${label}`, '.modal');
+          dialogRuns++;
+          for (const f of dl) findings.push(f.line);
+          await ctx.page.keyboard.press('Escape');
+          await ctx.page.waitForTimeout(250);
+        }
       }
     });
   }
@@ -1141,6 +1164,7 @@ server.listen(0, '127.0.0.1', async () => {
     } else if (mode === 'contrast') {
       const { findings, screens } = await contrast(browser, base);
       const lines = [...findings].sort();
+      if (process.argv.includes('--dialogs')) lines.push(`dialogs measured: ${dialogRuns}`);
       lines.push(findings.length ? `CONTRAST: ${findings.length} line(s) under WCAG AA on ${screens} screens` : `CONTRAST: clean (${screens} screens at ${opt.widths ? list(opt.widths).join(', ') : '390, 1280'} px)`);
       lines.forEach((l) => console.log(l));
       code = findings.length ? 1 : 0;
