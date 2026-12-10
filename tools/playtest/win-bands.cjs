@@ -5,7 +5,7 @@
 // Usage: node tools/playtest/win-bands.cjs     (about a minute and a half: four windows at a time)
 // Env: BASELINE (1 serves js/games/slots.js with the win bands switched off, what the game drew before queue 573 item 64),
 //      VIEWS (WxH@DPR list; default the windows where the model of tools/assets/reel-bands.py finds a win picture under 41 dB without WIN_BANDS, and a few controls),
-//      SYMS (default crown,diamond,star), IDS (route ids, default slots), MIN (the bar in dB, default 41), WAIT_MS (wait after the spin, default 3200), JOBS (default 4).
+//      SYMS (default crown,diamond,star; the gems are cherry,lemon,grape,bell, the bars bar), SHOW (1 prints each picture's `sizes`, queue 573 item 120), IDS (route ids, default slots), MIN (the bar in dB, default 41), WAIT_MS (wait after the spin, default 3200), JOBS (default 4).
 // Exits 1 when a win picture reads under MIN, or a forced win drew no picture.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -91,7 +91,7 @@ srv.listen(0, '127.0.0.1', async () => {
             paused.forEach((a) => { try { a.pause(); a.currentTime = 0; } catch (e) { /* a finished animation */ } });
             const r = [...document.querySelectorAll('img')]
               .filter((e) => e.currentSrc && e.getBoundingClientRect().width > 0)
-              .map((e) => ({ f: e.currentSrc.split('/').pop().split('?')[0], dev: Math.round(e.getBoundingClientRect().width * (window.devicePixelRatio || 1)), sym: e.dataset.sym }));
+              .map((e) => ({ f: e.currentSrc.split('/').pop().split('?')[0], dev: Math.round(e.getBoundingClientRect().width * (window.devicePixelRatio || 1)), sym: e.dataset.sym, sizes: e.getAttribute('sizes') }));
             paused.forEach((a) => { try { a.play(); } catch (e) { /* gone */ } });
             return r;
           });
@@ -118,7 +118,7 @@ srv.listen(0, '127.0.0.1', async () => {
       lowest = Math.min(lowest, v);
       const bad = !(v >= MIN);
       if (bad) failed = true;
-      console.log(`${tag}: ${d.f} at ${d.dev} px: ${v} dB${bad ? ' UNDER ' + MIN : ''}`);
+      console.log(`${tag}: ${d.f} at ${d.dev} px: ${v} dB${bad ? ' UNDER ' + MIN : ''}${process.env.SHOW === '1' ? ' [sizes: ' + d.sizes + ']' : ''}`);
     }
   }
   console.log(failed ? `RESULT: a win picture reads under ${MIN} dB or was not drawn (${lines} pictures read, lowest ${lowest})` : `RESULT: every win picture read at or above ${MIN} dB (${lines} pictures read, lowest ${lowest})`);

@@ -52800,3 +52800,40 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - set 1725 item 4 (focus contrast at 1280 by 800): 0 of 6,784 focused controls under 3:1 across 381 routes, exit 0. Pass; no change.
 - set 1725 item 5 (`docs/lanes/README.md`, the layout-audit list): the three new checks are one line each after `picture-gap`. Check: `grep -n "focus-contrast\|tap-gap\|clip-scan" docs/lanes/README.md` finds all three (done).
 - Queue status (set 1725): all five done. Next: write set 1726 from the Vision list.
+
+## Set 1726 (written when set 1725 closed; the set 1724 checks at the sizes not yet run; each item names its check)
+1. Tap size at 320 by 568 (the existing `tools/ui/tap-size.cjs --width 320 --height 568`, every route): the count of targets under 44 px that a tap lands on. Check: the count is recorded; each class with more than five is named here with its rule. A fix is a CSS change in the lane's own files only.
+2. Clip scan at 844 by 390 (landscape phone): `node tools/ui/clip-scan.cjs --width 844 --height 390 --list`, exit 0, or each route named with its fix.
+3. Focus contrast at 667 by 375 (landscape phone): `node tools/ui/focus-contrast.cjs --width 667 --height 375 --list`, exit 0, or each control named with its fix.
+4. Clip scan at 1280 by 800 (desktop): `node tools/ui/clip-scan.cjs --width 1280 --height 800 --list`, exit 0, or each route named with its fix.
+5. Close set 1726 with one line each in these notes, then ship.
+- set 1726 item 1 (tap size at 320 by 568, every route): 8 targets under 44 px, all roulette and rouletteboost bet chips at 40 by 40 (4 each), the set 1725 size. Fixed: the roulette rule at max-height 600 sets the chips to 44 by 44 (`css/app.css`). Re-measured on the two routes: 0 targets under 44 px; `landscape-check --viewports 320x568`: 0 main actions below the viewport, 0 sideways; `overlap-check` at 320 by 568: 0 pairs. Pass after the change. Full re-run at 320 by 568 after the change: 4,780 pointer targets, 0 under 44 px (exit 0).
+- set 1726 item 2 (clip scan at 844 by 390): 0 clipped text elements across 383 routes, exit 0. Pass; no change.
+- set 1726 item 3 (focus contrast at 667 by 375): 0 of 6,822 focused controls under 3:1 across 383 routes, exit 0. Pass; no change.
+- set 1726 item 4 (clip scan at 1280 by 800): 0 clipped text elements across 383 routes, exit 0. Pass; no change.
+- Queue status (set 1726): all four done; item 5 (the close line) is this line. Next: write set 1727 from the Vision list.
+
+## Set 1727 (written when set 1726 closed; each item names its check)
+1. Tap size at 390 by 844 (regression after sets 1725 and 1726): `node tools/ui/tap-size.cjs --width 390 --height 844`, exit 0; the count of targets under 44 px recorded; any class over five named with its rule.
+2. Focus contrast at 844 by 390 (landscape phone): `node tools/ui/focus-contrast.cjs --width 844 --height 390 --list`, exit 0, or each control named with its fix.
+3. Tap gap at 844 by 390 (landscape phone, small targets): `node tools/ui/tap-gap.cjs --width 844 --height 390 --list`, exit 0, or each pair named with its fix.
+4. Clip scan at 320 by 568 (regression after set 1726): `node tools/ui/clip-scan.cjs --width 320 --height 568 --list`, exit 0.
+5. Close set 1727 with one line each in these notes, then ship.
+- set 1727 item 1 (tap size at 390 by 844, regression): 4,781 pointer targets, 0 under 44 px, exit 0. Pass; no change.
+- set 1727 item 2 (focus contrast at 844 by 390): 0 of 6,822 focused controls under 3:1 across 383 routes, exit 0. Pass; no change.
+- set 1727 item 3 (tap gap at 844 by 390, landscape): 503 pairs across 190 routes, closer than 8 px. The pairs are the landscape bet rows (`½`, `2×`, `Clear`, the chips and the back link), which sit 4.5 px apart at 33 px tall. Tap size at the same size: 1,697 targets under 44 px, the same rows (the chips 33 to 35 px, the buttons 33 px, the back link 33 px). Decision, recorded: landscape keeps these heights. The phone is 390 px tall, the stage's Spin must stay in view (`landscape-check`), and 33 px is above WCAG 2.5.8's 24 px floor; the 44 px goal is for a portrait phone, where tap-size is clean. Rejected: 44 px in landscape, which pushes the action rows below the fold on the slot and card screens (set 1722 measured what a 10 px change costs). Open for a person to ask for: a landscape tap-size goal of 44 px, with its fold cost measured first.
+- set 1727 item 4 (clip scan at 320 by 568, regression): 0 clipped text elements across 383 routes, exit 0. Pass; no change.
+- Queue status (set 1727): items 1 to 4 done. Item 3 is a recorded decision, not a fix. Next: write set 1728 from the Vision list.
+
+## Set 1728 (written when set 1727 closed; the landscape tap decision from set 1727 item 3, measured before anything changes; each item names its check)
+1. Fold cost of 44 px landscape controls: apply a trial rule (`min-height: 44px` on the landscape bet buttons, chips and back links at max-height 430) and run `landscape-check --viewports 844x390` and `--viewports 667x375` on every route. Check: the count of main actions below the viewport and of Close buttons out of reach, before and after, recorded. If the trial adds no fold on any route, keep it; if it adds folds, revert it and record the count as the cost.
+2. Whatever item 1 decides, record the result in the set 1727 decision so the owner's question is answered with the figure.
+- set 1728 item 1 (fold cost of 44 px landscape controls): result: no fold to measure, because the change does not take effect. Trial 1 (`min-height: 44px` on `.bj-panel` controls at max-height 430): `landscape-check` at 844 by 390 and 667 by 375 unchanged (only the Lottery Draw below the fold, as before); tap-size at 844 by 390 unchanged (1,697). Trial 2 (the same rule on every `.game` button, chip, step and back link): tap-size 1,705, the sizes unchanged (chips 33 and 35 px, buttons 33 to 36 px). Cause, measured: those controls sit inside the set 1720 to 1723 zoom rules (the HUD and plaque zooms of 0.8 and 0.6), and `min-height` is scaled by `zoom` too, so 44 px of CSS is 33 to 35 px on screen. Reverted both trials (`css/app.css` is as it was before this set).
+- set 1728 item 2 (the owner's question for set 1727): the landscape tap decision stands. Landscape targets are 33 to 36 px on screen and meet WCAG 2.5.8 (24 px). Getting 44 px on screen means removing the zoom from the slot HUD and the card screens' stage, which the set 1720 to 1723 fold fixes depend on; that is a layout trade the owner should make, with the fold numbers in set 1720 to 1723. Recorded, not changed.
+- Queue status (set 1728): both done. Next: write set 1729 from the Vision list.
+
+## Set 1729 (written when set 1728 closed; each item names its check)
+1. List the zoom rules that scale a control's tap size below 40 px on screen at 844 by 390: run `tools/ui/tap-size.cjs --width 844 --height 390`, group the 1,697 targets by the nearest ancestor with a `zoom` value (`getComputedStyle(a).zoom`), and name each rule in `css/app.css` with its on-screen size. Check: a table of the rules (count and size) written into this section; no CSS change in this item.
+2. For the rule that accounts for the most targets, measure what a 0.9 zoom instead of its current zoom costs in folds (`landscape-check --viewports 844x390` and `667x375`). Check: fold count before and after, recorded; a change is shipped only if the fold count stays the same.
+3. Close set 1729 with one line each in these notes, then ship.
+- Queue status (set 1729): none done. Start: item 1.

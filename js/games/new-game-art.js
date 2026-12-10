@@ -587,9 +587,11 @@ export const artRandomWalk = () => {
   const path = [0, 1, 0, -1];
   const out = [el('line', { x1: 22, y1: 100, x2: 178, y2: 100, stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-linecap': 'round' })];
   for (let k = -3; k <= 3; k++) out.push(el('line', { x1: X(k), y1: 94, x2: X(k), y2: 106, stroke: '#d9c7ff', 'stroke-width': 2 }));
+  // the second step goes back the way it came, so it hops under the line: three arcs show, not two on top of each other
   for (let i = 0; i < path.length - 1; i++) {
     const a = X(path[i]), b = X(path[i + 1]);
-    out.push(el('path', { d: `M${a} 92 Q${(a + b) / 2} 52 ${b} 92`, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    const d = i === 1 ? `M${a} 108 Q${(a + b) / 2} 146 ${b} 108` : `M${a} 92 Q${(a + b) / 2} 52 ${b} 92`;
+    out.push(el('path', { d, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
   }
   out.push(el('circle', { cx: X(0), cy: 100, r: 7, fill: PINK, stroke: INK, 'stroke-width': 2 }));
   out.push(el('circle', { cx: X(-1), cy: 100, r: 8, fill: TEAL, stroke: INK, 'stroke-width': 2 }));
@@ -919,14 +921,24 @@ export const artMirrorRun = () => {
 };
 
 export const artLadderClimb = () => {
-  // five rails, a few rungs, and a gold path winding down from the left rail
+  // five rails, six levels of rungs (one rung per level, never two side by side), and a gold path walked down from the left rail
   const out = [];
   const X = (i) => 28 + i * 36;
+  const LY = (l) => 40 + l * 16;
+  const gaps = [0, 2, 1, 3, 0, 2]; // the rung on each level joins rail g to rail g + 1
   for (let i = 0; i < 5; i++) out.push(el('line', { x1: X(i), y1: 20, x2: X(i), y2: 130, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
-  const rungs = [[0, 40], [2, 52], [1, 70], [3, 62], [0, 92], [2, 100], [3, 112]];
-  rungs.forEach(([g, y]) => out.push(el('line', { x1: X(g), y1: y, x2: X(g + 1), y2: y, stroke: SKY, 'stroke-width': 5, 'stroke-linecap': 'round' })));
-  out.push(el('polyline', { points: `${X(0)},20 ${X(0)},40 ${X(1)},40 ${X(1)},70 ${X(2)},70 ${X(2)},100 ${X(3)},100 ${X(3)},112 ${X(4)},112 ${X(4)},130`, fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  out.push(el('circle', { cx: X(4), cy: 130, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  gaps.forEach((g, l) => out.push(el('line', { x1: X(g), y1: LY(l), x2: X(g + 1), y2: LY(l), stroke: SKY, 'stroke-width': 5, 'stroke-linecap': 'round' })));
+  // the marker starts on rail 0 and crosses at every rung that touches its rail
+  let c = 0;
+  const pts = [[X(0), 20]];
+  gaps.forEach((g, l) => {
+    pts.push([X(c), LY(l)]);
+    if (g === c) c = g + 1; else if (g + 1 === c) c = g;
+    pts.push([X(c), LY(l)]);
+  });
+  pts.push([X(c), 130]);
+  out.push(el('polyline', { points: pts.map(([x, y]) => `${x},${y}`).join(' '), fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  out.push(el('circle', { cx: X(c), cy: 130, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
   return frame('ladder', ...out);
 };
 
@@ -1050,4 +1062,16 @@ export const artRopeKnots = () => {
   out.push(el('circle', { cx: 118, cy: 70, r: 9, fill: PINK, stroke: INK, 'stroke-width': 3 }));
   out.push(el('circle', { cx: 72, cy: 38, r: 7, fill: SKY, stroke: INK, 'stroke-width': 3 }));
   return frame('rope', ...out);
+};
+
+export const artLanternRow = () => {
+  // a string of lanterns, lit gold at the ends, a run of dark ones outlined in the middle
+  const out = [];
+  out.push(el('path', { d: 'M8 40 Q100 20 192 40', fill: 'none', stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  const on = [1, 1, 0, 0, 0, 0, 1, 1];
+  on.forEach((v, i) => {
+    const x = 16 + i * 24, y = 52 + Math.sin(i / 7 * Math.PI) * -6;
+    out.push(el('rect', { x, y, width: 18, height: 30, rx: 8, fill: v ? GOLD : 'rgba(255,255,255,0.1)', stroke: v ? '#fff' : SKY, 'stroke-width': v ? 3 : 3, 'stroke-dasharray': v ? '' : '4 3' }));
+  });
+  return frame('lantern', ...out);
 };

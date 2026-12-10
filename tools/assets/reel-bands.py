@@ -44,8 +44,8 @@ PT_COPIES = [64, 96, 144, 192, 288, 384]   # the Paytable icon's srcset (the dia
 GROUPS = {'crown': (['crown'], CROWN), 'gems': (['amethyst', 'emerald', 'topaz', 'ruby', 'bars'], GEM), 'diamond': (['diamond'], DIAMOND),
           'star': (['star'], PT_COPIES), 'sevengem': (['seven-gem'], PT_COPIES),
           # the win pictures (queue 573 item 64): a winning cell keeps the reel symbol's `sizes` and takes the halo's own srcset (js/games/slots.js WIN ladders)
-          'wincrown': (['crown-halo'], [128, 288, 384]), 'windiamond': (['diamond-halo'], [64, 288, 384]), 'winbars': (['bars-halo'], [64, 288, 384]),
-          'wingems': (['ruby-halo', 'topaz-halo', 'amethyst-halo', 'emerald-halo'], [64, 128, 288, 384]), 'winstar': (['star-burst'], [288, 384]), 'winseven': (['seven-halo'], [64, 288, 384]),
+          'wincrown': (['crown-halo'], [128, 256, 288, 384]), 'windiamond': (['diamond-halo'], [64, 288, 384]), 'winbars': (['bars-halo'], [64, 288, 384]),
+          'wingems': (['ruby-halo', 'topaz-halo', 'amethyst-halo', 'emerald-halo'], [64, 128, 256, 288, 384]), 'winstar': (['star-burst'], [288, 384]), 'winseven': (['seven-halo'], [64, 288, 384]),
           'ptcrown': (['crown'], PT_COPIES), 'ptgems': (['amethyst', 'emerald', 'topaz', 'ruby', 'bars', 'seven-gem'], PT_COPIES), 'ptdiamond': (['diamond'], PT_COPIES[1:])}
 # class: (picture CSS px, {group: [(the clause's request in CSS px, lowest density, highest density)]})
 LOW = float(os.environ.get('RB_LO', '0.5'))   # lowest density modelled; 0.5 reaches a browser zoomed out to 50 percent (queue 573 item 59; RB_LO=1.0 models the old floor)

@@ -1,3 +1,18 @@
+## Art lane: the Gem Rush win glows load 17 to 32 KB less per symbol on laptops
+
+When the crown, amethyst, emerald, ruby or topaz wins on a laptop (or a landscape phone at about 2.6x), its glow now loads a 256 pixel picture of 48 to 58 KB instead of the 70 to 80 KB one. It draws at the same size and sharpness (49 dB or better against a 41 dB target); a round with all five loads about 110 KB less.
+
+## Art lane: the Random Walk tile shows all three steps
+
+The tile drew its second step on top of the first, so two arcs showed for three steps. The return step now hops under the line.
+## Games lane: new game Lantern Row and Lantern Row Boost
+
+Twelve lanterns hang in a row, each lit or dark with equal chance, switched on one at a time. The game outlines the longest gap, the most dark lanterns in a row, and its length pays by band; a very long dark gap is rare. 96.0000% exact over all 4,096 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a longest gap of 2 or 3). The simulator checks the counts against a recurrence for strings with no long run.
+
+## Art lane: the Ladder Climb tile shows six levels of rungs
+
+The tile had seven rungs at seven heights; the game has six levels, one rung on each. The tile is redrawn to match, and the marker path follows its rungs.
+
 ## Games lane: new game Rope Knots and Rope Knots Boost
 
 Seven ropes lie in a bag with 14 ends. The ends are tied together in random pairs, one knot at a time, and the ropes close into loops that the game names. The number of loops pays; one loop is the commonest result and seven loops, every rope tied to itself, happens once in 135,135. 96.0000% exact over all 135,135 pairings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 1 or 2 loops). The simulator checks the counts against a recurrence and the polynomial x(x+2)...(x+12).
@@ -8,9 +23,9 @@ On a tablet (an iPad Air or Pro in portrait) or a laptop at 2x scaling, the Gem 
 ## Games lane: new game Bridge Hands and Bridge Hands Boost
 
 Five cards are dealt from a 52-card deck, one at a time. Only the suits matter: the game tallies them and names the shape (how the five cards split among the four suits: 2-2-1-0, 2-1-1-1, 3-1-1-0, 3-2-0-0, 4-1-0-0 or a 5-0-0-0 flush). The shape pays, and a flush is the rare one. 96.0000% exact over all 2,598,960 hands (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for a 2-2-1-0 hand). The simulator recounts the shapes from the suit compositions and a generating function.
-## UI lane: roulette's bet chips and Gem Dig's grid have wider gaps on a 320 px phone
+## UI lane: roulette's bet chips are 44 px with wider gaps, and Gem Dig's grid has wider gaps, on a 320 px phone
 
-On a 320 by 568 phone the roulette bet chips sat 6 px apart and the Gem Dig cells 6 px apart; both are 8 px now. Rules are at the end of `css/app.css`.
+On a 320 by 568 phone the roulette bet chips were 40 px and sat 6 px apart; they are 44 px with 8 px between them, and the Gem Dig cells sit 8 px apart too. Rules are at the end of `css/app.css`.
 
 ## UI lane: Coin Towers and its boost fit a 568 by 320 phone
 
