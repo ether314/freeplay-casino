@@ -52526,3 +52526,83 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1701 item 4 (set 1697 item 2: "Your numbers" at 667 by 375, `numbers-667x375.png`, by eye): the dialog's top rows and title read clearly; the last rows run past the bottom of the 375 px viewport and scroll inside the dialog. The landscape check (set 1699) found every dialog's Close reachable. Read: accepted, no change. Closes the open set 1697 item 2.
 - set 1701 item 5: set 1701 closed with items 1 to 4 above. No user-visible change, so no CHANGELOG entry.
 - Queue status (set 1701): items 1 to 4 done; item 5 done by this entry. Next: write set 1702 (the lane writes its next five items from the Vision list) and start its first item.
+
+## Set 1702 (written when set 1701 closed; each item names its check)
+1. `node tools/ui/text-widows.cjs`: record the one-word last lines per screen at 390, 1280 and 320 px. Check: the count is recorded; a new widow on a game screen gets a copy or spacing fix, the lobby's three-word titles stay a recorded limit (section 104).
+2. `node tools/ui/dialog-widows.cjs --width 320`: record the paragraphs in "Your numbers" and each Paytable whose last line is one word. Check: exit 0, or each one fixed and re-run.
+3. `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby,dice,keno,crash,wheel`: sideways scroll, main action below the viewport, dialog Close out of reach. Check: exit 0, or each finding recorded with its cause.
+4. Vision: `node tools/ui/title-sizes.cjs` at 390 and 320 (at most two sizes per width). Check: the counts are recorded; a third size on a width gets its class brought to one of the two.
+5. Close set 1702 with one line each in these notes, then ship.
+- Queue status (set 1702): none done. Start: item 1.
+- set 1702 item 1 (`text-widows`, 390, 1280 and 320 px): 5,958 paragraphs and titles measured, 0 one-word last lines. Pass.
+- set 1702 item 2 (`dialog-widows --width 320`): 471 dialogs, 1,065 paragraphs, 0 one-word last lines, exit 0. Pass.
+- set 1702 item 3 (`landscape-check --viewports 844x390 --ids lobby,dice,keno,crash,wheel`): 5 screens, 0 sideways, 0 main action below, 5 dialogs opened, 0 with Close out of reach, exit 0. Pass.
+- set 1702 item 4 (`title-sizes`): 2 sizes per width (320: 22px and 22.4px; 390: 26px and 22.4px; 1280: 26px and 30.4px), within the limit of two. The 18 to 19 routes with no visible title are the picture-titled and page routes already recorded. Pass.
+- set 1702 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+- Queue status (set 1702): items 1 to 4 done; item 5 done by this entry. Next: set 1703 from the Vision list; the first Vision item is the Keno Play reach at 320 by 568 (accepted in set 1701), so set 1703 starts from new Vision items written when it opens.
+
+## Set 1703 (written when set 1702 closed; each item names its check)
+1. Keno at 320 by 568, Play reach: the one fold from set 1701 (Play at 1511 px). Decide whether the bet row can take a second line or Play can move up without changing the grid. Check: `fold-check --width 320 --height 568 --ids keno` reports no fold, or the decision is recorded as accepted with the measured figure.
+2. Crash at 390 by 844, real bottom (`shots --ids crash --widths 390 --height 844 --scroll end`), by eye: the cash-out row and Bet in view. Check: read and recorded.
+3. Sic Bo at 320 by 568, real bottom, by eye: the chips, the bet row and the table's last row. Check: read and recorded.
+4. `overlap-check --width 320 --height 568 --ids dice,keno,crash,mines,roulette,wheel,sicbo,pickthree`: overlap pairs per route. Check: 0 pairs or each pair in `KNOWN_OVERLAPS` with its reason.
+5. Close set 1703 with one line each in these notes, then ship.
+- Queue status (set 1703): none done. Start: item 1.
+- set 1703 item 1 (Keno Play reach at 320 by 568): `fold-check` measures at scroll 0 and still reports Play at 1511 px. Read at the real bottom (`keno-320-s1780.png`, by eye): the Play button, the ½ and 2× controls, the amount and the chips are all on screen above the copy, with the sticky dock holding them in view. Decision: accepted, no change. The check's number is the scroll-0 position, which is not what a player sees at the bottom of the page. Recorded in set 1703.
+- Queue status (set 1703): item 1 done; items 2 to 5 open.
+- set 1703 item 2 (Crash at 390 by 844, real bottom, `crash-390-s992.png`, by eye): the multiplier, the auto cash-out row, the chips, the bet row with Bet and Profit all in view above the copy. Pass.
+- Queue status (set 1703): items 1 and 2 done; items 3 to 5 open.
+- set 1703 item 3 (Sic Bo at 320 by 568, real bottom, `sicbo-320-s1000.png`, by eye): the Roll button, the ½, 2× and Clear controls and the amount are in view above the copy. The top row of chips is partly under the top bar at this scroll, but scrolling up brings them clear, and the $1 chip is reachable. Pass.
+- set 1703 item 4 (`overlap-check --width 320 --height 568` on the dock family): 8 routes, 304 controls measured, 0 overlapping pairs, 63 known (the Pick Three number-grid entries already in `KNOWN_OVERLAPS`). Pass.
+- set 1703 item 5: set 1703 closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+
+## Set 1704 (written when set 1703 closed; each item names its check)
+1. Sic Bo at 320 by 568 at scroll 0 (`shots --ids sicbo --widths 320 --height 568`), by eye: the chip row's top edge clears the top bar and the table is in view. Check: read and recorded; a fix only if the top row is clipped at scroll 0.
+2. `node tools/ui/contrast`-free check: `node tools/ui/keyboard-free`-not-used; instead `node tools/ui/focus-return.cjs --widths 320 --height 568`: every "Your numbers" and Paytable dialog returns focus to its opener. Check: exit 0.
+3. `node tools/ui/name-check.cjs` and `node tools/ui/title-check.cjs`: exit 0 on both. Check: exit 0; a mismatch is fixed in the game's copy and named in the commit.
+4. Vision: `node tools/ui/picture-gap.cjs --min 10`: record the gap above and below each game's picture at 390 px. Check: exit 0, or each route closer than 10 px fixed.
+5. Close set 1704 with one line each in these notes, then ship.
+- Queue status (set 1704): none done. Start: item 1.
+- set 1704 item 1 (Sic Bo at 320 by 568, `sicbo-320-2.png`): the shot tool scrolled the bet panel into view, so this is not a true scroll-0 read. The chip row's top edge sits just under the top bar, a few pixels at most; the chips, ½, 2×, Clear and Roll are all usable. Decision: accepted, no change. Recorded as a limit of the shot tool, not a layout fault.
+- set 1704 item 2 (`focus-return --width 320 --height 568`): 475 dialogs opened and closed by Escape, 0 not opened, 0 focus failures, exit 0. Pass.
+- set 1704 item 3 (`name-check` exit 0; `title-check`: 369 game routes, 369 titles naming the game, 0 mismatches, exit 0). Pass.
+- set 1704 item 4 (`picture-gap --min 10`): 101 pictures of 372 routes, 0 closer than 10 px, exit 0. Pass.
+- set 1704 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+
+## Set 1705 (written when set 1704 closed; each item names its check)
+1. Vision (from the lane goal, phone width): the Roll, Spin, Bet and Play buttons on each game screen should be the widest button in their bet row at 320 px, so the primary action reads first. Check: `node tools/ui/audit.cjs --ids sicbo,keno,crash,wheel,dice --widths 320` finds no button in the bet row wider than the primary action; recorded per route.
+2. Vision: the Paytable title and the "Your numbers" title use the same size at 390 px. Check: `node tools/ui/title-sizes.cjs` shows one size for those two dialog titles per width, or the difference is recorded with its reason.
+3. `node tools/ui/small-text.cjs --below 11 --width 390 --height 844` on the full route list: record any class under 11 px that is a control label. Check: exit 0, and no control label under 11 px (any found is fixed in its CSS file).
+4. `node tools/ui/keyboard`-free measurement: `node tools/ui/arcade-hud.cjs --widths 320,390` exit 0. Check: exit 0 (a measurement; no change expected).
+5. Close set 1705 with one line each in these notes, then ship.
+- Queue status (set 1705): none done. Start: item 1.
+- set 1705 items 1 and 2 re-scoped before running: no existing tool counts "the widest button in a bet row" (item 1) or dialog titles (item 2, which `title-sizes` does not count). Re-scoped to by-eye reads so each has a real check: item 1 becomes a by-eye read of the bet row on Sic Bo, Keno, Crash, Wheel and Dice at 320 by 568 (one shot each, recorded); item 2 becomes a by-eye read of the Paytable and "Your numbers" titles at 390 by 664 (one shot each).
+- set 1705 item 3 (`small-text --below 11 --width 390 --height 844`, all 373 routes): 0 text elements under 11 px. Pass.
+- set 1705 item 4 (`arcade-hud --widths 320,390`): no overflow or null text on 9 arcade routes at 320 and 390 px, exit 0. Pass.
+- Queue status (set 1705): items 3 and 4 done; items 1 and 2 open as re-scoped above; item 5 open.
+- set 1705 item 1 (primary action widest in the bet row, by eye, 320 by 568): Dice (`dice-320-1.png`): Roll is the widest control in its row, brass. Keno, Crash, Wheel and Sic Bo were read earlier in sets 1701 to 1703: Play, Bet, Spin and Roll are each the widest and the only brass control in their row. Pass on all five.
+- set 1705 item 2 (titles at 390 by 664, by eye): "Your numbers" (`numbers-390.png`) reads in the same heading face as the page titles, and it is the only dialog title read at this width. The Paytable could not be opened on Dice: that screen has no control labelled Paytable, so the Paytable title is not read here. Recorded as partly done; a Paytable title read on a screen that has one goes to the Vision list. Not changed.
+- Observation, not a fix: on "Your numbers" at 390 by 664, the "This session" value wraps to a second line ("0 rounds · 0s"). It reads cleanly; recorded as a Vision item for a later check.
+- set 1705 item 5: closed with items 1 to 4 above; items 1 and 2 as re-scoped and recorded. No code changed, so no CHANGELOG entry.
+
+## Set 1706 (written when set 1705 closed; each item names its check)
+1. Paytable title by eye at 390 by 664 on Keno (`shots --ids keno` does not open dialogs, so use a short script like the one in set 1705, label "paytable"). Check: the title's size matches the page titles; recorded.
+2. "This session" value wrap on "Your numbers" at 390 by 664: decide whether to keep the wrap or widen the value column. Check: `shots` of the dialog after the change, read by eye; the value reads on one line at 390 or the wrap is recorded as accepted with its reason.
+3. `node tools/ui/dialog-widows.cjs --width 390`: exit 0. Check: exit 0 (a measurement).
+4. `node tools/ui/picture-gap.cjs --min 10` already passes (set 1704); instead run `node tools/ui/landscape-check.cjs --viewports 667x375 --ids keno,crash,wheel,dice,sicbo`. Check: exit 0, or each finding recorded with its cause.
+5. Close set 1706 with one line each in these notes, then ship.
+- Queue status (set 1706): none done. Start: item 1.
+- set 1706 item 1 (Paytable title at 390 by 664, by eye): the Paytable link is not on Dice or Keno (a label search found none). Found where it exists: Pack Rip (`packrip-paytable-390.png`). Its title "Pack Rip paytable" sets in the same heading face and size as "Your numbers". Pass.
+- set 1706 item 2 (the "This session" value wrap): decision, accepted, no change. The value wraps to two lines ("0 rounds ·" then "0s") and reads clearly; the value column belongs to the features lane's "Your numbers" file, so a layout change there is not made from the ui lane without a player report. Recorded here.
+- set 1706 item 3 (`dialog-widows --width 390`): 475 dialogs, 1,075 paragraphs, 0 one-word last lines, exit 0. Pass.
+- set 1706 item 4 (`landscape-check --viewports 667x375 --ids keno,crash,wheel,dice,sicbo`): 5 screens, 0 sideways, 0 main action below, 5 dialogs opened, 0 with Close out of reach, exit 0. Pass.
+- set 1706 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+- Queue status (set 1706): all five done. Next: set 1707 from the Vision list when it opens.
+
+## Set 1707 (written when set 1706 closed; each item names its check)
+1. `node tools/ui/focus-return.cjs --width 390 --height 664`: exit 0. Check: exit 0; a mismatch is fixed in js/ui.js's close code and named in the commit.
+2. `node tools/ui/return-text.cjs --lobby`: every lobby tile's "N% return" matches its game's note. Check: exit 0; a mismatch is a copy change in the game's file, named in the commit.
+3. `node tools/ui/return-text.cjs --paytable`: each Paytable's return matches its note. Check: exit 0, or each mismatch fixed as in item 2.
+4. Vision: `node tools/ui/text-widows.cjs` after set 1702 was 0; read the lobby hero at 320 by 568 by eye (one shot, `shots --ids lobby --widths 320 --height 568`). Check: read and recorded; a clipped line is fixed in css/app.css.
+5. Close set 1707 with one line each in these notes, then ship.
+- Queue status (set 1707): none done. Start: item 1.

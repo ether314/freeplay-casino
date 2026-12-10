@@ -1,8 +1,9 @@
 // Pack Rip's set rack with more than ten sets (js/games/packrip.js `buildRack`, `openPicker`): the rack shows nine chips and an "All" chip that
 // opens a sheet of every set. Usage: node tools/playtest/packrip-picker.cjs        (run from the repo root; needs Playwright with Chromium)
-// The eleventh set is a stub pushed onto `SETS` in the page (its pack pictures are the first set's, so they load); nothing is written to disk.
-// Checks: with ten sets there is no All chip; with eleven the rack holds nine radios and the chip, no two chips overlap and all sit inside the
-// stage at 390 and 320 px wide; the chip opens a dialog with eleven tiles, the chosen set marked; a tile chooses its set, the sheet closes, the
+// A further set is a stub pushed onto `SETS` in the page (its pack pictures are the first set's, so they load); nothing is written to disk.
+// N is the number of real sets in `SETS` (eleven since round 43). Checks: with the real sets alone the rack holds ten chips, nine radios and the All
+// chip once N is past ten (all ten radios and no All chip before that); with a stub set on top (N + 1) it holds nine radios and the chip, no two chips
+// overlap and all sit inside the stage at 390 and 320 px wide; the chip opens a dialog with N + 1 tiles, the chosen set marked; a tile chooses its set, the sheet closes, the
 // chip then wears that set's code and focus is on it; Escape closes the sheet and focus returns to the chip; arrow keys on the chip do nothing;
 // no page errors. It exits 1 on any failure.
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -41,17 +42,24 @@ const check = (ok, msg) => { console.log((ok ? 'ok: ' : 'FAIL: ') + msg); if (!o
     return { n: boxes.length, overlaps, outside, radios: document.querySelectorAll('.pr-rack [role="radio"]').length, more: document.querySelectorAll('.pr-rack .pr-more').length, dn: document.querySelector('.pr-rack').dataset.n };
   });
 
-  // ten sets: no All chip
-  {
-    const { ctx, page } = await open(390, 844, false);
+  // the real sets alone: the All chip appears once there are more than ten
+  const realN = await (async () => { const { ctx, page } = await open(390, 844, false); const n = await page.evaluate(async () => (await import('/js/games/packrip-cards.js')).SETS.length); await ctx.close(); return n; })();
+  const WANT_RADIOS = realN > 10 ? 9 : realN, WANT_MORE = realN > 10 ? 1 : 0;
+  for (const [w, h] of [[390, 844], [320, 640]]) {
+    const { ctx, page } = await open(w, h, false);
     const g = await geometry(page);
-    check(g.more === 0 && g.radios === 10 && g.dn === '10', `ten sets: ten radios and no All chip (${g.radios} radios, ${g.more} All)`);
+    check(g.radios === WANT_RADIOS && g.more === WANT_MORE && g.dn === String(Math.min(realN, 10)), `${w} px, ${realN} real sets: ${WANT_RADIOS} radios and ${WANT_MORE} All chip (${g.radios} radios, ${g.more} All)`);
+    check(g.overlaps === 0 && g.outside === 0, `${w} px, ${realN} real sets: the chips do not overlap and sit inside the stage (${g.overlaps} overlaps, ${g.outside} outside)`);
+    if (realN > 10) {
+      const t = await page.locator('.pr-more .pr-chipcode').innerText();
+      check(t === 'ALL', `${w} px, ${realN} real sets: the All chip reads ALL while the chosen set is on the rack (${t})`);
+    }
     await ctx.close();
   }
   for (const [w, h] of [[390, 844], [320, 640]]) {
     const { ctx, page } = await open(w, h, true);
     const g = await geometry(page);
-    check(g.radios === 9 && g.more === 1 && g.n === 10 && g.dn === '10', `${w} px, eleven sets: nine radios and one All chip (${g.radios} radios, ${g.more} All)`);
+    check(g.radios === 9 && g.more === 1 && g.n === 10 && g.dn === '10', `${w} px, ${realN + 1} sets: nine radios and one All chip (${g.radios} radios, ${g.more} All)`);
     check(g.overlaps === 0 && g.outside === 0, `${w} px: the ten chips do not overlap and sit inside the stage (${g.overlaps} overlaps, ${g.outside} outside)`);
     const moreText = await page.locator('.pr-more .pr-chipcode').innerText();
     check(moreText === 'ALL', `${w} px: the All chip reads ALL while the chosen set is one of the nine (${moreText})`);
@@ -64,7 +72,7 @@ const check = (ok, msg) => { console.log((ok ? 'ok: ' : 'FAIL: ') + msg); if (!o
       await page.waitForSelector('[role="dialog"] .pr-picker');
       const tiles = await page.locator('[role="dialog"] .pr-picktile').count();
       const cur = await page.locator('[role="dialog"] .pr-picktile[aria-current="true"]').count();
-      check(tiles === 11 && cur === 1, `the sheet holds eleven tiles with the chosen set marked (${tiles} tiles, ${cur} marked)`);
+      check(tiles === realN + 1 && cur === 1, `the sheet holds ${realN + 1} tiles with the chosen set marked (${tiles} tiles, ${cur} marked)`);
       const fits = await page.evaluate(() => { const d = document.querySelector('[role="dialog"]').getBoundingClientRect(); return d.left >= 0 && d.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth; });
       check(fits, 'the sheet fits the width with no sideways scroll');
       await page.keyboard.press('Escape');
@@ -77,7 +85,7 @@ const check = (ok, msg) => { console.log((ok ? 'ok: ' : 'FAIL: ') + msg); if (!o
       const after = await page.evaluate(() => ({ dialogs: document.querySelectorAll('[role="dialog"]').length, code: document.querySelector('.pr-more .pr-chipcode').textContent, on: document.querySelector('.pr-more').classList.contains('on'), focus: document.activeElement && document.activeElement.classList.contains('pr-more'), checked: document.querySelectorAll('.pr-rack [role="radio"][aria-checked="true"]').length, saved: localStorage.getItem('freeplay.packrip.set.v1') }));
       check(after.dialogs === 0 && after.code === 'TST' && after.on && after.focus && after.checked === 0, `a tile chooses its set: the sheet closes, the chip wears TST and has focus (${JSON.stringify(after)})`);
       const g2 = await geometry(page);
-      check(g2.overlaps === 0 && g2.outside === 0 && g2.n === 10, 'with the eleventh set chosen the rack is still ten chips, none overlapping');
+      check(g2.overlaps === 0 && g2.outside === 0 && g2.n === 10, 'with the stub set chosen the rack is still ten chips, none overlapping');
       // choosing one of the nine from the sheet
       await page.locator('.pr-more').click();
       await page.waitForSelector('[role="dialog"] .pr-picker');
