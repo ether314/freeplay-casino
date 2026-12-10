@@ -1063,3 +1063,18 @@ export const artLanternRow = () => {
   });
   return frame('lantern', ...out);
 };
+
+export const artElevatorStops = () => {
+  // eight floors as a row of doors, three of them lit gold where the lift stops, small rider dots on the others
+  const out = [];
+  const stops = new Set([1, 4, 6]);
+  for (let i = 0; i < 8; i++) {
+    const x = 10 + i * 23;
+    out.push(el('rect', { x, y: 40, width: 19, height: 62, rx: 5, fill: stops.has(i) ? GOLD : 'rgba(255,255,255,0.1)', stroke: stops.has(i) ? '#fff' : 'rgba(255,255,255,0.4)', 'stroke-width': stops.has(i) ? 3 : 2 }));
+    const t = el('text', { x: x + 9.5, y: 58, 'text-anchor': 'middle', fill: stops.has(i) ? INK : '#fff', 'font-size': 13, 'font-weight': 800 });
+    t.textContent = String(i + 1);
+    out.push(t);
+  }
+  out.push(el('path', { d: 'M20 28 L100 28 M92 20 L102 28 L92 36', fill: 'none', stroke: SKY, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('lift', ...out);
+};
