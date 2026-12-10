@@ -76,22 +76,24 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
     };
     // UI-W445-1: a route change (the phone's Back gesture, a link) closes the dialog, so it never stays over the next screen
     const onHash = () => close(undefined);
+    // UI-1773-1: a dialog with one button (its Close) puts the footer before the body, so the Close is the first control after the title in the DOM and on screen (the title row, at every width; css/app.css UI-1768-1). Dialogs with more buttons keep the footer last.
+    const footer = h(
+      'div',
+      { class: 'modal-actions' },
+      actions.map((a) =>
+        h('button', {
+          class: 'btn ' + (a.primary ? 'btn-primary' : a.subtle ? 'btn-subtle' : 'btn-ghost'),
+          text: a.label,
+          onclick: () => close(a.value),
+        }),
+      ),
+    );
+    const bodyEl = h('div', { class: 'modal-body' }, body);
     const box = h(
       'div',
       { class: 'modal ' + className, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
       h('h2', { text: title }),
-      h('div', { class: 'modal-body' }, body),
-      h(
-        'div',
-        { class: 'modal-actions' },
-        actions.map((a) =>
-          h('button', {
-            class: 'btn ' + (a.primary ? 'btn-primary' : a.subtle ? 'btn-subtle' : 'btn-ghost'),
-            text: a.label,
-            onclick: () => close(a.value),
-          }),
-        ),
-      ),
+      ...(actions.length === 1 ? [footer, bodyEl] : [bodyEl, footer]),
     );
     const backdrop = h('div', { class: 'modal-backdrop', onclick: (e) => e.target === backdrop && dismissible && close(undefined) }, box);
     document.body.append(backdrop);
