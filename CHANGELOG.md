@@ -1,3 +1,7 @@
+## Art lane: Link Up shows seven links
+
+The lobby picture of Link Up and Link Up Boost now shows seven links among the eight points, to match the copy. It showed six. The game itself is unchanged.
+
 ## Art lane: Pancake Sort shows six pancakes
 
 The lobby picture of Pancake Sort and Pancake Sort Boost now shows six pancakes, to match "six pancakes". It showed five. The game itself is unchanged.

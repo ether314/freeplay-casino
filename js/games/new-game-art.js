@@ -152,9 +152,9 @@ export const artHeapSwaps = () => {
 };
 
 export const artLinkUp = () => {
-  // eight points on a ring, seven links: a group of five lit gold, a pair and a lone point apart
+  // eight points on a ring, seven links: a group of four lit gold with a chord across it, a pair and a lone point apart
   const P = (p) => [100 + 46 * Math.sin((p * Math.PI) / 4), 66 - 46 * Math.cos((p * Math.PI) / 4)];
-  const links = [[0, 2], [2, 5], [5, 7], [0, 7], [1, 4], [4, 4], [3, 6]].filter(([a, b]) => a !== b);
+  const links = [[0, 2], [2, 5], [5, 7], [0, 7], [1, 4], [0, 5], [3, 6]].filter(([a, b]) => a !== b);
   const gold = new Set([0, 2, 5, 7]);
   const out = links.map(([a, b]) => el('line', { x1: P(a)[0], y1: P(a)[1], x2: P(b)[0], y2: P(b)[1], stroke: gold.has(a) && gold.has(b) ? GOLD : 'rgba(255,255,255,0.55)', 'stroke-width': gold.has(a) && gold.has(b) ? 5 : 3, 'stroke-linecap': 'round' }));
   for (let p = 0; p < 8; p++) {
