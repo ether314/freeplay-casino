@@ -30,6 +30,10 @@ const FAMILIES = {
   mines: { master: 'assets/mines/bg-mines-1600.png', selector: '.art.art-mines' },
   breaker: { master: 'assets/breaker/bg-breaker-1440.png', selector: '.art.art-breaker' },
   dice: { master: 'assets/dice/bg-dice-2560.png', selector: '.art.art-dice' },
+  memory: { master: 'assets/pairs/bg-pairs-2400.png', selector: '.art.art-memory' },
+  keno: { master: 'assets/keno/bg-keno-2000.png', selector: '.art.art-keno' },
+  catch: { master: 'assets/catch/bg-catch-2400.png', selector: '.art.art-catch' },
+  draw: { master: 'assets/draw/bg-draw-2400.png', selector: '.art.art-reaction' },
 };
 
 function args() {
@@ -58,7 +62,8 @@ function ruleLine(selector, rule) {
   const css = fs.readFileSync(path.join(ROOT, 'css', 'scene.css'), 'utf8').split('\n');
   return css.find((l) => {
     const m = l.match(MEDIA[rule]);
-    return m && l.slice(m[0].length).startsWith(selector + ' { background: image-set(');
+    // some rules put a gradient before the image-set (Keno's overlay): the line only has to be this selector's background with an image-set in it
+    return m && l.slice(m[0].length).startsWith(selector + ' { background: ') && l.includes('image-set(');
   });
 }
 
