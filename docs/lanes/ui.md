@@ -52748,3 +52748,10 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Ship: `node tools/lane/ship.cjs --smoke dice,keno,slots,vaultrush,gem3d` (the touched family plus two untouched routes, per the rules).
 - Queue status (set 1720): item 1 done; items 2 and 3 done with the decision; item 4 in the ship command.
 - Set 1720 closed: shipped in 102fb34b (smoke test passed on dice, keno, slots, vaultrush, gem3d). The slot-family blocked item is resolved: it is no longer parked. The games-lane request is closed in `cross-lane.md`.
+
+## Set 1721 (written when set 1720 closed; each item names its check)
+1. Lottery at 568 by 320: the Draw button sits at 661 px (the picture is tall). Measure the picture and the Draw position (`getBoundingClientRect`), then decide a landscape rule for its picture only. Check: Draw inside 320 px, or the cause recorded with the measurement.
+2. Longest Climb and Longest Climb Boost at 568 by 320: Deal sits at 408 and 425 px. Measure the stage and the bet row, then decide. Check: Deal inside 320 px, or the cause recorded.
+3. Re-measure the 0.85 zoom on the slot HUD at 568 by 320 (set 1720 item 3 was not measured): if SPIN still fits inside 320 px, the captions go to 11 px; if not, record the measured bottom. Check: the SPIN bottom and the caption size recorded.
+4. Close set 1721 with one line each in these notes, then ship.
+- Queue status (set 1721): none done. Start: item 3 (quickest, same file).
