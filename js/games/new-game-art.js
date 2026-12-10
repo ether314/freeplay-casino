@@ -1097,3 +1097,18 @@ export const artElevatorStops = () => {
   out.push(el('path', { d: 'M20 28 L100 28 M92 20 L102 28 L92 36', fill: 'none', stroke: SKY, 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return frame('lift', ...out);
 };
+
+export const artTileSpiral = () => {
+  // a 3x3 board of tiles with a gold spiral path through them
+  const out = [];
+  const cols = [PINK, SKY, TEAL, PEACH, '#fffdf6', PINK, SKY, TEAL, GOLD];
+  for (let i = 0; i < 9; i++) {
+    const x = 56 + (i % 3) * 30, y = 24 + Math.floor(i / 3) * 30;
+    out.push(el('rect', { x, y, width: 26, height: 26, rx: 6, fill: cols[i], stroke: INK, 'stroke-width': 2 }));
+  }
+  const c = (i) => [69 + (i % 3) * 30, 37 + Math.floor(i / 3) * 30];
+  const pts = [0, 1, 2, 5, 8, 7, 6, 3, 4].map((i) => c(i).join(',')).join(' ');
+  out.push(el('polyline', { points: pts, fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  out.push(el('circle', { cx: c(4)[0], cy: c(4)[1], r: 6, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('spiral', ...out);
+};
