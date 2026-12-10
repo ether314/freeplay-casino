@@ -7020,3 +7020,17 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The lobby's phone sizes after the new tiles (count and first-tile figures at 390 by 844 and 568 by 320). Check: the figures written here; no change unless a tile's PLAY is hidden by a control.
 - Next: item 4 (412 by 915 fold check on the newest routes).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1388 (2026-12-10): Vision 4 (412 by 915 fold, every route) and Vision 5 (the lobby's figures)
+- Fold check at 412 by 915, all 372 routes: 371 action buttons measured, 1 fold: Lottery (Draw at 924 px), the decided scroll (set 1329). The routes added since set 1381 (the games lane's new games and their boosts) do not fold at this height.
+- Lobby figures at 568 by 320 (the full sweep, set 1387): the first tile's top 282 px, its PLAY bottom 567 px, on a 320 px viewport. The lobby is a list: its PLAY line is below the first screen, as on every list page. No control is hidden by a dock; no change. The 390 by 844 lobby figure is unchanged from set 1357 (the lobby probe).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1388, 2026-12-10)
+1. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge. Check: counts hold (0 new pairs at 390 by 844; 38 dock pairs at 412 by 915; Lottery the only fold at 412 by 915; 15 below at 667 by 375).
+2. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+3. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375 and 1381.
+4. The new routes' overlap census at 412 by 915 (the roulette, keno, mines docks and the games lane's new routes). Check: the count written here; fixes only on the lane's own rules.
+5. A recount of the phone-width text widows and the layout audit at 412 px after the games lane's new routes (the audit is the phone bar). Check: `audit.cjs --widths 412` exits 0 on the full list, the count written here.
+- Next: item 5 (the 412 px audit after the new routes).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
