@@ -52050,3 +52050,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Start: queue item 1 (keyboard at 320 on the new routes).
 - set 1663 (queue of set 1662): keyboard at 320 by 568 on the 20 new routes: clean (20 screens), exit 0. Text widows at 320: 788 paragraphs and titles, 0 one-word last lines. Landscape check at 844 by 390: 20 screens, 0 sideways scroll, 0 main action below the viewport, 40 dialogs with Close in reach. Overlap at 768 by 1024: 360 controls, 0 pairs. Fold-check at 768 by 1024: 20 action buttons, 0 folds.
 - Queue status (set 1663): all five items done. The queue is empty; next: five new items (set 1664). The Blocked items UI-1649 and UI-1656 stay parked with their evidence.
+- Queue (set 1664, new; each names its check). The queue was empty after set 1663, so these five were written first:
+  1. Dialog widows at 561 by 844 on every route: `dialog-widows --width 561`, exit 0, written here. DONE in set 1664: 455 dialogs, 1,025 paragraphs, 0 one-word last lines, exit 0.
+  2. Fold-check at 561 by 844 on the 20 new routes: folds written here. DONE in set 1664: 20 action buttons, 0 folds.
+  3. Pack Rip at 320 by 568: the sticky action row covers the pack's lower tap area (2 known pairs, set 1615). Check: `overlap-check --ids packrip --width 320 --height 568` pairs written here; a fix is only shipped if the count falls and fold-check stays at 0 for Rip pack.
+  4. Lobby first tile and hero at 320 by 568: `fold-check --width 320 --height 568 --ids lobby` TILE and hero lines written here (the baseline before any change).
+  5. Keno Halve and Double bet tap targets at 390: `audit --ids keno --widths 390` exit 0, written here.
+- Start: queue item 3 (Pack Rip overlap at 320 by 568).
+- set 1665 (queue of set 1664): item 3, Pack Rip at 320 by 568: overlap 2 known pairs (Rip pack 150 by 60 px and Binder 129 by 32 px), 0 new, exit 0. No change shipped: the pair is the recorded sticky-row limit (set 1615). Item 4, the lobby baseline at 320 by 568: first tile bottom 1902 px (a list entry, accepted, set 1587), hero card bottom 320 px, no jump chip on a fresh page. Item 5, keno at 390: audit clean, exit 0 (Halve and Double bet inside the 44 px rule). Keno's Play at 1511 px at 320 by 568 is the accepted static-bet-line decision (set 1592), so fold-check exits 1 on that known item.
+- Queue status (set 1665): items 1, 2, 4 and 5 of set 1664 done; item 3 measured with no change. The queue is empty; next: five new items (set 1666). Blocked stays as before (UI-1649, UI-1656).
