@@ -22,25 +22,49 @@ const VIEWS = [
   [263, 188, 1.5], [315, 188, 1.5], [442, 188, 1.5],
   [352, 188, 1.25], [282, 188, 1.25], [352, 188, 1.5], [282, 188, 1.5],
   [352, 188, 2], [282, 188, 2],
+  [263, 188, 2], [315, 188, 2], [442, 188, 2],
 ];
 
 // The master each family's copies are cut from, and the lobby rule's selector.
 const FAMILIES = {
   mines: { master: 'assets/mines/bg-mines-1600.png', selector: '.art.art-mines' },
   breaker: { master: 'assets/breaker/bg-breaker-1440.png', selector: '.art.art-breaker' },
+  dice: { master: 'assets/dice/bg-dice-2560.png', selector: '.art.art-dice' },
 };
 
 function args() {
   const a = process.argv.slice(2);
   const get = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
-  return { family: get('--family'), only: get('--only') };
+  return { family: get('--family'), only: get('--only'), rule: get('--rule') || 'base', strict: a.includes('--strict'), floor: Number(get('--floor') || 38) };
+}
+
+// The rows each rule serves: the phone line takes the 282 and 352 css boxes, the band the 360 css box at three densities.
+function viewsFor(rule) {
+  if (rule === 'phone') return [[352, 188, 1], [282, 188, 1], ...VIEWS.filter(([w]) => w === 282 || w === 352)];
+  if (rule === 'band') return [[360, 188, 1], [360, 188, 1.25], [360, 188, 1.5]];
+  return VIEWS;
 }
 
 // [{ d: descriptor, file }] from the first base rule line of the family's selector in css/scene.css.
-function liveList(selector) {
+// The rule line for a selector: the base rule, or the media line that repeats it (`phone` is max-width 600 px, `band` 355 to 370 px).
+// The media text is matched by its max-width or min-width part only: the phone lines differ in their minimum (18px for Breaker, 14px for Dice).
+const MEDIA = {
+  base: /^/,
+  phone: /^@media \(max-width:600px\)[^{]*\{ /,
+  band: /^@media \(min-width:355px\) and \(max-width:370px\) \{ /,
+};
+
+function ruleLine(selector, rule) {
   const css = fs.readFileSync(path.join(ROOT, 'css', 'scene.css'), 'utf8').split('\n');
-  const line = css.find((l) => l.startsWith(selector + ' { background: image-set('));
-  if (!line) throw new Error(`no base rule for ${selector}`);
+  return css.find((l) => {
+    const m = l.match(MEDIA[rule]);
+    return m && l.slice(m[0].length).startsWith(selector + ' { background: image-set(');
+  });
+}
+
+function liveList(selector, rule) {
+  const line = ruleLine(selector, rule);
+  if (!line) return [];  // this family has no such media line (Mines has no phone line): the caller says so and skips it
   const body = line.split('image-set(')[1].split(') center')[0];
   const out = [];
   const re = /url\('\.\.\/assets\/([^']+)'\)\s*([\d.]+)x/g;
@@ -50,9 +74,8 @@ function liveList(selector) {
 }
 
 // The position the rule names after `center` (Breaker: `center 80%`); Mines has none and is `center`.
-function positionOf(selector) {
-  const line = fs.readFileSync(path.join(ROOT, 'css', 'scene.css'), 'utf8').split('\n')
-    .find((l) => l.startsWith(selector + ' { background: image-set('));
+function positionOf(selector, rule) {
+  const line = ruleLine(selector, rule);
   // the position follows the image-set's closing bracket: `) center 80% / cover no-repeat` or `) center / cover no-repeat`
   const pos = line.match(/\) (center(?: \d+%)?) \//);
   return pos ? pos[1] : 'center';
@@ -70,23 +93,32 @@ function measure(copyFile, masterFile, w, h, dpr, pos) {
 }
 
 function main() {
-  const { family, only } = args();
+  const { family, only, rule, strict, floor } = args();
+  if (!MEDIA[rule]) throw new Error(`--rule must be base, phone or band`);
   const fams = family ? [family] : Object.keys(FAMILIES);
   const onlyKey = only ? only.split(',').map(Number) : null;
   let rows = 0;
+  let under = 0;
   for (const fam of fams) {
     const { master, selector } = FAMILIES[fam];
-    const list = liveList(selector);
-    const pos = positionOf(selector);
-    for (const [w, h, dpr] of VIEWS) {
+    const list = liveList(selector, rule);
+    if (!list.length) {
+      console.log(`${rule}\t${fam}\tno ${rule} line for ${selector} in css/scene.css: skipped`);
+      continue;
+    }
+    const pos = positionOf(selector, rule);
+    for (const [w, h, dpr] of viewsFor(rule)) {
       if (onlyKey && !(onlyKey[0] === w && onlyKey[1] === dpr)) continue;
       const pick = list.find((e) => e.d >= dpr) || list[list.length - 1];
       const db = measure(pick.file, master, w, h, dpr, pos);
       rows++;
-      console.log(`${fam}\t${w}x${h}\t${dpr}x\t${pos}\t${pick.file}\t${db.toFixed(2)} dB${db < 38 ? '\tUNDER 38' : ''}`);
+      if (db < floor) under++;
+      console.log(`${rule}\t${fam}\t${w}x${h}\t${dpr}x\t${pos}\t${pick.file}\t${db.toFixed(2)} dB${db < 38 ? '\tUNDER 38' : ''}`);
     }
   }
-  console.log(`rows: ${rows}`);
+  console.log(`rows: ${rows}, under ${floor} dB: ${under}`);
+  // --strict: a gate, exits 1 when any printed row reads under the floor (38 dB by default, the floor the queue 175 to 187 readings use; --floor 40 is the control that must fail)
+  if (strict && under) process.exitCode = 1;
 }
 
 main();

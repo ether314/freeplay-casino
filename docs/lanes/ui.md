@@ -53928,8 +53928,60 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 ## Set 1826: the phone-height and landscape measurements (queue)
 1. DONE: `fold-check --width 390 --height 780` over 426 routes: 92 folds, the known count (`scratchpad/fold390x780-1826.txt`). Worst: Deal at 839 px on Switch Grid Boost, Baccarat and Baccarat Boost (59 px over); Roll at 837 on Dice Duel and Dice Duel Boost; Spin at 838 on Ring Echo Boost; Draw at 834 on Lottery. The fold is 60 to 80 px over on the worst routes, so no single band rule clears them without changing the 844 px layout. No fix; the 780 target stays the owner's decision.
    (Original item:) `fold-check --width 390 --height 780` over all routes: list the routes that fold and their bottoms (the set 1820 note has 92 known). Check: the list is written here with the biggest offender named; no fix unless a single band rule clears a route without changing 844 px. The 780 px target stays the owner's decision (see REVIEW.md).
-2. (open) `landscape-check.cjs` (844 by 390 and 667 by 375): exit status and the routes it names. Check: exit 0, or each named route recorded with its cause.
+2. DECIDED, recorded limit: `landscape-check.cjs` (844 by 390 and 667 by 375): 854 screens, sideways scroll 0, dialog Close out of reach 0. Main action below the viewport on 7 screens, all at landscape heights: Bingo Call (438 and 443 px), Lottery Draw (663 and 673 px), Marbles Start race (447 and 497 px), Pack Rip (412 px at 375 tall). The tool counts these as a height limit, so no fix. The page scrolls to each action, and the 375 to 390 px landscape band is not a target.
+   (Original item:) `landscape-check.cjs` (844 by 390 and 667 by 375): exit status and the routes it names. Check: exit 0, or each named route recorded with its cause.
 3. (open) `dialog-widows.cjs` at 390 px: exit 0. Check: 0 widows, or each named paragraph fixed in the dialog's own copy.
-4. (open) `tap-gap.cjs --width 390 --height 844`: count the pairs under 8 px apart; the worst pair is named. Check: the count is recorded, and a fix ships only when it is one band-free rule that keeps every target at 44 px.
+4. DONE: `tap-gap.cjs --width 390 --height 844`: 0 pairs closer than 8 px across 0 of 427 routes (`scratchpad/tap390-1826.txt`).
+   (Original item:) `tap-gap.cjs --width 390 --height 844`: count the pairs under 8 px apart; the worst pair is named. Check: the count is recorded, and a fix ships only when it is one band-free rule that keeps every target at 44 px.
 5. (open) `fold-check --width 768 --height 1024` full run: expect 0 folds (the tablet's band). Check: 0 folds, or each named route recorded.
-- Queue status: item 1 done; item 2 next.
+- Set 1826 items 3 and 5 DONE: `dialog-widows.cjs` at 390: 583 dialogs, 1,345 paragraphs, 0 one-word last lines (exit 0). `fold-check --width 768 --height 1024`: 0 folds across 426 routes.
+- Set 1826 closed: item 1 (92 folds at 390 by 780, the known count, the worst 59 px over, owner's decision), item 2 (landscape: 7 actions below, recorded), item 3, item 4 (0 tap pairs at 390), item 5 all done.
+
+## Set 1827: the 390 band's picture, title and focus checks (queue)
+1. DONE: `picture-gap.cjs --min 10` at 390 px: 100 of 426 routes measured, 0 pictures closer than 10 px to a neighbour (exit 0). Original item: `picture-gap.cjs --min 10` at 390 px: count the games whose picture sits under 10 px from its neighbours. Check: the count is recorded; the worst game is fixed only with a band-free rule that keeps the picture's aspect ratio.
+2. DONE: `title-sizes.cjs`: 2 title sizes at 320, 390 and 1280 px (26 and 22.4 px at 390; 17 routes have no visible title, the same 17 as before, and 14 of them are pictures with a screen-reader heading only, recorded). Original item: `title-sizes.cjs` at 390 px: at most two title font sizes per width. Check: exit 0; any third size is named and matched to its neighbours.
+3. DONE: 0 text elements under 11 px at 390 by 844 across 427 routes (exit 0; `scratchpad/small390-1827.txt`). Original item: `small-text.cjs --below 11` at 390 px over all routes: expect 0, as at 561 (set 1824). Check: exit 0, or the classes named and raised.
+4. DONE: 0 of 7,613 focused controls under 3:1 at 390 by 844 across 427 routes (0 with no outline; exit 0). Original item: `focus-contrast.cjs --width 390 --height 844` (WCAG 1.4.11, 3:1): exit 0. Check: exit 0, or each failing focus ring named with its background and fixed in the control's own rule.
+5. DONE: `text-widows.cjs --ids lobby --widths 390`: 0 one-word last lines in 1,712 paragraphs and titles (exit 0). Original item: `text-widows.cjs --ids lobby --widths 390`: 0 one-word last lines. Check: exit 0.
+- Set 1827 closed: all five items done (1 and 2 measured clean, 3 to 5 clean at 390).
+
+## Set 1828: the lane's Vision list, next (queue)
+Candidates from the lane's own surfaces, each with the check that proves it:
+1. DECIDED, not feasible (measured): Keno's Play at 561 by 900. A one-row dock (chips and bet line side by side, `flex-wrap`, bet line margin 0) cut Play to 919 px, but the bet line still wraps below the chips: the chip row is 527 px wide and the bet line 380 px, and the panel is 520 px, so they can't share a row at 561. The rule was reverted (`git diff` clean). Keno stays one scroll short of the fold at 561 by 900.
+   (Original item:) Keno's Play at 561 by 900: look at whether the stake chips can take a second row in the band without covering the board. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` 0 folds, `kenopos.cjs` chips above the bet line, and `audit --ids keno --widths 561` exit 0. If not, keep the trade-off and say why.
+2. DECIDED, recorded limit (set 1826 item 2): the landscape main actions (Bingo, Lottery, Marbles, Pack Rip) are a height limit at 375 to 390 px tall. No new fix in this set.
+   (Original item:) Landscape main actions (Bingo, Lottery, Marbles, Pack Rip): name one band-free fix per route if a scroll-free layout exists, else record. Check: `landscape-check.cjs` main-action count below 7.
+3. DONE: `audit --ids lobby --widths 390` exit 0 (the lobby's layout checks at 390, including the Jump button's reach). Original item: Lobby first-view at 390 by 844: count the tiles visible above the fold and check the Jump button still shows. Check: `audit --ids lobby --widths 390` exit 0.
+4. DONE: `overlap.cjs --root .hero-text --ids lobby --widths 320,390`: 0 of 2 screens with an overlap, 2 of 2 checked.
+5. (open) `contrast --widths 390 --height 844` (the screens, not the dialogs): exit 0. Check: CONTRAST clean, or each failing line named with its fix in a CONTRAST_EXEMPT-free rule.
+5. DONE: `audit.cjs contrast --widths 390 --height 844`: CONTRAST clean on 427 screens (`scratchpad/contrast390-1828.txt`).
+- Set 1828 closed: items 2 to 5 done; item 1 decided (not feasible at 561; measured).
+
+## Set 1829: the phone checks that have not run since set 1812 (queue)
+1. (open) `arcade-hud.cjs --widths 320,390`: exit 0. Check: exit 0, or each failing stat box named with its fix in the arcade rule.
+2. (open) `focus-return.cjs --width 390 --height 844`: exit 0 (focus back on the opener after Escape at phone width). Check: exit 0.
+3. (open) `name-check.cjs`: exit 0 (each game screen names its lobby tile). Check: exit 0, or each mismatch named and fixed in the game's copy.
+4. (open) `title-check.cjs`: exit 0 (each route's tab title names its tile). Check: exit 0, or each mismatch named.
+5. (open) `return-text.cjs --lobby`: exit 0 (each lobby tile's "N% return" matches its game note). Check: exit 0, or the mismatch named and fixed in the game's copy, not the note.
+- Set 1829 closed: all five done. (1) arcade stat boxes clean at 320 and 390 (9 routes); (2) focus returns to the opener in all 587 dialogs at 390; (3) name-check exit 0; (4) title-check 425 of 425 game tabs name their game; (5) return-text --lobby exit 0, with 11 cabinet screens (Envy, Gem HD, Girls, Gluttony, Greed, Lust, Pride, Sloth, Slots Boost, Vault Boost, Wrath) showing no return figure on the screen, though the lobby tile states 99 to 102%.
+
+## Set 1830: the cabinet screens' return line (queue)
+1. PARTLY DONE (7 of 11): the seven sin cabinets (Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust) show "99% return" in the game header. The figure is one constant, `SIN_RETURN_PCT` in `js/games/sins.js`, set to the 99% the lobby tile states in `js/main.js`; `js/games/slots.js` draws the header line only when a mount passes `returnPct`, so no other screen changes. Checks: `return-text --lobby` no longer lists those seven; `fold-check --ids envy,wrath,pride --width 390 --height 844`: 0 folds; `audit --ids envy,wrath --widths 320,390` exit 0; `overlap --ids envy,wrath,pride --widths 320,390`: 0 of 6 overlaps.
+   Item 1b, done for three of four: Girls (99%), Slots Boost (102%) and Vault Boost (102%) now show their return in the header, through `returnPct` in `js/games/girls.js`, `slots-boost.js`, `vault3d.js` (boostCfg), with the header line added in `js/games/gem3d.js` (drawn only when a machine passes `returnPct`) and `slots.js`. Checks: `fold-check --ids girls,slotsboost,vaultboost --width 390 --height 844`: 0 folds; `return-text --lobby` lists no missing return for those three.
+   Gem HD (101%) is left without a line: adding its header line pushed SPIN to 854 px at 390 by 844 (a new fold, the 0-fold run of set 1826 is the standard), so it was reverted (`js/games/gem-hd.js` back to its committed state). Decision: the 101% stays off the header until its cabinet has the 10 px back; recorded as a limit. Gem HD is still in `return-text --lobby`'s list.
+   Original remaining four (item 1b): Girls (99%), Gem HD (101%), Slots Boost (102%), Vault Boost (102%). Each needs its own figure passed the same way, and Gem HD and Vault Boost go through `slots.js` or `vault3d.js` (check which draws their header before the change).
+   (Original item:) The 11 cabinet screens above show no return on the screen while their lobby tile states one. Find where the return is (or is not) written in each screen's game file and in its Paytable, measure the header line's height on one cabinet (`blocks780.cjs`), and add the same "N% return" line the other screens carry, in the game's own copy, with the figure from the game's note. Check: `return-text.cjs --lobby` lists 0 NO RETURN ON SCREEN lines, and `fold-check --ids envy,wrath --width 390 --height 844` reports 0 folds.
+2. (open) After item 1, `audit --ids envy,wrath,slotsboost --widths 390,561` exit 0 (the added line must not clip or overlap).
+3. (open) `return-text.cjs --paytable` exit 0 for the 11 cabinets (the Paytable states the same return).
+4. (open) `overlap.cjs --ids envy,wrath --widths 390,561` exit 0 (the header line does not overlap the title).
+5. (open) Full `fold-check --width 390 --height 844` after item 1: 0 folds.
+- Set 1830 items 2 to 5 DONE: audit exit 0 at 390 and 561 for envy, girls, slotsboost, vaultboost; `return-text --paytable`: 160 Paytable returns checked, 0 mismatches; `overlap --root .game-head`: 0 of 8 at 320 and 390; full `fold-check --width 390 --height 844`: 0 folds across 432 routes (431 with an action button, one without).
+- Set 1830 closed: the cabinet return lines are on `main` for the sins, Girls, Slots Boost and Vault Boost. Gem HD stays off the header (decided: its 10 px fold at 390 by 844 comes first).
+
+## Set 1831: the next checks and the Triple tile (queue)
+1. (open) The lobby's Triple tile (96.11% on its tile) states a return figure that is not the game's own two-decimal note, or the tile shows no figure on its screen: name which, and match them in the game's own copy (`return-text --lobby`, `return-text` for Triple). Check: `return-text --lobby` exit 0, and the Triple screen states the same figure as its tile.
+2. (open) Gem HD's return line (item 1 of set 1830, held): find 10 px in the Gem HD cabinet's band rules only (not the plaque, which moved SPIN the wrong way in set 1825). Check: `fold-check --ids gemhd --width 390 --height 844` 0 folds, after `game-head` shows its "101% return" line.
+3. (open) `picture-gap.cjs --min 10` at 561 px: the count of pictures closer than 10 px. Check: 0, or the worst named.
+4. (open) `title-sizes.cjs` at 561: at most two sizes. Check: exit 0.
+5. (open) `small-text.cjs --below 11` at 561 by 900 (set 1824 gave 0): rerun after the set 1830 header lines. Check: exit 0.
+- Queue status: set 1831 written; item 1 next.

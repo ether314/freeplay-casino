@@ -5,5 +5,5 @@ import { BOOST_PAYTABLE, BOOST_SCATTER_PAY } from './slots-math.js';
 export const RETURN = 1.02;
 
 export function mount(root, ctx) {
-  return slots.mount(root, { ...ctx, pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, title: 'GEM RUSH BOOST' });
+  return slots.mount(root, { ...ctx, pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, title: 'GEM RUSH BOOST', returnPct: 102 });
 }

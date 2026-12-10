@@ -2,6 +2,29 @@
 
 The light pool in the middle of the felt on Blackjack, Baccarat, High-Low, Dragon Tiger, Sic Bo, Craps, Three Card Poker and the other table games was a patch of warm grey. It is now the felt's own green under a lamp. Text is as readable as before.
 
+## Games lane: new game Dice Difference and Dice Difference Boost
+
+- Two dice; the difference between them pays and both dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Second Highest and Second Highest Boost
+
+- Four dice; the second highest face pays and the top two dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Even Odd Split and Even Odd Split Boost
+
+- Six dice; the number of even faces pays, lopsided splits most, and the even dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Spread Dice and Spread Dice Boost
+
+- Four dice; the spread from the lowest to the highest face pays and those dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Art lane: the Breaker lobby tile is sharper at 125 percent
+
+The Breaker tile uses a larger copy of its picture at 125 percent screens on desktop and on phones. The 263 and 282 px boxes now read 38 dB or better against the full picture in Chromium (they read 37 dB). The 1x, 1.5x and band copies are unchanged.
+
+## Art lane: the Mines lobby tile is sharper on desktop and at 125 percent
+
+The Mines tile picks a larger copy of its picture at 1x and at 125 and 150 percent screens. Every desktop width now reads 38 dB or better against the full picture in Chromium, where some were 35 to 37 dB. The phone bands and the 2x copy are unchanged.
 ## Art lane: the Plinko and Pachinko backdrop lights sit further back
 
 The soft, out-of-focus lights behind the Plinko and Pachinko boards were still bright enough to read as bubbles over the pegs. They are now dimmer, so the pegs, the ball and the prize slots stand out.
@@ -21,6 +44,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Slots and Slots Boost keep SPIN on screen at 480 to 700 px wide
+
+On a phone or small tablet held upright that is 480 to 700 px wide and 800 to 900 px tall, the slot cabinet is scaled to 80% so the SPIN button sits above the bottom edge (it was 852 to 901 px down, under the screen). The reels, the HUD buttons and the Auto spins control are smaller in that band; their tap targets stay at 44 px, and the HUD labels are set larger so they still read at 11 px or more.
 
 ## UI lane: Rope Knots and Bead String keep their Deal on screen at 360 by 800
 
