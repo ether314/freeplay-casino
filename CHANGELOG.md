@@ -1,6 +1,6 @@
-## UI lane: Mirror Run, Pairing Up, Symmetry Grid and Pick a Box fit a 568 by 320 phone
+## UI lane: Mirror Run, Pairing Up, Symmetry Grid, Pick a Box and Coin Flip fit a 568 by 320 phone
 
-The bet panel and chips of Mirror Run, Pairing Up, Symmetry Grid and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320; Symmetry Grid's message is a little smaller too. Pick a Box and its boost move to the two-column landscape layout (Latin Check's arrangement), so the bet panel sits beside the pick grid. Nothing changes on other screen sizes or in the games themselves.
+The bet panel and chips of Mirror Run, Pairing Up, Symmetry Grid and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320; Symmetry Grid's message is a little smaller too. Pick a Box and its boost move to the two-column landscape layout (Latin Check's arrangement), so the bet panel sits beside the pick grid. Coin Flip and its boost move to the same arrangement, with the Flip button above the fold at 568 by 320. Nothing changes on other screen sizes or in the games themselves.
 
 ## Art lane: lobby gems stay sharp on a phone held sideways
 
