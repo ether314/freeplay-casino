@@ -3,9 +3,9 @@
 
 Each `.mg .mg-stage` backdrop is painted with cover fit into a box 528 css px wide on the desktop (1280 by 800 at 1x) and
 326 css px wide on a 390 px phone (2x). Only the centre of the master is ever shown, so each stage gets two copies cut
-from that same centre crop: a 1x copy at the desktop box (528 wide) and a 2x copy 800 wide with the phone's aspect
-(1.23 overdraw on the phone at 2x, soft but under the cap on the 1056 device-px desktop at 2x).
-Output: assets/bg-<stage>-box-528.webp and assets/bg-<stage>-box-800.webp. Run from the repo root:
+from that same centre crop: a 1x copy at the desktop box (528 wide) and a 2x copy 760 wide with the phone's aspect
+(1.17 overdraw on a 390 phone at 2x and 1.48 on a 320 phone at 2x; the desktop at 2x is soft, under the cap).
+Output: assets/bg-<stage>-box-528.webp and assets/bg-<stage>-box-760.webp. Run from the repo root:
 python3 tools/assets/stage-box-copies.py
 """
 import os
@@ -15,7 +15,7 @@ from PIL import Image
 
 DESK_W = 528
 PHONE_W = 326
-WIDE_2X = 800
+WIDE_2X = 760
 
 # name: (master, desktop box height, phone box height)
 STAGES = {
@@ -42,7 +42,7 @@ def main():
         desk = cover_crop(im, DESK_W, desk_h).resize((DESK_W, desk_h), Image.LANCZOS)
         wide_h = round(WIDE_2X * phone_h / PHONE_W)
         wide = cover_crop(im, PHONE_W, phone_h).resize((WIDE_2X, wide_h), Image.LANCZOS)
-        for img, suffix in ((desk, "528"), (wide, "800")):
+        for img, suffix in ((desk, "528"), (wide, "760")):
             out = os.path.join("assets", f"bg-{name}-box-{suffix}.webp")
             img.save(out, "WEBP", quality=90, method=6)
             print(f"{os.path.basename(out)}: {os.path.getsize(out)} bytes ({img.size[0]} by {img.size[1]}) from {master}")
