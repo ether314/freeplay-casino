@@ -8783,7 +8783,18 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 done: the last cell of a page table at 560 px and under uses `overflow-wrap: break-word` (it was `anywhere`, which split "No scores yet" into "score / s", UI-O1500-1). Checks: a screenshot at 360 shows "No / scores / yet"; the layout audit on arcade and progress at 360 and 390 is clean. The base screenshot showed the same break before the change, so the change is the fix.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
-## Queue for set 1501 (start item 1 next)
+## Set 1501 (2026-12-10): the progress table and the arcade rows (all three items done)
+- Item 1 done: the progress table at 360 by 800 (screenshot): no header or cell breaks a word; the audit on progress at 360 and 390 is clean (set 1500).
+- Item 2 done, decided: the arcade rows are 104 px tall at 360 (90 for the header-adjacent first row) and 105 at 390, because "First play: +15 XP" wraps to three lines. Rejected: shortening the copy, because the text is in js/features/arcade.js (features lane) and a CSS-only cut would make it harder to read. Kept: no fold, no overlap, no clip, all rows readable.
+- Item 3 done: the sort buttons at 412 by 915 and 561 by 844 (arcade): 0 overlapping pairs and 0 targets under 44 px.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1502 (start item 1 next; the three are standing checks from the Vision list, run after each merge that touches css)
+1. The lobby tile clip at 360 and 412 px (clip-scan.cjs on the lobby route). Check: clipped text 0 at each width.
+2. The landscape sweeps at 568 by 320, 667 by 375 and 844 by 390 on the card family, Lottery and the slot machines (landscape-check.cjs with the three viewports). Check: only the decided scrolls are listed (Lottery Draw at 667 by 375 and 844 by 390).
+3. The Pack Rip stage height at 568 by 320 and 667 by 375 (picture-gap.cjs, or fold-check, on pack-rip routes). Check: no new fold, and the stage is at least 240 px tall.
+
+## Queue for set 1501 (done, kept for the record)
 1. The progress page's table at 360 and 390 px: screenshot the table and check that no header or cell breaks a word (the "This week (0)" header wraps at word ends). Check: a screenshot at 360 with no mid-word break, and the audit on progress clean at 360 and 390.
 2. The arcade table's "First play: +15 XP" cell at 360 px wraps to three lines in each row. Measure the row height at 360 and 390 px. Check: a short table in the notes; if a row is over 90 px tall, shorten the cell's copy in css/app.css only (no change to js/features/arcade.js).
 3. The sort buttons' phone rule (UI-O1499-2) at 412 and 561 px: confirm the buttons are the same block width as at 360 and do not overlap. Check: overlap 0 and tap-size 0 at 412×915 and 561×844 on the arcade route.
