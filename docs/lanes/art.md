@@ -15372,6 +15372,16 @@ QUEUE 85 (written 2026-12-10, each item names its check):
 - (c) Standing: `node tools/ui/audit.cjs --ids tidepoolsboost,magicsquareboost,ladderclimbboost,subsetsumboost,lucky5boost --widths 320,390` (the five boosts changed this session). Check: exit 0, recorded here.
 
 NEXT (queue 85, written 2026-12-10): (a) the 2x re-read of the three changed tiles.
+- (a) DONE (2026-12-10), the three changed tiles re-read at 2x on the current tree: Magic Square Boost (the grid clears the BOOSTED pill; the top-left cell is about 3 px right of the pill's edge, tight but not overlapping), Tide Pools Boost (the badge clears the grid), Ladder Climb (six levels of rungs, the marker path on its rungs). No fix reverted.
+- (b) DONE: `badge-overlap.cjs` exit 0 at 390 and 320 px.
+- (c) DONE: `audit.cjs --ids tidepoolsboost,magicsquareboost,ladderclimbboost,subsetsumboost,lucky5boost --widths 320,390` exit 0.
+
+QUEUE 86 (written 2026-12-10, each item names its check). Vision list (from the lane goal, for the boost pictures that are still unread):
+- (a) 2x reads of Mirror Run Boost and Chain Reaction Boost (same pictures as their plain tiles, read in queue 73; the badge is the only thing to check). Check: the badge clears each picture; recorded here.
+- (b) 2x reads of Gear Train Boost and Room Booking Boost (queue 74 read the plain tiles). Check: as (a).
+- (c) Vision: a phone-width (320 px) read of the three tallest pictures (the Dial Spread faces, the Balance Beam, the Bracket tree) to confirm they fit their tiles at 320. Check: each read recorded here; a clipped shape fixed with its check.
+
+NEXT (queue 86, written 2026-12-10): (a) the badge check on Mirror Run Boost and Chain Reaction Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
