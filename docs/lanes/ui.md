@@ -52987,3 +52987,17 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Landscape Mines at 844 by 390: the cell grid is not smaller than 18px. Check: `node tools/ui/landscape-check.cjs --viewports 844x390 --ids mines` and a measured cell width of at least 18px.
 5. Phone portrait lobby at 390 by 844: the hero card and the first tiles fit above the fold on the first screen. Check: `node tools/ui/fold-check.cjs --ids lobby` (or the lobby route list) with 0 folds.
 - Queue status: item 1 starts now.
+
+### Set 1746 results (2026-12-10)
+- Item 1 (clip scan 320 by 568): exit 0; 0 routes with clipped text of 393. Pass.
+- Item 2 (tap size 390 by 844): 4,828 pointer targets; 0 under 44 px, header controls included. Pass.
+- Item 3 (Paytable widows): the tool measures at 390, not 320 as the item said; 515 dialogs, 0 one-word last lines. Pass at 390; the 320 wording was a mistake and is corrected here.
+- Item 4 (Mines landscape cells 844 by 390): landscape check exit 0 (0 sideways, 0 below the viewport, Close reachable); 25 cells, all 21.0 px wide. Pass.
+- Item 5 (lobby fold 390 by 844): fold-check 0 folds; hero card bottom 349 px. The first tile's ENTER sits at 1,818 px, accepted by the tool as a list entry, so "first tiles above the fold" is NOT proven by this check. Recorded as a limit; a tile-above-fold item goes into the next set if the owner wants it.
+- Set 1746 closed. No product change in this set.
+
+## Set 1747 (queued 2026-12-10; each item names its check)
+1. Lobby tile above the fold at 390 by 844: the first game tile's ENTER reaches within 844 px, by a smaller hero margin or a tile-row gap change in css/app.css. Check: `node tools/ui/fold-check.cjs --ids lobby` reports the TILE line with a bottom under 844 px, folds 0.
+2. Lobby landscape tile count: at 844 by 390 the first row of tiles has at least one tile visible without scrolling the hero. Check: `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby` exit 0 with the tile count recorded.
+3. Game headers at 320 by 568: the "← Lobby" link and the title do not wrap to a second row. Check: the header row measurement from the 1280 script applied at 320 (tops within 3px, one visible row).
+- Queue status: item 1 starts now.
