@@ -15282,6 +15282,14 @@ NEXT (queue 78, written 2026-12-10): (a) the 2x reads of Tide Pools' boost, Dial
 - (b) Next: queue 78 (b), the 2x reads of Cycle Count and Round Robin.
 
 NEXT (queue 78 b, written 2026-12-10): the 2x reads of Cycle Count and Round Robin.
+- (b) DONE, no change (2026-12-10), two tiles read at 2x: Cycle Count ("Five tiles in five slots": five tiles on five slots, a dashed loop path), Round Robin ("Five players, ten matches": five players A to E, all ten pairings drawn as arrows). Both match.
+
+QUEUE 79 (written 2026-12-10, each item names its check):
+- (a) 2x reads of Gem Dig ("three gems"), Keno ("80 cells" or "pick") and Scratch Card (copy count of cells). Check: each read recorded here; a count mismatch fixed with its check.
+- (b) 2x reads of Subset Sum's boost and Pick Three of Ten ("Pick three of ten"). Check: as (a).
+- (c) Standing: `node tools/ui/picture-gap.cjs --min 10` after any fix. Check: exit 0.
+
+NEXT (queue 79, written 2026-12-10): (a) the 2x reads of Gem Dig, Keno and Scratch Card.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
