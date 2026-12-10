@@ -51897,3 +51897,5 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Fold-check at 390 by 844 for the board-only games (gemswap, penalty) on chunk 00 to 03, to confirm the set 1610 board measure at phone height. Check: the folds line per chunk.
   5. Text widows at 390 by 844 on the arcade and progress pages (the non-game list pages). Check: `text-widows --ids arcade,progress --widths 390` count in this file.
 - Start: queue item 5 (text widows on the list pages).
+- set 1620 (queue 5 of set 1619): `text-widows --ids arcade,progress --widths 390`: 822 paragraphs and titles measured, 0 one-word last lines.
+- Queue status (set 1620): item 5 done. Next: item 4 (fold-check for gemswap and penalty at 390 by 844 on each chunk, which only covers two routes, so the check is those two routes at that height). Start: that check.
