@@ -53868,4 +53868,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. (open) `overlap.cjs --widths 561,600,700` exit 0 (the band rules touch the same screens).
 5. (open) The 561 by 900 full run is not repeated; its last result (3 folds, set 1820) stands unless item 1 to 4 show a change.
 - Queue status: five items written. Next: item 1.
+## Set 1821 closed: the regression pass after the band fixes
+1. DONE: `fold-check --width 600 --height 900` over 426 routes: 0 folds.
+2. DONE: `fold-check --width 390 --height 844` over 426 routes: 0 folds.
+3. DONE: `fold-check --width 768 --height 1024` over 426 routes: 0 folds.
+4. DONE: `overlap.cjs --widths 561,600,700`: 0 overlaps across 1,278 screens (1,242 with a header).
+5. Not repeated, as written: the 561 by 900 result stands at 3 folds (Gem 3D, Vault Boost, Vault Rush; the cabinet layout, for the art lane).
+- Set 1821 closed. The 561 to 700 band is clean at 600 and 561 except those three cabinet folds, and the phone and tablet widths are unchanged. Next: set 1822, written from a fresh lens: the three cabinet folds need an art-lane decision, so the next lane-owned lens is the Keno and Bingo screens at 561 by 900 with their number grids (grid cell sizes are lane-owned in app.css).
 
