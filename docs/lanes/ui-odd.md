@@ -7362,3 +7362,9 @@ The queue has no unblocked item. Five new items, each with its check:
 5. Lottery at 667 by 375 and 568 by 320 (the one remaining landscape fold): decided scroll; re-check whether the sweeps' trend holds. Check: decision re-recorded with the figure.
 - Next: wait for the next merge; run items 1, 2, 3 and 4.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1414 (2026-12-10): Lottery at 568 by 320, two-column rule tried and rejected
+- Tried: a two-column grid at max-height 330 px (HUD zoom 0.75, draw wrap zoom 0.7, actions zoom 0.8). Draw moved from 661 px to 318 px, inside the fold.
+- Rejected: `tap-size.cjs --width 568 --height 320 --ids lottery` went from 0 targets under 44 px to 33 (32 number balls at 35 by 35, one button at 98 by 37), and `overlap-check` found 2 new pairs (Number 20 and Number 30 against Quick pick). The 0.7 zoom shrinks the balls below the 44 px bar.
+- Decision: revert, keep the Lottery fold as the decided scroll at 568 by 320 (as at 667 and 844). Alternative for later (Vision): a two-column layout without zooming the draw wrap, so the balls keep 44 px.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
