@@ -53367,3 +53367,11 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Item 5 (contrast of the dialogs at 390, lobby and slots): clean. Pass.
 - Checks after the widened rule: focus-return 390 by 844 exit 0 (523 dialogs); audit 390 on slots, dice, lobby clean; dialog-widows 390 exit 0 (523 dialogs, 0 one-word last lines).
 - Set 1769 closed.
+
+## Set 1770 (queued 2026-12-10; each item names its check)
+1. Your numbers title-row Close at 320 by 568 (set 1769 follow-up): Close 75 to 121 px, inside the 288 px dialog and in view. Check: recorded. Done in this set: pass.
+2. Paytable openers on plinko, roulette, baccarat, blackjack and craps: find the real opener label (the selector found none) and measure the Close. Check: each route's Close top inside its dialog box at 390 by 844, recorded.
+3. A two-button footer dialog at 390 by 844 (a confirm dialog) keeps both buttons in view: the title-row rule does not apply to it (it has two buttons). Check: find one such dialog (e.g. the Your numbers' Save, or a game's confirm) and measure its footer top/bottom against 844, recorded.
+4. Lobby top bar at 390 by 844: the "Your numbers" button is at least 44 px tall. Check: `.numbers-btn` height recorded.
+5. The phone title-row Close's contrast on the gold-free dialog title row: `node tools/ui/audit.cjs contrast --dialogs --widths 320 --ids lobby` exit 0.
+- Queue status: item 1 closed; item 2 starts next.
