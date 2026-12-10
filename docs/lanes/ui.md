@@ -53691,3 +53691,9 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 5. DONE: the sound and menu buttons measure 44 by 44 px at 320 by 568.
 - Set 1807 closed. Queue empty. Next: set 1808 from a new lens, written before its first item starts.
 
+## Set 1808: the widths between the checked ones (375, 414 and 412 by 915)
+1. DONE: header overlap at 375 and 414 px over all screens: 0 overlaps across 808 screens with a header (`overlap.cjs --widths 375,414`).
+2. DONE: stage overlap at 375 and 414 px: 0 overlaps across the 28 screens with a stage.
+3. FOUND and FIXED: fold at 412 by 915 (a common Android size): 1 route folds, lottery (Draw bottom 924 px, 9 px over). UI-1808-1 (`css/app.css`, end of file): at phones under 940 px tall in portrait, the lottery's number squares are 44 px (the tap minimum, was 47 px), which takes seven rows about 20 px shorter. Checks: `fold-check --ids lottery` at 412 by 915 and at 390 by 844: 0 folds; `audit --ids lottery --widths 320,390,412` exit 0. At 320 by 568 the lottery folds before and after the change (Draw 1042 px, the known shortest-phone limit), so the rule does not move that screen.
+- Set 1808 closed. Next: set 1809 from a landscape lens (a phone held sideways at 844 by 390 is already in `landscape-check`; the new lens is the tablet portrait width, 768 by 1024, with `fold-check`).
+
