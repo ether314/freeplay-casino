@@ -413,6 +413,54 @@ export const artTileFlip = () => {
   return frame('tileflip', ...out);
 };
 
+export const artMultiplierDuo = () => {
+  // a prize card and a multiplier card side by side: the prize is a gold star, the multiplier reads ×4
+  const out = [
+    el('rect', { x: 52, y: 40, width: 44, height: 64, rx: 7, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2, transform: 'rotate(-8 74 72)' }),
+    el('rect', { x: 104, y: 40, width: 44, height: 64, rx: 7, fill: GOLD, stroke: INK, 'stroke-width': 2, transform: 'rotate(8 126 72)' }),
+    el('circle', { cx: 74, cy: 72, r: 9, fill: PINK, stroke: INK, 'stroke-width': 1.5, transform: 'rotate(-8 74 72)' }),
+  ];
+  const mult = el('text', { x: 126, y: 80, 'text-anchor': 'middle', fill: INK, 'font-size': 18, 'font-weight': 800, transform: 'rotate(8 126 72)' });
+  mult.textContent = '×4';
+  out.push(mult);
+  return frame('multiplierduo', ...out);
+};
+
+export const artVaultKey = () => {
+  // a vault door with six spokes and a hub, and a small key beside it: find the key, then pick a door
+  const C = [96, 76];
+  const out = [el('circle', { cx: C[0], cy: C[1], r: 38, fill: '#3b2a5e', stroke: GOLD, 'stroke-width': 5 })];
+  for (let i = 0; i < 6; i++) {
+    const a = (i * 60 * Math.PI) / 180;
+    out.push(el('line', { x1: C[0], y1: C[1], x2: C[0] + 26 * Math.cos(a), y2: C[1] + 26 * Math.sin(a), stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  }
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 7, fill: GOLD, stroke: INK, 'stroke-width': 1.5 }));
+  out.push(el('circle', { cx: 156, cy: 110, r: 7, fill: 'none', stroke: GOLD, 'stroke-width': 3 }));
+  out.push(el('line', { x1: 163, y1: 110, x2: 180, y2: 110, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  out.push(el('line', { x1: 176, y1: 110, x2: 176, y2: 117, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('vaultkey', ...out);
+};
+
+export const artStarPair = () => {
+  // ten tiles in two rows of five, two of them gold stars (the pair), the rest face down
+  const star = (cx, cy) => {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? 3.2 : 7, a = (i * 36 - 90) * Math.PI / 180;
+      pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+    }
+    return el('polygon', { points: pts.join(' '), fill: INK, stroke: INK, 'stroke-width': 1 });
+  };
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    const x = 32 + (i % 5) * 28, y = 46 + Math.floor(i / 5) * 32;
+    const isStar = i === 1 || i === 7;
+    out.push(el('rect', { x, y, width: 22, height: 26, rx: 5, fill: isStar ? GOLD : '#3b2a5e', stroke: isStar ? INK : GOLD, 'stroke-width': 2 }));
+    if (isStar) out.push(star(x + 11, y + 13));
+  }
+  return frame('starpair', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
