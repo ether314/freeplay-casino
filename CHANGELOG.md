@@ -1,3 +1,7 @@
+## Art lane: the Gem Rush diamond loads 14 KB less on an 820-pixel tablet
+
+On a tablet window about 820 pixels wide at 2x scaling (an iPad Air in portrait), the Gem Rush reel diamond now loads the mid-size picture instead of the largest one: 14 KB less. It stays sharp (45.3 dB of a 41 dB target); nothing about size or layout changed.
+
 ## UI lane: Parking Lot and Stable Match and their boosts fit a 568 by 320 phone
 
 The two new games in the games lane keep their Deal in view on a phone held sideways: Parking Lot's bet panel sits beside its board, and Stable Match's panel, message and board take the smaller size used by Ladder Climb. 390 by 844 and 360 by 800 are unchanged.
