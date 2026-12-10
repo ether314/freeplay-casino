@@ -13,6 +13,10 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
 
+## Art lane: Gem Stack bars are larger on its tile
+
+The Gem Stack tile's three bars are about 1.5 times larger, so they fill the picture. The tile's text and layout are unchanged.
+
 ## Art lane: Dice Race has its own picture
 
 The Dice Race and Dice Race Boost tiles show two dice on a race track with a chequered finish, not the same dice picture as Dice Roll. The tiles' text and layout are unchanged.
