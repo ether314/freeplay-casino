@@ -1,3 +1,7 @@
+## Art lane: the table felt is lit green, not a grey smudge
+
+The light pool in the middle of the felt on Blackjack, Baccarat, High-Low, Dragon Tiger, Sic Bo, Craps, Three Card Poker and the other table games was a patch of warm grey. It is now the felt's own green under a lamp. Text is as readable as before.
+
 ## Art lane: the Plinko and Pachinko backdrop lights sit further back
 
 The soft, out-of-focus lights behind the Plinko and Pachinko boards were still bright enough to read as bubbles over the pegs. They are now dimmer, so the pegs, the ball and the prize slots stand out.
