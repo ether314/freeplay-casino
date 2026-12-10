@@ -413,6 +413,106 @@ export const artTileFlip = () => {
   return frame('tileflip', ...out);
 };
 
+export const artMultiplierDuo = () => {
+  // a prize card and a multiplier card side by side: the prize is a gold star, the multiplier reads ×4
+  const out = [
+    el('rect', { x: 52, y: 40, width: 44, height: 64, rx: 7, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2, transform: 'rotate(-8 74 72)' }),
+    el('rect', { x: 104, y: 40, width: 44, height: 64, rx: 7, fill: GOLD, stroke: INK, 'stroke-width': 2, transform: 'rotate(8 126 72)' }),
+    el('circle', { cx: 74, cy: 72, r: 9, fill: PINK, stroke: INK, 'stroke-width': 1.5, transform: 'rotate(-8 74 72)' }),
+  ];
+  const mult = el('text', { x: 126, y: 80, 'text-anchor': 'middle', fill: INK, 'font-size': 18, 'font-weight': 800, transform: 'rotate(8 126 72)' });
+  mult.textContent = '×4';
+  out.push(mult);
+  return frame('multiplierduo', ...out);
+};
+
+export const artVaultKey = () => {
+  // a vault door with six spokes and a hub, and a small key beside it: find the key, then pick a door
+  const C = [96, 76];
+  const out = [el('circle', { cx: C[0], cy: C[1], r: 38, fill: '#3b2a5e', stroke: GOLD, 'stroke-width': 5 })];
+  for (let i = 0; i < 6; i++) {
+    const a = (i * 60 * Math.PI) / 180;
+    out.push(el('line', { x1: C[0], y1: C[1], x2: C[0] + 26 * Math.cos(a), y2: C[1] + 26 * Math.sin(a), stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  }
+  out.push(el('circle', { cx: C[0], cy: C[1], r: 7, fill: GOLD, stroke: INK, 'stroke-width': 1.5 }));
+  out.push(el('circle', { cx: 156, cy: 110, r: 7, fill: 'none', stroke: GOLD, 'stroke-width': 3 }));
+  out.push(el('line', { x1: 163, y1: 110, x2: 180, y2: 110, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  out.push(el('line', { x1: 176, y1: 110, x2: 176, y2: 117, stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('vaultkey', ...out);
+};
+
+export const artStarPair = () => {
+  // ten tiles in two rows of five, two of them gold stars (the pair), the rest face down
+  const star = (cx, cy) => {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 ? 3.2 : 7, a = (i * 36 - 90) * Math.PI / 180;
+      pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+    }
+    return el('polygon', { points: pts.join(' '), fill: INK, stroke: INK, 'stroke-width': 1 });
+  };
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    const x = 32 + (i % 5) * 28, y = 46 + Math.floor(i / 5) * 32;
+    const isStar = i === 1 || i === 7;
+    out.push(el('rect', { x, y, width: 22, height: 26, rx: 5, fill: isStar ? GOLD : '#3b2a5e', stroke: isStar ? INK : GOLD, 'stroke-width': 2 }));
+    if (isStar) out.push(star(x + 11, y + 13));
+  }
+  return frame('starpair', ...out);
+};
+
+export const artNewHigh = () => {
+  // three dice set the high, and a fourth die waits below in a dashed outline: it is the one that must beat the high
+  const PIPS = { 2: [[-5, -5], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]], 6: [[-5, -5], [5, -5], [-5, 0], [5, 0], [-5, 5], [5, 5]] };
+  const die = (cx, cy, face, fill) => {
+    const out = [el('rect', { x: cx - 15, y: cy - 15, width: 30, height: 30, rx: 6, fill, stroke: INK, 'stroke-width': 2 })];
+    PIPS[face].forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.5, cy: cy + dy * 1.5, r: 2.5, fill: INK })));
+    return out;
+  };
+  const out = [...die(64, 56, 2, TEAL), ...die(100, 50, 5, GOLD), ...die(136, 56, 4, PINK)];
+  out.push(el('rect', { x: 84, y: 102, width: 32, height: 32, rx: 6, fill: 'none', stroke: '#d9c7ff', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+  const q = el('text', { x: 100, y: 124, 'text-anchor': 'middle', fill: '#d9c7ff', 'font-size': 20, 'font-weight': 800 });
+  q.textContent = '?';
+  out.push(q);
+  return frame('newhigh', ...out);
+};
+
+export const artPickThreeOfTen = () => {
+  // ten cells in two rows of five; three are picked and lit green, the rest stay grey
+  const picked = new Set([1, 4, 7]);
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    const x = 36 + (i % 5) * 26, y = 54 + Math.floor(i / 5) * 30;
+    out.push(el('rect', { x, y, width: 20, height: 22, rx: 5, fill: picked.has(i) ? '#22d283' : '#8a8a96', stroke: INK, 'stroke-width': 1.5 }));
+  }
+  return frame('pickthreeoften', ...out);
+};
+
+export const artTriplePick = () => {
+  // three dice all showing the chosen face, a three, with a gold ring marking that face as the pick
+  const PIPS = [[-5, -5], [0, 0], [5, 5]];
+  const die = (cx, cy) => {
+    const out = [el('rect', { x: cx - 16, y: cy - 16, width: 32, height: 32, rx: 6, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2 })];
+    PIPS.forEach(([dx, dy]) => out.push(el('circle', { cx: cx + dx * 1.6, cy: cy + dy * 1.6, r: 2.6, fill: INK })));
+    return out;
+  };
+  const out = [el('circle', { cx: 100, cy: 80, r: 60, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-dasharray': '4 5' })];
+  out.push(...die(66, 76), ...die(100, 76), ...die(134, 76));
+  return frame('triplepick', ...out);
+};
+
+export const artOver14 = () => {
+  // a king and a nine: values total 19, so the pair is over fourteen
+  const card = (x, rot, label, suitFill) => {
+    const r = el('rect', { x, y: 40, width: 56, height: 80, rx: 7, fill: '#fbf6e9', stroke: INK, 'stroke-width': 2, transform: `rotate(${rot} ${x + 28} 80)` });
+    const t = el('text', { x: x + 28, y: 92, 'text-anchor': 'middle', fill: suitFill, 'font-size': 34, 'font-weight': 800, transform: `rotate(${rot} ${x + 28} 80)` });
+    t.textContent = label;
+    return [r, t];
+  };
+  const out = [...card(56, -8, 'K', '#c8102e'), ...card(96, 8, '9', INK)];
+  return frame('over14', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];

@@ -25,6 +25,22 @@ The Cluster Pop and Cluster Pop Boost tiles show a 3×3 grid of gems with the to
 
 The Color Runs and Color Runs Boost tiles show a row of seven gems with a bar under each run of one colour, not a generic grid of cells. The tiles' text and layout are unchanged.
 
+## Art lane: Over Fourteen shows a winning pair
+
+The Over Fourteen and Over Fourteen Boost tiles show a king and a nine, a total of 19, as their text says (they showed a king and an ace). The tiles' text and layout are unchanged.
+
+## Art lane: Pick Three of Ten and Triple Pick show what their text says
+
+The Pick Three of Ten tiles show ten cells with three picked, and the Triple Pick tiles show three dice on one face. The tiles' text and layout are unchanged.
+
+## Art lane: New High shows a fourth die
+
+The New High and New High Boost tiles show three dice and a dashed fourth die waiting to be drawn, as their text says. The tiles' text and layout are unchanged.
+
+## Art lane: Multiplier Duo, Vault Key and Star Pair show their own pictures
+
+The Multiplier Duo, Vault Key and Star Pair tiles (and their boosts) show a prize card and a multiplier card, a vault door with a key, and ten tiles with two stars, as their text says, instead of the shared six-box grid. The tiles' text and layout are unchanged.
+
 ## Art lane: Tile Flip shows eight tiles
 
 The Tile Flip and Tile Flip Boost tiles show eight tiles, three of them flipped, as the tile's text says. The tiles' text and layout are unchanged.
