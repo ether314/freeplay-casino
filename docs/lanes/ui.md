@@ -53577,3 +53577,8 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. DONE: `arcade-hud.cjs --widths 320,390` reports ok on all 10 arcade rows (strike, whack, catch, dig, echo, lockpick, memory, reaction, stack, strike at 390) and "no overflow or null text on 9 arcade routes". Exit 0. No change.
 - Set 1795 closed: one check, passed. The arcade stat boxes have no visible defect at phone width. Next: set 1796 needs a change, not a read. Candidate from the Vision list to start: none of the lobby or arcade checks has produced a fix in eight sets, so the Vision list needs a new source (a player's first-visit path at 390 px, from the lobby's first tile to a finished first round). Write the path's steps with a check for each before the first step starts.
 
+## Set 1796: a first visit at 390 px, lobby tile to the main action
+1. DONE: the first tile (Gem Rush) opens `#/slots` at 390 by 844. The reels, the rule line, Turbo and Auto spins, the balance and win figures, and SPIN are all in view, and nothing scrolls sideways (`firstvisit.cjs`, `firstvisit390.png`, read by eye). The SPIN button's bottom edge is above the fold. No change.
+- Probe note: the probe's first action match was "Auto spins", not SPIN; the screenshot is what settles the main action. Recorded so the next run does not repeat the mistake.
+- Set 1796 closed: one first-visit path, passed. Next: set 1797 walks the same path from the second lobby tile at 390 (the next one after Gem Rush in the grid) and reads its main action by name, not by the first regex match.
+
