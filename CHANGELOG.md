@@ -2,6 +2,28 @@
 
 The nine small pack pictures beside the pack on Pack Rip were 200 px files (9 to 13 KB each, 95 KB together, more than half of the page) drawn 18 px wide, and they read soft on a 2x or 3x screen. Each set's pack now has 24, 48 and 72 px copies, and a phone or laptop takes the one for its screen density (the 200 px copy stays for the densest screens). The chips look sharper, and the page loads 89 KB on a 1x screen (was 171), 116 KB at 2x and 152 KB at 3x. A new check, `python3 tools/assets/packrip-thumbs.py --check`, keeps every copy at 42 dB or better against the full picture, and is part of `tools/lane/art-checks.sh`.
 
+## UI lane: Bingo's card keeps 44px cells on a short landscape phone
+
+On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), Bingo puts its card on the left and the caller and Call button on the right, as the tablet band does, and its cells stay 44px square. Call moves up from 882px to 493px. It is still below the fold at this size; the rest of the stack is recorded in the lane notes.
+## Art lane: the Gem Breaker lobby tile on a 125 percent desktop is cut to its box
+
+On a desktop screen set to 125 percent, the Gem Breaker tile now uses a copy cut to its own shape (494 pixels wide) instead of a copy about 2.4 times its box. The picture reads the same (42.5 dB or better at the desktop tile sizes). Phones keep their own copy, so nothing changes there.
+
+## Art lane: the Mines lobby tile's 2x copy is cut to its own box
+
+On a double-density screen the Mines lobby tile now uses a 784 pixel copy cut to the tile's shape, instead of a copy up to 2.1 times its box. The picture is the same. The 1x screens keep their previous copy.
+
+## UI lane: the gem and coin games' Launch and Drop fit on a short landscape phone
+
+On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), Gem Breaker, Gem Stack and Coin Pusher put the board or pusher on the left and the controls on the right, as the tablet band does. Launch and Drop now sit above the fold (they were at 822 to 870px), and Marble Race's Start race sits at 402px, down from 924px.
+
+## UI lane: the card games' Deal fits on a short landscape phone
+
+On a short landscape phone (480 to 700px wide, 330px tall or shorter, such as 568 by 320), the card games' bet panel sits beside the board, as it does on a tablet, and their titles stay on one line. Deal now sits above the fold on all 18 card games (Bridge Hands, Domino Links, Elevator Stops, Lantern Row, Rope Knots, Seating Chart, Tile Spiral, Weighing Scale and the Boost versions, plus Bead String, Scratch and Scratch Boost). Crash, Dice Race, Suit Hunt and Stack Sort keep their layout.
+
+## Games lane: new game Pairing Dice and Pairing Dice Boost
+
+- Six dice pair up by face; the number of pairs pays and the paired dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: Plinko and Pachinko get soft, glowing lights behind the pegs instead of flat bubbles
 
 The night backdrop of Plinko, Pachinko and their two lobby tiles had sixteen big flat pastel circles that looked like soap bubbles and hid the gold pegs. They are soft, dimmer, coloured lamps with a brighter rim now, like out-of-focus lights, so the pegs and the ball read clearly. The pictures are 4 percent smaller to load too.
