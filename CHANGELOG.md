@@ -1,3 +1,7 @@
+## Games lane: new game Gap Dice and Gap Dice Boost
+
+- Four dice put in order; the biggest gap between neighbors pays and the dice beside it are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Sum Edge and Sum Edge Boost
 
 - Three dice; the sum pays by how far it is from the middle. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
