@@ -15835,7 +15835,22 @@ QUEUE 126 (written 2026-12-10, each item names its check):
 - (b) Find the route ids for the four-coin row (`grep -n "artQuadHeads" js/main.js`) and run `node tools/ui/audit.cjs --ids <ids> --widths 320,390` (exit 0) after any change to (a).
 - (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
 
-NEXT (queue 126, written 2026-12-10): (a) measure the coin boxes in each coin-only row with tile-boxes.cjs.
+- (a) DONE (2026-12-10). Coin-only rows, `tile-boxes.cjs` at 390 px, `SEL="img.sym"` (boxes in order left to right):
+  | tile (lobby) | coin boxes (px) | drawn px² each (0.544 × w²) | result |
+  |---|---|---|---|
+  | Double Heads (and Boost) | 92, 92 | 4,604 each | equal |
+  | Quad Heads (and Boost) | 64, 64, 64, 64 | 2,227 each | equal |
+  | Triple Heads / Majority Coins / Pick a Coin / Coin Match Three (and Boosts) | 92, 112, 92 | 4,604 / 6,822 / 4,604 | centre +28% over the row mean |
+  Decision: the three-coin rows keep the larger centre coin, the same focal-centre choice recorded for Bell Bonus (queue 91 notes). The centre coin is the one the player's eye lands on in a row of three, and the sides already match each other. Recorded as an exception to the 15% row rule for a deliberate centre; any other row over 15% still gets fixed.
+- (b) Not run: no picture change, so no audit needed.
+- (c) Standing: badge check unchanged (`--gap 0` same three boxes).
+
+QUEUE 127 (written 2026-12-10, each item names its check):
+- (a) Write the focal-centre exception into the row rule in these notes (the "Decision" lines above and the queue 124 decision, one sentence in the Rules block). Check: the rule line names the exception and the rows it covers.
+- (b) Card-only rows: Suit Pair, Colour Pair, Five Card, Red Dog, Same Colour, Rising, Twin, Both Low, Both High, Double Ace, Flush Three and the other `miniCard` rows. Cards share one CSS frame, so each card's box should be the same size within a row. Measure `tile-boxes.cjs` with `SEL=".mini-card"` for a sample of six rows (two cards, three cards). Check: a table in these notes; a row with unequal cards is fixed with the existing `miniCard` style hook (`sym`'s style param pattern, on the wrapper) and re-measured.
+- (c) Standing: `badge-overlap.cjs --width 390 --gap 0` after each picture change; the list stays the same or shorter.
+
+NEXT (queue 127, written 2026-12-10): (a) add the focal-centre exception to the row rule.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
