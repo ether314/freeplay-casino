@@ -52397,3 +52397,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Sloth at 320 by 568 at the real bottom (`shots --ids sloth --widths 320 --height 568 --scroll end`), read by eye, and the reel window checked against UI-1680c (parked; read only).
 5. Landscape top bar on Dice (844 by 390, the bar and the bet row): `shots --ids dice --widths 844 --height 390 --scroll 300`, read by eye: nothing over the top bar.
 - Queue status (set 1692): none done. Start: item 1.
+- set 1692 item 1 (Pack Rip at 390 by 844 at the real bottom): screenshot taken (packrip-390-s1040); not read in this set. Carried into set 1693 item 2.
+- set 1692 item 2 (Dragon Tiger at 390 by 664 at the real bottom): screenshot taken (dragontiger-390-s933); not read in this set. Carried into set 1693 item 2.
+- set 1692 item 3 (Plinko Boost overlap at 320 by 568 after the top-bar change): 0 pairs. Pass.
+- set 1692 item 4 (Sloth at 320 by 568 at the real bottom, read by eye): the balance, win, SPIN, total bet, the hint and the footer in view, clear of the top bar. Pass; the reel window (UI-1680c) was not changed.
+- set 1692 item 5 (Dice at 844 by 390, scroll 300, read by eye): FINDING. The Roll bet dock sits over the Win chance and the stat strip: "MULTIPLIER" and "PROFIT ON WIN" figures are partly hidden under the purple bet panel, and the top bar is clear. The overlap tool does not see it (text under a panel, not a control pair). No dice sticky rule exists (grep for sticky with dice finds none), so the cause is the landscape grid of the dice panel, not a dock rule. Not fixed in this set: the rule is not yet found.
+
+## Set 1693 (written when set 1692 closed; each item names its check)
+1. Find the cause of the Dice landscape overlap (844 by 390, scroll 300): read the dice landscape rules in css/app.css (the `orientation: landscape` blocks around lines 452 to 466 and any `.game.dice` rule with `max-height: 430px`), and the element boxes by eye in the screenshot. The fix is the smallest rule that puts the bet panel below the stat strip (or the strip above it) at 844 by 390 and 667 by 375. Check: `shots --ids dice --widths 844 --height 390 --scroll 300` read by eye, and `landscape-check --viewports 844x390 --ids dice,diceboost` (0 sideways, 0 main action below).
+2. Read the Pack Rip (390 by 844) and Dragon Tiger (390 by 664) end-of-page screenshots from set 1692 (packrip-390-s1040, dragontiger-390-s933): record what is seen.
+3. The same landscape screen for the other dice-family routes (`diceboost`, `dicerace`): `shots --widths 844 --height 390 --scroll 300`, read by eye; the same rule must cover them if they share the layout.
+4. Vision: the set 1692 item 5 finding suggests more landscape screens hide stat text under the bet panel. Write the list of routes with a stat strip (`grep -l "MULTIPLIER\|WIN CHANCE" js/games/*.js`) and check each at 844 by 390 at scroll 300, read by eye; record the count.
+5. Record each fix in CHANGELOG (UI lane) and close the dice finding in set 1692's notes.
+- Queue status (set 1693): none done. Start: item 1.
