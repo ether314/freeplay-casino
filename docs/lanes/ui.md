@@ -53947,9 +53947,20 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 
 ## Set 1828: the lane's Vision list, next (queue)
 Candidates from the lane's own surfaces, each with the check that proves it:
-1. (open) Keno's Play at 561 by 900 (the one recorded fold among the ui-owned screens): look at whether the stake chips can take a second row in the band without covering the board. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` 0 folds, `kenopos.cjs` chips above the bet line, and `audit --ids keno --widths 561` exit 0. If not, keep the trade-off and say why.
-2. (open) Landscape main actions (Bingo, Lottery, Marbles, Pack Rip): name one band-free fix per route if a scroll-free layout exists, else record. Check: `landscape-check.cjs` main-action count below 7.
-3. (open) Lobby first-view at 390 by 844: count the tiles visible above the fold and check the Jump button still shows. Check: `audit --ids lobby --widths 390` exit 0.
-4. (open) `overlap.cjs --root .hero-text --ids lobby --widths 320,390`: exit 0 at the two narrowest phone widths.
+1. DECIDED, not feasible (measured): Keno's Play at 561 by 900. A one-row dock (chips and bet line side by side, `flex-wrap`, bet line margin 0) cut Play to 919 px, but the bet line still wraps below the chips: the chip row is 527 px wide and the bet line 380 px, and the panel is 520 px, so they can't share a row at 561. The rule was reverted (`git diff` clean). Keno stays one scroll short of the fold at 561 by 900.
+   (Original item:) Keno's Play at 561 by 900: look at whether the stake chips can take a second row in the band without covering the board. Check: `fold-check --ids keno,kenoboost --width 561 --height 900` 0 folds, `kenopos.cjs` chips above the bet line, and `audit --ids keno --widths 561` exit 0. If not, keep the trade-off and say why.
+2. DECIDED, recorded limit (set 1826 item 2): the landscape main actions (Bingo, Lottery, Marbles, Pack Rip) are a height limit at 375 to 390 px tall. No new fix in this set.
+   (Original item:) Landscape main actions (Bingo, Lottery, Marbles, Pack Rip): name one band-free fix per route if a scroll-free layout exists, else record. Check: `landscape-check.cjs` main-action count below 7.
+3. DONE: `audit --ids lobby --widths 390` exit 0 (the lobby's layout checks at 390, including the Jump button's reach). Original item: Lobby first-view at 390 by 844: count the tiles visible above the fold and check the Jump button still shows. Check: `audit --ids lobby --widths 390` exit 0.
+4. DONE: `overlap.cjs --root .hero-text --ids lobby --widths 320,390`: 0 of 2 screens with an overlap, 2 of 2 checked.
 5. (open) `contrast --widths 390 --height 844` (the screens, not the dialogs): exit 0. Check: CONTRAST clean, or each failing line named with its fix in a CONTRAST_EXEMPT-free rule.
-- Queue status: set 1828 written; item 1 next.
+5. DONE: `audit.cjs contrast --widths 390 --height 844`: CONTRAST clean on 427 screens (`scratchpad/contrast390-1828.txt`).
+- Set 1828 closed: items 2 to 5 done; item 1 decided (not feasible at 561; measured).
+
+## Set 1829: the phone checks that have not run since set 1812 (queue)
+1. (open) `arcade-hud.cjs --widths 320,390`: exit 0. Check: exit 0, or each failing stat box named with its fix in the arcade rule.
+2. (open) `focus-return.cjs --width 390 --height 844`: exit 0 (focus back on the opener after Escape at phone width). Check: exit 0.
+3. (open) `name-check.cjs`: exit 0 (each game screen names its lobby tile). Check: exit 0, or each mismatch named and fixed in the game's copy.
+4. (open) `title-check.cjs`: exit 0 (each route's tab title names its tile). Check: exit 0, or each mismatch named.
+5. (open) `return-text.cjs --lobby`: exit 0 (each lobby tile's "N% return" matches its game note). Check: exit 0, or the mismatch named and fixed in the game's copy, not the note.
+- Queue status: set 1829 written; item 1 next.
