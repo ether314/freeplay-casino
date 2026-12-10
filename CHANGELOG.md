@@ -1,3 +1,7 @@
+## UI lane: Cycle Count and Baccarat fit a phone held sideways at 667 by 375, and Tower Moves fits at 568 by 320
+
+Cycle Count and Baccarat now use their sideways layout at this height too, so their Deal and bet buttons stay on screen. Baccarat's bet buttons are a little larger. Tower Moves and its boost are laid out like Link Up: the board sits on the left, the bet panel at the top of the right column, and Deal and the Calm or Wild buttons fit on the screen.
+
 ## UI lane: Deal and the Calm or Wild buttons on Link Up and its boost are on screen at 568 by 320
 
 The message moves under the board's right-hand bet panel, and the Calm or Wild row sits under the board, so Deal and both buttons fit on a phone held sideways. The picture is drawn a little smaller in that size.

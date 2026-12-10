@@ -6259,3 +6259,19 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - The bet tools are drawn small on every game with a bet line at this height, because each game's zoom (0.6 to 0.9) scales the 44 CSS px they are given. Record only: the fix is per-game zoom or a layout change (games lane), see the parked item in Blocked.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the queue is empty. The next session starts from the Vision list and the parked Blocked item.
+
+## Set 1309 (2026-12-10): Cycle Count and Baccarat at 667 by 375; Tower Moves at 568 by 320
+- Full 667 by 375 run (new size in the lane's checks): 19 below before this set (cyclecount and boost at 425 px, baccarat and boost at 438 px, plus the stage and game routes listed in the notes). Cause: the Cycle Count and Baccarat landscape rules were in the max-height 330 px band, so at 375 px they ran the default layout.
+- Rule change: the Cycle Count layout (UI-O1270-1), its bet panel zoom (UI-O1287-1) and the Baccarat layout (UI-O1274-1) widened from 330 px to 380 px high. Measured at 568 by 320 too: unchanged (both bands cover 320 px).
+- Two regressions found at 667 px and fixed in the same set: Baccarat's bet panel had automatic side margins (its grid could not stretch it, 559 px wide, so the bet line ran 154 px off the screen), so margin 0 and min-width 0; and the chips and bet line sat side by side, so the panel is a column in this band and the bet line is at 90%. Its bet tools were then 40 px, so they are 49 CSS px (44 drawn px), which keeps the 44 px tap size.
+- Tower Moves and boost (new in d16de3bc, games lane): below the fold at 568 by 320 (Deal at 432 and 449 px). UI-O1309-1: the Link Up layout (UI-O1305-2) with its class names; the message at 85% so it ends at 305 px.
+- Checks after the change: full 568 by 320: 20 below, the same 20 as set 1301 (Tower Moves cleared, none new, sideways 0). Full 667 by 375: 15 below (from 19), sideways 0. `landscape-check --ids cyclecount,cyclecountboost,baccarat,baccaratboost` at both sizes: 0 below, sideways 0. `landscape-check --ids towermoves,towermovesboost` at both sizes: 0 below, sideways 0. `tapsize.cjs` on the Baccarat and Cycle Count routes: tools 44 px on Baccarat; Cycle Count's tools 40 px and chips 38 to 40 px (the recorded exceptions in set 1291).
+- Finding, not from this set (found by the 667 audit, pre-existing, also on dice and slots): at portrait 667 by 844 the top bar (`.topbar`) wraps to 107 px tall and the sound button drops to a second row (`audit.cjs --widths 667`, topbar finding). At 667 by 375 the top bar fits on one row. This is the next item.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1310 (three items, each with its check; start item 1 next)
+1. Top bar at portrait 561 to 700 px wide: `node tools/ui/audit.cjs --widths 580,640,667 --ids dice,slots,towermoves` exits 0 (the sound button stays in the first row). Fix in `css/app.css` (the topbar rules), checked by measuring the children with the top-bar probe.
+2. Top bar at 1024 px wide: the same audit at `--widths 1024` (no regression at the width the audit already checks).
+3. Full 568 by 320 and 667 by 375 landscape checks after item 1: 20 and 15 below, sideways 0.
+
+- Next: item 1 of set 1310.
