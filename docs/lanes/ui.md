@@ -52078,3 +52078,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1667 item 4 (the GAP measure): `fold-check` measured the gap to the previous DOM sibling of the stage, so a reordered screen measured from the header (dice 148 px and sixsymbols 176 px, both GAP). It now measures to the nearest visible element above the stage by position (the lowest bottom at or above the stage's top). Result: dice and sixsymbols at 533 by 768 GAP 0, folds 0; keno, mines, packrip, arcade at 390 by 844: GAP 0, folds 0. Note for the census: earlier GAP counts (sets 1656 and onward) used the DOM measure; on the screens that are not reordered the two agree, so their counts stand.
 - set 1667 item 5 (dice screenshot after the rebase): the audit's shot at 533 is 844 px tall, above the reorder's 800 px limit, so the original layout is shown (board, then the stats, then the chips and bet at the bottom, with Roll at about 835 px, in view at 844). The reordered layout was read by eye in sets 1666 and 1667 at 768 px tall. Correct for this size: unchanged.
 - Queue status (set 1667): all five items done. The queue is empty; next: five new items (set 1668). UI-1656 stays in Blocked for the other bet-panel games whose markup is not yet checked at heights up to 800 px (headsred, rps, threecard, twodice: 0 folds already at 533 by 768, so they need no change).
+- Queue (set 1668, new; each names its check):
+  1. Dice and Six Symbols at 390 by 664 and 320 by 568 on main after the rebase: `fold-check` folds 0 and GAP 0, written here.
+  2. The four other bet-panel games (headsred, rps, threecard, twodice) at 390 by 664 and 320 by 568: folds counted; any fold is recorded in Blocked with the same evidence, not changed.
+  3. The 20 newest routes at 390 by 844: `fold-check --ids <new>` GAP count with the position measure, written here (expected 0).
+  4. Pack Rip at 390 by 664: the Rip button's bottom and the sticky row, `fold-check --ids packrip --width 390 --height 664`, written here.
+  5. Lobby at 390 by 664: the TILE and hero lines after main's changes, written here.
+- Start: queue item 1 (dice and sixsymbols at 390 by 664 and 320 by 568 on main).
