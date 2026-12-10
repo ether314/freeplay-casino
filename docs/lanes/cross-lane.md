@@ -1075,3 +1075,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-10: lane ui-odd changed css/dice.css line 67 (the phone block's height limit, 900 to 940 px) so Dice and Dice Boost fit 412 by 915 (fold-check 0; audit clean). Games-lane selectors unchanged; see set 1361 in docs/lanes/ui-odd.md.
 
 - 2026-12-10 art lane: js/main.js, two entries only (walk and walk-boost): art: gameArt.artRandomWalk in place of lobby.artLadder; js/games/new-game-art.js: a new artRandomWalk (a number line with three steps), inserted before artOrbitMatch (art lane queue 16). Layout audit clean on both at 320 and 390.
+
+- 2026-12-10 art lane: js/main.js, two entries only (ladder and ladder-boost): art: gameArt.artLadderRungs in place of lobby.artLadder; js/games/new-game-art.js: a new artLadderRungs (a ladder with five rungs), inserted before artOrbitMatch (art lane queue 17 b). Layout audit clean on both at 320 and 390.

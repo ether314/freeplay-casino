@@ -596,6 +596,19 @@ export const artRandomWalk = () => {
   return frame('walk', ...out);
 };
 
+export const artLadderRungs = () => {
+  // a ladder with five rungs, a figure marker on the third rung, the climb still to come above it
+  const out = [];
+  out.push(el('line', { x1: 74, y1: 30, x2: 74, y2: 124, stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round' }));
+  out.push(el('line', { x1: 126, y1: 30, x2: 126, y2: 124, stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round' }));
+  for (let i = 0; i < 5; i++) {
+    const y = 116 - i * 18;
+    out.push(el('line', { x1: 74, y1: y, x2: 126, y2: y, stroke: i === 2 ? PINK : '#d9c7ff', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  }
+  out.push(el('circle', { cx: 100, cy: 80, r: 7, fill: TEAL, stroke: INK, 'stroke-width': 2 }));
+  return frame('ladder', ...out);
+};
+
 export const artOrbitMatch = () => {
   // two rings of symbols: the outer ring is fixed, the inner ring has turned so that one symbol lines up with a match
   const C = [100, 76];
