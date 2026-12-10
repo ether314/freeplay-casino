@@ -52441,3 +52441,13 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1695 item 1 (Dice Run, the set 1693 shot): still NOT read; open.
 - set 1695 item 3: not needed (nothing hidden for good).
 - Queue status (set 1695): items 2 and 4 done; item 1 open (read dicerun-844-s300.png); item 3 not needed; item 5 closes sets 1694 and 1695 (done by this entry).
+- set 1695 item 1 (Dice Run at 844 by 390, read by eye): the bet row, chips and Roll in view below the top bar; the message scrolled under the bar as intended. Pass.
+- Set 1695 closed: items 1, 2 and 4 pass; item 3 not needed.
+
+## Set 1696 (written when set 1695 closed; each item names its check)
+1. Landscape 667 by 375 (the other short landscape size) for the same three dock routes: `shots --ids dice,mines,multiplierduo --widths 667 --height 375 --scroll 300`, read by eye: no stat or control hidden for good.
+2. Dice Race and Dice Run at 667 by 375, same method, read by eye.
+3. `landscape-check --viewports 667x375 --ids dice,mines,multiplierduo,dicerun,dicerace`: 0 sideways, 0 main action below.
+4. Phone portrait 320 by 568 for Mines at the real bottom (`--scroll end`), read by eye: the dock is visible with Start.
+5. Record each route's result in the notes; no change without a stat or control hidden for good.
+- Queue status (set 1696): none done. Start: item 1.
