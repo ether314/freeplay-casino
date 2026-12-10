@@ -53054,3 +53054,27 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Arcade stat boxes at 320 by 568: the nine arcade HUDs have no clipped value. Check: `node tools/ui/arcade-hud.cjs --widths 320` exit 0.
 5. Phone held sideways on the lobby at 568 by 320: the top bar fits in one or two rows without a sideways scroll. Check: `node tools/ui/landscape-check.cjs --viewports 568x320 --ids lobby` exit 0.
 - Queue status: item 1 starts next.
+
+### Set 1751 results (2026-12-10)
+- Usage: weekly figure: not visible; five-hour figure: not visible (this session cannot read the usage display, so it does not stop on a guess).
+- Item 1 (lobby hero left edges at 1280 by 800): eyebrow, heading and copy all start at 172 px. Pass.
+- Item 2 (title sizes at 390): exit 0; 26px on 365 routes, 22.4px on 9 arcade routes. The checker listed plinko as untitled; a longer wait shows plinko's h1 "Plinko" at 26px, so that was a load-timing artifact of the tool, recorded here, not a layout fault. Pass.
+- Item 3 (lobby contrast at 1280; art wrappers): contrast clean; 120 decorative art wrappers carry aria-hidden. Pass.
+- Item 4 (arcade stat boxes at 320): no overflow or "null" on 9 routes. Pass.
+- Item 5 (lobby landscape at 568 by 320): sideways 0, main action below 0, first tile top 282 px. Pass.
+- Set 1751 closed. The tool's load-timing note for title-sizes (plinko) is a candidate for a tool fix: the wait should be 1500 ms for the phone run. Recorded as a Vision item below.
+
+## Set 1752 (queued 2026-12-10; each item names its check)
+1. title-sizes.cjs: raise the default wait to 1500 ms (the plinko result above) and say so in the tool's header. Check: `node tools/ui/title-sizes.cjs --widths 390` lists no plinko among the untitled routes.
+2. Lobby at 390 by 844: the search row's input keeps 44px height. Check: `node tools/ui/tap-size.cjs --width 390 --height 844 --ids lobby` (the search input is among the targets) with 0 under 44px.
+3. Game headers at 390 by 844: the "← Lobby" link keeps 44px height. Check: `node tools/ui/tap-size.cjs --width 390 --height 844 --ids dice,keno,roulette` with 0 under 44px.
+4. Lobby at 1280 by 800: the top bar's balance chip does not wrap. Check: `node tools/ui/overlap-check.cjs --width 1280 --height 800 --ids lobby` exit 0 and the chip height measured at 1 line.
+5. Mines at 390 by 844: the readout and the first grid row are both visible without scrolling. Check: `node tools/ui/fold-check.cjs --ids mines` folds 0.
+- Queue status: item 1 starts now.
+
+### Manager request (2026-12-10, session 013AwwL9KPXrxjdV225NLmXW): card bet-line restack at 568 by 320
+- Target: the Bridge Hands family (Bridge Hands, Bridge Hands Boost, and the Lantern Row and Rope Knots card template the same panel drives), Deal below the fold at 568 by 320.
+- Measured before (set 1752 check, css/bridgehands.css landscape band, the page as shipped): `.bj-panel` top 194, height 214; chips row 44 px; `.bet-line` 164 px tall in a 259 px column (amount 244 to 280, tools 292 to 336, Deal 348 to 408).
+- Tried (this request, not committed): a two-column grid for `.bet-line`: label and amount in column 1, tools in column 2, Deal spanning both columns. Result: `.bet-line` 110 px; Deal 294 to 354, 34 px below the fold. Saves 54 px, leaves 34 px. Same evidence as the earlier parked attempts (sets 1415 and 1420): zooming the panel drops chips to 33 px.
+- Decision: parked, not shipped. A partial restack would move the Deal but not into view, and making the Deal 44 px would still leave it about 18 px below the fold. The fit needs the chips and the Deal in different rows of the panel, a markup change in the games lane's template, not a CSS-only restack. This is the third failed attempt on this item (the two zoom attempts in set 1415 and 1420 plus this one), so the rule parks it.
+- The manager's fallback is taken: the next Vision item. Cross-lane log: no change made, so no line in `docs/lanes/cross-lane.md`.
