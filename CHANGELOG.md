@@ -1,3 +1,7 @@
+## UI lane: Slide Puzzle and its boost fit a phone held sideways at 568 by 320
+
+The board sits on the left and the bet panel on the right, with the message under it, so Deal and the Calm or Wild buttons are on the screen.
+
 ## UI lane: Nim Heaps and Pancake Sort, with their boosts, fit a phone held sideways at 568 by 320
 
 The board sits on the left and the bet panel on the right, with the message under it, so Deal and the Calm or Wild buttons are on the screen.
