@@ -911,6 +911,43 @@ def sand_props(c, rng, fit):
     return props
 
 
+def wood_props(c, rng, fit):
+    """Gloomwood's props: glowing mushrooms, small lanterns, fireflies and, from Epic, thin rings of firefly light."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.3, z)))
+        s = rng.uniform(0.6, 1.25)
+        if i % 3 == 0:  # a glowing mushroom: a pale stalk under a flat glowing cap
+            hue = rng.choice((170, 185, 300, 330))
+            props.append(ell("stalk", P, (0.025 * s, 0.025 * s, 0.07 * s), principled("stalk", hsl(50, 0.2, 0.86), rough=0.6), seg=10, rings=8))
+            props.append(ell("cap", P + Vector((0, 0, 0.075 * s)), (0.1 * s, 0.1 * s, 0.055 * s), principled("cap", hsl(hue, 0.7, 0.6), rough=0.4, emit=hsl(hue, 0.9, 0.6), estr=1.6), seg=14, rings=10))
+        elif i % 3 == 1:  # a small lantern: a warm glowing body under a dark cap
+            r = 0.075 * s
+            props.append(ell("lantern", P, (r, r, r * 1.25), emissive("lant", hsl(rng.uniform(32, 44), 1.0, 0.62), 6.0), seg=12, rings=8))
+            props.append(ell("lantcap", P + Vector((0, 0, r * 1.3)), (r * 0.9, r * 0.9, r * 0.35), principled("lcap", hsl(30, 0.3, 0.12), rough=0.5, metal=0.6), seg=12, rings=8))
+        else:  # a gold-green spark
+            props.append(star_mesh("spark4", P, 0.2 * s, 0.05 * s, 0.025, emissive("spk", hsl(rng.uniform(60, 80), 1.0, 0.7), 8.0), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    for i in range(22 + c["rarity"] * 8):  # fireflies
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.2, z1 + 0.8)))
+        r = rng.uniform(0.016, 0.045)
+        props.append(ell("firefly", P, (r, r, r), emissive("ff", hsl(rng.uniform(58, 82), 1.0, 0.68), 14.0), seg=8, rings=6))
+    if c["rarity"] >= 3:  # one ring of firefly light, two from Mythic (the second violet)
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.026, major_segments=96, minor_segments=8, location=(0, 0, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.8, 1)
+            ob.data.materials.append(emissive("ring", hsl(70 + 190 * k, 0.9, 0.66), 5.5))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -927,6 +964,8 @@ def spawn_props(c, rng, fit):
         return gear_props(c, rng, fit)
     if c.get("set") == "sandmere":
         return sand_props(c, rng, fit)
+    if c.get("set") == "gloomwood":
+        return wood_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit

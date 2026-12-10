@@ -48,11 +48,13 @@
 .pr-rack[data-n='5'], .pr-rack[data-n='6'] { --sw: 46px; }
 .pr-rack[data-n='5'] .pr-rackcol, .pr-rack[data-n='6'] .pr-rackcol { gap: 6px; }
 .pr-rack[data-n='5'] .pr-chipimg, .pr-rack[data-n='6'] .pr-chipimg { width: 30px; }
-/* seven or eight sets: four chips a column (the left one holds four, the right three or four). The picture shrinks to 24 px and the code sits under it, so four fit the 268 px stage at 390 wide; on the shortest stage (232 px at 320 wide) the picture is dropped and the chip is the code alone, 44 px tall */
-.pr-rack[data-n='7'], .pr-rack[data-n='8'] { --sw: 46px; }
+/* seven to ten sets: four to five chips a column (the left one holds the extra when the count is odd). The picture shrinks (24 px for seven or eight, 18 px for nine or ten) and the code sits under it, so they fit the 268 px stage at 390 wide; on the shortest stage (232 px at 320 wide) the picture is dropped and the chip is the code alone, 44 px tall, so five fit exactly */
+.pr-rack[data-n='7'], .pr-rack[data-n='8'], .pr-rack[data-n='9'], .pr-rack[data-n='10'] { --sw: 46px; }
 .pr-rack[data-n='7'] .pr-rackcol, .pr-rack[data-n='8'] .pr-rackcol { gap: 4px; }
+.pr-rack[data-n='9'] .pr-rackcol, .pr-rack[data-n='10'] .pr-rackcol { gap: 3px; }
 .pr-rack[data-n='7'] .pr-chipimg, .pr-rack[data-n='8'] .pr-chipimg { width: 24px; }
-@media (max-width: 340px) { .pr-rack[data-n='7'] .pr-chipimg, .pr-rack[data-n='8'] .pr-chipimg { display: none; } .pr-rack[data-n='7'] .pr-setchip, .pr-rack[data-n='8'] .pr-setchip { min-height: 44px; justify-content: center; } }
+.pr-rack[data-n='9'] .pr-chipimg, .pr-rack[data-n='10'] .pr-chipimg { width: 18px; }
+@media (max-width: 340px) { .pr-rack[data-n='7'] .pr-chipimg, .pr-rack[data-n='8'] .pr-chipimg, .pr-rack[data-n='9'] .pr-chipimg, .pr-rack[data-n='10'] .pr-chipimg { display: none; } .pr-rack[data-n='7'] .pr-setchip, .pr-rack[data-n='8'] .pr-setchip, .pr-rack[data-n='9'] .pr-setchip, .pr-rack[data-n='10'] .pr-setchip { min-height: 44px; justify-content: center; } .pr-rack[data-n='9'] .pr-rackcol, .pr-rack[data-n='10'] .pr-rackcol { gap: 2px; } }
 @media (max-height: 520px) { .pr-chipimg { display: none; } .pr-setchip { min-height: 44px; justify-content: center; } }
 
 /* the sealed foil pack: its picture is a Blender render (assets/packrip/pack-<tier>.webp); the lid and the body are the same picture cut along a jagged tear */
@@ -80,6 +82,9 @@
 .pr-pack[data-set='sandmere'] { --pimg: url('../assets/packrip/sandmere/pack-sprout.webp'); }
 .pr-pack[data-set='sandmere'][data-tier='ember'] { --pimg: url('../assets/packrip/sandmere/pack-ember.webp'); }
 .pr-pack[data-set='sandmere'][data-tier='prism'] { --pimg: url('../assets/packrip/sandmere/pack-prism.webp'); }
+.pr-pack[data-set='gloomwood'] { --pimg: url('../assets/packrip/gloomwood/pack-sprout.webp'); }
+.pr-pack[data-set='gloomwood'][data-tier='ember'] { --pimg: url('../assets/packrip/gloomwood/pack-ember.webp'); }
+.pr-pack[data-set='gloomwood'][data-tier='prism'] { --pimg: url('../assets/packrip/gloomwood/pack-prism.webp'); }
 .pr-pack[data-dir='r'] { --sg: 1; --ox: 0%; }
 .pr-pack:focus-visible, .pr-card:focus-visible { outline: 3px solid var(--gold2); outline-offset: 4px; }
 .pr-float { position: absolute; inset: 0; animation: pr-bob 3.6s ease-in-out infinite; }
@@ -131,6 +136,9 @@
 .pr-card[data-set='sandmere'] { --bimg: url('../assets/packrip/sandmere/back-sprout.webp'); }
 .pr-card[data-set='sandmere'][data-tier='ember'] { --bimg: url('../assets/packrip/sandmere/back-ember.webp'); }
 .pr-card[data-set='sandmere'][data-tier='prism'] { --bimg: url('../assets/packrip/sandmere/back-prism.webp'); }
+.pr-card[data-set='gloomwood'] { --bimg: url('../assets/packrip/gloomwood/back-sprout.webp'); }
+.pr-card[data-set='gloomwood'][data-tier='ember'] { --bimg: url('../assets/packrip/gloomwood/back-ember.webp'); }
+.pr-card[data-set='gloomwood'][data-tier='prism'] { --bimg: url('../assets/packrip/gloomwood/back-prism.webp'); }
 /* the last card of every pack, the rarest, has a gold back */
 .pr-card[data-last='true'] { --bimg: url('../assets/packrip/glowfen/back-gold.webp'); }
 .pr-card[data-set='starfall'][data-last='true'] { --bimg: url('../assets/packrip/starfall/back-gold.webp'); }
@@ -140,6 +148,7 @@
 .pr-card[data-set='cloudreach'][data-last='true'] { --bimg: url('../assets/packrip/cloudreach/back-gold.webp'); }
 .pr-card[data-set='gearwick'][data-last='true'] { --bimg: url('../assets/packrip/gearwick/back-gold.webp'); }
 .pr-card[data-set='sandmere'][data-last='true'] { --bimg: url('../assets/packrip/sandmere/back-gold.webp'); }
+.pr-card[data-set='gloomwood'][data-last='true'] { --bimg: url('../assets/packrip/gloomwood/back-gold.webp'); }
 .pr-card { container-type: inline-size; }
 .pr-backshine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0.5; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.8), transparent 45%); }
 .pr-card .pr-face { transform: rotateY(180deg); }

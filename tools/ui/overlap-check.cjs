@@ -36,12 +36,31 @@ const ids = process.argv.includes('--ids')
 // printed as "known", not as a finding: keno and kenoboost (set 1570), mines and minesboost (set 1571), roulette and rouletteboost (set 1572).
 // A pair not in this list is a finding, and so is a known pair that moves.
 const KNOWN_OVERLAPS = {
-  keno: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],
-  kenoboost: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],
-  mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
-  minesboost: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
-  roulette: ['Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
-  rouletteboost: ['Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
+  // keyed by width x height; the 390 by 844 pairs are the bet docks of set 1570 to 1572
+  '390x844': {
+    keno: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],
+    kenoboost: ['51 | Halve bet', '52 | Halve bet', '52 | Double bet', '53 | Double bet', '53 | Play', '54 | Play'],
+    mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
+    minesboost: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
+    roulette: ['Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
+    rouletteboost: ['Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
+  },
+  // set 1582: at 561 by 844 the keno bet line (sticky from 561 px, UI-V32-1) covers the Add chips and Play at first view
+  '561x844': {
+    keno: ['Add ₿5.00 | Halve bet', 'Add ₿10.00 | Double bet', 'Add ₿10.00 | Play', 'Add ₿50.00 | Play'],
+    kenoboost: ['Add ₿5.00 | Halve bet', 'Add ₿10.00 | Double bet', 'Add ₿10.00 | Play', 'Add ₿50.00 | Play'],
+  },
+  // set 1585: at 320 by 568 every dock covers the bottom rows of the board (set 1578); the arcade pair reads "This week (N)", so it is
+  // matched by its label and the count is not part of it: see the note in docs/lanes/ui.md
+  '320x568': {
+    mines: ['Cell 11 | Add ₿1.00', 'Cell 12 | Add ₿1.00', 'Cell 12 | Add ₿5.00', 'Cell 13 | Add ₿5.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Add ₿1.00', 'Cell 17 | Add ₿1.00', 'Cell 17 | Add ₿5.00', 'Cell 17 | Halve bet', 'Cell 18 | Add ₿5.00', 'Cell 18 | Add ₿10.00', 'Cell 18 | Halve bet', 'Cell 18 | Double bet', 'Cell 19 | Add ₿10.00', 'Cell 19 | Add ₿50.00', 'Cell 19 | Double bet', 'Cell 19 | Clear', 'Cell 20 | Add ₿50.00', 'Cell 20 | Clear', 'Cell 21 | Start', 'Cell 22 | Halve bet', 'Cell 22 | Start', 'Cell 23 | Halve bet', 'Cell 23 | Double bet', 'Cell 23 | Start', 'Cell 24 | Double bet', 'Cell 24 | Clear', 'Cell 24 | Start', 'Cell 25 | Clear', 'Cell 25 | Start'],
+    minesboost: ['Cell 11 | Add ₿1.00', 'Cell 12 | Add ₿1.00', 'Cell 12 | Add ₿5.00', 'Cell 13 | Add ₿5.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Add ₿1.00', 'Cell 17 | Add ₿1.00', 'Cell 17 | Add ₿5.00', 'Cell 17 | Halve bet', 'Cell 18 | Add ₿5.00', 'Cell 18 | Add ₿10.00', 'Cell 18 | Halve bet', 'Cell 18 | Double bet', 'Cell 19 | Add ₿10.00', 'Cell 19 | Add ₿50.00', 'Cell 19 | Double bet', 'Cell 19 | Clear', 'Cell 20 | Add ₿50.00', 'Cell 20 | Clear', 'Cell 21 | Start', 'Cell 22 | Halve bet', 'Cell 22 | Start', 'Cell 23 | Halve bet', 'Cell 23 | Double bet', 'Cell 23 | Start', 'Cell 24 | Double bet', 'Cell 24 | Clear', 'Cell 24 | Start', 'Cell 25 | Clear', 'Cell 25 | Start'],
+    pickthree: ['Number 1 | Add ₿1.00', 'Number 2 | Add ₿5.00', 'Number 3 | Add ₿10.00', 'Number 4 | Add ₿50.00', 'Number 5 | Add ₿1.00', 'Number 6 | Add ₿5.00', 'Number 6 | Halve bet', 'Number 7 | Add ₿10.00', 'Number 7 | Double bet', 'Number 7 | Clear', 'Number 8 | Add ₿50.00', 'Number 8 | Clear', 'Number 9 | Halve bet', 'Number 9 | Draw', 'Number 10 | Double bet', 'Number 10 | Clear', 'Number 10 | Draw'],
+    pickthreeboost: ['Number 1 | Add ₿1.00', 'Number 2 | Add ₿5.00', 'Number 3 | Add ₿10.00', 'Number 4 | Add ₿50.00', 'Number 5 | Add ₿1.00', 'Number 6 | Add ₿5.00', 'Number 6 | Halve bet', 'Number 7 | Add ₿10.00', 'Number 7 | Double bet', 'Number 7 | Clear', 'Number 8 | Add ₿50.00', 'Number 8 | Clear', 'Number 9 | Halve bet', 'Number 9 | Draw', 'Number 10 | Double bet', 'Number 10 | Clear', 'Number 10 | Draw'],
+    sicbo: ['Small 4–10 | Add ₿1.00', 'Small 4–10 | Add ₿5.00', 'Big 11–17 | Add ₿5.00', 'Big 11–17 | Add ₿10.00', '1 | Add ₿10.00', '1 | Add ₿50.00', '2 | Add ₿50.00', '4 | Halve bet', '4 | Double bet', '4 | Roll', '5 | Double bet', '5 | Clear', '6 | Clear'],
+    sicboboost: ['Small 4–10 | Add ₿1.00', 'Small 4–10 | Add ₿5.00', 'Big 11–17 | Add ₿5.00', 'Big 11–17 | Add ₿10.00', '1 | Add ₿10.00', '1 | Add ₿50.00', '2 | Add ₿50.00', '4 | Halve bet', '4 | Double bet', '4 | Roll', '5 | Double bet', '5 | Clear', '6 | Clear'],
+    arcade: ['Plays | This week (0)'],
+  },
 };
 // Runs in the page: the visible controls with their boxes, then every overlapping pair that is not nested.
 const MEASURE = () => {
@@ -79,6 +98,7 @@ const MEASURE = () => {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
   let overlaps = 0, controls = 0, covered = 0, knownCount = 0;
+  const rows = [];
   for (const id of ids) {
     await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
@@ -87,12 +107,16 @@ const MEASURE = () => {
     covered += res.covered;
     for (const p of res.pairs) {
       const label = p.replace(/ \(\d+ by \d+ px\)$/, '');
-      if ((KNOWN_OVERLAPS[id] || []).includes(label)) { knownCount++; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
+      // set 1590: a count in parentheses ("This week (4)") is matched as "(N)", so a week's new count does not turn a known pair into a finding
+      rows.push({ route: id || 'lobby', pair: label, known: false });
+      if ((KNOWN_OVERLAPS[`${WIDTH}x${HEIGHT}`]?.[id] || []).some((k) => k.replace(/\(\d+\)/g, '(N)') === label.replace(/\(\d+\)/g, '(N)'))) { knownCount++; rows[rows.length - 1].known = true; console.log(`known    ${(id || 'lobby').padEnd(20)} ${p}`); continue; }
       overlaps++; console.log(`OVERLAP ${(id || 'lobby').padEnd(20)} ${p}`);
     }
   }
   await b.close();
   srv.close();
+  const jsonAt = process.argv.indexOf('--json');
+  if (jsonAt > -1) fs.writeFileSync(process.argv[jsonAt + 1], JSON.stringify(rows, null, 1) + '\n');
   console.log(`overlap-check: ${ids.length} routes at ${WIDTH} by ${HEIGHT} px; controls measured ${controls}; behind an open modal, skipped ${covered}; known ${knownCount}; overlapping pairs ${overlaps}`);
   process.exit(overlaps ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(2); });
