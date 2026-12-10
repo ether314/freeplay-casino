@@ -7689,3 +7689,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: small text at 390 on lottery (small-text.cjs --ids lottery). Check: any class under 11 px is named and logged.
 - Next: item 6 (overlap census at 844 by 390 on the card family) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1441 (2026-12-10): Vision 6 to 10 (all clean, no code change)
+- Vision 6, overlap census at 844 by 390 on the 16 card-family routes: 288 controls measured, 0 overlapping pairs.
+- Vision 7, tap-size at 844 by 390 on the card family: 208 pointer targets checked, 0 under 44 px.
+- Vision 8, focus return at 844 by 390 on lottery's Paytable: 1 dialog opened and closed by Escape, 0 focus lost.
+- Vision 9, keyboard reach at 390 on the lobby: clean (1 screen).
+- Vision 10, small text at 390 on lottery: 0 text elements under 11 px.
+- Decision: no code change; all five pass.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1441, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: focus-contrast at 568 by 320 on the card family (focus-contrast.cjs --width 568 --height 320 --ids ...). Check: 0 focus rings under 3:1.
+7. NEW: contrast at 844 on lottery (audit.cjs contrast --ids lottery --widths 844). Check: exit 0.
+8. NEW: text-widows at 844 on the lobby (text-widows.cjs --widths 844 --ids lobby). Check: 0 one-word last lines.
+9. NEW: picture-gap at 844 by 390 on the card family (picture-gap.cjs --min 10 --height 390 --ids ...). Check: no gap under 10 px, or each one named.
+10. NEW: tap-gap at 568 by 320 on the card family (tap-gap.cjs --width 568 --height 320 --ids ...). Check: pair counts match set 1432 or lower; any increase is named and fixed in app.css only.
+- Next: item 6 (focus-contrast at 568 by 320 on the card family) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
