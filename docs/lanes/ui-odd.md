@@ -7387,3 +7387,18 @@ The queue has no unblocked item. Five new items, each with its check:
 6. Bridge Hands and Bridge Hands Boost at 568 by 320: a restacked layout (bet line in two columns, or the panel beside the board) that keeps the bet chips at 44 px. Check: landscape-check 0 below, tap-size 0 under 44 px, overlap-check 0 new pairs.
 - Next: wait for the next merge for items 3 and 4; take item 6 next.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1416 (2026-12-10): the overlap census at five sizes; 0 new pairs at each
+- overlap-check exit 0 with 0 overlapping pairs at 568 by 320 (383 routes, 92 known), 667 by 375 (128 known), 390 by 844 (24 known), 412 by 915 (38 known) and 561 by 844 (8 known).
+- Vision 4 is done. Vision 6 (Bridge Hands restack) was examined and is a decided scroll: the right column starts at 194 px and its panel is 214 px tall; moving the bet chips to the left column under the board (262 to 306 px) still leaves the Deal about 38 px below the fold after the bet line is tightened, so the restack would need a bet-line redesign. Not done here.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1416, 2026-12-10)
+1. The 568 by 320 and 667 by 375 landscape sweeps after each merge. Check: fold lists written in the notes (Lottery and Bridge Hands are the decided ones).
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height (UI-O1409-1) with the games lane's 340 px rule: re-measure after each merge. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: exit 0 at each width.
+5. Lottery at 568 by 320 and 667 by 375: decided scroll (sets 1414 and 1415).
+6. Bridge Hands and Bridge Hands Boost at 568 by 320: decided scroll (set 1415); a bet-line redesign would be a new item with a check (landscape-check 0 below, tap-size 0 under 44 px, overlap-check 0 new pairs).
+- Next: wait for the next merge for items 1 to 4.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
