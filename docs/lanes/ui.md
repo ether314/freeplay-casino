@@ -53217,3 +53217,16 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 - Item 3 (Keno Close at 667 by 375): landscape-check exit 0, Close reachable. Pass.
 - Item 4 (tile art ratio at 844 by 390 against 390 by 844): NOT MEASURED AS WRITTEN. The tile frames are 2.33 wide-to-tall in landscape (245 by 105) and 1.87 in portrait (352 by 188): the landscape lobby lays the tiles out side by side, so the ratios are not comparable. The stretch question (does the art box match its picture's own ratio) is not measured here; recorded as a follow-up for a later set.
 - Item 5 (hero claim at 390 by 844): visible (display flex, 220 px). Pass.
+
+### Set 1760 closed (2026-12-10)
+- Item 2 (title-sizes at 1280): exit 0; 394 routes, 17 untitled (14 picture titles; progress, arcade, play-money); two sizes, 26px (368) and 30.4px (9 arcade routes). Pass.
+- Item 4 is carried to set 1761 as a follow-up (stretch check on the art box against its own picture ratio).
+- Usage: weekly figure: not visible; five-hour figure: not visible.
+
+## Set 1761 (queued 2026-12-10; each item names its check)
+1. Tile art stretch (set 1760 item 4 follow-up): at 844 by 390 and 390 by 844, compare the art box ratio with the picture's natural ratio (`img.naturalWidth / naturalHeight` when the art is an image, or the SVG viewBox). Check: a recorded table of the two ratios per size; a difference over 5 % is a finding.
+2. Lobby at 1280 by 800: the tile grid has no orphan tile on the last row (a single tile alone). Check: a measured count of tiles per row on the last row, recorded; one tile alone is a finding.
+3. Game headers at 1280 by 800 on the slot family (gem3d, vaultrush): the picture title does not push the Paytable button out of the header. Check: `slothead.cjs` style measurement: Paytable top equal to the back link top, recorded for both routes.
+4. Lobby hero at 320 by 568: the hero card's bottom is above the jump-floor button. Check: `.hero` bottom ≤ `.jump-floor` top at 320 by 568, recorded.
+5. Arcade routes at 390 by 844: the 22.4px title size matches the phone rule. Check: `node tools/ui/title-sizes.cjs --widths 390` shows 22.4px on the 9 arcade routes (already true in set 1753); re-check after the next merge.
+- Queue status: item 1 starts now.
