@@ -1,3 +1,7 @@
+## Art lane: the Gem Pairs game stage loads smaller pictures
+
+The Gem Pairs game stage now has seven density copies (640 to 2400 px, 15 to 44 KB). On a 2x screen it loads the 1280 px copy (23 KB) instead of the 2400 px copy (83 KB). The lobby tile is unchanged.
+
 ## Art lane: the Pride stage backdrop uses the same six band-free copies
 
 Pride now has six density copies (1247 px sharp-coloured at 98 KB for 1x, then 1440, 1680, 1950, 2260 and 2400 px at 48 to 55 KB). The 1x to 1.2x screens no longer draw one copy at 1.8 times its box.
