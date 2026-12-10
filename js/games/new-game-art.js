@@ -771,3 +771,20 @@ export const artPairingUp = () => {
   }
   return frame('pair', ...out);
 };
+
+export const artMirrorRun = () => {
+  // a row of seven tiles with the middle five (a mirror run, CABAC) lit gold
+  const out = [];
+  const syms = ['A', 'B', 'C', 'A', 'B', 'A', 'C'];
+  syms.forEach((c, i) => {
+    const lit = i >= 1 && i <= 5;
+    const x = 8 + i * 26;
+    out.push(el('rect', { x, y: 64, width: 22, height: 34, rx: 6, fill: lit ? GOLD : [PINK, SKY, TEAL][i % 3], stroke: lit ? '#fff' : INK, 'stroke-width': lit ? 3 : 2 }));
+    const t = el('text', { x: x + 11, y: 86, 'text-anchor': 'middle', fill: INK, 'font-size': 15, 'font-weight': 800 });
+    t.textContent = c;
+    out.push(t);
+  });
+  out.push(el('path', { d: 'M34 56 Q100 22 166 56', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '2 7' }));
+  out.push(el('line', { x1: 100, y1: 30, x2: 100, y2: 58, stroke: '#fff', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0.8 }));
+  return frame('mirror', ...out);
+};

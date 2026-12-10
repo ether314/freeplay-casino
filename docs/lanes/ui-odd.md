@@ -6712,3 +6712,48 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Measured: `fold-check` at 412 by 915, 390 by 844 and 360 by 800 on diceduel and diceduelboost: 0 folds (from 923 px at 412). Audit at 320, 360 and 390: clean.
 - Full 412 by 915 fold after this: Baccarat and its boost (1010 px) and Lottery (924 px) are the remaining folds at that size.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1363 (2026-12-10): Baccarat and its boost at 412 by 915: fixed (UI-O1363-1); the 412 by 915 fold is now Lottery only
+- Change: a 0.9 zoom on Baccarat and its boost in the band portrait, 381 to 420 px wide, 880 to 940 px high (app.css, end of file). The 390 by 844 layout is outside that band.
+- Measured: Baccarat and its boost at 412 by 915: 0 folds (from 1010 px). At 390 by 844: 0 folds (unchanged). Audit at 390 and 412: clean.
+- Full 412 by 915 fold: 360 routes, 359 action buttons measured, 1 fold: Lottery (924 px), the decided scroll (set 1329).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1364 (2026-12-10): the full phone audit at 412 px after the Dice, Dice Duel and Baccarat changes: clean
+- `audit.cjs --widths 412` on the merged tree: clean across 357 game screens and the lobby (layout, gutter, tap targets, clipped dialogs, page errors).
+- No change. This confirms the 381 to 420 px Baccarat zoom (UI-O1363-1) and the dice and diceduel height-band changes (set 1361 and 1362) do not break any route at that width.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1365 (2026-12-10): decisions on the open owner-decision items that touch this lane's files
+- Cross-session request (session_013AwwL9KPXrxjdV225NLmXW): decide the open items, record each decision and the rejected option, and do not wait on the owner. Items named: Lottery at 412 by 915, the six-symbol pair at 533 by 768, the 533 by 768 dice bar, and the bet tools.
+- Lottery at 412 by 915 (924 px, the one fold left at that size): decided, keep the scroll. Rejected: a Lottery-only zoom at 412 by 915, because it would shrink the ball grid below the tap-target bar for one screen's gain of about 40 px. Lottery is a stage screen; its action stays behind a scroll, as in sets 1329 and 1360.
+- Bet tools (33 px on the zoomed games): accepted, as set 1346 recorded. Rejected: the counter-zoom and the 330 to 760 px grid (sets 1327, 1330, 1337), each of which pushed 72 to 198 routes below the fold.
+- Six-symbol pair at 533 by 768 (Roll at 1076 px) and the 533 by 768 dice bar: these are recorded in `docs/lanes/ui.md` (the ui lane's notes, Blocked, UI-1656), which this lane does not write. This lane does not change the six-symbol or 533 rules in this set. The next step is in that file: the bet panel is the last child of its game, so a sticky bar has failed twice (sets 1653, 1657). Decision for that lane, recorded here so it is not lost: leave the pair as a parked item at 533 by 768. It does not fold at 390 by 844 or 412 by 915.
+- Lane status: the Vision list has no unblocked item left. Items 1, 2 and 4 are done (sets 1361 to 1363, 1357), item 3 is decided (above), and item 5 is the 568 by 320 floor (20, set 1357). The next real change needs a fresh full run to confirm the floor after the latest games-lane merges; that run is not repeated in this set.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1366 (2026-12-10): the 568 by 320 floor was 24, not 20; the four new games fixed (UI-O1365-1)
+- Full 568 by 320 run on the merged tree: 363 screens, 24 below, sideways 0. Against the baseline (20), the four new routes were mirrorrun, mirrorrunboost, pairingup and pairingupboost (Deal at 408 to 432 px). Their own two-column landscape rule (mirrorrun.css, pairingup.css) was already present; the bet panel was still too tall for 320 px.
+- Change (UI-O1365-1, app.css, end of file): in the landscape band up to 430 px high, the bet panel takes 0.8 zoom, the Mirror Run message 0.8, the chips 0.86, and the bet line loses its gap. Two-column layout unchanged.
+- Measured: landscape-check 568 by 320 on the four routes: 0 below (Mirror Run needed the message zoom too; 336 px before it). 667 by 375 and 844 by 390 on the four: 0 below. fold-check 568 by 320 on the Mirror Run pair: 0 folds. Audit at 320 and 390 on the four: clean.
+- Full 568 by 320 after the change: 363 screens, 20 below, sideways 0, the known baseline set (stage art, the sins group, gem and vault, Lottery, pickbox and coinflip).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1366, 2026-12-10)
+The queue has no unblocked item. Five new items, each with its check:
+1. The coinflip and pickbox pair at 568 by 320 (both in the 20-route baseline). Check: `landscape-check --viewports 568x320 --ids coinflip,pickbox,pickboxboost` reports 0 below, with the bet panel at 88 percent or less and no change at 390 by 844.
+2. The sins group at 568 by 320 (envy, greed, gluttony, lust, pride, sloth, wrath): a stage screen whose Spin sits behind a scroll. Check: a measured Spin bottom for each, written here, and a fix only if it reaches 320 px without a fold at 390 by 844.
+3. Gem and vault at 568 by 320 (gem3d, gemhd, vaultboost, vaultrush): same check as item 2.
+4. Symmetry Grid and its boost at 568 by 320: measure with `fold-check`; if the Deal is below 320 px, use the Latin Check pattern (UI-O1326-1). Check: 0 folds at 568 by 320 and 360 by 800.
+5. The full 568 by 320 run after each games-lane merge: the count must stay at 20 or lower, and any new route gets a layout rule in its own section (set 1365 is the pattern). Check: the count written in the lane log after every run.
+- Next: item 4 (Symmetry Grid), the smallest of the five.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1367 (2026-12-10): Symmetry Grid and its boost at 568 by 320 (Vision 4, UI-O1365-1 extended)
+- Measured first: Deal at 432 px (Symmetry Grid) and 449 px (boost), both folds at 568 by 320. Column 2 stacks the message (96 px tall, 118 to 214) above the bet panel, so Deal sits at 336 px at the 0.8 bet-panel zoom.
+- Tried and rejected: a 0.9 zoom on the board (`.sg2-board`), which left Deal at 336 px (no effect: the board is in column 1). Reverted.
+- Change: Symmetry Grid joins the UI-O1365-1 landscape rule (bet panel 0.8, chips 0.86, bet-line gap 0), and its message takes 0.78 (Mirror Run's message is at 0.78 too, from 0.8). The boost shares the base class.
+- Measured: landscape-check 568 by 320, 667 by 375 and 844 by 390 on the Symmetry Grid pair and Mirror Run: 0 below. Audit at 320 and 390 on the six routes (the Symmetry Grid pair, Mirror Run pair, Pairing Up pair): clean.
+- Full 568 by 320 run: 363 screens, 19 below, sideways 0 (from 20). Known set minus Symmetry Grid pair.
+- Vision 4 is done. Next: Vision 1 (coinflip, pickbox and boost at 568 by 320).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.

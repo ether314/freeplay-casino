@@ -52018,3 +52018,35 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1656 (queue 2 of set 1654, the 533 by 768 fold census, four chunks): folds 27 (chunk 00 of 97), 4 (chunk 01 of 76), 1 (chunk 02 of 88), 0 (chunk 03 of 77). 32 routes in all (the parked six-symbol pair is in it): baccarat, baccaratboost, bingo, boostdice, coinpusher, dice, envy, gem3d, gembreaker, gemhd, gemstack, girls, gluttony, greed, lottery, lust, plinko, plinkoboost, pride, sixsymbols, sixsymbolsboost, sloth, slots, slotsboost, vaultboost, vaultrush, wrath, ringecho, ringechoboost, switchgrid, switchgridboost, packrip. The largest bottom is 1076 px (sixsymbols). The 481 to 560 px band is the phone rules' gap (set 1653 names it): this is the next real finding, bigger than the parked pair. Decision: take it in order in the next set, starting with dice (one game, one layout, the most-played route).
 - Queue status (set 1656): item 2 done (the census). Items 1, 3, 4, 5 of set 1654: item 1 done (set 1655); items 3, 4, 5 remain. Start: the dice route at 533 by 768 (the most-played of the 32), by its own markup.
 - set 1657 (the 481 to 560 band, dice): the sticky bet bar for dice at 560 px and below was tried (same result as sixsymbols, set 1653): Roll 835 px at 533 by 768 and 481 by 768, 799 px at 390 by 664, 785 px at 320 by 568. The cause is the same: the bet bar is the last child of its game. Reverted; recorded in Blocked (UI-1656) with the next step. Dice at 390 by 844 and 561 by 768 is in view.
+- set 1658 (queue 3 of set 1654, overlap at 533 by 768, four chunks): chunk 00 (97 routes) 24 overlapping pairs, all on keno, kenoboost, mines and minesboost (6 each, the sticky chip and bet docks, sets 1570 and 1571; the 533 by 768 pairs are the same docks as at 390 and 561, so they are added to the known list in set 1658 if the labels match); chunk 01 (76) 0; chunk 02 (88) 0; chunk 03 (77, 134 behind a modal) 0.
+- Queue status (set 1658): item 3 done (24 pairs, the four dock routes). Items 4 and 5 remain. Start: item 4 (text widows at 533 on the lobby and three game headers).
+- set 1659 (queue 4 and 5 of set 1654): `text-widows --ids lobby,dice,keno,packrip --widths 533`: 1,465 paragraphs and titles measured, 0 one-word last lines. `audit --ids dice,keno,packrip --widths 533`: clean (3 game screens and the lobby), exit 0.
+- Queue status (set 1659): all five items of set 1654 are done. Items parked: UI-1649 and UI-1656 (the bet-bar family, the 481 to 560 band), both with evidence in Blocked. The queue is empty; next: five new items.
+- set 1660 (queue of set 1659 replaced: the 20 routes added since set 1575, measured again at the sizes not yet run on them): overlap at 561 by 844: 340 controls, 0 pairs, exit 0. Fold-check at 1280 by 800: 20 action buttons, 0 folds. Small-text under 11 px at 390: 0. Contrast at 390: clean (20 screens), exit 0. Focus-return at 390: 40 dialogs opened and closed by Escape, 0 focus losses, exit 0.
+- Queue status (set 1660): the five checks above pass. The parked UI-1649 and UI-1656 stay in Blocked (two failed attempts each, sets 1653 and 1657). Queue (set 1661, new; each names its check):
+  1. Keyboard on the 20 new routes at 1280 by 800: `audit keyboard --ids <new> --widths 1280` exit 0, written here.
+  2. Text widows at 768 on the 20 new routes: `text-widows --ids <new> --widths 768`, 0 one-word last lines, written here.
+  3. Picture gap at 390 on the new routes that have a picture: `picture-gap --min 10`, 0 closer, written here.
+  4. Title check and name check on the new routes: `title-check` and `name-check` exit 0, written here.
+  5. Odds split on the new game routes at 390: `odds-split --ids <new games> --widths 390`, exit 0, written here.
+- Start: queue item 1 (keyboard at 1280 on the new routes).
+- set 1661 (queue of set 1660): keyboard at 1280 by 800 on the 20 new routes: clean, exit 0. Text widows at 768 on the new routes and the lobby: 788 paragraphs and titles, 0 one-word last lines. Picture gap at 10 px on all routes: 101 of 362 with a picture, 0 closer. Title check: 359 of 359 game titles name their game, exit 0. Name check: exit 0. Odds split at 390 on the new routes: exit 0 (14 of 20 screens have no "N to M" phrase, a count only, listed in the report).
+- Queue status (set 1661): all five items done. The queue is empty; next: five new items.
+- Queue (set 1662, new; each names its check):
+  1. Lobby keyboard at 390 by 844 after the 355-tile count (set 1651): `audit keyboard --ids lobby --widths 390` exit 0, written here.
+  2. Overlap at 1024 by 768 on the 20 new routes: `overlap-check --ids <new> --width 1024 --height 768`, 0 new pairs, written here.
+  3. Fold-check at 1024 by 768 on the 20 new routes: folds written here.
+  4. Small text under 11 px at 320 on the new routes: `small-text --below 11 --width 320`, count written here.
+  5. Contrast at 1280 on the 20 new routes: `audit contrast --ids <new> --widths 1280`, exit 0, written here.
+- Start: queue item 1 (the lobby keyboard at 390).
+- set 1662 (queue of set 1661): lobby keyboard at 390 by 844: clean, exit 0. Overlap at 1024 by 768 on the 20 new routes: 360 controls, 0 pairs. Fold-check at 1024 by 768: 20 action buttons, 0 folds. Small text under 11 px at 320 on the new routes: 0. Contrast at 1280 on the new routes: clean (20 screens), exit 0.
+- Queue status (set 1662): all five items done. The queue is empty; next: five new items (set 1663), starting with the first one the notes list.
+- Queue (set 1663, new; each names its check):
+  1. Keyboard at 320 by 568 on the 20 new routes: `audit keyboard --ids <new> --widths 320`, exit 0, written here.
+  2. Text widows at 320 on the new routes: `text-widows --ids <new> --widths 320`, 0 one-word last lines, written here.
+  3. Landscape check on the new routes: `landscape-check --viewports 844x390`, the count of sideways scrolls written here (target 0).
+  4. Overlap at 768 by 1024 on the new routes: `overlap-check --ids <new> --width 768 --height 1024`, 0 new pairs, written here.
+  5. Fold-check at 768 by 1024 on the new routes: folds written here.
+- Start: queue item 1 (keyboard at 320 on the new routes).
+- set 1663 (queue of set 1662): keyboard at 320 by 568 on the 20 new routes: clean (20 screens), exit 0. Text widows at 320: 788 paragraphs and titles, 0 one-word last lines. Landscape check at 844 by 390: 20 screens, 0 sideways scroll, 0 main action below the viewport, 40 dialogs with Close in reach. Overlap at 768 by 1024: 360 controls, 0 pairs. Fold-check at 768 by 1024: 20 action buttons, 0 folds.
+- Queue status (set 1663): all five items done. The queue is empty; next: five new items (set 1664). The Blocked items UI-1649 and UI-1656 stay parked with their evidence.

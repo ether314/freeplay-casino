@@ -1,3 +1,11 @@
+## UI lane: Mirror Run, Pairing Up and Symmetry Grid fit a 568 by 320 phone
+
+The bet panel and chips of Mirror Run, Pairing Up, Symmetry Grid and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320; Symmetry Grid's message is a little smaller too. Nothing changes on other screen sizes or in the games themselves.
+
+## Games lane: new game Mirror Run and Mirror Run Boost
+
+Seven symbols (A, B or C, each its own colour and shape) are drawn in a row. The game lights the longest stretch that reads the same forwards and backwards, like ABA or CABAC, growing the gold outward from its middle; its length pays, and a whole-row mirror is the rarest result. 96.0000% exact over all 2,187 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the longest run is 3 or 4). The simulator finds the run a second way with a dynamic-programming table, and checks the 81 whole-row mirrors.
+
 ## Games lane: new game Pairing Up and Pairing Up Boost
 
 Four people (A to D) and four jobs (1 to 4): each of the 16 possible pairs is a link or not, each on its own with equal chance, drawn one link at a time. The game finds the biggest set of links with nobody and no job used twice, lights it gold, and if everyone can be paired counts the different ways. The result pays by band: a very sparse picture and everyone paired in many ways are rare and pay most. 96.0000% exact over all 65,536 sets of links (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the biggest pairing is 3 or everyone can be paired in just 1 or 2 ways). The simulator finds the biggest pairing a second way by brute force and by König's theorem (smallest vertex cover), and the number of ways as the permanent.
