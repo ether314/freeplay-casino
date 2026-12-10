@@ -8549,6 +8549,50 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Tap sizes and tap gaps at 375 by 667 on the same 17 routes (tap-size.cjs and tap-gap.cjs). Check: the counts recorded; a fix only if a control is under 24 px.
 3. Small text at 375 by 667 (small-text.cjs --width 375 --height 667 --below 11). Check: the classes that account for it recorded; any fix only where it is a control's label.
 
+## Set 1484 (2026-12-10): the 375 by 667 queue, all three clean
+- Item 1, audit.cjs --widths 375 on the 17 card and Lottery routes: clean (17 screens and the lobby).
+- Item 2, tap-size and tap-gap at 375 by 667: 260 pointer targets, 0 under 44 px; 0 tap-gap pairs under 8 px on 17 routes.
+- Item 3, small-text at 375 by 667 under 11 px: 0 text elements on 17 routes.
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1485 (three checks, each with its tool; start item 1 next)
+1. Overlap census at 375 by 667 on the 17 card and Lottery routes (overlap-check.cjs --width 375 --height 667). Check: 0 overlapping pairs.
+2. Lobby tile clip at 375 by 667 (clip-scan.cjs --width 375 --height 667 --ids lobby). Check: clip count 0.
+3. Focus return at 375 by 667 on the Paytable of Weighing Scale and Lottery (focus-return.cjs --width 375 --height 667 --ids weighingscale,lottery). Check: focus not returned 0.
+
+## Set 1485 (2026-12-10): the 375 by 667 overlap, lobby clip and focus checks, all clean
+- Item 1, overlap-check at 375 by 667 on 17 routes: 347 controls, 0 overlapping pairs.
+- Item 2, clip-scan on the lobby at 375 by 667: 0 clipped text.
+- Item 3, focus-return at 375 by 667 on Weighing Scale and Lottery: 3 dialogs opened and closed by Escape, 0 focus lost.
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1486 (three checks; start item 1 next)
+1. Contrast at 375 px on the 17 card and Lottery routes (audit.cjs contrast --ids <17> --widths 375 --report FILE, a few minutes; run in the foreground with a 10-minute limit). Check: 0 failing text lines, or each fixed in its own file or recorded in CONTRAST_EXEMPT with a reason.
+2. Keyboard reach at 375 px on the lobby and Lottery (audit.cjs keyboard --ids lobby,lottery --widths 375). Check: no unreached control, no focused control without an outline.
+3. Name and title checks at the 375 width (name-check.cjs and title-check.cjs). Check: both exit 0.
+
+## Set 1486 (2026-12-10): contrast, keyboard and name and title at 375 px, all clean
+- Item 1, contrast at 375 px on 17 card and Lottery screens: clean.
+- Item 2, keyboard reach at 375 px on the lobby and Lottery: clean (2 screens).
+- Item 3, name-check and title-check: 399 game routes, 0 mismatches; both exit 0.
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1487 (three standing checks after the set 1480 CSS merge; start item 1 next)
+1. Landscape sweep at 568 by 320 (landscape-check.cjs --viewports 568x320 on the card family and Lottery). Check: the only below-viewport routes are the decided 17 (set 1435).
+2. Fold check at 412 by 915 (fold-check.cjs --width 412 --height 915 on the card family and Lottery). Check: Lottery the only fold.
+3. Landscape sweep at 667 by 375 (landscape-check.cjs --viewports 667x375). Check: Lottery the only fold, as recorded in set 1436.
+
+## Set 1487 (2026-12-10): the standing checks after the set 1480 merge, all as recorded
+- Item 1, landscape at 568 by 320 on 17 card and Lottery routes: 17 below the viewport, sideways 0 (the decided set of set 1435).
+- Item 2, fold-check at 412 by 915: Lottery the only fold (Draw 924 px, the decided scroll).
+- Item 3, landscape at 667 by 375: Lottery's Draw 673 px, the only miss (the decided set of set 1436).
+- No CSS change. Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1488 (three items; start item 1 next; park an item after two tries, with its evidence, in Blocked)
+1. Gem Rush and Vault Rush at 360 by 800 (decided scroll in set 1480). Re-try with the cabinet's own vertical space: a probe injects a smaller reel-frame and plaque height on the stage for 400 px and under and 820 px and under, measures SPIN bottom on gem3d, vaultrush. Check: fold-check at 360 by 800 on the four slot routes, overlap 0 and clip 0 at 360 by 800, audit at 360 on gem3d. Park after two tries if Vault Rush does not fit.
+2. Focus contrast at 375 by 667 on the 17 card and Lottery routes (focus-contrast.cjs --width 375 --height 667 --ids <17>). Check: 0 focus rings under 3:1.
+3. Tap gap at 360 by 800 on the four slot routes (tap-gap.cjs --width 360 --height 800 --ids gem3d,gemhd,vaultboost,vaultrush). Check: 0 pairs under 8 px, or each recorded.
+
 ## Vision list (refreshed after set 1483, 2026-12-10)
 1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
 2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
