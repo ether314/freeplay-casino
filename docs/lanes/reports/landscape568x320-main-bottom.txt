@@ -1,5 +1,4 @@
 bottom_px	route
-330	headsredboost
 346	switchgrid
 346	switchgridboost
 348	echo
