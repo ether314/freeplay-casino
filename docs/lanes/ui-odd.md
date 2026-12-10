@@ -7643,3 +7643,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: name check and title check on the four new card games (name-check.cjs and title-check.cjs). Check: exit 0.
 - Next: item 6 (tap-size at 412 by 915 on the lobby) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1439 (2026-12-10): Vision 6 to 10 (all clean, no code change)
+- Vision 6, tap-size at 412 by 915 on the lobby: 23 pointer targets and 1 search clear button checked, 0 under 44 px.
+- Vision 7, contrast at 320 by 640 on the lobby: clean (1 screen).
+- Vision 8, text-widows at 412 on the eight new card routes (elevatorstops, tilespiral, dominolinks, seatingchart, each with its boost): 816 paragraphs and titles measured, 0 one-word last lines.
+- Vision 9, fold-check at 667 by 375 on the 16 card-family routes and lottery: only lottery is listed (Draw bottom 673 px, decided).
+- Vision 10, name-check (every route) and title-check (every route): exit 0; lobby title "Freeplay", 391 game routes, 391 titles naming the game, 0 mismatches.
+- Decision: no code change; all five pass.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1439, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: focus-contrast at 390 on the card family (focus-contrast.cjs --ids ...). Check: 0 focus rings under 3:1.
+7. NEW: tap-gap at 412 by 915 on the lobby (tap-gap.cjs --width 412 --height 915 --ids lobby). Check: 0 pairs under 8 px, or each one listed.
+8. NEW: clip-scan at 390 on the card family (clip-scan.cjs --width 390 --height 844). Check: exit 0.
+9. NEW: fold-check at 844 by 390 on the card family's boost routes. Check: no card route listed; Lottery is the only fold.
+10. NEW: return-text on the four new card games (return-text.cjs --ids ...). Check: exit 0, each header return matches its note.
+- Next: item 6 (focus-contrast at 390 on the card family) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
