@@ -6317,3 +6317,9 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 2. The lobby's hero at portrait 561 to 760 px is 512 px tall (above). A design call for the ui session that owns the lobby; no change here.
 
 - Next: the queue is empty. The next run takes Vision 1 only with the games lane's agreement, or starts a new set from the lane goal.
+
+## Set 1313 (2026-12-10): Roulette's portrait number spots: tried, no effect, reverted (parked)
+- Tried: a 44 px minimum height on `.rt-grid .spot` at portrait 561 to 760 px (UI-O1312-1). Measured after at 667 by 844: the spots stayed 40 by 38 px. Their rows are 54 CSS px from the spots' own content (the grid zoom is 0.7, so 54 px draws as 38), so a minimum height below that does nothing. Reverted; css/app.css carries no change from this try.
+- Parked: a 44 px drawn height needs the spots' content or padding smaller, or the board zoomed to 0.8 (a 14-row board grows by about 40 px at a time); both change the board's own design (the games lane's layout). Recorded as Vision item 1 (set 1312); no change made.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty. The lane starts a new set from the lane goal.
