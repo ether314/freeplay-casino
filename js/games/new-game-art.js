@@ -896,3 +896,20 @@ export const artLadderClimb = () => {
   out.push(el('circle', { cx: X(4), cy: 130, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
   return frame('ladder', ...out);
 };
+
+export const artChainReact = () => {
+  // a row of eight tiles: the middle three popping gold, the rest closing in around them
+  const out = [];
+  const syms = ['A', 'B', 'B', 'B', 'A', 'A', 'C', 'C'];
+  syms.forEach((c, i) => {
+    const lit = i >= 1 && i <= 3;
+    const x = 8 + i * 23;
+    out.push(el('rect', { x, y: lit ? 52 : 60, width: 20, height: 30, rx: 5, fill: lit ? GOLD : [PINK, SKY, TEAL][c === 'A' ? 0 : c === 'B' ? 1 : 2], stroke: lit ? '#fff' : INK, 'stroke-width': lit ? 3 : 2 }));
+    const t = el('text', { x: x + 10, y: (lit ? 52 : 60) + 21, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 });
+    t.textContent = c;
+    out.push(t);
+  });
+  [[40, 40], [100, 34], [160, 40]].forEach(([x, y]) => out.push(el('path', { d: `M${x} ${y} l4 -10 l4 10 l-8 -6 l8 0 z`, fill: GOLD })));
+  out.push(el('path', { d: 'M52 108 q30 22 62 0', fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.8 }));
+  return frame('chain', ...out);
+};
