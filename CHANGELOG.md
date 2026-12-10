@@ -1,3 +1,7 @@
+## UI lane: the arcade hub's links and back links are full touch targets on a tablet
+
+On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), the arcade hub's "Whack-a-Gem" and "N of 35 achievements" links are 44px tall, and the arcade game screens' Back link is 44px tall from 900px wide (it was 901px). No layout moves: no fold, overlap or clipped text on the arcade and its eleven game routes at 900 by 600.
+
 ## UI lane: the tablet slot machines have full-size tools and 44px bet steps
 
 On a tablet held sideways (900 to 1100px wide, 700px tall or shorter), the slot machines' tool row and balance panel are shown at full size instead of scaled down, so their buttons are 44px tall, and the bet steps are 44px wide and high. The SPIN button stays on screen at 900 by 600 (455 to 463px, Gem Rush). No slot machine folds at 900 by 600 or 1100 by 700, and no touch target on those screens is under 44px.
