@@ -15597,7 +15597,19 @@ QUEUE 103 (written 2026-12-10, each item names its check):
 - (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change; record any tile it adds to the three bounding-box-only cases. Check: the list stays the same or shorter.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
 
-NEXT (queue 103, written 2026-12-10): (a) read the next four BOOSTED tiles after Latin Check Boost.
+- (a) DONE (2026-12-10), BOOSTED tiles after Latin Check Boost in `js/main.js` order, read at 390 px. Three of the four also serve as a regression check on earlier fixes:
+  - Round Robin Boost ("five players, ten matches"): five lettered players with ten matches. Matches. Badge clear. No change.
+  - Code Breaker Boost ("a secret code and a guess"): the queue 101 fix holds; the top tile sits clear of the pill. No change.
+  - Magic Square Boost ("the numbers 1 to 9 on a board"): a valid magic square (every row, column and diagonal sums to 15). The top-left tile clears the pill by about 1.5 CSS px, the margin recorded in queue 81. No change.
+  - Subset Sum Boost ("six numbers, target 10"): six numbers and the equation 2+3+5=10. The equation clears the pill. No change.
+- (b) Standing corner check: `--gap 0` still lists only the three bounding-box-only cases (Rope Knots Boost, Elevator Stops Boost, Hailstone Boost) after these reads.
+
+QUEUE 104 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order after Subset Sum Boost, at 390 px with their own copy. Check: each read recorded; a count, symbol or touch defect fixed with its audit and picture-gap.
+- (b) Standing corner check: `node tools/assets/badge-overlap.cjs --width 390 --gap 0` after each picture change. Check: the list stays the same or shorter.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 320` and the default screen after any fix. Check: exit 0.
+
+NEXT (queue 104, written 2026-12-10): (a) read the next four BOOSTED tiles after Subset Sum Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
