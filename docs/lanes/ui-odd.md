@@ -6706,3 +6706,9 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Full 412 by 915 fold: 360 routes, 5 folds (from 7): baccarat and its boost (1010 px), diceduel and its boost (923 px), lottery (924 px). Those are the next items, each on its own rule.
 - Cross-lane: logged in docs/lanes/cross-lane.md.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1362 (2026-12-10): Dice Duel and its boost at 412 by 915: fixed (UI-O1362-1)
+- Change: the Dice Duel phone block in app.css (line 277, `.game.diceduel` selectors only) now runs to 940 px high instead of 900, the same change as set 1361 for Dice.
+- Measured: `fold-check` at 412 by 915, 390 by 844 and 360 by 800 on diceduel and diceduelboost: 0 folds (from 923 px at 412). Audit at 320, 360 and 390: clean.
+- Full 412 by 915 fold after this: Baccarat and its boost (1010 px) and Lottery (924 px) are the remaining folds at that size.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
