@@ -52563,3 +52563,16 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Vision: `node tools/ui/picture-gap.cjs --min 10`: record the gap above and below each game's picture at 390 px. Check: exit 0, or each route closer than 10 px fixed.
 5. Close set 1704 with one line each in these notes, then ship.
 - Queue status (set 1704): none done. Start: item 1.
+- set 1704 item 1 (Sic Bo at 320 by 568, `sicbo-320-2.png`): the shot tool scrolled the bet panel into view, so this is not a true scroll-0 read. The chip row's top edge sits just under the top bar, a few pixels at most; the chips, ½, 2×, Clear and Roll are all usable. Decision: accepted, no change. Recorded as a limit of the shot tool, not a layout fault.
+- set 1704 item 2 (`focus-return --width 320 --height 568`): 475 dialogs opened and closed by Escape, 0 not opened, 0 focus failures, exit 0. Pass.
+- set 1704 item 3 (`name-check` exit 0; `title-check`: 369 game routes, 369 titles naming the game, 0 mismatches, exit 0). Pass.
+- set 1704 item 4 (`picture-gap --min 10`): 101 pictures of 372 routes, 0 closer than 10 px, exit 0. Pass.
+- set 1704 item 5: closed with items 1 to 4 above. No code changed, so no CHANGELOG entry.
+
+## Set 1705 (written when set 1704 closed; each item names its check)
+1. Vision (from the lane goal, phone width): the Roll, Spin, Bet and Play buttons on each game screen should be the widest button in their bet row at 320 px, so the primary action reads first. Check: `node tools/ui/audit.cjs --ids sicbo,keno,crash,wheel,dice --widths 320` finds no button in the bet row wider than the primary action; recorded per route.
+2. Vision: the Paytable title and the "Your numbers" title use the same size at 390 px. Check: `node tools/ui/title-sizes.cjs` shows one size for those two dialog titles per width, or the difference is recorded with its reason.
+3. `node tools/ui/small-text.cjs --below 11 --width 390 --height 844` on the full route list: record any class under 11 px that is a control label. Check: exit 0, and no control label under 11 px (any found is fixed in its CSS file).
+4. `node tools/ui/keyboard`-free measurement: `node tools/ui/arcade-hud.cjs --widths 320,390` exit 0. Check: exit 0 (a measurement; no change expected).
+5. Close set 1705 with one line each in these notes, then ship.
+- Queue status (set 1705): none done. Start: item 1.
