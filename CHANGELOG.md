@@ -1,6 +1,9 @@
 ## Art lane: the Quick Draw lobby tile and stage load pictures for their size
 
 The Quick Draw lobby tile drew a 640 px picture up to 2.3 times its box, and the stage drew 640 to 2400 px copies. The tile now has a ladder for wider windows and one for phones, and the stage has its own ladder for the 540 px stage. The old copies are removed.
+## Games lane: new game Hat Check and Hat Check Boost
+
+Seven guests hand in their hats and the hats come back in a random order, one guest at a time. The game counts the guests who get their own hat and lights each one gold; the number right pays, and all seven right is a 1-in-5,040 result (exactly six right cannot happen). 96.0000% exact over all 5,040 returns (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 0 or 1 right). The simulator checks the counts against the derangement numbers by two methods.
 
 ## Art lane: the Catch lobby tile and game stage load pictures for their size
 
