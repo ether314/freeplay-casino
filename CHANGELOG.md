@@ -1,3 +1,7 @@
+## UI lane: the slot machines fit a phone held sideways at 568 by 320
+
+On a short phone held sideways (320 pixels tall or less), the slot cabinets (Slots, Vault Rush, Gem Rush and the others on the same frame) put the reels on the left and the balance, the Turbo and Auto buttons and SPIN on the right. SPIN was below the bottom of the screen; it is now in view. The labels above the balance and win figures are slightly smaller at that size (about 10 pixels); the figures themselves are unchanged. Sizes from 375 pixels tall are unchanged.
+
 ## Games lane: new game Longest Climb and Longest Climb Boost
 
 The tiles 1 to 9 are shuffled into a row and the game lights the longest climb: the most tiles that can be picked left to right with each bigger than the last. Its length pays; a row that climbs all the way, or falls all the way, is a 1-in-362,880 jackpot. 96.0000% exact over all 362,880 orders (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the longest climb is 3 or 4). The simulator checks every count against the Robinson-Schensted correspondence.
