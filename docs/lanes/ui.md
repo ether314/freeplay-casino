@@ -52465,3 +52465,7 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 4. Vision: list the portrait routes whose bet dock is sticky (the css rules around lines 1234 to 1320 and 1468) and check one screen each at 390 by 664 at scroll 300 for a dock that covers a control for good. Record the count.
 5. Close sets 1696 and 1697 with one line each.
 - Queue status (set 1697): none done. Start: item 1.
+- set 1697 item 1 (Dice Run at 667 by 375, by eye): bet row, chips and Roll in view below the top bar; the message under the bar. Pass.
+- set 1697 item 2 ("Your numbers" dialog at 667 by 375): not read by eye (the shots tool does not open dialogs). The automatic check (`landscape-check --viewports 667x375`, set 1696) reports 6 dialogs opened and 0 with Close out of reach. Partial: the automatic part passes; the by-eye read is open.
+- set 1697 item 3 (Dice at 390 by 844, end of page, by eye): the stat strip (MULTIPLIER, PAYOUT ON WIN, PROFIT ON WIN), the chips, BET with Roll in view below the top bar. Pass.
+- Queue status (set 1697): items 1 and 3 done; item 2 partly (by-eye read open); item 4 (Vision, dock count) and item 5 (close) open.
