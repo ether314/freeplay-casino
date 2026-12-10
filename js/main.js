@@ -164,6 +164,8 @@ const GAMES = [
   { id: 'mapcolors', name: 'Map Colors', cat: 'table', badge: 'NEW', blurb: 'Six regions · fewest colors that keep neighbors apart pays · 96% return', mod: lazy('./games/mapcolors.js'), art: gameArt.artMapColors },
   { id: 'mapcolorsboost', name: 'Map Colors Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · six regions and colors · a rare map pays 1,699.28× · 102% return', mod: lazy('./games/mapcolors-boost.js'), art: gameArt.artMapColors },
   { id: 'hailstone', name: 'Hailstone', cat: 'table', badge: 'NEW', blurb: 'Halve or triple plus one down to 1 · long falls pay more · 96% return', mod: lazy('./games/hailstone.js'), art: gameArt.artHailstone },
+  { id: 'treeheight', name: 'Tree Height', cat: 'table', badge: 'NEW', blurb: 'Seven keys grow a search tree · balanced or bare pays most · 96% return', mod: lazy('./games/treeheight.js'), art: gameArt.artTreeHeight },
+  { id: 'treeheightboost', name: 'Tree Height Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a search tree of seven keys · a bare chain pays 22× · 102% return', mod: lazy('./games/treeheight-boost.js'), art: gameArt.artTreeHeight },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: lobby.artThreeDice },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: lobby.artThreeDice },
@@ -526,6 +528,8 @@ TRACK_FOR.mapcolors = 'lounge';
 TRACK_FOR.mapcolorsboost = 'lounge';
 TRACK_FOR.hailstone = 'lounge';
 TRACK_FOR.hailstoneboost = 'lounge';
+TRACK_FOR.treeheight = 'lounge';
+TRACK_FOR.treeheightboost = 'lounge';
 TRACK_FOR.dialspreadboost = 'lounge';
 TRACK_FOR.bracketboost = 'lounge';
 TRACK_FOR.balancebeamboost = 'lounge';
