@@ -7090,3 +7090,17 @@ The queue has no unblocked item. Five new items, each with its check:
 5. A short re-check of the lobby's tile titles and blurbs at 360 px after the new tiles (the tile-title clip check). Check: the count of clipped titles written here, 0 wanted.
 - Next: item 5 (the lobby tile clip check at 360 px).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1393 (2026-12-10): Vision 5, the lobby's tile titles and blurbs at 360 px: 371 tiles, 0 clipped, 0 sideways
+- A probe at 360 by 800 on the lobby (the same measure as set 1357's lobby probe): 371 visible tiles; every tile's title and blurb fits its box (scrollHeight and scrollWidth within the client box), and the page has no sideways scroll.
+- No change.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1393, 2026-12-10)
+1. The 390 by 844 and 412 by 915 censuses and the 667 by 375 run after the next games-lane merge. Check: counts hold (0 new pairs at 390 by 844; 38 dock pairs at 412 by 915; Lottery the only fold at 412 by 915; 15 below at 667 by 375; 6 folds at 360 by 800).
+2. Pack Rip's rack (Blocked, set 1379): wait for the games lane's answer in cross-lane.md; no third CSS attempt without a measured cause.
+3. The sticky docks: accepted (set 1578). Check: counts stay as in sets 1375, 1381 and 1392.
+4. The 360 by 800 fold check repeated after each games-lane merge. Check: the fold list written here.
+5. The lobby's tile titles and blurbs at 360 px after each merge (the probe of set 1393: 0 clipped wanted). Check: the count written here.
+- The queue has no unblocked item this set. Next: a fresh full 568 by 320 sweep after the next games-lane merge (item 1 above).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
