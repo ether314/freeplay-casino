@@ -36,6 +36,10 @@ At 568 by 320, the ten set codes are one row across the top of the stage, each a
 
 At 568 by 320, the set codes on the side of Pack Rip are spaced so none overlaps the next. The codes stay readable; they are shorter at that height only.
 
+## UI lane: the Recently played chips put the game category on its own line
+
+On phones up to 480 px wide, each chip in Jump back in shows the game name on one line and its category (for example PLAYER-FAVORED) below it, instead of breaking at the hyphen.
+
 ## Art lane: Plinko shows its board
 
 The lobby picture of Plinko and Plinko Boost is now a peg board with a falling ball and nine bins, to match "nine bins". It showed a coin in bubbles. The game itself is unchanged.
