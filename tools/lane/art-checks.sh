@@ -20,6 +20,10 @@ checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-si
 out=$(VERIFY=1 node tools/playtest/backdrop-boxes.cjs 2>&1); code=$?
 printf '%-22s exit %s  %s\n' "backdrop-boxes" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -E '^(STALE|GREW|fix:)' | head -8; }
+# no two different games draw the same lobby picture (queue 573 item 170; about 10 seconds)
+out=$(node tools/playtest/tile-dupes.cjs 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "tile-dupes" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -E '^(SHARED|page errors|only)' | head -8; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"

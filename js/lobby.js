@@ -147,7 +147,7 @@ export const artDieCoin = () => h('div', { 'aria-hidden': 'true', class: 'art ar
 // four dice, for Six Count (art lane, 2026-11-24): the tile had two dice for a four-dice game
 export const artFourDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 6], [4, 6]].map(([n, f]) => die('x' + n, f))));
 // Repeat Roll: two dice that show the same face, a repeat (art lane, queue 573 item 168)
-export const artRepeatRoll = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 4), die('r', 4));
+export const artRepeatRoll = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 5)); // a double five: the same face twice (art lane, queue 573 item 170)
 // Six Count: four dice, three of them sixes, so the count is three (art lane, queue 573 item 168); Four Dice Hands keeps four sixes, its top hand
 export const artSixCount = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-four' }, h('div', { class: 'art-rays' }), h('div', { class: 'die-row' }, [[1, 6], [2, 6], [3, 2], [4, 6]].map(([n, f]) => die('x' + n, f))));
 // three dice that sum to ten (4 + 3 + 3), for Sum to Ten and its Boost (art lane, queue 573 item 166): the tile shared Dice Climb's single die
@@ -255,17 +255,17 @@ export const artHighTotal = () => h('div', { 'aria-hidden': 'true', class: 'art 
 export const artOddThree = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('3', '♦', true), miniCard('5', '♠', false), miniCard('K', '♥', true)); // three cards (art lane, 2026-11-24)
 export const artSameSuit = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('9', '♣', false), miniCard('4', '♣', false));
 export const artOver14 = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♦', true), miniCard('A', '♠', false));
-export const artLowDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 1), die('r', 1));
+export const artLowDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 1), die('r', 3)); // 1 + 3 = 4, the top of the winning range (queue 573 item 170)
 export const artTopCard = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('Q', '♥', true)); // one card (art lane, 2026-11-24)
 export const artPairParity = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('3', '♣', false), miniCard('5', '♥', true));
 export const artOddTotal = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 3), die('r', 6));
 export const artLuckySeven = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('2', '♦', true), miniCard('5', '♠', false));
 export const artTwinOrSuit = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('7', '♥', true), miniCard('7', '♣', false));
 export const artTripleHeads = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'c'), sym('coin', 'r'));
-export const artMajorityCoins = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'c'), sym('coin', 'r')); // three coins (art lane, 2026-11-24)
+export const artMajorityCoins = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'c'), sym('coin', 'r', 'opacity:0.45;filter:grayscale(0.7)')); // two lit coins and one dim: two or three heads win (queue 573 item 170)
 export const artDoubleHeads = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'r'));
 export const artBigDie = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 6));
-export const artOddDie = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 3));
+export const artOddDie = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 1)); // an odd face (queue 573 item 170)
 export const artBothBig = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 5), die('r', 6));
 export const artEitherBig = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 2), die('r', 5));
 export const artJustOneBig = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 4), die('r', 1));
@@ -280,25 +280,25 @@ export const artSmallDoubles = () => h('div', { 'aria-hidden': 'true', class: 'a
 export const artNoSix = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 2), die('c', 4), die('r', 3)); // three dice, no six (art lane, 2026-11-24)
 export const artDiceThirteen = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 4), die('c', 5), die('r', 4)); // three dice, total 13 (art lane, 2026-11-24)
 export const artBothBlack = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♠', false), miniCard('Q', '♣', false));
-export const artPickCoin = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'c'), sym('coin', 'r'));
+export const artPickCoin = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l', 'opacity:0.45;filter:grayscale(0.7)'), sym('coin', 'c'), sym('coin', 'r', 'opacity:0.45;filter:grayscale(0.7)')); // one lit coin between two dim ones: the pick (queue 573 item 170)
 export const artPickRank = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('K', '♣', false), miniCard('K', '♦', true)); // two cards that match (art lane, 2026-11-24)
 export const artPickCard = () => fanCards([['?', '♠', false], ['?', '♥', true], ['?', '♦', true], ['?', '♣', false]]); // four cards, one to pick (art lane, 2026-11-24)
-export const artFacePick = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 6));
+export const artFacePick = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 6, 'transform:translateY(-14px) rotate(-14deg) scale(1.06)')); // a six turned on its side, so it differs from Big Die's upright six (queue 573 item 170)
 export const artTwoFaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 2)); // one die (art lane, 2026-11-24)
-export const artThreeFaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 1)); // one die (art lane, 2026-11-24)
-export const artFourFaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 3)); // one die (art lane, 2026-11-24)
+export const artThreeFaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 3)); // one die, the face named by the game (queue 573 item 170)
+export const artFourFaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 4)); // one die, the face named by the game (queue 573 item 170)
 export const artFivefaces = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('c', 5)); // one die (art lane, 2026-11-24)
 export const artHeadsHigh = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l', 'transform:scale(0.9)'), h('div', { style: 'transform:scale(1.15)' }, die('r', 6))); // coin 0.9x, die 1.15x in a wrapper: balanced drawn area (art lane, queue 129; the die's class tilt is kept)
 // coin and red card balanced by measured drawn area (art lane, queue 121): the coin was 35% under the pair's mean, the card 35% over; the coin is drawn 1.2x and the card 0.9x
 export const artHeadsRed = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l', 'transform:scale(1.2)'), h('div', { style: 'transform:scale(0.9)' }, miniCard('7', '♦', true)));
 // coin and die balanced by measured drawn area (art lane, queue 123): the coin was 28% over the pair's mean, the die 28% under; the coin is drawn 0.86x and the die 1.34x (its box lays out at 86 px, not 100, measured)
 export const artTailsEven = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'c', 'transform:scale(0.86)'), h('div', { style: 'transform:scale(1.34)' }, die('r', 4)));  // die scale on a wrapper, so the die keeps its class tilt (queue 129)
-export const artAceOrKing = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false)); // one card (art lane, 2026-11-24)
+export const artAceOrKing = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false), miniCard('K', '♥', true)); // an ace and a king (queue 573 item 170)
 export const artBothLow = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('2', '♣', false), miniCard('4', '♦', true));
 export const artBothHigh = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('Q', '♠', false), miniCard('K', '♦', true));
-export const artSevenOrEleven = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 3), die('r', 4));
-export const artSameHalf = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 2), die('r', 3));
-export const artCoinMatch3 = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'c'), sym('coin', 'r'));
+export const artSevenOrEleven = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 1), die('r', 6)); // 1 + 6 = 7 (queue 573 item 170)
+export const artSameHalf = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 4), die('r', 6)); // both in the high half (queue 573 item 170)
+export const artCoinMatch3 = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l', 'margin-right:-22px'), sym('coin', 'c'), sym('coin', 'r', 'margin-left:-22px')); // three coins overlapping, all the same (queue 573 item 170)
 export const artExactlyTwo = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'c'), sym('coin', 'r')); // three coins (art lane, 2026-11-24)
 export const artLowThree = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 1), die('c', 2), die('r', 4)); // three dice, total 7 or less (art lane, 2026-11-24)
 export const artDiceRun = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 3), die('c', 4), die('r', 5)); // three dice in a row (art lane, 2026-11-24)

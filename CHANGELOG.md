@@ -1,6 +1,10 @@
+## Art lane: eight more lobby tiles stop sharing a picture
+
+Repeat Roll, Seven or Eleven, Same Half, Low Dice, Three Faces, Odd Die, Four Faces, Face Pick, Ace or King, Majority Coins, Pick a Coin and Coin Match Three each showed the same dice, card or coins as another game. They now differ (other faces, an ace and a king, dim and overlapping coins), and a new check fails if two different games ever draw the same lobby picture.
+
 ## Art lane: Let It Ride, 21 Plus Three and Nudge Reels have their own lobby pictures
 
-These three tiles shared a picture with Card Run and Triple Seven. Let It Ride now shows a pair of jacks, 21 Plus Three three sevens, and Nudge Reels two sevens and the gold bars (a near miss). Every lobby picture now belongs to one game and its Boost twin.
+These three tiles shared a picture with Card Run and Triple Seven. Let It Ride now shows a pair of jacks, 21 Plus Three three sevens, and Nudge Reels two sevens and the gold bars (a near miss).
 
 ## Art lane: Repeat Roll and Six Count have their own lobby pictures
 
@@ -74,6 +78,14 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Two Dice and Six Symbols have full-height pick numbers on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the pick numbers of Two Dice, Two Dice Boost, Six Symbols and its boost are 44 px tall and wide, not 31 px tall and 40 px wide. The row wraps onto a second line when it needs the room. The Roll button stays above the bottom edge.
+
+## UI lane: the face-pick games have full-size chips and pick numbers on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips and the pick numbers on Face Picks, Four, Five and Three Faces, Two Faces, Double Pick, Triple Pick and their boosts are 44 px, not 35 to 42 px, and Double and Triple Pick's dice faces and bet buttons are 44 px too. The pick row wraps onto a second line when it needs the room. The Roll or Deal button stays above the bottom edge.
 
 ## UI lane: Dice Duel, Coin Streak, Ladder and Over-Under have full-size chips on a short landscape phone
 
