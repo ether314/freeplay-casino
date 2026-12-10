@@ -2735,3 +2735,6 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 
 /* UI-1739-2: Vault Rush's and Vault Rush Boost's win line sits over the 3D drum art at 320 by 568, and its 17 px text measured 4.01 to 4.29:1. A dark plate behind the line keeps the text at 4.5:1 without changing the layout (the padding is inside the line's min-height). */
 body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 8px; padding: 2px 10px; }
+
+/* UI-O1450-1: the header's sound toggle and its more button sit 6 px apart at 1280 by 900 (tools/ui/tap-gap.cjs: one pair on the lobby, both lobby and card routes). A gap of 8 px puts them on the same 8 px bar as the phone layouts. Set 1450. */
+.topbar .sound { gap: 8px; }
