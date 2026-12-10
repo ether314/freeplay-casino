@@ -52944,3 +52944,29 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 2. The sticky-bar exemption already covers text fully inside an opaque bar (audit.cjs, the set 953 rule). Record in the set 1739 limit that the Roulette numbers 16 and 19 are partly under the bar, so the exemption does not reach them; the limit is correct as written.
 3. Close set 1742: one line each, then ship.
 - Queue status (set 1742): none done. Start: item 1.
+- set 1742 item 1 (done): `tools/ui/audit.cjs contrast --dialogs` opens each screen's "Your numbers" and its Paytable and samples the text inside the dialog's box (six pixels in from its border). First run (the box test on the centre only): 32 lines on 387 screens, all Paytable table cells cut by the dialog's bottom edge and sampled on its gold border (Stable Match, Stable Match Boost, Nim Heaps, Subset Sum Boost, Tile Spiral Boost, Pairing Up Boost, Code Breaker Boost); a screenshot of Stable Match showed the cell text readable, so those were false findings. Fixed in the tool, not the game: a line counts only when all of it is inside the dialog, six pixels in. Result: `contrast --dialogs --widths 390`: 506 dialogs measured on 387 screens, clean, exit 0. Limit recorded: a table row cut by a scrolling dialog's bottom edge is not judged; it is judged when scrolled into view. Not run at 844 by 390 yet (set 1743 candidate).
+- set 1742 item 2 (sticky-bar exemption): the audit's exemption covers text fully inside an opaque sticky bar (set 953). The Roulette numbers 16 and 19 are only partly under the dock, so the exemption does not reach them, and the set 1739 limit stands as written.
+- Queue status (set 1742): items 1 and 2 done; item 3 is this line. Next: write set 1743 from the Vision list.
+
+## Set 1743 (written when set 1742 closed; each item names its check)
+1. Dialog contrast on a phone held sideways: `node tools/ui/audit.cjs contrast --dialogs --widths 844 --height 390`, exit 0 or each line named with its fix.
+2. One line in `docs/lanes/README.md` (the layout-audit list) for `contrast --dialogs`. Check: `grep -n "contrast --dialogs" docs/lanes/README.md` finds it.
+3. Close set 1743: one line each, then ship.
+- set 1743 item 1 (dialog contrast at 844 by 390): 510 dialogs measured on 389 screens, clean, exit 0. Pass.
+- set 1743 item 2: the `contrast --dialogs` line is in `docs/lanes/README.md` under the layout-audit list, after `clip-scan`. Check: the grep finds it (done).
+- Queue status (set 1743): both done. Next: write set 1744 from the Vision list.
+
+## Set 1744 (written when set 1743 closed; each item names its check)
+1. A full regression run at 390 by 844 after sets 1724 to 1743: `node tools/ui/audit.cjs all --widths 390 --report <scratchpad>/all390.txt` (layout, contrast, keyboard, about eight minutes; run in the background with one wait for its exit, as the rules require). Check: `ALL: clean`, exit 0, or each finding named with its fix.
+2. Close set 1744: one line each, then ship.
+- Queue status (set 1744): none done. Start: item 1.
+
+## Set 1745 (the manager's two decisions of 09:31 and 10:04 UTC, read in set 1744's wait; each item names its check)
+1. Lottery Draw at 568 by 320 (the manager's decision 1: take it as a cross-lane change, or park it with "Tried:"). Measured 2026-12-10: the Draw button (`.gs-actions`) sits at 601 to 661 px at 568 by 320, and its label row at 485. The 10-column number grid is 244 px tall (212 to 456), the HUD 57 px, the draw block 68 px. A fix has to save about 290 px; a cell-size change saves about 50 px. Tried: (a) set 1721, the grid's track sizing, reverted (Draw stayed below the fold); (b) set 1720's landscape grid, reverted; (c) this set, the two-column stack needs `lt-panel` split, which the games lane's markup holds in one block. Decision: parked with this evidence; the cross-lane request in `docs/lanes/cross-lane.md` stays open. Check: `docs/lanes/ui.md` carries this "Tried:" line (done).
+2. Five new Vision items from the ui goal (the manager's decision 2), each with its check:
+   a. Lobby at 320 by 568: the top bar's balance chip and the "Session" chip wrap onto two rows at 320; check: `node tools/ui/overlap-check.cjs --width 320 --height 568 --ids lobby` clean and a shot read by eye.
+   b. Game titles at 1280: the "← Lobby" link and title on desktop read as one row at every game; check: `node tools/ui/audit.cjs header --widths 1280` exit 0.
+   c. Lobby tile PLAY labels at 390 are the same size on every tile: check: `node tools/ui/title-sizes.cjs` at 390 exit 0 with the PLAY count recorded.
+   d. Phone portrait 390 by 844: the bet dock's chips and Spin stay above the bottom edge on the slots family: check: `node tools/ui/fold-check.cjs --ids slots,vaultrush,gem3d` folds 0.
+   e. The landscape hero card at 844 by 390: the hero title is one line: check: `node tools/ui/small-text.cjs --width 844 --height 390 --ids lobby`, and a read of the hero's line count.
+- Queue status (set 1745): item 1 parked with evidence; item 2 is queued (a to e). Start: 2a.

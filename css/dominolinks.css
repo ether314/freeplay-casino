@@ -1,0 +1,32 @@
+/* Domino Links (games lane): five dominoes with three-color ends (each color also has a letter and a shape); a link mark between neighbors whose touching ends match. */
+.dominolinks { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dominolinks .game-head { width: 100%; }
+.dml-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.dml-row { display: flex; align-items: center; justify-content: center; gap: 1px; }
+.dml-domino { display: flex; flex-direction: row; flex: 1 1 0; min-width: 0; max-width: 62px; border-radius: 9px; border: 2px solid #1b1230; overflow: hidden; background: #fffdf6; }
+.dml-domino.empty { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+.dml-end { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 46px; font-family: var(--display); font-size: 13px; font-weight: 800; color: #1b1230; letter-spacing: -0.5px; }
+.dml-end.l { border-right: 2px solid #1b1230; }
+.dml-end.c0 { background: #ffb3c0; }
+.dml-end.c1 { background: #8fd9e6; }
+.dml-end.c2 { background: #b8e6a0; }
+.dml-join { width: 14px; flex: none; text-align: center; font-size: 17px; font-weight: 800; }
+.dml-join.link { color: #f2c75c; }
+.dml-join.gap { color: #9aa0b8; }
+.dml-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 12px; }
+.dml-risk { display: flex; gap: 8px; justify-content: center; }
+.dml-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.dml-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.dml-riskbtn:disabled { opacity: 0.6; }
+@media (max-width: 359px) { .dml-join { width: 10px; font-size: 15px; } .dml-end { font-size: 11px; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .dominolinks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .dominolinks .game-head { grid-column: 1 / -1; }
+  .dominolinks .dml-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .dominolinks .dml-end { height: 34px; }
+  .dominolinks .dml-count { margin-top: 6px; }
+  .dominolinks .dice-message, .dominolinks .bj-panel, .dominolinks .hint { grid-column: 2; width: 100%; margin: 0; }
+  .dominolinks .hint { display: none; }
+  .dominolinks .dml-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .dominolinks .bj-panel { gap: 6px; }
+}

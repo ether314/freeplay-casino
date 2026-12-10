@@ -1,3 +1,28 @@
+## Art lane: four BOOSTED pictures clear their badge
+
+Nim Heaps Boost, Code Breaker Boost, Ladder Climb Boost and Tangle Boost each had a picture shape touching the BOOSTED pill at phone width. The pictures sit a few units lower, so each has a clear gap under the pill. The plain tiles share these pictures and move with them.
+## Games lane: new game Seating Chart and Seating Chart Boost
+
+Five couples (ten guests) are seated at random in a row of ten seats, one guest at a time. The game counts the couples who end up side by side and lights each pair gold; the count pays, and all five couples together is a 1-in-945 result. 96.0000% exact over all 3,628,800 seatings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when 0 or 1 couples sit together). The simulator recounts every seating by inclusion-exclusion.
+
+## Art lane: the Gem Rush reel background loads 76 KB less on a phone held sideways at 2x
+
+On a phone held sideways (601 to 900 px wide, 430 px high or less) at 1.5x to 3x, the velvet behind the reels now loads its 26 KB copy instead of the 102 KB one: the reel window is smaller there than the width suggests, and the smaller copy reads 41 to 44 dB of a 41 dB target. A new check, `tools/playtest/machine-bg-draws.cjs`, reads the machine's background pictures at each window and density.
+
+## Art lane: the Crown Wild Triple picture shows a cherry
+
+The Boost pays three cherries, but the picture showed a gem on the right reel. It now shows the game's cherry symbol there, beside the 7 and the wild crown. The plain Crown Wild Triple shares the picture.
+## Games lane: new game Domino Links and Domino Links Boost
+
+Five dominoes are dealt in a row, each end one of three colors (with a letter and a shape as well). Where the right end of a domino matches the left end of the next, a link joins them. The game counts the links and the longest chain; the pair pays, and a chain of four links is a 1-in-81 result. 96.0000% exact over all 59,049 deals (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for no links or one link). The simulator recounts every deal with a dynamic program.
+## Art lane: the Gem Rush reels load 45 to 60 KB less on a large phone held sideways at 2x
+
+On a phone held sideways that is more than 900 px wide and 430 px high or less (a Pixel at 915 by 412, a 901 by 400 window at 2x), the reel pictures now load copies sized to the reel as drawn: 62 KB less for eight symbols at 915 by 412 and 45 KB less at 901 by 400. They stay sharp (42.6 dB or better of a 41 dB target).
+
+## Art lane: the Two From the Bag picture shows six balls
+
+The picture had three balls; the copy says six balls, two red. It now shows six balls in two rows of three, two red and four blue. The plain tile and the Boost share the picture.
+
 ## Art lane: the Slide Puzzle picture clears the BOOSTED pill
 
 On Slide Puzzle Boost the top-left tile touched the corner of the BOOSTED pill at phone width. The board now sits 8 units lower, so the pill and the tiles have a clear gap. The plain Slide Puzzle shares the picture and moves with it.

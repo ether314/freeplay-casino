@@ -199,7 +199,7 @@ export const artNimHeaps = () => {
   const rows = [[5, GOLD, 0], [3, TEAL, 0], [6, SKY, 2]];
   const out = [];
   rows.forEach(([n, color, lit], r) => {
-    for (let i = 0; i < n; i++) out.push(el('rect', { x: 22 + i * 26, y: 16 + r * 34, width: 18, height: 28, rx: 6, fill: i >= n - lit ? '#fff' : color, stroke: i >= n - lit ? GOLD : INK, 'stroke-width': i >= n - lit ? 4 : 2 }));
+    for (let i = 0; i < n; i++) out.push(el('rect', { x: 22 + i * 26, y: 30 + r * 34, width: 18, height: 28, rx: 6, fill: i >= n - lit ? '#fff' : color, stroke: i >= n - lit ? GOLD : INK, 'stroke-width': i >= n - lit ? 4 : 2 }));
   });
   return frame('nim', ...out);
 };
@@ -292,10 +292,10 @@ export const artTangle = () => {
   const perm = [3, 0, 4, 1, 2];
   const cols = [GOLD, TEAL, SKY, PINK, PEACH];
   const out = [];
-  perm.forEach((to, i) => out.push(el('line', { x1: xs[i], y1: 36, x2: xs[to], y2: 114, stroke: '#d9c7ff', 'stroke-width': 3, 'stroke-linecap': 'round' })));
+  perm.forEach((to, i) => out.push(el('line', { x1: xs[i], y1: 44, x2: xs[to], y2: 120, stroke: '#d9c7ff', 'stroke-width': 3, 'stroke-linecap': 'round' })));
   xs.forEach((x, i) => {
-    out.push(el('circle', { cx: x, cy: 36, r: 9, fill: cols[i], stroke: INK, 'stroke-width': 2 }));
-    out.push(el('circle', { cx: x, cy: 114, r: 9, fill: cols[perm.indexOf(i)], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('circle', { cx: x, cy: 44, r: 9, fill: cols[i], stroke: INK, 'stroke-width': 2 }));
+    out.push(el('circle', { cx: x, cy: 120, r: 9, fill: cols[perm.indexOf(i)], stroke: INK, 'stroke-width': 2 }));
   });
   return frame('tangle', ...out);
 };
@@ -842,7 +842,7 @@ export const artCodeBreaker = () => {
   // a secret row (hidden, with one peg revealed) over a guess row, with a black and a white mark beside the guess
   const cols = [PINK, SKY, TEAL];
   const out = [];
-  [[16, [0, 1, 2], true], [78, [0, 2, 1], false]].forEach(([y, row, hidden]) => {
+  [[30, [0, 1, 2], true], [92, [0, 2, 1], false]].forEach(([y, row, hidden]) => {
     row.forEach((c, i) => {
       const x = 22 + i * 52;
       out.push(el('rect', { x, y, width: 44, height: 44, rx: 10, fill: hidden && i > 0 ? '#3a2f55' : cols[c], stroke: INK, 'stroke-width': 2 }));
@@ -851,8 +851,8 @@ export const artCodeBreaker = () => {
       out.push(t);
     });
   });
-  out.push(el('circle', { cx: 190, cy: 90, r: 9, fill: '#0c0a12', stroke: '#fff', 'stroke-width': 3 }));
-  out.push(el('circle', { cx: 190, cy: 114, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: 190, cy: 104, r: 9, fill: '#0c0a12', stroke: '#fff', 'stroke-width': 3 }));
+  out.push(el('circle', { cx: 190, cy: 128, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2 }));
   return frame('code', ...out);
 };
 
@@ -931,21 +931,21 @@ export const artLadderClimb = () => {
   // five rails, six levels of rungs (one rung per level, never two side by side), and a gold path walked down from the left rail
   const out = [];
   const X = (i) => 28 + i * 36;
-  const LY = (l) => 40 + l * 16;
+  const LY = (l) => 48 + l * 16;
   const gaps = [0, 2, 1, 3, 0, 2]; // the rung on each level joins rail g to rail g + 1
-  for (let i = 0; i < 5; i++) out.push(el('line', { x1: X(i), y1: 20, x2: X(i), y2: 130, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  for (let i = 0; i < 5; i++) out.push(el('line', { x1: X(i), y1: 34, x2: X(i), y2: 138, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
   gaps.forEach((g, l) => out.push(el('line', { x1: X(g), y1: LY(l), x2: X(g + 1), y2: LY(l), stroke: SKY, 'stroke-width': 5, 'stroke-linecap': 'round' })));
   // the marker starts on rail 0 and crosses at every rung that touches its rail
   let c = 0;
-  const pts = [[X(0), 20]];
+  const pts = [[X(0), 34]];
   gaps.forEach((g, l) => {
     pts.push([X(c), LY(l)]);
     if (g === c) c = g + 1; else if (g + 1 === c) c = g;
     pts.push([X(c), LY(l)]);
   });
-  pts.push([X(c), 130]);
+  pts.push([X(c), 138]);
   out.push(el('polyline', { points: pts.map(([x, y]) => `${x},${y}`).join(' '), fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  out.push(el('circle', { cx: X(c), cy: 130, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: X(c), cy: 138, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
   return frame('ladder', ...out);
 };
 
@@ -1118,4 +1118,30 @@ export const artTileSpiral = () => {
   out.push(el('polyline', { points: pts, fill: 'none', stroke: GOLD, 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   out.push(el('circle', { cx: c(4)[0], cy: c(4)[1], r: 6, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
   return frame('spiral', ...out);
+};
+
+export const artDominoLinks = () => {
+  // four dominoes in a row, the touching ends matching (gold links) between the first three
+  const out = [];
+  const cols = [[PINK, SKY], [SKY, TEAL], [TEAL, GOLD], [PEACH, PINK]];
+  cols.forEach(([a, b], i) => {
+    const x = 10 + i * 46;
+    out.push(el('rect', { x, y: 62, width: 36, height: 22, rx: 5, fill: a, stroke: INK, 'stroke-width': 2 }));
+    out.push(el('rect', { x: x + 18, y: 62, width: 18, height: 22, rx: 5, fill: b, stroke: INK, 'stroke-width': 2 }));
+    if (i < 2) out.push(el('path', { d: `M${x + 37} 73 h9`, stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  });
+  return frame('dlinks', ...out);
+};
+
+export const artSeatingChart = () => {
+  // a row of ten seats colored by couple, two neighboring couples outlined gold
+  const out = [];
+  const cols = [PINK, PINK, SKY, TEAL, TEAL, PEACH, GOLD, SKY, GOLD, PEACH];
+  const pair = new Set([0, 1, 3, 4]);
+  cols.forEach((c, i) => {
+    const x = 6 + i * 19;
+    out.push(el('rect', { x, y: 60, width: 16, height: 30, rx: 5, fill: c, stroke: pair.has(i) ? GOLD : INK, 'stroke-width': pair.has(i) ? 3.5 : 2 }));
+  });
+  out.push(el('path', { d: 'M12 50 q10 -16 20 0 M63 50 q10 -16 20 0', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('seats', ...out);
 };

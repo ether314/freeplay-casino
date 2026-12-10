@@ -131,12 +131,13 @@ export const artDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-d
 // one die, for Dice Climb: the game rolls one six-sided die each time (art lane, 2026-11-24; the two-die tile was the wrong picture)
 export const artOneDie = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 4));
 // balls from a bag, for Two From the Bag (art lane, 2026-11-24): the game draws two balls from six, two red and four blue; the tile shows two red and one blue
-const ball = (colour) => s('svg', { viewBox: '0 0 100 100', width: 64, height: 64, 'aria-hidden': 'true', style: 'filter: drop-shadow(0 8px 8px rgba(0,0,0,0.45));' },
+const ball = (colour, size = 64) => s('svg', { viewBox: '0 0 100 100', width: size, height: size, 'aria-hidden': 'true', style: 'filter: drop-shadow(0 8px 8px rgba(0,0,0,0.45));' },
   s('circle', { cx: 50, cy: 50, r: 44, fill: colour, stroke: '#2a1a00', 'stroke-width': 3 }),
   s('circle', { cx: 50, cy: 50, r: 19, fill: '#fff6c8' }),
   s('circle', { cx: 36, cy: 32, r: 11, fill: '#ffffff', opacity: 0.35 }));
 export const artBalls = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus art-balls' }, h('div', { class: 'art-rays' }),
-  h('div', { style: 'position:relative;z-index:2;display:flex;gap:8px;align-items:center;' }, [ball('#c4281c'), ball('#1d4fb8'), ball('#c4281c')]));
+  h('div', { style: 'position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,48px);gap:8px;margin-top:12px;' }, ['#c4281c', '#1d4fb8', '#1d4fb8', '#1d4fb8', '#c4281c', '#1d4fb8'].map((c) => ball(c, 48))));
+// six balls, two red and four blue, for Two From the Bag (art lane, 2026-12-10): the copy says six balls, two red; the tile had three
 // a die and a coin, for Roll and Flip (art lane, 2026-11-24): the game rolls one die and flips that many coins; the tile had two dice and no coin
 // a six-sided die showing a six, for Six Again (art lane, 2026-11-24): the game's face to watch is the six, which rolls again
 export const artSixDie = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice art-one' }, h('div', { class: 'art-rays' }), die('c', 6));
@@ -222,7 +223,8 @@ export const artDoubles = () => h('div', { 'aria-hidden': 'true', class: 'art ar
 export const artAceHunt = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('A', '♠', false)); // one card (art lane, 2026-11-24)
 export const artSuitHunt = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('Q', '♠', false)); // one card (art lane, 2026-11-24)
 export const artPackRip = () => h('div', { 'aria-hidden': 'true', class: 'art art-pr' }, h('div', { class: 'art-rays' }), ...[['sprout', 'cloudreach'], ['ember', 'glowfen'], ['prism', 'starfall']].map(([t, set]) => h('img', { class: 'pr-tp ' + t, src: `assets/packrip/${set}/pack-${t}-200.webp`, alt: '', width: '200', height: '312', draggable: 'false', decoding: 'async' }))); // Pack Rip (art lane, 2026-12-09): three foil packs from three sets (Cloudreach, Glowfen, Starfall), Glowfen's Ember in front, so the tile shows there is more than one set
-export const artWildTriple = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c'), sym('bell', 'r'));
+// the right reel shows a cherry, for Crown Wild Triple Boost's three-cherries pay (art lane, 2026-12-10): the picture had a gem there
+export const artWildTriple = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('seven', 'l'), sym('crown', 'c'), sym('cherry', 'r'));
 export const artBellBonus = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('bell-gold', 'l'), sym('bell-gold', 'c'), sym('bell-gold', 'r'));
 export const artStarDouble = () => h('div', { 'aria-hidden': 'true', class: 'art art-slots' }, h('div', { class: 'art-rays' }), sym('star', 'l'), sym('star', 'c'), sym('seven', 'r'));
 export const artRising = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), miniCard('4', '♣', false), miniCard('7', '♥', true), miniCard('K', '♠', false));
