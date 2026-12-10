@@ -6,8 +6,9 @@ import { reducedMotion } from '../ui.js';
 export const enabled = () => !reducedMotion();
 /** The light each rarity gives off, rarest last. */
 export const RARITY_LIGHT = ['#d6dcea', '#9be8b8', '#7cc4ff', '#c99bff', '#ffd56a', '#ff8fd0'];
-/** What each set throws when a rare card turns over (the shapes of its glitter tile): a kind, its color, the gravity it drifts under (negative rises) and the drag that makes it float. Glowfen has none and keeps sparks and stars. */
+/** What each set throws when a rare card turns over (the shapes of its glitter tile): a kind, its color, the gravity it drifts under (negative rises) and the drag that makes it float. */
 export const SET_FLAVOR = {
+  glowfen: { kind: 'ember', color: '#c8ff7a', gravity: -60, drag: 1.4 }, // fireflies
   starfall: { kind: 'fall', color: '#ffe9a0', gravity: 60, drag: 1.5 },
   frostveil: { kind: 'flake', color: '#d8f4ff', gravity: 70, drag: 1.5 },
   tidepool: { kind: 'bubble', color: '#a8ecff', gravity: -150, drag: 1.4 },
@@ -72,10 +73,11 @@ export function makeFx(host) {
   }
 
   /** The set's own particles (petals, embers, bubbles ...) drifting out of (x, y); nothing for a set with no flavor. */
-  function flavor(x, y, setId, count) {
+  function flavor(x, y, setId, count, opts = {}) {
     const f = SET_FLAVOR[setId];
     if (!f || !count) return;
-    burst(x, y, { color: f.color, count, speed: 300, spread: Math.PI * 2, gravity: f.gravity, kinds: [f.kind], size: 1.9, drag: f.drag, life: 2.3 });
+    const { fountain, ...rest } = opts; // fountain: shoot against the drift (down for a shape that rises, up for one that falls), so it hangs in the air instead of leaving at once
+    burst(x, y, { color: f.color, count, speed: 300, spread: Math.PI * 2, gravity: f.gravity, kinds: [f.kind], size: 1.9, drag: f.drag, life: 2.3, ...(fountain ? { angle: f.gravity < 0 ? Math.PI / 2 : -Math.PI / 2 } : {}), ...rest });
   }
 
   /** Turning rays of light behind the card for `ms` milliseconds. */
