@@ -1,6 +1,9 @@
 ## Art lane: four BOOSTED pictures clear their badge
 
 Nim Heaps Boost, Code Breaker Boost, Ladder Climb Boost and Tangle Boost each had a picture shape touching the BOOSTED pill at phone width. The pictures sit a few units lower, so each has a clear gap under the pill. The plain tiles share these pictures and move with them.
+## Games lane: new game Seating Chart and Seating Chart Boost
+
+Five couples (ten guests) are seated at random in a row of ten seats, one guest at a time. The game counts the couples who end up side by side and lights each pair gold; the count pays, and all five couples together is a 1-in-945 result. 96.0000% exact over all 3,628,800 seatings (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when 0 or 1 couples sit together). The simulator recounts every seating by inclusion-exclusion.
 
 ## Art lane: the Gem Rush reel background loads 76 KB less on a phone held sideways at 2x
 

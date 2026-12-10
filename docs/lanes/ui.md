@@ -52960,3 +52960,13 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 1. A full regression run at 390 by 844 after sets 1724 to 1743: `node tools/ui/audit.cjs all --widths 390 --report <scratchpad>/all390.txt` (layout, contrast, keyboard, about eight minutes; run in the background with one wait for its exit, as the rules require). Check: `ALL: clean`, exit 0, or each finding named with its fix.
 2. Close set 1744: one line each, then ship.
 - Queue status (set 1744): none done. Start: item 1.
+
+## Set 1745 (the manager's two decisions of 09:31 and 10:04 UTC, read in set 1744's wait; each item names its check)
+1. Lottery Draw at 568 by 320 (the manager's decision 1: take it as a cross-lane change, or park it with "Tried:"). Measured 2026-12-10: the Draw button (`.gs-actions`) sits at 601 to 661 px at 568 by 320, and its label row at 485. The 10-column number grid is 244 px tall (212 to 456), the HUD 57 px, the draw block 68 px. A fix has to save about 290 px; a cell-size change saves about 50 px. Tried: (a) set 1721, the grid's track sizing, reverted (Draw stayed below the fold); (b) set 1720's landscape grid, reverted; (c) this set, the two-column stack needs `lt-panel` split, which the games lane's markup holds in one block. Decision: parked with this evidence; the cross-lane request in `docs/lanes/cross-lane.md` stays open. Check: `docs/lanes/ui.md` carries this "Tried:" line (done).
+2. Five new Vision items from the ui goal (the manager's decision 2), each with its check:
+   a. Lobby at 320 by 568: the top bar's balance chip and the "Session" chip wrap onto two rows at 320; check: `node tools/ui/overlap-check.cjs --width 320 --height 568 --ids lobby` clean and a shot read by eye.
+   b. Game titles at 1280: the "← Lobby" link and title on desktop read as one row at every game; check: `node tools/ui/audit.cjs header --widths 1280` exit 0.
+   c. Lobby tile PLAY labels at 390 are the same size on every tile: check: `node tools/ui/title-sizes.cjs` at 390 exit 0 with the PLAY count recorded.
+   d. Phone portrait 390 by 844: the bet dock's chips and Spin stay above the bottom edge on the slots family: check: `node tools/ui/fold-check.cjs --ids slots,vaultrush,gem3d` folds 0.
+   e. The landscape hero card at 844 by 390: the hero title is one line: check: `node tools/ui/small-text.cjs --width 844 --height 390 --ids lobby`, and a read of the hero's line count.
+- Queue status (set 1745): item 1 parked with evidence; item 2 is queued (a to e). Start: 2a.

@@ -1132,3 +1132,16 @@ export const artDominoLinks = () => {
   });
   return frame('dlinks', ...out);
 };
+
+export const artSeatingChart = () => {
+  // a row of ten seats colored by couple, two neighboring couples outlined gold
+  const out = [];
+  const cols = [PINK, PINK, SKY, TEAL, TEAL, PEACH, GOLD, SKY, GOLD, PEACH];
+  const pair = new Set([0, 1, 3, 4]);
+  cols.forEach((c, i) => {
+    const x = 6 + i * 19;
+    out.push(el('rect', { x, y: 60, width: 16, height: 30, rx: 5, fill: c, stroke: pair.has(i) ? GOLD : INK, 'stroke-width': pair.has(i) ? 3.5 : 2 }));
+  });
+  out.push(el('path', { d: 'M12 50 q10 -16 20 0 M63 50 q10 -16 20 0', fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('seats', ...out);
+};
