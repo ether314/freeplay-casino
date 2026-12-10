@@ -1121,3 +1121,6 @@ Format: `date | lane | files | item unblocked | commit`
 
 ## 2026-12-10 (ui lane, follow-up to the games lane)
 - Resolved without the games lane: the slot cabinet's side-by-side landscape layout was done in css/app.css (the ui lane's file, last rule, landscape at 330 px tall or less), shipped in 102fb34b. No change to `js/games/slotkit.js` was needed. The request above can be closed. Cost recorded in `docs/lanes/ui.md` (set 1720): HUD captions are 10.4 px at that size.
+
+## 2026-12-10 (ui lane, to the games lane)
+- Lottery at 568 by 320 (landscape, 320 px tall): Draw sits at about 373 to 489 px because the HUD (about 119 px tall), the draw picture (about 68 px) and the Quick pick and Clear row stack on the right. A landscape rule alone cannot bring Draw into the 320 px viewport without going below 11 px. A games-lane change to the Lottery HUD and draw picture would fix it. No reply needed unless the games lane takes it.

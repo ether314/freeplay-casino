@@ -1,3 +1,7 @@
+## UI lane: Longest Climb and Longest Climb Boost show Deal on a short phone held sideways
+
+On a phone held sideways 320 pixels tall or less, the board sits on the left and the bet panel on the right, so Deal is in view (it was below the bottom of the screen). The "BET" label is slightly smaller at that size. Other sizes are unchanged.
+
 ## UI lane: the slot machines fit a phone held sideways at 568 by 320
 
 On a short phone held sideways (320 pixels tall or less), the slot cabinets (Slots, Vault Rush, Gem Rush and the others on the same frame) put the reels on the left and the balance, the Turbo and Auto buttons and SPIN on the right. SPIN was below the bottom of the screen; it is now in view. The labels above the balance and win figures are slightly smaller at that size (about 10 pixels); the figures themselves are unchanged. Sizes from 375 pixels tall are unchanged.
