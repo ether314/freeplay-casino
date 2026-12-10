@@ -8779,8 +8779,14 @@ The queue has no unblocked item. Five new items, each with its check:
 - Found while checking item 5 (pre-existing, not caused by the change: the same break is in the base screenshot): the arcade table's "Last five" cell breaks mid-word at 360 px ("No / — score / s yet"). Filed as set 1500 item 1.
 - Next: set 1500 (queue below). Usage: weekly figure: not visible. Five-hour figure: not visible.
 
-## Queue for set 1500 (start item 1 next)
-1. The arcade table's "Last five" cell at 360 and 390 px: "No scores yet" breaks mid-word. Fix in css/app.css (phone widths, the table's last column: keep the words whole, no mid-word break). Check: a screenshot at 360 shows no mid-word break, and the audit on arcade at 360 and 390 stays clean.
+## Set 1500 (2026-12-10): the arcade table's last column (as recorded)
+- Item 1 done: the last cell of a page table at 560 px and under uses `overflow-wrap: break-word` (it was `anywhere`, which split "No scores yet" into "score / s", UI-O1500-1). Checks: a screenshot at 360 shows "No / scores / yet"; the layout audit on arcade and progress at 360 and 390 is clean. The base screenshot showed the same break before the change, so the change is the fix.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1501 (start item 1 next)
+1. The progress page's table at 360 and 390 px: screenshot the table and check that no header or cell breaks a word (the "This week (0)" header wraps at word ends). Check: a screenshot at 360 with no mid-word break, and the audit on progress clean at 360 and 390.
+2. The arcade table's "First play: +15 XP" cell at 360 px wraps to three lines in each row. Measure the row height at 360 and 390 px. Check: a short table in the notes; if a row is over 90 px tall, shorten the cell's copy in css/app.css only (no change to js/features/arcade.js).
+3. The sort buttons' phone rule (UI-O1499-2) at 412 and 561 px: confirm the buttons are the same block width as at 360 and do not overlap. Check: overlap 0 and tap-size 0 at 412×915 and 561×844 on the arcade route.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
 ## Vision list (refreshed after set 1493, superseded by the list above)
