@@ -14657,7 +14657,7 @@ QUEUE 6 (written 2026-12-10, each item names its check):
 - (a) DONE Q12 bands 39 and 40 (57,000 to 60,000 px): two defects, Orbit Match and Ring Echo, both on the shared wheel (see below). Other tiles fine.
 - (b) DONE (`artTopDie`: three dice, the six lit gold in the middle). artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
 - (c) DONE (`artSicBo`: three tumbling dice in a bowl). Sic Bo and its boost were a three-dice row like artThreeDice.
-NEXT (queue 15, written 2026-12-10): (a) bands 84,000 and 85,500 px; then (b) bands 87,000 and 88,500; then (c) bands 90,000 and 91,500.
+NEXT (queue 15, written 2026-12-10): (c) bands 90,000 and 91,500 px; then queue 16 (the rest of the page, from 93,000 px).
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
@@ -14728,6 +14728,9 @@ QUEUE 14 (written 2026-12-10):
 Queue 14 (2026-12-10): (a) Lone One and All Same at 2x, no change. (b) bands 78,000 and 79,500, no defect confirmed. (c) bands 81,000 and 82,500, no defect.
 
 QUEUE 15 (written 2026-12-10): the rest of the page, the same method (one line per tile, a file changed only for a measured defect, a 2x read for any face or total too small at 1x). The page is 113,607 px tall.
-- (a) Q12 bands 84,000 and 85,500 px.
-- (b) Q12 bands 87,000 and 88,500 px.
+- (a) DONE, bands 84,000 and 85,500: no defect (Face Pick Boost, Five Faces, Heads and High, Heads and Red, Ace or King, Both Low, Both High read as their copy).
+- (b) DONE, bands 87,000 and 88,500: a defect, Exactly Two (three heads against "exactly two heads"), fixed with `artExactlyTwo` (two heads and a tails in the middle). Coin Match Three, Low Three, Card Run, Ace First read as their copy; Dice Run is too small to check at 1x.
 - (c) Q12 bands 90,000 and 91,500 px.
+
+Queue 15 (a) bands 84,000 and 85,500 (2026-12-10): no defect.
+Queue 15 (b) bands 87,000 and 88,500 (2026-12-10): DEFECT Exactly Two (copy "exactly two heads", the picture showed three heads): fixed with `artExactlyTwo` (heads, tails, heads), wired for exactlytwo and exactlytwoboost. Tile read at 390, audit clean at 320 and 390.
