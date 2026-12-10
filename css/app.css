@@ -2173,7 +2173,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.symbols) .bj-panel > .chips { zoom: 0.8; }
   body .game:is(.symbols) .bet-line > .btn.big { padding-top: 10px; padding-bottom: 10px; }
   body .game:is(.symbols) .ck-screen { zoom: 0.8; margin-bottom: 0 !important; }
-  body .game:is(.symbols) .ck-picks { zoom: 0.8; }
+  body .game:is(.symbols) .ck-picks { zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.symbols) .ck-pays { zoom: 0.8; margin-top: 0 !important; }
   body .game:is(.symbols) .bet-line { zoom: 0.85; }
   body .game:is(.headsred, .headsredboost) .hl-row { zoom: 0.8; }
@@ -2202,7 +2202,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 
 /* UI-O1261-3: the last of the four: the Two Dice pick row at 70%, the Three Card felt at 65%, and the Heads Red boost's picture row at 80%. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.twodice, .twodiceboost) .ck-picks { zoom: 0.7; }
+  body .game:is(.twodice, .twodiceboost) .ck-picks { zoom: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   body .game:is(.threecard, .threecardboost) .tcp-felt { zoom: 0.65; }
   body .game:is(.headsredboost) .ck-screen { zoom: 0.75; }
 }

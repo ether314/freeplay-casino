@@ -8896,6 +8896,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 (390 by 844 check on the changed routes: diceduel, overunder, chuckaluck and boost, coinstreak, ladder): fold-check `folds 0` (6 routes, 0 gap misses); tap-size `under 44 px: 0` (74 targets). The zoom rules sit in the 330 px landscape band only, so the committed bar is unchanged.
 - Items 1 and 2: carried, not started in this set.
 
+## Queue for set 1541 (start item 1 next)
+1. The pick-number width at 568 by 320 for Two Dice, Two Dice Boost, Six Symbols and its boost (`button.ck-num` 40 by 44 px, 22 per route set; the 50 px CSS width of the twodice rule at css/app.css line 1375 and the zoom of the pick row now at 1): find which rule holds the width to 40 px on screen and make it 44 px. Check: `tap-size --width 568 --height 320 --ids twodice,twodiceboost,sixsymbols,sixsymbolsboost` counts no `ck-num` under 44 px, with `fold-check` 0 folds and `overlap-check` 0 pairs.
+2. The chips of Six Symbols and Two Dice at 31 to 35 px (the 0.8 chip zoom in the 330 band, css/app.css line 2165 and 2200): the chip-zoom probe (`chipzoom.cjs` with R=sixsymbols and R=twodice) for zoom 1, then the same check.
+3. Tap census at 568 by 320 after sets 1537 to 1540, two halves: `tap-size --width 568 --height 320 --ids <half>`. Check: the counts per route recorded against the set 1532 numbers (1021 and 1463).
+
+## Set 1540 (2026-12-10)
+- Two Dice, Two Dice Boost, Six Symbols and its boost (route ids twodice and sixsymbols; the Six Symbols route uses the class `symbols`, so its rules are `.game.symbols`) at 568 by 320. The pick rows (`.ck-picks`) were at zoom 0.7 (Two Dice, css/app.css line 2205) and 0.8 (Six Symbols, line 2176), so the 44 px pick numbers showed 31 px tall. Changes: both lines `zoom: 1` with `flex-wrap: wrap; justify-content: center; row-gap: 4px`.
+- Checks at 568 by 320: fold-check `folds 0`, `gaps ... outside the band 0` (4 routes); overlap-check `overlapping pairs 0`; landscape-check no BELOW or SIDEWAYS; tap-size under 44 px 56 to 54 (the pick numbers are now 44 px tall but 40 px wide, a width rule left for set 1541 item 1; the chips at 31 to 35 px are set 1541 item 2).
+- Note on the first attempt: `symbols` is not a route id, so `fold-check --ids symbols` exits 1 with "unknown route ids". Use `sixsymbols`.
+
 ## Queue for set 1540 (start item 1 next)
 1. The Two Dice, Symbols and Six Symbols pick-row zooms at 0.7 and 0.8 (css/app.css lines 2165, 2173, 2176, 2200 and 2205, the 330 px band): one family at a time, with the same check as set 1538 (`tap-size --width 568 --height 320 --ids <family>` fewer under 44 px, `overlap-check` 0, `fold-check` 0 folds, Roll or Deal above 320 px).
 2. Tap census at 568 by 320 after sets 1537 to 1539, two halves: `tap-size --width 568 --height 320 --ids <half>`. Check: the counts per route recorded against the set 1532 numbers (1021 and 1463).
