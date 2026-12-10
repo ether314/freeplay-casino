@@ -105,7 +105,10 @@ const returnFigures = (text) => {
         const bodyText = await pg.evaluate(BODY_TEXT);
         r = { header, body: returnFigures(bodyText) };
       } else if (MODE === 'lobby') {
-        const header = await pg.evaluate(HEADER_READ);
+        // A page that has not drawn its header yet reads as "no return" (set 1831: Triple Seven, one run only).
+        // One retry after a short wait keeps such a load from being reported as a finding.
+        let header = await pg.evaluate(HEADER_READ);
+        if (header === null) { await pg.waitForTimeout(1200); header = await pg.evaluate(HEADER_READ); }
         // Where the header states a return, the tile is checked against it. Where it does not, the tile is
         // checked against the return the screen's note states, and a screen that states none is reported.
         r = header !== null
