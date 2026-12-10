@@ -87,6 +87,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Coin Pattern and its boost have full-size coin patterns and chips on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the eight coin-pattern buttons and the bet chips on Coin Pattern and Coin Pattern Boost are 44 px tall and wide, not 30 px tall and about 52 px wide. The Deal button stays above the bottom edge.
+
 ## UI lane: 13 more card and dice games have full-size chips and buttons on a short landscape phone
 
 On a phone held sideways about 320 px tall (568 by 320), the bet chips, pick buttons and bet tools on All Same, Small Doubles, No Six, Dice Thirteen, Heads High, Tail Seven, Ace or King, Seven or Eleven, Same Half, Exactly Two, Low Three, Dice Run and Ace First, and their boosts, are 44 px, not 31 to 36 px. The Deal or Roll button stays above the bottom edge.
