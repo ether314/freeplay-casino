@@ -421,7 +421,7 @@ server.listen(0, '127.0.0.1', async () => {
       await gp.locator('.pr-bind:not([hidden])').first().click();
       await gp.waitForSelector('[role="dialog"] .pr-face.big');
       glitter[rar] = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => getComputedStyle(el, '::after').backgroundImage);
-      seal[rar] = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => { const a = getComputedStyle(el, '::after'); const box = el.getBoundingClientRect(); const w = parseFloat(a.width), h = parseFloat(a.height); const g = getComputedStyle(el, '::before'); return { img: a.backgroundImage, anim: a.animationName, w, h, ratio: w / box.width, left: parseFloat(a.left), bottom: parseFloat(a.bottom), box: [box.width, box.height], glint: g.animationName, glintBox: [parseFloat(g.width) / box.width, parseFloat(g.height) / box.height] }; });
+      seal[rar] = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => { const a = getComputedStyle(el, '::after'); const box = el.getBoundingClientRect(); const w = parseFloat(a.width), h = parseFloat(a.height); const g = getComputedStyle(el, '::before'); return { img: a.backgroundImage, anim: a.animationName, w, h, ratio: w / box.width, left: parseFloat(a.left), bottom: parseFloat(a.bottom), box: [box.width, box.height], glint: g.animationName, glintBox: [parseFloat(g.width) / box.width, parseFloat(g.height) / box.height], orn: (() => { const n = el.closest('.pr-face').querySelector('.pr-name'); const b = getComputedStyle(n, '::before'), a = getComputedStyle(n, '::after'); return { before: b.animationName, after: a.animationName, delay: a.animationDelay, shown: b.content !== 'none' && a.content !== 'none' }; })() }; });
       await gp.keyboard.press('Escape');
     }
     check(/foil-glitter\.webp/.test(glitter.Epic) && /foil-glitter\.webp/.test(glitter.Legend) && !/foil-glitter/.test(glitter.Common), 'epic and legend pictures carry the glitter, a common one does not');
@@ -430,6 +430,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(Math.abs(seal.Mythic.w - seal.Mythic.h) < 1 && seal.Mythic.ratio > 0.12 && seal.Mythic.ratio < 0.24 && seal.Mythic.left >= 0 && seal.Mythic.bottom >= 0 && seal.Mythic.w + seal.Mythic.left < seal.Mythic.box[0], `the seal is round, ${Math.round(seal.Mythic.ratio * 100)}% of the picture's width, and inside the picture`);
     check(seal.Mythic.anim === 'pr-seal', 'the seal turns its colors (pr-seal)');
     check(seal.Mythic.glint === 'pr-crown-glint' && seal.Mythic.glintBox[0] > 0.95 && seal.Mythic.glintBox[1] > 0.4 && seal.Mythic.glintBox[1] < 0.7 && !/pr-crown-glint/.test(seal.Common.glint + seal.Epic.glint + seal.Legend.glint), 'the Mythic picture has a glint across its upper part (pr-crown-glint), and no other rarity does');
+    check(['Legend', 'Mythic'].every((r) => seal[r].orn.shown && seal[r].orn.before === 'pr-orn-glint' && seal[r].orn.after === 'pr-orn-glint' && seal[r].orn.delay === '0.4s') && ['Common', 'Epic'].every((r) => seal[r].orn.before === 'none' && seal[r].orn.after === 'none'), 'the Legend and Mythic name ornaments twinkle (pr-orn-glint, the right one 0.4 s after the left); the Common and Epic ones sit still');
     await gp.emulateMedia({ reducedMotion: 'reduce' });
     await gp.getByRole('button', { name: 'Binder' }).click().catch(() => {});
     if (!(await gp.locator('.pr-binder').count())) { await gp.getByRole('button', { name: 'Binder' }).click(); }
@@ -437,9 +438,10 @@ server.listen(0, '127.0.0.1', async () => {
     await gp.locator('.pr-filter', { hasText: 'Mythic' }).first().click();
     await gp.locator('.pr-bind:not([hidden])').first().click();
     await gp.waitForSelector('[role="dialog"] .pr-face.big');
-    const still = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => { const a = getComputedStyle(el, '::after'); return { anim: a.animationName, img: a.backgroundImage, glint: getComputedStyle(el, '::before').display }; });
+    const still = await gp.$eval('[role="dialog"] .pr-face.big .pr-art', (el) => { const a = getComputedStyle(el, '::after'); return { anim: a.animationName, img: a.backgroundImage, glint: getComputedStyle(el, '::before').display, orn: (() => { const n = el.closest('.pr-face').querySelector('.pr-name'); return { before: getComputedStyle(n, '::before').animationName, after: getComputedStyle(n, '::after').animationName }; })() }; });
     check(/foil-stamp/.test(still.img) && still.anim === 'none', 'with reduced motion the seal stays and stops turning');
     check(still.glint === 'none', 'with reduced motion the glint is gone');
+    check(still.orn.before === 'none' && still.orn.after === 'none', 'with reduced motion the name ornaments stop twinkling');
     check(gerrors.length === 0, 'the glitter tile and the seal load' + (gerrors.length ? ': ' + gerrors[0] : ''));
     await gc.close();
 
