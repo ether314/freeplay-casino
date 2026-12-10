@@ -2443,3 +2443,17 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.heapswaps) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.heapswaps) .bet-line > .dice-bet-tools, body .game:is(.heapswaps) .bet-line > .btn.big { margin-top: 0 !important; }
 }
+
+/* UI-O1305-2: Link Up and its boost at 568 by 320 (new in 4fd79abd; the boost shares the base class .linkup). Its own landscape grid (linkup.css) stacks the message (72 px) and a bet line that wraps to 164 px on the right, so Deal ends 392 to 408 px down. Use the Tree Height layout (UI-O1298-1): the board on the left with the message under it, the bet panel at the top of the right column at 90% with chips at 86% and the bet-line gap at zero, the message under the bet panel on the right, the Calm/Wild row (lu-risk) under the board, and the board's picture capped at 100 px tall in this size. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.linkup) { display: grid !important; grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; justify-items: stretch; }
+  body .game:is(.linkup) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.linkup) > .lu-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.linkup) > .lu-board .lu-svg { max-height: 100px !important; width: auto !important; }
+  body .game:is(.linkup) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; }
+  body .game:is(.linkup) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.9; margin: 0 !important; width: auto; }
+  body .game:is(.linkup) > .lu-risk { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.linkup) .chips { zoom: 0.86; }
+  body .game:is(.linkup) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.linkup) .bet-line > .dice-bet-tools, body .game:is(.linkup) .bet-line > .btn.big { margin-top: 0 !important; }
+}
