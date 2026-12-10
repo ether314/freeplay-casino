@@ -7780,3 +7780,26 @@ The queue has no unblocked item. Five new items, each with its check:
 10. NEW: picture-gap at 320 by 568 on the card family (picture-gap.cjs --width 320 --height 568 --min 10 --ids ...). Check: 0 pictures closer than 10 px.
 - Next: item 6 (fold-check at 390 by 844 on every route, as a count) is the next run.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1445 (2026-12-10): Vision 6 to 10 (all clean, no code change)
+- Vision 6, fold-check at 390 by 844 on all 394 routes: 0 folds (action buttons 394, stages 101, gaps outside the band 0). The committed bar has no fold, so the 320 by 568 count (set 1444) is the only route list that folds.
+- Vision 7, overlap census at 320 by 568 on the 16 card-family routes: 288 controls, 0 overlapping pairs.
+- Vision 8, audit at 360 by 800 on the 16 card-family routes and the lobby: clean (16 game screens and the lobby).
+- Vision 9, contrast at 390 on the lobby: clean (1 screen).
+- Vision 10, picture-gap at 320 by 568 on the eight card-family routes: 0 pictures closer than 10 px.
+- Decision: no code change; all five pass.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1445, 2026-12-10)
+1. The 568 by 320, 667 by 375 and 844 by 390 landscape sweeps after each merge that touches js or css. Check: only the decided scrolls are listed.
+2. The 412 by 915 fold check after each merge. Check: Lottery the only fold.
+3. The Pack Rip stage height after each merge that touches css/packrip.css. Check: 0 pairs at 568 by 320 and 667 by 375.
+4. The overlap census after each merge. Check: 0 new pairs at each width.
+5. Lobby tile clip at 360 and 412 px after any tile change. Check: clip count 0.
+6. NEW: keyboard reach at 390 on the card family (audit.cjs keyboard --ids ... --report FILE). Check: clean.
+7. NEW: small text at 390 across every route as a count (small-text.cjs --below 11, no --ids). Check: the count and the classes are recorded; any new class is named.
+8. NEW: text widows at 412 on the lobby (text-widows.cjs --widths 412 --ids lobby). Check: 0 one-word last lines.
+9. NEW: clip scan at 412 by 915 on the lobby (clip-scan.cjs --width 412 --height 915 --ids lobby). Check: exit 0.
+10. NEW: tap gap at 320 by 568 on the card family (tap-gap.cjs --width 320 --height 568 --ids ...). Check: pair count recorded; any increase is named.
+- Next: item 6 (keyboard reach at 390 on the card family) is the next run.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
