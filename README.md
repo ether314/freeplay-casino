@@ -390,7 +390,7 @@ licence and loaded only when one of these games opens.
 - **Art:** every symbol is hand-built vector art in `assets/symbols/` (faceted gems, gold bars, lucky seven,
   crown, star, coin). The file names keep the original internal keys (`cherry` is the ruby, `lemon` the topaz,
   `grape` the amethyst, `bell` the emerald, `bar` the gold bars); the labels in the game use the gem names.
-  Illustrated stage backdrops are in `assets/bg-gem.svg`, `assets/bg-vault.svg`, `assets/bg-table.svg` (the card-table felt), `assets/bg-pegs.svg` (Plinko and Pachinko), `assets/bg-crash.svg` (Crash), `assets/bg-pusher.svg` (Coin Pusher) and `assets/bg-track.svg` (Horse Race lanes), `assets/bg-stadium.svg` and `assets/bg-pitch.svg` (Penalty Shootout), `assets/bg-marbles.svg` (Marble Race) and `assets/bg-sin-<name>.svg` (one per Sins machine).
+  Illustrated stage backdrops are rendered in Blender, one per ship, and shipped as WebP at 1x and 2x (`assets/bg-<name>-1200.webp` and `-2400.webp`, or `-720` and `-1440` for portrait stages). The scripts are `tools/assets/<name>-backdrop.py` (one per ship, and `sin-backdrop.py` for the seven Sins machines), each with a `-webp.py` that writes the WebP files.
 - **3D:** [Three.js](https://threejs.org) 0.187 (MIT, self-hosted in `assets/vendor/three/` with its license),
   loaded only when a 3D scene opens.
   - **Slots** (`js/games/gem3d.js`, reused by `vault3d.js`): 16-face drum reels, a beveled gold bezel with chasing
@@ -414,7 +414,7 @@ The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built 
 - **The coin** (`tools/assets/coin.py`) is built with `pip install bpy`, then `python tools/assets/coin.py`. Its raised ₿ is set in
   Inter ExtraBold (SIL Open Font License 1.1, licence in `assets/fonts/INTER-OFL.txt`): install the `fonts-inter` package or set
   `COIN_FONT` to the font file. The reel sprite is then re-rendered with `python tools/assets/sprite.py assets/3d/coin-gold.glb assets/symbols-3d/coin.png`.
-- **Plain-Python generators** (no Blender needed): `python tools/assets/backdrops.py` writes the stage and lobby backdrops, `girls.py` the character busts and the scatter star, `coinfaces.py` the Coin Flip faces, `horses.py` the Horse
+- **Plain-Python generators** (no Blender needed): `girls.py` the character busts and the scatter star, `coinfaces.py` the Coin Flip faces, `horses.py` the Horse
   Race runners and `icons.py` the app icon. Every generator and the files it writes are listed in `docs/lanes/art.md`.
 - **Guards for the art:** `node tools/assets/check-all.cjs --quick` (about 3 minutes; the full run is about 20) checks that every referenced asset exists and loads, that no CSS 3D flip has been flattened by a filter, that the lobby
   hero is never cut off by its card, that the 3D and flat reels land on the symbols the game's own math says, that no raster image is drawn soft on a 2x screen, and that all text has at least 4.5:1 contrast against what is behind it. Each guard is a script in `tools/assets/` and is
