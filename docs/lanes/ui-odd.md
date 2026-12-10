@@ -8815,6 +8815,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - Overlap census at 568 by 320 (two halves): the short-landscape rule first produced 36 overlapping pairs in Dice Race, Suit Hunt and Stack Sort (their bet tools in the narrower column; base 0 at the set 1502 commit). Fixed by leaving those three games out of the generic rule (UI-O1503-1). Now 0 pairs in both halves (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 
+## Set 1505 (2026-12-10): the short-landscape rest (as recorded)
+- Item 1 (Pack Rip): parked after two tries (see Blocked). Recorded as a decided scroll at 568 by 320 (Rip pack 628 px).
+- Item 2 (Bingo): kept at 493 px with 44 px cells (UI-O1505-2); still a fold, parked for the next try (see Blocked).
+- Item 3 (Gem Swap): the board is 380 px tall from 171 px, so the board alone cannot fit above 320 px in one column, and a board small enough would have cells well under 44 px. Decided scroll at 568 by 320 (the Swap button sits at 589 px).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1506 (start item 1 next)
+1. Title sizes at 568 by 320 and at 568 by 390 (title-sizes.cjs, one width). Check: at most two title sizes at 568 px wide (the 23 px phone rule and the 20 px short-landscape rule UI-O1503-1); if a third appears, name it.
+2. Small text at 568 by 320 (small-text.cjs --below 11). Check: 0 visible text under 11 px (the 12 px return line in UI-O1503-1 is above that).
+3. The lobby at 568 by 320 (overlap-check and clip-scan on the lobby route, and the tap sizes). Check: 0 overlapping pairs, 0 clipped text, and any target under 44 px named.
+
 ## Queue for set 1505 (start item 1 next)
 1. (PARKED in set 1505, see Blocked: two tries failed) Pack Rip at 568 by 320 (Rip pack 645 px base): second attempt, a different one from the tablet pattern that gave 416 px and 7 overlaps (set 1504). Try: the pack stage at a fixed 200 px tall, with the tiers and the Rip pack button under it in a single column. Check: fold-check 0 folds and overlap-check 0 pairs at 568 by 320. Two tries used after this one: park under Blocked if it fails.
 2. (Set 1505: kept at 493 px, see Blocked) Bingo at 568 by 320 (Call 882 px base): the card in the narrower column gave 42 px cells, so a card zoom that keeps cells at 44 px is the next try (the bg-card cells, zoom 1.0 to 0.9, measured with tap-size). Check: tap-size 0 under 44 px and Call at or above 320 px; if Call still folds, record the figure as a decided scroll.
