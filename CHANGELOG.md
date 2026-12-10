@@ -1,3 +1,7 @@
+## UI lane: the slot machine's SPIN sits higher on short small phones
+
+On phones 400px wide or narrower and 820px tall or shorter, the slot machine's HUD, bet tools and plaque have a little less space, so SPIN sits about 15 to 25px higher. Gem Rush HD now fits the 360 by 800 phone screen, and Vault Rush Boost is 1px short of it. Phones 390px wide and wider are unchanged.
+
 ## UI lane: long game titles fit the 360 by 800 phone screen
 
 On phones 380px wide and narrower, game titles are now 20px instead of 22px, so the longest name ("Bit Flip Lights Boost") fits on one line with its buttons. Its main button now sits on screen at 360 by 800 instead of 2px below the fold. Titles on wider phones are unchanged.

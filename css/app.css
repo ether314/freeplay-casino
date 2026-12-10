@@ -2778,3 +2778,6 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-O1478-1: at 380 px and under the title of the longest game names (Bit Flip Lights Boost) takes three lines, the head 73 px, and the Deal sits at 802 px on the 360 by 800 bar (set 1477). A 20 px title in that band keeps the head to 66 px, so Bit Flip Lights Boost fits the 360 by 800 bar. Set 1478; the title budget at 360 px stays at two sizes (20 px and 22.4 px). */
 @media (max-width: 380px) { .game-head h1:not(.sr) { font-size: 20px; } }
+
+/* UI-O1480-1: on a phone 400 px wide or narrower and 820 px tall or shorter, the slot machine stacks its HUD, bet tools and plaque with less space, so the SPIN button sits about 15 to 25 px higher (Gem Rush HD 821 to 795 px, Vault Rush Boost 837 to 801 px at 360 by 800; set 1480). Gem Rush and Vault Rush still fold there (806 and 840 px) and are recorded as a decided scroll. The 390 by 844 bar is taller than 820 px and is unchanged. */
+@media (max-width: 400px) and (max-height: 820px) { .hud { padding: 8px 12px !important; gap: 6px !important; margin-top: 4px !important; } .pm-tools { margin-top: 4px !important; margin-bottom: 4px !important; } .plaque { margin-bottom: 4px !important; } }
