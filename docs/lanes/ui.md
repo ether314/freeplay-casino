@@ -51908,3 +51908,10 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - Queue status (set 1623): item 3 done. Remaining: item 1 (Pack Rip's shorter pack at 320 by 568) and item 4 done earlier (set 1621). Start: item 1.
 - set 1624 (queue 1 of set 1619, Pack Rip's pack at 320 by 568): a smaller pack at 340 px wide and 568 px tall or less (`--pw` 128 px, `--cw` 134 px) gave 0 folds and still 2 overlapping pairs (the pack's "Rip open" tap area against Rip pack and Binder, `known 2` with the dock). The pack shrink does not clear the dock, so it was rejected and reverted (`git checkout`, nothing shipped). The two pairs stay known (set 1615).
 - Queue status (set 1624): item 1 closed as rejected. Remaining in set 1619: none; the next set needs writing.
+- Queue (set 1625, new; each names its check):
+  1. Pack Rip at 320 by 568: the dock's two known pairs (set 1615) are a recorded trade-off. Check whether moving the Binder button into the set row (`js/games/packrip.js` 548 and 578) clears the "Binder 0/81" pair with the action row still sticky. Check: `overlap-check --width 320 --height 568 --ids packrip` 0 overlapping pairs and 2 fewer known.
+  2. The lobby's "Recently played" list (set 1617) is only on a played page. Record its markup rule by reading `js/lobby.js` 605 and the CSS 1023 to 1035, so its 44 px chips are checked by reading. Check: the rule lines written here (no probe).
+  3. Overlap sweep at 320 by 568 on the chunks not yet re-run since set 1578 (chunks 01 and 03): re-run both. Check: each chunk's summary line in this file.
+  4. Fold-check at 1280 by 800 for the list pages (arcade, progress, play-money): these have no action button (NO-BUTTON), so record their first control's bottom instead. Check: the first control bottom per page written here.
+  5. Keyboard at 320 by 568 for the dock routes (mines, keno, packrip): `audit keyboard --ids mines,keno,packrip --widths 320`. Check: exit 0 or each finding named.
+- Start: queue item 3 (re-run the 320 by 568 overlap on chunks 01 and 03).
