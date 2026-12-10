@@ -1,3 +1,7 @@
+## Art lane: Ace First has its own lobby picture
+
+Ace First and Ace First Boost showed the same three face-up cards as Card Run and Let It Ride. Their tiles now show one ace of spades beside two face-down cards.
+
 ## Art lane: Sum to Ten has its own lobby picture
 
 Sum to Ten and Sum to Ten Boost showed the same single die as Dice Climb. Their tiles now show three dice that add up to ten (4, 3 and 3).
@@ -65,7 +69,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 ## UI lane: Chuck-a-luck's chips are full size on a short landscape phone
 
-On a phone held sideways about 320 px tall (568 by 320), the bet chips on Chuck-a-luck and its boost are 44 px across, not 35 px, and its pick numbers are 44 px tall, not 33 px. The pick row wraps onto a second line when it needs the room. The Roll button stays above the bottom edge.
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on Chuck-a-luck and its boost are 44 px across, not 35 px, and its pick numbers are 44 px tall, not 33 px. The pick row wraps onto a second line when it needs the room, and the bet buttons under the board are 44 px tall too. The Roll button stays above the bottom edge.
 
 ## UI lane: the bet steppers on the slot-style machines are 44 px on a tablet held upright at 761 to 800 px wide
 
