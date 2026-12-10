@@ -6158,3 +6158,41 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (4 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: the Vision list (no UI-only item left). The other session's note named Tree Height and Heap Swaps; both are now checked.
+
+## Set 1301 (2026-12-10): full landscape run after Heap Swaps: still 20 below, none new
+- Full run at 568 by 320: 339 screens; 20 routes with the main action below the viewport; sideways 0; close out of reach 0.
+- Newly below: none. Cleared: none in this run (the Heap Swaps and Tree Height routes, and Stack Sort, are not on the list).
+- The report docs/lanes/reports/landscape568x320-main-bottom.txt is refreshed (20 rows plus the header).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the same 20 as set 1299 (stage art, games-lane layouts, Pick Box). No UI-only item is left in the queue.
+
+## Set 1302 (2026-12-10): checks re-run on the three new games (Stack Sort, Tree Height, Heap Swaps and their boosts); all clean
+- Set 1292's checks ran before these games were added, so they were run on the six new routes (stacksort, stacksortboost, treeheight, treeheightboost, heapswaps, heapswapsboost):
+  - Text widows (`text-widows.cjs --ids`, 320 px): 0 one-word last lines (2106 paragraphs and titles).
+  - Name check (`name-check.cjs --ids`): 6 of 6 headings match.
+  - Title check (`title-check.cjs --ids`): 6 of 6 tab titles name the game.
+  - Return text (`return-text.cjs --ids` and `--paytable --ids`): 6 of 6 header returns and Paytable returns match; 0 mismatches.
+  - Dialog widows (`dialog-widows.cjs --ids`, 390 px): 12 dialogs, 0 one-word last lines.
+  - Focus return (`focus-return.cjs --ids`): 12 dialogs opened and closed by Escape; focus returned every time.
+  - Small text (`small-text.cjs --below 11`, all 341 routes at 390 px): 0 text elements under 11 px.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1303 (three items, each with its check; start item 1 next)
+1. Phone widths 360 and 412 for the six new routes: `node tools/ui/audit.cjs --widths 360,412 --ids stacksort,stacksortboost,treeheight,treeheightboost,heapswaps,heapswapsboost` exits 0.
+2. Tablet width 768 for the same six routes: `node tools/ui/audit.cjs --widths 768 --ids <same six>` exits 0.
+3. Keyboard reach for the same six routes: `node tools/ui/audit.cjs keyboard --ids <same six>` exits 0.
+
+- Next: item 1 of set 1303 (360 and 412 px for the six new routes).
+
+## Set 1303 (2026-12-10): phone, tablet and keyboard checks on the new games; all clean
+- Item 1, phone widths 360 and 412 (`audit.cjs --widths 360,412 --ids <six>`): `AUDIT: clean (6 game screens and the lobby)`, exit 0.
+- Item 2, tablet width 768 (`audit.cjs --widths 768 --ids <six>`): `AUDIT: clean (6 game screens and the lobby)`, exit 0.
+- Item 3, keyboard reach (`audit.cjs keyboard --ids <six>`): `KEYBOARD: clean (6 screens)`, exit 0.
+- No CSS change in this set; the checks are the record. The six routes are stacksort, stacksortboost, treeheight, treeheightboost, heapswaps and heapswapsboost.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: the queue is empty of UI-only items. The next set takes the Vision list (below).
+
+## Vision list (open, from the lane goal; each needs a check before it enters the queue)
+1. Stage art at 568 by 320 (Slots, the sins group, the gem and vault stages): a fixed-height machine drawing keeps its main action under the fold. Recorded trade-off in set 1281; reopen only if a stage can shrink its drawing without dropping a button under 44 px.
+2. Pick Box at 568 by 320: the full-width pick frame keeps the bet panel below the fold. Needs a structural change to pickbox.js (games lane); logged in cross-lane.md.
+3. Keyboard and focus on the remaining odd routes after the Stack Sort, Tree Height and Heap Swaps additions: already run in set 1302/1303, nothing new.
