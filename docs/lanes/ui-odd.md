@@ -6878,3 +6878,16 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The "← Lobby" offset as one shared rule (set 1374's Vision 5). Check: the same count, fewer selectors.
 - Next: item 4 (the 390 by 844 overlap census, the portrait bar).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1376 (2026-12-10): the 390 by 844 portrait overlap census over every route: 0 pairs (Vision 4)
+- `overlap-check --width 390 --height 844` (all 367 routes): 6841 controls, 134 behind an open modal (skipped), 24 known (the tool's KNOWN_OVERLAPS list, recorded by the ui lane), 0 new pairs. The phone bar is clean for overlap.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Vision list (after set 1376, 2026-12-10)
+1. The Pack Rip rack overlap (4 pairs at 568 and 667 by 375; set 1374). The rule is in `css/packrip.css`, the games lane's file, so this is a cross-lane change: a one-line rule for the rack column in the landscape band, logged in `docs/lanes/cross-lane.md` with the commit message starting `cross-lane change for the games lane:`. Check: overlap-check on packrip 0 pairs at 568 by 320 and 667 by 375; audit at 320 and 390 clean.
+2. The sticky docks: accepted (set 1578). Check: the counts do not grow (set 1375).
+3. Full 568 by 320 and 667 by 375 landscape runs after the next games-lane merge (floors 15 and 15).
+4. The 24 known overlap pairs at 390 by 844 (the tool's KNOWN_OVERLAPS list): a read-through to see whether any are still true (a known pair that no longer overlaps would be a stale entry). Check: each known entry re-measured; stale entries recorded.
+5. The 390 by 844 and 568 by 320 overlap checks run after each lane merge to main (the cheapest regression net). Check: the count written in the lane log.
+- Next: item 1 (the Pack Rip rack, cross-lane). 
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
