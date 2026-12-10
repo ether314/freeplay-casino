@@ -1,3 +1,7 @@
+## UI lane: Mirror Run and Pairing Up fit a 568 by 320 phone
+
+The bet panel and chips of Mirror Run, Pairing Up and their boosts are a little smaller in landscape phones (up to 430 px high), so Deal sits above the fold at 568 by 320. Nothing changes on other screen sizes or in the games themselves.
+
 ## Games lane: new game Mirror Run and Mirror Run Boost
 
 Seven symbols (A, B or C, each its own colour and shape) are drawn in a row. The game lights the longest stretch that reads the same forwards and backwards, like ABA or CABAC, growing the gold outward from its middle; its length pays, and a whole-row mirror is the rarest result. 96.0000% exact over all 2,187 rows (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the longest run is 3 or 4). The simulator finds the run a second way with a dynamic-programming table, and checks the 81 whole-row mirrors.
