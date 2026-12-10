@@ -53410,3 +53410,18 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 4. Lobby at 1024 by 768: the Your numbers dialog remains the 470 px-wide dialog (the phone rule does not apply). Check: `.modal` width at 1024 by 768 recorded (≈ 470 px for the wide class it is 640).
 5. Contrast of the Your numbers title row at 390 by 844: `node tools/ui/audit.cjs contrast --dialogs --widths 390 --ids lobby` exit 0 (already clean in set 1769; re-check after the next merge).
 - Queue status: item 1 starts now.
+
+### Set 1772 results (2026-12-10)
+- Item 1 (Your numbers heading at 320 by 568): 29 px, one line. Pass.
+- Item 2 (Tab order in Your numbers at 390 by 844): FINDING. The first Tab goes to "Turn off" in the body (y 439), then "30 minutes" and "2 hours" (y 662); Close, last in the DOM, is reached last, yet it is at the top of the dialog (set 1769 rule). Visual and focus order no longer match (WCAG 2.4.3). The CSS rule cannot change DOM order. Queued as set 1773 item 1 (a change in js/ui.js, the shared builder).
+- Item 3 (Paytable body vs Close row at 390 by 844, slots): body top 153 px, Close bottom 139 px; no overlap. Pass.
+- Item 4 (dialog width at 1024 by 768): Your numbers 640 px (its `wide` class). The item's "470 px" was wrong; the phone rule does not apply at this width, so unchanged. Pass.
+- Item 5 (lobby dialog contrast at 390): clean. Pass.
+
+## Set 1773 (queued 2026-12-10; each item names its check)
+1. Focus order matches the visual order for single-button dialogs: in js/ui.js the builder puts the footer before the body when it holds one button, and desktop CSS keeps the footer at the bottom (`.modal > .modal-actions { order: 2 }` where the dialog is not in the phone band). Check: Tab from the dialog title reaches Close first at 390 by 844 and the Close is at the bottom at 1024 by 768 (`focus-return.cjs` exit 0 at both widths).
+2. Multi-button dialogs (the reality check): unchanged order (footer last), verified with the same Tab measurement on a constructed dialog.
+3. Re-run the focus-return and the dialog widow checks after item 1 (390 by 844 and 320 by 568).
+4. Lobby at 390 by 844: the Your numbers dialog opens with focus on its first control (Close) — recorded.
+5. Keyboard audit for the dialog set: `node tools/ui/audit.cjs keyboard --report <scratchpad>/kb.txt` (background, about two minutes) exit 0.
+- Queue status: item 1 starts next.
