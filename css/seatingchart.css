@@ -1,0 +1,28 @@
+/* Seating Chart (games lane): ten seats in a row; each guest is a tile colored by couple with a label like A1 or A2; neighboring couples are outlined gold. */
+.seatingchart { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.seatingchart .game-head { width: 100%; }
+.sch-board { width: 100%; max-width: 372px; padding: 14px 6px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.sch-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; }
+.sch-seat { aspect-ratio: 1 / 1.5; display: flex; align-items: center; justify-content: center; border-radius: 7px; border: 2px solid #1b1230; font-family: var(--display); font-size: 12px; font-weight: 800; color: #1b1230; letter-spacing: -0.5px; }
+.sch-seat.empty { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.15); }
+.sch-seat.c0 { background: #ffb3c0; }
+.sch-seat.c1 { background: #ffd9a0; }
+.sch-seat.c2 { background: #e8e08a; }
+.sch-seat.c3 { background: #9fe0c9; }
+.sch-seat.c4 { background: #a9c4ff; }
+.sch-seat.pair { outline: 3px solid #f2c75c; outline-offset: -1px; box-shadow: 0 0 10px rgba(242, 199, 92, 0.7); }
+.sch-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 10px; }
+.sch-risk { display: flex; gap: 8px; justify-content: center; }
+.sch-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.sch-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.sch-riskbtn:disabled { opacity: 0.6; }
+@media (max-width: 359px) { .sch-seat { font-size: 10px; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .seatingchart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .seatingchart .game-head { grid-column: 1 / -1; }
+  .seatingchart .sch-board { grid-column: 1; grid-row: 2 / span 3; }
+  .seatingchart .dice-message, .seatingchart .bj-panel, .seatingchart .hint { grid-column: 2; width: 100%; margin: 0; }
+  .seatingchart .hint { display: none; }
+  .seatingchart .sch-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .seatingchart .bj-panel { gap: 6px; }
+}
