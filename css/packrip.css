@@ -247,6 +247,10 @@
 /* name-plate ornaments (round 50): a small shape of the set's own kind, in the set's color, on each side of the name; none on the small faces */
 .pr-face:not(.mini) .pr-name::before, .pr-face:not(.mini) .pr-name::after { content: ''; flex: none; width: 0.82em; height: 0.82em; background: var(--ornbg, linear-gradient(160deg, color-mix(in srgb, var(--ornc, #8156cb) 55%, #fff), var(--ornc, #8156cb) 50%, color-mix(in srgb, var(--ornc, #8156cb) 70%, #1a0a28))); clip-path: var(--ornp, circle(50%)); }
 .pr-face:not(.mini) .pr-name::before { margin-right: 0.42em; } .pr-face:not(.mini) .pr-name::after { margin-left: 0.42em; }
+/* A slow twinkle on the two ornaments of a Legend and a Mythic name, the right one a beat after the left (round 53). */
+.pr-face:not(.mini).r-legend .pr-name::before, .pr-face:not(.mini).r-legend .pr-name::after, .pr-face:not(.mini).r-mythic .pr-name::before, .pr-face:not(.mini).r-mythic .pr-name::after { animation: pr-orn-glint 4.8s ease-in-out infinite; }
+.pr-face:not(.mini).r-legend .pr-name::after, .pr-face:not(.mini).r-mythic .pr-name::after { animation-delay: 0.4s; }
+@keyframes pr-orn-glint { 0%, 58%, 100% { filter: none; } 74% { filter: brightness(2.2) saturate(1.3); } }
 .pr-face[data-set='glowfen'] { --ornp: circle(50%); --ornc: #3c9a2a; }
 .pr-face[data-set='starfall'] { --ornp: polygon(50% 0%, 62% 35%, 98% 38%, 70% 60%, 80% 96%, 50% 75%, 20% 96%, 30% 60%, 2% 38%, 38% 35%); --ornc: #c98700; }
 .pr-face[data-set='frostveil'] { --ornp: polygon(50% 0%, 64% 25%, 93% 25%, 79% 50%, 93% 75%, 64% 75%, 50% 100%, 36% 75%, 7% 75%, 21% 50%, 7% 25%, 36% 25%); --ornc: #3a8fd0; }
@@ -395,6 +399,7 @@
   .r-epic .pr-art::after, .r-legend .pr-art::after { display: none; }
   .r-mythic .pr-art::after { animation: none; }
   .r-mythic .pr-art::before { display: none; }
+  .pr-face:not(.mini).r-legend .pr-name::before, .pr-face:not(.mini).r-legend .pr-name::after, .pr-face:not(.mini).r-mythic .pr-name::before, .pr-face:not(.mini).r-mythic .pr-name::after { animation: none; }
   .pr-flip { transform: none !important; }
   .pr-card.flipped .pr-flip { transform: none !important; }
   .pr-card.flipped .pr-back { display: none; }
