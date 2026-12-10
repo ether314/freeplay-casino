@@ -1,3 +1,7 @@
+## Art lane: sharper Gem Rush reels on a large phone held sideways
+
+On a phone held sideways that is 901 pixels wide or more (such as a 915 by 412 Android at 2x), the Gem Rush reel's diamond was drawn from a picture that was a touch too small. The reels now take the same sharp picture as a laptop window of that width. Nothing about size or layout changed.
+
 ## Art lane: Switch Grid shows a grid of lights
 
 The lobby picture of Switch Grid and Switch Grid Boost is now a 3 by 3 grid of lights in a scrambled pattern, not the six-box picture of Pick a Box. Nothing changes in the game itself.
