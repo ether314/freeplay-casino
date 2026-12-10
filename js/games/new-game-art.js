@@ -94,3 +94,22 @@ export const artHailstone = () => {
   const pts = path.map((v, i) => `${(18 + (i / (path.length - 1)) * 164).toFixed(1)},${(118 - (Math.log(v) / top) * 100).toFixed(1)}`).join(' ');
   return frame('hail', el('line', { x1: 14, y1: 120, x2: 186, y2: 120, stroke: 'rgba(255,255,255,0.4)', 'stroke-width': 2, 'stroke-linecap': 'round' }), el('polyline', { points: pts, fill: 'none', stroke: '#ffe28a', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }), el('circle', { cx: 182, cy: 118, r: 5, fill: '#fff', stroke: GOLD, 'stroke-width': 2.5 }));
 };
+
+export const artTreeHeight = () => {
+  // a search tree grown from the keys 4, 2, 6, 1, 3, 5, 7: perfectly balanced, three nodes tall; the longest path is lit
+  const at = (k, d) => [24 + (k - 1) * 25, 26 + d * 38];
+  const nodes = [[4, 0], [2, 1], [6, 1], [1, 2], [3, 2], [5, 2], [7, 2]];
+  const edges = [[4, 2, 0], [4, 6, 0], [2, 1, 1], [2, 3, 1], [6, 5, 1], [6, 7, 1]];
+  const depth = Object.fromEntries(nodes);
+  const lit = new Set([4, 6, 7]);
+  const out = [];
+  for (const [a, b] of edges) { const [x1, y1] = at(a, depth[a]), [x2, y2] = at(b, depth[b]); out.push(el('line', { x1, y1, x2, y2, stroke: lit.has(a) && lit.has(b) ? GOLD : 'rgba(255,255,255,0.55)', 'stroke-width': lit.has(a) && lit.has(b) ? 5 : 3, 'stroke-linecap': 'round' })); }
+  for (const [k, d] of nodes) {
+    const [x, y] = at(k, d);
+    out.push(el('circle', { cx: x, cy: y, r: 11, fill: lit.has(k) ? GOLD : '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+    const t = el('text', { x, y: y + 5, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 });
+    t.textContent = String(k);
+    out.push(t);
+  }
+  return frame('tree', ...out);
+};
