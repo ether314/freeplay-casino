@@ -6,7 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
-- Tried (set 1524, tap census at 360 by 800): 41 px visual targets (pick rank, compass, Lottery numbers, bet tools) are 44 px in CSS, shrunk to 41 px by the 0.94 zoom of UI-O1352-1, the fold fix for the 360 by 800 band. A width-only fix cannot reach 44 px on screen. A 47 px CSS height (set 1521) moved 26 routes' folds 1 to 6 px. Decided: the 41 px visual size stays, since the fold fix is the higher priority at this size. Recorded trade-off, not a regression.
+- Tried (set 1524, tap census at 360 by 800): 41 px visual targets (pick rank, compass, Lottery numbers, bet tools) are 44 px in CSS, shrunk to 41 px by the 0.94 zoom of UI-O1352-1, the fold fix for the 360 by 800 band. A width-only fix cannot reach 44 px on screen. A 47 px CSS height (set 1521) moved 26 routes' folds 1 to 6 px. Decided: the 41 px visual size stays, since the fold fix is the higher priority at this size. Recorded trade-off, not a regression. The same kind of trade-off at 412 by 915: Baccarat and Baccarat Boost are zoomed 0.9 by UI-O1363-1 (their Deal sat 95 px under the fold), so their 44 px controls are 40 px on screen (set 1525 census: 8 targets under 44 px, all Baccarat, both halves otherwise 0).
 - Keno and Keno Boost at 667 by 375 (set 1512): 8 overlapping pairs (the bet bar over the board's bottom numbers). Tried: the board column at 1.5 to 1 (UI-O1512-4): 4 pairs at both bars, but the keno cells fall to 40 px at 844 and 30 px at 667 (base and the even split: 32 px at 844). Kept the even split (0 pairs at 844 by 390, the committed bar; 32 px cells, 35 px recorded as the density decision). At 667 by 375 the board's height (564 px) is the limit: parked after two tries; a decided overlap at that size unless the board gets a height cap in a later set.
 
 - Bingo at 844 by 390 and 667 by 375 (set 1511): Call 438 and 443 px (884 and 894 base). UI-O1511-3 keeps the card in the left column with 44 px cells; overlap 0, tap 0. Still 48 to 68 px below the bar: the right column (stat strip 120 px, caller 92 px, toggle 44 px, Call area 116 px) needs about 50 px cut. Next try: the stat strip in one row and the caller ball at 60 px in this band. Parked after this try (three tries at the two bars and 568 by 320).
@@ -8891,6 +8891,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - 390 by 844 tap census, two halves: 0 targets under 44 px (198 + 198).
 - 390 by 844 clip census, two halves: 0 clipped routes (198 + 198).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Queue for set 1526 (start item 1 next)
+1. The 568 by 320 landscape census, two halves, after sets 1518 to 1525: `node tools/ui/fold-check.cjs --width 568 --height 320 --ids <half>` and `node tools/ui/overlap-check.cjs --width 568 --height 320 --ids <half>`. Check: the folds match the decided list in the notes (Gem Swap, Lottery, Marble Race, Dice Race, Pack Rip, Bingo, Keno 568 are recorded); any new route named with its base comparison.
+2. The 844 by 390 landscape census, two halves: `overlap-check --width 844 --height 390` and `fold-check --width 844 --height 390`. Check: 0 overlapping pairs and only the recorded folds (Bingo, Marble Race, Lottery at both bars; Pack Rip at 667 by 375).
+3. The 900 by 600 tablet census, two halves: `fold-check --width 900 --height 600` and `tap-size --width 900 --height 600` (the band rules of sets 1492 to 1496 and 1499 sit at 900 to 1100 by 600 to 700). Check: 0 folds and 0 under 44 px, or each named with a base comparison.
+
+## Set 1525 (2026-12-10)
+- Item 3 (412 by 915 census): fold-check `folds 0` on both halves (198 routes each). tap-size: half a `under 44 px: 8` (Baccarat and Baccarat Boost only: a.back 61x40, button.btn 40x40, 43x40 and 62x40, from the 0.9 zoom of UI-O1363-1, the recorded trade-off in Blocked); half b `under 44 px: 0`.
+- Item 1 (tap census at 360 by 800 numbers): the per-kind counts were already recorded in set 1520 (315 and 71); no new run needed, the trade-off is in Blocked.
+- Item 2: carried; it was the Keno bet line, already parked in set 1524 (see Blocked).
 
 ## Queue for set 1525 (start item 1 next)
 1. Tap census at 360 by 800 after the set 1524 measurements: no new rule; record the per-kind counts once (for the notes), and add the 41 px visual targets (pick rank, compass, Lottery, bet tools) to the Blocked section as the zoom trade-off of UI-O1352-1 (done in set 1524, so this item only confirms the numbers, one run per half).
