@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const os = require('os');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 
@@ -26,6 +27,18 @@ const VIEWS = [
 ];
 
 // The master each family's copies are cut from, and the lobby rule's selector.
+// The wide families (queue 190 to 197): their live copies are designed 3:2 crops that the master's cover cannot be compared with.
+// `--full` renders the whole master cut to the tile (600 wide, its own aspect, centred) and scores it against the master, which
+// is the number the owner's look-or-sharpness choice in REVIEW.md needs. The live copies are not measured in this mode.
+const WIDE = {
+  pusher: { master: 'assets/pusher/bg-pusher-1440.png', selector: '.art.art-coinpusher' },
+  pegs: { master: 'assets/pegs/bg-pegs-2400.png', selector: '.art.art-pachinko' },
+  marbles: { master: 'assets/marbles/bg-marbles-1440.png', selector: '.art.art-marbles' },
+  stadium: { master: 'assets/stadium/bg-stadium-2200.png', selector: '.art.art-penalty' },
+  gemstack: { master: 'assets/gemstack/bg-gemstack-1440.png', selector: '.art.art-gemstack' },
+  lucky: { master: 'assets/lucky/bg-lucky-1440.png', selector: '.art.art-lottery' },
+};
+
 const FAMILIES = {
   mines: { master: 'assets/mines/bg-mines-1600.png', selector: '.art.art-mines' },
   breaker: { master: 'assets/breaker/bg-breaker-1440.png', selector: '.art.art-breaker' },
@@ -45,7 +58,7 @@ const FAMILIES = {
 function args() {
   const a = process.argv.slice(2);
   const get = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
-  return { family: get('--family'), only: get('--only'), rule: get('--rule') || 'base', strict: a.includes('--strict'), floor: Number(get('--floor') || 38) };
+  return { family: get('--family'), only: get('--only'), rule: get('--rule') || 'base', strict: a.includes('--strict'), full: a.includes('--full'), floor: Number(get('--floor') || 38) };
 }
 
 // The rows each rule serves: the phone line takes the 282 and 352 css boxes, the band the 360 css box at three densities.
@@ -104,7 +117,8 @@ function measure(copyFile, masterFile, w, h, dpr, pos) {
 }
 
 function main() {
-  const { family, only, rule, strict, floor } = args();
+  const { family, only, rule, strict, floor, full } = args();
+  if (full) return fullMain(family, only, floor, strict);
   if (!MEDIA[rule]) throw new Error(`--rule must be base, phone or band`);
   const fams = family ? [family] : Object.keys(FAMILIES);
   const onlyKey = only ? only.split(',').map(Number) : null;
@@ -129,6 +143,40 @@ function main() {
   }
   console.log(`rows: ${rows}, under ${floor} dB: ${under}`);
   // --strict: a gate, exits 1 when any printed row reads under the floor (38 dB by default, the floor the queue 175 to 187 readings use; --floor 40 is the control that must fail)
+  if (strict && under) process.exitCode = 1;
+}
+
+// --full: the whole master cut to 600 wide at its own aspect, scored against the master's cover at each base box (VIEWS).
+function fullCut(masterFile, outFile) {
+  execFileSync('python3', ['-c', `
+import sys
+from PIL import Image
+m = Image.open(sys.argv[1]).convert('RGB')
+W = 600
+H = round(W * m.size[1] / m.size[0])
+m.resize((W, H), Image.LANCZOS).save(sys.argv[2] + '.png')
+`, path.join(ROOT, masterFile), outFile], { cwd: ROOT });
+  execFileSync('cwebp', ['-quiet', '-q', '95', '-m', '6', '-sharp_yuv', outFile + '.png', '-o', outFile], { cwd: ROOT });
+}
+
+function fullMain(family, only, floor, strict) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tile-full-'));
+  const fams = family ? [family] : Object.keys(WIDE);
+  const onlyKey = only ? only.split(',').map(Number) : null;
+  let rows = 0; let under = 0;
+  for (const fam of fams) {
+    const { master } = WIDE[fam];
+    const out = path.join(tmp, `${fam}-full-600.webp`);
+    fullCut(master, out);
+    for (const [w, h, dpr] of VIEWS) {
+      if (onlyKey && !(onlyKey[0] === w && onlyKey[1] === dpr)) continue;
+      const db = measure(path.relative(path.join(ROOT, 'assets'), out), master, w, h, dpr, 'center');
+      rows++;
+      if (db < floor) under++;
+      console.log(`full\t${fam}\t${w}x${h}\t${dpr}x\tfull-600\t${db.toFixed(2)} dB${db < floor ? `\tUNDER ${floor}` : ''}`);
+    }
+  }
+  console.log(`rows: ${rows}, under ${floor} dB: ${under}`);
   if (strict && under) process.exitCode = 1;
 }
 

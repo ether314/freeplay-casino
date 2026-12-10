@@ -1,3 +1,7 @@
+## Art lane: Let It Ride, 21 Plus Three and Nudge Reels have their own lobby pictures
+
+These three tiles shared a picture with Card Run and Triple Seven. Let It Ride now shows a pair of jacks, 21 Plus Three three sevens, and Nudge Reels two sevens and the gold bars (a near miss). Every lobby picture now belongs to one game and its Boost twin.
+
 ## Art lane: Repeat Roll and Six Count have their own lobby pictures
 
 Repeat Roll showed the same two dice as Dice Roll, and Six Count the same four sixes as Four Dice Hands. Repeat Roll now shows two dice with the same face, and Six Count four dice with three sixes.
