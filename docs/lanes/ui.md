@@ -52030,3 +52030,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
   4. Title check and name check on the new routes: `title-check` and `name-check` exit 0, written here.
   5. Odds split on the new game routes at 390: `odds-split --ids <new games> --widths 390`, exit 0, written here.
 - Start: queue item 1 (keyboard at 1280 on the new routes).
+- set 1661 (queue of set 1660): keyboard at 1280 by 800 on the 20 new routes: clean, exit 0. Text widows at 768 on the new routes and the lobby: 788 paragraphs and titles, 0 one-word last lines. Picture gap at 10 px on all routes: 101 of 362 with a picture, 0 closer. Title check: 359 of 359 game titles name their game, exit 0. Name check: exit 0. Odds split at 390 on the new routes: exit 0 (14 of 20 screens have no "N to M" phrase, a count only, listed in the report).
+- Queue status (set 1661): all five items done. The queue is empty; next: five new items.
+- Queue (set 1662, new; each names its check):
+  1. Lobby keyboard at 390 by 844 after the 355-tile count (set 1651): `audit keyboard --ids lobby --widths 390` exit 0, written here.
+  2. Overlap at 1024 by 768 on the 20 new routes: `overlap-check --ids <new> --width 1024 --height 768`, 0 new pairs, written here.
+  3. Fold-check at 1024 by 768 on the 20 new routes: folds written here.
+  4. Small text under 11 px at 320 on the new routes: `small-text --below 11 --width 320`, count written here.
+  5. Contrast at 1280 on the 20 new routes: `audit contrast --ids <new> --widths 1280`, exit 0, written here.
+- Start: queue item 1 (the lobby keyboard at 390).
