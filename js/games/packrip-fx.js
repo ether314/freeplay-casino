@@ -18,6 +18,8 @@ export const SET_FLAVOR = {
   sandmere: { kind: 'grain', color: '#ffd9a0', gravity: 150, drag: 1.2 },
   gloomwood: { kind: 'leaf', color: '#a6e86b', gravity: 110, drag: 1.4 },
   dawnpetal: { kind: 'petal', color: '#ffb3d1', gravity: 90, drag: 1.4 },
+  sweetmoor: { kind: 'sprinkle', color: 'rainbow', gravity: 130, drag: 1.4 }, // sprinkles, each its own color
+  gemhollow: { kind: 'shard', color: '#bfa8ff', gravity: 60, drag: 1.2 }, // crystal shards, drifting down slowly
 };
 
 /** The drifting shapes, each drawn about (0, 0) at radius r with the canvas's own fill and stroke. */
@@ -30,6 +32,8 @@ const FLAVOR_SHAPES = {
   ember(c, r) { c.beginPath(); c.arc(0, 0, r * 0.5, 0, 6.3); c.fill(); c.globalAlpha *= 0.35; c.beginPath(); c.arc(0, 0, r, 0, 6.3); c.fill(); },
   grain(c, r) { c.fillRect(-r * 0.45, -r * 0.45, r * 0.9, r * 0.9); },
   cog(c, r) { c.beginPath(); c.arc(0, 0, r * 0.7, 0, 6.3); c.fill(); for (let i = 0; i < 8; i++) { c.rotate(Math.PI / 4); c.fillRect(-r * 0.2, r * 0.6, r * 0.4, r * 0.4); } },
+  sprinkle(c, r) { c.lineCap = 'round'; c.lineWidth = Math.max(1.6, r * 0.5); c.beginPath(); c.moveTo(-r * 0.8, 0); c.lineTo(r * 0.8, 0); c.stroke(); },
+  shard(c, r) { c.beginPath(); c.moveTo(0, -r); c.lineTo(r * 0.5, -r * 0.4); c.lineTo(r * 0.5, r * 0.45); c.lineTo(0, r); c.lineTo(-r * 0.5, r * 0.45); c.lineTo(-r * 0.5, -r * 0.4); c.closePath(); c.fill(); c.globalAlpha *= 0.5; c.fillRect(-r * 0.12, -r * 0.7, r * 0.24, r * 1.4); },
   cloud(c, r) { c.beginPath(); c.arc(-r * 0.6, 0.1 * r, r * 0.55, 0, 6.3); c.arc(0, -r * 0.15, r * 0.7, 0, 6.3); c.arc(r * 0.6, 0.1 * r, r * 0.5, 0, 6.3); c.fill(); },
 };
 

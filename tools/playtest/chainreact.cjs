@@ -13,11 +13,11 @@ const server = http.createServer((req, res) => {
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'chainreact-'));
 const balance = (page) => page.evaluate(() => { const r = localStorage.getItem('freeplay.v1'); return r ? JSON.parse(r).balance : 10000; });
 const stateOf = (page) => page.evaluate(() => {
-  const b = document.querySelector('.cr-board');
-  return { row: b.dataset.row, cleared: Number(b.dataset.cleared), left: b.dataset.left, pops: Number(b.dataset.pops), shown: [...document.querySelectorAll('.cr-tile')].map((e) => e.dataset.sym || '').join(''), counter: document.querySelector('.cr-count').textContent };
+  const b = document.querySelector('.crx-board');
+  return { row: b.dataset.row, cleared: Number(b.dataset.cleared), left: b.dataset.left, pops: Number(b.dataset.pops), shown: [...document.querySelectorAll('.crx-tile')].map((e) => e.dataset.sym || '').join(''), counter: document.querySelector('.crx-count').textContent };
 });
 const toSyms = (row) => [...row].map((c) => 'ABC'.indexOf(c));
-const done = (page) => page.waitForFunction(() => document.querySelector('.cr-board.done') && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
+const done = (page) => page.waitForFunction(() => document.querySelector('.crx-board.done') && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -35,15 +35,15 @@ server.listen(0, '127.0.0.1', async () => {
       await page.goto(base + 'reset-wallet', { waitUntil: 'load' });
       await page.evaluate(() => { const r = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); r.balance = 10000; localStorage.setItem('freeplay.v1', JSON.stringify(r)); });
       await page.goto(base + '#/' + v.route, { waitUntil: 'load' });
-      await page.waitForSelector('.cr-board');
+      await page.waitForSelector('.crx-board');
       await page.waitForTimeout(400);
-      await page.locator(`.cr-riskbtn[data-risk="${v.risk}"]`).click();
-      check((await page.locator(`.cr-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' table selected');
+      await page.locator(`.crx-riskbtn[data-risk="${v.risk}"]`).click();
+      check((await page.locator(`.crx-riskbtn[data-risk="${v.risk}"]`).getAttribute('aria-checked')) === 'true', v.route + ': ' + v.risk + ' table selected');
       let wallet = await balance(page);
       for (let i = 0; i < 8; i++) {
-        await page.evaluate(() => document.querySelector('.cr-board').classList.remove('done'));
+        await page.evaluate(() => document.querySelector('.crx-board').classList.remove('done'));
         await page.getByRole('button', { name: 'Deal', exact: true }).click();
-        await page.waitForFunction(() => document.querySelector('.cr-board.done') && document.querySelector('.cr-board').dataset.cleared !== undefined && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
+        await page.waitForFunction(() => document.querySelector('.crx-board.done') && document.querySelector('.crx-board').dataset.cleared !== undefined && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
         const r = await stateOf(page);
         const syms = toSyms(r.row);
         if (syms.length !== 8 || syms.some((x) => x < 0)) throw new Error('bad row ' + r.row);
@@ -70,7 +70,7 @@ server.listen(0, '127.0.0.1', async () => {
     const rp = await rc.newPage();
     rp.on('pageerror', (e) => errors.push(String(e.message)));
     await rp.goto(base + '#/chainreact', { waitUntil: 'load' });
-    await rp.waitForSelector('.cr-board');
+    await rp.waitForSelector('.crx-board');
     await rp.waitForTimeout(400);
     const w0 = await balance(rp);
     await rp.keyboard.press('Space');

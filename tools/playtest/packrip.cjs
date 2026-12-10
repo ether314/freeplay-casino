@@ -314,8 +314,20 @@ server.listen(0, '127.0.0.1', async () => {
     await rc.close();
 
     // ---- 6. the other sets: Starfall (54 cards, STF), Frostveil (45, FRV), Tidepool (45, TDP), Cindervale (45, CDV) and Cloudreach (45, CLR), each with its own Binder and the same 102% math ----
-    const OTHER = [{ id: 'starfall', name: 'Starfall', code: 'STF', n: 54, c: 18, u: 14 }, { id: 'frostveil', name: 'Frostveil', code: 'FRV', n: 45, c: 15, u: 12 }, { id: 'tidepool', name: 'Tidepool', code: 'TDP', n: 45, c: 15, u: 12 }, { id: 'cindervale', name: 'Cindervale', code: 'CDV', n: 45, c: 15, u: 12 }, { id: 'cloudreach', name: 'Cloudreach', code: 'CLR', n: 45, c: 15, u: 12 }, { id: 'gearwick', name: 'Gearwick', code: 'GWK', n: 45, c: 15, u: 12 }, { id: 'sandmere', name: 'Sandmere', code: 'SMD', n: 45, c: 15, u: 12 }, { id: 'gloomwood', name: 'Gloomwood', code: 'GLM', n: 45, c: 15, u: 12 }, { id: 'dawnpetal', name: 'Dawnpetal', code: 'DWP', n: 45, c: 15, u: 12 }];
+    const OTHER = [{ id: 'starfall', name: 'Starfall', code: 'STF', n: 54, c: 18, u: 14 }, { id: 'frostveil', name: 'Frostveil', code: 'FRV', n: 45, c: 15, u: 12 }, { id: 'tidepool', name: 'Tidepool', code: 'TDP', n: 45, c: 15, u: 12 }, { id: 'cindervale', name: 'Cindervale', code: 'CDV', n: 45, c: 15, u: 12 }, { id: 'cloudreach', name: 'Cloudreach', code: 'CLR', n: 45, c: 15, u: 12 }, { id: 'gearwick', name: 'Gearwick', code: 'GWK', n: 45, c: 15, u: 12 }, { id: 'sandmere', name: 'Sandmere', code: 'SMD', n: 45, c: 15, u: 12 }, { id: 'gloomwood', name: 'Gloomwood', code: 'GLM', n: 45, c: 15, u: 12 }, { id: 'dawnpetal', name: 'Dawnpetal', code: 'DWP', n: 45, c: 15, u: 12 }, { id: 'sweetmoor', name: 'Sweetmoor', code: 'SWT', n: 45, c: 15, u: 12 }, { id: 'gemhollow', name: 'Gemhollow', code: 'GMH', n: 45, c: 15, u: 12 }];
     const LAST = OTHER[OTHER.length - 1].id, NSETS = OTHER.length + 1; // the last set in the rack and how many sets there are (the first, Glowfen, plus the others)
+    // past ten sets the rack holds nine chips and an All chip that opens a sheet (round 42): a set that is not a chip is chosen from the sheet
+    const MANY = NSETS > 10, SHOWN = MANY ? 9 : NSETS;
+    const pickSet = async (pg, id) => {
+      const chip = pg.locator(`.pr-setchip[data-set="${id}"]`);
+      if (await chip.count()) { await chip.click(); return; }
+      await pg.locator('.pr-more').click();
+      await pg.waitForSelector('[role="dialog"] .pr-picker');
+      await pg.locator(`[role="dialog"] .pr-picktile[data-set="${id}"]`).click();
+      await pg.waitForTimeout(300);
+    };
+    // is this set the chosen one on the rack: its own chip is checked, or the All chip wears its code
+    const chosenOnRack = (pg, S) => pg.evaluate((s) => { const c = document.querySelector(`.pr-setchip[data-set="${s.id}"]`); return c ? c.getAttribute('aria-checked') === 'true' : !!document.querySelector('.pr-more.on') && document.querySelector('.pr-more .pr-chipcode').textContent === s.code; }, S);
     const sc = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const sp = await sc.newPage();
     const serrors = [];
@@ -325,8 +337,8 @@ server.listen(0, '127.0.0.1', async () => {
     await sp.waitForSelector('.pr-pack');
     check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen' && /Glowfen set/.test(await sp.locator('.game-head .muted').innerText()), 'the first visit starts on the Glowfen set');
     for (const S of OTHER) {
-      await sp.locator(`.pr-setchip[data-set="${S.id}"]`).click();
-      check(await sp.locator('.pr-pack').getAttribute('data-set') === S.id && new RegExp(S.name + ' set').test(await sp.locator('.game-head .muted').innerText()) && (await sp.locator(`.pr-setchip[data-set="${S.id}"]`).getAttribute('aria-checked')) === 'true', `the ${S.name} pack on the rack switches to it, the header names it and the chip is checked`);
+      await pickSet(sp, S.id);
+      check(await sp.locator('.pr-pack').getAttribute('data-set') === S.id && new RegExp(S.name + ' set').test(await sp.locator('.game-head .muted').innerText()) && (await chosenOnRack(sp, S)), `the ${S.name} pack on the rack switches to it, the header names it and the chip is checked`);
       await sp.waitForTimeout(500);
       await sp.screenshot({ path: path.join(outDir, `packrip-${S.id}-sealed-390.png`) });
       for (const t of ['sprout', 'ember', 'prism']) {
@@ -362,10 +374,12 @@ server.listen(0, '127.0.0.1', async () => {
       check(await sp.locator('.pr-pack').getAttribute('data-set') === S.id, `${S.name} is remembered on the next visit`);
     }
     // the rack: every set at once, one checked, each chip 44 px or larger and named, the keys walk the ring
-    const chips = await sp.$$eval('.pr-setchip', (els) => els.map((e) => ({ id: e.dataset.set, on: e.getAttribute('aria-checked'), label: e.getAttribute('aria-label'), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height), img: e.querySelector('img').complete && e.querySelector('img').naturalWidth > 0, code: e.querySelector('.pr-chipcode').textContent })));
-    check(chips.length === NSETS && chips.filter((c) => c.on === 'true').length === 1 && chips.find((c) => c.on === 'true').id === LAST, `the rack shows all ${NSETS} sets with exactly one checked: ` + chips.map((c) => c.code + (c.on === 'true' ? '*' : '')).join(' '));
-    check(chips.every((c) => c.img && /set, \d+ cards, [A-Z]{3}$/.test(c.label)) && new Set(chips.map((c) => c.label)).size === NSETS, 'every chip shows its own pack picture and names its set and card count');
-    check(chips.every((c) => c.w >= 44 && c.h >= 44), 'every rack chip is at least 44 px: ' + chips.map((c) => c.w + 'x' + c.h).join(' '));
+    const chips = await sp.$$eval('.pr-rack [role="radio"]', (els) => els.map((e) => ({ id: e.dataset.set, on: e.getAttribute('aria-checked'), label: e.getAttribute('aria-label'), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height), img: e.querySelector('img').complete && e.querySelector('img').naturalWidth > 0, code: e.querySelector('.pr-chipcode').textContent })));
+    const moreChip = MANY ? await sp.evaluate(() => { const m = document.querySelector('.pr-more'); return m ? { on: m.classList.contains('on'), code: m.querySelector('.pr-chipcode').textContent, w: Math.round(m.getBoundingClientRect().width), h: Math.round(m.getBoundingClientRect().height) } : null; }) : null;
+    if (MANY) check(chips.length === SHOWN && chips.every((c) => c.on === 'false') && !!moreChip && moreChip.on && moreChip.code === OTHER[OTHER.length - 1].code, `the rack shows ${SHOWN} sets and an All chip that wears the chosen last set (${OTHER[OTHER.length - 1].code}): ` + chips.map((c) => c.code).join(' ') + ' ' + (moreChip ? moreChip.code : 'none'));
+    else check(chips.length === NSETS && chips.filter((c) => c.on === 'true').length === 1 && chips.find((c) => c.on === 'true').id === LAST, `the rack shows all ${NSETS} sets with exactly one checked: ` + chips.map((c) => c.code + (c.on === 'true' ? '*' : '')).join(' '));
+    check(chips.every((c) => c.img && /set, \d+ cards, [A-Z]{3}$/.test(c.label)) && new Set(chips.map((c) => c.label)).size === SHOWN, 'every chip shows its own pack picture and names its set and card count');
+    check(chips.every((c) => c.w >= 44 && c.h >= 44) && (!moreChip || (moreChip.w >= 44 && moreChip.h >= 44)), 'every rack chip is at least 44 px: ' + chips.map((c) => c.w + 'x' + c.h).join(' ') + (moreChip ? ' ' + moreChip.w + 'x' + moreChip.h : ''));
     const overlap = await sp.evaluate(() => { const pk = document.querySelector('.pr-pack').getBoundingClientRect(); return [...document.querySelectorAll('.pr-setchip')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > pk.left + 2 && r.left < pk.right - 2; }).length; });
     check(overlap === 0, 'no rack chip covers the pack');
     const inside = async () => sp.evaluate(() => { const st = document.querySelector('.pr-stage').getBoundingClientRect(); return [...document.querySelectorAll('.pr-setchip')].filter((e) => { const r = e.getBoundingClientRect(); return r.top < st.top - 1 || r.bottom > st.bottom + 1 || r.left < 0 || r.right > window.innerWidth; }).length; });
@@ -374,17 +388,18 @@ server.listen(0, '127.0.0.1', async () => {
     await sp.waitForTimeout(200);
     check((await inside()) === 0 && (await sp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)), 'at 320 px (the shortest stage) every rack chip still sits inside the stage and there is no sideways scroll');
     await sp.setViewportSize({ width: 390, height: 844 });
-    await sp.locator('.pr-setchip[aria-checked="true"]').focus();
-    await sp.keyboard.press('ArrowRight');
-    check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen' && await sp.evaluate(() => document.activeElement.dataset.set) === 'glowfen', 'the right key wraps from the last set to Glowfen and keeps the focus on its chip');
-    await sp.keyboard.press('ArrowLeft');
-    check(await sp.locator('.pr-pack').getAttribute('data-set') === LAST, 'the left key wraps back to the last set');
+    // from the last set (a chip, or the All chip when it is hidden) the right key wraps to Glowfen; from Glowfen the left key wraps back, and the focus follows the chosen set
+    if (MANY) { await sp.locator('.pr-setchip[data-set="glowfen"]').click(); await sp.waitForTimeout(150); await sp.locator('.pr-setchip[data-set="glowfen"]').focus(); await sp.keyboard.press('ArrowLeft'); await sp.waitForTimeout(150); check(await sp.locator('.pr-pack').getAttribute('data-set') === LAST && await sp.evaluate(() => document.activeElement.classList.contains('pr-more')), 'the left key wraps from Glowfen to the last set and the focus lands on the All chip that wears it'); await sp.locator('.pr-setchip[data-set="glowfen"]').click(); await sp.waitForTimeout(150); await sp.locator('.pr-setchip[data-set="glowfen"]').focus(); await sp.keyboard.press('ArrowRight'); }
+    else { await sp.locator('.pr-setchip[aria-checked="true"]').focus(); await sp.keyboard.press('ArrowRight'); }
+    await sp.waitForTimeout(100);
+    check(await sp.locator('.pr-pack').getAttribute('data-set') === (MANY ? OTHER[0].id : 'glowfen') && await sp.evaluate(() => document.activeElement.dataset.set) === (MANY ? OTHER[0].id : 'glowfen'), MANY ? 'the right key moves from Glowfen to the next set and keeps the focus on its chip' : 'the right key wraps from the last set to Glowfen and keeps the focus on its chip');
+    if (!MANY) { await sp.keyboard.press('ArrowLeft'); check(await sp.locator('.pr-pack').getAttribute('data-set') === LAST, 'the left key wraps back to the last set'); }
     await sp.keyboard.press('Home');
     check(await sp.locator('.pr-pack').getAttribute('data-set') === 'glowfen', 'Home chooses the first set');
     await sp.keyboard.press('End');
     check(await sp.locator('.pr-pack').getAttribute('data-set') === LAST, 'End chooses the last set');
     await sp.locator('.pr-tier[data-tier="prism"]').click();
-    check(await sp.$$eval('.pr-chipimg', (els) => els.every((e) => /pack-prism-200\.webp$/.test(e.getAttribute('src')))), 'the rack follows the chosen tier: every chip shows the Prism pack');
+    check(await sp.$$eval('img.pr-chipimg', (els, n) => els.length >= n && els.every((e) => /pack-prism-200\.webp$/.test(e.getAttribute('src'))), SHOWN), 'the rack follows the chosen tier: every chip shows the Prism pack');
     await sp.locator('.pr-tier[data-tier="sprout"]').click();
     check(serrors.length === 0, 'the extra sets load with no page errors or missing files' + (serrors.length ? ': ' + serrors.slice(0, 2).join('; ') : ''));
     await sc.close();

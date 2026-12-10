@@ -988,3 +988,33 @@ export const artStableMatch = () => {
   }
   return frame('match', ...out);
 };
+
+export const artParkingLot = () => {
+  // a street of six spots, four filled with colored cars, a gap, and a car driving on past the end
+  const out = [];
+  out.push(el('rect', { x: 8, y: 52, width: 184, height: 52, rx: 8, fill: '#3a3646', stroke: 'rgba(255,255,255,0.45)', 'stroke-width': 3, 'stroke-dasharray': '6 5' }));
+  const cols = [GOLD, TEAL, SKY, PINK, PEACH, '#fffdf6'];
+  for (let i = 0; i < 6; i++) {
+    const x = 14 + i * 30;
+    const full = i !== 3 && i !== 5;
+    out.push(el('rect', { x, y: 58, width: 24, height: 40, rx: 6, fill: full ? cols[i] : 'rgba(255,255,255,0.1)', stroke: full ? INK : 'rgba(255,255,255,0.35)', 'stroke-width': 2 }));
+    if (full) { const t = el('text', { x: x + 12, y: 84, 'text-anchor': 'middle', fill: INK, 'font-size': 15, 'font-weight': 800 }); t.textContent = String(i + 1); out.push(t); }
+  }
+  out.push(el('path', { d: 'M20 40 H176 l-8 -8 m8 8 l-8 8', fill: 'none', stroke: GOLD, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('park', ...out);
+};
+
+export const artLongestClimb = () => {
+  // nine numbered tiles, a rising run lit gold
+  const out = [];
+  const row = [3, 1, 4, 2, 6, 5, 8, 7, 9];
+  const lit = new Set([1, 3, 4, 6, 8]);
+  row.forEach((v, i) => {
+    const x = 6 + i * 21;
+    out.push(el('rect', { x, y: lit.has(i) ? 58 - v * 2 : 64, width: 18, height: 30, rx: 5, fill: lit.has(i) ? GOLD : [PINK, SKY, TEAL][i % 3], stroke: lit.has(i) ? '#fff' : INK, 'stroke-width': lit.has(i) ? 3 : 2 }));
+    const t = el('text', { x: x + 9, y: (lit.has(i) ? 58 - v * 2 : 64) + 21, 'text-anchor': 'middle', fill: INK, 'font-size': 14, 'font-weight': 800 });
+    t.textContent = String(v);
+    out.push(t);
+  });
+  return frame('climb', ...out);
+};

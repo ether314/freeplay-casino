@@ -1,27 +1,27 @@
 /* Ladder Climb (games lane): five rails with their pays underneath, rungs drawn level by level, and a gold marker walking down from rail 1. */
 .ladderclimb { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .ladderclimb .game-head { width: 100%; }
-.lc-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
-.lc-svg { display: block; width: 100%; height: auto; }
-.lc-rail { stroke: rgba(255, 255, 255, 0.5); stroke-width: 4; stroke-linecap: round; }
-.lc-rung { stroke: #8fd9e6; stroke-width: 5; stroke-linecap: round; }
-.lc-walk { fill: none; stroke: #f2c75c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
-.lc-marker { stroke: #1b1230; stroke-width: 2.5; }
-.lc-pay { fill: var(--text); font-family: var(--display); font-size: 15px; font-weight: 800; }
-.lc-pay.win { fill: #f2c75c; font-size: 17px; }
-.lc-rn { fill: var(--gold2); font-family: var(--display); font-size: 14px; font-weight: 800; }
-.lc-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
-.lc-risk { display: flex; gap: 8px; justify-content: center; }
-.lc-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
-.lc-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
-.lc-riskbtn:disabled { opacity: 0.6; }
+.ldc-board { width: 100%; max-width: 372px; padding: 8px 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.ldc-svg { display: block; width: 100%; height: auto; }
+.ldc-rail { stroke: rgba(255, 255, 255, 0.5); stroke-width: 4; stroke-linecap: round; }
+.ldc-rung { stroke: #8fd9e6; stroke-width: 5; stroke-linecap: round; }
+.ldc-walk { fill: none; stroke: #f2c75c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.ldc-marker { stroke: #1b1230; stroke-width: 2.5; }
+.ldc-pay { fill: var(--text); font-family: var(--display); font-size: 15px; font-weight: 800; }
+.ldc-pay.win { fill: #f2c75c; font-size: 17px; }
+.ldc-rn { fill: var(--gold2); font-family: var(--display); font-size: 14px; font-weight: 800; }
+.ldc-count { text-align: center; font-weight: 800; font-size: 15px; color: var(--gold2); margin-top: 2px; }
+.ldc-risk { display: flex; gap: 8px; justify-content: center; }
+.ldc-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.ldc-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.ldc-riskbtn:disabled { opacity: 0.6; }
 @media (orientation: landscape) and (max-height: 430px) {
   .ladderclimb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   .ladderclimb .game-head { grid-column: 1 / -1; }
-  .ladderclimb .lc-board { grid-column: 1; grid-row: 2 / span 3; }
-  .ladderclimb .lc-svg { max-height: 200px; }
+  .ladderclimb .ldc-board { grid-column: 1; grid-row: 2 / span 3; }
+  .ladderclimb .ldc-svg { max-height: 200px; }
   .ladderclimb .dice-message, .ladderclimb .bj-panel, .ladderclimb .hint { grid-column: 2; width: 100%; margin: 0; }
   .ladderclimb .hint { display: none; }
-  .ladderclimb .lc-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .ladderclimb .ldc-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .ladderclimb .bj-panel { gap: 6px; }
 }

@@ -41,6 +41,15 @@ const check = (ok, msg) => { console.log((ok ? 'ok: ' : 'FAIL: ') + msg); if (!o
   check((await paint('nosuchset')) === 0, 'an unknown set id paints nothing and throws nothing');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   check((await paint('dawnpetal')) === 0, 'with reduced motion on, nothing is drawn');
+  // past ten sets a set may sit behind the rack's All chip (round 42): choose it from the sheet when it has no chip of its own
+  const pickSet = async (pg, id) => {
+    const chip = pg.locator(`.pr-setchip[data-set="${id}"]`);
+    if (await chip.count()) { await chip.click(); return; }
+    await pg.locator('.pr-more').click();
+    await pg.waitForSelector('[role="dialog"] .pr-picker');
+    await pg.locator(`[role="dialog"] .pr-picktile[data-set="${id}"]`).click();
+    await pg.waitForTimeout(300);
+  };
   // end to end: tearing a Dawnpetal pack paints petals (the only shape drawn with ellipse), tearing a Glowfen pack (fireflies) paints none
   const tear = async (setId) => {
     const pg = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
@@ -48,7 +57,7 @@ const check = (ok, msg) => { console.log((ok ? 'ok: ' : 'FAIL: ') + msg); if (!o
     await pg.addInitScript(() => { window.__n = 0; const o = CanvasRenderingContext2D.prototype.ellipse; CanvasRenderingContext2D.prototype.ellipse = function (...a) { window.__n++; return o.apply(this, a); }; });
     await pg.goto(base + '#/packrip', { waitUntil: 'load' });
     await pg.waitForSelector('.pr-setchip');
-    await pg.locator(`.pr-setchip[data-set="${setId}"]`).click();
+    await pickSet(pg, setId);
     await pg.waitForTimeout(400);
     await pg.locator('.btn-primary.big').first().click();
     await pg.waitForTimeout(2200);
@@ -68,7 +77,7 @@ const check = (ok, msg) => { console.log((ok ? 'ok: ' : 'FAIL: ') + msg); if (!o
     });
     await pg.goto(base + '#/packrip', { waitUntil: 'load' });
     await pg.waitForSelector('.pr-setchip');
-    await pg.locator('.pr-setchip[data-set="dawnpetal"]').click();
+    await pickSet(pg, 'dawnpetal');
     await pg.getByRole('radio', { name: /Prism/ }).click();
     await pg.waitForTimeout(300);
     await pg.locator('.btn-primary.big').first().click(); // Rip pack
