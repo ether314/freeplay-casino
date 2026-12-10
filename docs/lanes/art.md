@@ -15405,6 +15405,10 @@ QUEUE 88 (written 2026-12-10, each item names its check):
 - (c) Vision: the art lane's 3D kit pictures (Sum to Ten, Dice Climb, Dice Race) share a dice ring; read whether the ring's gold outline clears the pill at 320 px. Check: each read recorded here; a fix with its check.
 
 NEXT (queue 88, written 2026-12-10): (b) the picture-gap and lobby audit on the current tree.
+- (b) DONE (2026-12-10), current tree: `picture-gap.cjs --min 10` exit 0 (101 of 384 routes, none under 10 px); `audit.cjs --ids lobby --widths 320,390` exit 0 ("clean").
+- (a) Next: queue 88 (a), the 320 px reads of Dice Race Boost and Keno Boost.
+
+NEXT (queue 88 a, written 2026-12-10): the 320 px reads of Dice Race Boost and Keno Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
