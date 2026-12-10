@@ -6643,3 +6643,11 @@ These are the lane's calls, made so the next session does not repeat the failed 
 - Decision: the 390 by 844 portrait bar (REVIEW.md, and every fold check since set 1317) stays the lane's phone bar. REVIEW.md names no 360 by 800 size. Adopting it would mean reworking about 45 layouts at a size the project has not chosen; that is a person's call about which phone sizes count, so it is recorded for the owner in the notes and not made here.
 - The 390 by 844 fold check is unchanged: 0 folds (set 1332 and set 1344).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1351 (2026-12-10): the 360 by 800 portrait bar, started: Baccarat and its boost fixed (UI-O1351-1)
+- Decision (replacing the set 1350 deferral): the lane works the 360 by 800 portrait fold as a secondary bar, one group at a time, after the 390 by 844 bar (which is unchanged). Each group is one zoom rule in the 360-to-380 px portrait band (`min-height 760`, `max-height 820`), so 390 by 844 cannot change.
+- Change: `body .game:is(.baccarat, .baccaratboost) { zoom: 0.94 }` in that band (UI-O1351-1).
+- Measured: `fold-check --width 360 --height 800 --ids baccarat,baccaratboost`: 0 folds (from 839 px). 390 by 844 for the same two routes: 0 folds.
+- Full 360 by 800 run after the change: 356 routes, 44 folds (from 45). The remaining 44 are: bingo, cheapestroute (and boost), coinpusher, compasspick (and boost), diceclimb, diceduel (and boost), geartrain (and boost), gem3d, gembreaker, gemhd, gemstack, hailstone (and boost), horses (and boost), latincheck (and boost), lottery, magicsquare (and boost), mapcolors (and boost), mirrormaze (and boost), nudge, pickrank (and boost), stacksort (and boost), switchgrid (and boost), symmetrygrid (and boost), tidepools (and boost), treeheight (and boost), vaultboost, vaultrush. (play-money is the lobby's own tile list, not a game screen.)
+- Next: the next group in that list, one rule per group, each checked at 360 by 800 and at 390 by 844 (no new folds at 390).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
