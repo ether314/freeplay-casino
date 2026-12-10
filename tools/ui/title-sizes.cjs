@@ -5,6 +5,7 @@
 // any third size, is listed with its routes.
 // Usage: node tools/ui/title-sizes.cjs
 // Exits 1 when any width shows more than two sizes.
+// set 1753: a route reading as untitled is measured again after one more wait before it is listed.
 // set 1652: the wait after each route loads; 400 ms gave different untitled lists on two runs, so it is an option (--wait MS, default 1500; set 1752: 1000 ms left plinko untitled on a slow load)
 const TITLE_WAIT_MS = Number(process.argv[process.argv.indexOf('--wait') + 1]) || 1500;
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -42,7 +43,7 @@ const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), '
         const id = ids[next++];
         await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
         await pg.waitForTimeout(TITLE_WAIT_MS);
-        const size = await pg.evaluate(() => {
+        const measure = () => pg.evaluate(() => {
           // the classic game header's title, or an arcade mini-game's title (its own frame's h2)
           const h = [...document.querySelectorAll('.game-head h1:not(.sr), .mg-head h2')].find((e) => e.offsetParent !== null && e.getBoundingClientRect().height > 0);
           if (h) return { size: getComputedStyle(h).fontSize, kind: 'text' };
@@ -50,6 +51,9 @@ const ids = execFileSync(process.execPath, [path.join(__dirname, 'audit.cjs'), '
           const sr = document.querySelector('.game-head h1.sr');
           return { size: null, kind: sr ? 'picture' : 'none' };
         });
+        let size = await measure();
+        // set 1753: a route that reads as "none" gets one more wait and a second measurement, so a slow load is not listed as untitled (the list moved between runs)
+        if (size.kind === 'none') { await pg.waitForTimeout(TITLE_WAIT_MS); size = await measure(); }
         rows.push({ id, size: size.size, kind: size.kind });
       }
       await pg.close();
