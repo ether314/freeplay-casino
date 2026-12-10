@@ -2730,4 +2730,5 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.baccarat, .baccaratboost) .bac-zone.bac-player { background: linear-gradient(180deg, #2a62dd, #17398f); }
   body .game:is(.baccarat, .baccaratboost) .bac-zone-odds { color: #fff; }
   body .game:is(.sicbo, .sicboboost) .sb-bet.on { color: #140b00; }
+  body .dice-mode.on { color: #140b00; } /* set 1739: 'Roll under' measured 3.22:1 at 667 by 375 on the gold selected state */
 }

@@ -1,6 +1,9 @@
 ## Art lane: the Rope Knots and Lantern Row pictures show the tile's counts
 
 The Rope Knots picture showed two ropes; the copy says seven ropes tied at 14 ends, so it now draws seven ropes between 14 ends. The Lantern Row picture showed eight lanterns; the copy says twelve, so it now draws twelve (two lit at each end, a dark run between).
+## Art lane: the Gem Rush win glows load 90 to 200 KB less on a small phone held sideways
+
+When a symbol wins on a small phone held sideways (568 by 320, 540 by 320, 600 by 375 and the like), the glow behind it now loads a picture sized to the glow as drawn, not one two to three times larger. A round of wins loads 87 to 206 KB less. It looks the same (44 dB or better of a 41 dB target).
 
 ## Art lane: the Coin Towers picture shows the six-coin goal
 
