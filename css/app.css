@@ -1165,7 +1165,8 @@ body .bac-zone-odds { text-wrap: balance; }
   body .pg-table th, body .pg-table td { padding: 6px 1px; }
 }
 
-@media (max-width: 560px) { body .pg-table td:last-child { overflow-wrap: anywhere; } }
+/* UI-O1500-1: the last cell of a page table wraps at word ends (break-word), so "No scores yet" is not split mid-word at 360 px; a long unbroken string still wraps rather than overflowing (set 1500). */
+@media (max-width: 560px) { body .pg-table td:last-child { overflow-wrap: break-word; } }
 
 body label.pg-setting > span { flex: 1 1 200px; min-width: 0; }
 @media (min-width: 361px) and (max-width: 560px) { body .gs-stat-right .gs-best { white-space: nowrap; } }
