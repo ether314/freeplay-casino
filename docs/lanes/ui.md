@@ -52297,3 +52297,12 @@ Decision first: 320 px is a supported layout width (the audit checks it), but th
 - set 1685 item 4 (lobby at 320 by 568, seeded, read by eye): the hero, the daily card and the feature are readable and nothing is clipped; the recent row sits further down (set 1684 item 1). Pass.
 - set 1685 item 5 (Plinko at 414 by 736): the fold was 819 px, because the 700 px rule did not reach 736 px. A rule for 601 to 760 px (`min-height: 601px` and `max-height: 760px`, css/app.css, last lines) brings Drop in view: 0 folds at 414 by 736, 390 by 844, 390 by 664 and 320 by 568. A first version without the 601 px floor overrode the 320 by 568 board (Drop at 621 px); the floor fixed it. Overlap 0 pairs at 414 by 736 and 320 by 568. Changelog entry added (UI lane, 736 px). Pass.
 - Queue status (set 1685): items 1 to 5 done (the corrections above apply to items 2 and 4 of set 1685 and to sets 1682 and 1684 contrast runs). Next: write set 1686.
+- set 1685 merge note: the ship hit a conflict in css/app.css (main reverted the back-link rules UI-O1373-1 and UI-O1374-1 in ef9f8f35, because the change shrank the tap target below 44 px). Resolved by keeping main's revert and this lane's Plinko rules. Shipped 5cfbc676. After the merge, Plinko folds: 0 at 320 by 568, 414 by 736 and 390 by 664.
+
+## Set 1686 (written when set 1685 closed; each item names its check)
+1. Re-run the shared-tool corrections on every seeded check this lane reports: `audit.cjs contrast --ids lobby --widths 320 --height 568 --seed-recent` and `--widths 390 --seed-recent`, and `audit.cjs contrast --ids packrip --widths 568 --height 320`. Check: all clean (already clean in set 1685; re-run after the merge, on main).
+2. Plinko at 414 by 736 and 320 by 568 after the merge: done in this set (0 folds); add `fold-check --ids plinko --width 360 --height 740` (a common Android size). Check: 0 folds; if it folds, the 601 to 760 rule is the reason to inspect.
+3. Pack Rip at 568 by 320 small text (the codes at 11 px): `small-text.cjs --below 11 --width 568 --height 320 --ids packrip` after the merge. Check: no line.
+4. Keno and Keno Boost at 414 by 736 (portrait, the phone size added in set 1685): `fold-check --ids keno,kenoboost --width 414 --height 736`. Record the Play position; the Keno bet row is below the fold by the set 1592 decision. No change.
+5. Lobby first screen at 360 by 740 (seeded), read by eye: `audit shots --ids lobby --widths 360 --height 740 --seed-recent`. Check: readable, nothing clipped; record.
+- Queue status (set 1686): none done. Start: item 1.
