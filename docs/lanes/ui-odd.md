@@ -6748,3 +6748,12 @@ The queue has no unblocked item. Five new items, each with its check:
 5. The full 568 by 320 run after each games-lane merge: the count must stay at 20 or lower, and any new route gets a layout rule in its own section (set 1365 is the pattern). Check: the count written in the lane log after every run.
 - Next: item 4 (Symmetry Grid), the smallest of the five.
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
+
+## Set 1367 (2026-12-10): Symmetry Grid and its boost at 568 by 320 (Vision 4, UI-O1365-1 extended)
+- Measured first: Deal at 432 px (Symmetry Grid) and 449 px (boost), both folds at 568 by 320. Column 2 stacks the message (96 px tall, 118 to 214) above the bet panel, so Deal sits at 336 px at the 0.8 bet-panel zoom.
+- Tried and rejected: a 0.9 zoom on the board (`.sg2-board`), which left Deal at 336 px (no effect: the board is in column 1). Reverted.
+- Change: Symmetry Grid joins the UI-O1365-1 landscape rule (bet panel 0.8, chips 0.86, bet-line gap 0), and its message takes 0.78 (Mirror Run's message is at 0.78 too, from 0.8). The boost shares the base class.
+- Measured: landscape-check 568 by 320, 667 by 375 and 844 by 390 on the Symmetry Grid pair and Mirror Run: 0 below. Audit at 320 and 390 on the six routes (the Symmetry Grid pair, Mirror Run pair, Pairing Up pair): clean.
+- Full 568 by 320 run: 363 screens, 19 below, sideways 0 (from 20). Known set minus Symmetry Grid pair.
+- Vision 4 is done. Next: Vision 1 (coinflip, pickbox and boost at 568 by 320).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
