@@ -479,7 +479,8 @@ export function mount(root, ctx) {
   // UI-W222b-1: the query's first match in a name is wrapped in <mark> (the name's own text is unchanged)
   function markQuery(text) {
     if (!query) return text;
-    const i = text.toLowerCase().indexOf(query);
+    // UI-1787-1: the name's last space is a non-breaking space (the tile keeps its last two words together), so the match reads the name with plain spaces. The length is the same, so the slice points at the same letters.
+    const i = text.replace(/ /g, ' ').toLowerCase().indexOf(query);
     if (i < 0) return text;
     return [text.slice(0, i), h('mark', { class: 'q-mark', text: text.slice(i, i + query.length) }), text.slice(i + query.length)];
   }

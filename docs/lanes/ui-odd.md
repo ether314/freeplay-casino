@@ -8766,6 +8766,14 @@ The queue has no unblocked item. Five new items, each with its check:
 4. Clip census at 1024 by 600 (two halves). Check: 0 clipped routes.
 5. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under (arctrial.cjs in the scratchpad). Check: 0 overlapping sort pairs and every sort button 44 px or wider.
 
+## Set 1499 (2026-12-10): the tablet tap sizes and the slot tools (partly measured)
+- Item 1 (tap sizes on the tablet band, 900 by 600): before the fix, the first two halves measured 216 and 13 targets under 44 px. The offenders named: 160 keno cells at 35 px (decided, board density: a larger cell folds the board), 28 `button.step` at 27 px, 28 `button.pm-btn` at 35 px high (caused by this lane's own tablet tool-row `zoom: 0.8`).
+- Fix (css/app.css, UI-O1492-1 band rule): the tool row goes to zoom 1 (pm-btn 44 px), the HUD goes to zoom 1 and its `.step` buttons to 44 px (trials on gem3d at 900 by 600: zoom 1 with 44 px steps gives SPIN 463 px; zoom 0.9 with 40 px steps gives 438 px). Chosen: zoom 1 with 44 px steps, because SPIN stays on screen (fold 600) and the touch target is the rule the lane checks.
+- Rejected: zoom 0.9 with 40 px steps (a target under 44 px for no layout gain that matters at this height).
+- Result on the six slot routes (gem3d, gemhd, vaultboost, vaultrush, slots, slotsboost): folds 0 at 900 by 600 and 1100 by 700; tap-size under 44 px 0 (was 12 after the tool-row fix); overlap 0 pairs at 900 by 600.
+- Not yet done: the full 396-route tap recount at 900 by 600 (it is the rest of item 1). Next: item 2 (412 by 915 fold census), then items 3 to 5.
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+
 ## Vision list (refreshed after set 1493, superseded by the list above)
 1. Arcade header at 360 by 800 (parked in set 1491): a column-width trial at 400 px and under. Check: 0 overlapping sort pairs and every sort button 44 px or wider.
 2. The sticky bet bar over scrolling content (keno, roulette): recorded as the design; a check that the bottom tile is reachable above the bar at 360 by 800 on each route. Check: a one-line table in the notes.
