@@ -52891,4 +52891,13 @@ Five new Vision items were looked for against the lane goal (stunning, beautiful
 2. Focus return at 667 by 375 (`node tools/ui/focus-return.cjs --width 667 --height 375`), exit 0, after the set 1730 Mines change (Mines has a Paytable and "Your numbers"). Check: exit 0 with the count recorded.
 3. Name and title checks (`node tools/ui/name-check.cjs`, `node tools/ui/title-check.cjs`), exit 0 each. Check: both exit 0.
 4. Close set 1736 with one line each in these notes, then ship.
-- Queue status (set 1736): none done. Start: item 1.
+- set 1736 item 1 (return text): lobby exit 0 (381 tiles; 355 state a return; 342 compared with the header; 4 with the note; 0 mismatches reported). Paytable exit 0 (269 games have no Paytable control, nothing checked there). Pass.
+- set 1736 item 2 (focus return at 667 by 375): exit 0; 499 dialogs opened and closed by Escape, 0 not opened, 0 without focus returned. Pass.
+- set 1736 item 3 (name and title checks): both exit 0. Pass.
+- Queue status (set 1736): all four done (item 4 is this line). Next: write set 1737 from the Vision list.
+
+## Set 1737 (written when set 1736 closed; each item names its check)
+1. Mines in landscape: the mode row (`.dice-modes`) sits below the fold at 844 by 390 (top 417 to 443 px after set 1730). Check: a Tab walk at 844 by 390 reaches the mode buttons, and each is reachable with a scroll (`scrollIntoView` gives a rectangle inside the viewport after scrolling). Recorded as the result; a fix is a layout change only if a mode cannot be reached.
+2. Set 1737 close: one line each in these notes, then ship.
+- set 1737 item 1 (Mines mode row at 844 by 390): the three mode buttons (3 mines, 5 mines, 10 mines) are below the fold at scroll 0 and reach the viewport after a scroll (each at 140 to 186 px after `scrollIntoView`, inside the 390 px view). Reachable by scroll; no layout change. Pass as recorded.
+- Queue status (set 1737): item 1 done; item 2 is this line. Next: write set 1738 from the Vision list.
