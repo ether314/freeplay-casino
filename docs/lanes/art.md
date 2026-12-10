@@ -14645,3 +14645,11 @@ QUEUE 5 (written 2026-12-10, each item names its check):
 - (c) Q12 band 38 (55,500 to 57,000 px) and on, one line per tile, a file changed only for a measured defect.
 Q14 queue 5 (a) Dice Race (2026-12-10): tile read at 390, clean. `artDiceRace` in `js/games/new-game-art.js`, wired in `js/main.js` for dicerace and diceraceboost. Layout audit clean at 320 and 390. Shipped with the Gap Fill fix.
 Queue 5 (b) Gem Stack (2026-12-10): tile read at 390, clean; the bars are larger and fill the box. `css/arcade.css`, the `.art-gemstack .gs-mini` rules only. Layout audit clean at 320 and 390 on gemstack. Shipped.
+
+Q12 band 38 (55,500 to 57,000 px, 2026-12-10): Gap Fill Boost fine. Compass Pick: DEFECT, the tile says "the needle lands" but the picture was a plain wheel with no needle, and it reused the shared `artWheel`. Fixed: `artCompassPick` in `js/games/new-game-art.js` (a four-segment disc with a gold centre and a needle that has landed on one direction), wired in `js/main.js` for compasspick and compasspickboost. Re-read at tile size, clean; audit clean at 320 and 390. Compass Pick Boost shares the picture with its plain tile (the same game with a different pay table, as in queue 4 b). Color Runs and its boost: fine.
+
+QUEUE 6 (written 2026-12-10, each item names its check):
+- (a) Q12 bands 39 and 40 (57,000 to 60,000 px), one line per tile, a file changed only for a measured defect.
+- (b) artThreeDice is the picture of about nine tiles (New High, Top Die, All Different, Triple Pick and their boosts). Give Top Die its own picture (three dice in a row with the highest one lit), check: tile read at 390, audit on topdie and topdieboost.
+- (c) Sic Bo and its boost share artSicBo, a three-dice row like artThreeDice. Give Sic Bo its own picture (three dice in a bowl), check: tile read at 390, audit on sicbo and sicboboost.
+NEXT (queue 6, 2026-12-10): (b) Top Die, then (c) Sic Bo, then (a) bands 39 and 40.
