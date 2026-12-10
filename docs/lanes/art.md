@@ -14831,7 +14831,16 @@ QUEUE 37 (written 2026-12-10, each item names its check):
 - (b) Crash at 2x: the rising line must read as a crash curve. Check: tile read at 2x, decision recorded.
 - (c) Mines at 2x: the mine and the safe cells must read. Check: tile read at 2x, decision recorded.
 
-NEXT (queue 37, written 2026-12-10): (a) Keno tile at 2x.
+- (a) DONE, no change (2026-12-10): Keno at 2x shows a grid of cells with the picks lit green ("Pick 10 of 80").
+- (b) DONE, no change (2026-12-10): Crash at 2x shows a rising curve with a multiplier pill ("cash out before it crashes").
+- (c) DONE, no change (2026-12-10): Mines at 2x shows safe green cells and dark mines in a grid ("reveal safe cells").
+
+QUEUE 38 (written 2026-12-10, each item names its check):
+- (a) Dice Race at 2x: the two dice on the chequered track must read as a race. Check: tile read at 2x, decision recorded.
+- (b) Tide Pools at 2x: the pools must read as pools in the copy's terms. Check: tile read at 2x, decision recorded.
+- (c) Re-run `node tools/ui/picture-gap.cjs --min 10` if (a) or (b) changes a picture. Check: exit 0, result recorded here.
+
+NEXT (queue 38, written 2026-12-10): (a) Dice Race tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
