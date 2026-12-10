@@ -1209,8 +1209,11 @@
     (let loop ((k 0))
       (if (< k (+ 5 rarity))
           (let* ((side (if (even? k) 0 1)) (x (* W (if (= side 0) (between r 0.03 0.3) (between r 0.7 0.97)))) (y (+ dy (* H (between r 0.89 0.99)))) (s (* u (between r 22 44))))
-            (fill-ellipse image pg x y (* s 1.5) (* s 1.1) '(120 56 16) (* s 0.6))
-            (moon-pumpkin image pk x y s (list 232 (ri (between r 100 124)) 22))
+            ; a pumpkin wholly below the canvas (the pack label shifts the ground down) would give an empty selection, which fills the whole layer: draw only those that show
+            (if (< (- y (* s 1.1)) (- H 2.0))
+                (begin
+                  (fill-ellipse image pg x y (* s 1.5) (* s 1.1) '(120 56 16) (* s 0.6))
+                  (moon-pumpkin image pk x y s (list 232 (ri (between r 100 124)) 22))))
             (loop (+ k 1)))))
     (plug-in-gauss RUN-NONINTERACTIVE image pk 0.5 0.5 0))
   ; ground fog in violet
