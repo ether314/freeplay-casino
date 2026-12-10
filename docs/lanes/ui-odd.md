@@ -5943,3 +5943,11 @@ Written from the lane goal (the Vision list is empty; these are the five items i
 - Audit at 320 and 390 clean (4 screens).
 - Usage: weekly figure: not visible. Five-hour figure: not visible.
 - Next: Dragon Tiger (584) and its boost (601), Baccarat (644), the Lottery (661) and the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs first.
+
+## Set 1273 (2026-12-10): Dragon Tiger and boost (2 routes cleared)
+- Rule UI-O1273-1 (dragontiger, base class shared by the boost): the side buttons (Dragon, Tiger) in one row at the top of a left column, the table at 60% under them, the message below; the bet panel at the top of the right column; chips 86%; bet-line gap and Deal margin zero.
+- Tried first and reverted within the set: the side buttons under the table (stacked, 98 px) put them below the fold, so a player could not pick a side without scrolling. The row layout keeps them on screen.
+- Measured: Deal bottom 584 to 320 or less on both routes; sideways 0. Screenshot checked (dt1273b.png): both side buttons, the table, Deal and the bet tools on screen; only the table's caption is below the fold.
+- Audit at 320 and 390 clean (4 screens).
+- Usage: weekly figure: not visible. Five-hour figure: not visible.
+- Next: Baccarat (644) and its boost, the Lottery (661), then the 805 px group (Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth, Wrath); each measured with stack.cjs first.
