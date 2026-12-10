@@ -14795,7 +14795,15 @@ QUEUE 33 (written 2026-12-10, each item names its check):
 
 - (a) DONE (2026-12-10): Gem Dig at 2x showed one gem among nine cells, but the copy says "dig for three gems". The picture is in `js/minigames/dig.js` (the features lane's file, so this is a cross-lane change of one line and one comment): the lobby `art` now uncovers cells 0, 4 and 8 (a diagonal). Read at 2x: three gems read as separate finds. Audit clean at 320 and 390 on dig. Shipped with this run.
 
-NEXT (queue 33, written 2026-12-10): (b) Lockpick tile at 2x.
+- (b) DONE, no change (2026-12-10): Lockpick at 2x shows the three digits 4, 7 and 2 in their boxes.
+- (c) DONE (2026-12-10): picture-gap after the Gem Dig change: exit 0, 101 of 364 routes, none under 10 px (the route count is 364 now; other lanes added routes).
+
+QUEUE 34 (written 2026-12-10, each item names its check):
+- (a) Vision: Whack-a-Gem at 2x: the four holes and the popped gem must read. Check: tile read at 2x, decision recorded.
+- (b) Vision: Gem Catch at 2x: the falling gems and the gold catcher must read. Check: tile read at 2x, decision recorded.
+- (c) Vision: High Striker at 2x: the marker bar must read as a bar that hits a target. Check: tile read at 2x, decision recorded.
+
+NEXT (queue 34, written 2026-12-10): (a) Whack-a-Gem tile at 2x.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 
