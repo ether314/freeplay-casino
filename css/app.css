@@ -1093,8 +1093,9 @@ body .bac-zone-odds { text-wrap: balance; }
 @media (max-width: 768px) {
   .pg-page td a, .pg-page .arcade-sort { padding: 15px 4px; margin: -15px -4px; }
   /* UI-1935-1: the 44 px tap area of a table link reached 11 px into the next row (rows were 33 px), so each mini-game name overlapped the one below.
-     A row with a link is at least 44 px tall, so the tap area stays in its own row. */
-  .pg-page tbody td:has(> a) { height: 44px; }
+     A row with a link is 44 px tall and the link fills it, so the tap area stays in its own row (set 1576: the 15 px padding still reached past the row at 561 px). */
+  .pg-page .pg-table tbody td:has(> a) { height: 44px; padding-top: 0; padding-bottom: 0; vertical-align: middle; }
+  .pg-page .pg-table tbody td > a { display: block; margin: 0 -4px; padding: 13px 4px; }
   /* UI-V9bq-5: paragraph links grow their tap area up and down only, so the box stays inside the 16px gutter */
   .pg-page p a { padding: 15px 0; margin: -15px 0; }
   .pg-page .arcade-sort { min-width: 44px; }
@@ -2262,7 +2263,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 
 /* UI-O1270-1: Cycle Count and its boost at 568 by 320 (the boost shares the base class .cyclecount). The header wraps to 111 px (the title takes its own row, the status a third), and the bet panel sits under the board in the lower row, so Deal is at 485 px. Keep the header on one line (title 21 px, status 12 px, one row), put the board on the left and the bet panel at the top of the right column, the message under the board and the risk row under the bet panel. */
-@media (orientation: landscape) and (max-height: 330px) {
+@media (orientation: landscape) and (max-height: 380px) {
   body .game:is(.cyclecount) .game-head { flex-wrap: nowrap !important; }
   body .game:is(.cyclecount) .game-head h1:not(.sr) { flex-basis: auto !important; font-size: 21px; white-space: nowrap; }
   body .game:is(.cyclecount) .game-head > span.muted { font-size: 12px; }
@@ -2321,7 +2322,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 
 /* UI-O1274-1: Baccarat and its boost at 568 by 320 (the boost shares the base class .baccarat). The table (284 px), the road row and the three bet zones stack above the bet panel, which starts at 480 px, so Deal sits at 644 px. The owner kept Baccarat's card size at 84 px (set 1234), so the table is NOT scaled here. Put the three bet zones at the top of a left column, the table under them and the message and road below, and the bet panel at the top of a right column. Deal is then at about 282 px; the table's cards sit partly below the fold, which is recorded in the lane notes. */
-@media (orientation: landscape) and (max-height: 330px) {
+@media (orientation: landscape) and (max-height: 380px) {
   body .game:is(.baccarat) { display: grid !important; grid-template-columns: 232px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; }
   body .game:is(.baccarat) > .game-head { grid-column: 1 / -1; }
   body .game:is(.baccarat) > .bac-zones { grid-column: 1; grid-row: 2; margin: 0 !important; }
@@ -2332,11 +2333,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.baccarat) > .felt { grid-column: 1; grid-row: 3; margin: 0 !important; }
   body .game:is(.baccarat) > .dice-message { grid-column: 1; grid-row: 4; margin: 0 !important; }
   body .game:is(.baccarat) > .bac-road-row { grid-column: 1; grid-row: 5; margin: 0 !important; }
-  body .game:is(.baccarat) > .bj-panel { grid-column: 2; grid-row: 2 / span 3; }
+  body .game:is(.baccarat) > .bj-panel { grid-column: 2; grid-row: 2 / span 3; margin: 0 !important; min-width: 0; display: flex !important; flex-direction: column !important; align-items: stretch !important; }
   body .game:is(.baccarat) > p.hint { grid-column: 1 / -1; grid-row: 6; margin: 0 !important; }
   body .game:is(.baccarat) .chips { zoom: 0.86; }
-  body .game:is(.baccarat) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.baccarat) .bet-line { gap: 0 !important; row-gap: 0 !important; zoom: 0.9; }
   body .game:is(.baccarat) .bet-line > .dice-bet-tools, body .game:is(.baccarat) .bet-line > .btn.big { margin-top: 0 !important; }
+  body .game:is(.baccarat) .bet-line .dice-bet-tools > .btn { min-height: 49px !important; height: 49px !important; min-width: 49px !important; }
 }
 
 /* UI-O1279-1: the bet tools (½, 2×, Clear) on the 568 by 320 routes reworked in sets 1269 to 1274 run to the screen edge (567 px, past the 16 px gutter at 552 px). Tighten the tools' gap and button padding in this size only, so the row ends inside the gutter. The rule names the base classes (boosts share them). */
@@ -2390,7 +2392,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 }
 
 /* UI-O1287-1: Cycle Count and its boost at 568 by 320: the Calm/Wild row (cc-risk) sat at 312 px, under the 190 px bet panel that sets the row height, so it was 8 px below the fold. Draw the bet panel at 90% in this size: Deal stays about 54 px tall (a tap target), and the row starts near 293 px and is wholly visible. */
-@media (orientation: landscape) and (max-height: 330px) {
+@media (orientation: landscape) and (max-height: 380px) {
   body .game:is(.cyclecount) > .bj-panel { zoom: 0.9; }
 }
 
@@ -2441,4 +2443,32 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.heapswaps) .chips { zoom: 0.86; }
   body .game:is(.heapswaps) .bet-line { gap: 0 !important; row-gap: 0 !important; }
   body .game:is(.heapswaps) .bet-line > .dice-bet-tools, body .game:is(.heapswaps) .bet-line > .btn.big { margin-top: 0 !important; }
+}
+
+/* UI-O1305-2: Link Up and its boost at 568 by 320 (new in 4fd79abd; the boost shares the base class .linkup). Its own landscape grid (linkup.css) stacks the message (72 px) and a bet line that wraps to 164 px on the right, so Deal ends 392 to 408 px down. Use the Tree Height layout (UI-O1298-1): the board on the left with the message under it, the bet panel at the top of the right column at 90% with chips at 86% and the bet-line gap at zero, the message under the bet panel on the right, the Calm/Wild row (lu-risk) under the board, and the board's picture capped at 100 px tall in this size. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.linkup) { display: grid !important; grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; justify-items: stretch; }
+  body .game:is(.linkup) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.linkup) > .lu-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.linkup) > .lu-board .lu-svg { max-height: 100px !important; width: auto !important; }
+  body .game:is(.linkup) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; }
+  body .game:is(.linkup) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.9; margin: 0 !important; width: auto; }
+  body .game:is(.linkup) > .lu-risk { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.linkup) .chips { zoom: 0.86; }
+  body .game:is(.linkup) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.linkup) .bet-line > .dice-bet-tools, body .game:is(.linkup) .bet-line > .btn.big { margin-top: 0 !important; }
+}
+
+/* UI-O1309-1: Tower Moves and its boost at 568 by 320 (new in d16de3bc; the boost shares the base class .towermoves). The board (181 px) and the message (96 px) stack above the bet panel, and the bet line wraps to 164 px, so Deal ends 432 to 449 px down. Use the Link Up layout (UI-O1305-2): the board on the left with the Calm/Wild row under it, the bet panel at the top of the right column at 90% with chips at 86% and the bet-line gap at zero, the message under the bet panel on the right, and the board's picture capped at 100 px tall in this size. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.towermoves) { display: grid !important; grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 10px; row-gap: 4px; align-items: start; justify-items: stretch; }
+  body .game:is(.towermoves) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.towermoves) > .tm-board { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  body .game:is(.towermoves) > .tm-board svg { max-height: 100px !important; height: 100px !important; width: auto !important; }
+  body .game:is(.towermoves) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.9; margin: 0 !important; width: auto; }
+  body .game:is(.towermoves) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; zoom: 0.85; }
+  body .game:is(.towermoves) > .tm-risk { grid-column: 1; grid-row: 3; margin: 0 !important; }
+  body .game:is(.towermoves) .chips { zoom: 0.86; }
+  body .game:is(.towermoves) .bet-line { gap: 0 !important; row-gap: 0 !important; }
+  body .game:is(.towermoves) .bet-line > .dice-bet-tools, body .game:is(.towermoves) .bet-line > .btn.big { margin-top: 0 !important; }
 }

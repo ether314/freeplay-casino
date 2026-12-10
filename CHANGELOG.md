@@ -1,3 +1,14 @@
+## UI lane: Cycle Count and Baccarat fit a phone held sideways at 667 by 375, and Tower Moves fits at 568 by 320
+
+Cycle Count and Baccarat now use their sideways layout at this height too, so their Deal and bet buttons stay on screen. Baccarat's bet buttons are a little larger. Tower Moves and its boost are laid out like Link Up: the board sits on the left, the bet panel at the top of the right column, and Deal and the Calm or Wild buttons fit on the screen.
+
+## UI lane: Deal and the Calm or Wild buttons on Link Up and its boost are on screen at 568 by 320
+
+The message moves under the board's right-hand bet panel, and the Calm or Wild row sits under the board, so Deal and both buttons fit on a phone held sideways. The picture is drawn a little smaller in that size.
+## Games lane: new game Tower Moves and Tower Moves Boost
+
+Four numbered disks are dropped on three pegs at random, then the game solves the puzzle the shortest way, one move at a time, until the tower stands on the goal peg, with a running move count. The fewest moves (0 to 15) pay by band: an already built tower is the rarest and pays most. 96.0000% exact over all 81 arrangements (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing for 1 to 7 moves). The simulator checks the move counts a second way by breadth-first search over the puzzle, that every solution played is legal and shortest, and that the arrangements at distance d number 2 to the power of the 1 bits of d.
+
 ## Games lane: new game Link Up and Link Up Boost
 
 Eight points stand on a ring and seven links are drawn at random among the 28 possible pairs, one at a time. Points joined by links form groups; the biggest group is lit gold and its size (3 to 8) pays, so a scattered picture is rare and pays most. 96.0000% exact over all 1,184,040 sets of links (102.0000% on the Boost), with a Calm or Wild pay table of the same return (Wild pays nothing when the biggest group is 7). The simulator checks the groups a second way by breadth-first search, and the all-connected count against the number of spanning trees of eight points, 8^6 = 262,144.
