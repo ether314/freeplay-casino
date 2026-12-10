@@ -23,5 +23,5 @@
 .art-hilo .tile-card { position: absolute; width: 74px; height: 106px; padding: 6px 8px; border-radius: 10px; }
 .art-hilo .tile-card .hl-r { font-size: 26px; }
 .art-hilo .tile-card .hl-s { font-size: 22px; }
-.art-hilo .c1 { transform: translateX(-30px) rotate(-8deg); }
-.art-hilo .c2 { transform: translateX(30px) rotate(8deg); }
+.art-hilo .c1 { transform: translateX(-38px) rotate(-8deg); } /* the queen's heart (bottom right) clears the seven */
+.art-hilo .c2 { transform: translateX(38px) rotate(8deg); }
