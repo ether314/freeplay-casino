@@ -1,3 +1,7 @@
+## Art lane: the Boost slot machine's title plaque is sharper on phones at 2x and up
+
+The border of the Gem Rush Boost title plaque was a double-compressed copy that read 38 dB against its master on a phone at 3x (the lane's floor is 42). It is now a near-lossless copy that reads 45 dB there, 26 KB heavier (43 to 70 KB), on screens at 2.06x and up.
+
 ## Art lane: the Gem Rush title plaque loads 57 KB less on a 3x phone
 
 On a phone at 3x density, the Gem Rush machine page loads 454 KB of machine pictures instead of 511 KB (11 percent less): the title plaque's border picture was stored lossless (131 KB) and is now near-lossless (73 KB), and it still reads 45.6 dB against its master in the page (the lane's floor is 42). The Boost plaque's two smallest copies shrink too (up to half), and every other screen size loads the same as before.
