@@ -101,18 +101,21 @@
 .pr-pack[data-set='stormcrest'] { --pimg: url('../assets/packrip/stormcrest/pack-sprout.webp'); }
 .pr-pack[data-set='hollowmoon'] { --pimg: url('../assets/packrip/hollowmoon/pack-sprout.webp'); }
 .pr-pack[data-set='neonvale'] { --pimg: url('../assets/packrip/neonvale/pack-sprout.webp'); }
+.pr-pack[data-set='papermere'] { --pimg: url('../assets/packrip/papermere/pack-sprout.webp'); }
 .pr-pack[data-set='dawnpetal'][data-tier='ember'] { --pimg: url('../assets/packrip/dawnpetal/pack-ember.webp'); }
 .pr-pack[data-set='sweetmoor'][data-tier='ember'] { --pimg: url('../assets/packrip/sweetmoor/pack-ember.webp'); }
 .pr-pack[data-set='gemhollow'][data-tier='ember'] { --pimg: url('../assets/packrip/gemhollow/pack-ember.webp'); }
 .pr-pack[data-set='stormcrest'][data-tier='ember'] { --pimg: url('../assets/packrip/stormcrest/pack-ember.webp'); }
 .pr-pack[data-set='hollowmoon'][data-tier='ember'] { --pimg: url('../assets/packrip/hollowmoon/pack-ember.webp'); }
 .pr-pack[data-set='neonvale'][data-tier='ember'] { --pimg: url('../assets/packrip/neonvale/pack-ember.webp'); }
+.pr-pack[data-set='papermere'][data-tier='ember'] { --pimg: url('../assets/packrip/papermere/pack-ember.webp'); }
 .pr-pack[data-set='dawnpetal'][data-tier='prism'] { --pimg: url('../assets/packrip/dawnpetal/pack-prism.webp'); }
 .pr-pack[data-set='sweetmoor'][data-tier='prism'] { --pimg: url('../assets/packrip/sweetmoor/pack-prism.webp'); }
 .pr-pack[data-set='gemhollow'][data-tier='prism'] { --pimg: url('../assets/packrip/gemhollow/pack-prism.webp'); }
 .pr-pack[data-set='stormcrest'][data-tier='prism'] { --pimg: url('../assets/packrip/stormcrest/pack-prism.webp'); }
 .pr-pack[data-set='hollowmoon'][data-tier='prism'] { --pimg: url('../assets/packrip/hollowmoon/pack-prism.webp'); }
 .pr-pack[data-set='neonvale'][data-tier='prism'] { --pimg: url('../assets/packrip/neonvale/pack-prism.webp'); }
+.pr-pack[data-set='papermere'][data-tier='prism'] { --pimg: url('../assets/packrip/papermere/pack-prism.webp'); }
 .pr-pack[data-dir='r'] { --sg: 1; --ox: 0%; }
 .pr-pack:focus-visible, .pr-card:focus-visible { outline: 3px solid var(--gold2); outline-offset: 4px; }
 .pr-float { position: absolute; inset: 0; animation: pr-bob 3.6s ease-in-out infinite; }
@@ -173,18 +176,21 @@
 .pr-card[data-set='stormcrest'] { --bimg: url('../assets/packrip/stormcrest/back-sprout.webp'); }
 .pr-card[data-set='hollowmoon'] { --bimg: url('../assets/packrip/hollowmoon/back-sprout.webp'); }
 .pr-card[data-set='neonvale'] { --bimg: url('../assets/packrip/neonvale/back-sprout.webp'); }
+.pr-card[data-set='papermere'] { --bimg: url('../assets/packrip/papermere/back-sprout.webp'); }
 .pr-card[data-set='dawnpetal'][data-tier='ember'] { --bimg: url('../assets/packrip/dawnpetal/back-ember.webp'); }
 .pr-card[data-set='sweetmoor'][data-tier='ember'] { --bimg: url('../assets/packrip/sweetmoor/back-ember.webp'); }
 .pr-card[data-set='gemhollow'][data-tier='ember'] { --bimg: url('../assets/packrip/gemhollow/back-ember.webp'); }
 .pr-card[data-set='stormcrest'][data-tier='ember'] { --bimg: url('../assets/packrip/stormcrest/back-ember.webp'); }
 .pr-card[data-set='hollowmoon'][data-tier='ember'] { --bimg: url('../assets/packrip/hollowmoon/back-ember.webp'); }
 .pr-card[data-set='neonvale'][data-tier='ember'] { --bimg: url('../assets/packrip/neonvale/back-ember.webp'); }
+.pr-card[data-set='papermere'][data-tier='ember'] { --bimg: url('../assets/packrip/papermere/back-ember.webp'); }
 .pr-card[data-set='dawnpetal'][data-tier='prism'] { --bimg: url('../assets/packrip/dawnpetal/back-prism.webp'); }
 .pr-card[data-set='sweetmoor'][data-tier='prism'] { --bimg: url('../assets/packrip/sweetmoor/back-prism.webp'); }
 .pr-card[data-set='gemhollow'][data-tier='prism'] { --bimg: url('../assets/packrip/gemhollow/back-prism.webp'); }
 .pr-card[data-set='stormcrest'][data-tier='prism'] { --bimg: url('../assets/packrip/stormcrest/back-prism.webp'); }
 .pr-card[data-set='hollowmoon'][data-tier='prism'] { --bimg: url('../assets/packrip/hollowmoon/back-prism.webp'); }
 .pr-card[data-set='neonvale'][data-tier='prism'] { --bimg: url('../assets/packrip/neonvale/back-prism.webp'); }
+.pr-card[data-set='papermere'][data-tier='prism'] { --bimg: url('../assets/packrip/papermere/back-prism.webp'); }
 /* the last card of every pack, the rarest, has a gold back */
 .pr-card[data-last='true'] { --bimg: url('../assets/packrip/glowfen/back-gold.webp'); }
 .pr-card[data-set='starfall'][data-last='true'] { --bimg: url('../assets/packrip/starfall/back-gold.webp'); }
@@ -201,6 +207,7 @@
 .pr-card[data-set='stormcrest'][data-last='true'] { --bimg: url('../assets/packrip/stormcrest/back-gold.webp'); }
 .pr-card[data-set='hollowmoon'][data-last='true'] { --bimg: url('../assets/packrip/hollowmoon/back-gold.webp'); }
 .pr-card[data-set='neonvale'][data-last='true'] { --bimg: url('../assets/packrip/neonvale/back-gold.webp'); }
+.pr-card[data-set='papermere'][data-last='true'] { --bimg: url('../assets/packrip/papermere/back-gold.webp'); }
 .pr-card { container-type: inline-size; }
 .pr-backshine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0.5; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.8), transparent 45%); }
 .pr-card .pr-face { transform: rotateY(180deg); }
@@ -248,6 +255,7 @@
 .pr-face[data-set='stormcrest'] { --ornp: polygon(60% 0%, 18% 56%, 46% 56%, 34% 100%, 84% 40%, 54% 40%); --ornc: #d9a400; }
 .pr-face[data-set='hollowmoon'] { --ornp: polygon(81% 13%, 65% 4%, 47% 2%, 30% 6%, 15% 17%, 5% 32%, 2% 50%, 5% 68%, 15% 83%, 30% 94%, 47% 98%, 65% 96%, 81% 87%, 75% 84%, 62% 86%, 49% 83%, 38% 75%, 31% 63%, 28% 50%, 31% 37%, 38% 25%, 49% 17%, 62% 14%, 75% 16%); --ornc: #e0741a; }
 .pr-face[data-set='neonvale'] { --ornp: polygon(0% 22%, 50% 62%, 100% 22%, 100% 52%, 50% 92%, 0% 52%); --ornc: #d12cae; }
+.pr-face[data-set='papermere'] { --ornp: polygon(50% 0%, 81% 45%, 50% 100%, 19% 45%); --ornc: #d8452c; }
 .pr-face .pr-orb { left: 84.7%; top: 5.13%; width: 7.5cqw; height: 7.5cqw; border-radius: 50%; background: var(--oimg, none) center / contain no-repeat, radial-gradient(circle at 35% 30%, #fff, var(--e1) 25%, var(--e2) 65%, var(--e3)); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
 .e-ember .pr-orb { --oimg: url('../assets/packrip/orb-ember.webp'); } .e-aurum .pr-orb { --oimg: url('../assets/packrip/orb-aurum.webp'); } .e-grove .pr-orb { --oimg: url('../assets/packrip/orb-grove.webp'); }
 .e-gale .pr-orb { --oimg: url('../assets/packrip/orb-gale.webp'); } .e-tide .pr-orb { --oimg: url('../assets/packrip/orb-tide.webp'); } .e-umbra .pr-orb { --oimg: url('../assets/packrip/orb-umbra.webp'); }
@@ -304,6 +312,7 @@
 .pr-face[data-set='stormcrest'].r-epic .pr-art::after, .pr-face[data-set='stormcrest'].r-legend .pr-art::after { background-image: url('../assets/packrip/stormcrest/foil-glitter.webp'); }
 .pr-face[data-set='hollowmoon'].r-epic .pr-art::after, .pr-face[data-set='hollowmoon'].r-legend .pr-art::after { background-image: url('../assets/packrip/hollowmoon/foil-glitter.webp'); }
 .pr-face[data-set='neonvale'].r-epic .pr-art::after, .pr-face[data-set='neonvale'].r-legend .pr-art::after { background-image: url('../assets/packrip/neonvale/foil-glitter.webp'); }
+.pr-face[data-set='papermere'].r-epic .pr-art::after, .pr-face[data-set='papermere'].r-legend .pr-art::after { background-image: url('../assets/packrip/papermere/foil-glitter.webp'); }
 @keyframes pr-glit { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.85; } }
 /* the Mythic holo seal: a round foil stamp in the picture's lower left corner (tools/assets/packrip/stamp.py), its colors slowly turning */
 .r-mythic .pr-art::after { content: ''; position: absolute; left: 3.4%; bottom: 3%; width: 17.5%; aspect-ratio: 1; pointer-events: none; background: url('../assets/packrip/foil-stamp.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)); animation: pr-seal 5.5s ease-in-out infinite; }
