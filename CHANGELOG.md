@@ -1,6 +1,13 @@
 ## UI lane: Roulette stays inside the screen at 667 by 375
 
 The landscape two-column layout for Roulette and Roulette Boost now starts at 760px wide. At 667 by 375 the table (495px) and the bet panel (452px) cannot share the screen, so the page scrolled 123px sideways; that screen keeps its earlier layout.
+## Art lane: the lobby tiles on a 360 px phone at 125 percent read sharper
+
+On a phone about 360 px wide set to 125 percent, the Gem Breaker and Mines lobby tiles now use whole-picture copies sized for that tile (540 and 640 pixels), which read 41.7 dB or better and 42 or better respectively, where the old copies read 41.7 and 39.1. Phones on either side of that width keep their copies.
+
+## Art lane: the Gem Breaker lobby tile on a 125 percent desktop no longer has a mis-framed picture
+
+On a desktop screen set to 125 percent, the Gem Breaker tile used a copy whose framing was wrong at one tile width (it read 22.9 dB there). It now uses a 540 pixel copy of the whole picture, which reads 39.8 dB or better at every desktop tile width. The copy is 9.2 KB on disk. Phones and other screens keep their copies.
 
 ## UI lane: Sic Bo, Keno and Keno Boost's bet controls no longer cover the board on a landscape phone
 
