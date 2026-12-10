@@ -15494,7 +15494,19 @@ QUEUE 95 (written 2026-12-10, each item names its check):
 - (b) Sharpen the standing badge screen: add a rule for a shape whose bounding box has any point inside the pill's rectangle, and report what it finds (expected: the Slide Puzzle picture is now clear). Check: the screen runs, and the Slide Puzzle Boost read at 390 px is still clear.
 - (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
 
-NEXT (queue 95, written 2026-12-10): (a) read the BOOSTED tiles' corners, starting with the first BOOSTED tile in `js/main.js`.
+- (a) PARTLY DONE (2026-12-10), the first four BOOSTED tiles in `js/main.js` read at 390 px with their own copy:
+  - Roll and Flip Boost ("a die sets the coin count"): one die and one coin. Matches. Badge clear. No change.
+  - Two From the Bag Boost ("six balls, two red"): DEFECT, the picture had three balls. Fixed: `artBalls` in `js/lobby.js` (shared with the plain Two From the Bag) now draws six balls, two red and four blue, in two rows of three at 48 px (`ball(colour, size)`; the first try at 64 px wrapped to three rows and was clipped, so it was re-done). Re-read at 2x: clear of the pill and inside the frame. Audit `--ids twobag,twobagboost --widths 320,390` exit 0; picture-gap exit 0; badge screen at 390 exit 0. Changelog and cross-lane lines added.
+  - Six Again Boost ("a six rolls again · reach 10"): dice on a ring, the top die showing a six. Matches. No change.
+  - Let It Ride Boost ("three bets · pair of tens"): three cards. Matches. No change.
+  - Remaining: BOOSTED tiles 5 to 61 in `js/main.js` order, read at 390 px.
+
+QUEUE 96 (written 2026-12-10, each item names its check):
+- (a) Read the next four BOOSTED tiles in `js/main.js` order (after Let It Ride Boost), at 390 px with their own copy. Check: each read recorded; a count or corner defect fixed with its audit and picture-gap.
+- (b) Sharpen the standing badge screen (`tools/assets/badge-overlap.cjs`): a shape whose bounding box has any point inside the pill rectangle counts as a hit. Check: the screen still exits 0 at 390 and 320, and the Slide Puzzle Boost and Two From the Bag Boost reads stay clear.
+- (c) Standing: `node tools/assets/badge-overlap.cjs --width 390` after any fix. Check: exit 0.
+
+NEXT (queue 96, written 2026-12-10): (a) read the next four BOOSTED tiles after Let It Ride Boost.
 Queue 6 (b) Top Die (2026-12-10): tile read at 390, the highest die lit gold; `artTopDie` in `js/games/new-game-art.js`, wired for topdie and topdieboost in `js/main.js`. Layout audit clean at 320 and 390. Shipped with the rest of this run.
 Queue 6 (c) Sic Bo (2026-12-10): tile read at 390; `artSicBo` in `js/games/new-game-art.js`, wired for sicbo and sicboboost. Layout audit clean at 320 and 390. Shipped.
 

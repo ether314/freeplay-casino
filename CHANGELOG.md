@@ -1,3 +1,7 @@
+## Art lane: the Two From the Bag picture shows six balls
+
+The picture had three balls; the copy says six balls, two red. It now shows six balls in two rows of three, two red and four blue. The plain tile and the Boost share the picture.
+
 ## Art lane: the Slide Puzzle picture clears the BOOSTED pill
 
 On Slide Puzzle Boost the top-left tile touched the corner of the BOOSTED pill at phone width. The board now sits 8 units lower, so the pill and the tiles have a clear gap. The plain Slide Puzzle shares the picture and moves with it.
