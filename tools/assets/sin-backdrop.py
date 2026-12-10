@@ -119,6 +119,40 @@ def ray_mat(name, colour, strength):
     return m
 
 
+def band_mat(name, colour, strength):
+    """An emission that is brightest in the middle of a band and dark at both ends: Object X runs -0.5 to 0.5 on a unit cube."""
+    colour = (*colour, 1.0) if len(colour) == 3 else colour
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nd = nt.nodes
+    nd.clear()
+    out = nd.new('ShaderNodeOutputMaterial')
+    tc = nd.new('ShaderNodeTexCoord')
+    sep = nd.new('ShaderNodeSeparateXYZ')
+    mr = nd.new('ShaderNodeMapRange')
+    mr.clamp = True
+    mr.inputs['From Min'].default_value = -0.5
+    mr.inputs['From Max'].default_value = 0.5
+    mr.inputs['To Min'].default_value = 0.0
+    mr.inputs['To Max'].default_value = 1.0
+    ramp = nd.new('ShaderNodeValToRGB')
+    rc = ramp.color_ramp
+    rc.elements[0].position = 0.0
+    rc.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+    rc.elements[1].position = 1.0
+    rc.elements[1].color = (0.0, 0.0, 0.0, 1.0)
+    rc.elements.new(0.5).color = (*colour[:3], 1.0)
+    em = nd.new('ShaderNodeEmission')
+    em.inputs['Strength'].default_value = strength
+    nt.links.new(tc.outputs['Object'], sep.inputs['Vector'])
+    nt.links.new(sep.outputs['X'], mr.inputs['Value'])
+    nt.links.new(mr.outputs['Result'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], em.inputs['Color'])
+    nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+    return m
+
+
 def emit_mat(name, colour, strength):
     colour = (*colour, 1.0) if len(colour) == 3 else colour
     m = bpy.data.materials.new(name)
@@ -210,12 +244,12 @@ elif MOTIF == 'twin':
     for sx in (-3.3, 3.3):
         halo_disc('twin', ACCENT, 0.5, 1.7, (sx, 4.9, -1.2))
 elif MOTIF == 'bands':
-    # sloth: slow horizontal bands across the frame, thin and far apart
+    # sloth: slow horizontal bands across the frame, thin and far apart; each is brightest mid-length and fades at its ends (a gradient, not an animation)
     for z in (-3.4, -2.2, -1.0, 0.2, 1.4, 2.6):
         bpy.ops.mesh.primitive_cube_add(size=1, location=(0.0, 4.6, z))
         b = bpy.context.active_object
         b.scale = (7.0, 0.05, 0.035)
-        b.data.materials.append(emit_mat('band', ACCENT, 0.16))
+        b.data.materials.append(band_mat('band', ACCENT, 0.5))
 elif MOTIF == 'rings':
     # gluttony: concentric rings around the bottom centre, facing the camera
     for rad, minor in [(3.2, 0.06), (2.4, 0.05), (1.6, 0.05), (0.9, 0.04)]:

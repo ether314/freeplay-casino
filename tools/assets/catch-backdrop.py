@@ -95,18 +95,18 @@ gemit = nd.new('ShaderNodeEmission')
 gemit.inputs['Strength'].default_value = 1.0
 v1 = nd.new('ShaderNodeTexVoronoi')
 v1.feature = 'F1'
-v1.inputs['Scale'].default_value = 8.0
+v1.inputs['Scale'].default_value = 6.0
 v2 = nd.new('ShaderNodeTexVoronoi')
 v2.feature = 'F2'
-v2.inputs['Scale'].default_value = 8.0
+v2.inputs['Scale'].default_value = 6.0
 sub = nd.new('ShaderNodeMath')
 sub.operation = 'SUBTRACT'
 cramp = nd.new('ShaderNodeValToRGB')
 cc = cramp.color_ramp
 cc.elements[0].position = 0.0
-cc.elements[0].color = (0.0, 0.0, 0.0, 1.0)
-cc.elements[1].position = 0.06
-cc.elements[1].color = (0.45, 0.70, 1.0, 1.0)
+cc.elements[0].color = (0.45, 0.70, 1.0, 1.0)  # the lines (small F2 minus F1) are bright
+cc.elements[1].position = 0.035
+cc.elements[1].color = (0.0, 0.0, 0.0, 1.0)
 mask = nd.new('ShaderNodeValToRGB')
 mc = mask.color_ramp
 mc.elements[0].position = 0.0
@@ -124,8 +124,8 @@ nt.links.new(sep.outputs['Y'], grad.inputs['Fac'])
 nt.links.new(grad.outputs['Color'], gemit.inputs['Color'])
 nt.links.new(texc.outputs['Generated'], v1.inputs['Vector'])
 nt.links.new(texc.outputs['Generated'], v2.inputs['Vector'])
-nt.links.new(v1.outputs['Distance'], sub.inputs[0])
-nt.links.new(v2.outputs['Distance'], sub.inputs[1])
+nt.links.new(v2.outputs['Distance'], sub.inputs[0])  # F2 minus F1: near zero along the cell edges (the caustic lines)
+nt.links.new(v1.outputs['Distance'], sub.inputs[1])
 nt.links.new(sub.outputs['Value'], cramp.inputs['Fac'])
 nt.links.new(sep.outputs['Y'], mask.inputs['Fac'])
 nt.links.new(cramp.outputs['Color'], mul.inputs['Color1'])
@@ -133,7 +133,34 @@ nt.links.new(mask.outputs['Color'], mul.inputs['Color2'])
 nt.links.new(mul.outputs['Color'], cemit.inputs['Color'])
 nt.links.new(gemit.outputs['Emission'], add.inputs[0])
 nt.links.new(cemit.outputs['Emission'], add.inputs[1])
-nt.links.new(add.outputs['Shader'], out.inputs['Surface'])
+# a second, finer caustic layer (Voronoi scale 14, half the strength): the same F2 minus F1 chain and the same mask,
+# added on top, so the wall has depth rather than one net of lines
+f1 = nd.new('ShaderNodeTexVoronoi'); f1.feature = 'F1'; f1.inputs['Scale'].default_value = 14.0
+f2 = nd.new('ShaderNodeTexVoronoi'); f2.feature = 'F2'; f2.inputs['Scale'].default_value = 14.0
+fsub = nd.new('ShaderNodeMath'); fsub.operation = 'SUBTRACT'
+fcr = nd.new('ShaderNodeValToRGB')
+fc = fcr.color_ramp
+fc.elements[0].position = 0.0
+fc.elements[0].color = (0.45, 0.70, 1.0, 1.0)
+fc.elements[1].position = 0.035
+fc.elements[1].color = (0.0, 0.0, 0.0, 1.0)
+fmul = nd.new('ShaderNodeMixRGB')
+fmul.blend_type = 'MULTIPLY'
+fmul.inputs['Fac'].default_value = 1.0
+femit = nd.new('ShaderNodeEmission')
+femit.inputs['Strength'].default_value = 0.2
+fadd = nd.new('ShaderNodeAddShader')
+nt.links.new(texc.outputs['Generated'], f1.inputs['Vector'])
+nt.links.new(texc.outputs['Generated'], f2.inputs['Vector'])
+nt.links.new(f2.outputs['Distance'], fsub.inputs[0])
+nt.links.new(f1.outputs['Distance'], fsub.inputs[1])
+nt.links.new(fsub.outputs['Value'], fcr.inputs['Fac'])
+nt.links.new(fcr.outputs['Color'], fmul.inputs['Color1'])
+nt.links.new(mask.outputs['Color'], fmul.inputs['Color2'])
+nt.links.new(fmul.outputs['Color'], femit.inputs['Color'])
+nt.links.new(add.outputs['Shader'], fadd.inputs[0])
+nt.links.new(femit.outputs['Emission'], fadd.inputs[1])
+nt.links.new(fadd.outputs['Shader'], out.inputs['Surface'])
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 6.0, 0), rotation=(math.radians(90), 0, 0))
 bpy.context.active_object.scale = (12.0, 8.0, 1.0)
 bpy.context.active_object.data.materials.append(wall)
