@@ -1,3 +1,7 @@
+## Games lane: Ring Echo and its Boost get a Calm or Wild ring
+
+Pick Calm or Wild before each spin. Same return on both (96.0000%, or 102.0000% on the Boost, exact over the 12 stops): the values on the ring add to the same total. Wild has two big segments (1.76× and 4× — 4.36× on the Boost) and half the stops pay nothing; Calm has five small segments and one big one. The ring redraws when you switch, the Paytable lists both rings, and the choice is remembered in this browser. The column gap is 2 px tighter so Spin stays above the fold.
+
 ## UI lane: Deal on Baccarat and its boost is on screen on a phone held sideways at 568 by 320
 
 The three bet zones sit in one row above the table, and the bet panel beside them, so Deal fits on the screen. The table keeps its card size. The routes below 320 px go from 35 to 33.
