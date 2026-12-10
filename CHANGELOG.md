@@ -1,3 +1,7 @@
+## UI lane: the Calm or Wild row on Cycle Count and its boost is on screen at 568 by 320
+
+The bet panel is drawn a little smaller in that size, so the row under it fits on the screen. Deal stays a full tap target. The routes below 320 px are unchanged.
+
 ## UI lane: the Calm or Wild row on Switch Grid and Zigzag is wholly on screen at 568 by 320
 
 The board is drawn a little smaller in that size, so the row under the bet panel fits on the screen beside Deal. The routes below 320 px are unchanged.

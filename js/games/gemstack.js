@@ -269,7 +269,7 @@ export function mount(root) {
     sky.addColorStop(1, '#07041a');
     g.fillStyle = sky;
     g.fillRect(-20, -20, W + 40, H + 40);
-    paintBackdrop(g, 'assets/bg-gemstack.svg', W, H, () => {}); // the gradient above stays underneath as the fallback (and fills the screen-shake margin)
+    paintBackdrop(g, (window.devicePixelRatio || 1) > 1.5 ? 'assets/bg-gemstack-1440.webp' : 'assets/bg-gemstack-720.webp', W, H, () => {}); // the gradient above stays underneath as the fallback (and fills the screen-shake margin)
     g.save();
     g.translate(0, -camY);
 

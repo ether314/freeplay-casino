@@ -2385,3 +2385,8 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.switchgrid) > .sg-board { zoom: 0.8; }
   body .game:is(.zigzag) > .zz-board { zoom: 0.8; }
 }
+
+/* UI-O1287-1: Cycle Count and its boost at 568 by 320: the Calm/Wild row (cc-risk) sat at 312 px, under the 190 px bet panel that sets the row height, so it was 8 px below the fold. Draw the bet panel at 90% in this size: Deal stays about 54 px tall (a tap target), and the row starts near 293 px and is wholly visible. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.cyclecount) > .bj-panel { zoom: 0.9; }
+}
