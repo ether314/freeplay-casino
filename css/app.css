@@ -2952,6 +2952,8 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 /* UI-1839-1: at desktop widths the bet tools (Half, Double, Clear) and the Crash auto cash-out pills sit 6 px apart; 8 px from 1100 px up. Phone and tablet spacing is unchanged. */
 @media (min-width: 1100px) { body .dice-bet-tools, body .crash-autos { gap: 8px; } }
 
+/* UI-1841-1: Bingo at 1024 by 768 to 800 tall is zoomed to 0.8 (the rule above), so its 13 px labels print at 10.4 px. In this band only, the return line, stat labels, grid cell labels and hint are 14 px css (11.2 px printed). */
+@media (min-width: 901px) and (min-height: 761px) and (max-height: 800px) { body .game.bingo .game-head .muted, body .game.bingo .gs-stat .label, body .game.bingo .bg-grid .bg-cell, body .game.bingo .hint { font-size: 14px; } }
 /* Set 1557: the eight 8-per-route families of set 1556 at 568 by 320: panel, chips and bet line at zoom 1 in the 330 px landscape band. */
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.coinflip, .pickbox, .symmetrygrid, .treeheight, .heapswaps, .linkup, .towermoves, .pancakesort) .bj-panel { zoom: 1; }
