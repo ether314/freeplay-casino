@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Parked (set 1561, Cycle Count and boost at 568 by 320): the Calm and Wild risk buttons sit below the bet line and overlap Deal at panel zoom 1 (4 pairs). At zoom 0.95 there are no overlaps and 16 targets at 42 px. Unblock: move the risk row beside the bet line in the Cycle Count stage (a layout change). Tried: zoom 1 (4 overlaps), zoom 0.95 (kept, 16 at 42 px).
 - Tried (set 1524, tap census at 360 by 800): 41 px visual targets (pick rank, compass, Lottery numbers, bet tools) are 44 px in CSS, shrunk to 41 px by the 0.94 zoom of UI-O1352-1, the fold fix for the 360 by 800 band. A width-only fix cannot reach 44 px on screen. A 47 px CSS height (set 1521) moved 26 routes' folds 1 to 6 px. Decided: the 41 px visual size stays, since the fold fix is the higher priority at this size. Recorded trade-off, not a regression. The same kind of trade-off at 412 by 915: Baccarat and Baccarat Boost are zoomed 0.9 by UI-O1363-1 (their Deal sat 95 px under the fold), so their 44 px controls are 40 px on screen (set 1525 census: 8 targets under 44 px, all Baccarat, both halves otherwise 0).
 - Keno and Keno Boost at 667 by 375 (set 1512): 8 overlapping pairs (the bet bar over the board's bottom numbers). Tried: the board column at 1.5 to 1 (UI-O1512-4): 4 pairs at both bars, but the keno cells fall to 40 px at 844 and 30 px at 667 (base and the even split: 32 px at 844). Kept the even split (0 pairs at 844 by 390, the committed bar; 32 px cells, 35 px recorded as the density decision). At 667 by 375 the board's height (564 px) is the limit: parked after two tries; a decided overlap at that size unless the board gets a height cap in a later set.
 
@@ -8974,6 +8975,48 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 PASS (25 families, 50 routes with boosts; the list in the changelog): a 330 px landscape band block appended to css/app.css with zoom 1 for the game, a 4px bet-line row gap and a wrapping bet tool row. After: fold-check `folds 0` (50 routes), overlap-check `overlapping pairs 0`, landscape-check at 568 by 320 and 667 by 375 with no BELOW or SIDEWAYS (scratchpad `ls1558.txt`), tap-size `under 44 px: 272` (the same 50 routes were 410 without the block: baseline measured with a stash and restored).
 - Remaining 8-per-route families in the group (34 routes): Cycle Count, Compass Pick, Orbit Match, Ring Echo, Domino Chain, Cluster Pop, Nim Heaps, Slide Puzzle, Pairing Up and their boosts, plus others. Next: probe one (`prchain.cjs`, R=cyclecount) for the remaining cause.
 - Item 3 (412 by 915 check): carried to set 1559.
+
+## Set 1559 (2026-12-11)
+- Item 1 (the 8-per-route families: Cycle Count, Compass Pick, Orbit Match and the rest of the 25): the panel, chips and bet line were scaled (`.bj-panel` 0.8 to 0.9, chips 0.8, bet line 0.85). Change: a 330 px landscape band block (zoom 1 for the panel, chips and bet line) for the 25 families, appended to css/app.css.
+- Cycle Count and boost: at zoom 1 the Calm and Wild buttons overlap the Deal button by 54 by 24 px (4 pairs), so Cycle Count is kept out of the panel block. Decided: its panel stays at 0.9 and its 8 small targets per route (16 total) are the recorded trade-off, not a fold.
+- After (50 routes at 568 by 320): fold-check `folds 0`, overlap-check `overlapping pairs 0`, landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1559.txt`), tap-size `under 44 px: 16` (was 410 at set 1558, 272 after set 1558's group rule).
+- Item 2 (Lucky Seven, 11 per route): not started; carried to set 1560.
+- Item 3 (412 by 915 check): carried to set 1560.
+
+## Set 1560 (2026-12-11)
+- Item 2 (Lucky Seven and boost): no change needed. Measured at 568 by 320 after set 1559: tap-size `under 44 px: 0` on the 20 targets of the two routes (the 11 per route in set 1558 came before the group rule of set 1558 landed).
+- Item 3 PASS (412 by 915, Two Dice, Two Dice Boost, Six Symbols and boost, RPS and boost, Heads Red and boost, Three Card and boost; 10 routes): tap-size `under 44 px: 0` (138 targets), fold-check `folds 0`.
+- Item 1 (Cycle Count and boost): carried to set 1561.
+
+## Set 1561 (2026-12-11)
+- Item 1 (Cycle Count and boost, 8 per route): probe (scratch `ccpos.cjs`, panel at zoom 1): the Calm and Wild risk buttons (`.cc-riskbtn`) sit in a row at y 269 to 313, 24 px below the top of Deal (y 250), so the risk row overlaps Deal by 54 by 24 px at zoom 1. Tried: (1) panel zoom 1: 4 overlapping pairs (kept out of the group). (2) panel zoom 0.95: 0 overlapping pairs, folds 0, and the same 16 small targets (chips 42 px, not 44). Kept 0.95 (bigger chips than 0.9, no overlap). Parked under Blocked: the 44 px chips need the risk row placed beside the bet line, not below it (a layout change in the Cycle Count stage).
+- Item 2 (census at 568 by 320): carried to set 1562.
+- Item 3 (390 by 844 standing check on the set 1558 group): carried to set 1562.
+
+## Queue for set 1562 (start item 1 next)
+1. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
+2. Standing check: 390 by 844 fold and tap on the 50-route group from set 1558 (the rules are landscape-only, so the result should match the committed state). Check: 0 folds and 0 under 44 px on those routes.
+3. Vision: the 568 by 320 Keno cell check (decided density) is closed; instead, the 667 by 375 tap census on the card and dice group (the 50 routes of set 1558). Check: under 44 px counts recorded, no route increased.
+
+## Set 1561 (2026-12-11)
+- Item 1 (Cycle Count and boost, 8 per route): probe (scratch `ccpos.cjs`, panel at zoom 1): the Calm and Wild risk buttons (`.cc-riskbtn`) sit in a row at y 269 to 313, 24 px below the top of Deal (y 250), so the risk row overlaps Deal by 54 by 24 px at zoom 1. Tried: (1) panel zoom 1: 4 overlapping pairs (kept out of the group). (2) panel zoom 0.95: 0 overlapping pairs, folds 0, and the same 16 small targets (chips 42 px, not 44). Kept 0.95 (bigger chips than 0.9, no overlap). Parked under Blocked: the 44 px chips need the risk row placed beside the bet line, not below it (a layout change in the Cycle Count stage).
+- Item 2 (census at 568 by 320): carried to set 1562.
+- Item 3 (390 by 844 standing check on the set 1558 group): carried to set 1562.
+
+## Queue for set 1562 (start item 1 next)
+1. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
+2. Standing check: 390 by 844 fold and tap on the 50-route group from set 1558 (the rules are landscape-only, so the result should match the committed state). Check: 0 folds and 0 under 44 px on those routes.
+3. Vision: the 568 by 320 Keno cell check (decided density) is closed; instead, the 667 by 375 tap census on the card and dice group (the 50 routes of set 1558). Check: under 44 px counts recorded, no route increased.
+
+## Queue for set 1561 (start item 1 next)
+1. Cycle Count and boost (8 per route, panel at 0.9 for the Calm and Wild overlap with Deal at zoom 1): probe the bet-line and Deal positions (`prchain.cjs`, R=cyclecount) for a row gap or a stacking rule so the panel can reach zoom 1 without overlap. Check: 0 overlaps, 0 folds, tap-size under 44 px 0 on both routes.
+2. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
+3. Standing check: the 390 by 844 fold and tap check on the 50-route group from set 1558 (the rules are landscape-only, so the result should be unchanged). Check: 0 folds and 0 under 44 px on those routes.
+
+## Queue for set 1560 (start item 1 next)
+1. Cycle Count and boost (8 per route, panel at 0.9 for the Calm and Wild overlap): probe the Calm and Wild and Deal layout (`prchain.cjs`, R=cyclecount) for a gap or a stacking rule so the panel can reach zoom 1 without overlap. Check: 0 overlaps, 0 folds, tap-size under 44 px 0 on both routes.
+2. Lucky Seven and boost (11 per route): probe with `prchain.cjs`, then one rule in the band block. Check: 0 folds, 0 overlaps, landscape clean, tap-size under 44 px 0.
+3. Vision: the 412 by 915 tap check on the Two Dice and Six Symbols routes (set 1544 queue item 2). Check: under 44 px 0 on those routes.
 
 ## Queue for set 1559 (start item 1 next)
 1. The remaining 8-per-route families in the 568 by 320 group (Cycle Count, Compass Pick, Orbit Match, Ring Echo, Domino Chain, Cluster Pop, Nim Heaps, Slide Puzzle, Pairing Up and boosts): probe one with `prchain.cjs` for the remaining chip, pick or button scale, then one band rule per cause. Check: 0 folds, 0 overlaps, landscape clean, that family's tap-size under 44 px 0.
