@@ -1,6 +1,6 @@
 /* Lucky Seven Pairs (games lane): five dice in a row (a pip face as well as the number); the dice that make the hand are outlined gold; the hand is named underneath. */
-.luckyseven { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.luckyseven .game-head { width: 100%; }
+.luckypairs { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.luckypairs .game-head { width: 100%; }
 .lsp-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
 .lsp-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .lsp-die { aspect-ratio: 1 / 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; background: #fffdf6; border: 2px solid #1b1230; color: #1b1230; font-weight: 800; }
@@ -15,14 +15,14 @@
 .lsp-riskbtn:disabled { opacity: 0.6; }
 @media (max-width: 359px) { .lsp-die b { font-size: 36px; } }
 @media (orientation: landscape) and (max-height: 430px) {
-  .luckyseven { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
-  .luckyseven .game-head { grid-column: 1 / -1; }
-  .luckyseven .lsp-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
-  .luckyseven .lsp-die { aspect-ratio: 1 / 1; }
-  .luckyseven .lsp-die b { font-size: 30px; }
-  .luckyseven .lsp-hand { margin-top: 6px; }
-  .luckyseven .dice-message, .luckyseven .bj-panel, .luckyseven .hint { grid-column: 2; width: 100%; margin: 0; }
-  .luckyseven .hint { display: none; }
-  .luckyseven .lsp-risk { grid-column: 1; grid-row: 5; margin: 0; }
-  .luckyseven .bj-panel { gap: 6px; }
+  .luckypairs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .luckypairs .game-head { grid-column: 1 / -1; }
+  .luckypairs .lsp-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .luckypairs .lsp-die { aspect-ratio: 1 / 1; }
+  .luckypairs .lsp-die b { font-size: 30px; }
+  .luckypairs .lsp-hand { margin-top: 6px; }
+  .luckypairs .dice-message, .luckypairs .bj-panel, .luckypairs .hint { grid-column: 2; width: 100%; margin: 0; }
+  .luckypairs .hint { display: none; }
+  .luckypairs .lsp-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .luckypairs .bj-panel { gap: 6px; }
 }
