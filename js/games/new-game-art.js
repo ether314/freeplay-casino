@@ -1461,7 +1461,7 @@ export const artCardPair = () => {
   return frame('cardpair', ...out);
 };
 
-export const artLuckySeven = () => {
+export const artLuckyPairs = () => {
   // three pairs of dice: 3+4 and 5+6 are lucky (7 and 11, outlined gold), 2+2 is not
   const out = [];
   const pairs = [[3, 4], [2, 2], [5, 6]];
@@ -1474,5 +1474,5 @@ export const artLuckySeven = () => {
       dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 21, cy: 56 + dy * 21, r: 2.2, fill: INK })));
     });
   });
-  return frame('luckyseven', ...out);
+  return frame('luckypairs', ...out);
 };

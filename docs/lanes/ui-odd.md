@@ -8961,6 +8961,35 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 PASS (Coin Pattern and boost, 568 by 320): the pattern buttons (`.cp-picks`, zoom 0.8) and the screen (zoom 0.8 from the 561 px band rule, line 1655) were at 0.8. Change: a 330 px landscape band block (css/app.css, after the coinpattern grid rules) with zoom 1 for the screen and the pick column. After: fold-check `folds 0`, overlap-check `overlapping pairs 0`, tap-size `under 44 px: 0` (was 11 each), landscape-check clean at 568 by 320 and 667 by 375 (scratchpad `ls1555.txt`).
 - Items 2 and 3 carried to set 1556.
 
+## Set 1556 (2026-12-10)
+- Item 1 (the half a list, 15 families, 27 routes with boosts; Sum to Ten parked): a 330 px landscape band block (css/app.css, after the coinpattern block) sets zoom 1, a 4px bet-line row gap and a wrapping bet-tool row for Bell Bonus, Star Double, Let It Ride, Coin Flip, Pick Box, Nudge, Same Color, Rising, Symmetry Grid, Tree Height, Heap Swaps, Link Up, Tower Moves, Pancake Sort. After: fold-check `folds 0`, overlap-check `overlapping pairs 0`, landscape-check at 568 by 320 and 667 by 375 with no BELOW or SIDEWAYS (scratchpad `ls1556.txt`), tap-size `under 44 px: 120` (was about 250 across the 15 families before this set; the rest are 8 per route).
+- Blocked (Sum to Ten and its boost; Tried twice, parked): (1) zoom 1 with the group: 12 px sideways scroll on both routes (the document is 580 px wide). (2) the pick row (`.st-picks`) wrapping and `.st-dice` at zoom 1 in the same band: still 12 px sideways. The probe of element rects (scratch `over4.cjs`) finds nothing past 569 px, so the overflow is not visible to getBoundingClientRect under the zoom. Removed from the group; the route keeps its original zoom (0.8 game, 0.7 pick row). Unblock: find the overflowing box under zoom (for example the stage or the dice row's scroll width), then zoom 1.
+
+## Set 1557 (2026-12-11)
+- Item 1 PASS (the eight families left at 8 per route: Coin Flip, Pick Box, Symmetry Grid, Tree Height, Heap Swaps, Link Up, Tower Moves, Pancake Sort, 15 routes with boosts): the panel (`.bj-panel`, zoom 0.8 to 0.88), the chips (0.86) and the bet line were scaled down. Change: a 330 px landscape band block appended to css/app.css with zoom 1 for the panel, chips and bet line, and Coin Flip's chips at a 44 px minimum width (they were 27 px in the grid column). After: fold-check `folds 0`, overlap-check `overlapping pairs 0`, tap-size `under 44 px: 0`, landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1557.txt`).
+- Item 2 (census) and item 3 (412 by 915): carried to set 1558.
+
+## Set 1558 (2026-12-11)
+- Item 1 (tap census at 568 by 320, after set 1557): half a `under 44 px: 423` of 2675 (set 1554: 643); half b `under 44 px: 583` of 2280 (set 1554: 833). Scratchpad `tap1558a.txt`, `tap1558b.txt`. Top remaining: keno (decided cells), Lucky Seven 11, Plus Three and First Tail 9, then 8 per route across 25 families.
+- Item 2 PASS (25 families, 50 routes with boosts; the list in the changelog): a 330 px landscape band block appended to css/app.css with zoom 1 for the game, a 4px bet-line row gap and a wrapping bet tool row. After: fold-check `folds 0` (50 routes), overlap-check `overlapping pairs 0`, landscape-check at 568 by 320 and 667 by 375 with no BELOW or SIDEWAYS (scratchpad `ls1558.txt`), tap-size `under 44 px: 272` (the same 50 routes were 410 without the block: baseline measured with a stash and restored).
+- Remaining 8-per-route families in the group (34 routes): Cycle Count, Compass Pick, Orbit Match, Ring Echo, Domino Chain, Cluster Pop, Nim Heaps, Slide Puzzle, Pairing Up and their boosts, plus others. Next: probe one (`prchain.cjs`, R=cyclecount) for the remaining cause.
+- Item 3 (412 by 915 check): carried to set 1559.
+
+## Queue for set 1559 (start item 1 next)
+1. The remaining 8-per-route families in the 568 by 320 group (Cycle Count, Compass Pick, Orbit Match, Ring Echo, Domino Chain, Cluster Pop, Nim Heaps, Slide Puzzle, Pairing Up and boosts): probe one with `prchain.cjs` for the remaining chip, pick or button scale, then one band rule per cause. Check: 0 folds, 0 overlaps, landscape clean, that family's tap-size under 44 px 0.
+2. Lucky Seven and boost (11 misses per route, the top of half b): probe with `prchain.cjs` and add the cause to the same block or its own rule. Check: as item 1.
+3. Vision: the 412 by 915 tap check on the Two Dice and Six Symbols routes (set 1544 queue item 2). Check: under 44 px 0 on those routes.
+
+## Queue for set 1558 (start item 1 next)
+1. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 643 and 833 (set 1554). Scratch `ids-a.txt` and `ids-b.txt`.
+2. From the census: the routes still at 8 or more misses, outside keno (decided) and Sum to Ten (parked). Probe one with `prchain.cjs`, then one band rule for its family, then fold, overlap, landscape and tap checks. Check: 0 folds, 0 overlaps, landscape clean, its tap-size under 44 px 0.
+3. Vision: the 412 by 915 tap check on the Two Dice and Six Symbols routes (set 1544 queue item 2). Check: under 44 px 0 on those routes.
+
+## Queue for set 1557 (start item 1 next)
+1. The remaining 8-per-route misses in this group (Coin Flip, Pick Box, Symmetry Grid, Tree Height, Heap Swaps, Link Up, Tower Moves, Pancake Sort): probe one with `prchain.cjs` (R=coinflip), then a family rule in the same band. Check: 0 folds, 0 overlaps, landscape clean, that family's tap-size under 44 px 0.
+2. Tap census at 568 by 320 after set 1557 item 1, both halves. Check: counts recorded against 643 and 833 (set 1554).
+3. Vision: the 412 by 915 tap check on the Two Dice and Six Symbols routes (set 1544 queue item 2). Check: under 44 px 0 on those routes.
+
 ## Queue for set 1556 (start item 1 next)
 1. The half a list at 8 to 9 misses (Bell Bonus and boost, Star Double and boost, Sum to Ten and boost, Let It Ride and boost, Coin Flip, Pick Box and boost, Nudge and boost, Same Color and boost, Rising and boost, Symmetry Grid and boost, Tree Height and boost, Heap Swaps and boost, Link Up and boost, Tower Moves and boost, Pancake Sort): probe one (`prchain.cjs`, R=bellbonus), then one landscape-band rule per family, then fold, overlap, landscape and tap checks. Check: each family's tap-size under 44 px at 0, 0 folds, 0 overlaps.
 2. Tap census at 568 by 320 after set 1556 item 1, both halves. Check: counts recorded against 643 and 833 (set 1554).

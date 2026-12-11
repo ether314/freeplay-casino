@@ -1,8 +1,13 @@
-// Lucky Seven Pairs Boost: the Lucky Seven Pairs rule with one lucky pair paying 0.66x, two 2.12x and three 33.57x (Wild 0.81x, 3.12x and 30.42x), a 102.0000% return, exact on both tables
-// (tools/simulate-luckyseven.mjs, all 46,656 rolls).
-import { mountSeven } from './luckyseven.js';
-import { BOOST_PAYS, BOOST_WILD_PAYS } from './luckyseven-math.js';
+// Lucky Seven Cards Boost: the Lucky Seven Cards rule with the winning pay 27.18 to 1. The closest two-decimal pay to 102%: 96/2652 × 28.18 = 102.0090%.
+// (tools/simulate-luckyseven.mjs).
+import { mountLuckySeven } from './luckyseven.js';
+import { BOOST_PAY } from './luckyseven-math.js';
 
 export function mount(root, ctx) {
-  return mountSeven(root, ctx, { pays: BOOST_PAYS, wild: BOOST_WILD_PAYS, title: 'Lucky Seven Pairs Boost', pct: 102 });
+  return mountLuckySeven(root, ctx, {
+    pay: BOOST_PAY,
+    title: 'Lucky Seven Cards Boost',
+    subtitle: 'Two cards · 102% return',
+    note: 'Two cards. Ace is 1, two to ten are face value, jack 11, queen 12, king 13. Values that total exactly 7 (96 of 2,652 ordered pairs) pay 27.18 to 1 on your stake, with the stake back. Anything else loses. The return is 102.01% on average.',
+  });
 }
