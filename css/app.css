@@ -2097,6 +2097,15 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.coinpattern, .coinpatternboost) > .dice-message { grid-column: 2; grid-row: 2; margin: 0 !important; }
   body .game:is(.coinpattern, .coinpatternboost) > .ck-pays { grid-column: 2; grid-row: 3; margin: 0 !important; }
   body .game:is(.coinpattern, .coinpatternboost) > .bj-panel { grid-column: 2; grid-row: 4; display: block; max-width: none; }
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.coinpattern, .coinpatternboost) { zoom: 1; }
+  body .game:is(.coinpattern, .coinpatternboost) > .cp-picks { zoom: 1; }
+}
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.bellbonus, .stardouble, .letitride, .coinflip, .pickbox, .nudge, .samecolor, .rising, .symmetrygrid, .treeheight, .heapswaps, .linkup, .towermoves, .pancakesort) { zoom: 1; }
+  body .game:is(.bellbonus, .stardouble, .letitride, .coinflip, .pickbox, .nudge, .samecolor, .rising, .symmetrygrid, .treeheight, .heapswaps, .linkup, .towermoves, .pancakesort) .bj-panel > .bet-line { row-gap: 4px; }
+  body .game:is(.bellbonus, .stardouble, .letitride, .coinflip, .pickbox, .nudge, .samecolor, .rising, .symmetrygrid, .treeheight, .heapswaps, .linkup, .towermoves, .pancakesort) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+}
 }
 
 /* UI-O1257-1: Top Die and boost at 568 by 320: a single column of pick rows, a die row, a message and a bet panel, 415 px tall, so Deal ends 95 px below the edge. Split the game into two columns: the picks and dice on the left, the message and the bet panel on the right, with the picks drawn at 80% and the 14 px inline row margins at 4 px. */
