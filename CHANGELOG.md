@@ -1,3 +1,10 @@
+## Games lane: new game Dice Order and Dice Order Boost
+
+- Three dice in order; three alike, a straight or a climb pays and the pattern dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Lucky Seven Pairs and Lucky Seven Pairs Boost
+
+- Six dice in three pairs; each pair adding to 7 or 11 pays by count and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: the Horse Race lane loads 4 KB instead of 22 KB
 
 The lane's turf picture came as one big copy at any screen sharper than 1x (21.7 KB). It now comes in seven sizes, one per screen density, and a phone at 3x loads 4 KB. The picture looks the same.
@@ -86,6 +93,26 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: 25 more card, dice and puzzle games have fuller chips and buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips, pick buttons and bet tools on Lucky Seven, Plus Three, First Tail, Cycle Count, Compass Pick, Orbit Match, Ring Echo, Domino Chain, Cluster Pop, Twin, Thirteen, Odd Three, Same Suit, Over Fourteen, Nim Heaps, Slide Puzzle, Pairing Up, Mirror Run, Ladder Climb, Chain Reaction, Water Jugs, Bit Flip, Stable Match, Parking Lot and Cointowers, and their boosts, are closer to full size. The Deal, Roll or Walk button stays above the bottom edge.
+
+## UI lane: Coin Flip, Pick Box, Symmetry Grid, Tree Height, Heap Swaps, Link Up, Tower Moves and Pancake Sort have full-size chips on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips on these eight games and their boosts are 44 px, not 28 to 35 px, and the bet line is no longer scaled down. The Deal, Roll or Walk button stays above the bottom edge.
+
+## UI lane: 14 more card and dice games have fuller chips and buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips, pick buttons and bet tools on Bell Bonus, Star Double, Let It Ride, Coin Flip, Pick Box, Nudge, Same Color, Rising, Symmetry Grid, Tree Height, Heap Swaps, Link Up, Tower Moves and Pancake Sort, and their boosts, are closer to full size, not 29 to 36 px. The bet line sits closer together and the Deal or Roll button stays above the bottom edge.
+
+## UI lane: Coin Pattern and its boost have full-size coin patterns and chips on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the eight coin-pattern buttons and the bet chips on Coin Pattern and Coin Pattern Boost are 44 px tall and wide, not 30 px tall and about 52 px wide. The Deal button stays above the bottom edge.
+
+## UI lane: 13 more card and dice games have full-size chips and buttons on a short landscape phone
+
+On a phone held sideways about 320 px tall (568 by 320), the bet chips, pick buttons and bet tools on All Same, Small Doubles, No Six, Dice Thirteen, Heads High, Tail Seven, Ace or King, Seven or Eleven, Same Half, Exactly Two, Low Three, Dice Run and Ace First, and their boosts, are 44 px, not 31 to 36 px. The Deal or Roll button stays above the bottom edge.
 
 ## UI lane: 19 more card and dice games have full-size chips and buttons on a short landscape phone
 

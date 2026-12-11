@@ -1460,3 +1460,33 @@ export const artCardPair = () => {
   });
   return frame('cardpair', ...out);
 };
+
+export const artLuckyPairs = () => {
+  // three pairs of dice: 3+4 and 5+6 are lucky (7 and 11, outlined gold), 2+2 is not
+  const out = [];
+  const pairs = [[3, 4], [2, 2], [5, 6]];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 3: [[0.26, 0.26], [0.5, 0.5], [0.74, 0.74]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]], 6: [[0.28, 0.24], [0.72, 0.24], [0.28, 0.5], [0.72, 0.5], [0.28, 0.76], [0.72, 0.76]] };
+  pairs.forEach((pr, p) => {
+    const lucky = pr[0] + pr[1] === 7 || pr[0] + pr[1] === 11;
+    pr.forEach((f, k) => {
+      const x = 8 + p * 52 + k * 23;
+      out.push(el('rect', { x, y: 56, width: 21, height: 21, rx: 5, fill: '#fffdf6', stroke: lucky ? GOLD : '#7a6a90', 'stroke-width': lucky ? 3 : 1.5 }));
+      dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 21, cy: 56 + dy * 21, r: 2.2, fill: INK })));
+    });
+  });
+  return frame('luckypairs', ...out);
+};
+
+export const artDiceOrder = () => {
+  // three dice 2 4 5 rising in order, all outlined gold
+  const out = [];
+  const faces = [2, 4, 5];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]] };
+  faces.forEach((f, i) => {
+    const x = 12 + i * 50;
+    const y = 72 - i * 10;
+    out.push(el('rect', { x, y: y - 24, width: 42, height: 42, rx: 8, fill: '#fffdf6', stroke: GOLD, 'stroke-width': 4 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 42, cy: y - 24 + dy * 42, r: 4.2, fill: INK })));
+  });
+  return frame('diceorder', ...out);
+};
