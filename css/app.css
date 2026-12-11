@@ -2951,3 +2951,14 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 
 /* UI-1839-1: at desktop widths the bet tools (Half, Double, Clear) and the Crash auto cash-out pills sit 6 px apart; 8 px from 1100 px up. Phone and tablet spacing is unchanged. */
 @media (min-width: 1100px) { body .dice-bet-tools, body .crash-autos { gap: 8px; } }
+
+/* Set 1557: the eight 8-per-route families of set 1556 at 568 by 320: panel, chips and bet line at zoom 1 in the 330 px landscape band. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.coinflip, .pickbox, .symmetrygrid, .treeheight, .heapswaps, .linkup, .towermoves, .pancakesort) .bj-panel { zoom: 1; }
+  body .game:is(.coinflip, .pickbox, .symmetrygrid, .treeheight, .heapswaps, .linkup, .towermoves, .pancakesort) .bj-panel > .chips { zoom: 1; }
+  body .game:is(.coinflip, .pickbox, .symmetrygrid, .treeheight, .heapswaps, .linkup, .towermoves, .pancakesort) .bj-panel > .bet-line { zoom: 1; }
+}
+/* Set 1557: Coin Flip's chips are 27 px wide in its grid column at 568 by 320; 44 px wide keeps them full size. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game.coinflip .bj-panel > .chips > .chip { min-width: 44px; }
+}
