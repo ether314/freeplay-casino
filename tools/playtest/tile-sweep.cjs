@@ -6,6 +6,7 @@
 // with tools/playtest/tile-render-check.cjs. It prints one row per box: the copy, the box and the PSNR in dB.
 //
 // Usage (from the repo root): node tools/playtest/tile-sweep.cjs [--family mines|breaker] [--only 263,1.25]
+//   --all --strict: every rule (base, phone, band) in turn, one table of exit codes (queue 201 item 3)
 // It takes a few minutes for every row; run it in the foreground with a time limit of ten minutes or more.
 // Breaker's tile is `center 80%`, Mines is `center`; those positions are read from the rule, not assumed.
 
@@ -58,7 +59,7 @@ const FAMILIES = {
 function args() {
   const a = process.argv.slice(2);
   const get = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
-  return { family: get('--family'), only: get('--only'), rule: get('--rule') || 'base', strict: a.includes('--strict'), full: a.includes('--full'), floor: Number(get('--floor') || 38) };
+  return { family: get('--family'), only: get('--only'), rule: get('--rule') || 'base', strict: a.includes('--strict'), full: a.includes('--full'), all: a.includes('--all'), floor: Number(get('--floor') || 38) };
 }
 
 // The rows each rule serves: the phone line takes the 282 and 352 css boxes, the band the 360 css box at three densities.
@@ -116,8 +117,29 @@ function measure(copyFile, masterFile, w, h, dpr, pos) {
   return parseFloat(m[1]);
 }
 
+// --all: every rule (base, phone, band) as its own strict pass, one child process each, then one table of exit codes.
+// It exits 1 when any pass exits 1. The family filter (--family) and --floor are passed through.
+function allMain(family, floor) {
+  const { spawnSync } = require('child_process');
+  const rules = ['base', 'phone', 'band'];
+  let worst = 0;
+  console.log('rule\texit\trows\tunder');
+  for (const r of rules) {
+    const argv = [__filename, '--rule', r, '--strict', '--floor', String(floor)];
+    if (family) argv.push('--family', family);
+    const res = spawnSync('node', argv, { cwd: ROOT, encoding: 'utf8', timeout: 900000 });
+    const code = res.status === null ? 2 : res.status;
+    const tail = (res.stdout || '').trim().split('\n').pop() || '';
+    const m = tail.match(/rows: (\d+), under \d+ dB: (\d+)/);
+    console.log(`${r}\t${code}\t${m ? m[1] : '?'}\t${m ? m[2] : '?'}`);
+    worst = Math.max(worst, code);
+  }
+  if (worst) process.exitCode = 1;
+}
+
 function main() {
-  const { family, only, rule, strict, floor, full } = args();
+  const { family, only, rule, strict, floor, full, all } = args();
+  if (all) return allMain(family, floor);
   if (full) return fullMain(family, only, floor, strict);
   if (!MEDIA[rule]) throw new Error(`--rule must be base, phone or band`);
   const fams = family ? [family] : Object.keys(FAMILIES);
