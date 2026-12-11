@@ -8975,6 +8975,18 @@ The queue has no unblocked item. Five new items, each with its check:
 - Remaining 8-per-route families in the group (34 routes): Cycle Count, Compass Pick, Orbit Match, Ring Echo, Domino Chain, Cluster Pop, Nim Heaps, Slide Puzzle, Pairing Up and their boosts, plus others. Next: probe one (`prchain.cjs`, R=cyclecount) for the remaining cause.
 - Item 3 (412 by 915 check): carried to set 1559.
 
+## Set 1559 (2026-12-11)
+- Item 1 (the 8-per-route families: Cycle Count, Compass Pick, Orbit Match and the rest of the 25): the panel, chips and bet line were scaled (`.bj-panel` 0.8 to 0.9, chips 0.8, bet line 0.85). Change: a 330 px landscape band block (zoom 1 for the panel, chips and bet line) for the 25 families, appended to css/app.css.
+- Cycle Count and boost: at zoom 1 the Calm and Wild buttons overlap the Deal button by 54 by 24 px (4 pairs), so Cycle Count is kept out of the panel block. Decided: its panel stays at 0.9 and its 8 small targets per route (16 total) are the recorded trade-off, not a fold.
+- After (50 routes at 568 by 320): fold-check `folds 0`, overlap-check `overlapping pairs 0`, landscape-check at 568 by 320 and 667 by 375 clean (scratchpad `ls1559.txt`), tap-size `under 44 px: 16` (was 410 at set 1558, 272 after set 1558's group rule).
+- Item 2 (Lucky Seven, 11 per route): not started; carried to set 1560.
+- Item 3 (412 by 915 check): carried to set 1560.
+
+## Queue for set 1560 (start item 1 next)
+1. Cycle Count and boost (8 per route, panel at 0.9 for the Calm and Wild overlap): probe the Calm and Wild and Deal layout (`prchain.cjs`, R=cyclecount) for a gap or a stacking rule so the panel can reach zoom 1 without overlap. Check: 0 overlaps, 0 folds, tap-size under 44 px 0 on both routes.
+2. Lucky Seven and boost (11 per route): probe with `prchain.cjs`, then one rule in the band block. Check: 0 folds, 0 overlaps, landscape clean, tap-size under 44 px 0.
+3. Vision: the 412 by 915 tap check on the Two Dice and Six Symbols routes (set 1544 queue item 2). Check: under 44 px 0 on those routes.
+
 ## Queue for set 1559 (start item 1 next)
 1. The remaining 8-per-route families in the 568 by 320 group (Cycle Count, Compass Pick, Orbit Match, Ring Echo, Domino Chain, Cluster Pop, Nim Heaps, Slide Puzzle, Pairing Up and boosts): probe one with `prchain.cjs` for the remaining chip, pick or button scale, then one band rule per cause. Check: 0 folds, 0 overlaps, landscape clean, that family's tap-size under 44 px 0.
 2. Lucky Seven and boost (11 misses per route, the top of half b): probe with `prchain.cjs` and add the cause to the same block or its own rule. Check: as item 1.

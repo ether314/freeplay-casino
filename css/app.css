@@ -2969,3 +2969,10 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
   body .game:is(.luckyseven, .plus3, .firsttail, .cyclecount, .compasspick, .orbitmatch, .ringecho, .dominochain, .clusterpop, .twin, .thirteen, .oddthree, .samesuit, .over14, .nimheaps, .slidepuzzle, .pairingup, .mirrorrun, .ladderclimb, .chainreact, .waterjugs, .bitflip, .stablematch, .parkinglot, .cointowers) .bj-panel > .bet-line { row-gap: 4px; }
   body .game:is(.luckyseven, .plus3, .firsttail, .cyclecount, .compasspick, .orbitmatch, .ringecho, .dominochain, .clusterpop, .twin, .thirteen, .oddthree, .samesuit, .over14, .nimheaps, .slidepuzzle, .pairingup, .mirrorrun, .ladderclimb, .chainreact, .waterjugs, .bitflip, .stablematch, .parkinglot, .cointowers) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
 }
+
+/* Set 1559: panel, chips and bet line of the 25 families of set 1558 at zoom 1 in the 330 px landscape band. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.luckyseven, .plus3, .firsttail, .compasspick, .orbitmatch, .ringecho, .dominochain, .clusterpop, .twin, .thirteen, .oddthree, .samesuit, .over14, .nimheaps, .slidepuzzle, .pairingup, .mirrorrun, .ladderclimb, .chainreact, .waterjugs, .bitflip, .stablematch, .parkinglot, .cointowers) .bj-panel { zoom: 1; }
+  body .game:is(.luckyseven, .plus3, .firsttail, .compasspick, .orbitmatch, .ringecho, .dominochain, .clusterpop, .twin, .thirteen, .oddthree, .samesuit, .over14, .nimheaps, .slidepuzzle, .pairingup, .mirrorrun, .ladderclimb, .chainreact, .waterjugs, .bitflip, .stablematch, .parkinglot, .cointowers) .bj-panel > .chips { zoom: 1; }
+  body .game:is(.luckyseven, .plus3, .firsttail, .compasspick, .orbitmatch, .ringecho, .dominochain, .clusterpop, .twin, .thirteen, .oddthree, .samesuit, .over14, .nimheaps, .slidepuzzle, .pairingup, .mirrorrun, .ladderclimb, .chainreact, .waterjugs, .bitflip, .stablematch, .parkinglot, .cointowers) .bj-panel > .bet-line { zoom: 1; }
+}
