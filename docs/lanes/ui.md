@@ -54081,5 +54081,15 @@ Written at the close of set 1840. The lane has run the landscape checks at phone
 3. (open) `small-text.cjs --below 11 --width 1024 --height 768`: 0 under 11 px, or the classes named and raised in the tablet landscape band only.
 4. (open) `focus-contrast.cjs --width 1920 --height 1080`: exit 0 (each focus ring at least 3:1 against its background, at the widest desktop width). Check: exit 0.
 5. (open) `audit.cjs --ids lobby,keno,gem3d --widths 1024 --height 768`: exit 0 (layout at tablet landscape for one lobby and two game screens). Check: exit 0.
-- Queue status: set 1841 written; item 1 next.
+- Set 1841 results: (1) `clip-scan --width 1920 --height 1080`: 0 clipped labels. (2) `landscape-check --viewports 1024x768`: sideways 0, main action below the viewport 0, dialogs 610 with Close out of reach 0. (3) `small-text --below 11 --width 1024 --height 768`: found 4 labels under 11 px, all on Bingo (the 761 to 800 px band zooms Bingo to 0.8, so its 13 px labels print at 10.4 px; CSS sizes were 13 px, so the tool's zoom note applies). Fixed by UI-1841-1 (`css/app.css`, appended: the return line, stat labels, grid cell labels and hint at 14 px css in that band only). After: small-text 0 under 11 px; clip-scan at 1024 by 768 0 clipped labels; fold-check on bingo, lottery, marbles and lobby 0 folds. (4) `focus-contrast --width 1920 --height 1080`: 0 of 7,834 focused controls under 3:1. (5) `audit --ids lobby,keno,gem3d,bingo --widths 1024 --height 768`: clean.
+- Set 1841 closed.
+
+## Set 1842: tablet landscape and phone landscape checks (queue)
+1. (open) `tap-gap.cjs --width 1024 --height 768`: a measurement; record the count and name any pair on a lobby or cabinet control with its fix.
+2. (open) `fold-check.cjs --width 1024 --height 768`: 0 folds across all routes, or each named with its reason.
+3. (open) `small-text.cjs --below 11 --width 844 --height 390`: 0 under 11 px, or the classes named and raised in the phone landscape band only.
+4. (open) `focus-return.cjs --width 1024 --height 768`: exit 0 (focus back on the opener after Escape at tablet landscape).
+5. (open) `text-widows.cjs --ids lobby --widths 844`: 0 one-word last lines in the lobby's text at phone landscape width.
+- Queue status: set 1842 written; item 1 next.
+
 
