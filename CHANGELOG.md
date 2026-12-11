@@ -1,3 +1,7 @@
+## Games lane: new game Dice Order and Dice Order Boost
+
+- Three dice in order; three alike, a straight or a climb pays and the pattern dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Lucky Seven Pairs and Lucky Seven Pairs Boost
 
 - Six dice in three pairs; each pair adding to 7 or 11 pays by count and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.

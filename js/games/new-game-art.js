@@ -1476,3 +1476,17 @@ export const artLuckyPairs = () => {
   });
   return frame('luckypairs', ...out);
 };
+
+export const artDiceOrder = () => {
+  // three dice 2 4 5 rising in order, all outlined gold
+  const out = [];
+  const faces = [2, 4, 5];
+  const dots = { 2: [[0.28, 0.28], [0.72, 0.72]], 4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]], 5: [[0.26, 0.26], [0.74, 0.26], [0.5, 0.5], [0.26, 0.74], [0.74, 0.74]] };
+  faces.forEach((f, i) => {
+    const x = 12 + i * 50;
+    const y = 72 - i * 10;
+    out.push(el('rect', { x, y: y - 24, width: 42, height: 42, rx: 8, fill: '#fffdf6', stroke: GOLD, 'stroke-width': 4 }));
+    dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 42, cy: y - 24 + dy * 42, r: 4.2, fill: INK })));
+  });
+  return frame('diceorder', ...out);
+};
