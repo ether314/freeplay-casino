@@ -8982,6 +8982,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (Lucky Seven, 11 per route): not started; carried to set 1560.
 - Item 3 (412 by 915 check): carried to set 1560.
 
+## Set 1560 (2026-12-11)
+- Item 2 (Lucky Seven and boost): no change needed. Measured at 568 by 320 after set 1559: tap-size `under 44 px: 0` on the 20 targets of the two routes (the 11 per route in set 1558 came before the group rule of set 1558 landed).
+- Item 3 PASS (412 by 915, Two Dice, Two Dice Boost, Six Symbols and boost, RPS and boost, Heads Red and boost, Three Card and boost; 10 routes): tap-size `under 44 px: 0` (138 targets), fold-check `folds 0`.
+- Item 1 (Cycle Count and boost): carried to set 1561.
+
+## Queue for set 1561 (start item 1 next)
+1. Cycle Count and boost (8 per route, panel at 0.9 for the Calm and Wild overlap with Deal at zoom 1): probe the bet-line and Deal positions (`prchain.cjs`, R=cyclecount) for a row gap or a stacking rule so the panel can reach zoom 1 without overlap. Check: 0 overlaps, 0 folds, tap-size under 44 px 0 on both routes.
+2. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
+3. Standing check: the 390 by 844 fold and tap check on the 50-route group from set 1558 (the rules are landscape-only, so the result should be unchanged). Check: 0 folds and 0 under 44 px on those routes.
+
 ## Queue for set 1560 (start item 1 next)
 1. Cycle Count and boost (8 per route, panel at 0.9 for the Calm and Wild overlap): probe the Calm and Wild and Deal layout (`prchain.cjs`, R=cyclecount) for a gap or a stacking rule so the panel can reach zoom 1 without overlap. Check: 0 overlaps, 0 folds, tap-size under 44 px 0 on both routes.
 2. Lucky Seven and boost (11 per route): probe with `prchain.cjs`, then one rule in the band block. Check: 0 folds, 0 overlaps, landscape clean, tap-size under 44 px 0.
