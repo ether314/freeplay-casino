@@ -17,7 +17,8 @@
 //   3. A balance under the stake (B1.50 against a B5.00 bet): the status line names the cost, the balance and the bet that fits, the
 //      minus button is pointed out, and nothing is played.
 //   In a desktop window (1180 px or wider, 720 px or taller) it first opens the Paytable: the rules must sit beside the nine rows of
-//   pays, all in view without scrolling.
+//   pays, all in view without scrolling. On a phone (480 px wide or under) it opens the Paytable at the highest bet instead: nine
+//   pictures shown, each row's three pays on one line 8 px or more apart, no sideways scroll, the table's roles present.
 //   Before the bought round it opens the Buy card at the opening bet, which the opening balance cannot cover (the card must offer the bet
 //   that fits, not the purchase), then the Buy free spins dialog at the lowest bet: the candy card fits the screen without scrolling, both buttons sit inside
 //   it on one row, and Escape closes it without a round and puts focus back on the Buy button.
@@ -316,6 +317,39 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       }
       await page.keyboard.press('Escape');
       await page.waitForSelector('.modal', { state: 'detached', timeout: 3000 }).catch(() => fails.push('Escape did not close the Paytable'));
+    }
+    // the Paytable on a phone (480 px wide or under), read at the highest bet, where the amounts are widest: every sweet's picture is
+    // shown, each row's three pays are on one line 8 px or more apart and clear of the picture, the card does not scroll sideways,
+    // and the table still says what it is (its roles are in the markup, since its rows are laid out as two lines there)
+    if (W <= 480) {
+      let up = 0;
+      for (let i = 0; i < 6; i++) if (await page.evaluate(() => { const b = document.querySelector('.gdf-step[aria-label="Raise bet"]'); if (b.disabled) return false; b.click(); return true; })) up++;
+      await page.evaluate(() => [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim() === 'Paytable').click());
+      await page.waitForSelector('.modal.gdf-modal .gdf-paytable', { timeout: 5000 }).catch(() => {});
+      await page.waitForTimeout(450);
+      const pt = await page.evaluate(() => {
+        const m = document.querySelector('.modal.gdf-modal'), t = m && m.querySelector('.gdf-paytable table');
+        if (!m || !t) return null;
+        const rows = [...t.querySelectorAll('tbody tr')];
+        const words = (c) => { const r = document.createRange(); r.selectNodeContents(c); return r; };
+        let pics = 0, lines = 0, gap = Infinity;
+        for (const row of rows) {
+          const tds = [...row.children], im = row.querySelector('img');
+          if (im && im.getBoundingClientRect().width >= 30) pics++;
+          const ext = tds.slice(2).map((c) => words(c).getBoundingClientRect());
+          for (const c of tds.slice(2)) if (words(c).getClientRects().length > 1) lines++;
+          gap = Math.min(gap, ext[0].left - tds[0].getBoundingClientRect().right);
+          for (let i = 1; i < ext.length; i++) gap = Math.min(gap, ext[i].left - ext[i - 1].right);
+        }
+        const bet = document.querySelector('.gdf-bet-val').textContent;
+        return { sideways: m.scrollWidth - m.clientWidth, rows: rows.length, pics, lines, gap: Math.round(gap * 10) / 10, bet, roles: t.getAttribute('role') === 'table' && rows.every((r) => r.getAttribute('role') === 'row') };
+      });
+      if (check(!!pt, 'the Paytable did not open with its table on the phone')) {
+        if (check(pt.sideways <= 0 && pt.rows === 9 && pt.pics === 9 && pt.lines === 0 && pt.gap >= 8 && pt.roles, `the Paytable at ${W} px, bet ${pt.bet}: scrolls sideways by ${pt.sideways} px, ${pt.pics} of ${pt.rows} pictures shown, ${pt.lines} amount(s) on two lines, amounts ${pt.gap} px apart at the closest (8 wanted), table roles ${pt.roles ? 'present' : 'missing'}`)) console.log(`paytable: on a ${W} px phone at the highest bet (${pt.bet}), nine sweets with their pictures, three pays to a row ${pt.gap} px or more apart, no sideways scroll`);
+      }
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('.modal', { state: 'detached', timeout: 3000 }).catch(() => fails.push('Escape did not close the Paytable'));
+      for (let i = 0; i < up; i++) await page.click('.gdf-step[aria-label="Lower bet"]');
     }
     const lowest = async () => { for (let i = 0; i < 6; i++) await page.evaluate(() => { const b = document.querySelector('.gdf-step[aria-label="Lower bet"]'); if (!b.disabled) b.click(); }); };
     const money = (units) => '₿' + (units / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

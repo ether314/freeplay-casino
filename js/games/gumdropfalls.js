@@ -963,14 +963,16 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   // ------------------------------------------------------------------------------------------
   function showPaytable() {
     const money = (hundredths) => fmt(units(hundredths));
-    const rows = M.SYMBOLS.map((_, s) => h('tr', {}, h('td', {}, symImg(s, '44px')), h('td', { text: M.LABELS[s] }), ...model.pays[s].map((p) => h('td', { text: money(p) }))));
+    // the table carries its roles itself: on a phone its rows are laid out as two lines (name over the three pays, css/gumdropfalls.css),
+    // and a table whose display is changed can lose them
+    const rows = M.SYMBOLS.map((_, s) => h('tr', { role: 'row' }, h('td', { role: 'cell' }, symImg(s, '44px')), h('td', { role: 'rowheader', text: M.LABELS[s] }), ...model.pays[s].map((p) => h('td', { role: 'cell', text: money(p) }))));
     modal({
       title: `${title} paytable`,
       className: 'wide gdf-modal', // the same candy card as the Buy dialog (css/gumdropfalls.css)
       body: h(
         'div',
         { class: 'paytable gdf-paytable' },
-        h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), ...M.TIER_LABELS.map((t) => h('th', { text: t })))), h('tbody', {}, rows)),
+        h('table', { role: 'table' }, h('thead', { role: 'rowgroup' }, h('tr', { role: 'row' }, h('th', { role: 'columnheader' }), h('th', { role: 'columnheader', text: 'Symbol' }), ...M.TIER_LABELS.map((t) => h('th', { role: 'columnheader', text: t })))), h('tbody', { role: 'rowgroup' }, rows)),
         // the words sit in their own column beside the table in a wide window (css/gumdropfalls.css, .gdf-pt-notes)
         h(
           'div',
