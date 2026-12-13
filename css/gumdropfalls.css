@@ -42,8 +42,20 @@
 .gdf-glint.g3 { left: 2%; top: 66%; width: 12px; height: 12px; animation-delay: -0.7s; }
 .gdf-glint.g4 { left: 30%; top: 3%; animation-delay: -3.3s; }
 .gdf-glint.g5 { left: 88%; top: 76%; animation-delay: -1.9s; }
-/* the free spins: the valley turns to dusk */
-.gdf-stage.free .gdf-backdrop { filter: hue-rotate(-28deg) saturate(1.25) brightness(0.82); }
+/* The free spins: the valley turns to dusk. It is the same valley rendered again under a blue-violet sky with stars, in cool light, with
+   deeper icing on the hills and lollipops that glow (tools/assets/gumdropfalls-scene.py --only backdrop-night). The dusk picture lies
+   over the day one and fades in; the drifting clouds cool with it. It was a colour filter on the day picture. */
+.gdf-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: image-set(url('../assets/gumdropfalls/backdrop-night-1280.webp') 1x, url('../assets/gumdropfalls/backdrop-night-1920.webp') 1.5x) center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.gdf-stage.free .gdf-backdrop::before { opacity: 1; }
+.gdf-cloud { transition: filter 0.9s ease; }
+.gdf-stage.free .gdf-cloud { filter: hue-rotate(-78deg) saturate(0.8) brightness(0.94); }
 
 /* ---------- the side column: logo, the two options, the free-spins counter, the win log, the play tools ---------- */
 .gdf-side { grid-area: side; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -112,7 +124,8 @@
 .gdf-tools .pm-btn.on { border-color: #fff; background: linear-gradient(180deg, #fff36b, #ffb52e); color: var(--gf-ink); text-shadow: none; box-shadow: 0 3px 0 #b3620a, 0 0 14px rgba(255, 243, 107, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.7); }
 .gdf-tools .pm-btn:active:not(:disabled) { box-shadow: 0 1px 0 #3a1278; }
 .gdf-tools .pm-btn:focus-visible, .gdf-tools .pm-stop:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
-.gdf-tools .pm-note { font-family: var(--body, system-ui, sans-serif); color: #fff; text-shadow: 0 1px 2px rgba(30, 0, 50, 0.9); }
+/* the note under the buttons ("Turbo is on…", a run's summary) sits on the status line's dark pill; it was bare white text on the valley */
+.gdf-tools .pm-note { min-height: 0; padding: 5px 14px; border-radius: 16px; background: rgba(40, 6, 66, 0.8); font-family: var(--body, system-ui, sans-serif); font-weight: 700; line-height: 1.35; color: #fff; text-wrap: balance; }
 .gdf-tools .pm-note:empty { display: none; }
 /* a run in progress: a grape panel with a white rim, AUTO on a sun-yellow tab, and a raspberry Stop like the SPIN button */
 .gdf-tools .pm-status { border: 2px solid rgba(255, 255, 255, 0.9); background: linear-gradient(180deg, rgba(90, 31, 168, 0.96), rgba(48, 12, 104, 0.96)); box-shadow: 0 4px 0 rgba(40, 0, 70, 0.55); font-family: var(--body, system-ui, sans-serif); color: #fff; }
@@ -532,6 +545,7 @@ body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter:
       image-set(url('../assets/gumdropfalls/backdrop-tall-600.webp') 1x, url('../assets/gumdropfalls/backdrop-tall-900.webp') 2x) center bottom / cover no-repeat,
       linear-gradient(180deg, #5a35cf 0%, #9a55e2 42%, #ff8fd0 78%, #ffd0ea 100%);
   }
+  .gdf-backdrop::before { background: image-set(url('../assets/gumdropfalls/backdrop-tall-night-600.webp') 1x, url('../assets/gumdropfalls/backdrop-tall-night-900.webp') 2x) center bottom / cover no-repeat; }
   .gdf-logo-box { grid-area: logo; }
   .gdf-boost-tag { bottom: -15px; padding: 0 7px 1px; font-size: 11px; }
   .gdf-stage.gdf-boost .gdf-logo-box { margin-bottom: 0; translate: 0 -8px; }

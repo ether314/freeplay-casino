@@ -3,7 +3,7 @@
 # gumdropfalls-symbols.py, which this file imports.
 #
 # Run from the repo root (Blender 4.0, apt: blender):
-#   blender -b --python tools/assets/gumdropfalls-scene.py -- <out dir> --font <LilitaOne.ttf> [--only clouds,frame,logo,backdrop,backdrop-tall] [--samples 160] [--percent 100]
+#   blender -b --python tools/assets/gumdropfalls-scene.py -- <out dir> --font <LilitaOne.ttf> [--only clouds,frame,logo,backdrop,backdrop-tall,backdrop-night,backdrop-tall-night] [--samples 160] [--percent 100]
 # The font is the site's own display face (assets/fonts/lilita-one.woff2, OFL). Blender reads TTF, so unpack it once:
 #   python3 -c "from fontTools.ttLib import TTFont; f = TTFont('assets/fonts/lilita-one.woff2'); f.flavor = None; f.save('LilitaOne.ttf')"
 # The PNGs are raw renders. tools/assets/gumdropfalls-finish.py --scene <out dir> outlines the logo and writes the web copies.
@@ -313,7 +313,7 @@ def cloud(rnd, loc, size, mat):
         s.data.materials.append(mat)
 
 
-def spiral_material(name, colors, turns=2.2):
+def spiral_material(name, colors, turns=2.2, emit=0.08):
     """A pinwheel: bands that wind out from the middle of a disc that faces -Y."""
     mat, p, tree = sym.principled(name)
     nodes, links = tree.nodes, tree.links
@@ -356,14 +356,14 @@ def spiral_material(name, colors, turns=2.2):
     p.inputs['Roughness'].default_value = 0.16
     p.inputs['Coat Weight'].default_value = 1.0
     links.new(ramp.outputs['Color'], p.inputs['Emission Color'])
-    p.inputs['Emission Strength'].default_value = 0.08
+    p.inputs['Emission Strength'].default_value = emit
     return mat
 
 
-def lolly_tree(name, loc, height, radius, colors, white):
+def lolly_tree(name, loc, height, radius, colors, white, emit=0.08):
     sym.cylinder(name + 'Stick', radius * 0.09, height, loc=(loc[0], loc[1], loc[2] + height / 2)).data.materials.append(white)
     head = sym.sphere(name + 'Head', radius=1.0, loc=(loc[0], loc[1] - 0.02, loc[2] + height + radius * 0.75), scale=(radius, radius * 0.3, radius), segments=48, rings=24)
-    head.data.materials.append(spiral_material(name + 'Swirl', colors))
+    head.data.materials.append(spiral_material(name + 'Swirl', colors, emit=emit))
 
 
 def candy_cane(name, loc, height, radius, lean, mat_pairs=18):
@@ -391,7 +391,19 @@ def dome(name, loc, scale, colors):
     return body
 
 
-def build_valley(scene, tall):
+# The valley's light. Free spins play at dusk: the same valley under a blue-violet sky with stars, in cool light, with deeper icing on
+# the hills and lollipops that glow. `cool` moves each hill's colour that far towards blue; `frost` lowers where the icing starts.
+DAY = dict(world=(0.72, 0.5, 1.0), world_s=0.42, sun_e=2.3, sun_c=(1.0, 0.93, 0.9), sun_rot=(54, 0, -36),
+           sky=[(0.0, (1.0, 0.62, 0.62)), (0.16, (1.0, 0.36, 0.66)), (0.42, (0.62, 0.16, 0.86)), (0.72, (0.25, 0.08, 0.7)), (1.0, (0.1, 0.03, 0.42))],
+           cloud=(1.0, 0.8, 0.93), cloud_emit=0.32, ground=(0.95, 0.3, 0.66), cool=0.0, frost=0.0, far_emit=0.1, tree_emit=0.08, syrup_emit=0.22, stars=0)
+DUSK = dict(world=(0.34, 0.4, 1.0), world_s=0.5, sun_e=1.6, sun_c=(0.72, 0.82, 1.0), sun_rot=(58, 0, 30),
+            sky=[(0.0, (0.78, 0.62, 1.0)), (0.12, (0.5, 0.42, 1.0)), (0.36, (0.22, 0.18, 0.86)), (0.7, (0.07, 0.05, 0.46)), (1.0, (0.02, 0.015, 0.2))],
+            cloud=(0.74, 0.8, 1.0), cloud_emit=0.3, ground=(0.5, 0.42, 0.98), cool=0.5, frost=-0.2, far_emit=0.16, tree_emit=0.55, syrup_emit=0.5, stars=160)
+
+
+def build_valley(scene, tall, night=False):
+    L = DUSK if night else DAY
+    tone = lambda c: tuple(a + (b - a) * L['cool'] for a, b in zip(c, (0.25, 0.35, 1.0)))
     scene.render.film_transparent = False
     scene.render.resolution_x, scene.render.resolution_y = (900, 1600) if tall else (1920, 1080)
     scene.render.image_settings.color_mode = 'RGB'
@@ -410,20 +422,28 @@ def build_valley(scene, tall):
     cam.data.clip_end = 400
     sky_top = 62.0 if tall else 27.0
     world = scene.world.node_tree.nodes['Background']
-    world.inputs['Color'].default_value = (0.72, 0.5, 1.0, 1.0)
-    world.inputs['Strength'].default_value = 0.42
+    world.inputs['Color'].default_value = (*L['world'], 1.0)
+    world.inputs['Strength'].default_value = L['world_s']
     sun = bpy.data.lights.new('Sun', 'SUN')
-    sun.energy = 2.3
+    sun.energy = L['sun_e']
     sun.angle = math.radians(10)
-    sun.color = (1.0, 0.93, 0.9)
+    sun.color = L['sun_c']
     sun_obj = sym.link(bpy.data.objects.new('Sun', sun))
-    sun_obj.rotation_euler = (math.radians(54), 0.0, math.radians(-36))
+    sun_obj.rotation_euler = tuple(math.radians(a) for a in L['sun_rot'])
 
     rnd = random.Random(20261213)
-    # the sky: a wall far behind everything, lit from within, peach at the ground and deep violet at the top of the view
-    sky = sky_material([(0.0, (1.0, 0.62, 0.62)), (0.16, (1.0, 0.36, 0.66)), (0.42, (0.62, 0.16, 0.86)), (0.72, (0.25, 0.08, 0.7)), (1.0, (0.1, 0.03, 0.42))], lo=0.0, hi=sky_top)
+    # the sky: a wall far behind everything, lit from within, peach at the ground and deep violet at the top of the view (by day)
+    sky = sky_material(L['sky'], lo=0.0, hi=sky_top)
     plane('Sky', 500.0, 300.0, (0.0, 90.0, 100.0), (PI / 2, 0.0, 0.0), sky)
-    cloud_mat = soft('CloudMat', (1.0, 0.8, 0.93), rough=0.9, emit=0.32)
+    if L['stars']:
+        # stars just in front of the sky wall; their own random stream, so the valley is laid out exactly as by day
+        star_rnd = random.Random(20261214)
+        star_mat = emission('StarMat', (1.0, 0.96, 0.86), 7.0)[0]
+        mid, half, top = (-3.0, 27.0, 76.0) if tall else (0.0, 43.0, 28.0)
+        for i in range(L['stars'] * (2 if tall else 1)):
+            star = sym.sphere(f'Star{i}', radius=star_rnd.uniform(0.045, 0.12) * (star_rnd.random() < 0.12 and 1.7 or 1.0), loc=(mid + star_rnd.uniform(-half, half), 88.0, star_rnd.uniform(8.5, top)), segments=8, rings=4)
+            star.data.materials.append(star_mat)
+    cloud_mat = soft('CloudMat', L['cloud'], rough=0.9, emit=L['cloud_emit'])
     spots = [((-17.0, 60.0, 12.5), 4.6), ((7.0, 66.0, 17.0), 5.6), ((22.0, 58.0, 11.5), 4.2), ((-31.0, 70.0, 18.5), 6.0), ((-3.0, 56.0, 9.0), 3.0), ((33.0, 72.0, 20.0), 5.4)]
     if tall:
         spots += [((-12.0, 64.0, 30.0), 5.5), ((4.0, 62.0, 40.0), 5.0), ((-6.0, 68.0, 50.0), 6.0), ((6.0, 60.0, 24.0), 3.6)]
@@ -431,20 +451,20 @@ def build_valley(scene, tall):
         cloud(rnd, loc, size, cloud_mat)
 
     # the ground and the hills, far to near: each nearer row is more saturated
-    ground = soft('Ground', (0.95, 0.3, 0.66), rough=0.58, coat=0.12)
+    ground = soft('Ground', L['ground'], rough=0.58, coat=0.12)
     plane('GroundPlane', 500.0, 240.0, (0.0, 40.0, 0.0), (0.0, 0.0, 0.0), ground)
     white = (1.0, 0.93, 0.97)
-    hill('FarA', (-27.0, 50.0, -3.0), (17.0, 9.0, 11.5), (0.5, 0.3, 0.92), (0.9, 0.78, 1.0), frost=0.9, emit=0.1)
-    hill('FarB', (5.0, 54.0, -3.0), (20.0, 9.0, 13.5), (0.72, 0.3, 0.9), (0.95, 0.78, 1.0), frost=0.9, emit=0.1)
-    hill('FarC', (31.0, 48.0, -3.0), (15.0, 9.0, 10.0), (0.4, 0.34, 0.95), (0.88, 0.8, 1.0), frost=0.88, emit=0.1)
-    hill('MidA', (-16.5, 28.0, -2.0), (7.5, 5.0, 7.0), (0.95, 0.3, 0.62), white, frost=0.86)
-    hill('MidB', (12.5, 28.0, -2.0), (10.0, 6.0, 6.6), (0.1, 0.72, 0.6), white, frost=0.84)
-    hill('MidC', (-1.0, 34.0, -2.0), (7.5, 5.0, 5.6), (0.2, 0.55, 1.0), white, frost=0.85)
-    hill('NearB', (9.5, 14.0, -1.4), (4.6, 3.4, 3.2), (0.5, 0.28, 1.0), white, frost=0.86)
+    hill('FarA', (-27.0, 50.0, -3.0), (17.0, 9.0, 11.5), tone((0.5, 0.3, 0.92)), (0.9, 0.78, 1.0), frost=0.9 + L['frost'], emit=L['far_emit'])
+    hill('FarB', (5.0, 54.0, -3.0), (20.0, 9.0, 13.5), tone((0.72, 0.3, 0.9)), (0.95, 0.78, 1.0), frost=0.9 + L['frost'], emit=L['far_emit'])
+    hill('FarC', (31.0, 48.0, -3.0), (15.0, 9.0, 10.0), tone((0.4, 0.34, 0.95)), (0.88, 0.8, 1.0), frost=0.88 + L['frost'], emit=L['far_emit'])
+    hill('MidA', (-16.5, 28.0, -2.0), (7.5, 5.0, 7.0), tone((0.95, 0.3, 0.62)), white, frost=0.86 + L['frost'])
+    hill('MidB', (12.5, 28.0, -2.0), (10.0, 6.0, 6.6), tone((0.1, 0.72, 0.6)), white, frost=0.84 + L['frost'])
+    hill('MidC', (-1.0, 34.0, -2.0), (7.5, 5.0, 5.6), tone((0.2, 0.55, 1.0)), white, frost=0.85 + L['frost'])
+    hill('NearB', (9.5, 14.0, -1.4), (4.6, 3.4, 3.2), tone((0.5, 0.28, 1.0)), white, frost=0.86 + L['frost'])
 
     # Gumdrop Falls itself: a tall mint hill, pink syrup pouring down its face into a pool
-    hill('Cliff', (-8.6, 19.0, -1.0), (3.9, 3.2, 7.6), (0.08, 0.72, 0.56), white, frost=0.93)
-    syrup = sym.ramp_material('Syrup', [(0.0, (1.0, 0.16, 0.5)), (0.5, (1.0, 0.05, 0.42)), (1.0, (1.0, 0.45, 0.72))], axis='Z', lo=-0.5, hi=0.5, rough=0.08, coat=1.0, emit=0.22, bump=(5.0, 0.5))
+    hill('Cliff', (-8.6, 19.0, -1.0), (3.9, 3.2, 7.6), tone((0.08, 0.72, 0.56)), white, frost=0.93 + L['frost'])
+    syrup = sym.ramp_material('Syrup', [(0.0, (1.0, 0.16, 0.5)), (0.5, (1.0, 0.05, 0.42)), (1.0, (1.0, 0.45, 0.72))], axis='Z', lo=-0.5, hi=0.5, rough=0.08, coat=1.0, emit=L['syrup_emit'], bump=(5.0, 0.5))
     fall = sym.sphere('Fall', radius=1.0, loc=(-8.6, 16.25, 2.7), scale=(1.25, 0.9, 3.9), segments=32, rings=24)
     fall.data.materials.append(syrup)
     pool = sym.sphere('Pool', radius=1.0, loc=(-8.4, 13.6, -0.06), scale=(3.8, 2.4, 0.16), segments=48, rings=16)
@@ -458,7 +478,7 @@ def build_valley(scene, tall):
     stick = soft('Stick', (1.0, 0.95, 0.92), rough=0.4)
     swirls = [[(1.0, 0.05, 0.4), (1.0, 0.95, 0.97)], [(0.0, 0.55, 1.0), (1.0, 0.95, 0.97), (1.0, 0.75, 0.0), (1.0, 0.95, 0.97)], [(0.42, 0.1, 1.0), (1.0, 0.5, 0.8)], [(1.0, 0.36, 0.0), (1.0, 0.9, 0.3)]]
     for i, (x, y, hgt, r) in enumerate([(-4.2, 9.0, 3.0, 1.0), (6.6, 8.5, 3.6, 1.15), (-12.6, 12.5, 2.6, 0.85), (4.2, 14.0, 2.2, 0.75), (11.8, 11.0, 3.0, 0.95), (-14.6, 9.0, 3.4, 1.05), (1.8, 20.0, 2.6, 0.9), (-2.4, 23.0, 2.2, 0.8)]):
-        lolly_tree(f'Tree{i}', (x, y, 0.0), hgt, r, swirls[i % len(swirls)], stick)
+        lolly_tree(f'Tree{i}', (x, y, 0.0), hgt, r, swirls[i % len(swirls)], stick, emit=L['tree_emit'])
     for i, (x, y, hgt, lean) in enumerate([(-5.9, 6.8, 2.6, 0.12), (8.5, 6.0, 2.9, -0.14), (14.2, 9.0, 2.4, -0.1), (-11.2, 7.6, 2.2, 0.1)]):
         cane = candy_cane(f'Cane{i}', (x, y, 0.0), hgt, 0.2, lean)
         if x > 0:
@@ -505,6 +525,8 @@ TARGETS = {
     'logo': render_logo,
     'backdrop': lambda scene: build_valley(scene, False),
     'backdrop-tall': lambda scene: build_valley(scene, True),
+    'backdrop-night': lambda scene: build_valley(scene, False, night=True),
+    'backdrop-tall-night': lambda scene: build_valley(scene, True, night=True),
 }
 
 if __name__ == '__main__':

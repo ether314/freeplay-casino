@@ -9,7 +9,8 @@
 # The scenery (tools/assets/gumdropfalls-scene.py: frame, logo, backdrop, backdrop-tall) has its own pass:
 #   python3 tools/assets/gumdropfalls-finish.py --scene <raw scene dir> [out dir = assets/gumdropfalls]
 # It writes frame-1560.webp, logo-1120.webp and logo-560.webp (outlined like a sticker), backdrop-1920.webp and backdrop-1280.webp,
-# backdrop-tall-900.webp and backdrop-tall-600.webp. The backdrops get a light blur: they sit behind the game, and the renders are not denoised.
+# backdrop-tall-900.webp and backdrop-tall-600.webp, and the same four with -night- in the name (the valley at dusk, for the free spins).
+# The backdrops get a light blur: they sit behind the game, and the renders are not denoised. A picture whose render is not in the raw dir is skipped.
 # If the raw dir holds clouds.png (two clouds side by side on a clear film), it also writes cloud-a.webp and cloud-b.webp, the drifting clouds.
 # If it holds coin-0.png to coin-7.png (tools/assets/gumdropfalls-coin.py), it also writes coin-spin-1024.webp, the win fountain's coin.
 import os
@@ -101,34 +102,36 @@ def resized(im, w):
 
 def scene():
     os.makedirs(OUT, exist_ok=True)
-    # the frame: deeper colour, a thin dark rim so the white stripes hold against a pale backdrop
-    frame = deepen(Image.open(os.path.join(SCENE, 'frame.png')).convert('RGBA'), 1.35, 1.1)
-    a = frame.getchannel('A')
-    rim = layer(frame.size, (120, 10, 78), grown(a, 2.4, gain=5.0, floor=40).point(lambda v: int(v * 0.85)))
-    frame = Image.alpha_composite(rim, frame)
-    frame.save(os.path.join(OUT, 'frame-1560.webp'), 'WEBP', quality=90, method=6, alpha_quality=100)
-    print('frame', frame.size)
+    if os.path.exists(os.path.join(SCENE, 'frame.png')):
+        # the frame: deeper colour, a thin dark rim so the white stripes hold against a pale backdrop
+        frame = deepen(Image.open(os.path.join(SCENE, 'frame.png')).convert('RGBA'), 1.35, 1.1)
+        a = frame.getchannel('A')
+        rim = layer(frame.size, (120, 10, 78), grown(a, 2.4, gain=5.0, floor=40).point(lambda v: int(v * 0.85)))
+        frame = Image.alpha_composite(rim, frame)
+        frame.save(os.path.join(OUT, 'frame-1560.webp'), 'WEBP', quality=90, method=6, alpha_quality=100)
+        print('frame', frame.size)
 
-    # the logo: trimmed, then a dark plum outline, a white outline around that, and a soft shadow: a sticker
-    logo = deepen(Image.open(os.path.join(SCENE, 'logo.png')).convert('RGBA'), 1.4, 1.12)
-    logo = logo.crop(logo.getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox())
-    W, H = 1120, 600
-    pad = 44  # room for the outlines and the shadow
-    k = min((W - 2 * pad) / logo.width, (H - 2 * pad) / logo.height)
-    logo = logo.convert('RGBa').resize((round(logo.width * k), round(logo.height * k)), Image.LANCZOS).convert('RGBA')
-    canvas = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    canvas.paste(logo, ((W - logo.width) // 2, (H - logo.height) // 2 - 6))
-    a = canvas.getchannel('A')
-    dark = grown(a, 7)
-    white = grown(dark, 7)
-    shadow = ImageChops.offset(white, 0, 12).filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.5))
-    out = layer((W, H), (38, 0, 78), shadow)
-    out = Image.alpha_composite(out, layer((W, H), (255, 255, 255), white))
-    out = Image.alpha_composite(out, layer((W, H), (88, 8, 96), dark))
-    out = Image.alpha_composite(out, canvas)
-    out.save(os.path.join(OUT, 'logo-1120.webp'), 'WEBP', quality=92, method=6, alpha_quality=100)
-    resized(out, 560).save(os.path.join(OUT, 'logo-560.webp'), 'WEBP', quality=92, method=6, alpha_quality=100)
-    print('logo', out.size)
+    if os.path.exists(os.path.join(SCENE, 'logo.png')):
+        # the logo: trimmed, then a dark plum outline, a white outline around that, and a soft shadow: a sticker
+        logo = deepen(Image.open(os.path.join(SCENE, 'logo.png')).convert('RGBA'), 1.4, 1.12)
+        logo = logo.crop(logo.getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox())
+        W, H = 1120, 600
+        pad = 44  # room for the outlines and the shadow
+        k = min((W - 2 * pad) / logo.width, (H - 2 * pad) / logo.height)
+        logo = logo.convert('RGBa').resize((round(logo.width * k), round(logo.height * k)), Image.LANCZOS).convert('RGBA')
+        canvas = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        canvas.paste(logo, ((W - logo.width) // 2, (H - logo.height) // 2 - 6))
+        a = canvas.getchannel('A')
+        dark = grown(a, 7)
+        white = grown(dark, 7)
+        shadow = ImageChops.offset(white, 0, 12).filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.5))
+        out = layer((W, H), (38, 0, 78), shadow)
+        out = Image.alpha_composite(out, layer((W, H), (255, 255, 255), white))
+        out = Image.alpha_composite(out, layer((W, H), (88, 8, 96), dark))
+        out = Image.alpha_composite(out, canvas)
+        out.save(os.path.join(OUT, 'logo-1120.webp'), 'WEBP', quality=92, method=6, alpha_quality=100)
+        resized(out, 560).save(os.path.join(OUT, 'logo-560.webp'), 'WEBP', quality=92, method=6, alpha_quality=100)
+        print('logo', out.size)
 
     # the drifting clouds: the render holds two; each is cut out, softened like the backdrop and saved 440 px wide
     clouds = os.path.join(SCENE, 'clouds.png')
@@ -157,7 +160,10 @@ def scene():
         print('coin', strip.size)
 
     # the backdrops: a little more colour, and a light blur that takes the render's grain
-    for name, widths in (('backdrop', (1920, 1280)), ('backdrop-tall', (900, 600))):
+    # (backdrop-night and backdrop-tall-night are the valley at dusk, behind the free spins)
+    for name, widths in (('backdrop', (1920, 1280)), ('backdrop-tall', (900, 600)), ('backdrop-night', (1920, 1280)), ('backdrop-tall-night', (900, 600))):
+        if not os.path.exists(os.path.join(SCENE, name + '.png')):
+            continue
         im = deepen(Image.open(os.path.join(SCENE, name + '.png')).convert('RGB'), 1.18, 1.04).filter(ImageFilter.GaussianBlur(1.1))
         for w in widths:
             resized(im, w).save(os.path.join(OUT, f'{name}-{w}.webp'), 'WEBP', quality=84, method=6)

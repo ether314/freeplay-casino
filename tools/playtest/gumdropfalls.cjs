@@ -1,6 +1,7 @@
 // Plays Gumdrop Falls in a headless browser and checks the money and the show.
 //   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
+//      The valley's dusk picture must have faded in for the free spins (and its files must load) and out again after them.
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
 //      Between them, Auto spins: the site's Turbo and Auto controls and the Auto spins dialog wear the game's candy style, the card fits
 //      a 390 by 844 screen without scrolling with every control 44 px or more, a short run's rounds add up and end on Stop, and the
@@ -127,6 +128,15 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       window.__gdfSeen = {};
       const marks = { spins: '.gdf-spins:not([hidden])', intro: '.gdf-overlay.intro:not([hidden])', extra: '.gdf-overlay.extra:not([hidden])', big: '.gdf-overlay.big:not([hidden])', boom: '.gdf-bomb.boom', fly: '.gdf-fly', winning: '.gdf-stage.winning', log: '.gdf-log-row', float: '.gdf-float', win: '.gdf-sym.win' };
       setInterval(() => { for (const [k, sel] of Object.entries(marks)) if (!window.__gdfSeen[k] && document.querySelector(sel)) window.__gdfSeen[k] = performance.now(); }, 40);
+      // the dusk backdrop: how far the night picture has faded in while the free spins play, and which picture it is
+      window.__gdfDusk = { top: 0, image: '' };
+      setInterval(() => {
+        const backdrop = document.querySelector('.gdf-stage.free .gdf-backdrop');
+        if (!backdrop) return;
+        const cs = getComputedStyle(backdrop, '::before');
+        window.__gdfDusk.top = Math.max(window.__gdfDusk.top, +cs.opacity || 0);
+        window.__gdfDusk.image = cs.backgroundImage;
+      }, 200);
     });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(e.message));
@@ -276,6 +286,20 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     for (const k of ['spins', 'intro', 'extra', 'big', 'boom', 'winning', 'float', 'win']) check(!!seen[k], `the bought round never showed: ${k}`);
     if (MOTION) check(!!seen.fly, 'no bomb multiplier flew to the banner');
     check(await page.evaluate(() => document.querySelector('.gdf-spins').hidden && !document.querySelector('.gdf-options').hidden && document.querySelector('.gdf-overlay').hidden), 'the screen did not return to the paid game after the free spins');
+    // the free spins play at dusk: the night picture of the valley fades in over the day one, and out again afterwards
+    {
+      const dusk = await page.evaluate(async () => {
+        const d = window.__gdfDusk, urls = [...d.image.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]), ok = [];
+        for (const u of urls) ok.push((await fetch(u)).ok);
+        return { top: d.top, files: urls.map((u) => u.split('/').pop()), ok };
+      });
+      check(dusk.top >= 0.99, `the dusk backdrop only reached opacity ${dusk.top} during the free spins`);
+      check(dusk.files.length > 0 && dusk.files.every((f) => /night/.test(f)) && dusk.ok.every(Boolean), `the dusk backdrop's pictures are ${dusk.files.join(', ') || 'missing'} (loaded: ${dusk.ok.join(', ')})`);
+      await page.waitForTimeout(1100);
+      const left = await page.evaluate(() => +getComputedStyle(document.querySelector('.gdf-backdrop'), '::before').opacity);
+      check(left <= 0.01, `the dusk backdrop is still at opacity ${left} after the free spins`);
+      if (dusk.top >= 0.99 && left <= 0.01) console.log(`dusk backdrop: ${dusk.files.join(', ')} faded in for the free spins and out after them`);
+    }
     await shoot('after-round');
     const clouds1 = await cloudsAt();
     const fuse = await page.evaluate(() => window.__gdfFuse);
