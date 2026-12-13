@@ -12,6 +12,7 @@
 - The sweets fall the way they do in the reference: at a steady speed, one after another so each column piles up from the bottom, with a small dip and spring on landing. A new grid follows the old one across the screen, column by column.
 - A candy bomb goes off like the reference's: a white starburst, a puff of pink confetti, and its number grows and flies straight to the win bar, where the amount and the multiplier slide together into the product. Fixed: the first bomb's number used to fly to the corner of the page.
 - The win screen opens the way the reference's does: the plaque first, already counting, then the word grows above it and three stars pop in quick succession. Fixed: each star used to flash as a flat yellow block before its picture appeared.
+- Free spins keep the reference's rhythm: a grid that pays nothing now rests a little under a second before the next one falls (it used to hurry on after 0.6 s).
 
 ## Games lane: new game Dice Order and Dice Order Boost
 

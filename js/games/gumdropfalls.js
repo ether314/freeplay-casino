@@ -434,9 +434,9 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     let cascade = 0; // hundredths of the bet
     for (let n = 0; n < rec.steps.length; n++) {
       const step = rec.steps[n];
-      // with the 130 ms a landing takes to settle and the short pause after it, a win lights about 0.26 s after the grid lands
-      // (the reference clip: about 0.25 s; tools/playtest/gumdropfalls.cjs --motion measures it)
-      await pause(90);
+      // with the time a landing takes to settle and the pause after it, a win lights about 0.34 s after the grid lands (the reference
+      // clip at 30 fps: 0.33 s after a refill, 0.40 s after a fresh grid; tools/playtest/gumdropfalls.cjs --motion measures it)
+      await pause(150);
       cascade += step.stepWin;
       showBanner(true);
       countUp(bannerAmount, units(cascade), 480 * speed());
@@ -737,7 +737,9 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
             await card([h('div', { class: 'gdf-card-num', text: `+${rec.added}` }), h('div', { class: 'gdf-card-title', text: 'FREE SPINS' })], { hold: 1500, cls: 'extra' });
           }
           if (rec.capped) break;
-          await pause(spinPaid > 0 ? 260 : 420);
+          // the rest before the next free spin: the reference clip holds a grid that paid nothing for about 0.86 s after its last landing,
+          // and a grid that paid for about 0.82 s after its last refill lands
+          await pause(spinPaid > 0 ? 260 : 670);
         }
         // the end of the free spins: the round's total
         showBanner(false);

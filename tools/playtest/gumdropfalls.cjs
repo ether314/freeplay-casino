@@ -146,7 +146,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     else check(clouds0.every((x) => x === null) && clouds1.every((x) => x === null), 'the clouds are drawn under reduced motion');
     if (MOTION) {
       // The pace of the show at full speed, against what was measured in the owner's reference clip (docs/lanes/art.md): a win waits
-      // about 0.25 s after the grid lands, counts for about 0.6 s, its symbols burst for about 0.3 s before the refill falls, and a
+      // about 0.35 s after the grid lands (0.33 s after a refill and 0.40 s after a fresh grid at 30 fps; 0.25 s was a 15 fps reading), counts for about 0.6 s, its symbols burst for about 0.3 s before the refill falls, and a
       // bomb's number grows in place for about 0.25 s, takes about 0.43 s to fly to the win bar (0.3 s until 2026-12-13, when a close
       // crop of the clip at 30 fps showed the flight easing in and out from 39.77 to 40.20 s), and the product follows 0.8 s later. Each is the median over the bought round, from the times the
       // screen asked for its sounds and added its symbols. A median outside the band fails: the show has drifted from the clip.
@@ -154,7 +154,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       if (LOG) fs.writeFileSync(LOG, JSON.stringify(log.map((x) => ({ name: x.name, t: Math.round(x.t) }))));
       const median = (a) => (a.length ? a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN);
       const after = (t, name) => log.find((x) => x.name === name && x.t > t);
-      const wait = [], count = [], burst = [], flight = [], change = [], pile = [], fuse = [], product = [];
+      const wait = [], count = [], burst = [], flight = [], change = [], pile = [], fuse = [], product = [], deadRest = [], winRest = [];
       log.forEach((e, i) => {
         if (e.name === 'gfwin') {
           const land = log.slice(0, i).reverse().find((x) => x.name === 'gfdrop');
@@ -178,9 +178,19 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
           const drops = [];
           for (let k = i + 1; k < log.length && drops.length < 6 && log[k].name !== 'gfwin' && log[k].name !== 'gfwhoosh'; k++) if (log[k].name === 'gfdrop') drops.push(log[k].t);
           if (drops.length === 6) { change.push(drops[5] - e.t); pile.push(drops[5] - drops[0]); }
+          // the rest before this fall: from the last landing of the spin before it. A spin that paid nothing is a dead rest, one that
+          // only paid cascades is a win rest; a spin with a bomb, a card or a win screen in it is not counted
+          let from = i - 1;
+          while (from >= 0 && log[from].name !== 'gfwhoosh') from--;
+          if (from >= 0) {
+            const spin = log.slice(from + 1, i);
+            const lastDrop = spin.slice().reverse().find((x) => x.name === 'gfdrop');
+            const plain = spin.every((x) => ['gfdrop', 'gflolly', 'gfbombland', 'gfwin', 'gfpop'].includes(x.name));
+            if (lastDrop && plain) (spin.some((x) => x.name === 'gfwin') ? winRest : deadRest).push(e.t - lastDrop.t);
+          }
         }
       });
-      const paces = [['wait before a win', wait, 250, 150, 480], ['win count', count, 600, 480, 760], ['burst before the refill', burst, 300, 230, 430], ['bomb off to its number leaving', fuse, 250, 180, 340], ['multiplier flight', flight, 430, 330, 530], ['last multiplier landed to the product', product, 800, 650, 950], ['a change of grid, first fall to last landing', change, 1500, 1300, 1700], ['first column landed to last', pile, 330, 250, 420]];
+      const paces = [['wait before a win', wait, 350, 230, 480], ['win count', count, 600, 480, 760], ['burst before the refill', burst, 300, 230, 430], ['bomb off to its number leaving', fuse, 250, 180, 340], ['multiplier flight', flight, 430, 330, 530], ['last multiplier landed to the product', product, 800, 650, 950], ['a change of grid, first fall to last landing', change, 1500, 1300, 1700], ['first column landed to last', pile, 330, 250, 420], ['rest after a free spin that paid nothing', deadRest, 860, 700, 1020], ['rest after a free spin that paid', winRest, 820, 660, 980]];
       console.log('pace at full speed, median ms (the clip): ' + paces.map(([name, a, clip]) => `${name} ${Math.round(median(a))} (${clip}, ${a.length} seen)`).join('; '));
       for (const [name, a, , lo, hi] of paces) check(a.length > 0 && median(a) >= lo && median(a) <= hi, `pace: ${name} is ${Math.round(median(a))} ms over ${a.length} samples, outside ${lo} to ${hi}`);
     }
