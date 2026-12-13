@@ -2,7 +2,8 @@
 //   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
-//   Before the bought round it opens the Buy free spins dialog: the candy card fits the screen without scrolling, both buttons sit inside
+//   Before the bought round it opens the Buy card at the opening bet, which the opening balance cannot cover (the card must offer the bet
+//   that fits, not the purchase), then the Buy free spins dialog at the lowest bet: the candy card fits the screen without scrolling, both buttons sit inside
 //   it on one row, and Escape closes it without a round and puts focus back on the Buy button.
 // It exits 1 on any failure or page error. About 40 seconds (the rounds run under reduced motion).
 //   With --motion it also measures the pace of the show (wait, count, burst, multiplier flight) against the reference clip's, over two
@@ -160,6 +161,31 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     const money = (units) => '₿' + (units / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     // ---- 1. the bought round ----
+    // First, at the bet the screen opens on (B5.00), the new player's B100.00 does not cover the free spins (B500.00): the card says so,
+    // offers no purchase, and its button sets the highest bet whose free spins the balance covers (B1.00), without playing a round.
+    {
+      const coin = () => page.evaluate(() => document.querySelector('.pill.coin')?.textContent ?? '');
+      const bal0 = await coin();
+      await page.click('.gdf-buy');
+      await page.waitForSelector('.modal', { timeout: 5000 }).catch(() => {});
+      const d = await page.evaluate(() => {
+        const m = document.querySelector('.modal');
+        if (!m) return null;
+        return { short: !!m.querySelector('.gdf-buy-body.short'), text: m.textContent, labels: [...m.querySelectorAll('.modal-actions button')].map((x) => x.textContent.trim()) };
+      });
+      if (check(!!d, 'the Buy card did not open at the opening bet')) {
+        check(d.short && !d.labels.some((x) => /^Buy for /.test(x)), `with B100.00 and a B500.00 price the Buy card still offers the purchase (${d.labels.join(', ')})`);
+        check(d.text.includes(`You have ${money(10000)}`) && d.text.includes(money(50000)), 'the out-of-reach Buy card does not show the price and the balance');
+        check(d.labels[0] === `Set bet to ${money(MIN_BET)}`, `the out-of-reach Buy card's button is "${d.labels[0]}", not "Set bet to ${money(MIN_BET)}"`);
+        await page.click('.modal .modal-actions .btn-primary');
+        await page.waitForSelector('.modal', { state: 'detached', timeout: 3000 }).catch(() => {});
+        const a = await page.evaluate(() => ({ open: !!document.querySelector('.modal'), bet: document.querySelector('.gdf-bet-val').textContent, price: document.querySelector('.gdf-buy-price').textContent, line: document.querySelector('.gdf-line').textContent }));
+        check(!a.open && a.bet === money(MIN_BET) && a.price === money(MIN_BET * 100), `the card's button left the bet at ${a.bet} and the price at ${a.price}`);
+        check((await rounds()).length === 0 && (await coin()) === bal0, 'the out-of-reach Buy card played a round or moved the balance');
+        if (!d.short || a.bet !== money(MIN_BET)) console.log('out-of-reach card: ' + JSON.stringify({ d, a }));
+        else console.log(`out-of-reach buy card: ${money(50000)} against ${money(10000)} offers "${d.labels[0]}", which sets the bet and plays nothing`);
+      }
+    }
     await lowest();
     check((await page.evaluate(() => document.querySelector('.gdf-buy-price').textContent)) === money(MIN_BET * 100), 'the buy price is not 100 times the lowest bet');
     await page.click('.gdf-buy');

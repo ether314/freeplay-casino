@@ -351,6 +351,15 @@
 .modal.gdf-modal .btn-subtle:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 rgba(26, 0, 58, 0.55); }
 .modal.gdf-modal .btn:hover:not(:disabled) { filter: brightness(1.08); }
 .modal.gdf-modal .btn:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
+/* The balance does not cover the price: the lollipops lose their color and the price turns pale, so the card reads "out of reach" */
+.gdf-buy-body.short .gdf-buy-lollies { filter: saturate(0.2) brightness(0.86); }
+.gdf-buy-body.short .gdf-buy-cost strong { color: #ffc2dd; }
+/* a lone button (no bet's free spins are within reach): the site puts it beside the title (css/app.css, UI-1773-1); in this card it
+   goes under the text. :not(.wide) leaves the Paytable's title row alone. */
+.modal.gdf-modal:not(.wide):has(> .modal-actions > .btn:only-child) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.modal.gdf-modal:not(.wide):has(> .modal-actions > .btn:only-child) > h2 { flex: 0 0 auto; margin: 0 0 2px; }
+.modal.gdf-modal:not(.wide):has(> .modal-actions > .btn:only-child) > .modal-body { order: 2; flex: 0 0 auto; margin-top: 0; }
+.modal.gdf-modal:not(.wide):has(> .modal-actions > .btn:only-child) > .modal-actions { order: 3; margin: 18px 0 0; }
 /* The Paytable in the same card: wider and left-aligned, the title beside its Close button, the table and the two special symbols on
    dark candy panels (the amounts are sun yellow on the panel, not on the lighter top of the card, for their contrast). */
 .modal.wide.gdf-modal { width: min(640px, 100%); text-align: left; }
