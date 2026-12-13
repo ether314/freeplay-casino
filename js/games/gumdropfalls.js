@@ -856,7 +856,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     const rows = M.SYMBOLS.map((_, s) => h('tr', {}, h('td', {}, symImg(s, '44px')), h('td', { text: M.LABELS[s] }), ...model.pays[s].map((p) => h('td', { text: money(p) }))));
     modal({
       title: `${title} paytable`,
-      className: 'wide',
+      className: 'wide gdf-modal', // the same candy card as the Buy dialog (css/gumdropfalls.css)
       body: h(
         'div',
         { class: 'paytable gdf-paytable' },

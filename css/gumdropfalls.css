@@ -351,6 +351,34 @@
 .modal.gdf-modal .btn-subtle:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 rgba(26, 0, 58, 0.55); }
 .modal.gdf-modal .btn:hover:not(:disabled) { filter: brightness(1.08); }
 .modal.gdf-modal .btn:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
+/* The Paytable in the same card: wider and left-aligned, the title beside its Close button, the table and the two special symbols on
+   dark candy panels (the amounts are sun yellow on the panel, not on the lighter top of the card, for their contrast). */
+.modal.wide.gdf-modal { width: min(640px, 100%); text-align: left; }
+/* :has() lifts this over the site's rule for a dialog with one button (css/app.css, UI-1773-1), which sets the title's flex-basis to auto */
+.modal.wide.gdf-modal:has(.gdf-paytable) > h2 { flex: 1 1 0; font-size: 27px; line-height: 1.05; letter-spacing: 0.03em; color: #fff; -webkit-text-stroke: 6px var(--gf-ink); paint-order: stroke fill; text-shadow: 0 3px 0 #23043a; }
+.modal.gdf-modal .gdf-paytable table { border-collapse: separate; border-spacing: 0; overflow: hidden; margin-bottom: 14px; border-radius: 18px; background: rgba(26, 0, 58, 0.55); box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.22); font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; }
+.modal.gdf-modal .gdf-paytable tr { border-bottom: 0; }
+.modal.gdf-modal .gdf-paytable tbody tr:nth-child(odd) { background: rgba(255, 255, 255, 0.08); }
+.modal.gdf-modal .gdf-paytable th { padding-top: 8px; padding-bottom: 6px; color: #ffe3f3; font-weight: 400; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+.modal.gdf-modal .gdf-paytable td { color: var(--gf-sun); font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.modal.gdf-modal .gdf-paytable td:nth-child(2) { color: #fff; }
+.modal.gdf-modal .gdf-paytable th:last-child, .modal.gdf-modal .gdf-paytable td:last-child { padding-right: 14px; }
+.modal.gdf-modal .gdf-paytable td:first-child { padding-left: 12px; }
+.modal.gdf-modal .gdf-paytable p.muted { color: #fff; font-family: var(--body, system-ui, sans-serif); font-size: 15px; font-weight: 600; line-height: 1.45; }
+.modal.gdf-modal .gdf-paytable .gdf-pt-special { padding: 9px 14px; border-radius: 16px; background: rgba(26, 0, 58, 0.42); }
+.modal.gdf-modal .gdf-paytable .honest { margin-top: 0; }
+@media (max-width: 480px) {
+  .modal.wide.gdf-modal { padding: 16px 12px 20px; }
+  .modal.wide.gdf-modal:has(.gdf-paytable) > h2 { font-size: 22px; -webkit-text-stroke-width: 5px; }
+  .modal.gdf-modal .gdf-paytable p.muted { font-size: 14.5px; }
+  .modal.gdf-modal .gdf-paytable th:last-child, .modal.gdf-modal .gdf-paytable td:last-child { padding-right: 10px; }
+  .modal.gdf-modal .gdf-paytable td:first-child { padding-left: 8px; }
+}
+@media (max-width: 360px) {
+  .modal.wide.gdf-modal { padding: 14px 7px 18px; }
+  .modal.wide.gdf-modal:has(.gdf-paytable) > h2 { font-size: 19px; }
+  .modal.gdf-modal .gdf-paytable td:nth-child(2) { padding-left: 10px; }
+}
 /* a phone: both buttons share one row (Buy takes the wider share), so the card stays short enough for a 568 px screen */
 @media (max-width: 480px) {
   .modal.gdf-modal .modal-actions { flex-wrap: nowrap; gap: 10px; }

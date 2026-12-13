@@ -18,6 +18,7 @@
 - The tips in the banner over the grid now cross over as they change. The banner used to be empty for a moment between two tips.
 - During a win screen, the WIN meter under the grid counts up in step with the plaque, as the reference's does. It used to jump to the total while the plaque was still counting.
 - Buy free spins now asks in the game's own style: a grape candy card with four lollipops, "10 FREE SPINS", the price, the same plain note about what a bought round pays back, and a yellow Buy button. It used to be the site's dark-and-gold dialog.
+- The Paytable opens in the same candy card: the amounts on a dark striped panel, the lollipop and bomb rules each on their own panel.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 
