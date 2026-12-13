@@ -1,0 +1,151 @@
+// Plays Gumdrop Falls in a headless browser and checks the money and the show.
+//   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
+//      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
+//   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
+// It exits 1 on any failure or page error. About 40 seconds (the rounds run under reduced motion).
+// Usage: node tools/playtest/gumdropfalls.cjs [--width 390 --height 844] [--motion] [--video DIR] [--shots DIR] [--seed N]
+//   --motion   plays the seeded bought round at full speed with the animations on (about a minute longer)
+//   --video    records the page to DIR (with --motion, this is the film to check the movement against)
+//   --shots    with --motion: writes a screenshot of each stage of the show to DIR (cascade, bomb, win screen ...)
+//   --seed     plays this seed for the bought round, not the first one that has bombs, extra spins and a win of 150x to 600x
+const http = require('http'), fs = require('fs'), path = require('path'), url = require('url');
+const { execFileSync } = require('child_process');
+const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const arg = (name, dflt) => { const i = process.argv.indexOf('--' + name); return i < 0 ? dflt : process.argv[i + 1]; };
+const flag = (name) => process.argv.includes('--' + name);
+const W = +arg('width', 390), H = +arg('height', 844), MOTION = flag('motion'), VIDEO = arg('video', null), SHOTS = arg('shots', null);
+
+// A seeded stand-in for crypto.getRandomValues, the same text in the page and here, so the page's round can be replayed in Node.
+const STUB = `(() => {
+  let a = 0, on = false;
+  const next = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return (t ^ (t >>> 14)) >>> 0; };
+  const real = crypto.getRandomValues.bind(crypto);
+  globalThis.__gdfSeed = (s) => { a = s | 0; on = true; };
+  globalThis.__gdfUnseed = () => { on = false; };
+  crypto.getRandomValues = (buf) => { if (!on) return real(buf); for (let i = 0; i < buf.length; i++) buf[i] = next(); return buf; };
+})()`;
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+const fails = [];
+const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
+
+(async () => {
+  // the rules, in Node, with the same seeded numbers the page will get
+  (0, eval)(STUB);
+  const M = await import(url.pathToFileURL(path.join(ROOT, 'js/games/gumdropfalls-math.js')).href);
+  const { randInt } = await import(url.pathToFileURL(path.join(ROOT, 'js/rng.js')).href);
+  const replay = (seed) => { globalThis.__gdfSeed(seed); const r = M.playRound(randInt, { buy: true }, true); globalThis.__gdfUnseed(); return r; };
+  let seed = arg('seed', null) === null ? 0 : +arg('seed');
+  let want = seed ? replay(seed) : null;
+  for (let s = 1; !want && s < 200000; s++) {
+    const r = replay(s);
+    const bombsUsed = r.free.filter((f) => f.multiplier > 1).length;
+    if (r.win >= 15000 && r.win <= 60000 && bombsUsed >= 2 && r.free.some((f) => f.added) && r.free.length <= 16 && r.free.some((f) => f.steps.length >= 2)) { seed = s; want = r; }
+  }
+  if (!want) { console.log('no seed found for the bought round'); process.exit(1); }
+  const MIN_BET = 100; // the lowest bet, in units (B1.00)
+  const expected = Math.round((MIN_BET * want.win) / 100);
+  console.log(`bought round, seed ${seed}: the rules pay ${want.win / 100}x the bet in ${want.free.length} free spins (${want.free.filter((f) => f.multiplier > 1).length} with bombs, ${want.free.filter((f) => f.added).length} adding spins)`);
+
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const errors = [];
+  try {
+    const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SHOTS ? 2 : 1, reducedMotion: MOTION ? 'no-preference' : 'reduce', ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: W, height: H } } } : {}) });
+    await context.addInitScript(STUB);
+    await context.addInitScript(() => {
+      window.__gdfRounds = [];
+      window.__sfxLog = [];
+      // what the show put on screen, sampled as it runs
+      window.__gdfSeen = {};
+      const marks = { spins: '.gdf-spins:not([hidden])', intro: '.gdf-overlay.intro:not([hidden])', extra: '.gdf-overlay.extra:not([hidden])', big: '.gdf-overlay.big:not([hidden])', boom: '.gdf-bomb.boom', fly: '.gdf-fly', winning: '.gdf-stage.winning', log: '.gdf-log-row', float: '.gdf-float', win: '.gdf-sym.win' };
+      setInterval(() => { for (const [k, sel] of Object.entries(marks)) if (!window.__gdfSeen[k] && document.querySelector(sel)) window.__gdfSeen[k] = performance.now(); }, 40);
+    });
+    const page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+    await page.goto(base + '#/gumdropfalls', { waitUntil: 'load' });
+    await page.waitForSelector('.gdf-spin', { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('.gdf-sym').length === 30, null, { timeout: 15000 });
+    check(await page.evaluate(() => [...document.querySelectorAll('.gdf-sym img')].every((i) => i.complete && i.naturalWidth > 0)), 'a symbol picture did not load');
+
+    const rounds = () => page.evaluate(() => window.__gdfRounds);
+    const roundDone = async (n, ms) => { await page.waitForFunction((k) => window.__gdfRounds.length >= k, n, { timeout: ms }); return (await rounds())[n - 1]; };
+    const winText = () => page.evaluate(() => document.querySelector('.gdf-win-val').textContent);
+    const lowest = async () => { for (let i = 0; i < 6; i++) await page.evaluate(() => { const b = document.querySelector('.gdf-step[aria-label="Lower bet"]'); if (!b.disabled) b.click(); }); };
+    const money = (units) => '₿' + (units / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    // ---- 1. the bought round ----
+    await lowest();
+    check((await page.evaluate(() => document.querySelector('.gdf-buy-price').textContent)) === money(MIN_BET * 100), 'the buy price is not 100 times the lowest bet');
+    await page.click('.gdf-buy');
+    await page.waitForSelector('.modal', { timeout: 5000 }).catch(() => {});
+    await page.evaluate((s) => window.__gdfSeed(s), seed);
+    let shots = 0;
+    const shoot = async (name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, `${String(++shots).padStart(2, '0')}-${name}.png`) }); } };
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => /^Buy for /.test(x.textContent.trim())); b.click(); });
+    if (SHOTS && MOTION) {
+      // one screenshot the first time each stage of the show is on screen
+      const stages = [['drop', '.gdf-sym', 500], ['cascade-win', '.gdf-sym.win', 250], ['burst', '.gdf-float', 420], ['intro', '.gdf-overlay.intro:not([hidden])', 700], ['free-spin', '.gdf-spins:not([hidden])', 1500], ['bomb', '.gdf-bomb.boom', 120], ['multiplier', '.gdf-banner-win.multiplied', 250], ['extra-spins', '.gdf-overlay.extra:not([hidden])', 500], ['win-screen', '.gdf-overlay.big:not([hidden])', 1700]];
+      const left = new Map(stages.map((s) => [s[0], s]));
+      const t0 = Date.now();
+      while (left.size && Date.now() - t0 < 240000 && (await rounds()).length < 1) {
+        for (const [name, sel, wait] of [...left.values()]) {
+          if (await page.$(sel)) { await page.waitForTimeout(wait); await shoot(name); left.delete(name); break; }
+        }
+        await page.waitForTimeout(30);
+      }
+    }
+    const bought = await roundDone(1, MOTION ? 300000 : 120000);
+    await page.evaluate(() => window.__gdfUnseed());
+    await page.waitForTimeout(500);
+    check(bought.cost === MIN_BET * 100, `the bought round cost ${bought.cost}, not ${MIN_BET * 100}`);
+    check(bought.total === expected, `the bought round paid ${bought.total} units; the rules pay ${expected} for seed ${seed}`);
+    check(bought.freeSpins === want.free.length, `the bought round played ${bought.freeSpins} free spins; the rules play ${want.free.length}`);
+    check(bought.after === bought.before - bought.cost + bought.total, 'the balance after the bought round is not the balance before, less the stake, plus the pay');
+    check((await winText()) === money(expected), `the WIN field shows ${await winText()} after the bought round, not ${money(expected)}`);
+    const seen = await page.evaluate(() => window.__gdfSeen);
+    for (const k of ['spins', 'intro', 'extra', 'big', 'boom', 'winning', 'float', 'win']) check(!!seen[k], `the bought round never showed: ${k}`);
+    if (MOTION) check(!!seen.fly, 'no bomb multiplier flew to the banner');
+    check(await page.evaluate(() => document.querySelector('.gdf-spins').hidden && !document.querySelector('.gdf-options').hidden && document.querySelector('.gdf-overlay').hidden), 'the screen did not return to the paid game after the free spins');
+    await shoot('after-round');
+
+    // ---- 2. twelve paid spins, then one with the ante bet ----
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    let n = 1;
+    const spinOnce = async (stake) => {
+      await page.waitForFunction(() => !document.querySelector('.gdf-spin').disabled, null, { timeout: 20000 });
+      await page.click('.gdf-spin');
+      const r = await roundDone(++n, 180000);
+      check(r.cost === stake, `a spin cost ${r.cost}, not ${stake}`);
+      check(r.after === r.before - r.cost + r.total, `round ${n}: the balance moved by ${r.after - r.before}, not ${r.total - r.cost}`);
+      await page.waitForTimeout(380);
+      check((await winText()) === money(r.total), `round ${n}: the WIN field shows ${await winText()}, the round paid ${money(r.total)}`);
+      return r;
+    };
+    let paid = 0, wins = 0;
+    for (let i = 0; i < 12; i++) { const r = await spinOnce(MIN_BET); paid += r.total; if (r.total > 0) wins++; }
+    await page.click('.gdf-ante');
+    check(await page.evaluate(() => document.querySelector('.gdf-ante').getAttribute('aria-pressed') === 'true' && document.querySelector('.gdf-buy').disabled), 'the ante bet did not switch on, or the buy button stayed enabled with it on');
+    check((await page.evaluate(() => document.querySelector('.gdf-bet-val').textContent)) === money(MIN_BET * 1.25), 'the bet field does not show 1.25 times the bet with the ante on');
+    await spinOnce(MIN_BET * 1.25);
+    const sounds = await page.evaluate(() => [...new Set(window.__sfxLog.map((x) => x.name))].filter((x) => x.startsWith('gf')).sort());
+    for (const s of ['gfdrop', 'gfwhoosh', 'gfwin', 'gfpop', 'gfbomb', 'gfmult', 'gftrigger', 'gfbig', 'gftotal']) check(sounds.includes(s), `the sound ${s} was never asked for`);
+    console.log(`paid spins: 12 at ${money(MIN_BET)}, ${wins} paid, ${money(paid)} in all; ante spin played at ${money(MIN_BET * 1.25)}`);
+    console.log('sounds asked for: ' + sounds.join(' '));
+    await context.close();
+  } finally { await browser.close(); server.close(); }
+  for (const e of errors) fails.push('page error: ' + e);
+  if (fails.length) { console.log('FAIL\n  ' + fails.join('\n  ')); process.exit(1); }
+  console.log('gumdropfalls: ok');
+  process.exit(0);
+})().catch((e) => { console.log('FAIL ' + (e && e.stack || e)); process.exit(1); });

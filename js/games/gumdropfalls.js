@@ -1,0 +1,787 @@
+// Gumdrop Falls: a 6 by 5 cascade slot. Eight or more of a symbol pay anywhere, paying symbols burst and new ones fall in, four lollipops
+// start ten free spins, and in the free spins candy bombs multiply a spin's cascade win. The ante bet (1.25x) doubles the chance of the
+// free spins, and the free spins can be bought for 100x the bet. Every round is played by js/games/gumdropfalls-math.js, which the
+// simulator also runs (tools/simulate-gumdropfalls.mjs): the return is about 96% on the paid spin, the ante bet and the bought spins.
+//
+// This file is the show: the round is decided first (playRound), then acted out. The win is paid once, when the round's show ends, or at
+// once if the player leaves the screen before then.
+import { h, fmt, modal, countUp, reducedMotion, onSpace, toast } from '../ui.js';
+import { sfx, duckMusicFor } from '../audio.js';
+import { randInt } from '../rng.js';
+import { createPlayControls, isTurbo, isQuietWin, quietLine } from './playmode.js';
+import * as M from './gumdropfalls-math.js';
+import { createFx } from './gumdropfalls-fx.js';
+
+const BETS = [100, 200, 500, 1000, 2500, 5000];
+const DIR = 'assets/gumdropfalls';
+const WIDTHS = [64, 96, 144, 192, 288, 384];
+const srcset = (name) => WIDTHS.map((w) => `${DIR}/sym/${name}-${w}.webp ${w}w`).join(', ');
+// a symbol is drawn a little larger than its row is tall: about a seventh of the screen's width on a phone, 104 px on a desktop
+const SIZES = '(max-width: 600px) 14vw, (max-width: 1100px) 10vw, 104px';
+const symImg = (kind, sizes = SIZES) => h('img', { src: `${DIR}/sym/${M.NAMES[kind]}-192.webp`, srcset: srcset(M.NAMES[kind]), sizes, alt: '', draggable: 'false' });
+
+const BIG_WIN = 10; // a spin that pays this many times the bet gets the win screen
+const TIERS = [[100, 'SUGAR STORM!'], [50, 'SCRUMPTIOUS!'], [25, 'DELICIOUS!'], [BIG_WIN, 'TASTY!']];
+const TIPS = {
+  base: ['8 OR MORE OF A KIND PAY ANYWHERE', '4 LOLLIPOPS START 10 FREE SPINS', 'WINS BURST AND NEW SWEETS FALL IN'],
+  free: ['BOMBS MULTIPLY THE CASCADE WIN', 'MULTIPLIERS UP TO 1000×', '3 LOLLIPOPS ADD 5 SPINS'],
+};
+
+class Gone extends Error {}
+
+export function mount(root, ctx) {
+  const { store } = ctx;
+  let betIdx = 2;
+  let ante = false;
+  let busy = false;
+  let dead = false;
+  let owed = 0; // units won in a round whose show is still running; paid at its end, or on leaving
+  let inFree = false;
+  let skip = null; // set while something on screen can be skipped with a press
+  const timers = new Set();
+  const cellEls = new Array(M.CELLS).fill(null);
+
+  const bet = () => BETS[betIdx];
+  const stake = () => M.costOf(bet(), { ante });
+  const units = (hundredths) => M.unitsFor(bet(), hundredths);
+  const calm = () => reducedMotion();
+  const speed = () => (calm() ? 0.25 : isTurbo() ? 0.55 : 1);
+
+  /** A wait that ends early (by throwing) when the player has left the screen, so a show never runs on a dead screen. */
+  const pause = (ms) =>
+    new Promise((resolve, reject) => {
+      if (dead) return reject(new Gone());
+      const t = setTimeout(() => {
+        timers.delete(t);
+        if (dead) reject(new Gone());
+        else resolve();
+      }, Math.max(0, ms * speed()));
+      timers.add(t);
+    });
+  /** A wait that a press on the stage cuts short. */
+  const skippable = (ms) =>
+    new Promise((resolve, reject) => {
+      if (dead) return reject(new Gone());
+      const done = () => {
+        clearTimeout(t);
+        timers.delete(t);
+        skip = null;
+        if (dead) reject(new Gone());
+        else resolve();
+      };
+      const t = setTimeout(done, ms);
+      timers.add(t);
+      skip = done;
+    });
+
+  // ------------------------------------------------------------------------------------------
+  // the screen
+  // ------------------------------------------------------------------------------------------
+  const cellsLayer = h('div', { class: 'gdf-cells' });
+  const floatLayer = h('div', { class: 'gdf-floats' });
+  const grid = h('div', { class: 'gdf-grid', 'aria-hidden': 'true' }, h('div', { class: 'gdf-lanes' }, [0, 1, 2, 3, 4, 5].map(() => h('i'))), cellsLayer, floatLayer);
+  const frame = h('div', { class: 'gdf-frame' }, grid);
+
+  const tipEl = h('span', { class: 'gdf-tip', text: TIPS.base[0] });
+  const bannerAmount = h('strong', { class: 'gdf-banner-amount', text: fmt(0) });
+  const bannerMult = h('em', { class: 'gdf-banner-mult' });
+  const bannerWin = h('div', { class: 'gdf-banner-win' }, h('span', { class: 'gdf-banner-label', text: 'CASCADE WIN' }), bannerAmount, bannerMult);
+  const banner = h('div', { class: 'gdf-banner' }, h('div', { class: 'gdf-banner-idle' }, tipEl), bannerWin);
+
+  const line = h('div', { class: 'gdf-line', role: 'status', 'aria-live': 'polite', text: 'Eight or more of a kind pay anywhere on the grid.' });
+
+  const buyPrice = h('strong', { class: 'gdf-buy-price' });
+  const buyBtn = h('button', { class: 'gdf-opt gdf-buy', type: 'button', onclick: () => buy() }, h('span', { class: 'gdf-opt-title', text: 'Buy free spins' }), buyPrice);
+  const anteState = h('strong', { class: 'gdf-ante-state' });
+  const anteBtn = h('button', { class: 'gdf-opt gdf-ante', type: 'button', 'aria-pressed': 'false', onclick: () => toggleAnte() }, h('span', { class: 'gdf-opt-title', text: 'Ante bet' }), anteState, h('span', { class: 'gdf-opt-note', text: 'Double chance of free spins' }));
+  const options = h('div', { class: 'gdf-options' }, buyBtn, anteBtn);
+  const spinsLeftEl = h('strong', { class: 'gdf-spins-n', text: '10' });
+  const spinsBox = h('div', { class: 'gdf-spins', hidden: true }, h('span', { text: 'FREE SPINS LEFT' }), spinsLeftEl);
+  const log = h('div', { class: 'gdf-log', 'aria-hidden': 'true' });
+  const logo = h('img', { class: 'gdf-logo', src: `${DIR}/logo-560.webp`, srcset: `${DIR}/logo-560.webp 560w, ${DIR}/logo-1120.webp 1120w`, sizes: '(max-width: 600px) 32vw, 186px', alt: '', draggable: 'false' });
+
+  const balEl = h('span', { class: 'gdf-val' });
+  const betEl = h('span', { class: 'gdf-val gdf-bet-val' });
+  const winLabel = h('span', { class: 'gdf-label', text: 'WIN' });
+  const winEl = h('span', { class: 'gdf-val gdf-win-val', text: fmt(0) });
+  const lowerBtn = h('button', { class: 'gdf-step', type: 'button', 'aria-label': 'Lower bet', text: '−', onclick: () => setBet(-1) });
+  const raiseBtn = h('button', { class: 'gdf-step', type: 'button', 'aria-label': 'Raise bet', text: '+', onclick: () => setBet(1) });
+  const spinBtn = h('button', { class: 'gdf-spin', type: 'button', text: 'SPIN', onclick: () => controls.press() });
+  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: stake, keepLine: 'On average the machine keeps about ₿4 of every ₿100 put through it.' });
+  // the side column: on a phone its parts sit in the stage's own grid (the logo and options above the grid, the tools under the bar)
+  const side = h('div', { class: 'gdf-side' }, logo, options, spinsBox, log, h('div', { class: 'gdf-tools' }, controls.el));
+  const bar = h(
+    'div',
+    { class: 'gdf-bar' },
+    h('div', { class: 'gdf-cell gdf-cell-bal' }, h('span', { class: 'gdf-label', text: 'BALANCE' }), balEl),
+    h('div', { class: 'gdf-cell gdf-cell-bet' }, h('span', { class: 'gdf-label', text: 'BET' }), h('div', { class: 'gdf-stepper' }, lowerBtn, betEl, raiseBtn)),
+    h('div', { class: 'gdf-cell gdf-cell-win' }, winLabel, winEl),
+    spinBtn,
+  );
+
+  // the dim, the effects canvas and the overlay stack in that order, so the coins fly over the dimmed game and under the win plaque
+  const dim = h('div', { class: 'gdf-dim', 'aria-hidden': 'true' });
+  const overlay = h('div', { class: 'gdf-overlay', hidden: true });
+  const fxCanvas = h('canvas', { class: 'gdf-fx', 'aria-hidden': 'true' });
+  const stage = h(
+    'div',
+    { class: 'gdf-stage', onclick: () => skip?.() },
+    h('div', { class: 'gdf-backdrop', 'aria-hidden': 'true' }),
+    side,
+    h('div', { class: 'gdf-main' }, banner, frame, line),
+    bar,
+    dim,
+    fxCanvas,
+    overlay,
+  );
+  const fx = createFx(fxCanvas, stage);
+  controls.attach(stage);
+
+  const syncBalance = () => countUp(balEl, store.getState().balance, 400);
+  syncBalance();
+  const unsubBalance = store.subscribe(syncBalance);
+
+  function paint() {
+    betEl.textContent = fmt(stake());
+    buyPrice.textContent = fmt(M.costOf(bet(), { buy: true }));
+    anteState.textContent = ante ? 'ON' : 'OFF';
+    anteBtn.setAttribute('aria-pressed', String(ante));
+    anteBtn.classList.toggle('on', ante);
+    stage.classList.toggle('ante', ante);
+    const locked = busy || controls.isAuto();
+    lowerBtn.disabled = locked || betIdx === 0;
+    raiseBtn.disabled = locked || betIdx === BETS.length - 1;
+    anteBtn.disabled = locked;
+    buyBtn.disabled = locked || ante;
+    buyBtn.title = ante ? 'Switch the ante bet off to buy the free spins' : '';
+  }
+  function setBet(delta) {
+    if (busy || controls.isAuto()) return;
+    betIdx = Math.max(0, Math.min(BETS.length - 1, betIdx + delta));
+    sfx('click');
+    paint();
+  }
+  function toggleAnte() {
+    if (busy || controls.isAuto()) return;
+    ante = !ante;
+    sfx('chip');
+    line.textContent = ante ? `Ante bet on: each spin costs ${fmt(stake())} and the free spins come twice as often. Wins are still counted on ${fmt(bet())}.` : 'Ante bet off.';
+    paint();
+  }
+
+  // the banner's idle line turns over every few seconds
+  let tipIdx = 0;
+  const tipTimer = setInterval(() => {
+    if (dead || stage.classList.contains('winning')) return;
+    const tips = inFree ? TIPS.free : TIPS.base;
+    tipIdx = (tipIdx + 1) % tips.length;
+    tipEl.classList.remove('in');
+    void tipEl.offsetWidth;
+    tipEl.textContent = tips[tipIdx];
+    tipEl.classList.add('in');
+  }, 3200);
+
+  // ------------------------------------------------------------------------------------------
+  // the grid: one element a cell, moved with the Web Animations API
+  // ------------------------------------------------------------------------------------------
+  const ROW_MS = 150; // a fall of one row takes this long; a fall of n rows takes ROW_MS x sqrt(n), as under gravity
+  const GRAVITY = 'cubic-bezier(.11, 0, .5, 0)';
+  const fallMs = (rows) => ROW_MS * Math.sqrt(Math.max(0.2, rows)) * speed();
+
+  function makeSym(kind, mult) {
+    const el = h('div', { class: 'gdf-sym gdf-' + M.NAMES[kind] }, symImg(kind));
+    el.dataset.kind = String(kind);
+    if (kind === M.BOMB) el.append(h('span', { class: 'gdf-mult', text: `${mult}×` }));
+    return el;
+  }
+  function setPos(el, col, row) {
+    el.style.left = `${(col * 100) / M.COLS}%`;
+    el.style.top = `${(row * 100) / M.ROWS}%`;
+  }
+  /** Where a cell's middle is, in stage pixels (for the effects layer). */
+  function cellCentre(index) {
+    const g = grid.getBoundingClientRect();
+    const s = stage.getBoundingClientRect();
+    const col = Math.floor(index / M.ROWS);
+    const row = index % M.ROWS;
+    return { x: g.left - s.left + ((col + 0.5) * g.width) / M.COLS, y: g.top - s.top + ((row + 0.5) * g.height) / M.ROWS, size: g.height / M.ROWS };
+  }
+
+  /** Lets an element fall `rows` rows onto its place, with a small squash as it lands. Returns when it has landed, in ms from now. */
+  function fall(el, rows, delay = 0) {
+    if (calm()) {
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay, fill: 'backwards' });
+      return delay + 120;
+    }
+    const drop = fallMs(rows);
+    const settle = 130 * speed();
+    const a = drop / (drop + settle);
+    el.animate(
+      [
+        { transform: `translateY(${-rows * 100}%) scale(1, 1)`, easing: GRAVITY },
+        { transform: 'translateY(0) scale(1.07, 0.9)', offset: a, easing: 'ease-out' },
+        { transform: 'translateY(0) scale(0.98, 1.03)', offset: a + (1 - a) * 0.55, easing: 'ease-in-out' },
+        { transform: 'translateY(0) scale(1, 1)' },
+      ],
+      { duration: drop + settle, delay, fill: 'backwards' },
+    );
+    return delay + drop;
+  }
+
+  /** The symbols in view fall out through the floor, a column at a time from the left, the lowest first. */
+  function fallOut() {
+    let last = 0;
+    for (let c = 0; c < M.COLS; c++) {
+      for (let r = M.ROWS - 1; r >= 0; r--) {
+        const i = c * M.ROWS + r;
+        const el = cellEls[i];
+        if (!el) continue;
+        cellEls[i] = null;
+        const delay = calm() ? 0 : (c * 55 + (M.ROWS - 1 - r) * 32) * speed();
+        const rows = M.ROWS - r + 0.4;
+        const ms = calm() ? 100 : fallMs(rows) * 1.05;
+        const anim = el.animate(calm() ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'translateY(0)' }, { transform: `translateY(${rows * 100}%)` }], { duration: ms, delay, easing: calm() ? 'linear' : GRAVITY, fill: 'forwards' });
+        anim.onfinish = () => el.remove();
+        last = Math.max(last, delay + ms);
+      }
+    }
+    if (last) sfx('gfwhoosh');
+    return last;
+  }
+
+  /**
+   * A fresh grid drops in. Every symbol is let go from just above the frame, a column at a time from the left and, within a column, the
+   * lowest first, so each falls its own distance under the same gravity and the column piles up from the bottom.
+   */
+  function dropIn(snap) {
+    let last = 0;
+    for (let c = 0; c < M.COLS; c++) {
+      let colLand = 0;
+      for (let r = M.ROWS - 1; r >= 0; r--) {
+        const i = c * M.ROWS + r;
+        const el = makeSym(snap.cells[i], snap.mult[i]);
+        setPos(el, c, r);
+        cellsLayer.append(el);
+        cellEls[i] = el;
+        const below = M.ROWS - 1 - r; // how many symbols of this column are let go before this one
+        const land = fall(el, r + 1.2, calm() ? 0 : (c * 62 + below * 50) * speed());
+        colLand = Math.max(colLand, land);
+      }
+      landSound(colLand, c, snap, c * M.ROWS, M.ROWS);
+      last = Math.max(last, colLand);
+    }
+    return last + 130 * speed();
+  }
+
+  /** The thud of a column landing, and the chime of any lollipop or bomb that arrives in it. */
+  let lolliesHeard = 0;
+  function landSound(at, col, snap, first, count) {
+    const timer = setTimeout(() => {
+      timers.delete(timer);
+      if (dead) return;
+      sfx('gfdrop', col);
+      for (let i = first; i < first + count; i++) {
+        if (snap.cells[i] === M.LOLLY) {
+          sfx('gflolly', lolliesHeard++);
+          cellEls[i]?.classList.add('landed');
+        } else if (snap.cells[i] === M.BOMB) {
+          sfx('gfbombland');
+          cellEls[i]?.classList.add('landed');
+        }
+      }
+    }, at);
+    timers.add(timer);
+  }
+
+  /** After a burst: the symbols above the gaps fall, and new ones fall in from above the frame. `after` is the grid that results. */
+  function refill(after, burst) {
+    const gone = new Set(burst);
+    let last = 0;
+    for (let c = 0; c < M.COLS; c++) {
+      const base = c * M.ROWS;
+      const kept = [];
+      for (let r = M.ROWS - 1; r >= 0; r--) if (cellEls[base + r] && !gone.has(base + r)) kept.push({ el: cellEls[base + r], from: r });
+      const fresh = M.ROWS - kept.length;
+      if (fresh === 0) continue;
+      const next = new Array(M.ROWS).fill(null);
+      kept.forEach((k, n) => {
+        const to = M.ROWS - 1 - n;
+        next[to] = k.el;
+        if (to !== k.from) {
+          setPos(k.el, c, to);
+          last = Math.max(last, fall(k.el, to - k.from));
+        }
+      });
+      for (let r = 0; r < fresh; r++) {
+        const el = makeSym(after.cells[base + r], after.mult[base + r]);
+        setPos(el, c, r);
+        cellsLayer.append(el);
+        next[r] = el;
+        last = Math.max(last, fall(el, fresh + 0.4));
+      }
+      for (let r = 0; r < M.ROWS; r++) cellEls[base + r] = next[r];
+      landSound(fallMs(fresh + 0.4), c, after, base, fresh);
+    }
+    return last + 130 * speed();
+  }
+
+  /** Puts a grid on screen with no motion (the first screen). */
+  function showGrid(snap) {
+    cellsLayer.replaceChildren();
+    for (let i = 0; i < M.CELLS; i++) {
+      const el = makeSym(snap.cells[i], snap.mult[i]);
+      setPos(el, Math.floor(i / M.ROWS), i % M.ROWS);
+      cellsLayer.append(el);
+      cellEls[i] = el;
+    }
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // the win line, the log and the banner
+  // ------------------------------------------------------------------------------------------
+  function addLog(win) {
+    const row = h('div', { class: 'gdf-log-row' }, h('b', { text: String(win.count) }), symImg(win.symbol, '34px'), h('span', { text: fmt(units(win.pay)) }));
+    log.prepend(row);
+    while (log.children.length > 7) log.lastChild.remove();
+  }
+  function clearLog() {
+    for (const row of [...log.children]) {
+      row.classList.add('out');
+      setTimeout(() => row.remove(), 260);
+    }
+  }
+  function floatText(text, x, y, cls = '') {
+    const el = h('div', { class: 'gdf-float ' + cls, text });
+    el.style.left = `${x}%`;
+    el.style.top = `${y}%`;
+    floatLayer.append(el);
+    const anim = el.animate(
+      calm()
+        ? [{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }]
+        : [
+            { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 0 },
+            { transform: 'translate(-50%, -62%) scale(1.15)', opacity: 1, offset: 0.14 },
+            { transform: 'translate(-50%, -70%) scale(1)', opacity: 1, offset: 0.26 },
+            { transform: 'translate(-50%, -150%) scale(1)', opacity: 1, offset: 0.78 },
+            { transform: 'translate(-50%, -175%) scale(0.96)', opacity: 0 },
+          ],
+      { duration: 1250, easing: 'ease-out', fill: 'forwards' },
+    );
+    anim.onfinish = () => el.remove();
+  }
+  function showBanner(on) {
+    stage.classList.toggle('winning', on);
+    if (!on) {
+      bannerMult.textContent = '';
+      bannerWin.classList.remove('multiplied');
+    }
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // one spin's show
+  // ------------------------------------------------------------------------------------------
+  /** Acts out a spin record from the math. Returns the units it paid. */
+  async function showSpin(rec, { first = false } = {}) {
+    lolliesHeard = 0;
+    clearLog();
+    showBanner(false);
+    const out = fallOut();
+    await pause(calm() ? 60 : Math.max(0, out / speed() - 150));
+    const landed = dropIn(rec.start);
+    await pause(landed / speed() + 60);
+
+    let cascade = 0; // hundredths of the bet
+    for (let n = 0; n < rec.steps.length; n++) {
+      const step = rec.steps[n];
+      await pause(230);
+      cascade += step.stepWin;
+      showBanner(true);
+      countUp(bannerAmount, units(cascade), 480 * speed());
+      sfx('gfwin', n);
+      const winners = step.burst.map((i) => cellEls[i]).filter(Boolean);
+      for (const el of winners) el.classList.add('win');
+      for (const win of step.wins) {
+        addLog(win);
+        // the amount floats up from the middle of that symbol's cells
+        let sx = 0;
+        let sy = 0;
+        let k = 0;
+        for (const i of step.burst) {
+          if (rec.gridBefore[n][i] !== win.symbol) continue;
+          sx += Math.floor(i / M.ROWS) + 0.5;
+          sy += (i % M.ROWS) + 0.5;
+          k++;
+        }
+        floatText(fmt(units(win.pay)), Math.max(10, Math.min(90, (sx / k / M.COLS) * 100)), Math.max(14, (sy / k / M.ROWS) * 100));
+      }
+      const top = step.wins[0];
+      line.textContent = step.wins.length === 1 ? `${top.count}× ${M.LABELS[top.symbol]} pays ${fmt(units(top.pay))}` : `${step.wins.map((w) => `${w.count}× ${M.LABELS[w.symbol]}`).join(' and ')} pay ${fmt(units(step.stepWin))}`;
+      await pause(620);
+      // the burst
+      sfx('gfpop', n);
+      for (const i of step.burst) {
+        const el = cellEls[i];
+        if (!el) continue;
+        const p = cellCentre(i);
+        fx.pop(p.x, p.y, p.size);
+        const anim = el.animate(calm() ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'scale(1.12)', opacity: 1, filter: 'brightness(1.9) saturate(0.5)' }, { transform: 'scale(1.42)', opacity: 0, filter: 'brightness(2.6) saturate(0.2)' }], { duration: 240 * speed(), easing: 'ease-out', fill: 'forwards' });
+        anim.onfinish = () => el.remove();
+      }
+      await pause(330);
+      const filled = refill(step.after, step.burst);
+      await pause(filled / speed() + 40);
+    }
+
+    // bombs: each bursts in turn and sends its multiplier to the banner, which then multiplies the cascade win
+    let paid = cascade;
+    if (rec.multiplier > 1) {
+      await pause(320);
+      let sum = 0;
+      const target = bannerMult;
+      for (let i = 0; i < M.CELLS; i++) {
+        const el = cellEls[i];
+        if (!el || Number(el.dataset.kind) !== M.BOMB) continue;
+        const value = Number(el.querySelector('.gdf-mult').textContent.replace('×', ''));
+        el.classList.add('boom');
+        const p = cellCentre(i);
+        sfx('gfbomb', Math.min(6, Math.floor(Math.log2(value))));
+        fx.boom(p.x, p.y, p.size);
+        await pause(260);
+        await flyMultiplier(el, target);
+        sum += value;
+        bannerMult.textContent = `× ${sum}`;
+        bannerWin.classList.remove('bump');
+        void bannerWin.offsetWidth;
+        bannerWin.classList.add('bump');
+        sfx('gfmult', 0);
+        await pause(240);
+      }
+      await pause(520);
+      paid = cascade * rec.multiplier;
+      bannerWin.classList.add('multiplied');
+      bannerMult.textContent = '';
+      sfx('gfmult', 1);
+      countUp(bannerAmount, units(paid), 420 * speed());
+      const b = bannerAmount.getBoundingClientRect();
+      const s = stage.getBoundingClientRect();
+      fx.sparkle(b.left - s.left + b.width / 2, b.top - s.top + b.height / 2, 26, b.width * 0.7);
+      line.textContent = `${fmt(units(cascade))} × ${rec.multiplier} = ${fmt(units(paid))}`;
+      await pause(700);
+    }
+
+    // lollipops: four or more pay, and start the free spins on a paid spin
+    if (rec.scatter > 0) {
+      await pause(200);
+      for (let i = 0; i < M.CELLS; i++) if (cellEls[i] && Number(cellEls[i].dataset.kind) === M.LOLLY) cellEls[i].classList.add('win', 'lolly-win');
+      sfx('gfscatter');
+      line.textContent = `${rec.lollies} lollipops pay ${fmt(units(rec.scatter))}`;
+      paid += rec.scatter;
+      await pause(900);
+    } else if (!first && rec.lollies >= M.RETRIGGER) {
+      for (let i = 0; i < M.CELLS; i++) if (cellEls[i] && Number(cellEls[i].dataset.kind) === M.LOLLY) cellEls[i].classList.add('win', 'lolly-win');
+    }
+    return units(paid);
+  }
+
+  /** A bomb's multiplier leaves the bomb and flies in an arc to the banner. */
+  async function flyMultiplier(bombEl, target) {
+    const label = bombEl.querySelector('.gdf-mult');
+    if (calm() || !label) return;
+    const from = label.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    const s = stage.getBoundingClientRect();
+    const ghost = h('div', { class: 'gdf-fly', text: label.textContent });
+    ghost.style.fontSize = getComputedStyle(label).fontSize;
+    ghost.style.left = `${from.left - s.left + from.width / 2}px`;
+    ghost.style.top = `${from.top - s.top + from.height / 2}px`;
+    stage.append(ghost);
+    label.style.visibility = 'hidden';
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    sfx('gffly');
+    const ms = 340 * speed();
+    const anim = ghost.animate(
+      [
+        { transform: 'translate(-50%, -50%) scale(1)', offset: 0 },
+        { transform: `translate(calc(-50% + ${dx * 0.3}px), calc(-50% + ${dy * 0.3 - 46}px)) scale(1.9)`, offset: 0.35, easing: 'ease-in' },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.9)`, offset: 1 },
+      ],
+      { duration: ms, easing: 'ease-out', fill: 'forwards' },
+    );
+    await anim.finished.catch(() => {});
+    ghost.remove();
+    if (dead) throw new Gone();
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // overlays: the win screen, the start and the end of the free spins, the extra spins
+  // ------------------------------------------------------------------------------------------
+  function openOverlay(cls, child) {
+    overlay.className = 'gdf-overlay ' + cls;
+    overlay.replaceChildren(child);
+    overlay.hidden = false;
+    stage.classList.add('dimmed');
+  }
+  async function closeOverlay() {
+    overlay.classList.add('out');
+    stage.classList.remove('dimmed');
+    await pause(calm() ? 10 : 240);
+    overlay.hidden = true;
+    overlay.classList.remove('out');
+    overlay.replaceChildren();
+  }
+  async function card(kids, { hold = 2600, cls = '' } = {}) {
+    openOverlay(cls, h('div', { class: 'gdf-card', role: 'status' }, kids));
+    await skippable(hold);
+    await closeOverlay();
+  }
+
+  /** The win screen: the amount counts up on a candy plaque while coins fountain, a word names its size and three stars pop in. */
+  async function bigWin(amount, { title = null, sub = null } = {}) {
+    const mult = amount / bet();
+    const word = title ?? (TIERS.find(([m]) => mult >= m) ?? TIERS[TIERS.length - 1])[1];
+    const value = h('strong', { class: 'gdf-big-amount', text: fmt(0) });
+    const stars = [0, 1, 2].map((i) => h('img', { class: 'gdf-big-star s' + i, src: `${DIR}/sym/goldstar-192.webp`, srcset: `${DIR}/sym/goldstar-96.webp 96w, ${DIR}/sym/goldstar-192.webp 192w, ${DIR}/sym/goldstar-288.webp 288w`, sizes: '(max-width: 600px) 15vw, 96px', alt: '' }));
+    const wordEl = h('div', { class: 'gdf-big-word', text: word });
+    openOverlay('big', h('div', { class: 'gdf-big', role: 'status' }, h('div', { class: 'gdf-big-glow' }), h('div', { class: 'gdf-big-stars' }, stars), wordEl, h('div', { class: 'gdf-plaque' }, value), sub ? h('div', { class: 'gdf-big-sub', text: sub }) : null));
+    duckMusicFor(4200);
+    sfx('gfbig', mult >= 100 ? 3 : mult >= 50 ? 2 : mult >= 25 ? 1 : 0);
+    const ms = calm() ? 200 : Math.min(4200, 1500 + Math.log10(Math.max(10, mult)) * 900);
+    let skipped = false;
+    const s = stage.getBoundingClientRect();
+    const fountain = calm() ? null : fx.coins(s.width / 2, s.height * 0.96, ms + 900, mult >= 50 ? 1.6 : 1);
+    stars.forEach((star, i) => {
+      const t = setTimeout(() => {
+        timers.delete(t);
+        if (dead || overlay.hidden) return;
+        star.classList.add('in');
+        sfx('gfstar', i);
+      }, 520 + i * 330);
+      timers.add(t);
+    });
+    // the count: it can be cut short with a press, which shows the full amount at once
+    const t0 = performance.now();
+    await new Promise((resolve, reject) => {
+      const step = () => {
+        if (dead) return reject(new Gone());
+        const k = skipped ? 1 : Math.min(1, (performance.now() - t0) / ms);
+        value.textContent = fmt(Math.round(amount * (1 - (1 - k) ** 2.2)));
+        if (k < 1) requestAnimationFrame(step);
+        else {
+          skip = null;
+          resolve();
+        }
+      };
+      skip = () => {
+        skipped = true;
+      };
+      requestAnimationFrame(step);
+    });
+    value.textContent = fmt(amount);
+    stars.forEach((star) => star.classList.add('in'));
+    value.classList.add('done');
+    sfx('gfmult', 1);
+    await skippable(2000);
+    fountain?.stop();
+    await closeOverlay();
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // a round
+  // ------------------------------------------------------------------------------------------
+  /** Plays one round: the paid spin and any free spins. Resolves { spun, bet, total, feature } for the Auto run. */
+  async function playRound({ auto = false, buy: bought = false } = {}) {
+    if (busy || dead) return { spun: false };
+    if (!ctx.ensurePlayable()) return { spun: false };
+    const base = bet();
+    const cost = M.costOf(base, { ante, buy: bought });
+    const before = store.getState().balance;
+    if (!store.placeBet(cost)) {
+      toast(bought ? `Buying the free spins costs ${fmt(cost)}. Lower the bet or add tokens.` : 'Not enough crypto tokens for that bet. Lower it.');
+      return { spun: false };
+    }
+    busy = true;
+    controls.busy(true);
+    paint();
+    const round = M.playRound(randInt, { ante: ante && !bought, buy: bought }, true);
+    // the grid before each cascade, so the show can tell which burst cells belong to which symbol
+    for (const rec of [round.first, ...round.free]) {
+      rec.gridBefore = [];
+      let cells = rec.start.cells;
+      for (const step of rec.steps) {
+        rec.gridBefore.push(cells);
+        cells = step.after.cells;
+      }
+    }
+    const total = units(round.win);
+    owed = total;
+    let shown = 0;
+    winLabel.textContent = 'WIN';
+    countUp(winEl, 0, 150);
+    line.textContent = bought ? 'Four lollipops are on their way…' : 'Good luck!';
+    try {
+      const firstPaid = await showSpin(round.first, { first: true });
+      shown = Math.min(total, firstPaid);
+      countUp(winEl, shown, 500 * speed());
+      if (firstPaid >= base * BIG_WIN && !round.triggered) await bigWin(firstPaid);
+
+      if (round.triggered) {
+        await pause(350);
+        sfx('gftrigger');
+        duckMusicFor(2600);
+        await card([h('div', { class: 'gdf-card-kicker', text: `${round.first.lollies} LOLLIPOPS` }), h('div', { class: 'gdf-card-num', text: String(M.FREE_SPINS) }), h('div', { class: 'gdf-card-title', text: 'FREE SPINS' }), h('div', { class: 'gdf-card-note', text: 'Candy bombs multiply each spin’s cascade win' })], { hold: 3200, cls: 'intro' });
+        inFree = true;
+        stage.classList.add('free');
+        options.hidden = true;
+        spinsBox.hidden = false;
+        spinsLeftEl.textContent = String(M.FREE_SPINS);
+        winLabel.textContent = 'TOTAL WIN';
+        tipEl.textContent = TIPS.free[0];
+        for (const rec of round.free) {
+          spinsLeftEl.textContent = String(rec.left - rec.added);
+          spinsLeftEl.classList.remove('tick');
+          void spinsLeftEl.offsetWidth;
+          spinsLeftEl.classList.add('tick');
+          const spinPaid = await showSpin(rec);
+          const paidNow = units(rec.total) - shown; // after the 10,000x cap, if it applies
+          shown = units(rec.total);
+          countUp(winEl, shown, 500 * speed());
+          if (paidNow >= base * BIG_WIN) await bigWin(paidNow);
+          else if (spinPaid > 0) await pause(380);
+          if (rec.added) {
+            sfx('gfretrigger');
+            spinsLeftEl.textContent = String(rec.left);
+            await card([h('div', { class: 'gdf-card-num', text: `+${rec.added}` }), h('div', { class: 'gdf-card-title', text: 'FREE SPINS' })], { hold: 1500, cls: 'extra' });
+          }
+          if (rec.capped) break;
+          await pause(spinPaid > 0 ? 260 : 420);
+        }
+        // the end of the free spins: the round's total
+        showBanner(false);
+        await pause(300);
+        sfx('gftotal');
+        const capped = round.win >= M.MAX_WIN;
+        await bigWin(total, { title: capped ? 'TOP PRIZE!' : total >= base * BIG_WIN ? null : 'FREE SPINS OVER', sub: `in ${round.free.length} free spin${round.free.length === 1 ? '' : 's'}${capped ? ' · the round’s limit of 10,000× the bet' : ''}` });
+      }
+    } catch (e) {
+      if (!(e instanceof Gone)) throw e;
+      return { spun: true, bet: cost, total, feature: round.triggered }; // the screen was left: unmount has paid what was owed
+    }
+
+    // the round's close
+    owed = 0;
+    if (total > 0) store.payout(total);
+    countUp(winEl, total, 300);
+    if (inFree) {
+      inFree = false;
+      stage.classList.remove('free');
+      options.hidden = false;
+      spinsBox.hidden = true;
+      tipEl.textContent = TIPS.base[0];
+    }
+    showBanner(false);
+    if (total === 0) {
+      line.textContent = 'No win this spin.';
+      sfx('lose');
+    } else if (isQuietWin(total, cost)) line.textContent = quietLine(total, cost);
+    else line.textContent = `You win ${fmt(total)}${round.triggered ? ` from ${round.free.length} free spins` : ''}.`;
+    controls.finish({ auto });
+    // a test can set window.__gdfRounds = [] to record each round's stake and pay; off by default
+    if (Array.isArray(window.__gdfRounds)) window.__gdfRounds.push({ cost, total, triggered: round.triggered, freeSpins: round.free.length, before, after: store.getState().balance });
+    busy = false;
+    controls.busy(false);
+    paint();
+    return { spun: true, bet: cost, total, feature: round.triggered };
+  }
+
+  function spin({ auto = false } = {}) {
+    return playRound({ auto });
+  }
+
+  async function buy() {
+    if (busy || controls.isAuto() || ante) return;
+    const cost = M.costOf(bet(), { buy: true });
+    const ok = await modal({
+      title: 'Buy the free spins',
+      body: h(
+        'div',
+        {},
+        h('p', { text: `This costs ${fmt(cost)}: 100 times your bet of ${fmt(bet())}. The next spin lands four lollipops and starts the 10 free spins.` }),
+        h('p', { class: 'honest', text: 'It is the same game at a higher price: on average a bought round pays back about ₿96 of every ₿100 it costs, and most rounds pay back less than they cost.' }),
+      ),
+      actions: [{ label: `Buy for ${fmt(cost)}`, value: true, primary: true }, { label: 'Cancel', value: false, subtle: true }],
+    });
+    if (ok && !dead) playRound({ buy: true });
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // the paytable
+  // ------------------------------------------------------------------------------------------
+  function showPaytable() {
+    const money = (hundredths) => fmt(units(hundredths));
+    const rows = M.SYMBOLS.map((_, s) => h('tr', {}, h('td', {}, symImg(s, '44px')), h('td', { text: M.LABELS[s] }), ...M.PAYS[s].map((p) => h('td', { text: money(p) }))));
+    modal({
+      title: 'Gumdrop Falls paytable',
+      className: 'wide',
+      body: h(
+        'div',
+        { class: 'paytable gdf-paytable' },
+        h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), ...M.TIER_LABELS.map((t) => h('th', { text: t })))), h('tbody', {}, rows)),
+        h('p', { class: 'muted', text: `Amounts are for your bet of ${fmt(bet())}. A symbol pays when 8 or more of it are anywhere on the grid. Paying symbols burst, the ones above fall, new ones drop in, and the grid pays again until nothing new pays.` }),
+        h('p', { class: 'muted gdf-pt-special' }, symImg(M.LOLLY, '44px'), h('span', { text: `Lollipops never burst. 4, 5 or 6 in view when a spin’s cascade ends pay ${money(M.LOLLY_PAYS[4])}, ${money(M.LOLLY_PAYS[5])} or ${money(M.LOLLY_PAYS[6])}, and on a paid spin they start ${M.FREE_SPINS} free spins. In the free spins, 3 or more add ${M.EXTRA_SPINS} spins.` })),
+        h('p', { class: 'muted gdf-pt-special' }, symImg(M.BOMB, '44px'), h('span', { text: `Candy bombs land only in the free spins, each with a multiplier from ${M.BOMB_VALUES[0]}× to ${M.BOMB_VALUES[M.BOMB_VALUES.length - 1].toLocaleString('en-US')}×. When a free spin’s cascade ends, the bombs in view add up and multiply that spin’s cascade win. A spin with no win leaves them unused.` })),
+        h('p', { class: 'muted', text: `Ante bet: the spin costs 1.25 times the bet and the free spins come twice as often; wins are still counted on the bet. Buy free spins: for 100 times the bet, the next spin lands four lollipops. A round pays at most 10,000 times the bet.` }),
+        h('p', { class: 'honest', text: 'Long-run return is about 96% on the spin, the ante bet and the bought free spins alike: on average the machine keeps about ₿4 of every ₿100 wagered. Most of what it pays comes in rare big rounds, so any one session swings far from that.' }),
+      ),
+      actions: [{ label: 'Close', value: true, primary: true }],
+    });
+  }
+
+  const offSpace = onSpace(() => (skip ? skip() : controls.press()));
+
+  /** Pays what a running show still owes (the player left, or closed the page, before it ended). */
+  const settle = () => {
+    if (owed > 0) {
+      const amount = owed;
+      owed = 0;
+      store.payout(amount);
+      store.finishRound({});
+    }
+  };
+  window.addEventListener('pagehide', settle);
+
+  // the first screen: a grid with no win on it
+  {
+    let rec;
+    do rec = M.playSpin(randInt, 'base', true);
+    while (rec.steps.length || rec.lollies >= 3);
+    showGrid(rec.start);
+  }
+  paint();
+
+  root.append(
+    h(
+      'section',
+      { class: 'game gumdropfalls' },
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: 'Gumdrop Falls' }), h('span', { class: 'muted small gdf-head-note', text: 'Cascade slot · 96% return' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      stage,
+      h('p', { class: 'hint', text: 'Space to spin. Eight or more of a kind pay anywhere, wins burst and the grid refills, and four lollipops start ten free spins with multiplier bombs. The return is about 96% on average; most of it comes in rare big rounds.' }),
+    ),
+  );
+
+  return {
+    unmount() {
+      dead = true;
+      settle();
+      skip?.();
+      for (const t of timers) clearTimeout(t);
+      timers.clear();
+      clearInterval(tipTimer);
+      controls.destroy();
+      unsubBalance();
+      fx.destroy();
+      offSpace();
+      window.removeEventListener('pagehide', settle);
+    },
+  };
+}
