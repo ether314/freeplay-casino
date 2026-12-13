@@ -191,8 +191,9 @@
 .gdf-frame {
   position: relative;
   flex: none;
-  width: min(100%, (100vh - 356px) * 1.456);
-  width: min(100%, (100dvh - 356px) * 1.456);
+  /* --gf-chrome: everything in the window's height that is not the frame (the site's header and the game's banner, line and bar) */
+  width: min(100%, (100vh - var(--gf-chrome, 356px)) * 1.456);
+  width: min(100%, (100dvh - var(--gf-chrome, 356px)) * 1.456);
   min-width: min(100%, 420px);
   aspect-ratio: 1500 / 1030;
   border-radius: 4.4% / 6.4%;
@@ -257,6 +258,15 @@
 .gdf-line { min-height: 28px; max-width: 100%; padding: 4px 16px; border-radius: 99px; background: rgba(40, 6, 66, 0.8); font-family: var(--body, system-ui, sans-serif); font-size: 15px; font-weight: 800; line-height: 20px; color: #fff; text-align: center; text-wrap: balance; }
 /* a win's sweet, drawn in the line in place of its name; the negative margins keep the line's height */
 .gdf-line-sym { display: inline-block; width: 26px; height: 26px; margin: -5px 0; vertical-align: middle; }
+/* A desktop or a tablet (not a phone, upright or sideways): the win banner sits on the frame's top edge and the pay line on its bottom
+   edge, each over the candy-cane tube and never over a sweet, as the reference clip's banner sits on its frame. The 42 px they give up
+   (8 + 14 above, 8 + 12 below) go to the grid wherever the window's height is what limits it: at 1280 by 720 the grid was 498 px wide,
+   53% of the stage, against the reference's 67%. */
+@media (min-width: 601px) and (min-height: 501px) {
+  .game.gumdropfalls { --gf-chrome: 314px; }
+  .gdf-banner { z-index: 4; margin-bottom: -22px; }
+  .gdf-line { position: relative; z-index: 4; margin-top: -20px; }
+}
 
 /* ---------- the bar: balance, bet, win and the spin button ---------- */
 .gdf-bar {
@@ -757,7 +767,7 @@ body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter:
    Windows under 1200 px wide or 880 px tall are untouched (there the frame is already as large as the window's height allows). */
 @media (min-width: 1200px) and (min-height: 880px) {
   .game.gumdropfalls {
-    --gf-frame: calc((100dvh - 356px - var(--gf-more, 0px)) * 1.456);
+    --gf-frame: calc((100dvh - var(--gf-chrome, 356px) - var(--gf-more, 0px)) * 1.456);
     --gf-wide: max(100%, min(max(calc(var(--gf-frame) + 228px), calc((var(--gf-frame) + 37.24px) / 0.83)), calc(100vw - 64px), 1640px));
     width: var(--gf-wide);
     margin-inline: calc((100% - var(--gf-wide)) / 2);

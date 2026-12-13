@@ -42,6 +42,7 @@
 - On a phone, the Paytable's lollipop and candy bomb rules now run around their pictures and use the box's full width. Beside the picture they stood in a narrow column: the bombs' rule took ten lines at 320 px and takes eight now.
 - The pops when winning sweets burst are a little louder (about a quarter), and two soft swishes are about twice as loud: the old sweets falling out at the start of a spin, and the multiplier flying to the win bar. They were quiet enough to be lost under the music.
 - On a large desktop window the game now fills the screen. From 1200 by 880 it grows past the site's column as far as the window's height allows: at 1920 by 1080 the grid is 942 px wide where it was 729 (49% of the window's width, up from 38%), and at 2560 by 1440 it is 1245 px. From 1500 by 1000 the cards, the bar, SPIN and the win screen grow with it, and the sweets are drawn from larger pictures so they stay sharp. A 1280 by 720 window and every phone are unchanged.
+- On a desktop or a tablet the grid is larger. The win banner now sits on the frame's top edge and the line under the grid on its bottom edge, each over the candy-cane border, and the room they gave up went to the grid. At 1280 by 720 the grid is 556 px wide where it was 498, at 1366 by 768 it is 621 (was 564), and at 1920 by 1080 it is 999 (was 942). Phones are unchanged.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 

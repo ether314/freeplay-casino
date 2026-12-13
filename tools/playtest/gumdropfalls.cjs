@@ -181,7 +181,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     // ---- 0b. a large window: the site's game column is 1004 px wide, which left the game at half a 1920 by 1080 window's width with
     //          a 729 px grid. From 1200 by 880 the game grows past that column as far as the window's height allows (never past the
     //          fold, the window's sides or 1640 px), and from 1500 by 1000 its cards, bar and SPIN grow with it. A 1280 by 720
-    //          window keeps the column. Skipped with --motion and --video, which play a round and need the time. ----
+    //          window keeps the column; there the banner and the pay line sit on the frame's edges so the grid has their room. Skipped with --motion and --video, which play a round and need the time. ----
     if (!MOTION && !VIDEO) {
       const failsBefore = fails.length, seen = [];
       for (const [w, h] of [[1280, 720], [1920, 1080], [2560, 1440]]) {
@@ -195,13 +195,23 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
           const box = (sel) => document.querySelector(sel).getBoundingClientRect();
           const st = box('.gdf-stage'), gr = box('.gdf-grid'), sp = box('.gdf-spin'), bar = box('.gdf-bar'), img = document.querySelector('.gdf-sym img'), ib = img.getBoundingClientRect();
           const note = document.querySelector('.gdf-opt-note'), nl = note ? Math.round(note.getBoundingClientRect().height / parseFloat(getComputedStyle(note).lineHeight)) : 0;
-          return { stage: Math.round(st.width), left: Math.round(st.left), right: Math.round(innerWidth - st.right), bottom: Math.round(st.bottom), grid: Math.round(gr.width), spin: Math.round(sp.width), spinBottom: Math.round(sp.bottom), bar: Math.round(bar.height), stageH: Math.round(st.height), drawn: Math.round(ib.width), natural: img.naturalWidth, sideways: document.documentElement.scrollWidth - innerWidth, note: nl };
+          const fr = box('.gdf-frame'), bn = box('.gdf-banner'), ln = box('.gdf-line');
+          return { lapTop: Math.round((bn.bottom - fr.top) * 10) / 10, overTop: Math.round((bn.bottom - gr.top) * 10) / 10, lapBottom: Math.round((fr.bottom - ln.top) * 10) / 10, overBottom: Math.round((gr.bottom - ln.top) * 10) / 10, spinClear: sp.left >= fr.right || sp.top >= fr.bottom, stage: Math.round(st.width), left: Math.round(st.left), right: Math.round(innerWidth - st.right), bottom: Math.round(st.bottom), grid: Math.round(gr.width), spin: Math.round(sp.width), spinBottom: Math.round(sp.bottom), bar: Math.round(bar.height), stageH: Math.round(st.height), drawn: Math.round(ib.width), natural: img.naturalWidth, sideways: document.documentElement.scrollWidth - innerWidth, note: nl };
         });
         seen.push(`${w} by ${h}: stage ${m.stage} px, grid ${m.grid} px, SPIN ${m.spin} px`);
         check(m.sideways <= 0, `at ${w} by ${h} the page scrolls sideways by ${m.sideways} px`);
         check(m.left >= 32 && m.right >= 32 && Math.abs(m.left - m.right) <= 2, `at ${w} by ${h} the stage sits ${m.left} px from the left edge and ${m.right} px from the right`);
         check(m.natural >= m.drawn, `at ${w} by ${h} a sweet is drawn ${m.drawn} px wide from a ${m.natural} px picture`);
-        if (h < 880) check(m.stage <= 1004, `at ${w} by ${h} the stage is ${m.stage} px wide: a window this short keeps the site's 1004 px column`);
+        // the win banner sits on the frame's top edge and the pay line on its bottom edge (the reference clip's banner does): each over
+        // the candy-cane tube, neither over a sweet, and SPIN stays clear of the frame's corner
+        check(m.lapTop >= 10 && m.lapTop <= 18 && m.overTop <= 1.5, `at ${w} by ${h} the banner is ${m.lapTop} px over the frame's top and ${m.overTop} px over the grid (10 to 18 over the frame, none over the grid)`);
+        check(m.lapBottom >= 8 && m.lapBottom <= 16 && m.overBottom <= 1.5, `at ${w} by ${h} the pay line is ${m.lapBottom} px over the frame's foot and ${m.overBottom} px over the grid (8 to 16 over the frame, none over the grid)`);
+        check(m.spinClear, `at ${w} by ${h} SPIN stands over the frame's corner`);
+        if (h < 880) {
+          check(m.stage <= 1004, `at ${w} by ${h} the stage is ${m.stage} px wide: a window this short keeps the site's 1004 px column`);
+          // 498 px until 2026-12-13, when the banner and the line moved onto the frame's edges and gave their 42 px to the grid
+          check(m.grid >= 540, `at ${w} by ${h} the grid is ${m.grid} px wide (540 or more is expected)`);
+        }
         else {
           check(m.stage > 1004 && m.stage <= 1640, `at ${w} by ${h} the stage is ${m.stage} px wide (more than the 1004 px column and at most 1640 are expected)`);
           check(m.bottom <= h && m.spinBottom <= h, `at ${w} by ${h} the stage ends at ${m.bottom} px and SPIN at ${m.spinBottom} px: below the fold`);
