@@ -704,6 +704,25 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     await closeOverlay();
   }
 
+  /**
+   * The balance does not cover the stake. The status line says what the spin costs, what is left and which bet fits, and the minus
+   * button is pointed out for a moment. (It used to be a toast that said only "Lower it".)
+   */
+  function shortOfStake(cost) {
+    const have = store.getState().balance;
+    let fit = -1;
+    for (let i = 0; i < BETS.length; i++) if (M.costOf(BETS[i], { ante }) <= have) fit = i;
+    const way = fit >= 0 ? `Lower the bet to ${fmt(M.costOf(BETS[fit], { ante }))}${fit > 0 ? ' or less' : ''}.` : ante && BETS[0] <= have ? `Switch the ante bet off to spin at ${fmt(BETS[0])}.` : 'Add tokens in the lobby to play on.';
+    line.textContent = `A spin costs ${fmt(cost)} and you have ${fmt(have)}. ${way}`;
+    const hint = fit >= 0 ? lowerBtn : ante && BETS[0] <= have ? anteBtn : null;
+    if (!hint) return;
+    hint.classList.remove('nudge');
+    void hint.offsetWidth; // so a second press starts the nudge again
+    hint.classList.add('nudge');
+    const t = setTimeout(() => { hint.classList.remove('nudge'); timers.delete(t); }, 1500);
+    timers.add(t);
+  }
+
   // ------------------------------------------------------------------------------------------
   // a round
   // ------------------------------------------------------------------------------------------
@@ -715,7 +734,8 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     const cost = M.costOf(base, { ante, buy: bought });
     const before = store.getState().balance;
     if (!store.placeBet(cost)) {
-      toast(bought ? `Buying the free spins costs ${fmt(cost)}. Lower the bet or add tokens.` : 'Not enough crypto tokens for that bet. Lower it.');
+      if (bought) toast(`Buying the free spins costs ${fmt(cost)}. Lower the bet or add tokens.`);
+      else shortOfStake(cost);
       return { spun: false };
     }
     busy = true;

@@ -2,6 +2,8 @@
 //   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
+//   3. A balance under the stake (B1.50 against a B5.00 bet): the status line names the cost, the balance and the bet that fits, the
+//      minus button is pointed out, and nothing is played.
 //   Before the bought round it opens the Buy card at the opening bet, which the opening balance cannot cover (the card must offer the bet
 //   that fits, not the purchase), then the Buy free spins dialog at the lowest bet: the candy card fits the screen without scrolling, both buttons sit inside
 //   it on one row, and Escape closes it without a round and puts focus back on the Buy button.
@@ -388,6 +390,30 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     check(await page.evaluate(() => document.querySelector('.gdf-ante').getAttribute('aria-pressed') === 'true' && document.querySelector('.gdf-buy').disabled), 'the ante bet did not switch on, or the buy button stayed enabled with it on');
     check((await page.evaluate(() => document.querySelector('.gdf-bet-val').textContent)) === money(MIN_BET * 1.25), 'the bet field does not show 1.25 times the bet with the ante on');
     await spinOnce(MIN_BET * 1.25);
+    // ---- 3. a balance under the stake: the status line says what a spin costs, what is left and which bet fits; nothing is played ----
+    {
+      await page.waitForFunction(() => !document.querySelector('.gdf-spin').disabled, null, { timeout: 20000 });
+      await page.click('.gdf-ante'); // off again
+      // the purse is spent down to B1.50 through the store itself, and the bet raised to B5.00
+      const left = await page.evaluate(async () => { const m = await import('/js/store.js'); const spare = m.getState().balance - 150; if (spare >= 100) m.placeBet(spare); return m.getState().balance; });
+      check(left === 150, `the balance could not be spent down to 150 units for the short-stake check (it is ${left})`);
+      for (let i = 0; i < 2; i++) await page.click('.gdf-step[aria-label="Raise bet"]');
+      const n0 = (await rounds()).length;
+      await page.click('.gdf-spin');
+      await page.waitForTimeout(250);
+      const a = await page.evaluate(() => ({ line: document.querySelector('.gdf-line').textContent, nudge: document.querySelector('.gdf-step[aria-label="Lower bet"]').classList.contains('nudge'), toast: [...document.querySelectorAll('.toast')].map((t) => t.textContent).join(' | '), spinOff: document.querySelector('.gdf-spin').disabled }));
+      const wantLine = `A spin costs ${money(500)} and you have ${money(150)}. Lower the bet to ${money(100)}.`;
+      check(a.line === wantLine, `with B1.50 and a B5.00 bet the status line reads "${a.line}", not "${wantLine}"`);
+      check(a.nudge, 'the minus button was not pointed out when the balance was under the stake');
+      check(!/Not enough/.test(a.toast), `the old toast still shows: ${a.toast}`);
+      check((await rounds()).length === n0 && !a.spinOff, 'a spin the balance could not cover played a round or left SPIN disabled');
+      check((await page.evaluate(async () => (await import('/js/store.js')).getState().balance)) === 150, 'a spin the balance could not cover moved the balance');
+      // the bet the line names can be played
+      for (let i = 0; i < 2; i++) await page.click('.gdf-step[aria-label="Lower bet"]');
+      const r = await spinOnce(MIN_BET);
+      check(r.before === 150, `the spin at the bet the line named started from ${r.before} units, not 150`);
+      console.log(`short of the stake: "${a.line}"; the minus button is pointed out, nothing is played, and the B1.00 spin then plays`);
+    }
     const sounds = await page.evaluate(() => [...new Set(window.__sfxLog.map((x) => x.name))].filter((x) => x.startsWith('gf')).sort());
     for (const s of ['gfdrop', 'gfwhoosh', 'gfwin', 'gfpop', 'gfbomb', 'gfmult', 'gftrigger', 'gfbig', 'gftotal']) check(sounds.includes(s), `the sound ${s} was never asked for`);
     console.log(`paid spins: 12 at ${money(MIN_BET)}, ${wins} paid, ${money(paid)} in all; ante spin played at ${money(MIN_BET * 1.25)}`);

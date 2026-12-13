@@ -245,6 +245,8 @@
 .gdf-spin:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 var(--gf-rasp-shadow), 0 6px 12px rgba(0, 0, 0, 0.5), inset 0 4px 0 rgba(255, 255, 255, 0.5); }
 .gdf-spin:disabled { filter: saturate(0.6) brightness(0.85); cursor: default; }
 .gdf-opt:focus-visible, .gdf-step:focus-visible, .gdf-spin:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
+/* the balance does not cover the stake: the control that fixes it (the minus button, or the ante switch) glows and hops for a moment */
+.gdf-step.nudge, .gdf-opt.nudge { box-shadow: 0 0 0 3px var(--gf-sun), 0 0 16px 5px rgba(255, 243, 107, 0.75); animation: gdf-nudge 0.48s ease-in-out 3; }
 
 /* ---------- the overlays ---------- */
 .gdf-dim { position: absolute; inset: 0; z-index: 6; background: radial-gradient(circle at 50% 44%, rgba(70, 14, 100, 0.5), rgba(18, 0, 36, 0.84)); opacity: 0; pointer-events: none; transition: opacity 0.26s; }
@@ -432,6 +434,7 @@
 @keyframes gdf-log-in { from { opacity: 0; transform: translateX(-60%); } to { opacity: 1; transform: none; } }
 @keyframes gdf-log-out { to { opacity: 0; transform: translateX(-70%); } }
 @keyframes gdf-card-in { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: 1; } }
+@keyframes gdf-nudge { 0%, 100% { transform: none; } 40% { transform: translateY(-5px) scale(1.12); } }
 @keyframes gdf-buy-drop { from { opacity: 0; transform: translateY(-46px) scale(0.6); } to { opacity: 1; transform: none; } }
 @keyframes gdf-letter-hop { 0% { transform: none; } 45% { transform: translateY(-0.14em); } 100% { transform: none; } }
 @keyframes gdf-word-in { 0% { opacity: 0; scale: 0.12; } 15% { opacity: 1; } 72% { opacity: 1; scale: 1.07; } 100% { opacity: 1; scale: 1; } }
@@ -550,7 +553,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gdf-sym.win, .gdf-sym.lolly-win, .gdf-sym.lolly-flip img, .gdf-lollipop.landed img, .gdf-bomb.landed img, .gdf-tip.in, .gdf-big-glow, .gdf-log-row, .gdf-spins, .gdf-card, .gdf-plaque, .gdf-big-word, .gdf-big-letter, .gdf-spins-n.tick, .gdf-banner-win.bump .gdf-banner-mult, .gdf-banner-win.multiplied .gdf-banner-amount, .gdf-big-amount.done, .modal.gdf-modal, .gdf-buy-lolly { animation: none; }
+  .gdf-sym.win, .gdf-sym.lolly-win, .gdf-sym.lolly-flip img, .gdf-lollipop.landed img, .gdf-bomb.landed img, .gdf-tip.in, .gdf-big-glow, .gdf-log-row, .gdf-spins, .gdf-card, .gdf-plaque, .gdf-big-word, .gdf-big-letter, .gdf-spins-n.tick, .gdf-banner-win.bump .gdf-banner-mult, .gdf-banner-win.multiplied .gdf-banner-amount, .gdf-big-amount.done, .modal.gdf-modal, .gdf-buy-lolly, .gdf-step.nudge, .gdf-opt.nudge { animation: none; }
   .gdf-sym.win { filter: brightness(1.4) drop-shadow(0 0 8px #fff); }
   .gdf-big-star.in { animation: none; opacity: 1; scale: 1; }
   .gdf-bomb.boom img { animation: none; opacity: 0; }

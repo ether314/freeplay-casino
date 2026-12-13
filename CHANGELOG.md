@@ -20,6 +20,7 @@
 - Buy free spins now asks in the game's own style: a grape candy card with four lollipops, "10 FREE SPINS", the price, the same plain note about what a bought round pays back, and a yellow Buy button. It used to be the site's dark-and-gold dialog.
 - The Paytable opens in the same candy card: the amounts on a dark striped panel, the lollipop and bomb rules each on their own panel.
 - When your balance does not cover the free spins at the current bet, the Buy card now says so ("₿500.00 · You have ₿100.00") and offers "Set bet to ₿1.00", the highest bet whose free spins you can afford. It used to offer the purchase and then fail.
+- When your balance does not cover a spin, the line under the grid now says what the spin costs, what you have and which bet fits ("A spin costs ₿5.00 and you have ₿1.50. Lower the bet to ₿1.00."), and the minus button glows. It used to be a brief toast.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 
