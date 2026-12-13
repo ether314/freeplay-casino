@@ -108,6 +108,16 @@
 .gdf-spins span { font-size: 14px; letter-spacing: 0.06em; text-shadow: 0 2px 0 rgba(40, 0, 80, 0.7); }
 .gdf-spins-n { font-size: 46px; line-height: 1; color: var(--gf-sun); -webkit-text-stroke: 6px var(--gf-ink); paint-order: stroke fill; }
 .gdf-spins-n.tick { animation: gdf-tick 0.36s ease-out; }
+/* on a wide stage in a window tall enough (a desktop) the counter is a tall card: the words on three lines over a large number, as in
+   the reference. A shorter window keeps the low card, so the win list under it holds more than one row. */
+@media (min-height: 760px) {
+  @container (min-width: 900px) {
+    .gdf-spins { gap: 4px; padding: 12px 8px 12px; }
+    .gdf-spins span { width: min-content; font-size: 23px; line-height: 1.02; letter-spacing: 0.05em; text-align: center; text-shadow: 0 3px 0 rgba(40, 0, 80, 0.7); }
+    .gdf-spins-n { font-size: 66px; text-shadow: 0 5px 0 #b0431f; }
+    .gdf-spins-n.tick { animation-name: gdf-tick-tall; } /* a smaller pop: the large number must not cover the words */
+  }
+}
 
 /* the win list: a candy panel with a striped rim. Each win drops in from the top and lands on the pile at the foot,
    the newest on top, and the pile falls out through the floor when the next spin starts. --drop and --fall are set per row by the game. */
@@ -531,6 +541,7 @@ body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter:
 @keyframes gdf-tip-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-70%); } }
 @keyframes gdf-bump { 0% { scale: 1; } 40% { scale: 1.32; } 100% { scale: 1; } }
 @keyframes gdf-tick { 0% { scale: 1.45; } 100% { scale: 1; } }
+@keyframes gdf-tick-tall { 0% { scale: 1.24; } 100% { scale: 1; } }
 /* a win's row falls from the top of the list (gravity: slow, then fast), lands and settles with one small bounce */
 @keyframes gdf-log-in {
   from { transform: translateY(var(--drop, -120px)); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.75); }

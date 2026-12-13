@@ -4,6 +4,7 @@
 //   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //      The valley's dusk picture must have faded in for the free spins (and its files must load) and out again after them.
+//      On a desktop-sized stage the counter must be the tall card (the words on three lines over a number of 60 px or more).
 //      At desktop sizes the win list beside the grid must be a striped candy panel whose rows are white-rimmed pills that rest on a pile
 //      at the list's foot, the newest on top, none over the top edge.
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
@@ -178,6 +179,22 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       window.__gdfSeen = {};
       const marks = { spins: '.gdf-spins:not([hidden])', intro: '.gdf-overlay.intro:not([hidden])', extra: '.gdf-overlay.extra:not([hidden])', big: '.gdf-overlay.big:not([hidden])', boom: '.gdf-bomb.boom', fly: '.gdf-fly', winning: '.gdf-stage.winning', log: '.gdf-log-row', float: '.gdf-float', win: '.gdf-sym.win' };
       setInterval(() => { for (const [k, sel] of Object.entries(marks)) if (!window.__gdfSeen[k] && document.querySelector(sel)) window.__gdfSeen[k] = performance.now(); }, 40);
+      // the free-spins counter, measured once it has come to rest: how many lines its words take, the number's size, and whether the
+      // words and the number sit inside the card with the number under the words (the tall card of a desktop-sized stage)
+      window.__gdfCounter = null;
+      setInterval(() => {
+        if (window.__gdfCounter) return;
+        const card = document.querySelector('.gdf-spins:not([hidden])');
+        if (!card || card.getAnimations().some((an) => an.playState === 'running')) return;
+        const words = card.querySelector('span'), num = card.querySelector('.gdf-spins-n'), cs = getComputedStyle(words);
+        const c = card.getBoundingClientRect(), w = words.getBoundingClientRect(), n = num.getBoundingClientRect();
+        const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+        window.__gdfCounter = {
+          lines: Math.round(w.height / lh), size: parseFloat(getComputedStyle(num).fontSize),
+          tall: matchMedia('(min-height: 760px)').matches && document.querySelector('.gdf-stage').clientWidth >= 900,
+          inside: w.left >= c.left - 0.5 && w.right <= c.right + 0.5 && w.top >= c.top - 0.5 && n.top >= w.bottom - 8 && n.bottom <= c.bottom + 0.5,
+        };
+      }, 60);
       // the win list beside the grid (hidden at phone sizes): the most rows it held, and how often a pile at rest was not standing on the
       // list's floor, a row was over its top edge, or a new row did not go on top of the pile
       window.__gdfLog = { shown: false, top: 0, loose: 0, out: 0, order: 0, prev: [], rim: '', pill: '' };
@@ -360,6 +377,13 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     for (const k of ['spins', 'intro', 'extra', 'big', 'boom', 'winning', 'float', 'win']) check(!!seen[k], `the bought round never showed: ${k}`);
     if (MOTION) check(!!seen.fly, 'no bomb multiplier flew to the banner');
     check(await page.evaluate(() => document.querySelector('.gdf-spins').hidden && !document.querySelector('.gdf-options').hidden && document.querySelector('.gdf-overlay').hidden), 'the screen did not return to the paid game after the free spins');
+    // the free-spins counter on a desktop-sized stage (900 px or wider, in a window 760 px or taller): the tall card
+    {
+      const C = await page.evaluate(() => window.__gdfCounter);
+      if (check(!!C, 'the free-spins counter was never measured at rest') && C.tall) {
+        if (check(C.lines === 3 && C.size >= 60 && C.inside, `the tall free-spins counter has its words on ${C.lines} line(s) and a ${C.size} px number, ${C.inside ? 'inside' : 'not inside'} the card`)) console.log(`free-spins counter: the tall card, the words on three lines over a ${C.size} px number`);
+      }
+    }
     // the win list (desktop sizes): a candy panel with a striped rim; each win lands on the pile at the foot, the newest on top
     {
       const L = await page.evaluate(() => { const { prev, ...rest } = window.__gdfLog; return rest; });
