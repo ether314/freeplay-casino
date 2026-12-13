@@ -521,8 +521,6 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       line.textContent = `${rec.lollies} lollipops pay ${fmt(units(rec.scatter))}`;
       paid += rec.scatter;
       await pause(900);
-    } else if (!first && rec.lollies >= M.RETRIGGER) {
-      for (let i = 0; i < M.CELLS; i++) if (cellEls[i] && Number(cellEls[i].dataset.kind) === M.LOLLY) cellEls[i].classList.add('win', 'lolly-win');
     }
     return units(paid);
   }
@@ -732,14 +730,18 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
           if (paidNow >= base * BIG_WIN) await bigWin(paidNow);
           else if (spinPaid > 0) await pause(380);
           if (rec.added) {
+            // the reference clip: the grid rests 0.6 s, then the card comes up and the lollipops turn twice on their sticks while it
+            // shows; the next grid falls about half a second after the card has gone
+            await pause(400);
+            for (const el of cellEls) if (el && Number(el.dataset.kind) === M.LOLLY) el.classList.add('lolly-flip');
             sfx('gfretrigger');
             spinsLeftEl.textContent = String(rec.left);
-            await card([h('div', { class: 'gdf-card-num', text: `+${rec.added}` }), h('div', { class: 'gdf-card-title', text: 'FREE SPINS' })], { hold: 1500, cls: 'extra' });
+            await card([h('div', { class: 'gdf-card-num', text: `+${rec.added}` }), h('div', { class: 'gdf-card-title', text: 'FREE SPINS' })], { hold: 1680, cls: 'extra' });
           }
           if (rec.capped) break;
           // the rest before the next free spin: the reference clip holds a grid that paid nothing for about 0.86 s after its last landing,
           // and a grid that paid for about 0.82 s after its last refill lands
-          await pause(spinPaid > 0 ? 260 : 670);
+          await pause(rec.added ? 470 : spinPaid > 0 ? 260 : 670);
         }
         // the end of the free spins: the round's total
         showBanner(false);

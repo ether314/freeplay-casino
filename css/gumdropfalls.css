@@ -181,6 +181,8 @@
 .gdf-lollipop.landed img { animation: gdf-land-shine 0.55s ease-out; }
 .gdf-bomb.landed img { animation: gdf-land-shine 0.55s ease-out; }
 .gdf-sym.lolly-win { animation: gdf-lolly 0.7s ease-in-out infinite alternate; }
+/* extra free spins: the lollipops turn twice on their sticks while the card shows (the reference clip) */
+.gdf-sym.lolly-flip img { animation: gdf-flip 1.2s cubic-bezier(0.45, 0, 0.55, 1) 0.1s both; }
 .gdf-mult { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); font-size: 27px; font-size: 6.2cqw; line-height: 1; white-space: nowrap; color: #fff36b; -webkit-text-stroke: 0.26em #3b0a4f; paint-order: stroke fill; text-shadow: 0 0.09em 0 #23043a; }
 .gdf-mult.n3 { font-size: 23px; font-size: 5.2cqw; }
 .gdf-mult.n4 { font-size: 19px; font-size: 4.4cqw; }
@@ -307,6 +309,7 @@
 
 @keyframes gdf-win { 0% { transform: scale(1); filter: none; } 22% { transform: scale(1.17) rotate(-4deg); filter: brightness(1.2); } 50% { transform: scale(1.06) rotate(3deg); filter: brightness(1.3) drop-shadow(0 0 6px #fff); } 78% { transform: scale(1.15) rotate(-2deg); filter: brightness(1.35) drop-shadow(0 0 8px #fff); } 100% { transform: scale(1.12); filter: brightness(1.5) drop-shadow(0 0 10px #fff); } }
 @keyframes gdf-land-shine { 0% { filter: brightness(1.9) drop-shadow(0 0 12px #fff); transform: scale(1.18); } 100% { filter: none; transform: none; } }
+@keyframes gdf-flip { from { transform: rotateY(0deg); } to { transform: rotateY(720deg); } }
 @keyframes gdf-lolly { from { transform: scale(1) rotate(-5deg); filter: brightness(1.1); } to { transform: scale(1.16) rotate(5deg); filter: brightness(1.35) drop-shadow(0 0 10px #fff); } }
 @keyframes gdf-boom { 0% { transform: scale(1); filter: none; opacity: 1; } 45% { transform: scale(1.22); filter: brightness(2); opacity: 1; } 100% { transform: scale(1.5); filter: brightness(3); opacity: 0; } }
 @keyframes gdf-fuse { 0% { scale: 1; rotate: 0deg; opacity: 1; } 25% { scale: 0.6; rotate: 22deg; opacity: 0.85; } 50% { scale: 1.2; rotate: 45deg; opacity: 1; } 75% { scale: 0.75; rotate: 12deg; opacity: 0.9; } }
@@ -433,7 +436,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gdf-sym.win, .gdf-sym.lolly-win, .gdf-lollipop.landed img, .gdf-bomb.landed img, .gdf-tip.in, .gdf-big-glow, .gdf-log-row, .gdf-spins, .gdf-card, .gdf-plaque, .gdf-big-word, .gdf-big-letter, .gdf-spins-n.tick, .gdf-banner-win.bump .gdf-banner-mult, .gdf-banner-win.multiplied .gdf-banner-amount, .gdf-big-amount.done { animation: none; }
+  .gdf-sym.win, .gdf-sym.lolly-win, .gdf-sym.lolly-flip img, .gdf-lollipop.landed img, .gdf-bomb.landed img, .gdf-tip.in, .gdf-big-glow, .gdf-log-row, .gdf-spins, .gdf-card, .gdf-plaque, .gdf-big-word, .gdf-big-letter, .gdf-spins-n.tick, .gdf-banner-win.bump .gdf-banner-mult, .gdf-banner-win.multiplied .gdf-banner-amount, .gdf-big-amount.done { animation: none; }
   .gdf-sym.win { filter: brightness(1.4) drop-shadow(0 0 8px #fff); }
   .gdf-big-star.in { animation: none; opacity: 1; scale: 1; }
   .gdf-bomb.boom img { animation: none; opacity: 0; }

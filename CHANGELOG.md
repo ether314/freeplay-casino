@@ -13,6 +13,7 @@
 - A candy bomb goes off like the reference's: a white starburst, a puff of pink confetti, and its number grows and flies straight to the win bar, where the amount and the multiplier slide together into the product. Fixed: the first bomb's number used to fly to the corner of the page.
 - The win screen opens the way the reference's does: the plaque first, already counting, then the word grows above it and three stars pop in quick succession. Fixed: each star used to flash as a flat yellow block before its picture appeared.
 - Free spins keep the reference's rhythm: a grid that pays nothing now rests a little under a second before the next one falls (it used to hurry on after 0.6 s).
+- Extra free spins arrive like the reference's: the grid rests a beat, the +5 card comes up, and the three lollipops turn on their sticks while it shows.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 

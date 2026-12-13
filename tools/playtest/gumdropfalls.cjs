@@ -154,7 +154,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       if (LOG) fs.writeFileSync(LOG, JSON.stringify(log.map((x) => ({ name: x.name, t: Math.round(x.t) }))));
       const median = (a) => (a.length ? a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN);
       const after = (t, name) => log.find((x) => x.name === name && x.t > t);
-      const wait = [], count = [], burst = [], flight = [], change = [], pile = [], fuse = [], product = [], deadRest = [], winRest = [];
+      const wait = [], count = [], burst = [], flight = [], change = [], pile = [], fuse = [], product = [], deadRest = [], winRest = [], cardWait = [], cardLong = [];
       log.forEach((e, i) => {
         if (e.name === 'gfwin') {
           const land = log.slice(0, i).reverse().find((x) => x.name === 'gfdrop');
@@ -173,6 +173,12 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
           // the last multiplier of a spin lands, and the banner's product follows: the next gfmult, with no bomb between
           const k = lands ? log.indexOf(lands) : -1;
           if (k >= 0 && log[k + 1] && log[k + 1].name === 'gfmult' && log[k + 1].t - lands.t < 3000) product.push(log[k + 1].t - lands.t);
+        } else if (e.name === 'gfretrigger') {
+          // the extra-spins card: how long after the grid's last landing it comes, and how long until the next grid falls
+          const land = log.slice(0, i).reverse().find((x) => x.name === 'gfdrop');
+          if (land && e.t - land.t < 3000) cardWait.push(e.t - land.t);
+          const next = after(e.t, 'gfwhoosh');
+          if (next && next.t - e.t < 6000) cardLong.push(next.t - e.t);
         } else if (e.name === 'gfwhoosh') {
           // a change of grid: the old one starts to fall out, and the six columns of the new one land (the next six thuds)
           const drops = [];
@@ -190,7 +196,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
           }
         }
       });
-      const paces = [['wait before a win', wait, 350, 230, 480], ['win count', count, 600, 480, 760], ['burst before the refill', burst, 300, 230, 430], ['bomb off to its number leaving', fuse, 250, 180, 340], ['multiplier flight', flight, 430, 330, 530], ['last multiplier landed to the product', product, 800, 650, 950], ['a change of grid, first fall to last landing', change, 1500, 1300, 1700], ['first column landed to last', pile, 330, 250, 420], ['rest after a free spin that paid nothing', deadRest, 860, 700, 1020], ['rest after a free spin that paid', winRest, 820, 660, 980]];
+      const paces = [['wait before a win', wait, 350, 230, 480], ['win count', count, 600, 480, 760], ['burst before the refill', burst, 300, 230, 430], ['bomb off to its number leaving', fuse, 250, 180, 340], ['multiplier flight', flight, 430, 330, 530], ['last multiplier landed to the product', product, 800, 650, 950], ['a change of grid, first fall to last landing', change, 1500, 1300, 1700], ['first column landed to last', pile, 330, 250, 420], ['rest after a free spin that paid nothing', deadRest, 860, 700, 1020], ['rest after a free spin that paid', winRest, 820, 660, 980], ['landing to the extra-spins card', cardWait, 600, 450, 750], ['extra-spins card to the next fall', cardLong, 2400, 2000, 2800]];
       console.log('pace at full speed, median ms (the clip): ' + paces.map(([name, a, clip]) => `${name} ${Math.round(median(a))} (${clip}, ${a.length} seen)`).join('; '));
       for (const [name, a, , lo, hi] of paces) check(a.length > 0 && median(a) >= lo && median(a) <= hi, `pace: ${name} is ${Math.round(median(a))} ms over ${a.length} samples, outside ${lo} to ${hi}`);
     }
