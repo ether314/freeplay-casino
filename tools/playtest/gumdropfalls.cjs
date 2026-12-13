@@ -10,6 +10,7 @@
 //      at the list's foot, the newest on top, none over the top edge. With --motion, a win that lands on a full pile must make the
 //      rows under it fall one place, not jump (try --width 1280 --height 700, where the list holds two rows).
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
+//      The ante card's white words must stand at 4.5 to 1 or more against its filling, switched off and switched on.
 //      Between them, Auto spins: the site's Turbo and Auto controls and the Auto spins dialog wear the game's candy style, the card fits
 //      a 390 by 844 screen (and any window 640 px or wider from 520 px tall) without scrolling with every control 44 px or more, a short run's rounds add up and end on Stop, and the
 //      bet, ante and buy controls are free again afterwards.
@@ -631,8 +632,18 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       n = all.length;
       if (fails.length === failsBefore) console.log(`auto spins: candy card${autoFits ? `, fits ${W} by ${H} without scrolling` : ''}, every control 44 px or more; a run of ${all.length - n0} rounds added up, Stop ended it and the bet controls came free`);
     }
+    // the ante card's white words against the lightest stop of its filling (the top of the gradient), switched off and on: 4.5 to 1 or more
+    const anteContrast = () => page.evaluate(() => {
+      const m = /rgba?\((\d+), (\d+), (\d+)/.exec(getComputedStyle(document.querySelector('.gdf-ante')).backgroundImage);
+      if (!m) return 0;
+      const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+      return Math.round((1.05 / (0.2126 * lin(+m[1]) + 0.7152 * lin(+m[2]) + 0.0722 * lin(+m[3]) + 0.05)) * 100) / 100;
+    });
+    const anteOff = await anteContrast();
     await page.click('.gdf-ante');
     check(await page.evaluate(() => document.querySelector('.gdf-ante').getAttribute('aria-pressed') === 'true' && document.querySelector('.gdf-buy').disabled), 'the ante bet did not switch on, or the buy button stayed enabled with it on');
+    const anteOn = await anteContrast();
+    if (check(anteOff >= 4.5 && anteOn >= 4.5, `the ante card's white words stand at ${anteOff} to 1 switched off and ${anteOn} to 1 switched on; 4.5 to 1 is wanted in both`)) console.log(`ante card: white words at ${anteOff} to 1 switched off and ${anteOn} to 1 switched on`);
     check((await page.evaluate(() => document.querySelector('.gdf-bet-val').textContent)) === money(MIN_BET * 1.25), 'the bet field does not show 1.25 times the bet with the ante on');
     await spinOnce(MIN_BET * 1.25);
     // ---- 3. a balance under the stake: the status line says what a spin costs, what is left and which bet fits; nothing is played ----

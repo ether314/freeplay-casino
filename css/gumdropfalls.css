@@ -88,11 +88,13 @@
 .gdf-opt:disabled { filter: saturate(0.45) brightness(0.78); cursor: not-allowed; }
 .gdf-opt-title { font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; text-shadow: 0 2px 0 rgba(60, 0, 50, 0.6); }
 .gdf-buy-price { font-size: 21px; line-height: 1.1; color: var(--gf-sun); text-shadow: 0 2px 0 rgba(60, 0, 50, 0.7); font-variant-numeric: tabular-nums; }
-.gdf-ante { background: linear-gradient(180deg, #17806a, #0b5346); box-shadow: 0 4px 0 #063a31, 0 9px 14px rgba(40, 0, 60, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.35); }
-.gdf-ante:active:not(:disabled) { box-shadow: 0 1px 0 #063a31, 0 4px 8px rgba(40, 0, 60, 0.4); }
+/* the ante card is the blue of the logo's second word, so the two cards are the logo's two colors (it was a dark teal, a color nothing else here has) */
+.gdf-ante { background: linear-gradient(180deg, #2468d6, #17409a); box-shadow: 0 4px 0 #0e2a6c, 0 9px 14px rgba(40, 0, 60, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.4); }
+.gdf-ante:active:not(:disabled) { box-shadow: 0 1px 0 #0e2a6c, 0 4px 8px rgba(40, 0, 60, 0.4); }
+.gdf-ante .gdf-opt-title { text-shadow: 0 2px 0 rgba(8, 20, 70, 0.6); }
 .gdf-ante-state { min-width: 52px; padding: 0 10px; border-radius: 99px; background: rgba(0, 0, 0, 0.42); font-size: 15px; line-height: 1.35; letter-spacing: 0.06em; }
-.gdf-ante.on { background: linear-gradient(180deg, #0f9d6e, #08694a); }
-.gdf-ante.on .gdf-ante-state { background: var(--gf-sun); color: #123; }
+.gdf-ante.on { background: linear-gradient(180deg, #1f6ae0, #123fb8); box-shadow: 0 4px 0 #0e2a6c, 0 0 16px 3px rgba(255, 243, 107, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.45); }
+.gdf-ante.on .gdf-ante-state { background: var(--gf-sun); color: #0c1c52; }
 .gdf-opt-note { font-family: var(--body, system-ui, sans-serif); font-size: 12px; font-weight: 800; line-height: 1.2; }
 
 .gdf-spins {

@@ -36,6 +36,7 @@
 - The Auto spins card no longer needs scrolling in a laptop-sized window (640 px or wider, 520 to 799 px tall): its choices sit in two columns there. At 1366 by 768 it scrolled by 22 px, at 1280 by 720 by 65 px.
 - On a desktop (1180 px or wider) the Paytable shows the pays and the rules side by side, all in view without scrolling. Before, it was one long column that scrolled even on a 1920 by 1080 screen.
 - When a win lands on a full win list, the oldest row drops out through the floor and the rows above it fall one place. Before, they jumped down a place. With reduced motion the list changes at once, as before.
+- The Ante bet card is now the blue of the logo's second word, beside the raspberry Buy card. It was a dark teal that matched nothing else. Switched on, its white words are easier to read (5.0 to 1, from 3.5 to 1).
 
 ## Games lane: new game Dice Order and Dice Order Boost
 
