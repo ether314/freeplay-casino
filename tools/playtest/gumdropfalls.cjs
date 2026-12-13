@@ -4,6 +4,8 @@
 //   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //      The valley's dusk picture must have faded in for the free spins (and its files must load) and out again after them.
+//      At desktop sizes the win list beside the grid must be a striped candy panel whose rows are white-rimmed pills that rest on a pile
+//      at the list's foot, the newest on top, none over the top edge.
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
 //      Between them, Auto spins: the site's Turbo and Auto controls and the Auto spins dialog wear the game's candy style, the card fits
 //      a 390 by 844 screen without scrolling with every control 44 px or more, a short run's rounds add up and end on Stop, and the
@@ -176,6 +178,30 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       window.__gdfSeen = {};
       const marks = { spins: '.gdf-spins:not([hidden])', intro: '.gdf-overlay.intro:not([hidden])', extra: '.gdf-overlay.extra:not([hidden])', big: '.gdf-overlay.big:not([hidden])', boom: '.gdf-bomb.boom', fly: '.gdf-fly', winning: '.gdf-stage.winning', log: '.gdf-log-row', float: '.gdf-float', win: '.gdf-sym.win' };
       setInterval(() => { for (const [k, sel] of Object.entries(marks)) if (!window.__gdfSeen[k] && document.querySelector(sel)) window.__gdfSeen[k] = performance.now(); }, 40);
+      // the win list beside the grid (hidden at phone sizes): the most rows it held, and how often a pile at rest was not standing on the
+      // list's floor, a row was over its top edge, or a new row did not go on top of the pile
+      window.__gdfLog = { shown: false, top: 0, loose: 0, out: 0, order: 0, prev: [], rim: '', pill: '' };
+      setInterval(() => {
+        const L = window.__gdfLog, log = document.querySelector('.gdf-log');
+        if (!log || getComputedStyle(log).display === 'none') return;
+        L.shown = true;
+        L.rim = getComputedStyle(log).backgroundImage;
+        const rows = [...log.querySelectorAll('.gdf-log-row:not(.out)')];
+        L.top = Math.max(L.top, rows.length);
+        if (rows.length === L.prev.length + 1 && !rows.slice(1).every((r, i) => r === L.prev[i])) L.order++;
+        L.prev = rows;
+        if (!rows.length || rows.some((r) => r.getAnimations().some((an) => an.playState === 'running'))) { L.wasLoose = L.wasOut = false; return; }
+        const cs = getComputedStyle(rows[0]);
+        L.pill = `${cs.borderTopWidth} ${cs.borderTopStyle} ${cs.borderTopColor} / ${parseFloat(cs.borderTopLeftRadius) >= rows[0].offsetHeight / 2 ? 'pill' : 'square'}`;
+        const box = log.getBoundingClientRect(), top = box.top + log.clientTop, floor = top + log.clientHeight;
+        const rs = rows.map((r) => r.getBoundingClientRect()), foot = Math.max(...rs.map((r) => r.bottom));
+        // a fault counts when two samples in a row see it (80 ms apart): one sample can fall between a change of the list's height
+        // and the game's answer to it, before anything is painted
+        const loose = foot > floor + 0.5 || floor - foot > 14, out = rs.some((r) => r.top < top - 0.5);
+        if (loose && L.wasLoose) L.loose++;
+        if (out && L.wasOut) L.out++;
+        L.wasLoose = loose; L.wasOut = out;
+      }, 80);
       // the dusk backdrop: how far the night picture has faded in while the free spins play, and which picture it is
       window.__gdfDusk = { top: 0, image: '' };
       setInterval(() => {
@@ -334,6 +360,20 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     for (const k of ['spins', 'intro', 'extra', 'big', 'boom', 'winning', 'float', 'win']) check(!!seen[k], `the bought round never showed: ${k}`);
     if (MOTION) check(!!seen.fly, 'no bomb multiplier flew to the banner');
     check(await page.evaluate(() => document.querySelector('.gdf-spins').hidden && !document.querySelector('.gdf-options').hidden && document.querySelector('.gdf-overlay').hidden), 'the screen did not return to the paid game after the free spins');
+    // the win list (desktop sizes): a candy panel with a striped rim; each win lands on the pile at the foot, the newest on top
+    {
+      const L = await page.evaluate(() => { const { prev, ...rest } = window.__gdfLog; return rest; });
+      if (L.shown) {
+        const failsBefore = fails.length;
+        check(L.top >= 1, 'the win list beside the grid never held a row during the bought round');
+        check(/repeating-linear-gradient/.test(L.rim), 'the win list has no candy-striped rim');
+        check(/^2px solid rgb\(255, 255, 255\) \/ pill$/.test(L.pill), `a row of the win list is not a white-rimmed pill (${L.pill || 'no row measured'})`);
+        check(L.loose === 0, `${L.loose} time(s) the win list's pile was at rest off the list's floor`);
+        check(L.out === 0, `${L.out} time(s) a row of the win list was over the list's top edge`);
+        check(L.order === 0, `${L.order} time(s) a new win did not go on top of the win list's pile`);
+        if (fails.length === failsBefore) console.log(`win list: a striped candy panel; up to ${L.top} row(s), each a white-rimmed pill resting on the pile at the foot, the newest on top`);
+      }
+    }
     // the free spins play at dusk: the night picture of the valley fades in over the day one, and out again afterwards
     {
       const dusk = await page.evaluate(async () => {

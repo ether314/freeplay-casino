@@ -28,6 +28,7 @@
 - The free spins now play at dusk: the valley behind the grid fades to a blue-violet evening with stars, frosted hills and glowing lollipops, and back to day when the round ends. It was a tint on the daytime picture.
 - The note under Turbo and Auto spins ("Turbo is on…", a run's summary) sits on a dark pill, so it reads against the valley.
 - On a slow connection the game now shows "Unwrapping the sweets…" with a candy bar while its pictures arrive, then reveals the whole grid at once; SPIN and Buy free spins wait until then. Before, the sweets popped in one at a time and SPIN was already live.
+- The win list beside the grid is now a pink candy panel with a striped rim. Each win drops in from the top and lands on a pile at the foot, the newest on top, and the pile falls away when the next spin starts. Before, it was a faint box with dark rows listed from the top. After free spins, the pile no longer stands over the list's top edge.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 

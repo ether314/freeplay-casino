@@ -160,6 +160,9 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     paint();
   });
   autoWatch.observe(stage, { attributes: true, attributeFilter: ['class'] });
+  // the win list keeps its pile inside itself when its height changes (function trimLog, below)
+  const logWatch = new ResizeObserver(() => trimLog());
+  logWatch.observe(log);
 
   const syncBalance = () => countUp(balEl, store.getState().balance, 400);
   syncBalance();
@@ -424,14 +427,32 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   }
   function addLog(win) {
     const row = h('div', { class: 'gdf-log-row' }, h('b', { text: String(win.count) }), symImg(win.symbol, '34px'), h('span', { text: fmt(units(win.pay)) }));
+    // the newest win goes on top of the pile at the foot of the list, and falls to it from the list's top edge
     log.prepend(row);
-    while (log.children.length > 7) log.lastChild.remove();
+    trimLog();
+    row.style.setProperty('--drop', `${-(row.offsetTop + row.offsetHeight + 8)}px`);
+  }
+  // the pile never stands taller than the list: the oldest win, at the foot, makes room (also when the list gets shorter,
+  // as it does when the options come back after the free spins)
+  function trimLog() {
+    const rows = [...log.children].filter((el) => !el.classList.contains('out'));
+    if (rows.length < 2) return;
+    const room = log.clientHeight - 12, each = rows[0].offsetHeight + 4;
+    if (each <= 4 || room <= 0) return;
+    while (rows.length > 1 && rows.length * each - 4 > room) rows.pop().remove();
   }
   function clearLog() {
-    for (const row of [...log.children]) {
+    // the pile drops out through the floor of the list
+    // (each row is lifted out of the list's flow where it stands, so a win that comes while they fall lands on the floor, not on them)
+    const fall = `${log.clientHeight + 8}px`;
+    const rows = [...log.children].filter((el) => !el.classList.contains('out'));
+    const feet = rows.map((row) => log.clientHeight - row.offsetTop - row.offsetHeight);
+    rows.forEach((row, i) => {
+      row.style.setProperty('--fall', fall);
+      row.style.bottom = `${feet[i]}px`;
       row.classList.add('out');
-      setTimeout(() => row.remove(), 260);
-    }
+      setTimeout(() => row.remove(), 240);
+    });
   }
   function floatText(text, x, y, cls = '') {
     const el = h('div', { class: 'gdf-float ' + cls, text });
@@ -1019,6 +1040,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       timers.clear();
       clearInterval(tipTimer);
       autoWatch.disconnect();
+    logWatch.disconnect();
       controls.destroy();
       unsubBalance();
       fx.destroy();

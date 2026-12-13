@@ -109,12 +109,23 @@
 .gdf-spins-n { font-size: 46px; line-height: 1; color: var(--gf-sun); -webkit-text-stroke: 6px var(--gf-ink); paint-order: stroke fill; }
 .gdf-spins-n.tick { animation: gdf-tick 0.36s ease-out; }
 
-.gdf-log { flex: 1 1 0; min-height: 44px; display: flex; flex-direction: column; gap: 5px; padding: 7px; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 16px; background: rgba(255, 120, 196, 0.3); overflow: hidden; }
-.gdf-log-row { flex: none; display: grid; grid-template-columns: 24px 34px 1fr; align-items: center; gap: 6px; padding: 1px 8px 1px 6px; border-radius: 12px; background: rgba(74, 12, 100, 0.78); font-size: 16px; animation: gdf-log-in 0.28s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+/* the win list: a candy panel with a striped rim. Each win drops in from the top and lands on the pile at the foot,
+   the newest on top, and the pile falls out through the floor when the next spin starts. --drop and --fall are set per row by the game. */
+.gdf-log {
+  position: relative; flex: 1 1 0; min-height: 58px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 6px 5px; /* 58: room for one row */
+  border: 5px solid transparent; border-radius: 20px;
+  background:
+    linear-gradient(118deg, transparent 0 20%, rgba(255, 255, 255, 0.12) 20% 33%, transparent 33% 54%, rgba(255, 255, 255, 0.08) 54% 61%, transparent 61%) padding-box,
+    linear-gradient(180deg, #f060bc, #d63a9e) padding-box,
+    repeating-linear-gradient(-45deg, #fff 0 7px, #ff5cae 7px 14px) border-box;
+  box-shadow: 0 4px 0 var(--gf-rasp-shadow), 0 9px 14px rgba(40, 0, 60, 0.4);
+  overflow: hidden;
+}
+.gdf-log-row { flex: none; display: grid; grid-template-columns: 22px 32px 1fr; align-items: center; gap: 5px; padding: 0 9px 0 5px; border: 2px solid #fff; border-radius: 999px; background: linear-gradient(180deg, var(--gf-rasp), #a3106c); box-shadow: 0 2px 0 rgba(90, 10, 68, 0.55); font-size: 16px; text-shadow: 0 2px 0 rgba(74, 6, 56, 0.85); animation: gdf-log-in 0.3s linear both; }
 .gdf-log-row b { font-weight: 400; text-align: right; color: var(--gf-sun); }
-.gdf-log-row img { width: 34px; height: 34px; }
+.gdf-log-row img { width: 32px; height: 32px; }
 .gdf-log-row span { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.gdf-log-row.out { animation: gdf-log-out 0.25s ease-in forwards; }
+.gdf-log-row.out { position: absolute; left: 5px; right: 5px; animation: gdf-log-out 0.22s cubic-bezier(0.5, 0, 1, 0.7) forwards; }
 
 .gdf-tools .pm-tools { margin-top: 0; gap: 6px; }
 .gdf-tools .pm-row { gap: 6px; }
@@ -520,8 +531,14 @@ body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter:
 @keyframes gdf-tip-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-70%); } }
 @keyframes gdf-bump { 0% { scale: 1; } 40% { scale: 1.32; } 100% { scale: 1; } }
 @keyframes gdf-tick { 0% { scale: 1.45; } 100% { scale: 1; } }
-@keyframes gdf-log-in { from { opacity: 0; transform: translateX(-60%); } to { opacity: 1; transform: none; } }
-@keyframes gdf-log-out { to { opacity: 0; transform: translateX(-70%); } }
+/* a win's row falls from the top of the list (gravity: slow, then fast), lands and settles with one small bounce */
+@keyframes gdf-log-in {
+  from { transform: translateY(var(--drop, -120px)); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.75); }
+  66% { transform: translateY(0); animation-timing-function: ease-out; }
+  82% { transform: translateY(-4px); animation-timing-function: ease-in; }
+  to { transform: none; }
+}
+@keyframes gdf-log-out { to { transform: translateY(var(--fall, 240px)); } }
 @keyframes gdf-card-in { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: 1; } }
 @keyframes gdf-nudge { 0%, 100% { transform: none; } 40% { transform: translateY(-5px) scale(1.12); } }
 @keyframes gdf-buy-drop { from { opacity: 0; transform: translateY(-46px) scale(0.6); } to { opacity: 1; transform: none; } }
