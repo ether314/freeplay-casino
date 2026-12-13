@@ -7,7 +7,8 @@
 //      The win screen's word must be jelly letters (a filled copy over each letter's outline) in four or more candy colors.
 //      On a desktop-sized stage the counter must be the tall card (the words on three lines over a number of 60 px or more).
 //      At desktop sizes the win list beside the grid must be a striped candy panel whose rows are white-rimmed pills that rest on a pile
-//      at the list's foot, the newest on top, none over the top edge.
+//      at the list's foot, the newest on top, none over the top edge. With --motion, a win that lands on a full pile must make the
+//      rows under it fall one place, not jump (try --width 1280 --height 700, where the list holds two rows).
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
 //      Between them, Auto spins: the site's Turbo and Auto controls and the Auto spins dialog wear the game's candy style, the card fits
 //      a 390 by 844 screen (and any window 640 px or wider from 520 px tall) without scrolling with every control 44 px or more, a short run's rounds add up and end on Stop, and the
@@ -214,7 +215,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       }, 60);
       // the win list beside the grid (hidden at phone sizes): the most rows it held, and how often a pile at rest was not standing on the
       // list's floor, a row was over its top edge, or a new row did not go on top of the pile
-      window.__gdfLog = { shown: false, top: 0, loose: 0, out: 0, order: 0, watching: false, rim: '', pill: '' };
+      window.__gdfLog = { shown: false, top: 0, loose: 0, out: 0, order: 0, full: 0, fell: 0, watching: false, rim: '', pill: '' };
       setInterval(() => {
         const L = window.__gdfLog, log = document.querySelector('.gdf-log');
         if (!log || getComputedStyle(log).display === 'none') return;
@@ -226,7 +227,21 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         // under reduced motion a clear and three new wins can fall between two samples)
         if (!L.watching) {
           L.watching = true;
-          new MutationObserver((list) => { for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && m.previousSibling !== null) L.order++; }).observe(log, { childList: true });
+          new MutationObserver((list) => {
+            const added = [];
+            let gone = 0;
+            for (const m of list) {
+              for (const n of m.addedNodes) if (n.nodeType === 1) { added.push(n); if (m.previousSibling !== null) L.order++; }
+              gone += m.removedNodes.length;
+            }
+            // a win put on a full pile: the oldest row leaves (taken out at once, or on its way out through the floor), and the
+            // rows that stay must fall the place it leaves (a running fall), not jump to it
+            const stay = [...log.querySelectorAll('.gdf-log-row:not(.out)')].filter((r) => !added.includes(r));
+            if (added.length && stay.length && (gone || log.querySelector('.gdf-log-row.out'))) {
+              L.full++;
+              if (stay.every((r) => r.getAnimations().some((an) => an.id === 'gdf-log-fall'))) L.fell++;
+            }
+          }).observe(log, { childList: true });
         }
         if (!rows.length || rows.some((r) => r.getAnimations().some((an) => an.playState === 'running'))) { L.wasLoose = L.wasOut = false; return; }
         const cs = getComputedStyle(rows[0]);
@@ -438,7 +453,9 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         check(L.loose === 0, `${L.loose} time(s) the win list's pile was at rest off the list's floor`);
         check(L.out === 0, `${L.out} time(s) a row of the win list was over the list's top edge`);
         check(L.order === 0, `${L.order} time(s) a new win did not go on top of the win list's pile`);
-        if (fails.length === failsBefore) console.log(`win list: a striped candy panel; up to ${L.top} row(s), each a white-rimmed pill resting on the pile at the foot, the newest on top`);
+        // full motion only: under reduced motion the oldest row is taken out at once, by design
+        if (MOTION) check(L.fell === L.full, `${L.full - L.fell} of ${L.full} time(s) a win landed on a full win list and the rows under it jumped a place instead of falling`);
+        if (fails.length === failsBefore) console.log(`win list: a striped candy panel; up to ${L.top} row(s), each a white-rimmed pill resting on the pile at the foot, the newest on top${MOTION ? (L.full ? `; ${L.full} win(s) landed on a full pile and the rows under them fell one place` : '; no win landed on a full pile in this round') : ''}`);
       }
     }
     // the free spins play at dusk: the night picture of the valley fades in over the day one, and out again afterwards

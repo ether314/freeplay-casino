@@ -35,6 +35,7 @@
 - The win screen's word ("SUGAR STORM!" and the others) is now glossy jelly letters: each fades from a pale top through its candy color to a deeper shade, with a shine across the top. Before, the letters were flat colors.
 - The Auto spins card no longer needs scrolling in a laptop-sized window (640 px or wider, 520 to 799 px tall): its choices sit in two columns there. At 1366 by 768 it scrolled by 22 px, at 1280 by 720 by 65 px.
 - On a desktop (1180 px or wider) the Paytable shows the pays and the rules side by side, all in view without scrolling. Before, it was one long column that scrolled even on a 1920 by 1080 screen.
+- When a win lands on a full win list, the oldest row drops out through the floor and the rows above it fall one place. Before, they jumped down a place. With reduced motion the list changes at once, as before.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 

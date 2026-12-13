@@ -429,17 +429,39 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     const row = h('div', { class: 'gdf-log-row' }, h('b', { text: String(win.count) }), symImg(win.symbol, '34px'), h('span', { text: fmt(units(win.pay)) }));
     // the newest win goes on top of the pile at the foot of the list, and falls to it from the list's top edge
     log.prepend(row);
-    trimLog();
+    trimLog(row);
     row.style.setProperty('--drop', `${-(row.offsetTop + row.offsetHeight + 8)}px`);
   }
   // the pile never stands taller than the list: the oldest win, at the foot, makes room (also when the list gets shorter,
-  // as it does when the options come back after the free spins)
-  function trimLog() {
+  // as it does when the options come back after the free spins). It drops out through the floor, and the rows above it
+  // fall the one place it leaves, so the pile moves like sweets and does not jump. `fresh` is a row just put on top,
+  // which is still to fall from the list's top edge and lands in its own place.
+  function trimLog(fresh = null) {
     const rows = [...log.children].filter((el) => !el.classList.contains('out'));
     if (rows.length < 2) return;
     const room = log.clientHeight - 12, each = rows[0].offsetHeight + 4;
     if (each <= 4 || room <= 0) return;
-    while (rows.length > 1 && rows.length * each - 4 > room) rows.pop().remove();
+    const over = [];
+    while (rows.length > 1 && rows.length * each - 4 > room) over.push(rows.pop());
+    if (!over.length) return;
+    if (calm()) { over.forEach((row) => row.remove()); return; }
+    const fall = `${log.clientHeight + 8}px`;
+    const feet = over.map((row) => log.clientHeight - row.offsetTop - row.offsetHeight);
+    over.forEach((row, i) => {
+      row.style.setProperty('--fall', fall);
+      row.style.bottom = `${feet[i]}px`;
+      row.classList.add('out');
+      setTimeout(() => row.remove(), 240);
+    });
+    const by = over.length * each;
+    rows.forEach((row) => {
+      if (row === fresh) return;
+      // a row that is still falling from an earlier trim carries on from where it is
+      const parts = getComputedStyle(row).translate.split(' ');
+      const from = (parts.length > 1 ? parseFloat(parts[1]) || 0 : 0) - by;
+      row.getAnimations().forEach((an) => { if (an.id === 'gdf-log-fall') an.cancel(); });
+      row.animate([{ translate: `0 ${from}px` }, { translate: '0 0' }], { duration: 200, easing: 'cubic-bezier(0.5, 0, 1, 0.75)' }).id = 'gdf-log-fall';
+    });
   }
   function clearLog() {
     // the pile drops out through the floor of the list
