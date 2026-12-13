@@ -513,6 +513,21 @@ body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter:
 .modal.gdf-modal .gdf-paytable p.muted { color: #fff; font-family: var(--body, system-ui, sans-serif); font-size: 15px; font-weight: 600; line-height: 1.45; }
 .modal.gdf-modal .gdf-paytable .gdf-pt-special { padding: 9px 14px; border-radius: 16px; background: rgba(26, 0, 58, 0.42); }
 .modal.gdf-modal .gdf-paytable .honest { margin-top: 0; }
+/* a wide window (a desktop): the pays on the left, the rules beside them, so the whole card is in view without scrolling
+   (one column is 1061 px tall and scrolled by 380 px at 1366 by 768) */
+@media (min-width: 1180px) {
+  .modal.wide.gdf-modal:has(.gdf-paytable) { width: min(1120px, 100%); max-width: 1120px; }
+  .modal.gdf-modal .gdf-paytable { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); column-gap: 22px; align-items: start; }
+  .modal.gdf-modal .gdf-paytable table { margin-bottom: 0; }
+  .modal.gdf-modal .gdf-pt-notes > :first-child { margin-top: 0; }
+  .modal.gdf-modal .gdf-pt-notes > :last-child { margin-bottom: 0; }
+}
+/* the same in a window under 760 px tall: the rules a little tighter, so Boost's extra paragraph still fits a 720 px window */
+@media (min-width: 1180px) and (max-height: 759px) {
+  .modal.gdf-modal .gdf-pt-notes > p { margin-top: 0; margin-bottom: 9px; }
+  .modal.gdf-modal .gdf-paytable p.muted { font-size: 14.5px; line-height: 1.4; }
+  .modal.gdf-modal .gdf-paytable .gdf-pt-special { padding: 7px 12px; }
+}
 @media (max-width: 480px) {
   .modal.wide.gdf-modal { padding: 16px 12px 20px; }
   .modal.wide.gdf-modal:has(.gdf-paytable) > h2 { font-size: 22px; -webkit-text-stroke-width: 5px; }

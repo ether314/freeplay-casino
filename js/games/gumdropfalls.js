@@ -949,12 +949,17 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
         'div',
         { class: 'paytable gdf-paytable' },
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), ...M.TIER_LABELS.map((t) => h('th', { text: t })))), h('tbody', {}, rows)),
-        h('p', { class: 'muted', text: `Amounts are for your bet of ${fmt(bet())}. A symbol pays when 8 or more of it are anywhere on the grid. Paying symbols burst, the ones above fall, new ones drop in, and the grid pays again until nothing new pays.` }),
-        h('p', { class: 'muted gdf-pt-special' }, symImg(M.LOLLY, '44px'), h('span', { text: `Lollipops never burst. 4, 5 or 6 in view when a spin’s cascade ends pay ${money(model.lollyPays[4])}, ${money(model.lollyPays[5])} or ${money(model.lollyPays[6])}, and on a paid spin they start ${M.FREE_SPINS} free spins. In the free spins, 3 or more add ${M.EXTRA_SPINS} spins.` })),
-        h('p', { class: 'muted gdf-pt-special' }, symImg(M.BOMB, '44px'), h('span', { text: `Candy bombs land only in the free spins, each with a multiplier from ${M.BOMB_VALUES[0]}× to ${M.BOMB_VALUES[M.BOMB_VALUES.length - 1].toLocaleString('en-US')}×. When a free spin’s cascade ends, the bombs in view add up and multiply that spin’s cascade win. A spin with no win leaves them unused.` })),
-        h('p', { class: 'muted', text: `Ante bet: the spin costs 1.25 times the bet and the free spins come twice as often; wins are still counted on the bet. Buy free spins: for 100 times the bet, the next spin lands four lollipops. A round pays at most 10,000 times the bet.` }),
-        boost ? h('p', { class: 'muted', text: 'This is the player-favored version of Gumdrop Falls: the same grid and rules, with every line of the paytable about 6% higher.' }) : null,
-        h('p', { class: 'honest', text: `Long-run return is about ${pct}% on the spin, the ante bet and the bought free spins alike: on average the machine ${average} wagered. Most of what it pays comes in rare big rounds, so any one session swings far from that${boost ? ', and most sessions end behind' : ''}.` }),
+        // the words sit in their own column beside the table in a wide window (css/gumdropfalls.css, .gdf-pt-notes)
+        h(
+          'div',
+          { class: 'gdf-pt-notes' },
+          h('p', { class: 'muted', text: `Amounts are for your bet of ${fmt(bet())}. A symbol pays when 8 or more of it are anywhere on the grid. Paying symbols burst, the ones above fall, new ones drop in, and the grid pays again until nothing new pays.` }),
+          h('p', { class: 'muted gdf-pt-special' }, symImg(M.LOLLY, '44px'), h('span', { text: `Lollipops never burst. 4, 5 or 6 in view when a spin’s cascade ends pay ${money(model.lollyPays[4])}, ${money(model.lollyPays[5])} or ${money(model.lollyPays[6])}, and on a paid spin they start ${M.FREE_SPINS} free spins. In the free spins, 3 or more add ${M.EXTRA_SPINS} spins.` })),
+          h('p', { class: 'muted gdf-pt-special' }, symImg(M.BOMB, '44px'), h('span', { text: `Candy bombs land only in the free spins, each with a multiplier from ${M.BOMB_VALUES[0]}× to ${M.BOMB_VALUES[M.BOMB_VALUES.length - 1].toLocaleString('en-US')}×. When a free spin’s cascade ends, the bombs in view add up and multiply that spin’s cascade win. A spin with no win leaves them unused.` })),
+          h('p', { class: 'muted', text: `Ante bet: the spin costs 1.25 times the bet and the free spins come twice as often; wins are still counted on the bet. Buy free spins: for 100 times the bet, the next spin lands four lollipops. A round pays at most 10,000 times the bet.` }),
+          boost ? h('p', { class: 'muted', text: 'This is the player-favored version of Gumdrop Falls: the same grid and rules, with every line of the paytable about 6% higher.' }) : null,
+          h('p', { class: 'honest', text: `Long-run return is about ${pct}% on the spin, the ante bet and the bought free spins alike: on average the machine ${average} wagered. Most of what it pays comes in rare big rounds, so any one session swings far from that${boost ? ', and most sessions end behind' : ''}.` }),
+        ),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });

@@ -14,6 +14,8 @@
 //      bet, ante and buy controls are free again afterwards.
 //   3. A balance under the stake (B1.50 against a B5.00 bet): the status line names the cost, the balance and the bet that fits, the
 //      minus button is pointed out, and nothing is played.
+//   In a desktop window (1180 px or wider, 720 px or taller) it first opens the Paytable: the rules must sit beside the nine rows of
+//   pays, all in view without scrolling.
 //   Before the bought round it opens the Buy card at the opening bet, which the opening balance cannot cover (the card must offer the bet
 //   that fits, not the purchase), then the Buy free spins dialog at the lowest bet: the candy card fits the screen without scrolling, both buttons sit inside
 //   it on one row, and Escape closes it without a round and puts focus back on the Buy button.
@@ -282,6 +284,23 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     const rounds = () => page.evaluate(() => window.__gdfRounds);
     const roundDone = async (n, ms) => { await page.waitForFunction((k) => window.__gdfRounds.length >= k, n, { timeout: ms }); return (await rounds())[n - 1]; };
     const winText = () => page.evaluate(() => document.querySelector('.gdf-win-val').textContent);
+    // the Paytable in a desktop window (1180 px or wider, 720 px or taller): the pays and the rules side by side, all in view
+    if (W >= 1180 && H >= 720) {
+      await page.evaluate(() => [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim() === 'Paytable').click());
+      await page.waitForSelector('.modal.gdf-modal .gdf-paytable', { timeout: 5000 }).catch(() => {});
+      await page.waitForTimeout(450);
+      const pt = await page.evaluate(() => {
+        const m = document.querySelector('.modal.gdf-modal'), t = m && m.querySelector('.gdf-paytable table'), n = m && m.querySelector('.gdf-pt-notes');
+        if (!m || !t || !n) return null;
+        const a = t.getBoundingClientRect(), b = n.getBoundingClientRect(), r = m.getBoundingClientRect();
+        return { over: m.scrollHeight - m.clientHeight, beside: b.left >= a.right && Math.abs(b.top - a.top) < 4, inView: r.top >= 0 && r.bottom <= innerHeight, rows: t.querySelectorAll('tbody tr').length };
+      });
+      if (check(!!pt, 'the Paytable did not open with its table and its rules')) {
+        if (check(pt.over <= 0 && pt.beside && pt.inView && pt.rows === 9, `the Paytable at ${W} by ${H}: scrolls by ${pt.over} px, rules ${pt.beside ? 'beside' : 'not beside'} the table, ${pt.rows} rows`)) console.log(`paytable: nine rows with the rules beside them, all in view at ${W} by ${H} without scrolling`);
+      }
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('.modal', { state: 'detached', timeout: 3000 }).catch(() => fails.push('Escape did not close the Paytable'));
+    }
     const lowest = async () => { for (let i = 0; i < 6; i++) await page.evaluate(() => { const b = document.querySelector('.gdf-step[aria-label="Lower bet"]'); if (!b.disabled) b.click(); }); };
     const money = (units) => '₿' + (units / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
