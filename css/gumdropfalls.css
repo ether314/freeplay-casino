@@ -470,7 +470,17 @@ body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter:
   body:has(.game.gumdropfalls) .modal.pm-modal .btn-primary { flex: 1 1 auto; min-width: 0; }
 }
 /* a phone held sideways: the choices sit two to a row, which halves the scroll */
-@media (max-height: 480px) and (min-width: 640px) {
+/* a desktop window under 800 px tall (most laptops): the upright card is 713 px tall and would scroll, so the choices sit in two columns */
+@media (min-height: 620px) and (max-height: 799px) and (min-width: 640px) {
+  body:has(.game.gumdropfalls) .modal.pm-modal { width: min(780px, 100%); max-width: 780px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { grid-template-columns: 1fr 1fr; gap: 8px 22px; align-items: start; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { margin-top: 14px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { padding: 6px 8px; } /* four loss limits on one row of a column */
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opts { gap: 6px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-check { align-self: center; }
+}
+/* a phone held sideways, or a window under 620 px tall: two columns again, with everything a size smaller */
+@media (max-height: 619px) and (min-width: 640px) {
   body:has(.game.gumdropfalls) .modal.pm-modal { width: min(760px, 100%); max-width: 760px; padding: 12px 20px 16px; }
   body:has(.game.gumdropfalls) .modal.pm-modal > h2 { font-size: 24px; -webkit-text-stroke-width: 5px; margin-bottom: 4px; }
   body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { grid-template-columns: 1fr 1fr; gap: 8px 18px; align-items: start; }

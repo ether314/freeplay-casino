@@ -10,7 +10,7 @@
 //      at the list's foot, the newest on top, none over the top edge.
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
 //      Between them, Auto spins: the site's Turbo and Auto controls and the Auto spins dialog wear the game's candy style, the card fits
-//      a 390 by 844 screen without scrolling with every control 44 px or more, a short run's rounds add up and end on Stop, and the
+//      a 390 by 844 screen (and any window 640 px or wider from 520 px tall) without scrolling with every control 44 px or more, a short run's rounds add up and end on Stop, and the
 //      bet, ante and buy controls are free again afterwards.
 //   3. A balance under the stake (B1.50 against a B5.00 bet): the status line names the cost, the balance and the bet that fits, the
 //      minus button is pointed out, and nothing is played.
@@ -571,7 +571,9 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       check(/255, 243, 107/.test(d.on) && !/255, 243, 107/.test(d.off), 'the chosen Auto spins option is not the sun-yellow pill, or an unchosen one is');
       check(/255, 243, 107/.test(d.start), 'Start is not the sun-yellow button');
       for (const c of d.ctl) { check(c.h >= 44 && c.w >= 44, `Auto spins: "${c.t}" is ${c.w} by ${c.h} px`); check(!c.out, `Auto spins: "${c.t}" runs out of the card`); }
-      if (W >= 390 && H >= 800) check(d.over <= 0, `the Auto spins card scrolls by ${d.over} px at ${W} by ${H}`);
+      // the card must fit a tall phone or desktop (800 px or more) and, in two columns, any window 640 px or wider from 520 px tall
+      const autoFits = (W >= 390 && H >= 800) || (W >= 640 && H >= 520);
+      if (autoFits) check(d.over <= 0, `the Auto spins card scrolls by ${d.over} px at ${W} by ${H}`);
       const n0 = (await rounds()).length;
       await page.evaluate(() => [...document.querySelectorAll('.modal.pm-modal .btn')].find((b) => b.textContent.trim() === 'Start').click());
       await page.waitForSelector('.gdf-tools .pm-status:not([hidden])', { timeout: 5000 });
@@ -591,7 +593,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       const locked = await page.evaluate(() => ['.gdf-ante', '.gdf-buy', '.gdf-step[aria-label="Raise bet"]'].filter((q) => document.querySelector(q).disabled));
       if (!check(!locked.length, `after the Auto run ended these stayed locked: ${locked.join(', ')}`)) throw new Error(fails[fails.length - 1]);
       n = all.length;
-      if (fails.length === failsBefore) console.log(`auto spins: candy card${W >= 390 && H >= 800 ? `, fits ${W} by ${H} without scrolling` : ''}, every control 44 px or more; a run of ${all.length - n0} rounds added up, Stop ended it and the bet controls came free`);
+      if (fails.length === failsBefore) console.log(`auto spins: candy card${autoFits ? `, fits ${W} by ${H} without scrolling` : ''}, every control 44 px or more; a run of ${all.length - n0} rounds added up, Stop ended it and the bet controls came free`);
     }
     await page.click('.gdf-ante');
     check(await page.evaluate(() => document.querySelector('.gdf-ante').getAttribute('aria-pressed') === 'true' && document.querySelector('.gdf-buy').disabled), 'the ante bet did not switch on, or the buy button stayed enabled with it on');
