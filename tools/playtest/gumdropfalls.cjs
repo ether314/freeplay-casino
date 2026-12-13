@@ -342,10 +342,19 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
           for (let i = 1; i < ext.length; i++) gap = Math.min(gap, ext[i].left - ext[i - 1].right);
         }
         const bet = document.querySelector('.gdf-bet-val').textContent;
-        return { sideways: m.scrollWidth - m.clientWidth, rows: rows.length, pics, lines, gap: Math.round(gap * 10) / 10, bet, roles: t.getAttribute('role') === 'table' && rows.every((r) => r.getAttribute('role') === 'row') };
+        // the two rule boxes (lollipops, candy bombs): the picture in the box's top corner, the words beside it and then under it at
+        // the box's full width. Beside the picture alone they stood in a column of about 22 letters (ten lines at 320 px).
+        const boxes = [...m.querySelectorAll('.gdf-pt-special')].map((box) => {
+          const im = box.querySelector('img').getBoundingClientRect(), b = box.getBoundingClientRect();
+          const rects = [...words(box.querySelector('span')).getClientRects()];
+          const last = rects[rects.length - 1];
+          return { corner: im.top - b.top < 24 && im.left - b.left < 24, under: last.left < im.right && last.top >= im.bottom - 2, lines: new Set(rects.map((r) => Math.round(r.top))).size };
+        });
+        return { sideways: m.scrollWidth - m.clientWidth, rows: rows.length, pics, lines, gap: Math.round(gap * 10) / 10, bet, boxes, roles: t.getAttribute('role') === 'table' && rows.every((r) => r.getAttribute('role') === 'row') };
       });
       if (check(!!pt, 'the Paytable did not open with its table on the phone')) {
         if (check(pt.sideways <= 0 && pt.rows === 9 && pt.pics === 9 && pt.lines === 0 && pt.gap >= 8 && pt.roles, `the Paytable at ${W} px, bet ${pt.bet}: scrolls sideways by ${pt.sideways} px, ${pt.pics} of ${pt.rows} pictures shown, ${pt.lines} amount(s) on two lines, amounts ${pt.gap} px apart at the closest (8 wanted), table roles ${pt.roles ? 'present' : 'missing'}`)) console.log(`paytable: on a ${W} px phone at the highest bet (${pt.bet}), nine sweets with their pictures, three pays to a row ${pt.gap} px or more apart, no sideways scroll`);
+        if (check(pt.boxes.length === 2 && pt.boxes.every((x) => x.corner && x.under), `the Paytable's rule boxes at ${W} px: ${pt.boxes.length} found (2 wanted); the picture in the top corner with the words running under it: ${pt.boxes.map((x) => (x.corner && x.under ? 'yes' : 'no')).join(', ')}`)) console.log(`paytable: the lollipop and bomb rules run around their pictures (${pt.boxes.map((x) => x.lines).join(' and ')} lines at ${W} px)`);
       }
       await page.keyboard.press('Escape');
       await page.waitForSelector('.modal', { state: 'detached', timeout: 3000 }).catch(() => fails.push('Escape did not close the Paytable'));
