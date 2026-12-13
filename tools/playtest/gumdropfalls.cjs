@@ -1,4 +1,6 @@
 // Plays Gumdrop Falls in a headless browser and checks the money and the show.
+//   0. The loading moment, in its own page with the sweets' pictures held back 1.5 s and one of them lost: the grid waits out of sight
+//      behind a loader, SPIN, Space and Buy wait with it, and the reveal comes whole and without waiting for the lost picture.
 //   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //      The valley's dusk picture must have faded in for the free spins (and its files must load) and out again after them.
@@ -94,6 +96,52 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const errors = [];
   try {
+    // ---- 0. the loading moment: with the sweets' pictures 1.5 s away the grid waits out of sight behind a loader, SPIN, Space and Buy
+    //         wait with it, and the reveal holds every picture that could arrive; one picture that never arrives does not lock the game ----
+    {
+      const slow = await browser.newContext({ viewport: { width: W, height: H }, reducedMotion: 'reduce' });
+      await slow.addInitScript(() => { window.__gdfRounds = []; });
+      const p = await slow.newPage();
+      p.on('pageerror', (e) => errors.push('slow load: ' + e.message));
+      let lost = '';
+      await p.route('**/assets/gumdropfalls/sym/**', async (route) => {
+        const file = route.request().url().split('/').pop();
+        if (/^pear-/.test(file)) { lost = file; return route.abort(); } // one sweet's picture never arrives
+        await new Promise((r) => setTimeout(r, 1500));
+        return route.continue();
+      });
+      const failsBefore = fails.length;
+      await p.goto(base + '#/' + ROUTE, { waitUntil: 'commit' });
+      await p.waitForSelector('.gdf-stage', { timeout: 15000 });
+      await p.waitForTimeout(700);
+      const during = await p.evaluate(() => {
+        const st = document.querySelector('.gdf-stage'), ld = st.querySelector('.gdf-loader');
+        return { loading: st.classList.contains('loading'), cells: getComputedStyle(st.querySelector('.gdf-cells')).visibility, loader: !!ld && +getComputedStyle(ld).opacity > 0.9, text: ld ? ld.textContent : '', spin: st.querySelector('.gdf-spin').disabled, buy: st.querySelector('.gdf-buy').disabled };
+      });
+      check(during.loading && during.cells === 'hidden', `with the pictures still on their way the grid's sweets are ${during.cells} (stage loading: ${during.loading})`);
+      check(during.loader && /Unwrapping the sweets/.test(during.text), `no loader is shown while the pictures are on their way ("${during.text}")`);
+      check(during.spin && during.buy, `while the pictures are on their way SPIN is ${during.spin ? 'off' : 'live'} and Buy is ${during.buy ? 'off' : 'live'}`);
+      await p.keyboard.press('Space');
+      await p.waitForTimeout(200);
+      check((await p.evaluate(() => window.__gdfRounds.length)) === 0, 'Space played a round before the sweets had arrived');
+      const t0 = Date.now();
+      await p.waitForFunction(() => !document.querySelector('.gdf-stage').classList.contains('loading'), null, { timeout: 12000 }).catch(() => fails.push('the grid was never revealed (12 s)'));
+      const took = Date.now() - t0;
+      // the pictures are counted at the reveal itself; the sweets' visibility a moment later (under reduced motion the site gives every
+      // change a 0.01 ms transition, so the same instant still reads "hidden")
+      const missing = await p.evaluate(() => [...document.querySelectorAll('.gdf-stage .gdf-cells img')].filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => (i.currentSrc || i.src).split('/').pop()));
+      await p.waitForTimeout(120);
+      const after = await p.evaluate(() => {
+        const st = document.querySelector('.gdf-stage');
+        return { missing: [], loader: !!st.querySelector('.gdf-loader'), spin: st.querySelector('.gdf-spin').disabled, cells: getComputedStyle(st.querySelector('.gdf-cells')).visibility };
+      });
+      after.missing = missing;
+      check(after.missing.every((f) => /^pear-/.test(f)), `at the reveal these pictures had not arrived: ${after.missing.join(', ')}`);
+      check(!after.loader && !after.spin && after.cells === 'visible', `after the reveal: loader ${after.loader ? 'still shown' : 'gone'}, SPIN ${after.spin ? 'off' : 'live'}, sweets ${after.cells}`);
+      check(took < 6000, `the lost picture (${lost}) held the grid back ${took} ms: the reveal waited for the 8 s limit`);
+      if (fails.length === failsBefore) console.log(`loading moment: grid out of sight, loader shown and SPIN, Space and Buy waiting while the pictures were held back 1.5 s; revealed whole when they came, with ${lost || 'no picture'} lost`);
+      await slow.close();
+    }
     const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SHOTS ? 2 : 1, reducedMotion: MOTION ? 'no-preference' : 'reduce', ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: W, height: H } } } : {}) });
     await context.addInitScript(STUB);
     await context.addInitScript(() => {
@@ -143,7 +191,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
     await page.goto(base + '#/' + ROUTE, { waitUntil: 'load' });
     await page.waitForSelector('.gdf-spin', { timeout: 15000 });
-    await page.waitForFunction(() => document.querySelectorAll('.gdf-sym').length === 30, null, { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('.gdf-sym').length === 30 && !document.querySelector('.gdf-stage').classList.contains('loading'), null, { timeout: 15000 });
     check(await page.evaluate(() => [...document.querySelectorAll('.gdf-sym img')].every((i) => i.complete && i.naturalWidth > 0)), 'a symbol picture did not load');
 
     // the sky's idle life: the clouds drift at full motion and are not drawn at all under reduced motion

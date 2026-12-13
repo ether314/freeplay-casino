@@ -27,6 +27,7 @@
 - The lobby tiles for Gumdrop Falls and Gumdrop Falls Boost now show the game's candy land and logo behind the sweets, with a cloud drifting across. Boost's is the same land at sunset. They were three sweets on a plain gradient.
 - The free spins now play at dusk: the valley behind the grid fades to a blue-violet evening with stars, frosted hills and glowing lollipops, and back to day when the round ends. It was a tint on the daytime picture.
 - The note under Turbo and Auto spins ("Turbo is on…", a run's summary) sits on a dark pill, so it reads against the valley.
+- On a slow connection the game now shows "Unwrapping the sweets…" with a candy bar while its pictures arrive, then reveals the whole grid at once; SPIN and Buy free spins wait until then. Before, the sweets popped in one at a time and SPIN was already live.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 

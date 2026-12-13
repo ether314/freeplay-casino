@@ -47,6 +47,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   let owed = 0; // units won in a round whose show is still running; paid at its end, or on leaving
   let inFree = false;
   let skip = null; // set while something on screen can be skipped with a press
+  let loaded = false; // the sweets' pictures, the frame and the logo have arrived (see "the loading moment")
   const timers = new Set();
   const cellEls = new Array(M.CELLS).fill(null);
 
@@ -118,7 +119,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   const lowerBtn = h('button', { class: 'gdf-step', type: 'button', 'aria-label': 'Lower bet', text: '−', onclick: () => setBet(-1) });
   const raiseBtn = h('button', { class: 'gdf-step', type: 'button', 'aria-label': 'Raise bet', text: '+', onclick: () => setBet(1) });
   const spinBtn = h('button', { class: 'gdf-spin', type: 'button', text: 'SPIN', onclick: () => controls.press() });
-  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: stake, keepLine: `On average the machine ${average} put through it.` });
+  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: stake, ready: () => loaded, keepLine: `On average the machine ${average} put through it.` });
   // the side column: on a phone its parts sit in the stage's own grid (the logo and options above the grid, the tools under the bar)
   const side = h('div', { class: 'gdf-side' }, logo, options, spinsBox, log, h('div', { class: 'gdf-tools' }, controls.el));
   const bar = h(
@@ -175,7 +176,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     lowerBtn.disabled = locked || betIdx === 0;
     raiseBtn.disabled = locked || betIdx === BETS.length - 1;
     anteBtn.disabled = locked;
-    buyBtn.disabled = locked || ante;
+    buyBtn.disabled = locked || ante || !loaded;
     buyBtn.title = ante ? 'Switch the ante bet off to buy the free spins' : '';
   }
   function setBet(delta) {
@@ -855,11 +856,12 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   }
 
   function spin({ auto = false } = {}) {
+    if (!loaded) return { spun: false }; // Space before the sweets have arrived
     return playRound({ auto });
   }
 
   async function buy() {
-    if (busy || controls.isAuto() || ante) return;
+    if (busy || controls.isAuto() || ante || !loaded) return;
     const cost = M.costOf(bet(), { buy: true });
     const lollies = () => h('div', { class: 'gdf-buy-lollies', 'aria-hidden': 'true' }, [0, 1, 2, 3].map((i) => h('span', { class: 'gdf-buy-lolly', style: `--i: ${i}` }, symImg(M.LOLLY, '72px'))));
     const head = () => h('p', { class: 'gdf-buy-head' }, h('strong', { text: String(M.FREE_SPINS) }), ' free spins');
@@ -956,6 +958,45 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     do rec = M.playSpin(randInt, 'base', true, model);
     while (rec.steps.length || rec.lollies >= 3);
     showGrid(rec.start);
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // the loading moment
+  // ------------------------------------------------------------------------------------------
+  // On a slow connection the sweets' pictures used to pop in one by one over several seconds, with SPIN already live. The grid now
+  // waits out of sight until every sweet's picture (all eleven, at the size this screen draws them), the frame and the logo have
+  // decoded, behind a candy bar that fills as they arrive; SPIN, Space and Buy wait with it. A picture that fails counts as arrived,
+  // and after 8 seconds the grid shows whatever has come, so a lost picture never locks the game. On a fast connection the wait is a
+  // fraction of a second and the bar is never seen (it fades in after 0.35 s).
+  {
+    const loadBar = h('i');
+    const loader = h('div', { class: 'gdf-loader', role: 'status' }, h('span', { text: 'Unwrapping the sweets…' }), h('div', { class: 'gdf-loader-bar', 'aria-hidden': 'true' }, loadBar));
+    frame.append(loader);
+    stage.classList.add('loading');
+    const pics = [...M.NAMES.map((_, kind) => symImg(kind)), logoImg, Object.assign(new Image(), { src: `${DIR}/frame-1560.webp` })];
+    let got = 0;
+    const reveal = () => {
+      if (loaded || dead) return;
+      loaded = true;
+      clearTimeout(giveUp);
+      timers.delete(giveUp);
+      loader.remove();
+      stage.classList.remove('loading');
+      stage.classList.add('revealed');
+      controls.refresh();
+      paint();
+    };
+    const giveUp = setTimeout(reveal, 8000);
+    timers.add(giveUp);
+    const arrived = (im) =>
+      Promise.resolve()
+        .then(() => im.decode())
+        .catch(() => {})
+        .then(() => {
+          got++;
+          loadBar.style.width = `${Math.round((got / pics.length) * 100)}%`;
+        });
+    Promise.all(pics.map(arrived)).then(reveal);
   }
   paint();
 
