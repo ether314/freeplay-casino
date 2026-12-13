@@ -347,12 +347,27 @@
 .gdf-big-letter { display: inline-block; animation: gdf-letter-hop 0.34s ease-out both; animation-delay: calc(0.5s + var(--i) * 32ms); }
 .gdf-big-letter:nth-child(odd) { rotate: -3deg; }
 .gdf-big-letter:nth-child(even) { rotate: 3deg; translate: 0 0.03em; }
-.gdf-big-letter.c0 { color: #ff6ab8; }
-.gdf-big-letter.c1 { color: #fff36b; }
-.gdf-big-letter.c2 { color: #86ea4f; }
-.gdf-big-letter.c3 { color: #4fd2ff; }
-.gdf-big-letter.c4 { color: #ffa63d; }
-.gdf-big-letter.c5 { color: #cf8cff; }
+.gdf-big-letter.c0 { color: #ff6ab8; --hi: #ffc2e2; --lo: #e22a8c; }
+.gdf-big-letter.c1 { color: #fff36b; --hi: #fffbc4; --lo: #ffb81f; }
+.gdf-big-letter.c2 { color: #86ea4f; --hi: #d6ffb0; --lo: #3fbf2a; }
+.gdf-big-letter.c3 { color: #4fd2ff; --hi: #c4f1ff; --lo: #1c9be8; }
+.gdf-big-letter.c4 { color: #ffa63d; --hi: #ffe0a8; --lo: #f26a12; }
+.gdf-big-letter.c5 { color: #cf8cff; --hi: #efd9ff; --lo: #9a4be6; }
+/* jelly letters: each is filled top to bottom from a pale tint through its candy color to a deeper shade, with a wet shine across its
+   shoulders. The letter itself draws the dark outline and a dark body; a copy of it on top (::after) carries the filling, because a
+   filling clipped to the letter's own text would be painted under its outline's inner half. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .gdf-big-letter[data-ch] { position: relative; -webkit-text-fill-color: #4a0a5a; }
+  .gdf-big-letter[data-ch]::after {
+    content: attr(data-ch); position: absolute; left: 0; top: 0;
+    -webkit-text-stroke: 0;
+    background:
+      radial-gradient(120% 30% at 50% 17%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.4) 62%, rgba(255, 255, 255, 0) 66%),
+      linear-gradient(180deg, var(--hi) 4%, currentColor 34%, currentColor 52%, var(--lo) 88%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
 .gdf-big-gap { width: 0.28em; }
 .gdf-plaque { position: relative; isolation: isolate; margin-top: 10px; padding: 6px 38px 9px; border-radius: 99px; background: linear-gradient(180deg, #ff7ccb 0%, #f03fae 38%, #d1178d 72%, #a80e72 100%); box-shadow: 0 6px 0 #7c0a58, 0 0 0 4px #7c0a58, 0 16px 34px rgba(0, 0, 0, 0.55), inset 0 5px 0 rgba(255, 255, 255, 0.55), inset 0 -6px 9px rgba(110, 0, 70, 0.55); animation: gdf-plaque-in 0.5s cubic-bezier(0.3, 0.6, 0.4, 1) both; }
 /* the syrup splashes out of both ends (the amount sits on a splat, as on the reference clip's win screen) */

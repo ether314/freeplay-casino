@@ -682,7 +682,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     const stars = [0, 1, 2].map((i) => h('img', { class: 'gdf-big-star s' + i, src: `${DIR}/sym/goldstar-192.webp`, srcset: `${DIR}/sym/goldstar-96.webp 96w, ${DIR}/sym/goldstar-192.webp 192w, ${DIR}/sym/goldstar-288.webp 288w`, sizes: '(max-width: 600px) 15vw, 96px', alt: '' }));
     // the word in candy colors (the letters are decoration: the word itself is the label)
     const plaque = h('div', { class: 'gdf-plaque' }, value);
-    const wordEl = h('div', { class: 'gdf-big-word', role: 'img', 'aria-label': word }, [...word].map((ch, i) => (ch === ' ' ? h('span', { class: 'gdf-big-gap', 'aria-hidden': 'true' }) : h('span', { class: 'gdf-big-letter c' + (i % 6), 'aria-hidden': 'true', style: `--i:${i}`, text: ch }))));
+    const wordEl = h('div', { class: 'gdf-big-word', role: 'img', 'aria-label': word }, [...word].map((ch, i) => (ch === ' ' ? h('span', { class: 'gdf-big-gap', 'aria-hidden': 'true' }) : h('span', { class: 'gdf-big-letter c' + (i % 6), 'aria-hidden': 'true', 'data-ch': ch, style: `--i:${i}`, text: ch }))));
     openOverlay('big', h('div', { class: 'gdf-big', role: 'status' }, h('div', { class: 'gdf-big-glow' }), h('div', { class: 'gdf-big-stars' }, stars), wordEl, plaque, sub ? h('div', { class: 'gdf-big-sub', text: sub }) : null));
     // the plaque opens in the middle of the block and slides down to its place as the word grows above it (the reference clip)
     const big = overlay.firstElementChild;

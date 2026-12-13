@@ -4,6 +4,7 @@
 //   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //      The valley's dusk picture must have faded in for the free spins (and its files must load) and out again after them.
+//      The win screen's word must be jelly letters (a filled copy over each letter's outline) in four or more candy colors.
 //      On a desktop-sized stage the counter must be the tall card (the words on three lines over a number of 60 px or more).
 //      At desktop sizes the win list beside the grid must be a striped candy panel whose rows are white-rimmed pills that rest on a pile
 //      at the list's foot, the newest on top, none over the top edge.
@@ -179,6 +180,20 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       window.__gdfSeen = {};
       const marks = { spins: '.gdf-spins:not([hidden])', intro: '.gdf-overlay.intro:not([hidden])', extra: '.gdf-overlay.extra:not([hidden])', big: '.gdf-overlay.big:not([hidden])', boom: '.gdf-bomb.boom', fly: '.gdf-fly', winning: '.gdf-stage.winning', log: '.gdf-log-row', float: '.gdf-float', win: '.gdf-sym.win' };
       setInterval(() => { for (const [k, sel] of Object.entries(marks)) if (!window.__gdfSeen[k] && document.querySelector(sel)) window.__gdfSeen[k] = performance.now(); }, 40);
+      // the win screen's word, read the first time a win screen is up: how many letters it has, how many carry the jelly filling
+      // (a gradient on the copy drawn over the letter's outline), how many colors they use, and whether each still has its outline
+      window.__gdfWord = null;
+      setInterval(() => {
+        if (window.__gdfWord) return;
+        const letters = [...document.querySelectorAll('.gdf-overlay.big:not([hidden]) .gdf-big-letter')];
+        if (!letters.length) return;
+        window.__gdfWord = {
+          letters: letters.length,
+          jelly: letters.filter((el) => { const cs = getComputedStyle(el, '::after'); return /gradient/.test(cs.backgroundImage) && cs.content !== 'none' && cs.content.replace(/"/g, '') === el.textContent; }).length,
+          colors: new Set(letters.map((el) => getComputedStyle(el).color)).size,
+          outlined: letters.filter((el) => parseFloat(getComputedStyle(el).webkitTextStrokeWidth) > 2).length,
+        };
+      }, 60);
       // the free-spins counter, measured once it has come to rest: how many lines its words take, the number's size, and whether the
       // words and the number sit inside the card with the number under the words (the tall card of a desktop-sized stage)
       window.__gdfCounter = null;
@@ -197,7 +212,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       }, 60);
       // the win list beside the grid (hidden at phone sizes): the most rows it held, and how often a pile at rest was not standing on the
       // list's floor, a row was over its top edge, or a new row did not go on top of the pile
-      window.__gdfLog = { shown: false, top: 0, loose: 0, out: 0, order: 0, prev: [], rim: '', pill: '' };
+      window.__gdfLog = { shown: false, top: 0, loose: 0, out: 0, order: 0, watching: false, rim: '', pill: '' };
       setInterval(() => {
         const L = window.__gdfLog, log = document.querySelector('.gdf-log');
         if (!log || getComputedStyle(log).display === 'none') return;
@@ -205,8 +220,12 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         L.rim = getComputedStyle(log).backgroundImage;
         const rows = [...log.querySelectorAll('.gdf-log-row:not(.out)')];
         L.top = Math.max(L.top, rows.length);
-        if (rows.length === L.prev.length + 1 && !rows.slice(1).every((r, i) => r === L.prev[i])) L.order++;
-        L.prev = rows;
+        // each new row must be put in as the list's first child, on top of the pile (read from the change itself, not from samples:
+        // under reduced motion a clear and three new wins can fall between two samples)
+        if (!L.watching) {
+          L.watching = true;
+          new MutationObserver((list) => { for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && m.previousSibling !== null) L.order++; }).observe(log, { childList: true });
+        }
         if (!rows.length || rows.some((r) => r.getAnimations().some((an) => an.playState === 'running'))) { L.wasLoose = L.wasOut = false; return; }
         const cs = getComputedStyle(rows[0]);
         L.pill = `${cs.borderTopWidth} ${cs.borderTopStyle} ${cs.borderTopColor} / ${parseFloat(cs.borderTopLeftRadius) >= rows[0].offsetHeight / 2 ? 'pill' : 'square'}`;
@@ -377,6 +396,11 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     for (const k of ['spins', 'intro', 'extra', 'big', 'boom', 'winning', 'float', 'win']) check(!!seen[k], `the bought round never showed: ${k}`);
     if (MOTION) check(!!seen.fly, 'no bomb multiplier flew to the banner');
     check(await page.evaluate(() => document.querySelector('.gdf-spins').hidden && !document.querySelector('.gdf-options').hidden && document.querySelector('.gdf-overlay').hidden), 'the screen did not return to the paid game after the free spins');
+    // the win screen's word: jelly letters, each with its outline, in at least four candy colors
+    {
+      const Wd = await page.evaluate(() => window.__gdfWord);
+      if (check(!!Wd, "the win screen's word was never read") && check(Wd.letters >= 4 && Wd.jelly === Wd.letters && Wd.outlined === Wd.letters && Wd.colors >= 4, `the win screen's word: ${Wd.jelly} of ${Wd.letters} letters have the jelly filling, ${Wd.outlined} have an outline, in ${Wd.colors} colors`)) console.log(`win word: ${Wd.letters} jelly letters in ${Wd.colors} candy colors, each with its outline`);
+    }
     // the free-spins counter on a desktop-sized stage (900 px or wider, in a window 760 px or taller): the tall card
     {
       const C = await page.evaluate(() => window.__gdfCounter);
@@ -386,7 +410,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     }
     // the win list (desktop sizes): a candy panel with a striped rim; each win lands on the pile at the foot, the newest on top
     {
-      const L = await page.evaluate(() => { const { prev, ...rest } = window.__gdfLog; return rest; });
+      const L = await page.evaluate(() => window.__gdfLog);
       if (L.shown) {
         const failsBefore = fails.length;
         check(L.top >= 1, 'the win list beside the grid never held a row during the bought round');

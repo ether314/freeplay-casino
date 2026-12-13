@@ -32,6 +32,7 @@
 - Auto spins now waits with SPIN while the game's pictures load. Before, a run started in that moment stopped at once with "Could not start the next spin". The same holds for the 3D slots (Gem Rush 3D, Gem Rush 3D HD, Vault Rush) while their scene loads.
 - On a desktop the free-spins counter is now a tall card: FREE, SPINS, LEFT on three lines over a large number, the same width as the win list under it. Short windows and phones keep the low card.
 - In a short desktop window (481 to 584 px tall) the Buy free spins card no longer needs scrolling: it uses the compact layout with the lollipops beside the headline.
+- The win screen's word ("SUGAR STORM!" and the others) is now glossy jelly letters: each fades from a pale top through its candy color to a deeper shade, with a shine across the top. Before, the letters were flat colors.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 
