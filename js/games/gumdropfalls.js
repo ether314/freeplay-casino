@@ -203,7 +203,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   function makeSym(kind, mult) {
     const el = h('div', { class: 'gdf-sym gdf-' + M.NAMES[kind] }, symImg(kind));
     el.dataset.kind = String(kind);
-    if (kind === M.BOMB) el.append(h('span', { class: 'gdf-mult', text: `${mult}×` }));
+    if (kind === M.BOMB) el.append(h('span', { class: 'gdf-mult n' + String(mult).length, text: `${mult}×` }));
     return el;
   }
   function setPos(el, col, row) {
@@ -371,13 +371,14 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       calm()
         ? [{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }]
         : [
-            { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 0 },
-            { transform: 'translate(-50%, -62%) scale(1.15)', opacity: 1, offset: 0.14 },
-            { transform: 'translate(-50%, -70%) scale(1)', opacity: 1, offset: 0.26 },
-            { transform: 'translate(-50%, -150%) scale(1)', opacity: 1, offset: 0.78 },
-            { transform: 'translate(-50%, -175%) scale(0.96)', opacity: 0 },
+            { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 0, easing: 'ease-out' },
+            { transform: 'translate(-50%, -66%) scale(1.1)', opacity: 1, offset: 0.08 },
+            { transform: 'translate(-50%, -80%) scale(1)', opacity: 1, offset: 0.15, easing: 'cubic-bezier(0.1, 0.6, 0.3, 1)' },
+            { transform: 'translate(-50%, -170%) scale(1)', opacity: 1, offset: 0.72 },
+            { transform: 'translate(-50%, -180%) scale(1)', opacity: 0 },
           ],
-      { duration: 1250, easing: 'ease-out', fill: 'forwards' },
+      // the reference clip: the amount pops in as the winners burst, climbs about half a cell while slowing, and fades about a second later
+      { duration: 1050, fill: 'forwards' },
     );
     anim.onfinish = () => el.remove();
   }
@@ -414,9 +415,13 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       sfx('gfwin', n);
       const winners = step.burst.map((i) => cellEls[i]).filter(Boolean);
       for (const el of winners) el.classList.add('win');
+      for (const win of step.wins) addLog(win);
+      const top = step.wins[0];
+      line.textContent = step.wins.length === 1 ? `${top.count}× ${M.LABELS[top.symbol]} pays ${fmt(units(top.pay))}` : `${step.wins.map((w) => `${w.count}× ${M.LABELS[w.symbol]}`).join(' and ')} pay ${fmt(units(step.stepWin))}`;
+      await pause(620);
+      // the burst, and each win's amount over the middle of that symbol's cells (it stays while the new sweets fall in)
+      sfx('gfpop', n);
       for (const win of step.wins) {
-        addLog(win);
-        // the amount floats up from the middle of that symbol's cells
         let sx = 0;
         let sy = 0;
         let k = 0;
@@ -426,13 +431,8 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
           sy += (i % M.ROWS) + 0.5;
           k++;
         }
-        floatText(fmt(units(win.pay)), Math.max(10, Math.min(90, (sx / k / M.COLS) * 100)), Math.max(14, (sy / k / M.ROWS) * 100));
+        floatText(fmt(units(win.pay)), Math.max(12, Math.min(88, (sx / k / M.COLS) * 100)), Math.max(20, (sy / k / M.ROWS) * 100));
       }
-      const top = step.wins[0];
-      line.textContent = step.wins.length === 1 ? `${top.count}× ${M.LABELS[top.symbol]} pays ${fmt(units(top.pay))}` : `${step.wins.map((w) => `${w.count}× ${M.LABELS[w.symbol]}`).join(' and ')} pay ${fmt(units(step.stepWin))}`;
-      await pause(620);
-      // the burst
-      sfx('gfpop', n);
       for (const i of step.burst) {
         const el = cellEls[i];
         if (!el) continue;

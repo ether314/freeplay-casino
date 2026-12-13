@@ -2,7 +2,7 @@
 // and the coin fountain of the win screen. It draws only while something is alive, and nothing at all under reduced motion.
 import { reducedMotion } from '../ui.js';
 
-const COIN_SRC = 'assets/machine/coin-spin-640.webp'; // eight frames of 80 px in a row
+const COIN_SRC = 'assets/gumdropfalls/coin-spin-1024.webp'; // the game's own candy coin: eight frames of 128 px in a row, half a turn (tools/assets/gumdropfalls-coin.py)
 const COIN_FRAMES = 8;
 const TAU = Math.PI * 2;
 const SPARK_COLORS = ['#ffffff', '#fff3a8', '#ffd0ec', '#bdf3ff'];

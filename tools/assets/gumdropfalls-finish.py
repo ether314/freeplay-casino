@@ -11,6 +11,7 @@
 # It writes frame-1560.webp, logo-1120.webp and logo-560.webp (outlined like a sticker), backdrop-1920.webp and backdrop-1280.webp,
 # backdrop-tall-900.webp and backdrop-tall-600.webp. The backdrops get a light blur: they sit behind the game, and the renders are not denoised.
 # If the raw dir holds clouds.png (two clouds side by side on a clear film), it also writes cloud-a.webp and cloud-b.webp, the drifting clouds.
+# If it holds coin-0.png to coin-7.png (tools/assets/gumdropfalls-coin.py), it also writes coin-spin-1024.webp, the win fountain's coin.
 import os
 import sys
 
@@ -141,6 +142,19 @@ def scene():
             part = part.convert('RGBa').filter(ImageFilter.GaussianBlur(0.9)).convert('RGBA')
             resized(part, 440).save(os.path.join(OUT, name + '.webp'), 'WEBP', quality=86, method=6, alpha_quality=90)
             print(name, part.size)
+
+    # the candy coin of the win fountain (tools/assets/gumdropfalls-coin.py): eight frames of a half turn, each with a dark edge so it
+    # reads over the dimmed game, joined in a row of 128 px frames
+    if os.path.exists(os.path.join(SCENE, 'coin-0.png')):
+        cell = 128
+        strip = Image.new('RGBA', (cell * 8, cell), (0, 0, 0, 0))
+        for i in range(8):
+            im = deepen(Image.open(os.path.join(SCENE, f'coin-{i}.png')).convert('RGBA'), 1.12, 1.05)
+            edge = layer(im.size, (122, 52, 0), grown(im.getchannel('A'), 2.2))
+            edge.alpha_composite(im)
+            strip.alpha_composite(resized(edge, cell), (i * cell, 0))
+        strip.save(os.path.join(OUT, 'coin-spin-1024.webp'), 'WEBP', quality=90, method=6, alpha_quality=95)
+        print('coin', strip.size)
 
     # the backdrops: a little more colour, and a light blur that takes the render's grain
     for name, widths in (('backdrop', (1920, 1280)), ('backdrop-tall', (900, 600))):
