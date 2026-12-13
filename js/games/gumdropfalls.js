@@ -474,12 +474,13 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       await pause(filled / speed() + 10);
     }
 
-    // bombs: each bursts in turn and sends its multiplier to the banner, which then multiplies the cascade win
+    // bombs: each bursts in turn and sends its multiplier to the banner, which then multiplies the cascade win. The reference clip,
+    // a frame at a time: the bomb goes off and its number grows in place for about 0.25 s, flies to the win bar in about 0.4 s, waits
+    // there about 0.5 s, and the amount and the multiplier then slide into each other before the product pops in their place.
     let paid = cascade;
     if (rec.multiplier > 1) {
       await pause(320);
       let sum = 0;
-      const target = bannerMult;
       for (let i = 0; i < M.CELLS; i++) {
         const el = cellEls[i];
         if (!el || Number(el.dataset.kind) !== M.BOMB) continue;
@@ -488,8 +489,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
         const p = cellCentre(i);
         sfx('gfbomb', Math.min(6, Math.floor(Math.log2(value))));
         fx.boom(p.x, p.y, p.size);
-        await pause(260);
-        await flyMultiplier(el, target);
+        await flyMultiplier(el, bannerMult);
         sum += value;
         bannerMult.textContent = `× ${sum}`;
         bannerWin.classList.remove('bump');
@@ -498,17 +498,19 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
         sfx('gfmult', 0);
         await pause(240);
       }
-      await pause(520);
+      await pause(250);
       paid = cascade * rec.multiplier;
-      bannerWin.classList.add('multiplied');
+      await mergeBanner();
+      bannerAmount.dataset.v = String(units(paid));
+      bannerAmount.textContent = fmt(units(paid));
       bannerMult.textContent = '';
+      bannerWin.classList.add('multiplied');
       sfx('gfmult', 1);
-      countUp(bannerAmount, units(paid), 420 * speed());
       const b = bannerAmount.getBoundingClientRect();
       const s = stage.getBoundingClientRect();
       fx.sparkle(b.left - s.left + b.width / 2, b.top - s.top + b.height / 2, 26, b.width * 0.7);
       line.textContent = `${fmt(units(cascade))} × ${rec.multiplier} = ${fmt(units(paid))}`;
-      await pause(700);
+      await pause(560);
     }
 
     // lollipops: four or more pay, and start the free spins on a paid spin
@@ -525,33 +527,64 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     return units(paid);
   }
 
-  /** A bomb's multiplier leaves the bomb and flies in an arc to the banner. */
+  /**
+   * A bomb's multiplier grows in place as the bomb goes off, then flies straight to the banner, where a "×" waits for it. It is
+   * drawn on the stage, not in its cell, so a number that has grown past its cell is not cut off at the grid's edge.
+   */
   async function flyMultiplier(bombEl, target) {
     const label = bombEl.querySelector('.gdf-mult');
-    if (calm() || !label) return;
+    if (calm() || !label) {
+      await pause(260);
+      return;
+    }
     const from = label.getBoundingClientRect();
-    const to = target.getBoundingClientRect();
     const s = stage.getBoundingClientRect();
+    const size = parseFloat(getComputedStyle(label).fontSize);
     const ghost = h('div', { class: 'gdf-fly', text: label.textContent });
-    ghost.style.fontSize = getComputedStyle(label).fontSize;
+    ghost.style.fontSize = `${size}px`;
     ghost.style.left = `${from.left - s.left + from.width / 2}px`;
     ghost.style.top = `${from.top - s.top + from.height / 2}px`;
     stage.append(ghost);
     label.style.visibility = 'hidden';
-    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    // grown, it is about as wide as its cell (the reference clip: 1.7 times its size at rest); a long number grows less
+    const GROWN = Math.max(1.25, Math.min(1.7, (1.05 * bombEl.getBoundingClientRect().width) / from.width));
+    const grow = ghost.animate([{ transform: 'translate(-50%, -50%) scale(1)' }, { transform: `translate(-50%, -50%) scale(${GROWN})` }], { duration: 205 * speed(), easing: 'cubic-bezier(0.3, 0, 0.6, 1)', fill: 'forwards' });
+    await grow.finished.catch(() => {});
+    if (dead) {
+      ghost.remove();
+      throw new Gone();
+    }
+    // the "×" is in the banner before the number arrives, and marks where the number lands
+    if (!target.textContent) target.textContent = '×';
+    const to = target.getBoundingClientRect();
+    const dx = to.right - (from.left + from.width / 2);
     const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    const end = (1.3 * parseFloat(getComputedStyle(target).fontSize)) / size;
     sfx('gffly');
-    const ms = 270 * speed(); // about 0.3 s on screen, as in the reference clip
     const anim = ghost.animate(
       [
-        { transform: 'translate(-50%, -50%) scale(1)', offset: 0 },
-        { transform: `translate(calc(-50% + ${dx * 0.3}px), calc(-50% + ${dy * 0.3 - 46}px)) scale(1.9)`, offset: 0.35, easing: 'ease-in' },
-        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.9)`, offset: 1 },
+        { transform: `translate(-50%, -50%) scale(${GROWN})` },
+        { transform: `translate(calc(-50% + ${dx * 0.6}px), calc(-50% + ${dy * 0.6}px)) scale(${GROWN * 0.94})`, offset: 0.6 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${end})` },
       ],
-      { duration: ms, easing: 'ease-out', fill: 'forwards' },
+      { duration: 390 * speed(), easing: 'cubic-bezier(0.42, 0, 0.58, 1)', fill: 'forwards' },
     );
     await anim.finished.catch(() => {});
     ghost.remove();
+    if (dead) throw new Gone();
+  }
+
+  /** The banner's amount and its multiplier slide into each other (the reference clip: about a quarter of a second), before the product takes their place. */
+  async function mergeBanner() {
+    if (calm()) return;
+    const a = bannerAmount.getBoundingClientRect();
+    const m = bannerMult.getBoundingClientRect();
+    if (!a.width || !m.width) return;
+    const mid = (a.left + m.right) / 2;
+    const opts = { duration: 250 * speed(), easing: 'cubic-bezier(0.5, 0, 0.9, 0.7)' };
+    const one = bannerAmount.animate([{ transform: 'none' }, { transform: `translateX(${mid - (a.left + a.width / 2)}px) scaleX(0.7)` }], opts);
+    bannerMult.animate([{ transform: 'none' }, { transform: `translateX(${mid - (m.left + m.width / 2)}px) scaleX(0.7)` }], opts);
+    await one.finished.catch(() => {});
     if (dead) throw new Gone();
   }
 

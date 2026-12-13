@@ -10,6 +10,7 @@
 - The valley is alive while you wait: three clouds drift across the sky and glints twinkle around the grid. Neither is drawn when reduced motion is on.
 - Wins read more like the reference: the amount pops up over the winning sweets as they burst and lingers while new ones fall in, a bomb's multiplier is larger, and the win screen has a syrup splat under the amount, a jelly slab behind the word and its own candy coin in the fountain.
 - The sweets fall the way they do in the reference: at a steady speed, one after another so each column piles up from the bottom, with a small dip and spring on landing. A new grid follows the old one across the screen, column by column.
+- A candy bomb goes off like the reference's: a white starburst, a puff of pink confetti, and its number grows and flies straight to the win bar, where the amount and the multiplier slide together into the product. Fixed: the first bomb's number used to fly to the corner of the page.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 

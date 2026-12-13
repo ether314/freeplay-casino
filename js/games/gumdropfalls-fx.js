@@ -1,4 +1,4 @@
-// Gumdrop Falls: the effects layer. One canvas over the stage draws the bubble a bursting symbol leaves, the sparkles, the bomb's puff
+// Gumdrop Falls: the effects layer. One canvas over the stage draws the bubble a bursting symbol leaves, the sparkles, the bomb's starburst
 // and the coin fountain of the win screen. It draws only while something is alive, and nothing at all under reduced motion.
 import { reducedMotion } from '../ui.js';
 
@@ -8,6 +8,7 @@ const TAU = Math.PI * 2;
 const SPARK_COLORS = ['#ffffff', '#fff3a8', '#ffd0ec', '#bdf3ff'];
 const SHARD_COLORS = ['#ffffff', '#e3f4ff', '#b5e0ff', '#86cbff'];
 const SUGAR_COLORS = ['#ff6fb5', '#ffd84a', '#7be8ff', '#b78bff', '#ffffff', '#8dfb9a'];
+const CONFETTI_COLORS = ['#ff5fae', '#ff8fc9', '#ffc4e4', '#ffffff', '#ff3d6e', '#ffd84a'];
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
@@ -106,6 +107,40 @@ export function createFx(canvas, host) {
       ctx.closePath();
       ctx.fill();
     },
+    // a white starburst: uneven spikes that shoot out of a bomb as it goes off, around a round white core
+    rays(p, k) {
+      const grow = 1 - (1 - k) ** 2;
+      const n = p.spikes.length;
+      const half = TAU / n / 2;
+      const core = p.r0 * (0.7 + grow * 0.5);
+      ctx.globalAlpha = k < 0.55 ? 1 : (1 - k) / 0.45;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const a = p.rot + (i / n) * TAU;
+        const r = core + (p.r1 * p.spikes[i] - core) * grow;
+        ctx.lineTo(p.x + Math.cos(a - half) * core, p.y + Math.sin(a - half) * core);
+        ctx.lineTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fill();
+    },
+    // a bit of candy confetti: a small tumbling rectangle that hangs where the bomb was, and fades
+    bit(p, k) {
+      const c = Math.cos(p.rot);
+      const n = Math.sin(p.rot);
+      const a = p.size;
+      const b = p.size * 0.55;
+      ctx.globalAlpha = k > 0.6 ? (1 - k) / 0.4 : Math.min(1, k / 0.08);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(p.x + c * a - n * b, p.y + n * a + c * b);
+      ctx.lineTo(p.x - c * a - n * b, p.y - n * a + c * b);
+      ctx.lineTo(p.x - c * a + n * b, p.y - n * a - c * b);
+      ctx.lineTo(p.x + c * a + n * b, p.y + n * a - c * b);
+      ctx.closePath();
+      ctx.fill();
+    },
     dot(p, k) {
       ctx.globalAlpha = k > 0.7 ? (1 - k) / 0.3 : 1;
       ctx.fillStyle = p.color;
@@ -199,21 +234,26 @@ export function createFx(canvas, host) {
       sparks(x, y, 4, size * 2.6, size * 0.16, 0.55);
       kick();
     },
-    /** A candy bomb goes off: a pink puff, a ring, sugar and sparkles. */
+    /**
+     * A candy bomb goes off, as in the reference clip: a white starburst shoots out behind its number, a cloud of pink confetti
+     * takes the starburst's place and hangs in the cell, and a pink haze is left where the bomb was.
+     */
     boom(x, y, size) {
       if (reducedMotion() || dead) return;
-      add({ kind: 'flash', x, y, r0: size * 0.3, r1: size * 1.1, life: 0.3 });
-      for (let i = 0; i < 5; i++) {
+      add({ kind: 'flash', x, y, r0: size * 0.3, r1: size * 0.95, life: 0.28 });
+      add({ kind: 'rays', x, y, r0: size * 0.36, r1: size * 0.84, rot: rand(0, TAU), spikes: Array.from({ length: 10 }, () => rand(0.66, 1)), life: 0.34 });
+      for (let i = 0; i < 3; i++) {
         const a = rand(0, TAU);
-        add({ kind: 'puff', x: x + Math.cos(a) * size * 0.2, y: y + Math.sin(a) * size * 0.2, vx: Math.cos(a) * size * 0.8, vy: Math.sin(a) * size * 0.8, drag: 2.4, r0: size * 0.25, r1: size * rand(0.55, 0.85), rgb: i % 2 ? '255,120,196' : '255,196,232', alpha: 0.85, life: rand(0.45, 0.7) });
+        add({ kind: 'puff', x: x + Math.cos(a) * size * 0.15, y: y + Math.sin(a) * size * 0.15, vx: Math.cos(a) * size * 0.5, vy: Math.sin(a) * size * 0.5, drag: 2.4, r0: size * 0.25, r1: size * rand(0.5, 0.7), rgb: i % 2 ? '255,120,196' : '255,196,232', alpha: 0.8, life: rand(0.5, 0.75), t: -0.12 });
       }
-      add({ kind: 'ring', x, y, r0: size * 0.3, r1: size * 1.25, width: size * 0.09, alpha: 0.9, color: '#fff2a8', life: 0.5 });
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 60; i++) {
         const a = rand(0, TAU);
-        const v = rand(1.5, 4.2) * size;
-        add({ kind: 'dot', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - size, g: size * 7, drag: 0.8, size: rand(0.03, 0.065) * size, color: pick(SUGAR_COLORS), life: rand(0.5, 0.9) });
+        const v = rand(0.6, 3.3) * size;
+        add({ kind: 'bit', x: x + Math.cos(a) * size * 0.08, y: y + Math.sin(a) * size * 0.08, vx: Math.cos(a) * v, vy: Math.sin(a) * v - size * 0.3, g: size * 0.7, drag: 5.5, size: rand(0.028, 0.06) * size, rot: rand(0, TAU), spin: rand(-7, 7), color: pick(CONFETTI_COLORS), life: rand(0.5, 0.85), t: -rand(0.1, 0.2) });
       }
-      sparks(x, y, 12, size * 4.2, size * 0.24, 0.75);
+      // the haze that stays in the empty cell until the banner has multiplied
+      add({ kind: 'puff', x, y, r0: size * 0.34, r1: size * 0.5, rgb: '255,128,200', alpha: 0.6, life: 1.9, t: -0.3 });
+      sparks(x, y, 7, size * 3.4, size * 0.2, 0.6);
       kick();
     },
     /** A scatter of sparkles around a point (the banner as its amount multiplies). */

@@ -9,6 +9,8 @@
 //   --motion   plays the seeded bought round at full speed with the animations on (about a minute longer)
 //   --video    records the page to DIR (with --motion, this is the film to check the movement against)
 //   --shots    with --motion: writes a screenshot of each stage of the show to DIR (cascade, bomb, win screen ...)
+//   --log      with --motion: writes the time of each sound the bought round asked for (ms since the page loaded) to FILE as JSON, to
+//              find a moment in the film
 //   --seed     plays this seed for the bought round, not the first one that has bombs, extra spins and a win of 150x to 600x
 const http = require('http'), fs = require('fs'), path = require('path'), url = require('url');
 const { execFileSync } = require('child_process');
@@ -17,6 +19,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const arg = (name, dflt) => { const i = process.argv.indexOf('--' + name); return i < 0 ? dflt : process.argv[i + 1]; };
 const flag = (name) => process.argv.includes('--' + name);
 const W = +arg('width', 390), H = +arg('height', 844), MOTION = flag('motion'), VIDEO = arg('video', null), SHOTS = arg('shots', null);
+const LOG = arg('log', null);
 const BOOST = flag('boost'), ROUTE = BOOST ? 'gumdropfallsboost' : 'gumdropfalls';
 
 // A seeded stand-in for crypto.getRandomValues, the same text in the page and here, so the page's round can be replayed in Node.
@@ -144,12 +147,14 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     if (MOTION) {
       // The pace of the show at full speed, against what was measured in the owner's reference clip (docs/lanes/art.md): a win waits
       // about 0.25 s after the grid lands, counts for about 0.6 s, its symbols burst for about 0.3 s before the refill falls, and a
-      // bomb's multiplier takes about 0.3 s to fly to the win bar. Each is the median over the bought round, from the times the
+      // bomb's number grows in place for about 0.25 s, takes about 0.43 s to fly to the win bar (0.3 s until 2026-12-13, when a close
+      // crop of the clip at 30 fps showed the flight easing in and out from 39.77 to 40.20 s), and the product follows 0.8 s later. Each is the median over the bought round, from the times the
       // screen asked for its sounds and added its symbols. A median outside the band fails: the show has drifted from the clip.
       const { log, adds } = await page.evaluate(() => ({ log: window.__sfxLog.filter((x) => x.name.startsWith('gf')), adds: window.__gdfAdds }));
+      if (LOG) fs.writeFileSync(LOG, JSON.stringify(log.map((x) => ({ name: x.name, t: Math.round(x.t) }))));
       const median = (a) => (a.length ? a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN);
       const after = (t, name) => log.find((x) => x.name === name && x.t > t);
-      const wait = [], count = [], burst = [], flight = [], change = [], pile = [];
+      const wait = [], count = [], burst = [], flight = [], change = [], pile = [], fuse = [], product = [];
       log.forEach((e, i) => {
         if (e.name === 'gfwin') {
           const land = log.slice(0, i).reverse().find((x) => x.name === 'gfdrop');
@@ -162,6 +167,12 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         } else if (e.name === 'gffly') {
           const lands = after(e.t, 'gfmult');
           if (lands && lands.t - e.t < 3000) flight.push(lands.t - e.t);
+          // the bomb went off (the last gfbomb) and its number grew in place before this flight
+          const off = log.slice(0, i).reverse().find((x) => x.name === 'gfbomb');
+          if (off && e.t - off.t < 3000) fuse.push(e.t - off.t);
+          // the last multiplier of a spin lands, and the banner's product follows: the next gfmult, with no bomb between
+          const k = lands ? log.indexOf(lands) : -1;
+          if (k >= 0 && log[k + 1] && log[k + 1].name === 'gfmult' && log[k + 1].t - lands.t < 3000) product.push(log[k + 1].t - lands.t);
         } else if (e.name === 'gfwhoosh') {
           // a change of grid: the old one starts to fall out, and the six columns of the new one land (the next six thuds)
           const drops = [];
@@ -169,7 +180,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
           if (drops.length === 6) { change.push(drops[5] - e.t); pile.push(drops[5] - drops[0]); }
         }
       });
-      const paces = [['wait before a win', wait, 250, 150, 480], ['win count', count, 600, 480, 760], ['burst before the refill', burst, 300, 230, 430], ['multiplier flight', flight, 300, 230, 440], ['a change of grid, first fall to last landing', change, 1500, 1300, 1700], ['first column landed to last', pile, 330, 250, 420]];
+      const paces = [['wait before a win', wait, 250, 150, 480], ['win count', count, 600, 480, 760], ['burst before the refill', burst, 300, 230, 430], ['bomb off to its number leaving', fuse, 250, 180, 340], ['multiplier flight', flight, 430, 330, 530], ['last multiplier landed to the product', product, 800, 650, 950], ['a change of grid, first fall to last landing', change, 1500, 1300, 1700], ['first column landed to last', pile, 330, 250, 420]];
       console.log('pace at full speed, median ms (the clip): ' + paces.map(([name, a, clip]) => `${name} ${Math.round(median(a))} (${clip}, ${a.length} seen)`).join('; '));
       for (const [name, a, , lo, hi] of paces) check(a.length > 0 && median(a) >= lo && median(a) <= hi, `pace: ${name} is ${Math.round(median(a))} ms over ${a.length} samples, outside ${lo} to ${hi}`);
     }

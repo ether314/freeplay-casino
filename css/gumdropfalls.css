@@ -136,7 +136,8 @@
 .gdf-banner-mult { font-style: normal; font-size: 27px; line-height: 1; color: #a8f6ff; -webkit-text-stroke: 5px #1a2f6e; paint-order: stroke fill; }
 .gdf-banner-mult:empty { display: none; }
 .gdf-banner-win.bump .gdf-banner-mult { animation: gdf-bump 0.32s cubic-bezier(0.2, 1.6, 0.4, 1); }
-.gdf-banner-win.multiplied .gdf-banner-amount { animation: gdf-bump 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+/* the product pops from its left edge, into the room the multiplier left, so it never runs into the label beside it */
+.gdf-banner-win.multiplied .gdf-banner-amount { transform-origin: 0 50%; animation: gdf-bump 0.36s cubic-bezier(0.2, 1.6, 0.4, 1); }
 
 /* The frame is a candy-cane tube around a 3:2 grid: 1500 by 1030 with a 45 px tube, so its picture fits at every size. */
 .gdf-frame {
@@ -183,11 +184,12 @@
 .gdf-mult { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); font-size: 27px; font-size: 6.2cqw; line-height: 1; white-space: nowrap; color: #fff36b; -webkit-text-stroke: 0.26em #3b0a4f; paint-order: stroke fill; text-shadow: 0 0.09em 0 #23043a; }
 .gdf-mult.n3 { font-size: 23px; font-size: 5.2cqw; }
 .gdf-mult.n4 { font-size: 19px; font-size: 4.4cqw; }
-.gdf-bomb.boom img { animation: gdf-boom 0.3s ease-in forwards; }
+/* the bomb is gone within two frames of going off, behind the white starburst the effects layer draws (the reference clip) */
+.gdf-bomb.boom img { animation: gdf-boom 0.14s ease-in forwards; }
 /* a waiting bomb's fuse sputters: a spark over the one in the picture, in four poses */
 .gdf-bomb::after { content: ''; position: absolute; left: 86.8%; top: 3.4%; width: 3.4cqw; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(circle, #fff 0 22%, #fff3a8 40%, #ffb13d 68%); clip-path: polygon(50% 0, 58% 34%, 85% 15%, 66% 42%, 100% 50%, 66% 58%, 85% 85%, 58% 66%, 50% 100%, 42% 66%, 15% 85%, 34% 58%, 0 50%, 34% 42%, 15% 15%, 42% 34%); animation: gdf-fuse 0.36s steps(1) infinite; pointer-events: none; }
 .gdf-bomb.boom::after { display: none; }
-.gdf-bomb.boom .gdf-mult { animation: gdf-mult-pop 0.3s cubic-bezier(0.2, 1.7, 0.4, 1) forwards; color: var(--gf-sun); }
+.gdf-bomb.boom .gdf-mult { color: var(--gf-sun); }
 .gdf-float { position: absolute; z-index: 5; transform: translate(-50%, -50%); white-space: nowrap; font-size: 26px; font-size: 6.2cqw; line-height: 1; color: #fff; -webkit-text-stroke: 0.22em #4a0f7a; paint-order: stroke fill; text-shadow: 0 0.09em 0 #2a0650; font-variant-numeric: tabular-nums; }
 .gdf-fly { position: absolute; z-index: 9; transform: translate(-50%, -50%); line-height: 1; white-space: nowrap; color: var(--gf-sun); -webkit-text-stroke: 0.26em #3b0a4f; paint-order: stroke fill; pointer-events: none; }
 
@@ -304,7 +306,6 @@
 @keyframes gdf-lolly { from { transform: scale(1) rotate(-5deg); filter: brightness(1.1); } to { transform: scale(1.16) rotate(5deg); filter: brightness(1.35) drop-shadow(0 0 10px #fff); } }
 @keyframes gdf-boom { 0% { transform: scale(1); filter: none; opacity: 1; } 45% { transform: scale(1.22); filter: brightness(2); opacity: 1; } 100% { transform: scale(1.5); filter: brightness(3); opacity: 0; } }
 @keyframes gdf-fuse { 0% { scale: 1; rotate: 0deg; opacity: 1; } 25% { scale: 0.6; rotate: 22deg; opacity: 0.85; } 50% { scale: 1.2; rotate: 45deg; opacity: 1; } 75% { scale: 0.75; rotate: 12deg; opacity: 0.9; } }
-@keyframes gdf-mult-pop { 0% { scale: 1; } 60% { scale: 1.45; } 100% { scale: 1.25; } }
 @keyframes gdf-tip { from { opacity: 0; transform: translateY(70%); } to { opacity: 1; transform: none; } }
 @keyframes gdf-bump { 0% { scale: 1; } 40% { scale: 1.32; } 100% { scale: 1; } }
 @keyframes gdf-tick { 0% { scale: 1.45; } 100% { scale: 1; } }
