@@ -1,4 +1,4 @@
-// Gumdrop Falls: the return of the paid spin, the ante bet and the bought free spins, by simulation.
+// Gumdrop Falls and Gumdrop Falls Boost: the return of the paid spin, the ante bet and the bought free spins, by simulation.
 //
 // The grid has 30 cells that refill as symbols burst, so the outcomes cannot be listed one by one the way a three-reel game's can.
 // This plays the game's own rules (js/games/gumdropfalls-math.js, the code the game runs) many millions of times instead, and
@@ -7,8 +7,14 @@
 //   node tools/simulate-gumdropfalls.mjs            a short run (about 20 seconds): fails if a return is off its target
 //   node tools/simulate-gumdropfalls.mjs --long     the long run behind the figures in the README (a few minutes on four cores)
 //   --spins N   paid spins per mode      --free N   free-spin rounds      --jobs N   worker threads      --seed N
-//   --model FILE   a JSON file of { weights, stacks, bombWeights } to try in place of the shipped numbers (for tuning)
+//   --boost        measure Gumdrop Falls Boost (the 102% paytable, BOOST_MODEL) in place of Gumdrop Falls; its target is 102%
+//   --model FILE   a JSON file of { weights, stacks, bombWeights, pays, lollyPays } to try in place of the shipped numbers (for tuning)
 //   --json         print the measured parts as one line of JSON and nothing else (for tuning)
+//   --breakdown FILE   measure what each line of the paytable contributes instead: how often each (symbol, pay band) wins on a paid
+//                  spin in each mode and, weighted by the bombs, in a free-spin round, with the lollipop pays and what the 10,000x cap
+//                  takes. Writes the counts to FILE as JSON and prints each mode's return rebuilt from them. A return is a sum of
+//                  (count x pay) over the lines, so the return of any other paytable follows from the same counts: this is how the
+//                  Boost paytable was set (docs/lanes/art.md, "Gumdrop Falls Boost").
 //
 // Two estimates are printed for each mode:
 //   direct      whole rounds, played exactly as the game plays them. Simple, but noisy: one round in a few hundred holds the free spins.
@@ -16,7 +22,7 @@
 //               own large sample. This is the tighter figure. It ignores one thing: the 10,000x cap is applied to the free spins
 //               alone, not to the paid spin plus the free spins, which moves the result by less than one millionth of the bet.
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import * as M from '../js/games/gumdropfalls-math.js';
 
@@ -46,9 +52,67 @@ function makeRi(seed) {
   };
 }
 
+/** The model a run measures: a trial file's, the Boost game's, or the shipped game's. */
+const modelFor = ({ model: override, boost }) => (override ? M.buildModel(override) : boost ? M.BOOST_MODEL : M.MODEL);
+
+/**
+ * One worker's share of a --breakdown run. For each mode's paid spin: how many times each line (symbol * 3 + pay band) won, and how
+ * many spins ended with 4, 5 and 6 or more lollipops. For the free-spin rounds: the same counts with each win weighted by its spin's
+ * bomb multiplier (1 without a bomb), and the amount the cap took (the excess over MAX_WIN on the spin that reached it).
+ */
+function breakdown(data) {
+  const { seed, spins, free } = data;
+  const model = modelFor(data);
+  const ri = makeRi(seed);
+  const out = {};
+  const tally = new Int32Array(27);
+  for (const mode of ['base', 'ante', 'buy']) {
+    const n = mode === 'buy' ? Math.ceil(spins / 10) : spins;
+    const lol = [0, 0, 0];
+    tally.fill(0);
+    for (let i = 0; i < n; i++) {
+      const s = M.playSpin(ri, mode, false, model, tally);
+      if (s.lollies >= M.TRIGGER) lol[Math.min(s.lollies, 6) - 4]++;
+    }
+    out[mode] = { n, lines: Array.from(tally), lol };
+  }
+  const lines = new Float64Array(27);
+  const lol = [0, 0, 0];
+  let excess = 0;
+  let capped = 0;
+  tally.fill(0);
+  for (let i = 0; i < free; i++) {
+    let left = M.FREE_SPINS;
+    let total = 0;
+    while (left > 0 && total < M.MAX_WIN) {
+      left--;
+      const s = M.playSpin(ri, 'free', false, model, tally);
+      total += s.win;
+      if (s.cascade > 0) {
+        for (let k = 0; k < 27; k++) {
+          if (tally[k]) {
+            lines[k] += tally[k] * s.multiplier;
+            tally[k] = 0;
+          }
+        }
+      }
+      if (s.lollies >= M.TRIGGER) lol[Math.min(s.lollies, 6) - 4]++;
+      if (s.lollies >= M.RETRIGGER) left += M.EXTRA_SPINS;
+    }
+    if (total >= M.MAX_WIN) {
+      excess += total - M.MAX_WIN;
+      capped++;
+    }
+  }
+  out.free = { n: free, lines: Array.from(lines), lol, excess, capped };
+  return out;
+}
+
 /** One worker's share: sums for the paid spin in each mode, whole rounds in each mode, and free-spin rounds on their own. */
-function work({ seed, spins, free, model: override }) {
-  const model = override ? M.buildModel(override) : M.MODEL;
+function work(data) {
+  if (data.breakdown) return breakdown(data);
+  const { seed, spins, free } = data;
+  const model = modelFor(data);
   const ri = makeRi(seed);
   const out = {};
   for (const mode of ['base', 'ante', 'buy']) {
@@ -134,17 +198,49 @@ if (!isMainThread) {
   const seed = opt('seed', 20261213);
   const mi = args.indexOf('--model');
   const model = mi >= 0 ? JSON.parse(readFileSync(args[mi + 1], 'utf8')) : null;
+  const boost = flag('boost');
+  const bi = args.indexOf('--breakdown');
+  const breakdownFile = bi >= 0 ? args[bi + 1] : null;
+  const name = boost ? 'Gumdrop Falls Boost' : 'Gumdrop Falls';
+  const target = boost ? 1.02 : 0.96;
 
   const t0 = Date.now();
   const parts = await Promise.all(
     Array.from({ length: jobs }, (_, j) =>
       new Promise((resolve, reject) => {
-        const w = new Worker(new URL(import.meta.url), { workerData: { seed: seed + j * 104729, spins: Math.ceil(spins / jobs), free: Math.ceil(free / jobs), model } });
+        const w = new Worker(new URL(import.meta.url), { workerData: { seed: seed + j * 104729, spins: Math.ceil(spins / jobs), free: Math.ceil(free / jobs), model, boost, breakdown: Boolean(breakdownFile) } });
         w.once('message', resolve);
         w.once('error', reject);
       }),
     ),
   );
+  if (breakdownFile) {
+    // add the workers' counts, write them, and rebuild each mode's return from them on this model's own paytable
+    const sum = {};
+    for (const p of parts) for (const [k, v] of Object.entries(p)) {
+      sum[k] ??= { n: 0, lines: new Array(27).fill(0), lol: [0, 0, 0], excess: 0, capped: 0 };
+      sum[k].n += v.n;
+      v.lines.forEach((x, i) => (sum[k].lines[i] += x));
+      v.lol.forEach((x, i) => (sum[k].lol[i] += x));
+      sum[k].excess += v.excess ?? 0;
+      sum[k].capped += v.capped ?? 0;
+    }
+    const used = modelFor({ model, boost });
+    const lollyPays = [used.lollyPays[4], used.lollyPays[5], used.lollyPays[6]];
+    writeFileSync(breakdownFile, JSON.stringify({ seed, spins, free, pays: used.pays, lollyPays, maxWin: M.MAX_WIN, anteCost: M.ANTE_COST, buyCost: M.BUY_COST, counts: sum }));
+    const flat = used.pays.flat();
+    // a part's mean win in multiples of the bet: its lines, its lollipop pays, less what the cap took
+    const mean = (part) => (part.lines.reduce((a, x, i) => a + x * flat[i], 0) + part.lol.reduce((a, x, i) => a + x * lollyPays[i], 0) - part.excess) / part.n / 100;
+    const F = mean(sum.free);
+    console.log(`${name}, line by line (${sum.base.n.toLocaleString('en-US')} paid spins a mode, ${sum.free.n.toLocaleString('en-US')} free-spin rounds, seed ${seed}, ${((Date.now() - t0) / 1000).toFixed(1)} s)`);
+    console.log(`free-spin round: ${F.toFixed(3)}x the bet (the cap takes ${(sum.free.excess / sum.free.n / 100).toFixed(3)}x a round)`);
+    for (const [mode, cost] of [['base', 1], ['ante', M.ANTE_COST / 100], ['buy', M.BUY_COST / 100]]) {
+      const p = mode === 'buy' ? 1 : sum[mode].lol.reduce((a, b) => a + b, 0) / sum[mode].n;
+      console.log(`${mode}: the spin ${mean(sum[mode]).toFixed(4)}x, free spins on ${mode === 'buy' ? 'every round' : '1 spin in ' + (1 / p).toFixed(1)}, return ${(((mean(sum[mode]) + p * F) / cost) * 100).toFixed(3)}%`);
+    }
+    console.log(`counts written to ${breakdownFile}`);
+    process.exit(0);
+  }
   const total = {};
   for (const p of parts) for (const [k, v] of Object.entries(p)) {
     total[k] ??= {};
@@ -176,7 +272,7 @@ if (!isMainThread) {
     console.log(JSON.stringify({ free: { mean: F.mean, se: F.se, sd: F.sd, spins: total.free.spins / total.free.n, hit: total.free.hits / total.free.spins }, base: brief(result.base), ante: brief(result.ante), buy: brief(result.buy), secs: Number(secs) }));
     process.exit(0);
   }
-  console.log(`Gumdrop Falls, ${jobs} worker${jobs === 1 ? '' : 's'}, seed ${seed}, ${secs} s`);
+  console.log(`${name}, ${jobs} worker${jobs === 1 ? '' : 's'}, seed ${seed}, ${secs} s`);
   console.log(`free-spin round (${total.free.n.toLocaleString('en-US')} rounds): mean ${F.mean.toFixed(3)}x the bet, standard error ${F.se.toFixed(3)}x, standard deviation ${F.sd.toFixed(1)}x`);
   console.log(`  ${(total.free.spins / total.free.n).toFixed(3)} spins a round; ${pct(total.free.hits / total.free.spins, 2)} of free spins pay; ${pct(total.free.retrig / total.free.spins, 2)} add five spins`);
   console.log(`  rounds of 100x or more: ${pct(total.free.over100 / total.free.n, 2)}; 1,000x or more: ${pct(total.free.over1000 / total.free.n, 3)}; at the 10,000x cap: 1 in ${total.free.capped ? Math.round(total.free.n / total.free.capped).toLocaleString('en-US') : 'none seen'}`);
@@ -192,13 +288,13 @@ if (!isMainThread) {
   console.log(`ante bet to paid spin, chance of the free spins: ${(result.ante.p / result.base.p).toFixed(3)} times`);
 
   if (model) process.exit(0); // a trial model is only measured
-  // The targets: each mode returns 96%. The by-parts figure must be within the larger of 0.15 points and four standard errors.
+  // The targets: each mode returns 96% (102% with --boost). The by-parts figure must be within the larger of 0.15 points and four standard errors.
   let bad = false;
   for (const mode of ['base', 'ante', 'buy']) {
     const r = result[mode];
     const tol = Math.max(0.0015, 4 * r.partsSe);
-    if (Math.abs(r.parts - 0.96) > tol) {
-      console.error(`MISMATCH: ${mode} returns ${pct(r.parts)}, expected 96% within ${pct(tol)}`);
+    if (Math.abs(r.parts - target) > tol) {
+      console.error(`MISMATCH: ${mode} returns ${pct(r.parts)}, expected ${pct(target, 0)} within ${pct(tol)}`);
       bad = true;
     }
     if (Math.abs(r.direct - r.parts) > 5 * Math.hypot(r.directSe, r.partsSe) + 0.0005) {

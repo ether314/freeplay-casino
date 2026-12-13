@@ -36,12 +36,27 @@ export const PAYS = [
   [25, 60, 250], // lemon
 ];
 
+// Gumdrop Falls Boost (the player-favored version, about 102%) pays on this table instead. The draw and the rules are the same; every
+// line is about 6% higher. The figures were set from the simulator's line-by-line counts (tools/simulate-gumdropfalls.mjs --breakdown),
+// which give the return of any paytable, and then confirmed by simulating this one (--boost).
+export const BOOST_PAYS = [
+  [850, 2100, 8500], // gumdrop
+  [320, 850, 3200], // star candy
+  [210, 530, 2100], // gummy bear
+  [160, 425, 1600], // twist candy
+  [106, 265, 1060], // strawberry
+  [85, 212, 850], // blueberries
+  [64, 160, 640], // pear
+  [42, 106, 425], // orange
+  [27, 64, 265], // lemon
+];
+
 export const TRIGGER = 4; // lollipops that start the free spins
 export const RETRIGGER = 3; // lollipops in a free spin that add spins
 export const FREE_SPINS = 10;
 export const EXTRA_SPINS = 5;
 export const LOLLY_PAYS = { 4: 200, 5: 800, 6: 8000 };
-export const lollyPay = (n) => (n >= 6 ? LOLLY_PAYS[6] : n >= TRIGGER ? LOLLY_PAYS[n] : 0);
+export const BOOST_LOLLY_PAYS = { 4: 225, 5: 850, 6: 8500 };
 
 export const ANTE_COST = 125; // the ante bet costs 1.25 times the bet (hundredths)
 export const BUY_COST = 10000; // buying the free spins costs 100 times the bet (hundredths)
@@ -79,8 +94,11 @@ function buildTable(weights, size, values = null) {
   return t;
 }
 
-/** A model is the set of tables a round is drawn from. The shipped model is MODEL; the tuner in the simulator builds others. */
-export function buildModel({ weights = WEIGHTS, stacks = STACKS, bombWeights = BOMB_WEIGHTS } = {}) {
+/**
+ * A model is everything a round is decided by: the tables it is drawn from and the paytable it pays on. The shipped models are MODEL
+ * (about 96%) and BOOST_MODEL (about 102%, Gumdrop Falls Boost); the tuner in the simulator builds others.
+ */
+export function buildModel({ weights = WEIGHTS, stacks = STACKS, bombWeights = BOMB_WEIGHTS, pays = PAYS, lollyPays = LOLLY_PAYS } = {}) {
   const stackTable = new Uint8Array(256);
   let k = 0;
   stacks.forEach((w, i) => {
@@ -93,9 +111,16 @@ export function buildModel({ weights = WEIGHTS, stacks = STACKS, bombWeights = B
     free: buildTable(weights.free, TABLE_SIZE),
     stack: stackTable,
     bomb: buildTable(bombWeights, BOMB_TABLE_SIZE, BOMB_VALUES),
+    pays,
+    lollyPays,
+    // the lollipop pay by the number in view (0 to 30): nothing under four, the six-lollipop pay for six or more
+    scatter: Int32Array.from({ length: CELLS + 1 }, (_, n) => (n >= 6 ? lollyPays[6] : n >= TRIGGER ? lollyPays[n] : 0)),
   };
 }
 export const MODEL = buildModel();
+export const BOOST_MODEL = buildModel({ pays: BOOST_PAYS, lollyPays: BOOST_LOLLY_PAYS });
+/** The lollipop pay for `n` in view, in hundredths of the bet. */
+export const lollyPay = (n, model = MODEL) => model.scatter[Math.min(n, CELLS)];
 
 // Scratch space for one spin, reused so the simulator allocates nothing per spin.
 const grid = new Uint8Array(CELLS); // grid[col * ROWS + row], row 0 at the top
@@ -140,8 +165,11 @@ const snapshot = () => ({ cells: Array.from(grid), mult: Array.from(mult) });
  * Plays one spin: the drop, then every cascade. `mode` is 'base', 'ante', 'free' or 'buy' (a paid spin that is sure to land four lollipops).
  * Returns { win, lollies } with win in hundredths of the bet (cascade wins, times the bombs in a free spin, plus the lollipop pay).
  * With `rec` set, also returns what the game needs to show it: the first grid, then each cascade's wins, burst cells and next grid.
+ * `tally`, when given, is an array of 27 counters (symbol * 3 + pay band): each win of the spin adds one to its counter, which is how
+ * the simulator measures what each line of the paytable contributes (--breakdown).
  */
-export function playSpin(ri, mode, rec = false, model = MODEL) {
+export function playSpin(ri, mode, rec = false, model = MODEL, tally = null) {
+  const pays = model.pays;
   const table = mode === 'free' ? model.free : mode === 'ante' ? model.ante : model.base;
   for (let c = 0; c < COLS; c++) {
     if (mode === 'buy') {
@@ -171,8 +199,10 @@ export function playSpin(ri, mode, rec = false, model = MODEL) {
     let wins = null;
     for (let s = 0; s < SYMBOLS.length; s++) {
       if (counts[s] >= MIN_MATCH) {
-        const pay = PAYS[s][tierOf(counts[s])];
+        const band = tierOf(counts[s]);
+        const pay = pays[s][band];
         stepWin += pay;
+        if (tally) tally[s * 3 + band]++;
         if (rec) (wins ??= []).push({ symbol: s, count: counts[s], pay });
       } else counts[s] = 0; // counts[s] > 0 now marks a symbol that bursts
     }
@@ -213,9 +243,9 @@ export function playSpin(ri, mode, rec = false, model = MODEL) {
     else if (grid[i] === BOMB) bombs += mult[i];
   }
   const multiplier = cascade > 0 && bombs > 0 ? bombs : 1;
-  const scatter = lollyPay(lollies);
+  const scatter = model.scatter[lollies];
   const win = cascade * multiplier + scatter;
-  if (!rec) return { win, lollies };
+  if (!rec) return { win, lollies, cascade, multiplier };
   return Object.assign(out, { win, lollies, cascade, multiplier, scatter });
 }
 

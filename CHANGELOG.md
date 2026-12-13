@@ -1,3 +1,7 @@
+## Art lane: new game Gumdrop Falls Boost, the 102% version
+
+- The owner asked for a 102% version of Gumdrop Falls. Gumdrop Falls Boost is the same candy cascade slot on a richer paytable: every line pays about 6% more, so on average it pays back about ₿102 of every ₿100 put through it, on the spin, the ante bet and the bought free spins alike (102.03%, 102.02% and 102.01% over 200 million spins a mode). It wears a gold "BOOST · 102%" tag under the logo and sits beside Gumdrop Falls in the lobby. Play money only.
+
 ## Art lane: new game Gumdrop Falls, a candy cascade slot
 
 - A 6 by 5 grid in a candy valley. Eight or more of a kind pay anywhere; the winners burst into bubbles, the rest drop and new candy falls in, until nothing pays. Four lollipops start ten free spins, where candy bombs worth 2x to 1000x add up and multiply the spin's win, and three lollipops add five spins.

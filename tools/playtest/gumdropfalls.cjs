@@ -3,7 +3,8 @@
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
 // It exits 1 on any failure or page error. About 40 seconds (the rounds run under reduced motion).
-// Usage: node tools/playtest/gumdropfalls.cjs [--width 390 --height 844] [--motion] [--video DIR] [--shots DIR] [--seed N]
+// Usage: node tools/playtest/gumdropfalls.cjs [--boost] [--width 390 --height 844] [--motion] [--video DIR] [--shots DIR] [--seed N]
+//   --boost plays Gumdrop Falls Boost (the route gumdropfallsboost) against the 102% paytable, BOOST_MODEL
 //   --motion   plays the seeded bought round at full speed with the animations on (about a minute longer)
 //   --video    records the page to DIR (with --motion, this is the film to check the movement against)
 //   --shots    with --motion: writes a screenshot of each stage of the show to DIR (cascade, bomb, win screen ...)
@@ -15,6 +16,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const arg = (name, dflt) => { const i = process.argv.indexOf('--' + name); return i < 0 ? dflt : process.argv[i + 1]; };
 const flag = (name) => process.argv.includes('--' + name);
 const W = +arg('width', 390), H = +arg('height', 844), MOTION = flag('motion'), VIDEO = arg('video', null), SHOTS = arg('shots', null);
+const BOOST = flag('boost'), ROUTE = BOOST ? 'gumdropfallsboost' : 'gumdropfalls';
 
 // A seeded stand-in for crypto.getRandomValues, the same text in the page and here, so the page's round can be replayed in Node.
 const STUB = `(() => {
@@ -42,7 +44,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
   (0, eval)(STUB);
   const M = await import(url.pathToFileURL(path.join(ROOT, 'js/games/gumdropfalls-math.js')).href);
   const { randInt } = await import(url.pathToFileURL(path.join(ROOT, 'js/rng.js')).href);
-  const replay = (seed) => { globalThis.__gdfSeed(seed); const r = M.playRound(randInt, { buy: true }, true); globalThis.__gdfUnseed(); return r; };
+  const replay = (seed) => { globalThis.__gdfSeed(seed); const r = M.playRound(randInt, { buy: true }, true, BOOST ? M.BOOST_MODEL : M.MODEL); globalThis.__gdfUnseed(); return r; };
   let seed = arg('seed', null) === null ? 0 : +arg('seed');
   let want = seed ? replay(seed) : null;
   for (let s = 1; !want && s < 200000; s++) {
@@ -73,7 +75,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
-    await page.goto(base + '#/gumdropfalls', { waitUntil: 'load' });
+    await page.goto(base + '#/' + ROUTE, { waitUntil: 'load' });
     await page.waitForSelector('.gdf-spin', { timeout: 15000 });
     await page.waitForFunction(() => document.querySelectorAll('.gdf-sym').length === 30, null, { timeout: 15000 });
     check(await page.evaluate(() => [...document.querySelectorAll('.gdf-sym img')].every((i) => i.complete && i.naturalWidth > 0)), 'a symbol picture did not load');
@@ -146,6 +148,6 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
   } finally { await browser.close(); server.close(); }
   for (const e of errors) fails.push('page error: ' + e);
   if (fails.length) { console.log('FAIL\n  ' + fails.join('\n  ')); process.exit(1); }
-  console.log('gumdropfalls: ok');
+  console.log(ROUTE + ': ok');
   process.exit(0);
 })().catch((e) => { console.log('FAIL ' + (e && e.stack || e)); process.exit(1); });

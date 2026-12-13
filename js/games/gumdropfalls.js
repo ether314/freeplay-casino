@@ -2,6 +2,7 @@
 // start ten free spins, and in the free spins candy bombs multiply a spin's cascade win. The ante bet (1.25x) doubles the chance of the
 // free spins, and the free spins can be bought for 100x the bet. Every round is played by js/games/gumdropfalls-math.js, which the
 // simulator also runs (tools/simulate-gumdropfalls.mjs): the return is about 96% on the paid spin, the ante bet and the bought spins.
+// Gumdrop Falls Boost (js/games/gumdropfalls-boost.js) is this screen on the richer paytable, BOOST_MODEL: about 102% the same three ways.
 //
 // This file is the show: the round is decided first (playRound), then acted out. The win is paid once, when the round's show ends, or at
 // once if the player leaves the screen before then.
@@ -30,7 +31,15 @@ const TIPS = {
 class Gone extends Error {}
 
 export function mount(root, ctx) {
+  return mountGumdrop(root, ctx, { boost: false, title: 'Gumdrop Falls', pct: 96 });
+}
+
+/** The screen for either version: `boost` picks the paytable (BOOST_MODEL, about 102%), `title` and `pct` are what the screen prints. */
+export function mountGumdrop(root, ctx, { boost, title, pct }) {
   const { store } = ctx;
+  const model = boost ? M.BOOST_MODEL : M.MODEL;
+  // what a hundred tokens put through the game come back as, on average, in the screen's own words
+  const average = boost ? `pays back about ₿${pct} of every ₿100` : `keeps about ₿${100 - pct} of every ₿100`;
   let betIdx = 2;
   let ante = false;
   let busy = false;
@@ -98,7 +107,9 @@ export function mount(root, ctx) {
   const spinsLeftEl = h('strong', { class: 'gdf-spins-n', text: '10' });
   const spinsBox = h('div', { class: 'gdf-spins', hidden: true }, h('span', { text: 'FREE SPINS LEFT' }), spinsLeftEl);
   const log = h('div', { class: 'gdf-log', 'aria-hidden': 'true' });
-  const logo = h('img', { class: 'gdf-logo', src: `${DIR}/logo-560.webp`, srcset: `${DIR}/logo-560.webp 560w, ${DIR}/logo-1120.webp 1120w`, sizes: '(max-width: 600px) 32vw, 186px', alt: '', draggable: 'false' });
+  const logoImg = h('img', { class: 'gdf-logo', src: `${DIR}/logo-560.webp`, srcset: `${DIR}/logo-560.webp 560w, ${DIR}/logo-1120.webp 1120w`, sizes: '(max-width: 600px) 32vw, 186px', alt: '', draggable: 'false' });
+  // the Boost version wears a gold tag across the foot of the logo
+  const logo = h('div', { class: 'gdf-logo-box' }, logoImg, boost ? h('span', { class: 'gdf-boost-tag', 'aria-hidden': 'true', text: `BOOST · ${pct}%` }) : null);
 
   const balEl = h('span', { class: 'gdf-val' });
   const betEl = h('span', { class: 'gdf-val gdf-bet-val' });
@@ -107,7 +118,7 @@ export function mount(root, ctx) {
   const lowerBtn = h('button', { class: 'gdf-step', type: 'button', 'aria-label': 'Lower bet', text: '−', onclick: () => setBet(-1) });
   const raiseBtn = h('button', { class: 'gdf-step', type: 'button', 'aria-label': 'Raise bet', text: '+', onclick: () => setBet(1) });
   const spinBtn = h('button', { class: 'gdf-spin', type: 'button', text: 'SPIN', onclick: () => controls.press() });
-  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: stake, keepLine: 'On average the machine keeps about ₿4 of every ₿100 put through it.' });
+  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: stake, keepLine: `On average the machine ${average} put through it.` });
   // the side column: on a phone its parts sit in the stage's own grid (the logo and options above the grid, the tools under the bar)
   const side = h('div', { class: 'gdf-side' }, logo, options, spinsBox, log, h('div', { class: 'gdf-tools' }, controls.el));
   const bar = h(
@@ -125,7 +136,7 @@ export function mount(root, ctx) {
   const fxCanvas = h('canvas', { class: 'gdf-fx', 'aria-hidden': 'true' });
   const stage = h(
     'div',
-    { class: 'gdf-stage', onclick: () => skip?.() },
+    { class: 'gdf-stage' + (boost ? ' gdf-boost' : ''), onclick: () => skip?.() },
     h('div', { class: 'gdf-backdrop', 'aria-hidden': 'true' }),
     side,
     h('div', { class: 'gdf-main' }, banner, frame, line),
@@ -603,7 +614,7 @@ export function mount(root, ctx) {
     busy = true;
     controls.busy(true);
     paint();
-    const round = M.playRound(randInt, { ante: ante && !bought, buy: bought }, true);
+    const round = M.playRound(randInt, { ante: ante && !bought, buy: bought }, true, model);
     // the grid before each cascade, so the show can tell which burst cells belong to which symbol
     for (const rec of [round.first, ...round.free]) {
       rec.gridBefore = [];
@@ -709,7 +720,7 @@ export function mount(root, ctx) {
         'div',
         {},
         h('p', { text: `This costs ${fmt(cost)}: 100 times your bet of ${fmt(bet())}. The next spin lands four lollipops and starts the 10 free spins.` }),
-        h('p', { class: 'honest', text: 'It is the same game at a higher price: on average a bought round pays back about ₿96 of every ₿100 it costs, and most rounds pay back less than they cost.' }),
+        h('p', { class: 'honest', text: `It is the same game at a higher price: on average a bought round pays back about ₿${pct} of every ₿100 it costs, ${boost ? 'but' : 'and'} most rounds pay back less than they cost.` }),
       ),
       actions: [{ label: `Buy for ${fmt(cost)}`, value: true, primary: true }, { label: 'Cancel', value: false, subtle: true }],
     });
@@ -721,19 +732,20 @@ export function mount(root, ctx) {
   // ------------------------------------------------------------------------------------------
   function showPaytable() {
     const money = (hundredths) => fmt(units(hundredths));
-    const rows = M.SYMBOLS.map((_, s) => h('tr', {}, h('td', {}, symImg(s, '44px')), h('td', { text: M.LABELS[s] }), ...M.PAYS[s].map((p) => h('td', { text: money(p) }))));
+    const rows = M.SYMBOLS.map((_, s) => h('tr', {}, h('td', {}, symImg(s, '44px')), h('td', { text: M.LABELS[s] }), ...model.pays[s].map((p) => h('td', { text: money(p) }))));
     modal({
-      title: 'Gumdrop Falls paytable',
+      title: `${title} paytable`,
       className: 'wide',
       body: h(
         'div',
         { class: 'paytable gdf-paytable' },
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), ...M.TIER_LABELS.map((t) => h('th', { text: t })))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Amounts are for your bet of ${fmt(bet())}. A symbol pays when 8 or more of it are anywhere on the grid. Paying symbols burst, the ones above fall, new ones drop in, and the grid pays again until nothing new pays.` }),
-        h('p', { class: 'muted gdf-pt-special' }, symImg(M.LOLLY, '44px'), h('span', { text: `Lollipops never burst. 4, 5 or 6 in view when a spin’s cascade ends pay ${money(M.LOLLY_PAYS[4])}, ${money(M.LOLLY_PAYS[5])} or ${money(M.LOLLY_PAYS[6])}, and on a paid spin they start ${M.FREE_SPINS} free spins. In the free spins, 3 or more add ${M.EXTRA_SPINS} spins.` })),
+        h('p', { class: 'muted gdf-pt-special' }, symImg(M.LOLLY, '44px'), h('span', { text: `Lollipops never burst. 4, 5 or 6 in view when a spin’s cascade ends pay ${money(model.lollyPays[4])}, ${money(model.lollyPays[5])} or ${money(model.lollyPays[6])}, and on a paid spin they start ${M.FREE_SPINS} free spins. In the free spins, 3 or more add ${M.EXTRA_SPINS} spins.` })),
         h('p', { class: 'muted gdf-pt-special' }, symImg(M.BOMB, '44px'), h('span', { text: `Candy bombs land only in the free spins, each with a multiplier from ${M.BOMB_VALUES[0]}× to ${M.BOMB_VALUES[M.BOMB_VALUES.length - 1].toLocaleString('en-US')}×. When a free spin’s cascade ends, the bombs in view add up and multiply that spin’s cascade win. A spin with no win leaves them unused.` })),
         h('p', { class: 'muted', text: `Ante bet: the spin costs 1.25 times the bet and the free spins come twice as often; wins are still counted on the bet. Buy free spins: for 100 times the bet, the next spin lands four lollipops. A round pays at most 10,000 times the bet.` }),
-        h('p', { class: 'honest', text: 'Long-run return is about 96% on the spin, the ante bet and the bought free spins alike: on average the machine keeps about ₿4 of every ₿100 wagered. Most of what it pays comes in rare big rounds, so any one session swings far from that.' }),
+        boost ? h('p', { class: 'muted', text: 'This is the player-favored version of Gumdrop Falls: the same grid and rules, with every line of the paytable about 6% higher.' }) : null,
+        h('p', { class: 'honest', text: `Long-run return is about ${pct}% on the spin, the ante bet and the bought free spins alike: on average the machine ${average} wagered. Most of what it pays comes in rare big rounds, so any one session swings far from that${boost ? ', and most sessions end behind' : ''}.` }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
@@ -755,7 +767,7 @@ export function mount(root, ctx) {
   // the first screen: a grid with no win on it
   {
     let rec;
-    do rec = M.playSpin(randInt, 'base', true);
+    do rec = M.playSpin(randInt, 'base', true, model);
     while (rec.steps.length || rec.lollies >= 3);
     showGrid(rec.start);
   }
@@ -765,9 +777,9 @@ export function mount(root, ctx) {
     h(
       'section',
       { class: 'game gumdropfalls' },
-      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: 'Gumdrop Falls' }), h('span', { class: 'muted small gdf-head-note', text: 'Cascade slot · 96% return' }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
+      h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { class: 'sr', text: title }), h('span', { class: 'muted small gdf-head-note', text: `${boost ? 'Player-favored cascade slot' : 'Cascade slot'} · ${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
       stage,
-      h('p', { class: 'hint', text: 'Space to spin. Eight or more of a kind pay anywhere, wins burst and the grid refills, and four lollipops start ten free spins with multiplier bombs. The return is about 96% on average; most of it comes in rare big rounds.' }),
+      h('p', { class: 'hint', text: 'Space to spin. Eight or more of a kind pay anywhere, wins burst and the grid refills, and four lollipops start ten free spins with multiplier bombs. The return is about ' + pct + '% on average; most of it comes in rare big rounds.' }),
     ),
   );
 

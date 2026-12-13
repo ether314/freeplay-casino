@@ -35,7 +35,11 @@
 
 /* ---------- the side column: logo, the two options, the free-spins counter, the win log, the play tools ---------- */
 .gdf-side { grid-area: side; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gdf-logo-box { position: relative; min-width: 0; }
 .gdf-logo { display: block; width: 100%; height: auto; aspect-ratio: 560 / 300; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(40, 0, 60, 0.45)); }
+/* Gumdrop Falls Boost: a gold tag across the foot of the logo */
+.gdf-boost-tag { position: absolute; left: 50%; bottom: -15px; translate: -50% 0; rotate: -4deg; padding: 1px 10px 2px; border: 2px solid #fff; border-radius: 99px; background: linear-gradient(180deg, #fff36b, #ffb400); box-shadow: 0 3px 0 #9a5a00, 0 6px 10px rgba(40, 0, 60, 0.45); color: #5a0a3a; font-size: 14px; line-height: 1.2; letter-spacing: 0.05em; white-space: nowrap; }
+.gdf-stage.gdf-boost .gdf-logo-box { margin-bottom: 16px; }
 .gdf-options { display: grid; gap: 10px; }
 .gdf-options[hidden], .gdf-spins[hidden], .gdf-overlay[hidden] { display: none; }
 .gdf-opt {
@@ -290,7 +294,9 @@
       image-set(url('../assets/gumdropfalls/backdrop-tall-600.webp') 1x, url('../assets/gumdropfalls/backdrop-tall-900.webp') 2x) center bottom / cover no-repeat,
       linear-gradient(180deg, #5a35cf 0%, #9a55e2 42%, #ff8fd0 78%, #ffd0ea 100%);
   }
-  .gdf-logo { grid-area: logo; }
+  .gdf-logo-box { grid-area: logo; }
+  .gdf-boost-tag { bottom: -15px; padding: 0 7px 1px; font-size: 11px; }
+  .gdf-stage.gdf-boost .gdf-logo-box { margin-bottom: 0; translate: 0 -8px; }
   .gdf-options { grid-area: opts; grid-template-columns: 1fr 1fr; gap: 8px; }
   .gdf-opt { min-height: 64px; padding: 5px 4px 6px; border-radius: 16px; }
   .gdf-opt-title { font-size: 13px; }
@@ -329,6 +335,8 @@
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 601px) {
   .gdf-stage { grid-template-columns: clamp(104px, 15%, 132px) minmax(0, 1fr) clamp(132px, 19%, 168px); grid-template-areas: 'side main bar'; gap: 8px; padding: 8px; border-radius: 18px; }
   .gdf-side { gap: 6px; }
+  .gdf-boost-tag { bottom: -10px; padding: 0 7px 1px; font-size: 11px; }
+  .gdf-stage.gdf-boost .gdf-logo-box { margin-bottom: 8px; }
   .gdf-options { gap: 6px; }
   .gdf-opt { min-height: 52px; padding: 4px 4px 6px; border-radius: 14px; }
   .gdf-opt-title { font-size: 12px; }
@@ -387,3 +395,5 @@
 .art-gumdropfalls .gdf-art-sym.l { rotate: -10deg; margin-right: -22px; translate: 0 10px; }
 .art-gumdropfalls .gdf-art-sym.c { width: 124px; height: 124px; z-index: 1; }
 .art-gumdropfalls .gdf-art-sym.r { rotate: 10deg; margin-left: -22px; translate: 0 10px; }
+.art-gumdropfalls.boost { background: linear-gradient(180deg, #6a2fd0 0%, #c04fd8 48%, #ffb347 100%); }
+.art-gumdropfalls .gdf-art-tag { position: absolute; right: 12px; bottom: 12px; z-index: 2; rotate: -8deg; padding: 2px 12px 3px; border: 3px solid #fff; border-radius: 99px; background: linear-gradient(180deg, #fff36b, #ffb400); box-shadow: 0 4px 0 #9a5a00, 0 8px 12px rgba(40, 0, 60, 0.45); color: #5a0a3a; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-size: 24px; line-height: 1.15; }
