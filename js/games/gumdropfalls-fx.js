@@ -6,6 +6,7 @@ const COIN_SRC = 'assets/gumdropfalls/coin-spin-1024.webp'; // the game's own ca
 const COIN_FRAMES = 8;
 const TAU = Math.PI * 2;
 const SPARK_COLORS = ['#ffffff', '#fff3a8', '#ffd0ec', '#bdf3ff'];
+const SHARD_COLORS = ['#ffffff', '#e3f4ff', '#b5e0ff', '#86cbff'];
 const SUGAR_COLORS = ['#ff6fb5', '#ffd84a', '#7be8ff', '#b78bff', '#ffffff', '#8dfb9a'];
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -89,6 +90,21 @@ export function createFx(canvas, host) {
       ctx.globalAlpha = Math.min(1, s * 1.4);
       ctx.fillStyle = p.color;
       star(p.x, p.y, p.size * (0.35 + s * 0.65), p.rot);
+    },
+    // a splinter of the sweet that burst: a small pale kite that tumbles away and falls
+    shard(p, k) {
+      const s = p.size * (1 - k * 0.45);
+      const c = Math.cos(p.rot);
+      const n = Math.sin(p.rot);
+      ctx.globalAlpha = k > 0.55 ? (1 - k) / 0.45 : 1;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(p.x + c * s, p.y + n * s);
+      ctx.lineTo(p.x - n * s * 0.45, p.y + c * s * 0.45);
+      ctx.lineTo(p.x - c * s * 0.7, p.y - n * s * 0.7);
+      ctx.lineTo(p.x + n * s * 0.35, p.y - c * s * 0.35);
+      ctx.closePath();
+      ctx.fill();
     },
     dot(p, k) {
       ctx.globalAlpha = k > 0.7 ? (1 - k) / 0.3 : 1;
@@ -174,7 +190,13 @@ export function createFx(canvas, host) {
       for (let i = 0; i < 3; i++) {
         add({ kind: 'ring', x: x + rand(-0.3, 0.3) * size, y: y + rand(-0.2, 0.25) * size, vy: -rand(0.4, 1) * size, r0: size * 0.05, r1: size * rand(0.09, 0.15), width: size * 0.03, alpha: 0.85, color: '#ffffff', life: rand(0.45, 0.75), t: -rand(0, 0.12) });
       }
-      sparks(x, y, 5, size * 2.6, size * 0.16, 0.55);
+      // the sweet splinters: pale shards leave the bubble and fall (the reference clip's burst, a frame at a time)
+      for (let i = 0; i < 7; i++) {
+        const a = rand(0, TAU);
+        const v = rand(1.1, 2.9) * size;
+        add({ kind: 'shard', x: x + Math.cos(a) * size * 0.16, y: y + Math.sin(a) * size * 0.16, vx: Math.cos(a) * v, vy: Math.sin(a) * v - size * 0.6, g: size * 9, drag: 1.3, size: rand(0.07, 0.13) * size, rot: rand(0, TAU), spin: rand(-9, 9), color: pick(SHARD_COLORS), life: rand(0.3, 0.46) });
+      }
+      sparks(x, y, 4, size * 2.6, size * 0.16, 0.55);
       kick();
     },
     /** A candy bomb goes off: a pink puff, a ring, sugar and sparkles. */
