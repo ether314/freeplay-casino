@@ -21,6 +21,10 @@
 //   --wav DIR   also writes each recording as a 16-bit WAV file into DIR (for a spectrogram)
 //   --only a,b  checks only the named effects (and skips the three moments, which need the whole run's length)
 //   --control   cuts one effect off while it is loud and passes only if the check reports the click
+//   --music     checks the game's two music loops instead (about a minute and a half): each is played from its start for two
+//               passes and a second, and fails if it clips, carries a tick, or its second pass differs from its first (level in
+//               100 ms steps). A loop is the same notes each time round, so the passes differ only when a note's sound depends
+//               on when it is played: the lost fade described above made the first pass louder from its 8th second.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -28,7 +32,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const arg = (name, def) => { const i = process.argv.indexOf('--' + name); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : def; };
-const WAV = arg('wav', null), ONLY = arg('only', null), CONTROL = process.argv.includes('--control');
+const WAV = arg('wav', null), ONLY = arg('only', null), CONTROL = process.argv.includes('--control'), MUSIC = process.argv.includes('--music');
 const U = null; // an effect with no argument
 // each effect with the values of its argument, and, where its pitch must rise with the argument, what the argument is and which
 // measure reads the pitch ('note': the strongest note; 'sweep': the centroid)
@@ -112,6 +116,38 @@ const QUIET = async () => {
     if (R.left.length && peak < 0.001) return true;
   }
   return false;
+};
+
+// Runs in the page: plays a music loop from its start and returns the peak, the ticks and the level of each 100 ms of two passes.
+const LOOP = async ({ name }) => {
+  const A = await import('/js/audio.js');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const R = window.__rec, def = A.TRACK_DEFS[name];
+  const loop = (def.bars * 240) / def.bpm; // seconds: a bar is 16 steps, four steps to a beat
+  A.setTrack(name); // the music is off, so this only names the loop; switching the music on starts it from its first step
+  R.left = []; R.right = []; R.on = true;
+  await A.setMusic(true);
+  const c0 = R.ctx.currentTime;
+  while (R.ctx.currentTime < c0 + 1.2 + 2 * loop + 0.4) await wait(200);
+  R.on = false;
+  await A.setMusic(false);
+  const n = R.left.length * 128, L = new Float32Array(n), Rt = new Float32Array(n);
+  R.left.forEach((c, i) => L.set(c, i * 128)); R.right.forEach((c, i) => Rt.set(c, i * 128));
+  const rate = R.rate;
+  let peak = 0, ticks = 0, tick = 0;
+  for (let i = 0; i < n; i++) {
+    const a = Math.max(Math.abs(L[i]), Math.abs(Rt[i]));
+    if (a > peak) peak = a;
+    if (a < 0.02) continue;
+    let near = 0.002;
+    for (let k = -4; k <= 4; k++) { const j = i + k; if (k && j >= 0 && j < n) near = Math.max(near, Math.abs(L[j]), Math.abs(Rt[j])); }
+    if (a > 5 * near) { ticks++; tick = Math.max(tick, a); }
+  }
+  // two passes, the first starting a second in (the loop fades in over 0.7 s), each as the level of its 100 ms steps
+  const start = Math.round(1.2 * rate), len = Math.round(loop * rate), step = Math.round(0.1 * rate);
+  const levels = (from) => { const out = []; for (let i = from; i + step <= from + len && i + step <= n; i += step) { let sq = 0; for (let j = i; j < i + step; j++) { const x = (L[j] + Rt[j]) / 2; sq += x * x; } out.push(Math.sqrt(sq / step)); } return out; };
+  const one = levels(start), two = levels(start + len);
+  return { name, title: def.title, loop: +loop.toFixed(2), from: +c0.toFixed(1), peak: +peak.toFixed(3), ticks, tick: +tick.toFixed(3), one: one.map((x) => +x.toFixed(4)), two: two.map((x) => +x.toFixed(4)) };
 };
 
 // Runs in the page: plays one effect and returns what its waveform measures.
@@ -244,6 +280,28 @@ server.listen(0, '127.0.0.1', async () => {
       const seen = !m.silent && (m.tail > 0.03 || m.open);
       console.log(`control: gftotal stopped 0.9 s in ends at level ${m.tail}${m.open ? ', still sounding where the recording stops' : ''}: ${seen ? 'reported' : 'NOT reported'}`);
       if (!seen) process.exitCode = 1;
+      return;
+    }
+    if (MUSIC) {
+      for (const name of ['candy', 'candyfree']) {
+        if (!(await page.evaluate(QUIET))) fails.push(`${name}: the engine was not silent before the loop`);
+        const m = await page.evaluate(LOOP, { name });
+        const steps = Math.min(m.one.length, m.two.length);
+        const mean = (a) => a.slice(0, steps).reduce((x, y) => x + y, 0) / steps;
+        const a = mean(m.one), b = mean(m.two);
+        // a step differs when the two passes are more than a third apart (and the louder is above a whisper)
+        let off = 0, worst = 0;
+        for (let i = 0; i < steps; i++) { const hi = Math.max(m.one[i], m.two[i]), d = hi > 0.01 ? Math.abs(m.one[i] - m.two[i]) / hi : 0; if (d > 0.33) off++; worst = Math.max(worst, d); }
+        console.log(`${name} ("${m.title}"): a loop of ${m.loop} s from ${m.from} s after the audio started; peak ${m.peak}; ${m.ticks} tick(s); level ${a.toFixed(4)} on the first pass and ${b.toFixed(4)} on the second; ${off} of ${steps} steps more than a third apart (the widest ${(worst * 100).toFixed(0)}%)`);
+        if (m.peak > 0.98) fails.push(`${name}: clips (peak ${m.peak})`);
+        if (m.ticks) fails.push(`${name}: ${m.ticks} tick(s), the largest ${m.tick}`);
+        if (steps < 100) fails.push(`${name}: only ${steps} steps of each pass were recorded`);
+        if (Math.abs(a - b) > 0.05 * Math.max(a, b)) fails.push(`${name}: the two passes differ in level (${a.toFixed(4)} and ${b.toFixed(4)})`);
+        if (off > steps * 0.03) fails.push(`${name}: ${off} of ${steps} steps differ between the two passes`);
+      }
+      if (errors.length) fails.push('page errors: ' + errors.join(' | '));
+      if (fails.length) { console.log('FAIL'); fails.forEach((f) => console.log('  ' + f)); process.exitCode = 1; }
+      else console.log('gumdropfalls music: ok (two loops: no clipping, no ticks, the second pass the same as the first)');
       return;
     }
     console.log('effect          seconds   peak    rms     end     note   sweep  bright');
