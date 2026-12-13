@@ -25,6 +25,9 @@
 // It exits 1 on any failure or page error. About 40 seconds (the rounds run under reduced motion).
 //   With --motion it also measures the pace of the show (wait, count, burst, multiplier flight) against the reference clip's, over two
 //   seeded bought rounds pooled (about four minutes in all), and fails if a figure has fewer than four samples.
+//   It then sets each sound beside the picture it belongs to (a column's thud and its landing, a lollipop's chime, the pop and the
+//   burst, a bomb's bang, its number's swish and tick, and every other sound against the frame that follows it) and fails if a
+//   median is more than 35 ms from its picture.
 // Usage: node tools/playtest/gumdropfalls.cjs [--boost] [--width 390 --height 844] [--motion] [--video DIR] [--shots DIR] [--seed N]
 //   --boost plays Gumdrop Falls Boost (the route gumdropfallsboost) against the 102% paytable, BOOST_MODEL
 //   --motion   plays two seeded bought rounds at full speed with the animations on (about four minutes in all)
@@ -36,6 +39,8 @@
 //   --seed2    with --motion: plays this seed for the second bought round, not the first one that has three extra-spins cards, three
 //              spins with bombs and at least 18 spins that pay nothing (a quick round: about 90 seconds)
 //   --one-seed with --motion: plays only the first bought round (a shorter film); the pace figures then rest on fewer samples
+//   --sync-control with --motion: starts every fall 120 ms late, so each landing comes 120 ms after its thud; the run passes only if the
+//              "sounds against the pictures" step reports the thuds and the landing chimes, and nothing else
 const http = require('http'), fs = require('fs'), path = require('path'), url = require('url');
 const { execFileSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
@@ -44,6 +49,7 @@ const arg = (name, dflt) => { const i = process.argv.indexOf('--' + name); retur
 const flag = (name) => process.argv.includes('--' + name);
 const W = +arg('width', 390), H = +arg('height', 844), MOTION = flag('motion'), VIDEO = arg('video', null), SHOTS = arg('shots', null);
 const LOG = arg('log', null);
+const SYNC_CONTROL = flag('sync-control');
 const SECOND = MOTION && !flag('one-seed'); // a second bought round at full speed, for the pace figures
 const BOOST = flag('boost'), ROUTE = BOOST ? 'gumdropfallsboost' : 'gumdropfalls';
 
@@ -153,6 +159,29 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     }
     const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SHOTS ? 2 : 1, reducedMotion: MOTION ? 'no-preference' : 'reduce', ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: W, height: H } } } : {}) });
     await context.addInitScript(STUB);
+    // The sounds against the pictures: every animation the show starts on a symbol or on a bomb's flying number is noted with the time
+    // the page's clock gives its start (the frame it is first drawn in), and where in it the moment a sound belongs to falls: a fall's
+    // first contact with its place, a burst's first frame, the number's growing and its flight. `late` is the control (--sync-control).
+    await context.addInitScript(({ late, cols }) => {
+      window.__gdfAnims = [];
+      window.__gdfSfx = [];
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (kf, opts) {
+        let kind = null;
+        const first = Array.isArray(kf) && kf[0] && typeof kf[0].transform === 'string' ? kf[0].transform : '';
+        if (this.classList.contains('gdf-sym')) kind = kf.length === 5 && first.startsWith('translateY(-') ? 'fall' : first.startsWith('scale(1.12)') ? 'burst' : null;
+        else if (this.classList.contains('gdf-fly') && Array.isArray(kf)) kind = kf.length === 3 ? 'fly' : 'grow';
+        const own = (opts && opts.delay) || 0; // the delay the game asked for
+        if (kind === 'fall' && late) opts = { ...opts, delay: own + late };
+        const anim = animate.call(this, kf, opts);
+        if (kind) {
+          const rec = { kind, called: performance.now(), own, delay: (opts && opts.delay) || 0, duration: opts.duration, contact: kind === 'fall' ? kf[1].offset : 0, col: Math.round((parseFloat(this.style.left) * cols) / 100), sym: Number(this.dataset.kind), start: null };
+          window.__gdfAnims.push(rec);
+          anim.ready.then(() => { rec.start = anim.startTime; }, () => {});
+        }
+        return anim;
+      };
+    }, { late: SYNC_CONTROL ? 120 : 0, cols: M.COLS });
     await context.addInitScript(() => {
       window.__gdfRounds = [];
       window.__sfxLog = [];
@@ -272,6 +301,16 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
     await page.goto(base + '#/' + ROUTE, { waitUntil: 'load' });
     await page.waitForSelector('.gdf-spin', { timeout: 15000 });
+    // each sound the show asks for, with what it was asked with and the frame that followed it (a picture changed in the same step as
+    // its sound is first drawn in that frame); the listener is the engine's own, on the module the game itself imports
+    await page.evaluate(async () => {
+      const audio = await import(new URL('js/audio.js', document.baseURI).href);
+      audio.onSfx((name, arg) => {
+        const e = { name, arg, t: performance.now(), frame: null };
+        window.__gdfSfx.push(e);
+        requestAnimationFrame((ts) => { e.frame = ts; });
+      });
+    });
     await page.waitForFunction(() => document.querySelectorAll('.gdf-sym').length === 30 && !document.querySelector('.gdf-stage').classList.contains('loading'), null, { timeout: 15000 });
     check(await page.evaluate(() => [...document.querySelectorAll('.gdf-sym img')].every((i) => i.complete && i.naturalWidth > 0)), 'a symbol picture did not load');
 
@@ -612,6 +651,66 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         // two rounds are played so that no figure rests on one or two moments
         if (SECOND) check(a.length >= 4, `pace: ${name} has ${a.length} samples over both rounds; at least 4 are wanted`);
       }
+
+      // ---- the sounds against the pictures ----
+      // A landing's thud and chime are set on a timer when the fall is started, and the fall itself begins at the frame after; a pop, a
+      // bang and a swish are asked for in the step that starts their animation; a multiplier's tick waits for its flight to end; every
+      // other sound is asked for in the step that changes the picture. So a slow frame or a late timer could pull a sound away from
+      // what it belongs to. For each sound of the bought rounds: the time it was asked for, less the time its picture reaches that
+      // moment on the page's clock (ms; below zero is the sound first). A player hears it about 10 ms later (the engine schedules
+      // every effect 10 ms ahead) plus the device's output delay, and sees the picture at the frame's next refresh.
+      const sync = await page.evaluate(() => ({ anims: window.__gdfAnims.filter((x) => x.start !== null), unstarted: window.__gdfAnims.filter((x) => x.start === null).length, sfx: window.__gdfSfx.filter((e) => e.name.startsWith('gf')) }));
+      const moment = (x) => x.start + x.delay + x.contact * x.duration;
+      const kindOf = (k) => sync.anims.filter((x) => x.kind === k);
+      const falls = kindOf('fall'), bursts = kindOf('burst'), grows = kindOf('grow'), flies = kindOf('fly');
+      const gaps = { thud: [], chime: [], pop: [], bang: [], swish: [], tick: [], step: [] };
+      for (const e of sync.sfx) {
+        if (e.name === 'gfdrop') {
+          // the column's fall that was started last before the thud, and the last of its symbols to touch down
+          const col = falls.filter((x) => x.col === e.arg && x.called < e.t);
+          if (!col.length) continue;
+          const last = Math.max(...col.map((x) => x.called));
+          gaps.thud.push(e.t - Math.max(...col.filter((x) => x.called > last - 50).map(moment)));
+        } else if (e.name === 'gflolly' || e.name === 'gfbombland') {
+          // its own symbol: the lollipop or bomb whose timer was set for this moment
+          const kind = e.name === 'gflolly' ? M.LOLLY : M.BOMB;
+          const due = (x) => x.called + x.own + x.contact * x.duration;
+          const own = falls.filter((x) => x.sym === kind && x.called < e.t).sort((x, y) => Math.abs(e.t - due(x)) - Math.abs(e.t - due(y)))[0];
+          if (own && Math.abs(e.t - due(own)) < 200) gaps.chime.push(e.t - moment(own));
+        } else if (e.name === 'gfpop') {
+          const set = bursts.filter((x) => x.called >= e.t && x.called - e.t < 100);
+          if (set.length) gaps.pop.push(e.t - Math.min(...set.map(moment)));
+        } else if (e.name === 'gfbomb') {
+          const g = grows.find((x) => x.called >= e.t && x.called - e.t < 100);
+          if (g) gaps.bang.push(e.t - moment(g));
+        } else if (e.name === 'gffly') {
+          const f = flies.find((x) => x.called >= e.t && x.called - e.t < 100);
+          if (f) gaps.swish.push(e.t - moment(f));
+        } else if (e.name === 'gfmult' && e.arg === 0) {
+          const f = flies.filter((x) => x.called < e.t && e.t - x.called < 1500).pop();
+          if (f) gaps.tick.push(e.t - (f.start + f.duration));
+        } else if (e.frame !== null) gaps.step.push(e.t - e.frame);
+      }
+      const pct = (a, q) => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[Math.min(b.length - 1, Math.floor(q * b.length))] : NaN; };
+      const SYNC = [['a column\'s thud against its landing', 'thud'], ['a lollipop\'s or a bomb\'s chime against its landing', 'chime'], ['the pop against the burst', 'pop'], ['a bomb\'s bang against its number growing', 'bang'], ['the swish against the number leaving', 'swish'], ['the tick against the number arriving', 'tick'], ['every other sound against the frame after it', 'step']];
+      console.log('sounds against the pictures, ms (below zero: the sound is asked for first): ' + SYNC.map(([name, key]) => `${name} ${Math.round(pct(gaps[key], 0.5))} (${Math.round(Math.min(...gaps[key]))} to ${Math.round(Math.max(...gaps[key]))}, ${gaps[key].length} seen)`).join('; ') + `; ${sync.unstarted} animations never started`);
+      if (process.env.SYNC_DUMP) fs.writeFileSync(process.env.SYNC_DUMP, JSON.stringify({ gaps, sync }));
+      // Measured on 2026-12-13 over one bought round: the thud -19 (165 seen), the chime -17, the pop -20, the bang -22, the swish -15,
+      // the tick +14 and the rest -5: an animation begins a frame or two after the step that starts it, and nothing is further out
+      // than that. The median is what the game sets, so it must stay within 35 ms (two frames); one slow frame in a run is the
+      // machine's (a pop was 76 ms early once in 16), so single moments past 60 ms fail only when they are two or more and over a tenth.
+      const syncFails = [];
+      for (const [name, key] of SYNC) {
+        const a = gaps[key], mid = pct(a, 0.5), far = a.filter((x) => Math.abs(x) > 60).length;
+        if (!a.length) syncFails.push([key, `sounds: ${name} was never seen`]);
+        else if (Math.abs(mid) > 35) syncFails.push([key, `sounds: ${name} is ${Math.round(mid)} ms at the median over ${a.length} moments; within 35 ms is wanted`]);
+        else if (far >= 2 && far > a.length / 10) syncFails.push([key, `sounds: ${name} is more than 60 ms apart at ${far} moments of ${a.length}`]);
+      }
+      if (SYNC_CONTROL) {
+        const seen = syncFails.map(([key]) => key).sort().join(' ');
+        check(seen === 'chime thud', `control: with every fall started 120 ms late the step reported "${seen || 'nothing'}", not the thuds and the landing chimes alone`);
+        if (seen === 'chime thud') console.log(`control: every fall started 120 ms late; the step reported the thuds (${Math.round(pct(gaps.thud, 0.5))} ms) and the landing chimes (${Math.round(pct(gaps.chime, 0.5))} ms), and nothing else`);
+      } else for (const [, msg] of syncFails) check(false, msg);
     }
 
     // ---- 2. twelve paid spins, then one with the ante bet ----
