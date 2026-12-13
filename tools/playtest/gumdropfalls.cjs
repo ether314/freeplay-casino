@@ -1,6 +1,6 @@
 // Plays Gumdrop Falls in a headless browser and checks the money and the show.
 //   0. The loading moment, in its own page with the sweets' pictures held back 1.5 s and one of them lost: the grid waits out of sight
-//      behind a loader, SPIN, Space and Buy wait with it, and the reveal comes whole and without waiting for the lost picture.
+//      behind a loader, SPIN, Space, Buy and Auto spins wait with it, and the reveal comes whole and without waiting for the lost picture.
 //   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //      The valley's dusk picture must have faded in for the free spins (and its files must load) and out again after them.
@@ -118,11 +118,11 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       await p.waitForTimeout(700);
       const during = await p.evaluate(() => {
         const st = document.querySelector('.gdf-stage'), ld = st.querySelector('.gdf-loader');
-        return { loading: st.classList.contains('loading'), cells: getComputedStyle(st.querySelector('.gdf-cells')).visibility, loader: !!ld && +getComputedStyle(ld).opacity > 0.9, text: ld ? ld.textContent : '', spin: st.querySelector('.gdf-spin').disabled, buy: st.querySelector('.gdf-buy').disabled };
+        return { loading: st.classList.contains('loading'), cells: getComputedStyle(st.querySelector('.gdf-cells')).visibility, loader: !!ld && +getComputedStyle(ld).opacity > 0.9, text: ld ? ld.textContent : '', spin: st.querySelector('.gdf-spin').disabled, buy: st.querySelector('.gdf-buy').disabled, auto: st.querySelector('.pm-auto').disabled };
       });
       check(during.loading && during.cells === 'hidden', `with the pictures still on their way the grid's sweets are ${during.cells} (stage loading: ${during.loading})`);
       check(during.loader && /Unwrapping the sweets/.test(during.text), `no loader is shown while the pictures are on their way ("${during.text}")`);
-      check(during.spin && during.buy, `while the pictures are on their way SPIN is ${during.spin ? 'off' : 'live'} and Buy is ${during.buy ? 'off' : 'live'}`);
+      check(during.spin && during.buy && during.auto, `while the pictures are on their way SPIN is ${during.spin ? 'off' : 'live'}, Buy is ${during.buy ? 'off' : 'live'} and Auto spins is ${during.auto ? 'off' : 'live'}`);
       await p.keyboard.press('Space');
       await p.waitForTimeout(200);
       check((await p.evaluate(() => window.__gdfRounds.length)) === 0, 'Space played a round before the sweets had arrived');
@@ -135,13 +135,13 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       await p.waitForTimeout(120);
       const after = await p.evaluate(() => {
         const st = document.querySelector('.gdf-stage');
-        return { missing: [], loader: !!st.querySelector('.gdf-loader'), spin: st.querySelector('.gdf-spin').disabled, cells: getComputedStyle(st.querySelector('.gdf-cells')).visibility };
+        return { missing: [], loader: !!st.querySelector('.gdf-loader'), spin: st.querySelector('.gdf-spin').disabled, auto: st.querySelector('.pm-auto').disabled, cells: getComputedStyle(st.querySelector('.gdf-cells')).visibility };
       });
       after.missing = missing;
       check(after.missing.every((f) => /^pear-/.test(f)), `at the reveal these pictures had not arrived: ${after.missing.join(', ')}`);
-      check(!after.loader && !after.spin && after.cells === 'visible', `after the reveal: loader ${after.loader ? 'still shown' : 'gone'}, SPIN ${after.spin ? 'off' : 'live'}, sweets ${after.cells}`);
+      check(!after.loader && !after.spin && !after.auto && after.cells === 'visible', `after the reveal: loader ${after.loader ? 'still shown' : 'gone'}, SPIN ${after.spin ? 'off' : 'live'}, Auto spins ${after.auto ? 'off' : 'live'}, sweets ${after.cells}`);
       check(took < 6000, `the lost picture (${lost}) held the grid back ${took} ms: the reveal waited for the 8 s limit`);
-      if (fails.length === failsBefore) console.log(`loading moment: grid out of sight, loader shown and SPIN, Space and Buy waiting while the pictures were held back 1.5 s; revealed whole when they came, with ${lost || 'no picture'} lost`);
+      if (fails.length === failsBefore) console.log(`loading moment: grid out of sight, loader shown and SPIN, Space, Buy and Auto spins waiting while the pictures were held back 1.5 s; revealed whole when they came, with ${lost || 'no picture'} lost`);
       await slow.close();
     }
     const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SHOTS ? 2 : 1, reducedMotion: MOTION ? 'no-preference' : 'reduce', ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: W, height: H } } } : {}) });
