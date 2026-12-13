@@ -1864,8 +1864,8 @@ const SFX = {
   // ---- Gumdrop Falls (art lane, 2026-12-13, the owner's cascade slot): a candy set, all synthesized, timed to the grid's motion ----
   // the old symbols drop out through the floor: a soft falling rush
   gfwhoosh(t) {
-    noise(t, 0.42, fxBus, { type: 'bandpass', freq: 2600, sweep: 420, q: 0.8, gain: 0.1, a: 0.06 });
-    tone(t, 0.36, fxBus, { f: 520, slide: 170, gain: 0.05, a: 0.03, d: 0.3, s: 0.001, r: 0.05 });
+    noise(t, 0.42, fxBus, { type: 'bandpass', freq: 2600, sweep: 420, q: 0.8, gain: 0.2, a: 0.06 });
+    tone(t, 0.36, fxBus, { f: 520, slide: 170, gain: 0.09, a: 0.03, d: 0.3, s: 0.001, r: 0.05 });
   },
   // a column lands: a plop over a soft thud, a step higher for each column to the right (col = 0..5)
   gfdrop(t, col = 0) {
@@ -1898,9 +1898,9 @@ const SFX = {
     const up = Math.max(0, Math.min(7, n | 0)) * 40;
     for (let i = 0; i < 6; i++) {
       const at = t + i * 0.024 + Math.random() * 0.012;
-      tone(at, 0.05, fxBus, { f: 380 + i * 95 + up, slide: 1250 + i * 170 + up * 2, gain: 0.12, a: 0.001, d: 0.04, s: 0.001, r: 0.02 });
+      tone(at, 0.05, fxBus, { f: 380 + i * 95 + up, slide: 1250 + i * 170 + up * 2, gain: 0.17, a: 0.001, d: 0.04, s: 0.001, r: 0.02 });
     }
-    noise(t, 0.16, fxBus, { freq: 5200, gain: 0.07, rev: 0.2 });
+    noise(t, 0.16, fxBus, { freq: 5200, gain: 0.09, rev: 0.2 });
   },
   // a bomb goes off: a thump, a fizz that opens up, and a bell that is higher for a bigger multiplier (level = 0..6)
   gfbomb(t, level = 0) {
@@ -1912,8 +1912,8 @@ const SFX = {
   },
   // the multiplier flies to the win bar: a quick rising swish
   gffly(t) {
-    noise(t, 0.32, fxBus, { type: 'bandpass', freq: 900, sweep: 5600, q: 1.4, gain: 0.11, a: 0.04 });
-    tone(t, 0.3, fxBus, { f: 480, slide: 1560, gain: 0.07, a: 0.02, d: 0.25, s: 0.001, r: 0.04 });
+    noise(t, 0.32, fxBus, { type: 'bandpass', freq: 900, sweep: 5600, q: 1.4, gain: 0.22, a: 0.04 });
+    tone(t, 0.3, fxBus, { f: 480, slide: 1560, gain: 0.13, a: 0.02, d: 0.25, s: 0.001, r: 0.04 });
   },
   // the multiplier lands on the bar (final = 0), then the win is multiplied (final = 1): a ding, then a stab with bells
   gfmult(t, final = 0) {

@@ -16,7 +16,7 @@
 //     held its peak and was cut off instead of fading: every marimba note from 8 to 16 s and from 128 to 256 s after the audio
 //     started, every bell from 32 to 64 s (found 2026-12-13, when the win chime read twice as loud in its first seconds);
 // It cannot say whether a sound is pleasant: that stays a person's check (REVIEW.md).
-// Serves the repo on a free port for the run only. About two and a half minutes (the last set waits for the audio's 129th second).
+// Serves the repo on a free port for the run only. About three minutes (each take waits for silence; the last set waits for the audio's 129th second).
 // Usage: node tools/playtest/gumdropfalls-sounds.cjs [--wav DIR] [--only gfpop,gfwin] [--control]
 //   --wav DIR   also writes each recording as a 16-bit WAV file into DIR (for a spectrogram)
 //   --only a,b  checks only the named effects (and skips the three moments, which need the whole run's length)
@@ -52,7 +52,7 @@ const SOUNDS = [
 
 // The effects played again at set moments (seconds since the audio started), one in each of three spans in which the old envelope
 // lost a voice's fade: 8 to 16 (the marimba), 32 to 64 (bells and the plain tones) and 128 to 256 (the marimba again). The first
-// span is short, so only the first three are played in it.
+// span is short, so only the first two are played in it.
 const MOMENTS = [8.2, 33, 129];
 const AGAIN = [['gfwin', 0], ['gfpop', 0], ['gfdrop', 0], ['gflolly', 0], ['gfbomb', 0], ['gfmult', 0], ['gfstar', 0], ['gfscatter', U]];
 
@@ -96,6 +96,22 @@ const TAP = () => {
     } catch (e) { /* the recorder is the test's; a failure here shows as "nothing recorded" */ }
     return out;
   };
+};
+
+// Runs in the page: waits until nothing has sounded for 700 ms (ten seconds at most). The engine's echo repeats a sound every
+// 0.34 to 0.54 s, each time a third as loud, so a shorter silence can sit between two echoes: the next recording then held the
+// last sound's echo (a pop read 0.215 after a bell and 0.198 alone, forty takes alike).
+const QUIET = async () => {
+  const R = window.__rec, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  for (let tries = 0; tries < 14; tries++) {
+    R.left = []; R.on = true;
+    await wait(700);
+    R.on = false;
+    let peak = 0;
+    for (const c of R.left) for (let i = 0; i < c.length; i++) peak = Math.max(peak, Math.abs(c[i]));
+    if (R.left.length && peak < 0.001) return true;
+  }
+  return false;
 };
 
 // Runs in the page: plays one effect and returns what its waveform measures.
@@ -239,7 +255,7 @@ server.listen(0, '127.0.0.1', async () => {
     const record = async (name, value, wav) => {
       let m;
       for (let tries = 0; tries < 3; tries++) {
-        await page.waitForTimeout(250); // silence between effects
+        await page.evaluate(QUIET); // silence between effects, long enough for the last one's echoes to end
         const at = await clock();
         m = await page.evaluate(PLAY, { name, value, wav });
         m.at = at;
@@ -257,7 +273,7 @@ server.listen(0, '127.0.0.1', async () => {
       const now = await clock();
       if (now < MOMENTS[k]) await page.waitForTimeout((MOMENTS[k] - now) * 1000 + 30);
       const from = await clock();
-      for (const [name, value] of k === 0 ? AGAIN.slice(0, 3) : AGAIN) {
+      for (const [name, value] of k === 0 ? AGAIN.slice(0, 2) : AGAIN) {
         const m = await record(name, value, false);
         count++;
         if (m.silent) { fails.push(`${labelOf(name, value)}: nothing was recorded ${Math.round(m.at)} s in`); continue; }
