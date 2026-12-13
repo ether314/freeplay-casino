@@ -78,6 +78,24 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         const t = performance.now();
         if (!window.__gdfAdds.length || t - window.__gdfAdds[window.__gdfAdds.length - 1] > 120) window.__gdfAdds.push(t);
       }).observe(document, { childList: true, subtree: true });
+      // the WIN meter under the grid against the win screen's plaque, at every frame a spin's win screen is up (the round's total
+      // screen, which has a line under its plaque, is left out: the meter already shows the total then)
+      window.__gdfMeter = [];
+      let screenId = 0;
+      let wasUp = false;
+      const money = (t) => Number(t.replace(/[^0-9.]/g, ''));
+      const watch = () => {
+        const big = document.querySelector('.gdf-overlay.big:not([hidden]) .gdf-big');
+        if (big && !wasUp) screenId++;
+        wasUp = !!big;
+        if (big && !big.querySelector('.gdf-big-sub')) {
+          const plaque = big.querySelector('.gdf-big-amount');
+          const meter = document.querySelector('.gdf-win-val');
+          if (plaque && meter) window.__gdfMeter.push({ id: screenId, plaque: money(plaque.textContent), meter: money(meter.textContent) });
+        }
+        requestAnimationFrame(watch);
+      };
+      requestAnimationFrame(watch);
       // what the show put on screen, sampled as it runs
       window.__gdfSeen = {};
       const marks = { spins: '.gdf-spins:not([hidden])', intro: '.gdf-overlay.intro:not([hidden])', extra: '.gdf-overlay.extra:not([hidden])', big: '.gdf-overlay.big:not([hidden])', boom: '.gdf-bomb.boom', fly: '.gdf-fly', winning: '.gdf-stage.winning', log: '.gdf-log-row', float: '.gdf-float', win: '.gdf-sym.win' };
@@ -145,6 +163,24 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     }
     const bought = await roundDone(1, MOTION ? 300000 : 120000);
     await page.evaluate(() => window.__gdfUnseed());
+    // the WIN meter counts in step with the plaque (the reference clip): through each spin's win screen, the meter is the plaque's
+    // amount plus what the round had paid before it, so the gap between the two never changes
+    {
+      const samples = await page.evaluate(() => window.__gdfMeter);
+      const gaps = new Map();
+      for (const m of samples) {
+        if (!gaps.has(m.id)) gaps.set(m.id, []);
+        gaps.get(m.id).push(Math.round((m.meter - m.plaque) * 100));
+      }
+      check(gaps.size > 0, "no spin's win screen was sampled in the bought round, so the WIN meter was not checked against the plaque");
+      let worst = 0;
+      for (const [id, list] of gaps) {
+        const apart = Math.max(...list) - Math.min(...list);
+        worst = Math.max(worst, apart);
+        check(apart <= 1, `win screen ${id}: the WIN meter ran up to ${(apart / 100).toFixed(2)} apart from the plaque's count over ${list.length} frames`);
+      }
+      console.log(`WIN meter and plaque: ${gaps.size} win screens, ${samples.length} frames, never more than ${(worst / 100).toFixed(2)} apart`);
+    }
     await page.waitForTimeout(500);
     check(bought.cost === MIN_BET * 100, `the bought round cost ${bought.cost}, not ${MIN_BET * 100}`);
     check(bought.total === expected, `the bought round paid ${bought.total} units; the rules pay ${expected} for seed ${seed}`);

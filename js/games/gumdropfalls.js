@@ -642,7 +642,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   }
 
   /** The win screen: a candy plaque opens with the amount counting up while coins fountain, a word that names its size grows above it and three stars pop in. */
-  async function bigWin(amount, { title = null, sub = null } = {}) {
+  async function bigWin(amount, { title = null, sub = null, meterFrom = null } = {}) {
     const mult = amount / bet();
     const word = title ?? (TIERS.find(([m]) => mult >= m) ?? TIERS[TIERS.length - 1])[1];
     const value = h('strong', { class: 'gdf-big-amount', text: fmt(0) });
@@ -676,7 +676,10 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       const step = () => {
         if (dead) return reject(new Gone());
         const k = skipped ? 1 : Math.min(1, (performance.now() - t0) / ms);
-        value.textContent = fmt(Math.round(amount * (1 - (1 - k) ** 2.2)));
+        const now = Math.round(amount * (1 - (1 - k) ** 2.2));
+        value.textContent = fmt(now);
+        // the meter under the grid counts in step with the plaque, as the reference's does
+        if (meterFrom !== null) winEl.textContent = fmt(meterFrom + now);
         if (k < 1) requestAnimationFrame(step);
         else {
           skip = null;
@@ -689,6 +692,10 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       requestAnimationFrame(step);
     });
     value.textContent = fmt(amount);
+    if (meterFrom !== null) {
+      winEl.textContent = fmt(meterFrom + amount);
+      winEl.dataset.v = String(meterFrom + amount);
+    }
     stars.forEach((star) => star.classList.add('in'));
     value.classList.add('done');
     sfx('gfmult', 1);
@@ -733,8 +740,8 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     try {
       const firstPaid = await showSpin(round.first, { first: true });
       shown = Math.min(total, firstPaid);
-      countUp(winEl, shown, 500 * speed());
-      if (firstPaid >= base * BIG_WIN && !round.triggered) await bigWin(firstPaid);
+      if (firstPaid >= base * BIG_WIN && !round.triggered) await bigWin(shown, { meterFrom: 0 });
+      else countUp(winEl, shown, 500 * speed());
 
       if (round.triggered) {
         await pause(350);
@@ -756,10 +763,13 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
           spinsLeftEl.classList.add('tick');
           const spinPaid = await showSpin(rec);
           const paidNow = units(rec.total) - shown; // after the 10,000x cap, if it applies
+          const before = shown;
           shown = units(rec.total);
-          countUp(winEl, shown, 500 * speed());
-          if (paidNow >= base * BIG_WIN) await bigWin(paidNow);
-          else if (spinPaid > 0) await pause(380);
+          if (paidNow >= base * BIG_WIN) await bigWin(paidNow, { meterFrom: before });
+          else {
+            countUp(winEl, shown, 500 * speed());
+            if (spinPaid > 0) await pause(380);
+          }
           if (rec.added) {
             // the reference clip: the grid rests 0.6 s, then the card comes up and the lollipops turn twice on their sticks while it
             // shows; the next grid falls about half a second after the card has gone

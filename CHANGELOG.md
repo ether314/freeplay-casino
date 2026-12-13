@@ -16,6 +16,7 @@
 - Extra free spins arrive like the reference's: the grid rests a beat, the +5 card comes up, and the three lollipops turn on their sticks while it shows.
 - The line under the grid names a win with the sweet's own picture ("9× [strawberry] pays"), as the reference does. On a phone this is where each win is itemized.
 - The tips in the banner over the grid now cross over as they change. The banner used to be empty for a moment between two tips.
+- During a win screen, the WIN meter under the grid counts up in step with the plaque, as the reference's does. It used to jump to the total while the plaque was still counting.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 
