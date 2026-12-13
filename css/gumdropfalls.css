@@ -517,8 +517,9 @@ body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter:
   .modal.gdf-modal .modal-actions { gap: 6px; margin-top: 14px; }
   .modal.gdf-modal .btn { padding: 8px 9px; font-size: 16px; letter-spacing: 0; }
 }
-/* a phone held sideways: the card is short, so the lollipops sit beside the headline and the note keeps to two lines */
-@media (max-height: 480px) {
+/* a phone held sideways, or a short desktop window (the upright card is 525 px tall and needs a window of 585): the card is short,
+   so the lollipops sit beside the headline and the note keeps to two lines */
+@media (max-height: 480px), (max-height: 590px) and (min-width: 640px) {
   .modal.gdf-modal { width: min(600px, 100%); padding: 12px 20px 16px; }
   .gdf-buy-body { grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
   .gdf-buy-lollies { grid-row: span 2; height: 62px; margin: 0; }
