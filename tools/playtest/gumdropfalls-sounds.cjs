@@ -25,6 +25,8 @@
 //               passes and a second, and fails if it clips, carries a tick, or its second pass differs from its first (level in
 //               100 ms steps). A loop is the same notes each time round, so the passes differ only when a note's sound depends
 //               on when it is played: the lost fade described above made the first pass louder from its 8th second.
+//   --all       checks every other effect in the engine's table instead (the other games' sounds), each played once with no argument,
+//               against the same rules: audible, no clipping, a clean ending, no DC offset, no tick. A report for the feel lane.
 //   --echo      measures the engine's echo on the game's sounds instead (about two minutes). The echo's own output is recorded beside
 //               the speakers'. It fails if an effect's echo is less than 15 dB under the effect (an echo is a tail, not a second
 //               hit), or if a bomb's echo is less than 20 dB under the tick of its number landing 0.66 s later. It then reports,
@@ -39,10 +41,11 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const arg = (name, def) => { const i = process.argv.indexOf('--' + name); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : def; };
 const WAV = arg('wav', null), ONLY = arg('only', null), CONTROL = process.argv.includes('--control'), MUSIC = process.argv.includes('--music');
 const ECHO_MODE = process.argv.includes('--echo');
+const ALL = process.argv.includes('--all');
 const U = null; // an effect with no argument
 // each effect with the values of its argument, and, where its pitch must rise with the argument, what the argument is and which
 // measure reads the pitch ('note': the strongest note; 'sweep': the centroid)
-const SOUNDS = [
+const GAME_SOUNDS = [
   ['gfwhoosh', [U]],
   ['gfdrop', [0, 1, 2, 3, 4, 5], 'a column further right', 'sweep'],
   ['gflolly', [0, 1, 2, 3, 4, 5], 'the next lollipop', 'note'],
@@ -58,7 +61,13 @@ const SOUNDS = [
   ['gfbig', [0, 1, 2, 3]],
   ['gfstar', [0, 1, 2], 'the next star', 'note'],
   ['gftotal', [U]],
-].filter(([name]) => !ONLY || ONLY.split(',').includes(name));
+];
+// --all: every other effect in the engine's table, played with no argument (the names are read from the source, as sfxlevels.cjs does)
+const engineNames = () => {
+  const src = fs.readFileSync(path.join(ROOT, 'js', 'audio.js'), 'utf8'), from = src.indexOf('const SFX = {'), to = src.indexOf('\n};', from);
+  return [...src.slice(from, to).matchAll(/^  ([a-zA-Z_0-9]+)\(/gm)].map((m) => m[1]);
+};
+const SOUNDS = (ALL ? engineNames().filter((name) => !name.startsWith('gf')).map((name) => [name, [U]]) : GAME_SOUNDS).filter(([name]) => !ONLY || ONLY.split(',').includes(name));
 
 // The effects played again at set moments (seconds since the audio started), one in each of three spans in which the old envelope
 // lost a voice's fade: 8 to 16 (the marimba), 32 to 64 (bells and the plain tones) and 128 to 256 (the marimba again). The first
@@ -492,7 +501,7 @@ server.listen(0, '127.0.0.1', async () => {
       }
       moments.push(`${from.toFixed(1)} to ${(await clock()).toFixed(1)}`);
     };
-    const MOMENTS_ON = !ONLY;
+    const MOMENTS_ON = !ONLY && !ALL;
     let next = 0;
     if (MOMENTS_ON) { await again(0); next = 1; }
     for (const [name, values, rising, measure] of SOUNDS) {
@@ -534,11 +543,11 @@ server.listen(0, '127.0.0.1', async () => {
       if (spans.some((n) => !n)) fails.push(`the moments: no effect was played in one of the three spans (8 to 16, 32 to 64, 128 to 256 s in: ${spans.join(', ')} takes), so the check did not run`);
       if (off.length) fails.push(`${off.length} take(s) differ with the moment they were played: ${off.join('; ')}`);
       else console.log(`  the same whenever played: ${Object.keys(heard).length} effects, ${Object.values(heard).flat().length} takes, again at ${moments.join(', ')} s after the audio started (${spans.join(', ')} takes in the three spans)`);
-    } else console.log('  (--only: the three moments were not played)');
+    } else console.log(ALL ? '  (--all: each effect once, with no argument; the three moments were not played)' : '  (--only: the three moments were not played)');
     if (intruders.size) console.log(`  (recordings taken again because the page played ${[...intruders].join(', ')} meanwhile)`);
     if (errors.length) fails.push('page errors: ' + errors.join(' | '));
     if (fails.length) { console.log('FAIL'); fails.forEach((f) => console.log('  ' + f)); process.exitCode = 1; }
-    else console.log(`gumdropfalls sounds: ok (${count} recordings of ${SOUNDS.length} effects: audible, no clipping, no ticks, clean endings, no DC offset, pitch rising where the design says so${MOMENTS_ON ? ', the same whenever played' : ''})`);
+    else console.log(`${ALL ? 'the engine\'s other sounds' : 'gumdropfalls sounds'}: ok (${count} recordings of ${SOUNDS.length} effects: audible, no clipping, no ticks, clean endings, no DC offset${ALL ? '' : ', pitch rising where the design says so'}${MOMENTS_ON ? ', the same whenever played' : ''})`);
   } catch (e) {
     console.log('FATAL ' + e.message);
     process.exitCode = 1;
