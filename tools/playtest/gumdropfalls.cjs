@@ -5,15 +5,19 @@
 //   Before the bought round it opens the Buy free spins dialog: the candy card fits the screen without scrolling, both buttons sit inside
 //   it on one row, and Escape closes it without a round and puts focus back on the Buy button.
 // It exits 1 on any failure or page error. About 40 seconds (the rounds run under reduced motion).
-//   With --motion it also measures the pace of the show (wait, count, burst, multiplier flight) against the reference clip's.
+//   With --motion it also measures the pace of the show (wait, count, burst, multiplier flight) against the reference clip's, over two
+//   seeded bought rounds pooled (about four minutes in all), and fails if a figure has fewer than four samples.
 // Usage: node tools/playtest/gumdropfalls.cjs [--boost] [--width 390 --height 844] [--motion] [--video DIR] [--shots DIR] [--seed N]
 //   --boost plays Gumdrop Falls Boost (the route gumdropfallsboost) against the 102% paytable, BOOST_MODEL
-//   --motion   plays the seeded bought round at full speed with the animations on (about a minute longer)
+//   --motion   plays two seeded bought rounds at full speed with the animations on (about four minutes in all)
 //   --video    records the page to DIR (with --motion, this is the film to check the movement against)
 //   --shots    with --motion: writes a screenshot of each stage of the show to DIR (cascade, bomb, win screen ...)
 //   --log      with --motion: writes the time of each sound the bought round asked for (ms since the page loaded) to FILE as JSON, to
 //              find a moment in the film
 //   --seed     plays this seed for the bought round, not the first one that has bombs, extra spins and a win of 150x to 600x
+//   --seed2    with --motion: plays this seed for the second bought round, not the first one that has three extra-spins cards, three
+//              spins with bombs and at least 18 spins that pay nothing (a quick round: about 90 seconds)
+//   --one-seed with --motion: plays only the first bought round (a shorter film); the pace figures then rest on fewer samples
 const http = require('http'), fs = require('fs'), path = require('path'), url = require('url');
 const { execFileSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
@@ -22,6 +26,7 @@ const arg = (name, dflt) => { const i = process.argv.indexOf('--' + name); retur
 const flag = (name) => process.argv.includes('--' + name);
 const W = +arg('width', 390), H = +arg('height', 844), MOTION = flag('motion'), VIDEO = arg('video', null), SHOTS = arg('shots', null);
 const LOG = arg('log', null);
+const SECOND = MOTION && !flag('one-seed'); // a second bought round at full speed, for the pace figures
 const BOOST = flag('boost'), ROUTE = BOOST ? 'gumdropfallsboost' : 'gumdropfalls';
 
 // A seeded stand-in for crypto.getRandomValues, the same text in the page and here, so the page's round can be replayed in Node.
@@ -59,9 +64,23 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     if (r.win >= 15000 && r.win <= 60000 && bombsUsed >= 2 && r.free.some((f) => f.added) && r.free.length <= 16 && r.free.some((f) => f.steps.length >= 2)) { seed = s; want = r; }
   }
   if (!want) { console.log('no seed found for the bought round'); process.exit(1); }
+  // the second round (full speed only): one with three extra-spins cards, so the two card figures have four samples with the first round's
+  // one, and mostly spins that pay nothing, so it is quick
+  let seed2 = 0, want2 = null;
+  if (SECOND) {
+    seed2 = arg('seed2', null) === null ? 0 : +arg('seed2');
+    want2 = seed2 ? replay(seed2) : null;
+    for (let s = 1; !want2 && s < 200000; s++) {
+      if (s === seed) continue;
+      const r = replay(s);
+      if (r.free.filter((f) => f.added).length >= 3 && r.free.length <= 25 && r.free.filter((f) => f.multiplier > 1).length >= 3 && r.free.filter((f) => !f.steps.length).length >= 18 && r.win >= 10000 && r.win <= 70000) { seed2 = s; want2 = r; }
+    }
+    if (!want2) { console.log('no seed found for the second bought round'); process.exit(1); }
+  }
   const MIN_BET = 100; // the lowest bet, in units (B1.00)
   const expected = Math.round((MIN_BET * want.win) / 100);
   console.log(`bought round, seed ${seed}: the rules pay ${want.win / 100}x the bet in ${want.free.length} free spins (${want.free.filter((f) => f.multiplier > 1).length} with bombs, ${want.free.filter((f) => f.added).length} adding spins)`);
+  if (SECOND) console.log(`second bought round, seed ${seed2}: the rules pay ${want2.win / 100}x the bet in ${want2.free.length} free spins (${want2.free.filter((f) => f.multiplier > 1).length} with bombs, ${want2.free.filter((f) => f.added).length} adding spins)`);
 
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}/`;
@@ -199,8 +218,8 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     await page.evaluate(() => window.__gdfUnseed());
     // the WIN meter counts in step with the plaque (the reference clip): through each spin's win screen, the meter is the plaque's
     // amount plus what the round had paid before it, so the gap between the two never changes
-    {
-      const samples = await page.evaluate(() => window.__gdfMeter);
+    const meterCheck = async () => {
+      const samples = await page.evaluate(() => { const list = window.__gdfMeter; window.__gdfMeter = []; return list; });
       const gaps = new Map();
       for (const m of samples) {
         if (!gaps.has(m.id)) gaps.set(m.id, []);
@@ -214,7 +233,8 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         check(apart <= 1, `win screen ${id}: the WIN meter ran up to ${(apart / 100).toFixed(2)} apart from the plaque's count over ${list.length} frames`);
       }
       console.log(`WIN meter and plaque: ${gaps.size} win screens, ${samples.length} frames, never more than ${(worst / 100).toFixed(2)} apart`);
-    }
+    };
+    await meterCheck();
     await page.waitForTimeout(500);
     check(bought.cost === MIN_BET * 100, `the bought round cost ${bought.cost}, not ${MIN_BET * 100}`);
     check(bought.total === expected, `the bought round paid ${bought.total} units; the rules pay ${expected} for seed ${seed}`);
@@ -232,15 +252,37 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     if (fuse) check(MOTION ? fuse.display !== 'none' && fuse.anim === 'gdf-fuse' : fuse.display === 'none', `a waiting bomb's fuse spark is ${JSON.stringify(fuse)}`);
     if (MOTION) check(clouds0.every((x, i) => x !== null && clouds1[i] !== null && Math.abs(clouds1[i] - x) > 2), 'a cloud did not drift during the bought round');
     else check(clouds0.every((x) => x === null) && clouds1.every((x) => x === null), 'the clouds are drawn under reduced motion');
+    // ---- the second bought round (full speed only): more samples for the pace figures, and the money checked again ----
+    let split = Infinity; // the page's clock when the second round began: the sound log before it is the first round's
+    if (SECOND) {
+      await page.waitForFunction(() => !document.querySelector('.gdf-buy').disabled, null, { timeout: 20000 });
+      split = await page.evaluate(() => performance.now());
+      await page.click('.gdf-buy');
+      await page.waitForSelector('.modal', { timeout: 5000 }).catch(() => {});
+      await page.evaluate((s) => window.__gdfSeed(s), seed2);
+      await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => /^Buy for /.test(x.textContent.trim())); b.click(); });
+      const second = await roundDone(2, 400000);
+      await page.evaluate(() => window.__gdfUnseed());
+      await meterCheck();
+      await page.waitForTimeout(500);
+      const expected2 = Math.round((MIN_BET * want2.win) / 100);
+      check(second.cost === MIN_BET * 100, `the second bought round cost ${second.cost}, not ${MIN_BET * 100}`);
+      check(second.total === expected2, `the second bought round paid ${second.total} units; the rules pay ${expected2} for seed ${seed2}`);
+      check(second.freeSpins === want2.free.length, `the second bought round played ${second.freeSpins} free spins; the rules play ${want2.free.length}`);
+      check(second.after === second.before - second.cost + second.total, 'the balance after the second bought round is not the balance before, less the stake, plus the pay');
+      check((await winText()) === money(expected2), `the WIN field shows ${await winText()} after the second bought round, not ${money(expected2)}`);
+    }
     if (MOTION) {
       // The pace of the show at full speed, against what was measured in the owner's reference clip (docs/lanes/art.md): a win waits
       // about 0.35 s after the grid lands (0.33 s after a refill and 0.40 s after a fresh grid at 30 fps; 0.25 s was a 15 fps reading), counts for about 0.6 s, its symbols burst for about 0.3 s before the refill falls, and a
       // bomb's number grows in place for about 0.25 s, takes about 0.43 s to fly to the win bar (0.3 s until 2026-12-13, when a close
       // crop of the clip at 30 fps showed the flight easing in and out from 39.77 to 40.20 s), and the product follows 0.8 s later. Each is the median over the bought round, from the times the
       // screen asked for its sounds and added its symbols. A median outside the band fails: the show has drifted from the clip.
-      const { log, adds } = await page.evaluate(() => ({ log: window.__sfxLog.filter((x) => x.name.startsWith('gf')), adds: window.__gdfAdds }));
-      if (LOG) fs.writeFileSync(LOG, JSON.stringify(log.map((x) => ({ name: x.name, t: Math.round(x.t) }))));
+      const all = await page.evaluate(() => ({ log: window.__sfxLog.filter((x) => x.name.startsWith('gf')), adds: window.__gdfAdds }));
+      if (LOG) fs.writeFileSync(LOG, JSON.stringify(all.log.map((x) => ({ name: x.name, t: Math.round(x.t) }))));
       const median = (a) => (a.length ? a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN);
+      // one round's samples: its slice of the sound log and of the times symbols were added
+      const measure = (log, adds) => {
       const after = (t, name) => log.find((x) => x.name === name && x.t > t);
       const wait = [], count = [], burst = [], flight = [], change = [], pile = [], fuse = [], product = [], deadRest = [], winRest = [], cardWait = [], cardLong = [];
       log.forEach((e, i) => {
@@ -284,14 +326,26 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
           }
         }
       });
-      const paces = [['wait before a win', wait, 350, 230, 480], ['win count', count, 600, 480, 760], ['burst before the refill', burst, 300, 230, 430], ['bomb off to its number leaving', fuse, 250, 180, 340], ['multiplier flight', flight, 430, 330, 530], ['last multiplier landed to the product', product, 800, 650, 950], ['a change of grid, first fall to last landing', change, 1500, 1300, 1700], ['first column landed to last', pile, 330, 250, 420], ['rest after a free spin that paid nothing', deadRest, 860, 700, 1020], ['rest after a free spin that paid', winRest, 820, 660, 980], ['landing to the extra-spins card', cardWait, 600, 450, 750], ['extra-spins card to the next fall', cardLong, 2400, 2000, 2800]];
-      console.log('pace at full speed, median ms (the clip): ' + paces.map(([name, a, clip]) => `${name} ${Math.round(median(a))} (${clip}, ${a.length} seen)`).join('; '));
-      for (const [name, a, , lo, hi] of paces) check(a.length > 0 && median(a) >= lo && median(a) <= hi, `pace: ${name} is ${Math.round(median(a))} ms over ${a.length} samples, outside ${lo} to ${hi}`);
+        return { wait, count, burst, fuse, flight, product, change, pile, deadRest, winRest, cardWait, cardLong };
+      };
+      // each figure: its name, its key, the clip's figure, and the band the median must fall in
+      const FIGURES = [['wait before a win', 'wait', 350, 230, 480], ['win count', 'count', 600, 480, 760], ['burst before the refill', 'burst', 300, 230, 430], ['bomb off to its number leaving', 'fuse', 250, 180, 340], ['multiplier flight', 'flight', 430, 330, 530], ['last multiplier landed to the product', 'product', 800, 650, 950], ['a change of grid, first fall to last landing', 'change', 1500, 1300, 1700], ['first column landed to last', 'pile', 330, 250, 420], ['rest after a free spin that paid nothing', 'deadRest', 860, 700, 1020], ['rest after a free spin that paid', 'winRest', 820, 660, 980], ['landing to the extra-spins card', 'cardWait', 600, 450, 750], ['extra-spins card to the next fall', 'cardLong', 2400, 2000, 2800]];
+      const part = (from, to) => measure(all.log.filter((x) => x.t >= from && x.t < to), all.adds.filter((t) => t >= from && t < to));
+      const rounds2 = SECOND ? [[seed, part(0, split)], [seed2, part(split, Infinity)]] : [[seed, part(0, Infinity)]];
+      const pooled = Object.fromEntries(FIGURES.map(([, key]) => [key, rounds2.flatMap(([, m]) => m[key])]));
+      if (SECOND) for (const [sd, m] of rounds2) console.log(`pace, seed ${sd}, median ms: ` + FIGURES.map(([name, key]) => `${name} ${m[key].length ? Math.round(median(m[key])) : 'none'} (${m[key].length} seen)`).join('; '));
+      console.log(`pace at full speed${SECOND ? ', both rounds' : ''}, median ms (the clip): ` + FIGURES.map(([name, key, clip]) => `${name} ${Math.round(median(pooled[key]))} (${clip}, ${pooled[key].length} seen)`).join('; '));
+      for (const [name, key, , lo, hi] of FIGURES) {
+        const a = pooled[key];
+        check(a.length > 0 && median(a) >= lo && median(a) <= hi, `pace: ${name} is ${Math.round(median(a))} ms over ${a.length} samples, outside ${lo} to ${hi}`);
+        // two rounds are played so that no figure rests on one or two moments
+        if (SECOND) check(a.length >= 4, `pace: ${name} has ${a.length} samples over both rounds; at least 4 are wanted`);
+      }
     }
 
     // ---- 2. twelve paid spins, then one with the ante bet ----
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    let n = 1;
+    let n = SECOND ? 2 : 1;
     const spinOnce = async (stake) => {
       await page.waitForFunction(() => !document.querySelector('.gdf-spin').disabled, null, { timeout: 20000 });
       await page.click('.gdf-spin');
