@@ -404,7 +404,9 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     let cascade = 0; // hundredths of the bet
     for (let n = 0; n < rec.steps.length; n++) {
       const step = rec.steps[n];
-      await pause(230);
+      // with the 130 ms a landing takes to settle and the short pause after it, a win lights about 0.26 s after the grid lands
+      // (the reference clip: about 0.25 s; tools/playtest/gumdropfalls.cjs --motion measures it)
+      await pause(90);
       cascade += step.stepWin;
       showBanner(true);
       countUp(bannerAmount, units(cascade), 480 * speed());
@@ -510,7 +512,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     const dx = to.left + to.width / 2 - (from.left + from.width / 2);
     const dy = to.top + to.height / 2 - (from.top + from.height / 2);
     sfx('gffly');
-    const ms = 340 * speed();
+    const ms = 270 * speed(); // about 0.3 s on screen, as in the reference clip
     const anim = ghost.animate(
       [
         { transform: 'translate(-50%, -50%) scale(1)', offset: 0 },

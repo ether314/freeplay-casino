@@ -3,6 +3,7 @@
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
 // It exits 1 on any failure or page error. About 40 seconds (the rounds run under reduced motion).
+//   With --motion it also measures the pace of the show (wait, count, burst, multiplier flight) against the reference clip's.
 // Usage: node tools/playtest/gumdropfalls.cjs [--boost] [--width 390 --height 844] [--motion] [--video DIR] [--shots DIR] [--seed N]
 //   --boost plays Gumdrop Falls Boost (the route gumdropfallsboost) against the 102% paytable, BOOST_MODEL
 //   --motion   plays the seeded bought round at full speed with the animations on (about a minute longer)
@@ -67,6 +68,13 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     await context.addInitScript(() => {
       window.__gdfRounds = [];
       window.__sfxLog = [];
+      // when new symbols enter the grid (a drop or a refill), for the timings: one entry per burst of additions
+      window.__gdfAdds = [];
+      new MutationObserver((list) => {
+        if (!list.some((m) => [...m.addedNodes].some((n) => n.classList && n.classList.contains('gdf-sym')))) return;
+        const t = performance.now();
+        if (!window.__gdfAdds.length || t - window.__gdfAdds[window.__gdfAdds.length - 1] > 120) window.__gdfAdds.push(t);
+      }).observe(document, { childList: true, subtree: true });
       // what the show put on screen, sampled as it runs
       window.__gdfSeen = {};
       const marks = { spins: '.gdf-spins:not([hidden])', intro: '.gdf-overlay.intro:not([hidden])', extra: '.gdf-overlay.extra:not([hidden])', big: '.gdf-overlay.big:not([hidden])', boom: '.gdf-bomb.boom', fly: '.gdf-fly', winning: '.gdf-stage.winning', log: '.gdf-log-row', float: '.gdf-float', win: '.gdf-sym.win' };
@@ -120,6 +128,33 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     if (MOTION) check(!!seen.fly, 'no bomb multiplier flew to the banner');
     check(await page.evaluate(() => document.querySelector('.gdf-spins').hidden && !document.querySelector('.gdf-options').hidden && document.querySelector('.gdf-overlay').hidden), 'the screen did not return to the paid game after the free spins');
     await shoot('after-round');
+    if (MOTION) {
+      // The pace of the show at full speed, against what was measured in the owner's reference clip (docs/lanes/art.md): a win waits
+      // about 0.25 s after the grid lands, counts for about 0.6 s, its symbols burst for about 0.3 s before the refill falls, and a
+      // bomb's multiplier takes about 0.3 s to fly to the win bar. Each is the median over the bought round, from the times the
+      // screen asked for its sounds and added its symbols. A median outside the band fails: the show has drifted from the clip.
+      const { log, adds } = await page.evaluate(() => ({ log: window.__sfxLog.filter((x) => x.name.startsWith('gf')), adds: window.__gdfAdds }));
+      const median = (a) => (a.length ? a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN);
+      const after = (t, name) => log.find((x) => x.name === name && x.t > t);
+      const wait = [], count = [], burst = [], flight = [];
+      log.forEach((e, i) => {
+        if (e.name === 'gfwin') {
+          const land = log.slice(0, i).reverse().find((x) => x.name === 'gfdrop');
+          if (land && e.t - land.t < 1500) wait.push(e.t - land.t);
+          const pop = after(e.t, 'gfpop');
+          if (pop && pop.t - e.t < 3000) count.push(pop.t - e.t);
+        } else if (e.name === 'gfpop') {
+          const add = adds.find((t) => t > e.t);
+          if (add && add - e.t < 3000) burst.push(add - e.t);
+        } else if (e.name === 'gffly') {
+          const lands = after(e.t, 'gfmult');
+          if (lands && lands.t - e.t < 3000) flight.push(lands.t - e.t);
+        }
+      });
+      const paces = [['wait before a win', wait, 250, 150, 480], ['win count', count, 600, 480, 760], ['burst before the refill', burst, 300, 230, 430], ['multiplier flight', flight, 300, 230, 440]];
+      console.log('pace at full speed, median ms (the clip): ' + paces.map(([name, a, clip]) => `${name} ${Math.round(median(a))} (${clip}, ${a.length} seen)`).join('; '));
+      for (const [name, a, , lo, hi] of paces) check(a.length > 0 && median(a) >= lo && median(a) <= hi, `pace: ${name} is ${Math.round(median(a))} ms over ${a.length} samples, outside ${lo} to ${hi}`);
+    }
 
     // ---- 2. twelve paid spins, then one with the ante bet ----
     await page.emulateMedia({ reducedMotion: 'reduce' });
