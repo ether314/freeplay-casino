@@ -21,6 +21,7 @@
 - The Paytable opens in the same candy card: the amounts on a dark striped panel, the lollipop and bomb rules each on their own panel.
 - When your balance does not cover the free spins at the current bet, the Buy card now says so ("₿500.00 · You have ₿100.00") and offers "Set bet to ₿1.00", the highest bet whose free spins you can afford. It used to offer the purchase and then fail.
 - When your balance does not cover a spin, the line under the grid now says what the spin costs, what you have and which bet fits ("A spin costs ₿5.00 and you have ₿1.50. Lower the bet to ₿1.00."), and the minus button glows. It used to be a brief toast.
+- The grid's panel is a brighter blue-violet that warms to pink at the foot, so the sweets stand out more. It was a duskier purple.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 
