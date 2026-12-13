@@ -10,6 +10,7 @@
 #   python3 tools/assets/gumdropfalls-finish.py --scene <raw scene dir> [out dir = assets/gumdropfalls]
 # It writes frame-1560.webp, logo-1120.webp and logo-560.webp (outlined like a sticker), backdrop-1920.webp and backdrop-1280.webp,
 # backdrop-tall-900.webp and backdrop-tall-600.webp. The backdrops get a light blur: they sit behind the game, and the renders are not denoised.
+# If the raw dir holds clouds.png (two clouds side by side on a clear film), it also writes cloud-a.webp and cloud-b.webp, the drifting clouds.
 import os
 import sys
 
@@ -127,6 +128,19 @@ def scene():
     out.save(os.path.join(OUT, 'logo-1120.webp'), 'WEBP', quality=92, method=6, alpha_quality=100)
     resized(out, 560).save(os.path.join(OUT, 'logo-560.webp'), 'WEBP', quality=92, method=6, alpha_quality=100)
     print('logo', out.size)
+
+    # the drifting clouds: the render holds two; each is cut out, softened like the backdrop and saved 440 px wide
+    clouds = os.path.join(SCENE, 'clouds.png')
+    if os.path.exists(clouds):
+        sheet = deepen(Image.open(clouds).convert('RGBA'), 1.18, 1.04)
+        half = sheet.width // 2
+        for name, box in (('cloud-a', (0, 0, half, sheet.height)), ('cloud-b', (half, 0, sheet.width, sheet.height))):
+            part = sheet.crop(box)
+            bb = part.getchannel('A').point(lambda v: 255 if v > 6 else 0).getbbox()
+            part = part.crop((max(0, bb[0] - 8), max(0, bb[1] - 8), min(part.width, bb[2] + 8), min(part.height, bb[3] + 8)))
+            part = part.convert('RGBa').filter(ImageFilter.GaussianBlur(0.9)).convert('RGBA')
+            resized(part, 440).save(os.path.join(OUT, name + '.webp'), 'WEBP', quality=86, method=6, alpha_quality=90)
+            print(name, part.size)
 
     # the backdrops: a little more colour, and a light blur that takes the render's grain
     for name, widths in (('backdrop', (1920, 1280)), ('backdrop-tall', (900, 600))):

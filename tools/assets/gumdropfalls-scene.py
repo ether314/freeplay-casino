@@ -3,7 +3,7 @@
 # gumdropfalls-symbols.py, which this file imports.
 #
 # Run from the repo root (Blender 4.0, apt: blender):
-#   blender -b --python tools/assets/gumdropfalls-scene.py -- <out dir> --font <LilitaOne.ttf> [--only frame,logo,backdrop,backdrop-tall] [--samples 160] [--percent 100]
+#   blender -b --python tools/assets/gumdropfalls-scene.py -- <out dir> --font <LilitaOne.ttf> [--only clouds,frame,logo,backdrop,backdrop-tall] [--samples 160] [--percent 100]
 # The font is the site's own display face (assets/fonts/lilita-one.woff2, OFL). Blender reads TTF, so unpack it once:
 #   python3 -c "from fontTools.ttLib import TTFont; f = TTFont('assets/fonts/lilita-one.woff2'); f.flavor = None; f.save('LilitaOne.ttf')"
 # The PNGs are raw renders. tools/assets/gumdropfalls-finish.py --scene <out dir> outlines the logo and writes the web copies.
@@ -469,7 +469,38 @@ def build_valley(scene, tall):
         dome(f'Drop{i}', (x, y, 0.0), s, tints[i % len(tints)])
 
 
+def render_clouds(scene):
+    """Two loose clouds on a clear film, side by side, in the valley's light: the ones that drift across the game's sky."""
+    scene.render.film_transparent = True
+    scene.render.resolution_x, scene.render.resolution_y = 1400, 400
+    scene.render.image_settings.color_mode = 'RGBA'
+    scene.cycles.max_bounces = 4
+    for obj in list(scene.collection.objects):
+        if obj.type == 'LIGHT':
+            bpy.data.objects.remove(obj, do_unlink=True)
+    world = scene.world.node_tree.nodes['Background']
+    world.inputs['Color'].default_value = (0.72, 0.5, 1.0, 1.0)
+    world.inputs['Strength'].default_value = 0.42
+    sun = bpy.data.lights.new('Sun', 'SUN')
+    sun.energy = 2.3
+    sun.angle = math.radians(10)
+    sun.color = (1.0, 0.93, 0.9)
+    sun_obj = sym.link(bpy.data.objects.new('Sun', sun))
+    sun_obj.rotation_euler = (math.radians(54), 0.0, math.radians(-36))
+    cam = scene.camera
+    cam.data.type = 'ORTHO'
+    cam.data.ortho_scale = 28.0
+    cam.location = (0.0, -40.0, 0.0)
+    sym.look_at(cam, (0.0, 0.0, 0.0))
+    cam.data.clip_end = 200
+    rnd = random.Random(7)
+    cloud_mat = soft('CloudMat', (1.0, 0.8, 0.93), rough=0.9, emit=0.32)
+    cloud(rnd, (-7.0, 0.0, -0.3), 3.6, cloud_mat)
+    cloud(rnd, (7.0, 0.0, -0.3), 3.0, cloud_mat)
+
+
 TARGETS = {
+    'clouds': render_clouds,
     'frame': render_frame,
     'logo': render_logo,
     'backdrop': lambda scene: build_valley(scene, False),

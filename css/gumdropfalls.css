@@ -30,6 +30,18 @@
     linear-gradient(180deg, #5a35cf 0%, #9a55e2 42%, #ff8fd0 78%, #ffd0ea 100%);
   transition: filter 0.6s;
 }
+/* Idle life: three clouds drift across the sky (tools/assets/gumdropfalls-scene.py --only clouds), and glints twinkle around the grid.
+   Only translate, scale and opacity move, so the compositor carries them. Both are hidden under reduced motion. */
+.gdf-cloud { position: absolute; left: 0; top: 2%; width: 23%; aspect-ratio: 440 / 146; background: url('../assets/gumdropfalls/cloud-a.webp') center / contain no-repeat; opacity: 0.95; translate: -110% 0; animation: gdf-drift 110s linear infinite; animation-delay: -30s; pointer-events: none; }
+.gdf-cloud.b { top: 13%; width: 16%; aspect-ratio: 440 / 130; background-image: url('../assets/gumdropfalls/cloud-b.webp'); opacity: 0.9; animation-duration: 150s; animation-delay: -95s; }
+.gdf-cloud.c { top: 24%; width: 12%; opacity: 0.8; animation-duration: 190s; animation-delay: -150s; }
+.gdf-glint { position: absolute; width: 16px; height: 16px; background: #fff; clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%); opacity: 0; animation: gdf-twinkle 4.2s ease-in-out infinite; pointer-events: none; }
+.gdf-glint.g0 { left: 5%; top: 33%; }
+.gdf-glint.g1 { left: 93%; top: 9%; animation-delay: -1.3s; }
+.gdf-glint.g2 { left: 96.5%; top: 47%; width: 12px; height: 12px; animation-delay: -2.6s; }
+.gdf-glint.g3 { left: 2%; top: 66%; width: 12px; height: 12px; animation-delay: -0.7s; }
+.gdf-glint.g4 { left: 30%; top: 3%; animation-delay: -3.3s; }
+.gdf-glint.g5 { left: 88%; top: 76%; animation-delay: -1.9s; }
 /* the free spins: the valley turns to dusk */
 .gdf-stage.free .gdf-backdrop { filter: hue-rotate(-28deg) saturate(1.25) brightness(0.82); }
 
@@ -292,6 +304,8 @@
 @keyframes gdf-word-in { 0% { opacity: 0; scale: 0.2; rotate: -8deg; } 60% { opacity: 1; scale: 1.14; rotate: 2deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
 @keyframes gdf-star-in { 0% { opacity: 0; scale: 0; } 100% { opacity: 1; scale: 1; } }
 @keyframes gdf-rays { to { rotate: 360deg; } }
+@keyframes gdf-drift { from { translate: -110% 0; } to { translate: calc(100cqw + 10%) 0; } }
+@keyframes gdf-twinkle { 0%, 55%, 100% { opacity: 0; scale: 0.3; } 72% { opacity: 0.95; scale: 1; } 86% { opacity: 0.2; scale: 0.6; } }
 @keyframes gdf-out { to { opacity: 0; scale: 0.8; } }
 
 /* ---------- a narrow desktop or a tablet ---------- */
@@ -304,6 +318,9 @@
 @media (max-width: 600px) {
   .gdf-stage { grid-template-columns: 31% minmax(0, 1fr); grid-template-areas: 'logo opts' 'main main' 'bar bar' 'tools tools'; align-items: center; gap: 8px; padding: 10px 8px 10px; border-radius: 18px; }
   .gdf-side { display: contents; }
+  .gdf-cloud { width: 38%; top: 1%; }
+  .gdf-cloud.b { width: 28%; top: 12%; }
+  .gdf-cloud.c { width: 22%; top: 20%; }
   /* the tall picture of the valley: more sky, the hills at the foot */
   .gdf-backdrop {
     background:
@@ -403,6 +420,7 @@
   .gdf-big-star.in { animation: none; opacity: 1; scale: 1; }
   .gdf-bomb.boom img { animation: none; opacity: 0; }
   .gdf-backdrop, .gdf-dim, .gdf-banner-idle, .gdf-banner-win { transition: none; }
+  .gdf-cloud, .gdf-glint { display: none; }
 }
 
 /* ---------- the lobby tile ---------- */

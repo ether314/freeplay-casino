@@ -7,6 +7,7 @@
 - A 6 by 5 grid in a candy valley. Eight or more of a kind pay anywhere; the winners burst into bubbles, the rest drop and new candy falls in, until nothing pays. Four lollipops start ten free spins, where candy bombs worth 2x to 1000x add up and multiply the spin's win, and three lollipops add five spins.
 - Ante bet (a quarter more for twice the chance of free spins) and Buy free spins (100 times the bet, in play tokens). About 96% return in each mode, proved by `node tools/simulate-gumdropfalls.mjs`. Play money only.
 - Its own rendered symbols, candy-cane frame, logo and backdrop, a big-win screen with stars and a coin fountain, 15 new sounds and two music loops (the second plays during free spins). A phone held sideways gets a layout of its own, with SPIN on the right.
+- The valley is alive while you wait: three clouds drift across the sky and glints twinkle around the grid. Neither is drawn when reduced motion is on.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 

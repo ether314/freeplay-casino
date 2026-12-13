@@ -137,7 +137,8 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   const stage = h(
     'div',
     { class: 'gdf-stage' + (boost ? ' gdf-boost' : ''), onclick: () => skip?.() },
-    h('div', { class: 'gdf-backdrop', 'aria-hidden': 'true' }),
+    // the valley, with three clouds drifting across its sky and a few glints of light (styled still and hidden under reduced motion)
+    h('div', { class: 'gdf-backdrop', 'aria-hidden': 'true' }, ['a', 'b', 'c'].map((k) => h('i', { class: 'gdf-cloud ' + k })), [0, 1, 2, 3, 4, 5].map((k) => h('i', { class: 'gdf-glint g' + k }))),
     side,
     h('div', { class: 'gdf-main' }, banner, frame, line),
     bar,

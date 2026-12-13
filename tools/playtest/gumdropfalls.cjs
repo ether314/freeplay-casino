@@ -88,6 +88,11 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     await page.waitForFunction(() => document.querySelectorAll('.gdf-sym').length === 30, null, { timeout: 15000 });
     check(await page.evaluate(() => [...document.querySelectorAll('.gdf-sym img')].every((i) => i.complete && i.naturalWidth > 0)), 'a symbol picture did not load');
 
+    // the sky's idle life: the clouds drift at full motion and are not drawn at all under reduced motion
+    const cloudsAt = () => page.evaluate(() => [...document.querySelectorAll('.gdf-cloud')].map((c) => (getComputedStyle(c).display === 'none' ? null : c.getBoundingClientRect().left)));
+    const clouds0 = await cloudsAt();
+    check(clouds0.length === 3, `the backdrop holds ${clouds0.length} clouds, not 3`);
+
     const rounds = () => page.evaluate(() => window.__gdfRounds);
     const roundDone = async (n, ms) => { await page.waitForFunction((k) => window.__gdfRounds.length >= k, n, { timeout: ms }); return (await rounds())[n - 1]; };
     const winText = () => page.evaluate(() => document.querySelector('.gdf-win-val').textContent);
@@ -128,6 +133,9 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     if (MOTION) check(!!seen.fly, 'no bomb multiplier flew to the banner');
     check(await page.evaluate(() => document.querySelector('.gdf-spins').hidden && !document.querySelector('.gdf-options').hidden && document.querySelector('.gdf-overlay').hidden), 'the screen did not return to the paid game after the free spins');
     await shoot('after-round');
+    const clouds1 = await cloudsAt();
+    if (MOTION) check(clouds0.every((x, i) => x !== null && clouds1[i] !== null && Math.abs(clouds1[i] - x) > 2), 'a cloud did not drift during the bought round');
+    else check(clouds0.every((x) => x === null) && clouds1.every((x) => x === null), 'the clouds are drawn under reduced motion');
     if (MOTION) {
       // The pace of the show at full speed, against what was measured in the owner's reference clip (docs/lanes/art.md): a win waits
       // about 0.25 s after the grid lands, counts for about 0.6 s, its symbols burst for about 0.3 s before the refill falls, and a
