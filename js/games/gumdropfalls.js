@@ -378,6 +378,26 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   // ------------------------------------------------------------------------------------------
   // the win line, the log and the banner
   // ------------------------------------------------------------------------------------------
+  /**
+   * The line under the grid for one cascade step, as in the reference clip: the count, the sweet's own picture and what it pays
+   * ("9× [strawberry] pays ₿1.00"). The picture's alt text is the sweet's name, so a screen reader hears the same sentence as before.
+   * On a phone the log beside the grid is hidden, so this line is where a win is itemized.
+   */
+  function winLine(step) {
+    itemLine(step.wins, step.wins.length === 1 ? 'pays' : 'pay', units(step.stepWin));
+  }
+  function itemLine(items, verb, amount) {
+    const parts = [];
+    items.forEach((w, n) => {
+      if (n) parts.push(' and ');
+      const img = symImg(w.symbol, '26px');
+      img.alt = M.LABELS[w.symbol];
+      img.className = 'gdf-line-sym';
+      parts.push(`${w.count}× `, img);
+    });
+    parts.push(` ${verb} ${fmt(amount)}`);
+    line.replaceChildren(...parts);
+  }
   function addLog(win) {
     const row = h('div', { class: 'gdf-log-row' }, h('b', { text: String(win.count) }), symImg(win.symbol, '34px'), h('span', { text: fmt(units(win.pay)) }));
     log.prepend(row);
@@ -444,8 +464,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       const winners = step.burst.map((i) => cellEls[i]).filter(Boolean);
       for (const el of winners) el.classList.add('win');
       for (const win of step.wins) addLog(win);
-      const top = step.wins[0];
-      line.textContent = step.wins.length === 1 ? `${top.count}× ${M.LABELS[top.symbol]} pays ${fmt(units(top.pay))}` : `${step.wins.map((w) => `${w.count}× ${M.LABELS[w.symbol]}`).join(' and ')} pay ${fmt(units(step.stepWin))}`;
+      winLine(step);
       await pause(620);
       // the burst, and each win's amount over the middle of that symbol's cells (it stays while the new sweets fall in)
       sfx('gfpop', n);
@@ -518,7 +537,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       await pause(200);
       for (let i = 0; i < M.CELLS; i++) if (cellEls[i] && Number(cellEls[i].dataset.kind) === M.LOLLY) cellEls[i].classList.add('win', 'lolly-win');
       sfx('gfscatter');
-      line.textContent = `${rec.lollies} lollipops pay ${fmt(units(rec.scatter))}`;
+      itemLine([{ count: rec.lollies, symbol: M.LOLLY }], 'pay', units(rec.scatter));
       paid += rec.scatter;
       await pause(900);
     }

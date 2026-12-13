@@ -196,6 +196,8 @@
 .gdf-fly { position: absolute; z-index: 9; transform: translate(-50%, -50%); line-height: 1; white-space: nowrap; color: var(--gf-sun); -webkit-text-stroke: 0.26em #3b0a4f; paint-order: stroke fill; pointer-events: none; }
 
 .gdf-line { min-height: 28px; max-width: 100%; padding: 4px 16px; border-radius: 99px; background: rgba(40, 6, 66, 0.8); font-family: var(--body, system-ui, sans-serif); font-size: 15px; font-weight: 800; line-height: 20px; color: #fff; text-align: center; text-wrap: balance; }
+/* a win's sweet, drawn in the line in place of its name; the negative margins keep the line's height */
+.gdf-line-sym { display: inline-block; width: 26px; height: 26px; margin: -5px 0; vertical-align: middle; }
 
 /* ---------- the bar: balance, bet, win and the spin button ---------- */
 .gdf-bar {
