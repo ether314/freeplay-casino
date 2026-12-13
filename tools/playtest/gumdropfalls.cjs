@@ -107,6 +107,8 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     await page.evaluate((s) => window.__gdfSeed(s), seed);
     let shots = 0;
     const shoot = async (name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, `${String(++shots).padStart(2, '0')}-${name}.png`) }); } };
+    // a waiting bomb's fuse: the first bomb on the grid reports its spark (it sputters at full motion, and is not drawn under reduced motion)
+    await page.evaluate(() => { window.__gdfFuse = null; const t = setInterval(() => { const b = document.querySelector('.gdf-bomb:not(.boom)'); if (!b) return; const cs = getComputedStyle(b, '::after'); window.__gdfFuse = { display: cs.display, anim: cs.animationName }; clearInterval(t); }, 40); });
     await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => /^Buy for /.test(x.textContent.trim())); b.click(); });
     if (SHOTS && MOTION) {
       // one screenshot the first time each stage of the show is on screen
@@ -134,6 +136,9 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     check(await page.evaluate(() => document.querySelector('.gdf-spins').hidden && !document.querySelector('.gdf-options').hidden && document.querySelector('.gdf-overlay').hidden), 'the screen did not return to the paid game after the free spins');
     await shoot('after-round');
     const clouds1 = await cloudsAt();
+    const fuse = await page.evaluate(() => window.__gdfFuse);
+    check(!!fuse, 'no bomb was seen on the grid in a round that has bombs');
+    if (fuse) check(MOTION ? fuse.display !== 'none' && fuse.anim === 'gdf-fuse' : fuse.display === 'none', `a waiting bomb's fuse spark is ${JSON.stringify(fuse)}`);
     if (MOTION) check(clouds0.every((x, i) => x !== null && clouds1[i] !== null && Math.abs(clouds1[i] - x) > 2), 'a cloud did not drift during the bought round');
     else check(clouds0.every((x) => x === null) && clouds1.every((x) => x === null), 'the clouds are drawn under reduced motion');
     if (MOTION) {
