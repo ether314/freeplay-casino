@@ -9,6 +9,7 @@
 - Its own rendered symbols, candy-cane frame, logo and backdrop, a big-win screen with stars and a coin fountain, 15 new sounds and two music loops (the second plays during free spins). A phone held sideways gets a layout of its own, with SPIN on the right.
 - The valley is alive while you wait: three clouds drift across the sky and glints twinkle around the grid. Neither is drawn when reduced motion is on.
 - Wins read more like the reference: the amount pops up over the winning sweets as they burst and lingers while new ones fall in, a bomb's multiplier is larger, and the win screen has a syrup splat under the amount, a jelly slab behind the word and its own candy coin in the fountain.
+- The sweets fall the way they do in the reference: at a steady speed, one after another so each column piles up from the bottom, with a small dip and spring on landing. A new grid follows the old one across the screen, column by column.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 

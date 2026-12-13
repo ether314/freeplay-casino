@@ -196,9 +196,18 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   // ------------------------------------------------------------------------------------------
   // the grid: one element a cell, moved with the Web Animations API
   // ------------------------------------------------------------------------------------------
-  const ROW_MS = 150; // a fall of one row takes this long; a fall of n rows takes ROW_MS x sqrt(n), as under gravity
-  const GRAVITY = 'cubic-bezier(.11, 0, .5, 0)';
-  const fallMs = (rows) => ROW_MS * Math.sqrt(Math.max(0.2, rows)) * speed();
+  // The pace of a fall, measured on the reference clip a frame at a time (30 fps, one column followed down the screen):
+  // a sweet falls at a steady speed, about 17 rows a second, and does not speed up; a fresh column is let go one sweet at a time, the
+  // lowest first, about a tenth of a second apart, so the column piles up with a landing every 50 ms or so; columns start about
+  // 60 ms apart from the left; a landing dips about an eighth of a row past its place and springs back in about 165 ms.
+  const ROW_MS = 58; // one row of falling
+  const OUT_ROW_MS = 68; // one row of falling out through the floor (a little slower in the clip)
+  const COL_MS = 62; // between one column's start and the next
+  const PILE_MS = 108; // between one sweet of a fresh column and the one above it
+  const OUT_PILE_MS = 65; // the same, for the old sweets leaving
+  const REFILL_COL_MS = 45; // after a burst, between one column that has gaps and the next
+  const SETTLE_MS = 165; // the dip and spring of a landing
+  const fallMs = (rows) => ROW_MS * Math.max(0.2, rows) * speed();
 
   function makeSym(kind, mult) {
     const el = h('div', { class: 'gdf-sym gdf-' + M.NAMES[kind] }, symImg(kind));
@@ -219,20 +228,21 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     return { x: g.left - s.left + ((col + 0.5) * g.width) / M.COLS, y: g.top - s.top + ((row + 0.5) * g.height) / M.ROWS, size: g.height / M.ROWS };
   }
 
-  /** Lets an element fall `rows` rows onto its place, with a small squash as it lands. Returns when it has landed, in ms from now. */
+  /** Lets an element fall `rows` rows onto its place at a steady speed, with a dip and a spring as it lands. Returns when it lands, in ms from now. */
   function fall(el, rows, delay = 0) {
     if (calm()) {
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay, fill: 'backwards' });
       return delay + 120;
     }
     const drop = fallMs(rows);
-    const settle = 130 * speed();
+    const settle = SETTLE_MS * speed();
     const a = drop / (drop + settle);
     el.animate(
       [
-        { transform: `translateY(${-rows * 100}%) scale(1, 1)`, easing: GRAVITY },
-        { transform: 'translateY(0) scale(1.07, 0.9)', offset: a, easing: 'ease-out' },
-        { transform: 'translateY(0) scale(0.98, 1.03)', offset: a + (1 - a) * 0.55, easing: 'ease-in-out' },
+        { transform: `translateY(${-rows * 100}%) scale(1, 1)`, easing: 'cubic-bezier(0.2, 0, 0.9, 0.9)' },
+        { transform: 'translateY(0) scale(1, 1)', offset: a, easing: 'ease-out' },
+        { transform: 'translateY(13%) scale(1.05, 0.93)', offset: a + (1 - a) * 0.36, easing: 'ease-in-out' },
+        { transform: 'translateY(-2%) scale(0.99, 1.01)', offset: a + (1 - a) * 0.76, easing: 'ease-in-out' },
         { transform: 'translateY(0) scale(1, 1)' },
       ],
       { duration: drop + settle, delay, fill: 'backwards' },
@@ -240,8 +250,12 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     return delay + drop;
   }
 
-  /** The symbols in view fall out through the floor, a column at a time from the left, the lowest first. */
+  /**
+   * The symbols in view fall out through the floor, a column at a time from the left, the lowest first, each at a steady speed.
+   * Returns { first, last }: when the first column is clear (a fresh grid can start to drop in then, a column behind the old one), and when all are.
+   */
   function fallOut() {
+    let first = 0;
     let last = 0;
     for (let c = 0; c < M.COLS; c++) {
       for (let r = M.ROWS - 1; r >= 0; r--) {
@@ -249,21 +263,22 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
         const el = cellEls[i];
         if (!el) continue;
         cellEls[i] = null;
-        const delay = calm() ? 0 : (c * 55 + (M.ROWS - 1 - r) * 32) * speed();
+        const delay = calm() ? 0 : (c * COL_MS + (M.ROWS - 1 - r) * OUT_PILE_MS) * speed();
         const rows = M.ROWS - r + 0.4;
-        const ms = calm() ? 100 : fallMs(rows) * 1.05;
-        const anim = el.animate(calm() ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'translateY(0)' }, { transform: `translateY(${rows * 100}%)` }], { duration: ms, delay, easing: calm() ? 'linear' : GRAVITY, fill: 'forwards' });
+        const ms = calm() ? 100 : OUT_ROW_MS * rows * speed();
+        const anim = el.animate(calm() ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'translateY(0)' }, { transform: `translateY(${rows * 100}%)` }], { duration: ms, delay, easing: calm() ? 'linear' : 'cubic-bezier(0.3, 0, 1, 1)', fill: 'forwards' });
         anim.onfinish = () => el.remove();
         last = Math.max(last, delay + ms);
+        if (c === 0) first = Math.max(first, delay + ms);
       }
     }
     if (last) sfx('gfwhoosh');
-    return last;
+    return { first: first || last, last };
   }
 
   /**
    * A fresh grid drops in. Every symbol is let go from just above the frame, a column at a time from the left and, within a column, the
-   * lowest first, so each falls its own distance under the same gravity and the column piles up from the bottom.
+   * lowest first, so the column piles up from the bottom, a landing at a time.
    */
   function dropIn(snap) {
     let last = 0;
@@ -276,52 +291,61 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
         cellsLayer.append(el);
         cellEls[i] = el;
         const below = M.ROWS - 1 - r; // how many symbols of this column are let go before this one
-        const land = fall(el, r + 1.2, calm() ? 0 : (c * 62 + below * 50) * speed());
+        const land = fall(el, r + 1.2, calm() ? 0 : (c * COL_MS + below * PILE_MS) * speed());
+        arrive(land, i, snap.cells[i]);
         colLand = Math.max(colLand, land);
       }
-      landSound(colLand, c, snap, c * M.ROWS, M.ROWS);
+      landSound(colLand, c);
       last = Math.max(last, colLand);
     }
-    return last + 130 * speed();
+    return last + SETTLE_MS * speed();
   }
 
-  /** The thud of a column landing, and the chime of any lollipop or bomb that arrives in it. */
+  /** The thud of a column that has landed. */
   let lolliesHeard = 0;
-  function landSound(at, col, snap, first, count) {
+  function landSound(at, col) {
+    const timer = setTimeout(() => {
+      timers.delete(timer);
+      if (!dead) sfx('gfdrop', col);
+    }, at);
+    timers.add(timer);
+  }
+  /** The chime and the shine of a lollipop or a bomb, at the moment it lands. */
+  function arrive(at, index, kind) {
+    if (kind !== M.LOLLY && kind !== M.BOMB) return;
     const timer = setTimeout(() => {
       timers.delete(timer);
       if (dead) return;
-      sfx('gfdrop', col);
-      for (let i = first; i < first + count; i++) {
-        if (snap.cells[i] === M.LOLLY) {
-          sfx('gflolly', lolliesHeard++);
-          cellEls[i]?.classList.add('landed');
-        } else if (snap.cells[i] === M.BOMB) {
-          sfx('gfbombland');
-          cellEls[i]?.classList.add('landed');
-        }
-      }
+      if (kind === M.LOLLY) sfx('gflolly', lolliesHeard++);
+      else sfx('gfbombland');
+      cellEls[index]?.classList.add('landed');
     }, at);
     timers.add(timer);
   }
 
-  /** After a burst: the symbols above the gaps fall, and new ones fall in from above the frame. `after` is the grid that results. */
+  /**
+   * After a burst: each column that has gaps falls as one, the symbols above the gaps and new ones from above the frame, the columns a
+   * moment apart from the left. `after` is the grid that results.
+   */
   function refill(after, burst) {
     const gone = new Set(burst);
     let last = 0;
+    let n = 0; // columns with gaps so far
     for (let c = 0; c < M.COLS; c++) {
       const base = c * M.ROWS;
       const kept = [];
       for (let r = M.ROWS - 1; r >= 0; r--) if (cellEls[base + r] && !gone.has(base + r)) kept.push({ el: cellEls[base + r], from: r });
       const fresh = M.ROWS - kept.length;
       if (fresh === 0) continue;
+      const delay = calm() ? 0 : n++ * REFILL_COL_MS * speed();
+      let colLand = 0;
       const next = new Array(M.ROWS).fill(null);
-      kept.forEach((k, n) => {
-        const to = M.ROWS - 1 - n;
+      kept.forEach((k, m) => {
+        const to = M.ROWS - 1 - m;
         next[to] = k.el;
         if (to !== k.from) {
           setPos(k.el, c, to);
-          last = Math.max(last, fall(k.el, to - k.from));
+          colLand = Math.max(colLand, fall(k.el, to - k.from, delay));
         }
       });
       for (let r = 0; r < fresh; r++) {
@@ -329,12 +353,15 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
         setPos(el, c, r);
         cellsLayer.append(el);
         next[r] = el;
-        last = Math.max(last, fall(el, fresh + 0.4));
+        const land = fall(el, fresh, delay);
+        colLand = Math.max(colLand, land);
       }
       for (let r = 0; r < M.ROWS; r++) cellEls[base + r] = next[r];
-      landSound(fallMs(fresh + 0.4), c, after, base, fresh);
+      for (let r = 0; r < fresh; r++) arrive(colLand, base + r, after.cells[base + r]);
+      landSound(colLand, c);
+      last = Math.max(last, colLand);
     }
-    return last + 130 * speed();
+    return last + SETTLE_MS * speed();
   }
 
   /** Puts a grid on screen with no motion (the first screen). */
@@ -398,10 +425,11 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     lolliesHeard = 0;
     clearLog();
     showBanner(false);
+    // each fresh column starts as the old one clears, so the fresh grid follows the old one across (as in the reference clip)
     const out = fallOut();
-    await pause(calm() ? 60 : Math.max(0, out / speed() - 150));
+    await pause(calm() ? 60 : out.first / speed() + 20);
     const landed = dropIn(rec.start);
-    await pause(landed / speed() + 60);
+    await pause(landed / speed() + 20);
 
     let cascade = 0; // hundredths of the bet
     for (let n = 0; n < rec.steps.length; n++) {
@@ -443,7 +471,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       }
       await pause(330);
       const filled = refill(step.after, step.burst);
-      await pause(filled / speed() + 40);
+      await pause(filled / speed() + 10);
     }
 
     // bombs: each bursts in turn and sends its multiplier to the banner, which then multiplies the cascade win

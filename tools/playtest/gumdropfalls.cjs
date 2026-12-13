@@ -149,7 +149,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       const { log, adds } = await page.evaluate(() => ({ log: window.__sfxLog.filter((x) => x.name.startsWith('gf')), adds: window.__gdfAdds }));
       const median = (a) => (a.length ? a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN);
       const after = (t, name) => log.find((x) => x.name === name && x.t > t);
-      const wait = [], count = [], burst = [], flight = [];
+      const wait = [], count = [], burst = [], flight = [], change = [], pile = [];
       log.forEach((e, i) => {
         if (e.name === 'gfwin') {
           const land = log.slice(0, i).reverse().find((x) => x.name === 'gfdrop');
@@ -162,9 +162,14 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         } else if (e.name === 'gffly') {
           const lands = after(e.t, 'gfmult');
           if (lands && lands.t - e.t < 3000) flight.push(lands.t - e.t);
+        } else if (e.name === 'gfwhoosh') {
+          // a change of grid: the old one starts to fall out, and the six columns of the new one land (the next six thuds)
+          const drops = [];
+          for (let k = i + 1; k < log.length && drops.length < 6 && log[k].name !== 'gfwin' && log[k].name !== 'gfwhoosh'; k++) if (log[k].name === 'gfdrop') drops.push(log[k].t);
+          if (drops.length === 6) { change.push(drops[5] - e.t); pile.push(drops[5] - drops[0]); }
         }
       });
-      const paces = [['wait before a win', wait, 250, 150, 480], ['win count', count, 600, 480, 760], ['burst before the refill', burst, 300, 230, 430], ['multiplier flight', flight, 300, 230, 440]];
+      const paces = [['wait before a win', wait, 250, 150, 480], ['win count', count, 600, 480, 760], ['burst before the refill', burst, 300, 230, 430], ['multiplier flight', flight, 300, 230, 440], ['a change of grid, first fall to last landing', change, 1500, 1300, 1700], ['first column landed to last', pile, 330, 250, 420]];
       console.log('pace at full speed, median ms (the clip): ' + paces.map(([name, a, clip]) => `${name} ${Math.round(median(a))} (${clip}, ${a.length} seen)`).join('; '));
       for (const [name, a, , lo, hi] of paces) check(a.length > 0 && median(a) >= lo && median(a) <= hi, `pace: ${name} is ${Math.round(median(a))} ms over ${a.length} samples, outside ${lo} to ${hi}`);
     }
