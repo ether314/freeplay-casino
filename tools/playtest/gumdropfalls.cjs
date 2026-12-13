@@ -2,6 +2,8 @@
 //   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
+//   Before the bought round it opens the Buy free spins dialog: the candy card fits the screen without scrolling, both buttons sit inside
+//   it on one row, and Escape closes it without a round and puts focus back on the Buy button.
 // It exits 1 on any failure or page error. About 40 seconds (the rounds run under reduced motion).
 //   With --motion it also measures the pace of the show (wait, count, burst, multiplier flight) against the reference clip's.
 // Usage: node tools/playtest/gumdropfalls.cjs [--boost] [--width 390 --height 844] [--motion] [--video DIR] [--shots DIR] [--seed N]
@@ -143,6 +145,38 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     check((await page.evaluate(() => document.querySelector('.gdf-buy-price').textContent)) === money(MIN_BET * 100), 'the buy price is not 100 times the lowest bet');
     await page.click('.gdf-buy');
     await page.waitForSelector('.modal', { timeout: 5000 }).catch(() => {});
+    // the confirmation is the game's own candy card: it fits the screen without scrolling, both buttons sit inside it on one row, and Escape
+    // closes it without buying and puts focus back on the Buy button
+    {
+      // measured once the card has popped in (its entrance scales it, and the four lollipops drop in after it)
+      await page.waitForFunction(() => { const m = document.querySelector('.modal'); return m && m.getAnimations({ subtree: true }).every((x) => x.playState !== 'running'); }, null, { timeout: 4000 }).catch(() => {});
+      const before = await page.evaluate(() => document.querySelector('.pill.coin')?.textContent ?? '');
+      const d = await page.evaluate(() => {
+        const m = document.querySelector('.modal');
+        if (!m) return null;
+        const cs = getComputedStyle(m), r = m.getBoundingClientRect();
+        const inner = { left: r.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft), right: r.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight) };
+        const btns = [...m.querySelectorAll('.modal-actions button')].map((x) => { const q = x.getBoundingClientRect(); return { left: q.left, right: q.right, top: q.top, h: q.height, cut: x.scrollWidth > x.clientWidth + 1 }; });
+        return { candy: m.classList.contains('gdf-modal'), scroll: m.scrollHeight > m.clientHeight + 1, fits: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, inner, btns, lollies: m.querySelectorAll('.gdf-buy-lolly img').length, price: m.querySelector('.gdf-buy-cost strong')?.textContent };
+      });
+      const failsBefore = fails.length;
+      if (check(!!d, 'the Buy free spins dialog did not open')) {
+        check(d.candy, 'the Buy free spins dialog is not the candy card (no .gdf-modal)');
+        check(!d.scroll && d.fits, `the Buy free spins dialog does not fit a ${W} by ${H} screen without scrolling`);
+        check(d.btns.length === 2 && Math.abs(d.btns[0].top - d.btns[1].top) < 2, 'the Buy and Cancel buttons are not on one row');
+        check(d.btns.every((q) => q.left >= d.inner.left - 0.5 && q.right <= d.inner.right + 0.5 && !q.cut && q.h >= 44), 'a button of the Buy dialog runs out of the card, is cut, or is under 44 px tall');
+        check(d.lollies === 4 && d.price === money(MIN_BET * 100), `the Buy dialog shows ${d.lollies} lollipops and the price ${d.price}`);
+        const n0 = (await rounds()).length;
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('.modal', { state: 'detached', timeout: 3000 }).catch(() => {});
+        const after = await page.evaluate(() => ({ open: !!document.querySelector('.modal'), focus: document.activeElement?.classList.contains('gdf-buy'), bal: document.querySelector('.pill.coin')?.textContent ?? '' }));
+        check(!after.open && after.focus, 'Escape did not close the Buy dialog with focus back on the Buy button');
+        check(before !== '' && (await rounds()).length === n0 && after.bal === before, 'closing the Buy dialog with Escape started a round or moved the balance');
+        if (fails.length === failsBefore) console.log(`buy dialog: candy card, fits ${W} by ${H} without scrolling, both buttons on one row, Escape returns focus to Buy`);
+        await page.click('.gdf-buy');
+        await page.waitForSelector('.modal', { timeout: 5000 }).catch(() => {});
+      }
+    }
     await page.evaluate((s) => window.__gdfSeed(s), seed);
     let shots = 0;
     const shoot = async (name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, `${String(++shots).padStart(2, '0')}-${name}.png`) }); } };

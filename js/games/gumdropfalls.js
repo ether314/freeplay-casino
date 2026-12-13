@@ -830,12 +830,17 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   async function buy() {
     if (busy || controls.isAuto() || ante) return;
     const cost = M.costOf(bet(), { buy: true });
+    // the site's dialog (focus trap, Escape, focus back on the Buy button) dressed as one of the game's candy cards: css/gumdropfalls.css, ".gdf-modal"
     const ok = await modal({
       title: 'Buy the free spins',
+      className: 'gdf-modal',
       body: h(
         'div',
-        {},
-        h('p', { text: `This costs ${fmt(cost)}: 100 times your bet of ${fmt(bet())}. The next spin lands four lollipops and starts the 10 free spins.` }),
+        { class: 'gdf-buy-body' },
+        h('div', { class: 'gdf-buy-lollies', 'aria-hidden': 'true' }, [0, 1, 2, 3].map((i) => h('span', { class: 'gdf-buy-lolly', style: `--i: ${i}` }, symImg(M.LOLLY, '72px')))),
+        h('p', { class: 'gdf-buy-head' }, h('strong', { text: String(M.FREE_SPINS) }), ' free spins'),
+        h('p', { class: 'gdf-buy-cost' }, h('strong', { text: fmt(cost) }), h('span', { text: `100 times your bet of ${fmt(bet())}` })),
+        h('p', { class: 'gdf-buy-how', text: `The next spin lands four lollipops and starts the ${M.FREE_SPINS} free spins.` }),
         h('p', { class: 'honest', text: `It is the same game at a higher price: on average a bought round pays back about ₿${pct} of every ₿100 it costs, ${boost ? 'but' : 'and'} most rounds pay back less than they cost.` }),
       ),
       actions: [{ label: `Buy for ${fmt(cost)}`, value: true, primary: true }, { label: 'Cancel', value: false, subtle: true }],
