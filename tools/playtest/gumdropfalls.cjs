@@ -41,6 +41,11 @@
 //   --one-seed with --motion: plays only the first bought round (a shorter film); the pace figures then rest on fewer samples
 //   --sync-control with --motion: starts every fall 120 ms late, so each landing comes 120 ms after its thud; the run passes only if the
 //              "sounds against the pictures" step reports the thuds and the landing chimes, and nothing else
+//   --auto-control gives the first Auto run a round that ends it by its own rule (a win of 10 times the bet); the run passes only if
+//              the auto-spins step notes that, starts another run and ends that one with Stop
+//   --turbo    with --motion: switches Turbo on for the bought rounds, so every animation and wait runs at 0.55 of its length. The pace
+//              figures are then printed and not judged (their bands are the reference clip's, at full speed); the "sounds against
+//              the pictures" step is judged as at full speed, since a sound belongs with its picture at any speed
 // Without --motion or --video the run also opens the game at 1280 by 720, 1920 by 1080 and 2560 by 1440 ("large windows"): the first
 // keeps the site's 1004 px column, the other two grow past it without passing the fold or the window's sides.
 // The "sounds against the pictures" step is judged only where nine frames in ten come within 25 ms of the last (see the step).
@@ -53,6 +58,8 @@ const flag = (name) => process.argv.includes('--' + name);
 const W = +arg('width', 390), H = +arg('height', 844), MOTION = flag('motion'), VIDEO = arg('video', null), SHOTS = arg('shots', null);
 const LOG = arg('log', null);
 const SYNC_CONTROL = flag('sync-control');
+const AUTO_CONTROL = flag('auto-control');
+const TURBO = MOTION && flag('turbo'); // the bought rounds at Turbo speed (0.55 of every wait and animation)
 const SECOND = MOTION && !flag('one-seed'); // a second bought round at full speed, for the pace figures
 const BOOST = flag('boost'), ROUTE = BOOST ? 'gumdropfallsboost' : 'gumdropfalls';
 
@@ -91,6 +98,17 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     if (r.win >= 15000 && r.win <= 60000 && bombsUsed >= 2 && r.free.some((f) => f.added) && r.free.length <= 16 && r.free.some((f) => f.steps.length >= 2)) { seed = s; want = r; }
   }
   if (!want) { console.log('no seed found for the bought round'); process.exit(1); }
+  // --auto-control: a paid round that pays 10 times the bet or more with no free spins, which ends an Auto run by its own rule
+  let autoSeed = 0;
+  if (AUTO_CONTROL) {
+    for (let sd = 1; !autoSeed && sd < 200000; sd++) {
+      globalThis.__gdfSeed(sd);
+      const r = M.playRound(randInt, { ante: false, buy: false }, true, BOOST ? M.BOOST_MODEL : M.MODEL);
+      globalThis.__gdfUnseed();
+      if (r.win >= 1000 && !r.triggered) autoSeed = sd;
+    }
+    if (!autoSeed) { console.log('no seed found for the Auto control'); process.exit(1); }
+  }
   // the second round (full speed only): one with three extra-spins cards, so the two card figures have four samples with the first round's
   // one, and mostly spins that pay nothing, so it is quick
   let seed2 = 0, want2 = null;
@@ -208,6 +226,12 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       window.__gdfFrames = [];
       const frame = (ts) => { window.__gdfFrames.push(ts); requestAnimationFrame(frame); };
       requestAnimationFrame(frame);
+      // the win screen's stars pop in with a CSS animation (the class "in"), not element.animate: noted when each one starts
+      document.addEventListener('animationstart', (e) => {
+        if (e.animationName !== 'gdf-star-in') return;
+        const a = e.target.getAnimations().find((x) => x.animationName === 'gdf-star-in');
+        window.__gdfAnims.push({ kind: 'star', called: performance.now(), own: 0, delay: 0, duration: 300, contact: 0, col: -1, sym: -1, start: a && a.startTime !== null ? a.startTime : e.timeStamp });
+      }, true);
       const animate = Element.prototype.animate;
       Element.prototype.animate = function (kf, opts) {
         let kind = null;
@@ -473,6 +497,10 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     }
     await lowest();
     check((await page.evaluate(() => document.querySelector('.gdf-buy-price').textContent)) === money(MIN_BET * 100), 'the buy price is not 100 times the lowest bet');
+    if (TURBO) {
+      await page.click('.pm-turbo');
+      check((await page.evaluate(() => document.querySelector('.pm-turbo').getAttribute('aria-pressed'))) === 'true', 'the Turbo button did not switch Turbo on');
+    }
     await page.click('.gdf-buy');
     await page.waitForSelector('.modal', { timeout: 5000 }).catch(() => {});
     // the confirmation is the game's own candy card: it fits the screen without scrolling, both buttons sit inside it on one row, and Escape
@@ -687,8 +715,8 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       const rounds2 = SECOND ? [[seed, part(0, split)], [seed2, part(split, Infinity)]] : [[seed, part(0, Infinity)]];
       const pooled = Object.fromEntries(FIGURES.map(([, key]) => [key, rounds2.flatMap(([, m]) => m[key])]));
       if (SECOND) for (const [sd, m] of rounds2) console.log(`pace, seed ${sd}, median ms: ` + FIGURES.map(([name, key]) => `${name} ${m[key].length ? Math.round(median(m[key])) : 'none'} (${m[key].length} seen)`).join('; '));
-      console.log(`pace at full speed${SECOND ? ', both rounds' : ''}, median ms (the clip): ` + FIGURES.map(([name, key, clip]) => `${name} ${Math.round(median(pooled[key]))} (${clip}, ${pooled[key].length} seen)`).join('; '));
-      for (const [name, key, , lo, hi] of FIGURES) {
+      console.log(`pace at ${TURBO ? 'Turbo speed, not judged' : 'full speed'}${SECOND ? ', both rounds' : ''}, median ms (the clip${TURBO ? ', at full speed' : ''}): ` + FIGURES.map(([name, key, clip]) => `${name} ${Math.round(median(pooled[key]))} (${clip}, ${pooled[key].length} seen)`).join('; '));
+      if (!TURBO) for (const [name, key, , lo, hi] of FIGURES) {
         const a = pooled[key];
         check(a.length > 0 && median(a) >= lo && median(a) <= hi, `pace: ${name} is ${Math.round(median(a))} ms over ${a.length} samples, outside ${lo} to ${hi}`);
         // two rounds are played so that no figure rests on one or two moments
@@ -714,7 +742,10 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       const moment = (x) => x.start + x.delay + x.contact * x.duration;
       const kindOf = (k) => sync.anims.filter((x) => x.kind === k);
       const falls = kindOf('fall'), bursts = kindOf('burst'), grows = kindOf('grow'), flies = kindOf('fly');
-      const gaps = { thud: [], chime: [], pop: [], bang: [], swish: [], tick: [], step: [] };
+      // a win screen's three stars and their three notes: the nth note belongs to the nth star to pop in (they are 95 ms apart, so
+      // they are paired by order when every note has its star, and by the nearest star otherwise)
+      const stars = kindOf('star').sort((x, y) => x.start - y.start), notes = sync.sfx.filter((e) => e.name === 'gfstar');
+      const gaps = { thud: [], chime: [], pop: [], bang: [], swish: [], tick: [], star: [], step: [] };
       for (const e of sync.sfx) {
         if (e.name === 'gfdrop') {
           // the column's fall that was started last before the thud, and the last of its symbols to touch down
@@ -737,13 +768,16 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         } else if (e.name === 'gffly') {
           const f = flies.find((x) => x.called >= e.t && x.called - e.t < 100);
           if (f) gaps.swish.push(e.t - moment(f));
+        } else if (e.name === 'gfstar') {
+          const own = stars.length === notes.length ? stars[notes.indexOf(e)] : stars.filter((x) => Math.abs(x.start - e.t) < 300).sort((x, y) => Math.abs(x.start - e.t) - Math.abs(y.start - e.t))[0];
+          if (own) gaps.star.push(e.t - own.start);
         } else if (e.name === 'gfmult' && e.arg === 0) {
           const f = flies.filter((x) => x.called < e.t && e.t - x.called < 1500).pop();
           if (f) gaps.tick.push(e.t - (f.start + f.duration));
         } else if (e.frame !== null) gaps.step.push(e.t - e.frame);
       }
       const pct = (a, q) => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[Math.min(b.length - 1, Math.floor(q * b.length))] : NaN; };
-      const SYNC = [['a column\'s thud against its landing', 'thud'], ['a lollipop\'s or a bomb\'s chime against its landing', 'chime'], ['the pop against the burst', 'pop'], ['a bomb\'s bang against its number growing', 'bang'], ['the swish against the number leaving', 'swish'], ['the tick against the number arriving', 'tick'], ['every other sound against the frame after it', 'step']];
+      const SYNC = [['a column\'s thud against its landing', 'thud'], ['a lollipop\'s or a bomb\'s chime against its landing', 'chime'], ['the pop against the burst', 'pop'], ['a bomb\'s bang against its number growing', 'bang'], ['the swish against the number leaving', 'swish'], ['the tick against the number arriving', 'tick'], ['a star\'s note against the star popping in', 'star'], ['every other sound against the frame after it', 'step']];
       console.log('sounds against the pictures, ms (below zero: the sound is asked for first): ' + SYNC.map(([name, key]) => `${name} ${Math.round(pct(gaps[key], 0.5))} (${Math.round(Math.min(...gaps[key]))} to ${Math.round(Math.max(...gaps[key]))}, ${gaps[key].length} seen)`).join('; ') + `; ${sync.unstarted} animations never started; nine frames in ten came within ${Math.round(frameMs)} ms of the last`);
       if (process.env.SYNC_DUMP) fs.writeFileSync(process.env.SYNC_DUMP, JSON.stringify({ gaps, sync }));
       // Measured on 2026-12-13 over one bought round: the thud -19 (165 seen), the chime -17, the pop -20, the bang -22, the swish -15,
@@ -765,6 +799,12 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         if (seen === 'chime thud') console.log(`control: every fall started 120 ms late; the step reported the thuds (${Math.round(pct(gaps.thud, 0.5))} ms) and the landing chimes (${Math.round(pct(gaps.chime, 0.5))} ms), and nothing else`);
       } else if (!keptUp) console.log(`sounds against the pictures: not judged, the machine drew too slowly (nine frames in ten within ${Math.round(frameMs)} ms; 25 ms or less is needed)${syncFails.length ? '. It would have reported: ' + syncFails.map(([key]) => key).join(', ') : ''}`);
       else for (const [, msg] of syncFails) check(false, msg);
+      // Turbo off again, so the steps after this one play as they do without --turbo
+      if (TURBO) {
+        await page.waitForFunction(() => !document.querySelector('.pm-turbo').disabled, null, { timeout: 20000 }).catch(() => {});
+        await page.click('.pm-turbo');
+        check((await page.evaluate(() => document.querySelector('.pm-turbo').getAttribute('aria-pressed'))) === 'false', 'the Turbo button did not switch Turbo off');
+      }
     }
 
     // ---- 2. twelve paid spins, then one with the ante bet ----
@@ -807,15 +847,38 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       // the card must fit a tall phone or desktop (800 px or more) and, in two columns, any window 640 px or wider from 520 px tall
       const autoFits = (W >= 390 && H >= 800) || (W >= 640 && H >= 520);
       if (autoFits) check(d.over <= 0, `the Auto spins card scrolls by ${d.over} px at ${W} by ${H}`);
-      const n0 = (await rounds()).length;
+      let n0 = (await rounds()).length;
+      if (AUTO_CONTROL) await page.evaluate((sd) => window.__gdfSeed(sd), autoSeed);
       await page.evaluate(() => [...document.querySelectorAll('.modal.pm-modal .btn')].find((b) => b.textContent.trim() === 'Start').click());
       await page.waitForSelector('.gdf-tools .pm-status:not([hidden])', { timeout: 5000 });
       const st = await page.evaluate(() => { const s = document.querySelector('.gdf-tools .pm-status'), tag = s.querySelector('.tag'), stop = s.querySelector('.pm-stop'), r = stop.getBoundingClientRect(); return { tag: getComputedStyle(tag).backgroundColor, tagText: tag.textContent.trim(), stopW: Math.round(r.width), stopH: Math.round(r.height), stopBg: getComputedStyle(stop).backgroundImage, spin: document.querySelector('.gdf-spin').classList.contains('is-stop') }; });
       check(st.tag === 'rgb(255, 243, 107)', `the run's ${st.tagText} tag is ${st.tag}, not the sun-yellow tab`);
       check(/212, 42, 138/.test(st.stopBg) && st.stopH >= 44 && st.stopW >= 44, `the run's Stop is ${st.stopW} by ${st.stopH} px on ${st.stopBg.slice(0, 50)}, not a raspberry pill of 44 px or more`);
       check(st.spin, 'the SPIN button did not turn into STOP during the run');
-      await roundDone(n0 + 2, 120000);
-      await page.click('.gdf-tools .pm-stop');
+      // A run can end by its own rules before Stop is pressed: a win of 10 times the bet or a bonus feature ends it, and its rounds are
+      // not seeded, so now and then one of the first two does (seen 2026-12-13 on Boost: Stop was gone when the second round ended, and
+      // the click waited 30 s for it). That run is not this step's subject: another is started, up to three times. --auto-control
+      // gives the first run such a round on purpose, and passes only if the step says so and Stop then ends the second run.
+      let ownEnds = 0;
+      for (;;) {
+        const hidden = () => page.evaluate(() => document.querySelector('.gdf-tools .pm-status').hidden);
+        for (const until = Date.now() + 120000; (await rounds()).length < n0 + 2 && !(await hidden()) && Date.now() < until; ) await page.waitForTimeout(100);
+        if (!(await hidden()) && (await rounds()).length >= n0 + 2 && (await page.click('.gdf-tools .pm-stop', { timeout: 3000 }).then(() => true, () => false))) break;
+        if (AUTO_CONTROL) await page.evaluate(() => window.__gdfUnseed());
+        await page.waitForFunction(() => document.querySelector('.gdf-tools .pm-status').hidden && !document.querySelector('.gdf-spin').disabled && !document.querySelector('.gdf-tools .pm-auto').disabled, null, { timeout: 180000 });
+        const why = await page.evaluate(() => document.querySelector('.gdf-tools .pm-note')?.textContent ?? '');
+        if (++ownEnds >= 3) throw new Error(`three Auto runs in a row ended before Stop could be pressed ("${why}")`);
+        console.log(`auto spins: a run ended on its own before Stop ("${why}"); starting another`);
+        n0 = (await rounds()).length;
+        await page.click('.gdf-tools .pm-auto');
+        await page.waitForSelector('.modal.pm-modal', { timeout: 5000 });
+        await page.evaluate(() => [...document.querySelectorAll('.modal.pm-modal .btn')].find((b) => b.textContent.trim() === 'Start').click());
+        await page.waitForSelector('.gdf-tools .pm-status:not([hidden])', { timeout: 5000 });
+      }
+      if (AUTO_CONTROL) {
+        check(ownEnds === 1, `control: the first Auto run was given a round that ends it, and ${ownEnds} run(s) ended on their own`);
+        if (ownEnds === 1) console.log('control: the first Auto run ended on its own round, the step started another and Stop ended that one');
+      }
       await page.waitForFunction(() => document.querySelector('.gdf-tools .pm-status').hidden && !document.querySelector('.gdf-spin').disabled && !document.querySelector('.gdf-spin').classList.contains('is-stop'), null, { timeout: 120000 });
       const all = await rounds();
       check(all.length - n0 >= 2 && all.length - n0 < 10, `the Auto run played ${all.length - n0} rounds before Stop; 2 to 9 were expected`);
