@@ -106,10 +106,19 @@
 
 .gdf-tools .pm-tools { margin-top: 0; gap: 6px; }
 .gdf-tools .pm-row { gap: 6px; }
-.gdf-tools .pm-btn { min-height: 44px; padding: 6px 14px; font-family: var(--body, system-ui, sans-serif); }
+/* Turbo and Auto spins are the site's play controls (js/games/playmode.js, css/play.css: navy pills with gold lettering). Inside this
+   stage they are candy pills: grape with a white rim, and sun yellow while Turbo is on. */
+.gdf-tools .pm-btn { min-height: 44px; padding: 6px 14px; border: 2px solid #fff; background: linear-gradient(180deg, var(--gf-grape), var(--gf-grape-deep)); color: #fff; font-family: inherit; font-weight: 400; font-size: 15px; letter-spacing: 0.04em; text-shadow: 0 1px 0 rgba(40, 0, 70, 0.7); box-shadow: 0 3px 0 #3a1278, 0 7px 12px rgba(40, 0, 60, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.35); }
+.gdf-tools .pm-btn.on { border-color: #fff; background: linear-gradient(180deg, #fff36b, #ffb52e); color: var(--gf-ink); text-shadow: none; box-shadow: 0 3px 0 #b3620a, 0 0 14px rgba(255, 243, 107, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.7); }
+.gdf-tools .pm-btn:active:not(:disabled) { box-shadow: 0 1px 0 #3a1278; }
+.gdf-tools .pm-btn:focus-visible, .gdf-tools .pm-stop:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
 .gdf-tools .pm-note { font-family: var(--body, system-ui, sans-serif); color: #fff; text-shadow: 0 1px 2px rgba(30, 0, 50, 0.9); }
 .gdf-tools .pm-note:empty { display: none; }
-.gdf-tools .pm-status { font-family: var(--body, system-ui, sans-serif); background: rgba(30, 4, 50, 0.82); }
+/* a run in progress: a grape panel with a white rim, AUTO on a sun-yellow tab, and a raspberry Stop like the SPIN button */
+.gdf-tools .pm-status { border: 2px solid rgba(255, 255, 255, 0.9); background: linear-gradient(180deg, rgba(90, 31, 168, 0.96), rgba(48, 12, 104, 0.96)); box-shadow: 0 4px 0 rgba(40, 0, 70, 0.55); font-family: var(--body, system-ui, sans-serif); color: #fff; }
+.gdf-tools .pm-status .tag { padding: 1px 10px 2px; border-radius: 99px; background: var(--gf-sun); color: var(--gf-ink); font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; letter-spacing: 0.08em; text-shadow: none; }
+.gdf-tools .pm-time { color: #e6d6ff; }
+.gdf-tools .pm-stop { min-height: 44px; min-width: 64px; border: 2px solid #fff; background: linear-gradient(180deg, var(--gf-rasp), var(--gf-rasp-deep)); box-shadow: 0 3px 0 var(--gf-rasp-shadow); font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; letter-spacing: 0.04em; }
 
 /* ---------- the middle: the banner, the framed grid, the status line ---------- */
 .gdf-main { grid-area: main; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
@@ -355,6 +364,62 @@
 .modal.gdf-modal .btn-subtle:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 rgba(26, 0, 58, 0.55); }
 .modal.gdf-modal .btn:hover:not(:disabled) { filter: brightness(1.08); }
 .modal.gdf-modal .btn:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
+/* The Auto spins dialog while this game is open: the same candy card. The dialog is the site's (js/games/playmode.js, .pm-modal), so
+   it is reached from the body, as Gem Rush's is (css/scene.css). Its choices are pills, sun yellow when chosen. */
+body:has(.game.gumdropfalls) .modal-backdrop:has(> .pm-modal) { background: radial-gradient(circle at 50% 44%, rgba(70, 14, 100, 0.74), rgba(18, 0, 36, 0.92)); }
+body:has(.game.gumdropfalls) .modal.pm-modal {
+  --gf-rasp: #d42a8a; --gf-rasp-deep: #8a0c58; --gf-rasp-shadow: #5a0a44; --gf-ink: #3b0a4f; --gf-sun: #fff36b; --gf-grape: #8a3be0; --gf-grape-deep: #5a1fa8;
+  width: min(480px, 100%);
+  padding: 20px 22px 24px;
+  border: 5px solid #fff;
+  border-radius: 30px;
+  background: linear-gradient(180deg, var(--gf-grape), var(--gf-grape-deep));
+  box-shadow: 0 8px 0 #3a1278, 0 26px 60px rgba(0, 0, 0, 0.6), inset 0 3px 0 rgba(255, 255, 255, 0.45);
+  color: #fff;
+  animation: gdf-card-in 0.34s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+body:has(.game.gumdropfalls) .modal.pm-modal > h2 { margin: 0 0 10px; background: none; color: #fff; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; font-size: 32px; line-height: 1.05; letter-spacing: 0.03em; text-align: center; text-transform: uppercase; -webkit-text-stroke: 7px var(--gf-ink); paint-order: stroke fill; text-shadow: 0 4px 0 #23043a; }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { gap: 12px; }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-label { color: #fff0f8; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; font-size: 14px; letter-spacing: 0.08em; text-shadow: 0 2px 0 rgba(40, 0, 70, 0.8); }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { flex: 1 1 auto; min-height: 44px; padding: 6px 12px; border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 99px; background: rgba(26, 0, 58, 0.5); color: #fff; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; font-size: 17px; letter-spacing: 0.02em; box-shadow: 0 3px 0 rgba(26, 0, 58, 0.55); }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt:hover { background: rgba(60, 20, 110, 0.7); }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt[aria-pressed='true'] { border-color: #fff; background: linear-gradient(180deg, #fff36b, #ffb52e); color: var(--gf-ink); box-shadow: 0 3px 0 #b3620a, inset 0 2px 0 rgba(255, 255, 255, 0.7); }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt:focus-visible, body:has(.game.gumdropfalls) .modal.pm-modal .btn:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-check { min-height: 44px; font-family: var(--body, system-ui, sans-serif); font-weight: 700; }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-check input { width: 22px; height: 22px; accent-color: #ffb52e; }
+body:has(.game.gumdropfalls) .modal.pm-modal .honest { padding: 9px 14px; border-left: 0; border-radius: 14px; background: rgba(26, 0, 58, 0.5); color: #ffeeb0; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+body:has(.game.gumdropfalls) .modal.pm-modal p.muted { color: #f1e4ff; font-weight: 600; }
+body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { justify-content: center; gap: 12px; margin-top: 18px; }
+body:has(.game.gumdropfalls) .modal.pm-modal .btn { min-height: 52px; padding: 8px 26px; border: 3px solid #fff; border-radius: 99px; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; font-size: 20px; letter-spacing: 0.03em; text-shadow: none; }
+body:has(.game.gumdropfalls) .modal.pm-modal .btn-primary { min-width: 150px; background: linear-gradient(180deg, #fff36b, #ffb52e); color: var(--gf-ink); box-shadow: 0 5px 0 #b3620a, 0 12px 18px rgba(20, 0, 40, 0.45), inset 0 3px 0 rgba(255, 255, 255, 0.7); }
+body:has(.game.gumdropfalls) .modal.pm-modal .btn-primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #b3620a, inset 0 3px 0 rgba(255, 255, 255, 0.7); }
+body:has(.game.gumdropfalls) .modal.pm-modal .btn-subtle { background: rgba(26, 0, 58, 0.45); color: #fff; box-shadow: 0 5px 0 rgba(26, 0, 58, 0.55); }
+body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter: brightness(1.08); }
+/* On a phone the four loss limits share one row, so the whole card fits a 390 by 844 screen without scrolling. */
+@media (max-width: 480px) {
+  body:has(.game.gumdropfalls) .modal.pm-modal { padding: 16px 14px 20px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal > h2 { font-size: 27px; -webkit-text-stroke-width: 6px; margin-bottom: 6px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { gap: 10px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { min-width: 52px; padding: 6px 8px; font-size: 16px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opts { gap: 6px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { margin-top: 14px; }
+}
+@media (max-width: 380px) {
+  body:has(.game.gumdropfalls) .modal.pm-modal { padding: 14px 12px 18px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { min-width: 44px; padding: 6px 6px; font-size: 15px; letter-spacing: 0; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { flex-wrap: nowrap; gap: 8px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .btn { padding: 8px 16px; font-size: 18px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .btn-primary { flex: 1 1 auto; min-width: 0; }
+}
+/* a phone held sideways: the choices sit two to a row, which halves the scroll */
+@media (max-height: 480px) and (min-width: 640px) {
+  body:has(.game.gumdropfalls) .modal.pm-modal { width: min(760px, 100%); max-width: 760px; padding: 12px 20px 16px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal > h2 { font-size: 24px; -webkit-text-stroke-width: 5px; margin-bottom: 4px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { grid-template-columns: 1fr 1fr; gap: 8px 18px; align-items: start; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-check { align-self: center; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { min-width: 52px; padding: 6px 8px; font-size: 16px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { margin-top: 10px; }
+}
 /* The balance does not cover the price: the lollipops lose their color and the price turns pale, so the card reads "out of reach" */
 .gdf-buy-body.short .gdf-buy-lollies { filter: saturate(0.2) brightness(0.86); }
 .gdf-buy-body.short .gdf-buy-cost strong { color: #ffc2dd; }
@@ -556,6 +621,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gdf-sym.win, .gdf-sym.lolly-win, .gdf-sym.lolly-flip img, .gdf-lollipop.landed img, .gdf-bomb.landed img, .gdf-tip.in, .gdf-big-glow, .gdf-log-row, .gdf-spins, .gdf-card, .gdf-plaque, .gdf-big-word, .gdf-big-letter, .gdf-spins-n.tick, .gdf-banner-win.bump .gdf-banner-mult, .gdf-banner-win.multiplied .gdf-banner-amount, .gdf-big-amount.done, .modal.gdf-modal, .gdf-buy-lolly, .gdf-step.nudge, .gdf-opt.nudge { animation: none; }
+  body:has(.game.gumdropfalls) .modal.pm-modal { animation: none; }
   .gdf-sym.win { filter: brightness(1.4) drop-shadow(0 0 8px #fff); }
   .gdf-big-star.in { animation: none; opacity: 1; scale: 1; }
   .gdf-bomb.boom img { animation: none; opacity: 0; }

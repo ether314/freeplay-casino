@@ -148,6 +148,17 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
   );
   const fx = createFx(fxCanvas, stage);
   controls.attach(stage);
+  // The bet, the ante and the buy button are locked during an Auto run. A run ends inside the play controls, which mark the stage
+  // (.auto-on) but do not call back, so the stage's class is watched and these controls are repainted when a run starts or ends.
+  // Without this they stayed locked after a run until the next spin by hand.
+  let wasAuto = false;
+  const autoWatch = new MutationObserver(() => {
+    const on = controls.isAuto();
+    if (on === wasAuto) return;
+    wasAuto = on;
+    paint();
+  });
+  autoWatch.observe(stage, { attributes: true, attributeFilter: ['class'] });
 
   const syncBalance = () => countUp(balEl, store.getState().balance, 400);
   syncBalance();
@@ -966,6 +977,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       for (const t of timers) clearTimeout(t);
       timers.clear();
       clearInterval(tipTimer);
+      autoWatch.disconnect();
       controls.destroy();
       unsubBalance();
       fx.destroy();

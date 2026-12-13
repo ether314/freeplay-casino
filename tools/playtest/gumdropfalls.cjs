@@ -2,6 +2,9 @@
 //   1. A bought free-spins round with a fixed seed: the amount the screen pays must equal the amount the rules (gumdropfalls-math.js)
 //      pay for the same seed, and the free-spins counter, the start card, a bomb's multiplier and the win screen must all have shown.
 //   2. Twelve paid spins and one ante spin: every round's balance change is its pay minus its stake, and the WIN field shows the pay.
+//      Between them, Auto spins: the site's Turbo and Auto controls and the Auto spins dialog wear the game's candy style, the card fits
+//      a 390 by 844 screen without scrolling with every control 44 px or more, a short run's rounds add up and end on Stop, and the
+//      bet, ante and buy controls are free again afterwards.
 //   3. A balance under the stake (B1.50 against a B5.00 bet): the status line names the cost, the balance and the bet that fits, the
 //      minus button is pointed out, and nothing is played.
 //   Before the bought round it opens the Buy card at the opening bet, which the opening balance cannot cover (the card must offer the bet
@@ -386,6 +389,50 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     };
     let paid = 0, wins = 0;
     for (let i = 0; i < 12; i++) { const r = await spinOnce(MIN_BET); paid += r.total; if (r.total > 0) wins++; }
+    // ---- 2b. Auto spins: the site's controls wear the game's candy style, the card fits a phone, and a short run's rounds add up ----
+    {
+      await page.waitForFunction(() => !document.querySelector('.gdf-spin').disabled, null, { timeout: 20000 });
+      const failsBefore = fails.length;
+      const pill = await page.evaluate(() => { const b = document.querySelector('.gdf-tools .pm-auto'), cs = getComputedStyle(b); return { font: cs.fontFamily, border: cs.borderTopColor, h: Math.round(b.getBoundingClientRect().height) }; });
+      check(/Lilita/.test(pill.font) && pill.border === 'rgb(255, 255, 255)', `the Auto spins button is not a candy pill (font ${pill.font}, border ${pill.border})`);
+      check(pill.h >= 44, `the Auto spins button is ${pill.h} px tall`);
+      await page.click('.gdf-tools .pm-auto');
+      await page.waitForSelector('.modal.pm-modal', { timeout: 5000 });
+      await page.waitForFunction(() => document.querySelector('.modal.pm-modal').getAnimations({ subtree: true }).every((x) => x.playState !== 'running'), null, { timeout: 5000 });
+      const d = await page.evaluate(() => {
+        const m = document.querySelector('.modal.pm-modal'), cs = getComputedStyle(m), box = m.getBoundingClientRect();
+        const ctl = [...m.querySelectorAll('button')].map((b) => { const r = b.getBoundingClientRect(); return { t: b.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height), out: r.left < box.left - 0.5 || r.right > box.right + 0.5 }; });
+        const bg = (el) => getComputedStyle(el).backgroundImage;
+        return { border: cs.borderTopColor, radius: cs.borderTopLeftRadius, bg: cs.backgroundImage, title: getComputedStyle(m.querySelector('h2')).fontFamily, over: m.scrollHeight - m.clientHeight, ctl,
+          on: bg(m.querySelector('.pm-opt[aria-pressed="true"]')), off: bg(m.querySelector('.pm-opt[aria-pressed="false"]')), start: bg([...m.querySelectorAll('.btn')].find((b) => b.textContent.trim() === 'Start')) };
+      });
+      check(d.border === 'rgb(255, 255, 255)' && d.radius === '30px' && /138, 59, 224/.test(d.bg), `the Auto spins dialog is not the candy card (border ${d.border}, radius ${d.radius}, background ${d.bg.slice(0, 60)})`);
+      check(/Lilita/.test(d.title), `the Auto spins title is set in ${d.title}`);
+      check(/255, 243, 107/.test(d.on) && !/255, 243, 107/.test(d.off), 'the chosen Auto spins option is not the sun-yellow pill, or an unchosen one is');
+      check(/255, 243, 107/.test(d.start), 'Start is not the sun-yellow button');
+      for (const c of d.ctl) { check(c.h >= 44 && c.w >= 44, `Auto spins: "${c.t}" is ${c.w} by ${c.h} px`); check(!c.out, `Auto spins: "${c.t}" runs out of the card`); }
+      if (W >= 390 && H >= 800) check(d.over <= 0, `the Auto spins card scrolls by ${d.over} px at ${W} by ${H}`);
+      const n0 = (await rounds()).length;
+      await page.evaluate(() => [...document.querySelectorAll('.modal.pm-modal .btn')].find((b) => b.textContent.trim() === 'Start').click());
+      await page.waitForSelector('.gdf-tools .pm-status:not([hidden])', { timeout: 5000 });
+      const st = await page.evaluate(() => { const s = document.querySelector('.gdf-tools .pm-status'), tag = s.querySelector('.tag'), stop = s.querySelector('.pm-stop'), r = stop.getBoundingClientRect(); return { tag: getComputedStyle(tag).backgroundColor, tagText: tag.textContent.trim(), stopW: Math.round(r.width), stopH: Math.round(r.height), stopBg: getComputedStyle(stop).backgroundImage, spin: document.querySelector('.gdf-spin').classList.contains('is-stop') }; });
+      check(st.tag === 'rgb(255, 243, 107)', `the run's ${st.tagText} tag is ${st.tag}, not the sun-yellow tab`);
+      check(/212, 42, 138/.test(st.stopBg) && st.stopH >= 44 && st.stopW >= 44, `the run's Stop is ${st.stopW} by ${st.stopH} px on ${st.stopBg.slice(0, 50)}, not a raspberry pill of 44 px or more`);
+      check(st.spin, 'the SPIN button did not turn into STOP during the run');
+      await roundDone(n0 + 2, 120000);
+      await page.click('.gdf-tools .pm-stop');
+      await page.waitForFunction(() => document.querySelector('.gdf-tools .pm-status').hidden && !document.querySelector('.gdf-spin').disabled && !document.querySelector('.gdf-spin').classList.contains('is-stop'), null, { timeout: 120000 });
+      const all = await rounds();
+      check(all.length - n0 >= 2 && all.length - n0 < 10, `the Auto run played ${all.length - n0} rounds before Stop; 2 to 9 were expected`);
+      for (let i = n0; i < all.length; i++) check(all[i].cost === MIN_BET && all[i].after === all[i].before - all[i].cost + all[i].total, `Auto round ${i - n0 + 1}: cost ${all[i].cost}, and the balance moved by ${all[i].after - all[i].before}, not ${all[i].total - all[i].cost}`);
+      await page.waitForTimeout(700);
+      check((await rounds()).length === all.length, 'a round played after Stop');
+      // the bet, the ante and the buy button are locked during a run, and free again once it ends
+      const locked = await page.evaluate(() => ['.gdf-ante', '.gdf-buy', '.gdf-step[aria-label="Raise bet"]'].filter((q) => document.querySelector(q).disabled));
+      if (!check(!locked.length, `after the Auto run ended these stayed locked: ${locked.join(', ')}`)) throw new Error(fails[fails.length - 1]);
+      n = all.length;
+      if (fails.length === failsBefore) console.log(`auto spins: candy card${W >= 390 && H >= 800 ? `, fits ${W} by ${H} without scrolling` : ''}, every control 44 px or more; a run of ${all.length - n0} rounds added up, Stop ended it and the bet controls came free`);
+    }
     await page.click('.gdf-ante');
     check(await page.evaluate(() => document.querySelector('.gdf-ante').getAttribute('aria-pressed') === 'true' && document.querySelector('.gdf-buy').disabled), 'the ante bet did not switch on, or the buy button stayed enabled with it on');
     check((await page.evaluate(() => document.querySelector('.gdf-bet-val').textContent)) === money(MIN_BET * 1.25), 'the bet field does not show 1.25 times the bet with the ante on');

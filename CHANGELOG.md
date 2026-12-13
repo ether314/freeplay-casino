@@ -22,6 +22,8 @@
 - When your balance does not cover the free spins at the current bet, the Buy card now says so ("₿500.00 · You have ₿100.00") and offers "Set bet to ₿1.00", the highest bet whose free spins you can afford. It used to offer the purchase and then fail.
 - When your balance does not cover a spin, the line under the grid now says what the spin costs, what you have and which bet fits ("A spin costs ₿5.00 and you have ₿1.50. Lower the bet to ₿1.00."), and the minus button glows. It used to be a brief toast.
 - The grid's panel is a brighter blue-violet that warms to pink at the foot, so the sweets stand out more. It was a duskier purple.
+- Turbo and Auto spins are candy buttons now (Turbo glows yellow when on), and the Auto spins dialog is the same grape candy card as Buy free spins, with pill choices and a yellow Start. On a phone the card fits the screen without scrolling. A run shows a candy panel with a larger Stop button.
+- Fixed: after an Auto spins run ended, the bet, the ante bet and Buy free spins stayed locked until you spun once by hand. They unlock as soon as the run ends.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 
