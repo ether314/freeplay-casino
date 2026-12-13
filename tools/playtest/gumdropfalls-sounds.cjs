@@ -1,0 +1,322 @@
+// Gumdrop Falls' sound effects, read as waveforms. Nobody can listen in a headless session, so this records what the sound engine
+// really sends to the speakers for each of the game's fifteen effects (every value of an effect's argument: the column, the cascade,
+// the bomb's size ...) and checks what a waveform can prove:
+//   - it is audible (peak 0.02 or more) and does not clip (peak 0.98 or less);
+//   - it ends cleanly: the level in the last 5 ms before silence is 0.03 or less (a sound cut off while still loud ends in a click);
+//   - it carries no DC offset (mean within 0.01 of zero);
+//   - it has no tick: no single sample standing five times above its neighbours. js/audio.js let a noise burst sound for one sample
+//     at full gain before its envelope began, about one play in three, which this check found on 2026-12-13;
+//   - where the design says "a step higher each time" (a column further right, a later cascade, a bigger bomb, the next lollipop,
+//     the next star), the sound's pitch rises with the argument. For one tuned note (a bell) the pitch is its strongest note, the
+//     tallest peak of its spectrum between 300 Hz and 5 kHz; for a sweep or a run of notes (the plop, the pops, the marimba run)
+//     it is the centroid of its spectrum between 100 Hz and 4 kHz.
+//   - it is the same sound whenever it is played. A set of the effects is recorded again about 9, 33 and 129 seconds after the audio
+//     started (and compared with each other and with the main recording): peak within 5%, length within 0.15 s. js/audio.js worked
+//     out one moment of a note's envelope as two sums that could differ by a rounding step, and for some start times the note then
+//     held its peak and was cut off instead of fading: every marimba note from 8 to 16 s and from 128 to 256 s after the audio
+//     started, every bell from 32 to 64 s (found 2026-12-13, when the win chime read twice as loud in its first seconds);
+// It cannot say whether a sound is pleasant: that stays a person's check (REVIEW.md).
+// Serves the repo on a free port for the run only. About two and a half minutes (the last set waits for the audio's 129th second).
+// Usage: node tools/playtest/gumdropfalls-sounds.cjs [--wav DIR] [--only gfpop,gfwin] [--control]
+//   --wav DIR   also writes each recording as a 16-bit WAV file into DIR (for a spectrogram)
+//   --only a,b  checks only the named effects (and skips the three moments, which need the whole run's length)
+//   --control   cuts one effect off while it is loud and passes only if the check reports the click
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
+const arg = (name, def) => { const i = process.argv.indexOf('--' + name); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : def; };
+const WAV = arg('wav', null), ONLY = arg('only', null), CONTROL = process.argv.includes('--control');
+const U = null; // an effect with no argument
+// each effect with the values of its argument, and, where its pitch must rise with the argument, what the argument is and which
+// measure reads the pitch ('note': the strongest note; 'sweep': the centroid)
+const SOUNDS = [
+  ['gfwhoosh', [U]],
+  ['gfdrop', [0, 1, 2, 3, 4, 5], 'a column further right', 'sweep'],
+  ['gflolly', [0, 1, 2, 3, 4, 5], 'the next lollipop', 'note'],
+  ['gfbombland', [U]],
+  ['gfwin', [0, 1, 2, 3, 4, 5, 6, 7], 'a later cascade', 'sweep'], // a run of five notes has no one strongest note: the centroid reads the whole run
+  ['gfpop', [0, 1, 2, 3, 4, 5, 6, 7], 'a later cascade', 'sweep'],
+  ['gfbomb', [0, 1, 2, 3, 4, 5, 6], 'a bigger bomb', 'note'],
+  ['gffly', [U]],
+  ['gfmult', [0, 1]],
+  ['gfscatter', [U]],
+  ['gftrigger', [U]],
+  ['gfretrigger', [U]],
+  ['gfbig', [0, 1, 2, 3]],
+  ['gfstar', [0, 1, 2], 'the next star', 'note'],
+  ['gftotal', [U]],
+].filter(([name]) => !ONLY || ONLY.split(',').includes(name));
+
+// The effects played again at set moments (seconds since the audio started), one in each of three spans in which the old envelope
+// lost a voice's fade: 8 to 16 (the marimba), 32 to 64 (bells and the plain tones) and 128 to 256 (the marimba again). The first
+// span is short, so only the first three are played in it.
+const MOMENTS = [8.2, 33, 129];
+const AGAIN = [['gfwin', 0], ['gfpop', 0], ['gfdrop', 0], ['gflolly', 0], ['gfbomb', 0], ['gfmult', 0], ['gfstar', 0], ['gfscatter', U]];
+
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+// Runs in the page before any script: whatever is connected to the speakers is also sent to a recorder, and Math.random is fixed
+// (the noise in some effects is random, as sfxlevels.cjs notes). The recorder is an audio worklet: it runs on the audio thread and
+// posts every block of 128 frames, so a busy page cannot drop one (a ScriptProcessor on the page's own thread did).
+const TAP = () => {
+  let seed = 12345;
+  Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  // every recording starts from the same point of the sequence, so two steps of one effect differ only by their argument: the pops'
+  // six bubbles start at random moments, and without this two takes of one step read up to 10 Hz apart, as much as a step is worth
+  window.__reseed = () => { seed = 12345; };
+  window.__rec = { on: false, left: [], right: [], rate: 0, ready: false };
+  const connect = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (dest, ...rest) {
+    const out = connect.call(this, dest, ...rest);
+    try {
+      if (dest instanceof AudioDestinationNode && !dest.context.__tap) {
+        const ctx = dest.context, src = this;
+        ctx.__tap = true;
+        const code = "registerProcessor('gdf-tap', class extends AudioWorkletProcessor { process(inputs) { const i = inputs[0]; const L = i && i[0] ? i[0].slice() : new Float32Array(128); const R = i && i[1] ? i[1].slice() : L.slice(); this.port.postMessage([L, R], [L.buffer, R.buffer]); return true; } });";
+        ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: 'application/javascript' }))).then(() => {
+          const tap = new AudioWorkletNode(ctx, 'gdf-tap', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 2, channelCountMode: 'explicit' }), mute = ctx.createGain();
+          mute.gain.value = 0;
+          tap.port.onmessage = (e) => { const R = window.__rec; if (!R.on) return; R.left.push(e.data[0]); R.right.push(e.data[1]); };
+          connect.call(src, tap); // the same signal the speakers get
+          connect.call(tap, mute); // a recorder only runs while it leads to the speakers; through a silent gain
+          connect.call(mute, ctx.destination);
+          window.__rec.rate = ctx.sampleRate;
+          window.__rec.ctx = ctx; // for its clock: the check plays some effects at set moments after the audio started
+          window.__rec.ready = true;
+        });
+      }
+    } catch (e) { /* the recorder is the test's; a failure here shows as "nothing recorded" */ }
+    return out;
+  };
+};
+
+// Runs in the page: plays one effect and returns what its waveform measures.
+const PLAY = async ({ name, value, wav, cutMs }) => {
+  const A = await import('/js/audio.js');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const R = window.__rec;
+  if (!window.__heard) { window.__heard = []; A.onSfx((n) => window.__heard.push(n)); }
+  window.__heard.length = 0;
+  R.left = []; R.right = []; R.on = true;
+  await wait(150);
+  window.__reseed();
+  if (value === null) A.sfx(name); else A.sfx(name, value);
+  const t0 = performance.now();
+  // until 400 ms of silence have followed some sound, or eight seconds
+  for (;;) {
+    await wait(100);
+    const el = performance.now() - t0;
+    if (cutMs && el >= cutMs) break; // the control: stop listening while the sound is still loud
+    if (el > 8000) break;
+    const blocks = R.left.length, need = Math.ceil((0.4 * R.rate) / 128);
+    if (el < 500 || blocks < need + 2) continue;
+    let quiet = true, heard = false;
+    for (let b = 0; b < blocks; b++) { const L = R.left[b]; for (let i = 0; i < L.length; i += 4) if (Math.abs(L[i]) > 0.001) { heard = true; if (b >= blocks - need) quiet = false; break; } }
+    if (heard && quiet) break;
+  }
+  R.on = false;
+  const n = R.left.length * 128, L = new Float32Array(n), Rt = new Float32Array(n);
+  R.left.forEach((c, i) => L.set(c, i * 128)); R.right.forEach((c, i) => Rt.set(c, i * 128));
+  const rate = R.rate;
+  let peak = 0, first = -1, last = -1;
+  for (let i = 0; i < n; i++) { const a = Math.max(Math.abs(L[i]), Math.abs(Rt[i])); if (a > peak) peak = a; if (a > 0.001) { if (first < 0) first = i; last = i; } }
+  if (first < 0) return { name, value, silent: true, rate };
+  let sum = 0, sq = 0;
+  for (let i = first; i <= last; i++) { const x = (L[i] + Rt[i]) / 2; sum += x; sq += x * x; }
+  const len = last - first + 1;
+  // the level in the 5 ms before the last audible sample: small after a decay, large when a sound is cut off
+  let tail = 0;
+  for (let i = Math.max(first, last - Math.round(rate * 0.005)); i <= last; i++) tail = Math.max(tail, Math.abs(L[i]), Math.abs(Rt[i]));
+  // a tick: one sample that stands five times above its four neighbours on each side (a source heard for a sample before its
+  // envelope starts makes one; nothing in a tone or in filtered noise does)
+  let ticks = 0, tick = 0;
+  for (let i = first; i <= last; i++) {
+    const a = Math.max(Math.abs(L[i]), Math.abs(Rt[i]));
+    if (a < 0.02) continue;
+    let near = 0.002;
+    for (let k = -4; k <= 4; k++) { const j = i + k; if (k && j >= 0 && j < n) near = Math.max(near, Math.abs(L[j]), Math.abs(Rt[j])); }
+    if (a > 5 * near) { ticks++; tick = Math.max(tick, a); }
+  }
+  // still sounding where the recording stops
+  const open = last >= n - 2;
+  // the spectrum: Hann windows of 4096 samples over the sound, magnitudes summed
+  const N = 4096, mag = new Float64Array(N / 2), re = new Float64Array(N), im = new Float64Array(N);
+  const fft = () => {
+    for (let i = 1, j = 0; i < N; i++) { let bit = N >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let size = 2; size <= N; size <<= 1) {
+      const ang = (-2 * Math.PI) / size, wr = Math.cos(ang), wi = Math.sin(ang);
+      for (let s = 0; s < N; s += size) {
+        let cr = 1, ci = 0;
+        for (let k = 0; k < size / 2; k++) {
+          const a = s + k, b = a + size / 2, tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
+          re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+          const ncr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = ncr;
+        }
+      }
+    }
+  };
+  for (let s = first; s < last; s += N / 2) {
+    for (let i = 0; i < N; i++) { const k = s + i; re[i] = k <= last && k < n ? ((L[k] + Rt[k]) / 2) * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (N - 1))) : 0; im[i] = 0; }
+    fft();
+    for (let i = 0; i < N / 2; i++) mag[i] += Math.hypot(re[i], im[i]);
+  }
+  let num = 0, den = 0, numAll = 0, denAll = 0, top = 0, note = 0;
+  for (let i = 1; i < N / 2; i++) {
+    const f = (i * rate) / N;
+    numAll += f * mag[i]; denAll += mag[i];
+    if (f >= 100 && f <= 4000) { num += f * mag[i]; den += mag[i]; }
+    if (f >= 300 && f <= 5000 && mag[i] > top) { top = mag[i]; note = f; }
+  }
+  const out = { name, value, rate, seconds: +(len / rate).toFixed(3), peak: +peak.toFixed(3), rms: +Math.sqrt(sq / len).toFixed(4), dc: +(sum / len).toFixed(4), tail: +tail.toFixed(4), ticks, tick: +tick.toFixed(3), open, sweep: Math.round(num / (den || 1)), note: Math.round(note), bright: Math.round(numAll / (denAll || 1)), others: (window.__heard || []).filter((x) => x !== name) };
+  if (wav) {
+    // 16-bit stereo, from 50 ms before the sound to its end
+    const a = Math.max(0, first - Math.round(rate * 0.05)), b = last + 1, frames = b - a, buf = new DataView(new ArrayBuffer(44 + frames * 4));
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) buf.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, 'RIFF'); buf.setUint32(4, 36 + frames * 4, true); str(8, 'WAVEfmt '); buf.setUint32(16, 16, true); buf.setUint16(20, 1, true); buf.setUint16(22, 2, true);
+    buf.setUint32(24, rate, true); buf.setUint32(28, rate * 4, true); buf.setUint16(32, 4, true); buf.setUint16(34, 16, true); str(36, 'data'); buf.setUint32(40, frames * 4, true);
+    for (let i = 0; i < frames; i++) { buf.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[a + i])) * 32767, true); buf.setInt16(46 + i * 4, Math.max(-1, Math.min(1, Rt[a + i])) * 32767, true); }
+    let bin = ''; const bytes = new Uint8Array(buf.buffer);
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    out.wav = btoa(bin);
+  }
+  return out;
+};
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const fails = [], errors = [];
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await page.addInitScript(TAP);
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(base + '#/lobby', { waitUntil: 'load' });
+    await page.waitForTimeout(800);
+    // the one switch turns music and effects on together, so the music is switched off after it, and its last notes are left to end
+    const quiet = await page.evaluate(async () => {
+      const A = await import('/js/audio.js'), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      await A.setSoundOn(true);
+      await wait(300);
+      await A.setMusic(false);
+      const R = window.__rec;
+      for (let i = 0; i < 40 && !R.ready; i++) await wait(100);
+      if (!R.ready) return { ok: false, state: 'the recorder did not start' };
+      for (let tries = 0; tries < 12; tries++) {
+        await wait(500);
+        R.left = []; R.on = true;
+        await wait(400);
+        R.on = false;
+        let peak = 0;
+        for (const c of R.left) for (let i = 0; i < c.length; i++) peak = Math.max(peak, Math.abs(c[i]));
+        if (R.left.length && peak < 0.001) return { ok: true, state: A.getState() };
+      }
+      return { ok: false, state: A.getState() };
+    });
+    if (!quiet.ok) throw new Error('the engine was not silent with the music off: ' + JSON.stringify(quiet.state));
+    if (WAV) fs.mkdirSync(WAV, { recursive: true });
+    if (CONTROL) {
+      // the closing cadence holds its last chord for over a second: the recording stops 0.9 s in, so it ends while loud
+      const m = await page.evaluate(PLAY, { name: 'gftotal', value: null, wav: false, cutMs: 900 });
+      const seen = !m.silent && (m.tail > 0.03 || m.open);
+      console.log(`control: gftotal stopped 0.9 s in ends at level ${m.tail}${m.open ? ', still sounding where the recording stops' : ''}: ${seen ? 'reported' : 'NOT reported'}`);
+      if (!seen) process.exitCode = 1;
+      return;
+    }
+    console.log('effect          seconds   peak    rms     end     note   sweep  bright');
+    let count = 0;
+    const intruders = new Set();
+    const clock = () => page.evaluate(() => window.__rec.ctx.currentTime);
+    const labelOf = (name, value) => (value === null ? name : `${name}(${value})`);
+    // a recording that another of the page's sounds fell into is taken again (up to three times)
+    const record = async (name, value, wav) => {
+      let m;
+      for (let tries = 0; tries < 3; tries++) {
+        await page.waitForTimeout(250); // silence between effects
+        const at = await clock();
+        m = await page.evaluate(PLAY, { name, value, wav });
+        m.at = at;
+        if (m.silent || !m.others.length) break;
+        m.others.forEach((x) => intruders.add(x));
+        await page.waitForTimeout(2500);
+      }
+      if (!m.silent && m.others.length) fails.push(`${labelOf(name, value)}: another sound (${m.others.join(', ')}) played during each of three recordings`);
+      return m;
+    };
+    // the same effects again at each moment; a moment the run has already passed is played at once
+    const heard = {}; // label -> [{ at, peak, seconds }]
+    const moments = [];
+    const again = async (k) => {
+      const now = await clock();
+      if (now < MOMENTS[k]) await page.waitForTimeout((MOMENTS[k] - now) * 1000 + 30);
+      const from = await clock();
+      for (const [name, value] of k === 0 ? AGAIN.slice(0, 3) : AGAIN) {
+        const m = await record(name, value, false);
+        count++;
+        if (m.silent) { fails.push(`${labelOf(name, value)}: nothing was recorded ${Math.round(m.at)} s in`); continue; }
+        (heard[labelOf(name, value)] ||= []).push({ at: m.at, peak: m.peak, seconds: m.seconds });
+      }
+      moments.push(`${from.toFixed(1)} to ${(await clock()).toFixed(1)}`);
+    };
+    const MOMENTS_ON = !ONLY;
+    let next = 0;
+    if (MOMENTS_ON) { await again(0); next = 1; }
+    for (const [name, values, rising, measure] of SOUNDS) {
+      const got = [];
+      for (const value of values) {
+        if (MOMENTS_ON && next < MOMENTS.length && (await clock()) >= MOMENTS[next]) await again(next++);
+        const m = await record(name, value, !!WAV);
+        const label = labelOf(name, value);
+        if (!m.silent && AGAIN.some(([n, v]) => n === name && v === value)) (heard[label] ||= []).push({ at: m.at, peak: m.peak, seconds: m.seconds });
+        if (!m.silent) m.pitch = measure === 'note' ? m.note : m.sweep;
+        count++;
+        if (m.silent) { fails.push(`${label}: nothing was recorded`); continue; }
+        if (WAV && m.wav) fs.writeFileSync(path.join(WAV, `${name}${value === null ? '' : '-' + value}.wav`), Buffer.from(m.wav, 'base64'));
+        got.push(m);
+        console.log(`${label.padEnd(15)} ${String(m.seconds).padStart(6)}  ${String(m.peak).padStart(6)}  ${String(m.rms).padStart(6)}  ${String(m.tail).padStart(6)}  ${String(m.note).padStart(6)}  ${String(m.sweep).padStart(6)}  ${String(m.bright).padStart(6)}`);
+        if (m.peak < 0.02) fails.push(`${label}: too quiet to hear (peak ${m.peak})`);
+        if (m.peak > 0.98) fails.push(`${label}: clips (peak ${m.peak})`);
+        if (m.open) fails.push(`${label}: still sounding after eight seconds`);
+        else if (m.tail > 0.03) fails.push(`${label}: cut off while loud, which clicks (level ${m.tail} in its last 5 ms)`);
+        if (Math.abs(m.dc) > 0.01) fails.push(`${label}: a DC offset of ${m.dc}`);
+        if (m.ticks) fails.push(`${label}: ${m.ticks} tick(s), the largest ${m.tick} (one sample standing alone above its neighbours)`);
+      }
+      if (rising && got.length === values.length) {
+        const down = [];
+        for (let i = 1; i < got.length; i++) if (got[i].pitch <= got[i - 1].pitch) down.push(`${values[i - 1]} to ${values[i]} (${got[i - 1].pitch} to ${got[i].pitch} Hz)`);
+        if (down.length) fails.push(`${name}: the pitch does not rise for ${rising}: ${down.join(', ')}`);
+        else console.log(`  ${name}: higher for ${rising}, ${got[0].pitch} to ${got[got.length - 1].pitch} Hz in ${got.length} steps`);
+      }
+    }
+    if (MOMENTS_ON) {
+      while (next < MOMENTS.length) await again(next++);
+      // each effect's takes against its quietest: a note that lost its fade is louder and longer
+      const off = [];
+      for (const [label, takes] of Object.entries(heard)) {
+        const base = takes.reduce((a, b) => (b.peak < a.peak ? b : a));
+        for (const t of takes) if (t.peak > base.peak * 1.05 || Math.abs(t.seconds - base.seconds) > 0.15) off.push(`${label} ${Math.round(t.at)} s in: peak ${t.peak}, ${t.seconds} s (${Math.round(base.at)} s in: peak ${base.peak}, ${base.seconds} s)`);
+      }
+      const spans = [[8, 16], [32, 64], [128, 256]].map(([lo, hi]) => Object.values(heard).flat().filter((t) => t.at >= lo && t.at < hi).length);
+      if (spans.some((n) => !n)) fails.push(`the moments: no effect was played in one of the three spans (8 to 16, 32 to 64, 128 to 256 s in: ${spans.join(', ')} takes), so the check did not run`);
+      if (off.length) fails.push(`${off.length} take(s) differ with the moment they were played: ${off.join('; ')}`);
+      else console.log(`  the same whenever played: ${Object.keys(heard).length} effects, ${Object.values(heard).flat().length} takes, again at ${moments.join(', ')} s after the audio started (${spans.join(', ')} takes in the three spans)`);
+    } else console.log('  (--only: the three moments were not played)');
+    if (intruders.size) console.log(`  (recordings taken again because the page played ${[...intruders].join(', ')} meanwhile)`);
+    if (errors.length) fails.push('page errors: ' + errors.join(' | '));
+    if (fails.length) { console.log('FAIL'); fails.forEach((f) => console.log('  ' + f)); process.exitCode = 1; }
+    else console.log(`gumdropfalls sounds: ok (${count} recordings of ${SOUNDS.length} effects: audible, no clipping, no ticks, clean endings, no DC offset, pitch rising where the design says so${MOMENTS_ON ? ', the same whenever played' : ''})`);
+  } catch (e) {
+    console.log('FATAL ' + e.message);
+    process.exitCode = 1;
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});

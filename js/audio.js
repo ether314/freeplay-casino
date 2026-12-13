@@ -123,11 +123,18 @@ function ensure() {
 // ---------------------------------------------------------------------------------------------
 function adsr(param, t, peak, a, d, s, hold, r) {
   const sus = Math.max(0.0001, peak * s);
-  const end = t + Math.max(a + d, hold);
+  // The decay's end is worked out once and the hold's end taken from it. They used to be two sums, t + Math.max(a + d, hold) and
+  // t + a + d, which are the same moment when the decay outlasts the hold but can differ by one rounding step. For some start times
+  // the hold's end then came first, the browser set the level there, and the decay had nothing left to do: the note stayed at its
+  // peak until then and was cut off, instead of fading. It depended on how long the audio had been running: every marimba note
+  // (a 0.002, d 0.3) from 8 to 16 seconds and from 128 to 256 seconds in, every bell (d 1.1) from 32 to 64 and from 256 to 512
+  // (found by tools/playtest/gumdropfalls-sounds.cjs, 2026-12-13).
+  const decayEnd = t + a + d;
+  const end = Math.max(decayEnd, t + hold);
   param.cancelScheduledValues(t);
   param.setValueAtTime(0.0001, t);
   param.linearRampToValueAtTime(peak, t + a);
-  param.exponentialRampToValueAtTime(sus, t + a + d);
+  param.exponentialRampToValueAtTime(sus, decayEnd);
   param.setValueAtTime(sus, end);
   param.exponentialRampToValueAtTime(0.0001, end + r);
   return end + r;
@@ -155,6 +162,7 @@ function tone(t, dur, bus, o) {
   if (slide) osc.frequency.exponentialRampToValueAtTime(slide, t + Math.max(0.02, dur));
   osc.detune.value = detune;
   const g = ctx.createGain();
+  g.gain.value = 0; // silent until the envelope starts: a gain is 1 until its first scheduled value, and the source can start a sample before it
   const stop = adsr(g.gain, t, gain, a, d, s, dur, r);
   if (lp) {
     const fl = ctx.createBiquadFilter();
@@ -178,6 +186,10 @@ function noise(t, dur, bus, { type = 'highpass', freq = 6000, q = 0.7, gain = 0.
   fl.frequency.setValueAtTime(freq, t);
   if (sweep) fl.frequency.exponentialRampToValueAtTime(sweep, t + dur);
   const g = ctx.createGain();
+  // silent until the envelope starts. A gain is 1 until its first scheduled value, and the noise could start a sample before it:
+  // one sample at full level, a tick up to three times the effect's own peak, on about one play in three
+  // (found by tools/playtest/gumdropfalls-sounds.cjs, 2026-12-13)
+  g.gain.value = 0;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.linearRampToValueAtTime(gain, t + a);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -241,6 +253,7 @@ const INST = {
     mg.gain.exponentialRampToValueAtTime(f * 0.25, t + 0.4);
     mod.connect(mg).connect(car.frequency);
     const g = ctx.createGain();
+    g.gain.value = 0; // silent until the envelope starts (see noise, below)
     const stop = adsr(g.gain, t, 0.2 * v, 0.004, 0.6, 0.22, dur, 0.4);
     car.connect(g);
     route(g, bus, 0.28, 0.1);
@@ -380,7 +393,7 @@ const TRACKS = {
   // a bouncy dice-and-coins tune: C major, marimba lead, plucked comping
   tumble: {
     title: 'Dice Hall',
-    gain: 0.75, // a full-loop mean reads about 0.37 at full gain, above the other loops (0.25 to 0.31)
+    gain: 0.95, // 0.75 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.189 to 0.195, on the guard's lower limit of 0.2; it now reads 0.238 and 0.249
     bpm: 112,
     swing: 0.14,
     bars: 8,
@@ -418,7 +431,7 @@ const TRACKS = {
   // a brisk loop for the rolls of two, three and six dice: D major, 120 bpm, vibes over a driving beat
   rally: {
     title: 'Dice Rally',
-    gain: 0.42, // a fresh page reads about 0.36 at 0.6 (Dice Hall reads about 0.26 there)
+    gain: 0.56, // 0.42 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.18 to 0.186, on the guard's lower limit of 0.2; it now reads 0.242 and 0.243
     bpm: 120,
     swing: 0.1,
     bars: 8,
@@ -643,7 +656,7 @@ const TRACKS = {
   // a ticking carousel loop for the wheel: F major, 100 bpm, a marimba lead over a plucked tick
   wheelspin: {
     title: 'Wheel Spin',
-    gain: 1.9, // a full-loop mean reads about 0.36 at 2.5, so this brings it to about 0.27
+    gain: 2.7, // 1.9 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.18 to 0.194, under the guard's lower limit of 0.2; 2.45 read 0.211 and 0.224, and this reads 0.23
     bpm: 100,
     swing: 0.08,
     bars: 8,
@@ -1154,6 +1167,7 @@ const TRACKS = {
   // Gem Rush's lounge tune (art lane, 2026-11-23): slow D-minor sevenths with a soft pad, a bell lead and a brushed rim
   gemvelvet: {
     title: 'Velvet Crown',
+    gain: 1.18, // 1 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.2 to 0.211, on the guard's lower limit of 0.2; it now reads 0.236 and 0.241
     bpm: 84,
     swing: 0.12,
     bars: 8,
@@ -1446,7 +1460,7 @@ const TRACKS = {
   // Gumdrop Falls (art lane, 2026-12-13, the owner's cascade slot): a bouncy music-box tune in F major, marimba over off-beat chords
   candy: {
     title: 'Gumdrop Falls',
-    gain: 0.57, // measured by tools/playtest/tracks.cjs (TRACKS_ONLY=candy,candyfree): 0.33 at 0.7, aimed at about 0.27
+    gain: 0.7, // 0.57 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.19 to 0.196, on the guard's lower limit of 0.2; it now reads 0.234 and 0.24
     bpm: 118,
     swing: 0.14,
     bars: 8,
@@ -1486,7 +1500,7 @@ const TRACKS = {
   // Gumdrop Falls' free spins: the same tune a tone up (G major) and faster, four on the floor with brass stabs
   candyfree: {
     title: 'Sugar Rush',
-    gain: 0.63, // 0.303 at 0.7, aimed at about 0.27
+    gain: 0.75, // 0.63 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.193 to 0.209, on the guard's lower limit of 0.2; it now reads 0.232 and 0.236
     bpm: 134,
     swing: 0.1,
     bars: 8,
