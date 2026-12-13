@@ -32,7 +32,7 @@ OUTLINE = {
     'blueberry': (16, 20, 110), 'pear': (40, 86, 10), 'orange': (140, 50, 0), 'lemon': (140, 84, 0), 'lollipop': (120, 14, 90),
     'bomb': (60, 14, 110), 'goldstar': (150, 70, 0),
 }
-BIGGER = {'lollipop': 0.94, 'bomb': 0.92}  # the two specials fill more of their cell
+BIGGER = {'lollipop': 0.94, 'bomb': 0.92, 'twist': 0.94}  # the two specials fill more of their cell; the twist candy is mostly wrapper, so it is fitted larger to read the size of the other sweets
 
 
 def finish(name):
