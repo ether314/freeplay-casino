@@ -267,17 +267,21 @@
 .gdf-overlay.extra .gdf-card-num { font-size: 84px; }
 
 .gdf-big { position: relative; display: grid; justify-items: center; gap: 6px; max-width: 100%; text-align: center; }
-.gdf-big-glow { position: absolute; left: 50%; top: 52%; z-index: -1; width: min(150cqw, 900px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 240, 160, 0.9) 0%, rgba(255, 150, 70, 0.6) 20%, rgba(255, 96, 150, 0.36) 38%, rgba(255, 150, 220, 0) 62%), repeating-conic-gradient(from 0deg, rgba(255, 236, 180, 0.3) 0deg 9deg, rgba(255, 255, 255, 0) 9deg 22.5deg); -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 66%); mask-image: radial-gradient(circle, #000 20%, transparent 66%); animation: gdf-rays 18s linear infinite; pointer-events: none; }
+.gdf-big-glow { position: absolute; left: 50%; top: 52%; z-index: -1; width: min(150cqw, 900px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 240, 160, 0.9) 0%, rgba(255, 150, 70, 0.6) 20%, rgba(255, 96, 150, 0.36) 38%, rgba(255, 150, 220, 0) 62%), repeating-conic-gradient(from 0deg, rgba(255, 236, 180, 0.3) 0deg 9deg, rgba(255, 255, 255, 0) 9deg 22.5deg); -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 66%); mask-image: radial-gradient(circle, #000 20%, transparent 66%); animation: gdf-rays 18s linear infinite, gdf-glow-in 0.45s ease-out 0.3s both; pointer-events: none; }
 .gdf-big-stars { display: flex; align-items: flex-end; justify-content: center; margin-bottom: -14px; }
-.gdf-big-star { width: 82px; height: 82px; opacity: 0; scale: 0; }
+/* A star waits at full size and clear, not at scale 0: a picture drawn at no size is stretched into a flat yellow block for the first
+   two frames of its pop (seen in a film of the win screen, 2026-12-13). */
+.gdf-big-star { width: 82px; height: 82px; opacity: 0; will-change: transform, opacity; }
 .gdf-big-star.s0 { rotate: -16deg; margin-right: -6px; }
 .gdf-big-star.s1 { width: 108px; height: 108px; margin-bottom: 16px; }
 .gdf-big-star.s2 { rotate: 16deg; margin-left: -6px; }
-.gdf-big-star.in { animation: gdf-star-in 0.44s cubic-bezier(0.2, 1.8, 0.4, 1) forwards; }
-.gdf-big-word { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; justify-content: center; font-size: clamp(38px, 9.4cqw, 92px); line-height: 1.02; letter-spacing: 0.02em; color: var(--gf-sun); -webkit-text-stroke: 0.2em #4a0a5a; paint-order: stroke fill; filter: drop-shadow(0 0.07em 0 #2a0440) drop-shadow(0 0 0.1em rgba(255, 255, 255, 0.9)); }
+.gdf-big-star.in { animation: gdf-star-in 0.3s cubic-bezier(0.2, 1.8, 0.4, 1) forwards; }
+.gdf-big-word { position: relative; isolation: isolate; transform-origin: 50% 100%; animation: gdf-word-in 0.34s cubic-bezier(0.25, 0.8, 0.4, 1) 0.13s both; display: flex; flex-wrap: wrap; justify-content: center; font-size: clamp(38px, 9.4cqw, 92px); line-height: 1.02; letter-spacing: 0.02em; color: var(--gf-sun); -webkit-text-stroke: 0.2em #4a0a5a; paint-order: stroke fill; filter: drop-shadow(0 0.07em 0 #2a0440) drop-shadow(0 0 0.1em rgba(255, 255, 255, 0.9)); }
 .gdf-big-word::before { content: ''; position: absolute; z-index: -1; inset: -0.05em -0.4em -0.1em; border-radius: 44% 56% 47% 53% / 60% 56% 64% 58%; background: radial-gradient(120% 90% at 50% 0%, #ff8a5c 0%, #f23a3a 42%, #c21534 78%, #94102f 100%); box-shadow: inset 0 0.07em 0 rgba(255, 255, 255, 0.6), inset 0 -0.1em 0.14em rgba(90, 0, 30, 0.55), 0 0.09em 0 #6e0a26, 0 0 0 0.05em #6e0a26; }
-/* each letter is its own candy color and pops in a beat after the one before it */
-.gdf-big-letter { display: inline-block; animation: gdf-letter-in 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) both; animation-delay: calc(var(--i) * 45ms); }
+/* The reference's win screen opens plaque first: the plaque grows in the middle with the amount already counting, the word then grows
+   out of the plaque's top edge as one piece while the plaque slides down to make room, and the stars follow. Each letter is its own
+   candy color, and hops once, one after another, when the word has landed. */
+.gdf-big-letter { display: inline-block; animation: gdf-letter-hop 0.34s ease-out both; animation-delay: calc(0.5s + var(--i) * 32ms); }
 .gdf-big-letter:nth-child(odd) { rotate: -3deg; }
 .gdf-big-letter:nth-child(even) { rotate: 3deg; translate: 0 0.03em; }
 .gdf-big-letter.c0 { color: #ff6ab8; }
@@ -287,7 +291,7 @@
 .gdf-big-letter.c4 { color: #ffa63d; }
 .gdf-big-letter.c5 { color: #cf8cff; }
 .gdf-big-gap { width: 0.28em; }
-.gdf-plaque { position: relative; isolation: isolate; margin-top: 10px; padding: 6px 38px 9px; border-radius: 99px; background: linear-gradient(180deg, #ff7ccb 0%, #f03fae 38%, #d1178d 72%, #a80e72 100%); box-shadow: 0 6px 0 #7c0a58, 0 0 0 4px #7c0a58, 0 16px 34px rgba(0, 0, 0, 0.55), inset 0 5px 0 rgba(255, 255, 255, 0.55), inset 0 -6px 9px rgba(110, 0, 70, 0.55); animation: gdf-card-in 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) 0.08s both; }
+.gdf-plaque { position: relative; isolation: isolate; margin-top: 10px; padding: 6px 38px 9px; border-radius: 99px; background: linear-gradient(180deg, #ff7ccb 0%, #f03fae 38%, #d1178d 72%, #a80e72 100%); box-shadow: 0 6px 0 #7c0a58, 0 0 0 4px #7c0a58, 0 16px 34px rgba(0, 0, 0, 0.55), inset 0 5px 0 rgba(255, 255, 255, 0.55), inset 0 -6px 9px rgba(110, 0, 70, 0.55); animation: gdf-plaque-in 0.5s cubic-bezier(0.3, 0.6, 0.4, 1) both; }
 /* the syrup splashes out of both ends (the amount sits on a splat, as on the reference clip's win screen) */
 .gdf-plaque::before, .gdf-plaque::after { content: ''; position: absolute; z-index: -1; top: 50%; height: 124%; aspect-ratio: 1; background: url('../assets/gumdropfalls/splash.svg') center / contain no-repeat; translate: 0 -50%; pointer-events: none; }
 .gdf-plaque::before { right: calc(100% - 0.5em); }
@@ -312,9 +316,11 @@
 @keyframes gdf-log-in { from { opacity: 0; transform: translateX(-60%); } to { opacity: 1; transform: none; } }
 @keyframes gdf-log-out { to { opacity: 0; transform: translateX(-70%); } }
 @keyframes gdf-card-in { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: 1; } }
-@keyframes gdf-letter-in { 0% { opacity: 0; scale: 0.2; translate: 0 0.4em; } 60% { opacity: 1; scale: 1.2; } 100% { opacity: 1; scale: 1; } }
-@keyframes gdf-word-in { 0% { opacity: 0; scale: 0.2; rotate: -8deg; } 60% { opacity: 1; scale: 1.14; rotate: 2deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
-@keyframes gdf-star-in { 0% { opacity: 0; scale: 0; } 100% { opacity: 1; scale: 1; } }
+@keyframes gdf-letter-hop { 0% { transform: none; } 45% { transform: translateY(-0.14em); } 100% { transform: none; } }
+@keyframes gdf-word-in { 0% { opacity: 0; scale: 0.12; } 15% { opacity: 1; } 72% { opacity: 1; scale: 1.07; } 100% { opacity: 1; scale: 1; } }
+@keyframes gdf-plaque-in { 0% { opacity: 0; scale: 0.3; translate: 0 var(--lift, -60px); } 12% { opacity: 1; } 40% { opacity: 1; scale: 1; translate: 0 var(--lift, -60px); } 100% { opacity: 1; scale: 1; translate: 0 0; } }
+@keyframes gdf-glow-in { from { opacity: 0; scale: 0.5; } to { opacity: 1; scale: 1; } }
+@keyframes gdf-star-in { 0% { opacity: 0; scale: 0.2; } 30% { opacity: 1; } 100% { opacity: 1; scale: 1; } }
 @keyframes gdf-rays { to { rotate: 360deg; } }
 @keyframes gdf-drift { from { translate: -110% 0; } to { translate: calc(100cqw + 10%) 0; } }
 @keyframes gdf-twinkle { 0%, 55%, 100% { opacity: 0; scale: 0.3; } 72% { opacity: 0.95; scale: 1; } 86% { opacity: 0.2; scale: 0.6; } }

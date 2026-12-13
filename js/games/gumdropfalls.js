@@ -612,28 +612,33 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     await closeOverlay();
   }
 
-  /** The win screen: the amount counts up on a candy plaque while coins fountain, a word names its size and three stars pop in. */
+  /** The win screen: a candy plaque opens with the amount counting up while coins fountain, a word that names its size grows above it and three stars pop in. */
   async function bigWin(amount, { title = null, sub = null } = {}) {
     const mult = amount / bet();
     const word = title ?? (TIERS.find(([m]) => mult >= m) ?? TIERS[TIERS.length - 1])[1];
     const value = h('strong', { class: 'gdf-big-amount', text: fmt(0) });
     const stars = [0, 1, 2].map((i) => h('img', { class: 'gdf-big-star s' + i, src: `${DIR}/sym/goldstar-192.webp`, srcset: `${DIR}/sym/goldstar-96.webp 96w, ${DIR}/sym/goldstar-192.webp 192w, ${DIR}/sym/goldstar-288.webp 288w`, sizes: '(max-width: 600px) 15vw, 96px', alt: '' }));
-    // the word in candy colors, a letter at a time (the letters are decoration: the word itself is the label)
+    // the word in candy colors (the letters are decoration: the word itself is the label)
+    const plaque = h('div', { class: 'gdf-plaque' }, value);
     const wordEl = h('div', { class: 'gdf-big-word', role: 'img', 'aria-label': word }, [...word].map((ch, i) => (ch === ' ' ? h('span', { class: 'gdf-big-gap', 'aria-hidden': 'true' }) : h('span', { class: 'gdf-big-letter c' + (i % 6), 'aria-hidden': 'true', style: `--i:${i}`, text: ch }))));
-    openOverlay('big', h('div', { class: 'gdf-big', role: 'status' }, h('div', { class: 'gdf-big-glow' }), h('div', { class: 'gdf-big-stars' }, stars), wordEl, h('div', { class: 'gdf-plaque' }, value), sub ? h('div', { class: 'gdf-big-sub', text: sub }) : null));
+    openOverlay('big', h('div', { class: 'gdf-big', role: 'status' }, h('div', { class: 'gdf-big-glow' }), h('div', { class: 'gdf-big-stars' }, stars), wordEl, plaque, sub ? h('div', { class: 'gdf-big-sub', text: sub }) : null));
+    // the plaque opens in the middle of the block and slides down to its place as the word grows above it (the reference clip)
+    const big = overlay.firstElementChild;
+    plaque.style.setProperty('--lift', `${Math.round(big.offsetHeight / 2 - (plaque.offsetTop + plaque.offsetHeight / 2))}px`);
     duckMusicFor(4200);
     sfx('gfbig', mult >= 100 ? 3 : mult >= 50 ? 2 : mult >= 25 ? 1 : 0);
     const ms = calm() ? 200 : Math.min(4200, 1500 + Math.log10(Math.max(10, mult)) * 900);
     let skipped = false;
     const s = stage.getBoundingClientRect();
     const fountain = calm() ? null : fx.coins(s.width / 2, s.height * 0.96, ms + 900, mult >= 50 ? 1.6 : 1);
-    stars.forEach((star, i) => {
+    // the stars follow the word: the middle one, then the left and the right, a tenth of a second apart (the reference clip)
+    [1, 0, 2].forEach((which, n) => {
       const t = setTimeout(() => {
         timers.delete(t);
         if (dead || overlay.hidden) return;
-        star.classList.add('in');
-        sfx('gfstar', i);
-      }, 520 + i * 330);
+        stars[which].classList.add('in');
+        sfx('gfstar', n);
+      }, 500 + n * 95);
       timers.add(t);
     });
     // the count: it can be cut short with a press, which shows the full amount at once
