@@ -24,6 +24,7 @@
 - The grid's panel is a brighter blue-violet that warms to pink at the foot, so the sweets stand out more. It was a duskier purple.
 - Turbo and Auto spins are candy buttons now (Turbo glows yellow when on), and the Auto spins dialog is the same grape candy card as Buy free spins, with pill choices and a yellow Start. On a phone the card fits the screen without scrolling. A run shows a candy panel with a larger Stop button.
 - Fixed: after an Auto spins run ended, the bet, the ante bet and Buy free spins stayed locked until you spun once by hand. They unlock as soon as the run ends.
+- The lobby tiles for Gumdrop Falls and Gumdrop Falls Boost now show the game's candy land and logo behind the sweets, with a cloud drifting across. Boost's is the same land at sunset. They were three sweets on a plain gradient.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 
