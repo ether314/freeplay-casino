@@ -162,10 +162,13 @@
 .gdf-sym { position: absolute; width: 16.6667%; height: 20%; pointer-events: none; }
 .gdf-sym img { position: absolute; left: 50%; top: 50%; display: block; height: 111%; width: auto; max-width: none; aspect-ratio: 1; translate: -50% -50%; }
 .gdf-sym.win { z-index: 2; animation: gdf-win 0.6s ease-in-out both; }
+/* the lollipop and the bomb are drawn larger than their cell and over their neighbors: they are the two that matter most */
+.gdf-lollipop, .gdf-bomb { z-index: 1; }
+.gdf-lollipop img, .gdf-bomb img { height: 126%; }
 .gdf-lollipop.landed img { animation: gdf-land-shine 0.55s ease-out; }
 .gdf-bomb.landed img { animation: gdf-land-shine 0.55s ease-out; }
 .gdf-sym.lolly-win { animation: gdf-lolly 0.7s ease-in-out infinite alternate; }
-.gdf-mult { position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%); font-size: 17px; font-size: 3.5cqw; line-height: 1; white-space: nowrap; color: #fff; -webkit-text-stroke: 0.26em #3b0a4f; paint-order: stroke fill; text-shadow: 0 0.09em 0 #23043a; }
+.gdf-mult { position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%); font-size: 21px; font-size: 4.4cqw; line-height: 1; white-space: nowrap; color: #fff36b; -webkit-text-stroke: 0.26em #3b0a4f; paint-order: stroke fill; text-shadow: 0 0.09em 0 #23043a; }
 .gdf-bomb.boom img { animation: gdf-boom 0.3s ease-in forwards; }
 .gdf-bomb.boom .gdf-mult { animation: gdf-mult-pop 0.3s cubic-bezier(0.2, 1.7, 0.4, 1) forwards; color: var(--gf-sun); }
 .gdf-float { position: absolute; z-index: 5; transform: translate(-50%, -50%); white-space: nowrap; font-size: 22px; font-size: 5cqw; line-height: 1; color: var(--gf-sun); -webkit-text-stroke: 0.24em #6a1206; paint-order: stroke fill; text-shadow: 0 0.09em 0 #3a0a02; font-variant-numeric: tabular-nums; }
@@ -220,6 +223,7 @@
 /* ---------- the overlays ---------- */
 .gdf-dim { position: absolute; inset: 0; z-index: 6; background: radial-gradient(circle at 50% 44%, rgba(70, 14, 100, 0.5), rgba(18, 0, 36, 0.84)); opacity: 0; pointer-events: none; transition: opacity 0.26s; }
 .gdf-stage.dimmed .gdf-dim { opacity: 1; }
+.gdf-stage.soft .gdf-dim { opacity: 0.38; }
 .gdf-fx { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; pointer-events: none; }
 .gdf-overlay { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; padding: 16px; cursor: pointer; }
 .gdf-overlay.out > * { animation: gdf-out 0.24s ease-in forwards; }
@@ -251,7 +255,18 @@
 .gdf-big-star.s1 { width: 108px; height: 108px; margin-bottom: 16px; }
 .gdf-big-star.s2 { rotate: 16deg; margin-left: -6px; }
 .gdf-big-star.in { animation: gdf-star-in 0.44s cubic-bezier(0.2, 1.8, 0.4, 1) forwards; }
-.gdf-big-word { font-size: clamp(38px, 9.4cqw, 92px); line-height: 1.02; letter-spacing: 0.02em; color: var(--gf-sun); -webkit-text-stroke: 0.2em #a3126a; paint-order: stroke fill; text-shadow: 0 0.08em 0 var(--gf-rasp-shadow), 0 0 0.4em rgba(255, 255, 255, 0.55); animation: gdf-word-in 0.55s cubic-bezier(0.2, 1.7, 0.4, 1) both; }
+.gdf-big-word { display: flex; flex-wrap: wrap; justify-content: center; font-size: clamp(38px, 9.4cqw, 92px); line-height: 1.02; letter-spacing: 0.02em; color: var(--gf-sun); -webkit-text-stroke: 0.2em #4a0a5a; paint-order: stroke fill; filter: drop-shadow(0 0.07em 0 #2a0440) drop-shadow(0 0 0.1em rgba(255, 255, 255, 0.9)); }
+/* each letter is its own candy color and pops in a beat after the one before it */
+.gdf-big-letter { display: inline-block; animation: gdf-letter-in 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) both; animation-delay: calc(var(--i) * 45ms); }
+.gdf-big-letter:nth-child(odd) { rotate: -3deg; }
+.gdf-big-letter:nth-child(even) { rotate: 3deg; translate: 0 0.03em; }
+.gdf-big-letter.c0 { color: #ff6ab8; }
+.gdf-big-letter.c1 { color: #fff36b; }
+.gdf-big-letter.c2 { color: #86ea4f; }
+.gdf-big-letter.c3 { color: #4fd2ff; }
+.gdf-big-letter.c4 { color: #ffa63d; }
+.gdf-big-letter.c5 { color: #cf8cff; }
+.gdf-big-gap { width: 0.28em; }
 .gdf-plaque { padding: 6px 38px 9px; border: 5px solid #fff; border-radius: 99px; background: linear-gradient(180deg, var(--gf-rasp), var(--gf-rasp-deep)); box-shadow: 0 7px 0 var(--gf-rasp-shadow), 0 16px 34px rgba(0, 0, 0, 0.55), inset 0 3px 0 rgba(255, 255, 255, 0.45); animation: gdf-card-in 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) 0.08s both; }
 .gdf-big-amount { display: block; font-size: clamp(34px, 7.4cqw, 68px); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; text-shadow: 0 3px 0 rgba(70, 0, 50, 0.85); }
 .gdf-big-amount.done { color: var(--gf-sun); animation: gdf-bump 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
@@ -273,6 +288,7 @@
 @keyframes gdf-log-in { from { opacity: 0; transform: translateX(-60%); } to { opacity: 1; transform: none; } }
 @keyframes gdf-log-out { to { opacity: 0; transform: translateX(-70%); } }
 @keyframes gdf-card-in { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: 1; } }
+@keyframes gdf-letter-in { 0% { opacity: 0; scale: 0.2; translate: 0 0.4em; } 60% { opacity: 1; scale: 1.2; } 100% { opacity: 1; scale: 1; } }
 @keyframes gdf-word-in { 0% { opacity: 0; scale: 0.2; rotate: -8deg; } 60% { opacity: 1; scale: 1.14; rotate: 2deg; } 100% { opacity: 1; scale: 1; rotate: 0deg; } }
 @keyframes gdf-star-in { 0% { opacity: 0; scale: 0; } 100% { opacity: 1; scale: 1; } }
 @keyframes gdf-rays { to { rotate: 360deg; } }
@@ -382,7 +398,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gdf-sym.win, .gdf-sym.lolly-win, .gdf-lollipop.landed img, .gdf-bomb.landed img, .gdf-tip.in, .gdf-big-glow, .gdf-log-row, .gdf-spins, .gdf-card, .gdf-plaque, .gdf-big-word, .gdf-spins-n.tick, .gdf-banner-win.bump .gdf-banner-mult, .gdf-banner-win.multiplied .gdf-banner-amount, .gdf-big-amount.done { animation: none; }
+  .gdf-sym.win, .gdf-sym.lolly-win, .gdf-lollipop.landed img, .gdf-bomb.landed img, .gdf-tip.in, .gdf-big-glow, .gdf-log-row, .gdf-spins, .gdf-card, .gdf-plaque, .gdf-big-word, .gdf-big-letter, .gdf-spins-n.tick, .gdf-banner-win.bump .gdf-banner-mult, .gdf-banner-win.multiplied .gdf-banner-amount, .gdf-big-amount.done { animation: none; }
   .gdf-sym.win { filter: brightness(1.4) drop-shadow(0 0 8px #fff); }
   .gdf-big-star.in { animation: none; opacity: 1; scale: 1; }
   .gdf-bomb.boom img { animation: none; opacity: 0; }

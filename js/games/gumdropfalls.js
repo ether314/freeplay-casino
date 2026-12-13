@@ -531,11 +531,12 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     overlay.className = 'gdf-overlay ' + cls;
     overlay.replaceChildren(child);
     overlay.hidden = false;
-    stage.classList.add('dimmed');
+    // the extra-spins card is a quick note over the live game, so the game behind it is only lightly dimmed
+    stage.classList.add(cls === 'extra' ? 'soft' : 'dimmed');
   }
   async function closeOverlay() {
     overlay.classList.add('out');
-    stage.classList.remove('dimmed');
+    stage.classList.remove('dimmed', 'soft');
     await pause(calm() ? 10 : 240);
     overlay.hidden = true;
     overlay.classList.remove('out');
@@ -553,7 +554,8 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     const word = title ?? (TIERS.find(([m]) => mult >= m) ?? TIERS[TIERS.length - 1])[1];
     const value = h('strong', { class: 'gdf-big-amount', text: fmt(0) });
     const stars = [0, 1, 2].map((i) => h('img', { class: 'gdf-big-star s' + i, src: `${DIR}/sym/goldstar-192.webp`, srcset: `${DIR}/sym/goldstar-96.webp 96w, ${DIR}/sym/goldstar-192.webp 192w, ${DIR}/sym/goldstar-288.webp 288w`, sizes: '(max-width: 600px) 15vw, 96px', alt: '' }));
-    const wordEl = h('div', { class: 'gdf-big-word', text: word });
+    // the word in candy colors, a letter at a time (the letters are decoration: the word itself is the label)
+    const wordEl = h('div', { class: 'gdf-big-word', role: 'img', 'aria-label': word }, [...word].map((ch, i) => (ch === ' ' ? h('span', { class: 'gdf-big-gap', 'aria-hidden': 'true' }) : h('span', { class: 'gdf-big-letter c' + (i % 6), 'aria-hidden': 'true', style: `--i:${i}`, text: ch }))));
     openOverlay('big', h('div', { class: 'gdf-big', role: 'status' }, h('div', { class: 'gdf-big-glow' }), h('div', { class: 'gdf-big-stars' }, stars), wordEl, h('div', { class: 'gdf-plaque' }, value), sub ? h('div', { class: 'gdf-big-sub', text: sub }) : null));
     duckMusicFor(4200);
     sfx('gfbig', mult >= 100 ? 3 : mult >= 50 ? 2 : mult >= 25 ? 1 : 0);
