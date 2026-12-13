@@ -1442,6 +1442,86 @@ const TRACKS = {
       if (s === 10 && bar % 4 === 1) INST.bell(t, chord.notes[1] + 12, 0.3, 0.35, inst.pump);
     },
   },
+
+  // Gumdrop Falls (art lane, 2026-12-13, the owner's cascade slot): a bouncy music-box tune in F major, marimba over off-beat chords
+  candy: {
+    title: 'Gumdrop Falls',
+    gain: 0.57, // measured by tools/playtest/tracks.cjs (TRACKS_ONLY=candy,candyfree): 0.33 at 0.7, aimed at about 0.27
+    bpm: 118,
+    swing: 0.14,
+    bars: 8,
+    chords: [
+      { root: 41, third: 4, notes: [60, 65, 69, 72] },
+      { root: 36, third: 4, notes: [60, 64, 67, 72] },
+      { root: 38, third: 3, notes: [62, 65, 69, 74] },
+      { root: 46, third: 4, notes: [62, 65, 70, 74] },
+      { root: 41, third: 4, notes: [60, 65, 69, 72] },
+      { root: 43, third: 3, notes: [62, 67, 70, 74] },
+      { root: 36, third: 4, notes: [60, 64, 67, 72] },
+      [{ root: 36, third: 4, notes: [60, 64, 67, 72] }, { root: 36, third: 4, notes: [58, 64, 67, 72] }],
+    ],
+    drums: { kick: 'x.....x.x.......', clap: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', shaker: '.g.g.g.g.g.g.g.g', rim: '..g.......g..g..' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 3: [c.root + 12, 1], 6: [c.root + 7, 2], 8: [c.root, 2], 11: [c.root + 12, 1], 14: [nc.root + 12, 1] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'epiano', pat: '..x...x...x...x.', vel: 0.34 },
+    pad: false,
+    arp: (c, s) => (s % 4 === 1 ? c.notes[(s >> 2) % 4] + 12 : null),
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'A5 . C6 . A5 . F5 . G5 . A5 . C6 - . .',
+      'G5 . E5 . C5 . E5 . G5 - - . E5 . D5 .',
+      'F5 . A5 . D6 . A5 . F5 . A5 . D6 - . .',
+      'D6 . Bb5 . F5 . Bb5 . D6 - - . C6 . Bb5 .',
+      'A5 . C6 . F6 . C6 . A5 . C6 . F6 - . .',
+      'G5 . Bb5 . D6 . Bb5 . G5 . A5 . Bb5 - . .',
+      'C6 . . G5 . . E5 . G5 . . C6 . . E6 .',
+      'D6 . C6 . Bb5 . G5 . E5 - - . . . . .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s === 0 && bar % 2 === 0) INST.bell(t, chord.notes[3] + 12, 0.4, 0.4, inst.pump);
+      if (loop % 2 === 1 && s === 10) INST.bell(t, chord.notes[1] + 24, 0.3, 0.3, inst.pump);
+    },
+  },
+
+  // Gumdrop Falls' free spins: the same tune a tone up (G major) and faster, four on the floor with brass stabs
+  candyfree: {
+    title: 'Sugar Rush',
+    gain: 0.63, // 0.303 at 0.7, aimed at about 0.27
+    bpm: 134,
+    swing: 0.1,
+    bars: 8,
+    pump: 0.8,
+    chords: [
+      { root: 43, third: 4, notes: [62, 67, 71, 74] },
+      { root: 38, third: 4, notes: [62, 66, 69, 74] },
+      { root: 40, third: 3, notes: [64, 67, 71, 76] },
+      { root: 36, third: 4, notes: [64, 67, 72, 76] },
+      { root: 43, third: 4, notes: [62, 67, 71, 74] },
+      { root: 45, third: 3, notes: [64, 69, 72, 76] },
+      { root: 38, third: 4, notes: [62, 66, 69, 74] },
+      [{ root: 38, third: 4, notes: [62, 66, 69, 74] }, { root: 38, third: 4, notes: [60, 66, 69, 74] }],
+    ],
+    drums: { kick: 'x...x...x...x...', clap: '....X.......X...', hat: '..x...x...x...x.', ohat: '..............o.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 1], 2: [c.root + 12, 1], 4: [c.root, 1], 6: [c.root + 12, 1], 8: [c.root, 1], 10: [c.root + 12, 1], 12: [c.root + 7, 1], 14: [nc.root + 12, 1] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'brass', pat: 'X.....x...x.....', vel: 0.5, up: 12 },
+    pad: false,
+    arp: (c, s) => (s % 2 === 1 ? c.notes[(s >> 1) % 4] + 12 : null),
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'B5 . D6 . B5 . G5 . A5 . B5 . D6 - . .',
+      'A5 . F#5 . D5 . F#5 . A5 - - . F#5 . E5 .',
+      'G5 . B5 . E6 . B5 . G5 . B5 . E6 - . .',
+      'E6 . C6 . G5 . C6 . E6 - - . D6 . C6 .',
+      'B5 . D6 . G6 . D6 . B5 . D6 . G6 - . .',
+      'A5 . C6 . E6 . C6 . A5 . B5 . C6 - . .',
+      'D6 . . A5 . . F#5 . A5 . . D6 . . F#6 .',
+      'E6 . D6 . C6 . A5 . F#5 - - . . . . .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s % 8 === 0) INST.bell(t, chord.notes[3] + 12, 0.3, 0.4, inst.pump);
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -1766,6 +1846,118 @@ const SFX = {
   // a cash out: a quick rising bell run
   cashout(t) {
     [72, 76, 79, 84].forEach((m, i) => INST.bell(t + i * 0.06, m, 0.35, 0.7, fxBus));
+  },
+  // ---- Gumdrop Falls (art lane, 2026-12-13, the owner's cascade slot): a candy set, all synthesized, timed to the grid's motion ----
+  // the old symbols drop out through the floor: a soft falling rush
+  gfwhoosh(t) {
+    noise(t, 0.42, fxBus, { type: 'bandpass', freq: 2600, sweep: 420, q: 0.8, gain: 0.1, a: 0.06 });
+    tone(t, 0.36, fxBus, { f: 520, slide: 170, gain: 0.05, a: 0.03, d: 0.3, s: 0.001, r: 0.05 });
+  },
+  // a column lands: a plop over a soft thud, a step higher for each column to the right (col = 0..5)
+  gfdrop(t, col = 0) {
+    const c = Math.max(0, Math.min(5, col | 0));
+    tone(t, 0.07, fxBus, { f: 250 + c * 24, slide: 520 + c * 46, gain: 0.13, a: 0.002, d: 0.06, s: 0.001, r: 0.03 });
+    tone(t, 0.09, fxBus, { f: 150, slide: 70, gain: 0.2, a: 0.001, d: 0.07, s: 0.001, r: 0.04 });
+    noise(t, 0.025, fxBus, { type: 'bandpass', freq: 1500 + c * 160, q: 1.2, gain: 0.05 });
+  },
+  // a lollipop lands: a bright chime, a note higher for each one in view (n = 0..5)
+  gflolly(t, n = 0) {
+    const m = [79, 83, 86, 91, 95, 98][Math.max(0, Math.min(5, n | 0))];
+    INST.bell(t, m, 0.4, 0.75, fxBus);
+    tone(t, 0.12, fxBus, { f: mtof(m + 12), gain: 0.06, d: 0.1, s: 0.001, r: 0.1, rev: 0.3 });
+    noise(t, 0.12, fxBus, { freq: 8000, gain: 0.05, rev: 0.2 });
+  },
+  // a candy bomb lands: a rubbery bounce with a fizz
+  gfbombland(t) {
+    tone(t, 0.16, fxBus, { type: 'triangle', f: 196, slide: 392, gain: 0.2, a: 0.003, d: 0.12, s: 0.001, r: 0.06, rev: 0.15 });
+    tone(t + 0.09, 0.12, fxBus, { type: 'triangle', f: 392, slide: 294, gain: 0.12, d: 0.1, s: 0.001, r: 0.05 });
+    noise(t, 0.3, fxBus, { type: 'bandpass', freq: 5200, sweep: 8200, q: 2, gain: 0.05, a: 0.02 });
+  },
+  // a cascade pays: a marimba run that starts a tone higher on each cascade of the spin (n = 0, 1, 2 ...)
+  gfwin(t, n = 0) {
+    const base = 72 + 2 * Math.max(0, Math.min(7, n | 0));
+    [0, 4, 7, 12, 16].forEach((k, i) => INST.marimba(t + i * 0.07, base + k, 0.2, 0.75, fxBus));
+    tone(t + 0.36, 0.25, fxBus, { f: mtof(base + 24), gain: 0.06, d: 0.2, s: 0.001, r: 0.2, rev: 0.4 });
+  },
+  // the winners burst: a handful of bubble pops and a puff of sugar
+  gfpop(t, n = 0) {
+    const up = Math.max(0, Math.min(7, n | 0)) * 40;
+    for (let i = 0; i < 6; i++) {
+      const at = t + i * 0.024 + Math.random() * 0.012;
+      tone(at, 0.05, fxBus, { f: 380 + i * 95 + up, slide: 1250 + i * 170 + up * 2, gain: 0.12, a: 0.001, d: 0.04, s: 0.001, r: 0.02 });
+    }
+    noise(t, 0.16, fxBus, { freq: 5200, gain: 0.07, rev: 0.2 });
+  },
+  // a bomb goes off: a thump, a fizz that opens up, and a bell that is higher for a bigger multiplier (level = 0..6)
+  gfbomb(t, level = 0) {
+    const lv = Math.max(0, Math.min(6, level | 0));
+    DRUM.kick(t, 0.85, fxBus);
+    noise(t, 0.4, fxBus, { type: 'bandpass', freq: 700, sweep: 6500, q: 0.7, gain: 0.2, rev: 0.25 });
+    INST.bell(t + 0.03, 76 + lv * 2, 0.4, 0.8, fxBus);
+    tone(t, 0.22, fxBus, { type: 'sawtooth', f: 180, slide: 720 + lv * 120, gain: 0.07, a: 0.01, d: 0.18, s: 0.001, r: 0.05, lp: 2400 });
+  },
+  // the multiplier flies to the win bar: a quick rising swish
+  gffly(t) {
+    noise(t, 0.32, fxBus, { type: 'bandpass', freq: 900, sweep: 5600, q: 1.4, gain: 0.11, a: 0.04 });
+    tone(t, 0.3, fxBus, { f: 480, slide: 1560, gain: 0.07, a: 0.02, d: 0.25, s: 0.001, r: 0.04 });
+  },
+  // the multiplier lands on the bar (final = 0), then the win is multiplied (final = 1): a ding, then a stab with bells
+  gfmult(t, final = 0) {
+    if (!final) {
+      INST.bell(t, 88, 0.3, 0.7, fxBus);
+      tone(t, 0.06, fxBus, { type: 'triangle', f: 1320, gain: 0.08, d: 0.05, s: 0.001, r: 0.03 });
+      return;
+    }
+    [65, 69, 72, 77].forEach((m) => INST.brass(t, m, 0.32, 0.8, fxBus));
+    [89, 93, 96].forEach((m, i) => INST.bell(t + i * 0.05, m, 0.4, 0.75, fxBus));
+    DRUM.kick(t, 0.7, fxBus);
+    noise(t, 0.5, fxBus, { freq: 6000, gain: 0.1, rev: 0.3 });
+  },
+  // four or more lollipops pay: a quick run of bells
+  gfscatter(t) {
+    [79, 83, 86, 91, 95].forEach((m, i) => INST.bell(t + i * 0.075, m, 0.35, 0.75, fxBus));
+  },
+  // the free spins start: a riser into a fanfare in F
+  gftrigger(t) {
+    noise(t, 0.9, fxBus, { type: 'bandpass', freq: 500, sweep: 6000, q: 1.2, gain: 0.16, a: 0.5, rev: 0.3 });
+    [65, 69, 72, 77, 81].forEach((m, i) => {
+      INST.brass(t + 0.85 + i * 0.11, m, 0.24, 0.85, fxBus);
+      INST.bell(t + 0.85 + i * 0.11, m + 12, 0.3, 0.6, fxBus);
+    });
+    [65, 69, 72, 77].forEach((m) => INST.brass(t + 1.45, m + 12, 1.1, 0.95, fxBus));
+    INST.bell(t + 1.45, 101, 1.0, 0.8, fxBus);
+    DRUM.crash(t + 1.45, 0.6, fxBus);
+    DRUM.kick(t + 1.45, 0.9, fxBus);
+  },
+  // five more free spins: a short happy run
+  gfretrigger(t) {
+    [72, 76, 79, 84, 88].forEach((m, i) => INST.marimba(t + i * 0.06, m, 0.2, 0.8, fxBus));
+    INST.bell(t + 0.32, 96, 0.5, 0.8, fxBus);
+    [72, 76, 79].forEach((m) => INST.brass(t + 0.32, m, 0.4, 0.6, fxBus));
+  },
+  // the win screen: a fanfare and a shower of coins, longer for a bigger win (tier = 0..3)
+  gfbig(t, tier = 0) {
+    const k = Math.max(0, Math.min(3, tier | 0));
+    [65, 69, 72, 77].forEach((m, i) => {
+      INST.brass(t + i * 0.09, m, 0.26, 0.9, fxBus);
+      INST.bell(t + i * 0.09, m + 12, 0.3, 0.6, fxBus);
+    });
+    [65, 69, 72, 77].forEach((m) => INST.brass(t + 0.42, m + 12, 0.9, 0.95, fxBus));
+    DRUM.crash(t + 0.42, 0.6, fxBus);
+    for (let r = 0; r <= k; r++) SFX.coins(t + 0.5 + r * 1.1, 60 + k * 16);
+  },
+  // one of the three stars pops in (i = 0, 1, 2)
+  gfstar(t, i = 0) {
+    const m = [84, 88, 91][Math.max(0, Math.min(2, i | 0))];
+    INST.bell(t, m, 0.4, 0.85, fxBus);
+    tone(t, 0.05, fxBus, { f: mtof(m - 12), slide: mtof(m), gain: 0.1, a: 0.001, d: 0.04, s: 0.001, r: 0.02 });
+    noise(t, 0.1, fxBus, { freq: 7000, gain: 0.05 });
+  },
+  // the free spins are over: a closing cadence (B flat, C, F)
+  gftotal(t) {
+    [[58, 62, 65, 70], [60, 64, 67, 72], [65, 69, 72, 77]].forEach((chord, i) => chord.forEach((m) => INST.brass(t + i * 0.28, m + (i === 2 ? 12 : 0), i === 2 ? 1.1 : 0.24, 0.85, fxBus)));
+    INST.bell(t + 0.56, 101, 1.0, 0.8, fxBus);
+    DRUM.crash(t + 0.56, 0.55, fxBus);
   },
 };
 

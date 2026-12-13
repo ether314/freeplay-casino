@@ -5,13 +5,20 @@
 # Run from the repo root (Pillow 10 or newer):
 #   python3 tools/assets/gumdropfalls-finish.py <raw dir> [out dir = assets/gumdropfalls/sym] [--sheet contact.png]
 # Writes <name>-<width>.webp for each width in WIDTHS. Existing files are replaced: the raw renders are the source.
+#
+# The scenery (tools/assets/gumdropfalls-scene.py: frame, logo, backdrop, backdrop-tall) has its own pass:
+#   python3 tools/assets/gumdropfalls-finish.py --scene <raw scene dir> [out dir = assets/gumdropfalls]
+# It writes frame-1560.webp, logo-1120.webp and logo-560.webp (outlined like a sticker), backdrop-1920.webp and backdrop-1280.webp,
+# backdrop-tall-900.webp and backdrop-tall-600.webp. The backdrops get a light blur: they sit behind the game, and the renders are not denoised.
 import os
 import sys
 
 from PIL import Image, ImageChops, ImageEnhance, ImageFilter
 
-RAW = sys.argv[1]
-OUT = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith('--') else 'assets/gumdropfalls/sym'
+SCENE = sys.argv[sys.argv.index('--scene') + 1] if '--scene' in sys.argv else None
+ARGS = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] not in ('--scene', '--sheet')]
+RAW = None if SCENE else ARGS[0]
+OUT = (ARGS[0] if SCENE and ARGS else 'assets/gumdropfalls') if SCENE else (ARGS[1] if len(ARGS) > 1 else 'assets/gumdropfalls/sym')
 SHEET = sys.argv[sys.argv.index('--sheet') + 1] if '--sheet' in sys.argv else None
 
 MASTER = 512  # the square every symbol is fitted in
@@ -61,7 +68,77 @@ def finish(name):
     return out
 
 
+def deepen(im, colour, contrast):
+    """More colour and contrast, alpha untouched."""
+    if im.mode != 'RGBA':
+        rgb = ImageEnhance.Color(im.convert('RGB')).enhance(colour)
+        return ImageEnhance.Contrast(rgb).enhance(contrast)
+    r, g, b, a = im.split()
+    rgb = ImageEnhance.Color(Image.merge('RGB', (r, g, b))).enhance(colour)
+    rgb = ImageEnhance.Contrast(rgb).enhance(contrast)
+    return Image.merge('RGBA', (*rgb.split(), a))
+
+
+def grown(alpha, radius, gain=4.2, floor=28):
+    """The shape grown by about `radius` pixels with a round edge."""
+    return alpha.filter(ImageFilter.GaussianBlur(radius)).point(lambda v: min(255, int(max(0, v - floor) * gain)))
+
+
+def layer(size, colour, alpha):
+    im = Image.new('RGBA', size, (*colour, 0))
+    im.putalpha(alpha)
+    return im
+
+
+def resized(im, w):
+    h = round(im.height * w / im.width)
+    if im.mode == 'RGBA':
+        return im.convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA')
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def scene():
+    os.makedirs(OUT, exist_ok=True)
+    # the frame: deeper colour, a thin dark rim so the white stripes hold against a pale backdrop
+    frame = deepen(Image.open(os.path.join(SCENE, 'frame.png')).convert('RGBA'), 1.35, 1.1)
+    a = frame.getchannel('A')
+    rim = layer(frame.size, (120, 10, 78), grown(a, 2.4, gain=5.0, floor=40).point(lambda v: int(v * 0.85)))
+    frame = Image.alpha_composite(rim, frame)
+    frame.save(os.path.join(OUT, 'frame-1560.webp'), 'WEBP', quality=90, method=6, alpha_quality=100)
+    print('frame', frame.size)
+
+    # the logo: trimmed, then a dark plum outline, a white outline around that, and a soft shadow: a sticker
+    logo = deepen(Image.open(os.path.join(SCENE, 'logo.png')).convert('RGBA'), 1.4, 1.12)
+    logo = logo.crop(logo.getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox())
+    W, H = 1120, 600
+    pad = 44  # room for the outlines and the shadow
+    k = min((W - 2 * pad) / logo.width, (H - 2 * pad) / logo.height)
+    logo = logo.convert('RGBa').resize((round(logo.width * k), round(logo.height * k)), Image.LANCZOS).convert('RGBA')
+    canvas = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    canvas.paste(logo, ((W - logo.width) // 2, (H - logo.height) // 2 - 6))
+    a = canvas.getchannel('A')
+    dark = grown(a, 7)
+    white = grown(dark, 7)
+    shadow = ImageChops.offset(white, 0, 12).filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.5))
+    out = layer((W, H), (38, 0, 78), shadow)
+    out = Image.alpha_composite(out, layer((W, H), (255, 255, 255), white))
+    out = Image.alpha_composite(out, layer((W, H), (88, 8, 96), dark))
+    out = Image.alpha_composite(out, canvas)
+    out.save(os.path.join(OUT, 'logo-1120.webp'), 'WEBP', quality=92, method=6, alpha_quality=100)
+    resized(out, 560).save(os.path.join(OUT, 'logo-560.webp'), 'WEBP', quality=92, method=6, alpha_quality=100)
+    print('logo', out.size)
+
+    # the backdrops: a little more colour, and a light blur that takes the render's grain
+    for name, widths in (('backdrop', (1920, 1280)), ('backdrop-tall', (900, 600))):
+        im = deepen(Image.open(os.path.join(SCENE, name + '.png')).convert('RGB'), 1.18, 1.04).filter(ImageFilter.GaussianBlur(1.1))
+        for w in widths:
+            resized(im, w).save(os.path.join(OUT, f'{name}-{w}.webp'), 'WEBP', quality=84, method=6)
+        print(name, im.size)
+
+
 def main():
+    if SCENE:
+        return scene()
     os.makedirs(OUT, exist_ok=True)
     names = sorted(f[:-4] for f in os.listdir(RAW) if f.endswith('.png'))
     tiles = []

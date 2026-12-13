@@ -131,10 +131,12 @@
   min-width: min(100%, 420px);
   aspect-ratio: 1500 / 1030;
   border-radius: 4.4% / 6.4%;
-  background: repeating-linear-gradient(-45deg, #ff4f9f 0 12px, #fff 12px 24px);
-  box-shadow: inset 0 3px 3px rgba(255, 255, 255, 0.8), inset 0 -5px 6px rgba(150, 10, 90, 0.5), 0 0 0 2px #a8186a, 0 12px 24px rgba(30, 0, 50, 0.5);
+  /* flat pink under the picture of the tube, so nothing striped shows at its soft edge */
+  background: #ff5fa8;
+  box-shadow: 0 12px 24px rgba(30, 0, 50, 0.5);
 }
-.gdf-frame::after { content: ''; position: absolute; inset: -1.2%; background: url('../assets/gumdropfalls/frame-1560.webp') center / 100% 100% no-repeat; pointer-events: none; z-index: 3; }
+/* the rendered tube (tools/assets/gumdropfalls-scene.py): 1560 by 1072 for the 1500 by 1030 frame, 1.0156 px a unit */
+.gdf-frame::after { content: ''; position: absolute; inset: -1.238% -1.2%; background: url('../assets/gumdropfalls/frame-1560.webp') center / 100% 100% no-repeat; pointer-events: none; z-index: 3; }
 .gdf-grid {
   position: absolute;
   left: 3%;
@@ -282,6 +284,12 @@
 @media (max-width: 600px) {
   .gdf-stage { grid-template-columns: 31% minmax(0, 1fr); grid-template-areas: 'logo opts' 'main main' 'bar bar' 'tools tools'; align-items: center; gap: 8px; padding: 10px 8px 10px; border-radius: 18px; }
   .gdf-side { display: contents; }
+  /* the tall picture of the valley: more sky, the hills at the foot */
+  .gdf-backdrop {
+    background:
+      image-set(url('../assets/gumdropfalls/backdrop-tall-600.webp') 1x, url('../assets/gumdropfalls/backdrop-tall-900.webp') 2x) center bottom / cover no-repeat,
+      linear-gradient(180deg, #5a35cf 0%, #9a55e2 42%, #ff8fd0 78%, #ffd0ea 100%);
+  }
   .gdf-logo { grid-area: logo; }
   .gdf-options { grid-area: opts; grid-template-columns: 1fr 1fr; gap: 8px; }
   .gdf-opt { min-height: 64px; padding: 5px 4px 6px; border-radius: 16px; }
@@ -314,6 +322,55 @@
   .gdf-big-star { width: 60px; height: 60px; }
   .gdf-big-star.s1 { width: 80px; height: 80px; margin-bottom: 12px; }
   .gdf-plaque { padding: 4px 24px 7px; border-width: 4px; }
+}
+
+/* ---------- a phone held sideways: the options on the left, the grid in the middle, the bar as a column on the right.
+   The stage is as tall as the screen less 16 px, so one scroll shows all of it, and SPIN sits in the upper half of its column. ---------- */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 601px) {
+  .gdf-stage { grid-template-columns: clamp(104px, 15%, 132px) minmax(0, 1fr) clamp(132px, 19%, 168px); grid-template-areas: 'side main bar'; gap: 8px; padding: 8px; border-radius: 18px; }
+  .gdf-side { gap: 6px; }
+  .gdf-options { gap: 6px; }
+  .gdf-opt { min-height: 52px; padding: 4px 4px 6px; border-radius: 14px; }
+  .gdf-opt-title { font-size: 12px; }
+  .gdf-buy-price { font-size: 17px; }
+  .gdf-ante-state { font-size: 13px; }
+  .gdf-opt-note { font-size: 11px; }
+  .gdf-spins { padding: 4px 6px; }
+  .gdf-spins span { font-size: 12px; }
+  .gdf-spins-n { font-size: 38px; }
+  .gdf-log { display: none; }
+  .gdf-tools { margin-top: auto; }
+  .gdf-tools .pm-tools { align-items: stretch; }
+  .gdf-tools .pm-row { flex-direction: column; flex-wrap: nowrap; }
+  .gdf-tools .pm-btn { justify-content: center; gap: 5px; padding: 6px 4px; font-size: 13px; white-space: nowrap; }
+  .gdf-main { gap: 6px; justify-content: center; }
+  .gdf-banner { width: min(100%, 420px); height: 32px; border-width: 2px; }
+  .gdf-tip { font-size: 13px; letter-spacing: 0.03em; }
+  .gdf-banner-label { font-size: 12px; }
+  .gdf-banner-amount, .gdf-banner-mult { font-size: 20px; -webkit-text-stroke-width: 4px; }
+  /* 100 px: the 16 px of page left around the stage, its padding, the banner, the status line and the two gaps */
+  .gdf-frame { width: min(100%, (100vh - 100px) * 1.456); width: min(100%, (100dvh - 100px) * 1.456); min-width: 0; }
+  .gdf-line { min-height: 24px; padding: 2px 12px; font-size: 13px; line-height: 20px; }
+  .gdf-bar { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'win' 'spin' 'bet' 'bal'; align-content: space-evenly; justify-items: center; gap: 6px; margin: -8px -8px -8px 0; padding: 8px; border-top: 0; border-left: 2px solid rgba(255, 255, 255, 0.4); text-align: center; }
+  .gdf-cell { justify-items: center; }
+  .gdf-cell-bal { grid-area: bal; }
+  .gdf-cell-win { grid-area: win; }
+  .gdf-cell-bet { grid-area: bet; }
+  .gdf-spin { grid-area: spin; width: 84px; height: 84px; margin: 0; font-size: 24px; }
+  .gdf-stepper { flex-wrap: wrap; justify-content: center; gap: 4px 8px; }
+  .gdf-bet-val { order: -1; flex-basis: 100%; min-width: 0; }
+  .gdf-label { font-size: 12px; }
+  .gdf-val { font-size: 17px; }
+  .gdf-win-val { font-size: 22px; }
+  .gdf-card { padding: 10px 26px 12px; }
+  .gdf-card-num { font-size: 68px; -webkit-text-stroke-width: 9px; }
+  .gdf-card-title { font-size: 30px; -webkit-text-stroke-width: 6px; }
+  .gdf-overlay.extra .gdf-card-num { font-size: 60px; }
+  .gdf-big-star { width: 54px; height: 54px; }
+  .gdf-big-star.s1 { width: 72px; height: 72px; margin-bottom: 10px; }
+  .gdf-big-word { font-size: clamp(34px, 7.6cqw, 64px); }
+  .gdf-big-amount { font-size: clamp(30px, 6cqw, 52px); }
+  .gdf-plaque { padding: 3px 24px 6px; border-width: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

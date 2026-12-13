@@ -6,7 +6,7 @@
 // This file is the show: the round is decided first (playRound), then acted out. The win is paid once, when the round's show ends, or at
 // once if the player leaves the screen before then.
 import { h, fmt, modal, countUp, reducedMotion, onSpace, toast } from '../ui.js';
-import { sfx, duckMusicFor } from '../audio.js';
+import { sfx, duckMusicFor, setTrack } from '../audio.js';
 import { randInt } from '../rng.js';
 import { createPlayControls, isTurbo, isQuietWin, quietLine } from './playmode.js';
 import * as M from './gumdropfalls-math.js';
@@ -631,6 +631,7 @@ export function mount(root, ctx) {
         duckMusicFor(2600);
         await card([h('div', { class: 'gdf-card-kicker', text: `${round.first.lollies} LOLLIPOPS` }), h('div', { class: 'gdf-card-num', text: String(M.FREE_SPINS) }), h('div', { class: 'gdf-card-title', text: 'FREE SPINS' }), h('div', { class: 'gdf-card-note', text: 'Candy bombs multiply each spin’s cascade win' })], { hold: 3200, cls: 'intro' });
         inFree = true;
+        setTrack('candyfree');
         stage.classList.add('free');
         options.hidden = true;
         spinsBox.hidden = false;
@@ -674,6 +675,7 @@ export function mount(root, ctx) {
     countUp(winEl, total, 300);
     if (inFree) {
       inFree = false;
+      setTrack('candy');
       stage.classList.remove('free');
       options.hidden = false;
       spinsBox.hidden = true;

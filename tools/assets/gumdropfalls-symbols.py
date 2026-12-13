@@ -756,12 +756,14 @@ BUILDERS = {
     'goldstar': build_goldstar,
 }
 
-os.makedirs(OUT, exist_ok=True)
-for name, build in BUILDERS.items():
-    if ONLY and name not in ONLY:
-        continue
-    scene = reset()
-    build()
-    scene.render.filepath = os.path.join(OUT, name + '.png')
-    bpy.ops.render.render(write_still=True)
-    print('rendered', name)
+# The renders run only when Blender is given this file: tools/assets/gumdropfalls-scene.py imports it for the builders and the light rig.
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True)
+    for name, build in BUILDERS.items():
+        if ONLY and name not in ONLY:
+            continue
+        scene = reset()
+        build()
+        scene.render.filepath = os.path.join(OUT, name + '.png')
+        bpy.ops.render.render(write_still=True)
+        print('rendered', name)

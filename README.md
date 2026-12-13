@@ -203,6 +203,7 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Gem Rush (slots) | 5 reels, 10 paylines, crown wild, star scatter. Flat version, plus **Gem Rush 3D** on real 3D drum reels | 101.0000% exact (`node tools/simulate-slots-exact.mjs`, enumerates all 79 million reel stops; the paytable scaled by 1.01/0.99 from the old 99%) |
 | Vault Rush Boost (player-favored) | Vault Rush 3D on a boosted paytable and coin scale (coins and the grand prize × 1.0314): lines 69.5617%, Hold & Win 32.5263% | 102.0880% exact (`node tools/simulate-holdwin.mjs`) |
 | Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | 99.0499% exact (lines 67.5139%, Hold & Win 31.5361%, `node tools/simulate-holdwin.mjs`) |
+| Gumdrop Falls (cascade slot) | 6×5 grid, no paylines: 8 or more of a kind pay anywhere, the winners burst and the grid refills until nothing pays. 4 lollipops start 10 free spins, where candy bombs (2× to 1000×) add up and multiply the spin's win, and 3 lollipops add 5 spins. Ante bet (1.25× the stake, twice the chance of free spins) and Buy free spins (100× the bet, play tokens). A round pays at most 10,000× | 96.03% ± 0.04 on a paid spin, 96.02% ± 0.04 with the ante bet, 95.92% ± 0.03 bought (simulated: 2e8 spins and 6e7 free rounds, `node tools/simulate-gumdropfalls.mjs --long`; the short run checks each mode against 96%) |
 | Blackjack | 3D table: 6 decks, dealer stands on all 17s, 3:2, double any two cards, no split yet; each hand from a fresh six-deck shoe | 99.0993% under the suggested chart (exact, `node tools/simulate-blackjack.mjs`) |
 | Blackjack Boost (player-favored) | Blackjack with naturals paying 2.2 to 1 | 101.9892% under the suggested chart (exact, closest pay to 102%, `node tools/simulate-blackjack.mjs`) |
 | European Roulette | 3D wheel and ball; single zero, straight 35:1, dozens/columns 2:1, even money 1:1 | 97.2973% on every bet (exact, `node tools/simulate-roulette.mjs`) |
@@ -462,6 +463,10 @@ Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time wit
 
 Vault Rush uses the generic Hold & Win respin mechanic with an original name, theme and art. It is
 not a copy of any commercial game, and the exact rules of any specific game were not verified.
+
+Gumdrop Falls uses the generic cascading pay-anywhere mechanic (free spins with multiplier symbols, an ante bet, a feature buy)
+with its own name, logo, symbols, backdrop, paytable, wording and sounds. Its movement and win flow follow a reference clip the owner
+supplied; no picture, sound, name or number was taken from that game.
 
 ## Free play
 

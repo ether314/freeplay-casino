@@ -3,6 +3,7 @@ import * as store from './store.js';
 import { h, s, fmt, fmtNum, fmtSigned, fmtDuration, modal, toast, countUp } from './ui.js';
 import * as lobby from './lobby.js';
 import * as gameArt from './games/new-game-art.js'; // lobby pictures for the 2026-12-09 games (games lane)
+import { artGumdropFalls } from './games/gumdropfalls-art.js'; // Gumdrop Falls' lobby picture (art lane, 2026-12-13)
 import { startAmbient } from './fx.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as audio from './audio.js';
@@ -37,6 +38,7 @@ const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: lazy('./games/slots.js'), art: lobby.artGemRush },
   { id: 'gem3d', name: 'Gem Rush 3D', cat: 'slots', blurb: 'Real 3D drum reels \u00b7 10 lines \u00b7 wild & scatter', mod: lazy('./games/gem3d.js'), art: lobby.artGem3d },
   { id: 'vaultrush', name: 'Vault Rush', cat: 'slots', blurb: 'Hold & Win respins · 4 jackpots', mod: lazy('./games/vault3d.js'), art: lobby.artVault },
+  { id: 'gumdropfalls', name: 'Gumdrop Falls', cat: 'slots', badge: 'NEW', blurb: 'Cascades · pay anywhere · multiplier bombs · 96% return', mod: lazy('./games/gumdropfalls.js'), art: artGumdropFalls },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: lazy('./games/blackjack.js'), art: lobby.artBlackjack },
   { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.2:1 · 102% return', mod: lazy('./games/blackjack-boost.js'), art: lobby.artBlackjack },
   { id: 'diceclimb', name: 'Dice Climb', cat: 'table', blurb: 'Pick safe rolls · a 1 or 2 busts · 96% return', mod: lazy('./games/diceclimb.js'), art: lobby.artOneDie },
@@ -888,6 +890,7 @@ TRACK_FOR.fourdice = 'lounge';
 TRACK_FOR.fourdiceboost = 'lounge';
 TRACK_FOR.longestrun = 'lounge';
 TRACK_FOR.longestrunboost = 'lounge';
+TRACK_FOR.gumdropfalls = 'candy';
 
 // ---- lock screen (break, out of coins) -------------------------------------------
 function showLock(r) {
