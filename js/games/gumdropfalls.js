@@ -17,8 +17,9 @@ const BETS = [100, 200, 500, 1000, 2500, 5000];
 const DIR = 'assets/gumdropfalls';
 const WIDTHS = [64, 96, 144, 192, 288, 384];
 const srcset = (name) => WIDTHS.map((w) => `${DIR}/sym/${name}-${w}.webp ${w}w`).join(', ');
-// a symbol is drawn a little larger than its row is tall: about a seventh of the screen's width on a phone, 104 px on a desktop
-const SIZES = '(max-width: 600px) 14vw, (max-width: 1100px) 10vw, 104px';
+// a symbol is drawn a little larger than its row is tall: about a seventh of the screen's width on a phone, 104 px on a desktop,
+// and up to 190 px in a large window, where the game grows past the site's column (css/gumdropfalls.css)
+const SIZES = '(max-width: 600px) 14vw, (max-width: 1100px) 10vw, (min-width: 1600px) and (min-height: 880px) 190px, 104px';
 const symImg = (kind, sizes = SIZES) => h('img', { src: `${DIR}/sym/${M.NAMES[kind]}-192.webp`, srcset: srcset(M.NAMES[kind]), sizes, alt: '', draggable: 'false' });
 
 const BIG_WIN = 10; // a spin that pays this many times the bet gets the win screen

@@ -41,6 +41,9 @@
 //   --one-seed with --motion: plays only the first bought round (a shorter film); the pace figures then rest on fewer samples
 //   --sync-control with --motion: starts every fall 120 ms late, so each landing comes 120 ms after its thud; the run passes only if the
 //              "sounds against the pictures" step reports the thuds and the landing chimes, and nothing else
+// Without --motion or --video the run also opens the game at 1280 by 720, 1920 by 1080 and 2560 by 1440 ("large windows"): the first
+// keeps the site's 1004 px column, the other two grow past it without passing the fold or the window's sides.
+// The "sounds against the pictures" step is judged only where nine frames in ten come within 25 ms of the last (see the step).
 const http = require('http'), fs = require('fs'), path = require('path'), url = require('url');
 const { execFileSync } = require('child_process');
 const { chromium } = require(execFileSync('npm', ['root', '-g']).toString().trim() + '/playwright');
@@ -157,6 +160,42 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       if (fails.length === failsBefore) console.log(`loading moment: grid out of sight, loader shown and SPIN, Space, Buy and Auto spins waiting while the pictures were held back 1.5 s; revealed whole when they came, with ${lost || 'no picture'} lost`);
       await slow.close();
     }
+    // ---- 0b. a large window: the site's game column is 1004 px wide, which left the game at half a 1920 by 1080 window's width with
+    //          a 729 px grid. From 1200 by 880 the game grows past that column as far as the window's height allows (never past the
+    //          fold, the window's sides or 1640 px), and from 1500 by 1000 its cards, bar and SPIN grow with it. A 1280 by 720
+    //          window keeps the column. Skipped with --motion and --video, which play a round and need the time. ----
+    if (!MOTION && !VIDEO) {
+      const failsBefore = fails.length, seen = [];
+      for (const [w, h] of [[1280, 720], [1920, 1080], [2560, 1440]]) {
+        const big = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+        const p = await big.newPage();
+        p.on('pageerror', (e) => errors.push(`${w} by ${h}: ` + e.message));
+        await p.goto(base + '#/' + ROUTE, { waitUntil: 'load' });
+        await p.waitForFunction(() => document.querySelectorAll('.gdf-sym').length === 30 && !document.querySelector('.gdf-stage').classList.contains('loading'), null, { timeout: 15000 });
+        await p.waitForTimeout(400);
+        const m = await p.evaluate(() => {
+          const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+          const st = box('.gdf-stage'), gr = box('.gdf-grid'), sp = box('.gdf-spin'), bar = box('.gdf-bar'), img = document.querySelector('.gdf-sym img'), ib = img.getBoundingClientRect();
+          const note = document.querySelector('.gdf-opt-note'), nl = note ? Math.round(note.getBoundingClientRect().height / parseFloat(getComputedStyle(note).lineHeight)) : 0;
+          return { stage: Math.round(st.width), left: Math.round(st.left), right: Math.round(innerWidth - st.right), bottom: Math.round(st.bottom), grid: Math.round(gr.width), spin: Math.round(sp.width), spinBottom: Math.round(sp.bottom), bar: Math.round(bar.height), stageH: Math.round(st.height), drawn: Math.round(ib.width), natural: img.naturalWidth, sideways: document.documentElement.scrollWidth - innerWidth, note: nl };
+        });
+        seen.push(`${w} by ${h}: stage ${m.stage} px, grid ${m.grid} px, SPIN ${m.spin} px`);
+        check(m.sideways <= 0, `at ${w} by ${h} the page scrolls sideways by ${m.sideways} px`);
+        check(m.left >= 32 && m.right >= 32 && Math.abs(m.left - m.right) <= 2, `at ${w} by ${h} the stage sits ${m.left} px from the left edge and ${m.right} px from the right`);
+        check(m.natural >= m.drawn, `at ${w} by ${h} a sweet is drawn ${m.drawn} px wide from a ${m.natural} px picture`);
+        if (h < 880) check(m.stage <= 1004, `at ${w} by ${h} the stage is ${m.stage} px wide: a window this short keeps the site's 1004 px column`);
+        else {
+          check(m.stage > 1004 && m.stage <= 1640, `at ${w} by ${h} the stage is ${m.stage} px wide (more than the 1004 px column and at most 1640 are expected)`);
+          check(m.bottom <= h && m.spinBottom <= h, `at ${w} by ${h} the stage ends at ${m.bottom} px and SPIN at ${m.spinBottom} px: below the fold`);
+          check(m.grid / w >= 0.45, `at ${w} by ${h} the grid is ${m.grid} px, ${Math.round(100 * m.grid / w)}% of the window's width (45% or more is expected)`);
+          check(m.spin >= 108, `at ${w} by ${h} SPIN is ${m.spin} px wide: it did not grow with the game`);
+          check(m.bar / m.stageH >= 0.1, `at ${w} by ${h} the bar is ${m.bar} px of a ${m.stageH} px stage (a tenth or more is expected)`);
+          check(m.note <= 1, `at ${w} by ${h} the ante card's note takes ${m.note} lines`);
+        }
+        await big.close();
+      }
+      if (fails.length === failsBefore) console.log('large windows: ' + seen.join('; ') + '; no sideways scroll, nothing below the fold, every sweet drawn from a picture at least its size');
+    }
     const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SHOTS ? 2 : 1, reducedMotion: MOTION ? 'no-preference' : 'reduce', ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: W, height: H } } } : {}) });
     await context.addInitScript(STUB);
     // The sounds against the pictures: every animation the show starts on a symbol or on a bomb's flying number is noted with the time
@@ -165,6 +204,10 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     await context.addInitScript(({ late, cols }) => {
       window.__gdfAnims = [];
       window.__gdfSfx = [];
+      // the time of every frame, to know whether the machine kept up (see "the sounds against the pictures")
+      window.__gdfFrames = [];
+      const frame = (ts) => { window.__gdfFrames.push(ts); requestAnimationFrame(frame); };
+      requestAnimationFrame(frame);
       const animate = Element.prototype.animate;
       Element.prototype.animate = function (kf, opts) {
         let kind = null;
@@ -660,6 +703,14 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       // moment on the page's clock (ms; below zero is the sound first). A player hears it about 10 ms later (the engine schedules
       // every effect 10 ms ahead) plus the device's output delay, and sees the picture at the frame's next refresh.
       const sync = await page.evaluate(() => ({ anims: window.__gdfAnims.filter((x) => x.start !== null), unstarted: window.__gdfAnims.filter((x) => x.start === null).length, sfx: window.__gdfSfx.filter((e) => e.name.startsWith('gf')) }));
+      // how the machine kept up while the rounds played: the gap between frames that nine in ten stay under. A screen draws one every
+      // 16.7 ms, and an animation begins at the second frame after the step that asks for it, so a sound leads its picture by about
+      // two frames whatever the game does. This headless browser draws without a graphics card. Measured 2026-12-13: at 390 by 844
+      // nine frames in ten came within 17 ms and the sounds led by 15 to 23 ms; at 1280 by 720, 33 ms, and 2 pops of 16 led by more
+      // than 60 ms; at 1920 by 1080 (a stage of 1250 by 920 px), 67 ms, and the sounds led by 35 to 71 ms. So the step is judged
+      // only where nine frames in ten come within 25 ms (a frame and a half): above that the figures are the machine's, not the game's.
+      const gapsBetween = await page.evaluate(() => { const f = window.__gdfFrames, out = []; for (let i = 1; i < f.length; i++) out.push(f[i] - f[i - 1]); return out.sort((x, y) => x - y); });
+      const frameMs = gapsBetween.length ? gapsBetween[Math.floor(gapsBetween.length * 0.9)] : NaN, keptUp = frameMs <= 25;
       const moment = (x) => x.start + x.delay + x.contact * x.duration;
       const kindOf = (k) => sync.anims.filter((x) => x.kind === k);
       const falls = kindOf('fall'), bursts = kindOf('burst'), grows = kindOf('grow'), flies = kindOf('fly');
@@ -693,7 +744,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
       }
       const pct = (a, q) => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[Math.min(b.length - 1, Math.floor(q * b.length))] : NaN; };
       const SYNC = [['a column\'s thud against its landing', 'thud'], ['a lollipop\'s or a bomb\'s chime against its landing', 'chime'], ['the pop against the burst', 'pop'], ['a bomb\'s bang against its number growing', 'bang'], ['the swish against the number leaving', 'swish'], ['the tick against the number arriving', 'tick'], ['every other sound against the frame after it', 'step']];
-      console.log('sounds against the pictures, ms (below zero: the sound is asked for first): ' + SYNC.map(([name, key]) => `${name} ${Math.round(pct(gaps[key], 0.5))} (${Math.round(Math.min(...gaps[key]))} to ${Math.round(Math.max(...gaps[key]))}, ${gaps[key].length} seen)`).join('; ') + `; ${sync.unstarted} animations never started`);
+      console.log('sounds against the pictures, ms (below zero: the sound is asked for first): ' + SYNC.map(([name, key]) => `${name} ${Math.round(pct(gaps[key], 0.5))} (${Math.round(Math.min(...gaps[key]))} to ${Math.round(Math.max(...gaps[key]))}, ${gaps[key].length} seen)`).join('; ') + `; ${sync.unstarted} animations never started; nine frames in ten came within ${Math.round(frameMs)} ms of the last`);
       if (process.env.SYNC_DUMP) fs.writeFileSync(process.env.SYNC_DUMP, JSON.stringify({ gaps, sync }));
       // Measured on 2026-12-13 over one bought round: the thud -19 (165 seen), the chime -17, the pop -20, the bang -22, the swish -15,
       // the tick +14 and the rest -5: an animation begins a frame or two after the step that starts it, and nothing is further out
@@ -704,13 +755,16 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         const a = gaps[key], mid = pct(a, 0.5), far = a.filter((x) => Math.abs(x) > 60).length;
         if (!a.length) syncFails.push([key, `sounds: ${name} was never seen`]);
         else if (Math.abs(mid) > 35) syncFails.push([key, `sounds: ${name} is ${Math.round(mid)} ms at the median over ${a.length} moments; within 35 ms is wanted`]);
-        else if (far >= 2 && far > a.length / 10) syncFails.push([key, `sounds: ${name} is more than 60 ms apart at ${far} moments of ${a.length}`]);
+        // with --shots or --video the single moments are not judged: a screenshot holds the page's frames back (by up to a second, at
+        // 1280 by 720) while its timers run on, so the sounds of that moment come before their pictures in the test alone
+        else if (!SHOTS && !VIDEO && far >= 2 && far > a.length / 10) syncFails.push([key, `sounds: ${name} is more than 60 ms apart at ${far} moments of ${a.length}`]);
       }
       if (SYNC_CONTROL) {
         const seen = syncFails.map(([key]) => key).sort().join(' ');
         check(seen === 'chime thud', `control: with every fall started 120 ms late the step reported "${seen || 'nothing'}", not the thuds and the landing chimes alone`);
         if (seen === 'chime thud') console.log(`control: every fall started 120 ms late; the step reported the thuds (${Math.round(pct(gaps.thud, 0.5))} ms) and the landing chimes (${Math.round(pct(gaps.chime, 0.5))} ms), and nothing else`);
-      } else for (const [, msg] of syncFails) check(false, msg);
+      } else if (!keptUp) console.log(`sounds against the pictures: not judged, the machine drew too slowly (nine frames in ten within ${Math.round(frameMs)} ms; 25 ms or less is needed)${syncFails.length ? '. It would have reported: ' + syncFails.map(([key]) => key).join(', ') : ''}`);
+      else for (const [, msg] of syncFails) check(false, msg);
     }
 
     // ---- 2. twelve paid spins, then one with the ante bet ----

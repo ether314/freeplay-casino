@@ -749,6 +749,75 @@ body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter:
   .gdf-plaque { padding: 3px 24px 6px; }
 }
 
+/* ---------- a large desktop window: the game grows past the site's 1060 px column ----------
+   The reference fills its screen. Held to the column, the game took 52% of a 1920 by 1080 window's width with a grid 729 px wide, and
+   39% of a 2560 by 1440 one. Here the frame is as tall as the window allows ((100dvh - 356px) * 1.456 wide, the frame's own rule) and
+   the game is as wide as that frame needs: the frame, the side column (186 px, or 17% of the stage once that is more), the 14 px gap
+   and the stage's 28 px of padding. It never passes the window less 32 px a side, nor 1640 px, and is never narrower than the column.
+   Windows under 1200 px wide or 880 px tall are untouched (there the frame is already as large as the window's height allows). */
+@media (min-width: 1200px) and (min-height: 880px) {
+  .game.gumdropfalls {
+    --gf-frame: calc((100dvh - 356px - var(--gf-more, 0px)) * 1.456);
+    --gf-wide: max(100%, min(max(calc(var(--gf-frame) + 228px), calc((var(--gf-frame) + 37.24px) / 0.83)), calc(100vw - 64px), 1640px));
+    width: var(--gf-wide);
+    margin-inline: calc((100% - var(--gf-wide)) / 2);
+  }
+  .game.gumdropfalls .gdf-stage { grid-template-columns: minmax(150px, max(186px, 17%)) minmax(0, 1fr); }
+  /* a stage this wide is past the 1280 px picture: the valley is drawn from the 1920 px one on every screen */
+  .game.gumdropfalls .gdf-backdrop { background-image: url('../assets/gumdropfalls/backdrop-1920.webp'), linear-gradient(180deg, #5a35cf 0%, #9a55e2 42%, #ff8fd0 78%, #ffd0ea 100%); }
+  .game.gumdropfalls .gdf-backdrop::before { background-image: url('../assets/gumdropfalls/backdrop-night-1920.webp'); }
+}
+/* In a window of 1500 by 1000 px or more the grid is half as large again as in the column, so everything around it grows by --gf-k (1.2,
+   and 1.4 from 2000 by 1300): the side cards, the banner, the status line, the bar and the SPIN button, the cards and the win screen.
+   Left at their sizes they read as small print beside the grid (the bar was 9% of the stage's height; the reference's is 11%).
+   --gf-more is the height those larger parts add, which the frame gives up so the stage still ends above the fold. */
+@media (min-width: 1500px) and (min-height: 1000px) {
+  .game.gumdropfalls { --gf-k: 1.2; --gf-more: 36px; }
+}
+@media (min-width: 2000px) and (min-height: 1300px) {
+  .game.gumdropfalls { --gf-k: 1.4; --gf-more: 72px; }
+}
+@media (min-width: 1500px) and (min-height: 1000px) {
+  .game.gumdropfalls .gdf-side { gap: calc(10px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-options { gap: calc(10px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-opt { min-height: calc(62px * var(--gf-k)); padding-block: calc(8px * var(--gf-k)) calc(9px * var(--gf-k)); border-radius: calc(18px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-opt-title, .game.gumdropfalls .gdf-ante-state { font-size: calc(15px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-ante-state { min-width: calc(52px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-buy-price { font-size: calc(21px * var(--gf-k)); }
+  /* the ante card's note grows half as much, so "Double chance of free spins" stays on one line in the side column */
+  .game.gumdropfalls .gdf-opt-note { font-size: calc(12px * (1 + (var(--gf-k) - 1) / 2)); text-wrap: balance; }
+  .game.gumdropfalls .gdf-boost-tag { font-size: calc(14px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-spins { border-radius: calc(18px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-spins span { font-size: calc(23px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-spins-n { font-size: calc(66px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-log-row { grid-template-columns: calc(22px * var(--gf-k)) calc(32px * var(--gf-k)) 1fr; font-size: calc(16px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-log-row img { width: calc(32px * var(--gf-k)); height: calc(32px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-tools .pm-btn { min-height: calc(44px * var(--gf-k)); padding: calc(6px * var(--gf-k)) calc(14px * var(--gf-k)); font-size: calc(15px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-banner { width: min(100%, calc(520px * var(--gf-k))); height: calc(46px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-tip { font-size: calc(17px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-banner-label { font-size: calc(15px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-banner-amount, .game.gumdropfalls .gdf-banner-mult { font-size: calc(27px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-line { min-height: calc(28px * var(--gf-k)); padding: calc(4px * var(--gf-k)) calc(16px * var(--gf-k)); font-size: calc(15px * var(--gf-k)); line-height: calc(20px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-line-sym { width: calc(26px * var(--gf-k)); height: calc(26px * var(--gf-k)); margin-block: calc(-5px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-bar { gap: calc(14px * var(--gf-k)); padding: calc(10px * var(--gf-k)) calc(20px * var(--gf-k)) calc(12px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-label { font-size: calc(13px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-val { font-size: calc(21px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-win-val { font-size: calc(34px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-bet-val { min-width: calc(84px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-step { width: calc(44px * var(--gf-k)); height: calc(44px * var(--gf-k)); font-size: calc(26px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-spin { width: calc(92px * var(--gf-k)); height: calc(92px * var(--gf-k)); margin-top: calc(-30px * var(--gf-k)); font-size: calc(25px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-card { max-width: min(92%, calc(470px * var(--gf-k))); padding: calc(20px * var(--gf-k)) calc(36px * var(--gf-k)) calc(22px * var(--gf-k)); border-radius: calc(30px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-overlay.extra .gdf-card { padding: calc(12px * var(--gf-k)) calc(34px * var(--gf-k)) calc(16px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-card-kicker { font-size: calc(19px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-card-num { font-size: calc(104px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-overlay.extra .gdf-card-num { font-size: calc(84px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-card-title { font-size: calc(44px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-card-note, .game.gumdropfalls .gdf-big-sub { font-size: calc(15px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-big-star { width: calc(82px * var(--gf-k)); height: calc(82px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-big-star.s1 { width: calc(108px * var(--gf-k)); height: calc(108px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-big-word { font-size: calc(92px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-big-amount { font-size: calc(68px * var(--gf-k)); }
+}
 @media (prefers-reduced-motion: reduce) {
   .gdf-sym.win, .gdf-sym.lolly-win, .gdf-sym.lolly-flip img, .gdf-lollipop.landed img, .gdf-bomb.landed img, .gdf-tip.in, .gdf-big-glow, .gdf-log-row, .gdf-spins, .gdf-card, .gdf-plaque, .gdf-big-word, .gdf-big-letter, .gdf-spins-n.tick, .gdf-banner-win.bump .gdf-banner-mult, .gdf-banner-win.multiplied .gdf-banner-amount, .gdf-big-amount.done, .modal.gdf-modal, .gdf-buy-lolly, .gdf-step.nudge, .gdf-opt.nudge { animation: none; }
   body:has(.game.gumdropfalls) .modal.pm-modal { animation: none; }
