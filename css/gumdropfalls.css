@@ -129,8 +129,11 @@
 .gdf-banner-win { display: flex; align-items: baseline; gap: 10px; opacity: 0; transform: translateY(45%); }
 .gdf-stage.winning .gdf-banner-idle { opacity: 0; transform: translateY(-45%); }
 .gdf-stage.winning .gdf-banner-win { opacity: 1; transform: none; }
-.gdf-tip { display: inline-block; font-size: 17px; letter-spacing: 0.05em; text-shadow: 0 2px 0 rgba(70, 0, 50, 0.8); }
+/* the idle line and, while it turns over, the line it replaces share one cell and cross over */
+.gdf-banner-idle { display: grid; place-items: center; }
+.gdf-tip { grid-area: 1 / 1; display: inline-block; font-size: 17px; letter-spacing: 0.05em; text-shadow: 0 2px 0 rgba(70, 0, 50, 0.8); }
 .gdf-tip.in { animation: gdf-tip 0.42s ease-out; }
+.gdf-tip.out { animation: gdf-tip-out 0.42s ease-in forwards; }
 .gdf-banner-label { font-size: 15px; letter-spacing: 0.06em; color: #ffe3f3; text-shadow: 0 2px 0 rgba(70, 0, 50, 0.8); }
 .gdf-banner-amount { font-size: 27px; line-height: 1; color: var(--gf-sun); -webkit-text-stroke: 5px #5a0a3a; paint-order: stroke fill; font-variant-numeric: tabular-nums; }
 .gdf-banner-mult { font-style: normal; font-size: 27px; line-height: 1; color: #a8f6ff; -webkit-text-stroke: 5px #1a2f6e; paint-order: stroke fill; }
@@ -316,6 +319,7 @@
 @keyframes gdf-boom { 0% { transform: scale(1); filter: none; opacity: 1; } 45% { transform: scale(1.22); filter: brightness(2); opacity: 1; } 100% { transform: scale(1.5); filter: brightness(3); opacity: 0; } }
 @keyframes gdf-fuse { 0% { scale: 1; rotate: 0deg; opacity: 1; } 25% { scale: 0.6; rotate: 22deg; opacity: 0.85; } 50% { scale: 1.2; rotate: 45deg; opacity: 1; } 75% { scale: 0.75; rotate: 12deg; opacity: 0.9; } }
 @keyframes gdf-tip { from { opacity: 0; transform: translateY(70%); } to { opacity: 1; transform: none; } }
+@keyframes gdf-tip-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-70%); } }
 @keyframes gdf-bump { 0% { scale: 1; } 40% { scale: 1.32; } 100% { scale: 1; } }
 @keyframes gdf-tick { 0% { scale: 1.45; } 100% { scale: 1; } }
 @keyframes gdf-log-in { from { opacity: 0; transform: translateX(-60%); } to { opacity: 1; transform: none; } }

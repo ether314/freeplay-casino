@@ -96,6 +96,24 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     const clouds0 = await cloudsAt();
     check(clouds0.length === 3, `the backdrop holds ${clouds0.length} clouds, not 3`);
 
+    // the banner's idle line turns over every few seconds: the old line leaves as the new one comes in, so at no frame is the
+    // banner empty. Watched for seven seconds (two changes): the more visible of the two lines never drops under half strength.
+    if (MOTION) {
+      const least = await page.evaluate(() => new Promise((done) => {
+        let low = 1;
+        const t0 = performance.now();
+        const step = () => {
+          const most = Math.max(0, ...[...document.querySelectorAll('.gdf-banner-idle .gdf-tip')].map((t) => +getComputedStyle(t).opacity));
+          low = Math.min(low, most);
+          if (performance.now() - t0 < 7000) requestAnimationFrame(step);
+          else done(low);
+        };
+        requestAnimationFrame(step);
+      }));
+      check(least >= 0.5, `the banner's idle line faded to ${least.toFixed(2)} of its strength while it turned over: the banner looked empty`);
+      console.log(`banner tips: the line never fades below ${least.toFixed(2)} of its strength while it turns over`);
+    }
+
     const rounds = () => page.evaluate(() => window.__gdfRounds);
     const roundDone = async (n, ms) => { await page.waitForFunction((k) => window.__gdfRounds.length >= k, n, { timeout: ms }); return (await rounds())[n - 1]; };
     const winText = () => page.evaluate(() => document.querySelector('.gdf-win-val').textContent);

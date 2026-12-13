@@ -14,7 +14,8 @@
 - The win screen opens the way the reference's does: the plaque first, already counting, then the word grows above it and three stars pop in quick succession. Fixed: each star used to flash as a flat yellow block before its picture appeared.
 - Free spins keep the reference's rhythm: a grid that pays nothing now rests a little under a second before the next one falls (it used to hurry on after 0.6 s).
 - Extra free spins arrive like the reference's: the grid rests a beat, the +5 card comes up, and the three lollipops turn on their sticks while it shows.
-- The line under the grid names a win with the sweet's own picture ("9× 🍓 pays" in the game's art), as the reference does. On a phone this is where each win is itemized.
+- The line under the grid names a win with the sweet's own picture ("9× [strawberry] pays"), as the reference does. On a phone this is where each win is itemized.
+- The tips in the banner over the grid now cross over as they change. The banner used to be empty for a moment between two tips.
 
 ## Games lane: new game Dice Order and Dice Order Boost
 

@@ -187,6 +187,18 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     if (dead || stage.classList.contains('winning')) return;
     const tips = inFree ? TIPS.free : TIPS.base;
     tipIdx = (tipIdx + 1) % tips.length;
+    // the old line leaves as the new one comes in, so the banner is never empty between them (the reference's tips cross over)
+    if (!calm()) {
+      const old = tipEl.cloneNode(true);
+      old.className = 'gdf-tip out';
+      old.setAttribute('aria-hidden', 'true');
+      tipEl.after(old);
+      const gone = setTimeout(() => {
+        timers.delete(gone);
+        old.remove();
+      }, 460);
+      timers.add(gone);
+    }
     tipEl.classList.remove('in');
     void tipEl.offsetWidth;
     tipEl.textContent = tips[tipIdx];
