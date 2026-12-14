@@ -18,7 +18,8 @@
   --ring-anim: sk-bulbs 0.9s steps(1) infinite;
   --cell-bg: linear-gradient(180deg,#fff8e6,#f6e3b4);
   --cell-bd: #d4a017;
-  --cell-sh: 0 4px 0 #7a1010, 0 10px 12px rgba(0,0,0,.5), inset 0 3px 6px #fff, inset 0 -6px 10px rgba(212,160,23,.32);
+  --cell-sh: 0 4px 0 #7a1010, 0 10px 12px rgba(0,0,0,.5);
+  --plate: url('../assets/slotscenes/plate-vegas.webp');
   --fx: radial-gradient(ellipse 50% 40% at 50% 0%, rgba(255,230,150,.28), transparent 70%), url('../assets/slotscenes/frame-vegas-b.webp') 0 0 / 1px 1px no-repeat;
   --fx-anim: sk-flicker 4.2s ease-in-out infinite;
   --msg-bd: #ffd23f;
@@ -36,7 +37,8 @@
   --ring-anim: sk-neon 3.2s ease-in-out infinite;
   --cell-bg: linear-gradient(180deg,#241660,#0b0728);
   --cell-bd: #00f0ff;
-  --cell-sh: 0 0 0 1px #ff2bd6, 0 0 14px rgba(0,240,255,.8), inset 0 0 16px rgba(255,43,214,.4);
+  --cell-sh: 0 0 0 1px #ff2bd6, 0 0 14px rgba(0,240,255,.8);
+  --plate: url('../assets/slotscenes/plate-neon.webp');
   --fx: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px), linear-gradient(180deg, transparent 0 40%, rgba(0,240,255,.18) 50%, transparent 60%) 0 0 / 100% 220%;
   --fx-anim: sk-scan 4.6s linear infinite;
   --msg-bd: #00f0ff;
@@ -54,7 +56,8 @@
   --ring-anim: sk-sheen 6s ease-in-out infinite;
   --cell-bg: linear-gradient(180deg,#fff9e6,#ecd9a8);
   --cell-bd: #c79a1a;
-  --cell-sh: 0 4px 0 #4a0a22, 0 9px 12px rgba(0,0,0,.5), inset 0 3px 5px #fff, inset 0 0 0 2px rgba(199,154,26,.5);
+  --cell-sh: 0 4px 0 #4a0a22, 0 9px 12px rgba(0,0,0,.5);
+  --plate: url('../assets/slotscenes/plate-royal.webp');
   --fx: linear-gradient(115deg, transparent 40%, rgba(255,240,180,.35) 50%, transparent 60%) 0 0 / 250% 100%;
   --fx-anim: sk-glint 7s ease-in-out infinite;
   --msg-bd: #d4a017;
@@ -72,7 +75,8 @@
   --ring-anim: none;
   --cell-bg: linear-gradient(180deg,#f9ecce,#d9bf8d);
   --cell-bd: #8a5a1a;
-  --cell-sh: 0 4px 0 #3a2410, 0 9px 12px rgba(0,0,0,.55), inset 0 2px 4px #fff7e0, inset 0 -6px 10px rgba(122,78,26,.38);
+  --cell-sh: 0 4px 0 #3a2410, 0 9px 12px rgba(0,0,0,.55);
+  --plate: url('../assets/slotscenes/plate-saloon.webp');
   --fx: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,226,150,.3), transparent 70%);
   --fx-anim: sk-sway 5s ease-in-out infinite;
   --msg-bd: #b0842c;
@@ -90,7 +94,8 @@
   --ring-anim: sk-orbit 14s linear infinite;
   --cell-bg: linear-gradient(180deg,#1c2660,#080c2a);
   --cell-bd: #9ad1ff;
-  --cell-sh: 0 0 0 1px #3a4aa0, 0 0 14px rgba(120,190,255,.55), inset 0 0 14px rgba(120,160,255,.32);
+  --cell-sh: 0 0 0 1px #3a4aa0, 0 0 14px rgba(120,190,255,.55);
+  --plate: url('../assets/slotscenes/plate-cosmos.webp');
   --fx: radial-gradient(1.2px 1.2px at 70% 14%, #fff, transparent), radial-gradient(1px 1px at 33% 71%, #cfe3ff, transparent), radial-gradient(1.4px 1.4px at 22% 84%, #fff, transparent), radial-gradient(1px 1px at 77% 62%, #fff, transparent), radial-gradient(1.2px 1.2px at 91% 30%, #ffe9c2, transparent), radial-gradient(1px 1px at 46% 90%, #cfe3ff, transparent);
   --fx-anim: sk-twinkle 3.4s ease-in-out infinite;
   --msg-bd: #9ad1ff;
@@ -108,7 +113,8 @@
   --ring-anim: none;
   --cell-bg: linear-gradient(180deg,#f6fffe,#c0f0ee);
   --cell-bd: #ffffff;
-  --cell-sh: 0 4px 0 #0b6a7a, 0 9px 12px rgba(0,40,70,.5), inset 0 3px 6px #fff, inset 0 -8px 12px rgba(40,190,200,.38);
+  --cell-sh: 0 4px 0 #0b6a7a, 0 9px 12px rgba(0,40,70,.5);
+  --plate: url('../assets/slotscenes/plate-deepsea.webp');
   --fx: radial-gradient(circle at 12% 88%, rgba(255,255,255,.75) 0 3px, transparent 4px) 0 0 / 70px 90px, radial-gradient(circle at 60% 60%, rgba(255,255,255,.6) 0 2px, transparent 3px) 0 0 / 53px 71px, radial-gradient(circle at 85% 30%, rgba(255,255,255,.7) 0 4px, transparent 5px) 0 0 / 97px 120px;
   --fx-anim: sk-bubbles 9s linear infinite;
   --msg-bd: #7fe0e0;
@@ -126,7 +132,8 @@
   --ring-anim: none;
   --cell-bg: linear-gradient(180deg,#fffdf0,#e6f3cf);
   --cell-bd: #e0b030;
-  --cell-sh: 0 4px 0 #13582a, 0 9px 12px rgba(0,50,20,.5), inset 0 3px 5px #fff, inset 0 -7px 10px rgba(60,160,80,.3);
+  --cell-sh: 0 4px 0 #13582a, 0 9px 12px rgba(0,50,20,.5);
+  --plate: url('../assets/slotscenes/plate-emerald.webp');
   --fx: radial-gradient(circle at 20% 70%, rgba(255,240,150,.9) 0 2px, transparent 3px) 0 0 / 64px 80px, radial-gradient(circle at 70% 30%, rgba(255,255,255,.9) 0 2px, transparent 3px) 0 0 / 88px 96px;
   --fx-anim: sk-twinkle 2.8s ease-in-out infinite;
   --msg-bd: #f2c230;
@@ -144,7 +151,8 @@
   --ring-anim: none;
   --cell-bg: linear-gradient(180deg,#fffdfb,#fde3ea);
   --cell-bd: #c8161d;
-  --cell-sh: 0 4px 0 #6a0a10, 0 9px 12px rgba(60,0,20,.5), inset 0 3px 5px #fff, inset 0 0 0 2px rgba(200,22,29,.18);
+  --cell-sh: 0 4px 0 #6a0a10, 0 9px 12px rgba(60,0,20,.5);
+  --plate: url('../assets/slotscenes/plate-blossom.webp');
   --fx: radial-gradient(circle at 30% 10%, #fff 0 3px, transparent 4px) 0 0 / 80px 100px, radial-gradient(circle at 70% 30%, #ffd0dc 0 3px, transparent 4px) 0 0 / 110px 90px, radial-gradient(circle at 10% 50%, #fff 0 2px, transparent 3px) 0 0 / 60px 120px;
   --fx-anim: sk-petals 11s linear infinite;
   --msg-bd: #c8161d;
@@ -162,7 +170,7 @@
   --ring-anim: sk-ember 2.6s ease-in-out infinite;
   --cell-bg: linear-gradient(180deg,#3a2a26,#140a08);
   --cell-bd: #ff8a1f;
-  --cell-sh: 0 0 0 1px #6a1a00, 0 0 14px rgba(255,110,20,.6), inset 0 0 14px rgba(255,90,0,.38);
+  --cell-sh: 0 0 0 1px #6a1a00, 0 0 14px rgba(255,110,20,.6);
   --fx: radial-gradient(circle at 20% 90%, #ffb040 0 2px, transparent 3px) 0 0 / 60px 110px, radial-gradient(circle at 70% 80%, #ff7a1a 0 2px, transparent 3px) 0 0 / 84px 130px, radial-gradient(circle at 45% 95%, #ffd070 0 1.6px, transparent 2.6px) 0 0 / 47px 90px;
   --fx-anim: sk-sparks 6s linear infinite;
   --msg-bd: #ff8a1f;
@@ -194,9 +202,10 @@ html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wil
   filter: var(--ring-filter);
 }
 
-/* The reel cells: a plate in the world's own material */
+/* The reel cells: a modeled plate in the world's own material (tools/assets/slot-plates.py; the cells are square, so one picture stretches to fit,
+   and the gradient under it shows through if the picture is late). The bevel is in the picture, so only the shadows that fall outside the cell are left here. */
 html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost) :is(.tr-reel, .ww-reel, .bb-reel, .sd-reel, .tw-reel, .cs-cell, .lk-cell) {
-  background: var(--cell-bg) !important;
+  background: var(--plate, none) center / 100% 100% no-repeat, var(--cell-bg) !important;
   border-color: var(--cell-bd) !important;
   box-shadow: var(--cell-sh) !important;
 }

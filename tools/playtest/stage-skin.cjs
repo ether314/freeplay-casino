@@ -18,6 +18,7 @@
 //   - FRAME: each small slot's stage wears the modeled frame of its world (slotscenes/frame-<theme>.webp, a nine-slice border: slice 120, 40 px wide, round),
 //     the picture loads, the band sits 5 px over the stage's padding; Triple Seven's bulbs chase between two pictures and stand still with reduced motion;
 //     a control with the stage sheet switched off must be seen by the frame check.
+//   - PLATE: each reel cell (all but Cluster Pop, which has none) sits on its world's modeled plate (slotscenes/plate-<theme>.webp, 200), with no inset shadow over it.
 // Exit 1 on any failure. About two minutes.
 const http = require('http');
 const fs = require('fs');
@@ -135,6 +136,13 @@ server.listen(0, async () => {
       if (r.after === 'none' || r.after === 'normal' || !r.ring || r.ring === 'none') fail(`${route}: ${box} has no frame (${r.after}, ${(r.ring || '').slice(0, 60)})`);
       if (r.ring.includes('rgb(255, 79, 163) 0px, rgb(255, 79, 163) 10px')) fail(`${route}: ${box} still has the candy-cane frame`);
       for (const p of frameProblems(r, theme)) fail(`${route}: ${p}`);
+      if (cell) {
+        // the plate: a modeled picture behind each cell (tools/assets/slot-plates.py), its bevel in the picture, so no inset shadow is left on the cell
+        const [shadow, bg] = r.cell.split('|');
+        if (!bg.includes(`slotscenes/plate-${theme}.webp`)) fail(`${route}: ${cell} has no ${theme} plate (${bg.slice(0, 70)})`);
+        if (/inset/.test(shadow)) fail(`${route}: ${cell} still has an inset shadow over the plate (${shadow.slice(0, 70)})`);
+        if (page.hits[`/assets/slotscenes/plate-${theme}.webp`] !== 200) fail(`${route}: the plate picture came back ${page.hits[`/assets/slotscenes/plate-${theme}.webp`]}`);
+      }
       if (page.hits[`/assets/slotscenes/frame-${theme}.webp`] !== 200) fail(`${route}: the frame picture came back ${page.hits[`/assets/slotscenes/frame-${theme}.webp`]}`);
       if (r.fx === 'none') fail(`${route}: ${box} has no light effect`);
       if (cell && (r.cell || '').includes('rgb(194, 48, 124)')) fail(`${route}: ${cell} still has the candy plum lip`);

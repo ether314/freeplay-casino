@@ -1,6 +1,7 @@
 ## Art lane: modeled frames for the nine small slots (owner's goal, 2026-12-14)
 
 - **Each slot world has a frame that is an object, not a gradient.** Triple Seven is a red enamel marquee with glass bulbs that chase, Nudge Reels a black rail with neon tubes, Wild Triple a gilded molding with rubies, Bell Bonus iron-bound planks with hammered brass corners, Star Double a titanium orbit with a glowing line and corner stars, Two Reel a hemp rope with starfish, Lucky Five green enamel with gold clovers, Cherry Scatter bamboo with blossoms and Cluster Pop riveted iron with a molten channel. They are modeled and rendered in Blender and drawn round the reels as a nine-slice picture, so they follow each stage's rounded corners at any width and shrink to a third of their size on a phone held sideways. Each is 14 to 24 KB and loads only on its own slot. The status line, reels and symbols are unchanged.
+- **Every reel cell sits on a modeled plate of its world** (cream enamel in brass, violet glass in chrome with a neon line, ivory marble in gold, parchment in planks, navy glass in titanium, aqua glass in a pearl rim, porcelain in green enamel, pink lacquer in rose gold), 5 to 7 KB each. The symbols and the winning-cell glow are unchanged.
 
 ## Art lane: new music for every mood, and a sound for every slot world (owner's request, 2026-12-14)
 

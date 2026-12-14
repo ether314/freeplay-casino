@@ -175,6 +175,28 @@ def scene_url(t, pos):
     return f"url('../assets/slotscenes/{t['key']}-1000.webp') {pos}"
 
 
+def plate_prop(t):
+    """The modeled plate behind each reel cell (tools/assets/slot-plates.py; Cluster Pop has no cells of its own)."""
+    return "" if t["key"] == "forge" else f"  --plate: url('../assets/slotscenes/plate-{t['key']}.webp');\n"
+
+
+def outer_shadows(sh):
+    """A cell's shadows without the inset ones: the plate carries its own bevel, so only what falls outside the cell is left to the stylesheet."""
+    parts, depth, cur = [], 0, ""
+    for ch in sh:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        if ch == "," and depth == 0:
+            parts.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    parts.append(cur.strip())
+    return ", ".join(p for p in parts if not p.startswith("inset"))
+
+
 def frame_url(key):
     """The nine-slice picture of a world's frame (tools/assets/slot-frames.py renders it; the web copy is assets/slotscenes/frame-<key>.webp)."""
     return "url('../assets/slotscenes/frame-" + key + ".webp')"
@@ -210,7 +232,7 @@ def stage_css():
         o.append(f"{sel(t['games'])} {{\n"
                  f"  --sk-theme: {t['key']};\n  --st-bg: {dim(t)}{scene_url(t, 'center 58% / cover')}, {t['st_bg']};\n  --st-r: {t['st_r']};\n  --st-shadow: {t['st_inset']}, {t['st_drop']};\n"
                  f"  --ring-b: {t['ring_b']}px;\n  --fr-img: {frame_url(t['key'])};\n{frame_b(t)}  --ring-filter: {t['ring_filter']};\n  --ring-anim: {t['ring_anim']};\n"
-                 f"  --cell-bg: {t['cell_bg']};\n  --cell-bd: {t['cell_bd']};\n  --cell-sh: {t['cell_sh']};\n"
+                 f"  --cell-bg: {t['cell_bg']};\n  --cell-bd: {t['cell_bd']};\n  --cell-sh: {outer_shadows(t['cell_sh'])};\n{plate_prop(t)}"
                  f"  --fx: {t['fx']};\n  --fx-anim: {t['fx_anim']};\n  --msg-bd: {t['msg_bd']};\n  --msg-sh: {t['msg_sh']};\n  --win-glow: {t['win_glow']};\n}}\n")
     games = [g for t in T for g in t["games"]]
     S = f"html body {sel(games)} :is({STAGES})"
@@ -240,9 +262,10 @@ html body {sel(games)} :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels
   filter: var(--ring-filter);
 }}
 
-/* The reel cells: a plate in the world's own material */
+/* The reel cells: a modeled plate in the world's own material (tools/assets/slot-plates.py; the cells are square, so one picture stretches to fit,
+   and the gradient under it shows through if the picture is late). The bevel is in the picture, so only the shadows that fall outside the cell are left here. */
 {C} {{
-  background: var(--cell-bg) !important;
+  background: var(--plate, none) center / 100% 100% no-repeat, var(--cell-bg) !important;
   border-color: var(--cell-bd) !important;
   box-shadow: var(--cell-sh) !important;
 }}
