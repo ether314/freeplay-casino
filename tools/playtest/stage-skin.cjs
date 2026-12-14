@@ -289,6 +289,11 @@ server.listen(0, async () => {
       const anim = await page.evaluate(() => { const i = document.querySelector('.game img[alt]'); return i ? getComputedStyle(i).animationName : 'no picture'; });
       if (!imgs.length || anim !== want) fail(`triple${reduced ? ' (reduced motion)' : ''}: a symbol's animation is "${anim}", expected "${want}"`);
       else ok(`triple${reduced ? ' (reduced motion)' : ''}: a symbol drops in with ${want}`);
+      // the title sign's glint: a pseudo-element animation, off with reduced motion
+      const glint = await page.evaluate(() => { const g = document.querySelector('.game .sk-sign'); return g ? getComputedStyle(g, '::after').animationName : 'no sign'; });
+      const wantGlint = reduced ? 'none' : 'sk-sign-glint';
+      if (glint !== wantGlint) fail(`triple${reduced ? ' (reduced motion)' : ''}: the sign's glint is "${glint}", expected "${wantGlint}"`);
+      else ok(`triple${reduced ? ' (reduced motion)' : ''}: the sign's glint is ${wantGlint}`);
       await ctx.close();
     }
   }

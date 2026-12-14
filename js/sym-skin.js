@@ -47,6 +47,7 @@ function sign(box) {
   const el = document.createElement('div');
   el.className = 'sk-sign';
   el.setAttribute('aria-hidden', 'true');
+  el.dataset.world = world;
   el.style.cssText = `display:block;position:relative;z-index:3;width:min(240px,80%);aspect-ratio:600/144;margin:0 auto -18px;pointer-events:none;user-select:none;background:url(assets/slotscenes/sign-${world}.webp) center/100% 100% no-repeat;filter:drop-shadow(0 5px 7px rgba(0,0,0,.28))`;
   const title = game.querySelector('h1');
   if (title && /boost/i.test(title.textContent)) {

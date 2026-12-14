@@ -9,6 +9,7 @@
 - **Each small slot has its own lobby card**: the 18 small-slot cards (nine games and their Boosts) in the lobby now show a rendered cover of their world (a casino marquee, neon, a royal court, a saloon, deep space, the sea floor, a jade garden, a blossom grove, a forge) with the game's own symbols, instead of the old flat tile.
 - **Each small slot hangs a modeled title sign above its reels**, like a cabinet topper: red enamel with chasing bulbs, neon tubes, gilt on claret, a painted plank, titanium on navy glass, coral and pearl, gold on jade, pink lacquer with petals, glowing iron. The page's own heading is unchanged; the sign is decoration and is hidden on a sideways phone.
 - **A Boost page's sign wears a small red BOOST plaque** on its corner, so the 102% version is told apart from the base game at a glance.
+- **The title signs catch the light**: a soft glint sweeps across each one every few seconds (off with reduced motion).
 
 ## Art lane: new music for every mood, and a sound for every slot world (owner's request, 2026-12-14)
 

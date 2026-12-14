@@ -354,6 +354,14 @@ html body {sel(games)} > .dice-message {{
   .game .sk-sign:has(+ .cp-board) {{ width: 264px !important; }}
 }}
 """)
+    # the title signs (js/sym-skin.js) catch the light now and then: a soft white band sweeps across each one, clipped to the sign's own picture by a mask
+    o.append("\n/* A glint sweeps across each title sign every few seconds (masked to the sign's own shape) */\n@media (prefers-reduced-motion: no-preference) {\n")
+    for t in T:
+        k = t['key']
+        o.append(f".game .sk-sign[data-world='{k}']::after {{ content: ''; position: absolute; inset: 0; pointer-events: none; "
+                 f"-webkit-mask: url('../assets/slotscenes/sign-{k}.webp') center / 100% 100% no-repeat; mask: url('../assets/slotscenes/sign-{k}.webp') center / 100% 100% no-repeat; "
+                 f"background: linear-gradient(105deg, transparent 43%, rgba(255, 255, 255, 0.5) 50%, transparent 57%) 130% 0 / 260% 100% no-repeat; animation: sk-sign-glint 7s ease-in-out infinite; }}\n")
+    o.append("  @keyframes sk-sign-glint { 0%, 72% { background-position: 130% 0; } 100% { background-position: -40% 0; } }\n}\n")
     return "".join(o)
 
 
