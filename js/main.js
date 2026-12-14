@@ -946,8 +946,6 @@ function renderWallet() {
   netEl.className = 'net ' + (net > 0 ? 'up' : net < 0 ? 'down' : '');
 }
 
-const crown = () =>
-  s('svg', { class: 'crown-ico', viewBox: '0 0 64 64', 'aria-hidden': 'true' }, s('path', { d: 'M6 50 2 18l16 14 14-22 14 22 16-14-4 32Z', fill: 'currentColor' }), s('rect', { x: 8, y: 52, width: 48, height: 6, rx: 3, fill: 'currentColor' }));
 
 // ---- "your numbers" panel -----------------------------------------------------------------------
 function openNumbers() {
