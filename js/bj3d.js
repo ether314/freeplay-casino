@@ -28,6 +28,7 @@ const PILE_YAW = -Math.PI / 10;
 const PILE = [DISCARD[0] + 0.0013, DISCARD[1] - 0.0025];
 const PILE_Z = 0.0042;
 const PILE_PITCH = 0.0008;
+const BESIDE = 0.108; // a stack beside a stack: a double beside the bet, a payout beside what it pays
 const PEEK = 0.4; // how far the hole card tips when the dealer checks it, in radians (its far edge rises 45 mm)
 const BET = [0, -0.228];
 const ROW = { player: -0.098, dealer: 0.142 };
@@ -745,6 +746,7 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
     return g;
   };
   const betGroup = newStackGroup(...BET);
+  let doubled = null; // a double's second stack, left of the bet
   const buildChips = (amount, group) => {
     group.clear();
     let left = amount;
@@ -865,26 +867,50 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
       buildChips(amount, betGroup);
       dropChips(betGroup);
     },
-    /** kind: 'win' (the dealer pays a stack that matches the bet), 'bj' (a natural's larger payout), 'push', 'lose' */
+    /** A double: a second stack, the size of the bet, slides in from the player and stops left of the first. */
+    doubleBet() {
+      if (!bet || doubled) return Promise.resolve();
+      const g = newStackGroup(BET[0] - BESIDE, -0.5);
+      g.position.y = 0.09;
+      buildChips(bet, g);
+      doubled = g;
+      return slide(g, [BET[0] - BESIDE, BET[1] + 0.004], 460, 0.012).then(() => sfx('chip'));
+    },
+    /**
+     * kind: 'win' (the dealer pays a stack that matches the bet), 'bj' (a natural's larger payout), 'push', 'lose'. After a double there are two
+     * stacks: each is paid with its own match (the bet's on its right, the double's on its left), and both are taken on a loss.
+     */
     async resolveBet(kind) {
       const g = betGroup;
       if (!g.children.length) return;
-      const home = [BET[0], -0.5, 0.09]; // toward the player, up off the cloth and out of the picture
+      const stakes = [[g, BET[0], 1]];
+      if (doubled) stakes.push([doubled, BET[0] - BESIDE, -1]);
+      const home = (x) => [x, -0.5, 0.09]; // toward the player, up off the cloth and out of the picture
       if (kind === 'win' || kind === 'bj') {
-        const prize = newStackGroup(TRAY[0], TRAY[1]);
-        prize.position.y = 0.03;
-        buildChips(kind === 'bj' ? Math.round((bet * 1.5) / 100) * 100 || bet : bet, prize);
-        await slide(prize, [BET[0] + 0.108, BET[1] + 0.004], 520, 0.035);
+        const prizes = stakes.map(([, x, side]) => {
+          const prize = newStackGroup(TRAY[0], TRAY[1]);
+          prize.position.y = 0.03;
+          buildChips(kind === 'bj' ? Math.round((bet * 1.5) / 100) * 100 || bet : bet, prize);
+          return [prize, x + side * BESIDE];
+        });
+        await Promise.all(prizes.map(([prize, x], k) => (k ? wait(k * 150) : Promise.resolve()).then(() => slide(prize, [x, BET[1] + 0.004], 520, 0.035))));
         sfx('chip');
         await wait(520);
-        await Promise.all([slide(g, home, 620, 0.01), slide(prize, [home[0] + 0.108, home[1], home[2]], 620, 0.01)]);
-        emptyGroup(prize);
-        scene.remove(prize);
+        await Promise.all([...stakes, ...prizes].map(([stack, x]) => slide(stack, home(x), 620, 0.01)));
+        for (const [prize] of prizes) {
+          emptyGroup(prize);
+          scene.remove(prize);
+        }
       } else if (kind === 'lose') {
-        await slide(g, [TRAY[0], TRAY[1] - 0.02, 0.03], 640, 0.03, 0.85);
+        await Promise.all(stakes.map(([stack], k) => slide(stack, [TRAY[0] - k * 0.06, TRAY[1] - 0.02, 0.03], 640, 0.03, 0.85)));
       } else {
         await wait(260);
-        await slide(g, home, 560, 0.01);
+        await Promise.all(stakes.map(([stack, x]) => slide(stack, home(x), 560, 0.01)));
+      }
+      if (doubled) {
+        emptyGroup(doubled);
+        scene.remove(doubled);
+        doubled = null;
       }
       emptyGroup(g);
       g.position.copy(T(...BET, 0));

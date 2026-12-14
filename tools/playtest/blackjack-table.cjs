@@ -176,7 +176,10 @@ server.listen(0, '127.0.0.1', async () => {
       // a natural ends the round at the deal, and a win showers coins and sparkles over the stage by design (js/games/blackjack.js: celebrate,
       // coinShower): the far corner is not compared then. It read 9.6 once in 13 runs before this (2026-12-14).
       const said = await page.evaluate(() => { const m = document.querySelector('.felt.is3d .bj-message'); return m ? { text: m.textContent || '', win: m.classList.contains('win') } : { text: '', win: false }; });
-      if (said.win) console.log(`${tag}: the deal ended in a win ("${said.text}"), so the far corner is not compared`);
+      // A loss at the deal (a dealer blackjack under an ace or a ten) glows red over the stage for 0.9 s as well (js/fx.js, resultGlow): the corner
+      // read 1.3 to 1.5 during it and 0.00 two seconds later, on this code and on the code before the dealer's peek, and 2.2 in one run (2026-12-14).
+      const ended = said.win || !/hit, stand/i.test(said.text);
+      if (ended) console.log(`${tag}: the deal ended the hand ("${said.text}"), so the far corner is not compared`);
       else if (diffs[2] > 2) fail(`the far corner of the picture changed (pixel difference ${diffs[2].toFixed(1)}; the result line read "${said.text}")`);
       if (errs.length) fail('page error: ' + errs[0]);
       console.log(`${tag}: picture ${want.split('/').pop()}, stage ${facts.w.toFixed(0)}x${facts.h.toFixed(0)}, chip ${chip.toFixed(1)}, dealer cards ${diffs[0].toFixed(1)}, player cards ${diffs[1].toFixed(1)}, corner ${diffs[2].toFixed(2)}`);

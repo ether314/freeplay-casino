@@ -215,6 +215,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     if (phase !== 'play' || busy || player.length !== 2) return;
     if (!store.placeBet(wager)) return toast('Not enough crypto tokens to double.');
     wager *= 2;
+    scene?.doubleBet?.(); // a second stack beside the bet on the rendered table (art lane, cross-lane, one line)
     busy = true;
     showControls();
     await addCard(player, playerCards);
