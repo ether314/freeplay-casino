@@ -92,7 +92,7 @@ server.listen(0, async () => {
     await page.waitForTimeout(1800);
     return page;
   }
-  const sheets = (page) => page.evaluate(() => ['feltskin', 'slotskin', 'slotwin', 'roulettestage'].filter((n) => document.querySelector(`link[rel="stylesheet"][href="css/${n}.css"]`)));
+  const sheets = (page) => page.evaluate(() => ['feltskin', 'slotskin', 'slotwin', 'roulettestage', 'kenoballs'].filter((n) => document.querySelector(`link[rel="stylesheet"][href="css/${n}.css"]`)));
 
   const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
   const finish = async () => {
@@ -103,6 +103,10 @@ server.listen(0, async () => {
   };
   if (only === 'roulette') { // a single section, for a quick control run
     await roulette();
+    await finish();
+  }
+  if (only === 'keno') { // Keno's lottery balls alone, a few seconds
+    await keno();
     await finish();
   }
 
@@ -532,6 +536,64 @@ server.listen(0, async () => {
   ok(`win screen: ${WIN_SCREEN.length} slot routes checked, ${Object.keys(worlds).length} worlds, all different`);
 
   // ---- roulette ----
+  async function keno() {
+    // Keno's numbers are glossy lottery balls (css/kenoballs.css): one sheet, four frames, one per state.
+    const FRAME = { plain: '0px', pick: '33.3333%', hit: '66.6667%', miss: '100%' };
+    const lum = (rgb) => { const [r, g, b] = rgb.match(/\d+/g).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    for (const route of ['keno', 'kenoboost']) {
+      const page = await open(route, 390, 844);
+      const loaded = await sheets(page);
+      if (!loaded.includes('kenoballs')) fail(`${route}: css/kenoballs.css was not loaded (${loaded.join(',') || 'none'})`);
+      const r = await page.evaluate(() => {
+        const cell = document.querySelector('.kn-cell');
+        if (!cell) return null;
+        // a cell's background transitions and a hit pops: read the settled look and the layout width, not a frame of either
+        const quiet = document.createElement('style');
+        quiet.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+        document.head.appendChild(quiet);
+        const states = { plain: 'kn-cell', pick: 'kn-cell pick', hit: 'kn-cell pick drawn hit', miss: 'kn-cell drawn miss' };
+        const out = { cells: document.querySelectorAll('.kn-cell').length, size: cell.offsetWidth, states: {} };
+        for (const [k, cls] of Object.entries(states)) {
+          cell.className = cls;
+          const cs = getComputedStyle(cell);
+          out.states[k] = { pos: cs.backgroundPositionX + ' ' + cs.backgroundPositionY, size: cs.backgroundSize, img: cs.backgroundImage, radius: cs.borderRadius, color: cs.color, w: cell.offsetWidth };
+        }
+        cell.className = 'kn-cell';
+        const ball = document.createElement('span');
+        ball.className = 'kn-ball hit';
+        ball.textContent = '7';
+        cell.parentNode.appendChild(ball);
+        const bs = getComputedStyle(ball);
+        out.ball = { pos: bs.backgroundPositionX, img: bs.backgroundImage, color: bs.color };
+        ball.remove();
+        return out;
+      });
+      if (!r) { fail(`${route}: no .kn-cell on the page`); await page.close(); continue; }
+      if (r.cells !== 80) fail(`${route}: ${r.cells} cells, not 80`);
+      for (const [k, v] of Object.entries(r.states)) {
+        if (!v.img.includes('keno/balls.webp')) fail(`${route}: a ${k} cell does not paint the ball sheet (${v.img.slice(0, 70)})`);
+        if (v.pos.split(' ')[0] !== FRAME[k]) fail(`${route}: a ${k} cell shows frame ${v.pos}, not ${FRAME[k]}`);
+        if (v.radius !== '50%') fail(`${route}: a ${k} cell is not round (${v.radius})`);
+        if (lum(v.color) > 0.12) fail(`${route}: a ${k} cell's numeral ${v.color} is too light for the white disc`);
+        if (Math.abs(v.w - r.size) > 0.5) fail(`${route}: a ${k} cell is ${v.w}px wide, not ${r.size}px (the skin must not resize the grid)`);
+      }
+      if (!r.ball.img.includes('keno/balls.webp') || r.ball.pos !== '66.6667%') fail(`${route}: a drawn ball in the row under the board is not the emerald ball (${r.ball.pos})`);
+      if (page.hits['/assets/keno/balls.webp'] !== 200) fail(`${route}: assets/keno/balls.webp came back ${page.hits['/assets/keno/balls.webp']}`);
+      if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+      await page.close();
+    }
+    for (const w of [320, 390]) {
+      const page = await open('keno', w, 780);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (over > 0) fail(`keno at ${w} px scrolls sideways by ${over} px`);
+      await page.close();
+    }
+    const dice = await open('dice');
+    if ((await sheets(dice)).includes('kenoballs')) fail('dice loaded css/kenoballs.css: only Keno should pay for it');
+    await dice.close();
+    ok('keno: the lottery-ball sheet, its four state frames, dark numerals and unchanged cell size on Keno and its Boost');
+  }
+
   async function roulette() {
     for (const route of ['roulette', 'rouletteboost']) {
       const page = await open(route);
@@ -588,6 +650,7 @@ server.listen(0, async () => {
 
   }
   await roulette();
+  await keno();
 
   // ---- negative ----
   {

@@ -1,3 +1,8 @@
+## Art lane: Keno's lottery balls (owner's goal, 2026-12-14)
+
+- **Keno's numbers are glossy lottery balls.** The flat dark grid of 80 buttons is now 80 rendered balls with a white number disc on the front. Each state has its own ball: ivory (not picked), violet (picked), emerald (a hit) and crimson (drawn but not picked); the drawn row under the board uses the same balls. The numbers stay dark and readable on every ball.
+- Rules, payouts, the draw and the layout are unchanged: only the look of each cell changed. The sheet is one 19 KB picture that loads only on the two Keno screens.
+
 ## Art lane: Roulette's wheel stage (owner's goal, 2026-12-14)
 
 - **Craps prints its pass line.** The Craps and Craps Boost felts carry a faint gold "PASS LINE · 7 OR 11 WINS" along the top edge, behind the dice and the roll log.

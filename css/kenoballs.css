@@ -1,0 +1,50 @@
+/* Keno's numbers are lottery balls (art lane, 2026-12-14). Each cell is a glossy ball with a white disc on its front, rendered in Blender
+   (tools/assets/keno-balls.py, assets/keno/balls.webp: four balls in a 1024 by 256 sheet). The number stays real text, drawn over the disc, so a screen
+   reader and the playtests read it as before. The four states take a frame each: ivory (plain), violet (picked), emerald (drawn and picked, a hit) and
+   crimson (drawn and not picked, a miss); the drawn row at the foot of the board uses the same two. It loads with the first `.kn-board` (js/card-skin.js).
+
+   Backgrounds, radius and shadows only: the grid, the cell size at every width and the board's scene picture stay as css/keno.css, css/scene.css and
+   css/app.css have them. The numerals sit on a white disc, so they are dark on every state (15 to 1 or better). Hover rules in app.css reset the background
+   with a higher weight than a plain class, so each state is repeated for :hover. */
+:root { --kn-balls: url('../assets/keno/balls.webp'); }
+html body .kn-screen .kn-board .kn-cell,
+html body .kn-screen .kn-board .kn-cell:not(.pick):hover:not(:disabled) {
+  border: 0;
+  border-radius: 50%;
+  background: transparent var(--kn-balls) 0 0 / 400% 100% no-repeat;
+  color: #2a1840;
+  text-shadow: none;
+  font-weight: 800;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+}
+html body .kn-screen .kn-board .kn-cell:hover:not(:disabled):not(.pick):not(.drawn) { filter: brightness(1.1) saturate(1.1); }
+html body .kn-screen .kn-board .kn-cell.pick,
+html body .kn-screen .kn-board .kn-cell.pick:hover:not(:disabled) {
+  background-position: 33.3333% 0;
+  color: #2c0f70;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), 0 0 14px rgba(154, 99, 255, 0.65);
+}
+html body .kn-screen .kn-board .kn-cell.drawn.hit,
+html body .kn-screen .kn-board .kn-cell.drawn.hit:hover:not(:disabled) {
+  background-position: 66.6667% 0;
+  color: #063a1c;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), 0 0 16px rgba(47, 224, 160, 0.75);
+}
+html body .kn-screen .kn-board .kn-cell.drawn.miss,
+html body .kn-screen .kn-board .kn-cell.drawn.miss:hover:not(:disabled) {
+  background-position: 100% 0;
+  color: #5a0a18;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+}
+/* the row of drawn balls under the board */
+html body .kn-screen .kn-ball {
+  background: transparent var(--kn-balls) 0 0 / 400% 100% no-repeat;
+  color: #2a1840;
+  font-size: 11px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.45);
+}
+html body .kn-screen .kn-ball.hit {
+  background-position: 66.6667% 0;
+  color: #063a1c;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.45), 0 0 10px rgba(47, 224, 160, 0.7);
+}
