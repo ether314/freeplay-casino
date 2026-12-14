@@ -177,6 +177,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     updateTotals();
     const up = dealer[0];
     const peek = up.r === 'A' || TEN.has(up.r);
+    if (peek) await scene?.peekHole?.(); // the dealer checks the hole card under an ace or a ten (art lane, cross-lane, one line)
     if (isBJ(player) || (peek && isBJ(dealer))) {
       await settle();
       return;

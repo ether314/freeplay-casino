@@ -28,6 +28,7 @@ const PILE_YAW = -Math.PI / 10;
 const PILE = [DISCARD[0] + 0.0013, DISCARD[1] - 0.0025];
 const PILE_Z = 0.0042;
 const PILE_PITCH = 0.0008;
+const PEEK = 0.4; // how far the hole card tips when the dealer checks it, in radians (its far edge rises 45 mm)
 const BET = [0, -0.228];
 const ROW = { player: -0.098, dealer: 0.142 };
 const TRAY = [0, 0.316];
@@ -832,6 +833,26 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
         if (p >= 1) {
           c.faceDown = false;
           c.fly = false;
+        }
+      });
+    },
+    /**
+     * The dealer checks the hole card under an ace or a ten: its far edge lifts toward the dealer, holds and comes down again. The card pivots
+     * on its near edge and stays face down, so the player sees only more of its back. Nothing plays with reduced motion.
+     */
+    peekHole() {
+      const c = hands.dealer[1];
+      if (!c || !c.faceDown || reducedMotion()) return Promise.resolve();
+      c.fly = true;
+      container.dataset.peek = 'on';
+      return run(640, (p) => {
+        const up = easeOutCubic(Math.min(1, p / 0.3));
+        const d = Math.min(1, Math.max(0, (p - 0.62) / 0.38));
+        const a = PEEK * (up - d * d * (3 - 2 * d));
+        place(c, c.x, c.y - (CH / 2) * (1 - Math.cos(a)), c.tz + (CH / 2) * Math.sin(a), c.yaw, Math.PI, -a);
+        if (p >= 1) {
+          c.fly = false;
+          delete container.dataset.peek;
         }
       });
     },
