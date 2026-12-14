@@ -114,6 +114,37 @@ server.listen(0, '127.0.0.1', async () => {
       return bad;
     }, MODES);
     for (const b of shape) fail('loop: ' + b);
+    // the older loops (the feel lane's) have a second tune derived from the first: same rhythm, other notes, inside the first tune's range; the machines' own signature tunes are left alone
+    const older = await page.evaluate(async () => {
+      const A = await import('/js/audio.js');
+      const SIGNATURE = /^(candy|candyfree|gem|gemhd|gemcrown|gemjackpot|gemstomp|gemvelvet|vault|vaultbonus)$/;
+      const NEW = new Set(['vegas', 'neon', 'royal', 'saloon', 'cosmos', 'deepsea', 'emerald', 'blossom', 'forge', 'jackpot', 'bigwin', 'hotstreak', 'lowkey', 'highroller', 'suspense', 'bonusrush', 'thinkcap', 'clockwork', 'quiettiles', 'braingym']);
+      const bad = []; let count = 0;
+      for (const [k, d] of Object.entries(A.TRACK_DEFS)) {
+        if (NEW.has(k)) continue;
+        if (SIGNATURE.test(k)) { if (d.melodyB) bad.push(`${k}: a signature tune was given a second tune`); continue; }
+        count++;
+        const mb = d.melodyB;
+        if (!mb || mb.length !== 8 || !mb.every((b) => b.length === 16)) { bad.push(`${k}: no second tune`); continue; }
+        const flat = (m) => JSON.stringify(m.map((b) => Array.from(b)));
+        d.bass(d.chords[0], d.chords[1] ?? d.chords[0], 0, 0, 0);
+        const a0 = flat(d.melody);
+        d.bass(d.chords[0], d.chords[1] ?? d.chords[0], 0, 0, 1);
+        const a1 = flat(d.melody);
+        if (a1 !== flat(mb)) bad.push(`${k}: the odd repeat does not play the second tune`);
+        if (a0 === a1) bad.push(`${k}: both tunes are the same`);
+        const A0 = JSON.parse(a0).flat().filter(Boolean);
+        const B0 = mb.flat().filter(Boolean);
+        if (A0.length !== B0.length) bad.push(`${k}: the second tune has ${B0.length} notes, the first ${A0.length}`);
+        const lo = Math.min(...A0.map((e) => e.m)); const hi = Math.max(...A0.map((e) => e.m));
+        if (!B0.every((e) => e.m >= lo && e.m <= hi && e.len >= 1)) bad.push(`${k}: a note of the second tune is outside the first tune's range`);
+        const diff = B0.filter((e, i) => e.m !== A0[i].m).length;
+        if (diff < Math.max(3, A0.length * 0.25)) bad.push(`${k}: only ${diff} of ${A0.length} notes differ`);
+      }
+      return { bad, count };
+    });
+    for (const b of older.bad) fail('older loop: ' + b);
+    ok(`older loops: ${older.count} loops have a derived second tune, the signature tunes are left alone`);
     ok('loops: twenty new loops are well formed, each with a second tune for its odd repeat');
 
     // ---- streaks and stakes ----

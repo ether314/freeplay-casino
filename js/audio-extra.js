@@ -233,6 +233,64 @@ function genMelody({ seed, scale, key, center, density = 'mid', range = 5, chord
   return bars;
 }
 
+// Two tunes for one loop: the engine reads def.melody[bar][step] with no repeat count, but it calls def.bass first on every step and passes the repeat,
+// so the melody bars are getters that read the repeat the bass call has just noted (tune A on even repeats, tune B on odd ones)
+function twoTunes(melodyA, melodyB) {
+  const cur = { loop: 0 };
+  const melody = melodyA.map((barA, b) => {
+    const arr = new Array(16);
+    for (let k = 0; k < 16; k++) Object.defineProperty(arr, k, { get: () => (cur.loop % 2 ? melodyB : melodyA)[b][k], enumerable: true });
+    return arr;
+  });
+  const withLoop = (fn) => (c, nc, st, bar, loop) => { cur.loop = loop | 0; return fn ? fn(c, nc, st, bar, loop) : undefined; };
+  return { melody, withLoop };
+}
+
+// A second tune for a loop the feel lane wrote: the same rhythm and the same chords, a different contour. On each strong beat it takes the chord tone nearest
+// a shifted target; between them it steps through the notes the first tune uses (so the tune stays in the loop's own scale); the last bar is kept, so the
+// tune still settles at home. Fixed by the loop's name: the same notes every time.
+const SHIFTS = [4, -3, 2, -5, 7, -2, 3, -4];
+function secondTune(name, def) {
+  const bars = Array.from(def.melody, (b) => Array.from(b));
+  const all = bars.flat().filter(Boolean);
+  if (all.length < 6 || !bars.every((b) => b.length === 16)) return null;
+  const pcs = new Set(all.map((e) => e.m % 12));
+  const lo = Math.min(...all.map((e) => e.m));
+  const hi = Math.max(...all.map((e) => e.m));
+  const pool = [];
+  for (let m = lo; m <= hi; m++) if (pcs.has(m % 12)) pool.push(m);
+  if (pool.length < 4) return null;
+  let seed = 7;
+  for (const c of name) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
+  const r = rng(seed);
+  const near = (target, ok = () => true) => {
+    let best = -1;
+    for (let i = 0; i < pool.length; i++) if (ok(pool[i]) && (best < 0 || Math.abs(pool[i] - target) < Math.abs(pool[best] - target))) best = i;
+    return best;
+  };
+  const chordAt = (bar, st) => { const c = def.chords[bar]; return Array.isArray(c) ? c[st < 8 ? 0 : 1] : c; };
+  let idx = near(all[0].m);
+  return bars.map((bar, b) => {
+    if (b === bars.length - 1) return bar.map((e) => (e ? { ...e } : null));
+    const out = new Array(16).fill(null);
+    for (let st = 0; st < 16; st++) {
+      const e = bar[st];
+      if (!e) continue;
+      let i;
+      if (st % 4 === 0) {
+        const tones = (chordAt(b, st)?.notes || []).map((m) => m % 12);
+        i = near(e.m + SHIFTS[(b * 2 + (st >> 2)) % SHIFTS.length], (m) => tones.includes(m % 12));
+        if (i < 0) i = near(e.m + SHIFTS[(b * 2 + (st >> 2)) % SHIFTS.length]);
+      } else {
+        i = Math.max(0, Math.min(pool.length - 1, idx + [-2, -1, 1, 2][Math.floor(r() * 4)]));
+      }
+      idx = i;
+      out[st] = { m: pool[i], len: e.len };
+    }
+    return out;
+  });
+}
+
 function build(o) {
   const chords = o.prog.map((p) => (Array.isArray(p[0]) ? p.map((c) => ch(c[0], c[1], o.bassOct ?? 2, o.voiceBase ?? 60)) : ch(p[0], p[1], o.bassOct ?? 2, o.voiceBase ?? 60)));
   const gen = (seed) => genMelody({ seed, scale: o.scale, key: o.key, center: o.center ?? 72, density: o.density ?? 'mid', range: o.range ?? 5, chords, phrases: o.phrases });
@@ -240,13 +298,7 @@ function build(o) {
   const melodyA = o.melody === false ? silent : gen(o.seed);
   // a second tune over the same chords: the loop plays tune A, then tune B on its next time round, so it takes 16 bars to repeat instead of 8
   const melodyB = o.melody === false ? silent : gen((o.seed ?? 1) + 5000);
-  const cur = { loop: 0 };
-  // the engine reads def.melody[bar][step] with no repeat count, but it calls the bass first on every step with it, so the bass call notes the repeat
-  const melody = melodyA.map((barA, b) => {
-    const arr = new Array(16);
-    for (let k = 0; k < 16; k++) Object.defineProperty(arr, k, { get: () => (cur.loop % 2 ? melodyB : melodyA)[b][k], enumerable: true });
-    return arr;
-  });
+  const { melody, withLoop } = twoTunes(melodyA, melodyB);
   const bassFn = o.bass ? BASS[o.bass] : () => undefined;
   const extra = o.extra;
   const arp = o.arpInst ? null : o.arp ? ARP[o.arp] : null;
@@ -262,7 +314,7 @@ function build(o) {
     chords,
     drums: o.drums,
     conga: o.conga,
-    bass: (c, nc, s, bar, loop) => { cur.loop = loop | 0; return bassFn(c, nc, s); },
+    bass: withLoop(bassFn),
     bassInst: o.bassInst ?? 'bass',
     comp: o.comp,
     pad: !!o.pad,
@@ -802,10 +854,21 @@ export function remapSfx(name, SFX) {
   return SFX[alt] ? alt : name;
 }
 
+const SIGNATURE = /^(candy|candyfree|gem|gemhd|gemcrown|gemjackpot|gemstomp|gemvelvet|vault|vaultbonus)$/;
 export function installExtra(api) {
   A = api;
   Object.assign(A.INST, NEW_INST);
   Object.assign(A.DRUM, NEW_DRUM);
   Object.assign(A.TRACKS, newTracks());
+  // the feel lane's older loops get a second tune too, except the machines' own signature tunes (Gumdrop Falls, Gem Rush, Vault Rush), which stay as they are
+  for (const [name, def] of Object.entries(A.TRACKS)) {
+    if (def.melodyB || SIGNATURE.test(name)) continue;
+    const b = secondTune(name, def);
+    if (!b) continue;
+    const t = twoTunes(Array.from(def.melody, (x) => Array.from(x)), b);
+    def.melody = t.melody;
+    def.bass = t.withLoop(def.bass);
+    def.melodyB = b;
+  }
   Object.assign(A.SFX, SFX_EXTRA, worldSfx());
 }
