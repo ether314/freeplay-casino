@@ -666,6 +666,69 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
     }
   };
 
+  // ---- a natural: a sheen crosses each of the player's two cards, one after the other, and a warm light blooms on the cloth around them ----
+  const sheenGeo = new THREE.ShapeGeometry(cardShape, 5);
+  {
+    const pos = sheenGeo.attributes.position;
+    const uv = sheenGeo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / CW + 0.5, pos.getY(i) / CH + 0.5);
+    sheenGeo.rotateX(-Math.PI / 2); // flat on the card, facing up
+  }
+  const sheenTex = (() => {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 128;
+    const g = cv.getContext('2d');
+    g.translate(64, 64);
+    g.rotate(-0.42); // a slanted band, clear at both sides of the picture so nothing shows before and after the pass
+    const band = g.createLinearGradient(-15, 0, 15, 0);
+    band.addColorStop(0, 'rgba(255,240,205,0)');
+    band.addColorStop(0.5, 'rgba(255,248,228,0.9)');
+    band.addColorStop(1, 'rgba(255,240,205,0)');
+    g.fillStyle = band;
+    g.fillRect(-15, -128, 30, 256);
+    const t = new THREE.CanvasTexture(cv);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  })();
+  const GLINT_MS = 1900;
+  const glint = () => {
+    const cards = hands.player.slice();
+    if (reducedMotion() || cards.length < 2) return;
+    container.dataset.glint = 'on'; // tools/playtest/blackjack-natural.cjs waits on this
+    const mid = (k) => cards.reduce((a, c) => a + c[k], 0) / cards.length;
+    const bloom = new THREE.Mesh(shadeGeo, new THREE.MeshBasicMaterial({ map: glow, color: 0xffd98a, blending: THREE.AdditiveBlending, transparent: true, opacity: 0, depthWrite: false }));
+    bloom.scale.set(0.36, 1, 0.31);
+    bloom.position.copy(T(mid('tx'), mid('ty'), 0.00025)); // on the cloth, under the cards
+    bloom.renderOrder = 3;
+    scene.add(bloom);
+    const lit = cards.map((c, i) => {
+      const tex = sheenTex.clone();
+      tex.needsUpdate = true;
+      const m = new THREE.Mesh(sheenGeo, new THREE.MeshBasicMaterial({ map: tex, blending: THREE.AdditiveBlending, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+      m.position.y = CT / 2 + 0.00015; // just over the face, and under the next card (0.9 mm higher)
+      m.renderOrder = 4;
+      c.mesh.add(m);
+      return { c, m, tex, from: 0.12 + i * 0.16 };
+    });
+    run(GLINT_MS, (p) => {
+      bloom.material.opacity = 0.7 * Math.sin(Math.PI * p);
+      for (const l of lit) {
+        const q = Math.min(1, Math.max(0, (p - l.from) / 0.46));
+        l.tex.offset.x = 0.8 - 1.6 * q; // the band's place on the card runs from left of it to right of it
+        l.m.material.opacity = Math.sin(Math.PI * q);
+      }
+      if (p < 1) return;
+      scene.remove(bloom);
+      bloom.material.dispose();
+      for (const l of lit) {
+        l.c.mesh.remove(l.m);
+        l.m.material.dispose();
+        l.tex.dispose();
+      }
+      delete container.dataset.glint;
+    });
+  };
+
   // ---- chips ----
   let bet = 0;
   const newStackGroup = (x, y) => {
@@ -821,9 +884,11 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
         pin(side);
       }
     },
-    celebrate() {
+    /** A win's sparkles; a natural (`natural` true) also gets the glint. */
+    celebrate(natural = false) {
       hands.player.forEach((c) => burst(c.tx, c.ty, 0.02, 8));
       burst(BET[0], BET[1], 0.03, 14);
+      if (natural) glint();
     },
   };
   pin('dealer');

@@ -24,6 +24,7 @@
 - On a phone, a soft hand's label ("You 17 (soft)") no longer runs off the table's left edge, and a long win line stays on one line instead of covering the bet circle. The narrowest phones show each hand's total alone.
 - On an ordinary desktop screen (1x or 1.25x) the table's picture is a 1280 px copy, so Blackjack loads about 105 KB less there (1,205 to 1,100 KB at 1280 px). Sharper screens and phones load the same pictures as before.
 - On a phone held sideways, Deal, Hit and Stand are on screen while the table is still loading too (and on a device that cannot draw it); Deal used to sit below the screen until the table appeared. Both hands' cards fit on the screen in that state as well.
+- **A natural catches the light.** When you are dealt a blackjack, a sheen sweeps across your two cards and a warm light blooms on the felt around them. With reduced motion on, it does not play.
 
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
 
