@@ -21,6 +21,7 @@
 //   - TILES: Cluster Pop's gems (c0 to c4) sit on their forged tiles (slotscenes/tile-forge-<n>.webp, 200) and the text glyph is hidden (the cells are aria-hidden).
 //   - PLATE: each reel cell (all but Cluster Pop, which has none) sits on its world's modeled plate (slotscenes/plate-<theme>.webp, 200), with no inset shadow over it.
 //   - SYMBOLS: each small slot's reel symbols are its world's own pictures (slotscenes/sym-<theme>-<name>.webp, loaded, 200), with a control that blocks the swap script and must see the flat ones.
+//   - ROLL: a symbol drawn in a reel cell drops in with `sk-land` (not with reduced motion), so the turning reels read as symbols rolling past the window.
 //   - LIT PLATE: the same plate with its channel lit (slotscenes/plate-<theme>-win.webp) is fetched with the page, and a cell that paid (`win-cell`) shows it instead of the plain one.
 // Exit 1 on any failure. About two minutes.
 const http = require('http');
@@ -275,6 +276,20 @@ server.listen(0, async () => {
     if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
     await page.close();
     ok(`${route}: ${imgs.length} symbols drawn in the ${theme} world`);
+  }
+  {
+    // the roll: a symbol drawn in a reel cell drops in (sk-land), and not with reduced motion
+    for (const [reduced, want] of [[false, 'sk-land'], [true, 'none']]) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+      const page = await ctx.newPage();
+      await page.goto(`http://localhost:${port}/#/triple`);
+      await page.waitForTimeout(1800);
+      const imgs = await spinForSymbols(page);
+      const anim = await page.evaluate(() => { const i = document.querySelector('.game img[alt]'); return i ? getComputedStyle(i).animationName : 'no picture'; });
+      if (!imgs.length || anim !== want) fail(`triple${reduced ? ' (reduced motion)' : ''}: a symbol's animation is "${anim}", expected "${want}"`);
+      else ok(`triple${reduced ? ' (reduced motion)' : ''}: a symbol drops in with ${want}`);
+      await ctx.close();
+    }
   }
   {
     // control: with the swap script blocked the symbols stay flat, and the same check must say so

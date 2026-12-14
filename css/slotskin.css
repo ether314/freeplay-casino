@@ -260,6 +260,12 @@ html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wil
      pulses of its world's glow colour; nothing in the games changes */
   html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost) :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board):has(+ .dice-message.win) { animation: sk-win 0.9s ease-out 2; }
   html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost) :is(.tr-reel, .ww-reel, .bb-reel, .sd-reel, .tw-reel, .cs-cell, .lk-cell).win-cell { animation: sk-cellwin 0.7s ease-in-out infinite; }
+  /* a symbol arrives from above: the games swap each cell's picture every 70 ms while the reels turn and once more when they land, and a swapped picture is a new
+     element, so this starts again on each swap. While the reels turn it reads as symbols rolling down past the window; the last one settles with a bounce.
+     No 100% keyframe: the picture ends on whatever its own style is (the games give most of them a drop shadow inline, and the filter lists here start with the
+     same drop-shadow so the two blend). */
+  html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost) :is(.tr-reel, .ww-reel, .bb-reel, .sd-reel, .tw-reel, .cs-cell, .lk-cell) img { animation: sk-land 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; }
+  @keyframes sk-land { 0% { transform: translateY(-46%) scaleY(1.22); opacity: 0.55; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.45)) blur(2.2px); } }
   @keyframes sk-cellwin { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
   @keyframes sk-win { 0%, 100% { filter: none; } 40% { filter: drop-shadow(0 0 22px var(--win-glow)) brightness(1.14) saturate(1.2); } }
   @keyframes sk-twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
