@@ -17,6 +17,7 @@
 - **Bridge Hands shows its board on its lobby card** (five cards and the suit tally on a golden sunburst), with its Boost.
 - **Blackjack's bet stack hops when it lands**: the chips fall as before, then the stack hops a few millimeters and settles (no hop with reduced motion).
 - **Plinko, Crash, Mines and Keno show their real game on their lobby cards** (balls in flight, a climb at 2.85×, a board of opened gems, a Keno draw), each on its own colored sunburst, with their Boosts: the "Our picks" row is real games throughout.
+- **The seven sin machines show their real screen on their lobby cards** (Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust: the title plate and gold reel frame after a spin, on the sin's own color), instead of a small drawn symbol.
 
 ## Art lane: new music for every mood, and a sound for every slot world (owner's request, 2026-12-14)
 

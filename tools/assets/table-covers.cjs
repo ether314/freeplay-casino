@@ -9,6 +9,8 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
+// the sin machines' seeds: one spin each, so every cover shows its own board (a seed that raised a win overlay over the reels is replaced)
+const SIN_SEEDS = [1, 2, 3, 4, 5, 6, 7];
 // id: [the element to capture, the seed, whether to press the primary button once first]
 const GAMES = {
   baccarat: ['.bac-felt', 11, true],
@@ -22,9 +24,17 @@ const GAMES = {
   crash: ['.crash-screen', 4, false],
   mines: ['.mn-grid', 6, false],
   keno: ['.kn-board', 5, false],
+  // the seven sin machines: the stage as it first opens (title plate, reel frame, the sin's own scenery), no spin
+  ...Object.fromEntries(['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'].map((id, i) => [id, ['.stage', SIN_SEEDS[i], false]])),
 };
 // What to do on the page before the capture, for the games that are not one press of the primary button. Each ends in the state the cover shows.
+// one spin, read to its end: the seven sin machines
+const sinSpin = async (page) => {
+  await page.getByRole('button', { name: /^spin$/i }).first().click();
+  await page.waitForTimeout(5200);
+};
 const SCRIPTS = {
+  pride: sinSpin, greed: sinSpin, wrath: sinSpin, envy: sinSpin, sloth: sinSpin, gluttony: sinSpin, lust: sinSpin,
   // six balls dropped 260 ms apart, captured while they are still falling and have lit the pegs they struck
   plinko: async (page) => {
     const b = page.locator('.game button.btn-primary').first();

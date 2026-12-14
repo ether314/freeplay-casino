@@ -50,6 +50,14 @@ export const TABLE_COVERS = {
   crash: 'assets/tables/cover-crash.webp',
   mines: 'assets/tables/cover-mines.webp',
   keno: 'assets/tables/cover-keno.webp',
+  // the seven sin machines (no Boosts): the stage after one spin
+  pride: 'assets/tables/cover-pride.webp',
+  greed: 'assets/tables/cover-greed.webp',
+  wrath: 'assets/tables/cover-wrath.webp',
+  envy: 'assets/tables/cover-envy.webp',
+  sloth: 'assets/tables/cover-sloth.webp',
+  gluttony: 'assets/tables/cover-gluttony.webp',
+  lust: 'assets/tables/cover-lust.webp',
 };
 
 export const tableArt = (id, boost = false) => () =>

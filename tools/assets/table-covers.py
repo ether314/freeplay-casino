@@ -30,6 +30,15 @@ GAMES = {
     'crash': ('#ff4f8b', '#3a0618', 26, 520, (0.0, 0.0, 1.0, 0.9)),
     'mines': ('#2ecf7a', '#04301a', 26, 330, (0.0, 0.0, 1.0, 1.0)),
     'keno': ('#ff9f2e', '#3b1a02', 26, 430, (0.0, 0.0, 1.0, 1.0)),
+    # the seven sin machines: the title plate and the gold reel frame with the sin's scenery at the sides (the tagline, Turbo and Auto spins and the
+    # balance bar with its Spin button are cut); the sunburst takes each sin's own color (js/lobby.js SIN_TILE), a little brighter
+    'pride': ('#8a6ae8', '#1c1446', 26, 500, (0.07, 0.0, 0.93, 0.71)),
+    'greed': ('#2fbf7a', '#0c3a24', 26, 500, (0.07, 0.0, 0.93, 0.71)),
+    'wrath': ('#f06a2a', '#4a0e0a', 26, 500, (0.07, 0.0, 0.93, 0.71)),
+    'envy': ('#7bc24a', '#1f4016', 26, 500, (0.07, 0.0, 0.93, 0.71)),
+    'sloth': ('#4fb3b3', '#163a3c', 26, 500, (0.07, 0.0, 0.93, 0.71)),
+    'gluttony': ('#d56aa8', '#3c1632', 26, 500, (0.07, 0.0, 0.93, 0.71)),
+    'lust': ('#e63b78', '#4a0c24', 26, 500, (0.07, 0.0, 0.93, 0.71)),
 }
 
 

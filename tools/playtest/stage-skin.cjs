@@ -414,10 +414,12 @@ server.listen(0, async () => {
       samecolor: 'assets/tables/cover-samecolor.webp', suithunt: 'assets/tables/cover-suithunt.webp', letitride: 'assets/tables/cover-letitride.webp',
       bridgehands: 'assets/tables/cover-bridgehands.webp', plinko: 'assets/tables/cover-plinko.webp', crash: 'assets/tables/cover-crash.webp',
       mines: 'assets/tables/cover-mines.webp', keno: 'assets/tables/cover-keno.webp' };
+    const SINS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust']; // the seven sin machines have no Boosts
+    for (const id of SINS) TABLE[id] = `assets/tables/cover-${id}.webp`;
     const page = await open('', 1280, 900);
     let n = 0;
     for (const [base, want] of Object.entries(TABLE)) {
-      for (const id of [base, base + 'boost']) {
+      for (const id of SINS.includes(base) ? [base] : [base, base + 'boost']) {
         const card = page.locator(`a[href="#/${id}"]`).first();
         if (!(await card.count())) { fail(`lobby: ${id} has no card`); continue; }
         await card.scrollIntoViewIfNeeded();
