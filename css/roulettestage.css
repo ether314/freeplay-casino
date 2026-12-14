@@ -45,3 +45,24 @@ html body .game.roulette .rl-result {
   box-shadow: 0 0 0 2px rgba(12, 5, 1, 0.75), 0 6px 14px rgba(0, 0, 0, 0.5), inset 0 3px 8px rgba(255, 255, 255, 0.14), inset 0 -6px 10px rgba(0, 0, 0, 0.35);
 }
 html body .game.roulette .rl-msg { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75); }
+
+/* The betting board wears the stage's walnut for its rail (the same Blender grain as the wheel's bowl), a woven felt (assets/felt-fibers.webp, the tile the
+   other table games use) under a light pool and a vignette, and brass piping where the felt meets the wood. It changes backgrounds and shadows only:
+   the grid, the 8 px border (5 px on a phone) and every spot stay where app.css put them. */
+html body .game.roulette .rt-grid {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 18%, rgba(255, 246, 196, 0.08), rgba(255, 246, 196, 0) 72%) padding-box,
+    radial-gradient(ellipse 80% 80% at 50% 48%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.48) 100%) padding-box,
+    url('../assets/felt-fibers.webp') 0 0 / 128px 128px repeat padding-box,
+    radial-gradient(ellipse at 50% 30%, #0e6a45, #094a30 58%, #04281c) padding-box,
+    linear-gradient(180deg, rgba(255, 210, 140, 0.14), rgba(20, 6, 0, 0.42)) border-box,
+    url('../assets/roulette/bowl.webp') 0 0 / 100% 100% border-box;
+  background-blend-mode: normal, normal, overlay, normal, normal, normal;
+  box-shadow:
+    inset 0 0 0 2px rgba(10, 4, 2, 0.7),
+    inset 0 0 0 3px rgba(255, 214, 120, 0.5),
+    inset 0 14px 26px rgba(0, 0, 0, 0.4),
+    0 0 0 1.5px #1c0c04,
+    0 0 0 3px rgba(217, 178, 90, 0.55),
+    0 20px 40px rgba(40, 16, 0, 0.35);
+}

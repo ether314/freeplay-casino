@@ -15,7 +15,7 @@
 //   - WIN SCREEN: on every slot route but Gumdrop Falls the shared banner (`winBanner`) wears the page's world (`--w-theme`; the big machines are
 //     gem, vault and girls), the amount sits on a plaque, the rendered ornaments over the word load, the nine small slots' win screens carry
 //     their game's scene, and the twelve worlds' words, plaques and ornaments are pairwise different. On Dice, which is no slot, the same banner is untouched.
-//   - ROULETTE: Roulette and its Boost load css/roulettestage.css; the wheel's stage paints the Blender walnut (assets/roulette/stage.webp, 200) under a brass
+//   - ROULETTE: Roulette and its Boost load css/roulettestage.css; the betting board paints the walnut rail, the woven felt and brass piping without moving its 8 px border; the wheel's stage paints the Blender walnut (assets/roulette/stage.webp, 200) under a brass
 //     frame, the pool of light under the wheel is a soft gradient with no shadow of the old ring, the live wheel's bowl wraps the walnut grain
 //     (assets/roulette/bowl.webp, 200, when WebGL runs), the idle result puck is walnut and a puck marked red, black or green keeps its own color,
 //     and the pool does not make the page scroll sideways at 320 and 390 px.
@@ -519,9 +519,17 @@ server.listen(0, async () => {
           colors[c] = [cs.backgroundColor, cs.backgroundImage];
         }
         puck.className = 'rl-result';
-        return { img: ts.backgroundImage, shadow: ts.boxShadow, is3d: w.classList.contains('is3d'), poolDisplay: pool.display, poolShadow: pool.boxShadow, poolImg: pool.backgroundImage, idle, colors };
+        const grid = document.querySelector('.rt-grid');
+        const gs = grid && getComputedStyle(grid);
+        return { grid: gs ? [gs.backgroundImage, gs.borderTopWidth, gs.boxShadow] : null, img: ts.backgroundImage, shadow: ts.boxShadow, is3d: w.classList.contains('is3d'), poolDisplay: pool.display, poolShadow: pool.boxShadow, poolImg: pool.backgroundImage, idle, colors };
       });
       if (!r) { fail(`${route}: no .rl-top or .wheel-wrap on the page`); await page.close(); continue; }
+      if (!r.grid) fail(`${route}: no .rt-grid (the betting board) on the page`);
+      else {
+        if (!r.grid[0].includes('roulette/bowl.webp') || !r.grid[0].includes('felt-fibers.webp')) fail(`${route}: the betting board does not paint the walnut rail and the woven felt (${r.grid[0].slice(0, 90)})`);
+        if (!r.grid[2].includes('rgba(255, 214, 120')) fail(`${route}: the betting board has no brass piping (${r.grid[2].slice(0, 80)})`);
+        if (r.grid[1] !== '8px') fail(`${route}: the board's rail is ${r.grid[1]} wide, not the 8 px app.css gives it (the skin must not move it)`);
+      }
       if (!r.img.includes('roulette/stage.webp')) fail(`${route}: the stage does not paint the walnut (${r.img.slice(0, 90)})`);
       if (!r.shadow.includes('rgba(255, 214, 120')) fail(`${route}: the stage has no brass frame (${r.shadow.slice(0, 80)})`);
       if (page.hits['/assets/roulette/stage.webp'] !== 200) fail(`${route}: assets/roulette/stage.webp came back ${page.hits['/assets/roulette/stage.webp']}`);

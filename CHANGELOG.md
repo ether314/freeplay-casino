@@ -2,6 +2,7 @@
 
 - **Roulette sits on lacquered walnut.** The stage behind the wheel was a flat purple slab; it is now a rendered walnut bar-top with a brass inlay and a soft pool of warm light under the wheel. The result puck has a walnut face (a red, black or green result keeps its color).
 - **The wheel looks like a real one.** The bowl is lacquered walnut with a grain rendered in Blender, eight brass deflectors stand on the track, the purple hub is a walnut cone with brass steps, the ball is a glossy white, and the pockets nearest you no longer wash out. Roulette Boost gets the same.
+- **The betting board matches.** Its rail is the same walnut, its cloth a woven felt, and a brass line runs where the felt meets the wood, so the wheel and the board read as one table.
 - Rules, payouts and the spin are unchanged. The two new pictures weigh 28 KB together and load only on the two Roulette screens.
 
 ## Art lane: modeled frames for the nine small slots (owner's goal, 2026-12-14)
