@@ -11,6 +11,7 @@
 - **A Boost page's sign wears a small red BOOST plaque** on its corner, so the 102% version is told apart from the base game at a glance.
 - **The title signs catch the light**: a soft glint sweeps across each one every few seconds (off with reduced motion).
 - **The dice games' lobby cards show rendered dice**: 14 games and their Boosts (27 cards), each on its own colored sunburst and felt dish (green for Craps, purple and gold for Sic Bo, amber for Chuck-a-luck, a slider under Dice Roll, a red die against an ivory one for Dice Duel).
+- **Blackjack's lobby card shows the rendered table in play** (a king and a queen against a six, the shoe and the chip rack), instead of a flat drawing; its Boost wears the same picture.
 
 ## Art lane: new music for every mood, and a sound for every slot world (owner's request, 2026-12-14)
 

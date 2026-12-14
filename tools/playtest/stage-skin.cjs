@@ -406,6 +406,23 @@ server.listen(0, async () => {
     await page.close();
     ok(`lobby: ${n} dice cards (${seen.size} games and their Boosts) show a rendered cover`);
   }
+  // ---- the lobby: Blackjack and its Boost show the rendered table in play (js/slot-covers.js, tools/assets/blackjack-cover.cjs) ----
+  {
+    const page = await open('', 1280, 900);
+    for (const id of ['blackjack', 'blackjackboost']) {
+      const card = page.locator(`a[href="#/${id}"]`).first();
+      if (!(await card.count())) { fail(`lobby: ${id} has no card`); continue; }
+      await card.scrollIntoViewIfNeeded();
+      await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"] .art-table-cover img`); return a && a.complete; }, id, { timeout: 6000 }).catch(() => {});
+      const r = await card.evaluate((a) => { const i = a.querySelector('.art-table-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
+      if (!r || r.src !== 'assets/blackjack/cover-blackjack.webp') fail(`lobby: ${id} shows ${r && r.src}, expected the Blackjack cover`);
+      else if (!r.w) fail(`lobby: ${id}'s cover did not load`);
+      else if (/boost$/.test(id) && !r.cls.includes('art-boost')) fail(`lobby: ${id} is a Boost and its art lacks art-boost`);
+      else ok(`lobby: ${id} shows the rendered table`);
+    }
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+  }
 
   // ---- win screen ----
   async function banner(page) {

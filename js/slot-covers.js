@@ -1,4 +1,4 @@
-// The nine small slots' and the dice games' lobby pictures (art lane, 2026-12-14; the owner: "diversity is key"). Every one of them was drawn as the same purple burst with flat
+// The nine small slots', the dice games' and Blackjack's lobby pictures (art lane, 2026-12-14; the owner: "diversity is key"). Every one of them was drawn as the same purple burst with flat
 // symbols behind it (Triple Seven and Nudge Reels were the same picture). Each world now has a cover of its own, composed by tools/assets/slot-covers.py:
 // its rendered scene behind three of its own modeled symbols (Cluster Pop: its forged tiles). js/main.js gives each of these games `worldArt(world)` as its
 // lobby `art` after the list is built, so no entry in the list changes. The picture is lazy: a shelf draws it when it scrolls near.
@@ -30,10 +30,19 @@ export const diceArt = (id, boost = false) => () =>
       style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;' + (boost ? 'filter:saturate(1.16) brightness(1.05);' : ''),
     }));
 
+/** Blackjack's card shows the rendered table in play (tools/assets/blackjack-cover.cjs and .py); its Boost wears the same picture, a little warmer. */
+export const tableArt = (boost = false) => () =>
+  h('div', { 'aria-hidden': 'true', class: 'art art-table-cover art-table-cover-blackjack' + (boost ? ' art-boost' : '') },
+    h('img', {
+      src: 'assets/blackjack/cover-blackjack.webp', alt: '', loading: 'lazy', decoding: 'async', draggable: 'false',
+      style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;' + (boost ? 'filter:saturate(1.16) brightness(1.05);' : ''),
+    }));
+
 export function dressLobbyCards(games) {
   for (const g of games) {
     const world = WORLD_OF[g.id];
     if (world) { g.art = worldArt(world, /boost$/.test(g.id)); continue; }
+    if (g.id === 'blackjack' || g.id === 'blackjackboost') { g.art = tableArt(g.id === 'blackjackboost'); continue; }
     const base = g.id.replace(/boost$/, '');
     if (DICE_COVERS.includes(base)) g.art = diceArt(base, base !== g.id);
   }
