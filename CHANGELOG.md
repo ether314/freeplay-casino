@@ -10,6 +10,7 @@
 ## Art lane: the "Lobby" link on a sideways phone (2026-12-14)
 
 - On a phone held sideways, the "← Lobby" link at the top of a game was larger than the game's own title on most games. It is its normal size on every game now, and a full-size tap target on the games the page shrinks to fit.
+- On a small phone held sideways (561 to 700 px wide), the line beside a game's title ("96% return") is 13 px, like on every other screen; it was 12 px.
 
 ## Art lane: Blackjack's table, rendered (owner's goal, 2026-12-14)
 
