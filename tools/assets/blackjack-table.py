@@ -39,6 +39,8 @@ LEDGE = 0.135                # the dealer's ledge, behind the felt's straight ed
 RAIL = 0.042                 # the padded rail's radius
 SHOE = {'at': (0.292, 0.118), 'turn': math.radians(204)}     # the shoe's mouth points this way (toward the middle of the cloth)
 DISCARD = {'at': (-0.3, 0.125), 'turn': math.radians(-18)}
+# the holder's plastic: the tint each face gives the light through it, its own red, and how much of the surface is that red (--acrylic tint,body,share)
+ACRYLIC_TINT, ACRYLIC_BODY, ACRYLIC_BODY_SHARE = (lambda v: (v[0], v[1], float(v[2])))(opt('--acrylic', '#f7b4b8,#b5121b,0.3').split(','))
 LAMP = (-0.14, 0.06, 1.08)   # the pendant lamp
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -420,20 +422,38 @@ turn = Matrix.Rotation(SHOE['turn'], 4, 'Z')
 mouth = Vector((SHOE['at'][0], SHOE['at'][1], 0.0)) + turn @ Vector((SL / 2 + 0.004, 0.0, 0.006))
 
 # the discard holder: clear red acrylic, empty at the start of a hand (every hand is dealt from a fresh shoe)
+# The plastic is a tinted pane with a little body colour and a gloss on its outside. The gloss is mixed in by Fresnel on front faces only:
+# a Fresnel node on a back face (the ray leaving the plastic) is total reflection past 42 degrees, which made the whole holder a black
+# mirror of the dark room (2026-12-14: it rendered as a solid black box).
 ACRYLIC = bpy.data.materials.new('acrylic-red')
 ACRYLIC.use_nodes = True
 _nt = ACRYLIC.node_tree
 _nt.nodes.clear()
 _out = _nt.nodes.new('ShaderNodeOutputMaterial')
 _clear = _nt.nodes.new('ShaderNodeBsdfTransparent')      # light passes through tinted, so the cloth shows red behind each wall
-_clear.inputs['Color'].default_value = rgb('#f7b4b8')     # pale: a ray crosses up to six faces of it, and each one tints
+_clear.inputs['Color'].default_value = rgb(ACRYLIC_TINT)  # pale: a ray crosses up to six faces of it, and each one tints
+_tint = _nt.nodes.new('ShaderNodeBsdfDiffuse')            # the plastic's own red, lit by the lamp: without it red over green cloth is only dark
+_tint.inputs['Color'].default_value = rgb(ACRYLIC_BODY)
+_body = _nt.nodes.new('ShaderNodeMixShader')
+_body.inputs[0].default_value = ACRYLIC_BODY_SHARE
+_nt.links.new(_clear.outputs[0], _body.inputs[1])
+_nt.links.new(_tint.outputs[0], _body.inputs[2])
 _gloss = _nt.nodes.new('ShaderNodeBsdfGlossy')
 _gloss.inputs['Roughness'].default_value = 0.03
 _fres = _nt.nodes.new('ShaderNodeFresnel')
 _fres.inputs['IOR'].default_value = 1.49
+_geo = _nt.nodes.new('ShaderNodeNewGeometry')
+_front = _nt.nodes.new('ShaderNodeMath')                  # 1 on a front face, 0 on a back face
+_front.operation = 'SUBTRACT'
+_front.inputs[0].default_value = 1.0
+_nt.links.new(_geo.outputs['Backfacing'], _front.inputs[1])
+_shine = _nt.nodes.new('ShaderNodeMath')
+_shine.operation = 'MULTIPLY'
+_nt.links.new(_fres.outputs[0], _shine.inputs[0])
+_nt.links.new(_front.outputs[0], _shine.inputs[1])
 _mix = _nt.nodes.new('ShaderNodeMixShader')
-_nt.links.new(_fres.outputs[0], _mix.inputs[0])
-_nt.links.new(_clear.outputs[0], _mix.inputs[1])
+_nt.links.new(_shine.outputs[0], _mix.inputs[0])
+_nt.links.new(_body.outputs[0], _mix.inputs[1])
 _nt.links.new(_gloss.outputs[0], _mix.inputs[2])
 _nt.links.new(_mix.outputs[0], _out.inputs['Surface'])
 disc = bpy.data.objects.new('discard', None)
