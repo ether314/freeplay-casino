@@ -183,6 +183,7 @@ server.listen(0, '127.0.0.1', async () => {
     const log30 = await page.evaluate(() => window.__sfxLog.map((e) => e.name));
     if (n.mode !== 'bigwin') fail(`thirty times: mode ${n.mode}`);
     if (!log30.includes('megawin')) fail(`thirty times: no mega-win stinger (${log30.join(',')})`);
+    if (!log30.includes('countup')) fail(`thirty times: no count-up while the banner rolls its amount (${log30.join(',')})`);
     await go('hilo');
     await page.evaluate(() => { window.__sfxLog.length = 0; });
     n = await round(100, 10000);
@@ -228,6 +229,27 @@ server.listen(0, '127.0.0.1', async () => {
     }
     ok('screens: a new screen ends a mode, Gumdrop Falls and Vault Rush are left alone, the Gem Rush machines and Girls get the modes');
 
+    // ---- a new level plays its flourish (a fresh page: the daily bonus's 25 XP takes level 1 to level 2) ----
+    {
+      const p2 = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      p2.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
+      await p2.goto(base + '#/dice', { waitUntil: 'load' });
+      await p2.waitForTimeout(800);
+      await p2.evaluate(async () => { const A = await import('/js/audio.js'); A.setSoundOn(true); window.__sfxLog = []; });
+      const lv = await p2.evaluate(async () => {
+        const S = await import('/js/store.js');
+        const before = S.levelFor(S.getState().xp);
+        S.claimDailyBonus();
+        return { before, after: S.levelFor(S.getState().xp) };
+      });
+      if (!(lv.after > lv.before)) fail(`the level-up setup did not raise a level (${lv.before} to ${lv.after})`);
+      await p2.waitForTimeout(3200);
+      const lvLog = await p2.evaluate(() => window.__sfxLog.map((e) => e.name));
+      if (!lvLog.includes('levelup')) fail(`a new level played no flourish (${lvLog.join(',')})`);
+      await p2.close();
+      ok('level up: a new level plays its flourish');
+    }
+
     // ---- remapping ----
     const rm = await page.evaluate(async () => {
       const A = await import('/js/audio.js');
@@ -239,6 +261,11 @@ server.listen(0, '127.0.0.1', async () => {
       at('nudgeboost'); out.boost = X.remapSfx('tick', table);
       at('craps'); out.dice = X.remapSfx('dice', table);
       at('dice'); out.plain = X.remapSfx('lose', table);
+      at('craps'); out.crapsLose = X.remapSfx('lose', table); out.crapsPoint = X.remapSfx('chime', table);
+      at('coinflip'); out.flip = X.remapSfx('flip', table);
+      at('minesboost'); out.mineBust = X.remapSfx('bust', table); out.mineTile = X.remapSfx('tick', table);
+      at('crash'); out.crashBust = X.remapSfx('bust', table);
+      at('dice'); out.diceBust = X.remapSfx('bust', table); out.diceFlip = X.remapSfx('flip', table);
       const seq = [];
       for (let i = 0; i < 24; i++) seq.push(X.remapSfx('chip', table));
       out.chips = [...new Set(seq)];
@@ -253,12 +280,17 @@ server.listen(0, '127.0.0.1', async () => {
     if (rm.tick !== 'w_vegas_stop' || rm.spin !== 'w_vegas_spin' || rm.win !== 'w_vegas_win' || rm.lose !== 'w_vegas_lose') fail(`vegas remap ${JSON.stringify(rm)}`);
     if (rm.boost !== 'w_neon_stop') fail(`a boost does not use its base slot's world (${rm.boost})`);
     if (rm.dice !== 'dicecup') fail(`a die roll is ${rm.dice}`);
+    if (rm.crapsLose !== 'sevenout' || rm.crapsPoint !== 'dicepoint') fail(`craps remap: ${rm.crapsLose}, ${rm.crapsPoint}`);
+    if (rm.flip !== 'coinflip') fail(`coin flip remap: ${rm.flip}`);
+    if (rm.mineBust !== 'mineboom' || rm.mineTile !== 'gemget') fail(`mines remap: ${rm.mineBust}, ${rm.mineTile}`);
+    if (rm.crashBust !== 'boom') fail(`crash remap: ${rm.crashBust}`);
+    if (rm.diceBust !== 'bust' || rm.diceFlip !== 'flip') fail(`another screen's sounds were remapped (${rm.diceBust}, ${rm.diceFlip})`);
     if (rm.plain !== 'lose') fail(`a plain screen's loss sound changed to ${rm.plain}`);
     if (rm.chips.length < 3 || rm.chipRepeat) fail(`chips: ${rm.chips.join(',')} repeat ${rm.chipRepeat}`);
     if (rm.cash.length < 4) fail(`cash-outs: ${rm.cash.join(',')}`);
     if (rm.cards.length < 3) fail(`card deals: ${rm.cards.join(',')}`);
     if (rm.unknown !== 'nope') fail(`an unknown name is remapped to ${rm.unknown}`);
-    ok('remapping: world sounds, dice cup, rotating chips, cash-outs and deals');
+    ok('remapping: world sounds, dice cup, craps, coin flip, mines, crash, rotating chips, cash-outs and deals');
 
     // ---- every effect plays ----
     const played = await page.evaluate(async () => {

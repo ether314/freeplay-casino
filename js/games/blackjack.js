@@ -244,7 +244,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     if (ret > 0) store.payout(ret);
     store.finishRound();
     resultGlow(root, ret, wager);
-    sfx(kind === 'win' ? 'win' : kind === 'lose' ? 'lose' : 'click');
+    sfx(kind === 'win' ? (pbj ? 'blackjack' : 'win') : kind === 'lose' ? 'lose' : 'push'); // a natural and a push have their own sounds (art lane, 2026-12-14)
     if (kind === 'win') scene?.celebrate(pbj); // a natural also gets the glint across its two cards
     const profit = ret - wager;
     say(kind === 'win' ? `${text}  +${fmt(profit)}` : text, kind);

@@ -562,9 +562,9 @@ const SFX_EXTRA = {
   },
   sting(t) {
     const b = fxb();
-    [55, 58, 61].forEach((m) => tone(t, 0.9, b, { type: 'sawtooth', f: mtof(m), gain: 0.07, a: 0.01, d: 0.5, s: 0.15, r: 0.3, lp: 1400, rev: 0.4 }));
-    hit('timp', t, 0.8);
-    noise(t, 0.6, b, { type: 'lowpass', freq: 800, gain: 0.1, rev: 0.4 });
+    [55, 58, 61].forEach((m) => tone(t, 0.9, b, { type: 'sawtooth', f: mtof(m), gain: 0.055, a: 0.01, d: 0.5, s: 0.15, r: 0.3, lp: 1400, rev: 0.4 }));
+    hit('timp', t, 0.55);
+    noise(t, 0.6, b, { type: 'lowpass', freq: 800, gain: 0.08, rev: 0.4 });
   },
   levelup(t) {
     run('bell', t, [72, 76, 79, 84, 88], 0.08, 0.3, 0.8);
@@ -724,8 +724,8 @@ const SFX_EXTRA = {
   },
   boom(t) {
     const b = fxb();
-    tone(t, 0.9, b, { f: 80, slide: 30, gain: 0.45, a: 0.001, d: 0.7, s: 0.001, r: 0.15 });
-    noise(t, 0.8, b, { type: 'lowpass', freq: 2400, gain: 0.18, rev: 0.35 });
+    tone(t, 0.9, b, { f: 80, slide: 30, gain: 0.34, a: 0.001, d: 0.7, s: 0.001, r: 0.15 });
+    noise(t, 0.8, b, { type: 'lowpass', freq: 2400, gain: 0.14, rev: 0.35 });
   },
   gemget(t, i = 0) {
     const k = Math.max(0, Math.min(7, i | 0));
@@ -850,6 +850,12 @@ export function remapSfx(name, SFX) {
   if (name === 'chip') alt = rotate('chip', ['chip', 'chip2', 'chip3']);
   else if (name === 'cashout') alt = rotate('cashout', ['cashout', 'cashout2', 'cashout3', 'cashout4']);
   else if (name === 'dice') alt = 'dicecup';
+  else if (name === 'flip' && /^coinflip/.test(id)) alt = 'coinflip';
+  else if (/^craps/.test(id) && name === 'lose') alt = 'sevenout'; // the dice are thrown away on a seven-out
+  else if (/^craps/.test(id) && name === 'chime') alt = 'dicepoint'; // the point is made
+  else if (/^mines/.test(id) && name === 'bust') alt = 'mineboom';
+  else if (/^mines/.test(id) && name === 'tick') alt = 'gemget'; // a safe tile turns over
+  else if (/^crash/.test(id) && name === 'bust') alt = 'boom';
   else if (name === 'card' && CARD_ROUTE.test(id)) alt = rotate('card', ['card', 'deal1', 'deal2', 'deal3']);
   return SFX[alt] ? alt : name;
 }

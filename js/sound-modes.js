@@ -13,7 +13,7 @@
 //
 // Screens that direct their own music (Gumdrop Falls' tumble and free-spin loops, the Vault Rush machines' Hold and Win loop) are left alone. The Gem Rush machines and Girls keep
 // a tune for the whole visit, so the modes apply there (the first version of this file skipped them by mistake).
-import { getSession, getState, subscribe } from './store.js';
+import { getSession, getState, levelFor, subscribe } from './store.js';
 import { duckMusicFor, getMode, onSfx, setMode, sfx } from './audio.js';
 
 const OWN = /^(gumdropfalls|vaultrush)(boost)?$/; // the two that change their own loop (Gumdrop's tumble and free-spin loops, the vault's Hold and Win loop in js/fx.js)
@@ -113,7 +113,16 @@ export function startSoundModes() {
     queued = true;
     setTimeout(settle, 60);
   });
+  // a new level: the level-up flourish, after any win fanfare that comes with it (the toast is js/features/achievements.js's)
+  let level = levelFor(getState().xp);
+  subscribe(() => {
+    const now = levelFor(getState().xp);
+    if (now > level) setTimeout(() => sfx('levelup'), 2600);
+    level = now;
+  });
   onSfx((name, arg) => {
+    // the big-win banner (js/fx.js) rolls its amount up: a run of rising ticks while it counts
+    if (name === 'big') setTimeout(() => sfx('countup', 14), 450);
     if (OWN.test(routeId())) return;
     if (name === 'bonus') hold('bonusrush', 14000);
     else if (name === 'tension') hold('suspense', Math.max(2000, Math.min(8000, Number(arg) || 2500)));
