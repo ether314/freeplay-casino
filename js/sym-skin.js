@@ -7,6 +7,7 @@
 // it loads nothing else and weighs about 1 KB.
 // It also hangs each world's title sign (assets/slotscenes/sign-<world>.webp, modeled in tools/assets/slot-signs.py) above the reels: a decorative picture
 // (an aria-hidden box with a background picture, not an image element, so it has no alt text to read), since the page's own heading already names the game.
+// A Boost route's sign also carries a small BOOST plaque on its corner (assets/slotscenes/sign-boost.webp).
 const CORE = ['cherry', 'bell', 'bar', 'seven', 'star', 'crown'];
 const SETS = { vegas: CORE, neon: CORE, royal: CORE, saloon: CORE, cosmos: CORE, deepsea: CORE, emerald: CORE.concat(['grape', 'lemon', 'diamond']), blossom: CORE };
 const SIGN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board'; // the boxes a sign hangs above (the reels, or Cluster Pop's board)
@@ -47,6 +48,15 @@ function sign(box) {
   el.className = 'sk-sign';
   el.setAttribute('aria-hidden', 'true');
   el.style.cssText = `display:block;position:relative;z-index:3;width:min(240px,80%);aspect-ratio:600/144;margin:0 auto -18px;pointer-events:none;user-select:none;background:url(assets/slotscenes/sign-${world}.webp) center/100% 100% no-repeat;filter:drop-shadow(0 5px 7px rgba(0,0,0,.28))`;
+  const title = game.querySelector('h1');
+  if (title && /boost/i.test(title.textContent)) {
+    // a Boost route wears a small plaque on the sign's top right corner
+    const tag = document.createElement('div');
+    tag.className = 'sk-boost';
+    tag.setAttribute('aria-hidden', 'true');
+    tag.style.cssText = 'position:absolute;right:-14px;top:-15px;width:35%;aspect-ratio:300/120;transform:rotate(8deg);background:url(assets/slotscenes/sign-boost.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))';
+    el.append(tag);
+  }
   box.before(el);
 }
 

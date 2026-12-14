@@ -316,6 +316,8 @@ server.listen(0, async () => {
     if (!r.next) out.push('the sign is not just above the reels');
     if (hits[`/${want}`] !== 200) out.push(`the sign came back ${hits[`/${want}`]}`);
     if (r.hidden !== 'true' || r.tag !== 'DIV') out.push('the sign is not decorative (an aria-hidden box)');
+    const wantTag = /boost$/.test(route) ? 1 : 0;
+    if (r.tag2 !== wantTag) out.push(`${r.tag2} BOOST plaques, expected ${wantTag}`);
     if (r.width < 180 || r.width > 364) out.push(`the sign is ${r.width} px wide`); // 240 px on a phone, up to 360 on a wide screen
     return out;
   };
@@ -324,7 +326,7 @@ server.listen(0, async () => {
     const i = all[0];
     const m = i && /url\("?(?:https?:\/\/[^/]+\/)?([^")]+)"?\)/.exec(getComputedStyle(i).backgroundImage);
     return { count: all.length, src: m && m[1], next: !!(i && i.nextElementSibling && i.nextElementSibling.matches(box)), tag: i && i.tagName,
-      hidden: i && i.getAttribute('aria-hidden'), width: i ? Math.round(i.getBoundingClientRect().width) : 0 };
+      hidden: i && i.getAttribute('aria-hidden'), width: i ? Math.round(i.getBoundingClientRect().width) : 0, tag2: i ? i.querySelectorAll('.sk-boost').length : 0 };
   }, sel);
   for (const [route, sel, , theme] of SMALL) {
     const page = await open(route);

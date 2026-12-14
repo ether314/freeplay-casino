@@ -219,15 +219,29 @@ def sign_forge():
     F.bar(glow('Ember', '#ff7a1a', 4.0), 0, -4.6, -24.5, 150, 1.2, 1.6, bevel=0.4)
 
 
-SIGNS = {'vegas': sign_vegas, 'neon': sign_neon, 'royal': sign_royal, 'saloon': sign_saloon, 'cosmos': sign_cosmos, 'deepsea': sign_deepsea,
+def sign_boost():
+    """The small plaque a Boost route hangs on its world's sign: red enamel, a gold rim and lit bulbs, BOOST in gold."""
+    red = mat('Enamel', '#c4121c', rough=0.2, coat=1.0, spec=0.6)
+    gold = mat('Brass', '#e8b830', rough=0.2, metal=1.0)
+    plate(red, gold, w=88.0, h=30.0, rim=3.0, bevel=1.8)
+    lit = glow('Lit', '#ffd773', 16.0)
+    for x in (-38, 38):
+        F.ball(lit, x, -5.6, 0, 2.6, 2.6, 2.4, seg=16, ring=10)
+    lettering('BOOST', 'lilita', gold, max_w=62, max_h=19, depth=3.4, bevel=0.9, y0=-3.6)
+
+
+SIGNS = {'boost': sign_boost, 'vegas': sign_vegas, 'neon': sign_neon, 'royal': sign_royal, 'saloon': sign_saloon, 'cosmos': sign_cosmos, 'deepsea': sign_deepsea,
          'emerald': sign_emerald, 'blossom': sign_blossom, 'forge': sign_forge}
 
 
 if __name__ == '__main__':
     os.makedirs(F.OUT, exist_ok=True)
+    DIMS = {'boost': (50.0, 20.0)}   # half width and half height, in CSS px; every other sign is 300 by 72
     for key in (F.ONLY or list(SIGNS)):
+        F.H, hh = DIMS.get(key, (150.0, HH))
+        F.RES = int(2 * F.H * F.SCALE)
         sc = F.setup()
-        sc.render.resolution_y = int(2 * HH * F.SCALE)
+        sc.render.resolution_y = int(2 * hh * F.SCALE)
         SIGNS[key]()
         sc.render.filepath = os.path.join(F.OUT, key + '.png')
         bpy.ops.render.render(write_still=True)

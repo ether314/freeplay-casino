@@ -13,7 +13,8 @@ for name in sorted(os.listdir(raw)):
         continue
     key = name[:-4]
     im = Image.open(os.path.join(raw, name)).convert('RGBA')
-    im = im.resize((600, round(im.height * 600 / im.width)), Image.LANCZOS)
+    if im.width > 600:   # the signs are rendered at 900 px; the small Boost plaque (300 px) stays as it is
+        im = im.resize((600, round(im.height * 600 / im.width)), Image.LANCZOS)
     dst = os.path.join(out, f'sign-{key}.webp')
     im.save(dst, 'WEBP', quality=86, method=6)
     n = os.path.getsize(dst)

@@ -345,6 +345,9 @@ html body {sel(games)} > .dice-message {{
   .game .sk-sign {{ display: none !important; }}
 }}
 
+/* Cluster Pop's board is the tallest stage and its Boost heading wraps to two lines on a phone: a smaller sign keeps the Deal button above the fold */
+.game .sk-sign:has(+ .cp-board) {{ width: min(204px, 70%) !important; margin-bottom: -22px !important; }}
+
 /* On a wide screen there is room for a larger sign (its inline size is the phone's); Cluster Pop's board is narrow, so its sign stays near the board's width */
 @media (min-width: 700px) {{
   .game .sk-sign {{ width: min(360px, 60%) !important; margin-bottom: -22px !important; }}
