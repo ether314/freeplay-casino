@@ -15,6 +15,7 @@
 - **Baccarat, Dragon Tiger, High-Low, Three Card Poker and Roulette show their game in play on their lobby cards** (a dealt hand on the felt, or the wheel for Roulette), each on its own colored sunburst, instead of flat drawings; their Boosts wear the same pictures (12 cards with Blackjack's).
 - **Red Dog, Five Card Deal, Ace Hunt, Same Color Pair, Suit Hunt and Let It Ride show a dealt hand on their lobby cards**: the real cards fanned on a leather-rimmed felt, each game on its own colored sunburst, with its Boost (12 more cards).
 - **Bridge Hands shows its board on its lobby card** (five cards and the suit tally on a golden sunburst), with its Boost.
+- **Blackjack's bet stack hops when it lands**: the chips fall as before, then the stack hops a few millimeters and settles (no hop with reduced motion).
 
 ## Art lane: new music for every mood, and a sound for every slot world (owner's request, 2026-12-14)
 

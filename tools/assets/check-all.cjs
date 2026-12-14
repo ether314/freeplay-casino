@@ -94,6 +94,7 @@ const steps = [
   { name: 'blackjack-faces', script: 'blackjack-faces.cjs', args: [] }, // the 52 card faces of Blackjack's rendered table: about 10 seconds, on the quick run too
   { name: 'card-skin', script: '../playtest/card-skin.cjs', args: [] }, // every card game's cards wear those faces (js/card-skin.js): deals in ten games, about a minute, on the quick run too
   { name: 'stage-skin', script: '../playtest/stage-skin.cjs', args: [] }, // the table felt and the slots' candy stage and win screen (js/card-skin.js): about a minute, on the quick run too
+  { name: 'chip-hop', script: '../playtest/chip-hop.mjs', args: [] }, // the bet stack of Blackjack's rendered table hops once when its last chip lands (js/bj3d-motion.js): the curve and its wiring, under a second
   { name: 'dice-skin', script: '../playtest/dice-skin.cjs', args: [] }, // the rendered dice (js/dice-skin.js): four real rolls, every die family, the tumble, reduced motion: about a minute, on the quick run too
   { name: 'win-cells', script: '../playtest/win-cells.cjs', args: [] }, // the small slots' winning cells (js/win-cells.js): the pay rules on seven slots, the pulse and its reduced-motion form, a control: about two minutes
   { name: 'sound-modes', script: '../playtest/sound-modes.cjs', args: [] }, // the second sound bank (js/audio-extra.js, js/sound-modes.js): world and puzzle loops, the mode director, remapped effects: about a minute

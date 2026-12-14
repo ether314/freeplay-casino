@@ -9,6 +9,7 @@
 // three.js's axes (y up). The numbers below are the ones the Blender script uses and writes to table-<view>.json; change them there first.
 import { createStageRenderer, makeEnvironment, glowTexture, fitToContainer, easeOutCubic, roundedRect, trackOnScreen } from './three-kit.js';
 import { reducedMotion } from './ui.js';
+import { CHIP_HOP_MS, chipHop } from './bj3d-motion.js';
 import { sfx } from './audio.js';
 import { needStyle } from './style-on-demand.js';
 import { cardFaceCanvas, cardBackCanvas, rrect } from './card-art.js';
@@ -480,6 +481,7 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
   };
   const dropChips = (group) => {
     let i = 0;
+    const baseY = group.userData.baseY ?? (group.userData.baseY = group.position.y);
     for (const c of group.children) {
       if (c.userData.shade) continue;
       c.position.y = c.userData.y + 0.07;
@@ -491,6 +493,12 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
         });
       }, at);
     }
+    // the whole stack hops once when its last chip lands (a chip by chip bounce would pass the chips through one another), then rests on the cloth
+    setTimeout(() => {
+      run(CHIP_HOP_MS, (p) => {
+        if (!group.userData.moving) group.position.y = baseY + chipHop(p);
+      });
+    }, Math.max(0, i - 1) * 22 + 230);
   };
   const emptyGroup = (g) => {
     for (const c of g.children) if (c.userData.shade) c.material.dispose();
@@ -502,7 +510,9 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
     const y0 = g.position.y;
     const z0 = g.position.z;
     const end = T(to[0], to[1], 0);
+    g.userData.moving = true; // a stack that is sliding is not hopping
     return run(ms, (p) => {
+      if (p >= 1) g.userData.moving = false;
       const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       g.position.set(x0 + (end.x - x0) * e, y0 + ((to[2] || 0) - y0) * e + Math.sin(Math.PI * p) * lift, z0 + (end.z - z0) * e);
       g.scale.setScalar(1 + (shrink - 1) * e);
