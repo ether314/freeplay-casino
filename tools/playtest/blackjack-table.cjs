@@ -36,9 +36,14 @@ const CASES = [
   { route: 'blackjack', variant: 'base', w: 568, h: 320, view: 'wide', ratio: 16 / 10, sideways: true },
   // a 2x screen (since 2026-12-14): a narrow window gets the wide seat's 1280 px copy, and the full picture once the window grows; only the picture is checked here
   { route: 'blackjack', variant: 'base', w: 620, h: 900, view: 'wide', ratio: 16 / 10, dpr: 2, grow: 1280 },
+  // the picture follows the stage's own width, not the window's (since 2026-12-14): a sideways phone at 3x has a 419 px stage (1,257 device
+  // pixels) and a short 2x window a 512 px one, so both get the 1280 px copy, and it is the only picture they load; only the picture is checked
+  { route: 'blackjack', variant: 'base', w: 844, h: 390, view: 'wide', ratio: 16 / 10, dpr: 3, pictureOnly: true, small: true },
+  { route: 'blackjack', variant: 'base', w: 1280, h: 620, view: 'wide', ratio: 16 / 10, dpr: 2, pictureOnly: true, small: true },
+  { route: 'blackjack', variant: 'base', w: 1440, h: 900, view: 'wide', ratio: 16 / 10, dpr: 2, pictureOnly: true, small: false },
 ];
-// the wide seat has a 1280 px copy for a stage of 1280 device pixels or fewer (js/bj3d.js: the stage is at most 960 CSS px wide)
-const SIZE = (c) => (c.view === 'wide' && Math.min(960, c.w) * (c.dpr || 1) <= 1280 ? '-1280' : '');
+// the wide seat has a 1280 px copy for a stage of 1280 device pixels or fewer (js/bj3d.js: by the stage's own width)
+const SIZE = (c, stageW) => (c.view === 'wide' && Math.ceil(stageW) * (c.dpr || 1) <= 1280 ? '-1280' : '');
 
 // the mean absolute difference (0 to 255) between two PNGs inside each rectangle (shares of the picture)
 const DIFF = async ({ a, b, rects }) => {
@@ -71,6 +76,8 @@ server.listen(0, '127.0.0.1', async () => {
     const page = await browser.newPage({ viewport: { width: c.w, height: c.h }, deviceScaleFactor: c.dpr || 1 });
     const errs = [];
     page.on('pageerror', (e) => errs.push(String(e)));
+    const pictures = [];
+    page.on('request', (r) => { if (/assets\/blackjack\/table-/.test(r.url())) pictures.push(r.url().split('/').pop()); });
     try {
       await page.goto(`http://127.0.0.1:${port}/#/${c.route}`);
       await page.waitForSelector('.felt.is3d .bj3d canvas', { timeout: 30000 });
@@ -85,8 +92,11 @@ server.listen(0, '127.0.0.1', async () => {
         const k = canvas.getBoundingClientRect();
         return { src: plate ? plate.currentSrc || plate.src : '', natural: plate ? plate.naturalWidth : 0, w: r.width, h: r.height, off: Math.max(Math.abs(k.left - r.left), Math.abs(k.top - r.top), Math.abs(k.width - r.width), Math.abs(k.height - r.height)) };
       });
-      const want = `assets/blackjack/table-${c.view}-${c.variant}${SIZE(c)}.webp`;
+      const want = `assets/blackjack/table-${c.view}-${c.variant}${SIZE(c, facts.w)}.webp`;
       if (!facts.src.endsWith(want)) fail(`the picture is ${facts.src.split('/').slice(-3).join('/') || 'missing'}, expected ${want}`);
+      if (c.small !== undefined && want.includes('-1280.') !== c.small) fail(`the stage is ${Math.round(facts.w)} px wide at ${c.dpr}x: expected the ${c.small ? '1280 px copy' : 'full picture'}`);
+      // one picture of the table is loaded: the first choice, made before the stage is laid out, is the right one
+      if (pictures.length !== 1) fail(`${pictures.length} pictures of the table were loaded (${pictures.join(', ')}), expected one`);
       if (!facts.natural) fail('the picture did not load');
       // the picture is never drawn larger than it is: it holds at least the stage's device pixels
       else if (facts.natural < Math.floor(facts.w * (c.dpr || 1))) fail(`the picture is ${facts.natural} px wide on a stage of ${Math.round(facts.w * (c.dpr || 1))} device pixels`);
@@ -102,6 +112,12 @@ server.listen(0, '127.0.0.1', async () => {
         if (seen[0] !== full || seen[1] !== full) fail(`the picture was ${seen[0]} at ${c.grow} px wide and ${seen[1]} back at ${c.w} px, expected ${full} both times`);
         if (errs.length) fail('page error: ' + errs[0]);
         console.log(`${tag}: picture ${want.split('/').pop()} (${facts.natural} px on ${Math.round(facts.w * c.dpr)} device pixels), then ${seen[0]} at ${c.grow} px wide, and ${seen[1]} back at ${c.w} px`);
+        await page.close();
+        continue;
+      }
+      if (c.pictureOnly) {
+        if (errs.length) fail('page error: ' + errs[0]);
+        console.log(`${tag}: picture ${want.split('/').pop()} (${facts.natural} px on a ${Math.round(facts.w)} px stage, ${Math.round(facts.w * c.dpr)} device pixels), ${pictures.length} loaded`);
         await page.close();
         continue;
       }

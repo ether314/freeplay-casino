@@ -30,6 +30,7 @@
 - The dealer's total is a small gold number beside the dealer's cards, without the word "Dealer", so it no longer covers the discard holder.
 - **The dealer checks for blackjack.** When the dealer shows an ace or a ten, the face-down card tips up for a moment while the dealer checks it, before you are asked to play. With reduced motion on, it does not play.
 - **Double shows on the table.** When you double, a second stack of chips slides in beside your bet. A win pays each stack with a matching one, and a loss takes both. The card you draw on a double is laid across your hand, as a dealer lays it.
+- Blackjack's table loads about half the picture data (105 KB less) on a phone held sideways and in a short browser window on a sharp screen: the picture is chosen by the table's own size on screen.
 
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
 

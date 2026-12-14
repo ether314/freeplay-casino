@@ -18,8 +18,17 @@ const VIEWS = {
 // The stage is at most 960 CSS px wide (css/bj3d.css). Where that is 1280 device pixels or fewer (a 1x or 1.25x screen, or a zoomed-out window),
 // the wide seat's 1280 px copy is drawn at its own size or smaller, and is about half the bytes (tools/assets/blackjack-plates.py writes both).
 const SMALL_PLATE = 1280;
-const plateSize = (view) => (view === 'wide' && Math.min(960, window.innerWidth) * (window.devicePixelRatio || 1) <= SMALL_PLATE ? `-${SMALL_PLATE}` : '');
-const PLATE = (view, variant) => `assets/blackjack/table-${view}-${variant}${plateSize(view)}.webp`;
+// The widest the wide seat's stage can be, in CSS pixels, before it is laid out (css/bj3d.css): beside the bet bar on a phone held sideways,
+// otherwise the game column, up to 960 px and less on a short window. Once the stage is laid out its own width is used instead, so a wrong guess
+// here costs one more picture, never a blurred one.
+const stageBound = () => {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  if (matchMedia('(orientation: landscape) and (max-height: 520px) and (min-width: 601px) and (max-width: 960px)').matches) return Math.min(0.56 * w, (h - 128) * 1.6);
+  return Math.min(960, w, Math.max(420, (h - 300) * 1.6));
+};
+const plateSize = (view, stage) => (view === 'wide' && Math.ceil(stage || stageBound()) * (window.devicePixelRatio || 1) <= SMALL_PLATE ? `-${SMALL_PLATE}` : '');
+const PLATE = (view, variant, stage) => `assets/blackjack/table-${view}-${variant}${plateSize(view, stage)}.webp`;
 const LAMP = [-0.14, 0.06, 1.08];
 const SHOE = { at: [0.292, 0.118], turn: (204 * Math.PI) / 180, len: 0.205, wid: 0.112 };
 const DISCARD = [-0.3, 0.125];
@@ -983,9 +992,9 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
 
   // ---- sizing and the render loop ----
   let swapping = false;
-  const stopFit = fitToContainer(container, renderer, () => {
+  const stopFit = fitToContainer(container, renderer, (stageW) => {
     const next = viewOf();
-    let src = PLATE(next, variant);
+    let src = PLATE(next, variant, stageW > 1 ? stageW : 0); // the stage's own width once it is laid out (1 while it is hidden)
     if (next === viewName && !plateSrc.includes(`-${SMALL_PLATE}.`)) src = plateSrc; // the full picture is already here: a narrower window keeps it
     if (src === plateSrc || swapping) return;
     swapping = true; // the stage changed shape (a phone turned, a window narrowed): the other seat's picture and camera; or the window moved to a sharper screen: the larger copy
