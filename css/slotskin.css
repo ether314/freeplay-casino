@@ -80,6 +80,21 @@ html body :is(.game.triple, .game.nudge, .game.wildtriple, .game.bellbonus, .gam
   @keyframes sk-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 }
 
+/* A win lights the stage: the games set `win` on the status line that follows the reels (`dice-message win`), and the stage answers with two gold
+   pulses (the white and pink rings turn gold and a glow breathes out) and the trim glints. Nothing in the games changes. */
+@media (prefers-reduced-motion: no-preference) {
+  html body :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board):has(+ .dice-message.win) { animation: sk-win 0.9s ease-out 2; }
+  html body :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board):has(+ .dice-message.win)::after { animation: sk-win-trim 0.9s ease-out 2; }
+  @keyframes sk-win {
+    0%, 100% { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.92), inset 0 0 0 6px #ff4fa3, inset 0 12px 26px rgba(58, 10, 90, 0.38), 0 20px 30px -14px rgba(60, 10, 90, 0.5); }
+    40% { box-shadow: inset 0 0 0 3px #fffbe0, inset 0 0 0 6px #ffd84d, inset 0 12px 26px rgba(255, 216, 77, 0.4), 0 0 46px 10px rgba(255, 216, 77, 0.8); }
+  }
+  @keyframes sk-win-trim {
+    0%, 100% { filter: drop-shadow(0 2px 0 rgba(130, 20, 90, 0.45)); }
+    40% { filter: drop-shadow(0 0 14px rgba(255, 216, 77, 0.95)) brightness(1.12); }
+  }
+}
+
 /* A phone held sideways has almost no height: the stages sit 4 px from the text, so the trim hugs the stage */
 @media (orientation: landscape) and (max-height: 430px) {
   html body :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board)::after { inset: -4px; padding: 4px; border-radius: 26px; }

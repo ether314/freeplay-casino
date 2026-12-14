@@ -96,6 +96,16 @@ server.listen(0, async () => {
       if (r.after === 'none' || r.after === 'normal' || !r.trim.includes('repeating-linear-gradient')) fail(`${route}: ${box} has no candy-cane trim (${r.after}, ${r.trim.slice(0, 60)})`);
       if (cell && !(r.cell || '').includes('rgb(194, 48, 124)')) fail(`${route}: ${cell} has no plum lip (${(r.cell || '').slice(0, 80)})`);
     }
+    // a win: the game sets `win` on the status line after the reels, and the stage must answer with its gold pulse (the adjacency is the contract)
+    const pulse = await page.evaluate(([b]) => {
+      const el = document.querySelector(b); const msg = el && el.nextElementSibling;
+      if (!msg || !msg.classList.contains('dice-message')) return 'the status line does not follow the reels';
+      const before = getComputedStyle(el).animationName;
+      msg.className = 'dice-message win';
+      const after = getComputedStyle(el).animationName;
+      return before === 'none' && after === 'sk-win' ? 'ok' : `animation ${before} -> ${after}`;
+    }, [box]);
+    if (pulse !== 'ok') fail(`${route}: the win pulse (${pulse})`);
     if (page.hits['/assets/gumdropfalls/backdrop-1280.webp'] !== 200) fail(`${route}: the backdrop came back ${page.hits['/assets/gumdropfalls/backdrop-1280.webp']}`);
     if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
     await page.close();
