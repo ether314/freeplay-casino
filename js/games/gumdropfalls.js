@@ -12,6 +12,9 @@ import { randInt } from '../rng.js';
 import { createPlayControls, isTurbo, isQuietWin, quietLine } from './playmode.js';
 import * as M from './gumdropfalls-math.js';
 import { createFx } from './gumdropfalls-fx.js';
+import { needStyle } from '../style-on-demand.js';
+
+await needStyle('css/gumdropfalls.css'); // the game's sheet loads with the game, not with every page (the lobby tile's rules are css/gumdropfalls-tile.css)
 
 const BETS = [100, 200, 500, 1000, 2500, 5000];
 const DIR = 'assets/gumdropfalls';

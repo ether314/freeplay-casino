@@ -837,26 +837,3 @@ body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter:
   .gdf-backdrop, .gdf-dim, .gdf-banner-idle, .gdf-banner-win { transition: none; }
   .gdf-cloud, .gdf-glint, .gdf-bomb::after { display: none; }
 }
-
-/* ---------- the lobby tile ---------- */
-.art-gumdropfalls { background: linear-gradient(180deg, #7a4be0 0%, #d07ae8 55%, #ff8fd0 100%); }
-/* the game's own candy land behind the sweets (tile-scene-*.webp, cut from the backdrop), a cloud that drifts across it, and the logo */
-/* the scene is a little out of focus, as a backdrop behind the sweets; it overhangs the frame so the blur has no pale edge */
-.art-gumdropfalls .gdf-art-scene { position: absolute; left: -4px; top: -4px; width: calc(100% + 8px); height: calc(100% + 8px); max-width: none; object-fit: cover; object-position: 50% 50%; filter: blur(0.9px); }
-.art-gumdropfalls .gdf-art-cloud { position: absolute; left: 0; top: 34%; width: 30%; height: auto; aspect-ratio: 440 / 146; opacity: 0.92; translate: -110% 0; animation: gdf-art-drift 48s linear infinite; animation-delay: -14s; }
-.art-gumdropfalls .gdf-art-logo { position: absolute; z-index: 1; top: 3px; right: 5px; width: min(47cqi, 172px); height: auto; aspect-ratio: 560 / 300; filter: drop-shadow(0 3px 5px rgba(40, 0, 70, 0.4)); }
-.art-gumdropfalls .gdf-art-pile { position: absolute; z-index: 2; left: 0; right: 0; bottom: -2px; display: flex; align-items: flex-end; justify-content: center; }
-/* a soft light behind the pile, so the sweets stand clear of the trees */
-.art-gumdropfalls .gdf-art-pile::before { content: ''; position: absolute; z-index: -1; left: 12%; right: 12%; bottom: 0; height: 118px; background: radial-gradient(ellipse at 50% 62%, rgba(255, 255, 255, 0.62), rgba(255, 214, 244, 0.4) 42%, rgba(255, 190, 240, 0) 70%); pointer-events: none; }
-.art-gumdropfalls .gdf-art-sym { position: relative; width: 92px; height: 92px; filter: drop-shadow(0 6px 6px rgba(40, 0, 70, 0.5)); }
-.art-gumdropfalls .gdf-art-sym.l { rotate: -10deg; margin-right: -20px; }
-.art-gumdropfalls .gdf-art-sym.c { width: 110px; height: 110px; z-index: 1; }
-.art-gumdropfalls .gdf-art-sym.r { rotate: 10deg; margin-left: -20px; }
-/* Boost: the same land at sunset */
-.art-gumdropfalls.boost .gdf-art-scene { filter: blur(0.9px) saturate(1.1); }
-.art-gumdropfalls.boost::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(96, 24, 180, 0.45) 0%, rgba(255, 110, 120, 0.2) 42%, rgba(255, 172, 40, 0.72) 100%); pointer-events: none; }
-.art-gumdropfalls.boost .gdf-art-pile { translate: -22px 0; }
-.art-gumdropfalls.boost .gdf-art-pile::before { background: radial-gradient(ellipse at 50% 62%, rgba(255, 250, 220, 0.62), rgba(255, 224, 150, 0.4) 42%, rgba(255, 200, 120, 0) 70%); }
-@keyframes gdf-art-drift { to { translate: 360% 0; } }
-@media (prefers-reduced-motion: reduce) { .art-gumdropfalls .gdf-art-cloud { animation: none; translate: 12% 0; } }
-.art-gumdropfalls .gdf-art-tag { position: absolute; right: 8px; bottom: 10px; z-index: 2; rotate: -8deg; padding: 2px 12px 3px; border: 3px solid #fff; border-radius: 99px; background: linear-gradient(180deg, #fff36b, #ffb400); box-shadow: 0 4px 0 #9a5a00, 0 8px 12px rgba(40, 0, 60, 0.45); color: #5a0a3a; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-size: 24px; line-height: 1.15; }

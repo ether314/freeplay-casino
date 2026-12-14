@@ -36,6 +36,7 @@
 
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
 
+- **Pages load a little lighter.** Gumdrop Falls' and Blackjack's own styles now load with those two games instead of with every page: 19 KB less on every other page's first visit.
 - **Gem Rush's paytable is light.** The Paytable of Gem Rush, Gem Rush Boost, Gem Rush 3D and Gem Rush 3D HD was a dark panel inside the white dialog. It is now a light table like the others, with the top prize in gold.
 - **The site is light now.** White and warm cream pages, gold buttons and a violet accent replace the dark burgundy and gold. The header, the footer, the lobby, the dialogs, "Your numbers", the arcade page, the play-money page and the shared controls on every game screen (the game heading, the bet bar, the buttons, the hints, the result line) are redrawn. A game's own table, reels or board keeps its art, on a dark card.
 - **New logo and lettering.** "Freeplay" is set in rounded letters, one colour per letter, beside a smiling coin. Titles and main buttons use Lilita One, text uses Nunito (both self-hosted, OFL).

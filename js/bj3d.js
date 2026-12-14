@@ -10,6 +10,9 @@
 import { createStageRenderer, makeEnvironment, glowTexture, fitToContainer, easeOutCubic, roundedRect, trackOnScreen } from './three-kit.js';
 import { reducedMotion } from './ui.js';
 import { sfx } from './audio.js';
+import { needStyle } from './style-on-demand.js';
+
+await needStyle('css/bj3d.css'); // the rendered table's sheet loads with Blackjack, not with every page
 
 const VIEWS = {
   wide: { ratio: 1920 / 1200, fov: 38, target: [0, -0.075, 0], elev: 52, dist: 0.93 },

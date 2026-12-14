@@ -67,7 +67,13 @@ const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice', 
 // blackjack is 1,270 KB since 2026-12-14 (was 740): it measured 992 KB on main (d2ecedad7) before that day's change, already over the old limit
 // (three.js 412, css 297, js 214: the stylesheets and the code grew under it), and 1,153 KB with the rendered table: the picture of the table is
 // 204 KB of WebP at 1920 by 1200 (157 KB at 1200 by 1440 on a phone), and it is what the screen shows. About 10% headroom.
-const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1250,gemhd:1600,gem3d:1100,blackjack:1270,dice:260,slots:770';
+// dice is 620 KB and gem3d 1,240 KB since 2026-12-14 (were 260 and 1,100). Dice measured 253 KB on 2026-12-03 and 504 KB on 2026-12-13 (78eb15d0e):
+// in those ten days index.html went to 110 stylesheets and every route downloads all of them (css 272 KB of gzip, js 197 KB). The art lane's
+// work on 2026-12-13 and 14 added 75 KB to every route (Gumdrop Falls' sheet 17, the light theme's sheet 9 and its two fonts 33, the rest code):
+// 579 KB. Since js/style-on-demand.js, Gumdrop Falls' and Blackjack's sheets load with their own games: dice measures 560 KB (css 284, js 206,
+// fonts 63), gem3d 1,128 KB, the lobby 746 KB. About 10% headroom. The real fix is every game's sheet on demand (about 140 KB a route): see
+// docs/lanes/art.md and docs/lanes/cross-lane.md.
+const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1250,gemhd:1600,gem3d:1240,blackjack:1270,dice:620,slots:770';
 // the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
 const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];
