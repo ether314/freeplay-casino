@@ -1,0 +1,149 @@
+// The rendered dice (js/dice-skin.js, css/diceskin.css, assets/dice/casino-*.webp; art lane, 2026-12-14, the owner's goal "use the same skills like
+// blender or gimp to make the dice games way more hyper realistic").
+//
+//   node tools/playtest/dice-skin.cjs
+//
+// It proves, on the real pages:
+//   - REAL ROLLS: Craps and Sic Bo (nine pips as children), Two Dice and Chuck-a-Luck (a face picture) are rolled; every die the game shows is marked
+//     (`data-ds`, `data-dv` = the value the game itself shows, `data-dr`), paints the rendered sprite (it came back 200), keeps its box size, and keeps
+//     its original content in the page (the pips, the picture) for screen readers; Craps and Sic Bo dice are the red set, the others the ivory set.
+//   - EVERY FAMILY: a die of each kind the games draw (`.craps-die`, `.ck-die.has-face`, `.td-die`, `.rr-die`, `.dr-die`, `.dc-die`, `.dhd-die`,
+//     `.cpn-die`) is put in the page the way its game does, and the skin reads its value; a die whose game then changes it (a digit, a class, a pip,
+//     a face) is read again; a die with no value yet (`?`, `empty`) shows the die in the air; a die the game redraws by replacing its whole style
+//     attribute keeps its picture.
+//   - ROLLING: a Craps die marked `rolling` plays the tumble frames (animation `ds-flip`) and, with reduced motion, does not.
+//   - NEGATIVE: a page with no dice (Plinko) never loads the dice script or sheet.
+// Exit 1 on any failure. About a minute.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json' };
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(req.url.split('?')[0]);
+  if (p === '/') p = '/index.html';
+  fs.readFile(path.join(ROOT, p), (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
+});
+const failures = [];
+const fail = (m) => { failures.push(m); console.log('FAIL ' + m); };
+const ok = (m) => console.log('ok   ' + m);
+
+server.listen(0, async () => {
+  const port = server.address().port;
+  const browser = await chromium.launch();
+  async function open(route, opts = {}) {
+    const page = await browser.newPage({ viewport: { width: opts.w || 1000, height: opts.h || 900 }, reducedMotion: opts.reduce ? 'reduce' : 'no-preference' });
+    page.errs = [];
+    page.hits = {};
+    page.on('pageerror', (e) => page.errs.push(String(e).slice(0, 160)));
+    page.on('response', (r) => { page.hits[r.url().replace(/^https?:\/\/[^/]+/, '')] = r.status(); });
+    await page.goto(`http://localhost:${port}/#/${route}`);
+    await page.waitForTimeout(1600);
+    return page;
+  }
+  const info = (page, sel) => page.evaluate((s) => [...document.querySelectorAll(s)].map((el) => {
+    const cs = getComputedStyle(el);
+    return {
+      ds: el.dataset.ds, dv: el.dataset.dv, dr: el.dataset.dr, img: cs.backgroundImage, size: cs.backgroundSize, w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height),
+      pips: el.querySelectorAll('.pip.on').length, face: el.dataset.face || null, hasContent: el.children.length > 0 || (el.textContent || '').trim().length > 0, anim: cs.animationName,
+    };
+  }), sel);
+
+  // ---- real rolls ----
+  const REAL = [
+    ['craps', '.craps-die', 'red', (d) => String(d.pips)],
+    ['sicbo', '.craps-die', 'red', (d) => String(d.pips)],
+    ['twodice', '.ck-die', 'ivory', (d) => d.face],
+    ['chuckaluck', '.ck-die', 'ivory', (d) => d.face],
+  ];
+  for (const [route, sel, color, expect] of REAL) {
+    const page = await open(route);
+    const before = await info(page, sel);
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button.btn-primary')].find((x) => /roll|play|bet|go/i.test(x.textContent) && !x.disabled); b && b.click(); });
+    await page.waitForTimeout(3200);
+    const dice = await info(page, sel);
+    if (!dice.length) fail(`${route}: no ${sel} on the page`);
+    for (const d of dice) {
+      if (d.ds !== color) fail(`${route}: a die is "${d.ds}", expected "${color}"`);
+      const want = expect(d);
+      if (want && want !== '0' && d.dv !== want) fail(`${route}: a die shows ${want} but the skin read ${d.dv}`);
+      if (!/^[1-6]$/.test(d.dv || '') && want && want !== '0') fail(`${route}: a rolled die has no value (${d.dv})`);
+      if (!d.img.includes(`casino-${color}-`)) fail(`${route}: a die does not paint the ${color} sprite (${d.img.slice(0, 80)})`);
+      if (!d.hasContent) fail(`${route}: a die lost its original content`);
+    }
+    for (const [i, d] of dice.entries()) if (before[i] && (before[i].w !== d.w || before[i].h !== d.h)) fail(`${route}: die ${i} changed size ${before[i].w}x${before[i].h} -> ${d.w}x${d.h}`);
+    if (page.hits[`/assets/dice/casino-${color}-rest.webp`] !== 200) fail(`${route}: casino-${color}-rest.webp came back ${page.hits[`/assets/dice/casino-${color}-rest.webp`]}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    console.log(`     ${route}: ${dice.length} dice, values ${dice.map((d) => d.dv).join(',')}`);
+    await page.close();
+  }
+  ok(`real rolls: ${REAL.length} routes`);
+
+  // ---- every family, and the games changing a die ----
+  {
+    const page = await open('dice'); // a page whose own dice are not skinned; the skin starts when the first die is drawn, so draw one of each
+    const r = await page.evaluate(async () => {
+      const out = [];
+      const add = (html) => { const w = document.createElement('div'); w.innerHTML = html; const el = w.firstElementChild; document.body.appendChild(el); return el; };
+      const wait = () => new Promise((res) => setTimeout(res, 80));
+      const dv = (el) => el.dataset.dv;
+      // the first die starts the skin
+      const td = add('<div class="td-die" style="width:60px;height:60px;display:grid;background:#2a2740;color:#6a648e">?</div>');
+      await wait(); await wait();
+      out.push(['td ? is no value', dv(td) === '0' && td.dataset.ds === 'ivory']);
+      td.textContent = '4'; await wait(); out.push(['td 4', dv(td) === '4']);
+      td.setAttribute('style', 'width:60px;height:60px;display:grid;background:#f4f1e8;color:#1b1630;outline:3px solid #e0a92a'); await wait(); out.push(['td keeps its mark when the game rewrites the style', td.dataset.ds === 'ivory' && dv(td) === '4']);
+      td.textContent = '6'; await wait(); out.push(['td 6', dv(td) === '6']);
+      const rr = add('<div class="rr-die">2</div>'); const dr = add('<div class="dr-die">5</div>'); const dc = add('<div class="dc-die">?</div>'); await wait();
+      out.push(['rr 2', dv(rr) === '2']); out.push(['dr 5', dv(dr) === '5']); out.push(['dc ? ', dv(dc) === '0']);
+      const dhd = add('<div class="dhd-die empty"><b></b><small></small></div>'); await wait();
+      out.push(['dhd empty is no value', dv(dhd) === '0' && dhd.dataset.ds === 'ivory']);
+      dhd.className = 'dhd-die f3'; await wait(); out.push(['dhd f3', dv(dhd) === '3']);
+      dhd.className = 'dhd-die f5 scoring'; await wait(); out.push(['dhd f5 scoring', dv(dhd) === '5' && getComputedStyle(dhd).filter.includes('drop-shadow')]);
+      const cpn = add('<div class="cpn-die f1"><b>⚀</b><small>1</small></div>'); await wait(); out.push(['cpn f1', dv(cpn) === '1']);
+      const ck = add('<div class="ck-die has-face" data-face="2"><img class="die-face" alt=""></div>'); await wait(); out.push(['ck 2', dv(ck) === '2']);
+      ck.setAttribute('data-face', '6'); await wait(); out.push(['ck face changed to 6', dv(ck) === '6']);
+      const cr = add('<div class="craps-die"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>'); await wait();
+      out.push(['craps with no pips is no value', dv(cr) === '0' && cr.dataset.ds === 'red']);
+      const pips = cr.querySelectorAll('.pip'); [0, 2, 4, 6, 8].forEach((i) => pips[i].classList.add('on')); await wait(); out.push(['craps five pips', dv(cr) === '5']);
+      pips[4].classList.remove('on'); await wait(); out.push(['craps a pip off: four', dv(cr) === '4']);
+      cr.classList.add('rolling'); await wait();
+      const rolling = getComputedStyle(cr).animationName;
+      return { out, rolling, sizes: [getComputedStyle(td).backgroundSize, getComputedStyle(dhd).backgroundSize] };
+    });
+    for (const [name, pass] of r.out) if (!pass) fail(`family check "${name}"`);
+    if (r.rolling !== 'ds-flip') fail(`a rolling Craps die does not play the tumble frames (animation ${r.rolling})`);
+    if (page.errs.length) fail(`families: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`families: ${r.out.length} checks, rolling = ${r.rolling}`);
+  }
+
+  // ---- reduced motion: no tumble animation ----
+  {
+    const page = await open('craps', { reduce: true });
+    const anim = await page.evaluate(async () => {
+      const d = document.querySelector('.craps-die'); d.classList.add('rolling');
+      await new Promise((r) => setTimeout(r, 120));
+      return getComputedStyle(d).animationName;
+    });
+    if (anim === 'ds-flip') fail('with reduced motion a rolling die still plays the tumble frames');
+    await page.close();
+    ok('reduced motion: no tumble frames');
+  }
+
+  // ---- negative ----
+  {
+    const page = await open('plinko');
+    const loaded = await page.evaluate(() => !!document.querySelector('link[href="css/diceskin.css"]'));
+    if (loaded || page.hits['/js/dice-skin.js'] || page.hits['/assets/dice/casino-red-rest.webp']) fail('plinko loaded the dice skin');
+    await page.close();
+    ok('negative: plinko loads no dice skin');
+  }
+
+  await browser.close();
+  server.close();
+  console.log(failures.length ? `\nFAILED: ${failures.length}` : '\ndice-skin: ok');
+  process.exit(failures.length ? 1 : 0);
+});

@@ -1,3 +1,10 @@
+## Art lane: rendered dice (owner's goal, 2026-12-14)
+
+- **Real-looking dice.** The dice in Craps, Sic Bo, Two Dice, Chuck-a-Luck, Big Die, Odd Die, Top Die, Repeat Roll, Dice Race, Dice Climb, Dice Hands, Coupon Dice and Dice Duel are now pictures of a casino die modeled and lit in Blender: a beveled cube of translucent red or ivory plastic with drilled, painted pips, resting on felt with a soft shadow.
+- **Read from the top.** A die is shot from above, so the face on top is the number you rolled and the sides are slivers: a rolled 1 shows one pip on top, not a 4 on the front.
+- **A tumbling roll.** While a die is rolling it shows eight motion-blurred frames of the die in the air; with reduced motion it just lands.
+- **Nothing else changed.** The rules, the rolls and the screen-reader text are the games' own. Each die keeps its size, and the extra picture loads only on a dice game (about 230 KB the first time).
+
 ## Art lane: Plinko, rebuilt after a real casino's board (owner's request, 2026-12-14)
 
 - **A new board.** Plinko and Plinko Boost now look and play like the Plinko of online casinos: a dark board with a pyramid of white pegs, red balls that bounce down it, and a row of buckets coloured from yellow in the middle to red at the edges.

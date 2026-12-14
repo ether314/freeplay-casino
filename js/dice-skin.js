@@ -1,0 +1,66 @@
+// The dice, rendered (art lane, 2026-12-14; the owner: "use the same skills like blender or gimp to make the dice games way more hyper realistic").
+//
+// The dice games draw their dice in the page in half a dozen ways: nine pips as children (Craps, Sic Bo: `.craps-die .pip.on`), a face picture
+// (`.ck-die.has-face[data-face]`: Two Dice, Chuck-a-Luck, Dice Duel, Big Die, Odd Die), a digit in a square (`.td-die`, `.rr-die`, `.dr-die`, `.dc-die`),
+// or a tile with the face in its class (`.dhd-die.f3`, `.cpn-die.f3`). This file watches the page and, for each of them, reads the value the way
+// that game says it, and marks the element (`data-ds`, `data-dv`, `data-dr`); css/diceskin.css then draws the rendered die from a sprite sheet
+// (tools/assets/casino-die.py, dice-sprites.py). The original content stays in the page, invisible, for screen readers and for the games that
+// read it back. Nothing in the games changes: a game that draws one of these dice is skinned without being listed anywhere else.
+//
+// It is loaded by js/card-skin.js when the first die appears (a page with no dice never fetches it).
+import { needStyle } from './style-on-demand.js';
+
+// [the die, the colour of its picture, how to read its value (1 to 6, or 0 while it has none)]
+const num = (s) => { const n = parseInt(s, 10); return n >= 1 && n <= 6 ? n : 0; };
+const FAMILIES = [
+  ['.craps-die', 'red', (el) => Math.min(6, el.querySelectorAll('.pip.on').length)],
+  ['.ck-die.has-face', 'ivory', (el) => num(el.getAttribute('data-face'))],
+  ['.td-die, .rr-die, .dr-die, .dc-die', 'ivory', (el) => num(el.textContent)],
+  ['.dhd-die:not(.empty), .cpn-die:not(.empty)', 'ivory', (el) => { const m = /(?:^|\s)f([1-6])(?:\s|$)/.exec(el.className); return m ? +m[1] : 0; }],
+];
+const SEL = FAMILIES.map((f) => f[0]).join(',');
+const PARTS = SEL.replace(/:not\(\.empty\)/g, '');   // a tile that was emptied is a die with no value yet: it keeps its mark and shows the die in the air
+let turn = 0;
+const rows = new WeakMap();
+
+function mark(el) {
+  for (const [sel, color, read] of FAMILIES) {
+    if (!el.matches(sel.replace(/:not\(\.empty\)/g, ''))) continue;
+    const value = el.matches(sel) ? read(el) : 0;
+    if (!rows.has(el)) rows.set(el, turn++ % 3);
+    const set = (k, v) => { if (el.getAttribute(k) !== v) el.setAttribute(k, v); };
+    set('data-ds', color);
+    set('data-dv', String(value));
+    set('data-dr', String(rows.get(el)));
+    return;
+  }
+}
+
+function scan(root) {
+  if (root.nodeType !== 1) return;
+  if (root.matches(PARTS)) mark(root);
+  root.querySelectorAll(PARTS).forEach(mark);
+}
+
+function owner(node) {
+  const el = node.nodeType === 1 ? node : node.parentElement;
+  return el && el.closest ? el.closest(PARTS) : null;
+}
+
+export function startDiceSkin() {
+  needStyle('css/diceskin.css');
+  scan(document.body);
+  new MutationObserver((list) => {
+    // the callback runs before the next paint, so a die the game has just redrawn is never seen for a frame in its old look
+    for (const m of list) {
+      if (m.type === 'childList') {
+        m.addedNodes.forEach(scan);
+        const o = owner(m.target);
+        if (o) mark(o);
+      } else {
+        const o = owner(m.target);
+        if (o && !(m.type === 'attributes' && m.target === o && /^data-d[svr]$/.test(m.attributeName))) mark(o);
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'data-face', 'style'], characterData: true });
+}

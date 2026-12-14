@@ -94,6 +94,7 @@ const steps = [
   { name: 'blackjack-faces', script: 'blackjack-faces.cjs', args: [] }, // the 52 card faces of Blackjack's rendered table: about 10 seconds, on the quick run too
   { name: 'card-skin', script: '../playtest/card-skin.cjs', args: [] }, // every card game's cards wear those faces (js/card-skin.js): deals in ten games, about a minute, on the quick run too
   { name: 'stage-skin', script: '../playtest/stage-skin.cjs', args: [] }, // the table felt and the slots' candy stage and win screen (js/card-skin.js): about a minute, on the quick run too
+  { name: 'dice-skin', script: '../playtest/dice-skin.cjs', args: [] }, // the rendered dice (js/dice-skin.js): four real rolls, every die family, the tumble, reduced motion: about a minute, on the quick run too
   { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
   // the lobby on a 3x phone loads the 3x copies (the sprites at 384 px, the velvet at 1024 px for 2.5x and up): 1,849 KB on 2026-11-24, so the limit is about 10% above that (art lane)
   { name: 'weight-3x', script: 'weight.cjs', args: ['--dpr=3', '--wait=3500', '--budget=-:1180', '-'] },

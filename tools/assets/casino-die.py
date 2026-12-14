@@ -33,6 +33,8 @@ SS = int(opt("--ss", "2"))  # supersampling: render at SS times the size, then s
 COLORS = ["red", "ivory"] if opt("--color", "all") == "all" else [opt("--color", "all")]
 SETS = ["rest", "tumble"] if opt("--set", "all") == "all" else [opt("--set", "all")]
 ONLY = int(opt("--only", "0"))
+# the camera's height above the felt, in degrees: the resting die is read from its top face, so the rest set is shot steeper (58) than the tumble set (36)
+PITCH = float(opt("--pitch", "36"))
 os.makedirs(OUT, exist_ok=True)
 
 HALF = 1.0  # the cube is 2 units on a side (19 mm, so 1 unit is 9.5 mm)
@@ -237,13 +239,13 @@ def build_scene():
     area("fill", (7.0, -4.0, 4.0), 6.0, 150, (0.85, 0.92, 1.0))
     area("rim", (1.5, 8.0, 5.0), 8.0, 300, (1.0, 1.0, 1.0), size_y=1.6)
     area("top", (0, 0, 9.0), 4.0, 50, (1.0, 1.0, 1.0))
-    # camera: 85 mm, three-quarter view from the front, 36 degrees above the felt
+    # camera: 85 mm, three-quarter view from the front, PITCH degrees above the felt
     bpy.ops.object.camera_add()
     cam = bpy.context.object
     cam.data.lens = 85
     cam.data.sensor_width = 36
     dist = 15.5
-    pitch = math.radians(36)
+    pitch = math.radians(PITCH)
     cam.location = (0, -dist * math.cos(pitch), dist * math.sin(pitch) + 0.9)
     tgt = Vector((0, 0, 0.75))
     cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()

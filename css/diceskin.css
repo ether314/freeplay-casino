@@ -1,0 +1,60 @@
+/* The dice, rendered (art lane, 2026-12-14; the owner: "use the same skills like blender or gimp to make the dice games way more hyper realistic").
+   js/dice-skin.js marks every die it knows with data-ds (the colour), data-dv (the value, 0 while it has none) and data-dr (which of three
+   turns of the die on the felt it shows, so dice side by side are not copies). Here the marked element becomes a picture from a sprite sheet made
+   by tools/assets/casino-die.py and dice-sprites.py: the studio-lit die with its shadow, cropped square, drawn into the same box. The original
+   content (pips, digits, a face picture) stays in the page, invisible, for screen readers and for the games that read it back.
+   Specificity: `html body [data-ds]` beats the games' own sheets whatever order they load in. */
+html body [data-ds] {
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-size: 600% 300% !important;
+  background-position: calc((var(--ds-v, 1) - 1) * 20%) calc(var(--ds-r, 0) * 50%) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  text-shadow: none !important;
+  overflow: visible !important;
+  filter: none;
+}
+html body [data-ds] > * { opacity: 0 !important; }
+html body [data-ds='red'] { background-image: url('../assets/dice/casino-red-rest.webp') !important; }
+html body [data-ds='ivory'] { background-image: url('../assets/dice/casino-ivory-rest.webp') !important; }
+html body [data-ds][data-dv='1'] { --ds-v: 1; }
+html body [data-ds][data-dv='2'] { --ds-v: 2; }
+html body [data-ds][data-dv='3'] { --ds-v: 3; }
+html body [data-ds][data-dv='4'] { --ds-v: 4; }
+html body [data-ds][data-dv='5'] { --ds-v: 5; }
+html body [data-ds][data-dv='6'] { --ds-v: 6; }
+html body [data-ds][data-dr='1'] { --ds-r: 1; }
+html body [data-ds][data-dr='2'] { --ds-r: 2; }
+
+/* no value yet (the die has not been rolled): the die in the air, mid-turn, still */
+html body [data-ds][data-dv='0'] { background-size: 800% 100% !important; background-position: calc(3 * 100% / 7) 0 !important; }
+html body [data-ds='red'][data-dv='0'] { background-image: url('../assets/dice/casino-red-tumble.webp') !important; }
+html body [data-ds='ivory'][data-dv='0'] { background-image: url('../assets/dice/casino-ivory-tumble.webp') !important; }
+
+/* a die that scores or is the top one keeps the games' own highlight (an outline, or the gold glow the hand tiles had) */
+html body [data-ds].scoring { filter: drop-shadow(0 0 10px rgba(242, 199, 92, 0.95)); }
+
+/* the roll: Craps and Sic Bo mark a die `rolling` while it tumbles: the eight tumble frames play instead of the flat turn */
+@media (prefers-reduced-motion: no-preference) {
+  html body [data-ds].rolling {
+    background-size: 800% 100% !important;
+    animation: ds-flip 0.42s steps(1) infinite !important;
+  }
+  html body [data-ds='red'].rolling { background-image: url('../assets/dice/casino-red-tumble.webp') !important; }
+  html body [data-ds='ivory'].rolling { background-image: url('../assets/dice/casino-ivory-tumble.webp') !important; }
+  @keyframes ds-flip {
+    0% { background-position: 0% 0; }
+    12.5% { background-position: calc(1 * 100% / 7) 0; }
+    25% { background-position: calc(2 * 100% / 7) 0; }
+    37.5% { background-position: calc(3 * 100% / 7) 0; }
+    50% { background-position: calc(4 * 100% / 7) 0; }
+    62.5% { background-position: calc(5 * 100% / 7) 0; }
+    75% { background-position: calc(6 * 100% / 7) 0; }
+    87.5%, 100% { background-position: 100% 0; }
+  }
+}
