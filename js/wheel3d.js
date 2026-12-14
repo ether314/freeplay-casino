@@ -206,6 +206,30 @@ export async function createWheel3D(container, { order, reds }) {
   // the ball
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.1, 28, 18), new THREE.MeshPhysicalMaterial({ color: 0xfaf6ec, metalness: 0, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6 }));
   scene.add(ball);
+  // the ball's soft contact shadow, and a short light streak behind it while it is fast (the streak is off with reduced motion)
+  const ballShadow = new THREE.Mesh(new THREE.CircleGeometry(0.15, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false }));
+  scene.add(ballShadow);
+  const TRAIL = 6;
+  const trail = [];
+  for (let i = 0; i < TRAIL; i++) {
+    const g = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfff4dc, transparent: true, opacity: 0.34 * (1 - i / TRAIL), depthWrite: false }));
+    g.scale.setScalar(1 - i * 0.1);
+    g.visible = false;
+    scene.add(g);
+    trail.push(g);
+  }
+  const wp = new THREE.Vector3();
+  const hideTrail = () => trail.forEach((g) => (g.visible = false));
+  // the streak lies on the ball's orbit, behind it: its length is the angle the ball covers in about 55 ms, so it looks the same at any frame rate
+  const setTrail = (r, y, rate) => {
+    const step = Math.min(0.2, (rate * 55) / TRAIL);
+    for (let i = 0; i < TRAIL; i++) {
+      const g = trail[i];
+      g.visible = step > 0.015;
+      const a = ballAngle + (i + 1) * step;
+      g.position.set(Math.sin(a) * r, y, -Math.cos(a) * r);
+    }
+  };
   let ballAngle = -0.9;
   const placeBall = (r, y) => ball.position.set(Math.sin(ballAngle) * r, y, -Math.cos(ballAngle) * r);
   placeBall(POCKET_R, 0.13);
@@ -251,7 +275,10 @@ export async function createWheel3D(container, { order, reds }) {
       if (p < 1) {
         scene.attach(ball);
         placeBall(r, y);
+        if (reducedMotion()) hideTrail();
+        else setTrail(r, y, (Math.abs(tween.b1 - tween.b0) * 2.2 * Math.pow(1 - p, 1.2)) / tween.dur);
       } else {
+        hideTrail();
         ballAngle = tween.b1;
         scene.attach(ball);
         placeBall(POCKET_R, 0.13);
@@ -263,7 +290,16 @@ export async function createWheel3D(container, { order, reds }) {
     } else if (!reducedMotion()) {
       wheel.rotation.y -= 0.0022;
     }
-    if (onScreen.on) renderer.render(scene, camera);
+    if (onScreen.on) {
+      scene.updateMatrixWorld();
+      ball.getWorldPosition(wp);
+      const floor = surfaceY(Math.hypot(wp.x, wp.z));
+      const lift = Math.max(0, wp.y - floor - 0.1);
+      ballShadow.position.set(wp.x, floor + 0.012, wp.z);
+      ballShadow.scale.setScalar(1 + lift * 0.8);
+      ballShadow.material.opacity = 0.42 / (1 + lift * 5);
+      renderer.render(scene, camera);
+    }
   };
   raf = requestAnimationFrame(loop);
 
