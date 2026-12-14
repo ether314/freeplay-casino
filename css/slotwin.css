@@ -1,0 +1,69 @@
+/* The slots' win screen in Gumdrop Falls' style. Art lane, 2026-12-14, the owner's goal "for the slots apply the visual improvements from
+   gumdrop candy slot to all the slot games".
+
+   Every slot but Gumdrop Falls announces a big win with the shared banner (`winBanner` in js/fx.js: a dark screen, gold rays, a red ribbon and
+   gold letters). Gumdrop Falls draws its own: a purple-pink glow, the word in candy colors, the amount on a pink plaque and three gold stars
+   (css/gumdropfalls.css, .gdf-big). On a slot route this sheet gives the shared banner that look: same element, same count-up, same timing
+   and sound; only its colors, the plaque and the stars change. The banner is appended to the body, so the rules ask whether the page holds a
+   slot (`/* The rules are nested (CSS nesting, Chrome 120, Safari 17.2, Firefox 117): the list of slot pages is written once. A browser without nesting drops
+   the block and shows the shared banner as before. */
+body:has(.game:is(.slots, .slotsboost, .gem3d, .gem3dboost, .gemhd, .gemhdboost, .girls, .girlsboost, .vaultrush, .vaultboost, .triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost)) {
+  --sw-plum: #7c0a58;
+
+  .bw {
+    background: radial-gradient(circle at 50% 50%, rgba(138, 36, 160, 0.5), rgba(44, 8, 78, 0.92));
+  }
+  .bw-rays {
+    background: repeating-conic-gradient(from 0deg, rgba(255, 196, 240, 0.5) 0 6deg, transparent 6deg 18deg);
+  }
+  .bw-glow {
+    background: radial-gradient(circle, rgba(255, 150, 220, 0.55), transparent 65%);
+  }
+
+  /* the red ribbon gives way to the plaque */
+  .bw:not(.star-card) .bw-inner::before {
+    display: none;
+  }
+
+  /* the word: warm cream to orange to candy pink, a plum edge and a plum shadow */
+  .bw:not(.star-card) .bw-title {
+    background: linear-gradient(180deg, #fff6c2 0%, #ffd25e 34%, #ff8f4a 64%, #ff4fa3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 3px var(--sw-plum);
+    filter: drop-shadow(0 7px 0 #4a0540) drop-shadow(0 0 34px rgba(255, 120, 210, 0.75));
+  }
+
+  /* the amount: a pink plaque with a plum rim, as Gumdrop Falls' */
+  .bw:not(.star-card) .bw-amount {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 38px 9px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #ff7ccb 0%, #f03fae 38%, #d1178d 72%, #a80e72 100%);
+    box-shadow: 0 6px 0 var(--sw-plum), 0 0 0 4px var(--sw-plum), 0 16px 34px rgba(0, 0, 0, 0.5), inset 0 4px 0 rgba(255, 255, 255, 0.45);
+    -webkit-text-stroke: 0;
+    text-shadow: 0 3px 0 rgba(70, 0, 50, 0.85);
+  }
+
+  /* three gold stars over the word: the middle one larger and raised */
+  .bw:not(.star-card) .bw-inner::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: min(330px, 80vw);
+    height: 118px;
+    translate: -50% 4px;
+    pointer-events: none;
+    background:
+      url('../assets/gumdropfalls/sym/goldstar-96.webp') 0 100% / 78px no-repeat,
+      url('../assets/gumdropfalls/sym/goldstar-144.webp') 50% 0 / 108px no-repeat,
+      url('../assets/gumdropfalls/sym/goldstar-96.webp') 100% 100% / 78px no-repeat;
+    filter: drop-shadow(0 4px 0 rgba(74, 5, 64, 0.7));
+    animation: bwpop 0.8s cubic-bezier(.2, 1.6, .4, 1) 0.15s backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.game) .bw:not(.star-card) .bw-inner::after { animation: none; }
+}

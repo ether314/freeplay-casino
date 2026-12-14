@@ -10,7 +10,8 @@
 // Nothing in the games changes: a new game with one of these card classes is skinned without being listed anywhere. The drawing code and
 // the stylesheet load when the first card appears, so a page with no cards pays for this file only (about 1 KB).
 //
-// The same watch loads css/feltskin.css (the woven felt and the padded rail) when a `.felt` or a `.hl-row` appears: the table games' stage.
+// The same watch loads css/feltskin.css (the woven felt and the padded rail) when a `.felt` or a `.hl-row` appears, and css/slotskin.css (the
+// candy stage) when one of the small slots' reel boxes appears, and css/slotwin.css (the candy win screen) on any slot page.
 import { needStyle } from './style-on-demand.js';
 
 // [the card, its rank text, its suit text]: the part of a card that carries the picture, and where its two texts are
@@ -25,9 +26,14 @@ const FACES = [
 const WHOLE = ['.lr-card', '.pr-card[style*="width:76px"]'];
 const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
 
-// the stage the cards sit on: dressed by css/feltskin.css
-const STAGE_SEL = '.felt, .hl-row';
-let stage = false;
+// the stages the games draw on, each with the sheet that dresses it: the table felt and the card rows (css/feltskin.css), and the small slots'
+// reel boxes (css/slotskin.css), and every slot page's win screen (css/slotwin.css). A sheet loads once, when the first of its stages appears.
+const STAGES = [
+  ['.felt, .hl-row', 'css/feltskin.css'],
+  ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
+  ['.game:is(.slots, .slotsboost, .gem3d, .gem3dboost, .gemhd, .gemhdboost, .girls, .girlsboost, .vaultrush, .vaultboost, .triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost)', 'css/slotwin.css'],
+];
+const stagesLoaded = new Set();
 
 const FACE_SEL = FACES.map((f) => f[0]).concat(WHOLE).join(',');
 const BACK_SEL = BACKS.join(',');
@@ -85,7 +91,9 @@ function keyOf(rank, suit) {
 
 function scan(root) {
   if (!root || root.nodeType !== 1) return;
-  if (!stage && (root.matches(STAGE_SEL) || root.querySelector(STAGE_SEL))) { stage = true; needStyle('css/feltskin.css'); }
+  for (const [sel, sheet] of STAGES) {
+    if (!stagesLoaded.has(sheet) && (root.matches(sel) || root.querySelector(sel))) { stagesLoaded.add(sheet); needStyle(sheet); }
+  }
   const here = (sel) => (root.matches(sel) ? [root] : []).concat([...root.querySelectorAll(sel)]);
   for (const [card, rk, st] of FACES) {
     for (const el of here(card)) {
