@@ -339,6 +339,11 @@ html body {sel(games)} > .dice-message {{
 @media (orientation: landscape) and (max-height: 430px) {{
   {S}::after {{ inset: -3px; border-width: 12px; }}
 }}
+
+/* The title sign (js/sym-skin.js) is 65 px of height a sideways phone cannot spare; the page's own heading names the game. Important, because the script sets the box's display inline. */
+@media (max-height: 520px) {{
+  .game .sk-sign {{ display: none !important; }}
+}}
 """)
     return "".join(o)
 

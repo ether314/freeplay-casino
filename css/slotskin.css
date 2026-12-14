@@ -287,3 +287,8 @@ html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wil
 @media (orientation: landscape) and (max-height: 430px) {
   html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost) :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board)::after { inset: -3px; border-width: 12px; }
 }
+
+/* The title sign (js/sym-skin.js) is 65 px of height a sideways phone cannot spare; the page's own heading names the game. Important, because the script sets the box's display inline. */
+@media (max-height: 520px) {
+  .game .sk-sign { display: none !important; }
+}

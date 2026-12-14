@@ -5,8 +5,12 @@
 // when the game draws it. The `alt` stays, so the screen-reader text, the winning-cell rules (js/win-cells.js) and the games' own checks are unchanged;
 // a symbol with no picture in its world keeps the flat one. Nothing in the games changes. Started by js/card-skin.js when one of the reel boxes appears;
 // it loads nothing else and weighs about 1 KB.
+// It also hangs each world's title sign (assets/slotscenes/sign-<world>.webp, modeled in tools/assets/slot-signs.py) above the reels: a decorative picture
+// (an aria-hidden box with a background picture, not an image element, so it has no alt text to read), since the page's own heading already names the game.
 const CORE = ['cherry', 'bell', 'bar', 'seven', 'star', 'crown'];
 const SETS = { vegas: CORE, neon: CORE, royal: CORE, saloon: CORE, cosmos: CORE, deepsea: CORE, emerald: CORE.concat(['grape', 'lemon', 'diamond']), blossom: CORE };
+const SIGN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board'; // the boxes a sign hangs above (the reels, or Cluster Pop's board)
+const WORLDS = ['vegas', 'neon', 'royal', 'saloon', 'cosmos', 'deepsea', 'emerald', 'blossom', 'forge'];
 const FLAT = /assets\/symbols\/[\w-]+\.svg$/;
 let observer = null;
 const themes = new WeakMap(); // a game's world, once its stylesheet has set it (the sheet loads a moment after the page)
@@ -33,8 +37,23 @@ function dress(img) {
   if (to) img.setAttribute('src', to);
 }
 
+/** Hang the world's sign above a reel box, once (the inline style keeps it the right size before any stylesheet arrives). */
+function sign(box) {
+  const game = box.closest('.game');
+  if (!game || (box.previousElementSibling && box.previousElementSibling.classList.contains('sk-sign'))) return;
+  const world = worldOf(game);
+  if (!WORLDS.includes(world)) return;
+  const el = document.createElement('div');
+  el.className = 'sk-sign';
+  el.setAttribute('aria-hidden', 'true');
+  el.style.cssText = `display:block;position:relative;z-index:3;width:min(240px,80%);aspect-ratio:600/144;margin:0 auto -18px;pointer-events:none;user-select:none;background:url(assets/slotscenes/sign-${world}.webp) center/100% 100% no-repeat;filter:drop-shadow(0 5px 7px rgba(0,0,0,.28))`;
+  box.before(el);
+}
+
 function scan(root) {
   if (!root || root.nodeType !== 1) return;
+  if (root.matches(SIGN_SEL)) sign(root);
+  else root.querySelectorAll(SIGN_SEL).forEach(sign);
   if (root.tagName === 'IMG') dress(root);
   else root.querySelectorAll('img').forEach(dress);
 }
@@ -52,6 +71,7 @@ export function startSymSkin() {
   all();
   setTimeout(all, 250); // the world's stylesheet may not have set its theme at the first look
   setTimeout(all, 900);
+  setTimeout(all, 2500);
 }
 
 /** For the check in tools/playtest/stage-skin.cjs: turn the swap off, so the check can prove it sees the flat pictures. */

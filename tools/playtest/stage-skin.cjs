@@ -307,6 +307,47 @@ server.listen(0, async () => {
     await ctx.close();
   }
 
+  // ---- signs: each world hangs its modeled title sign above the reels (js/sym-skin.js, tools/assets/slot-signs.py) ----
+  const signProblems = (r, route, theme, hits) => {
+    const out = [];
+    if (r.count !== 1) return [`${r.count} signs, expected 1`];
+    const want = `assets/slotscenes/sign-${theme}.webp`;
+    if (r.src !== want) out.push(`the sign is "${r.src}", expected ${want}`);
+    if (!r.next) out.push('the sign is not just above the reels');
+    if (hits[`/${want}`] !== 200) out.push(`the sign came back ${hits[`/${want}`]}`);
+    if (r.hidden !== 'true' || r.tag !== 'DIV') out.push('the sign is not decorative (an aria-hidden box)');
+    if (r.width < 180 || r.width > 300) out.push(`the sign is ${r.width} px wide`);
+    return out;
+  };
+  const readSign = (page, sel) => page.evaluate((box) => {
+    const all = [...document.querySelectorAll('.game .sk-sign')];
+    const i = all[0];
+    const m = i && /url\("?(?:https?:\/\/[^/]+\/)?([^")]+)"?\)/.exec(getComputedStyle(i).backgroundImage);
+    return { count: all.length, src: m && m[1], next: !!(i && i.nextElementSibling && i.nextElementSibling.matches(box)), tag: i && i.tagName,
+      hidden: i && i.getAttribute('aria-hidden'), width: i ? Math.round(i.getBoundingClientRect().width) : 0 };
+  }, sel);
+  for (const [route, sel, , theme] of SMALL) {
+    const page = await open(route);
+    await page.waitForTimeout(1200);
+    for (const p of signProblems(await readSign(page, sel), route, theme, page.hits)) fail(`${route}: sign: ${p}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`${route}: the ${theme} sign hangs above the reels`);
+  }
+  {
+    // control: with the script blocked there is no sign, and the same check must say so
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await ctx.route('**/js/sym-skin.js', (r) => r.abort());
+    const page = await ctx.newPage();
+    page.hits = {};
+    await page.goto(`http://localhost:${port}/#/triple`);
+    await page.waitForTimeout(1500);
+    const bad = signProblems(await readSign(page, '.tr-reels'), 'triple', 'vegas', page.hits);
+    if (bad.length < 1) fail('control: the sign check found no problem with the script blocked');
+    else ok('control: no sign with the script blocked, as the check says');
+    await ctx.close();
+  }
+
   // ---- the lobby: each small slot's card wears its world's own cover (js/slot-covers.js, tools/assets/slot-covers.py) ----
   {
     const WORLD_OF = { triple: 'vegas', tripleboost: 'vegas', nudge: 'neon', nudgeboost: 'neon', wildtriple: 'royal', wildtripleboost: 'royal', bellbonus: 'saloon', bellbonusboost: 'saloon',
