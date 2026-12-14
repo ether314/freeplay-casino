@@ -14,6 +14,7 @@
 - Blackjack Boost's felt reads "pays 2.2 to 1".
 - The line under the table ("Hit, stand or double?", "You win!") sits on a dark plate, so it reads against the lit rail; a win is gold.
 - Cards and chips are drawn at full sharpness on 3x phones.
+- **Held sideways,** a phone shows the table on the left and the chips, Deal, Hit and Stand beside it, so the buttons are on screen.
 - On a phone, a soft hand's label ("You 17 (soft)") no longer runs off the table's left edge, and a long win line stays on one line instead of covering the bet circle. The narrowest phones show each hand's total alone.
 
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)

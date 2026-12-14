@@ -48,4 +48,13 @@ body .felt.is3d { display: block; padding: 0; border: 0; background: none; width
   .felt.is3d .hand .hand-label { font-size: 0; letter-spacing: 0; padding: 3px 4px; }
   .felt.is3d .hand-label .total { margin-left: 0; font-size: 13px; letter-spacing: 0.06em; }
 }
+/* a phone held sideways (844 by 390, 667 by 375): the table on the left and the bet bar, or Hit and Stand, beside it, so the main button is on screen.
+   Stacked, Deal ended at 492 px on a 390 px tall screen (tools/ui/landscape-check.cjs, 2026-12-14). Only one of the two panels shows at a time.
+   From 601 px of width: under it the stage is the tall phone picture, which has no room beside it. */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 601px) and (max-width: 960px) {
+  section.game:has(> .felt.is3d) { display: grid; grid-template-columns: min(56%, calc((100vh - 128px) * 1.6)) minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  section.game:has(> .felt.is3d) > * { grid-column: 1 / -1; }
+  section.game:has(> .felt.is3d) > .felt.is3d { grid-column: 1; grid-row: 2; width: 100%; margin: 0; }
+  section.game:has(> .felt.is3d) > .bj-panel { grid-column: 2; grid-row: 2; margin: 0; min-width: 0; max-width: none; }
+}
 @media (prefers-reduced-motion: reduce) { .felt.is3d .hand { transition: none; } }
