@@ -1,4 +1,5 @@
 // App shell: wallet bar, routing, limits, break lock and the "your numbers" panel.
+import { startTheme } from './theme.js';
 import * as store from './store.js';
 import { h, s, fmt, fmtNum, fmtSigned, fmtDuration, modal, toast, countUp } from './ui.js';
 import * as lobby from './lobby.js';
@@ -1110,7 +1111,7 @@ app.append(
   h(
     'header',
     { class: 'topbar' },
-    h('a', { class: 'brand', href: '#/' }, crown(), h('span', { class: 'brand-name', text: 'Freeplay' })),
+    h('a', { class: 'brand', href: '#/' }, h('img', { class: 'brand-mark', src: 'assets/ui/mark.svg', alt: '', width: '40', height: '40', draggable: 'false' }), h('span', { class: 'brand-name' }, ...[...'Freeplay'].map((c, i) => h('span', { class: 'bl bl' + i, text: c })))), // light theme, 2026-12-13 (cross-lane change for the art lane): the coin mark and one colour per letter; the name still reads "Freeplay"
     h('div', { class: 'pills' }, h('div', { class: 'pill coin' }, h('img', { class: 'coin-ico', src: 'assets/symbols/coin.svg', alt: '', draggable: 'false' }), h('span', { class: 'sr-only', text: 'Balance ' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)), // UI-V68-1 (cross-lane change for the features lane: the balance pill has a spoken name; one line)
     soundControl(),
     h('button', { class: 'icon-btn numbers-btn', text: 'Your numbers', onclick: openNumbers }),
@@ -1118,6 +1119,8 @@ app.append(
   view,
   h('footer', { class: 'footer' }, h('p', { text: 'For adults (18+).' }), h('p', {}, h('a', { href: '#/play-money', text: 'Play money' }))),
 );
+
+startTheme(); // light theme: marks each game's own dark parts (js/theme.js)
 
 const ctx = { store, games: GAMES, ensurePlayable };
 let current = null;

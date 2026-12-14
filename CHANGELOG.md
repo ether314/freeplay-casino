@@ -1,3 +1,14 @@
+## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
+
+- **The site is light now.** White and warm cream pages, gold buttons and a violet accent replace the dark burgundy and gold. The header, the footer, the lobby, the dialogs, "Your numbers", the arcade page, the play-money page and the shared controls on every game screen (the game heading, the bet bar, the buttons, the hints, the result line) are redrawn. A game's own table, reels or board keeps its art, on a dark card.
+- **New logo and lettering.** "Freeplay" is set in rounded letters, one colour per letter, beside a smiling coin. Titles and main buttons use Lilita One, text uses Nunito (both self-hosted, OFL).
+- **A featured banner** opens the lobby in place of the "Welcome to the House" card: a greeting and four games that cross-fade every 7 seconds. It has previous, next and pause buttons, waits while the pointer or the focus is on it, and does not move by itself when reduced motion is asked for.
+- **Shelves.** Rows that scroll sideways sit above the full list: New games, Our picks, Slots, Table games, Dice, Player-favored and Arcade. "See all" sets the list below to that kind. There is no "Popular" row, because the site keeps no play counts; "Our picks" is hand-picked and says so.
+- **Denser tiles.** The full list shows six games to a row on a desktop (it was three) and two on a phone (it was one), each with its picture, its name and its odds line.
+- **A mascot.** Sunny, a smiling gold coin, greets on the banner and sits on the daily tokens card.
+- The search also finds "new". The 3D gem scene that sat in the old welcome card is no longer shown in the lobby.
+- On a phone the smiling coin alone is the logo, so the balance and the sound button keep one row. A lobby tile's rays turn under the pointer or the keyboard focus, not all the time. The banner starts to move after the first touch or pointer move, and its decorations rest while it is scrolled out of view.
+
 ## Art lane: new game Gumdrop Falls Boost, the 102% version
 
 - The owner asked for a 102% version of Gumdrop Falls. Gumdrop Falls Boost is the same candy cascade slot on a richer paytable: every line pays about 6% more, so on average it pays back about ₿102 of every ₿100 put through it, on the spin, the ante bet and the bought free spins alike (102.03%, 102.02% and 102.01% over 200 million spins a mode). It wears a gold "BOOST · 102%" tag under the logo and sits beside Gumdrop Falls in the lobby. Play money only.

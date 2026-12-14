@@ -508,9 +508,11 @@ licence and loaded only when one of these games opens.
   - **Blackjack** (`js/bj3d.js`): a padded leather rail with a gold inlay, felt with arched lettering, cards dealt
     from a shoe with soft shadows, a flipping hole card, chip stacks that pay out or get swept.
   - **Roulette** (`js/wheel3d.js`): wooden bowl, gold frets, a ball that spirals in and bounces into its pocket.
-  - **Lobby** (`js/hero3d.js`): a spinning gold coin with orbiting gems.
+  - **Lobby** (`js/hero3d.js`): a spinning gold coin with orbiting gems. Since the light theme (2026-12-13) the lobby's top is the featured banner, and this scene is no longer mounted there.
 - **Slots (flat):** gold-bevel cabinet, animated sunburst stage, payline overlay, sparkle bursts, big-win screen
   with a coin fountain (`js/games/slotkit.js`, `js/fx.js`).
+- **Look (2026-12-13):** a light theme, bright white and gold with a violet accent (`css/theme.css`, loaded last). The page, the lobby, the header, the dialogs and the shared controls are light; a game's own table, reels or board keeps its dark art (`js/theme.js` marks those parts, and inside them the old dark colour tokens apply). The lobby has a featured banner, shelves that scroll sideways, and a dense tile grid. The mascot is Sunny, a smiling coin (`assets/ui/`).
+- **Type (light theme):** [Lilita One](https://fonts.google.com/specimen/Lilita+One) for the logo, titles and main buttons, and [Nunito](https://fonts.google.com/specimen/Nunito) for the text (both OFL, self-hosted). Cinzel and EB Garamond below still set the lettering inside the games' own dark stages.
 - **Type:** [Cinzel](https://fonts.google.com/specimen/Cinzel) for titles, buttons and the balance plaque, and [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) for the lobby's prose (both SIL Open Font License 1.1). Lilita One (also OFL) still sets the canvas lettering in a few games. All are self-hosted in `assets/fonts/` with their licences. No external fonts, scripts or CDNs.
 - **Motion** respects the system "reduce motion" setting.
 
