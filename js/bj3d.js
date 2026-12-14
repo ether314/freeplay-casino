@@ -23,6 +23,11 @@ const PLATE = (view, variant) => `assets/blackjack/table-${view}-${variant}${pla
 const LAMP = [-0.14, 0.06, 1.08];
 const SHOE = { at: [0.292, 0.118], turn: (204 * Math.PI) / 180, len: 0.205, wid: 0.112 };
 const DISCARD = [-0.3, 0.125];
+// the holder (tools/assets/blackjack-table.py): turned 18 degrees, a 4 mm base, walls at its back and its left; a card lies in the middle of the 90 by 124 mm between them
+const PILE_YAW = -Math.PI / 10;
+const PILE = [DISCARD[0] + 0.0013, DISCARD[1] - 0.0025];
+const PILE_Z = 0.0042;
+const PILE_PITCH = 0.0008;
 const BET = [0, -0.228];
 const ROW = { player: -0.098, dealer: 0.142 };
 const TRAY = [0, 0.316];
@@ -579,6 +584,7 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
   const chipGeo = new THREE.CylinderGeometry(CHIP_R, CHIP_R, CHIP_T, 40);
 
   const hands = { dealer: [], player: [] };
+  const pile = []; // the last hand's cards, face down in the discard holder
   const anims = [];
   const run = (dur, fn) =>
     new Promise((resolve) => {
@@ -864,25 +870,49 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
       g.scale.setScalar(1);
       bet = 0;
     },
+    /**
+     * The last hand's cards go to the discard holder: each turns face down on the way and lands on a small pile, which rests there through
+     * the next hand. The pile holds one hand's cards only, and the one before it is taken away as these leave the cloth: every hand is dealt
+     * from a fresh shoe (the game says so under the table), so a pile that grew hand after hand would say that earlier cards are out of play.
+     */
     clearHands() {
-      for (const side of ['dealer', 'player']) {
-        for (const c of hands[side].splice(0)) {
-          c.fly = true;
-          const x0 = c.x;
-          const y0 = c.y;
-          const yaw0 = c.mesh.rotation.y;
-          const flip0 = c.mesh.rotation.z;
-          for (const m of [c.mesh.material[0], c.mesh.material[1]]) m.transparent = true;
-          run(360, (p) => {
-            const e = easeOutCubic(p);
-            place(c, x0 + (DISCARD[0] - x0) * e, y0 + (DISCARD[1] - y0) * e, c.tz + Math.sin(Math.PI * p) * 0.02 + 0.004 * e, yaw0 + (-0.31 - yaw0) * e, flip0);
-            const fade = p < 0.75 ? 1 : 1 - (p - 0.75) / 0.25;
-            c.mesh.material[0].opacity = c.mesh.material[1].opacity = fade;
-            if (p >= 1) dropCard(c);
-          });
-        }
-        pin(side);
+      const going = [...hands.dealer.splice(0), ...hands.player.splice(0)];
+      pin('dealer');
+      pin('player');
+      if (!going.length) return;
+      for (const c of pile.splice(0)) {
+        for (const m of [c.mesh.material[0], c.mesh.material[1]]) m.transparent = true;
+        const shade0 = c.shade.material.opacity;
+        run(170, (p) => {
+          c.mesh.material[0].opacity = c.mesh.material[1].opacity = 1 - p;
+          c.shade.material.opacity = shade0 * (1 - p);
+          if (p >= 1) dropCard(c);
+        });
       }
+      going.forEach((c, i) => {
+        c.fly = true;
+        const x0 = c.x;
+        const y0 = c.y;
+        const z0 = c.tz;
+        const yaw0 = c.mesh.rotation.y;
+        const flip0 = c.mesh.rotation.z;
+        c.tx = PILE[0] + (Math.random() - 0.5) * 0.003;
+        c.ty = PILE[1] + (Math.random() - 0.5) * 0.003;
+        c.tz = PILE_Z + CT / 2 + i * PILE_PITCH; // also where its shade lies: on the card below
+        c.yaw = PILE_YAW + (Math.random() - 0.5) * 0.06;
+        pile.push(c);
+        const t0 = i * 34;
+        const dur = 430;
+        run(t0 + dur, (q) => {
+          const p = Math.max(0, (q * (t0 + dur) - t0) / dur);
+          const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          const turn = Math.min(1, Math.max(0, (p - 0.12) / 0.6));
+          const over = turn * turn * (3 - 2 * turn);
+          const flip = flip0 + (Math.PI - flip0) * over;
+          place(c, x0 + (c.tx - x0) * e, y0 + (c.ty - y0) * e, z0 + (c.tz - z0) * e + Math.sin(Math.PI * p) * 0.022 + Math.sin(flip) * 0.03, yaw0 + (c.yaw - yaw0) * e, flip);
+        });
+      });
+      container.dataset.discards = String(pile.length);
     },
     /** A win's sparkles; a natural (`natural` true) also gets the glint. */
     celebrate(natural = false) {

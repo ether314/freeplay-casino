@@ -26,6 +26,7 @@
 - On a phone held sideways, Deal, Hit and Stand are on screen while the table is still loading too (and on a device that cannot draw it); Deal used to sit below the screen until the table appeared. Both hands' cards fit on the screen in that state as well.
 - **A natural catches the light.** When you are dealt a blackjack, a sheen sweeps across your two cards and a warm light blooms on the felt around them. With reduced motion on, it does not play.
 - The discard holder at the dealer's right is clear red acrylic, with the felt showing through its walls; it used to look like a solid black box.
+- **The discards go in the holder.** When you deal the next hand, the last hand's cards turn face down and land in a small pile in the discard holder; they used to fade out in the air. The pile is only ever the last hand's cards, because every hand is dealt from a fresh shoe.
 
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
 
