@@ -18,6 +18,7 @@
 //   - FRAME: each small slot's stage wears the modeled frame of its world (slotscenes/frame-<theme>.webp, a nine-slice border: slice 120, 40 px wide, round),
 //     the picture loads, the band sits 5 px over the stage's padding; Triple Seven's bulbs chase between two pictures and stand still with reduced motion;
 //     a control with the stage sheet switched off must be seen by the frame check.
+//   - TILES: Cluster Pop's gems (c0 to c4) sit on their forged tiles (slotscenes/tile-forge-<n>.webp, 200) and the text glyph is hidden (the cells are aria-hidden).
 //   - PLATE: each reel cell (all but Cluster Pop, which has none) sits on its world's modeled plate (slotscenes/plate-<theme>.webp, 200), with no inset shadow over it.
 // Exit 1 on any failure. About two minutes.
 const http = require('http');
@@ -209,6 +210,27 @@ server.listen(0, async () => {
     if (quiet.length !== 1 || quiet[0] !== 'frame-vegas.webp') fail(`triple, reduced motion: the frame moves (saw ${quiet.join(', ')})`);
     await still.close();
     ok(`marquee: the bulbs chase between two pictures (${moving.length} seen), stand still with reduced motion, and the control sees a bare stage`);
+  }
+
+  // ---- Cluster Pop's gems ----
+  {
+    const page = await open('clusterpop');
+    await page.locator('button.btn-primary').first().click();
+    await page.waitForTimeout(3200);
+    const cells = await page.evaluate(() => [...document.querySelectorAll('.cp-cell')].map((c) => {
+      const m = /\bc([0-4])\b/.exec(c.className);
+      const s = getComputedStyle(c);
+      return { n: m ? +m[1] : -1, bg: s.backgroundImage, color: s.color, glyph: c.textContent };
+    }).filter((c) => c.n >= 0));
+    if (cells.length < 5) fail(`clusterpop: only ${cells.length} gems after a deal`);
+    for (const c of cells) {
+      if (!c.bg.includes(`slotscenes/tile-forge-${c.n}.webp`)) fail(`clusterpop: gem c${c.n} is not on its tile (${c.bg.slice(0, 70)})`);
+      if (c.color !== 'rgba(0, 0, 0, 0)') fail(`clusterpop: gem c${c.n} still shows its glyph "${c.glyph}" (${c.color})`);
+      if (page.hits[`/assets/slotscenes/tile-forge-${c.n}.webp`] !== 200) fail(`clusterpop: tile ${c.n} came back ${page.hits[`/assets/slotscenes/tile-forge-${c.n}.webp`]}`);
+    }
+    if (page.errs.length) fail(`clusterpop: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`cluster pop: ${cells.length} gems on their forged tiles, glyphs hidden`);
   }
 
   // ---- win screen ----

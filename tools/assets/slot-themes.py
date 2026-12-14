@@ -237,6 +237,9 @@ def stage_css():
     games = [g for t in T for g in t["games"]]
     S = f"html body {sel(games)} :is({STAGES})"
     C = f"html body {sel(games)} :is({CELLS})"
+    FG = sel(["clusterpop", "clusterpopboost"])
+    TILES = "\n".join(f"html body {FG} .cp-cell.c{n} {{ background: url('../assets/slotscenes/tile-forge-{n}.webp') center / 100% 100% no-repeat, {col}; }}"
+                      for n, col in enumerate(("#ff8b95", "#86bdff", "#7fe0a8", "#ffd777", "#c9a3ff")))
     o.append(f"""
 /* The stage: the slab behind the reels */
 {S} {{
@@ -275,6 +278,13 @@ html body {sel(games)} :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels
   z-index: 2;
   box-shadow: var(--cell-sh), 0 0 0 3px #fff, 0 0 0 6px var(--win-glow), 0 0 22px 7px var(--win-glow) !important;
 }}
+
+/* Cluster Pop's gems: a glazed tile with a cast-iron emblem per color (tools/assets/slot-tiles.py). The game draws a pastel square with a text glyph
+   (the cells are aria-hidden, so nothing is lost for a reader); the picture carries the shape, the glyph is hidden, the pastel stays under the picture as
+   a fallback. The game's own `hit` glow and `lone` fade are left alone. */
+html body {FG} .cp-cell:is(.c0, .c1, .c2, .c3, .c4) {{ color: transparent; }}
+html body {FG} .cp-cell:is(.c0, .c1, .c2, .c3, .c4):not(.hit) {{ box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }}
+{TILES}
 
 /* The status line: a pill with a lip in the world's colors */
 html body {sel(games)} > .dice-message {{

@@ -216,6 +216,17 @@ html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wil
   box-shadow: var(--cell-sh), 0 0 0 3px #fff, 0 0 0 6px var(--win-glow), 0 0 22px 7px var(--win-glow) !important;
 }
 
+/* Cluster Pop's gems: a glazed tile with a cast-iron emblem per color (tools/assets/slot-tiles.py). The game draws a pastel square with a text glyph
+   (the cells are aria-hidden, so nothing is lost for a reader); the picture carries the shape, the glyph is hidden, the pastel stays under the picture as
+   a fallback. The game's own `hit` glow and `lone` fade are left alone. */
+html body .game:is(.clusterpop, .clusterpopboost) .cp-cell:is(.c0, .c1, .c2, .c3, .c4) { color: transparent; }
+html body .game:is(.clusterpop, .clusterpopboost) .cp-cell:is(.c0, .c1, .c2, .c3, .c4):not(.hit) { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
+html body .game:is(.clusterpop, .clusterpopboost) .cp-cell.c0 { background: url('../assets/slotscenes/tile-forge-0.webp') center / 100% 100% no-repeat, #ff8b95; }
+html body .game:is(.clusterpop, .clusterpopboost) .cp-cell.c1 { background: url('../assets/slotscenes/tile-forge-1.webp') center / 100% 100% no-repeat, #86bdff; }
+html body .game:is(.clusterpop, .clusterpopboost) .cp-cell.c2 { background: url('../assets/slotscenes/tile-forge-2.webp') center / 100% 100% no-repeat, #7fe0a8; }
+html body .game:is(.clusterpop, .clusterpopboost) .cp-cell.c3 { background: url('../assets/slotscenes/tile-forge-3.webp') center / 100% 100% no-repeat, #ffd777; }
+html body .game:is(.clusterpop, .clusterpopboost) .cp-cell.c4 { background: url('../assets/slotscenes/tile-forge-4.webp') center / 100% 100% no-repeat, #c9a3ff; }
+
 /* The status line: a pill with a lip in the world's colors */
 html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost) > .dice-message {
   border-radius: 18px;
