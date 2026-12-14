@@ -108,6 +108,19 @@ server.listen(0, '127.0.0.1', async () => {
           return { side, x: parseFloat(cs.getPropertyValue(`--bj-${side}-x`)) / 100, y: parseFloat(cs.getPropertyValue(`--bj-${side}-y`)) / 100, l: (l.left - r.left) / r.width, r: (l.right - r.left) / r.width, t: (l.top - r.top) / r.height, b: (l.bottom - r.top) / r.height };
         });
       });
+      // the widest label a hand can carry ("You 17 (soft)") left the phone stage by 6 px, and only a soft hand showed it: this asks for it every run
+      const widest = await page.evaluate(() => {
+        const felt = document.querySelector('.felt.is3d');
+        const r = felt.getBoundingClientRect();
+        const total = felt.querySelector('.hand-player .total');
+        const was = total.textContent;
+        total.textContent = '17 (soft)';
+        const l = felt.querySelector('.hand-player .hand-label').getBoundingClientRect();
+        const out = { l: (l.left - r.left) / r.width, r: (l.right - r.left) / r.width };
+        total.textContent = was;
+        return out;
+      });
+      if (widest.l < -0.002 || widest.r > 1.002) fail(`the player's widest label leaves the stage (${(widest.l * 100).toFixed(1)}% to ${(widest.r * 100).toFixed(1)}%)`);
       const rects = labels.map((l) => [l.r + 0.012, l.y - 0.04, l.r + 0.1, l.y + 0.04]).concat([[0.0, 0.0, 0.05, 0.05]]);
       const diffs = await page.evaluate(DIFF, { a: before, b: after, rects });
       labels.forEach((l, i) => {

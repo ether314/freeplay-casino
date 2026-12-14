@@ -11,6 +11,9 @@
 - **New cards and chips.** Cards have rounded corners, large indices, drawn court cards and a crimson lattice back. Chips have striped edges and their value on the face. Both are a little larger than life so they read on a phone.
 - **A phone view of its own.** On a phone the table is taller and seen from closer, and each hand's total sits beside its cards.
 - Blackjack Boost's felt reads "pays 2.2 to 1".
+- The line under the table ("Hit, stand or double?", "You win!") sits on a dark plate, so it reads against the lit rail; a win is gold.
+- Cards and chips are drawn at full sharpness on 3x phones.
+- On a phone, a soft hand's label ("You 17 (soft)") no longer runs off the table's left edge, and a long win line stays on one line instead of covering the bet circle. The narrowest phones show each hand's total alone.
 
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
 

@@ -839,7 +839,7 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
       })
       .catch(() => {})
       .finally(() => { swapping = false; });
-  });
+  }, { smallStagePx: 1800000 }); // the phone stage at 3x is 1,385,000 device pixels (a 430 px phone: 1,710,000); only cards and chips are drawn on it
   let raf = 0;
   const loop = (now) => {
     raf = requestAnimationFrame(loop);

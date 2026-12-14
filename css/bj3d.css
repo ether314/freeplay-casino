@@ -15,7 +15,14 @@ body .felt.is3d { display: block; padding: 0; border: 0; background: none; width
 .felt.is3d .hand-label { margin: 0; padding: 5px 13px; border-radius: 99px; white-space: nowrap; color: #fff6dc; background: rgba(10, 6, 20, 0.62); border: 1px solid rgba(247, 201, 72, 0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
 .felt.is3d .hand-label .total { color: #ffd56a; font-weight: 800; }
 /* the result line lies on the padded rail, the dark band along the bottom of the picture */
-.felt.is3d .bj-message { position: absolute; left: 0; right: 0; bottom: 3.2%; top: auto; transform: none; z-index: 3; pointer-events: none; font-size: 26px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.8); }
+/* the rail is lit where the lamp reaches it (near-white text measured 2.6:1 on it, 2026-12-14), so the line carries its own dark plate. The plate
+   is a pseudo-element: a win's gold lettering takes the line's own background for its fill. */
+.felt.is3d .bj-message { position: absolute; left: 50%; right: auto; bottom: 2.6%; top: auto; transform: translateX(-50%); z-index: 3; width: max-content; max-width: 94%; min-height: 0; padding: 5px 20px 6px; pointer-events: none; font-size: 26px; line-height: 1.15; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); }
+.felt.is3d .bj-message::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 99px; background: rgba(10, 6, 18, 0.8); border: 1px solid rgba(247, 201, 72, 0.4); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
+.felt.is3d .bj-message:empty { display: none; }
+/* A win's lettering was a gradient clipped to the text, which is painted as the background and so sat under the plate. On the plate it is plain gold. */
+.felt.is3d .bj-message.win { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #ffd866; filter: none; text-shadow: 0 0 14px rgba(247, 201, 72, 0.55), 0 2px 6px rgba(0, 0, 0, 0.9); }
+.felt.is3d .bj-message.win::before { border-color: rgba(247, 201, 72, 0.85); box-shadow: 0 0 18px rgba(247, 201, 72, 0.35), 0 4px 14px rgba(0, 0, 0, 0.4); }
 @media (max-width: 760px) {
   .felt.is3d .bj-message { font-size: 19px; }
   .felt.is3d .hand-label { font-size: 13px; padding: 3px 9px; }
@@ -23,11 +30,22 @@ body .felt.is3d { display: block; padding: 0; border: 0; background: none; width
 @media (max-width: 600px) {
   body .felt.is3d { width: 100%; aspect-ratio: 5 / 6; border-radius: 18px; }
   .bj3d { border-radius: 18px; }
-  .felt.is3d .bj-message { bottom: 2.4%; }
-  /* a compact label, kept on the stage: a long hand's first card can lie near the left edge */
-  .felt.is3d .hand-dealer { left: max(var(--bj-dealer-x, 36%), 104px); }
-  .felt.is3d .hand-player { left: max(var(--bj-player-x, 40%), 84px); }
-  .felt.is3d .hand-label { font-size: 12px; letter-spacing: 0.06em; padding: 3px 4px 3px 9px; }
-  .felt.is3d .hand-label .total { margin-left: 5px; padding: 0 8px; font-size: 14px; }
+  /* the longest line ("Blackjack! Pays 2.2 to 1. +B1,250.00") is 333 px of text at 19 px and took two lines at 390 px and under, over the bet circle:
+     the size follows the screen, so it is one line from 320 px up (measured at 320, 360, 390 and 430, 2026-12-14) */
+  .felt.is3d .bj-message { bottom: 1.8%; padding: 4px 10px 5px; max-width: 97%; font-size: clamp(14px, 4.55vw, 19px); text-wrap: balance; }
+  /* a compact label, kept on the stage: a long hand's first card can lie near the left edge. Each hand is a box from the stage's left edge to its
+     cards, with the label at its right end; a label wider than the box ("You 17 (soft)" measured 143 px against 137) pushes the box's right edge
+     out over the first card instead of leaving the stage on the left, as it did when the label hung from a point (found 2026-12-14). */
+  .felt.is3d .hand { left: 4px; min-width: max-content; text-align: right; transform: translateY(-50%); transition: width 0.3s ease, top 0.3s ease; }
+  .felt.is3d .hand-dealer { width: calc(max(var(--bj-dealer-x, 36%), 104px) - 4px); }
+  .felt.is3d .hand-player { width: calc(max(var(--bj-player-x, 40%), 84px) - 4px); }
+  .felt.is3d .hand .hand-label { display: inline-block; width: max-content; font-size: 12px; letter-spacing: 0.06em; padding: 3px 4px 3px 8px; }
+  .felt.is3d .hand-label .total { margin-left: 4px; padding: 0 7px; font-size: 14px; }
+}
+/* the narrowest phones: the total alone, as a pill beside each hand. With its word, "You 17 (soft)" covered a third of the first card at 320 px. The word
+   stays in the page for a screen reader. */
+@media (max-width: 360px) {
+  .felt.is3d .hand .hand-label { font-size: 0; letter-spacing: 0; padding: 3px 4px; }
+  .felt.is3d .hand-label .total { margin-left: 0; font-size: 13px; letter-spacing: 0.06em; }
 }
 @media (prefers-reduced-motion: reduce) { .felt.is3d .hand { transition: none; } }
