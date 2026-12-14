@@ -64,7 +64,10 @@ const WEIGHT_ROUTES = ['-', 'vaultrush', 'gemhd', 'gem3d', 'blackjack', 'dice', 
 // The 3D cabinet has carried the skin since the art lane's 2026-11-29 rounds. About 10% headroom.
 // dice is 260 KB again (it was raised to 270 on 2026-12-03 while app.css grew to 266 KB). On 2026-12-03 the comments were removed from css/app.css
 // (39 KB of 118 KB raw; 16 KB of gzip): the dice route measures 253 KB, the 260 budget holds. Computed styles are unchanged on 10 routes at 390 and 1280 px.
-const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1250,gemhd:1600,gem3d:1100,blackjack:740,dice:260,slots:770';
+// blackjack is 1,270 KB since 2026-12-14 (was 740): it measured 992 KB on main (d2ecedad7) before that day's change, already over the old limit
+// (three.js 412, css 297, js 214: the stylesheets and the code grew under it), and 1,153 KB with the rendered table: the picture of the table is
+// 204 KB of WebP at 1920 by 1200 (157 KB at 1200 by 1440 on a phone), and it is what the screen shows. About 10% headroom.
+const WEIGHT_BUDGET = '--budget=-:1120,vaultrush:1250,gemhd:1600,gem3d:1100,blackjack:1270,dice:260,slots:770';
 // the routes whose scenes were drawn on 2026-11-23, run at a tablet width too (768): the cover crops and the hero's container breakpoints behave differently there
 const SCENE_ROUTES = ['catch', 'stack', 'whack', 'memory', 'reaction', 'mines', 'keno', 'lottery', 'gemstack', 'gembreaker', 'plinko', 'crash', 'horses', 'baccarat'];
 const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'marbles', 'pachinko', 'horses'];

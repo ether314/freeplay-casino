@@ -1,3 +1,10 @@
+## Art lane: Blackjack's table, rendered (owner's goal, 2026-12-14)
+
+- **A real-looking table.** Blackjack and Blackjack Boost now play on a rendered picture of a casino table seen from your seat: green baize with gold lettering, a padded leather rail, a walnut ledge, a tray of chips, a card shoe and the lounge's lights behind. The cards and chips are drawn over it in 3D, with soft shadows, so a card slides out of the shoe onto the cloth and your bet sits in the circle.
+- **New cards and chips.** Cards have rounded corners, large indices, drawn court cards and a crimson lattice back. Chips have striped edges and their value on the face. Both are a little larger than life so they read on a phone.
+- **A phone view of its own.** On a phone the table is taller and seen from closer, and each hand's total sits beside its cards.
+- Blackjack Boost's felt reads "pays 2.2 to 1".
+
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
 
 - **The site is light now.** White and warm cream pages, gold buttons and a violet accent replace the dark burgundy and gold. The header, the footer, the lobby, the dialogs, "Your numbers", the arcade page, the play-money page and the shared controls on every game screen (the game heading, the bet bar, the buttons, the hints, the result line) are redrawn. A game's own table, reels or board keeps its art, on a dark card.
