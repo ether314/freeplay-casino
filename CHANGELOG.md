@@ -1,3 +1,10 @@
+## Art lane: Plinko, rebuilt after a real casino's board (owner's request, 2026-12-14)
+
+- **A new board.** Plinko and Plinko Boost now look and play like the Plinko of online casinos: a dark board with a pyramid of white pegs, red balls that bounce down it, and a row of buckets coloured from yellow in the middle to red at the edges.
+- **Rows and risk.** Pick 8 to 16 rows and a low, medium or high risk. More rows and a higher risk put bigger multipliers at the edges (up to 980× in Plinko and 1030× in Boost) and smaller ones in the middle. The return stays 96% (102% in Boost) at every setting.
+- **Many balls at once.** Each press of Bet drops another ball while the others are still falling. A peg lights as a ball strikes it, the bucket dips when one lands, and the last four results stack up beside the board.
+- **A typed bet.** The bet amount is typed, with ½ and 2× keys, in place of the chips. The panel sits beside the board on a desktop and under it on a phone.
+
 ## Art lane: Blackjack's table, rendered (owner's goal, 2026-12-14)
 
 - **A real-looking table.** Blackjack and Blackjack Boost now play on a rendered picture of a casino table seen from your seat: green baize with gold lettering, a padded leather rail, a walnut ledge, a tray of chips, a card shoe and the lounge's lights behind. The cards and chips are drawn over it in 3D, with soft shadows, so a card slides out of the shoe onto the cloth and your bet sits in the circle.

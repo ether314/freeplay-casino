@@ -216,8 +216,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Keno Boost (player-favored) | Keno with every prize raised: 4 hits 1.07×, 5 hits 3.17×, 6 hits 15.92×, 7 hits 106.25×, 8 hits 1062.47×, 9 hits 10625.01×, all 10 hit 1216414.26× | 102.0000% exact (`node tools/simulate-keno.mjs`) |
 | Mines | 5×5 grid with 3, 5 or 10 mines. Reveal safe cells to raise the multiplier, then cash out or hit a mine | 96% at every cash-out point (exact, `node tools/simulate-mines.mjs`) |
 | Mines Boost (player-favored) | Mines with the cash-out multiplier set for 102% at every cash-out point | 102.0000% at every cash-out point, exact (`node tools/simulate-mines.mjs`) |
-| Plinko | Drop a ball through eight rows of pegs into nine bins; the bin follows a binomial distribution. Edge bins pay 6.08×, center 0.4× | 96% (exact, `node tools/simulate-plinko.mjs`) |
-| Plinko Boost (player-favored) | The same nine bins with the multipliers raised: edges 6.43×, center 0.43× | 102.0000% exact (`node tools/simulate-plinko.mjs`) |
+| Plinko | Drop balls through 8 to 16 rows of pegs, at low, medium or high risk; the bucket follows a binomial distribution. One multiplier table per setting (27), up to 980× at 16 rows and high risk | 95.977% to 96.019% by setting (exact, `node tools/simulate-plinko.mjs`) |
+| Plinko Boost (player-favored) | The same board with the multipliers raised, up to 1030× | 101.982% to 102.031% by setting (exact, `node tools/simulate-plinko.mjs`) |
 | Scratch Card | Scratch a 3×3 grid; three of a kind wins 1.5×, 3×, 10× or 50×. The prize is set when you buy | 96% (exact, `node tools/simulate-scratch.mjs`) |
 | Scratch Card Boost (player-favored) | The same grid with the prize table raised to 102%: three of a kind pays 1.58×, 3.21×, 10.65× or 53.1× | 102.0000% exact (`node tools/simulate-scratch.mjs`) |
 | High-Low | Call higher or lower than a card; equal ranks push. The payout is set from the exact odds, ties counted in | 96% for every call (exact, `node tools/simulate-hilo.mjs`) |
