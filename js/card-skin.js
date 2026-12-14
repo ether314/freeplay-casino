@@ -1,0 +1,122 @@
+// Every card game's cards wear Blackjack's faces and back (art lane, 2026-12-14, the owner's goal: "apply the visual improvements for blackjack
+// to all table games and all card games").
+//
+// The card games draw their cards in the page: a div with a rank and a suit as text (`.hl-card`, `.tcp-card`, `.dt-card`, `.bac-card`, and
+// Blackjack's flat felt `.card .face`). This file watches the page, and when one of them appears it reads the rank and the suit from the
+// text, draws that card with the rendered table's own drawing (js/card-art.js: the court figures, the pips, the jumbo indices) and sets the
+// picture as the card's background (css/cardskin.css). The text stays in the page, invisible, for screen readers, the playtests and any game
+// that reads it back. A card that is face down takes the rendered back.
+//
+// Nothing in the games changes: a new game with one of these card classes is skinned without being listed anywhere. The drawing code and
+// the stylesheet load when the first card appears, so a page with no cards pays for this file only (about 1 KB).
+import { needStyle } from './style-on-demand.js';
+
+// [the card, its rank text, its suit text]: the part of a card that carries the picture, and where its two texts are
+const FACES = [
+  ['.hl-card:not(.ghost)', '.hl-r', '.hl-s'],
+  ['.tcp-card:not(.ghost):not(.back)', '.tcp-r', '.tcp-s'],
+  ['.dt-card:not(.ghost)', '.dt-r', '.dt-s'],
+  ['.bac-card', '.bac-r', '.bac-s'],
+  ['.card > .card-inner > .face', '.rk', '.st'],
+];
+// a card whose whole text is a rank and a suit ("K♥"): the pick games' cards and Let It Ride's
+const WHOLE = ['.lr-card', '.pr-card[style*="width:76px"]'];
+const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
+
+const FACE_SEL = FACES.map((f) => f[0]).concat(WHOLE).join(',');
+const BACK_SEL = BACKS.join(',');
+const ANY_SEL = FACE_SEL + ',' + BACK_SEL;
+const RANK = /^(10|[2-9AJQK])$/;
+const SUIT = /^[♠♥♦♣]/;
+
+let art = null; // the loaded drawing code
+const pictures = new Map(); // 'K♥' or 'back', at a size -> a promise of an object URL
+const SMALL = 220; // a card drawn narrower than this many device pixels takes the half-size picture
+
+function load() {
+  if (!art) art = Promise.all([import('./card-art.js'), needStyle('css/cardskin.css')]).then(([m]) => m);
+  return art;
+}
+
+/** A picture's object URL: drawn once, at full size or half, and kept. */
+function picture(key, small) {
+  const id = key + (small ? '@s' : '');
+  if (!pictures.has(id)) {
+    pictures.set(id, load().then((m) => new Promise((resolve) => {
+      let c = key === 'back' ? m.cardBackCanvas() : m.cardFaceCanvas(key.slice(0, -1), key.slice(-1));
+      if (small) {
+        const half = document.createElement('canvas');
+        half.width = c.width / 2;
+        half.height = c.height / 2;
+        const g = half.getContext('2d');
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(c, 0, 0, half.width, half.height);
+        c = half;
+      }
+      c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), 'image/webp', 0.92);
+    })));
+  }
+  return pictures.get(id);
+}
+
+const smallAt = (el) => el.getBoundingClientRect().width * (window.devicePixelRatio || 1) < SMALL;
+
+function dress(el, key, back) {
+  if (!key || el.dataset.cs === key) return;
+  el.dataset.cs = key;
+  picture(key, smallAt(el)).then((url) => {
+    if (!url || el.dataset.cs !== key) return;
+    el.style.setProperty(back ? '--cs-back' : '--cs-face', `url(${url})`);
+    el.classList.add(back ? 'cs-back' : 'cs-on');
+  });
+}
+
+function keyOf(rank, suit) {
+  const r = (rank || '').trim().toUpperCase() === 'T' ? '10' : (rank || '').trim().toUpperCase();
+  const s = (suit || '').trim();
+  return RANK.test(r) && SUIT.test(s) ? r + s[0] : null;
+}
+
+function scan(root) {
+  if (!root || root.nodeType !== 1) return;
+  const here = (sel) => (root.matches(sel) ? [root] : []).concat([...root.querySelectorAll(sel)]);
+  for (const [card, rk, st] of FACES) {
+    for (const el of here(card)) {
+      const r = el.querySelector(rk);
+      const s = el.querySelector(st);
+      if (r && s) dress(el, keyOf(r.textContent, s.textContent), false);
+    }
+  }
+  for (const el of here(WHOLE.join(','))) {
+    const m = (el.textContent || '').trim().match(/^(10|[2-9AJQK])([♠♥♦♣])/);
+    if (m) dress(el, keyOf(m[1], m[2]), false);
+    else if (el.classList.contains('cs-on')) { el.classList.remove('cs-on'); delete el.dataset.cs; } // Let It Ride turns a card back into a dot
+  }
+  for (const el of here(BACK_SEL)) dress(el, 'back', true);
+}
+
+export function startCardSkin() {
+  if (typeof MutationObserver === 'undefined') return;
+  const pending = new Set();
+  let queued = false;
+  const flush = () => {
+    queued = false;
+    const roots = [...pending];
+    pending.clear();
+    for (const r of roots) if (r.isConnected) scan(r);
+  };
+  const queue = (el) => {
+    pending.add(el);
+    if (!queued) { queued = true; requestAnimationFrame(flush); }
+  };
+  new MutationObserver((list) => {
+    for (const m of list) {
+      if (m.type === 'childList') {
+        for (const n of m.addedNodes) if (n.nodeType === 1) queue(n);
+        // a card whose text was replaced (Let It Ride writes "K♥" into a card it already has)
+        if (m.target.nodeType === 1 && m.target.matches(FACE_SEL)) queue(m.target);
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+  queue(document.body);
+}

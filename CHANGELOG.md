@@ -34,6 +34,10 @@
 - **Double shows on the table.** When you double, a second stack of chips slides in beside your bet. A win pays each stack with a matching one, and a loss takes both. The card you draw on a double is laid across your hand, as a dealer lays it.
 - Blackjack's table loads about half the picture data (105 KB less) on a phone held sideways and in a short browser window on a sharp screen: the picture is chosen by the table's own size on screen.
 
+## Art lane: every card game wears Blackjack's cards (owner's goal, 2026-12-14)
+
+- **The same cards everywhere.** High-Low, Baccarat, Dragon Tiger, Three Card Poker, Let It Ride, Five Card Deal, Red Dog, Twin Cards, the pick games and the rest of the card games (about 80 screens with their Boost versions) now show Blackjack's cards: jumbo corner indices, proper pips, drawn kings, queens and jacks, the wreathed ace of spades, and the crimson back with a gold frame. A card that is face down wears the back. Nothing about how a game plays changed.
+
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
 
 - **Two lobby pictures read better.** Pancake Sort's three darkest pancakes carry cream numbers (dark numbers on dark brown were hard to read), and Pairing Up Boost's person A is no longer half under the BOOSTED badge.

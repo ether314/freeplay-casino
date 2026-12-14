@@ -92,6 +92,7 @@ const steps = [
   { name: 'sharp-3x', script: 'check-sharpness.cjs', args: ['--dpr=3', '--width=390', 'roulette', 'blackjack', 'rouletteboost', 'gem3d'], soft: true },
   ...(quick ? [] : [{ name: 'boards', script: 'check-boards.cjs', args: ['--strict'], soft: true }]), // about 5 minutes; bare boards are listed as a note, and do not fail the run
   { name: 'blackjack-faces', script: 'blackjack-faces.cjs', args: [] }, // the 52 card faces of Blackjack's rendered table: about 10 seconds, on the quick run too
+  { name: 'card-skin', script: '../playtest/card-skin.cjs', args: [] }, // every card game's cards wear those faces (js/card-skin.js): deals in ten games, about a minute, on the quick run too
   { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
   // the lobby on a 3x phone loads the 3x copies (the sprites at 384 px, the velvet at 1024 px for 2.5x and up): 1,849 KB on 2026-11-24, so the limit is about 10% above that (art lane)
   { name: 'weight-3x', script: 'weight.cjs', args: ['--dpr=3', '--wait=3500', '--budget=-:1180', '-'] },
