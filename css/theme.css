@@ -81,6 +81,11 @@
 :where([data-isle='bare']) { border-radius: 14px; box-shadow: 0 0 0 4px var(--isle-bg), -10px 0 0 var(--isle-bg), 10px 0 0 var(--isle-bg); }
 :where([data-isle='bare']:has(+ [data-isle='bare'])) { box-shadow: 0 0 0 4px var(--isle-bg), -10px 0 0 var(--isle-bg), 10px 0 0 var(--isle-bg), 0 16px 0 var(--isle-bg), -10px 16px 0 var(--isle-bg), 10px 16px 0 var(--isle-bg); }
 [data-isle='bare']:empty { background-color: transparent !important; box-shadow: none; }
+/* A strip whose dark backing is the control's own size (a row of risk buttons, a row of picks, a bare pair of buttons) reaches 4 px past it, and the gold focus ring
+   is drawn 2 to 5 px out, so the ring's outer edge lay on the cream page, 1.3:1 (tools/ui/focus-contrast.cjs measured 437 such controls on 190 routes). While a control
+   in the strip has keyboard focus the backing reaches 9 px, so the whole ring is over the dark. Paint only: nothing moves, and a mouse or a touch never sees it. */
+[data-isle='bare']:has(:focus-visible) { box-shadow: 0 0 0 9px var(--isle-bg), -10px 0 0 var(--isle-bg), 10px 0 0 var(--isle-bg); }
+[data-isle='bare']:has(:focus-visible):has(+ [data-isle='bare']) { box-shadow: 0 0 0 9px var(--isle-bg), -10px 0 0 var(--isle-bg), 10px 0 0 var(--isle-bg), 0 16px 0 var(--isle-bg), -10px 16px 0 var(--isle-bg), 10px 16px 0 var(--isle-bg); }
 :where([data-isle='glass']) { -webkit-backdrop-filter: brightness(0.1) saturate(1.2); backdrop-filter: brightness(0.1) saturate(1.2); }
 
 /* ---- 2. The page ----------------------------------------------------------------------------------------------------- */

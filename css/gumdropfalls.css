@@ -146,7 +146,10 @@
 .gdf-tools .pm-btn { min-height: 44px; padding: 6px 14px; border: 2px solid #fff; background: linear-gradient(180deg, var(--gf-grape), var(--gf-grape-deep)); color: #fff; font-family: inherit; font-weight: 400; font-size: 15px; letter-spacing: 0.04em; text-shadow: 0 1px 0 rgba(40, 0, 70, 0.7); box-shadow: 0 3px 0 #3a1278, 0 7px 12px rgba(40, 0, 60, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.35); }
 .gdf-tools .pm-btn.on { border-color: #fff; background: linear-gradient(180deg, #fff36b, #ffb52e); color: var(--gf-ink); text-shadow: none; box-shadow: 0 3px 0 #b3620a, 0 0 14px rgba(255, 243, 107, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.7); }
 .gdf-tools .pm-btn:active:not(:disabled) { box-shadow: 0 1px 0 #3a1278; }
-.gdf-tools .pm-btn:focus-visible, .gdf-tools .pm-stop:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
+/* a white ring on a deep-grape halo (two-tone): the sun-yellow ring read 2.6 to 2.8:1 on the valley's purple (tools/ui/focus-contrast.cjs), and the halo keeps it readable on any colour behind */
+.gdf-tools .pm-btn:focus-visible, .gdf-tools .pm-stop:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 3px 0 #3a1278, 0 0 0 9px var(--gf-ink); }
+.gdf-tools .pm-btn.on:focus-visible { box-shadow: 0 3px 0 #b3620a, 0 0 0 9px var(--gf-ink); }
+.gdf-tools .pm-stop:focus-visible { box-shadow: 0 3px 0 var(--gf-rasp-shadow), 0 0 0 9px var(--gf-ink); }
 /* the note under the buttons ("Turbo is on…", a run's summary) sits on the status line's dark pill; it was bare white text on the valley */
 .gdf-tools .pm-note { min-height: 0; padding: 5px 14px; border-radius: 16px; background: rgba(40, 6, 66, 0.8); font-family: var(--body, system-ui, sans-serif); font-weight: 700; line-height: 1.35; color: #fff; text-wrap: balance; }
 .gdf-tools .pm-note:empty { display: none; }
