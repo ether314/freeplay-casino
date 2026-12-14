@@ -216,7 +216,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
         let rights = 0;
         for (let r = 0; r < b.seen; r++) rights += b.path[r];
         halos.push({ x: pegX(b.seen, 1 + rights), y: pegY(b.seen), t: now });
-        if (now - lastTick > 45) { lastTick = now; sfx('tick'); }
+        if (now - lastTick > 45) { lastTick = now; sfx('peg', b.seen); } // each peg rings a little higher than the last (art lane, 2026-12-14)
         b.seen++;
       }
       if (e >= rows + 1) {
@@ -284,7 +284,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
       message.className = 'dice-message plk-msg';
       message.textContent = `${x}. ${quietLine(ret, b.stake)}.`;
     } else {
-      if (loud) sfx('cashout');
+      if (loud) sfx('bucket', b.mult >= 100 ? 3 : b.mult >= 10 ? 2 : b.mult >= 3 ? 1 : 0); // the bucket rings with more bells the bigger its multiplier
       message.className = 'dice-message plk-msg win';
       message.textContent = `${x}! You win ${fmt(ret - b.stake)}.`;
       if (ret >= b.stake * 5) {
