@@ -1,4 +1,4 @@
-# Lobby covers for six card games (art lane, 2026-12-14): the cards the game dealt (photographed one by one by tools/assets/card-covers.cjs), fanned on a
+# Lobby covers for seven card games (art lane, 2026-12-14): the cards the game dealt (photographed one by one by tools/assets/card-covers.cjs), fanned on a
 # leather-rimmed felt of their own on a sunburst in the game's color, the way the table covers are. Writes assets/tables/cover-<id>.webp (510 by 312).
 #   node tools/assets/card-covers.cjs <dir> && python3 -I tools/assets/card-covers.py <dir> [--sheet OUT.png]
 import importlib.util
@@ -25,10 +25,11 @@ GAMES = {
     'samecolor': ('#4cc2f0', '#06243a', 26, '#2a5fb5', '#0a2250', 212, 8, 0.86),
     'suithunt': ('#ff7a59', '#3d1208', 26, '#1f8a4d', '#073a1d', 226, 0, 0.0),
     'letitride': ('#f2a33a', '#3b1c04', 26, '#1d7a46', '#08331c', 196, 8, 0.80),
+    'hilo': ('#2f6fd8', '#06153a', 26, '#1c8a6e', '#06302a', 214, 9, 0.93),
 }
 
-# faint gold marks on the felt of the two one-card games, beside the card: the four suits for Suit Hunt, an ace's letter for Ace Hunt
-MARKS = {'suithunt': ['\u2660', '\u2665', '\u2666', '\u2663'], 'acehunt': ['A', 'A']}
+# faint gold marks on the felt beside the cards: the four suits for Suit Hunt, an ace's letter for Ace Hunt, a higher and a lower arrow for High-Low
+MARKS = {'suithunt': ['\u2660', '\u2665', '\u2666', '\u2663'], 'acehunt': ['A', 'A'], 'hilo': ['\u25b2', '\u25bc']}
 FONTS = ['/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']
 
 

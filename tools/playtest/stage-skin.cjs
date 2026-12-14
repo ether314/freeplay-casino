@@ -368,7 +368,7 @@ server.listen(0, async () => {
       const card = page.locator(`a[href="#/${id}"]`).first();
       if (!(await card.count())) { fail(`lobby: ${id} has no card`); continue; }
       await card.scrollIntoViewIfNeeded();
-      await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"] .art-world img`); return a && a.complete; }, id, { timeout: 6000 }).catch(() => {});
+      await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"]`); const m = a && a.querySelector('.art-world img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {}); // the first card with this link is the one measured below (a shelf card comes before the tile)
       const r = await card.evaluate((a) => { const i = a.querySelector('.art-world img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
       if (!r || r.src !== `assets/slotscenes/cover-${world}.webp`) fail(`lobby: ${id} shows ${r && r.src}, expected cover-${world}.webp`);
       else if (!r.w) fail(`lobby: ${id}'s cover did not load`);
@@ -394,7 +394,7 @@ server.listen(0, async () => {
       const base = id.replace(/boost$/, '');
       const card = page.locator(`a[href="#/${id}"]`).first();
       await card.scrollIntoViewIfNeeded();
-      await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"] .art-dice-cover img`); return a && a.complete; }, id, { timeout: 6000 }).catch(() => {});
+      await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"]`); const m = a && a.querySelector('.art-dice-cover img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {}); // the first card with this link is the one measured below (a shelf card comes before the tile)
       const r = await card.evaluate((a) => { const i = a.querySelector('.art-dice-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
       if (!r || r.src !== `assets/dice/cover-${base}.webp`) fail(`lobby: ${id} shows ${r && r.src}, expected cover-${base}.webp`);
       else if (!r.w) fail(`lobby: ${id}'s dice cover did not load`);
@@ -423,7 +423,7 @@ server.listen(0, async () => {
         const card = page.locator(`a[href="#/${id}"]`).first();
         if (!(await card.count())) { fail(`lobby: ${id} has no card`); continue; }
         await card.scrollIntoViewIfNeeded();
-        await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"] .art-table-cover img`); return a && a.complete; }, id, { timeout: 6000 }).catch(() => {});
+        await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"]`); const m = a && a.querySelector('.art-table-cover img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {}); // the first card with this link is the one measured below (a shelf card comes before the tile)
         const r = await card.evaluate((a) => { const i = a.querySelector('.art-table-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
         if (!r || r.src !== want) fail(`lobby: ${id} shows ${r && r.src}, expected ${want}`);
         else if (!r.w) fail(`lobby: ${id}'s cover did not load`);

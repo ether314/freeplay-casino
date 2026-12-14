@@ -10,8 +10,8 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
-// id: [the seed, the button that deals, the card selector]. The hands (seen on the page): reddog K♥ 7♥ J♣, fivecard A♥ 6♥ 2♠ 6♠ J♦, acehunt A♠, samecolor A♥ 6♥,
-// suithunt K♦, letitride K♠ J♥ J♣.
+// id: [the seed, the button that deals, the card selector, an optional second press after the deal]. The hands (seen on the page): reddog K♥ 7♥ J♣,
+// fivecard A♥ 6♥ 2♠ 6♠ J♦, acehunt A♠, samecolor A♥ 6♥, suithunt K♦, letitride K♠ J♥ J♣, hilo 10♣ then a Lower that wins on 4♦ (the second press).
 const GAMES = {
   reddog: [23, 'Deal', '.hl-card'],
   fivecard: [12, 'Deal', '.hl-card'],
@@ -19,6 +19,7 @@ const GAMES = {
   samecolor: [12, 'Deal', '.hl-card'],
   suithunt: [10, 'Draw', '.hl-card'],
   letitride: [12, 'Deal', '.lr-card[data-cs]'],
+  hilo: [18, 'Deal', '.hl-felt .hl-card:not(.ghost)', 'Lower'],
 };
 const out = process.argv[2];
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : Object.keys(GAMES);
@@ -35,7 +36,7 @@ server.listen(0, '127.0.0.1', async () => {
   const port = server.address().port;
   const browser = await chromium.launch();
   for (const id of only) {
-    const [seed, btn, sel] = GAMES[id];
+    const [seed, btn, sel, press2] = GAMES[id];
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 4 });
     await ctx.addInitScript((s) => {
       let a = s >>> 0; // mulberry32: the same stream every time
@@ -47,6 +48,10 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goto(`http://127.0.0.1:${port}/#/${id}`);
     await page.waitForTimeout(2500);
     await page.locator(`.game button.btn-primary:has-text("${btn}")`).first().click({ timeout: 4000 }).catch((e) => console.log(id, 'no deal button', String(e).slice(0, 60)));
+    if (press2) { // a game that is played one more step before the picture, such as a guess that wins
+      await page.waitForTimeout(1200);
+      await page.locator(`.game button:has-text("${press2}")`).first().click({ timeout: 4000 }).catch((e) => console.log(id, 'no ' + press2 + ' button', String(e).slice(0, 60)));
+    }
     await page.waitForTimeout(5500); // the flip-in has finished and the cards sit flat
     const cards = page.locator(`.game ${sel}`);
     const n = await cards.count();

@@ -19,7 +19,6 @@ GAMES = {
     # the crops leave out the leather rail (the cover draws its own gold frame) and the game's result line ("You win ..."): a cover shows the table, not a win
     'baccarat': ('#1c9a78', '#03261d', 26, 560, (0.03, 0.04, 0.97, 0.83)),
     'dragontiger': ('#d04a30', '#2e0805', 26, 560, (0.03, 0.04, 0.97, 0.83)),
-    'hilo': ('#2f6fd8', '#06153a', 26, 560, (0.03, 0.05, 0.97, 0.80)),
     'threecard': ('#8a45b4', '#1a0a2c', 26, 470, (0.03, 0.04, 0.97, 0.81)),
     'roulette': ('#d4a02e', '#2a1604', 30, 400, (0.0, 0.0, 0.43, 1.0)),
     # Bridge Hands: the whole board (five cards, the suit tally and its shape line); no result line is inside it
