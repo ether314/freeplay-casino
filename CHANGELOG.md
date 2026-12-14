@@ -5,8 +5,8 @@
 - **Puzzle and logic games no longer share one loop.** About 130 games (and their Boosts) that all played the same lounge tune now play one of four quiet loops.
 - **About 90 new effects**: a die in the cup, a card dealt, chips of three weights, four ways to cash out, a level up, a drum roll and a riser, a siren, a sparkle, a cheer and more. A chip or a die sounds a little different each time and per game.
 - **Plinko and Crash have their own sounds.** Each peg a Plinko ball touches rings a little higher than the one before, a winning bucket rings with more bells the bigger its multiplier, and Crash's rocket leaves with a rising whoosh.
-- **Every loop has two tunes.** The second time round it plays a different melody over the same chords, so a loop takes twice as long to repeat (the new loops and the 23 older ones; Gumdrop Falls, Gem Rush and Vault Rush keep their one signature tune). A jackpot's fanfare now has the music held down under all of it.
-- Nothing about the rules or payouts changed. Gumdrop Falls, Gem Rush and Vault Rush keep their own music.
+- **Every loop has two tunes.** The second time round it plays a different melody over the same chords, so a loop takes twice as long to repeat (the new loops and the 23 older ones; Gumdrop Falls, Gem Rush and Vault Rush keep their one signature tune each). A jackpot's fanfare now has the music held down under all of it.
+- Nothing about the rules or payouts changed. Gumdrop Falls and Vault Rush keep directing their own music; the Gem Rush machines and Girls get the modes too (a big win or a long losing run changes their tune for a while).
 
 ## Art lane: rendered dice (owner's goal, 2026-12-14)
 

@@ -12,7 +12,7 @@
 //   - WINS: ten times the stake plays "Big Win Party" and, nine seconds later, the screen's own loop is back; thirty times adds the mega-win stinger,
 //     a hundred times plays "Jackpot Parade" and the grand jackpot stinger.
 //   - SOUNDS ASKED FOR: the bonus sound plays "Free Spins Frenzy", the tension sound plays "The Wire".
-//   - SCREENS: a new screen ends a mode; Gumdrop Falls (which directs its own music) is left alone.
+//   - SCREENS: a new screen ends a mode; Gumdrop Falls and Vault Rush (which direct their own music) are left alone; the Gem Rush machines and Girls get the modes.
 //   - REMAPPING: a reel stop in the vegas slot is that world's stop, a die roll is the dice cup, a chip never sounds the same twice in a row.
 //   - EFFECTS: every effect in the table plays without a page error.
 // Exit 1 on any failure.
@@ -216,7 +216,17 @@ server.listen(0, '127.0.0.1', async () => {
     await go('gumdropfalls', 900);
     n = await round(100, 10000);
     if (n.mode) fail(`Gumdrop Falls, which directs its own music, got mode ${n.mode}`);
-    ok('screens: a new screen ends a mode, Gumdrop Falls is left alone');
+    await go('vaultrush', 900);
+    n = await round(100, 10000);
+    if (n.mode) fail(`Vault Rush, which directs its own music, got mode ${n.mode}`);
+    // the Gem Rush machines and Girls keep one tune for the whole visit, so a big win changes their music (and a jackpot plays its stinger)
+    for (const route of ['slots', 'gem3d', 'gemhd', 'girls']) {
+      await go(route, 900);
+      n = await round(100, 10000);
+      if (n.mode !== 'jackpot') fail(`${route}: a 100x win gave mode ${n.mode}, expected jackpot`);
+      if (n.track !== 'Jackpot Parade') fail(`${route}: a 100x win plays "${n.track}", expected Jackpot Parade`);
+    }
+    ok('screens: a new screen ends a mode, Gumdrop Falls and Vault Rush are left alone, the Gem Rush machines and Girls get the modes');
 
     // ---- remapping ----
     const rm = await page.evaluate(async () => {

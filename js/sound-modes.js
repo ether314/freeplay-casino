@@ -11,11 +11,12 @@
 //   hotstreak   three wins in a row: until the next loss
 //   lowkey      six losses in a row: until the next win, a slower loop that does not rub it in
 //
-// Screens that direct their own music (Gumdrop Falls' tumble and free-spin loops, the Gem Rush and Vault Rush machines' tunes) are left alone.
+// Screens that direct their own music (Gumdrop Falls' tumble and free-spin loops, the Vault Rush machines' Hold and Win loop) are left alone. The Gem Rush machines and Girls keep
+// a tune for the whole visit, so the modes apply there (the first version of this file skipped them by mistake).
 import { getSession, getState, subscribe } from './store.js';
 import { duckMusicFor, getMode, onSfx, setMode, sfx } from './audio.js';
 
-const OWN = /^(gumdropfalls|slots|gem3d|gemhd|vaultrush|girls)(boost)?$/;
+const OWN = /^(gumdropfalls|vaultrush)(boost)?$/; // the two that change their own loop (Gumdrop's tumble and free-spin loops, the vault's Hold and Win loop in js/fx.js)
 const PRIORITY = { jackpot: 6, bigwin: 5, bonusrush: 5, suspense: 4, highroller: 3, hotstreak: 2, lowkey: 1 };
 const HIGH_STAKE = 2500; // 25.00 in cents
 
