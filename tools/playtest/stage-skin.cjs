@@ -412,7 +412,8 @@ server.listen(0, async () => {
       hilo: 'assets/tables/cover-hilo.webp', threecard: 'assets/tables/cover-threecard.webp', roulette: 'assets/tables/cover-roulette.webp',
       reddog: 'assets/tables/cover-reddog.webp', fivecard: 'assets/tables/cover-fivecard.webp', acehunt: 'assets/tables/cover-acehunt.webp',
       samecolor: 'assets/tables/cover-samecolor.webp', suithunt: 'assets/tables/cover-suithunt.webp', letitride: 'assets/tables/cover-letitride.webp',
-      bridgehands: 'assets/tables/cover-bridgehands.webp' };
+      bridgehands: 'assets/tables/cover-bridgehands.webp', plinko: 'assets/tables/cover-plinko.webp', crash: 'assets/tables/cover-crash.webp',
+      mines: 'assets/tables/cover-mines.webp', keno: 'assets/tables/cover-keno.webp' };
     const page = await open('', 1280, 900);
     let n = 0;
     for (const [base, want] of Object.entries(TABLE)) {

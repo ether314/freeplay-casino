@@ -1,4 +1,4 @@
-# Lobby covers for six table and card games (art lane, 2026-12-14): the game's own felt in play (captured by tools/assets/table-covers.cjs), set like a
+# Lobby covers for ten table and card games (and Plinko, Crash, Mines and Keno) (art lane, 2026-12-14): the game's own felt in play (captured by tools/assets/table-covers.cjs), set like a
 # framed table on a sunburst in the game's own color, the way the dice covers are. Writes assets/tables/cover-<id>.webp (510 by 312).
 #   node tools/assets/table-covers.cjs <dir> && python3 -I tools/assets/table-covers.py <dir> [--sheet OUT.png]
 import importlib.util
@@ -24,6 +24,12 @@ GAMES = {
     'roulette': ('#d4a02e', '#2a1604', 30, 400, (0.0, 0.0, 0.43, 1.0)),
     # Bridge Hands: the whole board (five cards, the suit tally and its shape line); no result line is inside it
     'bridgehands': ('#fbe45a', '#7a5a00', 26, 470, (0.0, 0.0, 1.0, 1.0)),
+    # the four that are not felts, from scripted play: Plinko's board with six balls in flight (its lower part, where the rows are widest), Crash's plot mid-climb
+    # (the caption "Climbing... cash out any time" is cut), Mines' board with six safe cells open, Keno's board after a draw (picks, hits and misses; no banner)
+    'plinko': ('#19c3d6', '#032a33', 26, 430, (0.0, 0.2, 1.0, 1.0)),
+    'crash': ('#ff4f8b', '#3a0618', 26, 520, (0.0, 0.0, 1.0, 0.9)),
+    'mines': ('#2ecf7a', '#04301a', 26, 330, (0.0, 0.0, 1.0, 1.0)),
+    'keno': ('#ff9f2e', '#3b1a02', 26, 430, (0.0, 0.0, 1.0, 1.0)),
 }
 
 

@@ -1,4 +1,4 @@
-// Captures the felt of six table and card games in play, for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
+// Captures the felt or board of ten table and card games in play (and Plinko, Crash, Mines and Keno, which need scripted play), for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
 // stream (every crypto.getRandomValues draw comes from one fixed generator), so a capture is the same hand every time. The cards are composed into
 // covers by tools/assets/table-covers.py.
 //   node tools/assets/table-covers.cjs <out dir> [--only baccarat,hilo]     (needs Playwright with Chromium; about a minute)
@@ -17,6 +17,40 @@ const GAMES = {
   threecard: ['.tcp-felt', 4, true],
   roulette: ['.rl-top', 1, false],
   bridgehands: ['.bhd-board', 7, true],
+  // the four that need scripted play (SCRIPTS below)
+  plinko: ['.plk-board', 3, false],
+  crash: ['.crash-screen', 4, false],
+  mines: ['.mn-grid', 6, false],
+  keno: ['.kn-board', 5, false],
+};
+// What to do on the page before the capture, for the games that are not one press of the primary button. Each ends in the state the cover shows.
+const SCRIPTS = {
+  // six balls dropped 260 ms apart, captured while they are still falling and have lit the pegs they struck
+  plinko: async (page) => {
+    const b = page.locator('.game button.btn-primary').first();
+    for (let i = 0; i < 6; i++) { await b.click().catch(() => {}); await page.waitForTimeout(260); }
+    await page.waitForTimeout(500);
+  },
+  // the climb, captured at 2.6x and before it crashes (seed 4 climbs past 3x)
+  crash: async (page) => {
+    await page.locator('.game button.btn-primary:has-text("Bet")').first().click();
+    for (let k = 0; k < 200; k++) { if (parseFloat(await page.locator('.crash-mult').innerText()) >= 2.6) break; await page.waitForTimeout(40); }
+  },
+  // six safe cells opened in a spread (seed 6 hides no mine under them); the round is left open, never cashed out
+  mines: async (page) => {
+    await page.locator('.game button.btn-primary:has-text("Start")').first().click();
+    await page.waitForTimeout(400);
+    for (const c of [6, 8, 12, 16, 18, 2]) { await page.locator('.mn-cell').nth(c).click(); await page.waitForTimeout(450); }
+    await page.waitForTimeout(500);
+  },
+  // a quick pick of ten, played, and the draw read to its end: seed 5 draws five of them, a payout small enough to raise no win banner over the board (seed 7's six hits did)
+  keno: async (page) => {
+    await page.locator('.game button:has-text("Quick pick")').first().click();
+    await page.waitForTimeout(300);
+    await page.locator('.game button.btn-primary:has-text("Play")').first().click();
+    for (let k = 0; k < 80; k++) { if (/matched/i.test(await page.locator('.dice-message').innerText())) break; await page.waitForTimeout(150); }
+    await page.waitForTimeout(1800); // the burst of particles after the draw has faded
+  },
 };
 const out = process.argv[2];
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : Object.keys(GAMES);
@@ -44,8 +78,11 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => console.log(id, 'pageerror', String(e).slice(0, 100)));
     await page.goto(`http://127.0.0.1:${port}/#/${id}`);
     await page.waitForTimeout(2500);
-    if (press) await page.locator('.game button.btn-primary').first().click({ timeout: 4000 }).catch((e) => console.log(id, 'no primary', String(e).slice(0, 60)));
-    await page.waitForTimeout(press ? 5500 : 800);
+    if (SCRIPTS[id]) await SCRIPTS[id](page);
+    else {
+      if (press) await page.locator('.game button.btn-primary').first().click({ timeout: 4000 }).catch((e) => console.log(id, 'no primary', String(e).slice(0, 60)));
+      await page.waitForTimeout(press ? 5500 : 800);
+    }
     await page.locator(sel).first().screenshot({ path: path.join(out, `${id}.png`) });
     console.log('captured', id);
     await ctx.close();

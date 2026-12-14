@@ -30,7 +30,7 @@ export const diceArt = (id, boost = false) => () =>
       style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;' + (boost ? 'filter:saturate(1.16) brightness(1.05);' : ''),
     }));
 
-/** The table and card games whose cards show the game itself in play (Blackjack: tools/assets/blackjack-cover.cjs and .py; six boards and felts: tools/assets/table-covers.cjs and .py; six games that deal a row of cards: tools/assets/card-covers.cjs and .py);
+/** The table and card games whose cards show the game itself in play (Blackjack: tools/assets/blackjack-cover.cjs and .py; ten boards and felts, and Plinko, Crash, Mines and Keno played by script: tools/assets/table-covers.cjs and .py; six games that deal a row of cards: tools/assets/card-covers.cjs and .py);
  *  each Boost wears its game's picture, a little warmer. */
 export const TABLE_COVERS = {
   blackjack: 'assets/blackjack/cover-blackjack.webp',
@@ -46,6 +46,10 @@ export const TABLE_COVERS = {
   suithunt: 'assets/tables/cover-suithunt.webp',
   letitride: 'assets/tables/cover-letitride.webp',
   bridgehands: 'assets/tables/cover-bridgehands.webp',
+  plinko: 'assets/tables/cover-plinko.webp',
+  crash: 'assets/tables/cover-crash.webp',
+  mines: 'assets/tables/cover-mines.webp',
+  keno: 'assets/tables/cover-keno.webp',
 };
 
 export const tableArt = (id, boost = false) => () =>
