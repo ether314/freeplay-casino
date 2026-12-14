@@ -36,9 +36,9 @@
 
 ## Art lane: every card game wears Blackjack's cards (owner's goal, 2026-12-14)
 
-- The nine small slots (Triple Seven, Nudge Reels, Wild Triple, Bell Bonus, Star Double, Two Reel, Lucky Five, Cherry Scatter, Cluster Pop) play in Gumdrop Falls' candy valley: a striped candy-cane trim around the reels, glossy candy plates for the symbols, twinkles at the corners and a pink pill for the status line.
-- When a small slot pays, its candy stage lights up gold with two quick pulses.
-- Every slot's big win (all but Gumdrop Falls, which has its own) now opens as Gumdrop Falls' win screen: the word in candy colors, the amount on a pink plaque and three gold stars.
+- Each of the nine small slots now plays in a world of its own, modeled and rendered like Gumdrop Falls' candy valley: Triple Seven a showroom stage with a marquee of bulbs, Nudge Reels a synthwave night, Wild Triple a palace hall, Bell Bonus a saloon, Star Double deep space, Two Reel the sea floor, Lucky Five green hills under a rainbow, Cherry Scatter a cherry-blossom dusk and Cluster Pop a volcano. Each has its own frame (bulbs, neon tube, gold filigree, riveted brass, a silver orbit, foam, braided rope, red lacquer, glowing cracks), plates for the symbols, status pill and light effect (flicker, scanlines, glint, stars, bubbles, petals, sparks). The Boost versions wear their game's world.
+- When a small slot pays, its stage lights up in its own color with two quick pulses.
+- Every slot's big win (all but Gumdrop Falls, which has its own) opens in its game's world: the word in that world's colors and lettering, the amount on a plaque of its own shape, three rendered props over the word (gold coins, neon rings, a crown, sheriff stars, a ringed planet, a pearl and starfish, clover, blossoms, flames, cut gems, gold bars, hearts) and, for the nine small slots, the game's scene behind it. Gem Rush, Vault Rush and Girls keep their own scenery and get a win screen in their own colors.
 
 - The table games and the card games sit on a real-looking table: a woven green felt with a soft pool of light, inside a padded leather rail with gold piping and a stitched seam (baccarat, craps, dice, dragon tiger, hi-lo, sic bo, three card poker, and the card games that deal onto a row, such as Twin Cards). Only colors changed; nothing moved.
 - Baccarat's selected Player button is a little darker so its white text reads clearly.
