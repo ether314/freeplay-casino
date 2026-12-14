@@ -44,6 +44,15 @@ function wheelTexture(THREE, renderer, order, reds) {
     pg.addColorStop(1, col[0]);
     g.fillStyle = pg;
     g.fill();
+    // the pocket is cut into the wheel: a soft shadow falls inside it from each divider and from the outer lip
+    g.save();
+    g.clip();
+    g.strokeStyle = 'rgba(0,0,0,0.9)';
+    g.shadowColor = 'rgba(0,0,0,0.75)';
+    g.shadowBlur = 18;
+    g.lineWidth = 12;
+    g.stroke();
+    g.restore();
     g.strokeStyle = '#e9b92f';
     g.lineWidth = 3;
     g.stroke();
@@ -52,6 +61,9 @@ function wheelTexture(THREE, renderer, order, reds) {
     g.rotate(i * STEP);
     g.translate(0, -420);
     g.fillStyle = '#fff';
+    g.shadowColor = 'rgba(0,0,0,0.65)';
+    g.shadowBlur = 7;
+    g.shadowOffsetY = 3;
     g.font = 'bold 56px system-ui, Arial, sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
