@@ -2,7 +2,8 @@
 // 2026-12-14, the owner's goals "apply the visual improvements for blackjack to all table games and all card games" and, for the slots, "don't make
 // them all candy themes, be super creative, diversity is key").
 //
-//   node tools/playtest/stage-skin.cjs
+//   node tools/playtest/stage-skin.cjs            (all of it, about four minutes)
+//   node tools/playtest/stage-skin.cjs --only roulette   (the Roulette section alone, about a minute)
 //
 // It proves, on the real pages:
 //   - FELT: each table game (`.felt`) and each card game that draws a `.hl-row` loads css/feltskin.css, and its felt paints the fiber tile
@@ -14,7 +15,11 @@
 //   - WIN SCREEN: on every slot route but Gumdrop Falls the shared banner (`winBanner`) wears the page's world (`--w-theme`; the big machines are
 //     gem, vault and girls), the amount sits on a plaque, the rendered ornaments over the word load, the nine small slots' win screens carry
 //     their game's scene, and the twelve worlds' words, plaques and ornaments are pairwise different. On Dice, which is no slot, the same banner is untouched.
-//   - NEGATIVE: Dice does not load the slot sheets, Plinko loads none of the three, Gumdrop Falls does not load the win-screen sheet.
+//   - ROULETTE: Roulette and its Boost load css/roulettestage.css; the wheel's stage paints the Blender walnut (assets/roulette/stage.webp, 200) under a brass
+//     frame, the pool of light under the wheel is a soft gradient with no shadow of the old ring, the live wheel's bowl wraps the walnut grain
+//     (assets/roulette/bowl.webp, 200, when WebGL runs), the idle result puck is walnut and a puck marked red, black or green keeps its own color,
+//     and the pool does not make the page scroll sideways at 320 and 390 px.
+//   - NEGATIVE: Dice does not load the slot sheets or Roulette's, Plinko loads none of the four, Gumdrop Falls does not load the win-screen sheet.
 //   - FRAME: each small slot's stage wears the modeled frame of its world (slotscenes/frame-<theme>.webp, a nine-slice border: slice 120, 40 px wide, round),
 //     the picture loads, the band sits 5 px over the stage's padding; Triple Seven's bulbs chase between two pictures and stand still with reduced motion;
 //     a control with the stage sheet switched off must be seen by the frame check.
@@ -85,7 +90,15 @@ server.listen(0, async () => {
     await page.waitForTimeout(1800);
     return page;
   }
-  const sheets = (page) => page.evaluate(() => ['feltskin', 'slotskin', 'slotwin'].filter((n) => document.querySelector(`link[rel="stylesheet"][href="css/${n}.css"]`)));
+  const sheets = (page) => page.evaluate(() => ['feltskin', 'slotskin', 'slotwin', 'roulettestage'].filter((n) => document.querySelector(`link[rel="stylesheet"][href="css/${n}.css"]`)));
+
+  if (process.argv.includes('--only')) { // a single section, for a quick control run: `--only roulette`
+    if (process.argv[process.argv.indexOf('--only') + 1] === 'roulette') await roulette();
+    await browser.close();
+    server.close();
+    console.log(failures.length ? `\nFAILED: ${failures.length}` : '\nstage-skin: ok');
+    process.exit(failures.length ? 1 : 0);
+  }
 
   // ---- felt ----
   for (const route of FELT_GAMES.concat(ROW_GAMES)) {
@@ -485,10 +498,61 @@ server.listen(0, async () => {
   }
   ok(`win screen: ${WIN_SCREEN.length} slot routes checked, ${Object.keys(worlds).length} worlds, all different`);
 
+  // ---- roulette ----
+  async function roulette() {
+    for (const route of ['roulette', 'rouletteboost']) {
+      const page = await open(route);
+      const loaded = await sheets(page);
+      if (!loaded.includes('roulettestage')) fail(`${route}: css/roulettestage.css was not loaded (${loaded.join(',') || 'none'})`);
+      const r = await page.evaluate(() => {
+        const top = document.querySelector('.rl-top');
+        const w = document.querySelector('.wheel-wrap');
+        if (!top || !w) return null;
+        const ts = getComputedStyle(top);
+        const pool = getComputedStyle(w, '::before');
+        const puck = document.querySelector('.rl-result');
+        const idle = getComputedStyle(puck).backgroundImage;
+        const colors = {};
+        for (const c of ['red', 'black', 'green']) {
+          puck.className = 'rl-result ' + c;
+          const cs = getComputedStyle(puck);
+          colors[c] = [cs.backgroundColor, cs.backgroundImage];
+        }
+        puck.className = 'rl-result';
+        return { img: ts.backgroundImage, shadow: ts.boxShadow, is3d: w.classList.contains('is3d'), poolDisplay: pool.display, poolShadow: pool.boxShadow, poolImg: pool.backgroundImage, idle, colors };
+      });
+      if (!r) { fail(`${route}: no .rl-top or .wheel-wrap on the page`); await page.close(); continue; }
+      if (!r.img.includes('roulette/stage.webp')) fail(`${route}: the stage does not paint the walnut (${r.img.slice(0, 90)})`);
+      if (!r.shadow.includes('rgba(255, 214, 120')) fail(`${route}: the stage has no brass frame (${r.shadow.slice(0, 80)})`);
+      if (page.hits['/assets/roulette/stage.webp'] !== 200) fail(`${route}: assets/roulette/stage.webp came back ${page.hits['/assets/roulette/stage.webp']}`);
+      if (r.is3d) {
+        if (r.poolDisplay !== 'block' || !r.poolImg.includes('closest-side')) fail(`${route}: no pool of light under the wheel (${r.poolDisplay}, ${r.poolImg.slice(0, 60)})`);
+        if (r.poolShadow !== 'none') fail(`${route}: the pool still throws the old ring's shadow (${r.poolShadow.slice(0, 60)})`);
+        if (page.hits['/assets/roulette/bowl.webp'] !== 200) fail(`${route}: assets/roulette/bowl.webp came back ${page.hits['/assets/roulette/bowl.webp']}`);
+      } else ok(`${route}: no WebGL here, so the wheel's own checks were skipped`);
+      if (!r.idle.includes('radial-gradient')) fail(`${route}: the idle result puck is not walnut (${r.idle.slice(0, 60)})`);
+      const want = { red: 'rgb(193, 32, 47)', black: 'rgb(20, 18, 28)', green: 'rgb(14, 138, 74)' };
+      for (const c of Object.keys(want)) if (r.colors[c][0] !== want[c] || r.colors[c][1] !== 'none') fail(`${route}: a ${c} puck lost its color (${r.colors[c].join(' / ').slice(0, 90)})`);
+      if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+      await page.close();
+    }
+    // the pool of light is wider than the stage: on a phone it must be clipped, or the page scrolls sideways
+    for (const w of [320, 390]) {
+      const page = await open('roulette', w, 780);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (over > 0) fail(`roulette at ${w} px scrolls sideways by ${over} px`);
+      await page.close();
+    }
+    ok('roulette: the walnut stage, the pool of light, the bowl grain and the puck colors on Roulette and its Boost');
+
+  }
+  await roulette();
+
   // ---- negative ----
   {
     const page = await open('dice');
     const loaded = await sheets(page);
+    if (loaded.includes('roulettestage')) fail('dice loaded the roulette sheet');
     if (loaded.includes('slotskin') || loaded.includes('slotwin')) fail(`dice loaded a slot sheet (${loaded.join(',')})`);
     const b = await banner(page);
     if (!b || b.radius >= 50 || b.img.includes('linear-gradient')) fail(`dice: the win banner changed (${JSON.stringify(b)})`);

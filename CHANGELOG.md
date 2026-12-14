@@ -1,3 +1,9 @@
+## Art lane: Roulette's wheel stage (owner's goal, 2026-12-14)
+
+- **Roulette sits on lacquered walnut.** The stage behind the wheel was a flat purple slab; it is now a rendered walnut bar-top with a brass inlay and a soft pool of warm light under the wheel. The result puck has a walnut face (a red, black or green result keeps its color).
+- **The wheel looks like a real one.** The bowl is lacquered walnut with a grain rendered in Blender, eight brass deflectors stand on the track, the purple hub is a walnut cone with brass steps, the ball is a glossy white, and the pockets nearest you no longer wash out. Roulette Boost gets the same.
+- Rules, payouts and the spin are unchanged. The two new pictures weigh 28 KB together and load only on the two Roulette screens.
+
 ## Art lane: modeled frames for the nine small slots (owner's goal, 2026-12-14)
 
 - **Each slot world has a frame that is an object, not a gradient.** Triple Seven is a red enamel marquee with glass bulbs that chase, Nudge Reels a black rail with neon tubes, Wild Triple a gilded molding with rubies, Bell Bonus iron-bound planks with hammered brass corners, Star Double a titanium orbit with a glowing line and corner stars, Two Reel a hemp rope with starfish, Lucky Five green enamel with gold clovers, Cherry Scatter bamboo with blossoms and Cluster Pop riveted iron with a molten channel. They are modeled and rendered in Blender and drawn round the reels as a nine-slice picture, so they follow each stage's rounded corners at any width and shrink to a third of their size on a phone held sideways. Each is 14 to 24 KB and loads only on its own slot. The status line, reels and symbols are unchanged.
