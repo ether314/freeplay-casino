@@ -12,7 +12,7 @@
 //
 // The same watch loads css/feltskin.css (the woven felt and the padded rail) when a `.felt` or a `.hl-row` appears, css/slotskin.css (each small
 // slot's own world: a rendered scene, a frame, plates) when one of the small slots' reel boxes appears, css/slotwin.css (each slot's win screen)
-// on any slot page, and js/dice-skin.js (the rendered dice) when a die is drawn.
+// on any slot page, js/dice-skin.js (the rendered dice) when a die is drawn, and js/win-cells.js (the winning cells of the small slots pulse) when their reels appear.
 import { needStyle } from './style-on-demand.js';
 
 // [the card, its rank text, its suit text]: the part of a card that carries the picture, and where its two texts are
@@ -32,6 +32,8 @@ const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
 // Dice are dressed by a script of their own (js/dice-skin.js), started once when the first die is drawn.
 const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top';
 let diceStarted = false;
+const WIN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels'; // the small slots whose winning cells are marked (js/win-cells.js)
+let winStarted = false;
 const STAGES = [
   ['.felt, .hl-row', 'css/feltskin.css'],
   ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
@@ -101,6 +103,10 @@ function scan(root) {
   if (!diceStarted && (root.matches(DICE_SEL) || root.querySelector(DICE_SEL))) {
     diceStarted = true;
     import('./dice-skin.js').then((m) => m.startDiceSkin());
+  }
+  if (!winStarted && (root.matches(WIN_SEL) || root.querySelector(WIN_SEL))) {
+    winStarted = true;
+    import('./win-cells.js').then((m) => m.startWinCells());
   }
   const here = (sel) => (root.matches(sel) ? [root] : []).concat([...root.querySelectorAll(sel)]);
   for (const [card, rk, st] of FACES) {

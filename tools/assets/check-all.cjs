@@ -95,6 +95,7 @@ const steps = [
   { name: 'card-skin', script: '../playtest/card-skin.cjs', args: [] }, // every card game's cards wear those faces (js/card-skin.js): deals in ten games, about a minute, on the quick run too
   { name: 'stage-skin', script: '../playtest/stage-skin.cjs', args: [] }, // the table felt and the slots' candy stage and win screen (js/card-skin.js): about a minute, on the quick run too
   { name: 'dice-skin', script: '../playtest/dice-skin.cjs', args: [] }, // the rendered dice (js/dice-skin.js): four real rolls, every die family, the tumble, reduced motion: about a minute, on the quick run too
+  { name: 'win-cells', script: '../playtest/win-cells.cjs', args: [] }, // the small slots' winning cells (js/win-cells.js): the pay rules on seven slots, the pulse and its reduced-motion form, a control: about two minutes
   { name: 'sound-modes', script: '../playtest/sound-modes.cjs', args: [] }, // the second sound bank (js/audio-extra.js, js/sound-modes.js): world and puzzle loops, the mode director, remapped effects: about a minute
   { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
   // the lobby on a 3x phone loads the 3x copies (the sprites at 384 px, the velvet at 1024 px for 2.5x and up): 1,849 KB on 2026-11-24, so the limit is about 10% above that (art lane)

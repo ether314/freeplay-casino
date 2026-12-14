@@ -238,6 +238,12 @@ html body {sel(games)} :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels
   border-color: var(--cell-bd) !important;
   box-shadow: var(--cell-sh) !important;
 }}
+/* A cell that paid (js/win-cells.js marks it): a white ring and then the world's glow colour ringed round it, and a pulse where motion is allowed */
+{C}.win-cell {{
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--cell-sh), 0 0 0 3px #fff, 0 0 0 6px var(--win-glow), 0 0 22px 7px var(--win-glow) !important;
+}}
 
 /* The status line: a pill with a lip in the world's colors */
 html body {sel(games)} > .dice-message {{
@@ -262,6 +268,8 @@ html body {sel(games)} > .dice-message {{
   /* a win lights the stage: the games set `win` on the status line that follows the reels (`dice-message win`) and the stage answers with two
      pulses of its world's glow colour; nothing in the games changes */
   {S}:has(+ .dice-message.win) {{ animation: sk-win 0.9s ease-out 2; }}
+  {C}.win-cell {{ animation: sk-cellwin 0.7s ease-in-out infinite; }}
+  @keyframes sk-cellwin {{ 0%, 100% {{ transform: scale(1); }} 50% {{ transform: scale(1.09); }} }}
   @keyframes sk-win {{ 0%, 100% {{ filter: none; }} 40% {{ filter: drop-shadow(0 0 22px var(--win-glow)) brightness(1.14) saturate(1.2); }} }}
   @keyframes sk-twinkle {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
   @keyframes sk-flicker {{ 0%, 100% {{ opacity: 1; }} 46% {{ opacity: 1; }} 48% {{ opacity: 0.45; }} 50% {{ opacity: 1; }} 53% {{ opacity: 0.6; }} 55% {{ opacity: 1; }} }}
