@@ -45,6 +45,7 @@ open for anyone to check later, but they no longer block work.
 - [ ] The table and card lobby cards (`#/`, art lane, 2026-12-14): Baccarat, Dragon Tiger, High-Low, Three Card Poker and Roulette show a dealt hand or the wheel, and read clearly at card size on a real phone.
 - [ ] The card-game lobby cards (`#/`, art lane, 2026-12-14): Red Dog, Five Card Deal, Ace Hunt, Same Color Pair, Suit Hunt and Let It Ride show a fanned hand on a felt, and read clearly at card size on a real phone.
 - [ ] High-Low's lobby card (`#/`, art lane, 2026-12-14): it shows a 10 of clubs and a 4 of diamonds fanned on a felt with a gold arrow on each side, and the two cards read clearly at card size on a real phone.
+- [ ] Gumdrop Falls and Gumdrop Falls Boost in a real laptop browser window (art lane, 2026-12-14): on a 1366 by 768 screen the whole game and the SPIN button are in view without scrolling, and the smaller logo and cards in the left column still read well.
 - [ ] Blackjack's chip hop (`#/blackjack`, art lane, 2026-12-14): when you add chips to the bet, the stack lands with a small hop that reads as weight, not as a glitch, at full speed.
 - [ ] The Plinko, Crash, Mines and Keno lobby cards (`#/`, art lane, 2026-12-14): each reads as its game at card size on a real phone (Plinko's pegs are small).
 - [ ] The seven sin machines' lobby cards (`#/`, art lane, 2026-12-14): each reads as its machine at card size on a real phone, and the seven are easy to tell apart.

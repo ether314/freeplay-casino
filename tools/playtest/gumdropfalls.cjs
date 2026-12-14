@@ -184,7 +184,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
     //          window keeps the column; there the banner and the pay line sit on the frame's edges so the grid has their room. Skipped with --motion and --video, which play a round and need the time. ----
     if (!MOTION && !VIDEO) {
       const failsBefore = fails.length, seen = [];
-      for (const [w, h] of [[1280, 720], [1920, 1080], [2560, 1440]]) {
+      for (const [w, h] of [[1280, 720], [1366, 650], [1280, 620], [1920, 1080], [2560, 1440]]) {
         const big = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
         const p = await big.newPage();
         p.on('pageerror', (e) => errors.push(`${w} by ${h}: ` + e.message));
@@ -210,7 +210,10 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         if (h < 880) {
           check(m.stage <= 1004, `at ${w} by ${h} the stage is ${m.stage} px wide: a window this short keeps the site's 1004 px column`);
           // 498 px until 2026-12-13, when the banner and the line moved onto the frame's edges and gave their 42 px to the grid
-          check(m.grid >= 540, `at ${w} by ${h} the grid is ${m.grid} px wide (540 or more is expected)`);
+          // a laptop's browser window (a 1366 by 768 screen shows about 650 px of page): the left column set the stage's height, so the stage and SPIN
+          // ended 33 px below the fold at 650 and 63 at 620. From 2026-12-14 a window of 620 to 699 px has a smaller column, and both are in view.
+          if (h < 700) check(m.bottom <= h && m.spinBottom <= h, `at ${w} by ${h} the stage ends at ${m.bottom} px and SPIN at ${m.spinBottom} px: below the fold`);
+          check(m.grid >= (h < 700 ? 420 : 540), `at ${w} by ${h} the grid is ${m.grid} px wide (${h < 700 ? 420 : 540} or more is expected)`);
         }
         else {
           check(m.stage > 1004 && m.stage <= 1640, `at ${w} by ${h} the stage is ${m.stage} px wide (more than the 1004 px column and at most 1640 are expected)`);
