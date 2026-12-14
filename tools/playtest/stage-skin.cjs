@@ -409,7 +409,9 @@ server.listen(0, async () => {
   // ---- the lobby: the table and card games show the game in play (js/slot-covers.js, tools/assets/blackjack-cover.cjs, tools/assets/table-covers.cjs) ----
   {
     const TABLE = { blackjack: 'assets/blackjack/cover-blackjack.webp', baccarat: 'assets/tables/cover-baccarat.webp', dragontiger: 'assets/tables/cover-dragontiger.webp',
-      hilo: 'assets/tables/cover-hilo.webp', threecard: 'assets/tables/cover-threecard.webp', roulette: 'assets/tables/cover-roulette.webp' };
+      hilo: 'assets/tables/cover-hilo.webp', threecard: 'assets/tables/cover-threecard.webp', roulette: 'assets/tables/cover-roulette.webp',
+      reddog: 'assets/tables/cover-reddog.webp', fivecard: 'assets/tables/cover-fivecard.webp', acehunt: 'assets/tables/cover-acehunt.webp',
+      samecolor: 'assets/tables/cover-samecolor.webp', suithunt: 'assets/tables/cover-suithunt.webp', letitride: 'assets/tables/cover-letitride.webp' };
     const page = await open('', 1280, 900);
     let n = 0;
     for (const [base, want] of Object.entries(TABLE)) {
