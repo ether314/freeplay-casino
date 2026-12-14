@@ -7,6 +7,7 @@ import { h, s, fmt, fmtNum, fmtSigned, fmtDuration, modal, toast, countUp } from
 import * as lobby from './lobby.js';
 import * as gameArt from './games/new-game-art.js'; // lobby pictures for the 2026-12-09 games (games lane)
 import { artGumdropFalls, artGumdropFallsBoost } from './games/gumdropfalls-art.js'; // Gumdrop Falls' lobby picture (art lane, 2026-12-13)
+import { dressLobbyCards } from './slot-covers.js'; // the nine small slots' own lobby pictures (art lane, 2026-12-14)
 import { startAmbient } from './fx.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as audio from './audio.js';
@@ -474,6 +475,7 @@ const GAMES = [
   { id: 'dig', name: 'Gem Dig', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · dig for three gems · points and XP only', mod: gemDig, art: gemDig.art },
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs · points and XP only', mod: memory, art: memory.art },
 ];
+dressLobbyCards(GAMES); // each small slot's lobby `art` becomes its world's cover (js/slot-covers.js)
 
 const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', rouletteboost: 'lounge', dice: 'lounge', crash: 'gem', crashboost: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', plinkoboost: 'gem', mines: 'lounge', minesboost: 'lounge', keno: 'gem', kenoboost: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
 TRACK_FOR.hiloboost = 'lounge';

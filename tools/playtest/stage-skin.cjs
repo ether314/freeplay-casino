@@ -20,6 +20,7 @@
 //     a control with the stage sheet switched off must be seen by the frame check.
 //   - TILES: Cluster Pop's gems (c0 to c4) sit on their forged tiles (slotscenes/tile-forge-<n>.webp, 200) and the text glyph is hidden (the cells are aria-hidden).
 //   - PLATE: each reel cell (all but Cluster Pop, which has none) sits on its world's modeled plate (slotscenes/plate-<theme>.webp, 200), with no inset shadow over it.
+//   - LOBBY COVERS: the 18 small-slot cards (nine worlds, each with its Boost) draw cover-<world>.webp (loaded, nine different pictures), Gumdrop Falls and Dice keep their own.
 //   - SYMBOLS: each small slot's reel symbols are its world's own pictures (slotscenes/sym-<theme>-<name>.webp, loaded, 200), with a control that blocks the swap script and must see the flat ones.
 //   - ROLL: a symbol drawn in a reel cell drops in with `sk-land` (not with reduced motion), so the turning reels read as symbols rolling past the window.
 //   - LIT PLATE: the same plate with its channel lit (slotscenes/plate-<theme>-win.webp) is fetched with the page, and a cell that paid (`win-cell`) shows it instead of the plain one.
@@ -304,6 +305,35 @@ server.listen(0, async () => {
     if (bad.length < 1) fail('control: the symbols check found no problem with the swap blocked');
     else ok(`control: ${bad.length} symbol problems seen with the swap blocked`);
     await ctx.close();
+  }
+
+  // ---- the lobby: each small slot's card wears its world's own cover (js/slot-covers.js, tools/assets/slot-covers.py) ----
+  {
+    const WORLD_OF = { triple: 'vegas', tripleboost: 'vegas', nudge: 'neon', nudgeboost: 'neon', wildtriple: 'royal', wildtripleboost: 'royal', bellbonus: 'saloon', bellbonusboost: 'saloon',
+      stardouble: 'cosmos', stardoubleboost: 'cosmos', tworeel: 'deepsea', tworeelboost: 'deepsea', lucky5: 'emerald', lucky5boost: 'emerald', cherryscatter: 'blossom',
+      cherryscatterboost: 'blossom', clusterpop: 'forge', clusterpopboost: 'forge' };
+    const page = await open('', 1280, 900);
+    const seen = new Set();
+    let drawn = 0;
+    for (const [id, world] of Object.entries(WORLD_OF)) {
+      // the shelves draw a card's picture when it scrolls near, so bring the card into view first
+      const card = page.locator(`a[href="#/${id}"]`).first();
+      if (!(await card.count())) { fail(`lobby: ${id} has no card`); continue; }
+      await card.scrollIntoViewIfNeeded();
+      await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"] .art-world img`); return a && a.complete; }, id, { timeout: 6000 }).catch(() => {});
+      const r = await card.evaluate((a) => { const i = a.querySelector('.art-world img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
+      if (!r || r.src !== `assets/slotscenes/cover-${world}.webp`) fail(`lobby: ${id} shows ${r && r.src}, expected cover-${world}.webp`);
+      else if (!r.w) fail(`lobby: ${id}'s cover did not load`);
+      else { drawn++; seen.add(r.src); }
+      if (/boost$/.test(id) && r && !r.cls.includes('art-boost')) fail(`lobby: ${id} is a Boost and its art lacks art-boost`);
+    }
+    if (seen.size !== 9) fail(`lobby: ${seen.size} different covers across the nine worlds, expected 9`);
+    const other = await page.evaluate(() => ({ gdf: !!document.querySelector('a[href="#/gumdropfalls"] .art-gumdropfalls'), dice: !!document.querySelector('a[href="#/dice"] .art-dice') }));
+    if (!other.gdf) fail('lobby: Gumdrop Falls lost its own card art');
+    if (!other.dice) fail('lobby: Dice lost its own card art');
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`lobby: ${drawn} small-slot cards wear their world's cover (${seen.size} different)`);
   }
 
   // ---- win screen ----

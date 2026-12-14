@@ -1,0 +1,29 @@
+// The nine small slots' lobby pictures (art lane, 2026-12-14; the owner: "diversity is key"). Every one of them was drawn as the same purple burst with flat
+// symbols behind it (Triple Seven and Nudge Reels were the same picture). Each world now has a cover of its own, composed by tools/assets/slot-covers.py:
+// its rendered scene behind three of its own modeled symbols (Cluster Pop: its forged tiles). js/main.js gives each of these games `worldArt(world)` as its
+// lobby `art` after the list is built, so no entry in the list changes. The picture is lazy: a shelf draws it when it scrolls near.
+import { h } from './ui.js';
+
+/** The world each small slot and its Boost wears (the same table as css/slotskin.css, tools/assets/slot-themes.py). */
+export const WORLD_OF = {
+  triple: 'vegas', tripleboost: 'vegas', nudge: 'neon', nudgeboost: 'neon', wildtriple: 'royal', wildtripleboost: 'royal',
+  bellbonus: 'saloon', bellbonusboost: 'saloon', stardouble: 'cosmos', stardoubleboost: 'cosmos', tworeel: 'deepsea', tworeelboost: 'deepsea',
+  lucky5: 'emerald', lucky5boost: 'emerald', cherryscatter: 'blossom', cherryscatterboost: 'blossom', clusterpop: 'forge', clusterpopboost: 'forge',
+};
+
+/** A lobby card's picture for a world: the cover fills the art box (cropped to fit), and a Boost's is a little warmer. */
+export const worldArt = (world, boost = false) => () =>
+  h('div', { 'aria-hidden': 'true', class: 'art art-world art-world-' + world + (boost ? ' art-boost' : '') },
+    h('img', {
+      src: `assets/slotscenes/cover-${world}.webp`, alt: '', loading: 'lazy', decoding: 'async', draggable: 'false',
+      style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;' + (boost ? 'filter:saturate(1.16) brightness(1.05);' : ''),
+    }));
+
+/** Gives each small slot's entry in the game list its world's picture. */
+export function dressLobbyCards(games) {
+  for (const g of games) {
+    const world = WORLD_OF[g.id];
+    if (world) g.art = worldArt(world, /boost$/.test(g.id));
+  }
+  return games;
+}

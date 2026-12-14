@@ -6,6 +6,7 @@
 - **A winning cell lights up from inside**: in the eight small slots whose cells sit on plates, the cell that paid swaps to a lit plate (a glowing channel inside the rim, rendered in Blender) instead of only getting a ring. The pay rules, timing and sound are unchanged.
 - **Each small slot's symbols are made of its own world's material**: the same cherry, bell, gold bars, seven, star and crown (and Lucky Five's grape, lemon and gem), now modeled in Blender and drawn as red enamel and brass, neon glass, ruby and gilt, glazed clay, titanium, coral and verdigris, jade, or pink porcelain. The pay rules and the symbols' names are unchanged.
 - **The turning reels roll**: in the nine small slots each symbol now drops in from above with a soft blur, so a spin reads as symbols rolling past the window and the last one settles with a small bounce (off with reduced motion). The spin's timing, the result and the sound are unchanged.
+- **Each small slot has its own lobby card**: the 18 small-slot cards (nine games and their Boosts) in the lobby now show a rendered cover of their world (a casino marquee, neon, a royal court, a saloon, deep space, the sea floor, a jade garden, a blossom grove, a forge) with the game's own symbols, instead of the old flat tile.
 
 ## Art lane: new music for every mood, and a sound for every slot world (owner's request, 2026-12-14)
 
