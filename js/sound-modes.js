@@ -13,7 +13,7 @@
 //
 // Screens that direct their own music (Gumdrop Falls' tumble and free-spin loops, the Gem Rush and Vault Rush machines' tunes) are left alone.
 import { getSession, getState, subscribe } from './store.js';
-import { getMode, onSfx, setMode, sfx } from './audio.js';
+import { duckMusicFor, getMode, onSfx, setMode, sfx } from './audio.js';
 
 const OWN = /^(gumdropfalls|slots|gem3d|gemhd|vaultrush|girls)(boost)?$/;
 const PRIORITY = { jackpot: 6, bigwin: 5, bonusrush: 5, suspense: 4, highroller: 3, hotstreak: 2, lowkey: 1 };
@@ -48,8 +48,15 @@ function hold(name, ms) {
   if (!timed || PRIORITY[name] >= PRIORITY[timed.name] || timed.until < until) timed = { name, until };
   apply();
 }
+// how long a stinger lasts, so the music steps back under all of it (js/fx.js already steps it back for the first two seconds of a win)
+const STINGER_MS = { jackpot: [0, 3000, 3800], megawin: [2200] };
 function later(name, tier, ms) {
-  setTimeout(() => { if (!OWN.test(routeId())) sfx(name, tier); }, ms);
+  setTimeout(() => {
+    if (OWN.test(routeId())) return;
+    sfx(name, tier);
+    const len = STINGER_MS[name]?.[tier];
+    if (len) duckMusicFor(len);
+  }, ms);
 }
 
 function settle() {

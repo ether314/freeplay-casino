@@ -235,9 +235,19 @@ function genMelody({ seed, scale, key, center, density = 'mid', range = 5, chord
 
 function build(o) {
   const chords = o.prog.map((p) => (Array.isArray(p[0]) ? p.map((c) => ch(c[0], c[1], o.bassOct ?? 2, o.voiceBase ?? 60)) : ch(p[0], p[1], o.bassOct ?? 2, o.voiceBase ?? 60)));
-  const melody = o.melody === false
-    ? chords.map(() => new Array(16).fill(null))
-    : genMelody({ seed: o.seed, scale: o.scale, key: o.key, center: o.center ?? 72, density: o.density ?? 'mid', range: o.range ?? 5, chords, phrases: o.phrases });
+  const gen = (seed) => genMelody({ seed, scale: o.scale, key: o.key, center: o.center ?? 72, density: o.density ?? 'mid', range: o.range ?? 5, chords, phrases: o.phrases });
+  const silent = chords.map(() => new Array(16).fill(null));
+  const melodyA = o.melody === false ? silent : gen(o.seed);
+  // a second tune over the same chords: the loop plays tune A, then tune B on its next time round, so it takes 16 bars to repeat instead of 8
+  const melodyB = o.melody === false ? silent : gen((o.seed ?? 1) + 5000);
+  const cur = { loop: 0 };
+  // the engine reads def.melody[bar][step] with no repeat count, but it calls the bass first on every step with it, so the bass call notes the repeat
+  const melody = melodyA.map((barA, b) => {
+    const arr = new Array(16);
+    for (let k = 0; k < 16; k++) Object.defineProperty(arr, k, { get: () => (cur.loop % 2 ? melodyB : melodyA)[b][k], enumerable: true });
+    return arr;
+  });
+  const bassFn = o.bass ? BASS[o.bass] : () => undefined;
   const extra = o.extra;
   const arp = o.arpInst ? null : o.arp ? ARP[o.arp] : null;
   const arpInst = o.arpInst;
@@ -252,13 +262,14 @@ function build(o) {
     chords,
     drums: o.drums,
     conga: o.conga,
-    bass: o.bass ? BASS[o.bass] : () => undefined,
+    bass: (c, nc, s, bar, loop) => { cur.loop = loop | 0; return bassFn(c, nc, s); },
     bassInst: o.bassInst ?? 'bass',
     comp: o.comp,
     pad: !!o.pad,
     arp,
     leadInst: o.leadInst ?? 'lead',
     melody,
+    melodyB, // for the checks in tools/: the tune the second time round
     extra(inst, t, s, bar, loop, chord) {
       if (arpFn) {
         const n = arpFn(chord, s);

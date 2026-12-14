@@ -97,11 +97,24 @@ server.listen(0, '127.0.0.1', async () => {
         if (!(d.gain > 0.2 && d.gain < 2) || !(d.bpm >= 60 && d.bpm <= 160)) bad.push(`${k}: gain or tempo`);
         if (d.melody.flat().filter(Boolean).length < 3) bad.push(`${k}: almost no melody`);
         if (modes[k] && d.title !== modes[k]) bad.push(`${k}: title ${d.title}`);
+        // the second tune: the same shape, a different set of notes, and the engine's melody reads it on the odd repeat
+        const mb = d.melodyB;
+        if (!mb || mb.length !== 8 || !mb.every((b) => b.length === 16)) { bad.push(`${k}: no second tune of eight bars of sixteen`); continue; }
+        const flat = (m) => JSON.stringify(m.map((b) => Array.from(b)));
+        d.bass(d.chords[0], d.chords[1], 0, 0, 0);
+        const a0 = flat(d.melody);
+        d.bass(d.chords[0], d.chords[1], 0, 0, 1);
+        const a1 = flat(d.melody);
+        d.bass(d.chords[0], d.chords[1], 0, 0, 2);
+        const a2 = flat(d.melody);
+        if (a1 !== flat(mb)) bad.push(`${k}: the odd repeat does not play the second tune`);
+        if (a0 !== a2) bad.push(`${k}: the even repeats differ`);
+        if (a0 === a1) bad.push(`${k}: both tunes are the same`);
       }
       return bad;
     }, MODES);
     for (const b of shape) fail('loop: ' + b);
-    ok('loops: twenty new loops are well formed');
+    ok('loops: twenty new loops are well formed, each with a second tune for its odd repeat');
 
     // ---- streaks and stakes ----
     await go('dice');

@@ -4,6 +4,7 @@
 - **Each small slot has its own world.** Triple Seven, Nudge Reels, Wild Triple, Bell Bonus, Star Double, Two Reel, Lucky Five, Cherry Scatter and Cluster Pop each play their own loop and have their own spin, stop, win and lose sounds: a neon swing, a midnight drive, a palace dance, a saloon rag, a space drift, a deep-sea hum, a clover jig, falling petals and a forge.
 - **Puzzle and logic games no longer share one loop.** About 130 games (and their Boosts) that all played the same lounge tune now play one of four quiet loops.
 - **About 90 new effects**: a die in the cup, a card dealt, chips of three weights, four ways to cash out, a level up, a drum roll and a riser, a siren, a sparkle, a cheer and more. A chip or a die sounds a little different each time and per game.
+- **Each new loop has two tunes.** The second time round it plays a different melody over the same chords, so a loop takes twice as long to repeat. A jackpot's fanfare now has the music held down under all of it.
 - Nothing about the rules or payouts changed. Gumdrop Falls, Gem Rush and Vault Rush keep their own music.
 
 ## Art lane: rendered dice (owner's goal, 2026-12-14)
