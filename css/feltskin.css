@@ -1,0 +1,71 @@
+/* The table look: a woven felt under a light pool, a padded leather rail with gold piping and a stitched seam.
+   Art lane, 2026-12-14, the owner's goal "apply the visual improvements for blackjack to all table games and all card games".
+
+   Blackjack's rendered table is a picture; the other table and card games draw their felt in CSS, and until now it was a flat dark green
+   (the eight `.felt` games) or a flat purple slab with a green box in it (the card games that draw `.hl-row`). This sheet dresses both the
+   same way: the felt is a green gradient with a fiber texture blended over it (assets/felt-fibers.webp, a 128 px tile, tileable), a warm pool of
+   light at the top and a dark vignette at the edges; the rail is leather with the same grain, a groove, gold piping and a dashed stitch.
+
+   It changes colors and shadows only: no size, padding, margin or border width moves, so every game's layout, the 16 px phone gutter and the
+   layout audit stay as they were. It loads when js/card-skin.js sees a `.felt` or a `.hl-row` in the page. The felt stays dark at its darkest
+   and brightest (the light pool is a 7% wash), so the cream text on it keeps its contrast (check-contrast.cjs). Roulette's board (`.rt-grid`)
+   shares the old felt rule and is left alone. */
+
+:root { --felt-fibers: url('../assets/felt-fibers.webp'); }
+
+/* ---- The eight `.felt` games: baccarat, blackjack's flat felt, craps, dice, dragon tiger, hi-lo, sic bo, three card poker ---- */
+html body .felt {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 20%, rgba(255, 246, 196, 0.07), rgba(255, 246, 196, 0) 72%) padding-box,
+    radial-gradient(ellipse 80% 80% at 50% 48%, rgba(0, 0, 0, 0) 54%, rgba(0, 0, 0, 0.5) 100%) padding-box,
+    var(--felt-fibers) 0 0 / 128px 128px repeat padding-box,
+    radial-gradient(ellipse at 50% 30%, #0d5a3c, #09432d 58%, #04261b) padding-box,
+    var(--felt-fibers) 0 0 / 128px 128px repeat border-box,
+    linear-gradient(160deg, #94502f, #54261a 28%, #2f150d 58%, #74381f) border-box;
+  background-blend-mode: normal, normal, overlay, normal, soft-light, normal;
+  box-shadow:
+    inset 0 0 0 2px rgba(10, 4, 2, 0.7),
+    inset 0 0 0 3px rgba(255, 214, 120, 0.5),
+    inset 0 16px 28px rgba(0, 0, 0, 0.42),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.26),
+    0 0 0 1px rgba(26, 11, 5, 0.9),
+    0 24px 34px -16px rgba(30, 10, 40, 0.5);
+  outline: 2px dashed rgba(255, 226, 160, 0.46);
+  outline-offset: -6px;
+}
+
+/* ---- The card games that draw their cards on a purple slab: the slab becomes the same felt, in the same rail ---- */
+html body .hl-row:not(.felt .hl-row) {
+  background:
+    radial-gradient(ellipse 70% 120% at 50% 0%, rgba(255, 246, 196, 0.07), rgba(255, 246, 196, 0) 72%),
+    radial-gradient(ellipse 90% 100% at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.46) 100%),
+    var(--felt-fibers) 0 0 / 128px 128px repeat,
+    radial-gradient(ellipse at 50% 30%, #0d5a3c, #09432d 58%, #04261b) !important;
+  background-blend-mode: normal, normal, overlay, normal;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 2px rgba(10, 4, 2, 0.7),
+    inset 0 0 0 3px rgba(255, 214, 120, 0.5),
+    inset 0 12px 22px rgba(0, 0, 0, 0.42),
+    0 0 0 2px #2f150d,
+    0 0 0 3px rgba(255, 214, 120, 0.5),
+    0 0 0 8px #5a2a1a,
+    0 0 0 9px #1a0b05,
+    0 20px 30px -12px rgba(30, 10, 40, 0.5);
+}
+
+/* The spot a card lands on: a shallow dish pressed into the felt instead of a second green picture */
+html body .hl-slot:not(.felt .hl-slot) {
+  background: radial-gradient(ellipse at 50% 38%, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.34)) !important;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 236, 170, 0.18);
+}
+
+/* A phone held sideways has almost no height: the rows sit 2 px from their neighbors, so the rail's outer rings would run behind the text below */
+@media (orientation: landscape) and (max-height: 430px) {
+  html body .hl-row:not(.felt .hl-row) {
+    box-shadow:
+      inset 0 0 0 2px rgba(10, 4, 2, 0.7),
+      inset 0 0 0 3px rgba(255, 214, 120, 0.5),
+      inset 0 8px 16px rgba(0, 0, 0, 0.4);
+  }
+}

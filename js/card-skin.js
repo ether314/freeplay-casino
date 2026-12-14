@@ -9,6 +9,8 @@
 //
 // Nothing in the games changes: a new game with one of these card classes is skinned without being listed anywhere. The drawing code and
 // the stylesheet load when the first card appears, so a page with no cards pays for this file only (about 1 KB).
+//
+// The same watch loads css/feltskin.css (the woven felt and the padded rail) when a `.felt` or a `.hl-row` appears: the table games' stage.
 import { needStyle } from './style-on-demand.js';
 
 // [the card, its rank text, its suit text]: the part of a card that carries the picture, and where its two texts are
@@ -22,6 +24,10 @@ const FACES = [
 // a card whose whole text is a rank and a suit ("K♥"): the pick games' cards and Let It Ride's
 const WHOLE = ['.lr-card', '.pr-card[style*="width:76px"]'];
 const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
+
+// the stage the cards sit on: dressed by css/feltskin.css
+const STAGE_SEL = '.felt, .hl-row';
+let stage = false;
 
 const FACE_SEL = FACES.map((f) => f[0]).concat(WHOLE).join(',');
 const BACK_SEL = BACKS.join(',');
@@ -79,6 +85,7 @@ function keyOf(rank, suit) {
 
 function scan(root) {
   if (!root || root.nodeType !== 1) return;
+  if (!stage && (root.matches(STAGE_SEL) || root.querySelector(STAGE_SEL))) { stage = true; needStyle('css/feltskin.css'); }
   const here = (sel) => (root.matches(sel) ? [root] : []).concat([...root.querySelectorAll(sel)]);
   for (const [card, rk, st] of FACES) {
     for (const el of here(card)) {

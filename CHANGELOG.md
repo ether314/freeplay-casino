@@ -36,6 +36,9 @@
 
 ## Art lane: every card game wears Blackjack's cards (owner's goal, 2026-12-14)
 
+- The table games and the card games sit on a real-looking table: a woven green felt with a soft pool of light, inside a padded leather rail with gold piping and a stitched seam (baccarat, craps, dice, dragon tiger, hi-lo, sic bo, three card poker, and the card games that deal onto a row, such as Twin Cards). Only colors changed; nothing moved.
+- Baccarat's selected Player button is a little darker so its white text reads clearly.
+
 - **The same cards everywhere.** High-Low, Baccarat, Dragon Tiger, Three Card Poker, Let It Ride, Five Card Deal, Red Dog, Twin Cards, the pick games and the rest of the card games (about 80 screens with their Boost versions) now show Blackjack's cards: jumbo corner indices, proper pips, drawn kings, queens and jacks, the wreathed ace of spades, and the crimson back with a gold frame. A card that is face down wears the back. Nothing about how a game plays changed.
 
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
