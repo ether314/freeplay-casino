@@ -4,7 +4,7 @@
 - **Rows and risk.** Pick 8 to 16 rows and a low, medium or high risk. More rows and a higher risk put bigger multipliers at the edges (up to 980× in Plinko and 1030× in Boost) and smaller ones in the middle. The return stays 96% (102% in Boost) at every setting.
 - **Many balls at once.** Each press of Bet drops another ball while the others are still falling. A peg lights as a ball strikes it, the bucket dips when one lands, and the last four results stack up beside the board.
 - **A typed bet.** The bet amount is typed, with ½ and 2× keys, in place of the chips. The panel sits beside the board on a desktop and under it on a phone.
-- **Held sideways,** a phone shows the controls beside the board with Bet at the top, so the button stays on screen while the balls fall.
+- **Held sideways,** a phone shows the controls beside the board with Bet at the top, so the button stays on screen while the balls fall. The board is wide and low there, so the multipliers are large enough to read.
 
 ## Art lane: Blackjack's table, rendered (owner's goal, 2026-12-14)
 

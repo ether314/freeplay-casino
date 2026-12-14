@@ -40,6 +40,31 @@ server.listen(0, '127.0.0.1', async () => {
       const wins = msgs.filter((m) => /You win/.test(m)).length;
       out[id] = { rounds: msgs.length, wins, tail: msgs.slice(-2), errors };
       await page.close();
+      // a phone held sideways (since 2026-12-14): the panel beside the board with Bet on screen, a board whose rows are closer than its columns,
+      // and a ball that still lands. A bucket was 16 px wide there with one pitch for both directions; it must be 22 px or more at 844 by 390.
+      const side = await browser.newPage({ viewport: { width: 844, height: 390 } });
+      side.on('pageerror', (e) => errors.push('sideways: ' + e.message));
+      await side.goto(`${base}#/${id}`);
+      await side.waitForSelector('.plk-stage', { timeout: 15000 }).catch(() => errors.push('sideways: no stage'));
+      await side.waitForTimeout(600);
+      const m = await side.evaluate(() => {
+        const go = document.querySelector('.plk-go').getBoundingClientRect();
+        const pegs = document.querySelector('.plk-pegs').getBoundingClientRect();
+        const b = document.querySelector('.plk-bucket').getBoundingClientRect();
+        const panel = document.querySelector('.plk-panel').getBoundingClientRect();
+        return { goBottom: Math.round(go.bottom), bucket: Math.round(b.width * 10) / 10, board: [Math.round(pegs.width), Math.round(pegs.height)], beside: panel.right <= pegs.left + 1 };
+      }).catch((e) => ({ error: e.message }));
+      if (m.error) errors.push('sideways: ' + m.error);
+      else {
+        if (m.goBottom > 390) errors.push(`sideways: Bet ends at ${m.goBottom} px on a 390 px tall screen`);
+        if (m.bucket < 22) errors.push(`sideways: a bucket is ${m.bucket} px wide (under 22)`);
+        if (!m.beside) errors.push('sideways: the panel is not beside the board');
+        if (m.board[1] >= m.board[0] * 0.8) errors.push(`sideways: the board is ${m.board[0]} by ${m.board[1]} px, not wider than tall`);
+      }
+      await side.locator('.plk-go').click({ timeout: 1500 }).catch((e) => errors.push('sideways bet: ' + e.message.split('\n')[0]));
+      await side.waitForFunction(() => { const t = document.querySelector('.dice-message'); return t && /\d×/.test(t.textContent || '') && !document.querySelector('select[aria-label="Rows"]').disabled; }, null, { timeout: 12000 }).catch(() => errors.push('sideways: the ball did not land'));
+      out[id].sideways = m;
+      await side.close();
     }
   } finally { await browser.close(); server.close(); }
   console.log(JSON.stringify(out, null, 1));

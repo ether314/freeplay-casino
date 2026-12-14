@@ -46,7 +46,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
   let lastDrop = 0;
   const balls = [];
   const halos = [];
-  const G = { w: 0, h: 0, g: 0, pr: 0, br: 0, cx: 0, y0: 0, dpr: 1 }; // the board's measures, in CSS px
+  const G = { w: 0, h: 0, g: 0, gy: 0, pr: 0, br: 0, cx: 0, y0: 0, dpr: 1 }; // the board's measures, in CSS px
 
   // ---- the board
   const canvas = h('canvas', { class: 'plk-canvas', 'aria-hidden': 'true' });
@@ -114,10 +114,18 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
   function measure() {
     const w = boardBox.clientWidth;
     if (!w) return;
-    const hgt = Math.round(w * 0.94);
-    const g = Math.min(w / (rows + 2.2), hgt / (rows + 1.15));
+    // On a phone held sideways (css/plinko.css sets --plk-wide there) the board is as wide as it can be and its rows move closer together to fit the
+    // screen's height: with one pitch for both directions the board was 270 px wide, a bucket 16 px and its label 7 px. `sq` is the rows' pitch over
+    // the columns', 1 everywhere else.
+    const wide = getComputedStyle(boardBox).getPropertyValue('--plk-wide').trim() === '1';
+    const sq = wide ? Math.min(1, Math.max(0.55, (window.innerHeight - 110) / (w * 0.94))) : 1;
+    const hgt = Math.round(w * 0.94 * sq);
+    const g = Math.min(w / (rows + 2.2), hgt / sq / (rows + 1.15));
+    const gy = g * sq;
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    Object.assign(G, { w, h: hgt, g, pr: Math.max(1.6, g * 0.105), br: g * 0.24, cx: w / 2, y0: hgt - 0.75 * g - (rows - 1) * g, dpr });
+    // a ball and a peg must fit between two rows, so both shrink with the rows' pitch
+    const fit = Math.min(g, gy * 1.3);
+    Object.assign(G, { w, h: hgt, g, gy, pr: Math.max(1.6, fit * 0.105), br: fit * 0.24, cx: w / 2, y0: hgt - 0.75 * gy - (rows - 1) * gy, dpr });
     canvas.style.height = hgt + 'px';
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(hgt * dpr)) {
       canvas.width = Math.round(w * dpr);
@@ -125,17 +133,17 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
     }
     board.style.setProperty('--plk-g', g.toFixed(2) + 'px');
     board.style.setProperty('--plk-n', String(rows + 1));
-    const tight = g < 26; // no room for the × sign: "980", "8.7", "0.2"
+    const tight = g < 30; // no room for the × sign: "980", "8.7", "0.2" ("107×" touched both edges of a 26 px bucket at g 28.6)
     bucketRow.classList.toggle('tight', tight);
     [...bucketRow.children].forEach((el, k) => { el.firstChild.textContent = tight ? multText(mults[k]).slice(0, -1) : multText(mults[k]); });
     draw(performance.now());
   }
   const pegX = (row, j) => G.cx + (j - (row + 2) / 2) * G.g;
-  const pegY = (row) => G.y0 + row * G.g;
+  const pegY = (row) => G.y0 + row * G.gy;
 
   // ---- one ball's place at time `now`: a fall onto the first row's middle peg, then one ballistic hop per row, then into its bucket
   function place(b, now) {
-    const { g, pr, br } = G;
+    const { g, gy, pr, br } = G;
     const e = (now - b.t0) / b.hop; // hops elapsed; the first fall is one hop long
     const rest = pr + br;
     const stop = (i) => {
@@ -147,14 +155,14 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
     };
     if (e < 1) {
       const [x, y] = stop(0);
-      const ys = Math.max(br, y - 1.25 * g);
+      const ys = Math.max(br, y - 1.25 * gy);
       return [x + b.lean * g * 0.5 * (1 - e), ys + (y - ys) * e * e, -1];
     }
     const i = Math.min(rows - 1, Math.floor(e - 1));
     const u = Math.min(1, e - 1 - i);
     const [x0, y0] = stop(i);
     const [x1, y1] = stop(i + 1);
-    const lift = g * b.lift[i % b.lift.length] * (i === rows - 1 ? 0.6 : 1);
+    const lift = gy * b.lift[i % b.lift.length] * (i === rows - 1 ? 0.6 : 1);
     const s = Math.sqrt(2 * lift) + Math.sqrt(2 * lift + 2 * (y1 - y0)); // a ballistic arc that rises `lift` and reaches the next stop at u = 1
     return [x0 + (x1 - x0) * u, y0 - Math.sqrt(2 * lift) * s * u + 0.5 * s * s * u * u, i];
   }
@@ -237,7 +245,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
       paint();
       return;
     }
-    b.hop = HOP_MS * Math.sqrt(G.g / (G.w / 18.2)) * (0.95 + Math.random() * 0.1);
+    b.hop = HOP_MS * Math.sqrt(G.gy / (G.w / 18.2)) * (0.95 + Math.random() * 0.1); // a shorter fall between closer rows takes less time
     b.lean = (Math.random() - 0.5) * 0.3; // a little off the peg's middle, so two balls on one path do not hide each other
     b.lift = Array.from({ length: 5 }, () => 0.26 + Math.random() * 0.16);
     balls.push(b);

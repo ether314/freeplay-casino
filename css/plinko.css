@@ -59,8 +59,8 @@
   body .game.plinko > .plk-stage, body section.game.plinko > .hint { grid-column: 1 / -1; }
   .plk-stage { grid-template-columns: 216px minmax(0, 1fr); }
   .plk-board { order: 0; padding: 8px 48px 12px 8px; }
-  /* the whole stage fits one screen height once it is scrolled to */
-  .plk-pegs { width: min(100%, 520px, max(240px, calc(100vh - 64px))); }
+  /* the board takes the width it has, and js/games/plinko.js moves its rows closer so the whole stage fits one screen height once it is scrolled to */
+  .plk-pegs { --plk-wide: 1; width: min(100%, 520px); }
   .plk-panel { padding: 10px; gap: 8px; }
   .plk-pair { grid-template-columns: 1fr; gap: 8px; } /* one under the other: side by side, "Medium" was cut to "Mediu" in a 92 px select */
   .game.plinko .plk-stage .btn.plk-go { order: -1; height: 46px; min-height: 46px; margin: 0; }
