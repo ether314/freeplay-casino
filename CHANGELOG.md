@@ -7,6 +7,10 @@
 - **The lobby tile** shows the new board: white pegs on dark navy, red balls and the red-to-yellow row of buckets.
 - **Held sideways,** a phone shows the controls beside the board with Bet at the top, so the button stays on screen while the balls fall. The board is wide and low there, so the multipliers are large enough to read.
 
+## Art lane: the "Lobby" link on a sideways phone (2026-12-14)
+
+- On a phone held sideways, the "← Lobby" link at the top of a game was larger than the game's own title on most games. It is its normal size on every game now, and a full-size tap target on the games the page shrinks to fit.
+
 ## Art lane: Blackjack's table, rendered (owner's goal, 2026-12-14)
 
 - **A real-looking table.** Blackjack and Blackjack Boost now play on a rendered picture of a casino table seen from your seat: green baize with gold lettering, a padded leather rail, a walnut ledge, a tray of chips, a card shoe and the lounge's lights behind. The cards and chips are drawn over it in 3D, with soft shadows, so a card slides out of the shoe onto the cloth and your bet sits in the circle.

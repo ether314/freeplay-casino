@@ -70,10 +70,22 @@ function sweep(root) {
   }
 }
 
+// The "Lobby" back link keeps its size on a game the page has zoomed out. css/app.css zooms about fifty games to 0.7 or 0.65 on a short sideways
+// screen, and gave every game's link a zoom of 1.4 there to make up for it: on a game that is not zoomed (most of them, and the fifty again where
+// a later rule sets their zoom back to 1) the link was 22 px beside a 20 px title. The stylesheet reads --back-zoom now, and this sets it from
+// the zoom the game really has, when a game opens and after a resize.
+function fitBack() {
+  const game = document.querySelector('main.view > section.game');
+  if (!game) return;
+  const z = parseFloat(getComputedStyle(game).zoom) || 1;
+  game.style.setProperty('--back-zoom', z < 0.95 ? Math.min(1.6, 1 / z).toFixed(2) : '1');
+}
+
 export function startTheme() {
   sweep(document.body);
+  fitBack();
   let again = 0;
-  addEventListener('resize', () => { clearTimeout(again); again = setTimeout(() => document.querySelectorAll(KIT_BANDS).forEach(tintKit), 120); });
+  addEventListener('resize', () => { clearTimeout(again); again = setTimeout(() => { document.querySelectorAll(KIT_BANDS).forEach(tintKit); fitBack(); }, 120); });
   new MutationObserver((records) => {
     for (const r of records) {
       // a class change can take a part's background away (Blackjack's felt, once its 3D table has loaded), so a marked part is read again
@@ -84,6 +96,7 @@ export function startTheme() {
         continue;
       }
       if (!r.addedNodes.length) continue;
+      for (const n of r.addedNodes) if (n.nodeType === 1 && n.matches('section.game')) fitBack();
       const t = r.target;
       if (t.nodeType !== 1 || t.closest('[data-isle]')) continue;
       const host = t.matches(HOSTS);
