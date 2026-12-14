@@ -20,6 +20,7 @@
 //     a control with the stage sheet switched off must be seen by the frame check.
 //   - TILES: Cluster Pop's gems (c0 to c4) sit on their forged tiles (slotscenes/tile-forge-<n>.webp, 200) and the text glyph is hidden (the cells are aria-hidden).
 //   - PLATE: each reel cell (all but Cluster Pop, which has none) sits on its world's modeled plate (slotscenes/plate-<theme>.webp, 200), with no inset shadow over it.
+//   - SYMBOLS: each small slot's reel symbols are its world's own pictures (slotscenes/sym-<theme>-<name>.webp, loaded, 200), with a control that blocks the swap script and must see the flat ones.
 //   - LIT PLATE: the same plate with its channel lit (slotscenes/plate-<theme>-win.webp) is fetched with the page, and a cell that paid (`win-cell`) shows it instead of the plain one.
 // Exit 1 on any failure. About two minutes.
 const http = require('http');
@@ -241,6 +242,53 @@ server.listen(0, async () => {
     if (page.errs.length) fail(`clusterpop: page error ${page.errs[0]}`);
     await page.close();
     ok(`cluster pop: ${cells.length} gems on their forged tiles, glyphs hidden`);
+  }
+
+  // ---- symbols: each world draws the games' symbols in its own material (js/sym-skin.js, tools/assets/slot-syms.py) ----
+  const symProblems = (imgs, theme, hits) => {
+    const out = [];
+    if (imgs.length < 1) out.push('no symbol pictures after a spin');
+    for (const i of imgs) {
+      const want = `assets/slotscenes/sym-${theme}-${i.alt}.webp`;
+      if (i.src !== want) out.push(`${i.alt} is "${i.src}", expected ${want}`);
+      else if (!i.w) out.push(`${i.alt} did not load`);
+      else if (hits[`/${want}`] !== 200) out.push(`${i.alt} came back ${hits[`/${want}`]}`);
+    }
+    return out;
+  };
+  const readSyms = (page) => page.evaluate(() => [...document.querySelectorAll('.game img[alt]')].map((i) => ({ alt: i.getAttribute('alt'), src: i.getAttribute('src'), w: i.naturalWidth })));
+  // press Spin until the settled reels show a symbol: a spin can land on blank cells only (the pictures also come and go while the reels turn), and a click before
+  // the game is ready does nothing, so wait for each spin to settle, read, and spin again when nothing is drawn
+  const spinForSymbols = async (page) => {
+    let imgs = [];
+    for (let k = 0; k < 10 && !imgs.length; k++) {
+      await page.locator('.game button.btn-primary').first().click({ timeout: 4000 }).catch(() => {});
+      await page.waitForTimeout(2600);
+      imgs = await readSyms(page);
+    }
+    return imgs;
+  };
+  for (const [route, , , theme] of SMALL.filter((r) => r[3] !== 'forge')) {
+    const page = await open(route);
+    const imgs = await spinForSymbols(page);
+    for (const p of symProblems(imgs, theme, page.hits)) fail(`${route}: symbols: ${p}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`${route}: ${imgs.length} symbols drawn in the ${theme} world`);
+  }
+  {
+    // control: with the swap script blocked the symbols stay flat, and the same check must say so
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await ctx.route('**/js/sym-skin.js', (r) => r.abort());
+    const page = await ctx.newPage();
+    page.hits = {};
+    page.on('response', (r) => { page.hits[r.url().replace(/^https?:\/\/[^/]+/, '')] = r.status(); });
+    await page.goto(`http://localhost:${port}/#/triple`);
+    await page.waitForTimeout(1500);
+    const bad = symProblems(await spinForSymbols(page), 'vegas', page.hits);
+    if (bad.length < 1) fail('control: the symbols check found no problem with the swap blocked');
+    else ok(`control: ${bad.length} symbol problems seen with the swap blocked`);
+    await ctx.close();
   }
 
   // ---- win screen ----

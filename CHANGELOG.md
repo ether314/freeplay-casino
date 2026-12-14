@@ -4,6 +4,7 @@
 - **Every reel cell sits on a modeled plate of its world** (cream enamel in brass, violet glass in chrome with a neon line, ivory marble in gold, parchment in planks, navy glass in titanium, aqua glass in a pearl rim, porcelain in green enamel, pink lacquer in rose gold), 5 to 7 KB each. The symbols and the winning-cell glow are unchanged.
 - **Cluster Pop's gems are forged tiles**: five glazed enamel tiles in an iron rim, each with a cast-iron emblem (circle, triangle, square, diamond, star) in the game's own colors, instead of flat squares with a text glyph. The game and its rules are unchanged.
 - **A winning cell lights up from inside**: in the eight small slots whose cells sit on plates, the cell that paid swaps to a lit plate (a glowing channel inside the rim, rendered in Blender) instead of only getting a ring. The pay rules, timing and sound are unchanged.
+- **Each small slot's symbols are made of its own world's material**: the same cherry, bell, gold bars, seven, star and crown (and Lucky Five's grape, lemon and gem), now modeled in Blender and drawn as red enamel and brass, neon glass, ruby and gilt, glazed clay, titanium, coral and verdigris, jade, or pink porcelain. The pay rules and the symbols' names are unchanged.
 
 ## Art lane: new music for every mood, and a sound for every slot world (owner's request, 2026-12-14)
 
