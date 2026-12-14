@@ -367,3 +367,8 @@ body .game .dice-message.win:not(:where([data-isle] *)), body .game .dice-messag
 .modal .paytable.gem-paytable tbody tr:first-child td:last-child { color: #8a5200; }
 .modal:has(.paytable.gem-paytable.gem-boost) tbody tr:first-child { background: linear-gradient(90deg, rgba(255, 150, 80, 0.3), rgba(255, 150, 80, 0.08)); }
 .modal:has(.paytable.gem-paytable) h2, .modal:has(.paytable.gem-paytable.gem-boost) h2 { filter: none; animation: none; }
+
+/* ---- 10. Pack Rip's paytable: a light table in the white dialog, like the others (2026-12-14). js/theme.js leaves `.paytable.pr-paytable` unmarked,
+   so its text and tables take the light tokens; only the spread bars were drawn for a dark panel (a white track at 8%, which a white dialog hides). ---- */
+.modal .paytable.pr-paytable .pr-bar { background: rgba(42, 22, 80, 0.09); }
+.modal .paytable.pr-paytable .pr-bar i { background: linear-gradient(180deg, #ffd257, #f2a516); box-shadow: inset 0 0 0 1px rgba(138, 82, 0, 0.4); }

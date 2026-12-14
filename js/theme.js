@@ -14,7 +14,7 @@ const KIT = [
   '.game-head', '.bj-panel', '.hint', '.honest', '.muted', '.small', '.label', '.link', '.btn', '.back',
   '.chips', '.chip', '.bet-line', '.bet-amount', '.dice-message', '.ck-pays', '.pm-tools', '.pm-note',
   '.sr', '.sr-only', 'h1', 'h2', 'h3', '[hidden]', 'script', 'style', 'br', 'hr',
-  '.modal-actions', '.kit', '.numbers', '.setting', '[class="paytable"]', '.paytable.gem-paytable', 'p:not([class])', 'ul:not([class])', 'ol:not([class])', 'table:not([class])', 'label:not([class])',
+  '.modal-actions', '.kit', '.numbers', '.setting', '[class="paytable"]', '.paytable.gem-paytable', '.paytable.pr-paytable', 'p:not([class])', 'ul:not([class])', 'ol:not([class])', 'table:not([class])', 'label:not([class])',
 ].join(',');
 
 // Where marking happens: the direct children of these. Anything deeper belongs to an island or to the kit.
