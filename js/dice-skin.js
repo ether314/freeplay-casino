@@ -2,7 +2,7 @@
 //
 // The dice games draw their dice in the page in half a dozen ways: nine pips as children (Craps, Sic Bo: `.craps-die .pip.on`), a face picture
 // (`.ck-die.has-face[data-face]`: Two Dice, Chuck-a-Luck, Dice Duel, Big Die, Odd Die), a digit in a square (`.td-die`, `.rr-die`, `.dr-die`, `.dc-die`),
-// or a tile with the face in its class (`.dhd-die.f3`, `.cpn-die.f3`). This file watches the page and, for each of them, reads the value the way
+// a tile with the face in its class (`.dhd-die.f3`, `.cpn-die.f3`), or the digit of a roll card (Rolling Die: `.rdl-top`). This file watches the page and, for each of them, reads the value the way
 // that game says it, and marks the element (`data-ds`, `data-dv`, `data-dr`); css/diceskin.css then draws the rendered die from a sprite sheet
 // (tools/assets/casino-die.py, dice-sprites.py). The original content stays in the page, invisible, for screen readers and for the games that
 // read it back. Nothing in the games changes: a game that draws one of these dice is skinned without being listed anywhere else.
@@ -16,6 +16,7 @@ const FAMILIES = [
   ['.craps-die', 'red', (el) => Math.min(6, el.querySelectorAll('.pip.on').length)],
   ['.ck-die.has-face', 'ivory', (el) => num(el.getAttribute('data-face'))],
   ['.td-die, .rr-die, .dr-die, .dc-die', 'ivory', (el) => num(el.textContent)],
+  ['.rdl-top', 'red', (el) => num(el.textContent)],   // Rolling Die: the big digit of a roll card is the top face of that roll
   ['.dhd-die:not(.empty), .cpn-die:not(.empty)', 'ivory', (el) => { const m = /(?:^|\s)f([1-6])(?:\s|$)/.exec(el.className); return m ? +m[1] : 0; }],
 ];
 const SEL = FAMILIES.map((f) => f[0]).join(',');

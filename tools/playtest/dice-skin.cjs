@@ -7,6 +7,7 @@
 //   - REAL ROLLS: Craps and Sic Bo (nine pips as children), Two Dice and Chuck-a-Luck (a face picture) are rolled; every die the game shows is marked
 //     (`data-ds`, `data-dv` = the value the game itself shows, `data-dr`), paints the rendered sprite (it came back 200), keeps its box size, and keeps
 //     its original content in the page (the pips, the picture) for screen readers; Craps and Sic Bo dice are the red set, the others the ivory set.
+//   - ROLLING DIE (`rollingdie`, `rollingdieboost`): no die before the deal; after it six roll cards, each showing the red die whose top is the digit the game prints.
 //   - EVERY FAMILY: a die of each kind the games draw (`.craps-die`, `.ck-die.has-face`, `.td-die`, `.rr-die`, `.dr-die`, `.dc-die`, `.dhd-die`,
 //     `.cpn-die`) is put in the page the way its game does, and the skin reads its value; a die whose game then changes it (a digit, a class, a pip,
 //     a face) is read again; a die with no value yet (`?`, `empty`) shows the die in the air; a die the game redraws by replacing its whole style
@@ -80,6 +81,32 @@ server.listen(0, async () => {
     await page.close();
   }
   ok(`real rolls: ${REAL.length} routes`);
+
+  // ---- Rolling Die: the big digit of each roll card becomes the die ----
+  for (const route of ['rollingdie', 'rollingdieboost']) {
+    const page = await open(route, { w: 390, h: 844 });
+    const empty = await page.evaluate(() => [...document.querySelectorAll('.rdl-card.empty .rdl-top')].map((b) => ({ vis: getComputedStyle(b).visibility, ds: b.dataset.ds })));
+    if (empty.length !== 6 || empty.some((e) => e.vis !== 'hidden')) fail(`${route}: an unrolled card shows a die (${JSON.stringify(empty.slice(0, 2))})`);
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button.btn-primary')].find((x) => /deal/i.test(x.textContent) && !x.disabled); b && b.click(); });
+    await page.waitForTimeout(3600);
+    const cards = await page.evaluate(() => [...document.querySelectorAll('.rdl-card:not(.empty) .rdl-top')].map((b) => {
+      const cs = getComputedStyle(b); const r = b.getBoundingClientRect(); const card = b.closest('.rdl-card').getBoundingClientRect();
+      return { text: b.textContent, ds: b.dataset.ds, dv: b.dataset.dv, img: cs.backgroundImage, vis: cs.visibility, w: Math.round(r.width), cardW: Math.round(card.width) };
+    }));
+    if (cards.length !== 6) fail(`${route}: ${cards.length} rolled cards, expected 6`);
+    for (const c of cards) {
+      if (c.ds !== 'red') fail(`${route}: a roll card's die is "${c.ds}", expected red`);
+      if (c.dv !== c.text) fail(`${route}: a card says ${c.text} but its die shows ${c.dv}`);
+      if (!c.img.includes('casino-red-rest')) fail(`${route}: a roll card does not paint the red die (${c.img.slice(0, 60)})`);
+      if (c.vis !== 'visible') fail(`${route}: a rolled card's die is hidden`);
+      if (c.w < c.cardW) fail(`${route}: the die (${c.w}px) is narrower than its card (${c.cardW}px)`);
+    }
+    if (page.hits['/assets/dice/casino-red-rest.webp'] !== 200) fail(`${route}: casino-red-rest.webp came back ${page.hits['/assets/dice/casino-red-rest.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    console.log(`     ${route}: tops ${cards.map((c) => c.dv).join(',')}`);
+    await page.close();
+  }
+  ok('rolling die: six roll cards show the die, none before the deal');
 
   // ---- every family, and the games changing a die ----
   {

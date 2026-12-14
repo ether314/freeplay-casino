@@ -30,7 +30,7 @@ const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
 // the stages the games draw on, each with the sheet that dresses it: the table felt and the card rows (css/feltskin.css), and the small slots'
 // reel boxes (css/slotskin.css), and every slot page's win screen (css/slotwin.css). A sheet loads once, when the first of its stages appears.
 // Dice are dressed by a script of their own (js/dice-skin.js), started once when the first die is drawn.
-const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die';
+const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top';
 let diceStarted = false;
 const STAGES = [
   ['.felt, .hl-row', 'css/feltskin.css'],

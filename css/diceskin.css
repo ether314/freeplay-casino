@@ -58,3 +58,11 @@ html body [data-ds].scoring { filter: drop-shadow(0 0 10px rgba(242, 199, 92, 0.
     87.5%, 100% { background-position: 100% 0; }
   }
 }
+
+/* Rolling Die: each roll card holds a label, an arrow for the way the die rolled, and the top face as a big digit; the digit becomes the die itself
+   (red on the cream card), a little wider than the card's content so the die fills it, with the arrow as a round badge on its corner. A card that
+   has not been rolled yet (`.empty`) shows no die. */
+html body .rdl-card:not(.empty) { position: relative; }
+html body .rdl-top[data-ds] { flex: none; width: 128%; aspect-ratio: 1; margin: -9% 0 -13%; position: relative; z-index: 1; pointer-events: none; }
+html body .rdl-card.empty .rdl-top[data-ds] { visibility: hidden; }
+html body .rdl-card:not(.empty) .rdl-dir { position: absolute; z-index: 2; right: 2px; top: 15px; width: 17px; height: 17px; display: grid; place-items: center; font-size: 14px; border-radius: 50%; background: rgba(255, 253, 246, 0.92); box-shadow: 0 0 0 1px rgba(27, 18, 48, 0.18); }
