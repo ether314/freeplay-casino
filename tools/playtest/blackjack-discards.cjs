@@ -11,8 +11,10 @@
 //   once the second hand is dealt: the stage carries data-discards="6", the pile is drawn there and it is red; it is still there at the result;
 //   once the third hand is dealt: data-discards="4" (the second hand's four cards, not ten).
 // The same with reduced motion (the cards go straight to the pile), and on a phone, where the holder is at the stage's left edge.
+// At each size, and at three more (a short desktop window, a small phone, a sideways phone), the dealer's label must not lie over the pile: the
+// pile's pixels inside the label's box are counted on the scene's canvas.
 //
-// Usage: node tools/playtest/blackjack-discards.cjs [--shots DIR]      (about 70 seconds; exit 1 on a problem)
+// Usage: node tools/playtest/blackjack-discards.cjs [--shots DIR]      (about two minutes; exit 1 on a problem)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -33,7 +35,12 @@ const CASES = [
   { name: 'desktop', w: 1280, h: 900, dpr: 1, min: 0.6 },
   { name: 'desktop with reduced motion', w: 1280, h: 900, dpr: 1, min: 0.6, reduced: true },
   { name: 'phone', w: 390, h: 844, dpr: 2, min: 0.6 },
+  // two hands each: the pile and the dealer's label at the other stage sizes
+  { name: 'short desktop window', w: 1280, h: 620, dpr: 1, min: 0.6, hands: 2 },
+  { name: 'small phone', w: 320, h: 568, dpr: 2, min: 0.6, hands: 2 },
+  { name: 'sideways phone', w: 844, h: 390, dpr: 2, min: 0.6, hands: 2 },
 ];
+const UNDER_MAX = 4; // CSS pixels of the pile under the dealer's label (it was 1,600 on a desktop with the word in the label)
 const EMPTY_MAX = 0.02; // percent of the stage: nothing is drawn beside the dealer's hand
 const RED_MIN = 40; // a card back's red over its green, in levels (a face is cream: under 10)
 const RESULT = /win|lose|push|bust|blackjack/i;
@@ -72,7 +79,21 @@ server.listen(0, '127.0.0.1', async () => {
         const d = g.getImageData(0, 0, Math.max(1, Math.round(W * share)), H).data;
         let n = 0; let r = 0; let gr = 0;
         for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { n++; r += d[i]; gr += d[i + 1]; }
-        return { cover: (100 * n) / (W * H), red: n ? (r - gr) / n : 0, discards: felt.querySelector('.bj3d').dataset.discards || '', share };
+        // the pile under the dealer's label: the scene's canvas at one pixel per CSS pixel, counted inside the label's box
+        const box = felt.getBoundingClientRect();
+        const lab = felt.querySelector('.hand-dealer .hand-label');
+        const l = lab.getBoundingClientRect();
+        let under = 0;
+        if (getComputedStyle(lab).visibility !== 'hidden' && l.width > 0) {
+          const full = document.createElement('canvas');
+          full.width = Math.round(box.width); full.height = Math.round(box.height);
+          const fg = full.getContext('2d', { willReadFrequently: true });
+          fg.drawImage(gl, 0, 0, full.width, full.height);
+          const x0 = Math.max(0, Math.floor(l.left - box.left)); const y0 = Math.max(0, Math.floor(l.top - box.top));
+          const p = fg.getImageData(x0, y0, Math.max(1, Math.ceil(l.width)), Math.max(1, Math.ceil(l.height))).data;
+          for (let i = 3; i < p.length; i += 4) if (p[i] > 200) under++;
+        }
+        return { cover: (100 * n) / (W * H), red: n ? (r - gr) / n : 0, discards: felt.querySelector('.bj3d').dataset.discards || '', share, under, label: lab.textContent.trim(), labelW: Math.round(l.width), stageW: Math.round(box.width) };
       });
       const hand = async (force, stand) => {
         await page.evaluate((v) => { window.__force = v; }, force);
@@ -121,12 +142,21 @@ server.listen(0, '127.0.0.1', async () => {
         if (!(m.cover >= c.min)) fail(`${when} the holder read ${m.cover.toFixed(2)}% of the stage (expected ${c.min}% or more: the pile)`);
         if (!(m.red >= RED_MIN)) fail(`${when} the pile's red over green was ${m.red.toFixed(0)} levels (expected ${RED_MIN} or more: face down)`);
       }
+      for (const [when, m] of [['once the second hand was dealt', two.dealt], ['at the second hand\'s result', two.after]]) {
+        if (m.under > UNDER_MAX) fail(`${when} the dealer's label ("${m.label}", ${m.labelW} px wide on a ${m.stageW} px stage) lay over ${m.under} px of the pile (expected ${UNDER_MAX} or fewer)`);
+      }
+      if (c.hands === 2) {
+        if (errs.length) fail('page error: ' + errs[0]);
+        console.log(`${c.name} (${two.dealt.stageW} px stage): hand two dealt: data-discards ${two.dealt.discards}, ${two.dealt.cover.toFixed(2)}% drawn, red over green ${two.dealt.red.toFixed(0)}; under the dealer's label (${two.dealt.labelW} px wide): ${two.dealt.under} px of the pile, ${two.after.under} at the result`);
+        await context.close();
+        continue;
+      }
       const three = await hand(619, true);
       if (three.dealt.discards !== '4') fail(`once the third hand was dealt data-discards was "${three.dealt.discards}" (the second hand had four cards, and the pile holds one hand)`);
       if (!(three.dealt.cover >= c.min)) fail(`once the third hand was dealt the holder read ${three.dealt.cover.toFixed(2)}% of the stage`);
       if (three.dealt.cover > two.dealt.cover * 1.25) fail(`the pile grew: ${two.dealt.cover.toFixed(2)}% of the stage with six cards, ${three.dealt.cover.toFixed(2)}% with four`);
       if (errs.length) fail('page error: ' + errs[0]);
-      console.log(`${c.name}: left of the dealer's hand (${(two.dealt.share * 100).toFixed(0)}% of the stage's width): ${start.cover.toFixed(2)}% drawn before, ${one.after.cover.toFixed(2)}% after hand one; hand two dealt: data-discards ${two.dealt.discards}, ${two.dealt.cover.toFixed(2)}% drawn, red over green ${two.dealt.red.toFixed(0)}; at its result ${two.after.cover.toFixed(2)}%; hand three dealt: data-discards ${three.dealt.discards}, ${three.dealt.cover.toFixed(2)}%`);
+      console.log(`${c.name}: left of the dealer's hand (${(two.dealt.share * 100).toFixed(0)}% of the stage's width): ${start.cover.toFixed(2)}% drawn before, ${one.after.cover.toFixed(2)}% after hand one; hand two dealt: data-discards ${two.dealt.discards}, ${two.dealt.cover.toFixed(2)}% drawn, red over green ${two.dealt.red.toFixed(0)}; at its result ${two.after.cover.toFixed(2)}%; hand three dealt: data-discards ${three.dealt.discards}, ${three.dealt.cover.toFixed(2)}%; under the dealer's label (${two.dealt.labelW} px wide): ${two.dealt.under} px of the pile`);
     } catch (e) {
       fail(String(e.message || e).split('\n')[0]);
     }
@@ -135,5 +165,5 @@ server.listen(0, '127.0.0.1', async () => {
   await browser.close();
   server.close();
   if (fails.length) { console.log('BLACKJACK DISCARDS: ' + fails.length + ' problem(s)\n  ' + fails.join('\n  ')); process.exit(1); }
-  console.log('BLACKJACK DISCARDS: clean (' + CASES.length + ' stages, three hands each)');
+  console.log('BLACKJACK DISCARDS: clean (' + CASES.length + ' stages)');
 });

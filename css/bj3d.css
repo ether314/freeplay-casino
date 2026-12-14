@@ -94,4 +94,21 @@ body .felt.is3d { display: block; padding: 0; border: 0; background: none; width
   .felt.is3d .hand .hand-label { font-size: 0; letter-spacing: 0; padding: 3px 4px; }
   .felt.is3d .hand-label .total { margin-left: 0; font-size: 13px; letter-spacing: 0.06em; }
 }
+/* The dealer's label is the total alone, a pill beside the first card, at every size. With its word ("Dealer 10") it lay over the discard holder: half
+   the pile of discards on a desktop and most of it on a phone (2026-12-14). The word stays in the page for a screen reader, and the player's label
+   keeps "You". The pill's size follows the bands above (--bj-pill); before the first deal there is no total, so there is no pill. */
+.felt.is3d .hand.hand-dealer .hand-label { font-size: 0; letter-spacing: 0; padding: 3px 4px; }
+.felt.is3d .hand.hand-dealer .hand-label .total { margin-left: 0; padding: 0 8px; font-size: var(--bj-pill, 16px); letter-spacing: 0.06em; }
+.felt.is3d .hand.hand-dealer .hand-label:has(.total:empty) { visibility: hidden; }
+/* the pill ends at the hand's pin on a phone too: the 104 px the dealer's box kept there was for the word */
+.felt.is3d .hand.hand-dealer { width: calc(var(--bj-dealer-x, 36%) - 4px); }
+@media (max-width: 760px) { .felt.is3d { --bj-pill: 14px; } }
+/* the narrowest phones: 51 px lie between the pile and the first card on a 288 px stage, so the pill is tighter (it lay over 19 px of the pile's corner) */
+@media (max-width: 360px) and (orientation: portrait) {
+  .felt.is3d { --bj-pill: 13px; }
+  .felt.is3d .hand.hand-dealer .hand-label { padding: 2px; }
+  .felt.is3d .hand.hand-dealer .hand-label .total { padding: 0 4px; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 960px) { .felt.is3d { --bj-pill: 14px; } }
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) { .felt.is3d { --bj-pill: 13px; } }
 @media (prefers-reduced-motion: reduce) { .felt.is3d .hand { transition: none; } }

@@ -27,6 +27,7 @@
 - **A natural catches the light.** When you are dealt a blackjack, a sheen sweeps across your two cards and a warm light blooms on the felt around them. With reduced motion on, it does not play.
 - The discard holder at the dealer's right is clear red acrylic, with the felt showing through its walls; it used to look like a solid black box.
 - **The discards go in the holder.** When you deal the next hand, the last hand's cards turn face down and land in a small pile in the discard holder; they used to fade out in the air. The pile is only ever the last hand's cards, because every hand is dealt from a fresh shoe.
+- The dealer's total is a small gold number beside the dealer's cards, without the word "Dealer", so it no longer covers the discard holder.
 
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
 
