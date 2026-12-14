@@ -1,3 +1,7 @@
+## Art lane: modeled frames for the nine small slots (owner's goal, 2026-12-14)
+
+- **Each slot world has a frame that is an object, not a gradient.** Triple Seven is a red enamel marquee with glass bulbs that chase, Nudge Reels a black rail with neon tubes, Wild Triple a gilded molding with rubies, Bell Bonus iron-bound planks with hammered brass corners, Star Double a titanium orbit with a glowing line and corner stars, Two Reel a hemp rope with starfish, Lucky Five green enamel with gold clovers, Cherry Scatter bamboo with blossoms and Cluster Pop riveted iron with a molten channel. They are modeled and rendered in Blender and drawn round the reels as a nine-slice picture, so they follow each stage's rounded corners at any width and shrink to a third of their size on a phone held sideways. Each is 14 to 24 KB and loads only on its own slot. The status line, reels and symbols are unchanged.
+
 ## Art lane: new music for every mood, and a sound for every slot world (owner's request, 2026-12-14)
 
 - **The music follows what happens.** A big win starts a party loop, a jackpot a parade (with a fanfare), three wins in a row an "On Fire" groove, a long losing run a quiet late-night loop, a large stake a high-stakes loop, a bonus round a fast free-spins loop and a tense moment a slow wire. Each ends by itself and the screen's own music comes back.

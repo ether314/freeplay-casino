@@ -15,7 +15,10 @@
 //     gem, vault and girls), the amount sits on a plaque, the rendered ornaments over the word load, the nine small slots' win screens carry
 //     their game's scene, and the twelve worlds' words, plaques and ornaments are pairwise different. On Dice, which is no slot, the same banner is untouched.
 //   - NEGATIVE: Dice does not load the slot sheets, Plinko loads none of the three, Gumdrop Falls does not load the win-screen sheet.
-// Exit 1 on any failure. About a minute and a half.
+//   - FRAME: each small slot's stage wears the modeled frame of its world (slotscenes/frame-<theme>.webp, a nine-slice border: slice 120, 40 px wide, round),
+//     the picture loads, the band sits 5 px over the stage's padding; Triple Seven's bulbs chase between two pictures and stand still with reduced motion;
+//     a control with the stage sheet switched off must be seen by the frame check.
+// Exit 1 on any failure. About two minutes.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -45,6 +48,20 @@ const WIN_SCREEN = [
   ['lucky5', 'emerald'], ['cherryscatter', 'blossom'], ['clusterpop', 'forge'], ['tripleboost', 'vegas'],
   ['slots', 'gem'], ['gem3d', 'gem'], ['gemhd', 'gem'], ['vaultrush', 'vault'], ['vaultboost', 'vault'], ['girls', 'girls'],
 ];
+// The frame: a modeled nine-slice picture on the stage's ::after (tools/assets/slot-frames.py), 40 px corners cut from a 360 px square (slice 120), a 40 px
+// tile of edge repeated (`round`), a band --ring-b thick that sits 5 px over the stage's padding, so the box's top is 5 - band.
+function frameProblems(r, theme) {
+  const out = [];
+  // the marquee runs between two pictures, so which one the page shows depends on the moment
+  if (!new RegExp(`slotscenes/frame-${theme}(-b)?\\.webp`).test(r.ring || '')) out.push(`the frame is not the ${theme} picture (${(r.ring || 'none').slice(0, 70)})`);
+  if (r.ringW !== '40px') out.push(`the frame's border width is ${r.ringW}, expected 40px`);
+  if (!/^120( 120){0,3}$/.test(r.ringSlice || '')) out.push(`the frame's slice is ${r.ringSlice}, expected 120`);
+  if (!(r.ringRepeat || '').startsWith('round')) out.push(`the frame's edge repeats "${r.ringRepeat}", expected round`);
+  const band = parseFloat(r.band);
+  if (!(band >= 8 && band <= 20)) out.push(`the band width is ${r.band}`);
+  else if (Math.abs(parseFloat(r.top) - (5 - band)) > 0.01) out.push(`the frame sits at ${r.top}, expected ${5 - band}px`);
+  return out;
+}
 const failures = [];
 const fail = (m) => { failures.push(m); console.log('FAIL ' + m); };
 const ok = (m) => console.log('ok   ' + m);
@@ -104,7 +121,7 @@ server.listen(0, async () => {
       const ks = k && getComputedStyle(k);
       return {
         theme: getComputedStyle(el.closest('.game')).getPropertyValue('--sk-theme').trim(),
-        img: s.backgroundImage, after: a.content, ring: a.backgroundImage, fx: f.backgroundImage, radius: s.borderTopLeftRadius,
+        img: s.backgroundImage, after: a.content, ring: a.borderImageSource, ringW: a.borderImageWidth, ringSlice: a.borderImageSlice, ringRepeat: a.borderImageRepeat, top: a.top, band: getComputedStyle(el.closest('.game')).getPropertyValue('--ring-b').trim(), fx: f.backgroundImage, radius: s.borderTopLeftRadius,
         cell: ks ? ks.boxShadow + '|' + ks.backgroundImage + '|' + ks.borderTopColor : null,
         pill: msg ? getComputedStyle(msg).borderTopColor + '|' + getComputedStyle(msg).boxShadow : null,
       };
@@ -117,6 +134,8 @@ server.listen(0, async () => {
       if (!r.img.includes(`slotscenes/${theme}-1000.webp`)) fail(`${route}: ${box} does not paint its rendered scene (${r.img.slice(0, 90)})`);
       if (r.after === 'none' || r.after === 'normal' || !r.ring || r.ring === 'none') fail(`${route}: ${box} has no frame (${r.after}, ${(r.ring || '').slice(0, 60)})`);
       if (r.ring.includes('rgb(255, 79, 163) 0px, rgb(255, 79, 163) 10px')) fail(`${route}: ${box} still has the candy-cane frame`);
+      for (const p of frameProblems(r, theme)) fail(`${route}: ${p}`);
+      if (page.hits[`/assets/slotscenes/frame-${theme}.webp`] !== 200) fail(`${route}: the frame picture came back ${page.hits[`/assets/slotscenes/frame-${theme}.webp`]}`);
       if (r.fx === 'none') fail(`${route}: ${box} has no light effect`);
       if (cell && (r.cell || '').includes('rgb(194, 48, 124)')) fail(`${route}: ${cell} still has the candy plum lip`);
       prints[route] = [r.img, r.ring, r.fx, r.cell, r.pill, r.radius].join('##');
@@ -152,6 +171,37 @@ server.listen(0, async () => {
     if (prints.tripleboost !== prints.triple) fail('tripleboost does not look like triple');
   }
   ok(`slot stage: ${SMALL.length} routes checked (the 320 px width of each, a win, and that the nine differ)`);
+
+  // ---- the marquee chase and the frame control ----
+  {
+    const seenSources = async (page) => {
+      const seen = new Set();
+      for (let i = 0; i < 26; i++) {
+        seen.add(await page.evaluate(() => getComputedStyle(document.querySelector('.tr-reels'), '::after').borderImageSource.replace(/^url\("?|"?\)$/g, '').replace(/^.*\//, '')));
+        await page.waitForTimeout(100);
+      }
+      return [...seen];
+    };
+    const page = await open('triple');
+    const moving = await seenSources(page);
+    if (!(moving.includes('frame-vegas.webp') && moving.includes('frame-vegas-b.webp'))) fail(`triple: the bulbs do not chase (saw ${moving.join(', ')})`);
+    if (page.hits['/assets/slotscenes/frame-vegas-b.webp'] !== 200) fail(`triple: the second marquee picture came back ${page.hits['/assets/slotscenes/frame-vegas-b.webp']}`);
+    // control: with the stage sheet off, the frame check must see it
+    const bare = await page.evaluate(() => {
+      document.querySelector('link[rel="stylesheet"][href="css/slotskin.css"]').disabled = true;
+      const a = getComputedStyle(document.querySelector('.tr-reels'), '::after');
+      return { ring: a.borderImageSource, ringW: a.borderImageWidth, ringSlice: a.borderImageSlice, ringRepeat: a.borderImageRepeat, top: a.top, band: '' };
+    });
+    if (frameProblems(bare, 'vegas').length < 3) fail('control: the frame check does not notice that the stage sheet is off');
+    await page.close();
+    const still = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    await still.goto(`http://localhost:${port}/#/triple`);
+    await still.waitForTimeout(1800);
+    const quiet = await seenSources(still);
+    if (quiet.length !== 1 || quiet[0] !== 'frame-vegas.webp') fail(`triple, reduced motion: the frame moves (saw ${quiet.join(', ')})`);
+    await still.close();
+    ok(`marquee: the bulbs chase between two pictures (${moving.length} seen), stand still with reduced motion, and the control sees a bare stage`);
+  }
 
   // ---- win screen ----
   async function banner(page) {

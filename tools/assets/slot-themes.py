@@ -34,11 +34,11 @@ T = [
         key="vegas", games=["triple", "tripleboost"], font="'Lilita One', sans-serif",
         st_bg="radial-gradient(ellipse 80% 90% at 50% 0%, #7a1019 0%, #3a060c 62%, #1a0306 100%), repeating-linear-gradient(90deg, rgba(255,210,80,.07) 0 2px, transparent 2px 14px)",
         st_r="14px", st_inset="inset 0 0 0 3px #ffd23f, inset 0 0 0 5px #5a0a10, inset 0 14px 26px rgba(0,0,0,.5)", st_drop="0 18px 30px -12px rgba(60,0,10,.6)",
-        ring_w=12, ring="radial-gradient(circle at 50% 50%, #fffbe0 0 2.4px, #ffcf3a 3px 4.6px, rgba(255,150,0,0) 7px) 0 0 / 17px 17px, linear-gradient(180deg, #8a0f18, #3a0408)",
-        ring_filter="drop-shadow(0 0 7px rgba(255,190,40,.75))", ring_anim="sk-bulbs 0.9s steps(1) infinite",
+        ring_b=18,
+        ring_filter="drop-shadow(0 0 6px rgba(255,170,40,.55))", ring_anim="sk-bulbs 0.9s steps(1) infinite",
         cell_bg="linear-gradient(180deg,#fff8e6,#f6e3b4)", cell_bd="#d4a017",
         cell_sh="0 4px 0 #7a1010, 0 10px 12px rgba(0,0,0,.5), inset 0 3px 6px #fff, inset 0 -6px 10px rgba(212,160,23,.32)",
-        fx="radial-gradient(ellipse 50% 40% at 50% 0%, rgba(255,230,150,.28), transparent 70%)", fx_anim="sk-flicker 4.2s ease-in-out infinite",
+        fx="radial-gradient(ellipse 50% 40% at 50% 0%, rgba(255,230,150,.28), transparent 70%), url('../assets/slotscenes/frame-vegas-b.webp') 0 0 / 1px 1px no-repeat", fx_anim="sk-flicker 4.2s ease-in-out infinite",
         msg_bd="#ffd23f", msg_sh="#8a0f18", win_glow="#ffcf3a",
         w_bg="radial-gradient(circle at 50% 50%, rgba(130,12,22,.55), rgba(22,0,4,.95))", w_ray="rgba(255,206,90,.5)", w_glow="rgba(255,90,60,.6)",
         w_word="linear-gradient(180deg,#fff6b0,#ffd23f 40%,#ff9a1a 70%,#d1281e)", w_edge="#5a0a0a", w_drop="#2a0000", w_halo="rgba(255,70,40,.8)",
@@ -47,7 +47,7 @@ T = [
         key="neon", games=["nudge", "nudgeboost"], font="'Lilita One', sans-serif",
         st_bg="radial-gradient(circle at 50% 46%, #ffd23f 0 11%, #ff2bd6 12% 19%, rgba(255,43,214,0) 20%), linear-gradient(180deg, #0b0630 0 47%, #3a0a6a 47.5%, #14052e 100%), repeating-linear-gradient(90deg, rgba(0,240,255,.35) 0 1px, transparent 1px 26px)",
         st_r="18px", st_inset="inset 0 0 0 2px #00f0ff, inset 0 0 22px rgba(0,240,255,.35), inset 0 0 60px rgba(255,43,214,.22)", st_drop="0 0 34px -4px rgba(0,240,255,.55)",
-        ring_w=6, ring="linear-gradient(90deg, #00f0ff, #ff2bd6 50%, #00f0ff)",
+        ring_b=10,
         ring_filter="drop-shadow(0 0 7px rgba(0,240,255,.9)) drop-shadow(0 0 14px rgba(255,43,214,.7))", ring_anim="sk-neon 3.2s ease-in-out infinite",
         cell_bg="linear-gradient(180deg,#241660,#0b0728)", cell_bd="#00f0ff",
         cell_sh="0 0 0 1px #ff2bd6, 0 0 14px rgba(0,240,255,.8), inset 0 0 16px rgba(255,43,214,.4)",
@@ -60,7 +60,7 @@ T = [
         key="royal", games=["wildtriple", "wildtripleboost"], font="'Cinzel', serif",
         st_bg="linear-gradient(45deg, rgba(255,210,90,.12) 25%, transparent 25% 75%, rgba(255,210,90,.12) 75%) 0 0 / 26px 26px, linear-gradient(45deg, rgba(255,210,90,.12) 25%, transparent 25% 75%, rgba(255,210,90,.12) 75%) 13px 13px / 26px 26px, radial-gradient(ellipse at 50% 30%, #8a1838, #3a0620 75%)",
         st_r="8px", st_inset="inset 0 0 0 3px #f6d36b, inset 0 0 0 5px #5a1020, inset 0 12px 24px rgba(0,0,0,.45)", st_drop="0 18px 30px -12px rgba(50,0,24,.6)",
-        ring_w=11, ring="linear-gradient(135deg, #fff2b0, #d4a017 28%, #8a5a00 50%, #f6d36b 74%, #b8860b), repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 7px)",
+        ring_b=18,
         ring_filter="drop-shadow(0 2px 0 rgba(60,20,0,.6)) drop-shadow(0 0 6px rgba(255,210,90,.55))", ring_anim="sk-sheen 6s ease-in-out infinite",
         cell_bg="linear-gradient(180deg,#fff9e6,#ecd9a8)", cell_bd="#c79a1a",
         cell_sh="0 4px 0 #4a0a22, 0 9px 12px rgba(0,0,0,.5), inset 0 3px 5px #fff, inset 0 0 0 2px rgba(199,154,26,.5)",
@@ -73,7 +73,7 @@ T = [
         key="saloon", games=["bellbonus", "bellbonusboost"], font="'Cinzel', serif",
         st_bg="repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 2px, transparent 2px 6px), repeating-linear-gradient(90deg, #6e4624 0 34px, #3f2711 34px 36px, #7d5129 36px 70px, #3f2711 70px 72px)",
         st_r="6px", st_inset="inset 0 0 0 3px #e6c36a, inset 0 0 0 5px #3a2410, inset 0 12px 22px rgba(0,0,0,.5)", st_drop="0 18px 28px -12px rgba(30,14,0,.65)",
-        ring_w=12, ring="radial-gradient(circle at 50% 50%, #2e1c08 0 2.2px, #fff0b8 2.8px 3.8px, transparent 4.4px) 0 0 / 26px 26px, linear-gradient(180deg, #f3d58a, #b0842c 45%, #6a4a14 55%, #d9b45a)",
+        ring_b=18,
         ring_filter="drop-shadow(0 2px 0 rgba(40,20,0,.65))", ring_anim="none",
         cell_bg="linear-gradient(180deg,#f9ecce,#d9bf8d)", cell_bd="#8a5a1a",
         cell_sh="0 4px 0 #3a2410, 0 9px 12px rgba(0,0,0,.55), inset 0 2px 4px #fff7e0, inset 0 -6px 10px rgba(122,78,26,.38)",
@@ -86,7 +86,7 @@ T = [
         key="cosmos", games=["stardouble", "stardoubleboost"], font="'Lilita One', sans-serif",
         st_bg=SPACE_STARS + ", radial-gradient(circle at 18% 28%, rgba(140,70,220,.55), transparent 42%), radial-gradient(circle at 84% 72%, rgba(40,130,230,.5), transparent 46%), #04061a",
         st_r="24px", st_inset="inset 0 0 0 2px rgba(154,209,255,.85), inset 0 0 30px rgba(110,130,255,.3)", st_drop="0 0 36px -6px rgba(110,140,255,.55)",
-        ring_w=7, ring="conic-gradient(from 0deg, #cfe6ff, #3a4aa0, #9ad1ff, #6a5acd, #cfe6ff, #3a4aa0, #cfe6ff)",
+        ring_b=14,
         ring_filter="drop-shadow(0 0 8px rgba(120,170,255,.8))", ring_anim="sk-orbit 14s linear infinite",
         cell_bg="linear-gradient(180deg,#1c2660,#080c2a)", cell_bd="#9ad1ff",
         cell_sh="0 0 0 1px #3a4aa0, 0 0 14px rgba(120,190,255,.55), inset 0 0 14px rgba(120,160,255,.32)",
@@ -99,8 +99,8 @@ T = [
         key="deepsea", games=["tworeel", "tworeelboost"], font="'Lilita One', sans-serif",
         st_bg="repeating-conic-gradient(from 80deg at 50% -25%, rgba(255,255,255,.17) 0 4deg, transparent 4deg 13deg), radial-gradient(ellipse 70% 40% at 50% 112%, #f2dfa0 0 60%, transparent 62%), linear-gradient(180deg, #8ff0ee 0%, #19a3b8 34%, #0a4a7c 74%, #052a4c)",
         st_r="22px", st_inset="inset 0 0 0 3px rgba(255,255,255,.9), inset 0 0 0 6px #1fb3c4, inset 0 12px 24px rgba(0,40,80,.4)", st_drop="0 18px 30px -12px rgba(0,50,90,.6)",
-        ring_w=9, ring="repeating-linear-gradient(90deg, #ffffff 0 7px, #7fe0e0 7px 14px, #1fb3c4 14px 21px, #7fe0e0 21px 28px)",
-        ring_filter="drop-shadow(0 2px 0 rgba(0,60,90,.5))", ring_anim="sk-tide 5s linear infinite",
+        ring_b=18,
+        ring_filter="drop-shadow(0 2px 0 rgba(0,60,90,.5))", ring_anim="none",
         cell_bg="linear-gradient(180deg,#f6fffe,#c0f0ee)", cell_bd="#ffffff",
         cell_sh="0 4px 0 #0b6a7a, 0 9px 12px rgba(0,40,70,.5), inset 0 3px 6px #fff, inset 0 -8px 12px rgba(40,190,200,.38)",
         fx="radial-gradient(circle at 12% 88%, rgba(255,255,255,.75) 0 3px, transparent 4px) 0 0 / 70px 90px, radial-gradient(circle at 60% 60%, rgba(255,255,255,.6) 0 2px, transparent 3px) 0 0 / 53px 71px, radial-gradient(circle at 85% 30%, rgba(255,255,255,.7) 0 4px, transparent 5px) 0 0 / 97px 120px",
@@ -112,7 +112,7 @@ T = [
         key="emerald", games=["lucky5", "lucky5boost"], font="'Lilita One', sans-serif",
         st_bg="radial-gradient(circle at 50% 175%, transparent 60%, #e53935 60% 62.2%, #fb8c00 62.2% 64.4%, #fdd835 64.4% 66.6%, #43a047 66.6% 68.8%, #1e88e5 68.8% 71%, #8e24aa 71% 73.2%, transparent 73.2%), radial-gradient(ellipse 62% 42% at 18% 112%, #2f9d4a 0 98%, transparent 100%), radial-gradient(ellipse 70% 46% at 84% 118%, #1f7d38 0 98%, transparent 100%), linear-gradient(180deg, #b6e6ff, #fff6cf)",
         st_r="20px", st_inset="inset 0 0 0 3px #f2c230, inset 0 0 0 5px #13582a, inset 0 10px 22px rgba(0,60,20,.3)", st_drop="0 18px 30px -12px rgba(0,60,20,.55)",
-        ring_w=10, ring="repeating-linear-gradient(135deg, #1e7a3a 0 6px, #f2c94c 6px 12px, #2fa352 12px 18px, #f2c94c 18px 24px)",
+        ring_b=16,
         ring_filter="drop-shadow(0 2px 0 rgba(0,50,20,.55))", ring_anim="none",
         cell_bg="linear-gradient(180deg,#fffdf0,#e6f3cf)", cell_bd="#e0b030",
         cell_sh="0 4px 0 #13582a, 0 9px 12px rgba(0,50,20,.5), inset 0 3px 5px #fff, inset 0 -7px 10px rgba(60,160,80,.3)",
@@ -125,7 +125,7 @@ T = [
         key="blossom", games=["cherryscatter", "cherryscatterboost"], font="'Cinzel', serif",
         st_bg="radial-gradient(circle at 80% 28%, #fffaf0 0 8%, rgba(255,250,240,0) 9%), radial-gradient(circle at 14% 30%, #fff 0 2.4px, transparent 3.2px) 0 0 / 58px 66px, radial-gradient(circle at 66% 72%, #ffe3ec 0 2.6px, transparent 3.4px) 0 0 / 74px 70px, radial-gradient(circle at 36% 12%, #fff 0 2px, transparent 3px) 0 0 / 91px 83px, linear-gradient(180deg, #ffd9e5, #ff9fbc 55%, #9c4a8a)",
         st_r="12px", st_inset="inset 0 0 0 3px #fff2d0, inset 0 0 0 5px #8c0e14, inset 0 10px 22px rgba(90,0,30,.3)", st_drop="0 18px 30px -12px rgba(90,0,40,.55)",
-        ring_w=10, ring="linear-gradient(180deg, #ef3a3a, #b0141c 50%, #6a0a10)",
+        ring_b=16,
         ring_filter="drop-shadow(0 2px 0 rgba(60,0,10,.6))", ring_anim="none",
         cell_bg="linear-gradient(180deg,#fffdfb,#fde3ea)", cell_bd="#c8161d",
         cell_sh="0 4px 0 #6a0a10, 0 9px 12px rgba(60,0,20,.5), inset 0 3px 5px #fff, inset 0 0 0 2px rgba(200,22,29,.18)",
@@ -138,7 +138,7 @@ T = [
         key="forge", games=["clusterpop", "clusterpopboost"], font="'Lilita One', sans-serif", st_dim="rgba(14,4,2,.62)",
         st_bg="repeating-linear-gradient(62deg, transparent 0 22px, rgba(255,106,0,.55) 22px 24px, transparent 24px 52px), radial-gradient(ellipse at 50% 125%, #ff5a00 0, #b01500 26%, #2a0a06 62%, #0d0403)",
         st_r="14px", st_inset="inset 0 0 0 2px #ff8a1f, inset 0 0 26px rgba(255,90,0,.4)", st_drop="0 0 34px -4px rgba(255,90,0,.6)",
-        ring_w=10, ring="repeating-linear-gradient(60deg, transparent 0 13px, #ff7a1a 13px 15px, transparent 15px 28px), linear-gradient(135deg, #1a1210, #3a2218 40%, #120a08 70%, #2c1a12)",
+        ring_b=18,
         ring_filter="drop-shadow(0 0 8px rgba(255,100,20,.85))", ring_anim="sk-ember 2.6s ease-in-out infinite",
         cell_bg="linear-gradient(180deg,#3a2a26,#140a08)", cell_bd="#ff8a1f",
         cell_sh="0 0 0 1px #6a1a00, 0 0 14px rgba(255,110,20,.6), inset 0 0 14px rgba(255,90,0,.38)",
@@ -175,6 +175,16 @@ def scene_url(t, pos):
     return f"url('../assets/slotscenes/{t['key']}-1000.webp') {pos}"
 
 
+def frame_url(key):
+    """The nine-slice picture of a world's frame (tools/assets/slot-frames.py renders it; the web copy is assets/slotscenes/frame-<key>.webp)."""
+    return "url('../assets/slotscenes/frame-" + key + ".webp')"
+
+
+def frame_b(t):
+    """Triple Seven's marquee has a second picture with the other half of the bulbs lit; the chase flips between the two."""
+    return f"  --fr-img-b: {frame_url(t['key'] + '-b')};\n" if t["key"] == "vegas" else ""
+
+
 def dim(t):
     """A veil over the scene where the cells are see-through (Cluster Pop's tiles let it show): `st_dim` is an rgba colour."""
     return f"linear-gradient({t['st_dim']}, {t['st_dim']}), " if t.get("st_dim") else ""
@@ -199,7 +209,7 @@ def stage_css():
     for t in T:
         o.append(f"{sel(t['games'])} {{\n"
                  f"  --sk-theme: {t['key']};\n  --st-bg: {dim(t)}{scene_url(t, 'center 58% / cover')}, {t['st_bg']};\n  --st-r: {t['st_r']};\n  --st-shadow: {t['st_inset']}, {t['st_drop']};\n"
-                 f"  --ring-w: {t['ring_w']}px;\n  --ring: {t['ring']};\n  --ring-filter: {t['ring_filter']};\n  --ring-anim: {t['ring_anim']};\n"
+                 f"  --ring-b: {t['ring_b']}px;\n  --fr-img: {frame_url(t['key'])};\n{frame_b(t)}  --ring-filter: {t['ring_filter']};\n  --ring-anim: {t['ring_anim']};\n"
                  f"  --cell-bg: {t['cell_bg']};\n  --cell-bd: {t['cell_bd']};\n  --cell-sh: {t['cell_sh']};\n"
                  f"  --fx: {t['fx']};\n  --fx-anim: {t['fx_anim']};\n  --msg-bd: {t['msg_bd']};\n  --msg-sh: {t['msg_sh']};\n  --win-glow: {t['win_glow']};\n}}\n")
     games = [g for t in T for g in t["games"]]
@@ -217,18 +227,16 @@ def stage_css():
 /* A little room between the cells and the frame (these stages have no padding of their own; Cluster Pop's board already has 8 px) */
 html body {sel(games)} :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid) {{ padding: 6px; }}
 
-/* The frame: a ring just outside the stage (a mask cuts the middle out, so it follows the rounded corners) */
+/* The frame: a modeled picture (tools/assets/slot-frames.py) drawn round the stage as a nine-slice border. The picture is 120 px square at 3 samples a
+   pixel: corners of 40 px and a 40 px tile of edge that repeats (`round` fits whole tiles). The band is --ring-b thick and sits 5 px over the stage's
+   own padding, so it hugs the stage's rounded corners and the cells stay clear of it. The middle is left empty (no `fill`). */
 {S}::after {{
   content: '';
   position: absolute;
-  inset: calc(-1 * var(--ring-w));
-  padding: var(--ring-w);
-  border-radius: calc(var(--st-r) + var(--ring-w));
+  inset: calc(5px - var(--ring-b));
+  border: 40px solid transparent;
+  border-image: var(--fr-img) 120 / 40px round;
   pointer-events: none;
-  background: var(--ring);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   filter: var(--ring-filter);
 }}
 
@@ -273,23 +281,22 @@ html body {sel(games)} > .dice-message {{
   @keyframes sk-win {{ 0%, 100% {{ filter: none; }} 40% {{ filter: drop-shadow(0 0 22px var(--win-glow)) brightness(1.14) saturate(1.2); }} }}
   @keyframes sk-twinkle {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
   @keyframes sk-flicker {{ 0%, 100% {{ opacity: 1; }} 46% {{ opacity: 1; }} 48% {{ opacity: 0.45; }} 50% {{ opacity: 1; }} 53% {{ opacity: 0.6; }} 55% {{ opacity: 1; }} }}
-  @keyframes sk-bulbs {{ 0% {{ background-position: 0 0, 0 0; }} 50% {{ background-position: 8.5px 8.5px, 0 0; }} }}
+  @keyframes sk-bulbs {{ 0% {{ border-image-source: var(--fr-img); }} 50% {{ border-image-source: var(--fr-img-b); }} }}
   @keyframes sk-neon {{ 0%, 100% {{ opacity: 1; }} 41% {{ opacity: 1; }} 43% {{ opacity: 0.55; }} 45% {{ opacity: 1; }} 80% {{ opacity: 0.85; }} }}
   @keyframes sk-scan {{ from {{ background-position: 0 0, 0 0; }} to {{ background-position: 0 0, 0 -220%; }} }}
   @keyframes sk-sheen {{ 0%, 100% {{ filter: drop-shadow(0 2px 0 rgba(60,20,0,.6)) drop-shadow(0 0 4px rgba(255,210,90,.4)); }} 50% {{ filter: drop-shadow(0 2px 0 rgba(60,20,0,.6)) drop-shadow(0 0 12px rgba(255,225,130,.9)); }} }}
   @keyframes sk-glint {{ from {{ background-position: 130% 0; }} 60%, to {{ background-position: -60% 0; }} }}
   @keyframes sk-sway {{ 0%, 100% {{ opacity: 0.7; transform: translateX(-2%); }} 50% {{ opacity: 1; transform: translateX(2%); }} }}
   @keyframes sk-orbit {{ from {{ filter: drop-shadow(0 0 8px rgba(120,170,255,.8)) hue-rotate(0deg); }} to {{ filter: drop-shadow(0 0 8px rgba(120,170,255,.8)) hue-rotate(360deg); }} }}
-  @keyframes sk-tide {{ from {{ background-position: 0 0; }} to {{ background-position: 28px 0; }} }}
   @keyframes sk-bubbles {{ from {{ background-position: 0 0, 0 0, 0 0; }} to {{ background-position: 0 -90px, 0 -71px, 0 -120px; }} }}
   @keyframes sk-petals {{ from {{ background-position: 0 0, 0 0, 0 0; }} to {{ background-position: -80px 100px, -110px 90px, -60px 120px; }} }}
   @keyframes sk-ember {{ 0%, 100% {{ filter: drop-shadow(0 0 6px rgba(255,100,20,.7)); }} 50% {{ filter: drop-shadow(0 0 14px rgba(255,140,30,1)); }} }}
   @keyframes sk-sparks {{ from {{ background-position: 0 0, 0 0, 0 0; }} to {{ background-position: 0 -110px, 0 -130px, 0 -90px; }} }}
 }}
 
-/* A phone held sideways has almost no height: the stages sit 4 px from the text, so the frame hugs the stage */
+/* A phone held sideways has almost no height: the stages sit 4 px from the text, so the frame shrinks to a third of its size and hugs the stage */
 @media (orientation: landscape) and (max-height: 430px) {{
-  {S}::after {{ inset: -4px; padding: 4px; border-radius: calc(var(--st-r) + 4px); }}
+  {S}::after {{ inset: -3px; border-width: 12px; }}
 }}
 """)
     return "".join(o)
