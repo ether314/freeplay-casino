@@ -3,11 +3,13 @@
 // them all candy themes, be super creative, diversity is key").
 //
 //   node tools/playtest/stage-skin.cjs            (all of it, about four minutes)
-//   node tools/playtest/stage-skin.cjs --only roulette   (the Roulette section alone, about a minute)
+//   node tools/playtest/stage-skin.cjs --only roulette   (the Roulette section alone, about six seconds)
+//   node tools/playtest/stage-skin.cjs --only felt       (the felt games and Craps' legend, about half a minute)
 //
 // It proves, on the real pages:
 //   - FELT: each table game (`.felt`) and each card game that draws a `.hl-row` loads css/feltskin.css, and its felt paints the fiber tile
 //     (assets/felt-fibers.webp came back 200) under the gold piping; a `.hl-row` inside a `.felt` is left to the felt.
+//   - CRAPS LEGEND: the Craps and Craps Boost felts print "PASS LINE · 7 OR 11 WINS" on the top edge, behind the contents (the roll log lands on the bottom edge); Baccarat prints none.
 //   - SLOT STAGE: each of the nine small slots (and a Boost) loads css/slotskin.css and css/slotwin.css and wears its own theme (`--sk-theme`: vegas,
 //     neon, royal, saloon, cosmos, deepsea, emerald, blossom, forge). Its reel box paints a backdrop and a frame of its own, its cells have a plate
 //     of their own, it is NOT the Gumdrop candy backdrop, and the nine are pairwise different (backdrop, frame, light effect, cell, status pill).
@@ -92,12 +94,16 @@ server.listen(0, async () => {
   }
   const sheets = (page) => page.evaluate(() => ['feltskin', 'slotskin', 'slotwin', 'roulettestage'].filter((n) => document.querySelector(`link[rel="stylesheet"][href="css/${n}.css"]`)));
 
-  if (process.argv.includes('--only')) { // a single section, for a quick control run: `--only roulette`
-    if (process.argv[process.argv.indexOf('--only') + 1] === 'roulette') await roulette();
+  const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
+  const finish = async () => {
     await browser.close();
     server.close();
     console.log(failures.length ? `\nFAILED: ${failures.length}` : '\nstage-skin: ok');
     process.exit(failures.length ? 1 : 0);
+  };
+  if (only === 'roulette') { // a single section, for a quick control run
+    await roulette();
+    await finish();
   }
 
   // ---- felt ----
@@ -121,6 +127,33 @@ server.listen(0, async () => {
     await page.close();
   }
   ok(`felt: ${FELT_GAMES.length + ROW_GAMES.length} routes checked`);
+
+  // Craps prints its one bet along the TOP edge, behind the dice, the status line and the roll log (the bottom edge is where the log lands: the first version sat there
+  // and collided). The other felts keep the label off (it says BLACKJACK PAYS 3 TO 2).
+  for (const route of ['craps', 'crapsboost']) {
+    const page = await open(route);
+    const r = await page.evaluate(() => {
+      const f = document.querySelector('.craps-felt');
+      if (!f) return null;
+      const b = getComputedStyle(f, '::before');
+      return { content: b.content, top: b.top, z: b.zIndex, iso: getComputedStyle(f).isolation, dice: document.querySelector('.craps-dice').getBoundingClientRect().top - f.getBoundingClientRect().top };
+    });
+    if (!r) fail(`${route}: no .craps-felt`);
+    else {
+      if (!r.content.includes('PASS LINE')) fail(`${route}: the felt prints no pass line (${r.content})`);
+      if (r.top !== '9px' || r.z !== '-1' || r.iso !== 'isolate') fail(`${route}: the legend is not on the top edge behind the contents (${r.top}, z ${r.z}, ${r.iso})`);
+      if (r.dice < 26) fail(`${route}: the dice start ${r.dice} px down, too near the legend`);
+    }
+    await page.close();
+  }
+  {
+    const page = await open('baccarat');
+    const c = await page.evaluate(() => getComputedStyle(document.querySelector('.bac-felt') || document.querySelector('.felt'), '::before').content);
+    if (c !== 'none') fail(`baccarat's felt prints a legend (${c})`);
+    await page.close();
+  }
+  ok('felt: Craps prints its pass line on the top edge; Baccarat prints none');
+  if (only === 'felt') await finish(); // `--only felt`: the felt games alone, about 30 seconds
 
   // ---- slot stage ----
   const prints = {};

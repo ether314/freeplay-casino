@@ -1,5 +1,6 @@
 ## Art lane: Roulette's wheel stage (owner's goal, 2026-12-14)
 
+- **Craps prints its pass line.** The Craps and Craps Boost felts carry a faint gold "PASS LINE · 7 OR 11 WINS" along the top edge, behind the dice and the roll log.
 - **Roulette sits on lacquered walnut.** The stage behind the wheel was a flat purple slab; it is now a rendered walnut bar-top with a brass inlay and a soft pool of warm light under the wheel. The result puck has a walnut face (a red, black or green result keeps its color).
 - **The wheel looks like a real one.** The bowl is lacquered walnut with a grain rendered in Blender, eight brass deflectors stand on the track, the purple hub is a walnut cone with brass steps, the ball is a glossy white, and the pockets nearest you no longer wash out. Roulette Boost gets the same.
 - **The ball has a shadow and a light streak.** A soft shadow follows the ball across the track (it grows and fades as the ball bounces up), and a short tapered streak trails it while it is fast. With reduced motion the streak is off.

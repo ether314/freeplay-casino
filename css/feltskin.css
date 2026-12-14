@@ -69,3 +69,18 @@ html body .hl-slot:not(.felt .hl-slot) {
       inset 0 8px 16px rgba(0, 0, 0, 0.4);
   }
 }
+
+/* ---- Craps' printed pass line (2026-12-14). The felt was two dice and a sentence on an empty cloth. The shared label slot (`.felt::before`, which css/craps.css
+   switches off because it says "BLACKJACK PAYS 3 TO 2") prints the game's one bet along the TOP edge: the bottom edge is where the roll log lands after a
+   throw (it sat on the legend in the first version, at 320 and 390 px). It says only what holds on the base game and the Boost alike (a 7 or 11 on the
+   come-out wins), and it is painted behind the dice, the status line and the log (the felt is a stacking context and the label has z-index -1), so a
+   tumbling die never has ink over it. Decoration: CSS content, no pointer events. ---- */
+html body .craps-felt { isolation: isolate; }
+html body .craps-felt::before {
+  content: 'PASS LINE · 7 OR 11 WINS';
+  z-index: -1;
+  top: 9px;
+  bottom: auto;
+  color: rgba(255, 226, 138, 0.5);
+  letter-spacing: 0.3em;
+}
