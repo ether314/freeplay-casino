@@ -163,7 +163,7 @@ export function cardFaceCanvas(rank, suit) {
     g.font = "700 116px Georgia, 'Times New Roman', serif";
     g.fillText(rank, 0, 0);
     g.restore();
-    suitPath(g, suit, 66, 172, 76);
+    suitPath(g, suit, 66, 168, 60); // smaller than a pip (88), so a 4 does not read as three in a row
   };
   corner();
   g.save();
@@ -174,32 +174,82 @@ export function cardFaceCanvas(rank, suit) {
   const n = Number(rank);
   if (PIPS[n]) {
     for (const [px, py] of PIPS[n]) {
-      const x = W * (0.335 + px * 0.33);
+      const x = W * (0.345 + px * 0.31); // the two columns stand clear of the corner indices
       const y = H * (0.2 + py * 0.6);
       g.save();
       g.translate(x, y);
       if (py > 0.5) g.rotate(Math.PI);
-      suitPath(g, suit, 0, 0, 96);
+      suitPath(g, suit, 0, 0, 88);
       g.restore();
     }
   } else if (rank === 'A') {
     if (suit === '♠') {
-      // the ace of spades carries the deck's flourish: a ring of fine dots round the pip
+      // the ace of spades carries the deck's flourish: a laurel wreath round the pip, tied below and crowned above. This project's own drawing.
+      const cy = H / 2 + 6;
       g.save();
-      g.translate(W / 2, H / 2);
-      for (let i = 0; i < 48; i++) {
-        const a = (i / 48) * 6.2832;
-        g.beginPath();
-        g.arc(Math.cos(a) * 168, Math.sin(a) * 168, i % 4 ? 3 : 6, 0, 6.2832);
-        g.fill();
-      }
-      g.lineWidth = 3;
+      g.translate(W / 2, cy);
+      g.lineWidth = 2.5;
       g.strokeStyle = col;
       g.beginPath();
-      g.arc(0, 0, 150, 0, 6.2832);
+      g.arc(0, 0, 146, 0, 6.2832);
       g.stroke();
+      for (const side of [-1, 1]) {
+        // the stem, then a pair of leaves at each station up the side
+        g.lineWidth = 3;
+        g.beginPath();
+        g.arc(0, 0, 176, Math.PI / 2 + side * 0.2, Math.PI / 2 + side * 2.62, side < 0);
+        g.stroke();
+        for (let i = 0; i < 12; i++) {
+          const th = 0.3 + i * 0.205; // from the knot at the bottom, up the side
+          const lx = side * Math.sin(th) * 176;
+          const ly = Math.cos(th) * 176;
+          for (const lean of [-1, 1]) {
+            g.save();
+            g.translate(lx, ly);
+            g.rotate(side * (-th - 0.25) + lean * side * 0.62);
+            g.beginPath();
+            g.ellipse(0, -15, 6.5, 17, 0, 0, 6.2832);
+            g.fill();
+            g.restore();
+          }
+        }
+      }
+      // the knot
+      g.beginPath();
+      g.moveTo(0, 170);
+      g.lineTo(-26, 198);
+      g.lineTo(-10, 192);
+      g.lineTo(0, 178);
+      g.lineTo(10, 192);
+      g.lineTo(26, 198);
+      g.closePath();
+      g.fill();
+      // the crown, in the deck's gold
+      g.translate(0, -196);
+      g.fillStyle = '#c9a03a';
+      g.strokeStyle = INK;
+      g.lineWidth = 3;
+      g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(-34, 16);
+      g.lineTo(-40, -14);
+      g.lineTo(-20, 2);
+      g.lineTo(0, -24);
+      g.lineTo(20, 2);
+      g.lineTo(40, -14);
+      g.lineTo(34, 16);
+      g.closePath();
+      g.fill();
+      g.stroke();
+      g.fillStyle = col;
+      for (const [dx, dy] of [[-40, -18], [0, -29], [40, -18]]) {
+        g.beginPath();
+        g.arc(dx, dy, 5, 0, 6.2832);
+        g.fill();
+      }
       g.restore();
-      suitPath(g, suit, W / 2, H / 2 - 4, 210);
+      g.fillStyle = col;
+      suitPath(g, suit, W / 2, cy - 4, 196);
     } else suitPath(g, suit, W / 2, H / 2, 236);
   } else {
     // court cards: a figure from the waist up, twice, in a framed panel of fine lattice. Two-way, like any court card (the buckle's suit stands upright).

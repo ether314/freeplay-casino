@@ -6,6 +6,11 @@
 //   - it is a picture, not lettering: at least 30% of the panel is strongly coloured (the figures measure 40 to 61%; the letter-and-emblem
 //     faces they replaced measured 8 to 25%);
 //   - the jack, queen and king of a suit differ from each other, and a rank's four suits differ from each other.
+//   - on a number card the corner index stands clear of the pips: beside the index's suit (rows 125 to 215 of the 716) there are at least
+//     CLEAR_MIN columns with no ink between the index and the nearest pip. The first layout measured 19 columns (37 now), and a 4 read as three
+//     spades in a row; and the index's suit is no wider than INDEX_SUIT_MAX of a pip's width, so the two are not mistaken for each other.
+//   - the ace of spades is the deck's ornate card: a laurel wreath round its pip, so at least WREATH_MIN of the ring 150 to 200 px from the
+//     pip's middle is inked (the wreath measures 32%; the dotted ring it replaced, 7%).
 //
 // Usage: node tools/assets/blackjack-faces.cjs [--sheet FILE.png]      (about 10 seconds; exit 1 on a problem)
 //   --sheet writes all 52 faces as one picture, four rows of thirteen, to look at.
@@ -26,6 +31,9 @@ const server = http.createServer((req, res) => {
   });
 });
 const COLOURED_MIN = 30; // percent of a court panel whose colour is strong (its channels 60 levels or more apart)
+const CLEAR_MIN = 30; // columns of the 512 with no ink between the corner index and the nearest pip, on a number card
+const INDEX_SUIT_MAX = 0.7; // the index's suit, as a share of a pip's width
+const WREATH_MIN = 0.15; // the inked share of the ring round the ace of spades' pip
 const BUCKLE = 30; // px: the radius, about the card's middle, that the either-way-up measure leaves out
 
 server.listen(0, '127.0.0.1', async () => {
@@ -62,6 +70,30 @@ server.listen(0, '127.0.0.1', async () => {
       for (let i = 0; i < d.length; i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) >= 60) strong++;
       courts.push({ card: r + s, coloured: (100 * strong) / (d.length / 4), turned: diff(d, data(turned(faces[r + s])), buckle) });
     }
+    // number cards: the ink's columns beside the index's suit. Ink is anything well off the paper's colour.
+    const numbers = [];
+    for (const s of SUITS) for (const r of ['2', '3', '4', '5', '6', '7', '8', '9', '10']) {
+      const band = faces[r + s].getContext('2d').getImageData(0, 125, W / 2, 90).data; // the left half, rows 125 to 215
+      const cols = new Array(W / 2).fill(false);
+      for (let y = 0; y < 90; y++) for (let x = 0; x < W / 2; x++) {
+        const i = (y * (W / 2) + x) * 4;
+        if (Math.min(band[i], band[i + 1], band[i + 2]) < 150) cols[x] = true;
+      }
+      let a = cols.indexOf(true); let b = a; while (b < cols.length && cols[b]) b++; // the index: columns a to b
+      let c2 = b; while (c2 < cols.length && !cols[c2]) c2++; // the next ink
+      let d2 = c2; while (d2 < cols.length && cols[d2]) d2++;
+      numbers.push({ card: r + s, index: b - a, clear: c2 - b, pip: c2 < cols.length ? d2 - c2 : 0 });
+    }
+    // the ace of spades' wreath: the inked share of the ring 150 to 200 px from the pip's middle
+    const ace = faces['A♠'].getContext('2d').getImageData(0, 0, W, H).data;
+    let ring = 0; let inked = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const r = Math.hypot(x - W / 2, y - (H / 2 + 6));
+      if (r < 150 || r > 200) continue;
+      ring++;
+      const i = (y * W + x) * 4;
+      if (Math.min(ace[i], ace[i + 1], ace[i + 2]) < 150) inked++;
+    }
     const pairs = [];
     for (const s of SUITS) for (const [a, b] of [['J', 'Q'], ['Q', 'K'], ['J', 'K']]) pairs.push({ pair: a + s + ' ' + b + s, d: diff(data(faces[a + s]), data(faces[b + s])) });
     for (const r of ['J', 'Q', 'K']) for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) pairs.push({ pair: r + SUITS[i] + ' ' + r + SUITS[j], d: diff(data(faces[r + SUITS[i]]), data(faces[r + SUITS[j]])) });
@@ -73,7 +105,7 @@ server.listen(0, '127.0.0.1', async () => {
       SUITS.forEach((s, y) => RANKS.forEach((r, x) => g.drawImage(faces[r + s], 8 + x * (cw + 8), 8 + y * (ch + 8), cw, ch)));
       sheet = cv.toDataURL('image/png');
     }
-    return { count: Object.keys(faces).length, sizes: [...sizes], courts, pairs, sheet };
+    return { count: Object.keys(faces).length, sizes: [...sizes], courts, pairs, numbers, wreath: inked / ring, sheet };
   }, [!!SHEET, BUCKLE]).catch((e) => ({ error: String(e.message || e) }));
   await browser.close();
   server.close();
@@ -86,6 +118,14 @@ server.listen(0, '127.0.0.1', async () => {
       if (c.turned > 1) fails.push(`${c.card} does not read the same either way up (its panel differs from itself turned round by ${c.turned.toFixed(2)} levels)`);
       if (c.coloured < COLOURED_MIN) fails.push(`${c.card}'s panel is ${c.coloured.toFixed(0)}% coloured (expected ${COLOURED_MIN}% or more: a figure, not lettering)`);
     }
+    for (const n of out.numbers) {
+      if (n.clear < CLEAR_MIN) fails.push(`${n.card}: ${n.clear} clear columns between the corner index and the nearest pip (expected ${CLEAR_MIN} or more)`);
+      if (['4', '5', '6', '9'].includes(n.card.slice(0, -1)) && n.index > INDEX_SUIT_MAX * n.pip) fails.push(`${n.card}: the index is ${n.index} columns wide beside a pip of ${n.pip} (expected at most ${INDEX_SUIT_MAX} of it)`);
+    }
+    const four = out.numbers.filter((n) => ['4', '5', '6', '9'].includes(n.card.slice(0, -1))); // their top-left pip stands alone in those rows
+    console.log(`number cards: ${Math.min(...out.numbers.map((n) => n.clear))} clear columns at least beside the corner index; on the 4, 5, 6 and 9 the index is ${Math.min(...four.map((n) => n.index))} to ${Math.max(...four.map((n) => n.index))} columns wide beside pips of ${Math.min(...four.map((n) => n.pip))} to ${Math.max(...four.map((n) => n.pip))}`);
+    if (out.wreath < WREATH_MIN) fails.push(`the ace of spades: ${(100 * out.wreath).toFixed(1)}% of the ring round its pip is inked (expected ${100 * WREATH_MIN}% or more: a wreath)`);
+    console.log(`the ace of spades: ${(100 * out.wreath).toFixed(1)}% of the ring round its pip is inked`);
     for (const p of out.pairs) if (p.d < 6) fails.push(`${p.pair} look alike (their panels differ by ${p.d.toFixed(1)} levels)`);
     if (SHEET) { fs.mkdirSync(path.dirname(path.resolve(SHEET)), { recursive: true }); fs.writeFileSync(SHEET, Buffer.from(out.sheet.split(',')[1], 'base64')); }
     const col = out.courts.map((c) => c.coloured);
