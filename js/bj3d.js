@@ -121,58 +121,6 @@ function suitPath(g, suit, cx, cy, size) {
   g.restore();
 }
 
-// the court cards' emblems: a king's crown, a queen's coronet with pearls, a knave's plain circlet. This project's own drawings.
-function emblem(g, rank, cx, cy, s, gold, jewel) {
-  g.save();
-  g.translate(cx, cy);
-  g.scale(s, s);
-  g.fillStyle = gold;
-  g.beginPath();
-  if (rank === 'K') {
-    g.moveTo(-0.5, 0.3);
-    g.lineTo(-0.56, -0.2);
-    g.lineTo(-0.28, 0.04);
-    g.lineTo(-0.2, -0.36);
-    g.lineTo(0, 0);
-    g.lineTo(0.2, -0.36);
-    g.lineTo(0.28, 0.04);
-    g.lineTo(0.56, -0.2);
-    g.lineTo(0.5, 0.3);
-  } else if (rank === 'Q') {
-    g.moveTo(-0.46, 0.3);
-    g.lineTo(-0.5, -0.06);
-    g.quadraticCurveTo(-0.34, 0.1, -0.24, -0.16);
-    g.quadraticCurveTo(-0.14, 0.1, 0, -0.3);
-    g.quadraticCurveTo(0.14, 0.1, 0.24, -0.16);
-    g.quadraticCurveTo(0.34, 0.1, 0.5, -0.06);
-    g.lineTo(0.46, 0.3);
-  } else {
-    g.moveTo(-0.44, 0.3);
-    g.lineTo(-0.46, 0.02);
-    g.lineTo(-0.22, 0.12);
-    g.lineTo(0, -0.14);
-    g.lineTo(0.22, 0.12);
-    g.lineTo(0.46, 0.02);
-    g.lineTo(0.44, 0.3);
-  }
-  g.closePath();
-  g.fill();
-  g.fillRect(-0.5, 0.34, 1, 0.1);
-  const dots = rank === 'K' ? [[-0.56, -0.26], [-0.2, -0.42], [0.2, -0.42], [0.56, -0.26]] : rank === 'Q' ? [[-0.5, -0.12], [-0.24, -0.22], [0, -0.36], [0.24, -0.22], [0.5, -0.12]] : [[0, -0.2]];
-  for (const [x, y] of dots) {
-    g.beginPath();
-    g.arc(x, y, 0.065, 0, 6.2832);
-    g.fill();
-  }
-  g.fillStyle = jewel;
-  for (const x of [-0.3, 0, 0.3]) {
-    g.beginPath();
-    g.arc(x, 0.39, 0.035, 0, 6.2832);
-    g.fill();
-  }
-  g.restore();
-}
-
 const TEX_W = 512;
 const TEX_H = 716;
 function finish(THREE, renderer, canvas) {
@@ -193,6 +141,10 @@ function paper(g) {
 
 /** A card's face: jumbo corner indices (a casino card's, so a phone can read them), the pips, and for the court cards an emblem and a letter in a framed panel. */
 function cardFaceTexture(THREE, renderer, rank, suit) {
+  return finish(THREE, renderer, cardFaceCanvas(rank, suit));
+}
+/** One card's face, drawn on a canvas of TEX_W by TEX_H (exported for tools/assets/blackjack-faces.cjs, which looks at all 52). */
+export function cardFaceCanvas(rank, suit) {
   const c = document.createElement('canvas');
   c.width = TEX_W;
   c.height = TEX_H;
@@ -250,7 +202,7 @@ function cardFaceTexture(THREE, renderer, rank, suit) {
       suitPath(g, suit, W / 2, H / 2 - 4, 210);
     } else suitPath(g, suit, W / 2, H / 2, 236);
   } else {
-    // court cards: an emblem and the letter, twice, in a framed panel of fine lattice. Two-way, like any court card.
+    // court cards: a figure from the waist up, twice, in a framed panel of fine lattice. Two-way, like any court card (the buckle's suit stands upright).
     const x0 = 128;
     const y0 = 86;
     const pw = W - 256;
@@ -267,7 +219,8 @@ function cardFaceTexture(THREE, renderer, rank, suit) {
     g.strokeStyle = col;
     g.globalAlpha = 0.13;
     g.lineWidth = 2;
-    for (let i = -H; i < W + H; i += 26) {
+    // lines 26 px apart, set out from the card's middle, so the lattice is the same turned half round
+    for (let i = (W - H) / 2 - 26 * 40; i < W + H; i += 26) {
       g.beginPath();
       g.moveTo(i, 0);
       g.lineTo(i + H, H);
@@ -285,29 +238,218 @@ function cardFaceTexture(THREE, renderer, rank, suit) {
     g.strokeStyle = col;
     rrect(g, x0 + 11, y0 + 11, pw - 22, ph - 22, 10);
     g.stroke();
-    const half = () => {
-      emblem(g, rank, W / 2, y0 + 78, 112, gold, col);
-      g.fillStyle = col;
-      g.font = "700 168px Georgia, 'Times New Roman', serif";
-      g.fillText(rank, W / 2, y0 + 258);
-    };
-    half();
-    g.save();
-    g.translate(W, H);
-    g.rotate(Math.PI);
-    half();
-    g.restore();
-    // the waist: a gold rule with the suit on it
+    // the figure, twice: the upper half, and the same turned round under the waist
+    for (const turn of [0, 1]) {
+      g.save();
+      if (turn) {
+        g.translate(W, H);
+        g.rotate(Math.PI);
+      }
+      g.beginPath();
+      g.rect(x0 + 4, y0 + 4, pw - 8, ph / 2 - 4);
+      g.clip();
+      courtFigure(g, rank, suit, W / 2, H / 2, pw / 2, ph / 2);
+      g.restore();
+    }
+    // the waist: a gold belt with the suit on its buckle
     g.fillStyle = gold;
-    g.fillRect(x0 + 24, H / 2 - 2, pw - 48, 4);
-    g.fillStyle = col === RED ? '#fdf1ee' : '#eef0f6';
+    g.fillRect(x0 + 4, H / 2 - 9, pw - 8, 18);
+    g.fillStyle = INK;
+    g.fillRect(x0 + 4, H / 2 - 11, pw - 8, 3);
+    g.fillRect(x0 + 4, H / 2 + 8, pw - 8, 3);
+    g.fillStyle = '#fdf6e6';
+    g.strokeStyle = INK;
+    g.lineWidth = 3;
     g.beginPath();
-    g.arc(W / 2, H / 2, 30, 0, 6.2832);
+    g.arc(W / 2, H / 2, 24, 0, 6.2832);
     g.fill();
+    g.stroke();
     g.fillStyle = col;
-    suitPath(g, suit, W / 2, H / 2, 40);
+    suitPath(g, suit, W / 2, H / 2, 32);
+    // the frame again, over the figure's edges
+    g.lineWidth = 7;
+    g.strokeStyle = gold;
+    rrect(g, x0, y0, pw, ph, 18);
+    g.stroke();
   }
-  return finish(THREE, renderer, c);
+  return c;
+}
+const INK = '#1d1a26';
+/**
+ * A court card's figure, from the waist up: king (crown, beard, ermine collar, sword), queen (crown, long hair, necklace, flower) or jack (feathered
+ * cap, bobbed hair, collar, halberd). The project's own drawing, in flat colours with ink outlines. The robe is red on a red suit and blue on a
+ * black one, with the other colour for the cloak; hearts and spades wear a lattice, diamonds and clubs wear stripes, and the suit stands beside the head.
+ * (cx, cy) is the middle of the waist; hw and hh are the half panel's width and height.
+ */
+function courtFigure(g, rank, suit, cx, cy, hw, hh) {
+  const X = (u) => cx + u * hw;
+  const Y = (v) => cy - v * hh;
+  const red = suit === '♥' || suit === '♦';
+  const ROBE = red ? '#c4202b' : '#1e3f94';
+  const CLOAK = red ? '#1e3f94' : '#c4202b';
+  const GOLD = '#e3b43a';
+  const SKIN = '#f2cfae';
+  const HAIR = rank === 'Q' ? (red ? '#e2b84a' : '#8a3f1f') : rank === 'K' ? (red ? '#6b4423' : '#2b2630') : red ? '#9a5a22' : '#4a3020';
+  g.lineJoin = 'round';
+  g.lineCap = 'round';
+  g.strokeStyle = INK;
+  g.lineWidth = 4;
+  const shape = (pts, fill, stroke = true) => {
+    g.beginPath();
+    pts.forEach(([u, v], k) => (k ? g.lineTo(X(u), Y(v)) : g.moveTo(X(u), Y(v))));
+    g.closePath();
+    if (fill) {
+      g.fillStyle = fill;
+      g.fill();
+    }
+    if (stroke) g.stroke();
+  };
+  const oval = (u, v, ru, rv, fill, stroke = true) => {
+    g.beginPath();
+    g.ellipse(X(u), Y(v), ru * hw, rv * hh, 0, 0, 6.2832);
+    if (fill) {
+      g.fillStyle = fill;
+      g.fill();
+    }
+    if (stroke) g.stroke();
+  };
+  const line = (pts, width = 4, colour = INK) => {
+    g.save();
+    g.lineWidth = width;
+    g.strokeStyle = colour;
+    g.beginPath();
+    pts.forEach(([u, v], k) => (k ? g.lineTo(X(u), Y(v)) : g.moveTo(X(u), Y(v))));
+    g.stroke();
+    g.restore();
+  };
+
+  // the cloak over both arms, then the robe between them
+  shape([[-1.02, -0.05], [-1.02, 0.34], [-0.62, 0.55], [-0.2, 0.58], [0.2, 0.58], [0.62, 0.55], [1.02, 0.34], [1.02, -0.05]], CLOAK);
+  const robe = [[-0.56, -0.05], [-0.56, 0.4], [-0.3, 0.56], [0.3, 0.56], [0.56, 0.4], [0.56, -0.05]];
+  shape(robe, ROBE);
+  g.save();
+  g.beginPath();
+  robe.forEach(([u, v], k) => (k ? g.lineTo(X(u), Y(v)) : g.moveTo(X(u), Y(v))));
+  g.clip();
+  g.strokeStyle = GOLD;
+  g.lineWidth = 3;
+  g.beginPath();
+  if (suit === '♥' || suit === '♠') {
+    for (let k = -6; k <= 6; k++) {
+      g.moveTo(X(k * 0.2 - 0.6), Y(0));
+      g.lineTo(X(k * 0.2 + 0.6), Y(0.6));
+      g.moveTo(X(k * 0.2 + 0.6), Y(0));
+      g.lineTo(X(k * 0.2 - 0.6), Y(0.6));
+    }
+  } else {
+    for (let v = 0.07; v < 0.6; v += 0.085) {
+      g.moveTo(X(-0.6), Y(v));
+      g.lineTo(X(0.6), Y(v));
+    }
+  }
+  g.stroke();
+  g.restore();
+  // gold bands on the cloak's edges
+  for (const side of [-1, 1]) shape([[side * 0.56, -0.05], [side * 0.56, 0.4], [side * 0.66, 0.44], [side * 0.66, -0.05]], GOLD);
+  // the front panel, with three studs
+  shape([[-0.15, -0.05], [-0.15, 0.5], [0.15, 0.5], [0.15, -0.05]], GOLD);
+  for (const v of [0.1, 0.22, 0.34]) oval(0, v, 0.055, 0.026, CLOAK);
+
+  // what the figure holds, on the cloak
+  if (rank === 'K') {
+    shape([[0.74, 0.3], [0.74, 0.9], [0.79, 0.97], [0.84, 0.9], [0.84, 0.3]], '#e6ebf1'); // the blade
+    line([[0.79, 0.34], [0.79, 0.88]], 2, '#9aa6b4');
+    shape([[0.62, 0.25], [0.62, 0.31], [0.96, 0.31], [0.96, 0.25]], GOLD); // the guard
+    shape([[0.75, 0.08], [0.75, 0.25], [0.83, 0.25], [0.83, 0.08]], '#5a3a22'); // the grip
+    oval(0.79, 0.06, 0.07, 0.032, GOLD);
+    oval(0.79, 0.19, 0.12, 0.05, SKIN); // the hand on it
+  } else if (rank === 'Q') {
+    line([[-0.8, 0.08], [-0.78, 0.4], [-0.8, 0.62]], 6, '#256b3c');
+    line([[-0.79, 0.34], [-0.64, 0.42]], 5, '#256b3c');
+    oval(-0.6, 0.44, 0.09, 0.03, '#2f8a4c');
+    const petal = red ? '#fdf6e6' : '#e04a5a';
+    for (let k = 0; k < 5; k++) oval(-0.8 + Math.cos(k * 1.2566 + 0.3) * 0.11, 0.7 + Math.sin(k * 1.2566 + 0.3) * 0.052, 0.085, 0.04, petal);
+    oval(-0.8, 0.7, 0.06, 0.028, GOLD);
+    oval(-0.8, 0.2, 0.12, 0.05, SKIN);
+  } else {
+    line([[0.8, -0.02], [0.8, 0.98]], 9, INK);
+    line([[0.8, -0.02], [0.8, 0.98]], 4, '#8a5a2c'); // the shaft
+    shape([[0.8, 0.66], [0.98, 0.72], [1.0, 0.86], [0.8, 0.9]], '#d7dde5'); // the axe's blade
+    shape([[0.76, 0.9], [0.8, 1.0], [0.84, 0.9]], '#d7dde5');
+    oval(0.8, 0.22, 0.12, 0.05, SKIN);
+  }
+
+  // hair behind the head and the neck
+  if (rank === 'Q') shape([[-0.3, 0.86], [-0.44, 0.74], [-0.5, 0.56], [-0.42, 0.42], [-0.2, 0.46], [0.2, 0.46], [0.42, 0.42], [0.5, 0.56], [0.44, 0.74], [0.3, 0.86]], HAIR);
+  else if (rank === 'J') shape([[-0.3, 0.85], [-0.42, 0.74], [-0.42, 0.6], [-0.3, 0.57], [0.3, 0.57], [0.42, 0.6], [0.42, 0.74], [0.3, 0.85]], HAIR);
+  else oval(0, 0.72, 0.36, 0.15, HAIR);
+  shape([[-0.12, 0.5], [-0.12, 0.64], [0.12, 0.64], [0.12, 0.5]], SKIN);
+
+  // the collar
+  if (rank === 'K') {
+    shape([[-0.56, 0.52], [0, 0.26], [0.56, 0.52], [0.34, 0.6], [0, 0.42], [-0.34, 0.6]], '#fdf6e6'); // ermine
+    g.fillStyle = INK;
+    for (const [u, v] of [[-0.4, 0.5], [-0.24, 0.42], [-0.08, 0.36], [0.08, 0.36], [0.24, 0.42], [0.4, 0.5]]) g.fillRect(X(u) - 3, Y(v) - 6, 6, 12);
+  } else if (rank === 'Q') {
+    shape([[-0.24, 0.58], [-0.14, 0.44], [0, 0.4], [0.14, 0.44], [0.24, 0.58]], SKIN); // an open neckline
+    for (let k = -3; k <= 3; k++) oval(k * 0.06, 0.47 + Math.abs(k) * 0.022, 0.03, 0.014, GOLD);
+    oval(0, 0.43, 0.05, 0.024, CLOAK);
+  } else {
+    shape([[-0.4, 0.58], [-0.02, 0.5], [-0.3, 0.42]], '#fdf6e6');
+    shape([[0.4, 0.58], [0.02, 0.5], [0.3, 0.42]], '#fdf6e6');
+  }
+
+  // the head and the face
+  oval(0, 0.71, 0.27, 0.125, SKIN);
+  if (rank === 'K') {
+    // a full beard round the jaw, and a moustache
+    g.beginPath();
+    g.moveTo(X(-0.27), Y(0.73));
+    g.quadraticCurveTo(X(-0.26), Y(0.56), X(0), Y(0.53));
+    g.quadraticCurveTo(X(0.26), Y(0.56), X(0.27), Y(0.73));
+    g.quadraticCurveTo(X(0.14), Y(0.63), X(0), Y(0.645));
+    g.quadraticCurveTo(X(-0.14), Y(0.63), X(-0.27), Y(0.73));
+    g.closePath();
+    g.fillStyle = HAIR;
+    g.fill();
+    g.stroke();
+    line([[-0.13, 0.665], [0, 0.682], [0.13, 0.665]], 7, HAIR);
+  } else {
+    line([[-0.05, 0.652], [0.05, 0.652]], rank === 'Q' ? 6 : 3, rank === 'Q' ? '#c4202b' : INK); // the mouth
+    if (rank === 'J') line([[-0.27, 0.74], [-0.25, 0.66]], 6, HAIR); // side locks
+    if (rank === 'J') line([[0.27, 0.74], [0.25, 0.66]], 6, HAIR);
+  }
+  for (const side of [-1, 1]) {
+    oval(side * 0.105, 0.735, 0.034, 0.013, INK, false);
+    line([[side * 0.06, 0.765], [side * 0.15, 0.768]], 3);
+  }
+  line([[0.005, 0.735], [0.03, 0.694], [0, 0.69]], 3);
+
+  // what the figure wears on its head
+  if (rank === 'K') {
+    shape([[-0.32, 0.81], [-0.36, 0.97], [-0.2, 0.89], [-0.12, 0.99], [0, 0.9], [0.12, 0.99], [0.2, 0.89], [0.36, 0.97], [0.32, 0.81]], GOLD);
+    shape([[-0.32, 0.81], [-0.32, 0.855], [0.32, 0.855], [0.32, 0.81]], GOLD);
+    for (const u of [-0.2, 0, 0.2]) oval(u, 0.832, 0.035, 0.015, u ? CLOAK : ROBE);
+  } else if (rank === 'Q') {
+    shape([[-0.26, 0.815], [-0.29, 0.9], [-0.15, 0.87], [0, 0.96], [0.15, 0.87], [0.29, 0.9], [0.26, 0.815]], GOLD);
+    for (const [u, v] of [[-0.29, 0.91], [0, 0.97], [0.29, 0.91]]) oval(u, v, 0.035, 0.016, '#fdf6e6');
+    oval(0, 0.845, 0.04, 0.018, CLOAK);
+  } else {
+    shape([[-0.36, 0.8], [-0.4, 0.88], [-0.2, 0.95], [0.24, 0.94], [0.42, 0.86], [0.36, 0.8]], CLOAK); // a flat cap
+    shape([[-0.36, 0.8], [-0.36, 0.835], [0.36, 0.835], [0.36, 0.8]], GOLD);
+    g.beginPath(); // its feather
+    g.moveTo(X(-0.26), Y(0.84));
+    g.quadraticCurveTo(X(-0.62), Y(0.9), X(-0.66), Y(1.0));
+    g.quadraticCurveTo(X(-0.4), Y(0.98), X(-0.2), Y(0.86));
+    g.closePath();
+    g.fillStyle = '#fdf6e6';
+    g.fill();
+    g.stroke();
+  }
+
+  // the suit, beside the head
+  g.fillStyle = SUIT_COLOR[suit];
+  suitPath(g, suit, X(rank === 'J' ? -0.72 : rank === 'Q' ? 0.72 : -0.74), Y(rank === 'J' ? 0.62 : 0.8), 54);
 }
 function rrect(g, x, y, w, h, r) {
   g.beginPath();

@@ -16,6 +16,7 @@
 
 - **A real-looking table.** Blackjack and Blackjack Boost now play on a rendered picture of a casino table seen from your seat: green baize with gold lettering, a padded leather rail, a walnut ledge, a tray of chips, a card shoe and the lounge's lights behind. The cards and chips are drawn over it in 3D, with soft shadows, so a card slides out of the shoe onto the cloth and your bet sits in the circle.
 - **New cards and chips.** Cards have rounded corners, large indices, drawn court cards and a crimson lattice back. Chips have striped edges and their value on the face. Both are a little larger than life so they read on a phone.
+- **The jack, queen and king are people.** Each court card on Blackjack's table now shows a figure from the waist up, drawn twice so the card reads the same either way up: a bearded king with a sword, a queen with a flower, a jack with a feathered cap. They carried a letter and a small crown before.
 - **A phone view of its own.** On a phone the table is taller and seen from closer, and each hand's total sits beside its cards.
 - Blackjack Boost's felt reads "pays 2.2 to 1".
 - The line under the table ("Hit, stand or double?", "You win!") sits on a dark plate, so it reads against the lit rail; a win is gold.
