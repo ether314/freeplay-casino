@@ -746,6 +746,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
   .game-head { flex-wrap: wrap; row-gap: 2px; }
   .game-head > .small { flex: 1 0 100%; order: 3; text-align: left; }
+  /* a machine whose title is on its marquee (an sr-only h1) keeps its return text between Lobby and Paytable: on a row of its own it pushed Vault Rush Boost's SPIN to 850 px on an 844 px phone (art lane, 2026-12-14) */
+  .game-head:has(> h1.sr) > .muted.small:not(.gdf-head-note) { flex: 0 1 auto; order: 0; margin-left: auto; text-align: center; }
 
   .hero-eyebrow { font-size: 12px; letter-spacing: 0.06em; padding: 3px 10px; }
   .filters { gap: 10px; } /* UI-L149-3: 6 px left the 44 px pills almost touching; 10 px separates them */
