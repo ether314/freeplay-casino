@@ -1,3 +1,11 @@
+## Art lane: new music for every mood, and a sound for every slot world (owner's request, 2026-12-14)
+
+- **The music follows what happens.** A big win starts a party loop, a jackpot a parade (with a fanfare), three wins in a row an "On Fire" groove, a long losing run a quiet late-night loop, a large stake a high-stakes loop, a bonus round a fast free-spins loop and a tense moment a slow wire. Each ends by itself and the screen's own music comes back.
+- **Each small slot has its own world.** Triple Seven, Nudge Reels, Wild Triple, Bell Bonus, Star Double, Two Reel, Lucky Five, Cherry Scatter and Cluster Pop each play their own loop and have their own spin, stop, win and lose sounds: a neon swing, a midnight drive, a palace dance, a saloon rag, a space drift, a deep-sea hum, a clover jig, falling petals and a forge.
+- **Puzzle and logic games no longer share one loop.** About 130 games (and their Boosts) that all played the same lounge tune now play one of four quiet loops.
+- **About 90 new effects**: a die in the cup, a card dealt, chips of three weights, four ways to cash out, a level up, a drum roll and a riser, a siren, a sparkle, a cheer and more. A chip or a die sounds a little different each time and per game.
+- Nothing about the rules or payouts changed. Gumdrop Falls, Gem Rush and Vault Rush keep their own music.
+
 ## Art lane: rendered dice (owner's goal, 2026-12-14)
 
 - **Real-looking dice.** The dice in Craps, Sic Bo, Two Dice, Chuck-a-Luck, Big Die, Odd Die, Top Die, Repeat Roll, Dice Race, Dice Climb, Dice Hands, Coupon Dice and Dice Duel are now pictures of a casino die modeled and lit in Blender: a beveled cube of translucent red or ivory plastic with drilled, painted pips, resting on felt with a soft shadow.

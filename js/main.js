@@ -1,6 +1,7 @@
 // App shell: wallet bar, routing, limits, break lock and the "your numbers" panel.
 import { startTheme } from './theme.js';
 import { startCardSkin } from './card-skin.js';
+import { startSoundModes } from './sound-modes.js';
 import * as store from './store.js';
 import { h, s, fmt, fmtNum, fmtSigned, fmtDuration, modal, toast, countUp } from './ui.js';
 import * as lobby from './lobby.js';
@@ -1121,6 +1122,7 @@ app.append(
 
 startTheme(); // light theme: marks each game's own dark parts (js/theme.js)
 startCardSkin(); // every card game's cards wear Blackjack's faces and back (js/card-skin.js, art lane)
+startSoundModes(); // the music follows the play: jackpot, big win, hot streak, high stakes ... (js/sound-modes.js, art lane)
 
 const ctx = { store, games: GAMES, ensurePlayable };
 let current = null;

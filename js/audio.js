@@ -4,6 +4,8 @@
 //   setTrack('lobby' | 'gem' | 'vault' | 'lounge' | 'arcade' | null)   sfx(name, arg)   getLevel()
 //   soundOn() / setSoundOn(on): the one switch the top bar and the M key use
 
+import { installExtra, remapSfx, worldTrack } from './audio-extra.js';
+
 const KEY = 'freeplay.audio';
 const SETTINGS_VERSION = 2; // version 1 stored "off" by default; version 2 is on by default
 const DEFAULTS = { v: SETTINGS_VERSION, music: true, fx: true, vol: 0.7 };
@@ -1565,6 +1567,8 @@ const FAMILIES = [
 // Gem Rush plays one of these tunes, picked at random each time the game opens (art lane, 2026-11-23)
 const GEM_RUSH_TUNES = ['gem', 'gemcrown', 'gemjackpot', 'gemstomp', 'gemvelvet'];
 export function trackFor(id, track) {
+  const world = worldTrack(id); // the nine small slots each play their own world's loop
+  if (world) return world;
   if (id === 'slots') return GEM_RUSH_TUNES[Math.floor(Math.random() * GEM_RUSH_TUNES.length)];
   if (track !== 'lounge') return track;
   for (const [re, name] of FAMILIES) if (re.test(id)) return name;
@@ -1975,8 +1979,14 @@ const SFX = {
   },
 };
 
+// the second sound bank (js/audio-extra.js, art lane, 2026-12-14): more instruments and drums, the slot worlds' and mode loops, and many more effects;
+// it adds to the tables above and to FAMILIES, and remaps a sound by the screen it plays on (a chip, a die, a reel stop each sound like their game)
+installExtra({ TRACKS, SFX, INST, DRUM, FAMILIES, tone, noise, parseMelody, midi, mtof, PENTA, fxBus: () => fxBus, musicBus: () => musicBus, ctx: () => ctx });
+
 /** The track definitions, for the checks in tools/ (the melodies must have 16 steps a bar). */
 export const TRACK_DEFS = TRACKS;
+/** Every effect's name (the checks in tools/ fire each one). */
+export const sfxNames = () => Object.keys(SFX);
 
 // listeners see every sfx call, with the sound on or off, so js/fx.js can light the screen for a result too
 const sfxListeners = new Set();
@@ -1996,7 +2006,7 @@ export function sfx(name, arg) {
   }
   if (!state.fx || !ctx || ctx.state !== 'running') return;
   try {
-    SFX[name]?.(ctx.currentTime + 0.01, arg);
+    SFX[remapSfx(name, SFX)]?.(ctx.currentTime + 0.01, arg);
   } catch (e) {
     console.warn('sfx failed', name, e);
   }
@@ -2075,13 +2085,29 @@ export function setVolume(v) {
   notify();
 }
 /** The track that should play on the current screen (starts it right away if music is on). */
+let baseTrack = null; // the loop the screen asked for; a mode (setMode) plays over it
+let modeNow = null;
 export function setTrack(name) {
+  baseTrack = name;
+  modeNow = null; // a new screen, or a game's own track change, ends any mode
   wanted = name;
   if (state.music && ctx && ctx.state === 'running') {
     if (name) startTrack(name);
     else stopMusic();
   }
 }
+/** A mode (jackpot, hot streak, high stakes ...) plays its own loop over the screen's; setMode(null), setTrack (a new screen) or a game's own setTrack ends it. */
+export function setMode(name) {
+  const next = name && TRACKS[name] ? name : null;
+  if (next === modeNow) return;
+  modeNow = next;
+  wanted = next || baseTrack;
+  if (state.music && ctx && ctx.state === 'running') {
+    if (wanted) startTrack(wanted);
+    else stopMusic();
+  }
+}
+export const getMode = () => modeNow;
 /** Lower everything while a dialog (reality check, break, limit) is on screen. */
 // the music (not the sound effects) drops to 30% for a moment, so a big-win fanfare reads over it; then it comes back
 const MUSIC_LEVEL = 0.72;
