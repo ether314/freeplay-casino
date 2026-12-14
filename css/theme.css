@@ -356,3 +356,14 @@ body .game .dice-message.win:not(:where([data-isle] *)), body .game .dice-messag
 /* ---- 8. Dialog contents: "Your numbers", plain paytables and the settings rows take their colours from the tokens ---- */
 .numbers h3 { font-family: var(--fun); font-weight: 400; color: var(--ink); letter-spacing: 0.01em; }
 .setting input, .setting select { background: #fff; color: var(--ink); border: 1.5px solid var(--kit-line); }
+
+/* ---- 9. The Gem Rush paytable (Gem Rush, Gem Rush 3D and their Boosts): a light table in the white dialog (2026-12-14). js/theme.js leaves it
+   unmarked, so its text takes the light tokens; these replace the colours css/scene.css wrote for a dark panel. Gumdrop Falls keeps its own
+   purple dialog, which is that game's art from its title bar down. ---- */
+.modal .paytable.gem-paytable img { filter: drop-shadow(0 3px 3px rgba(70, 40, 10, 0.28)); }
+.modal .paytable.gem-paytable.gem-boost img { filter: drop-shadow(0 3px 3px rgba(90, 30, 0, 0.3)); }
+.modal .paytable.gem-paytable .star-note { color: var(--accent-ink); }
+.modal .paytable.gem-paytable tbody tr:first-child { background: linear-gradient(90deg, rgba(255, 201, 40, 0.3), rgba(255, 201, 40, 0.08)); }
+.modal .paytable.gem-paytable tbody tr:first-child td:last-child { color: #8a5200; }
+.modal:has(.paytable.gem-paytable.gem-boost) tbody tr:first-child { background: linear-gradient(90deg, rgba(255, 150, 80, 0.3), rgba(255, 150, 80, 0.08)); }
+.modal:has(.paytable.gem-paytable) h2, .modal:has(.paytable.gem-paytable.gem-boost) h2 { filter: none; animation: none; }
