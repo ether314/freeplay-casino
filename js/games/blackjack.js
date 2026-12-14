@@ -271,7 +271,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
   let scene = null;
   let alive = true;
   if (webglAvailable()) {
-    createBlackjackScene(sceneHost)
+    createBlackjackScene(sceneHost, { variant: natural === BASE_NATURAL_PAY ? 'base' : 'boost' })
       .then((sc) => {
         if (!alive) return sc.dispose();
         scene = sc;

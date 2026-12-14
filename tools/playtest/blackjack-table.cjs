@@ -1,0 +1,130 @@
+// Blackjack's rendered table (art lane, 2026-12-14). The table is a path-traced picture (tools/assets/blackjack-plates.py) with the cards and
+// chips drawn over it by js/bj3d.js through the same camera. This check opens Blackjack and Blackjack Boost at a desktop and a phone size and proves:
+//   - the stage shows the right picture (wide or tall seat, base or Boost lettering), loaded, at the picture's own shape (16:10 or 5:6),
+//     and the canvas covers it exactly;
+//   - with a bet down, a chip is drawn in the bet circle (the stage's pixels there differ from the bare picture);
+//   - after Deal, cards are drawn beside each hand label (the pixels right of each label changed), each label is on the stage and ends
+//     left of its hand, and a far corner of the picture did not change (nothing else was redrawn over it);
+//   - no page error.
+//
+// Usage: node tools/playtest/blackjack-table.cjs [--shots DIR]     (from the repo root; headless, about a minute; exit 0 when all hold)
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const argv = process.argv.slice(2);
+const SHOTS = argv.includes('--shots') ? argv[argv.indexOf('--shots') + 1] : '';
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  const p = path.join(process.cwd(), decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/index.html'));
+  fs.readFile(p, (err, data) => {
+    if (err) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' });
+    res.end(data);
+  });
+});
+
+const CASES = [
+  { route: 'blackjack', variant: 'base', w: 1280, h: 900, view: 'wide', ratio: 16 / 10 },
+  { route: 'blackjack', variant: 'base', w: 390, h: 844, view: 'tall', ratio: 5 / 6 },
+  { route: 'blackjackboost', variant: 'boost', w: 1280, h: 900, view: 'wide', ratio: 16 / 10 },
+  { route: 'blackjackboost', variant: 'boost', w: 390, h: 844, view: 'tall', ratio: 5 / 6 },
+];
+
+// the mean absolute difference (0 to 255) between two PNGs inside each rectangle (shares of the picture)
+const DIFF = async ({ a, b, rects }) => {
+  const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/png;base64,' + src; });
+  const [ia, ib] = await Promise.all([load(a), load(b)]);
+  const data = (im) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); return g.getImageData(0, 0, im.width, im.height); };
+  const da = data(ia);
+  const db = data(ib);
+  return rects.map(([x0, y0, x1, y1]) => {
+    let sum = 0;
+    let n = 0;
+    for (let y = Math.max(0, Math.round(y0 * da.height)); y < Math.min(da.height, Math.round(y1 * da.height)); y++) {
+      for (let x = Math.max(0, Math.round(x0 * da.width)); x < Math.min(da.width, Math.round(x1 * da.width)); x++) {
+        const i = (y * da.width + x) * 4;
+        sum += Math.abs(da.data[i] - db.data[i]) + Math.abs(da.data[i + 1] - db.data[i + 1]) + Math.abs(da.data[i + 2] - db.data[i + 2]);
+        n += 3;
+      }
+    }
+    return n ? sum / n : 0;
+  });
+};
+
+server.listen(0, '127.0.0.1', async () => {
+  const port = server.address().port;
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const fails = [];
+  for (const c of CASES) {
+    const tag = `${c.route} ${c.w}x${c.h}`;
+    const fail = (m) => { fails.push(`${tag}: ${m}`); };
+    const page = await browser.newPage({ viewport: { width: c.w, height: c.h }, deviceScaleFactor: 1 });
+    const errs = [];
+    page.on('pageerror', (e) => errs.push(String(e)));
+    try {
+      await page.goto(`http://127.0.0.1:${port}/#/${c.route}`);
+      await page.waitForSelector('.felt.is3d .bj3d canvas', { timeout: 30000 });
+      await page.waitForTimeout(1500);
+      const stage = page.locator('.felt.is3d').first();
+      const shot = async () => (await stage.screenshot()).toString('base64');
+      const facts = await page.evaluate(() => {
+        const felt = document.querySelector('.felt.is3d');
+        const plate = felt.querySelector('.bj-plate');
+        const canvas = felt.querySelector('canvas');
+        const r = felt.getBoundingClientRect();
+        const k = canvas.getBoundingClientRect();
+        return { src: plate ? plate.currentSrc || plate.src : '', natural: plate ? plate.naturalWidth : 0, w: r.width, h: r.height, off: Math.max(Math.abs(k.left - r.left), Math.abs(k.top - r.top), Math.abs(k.width - r.width), Math.abs(k.height - r.height)) };
+      });
+      const want = `assets/blackjack/table-${c.view}-${c.variant}.webp`;
+      if (!facts.src.endsWith(want)) fail(`the picture is ${facts.src.split('/').slice(-3).join('/') || 'missing'}, expected ${want}`);
+      if (!facts.natural) fail('the picture did not load');
+      if (Math.abs(facts.w / facts.h / c.ratio - 1) > 0.015) fail(`the stage is ${facts.w.toFixed(0)} by ${facts.h.toFixed(0)} (${(facts.w / facts.h).toFixed(3)}), expected ${c.ratio.toFixed(3)}`);
+      if (facts.off > 1.5) fail(`the canvas is ${facts.off.toFixed(1)} px off the stage`);
+      // the bare picture, to compare with: the same file drawn at the stage's size
+      const bare = await page.evaluate(async ({ w, h }) => {
+        const plate = document.querySelector('.felt.is3d .bj-plate');
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(w); cv.height = Math.round(h);
+        cv.getContext('2d').drawImage(plate, 0, 0, cv.width, cv.height);
+        return cv.toDataURL('image/png').split(',')[1];
+      }, facts);
+      const before = await shot();
+      // the bet circle is on the table's middle line, in the lower part of the cloth; the far corner is the top left of the lounge
+      const [chip] = await page.evaluate(DIFF, { a: bare, b: before, rects: [[0.44, c.view === 'wide' ? 0.62 : 0.66, 0.56, c.view === 'wide' ? 0.78 : 0.8]] });
+      if (chip < 4) fail(`no chip shows in the bet circle (pixel difference ${chip.toFixed(1)})`);
+      await page.locator('button', { hasText: /^Deal$/ }).click();
+      await page.waitForFunction(() => { const t = document.querySelector('.hand-player .total'); return t && t.textContent.trim() && t.textContent.trim() !== '0'; }, null, { timeout: 15000 });
+      await page.waitForTimeout(2600);
+      const after = await shot();
+      if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); fs.writeFileSync(path.join(SHOTS, `${c.route}-${c.w}-dealt.png`), Buffer.from(after, 'base64')); }
+      const labels = await page.evaluate(() => {
+        const felt = document.querySelector('.felt.is3d');
+        const r = felt.getBoundingClientRect();
+        const cs = getComputedStyle(felt);
+        return ['dealer', 'player'].map((side) => {
+          const l = felt.querySelector(`.hand-${side} .hand-label`).getBoundingClientRect();
+          return { side, x: parseFloat(cs.getPropertyValue(`--bj-${side}-x`)) / 100, y: parseFloat(cs.getPropertyValue(`--bj-${side}-y`)) / 100, l: (l.left - r.left) / r.width, r: (l.right - r.left) / r.width, t: (l.top - r.top) / r.height, b: (l.bottom - r.top) / r.height };
+        });
+      });
+      const rects = labels.map((l) => [l.r + 0.012, l.y - 0.04, l.r + 0.1, l.y + 0.04]).concat([[0.0, 0.0, 0.05, 0.05]]);
+      const diffs = await page.evaluate(DIFF, { a: before, b: after, rects });
+      labels.forEach((l, i) => {
+        if (!(l.x > 0 && l.x < 1 && l.y > 0 && l.y < 1)) fail(`the ${l.side} label has no place (${l.x}, ${l.y})`);
+        if (l.l < -0.002 || l.r > 1.002 || l.t < 0 || l.b > 1) fail(`the ${l.side} label leaves the stage (${(l.l * 100).toFixed(1)}% to ${(l.r * 100).toFixed(1)}%)`);
+        if (diffs[i] < 12) fail(`no cards show right of the ${l.side} label (pixel difference ${diffs[i].toFixed(1)})`);
+      });
+      if (diffs[2] > 2) fail(`the far corner of the picture changed (pixel difference ${diffs[2].toFixed(1)})`);
+      if (errs.length) fail('page error: ' + errs[0]);
+      console.log(`${tag}: picture ${want.split('/').pop()}, stage ${facts.w.toFixed(0)}x${facts.h.toFixed(0)}, chip ${chip.toFixed(1)}, dealer cards ${diffs[0].toFixed(1)}, player cards ${diffs[1].toFixed(1)}, corner ${diffs[2].toFixed(2)}`);
+    } catch (e) {
+      fail(String(e.message || e).split('\n')[0]);
+    }
+    await page.close();
+  }
+  await browser.close();
+  server.close();
+  if (fails.length) { console.log('BLACKJACK TABLE: ' + fails.length + ' problem(s)\n  ' + fails.join('\n  ')); process.exit(1); }
+  console.log('BLACKJACK TABLE: clean (' + CASES.length + ' stages)');
+});

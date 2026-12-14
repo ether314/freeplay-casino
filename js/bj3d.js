@@ -1,149 +1,196 @@
-// A real 3D blackjack table (Three.js): padded leather rail, felt with gold lettering, cards dealt from a shoe with
-// soft shadows, a flipping hole card, and chip stacks that pay out or get swept. The game rules stay in games/blackjack.js.
-import { createStageRenderer, makeEnvironment, glowTexture, fitToContainer, easeOutCubic, trackOnScreen } from './three-kit.js';
+// The Blackjack table (art lane, 2026-12-13, the owner's goal: "making blackjack hyper realistic and visually stunning").
+//
+// The table is a path-traced picture: tools/assets/blackjack-table.py renders it in Blender from the player's seat (printed felt, padded rail,
+// the dealer's lacquered ledge and chip tray, the shoe, the discard holder, the lounge behind). This file draws only what moves, over that
+// picture, with a camera that matches the picture's: the cards, the bet, the payout and their shadows. A phone gets a second picture from a
+// nearer, steeper seat, so a card is wide enough to read. The rules stay in games/blackjack.js.
+//
+// Every length is in metres, in the Blender scene's axes: x to the player's right, y toward the dealer, z up. T() turns a point into
+// three.js's axes (y up). The numbers below are the ones the Blender script uses and writes to table-<view>.json; change them there first.
+import { createStageRenderer, makeEnvironment, glowTexture, fitToContainer, easeOutCubic, roundedRect, trackOnScreen } from './three-kit.js';
 import { reducedMotion } from './ui.js';
 import { sfx } from './audio.js';
 
-const CW = 1.1; // card width
-const CH = 1.54; // card length
-const SPACING = 0.82;
-const ROW = { dealer: -2.0, player: 1.5 };
-const SHOE = [5.4, 0.9, -3.3];
-const BET_POS = [0, 0, 3.55];
-const SUIT_COLOR = { '♠': '#14121c', '♣': '#14121c', '♥': '#d11f3a', '♦': '#d11f3a' };
-const CHIP = { 100: ['#2563eb', '₿1'], 500: ['#c1202f', '₿5'], 1000: ['#15803d', '₿10'], 5000: ['#6d28d9', '₿50'] };
+const VIEWS = {
+  wide: { ratio: 1920 / 1200, fov: 38, target: [0, -0.075, 0], elev: 52, dist: 0.93 },
+  tall: { ratio: 1200 / 1440, fov: 41, target: [0, -0.045, 0], elev: 57, dist: 0.97 },
+};
+const PLATE = (view, variant) => `assets/blackjack/table-${view}-${variant}.webp`;
+const LAMP = [-0.14, 0.06, 1.08];
+const SHOE = { at: [0.292, 0.118], turn: (204 * Math.PI) / 180, len: 0.205, wid: 0.112 };
+const DISCARD = [-0.3, 0.125];
+const BET = [0, -0.228];
+const ROW = { player: -0.098, dealer: 0.142 };
+const TRAY = [0, 0.316];
+const DEALER_X = 0.0535; // the dealer's two card marks on the cloth are this far either side of the middle
+
+// cards and chips are 1.3 times life size (a poker card is 63.5 by 88.9 mm), as the tray's chips and the shoe in the picture are: an index reads on a phone
+const CW = 0.0826;
+const CH = 0.1156;
+const CT = 0.0007;
+const CHIP_R = 0.0254;
+const CHIP_T = 0.0043;
+const CHIP = { 100: ['#2563eb', '#16357f', '₿1'], 500: ['#c1202f', '#6f111a', '₿5'], 1000: ['#15803d', '#0b4a22', '₿10'], 5000: ['#6d28d9', '#3c1580', '₿50'] };
 const DENOMS = [5000, 1000, 500, 100];
+const STACK_AT = { 1: [[0, 0]], 2: [[-0.027, 0], [0.027, 0]], 3: [[-0.027, -0.0155], [0.027, -0.0155], [0, 0.0315]], 4: [[-0.027, -0.027], [0.027, -0.027], [-0.027, 0.027], [0.027, 0.027]] };
+const RED = '#c8102e';
+const BLACK = '#17141c';
+const SUIT_COLOR = { '♠': BLACK, '♣': BLACK, '♥': RED, '♦': RED };
 const PIPS = {
-  2: [[0.5, 0.2], [0.5, 0.8]],
-  3: [[0.5, 0.2], [0.5, 0.5], [0.5, 0.8]],
-  4: [[0.3, 0.2], [0.7, 0.2], [0.3, 0.8], [0.7, 0.8]],
-  5: [[0.3, 0.2], [0.7, 0.2], [0.5, 0.5], [0.3, 0.8], [0.7, 0.8]],
-  6: [[0.3, 0.2], [0.7, 0.2], [0.3, 0.5], [0.7, 0.5], [0.3, 0.8], [0.7, 0.8]],
-  7: [[0.3, 0.2], [0.7, 0.2], [0.5, 0.35], [0.3, 0.5], [0.7, 0.5], [0.3, 0.8], [0.7, 0.8]],
-  8: [[0.3, 0.2], [0.7, 0.2], [0.5, 0.35], [0.3, 0.5], [0.7, 0.5], [0.5, 0.65], [0.3, 0.8], [0.7, 0.8]],
-  9: [[0.3, 0.17], [0.7, 0.17], [0.3, 0.39], [0.7, 0.39], [0.5, 0.5], [0.3, 0.61], [0.7, 0.61], [0.3, 0.83], [0.7, 0.83]],
-  10: [[0.3, 0.17], [0.7, 0.17], [0.5, 0.28], [0.3, 0.39], [0.7, 0.39], [0.3, 0.61], [0.7, 0.61], [0.5, 0.72], [0.3, 0.83], [0.7, 0.83]],
+  2: [[0.5, 0.0], [0.5, 1.0]],
+  3: [[0.5, 0.0], [0.5, 0.5], [0.5, 1.0]],
+  4: [[0, 0], [1, 0], [0, 1], [1, 1]],
+  5: [[0, 0], [1, 0], [0.5, 0.5], [0, 1], [1, 1]],
+  6: [[0, 0], [1, 0], [0, 0.5], [1, 0.5], [0, 1], [1, 1]],
+  7: [[0, 0], [1, 0], [0.5, 0.25], [0, 0.5], [1, 0.5], [0, 1], [1, 1]],
+  8: [[0, 0], [1, 0], [0.5, 0.25], [0, 0.5], [1, 0.5], [0.5, 0.75], [0, 1], [1, 1]],
+  9: [[0, 0], [1, 0], [0, 0.333], [1, 0.333], [0.5, 0.5], [0, 0.667], [1, 0.667], [0, 1], [1, 1]],
+  10: [[0, 0], [1, 0], [0.5, 0.167], [0, 0.333], [1, 0.333], [0, 0.667], [1, 0.667], [0.5, 0.833], [0, 1], [1, 1]],
 };
 
-const rr = (g, x, y, w, h, r) => {
+// ---------------------------------------------------------------- drawing: the suits, as paths (a font's suit glyphs differ from phone to phone, and some draw them as emoji)
+function suitPath(g, suit, cx, cy, size) {
+  g.save();
+  g.translate(cx, cy);
+  g.scale(size, size);
   g.beginPath();
-  g.moveTo(x + r, y);
-  g.arcTo(x + w, y, x + w, y + h, r);
-  g.arcTo(x + w, y + h, x, y + h, r);
-  g.arcTo(x, y + h, x, y, r);
-  g.arcTo(x, y, x + w, y, r);
-  g.closePath();
-};
-const noiseCanvas = (size = 256, alpha = 0.16) => {
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const g = c.getContext('2d');
-  const img = g.createImageData(size, size);
-  for (let i = 0; i < img.data.length; i += 4) {
-    const v = Math.random() * 255;
-    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-    img.data[i + 3] = alpha * 255;
-  }
-  g.putImageData(img, 0, 0);
-  return c;
-};
-
-function feltTexture(THREE, renderer) {
-  const W = 2048;
-  const H = 1536;
-  const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  const g = c.getContext('2d');
-  const bg = g.createRadialGradient(W / 2, H * 0.5, 80, W / 2, H * 0.5, W * 0.62);
-  bg.addColorStop(0, '#1fb17b');
-  bg.addColorStop(0.55, '#0e6a4a');
-  bg.addColorStop(1, '#053a2a');
-  g.fillStyle = bg;
-  g.fillRect(0, 0, W, H);
-  g.globalAlpha = 0.5;
-  g.fillStyle = g.createPattern(noiseCanvas(256, 0.18), 'repeat');
-  g.fillRect(0, 0, W, H);
-  g.globalAlpha = 1;
-  // table outline: flat dealer edge, curved player edge
-  const path = (inset) => {
-    g.beginPath();
-    g.moveTo(inset, inset);
-    g.lineTo(W - inset, inset);
-    g.lineTo(W - inset, 820);
-    g.ellipse(W / 2, 820, W / 2 - inset, 716 - inset, 0, 0, Math.PI, false);
+  if (suit === '♥') {
+    g.moveTo(0, 0.48);
+    g.bezierCurveTo(-0.12, 0.34, -0.5, 0.1, -0.5, -0.17);
+    g.bezierCurveTo(-0.5, -0.36, -0.36, -0.47, -0.22, -0.47);
+    g.bezierCurveTo(-0.1, -0.47, -0.02, -0.38, 0, -0.3);
+    g.bezierCurveTo(0.02, -0.38, 0.1, -0.47, 0.22, -0.47);
+    g.bezierCurveTo(0.36, -0.47, 0.5, -0.36, 0.5, -0.17);
+    g.bezierCurveTo(0.5, 0.1, 0.12, 0.34, 0, 0.48);
+  } else if (suit === '♦') {
+    g.moveTo(0, -0.5);
+    g.quadraticCurveTo(0.15, -0.2, 0.39, 0);
+    g.quadraticCurveTo(0.15, 0.2, 0, 0.5);
+    g.quadraticCurveTo(-0.15, 0.2, -0.39, 0);
+    g.quadraticCurveTo(-0.15, -0.2, 0, -0.5);
+  } else if (suit === '♠') {
+    g.moveTo(0, -0.5);
+    g.bezierCurveTo(0.1, -0.34, 0.5, -0.1, 0.5, 0.14);
+    g.bezierCurveTo(0.5, 0.32, 0.37, 0.4, 0.25, 0.4);
+    g.bezierCurveTo(0.15, 0.4, 0.07, 0.34, 0.04, 0.26);
+    g.quadraticCurveTo(0.05, 0.42, 0.17, 0.5);
+    g.lineTo(-0.17, 0.5);
+    g.quadraticCurveTo(-0.05, 0.42, -0.04, 0.26);
+    g.bezierCurveTo(-0.07, 0.34, -0.15, 0.4, -0.25, 0.4);
+    g.bezierCurveTo(-0.37, 0.4, -0.5, 0.32, -0.5, 0.14);
+    g.bezierCurveTo(-0.5, -0.1, -0.1, -0.34, 0, -0.5);
+  } else {
+    g.arc(0, -0.25, 0.21, 0, 6.2832);
+    g.moveTo(-0.04, 0.09);
+    g.arc(-0.25, 0.09, 0.21, 0, 6.2832);
+    g.moveTo(0.46, 0.09);
+    g.arc(0.25, 0.09, 0.21, 0, 6.2832);
+    g.moveTo(-0.1, -0.1);
+    g.lineTo(0.1, -0.1);
+    g.lineTo(0.1, 0.12);
+    g.lineTo(-0.1, 0.12);
     g.closePath();
-  };
-  g.strokeStyle = 'rgba(247,201,72,.75)';
-  g.lineWidth = 7;
-  path(64);
-  g.stroke();
-  g.lineWidth = 3;
-  g.strokeStyle = 'rgba(247,201,72,.4)';
-  path(88);
-  g.stroke();
-  // lettering on arcs
-  const arcText = (text, cx, cy, radius, centerAngle, size, color) => {
-    g.save();
-    g.font = `bold ${size}px Georgia, 'Times New Roman', serif`;
-    g.fillStyle = color;
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    const spacing = size * 0.78;
-    const total = (text.length - 1) * spacing;
-    for (let i = 0; i < text.length; i++) {
-      const a = centerAngle + (-total / 2 + i * spacing) / radius;
-      g.save();
-      g.translate(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
-      g.rotate(a + Math.PI / 2);
-      g.fillText(text[i], 0, 0);
-      g.restore();
-    }
-    g.restore();
-  };
-  arcText('BLACKJACK PAYS 3 TO 2', W / 2, 1020, 560, -Math.PI / 2, 74, 'rgba(255,226,138,.62)');
-  arcText('DEALER STANDS ON ALL 17s', W / 2, 1020, 440, -Math.PI / 2, 44, 'rgba(255,226,138,.42)');
-  // betting circle
-  g.strokeStyle = 'rgba(255,226,138,.7)';
-  g.lineWidth = 6;
+    g.moveTo(-0.035, 0.1);
+    g.quadraticCurveTo(-0.045, 0.4, -0.17, 0.5);
+    g.lineTo(0.17, 0.5);
+    g.quadraticCurveTo(0.045, 0.4, 0.035, 0.1);
+  }
+  g.closePath();
+  g.fill();
+  g.restore();
+}
+
+// the court cards' emblems: a king's crown, a queen's coronet with pearls, a knave's plain circlet. This project's own drawings.
+function emblem(g, rank, cx, cy, s, gold, jewel) {
+  g.save();
+  g.translate(cx, cy);
+  g.scale(s, s);
+  g.fillStyle = gold;
   g.beginPath();
-  g.arc(W / 2, 1149, 112, 0, Math.PI * 2);
-  g.stroke();
-  g.lineWidth = 2;
-  g.beginPath();
-  g.arc(W / 2, 1149, 98, 0, Math.PI * 2);
-  g.stroke();
-  const t = new THREE.CanvasTexture(c);
+  if (rank === 'K') {
+    g.moveTo(-0.5, 0.3);
+    g.lineTo(-0.56, -0.2);
+    g.lineTo(-0.28, 0.04);
+    g.lineTo(-0.2, -0.36);
+    g.lineTo(0, 0);
+    g.lineTo(0.2, -0.36);
+    g.lineTo(0.28, 0.04);
+    g.lineTo(0.56, -0.2);
+    g.lineTo(0.5, 0.3);
+  } else if (rank === 'Q') {
+    g.moveTo(-0.46, 0.3);
+    g.lineTo(-0.5, -0.06);
+    g.quadraticCurveTo(-0.34, 0.1, -0.24, -0.16);
+    g.quadraticCurveTo(-0.14, 0.1, 0, -0.3);
+    g.quadraticCurveTo(0.14, 0.1, 0.24, -0.16);
+    g.quadraticCurveTo(0.34, 0.1, 0.5, -0.06);
+    g.lineTo(0.46, 0.3);
+  } else {
+    g.moveTo(-0.44, 0.3);
+    g.lineTo(-0.46, 0.02);
+    g.lineTo(-0.22, 0.12);
+    g.lineTo(0, -0.14);
+    g.lineTo(0.22, 0.12);
+    g.lineTo(0.46, 0.02);
+    g.lineTo(0.44, 0.3);
+  }
+  g.closePath();
+  g.fill();
+  g.fillRect(-0.5, 0.34, 1, 0.1);
+  const dots = rank === 'K' ? [[-0.56, -0.26], [-0.2, -0.42], [0.2, -0.42], [0.56, -0.26]] : rank === 'Q' ? [[-0.5, -0.12], [-0.24, -0.22], [0, -0.36], [0.24, -0.22], [0.5, -0.12]] : [[0, -0.2]];
+  for (const [x, y] of dots) {
+    g.beginPath();
+    g.arc(x, y, 0.065, 0, 6.2832);
+    g.fill();
+  }
+  g.fillStyle = jewel;
+  for (const x of [-0.3, 0, 0.3]) {
+    g.beginPath();
+    g.arc(x, 0.39, 0.035, 0, 6.2832);
+    g.fill();
+  }
+  g.restore();
+}
+
+const TEX_W = 512;
+const TEX_H = 716;
+function finish(THREE, renderer, canvas) {
+  const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return t;
 }
+function paper(g) {
+  g.fillStyle = '#fbfaf4';
+  g.fillRect(0, 0, TEX_W, TEX_H);
+  const edge = g.createRadialGradient(TEX_W / 2, TEX_H / 2, TEX_H * 0.3, TEX_W / 2, TEX_H / 2, TEX_H * 0.72);
+  edge.addColorStop(0, 'rgba(120,110,90,0)');
+  edge.addColorStop(1, 'rgba(120,110,90,0.09)');
+  g.fillStyle = edge;
+  g.fillRect(0, 0, TEX_W, TEX_H);
+}
 
+/** A card's face: jumbo corner indices (a casino card's, so a phone can read them), the pips, and for the court cards an emblem and a letter in a framed panel. */
 function cardFaceTexture(THREE, renderer, rank, suit) {
-  const W = 256;
-  const H = 358;
   const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
+  c.width = TEX_W;
+  c.height = TEX_H;
   const g = c.getContext('2d');
-  const bg = g.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#ffffff');
-  bg.addColorStop(1, '#e8eaf3');
-  rr(g, 2, 2, W - 4, H - 4, 18);
-  g.fillStyle = bg;
-  g.fill();
-  g.strokeStyle = 'rgba(0,0,0,.28)';
-  g.lineWidth = 3;
-  g.stroke();
+  const W = TEX_W;
+  const H = TEX_H;
+  paper(g);
   const col = SUIT_COLOR[suit];
   g.fillStyle = col;
   g.textAlign = 'center';
-  g.textBaseline = 'middle';
+  g.textBaseline = 'alphabetic';
   const corner = () => {
-    g.font = "bold 50px Georgia, 'Times New Roman', serif";
-    g.fillText(rank, 36, 56);
-    g.font = '40px system-ui, Arial, sans-serif';
-    g.fillText(suit, 36, 104);
+    g.save();
+    g.translate(66, 112);
+    if (rank === '10') g.scale(0.74, 1);
+    g.font = "700 116px Georgia, 'Times New Roman', serif";
+    g.fillText(rank, 0, 0);
+    g.restore();
+    suitPath(g, suit, 66, 172, 76);
   };
   corner();
   g.save();
@@ -154,69 +201,125 @@ function cardFaceTexture(THREE, renderer, rank, suit) {
   const n = Number(rank);
   if (PIPS[n]) {
     for (const [px, py] of PIPS[n]) {
+      const x = W * (0.335 + px * 0.33);
+      const y = H * (0.2 + py * 0.6);
       g.save();
-      g.translate(W * (0.22 + px * 0.56), H * (0.13 + py * 0.74));
+      g.translate(x, y);
       if (py > 0.5) g.rotate(Math.PI);
-      g.font = '58px system-ui, Arial, sans-serif';
-      g.fillText(suit, 0, 0);
+      suitPath(g, suit, 0, 0, 96);
       g.restore();
     }
   } else if (rank === 'A') {
-    g.font = '170px system-ui, Arial, sans-serif';
-    g.fillText(suit, W / 2, H / 2 + 6);
+    if (suit === '♠') {
+      // the ace of spades carries the deck's flourish: a ring of fine dots round the pip
+      g.save();
+      g.translate(W / 2, H / 2);
+      for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * 6.2832;
+        g.beginPath();
+        g.arc(Math.cos(a) * 168, Math.sin(a) * 168, i % 4 ? 3 : 6, 0, 6.2832);
+        g.fill();
+      }
+      g.lineWidth = 3;
+      g.strokeStyle = col;
+      g.beginPath();
+      g.arc(0, 0, 150, 0, 6.2832);
+      g.stroke();
+      g.restore();
+      suitPath(g, suit, W / 2, H / 2 - 4, 210);
+    } else suitPath(g, suit, W / 2, H / 2, 236);
   } else {
-    // court cards: an original ornamental frame with a monogram, not a portrait
-    rr(g, 62, 70, W - 124, H - 140, 12);
-    const fr = g.createLinearGradient(0, 0, W, H);
-    fr.addColorStop(0, '#fff3b0');
-    fr.addColorStop(0.5, '#d89a1a');
-    fr.addColorStop(1, '#f7c948');
-    g.lineWidth = 6;
-    g.strokeStyle = fr;
-    g.stroke();
-    g.fillStyle = col;
-    g.globalAlpha = 0.1;
-    g.fill();
-    g.globalAlpha = 1;
-    g.fillStyle = col;
-    g.font = "bold 132px Georgia, 'Times New Roman', serif";
-    g.fillText(rank, W / 2, H / 2 - 4);
-    g.font = '46px system-ui, Arial, sans-serif';
-    g.fillText(suit, W / 2, H / 2 - 92);
+    // court cards: an emblem and the letter, twice, in a framed panel of fine lattice. Two-way, like any court card.
+    const x0 = 128;
+    const y0 = 86;
+    const pw = W - 256;
+    const ph = H - 172;
+    const gold = g.createLinearGradient(x0, y0, x0 + pw, y0 + ph);
+    gold.addColorStop(0, '#e8c765');
+    gold.addColorStop(0.5, '#b8891d');
+    gold.addColorStop(1, '#e2bd55');
     g.save();
-    g.translate(W / 2, H / 2 + 92);
-    g.rotate(Math.PI);
-    g.fillText(suit, 0, 0);
+    rrect(g, x0, y0, pw, ph, 18);
+    g.fillStyle = col === RED ? '#fdf1ee' : '#eef0f6';
+    g.fill();
+    g.clip();
+    g.strokeStyle = col;
+    g.globalAlpha = 0.13;
+    g.lineWidth = 2;
+    for (let i = -H; i < W + H; i += 26) {
+      g.beginPath();
+      g.moveTo(i, 0);
+      g.lineTo(i + H, H);
+      g.moveTo(i + H, 0);
+      g.lineTo(i, H);
+      g.stroke();
+    }
+    g.globalAlpha = 1;
     g.restore();
+    g.lineWidth = 7;
+    g.strokeStyle = gold;
+    rrect(g, x0, y0, pw, ph, 18);
+    g.stroke();
+    g.lineWidth = 2;
+    g.strokeStyle = col;
+    rrect(g, x0 + 11, y0 + 11, pw - 22, ph - 22, 10);
+    g.stroke();
+    const half = () => {
+      emblem(g, rank, W / 2, y0 + 78, 112, gold, col);
+      g.fillStyle = col;
+      g.font = "700 168px Georgia, 'Times New Roman', serif";
+      g.fillText(rank, W / 2, y0 + 258);
+    };
+    half();
+    g.save();
+    g.translate(W, H);
+    g.rotate(Math.PI);
+    half();
+    g.restore();
+    // the waist: a gold rule with the suit on it
+    g.fillStyle = gold;
+    g.fillRect(x0 + 24, H / 2 - 2, pw - 48, 4);
+    g.fillStyle = col === RED ? '#fdf1ee' : '#eef0f6';
+    g.beginPath();
+    g.arc(W / 2, H / 2, 30, 0, 6.2832);
+    g.fill();
+    g.fillStyle = col;
+    suitPath(g, suit, W / 2, H / 2, 40);
   }
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return t;
+  return finish(THREE, renderer, c);
+}
+function rrect(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
 }
 
+/** The back: crimson lattice in a white border, a gold frame and a medallion. It reads the same either way up, and matches the card in the shoe's mouth. */
 function cardBackTexture(THREE, renderer) {
-  const W = 256;
-  const H = 358;
   const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
+  c.width = TEX_W;
+  c.height = TEX_H;
   const g = c.getContext('2d');
-  rr(g, 2, 2, W - 4, H - 4, 18);
-  g.fillStyle = '#ffffff';
-  g.fill();
-  rr(g, 14, 14, W - 28, H - 28, 10);
-  const pg = g.createLinearGradient(0, 0, W, H);
-  pg.addColorStop(0, '#7b3fe4');
-  pg.addColorStop(1, '#4a1aa0');
-  g.fillStyle = pg;
-  g.fill();
+  const W = TEX_W;
+  const H = TEX_H;
+  paper(g);
+  const m = 30;
   g.save();
-  rr(g, 14, 14, W - 28, H - 28, 10);
+  rrect(g, m, m, W - m * 2, H - m * 2, 22);
+  const field = g.createLinearGradient(0, 0, W, H);
+  field.addColorStop(0, '#a01b2b');
+  field.addColorStop(0.5, '#82131f');
+  field.addColorStop(1, '#9a1928');
+  g.fillStyle = field;
+  g.fill();
   g.clip();
-  g.strokeStyle = 'rgba(255,255,255,.22)';
-  g.lineWidth = 3;
-  for (let i = -H; i < W + H; i += 22) {
+  g.strokeStyle = 'rgba(255,214,190,.3)';
+  g.lineWidth = 2.5;
+  for (let i = -H; i < W + H; i += 34) {
     g.beginPath();
     g.moveTo(i, 0);
     g.lineTo(i + H, H);
@@ -224,212 +327,222 @@ function cardBackTexture(THREE, renderer) {
     g.lineTo(i, H);
     g.stroke();
   }
+  g.fillStyle = 'rgba(255,224,170,.55)';
+  for (let y = m + 4; y < H; y += 17) for (let x = m + ((Math.round((y - m - 4) / 17) % 2) ? 17 : 0); x < W; x += 34) {
+    g.beginPath();
+    g.arc(x + 1, y, 2.6, 0, 6.2832);
+    g.fill();
+  }
   g.restore();
-  g.strokeStyle = '#f7c948';
+  const gold = g.createLinearGradient(0, 0, W, H);
+  gold.addColorStop(0, '#f1d57f');
+  gold.addColorStop(0.5, '#c79a2e');
+  gold.addColorStop(1, '#efcf74');
+  g.strokeStyle = gold;
   g.lineWidth = 5;
-  rr(g, 26, 26, W - 52, H - 52, 8);
+  rrect(g, m + 16, m + 16, W - m * 2 - 32, H - m * 2 - 32, 12);
   g.stroke();
-  g.fillStyle = '#f7c948';
+  g.lineWidth = 2;
+  rrect(g, m + 26, m + 26, W - m * 2 - 52, H - m * 2 - 52, 8);
+  g.stroke();
+  g.fillStyle = '#7a1020';
   g.beginPath();
-  g.moveTo(W / 2, H / 2 - 54);
-  g.lineTo(W / 2 + 40, H / 2);
-  g.lineTo(W / 2, H / 2 + 54);
-  g.lineTo(W / 2 - 40, H / 2);
-  g.closePath();
+  g.arc(W / 2, H / 2, 82, 0, 6.2832);
   g.fill();
-  g.fillStyle = '#4a1aa0';
+  g.lineWidth = 6;
   g.beginPath();
-  g.arc(W / 2, H / 2, 14, 0, 6.283);
-  g.fill();
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return t;
+  g.arc(W / 2, H / 2, 82, 0, 6.2832);
+  g.stroke();
+  g.lineWidth = 2;
+  g.beginPath();
+  g.arc(W / 2, H / 2, 68, 0, 6.2832);
+  g.stroke();
+  g.fillStyle = gold;
+  suitPath(g, '♦', W / 2, H / 2, 92);
+  g.fillStyle = '#7a1020';
+  suitPath(g, '♦', W / 2, H / 2, 44);
+  return finish(THREE, renderer, c);
 }
 
+/** A chip's face and its edge: six pale inserts, a ring, and the amount on a cream inlay. */
 function chipTextures(THREE, renderer, amount) {
-  const [color, label] = CHIP[amount];
+  const [color, deep, label] = CHIP[amount];
   const S = 256;
   const top = document.createElement('canvas');
   top.width = top.height = S;
   const g = top.getContext('2d');
-  g.fillStyle = color;
+  g.translate(S / 2, S / 2);
+  const body = g.createRadialGradient(0, 0, 40, 0, 0, S / 2);
+  body.addColorStop(0, color);
+  body.addColorStop(1, deep);
+  g.fillStyle = body;
   g.beginPath();
-  g.arc(S / 2, S / 2, S / 2, 0, 6.283);
+  g.arc(0, 0, S / 2, 0, 6.2832);
   g.fill();
-  g.strokeStyle = '#fff';
-  g.lineWidth = 26;
-  g.setLineDash([34, 34]);
+  g.fillStyle = '#f6f0e0';
+  for (let i = 0; i < 6; i++) {
+    g.save();
+    g.rotate((i / 6) * 6.2832);
+    g.beginPath();
+    g.arc(0, 0, S / 2, -0.2, 0.2);
+    g.arc(0, 0, S / 2 - 30, 0.2, -0.2, true);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+  g.strokeStyle = 'rgba(255,255,255,.85)';
+  g.lineWidth = 4;
   g.beginPath();
-  g.arc(S / 2, S / 2, S / 2 - 22, 0, 6.283);
+  g.arc(0, 0, 90, 0, 6.2832);
   g.stroke();
-  g.setLineDash([]);
-  g.fillStyle = 'rgba(0,0,0,.22)';
+  g.fillStyle = '#f7f1e2';
   g.beginPath();
-  g.arc(S / 2, S / 2, 78, 0, 6.283);
+  g.arc(0, 0, 80, 0, 6.2832);
   g.fill();
-  g.strokeStyle = '#fff';
-  g.lineWidth = 6;
+  g.strokeStyle = color;
+  g.lineWidth = 5;
   g.beginPath();
-  g.arc(S / 2, S / 2, 84, 0, 6.283);
+  g.arc(0, 0, 70, 0, 6.2832);
   g.stroke();
-  g.fillStyle = '#fff';
-  g.font = "bold 70px 'Lilita One', system-ui, Arial, sans-serif";
+  g.fillStyle = deep;
+  g.font = `400 ${label.length > 2 ? 58 : 68}px 'Lilita One', system-ui, Arial, sans-serif`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText(label, S / 2, S / 2 + 4);
+  g.fillText(label, 0, 4);
   const side = document.createElement('canvas');
-  side.width = 128;
+  side.width = 192;
   side.height = 16;
   const sg = side.getContext('2d');
-  for (let i = 0; i < 8; i++) {
-    sg.fillStyle = i % 2 ? '#fff' : color;
-    sg.fillRect(i * 16, 0, 16, 16);
-  }
-  const mk = (cv, repeat) => {
-    const t = new THREE.CanvasTexture(cv);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    if (repeat) t.wrapS = THREE.RepeatWrapping;
-    return t;
-  };
-  return { top: mk(top), side: mk(side, true) };
+  sg.fillStyle = color;
+  sg.fillRect(0, 0, 192, 16);
+  sg.fillStyle = '#f6f0e0';
+  for (let i = 0; i < 6; i++) sg.fillRect(i * 32 + 10, 0, 12, 16);
+  sg.fillStyle = 'rgba(0,0,0,.18)';
+  sg.fillRect(0, 0, 192, 2);
+  sg.fillRect(0, 14, 192, 2);
+  const sideTex = finish(THREE, renderer, side);
+  sideTex.wrapS = THREE.RepeatWrapping;
+  return { top: finish(THREE, renderer, top), side: sideTex };
 }
 
-export async function createBlackjackScene(container) {
-  const { THREE, renderer } = await createStageRenderer(container);
-  const onScreen = trackOnScreen(container); // skip drawing while the table is scrolled out of view (the card animations still run, because the game awaits them)
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  const scene = new THREE.Scene();
-  scene.environment = makeEnvironment(THREE, renderer);
-  const camera = new THREE.PerspectiveCamera(34, 1.6, 0.1, 100);
-
-  // lights: warm key with soft shadows, a warm pool over the felt, a cool rim
-  scene.add(new THREE.AmbientLight(0xffffff, 0.5));
-  const key = new THREE.DirectionalLight(0xfff0d8, 2.6);
-  key.position.set(-4, 10, 5);
-  key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
-  key.shadow.camera.left = -10;
-  key.shadow.camera.right = 10;
-  key.shadow.camera.top = 8;
-  key.shadow.camera.bottom = -8;
-  key.shadow.bias = -0.0004;
-  key.shadow.radius = 5;
-  scene.add(key);
-  const pool = new THREE.PointLight(0xffc87a, 90, 30, 2);
-  pool.position.set(0, 6, 1.5);
-  scene.add(pool);
-  const rim = new THREE.PointLight(0x9ab8ff, 40, 40, 2);
-  rim.position.set(7, 3, -6);
-  scene.add(rim);
-
-  // table: felt top, padded leather rail with a gold inlay, wooden body
-  const tableShape = (off) => {
-    const s = new THREE.Shape();
-    s.moveTo(-7 - off, 4.5 + off);
-    s.lineTo(7 + off, 4.5 + off);
-    s.lineTo(7 + off, -1);
-    s.absellipse(0, -1, 7 + off, 4.8 + off, 0, -Math.PI, true);
-    s.closePath();
-    return s;
-  };
-  const feltGeo = new THREE.ShapeGeometry(tableShape(0), 64);
-  const pos = feltGeo.attributes.position;
-  const uv = feltGeo.attributes.uv;
-  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + 7) / 14, (pos.getY(i) + 5.8) / 10.3);
-  feltGeo.rotateX(-Math.PI / 2);
-  const felt = new THREE.Mesh(feltGeo, new THREE.MeshStandardMaterial({ map: feltTexture(THREE, renderer), roughness: 0.95, metalness: 0 }));
-  felt.receiveShadow = true;
-  scene.add(felt);
-
-  const ringGeo = (outer, inner, depth, bevel) => {
-    const s = tableShape(outer);
-    s.holes.push(new THREE.Path(tableShape(inner).getPoints(64).reverse()));
-    const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 6, curveSegments: 48 });
-    g.rotateX(-Math.PI / 2);
-    return g;
-  };
-  const leather = new THREE.MeshStandardMaterial({ color: 0x3c1c10, roughness: 0.5, metalness: 0.08, envMapIntensity: 1.1 });
-  const rail = new THREE.Mesh(ringGeo(1.5, 0.02, 0.42, 0.2), leather);
-  rail.position.y = -0.02;
-  rail.castShadow = true;
-  rail.receiveShadow = true;
-  scene.add(rail);
-  const gold = new THREE.MeshStandardMaterial({ color: 0xf2b830, metalness: 1, roughness: 0.28, envMapIntensity: 1.5 });
-  const inlay = new THREE.Mesh(ringGeo(0.62, 0.52, 0.02, 0.02), gold);
-  inlay.position.y = 0.66;
-  scene.add(inlay);
-  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(tableShape(2.0), { depth: 1.0, bevelEnabled: false, curveSegments: 48 }).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x1c0e08, roughness: 0.7 }));
-  body.position.y = -1.1;
-  body.castShadow = true;
-  body.receiveShadow = true;
-  scene.add(body);
-
-  // the shoe: a beveled wedge (tall at the back, low at the exit), a stack of cards lying on its slope, and gold trim at the exit and the back.
-  // It faces the middle of the table; the cards still fly from SHOE, which sits just above the front of the stack.
-  const shoe = new THREE.Group();
-  // the table's gold is fully metallic and reflects the dark room, which makes small trim look black from the camera; the shoe's trim is a warmer, less metallic gold
-  const shoeGold = new THREE.MeshStandardMaterial({ color: 0xf5c040, metalness: 0.7, roughness: 0.32, emissive: 0x3a2400, envMapIntensity: 1.2 });
-  const shoeBodyMat = new THREE.MeshStandardMaterial({ color: 0x1b0f33, roughness: 0.28, metalness: 0.35, envMapIntensity: 1.3 });
-  const profile = new THREE.Shape();
-  profile.moveTo(-0.85, 0);
-  profile.lineTo(0.85, 0);
-  profile.lineTo(0.85, 0.78);
-  profile.lineTo(0, 0.6);
-  profile.lineTo(-0.85, 0.4);
-  profile.closePath();
-  const shoeBody = new THREE.Mesh(new THREE.ExtrudeGeometry(profile, { depth: 1.0, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.035, bevelSegments: 2 }).translate(0, 0, -0.5), shoeBodyMat);
-  shoeBody.castShadow = true;
-  shoe.add(shoeBody);
-  const slope = Math.atan2(0.2, 0.85);
-  const stack = new THREE.Group();
-  for (let i = 0; i < 9; i++) {
-    const card = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.018, 0.78), new THREE.MeshStandardMaterial({ color: i % 2 ? 0xf3eddc : 0xe6dfcb, roughness: 0.7 }));
-    card.position.y = i * 0.019;
-    stack.add(card);
+/** A soft dark patch: the shade under a card or a chip stack where it meets the cloth. */
+function shadeTexture(THREE, round) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  if (round) {
+    const r = g.createRadialGradient(64, 64, 22, 64, 64, 62);
+    r.addColorStop(0, 'rgba(0,0,0,.85)');
+    r.addColorStop(0.55, 'rgba(0,0,0,.5)');
+    r.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, 128, 128);
+  } else {
+    g.filter = 'blur(7px)';
+    g.fillStyle = 'rgba(0,0,0,.9)';
+    rrect(g, 18, 18, 92, 92, 10);
+    g.fill();
   }
-  stack.position.set(-0.28, 0.49, 0);
-  stack.rotation.z = slope;
-  shoe.add(stack);
-  const lip = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.3, 1.02), shoeGold); // the gold exit lip
-  lip.position.set(-0.86, 0.22, 0);
-  shoe.add(lip);
-  const backPlate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.62, 0.98), shoeGold);
-  backPlate.position.set(0.87, 0.4, 0);
-  shoe.add(backPlate);
-  const shoeRail = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.035, 0.05), shoeGold); // a gold line along each side of the slope
-  for (const z of [-0.5, 0.5]) {
-    const r = shoeRail.clone();
-    r.position.set(0, 0.51, z);
-    r.rotation.z = slope * 0.9;
-    shoe.add(r);
-  }
-  shoe.position.set(SHOE[0] + 0.2, 0.0, SHOE[2]);
-  shoe.rotation.y = 0.54;
-  shoe.scale.setScalar(1.15);
-  scene.add(shoe);
+  return new THREE.CanvasTexture(c);
+}
 
-  // soft contact shadow + drifting warm bokeh
-  // The floor only shows the table's shadow (ShadowMaterial draws nothing else), so there is no edge to see at the canvas border.
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 20).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.5 }));
-  floor.position.y = -1.2;
-  floor.receiveShadow = true;
-  scene.add(floor);
-  const glow = glowTexture(THREE, '255,214,140');
-  const bokeh = Array.from({ length: 14 }, () => {
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0xffd9a0, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.18 + Math.random() * 0.25 }));
-    s.position.set((Math.random() - 0.5) * 22, -4.5 + Math.random() * 3, -6 - Math.random() * 6);
-    s.scale.setScalar(0.8 + Math.random() * 1.8);
-    s.userData.phase = Math.random() * 6.28;
-    scene.add(s);
-    return s;
+const loadPicture = (src) =>
+  new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.alt = '';
+    img.draggable = false;
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('missing ' + src));
+    img.src = src;
   });
 
-  // cards and chips
-  const cardGeo = new THREE.BoxGeometry(CW, 0.014, CH);
-  const edge = new THREE.MeshStandardMaterial({ color: 0xf4f4f8, roughness: 0.6 });
+/**
+ * The table in `container`. `variant` is 'base' (the felt reads "pays 3 to 2") or 'boost' ("pays 2.2 to 1").
+ * Resolves once the table's picture has loaded, so the caller swaps the flat felt for it in one step.
+ */
+export async function createBlackjackScene(container, { variant = 'base' } = {}) {
+  // the stage is the phone's tall shape under 601 px (css/bj3d.css, the same query); the stage itself is not laid out yet when this runs
+  const viewOf = () => (matchMedia('(max-width: 600px)').matches ? 'tall' : 'wide');
+  let viewName = viewOf();
+  const plate = await loadPicture(PLATE(viewName, variant));
+  plate.className = 'bj-plate';
+  plate.setAttribute('aria-hidden', 'true');
+  container.append(plate);
+  const { THREE, renderer } = await createStageRenderer(container);
+  const onScreen = trackOnScreen(container); // skip drawing while the table is scrolled out of view (the card animations still run, because the game awaits them)
+  renderer.toneMapping = THREE.NoToneMapping; // the picture is already graded; the cards over it stay paper white
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  scene.environment = makeEnvironment(THREE, renderer);
+  scene.environmentIntensity = 0.5;
+  const T = (x, y, z = 0) => new THREE.Vector3(x, z, -y);
+  const camera = new THREE.PerspectiveCamera(38, 1.6, 0.05, 20);
+  const seat = () => {
+    const v = VIEWS[viewName];
+    const el = (v.elev * Math.PI) / 180;
+    camera.fov = v.fov;
+    camera.aspect = v.ratio; // the picture's own shape: if the stage is ever another shape, the cards stretch exactly as the picture does
+    camera.position.copy(T(v.target[0], v.target[1] - v.dist * Math.cos(el), v.target[2] + v.dist * Math.sin(el)));
+    camera.lookAt(T(...v.target));
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+  };
+  seat();
+
+  // light: the pendant lamp of the picture (it casts the shadows), and the room's soft fill
+  scene.add(new THREE.HemisphereLight(0xfff1dc, 0x2f6b50, 1.05));
+  const key = new THREE.DirectionalLight(0xffe4bd, 1.78);
+  key.position.copy(T(...LAMP));
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -0.6, right: 0.6, top: 0.6, bottom: -0.6, near: 0.2, far: 2.4 });
+  key.shadow.bias = -0.0004;
+  key.shadow.normalBias = 0.0008;
+  key.shadow.radius = 5;
+  scene.add(key);
+
+  // the cloth takes the shadows; the shoe hides a card until it has left the mouth
+  const cloth = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.1).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.4 }));
+  cloth.position.copy(T(0, -0.02, 0.0001));
+  cloth.receiveShadow = true;
+  cloth.renderOrder = 1;
+  scene.add(cloth);
+  const hide = new THREE.MeshBasicMaterial({ colorWrite: false });
+  const wedge = new THREE.Shape();
+  const sl = SHOE.len / 2;
+  wedge.moveTo(-sl, 0);
+  wedge.lineTo(sl, 0.012); // the mouth: the body starts a card's height above the cloth at its front
+  wedge.lineTo(sl, 0.046);
+  wedge.lineTo(sl - 0.03, 0.064);
+  wedge.lineTo(-sl, 0.112);
+  wedge.closePath();
+  const shoeBlock = new THREE.Mesh(new THREE.ExtrudeGeometry(wedge, { depth: SHOE.wid, bevelEnabled: false }).translate(0, 0, -SHOE.wid / 2), hide);
+  shoeBlock.position.copy(T(SHOE.at[0], SHOE.at[1], 0));
+  shoeBlock.rotation.y = SHOE.turn; // the wedge's long side is its own x, which this turns to the shoe's heading
+  scene.add(shoeBlock);
+  const shoeDir = [Math.cos(SHOE.turn), Math.sin(SHOE.turn)];
+  const MOUTH = [SHOE.at[0] + shoeDir[0] * (sl - 0.035), SHOE.at[1] + shoeDir[1] * (sl - 0.035), 0.006]; // a card starts inside the shoe and slides out under its plate
+  const SHOE_YAW = SHOE.turn - Math.PI / 2 - Math.PI; // a card in the shoe lies along the shoe
+
+  // cards
+  const cardShape = roundedRect(new THREE.Shape(), CW, CH, 0.0044);
+  const cardGeo = new THREE.ExtrudeGeometry(cardShape, { depth: CT, bevelEnabled: false, curveSegments: 5 });
+  {
+    const pos = cardGeo.attributes.position;
+    const uv = cardGeo.attributes.uv;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / CW + 0.5, pos.getY(i) / CH + 0.5);
+    const [caps, sides] = cardGeo.groups;
+    cardGeo.clearGroups();
+    cardGeo.addGroup(caps.start, caps.count / 2, 1); // the under side: the back
+    cardGeo.addGroup(caps.start + caps.count / 2, caps.count / 2, 0); // the upper side: the face
+    cardGeo.addGroup(sides.start, sides.count, 2);
+    cardGeo.translate(0, 0, -CT / 2);
+    cardGeo.rotateX(-Math.PI / 2);
+  }
+  const edge = new THREE.MeshStandardMaterial({ color: 0xf1ede2, roughness: 0.7 });
   const backTex = cardBackTexture(THREE, renderer);
   const faceCache = new Map();
   const faceTex = (rank, suit) => {
@@ -437,15 +550,27 @@ export async function createBlackjackScene(container) {
     if (!faceCache.has(k)) faceCache.set(k, cardFaceTexture(THREE, renderer, rank, suit));
     return faceCache.get(k);
   };
+  const cardShade = shadeTexture(THREE, false);
+  const chipShade = shadeTexture(THREE, true);
+  const shadeGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+  const shadeOf = (tex, w, h, opacity) => {
+    const m = new THREE.Mesh(shadeGeo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity, depthWrite: false }));
+    m.scale.set(w, 1, h);
+    m.renderOrder = 2;
+    m.userData.opacity = opacity;
+    return m;
+  };
+
   const chipCache = new Map();
   const chipMats = (amount) => {
     if (!chipCache.has(amount)) {
       const t = chipTextures(THREE, renderer, amount);
-      chipCache.set(amount, [new THREE.MeshStandardMaterial({ map: t.side, roughness: 0.45, envMapIntensity: 0.8 }), new THREE.MeshStandardMaterial({ map: t.top, roughness: 0.4, envMapIntensity: 0.8 }), new THREE.MeshStandardMaterial({ map: t.top, roughness: 0.4 })]);
+      const face = new THREE.MeshStandardMaterial({ map: t.top, roughness: 0.5 });
+      chipCache.set(amount, [new THREE.MeshStandardMaterial({ map: t.side, roughness: 0.55 }), face, face]);
     }
     return chipCache.get(amount);
   };
-  const chipGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.075, 48);
+  const chipGeo = new THREE.CylinderGeometry(CHIP_R, CHIP_R, CHIP_T, 40);
 
   const hands = { dealer: [], player: [] };
   const anims = [];
@@ -458,39 +583,75 @@ export async function createBlackjackScene(container) {
       }
       anims.push({ t0: performance.now(), dur, fn, resolve });
     });
+  const wait = (ms) => run(ms, () => {});
+
+  // where the hand labels go: just left of each hand, as a share of the stage (the page reads --bj-<side>-x and -y)
+  const stage = container.parentElement || container;
+  const probe = new THREE.Vector3();
+  const pin = (side) => {
+    const list = hands[side];
+    const first = list[0];
+    const x = (first ? first.tx : side === 'dealer' ? -DEALER_X : 0) - CW / 2 - 0.012;
+    const y = first ? first.ty : ROW[side];
+    probe.copy(T(x, y, 0)).project(camera);
+    stage.style.setProperty(`--bj-${side}-x`, ((probe.x * 0.5 + 0.5) * 100).toFixed(2) + '%');
+    stage.style.setProperty(`--bj-${side}-y`, ((-probe.y * 0.5 + 0.5) * 100).toFixed(2) + '%');
+  };
 
   const layout = (side) => {
     const list = hands[side];
     const n = list.length;
+    // the player's cards overlap up and to the right, so every index shows; the dealer's first two lie side by side on their marks, and a
+    // longer hand closes up from the first mark, so it stays clear of the shoe and its label does not move
+    const dx = side === 'player' ? 0.031 : Math.min(2 * DEALER_X, 0.2 / Math.max(1, n - 1));
+    const dy = side === 'player' ? 0.016 : 0;
     list.forEach((c, i) => {
-      c.tx = (i - (n - 1) / 2) * SPACING;
-      c.tz = ROW[side] + (i % 2) * 0.03;
-      c.ty = 0.02 + i * 0.017;
+      c.tx = side === 'player' ? (i - (n - 1) / 2) * dx : -DEALER_X + i * dx;
+      c.ty = ROW[side] + (side === 'player' ? (i - (n - 1) / 2) * dy : 0);
+      c.tz = CT / 2 + 0.0003 + i * 0.0009;
     });
+    pin(side);
   };
 
+  const place = (c, x, y, z, yaw, flip, tilt = 0) => {
+    c.mesh.position.copy(T(x, y, z));
+    c.mesh.rotation.set(tilt, yaw, flip);
+    // the shade lies just under the card where it rests (so it also falls on the card below), a little away from the lamp
+    c.shade.position.copy(T(x + 0.0022, y - 0.0028, Math.min(z, c.tz) - CT / 2 - 0.00012));
+    c.shade.rotation.y = yaw;
+    c.shade.material.opacity = c.shade.userData.opacity * Math.max(0, 1 - (z - c.tz) / 0.03);
+  };
   const makeCard = (card, faceDown) => {
-    const mats = [edge, edge, new THREE.MeshStandardMaterial({ map: faceTex(card.r, card.suit), roughness: 0.45 }), new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.45 }), edge, edge];
-    const m = new THREE.Mesh(cardGeo, mats);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    m.rotation.z = faceDown ? Math.PI : 0;
-    return m;
+    const mats = [new THREE.MeshStandardMaterial({ map: faceTex(card.r, card.suit), roughness: 0.46 }), new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.46 }), edge];
+    const mesh = new THREE.Mesh(cardGeo, mats);
+    mesh.rotation.order = 'YZX'; // turn on the table, then roll over the long edge, then tip
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    const shade = shadeOf(cardShade, (CW + 0.005) / 0.72, (CH + 0.005) / 0.72, 0.62); // the patch's dark core is 72% of it: a card and 2.5 mm each side
+    scene.add(mesh, shade);
+    return { mesh, shade, card, faceDown, fly: true, yaw: (Math.random() - 0.5) * 0.07, x: 0, y: 0 };
+  };
+  const dropCard = (c) => {
+    scene.remove(c.mesh, c.shade);
+    c.mesh.material[0].dispose();
+    c.mesh.material[1].dispose();
+    c.shade.material.dispose();
   };
 
+  const glow = glowTexture(THREE, '255,226,150');
   const burst = (x, y, z, n = 10) => {
     if (reducedMotion()) return;
     for (let i = 0; i < n; i++) {
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: 0xffe9a0, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
-      s.position.set(x, y, z);
-      s.scale.setScalar(0.2 + Math.random() * 0.3);
+      const size = 0.012 + Math.random() * 0.02;
+      s.scale.setScalar(size);
       scene.add(s);
-      const vx = (Math.random() - 0.5) * 3;
-      const vy = 1.5 + Math.random() * 2.5;
-      const vz = (Math.random() - 0.5) * 3;
-      run(900 + Math.random() * 500, (p) => {
-        s.position.set(x + vx * p, y + vy * p - 2.2 * p * p, z + vz * p);
-        s.material.opacity = 1 - p;
+      const vx = (Math.random() - 0.5) * 0.2;
+      const vy = (Math.random() - 0.5) * 0.2;
+      const vz = 0.1 + Math.random() * 0.16;
+      run(800 + Math.random() * 500, (p) => {
+        s.position.copy(T(x + vx * p, y + vy * p, z + vz * p - 0.14 * p * p));
+        s.material.opacity = 1 - p * p;
         if (p >= 1) {
           scene.remove(s);
           s.material.dispose();
@@ -501,9 +662,13 @@ export async function createBlackjackScene(container) {
 
   // ---- chips ----
   let bet = 0;
-  let betGroup = new THREE.Group();
-  betGroup.position.set(...BET_POS);
-  scene.add(betGroup);
+  const newStackGroup = (x, y) => {
+    const g = new THREE.Group();
+    g.position.copy(T(x, y, 0));
+    scene.add(g);
+    return g;
+  };
+  const betGroup = newStackGroup(...BET);
   const buildChips = (amount, group) => {
     group.clear();
     let left = amount;
@@ -511,14 +676,20 @@ export async function createBlackjackScene(container) {
     for (const d of DENOMS) {
       const n = Math.floor(left / d);
       left -= n * d;
-      if (n) stacks.push([d, Math.min(n, 9)]);
+      if (n) stacks.push([d, Math.min(n, 12)]);
     }
+    const at = STACK_AT[stacks.length] || [];
     stacks.forEach(([d, n], k) => {
-      const x = (k - (stacks.length - 1) / 2) * 0.82;
+      const [sx, sy] = at[k];
+      const shade = shadeOf(chipShade, CHIP_R * 3.1, CHIP_R * 3.1, 0.55);
+      shade.position.copy(T(sx + 0.002, sy - 0.002, 0.0002));
+      shade.userData.shade = true;
+      group.add(shade);
       for (let i = 0; i < n; i++) {
         const c = new THREE.Mesh(chipGeo, chipMats(d));
         c.castShadow = true;
-        c.position.set(x + (Math.random() - 0.5) * 0.03, 0.04 + i * 0.078, (Math.random() - 0.5) * 0.03);
+        c.receiveShadow = true;
+        c.position.copy(T(sx + (Math.random() - 0.5) * 0.0016, sy + (Math.random() - 0.5) * 0.0016, CHIP_T / 2 + 0.0002 + i * (CHIP_T + 0.00008)));
         c.rotation.y = Math.random() * 6.28;
         c.userData.y = c.position.y;
         group.add(c);
@@ -526,35 +697,52 @@ export async function createBlackjackScene(container) {
     });
   };
   const dropChips = (group) => {
-    group.children.forEach((c, i) => {
-      c.position.y = c.userData.y + 1.4;
+    let i = 0;
+    for (const c of group.children) {
+      if (c.userData.shade) continue;
+      c.position.y = c.userData.y + 0.07;
+      const at = i++ * 22;
       setTimeout(() => {
         const y0 = c.position.y;
-        run(240, (p) => {
-          c.position.y = y0 + (c.userData.y - y0) * easeOutCubic(p);
+        run(230, (p) => {
+          c.position.y = y0 + (c.userData.y - y0) * p * p; // it falls, it does not float down
         });
-      }, i * 24);
+      }, at);
+    }
+  };
+  const emptyGroup = (g) => {
+    for (const c of g.children) if (c.userData.shade) c.material.dispose();
+    g.clear();
+  };
+  // slide a stack across the cloth: lifted a little on the way, so it clears the ledge and the rail
+  const slide = (g, to, ms, lift = 0.02, shrink = 1) => {
+    const x0 = g.position.x;
+    const y0 = g.position.y;
+    const z0 = g.position.z;
+    const end = T(to[0], to[1], 0);
+    return run(ms, (p) => {
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      g.position.set(x0 + (end.x - x0) * e, y0 + ((to[2] || 0) - y0) * e + Math.sin(Math.PI * p) * lift, z0 + (end.z - z0) * e);
+      g.scale.setScalar(1 + (shrink - 1) * e);
     });
   };
 
   const api = {
     deal(side, card, faceDown = false) {
       sfx('card');
-      const list = hands[side];
-      const mesh = makeCard(card, faceDown);
-      scene.add(mesh);
-      const c = { mesh, card, faceDown, fly: true };
-      list.push(c);
+      const c = makeCard(card, faceDown);
+      hands[side].push(c);
       layout(side);
-      mesh.position.set(...SHOE);
-      const ry0 = Math.random() * 1.2 - 0.6;
-      const ry1 = (Math.random() - 0.5) * 0.1;
-      const from = [...SHOE];
-      return run(520, (p) => {
+      const [fx, fy, fz] = MOUTH;
+      place(c, fx, fy, fz, SHOE_YAW, Math.PI);
+      return run(faceDown ? 430 : 520, (p) => {
         const e = easeOutCubic(p);
-        mesh.position.set(from[0] + (c.tx - from[0]) * e, from[1] + (c.ty - from[1]) * e + Math.sin(Math.PI * p) * 1.1, from[2] + (c.tz - from[2]) * e);
-        mesh.rotation.y = ry0 + (ry1 - ry0) * e;
-        mesh.rotation.x = Math.sin(Math.PI * p) * -0.4;
+        const turn = faceDown ? 0 : Math.min(1, Math.max(0, (p - 0.2) / 0.62));
+        const over = turn * turn * (3 - 2 * turn);
+        const z = fz + (c.tz - fz) * e + Math.sin(Math.PI * p) * (faceDown ? 0.008 : 0.012) + Math.sin(Math.PI * over) * 0.034;
+        c.x = fx + (c.tx - fx) * e;
+        c.y = fy + (c.ty - fy) * e;
+        place(c, c.x, c.y, z, SHOE_YAW + (c.yaw - SHOE_YAW) * e, Math.PI * (1 - over));
         if (p >= 1) c.fly = false;
       });
     },
@@ -563,11 +751,9 @@ export async function createBlackjackScene(container) {
       if (!c || !c.faceDown) return Promise.resolve();
       sfx('card');
       c.fly = true;
-      return run(560, (p) => {
-        const e = easeOutCubic(p);
-        c.mesh.rotation.z = Math.PI * (1 - e);
-        c.mesh.position.y = c.ty + Math.sin(Math.PI * p) * 1.2;
-        c.mesh.rotation.x = Math.sin(Math.PI * p) * -0.25;
+      return run(480, (p) => {
+        const over = p * p * (3 - 2 * p);
+        place(c, c.x, c.y, c.tz + Math.sin(Math.PI * over) * 0.036, c.yaw, Math.PI * (1 - over));
         if (p >= 1) {
           c.faceDown = false;
           c.fly = false;
@@ -577,48 +763,35 @@ export async function createBlackjackScene(container) {
     setBet(amount) {
       if (amount === bet) return;
       bet = amount;
-      betGroup.position.set(...BET_POS);
+      betGroup.position.copy(T(...BET, 0));
       betGroup.scale.setScalar(1);
+      emptyGroup(betGroup);
       buildChips(amount, betGroup);
       dropChips(betGroup);
     },
-    /** kind: 'win' (stack matches the bet), 'bj' (3:2), 'push', 'lose' */
+    /** kind: 'win' (the dealer pays a stack that matches the bet), 'bj' (a natural's larger payout), 'push', 'lose' */
     async resolveBet(kind) {
       const g = betGroup;
       if (!g.children.length) return;
+      const home = [BET[0], -0.5, 0.09]; // toward the player, up off the cloth and out of the picture
       if (kind === 'win' || kind === 'bj') {
-        const prize = new THREE.Group();
-        prize.position.set(0.9, 0, BET_POS[2] - 1.0);
-        scene.add(prize);
-        buildChips(kind === 'bj' ? Math.round(bet * 1.5) : bet, prize);
-        dropChips(prize);
+        const prize = newStackGroup(TRAY[0], TRAY[1]);
+        prize.position.y = 0.03;
+        buildChips(kind === 'bj' ? Math.round((bet * 1.5) / 100) * 100 || bet : bet, prize);
+        await slide(prize, [BET[0] + 0.108, BET[1] + 0.004], 520, 0.035);
         sfx('chip');
-        await run(650, () => {});
-        const fromG = g.position.z;
-        await run(700, (p) => {
-          const e = easeOutCubic(p);
-          g.position.z = fromG + e * 3.2;
-          prize.position.z = BET_POS[2] - 1.0 + e * 4.2;
-          g.scale.setScalar(1 - p * 0.7);
-          prize.scale.setScalar(1 - p * 0.7);
-        });
+        await wait(520);
+        await Promise.all([slide(g, home, 620, 0.01), slide(prize, [home[0] + 0.108, home[1], home[2]], 620, 0.01)]);
+        emptyGroup(prize);
         scene.remove(prize);
-        prize.clear();
       } else if (kind === 'lose') {
-        const fromZ = g.position.z;
-        await run(700, (p) => {
-          g.position.z = fromZ - easeOutCubic(p) * 8.6;
-          g.scale.setScalar(1 - p * 0.6);
-        });
+        await slide(g, [TRAY[0], TRAY[1] - 0.02, 0.03], 640, 0.03, 0.85);
       } else {
-        const fromZ = g.position.z;
-        await run(550, (p) => {
-          g.position.z = fromZ + easeOutCubic(p) * 3.2;
-          g.scale.setScalar(1 - p * 0.7);
-        });
+        await wait(260);
+        await slide(g, home, 560, 0.01);
       }
-      g.clear();
-      g.position.set(...BET_POS);
+      emptyGroup(g);
+      g.position.copy(T(...BET, 0));
       g.scale.setScalar(1);
       bet = 0;
     },
@@ -626,58 +799,50 @@ export async function createBlackjackScene(container) {
       for (const side of ['dealer', 'player']) {
         for (const c of hands[side].splice(0)) {
           c.fly = true;
-          const m = c.mesh;
-          const p0 = m.position.clone();
-          run(380, (p) => {
+          const x0 = c.x;
+          const y0 = c.y;
+          const yaw0 = c.mesh.rotation.y;
+          const flip0 = c.mesh.rotation.z;
+          for (const m of [c.mesh.material[0], c.mesh.material[1]]) m.transparent = true;
+          run(360, (p) => {
             const e = easeOutCubic(p);
-            m.position.set(p0.x + (-6.4 - p0.x) * e, p0.y + Math.sin(Math.PI * p) * 0.6, p0.z + (-3.6 - p0.z) * e);
-            m.rotation.y += 0.12;
-            if (p >= 1) {
-              scene.remove(m);
-              for (const mt of m.material) if (mt !== edge) mt.dispose();
-            }
+            place(c, x0 + (DISCARD[0] - x0) * e, y0 + (DISCARD[1] - y0) * e, c.tz + Math.sin(Math.PI * p) * 0.02 + 0.004 * e, yaw0 + (-0.31 - yaw0) * e, flip0);
+            const fade = p < 0.75 ? 1 : 1 - (p - 0.75) / 0.25;
+            c.mesh.material[0].opacity = c.mesh.material[1].opacity = fade;
+            if (p >= 1) dropCard(c);
           });
         }
+        pin(side);
       }
     },
     celebrate() {
-      hands.player.forEach((c) => burst(c.tx, 0.6, c.tz, 8));
-      burst(BET_POS[0], 0.8, BET_POS[2], 14);
+      hands.player.forEach((c) => burst(c.tx, c.ty, 0.02, 8));
+      burst(BET[0], BET[1], 0.03, 14);
     },
   };
+  pin('dealer');
+  pin('player');
 
-  // ---- camera + render loop ----
-  const pointer = { x: 0, y: 0 };
-  const onMove = (e) => {
-    const b = container.getBoundingClientRect();
-    pointer.x = ((e.clientX - b.left) / b.width - 0.5) * 2;
-    pointer.y = ((e.clientY - b.top) / b.height - 0.5) * 2;
-  };
-  const onLeave = () => {
-    pointer.x = 0;
-    pointer.y = 0;
-  };
-  container.addEventListener('pointermove', onMove);
-  container.addEventListener('pointerleave', onLeave);
-  let dist = 20;
-  const stopFit = fitToContainer(container, renderer, (w, h) => {
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    const tan = Math.tan((camera.fov * Math.PI) / 360);
-    dist = Math.max(9.3 / (tan * camera.aspect), 5.9 / tan) * 1.16; // a margin for the near rail, which sits below the centre
+  // ---- sizing and the render loop ----
+  let swapping = false;
+  const stopFit = fitToContainer(container, renderer, () => {
+    const next = viewOf();
+    if (next === viewName || swapping) return;
+    swapping = true; // the stage changed shape (a phone turned, a window narrowed): the other seat's picture and camera
+    loadPicture(PLATE(next, variant))
+      .then((img) => {
+        plate.src = img.src;
+        viewName = next;
+        seat();
+        pin('dealer');
+        pin('player');
+      })
+      .catch(() => {})
+      .finally(() => { swapping = false; });
   });
-  const dir = new THREE.Vector3(0, Math.sin(0.92), Math.cos(0.92));
-  const FOCUS_Z = 1.7; // look a little toward the player's rail, so the whole table fits the frame
-  const t0 = performance.now();
   let raf = 0;
   const loop = (now) => {
     raf = requestAnimationFrame(loop);
-    const t = (now - t0) / 1000;
-    const sway = reducedMotion() ? 0 : 1;
-    const tx = pointer.x * 1.1 + Math.sin(t * 0.3) * 0.25 * sway;
-    const ty = pointer.y * 0.5;
-    camera.position.set(tx, dir.y * dist + ty, dir.z * dist + FOCUS_Z);
-    camera.lookAt(0, 0, FOCUS_Z);
     for (let i = anims.length - 1; i >= 0; i--) {
       const a = anims[i];
       const p = (now - a.t0) / a.dur;
@@ -691,15 +856,10 @@ export async function createBlackjackScene(container) {
     for (const side of ['dealer', 'player']) {
       for (const c of hands[side]) {
         if (c.fly) continue;
-        const m = c.mesh;
-        m.position.x += (c.tx - m.position.x) * 0.16;
-        m.position.z += (c.tz - m.position.z) * 0.16;
-        m.position.y += (c.ty - m.position.y) * 0.3;
+        c.x += (c.tx - c.x) * 0.18;
+        c.y += (c.ty - c.y) * 0.18;
+        place(c, c.x, c.y, c.tz, c.yaw, c.faceDown ? Math.PI : 0);
       }
-    }
-    for (const b of bokeh) {
-      b.position.y += Math.sin(t * 0.4 + b.userData.phase) * 0.003;
-      b.material.opacity = 0.14 + 0.16 * (0.5 + 0.5 * Math.sin(t * 0.7 + b.userData.phase));
     }
     if (onScreen.on) renderer.render(scene, camera);
   };
@@ -709,8 +869,6 @@ export async function createBlackjackScene(container) {
     cancelAnimationFrame(raf);
     onScreen.stop();
     stopFit();
-    container.removeEventListener('pointermove', onMove);
-    container.removeEventListener('pointerleave', onLeave);
     scene.traverse((o) => {
       o.geometry?.dispose?.();
       for (const m of Array.isArray(o.material) ? o.material : o.material ? [o.material] : []) {
@@ -718,9 +876,12 @@ export async function createBlackjackScene(container) {
         m.dispose();
       }
     });
+    for (const t of faceCache.values()) t.dispose();
+    backTex.dispose();
     scene.environment?.dispose?.();
     renderer.dispose();
     renderer.domElement.remove();
+    plate.remove();
   };
   return api;
 }

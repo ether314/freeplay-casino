@@ -1,17 +1,33 @@
-/* ---------- 3D blackjack table (the flat felt is the fallback) ---------- */
-.bj3d { position: absolute; inset: 0; z-index: 0; display: none; border-radius: 28px; overflow: hidden; }
-.bj3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.felt.is3d { display: block; padding: 0; border: 0; background: none; box-shadow: none; max-width: 900px; aspect-ratio: 16 / 12; border-radius: 28px; }
+/* ---------- The Blackjack table: a rendered picture of the table, with the cards and chips drawn over it (js/bj3d.js). The flat felt is the fallback. ---------- */
+/* The stage has the picture's own shape: 16 by 10 from the wide seat, 5 by 6 from the phone's (the same 600 px query as js/bj3d.js). On a short
+   window the stage narrows so the bet bar stays on screen. */
+.bj3d { position: absolute; inset: 0; z-index: 0; display: none; border-radius: 22px; overflow: hidden; background: #0c0811; }
+.bj3d .bj-plate, .bj3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-user-select: none; user-select: none; }
+/* `body` here outranks the older rules for the 3D felt in css/app.css (a 4:3 width, and 16:14 on a phone), which would squash the picture */
+body .felt.is3d { display: block; padding: 0; border: 0; background: none; width: min(100%, 960px, max(420px, calc((100vh - 300px) * 1.6))); max-width: none; aspect-ratio: 16 / 10; border-radius: 22px; margin-left: auto; margin-right: auto; box-shadow: 0 0 0 1px rgba(255, 214, 120, 0.35), 0 18px 44px rgba(30, 12, 60, 0.35); }
 .felt.is3d .bj3d { display: block; }
 .felt.is3d::before { display: none; }
 .felt.is3d .cards { display: none; }
-.felt.is3d .hand { position: absolute; z-index: 3; min-height: 0; margin: 0; }
-.felt.is3d .hand-dealer { left: 20px; top: 14px; }
-.felt.is3d .hand-player { left: 20px; bottom: 14px; }
-.felt.is3d .hand-label { margin: 0; padding: 4px 12px; border-radius: 99px; background: rgba(8, 4, 30, 0.58); border: 1px solid rgba(247, 201, 72, 0.4); backdrop-filter: blur(4px); }
-.felt.is3d .bj-message { position: absolute; left: 0; right: 0; bottom: 5%; top: auto; transform: none; z-index: 3; pointer-events: none; font-size: 26px; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9); }
+/* each hand's label sits just left of its cards: js/bj3d.js writes where that is (--bj-dealer-x and the rest) as the hand grows */
+.felt.is3d .hand { position: absolute; z-index: 3; min-height: 0; margin: 0; right: auto; text-align: left; transform: translate(-100%, -50%); transition: left 0.3s ease, top 0.3s ease; pointer-events: none; }
+.felt.is3d .hand-dealer { left: var(--bj-dealer-x, 36%); top: var(--bj-dealer-y, 22%); right: auto; bottom: auto; }
+.felt.is3d .hand-player { left: var(--bj-player-x, 40%); top: var(--bj-player-y, 60%); right: auto; bottom: auto; }
+.felt.is3d .hand-label { margin: 0; padding: 5px 13px; border-radius: 99px; white-space: nowrap; color: #fff6dc; background: rgba(10, 6, 20, 0.62); border: 1px solid rgba(247, 201, 72, 0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.felt.is3d .hand-label .total { color: #ffd56a; font-weight: 800; }
+/* the result line lies on the padded rail, the dark band along the bottom of the picture */
+.felt.is3d .bj-message { position: absolute; left: 0; right: 0; bottom: 3.2%; top: auto; transform: none; z-index: 3; pointer-events: none; font-size: 26px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.8); }
 @media (max-width: 760px) {
-  .felt.is3d { aspect-ratio: 4 / 3; }
   .felt.is3d .bj-message { font-size: 19px; }
   .felt.is3d .hand-label { font-size: 13px; padding: 3px 9px; }
 }
+@media (max-width: 600px) {
+  body .felt.is3d { width: 100%; aspect-ratio: 5 / 6; border-radius: 18px; }
+  .bj3d { border-radius: 18px; }
+  .felt.is3d .bj-message { bottom: 2.4%; }
+  /* a compact label, kept on the stage: a long hand's first card can lie near the left edge */
+  .felt.is3d .hand-dealer { left: max(var(--bj-dealer-x, 36%), 104px); }
+  .felt.is3d .hand-player { left: max(var(--bj-player-x, 40%), 84px); }
+  .felt.is3d .hand-label { font-size: 12px; letter-spacing: 0.06em; padding: 3px 4px 3px 9px; }
+  .felt.is3d .hand-label .total { margin-left: 5px; padding: 0 8px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .felt.is3d .hand { transition: none; } }
