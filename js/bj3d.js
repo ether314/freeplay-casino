@@ -29,6 +29,7 @@ const PILE = [DISCARD[0] + 0.0013, DISCARD[1] - 0.0025];
 const PILE_Z = 0.0042;
 const PILE_PITCH = 0.0008;
 const BESIDE = 0.108; // a stack beside a stack: a double beside the bet, a payout beside what it pays
+const TURNED_DX = 0.026; // a double's crosswise card lies this much further right, so the index of the card under it still shows
 const PEEK = 0.4; // how far the hole card tips when the dealer checks it, in radians (its far edge rises 45 mm)
 const BET = [0, -0.228];
 const ROW = { player: -0.098, dealer: 0.142 };
@@ -623,6 +624,7 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
       c.tx = side === 'player' ? (i - (n - 1) / 2) * dx : -DEALER_X + i * dx;
       c.ty = ROW[side] + (side === 'player' ? (i - (n - 1) / 2) * dy : 0);
       c.tz = CT / 2 + 0.0003 + i * 0.0009;
+      if (c.turned) c.tx += TURNED_DX;
     });
     pin(side);
   };
@@ -747,6 +749,7 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
   };
   const betGroup = newStackGroup(...BET);
   let doubled = null; // a double's second stack, left of the bet
+  let crosswise = false; // set by a double: the player's next card lies across the hand
   const buildChips = (amount, group) => {
     group.clear();
     let left = amount;
@@ -809,6 +812,11 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
     deal(side, card, faceDown = false) {
       sfx('card');
       const c = makeCard(card, faceDown);
+      if (side === 'player' && crosswise) {
+        crosswise = false;
+        c.turned = true;
+        c.yaw = -Math.PI / 2 + (Math.random() - 0.5) * 0.05; // its top to the right, so its index is at the hand's far right corner
+      }
       hands[side].push(c);
       layout(side);
       const [fx, fy, fz] = MOUTH;
@@ -874,6 +882,7 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
       g.position.y = 0.09;
       buildChips(bet, g);
       doubled = g;
+      crosswise = true; // the one card a double draws is laid across the hand, as a dealer lays it
       return slide(g, [BET[0] - BESIDE, BET[1] + 0.004], 460, 0.012).then(() => sfx('chip'));
     },
     /**
@@ -923,6 +932,7 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
      * from a fresh shoe (the game says so under the table), so a pile that grew hand after hand would say that earlier cards are out of play.
      */
     clearHands() {
+      crosswise = false;
       const going = [...hands.dealer.splice(0), ...hands.player.splice(0)];
       pin('dealer');
       pin('player');
