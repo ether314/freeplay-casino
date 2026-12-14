@@ -184,8 +184,9 @@ export const artPancakeSort = () => {
   const out = [];
   sizes.forEach((s, i) => {
     const w = 36 + s * 16, y = 22 + i * 20;
-    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#c26d3a', '#a65a30', '#8a4a2a'][s - 1], stroke: INK, 'stroke-width': 2 }));
-    const t = el('text', { x: 100, y: y + 13, 'text-anchor': 'middle', fill: INK, 'font-size': 12, 'font-weight': 800 });
+    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#a05228', '#8a4624', '#733a1e'][s - 1], stroke: INK, 'stroke-width': 2 }));
+    // the three darkest pancakes carry a cream number, and are dark enough for it (5.2, 6.5 and 8.2 to 1): ink on the old browns read 3.1, 2.5 and 2.0
+    const t = el('text', { x: 100, y: y + 13, 'text-anchor': 'middle', fill: s >= 4 ? '#fff6dc' : INK, 'font-size': 12, 'font-weight': 800 });
     t.textContent = String(s);
     out.push(t);
   });
@@ -902,7 +903,8 @@ export const artSubsetSum = () => {
 export const artPairingUp = () => {
   // four people on the left, four jobs on the right, a few links and a gold pairing of three
   const out = [];
-  const Y = (i) => 22 + i * 30;
+  // the rows start 11 lower than they did: the lobby's BOOSTED badge covered the top half of person A
+  const Y = (i) => 33 + i * 27;
   const links = [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 3], [3, 3], [3, 0]];
   const gold = new Set(['0,1', '1,2', '2,3', '3,0']);
   links.forEach(([p, j]) => out.push(el('line', { x1: 52, y1: Y(p), x2: 148, y2: Y(j), stroke: gold.has(p + ',' + j) ? GOLD : 'rgba(255,255,255,0.5)', 'stroke-width': gold.has(p + ',' + j) ? 6 : 3, 'stroke-linecap': 'round' })));
