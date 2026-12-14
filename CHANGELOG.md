@@ -21,6 +21,7 @@
 - Cards and chips are drawn at full sharpness on 3x phones.
 - **Held sideways,** a phone shows the table on the left and the chips, Deal, Hit and Stand beside it, so the buttons are on screen.
 - On a phone, a soft hand's label ("You 17 (soft)") no longer runs off the table's left edge, and a long win line stays on one line instead of covering the bet circle. The narrowest phones show each hand's total alone.
+- On an ordinary desktop screen (1x or 1.25x) the table's picture is a 1280 px copy, so Blackjack loads about 105 KB less there (1,205 to 1,100 KB at 1280 px). Sharper screens and phones load the same pictures as before.
 
 ## Art lane: a light, cheerful look for the whole site (owner's goal, 2026-12-13)
 

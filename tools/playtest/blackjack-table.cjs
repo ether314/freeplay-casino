@@ -34,7 +34,11 @@ const CASES = [
   { route: 'blackjack', variant: 'base', w: 844, h: 390, view: 'wide', ratio: 16 / 10, sideways: true },
   { route: 'blackjackboost', variant: 'boost', w: 667, h: 375, view: 'wide', ratio: 16 / 10, sideways: true },
   { route: 'blackjack', variant: 'base', w: 568, h: 320, view: 'wide', ratio: 16 / 10, sideways: true },
+  // a 2x screen (since 2026-12-14): a narrow window gets the wide seat's 1280 px copy, and the full picture once the window grows; only the picture is checked here
+  { route: 'blackjack', variant: 'base', w: 620, h: 900, view: 'wide', ratio: 16 / 10, dpr: 2, grow: 1280 },
 ];
+// the wide seat has a 1280 px copy for a stage of 1280 device pixels or fewer (js/bj3d.js: the stage is at most 960 CSS px wide)
+const SIZE = (c) => (c.view === 'wide' && Math.min(960, c.w) * (c.dpr || 1) <= 1280 ? '-1280' : '');
 
 // the mean absolute difference (0 to 255) between two PNGs inside each rectangle (shares of the picture)
 const DIFF = async ({ a, b, rects }) => {
@@ -62,9 +66,9 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const fails = [];
   for (const c of CASES) {
-    const tag = `${c.route} ${c.w}x${c.h}`;
+    const tag = `${c.route} ${c.w}x${c.h}${c.dpr ? ' at ' + c.dpr + 'x' : ''}`;
     const fail = (m) => { fails.push(`${tag}: ${m}`); };
-    const page = await browser.newPage({ viewport: { width: c.w, height: c.h }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: c.w, height: c.h }, deviceScaleFactor: c.dpr || 1 });
     const errs = [];
     page.on('pageerror', (e) => errs.push(String(e)));
     try {
@@ -81,9 +85,26 @@ server.listen(0, '127.0.0.1', async () => {
         const k = canvas.getBoundingClientRect();
         return { src: plate ? plate.currentSrc || plate.src : '', natural: plate ? plate.naturalWidth : 0, w: r.width, h: r.height, off: Math.max(Math.abs(k.left - r.left), Math.abs(k.top - r.top), Math.abs(k.width - r.width), Math.abs(k.height - r.height)) };
       });
-      const want = `assets/blackjack/table-${c.view}-${c.variant}.webp`;
+      const want = `assets/blackjack/table-${c.view}-${c.variant}${SIZE(c)}.webp`;
       if (!facts.src.endsWith(want)) fail(`the picture is ${facts.src.split('/').slice(-3).join('/') || 'missing'}, expected ${want}`);
       if (!facts.natural) fail('the picture did not load');
+      // the picture is never drawn larger than it is: it holds at least the stage's device pixels
+      else if (facts.natural < Math.floor(facts.w * (c.dpr || 1))) fail(`the picture is ${facts.natural} px wide on a stage of ${Math.round(facts.w * (c.dpr || 1))} device pixels`);
+      if (c.grow) {
+        // a window that grows past 1280 device pixels of stage swaps to the full picture, and one that shrinks again keeps it
+        const srcAt = async (w) => {
+          await page.setViewportSize({ width: w, height: c.h });
+          await page.waitForTimeout(1500);
+          return page.evaluate(() => { const p = document.querySelector('.felt.is3d .bj-plate'); return (p.currentSrc || p.src).split('/').pop(); });
+        };
+        const seen = [await srcAt(c.grow), await srcAt(c.w)];
+        const full = `table-${c.view}-${c.variant}.webp`;
+        if (seen[0] !== full || seen[1] !== full) fail(`the picture was ${seen[0]} at ${c.grow} px wide and ${seen[1]} back at ${c.w} px, expected ${full} both times`);
+        if (errs.length) fail('page error: ' + errs[0]);
+        console.log(`${tag}: picture ${want.split('/').pop()} (${facts.natural} px on ${Math.round(facts.w * c.dpr)} device pixels), then ${seen[0]} at ${c.grow} px wide, and ${seen[1]} back at ${c.w} px`);
+        await page.close();
+        continue;
+      }
       if (Math.abs(facts.w / facts.h / c.ratio - 1) > 0.015) fail(`the stage is ${facts.w.toFixed(0)} by ${facts.h.toFixed(0)} (${(facts.w / facts.h).toFixed(3)}), expected ${c.ratio.toFixed(3)}`);
       if (facts.off > 1.5) fail(`the canvas is ${facts.off.toFixed(1)} px off the stage`);
       // the bare picture, to compare with: the same file drawn at the stage's size
