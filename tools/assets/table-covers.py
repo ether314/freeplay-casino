@@ -1,0 +1,70 @@
+# Lobby covers for five table and card games (art lane, 2026-12-14): the game's own felt in play (captured by tools/assets/table-covers.cjs), set like a
+# framed table on a sunburst in the game's own color, the way the dice covers are. Writes assets/tables/cover-<id>.webp (510 by 312).
+#   node tools/assets/table-covers.cjs <dir> && python3 -I tools/assets/table-covers.py <dir> [--sheet OUT.png]
+import importlib.util
+import os
+import sys
+
+from PIL import Image, ImageDraw, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location('dice_covers', os.path.join(HERE, 'dice-covers.py'))
+D = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(D)
+W, H = D.W, D.H
+OUT = os.path.join(HERE, '..', '..', 'assets', 'tables')
+
+# id: (inner, outer, rays, the width of the felt on the 680 px canvas, the crop of the capture as fractions (x0, y0, x1, y1))
+GAMES = {
+    # the crops leave out the leather rail (the cover draws its own gold frame) and the game's result line ("You win ..."): a cover shows the table, not a win
+    'baccarat': ('#1c9a78', '#03261d', 26, 560, (0.03, 0.04, 0.97, 0.83)),
+    'dragontiger': ('#d04a30', '#2e0805', 26, 560, (0.03, 0.04, 0.97, 0.83)),
+    'hilo': ('#2f6fd8', '#06153a', 26, 560, (0.03, 0.05, 0.97, 0.80)),
+    'threecard': ('#8a45b4', '#1a0a2c', 26, 470, (0.03, 0.04, 0.97, 0.81)),
+    'roulette': ('#d4a02e', '#2a1604', 30, 400, (0.0, 0.0, 0.43, 1.0)),
+}
+
+
+def framed(shot, width):
+    """The capture scaled to `width`, with rounded corners; returns (picture, mask)."""
+    h = round(shot.height * width / shot.width)
+    pic = shot.resize((width, h), Image.LANCZOS).convert('RGBA')
+    mask = Image.new('L', (width, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, width - 1, h - 1), 20, fill=255)
+    return pic, mask
+
+
+def build(key, shot):
+    inner, outer, ray, width, (fx0, fy0, fx1, fy1) = GAMES[key]
+    w0, h0 = shot.size
+    shot = shot.crop((int(w0 * fx0), int(h0 * fy0), int(w0 * fx1), int(h0 * fy1)))
+    im = D.backdrop(inner, outer, ray)
+    pic, mask = framed(shot, width)
+    x, y = (W - pic.width) // 2, (H - pic.height) // 2 + 6
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((x - 4, y + 10, x + pic.width + 4, y + pic.height + 16), 24, fill=(0, 0, 0, 150))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+    im.paste(pic, (x, y), mask)
+    ImageDraw.Draw(im).rounded_rectangle((x, y, x + pic.width - 1, y + pic.height - 1), 20, outline=(255, 210, 90, 220), width=4)
+    return im.convert('RGB').resize((510, 312), Image.LANCZOS)
+
+
+if __name__ == '__main__':
+    src = sys.argv[1]
+    sheet = sys.argv[sys.argv.index('--sheet') + 1] if '--sheet' in sys.argv else None
+    os.makedirs(OUT, exist_ok=True)
+    made = []
+    for key in GAMES:
+        path = os.path.join(src, f'{key}.png')
+        if not os.path.exists(path):
+            continue
+        im = build(key, Image.open(path).convert('RGB'))
+        dst = os.path.join(OUT, f'cover-{key}.webp')
+        im.save(dst, 'WEBP', quality=86, method=6)
+        print(f'cover-{key}.webp', os.path.getsize(dst), 'bytes')
+        made.append(im)
+    if sheet and made:
+        sh = Image.new('RGB', (len(made) * 520, 322), (255, 255, 255))
+        for i, im in enumerate(made):
+            sh.paste(im, (i * 520 + 5, 5))
+        sh.save(sheet)
