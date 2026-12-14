@@ -64,6 +64,23 @@ body .felt.is3d { display: block; padding: 0; border: 0; background: none; width
   section.game.blackjack:has(> .felt:not(.is3d)) > .felt { grid-column: 1; grid-row: 2; width: auto; margin: 0; }
   section.game.blackjack:has(> .felt:not(.is3d)) > .bj-panel { grid-column: 2; grid-row: 2; margin: 0; min-width: 0; max-width: none; }
 }
+/* The flat felt at a sideways phone's height (any width up to 960 px). At its desktop size it is 408 px tall, so the player's cards were below the fold
+   (the hands ended at 290 and 492 px on a 390 px tall screen). Tighter spacing, and cards at one size here (58 by 84 px, the size app.css gives them
+   up to 760 px wide) so that the steps below depend on the screen's height alone: 84, 74, 67 and 50 px tall cards. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 960px) {
+  section.game.blackjack > .felt:not(.is3d) { padding: 10px 16px; gap: 6px; }
+  section.game.blackjack > .felt:not(.is3d) .hand { min-height: 0; }
+  section.game.blackjack > .felt:not(.is3d) .hand-label { margin-bottom: 4px; font-size: 13px; line-height: 20px; }
+  section.game.blackjack > .felt:not(.is3d) .hand-label .total { padding-top: 0; padding-bottom: 0; }
+  section.game.blackjack > .felt:not(.is3d) .cards { min-height: 84px; }
+  section.game.blackjack > .felt:not(.is3d) .card { width: 58px; height: 84px; }
+  section.game.blackjack > .felt:not(.is3d) .card .rk { font-size: 18px; }
+  section.game.blackjack > .felt:not(.is3d) .card .ctr { font-size: 30px; }
+  section.game.blackjack > .felt:not(.is3d) .bj-message { min-height: 22px; font-size: 16px; line-height: 22px; }
+}
+@media (orientation: landscape) and (max-height: 388px) and (max-width: 960px) { section.game.blackjack > .felt:not(.is3d) .cards { zoom: 0.88; } }
+@media (orientation: landscape) and (max-height: 369px) and (max-width: 960px) { section.game.blackjack > .felt:not(.is3d) .cards { zoom: 0.8; } }
+@media (orientation: landscape) and (max-height: 340px) and (max-width: 960px) { section.game.blackjack > .felt:not(.is3d) .cards { zoom: 0.6; } }
 /* the lettering on any sideways phone. The stage is 263 to 483 px wide there (the page's own two columns under 601 px), often on a screen wider than
    the 760 px that makes the lettering compact: at 844 px the result line was 26 px (a win line took two lines, over the bet circle) and
    "You 17 (soft)" was 193 px against 181. The line's size follows the screen: one line at 568, 667, 740, 844 and 932 px (measured). */

@@ -187,7 +187,7 @@ server.listen(0, '127.0.0.1', async () => {
   }
   // The table before its picture has loaded, and where it cannot load: the flat felt. On a phone held sideways the bet bar, then Hit and Stand,
   // must still be on screen beside it (since 2026-12-14; stacked, Deal ended at 631 px on a 390 px tall screen). The picture is blocked to hold that state.
-  const FLAT = [{ route: 'blackjack', w: 844, h: 390 }, { route: 'blackjackboost', w: 667, h: 375 }];
+  const FLAT = [{ route: 'blackjack', w: 844, h: 390 }, { route: 'blackjackboost', w: 667, h: 375 }, { route: 'blackjack', w: 568, h: 320 }];
   for (const c of FLAT) {
     const tag = `${c.route} ${c.w}x${c.h} without the picture`;
     const fail = (m) => { fails.push(`${tag}: ${m}`); };
@@ -199,7 +199,7 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(1500);
       const read = () => page.evaluate(() => {
         const bottom = (re) => { const b = [...document.querySelectorAll('button')].find((x) => re.test(x.textContent.trim()) && x.offsetParent); return b ? Math.round(b.getBoundingClientRect().bottom) : null; };
-        return { is3d: !!document.querySelector('.felt.is3d'), deal: bottom(/^Deal$/), hit: bottom(/^Hit$/), stand: bottom(/^Stand$/), wide: document.documentElement.scrollWidth - innerWidth };
+        return { is3d: !!document.querySelector('.felt.is3d'), deal: bottom(/^Deal$/), hit: bottom(/^Hit$/), stand: bottom(/^Stand$/), wide: document.documentElement.scrollWidth - innerWidth, hands: [...document.querySelectorAll('.felt .hand')].map((e) => Math.round(e.getBoundingClientRect().bottom)) };
       });
       const bet = await read();
       if (bet.is3d) fail('the rendered table loaded although its picture was blocked');
@@ -214,7 +214,9 @@ server.listen(0, '127.0.0.1', async () => {
       }
       if (!play || play.hit === null) fail('no hand reached Hit or Stand in five deals');
       else if (play.hit > c.h || play.stand > c.h) fail(`Hit ends at ${play.hit} px and Stand at ${play.stand} px on a ${c.h} px tall screen`);
-      console.log(`${tag}: Deal ends at ${bet.deal} px, Hit at ${play ? play.hit : '-'} px`);
+      // both hands' cards are on screen too (since 2026-12-14: the flat felt is compact on a sideways phone; the player's hand ended at 492 px on a 390 px tall screen)
+      if (play && play.hands.some((b) => b > c.h)) fail(`the hands end at ${play.hands.join(' and ')} px on a ${c.h} px tall screen`);
+      console.log(`${tag}: Deal ends at ${bet.deal} px, Hit at ${play ? play.hit : '-'} px, the hands at ${play ? play.hands.join(' and ') : '-'} px`);
     } catch (e) {
       fail(String(e.message || e).split('\n')[0]);
     }
