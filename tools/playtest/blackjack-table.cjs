@@ -185,8 +185,43 @@ server.listen(0, '127.0.0.1', async () => {
     }
     await page.close();
   }
+  // The table before its picture has loaded, and where it cannot load: the flat felt. On a phone held sideways the bet bar, then Hit and Stand,
+  // must still be on screen beside it (since 2026-12-14; stacked, Deal ended at 631 px on a 390 px tall screen). The picture is blocked to hold that state.
+  const FLAT = [{ route: 'blackjack', w: 844, h: 390 }, { route: 'blackjackboost', w: 667, h: 375 }];
+  for (const c of FLAT) {
+    const tag = `${c.route} ${c.w}x${c.h} without the picture`;
+    const fail = (m) => { fails.push(`${tag}: ${m}`); };
+    const page = await browser.newPage({ viewport: { width: c.w, height: c.h }, deviceScaleFactor: 1 });
+    try {
+      await page.route(/assets\/blackjack\/table-/, (r) => r.abort());
+      await page.goto(`http://127.0.0.1:${port}/#/${c.route}`);
+      await page.waitForSelector('section.game.blackjack .felt', { timeout: 30000 });
+      await page.waitForTimeout(1500);
+      const read = () => page.evaluate(() => {
+        const bottom = (re) => { const b = [...document.querySelectorAll('button')].find((x) => re.test(x.textContent.trim()) && x.offsetParent); return b ? Math.round(b.getBoundingClientRect().bottom) : null; };
+        return { is3d: !!document.querySelector('.felt.is3d'), deal: bottom(/^Deal$/), hit: bottom(/^Hit$/), stand: bottom(/^Stand$/), wide: document.documentElement.scrollWidth - innerWidth };
+      });
+      const bet = await read();
+      if (bet.is3d) fail('the rendered table loaded although its picture was blocked');
+      if (bet.deal === null || bet.deal > c.h) fail(`Deal ends at ${bet.deal} px on a ${c.h} px tall screen`);
+      if (bet.wide > 1) fail(`the page scrolls sideways by ${bet.wide} px`);
+      let play = null;
+      for (let tries = 0; tries < 5 && !(play && play.hit); tries++) { // a natural ends the round at once: deal again
+        await page.locator('button', { hasText: /^Deal$/ }).click().catch(() => {});
+        await page.waitForTimeout(2600);
+        play = await read();
+        if (!play.hit) await page.waitForTimeout(2500);
+      }
+      if (!play || play.hit === null) fail('no hand reached Hit or Stand in five deals');
+      else if (play.hit > c.h || play.stand > c.h) fail(`Hit ends at ${play.hit} px and Stand at ${play.stand} px on a ${c.h} px tall screen`);
+      console.log(`${tag}: Deal ends at ${bet.deal} px, Hit at ${play ? play.hit : '-'} px`);
+    } catch (e) {
+      fail(String(e.message || e).split('\n')[0]);
+    }
+    await page.close();
+  }
   await browser.close();
   server.close();
   if (fails.length) { console.log('BLACKJACK TABLE: ' + fails.length + ' problem(s)\n  ' + fails.join('\n  ')); process.exit(1); }
-  console.log('BLACKJACK TABLE: clean (' + CASES.length + ' stages)');
+  console.log('BLACKJACK TABLE: clean (' + CASES.length + ' stages, ' + FLAT.length + ' without the picture)');
 });

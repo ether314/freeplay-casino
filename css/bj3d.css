@@ -57,6 +57,12 @@ body .felt.is3d { display: block; padding: 0; border: 0; background: none; width
   section.game:has(> .felt.is3d) > * { grid-column: 1 / -1; }
   section.game:has(> .felt.is3d) > .felt.is3d { grid-column: 1; grid-row: 2; width: 100%; margin: 0; }
   section.game:has(> .felt.is3d) > .bj-panel { grid-column: 2; grid-row: 2; margin: 0; min-width: 0; max-width: none; }
+  /* until the rendered table has loaded, and where it cannot load (no WebGL), the flat felt takes the same left column, with the bet bar, or Hit and
+     Stand, at the top of the right one. Stacked, Deal ended at 631 px on a 390 px tall screen (measured with the table's picture blocked, 2026-12-14). */
+  section.game.blackjack:has(> .felt:not(.is3d)) { display: grid; grid-template-columns: min(56%, calc((100vh - 128px) * 1.6)) minmax(0, 1fr); column-gap: 12px; align-items: start; }
+  section.game.blackjack:has(> .felt:not(.is3d)) > * { grid-column: 1 / -1; }
+  section.game.blackjack:has(> .felt:not(.is3d)) > .felt { grid-column: 1; grid-row: 2; width: auto; margin: 0; }
+  section.game.blackjack:has(> .felt:not(.is3d)) > .bj-panel { grid-column: 2; grid-row: 2; margin: 0; min-width: 0; max-width: none; }
 }
 /* the lettering on any sideways phone. The stage is 263 to 483 px wide there (the page's own two columns under 601 px), often on a screen wider than
    the 760 px that makes the lettering compact: at 844 px the result line was 26 px (a win line took two lines, over the bet circle) and
