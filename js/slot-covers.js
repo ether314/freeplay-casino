@@ -1,4 +1,4 @@
-// The nine small slots' lobby pictures (art lane, 2026-12-14; the owner: "diversity is key"). Every one of them was drawn as the same purple burst with flat
+// The nine small slots' and the dice games' lobby pictures (art lane, 2026-12-14; the owner: "diversity is key"). Every one of them was drawn as the same purple burst with flat
 // symbols behind it (Triple Seven and Nudge Reels were the same picture). Each world now has a cover of its own, composed by tools/assets/slot-covers.py:
 // its rendered scene behind three of its own modeled symbols (Cluster Pop: its forged tiles). js/main.js gives each of these games `worldArt(world)` as its
 // lobby `art` after the list is built, so no entry in the list changes. The picture is lazy: a shelf draws it when it scrolls near.
@@ -20,10 +20,22 @@ export const worldArt = (world, boost = false) => () =>
     }));
 
 /** Gives each small slot's entry in the game list its world's picture. */
+/** The dice games whose cards show a rendered cover (tools/assets/dice-covers.py: the rendered dice on a dish, a palette each); their Boosts wear the same one, a little warmer. */
+export const DICE_COVERS = ['craps', 'sicbo', 'chuckaluck', 'dice', 'twodice', 'bigdie', 'odddie', 'topdie', 'repeatroll', 'dicerace', 'diceclimb', 'dicehands', 'coupondice', 'diceduel'];
+
+export const diceArt = (id, boost = false) => () =>
+  h('div', { 'aria-hidden': 'true', class: 'art art-dice-cover art-dice-cover-' + id + (boost ? ' art-boost' : '') },
+    h('img', {
+      src: `assets/dice/cover-${id}.webp`, alt: '', loading: 'lazy', decoding: 'async', draggable: 'false',
+      style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;' + (boost ? 'filter:saturate(1.16) brightness(1.05);' : ''),
+    }));
+
 export function dressLobbyCards(games) {
   for (const g of games) {
     const world = WORLD_OF[g.id];
-    if (world) g.art = worldArt(world, /boost$/.test(g.id));
+    if (world) { g.art = worldArt(world, /boost$/.test(g.id)); continue; }
+    const base = g.id.replace(/boost$/, '');
+    if (DICE_COVERS.includes(base)) g.art = diceArt(base, base !== g.id);
   }
   return games;
 }

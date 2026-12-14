@@ -376,12 +376,35 @@ server.listen(0, async () => {
       if (/boost$/.test(id) && r && !r.cls.includes('art-boost')) fail(`lobby: ${id} is a Boost and its art lacks art-boost`);
     }
     if (seen.size !== 9) fail(`lobby: ${seen.size} different covers across the nine worlds, expected 9`);
-    const other = await page.evaluate(() => ({ gdf: !!document.querySelector('a[href="#/gumdropfalls"] .art-gumdropfalls'), dice: !!document.querySelector('a[href="#/dice"] .art-dice') }));
+    const other = await page.evaluate(() => ({ gdf: !!document.querySelector('a[href="#/gumdropfalls"] .art-gumdropfalls'), crash: document.querySelector('a[href="#/crash"] .art') }));
     if (!other.gdf) fail('lobby: Gumdrop Falls lost its own card art');
-    if (!other.dice) fail('lobby: Dice lost its own card art');
+    if (!other.crash || /art-world|art-dice-cover/.test(other.crash.className)) fail('lobby: Crash should keep its own card art');
     if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
     await page.close();
     ok(`lobby: ${drawn} small-slot cards wear their world's cover (${seen.size} different)`);
+  }
+  // ---- the lobby: each dice game's card shows its rendered cover (js/slot-covers.js, tools/assets/dice-covers.py) ----
+  {
+    const DICE = ['craps', 'sicbo', 'chuckaluck', 'dice', 'twodice', 'bigdie', 'odddie', 'topdie', 'repeatroll', 'dicerace', 'diceclimb', 'dicehands', 'coupondice', 'diceduel'];
+    const page = await open('', 1280, 900);
+    const seen = new Set();
+    let n = 0;
+    const ids = await page.evaluate((base) => base.flatMap((b) => [b, b + 'boost']).filter((i) => document.querySelector(`a[href="#/${i}"]`)), DICE);
+    for (const id of ids) {
+      const base = id.replace(/boost$/, '');
+      const card = page.locator(`a[href="#/${id}"]`).first();
+      await card.scrollIntoViewIfNeeded();
+      await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"] .art-dice-cover img`); return a && a.complete; }, id, { timeout: 6000 }).catch(() => {});
+      const r = await card.evaluate((a) => { const i = a.querySelector('.art-dice-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
+      if (!r || r.src !== `assets/dice/cover-${base}.webp`) fail(`lobby: ${id} shows ${r && r.src}, expected cover-${base}.webp`);
+      else if (!r.w) fail(`lobby: ${id}'s dice cover did not load`);
+      else { n++; seen.add(r.src); }
+      if (/boost$/.test(id) && r && !r.cls.includes('art-boost')) fail(`lobby: ${id} is a Boost and its art lacks art-boost`);
+    }
+    if (seen.size !== DICE.length) fail(`lobby: ${seen.size} different dice covers, expected ${DICE.length}`);
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`lobby: ${n} dice cards (${seen.size} games and their Boosts) show a rendered cover`);
   }
 
   // ---- win screen ----

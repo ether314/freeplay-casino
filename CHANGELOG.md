@@ -10,6 +10,7 @@
 - **Each small slot hangs a modeled title sign above its reels**, like a cabinet topper: red enamel with chasing bulbs, neon tubes, gilt on claret, a painted plank, titanium on navy glass, coral and pearl, gold on jade, pink lacquer with petals, glowing iron. The page's own heading is unchanged; the sign is decoration and is hidden on a sideways phone.
 - **A Boost page's sign wears a small red BOOST plaque** on its corner, so the 102% version is told apart from the base game at a glance.
 - **The title signs catch the light**: a soft glint sweeps across each one every few seconds (off with reduced motion).
+- **The dice games' lobby cards show rendered dice**: 14 games and their Boosts (27 cards), each on its own colored sunburst and felt dish (green for Craps, purple and gold for Sic Bo, amber for Chuck-a-luck, a slider under Dice Roll, a red die against an ivory one for Dice Duel).
 
 ## Art lane: new music for every mood, and a sound for every slot world (owner's request, 2026-12-14)
 
