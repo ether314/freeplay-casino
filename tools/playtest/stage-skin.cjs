@@ -316,7 +316,7 @@ server.listen(0, async () => {
     if (!r.next) out.push('the sign is not just above the reels');
     if (hits[`/${want}`] !== 200) out.push(`the sign came back ${hits[`/${want}`]}`);
     if (r.hidden !== 'true' || r.tag !== 'DIV') out.push('the sign is not decorative (an aria-hidden box)');
-    if (r.width < 180 || r.width > 300) out.push(`the sign is ${r.width} px wide`);
+    if (r.width < 180 || r.width > 364) out.push(`the sign is ${r.width} px wide`); // 240 px on a phone, up to 360 on a wide screen
     return out;
   };
   const readSign = (page, sel) => page.evaluate((box) => {
