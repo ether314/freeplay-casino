@@ -52,6 +52,21 @@
   .plk-chip { flex-basis: 34px; font-size: 10px; }
   @keyframes plk-in { 0% { margin-top: -34px; } 100% { margin-top: 0; } }
 }
+/* a phone held sideways (844 by 390, 667 by 375): the panel beside the board again, with Bet first in it, so the button is on screen while the balls
+   fall. In one column the board came first and Bet ended at 631 px on a 390 px tall screen (tools/ui/landscape-check.cjs, 2026-12-14). */
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 520px) {
+  /* the page puts a game beside its note there (two columns of 393 px at 844 px): Plinko takes the whole row, and its note goes under it */
+  body .game.plinko > .plk-stage, body section.game.plinko > .hint { grid-column: 1 / -1; }
+  .plk-stage { grid-template-columns: 216px minmax(0, 1fr); }
+  .plk-board { order: 0; padding: 8px 48px 12px 8px; }
+  /* the whole stage fits one screen height once it is scrolled to */
+  .plk-pegs { width: min(100%, 520px, max(240px, calc(100vh - 64px))); }
+  .plk-panel { padding: 10px; gap: 8px; }
+  .plk-pair { grid-template-columns: 1fr; gap: 8px; } /* one under the other: side by side, "Medium" was cut to "Mediu" in a 92 px select */
+  .game.plinko .plk-stage .btn.plk-go { order: -1; height: 46px; min-height: 46px; margin: 0; }
+  .plk-last { right: 8px; top: 8px; transform: none; width: 34px; height: 136px; border-radius: 6px; }
+  .plk-chip { flex-basis: 34px; font-size: 10px; }
+}
 @media (prefers-reduced-motion: reduce) { .plk-bucket.hit, .plk-chip { animation: none; } }
 
 .art-plinko { background: radial-gradient(circle at 50% 42%, #1b8fb0, #082a4a 72%); }
