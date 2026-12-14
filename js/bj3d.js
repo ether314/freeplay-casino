@@ -463,7 +463,8 @@ const loadPicture = (src) =>
  */
 export async function createBlackjackScene(container, { variant = 'base' } = {}) {
   // the stage is the phone's tall shape under 601 px (css/bj3d.css, the same query); the stage itself is not laid out yet when this runs
-  const viewOf = () => (matchMedia('(max-width: 600px)').matches ? 'tall' : 'wide');
+  // the tall seat is for an upright phone (the same query as css/bj3d.css): held sideways, a phone under 601 px wide gets the wide seat
+  const viewOf = () => (matchMedia('(max-width: 600px) and (orientation: portrait)').matches ? 'tall' : 'wide');
   let viewName = viewOf();
   const plate = await loadPicture(PLATE(viewName, variant));
   plate.className = 'bj-plate';

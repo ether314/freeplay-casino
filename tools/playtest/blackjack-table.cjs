@@ -30,6 +30,10 @@ const CASES = [
   { route: 'blackjack', variant: 'base', w: 390, h: 844, view: 'tall', ratio: 5 / 6 },
   { route: 'blackjackboost', variant: 'boost', w: 1280, h: 900, view: 'wide', ratio: 16 / 10 },
   { route: 'blackjackboost', variant: 'boost', w: 390, h: 844, view: 'tall', ratio: 5 / 6 },
+  // a phone held sideways (since 2026-12-14): the wide seat beside the bet bar, at the two sizes the sideways check uses and the smallest one
+  { route: 'blackjack', variant: 'base', w: 844, h: 390, view: 'wide', ratio: 16 / 10, sideways: true },
+  { route: 'blackjackboost', variant: 'boost', w: 667, h: 375, view: 'wide', ratio: 16 / 10, sideways: true },
+  { route: 'blackjack', variant: 'base', w: 568, h: 320, view: 'wide', ratio: 16 / 10, sideways: true },
 ];
 
 // the mean absolute difference (0 to 255) between two PNGs inside each rectangle (shares of the picture)
@@ -121,14 +125,38 @@ server.listen(0, '127.0.0.1', async () => {
         return out;
       });
       if (widest.l < -0.002 || widest.r > 1.002) fail(`the player's widest label leaves the stage (${(widest.l * 100).toFixed(1)}% to ${(widest.r * 100).toFixed(1)}%)`);
-      const rects = labels.map((l) => [l.r + 0.012, l.y - 0.04, l.r + 0.1, l.y + 0.04]).concat([[0.0, 0.0, 0.05, 0.05]]);
+      // the longest result line the game can show must stay on one line (two lines covered the bet circle on phones), and on a sideways phone the
+      // table and the main button must both be on screen
+      const line = await page.evaluate(() => {
+        const m = document.querySelector('.felt.is3d .bj-message');
+        const was = [m.className, m.textContent];
+        m.className = 'bj-message win'; m.textContent = 'Blackjack! Pays 2.2 to 1.  +\u0e3f1,250.00';
+        const cs = getComputedStyle(m);
+        const lines = Math.round((m.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.15));
+        m.className = was[0]; m.textContent = was[1];
+        const b = [...document.querySelectorAll('.bj-panel button')].filter((x) => x.offsetParent && /^(Deal|Hit|Stand)$/.test(x.textContent.trim())).map((x) => Math.round(x.getBoundingClientRect().bottom));
+        return { lines, font: cs.fontSize, buttons: b, feltBottom: Math.round(document.querySelector('.felt.is3d').getBoundingClientRect().bottom) };
+      });
+      if (line.lines !== 1) fail(`the longest result line takes ${line.lines} lines at ${line.font}`);
+      if (c.sideways) {
+        if (!line.buttons.length) fail('sideways: no Deal, Hit or Stand button is shown');
+        if (line.buttons.some((y) => y > c.h)) fail(`sideways: a main button ends at ${Math.max(...line.buttons)} px on a ${c.h} px tall screen`);
+        if (line.feltBottom > c.h) fail(`sideways: the table ends at ${line.feltBottom} px on a ${c.h} px tall screen`);
+      }
+      // the far corner is sampled just inside the stage's edge: the outermost row of pixels is blended with the page when the stage sits at a
+      // fraction of a pixel, which read as a change of 2.0 in about one run in four while the picture inside was identical (2026-12-14)
+      const rects = labels.map((l) => [l.r + 0.012, l.y - 0.04, l.r + 0.1, l.y + 0.04]).concat([[0.03, 0.03, 0.09, 0.09]]);
       const diffs = await page.evaluate(DIFF, { a: before, b: after, rects });
       labels.forEach((l, i) => {
         if (!(l.x > 0 && l.x < 1 && l.y > 0 && l.y < 1)) fail(`the ${l.side} label has no place (${l.x}, ${l.y})`);
         if (l.l < -0.002 || l.r > 1.002 || l.t < 0 || l.b > 1) fail(`the ${l.side} label leaves the stage (${(l.l * 100).toFixed(1)}% to ${(l.r * 100).toFixed(1)}%)`);
         if (diffs[i] < 12) fail(`no cards show right of the ${l.side} label (pixel difference ${diffs[i].toFixed(1)})`);
       });
-      if (diffs[2] > 2) fail(`the far corner of the picture changed (pixel difference ${diffs[2].toFixed(1)})`);
+      // a natural ends the round at the deal, and a win showers coins and sparkles over the stage by design (js/games/blackjack.js: celebrate,
+      // coinShower): the far corner is not compared then. It read 9.6 once in 13 runs before this (2026-12-14).
+      const said = await page.evaluate(() => { const m = document.querySelector('.felt.is3d .bj-message'); return m ? { text: m.textContent || '', win: m.classList.contains('win') } : { text: '', win: false }; });
+      if (said.win) console.log(`${tag}: the deal ended in a win ("${said.text}"), so the far corner is not compared`);
+      else if (diffs[2] > 2) fail(`the far corner of the picture changed (pixel difference ${diffs[2].toFixed(1)}; the result line read "${said.text}")`);
       if (errs.length) fail('page error: ' + errs[0]);
       console.log(`${tag}: picture ${want.split('/').pop()}, stage ${facts.w.toFixed(0)}x${facts.h.toFixed(0)}, chip ${chip.toFixed(1)}, dealer cards ${diffs[0].toFixed(1)}, player cards ${diffs[1].toFixed(1)}, corner ${diffs[2].toFixed(2)}`);
     } catch (e) {

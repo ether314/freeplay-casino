@@ -8,10 +8,14 @@ body .felt.is3d { display: block; padding: 0; border: 0; background: none; width
 .felt.is3d .bj3d { display: block; }
 .felt.is3d::before { display: none; }
 .felt.is3d .cards { display: none; }
-/* each hand's label sits just left of its cards: js/bj3d.js writes where that is (--bj-dealer-x and the rest) as the hand grows */
-.felt.is3d .hand { position: absolute; z-index: 3; min-height: 0; margin: 0; right: auto; text-align: left; transform: translate(-100%, -50%); transition: left 0.3s ease, top 0.3s ease; pointer-events: none; }
-.felt.is3d .hand-dealer { left: var(--bj-dealer-x, 36%); top: var(--bj-dealer-y, 22%); right: auto; bottom: auto; }
-.felt.is3d .hand-player { left: var(--bj-player-x, 40%); top: var(--bj-player-y, 60%); right: auto; bottom: auto; }
+/* each hand's label sits just left of its cards: js/bj3d.js writes where that is (--bj-dealer-x and the rest) as the hand grows. A hand is a box from
+   the stage's left edge to its cards, with the label at its right end: a label wider than the box ("You 17 (soft)") pushes the box's right edge out
+   over the first card instead of leaving the stage on the left, as it did while the label hung from a point (found at 390 px and again at 844 by 390,
+   2026-12-14). */
+.felt.is3d .hand { position: absolute; z-index: 3; min-height: 0; margin: 0; left: 4px; right: auto; min-width: max-content; text-align: right; transform: translateY(-50%); transition: width 0.3s ease, top 0.3s ease; pointer-events: none; }
+.felt.is3d .hand-dealer { width: calc(var(--bj-dealer-x, 36%) - 4px); top: var(--bj-dealer-y, 22%); bottom: auto; }
+.felt.is3d .hand-player { width: calc(var(--bj-player-x, 40%) - 4px); top: var(--bj-player-y, 60%); bottom: auto; }
+.felt.is3d .hand .hand-label { display: inline-block; width: max-content; }
 .felt.is3d .hand-label { margin: 0; padding: 5px 13px; border-radius: 99px; white-space: nowrap; color: #fff6dc; background: rgba(10, 6, 20, 0.62); border: 1px solid rgba(247, 201, 72, 0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
 .felt.is3d .hand-label .total { color: #ffd56a; font-weight: 800; }
 /* the result line lies on the padded rail, the dark band along the bottom of the picture */
@@ -27,34 +31,44 @@ body .felt.is3d { display: block; padding: 0; border: 0; background: none; width
   .felt.is3d .bj-message { font-size: 19px; }
   .felt.is3d .hand-label { font-size: 13px; padding: 3px 9px; }
 }
-@media (max-width: 600px) {
+@media (max-width: 600px) and (orientation: portrait) {
   body .felt.is3d { width: 100%; aspect-ratio: 5 / 6; border-radius: 18px; }
   .bj3d { border-radius: 18px; }
   /* the longest line ("Blackjack! Pays 2.2 to 1. +B1,250.00") is 333 px of text at 19 px and took two lines at 390 px and under, over the bet circle:
      the size follows the screen, so it is one line from 320 px up (measured at 320, 360, 390 and 430, 2026-12-14) */
   .felt.is3d .bj-message { bottom: 1.8%; padding: 4px 10px 5px; max-width: 97%; font-size: clamp(14px, 4.55vw, 19px); text-wrap: balance; }
-  /* a compact label, kept on the stage: a long hand's first card can lie near the left edge. Each hand is a box from the stage's left edge to its
-     cards, with the label at its right end; a label wider than the box ("You 17 (soft)" measured 143 px against 137) pushes the box's right edge
-     out over the first card instead of leaving the stage on the left, as it did when the label hung from a point (found 2026-12-14). */
-  .felt.is3d .hand { left: 4px; min-width: max-content; text-align: right; transform: translateY(-50%); transition: width 0.3s ease, top 0.3s ease; }
+  /* a compact label: a long hand's first card can lie near the left edge ("You 17 (soft)" measured 143 px against 137) */
   .felt.is3d .hand-dealer { width: calc(max(var(--bj-dealer-x, 36%), 104px) - 4px); }
   .felt.is3d .hand-player { width: calc(max(var(--bj-player-x, 40%), 84px) - 4px); }
-  .felt.is3d .hand .hand-label { display: inline-block; width: max-content; font-size: 12px; letter-spacing: 0.06em; padding: 3px 4px 3px 8px; }
+  .felt.is3d .hand .hand-label { font-size: 12px; letter-spacing: 0.06em; padding: 3px 4px 3px 8px; }
   .felt.is3d .hand-label .total { margin-left: 4px; padding: 0 7px; font-size: 14px; }
 }
 /* the narrowest phones: the total alone, as a pill beside each hand. With its word, "You 17 (soft)" covered a third of the first card at 320 px. The word
    stays in the page for a screen reader. */
-@media (max-width: 360px) {
+@media (max-width: 360px) and (orientation: portrait) {
   .felt.is3d .hand .hand-label { font-size: 0; letter-spacing: 0; padding: 3px 4px; }
   .felt.is3d .hand-label .total { margin-left: 0; font-size: 13px; letter-spacing: 0.06em; }
 }
 /* a phone held sideways (844 by 390, 667 by 375): the table on the left and the bet bar, or Hit and Stand, beside it, so the main button is on screen.
    Stacked, Deal ended at 492 px on a 390 px tall screen (tools/ui/landscape-check.cjs, 2026-12-14). Only one of the two panels shows at a time.
-   From 601 px of width: under it the stage is the tall phone picture, which has no room beside it. */
+   From 601 px of width: under it the page's own two columns already put the bet bar beside the table. */
 @media (orientation: landscape) and (max-height: 520px) and (min-width: 601px) and (max-width: 960px) {
   section.game:has(> .felt.is3d) { display: grid; grid-template-columns: min(56%, calc((100vh - 128px) * 1.6)) minmax(0, 1fr); column-gap: 12px; align-items: center; }
   section.game:has(> .felt.is3d) > * { grid-column: 1 / -1; }
   section.game:has(> .felt.is3d) > .felt.is3d { grid-column: 1; grid-row: 2; width: 100%; margin: 0; }
   section.game:has(> .felt.is3d) > .bj-panel { grid-column: 2; grid-row: 2; margin: 0; min-width: 0; max-width: none; }
+}
+/* the lettering on any sideways phone. The stage is 263 to 483 px wide there (the page's own two columns under 601 px), often on a screen wider than
+   the 760 px that makes the lettering compact: at 844 px the result line was 26 px (a win line took two lines, over the bet circle) and
+   "You 17 (soft)" was 193 px against 181. The line's size follows the screen: one line at 568, 667, 740, 844 and 932 px (measured). */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 960px) {
+  .felt.is3d .bj-message { bottom: 2%; padding: 4px 10px 5px; max-width: 97%; font-size: clamp(12px, 2.35vw, 19px); text-wrap: balance; }
+  .felt.is3d .hand .hand-label { font-size: 12px; letter-spacing: 0.06em; padding: 3px 4px 3px 8px; }
+  .felt.is3d .hand-label .total { margin-left: 4px; padding: 0 7px; font-size: 14px; }
+}
+/* under 641 px of width the stage is 263 px: the total alone, as on the narrowest upright phones */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
+  .felt.is3d .hand .hand-label { font-size: 0; letter-spacing: 0; padding: 3px 4px; }
+  .felt.is3d .hand-label .total { margin-left: 0; font-size: 13px; letter-spacing: 0.06em; }
 }
 @media (prefers-reduced-motion: reduce) { .felt.is3d .hand { transition: none; } }
