@@ -177,7 +177,8 @@ def scene_url(t, pos):
 
 def plate_prop(t):
     """The modeled plate behind each reel cell (tools/assets/slot-plates.py; Cluster Pop has no cells of its own)."""
-    return "" if t["key"] == "forge" else f"  --plate: url('../assets/slotscenes/plate-{t['key']}.webp');\n"
+    return "" if t["key"] == "forge" else (f"  --plate: url('../assets/slotscenes/plate-{t['key']}.webp');\n"
+                                           f"  --plate-win: url('../assets/slotscenes/plate-{t['key']}-win.webp');\n")
 
 
 def outer_shadows(sh):
@@ -268,7 +269,7 @@ html body {sel(games)} :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels
 /* The reel cells: a modeled plate in the world's own material (tools/assets/slot-plates.py; the cells are square, so one picture stretches to fit,
    and the gradient under it shows through if the picture is late). The bevel is in the picture, so only the shadows that fall outside the cell are left here. */
 {C} {{
-  background: var(--plate, none) center / 100% 100% no-repeat, var(--cell-bg) !important;
+  background: var(--plate, none) center / 100% 100% no-repeat, var(--plate-win, none) 0 0 / 0 0 no-repeat, var(--cell-bg) !important; /* the 0 by 0 layer paints nothing: it only has the lit plate fetched with the page, so a first win does not flash an empty cell */
   border-color: var(--cell-bd) !important;
   box-shadow: var(--cell-sh) !important;
 }}
@@ -276,7 +277,8 @@ html body {sel(games)} :is(.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels
 {C}.win-cell {{
   position: relative;
   z-index: 2;
-  box-shadow: var(--cell-sh), 0 0 0 3px #fff, 0 0 0 6px var(--win-glow), 0 0 22px 7px var(--win-glow) !important;
+  background: var(--plate-win, var(--plate, none)) center / 100% 100% no-repeat, var(--cell-bg) !important;
+  box-shadow: var(--cell-sh), 0 0 0 2px #fff, 0 0 20px 6px var(--win-glow) !important;
 }}
 
 /* Cluster Pop's gems: a glazed tile with a cast-iron emblem per color (tools/assets/slot-tiles.py). The game draws a pastel square with a text glyph

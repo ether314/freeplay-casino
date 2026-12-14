@@ -13,7 +13,7 @@
 # Units: one unit is 1 CSS pixel * 0.01; the plate is 96 px square, drawn at 3 samples a pixel (the finisher keeps 288 px).
 # Original work, built here from primitives and rendered with Cycles.
 #
-#   blender -b --python tools/assets/slot-plates.py -- <out dir> [--only vegas,...] [--samples 128]
+#   blender -b --python tools/assets/slot-plates.py -- <out dir> [--only vegas,...] [--samples 128] [--win [--win-strength 7]]
 # tools/assets/slot-plates-finish.py writes the web copies (assets/slotscenes/plate-<key>.webp).
 import importlib.util
 import math
@@ -193,11 +193,31 @@ def plate_blossom():
 PLATES = {'vegas': plate_vegas, 'neon': plate_neon, 'royal': plate_royal, 'saloon': plate_saloon, 'cosmos': plate_cosmos, 'deepsea': plate_deepsea,
           'emerald': plate_emerald, 'blossom': plate_blossom}
 
+# The 'win' plates (--win): the same plate with a luminous channel set into the face, just inside the rim. It is a real emissive ring in the world's glow
+# colour (a white-hot middle fading to the colour at its sides), so the path tracer lights the rim and the edge of the face with it and the glow comes from
+# inside the tile. The middle of the face is left at the plate's own tone, because the symbols were drawn for that tone and have to stay readable.
+# key: (the face's inset in px, the face's height, the ring's colour: the world's win glow, pushed to a stronger tone where the face is pale)
+WIN = {
+    'vegas': (9.0, 3.0, '#ffcf3a'), 'neon': (8.2, 3.0, '#ff3cd8'), 'royal': (8.4, 3.0, '#ffd75a'), 'saloon': (7.0, 3.2, '#ffc65a'),
+    'cosmos': (5.4, 3.0, '#6ab4ff'), 'deepsea': (8.0, 3.0, '#19e0d0'), 'emerald': (7.6, 3.0, '#ffe07a'), 'blossom': (6.0, 3.0, '#ff6fa0'),
+}
+
+
+def win_ring(key):
+    inset, fh, color = WIN[key]
+    F.sweep('winring', F.outline(R), F.dome(inset + 0.9, inset + 4.1, fh + 1.5, 8), F.neon_mat('WinRing', color, WIN_STRENGTH))
+
+
+WIN_STRENGTH = float(F.arg('--win-strength', 7.0))
+
 if __name__ == '__main__':
     os.makedirs(F.OUT, exist_ok=True)
+    WIN_MODE = '--win' in F.argv
     for key in (F.ONLY or list(PLATES)):
         sc = F.setup()
         PLATES[key]()
-        sc.render.filepath = os.path.join(F.OUT, key + '.png')
+        if WIN_MODE:
+            win_ring(key)
+        sc.render.filepath = os.path.join(F.OUT, key + ('-win' if WIN_MODE else '') + '.png')
         bpy.ops.render.render(write_still=True)
         print('rendered', key)

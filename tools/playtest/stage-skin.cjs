@@ -20,6 +20,7 @@
 //     a control with the stage sheet switched off must be seen by the frame check.
 //   - TILES: Cluster Pop's gems (c0 to c4) sit on their forged tiles (slotscenes/tile-forge-<n>.webp, 200) and the text glyph is hidden (the cells are aria-hidden).
 //   - PLATE: each reel cell (all but Cluster Pop, which has none) sits on its world's modeled plate (slotscenes/plate-<theme>.webp, 200), with no inset shadow over it.
+//   - LIT PLATE: the same plate with its channel lit (slotscenes/plate-<theme>-win.webp) is fetched with the page, and a cell that paid (`win-cell`) shows it instead of the plain one.
 // Exit 1 on any failure. About two minutes.
 const http = require('http');
 const fs = require('fs');
@@ -143,6 +144,15 @@ server.listen(0, async () => {
         if (!bg.includes(`slotscenes/plate-${theme}.webp`)) fail(`${route}: ${cell} has no ${theme} plate (${bg.slice(0, 70)})`);
         if (/inset/.test(shadow)) fail(`${route}: ${cell} still has an inset shadow over the plate (${shadow.slice(0, 70)})`);
         if (page.hits[`/assets/slotscenes/plate-${theme}.webp`] !== 200) fail(`${route}: the plate picture came back ${page.hits[`/assets/slotscenes/plate-${theme}.webp`]}`);
+        // the lit plate (slot-plates.py --win): fetched with the page (a zero-size layer on the cell), and a cell that paid (`win-cell`) shows it, not the plain one
+        if (page.hits[`/assets/slotscenes/plate-${theme}-win.webp`] !== 200) fail(`${route}: the lit plate was not fetched with the page (${page.hits[`/assets/slotscenes/plate-${theme}-win.webp`]})`);
+        const lit = await page.evaluate((c) => {
+          const el = document.querySelector(c); if (!el) return 'no cell';
+          const was = el.classList.contains('win-cell'); el.classList.add('win-cell');
+          const bg = getComputedStyle(el).backgroundImage; if (!was) el.classList.remove('win-cell');
+          return bg;
+        }, cell);
+        if (!lit.includes(`slotscenes/plate-${theme}-win.webp`) || lit.includes(`slotscenes/plate-${theme}.webp`)) fail(`${route}: a cell that paid does not show the lit plate (${lit.slice(0, 90)})`);
       }
       if (page.hits[`/assets/slotscenes/frame-${theme}.webp`] !== 200) fail(`${route}: the frame picture came back ${page.hits[`/assets/slotscenes/frame-${theme}.webp`]}`);
       if (r.fx === 'none') fail(`${route}: ${box} has no light effect`);

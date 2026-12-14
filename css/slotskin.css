@@ -20,6 +20,7 @@
   --cell-bd: #d4a017;
   --cell-sh: 0 4px 0 #7a1010, 0 10px 12px rgba(0,0,0,.5);
   --plate: url('../assets/slotscenes/plate-vegas.webp');
+  --plate-win: url('../assets/slotscenes/plate-vegas-win.webp');
   --fx: radial-gradient(ellipse 50% 40% at 50% 0%, rgba(255,230,150,.28), transparent 70%), url('../assets/slotscenes/frame-vegas-b.webp') 0 0 / 1px 1px no-repeat;
   --fx-anim: sk-flicker 4.2s ease-in-out infinite;
   --msg-bd: #ffd23f;
@@ -39,6 +40,7 @@
   --cell-bd: #00f0ff;
   --cell-sh: 0 0 0 1px #ff2bd6, 0 0 14px rgba(0,240,255,.8);
   --plate: url('../assets/slotscenes/plate-neon.webp');
+  --plate-win: url('../assets/slotscenes/plate-neon-win.webp');
   --fx: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px), linear-gradient(180deg, transparent 0 40%, rgba(0,240,255,.18) 50%, transparent 60%) 0 0 / 100% 220%;
   --fx-anim: sk-scan 4.6s linear infinite;
   --msg-bd: #00f0ff;
@@ -58,6 +60,7 @@
   --cell-bd: #c79a1a;
   --cell-sh: 0 4px 0 #4a0a22, 0 9px 12px rgba(0,0,0,.5);
   --plate: url('../assets/slotscenes/plate-royal.webp');
+  --plate-win: url('../assets/slotscenes/plate-royal-win.webp');
   --fx: linear-gradient(115deg, transparent 40%, rgba(255,240,180,.35) 50%, transparent 60%) 0 0 / 250% 100%;
   --fx-anim: sk-glint 7s ease-in-out infinite;
   --msg-bd: #d4a017;
@@ -77,6 +80,7 @@
   --cell-bd: #8a5a1a;
   --cell-sh: 0 4px 0 #3a2410, 0 9px 12px rgba(0,0,0,.55);
   --plate: url('../assets/slotscenes/plate-saloon.webp');
+  --plate-win: url('../assets/slotscenes/plate-saloon-win.webp');
   --fx: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,226,150,.3), transparent 70%);
   --fx-anim: sk-sway 5s ease-in-out infinite;
   --msg-bd: #b0842c;
@@ -96,6 +100,7 @@
   --cell-bd: #9ad1ff;
   --cell-sh: 0 0 0 1px #3a4aa0, 0 0 14px rgba(120,190,255,.55);
   --plate: url('../assets/slotscenes/plate-cosmos.webp');
+  --plate-win: url('../assets/slotscenes/plate-cosmos-win.webp');
   --fx: radial-gradient(1.2px 1.2px at 70% 14%, #fff, transparent), radial-gradient(1px 1px at 33% 71%, #cfe3ff, transparent), radial-gradient(1.4px 1.4px at 22% 84%, #fff, transparent), radial-gradient(1px 1px at 77% 62%, #fff, transparent), radial-gradient(1.2px 1.2px at 91% 30%, #ffe9c2, transparent), radial-gradient(1px 1px at 46% 90%, #cfe3ff, transparent);
   --fx-anim: sk-twinkle 3.4s ease-in-out infinite;
   --msg-bd: #9ad1ff;
@@ -115,6 +120,7 @@
   --cell-bd: #ffffff;
   --cell-sh: 0 4px 0 #0b6a7a, 0 9px 12px rgba(0,40,70,.5);
   --plate: url('../assets/slotscenes/plate-deepsea.webp');
+  --plate-win: url('../assets/slotscenes/plate-deepsea-win.webp');
   --fx: radial-gradient(circle at 12% 88%, rgba(255,255,255,.75) 0 3px, transparent 4px) 0 0 / 70px 90px, radial-gradient(circle at 60% 60%, rgba(255,255,255,.6) 0 2px, transparent 3px) 0 0 / 53px 71px, radial-gradient(circle at 85% 30%, rgba(255,255,255,.7) 0 4px, transparent 5px) 0 0 / 97px 120px;
   --fx-anim: sk-bubbles 9s linear infinite;
   --msg-bd: #7fe0e0;
@@ -134,6 +140,7 @@
   --cell-bd: #e0b030;
   --cell-sh: 0 4px 0 #13582a, 0 9px 12px rgba(0,50,20,.5);
   --plate: url('../assets/slotscenes/plate-emerald.webp');
+  --plate-win: url('../assets/slotscenes/plate-emerald-win.webp');
   --fx: radial-gradient(circle at 20% 70%, rgba(255,240,150,.9) 0 2px, transparent 3px) 0 0 / 64px 80px, radial-gradient(circle at 70% 30%, rgba(255,255,255,.9) 0 2px, transparent 3px) 0 0 / 88px 96px;
   --fx-anim: sk-twinkle 2.8s ease-in-out infinite;
   --msg-bd: #f2c230;
@@ -153,6 +160,7 @@
   --cell-bd: #c8161d;
   --cell-sh: 0 4px 0 #6a0a10, 0 9px 12px rgba(60,0,20,.5);
   --plate: url('../assets/slotscenes/plate-blossom.webp');
+  --plate-win: url('../assets/slotscenes/plate-blossom-win.webp');
   --fx: radial-gradient(circle at 30% 10%, #fff 0 3px, transparent 4px) 0 0 / 80px 100px, radial-gradient(circle at 70% 30%, #ffd0dc 0 3px, transparent 4px) 0 0 / 110px 90px, radial-gradient(circle at 10% 50%, #fff 0 2px, transparent 3px) 0 0 / 60px 120px;
   --fx-anim: sk-petals 11s linear infinite;
   --msg-bd: #c8161d;
@@ -205,7 +213,7 @@ html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wil
 /* The reel cells: a modeled plate in the world's own material (tools/assets/slot-plates.py; the cells are square, so one picture stretches to fit,
    and the gradient under it shows through if the picture is late). The bevel is in the picture, so only the shadows that fall outside the cell are left here. */
 html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost) :is(.tr-reel, .ww-reel, .bb-reel, .sd-reel, .tw-reel, .cs-cell, .lk-cell) {
-  background: var(--plate, none) center / 100% 100% no-repeat, var(--cell-bg) !important;
+  background: var(--plate, none) center / 100% 100% no-repeat, var(--plate-win, none) 0 0 / 0 0 no-repeat, var(--cell-bg) !important; /* the 0 by 0 layer paints nothing: it only has the lit plate fetched with the page, so a first win does not flash an empty cell */
   border-color: var(--cell-bd) !important;
   box-shadow: var(--cell-sh) !important;
 }
@@ -213,7 +221,8 @@ html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wil
 html body .game:is(.triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost) :is(.tr-reel, .ww-reel, .bb-reel, .sd-reel, .tw-reel, .cs-cell, .lk-cell).win-cell {
   position: relative;
   z-index: 2;
-  box-shadow: var(--cell-sh), 0 0 0 3px #fff, 0 0 0 6px var(--win-glow), 0 0 22px 7px var(--win-glow) !important;
+  background: var(--plate-win, var(--plate, none)) center / 100% 100% no-repeat, var(--cell-bg) !important;
+  box-shadow: var(--cell-sh), 0 0 0 2px #fff, 0 0 20px 6px var(--win-glow) !important;
 }
 
 /* Cluster Pop's gems: a glazed tile with a cast-iron emblem per color (tools/assets/slot-tiles.py). The game draws a pastel square with a text glyph
