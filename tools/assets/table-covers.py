@@ -1,4 +1,4 @@
-# Lobby covers for five table and card games (art lane, 2026-12-14): the game's own felt in play (captured by tools/assets/table-covers.cjs), set like a
+# Lobby covers for six table and card games (art lane, 2026-12-14): the game's own felt in play (captured by tools/assets/table-covers.cjs), set like a
 # framed table on a sunburst in the game's own color, the way the dice covers are. Writes assets/tables/cover-<id>.webp (510 by 312).
 #   node tools/assets/table-covers.cjs <dir> && python3 -I tools/assets/table-covers.py <dir> [--sheet OUT.png]
 import importlib.util
@@ -22,6 +22,8 @@ GAMES = {
     'hilo': ('#2f6fd8', '#06153a', 26, 560, (0.03, 0.05, 0.97, 0.80)),
     'threecard': ('#8a45b4', '#1a0a2c', 26, 470, (0.03, 0.04, 0.97, 0.81)),
     'roulette': ('#d4a02e', '#2a1604', 30, 400, (0.0, 0.0, 0.43, 1.0)),
+    # Bridge Hands: the whole board (five cards, the suit tally and its shape line); no result line is inside it
+    'bridgehands': ('#fbe45a', '#7a5a00', 26, 470, (0.0, 0.0, 1.0, 1.0)),
 }
 
 

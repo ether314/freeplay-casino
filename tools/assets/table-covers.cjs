@@ -1,4 +1,4 @@
-// Captures the felt of five table and card games in play, for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
+// Captures the felt of six table and card games in play, for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
 // stream (every crypto.getRandomValues draw comes from one fixed generator), so a capture is the same hand every time. The cards are composed into
 // covers by tools/assets/table-covers.py.
 //   node tools/assets/table-covers.cjs <out dir> [--only baccarat,hilo]     (needs Playwright with Chromium; about a minute)
@@ -16,6 +16,7 @@ const GAMES = {
   hilo: ['.hl-felt', 8, true],
   threecard: ['.tcp-felt', 4, true],
   roulette: ['.rl-top', 1, false],
+  bridgehands: ['.bhd-board', 7, true],
 };
 const out = process.argv[2];
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : Object.keys(GAMES);
