@@ -8,7 +8,7 @@
 //     (`data-ds`, `data-dv` = the value the game itself shows, `data-dr`), paints the rendered sprite (it came back 200), keeps its box size, and keeps
 //     its original content in the page (the pips, the picture) for screen readers; Craps and Sic Bo dice are the red set, the others the ivory set.
 //   - ROLLING DIE (`rollingdie`, `rollingdieboost`): no die before the deal; after it six roll cards, each showing the red die whose top is the digit the game prints.
-//   - EVERY FAMILY: a die of each kind the games draw (`.craps-die`, `.ck-die.has-face`, `.td-die`, `.rr-die`, `.dr-die`, `.dc-die`, `.dhd-die`,
+//   - EVERY FAMILY: a die of each kind the games draw (`.craps-die`, `.ck-die.has-face`, `.td-die`, `.rr-die`, `.dr-die`, `.dc-die`, `.st-die`, `.sa-die`, `.rdc-die`, `.mir-die`, `.sed-die`, `.gap-die`, `.spd-die`, `.dfd-die`, `.dor-die`, `.dhd-die`,
 //     `.cpn-die`) is put in the page the way its game does, and the skin reads its value; a die whose game then changes it (a digit, a class, a pip,
 //     a face) is read again; a die with no value yet (`?`, `empty`) shows the die in the air; a die the game redraws by replacing its whole style
 //     attribute keeps its picture.
@@ -48,7 +48,7 @@ server.listen(0, async () => {
     const cs = getComputedStyle(el);
     return {
       ds: el.dataset.ds, dv: el.dataset.dv, dr: el.dataset.dr, img: cs.backgroundImage, size: cs.backgroundSize, w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height),
-      pips: el.querySelectorAll('.pip.on').length, face: el.dataset.face || null, hasContent: el.children.length > 0 || (el.textContent || '').trim().length > 0, anim: cs.animationName,
+      pips: el.querySelectorAll('.pip.on').length, face: el.dataset.face || null, text: (el.textContent || '').trim(), hasContent: el.children.length > 0 || (el.textContent || '').trim().length > 0, anim: cs.animationName,
     };
   }), sel);
 
@@ -58,11 +58,19 @@ server.listen(0, async () => {
     ['sicbo', '.craps-die', 'red', (d) => String(d.pips)],
     ['twodice', '.ck-die', 'ivory', (d) => d.face],
     ['chuckaluck', '.ck-die', 'ivory', (d) => d.face],
+    // the tile games added 2026-12-15 (the face is in the tile's class and in data-face) and the digit games (a digit in a square)
+    ['rundice', '.rdc-die', 'ivory', (d) => d.face],
+    ['mirrordice', '.mir-die', 'ivory', (d) => d.face],
+    ['gapdice', '.gap-die', 'ivory', (d) => d.face],
+    ['sumedge', '.sed-die', 'ivory', (d) => d.face],
+    ['sumtoten', '.st-die', 'ivory', (d) => (/^[1-6]$/.test(d.text) ? d.text : '0'), ['button:has-text("2 rolls")', '.chip.c500']], // these two want a prediction (and Sum to Ten a stake) before they roll
+    ['sixagain', '.sa-die', 'ivory', (d) => (/^[1-6]$/.test(d.text) ? d.text : '0'), ['button:has-text("Reaches 10")']],
   ];
-  for (const [route, sel, color, expect] of REAL) {
+  for (const [route, sel, color, expect, pick] of REAL) {
     const page = await open(route);
     const before = await info(page, sel);
-    await page.evaluate(() => { const b = [...document.querySelectorAll('button.btn-primary')].find((x) => /roll|play|bet|go/i.test(x.textContent) && !x.disabled); b && b.click(); });
+    for (const sel2 of [].concat(pick || [])) await page.locator(sel2).first().click();
+    await page.evaluate(() => { const all = [...document.querySelectorAll('button.btn-primary')].filter((x) => !x.disabled); const b = all.find((x) => /^(roll|deal|play)$/i.test(x.textContent.trim())) || all.find((x) => /roll|play|bet|go|deal/i.test(x.textContent)); b && b.click(); }); // the exact word first: a chosen prediction ("2 rolls") is a btn-primary too
     await page.waitForTimeout(3200);
     const dice = await info(page, sel);
     if (!dice.length) fail(`${route}: no ${sel} on the page`);
@@ -130,6 +138,19 @@ server.listen(0, async () => {
       dhd.className = 'dhd-die f3'; await wait(); out.push(['dhd f3', dv(dhd) === '3']);
       dhd.className = 'dhd-die f5 scoring'; await wait(); out.push(['dhd f5 scoring', dv(dhd) === '5' && getComputedStyle(dhd).filter.includes('drop-shadow')]);
       const cpn = add('<div class="cpn-die f1"><b>⚀</b><small>1</small></div>'); await wait(); out.push(['cpn f1', dv(cpn) === '1']);
+      // the nine families of 2026-12-15: seven tile games (face in the class) and two digit games
+      for (const c of ['rdc', 'mir', 'sed', 'gap', 'spd', 'dfd', 'dor']) {
+        const t = add(`<div class="${c}-die empty"><b></b><small></small></div>`); await wait();
+        out.push([`${c} empty is no value`, dv(t) === '0' && t.dataset.ds === 'ivory']);
+        t.className = `${c}-die f4`; await wait(); out.push([`${c} f4`, dv(t) === '4']);
+        t.className = `${c}-die f2 scoring`; await wait(); out.push([`${c} f2 scoring`, dv(t) === '2' && getComputedStyle(t).filter.includes('drop-shadow')]);
+      }
+      for (const c of ['st', 'sa']) {
+        const t = add(`<div class="${c}-die">?</div>`); await wait();
+        out.push([`${c} ? is no value`, dv(t) === '0' && t.dataset.ds === 'ivory']);
+        out.push([`${c} ? stays dim (an unrolled slot is not a die in the air)`, parseFloat(getComputedStyle(t).opacity) < 0.5]);
+        t.textContent = '5'; await wait(); out.push([`${c} 5`, dv(t) === '5' && getComputedStyle(t).opacity === '1']);
+      }
       const ck = add('<div class="ck-die has-face" data-face="2"><img class="die-face" alt=""></div>'); await wait(); out.push(['ck 2', dv(ck) === '2']);
       ck.setAttribute('data-face', '6'); await wait(); out.push(['ck face changed to 6', dv(ck) === '6']);
       const cr = add('<div class="craps-die"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>'); await wait();

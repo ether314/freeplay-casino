@@ -36,6 +36,10 @@ html body [data-ds][data-dv='0'] { background-size: 800% 100% !important; backgr
 html body [data-ds='red'][data-dv='0'] { background-image: url('../assets/dice/casino-red-tumble.webp') !important; }
 html body [data-ds='ivory'][data-dv='0'] { background-image: url('../assets/dice/casino-ivory-tumble.webp') !important; }
 
+/* Sum to Ten keeps up to ten die slots on show and Six Again one between rolls; their slots that have not rolled (a "?" or a dot) were dim squares, and as dice in the air they would
+   read as rolled ones, so they stay dim (2026-12-15). */
+html body :is(.st-die, .sa-die)[data-dv='0'] { opacity: 0.38; }
+
 /* a die that scores or is the top one keeps the games' own highlight (an outline, or the gold glow the hand tiles had) */
 html body [data-ds].scoring { filter: drop-shadow(0 0 10px rgba(242, 199, 92, 0.95)); }
 

@@ -21,7 +21,9 @@ export const worldArt = (world, boost = false) => () =>
 
 /** Gives each small slot's entry in the game list its world's picture. */
 /** The dice games whose cards show a rendered cover (tools/assets/dice-covers.py: the rendered dice on a dish, a palette each); their Boosts wear the same one, a little warmer. */
-export const DICE_COVERS = ['craps', 'sicbo', 'chuckaluck', 'dice', 'twodice', 'bigdie', 'odddie', 'topdie', 'repeatroll', 'dicerace', 'diceclimb', 'dicehands', 'coupondice', 'diceduel'];
+export const DICE_COVERS = ['craps', 'sicbo', 'chuckaluck', 'dice', 'twodice', 'bigdie', 'odddie', 'topdie', 'repeatroll', 'dicerace', 'diceclimb', 'dicehands', 'coupondice', 'diceduel',
+  // 2026-12-15, tools/assets/dice-covers.py: the other games whose tiles draw dice
+  'sumtoten', 'sixagain', 'sixsymbols', 'sixcount', 'doubles', 'lowdice', 'smalldoubles', 'nosix', 'sevenoreleven', 'dicerun', 'fourdice', 'rollingdie', 'rundice', 'mirrordice', 'sumedge', 'gapdice', 'spreaddice', 'dicedifference', 'diceorder'];
 
 export const diceArt = (id, boost = false) => () =>
   h('div', { 'aria-hidden': 'true', class: 'art art-dice-cover art-dice-cover-' + id + (boost ? ' art-boost' : '') },
