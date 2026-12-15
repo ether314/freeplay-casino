@@ -1,0 +1,68 @@
+/* Lucky Wheel's stage: the walnut bar-top and brass inlay of Roulette's table, a warm halo around the wheel's rim, a walnut pay table with brass lines,
+   and a modeled brass pointer with a ruby (tools/assets/wheel-pointer.py, assets/wheel/pointer.webp). Art lane, 2026-12-14. The stage picture is the one
+   Roulette already loads (assets/roulette/stage.webp), so only the 6.6 KB pointer is new. It loads with the first `.wheel-game` (js/card-skin.js).
+
+   Backgrounds, shadows and the pointer only: no size, padding, margin or border width of the stage, the table or the bet bar moves, so the layout and the
+   phone gutter stay as css/bonus.css and css/app.css have them. Both panels are `bare` islands (css/theme.css keeps their background color dark whatever
+   is drawn over it), and the cream text on them sits on walnut darker than #3a1d0c at its lightest, so its contrast holds. */
+html body .wheel-game .wheel-screen {
+  background-image:
+    radial-gradient(ellipse 90% 80% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(8, 3, 0, 0.55) 100%),
+    linear-gradient(180deg, rgba(255, 226, 170, 0.07), rgba(255, 226, 170, 0) 38%),
+    url('../assets/roulette/stage.webp');
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: 0 0, 0 0, 50% 50%;
+  background-repeat: no-repeat;
+  background-color: #2a1408;
+  box-shadow:
+    inset 0 0 0 2px rgba(12, 5, 1, 0.8),
+    inset 0 0 0 3px rgba(255, 214, 120, 0.55),
+    inset 0 0 0 7px rgba(24, 10, 3, 0.55),
+    inset 0 0 0 8px rgba(255, 214, 120, 0.22),
+    inset 0 18px 30px rgba(0, 0, 0, 0.4),
+    0 12px 24px rgba(40, 16, 0, 0.28);
+}
+/* a halo of warm light hugging the rim; it sits inside the 24 px the stage lets things spill (css/app.css `overflow-clip-margin`) */
+html body .wheel-game .wheel-stage::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 190, 110, 0) 66%, rgba(255, 200, 130, 0.30) 85%, rgba(255, 190, 110, 0) 100%);
+}
+html body .wheel-game .wheel-screen .dice-message { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75); }
+
+/* the pointer: it overlaps the rim and its tip rests on the segments. The old triangle was offset twice (a negative margin in app.css and a translate in
+   bonus.css), which left it 9 to 11 px left of the hub; one translate centers it. */
+html body .wheel-game .wheel-pointer {
+  left: 50%;
+  top: -12px;
+  margin-left: 0;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 48px;
+  border: 0;
+  background: url('../assets/wheel/pointer.webp') 50% 0 / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55));
+  z-index: 5;
+}
+@media (max-width: 560px) {
+  html body .wheel-game .wheel-pointer { top: -8px; width: 28px; height: 42px; }
+}
+
+/* the pay table: the same walnut under a dark veil (the figures have to stay easy to read), brass lines between the rows */
+html body .wheel-game .dice-panel {
+  background-image:
+    linear-gradient(180deg, rgba(22, 10, 4, 0.78), rgba(22, 10, 4, 0.86)),
+    url('../assets/roulette/stage.webp');
+  background-size: 100% 100%, cover;
+  background-position: 0 0, 50% 50%;
+  background-repeat: no-repeat;
+  background-color: #1f0f06;
+  box-shadow: inset 0 0 0 1px rgba(12, 5, 1, 0.8), inset 0 0 0 2px rgba(255, 214, 120, 0.38), 0 8px 18px rgba(40, 16, 0, 0.22);
+}
+html body .wheel-game .wheel-table th,
+html body .wheel-game .wheel-table td { border-bottom-color: rgba(217, 178, 90, 0.28); }
+/* on a desktop the panel is wider than the table: center the table, so the brass lines meet both edges evenly */
+html body .wheel-game .wheel-table { margin-left: auto; margin-right: auto; }

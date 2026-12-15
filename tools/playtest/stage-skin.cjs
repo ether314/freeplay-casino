@@ -92,7 +92,7 @@ server.listen(0, async () => {
     await page.waitForTimeout(1800);
     return page;
   }
-  const sheets = (page) => page.evaluate(() => ['feltskin', 'slotskin', 'slotwin', 'roulettestage', 'kenoballs'].filter((n) => document.querySelector(`link[rel="stylesheet"][href="css/${n}.css"]`)));
+  const sheets = (page) => page.evaluate(() => ['feltskin', 'slotskin', 'slotwin', 'roulettestage', 'kenoballs', 'wheelstage'].filter((n) => document.querySelector(`link[rel="stylesheet"][href="css/${n}.css"]`)));
 
   const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
   const finish = async () => {
@@ -107,6 +107,10 @@ server.listen(0, async () => {
   }
   if (only === 'keno') { // Keno's lottery balls alone, a few seconds
     await keno();
+    await finish();
+  }
+  if (only === 'wheel') { // Lucky Wheel's stage alone, a few seconds
+    await wheel();
     await finish();
   }
 
@@ -536,6 +540,47 @@ server.listen(0, async () => {
   ok(`win screen: ${WIN_SCREEN.length} slot routes checked, ${Object.keys(worlds).length} worlds, all different`);
 
   // ---- roulette ----
+  async function wheel() {
+    // Lucky Wheel: walnut stage, brass pointer, walnut pay table (css/wheelstage.css). The old triangle sat 9 to 11 px left of the hub: keep it centered.
+    for (const w of [320, 390, 1280]) {
+      const page = await open('wheel', w, w > 600 ? 900 : 780);
+      const loaded = await sheets(page);
+      if (!loaded.includes('wheelstage')) fail(`wheel at ${w}: css/wheelstage.css was not loaded (${loaded.join(',') || 'none'})`);
+      const r = await page.evaluate(() => {
+        const q = (s) => document.querySelector(s);
+        const scr = q('.wheel-screen'), stage = q('.wheel-stage'), ptr = q('.wheel-pointer'), pan = q('.dice-panel'), td = q('.wheel-table td');
+        if (!scr || !stage || !ptr || !pan || !td) return null;
+        const sb = stage.getBoundingClientRect(), pb = ptr.getBoundingClientRect();
+        const ss = getComputedStyle(scr), ps = getComputedStyle(ptr), ds = getComputedStyle(pan), ts = getComputedStyle(td);
+        return {
+          screen: ss.backgroundImage, frame: ss.boxShadow, pointer: ps.backgroundImage, panel: ds.backgroundImage, line: ts.borderBottomColor,
+          off: (pb.left + pb.width / 2) - (sb.left + sb.width / 2), tipDepth: pb.bottom - sb.top, w: pb.width, h: pb.height,
+          halo: getComputedStyle(stage, '::before').backgroundImage, over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      if (!r) { fail(`wheel at ${w}: no .wheel-screen, .wheel-stage, .wheel-pointer, .dice-panel or table cell on the page`); await page.close(); continue; }
+      if (!r.screen.includes('roulette/stage.webp')) fail(`wheel at ${w}: the stage does not paint the walnut (${r.screen.slice(0, 80)})`);
+      if (!r.frame.includes('rgba(255, 214, 120')) fail(`wheel at ${w}: the stage has no brass frame (${r.frame.slice(0, 80)})`);
+      if (!r.panel.includes('roulette/stage.webp')) fail(`wheel at ${w}: the pay table's panel is not walnut (${r.panel.slice(0, 80)})`);
+      if (!r.line.includes('217, 178, 90')) fail(`wheel at ${w}: the pay table's row lines are not brass (${r.line})`);
+      if (!r.pointer.includes('wheel/pointer.webp')) fail(`wheel at ${w}: the pointer is not the modeled one (${r.pointer.slice(0, 70)})`);
+      if (Math.abs(r.off) > 1) fail(`wheel at ${w}: the pointer is ${r.off.toFixed(1)} px off the hub's center line`);
+      if (r.tipDepth < 24 || r.tipDepth > 40) fail(`wheel at ${w}: the pointer's tip rests ${r.tipDepth.toFixed(1)} px into the stage, not on the rim (24 to 40)`);
+      if (r.w < 24 || r.h < 36) fail(`wheel at ${w}: the pointer is ${r.w} by ${r.h} px, too small to see`);
+      if (!r.halo.includes('radial-gradient')) fail(`wheel at ${w}: no halo around the rim (${r.halo.slice(0, 60)})`);
+      if (r.over > 0) fail(`wheel at ${w} scrolls sideways by ${r.over} px`);
+      if (page.hits['/assets/wheel/pointer.webp'] !== 200) fail(`wheel at ${w}: assets/wheel/pointer.webp came back ${page.hits['/assets/wheel/pointer.webp']}`);
+      if (page.errs.length) fail(`wheel at ${w}: page error ${page.errs[0]}`);
+      await page.close();
+    }
+    for (const route of ['dice', 'roulette']) {
+      const page = await open(route);
+      if ((await sheets(page)).includes('wheelstage')) fail(`${route} loaded css/wheelstage.css: only Lucky Wheel should pay for it`);
+      await page.close();
+    }
+    ok('wheel: the walnut stage, the centered brass pointer, the halo and the walnut pay table on Lucky Wheel');
+  }
+
   async function keno() {
     // Keno's numbers are glossy lottery balls (css/kenoballs.css): one sheet, four frames, one per state.
     const FRAME = { plain: '0px', pick: '33.3333%', hit: '66.6667%', miss: '100%' };
@@ -651,6 +696,7 @@ server.listen(0, async () => {
   }
   await roulette();
   await keno();
+  await wheel();
 
   // ---- negative ----
   {

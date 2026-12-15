@@ -1,3 +1,9 @@
+## Art lane: Lucky Wheel's stage (owner's goal, 2026-12-14)
+
+- **The wheel sits on lacquered walnut.** The dark purple panel behind the wheel is the same rendered walnut as Roulette's table, with a brass inlay and a soft glow around the wheel's gold rim. The pay table below has the same walnut with brass lines between its rows.
+- **A new brass pointer with a ruby.** The flat yellow triangle is replaced by a modeled brass pointer, and it now sits exactly over the middle of the wheel (the old triangle sat about 10 px to the left of the hub).
+- Rules, payouts, the spin and the layout are unchanged. The only new picture is the 6.6 KB pointer, and it loads only on the Lucky Wheel screen.
+
 ## Art lane: Keno's lottery balls (owner's goal, 2026-12-14)
 
 - **Keno's numbers are glossy lottery balls.** The flat dark grid of 80 buttons is now 80 rendered balls with a white number disc on the front. Each state has its own ball: ivory (not picked), violet (picked), emerald (a hit) and crimson (drawn but not picked); the drawn row under the board uses the same balls. The numbers stay dark and readable on every ball.
