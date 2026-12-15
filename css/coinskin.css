@@ -38,3 +38,9 @@ html body .coin3d .coin-face.back { transform: rotateX(180deg) translateZ(calc(v
     linear-gradient(to bottom, #5fb9d2 0 46%, #1b3f4c 46% 54%, #d9a52e 54% 100%);
   filter: brightness(var(--lit, 1));
 }
+
+/* The flat coins of Coin Pattern and First Tail: js/coin-skin.js marks a flipped coin data-cs="h" or "t" from its letter. The game's own text stays (it
+   reads it back), invisible; a coin not flipped yet is not marked and keeps the game's dark blank coin. */
+html body [data-cs] { background-repeat: no-repeat !important; background-position: center !important; background-size: 100% 100% !important; font-size: 0 !important; color: transparent !important; text-shadow: none !important; border: 0 !important; }
+html body [data-cs="h"] { background-image: url('../assets/coins/face-gold.webp') !important; }
+html body [data-cs="t"] { background-image: url('../assets/coins/face-steel.webp') !important; }

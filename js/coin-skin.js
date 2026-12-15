@@ -3,9 +3,21 @@
 // cylinder in 3D, so the coin has the thickness of the Blender coin (0.16 of its radius) all through the flip. The strips are decoration: the ring is
 // aria-hidden, appended after the games' own faces (the games never count a coin's children) and takes no clicks. The one number the CSS cannot know is
 // the coin's width in pixels (the games set it inline, and the landscape rules change it), so a ResizeObserver keeps `--cd` on the coin current.
+// It also dresses the flat coins of Coin Pattern and First Tail (below).
 const SIDES = 24;
 const seen = new WeakSet();
 let sizer = null;
+
+// The flat coins of Coin Pattern and First Tail (.cp-coin, .ft-coin) are a div the game restyles on every flip, with its letter as the text. The skin reads that
+// letter, as the dice skin reads a die's digit: an "H" marks the coin data-cs="h" (the gold face), a "T" data-cs="t" (the steel one), anything else (the "?" of a
+// coin not flipped yet, the dash of one that was never reached) leaves it unmarked, so the game's own blank coin shows. css/coinskin.css paints by the mark.
+const FLAT = '.cp-coin, .ft-coin';
+function mark(el) {
+  const t = (el.textContent || '').trim();
+  if (t === 'H') el.dataset.cs = 'h';
+  else if (t === 'T') el.dataset.cs = 't';
+  else delete el.dataset.cs;
+}
 
 function dress(coin) {
   if (seen.has(coin)) return;
@@ -34,6 +46,8 @@ function scan(root) {
   if (!root || root.nodeType !== 1) return;
   if (root.matches('.coin3d')) dress(root);
   root.querySelectorAll('.coin3d').forEach(dress);
+  if (root.matches(FLAT)) mark(root);
+  root.querySelectorAll(FLAT).forEach(mark);
 }
 
 export function startCoinSkin() {
@@ -43,5 +57,12 @@ export function startCoinSkin() {
     });
   }
   scan(document.body);
-  new MutationObserver((list) => { for (const m of list) m.addedNodes.forEach(scan); }).observe(document.body, { childList: true, subtree: true });
+  // a flat coin whose text the game has just changed is read again before the next paint, so it is never seen for a frame with the wrong face
+  new MutationObserver((list) => {
+    for (const m of list) {
+      m.addedNodes.forEach(scan);
+      const flat = m.target.nodeType === 1 ? m.target.closest(FLAT) : m.target.parentElement && m.target.parentElement.closest(FLAT);
+      if (flat) mark(flat);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
 }

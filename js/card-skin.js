@@ -32,6 +32,7 @@ const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
 // Dice are dressed by a script of their own (js/dice-skin.js), started once when the first die is drawn.
 const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top, .st-die, .sa-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die';
 let diceStarted = false;
+const COIN_SEL = '.coin3d, .cp-coin, .ft-coin';
 let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
 const WIN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels'; // the small slots whose winning cells are marked (js/win-cells.js)
 let winStarted = false;
@@ -43,7 +44,7 @@ const STAGES = [
   ['.kn-board', 'css/kenoballs.css'],
   ['.wheel-game', 'css/wheelstage.css'],
   ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
-  ['.coin3d', 'css/coinskin.css'], // the in-game coins: rendered faces (css/coinskin.css)
+  ['.coin3d, .cp-coin, .ft-coin', 'css/coinskin.css'], // the in-game coins: rendered faces (css/coinskin.css)
   ['.game:is(.slots, .slotsboost, .gem3d, .gem3dboost, .gemhd, .gemhdboost, .girls, .girlsboost, .vaultrush, .vaultboost, .triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost)', 'css/slotwin.css'],
 ];
 const stagesLoaded = new Set();
@@ -111,7 +112,7 @@ function scan(root) {
     diceStarted = true;
     import('./dice-skin.js').then((m) => m.startDiceSkin());
   }
-  if (!coinStarted && (root.matches('.coin3d') || root.querySelector('.coin3d'))) {
+  if (!coinStarted && (root.matches(COIN_SEL) || root.querySelector(COIN_SEL))) {
     coinStarted = true;
     import('./coin-skin.js').then((m) => m.startCoinSkin());
   }

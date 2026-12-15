@@ -13,6 +13,10 @@
 //   - THE EDGE (js/coin-skin.js): every coin holds an aria-hidden ring of 24 strips and a --cd that equals its width, also in the short landscape view where the
 //     games' own rules resize the coin; a coin turned edge-on (rotateX 90deg, no transition) still shows a band as thick as the coin (8% of its width), which two
 //     flat discs never do; turned face-on the strips are hidden behind the face.
+//   - FLAT COINS: Coin Pattern and First Tail (and their Boosts) draw .cp-coin / .ft-coin, a div the game restyles on every flip with its letter as the text. Before
+//     the flip no coin is marked and every one shows the game's blank coin; after a round each coin the game shows as "H" is marked h and paints the gold face, each "T"
+//     is marked t and paints the steel face, a coin the game never reached ("–") stays blank, and every letter is still in the page. Pick a Coin (a prize, not a
+//     side) is left alone.
 //   - NEGATIVE: Plinko draws no coin, so it never loads the coin sheet, the edge script or the face pictures.
 // Exit 1 on any failure. About a minute.
 const http = require('http');
@@ -149,6 +153,42 @@ server.listen(0, async () => {
     else ok('coinflip: result line "' + msg.trim() + '"');
     if (after.front.img.includes('face-gold.webp') && after.back.img.includes('face-steel.webp')) ok('coinflip: both faces keep their pictures after the turn'); else fail('coinflip: faces lost their pictures after the turn');
     if (page.errs.length) fail('coinflip: page errors ' + page.errs.join(' | '));
+    await page.close();
+  }
+
+  // ---- flat coins ----
+  for (const [route, sel, pick] of [['coinpattern', '.cp-coin', '.cp-pick'], ['coinpatternboost', '.cp-coin', '.cp-pick'], ['firsttail', '.ft-coin', '.ft-pick'], ['firsttailboost', '.ft-coin', '.ft-pick']]) {
+    const page = await open(route);
+    const read = () => page.evaluate((q) => [...document.querySelectorAll(q)].map((el) => ({ t: (el.textContent || '').trim(), cs: el.dataset.cs || '', img: getComputedStyle(el).backgroundImage, fs: getComputedStyle(el).fontSize, w: Math.round(el.getBoundingClientRect().width) })), sel);
+    const before = await read();
+    const bad = [];
+    if (!before.length) bad.push('no flat coins');
+    if (before.some((c) => c.cs || /face-/.test(c.img))) bad.push('a coin is skinned before the flip');
+    await page.locator(pick).nth(1).click();
+    await page.locator('.chip.c500').first().click();
+    await page.locator('button.btn-primary.big').first().click();
+    let after = [];
+    for (let i = 0; i < 40; i++) { await page.waitForTimeout(250); after = await read(); if (after.length && after.every((c) => c.t !== '?')) break; }
+    await page.waitForTimeout(400);
+    after = await read();
+    after.forEach((c, i) => {
+      if (c.t === 'H' || c.t === 'T') {
+        const want = c.t === 'H' ? ['h', 'face-gold.webp'] : ['t', 'face-steel.webp'];
+        if (c.cs !== want[0]) bad.push(`coin ${i} shows "${c.t}" but is marked "${c.cs}"`);
+        if (!c.img.includes(want[1])) bad.push(`coin ${i} shows "${c.t}" but paints ${c.img.slice(0, 50)}`);
+        if (c.fs !== '0px') bad.push(`coin ${i} still prints its letter (${c.fs})`);
+      } else if (c.cs || /face-/.test(c.img)) bad.push(`coin ${i} ("${c.t}") is skinned though it shows no side`);
+      if (c.w < 40) bad.push(`coin ${i} is ${c.w}px wide`);
+    });
+    if (!after.some((c) => c.t === 'H' || c.t === 'T')) bad.push('no coin showed a side after the round');
+    if (page.errs.length) bad.push('page errors: ' + page.errs.join(' | '));
+    if (bad.length) fail(`${route}: ${bad.slice(0, 4).join('; ')}`); else ok(`${route}: ${after.filter((c) => c.cs).length} of ${after.length} coins skinned by the letter they show${after.some((c) => !c.cs) ? ', the rest blank' : ''}`);
+    await page.close();
+  }
+  {
+    const page = await open('pickcoin');
+    const marked = await page.evaluate(() => document.querySelectorAll('.pc-coin[data-cs], .pc-coin .cs-ring').length);
+    if (marked) fail('pickcoin: its prize coins were skinned'); else ok('pickcoin: the prize coins are left alone');
     await page.close();
   }
 
