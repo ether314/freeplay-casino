@@ -31,6 +31,17 @@ html body .wheel-game .wheel-stage::before {
   pointer-events: none;
   background: radial-gradient(closest-side, rgba(255, 190, 110, 0) 66%, rgba(255, 200, 130, 0.30) 85%, rgba(255, 190, 110, 0) 100%);
 }
+/* the glass (tools/assets/wheel-glass.py, assets/wheel/glass.webp; 2026-12-15): a still picture over the turning face, so the face reads as under a domed crystal:
+   the rim's shadow at its edge, a window reflection and a streak in the upper left, a faint glow low on the right. It covers the face only (84% of the stage's
+   radius), takes no clicks, does not turn with the wheel (it is the stage's, not the spin box's) and sits under the pointer (z-index 5). */
+html body .wheel-game .wheel-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url('../assets/wheel/glass.webp') center / 100% 100% no-repeat;
+}
 html body .wheel-game .wheel-screen .dice-message { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75); }
 
 /* the pointer: it overlaps the rim and its tip rests on the segments. The old triangle was offset twice (a negative margin in app.css and a translate in

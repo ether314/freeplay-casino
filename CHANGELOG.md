@@ -1,3 +1,7 @@
+## Art lane: Lucky Wheel's face sits under glass (2026-12-15)
+- The wheel's flat colored face now reads as under a domed crystal: a soft shadow where the brass rim overhangs it, a window reflection and a bright streak in the upper left, a faint glow low on the right and a thin pale edge. The picture is still, laid over the turning face (the wheel turns underneath it), takes no clicks and sits under the pointer. The stage, the pay table, the labels and every size are unchanged.
+- `tools/assets/wheel-glass.py` paints it (`assets/wheel/glass.webp`, 13 KB, loaded only by the wheel's page) and `css/wheelstage.css` lays it over the stage. New `tools/playtest/wheel-glass.cjs` checks the picture, the stacking, that no click is taken, a real spin and the result line, at 1280 and 390 px, and that Plinko never loads it (3 failures with the rule removed); contrast and layout audits clean on the route. `wheel-glass.cjs` and `keno-roll.cjs` are in `check-all.cjs`.
+
 ## Art lane: a green die set for Repeat Roll, Dice Race and Dice Climb (2026-12-15)
 - Repeat Roll, Dice Race and Dice Climb (and their Boosts) now roll a third die: deep emerald with white pips and the same studio lighting, motion-blurred tumble and soft shadow as the red and ivory sets, so a screen of dice games no longer looks like one set. Top Die, Sum to Ten, Six Again and the tile games keep the ivory set; Craps, Sic Bo and Rolling Die the red.
 - Their three lobby covers show green dice to match; Dice Race's backdrop moved from green to warm amber so its dice stand out.
