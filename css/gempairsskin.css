@@ -1,0 +1,17 @@
+/* Gem Pairs: the rendered cards (art lane, 2026-12-15, queue item 24). The back was a striped violet gradient with a flat gold border and the front a flat cream box.
+   Now each face is a picture (assets/gempairs/plates.webp, three side by side, made by tools/assets/gempairs-pieces.py): the back is a gold frame round violet enamel in a
+   diamond lattice with a coin-and-star medallion; the front is ivory enamel with a gold-ringed dish for the symbol; the front of a matched card has the dish glowing gold.
+   Loaded on demand by js/card-skin.js when a .gp-grid is on the page. Only a face's picture, border and shadow change, never the card's size or the flip (the game's own
+   3D turn, its 0.35 s transition and the "calm" setting are untouched), and the symbol keeps exactly the size it had (the 2 px border the front lost goes back in as padding).
+   The state comes from the classes the game sets (up, match), so nothing in js/minigames/memory.js is touched. */
+html body .gp-grid .gp-card .gp-back {
+  border: 0;
+  box-shadow: none;
+  background: url('../assets/gempairs/plates.webp') 0% 0 / 300% 100% no-repeat;
+}
+html body .gp-grid .gp-card .gp-front {
+  border: 0;
+  padding: calc(10% + 2px);
+  background: url('../assets/gempairs/plates.webp') 50% 0 / 300% 100% no-repeat;
+}
+html body .gp-grid .gp-card.match .gp-front { background-position: 100% 0; }

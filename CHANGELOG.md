@@ -1,3 +1,7 @@
+## Art lane: Gem Pairs gets gold-framed enamel cards (2026-12-15)
+- Gem Pairs' cards were a striped violet gradient and a flat cream box. The back is now a gold frame round violet enamel in a diamond lattice with a coin-and-star medallion and four gold studs; the front is ivory enamel with a gold-ringed dish the symbol sits in; and a matched pair's dishes glow gold. The cards keep their size, their 3D turn and the symbols' size.
+- `tools/assets/gempairs-pieces.py` (Blender) and `gempairs-pieces-finish.py` make one small picture (`assets/gempairs/plates.webp`, 14.5 KB, loaded only on Gem Pairs), `css/gempairsskin.css` lays it over the game's own `up` and `match` classes, and `js/card-skin.js` loads it on demand. `tools/playtest/gempairs-skin.cjs` plays a whole game and reads every face back, and fails 260 times when the skin is blocked; it is a step in `check-all.cjs`. Layout (320, 360, 390), contrast, fold and arcade-HUD checks are clean.
+
 ## Art lane: Mines cash-out sweep (2026-12-15)
 - When you cash out in Mines (and Mines Boost), a soft gold band now runs across the gems you found, corner to corner, in under a second. It does not play while the round is on, after a bust, or when the device's reduced-motion setting is on. `css/minesskin.css` only; `tools/playtest/mines-skin.cjs` proves each case on real rounds and fails when the skin is blocked.
 
