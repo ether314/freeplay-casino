@@ -110,7 +110,7 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 /* Penalty Shootout: a stadium behind the goal (floodlights, crowd and ad boards, seen through the net) and a perspective pitch with its
    box lines. penalty.css loads after this file, so the selectors are a little more specific. The ball, the keeper, the zones and the
    penalty spot are the game's own. */
-.penalty .pen-stage { background: image-set(url('../assets/bg-stadium-480.webp') 1x, url('../assets/bg-stadium-640.webp') 1.25x, url('../assets/bg-stadium-720.webp') 1.5x, url('../assets/bg-stadium-720.webp') 2x, url('../assets/bg-stadium-1100.webp') 2.5x, url('../assets/bg-stadium-1400.webp') 3x, url('../assets/bg-stadium-1920.webp') 4x) center / cover no-repeat; border-radius: 18px; }
+.penalty .pen-stage { background: image-set(url('../assets/bg-stadium-640.webp') 1.25x, url('../assets/bg-stadium-720.webp') 1.5x, url('../assets/bg-stadium-960.webp') 2x, url('../assets/bg-stadium-1200.webp') 2.5x, url('../assets/bg-stadium-1400.webp') 3x, url('../assets/bg-stadium-1920.webp') 4x) center / cover no-repeat; border-radius: 18px; }
 .penalty .pen-pitch { background: image-set(url('../assets/bg-pitch-400.webp') 1x, url('../assets/bg-pitch-720.webp') 2x) 0 0 / 100% 100% no-repeat, #1b7d4c; }
 /* penalty.css bleeds the pitch 2% past each side of the stage; at 390 px that ran 9 to 381px, outside the 16px gutter and wider than the goal above it. Phone widths stop it at the stage edge. */
 @media (max-width: 533px) { .penalty .pen-pitch { left: 0; right: 0; } }

@@ -173,6 +173,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 
 - [ ] Penalty Shootout: the keeper's dive and the ball's flight read clearly, and a save feels like a save.
 - [ ] Penalty Shootout: random diving feels fair, not arbitrary. If it does not, consider a keeper who learns a player's habits.
+- [ ] Penalty Shootout: the crowd, floodlights and advertising boards behind the net add depth without competing with the keeper and the ball, on a real phone in daylight and in a dark room.
 
 ## Random Walk, Edge Walk and Two From the Bag (looked at in still frames only)
 

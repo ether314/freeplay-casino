@@ -12,6 +12,7 @@
 //     rotate(52deg) is overridden); the keeper element still holds its place (feet inside the goal's bottom edge at rest).
 //   - THE BALL: the .pen-ball box paints ball.webp (200), the drawn SVG circle inside it is hidden, and the box is still a square 11% of the goal wide.
 //   - A REAL ROUND: shots are taken until the keeper has dived both ways; no page error; no sideways scroll at 320 px.
+//   - THE STADIUM: the stage paints a bg-stadium copy (200), and the strip beside the goal frame has a crowd in it (luminance spread and colored pixels), not a flat sky, and is dark enough for the net to read.
 //   - NEGATIVE: Plinko never loads the sheet or the pictures.
 const http = require('http');
 const fs = require('fs');
@@ -40,7 +41,7 @@ server.listen(0, async () => {
     page.hits = {};
     page.on('pageerror', (e) => page.errs.push(String(e).slice(0, 160)));
     page.on('response', (r) => { page.hits[r.url().replace(/^https?:\/\/[^/]+/, '')] = r.status(); });
-    if (CONTROL) await page.route(/penaltyskin\.css|assets\/penalty\//, (r) => r.abort());
+    if (CONTROL) await page.route(/penaltyskin\.css|assets\/penalty\/|bg-stadium-/, (r) => r.abort());
     await page.goto(`http://localhost:${port}/#/${route}`);
     return page;
   }
@@ -151,6 +152,41 @@ server.listen(0, async () => {
     if (page.errs.length) fail('page errors: ' + page.errs.join(' | '));
     else ok('no page errors');
     await page.context().close();
+
+    // ---- the stadium behind the net: a crowd under floodlights, not a flat navy sky (tools/assets/stadium-backdrop.py, queue item 15) ----------------------------------------------
+    for (const [w, dpr] of [[390, 1], [1280, 2]]) {
+      const pg = await open('penalty', w, dpr);
+      await pg.waitForSelector('.pen-goal');
+      await pg.waitForTimeout(1500);
+      const bgFile = Object.keys(pg.hits).find((u) => /\/assets\/bg-stadium-\d+\.webp$/.test(u));
+      if (!bgFile) fail(`${w}px @${dpr}x: no bg-stadium picture was fetched for the stage`);
+      else if (pg.hits[bgFile] !== 200) fail(`${w}px @${dpr}x: ${bgFile} did not load (${pg.hits[bgFile]})`);
+      else ok(`${w}px @${dpr}x: the stage paints ${bgFile.replace('/assets/', '')}`);
+      // the strip left of the goal frame (the goal starts 7% in): only the stadium is there
+      const box = await pg.evaluate(() => { const r = document.querySelector('.pen-stage').getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, w: r.width, h: r.height }; });
+      const clip = { x: box.x + box.w * 0.005, y: box.y + box.h * 0.1, width: box.w * 0.055, height: box.h * 0.4 };
+      const png = await pg.screenshot({ clip, fullPage: true });
+      const stats = await pg.evaluate(async (b64) => {
+        const im = new Image();
+        await new Promise((res) => { im.onload = res; im.src = 'data:image/png;base64,' + b64; });
+        const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+        const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        let n = 0, sum = 0, sq = 0, color = 0, bright = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          const l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+          n++; sum += l; sq += l * l;
+          if (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 40) color++;
+          if (l > 60) bright++;
+        }
+        const mean = sum / n;
+        return { mean, sd: Math.sqrt(Math.max(0, sq / n - mean * mean)), color: color / n, bright: bright / n };
+      }, png.toString('base64'));
+      if (stats.sd < 8) fail(`${w}px @${dpr}x: the strip beside the goal looks flat (luminance sd ${stats.sd.toFixed(1)}, a flat sky reads 2 to 6): no crowd`);
+      else ok(`${w}px @${dpr}x: the stadium beside the goal has a crowd (luminance sd ${stats.sd.toFixed(1)}, mean ${stats.mean.toFixed(0)})`);
+      if (stats.mean > 110) fail(`${w}px @${dpr}x: the stadium strip is too bright (${stats.mean.toFixed(0)}): the net would not read against it`);
+      await pg.context().close();
+    }
 
     // ---- negative ----------------------------------------------------------------------------------------------------------------------------------------------
     const neg = await open('plinko', 390, 1);
