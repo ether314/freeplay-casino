@@ -48,6 +48,7 @@ const STAGES = [
   ['.wk-steps, .ew-track, .tb-balls', 'css/walkskin.css'], // the thin strips of Random Walk, Edge Walk and Two From the Bag: rendered slabs and balls (css/walkskin.css)
   ['.mn-grid', 'css/minesskin.css'], // the tiles of Mines and Mines Boost: rendered gold-framed tiles, a cut emerald, a lit bomb and a fireball (css/minesskin.css)
   ['.cot-cols', 'css/cointowersskin.css'], // the coins of Coin Towers and Coin Towers Boost: a rendered brushed-gold coin (css/cointowersskin.css)
+  ['.ds-dials', 'css/dialspreadskin.css'], // the dials and keys of Dial Spread and Dial Spread Boost: brass-bezeled dials and capped keys (css/dialspreadskin.css)
   ['.pen-goal', 'css/penaltyskin.css'], // the Penalty Shootout goal and keeper: rendered net, frame and keeper (css/penaltyskin.css)
   ['.game:is(.slots, .slotsboost, .gem3d, .gem3dboost, .gemhd, .gemhdboost, .girls, .girlsboost, .vaultrush, .vaultboost, .triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost)', 'css/slotwin.css'],
 ];

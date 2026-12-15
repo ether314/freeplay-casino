@@ -1,3 +1,7 @@
+## Art lane: Dial Spread gets brass dials and capped keys (2026-12-15)
+- Dial Spread's three dials were flat gradient boxes (a dashed outline before the first spin) and its ten number keys flat translucent rectangles. Each dial is now a brushed-brass bezel with a really recessed window: dark glass before a spin, a violet blur while it rolls, a glossy ivory face with the digit when it settles. Each key is a brass-rimmed cap: ebony normally, amber between the lowest and highest dial, lit gold for a digit that came up. Dial Spread Boost has the same look.
+- `tools/assets/dialspread-pieces.py` (Blender) and `dialspread-pieces-finish.py` make two small sheets (`assets/dialspread/dials.webp` 6.7 KB and `keys.webp` 2.1 KB, loaded only on the two routes), `css/dialspreadskin.css` lays them over the game's own state classes, and `js/card-skin.js` loads it on demand. `tools/playtest/dialspread-skin.cjs` plays real spins on both routes, measures the number's contrast on each picture from the sheet's pixels (it caught the amber key at 3.5:1, now 5.8:1) and fails 20 times when the skin is blocked; it is a step in `check-all.cjs`. Layout (320, 360, 390), contrast and fold checks are clean.
+
 ## Art lane: Mines gems twinkle (2026-12-15)
 - Each gem you reveal in Mines (and Mines Boost) now catches a quick four-point twinkle at its upper right a moment after it pops in. It is off when the device's reduced-motion setting is on. `css/minesskin.css` only; `tools/playtest/mines-skin.cjs` proves it appears normally and is hidden under reduced motion.
 
