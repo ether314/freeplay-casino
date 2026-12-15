@@ -536,7 +536,7 @@ server.listen(0, async () => {
   {
     const SINS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust']; // the seven sin machines have no Boosts
     const page = await open('', 1280, 900);
-    const TABLE = await page.evaluate(async () => (await import('/js/slot-covers.js')).TABLE_COVERS); // every table and card cover the lobby lists (45 of them since 2026-12-15)
+    const TABLE = await page.evaluate(async () => (await import('/js/slot-covers.js')).TABLE_COVERS); // every table, card and puzzle cover the lobby lists
     let n = 0;
     for (const [base, want] of Object.entries(TABLE)) {
       for (const id of SINS.includes(base) ? [base] : [base, base + 'boost']) {

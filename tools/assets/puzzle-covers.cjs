@@ -11,9 +11,14 @@ const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 const IDS = 'newhigh ladder pickthree switchgrid geartrain cheapestroute symmetrygrid mirrormaze tidepools roombooking mapcolors hailstone treeheight stacksort heapswaps linkup towermoves pancakesort nimheaps slidepuzzle latincheck roundrobin codebreaker magicsquare mirrorrun ladderclimb chainreact waterjugs stablematch parkinglot longestclimb ropeknots lanternrow elevatorstops tilespiral dominolinks seatingchart weighingscale beadstring tightrope tugofwar hatcheck oddone ladderrungs mailboxmix lowdrop evenoddsplit secondhigh bracket balancebeam cyclecount tangle zigzag compasspick colorruns orbitmatch multiplierduo ringecho dominochain exactlytwo vaultkey longestrun doublepick triplepick threecolor'.split(' ');
+// 2026-12-15, the 28 games left without a cover after the puzzles: the mini-games, five dice puzzles, five arcade games, Bit Flip and Tile Flip
+const EXTRA = 'twobag scratch bingo marbles penalty gemswap pachinko pickbox overunder rising alldiff bothbig eitherbig justonebig loneone allsame rps plus3 edgewalk subsetsum dialspread gapfill luckyseven walk echo strike lockpick dig bitflip tileflip'.split(' ');
 const SEED = 17;
+// the games whose board is not a dark panel marked data-isle: the arcade games (press Start, photograph the arena a moment later) and Scratch Card's grid
+const BOARD_OF = { scratch: '.sc-grid', echo: '.mg-board', strike: '.mg-board', lockpick: '.mg-stage', dig: '.mg-board' };
+const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
 const out = process.argv[2];
-const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : IDS;
+const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : IDS.concat(EXTRA);
 if (!out) { console.log('usage: node tools/assets/puzzle-covers.cjs <out dir> [--only a,b]'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 const server = http.createServer((req, res) => {
@@ -38,12 +43,24 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => console.log(id, 'pageerror', String(e).slice(0, 100)));
     await page.goto(`http://127.0.0.1:${port}/#/${id}`);
     await page.waitForTimeout(2200);
-    await page.locator('.game button.btn-primary').first().click({ timeout: 4000 }).catch(() => console.log(id, 'no primary button'));
-    await page.waitForTimeout(4600);
+    if (ARCADE.includes(id)) {
+      await page.getByRole('button', { name: /^start$/i }).first().click({ timeout: 4000 }).catch(() => console.log(id, 'no Start button'));
+      await page.waitForTimeout(id === 'echo' ? 900 : 1500);
+    } else {
+      await page.locator('.game button.btn-primary').first().click({ timeout: 4000 }).catch(() => console.log(id, 'no primary button'));
+      await page.waitForTimeout(4600);
+    }
     // the picture is the board alone: no win screen, no coins in the air, no page decoration behind the rounded corners
     await page.addStyleTag({ content: 'html, body, #app, .game, main { background: transparent !important; } body::before, body::after, #app::before, #app::after { display: none !important; }' });
-    const pick = await page.evaluate(() => {
-      for (const el of [...document.body.children]) if (!el.contains(document.querySelector('.game')) && !['SCRIPT', 'STYLE', 'LINK'].includes(el.tagName)) el.style.display = 'none';
+    const pick = await page.evaluate((forced) => {
+      for (const el of [...document.body.children]) if (!el.contains(document.querySelector('.game, .mg')) && !['SCRIPT', 'STYLE', 'LINK'].includes(el.tagName)) el.style.display = 'none';
+      document.querySelectorAll('.mg-board [class*="-status"]').forEach((n) => { n.style.visibility = 'hidden'; }); // an arena's instruction line is text, not the picture
+      if (forced && document.querySelector(forced)) {
+        const f = document.querySelector(forced);
+        f.setAttribute('data-cover-pick', '1');
+        const r = f.getBoundingClientRect();
+        return { cls: String(f.className).slice(0, 60), w: Math.round(r.width), h: Math.round(r.height), radius: parseFloat(getComputedStyle(f).borderTopLeftRadius) || 0 };
+      }
       const bad = '.chips, .bj-panel, .bet-line, .dice-message, .ck-pays, .bw, .hint, .game-head, .btn-primary'; // a pick game's board holds buttons (its faces, its compass points)
       const stage = document.querySelector('.game .ck-screen'); // the pick games' oval stage (the dice, the coins, the numbered balls) is the picture; the pad of choices under it is not
       if (stage) { stage.setAttribute('data-isle', 'stage'); stage.querySelectorAll('.dice-message').forEach((m) => { m.style.display = 'none'; }); } // its status line is text, not the picture
@@ -56,7 +73,7 @@ server.listen(0, '127.0.0.1', async () => {
       el.setAttribute('data-cover-pick', '1');
       const r = el.getBoundingClientRect();
       return { cls: String(el.className).slice(0, 60), w: Math.round(r.width), h: Math.round(r.height), radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 };
-    });
+    }, BOARD_OF[id] || '');
     if (!pick) { console.log(id, 'NO BOARD FOUND'); await ctx.close(); return; }
     await page.locator('[data-cover-pick="1"]').first().screenshot({ path: path.join(out, `${id}.png`), omitBackground: true });
     fs.writeFileSync(path.join(out, `${id}.json`), JSON.stringify(pick));

@@ -25,7 +25,9 @@ export const DICE_COVERS = ['craps', 'sicbo', 'chuckaluck', 'dice', 'twodice', '
   // 2026-12-15, tools/assets/dice-covers.py: the other games whose tiles draw dice
   'sumtoten', 'sixagain', 'sixsymbols', 'sixcount', 'doubles', 'lowdice', 'smalldoubles', 'nosix', 'sevenoreleven', 'dicerun', 'fourdice', 'rollingdie', 'rundice', 'mirrordice', 'sumedge', 'gapdice', 'spreaddice', 'dicedifference', 'diceorder',
   // 2026-12-15: fourteen games the lobby files under cards that deal dice
-  'neighbour', 'hightotal', 'oddtotal', 'anypair', 'dicethirteen', 'samehalf', 'lowthree', 'facepick', 'twofaces', 'threefaces', 'fourfaces', 'fivefaces', 'pairingdice', 'luckypairs'];
+  'neighbour', 'hightotal', 'oddtotal', 'anypair', 'dicethirteen', 'samehalf', 'lowthree', 'facepick', 'twofaces', 'threefaces', 'fourfaces', 'fivefaces', 'pairingdice', 'luckypairs',
+  // 2026-12-15: seven more dice games the lobby files under table
+  'overunder', 'alldiff', 'allsame', 'bothbig', 'eitherbig', 'justonebig', 'loneone'];
 
 /** The coin games whose cards show rendered coins (tools/assets/casino-coin.py, composed by tools/assets/coin-covers.py: gold = heads, cyan steel = tails, a sunburst and a felt dish, a palette each). */
 export const COIN_COVERS = ['rollflip', 'coinpusher', 'coinstreak', 'headsrow', 'tripleheads', 'majoritycoins', 'doubleheads', 'mixedcoins', 'quadheads', 'pickcoin', 'headshigh', 'headsred', 'tailseven', 'coinmatch3', 'coinpattern', 'firsttail', 'cointowers'];
@@ -109,6 +111,9 @@ for (const id of [
   'chainreact', 'waterjugs', 'stablematch', 'parkinglot', 'longestclimb', 'ropeknots', 'lanternrow', 'elevatorstops', 'tilespiral', 'dominolinks', 'seatingchart', 'weighingscale', 'beadstring',
   'tightrope', 'tugofwar', 'hatcheck', 'oddone', 'ladderrungs', 'mailboxmix', 'lowdrop', 'evenoddsplit', 'secondhigh', 'bracket', 'balancebeam', 'cyclecount', 'tangle',
   'zigzag', 'compasspick', 'colorruns', 'orbitmatch', 'multiplierduo', 'ringecho', 'dominochain', 'exactlytwo', 'vaultkey', 'longestrun', 'doublepick', 'triplepick', 'threecolor',
+  // the last 28 (2026-12-15): photographed boards, three card hands and four drawn pictures
+  'twobag', 'scratch', 'bingo', 'marbles', 'penalty', 'gemswap', 'pachinko', 'pickbox', 'rising', 'plus3', 'luckyseven', 'rps', 'edgewalk', 'subsetsum', 'dialspread', 'gapfill', 'walk',
+  'echo', 'strike', 'lockpick', 'dig', 'bitflip', 'tileflip',
 ]) TABLE_COVERS[id] = `assets/tables/cover-${id}.webp`;
 
 export const tableArt = (id, boost = false) => () =>

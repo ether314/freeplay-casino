@@ -137,6 +137,89 @@ def links(im, cx, cy):
             drop(im, tok, x, y)
 
 
+def ball(r, fill, edge):
+    """A glossy ball on a transparent square, drawn at 4x."""
+    s = r * 2 * 4
+    im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    g = ImageDraw.Draw(im)
+    g.ellipse((4, 4, s - 5, s - 5), fill=fill + (255,), outline=edge + (255,), width=8)
+    hi = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    ImageDraw.Draw(hi).ellipse((s * 0.2, s * 0.12, s * 0.62, s * 0.44), fill=(255, 255, 255, 150))
+    im.alpha_composite(hi.filter(ImageFilter.GaussianBlur(s * 0.03)))
+    sh = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((s * 0.12, s * 0.5, s * 0.92, s * 1.02), fill=(0, 0, 0, 70))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(s * 0.06)))
+    return im.resize((r * 2, r * 2), Image.LANCZOS)
+
+
+def balls(im, cx, cy):
+    """Two From the Bag: six balls, two of them red."""
+    reds = {(0, 2), (1, 0)}
+    for row in range(2):
+        for col in range(3):
+            red = (row, col) in reds
+            b = ball(46, (212, 42, 48) if red else (244, 240, 230), (110, 18, 22) if red else (150, 146, 136))
+            drop(im, b, cx + (col - 1) * 112, cy + (row - 0.5) * 108)
+
+
+def track(im, cx, cy):
+    """Edge Walk: a track from -4 to +2, a marker on 0."""
+    font = ImageFont.truetype(FONT, 34) if FONT else None
+    t, gap = 64, 8
+    for k, v in enumerate(range(-4, 3)):
+        x = cx + (k - 3) * (t + gap)
+        tile = Image.new('RGBA', (t, t), (0, 0, 0, 0))
+        g = ImageDraw.Draw(tile)
+        col = (198, 60, 70) if v == -4 else (240, 190, 70) if v == 2 else (70, 80, 150)
+        g.rounded_rectangle((0, 0, t - 1, t - 1), 14, fill=col + (255,), outline=(255, 214, 120, 220), width=3)
+        if font:
+            g.text((t / 2, t / 2 + 1), f'{v:+d}' if v else '0', font=font, anchor='mm', fill=(255, 255, 255, 240))
+        drop(im, tile, x, cy + 26)
+    b = ball(24, (255, 205, 70), (150, 90, 10))
+    drop(im, b, cx + (4 - 3) * (t + gap), cy - 30)   # the marker stands on the 0 tile, the fifth of seven
+
+
+def walk(im, cx, cy):
+    """Random Walk: three steps of plus or minus one from a start dot."""
+    pts = [(-3, 0), (-1, 1), (1, 0), (3, 1)]
+    xs = [cx + p[0] * 70 for p in pts]
+    ys = [cy + 42 - p[1] * 84 for p in pts]
+    d = ImageDraw.Draw(im)
+    for k in range(3):
+        d.line((xs[k], ys[k], xs[k + 1], ys[k + 1]), fill=(255, 214, 120, 235), width=9)
+    for k in range(4):
+        b = ball(24 if k not in (0, 3) else 28, (255, 205, 70) if k in (0, 3) else (244, 240, 230), (150, 90, 10) if k in (0, 3) else (150, 146, 136))
+        drop(im, b, xs[k], ys[k])
+
+
+def rps(im, cx, cy):
+    """Rock Paper Scissors: a stone, a sheet and a pair of shears."""
+    tok = lambda: Image.new('RGBA', (150, 150), (0, 0, 0, 0))
+    # rock
+    r = tok()
+    big = Image.new('RGBA', (600, 600), (0, 0, 0, 0))
+    g = ImageDraw.Draw(big)
+    g.polygon([(80, 360), (130, 190), (260, 110), (420, 120), (520, 250), (500, 440), (330, 520), (150, 480)], fill=(128, 132, 146, 255), outline=(60, 62, 78, 255))
+    g.polygon([(150, 250), (260, 160), (400, 170), (360, 260), (230, 300)], fill=(176, 180, 196, 255))
+    r = big.resize((150, 150), Image.LANCZOS)
+    drop(im, r, cx - 170, cy)
+    # paper
+    big = Image.new('RGBA', (600, 600), (0, 0, 0, 0))
+    g = ImageDraw.Draw(big)
+    g.rounded_rectangle((120, 60, 480, 540), 36, fill=(250, 248, 240, 255), outline=(150, 146, 136, 255), width=12)
+    for k in range(6):
+        g.line((190, 170 + k * 62, 410, 170 + k * 62), fill=(120, 150, 220, 255), width=10)
+    drop(im, big.resize((150, 150), Image.LANCZOS), cx, cy)
+    # scissors
+    big = Image.new('RGBA', (600, 600), (0, 0, 0, 0))
+    g = ImageDraw.Draw(big)
+    g.polygon([(300, 330), (210, 40), (260, 30), (340, 300)], fill=(214, 220, 232, 255), outline=(90, 96, 116, 255))
+    g.polygon([(300, 330), (390, 40), (340, 30), (260, 300)], fill=(190, 198, 214, 255), outline=(90, 96, 116, 255))
+    g.ellipse((150, 380, 290, 520), outline=(214, 60, 70, 255), width=34)
+    g.ellipse((310, 380, 450, 520), outline=(214, 60, 70, 255), width=34)
+    drop(im, big.resize((150, 150), Image.LANCZOS), cx + 170, cy)
+
+
 # id: (sunburst inner, outer, rays, felt light, felt dark, card height, fan step, pitch, [faces], faint marks, extra)
 HANDS = {
     'twin':       ('#ff8a5c', '#3d1208', 26, '#b0441a', '#4a1604', 232, 7, 0.86, ['7h', '7c'], None, None),
@@ -165,6 +248,13 @@ HANDS = {
     'pickcolor':  ('#e0306a', '#3a0a1e', 26, '#aa2050', '#44081f', 232, 7, 0.86, ['3d', '8h'], None, None),
     'pairingup':  ('#38a0f0', '#06203a', 26, '#1a5aa0', '#0a2250', 0, 0, 0, [], None, ('links',)),
     'cardpair':   ('#58c890', '#06281a', 26, '#1f8a55', '#073120', 188, 8, 0.58, ['3s', '3h', '8d', 'Jc', '5s'], None, None),
+    'rising':     ('#f0a030', '#3a2204', 26, '#7a4a10', '#2e1904', 212, 8, 0.80, ['3s', '7h', 'Qd'], ['\u25b2', '\u25b2'], None),
+    'plus3':      ('#2ab0a0', '#032a26', 26, '#0d6a60', '#04302b', 212, 8, 0.80, ['7d', '8c', '9s'], None, None),
+    'luckyseven': ('#e8c030', '#3a2c04', 26, '#2a7a3a', '#0a3414', 232, 7, 0.86, ['3s', '4h'], ['7', '7'], None),
+    'twobag':     ('#e8505a', '#3a0a10', 26, '#8a2a3a', '#3a0e18', 0, 0, 0, [], None, ('balls',)),
+    'edgewalk':   ('#58a0e8', '#06203a', 26, '#1a4a8a', '#0a2250', 0, 0, 0, [], None, ('track',)),
+    'walk':       ('#a0d048', '#1a2a04', 26, '#3a7a2a', '#0e340c', 0, 0, 0, [], None, ('walk',)),
+    'rps':        ('#f08a4a', '#3a1604', 26, '#9a4a1a', '#401c06', 0, 0, 0, [], None, ('rps',)),
 }
 
 
@@ -184,6 +274,8 @@ def build(key):
         tiles(im, cx, cy)
     elif extra and extra[0] == 'links':
         links(im, cx, cy)
+    elif extra and extra[0] in ('balls', 'track', 'walk', 'rps'):
+        {'balls': balls, 'track': track, 'walk': walk, 'rps': rps}[extra[0]](im, cx, cy)
     else:
         fan(im, names, cx, cy, ch, step, pitch, star_over=extra[1] if extra and extra[0] == 'star' else None)
     return im.convert('RGB').resize((510, 312), Image.LANCZOS)
