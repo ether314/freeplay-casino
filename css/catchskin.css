@@ -1,0 +1,10 @@
+/* Gem Catch: the rendered basket (art lane, 2026-12-15, queue item 29). The basket was a flat gold pill (a gradient in a 74 by 22 px box with rounded corners). Now it is a shallow
+   gold-rimmed wicker bowl seen from just above the front, its dark inside showing (assets/catch/basket.webp, 148 by 44, 74 by 22 at 2x: the same box, so the catch zone is unchanged).
+   Loaded on demand by js/card-skin.js when a .gc-field is on the page. Only the picture, the corners and the shadow change: the game moves the basket by a transform every frame
+   and decides a catch by its own numbers (js/minigames/catch.js, css/minigames.css are untouched). The falling gems and crowns were already rendered, and the bombs are the game's. */
+html body .gc-field .gc-basket {
+  background: url('../assets/catch/basket.webp') center / 100% 100% no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.5));
+}

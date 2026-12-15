@@ -55,6 +55,7 @@ const STAGES = [
   ['.lp-row', 'css/lockpickskin.css'], // Lockpick's three dials: a brass bezel round a satin-ebony drum, a knurled flange and an up-and-down cue (css/lockpickskin.css, assets/lockpick/dials.webp; art lane, queue item 26)
   ['.wg-grid', 'css/whackskin.css'], // Whack-a-Gem's holes: a rocky pit with a front lip the gem, crown or bomb rises from behind, and a rendered bomb (css/whackskin.css, assets/whack/; art lane, queue item 27)
   ['.hs-gauge', 'css/strikeskin.css'], // High Striker's gauge and marker: a glass tube in a brass frame with ticks, and a brass roller with a pink gem (css/strikeskin.css, assets/strike/; art lane, queue item 28)
+  ['.gc-field', 'css/catchskin.css'], // Gem Catch's basket: a gold-rimmed wicker bowl (css/catchskin.css, assets/catch/basket.webp; art lane, queue item 29)
   ['.pen-goal', 'css/penaltyskin.css'], // the Penalty Shootout goal and keeper: rendered net, frame and keeper (css/penaltyskin.css)
   ['.game:is(.slots, .slotsboost, .gem3d, .gem3dboost, .gemhd, .gemhdboost, .girls, .girlsboost, .vaultrush, .vaultboost, .triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost)', 'css/slotwin.css'],
 ];

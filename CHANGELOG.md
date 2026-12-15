@@ -1,3 +1,7 @@
+## Art lane: Gem Catch gets a woven gold basket (2026-12-15)
+- Gem Catch's basket was a flat gold pill. It is now a woven basket with a brass rim and foot, rendered in Blender, and it moves, catches and scores exactly as before (the box is still 74 by 22 px).
+- `tools/assets/catch-pieces.py` and `catch-pieces-finish.py` make one small picture (`assets/catch/basket.webp`, 3.2 KB). `css/catchskin.css` loads only with the game. `tools/playtest/catch-skin.cjs` plays a real round and is a step in `tools/assets/check-all.cjs`.
+
 ## Art lane: High Striker gets a glass tube and a brass roller (2026-12-15)
 - High Striker's gauge was a flat dark capsule and its marker a flat pink bar. The gauge is now a glass tube in a brass frame, near-black violet inside with a soft reflection and a tick at every tenth, and the marker is a brass roller with a pink gem. The green zone keeps its place and is lit glass between the frame's sides. Nothing moved: the gauge, the marker and the zone are the same size and position, so a stop scores what it showed.
 - `tools/assets/strike-pieces.py` (Blender) and `strike-pieces-finish.py` make two small pictures (`assets/strike/gauge.webp` 8.6 KB and `marker.webp` 1.1 KB, loaded only on High Striker), `css/strikeskin.css` lays them on, and `tools/playtest/strike-skin.cjs` plays a real game and fails (6 findings) without the skin.
