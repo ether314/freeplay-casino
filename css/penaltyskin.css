@@ -1,14 +1,39 @@
 /* The Penalty Shootout goal and keeper, rendered (art lane, 2026-12-15, queue item 11). Loaded on demand by js/card-skin.js when a .pen-goal is on the page.
    The goal is a Blender picture (tools/assets/penalty-goal.py): a white frame and a net with depth, transparent between the strands so the stadium shows through. It has the
    box's own proportions (86% of the stage wide, 60% of its height, the stage 1 : 0.92, so 1.558 : 1), so it is laid at 100% by 100%. The dark tint the old net had goes under it. */
-html body .penalty .pen-goal {
-  background:
-    image-set(url('../assets/penalty/goal-640.webp') 1x, url('../assets/penalty/goal-960.webp') 2x) center / 100% 100% no-repeat,
-    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+/* Queue item 18: the goal is two pictures, so the net can ripple on a score while the posts stay still (tools/assets/penalty-goal.py --layer frame|net, one render each, with the
+   other layer shading it): the frame (posts and crossbar, with the side and roof tubes) is drawn over the net, as it is in front of it, by the box's own ::before, which the old
+   rules drew as a white border; the net (strands only, transparent between them) is the net element's background, under the frame, and it is what moves. Both have the box's
+   proportion (86% of the stage wide, 60% of its height, the stage 1 : 0.92, so 1.558 : 1) and are laid at 100% by 100%. The dark tint the old net had goes under the net. */
+html body .penalty .pen-goal { background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)); }
+html body .penalty .pen-goal::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+  background: image-set(url('../assets/penalty/goal-frame-640.webp') 1x, url('../assets/penalty/goal-frame-960.webp') 2x) center / 100% 100% no-repeat;
 }
-/* the frame is in the picture now: the white border the old rules drew around the box, and the flat grid of lines, go. The net element stays for the goal's glow on a score. */
-html body .penalty .pen-goal::before { display: none; }
-html body .penalty .pen-net { background: none !important; }
+html body .penalty .pen-net {
+  background: image-set(url('../assets/penalty/goal-net-640.webp') 1x, url('../assets/penalty/goal-net-960.webp') 2x) center / 100% 100% no-repeat !important;
+  transform-origin: 50% 0;
+}
+/* the ripple: on a goal the net swells toward the viewer's side and settles, a few degrees of shear and a few percent of scale, 0.55 s. It follows the game's own motion setting: when the
+   game has switched the ball's flight off (its inline transition is none) there is no ripple either, and the system's reduced-motion setting turns it off. */
+@keyframes penNetRipple {
+  0% { transform: none; }
+  14% { transform: scale(1.03, 1.05) skewX(1.6deg); }
+  32% { transform: scale(0.985, 0.97) skewX(-1.2deg); }
+  52% { transform: scale(1.012, 1.02) skewX(0.6deg); }
+  74% { transform: scale(0.996, 0.992) skewX(-0.25deg); }
+  100% { transform: none; }
+}
+html body .penalty .pen-goal.goal-scored:not(:has(.pen-ball[style*='transition: none'])) .pen-net { animation: penNetRipple 0.55s ease-out; }
+@media (prefers-reduced-motion: reduce) { html body .penalty .pen-goal.goal-scored .pen-net { animation: none; } }
 
 /* The keeper (js/keeperart.js): three pictures of the rendered figure, faded by the game's --dive. css/scene.css used to tilt the whole element by 52 degrees to dive; the dive is in the
    picture now, so the tilt goes, and the pictures cross-fade quickly as the keeper moves sideways. */
@@ -16,10 +41,40 @@ html body .penalty .pen-keeper { transform: translateX(-50%); }
 html body .penalty .pen-keeper .kp-pic { transition: opacity 0.18s ease; }
 @media (prefers-reduced-motion: reduce) { html body .penalty .pen-keeper .kp-pic { transition: none; } }
 
-/* The ball (a div the game moves and sizes, holding a drawn SVG circle): the rendered football is laid over it and the drawn one is hidden. The drop shadow the game's rule puts on the
-   svg moves to the element. */
-html body .penalty .pen-ball { background: url('../assets/penalty/ball.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45)); }
+/* The ball (a div the game moves and sizes, holding a drawn SVG circle): the rendered football is laid over it as its ::after and the drawn one is hidden. The drop shadow the game's
+   rule puts on the svg moves to the element. The trail (queue item 18) is its ::before, behind the football: three fading copies of the picture, smaller the further back, on a box
+   5.2 balls wide, faded along the flight (a linear mask turned to the shot's direction with atan2) so the far ones are the faintest. The game moves the ball by inline left and top, so the direction of the shot is read from them: the ball flies
+   from the spot (50%, 112%) up to the column (17, 50 or 83%) and row (30 or 70%) it was sent to, and the trail lies the other way, along the flight (--ux, --uy: a unit step toward
+   where it came from). It plays once, as long as the 480 ms flight; it is not drawn when the game has switched the flight off (its inline transition is none) or under reduced motion. */
+html body .penalty .pen-ball { background: none; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45)); }
 html body .penalty .pen-ball svg { display: none; }
+html body .penalty .pen-ball::after { content: ''; position: absolute; inset: 0; z-index: 1; background: url('../assets/penalty/ball.webp') center / 100% 100% no-repeat; }
+html body .penalty .pen-ball[style*='top: 30%']:not([style*='transition: none'])::before,
+html body .penalty .pen-ball[style*='top: 70%']:not([style*='transition: none'])::before {
+  content: '';
+  position: absolute;
+  inset: -210%;
+  z-index: 0;
+  pointer-events: none;
+  --ux: 0;
+  --uy: 1;
+  background-image: url('../assets/penalty/ball.webp'), url('../assets/penalty/ball.webp'), url('../assets/penalty/ball.webp');
+  background-repeat: no-repeat;
+  background-size: 16.3% 16.3%, 13.5% 13.5%, 10.6% 10.6%;
+  background-position:
+    calc(50% + var(--ux) * 16.08%) calc(50% + var(--uy) * 16.08%),
+    calc(50% + var(--ux) * 31.1%) calc(50% + var(--uy) * 31.1%),
+    calc(50% + var(--ux) * 44.1%) calc(50% + var(--uy) * 44.1%);
+  -webkit-mask-image: linear-gradient(atan2(var(--ux), calc(var(--uy) * -1)), #000 50%, transparent 100%);
+  mask-image: linear-gradient(atan2(var(--ux), calc(var(--uy) * -1)), #000 50%, transparent 100%);
+  animation: penTrail 0.48s ease-out both;
+}
+html body .penalty .pen-ball[style*='left: 17%'][style*='top: 30%']::before { --ux: 0.53; --uy: 0.85; }
+html body .penalty .pen-ball[style*='left: 17%'][style*='top: 70%']::before { --ux: 0.78; --uy: 0.63; }
+html body .penalty .pen-ball[style*='left: 83%'][style*='top: 30%']::before { --ux: -0.53; --uy: 0.85; }
+html body .penalty .pen-ball[style*='left: 83%'][style*='top: 70%']::before { --ux: -0.78; --uy: 0.63; }
+@keyframes penTrail { 0% { opacity: 0; } 14% { opacity: 0.9; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html body .penalty .pen-ball::before { display: none !important; } }
 
 /* The pitch strip (tools/assets/pitch-backdrop.py) now draws the penalty mark itself, chalk on a worn patch where the ball rests, so the game's own 8 px white dot (css/penalty.css) is hidden. */
 html body .penalty .pen-spot { display: none; }

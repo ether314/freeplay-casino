@@ -1,7 +1,7 @@
 # The Penalty Shootout goal, rendered like a studio product shot: a white frame (two posts and a crossbar, round and glossy) and a real net hung behind it, strand by strand, with a back net that
 # billows a little, two side nets and a roof net, so the goal has depth where the old one was a flat grid of lines in a box. Art lane, 2026-12-15, queue item 11.
 #
-#   blender -b -P tools/assets/penalty-goal.py -- --out DIR [--w 1100] [--samples 64] [--ss 2]
+#   blender -b -P tools/assets/penalty-goal.py -- --out DIR [--w 1100] [--samples 64] [--ss 2] [--layer all|frame|net]
 #
 # The picture has the goal box's own proportions: css/penalty.css makes .pen-goal 86% of the stage wide and 60% of its height, and the stage is 1 : 0.92, so the box is 1.558 times wider than
 # tall (ASPECT below; tools/playtest/penalty-skin.cjs reads the box's size on the real page and fails if the picture's proportion drifts from it). The camera looks straight at the goal from
@@ -25,6 +25,7 @@ OUT = opt("--out", "/tmp/penalty-goal")
 WIDTH = int(opt("--w", "1100"))
 SAMPLES = int(opt("--samples", "64"))
 SS = int(opt("--ss", "2"))
+LAYER = opt("--layer", "all")   # "frame" or "net" renders one layer alone (the other is hidden from the camera but still shades it), so the page can move the net on a score
 os.makedirs(OUT, exist_ok=True)
 
 ASPECT = 1.558          # the goal box's width over its height on the page
@@ -163,7 +164,15 @@ cam.data.lens_unit = "FOV"
 cam.data.angle = 2 * math.atan((GW / 2) / DIST)  # the frame's outer width fills the picture
 scene.camera = cam
 
-path = os.path.join(OUT, f"goal-{WIDTH}-raw.png")
+# One layer alone: objects of the other layer stay in the scene (they still cast shadows and show in reflections) but the camera does not see them.
+if LAYER != "all":
+    for ob in bpy.data.objects:
+        if ob.type != "MESH":
+            continue
+        is_frame = bool(ob.data.materials) and ob.data.materials[0] == frame_mat
+        ob.visible_camera = (LAYER == "frame") == is_frame
+
+path = os.path.join(OUT, f"goal-{WIDTH}-raw.png" if LAYER == "all" else f"goal-{LAYER}-{WIDTH}-raw.png")
 scene.render.filepath = path
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"

@@ -4,9 +4,15 @@
 //   CONTROL=1 node tools/playtest/penalty-skin.cjs  blocks the sheet and the pictures; the check must FAIL
 //
 // It proves, on the real page:
-//   - THE GOAL IS THE PICTURE: .pen-goal paints goal-640.webp at 1x and goal-960.webp at 2x (each came back 200, the other one was not fetched), the pictures have the box's proportion
-//     (the box measures 1.558 : 1 on the page at 390 and 1280 px, and the picture within 1%), the old white frame (::before) and the flat grid (.pen-net) are gone, and the zones still
-//     cover the goal exactly.
+//   - THE GOAL IS TWO PICTURES (queue item 18): the net (.pen-net) paints goal-net-640.webp at 1x and goal-net-960.webp at 2x, and the frame, drawn over it by .pen-goal::before, paints
+//     goal-frame-640.webp and goal-frame-960.webp (each came back 200, the other size was not fetched, and the old whole-goal picture is not fetched at all), the pictures have the box's
+//     proportion (the box measures 1.558 : 1 on the page at 390 and 1280 px, and each picture within 1%), the frame is above the net and does not take a tap, and the zones still cover
+//     the goal exactly.
+//   - THE NET RIPPLES on a goal (the box's .goal-scored class): the net element runs penNetRipple for 0.55 s, is off its rest position part-way through and back at rest after, while the
+//     frame never moves; a save has no ripple; reduced motion has none.
+//   - THE BALL HAS A TRAIL in flight: its ::before holds three copies of the ball picture and plays penTrail for 0.48 s; its direction (--ux, --uy) is the other way from where the ball is
+//     actually going, measured on the ball's own movement, for all six zones; it has faded out when the ball lands; it is not drawn under reduced motion; no sideways scroll at 320 px
+//     while it shows.
 //   - THE KEEPER IS THE PICTURE: keeperSvg() holds three <image>s (the dive, the dive mirrored, the stance), all of them 200; at rest the stance is fully visible and the dives are not;
 //     after real shots the keeper's --dive is -1 or 1 and the matching picture fades to fully visible while the stance fades out; no tilt is left on the element (css/scene.css's
 //     rotate(52deg) is overridden); the keeper element still holds its place (feet inside the goal's bottom edge at rest).
@@ -49,36 +55,36 @@ server.listen(0, async () => {
 
   try {
     // ---- the goal, at both pixel ratios -----------------------------------------------------------------------------------------------------------------------
-    for (const [w, dpr, file, other] of [[390, 1, 'goal-640', 'goal-960'], [1280, 2, 'goal-960', 'goal-640']]) {
+    for (const [w, dpr, size1, size2] of [[390, 1, '640', '960'], [1280, 2, '960', '640']]) {
       const page = await open('penalty', w, dpr);
       await page.waitForSelector('.pen-goal');
       await page.waitForTimeout(1200);
       const info = await page.evaluate(() => {
         const g = document.querySelector('.pen-goal');
         const r = g.getBoundingClientRect();
-        const cs = getComputedStyle(g);
         const net = getComputedStyle(document.querySelector('.pen-net'));
         const before = getComputedStyle(g, '::before');
         const z = document.querySelector('.pen-zones').getBoundingClientRect();
-        return { w: r.width, h: r.height, bg: cs.backgroundImage, netBg: net.backgroundImage, netColor: net.backgroundColor, before: before.display, zones: [z.width, z.height] };
+        return { w: r.width, h: r.height, netBg: net.backgroundImage, before: before.display, beforeBg: before.backgroundImage, beforeZ: before.zIndex, beforePe: before.pointerEvents, netZ: net.zIndex, zones: [z.width, z.height] };
       });
       const ratio = info.w / info.h;
       if (Math.abs(ratio - 1.558) > 0.016) fail(`${w}px: the goal box is ${ratio.toFixed(3)} : 1, the picture is 1.558 : 1`);
       else ok(`${w}px: the goal box is ${ratio.toFixed(3)} : 1`);
-      {
-        if (!info.bg.includes(file + '.webp')) fail(`${w}px @${dpr}x: the goal paints ${info.bg.slice(0, 120)}, expected ${file}.webp`);
-        else ok(`${w}px @${dpr}x: the goal paints ${file}.webp`);
+      for (const [layer, bg] of [['net', info.netBg], ['frame', info.beforeBg]]) {
+        const file = `goal-${layer}-${size1}`, other = `goal-${layer}-${size2}`;
+        if (!bg.includes(file + '.webp')) fail(`${w}px @${dpr}x: the ${layer} paints ${bg.slice(0, 120)}, expected ${file}.webp`);
+        else ok(`${w}px @${dpr}x: the ${layer} paints ${file}.webp`);
         if (page.hits[`/assets/penalty/${file}.webp`] !== 200) fail(`${file}.webp did not load (${page.hits[`/assets/penalty/${file}.webp`]})`);
         if (page.hits[`/assets/penalty/${other}.webp`]) fail(`${other}.webp was fetched as well`);
         const size = await page.evaluate((u) => new Promise((res) => { const i = new Image(); i.onload = () => res([i.naturalWidth, i.naturalHeight]); i.onerror = () => res(null); i.src = u; }), `/assets/penalty/${file}.webp`);
         if (!size || Math.abs(size[0] / size[1] - 1.558) > 0.016) fail(`${file}.webp is ${size && size.join('x')}, not 1.558 : 1`);
         else ok(`${file}.webp is ${size.join('x')}`);
-        if (info.before !== 'none') fail(`${w}px: the old white frame (::before) is still drawn (display ${info.before})`);
-        if (info.netBg !== 'none' || info.netColor !== 'rgba(0, 0, 0, 0)') fail(`${w}px: the old flat net is still drawn (${info.netBg.slice(0, 60)} ${info.netColor})`);
-        else ok(`${w}px: the old frame and the flat grid are gone`);
-        if (Math.abs(info.zones[0] - info.w) > 1 || Math.abs(info.zones[1] - info.h) > 1) fail(`${w}px: the zones (${info.zones.map(Math.round)}) do not cover the goal (${Math.round(info.w)}x${Math.round(info.h)})`);
-        else ok(`${w}px: the six zones cover the goal exactly`);
       }
+      if (Object.keys(page.hits).some((u) => /\/assets\/penalty\/goal-(640|960)\.webp/.test(u))) fail('the old whole-goal picture was fetched');
+      if (info.before !== 'block' || info.beforeZ !== '1' || info.beforePe !== 'none') fail(`${w}px: the frame is not drawn over the net without taking taps (display ${info.before}, z-index ${info.beforeZ}, pointer-events ${info.beforePe})`);
+      else ok(`${w}px: the frame is drawn over the net and takes no taps`);
+      if (Math.abs(info.zones[0] - info.w) > 1 || Math.abs(info.zones[1] - info.h) > 1) fail(`${w}px: the zones (${info.zones.map(Math.round)}) do not cover the goal (${Math.round(info.w)}x${Math.round(info.h)})`);
+      else ok(`${w}px: the six zones cover the goal exactly`);
       await page.context().close();
     }
 
@@ -112,12 +118,12 @@ server.listen(0, async () => {
       else ok('at rest the keeper stands on the goal line');
     }
 
-    // the ball: the rendered football is the box's background and the drawn circle is hidden, and the box keeps its size (square, 11% of the goal)
+    // the ball: the rendered football is the box's ::after picture (the trail is its ::before) and the drawn circle is hidden, and the box keeps its size (square, 11% of the goal)
     const ball = await page.evaluate(() => {
       const b = document.querySelector('.pen-ball');
       const r = b.getBoundingClientRect();
       const g = document.querySelector('.pen-goal').getBoundingClientRect();
-      return { bg: getComputedStyle(b).backgroundImage, svg: getComputedStyle(b.querySelector('svg')).display, w: r.width, h: r.height, share: r.width / g.width };
+      return { bg: getComputedStyle(b, '::after').backgroundImage, svg: getComputedStyle(b.querySelector('svg')).display, w: r.width, h: r.height, share: r.width / g.width };
     });
     if (!ball.bg.includes('ball.webp')) fail(`the ball paints ${ball.bg.slice(0, 80)}, expected ball.webp`);
     else ok('the ball paints the rendered football');
@@ -153,6 +159,92 @@ server.listen(0, async () => {
     if (page.errs.length) fail('page errors: ' + page.errs.join(' | '));
     else ok('no page errors');
     await page.context().close();
+
+    // ---- the ball's trail and the net's ripple, in real shots (queue item 18) --------------------------------------------------------------------------------------
+    const ZONES = [['left', 'high'], ['centre', 'high'], ['right', 'high'], ['left', 'low'], ['centre', 'low'], ['right', 'low']]; // the game's zones run row by row, high first
+    const waitIdle = (pg) => pg.waitForFunction(() => !document.querySelector('button.pen-zone').disabled, null, { timeout: 8000 }).catch(() => {});
+    const ballCentre = (pg) => pg.evaluate(() => { const r = document.querySelector('.pen-ball').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    const pg1 = await open('penalty', 320, 2);
+    await pg1.waitForSelector('.pen-goal');
+    await pg1.waitForTimeout(1200);
+    let trailBad = 0, trailSeen = 0, wide = 0;
+    for (let z = 0; z < 6; z++) {
+      await waitIdle(pg1);
+      await pg1.locator('button.pen-zone').nth(z).click();
+      await pg1.waitForTimeout(170);
+      const c1 = await ballCentre(pg1);
+      const t = await pg1.evaluate(() => {
+        const b = document.querySelector('.pen-ball'), cs = getComputedStyle(b, '::before');
+        return { content: cs.content, anim: cs.animationName, dur: cs.animationDuration, bg: cs.backgroundImage, ux: parseFloat(cs.getPropertyValue('--ux')), uy: parseFloat(cs.getPropertyValue('--uy')), scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      await pg1.waitForTimeout(110);
+      const c2 = await ballCentre(pg1);
+      const mv = [c2[0] - c1[0], c2[1] - c1[1]], len = Math.hypot(mv[0], mv[1]) || 1;
+      const [col, row] = ZONES[z];
+      const what = `${row} ${col}`;
+      if (t.content === 'none' || !/penTrail/.test(t.anim) || t.dur !== '0.48s' || (t.bg.match(/ball\.webp/g) || []).length !== 3) { trailBad++; fail(`${what}: no trail in flight (content ${t.content}, animation ${t.anim} ${t.dur}, ${(t.bg.match(/ball\.webp/g) || []).length} copies)`); continue; }
+      trailSeen++;
+      const cos = (mv[0] * t.ux + mv[1] * t.uy) / (len * Math.hypot(t.ux, t.uy));
+      if (cos > -0.93) { trailBad++; fail(`${what}: the trail points (${t.ux}, ${t.uy}) but the ball moved (${mv.map((v) => v.toFixed(1))}): cosine ${cos.toFixed(2)}, expected below -0.93`); }
+      if (t.scroll > 0) wide = Math.max(wide, t.scroll);
+      await pg1.waitForTimeout(450);
+      const after = await pg1.evaluate(() => { const cs = getComputedStyle(document.querySelector('.pen-ball'), '::before'); return { content: cs.content, display: cs.display, opacity: cs.opacity }; });
+      // gone = no pseudo-element at all (the game restyled the ball after the landing) or faded to nothing
+      if (after.content !== 'none' && after.display !== 'none' && Number(after.opacity) > 0.02) { trailBad++; fail(`${what}: the trail is still showing after the landing (opacity ${after.opacity})`); }
+    }
+    if (!trailBad) ok(`all six zones: three ball copies behind the ball for 0.48 s, pointing back along the real flight, gone at the landing`);
+    if (wide) fail(`320 px: ${wide} px of sideways scroll while the trail shows`); else ok('320 px: no sideways scroll while the trail shows');
+    // the net: shots until a goal and until a save; the ripple on one and not the other
+    let goalSeen = false, saveSeen = false;
+    for (let i = 0; i < 40 && !(goalSeen && saveSeen); i++) { // a save is about 23% of shots (the keeper picks a column of three, then stops 60 to 80%): 40 shots miss one about 3 times in 100,000
+      await waitIdle(pg1);
+      await pg1.locator('button.pen-zone').nth(i % 6).click();
+      await pg1.waitForFunction(() => document.querySelector('.pen-banner.win, .pen-banner.lose'), null, { timeout: 5000 });
+      await pg1.waitForTimeout(90);
+      const r = await pg1.evaluate(() => {
+        const scored = document.querySelector('.pen-goal').classList.contains('goal-scored');
+        const net = document.querySelector('.pen-net'), cs = getComputedStyle(net);
+        const fr = getComputedStyle(document.querySelector('.pen-goal'), '::before');
+        return { scored, anim: cs.animationName, dur: cs.animationDuration, tf: cs.transform, frameTf: fr.transform };
+      });
+      if (r.scored && !goalSeen) {
+        goalSeen = true;
+        if (!/penNetRipple/.test(r.anim) || r.dur !== '0.55s') fail(`a goal: the net runs ${r.anim} ${r.dur}, expected penNetRipple 0.55s`);
+        else if (r.tf === 'none' || /^matrix\(1, 0, 0, 1, 0, 0\)$/.test(r.tf)) fail(`a goal: the net is at rest ${r.tf} part-way through the ripple`);
+        else ok(`a goal: the net ripples (${r.anim}, ${r.dur}, transform ${r.tf.slice(0, 40)} part-way)`);
+        if (r.frameTf !== 'none') fail(`a goal: the frame moved (${r.frameTf})`); else ok('a goal: the frame stays still');
+        await pg1.waitForTimeout(700);
+        const rest = await pg1.evaluate(() => getComputedStyle(document.querySelector('.pen-net')).transform);
+        if (rest !== 'none' && !/^matrix\(1, 0, 0, 1, 0, 0\)$/.test(rest)) fail(`a goal: the net did not settle (${rest})`); else ok('a goal: the net settles back to rest');
+      }
+      if (!r.scored && !saveSeen) {
+        saveSeen = true;
+        if (r.anim !== 'none') fail(`a save: the net runs ${r.anim}`); else ok('a save: no ripple');
+      }
+    }
+    if (!goalSeen || !saveSeen) fail(`40 shots gave goal ${goalSeen} and save ${saveSeen}`);
+    await pg1.context().close();
+    // reduced motion: no trail, no ripple
+    {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+      if (CONTROL) await ctx.route(/penaltyskin\.css|assets\/penalty\//, (r) => r.abort());
+      const pg = await ctx.newPage();
+      await pg.goto(`http://localhost:${port}/#/penalty`);
+      await pg.waitForSelector('.pen-goal');
+      await pg.waitForTimeout(1200);
+      let scored = false, trail = 'n/a', anim = 'n/a';
+      for (let i = 0; i < 14 && !scored; i++) {
+        await waitIdle(pg);
+        await pg.locator('button.pen-zone').nth(i % 6).click();
+        await pg.waitForFunction(() => document.querySelector('.pen-banner.win, .pen-banner.lose'), null, { timeout: 5000 });
+        const r = await pg.evaluate(() => ({ scored: document.querySelector('.pen-goal').classList.contains('goal-scored'), trail: getComputedStyle(document.querySelector('.pen-ball'), '::before').display, anim: getComputedStyle(document.querySelector('.pen-net')).animationName }));
+        scored = r.scored; trail = r.trail; anim = r.anim;
+      }
+      if (!scored) fail('reduced motion: no goal in 14 shots');
+      else if (trail !== 'none' || anim !== 'none') fail(`reduced motion: trail display ${trail}, net animation ${anim}, expected none and none`);
+      else ok('reduced motion: no trail and no ripple');
+      await ctx.close();
+    }
 
     // ---- the stadium behind the net: a crowd under floodlights, not a flat navy sky (tools/assets/stadium-backdrop.py, queue item 15) ----------------------------------------------
     for (const [w, dpr] of [[390, 1], [1280, 2]]) {
