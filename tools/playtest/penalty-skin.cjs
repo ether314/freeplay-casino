@@ -10,6 +10,7 @@
 //   - THE KEEPER IS THE PICTURE: keeperSvg() holds three <image>s (the dive, the dive mirrored, the stance), all of them 200; at rest the stance is fully visible and the dives are not;
 //     after real shots the keeper's --dive is -1 or 1 and the matching picture fades to fully visible while the stance fades out; no tilt is left on the element (css/scene.css's
 //     rotate(52deg) is overridden); the keeper element still holds its place (feet inside the goal's bottom edge at rest).
+//   - THE BALL: the .pen-ball box paints ball.webp (200), the drawn SVG circle inside it is hidden, and the box is still a square 11% of the goal wide.
 //   - A REAL ROUND: shots are taken until the keeper has dived both ways; no page error; no sideways scroll at 320 px.
 //   - NEGATIVE: Plinko never loads the sheet or the pictures.
 const http = require('http');
@@ -108,6 +109,21 @@ server.listen(0, async () => {
       if (Math.abs(rest.feet) > 3) fail(`at rest the keeper's box ends ${rest.feet.toFixed(1)} px from the goal's bottom edge`);
       else ok('at rest the keeper stands on the goal line');
     }
+
+    // the ball: the rendered football is the box's background and the drawn circle is hidden, and the box keeps its size (square, 11% of the goal)
+    const ball = await page.evaluate(() => {
+      const b = document.querySelector('.pen-ball');
+      const r = b.getBoundingClientRect();
+      const g = document.querySelector('.pen-goal').getBoundingClientRect();
+      return { bg: getComputedStyle(b).backgroundImage, svg: getComputedStyle(b.querySelector('svg')).display, w: r.width, h: r.height, share: r.width / g.width };
+    });
+    if (!ball.bg.includes('ball.webp')) fail(`the ball paints ${ball.bg.slice(0, 80)}, expected ball.webp`);
+    else ok('the ball paints the rendered football');
+    if (page.hits['/assets/penalty/ball.webp'] !== 200) fail(`ball.webp did not load (${page.hits['/assets/penalty/ball.webp']})`);
+    if (ball.svg !== 'none') fail(`the drawn ball is still shown (svg display ${ball.svg})`);
+    else ok('the drawn ball is hidden');
+    if (Math.abs(ball.w - ball.h) > 1 || Math.abs(ball.share - 0.11) > 0.01) fail(`the ball box is ${ball.w.toFixed(1)} x ${ball.h.toFixed(1)}, ${(ball.share * 100).toFixed(1)}% of the goal: expected a square, 11%`);
+    else ok(`the ball box is a ${Math.round(ball.w)} px square, 11% of the goal`);
 
     // shots until the keeper has dived both ways (a dive to the middle shows no tilt and no dive picture)
     const seen = new Set();

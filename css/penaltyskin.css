@@ -15,3 +15,8 @@ html body .penalty .pen-net { background: none !important; }
 html body .penalty .pen-keeper { transform: translateX(-50%); }
 html body .penalty .pen-keeper .kp-pic { transition: opacity 0.18s ease; }
 @media (prefers-reduced-motion: reduce) { html body .penalty .pen-keeper .kp-pic { transition: none; } }
+
+/* The ball (a div the game moves and sizes, holding a drawn SVG circle): the rendered football is laid over it and the drawn one is hidden. The drop shadow the game's rule puts on the
+   svg moves to the element. */
+html body .penalty .pen-ball { background: url('../assets/penalty/ball.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45)); }
+html body .penalty .pen-ball svg { display: none; }

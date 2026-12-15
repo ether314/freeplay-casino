@@ -1,3 +1,7 @@
+## Art lane: Penalty's ball is a rendered football (2026-12-15)
+- The ball is now a rendered leather football (twelve black pentagons, twenty white hexagons) instead of a white circle with five dots. `css/penaltyskin.css` lays it over the game's own ball box, so the shot, the save and the sizes are the game's.
+- `tools/assets/penalty-ball.py` and `penalty-ball-finish.py` make `assets/penalty/ball.webp` (5 KB). `tools/playtest/penalty-skin.cjs` gained a ball section (17 failures with the sheet and pictures blocked). Layout audit and the game's own playtest are clean.
+
 ## Art lane: Penalty's goal has a real net and the keeper really dives (2026-12-15)
 - The goal is now a rendered picture: a white frame with a net hung strand by strand, a billowing back net in shade, side nets and a roof, transparent so the stadium shows through. It replaces the flat grid of lines in a box.
 - The keeper is a rendered toy goalkeeper (pink kit, big yellow gloves) in two poses: the stance and a full-length dive, mirrored for the other side. On a shot it changes pose in 0.18 s instead of the old drawing tilting by 52 degrees. The game's code is unchanged: `js/keeperart.js` follows the game's own `--dive`.
