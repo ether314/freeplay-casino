@@ -1,3 +1,6 @@
+## Art lane: lobby covers for Roulette, Keno and Lucky Wheel (2026-12-15)
+- The Roulette and Keno tiles now show the walnut-stage wheel and the lottery balls the games themselves draw; Lucky Wheel's tile was a flat drawing and now shows its walnut stage, brass-rimmed wheel and ruby pointer. `tools/assets/table-covers.cjs` and `.py` have a `wheel` entry, and `js/slot-covers.js` maps it. The new Roulette and Keno pictures replace their old ones at the same size; the Wheel one adds 15 KB, loaded lazily when its shelf scrolls near.
+
 ## Art lane: Craps' rubber back wall, and dice that really tumble (2026-12-15)
 
 - **Craps has the pyramid-rubber back wall of a real table.** A strip of black pyramid rubber, rendered in Blender, runs along the far edge of the felt where the dice are thrown, and the "PASS LINE · 7 OR 11 WINS" label now sits on it as a gold plate. The felt, the dice and the buttons did not move.

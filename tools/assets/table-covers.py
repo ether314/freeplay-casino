@@ -28,6 +28,8 @@ GAMES = {
     'plinko': ('#19c3d6', '#032a33', 26, 430, (0.0, 0.2, 1.0, 1.0)),
     'crash': ('#ff4f8b', '#3a0618', 26, 520, (0.0, 0.0, 1.0, 0.9)),
     'mines': ('#2ecf7a', '#04301a', 26, 330, (0.0, 0.0, 1.0, 1.0)),
+    # Lucky Wheel: the walnut stage with the wheel and its brass pointer (the message line under the wheel is cut)
+    'wheel': ('#e0a830', '#2a1604', 30, 470, (0.02, 0.0, 0.98, 0.87)),
     'keno': ('#ff9f2e', '#3b1a02', 26, 430, (0.0, 0.0, 1.0, 1.0)),
     # the seven sin machines: the title plate and the gold reel frame with the sin's scenery at the sides (the tagline, Turbo and Auto spins and the
     # balance bar with its Spin button are cut); the sunburst takes each sin's own color (js/lobby.js SIN_TILE), a little brighter

@@ -50,6 +50,7 @@ export const TABLE_COVERS = {
   crash: 'assets/tables/cover-crash.webp',
   mines: 'assets/tables/cover-mines.webp',
   keno: 'assets/tables/cover-keno.webp',
+  wheel: 'assets/tables/cover-wheel.webp',
   // the seven sin machines (no Boosts): the stage after one spin
   pride: 'assets/tables/cover-pride.webp',
   greed: 'assets/tables/cover-greed.webp',
