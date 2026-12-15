@@ -1,3 +1,7 @@
+## Art lane: Stack Tower gets enamel slabs (2026-12-15)
+- Stack Tower's slabs were flat colored boxes. They are now glossy enamel slabs (pink, cyan and gold, as before) with a bright top edge and a brass inlay stripe, rendered in Blender. They are cut at the same sizes as before, down to a sliver, and a perfect drop keeps its gold glow.
+- `tools/assets/stack-slab.py` and `stack-slab-finish.py` make three pictures of about 1 KB each (`assets/stack/`). `css/stackskin.css` loads only with the game. `tools/playtest/stack-skin.cjs` plays a timed round and is a step in `tools/assets/check-all.cjs`.
+
 ## Art lane: Gem Catch gets a woven gold basket (2026-12-15)
 - Gem Catch's basket was a flat gold pill. It is now a woven basket with a brass rim and foot, rendered in Blender, and it moves, catches and scores exactly as before (the box is still 74 by 22 px).
 - `tools/assets/catch-pieces.py` and `catch-pieces-finish.py` make one small picture (`assets/catch/basket.webp`, 3.2 KB). `css/catchskin.css` loads only with the game. `tools/playtest/catch-skin.cjs` plays a real round and is a step in `tools/assets/check-all.cjs`.

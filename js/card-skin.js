@@ -56,6 +56,7 @@ const STAGES = [
   ['.wg-grid', 'css/whackskin.css'], // Whack-a-Gem's holes: a rocky pit with a front lip the gem, crown or bomb rises from behind, and a rendered bomb (css/whackskin.css, assets/whack/; art lane, queue item 27)
   ['.hs-gauge', 'css/strikeskin.css'], // High Striker's gauge and marker: a glass tube in a brass frame with ticks, and a brass roller with a pink gem (css/strikeskin.css, assets/strike/; art lane, queue item 28)
   ['.gc-field', 'css/catchskin.css'], // Gem Catch's basket: a gold-rimmed wicker bowl (css/catchskin.css, assets/catch/basket.webp; art lane, queue item 29)
+  ['.st-board', 'css/stackskin.css'], // Stack Tower's slabs: enamel slabs with a brass inlay, three colors by position, stretched as a border-image; tools/assets/stack-slab.py
   ['.pen-goal', 'css/penaltyskin.css'], // the Penalty Shootout goal and keeper: rendered net, frame and keeper (css/penaltyskin.css)
   ['.game:is(.slots, .slotsboost, .gem3d, .gem3dboost, .gemhd, .gemhdboost, .girls, .girlsboost, .vaultrush, .vaultboost, .triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost)', 'css/slotwin.css'],
 ];
