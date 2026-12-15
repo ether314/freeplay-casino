@@ -53,6 +53,7 @@ const STAGES = [
   ['.gp-grid', 'css/gempairsskin.css'], // Gem Pairs' cards: a gold frame round violet enamel on the back, ivory with a gold-ringed dish on the front, a glowing dish when matched (css/gempairsskin.css, assets/gempairs/plates.webp; art lane, queue item 24)
   ['.ge-grid', 'css/gemechoskin.css'], // Gem Echo's pads: a faceted gem in a gold bezel, dark and lit (css/gemechoskin.css, assets/gemecho/plates.webp; art lane, queue item 25)
   ['.lp-row', 'css/lockpickskin.css'], // Lockpick's three dials: a brass bezel round a satin-ebony drum, a knurled flange and an up-and-down cue (css/lockpickskin.css, assets/lockpick/dials.webp; art lane, queue item 26)
+  ['.wg-grid', 'css/whackskin.css'], // Whack-a-Gem's holes: a rocky pit with a front lip the gem, crown or bomb rises from behind, and a rendered bomb (css/whackskin.css, assets/whack/; art lane, queue item 27)
   ['.pen-goal', 'css/penaltyskin.css'], // the Penalty Shootout goal and keeper: rendered net, frame and keeper (css/penaltyskin.css)
   ['.game:is(.slots, .slotsboost, .gem3d, .gem3dboost, .gemhd, .gemhdboost, .girls, .girlsboost, .vaultrush, .vaultboost, .triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost)', 'css/slotwin.css'],
 ];
