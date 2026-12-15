@@ -13,6 +13,8 @@
 //     ", mine" once revealed.
 //   - NOTHING MOVES: the cells stay square and 5 across, the grid is the same width with or without the skin, and no sideways scroll at 320 px.
 //   - THE TWINKLE: a revealed gem has a four-point star over it that plays once (mnTwinkle), and the system's reduced-motion setting hides it.
+//   - THE CASH-OUT SWEEP: after a cash-out every safe tile has a gold band running across it (mnSweep, 0.5 s) delayed by its diagonal in the grid (55 ms a diagonal); there is none
+//     while the round is on, none after a bust, and none under the system's reduced-motion setting.
 //   - NOT ELSEWHERE: the Dice page loads neither the stylesheet nor the pictures.
 const http = require('http');
 const fs = require('fs');
@@ -177,6 +179,80 @@ server.listen(0, async () => {
     else if (tw.content === 'none' || tw.display === 'none' || !/mnTwinkle/.test(tw.anim)) fail(`${tag}: no twinkle on a safe cell (content ${tw.content}, display ${tw.display}, animation ${tw.anim})`);
     else ok(`${tag}: a safe cell twinkles (animation ${tw.anim})`);
     await ctx.close();
+  }
+
+
+  // the cash-out sweep: on every safe tile after a cash-out, delayed by the tile's diagonal; not while playing, not after a bust, not with reduced motion
+  async function sweepRound(reduce, ending) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, reducedMotion: reduce ? 'reduce' : 'no-preference' });
+    if (CONTROL) await ctx.route(/minesskin\.css|assets\/mines\//, (r) => r.abort());
+    const page = await ctx.newPage();
+    await page.goto(`http://localhost:${port}/#/mines`);
+    await page.waitForSelector('.mn-cell');
+    const readSweep = () => page.evaluate(() => [...document.querySelectorAll('.mn-cell')].map((c, i) => {
+      const cs = getComputedStyle(c, '::before');
+      return { i, safe: c.classList.contains('safe'), content: cs.content, display: cs.display, anim: cs.animationName, delay: cs.animationDelay, dur: cs.animationDuration };
+    }));
+    for (let attempt = 0; attempt < 20; attempt++) {
+      await page.getByRole('button', { name: 'Start', exact: true }).click();
+      await page.waitForTimeout(150);
+      const cells = page.locator('.mn-cell');
+      let safe = 0, busted = false, playing = null;
+      for (let i = 0; i < 25 && safe < 2 && !busted; i++) {
+        await cells.nth(i).click();
+        await page.waitForTimeout(80);
+        busted = await page.evaluate(() => !!document.querySelector('.mn-cell.boom'));
+        if (!busted) safe++;
+      }
+      if (ending === 'bust') {
+        if (!busted) { for (let i = 0; i < 25 && !busted; i++) { if (await cells.nth(i).isDisabled()) continue; await cells.nth(i).click(); await page.waitForTimeout(80); busted = await page.evaluate(() => !!document.querySelector('.mn-cell.boom')); } }
+        if (!busted || safe < 1) continue;
+        const cs = await readSweep();
+        await ctx.close();
+        return { cs };
+      }
+      if (busted || safe < 2) continue;
+      playing = await readSweep();
+      await page.getByRole('button', { name: 'Cash out', exact: true }).click();
+      await page.waitForTimeout(120);
+      const cs = await readSweep();
+      if (SHOTS && !reduce && !CONTROL) { await page.waitForTimeout(150); await page.locator('.mn-screen').screenshot({ path: path.join(SHOTS, 'mines-sweep-390.png') }); }
+      await ctx.close();
+      return { cs, playing };
+    }
+    await ctx.close();
+    return null;
+  }
+  {
+    const r = await sweepRound(false, 'cash');
+    if (!r) fail('the sweep: no round with two safe picks in 20 tries');
+    else {
+      const safe = r.cs.filter((c) => c.safe);
+      const bad = safe.filter((c) => c.content === 'none' || c.display === 'none' || !/mnSweep/.test(c.anim) || parseFloat(c.dur) !== 0.5);
+      if (safe.length < 2) fail(`the sweep: ${safe.length} safe tiles after the cash-out`);
+      else if (bad.length) fail(`the sweep: ${bad.length} of ${safe.length} safe tiles have no sweep after a cash-out (e.g. content ${bad[0].content}, display ${bad[0].display}, animation ${bad[0].anim}, ${bad[0].dur})`);
+      else {
+        const wrong = safe.filter((c) => !near(parseFloat(c.delay), (Math.floor(c.i / 5) + (c.i % 5)) * 0.055, 0.002));
+        if (wrong.length) fail(`the sweep: a tile's delay is not its diagonal times 55 ms (cell ${wrong[0].i}: ${wrong[0].delay})`);
+        else ok(`the sweep: ${safe.length} safe tiles sweep after a cash-out, each delayed by its diagonal (${safe.map((c) => c.delay).join(', ')})`);
+      }
+      const during = r.playing.filter((c) => c.safe && c.content !== 'none');
+      if (during.length) fail(`the sweep: ${during.length} safe tiles sweep while the round is still on`); else ok('the sweep: none while the round is on');
+    }
+    const b = await sweepRound(false, 'bust');
+    if (!b) fail('the sweep after a bust: no bust after a safe pick in 20 tries');
+    else {
+      const sw = b.cs.filter((c) => c.safe && c.content !== 'none');
+      if (sw.length) fail(`the sweep: ${sw.length} safe tiles sweep after a bust`); else ok('the sweep: none after a bust');
+    }
+    const q = await sweepRound(true, 'cash');
+    if (!q) fail('the sweep with reduced motion: no round with two safe picks in 20 tries');
+    else {
+      const shown = q.cs.filter((c) => c.safe && c.display !== 'none');
+      if (!q.cs.some((c) => c.safe)) fail('the sweep with reduced motion: no safe tile');
+      else if (shown.length) fail(`the sweep with reduced motion: ${shown.length} safe tiles still show it (display ${shown[0].display}, animation ${shown[0].anim})`);
+      else ok('the sweep: off under reduced motion');
+    }
   }
 
   // not elsewhere

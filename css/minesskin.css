@@ -34,3 +34,22 @@ html body .mn-grid::after { content: ''; position: absolute; left: 0; top: 0; wi
 @keyframes mnTwinkle { 0% { transform: scale(0) rotate(-45deg); opacity: 0; } 35% { transform: scale(1) rotate(0deg); opacity: 1; } 100% { transform: scale(0) rotate(45deg); opacity: 0; } }
 html body .mn-grid .mn-cell.safe::after { content: ''; position: absolute; right: 13%; top: 9%; width: 28%; aspect-ratio: 1; pointer-events: none; background: #fffbe6; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation: mnTwinkle 0.6s ease-out 0.2s 1 both; }
 @media (prefers-reduced-motion: reduce) { html body .mn-grid .mn-cell.safe::after { display: none; } }
+
+/* the cash-out sweep (queue item 22): when the player cashes out, a soft gold band runs across each revealed safe tile, corner to corner, a diagonal after a diagonal.
+   The game sets no flag for a cash-out, but it shows the mines it did not hit (.mine) and a bust has a .boom, so "mines shown and nothing blew up" is a cash-out.
+   The delay comes from the tile's place in the grid (--sw, 55 ms a diagonal, so the whole sweep takes under a second); the system reduced-motion setting turns it off. */
+@keyframes mnSweep { 0% { background-position: 100% 0; opacity: 0; } 20% { opacity: 1; } 100% { background-position: 0% 0; opacity: 0; } }
+html body .mn-grid:has(.mn-cell.mine):not(:has(.mn-cell.boom)) .mn-cell.safe::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 236, 160, 0.9) 50%, transparent 68%) 100% 0 / 250% 100% no-repeat;
+  animation: mnSweep 0.5s ease-out var(--sw, 0s) both;
+}
+html body .mn-grid .mn-cell:is(:nth-child(2), :nth-child(6)) { --sw: 55ms; }
+html body .mn-grid .mn-cell:is(:nth-child(3), :nth-child(7), :nth-child(11)) { --sw: 110ms; }
+html body .mn-grid .mn-cell:is(:nth-child(4), :nth-child(8), :nth-child(12), :nth-child(16)) { --sw: 165ms; }
+html body .mn-grid .mn-cell:is(:nth-child(5), :nth-child(9), :nth-child(13), :nth-child(17), :nth-child(21)) { --sw: 220ms; }
+html body .mn-grid .mn-cell:is(:nth-child(10), :nth-child(14), :nth-child(18), :nth-child(22)) { --sw: 275ms; }
+html body .mn-grid .mn-cell:is(:nth-child(15), :nth-child(19), :nth-child(23)) { --sw: 330ms; }
+html body .mn-grid .mn-cell:is(:nth-child(20), :nth-child(24)) { --sw: 385ms; }
+html body .mn-grid .mn-cell:is(:nth-child(25)) { --sw: 440ms; }
+@media (prefers-reduced-motion: reduce) { html body .mn-grid:has(.mn-cell.mine):not(:has(.mn-cell.boom)) .mn-cell.safe::before { display: none; } }

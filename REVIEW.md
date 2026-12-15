@@ -179,6 +179,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 - [ ] Coin Towers (and Coin Towers Boost): the rendered gold coins and the gold rail read well on a real phone, and the piles still read at a glance by height.
 - [ ] Dial Spread (and Dial Spread Boost): the brass dials, the ivory faces and the capped keys read well on a real phone, the rolling blur looks like digits going past, and the lit gold keys are easy to tell from the amber span.
 - [ ] Gem Dig (`#/dig`, art lane, 2026-12-15): the earth tiles, the dark pits and the lit blue pit with the cut diamond read well on a real phone, the diamond's pop-in feels right, and the ember pits that show the gems you missed are easy to tell from the pits you dug.
+- [ ] Mines cash-out sweep (`#/mines`, `#/minesboost`, art lane, 2026-12-15): the gold band crossing the gems after a cash-out reads as a pleasant flourish rather than a flicker, and it feels in step with the cash-out sound.
 
 ## Random Walk, Edge Walk and Two From the Bag (looked at in still frames only)
 
