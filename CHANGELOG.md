@@ -1,3 +1,7 @@
+## Art lane: Gumdrop Falls' win screen follows Turbo (2026-12-15)
+- At Turbo the Gumdrop Falls win screen counted and held for as long as at normal speed (about 5.3 to 5.6 s). It now runs at Turbo's 0.55 of that (about 3 s): the count, the three star beats, the hold, the coin fountain and the music dip. Normal speed is unchanged, and reduced motion keeps its short count and its full reading time.
+- `tools/playtest/gumdropfalls.cjs --motion` now prints how long each win screen was up, and with `--turbo` fails any over 4.3 s.
+
 ## Art lane: Pachinko balls and Marble Race marbles are lit spheres (2026-12-15)
 - Pachinko's balls and Marble Race's marbles were flat colored discs with a simple gradient. Each now carries a rendered sphere's light over its own color: a window highlight, a horizon reflection and a shaded lower edge on Pachinko's chrome balls, and twisted glass ribbons on the marbles. Hues, sizes, physics and results are unchanged.
 - `tools/assets/ball-sprites.py` and `ball-sprites-finish.py` make two small sheets (`assets/balls/`, 1.4 and 2.9 KB); `js/ball-sprite.js` draws them over the ball with a canvas overlay blend, and the games keep their old gradient until the sheet loads. Two small edits in `js/games/pachinko.js` and `js/games/marbles.js` (logged in `docs/lanes/cross-lane.md`). `tools/playtest/ball-skin.cjs` reads back the painted pixels and is a step in `tools/assets/check-all.cjs`.

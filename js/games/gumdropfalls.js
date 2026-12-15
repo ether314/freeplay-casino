@@ -713,12 +713,14 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     // the plaque opens in the middle of the block and slides down to its place as the word grows above it (the reference clip)
     const big = overlay.firstElementChild;
     plaque.style.setProperty('--lift', `${Math.round(big.offsetHeight / 2 - (plaque.offsetTop + plaque.offsetHeight / 2))}px`);
-    duckMusicFor(4200);
+    // Turbo shortens the win screen with everything else (0.55 of the count, the star beats and the hold); reduced motion keeps its own short count and its full reading time
+    const pace = calm() ? 1 : speed();
+    duckMusicFor(4200 * pace);
     sfx('gfbig', mult >= 100 ? 3 : mult >= 50 ? 2 : mult >= 25 ? 1 : 0);
-    const ms = calm() ? 200 : Math.min(4200, 1500 + Math.log10(Math.max(10, mult)) * 900);
+    const ms = calm() ? 200 : Math.min(4200, 1500 + Math.log10(Math.max(10, mult)) * 900) * pace;
     let skipped = false;
     const s = stage.getBoundingClientRect();
-    const fountain = calm() ? null : fx.coins(s.width / 2, s.height * 0.96, ms + 900, mult >= 50 ? 1.6 : 1);
+    const fountain = calm() ? null : fx.coins(s.width / 2, s.height * 0.96, ms + 900 * pace, mult >= 50 ? 1.6 : 1);
     // the stars follow the word: the middle one, then the left and the right, a tenth of a second apart (the reference clip)
     [1, 0, 2].forEach((which, n) => {
       const t = setTimeout(() => {
@@ -726,7 +728,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
         if (dead || overlay.hidden) return;
         stars[which].classList.add('in');
         sfx('gfstar', n);
-      }, 500 + n * 95);
+      }, (500 + n * 95) * pace);
       timers.add(t);
     });
     // the count: it can be cut short with a press, which shows the full amount at once
@@ -758,7 +760,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     stars.forEach((star) => star.classList.add('in'));
     value.classList.add('done');
     sfx('gfmult', 1);
-    await skippable(2000);
+    await skippable(2000 * pace);
     fountain?.stop();
     await closeOverlay();
   }

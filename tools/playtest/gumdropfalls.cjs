@@ -285,7 +285,7 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         if (big && !big.querySelector('.gdf-big-sub')) {
           const plaque = big.querySelector('.gdf-big-amount');
           const meter = document.querySelector('.gdf-win-val');
-          if (plaque && meter) window.__gdfMeter.push({ id: screenId, plaque: money(plaque.textContent), meter: money(meter.textContent) });
+          if (plaque && meter) window.__gdfMeter.push({ id: screenId, t: performance.now(), plaque: money(plaque.textContent), meter: money(meter.textContent) });
         }
         requestAnimationFrame(watch);
       };
@@ -585,6 +585,14 @@ const check = (ok, what) => { if (!ok) fails.push(what); return ok; };
         check(apart <= 1, `win screen ${id}: the WIN meter ran up to ${(apart / 100).toFixed(2)} apart from the plaque's count over ${list.length} frames`);
       }
       console.log(`WIN meter and plaque: ${gaps.size} win screens, ${samples.length} frames, never more than ${(worst / 100).toFixed(2)} apart`);
+      // how long each spin's win screen was up (first to last sampled frame; the count plus the hold): at Turbo it runs at 0.55 of its length, so no screen may pass 4.3 s (full speed: up to 4.2 s of count and 2 s of hold)
+      const up = new Map();
+      for (const m of samples) { const e = up.get(m.id) || [m.t, m.t]; e[1] = m.t; up.set(m.id, e); }
+      const spans = [...up.values()].map(([a, b]) => Math.round(b - a)).sort((x, y) => x - y);
+      if (spans.length) {
+        console.log(`win screens up for ${spans.join(', ')} ms${TURBO ? ' (Turbo)' : ''}`);
+        if (TURBO) check(spans[spans.length - 1] <= 4300, `at Turbo a win screen was up for ${spans[spans.length - 1]} ms (limit 4300)`);
+      }
     };
     await meterCheck();
     await page.waitForTimeout(500);
