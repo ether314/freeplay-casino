@@ -2,7 +2,7 @@
 //
 //   check-assets.cjs      every referenced asset exists and loads (static, and a crawl of every route)
 //   check-3d-flat.cjs     no CSS 3D flip has been flattened by a filter, an opacity and so on
-//   check-hero-orbit.cjs  nothing in the lobby hero is cut off by the card's edge
+//   banner.cjs            (tools/playtest) the lobby's featured banner: five slides at seven widths with nothing cut and 44 px controls, and it moves, rests and pauses (about a minute)
 //   check-reels.cjs       the 3D reels and the flat reels land on the symbols the game's own math says
 //   check-sharpness.cjs   no raster <img> is stretched past its pixels on a 2x phone screen (every route; the quick run: the lobby)
 //   bulb-ring.cjs         (tools/playtest) the Gem Rush bulb ring sits round the outside of the cabinet at 11 widths, and reads lit in both win states (about a minute)
@@ -12,10 +12,10 @@
 //   check-contrast.cjs    all visible text has at least 4.5:1 (3:1 large) against the pixels behind it: every route and the lobby at 1280 px, and the 28 backdrop routes and the lobby at 320 px (the quick run: eight routes and the lobby)
 //
 // Usage: node tools/assets/check-all.cjs [--quick] [--jobs=N] [--at=REV]
-//   (default)     everything, about 20 minutes at --jobs=2: all 146 routes for the first three, three widths for the hero, 3D and flat reels, contrast on all 146 routes at 1280 px
-//   --quick       about 3 minutes: the static asset check only, the 3D-flip check on the 14 routes that have one, the hero at 1280 px, the 3D reels only, eight contrast routes
-//   --jobs=N      how many steps run at once (default 2; 1 runs them in turn, as this script did before). The steps that sample an animation over time (the hero
-//                 orbit, the reels, the bulb ring) always run alone, so the timing they measure is not shared with another step.
+//   (default)     everything, about 20 minutes at --jobs=2: all 146 routes for the first three, the banner at seven widths, 3D and flat reels, contrast on all 146 routes at 1280 px
+//   --quick       about 3 minutes: the static asset check only, the 3D-flip check on the 14 routes that have one, the banner at seven widths, the 3D reels only, eight contrast routes
+//   --jobs=N      how many steps run at once (default 2; 1 runs them in turn, as this script did before). The steps that sample an animation over time (the
+//                 reels, the bulb ring) always run alone, so the timing they measure is not shared with another step.
 //   --at=REV      run the guard on a snapshot of REV (a commit, branch or tag) in a temporary git worktree, and remove it when done. The checkout you run from
 //                 is not read, so you can keep working and shipping while the guard runs. Without it, the guard reads the working tree.
 // Exit code 1 if any guard fails; on a failure the tail of that guard's output is printed. Run it from the repo root. Needs Playwright with Chromium.
@@ -82,7 +82,7 @@ const CONTRAST_ROUTES = ['baccarat', 'dragontiger', 'dice', 'hilo', 'plinko', 'm
 const steps = [
   { name: 'assets', script: 'check-assets.cjs', args: quick ? ['--static'] : [] },
   { name: '3d-flat', script: 'check-3d-flat.cjs', args: quick ? FLIP_ROUTES : [] },
-  { name: 'hero-orbit', script: 'check-hero-orbit.cjs', args: quick ? ['1280'] : [], solo: true }, // samples one full orbit of the hero: runs alone
+  { name: 'banner', script: '../playtest/banner.cjs', args: [] }, // the lobby's featured banner at seven widths: nothing cut, 44 px controls, it moves, rests and pauses (about a minute, on the quick run too)
   { name: 'reels', script: 'check-reels.cjs', args: quick ? ['--3d'] : [], solo: true }, // the 3D reels spin in time: runs alone
   { name: 'bulb-ring', script: '../playtest/bulb-ring.cjs', args: [], solo: true }, // the Gem Rush bulb ring (tools/playtest): about a minute, and it runs on the quick run too
   ...(quick ? [] : [{ name: 'fingerprint', script: 'fingerprint.cjs', args: ['--check'], soft: true }]), // takes about 3 minutes; moved routes are listed, and are a prompt to look, not a failure
