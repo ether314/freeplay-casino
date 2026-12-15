@@ -1,3 +1,7 @@
+## Art lane: Random Walk, Edge Walk and Two From the Bag get rendered slabs and balls (2026-12-15)
+- Random Walk's three step tiles are now slate slabs that turn to ivory marble when stepped, Edge Walk's track is slate cells with satin-gold edge plates and a raised ivory slab under the counter, and Two From the Bag's balls are smoked glass until drawn, then red or blue lacquer with a window highlight. The figures, the "?", and the R and B are still the game's own text; no game file changed. The Boost versions look the same.
+- `tools/assets/walk-pieces.py` and `walk-pieces-finish.py` make three small sheets (`assets/walk/slabs-sq.webp`, `slabs-cell.webp`, `balls.webp`, 15 KB in all, loaded only on these six routes), `css/walkskin.css` lays them over the games' inline styles, and `tools/playtest/walk-skin.cjs` (added to `check-all.cjs`) plays a round on all six routes (220 failures with the sheet and pictures blocked). Layout and contrast audits are clean.
+
 ## Art lane: Penalty's ball is a rendered football (2026-12-15)
 - The ball is now a rendered leather football (twelve black pentagons, twenty white hexagons) instead of a white circle with five dots. `css/penaltyskin.css` lays it over the game's own ball box, so the shot, the save and the sizes are the game's.
 - `tools/assets/penalty-ball.py` and `penalty-ball-finish.py` make `assets/penalty/ball.webp` (5 KB). `tools/playtest/penalty-skin.cjs` gained a ball section (17 failures with the sheet and pictures blocked). Layout audit and the game's own playtest are clean.

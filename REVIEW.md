@@ -174,6 +174,11 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 - [ ] Penalty Shootout: the keeper's dive and the ball's flight read clearly, and a save feels like a save.
 - [ ] Penalty Shootout: random diving feels fair, not arbitrary. If it does not, consider a keeper who learns a player's habits.
 
+## Random Walk, Edge Walk and Two From the Bag (looked at in still frames only)
+
+- [ ] Random Walk and Edge Walk: the slate slabs, ivory marble and gold edge plates look like stepping stones on a phone, and the lifted counter cell reads as "you are here" without a motion cue.
+- [ ] Two From the Bag: the red and blue lacquer balls land with enough weight when drawn, and the smoked-glass "?" balls read as empty.
+
 ## Gem Swap (nobody has played it)
 
 - [ ] Gem Swap: the clear and cascade timing reads clearly; a cascade is visibly different from a first clear.
