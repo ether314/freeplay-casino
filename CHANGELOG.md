@@ -1,3 +1,6 @@
+## Art lane: Mines gems twinkle (2026-12-15)
+- Each gem you reveal in Mines (and Mines Boost) now catches a quick four-point twinkle at its upper right a moment after it pops in. It is off when the device's reduced-motion setting is on. `css/minesskin.css` only; `tools/playtest/mines-skin.cjs` proves it appears normally and is hidden under reduced motion.
+
 ## Art lane: Coin Towers gets a rendered gold coin (2026-12-15)
 - The coins in Coin Towers' piles were flat gold gradient ovals. Each is now a thick brushed-gold coin with a milled rim, a raised ring and a star, and the rail the piles stand on is gold instead of white. Coin Towers Boost has the same coins. The piles keep the game's own spacing, so heights read exactly as before.
 - `tools/assets/cointower-coin.py` (Blender) and `cointower-coin-finish.py` make one 2.3 KB picture (`assets/cointowers/coin.webp`, loaded only on the two Coin Towers routes); `css/cointowersskin.css` stretches it over the coin's box and `js/card-skin.js` loads it on demand. `tools/playtest/cointowers-skin.cjs` deals real rounds on both routes and fails when the picture is blocked; it is a step in `check-all.cjs`. Layout (320, 360, 390), contrast and fold checks are clean.

@@ -12,6 +12,7 @@
 //   - THE TEXT IS STILL THE PAGE: the diamond and the star are still in the DOM (font size 0, so they paint nothing) and every cell keeps its aria-label, with ", safe" or
 //     ", mine" once revealed.
 //   - NOTHING MOVES: the cells stay square and 5 across, the grid is the same width with or without the skin, and no sideways scroll at 320 px.
+//   - THE TWINKLE: a revealed gem has a four-point star over it that plays once (mnTwinkle), and the system's reduced-motion setting hides it.
 //   - NOT ELSEWHERE: the Dice page loads neither the stylesheet nor the pictures.
 const http = require('http');
 const fs = require('fs');
@@ -147,6 +148,34 @@ server.listen(0, async () => {
     await b.waitForTimeout(400);
     const wb = await grid(b);
     if (near(wa.w, wb.w, 1) && near(wa.h, wb.h, 1)) ok(`the grid is ${wa.w}x${wa.h} with or without the skin`); else fail(`the grid is ${wa.w}x${wa.h} with the skin and ${wb.w}x${wb.h} without`);
+    await ctx.close();
+  }
+
+  // the twinkle on a revealed gem: there with normal motion, gone under the system's reduced-motion setting
+  for (const reduce of [false, true]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, reducedMotion: reduce ? 'reduce' : 'no-preference' });
+    if (CONTROL) await ctx.route(/minesskin\.css|assets\/mines\//, (r) => r.abort());
+    const page = await ctx.newPage();
+    await page.goto(`http://localhost:${port}/#/mines`);
+    await page.waitForSelector('.mn-cell');
+    let found = false;
+    for (let attempt = 0; attempt < 12 && !found; attempt++) {
+      await page.getByRole('button', { name: 'Start', exact: true }).click();
+      await page.waitForTimeout(150);
+      const cells = page.locator('.mn-cell');
+      for (let i = 0; i < 25; i++) {
+        if (await cells.nth(i).isDisabled()) break;
+        await cells.nth(i).click();
+        await page.waitForTimeout(80);
+        if (await page.evaluate(() => !!document.querySelector('.mn-cell.safe'))) { found = true; break; }
+      }
+    }
+    const tw = await page.evaluate(() => { const c = document.querySelector('.mn-cell.safe'); if (!c) return null; const cs = getComputedStyle(c, '::after'); return { content: cs.content, display: cs.display, anim: cs.animationName }; });
+    const tag = `the twinkle, ${reduce ? 'reduced motion' : 'normal motion'}`;
+    if (!tw) fail(`${tag}: no safe cell was reached in 12 rounds`);
+    else if (reduce) { if (tw.display !== 'none') fail(`${tag}: the twinkle shows (display ${tw.display}, animation ${tw.anim})`); else ok(`${tag}: the twinkle is off`); }
+    else if (tw.content === 'none' || tw.display === 'none' || !/mnTwinkle/.test(tw.anim)) fail(`${tag}: no twinkle on a safe cell (content ${tw.content}, display ${tw.display}, animation ${tw.anim})`);
+    else ok(`${tag}: a safe cell twinkles (animation ${tw.anim})`);
     await ctx.close();
   }
 
