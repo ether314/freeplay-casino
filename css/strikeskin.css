@@ -1,0 +1,29 @@
+/* High Striker: the rendered gauge and marker (art lane, 2026-12-15, queue item 28). The gauge was a flat dark capsule with a gold border and the marker a flat pink-and-gold bar.
+   Now the gauge is a glass tube in a brass frame with a lit violet interior, two reflections and a tick every tenth (assets/strike/gauge.webp, 192 by 600), and the marker a brass
+   roller with a pink gem (marker.webp, 216 by 32). Loaded on demand by js/card-skin.js when a .hs-gauge is on the page. Only pictures and colors change, never a size or a position:
+   the 3 px border stays (made transparent), because the marker and the green zone are placed in percentages of the box inside it, so the picture is drawn from the border edge
+   (background-origin: border-box) and fills the whole 96 by 300 px. js/minigames/strike.js and css/minigames.css are untouched. The green zone keeps its place and becomes a lit
+   glass band between the brass frame's sides; the game's gold glow on the marker stays, brighter while it moves; the focus ring is the game's own. */
+html body .hs-gauge {
+  background-color: transparent !important;
+  background-image: url('../assets/strike/gauge.webp') !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-origin: border-box !important;
+  border-color: transparent;
+  box-shadow: none !important;
+}
+html body .hs-gauge .hs-sweet {
+  left: 8%;
+  right: 8%;
+  background: linear-gradient(rgba(80, 240, 160, 0.06), rgba(80, 240, 160, 0.34) 50%, rgba(80, 240, 160, 0.06));
+  border-top: 2px solid rgba(120, 255, 190, 0.85);
+  border-bottom: 2px solid rgba(120, 255, 190, 0.85);
+  box-shadow: 0 0 10px rgba(80, 240, 160, 0.5);
+}
+html body .hs-gauge .hs-marker {
+  background: url('../assets/strike/marker.webp') center / 100% 100% no-repeat;
+  box-shadow: 0 0 10px rgba(255, 226, 138, 0.6);
+}
+html body .hs-gauge[data-live="1"] .hs-marker { box-shadow: 0 0 16px rgba(255, 226, 138, 0.9); }
