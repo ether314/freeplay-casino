@@ -1,3 +1,7 @@
+## Art lane: Keno's drawn balls roll in (2026-12-15)
+- Each ball of the draw now drops into the row from above, turning a little more than half a turn with its number, dips past its place and settles in 0.34 s, one every 110 ms as the game draws them. With reduced motion the balls just appear, as the game already draws them all at once then. Keno and Keno Boost; no game file changed (`css/kenoballs.css`).
+- New `tools/playtest/keno-roll.cjs` plays a real round of both and checks the first ball runs `kn-roll-in` and is off its place when added, all twenty end at rest with the rendered sphere and their number, and reduced motion runs no animation (it fails twice with the keyframe removed). `tools/playtest/coin-skin.cjs` and `keno-roll.cjs` are in `check-all.cjs`.
+
 ## Art lane: no flash of the old coin, and 17.6 KB less on a coin page (2026-12-15)
 - A coin game's first paint now has the rendered faces: `css/scene.css` names `assets/coins/face-gold.webp` and `face-steel.webp`, so the old drawn faces (`assets/coin-face-gold.svg`, `coin-face-cyan.svg`) are no longer fetched, and the coin is not drawn in the old look for a frame before the on-demand sheet swaps it. Coin Flip's images at load: 129.4 KB down to 111.8 KB (88.4 KB before any coin skin). `tools/playtest/coin-skin.cjs` fails if either old SVG is fetched. A cross-lane edit to the UI lane's `css/scene.css`, logged in `docs/lanes/cross-lane.md`.
 

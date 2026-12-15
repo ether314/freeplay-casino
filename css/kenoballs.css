@@ -48,3 +48,15 @@ html body .kn-screen .kn-ball.hit {
   color: #063a1c;
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.45), 0 0 10px rgba(47, 224, 160, 0.7);
 }
+
+/* A drawn ball rolls in (art lane, 2026-12-15): the game appends one .kn-ball every 110 ms as it draws, so each ball runs this once when it is added, with no
+   delay of its own. It drops in from above the row, turning a little more than half a turn (the number turns with the ball, as a painted number would), dips
+   past its place and settles; 0.34 s. Only with no reduced-motion preference: the game itself draws all twenty at once then, and the balls just appear. */
+@keyframes kn-roll-in {
+  0% { transform: translateY(-30px) rotate(-210deg) scale(0.55); opacity: 0; }
+  55% { transform: translateY(3px) rotate(14deg) scale(1.06); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html body .kn-screen .kn-ball { animation: kn-roll-in 0.34s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+}
