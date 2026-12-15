@@ -1,6 +1,7 @@
 ## Art lane: the lobby banner's button on a 320 px phone (2026-12-15)
 - On a 320 px phone the greeting slide's "Browse the games" button ran 44 px past its padding and sat under the banner's prev and next buttons, so a tap on its left half turned the slide instead. The eyebrow ("FREE TO PLAY · JUST FOR FUN") also wrapped to two lines. At 360 px and narrower the banner now has a shorter picture row and a one-line eyebrow (`css/theme.css`).
 - New check `tools/playtest/banner.cjs` (in `check-all.cjs`): five slides at seven widths with nothing cut, 44 px controls, covers loaded, and the banner moves on its own, rests under the pointer and when paused, and never moves with reduced motion. It fails 93 times when a 6 rem title is planted.
+- Deleted the old hero's scene `js/hero3d.js` (nothing imported it since the banner), its coin check `tools/playtest/coin-face.cjs`, the README line about it and three review items about its ruby, diamond and coin.
 - The five checks of the old 3D lobby hero (`hero-first-frame`, `hero-frames`, `hero-diamond`, `hero-gems-flat`, `check-hero-orbit`) are removed: that hero was replaced by the banner on 2026-12-13, and they looked for a card that no longer exists (one passed by printing "flat hero not found").
 
 ## Art lane: lobby covers for Roulette, Keno and Lucky Wheel (2026-12-15)
