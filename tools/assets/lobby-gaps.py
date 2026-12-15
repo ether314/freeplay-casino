@@ -5,7 +5,7 @@
     python3 -I tools/assets/lobby-gaps.py --ids      # only the ids, one per line
 
 A game "has a rendered cover" when js/slot-covers.js dresses its tile: a small slot's world (`WORLD_OF`), a table or card game's picture (`TABLE_COVERS`) or a
-dice game's (`DICE_COVERS`). A Boost (`cat: 'bonus'`) wears its base game's picture, so only base games are listed. The rest draw a small generated picture
+dice game's (`DICE_COVERS`) or a coin game's (`COIN_COVERS`). A Boost (`cat: 'bonus'`) wears its base game's picture, so only base games are listed. The rest draw a small generated picture
 (`lobby.artX`, `gameArt.artX`): the list shows where the next family of covers is worth making. Static text parsing, no browser, about a tenth of a second.
 
 The families are guessed from the id and the game's own art function (the groups below are the ones queued in docs/lanes/art.md); everything else is "other".
@@ -22,6 +22,7 @@ entries = re.findall(r"^\s*\{ id: '([^']+)', name: '([^']*)', cat: '([^']+)'(.*)
 worlds = set(re.findall(r"(\w+): '(?:vegas|neon|royal|saloon|cosmos|deepsea|emerald|blossom|forge)'", covers))
 tables = set(re.findall(r"^\s*(\w+): 'assets/tables/cover-", covers, re.M))
 dice = set(re.findall(r"'(\w+)'", re.search(r"DICE_COVERS = \[(.*?)\]", covers, re.S).group(1)))
+coins = set(re.findall(r"'(\w+)'", re.search(r"COIN_COVERS = \[(.*?)\]", covers, re.S).group(1)))
 
 COIN = re.compile(r'heads|tails|coin|flip')
 CARD = re.compile(r'card|pair|ace|suit|face|twin|red|black|rank|thirteen|over14|flush|topcard|twinorsuit|neighbour|samehalf|starpair|bothlow|bothhigh|lowthree|oddthree|hightotal|oddtotal|pickcolor')
@@ -53,7 +54,7 @@ for i, name, cat, rest in entries:
         continue
     total += 1
     base = re.sub(r'boost$', '', i)
-    if i in worlds or base in tables or base in dice or base in RENDERED:
+    if i in worlds or base in tables or base in dice or base in coins or base in RENDERED:
         continue
     m = re.search(r'art:\s*([\w.]+)', rest)
     gaps[family(i, m.group(1) if m else '')].append(i)

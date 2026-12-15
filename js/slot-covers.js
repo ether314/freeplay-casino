@@ -25,6 +25,16 @@ export const DICE_COVERS = ['craps', 'sicbo', 'chuckaluck', 'dice', 'twodice', '
   // 2026-12-15, tools/assets/dice-covers.py: the other games whose tiles draw dice
   'sumtoten', 'sixagain', 'sixsymbols', 'sixcount', 'doubles', 'lowdice', 'smalldoubles', 'nosix', 'sevenoreleven', 'dicerun', 'fourdice', 'rollingdie', 'rundice', 'mirrordice', 'sumedge', 'gapdice', 'spreaddice', 'dicedifference', 'diceorder'];
 
+/** The coin games whose cards show rendered coins (tools/assets/casino-coin.py, composed by tools/assets/coin-covers.py: gold = heads, cyan steel = tails, a sunburst and a felt dish, a palette each). */
+export const COIN_COVERS = ['rollflip', 'coinpusher', 'coinstreak', 'headsrow', 'tripleheads', 'majoritycoins', 'doubleheads', 'mixedcoins', 'quadheads', 'pickcoin', 'headshigh', 'headsred', 'tailseven', 'coinmatch3', 'coinpattern', 'firsttail', 'cointowers'];
+
+export const coinArt = (id, boost = false) => () =>
+  h('div', { 'aria-hidden': 'true', class: 'art art-coin-cover art-coin-cover-' + id + (boost ? ' art-boost' : '') },
+    h('img', {
+      src: `assets/coins/cover-${id}.webp`, alt: '', loading: 'lazy', decoding: 'async', draggable: 'false',
+      style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;' + (boost ? 'filter:saturate(1.16) brightness(1.05);' : ''),
+    }));
+
 export const diceArt = (id, boost = false) => () =>
   h('div', { 'aria-hidden': 'true', class: 'art art-dice-cover art-dice-cover-' + id + (boost ? ' art-boost' : '') },
     h('img', {
@@ -77,6 +87,7 @@ export function dressLobbyCards(games) {
     const base = g.id.replace(/boost$/, '');
     if (TABLE_COVERS[base]) { g.art = tableArt(base, base !== g.id); continue; }
     if (DICE_COVERS.includes(base)) g.art = diceArt(base, base !== g.id);
+    else if (COIN_COVERS.includes(base)) g.art = coinArt(base, base !== g.id);
   }
   return games;
 }
