@@ -45,6 +45,7 @@ const STAGES = [
   ['.wheel-game', 'css/wheelstage.css'],
   ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
   ['.coin3d, .cp-coin, .ft-coin', 'css/coinskin.css'], // the in-game coins: rendered faces (css/coinskin.css)
+  ['.pen-goal', 'css/penaltyskin.css'], // the Penalty Shootout goal and keeper: rendered net, frame and keeper (css/penaltyskin.css)
   ['.game:is(.slots, .slotsboost, .gem3d, .gem3dboost, .gemhd, .gemhdboost, .girls, .girlsboost, .vaultrush, .vaultboost, .triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost)', 'css/slotwin.css'],
 ];
 const stagesLoaded = new Set();

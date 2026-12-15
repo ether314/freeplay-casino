@@ -1,0 +1,17 @@
+/* The Penalty Shootout goal and keeper, rendered (art lane, 2026-12-15, queue item 11). Loaded on demand by js/card-skin.js when a .pen-goal is on the page.
+   The goal is a Blender picture (tools/assets/penalty-goal.py): a white frame and a net with depth, transparent between the strands so the stadium shows through. It has the
+   box's own proportions (86% of the stage wide, 60% of its height, the stage 1 : 0.92, so 1.558 : 1), so it is laid at 100% by 100%. The dark tint the old net had goes under it. */
+html body .penalty .pen-goal {
+  background:
+    image-set(url('../assets/penalty/goal-640.webp') 1x, url('../assets/penalty/goal-960.webp') 2x) center / 100% 100% no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+}
+/* the frame is in the picture now: the white border the old rules drew around the box, and the flat grid of lines, go. The net element stays for the goal's glow on a score. */
+html body .penalty .pen-goal::before { display: none; }
+html body .penalty .pen-net { background: none !important; }
+
+/* The keeper (js/keeperart.js): three pictures of the rendered figure, faded by the game's --dive. css/scene.css used to tilt the whole element by 52 degrees to dive; the dive is in the
+   picture now, so the tilt goes, and the pictures cross-fade quickly as the keeper moves sideways. */
+html body .penalty .pen-keeper { transform: translateX(-50%); }
+html body .penalty .pen-keeper .kp-pic { transition: opacity 0.18s ease; }
+@media (prefers-reduced-motion: reduce) { html body .penalty .pen-keeper .kp-pic { transition: none; } }
