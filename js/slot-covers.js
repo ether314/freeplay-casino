@@ -102,6 +102,15 @@ export const TABLE_COVERS = {
   lust: 'assets/tables/cover-lust.webp',
 };
 
+// 2026-12-15, tools/assets/puzzle-covers.cjs and .py: the 65 puzzle games, each showing its own board in play on a sunburst of its own color
+for (const id of [
+  'newhigh', 'ladder', 'pickthree', 'switchgrid', 'geartrain', 'cheapestroute', 'symmetrygrid', 'mirrormaze', 'tidepools', 'roombooking', 'mapcolors', 'hailstone', 'treeheight',
+  'stacksort', 'heapswaps', 'linkup', 'towermoves', 'pancakesort', 'nimheaps', 'slidepuzzle', 'latincheck', 'roundrobin', 'codebreaker', 'magicsquare', 'mirrorrun', 'ladderclimb',
+  'chainreact', 'waterjugs', 'stablematch', 'parkinglot', 'longestclimb', 'ropeknots', 'lanternrow', 'elevatorstops', 'tilespiral', 'dominolinks', 'seatingchart', 'weighingscale', 'beadstring',
+  'tightrope', 'tugofwar', 'hatcheck', 'oddone', 'ladderrungs', 'mailboxmix', 'lowdrop', 'evenoddsplit', 'secondhigh', 'bracket', 'balancebeam', 'cyclecount', 'tangle',
+  'zigzag', 'compasspick', 'colorruns', 'orbitmatch', 'multiplierduo', 'ringecho', 'dominochain', 'exactlytwo', 'vaultkey', 'longestrun', 'doublepick', 'triplepick', 'threecolor',
+]) TABLE_COVERS[id] = `assets/tables/cover-${id}.webp`;
+
 export const tableArt = (id, boost = false) => () =>
   h('div', { 'aria-hidden': 'true', class: 'art art-table-cover art-table-cover-' + id + (boost ? ' art-boost' : '') },
     h('img', {

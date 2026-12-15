@@ -4,7 +4,7 @@
     python3 -I tools/assets/lobby-gaps.py            # a count per family, then the ids
     python3 -I tools/assets/lobby-gaps.py --ids      # only the ids, one per line
 
-A game "has a rendered cover" when js/slot-covers.js dresses its tile: a small slot's world (`WORLD_OF`), a table or card game's picture (`TABLE_COVERS`) or a
+A game "has a rendered cover" when js/slot-covers.js dresses its tile: a small slot's world (`WORLD_OF`), a table, card or puzzle game's picture (`TABLE_COVERS`) or a
 dice game's (`DICE_COVERS`) or a coin game's (`COIN_COVERS`). A Boost (`cat: 'bonus'`) wears its base game's picture, so only base games are listed. The rest draw a small generated picture
 (`lobby.artX`, `gameArt.artX`): the list shows where the next family of covers is worth making. Static text parsing, no browser, about a tenth of a second.
 
@@ -21,6 +21,8 @@ covers = open(ROOT + '/js/slot-covers.js').read()
 entries = re.findall(r"^\s*\{ id: '([^']+)', name: '([^']*)', cat: '([^']+)'(.*)\},?\s*$", main, re.M)
 worlds = set(re.findall(r"(\w+): '(?:vegas|neon|royal|saloon|cosmos|deepsea|emerald|blossom|forge)'", covers))
 tables = set(re.findall(r"^\s*(\w+): 'assets/tables/cover-", covers, re.M))
+loop = re.search(r"for \(const id of \[(.*?)\]\) TABLE_COVERS\[id\]", covers, re.S)   # the puzzle games, registered by a loop
+tables |= set(re.findall(r"'(\w+)'", loop.group(1))) if loop else set()
 dice = set(re.findall(r"'(\w+)'", re.search(r"DICE_COVERS = \[(.*?)\]", covers, re.S).group(1)))
 coins = set(re.findall(r"'(\w+)'", re.search(r"COIN_COVERS = \[(.*?)\]", covers, re.S).group(1)))
 

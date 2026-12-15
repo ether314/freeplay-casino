@@ -1,0 +1,69 @@
+// Photographs the board of each puzzle game for its lobby cover (art lane, 2026-12-15). Each game is played once with a seeded random stream (every
+// crypto.getRandomValues draw comes from one fixed generator, so a board is the same every run), then its board, the largest dark panel
+// (`[data-isle]`, which js/theme.js marks) that holds no chips and no Deal button, is photographed alone at 3x. tools/assets/puzzle-covers.py sets each on
+// a sunburst of its own. Writes <out>/<id>.png and <out>/<id>.json (the panel's size and corner radius in CSS pixels, and what was picked).
+//   node tools/assets/puzzle-covers.cjs <out dir> [--only tidepools,gear train]     (needs Playwright with Chromium; about three minutes for 65)
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.join(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
+const IDS = 'newhigh ladder pickthree switchgrid geartrain cheapestroute symmetrygrid mirrormaze tidepools roombooking mapcolors hailstone treeheight stacksort heapswaps linkup towermoves pancakesort nimheaps slidepuzzle latincheck roundrobin codebreaker magicsquare mirrorrun ladderclimb chainreact waterjugs stablematch parkinglot longestclimb ropeknots lanternrow elevatorstops tilespiral dominolinks seatingchart weighingscale beadstring tightrope tugofwar hatcheck oddone ladderrungs mailboxmix lowdrop evenoddsplit secondhigh bracket balancebeam cyclecount tangle zigzag compasspick colorruns orbitmatch multiplierduo ringecho dominochain exactlytwo vaultkey longestrun doublepick triplepick threecolor'.split(' ');
+const SEED = 17;
+const out = process.argv[2];
+const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : IDS;
+if (!out) { console.log('usage: node tools/assets/puzzle-covers.cjs <out dir> [--only a,b]'); process.exit(2); }
+fs.mkdirSync(out, { recursive: true });
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(req.url.split('?')[0]);
+  if (p === '/') p = '/index.html';
+  fs.readFile(path.join(ROOT, p), (e, b) => {
+    if (e) { res.statusCode = 404; res.end(); } else { res.setHeader('Content-Type', TYPES[path.extname(p)] || 'application/octet-stream'); res.end(b); }
+  });
+});
+server.listen(0, '127.0.0.1', async () => {
+  const port = server.address().port;
+  const browser = await chromium.launch();
+  const queue = [...only];
+  const one = async (id) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 3 });
+    await ctx.addInitScript((s) => {
+      let a = s >>> 0; // mulberry32: the same stream every time
+      const next = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0); };
+      crypto.getRandomValues = (b) => { for (let i = 0; i < b.length; i++) b[i] = next(); return b; };
+    }, SEED);
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => console.log(id, 'pageerror', String(e).slice(0, 100)));
+    await page.goto(`http://127.0.0.1:${port}/#/${id}`);
+    await page.waitForTimeout(2200);
+    await page.locator('.game button.btn-primary').first().click({ timeout: 4000 }).catch(() => console.log(id, 'no primary button'));
+    await page.waitForTimeout(4600);
+    // the picture is the board alone: no win screen, no coins in the air, no page decoration behind the rounded corners
+    await page.addStyleTag({ content: 'html, body, #app, .game, main { background: transparent !important; } body::before, body::after, #app::before, #app::after { display: none !important; }' });
+    const pick = await page.evaluate(() => {
+      for (const el of [...document.body.children]) if (!el.contains(document.querySelector('.game')) && !['SCRIPT', 'STYLE', 'LINK'].includes(el.tagName)) el.style.display = 'none';
+      const bad = '.chips, .bj-panel, .bet-line, .dice-message, .ck-pays, .bw, .hint, .game-head, .btn-primary'; // a pick game's board holds buttons (its faces, its compass points)
+      const stage = document.querySelector('.game .ck-screen'); // the pick games' oval stage (the dice, the coins, the numbered balls) is the picture; the pad of choices under it is not
+      if (stage) { stage.setAttribute('data-isle', 'stage'); stage.querySelectorAll('.dice-message').forEach((m) => { m.style.display = 'none'; }); } // its status line is text, not the picture
+      const cands = [...document.querySelectorAll('.game [data-isle]')].filter((e) => !e.matches(bad) && !e.querySelector(bad) && e.getBoundingClientRect().width > 80);
+      if (stage && !cands.includes(stage)) cands.unshift(stage);
+      if (!cands.length) return null;
+      cands.sort((a, b) => (b === stage) - (a === stage) || 0);
+      if (cands[0] !== stage) cands.sort((a, b) => b.getBoundingClientRect().width * b.getBoundingClientRect().height - a.getBoundingClientRect().width * a.getBoundingClientRect().height);
+      const el = cands[0];
+      el.setAttribute('data-cover-pick', '1');
+      const r = el.getBoundingClientRect();
+      return { cls: String(el.className).slice(0, 60), w: Math.round(r.width), h: Math.round(r.height), radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 };
+    });
+    if (!pick) { console.log(id, 'NO BOARD FOUND'); await ctx.close(); return; }
+    await page.locator('[data-cover-pick="1"]').first().screenshot({ path: path.join(out, `${id}.png`), omitBackground: true });
+    fs.writeFileSync(path.join(out, `${id}.json`), JSON.stringify(pick));
+    console.log('captured', id, JSON.stringify(pick));
+    await ctx.close();
+  };
+  await Promise.all([0, 1, 2].map(async () => { while (queue.length) await one(queue.shift()); }));
+  await browser.close();
+  server.close();
+});
