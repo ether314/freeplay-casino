@@ -23,7 +23,9 @@ export const worldArt = (world, boost = false) => () =>
 /** The dice games whose cards show a rendered cover (tools/assets/dice-covers.py: the rendered dice on a dish, a palette each); their Boosts wear the same one, a little warmer. */
 export const DICE_COVERS = ['craps', 'sicbo', 'chuckaluck', 'dice', 'twodice', 'bigdie', 'odddie', 'topdie', 'repeatroll', 'dicerace', 'diceclimb', 'dicehands', 'coupondice', 'diceduel',
   // 2026-12-15, tools/assets/dice-covers.py: the other games whose tiles draw dice
-  'sumtoten', 'sixagain', 'sixsymbols', 'sixcount', 'doubles', 'lowdice', 'smalldoubles', 'nosix', 'sevenoreleven', 'dicerun', 'fourdice', 'rollingdie', 'rundice', 'mirrordice', 'sumedge', 'gapdice', 'spreaddice', 'dicedifference', 'diceorder'];
+  'sumtoten', 'sixagain', 'sixsymbols', 'sixcount', 'doubles', 'lowdice', 'smalldoubles', 'nosix', 'sevenoreleven', 'dicerun', 'fourdice', 'rollingdie', 'rundice', 'mirrordice', 'sumedge', 'gapdice', 'spreaddice', 'dicedifference', 'diceorder',
+  // 2026-12-15: fourteen games the lobby files under cards that deal dice
+  'neighbour', 'hightotal', 'oddtotal', 'anypair', 'dicethirteen', 'samehalf', 'lowthree', 'facepick', 'twofaces', 'threefaces', 'fourfaces', 'fivefaces', 'pairingdice', 'luckypairs'];
 
 /** The coin games whose cards show rendered coins (tools/assets/casino-coin.py, composed by tools/assets/coin-covers.py: gold = heads, cyan steel = tails, a sunburst and a felt dish, a palette each). */
 export const COIN_COVERS = ['rollflip', 'coinpusher', 'coinstreak', 'headsrow', 'tripleheads', 'majoritycoins', 'doubleheads', 'mixedcoins', 'quadheads', 'pickcoin', 'headshigh', 'headsred', 'tailseven', 'coinmatch3', 'coinpattern', 'firsttail', 'cointowers'];
