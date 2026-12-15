@@ -20,3 +20,6 @@ html body .penalty .pen-keeper .kp-pic { transition: opacity 0.18s ease; }
    svg moves to the element. */
 html body .penalty .pen-ball { background: url('../assets/penalty/ball.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45)); }
 html body .penalty .pen-ball svg { display: none; }
+
+/* The pitch strip (tools/assets/pitch-backdrop.py) now draws the penalty mark itself, chalk on a worn patch where the ball rests, so the game's own 8 px white dot (css/penalty.css) is hidden. */
+html body .penalty .pen-spot { display: none; }

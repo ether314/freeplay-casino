@@ -13,6 +13,7 @@
 //   - THE BALL: the .pen-ball box paints ball.webp (200), the drawn SVG circle inside it is hidden, and the box is still a square 11% of the goal wide.
 //   - A REAL ROUND: shots are taken until the keeper has dived both ways; no page error; no sideways scroll at 320 px.
 //   - THE STADIUM: the stage paints a bg-stadium copy (200), and the strip beside the goal frame has a crowd in it (luminance spread and colored pixels), not a flat sky, and is dark enough for the net to read.
+//   - THE PITCH: the strip paints bg-pitch-400 at 1x and -720 at 2x (200, the other not fetched), the game's own spot dot is hidden because the picture draws the mark, the ball rests on that mark (50% by 21.6% of the strip), and the turf under it is lit green.
 //   - NEGATIVE: Plinko never loads the sheet or the pictures.
 const http = require('http');
 const fs = require('fs');
@@ -41,7 +42,7 @@ server.listen(0, async () => {
     page.hits = {};
     page.on('pageerror', (e) => page.errs.push(String(e).slice(0, 160)));
     page.on('response', (r) => { page.hits[r.url().replace(/^https?:\/\/[^/]+/, '')] = r.status(); });
-    if (CONTROL) await page.route(/penaltyskin\.css|assets\/penalty\/|bg-stadium-/, (r) => r.abort());
+    if (CONTROL) await page.route(/penaltyskin\.css|assets\/penalty\/|bg-stadium-|bg-pitch-/, (r) => r.abort());
     await page.goto(`http://localhost:${port}/#/${route}`);
     return page;
   }
@@ -185,6 +186,40 @@ server.listen(0, async () => {
       if (stats.sd < 8) fail(`${w}px @${dpr}x: the strip beside the goal looks flat (luminance sd ${stats.sd.toFixed(1)}, a flat sky reads 2 to 6): no crowd`);
       else ok(`${w}px @${dpr}x: the stadium beside the goal has a crowd (luminance sd ${stats.sd.toFixed(1)}, mean ${stats.mean.toFixed(0)})`);
       if (stats.mean > 110) fail(`${w}px @${dpr}x: the stadium strip is too bright (${stats.mean.toFixed(0)}): the net would not read against it`);
+      await pg.context().close();
+    }
+
+    // ---- the pitch strip: lit striped turf with chalk lines and the penalty mark under the ball (tools/assets/pitch-backdrop.py, queue item 17) ------------------------------------------
+    for (const [w, dpr, file, other] of [[390, 1, 'bg-pitch-400', 'bg-pitch-720'], [1280, 2, 'bg-pitch-720', 'bg-pitch-400']]) {
+      const pg = await open('penalty', w, dpr);
+      await pg.waitForSelector('.pen-pitch');
+      await pg.waitForTimeout(1500);
+      if (pg.hits[`/assets/${file}.webp`] !== 200) fail(`${w}px @${dpr}x: ${file}.webp did not load (${pg.hits[`/assets/${file}.webp`]})`);
+      else if (pg.hits[`/assets/${other}.webp`]) fail(`${w}px @${dpr}x: ${other}.webp was fetched as well`);
+      else ok(`${w}px @${dpr}x: the pitch paints ${file}.webp`);
+      const geo = await pg.evaluate(() => {
+        const p = document.querySelector('.pen-pitch').getBoundingClientRect();
+        const b = document.querySelector('.pen-ball').getBoundingClientRect();
+        return { spot: getComputedStyle(document.querySelector('.pen-spot')).display, x: (b.x + b.width / 2 - p.x) / p.width, y: (b.y + b.height / 2 - p.y) / p.height, px: p.x + scrollX, py: p.y + scrollY, pw: p.width, ph: p.height };
+      });
+      if (geo.spot !== 'none') fail(`${w}px @${dpr}x: the game's own spot dot is still drawn (${geo.spot})`);
+      if (Math.abs(geo.x - 0.5) > 0.02 || Math.abs(geo.y - 0.216) > 0.03) fail(`${w}px @${dpr}x: the ball rests at ${(geo.x * 100).toFixed(1)}% by ${(geo.y * 100).toFixed(1)}% of the pitch, the picture's penalty mark is at 50% by 21.6%`);
+      else ok(`${w}px @${dpr}x: the ball rests on the picture's penalty mark (${(geo.x * 100).toFixed(1)}% by ${(geo.y * 100).toFixed(1)}%)`);
+      // a patch of plain turf (left of the box lines, below the goal line): bright and striped, not the old dark slab
+      const clip = { x: geo.px + geo.pw * 0.02, y: geo.py + geo.ph * 0.45, width: geo.pw * 0.14, height: geo.ph * 0.4 };
+      const png = await pg.screenshot({ clip, fullPage: true });
+      const st = await pg.evaluate(async (b64) => {
+        const im = new Image();
+        await new Promise((res) => { im.onload = res; im.src = 'data:image/png;base64,' + b64; });
+        const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+        const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        let n = 0, sum = 0, gr = 0;
+        for (let i = 0; i < d.length; i += 4) { sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; if (d[i + 1] > d[i] * 1.3 && d[i + 1] > d[i + 2] * 1.3) gr++; n++; }
+        return { mean: sum / n, green: gr / n };
+      }, png.toString('base64'));
+      if (st.mean < 50 || st.green < 0.9) fail(`${w}px @${dpr}x: the turf reads luminance ${st.mean.toFixed(0)}, ${(st.green * 100).toFixed(0)}% green (the old dark slab read 31 to 54)`);
+      else ok(`${w}px @${dpr}x: the turf is lit and green (luminance ${st.mean.toFixed(0)}, ${(st.green * 100).toFixed(0)}% green)`);
       await pg.context().close();
     }
 
