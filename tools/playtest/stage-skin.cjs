@@ -487,8 +487,8 @@ server.listen(0, async () => {
   }
   // ---- the lobby: each dice game's card shows its rendered cover (js/slot-covers.js, tools/assets/dice-covers.py) ----
   {
-    const DICE = ['craps', 'sicbo', 'chuckaluck', 'dice', 'twodice', 'bigdie', 'odddie', 'topdie', 'repeatroll', 'dicerace', 'diceclimb', 'dicehands', 'coupondice', 'diceduel'];
     const page = await open('', 1280, 900);
+    const DICE = await page.evaluate(async () => (await import('/js/slot-covers.js')).DICE_COVERS); // every dice cover the lobby lists, not a copy of the list
     const seen = new Set();
     let n = 0;
     const ids = await page.evaluate((base) => base.flatMap((b) => [b, b + 'boost']).filter((i) => document.querySelector(`a[href="#/${i}"]`)), DICE);
@@ -508,22 +508,40 @@ server.listen(0, async () => {
     await page.close();
     ok(`lobby: ${n} dice cards (${seen.size} games and their Boosts) show a rendered cover`);
   }
+  // ---- the lobby: each coin game's card shows its rendered cover (js/slot-covers.js, tools/assets/coin-covers.py) ----
+  {
+    const page = await open('', 1280, 900);
+    const COINS = await page.evaluate(async () => (await import('/js/slot-covers.js')).COIN_COVERS);
+    const seen = new Set();
+    let n = 0;
+    for (const base of COINS) {
+      for (const id of [base, base + 'boost']) {
+        const card = page.locator(`a[href="#/${id}"]`).first();
+        if (!(await card.count())) { if (id === base) fail(`lobby: ${id} has no card`); continue; } // a game with no Boost has no second card
+        await card.scrollIntoViewIfNeeded();
+        await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"]`); const m = a && a.querySelector('.art-coin-cover img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {});
+        const r = await card.evaluate((a) => { const i = a.querySelector('.art-coin-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
+        if (!r || r.src !== `assets/coins/cover-${base}.webp`) fail(`lobby: ${id} shows ${r && r.src}, expected assets/coins/cover-${base}.webp`);
+        else if (!r.w) fail(`lobby: ${id}'s coin cover did not load`);
+        else { n++; seen.add(r.src); }
+        if (/boost$/.test(id) && r && !r.cls.includes('art-boost')) fail(`lobby: ${id} is a Boost and its art lacks art-boost`);
+      }
+    }
+    if (seen.size !== COINS.length) fail(`lobby: ${seen.size} different coin covers, expected ${COINS.length}`);
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`lobby: ${n} coin cards (${seen.size} games and their Boosts) show a rendered cover`);
+  }
   // ---- the lobby: the table and card games show the game in play (js/slot-covers.js, tools/assets/blackjack-cover.cjs, tools/assets/table-covers.cjs) ----
   {
-    const TABLE = { blackjack: 'assets/blackjack/cover-blackjack.webp', baccarat: 'assets/tables/cover-baccarat.webp', dragontiger: 'assets/tables/cover-dragontiger.webp',
-      hilo: 'assets/tables/cover-hilo.webp', threecard: 'assets/tables/cover-threecard.webp', roulette: 'assets/tables/cover-roulette.webp',
-      reddog: 'assets/tables/cover-reddog.webp', fivecard: 'assets/tables/cover-fivecard.webp', acehunt: 'assets/tables/cover-acehunt.webp',
-      samecolor: 'assets/tables/cover-samecolor.webp', suithunt: 'assets/tables/cover-suithunt.webp', letitride: 'assets/tables/cover-letitride.webp',
-      bridgehands: 'assets/tables/cover-bridgehands.webp', plinko: 'assets/tables/cover-plinko.webp', crash: 'assets/tables/cover-crash.webp',
-      mines: 'assets/tables/cover-mines.webp', keno: 'assets/tables/cover-keno.webp' };
     const SINS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust']; // the seven sin machines have no Boosts
-    for (const id of SINS) TABLE[id] = `assets/tables/cover-${id}.webp`;
     const page = await open('', 1280, 900);
+    const TABLE = await page.evaluate(async () => (await import('/js/slot-covers.js')).TABLE_COVERS); // every table and card cover the lobby lists (45 of them since 2026-12-15)
     let n = 0;
     for (const [base, want] of Object.entries(TABLE)) {
       for (const id of SINS.includes(base) ? [base] : [base, base + 'boost']) {
         const card = page.locator(`a[href="#/${id}"]`).first();
-        if (!(await card.count())) { fail(`lobby: ${id} has no card`); continue; }
+        if (!(await card.count())) { if (id === base) fail(`lobby: ${id} has no card`); continue; } // a game with no Boost has no second card
         await card.scrollIntoViewIfNeeded();
         await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"]`); const m = a && a.querySelector('.art-table-cover img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {}); // the first card with this link is the one measured below (a shelf card comes before the tile)
         const r = await card.evaluate((a) => { const i = a.querySelector('.art-table-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
