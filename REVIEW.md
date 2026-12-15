@@ -42,6 +42,7 @@ open for anyone to check later, but they no longer block work.
 
 - [ ] The title signs above the nine small slots' reels (`#/triple` and the other eight, art lane, 2026-12-14): each reads as a sign mounted on the frame, the nine look different from one another, and the sign does not crowd the reels on a real phone.
 - [ ] Blackjack's lobby card (`#/`, art lane, 2026-12-14): it shows the rendered table with cards in play and reads clearly at card size on a real phone.
+- [ ] Pachinko's new board (`#/pachinko`, art lane, 2026-12-15): drop a few balls at 390 px and at desktop width. Does the lacquered navy panel with brass rails and colored lamps feel like a pachinko cabinet, do the gold pins sit in their collars and shadows, and are the bin counts still easy to read over the new tray? A person only: judging the look in motion.
 - [ ] The table and card lobby cards (`#/`, art lane, 2026-12-14): Baccarat, Dragon Tiger, High-Low, Three Card Poker and Roulette show a dealt hand or the wheel, and read clearly at card size on a real phone.
 - [ ] The card-game lobby cards (`#/`, art lane, 2026-12-14): Red Dog, Five Card Deal, Ace Hunt, Same Color Pair, Suit Hunt and Let It Ride show a fanned hand on a felt, and read clearly at card size on a real phone.
 - [ ] High-Low's lobby card (`#/`, art lane, 2026-12-14): it shows a 10 of clubs and a 4 of diamonds fanned on a felt with a gold arrow on each side, and the two cards read clearly at card size on a real phone.
