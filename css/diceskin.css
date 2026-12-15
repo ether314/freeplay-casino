@@ -39,23 +39,28 @@ html body [data-ds='ivory'][data-dv='0'] { background-image: url('../assets/dice
 /* a die that scores or is the top one keeps the games' own highlight (an outline, or the gold glow the hand tiles had) */
 html body [data-ds].scoring { filter: drop-shadow(0 0 10px rgba(242, 199, 92, 0.95)); }
 
-/* the roll: Craps and Sic Bo mark a die `rolling` while it tumbles: the eight tumble frames play instead of the flat turn */
+/* the roll: Craps and Sic Bo mark a die `rolling` while it tumbles: the eight tumble frames play instead of the flat turn.
+   The frames cannot be played by animating `background-position`: the base rule above pins it with !important (the games' own sheets must not move a
+   die's picture), and a CSS animation never beats an important declaration, so from 2026-12-14 until 2026-12-15 a rolling die showed one frozen, wrongly
+   offset slice of the tumble sheet (two half dice side by side) instead of flipping. So the animation steps a registered number, `--ds-f`, from 0 to 7
+   (an animation is not blocked on a custom property nobody declares as important), and the important position reads it. A browser without @property
+   keeps frame 0 still, which is a whole die. */
+@property --ds-f {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
   html body [data-ds].rolling {
     background-size: 800% 100% !important;
-    animation: ds-flip 0.42s steps(1) infinite !important;
+    background-position: calc(var(--ds-f) * 100% / 7) 0 !important;
+    animation: ds-flip 0.42s steps(8, end) infinite !important;
   }
   html body [data-ds='red'].rolling { background-image: url('../assets/dice/casino-red-tumble.webp') !important; }
   html body [data-ds='ivory'].rolling { background-image: url('../assets/dice/casino-ivory-tumble.webp') !important; }
   @keyframes ds-flip {
-    0% { background-position: 0% 0; }
-    12.5% { background-position: calc(1 * 100% / 7) 0; }
-    25% { background-position: calc(2 * 100% / 7) 0; }
-    37.5% { background-position: calc(3 * 100% / 7) 0; }
-    50% { background-position: calc(4 * 100% / 7) 0; }
-    62.5% { background-position: calc(5 * 100% / 7) 0; }
-    75% { background-position: calc(6 * 100% / 7) 0; }
-    87.5%, 100% { background-position: 100% 0; }
+    from { --ds-f: 0; }
+    to { --ds-f: 8; }   /* 8 is never shown: steps(8, end) holds 0 to 7 and the iteration restarts */
   }
 }
 

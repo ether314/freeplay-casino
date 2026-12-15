@@ -79,8 +79,28 @@ html body .craps-felt { isolation: isolate; }
 html body .craps-felt::before {
   content: 'PASS LINE · 7 OR 11 WINS';
   z-index: -1;
-  top: 9px;
+  top: 4px; /* on the back wall below: the wall is 22 px tall and the label is about 14 px */
   bottom: auto;
-  color: rgba(255, 226, 138, 0.5);
+  color: #ffe28a;
   letter-spacing: 0.3em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+/* ---- Craps' back wall (2026-12-15). A real table has pyramid rubber on the far wall, where the dice are thrown; the felt had a bare edge. One 44 by 22 px
+   tile rendered in Blender (tools/assets/craps-wall.py, assets/craps/wall.webp, 1.2 KB, seamless: the scene is built wider than the tile) repeats along the top
+   of the felt, centered so both ends match, under the rail (the rail is the felt's 10 px border, so the wall starts at the padding box and follows its 22 px
+   inner corners). It is painted behind the contents and the label (z-index -2, the label is -1), with a soft shadow falling on the cloth. The label is now
+   gold on the rubber. The felt's size, padding and the dice's place are unchanged: the dice start 32 px down and the wall ends 32 px down (10 px of rail
+   plus 22 px). Only Craps and Craps Boost have a `.craps-felt`, so no other game draws it. ---- */
+html body .craps-felt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22px;
+  z-index: -2;
+  pointer-events: none;
+  border-radius: 22px 22px 0 0;
+  background: url('../assets/craps/wall.webp') 50% 0 / 44px 22px repeat-x;
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(0, 0, 0, 0.6);
 }

@@ -144,13 +144,20 @@ server.listen(0, async () => {
       const f = document.querySelector('.craps-felt');
       if (!f) return null;
       const b = getComputedStyle(f, '::before');
-      return { content: b.content, top: b.top, z: b.zIndex, iso: getComputedStyle(f).isolation, dice: document.querySelector('.craps-dice').getBoundingClientRect().top - f.getBoundingClientRect().top };
+      const wl = getComputedStyle(f, '::after');
+      const fb = f.getBoundingClientRect();
+      return { content: b.content, top: b.top, z: b.zIndex, iso: getComputedStyle(f).isolation, dice: document.querySelector('.craps-dice').getBoundingClientRect().top - fb.top,
+        wall: { img: wl.backgroundImage, h: wl.height, z: wl.zIndex, w: wl.width, pos: wl.position, border: getComputedStyle(f).borderTopWidth } };
     });
     if (!r) fail(`${route}: no .craps-felt`);
     else {
       if (!r.content.includes('PASS LINE')) fail(`${route}: the felt prints no pass line (${r.content})`);
-      if (r.top !== '9px' || r.z !== '-1' || r.iso !== 'isolate') fail(`${route}: the legend is not on the top edge behind the contents (${r.top}, z ${r.z}, ${r.iso})`);
+      if (r.top !== '4px' || r.z !== '-1' || r.iso !== 'isolate') fail(`${route}: the legend is not on the back wall behind the contents (${r.top}, z ${r.z}, ${r.iso})`);
       if (r.dice < 26) fail(`${route}: the dice start ${r.dice} px down, too near the legend`);
+      // the back wall: one rendered tile repeated along the top edge, behind the label (z -2 against -1), ending where the dice begin
+      if (!r.wall.img.includes('craps/wall.webp') || r.wall.pos !== 'absolute' || r.wall.z !== '-2') fail(`${route}: no back wall of pyramid rubber behind the legend (${r.wall.img.slice(0, 60)}, ${r.wall.pos}, z ${r.wall.z})`);
+      if (r.wall.h !== '22px') fail(`${route}: the back wall is ${r.wall.h} tall, not the 22 px that ends where the dice begin`);
+      if (parseFloat(r.wall.h) + parseFloat(r.wall.border) > r.dice) fail(`${route}: the back wall (${r.wall.h} under a ${r.wall.border} rail) runs into the dice, which start ${r.dice} px down`);
     }
     await page.close();
   }
@@ -160,7 +167,7 @@ server.listen(0, async () => {
     if (c !== 'none') fail(`baccarat's felt prints a legend (${c})`);
     await page.close();
   }
-  ok('felt: Craps prints its pass line on the top edge; Baccarat prints none');
+  ok('felt: Craps prints its pass line on a rubber back wall at the top edge; Baccarat prints none');
   if (only === 'felt') await finish(); // `--only felt`: the felt games alone, about 30 seconds
 
   // ---- slot stage ----

@@ -1,3 +1,9 @@
+## Art lane: Craps' rubber back wall, and dice that really tumble (2026-12-15)
+
+- **Craps has the pyramid-rubber back wall of a real table.** A strip of black pyramid rubber, rendered in Blender, runs along the far edge of the felt where the dice are thrown, and the "PASS LINE · 7 OR 11 WINS" label now sits on it as a gold plate. The felt, the dice and the buttons did not move.
+- **Rolling dice now flip through their tumble pictures.** Since the rendered dice arrived, a die in mid-roll on Craps and Sic Bo showed a frozen, sliced picture (two half dice side by side) instead of tumbling, because a style rule held the picture still. It now plays all eight frames. Dice at rest are unchanged.
+- The wall is a 1.2 KB picture and loads only on the two Craps screens.
+
 ## Art lane: a stray box around a rolling die (2026-12-15)
 
 - **Fixed a faint dark rectangle that showed around a die in mid-roll** on Craps, Sic Bo and the other dice games: the die's shadow was cut off in a straight line at the edge of its picture. The shadow now fades out softly, and the dice themselves are unchanged.

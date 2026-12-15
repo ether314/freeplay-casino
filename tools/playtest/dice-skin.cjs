@@ -160,6 +160,32 @@ server.listen(0, async () => {
     ok('reduced motion: no tumble frames');
   }
 
+  // ---- the roll plays the tumble frames ----
+  // From 2026-12-14 to 2026-12-15 the roll showed one frozen, wrongly offset slice of the tumble sheet (two half dice side by side): the base rule pins
+  // background-position with !important and an animation cannot beat that. The frames now come from an animated number, --ds-f, which the important
+  // position reads. A rolling die must visit at least six of the eight frames, each at an exact multiple of 1/7 of the sheet.
+  {
+    const page = await open('craps', { w: 1280, h: 900 });
+    await page.evaluate(() => {
+      window.__pos = [];
+      const d = document.querySelector('.craps-die');
+      const tick = () => {
+        if (d.classList.contains('rolling')) window.__pos.push(getComputedStyle(d).backgroundPositionX);
+        if (window.__pos.length < 200) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    await page.locator('button', { hasText: /^\s*Roll\s*$/ }).first().click();
+    await page.waitForTimeout(2500);
+    const pos = await page.evaluate(() => window.__pos);
+    const frames = new Set(pos.map((v) => Math.round(parseFloat(v) * 7 / 100 * 1000) / 1000));
+    const bad = [...frames].filter((f) => Math.abs(f - Math.round(f)) > 0.01 || f < 0 || f > 7);
+    if (frames.size < 6) fail(`a rolling die visited ${frames.size} tumble frames (${[...new Set(pos)].join(', ')}), not at least 6: the roll is not playing`);
+    if (bad.length) fail(`a rolling die rests between tumble frames at ${bad.join(', ')} (in sevenths of the sheet): it shows half of two dice`);
+    await page.close();
+    ok(`the roll plays the tumble frames (${frames.size} of 8 seen, each on a frame boundary)`);
+  }
+
   // ---- the sheets' cell borders ----
   // The soft shadow of a die in the air used to run to the cell border at a quarter of full strength, and the cell showed as a rectangle on a dark felt
   // (found on Craps, 2026-12-15). tools/assets/dice-sprites.py now fades it over 52 px; every cell's outer 6 px must be (almost) clear.
