@@ -178,6 +178,7 @@ Merge gate: the automated checks (smoke on every game, the headless touch run, t
 - [ ] Mines (and Mines Boost): the gold-framed amethyst tiles, the cut emerald, the iron bomb and the fireball read well at arm's length on a real phone, the gem pops in at once on the first pick, and the amethyst's highlight does not look like a cut wedge to you.
 - [ ] Coin Towers (and Coin Towers Boost): the rendered gold coins and the gold rail read well on a real phone, and the piles still read at a glance by height.
 - [ ] Dial Spread (and Dial Spread Boost): the brass dials, the ivory faces and the capped keys read well on a real phone, the rolling blur looks like digits going past, and the lit gold keys are easy to tell from the amber span.
+- [ ] Gem Dig (`#/dig`, art lane, 2026-12-15): the earth tiles, the dark pits and the lit blue pit with the cut diamond read well on a real phone, the diamond's pop-in feels right, and the ember pits that show the gems you missed are easy to tell from the pits you dug.
 
 ## Random Walk, Edge Walk and Two From the Bag (looked at in still frames only)
 

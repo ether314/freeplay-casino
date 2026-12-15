@@ -1,0 +1,24 @@
+/* Gem Dig: the rendered field (art lane, 2026-12-15, queue item 23). The cells were flat brown and green radial gradients with a small flat diamond sprite. Now each cell is
+   a picture of a tile of packed earth with pebbles (assets/gemdig/plates.webp: undug), a dug pit (dug and empty), the pit lit blue from below (a gem found) and the pit
+   with a dim amber ember (a gem you never found, shown at the end), and a found cell shows a rendered cut diamond (assets/gemdig/diamond.webp). Loaded on demand by
+   js/card-skin.js when a .gd-grid is on the page. Only pictures, shadows and the diamond change, never a size: the cell's border (and its gold hover and white focus ring)
+   is the game's own, the state comes from the classes js/minigames/dig.js sets (gd-empty, gd-found, gd-missed), and the original gem <img> stays in the DOM (transparent)
+   so nothing the game or its checks read is gone. The pop-in is switched off in the frame's calm mode and under the system's reduced-motion setting. */
+html body .gd-grid .gd-cell {
+  background: url('../assets/gemdig/plates.webp') 0% 0 / 400% 100% no-repeat !important;
+  background-origin: border-box;
+}
+html body .gd-grid .gd-cell.gd-empty { background-position: 33.333% 0 !important; }
+html body .gd-grid .gd-cell.gd-found { background-position: 66.667% 0 !important; box-shadow: 0 0 14px rgba(110, 190, 255, 0.75); }
+html body .gd-grid .gd-cell.gd-missed { background-position: 100% 0 !important; }
+html body .gd-grid .gd-cell.gd-found .gd-gem { opacity: 0; }
+html body .gd-grid .gd-cell.gd-found::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/gemdig/diamond.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+  animation: gdDiamondPop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes gdDiamondPop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html body .gd-grid .gd-cell.gd-found::after { animation: none; } }
