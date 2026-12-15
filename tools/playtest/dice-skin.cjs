@@ -160,6 +160,42 @@ server.listen(0, async () => {
     ok('reduced motion: no tumble frames');
   }
 
+  // ---- the sheets' cell borders ----
+  // The soft shadow of a die in the air used to run to the cell border at a quarter of full strength, and the cell showed as a rectangle on a dark felt
+  // (found on Craps, 2026-12-15). tools/assets/dice-sprites.py now fades it over 52 px; every cell's outer 6 px must be (almost) clear.
+  {
+    const page = await open('craps');
+    const res = await page.evaluate(async () => {
+      const out = [];
+      for (const [name, cols, rows] of [['casino-red-rest', 6, 3], ['casino-ivory-rest', 6, 3], ['casino-red-tumble', 8, 1], ['casino-ivory-tumble', 8, 1]]) {
+        const img = new Image();
+        img.src = `assets/dice/${name}.webp`;
+        await img.decode();
+        const c = document.createElement('canvas');
+        c.width = img.width; c.height = img.height;
+        const g = c.getContext('2d');
+        g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        const cw = img.width / cols, ch = img.height / rows;
+        let worst = 0, where = '';
+        for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+          for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+            if (Math.min(x, y, cw - 1 - x, ch - 1 - y) >= 6) continue;
+            const a = d[((r * ch + y) * img.width + k * cw + x) * 4 + 3];
+            if (a > worst) { worst = a; where = `row ${r} column ${k}`; }
+          }
+        }
+        out.push({ name, worst, where });
+      }
+      return out;
+    });
+    for (const r of res) {
+      if (r.worst > 8) fail(`${r.name}: a cell's border is ${r.worst}/255 opaque at ${r.where}, so the cell shows as a rectangle on the felt (the shadow must fade out, 8 at most)`);
+    }
+    await page.close();
+    ok('the four dice sheets: every cell border (outer 6 px) is clear, so no cell shows as a rectangle');
+  }
+
   // ---- negative ----
   {
     const page = await open('plinko');

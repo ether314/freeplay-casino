@@ -1,3 +1,8 @@
+## Art lane: a stray box around a rolling die (2026-12-15)
+
+- **Fixed a faint dark rectangle that showed around a die in mid-roll** on Craps, Sic Bo and the other dice games: the die's shadow was cut off in a straight line at the edge of its picture. The shadow now fades out softly, and the dice themselves are unchanged.
+- The four dice pictures are about 200 KB lighter in total (664 KB to 467 KB), so every dice game loads a little faster.
+
 ## Art lane: Lucky Wheel's stage (owner's goal, 2026-12-14)
 
 - **The wheel sits on lacquered walnut.** The dark purple panel behind the wheel is the same rendered walnut as Roulette's table, with a brass inlay and a soft glow around the wheel's gold rim. The pay table below has the same walnut with brass lines between its rows.

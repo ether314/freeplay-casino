@@ -9,7 +9,7 @@
 #   assets/dice/casino-<color>-tumble.webp   8 columns, one row: the die in the air, motion-blurred, for the roll
 # Every cell of a sheet is cropped with one box (the union of the die's body over all of the sheet's pictures, made square, with a margin that holds
 # the nearer part of the shadow), so a die keeps its size from one value to the next and the cell can be stretched to the element it replaces. The
-# shadow's far edge is feathered to nothing at the cell's border, so the box cuts no hard line.
+# shadow's far edge is faded to nothing at the cell's border over 52 px (the die itself is not faded), so the box cuts no hard line.
 import os
 import sys
 
@@ -20,7 +20,7 @@ OUT = os.path.join(HERE, '..', '..', 'assets', 'dice')
 CELL = 192
 
 
-def union_box(ims, margin=0.17, side=None):
+def union_box(ims, margin=0.17, side=None, drop=0.04):
     box = None
     for im in ims:
         # the die's body: the pixels that are almost opaque (the soft shadow under it is far fainter)
@@ -30,31 +30,47 @@ def union_box(ims, margin=0.17, side=None):
     x0, y0, x1, y1 = box
     body = max(x1 - x0, y1 - y0)
     side = side or int(round(body * (1 + 2 * margin)))
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + body * 0.04  # a little lower: the shadow falls below the die
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + body * drop  # a little lower: the shadow falls below the die (not for the roll: see pack)
     x0, y0 = int(round(cx - side / 2)), int(round(cy - side / 2))
     return (x0, y0, x0 + side, y0 + side)
 
 
-def feather(cell, edge=16):
-    # fade the alpha to nothing over the outer `edge` px, so a shadow that runs past the box ends softly
+def feather(cell, edge=5, reach=52):
+    # The soft shadow of a die in the air runs well past the box (frame 3 of the tumble is still a quarter opaque at the border), and a 16 px ramp
+    # cut it into a visible rectangle on a dark felt (found 2026-12-15, on Craps). So the shadow, and only the shadow, fades over `reach` px:
+    # the die's body (almost opaque pixels, grown a little and blurred) keeps its alpha, everything else is multiplied by a wide smooth window
+    # that is zero at the border. `edge` (5 px) is only a last guard for a body that would touch the border: a larger one dimmed the tip of a die that
+    # sits near the border in the roll's frame 3.
+    from PIL import ImageChops, ImageFilter
     w, h = cell.size
-    mask = Image.new('L', (w, h), 255)
-    px = mask.load()
+    a = cell.getchannel('A')
+    body = a.point(lambda v: 255 if v > 200 else 0).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(2))
+    win = Image.new('L', (w, h), 255)
+    px = win.load()
+    for y in range(h):
+        for x in range(w):
+            d = min(x, y, w - 1 - x, h - 1 - y)
+            if d < reach:
+                t = d / reach
+                px[x, y] = int(255 * t * t * (3 - 2 * t))
+    # factor = body + (1 - body) * window, so the die is untouched and the haze follows the window
+    factor = ImageChops.add(body, ImageChops.multiply(ImageChops.invert(body), win))
+    guard = Image.new('L', (w, h), 255)
+    gp = guard.load()
     for y in range(h):
         for x in range(w):
             d = min(x, y, w - 1 - x, h - 1 - y)
             if d < edge:
                 t = d / edge
-                px[x, y] = int(255 * t * t * (3 - 2 * t))
-    a = cell.getchannel('A')
-    from PIL import ImageChops
-    cell.putalpha(ImageChops.multiply(a, mask))
+                gp[x, y] = int(255 * t * t * (3 - 2 * t))
+    cell.putalpha(ImageChops.multiply(ImageChops.multiply(a, factor), guard))
     return cell
 
 
 def pack(raw, names, cols, rows, dst, side=None):
     ims = [Image.open(os.path.join(raw, n)).convert('RGBA') for n in names]
-    box = union_box(ims, side=side)
+    # the roll's box is centered on the dice, not dropped: a die in the air is bigger than a resting one, and the drop left its corner 4 px from the border
+    box = union_box(ims, side=side, drop=0 if side else 0.04)
     sheet = Image.new('RGBA', (CELL * cols, CELL * rows), (0, 0, 0, 0))
     for i, im in enumerate(ims):
         cell = feather(im.crop(box).resize((CELL, CELL), Image.LANCZOS))
