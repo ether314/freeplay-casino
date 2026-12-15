@@ -87,6 +87,7 @@ server.listen(0, async () => {
       if (!c.hidden) bad.push(`coin ${i}'s edge ring is not aria-hidden`);
       if (Math.abs(parseFloat(c.cd) - c.ow) > 1) bad.push(`coin ${i} --cd is ${c.cd} for a coin ${c.ow}px wide`);
     });
+    for (const u of ['/assets/coin-face-gold.svg', '/assets/coin-face-cyan.svg']) if (page.hits[u]) bad.push(`the old drawn face ${u} was still fetched`);
     for (const u of ['/css/coinskin.css', '/js/coin-skin.js', '/assets/coins/face-gold.webp', '/assets/coins/face-steel.webp']) if (page.hits[u] !== 200) bad.push(`${u} came back ${page.hits[u]}`);
     if (page.errs.length) bad.push('page errors: ' + page.errs.join(' | '));
     if (bad.length) fail(`${route}: ${bad.slice(0, 4).join('; ')}`); else ok(`${route}: ${coins.length} coin${coins.length > 1 ? 's' : ''}, gold front and steel back, the letters kept for screen readers`);
