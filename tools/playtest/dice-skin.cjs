@@ -6,7 +6,7 @@
 // It proves, on the real pages:
 //   - REAL ROLLS: Craps and Sic Bo (nine pips as children), Two Dice and Chuck-a-Luck (a face picture) are rolled; every die the game shows is marked
 //     (`data-ds`, `data-dv` = the value the game itself shows, `data-dr`), paints the rendered sprite (it came back 200), keeps its box size, and keeps
-//     its original content in the page (the pips, the picture) for screen readers; Craps and Sic Bo dice are the red set, the others the ivory set.
+//     its original content in the page (the pips, the picture) for screen readers; Craps and Sic Bo dice are the red set, Repeat Roll, Dice Race and Dice Climb the green set, the others the ivory set.
 //   - ROLLING DIE (`rollingdie`, `rollingdieboost`): no die before the deal; after it six roll cards, each showing the red die whose top is the digit the game prints.
 //   - EVERY FAMILY: a die of each kind the games draw (`.craps-die`, `.ck-die.has-face`, `.td-die`, `.rr-die`, `.dr-die`, `.dc-die`, `.st-die`, `.sa-die`, `.rdc-die`, `.mir-die`, `.sed-die`, `.gap-die`, `.spd-die`, `.dfd-die`, `.dor-die`, `.dhd-die`,
 //     `.cpn-die`) is put in the page the way its game does, and the skin reads its value; a die whose game then changes it (a digit, a class, a pip,
@@ -65,6 +65,10 @@ server.listen(0, async () => {
     ['sumedge', '.sed-die', 'ivory', (d) => d.face],
     ['sumtoten', '.st-die', 'ivory', (d) => (/^[1-6]$/.test(d.text) ? d.text : '0'), ['button:has-text("2 rolls")', '.chip.c500']], // these two want a prediction (and Sum to Ten a stake) before they roll
     ['sixagain', '.sa-die', 'ivory', (d) => (/^[1-6]$/.test(d.text) ? d.text : '0'), ['button:has-text("Reaches 10")']],
+    // the green set (2026-12-15)
+    ['repeatroll', '.rr-die', 'green', (d) => (/^[1-6]$/.test(d.text) ? d.text : '0'), ['.rr-pick', '.chip.c500']],   // each wants a pick and a stake before it rolls
+    ['dicerace', '.dr-die', 'green', (d) => (/^[1-6]$/.test(d.text) ? d.text : '0'), ['.dr-pick', '.chip.c500', 'button.btn-primary.big']],   // its button says "Race"
+    ['diceclimb', '.dc-die', 'green', (d) => (/^[1-6]$/.test(d.text) ? d.text : '0'), ['.dc-pick', '.chip.c500']],
   ];
   for (const [route, sel, color, expect, pick] of REAL) {
     const page = await open(route);
@@ -133,6 +137,7 @@ server.listen(0, async () => {
       td.textContent = '6'; await wait(); out.push(['td 6', dv(td) === '6']);
       const rr = add('<div class="rr-die">2</div>'); const dr = add('<div class="dr-die">5</div>'); const dc = add('<div class="dc-die">?</div>'); await wait();
       out.push(['rr 2', dv(rr) === '2']); out.push(['dr 5', dv(dr) === '5']); out.push(['dc ? ', dv(dc) === '0']);
+      out.push(['rr, dr and dc are the green set', [rr, dr, dc].every((e) => e.dataset.ds === 'green')]);
       const dhd = add('<div class="dhd-die empty"><b></b><small></small></div>'); await wait();
       out.push(['dhd empty is no value', dv(dhd) === '0' && dhd.dataset.ds === 'ivory']);
       dhd.className = 'dhd-die f3'; await wait(); out.push(['dhd f3', dv(dhd) === '3']);
@@ -214,7 +219,7 @@ server.listen(0, async () => {
     const page = await open('craps');
     const res = await page.evaluate(async () => {
       const out = [];
-      for (const [name, cols, rows] of [['casino-red-rest', 6, 3], ['casino-ivory-rest', 6, 3], ['casino-red-tumble', 8, 1], ['casino-ivory-tumble', 8, 1]]) {
+      for (const [name, cols, rows] of [['casino-red-rest', 6, 3], ['casino-ivory-rest', 6, 3], ['casino-green-rest', 6, 3], ['casino-red-tumble', 8, 1], ['casino-ivory-tumble', 8, 1], ['casino-green-tumble', 8, 1]]) {
         const img = new Image();
         img.src = `assets/dice/${name}.webp`;
         await img.decode();

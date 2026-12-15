@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 DICE = os.path.join(ROOT, 'assets', 'dice')
 W, H = 680, 416
-SHEETS = {c: Image.open(os.path.join(DICE, f'casino-{c}-rest.webp')).convert('RGBA') for c in ('ivory', 'red')}
+SHEETS = {c: Image.open(os.path.join(DICE, f'casino-{c}-rest.webp')).convert('RGBA') for c in ('ivory', 'red', 'green')}
 
 
 def rgb(h):
@@ -80,11 +80,11 @@ GAMES = {
     'odddie': ('#1f8aa6', '#031b2a', 28, '#0b4a62', '#9fe6f5', [('ivory', 3, 2, 0.5, 0.53, 214, -5)], None),
     'topdie': ('#d4552a', '#2e0a05', 28, '#7a2410', '#ffd873', [('red', 6, 0, 0.5, 0.53, 214, 4)], None),
     'repeatroll': ('#3a4fc0', '#0a0f38', 28, '#1a2470', '#e8b830',
-                   [('ivory', 2, 0, 0.36, 0.56, 168, -10), ('ivory', 2, 1, 0.64, 0.52, 168, 10)], None),
-    'dicerace': ('#3a9a3a', '#06240a', 28, '#145a1c', '#ffe070',
-                 [('ivory', 2, 1, 0.24, 0.62, 118, -8), ('ivory', 4, 2, 0.5, 0.54, 142, 4), ('red', 6, 0, 0.77, 0.46, 168, 10)], 'track'),
+                   [('green', 2, 0, 0.36, 0.56, 168, -10), ('green', 2, 1, 0.64, 0.52, 168, 10)], None),
+    'dicerace': ('#e0902c', '#2e1604', 28, '#6a3a12', '#ffe070',
+                 [('green', 2, 1, 0.24, 0.62, 118, -8), ('green', 4, 2, 0.5, 0.54, 142, 4), ('green', 6, 0, 0.77, 0.46, 168, 10)], 'track'),
     'diceclimb': ('#2a6ad0', '#05163a', 28, '#123a82', '#e8b830',
-                  [('ivory', 2, 0, 0.27, 0.64, 120, -6), ('ivory', 4, 1, 0.5, 0.54, 142, 3), ('ivory', 6, 2, 0.74, 0.43, 166, 8)], None),
+                  [('green', 2, 0, 0.27, 0.64, 120, -6), ('green', 4, 1, 0.5, 0.54, 142, 3), ('green', 6, 2, 0.74, 0.43, 166, 8)], None),
     'dicehands': ('#b0224a', '#2e0614', 28, '#601228', '#ffd873',
                   [('ivory', 3, 0, 0.18, 0.58, 112, -8), ('ivory', 3, 1, 0.34, 0.5, 118, 4), ('ivory', 3, 2, 0.5, 0.58, 122, -3),
                    ('ivory', 5, 0, 0.66, 0.5, 118, 7), ('ivory', 5, 1, 0.82, 0.58, 112, -6)], None),

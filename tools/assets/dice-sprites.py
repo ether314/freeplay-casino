@@ -2,9 +2,10 @@
 # Packs the renders of tools/assets/casino-die.py into the sprite sheets the dice skin (css/diceskin.css, js/dice-skin.js) draws from
 # (art lane, 2026-12-14, the owner's goal "use the same skills like blender or gimp to make the dice games way more hyper realistic").
 #
-#   python3 tools/assets/dice-sprites.py <raw dir>
+#   python3 tools/assets/dice-sprites.py <raw dir> [color ...]     (colors: red ivory green; none given means red and ivory; name only the one you rendered, so the others
+#                                                                  are not re-encoded)
 #
-# For each colour (red, ivory):
+# For each colour:
 #   assets/dice/casino-<color>-rest.webp     6 columns (the value up, 1 to 6) by 3 rows (three turns of the die on the felt), 192 px cells
 #   assets/dice/casino-<color>-tumble.webp   8 columns, one row: the die in the air, motion-blurred, for the roll
 # Every cell of a sheet is cropped with one box (the union of the die's body over all of the sheet's pictures, made square, with a margin that holds
@@ -67,13 +68,32 @@ def feather(cell, edge=5, reach=52):
     return cell
 
 
+def keep_clear(cell, margin=10):
+    # A die in the air can sit so near its cell's border that its own body (not the shadow, which feather() fades) is cut off by it: the green set's tumble frame 3
+    # came within 3 px (2026-12-15). A picture whose body is nearer than `margin` px to the border is shrunk about its centre until it is `margin` px in; pictures
+    # that already clear it are returned untouched (so the red and ivory sheets come out as they did), and a picture in a 192 px cell loses at most a few percent.
+    b = cell.getchannel('A').point(lambda a: 255 if a > 150 else 0).getbbox()
+    if not b:
+        return cell
+    w, h = cell.size
+    d = min(b[0], b[1], w - b[2], h - b[3])
+    if d >= margin:
+        return cell
+    half = w / 2
+    s = (half - margin) / (half - d)
+    n = max(1, int(round(w * s)))
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    out.alpha_composite(cell.resize((n, n), Image.LANCZOS), ((w - n) // 2, (h - n) // 2))
+    return out
+
+
 def pack(raw, names, cols, rows, dst, side=None):
     ims = [Image.open(os.path.join(raw, n)).convert('RGBA') for n in names]
     # the roll's box is centered on the dice, not dropped: a die in the air is bigger than a resting one, and the drop left its corner 4 px from the border
     box = union_box(ims, side=side, drop=0 if side else 0.04)
     sheet = Image.new('RGBA', (CELL * cols, CELL * rows), (0, 0, 0, 0))
     for i, im in enumerate(ims):
-        cell = feather(im.crop(box).resize((CELL, CELL), Image.LANCZOS))
+        cell = feather(keep_clear(im.crop(box).resize((CELL, CELL), Image.LANCZOS)))
         sheet.paste(cell, ((i % cols) * CELL, (i // cols) * CELL))
     sheet.save(dst, 'WEBP', quality=84, method=6, alpha_quality=90)
     return os.path.getsize(dst), box[2] - box[0]
@@ -83,7 +103,7 @@ def main():
     raw = sys.argv[1] if len(sys.argv) > 1 else 'casino-die-raw'
     os.makedirs(OUT, exist_ok=True)
     total = 0
-    for color in ('red', 'ivory'):
+    for color in (sys.argv[2:] or ['red', 'ivory']):
         # rows are the three turns, columns the values: cell (value v, turn t) sits at column v - 1, row t
         names = [f'rest-{color}-{v}-{t}.png' for t in range(3) for v in range(1, 7)]
         n, side = pack(raw, names, 6, 3, os.path.join(OUT, f'casino-{color}-rest.webp'))

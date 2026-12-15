@@ -22,6 +22,7 @@ html body [data-ds] {
 html body [data-ds] > * { opacity: 0 !important; }
 html body [data-ds='red'] { background-image: url('../assets/dice/casino-red-rest.webp') !important; }
 html body [data-ds='ivory'] { background-image: url('../assets/dice/casino-ivory-rest.webp') !important; }
+html body [data-ds='green'] { background-image: url('../assets/dice/casino-green-rest.webp') !important; }
 html body [data-ds][data-dv='1'] { --ds-v: 1; }
 html body [data-ds][data-dv='2'] { --ds-v: 2; }
 html body [data-ds][data-dv='3'] { --ds-v: 3; }
@@ -35,6 +36,7 @@ html body [data-ds][data-dr='2'] { --ds-r: 2; }
 html body [data-ds][data-dv='0'] { background-size: 800% 100% !important; background-position: calc(3 * 100% / 7) 0 !important; }
 html body [data-ds='red'][data-dv='0'] { background-image: url('../assets/dice/casino-red-tumble.webp') !important; }
 html body [data-ds='ivory'][data-dv='0'] { background-image: url('../assets/dice/casino-ivory-tumble.webp') !important; }
+html body [data-ds='green'][data-dv='0'] { background-image: url('../assets/dice/casino-green-tumble.webp') !important; }
 
 /* Sum to Ten keeps up to ten die slots on show and Six Again one between rolls; their slots that have not rolled (a "?" or a dot) were dim squares, and as dice in the air they would
    read as rolled ones, so they stay dim (2026-12-15). */

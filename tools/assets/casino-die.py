@@ -2,7 +2,7 @@
 # with paint flush to the surface, soft box lighting, and the contact shadow of a die on felt. Art lane, 2026-12-14, the owner's goal "use the same
 # skills like blender or gimp to make the dice games way more hyper realistic".
 #
-#   blender -b -P tools/assets/casino-die.py -- --out DIR [--size 384] [--samples 96] [--color red|ivory|all] [--set rest|tumble|all] [--only 3]
+#   blender -b -P tools/assets/casino-die.py -- --out DIR [--size 384] [--samples 96] [--color red|ivory|green|all] [--set rest|tumble|all] [--only 3]
 #
 # Pictures (PNG, transparent background, the shadow baked in by a shadow-catcher plane):
 #   rest-<color>-<value>-<variant>.png   the die resting on felt, <value> up, three-quarter view; <variant> is the turn of the die on the felt (0..2),
@@ -30,7 +30,7 @@ OUT = opt("--out", "/tmp/casino-die")
 SIZE = int(opt("--size", "384"))
 SAMPLES = int(opt("--samples", "48"))
 SS = int(opt("--ss", "2"))  # supersampling: render at SS times the size, then shrink: the noise averages out (no denoiser in this Blender build)
-COLORS = ["red", "ivory"] if opt("--color", "all") == "all" else [opt("--color", "all")]
+COLORS = ["red", "ivory", "green"] if opt("--color", "all") == "all" else [opt("--color", "all")]
 SETS = ["rest", "tumble"] if opt("--set", "all") == "all" else [opt("--set", "all")]
 ONLY = int(opt("--only", "0"))
 # the camera's height above the felt, in degrees: the resting die is read from its top face, so the rest set is shot steeper (58) than the tumble set (36)
@@ -79,6 +79,9 @@ def mat_die(color):
     b = m.node_tree.nodes["Principled BSDF"]
     if color == "red":
         base, sss, sss_r = (0.42, 0.004, 0.008, 1), 0.3, (1.0, 0.1, 0.08)
+    elif color == "green":
+        # a deep emerald cellulose, translucent like the red (the light goes in and comes out green), white pips: the felt-casino set (2026-12-15)
+        base, sss, sss_r = (0.003, 0.105, 0.03, 1), 0.35, (0.05, 1.0, 0.25)
     else:
         base, sss, sss_r = (0.93, 0.88, 0.74, 1), 0.45, (0.9, 0.7, 0.45)
     b.inputs["Base Color"].default_value = base
@@ -105,7 +108,7 @@ def mat_paint(color):
     m = bpy.data.materials.new("paint")
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.94, 0.93, 0.9, 1) if color == "red" else (0.02, 0.02, 0.025, 1)
+    b.inputs["Base Color"].default_value = (0.94, 0.93, 0.9, 1) if color in ("red", "green") else (0.02, 0.02, 0.025, 1)
     b.inputs["Roughness"].default_value = 0.42
     b.inputs["Specular IOR Level"].default_value = 0.3
     return m
