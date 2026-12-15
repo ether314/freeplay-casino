@@ -98,6 +98,7 @@ const steps = [
   { name: 'dice-skin', script: '../playtest/dice-skin.cjs', args: [] }, // the rendered dice (js/dice-skin.js): four real rolls, every die family, the tumble, reduced motion: about a minute, on the quick run too
   { name: 'win-cells', script: '../playtest/win-cells.cjs', args: [] }, // the small slots' winning cells (js/win-cells.js): the pay rules on seven slots, the pulse and its reduced-motion form, a control: about two minutes
   { name: 'sound-modes', script: '../playtest/sound-modes.cjs', args: [] }, // the second sound bank (js/audio-extra.js, js/sound-modes.js): world and puzzle loops, the mode director, remapped effects: about a minute
+  { name: 'animations-live', script: '../playtest/animations-live.cjs', args: [] }, // every running animation of 16 skinned routes (the small slots, Gumdrop Falls, the felt games, Keno, Roulette, Lucky Wheel, Blackjack, and Craps and Sic Bo mid-roll) really moves what it animates: about 35 seconds
   { name: 'weight', script: 'weight.cjs', args: ['--wait=3500', WEIGHT_BUDGET, ...WEIGHT_ROUTES] },
   // the lobby on a 3x phone loads the 3x copies (the sprites at 384 px, the velvet at 1024 px for 2.5x and up): 1,849 KB on 2026-11-24, so the limit is about 10% above that (art lane)
   { name: 'weight-3x', script: 'weight.cjs', args: ['--dpr=3', '--wait=3500', '--budget=-:1180', '-'] },
