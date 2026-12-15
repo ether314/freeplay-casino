@@ -1,3 +1,7 @@
+## Art lane: Pachinko balls and Marble Race marbles are lit spheres (2026-12-15)
+- Pachinko's balls and Marble Race's marbles were flat colored discs with a simple gradient. Each now carries a rendered sphere's light over its own color: a window highlight, a horizon reflection and a shaded lower edge on Pachinko's chrome balls, and twisted glass ribbons on the marbles. Hues, sizes, physics and results are unchanged.
+- `tools/assets/ball-sprites.py` and `ball-sprites-finish.py` make two small sheets (`assets/balls/`, 1.4 and 2.9 KB); `js/ball-sprite.js` draws them over the ball with a canvas overlay blend, and the games keep their old gradient until the sheet loads. Two small edits in `js/games/pachinko.js` and `js/games/marbles.js` (logged in `docs/lanes/cross-lane.md`). `tools/playtest/ball-skin.cjs` reads back the painted pixels and is a step in `tools/assets/check-all.cjs`.
+
 ## Art lane: Stack Tower gets enamel slabs (2026-12-15)
 - Stack Tower's slabs were flat colored boxes. They are now glossy enamel slabs (pink, cyan and gold, as before) with a bright top edge and a brass inlay stripe, rendered in Blender. They are cut at the same sizes as before, down to a sliver, and a perfect drop keeps its gold glow.
 - `tools/assets/stack-slab.py` and `stack-slab-finish.py` make three pictures of about 1 KB each (`assets/stack/`). `css/stackskin.css` loads only with the game. `tools/playtest/stack-skin.cjs` plays a timed round and is a step in `tools/assets/check-all.cjs`.
