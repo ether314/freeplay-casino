@@ -2,7 +2,7 @@
 # bright cyan steel (tails, "T"), the two coins the coin games draw (css/bonus.css `.coin-face`, assets/coin-face-gold.svg and coin-face-cyan.svg). Art lane, 2026-12-15,
 # the owner's goal "use the same skills like blender or gimp" and "make the table games hyper realistic", applied to the coin games' lobby covers.
 #
-#   blender -b -P tools/assets/casino-coin.py -- --out DIR [--size 384] [--samples 64] [--kind gold|steel|all] [--pose flat|tilt|edge|stack|all] [--only 1]
+#   blender -b -P tools/assets/casino-coin.py -- --out DIR [--size 384] [--samples 64] [--kind gold|steel|all] [--pose flat|tilt|edge|stack|face|all] [--only 1]
 #
 # Pictures (PNG, transparent background, the shadow baked in by a shadow-catcher plane): <pose>-<kind>.png
 #   flat   the coin lying face up on felt, read from 52 degrees above it;
@@ -243,7 +243,19 @@ def main():
             coin.rotation_euler = Euler((0, 0, 0))
             coin.location = (0, 0, 0)
             coin.hide_render = False
-            if pose == "flat":
+            cam = bpy.context.scene.camera
+            cam.data.type = "PERSP"
+            bpy.data.objects["catcher"].hide_render = False
+            if pose == "face":
+                # straight on and flat, no shadow: the picture the game's own coins wear (css/coinskin.css, assets/coins/face-<kind>.webp)
+                bpy.data.objects["catcher"].hide_render = True
+                cam.data.type = "ORTHO"
+                cam.data.ortho_scale = 2 * R * 1.03
+                coin.rotation_euler = Euler((0, 0, 0))   # the letter stands upright
+                coin.location = (0, 0, H / 2)
+                cam.location = (0, 0, 12.0)
+                cam.rotation_euler = Euler((0, 0, 0))
+            elif pose == "flat":
                 coin.rotation_euler = Euler((0, 0, math.radians(-14)))
                 coin.location = (0, 0, H / 2)
                 aim(52, dist=9.0)

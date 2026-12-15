@@ -1,0 +1,17 @@
+/* The in-game coins, rendered (art lane, 2026-12-15). Every coin game that draws a .coin3d (Coin Flip, Triple Heads, Quad Heads, Heads High, and the
+   rest) gets two graded Blender renders in place of the drawn SVG faces of css/scene.css: the gold face with its engraved H and the teal-steel face
+   with its engraved T (tools/assets/casino-coin.py --pose face, tools/assets/coin-faces.py). The games' own "H" and "T" stay in the page, invisible,
+   for screen readers; the flip (rotateX on .coin3d, backface-visibility on the faces) is the games' own and is not touched. The sheet loads once,
+   when the first .coin3d is drawn (js/card-skin.js). `html body` puts these rules above scene.css and above app.css's !important font sizes. */
+html body .coin3d .coin-face {
+  background: url('../assets/coins/face-gold.webp') center / 100% 100% no-repeat !important;
+  border: 0 !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.42), 0 0 20px rgba(247, 201, 72, 0.28) !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+html body .coin3d .coin-face.back {
+  background-image: url('../assets/coins/face-steel.webp') !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.42), 0 0 20px rgba(123, 232, 255, 0.28) !important;
+}
