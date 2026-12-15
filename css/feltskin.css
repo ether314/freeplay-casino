@@ -85,6 +85,25 @@ html body .craps-felt::before {
   letter-spacing: 0.3em;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
 }
+/* ---- Three Card Poker's printed rule (2026-12-15). Of the four felts that printed nothing, this is the only one with room: measured at 320, 390 and 1280 px, its
+   felt has 39 to 51 px free below the status line (Baccarat 8 to 18, Dragon Tiger and Sic Bo 18; their tops carry the PLAYER, DRAGON or dice). The shared label slot
+   prints along the bottom edge, 6 px up, which leaves 10 px or more clear of the status line at every width. It says only what holds on the base game and the Boost
+   alike (both notes: "The dealer needs Queen high or better"), is painted behind the contents (z-index -1 in the felt's own stacking context) and is decoration. ---- */
+html body .tcp-felt { isolation: isolate; }
+html body .tcp-felt::before {
+  content: 'DEALER NEEDS QUEEN HIGH';
+  z-index: -1;
+  bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 226, 138, 0.62);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+/* After a deal the game writes its suggestion ("Suggested: play, Queen-6-4 or better") in the felt's last line, 12 px above the bottom edge, where the legend sits: the legend steps
+   aside while that line has text (found by tools/playtest/stage-skin.cjs after a deal: they overlapped by 10 px at 390 px). A browser without :has() prints no legend at all. */
+html body .tcp-felt:has(.tcp-hint:not(:empty))::before { content: none; }
+@supports not selector(:has(a)) { html body .tcp-felt::before { content: none; } }
 /* ---- Craps' back wall (2026-12-15). A real table has pyramid rubber on the far wall, where the dice are thrown; the felt had a bare edge. One 44 by 22 px
    tile rendered in Blender (tools/assets/craps-wall.py, assets/craps/wall.webp, 1.2 KB, seamless: the scene is built wider than the tile) repeats along the top
    of the felt, centered so both ends match, under the rail (the rail is the felt's 10 px border, so the wall starts at the padding box and follows its 22 px

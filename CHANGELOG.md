@@ -1,3 +1,8 @@
+## Art lane: Three Card Poker's printed rule (2026-12-15)
+- The Three Card Poker felt (and its Boost) now prints "DEALER NEEDS QUEEN HIGH" in faint gold along its bottom edge, true on both. It steps aside while the game's "Suggested: play, Queen-6-4 or better" line shows after a deal, and a browser without `:has()` prints none.
+- Baccarat, Dragon Tiger and Sic Bo print no legend: measured at 320, 390 and 1280 px they have 8 to 18 px free at the bottom edge, and their tops carry the PLAYER, DRAGON and TIGER labels or the dice.
+- `tools/playtest/stage-skin.cjs --only felt` checks the legend at three widths on both routes, its 8 px clearance, its step-aside after a deal, and that the other three print none; it reports 13 failures with the rule removed.
+
 ## Art lane: the lobby banner's button on a 320 px phone (2026-12-15)
 - On a 320 px phone the greeting slide's "Browse the games" button ran 44 px past its padding and sat under the banner's prev and next buttons, so a tap on its left half turned the slide instead. The eyebrow ("FREE TO PLAY · JUST FOR FUN") also wrapped to two lines. At 360 px and narrower the banner now has a shorter picture row and a one-line eyebrow (`css/theme.css`).
 - New check `tools/playtest/banner.cjs` (in `check-all.cjs`): five slides at seven widths with nothing cut, 44 px controls, covers loaded, and the banner moves on its own, rests under the pointer and when paused, and never moves with reduced motion. It fails 93 times when a 6 rem title is planted.

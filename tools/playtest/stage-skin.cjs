@@ -9,7 +9,8 @@
 // It proves, on the real pages:
 //   - FELT: each table game (`.felt`) and each card game that draws a `.hl-row` loads css/feltskin.css, and its felt paints the fiber tile
 //     (assets/felt-fibers.webp came back 200) under the gold piping; a `.hl-row` inside a `.felt` is left to the felt.
-//   - CRAPS LEGEND: the Craps and Craps Boost felts print "PASS LINE · 7 OR 11 WINS" on the top edge, behind the contents (the roll log lands on the bottom edge); Baccarat prints none.
+//   - CRAPS LEGEND: the Craps and Craps Boost felts print "PASS LINE · 7 OR 11 WINS" on the top edge, behind the contents (the roll log lands on the bottom edge); Baccarat, Dragon Tiger and Sic Bo print none (no room: measured).
+//   - THREE CARD POKER LEGEND: its felt (base and Boost, 320, 390 and 1280 px, and after a deal) prints "DEALER NEEDS QUEEN HIGH" along the bottom edge, behind the contents, 8 px or more clear of the lowest thing on the felt.
 //   - SLOT STAGE: each of the nine small slots (and a Boost) loads css/slotskin.css and css/slotwin.css and wears its own theme (`--sk-theme`: vegas,
 //     neon, royal, saloon, cosmos, deepsea, emerald, blossom, forge). Its reel box paints a backdrop and a frame of its own, its cells have a plate
 //     of their own, it is NOT the Gumdrop candy backdrop, and the nine are pairwise different (backdrop, frame, light effect, cell, status pill).
@@ -161,13 +162,53 @@ server.listen(0, async () => {
     }
     await page.close();
   }
-  {
-    const page = await open('baccarat');
-    const c = await page.evaluate(() => getComputedStyle(document.querySelector('.bac-felt') || document.querySelector('.felt'), '::before').content);
-    if (c !== 'none') fail(`baccarat's felt prints a legend (${c})`);
+  for (const route of ['baccarat', 'baccaratboost', 'dragontiger', 'sicbo']) { // measured 2026-12-15: no room for a legend (8 to 18 px free at the bottom edge, labels or dice along the top)
+    const page = await open(route);
+    const c = await page.evaluate(() => getComputedStyle(document.querySelector('.felt'), '::before').content);
+    if (c !== 'none') fail(`${route}'s felt prints a legend (${c})`);
     await page.close();
   }
-  ok('felt: Craps prints its pass line on a rubber back wall at the top edge; Baccarat prints none');
+  // Three Card Poker prints "DEALER NEEDS QUEEN HIGH" along the bottom edge, behind the contents, with 8 px or more clear of the lowest thing the felt holds, on the base
+  // game and the Boost, at three widths, and again after a deal (the cards and the hand names change what is lowest).
+  const tcpClear = (page) => page.evaluate(() => {
+    const f = document.querySelector('.tcp-felt');
+    if (!f) return null;
+    const cs = getComputedStyle(f), b = getComputedStyle(f, '::before');
+    const fr = f.getBoundingClientRect();
+    const zoom = parseFloat(getComputedStyle(f).zoom) || 1;
+    const lowest = Math.max(...[...f.querySelectorAll('*')].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(k).visibility !== 'hidden'; }).map((k) => k.getBoundingClientRect().bottom));
+    // the legend's box: its bottom is `bottom` px above the padding box's bottom; its height is one line
+    const legendBottom = fr.bottom - parseFloat(cs.borderBottomWidth) * zoom - parseFloat(b.bottom) * zoom;
+    const legendTop = legendBottom - parseFloat(b.lineHeight === 'normal' ? parseFloat(b.fontSize) * 1.5 : b.lineHeight) * zoom;
+    return { content: b.content, z: b.zIndex, iso: cs.isolation, clear: Math.round((legendTop - lowest) * 10) / 10, w: Math.round(fr.width), over: f.scrollWidth - f.clientWidth, legendW: null };
+  });
+  for (const route of ['threecard', 'threecardboost']) {
+    for (const w of [320, 390, 1280]) {
+      const page = await open(route, w, w < 600 ? 844 : 900);
+      const r = await tcpClear(page);
+      if (!r) fail(`${route} at ${w}: no .tcp-felt`);
+      else {
+        if (!r.content.includes('DEALER NEEDS QUEEN HIGH')) fail(`${route} at ${w}: the felt prints no legend (${r.content})`);
+        if (r.z !== '-1' || r.iso !== 'isolate') fail(`${route} at ${w}: the legend is not behind the contents (z ${r.z}, ${r.iso})`);
+        if (r.clear < 8) fail(`${route} at ${w}: the legend is ${r.clear} px from the lowest thing on the felt (needs 8)`);
+        if (r.over > 0) fail(`${route} at ${w}: the felt scrolls sideways by ${r.over}px`);
+      }
+      if (w === 390) {
+        await page.getByRole('button', { name: 'Deal', exact: true }).click();
+        await page.waitForTimeout(2600);
+        const d = await tcpClear(page);
+        const hint = await page.evaluate(() => (document.querySelector('.tcp-hint')?.textContent || '').trim());
+        if (!d) fail(`${route}: no felt after the deal`);
+        else if (hint && d.content !== 'none') fail(`${route} after a deal: the legend still prints under the suggestion "${hint.slice(0, 30)}"`);
+        else if (!hint && d.clear < 8) fail(`${route} after a deal with no suggestion: the legend is ${d.clear} px from the lowest thing on the felt (needs 8)`);
+        else if (!hint) { /* nothing under it, and it clears */ }
+        else ok(`${route}: the legend steps aside for the suggestion line`);
+      }
+      if (page.errs.length) fail(`${route} at ${w}: page error ${page.errs[0]}`);
+      await page.close();
+    }
+  }
+  ok('felt: Craps prints its pass line on a rubber back wall at the top edge; Three Card Poker prints its dealer rule at the bottom with 8 px clear; Baccarat, Dragon Tiger and Sic Bo print none');
   if (only === 'felt') await finish(); // `--only felt`: the felt games alone, about 30 seconds
 
   // ---- slot stage ----
