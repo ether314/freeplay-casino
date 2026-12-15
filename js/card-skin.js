@@ -32,6 +32,7 @@ const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
 // Dice are dressed by a script of their own (js/dice-skin.js), started once when the first die is drawn.
 const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top, .st-die, .sa-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die';
 let diceStarted = false;
+let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
 const WIN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels'; // the small slots whose winning cells are marked (js/win-cells.js)
 let winStarted = false;
 const SYM_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board'; // the small slots' reels, whose symbols are modeled per world (js/sym-skin.js)
@@ -109,6 +110,10 @@ function scan(root) {
   if (!diceStarted && (root.matches(DICE_SEL) || root.querySelector(DICE_SEL))) {
     diceStarted = true;
     import('./dice-skin.js').then((m) => m.startDiceSkin());
+  }
+  if (!coinStarted && (root.matches('.coin3d') || root.querySelector('.coin3d'))) {
+    coinStarted = true;
+    import('./coin-skin.js').then((m) => m.startCoinSkin());
   }
   if (!winStarted && (root.matches(WIN_SEL) || root.querySelector(WIN_SEL))) {
     winStarted = true;
