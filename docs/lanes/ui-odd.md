@@ -9475,7 +9475,19 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2, Roulette's 0 cell after a 400 px scroll: at 360 by 800 the cell moves from 773 to 373 px (roulette and rouletteboost); at 375 by 667 from 534 to 134 px (roulette) and 517 to 117 px (rouletteboost). On all four routes the element at the cell's centre is the 0 button. Reachable by scroll on both bars.
 - Item 3, full 768 by 1024 run: 489 routes, the same 8 Dial Window pairs (exit 1). Added the 768x1024 key (known 8, 0 pairs).
 
-## Queue for set 1658 (set 1657 done; items 1 to 3 next)
+## Set 1658 items 1 and 2 (landscape and wide bars, 2026-12-16)
+- 1366 by 1024 (full run, final tree): 489 routes, 8 known (Dial Window corners), 0 pairs, exit 0.
+- 1280 by 800 (full run): 8 pairs, all Dial Window corners; key added (set 1658 commit 265740653): 0 pairs.
+- 844 by 390 (full run): 8 pairs, all Dial Window corners; key added: 0 pairs on the two dial routes.
+- 667 by 375 (full run): 30 pairs: Dial Window corners 8, Keno and Keno Boost Add row 4, Roulette and Roulette Boost bet rows and Spin 18. Keys added with a reason; the six checked routes now show 0 pairs (32 known). The full 667 run is not repeated yet: queued as set 1659 item 1.
+- Tool defect found while adding the 667 keys: the block had `roulette` and `keno` twice, so the later list silently replaced the earlier one. Merged; a scan of every key block finds no other duplicates.
+
+## Queue for set 1659 (set 1658 done; items 1 to 3 next)
+1. Full 667 by 375 and 844 by 390 runs on the final tree (background, one wait): expect 0 pairs with the keys added in set 1658. Check: the counts recorded; any new family named.
+2. Tap census at 667 by 375 for the families the landscape keys accept (roulette, keno, Dial Window): tap-size on the routes, small targets counted against the set 1641 threshold (about 40 per family). Check: counts recorded; a decided limit or a zoom trial named.
+3. Shared tool: a duplicate-key guard in tools/ui/overlap-check.cjs that exits 1 when a key block repeats a route name (the defect found in set 1658). Check: the guard passes on the current tree and fails on a planted duplicate (a control run), with the full run unchanged.
+
+## Queue for set 1658 (done)
 1. A short-bar check at 1366 by 1024 and 1280 by 800 (the landscape tablets): a full overlap run on each (background, one wait for both). Check: the counts recorded; any family not in a key named, fixed or accepted with its reason.
 2. The landscape phone bars 844 by 390 and 667 by 375: a full overlap run with the existing key set. Check: counts recorded against 0 expected for families not already known.
 3. A repeat of the 320 by 640 full run after this section (the last full run was before the 375 and 412 keys changed), to confirm the 0-pair state on the final tree. Check: 0 pairs, known count recorded.

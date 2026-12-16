@@ -78,6 +78,11 @@ const KNOWN_OVERLAPS = {
     dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
   },
+  '844x390': {
+    // set 1658: the Dial Window corner pairs at 844 by 390 (the same 250 px ring as every bar, not a new limit).
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+  },
   '1024x768': {
     // set 1657: the Dial Window corner pairs (the same 250 px ring as every bar, not a new limit).
     dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
@@ -98,13 +103,18 @@ const KNOWN_OVERLAPS = {
   '667x375': {
     mines: ['Cell 6 | Add ₿10.00', 'Cell 7 | Add ₿10.00', 'Cell 8 | Add ₿10.00', 'Cell 9 | Add ₿50.00', 'Cell 10 | Add ₿50.00', 'Cell 11 | Add ₿10.00', 'Cell 12 | Add ₿10.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Double bet', 'Cell 16 | Clear', 'Cell 17 | Clear', 'Cell 18 | Clear', 'Cell 19 | Clear', 'Cell 20 | Start', 'Cell 21 | Double bet', 'Cell 21 | Clear', 'Cell 22 | Clear', 'Cell 23 | Clear', 'Cell 24 | Clear', 'Cell 25 | Start'],
     minesboost: ['Cell 6 | Add ₿10.00', 'Cell 7 | Add ₿10.00', 'Cell 8 | Add ₿10.00', 'Cell 9 | Add ₿50.00', 'Cell 10 | Add ₿50.00', 'Cell 11 | Add ₿10.00', 'Cell 12 | Add ₿10.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Double bet', 'Cell 16 | Clear', 'Cell 17 | Clear', 'Cell 18 | Clear', 'Cell 19 | Clear', 'Cell 20 | Start', 'Cell 21 | Double bet', 'Cell 21 | Clear', 'Cell 22 | Clear', 'Cell 23 | Clear', 'Cell 24 | Clear', 'Cell 25 | Start'],
-    keno: ['25 | Halve bet', '26 | Double bet', '27 | Play', '28 | Play', '29 | Play', '35 | Halve bet', '36 | Double bet', '37 | Play', '38 | Play', '39 | Play'],
-    kenoboost: ['25 | Halve bet', '26 | Double bet', '27 | Play', '28 | Play', '29 | Play', '35 | Halve bet', '36 | Double bet', '37 | Play', '38 | Play', '39 | Play'],
+    keno: ['25 | Halve bet', '26 | Double bet', '27 | Play', '28 | Play', '29 | Play', '35 | Halve bet', '36 | Double bet', '37 | Play', '38 | Play', '39 | Play', 'Add ₿10.00 | Halve bet', 'Add ₿50.00 | Double bet'],
+    kenoboost: ['25 | Halve bet', '26 | Double bet', '27 | Play', '28 | Play', '29 | Play', '35 | Halve bet', '36 | Double bet', '37 | Play', '38 | Play', '39 | Play', 'Add ₿10.00 | Halve bet', 'Add ₿50.00 | Double bet'],
     pickthree: ['Number 1 | Add ₿1.00', 'Number 2 | Add ₿1.00', 'Number 2 | Add ₿5.00', 'Number 2 | Halve bet', 'Number 2 | Double bet', 'Number 3 | Add ₿5.00', 'Number 3 | Add ₿10.00', 'Number 3 | Double bet', 'Number 3 | Clear', 'Number 4 | Add ₿10.00', 'Number 4 | Add ₿50.00', 'Number 4 | Clear', 'Number 5 | Add ₿50.00', 'Number 5 | Draw', 'Number 10 | Draw'],
     pickthreeboost: ['Number 1 | Add ₿1.00', 'Number 2 | Add ₿1.00', 'Number 2 | Add ₿5.00', 'Number 2 | Halve bet', 'Number 2 | Double bet', 'Number 3 | Add ₿5.00', 'Number 3 | Add ₿10.00', 'Number 3 | Double bet', 'Number 3 | Clear', 'Number 4 | Add ₿10.00', 'Number 4 | Add ₿50.00', 'Number 4 | Clear', 'Number 5 | Add ₿50.00', 'Number 5 | Draw', 'Number 10 | Draw'],
     sicbo: ['Big 11–17 | Add ₿1.00', 'Big 11–17 | Add ₿5.00', 'Big 11–17 | Halve bet', 'Big 11–17 | Double bet', '1 | Add ₿10.00', '1 | Add ₿50.00', '1 | Double bet', '1 | Clear', '1 | Roll', '2 | Roll', '4 | Halve bet', '4 | Double bet', '5 | Double bet', '5 | Clear', '5 | Roll', '6 | Roll'],
     sicboboost: ['Big 11–17 | Add ₿1.00', 'Big 11–17 | Add ₿5.00', 'Big 11–17 | Halve bet', 'Big 11–17 | Double bet', '1 | Add ₿10.00', '1 | Add ₿50.00', '1 | Double bet', '1 | Clear', '1 | Roll', '2 | Roll', '4 | Halve bet', '4 | Double bet', '5 | Double bet', '5 | Clear', '5 | Roll', '6 | Roll'],
-    roulette: ['Bet on 33, black | Spin', 'Bet on 36, red | Spin'],
+    roulette: ['Bet on 33, black | Spin', 'Bet on 36, red | Spin', 'Bet on 33, black | Spin', 'Bet on 36, red | Spin', 'Bet on 15, black | Undo', 'Bet on 18, red | Undo', 'Bet on 18, red | Clear', 'Bet on 21, red | Clear', 'Bet on 24, black | Clear', 'Bet on 24, black | Repeat last', 'Bet on 27, red | Repeat last', 'Bet on 30, red | Repeat last'],
+    // set 1658: the landscape-phone dock families at 667 by 375 (measured on the final tree). Roulette's bet rows and Keno's Add row sit under the
+    // sticky dock (the same families as the 320 and 375 portrait keys); the Dial Window corners are the same ring as every bar.
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    rouletteboost: ['Bet on 15, black | Undo', 'Bet on 18, red | Undo', 'Bet on 18, red | Clear', 'Bet on 21, red | Clear', 'Bet on 24, black | Clear', 'Bet on 24, black | Repeat last', 'Bet on 27, red | Repeat last', 'Bet on 30, red | Repeat last', 'Bet on 33, black | Spin', 'Bet on 36, red | Spin', 'Bet on 33, black | Spin', 'Bet on 36, red | Spin'],
   },
   // set 1683: at 568 by 320 the Pack Rip set row (one row, 44 px chips, top of the stage) sits 5 px into the pack's Rip button box, under the centre chips; the chips are on top (z-index 4) and the button's visible area is the card.
   '568x320': {
