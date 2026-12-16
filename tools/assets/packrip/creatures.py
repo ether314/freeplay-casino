@@ -433,6 +433,25 @@ def sail_mesh(name, center, w, thick, sail, mast, rot=None):
     return [cloth, stick, bar]
 
 
+TULIP_CUP = [(-0.26, -0.6), (-0.46, -0.1), (-0.62, 0.5), (-0.3, 0.3), (0.0, 0.95), (0.3, 0.3), (0.62, 0.5), (0.46, -0.1), (0.26, -0.6)]
+TULIP_MID = [(-0.07, -0.42), (-0.1, 0.1), (0.0, 0.72), (0.1, 0.1), (0.07, -0.42)]
+
+
+def tulip_mesh(name, center, w, thick, petal, light, stem, rot=None):
+    """Round 78 (Millstead): a tulip, a three-point cup in `petal` with a thin pale stripe down the middle petal in `light` standing proud of it, on a thin stem with a leaf in `stem`; `w` tall in all, centered on `center`. Returns four objects."""
+    off = Vector((0, -thick * 1.4, 0))
+    if rot is not None:
+        off = rot @ off
+    k = w * 0.5
+    stalk = [(-0.06, -1.05), (0.06, -1.05), (0.06, -0.4), (-0.06, -0.4)]
+    leaf = [(0.05, -0.95), (0.42, -0.45), (0.05, -0.62)]
+    st = flat_poly_mesh(name + "s", [(x * k, z * k) for x, z in stalk], thick, center - off, stem, rot)
+    lf = flat_poly_mesh(name + "l", [(x * k, z * k) for x, z in leaf], thick, center - off, stem, rot)
+    cup = flat_poly_mesh(name, [(x * k, z * k) for x, z in TULIP_CUP], thick, center, petal, rot)
+    mid = flat_poly_mesh(name + "i", [(x * k, z * k) for x, z in TULIP_MID], thick, center + off, light, rot)
+    return [st, lf, cup, mid]
+
+
 HEX_PTS = [(0.0, -1.0), (0.866, -0.5), (0.866, 0.5), (0.0, 1.0), (-0.866, 0.5), (-0.866, -0.5)]
 
 
@@ -862,6 +881,17 @@ class Build:
                 if mid > 0.4:  # a smaller jib above the middle sail, in coral
                     for ob in sail_mesh("csl2", Vector((x * 1.15, y - 0.03, zt + 0.04 + ww * 0.5 + 0.42)), ww * 0.55, 0.016, sy, sk, rot=rot_euler(0, 0.1, 0)):
                         self.add(ob)
+        elif kind == "tulip":  # a leaf-green band and five tulips: red in the middle, pink beside it, yellow outside; the three tallest carry a smaller one on top
+            tr, ty, tp, tg, tc = self.trim_mats("tulip")
+            band(tg)
+            cols = [ty, tp, tr, tp, ty]
+            for i, x, y, h_, mid in tips:
+                ww = 0.78 + 0.24 * mid
+                for ob in tulip_mesh("ctu", Vector((x, y - 0.03, zt + 0.04 + ww * 0.5)), ww, 0.016, cols[i], tc, tg, rot=rot_euler(0, (i - 2) * 0.16, 0)):
+                    self.add(ob)
+                if mid > 0.4:  # a smaller tulip above the first, in the next color along
+                    for ob in tulip_mesh("ctu2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.5 + 0.38)), ww * 0.6, 0.016, cols[(i + 1) % 5], tc, tg, rot=rot_euler(0, (i - 2) * 0.16 + 0.2, 0)):
+                        self.add(ob)
         elif kind == "quill":  # an ink-dark band and five feather quills: pale gold in the middle, burgundy beside it, ink blue outside
             qg, qb, qi, qk = self.trim_mats("quill")
             band(qk)
@@ -975,6 +1005,8 @@ class Build:
             "comb": (principled("cba", hsl(38, 0.95, 0.52), rough=0.12, coat=1.0, trans=0.15, emit=hsl(38, 1.0, 0.5), estr=0.9), principled("cbl", hsl(268, 0.55, 0.6), rough=0.4, coat=0.5, emit=hsl(268, 0.7, 0.45), estr=0.4), principled("cbw", hsl(48, 0.5, 0.84), rough=0.5, coat=0.3, emit=hsl(48, 0.6, 0.7), estr=0.3), principled("cbb", hsl(28, 0.65, 0.24), rough=0.35, coat=0.5)),
             # round 74 (Sailhaven): cream sailcloth, coral red, sun yellow, and a dark wet-wood band and masts
             "sail": (principled("sls", hsl(44, 0.35, 0.9), rough=0.8, emit=hsl(44, 0.4, 0.8), estr=0.35), principled("slr", hsl(8, 0.8, 0.52), rough=0.75, emit=hsl(8, 0.9, 0.44), estr=0.4), principled("sly", hsl(46, 0.92, 0.6), rough=0.75, emit=hsl(46, 0.95, 0.52), estr=0.42), principled("slk", hsl(24, 0.45, 0.16), rough=0.5, coat=0.3)),
+            # round 78 (Millstead): tulip red, spring yellow, pink and cream petals, and leaf green for the band and stems
+            "tulip": (principled("tlr", hsl(354, 0.8, 0.5), rough=0.4, coat=0.5, emit=hsl(354, 0.9, 0.4), estr=0.4), principled("tly", hsl(48, 0.95, 0.58), rough=0.4, coat=0.5, emit=hsl(48, 0.95, 0.5), estr=0.42), principled("tlp", hsl(326, 0.7, 0.65), rough=0.4, coat=0.5, emit=hsl(326, 0.8, 0.52), estr=0.42), principled("tlg", hsl(116, 0.5, 0.32), rough=0.5, coat=0.3, emit=hsl(116, 0.6, 0.24), estr=0.3), principled("tlc", hsl(50, 0.6, 0.92), rough=0.4, coat=0.4, emit=hsl(50, 0.7, 0.82), estr=0.4)),
             "quill": (principled("qug", hsl(44, 0.7, 0.72), rough=0.35, coat=0.5, emit=hsl(44, 0.8, 0.55), estr=0.45), principled("qub", hsl(346, 0.7, 0.3), rough=0.35, coat=0.5, emit=hsl(346, 0.8, 0.28), estr=0.35), principled("qui", hsl(226, 0.65, 0.34), rough=0.35, coat=0.5, emit=hsl(226, 0.8, 0.3), estr=0.4), principled("quk", hsl(250, 0.2, 0.1), rough=0.25, metal=0.4, coat=0.8)),
             # round 56 (Rainshrine): jade, pale green and lacquer red bamboo leaves, and an ink-black band
             "bamboo": (principled("bmj", hsl(150, 0.55, 0.36), rough=0.4, coat=0.5, emit=hsl(150, 0.7, 0.28), estr=0.35), principled("bmp", hsl(96, 0.5, 0.6), rough=0.4, coat=0.5, emit=hsl(96, 0.7, 0.44), estr=0.4), principled("bml", hsl(4, 0.8, 0.42), rough=0.3, coat=0.8, emit=hsl(4, 0.85, 0.34), estr=0.4), principled("bmk", hsl(240, 0.15, 0.1), rough=0.25, metal=0.4, coat=0.8)),
@@ -1033,6 +1065,9 @@ class Build:
                 self.add(ob)
         elif kind == "sail":  # a sail in cream, coral or sun yellow on a thin dark mast, its mast along d
             for ob in sail_mesh("msl", base + d * L * 0.45, L * (0.95 + 0.3 * mid) + 0.1, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], mats[3], rot=rot):
+                self.add(ob)
+        elif kind == "tulip":  # a tulip in red, yellow or pink with a cream middle petal, on a green stem along d
+            for ob in tulip_mesh("mtl", base + d * L * 0.45, L * (0.8 + 0.3 * mid) + 0.1, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], mats[4], mats[3], rot=rot):
                 self.add(ob)
         elif kind == "quill":  # a feather quill in pale gold, burgundy or ink blue, its tip along d
             self.add(quill_mesh("mqm", base + d * L * 0.45, L * (0.72 + 0.28 * mid) + 0.09, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
@@ -1206,7 +1241,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block", "honeyglen": "comb", "sailhaven": "sail"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block", "honeyglen": "comb", "sailhaven": "sail", "millstead": "tulip"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -2176,6 +2211,69 @@ def harbor_props(c, rng, fit):
     return props
 
 
+def mill_props(c, rng, fit):
+    """Millstead's props: little windmills, loose tulips, yellow clogs, butterflies and drifting petals, and from Epic a hoop of spring gold (a tulip-pink one as well from Mythic)."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.45, z)))
+        s = rng.uniform(1.1, 1.7)
+        k = i % 5
+        if k == 0:  # a windmill: a brick tower, a dark cap and four white sails
+            brick = principled("mwb", hsl(12, 0.6, 0.42), rough=0.5, emit=hsl(12, 0.7, 0.32), estr=0.35)
+            cap = principled("mwc", hsl(26, 0.4, 0.22), rough=0.5)
+            sailm = principled("mws", hsl(48, 0.35, 0.93), rough=0.7, emit=hsl(48, 0.4, 0.85), estr=0.4)
+            props.append(taper_ell("mwt", P, (0.05 * s, 0.05 * s, 0.08 * s), brick, pinch=0.6, stretch=1.0))
+            props.append(ell("mwp", P + Vector((0, 0, 0.085 * s)), (0.04 * s, 0.04 * s, 0.025 * s), cap, seg=10, rings=6))
+            hub = P + Vector((0, -0.05 * s, 0.07 * s))
+            a0 = rng.uniform(0.2, 0.8)
+            for j in range(4):
+                a = a0 + j * math.pi / 2
+                dx, dz = math.cos(a), math.sin(a)
+                px, pz = -dz, dx
+                L0, L1, ww = 0.01 * s, 0.13 * s, 0.03 * s
+                pts = [(dx * L0 + px * 0.004, dz * L0 + pz * 0.004), (dx * L1 + px * 0.004, dz * L1 + pz * 0.004), (dx * L1 + px * ww, dz * L1 + pz * ww), (dx * L0 + px * ww, dz * L0 + pz * ww)]
+                props.append(flat_poly_mesh("mwv", pts, 0.006, hub, sailm))
+        elif k == 1:  # a loose tulip
+            hh = rng.choice((354, 48, 326))
+            petal = principled("mtp", hsl(hh, 0.8, 0.55), rough=0.4, coat=0.5, emit=hsl(hh, 0.9, 0.45), estr=0.45)
+            lite = principled("mti", hsl(50, 0.6, 0.92), rough=0.4, emit=hsl(50, 0.7, 0.82), estr=0.4)
+            leafm = principled("mtl", hsl(116, 0.5, 0.34), rough=0.5, emit=hsl(116, 0.6, 0.26), estr=0.3)
+            props.extend(tulip_mesh("mtu", P, 0.26 * s, 0.006, petal, lite, leafm, rot=rot_euler(0, rng.uniform(-0.6, 0.6), 0)))
+        elif k == 2:  # a yellow clog: a shoe body with a raised toe and a dark sole
+            clog = principled("mcg", hsl(46, 0.9, 0.55), rough=0.35, coat=0.6, emit=hsl(46, 0.95, 0.45), estr=0.4)
+            sole = principled("mcs", hsl(28, 0.5, 0.25), rough=0.5)
+            props.append(ell("mcb", P, (0.1 * s, 0.045 * s, 0.04 * s), clog, seg=14, rings=8))
+            props.append(ell("mct", P + Vector((0.08 * s, 0, 0.022 * s)), (0.03 * s, 0.03 * s, 0.03 * s), clog, seg=10, rings=6))
+            props.append(ell("mcl", P + Vector((-0.005 * s, 0, -0.035 * s)), (0.1 * s, 0.047 * s, 0.01 * s), sole, seg=12, rings=6))
+        elif k == 3:  # a butterfly: a dark body and four wings in pink or orange
+            hh = rng.choice((326, 26))
+            wing = principled("mbw", hsl(hh, 0.8, 0.62), rough=0.4, emit=hsl(hh, 0.9, 0.5), estr=0.5)
+            dark = principled("mbd", hsl(260, 0.2, 0.15), rough=0.4)
+            props.append(ell("mbb", P, (0.012 * s, 0.012 * s, 0.05 * s), dark, seg=8, rings=6))
+            for sx in (-1, 1):
+                props.append(ell("mbu", P + Vector((sx * 0.05 * s, 0, 0.025 * s)), (0.055 * s, 0.01 * s, 0.045 * s), wing, rot=rot_euler(0, sx * 0.4, 0), seg=10, rings=6))
+                props.append(ell("mbl", P + Vector((sx * 0.035 * s, 0, -0.025 * s)), (0.035 * s, 0.01 * s, 0.03 * s), wing, rot=rot_euler(0, -sx * 0.4, 0), seg=10, rings=6))
+        else:  # three drifting petals
+            for j in range(3):
+                Q = P + Vector((rng.uniform(-0.1, 0.1), rng.uniform(-0.05, 0.05), rng.uniform(-0.08, 0.08)))
+                props.append(ell("mpe", Q, (0.03 * s, 0.008 * s, 0.018 * s), emissive("mpm", hsl(rng.choice((336, 350, 48)), 0.7, 0.72), 4.0), rot=rot_euler(0, rng.uniform(0, 3), 0), seg=8, rings=6))
+    if c["rarity"] >= 3:  # a hoop of spring gold behind the creature, and a wider tulip-pink one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.04, major_segments=96, minor_segments=8, location=(0, 0.1, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.55, 1)
+            ob.data.materials.append(emissive("hoop", hsl(48 if k == 0 else 326, 0.95 if k == 0 else 0.7, 0.6), 3.2))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -2224,6 +2322,8 @@ def spawn_props(c, rng, fit):
         return apiary_props(c, rng, fit)
     if c.get("set") == "sailhaven":
         return harbor_props(c, rng, fit)
+    if c.get("set") == "millstead":
+        return mill_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
