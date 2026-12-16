@@ -9248,7 +9248,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1624 item 3 (Three Doors at 667 by 375, 2026-12-16)
 - Zoom 0.9 to 0.85 in the landscape band (app.css, the threedoors rule): targets under 44 px 18 to 16; folds 0; overlaps 0 (2 routes). Kept: small gain, nothing lost. The remaining 16 are the door and pick buttons at the stage's own size, parked as the fold-priority trade-off.
 
-## Queue for set 1624 (next; written 2026-12-16)
+## Queue for set 1625 (next; written 2026-12-16)
+1. Keno overlap at 1280 by 720 (parked in Blocked, two tries failed): try a third approach, the bet line's sticky offset only in the 600 to 799 px band (position static there, or a bottom offset that keeps Play in view). Check: overlap-check and fold-check at 1280 by 720 for keno and kenoboost both 0; 1024 by 600 and 1280 by 800 still 0.
+2. Overlap sweep at 1024 by 768 (not run in this lane since set 1622): `node tools/ui/overlap-check.cjs --width 1024 --height 768`. Check: overlapping pairs recorded; any new pair fixed or parked with its evidence.
+3. Tablet 768 by 1024 small-target census (last run before set 1623): `node tools/ui/tap-size.cjs --width 768 --height 1024`. Check: count per family recorded; any family with a fix that adds no fold or overlap done.
+
+## Queue for set 1624 (done; items 1 to 3 shipped or parked)
 1. (done in set 1624: census recorded, no change) 1280 by 720 small-target census after set 1623 (`node tools/ui/tap-size.cjs --width 1280 --height 720`): record the count per family and the three largest, and fix one family only if its fix adds no fold or overlap. Check: census recorded; fold-check and overlap-check at 1280 by 720 both 0 after any change.
 2. (done in set 1624: folds 0) 561 by 844 full fold census (`node tools/ui/fold-check.cjs --width 561 --height 844`), last re-run before the Blackjack felt fix of set 1620. Check: folds recorded; any new fold fixed with its tap count noted.
 3. (done in set 1624: 18 to 16, kept) Landscape 667 by 375 Three Doors tap targets (18 under 44 px, set 1608): try a zoom of 0.85 in that band only. Check: fold-check at 667 by 375 stays 0; Three Doors small-target count recorded either way.
