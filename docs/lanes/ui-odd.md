@@ -9248,8 +9248,11 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1624 item 3 (Three Doors at 667 by 375, 2026-12-16)
 - Zoom 0.9 to 0.85 in the landscape band (app.css, the threedoors rule): targets under 44 px 18 to 16; folds 0; overlaps 0 (2 routes). Kept: small gain, nothing lost. The remaining 16 are the door and pick buttons at the stage's own size, parked as the fold-priority trade-off.
 
+## Set 1625 item 1 (keno overlap at 1280 by 720, resolved 2026-12-16)
+- Cause (measured): the keno page is 995 px tall in a 720 px window, and the sticky bet line (658 to 720) sat over the full-width chip row (660 to 720) at rest. Fix: `body .game:is(.keno, .kenoboost) { zoom: 0.85 }` in the 1024-plus, 600 to 799 px band (app.css, set 1625 block). Result: overlaps 8 to 0 at 1280 by 720, 0 at 1024 by 600 and 1280 by 800; folds 0 at all three; small targets on the two routes 160 to 168 (the dock buttons shrink; the overlapped ones could not be tapped). The two failed tries above stay in Blocked as the record.
+
 ## Queue for set 1625 (next; written 2026-12-16)
-1. Keno overlap at 1280 by 720 (parked in Blocked, two tries failed): try a third approach, the bet line's sticky offset only in the 600 to 799 px band (position static there, or a bottom offset that keeps Play in view). Check: overlap-check and fold-check at 1280 by 720 for keno and kenoboost both 0; 1024 by 600 and 1280 by 800 still 0.
+1. (done in set 1625: zoom 85 percent in the band, overlaps 0) Keno overlap at 1280 by 720: try a third approach, the bet line's sticky offset only in the 600 to 799 px band (position static there, or a bottom offset that keeps Play in view). Check: overlap-check and fold-check at 1280 by 720 for keno and kenoboost both 0; 1024 by 600 and 1280 by 800 still 0.
 2. Overlap sweep at 1024 by 768 (not run in this lane since set 1622): `node tools/ui/overlap-check.cjs --width 1024 --height 768`. Check: overlapping pairs recorded; any new pair fixed or parked with its evidence.
 3. Tablet 768 by 1024 small-target census (last run before set 1623): `node tools/ui/tap-size.cjs --width 768 --height 1024`. Check: count per family recorded; any family with a fix that adds no fold or overlap done.
 
