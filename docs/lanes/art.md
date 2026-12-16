@@ -17353,3 +17353,23 @@ QUEUE 231 (open, each with its check; written 2026-12-16):
 1. Queue 229 (1): time each block of the `--quick` gate and write the table here; use `DRY=1`-free runs in the background, one wait. Check: a table of at least the ten longest blocks, with seconds, is recorded.
 2. Vision: name `--covers` in the header comment of `tools/lane/art-checks.sh` next to `--quick`, so a session finds it without reading the body. Check: the header names it and `bash -n` passes.
 3. Vision: the covers mode is for cover-only work; add a line to the lane's "Shell habits" saying which gate to run for which change (cover: `--covers`, a sheet or a board: `--quick`). Check: the line exists.
+RESULT queue 231 (1), 2026-12-16, DONE: per-block time table for `--quick` (one run, 741 s total, exit 0 on every block; each figure is the gap since the block's line printed, so a block that prints several lines is split). The ten longest:
+| Block | Seconds |
+|---|---|
+| reel-bands | 136.3 |
+| logo-side-bands | 87.5 |
+| logo-phone-bands | 83.5 |
+| tablet-reel-bands | 62.2 |
+| backdrop-ladders | 56.2 |
+| backdrop-boxes | 36.8 |
+| spin-side-bar-copies | 33.1 |
+| track-lane-width | 31.7 |
+| lobby-centre-bands | 27.9 |
+| lobby-cover-boxes | 21.5 |
+The rest (lobby-cover-boxes at 2x and 320 px, the first-paint and dice blocks, and the other copy checks) are each under 21 s.
+RESULT queue 231 (2), 2026-12-16, DONE, no change needed: the `--covers` line is already in the script header (added with queue 229 (2)).
+RESULT queue 231 (3), 2026-12-16, DONE: shell habit: a cover-only change runs `--covers` (146 s); a sheet, a board, a band or a backdrop runs `--quick` (about 12 min, one background wait); the whole gate with the tile sweeps is the one to run after a change to a tile.
+QUEUE 232 (open, each with its check; written 2026-12-16):
+1. Vision: the `reel-bands` block is the longest at 136 s; check whether its per-density loop can run its densities in parallel (two at a time, as the audit does), and keep the figure if it exits 0 and the RESULT line is unchanged. Check: the block's time drops and its RESULT line matches.
+2. Vision: write a `--blocks` option that prints the per-block time table in the gate's own output (the timestamping run is out of tree; a built-in option saves a session the wrapper). Check: `--blocks` prints the table and the gate exits 0.
+3. Vision: the lobby cover probe's 390 px DPR 3 line is the one a 3x phone reader sees; add the 390 px DPR 3 cover count to the REVIEW.md item it backs, so the owner reads one number. Check: the REVIEW.md line names the count.
