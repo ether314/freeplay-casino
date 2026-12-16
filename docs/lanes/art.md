@@ -17337,3 +17337,8 @@ QUEUE 229 (open, each with its check; written 2026-12-16):
 1. Vision: the gate's informational lines (the cover probes at four widths and two densities) take about 5 minutes of the 697 s. Time each block and write the table in this file, so a later session can choose which lines to skip with `--quick`. Check: the table is recorded.
 2. Vision: a `--covers` flag runs only the cover probes and the two floors, about the cover blocks' share of the time, for a session that touches only a cover. Check: `--covers` exits 0 and prints the floors.
 3. Vision: the 1920 px DPR 3 line is the one a phone-free desktop reader needs; add the 1280 px DPR 3 line too. Check: the line prints and the gate exits 0.
+RESULT queue 229 (3), 2026-12-16, DONE: `art-checks.sh` prints `1280 px at DPR 3: table 119 of 139 upscaled, dice 47 of 59, other 1 of 4` (informational). The `board-panels` gate found `.tdg-board` (games lane, Treasure Dig) painted flat and not in the list: fixed with `--write` (78 to 79), logged in `docs/lanes/cross-lane.md`. Full `--quick` gate: exit 0 (quick12).
+QUEUE 230 (open, each with its check; written 2026-12-16):
+1. Vision: a short note at the top of `tools/lane/art-checks.sh` that a new `.tdg-board`-style board must run `board-panels.py --write` before the push (the gate's most frequent failure in this lane's log). Check: the note exists and `bash -n` passes.
+2. Vision: the gate prints a count of cover-probe blocks it ran, so a `--quick` run shows at a glance how many informational lines it added. Check: the count prints and the gate exits 0.
+3. Vision: record in the Blocked section that queue 229 (1) (time each block) and (2) (`--covers`) are open, with the reason they take a full gate run each. Check: the Blocked line exists.
