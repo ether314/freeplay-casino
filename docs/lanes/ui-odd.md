@@ -9050,10 +9050,13 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1572 (2026-12-16)
 - Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
 
-## Queue for set 1578 (item 1 next)
-1. Vision (desktop): the 42 to 66 px `button.btn` targets, 3 per route at 1280 by 720 (set 1558 routes, 150 in all): find the game classes and set 44 px min-height in the desktop band. Check: under 44 px drops; fold-check 0 at 1280 by 720 and 1024 by 600; overlap-check 0.
+## Set 1578 (2026-12-16)
+- Item 1 (desktop bet tools, 150 small targets left at 1280 by 720 after set 1577): the half, double and clear buttons (`.dice-bet-tools > .btn`) and `.bet-line > .btn` are 44 by 44 px in CSS on the 1024 px and 600 px band. The 42 px width was the short side. Result at 1280 by 720 (set 1558 routes): under 44 px 0 (630 targets; was 150). At 1024 by 600: under 44 px 0, folds 0, overlaps 0. Folds 0 and overlaps 0 at 1280 by 720.
+
+## Queue for set 1579 (item 2 next)
+1. (done in set 1578: under 44 px 0 at 1280 by 720.)
 2. Vision: the desktop bar decision (see item 3 of set 1575) recorded in the notes. Check: decision written with the reason.
-3. Vision: add the desktop census to the census table in the notes (1280 by 720: 150 under 44 px). Check: table row present.
+3. Vision: add the desktop census to the census table in the notes (1280 by 720: 0 under 44 px after set 1578). Check: table row present.
 
 ## Set 1577 (2026-12-16)
 - Items 1 and 2 (desktop back link and game links, 1024 px wide and 600 px tall or more): `a.back` at 44 px and `button.link` at 44 px. At 1280 by 720 (set 1558 routes): under 44 px down from 234 to 150 (the 50 back links and 34 links are fixed; the 150 left are `button.btn` at 42 to 66 px, 3 per route, carried to the queue). Folds 0 and overlaps 0 at 1280 by 720 and 1024 by 600; 390 by 844 folds 0 and under 44 px 0.
