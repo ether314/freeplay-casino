@@ -188,4 +188,13 @@ for c in $checks; do
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
   [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -vE '^    |^#' | head -6; }
 done
+# the Pack Rip pack mascots (queue item 58, 2026-12-16; about two seconds): the id tables in pack_art.py and banner.py agree for every set, and no set's Sprout, Ember and Prism mascots share a hue
+# unless the pair is accepted in row_hues.py's KNOWN list with its reason. A new set or a changed mascot must pass both before a push.
+if [ "${1:-}" != "--covers" ]; then
+  for c in check_mascots row_hues; do
+    out=$(python3 "tools/assets/packrip/$c.py" 2>&1); code=$?
+    printf '%-22s exit %s  %s\n' "packrip-$c" "$code" "$(printf '%s\n' "$out" | tail -1 | cut -c1-150)"
+    [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | tail -5; }
+  done
+fi
 exit $rc
