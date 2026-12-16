@@ -9057,14 +9057,18 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (landscape-check at 568 by 320 and 667 by 375, set 1558 routes): exit 0, no SIDEWAYS or BELOW lines.
 - Item 2 (1024 by 768 landscape tablet, set 1558 routes): folds 0, under 44 px 0 (630 targets), overlaps 0 (882 controls).
 
+## Set 1583 (2026-12-16)
+- Item 2 (390 by 844 phone census, set 1558 routes, after sets 1560 to 1582): folds 0, under 44 px 0 (630 targets). No regression.
+
+## Queue for set 1584 (start item 1 next)
+1. Vision: 412 by 915 census on the set 1558 routes after sets 1560 to 1582 (the phone bar in CLAUDE.md): folds and under 44 px recorded. Check: folds 0, under 44 px 0.
+2. Vision: 561 by 844 (the secondary bar) census on the set 1558 routes: folds and under 44 px recorded. Check: counts recorded; no route folds.
+3. Vision: 360 by 800 census after set 1570: the count of under-44 px targets is recorded in the census table. Check: table row matches the measured count (18).
+
 ## Set 1582 (2026-12-16)
 - Item 1 (lobby tap check at 1280 by 720): under 44 px 0 (208 targets, 1 search clear checked).
 - Item 3 (lobby overlap check at 412 by 915): overlapping pairs 0 (591 controls).
 
-## Queue for set 1583 (item 2 next)
-1. (done in set 1582: 0 under 44 px on the lobby at 1280 by 720.)
-2. Vision: the 390 by 844 phone fold census after every set since 1560 (the rules are landscape, 360 and desktop only): record one line. Check: folds 0 and under 44 px 0 on the 50 routes.
-3. (done in set 1582: 0 overlapping pairs on the lobby at 412 by 915.)
 
 ## Rule bands added in sets 1560 to 1578 (2026-12-16)
 Use this list to find the rules; each band is at the end of `css/app.css` unless noted.
@@ -9073,11 +9077,6 @@ Use this list to find the rules; each band is at the end of `css/app.css` unless
 - `(orientation: portrait) and (max-width: 380px) and (min-height: 760px) and (max-height: 820px)`: the 0.94 zoom group of UI-O1352-1 at 360 by 800 (set 1570 header back link and game links).
 - `(min-width: 1024px) and (min-height: 600px)`: the desktop screens (sets 1577 back link and game links, 1578 bet tools and bet-line buttons).
 - Not in this list: the 561 to 420 px landscape zoom rule (set-era, UI-O1287-1) and its 0.8 and 0.9 zooms, which the fold fixes depend on.
-
-## Queue for set 1582 (start item 1 next)
-1. (done in set 1580: exit 0, no findings.)
-2. (done in set 1580: folds 0, under 44 px 0, overlaps 0 at 1024 by 768.)
-3. (done in set 1581: band list written.)
 
 ## Set 1579 (2026-12-16)
 - Item 2 (decision: is the desktop bar a committed bar?): Decided no for CLAUDE.md, which only the owner changes. Lane decision: 1280 by 720 and 1024 by 600 are kept as measured desktop bars in this lane's notes (zero folds, zero overlaps, zero under 44 px on the 50 set 1558 routes since set 1578). Reason: the lane goal is phone and tablet first; desktop stays guarded by the census, not by a committed bar. Rejected: adding it to CLAUDE.md (an owner file).
