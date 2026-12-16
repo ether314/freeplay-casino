@@ -3287,3 +3287,5 @@ body .tile-frame > .tile-pick { top: 38px; }
 @media (prefers-reduced-motion: reduce) { body .tile:hover, body .tile:focus-visible, body .tile:active { transform: none; } }
 /* UI-1952-1: the Sic Bo stake panel is the shared dark .bj-panel and had square corners under the rounded pick panel above it; it takes the pick panel's rounding. Its 20 px inset from each side is the game's own layout and stays. */
 body .game:is(.sicbo, .sicboboost) .bj-panel { border-radius: 16px; }
+/* UI-1953-1: the instruction line on a light game page (Gem Stack, Bingo) is a cream strip with no padding, so its text touched the strip edges. It gets the strip padding and rounding; a dark table (data-isle) is untouched. */
+body .game > .dice-message:not(:where([data-isle] *)) { padding: 6px 14px; border-radius: 14px; }

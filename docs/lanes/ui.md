@@ -55385,4 +55385,6 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 1. Screenshot review at 390 px from the cursor `topdieboost`, six routes: `node tools/ui/audit.cjs shots --after topdieboost --count 6 --out <scratchpad>/lap1953-390 --widths 390`. Look at the images, fix clipping, cramped text or awkward corners in `css/app.css` (appended rules, each with a UI-1953-n comment), and move the cursor to the last route. Check: `audit.cjs --ids <those six> --widths 390` exit 0.
 2. The same six at 1280 px. Check: exit 0.
 3. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1953 queued. Start item 1 at the next run.
+- Set 1953 results (2026-12-16): 1 DONE (lap from topdieboost at 390: craps, gemstack, bingo, gembreaker, marbles; 12 images). Finding: on the light pages (Gem Stack, Bingo) the instruction line is a cream strip with no padding, so its text touched the edges. Fix: UI-1953-1 in `css/app.css`, `body .game > .dice-message:not(:where([data-isle] *)) { padding: 6px 14px; border-radius: 14px; }`; the dark table (Craps) is untouched. Screenshot checked. Review cursor: marbles. 2 PASS (audit gemstack, bingo, craps at 390 and 1280: clean; audit craps, crapsboost, gemstack, gembreaker, bingo, marbles at 390 and 1280: clean). 3 ship.
+- Review cursor: marbles (moved by set 1953).
+- Queue status: set 1953 closed. Set 1954 next: lap from marbles, written at the next run's start.
