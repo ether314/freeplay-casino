@@ -55098,4 +55098,36 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Widows on the lobby at 768: `node tools/ui/text-widows.cjs --ids lobby --widths 768`. Check: exit 0.
 4. Title sizes across the routes at 320, 390 and 1280 (the default run): `node tools/ui/title-sizes.cjs`. Check: exit 0, at most two sizes per width.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1927 queued. Start item 1 at the next run.
+## Set 1927 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `landscape-check --viewports 667x375 --ids lobby`: sideways 0, main action below the viewport 0, Close out of reach 0 (the lobby's first tile at 2076 px is the sideways-lobby limit of set 1895).
+- Item 2 (CLEAN): `tap-size --width 768 --height 1024 --ids lobby`: 193 pointer targets, 0 under 44 px.
+- Item 3 (CLEAN): `text-widows --ids lobby --widths 768`: 1928 measured, 0 one-word last lines.
+- Item 4 (CLEAN): `title-sizes`: exit 0; at 1280, 480 routes, 2 title sizes (26 px and 30.4 px). Three screens have no visible title or heading by design (progress, arcade, play-money): their headings are screen-reader only or absent; recorded, not changed.
+- Item 5: nothing to ship.
+
+## Set 1928: the lobby's feature banner and the recent chips at 768 (written 2026-12-16)
+1. Featured banner at 768 by 1024: `node tools/ui/audit.cjs --ids lobby --widths 768`. Check: exit 0.
+2. Recent chips at 768 by 1024 with the seed: `node tools/ui/overlap-check.cjs --ids lobby --seed-recent --width 768 --height 1024`. Check: exit 0.
+3. Picture gap of the banner at 768: a probe of the gap above and below the banner's art within the banner box. Check: 8 to 24 px each way, or recorded.
+4. The three screens with no visible title (progress, arcade, play-money) read their name from `aria-label` or a screen-reader heading: a probe of each heading's text. Check: each has a non-empty name.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1928 results (2026-12-16)
+- Item 1 (CLEAN): `audit.cjs --ids lobby --widths 768`: clean.
+- Item 2 (CLEAN): `overlap-check --ids lobby --seed-recent --width 768 --height 1024`: 642 controls, 0 overlapping pairs.
+- Item 3 (ACCEPTED, a design decision): the banner's mascot sits 26 px below the banner's top and 33 px above its bottom at 768 by 1024 (the banner box is 129 to 449 px). The 8 to 24 px band is the game-picture rule of `picture-gap`, and the mascot is the banner's own decoration, placed to the right of the copy. Decision: keep; no change.
+- Item 4 (CLEAN): the three screens with no visible title have named headings: progress "Your numbers" (tab title "Your numbers · Freeplay"), arcade "Arcade", play-money "Play money". The scanner's "no visible title" line is its own rule; no change.
+- Item 5: nothing to ship.
+
+## Set 1929: the lobby's first-time and returning visitor (written 2026-12-16)
+1. First visit (no saved data) at 390 by 844: the banner plays and the tiles render with no console error. Probe: `pageerror` count 0 and the first tile visible. Check: 0 errors.
+2. Returning visit with a seeded recent list and a seeded best score: the lobby renders the recent chips and the best pills with no overlap at 390. Check: `overlap-check --ids lobby --seed-recent --width 390 --height 844` exit 0.
+3. The "Your numbers" button reads its state: a probe that the header button's name contains "Your numbers". Check: name present.
+4. The Sound button reports its state to a screen reader: `aria-pressed` or the label reflects "Sound on" / "Sound off". Probe. Check: the name changes when the state changes.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1929 results (2026-12-16, all clean)
+- Item 1 (CLEAN): first visit at 390 by 844: 0 page errors, 0 console errors, the first tile visible.
+- Item 2 (CLEAN): `overlap-check --ids lobby --seed-recent --width 390 --height 844`: 629 controls, 0 overlapping pairs.
+- Item 3 (CLEAN): the "Your numbers" header button's name is "Your numbers".
+- Item 4 (CLEAN): the Sound button is a toggle named "Sound" with the state in its text and `aria-pressed`: "Sound on" with pressed true, then "Sound off" with pressed false after a click.
+- Item 5: nothing to ship.
+- Queue status: set 1929 closed. Set 1930 next, written at the next run.
