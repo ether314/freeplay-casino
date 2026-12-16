@@ -9373,8 +9373,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - 412 by 915: 6133 targets checked, 0 under 44 px. The primary bar is clean.
 - Scrolls at 320 by 568 (probe reach320.cjs in the scratchpad): Chuck-a-luck Roll at 677 px (document 895 px), Slots SPIN at 746 (1031), Keno Play at 1513 (1782): each is in the scrollable page and comes into view with one scroll. Five Card's Deal is at 522 (on the fold since set 1638). The decided scrolls are reachable; the scroll is the trade recorded in set 1641.
 
-## Queue for set 1644 (next; written 2026-12-16)
-1. The tap census at 320 by 568 for the families that now have a zoom (sets 1637 to 1640: Card Run, Let It Ride, Baccarat, Dragon Tiger, Five Card), against the unzoomed baseline, so each trade is recorded with its number. Check: one line per family in the notes; a family over 40 small targets is named for review.
+## Set 1644 item 1 (the tap cost of the 320 by 568 zooms, against the unzoomed build, 2026-12-16)
+- Measured with each family's rule in place, and with the rule removed in a temporary copy of app.css (both bars 320 by 568, base and Boost): Card Run 0 to 8, Let It Ride 0 to 8, Baccarat 0 to 16, Dragon Tiger 0 to 22, Five Card 0 to 10.
+- All five are under the 40 target threshold of the set 1641 policy, so the rules stand. Total for the five: 64 small targets on 110 checked.
+
+## Queue for set 1644 (item 1 done; items 2 and 3 next)
+1. (done in set 1644 item 1: each family 8 to 22 small targets against 0 unzoomed; all under 40)
 2. The Pack Rip and the other pack or tear families at 320 by 568 (parked in set 1631 with one pair): re-measure the overlap on this tree, since the stage moved in later sets. Check: overlap-check 320 by 568 on those routes; the count recorded.
 3. A short pass on the Vision list at 390 by 844 (the primary bar): one screenshot per family with a changed rule (sins, reel cabinets, card tables, Race, Draw, Drop, Bingo, Gem Breaker, Marbles) to check the look after the zooms. Check: the screenshots in the scratchpad; a one-line note per family for anything that looks wrong.
 
