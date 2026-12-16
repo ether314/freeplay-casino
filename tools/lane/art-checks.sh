@@ -255,6 +255,10 @@ if [ "${1:-}" = "--covers" ]; then
   art_bl=$(python3 tools/assets/board-panels.py --check 2>/dev/null | grep '^RESULT board-panels' | tail -1 | sed 's/^RESULT board-panels: //')
   if [ "$art_tree" -eq 0 ]; then art_t="clean tree"; else art_t="dirty tree, $art_tree changed paths"; fi
   # queue 245 (2): the covers verdict carries the selftest result, as the blocks verdict does (queue 243 (3))
-  echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}, selftest $([ "$st_code" -eq 0 ] && echo ok || echo FAILED)"
+  if [ "${2:-}" = "--json" ]; then  # queue 252 (2): the covers verdict as one JSON object, the same fields as the blocks verdict where they overlap
+    ART_RC="$rc" ART_T="$art_t" ART_B="${art_bl:-}" ART_ST="$([ "$st_code" -eq 0 ] && echo ok || echo FAILED)" python3 -c 'import json, os; print(json.dumps({"exit": int(os.environ["ART_RC"]), "tree": os.environ["ART_T"], "boards": os.environ["ART_B"] or "board list not read", "selftest": os.environ["ART_ST"]}, sort_keys=True))'
+  else
+    echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}, selftest $([ "$st_code" -eq 0 ] && echo ok || echo FAILED)"
+  fi
 fi
 exit $rc
