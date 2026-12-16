@@ -450,6 +450,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: the bet tools and risk buttons of about thirty more games are full size on a 360 by 800 phone
+
+- The half, double and clear buttons and the Calm and Wild risk buttons draw at 44 px on a 360 by 800 phone, on the games that had them at 41 to 43 px. Nothing changes on larger phones.
+
 ## UI lane: Pick Rank and its boost have full-size rank buttons on a 360 by 800 phone
 
 - The thirteen rank buttons and the bet tools draw at 44 px on a 360 by 800 phone (they drew at 41 px). Nothing changes on larger phones.
