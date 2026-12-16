@@ -54312,3 +54312,15 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
   3. Lobby tile-badge contrast at 1280 px: `audit.cjs contrast --ids - --widths 1280 --height 800`. Check: exit 0.
   4. Phone-width header spacing at 320 px for the game heads: `text-spacing.cjs --width 320 --height 568`. Check: exit 0.
   5. Focus outline on the lobby shelf cards at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids -`. Check: exit 0.
+- Item 3 (DONE, no defect): `audit.cjs contrast --ids lobby --widths 1280 --height 800`: CONTRAST clean (1 screen). Note: the lobby route id is `lobby`, not `-`.
+- Item 4 (DONE, tool fixed): `text-spacing.cjs --width 320 --height 568` flagged 409 "BET" labels clipped on the bet bar. They are the visually hidden labels that css/app.css (lines near 1181 to 1189) sets on purpose at 340 to 375 px (1 px box, `clip: rect(0 0 0 0)`). The checker now exempts a box of 1 px or less (`hiddenByDesign`) in `tools/ui/text-spacing.cjs`, shared tooling, named in the commit. Two rows remain: the Gumdrop Falls tip `.gdf-tip` in gumdropfalls@320 "past the edge". Measured at rest the text ends at 285 px of 320, so it is inside the gutter. The row is a transient state of the tip's animation (the `gdf-tip` keyframes, games lane file). Not changed; recorded as a checker limit.
+- Item 5 (DONE, no defect): `focus-contrast.cjs --width 390 --height 844 --ids lobby`: 0 of 160 focused controls under 3:1.
+- Queue status: set 1874 items 1 to 5 done. Next: set 1875, five Vision items from the lane goal, each with its check, written at the start of the next run.
+
+## Set 1875: measurement sweep at phone width (2026-12-16)
+1. (DONE, clean) `small-text.cjs --below 11 --width 390 --height 844 --ids lobby`: 0 under 11 px. `picture-gap.cjs --min 10` on the lobby: 0 under 10 px. `clip-scan.cjs` on the lobby at 390×844: 0 clipped.
+2. (DONE, clean) `tap-gap.cjs --ids lobby,dice,keno,slots` at 390×844: 0 pairs under 8 px. `dialog-widows.cjs --ids dice,keno,slots`: 4 dialogs, 0 one-word last lines.
+3. Next: `fold-check.cjs --width 390 --height 844 --ids` on the twelve most-played game screens. Check: no main action below the fold (0 folds), or a recorded height limit with its reason.
+4. `focus-return.cjs --width 390 --height 844` on the same twelve screens. Check: exit 0.
+5. `landscape-check.cjs --viewports 844x390 --ids lobby,dice,keno,slots`. Check: 0 below the viewport, 0 sideways scroll.
+- Queue status: set 1875 items 1 and 2 clean (no change needed). Items 3 to 5 next, at the start of the next run.
