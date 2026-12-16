@@ -17487,3 +17487,10 @@ QUEUE 246 (open, each with its check; written 2026-12-16):
 1. Vision: `board-panels --dry-run` prints the same `added N, removed M` line, so a dry run and a write read the same way. Check: the dry run prints the line and writes nothing.
 2. Vision: the gate's `selftest-owner-less` row prints the number of boards in its copy, so a planted list is seen to match the real count. Check: the row carries `90 boards`.
 3. Vision: `--selftest` checks that the real `css/scene.css` is unchanged by running it (a hash before and after). Check: the selftest prints `real list unchanged` and exits 0.
+RESULT queue 246 (1), 2026-12-16, DONE: `board-panels --write --dry-run` prints `board-panels: added N, removed M` (`added 0, removed 0`), then its dry-run line; nothing is written.
+RESULT queue 246 (2), 2026-12-16, DONE: the selftest line names its copy's board count (`copy of 90 boards`), so the gate row shows the copy is the real list's size.
+RESULT queue 246 (3), 2026-12-16, DONE: the selftest hashes the real `css/scene.css` before and after and prints `real list unchanged` (exit 0 only when it holds).
+QUEUE 247 (open, each with its check; written 2026-12-16):
+1. Vision: the selftest's removal copy also checks that `--write` keeps every other board, by comparing the list before and after (the same set, minus the owned extra). Check: the selftest line says `other boards kept`.
+2. Vision: `--selftest-only` exits with its own message when run outside the repo root (no `tools/assets/board-panels.py`), instead of a Python traceback. Check: running it from `/tmp` prints one line and exits 1.
+3. Vision: the `--check` finding for an extra board names the commit that removed its paint, so the list fix is clear from the output. Check: an extra finding names a commit (the existing owner note) and exits 1 on a planted extra.
