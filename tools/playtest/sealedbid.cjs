@@ -1,6 +1,5 @@
-// Sealed Bid playtest (games lane, 2026-12-16), about a minute: plays 12 rounds on each of Sealed Bid and its Boost (every bid four times), at 390 px, and checks after each round that the ring and wedge lit, the pays shown on the aim buttons
-// and the wallet change match the math, the Paytable text, 44 px taps, that leaving mid-round returns the stake, and Space plus reduced motion at 320 px.
-// 
+// Sealed Bid playtest (games lane, 2026-12-16), about a minute: plays 12 rounds on each of Sealed Bid and its Boost (every bid four times), at 390 px, and checks after each round that the house card, the result (win, tie or loss), the pays shown on
+// the bid buttons and the wallet change match the math, the Paytable text, 44 px taps, that leaving mid-round returns the stake, and Space plus reduced motion at 320 px.
 // Usage: node tools/playtest/sealedbid.cjs [screenshotDir]      (run from the repo root; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const { chromium } = require('playwright');
