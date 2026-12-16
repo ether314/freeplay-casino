@@ -9426,7 +9426,21 @@ The queue has no unblocked item. Five new items, each with its check:
 - Grouped: Deal 110, Roll 31, Spin 22 (plus SPIN 16), Start 5, Flip 5 of the 212 folds. The smallest Deal folds are 2 to 9 px under the fold: Pairing Up (642), Subset Sum, Tile Flip, Weighing Scale and Bucket Pick (647 to 649), with their boosts.
 - Trial: 0.95 band zoom on those ten. Folds 0, overlaps 0, but small targets 0 to 66 (over the 40 threshold). Reverted. Decided scroll: a 2 to 9 px scroll on ten routes.
 
-## Queue for set 1651 (items 2 done; items 1 and 3 next)
+## Set 1651 item 3 (320 by 640 overlap check, final tree, 2026-12-16)
+- `overlap-check --width 320 --height 640`: 481 routes, 9270 controls measured, 134 behind an open modal skipped; known 0; overlapping pairs 97 (exit 1). Families: Mines and Mines Boost 14 each (the 320 by 568 rule, zoom 0.62, is limited to max-height 600, so it does not reach 640); SicBo and SicBo Boost 19 each; Pick Three and Pick Three Boost 6 each; Dial Window and Dial Window Boost 4 each (their corner pairs are known at 320 by 568 only); Roulette 3, Roulette Boost 5; Gumdrop Falls and Boost 1 each; Pack Rip 1. Expected 0 on the set 1630 families: not met, so the count is recorded here and queued below. No change made in this item.
+
+## Set 1652 item 1 (Mines and Mines Boost at 320 by 640)
+- Before: overlap-check 320 by 640, 14 pairs per route (the dock over the Add row); small targets 24; head-to-stage gap 7 px (outside 8 to 24).
+- Trial: the set 1647 zoom 0.62 band widened from max-height 600 to 660 (both routes). After: 0 overlaps, 0 folds, small targets 24 (same as the 0.7 baseline), gap 6 px (still outside the band; a pre-existing measure, recorded, not changed).
+- Decision: keep 0.62 for max-height 660; the cost in tap targets is zero. Shipped as UI-W1652-1.
+
+## Queue for set 1652 (item 1 done; items 2 and 3 next)
+1. (done in set 1652 item 1: 0.62 for max-height 660; 0 pairs)
+0. Mines and Mines Boost at 320 by 640 (14 pairs each): measure the bet and grid overlaps first; choose the smallest zoom band (max-height 660, min-height 601) that clears them without adding small targets beyond the threshold. Check: overlap-check 320 by 640 on mines and minesboost 0; tap-size count recorded before and after.
+2. SicBo and SicBo Boost at 320 by 640 (19 pairs each): same method, one family at a time. Check: overlap-check 320 by 640 on sicbo and sicboboost 0, or a decided limit written with the numbers.
+3. Pick Three, Roulette and Dial Window at 320 by 640 (6, 8 and 4 pairs): decide each as a zoom or a known pair in KNOWN_OVERLAPS with its reason. Check: overlap-check 320 by 640 on those routes accounted for, and the full count recorded.
+
+## Queue for set 1651 (done)
 1. Twin Wheels' and Bucket Pick's labels (10 px): measure the label box and the text width first (the probe as for Plinko). Check: a size decision written with the box numbers; a change only if the label fits at 11 px without overflow.
 2. (done in set 1651 item 2: grouped; the smallest ten are a decided scroll, tap cost 66 over the threshold)
 3. The 320 by 640 overlap check on the final tree (background, with a wait). Check: the count recorded against 0 expected on the families the set 1630 rules cover.
