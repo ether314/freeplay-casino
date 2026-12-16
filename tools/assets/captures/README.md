@@ -43,3 +43,5 @@ Each table cover shows one seeded frame of its game. "Frame-only" means the audi
 | Lust | `cover-lust.webp` | frame-only |
 
 Walk (`cover-walk.webp`) is not in this table: its cover is a drawn illustration from `tools/assets/card-hands.py`, not a capture of the game, so it has no capture to audit.
+
+Reproducibility log: 2026-12-16, a third capture of Mines (a new browser run, `table-covers.cjs` into an empty directory) is DIFFER to `mines.png` by `cmp`.
