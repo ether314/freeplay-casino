@@ -54389,3 +54389,7 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. Dialog text contrast at 320×568: `audit.cjs contrast --dialogs --widths 320 --height 568`. Check: exit 0.
 5. Pills on game screens at 320: `two-pill-survey.cjs` and `overlap-check.cjs --ids dice,keno --width 320 --height 568`. Check: exit 0, 0 overlapping pairs.
 - Queue status: set 1879 queued. Start item 1 at the next run.
+
+### Set 1879 results (2026-12-16)
+- Item 1 (DONE, clean): `overlap-check.cjs --ids lobby --width 320 --height 568`: 607 controls, 0 overlapping pairs. Limit: this check measures controls only. It would not have seen the HOLD & WIN bubble (UI-1878-1), which is decoration; that fault was found by the contrast sweep instead. Items 2 to 5 need a decorative-part check too: add one if item 2 or 3 misses a fault.
+- Queue status: set 1879 item 1 done; items 2 to 5 next.
