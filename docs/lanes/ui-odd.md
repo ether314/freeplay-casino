@@ -9010,6 +9010,9 @@ The queue has no unblocked item. Five new items, each with its check:
 - Lucky Five and Boost, zoom 1 on the game, panel, chips and bet line, with a 4px bet-line gap and wrapping bet tools: folds 0, overlaps 0, landscape-check at 568 by 320 and 667 by 375 clean (the first try gave 4 px sideways scroll from the bet tools; the wrap fixed it), taps under 44 px 0 (18 targets). Portrait 390 by 844: folds 0, under 44 px 0.
 - Hilo and Hilo Boost, tried twice. (1) Zoom 1 on the game and panel: Deal bottom at 508 px against a 320 px fold, and 2 overlapping pairs (Add and Halve bet). (2) Panel zoom 0.9: no folds, but 16 targets under 44 px against 14 before. Both were reverted. Parked under Blocked: the Hilo stage needs a layout change, not a zoom change.
 
+## Set 1564 standing check (2026-12-16)
+- Item 3 (390 by 844 standing check on the set 1558 group, 50 routes): folds 0, overlapping pairs 0 (882 controls), tap-size under 44 px 0 (630 targets). Portrait is unchanged by the landscape rules, as expected.
+
 ## Queue for set 1562 (start item 1 next)
 1. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
 2. Standing check: 390 by 844 fold and tap on the 50-route group from set 1558 (the rules are landscape-only, so the result should match the committed state). Check: 0 folds and 0 under 44 px on those routes.
