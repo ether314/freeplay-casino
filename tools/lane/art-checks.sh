@@ -5,7 +5,7 @@
 # js/lobby.js, and after any new copy under assets/symbols-3d/webp/ (every generator chooses from the copies on disk, so a new copy can change
 # all of them, not only the one for the page it was made for: item 102's 304 copies left the lobby block stale for one merge).
 #   bash tools/lane/art-checks.sh        # about ten minutes (run it in the background); exits 0 when all eight pass, 1 when any fails (each one's own exit code is printed)
-#   bash tools/lane/art-checks.sh --blocks # the --quick gate with a time per block (queue 232 (2)), then its exit code
+#   bash tools/lane/art-checks.sh --blocks [FILE] # the --quick gate with a time per block (queue 232 (2)); FILE keeps the table too (queue 233 (2)), then its exit code
 #   bash tools/lane/art-checks.sh --covers # only the cover blocks (queue 229 (2)), about two and a half minutes
 #   bash tools/lane/art-checks.sh --quick  # the gate without the two tile sweeps (queue 204 item 2), about five minutes
 #   bash tools/lane/art-checks.sh --all  # also face-bands and tablet-face-bands (queue 573 item 131: the desktop SPIN, sheen, coin and logo bands; about seven minutes each, so about twenty-five in all)
@@ -22,7 +22,7 @@ for line in sys.stdin:
     print('%7.1f  %s' % (now - prev, line.rstrip()[:150]), flush=True)
     prev = now
 print('TOTAL %.1f' % (time.time() - t), flush=True)
-"
+" | tee "${2:-/dev/null}"
   exit "${PIPESTATUS[0]}"
 fi
 cd "$(git rev-parse --show-toplevel)" || exit 2

@@ -1,0 +1,38 @@
+/* Pair Flip (games lane): twelve tiles in a 4 by 3 grid, face down (a ? on a violet tile) and face up (a colored symbol on a cream tile), with three mode buttons (Flip 2, Flip 3, Flip 4) under the grid.
+   The tiles the player flipped have a teal outline; after the result the rest of the board is shown dimly. */
+.pairflip { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pairflip .game-head { width: 100%; }
+.pfl-board { width: 100%; max-width: 340px; padding: 12px 10px 12px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.pfl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.pfl-tile { min-height: 62px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; }
+.pfl-tile b { font-family: var(--display); font-size: 30px; line-height: 1; }
+.pfl-tile:disabled { cursor: default; opacity: 1; }
+.pfl-tile.up { background: #fffdf6; border-color: #7a6a90; }
+.pfl-tile.chosen { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.7); }
+.pfl-tile.rest { opacity: 0.55; }
+.pfl-tile.s0 b { color: #c0262d; }
+.pfl-tile.s1 b { color: #2f5fd0; }
+.pfl-tile.s2 b { color: #1f8a4c; }
+.pfl-tile.s3 b { color: #8a3fc0; }
+.pfl-tile.s4 b { color: #c8701a; }
+.pfl-tile.s5 b { color: #b8860b; }
+.pfl-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.pfl-mode { min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#7a5a2a, #4a3416); color: #fffdf6; font-family: inherit; cursor: pointer; }
+.pfl-mode b { font-family: var(--display); font-size: 16px; line-height: 1; }
+.pfl-mode small { font-size: 12px; font-weight: 700; }
+.pfl-mode:disabled { cursor: default; opacity: 1; }
+.pfl-mode.picked { border-color: #7fd0c4; box-shadow: 0 0 12px rgba(127, 208, 196, 0.7); }
+.pfl-mode.won { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+.pfl-mode.lost { background: linear-gradient(#2a2330, #15111a); color: #b9b2c9; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .pairflip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .pairflip .game-head { grid-column: 1 / -1; }
+  .pairflip .pfl-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; max-width: 280px; }
+  .pairflip .pfl-tile { min-height: 44px; }
+  .pairflip .pfl-mode { min-height: 44px; }
+  .pairflip .dice-message, .pairflip .bj-panel, .pairflip .hint { grid-column: 2; width: 100%; margin: 0; }
+  .pairflip .hint { display: none; }
+  .pairflip .bj-panel { gap: 6px; }
+  .pairflip .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
+  .pairflip .chips .chip { width: 40px; height: 40px; font-size: 12px; }
+}
