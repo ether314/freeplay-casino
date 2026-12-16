@@ -15,13 +15,26 @@ set -u
 # --blocks (queue 232 (2)): the --quick gate with a time per block (the gap since each block's line printed), then the gate's own exit code.
 if [ "${1:-}" = "--blocks" ]; then
   bash "$0" --quick 2>&1 | python3 -u -c "
-import sys, time
+import re, sys, time
 t = prev = time.time()
+rows = []
+verdicts = []
 for line in sys.stdin:
     now = time.time()
-    print('%7.1f  %s' % (now - prev, line.rstrip()[:150]), flush=True)
+    gap = now - prev
+    text = line.rstrip()
+    print('%7.1f  %s' % (gap, text[:150]), flush=True)
+    if re.search(r'\bexit \d+\b', text):
+        verdicts.append(text[:150])
+        rows.append((gap, text.split()[0]))
     prev = now
 print('TOTAL %.1f' % (time.time() - t), flush=True)
+bad = [v for v in verdicts if not re.search(r'\bexit 0\b', v)]
+slow = sorted(rows, reverse=True)[:3]
+print('VERDICT %d blocks, %d not at exit 0; slowest: %s' % (len(verdicts), len(bad), ', '.join('%s %.1f s' % (n, g) for g, n in slow)), flush=True)
+print('VERDICT LINES', flush=True)
+for v in verdicts:
+    print(v, flush=True)
 " | tee "${2:-/dev/null}"
   exit "${PIPESTATUS[0]}"
 fi
