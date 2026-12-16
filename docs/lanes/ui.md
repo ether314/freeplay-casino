@@ -54662,3 +54662,11 @@ Lobby checks are now close to saturated; the next items cover game screens the l
 4. Lobby at 1920×1080 (large desktop): `audit.cjs --ids lobby --widths 1920 --height 1080`. Check: exit 0.
 5. Lobby tile parts at 1920×1080: `tile-parts.cjs --seed-best --width 1920 --height 1080`. Check: exit 0.
 - Queue status: set 1895 queued. Start item 1 at the next run.
+
+### Set 1895 results (2026-12-16)
+- Item 1 (DONE, clean): `landscape-check.cjs --viewports 568x320 --ids lobby`: 0 sideways, 0 main action below, 1 dialog with Close in reach. The lobby's first tile top sits at 2076 px (below the fold, the lobby's scroll-down layout).
+- Item 2 (DONE, clean): `focus-contrast.cjs --width 390 --height 844 --ids lobby`: 0 of 160 under 3:1.
+- Item 3 (DONE, clean): `name-check.cjs`: exit 0.
+- Item 4 (DONE, clean): `audit.cjs --ids lobby --widths 1920 --height 1080`: clean.
+- Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 1920 --height 1080`: 471 tiles, 0 overlapping, 0 outside.
+- Queue status: set 1895 complete. Next: set 1896, written at the next run.
