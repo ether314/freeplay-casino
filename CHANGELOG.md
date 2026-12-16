@@ -473,9 +473,9 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a desktop screen 600 to 760 px tall (such as 1280 by 720), Roulette's table is drawn at 90 percent, so its bottom row no longer sits on the chip row and the bet line. Nothing changes on taller screens or on phones.
 
-## UI lane: Marbles' back link is a 44 px tap target on a desktop screen
+## UI lane: Four games' back links are 44 px tap targets on a desktop screen
 
-- On a desktop screen (1024 px wide and 600 px tall or more), Marbles' header back link draws at 44 px tall, not 35 px. Nothing changes on phones.
+- On a desktop screen (1024 px wide and 600 px tall or more), the header back links of Marbles, Bingo, Coin Pusher and Wheel draw at 44 px tall, not 35 to 37 px. Nothing changes on phones.
 
 ## UI lane: The arcade's text links are 44 px tall on a desktop screen
 

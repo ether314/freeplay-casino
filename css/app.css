@@ -3151,9 +3151,10 @@ body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff; }
   body .game.roulette .rt-grid, body .game.rouletteboost .rt-grid { zoom: 0.9; }
 }
 
-/* Set 1613 (zoomed back links): the marbles stage is zoomed 0.8 on a desktop screen, so its header back link is 55 CSS px to draw at 44. */
+/* Set 1613 (zoomed back links): the marbles and bingo stages are zoomed 0.8 on a desktop screen, so their header back links are 55 CSS px to draw at 44; coin pusher and wheel are zoomed 0.85 (52 px). */
 @media (min-width: 1024px) and (min-height: 600px) {
-  body .game.marbles .game-head a.back { min-height: 55px; margin-block: -13px; }
+  body .game.marbles .game-head a.back, body .game.bingo .game-head a.back { min-height: 55px; margin-block: -13px; }
+  body .game:is(.coinpusher, .wheel-game) .game-head a.back { min-height: 52px; margin-block: -12px; }
 }
 
 /* Set 1612: the arcade's text links (the next game, the achievements count and the level) are 44 px tall on a desktop screen (1024 px wide, 600 px tall or more) with a -10 px margin, so the lines keep their height. */
