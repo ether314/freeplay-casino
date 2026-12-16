@@ -54212,6 +54212,10 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 3. (DONE, no change) `close-box` on all 456 routes at 320 and 390 px: 1,286 dialog checks; Close outside its box or the viewport 0; no Close control 0. `sticky-focus` at 390 and 1280: 542 focused controls over 21 screens, 0 under the top bar.
 - Queue status: set 1860 closed (decisions and clean checks, no code change). Set 1861 next, from the Vision list at the start of the next run.
 
+## Set 1861: the focus ring on Keno and Gumdrop Falls, third attempt (2026-12-16; closed, parked)
+1. (PARKED, Tried: 3 times) The theme ring (`css/theme.css` line 106, `#4a22c8` with `!important`) is 2.1 to 2.8:1 on the dark Keno and Gumdrop Falls boards. Tried: (a) a pale lilac `#d9c8ff` ring on all four screens: Keno Add passes, but the game header links (cream) and Gumdrop's mid-tone pink buttons fail (12 of 218 failing); (b) the lilac limited to controls outside `.game-head`: Keno passes at 1280 and 390, Gumdrop buttons still fail (6 of 218); (c) the lilac by width (`min-width` 901 px, then 1100 px): the light and dark panels switch at widths that depend on layout, so 1024 and 1100 px fail (8 of 188). Reverted: no change. Unblock: a ring that holds on both light and dark (for example a two-tone ring: a light outline and a dark box-shadow halo), tried on Gumdrop's pink stage with focus-contrast. Not a person's decision: the lane can try it next time.
+- Queue status: set 1861 closed (parked item, no change). Set 1862 next, from the Vision list at the start of the next run.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
