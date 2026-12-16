@@ -35,8 +35,11 @@ out=$(node tools/playtest/tile-sweep.cjs --all --strict --floor "${SWEEP_FLOOR:-
 printf '%-22s exit %s  %s\n' "tile-sweep-all" "$code" "$(printf '%s\n' "$out" | grep -E '^(base|phone|band)' | tr '\n' ' ' | cut -c1-150)"
 # one line of row totals per rule, so the family table can be checked by eye (queue 203 item 1)
 printf '%s\n' "$out" | awk -F'\t' '$1=="base"||$1=="phone"||$1=="band"{t[$1]=$3} END{printf "sweep rows: base %s, phone %s, band %s\n", t["base"]+0, t["phone"]+0, t["band"]+0}'
-
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | head -8; }
+# the wide families (pusher, pegs, marbles, stadium, gem stack, lucky): the full picture cut to 600 px against its master (queue 204 item 1; about three minutes)
+out=$(node tools/playtest/tile-sweep.cjs --full --strict --floor "${SWEEP_FLOOR:-38}" 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "tile-sweep-full" "$code" "$(printf '%s\n' "$out" | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -E '^full' | head -4; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
