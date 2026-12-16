@@ -54781,4 +54781,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Featured banner name at 320 px: `name-check.cjs` and `text-widows.cjs --ids lobby --widths 320`. Check: both exit 0.
 4. Recently played chips at 320 px with the seed: `overlap-check.cjs --ids lobby --seed-recent --width 320 --height 568`. Check: exit 0.
 5. Lobby tile parts at 768 px: `tile-parts.cjs --seed-best --width 768 --height 1024`. Check: exit 0.
-- Queue status: set 1903 queued. Start item 1 at the next run.
+## Set 1903 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): tile names at 390 px: 471 `a.tile` links, 0 without a name, 0 whose accessible name (text, ENTER aria-hidden) lacks the tile title.
+- Item 2 (DONE, clean): `audit.cjs contrast --ids lobby --widths 390 --height 844`: exit 0, "CONTRAST: clean (1 screens at 390 px)".
+- Item 3 (DONE, clean): `name-check.cjs` exit 0 (471 tiles, 0 mismatches); `text-widows.cjs --ids lobby --widths 320` exit 0 (1904 measured, 0 one-word).
+- Item 4 (DONE, clean): `overlap-check.cjs --ids lobby --seed-recent --width 320 --height 568` exit 0 (621 controls, 0 overlapping pairs).
+- Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 768 --height 1024` exit 0 (471 tiles, 0 overlapping badge pairs, 18 best pills, 0 parts outside tile).
+
+## Set 1904: focus, tap targets, landscape and clipping on the lobby (written 2026-12-16)
+1. Focus rings on tiles at 390 px: `node tools/ui/focus-contrast.cjs --width 390 --height 844 --ids lobby`. Check: exit 0.
+2. Tap sizes of the filter chips and shelf controls at 320 px: `node tools/ui/tap-size.cjs --width 320 --height 568 --ids lobby`. Check: exit 0.
+3. Landscape phone (844 by 390): `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby`. Check: exit 0.
+4. Clipped text on the lobby at 390 px: `node tools/ui/clip-scan.cjs --width 390 --height 844`. Check: exit 0.
+5. Small text on the lobby at 390 px: `node tools/ui/small-text.cjs --below 11`, lobby only if the tool takes ids. Check: the count of text under 11 px is recorded; any new line under 11 px is fixed or named.
+- Queue status: set 1904 queued. Start item 1 at the next run.
