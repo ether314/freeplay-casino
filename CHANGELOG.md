@@ -501,6 +501,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Four Doors' doors fit a 360 px phone
+
+- At 380 px wide and less the four doors were 83 px wide in a 70 px column, so each door overlapped its neighbour by 4 px. On those widths each door now fills its column; the 120 px height is unchanged. Wider phones and desktops are unchanged.
+
 ## UI lane: Keno's bet line no longer covers its chips on a short desktop screen
 
 - On a desktop window 1024 px wide and 600 to 799 px tall, the keno screen is zoomed to 75%, so its chip row sits above the sticky bet line (Add, Halve, Double, Play) instead of under it. At 1280 by 720 and 1024 by 768 the overlap check found 8 overlapping pairs each; it finds none now, and nothing folds at 1024 by 600, 1024 by 768 or 1280 by 720. Phone widths and taller desktop windows are unchanged.

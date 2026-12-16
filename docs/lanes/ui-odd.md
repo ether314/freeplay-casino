@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Roulette and Keno at 360 by 800: the 360 sweep (set 1627 item 3) finds 6 pairs in Roulette (Bet on 0 against Clear, Repeat last and Spin) and 12 in Keno and Keno Boost (the number cells and Halve, Double and Play). Roulette is clean at 390 by 844; Keno at 390 is the known limit. Tried: none yet for these two; both are narrow-phone layouts of the same kind as the keno dock fix of set 1625 (sticky bet line over controls). Would unblock: a 360 band rule for keno's dock (zoom, as in set 1625) and a Roulette bet-row gap check at 360.
 - Keno and Keno Boost at 1280 by 720: the overlap check finds 8 pairs (Add and Play, Halve and Double against the chip row above the sticky bet line; 463 routes, 8847 controls). Tried: (1) keno left out of the set 1607 600 to 799 px bet-tool rule (min-width 44 px, margin -10 px): still 8 pairs; (2) Play button padding 8 px in that band: still 8 pairs. Both reverted. Folds 0; 1024 by 600 clean. Evidence: probe of .game.keno .bet-line at 1280 by 720 (row 638 to 720, Play 60 px tall at y 648, Halve and Double at y 657). Would unblock: the sticky bet line's position over the chip row at this height (a layout decision for the keno stage, not a size change).
 - Tried (set 1617, Blackjack at 561 by 844): zoom 0.9 and 0.8 on the blackjack and boost screens in the 480 to 600 px, 800 to 900 px band. The Deal bottom moves only from 947 to 929 px (0.9) and 910 px (0.8), so most of the height is outside the zoomed element: the fold is in the stage's fixed-size parts. Reverted. Unblock: a layout change in the blackjack stage (the table and hand rows, games lane) with a fold check at 561 by 844 and 390 by 844.
 - Tried (set 1615, Marbles' pick squares at desktop bars): 55 CSS px squares (drawn at 44 on the 0.8 stage). At 1024 by 768 and 1280 by 720 the pick row folds the action button by 1 route (Start race); at 1024 by 600 folds 0. Under-44 at 1024 by 768 went 5 to 0. Reverted: fold priority. Unblock: a height change in the marbles track or the pick row (games lane marbles stage) before the squares can grow.
@@ -9260,7 +9261,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3, fold check at 390 by 844 (462 routes): 0 folds, 101 stages measured. Clean.
 - Item 2, keno cells at 1280 by 720 and 1024 by 768 after the set 1625 75 percent zoom: the 160 cells draw at 26 by 26 px (1280 by 720) and 33 by 33 px (1024 by 768), down from 34 px before the zoom. The count under 44 px is unchanged (160 cells, already under before). Decision: keep the zoom. The 75 percent zoom is the only setting that clears the 8 overlapped pairs, and an overlapped control cannot be tapped at all, so a smaller cell that can be tapped is the better trade. Parked as a regression to recover: a wider board in this band would need the dock widened too (a layout change), so it is Vision for a later set, not a fix now.
 
-## Queue for set 1627 (next; written 2026-12-16)
+## Set 1627 items 2 and 3, and set 1628 item 1 (2026-12-16)
+- Set 1627 item 2, tap census at 1024 by 768 (5993 targets): 230 under 44 px. By family: keno cells 160 (33 px, the 75 percent zoom trade-off), step buttons 28, plus and minus buttons 19, Marbles picks 5, back links 2, other buttons 2 and 14 at 30 to 36 px. The keno family is the recorded trade-off; the rest are unchanged.
+- Set 1627 item 3, overlap sweep at 360 by 800 (463 routes): 24 pairs in three families. Four Doors (6, the doors 4 px into each other) fixed in set 1628 item 1 below. Roulette (6) and Keno (12) parked in Blocked.
+
+## Queue for set 1628 (next; written 2026-12-16)
+1. (done in set 1628: 6 pairs to 0, 0 folds at 360 by 800 and 390 by 844) Four Doors at 360 by 800.
+2. Roulette at 360 by 800: find the cause of the Bet on 0 pairs (the zero spot's width or the bet row's gap) and fix it only if the fix adds no fold. Check: overlap-check and fold-check at 360 by 800 and 390 by 844 for roulette and rouletteboost, both 0.
+3. Keno dock at 360 by 800: test the set 1625 approach (zoom in a band) for keno and keno boost at 360 wide. Check: overlap-check 0 at 360 by 800, fold-check 0, 390 by 844 keno unchanged.
+
+## Queue for set 1627 (done; items recorded or dropped)
 1. Keno board width in the 600 to 799 band: test a 440 px board (the dock widened to match) with the 75 percent zoom, so the cells draw at 28 to 30 px instead of 26 to 33. Check: overlap-check and fold-check at 1280 by 720, 1024 by 768 and 1024 by 600 stay 0; small-target count not higher than 168 on the two routes.
 2. Full census at 1024 by 768 (tap-size, all routes), recorded per family, since the set 1625 zoom changed the keno and Keno Boost counts. Check: census recorded; any family newly under 44 px by the zoom named.
 3. Vision: a phone 360 by 800 full-list overlap sweep (not run since set 1622). Check: overlapping pairs recorded; any new pair fixed or parked.
