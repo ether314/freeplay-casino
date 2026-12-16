@@ -1,3 +1,7 @@
+## UI lane: the no-script message has the phone gutter
+
+With JavaScript off, the lobby's "Freeplay needs JavaScript to run." sat flush against the left edge at phone widths. It now has a 16 px gutter and the game font.
+
 ## Games lane: new game Hint Shop and Hint Shop Boost
 
 Hint Shop and Hint Shop Boost: buy a hint (none, odd or even, a pair of faces) about a hidden die, then guess it; every hint and every strategy returns exactly 96% (Boost 102%).
