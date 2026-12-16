@@ -54468,3 +54468,11 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Item 4 (DONE, clean): `arcade-hud.cjs --widths 320`: no overflow or null text on 9 arcade routes.
 - Item 5 (DONE in form, measured nothing): `picture-gap.cjs --ids lobby` reports 0 pictures on the lobby, so the featured banner's coin art was not measured. Open: a lobby picture-gap probe is needed; queued for set 1884.
 - Queue status: set 1883 complete. Next: set 1884, five new Vision items, written at the next run.
+
+## Set 1884: the lobby's pictures and the rest of the cabinets (written 2026-12-16)
+1. Lobby picture gaps: `picture-gap.cjs` finds no pictures on the lobby (set 1883). Measure the featured banner's coin art and the tile art gaps with a probe that uses the `.fb` and `.tile-frame` boxes. Check: 0 gaps under 10 px at 390 and 1280, recorded in the notes.
+2. The cabinet containment for the other stage markup: find the outer box for dice, keno and roulette (their `.stage` or `.game` child that holds the board) and run the containment probe there. Check: 0 parts outside that box at 390.
+3. `small-text.cjs --below 11 --width 390 --height 844 --ids dice,keno,slots,roulette`. Check: 0 elements, or a recorded decision per class.
+4. `focus-return.cjs --width 320 --height 568` (set 1875 ran it at 390). Check: exit 0.
+5. `landscape-check.cjs --viewports 844x390 --ids dice,keno,slots,roulette`. Check: 0 sideways scroll, 0 main action below the viewport.
+- Queue status: set 1884 queued. Start item 1 at the next run.
