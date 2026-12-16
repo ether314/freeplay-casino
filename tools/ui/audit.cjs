@@ -89,7 +89,7 @@ const takeIds = (v, games) => {
 // ---- `source`: no browser. The strings in js/ must not say "dollar" (the currency is ₿), and "play money" only where the play-money
 // disclosure says it: the footer link, its page and its route. The page checks see rendered text only, so a message that shows rarely
 // (for example the one for a bet the balance cannot cover) needs this check too. Comments are skipped.
-const SOURCE_ALLOWED = new Set(["'Play money'", "'The crypto tokens in this salon are play money. They have no cash value.'", "'#/play-money'", "'play-money'"]);
+const SOURCE_ALLOWED = new Set(["'Play money'", "'The crypto tokens on this site are play money. They have no cash value.'", "'#/play-money'", "'play-money'"]);
 const sourceFindings = () => {
   const files = [];
   const walk = (dir) => {

@@ -234,6 +234,7 @@ of a few minutes.
 - `node tools/ui/clip-scan.cjs [--width N --height N --control]` finds visible text clipped by its own overflow-hidden box, measured on the text's own rectangle; it exits 1 on any. `--control` plants a clipped label to prove the scan sees one.
 - `node tools/ui/audit.cjs contrast --dialogs [--widths N --height H]` also opens "Your numbers" and each Paytable and checks their text against WCAG AA (set 1742); a clean run prints how many dialogs it measured.
   that has one, and exits 1 when any is closer than `--min` px. It is a measurement, not part of `all`; it takes about a minute.
+- `node tools/ui/style-diff.cjs dump OUT.json "route@WIDTH[:dlg]" ...` writes one hash per element of its computed style (75 properties; `-` is the lobby, `:dlg` opens the Paytable); `compare A.json B.json [NOISE.json]` exits 1 when an element differs between two builds. Dump the older build from a `git worktree`, and the newer one twice: the second is the noise reference (clouds that drift, 3D tiles that draw late). For a change that reorders or moves stylesheets, such as a game's sheet loaded on demand (`js/style-on-demand.js`).
 - `node tools/ui/arcade-hud.cjs [--widths 320,390] [--control]` checks the nine arcade mini-games' stat boxes: each label and value
   must sit inside its box (measured by text extent, so a value that runs out of its box is seen), and the start card must not print
   "null". It exits 1 on any. `--control` makes one value too wide on purpose and passes only if the check reports it.

@@ -1,0 +1,22 @@
+/* Gem Echo: the rendered pads (art lane, 2026-12-15, queue item 25). The pads were flat radial gradients, dimmed to half opacity, with a CSS glow when lit.
+   Now each pad is a faceted gem in a gold bezel with four claws (assets/gemecho/plates.webp, made by tools/assets/gemecho-pieces.py): eight pictures side by side, a
+   dark one and a lit one for each of ruby, emerald, topaz and amethyst. A waiting pad shows its dark picture at full opacity, a lit one (the game's .on class, while the
+   sequence plays and while you tap) its lit picture; the game's own pop (scale 1.04), its coloured glow and its 0.12 s transition are untouched. Loaded on demand by
+   js/card-skin.js when a .ge-grid is on the page. Only the pad's picture, border and opacity change, never its size, and the state comes from the classes the game sets,
+   so nothing in js/minigames/echo.js is touched. */
+html body .ge-grid .ge-pad {
+  border: 0;
+  border-radius: 15.4%;
+  opacity: 1;
+  background-repeat: no-repeat !important;
+  background-size: 800% 100% !important;
+  background-image: url('../assets/gemecho/plates.webp') !important;
+}
+html body .ge-grid .ge-ruby { background-position: 0% 0 !important; }
+html body .ge-grid .ge-ruby.on { background-position: 14.2857% 0 !important; }
+html body .ge-grid .ge-emerald { background-position: 28.5714% 0 !important; }
+html body .ge-grid .ge-emerald.on { background-position: 42.8571% 0 !important; }
+html body .ge-grid .ge-topaz { background-position: 57.1429% 0 !important; }
+html body .ge-grid .ge-topaz.on { background-position: 71.4286% 0 !important; }
+html body .ge-grid .ge-amethyst { background-position: 85.7143% 0 !important; }
+html body .ge-grid .ge-amethyst.on { background-position: 100% 0 !important; }

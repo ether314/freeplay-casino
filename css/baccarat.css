@@ -28,7 +28,7 @@
 .bac-zone:disabled { opacity: 0.55; }
 .bac-zone-name { font-family: var(--display); font-size: 20px; letter-spacing: 0.06em; }
 .bac-zone-odds { font-size: 12px; color: var(--muted); font-weight: 800; letter-spacing: 0.04em; }
-.bac-zone.bac-player.on { border-color: #7fb0ff; background: linear-gradient(180deg, #3a7bff, #1e4fc0); box-shadow: 0 4px 0 #0f2a6a; }
+.bac-zone.bac-player.on { border-color: #7fb0ff; background: linear-gradient(180deg, #2f6ae6, #1a46ad); box-shadow: 0 4px 0 #0f2a6a; }
 .bac-zone.bac-banker.on { border-color: #ff9aa6; background: linear-gradient(180deg, #e0364a, #a31c2c); box-shadow: 0 4px 0 #5a0e18; }
 .bac-zone.bac-tie.on { border-color: #9dffc8; background: linear-gradient(180deg, #22c17a, #11804f); box-shadow: 0 4px 0 #07452a; }
 .bac-zone.on .bac-zone-odds { color: rgba(255, 255, 255, 0.85); }

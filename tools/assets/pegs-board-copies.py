@@ -28,6 +28,9 @@ def cover_crop(im, w, h):
 
 
 def main():
+    # SUPERSEDED 2026-12-15 (art lane, queue item 9): the board backdrop is now a render of its own, made by tools/assets/pachinko-board.py and
+    # pachinko-board-finish.py. This script would overwrite those two files with the old centre crop, so it refuses to run.
+    sys.exit("pegs-board-copies.py is superseded by tools/assets/pachinko-board.py and pachinko-board-finish.py: running it would overwrite the rendered board")
     for src, scale_w, out in JOBS:
         im = Image.open(src).convert("RGB")
         scale_h = scale_w * BOARD_H // BOARD_W

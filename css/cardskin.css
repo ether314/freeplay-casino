@@ -1,0 +1,10 @@
+/* Cards that wear the rendered table's faces and back (js/card-skin.js, art lane, 2026-12-14). The sheet loads when the first card appears.
+   The games style their cards with a gradient, a border and a radius of their own, some inline, so these rules say !important: the picture is
+   the card. The rank and suit text stays in the page, invisible, for screen readers and for anything that reads it back. */
+.cs-on, .cs-back { background-color: transparent !important; background-repeat: no-repeat !important; background-position: center !important; background-size: 100% 100% !important; border-color: transparent !important; border-radius: 5.5% / 3.9% !important; }
+.cs-on { background-image: var(--cs-face) !important; }
+.cs-back { background-image: var(--cs-back) !important; }
+/* the text goes two ways: spans inside the card are made invisible, and a card whose own text is the rank and suit (Let It Ride's, the pick games') has no
+   span to hide, so its font size collapses. The card's size never depends on its text: every skinned family sets a width and a height. */
+.cs-on, .cs-back { font-size: 0 !important; }
+.cs-on > *, .cs-back > * { opacity: 0 !important; }

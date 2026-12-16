@@ -18,11 +18,14 @@ export function webglAvailable() {
 // 2026-11-24). The limit is 1,200,000 now. This costs each table up to about 2.25 times the fill rate on a 3x phone, which headless rendering cannot measure:
 // an old 3x phone is the thing to watch.
 const SMALL_STAGE_DEVICE_PX = 1200000;
-export function pixelRatioFor(container) {
+// `limit` lets one stage set its own size for the 3x ratio. Blackjack's overlay passes 1,800,000: its phone stage is 358 by 430 CSS px since the rendered
+// table (1,385,000 device pixels at 3x, over the shared limit, so it read 0.67 again), and it draws only cards, chips and shades on a clear canvas, so the
+// extra pixels are nearly all empty (art lane, 2026-12-14; tools/assets/check-sharpness.cjs --dpr=3 blackjack).
+export function pixelRatioFor(container, limit = SMALL_STAGE_DEVICE_PX) {
   const dpr = window.devicePixelRatio || 1;
   const r = container.getBoundingClientRect();
   const area = r.width * r.height * dpr * dpr;
-  return area > 0 && area <= SMALL_STAGE_DEVICE_PX ? Math.min(dpr, 3) : Math.min(dpr, 2);
+  return area > 0 && area <= limit ? Math.min(dpr, 3) : Math.min(dpr, 2);
 }
 
 /** A renderer appended to `container`. Returns { THREE, renderer }. */
@@ -132,13 +135,13 @@ export function trackOnScreen(el, margin = '80px') {
   return { get on() { return on; }, stop() { watcher?.disconnect(); } };
 }
 
-export function fitToContainer(container, renderer, onSize) {
+export function fitToContainer(container, renderer, onSize, { smallStagePx } = {}) {
   const apply = () => {
     const w = Math.max(1, container.clientWidth);
     const h = Math.max(1, container.clientHeight);
     // the ratio follows the stage's size, not the size it had when the renderer was made: a stage made before its container was laid out (the
     // Blackjack table) got the 2x fallback for good (art lane, 2026-11-24; tools/assets/check-sharpness.cjs --dpr=3)
-    renderer.setPixelRatio(pixelRatioFor(container));
+    renderer.setPixelRatio(pixelRatioFor(container, smallStagePx));
     renderer.setSize(w, h, true);
     onSize(w, h);
   };
