@@ -9238,8 +9238,11 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1623 item 3 (Keno Boost at 390 by 844, decided 2026-12-16)
 - Measured again: folds 0; overlapping pairs 0; known 6 (Halve and Double bet, and Play, at 44 by 51 px, in the tool's KNOWN_LIMITS). The bet row is the keno dock's own sticky line, so a row-height change would move Play off the fold. Decision: keep the known limit, unchanged. Item closed.
 
+## Set 1624 item 1 (1280 by 720 tap census, 2026-12-16)
+- Under 44 px: 323 of 6003 targets (set 1623 recorded 335). Folds 0. By family: keno cells 160 (34 by 34, parked: a larger cell overlaps), lottery squares 49 (39 by 39, parked: 44 px pushes Draw under the fold), step buttons 28 (22 to 24 px), spot buttons 18 (40 px tall, roulette), pm buttons 16 (33 px), and 52 others at 35 to 54 px. No change made: every family with a fix is parked with its evidence above, and the fold outranks the tap size.
+
 ## Queue for set 1624 (next; written 2026-12-16)
-1. 1280 by 720 small-target census after set 1623 (`node tools/ui/tap-size.cjs --width 1280 --height 720`): record the count per family and the three largest, and fix one family only if its fix adds no fold or overlap. Check: census recorded; fold-check and overlap-check at 1280 by 720 both 0 after any change.
+1. (done in set 1624: census recorded, no change) 1280 by 720 small-target census after set 1623 (`node tools/ui/tap-size.cjs --width 1280 --height 720`): record the count per family and the three largest, and fix one family only if its fix adds no fold or overlap. Check: census recorded; fold-check and overlap-check at 1280 by 720 both 0 after any change.
 2. 561 by 844 full fold census (`node tools/ui/fold-check.cjs --width 561 --height 844`), last re-run before the Blackjack felt fix of set 1620. Check: folds recorded; any new fold fixed with its tap count noted.
 3. Landscape 667 by 375 Three Doors tap targets (18 under 44 px, set 1608): try a zoom of 0.85 in that band only. Check: fold-check at 667 by 375 stays 0; Three Doors small-target count recorded either way.
 
