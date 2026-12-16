@@ -55151,4 +55151,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Headings of the game screens name the games: `node tools/ui/headings.cjs --ids dice,slots,keno`. Check: exit 0.
 4. Focus after Escape from a Paytable at 320 by 568: `node tools/ui/focus-return.cjs --width 320 --height 568`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1931 queued. Start item 1 at the next run.
+## Set 1931 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `dialog-widows --ids dice,slots`: 3 dialogs, 7 paragraphs at 390, 0 one-word last lines.
+- Item 2 (CLEAN, checked by simulator): `return-text --paytable --ids dice,slots`: 0 mismatches; dice has no Paytable control; the slots Paytable reads 101%, which no note states, so it was checked with `node tools/simulate-slots-exact.mjs`: Gem Rush exact return 101.0000% (Gem Rush Boost 102.0000%). Match.
+- Item 3 (CLEAN): `headings --ids dice,slots,keno` at 390: 3 routes, one title heading each.
+- Item 4 (CLEAN): `focus-return --width 320 --height 568`: 699 dialogs, 0 focus lost.
+- Item 5: nothing to ship.
+
+## Set 1932: the lobby's keyboard tour at 390 and the arcade screen (written 2026-12-16)
+1. Tab order on the lobby at 390 by 844 reaches the header, the banner controls, the filter chips, then the first shelf: `node tools/ui/audit.cjs keyboard --ids lobby --report <scratchpad>/kb1932.txt`. Check: exit 0.
+2. The arcade screen at 390 by 844: `node tools/ui/audit.cjs --ids arcade --widths 390`. Check: exit 0.
+3. The arcade stat boxes: `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0.
+4. The arcade tile links at 390 name their games: a probe of the arcade tiles' names against their titles, as set 1903 item 1 did for the lobby. Check: 0 mismatches.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1932 queued. Start item 1 at the next run.
