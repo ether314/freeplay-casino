@@ -9410,10 +9410,15 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (focus-return at 412 by 915): dialogs opened and closed by Escape 691, not opened 0, focus not returned 0. Clean.
 - Item 3 (name and title checks, whole list): name-check exit 0 (the page headings and tile names agree); title-check 477 game routes, 0 mismatches. Clean.
 
-## Queue for set 1649 (next; written 2026-12-16)
-1. The arcade mini-games' stat boxes (arcade-hud.cjs, the nine arcade games at 320 and 390): run it and record the exit line. Check: exit 0, or each finding named with its route and a fix or a parked note.
-2. The small-text count at 390 by 844 (small-text.cjs --below 11, the measurement): record the top classes, and pick the largest one that the lane owns for a size change within the policy. Check: the count before and after; no text below 11 px added.
+## Set 1649 items 1 and 2 (arcade stat boxes, small text at 390, 2026-12-16)
+- Item 1 (arcade-hud.cjs at 320 and 390): exit 0; nine arcade routes at 390 with no overflow or null text. Clean.
+- Item 2 (small-text.cjs --below 11 at 390): 82 text elements under 11 px across 14 of 481 routes. The largest: Plinko and Plinko Boost (17 each), the bucket labels at 7.0 px (plk-bucket, 34 spans); Twin Wheels (6 each, twn-bet at 10 px); Bucket Pick (5 each, bkt-bucket at 10 px); Bracket Pick (4 each, brk-player at 10 px); the hint and choice lines at 10 px. The Plinko labels are the games lane's file (plinko styles), so they are queued as a cross-lane change, not made here.
+
+## Queue for set 1649 (items 1 and 2 done; item 3 next)
+1. (done in set 1649 item 1: exit 0)
+2. (done in set 1649 item 2: 82 under 11 px; Plinko's 7 px bucket labels the largest, queued as item 4)
 3. The contrast audit on the lobby at 390 by 844 (audit.cjs contrast, background with a wait): record the count of findings and pick one family to fix if any lane-owned element fails. Check: the report file, and the finding count written here.
+4. Plinko's 7 px bucket labels (plk-bucket, 34 spans at 390): a cross-lane size change to the games lane's plinko stylesheet, only if it passes the lane rule (a commit starting `cross-lane change for the ui lane:`, one line in docs/lanes/cross-lane.md). Check: small-text count drops by the 34 spans; the plinko audit stays clean.
 
 ## Queue for set 1648 (done)
 1. The Keno family at 375 by 667 and 390 by 844 (the 3 folds left on the phone bar and the tall grid): write the decision with the tap cost at 0.75 and 0.5 (measured, not guessed), so the known limit has numbers. Check: a table in the notes; no rule change unless a zoom passes the 40-target policy.

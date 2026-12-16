@@ -76,6 +76,7 @@ def main():
         if "--dry-run" in sys.argv:  # queue 237 (2): print what --write would change, and write nothing
             added = [c for c in want if c not in have]
             removed = [c for c in have if c not in want]
+            print(f"board-panels: added {len(added)}, removed {len(removed)}")  # queue 246 (1): the same line as the write
             print(f"board-panels dry run: would add {len(added)} and remove {len(removed)}; css/scene.css unchanged")
             for c in added + removed:
                 print(("add " if c in added else "remove ") + c + owner_of(c))
@@ -110,8 +111,9 @@ def main():
 
 def selftest():
     """queue 242 (3): plant an owner-less extra in a temporary copy of the list, and check that --write refuses and leaves the copy alone."""
-    import shutil, tempfile
+    import hashlib, shutil, tempfile
     global SCENE
+    real_before = hashlib.sha256(open(SCENE, "rb").read()).hexdigest()  # queue 246 (3)
     src = open(SCENE, encoding="utf-8").read()
     planted = LIST.sub(lambda mm: mm.group(1) + ", ".join(found()) + ", .zzz-selftest-owner-less" + mm.group(3), src, count=1)
     tmp = tempfile.mkdtemp()
@@ -143,12 +145,18 @@ def selftest():
         SCENE, sys.argv, owner_of = old_scene, old_argv, real_owner
     after2 = open(path2, encoding="utf-8").read()
     shutil.rmtree(tmp2)
-    ok2 = rc2 == 0 and owned not in after2 and after2 != planted2
-    if ok and ok2:
-        print("SELFTEST owner-less removal refused, copy unchanged; owned extra removed by --write")
+    def boards_in(text):  # queue 247 (1): the listed boards of a copy
+        mm = LIST.search(text)
+        return [x.strip() for x in mm.group(2).split(",")] if mm else []
+    kept = boards_in(after2) == [b for b in boards_in(planted2) if b != owned]
+    ok2 = rc2 == 0 and owned not in after2 and after2 != planted2 and kept
+    real_after = hashlib.sha256(open(SCENE, "rb").read()).hexdigest()
+    real_ok = real_before == real_after
+    if ok and ok2 and real_ok:
+        print(f"SELFTEST owner-less removal refused, copy unchanged; owned extra removed by --write; other boards kept; real list unchanged; copy of {len(found())} boards")  # queue 246 (2), 247 (1)
     else:
-        print(f"SELFTEST FAILED: owner-less refused={ok}, owned removed={ok2}")
-    return 0 if (ok and ok2) else 1
+        print(f"SELFTEST FAILED: owner-less refused={ok}, owned removed={ok2}, real list unchanged={real_ok}")
+    return 0 if (ok and ok2 and real_ok) else 1
 
 
 if __name__ == "__main__":
