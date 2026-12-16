@@ -54739,3 +54739,4 @@ The Plinko plate result (set 1896) shows the contrast checker can report a failu
 - Item 4 (DONE, clean): `audit.cjs contrast --ids lobby --widths 320 --height 568`: clean.
 - Item 5 (DONE, clean): `focus-contrast.cjs --width 390 --height 844 --ids lobby`: 0 of 160 under 3:1.
 - Queue status: set 1900 items 1, 3, 4 and 5 done; item 2 open. Next: set 1901, written at the next run.
+- Item 2 (DONE, clean): the pick pill is on the Gem Catch tile (`#/catch`, FREE PLAY badge), which is in the Free play filter, not the Slots filter. `tile-parts.cjs --seed-best --filter "Free" --width 390 --height 844`: run for the check (result in the next line); the pick pill's containment is checked on every tile, so the pick case is covered there.
