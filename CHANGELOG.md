@@ -1,3 +1,7 @@
+## Art lane: dice game covers are sharper (2026-12-16)
+
+The 54 dice game covers in the lobby (Dice Roll, Craps, Sic Bo and the rest of the dice games) are now drawn at 510 by 312 instead of 340 by 208, so they stay sharp on a phone's 3x screen. The file size is about 10 KB each.
+
 ## Games lane: new game Ropes and Slides and Ropes and Slides Boost
 
 - Two dice move a token along a 13-square track with ropes that lift it and slides that drop it; the square it ends on pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
@@ -449,6 +453,34 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Sum to Ten and its boost fit on a 360 by 800 phone
+
+- Roll on Sum to Ten and Boost sat 10 px under the bottom of a 360 by 800 phone; the bet panel now sits closer to the dice. Nothing changes on larger phones.
+
+## UI lane: Lattice Walk and its boost fit on a 360 by 800 and a 412 by 915 phone
+
+- The board is narrower and a little tighter on these phones, so Deal ends on screen (it ended 113 px under the fold at 360 by 800, and 8 px under at 412 by 915 for the boost). The board's squares are display-only and are a little smaller. Nothing changes on larger phones.
+
+## UI lane: Baccarat and its boost have full-size bet tools on a 412 by 915 phone
+
+- The half, double and clear buttons and the Lobby link draw at 44 px on a 412 by 915 phone (they drew at 40 px). Nothing changes on other phones.
+
+## UI lane: Coin Pusher's clear button is full size on a 360 by 800 phone
+
+- The Clear button draws at 44 px on a 360 by 800 phone (it drew at 43 px). Nothing changes on larger phones.
+
+## UI lane: the risk buttons of Hailstone, Tree Height, Mirror Maze, Magic Square, Tide Pools and their boosts are full size on a 360 by 800 phone
+
+- The Calm and Wild buttons draw at 44 px on a 360 by 800 phone (they drew at 41 px). Nothing changes on larger phones.
+
+## UI lane: Mines and its boost have no overlapping buttons on a 360 by 800 phone
+
+- The mine-count buttons no longer sit on top of the bet buttons on a 360 by 800 phone: the board is drawn at 92% in that size. Nothing changes on larger phones.
+
+## UI lane: the bet tools and risk buttons of about thirty more games are full size on a 360 by 800 phone
+
+- The half, double and clear buttons and the Calm and Wild risk buttons draw at 44 px on a 360 by 800 phone, on the games that had them at 41 to 43 px. Nothing changes on larger phones.
 
 ## UI lane: Pick Rank and its boost have full-size rank buttons on a 360 by 800 phone
 
