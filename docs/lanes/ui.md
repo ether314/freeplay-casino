@@ -54370,3 +54370,41 @@ The slots fix (UI-1877-1) was a label on a mid-tone plate that one width passed 
 4. Keyboard focus at 390 px: `audit.cjs keyboard --report FILE` at 390 (the tool runs at 1280 by default; check whether it takes a width). Check: no visible control Tab skips, and no focus with no outline.
 5. Contrast of the lobby hero at 360×640: `audit.cjs contrast --ids lobby --widths 360 --height 640`. Check: exit 0.
 - Queue status: set 1878 queued. Start item 1 at the next run.
+
+### Set 1878 results (2026-12-16)
+- Item 1 (320×568 full sweep, 461 screens, 19 lines under 4.5:1):
+  - FIXED, UI-1878-1: lobby "HOLD & WIN" badge (1.84:1). The vault tile's decorative MINI bubble (`.bubble.b2`, z-index 4) painted over the badge (z-index 3) and its text. The badge now sits above it (`.tile-frame > .badge { z-index: 5; }`). Lobby contrast clean at 320, 390, 1280.
+  - OPEN, games lane: 18 Plinko bucket labels at 7 px (plinko and plinkoboost, black on bucket colours the checker samples at 1.28:1). The bucket colour and text colour are the games lane's decision (`css/plinko.css` line 36: `color: #000`). Logged in `docs/lanes/cross-lane.md` for the games lane. Not changed here.
+- Item 2 (390×844 full sweep, 461 screens): clean.
+- Item 3 (1280×800 full sweep, 461 screens): clean.
+- Item 4 (keyboard at 390 px, 460 screens): clean.
+- Item 5 (lobby at 360×640): clean.
+- Queue status: set 1878 complete. Next: set 1879, five new Vision items, written at the next run. The Plinko bucket item is with the games lane.
+
+## Set 1879: lobby tile overlaps (written 2026-12-16)
+The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other tile parts may overlap the same way.
+1. Overlap of lobby tile parts at 320×568: `overlap-check.cjs --ids lobby --width 320 --height 568`. Check: 0 overlapping pairs, or a fix.
+2. Overlap at 360×640: `overlap-check.cjs --ids lobby --width 360 --height 640`. Check: same.
+3. Overlap at 390×844: `overlap-check.cjs --ids lobby --width 390 --height 844`. Check: same.
+4. Dialog text contrast at 320×568: `audit.cjs contrast --dialogs --widths 320 --height 568`. Check: exit 0.
+5. Pills on game screens at 320: `two-pill-survey.cjs` and `overlap-check.cjs --ids dice,keno --width 320 --height 568`. Check: exit 0, 0 overlapping pairs.
+- Queue status: set 1879 queued. Start item 1 at the next run.
+
+### Set 1879 results (2026-12-16)
+- Item 1 (DONE, clean): `overlap-check.cjs --ids lobby --width 320 --height 568`: 607 controls, 0 overlapping pairs. Limit: this check measures controls only. It would not have seen the HOLD & WIN bubble (UI-1878-1), which is decoration; that fault was found by the contrast sweep instead. Items 2 to 5 need a decorative-part check too: add one if item 2 or 3 misses a fault.
+- Queue status: set 1879 item 1 done; items 2 to 5 next.
+- Item 2 (DONE, clean): `overlap-check.cjs --ids lobby --width 360 --height 640`: 607 controls, 0 overlapping pairs.
+- Item 3 (DONE, clean): same at 390×844: 0 overlapping pairs.
+- Added the check the limit in item 1 asked for: `tools/ui/tile-parts.cjs` (set 1879). It measures each lobby tile's badge against its `.bubble`, `.tile-pick` and pill parts (decoration included). First run found one real overlap, at 320, 390 and 1280: the "Today's pick" pill (top 10 px, right) sat on the FREE PLAY badge of the same tile (UI-1879-1). The first fix (`.tile-frame .tile-pick { top: 38px }`) did nothing: `css/minigames.css` sets the same selector later, so the rule is now `body .tile-frame > .tile-pick { top: 38px; }`. Re-run: 0 overlapping pairs at 320, 390 and 1280. Lobby controls still 0 overlapping at 320 px; lobby contrast clean at 320, 390, 1280.
+- Item 4 (next): `audit.cjs contrast --dialogs --widths 320 --height 568`.
+- Item 5 (next): two-pill survey and game-screen overlap at 320 px.
+- Item 4 (DONE, no new defect): `audit.cjs contrast --dialogs --widths 320 --height 568`: 463 screens; 18 lines, all the known Plinko bucket labels (games lane, set 1878); no dialog text fails.
+- Item 5 (DONE, clean): `overlap-check.cjs --ids dice,keno --width 320 --height 568`: 114 controls, 0 overlapping pairs. `two-pill-survey.cjs` (its run is at 390 px): 0 stacked two-pill rows; 22 routes whose last row is alone under 3+ pills are spanned by the `.ck-pays` grid rule it names.
+- Queue status: set 1879 complete; UI-1879-1 fixed the tile pill. Next: set 1880, five new Vision items, written at the next run.
+
+## Set 1880: tile and dialog follow-ups (written 2026-12-16)
+1. `tile-parts.cjs` at 568 px tall, 320 and 360 wide: check 0 overlaps (the 360 run is not yet done).
+2. `tile-parts.cjs` on the lobby at a 1024×768 desktop: check 0 overlaps.
+3. Pick pill contrast on the moved pill at 320 px: `audit.cjs contrast --ids lobby --widths 320 --height 568` (rerun after UI-1879-1; was clean in set 1879).
+4. Tile parts for the best-score pill (`.tile-best`, bottom-left) against the pick pill: extend `tile-parts.cjs` to check those two pairs, then run at 320 and 390.
+5. Ship `tile-parts.cjs` in the lane's check list: add one line to the lane notes' list of checks.

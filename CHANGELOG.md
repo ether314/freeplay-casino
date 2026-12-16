@@ -509,6 +509,12 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Sicbo, Mines and Pick Three fit a 320 by 640 phone
+
+- On a 320 px wide phone no taller than 640 px, the bet dock covered the bottom rows of Sicbo, Mines and Pick Three. Those screens are zoomed to 70% in that size band, so their bottom rows sit above the dock. Taller or wider phones are unchanged.
+- At 340 px wide and less, Gumdrop Falls' bet stepper is 12 px narrower, so its plus button no longer runs 6 px into SPIN.
+- On a 320 px phone no taller than 660 px, Gumdrop Falls' playfield is zoomed to 75%, so SPIN sits above the fold.
+
 ## UI lane: Four Doors' doors fit a 360 px phone
 
 - At 380 px wide and less the four doors were 83 px wide in a 70 px column, so each door overlapped its neighbour by 4 px. On those widths each door now fills its column; the 120 px height is unchanged. Wider phones and desktops are unchanged.
@@ -2058,6 +2064,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: the Cloudreach and Glasshouse Ember packs show their Phoenix a quarter bigger, so the mascot fills the label at lobby and rack sizes.
 - Pack Rip: the Tidepool Sprout pack now shows a wide magenta shell creature and the Gloomwood Sprout pack a blue crested one, so fewer Sprout packs share the same cat-eared blob; both banners match.
 - Pack Rip: the Hollowmoon Ember pack now shows a winged red-orange Ghostfire Phoenix and the Cindervale Ember pack a violet Ashen Phoenix, instead of two more orange crested Lions; both banners match.
+- Pack Rip: the Hollowmoon and Cindervale Ember packs show their Phoenix a little bigger, to fill the label like the other two Phoenix packs.
 - Pack Rip: seven pack pictures have a new mascot so that each set's three packs stand apart: the Tidepool Sprout (orange cat) and Ember (blue whale) packs, the Frostveil Sprout (orange), the Cindervale Sprout (teal), the Dawnpetal Sprout (cyan), the Gearwick Ember (a red-orange drake) and the Cloudreach Ember (a gold phoenix); the rack chips and the set banners follow.
 - Pack Rip: the Fairgleam Prism pack shows the blue Carousel Hart instead of the red Queen, so the set's three packs are red, yellow and blue.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
