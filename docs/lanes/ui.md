@@ -54231,6 +54231,10 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 3. (CHECKED, measurement) `two-pill-survey` at 390: 460 routes, 186 with an odds row, 0 stacked two-pill rows, 0 page errors. 22 routes have a last row with one pill spanned by the grid rule; that is the handled case, not a fault.
 - Queue status: set 1864 closed (no code change). The last several sets were checks that came back clean. Set 1865 next: write five new Vision items from the lane goal (phone and desktop look, not checks), each with its check, and start the first.
 
+## Set 1865: the lobby's Boost titles (2026-12-16)
+1. (DONE, UI-1865-1) The lobby had 60 one-word title lines at 320 px, all "Boost" titles. Cause, found in this set: the UI-1787-1 commit (cadcb1e71) only changed the search match to read non-breaking spaces; the non-breaking join it described was never added, so the last word could fall alone. Fix: js/lobby.js line 470 joins the name's last word to the one before it with a non-breaking space (`g.name.replace(/ (\S+)$/, '\u00a0$1')`). Check: `text-widows --ids lobby` at 320, 390 and 1280: one-word last lines 0 (was 60 at 320; 0 at 390 and 1280 before). `audit --ids lobby` exit 0 at 320 and 390; at 1280 by 800 exit 0; `text-spacing --ids lobby` clean; the search match still finds names (its match already reads non-breaking spaces).
+- Queue status: set 1865 item 1 done. Vision items 2 to 5 of set 1865 are written in the Vision list below: next is the first of them at the start of the next run.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
