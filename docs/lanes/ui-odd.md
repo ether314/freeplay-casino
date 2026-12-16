@@ -9417,7 +9417,17 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1649 item 3 (the lobby and game contrast audit, 2026-12-16)
 - audit.cjs contrast: clean on 958 screens at 390 and 1280 px (report in the scratchpad). No finding; no change.
 
-## Queue for set 1650 (next; written 2026-12-16)
+## Set 1650 items 1 and 3 (Plinko labels, and the 320 by 640 count, 2026-12-16)
+- Item 1 (Plinko): the bucket label is 7 px in a 17 by 16 px box (17 buckets across 315 px). A 9 px three-digit label is about 17 px wide and would overflow its cell. Decision: the 7 px label is the largest that fits this layout; no change. The games lane's plinko.css is left as it is.
+- Item 2 (Twin Wheels and Bucket Pick labels at 10 px): not changed in this run; the labels are at the lane's 10 px floor and the boxes were not measured. Queued for set 1651 with a measurement first.
+- Item 3 (fold-check 320 by 640): 212 folds of 480 routes. Grouped by action: see the scratchpad output; the largest groups are the same families as at 320 by 568 (Deal, Roll, Spin). Recorded; the families are the next section's first look.
+
+## Queue for set 1651 (next; written 2026-12-16)
+1. Twin Wheels' and Bucket Pick's labels (10 px): measure the label box and the text width first (the probe as for Plinko). Check: a size decision written with the box numbers; a change only if the label fits at 11 px without overflow.
+2. The 320 by 640 folds by family (212 of 480): group them with their Deal, Roll, Spin and Draw bottoms, and pick the one family with the smallest fold as the first rule, measured with its tap cost. Check: the grouped list in the notes; the first family's rule or a decided scroll with its numbers.
+3. The 320 by 640 overlap check on the final tree (background, with a wait). Check: the count recorded against 0 expected on the families the set 1630 rules cover.
+
+## Queue for set 1650 (items 1 and 3 done; item 2 queued for 1651)
 1. Plinko's bucket labels at 390 (7 px, 34 spans, set 1649 item 2): measure the plk-bucket rule and the label box first (probe: computed font size and the box width), then decide the size that fits the bucket without overlap. Check: overlap-check 390 by 844 on plinko and plinkoboost 0; the small-text count drops.
 2. Twin Wheels' bet labels (twn-bet, 10 px, 12 spans) and Bucket Pick's labels (bkt-bucket, 10 px): the same method, one family at a time, if the label box has room. Check: the small-text count per route, before and after.
 3. The 320 by 640 fold count on the final tree (background, with a wait): the bar where the sticky docks were zoomed in set 1630. Check: the count recorded; a new family named for the next section.
