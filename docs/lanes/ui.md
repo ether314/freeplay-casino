@@ -54913,4 +54913,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Lobby style-diff against the previous build (a `git worktree` of HEAD before the edit, then the edited build twice as noise): `style-diff compare` exit 0.
 4. Lobby audit at 390 and 1280: `node tools/ui/audit.cjs --ids lobby --widths 390,1280`. Check: exit 0.
 5. Ship: `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`. Check: exit 0.
-- Queue status: set 1913 queued. Start item 1 at the next run.
+## Set 1913 results (2026-12-16, all clean; shipped with this note)
+- Item 1 (DONE): the family has no live user. `grep -rn "hero-card\|hero-gems\|flat-hero" js/ index.html tools/playtest/` returns one hit, a comment in tools/playtest/banner.cjs naming the hero that is gone.
+- Item 2 (DONE): removed the rules of `.hero-card` (base, `::before`, the 560 px and the 420 px landscape fragments), `.hero-gems` (base, `.sym`, `.g1` to `.g4`, the 760 px and 620 px container fragments), `.hero-card.has3d .hero-gems` and the `.hero-card.flat-hero` container block in css/scene.css; in the multi-selector lines, only the hero selectors were taken out (the `.art-rays` animation-none list and the `.claim` landscape rule). Grep for the three names in css/: no hits.
+- Item 3 (DONE, clean): `style-diff` against HEAD 92aac0eb5 (worktree; the new build twice as noise): 0 of 4,975 elements differ at 320, 0 of 5,060 at 390, 0 of 5,092 at 1280.
+- Item 4 (DONE, clean): `audit.cjs --ids lobby --widths 390,1280`: clean.
+- Item 5: shipped with this note.
+
+## Set 1914: re-verify the lobby after the cleanup (written 2026-12-16)
+1. `node tools/ui/dead-classes.cjs`: the remaining DEAD lines are recorded. `.c1000`, `.c5000` and `.g4` are built by scripts (set 1912), so the scanner's list is a known false positive for them; name any other DEAD line and fix it the same way.
+2. `node tools/ui/audit.cjs contrast --ids lobby --widths 390 --height 844`. Check: exit 0.
+3. `node tools/ui/tap-size.cjs --width 390 --height 844 --ids lobby`. Check: exit 0.
+4. `node tools/ui/fold-check.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
+5. `node tools/ui/small-text.cjs --below 11`: the lobby stays off the list. Check: the lobby is not named.
+- Queue status: set 1914 queued. Start item 1 at the next run.
