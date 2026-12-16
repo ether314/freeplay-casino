@@ -55183,4 +55183,38 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 - Item 3 (CLEAN): shelf reach at 1024 by 768: 7 shelves, all scrollable, 0 unreachable last cards.
 - Item 4 (CLEAN): `text-widows --ids lobby --widths 1440`: 1944 measured, 0 one-word last lines.
 - Item 5: nothing to ship.
-- Queue status: set 1933 closed. Set 1934 is the next section; it is written in the next entry.
+- Queue status: set 1933 closed.
+
+## Set 1934: the tablet band, 768 by 1024, on game screens (written 2026-12-16)
+1. Fold check over every route at 768 by 1024: `node tools/ui/fold-check.cjs --width 768 --height 1024`. Check: folds 0, or each named route recorded with its stage and the cause.
+2. Tap sizes on three game screens at 768 by 1024: `node tools/ui/tap-size.cjs --width 768 --height 1024 --ids keno,dice,slots`. Check: exit 0.
+3. Overlap on the same three screens at 768 by 1024: `node tools/ui/overlap-check.cjs --width 768 --height 1024 --ids keno,dice,slots`. Check: exit 0.
+4. Clipped text at 768 by 1024: `node tools/ui/clip-scan.cjs --width 768 --height 1024`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1934 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `fold-check --width 768 --height 1024` over 486 routes: 486 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the band.
+- Item 2 (CLEAN): `tap-size --width 768 --height 1024 --ids keno,dice,slots`: 109 pointer targets, 0 under 44 px.
+- Item 3 (CLEAN): `overlap-check --width 768 --height 1024 --ids keno,dice,slots`: 127 controls, 0 overlapping pairs.
+- Item 4 (CLEAN): `clip-scan --width 768 --height 1024`: 0 clipped across 487 routes.
+- Item 5: nothing to ship.
+
+## Set 1935: the phone band at 360 by 740 on game screens (written 2026-12-16)
+1. Fold check at 360 by 740 over every route: `node tools/ui/fold-check.cjs --width 360 --height 740`. Check: each fold named by route and stage; the count is recorded (set 1876 recorded a 360 by 740 fold family as a scroll case).
+2. Tap sizes at 360 by 740 on keno, dice and slots: `node tools/ui/tap-size.cjs --width 360 --height 740 --ids keno,dice,slots`. Check: exit 0.
+3. Overlap at 360 by 740 on keno, dice and slots: `node tools/ui/overlap-check.cjs --width 360 --height 740 --ids keno,dice,slots`. Check: exit 0.
+4. Clipped text at 360 by 740: `node tools/ui/clip-scan.cjs --width 360 --height 740`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1935 results (2026-12-16)
+- Item 1 (DECISION, the set 1876 scroll case; no change): `fold-check --width 360 --height 740` over 486 routes: 193 action buttons below the 740 px fold, 101 stages measured, 0 gaps outside the band. A 360 by 740 phone is shorter than the 844 px phone the rules are checked at; each button is reached by scrolling, and the 390 by 844 check (set 1902 and 1918) has 0 folds. Recorded as the scroll case, as set 1876 decided.
+- Item 2 (CLEAN): `tap-size --width 360 --height 740 --ids keno,dice,slots`: 109 pointer targets, 0 under 44 px.
+- Item 3 (CLEAN): `overlap-check --width 360 --height 740 --ids keno,dice,slots`: 127 controls, 0 overlapping pairs.
+- Item 4 (CLEAN): `clip-scan --width 360 --height 740`: 0 clipped across 487 routes.
+- Item 5: nothing to ship.
+
+## Set 1936: the lobby and game screens' names in the browser tab and history (written 2026-12-16)
+1. Tab titles of every route: `node tools/ui/title-check.cjs`. Check: exit 0 (set 1915 ran it: 477 routes, 0 mismatches; repeat after the latest merges).
+2. The history: going Back from a game returns to the lobby with its title restored: a probe at 390 by 844 that opens a game, goes back, and reads `document.title`. Check: the title is "Freeplay" or the lobby's title.
+3. Every game route's first heading matches its tab title's game name: `node tools/ui/name-check.cjs`. Check: exit 0.
+4. The lobby's skip link moves focus to the games list: a probe at 390 that presses Enter on the skip link and reads `document.activeElement`'s section. Check: focus is inside the lobby's games region.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1936 queued. Start item 1 at the next run.
