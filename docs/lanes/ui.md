@@ -55256,4 +55256,18 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. The best pill's text at 320 by 568 fits its tile: a probe of `.tile-best` widths against their tile. Check: 0 pills wider than their tile.
 4. The filter chips' tap targets at 320 by 568: `node tools/ui/tap-size.cjs --width 320 --height 568 --ids lobby`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1939 queued. Start item 1 at the next run.
+## Set 1939 results (2026-12-16)
+- Item 1 (NOT EXERCISED, a limit): the claimed state could not be seeded. A save `{"pickDay": today}` in `freeplay.v1` was read, but the pill still said "+10 XP" (js/store.js 98 validates `pickDay` through `day()`, and the rollover at load resets it). The unclaimed pill passes at 320 and 390 (320: 126 by 42 px, 0 overlaps with the FREE PLAY badge, inside its tile; 390: 155 by 24 px, the same). "· claimed" is two characters longer than "· +10 XP"; not measured. Recorded as a limit; a seeded claim would need a store-side test hook, which is the features lane's file.
+- Item 2 (CLEAN): `overlap-check --ids lobby --seed-recent --width 390 --height 844`: 635 controls, 0 overlapping pairs.
+- Item 3 (CLEAN): 0 tile best pills wider than their tile at 320 by 568 (the probe read 0 visible best pills there, since the seed sets none; `tile-parts --seed-best --width 320 --height 568` reports 0 parts outside their tile).
+- Item 4 (CLEAN): `tap-size --width 320 --height 568 --ids lobby`: 144 pointer targets, 0 under 44 px.
+- Item 5: nothing to ship.
+- Queue status: set 1939 closed (one item a limit). Set 1940 next, written in the same entry below.
+
+## Set 1940: the arcade and the Your numbers screen at 390 (written 2026-12-16)
+1. The arcade screen at 390 by 844: `node tools/ui/audit.cjs --ids arcade,progress --widths 390`. Check: exit 0.
+2. Your numbers' tables and lists: `node tools/ui/dialog-widows.cjs --ids progress`. Check: exit 0.
+3. Your numbers at 320 by 568: `node tools/ui/audit.cjs --ids progress --widths 320`. Check: exit 0.
+4. The arcade's stat boxes at 320: `node tools/ui/arcade-hud.cjs --widths 320`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1940 queued. Start item 1 at the next run.
