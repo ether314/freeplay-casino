@@ -1,3 +1,6 @@
+## Games lane: new game Lattice Walk and Lattice Walk Boost
+
+- A walker crosses a 6 by 6 grid on ten coin flips, stepping right or down; the exit cell pays by its distance along its edge and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: Gumdrop Falls' win screen follows Turbo (2026-12-15)
 - At Turbo the Gumdrop Falls win screen counted and held for as long as at normal speed (about 5.3 to 5.6 s). It now runs at Turbo's 0.55 of that (about 3 s): the count, the three star beats, the hold, the coin fountain and the music dip. Normal speed is unchanged, and reduced motion keeps its short count and its full reading time.
 - `tools/playtest/gumdropfalls.cjs --motion` now prints how long each win screen was up, and with `--turbo` fails any over 4.3 s.
