@@ -245,7 +245,7 @@ printf '%-22s exit %s  %s\n' "selftest-owner-less" "$st_code" "$(printf '%s\n' "
 [ "$st_code" -eq 0 ] || { rc=1; printf '%s\n' "$st_out" | tail -4; }
 # queue 256 (3): the cheap JSON modes parse and carry the schema marker (tools/lane/json-shapes.sh, about three seconds)
 # queue 257 (1): the gate's --covers run also checks the covers shape (about 2.5 minutes more, so it is opt-in by the mode)
-js_flag=""; [ "${1:-}" = "--covers" ] && js_flag="--covers"
+js_flag=""; [ "${1:-}" = "--covers" ] && [ -z "${ART_IN_SHAPES:-}" ] && js_flag="--covers"
 js_out=$(bash tools/lane/json-shapes.sh $js_flag 2>&1); js_code=$?
 printf '%-22s exit %s  %s\n' "json-shapes" "$js_code" "$(printf '%s\n' "$js_out" | tail -1)"
 [ "$js_code" -eq 0 ] || { rc=1; printf '%s\n' "$js_out" | head -5; }

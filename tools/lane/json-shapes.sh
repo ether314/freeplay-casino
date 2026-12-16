@@ -20,6 +20,7 @@ shape() {
 shape selftest-only bash tools/lane/art-checks.sh --selftest-only --json
 shape board-check python3 tools/assets/board-panels.py --check --json
 shape board-explain python3 tools/assets/board-panels.py --explain .bb-board --json
-if [ "${1:-}" = "--covers" ]; then shape covers-json bash tools/lane/art-checks.sh --covers --json; fi
+# the covers shape runs the covers gate, which runs this script again: ART_IN_SHAPES stops that from nesting (queue 257 (1) fix)
+if [ "${1:-}" = "--covers" ] && [ -z "${ART_IN_SHAPES:-}" ]; then ART_IN_SHAPES=1 shape covers-json bash tools/lane/art-checks.sh --covers --json; fi
 echo "json-shapes: $([ "$fail" -eq 0 ] && echo "$n shapes ok" || echo FAILED)"
 exit "$fail"
