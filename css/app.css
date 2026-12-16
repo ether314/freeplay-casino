@@ -3128,3 +3128,5 @@ body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff; }
   body .game:is(.latticewalk, .latticewalkboost) .bj-panel { margin-top: 10px; }
   body .game:is(.latticewalk, .latticewalkboost) .lwk-board { padding: 6px 8px 4px; }
 }
+/* UI-1851-1: Gem Rush 3D HD TOTAL BET label is the cabinet label (.hud-cell .label), not .bet-line; white on the mid-tone plate passes 4.5:1 at 320x568. */
+body .stage.machine-gem-rush-hd .hud-cell.bet > .label { color: #fff; }
