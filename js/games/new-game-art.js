@@ -1591,3 +1591,18 @@ export const artTreasureDig = () => {
   out.push(star);
   return frame('treasuredig', ...out);
 };
+
+export const artHotCold = () => {
+  // the numbers 1 to 9 as a 3 by 3 keypad: the middle one gold (the hidden number), its neighbours warm, the far corners cold
+  const out = [];
+  const s = 34, x0 = 49, y0 = 30;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const n = r * 3 + c + 1;
+    const fill = n === 5 ? GOLD : [2, 4, 6, 8].includes(n) ? '#a05a2a' : '#2a2330';
+    out.push(el('rect', { x: x0 + c * (s + 4), y: y0 + r * (s + 4), width: s, height: s, rx: 6, fill, stroke: INK, 'stroke-width': 1.5 }));
+    const t = el('text', { x: x0 + c * (s + 4) + s / 2, y: y0 + r * (s + 4) + 24, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: n === 5 ? INK : '#fffdf6' });
+    t.textContent = String(n);
+    out.push(t);
+  }
+  return frame('hotcold', ...out);
+};
