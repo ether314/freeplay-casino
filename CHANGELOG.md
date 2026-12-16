@@ -471,7 +471,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 ## UI lane: Crash's auto buttons are taller on a desktop screen
 
-- On a desktop screen wider than 1100 px, the Crash auto buttons are 44 px tall in CSS (they were 34 px drawn at 1280 by 720, now about 40 px). Nothing changes on phones.
+- On a desktop screen, the Crash screen's tap targets (auto buttons, bet buttons and the back link) draw at 44 px or more at 1280 by 720 and 1024 by 600; they were 34 to 40 px. The Crash screen's layout does not change, and nothing changes on phones.
 
 ## UI lane: The arcade's back link is a 44 px tap target on a desktop screen
 
