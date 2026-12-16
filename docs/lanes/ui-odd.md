@@ -9099,10 +9099,13 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1600 (2026-12-16)
 - Item 2 (Roulette and Keno overlaps at 360 by 800, parked in set 1596): two more tries, both reverted. Roulette: `.rt-wrap` at zoom 0.8: overlaps 3 to 6 (worse), folds 0. Keno: `.kn-screen` at zoom 0.9: overlaps 12 (no change from 12), folds 0. Neither zoom fixes it: the overlap is a stage layout issue (the board's bottom row against the bet bar), so both stay parked with these figures, and the Blocked notes now list two tries each.
 
-## Queue for set 1601 (start item 3 next)
-1. (decided in set 1599: width-bound trade-off, see Blocked.)
-2. (probed in set 1600: two zoom tries each, both reverted; parked with figures.)
-3. Vision: the 412 by 915 full-list tap census after sets 1592 to 1598 (phone bar). Check: total under 44 px recorded; 0 folds.
+## Set 1601 (2026-12-16)
+- Item 3 (full 412 by 915 census, 450 routes): under 44 px 8 of 5828 targets (Baccarat and Boost, 4 each: the UI-O1363-1 zoom of 0.9 recorded in Blocked). Folds 1 of 449: Lattice Walk Boost (Deal bottom 923 px against 915). Lattice Walk plain did not fold at 412 by 915; its board is the parked item (Blocked, set 1589), now with this second fold figure.
+
+## Queue for set 1602 (start item 1 next)
+1. Lattice Walk and Boost layout: at 360 by 800 the board is 363 px tall and Deal sits 113 px under the fold; at 412 by 915 the boost folds by 8 px. Probe a smaller board tile (the `lwk-board` cell size) in the 360 and 412 bands. Check: fold-check 0 at 360 by 800 and 412 by 915 on both routes; overlap-check 0.
+2. Baccarat and Boost at 412 by 915: 4 small targets each (the UI-O1363-1 zoom 0.9). Probe whether 47 px CSS on the bet tools clears them without a fold. Check: under 44 px 0; fold-check 0 at 412 by 915.
+3. Vision: the 390 by 844 full-list census after sets 1592 to 1601 (phone bar). Check: folds and under 44 px recorded; any change explained.
 
 ## Set 1598 (2026-12-16)
 - Item 3 (full 360 by 800 tap census after set 1597): under 44 px 50 of 5755 targets: Lottery 49 (parked, Blocked set 1589) and Coin Pusher 1. Coin Pusher's Clear button fixed in this set (`button.btn` at 47 px CSS on the coin pusher route): under 44 px 0 on it, folds 0. Remaining under 44 px: Lottery's 49 number buttons only.
