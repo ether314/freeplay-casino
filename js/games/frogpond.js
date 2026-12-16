@@ -28,7 +28,7 @@ export function mountPond(root, ctx, { pays, title, pct }) {
 
   const pads = Array.from({ length: PADS + 1 }, (_, k) => h('div', { class: 'frg-pad' + (k === 0 ? ' bank' : ''), 'data-pad': String(k), 'aria-hidden': 'true', text: k === 0 ? 'Bank' : String(k) }));
   const frog = h('i', { class: 'frg-frog', 'aria-hidden': 'true', text: '🐸' });
-  const place = (k) => { frog.style.left = `calc(${k} * (100% - 34px) / ${PADS} + 0px)`; };
+  const place = (k) => { frog.style.left = `calc((100% - ${PADS * 2}px) / ${PADS + 1} * ${k + 0.5} + ${k * 2}px - 17px)`; };
   place(0);
   const strip = h('div', { class: 'frg-strip', 'aria-hidden': 'true' }, pads, frog);
   const padBtns = OFFERED.map((k, i) => h('button', { class: 'frg-bet', 'data-pad': String(k), 'data-i': String(i), disabled: true, 'aria-label': `Pad ${k}: landed on in ${COUNTS[i]} of 16, pays ${fmtX(pays[i])}`, onclick: () => pick(i) },

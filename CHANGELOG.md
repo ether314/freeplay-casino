@@ -1,3 +1,7 @@
+## Games lane: new game Frog Pond and Frog Pond Boost
+
+Frog Pond and Frog Pond Boost: choose a pad a frog making four hops of one or two pads will land on; every pad returns exactly 96% (Boost 102%).
+
 ## Games lane: new game Dart Aim and Dart Aim Boost
 
 Dart Aim and Dart Aim Boost: choose where to aim a dart at a three-ring board; every aim returns exactly 96% (Boost 102%).
