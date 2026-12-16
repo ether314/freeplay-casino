@@ -3051,3 +3051,10 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
   body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .dp-faces { margin-top: 10px !important; margin-bottom: 8px !important; }
   body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .ck-screen { margin-bottom: 8px; }
 }
+
+/* Set 1587: Bell Bonus, Star Double, Wild Triple (and boosts) at 360 by 800: the reels sat 18 px above and below and the pays row 14 px under, so Roll ended 17 to 21 px under the fold. Tighter reel and pays margins in this band bring it on screen. */
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game:is(.bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .wildtriple, .wildtripleboost) :is(.bb-reels, .sd-reels, .ww-reels) { margin-top: 10px !important; margin-bottom: 10px !important; }
+  body .game:is(.bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .wildtriple, .wildtripleboost) .ck-pays { margin-top: 6px; margin-bottom: 10px; }
+  body .game:is(.bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .wildtriple, .wildtripleboost) .bj-panel { margin-top: 10px; }
+}

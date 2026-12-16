@@ -450,6 +450,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Bell Bonus, Star Double, Wild Triple and their boosts fit on a 360 by 800 phone
+
+- The main action (Spin) of these games sat up to 21 px under the bottom of a 360 by 800 phone. Tighter reel, pays and panel margins in that size bring it on screen. Nothing changes on larger phones.
+
 ## UI lane: the face-pick games fit on a 360 by 800 phone
 
 - Two, Three, Four and Five Faces, Face Pick, Double Pick, Triple Pick and their boosts: the main action (Roll) sat 3 px under the bottom of a 360 by 800 phone. Tighter margins above and below the face row and the die screen bring it on screen. Nothing changes on larger phones.
