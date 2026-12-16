@@ -54860,4 +54860,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Lobby at 1920 by 1080: `node tools/ui/tile-parts.cjs --seed-best --width 1920 --height 1080`. Check: exit 0.
 4. Lobby at 1920 by 1080, shelf reach: the probe of set 1905 item 5 at 1920. Check: 0 unreachable last cards.
 5. Lobby contrast at 1920 by 1080: `node tools/ui/audit.cjs contrast --ids lobby --widths 1280 --height 800` is the closest run; use `--widths 1920 --height 1080` if the tool accepts it. Check: exit 0.
-- Queue status: set 1909 queued. Start item 1 at the next run.
+## Set 1909 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): reduced motion holds the banner: slide 0 at 0 s and 7 s, no Pause button. Normal motion: first probe stayed on slide 0 because the banner wakes only after a visitor's first pointer move, touch, key, wheel or scroll (js/lobby.js 664 to 667; intended). A second probe moved the pointer off the banner and it advanced to slide 1 after 7.6 s (PASS). A pointer over the banner pauses it by design (`:hover`).
+- Item 2 (DONE, clean): `overlap-check --ids lobby --width 2560 --height 1440`: 632 controls, 0 overlapping pairs.
+- Item 3 (DONE, clean): `tile-parts --seed-best --width 1920 --height 1080`: 473 tiles, 0 overlapping badge pairs, 18 best pills, 0 parts outside.
+- Item 4 (DONE, clean): shelf reach at 1920 by 1080: 7 shelves, all scrollable, 0 unreachable last cards.
+- Item 5 (DONE, clean): `audit.cjs contrast --ids lobby --widths 1920 --height 1080`: clean.
+
+## Set 1910: the lobby read as a player sees it, and a layout gate (written 2026-12-16)
+1. Screenshot read at 1920 by 1080 of the lobby's first screen: write the one thing that most looks off in the notes (or "nothing"); fix it in css/app.css or css/theme.css when the fix is clear and ui-owned. Check: the screenshot is read, the finding is recorded, and `audit.cjs contrast --ids lobby --widths 1920 --height 1080` stays exit 0 after any fix.
+2. Screenshot read at 390 by 844 of the lobby's first screen after the no-script and banner work. Check: the finding is recorded; a fix is ui-owned and re-audited with `audit.cjs --ids lobby --widths 390`.
+3. Empty search state at 1280 by 800: type "zzqx" into the lobby search, screenshot, and read the message. Check: a message names the query and offers a way back; the search clear control is named.
+4. Layout gate: `node tools/ui/audit.cjs --ids lobby --widths 390,1280`. Check: exit 0.
+5. Lobby keyboard path through the filter tablist and the first shelf: `node tools/ui/focus-contrast.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
+- Queue status: set 1910 queued. Start item 1 at the next run.
