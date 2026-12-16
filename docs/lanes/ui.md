@@ -54772,3 +54772,13 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 - Item 3 (DONE, clean): `tile-parts.cjs --seed-best --width 390 --height 844`: 471 tiles, 0 overlapping, 0 outside.
 - Item 4 (DONE, clean): a probe scrolled each of the 7 shelves to its end at 390 px: each last card is reachable (16, 16, 21 and the others; 0 unreachable).
 - Item 5: see the next line.
+- Item 5 (DONE, clean): `audit.cjs contrast --ids lobby --widths 1024 --height 768`: clean.
+- Queue status: set 1902 complete. Next: set 1903, written at the next run.
+
+## Set 1903: the lobby's tile names and descriptions (written 2026-12-16)
+1. Tile accessible names at 390 px: every `.tile-frame` link has a non-empty name that contains the game's name (`name-check.cjs` covers the page headings; check the tile links). Check: a probe; 0 tiles with an empty or mismatched name.
+2. Tile description text (the blurb) contrast at 390 px: `audit.cjs contrast --ids lobby --widths 390 --height 844` (covers the blurbs in the default state). Check: exit 0.
+3. Featured banner name at 320 px: `name-check.cjs` and `text-widows.cjs --ids lobby --widths 320`. Check: both exit 0.
+4. Recently played chips at 320 px with the seed: `overlap-check.cjs --ids lobby --seed-recent --width 320 --height 568`. Check: exit 0.
+5. Lobby tile parts at 768 px: `tile-parts.cjs --seed-best --width 768 --height 1024`. Check: exit 0.
+- Queue status: set 1903 queued. Start item 1 at the next run.
