@@ -319,6 +319,8 @@ const GAMES = [
   { id: 'twinwheelsboost', name: 'Twin Wheels Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · two wheels, six bets on how they land · the corner pays 12.24× · 102% return for every bet', mod: lazy('./games/twinwheels-boost.js'), art: gameArt.artTwinWheels },
   { id: 'scratchsix', name: 'Scratch Six', cat: 'table', badge: 'NEW', blurb: 'Scratch six cells, each a star, moon or sun · four alike pays 2.50×, six alike 23.28× · Calm or Wild · 96% return', mod: lazy('./games/scratchsix.js'), art: gameArt.artScratchSix },
   { id: 'scratchsixboost', name: 'Scratch Six Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · scratch six cells · four alike pays 2.70×, six alike 25.86× · Calm or Wild · 102% return', mod: lazy('./games/scratchsix-boost.js'), art: gameArt.artScratchSix },
+  { id: 'combolock', name: 'Combo Lock', cat: 'table', badge: 'NEW', blurb: 'Set three dials, then the lock opens: each matching dial counts · all three pay 36× · Calm or Wild · 96% return whatever you guess', mod: lazy('./games/combolock.js'), art: gameArt.artComboLock },
+  { id: 'combolockboost', name: 'Combo Lock Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · set three dials · all three pay 43.50× · Calm or Wild · 102% return whatever you guess', mod: lazy('./games/combolock-boost.js'), art: gameArt.artComboLock },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -879,6 +881,8 @@ TRACK_FOR.twinwheels = 'lounge';
 TRACK_FOR.twinwheelsboost = 'lounge';
 TRACK_FOR.scratchsix = 'lounge';
 TRACK_FOR.scratchsixboost = 'lounge';
+TRACK_FOR.combolock = 'lounge';
+TRACK_FOR.combolockboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';

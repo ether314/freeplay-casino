@@ -9,6 +9,11 @@
 .clk-digit { width: 56px; height: 64px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 2px solid #1b1230; background: #fffdf6; color: #1b1230; font-family: var(--display); font-size: 36px; }
 .clk-digit.hit { background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; }
 .clk-digit.miss { background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; }
+.clk-secrets { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 10px; }
+.clk-lab { font-size: 13px; font-weight: 800; color: #d0c8e0; min-width: 52px; }
+.clk-secret { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 2px dashed #6a5a8a; color: #d0c8e0; font-family: var(--display); font-size: 24px; }
+.clk-secret.hit { border-style: solid; background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; }
+.clk-secret.miss { border-style: solid; background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; }
 .clk-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
 .clk-risk { display: flex; gap: 8px; justify-content: center; }
 .clk-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
@@ -19,6 +24,8 @@
   .combolock .game-head { grid-column: 1 / -1; }
   .combolock .clk-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
   .combolock .clk-digit { height: 48px; }
+  .combolock .clk-secrets { margin-top: 4px; }
+  .combolock .clk-secret { width: 40px; height: 40px; }
   .combolock .clk-hand { margin-top: 6px; }
   .combolock .dice-message, .combolock .bj-panel, .combolock .hint { grid-column: 2; width: 100%; margin: 0; }
   .combolock .hint { display: none; }

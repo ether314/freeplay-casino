@@ -1742,3 +1742,15 @@ export const artScratchSix = () => {
   out.push(el('circle', { cx: 160, cy: 132, r: 14, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }));
   return frame('scratchsix', ...out);
 };
+
+export const artComboLock = () => {
+  // a padlock body with three dials showing digits, a gold shackle above
+  const out = [];
+  out.push(el('path', { d: 'M66 70 V52 a34 34 0 0 1 68 0 V70', fill: 'none', stroke: '#e8e2f5', 'stroke-width': 10, 'stroke-linecap': 'round' }));
+  out.push(el('rect', { x: 36, y: 66, width: 128, height: 82, rx: 14, fill: GOLD, stroke: INK, 'stroke-width': 3 }));
+  [['2', 58], ['7', 100], ['4', 142]].forEach(([d, x], i) => {
+    out.push(el('rect', { x: x - 17, y: 82, width: 34, height: 50, rx: 7, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+    out.push(el('text', { x: x, y: 116, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: INK }, String([2, 7, 4][i] % 5)));
+  });
+  return frame('combolock', ...out);
+};

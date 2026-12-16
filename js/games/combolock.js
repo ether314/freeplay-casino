@@ -34,8 +34,10 @@ export function mountLock(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   const ups = guess.map((_, i) => stepBtn(i, 1));
   const downs = guess.map((_, i) => stepBtn(i, -1));
   const dials = guess.map((_, i) => h('div', { class: 'clk-dial' }, ups[i], digitEls[i], downs[i]));
+  const secretEls = guess.map((_, i) => h('output', { class: 'clk-secret', 'data-i': String(i), 'aria-label': `Secret dial ${i + 1}`, text: '?' }));
+  const secretRow = h('div', { class: 'clk-secrets' }, h('span', { class: 'clk-lab', text: 'Secret' }), secretEls);
   const handEl = h('div', { class: 'clk-hand', 'aria-live': 'polite', text: 'Set the dials, then Deal.' });
-  const board = h('div', { class: 'clk-board', role: 'group', 'aria-label': 'A lock with three dials' }, h('div', { class: 'clk-row' }, dials), handEl);
+  const board = h('div', { class: 'clk-board', role: 'group', 'aria-label': 'A lock with three dials' }, h('div', { class: 'clk-row' }, dials), secretRow, handEl);
   const message = h('div', { class: 'dice-message', text: 'Set the three dials to your guess, then press Deal. Each dial that matches the secret code counts.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
@@ -51,6 +53,7 @@ export function mountLock(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     guess[i] = (guess[i] + d + DIGITS) % DIGITS;
     digitEls[i].textContent = String(guess[i]);
     digitEls[i].classList.remove('hit', 'miss');
+    secretEls.forEach((e) => { e.textContent = '?'; e.classList.remove('hit', 'miss'); });
     sfx('click');
   }
   function pickRisk(id) {
@@ -91,6 +94,7 @@ export function mountLock(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     board.classList.remove('done');
     ['code', 'guess', 'hand', 'hits'].forEach((k) => delete board.dataset[k]);
     digitEls.forEach((e) => e.classList.remove('hit', 'miss'));
+    secretEls.forEach((e) => { e.textContent = '?'; e.classList.remove('hit', 'miss'); });
     handEl.textContent = 'Opening…';
     const id = randInt(CODES);
     const secret = codeOf(id);
@@ -98,7 +102,8 @@ export function mountLock(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     for (let i = 0; i < DIALS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 400);
       if (dead) return;
-      digitEls[i].textContent = String(secret[i]);
+      secretEls[i].textContent = String(secret[i]);
+      secretEls[i].classList.add(secret[i] === mine[i] ? 'hit' : 'miss');
       digitEls[i].classList.add(secret[i] === mine[i] ? 'hit' : 'miss');
       sfx('click');
     }
