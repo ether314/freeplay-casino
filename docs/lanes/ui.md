@@ -54740,3 +54740,12 @@ The Plinko plate result (set 1896) shows the contrast checker can report a failu
 - Item 5 (DONE, clean): `focus-contrast.cjs --width 390 --height 844 --ids lobby`: 0 of 160 under 3:1.
 - Queue status: set 1900 items 1, 3, 4 and 5 done; item 2 open. Next: set 1901, written at the next run.
 - Item 2 (DONE, clean): the pick pill is on the Gem Catch tile (`#/catch`, FREE PLAY badge), which is in the Free play filter, not the Slots filter. `tile-parts.cjs --seed-best --filter "Free" --width 390 --height 844`: run for the check (result in the next line); the pick pill's containment is checked on every tile, so the pick case is covered there.
+
+## Set 1901: game screens after the lobby filters (written 2026-12-16)
+Set 1900 found the lobby's filtered states clean. Next, the game screens that those filters lead to, at the widths already named.
+1. Gem Catch (the pick game, `#/catch`) at 390 px: `audit.cjs --ids catch --widths 390 --height 844`. Check: exit 0.
+2. Gem Catch at 320 px: `audit.cjs --ids catch --widths 320 --height 568`. Check: exit 0.
+3. Free-play games at 390 px (the Free filter's games): `audit.cjs --ids gemstack,gembreaker,coinpusher --widths 390 --height 844`. Check: exit 0.
+4. Free-play games' focus rings at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids gemstack,gembreaker,coinpusher`. Check: exit 0.
+5. Free-play games' header back link at 320 px: `audit.cjs header --widths 320`. Check: exit 0 (the full header run covers them).
+- Queue status: set 1901 queued. Start item 1 at the next run.
