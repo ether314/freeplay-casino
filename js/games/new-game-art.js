@@ -1577,3 +1577,17 @@ export const artFourDoors = () => {
   });
   return frame('fourdoors', ...out);
 };
+
+export const artTreasureDig = () => {
+  // a 3 by 3 field: the middle square carries a gold star (the treasure), the squares touching it are lighter, the dug corner is outlined teal
+  const out = [];
+  const s = 34, x0 = 49, y0 = 30;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const center = r === 1 && c === 1;
+    out.push(el('rect', { x: x0 + c * (s + 4), y: y0 + r * (s + 4), width: s, height: s, rx: 6, fill: center ? GOLD : r === 0 && c === 0 ? '#6a5a3a' : '#4a3a22', stroke: r === 0 && c === 0 ? TEAL : INK, 'stroke-width': r === 0 && c === 0 ? 3.5 : 1.5 }));
+  }
+  const star = el('text', { x: x0 + 1 * (s + 4) + s / 2, y: y0 + 1 * (s + 4) + 26, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: INK });
+  star.textContent = '\u2605';
+  out.push(star);
+  return frame('treasuredig', ...out);
+};

@@ -1,0 +1,25 @@
+/* Treasure Dig (games lane): a 3 by 3 field of squares, each a tap target showing the pay for a hit on that square. After a dig every square shows its distance to the treasure (a star on the treasure,
+   1 for touching, 2 for two away) and the dug square is outlined. */
+.treasuredig { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.treasuredig .game-head { width: 100%; }
+.tdg-board { width: 100%; max-width: 330px; padding: 14px 10px 12px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.tdg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tdg-cell { min-height: 84px; aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#7a5a2a, #4a3416); color: #fffdf6; font-family: inherit; cursor: pointer; }
+.tdg-cell.center { background: linear-gradient(#5a4a7a, #342a4a); }
+.tdg-cell.edge { background: linear-gradient(#6a5a3a, #3e3420); }
+.tdg-cell b { font-family: var(--display); font-size: 22px; line-height: 1; }
+.tdg-cell small { font-size: 12px; font-weight: 700; }
+.tdg-cell:disabled { cursor: default; opacity: 1; }
+.tdg-cell.hit { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+.tdg-cell.near { background: linear-gradient(#6a4a2a, #3a2a16); }
+.tdg-cell.far { background: linear-gradient(#2a2330, #15111a); color: #b9b2c9; }
+.tdg-cell.dug { border-color: #7fd0c4; box-shadow: 0 0 12px rgba(127, 208, 196, 0.7); }
+@media (orientation: landscape) and (max-height: 430px) {
+  .treasuredig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .treasuredig .game-head { grid-column: 1 / -1; }
+  .treasuredig .tdg-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; max-width: 250px; }
+  .treasuredig .tdg-cell { min-height: 54px; }
+  .treasuredig .dice-message, .treasuredig .bj-panel, .treasuredig .hint { grid-column: 2; width: 100%; margin: 0; }
+  .treasuredig .hint { display: none; }
+  .treasuredig .bj-panel { gap: 6px; }
+}
