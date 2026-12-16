@@ -1,0 +1,33 @@
+/* Dial Window (games lane): twelve sector buttons placed round a circle (set from the script with left and top), a dot at the centre, five width buttons under the dial. The window is outlined in teal,
+   the pointer is a gold sector while it runs, and the stop turns green (inside the window) or grey (outside). */
+.dialwindow { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dialwindow .game-head { width: 100%; }
+.dwn-board { width: 100%; max-width: 340px; padding: 10px 8px 12px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.dwn-dial { position: relative; width: 250px; height: 250px; max-width: 100%; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle, rgba(90, 74, 122, 0.35), rgba(52, 42, 74, 0.1) 70%); }
+.dwn-sector { position: absolute; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 0; }
+.dwn-sector b { font-family: var(--display); font-size: 16px; line-height: 1; }
+.dwn-sector:disabled { cursor: default; opacity: 1; }
+.dwn-sector.window { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.8); }
+.dwn-sector.hot { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+.dwn-sector.won { background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; }
+.dwn-sector.lost { background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; }
+.dwn-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 40px; color: #e3b45e; }
+.dwn-widths { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.dwn-width { min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#7a5a2a, #4a3416); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 0; }
+.dwn-width b { font-family: var(--display); font-size: 18px; line-height: 1; }
+.dwn-width small { font-size: 11px; font-weight: 700; }
+.dwn-width:disabled { cursor: default; opacity: 1; }
+.dwn-width.picked { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.7); }
+.dwn-width.won { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+.dwn-width.lost { background: linear-gradient(#2a2330, #15111a); color: #b9b2c9; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .dialwindow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .dialwindow .game-head { grid-column: 1 / -1; }
+  .dialwindow .dwn-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px; }
+  .dialwindow .dwn-dial { transform: scale(0.9); transform-origin: top center; margin-bottom: -25px; }
+  .dialwindow .dice-message, .dialwindow .bj-panel, .dialwindow .hint { grid-column: 2; width: 100%; margin: 0; }
+  .dialwindow .hint { display: none; }
+  .dialwindow .bj-panel { gap: 6px; }
+  .dialwindow .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
+  .dialwindow .chips .chip { width: 40px; height: 40px; font-size: 12px; }
+}

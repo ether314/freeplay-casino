@@ -301,6 +301,8 @@ const GAMES = [
   { id: 'balloonpumpboost', name: 'Balloon Pump Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose how many pumps to go for · 22 pumps pays 12.24× · 102% return on every target', mod: lazy('./games/balloonpump-boost.js'), art: gameArt.artBalloonPump },
   { id: 'pairflip', name: 'Pair Flip', cat: 'table', badge: 'NEW', blurb: 'Twelve tiles hide six pairs: choose to flip 2, 3 or 4 · flip 2 and match pays 10.56× · 96% return in every mode', mod: lazy('./games/pairflip.js'), art: gameArt.artPairFlip },
   { id: 'pairflipboost', name: 'Pair Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · flip 2, 3 or 4 tiles to find pairs · flip 2 and match pays 11.22× · 102% return in every mode', mod: lazy('./games/pairflip-boost.js'), art: gameArt.artPairFlip },
+  { id: 'dialwindow', name: 'Dial Window', cat: 'table', badge: 'NEW', blurb: 'Choose a window on a twelve-sector dial and where it starts · one sector pays 11.52× · 96% return for every width', mod: lazy('./games/dialwindow.js'), art: gameArt.artDialWindow },
+  { id: 'dialwindowboost', name: 'Dial Window Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose a window on a twelve-sector dial · one sector pays 12.24× · 102% return for every width', mod: lazy('./games/dialwindow-boost.js'), art: gameArt.artDialWindow },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -843,6 +845,8 @@ TRACK_FOR.balloonpump = 'lounge';
 TRACK_FOR.balloonpumpboost = 'lounge';
 TRACK_FOR.pairflip = 'lounge';
 TRACK_FOR.pairflipboost = 'lounge';
+TRACK_FOR.dialwindow = 'lounge';
+TRACK_FOR.dialwindowboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
