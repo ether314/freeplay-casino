@@ -13,6 +13,10 @@ Press Your Win and Press Your Win Boost: flip for a win, then take it or press i
 ## Games lane: new game Next Card and Next Card Boost
 
 Next Card and Next Card Boost: call the next card of a four-rank deck higher, lower or the same after seeing the first; every call at every first card returns exactly 96% (Boost 102%).
+## UI lane: Twin Wheels' and Bucket Pick's small labels are 11 px
+
+The bet and bucket labels on Twin Wheels and Bucket Pick grew from 10 to 11 px. They still fit in their boxes on a 320 px phone.
+
 ## UI lane: Mines' buttons clear the bet dock on a short phone
 
 On a 320 by 640 phone, Mines and Mines Boost now zoom to 62%, so the bet dock no longer covers the Add buttons of the cell grid. Their Start and Clear buttons stay on screen.
