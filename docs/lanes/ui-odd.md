@@ -9353,7 +9353,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - 474 routes, 413 folds (was 421 of 421 routes in set 1635; 419 after Blackjack in set 1636). By action: Deal 236, Roll 70, Spin 25 plus SPIN 16, Flip 21, Draw 11, Play 10, Start 8. Stage gaps outside the 8 to 24 px band: 4 (accepted at 320 by 640 in set 1630; recorded here as well).
 - Still folded: the card tables not yet given a rule (Deal) and the dice tables (Roll); the remaining families are written in the set 1641 queue.
 
-## Queue for set 1641 (next; written 2026-12-16)
+## Policy for the 320 by 568 folds (set 1641, 2026-12-16)
+- A band zoom is taken only when the fold clears and the small tap targets it adds stay small: up to about 40 on the family's routes (the card and board cases of sets 1637 to 1640: 8 to 37). A family that would add more (the dice tables: 514) is a decided scroll, recorded with the numbers.
+- Test before writing a rule: fold-check at 320 by 568, overlap-check at 320 by 568 and 390 by 844, and a tap-size comparison with the zoom against the unzoomed build (git stash). Revert the rule when the trade fails.
+
+## Queue for set 1642 (next; written 2026-12-16)
+1. The Deal families at 320 by 568 that fold by less than 60 px (the policy above): list them from the set 1640 count (scratchpad f320q.txt, action Deal), take the smallest first, and test each with the tap comparison. Check: each family either a rule with its tap numbers recorded, or a decided scroll with its numbers.
+2. The Spin and Flip families at 320 by 568 (SPIN 41 plus 16, Flip 21): the same test, one family at a time. Check: as item 1.
+3. Keno and Keno Boost at 375 by 667 and 390 by 844 folds: the tall grid stays a known limit; record its tap cost at 0.75 (set 1625) against the fold, so the limit is written with numbers. Check: the note in the notes with the figures.
+
+## Queue for set 1641 (done or decided; set 1642 next)
 1. (decided scroll, set 1641 item 1: the dice tables' Roll at 320 by 568; see the record above)
 2. The Deal tables left at 320 by 568 after Blackjack, Card Run, Let It Ride, Baccarat, Dragon Tiger and Five Card (236 Deal folds in the count, the largest is the card family not yet given a rule): take the next family by its fold size, one rule each. Check: as item 1.
 3. The 4 stage gaps outside the band at 320 by 568: named by route in these notes, and decided (accept or fix). Check: the list and the decision written here.
