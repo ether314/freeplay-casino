@@ -92,7 +92,11 @@ const MEASURE = `(() => {
       await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
       // 1200 ms (was 400): with six pages at once a slow route was measured before its button drew, so Bingo's Call was missed on the full run.
       await pg.waitForTimeout(1200);
-      rows.push({ id, r: await pg.evaluate(MEASURE) });
+      let r = await pg.evaluate(MEASURE);
+      // cross-lane change (games lane, 2026-12-16): a route whose button was not drawn yet is measured again, up to four more times a second apart,
+      // so a slow page under load is not reported as NO-BUTTON (the name changed from run to run: hilo, hiloboost, dicerace, sumtoten)
+      for (let again = 0; again < 4 && !r.button; again++) { await pg.waitForTimeout(1000); r = await pg.evaluate(MEASURE); }
+      rows.push({ id, r });
     }
     await pg.close();
   }

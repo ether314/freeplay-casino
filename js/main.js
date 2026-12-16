@@ -295,6 +295,10 @@ const GAMES = [
   { id: 'fourdoorsboost', name: 'Four Doors Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four doors, stay or switch · stay pays 4.08×, switch 1.36× · 102% return either way', mod: lazy('./games/fourdoors-boost.js'), art: gameArt.artFourDoors },
   { id: 'treasuredig', name: 'Treasure Dig', cat: 'table', badge: 'NEW', blurb: 'Dig a square of a 3 by 3 field: a hit, near or far pays · corners pay 4.64× for a hit · 96% return on every square', mod: lazy('./games/treasuredig.js'), art: gameArt.artTreasureDig },
   { id: 'treasuredigboost', name: 'Treasure Dig Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · dig any square · corners pay 5.18× for a hit · 102% return on every square', mod: lazy('./games/treasuredig-boost.js'), art: gameArt.artTreasureDig },
+  { id: 'hotcold', name: 'Hot and Cold', cat: 'table', badge: 'NEW', blurb: 'Pick a number from 1 to 9, exact, hot or cold pays · an exact edge pick pays 6.14× · 96% return on every number', mod: lazy('./games/hotcold.js'), art: gameArt.artHotCold },
+  { id: 'hotcoldboost', name: 'Hot and Cold Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · pick a number from 1 to 9 · an exact edge pick pays 6.68× · 102% return on every number', mod: lazy('./games/hotcold-boost.js'), art: gameArt.artHotCold },
+  { id: 'balloonpump', name: 'Balloon Pump', cat: 'table', badge: 'NEW', blurb: 'Choose how many pumps to go for before the balloon pops · 22 pumps pays 11.52× · 96% return on every target', mod: lazy('./games/balloonpump.js'), art: gameArt.artBalloonPump },
+  { id: 'balloonpumpboost', name: 'Balloon Pump Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose how many pumps to go for · 22 pumps pays 12.24× · 102% return on every target', mod: lazy('./games/balloonpump-boost.js'), art: gameArt.artBalloonPump },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -831,6 +835,10 @@ TRACK_FOR.fourdoors = 'lounge';
 TRACK_FOR.fourdoorsboost = 'lounge';
 TRACK_FOR.treasuredig = 'lounge';
 TRACK_FOR.treasuredigboost = 'lounge';
+TRACK_FOR.hotcold = 'lounge';
+TRACK_FOR.hotcoldboost = 'lounge';
+TRACK_FOR.balloonpump = 'lounge';
+TRACK_FOR.balloonpumpboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';

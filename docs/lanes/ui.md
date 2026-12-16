@@ -54220,6 +54220,25 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 1. (PARKED, Tried: 4 times in all) Two-tone ring on `.gdf-opt:focus-visible` (white 3 px outline plus a dark `#1d0a33` box-shadow halo). Outline offset 2 px and a 5 px halo: Buy free spins 2.13:1 (1280 by 800) and 2.59:1 (boost). Outline offset 0 and a 3 px halo: 1.89:1 and 2.40:1; 390 px passes; 1024 px fails. The focus-contrast tool reads the pixels just beside the outline, and those stay pink: the halo is not read. Reverted: no change. Unblock would need a different measure of the ring (for example a 1 px light ring plus a 3 px dark ring drawn outside the outline) and the tool's reading checked against the pixels it samples. Recorded as a known limit: Gumdrop's Buy button stays at 2 to 2.4:1 focus at 1024 and 1280 px; the keyboard audit still passes (it has an outline).
 - Queue status: set 1862 closed (parked, no change). Set 1863 next, from the Vision list at the start of the next run.
 
+## Set 1863: stat rows and a sweep of the shared checks (2026-12-16)
+1. (DONE, UI-1863-1) `stat-align` (390 by 844, all 456 routes in 7 batches; the full run crashes on the browser, so batches): Mines and Mines Boost had the MULTIPLIER and PROFIT values 6 px apart (value tops 260 and 266). Cause: the two value strings have different line heights (1.00× is 42 px, the profit value 36 px), and the MULTIPLIER label wraps differently. Fix, scoped to `.game:is(.mines, .minesboost) .mn-readout`: labels get the Dice readout's two-line height, and values a fixed 30 px line. Check: `stat-align --ids mines,minesboost` exit 0; `audit --ids mines,minesboost` exit 0 at 320 by 568, 390 by 844 and 1280 by 800.
+- Checks run clean this set: `tile-art` (910 tiles, 0 faults), `grid-widows` (clean), `stat-align` (the other 454 routes clean).
+- Queue status: set 1863 closed. Set 1864 next, from the Vision list at the start of the next run.
+
+## Set 1864: the coin-shower, pill and max-balance checks (2026-12-16; closed, no code change)
+1. (CHECKED clean) `shower-line` on all 456 routes in 7 batches (the full run times out; batches are clean): the result line is the pointer target under the coin shower on every route with a result line.
+2. (CHECKED clean) `max-balance` 4 screens, 0 faults; `dot-start` 458 screens at 390 by 844, 0 findings.
+3. (CHECKED, measurement) `two-pill-survey` at 390: 460 routes, 186 with an odds row, 0 stacked two-pill rows, 0 page errors. 22 routes have a last row with one pill spanned by the grid rule; that is the handled case, not a fault.
+- Queue status: set 1864 closed (no code change). The last several sets were checks that came back clean. Set 1865 next: write five new Vision items from the lane goal (phone and desktop look, not checks), each with its check, and start the first.
+
+## Set 1865: the lobby's Boost titles (2026-12-16)
+1. (DONE, UI-1865-1) The lobby had 60 one-word title lines at 320 px, all "Boost" titles. Cause, found in this set: the UI-1787-1 commit (cadcb1e71) only changed the search match to read non-breaking spaces; the non-breaking join it described was never added, so the last word could fall alone. Fix: js/lobby.js line 470 joins the name's last word to the one before it with a non-breaking space (`g.name.replace(/ (\S+)$/, '\u00a0$1')`). Check: `text-widows --ids lobby` at 320, 390 and 1280: one-word last lines 0 (was 60 at 320; 0 at 390 and 1280 before). `audit --ids lobby` exit 0 at 320 and 390; at 1280 by 800 exit 0; `text-spacing --ids lobby` clean; the search match still finds names (its match already reads non-breaking spaces).
+- Queue status: set 1865 item 1 done. Set 1865 items 2 to 5 (queued, each with its check; start at item 2 next run):
+2. Hero text at a desktop window: `overlap.cjs --root .hero-text --widths 1280,1024 --height 800` exits 0 (no text over the hero art). Fix only if it fails.
+3. Cabinet plaque titles at 320 px: `title-sizes.cjs --widths 320` counts at most two sizes per width, and the plaque text is not clipped (`clip-scan --width 320 --height 568` exit 0).
+4. Picture gap at a short phone: `picture-gap.cjs --min 10 --width 320 --height 568` lists no game whose picture has more than 10 px of empty space above or below it; a finding is fixed with a band rule, a recorded limit if the fix moves the main action below the fold.
+5. Lobby shelves at 1280: the first shelf's name and cards sit above the fold at 1280 by 800 (`landscape-check`-style position; measured with a probe, the first card top under 500 px). A finding is fixed in css/app.css, a no-change decision if the lobby already fits.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 

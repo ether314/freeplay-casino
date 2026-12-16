@@ -74,6 +74,8 @@ if (cmd === 'check') {
   if (clashArt.length) die(`art function art${opt.art} already exists in ${clashArt.join(', ')}`);
   if (new RegExp(`id: '${id}'`).test(read('js/main.js'))) die(`'${id}' is already in js/main.js`);
   for (const f of [`js/games/${id}.js`, `js/games/${id}-boost.js`, `css/${id}.css`, `tools/simulate-${id}.mjs`, `tools/playtest/${id}.cjs`]) if (!exists(f)) die(`${f} does not exist yet`);
+  // js/theme.js owns the data-band and data-isle attributes on dark boards and overwrites them: a game's own data attribute must not use those names
+  for (const f of [`js/games/${id}.js`, `js/games/${id}-boost.js`]) if (/dataset\.(band|isle)\b/.test(read(f))) die(`${f} sets dataset.band or dataset.isle, which js/theme.js overwrites: use another name such as rank`);
   // main.js
   let main = read('js/main.js');
   const afterId = opt.after || (main.match(/id: '([a-z0-9]+)boost'[^\n]*\n(?=\];)/) || [])[1];
