@@ -17,3 +17,29 @@ python3 -I tools/assets/table-covers.py <dir holding mines.png>
 Byte check: a second capture of Mines is byte-identical to `mines.png` (checked 2026-12-16 with `cmp`).
 
 Only Mines is committed here. The other table-cover games' captures are not kept in the repo (see `docs/lanes/art.md`, queue 215 (3)).
+
+## Frame table (queue 216 (1), 2026-12-16)
+
+Each table cover shows one seeded frame of its game. "Frame-only" means the audit found the same look as the game, with only the frame (balls, a multiplier, cards in a hand, a wheel's angle, reels) differing. "Changed" means the look itself changed and the cover was rebuilt.
+
+| Game | Cover | Audit |
+|---|---|---|
+| Baccarat | `cover-baccarat.webp` | frame-only |
+| Dragon Tiger | `cover-dragontiger.webp` | frame-only |
+| Three Card | `cover-threecard.webp` | frame-only |
+| Roulette | `cover-roulette.webp` | frame-only |
+| Bridge Hands | `cover-bridgehands.webp` | frame-only |
+| Lucky Wheel | `cover-wheel.webp` | frame-only |
+| Plinko | `cover-plinko.webp` | frame-only |
+| Crash | `cover-crash.webp` | frame-only |
+| Mines | `cover-mines.webp` | changed (gem tiles, rebuilt 2026-12-16) |
+| Keno | `cover-keno.webp` | frame-only |
+| Pride | `cover-pride.webp` | frame-only |
+| Greed | `cover-greed.webp` | frame-only |
+| Wrath | `cover-wrath.webp` | frame-only |
+| Envy | `cover-envy.webp` | frame-only |
+| Sloth | `cover-sloth.webp` | frame-only |
+| Gluttony | `cover-gluttony.webp` | frame-only (coins mid-spin in a fresh capture; the shipped cover has none) |
+| Lust | `cover-lust.webp` | frame-only |
+
+Walk (`cover-walk.webp`) is not in this table: its cover is a drawn illustration from `tools/assets/card-hands.py`, not a capture of the game, so it has no capture to audit.

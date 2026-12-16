@@ -86,6 +86,29 @@ code=$?
 rm -rf "$mines_tmp"
 printf '%-22s exit %s  %s\n' "table-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { printf '%s\n' "$out" | tail -4; }
+# first-paint-covers (queue 218 item 1, informational): each first-paint table cover (Roulette, Plinko, Walk) read against its own decoded file after a sharp-YUV re-encode (the round trip). The floor is 40 dB; it gates nothing.
+fp_tmp=$(mktemp -d)
+out=$(python3 -I - "$fp_tmp" <<'PYEOF' 2>&1
+import subprocess, sys, os
+from PIL import Image
+tmp = sys.argv[1]
+res = []
+for g in ('roulette', 'plinko', 'walk'):
+    dec = os.path.join(tmp, g + '.png'); enc = os.path.join(tmp, g + '.webp')
+    Image.open('assets/tables/cover-%s.webp' % g).convert('RGB').save(dec)
+    subprocess.run(['cwebp', '-q', '92', '-sharp_yuv', '-m', '6', '-quiet', dec, '-o', enc], check=True)
+    vals = []
+    for d in ('2', '3'):
+        o = subprocess.run([sys.executable, '-I', 'tools/playtest/lanczos-render-check.py', enc, dec, '170', '104', d], capture_output=True, text=True).stdout
+        vals.append(o.rsplit(': ', 1)[-1].strip().replace(' dB', ''))
+    res.append('%s %s/%s' % (g, vals[0], vals[1]))
+print('RESULT first-paint-covers (informational, round-trip floor 40 dB, DPR 2/3): ' + ', '.join(res))
+PYEOF
+)
+code=$?
+rm -rf "$fp_tmp"
+printf '%-22s exit %s  %s\n' "first-paint-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { printf '%s\n' "$out" | tail -4; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
