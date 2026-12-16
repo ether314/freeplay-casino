@@ -469,13 +469,29 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Roulette's table no longer overlaps its chips and bet line on a short desktop screen
+
+- On a desktop screen 600 to 760 px tall (such as 1280 by 720), Roulette's table is drawn at 90 percent, so its bottom row no longer sits on the chip row and the bet line. Nothing changes on taller screens or on phones.
+
+## UI lane: The arcade's text links are 44 px tall on a desktop screen
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the arcade's links (the next game, the achievements count and the level) have 44 px tap areas. The lines keep their height. Nothing changes on phones.
+
+## UI lane: Crash's auto buttons are taller on a desktop screen
+
+- On a desktop screen, the Crash screen's tap targets (auto buttons, bet buttons and the back link) draw at 44 px or more at 1280 by 720 and 1024 by 600; they were 34 to 40 px. The Crash screen's layout does not change, and nothing changes on phones.
+
+## UI lane: The arcade's back link is a 44 px tap target on a desktop screen
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the arcade's back link is 44 px tall, not 36 px. A -4 px margin keeps the page height the same. Nothing changes on phones.
+
 ## UI lane: Three Doors fits a phone held sideways at 667 by 375
 
 - On a phone held sideways at 667 by 375, the Deal button of Three Doors and its boost sat 14 px under the bottom of the screen. The game is slightly smaller on phones up to 700 px wide. Nothing changes at 844 by 390 or on taller screens.
 
 ## UI lane: Desktop games at 1280 by 720 keep their Deal button on screen
 
-- On a short desktop screen (1280 by 720), Lattice Walk and its boost, Baccarat, Pachinko, Wheel, Mines and others had their action button 1 to 33 px under the fold. The 44 px tap sizes for the header back link and the bet tools added that height. The header back link and the game links keep their 44 px tap area but take a negative vertical margin, so the page height does not change. The bet tools are 44 px only from 800 px tall, since a negative margin there overlapped Spin on Roulette at 1024 by 600. Lattice Walk's board is narrower on a short desktop screen. Nothing changes on phones or taller screens.
+- On a short desktop screen (1280 by 720), Lattice Walk and its boost, Baccarat, Pachinko, Wheel, Mines and others had their action button 1 to 33 px under the fold. The 44 px tap sizes for the header back link and the bet tools added that height. The header back link and the game links keep their 44 px tap area but take a negative vertical margin, so the page height does not change. The bet tools are 44 px from 600 px tall too, with the same margin, except on Roulette, where the margin overlapped Spin at 1024 by 600. Lattice Walk's board is narrower on a short desktop screen. Nothing changes on phones or taller screens.
 
 ## UI lane: Sum to Ten and its boost fit on a 360 by 800 phone
 
@@ -1965,6 +1981,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: three packs show a new mascot so the rows repeat less: the Glowfen Ember pack a cyan whale (it blended with the orange rays), the Starfall Ember pack a yellow horned ram, and the Rootholm Sprout pack a blue droplet; their lobby banners and small rack chips follow.
 - Pack Rip: the Sandmere Sprout pack shows a green crested blob instead of a violet cat, and the lobby banners of Gearwick, Rainshrine and Archivale now show the same Prism creature (the Hart) as their packs.
 - A twenty-second set, **Playmoor**: 45 creatures of a sunny toy room (PLM-001 to PLM-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a striped wall, an arched window with red curtains, a honey-wood floor and a round play rug, where blocks, a toy shelf and balloons fill in as the rarity rises and a rainbow arches over the window from Epic, with toy-block crowns, manes, trims and marks, a card back ringed with colored blocks, three packs (blue Sprout, red Ember, violet Prism), block-shaped foil glitter and little blocks tumbling in the rip. The set rack now holds twenty-two sets; the sheet that the All chip opens shows all of them.
+- Pack Rip: seven pack pictures have a new mascot so that each set's three packs stand apart: the Tidepool Sprout (orange cat) and Ember (blue whale) packs, the Frostveil Sprout (orange), the Cindervale Sprout (teal), the Dawnpetal Sprout (cyan), the Gearwick Ember (a red-orange drake) and the Cloudreach Ember (a gold phoenix); the rack chips and the set banners follow.
+- Pack Rip: the Fairgleam Prism pack shows the blue Carousel Hart instead of the red Queen, so the set's three packs are red, yellow and blue.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Sprout pack's picture is bigger and bolder in eight sets. Cloudreach, Gearwick, Sandmere, Gloomwood, Dawnpetal, Sweetmoor, Gemhollow and Neonvale showed a small winged creature on the label; each now shows a big round or wide creature with ears or a tail, in a color that stands off its pack (Pillowpip, Whirligig, Duskit, Sporepup, Pollenpup, Caramelit, Lumit and Bytelet), and the three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Prism pack's picture is 15 percent bigger in all nineteen sets. The Mythic on the Prism label (a round, haloed creature with a crown) was about two thirds the size of the Ember pack's Legend, so the Prism row read smaller than the other two at the size the rack and the lobby tile draw. The creature now fills more of the label window, with its crown and halo still clear of the set name, and the ribbon text always sits on top of the creature's floor ring (Cloudreach's "PRISM PACK" was crossed by the ring until this). Play money only; the return is still 102%.

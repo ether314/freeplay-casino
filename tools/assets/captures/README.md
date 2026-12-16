@@ -45,3 +45,17 @@ Each table cover shows one seeded frame of its game. "Frame-only" means the audi
 Walk (`cover-walk.webp`) is not in this table: its cover is a drawn illustration from `tools/assets/card-hands.py`, not a capture of the game, so it has no capture to audit.
 
 Reproducibility log: 2026-12-16, a third capture of Mines (a new browser run, `table-covers.cjs` into an empty directory) is DIFFER to `mines.png` by `cmp`.
+
+## Sources of the covers in `assets/tables/` (queue 223 (3), 2026-12-16)
+
+`assets/tables/` holds 138 covers from four generators. Only the first is reproducible from a capture in the repo; the rest are drawn.
+
+| Generator | Covers | Input | Size | Re-render at 1020 px |
+|---|---|---|---|---|
+| `tools/assets/table-covers.py` | the 17 played-by-hand games (Baccarat, Dragon Tiger, Three Card, Roulette, Bridge Hands, Lucky Wheel, Plinko, Crash, Mines, Keno, Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust) | a capture from `table-covers.cjs` (2x; Mines' 3x capture is 1140 px) | 510 by 312 | yes, from a 3x capture of the game; a new framing, so a resolution step only |
+| `tools/assets/card-covers.py` | card-hand games | drawn | 510 by 312 | needs its own composition at 1020 |
+| `tools/assets/card-hands.py` | card hands, incl. Walk | drawn (no capture) | 510 by 312 | needs its own composition at 1020 |
+| `tools/assets/puzzle-covers.py` | puzzle games (the rest, about 90) | drawn | varies | needs its own composition |
+
+The Blackjack cover is not in this folder: it is `assets/blackjack/cover-blackjack.webp`, from `tools/assets/blackjack-cover.py` and `.cjs` (another generator, 510 px).
+The dice covers are `assets/dice/cover-<id>.webp`, from `tools/assets/dice-covers.py` (a 680 by 416 composition from 192 px sprite cells; no 1020 px master).
