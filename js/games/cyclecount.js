@@ -9,6 +9,9 @@ import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SLOTS, ARRANGEMENTS, PAYS, WILD_PAYS, cycleLists, returnFor } from './cyclecount-math.js';
+import { needStyle } from '../style-on-demand.js';
+
+await needStyle('css/cyclecount.css'); // this game's sheet loads with the game, not with every page
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });

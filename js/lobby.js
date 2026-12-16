@@ -1,7 +1,6 @@
 // The lobby: hero banner, once-a-day tokens card, category filter and the game tiles.
 import { h, s, fmt, toast } from './ui.js';
 import { DAILY_COINS, TOP_UP_COINS } from './store.js';
-import { webglAvailable, canAffordHero3D, whenIdle } from './three-kit.js';
 import { progressCard } from './features/progress.js';
 import { dailyPickId, PICK_XP } from './features/pick.js';
 import { bestNote } from './features/arcade.js';
@@ -87,23 +86,6 @@ const sym3 = (n, cls = '', sizes = TILE_SIZES) => SHARP_AT_1X.has(n)
       tileSized(sizes) ? null : h('source', { media: '(min-resolution: 2.5dppx) and (max-resolution: 2.99dppx)', srcset: 'assets/symbols-3d/webp/diamond-512.webp' }),  // the hero's 2.5x copy (queue 368; queue 391 item 1 bounds it below 3x: at 3x the hero draws 461 px and the 512 copy read 36.2 dB, so 3x takes the 384 master): the tiles never need more than 384
       h('img', { class: 'sym sym3d ' + cls, src: 'assets/symbols-3d/webp/diamond.webp', srcset: `${sizes === TILE_SIZES ? '' :'assets/symbols-3d/webp/diamond-136.webp 136w, assets/symbols-3d/webp/diamond-192.webp 192w, '}assets/symbols-3d/webp/diamond-288.webp 288w, assets/symbols-3d/webp/diamond.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' }))
     : withBands(n, cls, h('img', { class: 'sym sym3d ' + cls, src: `assets/symbols-3d/webp/${n}.webp`, srcset: `${s96(n)}${n === 'seven' || n === 'star' ? `assets/symbols-3d/webp/${n}-128.webp 128w, ` : ''}assets/symbols-3d/webp/${n}-144.webp 144w, assets/symbols-3d/webp/${n}-192.webp 192w, ${n === 'seven' ? 'assets/symbols-3d/webp/seven-256.webp 256w, ' : ''}assets/symbols-3d/webp/${n}-288.webp 288w, assets/symbols-3d/webp/${n}.webp 384w`, sizes, alt: '', loading: 'lazy', draggable: 'false' }));
-// The flat hero's sprite gems are the fallback for a device that does not run the 3D hero. A device that will (WebGL and enough memory) hides
-// them once the 3D hero starts (scene.css, `.hero-card.has3d .hero-gems`), so it does not download them at all (art lane, round 186, item JK:
-// the four 288 px copies were fetched on every lobby load and never drawn). If the 3D hero fails, the gems are built then.
-const threeDPlanned = () => webglAvailable() && canAffordHero3D();
-// The fallback gems keep the 130 px sizes they had: the first is 150 CSS px wide, so a 192 px copy at 320 px would be soft on it (art lane, round 249, item JG2).
-// ninety-seventh queue, item 1 (art lane, cross-lane for the ui lane): the flat hero gems are drawn at their own widths (124, 108 and 93 CSS px
-// at 390 by 844, 1x, with WebGL off), so each takes its own sizes: the crown 128 px copy (1.03 times), the coin 144 px copy (1.33), the gold 7 96 px (1.03).
-// thirtieth queue, item 1 (art lane, 2026-12-03): on a 1x phone at 320 to 360 wide the diamond draws 155 device px (its CSS width is 150 px), and the
-// 130 px hint sent it to the 144 copy, 35.1 dB there, upscaled. The 1x narrow-phone hint is 156 px, which sends it to 192 (45.5 dB at 155 px).
-// Other screens keep the 130 px hint, so the 2x copy does not grow.
-// thirty-third queue, item 2 (art lane, 2026-12-03): the hero diamond is drawn at 155 to 158 CSS px on every phone width (its CSS width is 150 px),
-// so a 2x phone draws 315 device px, and the 288 copy there reads 37.8 dB (upscaled; the bar is 39). The 2x phone hint (158 px) sends it to the
-// 384 master. The 1x narrow-phone hint (156 px) sends a 1x phone to 192 (45.5 dB at 155 px). Wider screens keep the 130 px hint.
-// queue 381 item 2 (art lane, cross-lane change for the ui lane): the flat hero's gems draw 150, 118, 104 and 92 CSS px on phones up to 500 px wide and on tablets from 731 to 870 px,
-// and 96, 82, 84 and 72 px from 520 to 730 px and from 880 px up (`q381-hero-sizes`, WebGL off, 1.25x). The old sizes (130, 124, 108 and 93 px) overstated the desktop draws by 1.3 to 1.5 times,
-// so the crown took its 192 copy at 1.82 times on 1.25x desktops. The phone values are unchanged; the desktop fallback is the drawn width.
-const heroGems = () => [sym3('diamond', 'g1', '(min-resolution: 1.5dppx) and (max-width: 496px) 158px, (max-resolution: 1.49dppx) and (max-width: 496px) 156px, (min-width: 732px) and (max-width: 869px) 150px, 100px'), sym3('crown', 'g2', '(max-width: 496px) and (max-resolution: 1.2dppx) 129px, (max-width: 496px) 118px, (min-width: 732px) and (max-width: 869px) 118px, 86px'), sym3('coin', 'g3', '(max-width: 496px) 104px, (min-width: 732px) and (max-width: 869px) 104px, 88px'), sym3('seven', 'g4', '(max-width: 496px) 92px, (min-width: 732px) and (max-width: 869px) 92px, 74px')];
 // the cards in the hero art are decoration: hidden from screen readers, and exempt from the contrast audit like any art
 const miniCard = (r, suit, red) => h('div', { class: 'mini-card' + (red ? ' red' : ''), 'aria-hidden': 'true' }, h('span', { text: r }), h('span', { class: 'ms', text: suit }));
 const BADGE = { girls: 'NEW', gemhd: 'HD', dragontiger: 'NEW', chuckaluck: 'NEW', horses: 'NEW', baccarat: 'NEW', gemstack: 'FREE PLAY', coinpusher: 'FREE PLAY', gembreaker: 'FREE PLAY', pachinko: 'FREE PLAY', gemswap: 'FREE PLAY', penalty: 'FREE PLAY', lottery: 'FREE PLAY', marbles: 'FREE PLAY', bingo: 'FREE PLAY', craps: 'NEW', threecard: 'NEW', pride: 'SIN', greed: 'SIN', wrath: 'SIN', envy: 'SIN', sloth: 'SIN', gluttony: 'SIN', lust: 'SIN', gem3d: '3D', slots: 'POPULAR', vaultrush: 'HOLD & WIN', blackjack: 'CLASSIC', roulette: 'CLASSIC', dice: 'NEW', crash: 'NEW', boostdice: 'BOOSTED', slotsboost: 'BOOSTED', vaultboost: 'BOOSTED', coinflip: 'BOOSTED', wheel: 'BOOSTED', hilo: 'CLASSIC', scratch: 'NEW', plinko: 'NEW', mines: 'NEW', keno: 'NEW', fivecard: 'NEW', pickbox: 'NEW', triple: 'NEW', pickboxboost: 'BOOSTED', twodice: 'NEW', lucky5: 'NEW', tripleboost: 'BOOSTED', reddog: 'NEW', reddogboost: 'BOOSTED', sixsymbols: 'NEW', sixsymbolsboost: 'BOOSTED', twodiceboost: 'BOOSTED', ladder: 'NEW', ladderboost: 'BOOSTED', overunder: 'NEW', overunderboost: 'BOOSTED', lucky5boost: 'BOOSTED', samecolor: 'NEW', sixcount: 'NEW', coinstreak: 'NEW', diceduel: 'NEW', pickthree: 'NEW', doubles: 'NEW', acehunt: 'NEW', suithunt: 'NEW', wildtriple: 'NEW', bellbonus: 'NEW', stardouble: 'NEW', rising: 'NEW', twin: 'NEW', tworeel: 'NEW', tworeelboost: 'BOOSTED', neighbour: 'NEW', alldiff: 'NEW', redfive: 'NEW', faces: 'NEW', redfiveboost: 'BOOSTED', whack: 'FREE PLAY', stack: 'FREE PLAY', memory: 'FREE PLAY', reaction: 'FREE PLAY', aces5: 'NEW', thirteen: 'NEW', hightotal: 'NEW', oddthree: 'NEW', samesuit: 'NEW', over14: 'NEW', lowdice: 'NEW', topcard: 'NEW', pairparity: 'NEW', oddtotal: 'NEW', luckyseven: 'NEW', twinorsuit: 'NEW', tripleheads: 'NEW', majoritycoins: 'NEW', doubleheads: 'NEW', bigdie: 'NEW', odddie: 'NEW', bothbig: 'NEW', eitherbig: 'NEW', justonebig: 'NEW', mixedcoins: 'NEW', loneone: 'NEW', anypair: 'NEW', allsame: 'NEW', doubleace: 'NEW', quadheads: 'NEW', flushthree: 'NEW', loneoneboost: 'BOOSTED', smalldoubles: 'NEW', nosix: 'NEW', dicethirteen: 'NEW', bothblack: 'NEW', pickcoin: 'NEW', pickcard: 'NEW', facepick: 'NEW', twofaces: 'NEW', threefaces: 'NEW', fourfaces: 'NEW', facepickboost: 'BOOSTED', fivefaces: 'NEW', headshigh: 'NEW', headsred: 'NEW', tailseven: 'NEW', aceorking: 'NEW', bothlow: 'NEW', bothhigh: 'NEW', sevenoreleven: 'NEW', samehalf: 'NEW', coinmatch3: 'NEW', exactlytwo: 'NEW', lowthree: 'NEW', dicerun: 'NEW', cardrun: 'NEW', acefirst: 'NEW', starpair: 'NEW', vaultkey: 'NEW', cherryscatter: 'NEW', fourdice: 'NEW', dicerunboost: 'BOOSTED', cardrunboost: 'BOOSTED', acefirstboost: 'BOOSTED', starpairboost: 'BOOSTED', lowthreeboost: 'BOOSTED', vaultkeyboost: 'BOOSTED', cherryscatterboost: 'BOOSTED', fourdiceboost: 'BOOSTED', longestrun: 'NEW', longestrunboost: 'BOOSTED', quadheadsboost: 'BOOSTED', exactlytwoboost: 'BOOSTED', coinmatch3boost: 'BOOSTED', doubleheadsboost: 'BOOSTED', tripleheadsboost: 'BOOSTED', majoritycoinsboost: 'BOOSTED', bigdieboost: 'BOOSTED', odddieboost: 'BOOSTED', bothbigboost: 'BOOSTED', smalldoublesboost: 'BOOSTED', twofacesboost: 'BOOSTED', allsameboost: 'BOOSTED', threefacesboost: 'BOOSTED', sevenorelevenboost: 'BOOSTED', samehalfboost: 'BOOSTED', fourfacesboost: 'BOOSTED', tailsevenboost: 'BOOSTED', oddtotalboost: 'BOOSTED', mixedcoinsboost: 'BOOSTED', headshighboost: 'BOOSTED' , doublesboost: 'BOOSTED', suithuntboost: 'BOOSTED', aceorkingboost: 'BOOSTED', lowdiceboost: 'BOOSTED', headsredboost: 'BOOSTED', justonebigboost: 'BOOSTED', anypairboost: 'BOOSTED', topcardboost: 'BOOSTED', fivefacesboost: 'BOOSTED', bothlowboost: 'BOOSTED', bothhighboost: 'BOOSTED', acehuntboost: 'BOOSTED', hightotalboost: 'BOOSTED', dicethirteenboost: 'BOOSTED', pickthreeboost: 'BOOSTED', nosixboost: 'BOOSTED', eitherbigboost: 'BOOSTED', stardoubleboost: 'BOOSTED', doublepick: 'NEW', doublepickboost: 'BOOSTED', triplepick: 'NEW', triplepickboost: 'BOOSTED', pickrank: 'NEW', pickrankboost: 'BOOSTED', picksuit: 'NEW', picksuitboost: 'BOOSTED', pickcolor: 'NEW', pickcolorboost: 'BOOSTED', rps: 'NEW', rpsboost: 'BOOSTED', plus3: 'NEW', plus3boost: 'BOOSTED', threecolor: 'NEW', threecolorboost: 'BOOSTED', firsttail: 'NEW', firsttailboost: 'BOOSTED', coinpattern: 'NEW', coinpatternboost: 'BOOSTED', walk: 'NEW', walkboost: 'BOOSTED', coinstreakboost: 'BOOSTED', pickcoinboost: 'BOOSTED', pickcardboost: 'BOOSTED', horsesboost: 'BOOSTED', neighbourboost: 'BOOSTED', doubleaceboost: 'BOOSTED', twinboost: 'BOOSTED', samesuitboost: 'BOOSTED', bothblackboost: 'BOOSTED', over14boost: 'BOOSTED', luckysevenboost: 'BOOSTED', thirteenboost: 'BOOSTED', pairparityboost: 'BOOSTED', twinorsuitboost: 'BOOSTED', samecolorboost: 'BOOSTED', oddthreeboost: 'BOOSTED', flushthreeboost: 'BOOSTED', alldiffboost: 'BOOSTED', risingboost: 'BOOSTED', diceduelboost: 'BOOSTED', sixcountboost: 'BOOSTED', facesboost: 'BOOSTED', aces5boost: 'BOOSTED', fivecardboost: 'BOOSTED', dragontigerboost: 'BOOSTED', hiloboost: 'BOOSTED', scratchboost: 'BOOSTED', plinkoboost: 'BOOSTED', kenoboost: 'BOOSTED', minesboost: 'BOOSTED', crashboost: 'BOOSTED', rouletteboost: 'BOOSTED', crapsboost: 'BOOSTED', baccaratboost: 'BOOSTED', sicboboost: 'BOOSTED', threecardboost: 'BOOSTED', repeatrollboost: 'BOOSTED', topdieboost: 'BOOSTED', blackjackboost: 'BOOSTED', diceclimbboost: 'BOOSTED', sumtotenboost: 'BOOSTED', diceraceboost: 'BOOSTED', newhighboost: 'BOOSTED' };
@@ -485,7 +467,7 @@ export function mount(root, ctx) {
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
       h('div', { class: 'tile-frame' }, artIO ? artSlot : g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
-      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name.replace(/ (\S+)$/, '\u00a0$1'))), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ · /g, '\u00a0· ').replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', 'aria-hidden': 'true', text: 'ENTER' })), // UI-V9au-3: the name is read, not the cue
+      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name)), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ · /g, '\u00a0· ').replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', 'aria-hidden': 'true', text: 'ENTER' })), // UI-V9au-3: the name is read, not the cue
     );
   };
 
@@ -510,12 +492,16 @@ export function mount(root, ctx) {
       else if (pl && ti && ti.scrollWidth > ti.clientWidth + 1) t.classList.add('tile-long');
     }
   };
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => requestAnimationFrame(fitEnterPills)).observe(tiles);
+  // The tile pictures are drawn for a tile about 306 px wide. The denser grid (light theme, 2026-12-13) scales each picture to its tile:
+  // one number for the whole grid, since every tile in it has the same width (css/theme.css reads --art-zoom).
+  const fitArt = () => { const w = tiles.querySelector('.tile')?.clientWidth; if (w) tiles.style.setProperty('--art-zoom', Math.min(1, w / 306).toFixed(3)); };
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { fitArt(); requestAnimationFrame(fitEnterPills); }).observe(tiles);
   function renderTiles() {
     for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
-    const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}`.toLowerCase().includes(query)));
+    const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}${(g.badge || BADGE[g.id]) === 'NEW' ? ' new' : ''}`.toLowerCase().includes(query)));
     shownGames = shown; // UI-V9b-2: Enter in the search opens the one game shown
     tiles.replaceChildren(...shown.map(tile));
+    fitArt();
     requestAnimationFrame(fitEnterPills);
     noMatch.hidden = shown.length > 0;
     // UI-V9b-4: with a category chip on, the line names the category too ("in Slots")
@@ -575,6 +561,7 @@ export function mount(root, ctx) {
     return h('a', { class: 'featured', href: '#/' + f.id, 'aria-label': 'Featured: ' + f.name + '. Today’s feature' /* UI-W409-1: distinct from the tile for this game in a links list */ },h('span', { class: 'label', text: 'TODAY’S FEATURE' }), ' ', h('span', { class: 'featured-name', text: f.name }), ' ', h('span', { class: 'featured-blurb', text: f.blurb.replace(/ (\S+)$/, '\u00a0$1') }));
   };
 
+  const mascot = (cls) => h('img', { class: cls, src: 'assets/ui/mascot.svg', alt: '', draggable: 'false' });
   function renderClaim() {
     // The Add button: under the daily amount the purse can take TOP_UP_COINS at any time, so it can go above ₿100.00.
     const add = store.canTopUp()
@@ -593,6 +580,7 @@ export function mount(root, ctx) {
       : [];
     if (store.canClaimDaily()) {
       claim.replaceChildren(
+        mascot('claim-mascot'),
         h('div', { class: 'claim-title', text: 'Daily tokens' }),
         h('p', { class: 'muted', text: `Your purse is topped up to ${fmt(DAILY_COINS)}, once a day. No streaks, no pressure.` }),
         h('button', {
@@ -609,6 +597,7 @@ export function mount(root, ctx) {
       );
     } else {
       claim.replaceChildren(
+        mascot('claim-mascot'),
         h('div', { class: 'claim-title', text: 'Daily tokens collected' }),
         h('p', { class: 'muted', text: 'Today’s allowance is in your purse. The next arrives tomorrow.' }),
         ...add,
@@ -621,6 +610,110 @@ export function mount(root, ctx) {
   renderTiles();
   renderClaim();
   const progress = progressCard();
+
+  // ---- The featured banner (light theme, 2026-12-13): a greeting and four games that cross-fade. It replaces the "Welcome to the House" card.
+  // It moves on by itself every 7 s, waits while the pointer or the focus is on it, and has a pause button (WCAG 2.2.2).
+  // With reduced motion asked for it never moves by itself.
+  const toGames = () => document.querySelector('.section-head')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const featuredGames = ['gumdropfalls', 'blackjack', 'roulette', 'plinko'].map((id) => games.find((g) => g.id === id)).filter(Boolean);
+  const slides = [
+    h(
+      'div',
+      { class: 'fb-slide fb-hello' },
+      h('div', { class: 'fb-copy' }, h('span', { class: 'fb-eyebrow', text: 'FREE TO PLAY · JUST FOR FUN' }), h('h1', { class: 'fb-title', text: 'Welcome to Freeplay!' }), h('p', { class: 'fb-blurb', text: `${games.length} games, free tokens every day, and nothing to buy.` }), h('button', { class: 'fb-cta', type: 'button', text: 'Browse the games', onclick: toGames })),
+      h('div', { class: 'fb-art', 'aria-hidden': 'true' }, h('span', { class: 'fb-coin fb-coin1' }), h('span', { class: 'fb-coin fb-coin2' }), h('span', { class: 'fb-star fb-star1' }), h('span', { class: 'fb-star fb-star2' }), mascot('fb-mascot')),
+    ),
+    ...featuredGames.map((g, i) =>
+      h(
+        'a',
+        { class: `fb-slide fb-game fb-c${i + 1}`, href: '#/' + g.id, 'aria-label': `Featured game: ${g.name}. ${g.blurb}` },
+        h('div', { class: 'fb-copy' }, h('span', { class: 'fb-eyebrow', text: (g.badge || BADGE[g.id]) === 'NEW' ? 'NEW GAME' : 'FEATURED' }), h('span', { class: 'fb-title', text: g.name }), h('span', { class: 'fb-blurb', text: g.blurb }), h('span', { class: 'fb-cta', text: 'Play now' })),
+        h('div', { class: 'fb-art', 'aria-hidden': 'true' }, h('div', { class: 'fb-frame' }, g.art())),
+      ),
+    ),
+  ];
+  const dots = slides.map(() => h('span', { class: 'fb-dot' }));
+  let slideAt = 0;
+  const showSlide = (n) => {
+    slideAt = (n + slides.length) % slides.length;
+    slides.forEach((el, i) => { el.classList.toggle('on', i === slideAt); el.inert = i !== slideAt; });
+    dots.forEach((d, i) => d.classList.toggle('on', i === slideAt));
+  };
+  const autoSlides = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let slidesPaused = !autoSlides;
+  const pauseBtn = h('button', { class: 'fb-btn fb-pause', type: 'button', 'aria-label': 'Pause the banner', 'aria-pressed': 'false', onclick: () => { slidesPaused = !slidesPaused; pauseBtn.setAttribute('aria-pressed', slidesPaused ? 'true' : 'false'); pauseBtn.setAttribute('aria-label', slidesPaused ? 'Play the banner' : 'Pause the banner'); pauseBtn.classList.toggle('paused', slidesPaused); } });
+  const banner = h(
+    'div',
+    { class: 'fb', role: 'region', 'aria-roledescription': 'carousel', 'aria-label': 'Featured' },
+    ...slides,
+    h(
+      'div',
+      { class: 'fb-nav' },
+      h('button', { class: 'fb-btn fb-prev', type: 'button', 'aria-label': 'Previous slide', onclick: () => showSlide(slideAt - 1) }),
+      h('span', { class: 'fb-dots', 'aria-hidden': 'true' }, ...dots),
+      h('button', { class: 'fb-btn fb-next', type: 'button', 'aria-label': 'Next slide', onclick: () => showSlide(slideAt + 1) }),
+      autoSlides ? pauseBtn : null,
+    ),
+  );
+  showSlide(0);
+  // the banner's mascot, coins and stars rest while it is scrolled out of view (css/theme.css, .fb.away): most of a visit is spent below it
+  const bannerSeen = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => banner.classList.toggle('away', !entries[entries.length - 1].isIntersecting)) : null;
+  bannerSeen?.observe(banner);
+  // The banner starts to move only once the visitor has done something (moved the pointer, touched, pressed a key): a page nobody is
+  // using stays still, and so do the headless checks that read the first slide.
+  let slidesAwake = false;
+  const wakeSlides = () => { slidesAwake = true; };
+  for (const ev of ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel']) window.addEventListener(ev, wakeSlides, { once: true, passive: true });
+  const slideTimer = autoSlides ? setInterval(() => { if (slidesAwake && !slidesPaused && !document.hidden && !banner.matches(':hover, :focus-within')) showSlide(slideAt + 1); }, 7000) : 0;
+
+  // ---- Shelves: rows that scroll sideways, one per kind of game, above the full list. "See all" sets the list below to that kind.
+  const badgeOf = (g) => g.badge || BADGE[g.id] || '';
+  const byId = (ids) => ids.map((id) => games.find((g) => g.id === id)).filter(Boolean);
+  const seeAll = (cat, q = '') => {
+    filter = cat; lastFilter = cat;
+    search.value = q; queryShown = q; query = q.toLowerCase(); lastQuery = q;
+    renderFilters();
+    renderTiles();
+    toGames();
+    filterBar.querySelector('.filter.on')?.focus({ preventScroll: true });
+  };
+  const newest = games.filter((g) => badgeOf(g) === 'NEW');
+  const shelfList = [
+    { id: 'new', title: 'New games', list: [...byId(['gumdropfalls']), ...newest.filter((g) => g.id !== 'gumdropfalls').reverse()].slice(0, 16), all: () => seeAll('all', 'new') },
+    // hand-picked: the site keeps no play counts, so there is no "popular" row
+    { id: 'picks', title: 'Our picks', list: byId(['slots', 'blackjack', 'roulette', 'plinko', 'crash', 'mines', 'keno', 'vaultrush', 'hilo', 'dice', 'scratch', 'baccarat', 'packrip', 'clusterpop', 'coinflip', 'horses']) },
+    { id: 'slots', title: 'Slots', list: games.filter((g) => g.cat === 'slots'), all: () => seeAll('slots') },
+    { id: 'table', title: 'Table games', list: games.filter((g) => g.cat === 'table' && !/dice/i.test(g.name)).slice(0, 16), all: () => seeAll('table') },
+    { id: 'dice', title: 'Dice', list: games.filter((g) => /dice|craps|sic bo/i.test(g.name) && g.cat === 'table').slice(0, 16), all: () => seeAll('all', 'dice') },
+    { id: 'bonus', title: 'Player-favored', list: games.filter((g) => g.cat === 'bonus').slice(0, 16), all: () => seeAll('bonus') },
+    { id: 'arcade', title: 'Arcade', list: games.filter((g) => g.cat === 'arcade'), all: () => seeAll('arcade') },
+  ].filter((sh) => sh.list.length);
+  const shelfCard = (g, title) => {
+    const slot = h('div', { class: 'art-slot' });
+    if (artIO) { artWaiting.set(slot, g.art); artIO.observe(slot); }
+    return h('a', { class: 'shelf-card', href: '#/' + g.id, 'aria-label': `${g.name}, in ${title}` }, h('div', { class: 'shelf-art' }, artIO ? slot : g.art()), h('span', { class: 'shelf-name', text: g.name }));
+  };
+  const shelves = h(
+    'div',
+    { class: 'shelves' },
+    ...shelfList.map((sh) => {
+      const row = h('div', { class: 'shelf-row', role: 'group', 'aria-label': sh.title, 'data-gutter-ignore': '' }, ...sh.list.map((g) => shelfCard(g, sh.title)));
+      const step = (dir) => row.scrollBy({ left: dir * Math.max(200, row.clientWidth * 0.8), behavior: 'smooth' });
+      return h(
+        'section',
+        { class: 'shelf shelf-' + sh.id },
+        h(
+          'div',
+          { class: 'shelf-head' },
+          h('h2', { class: 'shelf-title', text: sh.title }),
+          sh.all ? h('button', { class: 'shelf-all', type: 'button', text: 'See all', 'aria-label': `See all: ${sh.title}`, onclick: sh.all }) : null,
+          h('button', { class: 'shelf-step shelf-back', type: 'button', 'aria-label': `Scroll ${sh.title} back`, onclick: () => step(-1) }),
+          h('button', { class: 'shelf-step shelf-fwd', type: 'button', 'aria-label': `Scroll ${sh.title} forward`, onclick: () => step(1) }),
+        ),
+        row,
+      );
+    }),
+  );
 
   const recent = recentIds()
     .map((id) => games.find((g) => g.id === id))
@@ -641,14 +734,7 @@ export function mount(root, ctx) {
       h(
         'div',
         { class: 'hero' },
-        h(
-          'div',
-          { class: 'hero-card' },
-          h('div', { class: 'hero-rays' }),
-          h('div', { class: 'hero-gems' }, ...(threeDPlanned() ? [] : heroGems())),
-          h('div', { class: 'hero-3d' }),
-          h('div', { class: 'hero-text' }, h('span', { class: 'hero-eyebrow', text: 'MEMBERS’ SALON' }), h('h1', { text: 'Welcome to the House' }), h('p', { text: 'The tables are open, the lights are low, and the house is in no hurry.' })),
-        ),
+        banner,
         claim,
       ),
       h('button', {
@@ -660,7 +746,8 @@ export function mount(root, ctx) {
       }),
       jump,
       progress.el,
-      h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'The Gaming Floor' }), filterBar),
+      shelves,
+      h('div', { class: 'section-head' }, h('h2', { class: 'section-title', text: 'All games' }), filterBar),
       countLine, // UI-W428-1: the count sits above the field, so a result is in view while typing on a phone (it was below the fold)
       h('div', { class: 'search-row' }, search),
       noMatch,
@@ -683,35 +770,9 @@ export function mount(root, ctx) {
   placeProgress();
   shortLandscape.addEventListener?.('change', placeProgress);
 
-  let hero = null;
   let alive = true;
   const rememberY = () => { if (alive) lastLobbyY = scrollY; };
   window.addEventListener('scroll', rememberY, { passive: true });
-  const host = root.querySelector('.hero-3d');
-  // The 3D hero is decoration: it starts once the page has loaded and the browser is idle, so the tiles' art gets the connection first, and not at all on Save-Data or 2g (the sprite gems stay).
-  let cancelHero = () => {};
-  if (host && threeDPlanned()) {
-    cancelHero = whenIdle(() =>
-      import('./hero3d.js')
-        .then((m) => m.mountHero3D(host))
-        .then((api) => {
-          if (!alive) return api.dispose();
-          hero = api;
-          host.closest('.hero-card')?.classList.add('has3d');
-        })
-        .catch((err) => {
-          // the 3D hero did not start: the sprite gems are the hero after all (their images were not built, so build them now)
-          console.error('hero 3D failed', err);
-          const card = host.closest('.hero-card');
-          if (card && !card.classList.contains('has3d')) {
-            card.classList.add('flat-hero');
-            card.querySelector('.hero-gems')?.replaceChildren(...heroGems());
-          }
-        }),
-    );
-  } else {
-    host?.closest('.hero-card')?.classList.add('flat-hero'); // no 3D coming (Save-Data, 2g, no WebGL): the sprite gems are the hero, see scene.css
-  }
   // captured now: the router scrolls to the top after mount, and that scroll event would overwrite the saved value before the restore runs
   const restoreY = lastLobbyY;
   if (restoreY > 0) requestAnimationFrame(() => window.scrollTo(0, restoreY));
@@ -719,8 +780,8 @@ export function mount(root, ctx) {
     unmount() {
       alive = false;
       window.removeEventListener('scroll', rememberY);
-      cancelHero();
-      hero?.dispose();
+      clearInterval(slideTimer);
+      bannerSeen?.disconnect();
       progress.dispose();
     },
   };
@@ -734,7 +795,7 @@ export const playMoney = {
         'section',
         { class: 'pm-page' },
         h('h1', { class: 'pm-title', text: 'Play money' }),
-        h('p', { class: 'pm-lede', text: 'The crypto tokens in this salon are play money. They have no cash value.' }),
+        h('p', { class: 'pm-lede', text: 'The crypto tokens on this site are play money. They have no cash value.' }),
         h(
           'ul',
           { class: 'pm-list' },
@@ -743,7 +804,7 @@ export const playMoney = {
           h('li', { text: 'Free play games hold no tokens and pay nothing.' }),
           h('li', { text: 'Balances and history stay in this browser. Nothing leaves your machine.' }),
         ),
-        h('a', { class: 'btn btn-primary pm-back', href: '#/', text: 'Back to the gaming floor' }),
+        h('a', { class: 'btn btn-primary pm-back', href: '#/', text: 'Back to the games' }),
       ),
     );
     return null;

@@ -1,0 +1,68 @@
+/* Roulette's wheel stage: a lacquered walnut bar-top, a brass inlay and a pool of warm light under the wheel.
+   Art lane, 2026-12-14. The picture is a Blender render (tools/assets/roulette-stage.py, assets/roulette/stage.webp); the wheel above it is
+   live (js/wheel3d.js). Until now the stage was a flat purple slab. It loads with the first `.rl-top` (js/card-skin.js), so no other game pays for it.
+
+   It paints a background image and a frame only: no size, padding, margin or border width moves, so Roulette's layout and the phone gutter stay
+   as they were. The stage is a `bare` island (css/theme.css keeps its background color dark whatever is drawn over it), and the cream text on it
+   sits on walnut that is darker than #3a1d0c at its lightest, so its contrast holds (audit.cjs contrast). */
+html body .game.roulette .rl-top {
+  background-image:
+    radial-gradient(ellipse 90% 80% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(8, 3, 0, 0.55) 100%),
+    linear-gradient(180deg, rgba(255, 226, 170, 0.07), rgba(255, 226, 170, 0) 38%),
+    url('../assets/roulette/stage.webp');
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: 0 0, 0 0, 50% 50%;
+  background-repeat: no-repeat;
+  background-color: #2a1408;
+  border-radius: 16px;
+  overflow: hidden; /* the pool of light under the wheel is wider than the stage on a phone: clip it, or the page scrolls sideways */
+  overflow: clip;
+  box-shadow:
+    inset 0 0 0 2px rgba(12, 5, 1, 0.8),
+    inset 0 0 0 3px rgba(255, 214, 120, 0.55),
+    inset 0 0 0 7px rgba(24, 10, 3, 0.55),
+    inset 0 0 0 8px rgba(255, 214, 120, 0.22),
+    inset 0 18px 30px rgba(0, 0, 0, 0.4),
+    0 0 0 3px #2a1408,
+    0 0 0 4.5px rgba(217, 178, 90, 0.8),
+    0 12px 24px rgba(40, 16, 0, 0.32);
+}
+/* the pool of light under the wheel: it follows the wheel wherever the layout puts it */
+html body .game.roulette .wheel-wrap.is3d::before {
+  display: block;
+  content: '';
+  position: absolute;
+  inset: -34%;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: none; /* app.css's old ring (`.wheel-wrap::before`) throws a shadow, and its edge shows */
+  background: radial-gradient(closest-side, rgba(255, 214, 150, 0.36) 0%, rgba(255, 190, 110, 0.15) 45%, rgba(255, 190, 110, 0) 100%);
+}
+/* the result puck gets a brass bezel and a lacquered face; once a number is in, its own red, black or green stays */
+html body .game.roulette .rl-result:not(.red):not(.black):not(.green) { background: radial-gradient(circle at 36% 30%, #4a2a14, #1b0d05 70%); }
+html body .game.roulette .rl-result {
+  box-shadow: 0 0 0 2px rgba(12, 5, 1, 0.75), 0 6px 14px rgba(0, 0, 0, 0.5), inset 0 3px 8px rgba(255, 255, 255, 0.14), inset 0 -6px 10px rgba(0, 0, 0, 0.35);
+}
+html body .game.roulette .rl-msg { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75); }
+
+/* The betting board wears the stage's walnut for its rail (the same Blender grain as the wheel's bowl), a woven felt (assets/felt-fibers.webp, the tile the
+   other table games use) under a light pool and a vignette, and brass piping where the felt meets the wood. It changes backgrounds and shadows only:
+   the grid, the 8 px border (5 px on a phone) and every spot stay where app.css put them. */
+html body .game.roulette .rt-grid {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 18%, rgba(255, 246, 196, 0.08), rgba(255, 246, 196, 0) 72%) padding-box,
+    radial-gradient(ellipse 80% 80% at 50% 48%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.48) 100%) padding-box,
+    url('../assets/felt-fibers.webp') 0 0 / 128px 128px repeat padding-box,
+    radial-gradient(ellipse at 50% 30%, #0e6a45, #094a30 58%, #04281c) padding-box,
+    linear-gradient(180deg, rgba(255, 210, 140, 0.14), rgba(20, 6, 0, 0.42)) border-box,
+    url('../assets/roulette/bowl.webp') 0 0 / 100% 100% border-box;
+  background-blend-mode: normal, normal, overlay, normal, normal, normal;
+  box-shadow:
+    inset 0 0 0 2px rgba(10, 4, 2, 0.7),
+    inset 0 0 0 3px rgba(255, 214, 120, 0.5),
+    inset 0 14px 26px rgba(0, 0, 0, 0.4),
+    0 0 0 1.5px #1c0c04,
+    0 0 0 3px rgba(217, 178, 90, 0.55),
+    0 20px 40px rgba(40, 16, 0, 0.35);
+}

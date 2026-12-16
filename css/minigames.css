@@ -1155,9 +1155,14 @@
 .gd-cell:disabled {
   cursor: default;
 }
-.gd-cell:focus-visible {
-  outline: 3px solid #ffe28a;
+.mg .gd-cell:focus-visible {
+  /* white on a dark-brown halo: the gold ring read 2.0:1 against the sand between the cells (tools/ui/focus-contrast.cjs). The cell is lifted so its halo
+     is not painted over by the next cells, and `.mg` lifts the rule over `.mg button:focus-visible` above. */
+  position: relative;
+  z-index: 1;
+  outline: 3px solid #fff;
   outline-offset: 2px;
+  box-shadow: 0 0 0 9px #2a1608;
 }
 .gd-empty {
   background: radial-gradient(circle at 50% 40%, #4a3320, #241608 75%) !important;

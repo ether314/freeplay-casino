@@ -8,6 +8,9 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { CELLS, PRESSES, LISTS, COUNTS, PAYS, WILD_PAYS, run, returnFor } from './bitflip-math.js';
+import { needStyle } from '../style-on-demand.js';
+
+await needStyle('css/bitflip.css'); // this game's sheet loads with the game, not with every page
 
 const popcountOf = (x) => { let n = 0; for (; x; x &= x - 1) n++; return n; };
 const CHIPS = [100, 500, 1000, 5000];

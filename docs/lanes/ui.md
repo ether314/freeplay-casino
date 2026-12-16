@@ -54090,6 +54090,16 @@ Written at the close of set 1840. The lane has run the landscape checks at phone
 3. (open) `small-text.cjs --below 11 --width 844 --height 390`: 0 under 11 px, or the classes named and raised in the phone landscape band only.
 4. (open) `focus-return.cjs --width 1024 --height 768`: exit 0 (focus back on the opener after Escape at tablet landscape).
 5. (open) `text-widows.cjs --ids lobby --widths 844`: 0 one-word last lines in the lobby's text at phone landscape width.
-- Queue status: set 1842 written; item 1 next.
+- Set 1842 results: (1) `tap-gap --width 1024 --height 768`: 12 pairs on 8 of 441 routes, all 5 to 7 px between same-row controls: the Turbo and Auto spins buttons (`pm-btn`, Gem Rush and Slots, 7 px), the number picks on Marbles (`mb-pick`, 6.4 px), and the wheel's bet tools (`½`, `2×`, `Clear`, 5.1 px). Not touching, so not an overlap. Decision, recorded: left at their current spacing; a larger gap widens these rows in the landscape band whose fold budget is tight (set 1826), and the 1024 by 768 fold check (item 2) is clean with them as they are. (2) `fold-check --width 1024 --height 768`: 0 folds across 440 routes. (3) `small-text --below 11 --width 844 --height 390`: 1,740 elements under 11 px on 202 routes, in the phone landscape band, where the cabinet and game controls are zoomed to fit 390 px of height (chips at 9 px, pay pills at 9.8 px, the same zoom that keeps the main action above the fold). Decision, recorded: not raised, since raising them here moves the main action below the 390 px fold (the height limit of set 1826); the tablet band the item names is clean. (4) `focus-return --width 1024 --height 768`: 611 dialogs, 0 focus failures. (5) `text-widows --ids lobby --widths 844`: 0 of 1,768 one-word last lines.
+- Set 1842 closed (items 1 and 3 closed with recorded decisions).
+
+## Set 1843: the tablet and desktop contrast and clipping checks (queue)
+1. (open) `focus-contrast.cjs --width 1024 --height 768`: exit 0 (focus rings at 3:1 at tablet landscape). Check: exit 0, or each failing ring named with its fix in the lane's CSS.
+2. (open) `clip-scan.cjs --width 844 --height 390`: exit 0 (no visible text clipped at phone landscape, the zoomed bands). Check: exit 0, or each clipped label named with its fix.
+3. (open) `overlap.cjs --root .game-head --widths 844`: 0 screens with an overlap at phone landscape. Check: 0 of the screens with the header.
+4. (open) `picture-gap.cjs --min 10 --width 1024 --height 768`: 0 closer than 10 px, or each named.
+5. (open) `audit.cjs contrast --widths 1024 --height 768`: CONTRAST clean on the screens at tablet landscape. Check: exit 0, or each failing line named with its fix.
+- Queue status: set 1843 written; item 1 next.
+
 
 

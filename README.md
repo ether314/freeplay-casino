@@ -203,6 +203,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Gem Rush (slots) | 5 reels, 10 paylines, crown wild, star scatter. Flat version, plus **Gem Rush 3D** on real 3D drum reels | 101.0000% exact (`node tools/simulate-slots-exact.mjs`, enumerates all 79 million reel stops; the paytable scaled by 1.01/0.99 from the old 99%) |
 | Vault Rush Boost (player-favored) | Vault Rush 3D on a boosted paytable and coin scale (coins and the grand prize × 1.0314): lines 69.5617%, Hold & Win 32.5263% | 102.0880% exact (`node tools/simulate-holdwin.mjs`) |
 | Vault Rush (Hold & Win) | 3D drum reels, same lines, plus bonus coins: 6+ start respins, 3 respins reset by each new coin, MINI/MINOR/MAJOR coins, GRAND for a full grid | 99.0499% exact (lines 67.5139%, Hold & Win 31.5361%, `node tools/simulate-holdwin.mjs`) |
+| Gumdrop Falls (cascade slot) | 6×5 grid, no paylines: 8 or more of a kind pay anywhere, the winners burst and the grid refills until nothing pays. 4 lollipops start 10 free spins, where candy bombs (2× to 1000×) add up and multiply the spin's win, and 3 lollipops add 5 spins. Ante bet (1.25× the stake, twice the chance of free spins) and Buy free spins (100× the bet, play tokens). A round pays at most 10,000× | 96.03% ± 0.04 on a paid spin, 96.02% ± 0.04 with the ante bet, 95.92% ± 0.03 bought (simulated: 2e8 spins and 6e7 free rounds, `node tools/simulate-gumdropfalls.mjs --long`; the short run checks each mode against 96%) |
+| Gumdrop Falls Boost (player-favored) | Gumdrop Falls on a richer paytable: the same grid, draw and rules, with every line about 6% higher (a dozen gumdrops pay 85× in place of 80×, four lollipops 2.25× in place of 2×) | 102.03% ± 0.04 on a paid spin, 102.02% ± 0.05 with the ante bet, 102.01% ± 0.04 bought (simulated: 2e8 spins and 6e7 free rounds, `node tools/simulate-gumdropfalls.mjs --long --boost`; the short `--boost` run checks each mode against 102%) |
 | Blackjack | 3D table: 6 decks, dealer stands on all 17s, 3:2, double any two cards, no split yet; each hand from a fresh six-deck shoe | 99.0993% under the suggested chart (exact, `node tools/simulate-blackjack.mjs`) |
 | Blackjack Boost (player-favored) | Blackjack with naturals paying 2.2 to 1 | 101.9892% under the suggested chart (exact, closest pay to 102%, `node tools/simulate-blackjack.mjs`) |
 | European Roulette | 3D wheel and ball; single zero, straight 35:1, dozens/columns 2:1, even money 1:1 | 97.2973% on every bet (exact, `node tools/simulate-roulette.mjs`) |
@@ -214,8 +216,8 @@ Every table and machine is now real 3D (Three.js) with an automatic flat fallbac
 | Keno Boost (player-favored) | Keno with every prize raised: 4 hits 1.07×, 5 hits 3.17×, 6 hits 15.92×, 7 hits 106.25×, 8 hits 1062.47×, 9 hits 10625.01×, all 10 hit 1216414.26× | 102.0000% exact (`node tools/simulate-keno.mjs`) |
 | Mines | 5×5 grid with 3, 5 or 10 mines. Reveal safe cells to raise the multiplier, then cash out or hit a mine | 96% at every cash-out point (exact, `node tools/simulate-mines.mjs`) |
 | Mines Boost (player-favored) | Mines with the cash-out multiplier set for 102% at every cash-out point | 102.0000% at every cash-out point, exact (`node tools/simulate-mines.mjs`) |
-| Plinko | Drop a ball through eight rows of pegs into nine bins; the bin follows a binomial distribution. Edge bins pay 6.08×, center 0.4× | 96% (exact, `node tools/simulate-plinko.mjs`) |
-| Plinko Boost (player-favored) | The same nine bins with the multipliers raised: edges 6.43×, center 0.43× | 102.0000% exact (`node tools/simulate-plinko.mjs`) |
+| Plinko | Drop balls through 8 to 16 rows of pegs, at low, medium or high risk; the bucket follows a binomial distribution. One multiplier table per setting (27), up to 980× at 16 rows and high risk | 95.977% to 96.019% by setting (exact, `node tools/simulate-plinko.mjs`) |
+| Plinko Boost (player-favored) | The same board with the multipliers raised, up to 1030× | 101.982% to 102.031% by setting (exact, `node tools/simulate-plinko.mjs`) |
 | Scratch Card | Scratch a 3×3 grid; three of a kind wins 1.5×, 3×, 10× or 50×. The prize is set when you buy | 96% (exact, `node tools/simulate-scratch.mjs`) |
 | Scratch Card Boost (player-favored) | The same grid with the prize table raised to 102%: three of a kind pays 1.58×, 3.21×, 10.65× or 53.1× | 102.0000% exact (`node tools/simulate-scratch.mjs`) |
 | High-Low | Call higher or lower than a card; equal ranks push. The payout is set from the exact odds, ties counted in | 96% for every call (exact, `node tools/simulate-hilo.mjs`) |
@@ -463,6 +465,10 @@ Outcomes use the browser's crypto RNG (`js/rng.js`). Check the math any time wit
 Vault Rush uses the generic Hold & Win respin mechanic with an original name, theme and art. It is
 not a copy of any commercial game, and the exact rules of any specific game were not verified.
 
+Gumdrop Falls uses the generic cascading pay-anywhere mechanic (free spins with multiplier symbols, an ante bet, a feature buy)
+with its own name, logo, symbols, backdrop, paytable, wording and sounds. Its movement and win flow follow a reference clip the owner
+supplied; no picture, sound, name or number was taken from that game.
+
 ## Free play
 
 Not every game here is for money. The lobby's "Free play" filter holds arcade games with no tokens. They do not stake or pay
@@ -502,9 +508,10 @@ licence and loaded only when one of these games opens.
   - **Blackjack** (`js/bj3d.js`): a padded leather rail with a gold inlay, felt with arched lettering, cards dealt
     from a shoe with soft shadows, a flipping hole card, chip stacks that pay out or get swept.
   - **Roulette** (`js/wheel3d.js`): wooden bowl, gold frets, a ball that spirals in and bounces into its pocket.
-  - **Lobby** (`js/hero3d.js`): a spinning gold coin with orbiting gems.
 - **Slots (flat):** gold-bevel cabinet, animated sunburst stage, payline overlay, sparkle bursts, big-win screen
   with a coin fountain (`js/games/slotkit.js`, `js/fx.js`).
+- **Look (2026-12-13):** a light theme, bright white and gold with a violet accent (`css/theme.css`, loaded last). The page, the lobby, the header, the dialogs and the shared controls are light; a game's own table, reels or board keeps its dark art (`js/theme.js` marks those parts, and inside them the old dark colour tokens apply). The lobby has a featured banner, shelves that scroll sideways, and a dense tile grid. The mascot is Sunny, a smiling coin (`assets/ui/`).
+- **Type (light theme):** [Lilita One](https://fonts.google.com/specimen/Lilita+One) for the logo, titles and main buttons, and [Nunito](https://fonts.google.com/specimen/Nunito) for the text (both OFL, self-hosted). Cinzel and EB Garamond below still set the lettering inside the games' own dark stages.
 - **Type:** [Cinzel](https://fonts.google.com/specimen/Cinzel) for titles, buttons and the balance plaque, and [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) for the lobby's prose (both SIL Open Font License 1.1). Lilita One (also OFL) still sets the canvas lettering in a few games. All are self-hosted in `assets/fonts/` with their licences. No external fonts, scripts or CDNs.
 - **Motion** respects the system "reduce motion" setting.
 
