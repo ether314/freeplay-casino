@@ -54873,4 +54873,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Empty search state at 1280 by 800: type "zzqx" into the lobby search, screenshot, and read the message. Check: a message names the query and offers a way back; the search clear control is named.
 4. Layout gate: `node tools/ui/audit.cjs --ids lobby --widths 390,1280`. Check: exit 0.
 5. Lobby keyboard path through the filter tablist and the first shelf: `node tools/ui/focus-contrast.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
-- Queue status: set 1910 queued. Start item 1 at the next run.
+## Set 1910 results (2026-12-16)
+- Item 1 (DONE, decision recorded, no change): the 1920 by 1080 first screen reads well (banner, Daily tokens card, shelves in a 1280 px column). One observation: shelf cards are cut at the column edge with no fade. Decision: keep the hard edge. It is the scroll cue, the same edge at 1280 and 1440, and a fade over the last card would hide a playable tile at the scroll end.
+- Item 2 (DONE, decision recorded, no change): the 390 by 844 first screen fits the gutters. "Your numbers" sits on its own row under the header row at 390 px; that is the header's layout in the audit (set 1866), so no change.
+- Item 3 (DONE, clean): search "zzqx" at 1280 by 800: "0 games match “zzqx”", and a button named "Clear search" (132 by 46 px) gives the way back.
+- Item 4 (DONE, clean): `audit.cjs --ids lobby --widths 390,1280`: clean.
+- Item 5 (DONE, clean): `focus-contrast --width 1280 --height 800 --ids lobby`: 0 of 160 under 3:1.
+
+## Set 1911: the header, return text and dead rules on the lobby (written 2026-12-16)
+1. Header at 390 and 1280: `node tools/ui/audit.cjs header --widths 390,1280`. Check: exit 0.
+2. Lobby return text: `node tools/ui/return-text.cjs --lobby`. Check: exit 0, 0 mismatches.
+3. Widows at 390 on the lobby: `node tools/ui/text-widows.cjs --ids lobby --widths 390`. Check: exit 0.
+4. Dead CSS rules that name the lobby's classes: `node tools/ui/dead-classes.cjs`. Check: exit 0, or each named rule is removed in css/app.css (ui-owned) and style-diff compare on the lobby at 390 is clean.
+5. Lobby fold check at 390 by 844: `node tools/ui/fold-check.cjs --width 390 --height 844 --ids lobby`. Check: exit 0; the lobby's no-action result is recorded.
+- Queue status: set 1911 queued. Start item 1 at the next run.
