@@ -9065,6 +9065,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (561 by 844 secondary bar census, set 1558 routes): folds 0, under 44 px 0 (630 targets).
 - Item 3 (360 by 800 count in the census table): the table row is 18, matching the measured count after set 1570.
 
+## Queue for set 1587 (start item 1 next)
+1. 360 by 800 folds, Bead String and Rope Knots (4 routes, 802 to 803 px): the same margin approach on their pick and die rows. Check: fold-check 0 on the 4 routes; overlap-check 0; under 44 px 0; 390 by 844 folds 0.
+2. 360 by 800 folds, Bell Bonus, Star Double and Wild Triple (6 routes, 817 to 821 px). Check: fold-check 0; overlap-check 0; under 44 px 0.
+3. 360 by 800 folds, Cherry Scatter, Lottery and Lattice Walk (7 routes, 824 to 913 px): Lattice Walk is 113 px over, so probe the layout first and record. Check: fold-check 0 on the 3 families, or the probe recorded as a Blocked item.
+
+## Set 1586 (2026-12-16)
+- Item 1 (360 by 800 fold check on every route, 448 routes): 29 folds (101 stages measured), the first full-list count. Recorded in the queue below.
+- Fix (faces family, 14 routes: Two, Three, Four, Five Faces, Face Pick, Double Pick, Triple Pick and boosts): Roll at 803 px, 3 px over. Margins in the 360 band: face row 10 px top and 8 px bottom (`!important`, since the landscape rule at line ~2183 sets 4 and 8), die screen bottom 8 px (kept in the 8 to 24 band for the stage gap). Result: folds 0 on these 14 routes at 360 by 800; overlaps 0 (294 controls); under 44 px 0 (220 targets); 390 by 844 folds 0.
+- Remaining 360 by 800 folds (15 routes): Bead String and boost (803 px), Bell Bonus and boost (817), Cherry Scatter and boost (824), Lattice Walk and boost (913), Lottery (904), Rope Knots and boost (802), Star Double and boost (821), Wild Triple and boost (817). Each is a family to try next.
+
 ## Queue for set 1585 (start item 1 next)
 1. (done in set 1584: folds 0, under 44 px 0.)
 2. (done in set 1584: folds 0, under 44 px 0.)
@@ -9075,7 +9085,7 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 3 (lobby overlap check at 412 by 915): overlapping pairs 0 (591 controls).
 
 
-## Queue for set 1586 (start item 1 next)
+## Queue for set 1587 (start item 1 next)
 1. Vision: the 360 by 800 census of the other 280 routes (the lobby and the full route list minus the set 1558 routes) for folds: `fold-check --width 360 --height 800` on all routes, counts recorded. Check: counts recorded; any fold listed by route.
 2. Vision: the full route list at 568 by 320 for under-44 px targets (a single number per route group). Check: a number per family recorded in the notes.
 3. Vision: the 1280 by 720 full route list for `a.back` below 44 px (should be 0 after set 1577). Check: 0 back links under 44 px.

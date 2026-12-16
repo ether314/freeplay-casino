@@ -3044,3 +3044,10 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 @media (min-width: 1024px) and (min-height: 600px) {
   body .game .dice-bet-tools > .btn, body .game .bet-line > .btn { min-width: 44px; min-height: 44px; }
 }
+
+/* Set 1586: the faces family (Two to Five Faces, Face Pick, Double, Triple Pick and their boosts) at 360 by 800: Roll ended 3 px under the fold. The face row and the pays row take 4 to 8 px less margin in this band. */
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game:is(.twofaces, .twofacesboost, .threefaces, .threefacesboost, .fourfaces, .fourfacesboost, .fivefaces, .fivefacesboost, .facepick, .facepickboost) > .game-head + * { margin-top: 4px; }
+  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .dp-faces { margin-top: 10px !important; margin-bottom: 8px !important; }
+  body .game:is(.doublepick, .doublepickboost, .triplepick, .triplepickboost) .ck-screen { margin-bottom: 8px; }
+}
