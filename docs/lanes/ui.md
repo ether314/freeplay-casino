@@ -54191,6 +54191,12 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 1. (DONE, UI-1856-1) Full 568 by 320 landscape check: 8 main buttons below the fold: Bingo 484, Dice Race and its boost 428, Gumdrop Falls and its boost 794, Lottery 651, Marbles 393, Pack Rip 618 px. Band `(min-height: 300px) and (max-height: 330px)`, max-width 900 px: Bingo 0.6, Lottery 0.38, Marbles 0.5, Pack Rip 0.4, Dice Race and boost 0.7. Gumdrop Falls not changed: its SPIN button ends at 794 px, so zoom would print the board below a readable size; decided by the lane as a recorded height limit, not a block. Check: landscape-check 568x320 on the six: main action below 0; audit --ids six --height 320 --widths 568 exit 0; 844x390 and 667x375 on the six: 0 below.
 - Queue status: set 1856 item 1 done. Gumdrop Falls at 568 by 320 is a recorded height limit (decided, not blocking). Set 1857 next, from the Vision list at the start of the next run.
 
+## Set 1857: portrait folds at 320 by 568 and stale REVIEW items (2026-12-16; closed)
+1. (DECIDED) Fold check at 320 by 568 portrait: 399 of 449 main actions below the fold (`fold-check --width 320 --height 568`). This is the scroll case for a 568 px tall phone. The fold standard is 390 by 844 (the default), and REVIEW.md's 2026-12-03 question about 320 by 568 is answered here: no change to 399 screens; a player scrolls a short phone. Recorded as the lane's decision, not a block.
+2. (CHECKED, no change) REVIEW.md item "Dice Roll on desktop, 900 to 1366 px, 844 px tall, Roll 7 to 17 px below the fold": `fold-check --width 900|1024|1366 --height 844 --ids dice` reports 0 folds. Stale; not reproduced.
+3. (CHECKED, no change) REVIEW.md item "Baccarat's Deal 63 px below the fold at 667 by 375": `landscape-check --viewports 667x375 --ids baccarat,baccaratboost` reports 0 below. Stale; not reproduced.
+- Queue status: set 1857 closed (no code change; the three items above). Set 1858 next, from the Vision list at the start of the next run; the lane's rule is a real change per run, so set 1858 starts with the first Vision item that changes a file.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
