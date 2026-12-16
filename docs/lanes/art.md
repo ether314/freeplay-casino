@@ -17504,3 +17504,9 @@ QUEUE 248 (open, each with its check; written 2026-12-16):
 2. Vision: `art-checks.sh --selftest-only` prints its mode name on its first line, so a pasted result says what ran. Check: the output's first line names the mode.
 3. Vision: the pointer at the top of this file names the latest queue each time a queue is written. Check: the pointer names queue 248.
 RESULT queue 248 (1), 2026-12-16, DONE: `board-panels.py --explain SELECTOR` prints the flat-panel test and the list test, each with its result. `.bb-board`: both pass (exit 0). `.nope-board`: both fail (exit 0). `--explain` with no selector exits 1 with one line.
+RESULT queue 248 (2), 2026-12-16, DONE: `art-checks.sh --selftest-only` prints `art-checks --selftest-only (queue 248 (2)): the owner-less refusal test, run alone` as its first line, then the SELFTEST line (exit 0).
+RESULT queue 248 (3), 2026-12-16, DONE: the pointer at the top of this file names queue 248 (checked with grep). It was set when queue 248 was written, so the check holds; the next queue must update it.
+QUEUE 249 (open, each with its check; written 2026-12-16):
+1. Vision: `--explain` also accepts several selectors in one call and prints both tests for each. Check: `--explain .bb-board .nope-board` prints four lines and exits 0.
+2. Vision: `board-panels --check --json` prints the counts and findings as one JSON object, for a script that reads the gate. Check: the output parses as JSON and carries `boards` and `findings`.
+3. Vision: `--selftest-only` returns the owned-removal test's copy size in its own field, so the number is not parsed from the sentence. Check: the JSON-free output carries `copy 90` on a line of its own. (Superseded if item 2 lands first.)
