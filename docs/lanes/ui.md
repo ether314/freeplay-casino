@@ -54476,3 +54476,59 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. `focus-return.cjs --width 320 --height 568` (set 1875 ran it at 390). Check: exit 0.
 5. `landscape-check.cjs --viewports 844x390 --ids dice,keno,slots,roulette`. Check: 0 sideways scroll, 0 main action below the viewport.
 - Queue status: set 1884 queued. Start item 1 at the next run.
+
+### Set 1884 results (2026-12-16)
+- Item 3 (DONE, clean): `small-text.cjs --below 11 --width 390 --height 844 --ids dice,keno,slots,roulette`: 0 elements under 11 px.
+- Item 4 (DONE, clean): `focus-return.cjs --width 320 --height 568`: 675 dialogs, 0 not returned.
+- Item 5 (DONE, clean): `landscape-check.cjs --viewports 844x390 --ids dice,keno,slots,roulette`: 4 screens, 0 sideways, 0 main action below, 5 dialogs with Close in reach.
+- Items 1 and 2 remain open in the queue (lobby picture gaps; cabinet containment on dice, keno and roulette markup).
+
+### Set 1884 items 1 and 2 (2026-12-16)
+- Item 1 (DONE, decision): lobby tile pictures at 390 px: 469 tiles; the gap above each picture is 1 px (the card's own border), so the art sits flush at the top by design, and below it is the name and blurb, not a gap. Decision: the picture-gap rule (8 to 24 px, for game pictures) does not apply to the lobby tile art, which is flush by design; no change. Recorded so the next run does not re-measure it.
+- Item 2 (RE-SCOPED): "parts inside the cabinet" on dice, keno and roulette needs a boundary those screens do not name (they have no `.cabinet`). Re-scoped to: the bet bar's buttons inside the bet panel's box at 390 px on those three screens. Queued as set 1885 item 1.
+- Queue status: set 1884 complete. Next: set 1885 (below).
+
+## Set 1885: bet bars and the lobby (written 2026-12-16)
+1. Bet bar buttons inside the bet panel at 390 px on dice, keno and roulette: a containment probe on `.bet-line` children against the nearest `.bj-panel` (or `.bet-line` when no panel). Check: 0 parts outside.
+2. Shelf card name lines at 320 px: `text-widows.cjs --ids lobby --widths 320`. Check: 0 one-word last lines on the card names (the recorded lobby limit is only the "Boost" titles).
+3. Lobby search box at 320 px: `tap-size.cjs --width 320 --height 568 --ids lobby`. Check: 0 under 44 px (the search field counts as a control).
+4. Chip row (Recently played) at 390 px with the seed: `overlap-check.cjs --ids lobby --seed-recent --width 390 --height 844`. Check: 0 overlapping pairs.
+5. Lobby hero at 1024×768: `audit.cjs --ids lobby --widths 1024 --height 768`. Check: exit 0.
+- Queue status: set 1885 queued. Start item 1 at the next run.
+
+### Set 1885 results (2026-12-16)
+- Item 1 (DONE, clean): bet-row buttons against their row at 390 px: dice 4 controls, roulette 4, keno 3, all inside their row. A first keno reading (3 outside by up to 341 px) came from a probe fault: `closest('.bj-panel')` picked a zero-size hidden ancestor on keno, so the box was wrong. The row itself spans 16 to 374 px and its buttons sit at 164 to 341 px. Probe fixed in the reading, not in a committed tool; note for the next probe: compare against the row, not a panel ancestor that may be hidden.
+- Item 2 (DONE, clean): `text-widows.cjs --ids lobby --widths 320`: 1896 paragraphs and titles, 0 one-word last lines.
+- Item 3 (DONE, clean): `tap-size.cjs --width 320 --height 568 --ids lobby`: 144 targets, 0 under 44 px (the search field is among them).
+- Item 4 (DONE, clean): `overlap-check.cjs --ids lobby --seed-recent --width 390 --height 844`: 619 controls, 0 overlapping pairs.
+- Item 5 (DONE, clean): `audit.cjs --ids lobby --widths 1024 --height 768`: clean.
+- Queue status: set 1885 complete. Next: set 1886, five new Vision items, written at the next run.
+
+## Set 1886: the first-run path and the recent-play strip (written 2026-12-16)
+1. First run, no saved state, at 390 px: the lobby's first screen shows the featured banner and the first shelf card with no empty states. Check: a probe with a fresh localStorage finds no element with text "undefined" or "NaN" in the first viewport.
+2. Recent-play strip with four games seeded at 320 px: `overlap-check.cjs --ids lobby --seed-recent --width 320 --height 568`. Check: 0 overlapping pairs.
+3. Daily pick banner (`.tile-pick`) on the day it is claimed versus unclaimed: its text width at 320 px must stay within its tile (tile-parts containment). Check: `tile-parts.cjs --seed-best --width 320 --height 568` exit 0 (it also covers the claimed state when the store has `pickDay` set to today).
+4. Arcade pages at 390 px: `audit.cjs --ids arcade --widths 390 --height 844`, if the route exists (check with `audit.cjs list` first). Check: exit 0, or record that no arcade route exists.
+5. Keyboard reach of the lobby filter chips at 390 px: `audit.cjs keyboard --widths 390 --report FILE` covers them; re-check the lobby filter chips appear in its output. Check: exit 0.
+- Queue status: set 1886 queued. Start item 1 at the next run.
+
+### Set 1886 results (2026-12-16)
+- Item 1 (DONE, clean): fresh lobby at 390 px (no saved state): 0 text nodes reading undefined, NaN, null or [object Object]. The probe reads the whole lobby, not only the first viewport.
+- Item 2 (DONE, clean): `overlap-check.cjs --ids lobby --seed-recent --width 320 --height 568`: 619 controls, 0 overlapping pairs.
+- Item 3 (PARTLY DONE): `tile-parts.cjs --seed-best --width 320 --height 568`: 469 tiles, 0 overlapping, 0 outside. The claimed state of the pick pill (its text when `pickDay` is today) is NOT yet measured; open for the next run.
+- Item 4 (DONE, clean): `audit.cjs --ids arcade --widths 390 --height 844`: clean (the `arcade` route exists).
+- Item 5 (DONE, with a gap): `audit.cjs keyboard --widths 390`: clean on 470 screens. Its report does not name the lobby's filter chips, so I cannot confirm they were in the run; open: check the chips with a direct Tab probe.
+- Queue status: set 1886 items 1, 2, 4 and 5 done (5 with the chip gap); item 3's claimed state and item 5's chip probe are open. Next: set 1887, five new items, at the next run.
+
+### Set 1886 gaps closed (2026-12-16)
+- Item 3 (DONE, clean): the pick pill in both states at 320 px: unclaimed "Today's pick · +10 XP" and claimed "Today's pick · claimed", each 126 by 42 px, inside the tile, not over the badge. Seeded with `pickDay` = today's local date.
+- Item 5 (DONE, clean): the lobby's filter buttons use a roving tab index (All games in the tab order, the others at -1); ArrowRight moves focus across all of them (All, Slots, Table games, Player-favored, Free play). The keyboard audit's report does not name the chips, but the arrow test covers them.
+- Set 1886 complete.
+
+## Set 1887: the claimed and filter states and the game head (written 2026-12-16)
+1. The filter row at 320 px: `overlap-check.cjs --ids lobby --width 320 --height 568` already covers the chips as controls; add the filter row's wrap: the chips must stay on one scrollable row or wrap without a lone pill on the last line. Check: a probe that counts the filter buttons per visual row at 320 px is recorded, and no row holds one button alone.
+2. The game head at 320 px on dice, keno, slots: the title beside the Lobby link is checked by `audit.cjs header --widths 320` (set 1882 clean). Check: re-run after set 1886; exit 0.
+3. The featured banner's eyebrow when the featured game is new: `text-widows.cjs --ids lobby --widths 390`. Check: 0 one-word last lines.
+4. Dialog Close button reach at 320 px: `focus-return.cjs --width 320 --height 568` (set 1884 clean). Check: exit 0 after set 1885 changes.
+5. The 390 px tile-parts run with the pick pill claimed and unclaimed: `tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0.
+- Queue status: set 1887 queued. Start item 1 at the next run.
