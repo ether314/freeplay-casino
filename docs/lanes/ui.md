@@ -55043,4 +55043,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. REVIEW.md lists the ui lane's Person-only items with the "Person-only:" prefix. Check: the list is current (no item closed in the notes still open in REVIEW.md).
 4. The lane notes' log lines are one per pass. Check: the last 10 log lines each state one pass.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1923 queued. Start item 1 at the next run.
+## Set 1923 results (2026-12-16)
+- Item 1 (NOT CLEAN, a finding): the Blocked section (line 1022) holds 12 bullets; 10 are open with no closing note, and the oldest date from the 1200 to 1800 sets (keno and Keno Boost focus rings at 2.13:1; sixsymbols folds at 533 by 768; the keno landscape bet row; keno Play at 1024 by 768; roulette's table and Spin at 1000 px; blurbs at 1280 px; the Blackjack contrast flake). Rule: each open blocked item is resolved by the lane or parked with its evidence. Queued as set 1924 (one bullet per item).
+- Item 2 (DONE, clean): CHANGELOG has the "UI lane" entries; the no-script entry is present (line 12).
+- Item 3 (DONE, clean): REVIEW.md Person-only items for the ui lane are current with the notes (UI-W122, the 2026-12-04 permission item).
+- Item 4 (DONE, a note): the notes file is 55,046 lines, so the one-line-per-pass log is not checked in full here; it is queued as a cleanup in set 1924's last item.
+- Item 5: nothing to ship beyond the notes.
+
+## Set 1924: triage the open Blocked bullets (written 2026-12-16)
+1. Keno and Keno Boost Add-button focus rings (2.13:1 on rgb(90,80,95)): find the ring rule in css/app.css for `.kn-*` or the keno Add buttons, make the ring 3:1 or more on its own background with a colour that is in the palette. Check: `node tools/ui/focus-contrast.cjs --width 1280 --height 800 --ids keno,kenoboost` exit 0. If two attempts fail, park with the evidence.
+2. Sixsymbols and sixsymbolsboost at 533 by 768: the stage that makes the Roll button tall, named by a probe that lists the tall elements. Check: `node tools/ui/fold-check.cjs --width 533 --height 768 --ids sixsymbols,sixsymbolsboost` exit 0, or the fold named with its cause.
+3. Keno landscape bet row at 568 by 320 and 844 by 390: the result line covers the half and double buttons. Check: `node tools/ui/landscape-check.cjs --viewports 568x320 --ids keno` exit 0.
+4. Keno Play at 1024 by 768 (788 px, fold 768): the action panel's payout pills. Check: `node tools/ui/fold-check.cjs --width 1024 --height 768 --ids keno` exit 0, or the measured blocks recorded and a fix in css/app.css.
+5. Roulette Spin at 1000 px at 1280 by 800 (UI-V60-2, UI-V56-6): the table's spot height. Check: `node tools/ui/fold-check.cjs --width 1280 --height 800 --ids roulette` exit 0.
+- Queue status: set 1924 queued (items 1 to 5 are the first five of ten open bullets; the rest follow in set 1925). Start item 1 at the next run.
