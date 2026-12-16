@@ -55098,4 +55098,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Widows on the lobby at 768: `node tools/ui/text-widows.cjs --ids lobby --widths 768`. Check: exit 0.
 4. Title sizes across the routes at 320, 390 and 1280 (the default run): `node tools/ui/title-sizes.cjs`. Check: exit 0, at most two sizes per width.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1927 queued. Start item 1 at the next run.
+## Set 1927 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `landscape-check --viewports 667x375 --ids lobby`: sideways 0, main action below the viewport 0, Close out of reach 0 (the lobby's first tile at 2076 px is the sideways-lobby limit of set 1895).
+- Item 2 (CLEAN): `tap-size --width 768 --height 1024 --ids lobby`: 193 pointer targets, 0 under 44 px.
+- Item 3 (CLEAN): `text-widows --ids lobby --widths 768`: 1928 measured, 0 one-word last lines.
+- Item 4 (CLEAN): `title-sizes`: exit 0; at 1280, 480 routes, 2 title sizes (26 px and 30.4 px). Three screens have no visible title or heading by design (progress, arcade, play-money): their headings are screen-reader only or absent; recorded, not changed.
+- Item 5: nothing to ship.
+
+## Set 1928: the lobby's feature banner and the recent chips at 768 (written 2026-12-16)
+1. Featured banner at 768 by 1024: `node tools/ui/audit.cjs --ids lobby --widths 768`. Check: exit 0.
+2. Recent chips at 768 by 1024 with the seed: `node tools/ui/overlap-check.cjs --ids lobby --seed-recent --width 768 --height 1024`. Check: exit 0.
+3. Picture gap of the banner at 768: a probe of the gap above and below the banner's art within the banner box. Check: 8 to 24 px each way, or recorded.
+4. The three screens with no visible title (progress, arcade, play-money) read their name from `aria-label` or a screen-reader heading: a probe of each heading's text. Check: each has a non-empty name.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1928 queued. Start item 1 at the next run.
