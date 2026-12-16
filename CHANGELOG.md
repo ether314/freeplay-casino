@@ -1,6 +1,9 @@
 ## Games lane: new game Sealed Bid and Sealed Bid Boost
 
 Sealed Bid and Sealed Bid Boost: bid against a sealed house rank; a higher bid wins, a tie returns the stake; every bid returns exactly 96% (Boost 102%).
+## UI lane: tiles stay still under reduced motion
+
+A tile no longer lifts on hover, focus or press when the visitor asks for reduced motion. The shadow and the focus ring still show the state.
 
 ## Games lane: new game Frog Pond and Frog Pond Boost
 
@@ -2196,6 +2199,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: Millstead's Sprout pack shows a big, wide green Stalklet instead of the small winged Rushlet, and its two Mythic cards wear a clearer tulip crown (the stripes are a paler tint of each tulip, and the gold halo ring now stands wide behind the crown instead of cutting across it).
 - Pack Rip: Hollowmoon's Sprout pack shows a teal horned Mistlet instead of the wide blob it shared with Cindervale's Sprout pack.
 - Pack Rip: four more Sprout packs have a new mascot so no two sets share the same creature: Archivale shows a green winged Marginet, Gemhollow a tall yellow Citrinit, Dawnpetal a blue Cloudkit with a pink-tipped tail and Rainshrine a red winged Umbrellet; their banners and rack chips match.
+- Pack Rip: the Papermere and Playmoor packs (all six) show the set's little folded-diamond or toy-block stamps along the foil crimp in a deep color, so they read on the pale seals where they had nearly disappeared.
 - Pack Rip: Sailhaven's three Legend cards and two Mythic cards, and its Ember and Prism packs, now carry big readable sails (a cream, coral and yellow row behind the Legends' heads; a coral sail between two cream ones on the Mythics' crowns) instead of spiky fans.
 - Pack Rip: the Hollowmoon and Cindervale Ember packs show their Phoenix a little bigger, to fill the label like the other two Phoenix packs.
 - Pack Rip: seven pack pictures have a new mascot so that each set's three packs stand apart: the Tidepool Sprout (orange cat) and Ember (blue whale) packs, the Frostveil Sprout (orange), the Cindervale Sprout (teal), the Dawnpetal Sprout (cyan), the Gearwick Ember (a red-orange drake) and the Cloudreach Ember (a gold phoenix); the rack chips and the set banners follow.

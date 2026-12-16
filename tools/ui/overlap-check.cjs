@@ -68,7 +68,25 @@ const KNOWN_OVERLAPS = {
     rouletteboost: ['Bet on 0 | Chip ₿1.00', 'Bet on 0 | Chip ₿5.00', 'Bet on 0 | Chip ₿10.00', 'Bet on 0 | Chip ₿50.00', 'Bet on 3, red | Undo', 'Bet on 3, red | Clear', 'Bet on 2, black | Undo', 'Bet on 6, black | Spin', 'Bet on 5, red | Repeat last', 'Bet on 5, red | Spin', 'Bet on 4, black | Repeat last', 'Bet on 9, red | Spin', 'Bet on 8, black | Repeat last', 'Bet on 8, black | Spin', 'Bet on 7, red | Repeat last', 'Bet on 1–18 | Clear'],
   },
   // set 1406: the sticky bet docks at 412 by 915 (set 1392, the same accepted families as 390 by 844 and 568 by 320)
+  '768x1024': {
+    // set 1657: the Dial Window corner pairs at 768 by 1024 (the same 250 px ring as every bar, not a new limit).
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+  },
+  '1280x800': {
+    // set 1658: the Dial Window corner pairs at 1280 by 800 (the same 250 px ring as every bar, not a new limit).
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+  },
+  '1024x768': {
+    // set 1657: the Dial Window corner pairs (the same 250 px ring as every bar, not a new limit).
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+  },
   '412x915': {
+    // set 1656: the Dial Window corner pairs at 412 by 915 (the same 250 px ring as every phone bar, not a new limit).
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
     minesboost: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
     keno: ['73 | Halve bet', '74 | Halve bet', '74 | Double bet', '75 | Double bet', '76 | Play', '77 | Play', '80 | Halve bet'],
