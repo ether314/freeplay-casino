@@ -54431,3 +54431,8 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Items 2 to 5: next.
 - Blocked item resolved (set 1881 item 1, decision UI-1881-1): on a narrow phone tile (320 to 360 px wide), the best-score pill is hidden on the one tile that carries today's pick, because the pick pill wraps and reaches it. Rejected: a smaller pick font (breaks the 11 px floor), nowrap (overflows the 136 px tile), moving the best pill (bottom-left on every tile). The score still shows on the game screen and in the Arcade table. Check after the change: `tile-parts.cjs --seed-best` at 320, 360 and 390: 0 overlapping badge pairs; pick and best pairs 0 at 320 and 360 (the pill is hidden there, so nothing to measure), 1 checked and 0 overlapping at 390. Lobby controls at 320: 0 overlapping. Lobby contrast at 320 and 390: clean.
 - Set 1881 items 2 to 5: next.
+- Item 2 (DONE, clean): `tile-parts.cjs` now also reports parts outside their tile (`parts outside their tile`): 0 at 320 and 390 px.
+- Item 3 (DONE, clean): `audit.cjs contrast --ids slots,slotsboost,keno,dice --widths 390 --height 844`: clean (4 screens).
+- Item 4 (DONE, clean; no animation to stop): a Playwright probe on `.badge`, `.tile-pick` and `.tile-best` at 390 px: 0 running animations with `reducedMotion: reduce`, and also 0 with no preference, so the parts do not animate at all.
+- Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 1440 --height 900`: 463 tiles, 0 overlapping, 0 outside their tile.
+- Queue status: set 1881 complete. Next: set 1882, five new Vision items, written at the next run.
