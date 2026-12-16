@@ -54180,6 +54180,10 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 1. (DONE, UI-1853-1) Marbles at a landscape phone (844 by 390): the Start race button ended at 497 px (107 px below the fold). A landscape band `(orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 900px)` sets `body .game.marbles { zoom: 0.68; }` in css/app.css. 0.72 left it at 391 px (1 px over), so 0.68 chosen. Check: `landscape-check --viewports 844x390 --ids marbles` main action below 0; `audit --ids marbles` exit 0 at 390 wide and at 844x390. Zoom shrinks printed text in that band (small-text counts it, zoom-driven, recorded like the other landscape bands).
 - Queue status: set 1853 item 1 done; set 1854 next, from the Vision list at the start of the next run.
 
+## Set 1854: landscape phone main buttons (2026-12-16)
+1. (DONE, UI-1854-1) Lottery and Bingo at 844 by 390 ran full size: Lottery's Draw button ended at 663 px, Bingo's Call at 438 px. Landscape band (331 to 400 px tall, up to 900 px wide): `body .game.lottery { zoom: 0.5; }` and `body .game.bingo { zoom: 0.85; }`. Lottery at 0.6 still left Draw at 432 px, so 0.5 chosen. Check: `landscape-check --viewports 844x390 --ids bingo,lottery` main action below 0; `audit --ids bingo,lottery` exit 0 at 390 wide and at 844x390.
+- Queue status: set 1854 item 1 done. Remaining 844x390 misses (Vision): Lottery and Marbles done; check the landscape-check again for any others, then take the next Vision item.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
