@@ -9177,7 +9177,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (768 by 1024, 456 routes): folds 0 of 456 action buttons; under 44 px 0 of 5892 targets.
 - Item 3 (561 by 844, secondary bar): folds 18 (baccarat and boost, bingo, blackjack, coin pusher, diceduel and boost, gembreaker, gemstack, gumdropfalls and boost, keno and boost, marbles, mines and boost, pachinko, wheel). The same 18 routes give the same bottom pixels on the tree before set 1607 (worktree 91c457745^), so these are pre-existing, not a regression. The earlier 561 by 844 clean record covered only the 50-route set. Queued as a fold item for a later set.
 
-## Queue for set 1616 (items 1 to 3 done; start item 4 next)
+## Queue for set 1617 (start item 1 next)
+1. Vision: the 561 by 844 folds, in order of size: Blackjack (Deal 947 px against 844, 103 under), Keno and Boost (Play 933), Baccarat and Boost (892). Take Blackjack first: measure its stage's height at 561 by 844 (fold-check and a probe of the bet panel), then a band rule for 480 to 600 px wide and 800 to 900 px tall. Check: fold-check at 561 by 844, 390 by 844 and 412 by 915 (no new fold); overlap-check at the same bars.
+2. Vision: Keno and Boost at 561 by 844 (Play 933 against 844): the board height is the cause (set 1512 record: the board is 564 px tall at 667 by 375). Test one board height cap in the 480 to 600 px band. Check: fold-check at 561 by 844; overlap-check on keno and kenoboost at 561 by 844 and 390 by 844.
+3. Vision: Baccarat and Boost at 561 by 844 (Deal 892 against 844): the 0.9 zoom of UI-O1363-1 is for 412 by 915; test the same 0.9 zoom for 480 to 600 px wide at 800 to 900 px tall. Check: fold-check at 561 by 844 and 412 by 915; tap-size on baccarat at 561 by 844 (under-44 recorded).
+
+## Queue for set 1616 (items 1 to 3 done)
 1. (done in set 1616) Vision: a regression census at the 360 by 800 phone bar (full list): fold-check and tap-size, after sets 1607 to 1615. Check: folds recorded (set 1605 had 2: Lottery parked and Sum to Ten, fixed); any new fold named; under-44 count recorded against 49.
 2. (done in set 1616) Vision: the tablet bars after sets 1607 to 1615: 768 by 1024 (fold-check and tap-size, full list). Check: folds 0 expected; any new fold or under-44 route named.
 3. (done in set 1616: 18 pre-existing folds, see record) Vision: the 561 by 844 bar (full list fold-check and overlap-check). Check: folds 0 and overlaps 0 expected; any new one named with its cause.
