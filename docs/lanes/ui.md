@@ -54417,3 +54417,11 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Item 4 (DONE, clean at 320, 360, 390 with the seed): best pills against the badge. Limit: the check compares badges with pills and bubbles, not pill with pill (the pick pill and best pill are on different corners, top-right and bottom-left, so they cannot overlap at these widths by construction; not measured).
 - Item 5 (DONE): `tools/ui/tile-parts.cjs` is listed here as a lobby check; run it after any change to `.badge`, `.bubble`, `.tile-pick` or `.tile-best`.
 - Queue status: set 1880 complete. Next: set 1881, five new Vision items, written at the next run.
+
+## Set 1881: next Vision items (written 2026-12-16)
+1. Pill against pill on the lobby: extend `tile-parts.cjs` to compare `.tile-pick` with `.tile-best` on each tile, run with `--seed-best` at 320 and 390. Check: 0 overlapping pairs.
+2. Badge against the tile's own frame edge at 320 px: check that `.badge` stays inside `.tile-frame` (no part outside the tile box). Check: 0 parts outside, at 320 and 390.
+3. Game-screen cabinet labels on mid-tone plates at 390 px: `audit.cjs contrast --ids slots,keno,dice --widths 390 --height 844` (the 390 sweep was clean in set 1878; re-check after set 1877 change). Check: exit 0.
+4. Reduced-motion on the lobby pill and badge: confirm none of `.tile-pick`, `.tile-best` or `.badge` animates under `prefers-reduced-motion: reduce`. Check: a Playwright probe, 0 running animations on those selectors.
+5. Lobby tile parts at 1440×900: `tile-parts.cjs --seed-best --width 1440 --height 900`. Check: 0 overlapping badge pairs.
+- Queue status: set 1881 queued. Start item 1 at the next run.
