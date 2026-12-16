@@ -1,0 +1,29 @@
+/* Bucket Pick (games lane): a 300 px wide field with a pyramid of four rows of pegs (small round dots placed from the script) and a ball that drops through it, and five bucket buttons under it that show the pay and
+   the number of paths. The chosen bucket is outlined teal, the bucket the ball lands in is gold, and the result turns the chosen one gold (a win) or grey (a miss). */
+.bucketpick { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bucketpick .game-head { width: 100%; }
+.bkt-board { width: 100%; max-width: 340px; padding: 12px 8px 12px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.bkt-field { position: relative; width: 300px; height: 172px; max-width: 100%; margin: 0 auto; }
+.bkt-peg { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #e8e2f5; }
+.bkt-ball { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe28a, #e3b45e 60%, #9c6a10); transition: left 0.2s ease-in, top 0.2s ease-in; }
+.bkt-buckets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; width: 280px; max-width: 100%; margin: 0 auto; }
+.bkt-bucket { min-height: 56px; margin: 0 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 4px 4px 12px 12px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 0 2px; }
+.bkt-bucket b { font-family: var(--display); font-size: 15px; line-height: 1; }
+.bkt-bucket small { font-size: 10px; font-weight: 700; }
+.bkt-bucket:disabled { cursor: default; opacity: 1; }
+.bkt-bucket.picked { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.7); }
+.bkt-bucket.landed { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+.bkt-bucket.won { background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; }
+.bkt-bucket.lost { background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; }
+.bkt-bucket.landed.lost { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .bucketpick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .bucketpick .game-head { grid-column: 1 / -1; }
+  .bucketpick .bkt-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px; }
+  .bucketpick .bkt-field { height: 150px; }
+  .bucketpick .dice-message, .bucketpick .bj-panel, .bucketpick .hint { grid-column: 2; width: 100%; margin: 0; }
+  .bucketpick .hint { display: none; }
+  .bucketpick .bj-panel { gap: 6px; }
+  .bucketpick .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
+  .bucketpick .chips .chip { width: 40px; height: 40px; font-size: 12px; }
+}

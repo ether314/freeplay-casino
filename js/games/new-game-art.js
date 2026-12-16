@@ -1646,3 +1646,12 @@ export const artDialWindow = () => {
   out.push(t);
   return frame('dialwindow', ...out);
 };
+
+export const artBucketPick = () => {
+  // a pyramid of pegs with a gold ball bouncing down it and five buckets under it, the middle one gold
+  const out = [];
+  for (let r = 0; r < 4; r++) for (let k = 0; k <= r; k++) out.push(el('circle', { cx: 100 + (k - r / 2) * 26, cy: 26 + r * 20, r: 3.2, fill: '#e8e2f5' }));
+  out.push(el('circle', { cx: 100 + 13, cy: 84, r: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  for (let b = 0; b < 5; b++) out.push(el('rect', { x: 100 + (b - 2) * 26 - 11, y: 112, width: 22, height: 30, rx: 5, fill: b === 3 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 1.5 }));
+  return frame('bucketpick', ...out);
+};
