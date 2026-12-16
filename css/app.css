@@ -3006,3 +3006,9 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
   body .game:is(.lucky5, .lucky5boost) .bj-panel > .bet-line { zoom: 1; row-gap: 4px; }
   body .game:is(.lucky5, .lucky5boost) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
 }
+
+/* Set 1565: Cluster Pop and boost on a 360 by 800 phone (portrait): its Deal ended 11 px under the fold. Tighter board and colour gaps bring it on screen. */
+@media (max-width: 380px) and (max-height: 820px) {
+  body .game:is(.clusterpop, .clusterpopboost) { gap: 8px; }
+  body .game:is(.clusterpop, .clusterpopboost) .cp-colors { margin-bottom: 0; }
+}

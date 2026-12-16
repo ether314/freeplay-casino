@@ -439,6 +439,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Cluster Pop and its boost fit on a 360 by 800 phone
+
+- The Deal button of Cluster Pop and Cluster Pop Boost sat 11 px under the bottom of a 360 by 800 phone. A tighter board and colour gap bring it on screen. Nothing changes on the larger phones.
+
 ## UI lane: Lucky Five and its boost have full-size chips on a short landscape phone
 
 - Lucky Five and Lucky Five Boost keep full-size chips and bet buttons when the phone is held sideways and under 330 px tall, with the bet tools wrapping onto a second row where needed.

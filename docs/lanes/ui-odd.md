@@ -9018,10 +9018,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Census on the set 1558 routes (50), 667 by 375: under 44 px 178 (630 targets), folds 0. The worst are First Tail and Boost (13 each), then 8 each for Lucky Seven, Plus Three, Twin, Thirteen, Same Suit, Over Fourteen and their boosts; the rest 7 each.
 - Tried (1) a 375 px band rule for the 25-family group (max-height 390 px): zoom 1 on game, panel, chips and bet line: 16 folds, taps 0. (2) The same rule with only chips and bet line at zoom 1: 2 folds, taps 176 (barely changed). Both reverted. The small targets here come from the game-level zoom 0.8 of the 561 to 420 px band (css/app.css, the `min-width: 561px and max-height: 420px` rule), which the fold fix needs. Parked under Blocked: a 375 px fold needs a height change in those stages.
 
+## Set 1565 (2026-12-16)
+- Item 3 (census at 360 by 800, set 1558 routes, 50): under 44 px 58 (630 targets), by route: Compass Pick and Boost 15 each, Ladder Climb, Stable Match and boosts 7 each. Folds 2: Cluster Pop and Boost (Deal bottom 811 px against 800).
+- Cluster Pop and Boost: a portrait rule at max-width 380 px and max-height 820 px (gap 8px, colour gap 0): folds 0 at 360 by 800, overlaps 0, taps under 44 px 0 (28 targets), 390 by 844 fold 0. Committed as the Cluster Pop changelog entry.
+- Next: Compass Pick and Boost, 15 under 44 px each at 360 by 800 (queue item 4 below).
+
 ## Queue for set 1565 (start item 1 next)
 1. Hilo and Hilo Boost at 568 by 320 (parked in set 1564): probe the call-button stack (`.hl-calls`) and the bet bar at zoom 1 for a layout change that brings Deal above the 320 px fold without overlaps. Check: fold-check 0, overlap-check 0, tap-size under 44 px 0 on both routes.
 2. Cycle Count and boost at 568 by 320 (parked in set 1561): move the risk row beside the bet line in the Cycle Count stage (css/app.css only). Check: panel zoom 1 with overlap-check 0, fold-check 0, tap-size under 44 px 0 on both routes.
-3. Census at 360 by 800 on the set 1558 routes (50): counts recorded against the 568 by 320 and 667 by 375 numbers (415 and 178). Check: the census is recorded; no route's fold count increases.
+3. (done in set 1565) Census at 360 by 800: 58 under 44 px, 2 folds (Cluster Pop, fixed).
+4. Compass Pick and Boost at 360 by 800: 15 under 44 px each. Check: tap-size under 44 px 0 on both routes, fold-check 0, overlap-check 0.
 
 ## Queue for set 1562 (start item 1 next)
 1. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
