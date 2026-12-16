@@ -54556,3 +54556,12 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Item 4 (DONE, clean): `overlap-check.cjs --ids lobby --seed-recent --width 1440 --height 900`: 632 controls, 0 overlapping.
 - Item 5 (DONE, clean): `audit.cjs --ids dice,keno --widths 1024 --height 768`: clean.
 - Queue status: set 1888 complete. Next: set 1889, five new Vision items, written at the next run.
+
+## Set 1889: the Plinko bucket labels, resolved (written 2026-12-16)
+The 18 Plinko bucket labels fail 4.5:1 at 320 px (set 1878), and they are the only failing line in the 320 px sweep. They are a games-lane file (`css/plinko.css`, line 36: `color: #000` on a bucket colour). The block is a decision, so the ui lane makes it, as a cross-lane change for the games lane.
+1. Decide and make: a bucket label's text colour is chosen by its bucket's brightness. Measure the bucket colours that fail (the dim ones at 320 px: rgb 95,86,30 and 62,51,35 etc.). Make the label white on dim buckets with a dark text-shadow; keep black on the bright yellow ones. Check: `audit.cjs contrast --ids plinko,plinkoboost --widths 320 --height 568` exit 0; and `audit.cjs contrast --ids plinko --widths 390 --height 844` still clean. Log in `docs/lanes/cross-lane.md` and name it in the commit.
+2. Re-run the full 320 px contrast sweep after item 1: exit 0 expected.
+3. Plinko board overlap at 320 px: `overlap-check.cjs --ids plinko,plinkoboost --width 320 --height 568`. Check: 0 overlapping pairs.
+4. Plinko small text below 11 px at 390 px: `small-text.cjs --below 11 --width 390 --height 844 --ids plinko`. Check: the 7 px bucket labels are the only entries; a decision recorded for them.
+5. Plinko fold at 390 px: `fold-check.cjs --width 390 --height 844 --ids plinko,plinkoboost`. Check: 0 folds.
+- Queue status: set 1889 queued. Start item 1 at the next run.
