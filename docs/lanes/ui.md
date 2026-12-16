@@ -54297,3 +54297,10 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 
 
 
+
+## Set 1873: the dead rules, group 2 by hand (2026-12-16)
+- Item 1 (DONE): removed the `coinflipboost` alternative from 33 `:is(...)` lists. No `coinflipboost` route exists in `js/main.js` (only `id: 'coinflip'`). Check: `style-diff` on `coinflip@390`, `coinflip@1280`, `-@390`: compare exit 0, "clean (3 screens)".
+- Item 2 (DONE): removed the single-selector rules `.wj-board` (`body .game:is(.waterjugs, .waterjugsboost) > .wj-board`) and `.bac-player` (`body .game:is(.baccarat, .baccaratboost) .bac-zone.bac-player`). Check: `style-diff` on `waterjugs@390`, `baccarat@390`, `lobby@390`, `-@390`: compare exit 0, "clean (4 screens)".
+- Item 3 (DONE): removed the two `.hero-card.has3d` rules (the `@container` rule for `.hero-3d` and the landscape rule for `canvas`). `has3d` and `hero-3d` are in no script. Check: `style-diff` on `-@390`, `-@1280` before and after: compare exit 0, "clean (2 screens)".
+- Set 1872 closed: items 1 and 2 done.
+- Queue status: set 1873 done. Next: set 1874, five Vision items, started at the next run.
