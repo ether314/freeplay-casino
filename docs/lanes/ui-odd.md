@@ -9451,8 +9451,13 @@ The queue has no unblocked item. Five new items, each with its check:
 - Trial 1: 4 px bottom padding on .game-head in the band: no change (6 px). Trial 2: 3 px top margin on .stage in the band: no change (6 px). Both reverted; the stylesheet matches the shipped state (a revert by slicing went wrong and was restored from git).
 - Decision: leave the 6 px gap. Folds are 0 on both bars; the gap is a spacing measure, not a tap or fold problem. Decided limit; the band is not widened.
 
-## Queue for set 1654 (set 1653 done; items 1 to 3 next)
-1. Twin Wheels' bet labels (twn-bet, 10 px) and Bucket Pick's labels (bkt-bucket, 10 px): carried from set 1651 item 1. Measure the label box and the text width first (as the Plinko probe). Check: a size decision written with the box numbers; a change only if the label fits at 11 px without overflow (overlap-check and clip-scan on both routes).
+## Set 1654 item 1 (Twin Wheels and Bucket Pick labels, 2026-12-16)
+- Measured at 390 and 320: the 10 px sub-labels (Twin Wheels' bet boxes 103 px at 390, 86 px at 320; Bucket Pick's buckets 52 px and 50 px) hold 29 to 34 px of text at 10 px, and 31 to 34 px at 11 px. No overflow at 11 px (scroll width equals client width).
+- Decision: a scoped 11 px rule in css/app.css (UI-W1654-1), so no games-lane stylesheet is changed. Overlap check at 390 on four routes: 0 pairs. Small text: both families leave the under-11 list.
+- Shipped with a CHANGELOG entry.
+
+## Queue for set 1654 (item 1 done; items 2 and 3 next)
+1. (done in set 1654 item 1: 11 px, fits; UI-W1654-1)
 2. The 320 by 568 full overlap run on the final tree, in background with a wait. Check: the count recorded against the known list; any new pair named and either fixed or accepted with its reason.
 3. The 375 by 667 and 360 by 800 overlap checks for mines, minesboost, roulette and rouletteboost (the 0.62 band is 320 wide only, and the Roulette key is 320 by 640 only). Check: counts recorded against the last recorded values.
 

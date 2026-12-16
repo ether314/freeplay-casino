@@ -55130,4 +55130,25 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 - Item 3 (CLEAN): the "Your numbers" header button's name is "Your numbers".
 - Item 4 (CLEAN): the Sound button is a toggle named "Sound" with the state in its text and `aria-pressed`: "Sound on" with pressed true, then "Sound off" with pressed false after a click.
 - Item 5: nothing to ship.
-- Queue status: set 1929 closed. Set 1930 next, written at the next run.
+- Queue status: set 1929 closed.
+
+## Set 1930: the game screens' stage and bet bar at 1280 by 800 (written 2026-12-16)
+1. Fold check on every game screen at 1280 by 800 (the desktop default): `node tools/ui/fold-check.cjs --width 1280 --height 800`. Check: folds 0, or each named route recorded with its stage.
+2. Overlap check on the game screens at 1280 by 800, the first 60 routes: `node tools/ui/overlap-check.cjs --width 1280 --height 800 --ids <the first 60 route ids from audit.cjs list>`. Check: exit 0.
+3. Clip scan at 1280 by 800: `node tools/ui/clip-scan.cjs --width 1280 --height 800`. Check: exit 0.
+4. Tap sizes on the game screens at 1280 by 800 (pointer targets): `node tools/ui/tap-size.cjs --width 1280 --height 800`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1930 results (2026-12-16)
+- Item 1 (CLEAN): `fold-check --width 1280 --height 800` over 482 routes: 0 folds, 101 stages measured.
+- Item 2 (CLEAN): `overlap-check --width 1280 --height 800` over the first 60 routes from `audit.cjs list`: 1,277 controls, 0 overlapping pairs.
+- Item 3 (CLEAN): `clip-scan --width 1280 --height 800`: 0 clipped across 483 routes.
+- Item 4 (DECISION, recorded): `tap-size --width 1280 --height 800`: 6,214 pointer targets, 222 under 44 px. The 44 px floor is the lane's phone rule (the audit enforces it at 320 and 390 px, where the game screens are clean in sets 1916 and 1917). Desktop pointers are not held to the phone floor here; no change.
+- Item 5: nothing to ship.
+
+## Set 1931: the game screens' Paytable and Your numbers at phone width (written 2026-12-16)
+1. Paytable text on the dice and slots screens at 390 by 844 has no one-word last lines: `node tools/ui/dialog-widows.cjs --ids dice,slots`. Check: exit 0.
+2. Return text of the dice and slots Paytables matches their notes: `node tools/ui/return-text.cjs --paytable --ids dice,slots`. Check: exit 0, 0 mismatches.
+3. Headings of the game screens name the games: `node tools/ui/headings.cjs --ids dice,slots,keno`. Check: exit 0.
+4. Focus after Escape from a Paytable at 320 by 568: `node tools/ui/focus-return.cjs --width 320 --height 568`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1931 queued. Start item 1 at the next run.
