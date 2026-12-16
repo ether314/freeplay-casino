@@ -525,6 +525,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Most games' main button is on screen on a 375 by 667 phone
+
+- Games are at 90% on a 375 by 667 phone (iPhone SE and similar), so the Deal, Roll and Spin buttons sit on screen on 103 more of the 472 screens (folds 249 to 146). The 390 by 844 and 320 by 568 phones are unchanged.
+
 ## UI lane: Let It Ride's Deal button is on screen on a 320 by 568 phone
 
 - Let It Ride and Let It Ride Boost are at 85% on a 320 by 568 phone, so the Deal button (67 px under the fold before) sits on screen. Phones at 390 by 844 and up are unchanged.
