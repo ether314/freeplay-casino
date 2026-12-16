@@ -293,6 +293,8 @@ const GAMES = [
   { id: 'tilematchboost', name: 'Tile Match Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four tiles from eight, pairs and shapes pay · four colors of one shape pays 8.4× · 102% return', mod: lazy('./games/tilematch-boost.js'), art: gameArt.artTileMatch },
   { id: 'fourdoors', name: 'Four Doors', cat: 'table', badge: 'NEW', blurb: 'Pick a door, the host opens two empty ones, then stay or switch · stay pays 3.84×, switch 1.28× · 96% return either way', mod: lazy('./games/fourdoors.js'), art: gameArt.artFourDoors },
   { id: 'fourdoorsboost', name: 'Four Doors Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four doors, stay or switch · stay pays 4.08×, switch 1.36× · 102% return either way', mod: lazy('./games/fourdoors-boost.js'), art: gameArt.artFourDoors },
+  { id: 'treasuredig', name: 'Treasure Dig', cat: 'table', badge: 'NEW', blurb: 'Dig a square of a 3 by 3 field: a hit, near or far pays · corners pay 4.64× for a hit · 96% return on every square', mod: lazy('./games/treasuredig.js'), art: gameArt.artTreasureDig },
+  { id: 'treasuredigboost', name: 'Treasure Dig Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · dig any square · corners pay 5.18× for a hit · 102% return on every square', mod: lazy('./games/treasuredig-boost.js'), art: gameArt.artTreasureDig },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -827,6 +829,8 @@ TRACK_FOR.tilematch = 'lounge';
 TRACK_FOR.tilematchboost = 'lounge';
 TRACK_FOR.fourdoors = 'lounge';
 TRACK_FOR.fourdoorsboost = 'lounge';
+TRACK_FOR.treasuredig = 'lounge';
+TRACK_FOR.treasuredigboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';

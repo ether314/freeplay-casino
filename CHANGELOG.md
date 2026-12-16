@@ -1,3 +1,7 @@
+## Games lane: new game Treasure Dig and Treasure Dig Boost
+
+- Dig any square of a 3 by 3 field for a buried treasure: a hit, near or far pays by the square you dug, and every square returns exactly 96.0000%. Boost 102.0000%. Play money only.
+
 ## Games lane: new game Four Doors and Four Doors Boost
 
 - Pick one of four doors, the host opens two empty ones, then stay (wins 1 in 4, pays 3.84x) or switch (wins 3 in 4, pays 1.28x): the same exact 96.0000% return whichever you choose. Boost 102.0000%. Play money only.
