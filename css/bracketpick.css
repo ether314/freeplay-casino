@@ -1,0 +1,33 @@
+/* Bracket Pick (games lane): a bracket of four player buttons in two matches, two semifinal winner slots under them and a champion slot. The chosen player is outlined teal, a beaten player greys out,
+   and the result turns the chosen player green (a win) or dark (a miss). */
+.bracketpick { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bracketpick .game-head { width: 100%; }
+.brk-board { width: 100%; max-width: 340px; padding: 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.brk-round { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.brk-match { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; justify-items: center; }
+.brk-match i { font-style: normal; font-size: 10px; font-weight: 800; color: #d0c8e0; line-height: 1; }
+.brk-player { width: 100%; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 2px; }
+.brk-name { font-size: 13px; font-weight: 800; line-height: 1.1; }
+.brk-player b { font-family: var(--display); font-size: 16px; line-height: 1; }
+.brk-player small { font-size: 10px; font-weight: 700; }
+.brk-player:disabled { cursor: default; opacity: 1; }
+.brk-player.picked { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.7); }
+.brk-player.out { opacity: 0.55; }
+.brk-player.won { background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; opacity: 1; }
+.brk-player.lost { background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; }
+.brk-slot { min-height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 2px dashed #6a5a8a; color: #d0c8e0; font-weight: 800; font-size: 14px; }
+.brk-slot.on { border-style: solid; border-color: #e3b45e; background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+.brk-final { grid-template-columns: auto minmax(0, 140px); justify-content: center; align-items: center; }
+.brk-lab { font-size: 12px; font-weight: 800; color: #d0c8e0; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .bracketpick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .bracketpick .game-head { grid-column: 1 / -1; }
+  .bracketpick .brk-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px; gap: 4px; }
+  .bracketpick .brk-player { min-height: 48px; }
+  .bracketpick .brk-slot { min-height: 28px; }
+  .bracketpick .dice-message, .bracketpick .bj-panel, .bracketpick .hint { grid-column: 2; width: 100%; margin: 0; }
+  .bracketpick .hint { display: none; }
+  .bracketpick .bj-panel { gap: 6px; }
+  .bracketpick .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
+  .bracketpick .chips .chip { width: 40px; height: 40px; font-size: 12px; }
+}

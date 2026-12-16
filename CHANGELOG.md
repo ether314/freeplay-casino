@@ -1,3 +1,11 @@
+## Games lane: new game Track Pick and Track Pick Boost
+
+Track Pick and Track Pick Boost: choose the winner of a three-runner race (wheels of 5, 8 and 10 sectors, a photo finish pays nobody); every runner returns exactly 96% (Boost 102%).
+
+## Games lane: new game Bracket Pick and Bracket Pick Boost
+
+Bracket Pick and Bracket Pick Boost: choose the champion of a four-player knockout bracket (a die, a coin and a final coin); every player returns exactly 96% (Boost 102%).
+
 ## Games lane: new game Bucket Pick and Bucket Pick Boost
 
 - Choose which of five buckets a ball will fall into through four rows of pegs: every bucket returns exactly 96.0000%, the ends pay most. Boost 102.0000%. Play money only.
