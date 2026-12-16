@@ -54731,3 +54731,11 @@ The Plinko plate result (set 1896) shows the contrast checker can report a failu
 4. Filter chip contrast at 320 px: `audit.cjs contrast --ids lobby --widths 320 --height 568` (the default state; the chips' active and inactive text). Check: exit 0.
 5. Filter chips' focus ring at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids lobby` (set 1891 covered the search; the chips are not yet measured). Check: exit 0.
 - Queue status: set 1900 queued. Start item 1 at the next run.
+
+### Set 1900 results (2026-12-16)
+- Item 1 (DONE, clean; no pills covered): `tile-parts.cjs --seed-best --filter "Table" --width 320 --height 568`: 209 tiles, 0 overlapping, 0 outside; 0 best-score pills under this filter (none of the seeded arcade games is a table game).
+- Item 2 (OPEN): the pick pill's tile is not known under the Slots filter; a probe to find the daily pick game and its filter is the next step.
+- Item 3 (DONE, clean): `tile-parts.cjs --seed-best --filter "Free" --width 1280 --height 800`: 18 tiles, 0 overlapping, 0 outside; 1 pick and best pair checked, 0 overlapping.
+- Item 4 (DONE, clean): `audit.cjs contrast --ids lobby --widths 320 --height 568`: clean.
+- Item 5 (DONE, clean): `focus-contrast.cjs --width 390 --height 844 --ids lobby`: 0 of 160 under 3:1.
+- Queue status: set 1900 items 1, 3, 4 and 5 done; item 2 open. Next: set 1901, written at the next run.
