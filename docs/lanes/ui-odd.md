@@ -6,6 +6,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Parked (set 1596, Roulette and boost at 360 by 800): the table wrap starts at 754 px and is 742 px tall, and the Bet on 0 cell overlaps Spin by 11 to 16 px. Needs a stage layout change. Tried: none yet.
+- Parked (set 1596, Keno and boost at 360 by 800): the board screen is 924 px tall (220 to 1144), and its numbers 51 to 54 overlap Halve, Double and Play. Needs a board height change. Tried: none yet.
 - Closed (set 1594): Pick Rank and boost, the 41 px trade-off from set 1524. Fixed with 47 px CSS in the 360 band, folds 0.
 - Parked (set 1589, Lattice Walk and boost at 360 by 800): the board is 363 px tall (228 to 591 px), so Deal ends 113 px under the 800 px fold. Needs a board change (tile size or width), a stage change. Tried: none yet; probe next.
 - Parked (set 1589, Lottery at 360 by 800): zoomed 0.94 by the 360 group; the panel is 401 px tall, so Draw (855 to 904 px) is 104 px under the fold. Needs a stage layout change. Tried: none yet.
@@ -9083,8 +9085,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (Lottery, 49 small targets, `button.lt-num` at 41 px): probe with 47 px numbers: under 44 px 0, but the Draw button goes from 904 to 929 px (fold 800). Reverted: the fold is worse, so the 41 px numbers stay as the recorded trade-off. Second try in the Lottery parked item (set 1589); Blocked now needs a stage layout change (the 49-number grid).
 - Item 3 (Pick Rank and boost, 16 each): not started in this set; carried.
 
-## Queue for set 1596 (start item 1 next)
-1. Overlaps at 360 by 800 on Keno, Mines and Roulette (26 pairs across six routes, pre-existing): probe the bet bar and the board's bottom row on each. Check: overlap-check 0 on those six routes; fold-check 0.
+## Set 1596 (2026-12-16)
+- Item 1 (overlaps at 360 by 800, Mines, Roulette, Keno): Mines and boost fixed: the mine-count row ended 19 px under the bet panel's top (its panel margin 6 px; board 220 to 563, dice modes 573 to 619). `.mn-screen` at zoom 0.92 in the 360 band: overlaps 0 (86 controls), folds 0, under 44 px 0.
+- Roulette and Keno parked (Blocked): Roulette's table wrap starts at 754 px and is 742 px tall; the Bet on 0 cell overlaps Spin by 16 px (13 by 11 up to 114 by 11 px). Keno's board screen is 924 px tall (220 to 1144), and its numbers 51 to 54 overlap Halve, Double and Play. Both need a stage layout change (the board's height), not a margin.
+
+## Queue for set 1597 (start item 2 next)
+1. (done in set 1596 for Mines; Keno and Roulette parked in Blocked.)
 2. The 21 remaining small targets at 360 by 800 in 13 families at 2 per route (Mirror Maze, Tide Pools, Hailstone, Tree Height, Magic Square and boosts): the 2 per route are likely the header back link or a link at 42 px; probe. Check: under 44 px 0 on those routes.
 3. Vision: write the families' census by class in the notes (the rule list is in set 1595). Check: the list is in the notes.
 
