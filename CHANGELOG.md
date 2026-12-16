@@ -1,3 +1,7 @@
+## Games lane: new game Lattice Walk and Lattice Walk Boost
+
+- A walker crosses a 6 by 6 grid on ten coin flips, stepping right or down; the exit cell pays by its distance along its edge and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Dice Order and Dice Order Boost
 
 - Three dice in order; three alike, a straight or a climb pays and the pattern dice are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.

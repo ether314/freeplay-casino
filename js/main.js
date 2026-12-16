@@ -274,6 +274,8 @@ const GAMES = [
   { id: 'luckypairsboost', name: 'Lucky Seven Pairs Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three pairs of dice, 7 or 11 pays · three lucky pairs pays 33.57× · 102% return', mod: lazy('./games/luckypairs-boost.js'), art: gameArt.artLuckyPairs },
   { id: 'diceorder', name: 'Dice Order', cat: 'table', badge: 'NEW', blurb: 'Three dice in order, and three alike, a straight or a climb pays · three alike pays 10× · 96% return', mod: lazy('./games/diceorder.js'), art: gameArt.artDiceOrder },
   { id: 'diceorderboost', name: 'Dice Order Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three dice, patterns pay · a straight pays 1.74× · 102% return', mod: lazy('./games/diceorder-boost.js'), art: gameArt.artDiceOrder },
+  { id: 'latticewalk', name: 'Lattice Walk', cat: 'table', badge: 'NEW', blurb: 'A walker crosses a grid on coin flips, and the exit cell pays · straight along an edge pays 5.11× · 96% return', mod: lazy('./games/latticewalk.js'), art: gameArt.artLatticeWalk },
+  { id: 'latticewalkboost', name: 'Lattice Walk Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a coin-flip walk across a grid, exits pay · along an edge pays 5.12× · 102% return', mod: lazy('./games/latticewalk-boost.js'), art: gameArt.artLatticeWalk },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -795,6 +797,8 @@ TRACK_FOR.luckypairs = 'lounge';
 TRACK_FOR.luckypairsboost = 'lounge';
 TRACK_FOR.diceorder = 'lounge';
 TRACK_FOR.diceorderboost = 'lounge';
+TRACK_FOR.latticewalk = 'lounge';
+TRACK_FOR.latticewalkboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
