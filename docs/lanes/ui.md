@@ -54630,3 +54630,56 @@ Lobby checks are now close to saturated; the next items cover game screens the l
 4. Game screens' focus rings at 320 px: `focus-contrast.cjs --width 320 --height 568 --ids dice,keno,slots`. Check: exit 0.
 5. Tap sizes on the game screens at 390 px: `tap-size.cjs --width 390 --height 844 --ids dice,keno,slots,roulette`. Check: 0 under 44 px, or a recorded decision.
 - Queue status: set 1893 queued. Start item 1 at the next run.
+
+### Set 1893 results (2026-12-16)
+- Item 1 (DONE, clean): `audit.cjs keyboard --widths 320`: clean on 470 screens.
+- Item 2 (DONE, clean): `audit.cjs header --widths 390`: 443 game screens, each title beside its Lobby link.
+- Item 3 (DONE, clean): `audit.cjs contrast --dialogs --widths 390 --height 844`: 471 screens clean.
+- Item 4 (DONE, clean): `focus-contrast.cjs --width 320 --height 568 --ids dice,keno,slots`: 0 of 125 under 3:1.
+- Item 5 (DONE, clean): `tap-size.cjs --width 390 --height 844 --ids dice,keno,slots,roulette`: 164 targets, 0 under 44 px.
+- Queue status: set 1893 complete. Next: set 1894, written at the next run. The lane's checks now pass across the lobby and game screens at the widths the notes name; the next sets should look at a width or state no set has covered yet (for example a 600 px tablet width and the Arcade pages at 320 px).
+
+## Set 1894: widths no set has covered (written 2026-12-16)
+1. Tablet 600×900 on the lobby: `audit.cjs --ids lobby --widths 600 --height 900`. Check: exit 0.
+2. Tablet 600×900 on dice and keno: `audit.cjs --ids dice,keno --widths 600 --height 900`. Check: exit 0.
+3. Tablet 600×900 tile parts: `tile-parts.cjs --seed-best --width 600 --height 900`. Check: exit 0.
+4. Arcade page at 320×568: `audit.cjs --ids arcade --widths 320 --height 568`. Check: exit 0.
+5. Lobby at 700 px wide (between phone and tablet): `text-widows.cjs --ids lobby --widths 700`. Check: 0 one-word last lines.
+- Queue status: set 1894 queued. Start item 1 at the next run.
+
+### Set 1894 results (2026-12-16)
+- Item 1 (DONE, clean): `audit.cjs --ids lobby --widths 600 --height 900`: clean.
+- Item 2 (DONE, clean): `audit.cjs --ids dice,keno --widths 600 --height 900`: clean.
+- Item 3 (DONE, clean): `tile-parts.cjs --seed-best --width 600 --height 900`: 469 tiles, 0 overlapping, 0 outside.
+- Item 4 (DONE, clean): `audit.cjs --ids arcade --widths 320 --height 568`: clean.
+- Item 5 (DONE, clean): `text-widows.cjs --ids lobby --widths 700`: 1896 measured, 0 one-word last lines.
+- Queue status: set 1894 complete. Next: set 1895, written at the next run.
+
+## Set 1895: landscape and link focus (written 2026-12-16)
+1. Lobby in landscape at 568×320: `landscape-check.cjs --viewports 568x320 --ids lobby`. Check: 0 sideways, 0 main action below the viewport (the lobby has no main action: check the first tile's name is reachable).
+2. Tile links' focus ring at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids lobby` (set 1878 ran the lobby at 320 and 1280). Check: exit 0.
+3. Tile link names: every `.tile-frame` link has an accessible name that matches its game (`name-check.cjs`). Check: exit 0.
+4. Lobby at 1920×1080 (large desktop): `audit.cjs --ids lobby --widths 1920 --height 1080`. Check: exit 0.
+5. Lobby tile parts at 1920×1080: `tile-parts.cjs --seed-best --width 1920 --height 1080`. Check: exit 0.
+- Queue status: set 1895 queued. Start item 1 at the next run.
+
+### Set 1895 results (2026-12-16)
+- Item 1 (DONE, clean): `landscape-check.cjs --viewports 568x320 --ids lobby`: 0 sideways, 0 main action below, 1 dialog with Close in reach. The lobby's first tile top sits at 2076 px (below the fold, the lobby's scroll-down layout).
+- Item 2 (DONE, clean): `focus-contrast.cjs --width 390 --height 844 --ids lobby`: 0 of 160 under 3:1.
+- Item 3 (DONE, clean): `name-check.cjs`: exit 0.
+- Item 4 (DONE, clean): `audit.cjs --ids lobby --widths 1920 --height 1080`: clean.
+- Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 1920 --height 1080`: 471 tiles, 0 overlapping, 0 outside.
+- Queue status: set 1895 complete. Next: set 1896, written at the next run.
+
+### Set 1896 (2026-12-16): Plinko bucket labels, attempt 2, PARKED
+- Attempt 2: a pale plate behind each bucket label (`.plk-bucket > span { background: rgba(255,255,255,.9); color:#000; ... }`, a CSS-only change, no markup). The computed colours are black text on near-white (253,247,230), about 18:1, yet `audit.cjs contrast --ids plinko,plinkoboost --widths 320,390` still reports 36 lines at 1.28:1 on exactly those colours. The checker's pixels and the computed values disagree, so the checker is measuring something other than the plate (its sample looks like the bucket's own shadow or the glyph edge). Not resolved here. Reverted: `css/plinko.css` is back to its committed version.
+- Attempts so far: 1 white with shadow (1.93 to 3.38:1); 2 pale plate (checker 1.28:1 against a 18:1 computed pair). Two attempts used: parked under the rule. Next step for whoever owns the checker: explain how `contrast` picks the background for a 7 px glyph inside a plated span, then decide. Cross-lane log updated in `docs/lanes/cross-lane.md`.
+
+## Set 1897: the contrast checker's sampling (written 2026-12-16)
+The Plinko plate result (set 1896) shows the contrast checker can report a failure on a pair whose computed colours pass. Settle that before any more label work.
+1. Read how `audit.cjs contrast` picks the background for a text element (its sample region, the layers it counts, and whether it uses the element's own box or the pixels around it). Record the rule in the notes. Check: the rule written down, with the line numbers in `tools/ui/audit.cjs`.
+2. Reproduce on one plate: a `.plk-bucket > span` with the plate, at 320×568, with the checker's sample region printed. Check: the sample region and the colours it used, in the notes.
+3. Decide whether the checker is right (the bucket's shadow or the glyph edge is really behind the text) or wrong (it should sample the plate). If wrong, fix the sampling for text on its own plate and re-run the Plinko lines. Check: `audit.cjs contrast --ids plinko,plinkoboost --widths 320,390 --height 568` exit 0 after the fix, and no other screen changes (full sweep at 320 px).
+4. If the checker is right, record the plate as failing for a real reason and close the item with that finding.
+5. Report in the cross-lane log what the checker does for small text on a plate, so the games lane knows.
+- Queue status: set 1897 queued. Start item 1 at the next run.

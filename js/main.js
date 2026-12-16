@@ -309,6 +309,8 @@ const GAMES = [
   { id: 'bracketpickboost', name: 'Bracket Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose the champion of a four-player knockout · the long shot pays 6.12× · 102% return for every player', mod: lazy('./games/bracketpick-boost.js'), art: gameArt.artBracketPick },
   { id: 'trackpick', name: 'Track Pick', cat: 'table', badge: 'NEW', blurb: 'Choose the winner of a three-runner race, each on its own wheel · the long shot pays 12.80× · a photo finish pays nobody · 96% return for every runner', mod: lazy('./games/trackpick.js'), art: gameArt.artTrackPick },
   { id: 'trackpickboost', name: 'Track Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose the winner of a three-runner race · the long shot pays 13.60× · 102% return for every runner', mod: lazy('./games/trackpick-boost.js'), art: gameArt.artTrackPick },
+  { id: 'hintshop', name: 'Hint Shop', cat: 'table', badge: 'NEW', blurb: 'Buy a hint about a hidden die, then guess it · no hint pays 5.76× · a pair of faces 1.92× · 96% return however you play', mod: lazy('./games/hintshop.js'), art: gameArt.artHintShop },
+  { id: 'hintshopboost', name: 'Hint Shop Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · buy a hint about a hidden die, then guess it · no hint pays 6.12× · 102% return however you play', mod: lazy('./games/hintshop-boost.js'), art: gameArt.artHintShop },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -859,6 +861,8 @@ TRACK_FOR.bracketpick = 'lounge';
 TRACK_FOR.bracketpickboost = 'lounge';
 TRACK_FOR.trackpick = 'lounge';
 TRACK_FOR.trackpickboost = 'lounge';
+TRACK_FOR.hintshop = 'lounge';
+TRACK_FOR.hintshopboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
