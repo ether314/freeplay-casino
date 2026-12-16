@@ -58,6 +58,11 @@ checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-si
 # packrip-thumbs joined at queue 573 item 150 (the set rack chips' 24, 48 and 72 px copies, about 10 seconds); rerun `python3 tools/assets/packrip-thumbs.py --write` after a new set or pack picture
 [ "${1:-}" = "--all" ] && checks="$checks face-bands tablet-face-bands"
 [ "${1:-}" = "--covers" ] && checks=""
+if [ "${1:-}" = "--covers" ]; then  # queue 240 (3): a cover-only change still sees a missing board (the full gate runs it in the check list)
+out=$(python3 tools/assets/board-panels.py --check 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "board-panels" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -vE '^    |^#' | head -6; }
+fi
 if [ "${1:-}" != "--covers" ]; then  # --covers (queue 229 (2)): only the cover blocks below run
 # the measured boxes the backdrop ladders are read against must still be what the pages draw (queue 573 item 138; about 35 seconds)
 out=$(VERIFY=1 node tools/playtest/backdrop-boxes.cjs 2>&1); code=$?

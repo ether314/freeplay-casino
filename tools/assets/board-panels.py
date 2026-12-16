@@ -42,7 +42,12 @@ def owner_of(selector):
     try:
         out = subprocess.run(["git", "log", "-S" + selector, "--format=%h %s", "-1", "--", "css"], capture_output=True, text=True, timeout=60)
         line = out.stdout.strip()
-        return f" (last changed in {line[:110]})" if line else ""
+        if not line:
+            return ""
+        import re as _re
+        m = _re.search(r"for the ([a-z]+) lane", line)  # queue 239 (2): a cross-lane commit names its lane
+        lane = f" [{m.group(1)} lane]" if m else ""
+        return f" (last changed in {line[:110]}){lane}"
     except Exception:
         return ""
 
