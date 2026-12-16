@@ -14,7 +14,7 @@ Rebuild the cover from a capture (the script writes into `assets/tables/` unless
 python3 -I tools/assets/table-covers.py <dir holding mines.png>
 ```
 
-Byte check: a second capture of Mines is byte-identical to `mines.png` (checked 2026-12-16 with `cmp`).
+Reproducibility: two captures of Mines on 2026-12-16 were byte-identical to `mines.png`. A third, later the same day, was not: it has the same hand (the same five gems in the same cells) but a slightly different framing, and its pixels differ (22.5 dB on the same-resampler check). So the hand reproduces; the exact bytes do not always.
 
 Only Mines is committed here. The other table-cover games' captures are not kept in the repo (see `docs/lanes/art.md`, queue 215 (3)).
 
