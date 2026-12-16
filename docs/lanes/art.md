@@ -17482,3 +17482,8 @@ QUEUE 245 (open, each with its check; written 2026-12-16):
 3. Vision: `board-panels --write` prints the number of boards it added and removed on its own line, so the cross-lane entry can be copied from the output. Check: the write prints `added N, removed M`.
 RESULT queue 245 (1), 2026-12-16, DONE: a missing-board finding names its file (`.bb-board: a board in css/balancebeam.css with the flat panel, not in the list`). Tested on a temporary copy of the list with `.bb-board` removed: the finding names `css/balancebeam.css` and the check exits 1. The real list is untouched.
 RESULT queue 245 (2), 2026-12-16, DONE: `--covers` ends with `COVERS VERDICT: exit 0, dirty tree, 2 changed paths, boards 90 boards, 0 findings, selftest ok` (covers run before commit; the dirty tree is the two edits).
+RESULT queue 245 (3), 2026-12-16, DONE: `board-panels --write` prints `board-panels: added N, removed M` before its `wrote` line (`added 0, removed 0` on the current list; the selftest's owned removal prints `removed 1`). The real list is unchanged.
+QUEUE 246 (open, each with its check; written 2026-12-16):
+1. Vision: `board-panels --dry-run` prints the same `added N, removed M` line, so a dry run and a write read the same way. Check: the dry run prints the line and writes nothing.
+2. Vision: the gate's `selftest-owner-less` row prints the number of boards in its copy, so a planted list is seen to match the real count. Check: the row carries `90 boards`.
+3. Vision: `--selftest` checks that the real `css/scene.css` is unchanged by running it (a hash before and after). Check: the selftest prints `real list unchanged` and exits 0.
