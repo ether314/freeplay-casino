@@ -3119,3 +3119,10 @@ body .game:is(.diceduel, .diceduelboost) .ck-pay { color: #3d3358; }
   body .game:is(.baccarat, .baccaratboost) .game-head a.back { min-height: 49px; }
   body .game:is(.baccarat, .baccaratboost) .dice-bet-tools > .btn { min-width: 49px; min-height: 49px; }
 }
+
+/* Set 1603: Lattice Walk and boost at a phone's height (360 by 800 and 412 by 915): the board's grid is 240 px wide, not 300, so its rows are shorter and Deal ends on screen. */
+@media (max-width: 420px) and (min-height: 760px) and (max-height: 940px) {
+  body .game:is(.latticewalk, .latticewalkboost) .lwk-grid { max-width: 200px; }
+  body .game:is(.latticewalk, .latticewalkboost) .bj-panel { margin-top: 10px; }
+  body .game:is(.latticewalk, .latticewalkboost) .lwk-board { padding: 6px 8px 4px; }
+}
