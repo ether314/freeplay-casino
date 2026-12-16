@@ -55230,4 +55230,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Small text across the lobby and two game screens at 390: `node tools/ui/small-text.cjs --below 11`, the list read for the lobby and the dice and slots routes only. Check: the lobby and the two routes are not named.
 4. Landscape check at 667 by 375 on the arcade and the dice screens: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids arcade,dice`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1937 queued. Start item 1 at the next run.
+## Set 1937 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `return-text` over all routes: 488 routes, 457 with a header return, 475 body returns checked, 0 mismatches.
+- Item 2 (CLEAN): `arcade-hud --widths 390`: no overflow and no "null" text on 9 arcade routes.
+- Item 3 (CLEAN): `small-text --below 11`: the lobby, dice and slots are not named. The routes with the most small text are plinko and plinkoboost (17 each), frogpond, bracketpick, dartaim: the games lane's routes; recorded, not changed by the ui lane.
+- Item 4 (CLEAN): `landscape-check --viewports 667x375 --ids arcade,dice`: 2 screens, sideways 0, Close out of reach 0.
+- Item 5: nothing to ship.
+
+## Set 1938: the lobby's copy and the blurbs at phone widths (written 2026-12-16)
+1. The lobby's blurbs contain no "undefined", "null" or "NaN" on any tile: a probe over all tiles at 390 by 844. Check: 0 tiles.
+2. The tile names contain no double spaces or leading or trailing spaces: a probe. Check: 0 tiles.
+3. The lobby's count line ("473 games") matches the number of tiles: a probe that reads the hero's count against `a.tile` count. Check: equal, or the difference is recorded with its cause.
+4. Every tile's badge text is one of the known badges (NEW, HOLD & WIN, POPULAR, 3D, MINI, PLAY, FREE PLAY and the others in js/lobby.js BADGE): a probe. Check: 0 unknown badge texts.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1938 queued. Start item 1 at the next run.
