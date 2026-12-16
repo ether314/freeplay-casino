@@ -54584,3 +54584,15 @@ The 18 Plinko bucket labels fail 4.5:1 at 320 px (set 1878), and they are the on
 - Item 1 (PARTLY): a search with no match at 390 px shows the count line "0 games match “zzqqxx”" and 0 tiles (469 before). Its contrast was not measured in the empty state; the layout audit runs on the default state only. Open: run the contrast audit with the empty state shown.
 - Item 5 (DONE, clean): lobby tiles 469, then 0 for the no-match search, then 21 with the Slots filter (the field and filters work through the page).
 - Items 2 to 4: next. Item 2: `fold-check.cjs --width 320 --height 568 --ids roulette,keno,dice`. Item 3: `overlap-check.cjs --ids keno,dice --width 320 --height 568`. Item 4: `small-text.cjs --below 11 --width 390 --height 844 --ids slots,slotsboost`.
+- Item 2 (DONE, scroll case): `fold-check.cjs --width 320 --height 568 --ids roulette,keno,dice`: 3 routes, 1 fold: keno's Play at 1513 px. Decided under set 1857 (the 320×568 portrait is the scroll case); no change. Roulette and dice are clear.
+- Item 3 (DONE, clean): `overlap-check.cjs --ids keno,dice --width 320 --height 568`: 114 controls, 0 overlapping.
+- Item 4 (DONE, clean): `small-text.cjs --below 11 --width 390 --height 844 --ids slots,slotsboost`: 0 elements under 11 px.
+- Set 1890 complete except item 1's empty-state contrast (open for the next run).
+
+## Set 1891: the empty search state and the next checks (written 2026-12-16)
+1. Empty search state contrast at 390 px: fill the search with a non-matching string through the page (set `.game-search` value and dispatch `input`), then `audit.cjs contrast` on the lobby in that state. Check: the count line passes 4.5:1. (Needs a small probe or a flag in the audit; record which.)
+2. Lobby with a search and a filter together (Slots plus "zz"): tile count 0 and the message stays. Check: probe; no page error.
+3. Clear the search with the field's clear control: the tiles return to 469. Check: probe.
+4. The search field's focus ring at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids lobby`. Check: exit 0.
+5. The `/` shortcut on desktop focuses the search (the placeholder says so at 1024 px+). Check: a 1280 probe: press `/` and check `document.activeElement` is `.game-search`.
+- Queue status: set 1891 queued. Start item 1 at the next run.
