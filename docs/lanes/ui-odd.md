@@ -9441,13 +9441,23 @@ The queue has no unblocked item. Five new items, each with its check:
 - Dial Window and Boost: 8 corner pairs (ring geometry, the same as 320 by 568). Added a 320 by 640 key in tools/ui/overlap-check.cjs with those entries and the Pack Rip label pair (set 1644, the same label at 568). Result: 9 known, 0 pairs.
 - Mines head-to-stage gap: 6 px at 320 by 640 and 7 px before the trial (outside 8 to 24); recorded, not changed.
 
-## Queue for set 1653 (set 1652 done; items 1 to 3 next)
-1. Roulette and Roulette Boost at 320 by 640 (8 real pairs, the Bet on 0 row under the dock): measure the dock's height and the row's box at 640 first. Decide between a shorter chip row or a sticky dock offset in the 660 band. Check: overlap-check 320 by 640 on both routes 0 pairs, small targets no higher than before (tap-size baseline first).
-2. The full 320 by 640 overlap run on the final tree, in background with a wait: reconcile the SicBo and Pick Three counts (19 and 6 in the full run, 0 on a route-only run). Check: the count recorded and the difference explained or fixed.
-3. Mines' head-to-stage gap (6 to 7 px, outside the 8 to 24 band) at 320 by 568 and 320 by 640: measure the game head's margin; add a margin only if it fits the fold. Check: fold-check on both routes 0 folds and the gap inside the band, or a decided limit in the notes.
+## Set 1653 items 1 and 2 (Roulette; the full 320 by 640 run on the final tree, 2026-12-16)
+- Roulette: the 0 cell (y 614 to 662) sits under the 198 px sticky dock (y 442 to 640); the board is 724 px tall, so the 0 row is reached by scrolling. This is the family the 320 by 568 key already accepts. The 320 by 640 key now accepts the Roulette and Roulette Boost pairs with that reason (the Clear pair and two 3 px slivers are the same dock edge). Zoom was not taken (0.8 gave 45 pairs, 0.7 gave 49). Decided limit.
+- Full run on the final tree: 483 routes, 9320 controls measured, 134 behind an open modal, 17 known, 0 overlapping pairs (exit 0).
+- Reconciliation: the earlier full run (97 pairs) included Mines 28, SicBo 38, Pick Three 12, Dial 8, Roulette 8, Gumdrop 2, Pack Rip 1. The SicBo and Pick Three pairs no longer show on the final tree. The cause is not identified: the Mines zoom (shipped as UI-W1652-1) and the merge of origin/main were both in between. Recorded; not changed further.
+
+## Set 1653 item 3 (Mines' head-to-stage gap, 2026-12-16)
+- Measured: 6 px at 320 by 640 and 6 px at 320 by 568, under the 8 px band (the zoomed gap of the 0.62 band).
+- Trial 1: 4 px bottom padding on .game-head in the band: no change (6 px). Trial 2: 3 px top margin on .stage in the band: no change (6 px). Both reverted; the stylesheet matches the shipped state (a revert by slicing went wrong and was restored from git).
+- Decision: leave the 6 px gap. Folds are 0 on both bars; the gap is a spacing measure, not a tap or fold problem. Decided limit; the band is not widened.
+
+## Queue for set 1654 (set 1653 done; items 1 to 3 next)
+1. Twin Wheels' bet labels (twn-bet, 10 px) and Bucket Pick's labels (bkt-bucket, 10 px): carried from set 1651 item 1. Measure the label box and the text width first (as the Plinko probe). Check: a size decision written with the box numbers; a change only if the label fits at 11 px without overflow (overlap-check and clip-scan on both routes).
+2. The 320 by 568 full overlap run on the final tree, in background with a wait. Check: the count recorded against the known list; any new pair named and either fixed or accepted with its reason.
+3. The 375 by 667 and 360 by 800 overlap checks for mines, minesboost, roulette and rouletteboost (the 0.62 band is 320 wide only, and the Roulette key is 320 by 640 only). Check: counts recorded against the last recorded values.
 
 ## Queue for set 1652 (done)
-1. (done in set 1652 item 1: 0.62 for max-height 660; 0 pairs)
+
 0. Mines and Mines Boost at 320 by 640 (14 pairs each): measure the bet and grid overlaps first; choose the smallest zoom band (max-height 660, min-height 601) that clears them without adding small targets beyond the threshold. Check: overlap-check 320 by 640 on mines and minesboost 0; tap-size count recorded before and after.
 2. SicBo and SicBo Boost at 320 by 640 (19 pairs each): same method, one family at a time. Check: overlap-check 320 by 640 on sicbo and sicboboost 0, or a decided limit written with the numbers.
 3. Pick Three, Roulette and Dial Window at 320 by 640 (6, 8 and 4 pairs): decide each as a zoom or a known pair in KNOWN_OVERLAPS with its reason. Check: overlap-check 320 by 640 on those routes accounted for, and the full count recorded.
