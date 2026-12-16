@@ -17425,3 +17425,24 @@ QUEUE 238 (open, each with its check; written 2026-12-16):
 1. Vision: `board-panels --check` prints its owner note only for missing boards; the extra (listed but no longer flat) boards get the commit that last touched their selector too. Check: an extra board's finding names a commit, and the check exits 1 on a planted extra.
 2. Vision: the `--dry-run` output lists each board with its owner note, so a session sees the lane before it writes. Check: the dry run prints the owner note per added board.
 3. Vision: record the board-panels count on every `--blocks` verdict line (`boards 86, 0 findings`), so the verdict shows the list is current without reading the table. Check: the verdict carries the count and the gate exits 0.
+RESULT queue 238 (1), 2026-12-16, DONE: `board-panels --check` names the commit that last changed the selector for an extra board too (the listed-but-not-flat case), as it does for a missing one.
+RESULT queue 238 (2), 2026-12-16, DONE: `--write --dry-run` prints an owner note for each board it would add or remove.
+RESULT queue 238 (3), 2026-12-16, DONE: the `--blocks` verdict carries the board count: `VERDICT 27 blocks, 0 not at exit 0, TOTAL 721.5 s, dirty tree, 2 changed paths, 86 boards, 0 findings; ...` (blocks10, exit 0). The tree was dirty at the start because the two script edits were not yet committed; the committed content is the same.
+QUEUE 239 (open, each with its check; written 2026-12-16):
+1. Vision: `--blocks` checks the tree state before the run and stops with a message when the tree is dirty, so a verdict is never read as clean by mistake. Check: a dirty tree exits 2 with the message, a clean tree runs.
+2. Vision: the `board-panels` owner note reads the commit's author lane from its subject (the lane word before the colon, if it has one), so the cross-lane line can say which lane without a git log. Check: the note names the lane for a commit that has one.
+3. Vision: put the `--blocks` verdict line in the lane's CHANGELOG-free summary: a single line per gate run in this file, so a trend is read in one place. Check: the run's verdict line is recorded here.
+RESULT queue 239 (1), 2026-12-16, DONE: `--blocks` refuses a dirty tree with the changed-path count and exit 2 (tested on a probe file: refused). The clean-tree run exits 0: `VERDICT 29 blocks, 0 not at exit 0, TOTAL 693.2 s, clean tree, 86 boards, 0 findings` (blocks11). The 29 blocks include two checks another lane added to the gate (be533eb54).
+QUEUE 240 (open, each with its check; written 2026-12-16):
+1. Vision: the `--blocks` verdict's slowest-three line names the lane that owns each block (a one-word table in the script), so a session that wants to speed a block knows whose file it is. Check: the verdict names an owner for each of the three.
+2. Vision: `--blocks` writes the verdict line to a dated line in this file (a `RUN` line), so a trend is read in one place. Check: the line is appended by a run and the gate exits 0.
+3. Vision: `board-panels --check` runs in under a second; put it in the `--covers` mode too, so a cover-only change still sees a missing board. Check: `--covers` prints the board result and exits 0.
+RESULT queue 239 (2), 2026-12-16, DONE: the owner note names the lane when the owning commit's subject says `for the <lane> lane` (tested on a sample: `'games'`; the Bracket Pick subject has no lane, so no tag).
+RESULT queue 239 (3), 2026-12-16, DECIDED, no change: the script will not append to this file. The notes are written by hand, so a session reads what it chose to record, and a gate run that writes into the notes would make a conflict on every merge. The verdict line is the one place a run is read.
+RESULT queue 240 (2), 2026-12-16, DECIDED, no change: the same reason as 239 (3).
+RESULT queue 240 (3), 2026-12-16, DONE: `--covers` runs the board check (`board-panels 86 boards, 0 findings`) and exits 0 (covers2); the full gate keeps the check in its list, not twice.
+RESULT queue 239 (1)/(2) and 240 (3) ship in one run: `VERDICT 29 blocks, 0 not at exit 0, TOTAL 695.6 s, clean tree, 86 boards, 0 findings` (blocks13, exit 0).
+QUEUE 241 (open, each with its check; written 2026-12-16):
+1. Queue 240 (1): the verdict's slowest-three line names the lane that owns each block (a small table in the script: `reel-bands` and the logo and tablet checks are art's, and the sweep and backdrop checks are shared). Check: the verdict names an owner for each of the three.
+2. Vision: the `--covers` run prints its own verdict line (blocks, tree, boards), the same shape as `--blocks`, so a cover change reads the same way. Check: `--covers` prints the verdict and exits 0.
+3. Vision: `board-panels --write` refuses to write when the check's extra list is non-empty and the extra boards have no owner commit, since that is a removal a human should read. Check: a planted extra with no owner makes `--write` exit 1 with a message, and the list is unchanged.

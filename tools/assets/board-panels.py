@@ -42,7 +42,12 @@ def owner_of(selector):
     try:
         out = subprocess.run(["git", "log", "-S" + selector, "--format=%h %s", "-1", "--", "css"], capture_output=True, text=True, timeout=60)
         line = out.stdout.strip()
-        return f" (last changed in {line[:110]})" if line else ""
+        if not line:
+            return ""
+        import re as _re
+        m = _re.search(r"for the ([a-z]+) lane", line)  # queue 239 (2): a cross-lane commit names its lane
+        lane = f" [{m.group(1)} lane]" if m else ""
+        return f" (last changed in {line[:110]}){lane}"
     except Exception:
         return ""
 
@@ -60,7 +65,7 @@ def main():
             removed = [c for c in have if c not in want]
             print(f"board-panels dry run: would add {len(added)} and remove {len(removed)}; css/scene.css unchanged")
             for c in added + removed:
-                print(("add " if c in added else "remove ") + c)
+                print(("add " if c in added else "remove ") + c + owner_of(c))
             return 0
         css = LIST.sub(lambda m: m.group(1) + ", ".join(want) + m.group(3), css, count=1)
         css = re.sub(r"the \d+ boards that each game stylesheet", f"the {len(want)} boards that each game stylesheet", css, count=1)
@@ -75,7 +80,7 @@ def main():
     for c in missing:
         print(f"{c}: a board in css/ with the flat panel, not in the list{owner_of(c)}")
     for c in extra:
-        print(f"{c}: in the list, but no stylesheet paints it as the flat panel any more")
+        print(f"{c}: in the list, but no stylesheet paints it as the flat panel any more{owner_of(c)}")
     n = len(missing) + len(extra)
     print(f"RESULT board-panels: {len(want)} boards, {'0 findings' if not n else str(n) + ' finding(s) (python3 tools/assets/board-panels.py --write)'}")
     return 1 if n else 0

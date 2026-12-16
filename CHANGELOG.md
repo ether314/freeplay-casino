@@ -1,3 +1,7 @@
+## Games lane: new game Hint Shop and Hint Shop Boost
+
+Hint Shop and Hint Shop Boost: buy a hint (none, odd or even, a pair of faces) about a hidden die, then guess it; every hint and every strategy returns exactly 96% (Boost 102%).
+
 ## Games lane: new game Track Pick and Track Pick Boost
 
 Track Pick and Track Pick Boost: choose the winner of a three-runner race (wheels of 5, 8 and 10 sectors, a photo finish pays nobody); every runner returns exactly 96% (Boost 102%).
@@ -520,6 +524,38 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 ## UI lane: Dice Duel's Roll button is on screen on a tablet 561 by 844
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Bingo, Gem Breaker and Marbles' buttons are on screen on a 375 by 667 phone
+
+- Gem Breaker is at 65%, and Bingo and Marbles at 60%, on a 375 by 667 phone, so Call, Launch and Start race sit on screen. Their boards are smaller on that phone, and the tiles are harder to tap. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Race, Draw and Drop buttons are on screen on a 375 by 667 phone
+
+- Horses is at 75%, Lottery and Pachinko at 70% and Coin Pusher at 65% on a 375 by 667 phone, so Race, Draw and Drop sit on screen. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: The card tables' Deal button is on screen on a 375 by 667 phone
+
+- Blackjack, Baccarat and Lattice Walk (and their Boost versions) are at 75% on a 375 by 667 phone, and Blackjack's table is shorter, so Deal sits on screen. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Gumdrop Falls' SPIN button is on screen on a 375 by 667 phone
+
+- Gumdrop Falls and Gumdrop Falls Boost are at 75% on a 375 by 667 phone, so SPIN sits on screen (it was up to 39 px under the fold). Phones at 390 by 844 and up are unchanged.
+
+## UI lane: The reel cabinets' SPIN button is on screen on a 375 by 667 phone
+
+- Slots, Gem Machine, Gem HD, Vault and Vault Rush are at 70% on a 375 by 667 phone, so SPIN sits on screen (it was up to 70 px under the fold). Phones at 390 by 844 and up are unchanged.
+
+## UI lane: The sins cabinets' SPIN button is on screen on a 375 by 667 phone
+
+- Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth and Wrath are at 75% on a 375 by 667 phone, so SPIN sits on screen (it was 32 px under the fold). Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Most games' main button is on screen on a 375 by 667 phone
+
+- Games are at 85% on a 375 by 667 phone (iPhone SE and similar), so the Deal, Roll and Spin buttons sit on screen on most screens (folds 249 to 32 of 474). The 390 by 844 and 320 by 568 phones are unchanged.
+
+## UI lane: Let It Ride's Deal button is on screen on a 320 by 568 phone
+
+- Let It Ride and Let It Ride Boost are at 85% on a 320 by 568 phone, so the Deal button (67 px under the fold before) sits on screen. Phones at 390 by 844 and up are unchanged.
 
 ## UI lane: Card Run's Deal button is on screen on a 320 by 568 phone
 

@@ -2,7 +2,8 @@
 // (.bubble), the "Today's pick" pill (.tile-pick) and the best-score pills. overlap-check.cjs measures
 // controls only, so it cannot see these; the HOLD & WIN fault (UI-1878-1) was a bubble over the badge.
 //
-// Usage: node tools/ui/tile-parts.cjs [--width 390] [--height 844] [--seed-best]
+// Usage: node tools/ui/tile-parts.cjs [--width 390] [--height 844] [--seed-best] [--filter NAME]
+//   --filter NAME clicks the lobby filter chip starting with NAME first, so its tiles are measured (set 1899).
 //   --seed-best stores a best score for the 18 arcade games before the run, so the best-score pills render
 //   (a fresh page has none). Added in set 1880.
 // Prints one row per overlapping pair and a summary. Exits 1 on any overlap, 0 otherwise. Added in set 1879 (ui lane).
@@ -36,6 +37,12 @@ const srv = http.createServer((q, r) => {
   }
   await pg.goto(`http://localhost:${port}/#/`, { waitUntil: 'load' });
   await pg.waitForTimeout(1200);
+  // Set 1899: --filter NAME clicks the lobby filter chip whose label starts with NAME (its tiles are the ones measured)
+  if (process.argv.includes('--filter')) {
+    const name = process.argv[process.argv.indexOf('--filter') + 1];
+    await pg.evaluate((name) => { const f = [...document.querySelectorAll('button.filter')].find((b) => b.textContent.trim().startsWith(name)); if (f) f.click(); }, name);
+    await pg.waitForTimeout(400);
+  }
   const res = await pg.evaluate(() => {
     const rows = [];
     let tiles = 0, badges = 0;
