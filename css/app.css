@@ -3133,3 +3133,6 @@ body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff; }
 @media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
   body .game:is(.sumtoten, .sumtotenboost) .bj-panel { margin-top: 4px; }
 }
+
+/* UI-1851-1: Gem Rush 3D HD TOTAL BET label is the cabinet label (.hud-cell .label), not .bet-line; white on the mid-tone plate passes 4.5:1 at 320x568. */
+body .stage.machine-gem-rush-hd .hud-cell.bet > .label { color: #fff; }
