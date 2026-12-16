@@ -325,6 +325,8 @@ const GAMES = [
   { id: 'dartaimboost', name: 'Dart Aim Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · aim a dart at a three-ring board · an edge bull pays 4.08× · 102% return for every aim', mod: lazy('./games/dartaim-boost.js'), art: gameArt.artDartAim },
   { id: 'frogpond', name: 'Frog Pond', cat: 'table', badge: 'NEW', blurb: 'A frog makes four hops of one or two pads: choose a pad it will land on · pad 8 pays 15.36× · 96% return for every pad', mod: lazy('./games/frogpond.js'), art: gameArt.artFrogPond },
   { id: 'frogpondboost', name: 'Frog Pond Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose a pad a hopping frog will land on · pad 8 pays 16.32× · 102% return for every pad', mod: lazy('./games/frogpond-boost.js'), art: gameArt.artFrogPond },
+  { id: 'sealedbid', name: 'Sealed Bid', cat: 'table', badge: 'NEW', blurb: 'The house seals a rank: bid 2, 3 or 5, higher wins and a tie returns your stake · a bid of 2 pays 4.76× · 96% return for every bid', mod: lazy('./games/sealedbid.js'), art: gameArt.artSealedBid },
+  { id: 'sealedbidboost', name: 'Sealed Bid Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · bid against a sealed house rank · a tie returns your stake · a bid of 2 pays 5.12× · 102% return for every bid', mod: lazy('./games/sealedbid-boost.js'), art: gameArt.artSealedBid },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -891,6 +893,8 @@ TRACK_FOR.dartaim = 'lounge';
 TRACK_FOR.dartaimboost = 'lounge';
 TRACK_FOR.frogpond = 'lounge';
 TRACK_FOR.frogpondboost = 'lounge';
+TRACK_FOR.sealedbid = 'lounge';
+TRACK_FOR.sealedbidboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';

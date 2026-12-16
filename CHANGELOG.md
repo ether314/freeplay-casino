@@ -1,3 +1,10 @@
+## Games lane: new game Sealed Bid and Sealed Bid Boost
+
+Sealed Bid and Sealed Bid Boost: bid against a sealed house rank; a higher bid wins, a tie returns the stake; every bid returns exactly 96% (Boost 102%).
+## UI lane: tiles stay still under reduced motion
+
+A tile no longer lifts on hover, focus or press when the visitor asks for reduced motion. The shadow and the focus ring still show the state.
+
 ## Games lane: new game Frog Pond and Frog Pond Boost
 
 Frog Pond and Frog Pond Boost: choose a pad a frog making four hops of one or two pads will land on; every pad returns exactly 96% (Boost 102%).

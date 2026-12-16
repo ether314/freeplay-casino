@@ -3283,3 +3283,13 @@ body .tile-frame > .tile-pick { top: 38px; }
 @media (max-width: 360px) { body .tile-frame:has(> .tile-pick) > .tile-best { display: none; } }
 /* UI-1924-1: a keyboard focus ring on a Keno bet chip (Keno, Keno Boost) measured 2.13:1 against the stage's dark plate at 1280 by 800 (the violet ring of css/theme.css). A white ring with a dark outer ring keeps 3:1 there. Scoped to Keno from 561 px up: at 390 px the violet ring already passes, and a white ring there fails 8 controls. */
 @media (min-width: 561px) { body .game:is(.keno, .kenoboost) .chips .chip:focus-visible { outline: 3px solid #fff !important; outline-offset: 2px; box-shadow: 0 0 0 5px #1d0f3d; } }
+/* UI-1942-1: under reduced motion a tile does not lift on hover, focus or press (the lift is a movement a visitor asked the page not to make). The shadow and the focus ring still show the state. Measured: a hovered tile at 390 by 844 lifted 4 px (matrix ... -4) before this rule. */
+@media (prefers-reduced-motion: reduce) { body .tile:hover, body .tile:focus-visible, body .tile:active { transform: none; } }
+/* UI-1952-1: the Sic Bo stake panel is the shared dark .bj-panel and had square corners under the rounded pick panel above it; it takes the pick panel's rounding. Its 20 px inset from each side is the game's own layout and stays. */
+body .game:is(.sicbo, .sicboboost) .bj-panel { border-radius: 16px; }
+/* UI-1953-1: the instruction line on a light game page (Gem Stack, Bingo) is a cream strip with no padding, so its text touched the strip edges. It gets the strip padding and rounding; a dark table (data-isle) is untouched. */
+body .game > .dice-message:not(:where([data-isle] *)) { padding: 6px 14px; border-radius: 14px; }
+/* UI-1954-1: the Coin Pusher instruction strip sat on the dark dock below it with no gap (0 px after UI-1953-1 added its padding); it gets 4 px of air (8 px pushed the Drop button below the fold at 390 by 844). */
+body .game.coinpusher > .dice-message { margin-bottom: 4px; }
+/* UI-1962-1: the START and END tags on the Cheapest Route board were 9 px dark text at 0.75 opacity on the dark board, so a player could not read them. They are light and 11 px now; the tags stay aria-hidden. */
+body .game.cheapestroute .cr-tag, body .game.cheapestroutes .cr-tag { color: #f3e8cf; opacity: 0.9; font-size: 11px; }
