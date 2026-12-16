@@ -3256,3 +3256,6 @@ body .game:is(.mines, .minesboost) .mn-readout .dice-stat strong { line-height: 
 
 /* UI-1879-1: the "Today's pick" pill (top-right, top 10 px) sat on the FREE PLAY badge (top-left, top 10 px) of the same tile at 320 to 1280 px (tools/ui/tile-parts.cjs, 74 to 89 px by 20 px). It now sits one row lower, below the badge. */
 body .tile-frame > .tile-pick { top: 38px; }
+
+/* UI-1881-1: on a narrow phone tile (320 to 360 px wide, 136 to 150 px) today's pick pill wraps to two lines and reaches the best-score pill at the bottom-left of the same tile. On that tile only, the best-score pill is hidden; the score still shows on the game screen and in the Arcade table. */
+@media (max-width: 360px) { body .tile-frame:has(> .tile-pick) > .tile-best { display: none; } }
