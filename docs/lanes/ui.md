@@ -55270,4 +55270,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Your numbers at 320 by 568: `node tools/ui/audit.cjs --ids progress --widths 320`. Check: exit 0.
 4. The arcade's stat boxes at 320: `node tools/ui/arcade-hud.cjs --widths 320`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1940 queued. Start item 1 at the next run.
+## Set 1940 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `audit.cjs --ids arcade,progress --widths 390`: clean.
+- Item 2 (CLEAN): `dialog-widows --ids progress`: 1 dialog, 2 paragraphs at 390, 0 one-word last lines.
+- Item 3 (CLEAN): `audit.cjs --ids progress --widths 320`: clean.
+- Item 4 (CLEAN): `arcade-hud --widths 320`: no overflow and no "null" text on 9 arcade routes.
+- Item 5: nothing to ship.
+
+## Set 1941: the lobby's first screen at the common phone sizes (written 2026-12-16)
+1. Lobby audit at 360 and 414: `node tools/ui/audit.cjs --ids lobby --widths 360,414`. Check: exit 0.
+2. Lobby audit at 375 and 430: `node tools/ui/audit.cjs --ids lobby --widths 375,430`. Check: exit 0.
+3. Fold check of the lobby's banner and first shelf at 414 by 896: `node tools/ui/fold-check.cjs --width 414 --height 896 --ids lobby`. Check: exit 0 (the lobby has no action; recorded).
+4. Tile parts at 414 by 896 with seeded bests: `node tools/ui/tile-parts.cjs --seed-best --width 414 --height 896`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1941 queued. Start item 1 at the next run.
