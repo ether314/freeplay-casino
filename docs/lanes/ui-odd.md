@@ -9238,6 +9238,11 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1623 item 3 (Keno Boost at 390 by 844, decided 2026-12-16)
 - Measured again: folds 0; overlapping pairs 0; known 6 (Halve and Double bet, and Play, at 44 by 51 px, in the tool's KNOWN_LIMITS). The bet row is the keno dock's own sticky line, so a row-height change would move Play off the fold. Decision: keep the known limit, unchanged. Item closed.
 
+## Queue for set 1624 (next; written 2026-12-16)
+1. 1280 by 720 small-target census after set 1623 (`node tools/ui/tap-size.cjs --width 1280 --height 720`): record the count per family and the three largest, and fix one family only if its fix adds no fold or overlap. Check: census recorded; fold-check and overlap-check at 1280 by 720 both 0 after any change.
+2. 561 by 844 full fold census (`node tools/ui/fold-check.cjs --width 561 --height 844`), last re-run before the Blackjack felt fix of set 1620. Check: folds recorded; any new fold fixed with its tap count noted.
+3. Landscape 667 by 375 Three Doors tap targets (18 under 44 px, set 1608): try a zoom of 0.85 in that band only. Check: fold-check at 667 by 375 stays 0; Three Doors small-target count recorded either way.
+
 ## Queue for set 1623 (items 1 and 2 done; item 3 next)
 1. (done in set 1623: 0 folds, 0 overlaps) Vision: a 1280 by 800 desktop census (fold-check and overlap-check, full list): a common laptop bar not yet swept since sets 1607 to 1622. Check: folds and overlaps recorded; any new one named with its cause.
 2. (done in set 1623: 1830 under 44 px, same family as 844 by 390) Vision: the 667 by 375 tap census (full list) after set 1608's Three Doors zoom: the 18 targets there are the recorded trade-off; confirm nothing else is under 44 px at this bar. Check: under-44 count recorded; any route other than Three Doors named.
