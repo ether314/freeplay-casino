@@ -7,7 +7,7 @@ Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figur
 
 ## Blocked
 - Decided (set 1599, Lottery at 360 by 800): 49 number squares at 41 px. Seven columns fill the phone's width, so 47 px squares would not fit; six columns add two rows and push Draw further under the fold. Trade-off kept; the only small targets left in the full 360 by 800 census.
-- Parked (set 1596, Roulette and boost at 360 by 800): the table wrap starts at 754 px and is 742 px tall, and the Bet on 0 cell overlaps Spin by 11 to 16 px. Needs a stage layout change. Tried: none yet.
+- Parked (set 1596, 1600 tries, Roulette and boost at 360 by 800): zoom 0.8 on the table gave 3 to 6 overlaps. the table wrap starts at 754 px and is 742 px tall, and the Bet on 0 cell overlaps Spin by 11 to 16 px. Needs a stage layout change. Tried: none yet.
 - Parked (set 1596, Keno and boost at 360 by 800): the board screen is 924 px tall (220 to 1144), and its numbers 51 to 54 overlap Halve, Double and Play. Needs a board height change. Tried: none yet.
 - Closed (set 1594): Pick Rank and boost, the 41 px trade-off from set 1524. Fixed with 47 px CSS in the 360 band, folds 0.
 - Parked (set 1589, Lattice Walk and boost at 360 by 800): the board is 363 px tall (228 to 591 px), so Deal ends 113 px under the 800 px fold. Needs a board change (tile size or width), a stage change. Tried: none yet; probe next.
@@ -9096,9 +9096,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1599 (2026-12-16)
 - Item 1 (Lottery's 49 number buttons at 360 by 800): the grid is 7 columns of aspect-ratio 1 squares (lottery.css line 4), so each square is set by the width of the panel (about 300 px of content at 360 px), not by a height rule. At 47 px each, 7 columns need about 365 px with gaps, wider than the phone. Six columns need nine rows, which adds height and would push Draw further under the fold (already 104 px under). Decided: the 41 px squares stay; recorded as a width-bound trade-off in Blocked, not a fold fix. The 49 targets are the only small targets left in the full 360 by 800 census.
 
-## Queue for set 1600 (start item 2 next)
+## Set 1600 (2026-12-16)
+- Item 2 (Roulette and Keno overlaps at 360 by 800, parked in set 1596): two more tries, both reverted. Roulette: `.rt-wrap` at zoom 0.8: overlaps 3 to 6 (worse), folds 0. Keno: `.kn-screen` at zoom 0.9: overlaps 12 (no change from 12), folds 0. Neither zoom fixes it: the overlap is a stage layout issue (the board's bottom row against the bet bar), so both stay parked with these figures, and the Blocked notes now list two tries each.
+
+## Queue for set 1601 (start item 3 next)
 1. (decided in set 1599: width-bound trade-off, see Blocked.)
-2. Roulette and Keno overlaps at 360 by 800 (parked, set 1596): probe the board height. Check: overlap-check 0 on both routes.
+2. (probed in set 1600: two zoom tries each, both reverted; parked with figures.)
 3. Vision: the 412 by 915 full-list tap census after sets 1592 to 1598 (phone bar). Check: total under 44 px recorded; 0 folds.
 
 ## Set 1598 (2026-12-16)
