@@ -9266,10 +9266,19 @@ The queue has no unblocked item. Five new items, each with its check:
 - Set 1627 item 2, tap census at 1024 by 768 (5993 targets): 230 under 44 px. By family: keno cells 160 (33 px, the 75 percent zoom trade-off), step buttons 28, plus and minus buttons 19, Marbles picks 5, back links 2, other buttons 2 and 14 at 30 to 36 px. The keno family is the recorded trade-off; the rest are unchanged.
 - Set 1627 item 3, overlap sweep at 360 by 800 (463 routes): 24 pairs in three families. Four Doors (6, the doors 4 px into each other) fixed in set 1628 item 1 below. Roulette (6) and Keno (12) parked in Blocked.
 
-## Queue for set 1629 (next; written 2026-12-16)
+## Set 1629 items 2 and 3 (2026-12-16)
+- Item 2, overlap sweep at 320 by 640 (463 routes, 8834 controls): 75 pairs, in six families: Sicbo and boost 24, Mines and boost 22, Pick Three and boost 18, Roulette and boost 8, Pack Rip 1, Gumdrop Falls and boost 2. This is a short-phone size (an older 320 px handset), smaller than the primary bars; recorded, and the sticky bet docks of Sicbo, Mines and Pick Three are the common cause (the same kind as the 360 by 800 Roulette and Keno cases). Queued for set 1630, not fixed here.
+- Item 3, fold check at 1024 by 1366 (462 routes): 0 folds across 101 stages. Clean.
+
+## Queue for set 1630 (next; written 2026-12-16)
+1. Sicbo, Mines and Pick Three at 320 by 640: measure the sticky bet dock's top against the board's last row, then try one band rule (380-and-under, 600 to 680 px tall) that zooms the whole screen or the board only. Check: overlap-check at 320 by 640 for the six families down from 75 (write the new count); fold-check at 320 by 640 0; 390 by 844 and 360 by 800 unchanged for these routes.
+2. Pack Rip and Gumdrop Falls (one and two pairs at 320 by 640): fix the one dock pair each if the fix is a margin on their own screen only. Check: overlap-check on those routes at 320 by 640 0; their 390 by 844 overlap count unchanged (0).
+3. Vision: an overlap sweep at 1280 by 1024 (a 5:4 desktop window). Check: overlapping pairs recorded; any new pair fixed or parked with its evidence.
+
+## Queue for set 1629 (done; items recorded or parked)
 1. (parked in Blocked after three tries, roulette: the wheel zoom has no layout effect) Header space above the board at 360 by 800 (Roulette and Keno): measure the header's height and the copy above the board (`.game-head`, `.hint`, the first `.bj-panel` row) at 360 by 800, and try a band rule that tightens only those in the 380-and-under, 760 to 820 px band. Check: overlap-check at 360 by 800 for roulette, rouletteboost, keno, kenoboost each 0 (or fewer pairs with the reason written); fold-check 0; 390 by 844 unchanged.
-2. Full phone 320 by 640 overlap sweep (not run since set 1622; a short-phone bar): `node tools/ui/overlap-check.cjs --width 320 --height 640`. Check: overlapping pairs recorded; any new pair fixed or parked.
-3. Tablet 1024 by 1366 (iPad Pro portrait) fold check: `node tools/ui/fold-check.cjs --width 1024 --height 1366`. Check: folds 0, or each fold fixed or parked with evidence.
+2. (done in set 1629: 75 pairs, recorded) Full phone 320 by 640 overlap sweep (not run since set 1622; a short-phone bar): `node tools/ui/overlap-check.cjs --width 320 --height 640`. Check: overlapping pairs recorded; any new pair fixed or parked.
+3. (done in set 1629: 0 folds) Tablet 1024 by 1366 (iPad Pro portrait) fold check: `node tools/ui/fold-check.cjs --width 1024 --height 1366`. Check: folds 0, or each fold fixed or parked with evidence.
 
 ## Queue for set 1628 (done or parked; see Blocked)
 1. (done in set 1628: 6 pairs to 0, 0 folds at 360 by 800 and 390 by 844) Four Doors at 360 by 800.
