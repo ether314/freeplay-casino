@@ -450,6 +450,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Lattice Walk and its boost fit on a 360 by 800 and a 412 by 915 phone
+
+- The board is narrower and a little tighter on these phones, so Deal ends on screen (it ended 113 px under the fold at 360 by 800, and 8 px under at 412 by 915 for the boost). The board's squares are display-only and are a little smaller. Nothing changes on larger phones.
+
 ## UI lane: Baccarat and its boost have full-size bet tools on a 412 by 915 phone
 
 - The half, double and clear buttons and the Lobby link draw at 44 px on a 412 by 915 phone (they drew at 40 px). Nothing changes on other phones.
