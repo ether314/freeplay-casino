@@ -9273,9 +9273,18 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1630 item 1 (Sicbo, Mines, Pick Three at 320 by 640, 2026-12-16)
 - Measured at rest: the sticky bet dock top at 436 (Sicbo, Pick Three) and 468 (Mines) covered Sicbo's bets row (452 to 572), Mines' dice modes (583 to 629) and Pick Three's pays (543 to 610). Rule: `body .game:is(.sicbo, .sicboboost, .mines, .minesboost, .pickthree, .pickthreeboost) { zoom: 0.7 }` at 340 px wide and 660 px tall and less (app.css, set 1630 block). Result: overlap pairs 64 to 0 on the six routes at 320 by 640; folds 0. Trade-off: fold-check reports 4 stages whose gap above the stage is outside 8 to 24 px (the zoom shrinks the gap); accepted, since the fold and the overlaps outrank the gap. 390 by 844 unchanged (Sicbo, Mines, Pick Three overlaps 0).
 
-## Queue for set 1630 (next; written 2026-12-16)
+## Set 1630 item 2 (Pack Rip and Gumdrop Falls at 320 by 640, 2026-12-16)
+- Gumdrop Falls and boost: the plus button of the bet stepper ran 6 px into SPIN (stepper 188 px, from 30 to 218, against SPIN at 212). Fixed: `body .game:is(.gumdropfalls, .gumdropfallsboost) .gdf-stepper .gdf-bet-val { min-width: 72px }` at 340 px and less (app.css, so the games lane's gumdropfalls.css is not touched). Overlaps 2 to 0 on both; folds stay 2 on both, measured before the change too (pre-existing: SPIN is below the 640 px fold at this size). Queued for set 1631 to fix the fold.
+- Pack Rip at 320 by 640: 1 pair, the Sprout Pack rip button (150 by 32 px overlap) against the Rip pack label. Not yet tried: queued for set 1631.
+
+## Queue for set 1631 (next; written 2026-12-16)
+1. Gumdrop Falls and boost at 320 by 640: SPIN is below the fold (2 folds, pre-existing). Measure the stage and bet row heights at that size and try a 340-and-under, 660-and-under band zoom on the stage (not the dock). Check: fold-check at 320 by 640 0 for both; overlap-check 0 kept; 390 by 844 unchanged.
+2. Pack Rip at 320 by 640: the Sprout Pack rip button overlaps the Rip pack label by 32 px. Measure both boxes; fix by a margin on the pack screen at 340 px and less only. Check: overlap-check on packrip at 320 by 640 0; 390 by 844 packrip overlaps 0.
+3. Vision: an overlap sweep at 1280 by 1024 (a 5:4 desktop window). Check: overlapping pairs recorded; any new pair fixed or parked.
+
+## Queue for set 1630 (done; items recorded or queued)
 1. (done in set 1630: 64 pairs to 0, 4 stages outside the gap band, accepted) Sicbo, Mines and Pick Three at 320 by 640: measure the sticky bet dock's top against the board's last row, then try one band rule (380-and-under, 600 to 680 px tall) that zooms the whole screen or the board only. Check: overlap-check at 320 by 640 for the six families down from 75 (write the new count); fold-check at 320 by 640 0; 390 by 844 and 360 by 800 unchanged for these routes.
-2. Pack Rip and Gumdrop Falls (one and two pairs at 320 by 640): fix the one dock pair each if the fix is a margin on their own screen only. Check: overlap-check on those routes at 320 by 640 0; their 390 by 844 overlap count unchanged (0).
+2. (done in set 1630: Gumdrop overlaps 0, folds pre-existing and queued in set 1631; Pack Rip queued) Pack Rip and Gumdrop Falls (one and two pairs at 320 by 640): fix the one dock pair each if the fix is a margin on their own screen only. Check: overlap-check on those routes at 320 by 640 0; their 390 by 844 overlap count unchanged (0).
 3. Vision: an overlap sweep at 1280 by 1024 (a 5:4 desktop window). Check: overlapping pairs recorded; any new pair fixed or parked with its evidence.
 
 ## Queue for set 1629 (done; items recorded or parked)

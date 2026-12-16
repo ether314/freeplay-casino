@@ -508,6 +508,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 ## UI lane: Sicbo, Mines and Pick Three fit a 320 by 640 phone
 
 - On a 320 px wide phone no taller than 640 px, the bet dock covered the bottom rows of Sicbo, Mines and Pick Three. Those screens are zoomed to 70% in that size band, so their bottom rows sit above the dock. Taller or wider phones are unchanged.
+- At 340 px wide and less, Gumdrop Falls' bet stepper is 12 px narrower, so its plus button no longer runs 6 px into SPIN.
 
 ## UI lane: Four Doors' doors fit a 360 px phone
 

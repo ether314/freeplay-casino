@@ -1294,6 +1294,9 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 /* Set 1630 (sicbo, mines, pick three): at 320 px wide and 640 px tall and less, the sticky bet dock covered the lower part of each stage at rest (Sicbo's bets row, Mines' dice modes, Pick Three's pays). Those screens are zoomed 70% in that band, so their bottom rows clear the dock. */
 @media (max-width: 340px) and (max-height: 660px) { body .game:is(.sicbo, .sicboboost, .mines, .minesboost, .pickthree, .pickthreeboost) { zoom: 0.7; } }
 
+/* Set 1630 (gumdrop falls): at 340 px wide and less the bet stepper's value box (84 px) ran 6 px into SPIN; a 72 px value box keeps the stepper clear of it. */
+@media (max-width: 340px) { body .game:is(.gumdropfalls, .gumdropfallsboost) .gdf-stepper .gdf-bet-val { min-width: 72px; } }
+
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */
