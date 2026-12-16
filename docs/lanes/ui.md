@@ -55314,5 +55314,12 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 2. Every lobby control at 390 by 844 is at least 44 px on its short side: `node tools/ui/tap-size.cjs --width 390 --height 844 --ids lobby`. Check: exit 0, or each finding named with a reason.
 3. The lobby's one-word last lines at 390 px: `node tools/ui/text-widows.cjs --ids lobby --widths 390`. Check: no new widows against the count recorded in the last run of this tool.
 4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1944 queued. Start item 1 at the next run.
+- Set 1944 results (2026-12-16): 1 PASS (return-text --lobby: 459 tiles state a return, 0 mismatches); 2 PASS (tap-size 390 x 844: 162 pointer targets, 0 under 44 px); 3 PASS (text-widows lobby 390: 1960 paragraphs and titles, 0 one-word last lines); 4 ship.
+- Queue status: set 1944 closed. Set 1945 next, written below.
 
+## Set 1945: lobby spacing and small text (written 2026-12-16)
+1. Small text in the lobby at 390 px: `node tools/ui/small-text.cjs --below 11` (a measurement). Record the count and the classes that account for it; any lobby class under 11 px that is not a deliberate label is fixed to 11 px in `css/app.css`. Check: no lobby text under 11 px other than the recorded labels.
+2. Touching-control gaps in the lobby at 390 px: `node tools/ui/tap-gap.cjs --width 390 --height 844 --ids lobby`. Check: pairs under 8 px apart are listed with a reason, or fixed by spacing in `css/app.css`.
+3. Focus rings at 1280 px: `node tools/ui/focus-contrast.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1945 queued. Start item 1 at the next run.
