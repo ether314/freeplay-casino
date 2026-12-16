@@ -9083,7 +9083,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (Lottery, 49 small targets, `button.lt-num` at 41 px): probe with 47 px numbers: under 44 px 0, but the Draw button goes from 904 to 929 px (fold 800). Reverted: the fold is worse, so the 41 px numbers stay as the recorded trade-off. Second try in the Lottery parked item (set 1589); Blocked now needs a stage layout change (the 49-number grid).
 - Item 3 (Pick Rank and boost, 16 each): not started in this set; carried.
 
-## Queue for set 1595 (start item 1 next)
+## Queue for set 1596 (start item 1 next)
+1. Overlaps at 360 by 800 on Keno, Mines and Roulette (26 pairs across six routes, pre-existing): probe the bet bar and the board's bottom row on each. Check: overlap-check 0 on those six routes; fold-check 0.
+2. The 21 remaining small targets at 360 by 800 in 13 families at 2 per route (Mirror Maze, Tide Pools, Hailstone, Tree Height, Magic Square and boosts): the 2 per route are likely the header back link or a link at 42 px; probe. Check: under 44 px 0 on those routes.
+3. Vision: write the families' census by class in the notes (the rule list is in set 1595). Check: the list is in the notes.
+
+## Set 1595 (2026-12-16)
+- Item 1 (full 360 by 800 tap census, after sets 1592 to 1594): under 44 px 289 (set 1590) and 182 (before this set's rule). The generic rule (every game's `.dice-bet-tools > .btn` and risk buttons at 47 px) gave 14 folds on the full route list (bitflip, cherry scatter, coin flip, cyclecount, ropeslides, tilespiral and boosts) and was reverted. The narrowed rule (the 33 families with small targets, from the census) keeps folds at 3 (the parked Lattice Walk and Lottery). Result: under 44 px 70 (5804 targets): Lottery 49 (parked), and 21 in 13 families at 2 per route.
+- Overlap check at 360 by 800 (451 routes): overlapping pairs 26, all on Keno, Keno Boost, Mines, Mines Boost, Roulette and Roulette Boost (13 pairs on the three routes at 360 by 800, the same before and after this set). Pre-existing: queued below.
+
+## Queue for set 1596 (start item 1 next)
 1. Full 360 by 800 tap census across all routes after sets 1592 to 1594: record the total under 44 px (the set 1590 figure was 289). Check: total recorded; per-family list named in the notes.
 2. Remaining 360 by 800 families with 5 to 7 small targets per route (Symmetry Grid is done; check Ladder Climb, Stable Match, Cyclecount, Compass Pick remnants). Check: each family at 0 or its trade-off written.
 3. Vision: the 390 by 844 full-list fold check after the 360 band changes (band is max-width 380 px, so should be unchanged). Check: folds count matches the pre-set figure.

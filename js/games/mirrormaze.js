@@ -158,7 +158,7 @@ export function mountMaze(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     bandsRow.querySelectorAll('.mm-band').forEach((b) => b.classList.toggle('on', Number(b.dataset.b) === bandIdx));
     board.classList.add('done');
     board.dataset.bounces = String(t.bounces);
-    board.dataset.band = String(bandIdx);
+    board.dataset.rank = String(bandIdx);
     board.setAttribute('aria-label', `${board.getAttribute('aria-label')} The beam bounced ${t.bounces} time${t.bounces === 1 ? '' : 's'}.`);
     const pay = tables()[bandIdx];
     const line = t.bounces === 0 ? 'A straight shot' : `${t.bounces} bounce${t.bounces === 1 ? '' : 's'}`;

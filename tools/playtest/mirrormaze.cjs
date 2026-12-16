@@ -17,7 +17,7 @@ const readOf = (page) => page.evaluate(() => ({
   hit: [...document.querySelectorAll('.mm-cell.hit')].map((e) => Number(e.dataset.i)),
   pts: (document.querySelector('.mm-beam').getAttribute('points') || '').trim().split(/\s+/).map((p) => p.split(',').map(Number)),
   total: document.querySelector('.mm-total').textContent,
-  band: document.querySelector('.mm-board').dataset.band,
+  band: document.querySelector('.mm-board').dataset.rank,
   lit: [...document.querySelectorAll('.mm-band.on')].map((e) => Number(e.dataset.b)),
 }));
 const done = (page) => page.waitForFunction(() => document.querySelector('.mm-board.done') && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 25000 });
