@@ -3244,3 +3244,5 @@ body .fb-eyebrow { font-size: 12px; }
 /* UI-1863-1: on Mines the MULTIPLIER label wraps to two lines and PROFIT does not, so their values sat 6 px apart at 390 px (stat-align). Give the Mines readout labels the same two-line height the Dice readout uses. */
 body .game:is(.mines, .minesboost) .mn-readout .dice-stat .label { min-height: 2.5em; display: flex; align-items: flex-end; justify-content: center; text-align: center; line-height: 1.25; }
 body .game:is(.mines, .minesboost) .mn-readout .dice-stat strong { line-height: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+/* UI-1866-1: the lobby tile badges (NEW, FEATURED, and the like) are 11 px, the smallest text on the lobby (small-text --below 12). Try 12 px and check that the badge still fits its tile corner at 320 px. */
+.tile-frame > .badge { font-size: 12px; }

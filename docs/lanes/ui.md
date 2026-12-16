@@ -54245,6 +54245,11 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 5. (CHECKED, passes, no change) Lobby shelves at 1280 by 800: first shelf card top 485 px (under 500). At 390 by 844 the shelves sit below the taller phone hero (966 px), as designed.
 - Queue status: set 1865 closed (item 1 shipped as UI-1865-1; items 2 to 5 checked, no change). Set 1866 next: five Vision items from the lane goal, each with its check, written at the start of the next run.
 
+## Set 1866: the lobby's phone first screen, and the smallest lobby text (2026-12-16)
+1. (DONE, UI-1866-1) Lobby tile badges (NEW, FEATURED) were 11 px, the only text under 12 px on the lobby at 320 px. `.tile-frame > .badge { font-size: 12px; }` in css/app.css. Check: `small-text --below 12 --width 320 --height 568 --ids lobby` 0 elements under 12 px; `text-widows --ids lobby --widths 320` 0 one-word lines (unchanged); `audit --ids lobby --widths 320,390` exit 0; `tile-art` exit 0 (every frame inside its tile).
+2. (DECIDED, no change) The phone first screen: at 390 by 844 the featured banner is 396 px tall, so the first shelf card starts at 966 px (the shelf heading at 908). The banner is the lobby's designed hero (its slides are laid out for that height); shrinking it would reflow the slides and is a design call. Kept. The shelves are reached by a scroll, as the hero is meant to lead into them.
+- Queue status: set 1866 item 1 done; item 2 decided. Next (queue, each with its check): 3. lobby tile blurb size at 320 (`small-text --below 12 --ids lobby` lists the blurb only if it is under 12 px; fix only if listed). 4. lobby shelf name at 320 (`text-widows --ids lobby --widths 320` 0 after item 1; `audit` clean). 5. lobby header pills (`Session` and `Your numbers`) at 320 under 12 px (`small-text --below 12`); fix only if listed and the audit stays clean.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
