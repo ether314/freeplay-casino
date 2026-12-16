@@ -54436,3 +54436,11 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Item 4 (DONE, clean; no animation to stop): a Playwright probe on `.badge`, `.tile-pick` and `.tile-best` at 390 px: 0 running animations with `reducedMotion: reduce`, and also 0 with no preference, so the parts do not animate at all.
 - Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 1440 --height 900`: 463 tiles, 0 overlapping, 0 outside their tile.
 - Queue status: set 1881 complete. Next: set 1882, five new Vision items, written at the next run.
+
+## Set 1882: lobby parts and headers (written 2026-12-16)
+1. Featured banner parts inside the banner at 320 px: extend the containment check to `.fb` (the featured banner's badge, eyebrow and coin art) with `tile-parts.cjs`-style measurement. Check: 0 parts outside `.fb` at 320 and 390.
+2. Shelf card focus ring at 320 px: `focus-contrast.cjs --width 320 --height 568 --ids lobby`. Check: exit 0.
+3. Title sizes on the lobby: `title-sizes.cjs --widths 320,390,1280`. Check: at most two title sizes per width.
+4. Game header back link at 320 px: `audit.cjs header --widths 320`. Check: exit 0.
+5. Lobby search clear button size at 320 px: `tap-size.cjs --width 320 --height 568 --ids lobby`. Check: 0 under 44 px (set 1877 counted 1 clear button; re-check after shelf changes).
+- Queue status: set 1882 queued. Start item 1 at the next run.
