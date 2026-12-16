@@ -17382,3 +17382,10 @@ QUEUE 233 (open, each with its check; written 2026-12-16):
 1. Vision: name `--blocks` in the script header next to `--covers` and `--quick`, so a session finds the timing option without reading the body. Check: the header names it and `bash -n` passes.
 2. Vision: `--blocks` writes the table to a file as well (`--blocks FILE`), so a session can keep the record without copying it. Check: the file holds the table and the gate exits 0.
 3. Vision: add the `--blocks` time to the shell-habit line in this file (queue 231 (3)), so the next session reads the cost before it picks a gate. Check: the line gives the figure.
+RESULT queue 233 (1), 2026-12-16, DONE: the script header names `--blocks [FILE]` next to `--covers` and `--quick`.
+RESULT queue 233 (2), 2026-12-16, DONE: `bash tools/lane/art-checks.sh --blocks FILE` writes the per-block table to FILE and to the screen, then exits with the gate's own code. Measured: 30 lines in the file, TOTAL 724.5 s, exit 0 (blocks3). A typo in the earlier shell line put a stray file outside the repo; it was removed and the repo holds only the script change.
+RESULT queue 233 (3), 2026-12-16, DONE: the cost is in the shell-habit line: `--blocks` runs the quick gate, so it takes about 12 minutes and needs one background wait.
+QUEUE 234 (open, each with its check; written 2026-12-16):
+1. Vision: a `--blocks` run in the gate's CI-style summary (exit code and the slowest three blocks on one line) so a session reads the verdict without the table. Check: the summary line prints and the gate exits 0.
+2. Vision: the timing table's `RESULT` lines are printed in full at the end of the table, so a session can read the verdicts in the same file. Check: the file ends with the verdict lines.
+3. Vision: the lobby-cover-boxes 390 px DPR 2 floor and the 1280 px desktop floor have printed their own lines since queue 223/224; add one line to REVIEW.md noting that both floors are live, so the owner knows the gate enforces them. Check: the REVIEW.md line exists.
