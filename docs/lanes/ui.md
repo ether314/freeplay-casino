@@ -54646,3 +54646,11 @@ Lobby checks are now close to saturated; the next items cover game screens the l
 4. Arcade page at 320×568: `audit.cjs --ids arcade --widths 320 --height 568`. Check: exit 0.
 5. Lobby at 700 px wide (between phone and tablet): `text-widows.cjs --ids lobby --widths 700`. Check: 0 one-word last lines.
 - Queue status: set 1894 queued. Start item 1 at the next run.
+
+### Set 1894 results (2026-12-16)
+- Item 1 (DONE, clean): `audit.cjs --ids lobby --widths 600 --height 900`: clean.
+- Item 2 (DONE, clean): `audit.cjs --ids dice,keno --widths 600 --height 900`: clean.
+- Item 3 (DONE, clean): `tile-parts.cjs --seed-best --width 600 --height 900`: 469 tiles, 0 overlapping, 0 outside.
+- Item 4 (DONE, clean): `audit.cjs --ids arcade --widths 320 --height 568`: clean.
+- Item 5 (DONE, clean): `text-widows.cjs --ids lobby --widths 700`: 1896 measured, 0 one-word last lines.
+- Queue status: set 1894 complete. Next: set 1895, written at the next run.
