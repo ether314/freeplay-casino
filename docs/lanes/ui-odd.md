@@ -9057,10 +9057,23 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (landscape-check at 568 by 320 and 667 by 375, set 1558 routes): exit 0, no SIDEWAYS or BELOW lines.
 - Item 2 (1024 by 768 landscape tablet, set 1558 routes): folds 0, under 44 px 0 (630 targets), overlaps 0 (882 controls).
 
-## Queue for set 1581 (item 3 next)
+## Queue for set 1582 (start item 1 next)
+1. Vision: check the 1280 by 720 desktop census after set 1578 on the lobby route (the `lobby` id) for small targets; record the count. Check: count recorded; the lobby's own controls are measured.
+2. Vision: the 390 by 844 phone fold census after every set since 1560 (the rules are landscape, 360 and desktop only): record one line. Check: folds 0 and under 44 px 0 on the 50 routes.
+3. Vision: the 412 by 915 bar on the lobby (`lobby` id) at 412 by 915 overlap-check. Check: overlapping pairs 0.
+
+## Rule bands added in sets 1560 to 1578 (2026-12-16)
+Use this list to find the rules; each band is at the end of `css/app.css` unless noted.
+- `(orientation: landscape) and (max-height: 330px)`: the short landscape phone (568 by 320). Zoom 1 groups for the card, dice and puzzle families (sets 1560 to 1565), the Lucky Five rule (set 1564), the 15-family group (set 1562). Hilo and Cycle Count stay at their own zooms.
+- `(max-width: 380px) and (max-height: 820px)`: the 360 by 800 phone (set 1565 Cluster Pop gap, set 1567 Compass Pick buttons, set 1569 Ladder Climb and Stable Match risk buttons).
+- `(orientation: portrait) and (max-width: 380px) and (min-height: 760px) and (max-height: 820px)`: the 0.94 zoom group of UI-O1352-1 at 360 by 800 (set 1570 header back link and game links).
+- `(min-width: 1024px) and (min-height: 600px)`: the desktop screens (sets 1577 back link and game links, 1578 bet tools and bet-line buttons).
+- Not in this list: the 561 to 420 px landscape zoom rule (set-era, UI-O1287-1) and its 0.8 and 0.9 zooms, which the fold fixes depend on.
+
+## Queue for set 1582 (start item 1 next)
 1. (done in set 1580: exit 0, no findings.)
 2. (done in set 1580: folds 0, under 44 px 0, overlaps 0 at 1024 by 768.)
-3. Vision: a short write-up in the lane notes of which rule bands (min-width and max-height) each set 1560 to 1578 rule uses, so the next session can find them. Check: the list names every band used.
+3. (done in set 1581: band list written.)
 
 ## Set 1579 (2026-12-16)
 - Item 2 (decision: is the desktop bar a committed bar?): Decided no for CLAUDE.md, which only the owner changes. Lane decision: 1280 by 720 and 1024 by 600 are kept as measured desktop bars in this lane's notes (zero folds, zero overlaps, zero under 44 px on the 50 set 1558 routes since set 1578). Reason: the lane goal is phone and tablet first; desktop stays guarded by the census, not by a committed bar. Rejected: adding it to CLAUDE.md (an owner file).
