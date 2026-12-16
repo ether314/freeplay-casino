@@ -452,6 +452,39 @@ def tulip_mesh(name, center, w, thick, petal, light, stem, rot=None):
     return [st, lf, cup, mid]
 
 
+def _shell_fan():
+    """Round 84 (Palmshore): a scallop shell's outline, a fan opening upward from a hinge at the bottom with seven rounded lobes along its edge, as (x, z) points; and three ribs from the hinge toward the lobes."""
+    pts = [(0.0, -0.86)]
+    n = 28
+    for i in range(n + 1):
+        a = math.pi - math.pi * i / n
+        rr = 0.84 + 0.16 * abs(math.sin(math.pi * 7.0 * i / n))
+        pts.append((0.78 * rr * math.cos(a), -0.86 + 1.8 * rr * math.sin(a)))
+    ribs = []
+    for k in (1, 2, 3):
+        a = math.pi - math.pi * k / 4
+        tx, tz = 0.78 * 0.8 * math.cos(a), -0.86 + 1.8 * 0.8 * math.sin(a)
+        ribs.append([(-0.035, -0.8), (0.035, -0.8), (tx + 0.045, tz), (tx - 0.045, tz)])
+    return pts, ribs
+
+
+SHELL_FAN, SHELL_RIBS = _shell_fan()
+SHELL_HINGE = [(-0.2, -1.0), (0.2, -1.0), (0.16, -0.78), (-0.16, -0.78)]
+
+
+def shell_mesh(name, center, w, thick, body, rib, rot=None):
+    """Round 84 (Palmshore): a scallop shell, a fan with a scalloped edge in `body`, three paler ribs in `rib` standing proud of it and a small hinge in `body`; `w` tall in all, centered on `center`. Returns five objects."""
+    off = Vector((0, -thick * 1.4, 0))
+    if rot is not None:
+        off = rot @ off
+    k = w * 0.5
+    out = [flat_poly_mesh(name, [(x * k, z * k) for x, z in SHELL_FAN], thick, center, body, rot)]
+    for i, r_ in enumerate(SHELL_RIBS):
+        out.append(flat_poly_mesh(name + "r%d" % i, [(x * k, z * k) for x, z in r_], thick, center + off, rib, rot))
+    out.append(flat_poly_mesh(name + "h", [(x * k, z * k) for x, z in SHELL_HINGE], thick, center + off, body, rot))
+    return out
+
+
 HEX_PTS = [(0.0, -1.0), (0.866, -0.5), (0.866, 0.5), (0.0, 1.0), (-0.866, 0.5), (-0.866, -0.5)]
 
 
@@ -893,6 +926,18 @@ class Build:
                 if mid > 0.4:  # a smaller tulip above the first, in the next color along
                     for ob in tulip_mesh("ctu2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.5 + 0.38)), ww * 0.6, 0.016, cols[(i + 1) % 5], lite[(i + 1) % 5], tg, rot=rot_euler(0, (i - 2) * 0.16 + 0.2, 0)):
                         self.add(ob)
+        elif kind == "shell":  # a teal band and five scallop shells: coral in the middle, cream beside it, pink outside; the three tallest carry a smaller one on top
+            sc, sp, sw, sg, lc, lp, lw = self.trim_mats("shell")
+            band(sg)
+            cols = [sp, sw, sc, sw, sp]
+            lite = [lp, lw, lc, lw, lp]
+            for i, x, y, h_, mid in tips:
+                ww = 0.7 + 0.22 * mid
+                for ob in shell_mesh("csh", Vector((x, y - 0.03, zt + 0.04 + ww * 0.5)), ww, 0.016, cols[i], lite[i], rot=rot_euler(0, (i - 2) * 0.14, 0)):
+                    self.add(ob)
+                if mid > 0.4:  # a smaller shell above the first, in the next color along
+                    for ob in shell_mesh("csh2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.5 + 0.42)), ww * 0.6, 0.016, cols[(i + 1) % 5], lite[(i + 1) % 5], rot=rot_euler(0, (i - 2) * 0.14 + 0.18, 0)):
+                        self.add(ob)
         elif kind == "quill":  # an ink-dark band and five feather quills: pale gold in the middle, burgundy beside it, ink blue outside
             qg, qb, qi, qk = self.trim_mats("quill")
             band(qk)
@@ -1021,6 +1066,8 @@ class Build:
             "moon": (emissive("mvi", hsl(282, 0.8, 0.6), 2.6), emissive("mog", hsl(28, 1.0, 0.52), 3.0), emissive("mcr", hsl(46, 0.9, 0.7), 2.4), principled("mir", hsl(285, 0.2, 0.3), rough=0.35, metal=1.0, coat=0.3)),
             # round 47 (Stormcrest): electric yellow, cyan-white and white-hot lightning, and a slate-steel band
             "bolt": (emissive("bye", hsl(50, 1.0, 0.5), 3.4), emissive("bcy", hsl(192, 0.95, 0.62), 3.2), emissive("bwh", (1.0, 0.96, 0.7, 1), 4.2), principled("bst", hsl(215, 0.22, 0.42), rough=0.3, metal=1.0, coat=0.3)),
+            # round 84 (Palmshore): coral, pink and cream shells and a teal band, then paler tints of the three for the ribs
+            "shell": tuple(principled(n, hsl(h_, sa, li), rough=0.3, coat=0.6, sss=0.15, emit=hsl(h_, 0.8, el), estr=0.35) for n, h_, sa, li, el in (("shc", 10, 0.85, 0.62, 0.5), ("shp", 344, 0.8, 0.74, 0.62), ("shw", 40, 0.7, 0.9, 0.8), ("shg", 178, 0.6, 0.38, 0.3), ("shC", 10, 0.8, 0.82, 0.7), ("shP", 344, 0.8, 0.88, 0.76), ("shW", 40, 0.6, 0.96, 0.9))),
             # round 43 (Sweetmoor): strawberry, mint and lemon gumdrop glass, and a cream sugar white
             "candy": tuple(principled(n, hsl(h_, sa, li), rough=0.16, coat=0.9, sss=0.18, emit=hsl(h_, 0.8, 0.52), estr=0.22) for n, h_, sa, li in (("gst", 350, 0.85, 0.62), ("gmt", 150, 0.6, 0.62), ("glm", 52, 0.95, 0.66))) + (principled("gcr", hsl(40, 0.5, 0.93), rough=0.3, sss=0.3, emit=hsl(40, 0.4, 0.8), estr=0.25),),
         }[kind]
@@ -1069,6 +1116,10 @@ class Build:
                 self.add(ob)
         elif kind == "tulip":  # a tulip in red, yellow or pink with a cream middle petal, on a green stem along d
             for ob in tulip_mesh("mtl", base + d * L * 0.45, L * (0.8 + 0.3 * mid) + 0.1, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], mats[4], mats[3], rot=rot):
+                self.add(ob)
+        elif kind == "shell":  # a scallop shell in coral, pink or cream with paler ribs, its hinge toward the body
+            ix = int(abs(th) * 7 + L * 9) % 3
+            for ob in shell_mesh("msh", base + d * L * 0.45, L * (0.8 + 0.3 * mid) + 0.1, 0.014, mats[ix], mats[4 + ix], rot=rot):
                 self.add(ob)
         elif kind == "quill":  # a feather quill in pale gold, burgundy or ink blue, its tip along d
             self.add(quill_mesh("mqm", base + d * L * 0.45, L * (0.72 + 0.28 * mid) + 0.09, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
@@ -1243,7 +1294,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block", "honeyglen": "comb", "sailhaven": "sail", "millstead": "tulip"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block", "honeyglen": "comb", "sailhaven": "sail", "millstead": "tulip", "palmshore": "shell"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -2276,6 +2327,50 @@ def mill_props(c, rng, fit):
     return props
 
 
+def shore_props(c, rng, fit):
+    """Palmshore's props: little scallop shells, starfish, coconuts, gulls and drifting sea glints, and from Epic a hoop of lagoon turquoise (a coral-pink one as well from Mythic)."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.45, z)))
+        s = rng.uniform(1.1, 1.7)
+        k = i % 5
+        if k == 0:  # a loose scallop shell in coral, pink or cream
+            hh, ll = rng.choice(((10, 0.62), (344, 0.74), (40, 0.9)))
+            body = principled("msb", hsl(hh, 0.8, ll), rough=0.3, coat=0.6, emit=hsl(hh, 0.8, min(0.9, ll)), estr=0.4)
+            rib = principled("msr", hsl(hh, 0.7, min(0.96, ll + 0.14)), rough=0.3, emit=hsl(hh, 0.7, 0.85), estr=0.4)
+            props.extend(shell_mesh("msh", P, 0.26 * s, 0.006, body, rib, rot=rot_euler(0, rng.uniform(-0.7, 0.7), 0)))
+        elif k == 1:  # a starfish
+            props.append(star_mesh("mss", P, 0.1 * s, 0.045 * s, 0.012, principled("msf", hsl(rng.choice((12, 28)), 0.85, 0.6), rough=0.4, emit=hsl(14, 0.9, 0.5), estr=0.45), rot=rot_euler(0, rng.uniform(0, 1.2), 0)))
+        elif k == 2:  # a coconut: a brown ball with a lighter cap
+            nut = principled("mcn", hsl(26, 0.55, 0.27), rough=0.55, emit=hsl(26, 0.6, 0.18), estr=0.3)
+            props.append(ell("mcb", P, (0.065 * s, 0.065 * s, 0.065 * s), nut, seg=14, rings=8))
+            props.append(ell("mcc", P + Vector((0, -0.03 * s, 0.045 * s)), (0.03 * s, 0.025 * s, 0.02 * s), principled("mcg", hsl(34, 0.5, 0.6), rough=0.6, emit=hsl(34, 0.5, 0.45), estr=0.25), seg=10, rings=6))
+        elif k == 3:  # a gull: a white body and two raised wings
+            white = principled("mgw", hsl(210, 0.1, 0.96), rough=0.5, emit=hsl(210, 0.1, 0.9), estr=0.4)
+            props.append(ell("mgb", P, (0.03 * s, 0.014 * s, 0.014 * s), white, seg=10, rings=6))
+            for sx in (-1, 1):
+                props.append(ell("mgv", P + Vector((sx * 0.05 * s, 0, 0.018 * s)), (0.055 * s, 0.008 * s, 0.014 * s), white, rot=rot_euler(0, sx * 0.5, 0), seg=10, rings=6))
+        else:  # three drifting sea glints
+            for j in range(3):
+                Q = P + Vector((rng.uniform(-0.1, 0.1), rng.uniform(-0.05, 0.05), rng.uniform(-0.08, 0.08)))
+                props.append(ell("mgl", Q, (0.022 * s, 0.022 * s, 0.022 * s), emissive("mgm", hsl(rng.choice((176, 190, 52)), 0.7, 0.72), 4.0), seg=8, rings=6))
+    if c["rarity"] >= 3:  # a hoop of lagoon turquoise behind the creature, and a wider coral-pink one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.04, major_segments=96, minor_segments=8, location=(0, 0.1, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.55, 1)
+            ob.data.materials.append(emissive("hoop", hsl(176 if k == 0 else 344, 0.9 if k == 0 else 0.75, 0.55 if k == 0 else 0.68), 3.2))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -2326,6 +2421,8 @@ def spawn_props(c, rng, fit):
         return harbor_props(c, rng, fit)
     if c.get("set") == "millstead":
         return mill_props(c, rng, fit)
+    if c.get("set") == "palmshore":
+        return shore_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
