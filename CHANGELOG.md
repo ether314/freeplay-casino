@@ -1,3 +1,7 @@
+## Games lane: new game Ropes and Slides and Ropes and Slides Boost
+
+- Two dice move a token along a 13-square track with ropes that lift it and slides that drop it; the square it ends on pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Urn Draw and Urn Draw Boost
 
 - Three balls drawn without replacement from an urn of three red, two blue and one gold; the colors drawn pay and the gold or matching balls are lit. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.

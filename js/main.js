@@ -285,6 +285,8 @@ const GAMES = [
   { id: 'latticewalkboost', name: 'Lattice Walk Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a coin-flip walk across a grid, exits pay · along an edge pays 5.12× · 102% return', mod: lazy('./games/latticewalk-boost.js'), art: gameArt.artLatticeWalk },
   { id: 'urndraw', name: 'Urn Draw', cat: 'table', badge: 'NEW', blurb: 'Three balls drawn from an urn of red, blue and one gold · two blue and the gold pays 6.6× · 96% return', mod: lazy('./games/urndraw.js'), art: gameArt.artUrnDraw },
   { id: 'urndrawboost', name: 'Urn Draw Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three balls from an urn, colors pay · two blue and the gold pays 7.4× · 102% return', mod: lazy('./games/urndraw-boost.js'), art: gameArt.artUrnDraw },
+  { id: 'ropeslides', name: 'Ropes and Slides', cat: 'table', badge: 'NEW', blurb: 'Two dice move a token along a track with ropes and slides · the end square pays 1.54× · 96% return', mod: lazy('./games/ropeslides.js'), art: gameArt.artRopeSlides },
+  { id: 'ropeslidesboost', name: 'Ropes and Slides Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · two dice, ropes and slides · the end square pays 1.78× · 102% return', mod: lazy('./games/ropeslides-boost.js'), art: gameArt.artRopeSlides },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -811,6 +813,8 @@ TRACK_FOR.latticewalk = 'lounge';
 TRACK_FOR.latticewalkboost = 'lounge';
 TRACK_FOR.urndraw = 'lounge';
 TRACK_FOR.urndrawboost = 'lounge';
+TRACK_FOR.ropeslides = 'lounge';
+TRACK_FOR.ropeslidesboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
