@@ -1,3 +1,10 @@
+## Games lane: new game Next Card and Next Card Boost
+
+Next Card and Next Card Boost: call the next card of a four-rank deck higher, lower or the same after seeing the first; every call at every first card returns exactly 96% (Boost 102%).
+## UI lane: the no-script message has the phone gutter
+
+With JavaScript off, the lobby's "Freeplay needs JavaScript to run." sat flush against the left edge at phone widths. It now has a 16 px gutter and the game font.
+
 ## Games lane: new game Hint Shop and Hint Shop Boost
 
 Hint Shop and Hint Shop Boost: buy a hint (none, odd or even, a pair of faces) about a hidden die, then guess it; every hint and every strategy returns exactly 96% (Boost 102%).
@@ -524,6 +531,26 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 ## UI lane: Dice Duel's Roll button is on screen on a tablet 561 by 844
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Lottery's Draw button is on screen on a 360 by 800 phone
+
+- Lottery is at 85% on a 360 by 800 phone (it was 94%), so the Draw button sits on screen (it was 104 px under). The number tiles are about 37 px on that phone, as before they were 41 px. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Dial Window's Deal button is on screen on a 360 by 800 phone
+
+- Dial Window and Dial Window Boost are at 95% on a 360 by 800 phone, so Deal sits on screen (it was 30 px under). The dial's sectors overlap at their corners on every phone, as before. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Hot Cold and Treasure Dig's buttons are on screen on a 360 by 800 phone
+
+- Hot Cold and Treasure Dig (and their Boost versions) are at 90% on a 360 by 800 phone, so Deal sits on screen (it was 32 px under). Some board tiles are smaller on that phone. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Pair Flip and Balloon Pump's buttons are on screen on a 360 by 800 phone
+
+- Pair Flip and Balloon Pump (and their Boost versions) are at 95% on a 360 by 800 phone, so Deal sits on screen (it was 13 and 14 px under). Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Dragon Tiger and Five Card's Deal buttons are on screen on a 320 by 568 phone
+
+- Dragon Tiger (with a shorter table, at 80%) and Five Card (at 75%) on a 320 by 568 phone, so Deal sits on screen (they were 279 and 121 px under the fold). Some chips and cards are smaller on that phone. Phones at 390 by 844 and up are unchanged.
 
 ## UI lane: Baccarat's Deal button is on screen on a 320 by 568 phone
 

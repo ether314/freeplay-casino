@@ -9341,9 +9341,41 @@ The queue has no unblocked item. Five new items, each with its check:
 - Before: Deal 726 to 782 px (no band rule applied at 100%; felt 205 to 555). Rule (app.css UI-O1638-1): at 340 px and less, 600 px tall and less, the Baccarat felt is 240 px and the stage 80%. After: folds 0; overlaps 0 (36 controls); 390 by 844 folds 0; 320 by 640 unaffected (outside the 600 px band).
 - Trade-off recorded: small tap targets on these two routes rise from 0 to 16 (bet-zone chips shrink at 80%). The fold outranks the tap size, as on Keno and Bingo; the zoom stays.
 
+## Set 1638 item 3 (360 by 800 fold count, 2026-12-16)
+- 474 routes, 11 folds (fold-check.cjs --width 360 --height 800). Stage gaps outside the band: 0.
+- Balloon Pump and boost (Deal 814), Pair Flip and boost (Deal 813), Hot Cold and boost (Deal 832), Treasure Dig and boost (Deal 832), Dial Window and boost (Deal 830): all 13 to 32 px under. Lottery (Draw 904): the known 360 by 800 case (UI-O1352-1, the Draw at 883 px was decided earlier; now 904 on this tree).
+
+## Set 1639 item 1 (Pair Flip and Balloon Pump at 360 by 800, 2026-12-16)
+- Before: Pair Flip Deal 813, Balloon Pump Deal 814 (13 and 14 px under). Rule (app.css UI-O1639-1, 341 to 380 px wide and 780 to 820 px tall): `.game:is(.pairflip, .balloonpump) { zoom: 0.95 }`. After: folds 0 on the four routes; overlaps 0 (106 controls); 390 by 844 folds 0.
+- Trade-off recorded: small tap targets on the four rise from 0 to 12. Fold outranks them, as in set 1638.
+
+## Set 1640 item 1 (the 320 by 568 count on this tree, 2026-12-16)
+- 474 routes, 413 folds (was 421 of 421 routes in set 1635; 419 after Blackjack in set 1636). By action: Deal 236, Roll 70, Spin 25 plus SPIN 16, Flip 21, Draw 11, Play 10, Start 8. Stage gaps outside the 8 to 24 px band: 4 (accepted at 320 by 640 in set 1630; recorded here as well).
+- Still folded: the card tables not yet given a rule (Deal) and the dice tables (Roll); the remaining families are written in the set 1641 queue.
+
+## Queue for set 1641 (next; written 2026-12-16)
+1. Roll at 320 by 568 (70 routes): group the dice tables by family with their Roll bottoms (fold-check output in the scratchpad), then one band rule for the largest family alone. Check: fold-check 320 by 568 0 folds on that family; overlap-check 320 by 568 and 390 by 844 unchanged.
+2. The Deal tables left at 320 by 568 after Blackjack, Card Run, Let It Ride, Baccarat, Dragon Tiger and Five Card (236 Deal folds in the count, the largest is the card family not yet given a rule): take the next family by its fold size, one rule each. Check: as item 1.
+3. The 4 stage gaps outside the band at 320 by 568: named by route in these notes, and decided (accept or fix). Check: the list and the decision written here.
+
+## Set 1640 item 2 (the 360 by 800 count after set 1639, 2026-12-16)
+- 476 routes, 0 folds (fold-check.cjs --width 360 --height 800). Stage gaps outside the band: 0. Set 1639's rules cleared the eleven folds of set 1638's count (Balloon Pump, Pair Flip, Hot Cold, Treasure Dig, Dial Window and Lottery).
+
+## Queue for set 1640 (done; items 1 to 3 recorded or queued in set 1641)
+1. The full 320 by 568 fold count on this tree (fold-check.cjs --width 320 --height 568, background with a wait on its process). The set 1638 Deal fixes should show; record the count by family, the same way as set 1635. Check: the count and the families written here; no rule until the list is written.
+2. The full 360 by 800 fold count after set 1639 (background, same wait). Check: the count recorded; the list should now hold only Keno (a known limit) and any new family.
+3. The 412 by 915 fold check (the primary phone bar of REVIEW.md, background). Check: the count recorded; a family with a fold gets a rule in the next section, not this one.
+
+## Queue for set 1639 (closed: items 1 to 4 done in sets 1639's records)
+
+1. (done in set 1639 item 1: 0 folds; small targets 0 to 12, recorded)
+2. (done in set 1639 item 2: 0 folds; small targets 0 to 20, recorded)
+3. (done in set 1639 item 3: 0 folds; the 8 corner pairs accepted as known for 360 by 800 and 375 by 667)
+4. (done in set 1639 item 4: 0.85, the table recorded above)
+
 ## Queue for set 1638 (item 1 done; item 2 next)
 1. (done in set 1638 item 1: 0 folds at 320 by 568; small targets 0 to 16, recorded)
-2. Dragon Tiger at 320 by 568 (Deal 847 px) and Five Card (689 px): the same method, one family each. Check: as item 1, on dragontiger and fivecard.
+2. (done in set 1638 item 2: 0 folds on Dragon Tiger and Five Card at 320 by 568; small targets 0 to 32, recorded)
 3. The 360 by 800 fold count on every route (the committed secondary bar): fold-check.cjs --width 360 --height 800 in the background with a wait on its process. Check: the count and the families recorded; no rule until the list is written.
 
 ## Queue for set 1635 (done; items 1 and 2 recorded in sets 1636 and 1637)
