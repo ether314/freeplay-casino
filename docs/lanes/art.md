@@ -17422,3 +17422,10 @@ QUEUE 238 (open, each with its check; written 2026-12-16):
 1. Vision: `board-panels --check` prints its owner note only for missing boards; the extra (listed but no longer flat) boards get the commit that last touched their selector too. Check: an extra board's finding names a commit, and the check exits 1 on a planted extra.
 2. Vision: the `--dry-run` output lists each board with its owner note, so a session sees the lane before it writes. Check: the dry run prints the owner note per added board.
 3. Vision: record the board-panels count on every `--blocks` verdict line (`boards 86, 0 findings`), so the verdict shows the list is current without reading the table. Check: the verdict carries the count and the gate exits 0.
+RESULT queue 238 (1), 2026-12-16, DONE: `board-panels --check` names the commit that last changed the selector for an extra board too (the listed-but-not-flat case), as it does for a missing one.
+RESULT queue 238 (2), 2026-12-16, DONE: `--write --dry-run` prints an owner note for each board it would add or remove.
+RESULT queue 238 (3), 2026-12-16, DONE: the `--blocks` verdict carries the board count: `VERDICT 27 blocks, 0 not at exit 0, TOTAL 721.5 s, dirty tree, 2 changed paths, 86 boards, 0 findings; ...` (blocks10, exit 0). The tree was dirty at the start because the two script edits were not yet committed; the committed content is the same.
+QUEUE 239 (open, each with its check; written 2026-12-16):
+1. Vision: `--blocks` checks the tree state before the run and stops with a message when the tree is dirty, so a verdict is never read as clean by mistake. Check: a dirty tree exits 2 with the message, a clean tree runs.
+2. Vision: the `board-panels` owner note reads the commit's author lane from its subject (the lane word before the colon, if it has one), so the cross-lane line can say which lane without a git log. Check: the note names the lane for a commit that has one.
+3. Vision: put the `--blocks` verdict line in the lane's CHANGELOG-free summary: a single line per gate run in this file, so a trend is read in one place. Check: the run's verdict line is recorded here.
