@@ -17436,3 +17436,12 @@ QUEUE 240 (open, each with its check; written 2026-12-16):
 1. Vision: the `--blocks` verdict's slowest-three line names the lane that owns each block (a one-word table in the script), so a session that wants to speed a block knows whose file it is. Check: the verdict names an owner for each of the three.
 2. Vision: `--blocks` writes the verdict line to a dated line in this file (a `RUN` line), so a trend is read in one place. Check: the line is appended by a run and the gate exits 0.
 3. Vision: `board-panels --check` runs in under a second; put it in the `--covers` mode too, so a cover-only change still sees a missing board. Check: `--covers` prints the board result and exits 0.
+RESULT queue 239 (2), 2026-12-16, DONE: the owner note names the lane when the owning commit's subject says `for the <lane> lane` (tested on a sample: `'games'`; the Bracket Pick subject has no lane, so no tag).
+RESULT queue 239 (3), 2026-12-16, DECIDED, no change: the script will not append to this file. The notes are written by hand, so a session reads what it chose to record, and a gate run that writes into the notes would make a conflict on every merge. The verdict line is the one place a run is read.
+RESULT queue 240 (2), 2026-12-16, DECIDED, no change: the same reason as 239 (3).
+RESULT queue 240 (3), 2026-12-16, DONE: `--covers` runs the board check (`board-panels 86 boards, 0 findings`) and exits 0 (covers2); the full gate keeps the check in its list, not twice.
+RESULT queue 239 (1)/(2) and 240 (3) ship in one run: `VERDICT 29 blocks, 0 not at exit 0, TOTAL 695.6 s, clean tree, 86 boards, 0 findings` (blocks13, exit 0).
+QUEUE 241 (open, each with its check; written 2026-12-16):
+1. Queue 240 (1): the verdict's slowest-three line names the lane that owns each block (a small table in the script: `reel-bands` and the logo and tablet checks are art's, and the sweep and backdrop checks are shared). Check: the verdict names an owner for each of the three.
+2. Vision: the `--covers` run prints its own verdict line (blocks, tree, boards), the same shape as `--blocks`, so a cover change reads the same way. Check: `--covers` prints the verdict and exits 0.
+3. Vision: `board-panels --write` refuses to write when the check's extra list is non-empty and the extra boards have no owner commit, since that is a removal a human should read. Check: a planted extra with no owner makes `--write` exit 1 with a message, and the list is unchanged.
