@@ -2982,3 +2982,13 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 @media (orientation: landscape) and (max-height: 330px) {
   body .game:is(.cyclecount, .cyclecountboost) .bj-panel { zoom: 0.95; }
 }
+
+/* Set 1562: the 6-to-8-per-route families of the 568 by 330 census: game, panel, chips and bet line at zoom 1 in the 330 px landscape band. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.latincheck, .roundrobin, .codebreaker, .magicsquare, .subsetsum, .pairparity, .twinorsuit, .tripleheads, .majoritycoins, .doubleheads, .mixedcoins, .doubleace, .quadheads, .flushthree, .bothblack) { zoom: 1; }
+  body .game:is(.latincheck, .roundrobin, .codebreaker, .magicsquare, .subsetsum, .pairparity, .twinorsuit, .tripleheads, .majoritycoins, .doubleheads, .mixedcoins, .doubleace, .quadheads, .flushthree, .bothblack) .bj-panel { zoom: 1; }
+  body .game:is(.latincheck, .roundrobin, .codebreaker, .magicsquare, .subsetsum, .pairparity, .twinorsuit, .tripleheads, .majoritycoins, .doubleheads, .mixedcoins, .doubleace, .quadheads, .flushthree, .bothblack) .bj-panel > .chips { zoom: 1; }
+  body .game:is(.latincheck, .roundrobin, .codebreaker, .magicsquare, .subsetsum, .pairparity, .twinorsuit, .tripleheads, .majoritycoins, .doubleheads, .mixedcoins, .doubleace, .quadheads, .flushthree, .bothblack) .bj-panel > .bet-line { zoom: 1; }
+  body .game:is(.latincheck, .roundrobin, .codebreaker, .magicsquare, .subsetsum, .pairparity, .twinorsuit, .tripleheads, .majoritycoins, .doubleheads, .mixedcoins, .doubleace, .quadheads, .flushthree, .bothblack) .bj-panel > .bet-line { row-gap: 4px; }
+  body .game:is(.latincheck, .roundrobin, .codebreaker, .magicsquare, .subsetsum, .pairparity, .twinorsuit, .tripleheads, .majoritycoins, .doubleheads, .mixedcoins, .doubleace, .quadheads, .flushthree, .bothblack) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+}

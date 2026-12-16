@@ -94,6 +94,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: 15 more card, dice and puzzle games have fuller chips and buttons on a short landscape phone
+
+- Latin Check, Round Robin, Codebreaker, Magic Square, Subset Sum, Pair Parity, Twin or Suit, Triple Heads, Majority Coins, Double Heads, Mixed Coins, Double Ace, Quad Heads, Flush Three and Both Black, with their boosts, now keep full-size chips and bet buttons when the phone is held sideways and under 330 px tall. Their bet tools wrap onto a second row where needed.
+
 ## UI lane: 25 more card, dice and puzzle games have fuller chips and buttons on a short landscape phone
 
 On a phone held sideways about 320 px tall (568 by 320), the bet chips, pick buttons and bet tools on Lucky Seven, Plus Three, First Tail, Cycle Count, Compass Pick, Orbit Match, Ring Echo, Domino Chain, Cluster Pop, Twin, Thirteen, Odd Three, Same Suit, Over Fourteen, Nim Heaps, Slide Puzzle, Pairing Up, Mirror Run, Ladder Climb, Chain Reaction, Water Jugs, Bit Flip, Stable Match, Parking Lot and Cointowers, and their boosts, are closer to full size. The Deal, Roll or Walk button stays above the bottom edge.

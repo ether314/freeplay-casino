@@ -8993,6 +8993,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (census at 568 by 320): carried to set 1562.
 - Item 3 (390 by 844 standing check on the set 1558 group): carried to set 1562.
 
+## Set 1562 (2026-12-11)
+- Item 1 (17 families, band block at the end of `css/app.css`): the group is Latin Check, Round Robin, Codebreaker, Magic Square, Subset Sum, Pair Parity, Twin or Suit, Triple Heads, Majority Coins, Double Heads, Mixed Coins, Double Ace, Quad Heads, Flush Three and Both Black, with boosts. First try: Hilo and Lucky Five folded at zoom 1 (Hilo's Deal at 518 px, Lucky Five's Spin at 327 px), so both were removed from the group and carried to the Queue.
+- Result (30 routes at 568 by 320, scratch `ids1562b.txt`): fold-check `folds 0`; overlap-check `overlapping pairs 0`; landscape-check exit 0 with no SIDEWAYS or BELOW lines (`ls1562.txt`); tap-size `under 44 px: 0` (330 targets). Under-44 count before this set on these routes: 6 to 8 per route.
+- Item 2 (census at 568 by 320, both halves): counts recorded in set 1558 (423 and 583); the next census is due after this set.
+- Item 3 (390 by 844 standing check on the set 1558 group): carried to the next queue.
+
 ## Queue for set 1562 (start item 1 next)
 1. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
 2. Standing check: 390 by 844 fold and tap on the 50-route group from set 1558 (the rules are landscape-only, so the result should match the committed state). Check: 0 folds and 0 under 44 px on those routes.
