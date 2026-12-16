@@ -54964,4 +54964,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Keyboard path through slots: `node tools/ui/audit.cjs keyboard --ids slots --report <scratchpad>/kb1917.txt`. Check: exit 0.
 4. Tile parts at 390 by 844 after the cleanup: `node tools/ui/tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1917 queued. Start item 1 at the next run.
+## Set 1917 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `tap-size --width 320 --height 568 --ids slots,dice`: 20 pointer targets, 0 tap landing under 44 px.
+- Item 2 (DONE, clean): `audit.cjs contrast --ids slots,dice --widths 320 --height 568`: clean (2 screens).
+- Item 3 (DONE, clean): `audit.cjs keyboard --ids slots`: clean (1 screen); report in the scratchpad.
+- Item 4 (DONE, clean): `tile-parts --seed-best --width 390 --height 844`: 477 tiles, 0 overlapping badge pairs, 18 best pills, 0 parts outside.
+- Item 5: nothing to ship (no change made in this set).
+
+## Set 1918: a lobby feature check at a short phone and in the tablet band (written 2026-12-16)
+1. Search at 320 by 568: type "dice" into the lobby search, then check that each visible tile's name contains its title (the probe of set 1907 item 2, at 320). Check: 0 tiles whose name lacks the title.
+2. Filter chips at 320 by 568 cycle with the keyboard: each chip is reached by Tab and selected by Enter, and the tile count changes. Check: a probe, 0 chips not reached.
+3. Tablet band at 768 by 1024: `node tools/ui/overlap-check.cjs --ids lobby --width 768 --height 1024`. Check: exit 0.
+4. Tablet band at 768 by 1024: `node tools/ui/fold-check.cjs --width 768 --height 1024 --ids lobby`. Check: exit 0, the lobby's no-action result recorded.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1918 queued. Start item 1 at the next run.
