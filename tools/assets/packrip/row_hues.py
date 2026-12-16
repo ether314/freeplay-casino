@@ -10,6 +10,10 @@ and on a KNOWN entry that no longer clashes (so the list cannot rot).
     python3 tools/assets/packrip/row_hues.py [--min 30]
     python3 tools/assets/packrip/row_hues.py --control   # plants a clash in one set; passes only if the check reports it
     python3 tools/assets/packrip/row_hues.py --list      # prints every set's three hues
+
+It also checks, across sets, that no two Sprout mascots are the same creature: the same body shape and the same feature (ears, fins ...) in hues
+under --min degrees apart (round 80 found Hollowmoon's Wispkin and Cindervale's Geyserling were both a wide teal blob with fins). The Ember and
+Prism mascots are not compared: every set's Ember is a Lion or Drake and its Prism a Queen or Hart by design. A pair in KNOWN_TWINS stays with its reason.
 """
 import json, os, subprocess, sys
 
@@ -25,14 +29,37 @@ KNOWN = {
     ("sandmere", "ember", "prism"): "tried the Hart (350, red) in round 68: it blends into the magenta sunset of the Prism backdrop, the gold Queen (50) is the only mascot that pops there; the orange Drake (24) is the Ember",
     ("papermere", "ember", "prism"): "a yellow Lion (48) and an orange Queen (20) on pale paper; the Hart (225, blue) would repeat the blue Sprout, and the Mythic halo and finish set the Queen apart",
 }
+# (set a, set b) in alphabetical order: why two Sprout mascots of the same shape stay
+KNOWN_TWINS = {
+    ("archivale", "gearwick"): "a violet wide cat-eared blob (Dustlet 270, Whirligig 280) on a library and a clockwork pack; to be swapped for a different silhouette (queue item 76)",
+    ("cindervale", "dawnpetal"): "a wide blob with fins, teal (Geyserling 185) on a volcano pack and blue (Ripplit 205) on a blossom pack; to be swapped for a different silhouette (queue item 78)",
+    ("playmoor", "rainshrine"): "a wide blob with a crest, orange (Stitchlet 20) on a toy-room pack and red (Lanternlet 8) on a shrine pack; to be swapped for a different silhouette (queue item 79)",
+    ("gemhollow", "sweetmoor"): "a round cat-eared blob, yellow (Lumit 52) and orange (Caramelit 38) on a crystal cave and a candy moor; to be swapped for a different silhouette (queue item 77)",
+}
 
 
-def hues():
+def creatures():
     js = ("import { SETS, setById } from '%s/js/games/packrip-cards.js';"
-          "const o = {}; for (const s of SETS) o[s.id] = setById(s.id).creatures.map((c) => c.hue);"
+          "const o = {}; for (const s of SETS) o[s.id] = setById(s.id).creatures.map((c) => [c.hue, c.body, c.feature, c.name]);"
           "console.log(JSON.stringify(o));" % ROOT)
     out = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True).stdout
     return json.loads(out)
+
+
+def hues():
+    return {k: [c[0] for c in v] for k, v in creatures().items()}
+
+
+def twins(table, crs, limit):
+    """Pairs of sets whose Sprout mascots have the same body and feature in hues closer than `limit`."""
+    sprouts = [(setid, crs[setid][ids[0]]) for setid, ids in sorted(table.items())]
+    found = []
+    for x in range(len(sprouts)):
+        for y in range(x + 1, len(sprouts)):
+            (sa, a), (sb, b) = sprouts[x], sprouts[y]
+            if a[1] == b[1] and a[2] == b[2] and gap(a[0], b[0]) < limit:
+                found.append((sa, sb, a[3], b[3], a[0], b[0], gap(a[0], b[0])))
+    return found
 
 
 def gap(a, b):
@@ -69,7 +96,12 @@ def main():
         got = [c for c in clashes(bent, hue, limit) if c[0] == k]
         ok = bool(got)
         print(("ok" if ok else "FAIL") + f": the control (a Prism mascot of the Sprout's hue in {k}) is reported: {got}")
-        return 0 if ok else 1
+        fake = {"a": [[100, 2, 6, "x"]], "b": [[115, 2, 6, "y"]], "c": [[100, 2, 5, "z"]], "d": [[200, 2, 6, "w"]]}
+        tw = twins({k2: [0, 0, 0] for k2 in fake}, fake, limit)
+        ok2 = [(t[0], t[1]) for t in tw] == [("a", "b")]
+        print(("ok" if ok2 else "FAIL") + f": the twin control (same body and feature, 15 degrees apart, among decoys that differ in feature or hue) reports only a and b: {tw}")
+        return 0 if ok and ok2 else 1
+    crs = creatures()
     found = clashes(table, hue, limit)
     bad = 0
     seen = set()
@@ -85,7 +117,20 @@ def main():
         if key not in seen:
             print(f"FAIL: KNOWN lists {key} but it no longer clashes; remove it")
             bad += 1
-    print(f"{'FAIL' if bad else 'ok'}: {len(table)} sets, {len(found)} close pairs under {limit} degrees, {bad} not accepted")
+    tw = twins(table, crs, limit)
+    seen_t = set()
+    for sa, sb, na, nb, ha, hb, g in tw:
+        seen_t.add((sa, sb))
+        if (sa, sb) in KNOWN_TWINS:
+            print(f"known twin: {sa} {na} ({ha}) and {sb} {nb} ({hb}), {g} apart: {KNOWN_TWINS[(sa, sb)]}")
+        else:
+            print(f"FAIL: the Sprout mascots of {sa} ({na}, hue {ha}) and {sb} ({nb}, hue {hb}) have the same shape and are {g} degrees apart (under {limit})")
+            bad += 1
+    for key in sorted(KNOWN_TWINS):
+        if key not in seen_t:
+            print(f"FAIL: KNOWN_TWINS lists {key} but it no longer matches; remove it")
+            bad += 1
+    print(f"{'FAIL' if bad else 'ok'}: {len(table)} sets, {len(found)} close pairs under {limit} degrees, {len(tw)} Sprout twins, {bad} not accepted")
     return 1 if bad else 0
 
 
