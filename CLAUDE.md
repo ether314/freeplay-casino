@@ -16,6 +16,15 @@ What stays out, because it is another company's copyrighted or trademarked work 
 actual card names, monsters and characters, its artwork and card text, and its logos and trademarks. The creatures, names, pictures and wording are
 this project's own. The no-purchase, no-cash-out and no-prize rules above apply to every game.
 
+## The look: light, bright white and gold
+
+Owner's decision, 2026-12-13: the site is **light and cheerful**: white and warm cream pages, gold buttons, a violet accent, rounded playful
+lettering (Lilita One for titles and main buttons, Nunito for text) and a coin mascot. `css/theme.css` loads last and holds the theme; the
+tokens in its `:root` are the palette. The page, the lobby, the header, the footer, the dialogs and the shared controls (the game heading, the bet
+bar, chips, buttons, hints) are light. A game's own table, reels or board keeps its dark art: `js/theme.js` marks those parts (`data-isle`), and
+inside a marked part the old dark tokens of `css/app.css` apply again. New non-game UI is drawn light, with the tokens of `css/theme.css`. A new
+game needs nothing: its own stage is marked for it. Do not bring the dark burgundy page back, and do not add a dark-mode switch.
+
 The lanes, the files each one owns and the rules for working unattended are in
 `docs/lanes/README.md`, imported here so every session starts with them:
 

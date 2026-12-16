@@ -184,8 +184,9 @@ export const artPancakeSort = () => {
   const out = [];
   sizes.forEach((s, i) => {
     const w = 36 + s * 16, y = 22 + i * 20;
-    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#c26d3a', '#a65a30', '#8a4a2a'][s - 1], stroke: INK, 'stroke-width': 2 }));
-    const t = el('text', { x: 100, y: y + 13, 'text-anchor': 'middle', fill: INK, 'font-size': 12, 'font-weight': 800 });
+    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#a05228', '#8a4624', '#733a1e'][s - 1], stroke: INK, 'stroke-width': 2 }));
+    // the three darkest pancakes carry a cream number, and are dark enough for it (5.2, 6.5 and 8.2 to 1): ink on the old browns read 3.1, 2.5 and 2.0
+    const t = el('text', { x: 100, y: y + 13, 'text-anchor': 'middle', fill: s >= 4 ? '#fff6dc' : INK, 'font-size': 12, 'font-weight': 800 });
     t.textContent = String(s);
     out.push(t);
   });
@@ -725,17 +726,22 @@ export const artLuckyFive = () => {
 };
 
 export const artPlinko = () => {
-  // a peg board with a ball falling through it, and nine bins at the foot: the centre bin is gold
+  // the game's own board (art lane, 2026-12-14, with the rebuilt Plinko): a white peg pyramid on dark navy, red balls with a lit ring where one has
+  // just struck, and the bucket row from red at the edges to yellow in the middle. The colours are the game's (css/plinko.css, js/games/plinko.js).
+  const P = 17.5;
+  const at = (r, j) => [100 + (j - (r + 2) / 2) * P, 11 + r * 16];
   const out = [];
-  for (let r = 0; r < 5; r++) {
-    for (let c = 0; c < r + 3; c++) {
-      out.push(el('circle', { cx: 100 + (c - (r + 2) / 2) * 16, cy: 30 + r * 14, r: 3, fill: '#ffe28a' }));
-    }
+  for (const [r, j] of [[2, 2], [4, 4]]) out.push(el('circle', { cx: at(r, j)[0], cy: at(r, j)[1], r: 6.2, fill: '#fff', opacity: 0.28 }));
+  for (let r = 0; r < 7; r++) for (let j = 0; j < r + 3; j++) out.push(el('circle', { cx: at(r, j)[0], cy: at(r, j)[1], r: 2.6, fill: '#fff' }));
+  for (let k = 0; k < 8; k++) {
+    const t = Math.abs(k - 3.5) / 3.5;
+    const x = 100 + (k - 3.5) * P - 7.6;
+    out.push(el('rect', { x, y: 122.8, width: 15.2, height: 18, rx: 3.2, fill: '#000', opacity: 0.45 }));
+    out.push(el('rect', { x, y: 120, width: 15.2, height: 18, rx: 3.2, fill: `rgb(255, ${Math.round(192 * (1 - t))}, ${Math.round(63 * t)})` }));
   }
-  out.push(el('circle', { cx: 92, cy: 56, r: 6, fill: GOLD, stroke: '#8a5a00', 'stroke-width': 1.5 }));
-  for (let i = 0; i < 9; i++) {
-    const x = 12 + i * 20;
-    out.push(el('rect', { x, y: 110, width: 18, height: 26, rx: 3, fill: i === 4 ? GOLD : '#2a1648', stroke: i === 4 ? '#8a5a00' : '#5a3c86', 'stroke-width': 1.5 }));
+  for (const [x, y] of [[96.8, 35.4], [124.6, 66.2], [84.4, 99.6]]) {
+    out.push(el('circle', { cx: x, cy: y, r: 4.9, fill: '#ff0a37' }));
+    out.push(el('circle', { cx: x - 1.5, cy: y - 1.7, r: 1.7, fill: '#fff', opacity: 0.45 }));
   }
   return frame('plinko', ...out);
 };
@@ -897,7 +903,8 @@ export const artSubsetSum = () => {
 export const artPairingUp = () => {
   // four people on the left, four jobs on the right, a few links and a gold pairing of three
   const out = [];
-  const Y = (i) => 22 + i * 30;
+  // the rows start 11 lower than they did: the lobby's BOOSTED badge covered the top half of person A
+  const Y = (i) => 33 + i * 27;
   const links = [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 3], [3, 3], [3, 0]];
   const gold = new Set(['0,1', '1,2', '2,3', '3,0']);
   links.forEach(([p, j]) => out.push(el('line', { x1: 52, y1: Y(p), x2: 148, y2: Y(j), stroke: gold.has(p + ',' + j) ? GOLD : 'rgba(255,255,255,0.5)', 'stroke-width': gold.has(p + ',' + j) ? 6 : 3, 'stroke-linecap': 'round' })));
@@ -1489,4 +1496,42 @@ export const artDiceOrder = () => {
     dots[f].forEach(([dx, dy]) => out.push(el('circle', { cx: x + dx * 42, cy: y - 24 + dy * 42, r: 4.2, fill: INK })));
   });
   return frame('diceorder', ...out);
+};
+
+export const artLatticeWalk = () => {
+  // a 6 by 6 grid with a walk of right and down steps from the top-left cell to an exit on the bottom row, the exit gold
+  const out = [];
+  const cell = 17, x0 = 21, y0 = 22;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) out.push(el('rect', { x: x0 + c * cell, y: y0 + r * cell, width: cell - 2, height: cell - 2, rx: 3, fill: 'rgba(255,255,255,0.12)', stroke: 'rgba(255,255,255,0.3)', 'stroke-width': 1 }));
+  const path = [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [3, 2], [3, 3], [4, 3], [5, 3]];
+  const pts = path.map(([r, c]) => `${x0 + c * cell + (cell - 2) / 2},${y0 + r * cell + (cell - 2) / 2}`).join(' ');
+  out.push(el('polyline', { points: pts, fill: 'none', stroke: '#fffdf6', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  out.push(el('rect', { x: x0 + 3 * cell, y: y0 + 5 * cell, width: cell - 2, height: cell - 2, rx: 3, fill: GOLD, stroke: '#fff3c4', 'stroke-width': 2 }));
+  out.push(el('circle', { cx: x0 + (cell - 2) / 2, cy: y0 + (cell - 2) / 2, r: 4.5, fill: TEAL }));
+  return frame('latticewalk', ...out);
+};
+
+export const artUrnDraw = () => {
+  // an urn with six balls (three red, two blue, one gold) and three of them drawn out below it
+  const out = [];
+  out.push(el('path', { d: 'M52 34 Q52 22 66 22 L134 22 Q148 22 148 34 L142 82 Q140 92 128 92 L72 92 Q60 92 58 82 Z', fill: 'rgba(255,255,255,0.1)', stroke: '#b9b2c9', 'stroke-width': 3 }));
+  const inside = [[78, 64, '#c0262d'], [100, 58, '#c0262d'], [122, 64, '#2f5fd0'], [88, 80, '#c0262d'], [112, 80, '#2f5fd0'], [100, 74, GOLD]];
+  inside.forEach(([x, y, f]) => out.push(el('circle', { cx: x, cy: y, r: 9, fill: f, stroke: INK, 'stroke-width': 1.5 })));
+  const drawn = [[60, 116, '#c0262d'], [100, 116, GOLD], [140, 116, '#2f5fd0']];
+  drawn.forEach(([x, y, f], i) => out.push(el('circle', { cx: x, cy: y, r: 11, fill: f, stroke: i === 1 ? '#fff3c4' : INK, 'stroke-width': i === 1 ? 3.5 : 1.5 })));
+  return frame('urndraw', ...out);
+};
+
+export const artRopeSlides = () => {
+  // a track of squares in two rows with a rope (up, teal) and a slide (down, pink) and the token on the end square
+  const out = [];
+  const w = 24, x0 = 12, ys = [50, 84];
+  const pos = (i) => (i < 7 ? [x0 + i * (w + 3), ys[0]] : [x0 + (i - 7) * (w + 3), ys[1]]);
+  for (let i = 0; i <= 12; i++) { const [x, y] = pos(i); out.push(el('rect', { x, y, width: w, height: 28, rx: 5, fill: i === 12 ? GOLD : 'rgba(255,255,255,0.14)', stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 1 })); }
+  const mid = (i) => { const [x, y] = pos(i); return [x + w / 2, y + 14]; };
+  const line = (a, b, c) => { const [x1, y1] = mid(a), [x2, y2] = mid(b); out.push(el('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': 3.5, 'stroke-linecap': 'round' })); };
+  line(3, 8, TEAL); line(11, 4, PINK);
+  const [tx, ty] = mid(12);
+  out.push(el('circle', { cx: tx, cy: ty, r: 7, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  return frame('ropeslides', ...out);
 };

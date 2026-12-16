@@ -177,6 +177,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     updateTotals();
     const up = dealer[0];
     const peek = up.r === 'A' || TEN.has(up.r);
+    if (peek) await scene?.peekHole?.(); // the dealer checks the hole card under an ace or a ten (art lane, cross-lane, one line)
     if (isBJ(player) || (peek && isBJ(dealer))) {
       await settle();
       return;
@@ -214,6 +215,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     if (phase !== 'play' || busy || player.length !== 2) return;
     if (!store.placeBet(wager)) return toast('Not enough crypto tokens to double.');
     wager *= 2;
+    scene?.doubleBet?.(); // a second stack beside the bet on the rendered table (art lane, cross-lane, one line)
     busy = true;
     showControls();
     await addCard(player, playerCards);
@@ -242,8 +244,8 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     if (ret > 0) store.payout(ret);
     store.finishRound();
     resultGlow(root, ret, wager);
-    sfx(kind === 'win' ? 'win' : kind === 'lose' ? 'lose' : 'click');
-    if (kind === 'win') scene?.celebrate();
+    sfx(kind === 'win' ? (pbj ? 'blackjack' : 'win') : kind === 'lose' ? 'lose' : 'push'); // a natural and a push have their own sounds (art lane, 2026-12-14)
+    if (kind === 'win') scene?.celebrate(pbj); // a natural also gets the glint across its two cards
     const profit = ret - wager;
     say(kind === 'win' ? `${text}  +${fmt(profit)}` : text, kind);
     if (pbj && kind === 'win') {
@@ -271,7 +273,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
   let scene = null;
   let alive = true;
   if (webglAvailable()) {
-    createBlackjackScene(sceneHost)
+    createBlackjackScene(sceneHost, { variant: natural === BASE_NATURAL_PAY ? 'base' : 'boost' })
       .then((sc) => {
         if (!alive) return sc.dispose();
         scene = sc;

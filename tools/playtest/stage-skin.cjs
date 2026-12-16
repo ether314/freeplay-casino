@@ -1,0 +1,790 @@
+// The table games' felt and the slots' themed stages and win screens (js/card-skin.js, css/feltskin.css, css/slotskin.css, css/slotwin.css; art lane,
+// 2026-12-14, the owner's goals "apply the visual improvements for blackjack to all table games and all card games" and, for the slots, "don't make
+// them all candy themes, be super creative, diversity is key").
+//
+//   node tools/playtest/stage-skin.cjs            (all of it, about four minutes)
+//   node tools/playtest/stage-skin.cjs --only roulette   (the Roulette section alone, about six seconds)
+//   node tools/playtest/stage-skin.cjs --only felt       (the felt games and Craps' legend, about half a minute)
+//
+// It proves, on the real pages:
+//   - FELT: each table game (`.felt`) and each card game that draws a `.hl-row` loads css/feltskin.css, and its felt paints the fiber tile
+//     (assets/felt-fibers.webp came back 200) under the gold piping; a `.hl-row` inside a `.felt` is left to the felt.
+//   - CRAPS LEGEND: the Craps and Craps Boost felts print "PASS LINE · 7 OR 11 WINS" on the top edge, behind the contents (the roll log lands on the bottom edge); Baccarat, Dragon Tiger and Sic Bo print none (no room: measured).
+//   - THREE CARD POKER LEGEND: its felt (base and Boost, 320, 390 and 1280 px, and after a deal) prints "DEALER NEEDS QUEEN HIGH" along the bottom edge, behind the contents, 8 px or more clear of the lowest thing on the felt.
+//   - SLOT STAGE: each of the nine small slots (and a Boost) loads css/slotskin.css and css/slotwin.css and wears its own theme (`--sk-theme`: vegas,
+//     neon, royal, saloon, cosmos, deepsea, emerald, blossom, forge). Its reel box paints a backdrop and a frame of its own, its cells have a plate
+//     of their own, it is NOT the Gumdrop candy backdrop, and the nine are pairwise different (backdrop, frame, light effect, cell, status pill).
+//     A Boost wears its base game's theme. Nothing scrolls sideways at 320 px, and a win lights the stage.
+//   - WIN SCREEN: on every slot route but Gumdrop Falls the shared banner (`winBanner`) wears the page's world (`--w-theme`; the big machines are
+//     gem, vault and girls), the amount sits on a plaque, the rendered ornaments over the word load, the nine small slots' win screens carry
+//     their game's scene, and the twelve worlds' words, plaques and ornaments are pairwise different. On Dice, which is no slot, the same banner is untouched.
+//   - ROULETTE: Roulette and its Boost load css/roulettestage.css; the betting board paints the walnut rail, the woven felt and brass piping without moving its 8 px border; the wheel's stage paints the Blender walnut (assets/roulette/stage.webp, 200) under a brass
+//     frame, the pool of light under the wheel is a soft gradient with no shadow of the old ring, the live wheel's bowl wraps the walnut grain
+//     (assets/roulette/bowl.webp, 200, when WebGL runs), the idle result puck is walnut and a puck marked red, black or green keeps its own color,
+//     and the pool does not make the page scroll sideways at 320 and 390 px.
+//   - NEGATIVE: Dice does not load the slot sheets or Roulette's, Plinko loads none of the four, Gumdrop Falls does not load the win-screen sheet.
+//   - FRAME: each small slot's stage wears the modeled frame of its world (slotscenes/frame-<theme>.webp, a nine-slice border: slice 120, 40 px wide, round),
+//     the picture loads, the band sits 5 px over the stage's padding; Triple Seven's bulbs chase between two pictures and stand still with reduced motion;
+//     a control with the stage sheet switched off must be seen by the frame check.
+//   - TILES: Cluster Pop's gems (c0 to c4) sit on their forged tiles (slotscenes/tile-forge-<n>.webp, 200) and the text glyph is hidden (the cells are aria-hidden).
+//   - PLATE: each reel cell (all but Cluster Pop, which has none) sits on its world's modeled plate (slotscenes/plate-<theme>.webp, 200), with no inset shadow over it.
+//   - LOBBY COVERS: the 18 small-slot cards (nine worlds, each with its Boost) draw cover-<world>.webp (loaded, nine different pictures), Gumdrop Falls and Dice keep their own.
+//   - SYMBOLS: each small slot's reel symbols are its world's own pictures (slotscenes/sym-<theme>-<name>.webp, loaded, 200), with a control that blocks the swap script and must see the flat ones.
+//   - ROLL: a symbol drawn in a reel cell drops in with `sk-land` (not with reduced motion), so the turning reels read as symbols rolling past the window.
+//   - LIT PLATE: the same plate with its channel lit (slotscenes/plate-<theme>-win.webp) is fetched with the page, and a cell that paid (`win-cell`) shows it instead of the plain one.
+// Exit 1 on any failure. About two minutes.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg' };
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(req.url.split('?')[0]);
+  if (p === '/') p = '/index.html';
+  fs.readFile(path.join(ROOT, p), (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
+});
+
+const FELT_GAMES = ['baccarat', 'craps', 'dice', 'hilo', 'dragontiger', 'threecard', 'sicbo'];
+const ROW_GAMES = ['twin', 'fivecard', 'aces5', 'reddog', 'suithunt'];
+// route, the reel box and the cell of its stage, the theme it wears
+const SMALL = [
+  ['triple', '.tr-reels', '.tr-reel', 'vegas'], ['nudge', '.tr-reels', '.tr-reel', 'neon'], ['wildtriple', '.ww-reels', '.ww-reel', 'royal'],
+  ['bellbonus', '.bb-reels', '.bb-reel', 'saloon'], ['stardouble', '.sd-reels', '.sd-reel', 'cosmos'], ['tworeel', '.tw-reels', '.tw-reel', 'deepsea'],
+  ['lucky5', '.lk-grid', '.lk-cell', 'emerald'], ['cherryscatter', '.cs-reels', '.cs-cell', 'blossom'], ['clusterpop', '.cp-board', null, 'forge'],
+  ['tripleboost', '.tr-reels', '.tr-reel', 'vegas'],
+];
+// the win screen: a route and the world it wears (the small slots' and the three big machines')
+const SCENE_WORLDS = ['vegas', 'neon', 'royal', 'saloon', 'cosmos', 'deepsea', 'emerald', 'blossom', 'forge'];
+const WIN_SCREEN = [
+  ['triple', 'vegas'], ['nudge', 'neon'], ['wildtriple', 'royal'], ['bellbonus', 'saloon'], ['stardouble', 'cosmos'], ['tworeel', 'deepsea'],
+  ['lucky5', 'emerald'], ['cherryscatter', 'blossom'], ['clusterpop', 'forge'], ['tripleboost', 'vegas'],
+  ['slots', 'gem'], ['gem3d', 'gem'], ['gemhd', 'gem'], ['vaultrush', 'vault'], ['vaultboost', 'vault'], ['girls', 'girls'],
+];
+// The frame: a modeled nine-slice picture on the stage's ::after (tools/assets/slot-frames.py), 40 px corners cut from a 360 px square (slice 120), a 40 px
+// tile of edge repeated (`round`), a band --ring-b thick that sits 5 px over the stage's padding, so the box's top is 5 - band.
+function frameProblems(r, theme) {
+  const out = [];
+  // the marquee runs between two pictures, so which one the page shows depends on the moment
+  if (!new RegExp(`slotscenes/frame-${theme}(-b)?\\.webp`).test(r.ring || '')) out.push(`the frame is not the ${theme} picture (${(r.ring || 'none').slice(0, 70)})`);
+  if (r.ringW !== '40px') out.push(`the frame's border width is ${r.ringW}, expected 40px`);
+  if (!/^120( 120){0,3}$/.test(r.ringSlice || '')) out.push(`the frame's slice is ${r.ringSlice}, expected 120`);
+  if (!(r.ringRepeat || '').startsWith('round')) out.push(`the frame's edge repeats "${r.ringRepeat}", expected round`);
+  const band = parseFloat(r.band);
+  if (!(band >= 8 && band <= 20)) out.push(`the band width is ${r.band}`);
+  else if (Math.abs(parseFloat(r.top) - (5 - band)) > 0.01) out.push(`the frame sits at ${r.top}, expected ${5 - band}px`);
+  return out;
+}
+const failures = [];
+const fail = (m) => { failures.push(m); console.log('FAIL ' + m); };
+const ok = (m) => console.log('ok   ' + m);
+
+server.listen(0, async () => {
+  const port = server.address().port;
+  const browser = await chromium.launch();
+  async function open(route, w = 1280, h = 800) {
+    const page = await browser.newPage({ viewport: { width: w, height: h } });
+    page.errs = [];
+    page.hits = {};
+    page.on('pageerror', (e) => page.errs.push(String(e).slice(0, 160)));
+    page.on('response', (r) => { const u = r.url().replace(/^https?:\/\/[^/]+/, ''); page.hits[u] = r.status(); });
+    await page.goto(`http://localhost:${port}/#/${route}`);
+    await page.waitForTimeout(1800);
+    return page;
+  }
+  const sheets = (page) => page.evaluate(() => ['feltskin', 'slotskin', 'slotwin', 'roulettestage', 'kenoballs', 'wheelstage'].filter((n) => document.querySelector(`link[rel="stylesheet"][href="css/${n}.css"]`)));
+
+  const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
+  const finish = async () => {
+    await browser.close();
+    server.close();
+    console.log(failures.length ? `\nFAILED: ${failures.length}` : '\nstage-skin: ok');
+    process.exit(failures.length ? 1 : 0);
+  };
+  if (only === 'roulette') { // a single section, for a quick control run
+    await roulette();
+    await finish();
+  }
+  if (only === 'keno') { // Keno's lottery balls alone, a few seconds
+    await keno();
+    await finish();
+  }
+  if (only === 'wheel') { // Lucky Wheel's stage alone, a few seconds
+    await wheel();
+    await finish();
+  }
+
+  // ---- felt ----
+  for (const route of FELT_GAMES.concat(ROW_GAMES)) {
+    const page = await open(route);
+    const loaded = await sheets(page);
+    if (!loaded.includes('feltskin')) fail(`${route}: css/feltskin.css was not loaded (${loaded.join(',') || 'none'})`);
+    const r = await page.evaluate(() => {
+      const el = document.querySelector('.felt') || document.querySelector('.hl-row');
+      if (!el) return null;
+      const s = getComputedStyle(el);
+      return { cls: el.className, img: s.backgroundImage, shadow: s.boxShadow };
+    });
+    if (!r) fail(`${route}: neither a .felt nor a .hl-row on the page`);
+    else {
+      if (!r.img.includes('felt-fibers.webp')) fail(`${route}: ${r.cls} does not paint the fiber tile (${r.img.slice(0, 80)})`);
+      if (!r.shadow.includes('rgba(255, 214, 120')) fail(`${route}: ${r.cls} has no gold piping (${r.shadow.slice(0, 80)})`);
+    }
+    if (page.hits['/assets/felt-fibers.webp'] !== 200) fail(`${route}: assets/felt-fibers.webp came back ${page.hits['/assets/felt-fibers.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok(`felt: ${FELT_GAMES.length + ROW_GAMES.length} routes checked`);
+
+  // Craps prints its one bet along the TOP edge, behind the dice, the status line and the roll log (the bottom edge is where the log lands: the first version sat there
+  // and collided). The other felts keep the label off (it says BLACKJACK PAYS 3 TO 2).
+  for (const route of ['craps', 'crapsboost']) {
+    const page = await open(route);
+    const r = await page.evaluate(() => {
+      const f = document.querySelector('.craps-felt');
+      if (!f) return null;
+      const b = getComputedStyle(f, '::before');
+      const wl = getComputedStyle(f, '::after');
+      const fb = f.getBoundingClientRect();
+      return { content: b.content, top: b.top, z: b.zIndex, iso: getComputedStyle(f).isolation, dice: document.querySelector('.craps-dice').getBoundingClientRect().top - fb.top,
+        wall: { img: wl.backgroundImage, h: wl.height, z: wl.zIndex, w: wl.width, pos: wl.position, border: getComputedStyle(f).borderTopWidth } };
+    });
+    if (!r) fail(`${route}: no .craps-felt`);
+    else {
+      if (!r.content.includes('PASS LINE')) fail(`${route}: the felt prints no pass line (${r.content})`);
+      if (r.top !== '4px' || r.z !== '-1' || r.iso !== 'isolate') fail(`${route}: the legend is not on the back wall behind the contents (${r.top}, z ${r.z}, ${r.iso})`);
+      if (r.dice < 26) fail(`${route}: the dice start ${r.dice} px down, too near the legend`);
+      // the back wall: one rendered tile repeated along the top edge, behind the label (z -2 against -1), ending where the dice begin
+      if (!r.wall.img.includes('craps/wall.webp') || r.wall.pos !== 'absolute' || r.wall.z !== '-2') fail(`${route}: no back wall of pyramid rubber behind the legend (${r.wall.img.slice(0, 60)}, ${r.wall.pos}, z ${r.wall.z})`);
+      if (r.wall.h !== '22px') fail(`${route}: the back wall is ${r.wall.h} tall, not the 22 px that ends where the dice begin`);
+      if (parseFloat(r.wall.h) + parseFloat(r.wall.border) > r.dice) fail(`${route}: the back wall (${r.wall.h} under a ${r.wall.border} rail) runs into the dice, which start ${r.dice} px down`);
+    }
+    await page.close();
+  }
+  for (const route of ['baccarat', 'baccaratboost', 'dragontiger', 'sicbo']) { // measured 2026-12-15: no room for a legend (8 to 18 px free at the bottom edge, labels or dice along the top)
+    const page = await open(route);
+    const c = await page.evaluate(() => getComputedStyle(document.querySelector('.felt'), '::before').content);
+    if (c !== 'none') fail(`${route}'s felt prints a legend (${c})`);
+    await page.close();
+  }
+  // Three Card Poker prints "DEALER NEEDS QUEEN HIGH" along the bottom edge, behind the contents, with 8 px or more clear of the lowest thing the felt holds, on the base
+  // game and the Boost, at three widths, and again after a deal (the cards and the hand names change what is lowest).
+  const tcpClear = (page) => page.evaluate(() => {
+    const f = document.querySelector('.tcp-felt');
+    if (!f) return null;
+    const cs = getComputedStyle(f), b = getComputedStyle(f, '::before');
+    const fr = f.getBoundingClientRect();
+    const zoom = parseFloat(getComputedStyle(f).zoom) || 1;
+    const lowest = Math.max(...[...f.querySelectorAll('*')].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(k).visibility !== 'hidden'; }).map((k) => k.getBoundingClientRect().bottom));
+    // the legend's box: its bottom is `bottom` px above the padding box's bottom; its height is one line
+    const legendBottom = fr.bottom - parseFloat(cs.borderBottomWidth) * zoom - parseFloat(b.bottom) * zoom;
+    const legendTop = legendBottom - parseFloat(b.lineHeight === 'normal' ? parseFloat(b.fontSize) * 1.5 : b.lineHeight) * zoom;
+    return { content: b.content, z: b.zIndex, iso: cs.isolation, clear: Math.round((legendTop - lowest) * 10) / 10, w: Math.round(fr.width), over: f.scrollWidth - f.clientWidth, legendW: null };
+  });
+  for (const route of ['threecard', 'threecardboost']) {
+    for (const w of [320, 390, 1280]) {
+      const page = await open(route, w, w < 600 ? 844 : 900);
+      const r = await tcpClear(page);
+      if (!r) fail(`${route} at ${w}: no .tcp-felt`);
+      else {
+        if (!r.content.includes('DEALER NEEDS QUEEN HIGH')) fail(`${route} at ${w}: the felt prints no legend (${r.content})`);
+        if (r.z !== '-1' || r.iso !== 'isolate') fail(`${route} at ${w}: the legend is not behind the contents (z ${r.z}, ${r.iso})`);
+        if (r.clear < 8) fail(`${route} at ${w}: the legend is ${r.clear} px from the lowest thing on the felt (needs 8)`);
+        if (r.over > 0) fail(`${route} at ${w}: the felt scrolls sideways by ${r.over}px`);
+      }
+      if (w === 390) {
+        await page.getByRole('button', { name: 'Deal', exact: true }).click();
+        await page.waitForTimeout(2600);
+        const d = await tcpClear(page);
+        const hint = await page.evaluate(() => (document.querySelector('.tcp-hint')?.textContent || '').trim());
+        if (!d) fail(`${route}: no felt after the deal`);
+        else if (hint && d.content !== 'none') fail(`${route} after a deal: the legend still prints under the suggestion "${hint.slice(0, 30)}"`);
+        else if (!hint && d.clear < 8) fail(`${route} after a deal with no suggestion: the legend is ${d.clear} px from the lowest thing on the felt (needs 8)`);
+        else if (!hint) { /* nothing under it, and it clears */ }
+        else ok(`${route}: the legend steps aside for the suggestion line`);
+      }
+      if (page.errs.length) fail(`${route} at ${w}: page error ${page.errs[0]}`);
+      await page.close();
+    }
+  }
+  ok('felt: Craps prints its pass line on a rubber back wall at the top edge; Three Card Poker prints its dealer rule at the bottom with 8 px clear; Baccarat, Dragon Tiger and Sic Bo print none');
+  if (only === 'felt') await finish(); // `--only felt`: the felt games alone, about 30 seconds
+
+  // ---- slot stage ----
+  const prints = {};
+  for (const [route, box, cell, theme] of SMALL) {
+    const page = await open(route);
+    const loaded = await sheets(page);
+    if (!loaded.includes('slotskin')) fail(`${route}: css/slotskin.css was not loaded (${loaded.join(',') || 'none'})`);
+    if (!loaded.includes('slotwin')) fail(`${route}: css/slotwin.css was not loaded`);
+    const r = await page.evaluate(([b, c]) => {
+      const el = document.querySelector(b);
+      if (!el) return null;
+      const s = getComputedStyle(el);
+      const a = getComputedStyle(el, '::after');
+      const f = getComputedStyle(el, '::before');
+      const k = c && document.querySelector(c);
+      const msg = el.nextElementSibling;
+      const ks = k && getComputedStyle(k);
+      return {
+        theme: getComputedStyle(el.closest('.game')).getPropertyValue('--sk-theme').trim(),
+        img: s.backgroundImage, after: a.content, ring: a.borderImageSource, ringW: a.borderImageWidth, ringSlice: a.borderImageSlice, ringRepeat: a.borderImageRepeat, top: a.top, band: getComputedStyle(el.closest('.game')).getPropertyValue('--ring-b').trim(), fx: f.backgroundImage, radius: s.borderTopLeftRadius,
+        cell: ks ? ks.boxShadow + '|' + ks.backgroundImage + '|' + ks.borderTopColor : null,
+        pill: msg ? getComputedStyle(msg).borderTopColor + '|' + getComputedStyle(msg).boxShadow : null,
+      };
+    }, [box, cell]);
+    if (!r) fail(`${route}: no ${box} on the page`);
+    else {
+      if (r.theme !== theme) fail(`${route}: wears theme "${r.theme}", expected "${theme}"`);
+      if (!r.img || r.img === 'none') fail(`${route}: ${box} paints no backdrop`);
+      if (r.img.includes('backdrop-1280')) fail(`${route}: ${box} still paints the Gumdrop candy backdrop`);
+      if (!r.img.includes(`slotscenes/${theme}-1000.webp`)) fail(`${route}: ${box} does not paint its rendered scene (${r.img.slice(0, 90)})`);
+      if (r.after === 'none' || r.after === 'normal' || !r.ring || r.ring === 'none') fail(`${route}: ${box} has no frame (${r.after}, ${(r.ring || '').slice(0, 60)})`);
+      if (r.ring.includes('rgb(255, 79, 163) 0px, rgb(255, 79, 163) 10px')) fail(`${route}: ${box} still has the candy-cane frame`);
+      for (const p of frameProblems(r, theme)) fail(`${route}: ${p}`);
+      if (cell) {
+        // the plate: a modeled picture behind each cell (tools/assets/slot-plates.py), its bevel in the picture, so no inset shadow is left on the cell
+        const [shadow, bg] = r.cell.split('|');
+        if (!bg.includes(`slotscenes/plate-${theme}.webp`)) fail(`${route}: ${cell} has no ${theme} plate (${bg.slice(0, 70)})`);
+        if (/inset/.test(shadow)) fail(`${route}: ${cell} still has an inset shadow over the plate (${shadow.slice(0, 70)})`);
+        if (page.hits[`/assets/slotscenes/plate-${theme}.webp`] !== 200) fail(`${route}: the plate picture came back ${page.hits[`/assets/slotscenes/plate-${theme}.webp`]}`);
+        // the lit plate (slot-plates.py --win): fetched with the page (a zero-size layer on the cell), and a cell that paid (`win-cell`) shows it, not the plain one
+        if (page.hits[`/assets/slotscenes/plate-${theme}-win.webp`] !== 200) fail(`${route}: the lit plate was not fetched with the page (${page.hits[`/assets/slotscenes/plate-${theme}-win.webp`]})`);
+        const lit = await page.evaluate((c) => {
+          const el = document.querySelector(c); if (!el) return 'no cell';
+          const was = el.classList.contains('win-cell'); el.classList.add('win-cell');
+          const bg = getComputedStyle(el).backgroundImage; if (!was) el.classList.remove('win-cell');
+          return bg;
+        }, cell);
+        if (!lit.includes(`slotscenes/plate-${theme}-win.webp`) || lit.includes(`slotscenes/plate-${theme}.webp`)) fail(`${route}: a cell that paid does not show the lit plate (${lit.slice(0, 90)})`);
+      }
+      if (page.hits[`/assets/slotscenes/frame-${theme}.webp`] !== 200) fail(`${route}: the frame picture came back ${page.hits[`/assets/slotscenes/frame-${theme}.webp`]}`);
+      if (r.fx === 'none') fail(`${route}: ${box} has no light effect`);
+      if (cell && (r.cell || '').includes('rgb(194, 48, 124)')) fail(`${route}: ${cell} still has the candy plum lip`);
+      prints[route] = [r.img, r.ring, r.fx, r.cell, r.pill, r.radius].join('##');
+    }
+    // a win: the game sets `win` on the status line after the reels, and the stage must answer with its glow (the adjacency is the contract)
+    const pulse = await page.evaluate(([b]) => {
+      const el = document.querySelector(b); const msg = el && el.nextElementSibling;
+      if (!msg || !msg.classList.contains('dice-message')) return 'the status line does not follow the reels';
+      const before = getComputedStyle(el).animationName;
+      msg.className = 'dice-message win';
+      const after = getComputedStyle(el).animationName;
+      return before === 'none' && after === 'sk-win' ? 'ok' : `animation ${before} -> ${after}`;
+    }, [box]);
+    if (pulse !== 'ok') fail(`${route}: the win pulse (${pulse})`);
+    if (page.hits[`/assets/slotscenes/${theme}-1000.webp`] !== 200) fail(`${route}: the scene picture came back ${page.hits[`/assets/slotscenes/${theme}-1000.webp`]}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+    const narrow = await open(route, 320, 700);
+    const sw = await narrow.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (sw > 0) fail(`${route}: scrolls sideways by ${sw}px at 320`);
+    await narrow.close();
+  }
+  {
+    // diversity: the nine base games all look different; a Boost looks like its base
+    const base = SMALL.filter(([route]) => !route.endsWith('boost')).map(([route]) => route);
+    const seen = {};
+    for (const route of base) { const k = prints[route]; if (!k) continue; if (seen[k]) fail(`${route} and ${seen[k]} have the same stage (diversity is the point)`); seen[k] = route; }
+    // each part on its own too: no two games share a backdrop, a frame, a light effect or a cell plate
+    for (const part of [0, 1, 2, 3]) {
+      const bag = {};
+      for (const route of base) { const v = (prints[route] || '').split('##')[part]; if (bag[v]) fail(`${route} and ${bag[v]} share the stage's ${['backdrop', 'frame', 'light effect', 'cell plate'][part]}`); bag[v] = route; }
+    }
+    if (prints.tripleboost !== prints.triple) fail('tripleboost does not look like triple');
+  }
+  ok(`slot stage: ${SMALL.length} routes checked (the 320 px width of each, a win, and that the nine differ)`);
+
+  // ---- the marquee chase and the frame control ----
+  {
+    const seenSources = async (page) => {
+      const seen = new Set();
+      for (let i = 0; i < 26; i++) {
+        seen.add(await page.evaluate(() => getComputedStyle(document.querySelector('.tr-reels'), '::after').borderImageSource.replace(/^url\("?|"?\)$/g, '').replace(/^.*\//, '')));
+        await page.waitForTimeout(100);
+      }
+      return [...seen];
+    };
+    const page = await open('triple');
+    const moving = await seenSources(page);
+    if (!(moving.includes('frame-vegas.webp') && moving.includes('frame-vegas-b.webp'))) fail(`triple: the bulbs do not chase (saw ${moving.join(', ')})`);
+    if (page.hits['/assets/slotscenes/frame-vegas-b.webp'] !== 200) fail(`triple: the second marquee picture came back ${page.hits['/assets/slotscenes/frame-vegas-b.webp']}`);
+    // control: with the stage sheet off, the frame check must see it
+    const bare = await page.evaluate(() => {
+      document.querySelector('link[rel="stylesheet"][href="css/slotskin.css"]').disabled = true;
+      const a = getComputedStyle(document.querySelector('.tr-reels'), '::after');
+      return { ring: a.borderImageSource, ringW: a.borderImageWidth, ringSlice: a.borderImageSlice, ringRepeat: a.borderImageRepeat, top: a.top, band: '' };
+    });
+    if (frameProblems(bare, 'vegas').length < 3) fail('control: the frame check does not notice that the stage sheet is off');
+    await page.close();
+    const still = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    await still.goto(`http://localhost:${port}/#/triple`);
+    await still.waitForTimeout(1800);
+    const quiet = await seenSources(still);
+    if (quiet.length !== 1 || quiet[0] !== 'frame-vegas.webp') fail(`triple, reduced motion: the frame moves (saw ${quiet.join(', ')})`);
+    await still.close();
+    ok(`marquee: the bulbs chase between two pictures (${moving.length} seen), stand still with reduced motion, and the control sees a bare stage`);
+  }
+
+  // ---- Cluster Pop's gems ----
+  {
+    const page = await open('clusterpop');
+    await page.locator('button.btn-primary').first().click();
+    await page.waitForTimeout(3200);
+    const cells = await page.evaluate(() => [...document.querySelectorAll('.cp-cell')].map((c) => {
+      const m = /\bc([0-4])\b/.exec(c.className);
+      const s = getComputedStyle(c);
+      return { n: m ? +m[1] : -1, bg: s.backgroundImage, color: s.color, glyph: c.textContent };
+    }).filter((c) => c.n >= 0));
+    if (cells.length < 5) fail(`clusterpop: only ${cells.length} gems after a deal`);
+    for (const c of cells) {
+      if (!c.bg.includes(`slotscenes/tile-forge-${c.n}.webp`)) fail(`clusterpop: gem c${c.n} is not on its tile (${c.bg.slice(0, 70)})`);
+      if (c.color !== 'rgba(0, 0, 0, 0)') fail(`clusterpop: gem c${c.n} still shows its glyph "${c.glyph}" (${c.color})`);
+      if (page.hits[`/assets/slotscenes/tile-forge-${c.n}.webp`] !== 200) fail(`clusterpop: tile ${c.n} came back ${page.hits[`/assets/slotscenes/tile-forge-${c.n}.webp`]}`);
+    }
+    if (page.errs.length) fail(`clusterpop: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`cluster pop: ${cells.length} gems on their forged tiles, glyphs hidden`);
+  }
+
+  // ---- symbols: each world draws the games' symbols in its own material (js/sym-skin.js, tools/assets/slot-syms.py) ----
+  const symProblems = (imgs, theme, hits) => {
+    const out = [];
+    if (imgs.length < 1) out.push('no symbol pictures after a spin');
+    for (const i of imgs) {
+      const want = `assets/slotscenes/sym-${theme}-${i.alt}.webp`;
+      if (i.src !== want) out.push(`${i.alt} is "${i.src}", expected ${want}`);
+      else if (!i.w) out.push(`${i.alt} did not load`);
+      else if (hits[`/${want}`] !== 200) out.push(`${i.alt} came back ${hits[`/${want}`]}`);
+    }
+    return out;
+  };
+  const readSyms = (page) => page.evaluate(() => [...document.querySelectorAll('.game img[alt]')].map((i) => ({ alt: i.getAttribute('alt'), src: i.getAttribute('src'), w: i.naturalWidth })));
+  // press Spin until the settled reels show a symbol: a spin can land on blank cells only (the pictures also come and go while the reels turn), and a click before
+  // the game is ready does nothing, so wait for each spin to settle, read, and spin again when nothing is drawn
+  const spinForSymbols = async (page) => {
+    let imgs = [];
+    for (let k = 0; k < 10 && !imgs.length; k++) {
+      await page.locator('.game button.btn-primary').first().click({ timeout: 4000 }).catch(() => {});
+      await page.waitForTimeout(2600);
+      imgs = await readSyms(page);
+    }
+    return imgs;
+  };
+  for (const [route, , , theme] of SMALL.filter((r) => r[3] !== 'forge')) {
+    const page = await open(route);
+    const imgs = await spinForSymbols(page);
+    for (const p of symProblems(imgs, theme, page.hits)) fail(`${route}: symbols: ${p}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`${route}: ${imgs.length} symbols drawn in the ${theme} world`);
+  }
+  {
+    // the roll: a symbol drawn in a reel cell drops in (sk-land), and not with reduced motion
+    for (const [reduced, want] of [[false, 'sk-land'], [true, 'none']]) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+      const page = await ctx.newPage();
+      await page.goto(`http://localhost:${port}/#/triple`);
+      await page.waitForTimeout(1800);
+      const imgs = await spinForSymbols(page);
+      const anim = await page.evaluate(() => { const i = document.querySelector('.game img[alt]'); return i ? getComputedStyle(i).animationName : 'no picture'; });
+      if (!imgs.length || anim !== want) fail(`triple${reduced ? ' (reduced motion)' : ''}: a symbol's animation is "${anim}", expected "${want}"`);
+      else ok(`triple${reduced ? ' (reduced motion)' : ''}: a symbol drops in with ${want}`);
+      // the title sign's glint: a pseudo-element animation, off with reduced motion
+      const glint = await page.evaluate(() => { const g = document.querySelector('.game .sk-sign'); return g ? getComputedStyle(g, '::after').animationName : 'no sign'; });
+      const wantGlint = reduced ? 'none' : 'sk-sign-glint';
+      if (glint !== wantGlint) fail(`triple${reduced ? ' (reduced motion)' : ''}: the sign's glint is "${glint}", expected "${wantGlint}"`);
+      else ok(`triple${reduced ? ' (reduced motion)' : ''}: the sign's glint is ${wantGlint}`);
+      await ctx.close();
+    }
+  }
+  {
+    // control: with the swap script blocked the symbols stay flat, and the same check must say so
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await ctx.route('**/js/sym-skin.js', (r) => r.abort());
+    const page = await ctx.newPage();
+    page.hits = {};
+    page.on('response', (r) => { page.hits[r.url().replace(/^https?:\/\/[^/]+/, '')] = r.status(); });
+    await page.goto(`http://localhost:${port}/#/triple`);
+    await page.waitForTimeout(1500);
+    const bad = symProblems(await spinForSymbols(page), 'vegas', page.hits);
+    if (bad.length < 1) fail('control: the symbols check found no problem with the swap blocked');
+    else ok(`control: ${bad.length} symbol problems seen with the swap blocked`);
+    await ctx.close();
+  }
+
+  // ---- signs: each world hangs its modeled title sign above the reels (js/sym-skin.js, tools/assets/slot-signs.py) ----
+  const signProblems = (r, route, theme, hits) => {
+    const out = [];
+    if (r.count !== 1) return [`${r.count} signs, expected 1`];
+    const want = `assets/slotscenes/sign-${theme}.webp`;
+    if (r.src !== want) out.push(`the sign is "${r.src}", expected ${want}`);
+    if (!r.next) out.push('the sign is not just above the reels');
+    if (hits[`/${want}`] !== 200) out.push(`the sign came back ${hits[`/${want}`]}`);
+    if (r.hidden !== 'true' || r.tag !== 'DIV') out.push('the sign is not decorative (an aria-hidden box)');
+    const wantTag = /boost$/.test(route) ? 1 : 0;
+    if (r.tag2 !== wantTag) out.push(`${r.tag2} BOOST plaques, expected ${wantTag}`);
+    if (r.width < 180 || r.width > 364) out.push(`the sign is ${r.width} px wide`); // 240 px on a phone, up to 360 on a wide screen
+    return out;
+  };
+  const readSign = (page, sel) => page.evaluate((box) => {
+    const all = [...document.querySelectorAll('.game .sk-sign')];
+    const i = all[0];
+    const m = i && /url\("?(?:https?:\/\/[^/]+\/)?([^")]+)"?\)/.exec(getComputedStyle(i).backgroundImage);
+    return { count: all.length, src: m && m[1], next: !!(i && i.nextElementSibling && i.nextElementSibling.matches(box)), tag: i && i.tagName,
+      hidden: i && i.getAttribute('aria-hidden'), width: i ? Math.round(i.getBoundingClientRect().width) : 0, tag2: i ? i.querySelectorAll('.sk-boost').length : 0 };
+  }, sel);
+  for (const [route, sel, , theme] of SMALL) {
+    const page = await open(route);
+    await page.waitForTimeout(1200);
+    for (const p of signProblems(await readSign(page, sel), route, theme, page.hits)) fail(`${route}: sign: ${p}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`${route}: the ${theme} sign hangs above the reels`);
+  }
+  {
+    // control: with the script blocked there is no sign, and the same check must say so
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await ctx.route('**/js/sym-skin.js', (r) => r.abort());
+    const page = await ctx.newPage();
+    page.hits = {};
+    await page.goto(`http://localhost:${port}/#/triple`);
+    await page.waitForTimeout(1500);
+    const bad = signProblems(await readSign(page, '.tr-reels'), 'triple', 'vegas', page.hits);
+    if (bad.length < 1) fail('control: the sign check found no problem with the script blocked');
+    else ok('control: no sign with the script blocked, as the check says');
+    await ctx.close();
+  }
+
+  // ---- the lobby: each small slot's card wears its world's own cover (js/slot-covers.js, tools/assets/slot-covers.py) ----
+  {
+    const WORLD_OF = { triple: 'vegas', tripleboost: 'vegas', nudge: 'neon', nudgeboost: 'neon', wildtriple: 'royal', wildtripleboost: 'royal', bellbonus: 'saloon', bellbonusboost: 'saloon',
+      stardouble: 'cosmos', stardoubleboost: 'cosmos', tworeel: 'deepsea', tworeelboost: 'deepsea', lucky5: 'emerald', lucky5boost: 'emerald', cherryscatter: 'blossom',
+      cherryscatterboost: 'blossom', clusterpop: 'forge', clusterpopboost: 'forge' };
+    const page = await open('', 1280, 900);
+    const seen = new Set();
+    let drawn = 0;
+    for (const [id, world] of Object.entries(WORLD_OF)) {
+      // the shelves draw a card's picture when it scrolls near, so bring the card into view first
+      const card = page.locator(`a[href="#/${id}"]`).first();
+      if (!(await card.count())) { fail(`lobby: ${id} has no card`); continue; }
+      await card.scrollIntoViewIfNeeded();
+      await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"]`); const m = a && a.querySelector('.art-world img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {}); // the first card with this link is the one measured below (a shelf card comes before the tile)
+      const r = await card.evaluate((a) => { const i = a.querySelector('.art-world img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
+      if (!r || r.src !== `assets/slotscenes/cover-${world}.webp`) fail(`lobby: ${id} shows ${r && r.src}, expected cover-${world}.webp`);
+      else if (!r.w) fail(`lobby: ${id}'s cover did not load`);
+      else { drawn++; seen.add(r.src); }
+      if (/boost$/.test(id) && r && !r.cls.includes('art-boost')) fail(`lobby: ${id} is a Boost and its art lacks art-boost`);
+    }
+    if (seen.size !== 9) fail(`lobby: ${seen.size} different covers across the nine worlds, expected 9`);
+    const other = await page.evaluate(() => ({ gdf: !!document.querySelector('a[href="#/gumdropfalls"] .art-gumdropfalls'), crash: document.querySelector('a[href="#/crash"] .art') }));
+    if (!other.gdf) fail('lobby: Gumdrop Falls lost its own card art');
+    if (!other.crash || /art-world|art-dice-cover/.test(other.crash.className)) fail('lobby: Crash should keep its own card art');
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`lobby: ${drawn} small-slot cards wear their world's cover (${seen.size} different)`);
+  }
+  // ---- the lobby: each dice game's card shows its rendered cover (js/slot-covers.js, tools/assets/dice-covers.py) ----
+  {
+    const page = await open('', 1280, 900);
+    const DICE = await page.evaluate(async () => (await import('/js/slot-covers.js')).DICE_COVERS); // every dice cover the lobby lists, not a copy of the list
+    const seen = new Set();
+    let n = 0;
+    const ids = await page.evaluate((base) => base.flatMap((b) => [b, b + 'boost']).filter((i) => document.querySelector(`a[href="#/${i}"]`)), DICE);
+    for (const id of ids) {
+      const base = id.replace(/boost$/, '');
+      const card = page.locator(`a[href="#/${id}"]`).first();
+      await card.scrollIntoViewIfNeeded();
+      await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"]`); const m = a && a.querySelector('.art-dice-cover img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {}); // the first card with this link is the one measured below (a shelf card comes before the tile)
+      const r = await card.evaluate((a) => { const i = a.querySelector('.art-dice-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
+      if (!r || r.src !== `assets/dice/cover-${base}.webp`) fail(`lobby: ${id} shows ${r && r.src}, expected cover-${base}.webp`);
+      else if (!r.w) fail(`lobby: ${id}'s dice cover did not load`);
+      else { n++; seen.add(r.src); }
+      if (/boost$/.test(id) && r && !r.cls.includes('art-boost')) fail(`lobby: ${id} is a Boost and its art lacks art-boost`);
+    }
+    if (seen.size !== DICE.length) fail(`lobby: ${seen.size} different dice covers, expected ${DICE.length}`);
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`lobby: ${n} dice cards (${seen.size} games and their Boosts) show a rendered cover`);
+  }
+  // ---- the lobby: each coin game's card shows its rendered cover (js/slot-covers.js, tools/assets/coin-covers.py) ----
+  {
+    const page = await open('', 1280, 900);
+    const COINS = await page.evaluate(async () => (await import('/js/slot-covers.js')).COIN_COVERS);
+    const seen = new Set();
+    let n = 0;
+    for (const base of COINS) {
+      for (const id of [base, base + 'boost']) {
+        const card = page.locator(`a[href="#/${id}"]`).first();
+        if (!(await card.count())) { if (id === base) fail(`lobby: ${id} has no card`); continue; } // a game with no Boost has no second card
+        await card.scrollIntoViewIfNeeded();
+        await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"]`); const m = a && a.querySelector('.art-coin-cover img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {});
+        const r = await card.evaluate((a) => { const i = a.querySelector('.art-coin-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
+        if (!r || r.src !== `assets/coins/cover-${base}.webp`) fail(`lobby: ${id} shows ${r && r.src}, expected assets/coins/cover-${base}.webp`);
+        else if (!r.w) fail(`lobby: ${id}'s coin cover did not load`);
+        else { n++; seen.add(r.src); }
+        if (/boost$/.test(id) && r && !r.cls.includes('art-boost')) fail(`lobby: ${id} is a Boost and its art lacks art-boost`);
+      }
+    }
+    if (seen.size !== COINS.length) fail(`lobby: ${seen.size} different coin covers, expected ${COINS.length}`);
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`lobby: ${n} coin cards (${seen.size} games and their Boosts) show a rendered cover`);
+  }
+  // ---- the lobby: the table and card games show the game in play (js/slot-covers.js, tools/assets/blackjack-cover.cjs, tools/assets/table-covers.cjs) ----
+  {
+    const SINS = ['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust']; // the seven sin machines have no Boosts
+    const page = await open('', 1280, 900);
+    const TABLE = await page.evaluate(async () => (await import('/js/slot-covers.js')).TABLE_COVERS); // every table, card and puzzle cover the lobby lists
+    let n = 0;
+    for (const [base, want] of Object.entries(TABLE)) {
+      for (const id of SINS.includes(base) ? [base] : [base, base + 'boost']) {
+        const card = page.locator(`a[href="#/${id}"]`).first();
+        if (!(await card.count())) { if (id === base) fail(`lobby: ${id} has no card`); continue; } // a game with no Boost has no second card
+        await card.scrollIntoViewIfNeeded();
+        await page.waitForFunction((i) => { const a = document.querySelector(`a[href="#/${i}"]`); const m = a && a.querySelector('.art-table-cover img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {}); // the first card with this link is the one measured below (a shelf card comes before the tile)
+        const r = await card.evaluate((a) => { const i = a.querySelector('.art-table-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
+        if (!r || r.src !== want) fail(`lobby: ${id} shows ${r && r.src}, expected ${want}`);
+        else if (!r.w) fail(`lobby: ${id}'s cover did not load`);
+        else if (/boost$/.test(id) && !r.cls.includes('art-boost')) fail(`lobby: ${id} is a Boost and its art lacks art-boost`);
+        else n++;
+      }
+    }
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+    ok(`lobby: ${n} table and card cards show their game in play`);
+  }
+
+  // ---- win screen ----
+  async function banner(page) {
+    return page.evaluate(async () => {
+      const m = await import('/js/fx.js');
+      m.winBanner('BIG WIN', 12500);
+      await new Promise((r) => setTimeout(r, 400));
+      const amt = document.querySelector('.bw-amount');
+      const inner = document.querySelector('.bw-inner');
+      const title = document.querySelector('.bw-title');
+      if (!amt || !inner || !title) return null;
+      const s = getComputedStyle(amt);
+      const bw = document.querySelector('.bw');
+      return {
+        theme: getComputedStyle(document.body).getPropertyValue('--w-theme').trim(),
+        radius: parseFloat(s.borderTopLeftRadius), img: s.backgroundImage,
+        orn: getComputedStyle(inner, '::after').backgroundImage, ornContent: getComputedStyle(inner, '::after').content,
+        word: getComputedStyle(title).backgroundImage, screen: getComputedStyle(bw).backgroundImage, font: getComputedStyle(title).fontFamily,
+      };
+    });
+  }
+  const worlds = {};
+  for (const [route, theme] of WIN_SCREEN) {
+    const page = await open(route);
+    const loaded = await sheets(page);
+    if (!loaded.includes('slotwin')) fail(`${route}: css/slotwin.css was not loaded`);
+    const b = await banner(page);
+    if (!b) fail(`${route}: the win banner did not open`);
+    else {
+      if (b.theme !== theme) fail(`${route}: the win screen wears "${b.theme}", expected "${theme}"`);
+      if (!(b.radius > 0 && b.img.includes('linear-gradient'))) fail(`${route}: the win amount is not on a plaque (radius ${b.radius}, ${b.img.slice(0, 50)})`);
+      if (b.ornContent === 'none' || b.ornContent === 'normal' || !b.orn.includes(`slotscenes/orn-${theme}-660.webp`)) fail(`${route}: the win screen has no rendered ornaments (${b.ornContent}, ${b.orn.slice(0, 80)})`);
+      if (page.hits[`/assets/slotscenes/orn-${theme}-660.webp`] !== 200) fail(`${route}: the ornament picture came back ${page.hits[`/assets/slotscenes/orn-${theme}-660.webp`]}`);
+      if (b.orn.includes('goldstar') || b.word.includes('255, 79, 163')) fail(`${route}: the win screen is still the candy one`);
+      if (SCENE_WORLDS.includes(theme) && !b.screen.includes(`slotscenes/${theme}-1000.webp`)) fail(`${route}: the win screen does not carry the game's scene (${b.screen.slice(0, 90)})`);
+      worlds[theme] = [b.word, b.orn, b.screen, b.img].join('##');
+    }
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  {
+    const names = Object.keys(worlds);
+    for (const part of [0, 1, 2, 3]) {
+      const bag = {};
+      for (const n of names) { const v = worlds[n].split('##')[part]; if (bag[v]) fail(`the ${n} and ${bag[v]} win screens share a ${['word', 'ornament', 'screen', 'plaque'][part]}`); bag[v] = n; }
+    }
+    if (names.length !== 12) fail(`expected twelve win-screen worlds, measured ${names.length}`);
+  }
+  ok(`win screen: ${WIN_SCREEN.length} slot routes checked, ${Object.keys(worlds).length} worlds, all different`);
+
+  // ---- roulette ----
+  async function wheel() {
+    // Lucky Wheel: walnut stage, brass pointer, walnut pay table (css/wheelstage.css). The old triangle sat 9 to 11 px left of the hub: keep it centered.
+    for (const w of [320, 390, 1280]) {
+      const page = await open('wheel', w, w > 600 ? 900 : 780);
+      const loaded = await sheets(page);
+      if (!loaded.includes('wheelstage')) fail(`wheel at ${w}: css/wheelstage.css was not loaded (${loaded.join(',') || 'none'})`);
+      const r = await page.evaluate(() => {
+        const q = (s) => document.querySelector(s);
+        const scr = q('.wheel-screen'), stage = q('.wheel-stage'), ptr = q('.wheel-pointer'), pan = q('.dice-panel'), td = q('.wheel-table td');
+        if (!scr || !stage || !ptr || !pan || !td) return null;
+        const sb = stage.getBoundingClientRect(), pb = ptr.getBoundingClientRect();
+        const ss = getComputedStyle(scr), ps = getComputedStyle(ptr), ds = getComputedStyle(pan), ts = getComputedStyle(td);
+        return {
+          screen: ss.backgroundImage, frame: ss.boxShadow, pointer: ps.backgroundImage, panel: ds.backgroundImage, line: ts.borderBottomColor,
+          off: (pb.left + pb.width / 2) - (sb.left + sb.width / 2), tipDepth: pb.bottom - sb.top, w: pb.width, h: pb.height,
+          halo: getComputedStyle(stage, '::before').backgroundImage, over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      if (!r) { fail(`wheel at ${w}: no .wheel-screen, .wheel-stage, .wheel-pointer, .dice-panel or table cell on the page`); await page.close(); continue; }
+      if (!r.screen.includes('roulette/stage.webp')) fail(`wheel at ${w}: the stage does not paint the walnut (${r.screen.slice(0, 80)})`);
+      if (!r.frame.includes('rgba(255, 214, 120')) fail(`wheel at ${w}: the stage has no brass frame (${r.frame.slice(0, 80)})`);
+      if (!r.panel.includes('roulette/stage.webp')) fail(`wheel at ${w}: the pay table's panel is not walnut (${r.panel.slice(0, 80)})`);
+      if (!r.line.includes('217, 178, 90')) fail(`wheel at ${w}: the pay table's row lines are not brass (${r.line})`);
+      if (!r.pointer.includes('wheel/pointer.webp')) fail(`wheel at ${w}: the pointer is not the modeled one (${r.pointer.slice(0, 70)})`);
+      if (Math.abs(r.off) > 1) fail(`wheel at ${w}: the pointer is ${r.off.toFixed(1)} px off the hub's center line`);
+      if (r.tipDepth < 24 || r.tipDepth > 40) fail(`wheel at ${w}: the pointer's tip rests ${r.tipDepth.toFixed(1)} px into the stage, not on the rim (24 to 40)`);
+      if (r.w < 24 || r.h < 36) fail(`wheel at ${w}: the pointer is ${r.w} by ${r.h} px, too small to see`);
+      if (!r.halo.includes('radial-gradient')) fail(`wheel at ${w}: no halo around the rim (${r.halo.slice(0, 60)})`);
+      if (r.over > 0) fail(`wheel at ${w} scrolls sideways by ${r.over} px`);
+      if (page.hits['/assets/wheel/pointer.webp'] !== 200) fail(`wheel at ${w}: assets/wheel/pointer.webp came back ${page.hits['/assets/wheel/pointer.webp']}`);
+      if (page.errs.length) fail(`wheel at ${w}: page error ${page.errs[0]}`);
+      await page.close();
+    }
+    for (const route of ['dice', 'roulette']) {
+      const page = await open(route);
+      if ((await sheets(page)).includes('wheelstage')) fail(`${route} loaded css/wheelstage.css: only Lucky Wheel should pay for it`);
+      await page.close();
+    }
+    ok('wheel: the walnut stage, the centered brass pointer, the halo and the walnut pay table on Lucky Wheel');
+  }
+
+  async function keno() {
+    // Keno's numbers are glossy lottery balls (css/kenoballs.css): one sheet, four frames, one per state.
+    const FRAME = { plain: '0px', pick: '33.3333%', hit: '66.6667%', miss: '100%' };
+    const lum = (rgb) => { const [r, g, b] = rgb.match(/\d+/g).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    for (const route of ['keno', 'kenoboost']) {
+      const page = await open(route, 390, 844);
+      const loaded = await sheets(page);
+      if (!loaded.includes('kenoballs')) fail(`${route}: css/kenoballs.css was not loaded (${loaded.join(',') || 'none'})`);
+      const r = await page.evaluate(() => {
+        const cell = document.querySelector('.kn-cell');
+        if (!cell) return null;
+        // a cell's background transitions and a hit pops: read the settled look and the layout width, not a frame of either
+        const quiet = document.createElement('style');
+        quiet.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+        document.head.appendChild(quiet);
+        const states = { plain: 'kn-cell', pick: 'kn-cell pick', hit: 'kn-cell pick drawn hit', miss: 'kn-cell drawn miss' };
+        const out = { cells: document.querySelectorAll('.kn-cell').length, size: cell.offsetWidth, states: {} };
+        for (const [k, cls] of Object.entries(states)) {
+          cell.className = cls;
+          const cs = getComputedStyle(cell);
+          out.states[k] = { pos: cs.backgroundPositionX + ' ' + cs.backgroundPositionY, size: cs.backgroundSize, img: cs.backgroundImage, radius: cs.borderRadius, color: cs.color, w: cell.offsetWidth };
+        }
+        cell.className = 'kn-cell';
+        const ball = document.createElement('span');
+        ball.className = 'kn-ball hit';
+        ball.textContent = '7';
+        cell.parentNode.appendChild(ball);
+        const bs = getComputedStyle(ball);
+        out.ball = { pos: bs.backgroundPositionX, img: bs.backgroundImage, color: bs.color };
+        ball.remove();
+        return out;
+      });
+      if (!r) { fail(`${route}: no .kn-cell on the page`); await page.close(); continue; }
+      if (r.cells !== 80) fail(`${route}: ${r.cells} cells, not 80`);
+      for (const [k, v] of Object.entries(r.states)) {
+        if (!v.img.includes('keno/balls.webp')) fail(`${route}: a ${k} cell does not paint the ball sheet (${v.img.slice(0, 70)})`);
+        if (v.pos.split(' ')[0] !== FRAME[k]) fail(`${route}: a ${k} cell shows frame ${v.pos}, not ${FRAME[k]}`);
+        if (v.radius !== '50%') fail(`${route}: a ${k} cell is not round (${v.radius})`);
+        if (lum(v.color) > 0.12) fail(`${route}: a ${k} cell's numeral ${v.color} is too light for the white disc`);
+        if (Math.abs(v.w - r.size) > 0.5) fail(`${route}: a ${k} cell is ${v.w}px wide, not ${r.size}px (the skin must not resize the grid)`);
+      }
+      if (!r.ball.img.includes('keno/balls.webp') || r.ball.pos !== '66.6667%') fail(`${route}: a drawn ball in the row under the board is not the emerald ball (${r.ball.pos})`);
+      if (page.hits['/assets/keno/balls.webp'] !== 200) fail(`${route}: assets/keno/balls.webp came back ${page.hits['/assets/keno/balls.webp']}`);
+      if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+      await page.close();
+    }
+    for (const w of [320, 390]) {
+      const page = await open('keno', w, 780);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (over > 0) fail(`keno at ${w} px scrolls sideways by ${over} px`);
+      await page.close();
+    }
+    const dice = await open('dice');
+    if ((await sheets(dice)).includes('kenoballs')) fail('dice loaded css/kenoballs.css: only Keno should pay for it');
+    await dice.close();
+    ok('keno: the lottery-ball sheet, its four state frames, dark numerals and unchanged cell size on Keno and its Boost');
+  }
+
+  async function roulette() {
+    for (const route of ['roulette', 'rouletteboost']) {
+      const page = await open(route);
+      const loaded = await sheets(page);
+      if (!loaded.includes('roulettestage')) fail(`${route}: css/roulettestage.css was not loaded (${loaded.join(',') || 'none'})`);
+      const r = await page.evaluate(() => {
+        const top = document.querySelector('.rl-top');
+        const w = document.querySelector('.wheel-wrap');
+        if (!top || !w) return null;
+        const ts = getComputedStyle(top);
+        const pool = getComputedStyle(w, '::before');
+        const puck = document.querySelector('.rl-result');
+        const idle = getComputedStyle(puck).backgroundImage;
+        const colors = {};
+        for (const c of ['red', 'black', 'green']) {
+          puck.className = 'rl-result ' + c;
+          const cs = getComputedStyle(puck);
+          colors[c] = [cs.backgroundColor, cs.backgroundImage];
+        }
+        puck.className = 'rl-result';
+        const grid = document.querySelector('.rt-grid');
+        const gs = grid && getComputedStyle(grid);
+        return { grid: gs ? [gs.backgroundImage, gs.borderTopWidth, gs.boxShadow] : null, img: ts.backgroundImage, shadow: ts.boxShadow, is3d: w.classList.contains('is3d'), poolDisplay: pool.display, poolShadow: pool.boxShadow, poolImg: pool.backgroundImage, idle, colors };
+      });
+      if (!r) { fail(`${route}: no .rl-top or .wheel-wrap on the page`); await page.close(); continue; }
+      if (!r.grid) fail(`${route}: no .rt-grid (the betting board) on the page`);
+      else {
+        if (!r.grid[0].includes('roulette/bowl.webp') || !r.grid[0].includes('felt-fibers.webp')) fail(`${route}: the betting board does not paint the walnut rail and the woven felt (${r.grid[0].slice(0, 90)})`);
+        if (!r.grid[2].includes('rgba(255, 214, 120')) fail(`${route}: the betting board has no brass piping (${r.grid[2].slice(0, 80)})`);
+        if (r.grid[1] !== '8px') fail(`${route}: the board's rail is ${r.grid[1]} wide, not the 8 px app.css gives it (the skin must not move it)`);
+      }
+      if (!r.img.includes('roulette/stage.webp')) fail(`${route}: the stage does not paint the walnut (${r.img.slice(0, 90)})`);
+      if (!r.shadow.includes('rgba(255, 214, 120')) fail(`${route}: the stage has no brass frame (${r.shadow.slice(0, 80)})`);
+      if (page.hits['/assets/roulette/stage.webp'] !== 200) fail(`${route}: assets/roulette/stage.webp came back ${page.hits['/assets/roulette/stage.webp']}`);
+      if (r.is3d) {
+        if (r.poolDisplay !== 'block' || !r.poolImg.includes('closest-side')) fail(`${route}: no pool of light under the wheel (${r.poolDisplay}, ${r.poolImg.slice(0, 60)})`);
+        if (r.poolShadow !== 'none') fail(`${route}: the pool still throws the old ring's shadow (${r.poolShadow.slice(0, 60)})`);
+        if (page.hits['/assets/roulette/bowl.webp'] !== 200) fail(`${route}: assets/roulette/bowl.webp came back ${page.hits['/assets/roulette/bowl.webp']}`);
+      } else ok(`${route}: no WebGL here, so the wheel's own checks were skipped`);
+      if (!r.idle.includes('radial-gradient')) fail(`${route}: the idle result puck is not walnut (${r.idle.slice(0, 60)})`);
+      const want = { red: 'rgb(193, 32, 47)', black: 'rgb(20, 18, 28)', green: 'rgb(14, 138, 74)' };
+      for (const c of Object.keys(want)) if (r.colors[c][0] !== want[c] || r.colors[c][1] !== 'none') fail(`${route}: a ${c} puck lost its color (${r.colors[c].join(' / ').slice(0, 90)})`);
+      if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+      await page.close();
+    }
+    // the pool of light is wider than the stage: on a phone it must be clipped, or the page scrolls sideways
+    for (const w of [320, 390]) {
+      const page = await open('roulette', w, 780);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (over > 0) fail(`roulette at ${w} px scrolls sideways by ${over} px`);
+      await page.close();
+    }
+    ok('roulette: the walnut stage, the pool of light, the bowl grain and the puck colors on Roulette and its Boost');
+
+  }
+  await roulette();
+  await keno();
+  await wheel();
+
+  // ---- negative ----
+  {
+    const page = await open('dice');
+    const loaded = await sheets(page);
+    if (loaded.includes('roulettestage')) fail('dice loaded the roulette sheet');
+    if (loaded.includes('slotskin') || loaded.includes('slotwin')) fail(`dice loaded a slot sheet (${loaded.join(',')})`);
+    const b = await banner(page);
+    if (!b || b.radius >= 50 || b.img.includes('linear-gradient')) fail(`dice: the win banner changed (${JSON.stringify(b)})`);
+    await page.close();
+    for (const route of ['plinko', 'gumdropfalls']) {
+      const p = await open(route);
+      const l = await sheets(p);
+      const wrong = route === 'plinko' ? l : l.filter((n) => n !== 'feltskin');
+      if (wrong.length) fail(`${route} loaded ${wrong.join(',')}`);
+      await p.close();
+    }
+    ok('negative: dice, plinko and gumdropfalls load only what they should');
+  }
+
+  await browser.close();
+  server.close();
+  console.log(failures.length ? `\nFAILED: ${failures.length}` : '\nstage-skin: ok');
+  process.exit(failures.length ? 1 : 0);
+});

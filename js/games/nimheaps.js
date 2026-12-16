@@ -9,6 +9,9 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { HEAPS, MAX_STICKS, POSITIONS, BAND_LABELS, COUNTS, PAYS, WILD_PAYS, nimSum, bestMove, returnFor } from './nimheaps-math.js';
+import { needStyle } from '../style-on-demand.js';
+
+await needStyle('css/nimheaps.css'); // this game's sheet loads with the game, not with every page
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });

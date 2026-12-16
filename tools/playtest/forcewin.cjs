@@ -76,9 +76,8 @@ const DRIVE = {
     await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Spin')?.click());
   },
   plinko: async (page) => {
-    await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());
-    await page.waitForTimeout(150);
-    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Drop')?.click());
+    // the bet amount starts at 5 tokens; Bet drops a ball (the button was Drop, with chips, before 2026-12-14)
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => ['Bet', 'Drop'].includes(b.textContent.trim()))?.click());
   },
   scratch: async (page) => {
     await page.evaluate(() => document.querySelector('button[aria-label^="Add"]')?.click());

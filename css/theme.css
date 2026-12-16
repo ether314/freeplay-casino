@@ -1,0 +1,389 @@
+/* ======================================================================================================================
+   The light theme (owner's decision, 2026-12-13): a bright white and gold site, playful, with a violet accent.
+   This file loads last. It turns the page, the lobby, the header, the dialogs and the shared controls light.
+   A game's own table, reels or board keeps its dark art: js/theme.js marks those parts with data-isle, and inside a
+   marked part the old dark tokens apply again, so nothing a game drew changes.
+   A rule that restyles a shared control ends in :not(:where([data-isle] *)), so it stops at an island's edge.
+   ====================================================================================================================== */
+@font-face { font-family: 'Nunito'; src: url('../assets/fonts/nunito-var.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; }
+/* Lilita One has one weight. This face answers a request for any weight, so a heading that asks for 700 is not smeared by a synthetic bold. */
+@font-face { font-family: 'Lilita One'; src: url('../assets/fonts/lilita-one.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* ---- 1. Tokens ------------------------------------------------------------------------------------------------------- */
+:root {
+  --ink: #2a1650;
+  --ink2: #5d4f80;
+  --accent: #6a35ff;
+  --accent-ink: #5226d9;
+  --sun: #ffc928;
+  --sun-deep: #f59a00;
+  --amber: #9a6200;
+  --candy: #e6327f;
+  --sky: #1aa7ec;
+  --mint: #12b886;
+  --ui: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fun: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --card-line: rgba(90, 60, 170, 0.16);
+  --card-shadow: 0 2px 0 rgba(90, 60, 170, 0.08), 0 10px 26px rgba(60, 30, 120, 0.1);
+  --kit-line: rgba(90, 60, 170, 0.3);
+  --kit-tint: #f3eeff;
+  --isle-bg: #1d1126;
+
+  /* the old names, with light values: text that takes its colour from a token turns dark on the white page */
+  --bg0: #ffffff;
+  --bg1: #fffaf0;
+  --bg2: #fff1d0;
+  --panel: rgba(106, 53, 255, 0.05);
+  --line: rgba(90, 60, 170, 0.26);
+  --text: #2a1650;
+  --muted: #5d4f80;
+  --gold: #9a6200;
+  --gold2: #5226d9;
+  --gold3: #8c5b14;
+  --violet: #6a35ff;
+  --pink: #e6327f;
+  --green: #087a4b;
+  --red: #c81e3a;
+  --display: var(--fun);
+  --serif: var(--ui);
+  --gold-text: linear-gradient(180deg, #c98500 0%, #8a5200 100%);
+  --brass: linear-gradient(180deg, #ffe680 0%, #ffcf3a 46%, #ffb400 54%, #ffca3e 100%);
+}
+/* An island: the dark tokens of css/app.css again, at zero specificity, so every rule a game wrote still wins. */
+:where([data-isle]) {
+  --bg0: #070408;
+  --bg1: #150b0f;
+  --bg2: #26131a;
+  --panel: rgba(255, 240, 220, 0.05);
+  --line: rgba(218, 178, 98, 0.28);
+  --text: #fffaf2;
+  --muted: #d9cfbf;
+  --gold: #e3b45e;
+  --gold2: #f8df9c;
+  --gold3: #8c5b14;
+  --violet: #7a1d2e;
+  --pink: #b8324a;
+  --green: #2fc98a;
+  --red: #ff5d6c;
+  --display: 'Cinzel', 'Trajan Pro', 'Times New Roman', Georgia, serif;
+  --serif: 'EB Garamond', Garamond, Georgia, serif;
+  --gold-text: linear-gradient(180deg, #fff8e2 0%, #f6dc8e 34%, #cf9a3a 54%, #f4d686 70%, #a06d1c 100%);
+  --brass: linear-gradient(180deg, #fbe9b0 0%, #e8b865 45%, #b98431 55%, #eac47a 100%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+/* a bare part has no background when it is marked (some say so outright: Blackjack's felt under its 3D table), so the backing is forced;
+   js/theme.js reads the part again whenever its class changes, and a part that gains a background stops being bare */
+[data-isle='bare'] { background-color: var(--isle-bg) !important; }
+/* the backing reaches 10 px past each side, and 4 px up and down (a label's letters stand a little above its box): a 10 px ring all round ran over the result line under a stage (2026-12-13).
+   Two bare parts in a row are joined by a strip under the first, so they read as one card. */
+:where([data-isle='bare']) { border-radius: 14px; box-shadow: 0 0 0 4px var(--isle-bg), -10px 0 0 var(--isle-bg), 10px 0 0 var(--isle-bg); }
+:where([data-isle='bare']:has(+ [data-isle='bare'])) { box-shadow: 0 0 0 4px var(--isle-bg), -10px 0 0 var(--isle-bg), 10px 0 0 var(--isle-bg), 0 16px 0 var(--isle-bg), -10px 16px 0 var(--isle-bg), 10px 16px 0 var(--isle-bg); }
+[data-isle='bare']:empty { background-color: transparent !important; box-shadow: none; }
+/* A strip whose dark backing is the control's own size (a row of risk buttons, a row of picks, a bare pair of buttons) reaches 4 px past it, and the gold focus ring
+   is drawn 2 to 5 px out, so the ring's outer edge lay on the cream page, 1.3:1 (tools/ui/focus-contrast.cjs measured 437 such controls on 190 routes). While a control
+   in the strip has keyboard focus the backing reaches 9 px, so the whole ring is over the dark. Paint only: nothing moves, and a mouse or a touch never sees it. */
+[data-isle='bare']:has(:focus-visible) { box-shadow: 0 0 0 9px var(--isle-bg), -10px 0 0 var(--isle-bg), 10px 0 0 var(--isle-bg); }
+[data-isle='bare']:has(:focus-visible):has(+ [data-isle='bare']) { box-shadow: 0 0 0 9px var(--isle-bg), -10px 0 0 var(--isle-bg), 10px 0 0 var(--isle-bg), 0 16px 0 var(--isle-bg), -10px 16px 0 var(--isle-bg), 10px 16px 0 var(--isle-bg); }
+:where([data-isle='glass']) { -webkit-backdrop-filter: brightness(0.1) saturate(1.2); backdrop-filter: brightness(0.1) saturate(1.2); }
+
+/* ---- 2. The page ----------------------------------------------------------------------------------------------------- */
+html { color-scheme: light; background: #fffdf7; }
+body {
+  font-family: var(--ui);
+  color: var(--text);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='4' opacity='.55'%3E%3Ccircle cx='40' cy='60' r='6' fill='%23ffd86b' stroke='none'/%3E%3Crect x='300' y='40' width='14' height='6' rx='3' fill='%23ffa9cf' stroke='none' transform='rotate(30 307 43)'/%3E%3Cpath d='M180 110q8-10 16 0t16 0' stroke='%23c9b8ff'/%3E%3Ccircle cx='360' cy='200' r='5' fill='%239bdff7' stroke='none'/%3E%3Cpath d='M90 250l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23ffd86b' stroke='none'/%3E%3Crect x='230' y='300' width='14' height='6' rx='3' fill='%23a5e8cd' stroke='none' transform='rotate(-25 237 303)'/%3E%3Cpath d='M330 360q8-10 16 0t16 0' stroke='%23ffc2dc'/%3E%3Ccircle cx='150' cy='380' r='5' fill='%23c9b8ff' stroke='none'/%3E%3Cpath d='M30 170q8-10 16 0' stroke='%239bdff7'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(900px 480px at 6% -6%, rgba(255, 201, 40, 0.3), transparent 62%),
+    radial-gradient(900px 520px at 100% 0%, rgba(255, 95, 162, 0.16), transparent 60%),
+    radial-gradient(900px 700px at 50% 100%, rgba(106, 53, 255, 0.1), transparent 60%),
+    linear-gradient(180deg, #fffdf7, #fff8e8 55%, #fffdf7);
+}
+.ambient { display: none; }
+::selection { background: #ffe37a; color: var(--ink); }
+/* focus rings on the light page: a deep violet reads on white, cream and gold (the old rings were white or pale gold) */
+:focus-visible:not(:where([data-isle], [data-isle] *)) { outline-color: #4a22c8 !important; }
+
+/* ---- 3. The header and the footer ------------------------------------------------------------------------------------ */
+.topbar { background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--card-line); border-image: none; box-shadow: 0 6px 22px rgba(60, 30, 120, 0.08); }
+.brand { gap: 8px; text-decoration: none; }
+.brand-mark { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 3px 0 rgba(154, 98, 0, 0.25)); transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@media (hover: hover) { .brand:hover .brand-mark { transform: rotate(-12deg) scale(1.08); } }
+.brand-name { font-family: var(--fun); font-weight: 400; letter-spacing: 0.01em; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); filter: none; display: inline-flex; }
+/* The phone header keeps one row (the audit's `topbar` rule: the sound button stays on the first row at 320 and 390 px). Measured at 320 px with the
+   40 px coin and the name at 20 px: brand 124, balance 140 and sound 96 px in a 288 px row, so the sound group dropped to a second row on every
+   screen. Under 641 px the coin alone is the logo (the old header hid its name there too), and it shrinks with the row. */
+@media (max-width: 640px) { .brand-name { display: none; } .brand-mark { width: 34px; height: 34px; } }
+@media (max-width: 360px) { .brand-mark { width: 30px; height: 30px; } }
+/* at 320 px the row has room for a 34 px logo, and a tap target is 44 px: the link reaches 10 px into the page's side padding, the coin stays on the gutter side */
+@media (max-width: 335px) { .topbar .brand { min-width: 44px; margin-left: -10px; justify-content: flex-end; } }
+.brand-name .bl { display: inline-block; text-shadow: 0 2px 0 rgba(42, 22, 80, 0.1); }
+.brand-name .bl:nth-child(odd) { transform: rotate(-4deg) translateY(1px); }
+.brand-name .bl:nth-child(even) { transform: rotate(3deg) translateY(-1px); }
+.bl0, .bl5 { color: #6a35ff; }
+.bl1, .bl6 { color: #e6327f; }
+.bl2, .bl7 { color: #c77800; }
+.bl3 { color: #0d8fd0; }
+.bl4 { color: #0e9c66; }
+.pill { border: 1.5px solid var(--card-line); background: #fff; box-shadow: 0 2px 0 rgba(90, 60, 170, 0.1); color: var(--ink); font-family: var(--ui); font-weight: 900; letter-spacing: 0; }
+.pill .bal-num { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
+.icon-btn { border: 1.5px solid var(--card-line); background: #fff; color: var(--ink); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.1); font-family: var(--ui); }
+.icon-btn.numbers-btn { border-color: var(--card-line); }
+@media (hover: hover) { .icon-btn:hover { background: var(--kit-tint); } }
+.footer { color: var(--muted); }
+.footer a { color: var(--accent-ink); font-family: var(--ui); font-weight: 800; letter-spacing: 0.02em; }
+.toast { background: var(--ink); border: 0; color: #fff; box-shadow: 0 10px 30px rgba(42, 22, 80, 0.35); font-family: var(--ui); }
+
+/* ---- 4. Buttons and the shared controls of a game screen -------------------------------------------------------------- */
+.btn:not(:where([data-isle] *)) { border: 1.5px solid var(--kit-line); background: #fff; color: var(--ink); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.16); border-radius: 14px; }
+.btn-primary:not(:where([data-isle] *)) { color: #3a2000; border: 1.5px solid #d99000; background: var(--brass); box-shadow: 0 3px 0 #d99000, 0 10px 22px rgba(245, 154, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.75); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); letter-spacing: 0.04em; }
+.btn-primary:active:not(:disabled):not(:where([data-isle] *)) { box-shadow: 0 1px 0 #d99000, 0 4px 10px rgba(245, 154, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.75); }
+.link:not(:where([data-isle] *)) { color: var(--accent-ink); }
+.honest:not(:where([data-isle] *)) { border-left-color: var(--sun-deep); background: #fff6d6; color: #5a3b00; }
+.game-head h1:not(.sr):not(:where([data-isle] *)) { font-family: var(--fun); font-weight: 400; letter-spacing: 0.01em; color: var(--ink); }
+.game-head a.back:not(:where([data-isle] *)) { color: var(--accent-ink); }
+/* the note under a game sits on a soft light plate: a stage's wide drop shadow fell across it (Gem Rush, Gumdrop Falls: 2.9:1) */
+.game > .hint:not(:where([data-isle] *)) { position: relative; border-radius: 10px; background: rgba(255, 253, 247, 0.92); box-shadow: 0 0 0 6px rgba(255, 253, 247, 0.92); }
+.bet-amount:not(:where([data-isle] *)) { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
+.chip.sel:not(:where([data-isle] *)) { outline-color: var(--accent); }
+.ck-pays:not(:where([data-isle] *)), .dice-message:not(:where([data-isle] *)) { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.ck-pay:not(:where([data-isle] *)) { background: var(--kit-tint); border-color: var(--card-line); color: var(--ink2); }
+/* the result line carries the same light plate as the note: it often sits flush against a dark part, whose 4 px edge would run under its words */
+.game > .dice-message:not(:where([data-isle] *)) { background: rgba(255, 253, 247, 0.94); }
+.dice-message.lose:not(:where([data-isle] *)) { color: var(--red); }
+body .game .dice-message.win:not(:where([data-isle] *)), body .game .dice-message.lose:not(:where([data-isle] *)) { background: rgba(255, 255, 255, 0.92); }
+.pm-btn:not(:where([data-isle] *)) { border-color: var(--kit-line); background: #fff; color: var(--accent-ink); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.16); }
+.pm-btn.on:not(:where([data-isle] *)) { color: #3a2000; border-color: #d99000; background: var(--brass); box-shadow: 0 3px 0 #d99000; }
+.pm-status:not(:where([data-isle] *)) { background: #eaf8ff; border-color: #7cc8e8; color: var(--ink); }
+.pm-status .tag:not(:where([data-isle] *)) { color: #0a6f96; text-shadow: none; }
+
+/* ---- 5. Dialogs ------------------------------------------------------------------------------------------------------- */
+.modal-backdrop { background: rgba(42, 22, 80, 0.5); }
+.modal { border: 3px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #ffd23d, #ff7aa8 50%, #8b5cff) border-box; color: var(--ink); box-shadow: 0 30px 80px rgba(42, 22, 80, 0.4); }
+.modal h2 { font-family: var(--fun); font-weight: 400; letter-spacing: 0.01em; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
+.modal-actions { background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 38%); }
+/* Gem Rush 3D and HD at 320 px: their five-reel pay columns are wider in Nunito than in the old face, and the dialog's 3 px border takes 4 px more,
+   so the last column ran 13 px past the dialog (the audit's `dialog` rule: 28 cells past the edge). Tighter cells and digits bring it back inside. */
+@media (max-width: 360px) { .modal .paytable.gem-paytable table { font-size: 12px; letter-spacing: -0.01em; } .modal .paytable.gem-paytable th, .modal .paytable.gem-paytable td { padding-left: 3px; padding-right: 3px; } }
+
+/* ---- 6. The lobby ------------------------------------------------------------------------------------------------------ */
+.view:has(> .lobby) { max-width: 1320px; }
+.hero { grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; margin-bottom: 24px; }
+@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+
+/* 6a. the featured banner */
+.fb { position: relative; isolation: isolate; height: 320px; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 40px rgba(60, 30, 120, 0.22); background: #6a35ff; }
+.fb-slide { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 12px; padding: 26px 34px 58px; color: #fff; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s 0.5s; overflow: hidden; }
+.fb-slide.on { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
+.fb-slide::before { content: ''; position: absolute; width: 760px; height: 760px; right: -220px; top: -260px; z-index: 0; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.13) 0 8deg, transparent 8deg 20deg); -webkit-mask-image: radial-gradient(circle, #000 0 18%, transparent 66%); mask-image: radial-gradient(circle, #000 0 18%, transparent 66%); pointer-events: none; }
+.fb-slide::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 12% 118%, rgba(255, 255, 255, 0.22) 0 90px, transparent 91px), radial-gradient(circle at 96% 96%, rgba(255, 255, 255, 0.16) 0 60px, transparent 61px), radial-gradient(circle at 60% -6%, rgba(255, 255, 255, 0.14) 0 70px, transparent 71px); }
+/* the rays stand still: one turn a minute was a 760 px repaint every frame for a movement nobody sees (measured in the lobby: 2.9 s of main-thread work in 6 s with it) */
+/* A tile's rays turn only under the pointer or the keyboard focus. With six tiles to a row and seven shelves, 36 sets of rays were turning at once
+   in a 1280 by 900 window, where the old lobby had 3 (measured: 2.9 s of main-thread work in 6 s, against 1.4 s). */
+.tile .art-rays, .shelf-card .art-rays { animation-play-state: paused; }
+.tile:hover .art-rays, .tile:focus-visible .art-rays, .shelf-card:hover .art-rays, .shelf-card:focus-visible .art-rays { animation-play-state: running; }
+/* only the slide on show moves: a hidden slide's mascot, coins and stars rest */
+.fb.away .fb-mascot, .fb.away .fb-coin, .fb.away .fb-star, .fb-slide:not(.on) .fb-mascot, .fb-slide:not(.on) .fb-coin, .fb-slide:not(.on) .fb-star { animation-play-state: paused; }
+.fb-hello { background: linear-gradient(115deg, #4a22c8 0%, #6a35ff 42%, #a94dff 74%, #ff5fa2 100%); }
+.fb-c1 { background: linear-gradient(115deg, #a80f4b 0%, #d81f6e 45%, #ff6a9e 78%, #ff9a6b 100%); }
+.fb-c2 { background: linear-gradient(115deg, #00594e 0%, #0b8a70 48%, #2fc98a 100%); }
+.fb-c3 { background: linear-gradient(115deg, #0a4a9e 0%, #1873dc 50%, #35b8f5 100%); }
+.fb-c4 { background: linear-gradient(115deg, #a83400 0%, #dc5a00 48%, #ffb21f 100%); }
+/* a soft shade under the words, so white text keeps 4.5:1 across the bright end of each gradient and over the turning rays */
+.fb-slide > .fb-copy::before { content: ''; position: absolute; inset: -40px -60px -70px -40px; z-index: -1; background: radial-gradient(closest-side, rgba(20, 8, 50, 0.34), rgba(20, 8, 50, 0)); pointer-events: none; }
+.fb-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }
+.fb-eyebrow { font: 900 12px/1 var(--ui); letter-spacing: 0.14em; padding: 6px 12px; border-radius: 99px; background: rgba(20, 8, 50, 0.38); color: #fff; }
+.fb .fb-title { margin: 0; font: 400 clamp(2rem, 4.2vw, 3.25rem)/1 var(--fun); letter-spacing: 0.01em; color: #fff; background: none; -webkit-background-clip: border-box; background-clip: border-box; filter: none; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.18), 0 10px 24px rgba(0, 0, 0, 0.2); text-wrap: balance; }
+.fb .fb-blurb { margin: 0; max-width: 34ch; font: 700 1.0625rem/1.4 var(--ui); font-style: normal; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); text-wrap: pretty; }
+.fb-cta { margin-top: 6px; display: inline-flex; align-items: center; min-height: 46px; padding: 8px 24px; border-radius: 99px; border: 0; font: 400 1.125rem/1 var(--fun); letter-spacing: 0.03em; color: #3a2000; background: var(--brass); box-shadow: 0 4px 0 #c98500, 0 12px 22px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.8); cursor: pointer; transition: transform 0.12s, filter 0.12s; }
+@media (hover: hover) { .fb-slide:hover .fb-cta, .fb-cta:hover { transform: translateY(-2px); filter: brightness(1.06); } }
+.fb-cta:active { transform: translateY(2px); box-shadow: 0 1px 0 #c98500, 0 6px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.8); }
+.fb-art { position: relative; z-index: 1; height: 100%; display: grid; place-items: center; min-width: 0; }
+.fb-frame { width: min(100%, 330px); border-radius: 24px; overflow: hidden; border: 5px solid #fff; transform: rotate(4deg); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35); background: #1d1126; }
+.fb-mascot { width: min(88%, 250px); filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.28)); animation: fb-bob 3.6s ease-in-out infinite; }
+@keyframes fb-bob { 50% { transform: translateY(-10px) rotate(2deg); } }
+.fb-coin, .fb-star { position: absolute; display: block; }
+.fb-coin { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff6b8, #ffd23d 45%, #f59a00); box-shadow: 0 3px 0 #c97700, 0 10px 14px rgba(0, 0, 0, 0.22); animation: fb-bob 4.4s ease-in-out infinite; }
+.fb-coin1 { left: 4%; top: 14%; }
+.fb-coin2 { right: 2%; bottom: 10%; width: 32px; height: 32px; animation-delay: -1.8s; }
+.fb-star { width: 30px; height: 30px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0.9; animation: fb-twinkle 2.6s ease-in-out infinite; }
+.fb-star1 { right: 10%; top: 8%; }
+.fb-star2 { left: 12%; bottom: 14%; width: 20px; height: 20px; animation-delay: -1.2s; }
+@keyframes fb-twinkle { 50% { transform: scale(0.6) rotate(20deg); opacity: 0.5; } }
+.fb-nav { position: absolute; right: 20px; bottom: 8px; z-index: 5; display: flex; align-items: center; gap: 2px; }
+.fb-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+.fb-btn::before { content: ''; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.24) center / 14px 14px no-repeat; transition: background-color 0.12s; }
+@media (hover: hover) { .fb-btn:hover::before { background-color: rgba(255, 255, 255, 0.4); } }
+.fb-prev::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M9 2L4 7l5 5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.fb-next::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M5 2l5 5-5 5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.fb-pause::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.5 2.500v9M9.5 2.500v9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.fb-pause.paused::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 2l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E"); }
+.fb .fb-btn:focus-visible { outline: 3px solid #fff !important; outline-offset: -4px; }
+.fb .fb-slide:focus-visible, .fb .fb-cta:focus-visible { outline: 3px solid #fff !important; outline-offset: -6px; }
+.fb .fb-cta:focus-visible { outline-offset: 3px; }
+.fb-dots { display: flex; gap: 6px; padding: 0 6px; }
+.fb-dot { width: 8px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.45); transition: width 0.25s, background-color 0.25s; }
+.fb-dot.on { width: 22px; background: #fff; }
+.fb-frame .art { height: 188px; }
+@media (max-width: 760px) {
+  .fb { height: 396px; border-radius: 24px; }
+  .fb-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: 150px auto; align-items: start; padding: 14px 20px 54px; gap: 8px; }
+  .fb-art { grid-row: 1; height: 150px; }
+  .fb-frame { width: 230px; border-width: 4px; border-radius: 18px; }
+  .fb-frame .art { zoom: 0.72; }
+  .fb-mascot { width: auto; height: 150px; }
+  .fb .fb-title { font-size: 1.875rem; }
+  .fb .fb-blurb { font-size: 0.9375rem; }
+  .fb-cta { min-height: 44px; font-size: 1rem; margin-top: 2px; }
+  .fb-nav { right: 10px; bottom: 6px; }
+  .fb-slide::before { width: 560px; height: 560px; right: -200px; top: -260px; }
+}
+/* A 320 px phone: the eyebrow wrapped to two lines and the greeting's button ran 44 px past its padding, under the prev and next buttons, so a tap on its left half turned the slide
+   (found by tools/playtest/banner.cjs, 2026-12-15). A shorter picture row and a one-line eyebrow give the 44 px back. */
+@media (max-width: 360px) {
+  .fb-slide { grid-template-rows: 112px auto; }
+  .fb-art { height: 112px; }
+  .fb-frame { width: 176px; }
+  .fb-frame .art { zoom: 0.52; }
+  .fb-mascot { height: 112px; }
+  .fb-eyebrow { font-size: 11px; letter-spacing: 0.08em; padding: 6px 10px; }
+}
+@media (max-width: 760px) and (max-height: 500px), (orientation: landscape) and (max-height: 500px) {
+  .fb { height: 190px; }
+  .fb-slide { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto; align-items: center; padding: 10px 20px 46px; }
+  .fb-art { grid-row: auto; height: 100%; }
+  .fb-frame { width: 170px; }
+  .fb-frame .art { zoom: 0.55; }
+  .fb-mascot { height: 120px; width: auto; }
+  .fb .fb-title { font-size: 1.5rem; }
+  .fb .fb-blurb, .fb-eyebrow { display: none; }
+  .fb-cta { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .fb-mascot, .fb-coin, .fb-star { animation: none; } .fb-slide, .fb-slide.on { transition: none; } }
+
+/* 6b. the daily tokens card */
+.claim { position: relative; padding: 22px; border-radius: 28px; border: 1.5px solid var(--card-line); background: linear-gradient(180deg, #fff7d6 0, #fff 120px); box-shadow: var(--card-shadow); }
+.claim-mascot { position: absolute; right: 12px; top: -18px; width: 92px; height: auto; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(60, 30, 120, 0.18)); transform: rotate(6deg); }
+.claim-title { font-family: var(--fun); font-weight: 400; letter-spacing: 0.01em; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); max-width: calc(100% - 96px); }
+.claim p { font-family: var(--ui); font-style: normal; font-size: 1rem; line-height: 1.45; color: var(--ink2); max-width: none; }
+.claim > p.muted:first-of-type { max-width: calc(100% - 84px); }
+.featured { border-top: 1.5px dashed var(--card-line); color: var(--ink); }
+.featured .label { color: var(--ink2); font-family: var(--ui); font-weight: 900; letter-spacing: 0.12em; }
+.featured-name { font-family: var(--fun); color: var(--accent-ink); letter-spacing: 0.01em; }
+.featured-blurb { color: var(--ink2); }
+@media (max-width: 860px) { .claim-mascot { width: 76px; top: -10px; } }
+
+/* 6c. jump back in, the progress card, the section head, the filters and the search */
+.jump > .label { font-family: var(--ui); font-weight: 900; letter-spacing: 0.12em; color: var(--ink2); }
+.jump-chip { border: 1.5px solid var(--card-line); background: #fff; color: var(--ink); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.1); }
+.jump-chip .jump-cat { color: var(--ink2); }
+@media (hover: hover) { .jump-chip:hover { background: var(--kit-tint); border-color: var(--kit-line); } }
+.view .pg-card { background: #fff; border: 1.5px solid var(--card-line); box-shadow: var(--card-shadow); border-radius: 22px; }
+.section-head { margin-top: 8px; }
+.section-title, .shelf-title { font-family: var(--fun); font-weight: 400; letter-spacing: 0.01em; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); }
+.section-title::after { width: 72px; height: 5px; border-radius: 99px; background: linear-gradient(90deg, #ffc928, #ff5fa2, #8b5cff); }
+.filter { border: 1.5px solid var(--card-line); background: #fff; color: var(--ink); font-family: var(--ui); font-weight: 800; font-size: 14px; letter-spacing: 0; box-shadow: 0 2px 0 rgba(90, 60, 170, 0.1); }
+.filter.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 6px 14px rgba(106, 53, 255, 0.3); }
+@media (hover: hover) { .filter:not(.on):hover { background: var(--kit-tint); } }
+.game-search { border: 1.5px solid var(--kit-line); background: #fff; color: var(--ink); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.08); }
+.game-search::placeholder { color: var(--ink2); }
+.search-count, .no-match { color: var(--ink2); }
+.q-mark { background: #ffe37a; color: var(--ink); border-radius: 3px; }
+
+/* 6d. shelves: rows that scroll sideways */
+.shelves { display: grid; gap: 26px; margin: 4px 0 34px; }
+.shelf { min-width: 0; --shelf-c: #6a35ff; }
+.shelf-new { --shelf-c: #e6327f; }
+.shelf-picks { --shelf-c: #ffb400; }
+.shelf-slots { --shelf-c: #6a35ff; }
+.shelf-table { --shelf-c: #12b886; }
+.shelf-dice { --shelf-c: #1aa7ec; }
+.shelf-bonus { --shelf-c: #ff7a3d; }
+.shelf-arcade { --shelf-c: #a94dff; }
+.shelf-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.shelf-title { margin: 0 auto 0 0; display: flex; align-items: center; gap: 10px; font-size: 1.5rem; line-height: 1.15; }
+.shelf-title::before { content: ''; flex: none; width: 10px; height: 26px; border-radius: 6px; background: var(--shelf-c); transform: rotate(8deg); }
+.shelf-all { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: var(--kit-tint); color: var(--accent-ink); font: 800 14px/1 var(--ui); cursor: pointer; }
+@media (hover: hover) { .shelf-all:hover { background: #e6dcff; } }
+.shelf-step { width: 44px; height: 44px; display: none; place-items: center; border: 0; padding: 0; border-radius: 50%; background: none; cursor: pointer; }
+.shelf-step::before { content: ''; width: 36px; height: 36px; border-radius: 50%; background: #fff center / 14px 14px no-repeat; border: 1.5px solid var(--card-line); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.1); }
+.shelf-back::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M9 2L4 7l5 5' fill='none' stroke='%232a1650' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.shelf-fwd::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M5 2l5 5-5 5' fill='none' stroke='%232a1650' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@media (hover: hover) and (min-width: 761px) { .shelf-step { display: grid; } .shelf-step:hover::before { background-color: var(--kit-tint); } }
+.shelf-row { display: grid; grid-auto-flow: column; grid-auto-columns: 172px; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-left: 4px; padding: 6px 12px 30px; margin: 0 -12px -16px; scroll-padding-left: 12px; scrollbar-width: none; }
+.shelf-row::-webkit-scrollbar { display: none; }
+.shelf-card { scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0; border-radius: 18px; overflow: hidden; background: #fff; border: 1.5px solid var(--card-line); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.08), 0 8px 18px rgba(60, 30, 120, 0.1); color: var(--ink); text-decoration: none; transition: transform 0.16s, box-shadow 0.16s; }
+@media (hover: hover) { .shelf-card:hover { transform: translateY(-4px); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.08), 0 16px 28px rgba(60, 30, 120, 0.2); } }
+.shelf-card:active { transform: scale(0.97); }
+.shelf-card:focus-visible { outline: 3px solid #4a22c8; outline-offset: 2px; }
+.shelf-art { overflow: hidden; background: #1d1126; }
+.shelf-art .art, .shelf-art .art-slot { zoom: 0.552; }
+.shelf-name { padding: 8px 10px 10px; font: 800 0.875rem/1.25 var(--ui); text-wrap: balance; }
+@media (max-width: 480px) { .shelf-row { grid-auto-columns: 140px; gap: 10px; } .shelf-art .art, .shelf-art .art-slot { zoom: 0.448; } .shelf-title { font-size: 1.3125rem; } .shelves { gap: 20px; } }
+
+/* 6e. the full list: denser tiles, five or six to a row on a desktop and two on a phone */
+.tiles { grid-template-columns: repeat(auto-fill, minmax(min(176px, calc(50% - 8px)), 1fr)); gap: 16px; }
+.tiles > .tile:last-child { grid-column: auto !important; }
+.tile { border-radius: 18px; padding: 0; overflow: hidden; background: #fff; border: 1.5px solid var(--card-line); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.08), 0 8px 18px rgba(60, 30, 120, 0.1); color: var(--ink); text-decoration: none; }
+.tile:focus-visible { border-radius: 18px; outline: 3px solid #4a22c8; outline-offset: 2px; box-shadow: 0 16px 28px rgba(60, 30, 120, 0.2); transform: translateY(-4px); }
+@media (hover: hover) { .tile:hover { transform: translateY(-4px); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.08), 0 16px 28px rgba(60, 30, 120, 0.22); } }
+.tile:active { transform: scale(0.97); box-shadow: 0 2px 0 rgba(90, 60, 170, 0.08), 0 4px 10px rgba(60, 30, 120, 0.14); }
+.tile-frame { border-radius: 0; background: #1d1126; }
+.tile .art, .tile .art-slot { zoom: var(--art-zoom, 0.6); }
+.tile-info { display: block; padding: 9px 11px 12px; border-radius: 0; background: #fff; }
+.tile-title { font: 800 0.9375rem/1.25 var(--ui); letter-spacing: 0; color: var(--ink); text-wrap: balance; overflow-wrap: anywhere; }
+.tile-blurb { margin-top: 3px; min-height: 0; font: 600 0.75rem/1.4 var(--ui); color: var(--ink2); overflow-wrap: anywhere; }
+.tile-play { display: none; }
+.badge { left: 8px; top: 8px; padding: 3px 8px; border: 0; border-radius: 99px; font: 900 10.500px/1.3 var(--ui); letter-spacing: 0.08em; color: #fff; background: linear-gradient(180deg, #6a35ff, #4a22c8); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+.tile-pick, .tile-best { font-family: var(--ui); }
+@media (max-width: 480px) { .tiles { gap: 12px; } .tile-info { padding: 8px 9px 10px; } .tile-title { font-size: 0.875rem; } }
+
+/* ---- 7. "Your numbers", the arcade page and the lobby's progress card (css/minigames.css drew them for the dark page) ---- */
+.pg-page { color: var(--ink); }
+.pg-page .mg-back { color: var(--accent-ink); background: var(--kit-tint); }
+.pg-head :is(h1, h2), .pg-h3, .pg-title { color: var(--ink); font-family: var(--fun); font-weight: 400; letter-spacing: 0.01em; }
+.pg-level-box, .pg-daily, .pg-card, .view .pg-card { background: #fff; border: 1.5px solid var(--card-line); box-shadow: var(--card-shadow); border-radius: 20px; }
+.pg-eyebrow { color: var(--ink2); }
+.pg-level, .pg-next, .pg-pick, .pg-arcade td:first-child a { color: var(--accent-ink); }
+.view .pg-card .pg-level { font-family: var(--fun); font-weight: 400; letter-spacing: 0.01em; }
+.pg-bar { background: #ece5ff; }
+.pg-bar i { background: linear-gradient(90deg, #ffc928, #ff5fa2); }
+.pg-ach { background: #faf8ff; border: 1.5px dashed var(--kit-line); }
+.pg-ach.on { border: 1.5px solid #e0a000; background: #fff6d6; }
+.pg-table-wrap { border-color: var(--card-line); background: #fff; }
+.pg-table th, .pg-table td { border-bottom-color: var(--card-line); }
+.pg-table .up { color: var(--green); }
+.pg-table .down { color: var(--red); }
+.pg-filter.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pg-weekly-row { background: #faf8ff; border-color: var(--card-line); }
+.pg-weekly-row.on { border-color: #e0a000; background: #fff6d6; }
+.arcade-pick { background: #fff6d6; color: #5a3b00; }
+.pg-arcade tr.arcade-suggested td { background: #fff6d6; }
+.arcade-pick-tag { background: #ffe37a; color: #5a3b00; }
+.pg-page .arcade-sort:active { color: var(--accent-ink); }
+.icon-btn.numbers-btn { font-family: var(--ui); font-weight: 800; letter-spacing: 0; }
+.pm-title { font-family: var(--fun); font-weight: 400; color: var(--ink); background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+.pm-page { background: #fff; border: 1.5px solid var(--card-line); box-shadow: var(--card-shadow); border-radius: 28px; }
+.pm-lede, .pm-list { color: var(--ink2); font-style: normal; }
+.pm-list li::marker { color: var(--sun-deep); }
+
+/* ---- 8. Dialog contents: "Your numbers", plain paytables and the settings rows take their colours from the tokens ---- */
+.numbers h3 { font-family: var(--fun); font-weight: 400; color: var(--ink); letter-spacing: 0.01em; }
+.setting input, .setting select { background: #fff; color: var(--ink); border: 1.5px solid var(--kit-line); }
+
+/* ---- 9. The Gem Rush paytable (Gem Rush, Gem Rush 3D and their Boosts): a light table in the white dialog (2026-12-14). js/theme.js leaves it
+   unmarked, so its text takes the light tokens; these replace the colours css/scene.css wrote for a dark panel. Gumdrop Falls keeps its own
+   purple dialog, which is that game's art from its title bar down. ---- */
+.modal .paytable.gem-paytable img { filter: drop-shadow(0 3px 3px rgba(70, 40, 10, 0.28)); }
+.modal .paytable.gem-paytable.gem-boost img { filter: drop-shadow(0 3px 3px rgba(90, 30, 0, 0.3)); }
+.modal .paytable.gem-paytable .star-note { color: var(--accent-ink); }
+.modal .paytable.gem-paytable tbody tr:first-child { background: linear-gradient(90deg, rgba(255, 201, 40, 0.3), rgba(255, 201, 40, 0.08)); }
+.modal .paytable.gem-paytable tbody tr:first-child td:last-child { color: #8a5200; }
+.modal:has(.paytable.gem-paytable.gem-boost) tbody tr:first-child { background: linear-gradient(90deg, rgba(255, 150, 80, 0.3), rgba(255, 150, 80, 0.08)); }
+.modal:has(.paytable.gem-paytable) h2, .modal:has(.paytable.gem-paytable.gem-boost) h2 { filter: none; animation: none; }
+
+/* ---- 10. Pack Rip's paytable: a light table in the white dialog, like the others (2026-12-14). js/theme.js leaves `.paytable.pr-paytable` unmarked,
+   so its text and tables take the light tokens; only the spread bars were drawn for a dark panel (a white track at 8%, which a white dialog hides). ---- */
+.modal .paytable.pr-paytable .pr-bar { background: rgba(42, 22, 80, 0.09); }
+.modal .paytable.pr-paytable .pr-bar i { background: linear-gradient(180deg, #ffd257, #f2a516); box-shadow: inset 0 0 0 1px rgba(138, 82, 0, 0.4); }

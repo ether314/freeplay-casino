@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { resultGlow, chipBurst } from '../fx.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
+import { drawSphere, sphereReady } from '../ball-sprite.js';
 
 const W = 360;
 const H = 540;
@@ -228,10 +229,12 @@ export function mount(root) {
       grad.addColorStop(0, '#ffffff');
       grad.addColorStop(0.35, COLORS[m.i]);
       grad.addColorStop(1, '#1b1230');
-      g.fillStyle = grad;
+      const lit = sphereReady('assets/balls/marble.webp'); // the rendered swirl's light over the marble's color (js/ball-sprite.js); the gradient is the fallback
+      g.fillStyle = lit ? COLORS[m.i] : grad;
       g.beginPath();
       g.arc(x, y, MARBLE_R, 0, Math.PI * 2);
       g.fill();
+      if (lit) drawSphere(g, 'assets/balls/marble.webp', x, y, MARBLE_R);
       if (m.done) {
         g.fillStyle = '#fff';
         g.font = "bold 11px system-ui";

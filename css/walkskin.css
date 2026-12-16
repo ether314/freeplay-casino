@@ -1,0 +1,57 @@
+/* The thin strips, drawn from rendered pieces: Random Walk's step tiles, Edge Walk's track cells and Two From the Bag's balls (art lane, 2026-12-15, queue item 14).
+   Loaded on demand by js/card-skin.js when one of the three appears. The games (js/games/walk.js, edgewalk.js, twobag.js) size and color these boxes with inline styles, and swap the style
+   string for each state, so this sheet reads the state back from that string (the attribute selectors: each color is matched as the game writes it, in hex, and as a browser reads it back, in rgb(), because anything that touches el.style, a check included, makes the browser rewrite the attribute) and lays the matching picture over it with !important. The text stays in the
+   page (the "?", the step and the position), so a screen reader hears exactly what it did before. Each family is one sheet of three pictures side by side; a state change moves the
+   background position and never waits on a new file.
+   Sheets: assets/walk/slabs-sq.webp (dark slate | ivory marble | gold plate, 64 px tiles), slabs-cell.webp (the same, 44 by 48 px cells), balls.webp (red | blue | smoked glass).
+   Made by tools/assets/walk-pieces.py and walk-pieces-finish.py. Only colors, pictures and shadows change here: no size, margin or position. */
+
+/* ---- Random Walk: three step tiles. Blank is slate with a pale "?"; a step up or down is ivory marble that keeps the game's own green or red figure. ---- */
+html body .wk-steps .wk-step {
+  background: url('../assets/walk/slabs-sq.webp') 0% 0 / 300% 100% no-repeat !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .38));
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .55);
+}
+html body .wk-steps .wk-step:is([style*="#2a2740"], [style*="rgb(42, 39, 64)"]) { color: #d2cdf2 !important; }
+html body .wk-steps .wk-step:is([style*="#fffdf6"], [style*="rgb(255, 253, 246)"]) {
+  background-position: 50% 0 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+/* ---- Edge Walk: the track. A plain cell is slate, the two edges are gold plates, and the cell the counter is on is a raised ivory slab. ---- */
+html body .ew-track .ew-cell {
+  background: url('../assets/walk/slabs-cell.webp') 0% 0 / 300% 100% no-repeat !important;
+  box-shadow: none !important;
+  color: #d2cdf2 !important;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .38));
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .55);
+  transition: transform .18s ease;
+}
+html body .ew-track .ew-cell:is([style*="#3b2f10"], [style*="rgb(59, 47, 16)"]) {
+  background-position: 100% 0 !important;
+  color: #241700 !important;
+  text-shadow: 0 1px 0 rgba(255, 236, 170, .65);
+}
+html body .ew-track .ew-cell:is([style*="#f4f1e8"], [style*="rgb(244, 241, 232)"]) {
+  background-position: 50% 0 !important;
+  color: #1b1630 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+  transform: translateY(-3px);
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .42));
+}
+
+/* ---- Two From the Bag: the two balls. A ball not drawn yet is smoked glass; a drawn one is red or blue lacquer with the window highlight. ---- */
+html body .tb-balls .tb-ball {
+  background: url('../assets/walk/balls.webp') 100% 0 / 300% 100% no-repeat !important;
+  box-shadow: none !important;
+  color: #d2cdf2 !important;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .42));
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+html body .tb-balls .tb-ball:is([style*="#c4281c"], [style*="rgb(196, 40, 28)"]) { background-position: 0% 0 !important; color: #fff !important; }
+html body .tb-balls .tb-ball:is([style*="#1d4fb8"], [style*="rgb(29, 79, 184)"]) { background-position: 50% 0 !important; color: #fff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body .ew-track .ew-cell { transition: none; }
+}

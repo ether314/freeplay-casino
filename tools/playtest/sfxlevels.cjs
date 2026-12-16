@@ -1,6 +1,6 @@
 // Measures each sound effect's peak level with the music off: each effect in the SFX table is fired once, and the peak of the level
 // meter (getLevel) is kept for 800 ms after it. An effect that saturates the meter (peak 0.9 or more) is too loud; one that barely
-// registers (under 0.02) is too quiet to hear. Serves the repo on a free port for the run only. Usage: node tools/playtest/sfxlevels.cjs
+// registers (under 0.02) is too quiet to hear. LEVELS_ONLY=a,b measures only the named effects. Serves the repo on a free port for the run only. Usage: node tools/playtest/sfxlevels.cjs
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -31,22 +31,37 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('pageerror', (e) => report.errors.push(e.message));
     await page.goto(base + '#/lobby', { waitUntil: 'load' });
     await page.waitForTimeout(800);
-    report.peaks = await page.evaluate(async (names) => {
+    report.peaks = await page.evaluate(async ([names, only]) => {
       const A = await import('/js/audio.js');
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       A.setMusic(false);
       A.setSoundOn(true);
       await wait(400);
       const out = {};
-      for (const name of names) {
+      // every effect in the engine's table, the second bank (js/audio-extra.js) and the slot worlds' sounds included
+      // the meter reads a short window of the output when it is sampled, so a sharp transient (a kick) reads high or low by when it was caught: gfbomb, whose
+      // true peak is 0.59 (gumdropfalls-sounds.cjs), read 0.45 to 0.98 on the same code. One reading is not trusted over the limit: an effect over it is
+      // played twice more and the lowest of the three stands, so only an effect that is loud every time is flagged
+      const measure = async (name) => {
         await wait(600); // silence between effects
+        // a long effect leaves a tail (its reverb) that the next effect's window would measure as its own: wait for quiet, up to two seconds
+        for (let q = 0; q < 40 && A.getLevel() > 0.012; q++) await wait(50);
         A.sfx(name);
         let peak = 0; const t0 = performance.now();
         while (performance.now() - t0 < 800) { peak = Math.max(peak, A.getLevel()); await wait(15); }
-        out[name] = +peak.toFixed(3);
+        return +peak.toFixed(3);
+      };
+      // every effect in the engine's table, the second bank (js/audio-extra.js) and the slot worlds' sounds included
+      for (const name of names || A.sfxNames()) {
+        if (only && !only.includes(name)) continue;
+        let peak = await measure(name);
+        if (peak >= 0.9) {
+          peak = Math.min(peak, await measure(name), await measure(name));
+        }
+        out[name] = peak;
       }
       return out;
-    }, NAMES);
+    }, [null, process.env.LEVELS_ONLY ? process.env.LEVELS_ONLY.split(',') : null]);
     for (const [name, peak] of Object.entries(report.peaks)) {
       if (peak >= 0.9) report.tooLoud.push(`${name} ${peak}`);
       if (peak < 0.02) report.tooQuiet.push(`${name} ${peak}`);

@@ -82,7 +82,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
     turboBtn.setAttribute('aria-pressed', String(turbo));
     turboBtn.classList.toggle('on', turbo);
     turboBtn.disabled = !allowed;
-    autoBtn.disabled = !allowed || !!run || isBusy;
+    autoBtn.disabled = !allowed || !!run || isBusy || !ready(); // a run started before the game is ready cannot place its first spin
     el.classList.toggle('off', !allowed);
     if (!allowed) note.textContent = 'Turbo and Auto spins are switched off. Switch them back on in Your numbers; that takes effect tomorrow.';
     if (run) {

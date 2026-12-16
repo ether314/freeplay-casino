@@ -106,6 +106,7 @@
 .pr-pack[data-set='glasshouse'] { --pimg: url('../assets/packrip/glasshouse/pack-sprout.webp'); }
 .pr-pack[data-set='rainshrine'] { --pimg: url('../assets/packrip/rainshrine/pack-sprout.webp'); }
 .pr-pack[data-set='archivale'] { --pimg: url('../assets/packrip/archivale/pack-sprout.webp'); }
+.pr-pack[data-set='rootholm'] { --pimg: url('../assets/packrip/rootholm/pack-sprout.webp'); }
 .pr-pack[data-set='dawnpetal'][data-tier='ember'] { --pimg: url('../assets/packrip/dawnpetal/pack-ember.webp'); }
 .pr-pack[data-set='sweetmoor'][data-tier='ember'] { --pimg: url('../assets/packrip/sweetmoor/pack-ember.webp'); }
 .pr-pack[data-set='gemhollow'][data-tier='ember'] { --pimg: url('../assets/packrip/gemhollow/pack-ember.webp'); }
@@ -117,6 +118,7 @@
 .pr-pack[data-set='glasshouse'][data-tier='ember'] { --pimg: url('../assets/packrip/glasshouse/pack-ember.webp'); }
 .pr-pack[data-set='rainshrine'][data-tier='ember'] { --pimg: url('../assets/packrip/rainshrine/pack-ember.webp'); }
 .pr-pack[data-set='archivale'][data-tier='ember'] { --pimg: url('../assets/packrip/archivale/pack-ember.webp'); }
+.pr-pack[data-set='rootholm'][data-tier='ember'] { --pimg: url('../assets/packrip/rootholm/pack-ember.webp'); }
 .pr-pack[data-set='dawnpetal'][data-tier='prism'] { --pimg: url('../assets/packrip/dawnpetal/pack-prism.webp'); }
 .pr-pack[data-set='sweetmoor'][data-tier='prism'] { --pimg: url('../assets/packrip/sweetmoor/pack-prism.webp'); }
 .pr-pack[data-set='gemhollow'][data-tier='prism'] { --pimg: url('../assets/packrip/gemhollow/pack-prism.webp'); }
@@ -128,6 +130,7 @@
 .pr-pack[data-set='glasshouse'][data-tier='prism'] { --pimg: url('../assets/packrip/glasshouse/pack-prism.webp'); }
 .pr-pack[data-set='rainshrine'][data-tier='prism'] { --pimg: url('../assets/packrip/rainshrine/pack-prism.webp'); }
 .pr-pack[data-set='archivale'][data-tier='prism'] { --pimg: url('../assets/packrip/archivale/pack-prism.webp'); }
+.pr-pack[data-set='rootholm'][data-tier='prism'] { --pimg: url('../assets/packrip/rootholm/pack-prism.webp'); }
 .pr-pack[data-dir='r'] { --sg: 1; --ox: 0%; }
 .pr-pack:focus-visible, .pr-card:focus-visible { outline: 3px solid var(--gold2); outline-offset: 4px; }
 .pr-float { position: absolute; inset: 0; animation: pr-bob 3.6s ease-in-out infinite; }
@@ -193,6 +196,7 @@
 .pr-card[data-set='glasshouse'] { --bimg: url('../assets/packrip/glasshouse/back-sprout.webp'); }
 .pr-card[data-set='rainshrine'] { --bimg: url('../assets/packrip/rainshrine/back-sprout.webp'); }
 .pr-card[data-set='archivale'] { --bimg: url('../assets/packrip/archivale/back-sprout.webp'); }
+.pr-card[data-set='rootholm'] { --bimg: url('../assets/packrip/rootholm/back-sprout.webp'); }
 .pr-card[data-set='dawnpetal'][data-tier='ember'] { --bimg: url('../assets/packrip/dawnpetal/back-ember.webp'); }
 .pr-card[data-set='sweetmoor'][data-tier='ember'] { --bimg: url('../assets/packrip/sweetmoor/back-ember.webp'); }
 .pr-card[data-set='gemhollow'][data-tier='ember'] { --bimg: url('../assets/packrip/gemhollow/back-ember.webp'); }
@@ -204,6 +208,7 @@
 .pr-card[data-set='glasshouse'][data-tier='ember'] { --bimg: url('../assets/packrip/glasshouse/back-ember.webp'); }
 .pr-card[data-set='rainshrine'][data-tier='ember'] { --bimg: url('../assets/packrip/rainshrine/back-ember.webp'); }
 .pr-card[data-set='archivale'][data-tier='ember'] { --bimg: url('../assets/packrip/archivale/back-ember.webp'); }
+.pr-card[data-set='rootholm'][data-tier='ember'] { --bimg: url('../assets/packrip/rootholm/back-ember.webp'); }
 .pr-card[data-set='dawnpetal'][data-tier='prism'] { --bimg: url('../assets/packrip/dawnpetal/back-prism.webp'); }
 .pr-card[data-set='sweetmoor'][data-tier='prism'] { --bimg: url('../assets/packrip/sweetmoor/back-prism.webp'); }
 .pr-card[data-set='gemhollow'][data-tier='prism'] { --bimg: url('../assets/packrip/gemhollow/back-prism.webp'); }
@@ -215,6 +220,7 @@
 .pr-card[data-set='glasshouse'][data-tier='prism'] { --bimg: url('../assets/packrip/glasshouse/back-prism.webp'); }
 .pr-card[data-set='rainshrine'][data-tier='prism'] { --bimg: url('../assets/packrip/rainshrine/back-prism.webp'); }
 .pr-card[data-set='archivale'][data-tier='prism'] { --bimg: url('../assets/packrip/archivale/back-prism.webp'); }
+.pr-card[data-set='rootholm'][data-tier='prism'] { --bimg: url('../assets/packrip/rootholm/back-prism.webp'); }
 /* the last card of every pack, the rarest, has a gold back */
 .pr-card[data-last='true'] { --bimg: url('../assets/packrip/glowfen/back-gold.webp'); }
 .pr-card[data-set='starfall'][data-last='true'] { --bimg: url('../assets/packrip/starfall/back-gold.webp'); }
@@ -236,6 +242,7 @@
 .pr-card[data-set='glasshouse'][data-last='true'] { --bimg: url('../assets/packrip/glasshouse/back-gold.webp'); }
 .pr-card[data-set='rainshrine'][data-last='true'] { --bimg: url('../assets/packrip/rainshrine/back-gold.webp'); }
 .pr-card[data-set='archivale'][data-last='true'] { --bimg: url('../assets/packrip/archivale/back-gold.webp'); }
+.pr-card[data-set='rootholm'][data-last='true'] { --bimg: url('../assets/packrip/rootholm/back-gold.webp'); }
 .pr-card { container-type: inline-size; }
 .pr-backshine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0.5; background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.8), transparent 45%); }
 .pr-card .pr-face { transform: rotateY(180deg); }
@@ -292,6 +299,7 @@
 .pr-face[data-set='glasshouse'] { --ornp: polygon(54% 97%, 56% 81%, 90% 67%, 58% 63%, 96% 47%, 58% 44%, 87% 26%, 55% 24%, 50% 1%, 45% 24%, 13% 26%, 42% 44%, 4% 47%, 42% 63%, 10% 67%, 44% 81%, 46% 97%); --ornc: #1f8a5c; }
 .pr-face[data-set='rainshrine'] { --ornp: polygon(80% 6%, 75% 33%, 61% 60%, 39% 80%, 6% 94%, 19% 64%, 34% 37%, 55% 17%); --ornc: #b8322e; }
 .pr-face[data-set='archivale'] { --ornp: polygon(7% 94%, 29% 72%, 45% 71%, 63% 71%, 65% 58%, 76% 57%, 85% 40%, 96% 6%, 73% 16%, 54% 17%, 51% 30%, 35% 30%, 29% 53%, 26% 69%, 4% 92%); --ornc: #c9a24a; }
+.pr-face[data-set='rootholm'] { --ornp: polygon(50% 96%, 56% 89%, 67% 73%, 73% 52%, 73% 42%, 78% 40%, 79% 32%, 71% 20%, 55% 14%, 53% 4%, 48% 4%, 45% 14%, 29% 20%, 21% 32%, 22% 40%, 27% 42%, 27% 52%, 33% 73%, 44% 89%); --ornc: #b9803f; }
 .pr-face .pr-orb { left: 84.7%; top: 5.13%; width: 7.5cqw; height: 7.5cqw; border-radius: 50%; background: var(--oimg, none) center / contain no-repeat, radial-gradient(circle at 35% 30%, #fff, var(--e1) 25%, var(--e2) 65%, var(--e3)); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
 .e-ember .pr-orb { --oimg: url('../assets/packrip/orb-ember.webp'); } .e-aurum .pr-orb { --oimg: url('../assets/packrip/orb-aurum.webp'); } .e-grove .pr-orb { --oimg: url('../assets/packrip/orb-grove.webp'); }
 .e-gale .pr-orb { --oimg: url('../assets/packrip/orb-gale.webp'); } .e-tide .pr-orb { --oimg: url('../assets/packrip/orb-tide.webp'); } .e-umbra .pr-orb { --oimg: url('../assets/packrip/orb-umbra.webp'); }
@@ -353,6 +361,7 @@
 .pr-face[data-set='glasshouse'].r-epic .pr-art::after, .pr-face[data-set='glasshouse'].r-legend .pr-art::after { background-image: url('../assets/packrip/glasshouse/foil-glitter.webp'); }
 .pr-face[data-set='rainshrine'].r-epic .pr-art::after, .pr-face[data-set='rainshrine'].r-legend .pr-art::after { background-image: url('../assets/packrip/rainshrine/foil-glitter.webp'); }
 .pr-face[data-set='archivale'].r-epic .pr-art::after, .pr-face[data-set='archivale'].r-legend .pr-art::after { background-image: url('../assets/packrip/archivale/foil-glitter.webp'); }
+.pr-face[data-set='rootholm'].r-epic .pr-art::after, .pr-face[data-set='rootholm'].r-legend .pr-art::after { background-image: url('../assets/packrip/rootholm/foil-glitter.webp'); }
 @keyframes pr-glit { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.85; } }
 /* the Mythic holo seal: a round foil stamp in the picture's lower left corner (tools/assets/packrip/stamp.py), its colors slowly turning */
 .r-mythic .pr-art::after { content: ''; position: absolute; left: 3.4%; bottom: 3%; width: 17.5%; aspect-ratio: 1; pointer-events: none; background: url('../assets/packrip/foil-stamp.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)); animation: pr-seal 5.5s ease-in-out infinite; }

@@ -1,0 +1,55 @@
+/* Mines: the rendered tiles (art lane, 2026-12-15, queue item 19). The old tiles were flat violet and green gradients with a text diamond and a text star.
+   Now each cell is a gold-framed picture (assets/mines/plates.webp: amethyst button, emerald, crimson, molten) and the diamond and the star are rendered pieces
+   laid over it (assets/mines/pieces.webp: a cut emerald, a lit bomb, the fireball of the one that went off). Loaded on demand by js/card-skin.js when a
+   .mn-grid is on the page. Only the cell's picture, border and shadow change, never its size, so the layout is the game's own; the game's text stays in the DOM
+   (the diamond and the star have font-size 0) and every cell keeps its aria-label ("Cell 7, safe"). The state comes from the classes the game sets
+   (safe, mine, boom), so nothing in js/games/mines.js is touched. */
+html body .mn-grid .mn-cell {
+  position: relative;
+  border: 0;
+  border-radius: 15.6%;
+  background: url('../assets/mines/plates.webp') 0% 0 / 400% 100% no-repeat !important;
+  box-shadow: 0 3px 0 #120a30 !important;
+}
+html body .mn-grid .mn-cell.safe { background-position: 33.333% 0 !important; box-shadow: none !important; }
+html body .mn-grid .mn-cell.mine { background-position: 66.667% 0 !important; box-shadow: none !important; }
+html body .mn-grid .mn-cell.boom { background-position: 100% 0 !important; box-shadow: none !important; }
+/* the piece: the same size as the tile, so the picture's frame lines up; the game's pop animation still scales it in */
+html body .mn-grid .mn-cell .mn-gem,
+html body .mn-grid .mn-cell .mn-bomb {
+  position: absolute;
+  inset: 0;
+  display: block;
+  font-size: 0 !important;
+  line-height: 0;
+  color: transparent !important;
+  text-shadow: none !important;
+  background: url('../assets/mines/pieces.webp') 0% 0 / 300% 100% no-repeat;
+}
+html body .mn-grid .mn-cell .mn-bomb { background-position: 50% 0; }
+html body .mn-grid .mn-cell.boom .mn-bomb { background-position: 100% 0; }
+/* the pieces' sheet is fetched with the page, not on the first reveal: an invisible 1 px box that paints it, so the first gem pops in at once even on a slow connection */
+html body .mn-grid::after { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; background: url('../assets/mines/pieces.webp') 0 0 / 1px 1px no-repeat; }
+/* a twinkle at the gem's upper right a moment after it pops in; the system reduced-motion setting turns it off */
+@keyframes mnTwinkle { 0% { transform: scale(0) rotate(-45deg); opacity: 0; } 35% { transform: scale(1) rotate(0deg); opacity: 1; } 100% { transform: scale(0) rotate(45deg); opacity: 0; } }
+html body .mn-grid .mn-cell.safe::after { content: ''; position: absolute; right: 13%; top: 9%; width: 28%; aspect-ratio: 1; pointer-events: none; background: #fffbe6; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation: mnTwinkle 0.6s ease-out 0.2s 1 both; }
+@media (prefers-reduced-motion: reduce) { html body .mn-grid .mn-cell.safe::after { display: none; } }
+
+/* the cash-out sweep (queue item 22): when the player cashes out, a soft gold band runs across each revealed safe tile, corner to corner, a diagonal after a diagonal.
+   The game sets no flag for a cash-out, but it shows the mines it did not hit (.mine) and a bust has a .boom, so "mines shown and nothing blew up" is a cash-out.
+   The delay comes from the tile's place in the grid (--sw, 55 ms a diagonal, so the whole sweep takes under a second); the system reduced-motion setting turns it off. */
+@keyframes mnSweep { 0% { background-position: 100% 0; opacity: 0; } 20% { opacity: 1; } 100% { background-position: 0% 0; opacity: 0; } }
+html body .mn-grid:has(.mn-cell.mine):not(:has(.mn-cell.boom)) .mn-cell.safe::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 236, 160, 0.9) 50%, transparent 68%) 100% 0 / 250% 100% no-repeat;
+  animation: mnSweep 0.5s ease-out var(--sw, 0s) both;
+}
+html body .mn-grid .mn-cell:is(:nth-child(2), :nth-child(6)) { --sw: 55ms; }
+html body .mn-grid .mn-cell:is(:nth-child(3), :nth-child(7), :nth-child(11)) { --sw: 110ms; }
+html body .mn-grid .mn-cell:is(:nth-child(4), :nth-child(8), :nth-child(12), :nth-child(16)) { --sw: 165ms; }
+html body .mn-grid .mn-cell:is(:nth-child(5), :nth-child(9), :nth-child(13), :nth-child(17), :nth-child(21)) { --sw: 220ms; }
+html body .mn-grid .mn-cell:is(:nth-child(10), :nth-child(14), :nth-child(18), :nth-child(22)) { --sw: 275ms; }
+html body .mn-grid .mn-cell:is(:nth-child(15), :nth-child(19), :nth-child(23)) { --sw: 330ms; }
+html body .mn-grid .mn-cell:is(:nth-child(20), :nth-child(24)) { --sw: 385ms; }
+html body .mn-grid .mn-cell:is(:nth-child(25)) { --sw: 440ms; }
+@media (prefers-reduced-motion: reduce) { html body .mn-grid:has(.mn-cell.mine):not(:has(.mn-cell.boom)) .mn-cell.safe::before { display: none; } }
