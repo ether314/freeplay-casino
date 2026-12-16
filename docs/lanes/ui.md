@@ -54187,6 +54187,10 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 2. (DONE, UI-1855-1) Full 844 by 390 landscape check: 451 screens, main action below 0 (after set 1853 and 1854). Full 667 by 375 check: 4 misses (Bingo 384, Lottery 379, Marbles 380, Pack Rip 404 px bottoms against 375). Fix: band `(max-height: 380px)` tightens Bingo to 0.8, Lottery 0.47, Marbles 0.64; Pack Rip (`body .game.packrip`) zoom 0.85 in the 331 to 400 band. Check: landscape-check 667x375 on those four: main action below 0; 844x390 on them: 0; audit exit 0 at 390 portrait and at 667x375.
 - Queue status: set 1855 next, from the Vision list at the start of the next run.
 
+## Set 1856: the 568 by 320 landscape fold (2026-12-16)
+1. (DONE, UI-1856-1) Full 568 by 320 landscape check: 8 main buttons below the fold: Bingo 484, Dice Race and its boost 428, Gumdrop Falls and its boost 794, Lottery 651, Marbles 393, Pack Rip 618 px. Band `(min-height: 300px) and (max-height: 330px)`, max-width 900 px: Bingo 0.6, Lottery 0.38, Marbles 0.5, Pack Rip 0.4, Dice Race and boost 0.7. Gumdrop Falls not changed: its SPIN button ends at 794 px, so zoom would print the board below a readable size; decided by the lane as a recorded height limit, not a block. Check: landscape-check 568x320 on the six: main action below 0; audit --ids six --height 320 --widths 568 exit 0; 844x390 and 667x375 on the six: 0 below.
+- Queue status: set 1856 item 1 done. Gumdrop Falls at 568 by 320 is a recorded height limit (decided, not blocking). Set 1857 next, from the Vision list at the start of the next run.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 

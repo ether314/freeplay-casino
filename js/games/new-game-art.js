@@ -1535,3 +1535,17 @@ export const artRopeSlides = () => {
   out.push(el('circle', { cx: tx, cy: ty, r: 7, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
   return frame('ropeslides', ...out);
 };
+
+export const artThreeDoors = () => {
+  // three doors: the left one picked (teal), the middle one open and empty (dark), the right one closed with a gold prize glow behind its edge
+  const out = [];
+  const xs = [14, 72, 130];
+  xs.forEach((x, i) => {
+    out.push(el('rect', { x, y: 40, width: 56, height: 84, rx: 8, fill: i === 1 ? '#15111a' : '#7a4a2a', stroke: i === 0 ? TEAL : i === 2 ? GOLD : INK, 'stroke-width': i === 1 ? 2 : 4 }));
+    if (i !== 1) out.push(el('circle', { cx: x + 44, cy: 84, r: 3.5, fill: '#e8c27a' }));
+    const t = el('text', { x: x + 28, y: 72, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: i === 1 ? '#6b6280' : '#fffdf6' });
+    t.textContent = String(i + 1);
+    out.push(t);
+  });
+  return frame('threedoors', ...out);
+};
