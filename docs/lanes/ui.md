@@ -55322,4 +55322,12 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 2. Touching-control gaps in the lobby at 390 px: `node tools/ui/tap-gap.cjs --width 390 --height 844 --ids lobby`. Check: pairs under 8 px apart are listed with a reason, or fixed by spacing in `css/app.css`.
 3. Focus rings at 1280 px: `node tools/ui/focus-contrast.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
 4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1945 queued. Start item 1 at the next run.
+- Set 1945 results (2026-12-16): 1 PASS (small-text --below 11: the lobby is not named; the 76 hits are game labels: plinko 7 px, frogpond, bracketpick, dartaim, games lane); 2 PASS (tap-gap lobby 390 x 844: 0 pairs under 8 px); 3 PASS (focus-contrast lobby 1280 x 800: 0 of 160 under 3:1); no CSS change. 4 ship.
+- Queue status: set 1945 closed. Set 1946 next, written below.
+
+## Set 1946: lobby layout at the in-between and landscape widths (written 2026-12-16)
+1. Lobby layout at 320, 360, 390 and 533 px: `node tools/ui/audit.cjs --ids lobby --widths 320,360,390,533`. Check: exit 0.
+2. The lobby in landscape: `node tools/ui/landscape-check.cjs --ids lobby`. Check: exit 0, or each finding named in these notes with a reason.
+3. The lobby's main controls fold at 390 by 844: `node tools/ui/fold-check.cjs --width 390 --height 844 --ids lobby`. Check: no lobby control below the fold that the first screen should show; any such case recorded.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1946 queued. Start item 1 at the next run.
