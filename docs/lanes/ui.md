@@ -55322,4 +55322,71 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 2. Touching-control gaps in the lobby at 390 px: `node tools/ui/tap-gap.cjs --width 390 --height 844 --ids lobby`. Check: pairs under 8 px apart are listed with a reason, or fixed by spacing in `css/app.css`.
 3. Focus rings at 1280 px: `node tools/ui/focus-contrast.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
 4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1945 queued. Start item 1 at the next run.
+- Set 1945 results (2026-12-16): 1 PASS (small-text --below 11: the lobby is not named; the 76 hits are game labels: plinko 7 px, frogpond, bracketpick, dartaim, games lane); 2 PASS (tap-gap lobby 390 x 844: 0 pairs under 8 px); 3 PASS (focus-contrast lobby 1280 x 800: 0 of 160 under 3:1); no CSS change. 4 ship.
+- Queue status: set 1945 closed. Set 1946 next, written below.
+
+## Set 1946: lobby layout at the in-between and landscape widths (written 2026-12-16)
+1. Lobby layout at 320, 360, 390 and 533 px: `node tools/ui/audit.cjs --ids lobby --widths 320,360,390,533`. Check: exit 0.
+2. The lobby in landscape: `node tools/ui/landscape-check.cjs --ids lobby`. Check: exit 0, or each finding named in these notes with a reason.
+3. The lobby's main controls fold at 390 by 844: `node tools/ui/fold-check.cjs --width 390 --height 844 --ids lobby`. Check: no lobby control below the fold that the first screen should show; any such case recorded.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Set 1946 results (2026-12-16): 1 PASS (audit lobby at 320, 360, 390, 533: clean); 2 PASS (landscape-check lobby at 667x375 and 844x390: sideways 0, action below viewport 0, dialogs 2 with Close reachable); 3 PASS (fold-check lobby 390 x 844: 0 folds); no CSS change. 4 ship.
+- Queue status: set 1946 closed. Set 1947 next, written below.
+
+## Set 1947: lobby clipping, names and titles (written 2026-12-16)
+1. No visible lobby text clipped by its own box at 390 by 844: `node tools/ui/clip-scan.cjs --width 390 --height 844`. Check: exit 0, or each finding named with its class.
+2. Every lobby tile's name matches its game screen heading and Paytable title: `node tools/ui/name-check.cjs`. Check: exit 0.
+3. Every game route's tab title names its lobby tile: `node tools/ui/title-check.cjs`. Check: exit 0.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Set 1947 results (2026-12-16): 1 PASS (clip-scan 390 x 844: 0 clipped across 489 routes); 2 PASS (name-check: 485 tiles, 0 mismatches; 9 by containment); 3 PASS (title-check: 485 of 485 game titles name the game, 0 mismatches); no CSS change. 4 ship.
+- Queue status: set 1947 closed. Set 1948 next, written below.
+
+## Set 1948: lobby tap targets at the smallest phone and focus return at desktop (written 2026-12-16)
+1. Lobby tap targets at 320 by 568 (the smallest common phone): `node tools/ui/tap-size.cjs --width 320 --height 568 --ids lobby`. Check: exit 0.
+2. Focus returns to its opener after "Your numbers" and each Paytable at 1280 by 800: `node tools/ui/focus-return.cjs --width 1280 --height 800`. Check: exit 0.
+3. Heading structure of the lobby: `node tools/ui/headings.cjs --ids lobby`. Check: exit 0, one h1 and no skipped levels.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Set 1948 results (2026-12-16): 1 PASS (tap-size lobby 320 x 568: 144 targets, 0 under 44 px); 2 PASS (focus-return 1280 x 800: 707 dialogs, 0 lost focus); 3 PASS (headings lobby: clean, one title heading); no CSS change. 4 ship.
+- Queue status: set 1948 closed. Set 1949 next, written below.
+
+## Set 1949: lobby overlap and phone-landscape at the smallest sizes (written 2026-12-16)
+1. No lobby tile parts overlap at 390 by 844 with best-seed data: `node tools/ui/tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0, or each overlapping pair named with a fix or a reason.
+2. No lobby labels overlap their partners at 1280 by 800: `node tools/ui/overlap-check.cjs --ids lobby --width 1280 --height 800`. Check: exit 0.
+3. The lobby at the smallest phone held sideways: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids lobby`. Check: exit 0, or each finding named with a reason.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Set 1949 results (2026-12-16): 1 PASS (tile-parts 390 x 844 seed-best: 485 tiles, 0 overlapping badge pairs); 2 PASS (overlap-check lobby 1280 x 800: 644 controls, 0 overlapping pairs); 3 PASS (landscape-check lobby 320 x 568: sideways 0, action below 0); no CSS change. 4 ship.
+- Queue status: set 1949 closed. Set 1950 next, written below.
+
+## Set 1950: standing items 4 and 0b verified, then the lone pill (written 2026-12-16)
+1. Standing item 4 (Top Die pill separators at 390): already satisfied. The odds are their own block in `css/app.css` (line 1553, `body .td-pick .td-odds { display: block; }`), and a probe of `topdie` and `topdieboost` at 390 by 844 shows six "Highest N | odds to 1" pills with no dot at a line start. Marked DONE 2026-12-16.
+2. Standing item 0b (arcade main control below an 800 px desktop window): `node tools/ui/fold-check.cjs --width 1280 --height 800 --ids gemstack,gembreaker` gives 0 folds, 2 action buttons measured. Marked DONE 2026-12-16 for those two; the other arcade screens are a separate check.
+3. Standing item 0a (a lone pill on the last row of a pill row): measure the last-row count for each pill row class on every route at 390 px with a probe, and name each route with a lone last-row pill. Check: the probe finds no route, or each route found gets its row fixed in `css/app.css` and is re-measured.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Set 1950 results (2026-12-16): 1 DONE (standing 4 already satisfied: odds block, six pills, no dot at a line start); 2 DONE (standing 0b: fold-check 1280 x 800 gemstack, gembreaker: 0 folds); 3 PASS (audit pills 390 x 844 across 485 screens: clean, so no lone last-row pill); 4 no ship needed (no change). Visual review of the lobby (standing 3) at 390 and 1280: first screen reads well. Decision: the Daily tokens paragraph keeps its 84 px inset (`theme.css` line 270); it is the guard that keeps the first lines clear of the mascot, which sits at the card's top right. Recorded, not changed.
+- Queue status: set 1950 closed. Set 1951 next, written below.
+
+## Set 1951: screenshot review lap from the cursor (written 2026-12-16)
+1. Screenshot review at 390 px, six routes after the review cursor `chuckaluckboost`: `node tools/ui/audit.cjs shots --after chuckaluckboost --count 6 --out <scratchpad>/lap1951-390 --widths 390`. Look at each image; fix any clipping, cramped text or awkward spacing in `css/app.css`, then move the cursor to the last route. Check: `audit.cjs --ids <those six> --widths 390` exit 0.
+2. Screenshot review at 1280 px over the same six routes, same fix rule. Check: `audit.cjs --ids <those six> --widths 1280` exit 0.
+3. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`, and move the review cursor in the notes.
+- Set 1951 results (2026-12-16): 1 PASS (shots 390 after chuckaluckboost: 6 routes, horses, baccarat, threecard and their boosts, 12 images; reviewed horses, baccarat, threecard at 390; audit 390 for the six: clean). Findings: (a) Baccarat's Banker zone odds wrap to "pays / 0.95 to 1", three lines against two for Player and Tie; the zones share a row height and the names align, so accepted and recorded, not changed (a smaller font may not fit at 320 px). (b) Horse Race's Lobby link has a decorative swoosh behind it; decoration, accepted. 2 PASS (audit 1280 for the six: clean); 3 ship (no change to ship beyond the notes).
+- Review cursor: threecardboost (moved by set 1951).
+- Queue status: set 1951 closed. Set 1952 next, written below.
+
+## Set 1952: screenshot review lap from threecardboost (written 2026-12-16)
+1. Screenshot review at 390 px from the cursor `threecardboost`, six routes: `node tools/ui/audit.cjs shots --after threecardboost --count 6 --out <scratchpad>/lap1952-390 --widths 390`. Look at the images; fix clipping, cramped text or awkward spacing in `css/app.css`; move the cursor to the last route. Check: `audit.cjs --ids <those six> --widths 390` exit 0.
+2. The same six routes at 1280 px. Check: `audit.cjs --ids <those six> --widths 1280` exit 0.
+3. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Set 1952 results (2026-12-16, item 1 so far): the lap from threecardboost at 390 px: sicbo, topdie, repeatroll and boosts (12 images). Finding: the Sic Bo stake panel (the shared dark `.bj-panel`, radius 0) has square corners under the rounded pick panel above it. Fix: UI-1952-1 in `css/app.css`, `body .game:is(.sicbo, .sicboboost) .bj-panel { border-radius: 16px; }`, rounding only. Checks after: screenshot at 390 looks matched, audit sicbo,sicboboost at 390 and 1280 clean (exit 0). Top Die and Repeat Roll reviewed: clean; Top Die's light prompt box has square edges, accepted as the prompt strip. Review cursor: topdieboost (to be moved after this lap's item 2).
+- Set 1952 closed: 2 PASS (audit 1280 for sicbo, sicboboost, topdie, topdieboost, repeatroll, repeatrollboost: clean); 3 SHIPPED (3b7258321). Review cursor: topdieboost.
+- Queue status: set 1952 closed. Set 1953 next, written below.
+
+## Set 1953: screenshot review lap from topdieboost (written 2026-12-16)
+1. Screenshot review at 390 px from the cursor `topdieboost`, six routes: `node tools/ui/audit.cjs shots --after topdieboost --count 6 --out <scratchpad>/lap1953-390 --widths 390`. Look at the images, fix clipping, cramped text or awkward corners in `css/app.css` (appended rules, each with a UI-1953-n comment), and move the cursor to the last route. Check: `audit.cjs --ids <those six> --widths 390` exit 0.
+2. The same six at 1280 px. Check: exit 0.
+3. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Set 1953 results (2026-12-16): 1 DONE (lap from topdieboost at 390: craps, gemstack, bingo, gembreaker, marbles; 12 images). Finding: on the light pages (Gem Stack, Bingo) the instruction line is a cream strip with no padding, so its text touched the edges. Fix: UI-1953-1 in `css/app.css`, `body .game > .dice-message:not(:where([data-isle] *)) { padding: 6px 14px; border-radius: 14px; }`; the dark table (Craps) is untouched. Screenshot checked. Review cursor: marbles. 2 PASS (audit gemstack, bingo, craps at 390 and 1280: clean; audit craps, crapsboost, gemstack, gembreaker, bingo, marbles at 390 and 1280: clean). 3 ship.
+- Review cursor: marbles (moved by set 1953).
+- Set 1954 results (2026-12-16): 1 DONE (lap from marbles at 390: coinpusher, fivecard, gemswap, lottery, pachinko, penalty; 12 images). Finding: Coin Pusher's instruction strip sat on the dark dock with 0 px between them (UI-1953-1's padding made the strip reach the dock). Fix: UI-1954-1, `body .game.coinpusher > .dice-message { margin-bottom: 4px; }`. 8 px pushed the Drop button below the fold at 390 x 844, so 4 px was used. Checks: fold-check coinpusher 390 x 844: 0 folds; audit coinpusher, lottery, penalty at 390 and 1280: clean. Lottery's 6 px gap and Penalty's 28 px gap are fine. Review cursor: fivecard... next lap starts after the cursor the shots printed (see below).
+- Review cursor: lap 1954 printed next cursor fivecard; the review cursor is now fivecard (set 1954 viewed fivecard and the five after it).
+- Queue status: set 1954 closed. Set 1955 next: lap from fivecard at 390, then the audit at 1280; written at the start of the next run.

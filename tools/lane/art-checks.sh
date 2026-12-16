@@ -243,6 +243,10 @@ printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-1280-3" "$w123_code" "${w
 st_out=$(python3 tools/assets/board-panels.py --selftest 2>&1); st_code=$?
 printf '%-22s exit %s  %s\n' "selftest-owner-less" "$st_code" "$(printf '%s\n' "$st_out" | grep -E '^SELFTEST' | tail -1 | cut -c1-150)"
 [ "$st_code" -eq 0 ] || { rc=1; printf '%s\n' "$st_out" | tail -4; }
+# queue 256 (3): the cheap JSON modes parse and carry the schema marker (tools/lane/json-shapes.sh, about three seconds)
+js_out=$(bash tools/lane/json-shapes.sh 2>&1); js_code=$?
+printf '%-22s exit %s  %s\n' "json-shapes" "$js_code" "$(printf '%s\n' "$js_out" | tail -1)"
+[ "$js_code" -eq 0 ] || { rc=1; printf '%s\n' "$js_out" | head -5; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
