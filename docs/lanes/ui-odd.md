@@ -9208,7 +9208,15 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Census after set 1619 (561 by 844)
 - Expected: the 561 by 844 folds of set 1618 (5) are all handled by items 1 to 3 of set 1619: Dice Duel (2), Gumdrop Falls (2) and Bingo (1). The full-list run is not repeated in this set; the next set runs it.
 
-## Queue for set 1619 (items 1 to 3 done; full 561 census next)
+## Set 1619 census (561 by 844, full list, after the band rules)
+- Folds 1 of 456 action buttons: Blackjack (Deal 947 px, the parked item of set 1617). Was 5 at the start of set 1619 and 18 at the start of set 1617. Bingo, Dice Duel and Gumdrop Falls are clear.
+
+## Queue for set 1620 (start item 1 next)
+1. Vision: Blackjack at 561 by 844 (Deal 947 against 844): the zoom only moves it to 929 px, so the height sits in unzoomed blocks. Probe the stage's children (heights, margins) at 561 by 844 and find the tallest one; a band rule for that block (480 to 600 px wide, 800 to 900 px tall), checked for folds and overlaps. Check: fold-check, overlap-check at 561 by 844 and 390 by 844 on blackjack and blackjackboost.
+2. Vision: a phone regression census after sets 1617 to 1619 (412 by 915 full list, fold-check and tap-size). The band rules are at 480 to 600 px wide, so the phone bars should be unchanged. Check: folds 0 expected; any new fold or under-44 route named.
+3. Vision: the 390 by 844 full-list overlap census (overlap-check): the bet panels of the zoomed families have not been swept at 390 since sets 1607 to 1619. Check: overlapping pairs 0 expected; any pair named with its stage.
+
+## Queue for set 1619 (items 1 to 3 done)
 1. (done in set 1619) Vision: Dice Duel and Dice Duel Boost at 561 by 844 (Roll 850 against 844, 6 under): a small zoom in the 480 to 600 px, 800 to 900 px band (0.97), checked for folds and overlaps. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size counts recorded.
 2. (done in set 1619) Vision: Gumdrop Falls and boost at 561 by 844 (Spin 848, 4 under): the same band with a 0.97 zoom, checked the same way. Check: as item 1.
 3. (done in set 1619) Vision: Bingo at 561 by 844 (Call 897 px, 53 under): the set 1505 record says the Call area and the stat strip are the height; test a 0.9 zoom on Bingo alone in the band, then check folds and overlaps. Check: fold-check, overlap-check and tap-size at 561 by 844 and 1024 by 768 (unchanged).
