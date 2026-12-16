@@ -14,6 +14,9 @@
 set -u
 # --selftest-only (queue 243 (2)): just the owner-less refusal test from queue 242 (3), about a second, for a session that edits the board list.
 if [ "${1:-}" = "--selftest-only" ]; then
+  # queue 247 (2): run from the repo root; anywhere else the paths below do not exist
+  [ -f tools/assets/board-panels.py ] || { echo "--selftest-only must run from the repo root (no tools/assets/board-panels.py here)"; exit 1; }
+  echo "art-checks --selftest-only (queue 248 (2)): the owner-less refusal test, run alone"
   st_out=$(python3 tools/assets/board-panels.py --selftest 2>&1); st_code=$?
   printf '%s\n' "$st_out" | grep -E '^SELFTEST' | tail -1
   exit "$st_code"

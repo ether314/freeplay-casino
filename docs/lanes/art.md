@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Gate pointer (2026-12-16): the current queue is 243, at the end of this file (queue 242 is recorded above it).** The gate is `bash tools/lane/art-checks.sh --quick` (about 12 min; `--covers` about 2.5 min; `--blocks [FILE]` runs `--quick` and prints a verdict first). Verdict shapes: `VERDICT N blocks, N not at exit 0, TOTAL s, clean|dirty tree, N changed paths, N boards, N findings; slowest: name s (owner), ...` and `COVERS VERDICT: exit N, clean|dirty tree, N changed paths, boards N`. The board list is checked by `python3 tools/assets/board-panels.py --check`, with `--selftest` for the owner-less refusal (run by the gate).
+> **Gate pointer (2026-12-16): the current queue is 248, at the end of this file (queue 247 is recorded above it).** The gate is `bash tools/lane/art-checks.sh --quick` (about 12 min; `--covers` about 2.5 min; `--blocks [FILE]` runs `--quick` and prints a verdict first). Verdict shapes: `VERDICT N blocks, N not at exit 0, TOTAL s, clean|dirty tree, N changed paths, N boards, N findings; slowest: name s (owner), ...` and `COVERS VERDICT: exit N, clean|dirty tree, N changed paths, boards N`. The board list is checked by `python3 tools/assets/board-panels.py --check`, with `--selftest` for the owner-less refusal (run by the gate).
 
 > **Pointer (2026-12-16): the latest queue is at the end of this file (queue 224 is next). Blocked (kind 2, the owner decides, REVIEW.md): table covers re-rendered at 1020 px (queue 219 (3), queue 221 (2)), and the dice covers lossless or sharp-YUV (queue 210 (1)).**
 
@@ -17497,3 +17497,17 @@ QUEUE 247 (open, each with its check; written 2026-12-16):
 2. Vision: `--selftest-only` exits with its own message when run outside the repo root (no `tools/assets/board-panels.py`), instead of a Python traceback. Check: running it from `/tmp` prints one line and exits 1.
 3. Vision: the `--check` finding for an extra board names the commit that removed its paint, so the list fix is clear from the output. Check: an extra finding names a commit (the existing owner note) and exits 1 on a planted extra.
 RESULT queue 247 (1), 2026-12-16, DONE: the removal test compares the listed boards of its copy before and after `--write` and requires the same set, minus the owned extra. The selftest line says `other boards kept` and exits 0.
+RESULT queue 247 (2), 2026-12-16, DONE: `--selftest-only` run outside the repo root prints one line (`--selftest-only must run from the repo root ...`) and exits 1 (tested from /tmp). Inside the root it exits 0.
+RESULT queue 247 (3), 2026-12-16, DONE (already covered by queue 238 (1)): an extra board's finding names the commit that last changed its selector and exits 1. Tested in-process by excluding `.bb-board` from the found list: `.bb-board: in the list, but no stylesheet paints it as the flat panel any more (last changed in 7d7cb0008 ...)`, rc 1. No file was changed.
+QUEUE 248 (open, each with its check; written 2026-12-16):
+1. Vision: `board-panels.py --explain SELECTOR` prints the two tests a board is judged by (the flat-panel body test and the list membership), with the result of each. Check: `--explain .bb-board` prints both results and exits 0.
+2. Vision: `art-checks.sh --selftest-only` prints its mode name on its first line, so a pasted result says what ran. Check: the output's first line names the mode.
+3. Vision: the pointer at the top of this file names the latest queue each time a queue is written. Check: the pointer names queue 248.
+RESULT queue 248 (1), 2026-12-16, DONE: `board-panels.py --explain SELECTOR` prints the flat-panel test and the list test, each with its result. `.bb-board`: both pass (exit 0). `.nope-board`: both fail (exit 0). `--explain` with no selector exits 1 with one line.
+RESULT queue 248 (2), 2026-12-16, DONE: `art-checks.sh --selftest-only` prints `art-checks --selftest-only (queue 248 (2)): the owner-less refusal test, run alone` as its first line, then the SELFTEST line (exit 0).
+RESULT queue 248 (3), 2026-12-16, DONE: the pointer at the top of this file names queue 248 (checked with grep). It was set when queue 248 was written, so the check holds; the next queue must update it.
+QUEUE 249 (open, each with its check; written 2026-12-16):
+1. Vision: `--explain` also accepts several selectors in one call and prints both tests for each. Check: `--explain .bb-board .nope-board` prints four lines and exits 0.
+2. Vision: `board-panels --check --json` prints the counts and findings as one JSON object, for a script that reads the gate. Check: the output parses as JSON and carries `boards` and `findings`.
+3. Vision: `--selftest-only` returns the owned-removal test's copy size in its own field, so the number is not parsed from the sentence. Check: the JSON-free output carries `copy 90` on a line of its own. (Superseded if item 2 lands first.)
+RESULT queue 249 (1), 2026-12-16, DONE: `--explain` takes every selector after the flag and prints both tests for each. `--explain .bb-board .nope-board` prints four lines and exits 0. A bare `--explain` exits 1 with one line.
