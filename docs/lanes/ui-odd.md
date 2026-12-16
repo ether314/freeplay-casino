@@ -9157,9 +9157,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1613 (2026-12-16)
 - Item 1 (phone-bar regression census after sets 1607 to 1612, 456 routes): 390 by 844 folds 0 (455 action buttons), under 44 px 0 of 5866 targets; 412 by 915 folds 0 (456 action buttons). The desktop rules do not reach the phone bars.
 
-## Queue for set 1613 (item 1 done; start item 2 next)
+## Set 1613 item 2 (Roulette at 1280 by 720, 2026-12-16)
+- Overlaps were the table's bottom row (Bet on Black, Odd, Repeat last, Spin) over the chip row and the bet line: 22 pairs at 1280 by 720 and 0 at 1024 by 600. Fix (UI-1613 comment, css/app.css): the table's grid is zoomed 0.9 in the 600 to 760 px band. Result: overlaps 0 at both bars, folds 0. Cost: targets under 44 px 0 to 18 at 1280 by 720 and 0 to 48 at 1024 by 600 (the table's cells draw smaller). Tried: 0.8 (overlaps 0 but 92 targets at 1280 by 720, 50 at 1024 by 600) and 0.95 (2 overlaps left). Kept 0.9: an overlapped bet cell cannot be tapped at all, so overlaps outrank the smaller cells.
+
+## Queue for set 1613 (items 1 and 2 done; start item 3 next)
 1. (done in set 1613) Vision: a regression census after the set 1607 to 1612 desktop rules, at the phone bars: full list at 390 by 844 (fold-check and tap-size) and 412 by 915 (fold-check). Check: folds 0; any new under-44 route named; counts recorded in this file.
-2. Vision: the Roulette bet rows at 1280 by 720 (22 overlapping pairs: Undo and Clear over Spin). Measure the stage's bet row against Spin at this bar; a height change for the row only, with overlap-check at 1280 by 720 and 1024 by 600 on roulette and rouletteboost. Check: overlaps 0 at both bars; folds 0.
+2. (done in set 1613) Vision: the Roulette bet rows at 1280 by 720 (22 overlapping pairs: Undo and Clear over Spin). Measure the stage's bet row against Spin at this bar; a height change for the row only, with overlap-check at 1280 by 720 and 1024 by 600 on roulette and rouletteboost. Check: overlaps 0 at both bars; folds 0.
 3. Vision: the slot-style cabinets' zoom at 1280 by 720 (app.css around line 1207, zoom 0.65 on the pm buttons): test 0.8 on slots, slotsboost, gem3d and vaultrush for folds and overlaps. Check: folds 0 and overlaps 0 at both desktop bars; under-44 count recorded before and after.
 4. Vision: the 844 by 390 landscape bar full-list tap census after the set 1607 to 1612 rules (the bet tools now have a -10 px margin from 600 px tall). Check: landscape-check exit clean and the under-44 count compared with set 1604.
 5. Vision: the header back links at 1024 by 768 (3 targets at 35 to 37 px, the set 1607 rule's match): read the computed height on the route and fix the match. Check: tap-size on those routes at 1024 by 768 and 1280 by 720.
