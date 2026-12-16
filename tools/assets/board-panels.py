@@ -36,6 +36,17 @@ def listed(css):
     return [c.strip() for c in m.group(2).split(",")] if m else None
 
 
+def owner_of(selector):
+    """queue 237 (1): the commit that last changed the selector's count in css/ (usually the one that added it), for a cross-lane note."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "log", "-S" + selector, "--format=%h %s", "-1", "--", "css"], capture_output=True, text=True, timeout=60)
+        line = out.stdout.strip()
+        return f" (last changed in {line[:110]})" if line else ""
+    except Exception:
+        return ""
+
+
 def main():
     css = open(SCENE, encoding="utf-8").read()
     want = found()
@@ -44,6 +55,13 @@ def main():
         if have is None:
             print("RESULT board-panels: no list in css/scene.css to rewrite")
             return 1
+        if "--dry-run" in sys.argv:  # queue 237 (2): print what --write would change, and write nothing
+            added = [c for c in want if c not in have]
+            removed = [c for c in have if c not in want]
+            print(f"board-panels dry run: would add {len(added)} and remove {len(removed)}; css/scene.css unchanged")
+            for c in added + removed:
+                print(("add " if c in added else "remove ") + c)
+            return 0
         css = LIST.sub(lambda m: m.group(1) + ", ".join(want) + m.group(3), css, count=1)
         css = re.sub(r"the \d+ boards that each game stylesheet", f"the {len(want)} boards that each game stylesheet", css, count=1)
         open(SCENE, "w", encoding="utf-8").write(css)
@@ -55,7 +73,7 @@ def main():
     missing = [c for c in want if c not in have]
     extra = [c for c in have if c not in want]
     for c in missing:
-        print(f"{c}: a board in css/ with the flat panel, not in the list")
+        print(f"{c}: a board in css/ with the flat panel, not in the list{owner_of(c)}")
     for c in extra:
         print(f"{c}: in the list, but no stylesheet paints it as the flat panel any more")
     n = len(missing) + len(extra)
