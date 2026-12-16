@@ -54225,6 +54225,12 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 - Checks run clean this set: `tile-art` (910 tiles, 0 faults), `grid-widows` (clean), `stat-align` (the other 454 routes clean).
 - Queue status: set 1863 closed. Set 1864 next, from the Vision list at the start of the next run.
 
+## Set 1864: the coin-shower, pill and max-balance checks (2026-12-16; closed, no code change)
+1. (CHECKED clean) `shower-line` on all 456 routes in 7 batches (the full run times out; batches are clean): the result line is the pointer target under the coin shower on every route with a result line.
+2. (CHECKED clean) `max-balance` 4 screens, 0 faults; `dot-start` 458 screens at 390 by 844, 0 findings.
+3. (CHECKED, measurement) `two-pill-survey` at 390: 460 routes, 186 with an odds row, 0 stacked two-pill rows, 0 page errors. 22 routes have a last row with one pill spanned by the grid rule; that is the handled case, not a fault.
+- Queue status: set 1864 closed (no code change). The last several sets were checks that came back clean. Set 1865 next: write five new Vision items from the lane goal (phone and desktop look, not checks), each with its check, and start the first.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
