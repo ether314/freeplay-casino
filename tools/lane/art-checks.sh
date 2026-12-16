@@ -109,6 +109,13 @@ code=$?
 rm -rf "$fp_tmp"
 printf '%-22s exit %s  %s\n' "first-paint-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { printf '%s\n' "$out" | tail -4; }
+# lobby-cover-boxes (queue 222 item 2, informational): the lobby's covers drawn wider than their image at 390 px, at device scale 2 and 3 (about a minute each). It gates nothing; the owner's decision is in REVIEW.md.
+for dpr in 2 3; do
+  out=$(WIDTHS=390 DPR=$dpr NODE_PATH=$(npm root -g) timeout 300 node tools/playtest/lobby-cover-boxes.cjs 2>&1); code=$?
+  line=$(printf '%s\n' "$out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['390']; print('390 px at DPR $dpr: table %d of %d upscaled, dice %d of %d' % (d['byFamily'].get('table',{}).get('upscaled',0), d['byFamily'].get('table',{}).get('n',0), d['byFamily'].get('dice',{}).get('upscaled',0), d['byFamily'].get('dice',{}).get('n',0)))" 2>/dev/null)
+  printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes" "$code" "${line:-probe output not read}"
+  [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | tail -3; }
+done
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"

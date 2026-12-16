@@ -13,7 +13,7 @@ const srv = http.createServer((q, s) => {
   const { chromium } = require('playwright');
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const out = {};
-  for (const w of [320, 390, 1280, 1920]) {
+  for (const w of (process.env.WIDTHS || '320,390,1280,1920').split(',').map(Number)) {
     const ctx = await b.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: DPR });
     const pg = await ctx.newPage();
     await pg.goto(`http://localhost:${srv.address().port}/`, { waitUntil: 'load' });
