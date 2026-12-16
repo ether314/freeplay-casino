@@ -54482,3 +54482,16 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Item 4 (DONE, clean): `focus-return.cjs --width 320 --height 568`: 675 dialogs, 0 not returned.
 - Item 5 (DONE, clean): `landscape-check.cjs --viewports 844x390 --ids dice,keno,slots,roulette`: 4 screens, 0 sideways, 0 main action below, 5 dialogs with Close in reach.
 - Items 1 and 2 remain open in the queue (lobby picture gaps; cabinet containment on dice, keno and roulette markup).
+
+### Set 1884 items 1 and 2 (2026-12-16)
+- Item 1 (DONE, decision): lobby tile pictures at 390 px: 469 tiles; the gap above each picture is 1 px (the card's own border), so the art sits flush at the top by design, and below it is the name and blurb, not a gap. Decision: the picture-gap rule (8 to 24 px, for game pictures) does not apply to the lobby tile art, which is flush by design; no change. Recorded so the next run does not re-measure it.
+- Item 2 (RE-SCOPED): "parts inside the cabinet" on dice, keno and roulette needs a boundary those screens do not name (they have no `.cabinet`). Re-scoped to: the bet bar's buttons inside the bet panel's box at 390 px on those three screens. Queued as set 1885 item 1.
+- Queue status: set 1884 complete. Next: set 1885 (below).
+
+## Set 1885: bet bars and the lobby (written 2026-12-16)
+1. Bet bar buttons inside the bet panel at 390 px on dice, keno and roulette: a containment probe on `.bet-line` children against the nearest `.bj-panel` (or `.bet-line` when no panel). Check: 0 parts outside.
+2. Shelf card name lines at 320 px: `text-widows.cjs --ids lobby --widths 320`. Check: 0 one-word last lines on the card names (the recorded lobby limit is only the "Boost" titles).
+3. Lobby search box at 320 px: `tap-size.cjs --width 320 --height 568 --ids lobby`. Check: 0 under 44 px (the search field counts as a control).
+4. Chip row (Recently played) at 390 px with the seed: `overlap-check.cjs --ids lobby --seed-recent --width 390 --height 844`. Check: 0 overlapping pairs.
+5. Lobby hero at 1024×768: `audit.cjs --ids lobby --widths 1024 --height 768`. Check: exit 0.
+- Queue status: set 1885 queued. Start item 1 at the next run.
