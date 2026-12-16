@@ -54099,7 +54099,18 @@ Written at the close of set 1840. The lane has run the landscape checks at phone
 3. (open) `overlap.cjs --root .game-head --widths 844`: 0 screens with an overlap at phone landscape. Check: 0 of the screens with the header.
 4. (open) `picture-gap.cjs --min 10 --width 1024 --height 768`: 0 closer than 10 px, or each named.
 5. (open) `audit.cjs contrast --widths 1024 --height 768`: CONTRAST clean on the screens at tablet landscape. Check: exit 0, or each failing line named with its fix.
-- Queue status: set 1843 written; item 1 next.
+- Set 1843 results: (1) `focus-contrast --width 1024 --height 768`: 0 of 7,899 focused controls under 3:1. (2) `clip-scan --width 844 --height 390`: 0 clipped labels. (3) `overlap --root .game-head --widths 844`: 0 of 442 screens. (4) `picture-gap --min 10 --width 1024 --height 768`: 0 of 100 closer than 10 px. (5) `audit contrast --widths 1024 --height 768`: clean on 441 screens.
+- Set 1843 closed.
+
+## Set 1844: the names, titles and lobby returns, re-run after the last changes (queue)
+Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers.
+1. (open) `name-check.cjs`: exit 0 (each game screen's heading and Paytable title name its lobby tile). Check: exit 0, or each mismatch named and fixed in the game's copy.
+2. (open) `title-check.cjs`: exit 0 (each route's tab title names its tile). Check: exit 0, or each mismatch named.
+3. (open) `return-text.cjs --lobby`: exit 0 (each lobby tile's "N% return" matches its game note). Check: exit 0, or the mismatch named and fixed in the game's copy, not the note.
+4. (open) `text-widows.cjs --ids lobby --widths 1280`: 0 one-word last lines. Check: 0, or each named.
+5. (open) `dialog-widows.cjs`: exit 0 (no paragraph in the dialogs at 390 ends on one word). Check: exit 0.
+- Queue status: set 1844 written; item 1 next.
+
 
 
 
