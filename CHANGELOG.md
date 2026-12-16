@@ -501,6 +501,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Three Doors' landscape zoom is 85% on a 667 by 375 phone
+
+- On a phone held sideways at 667 by 375, Three Doors is zoomed to 85% instead of 90%, so two more of its tap targets reach the 44 px minimum (16 under it, was 18). The fold, the overlaps and every other screen are unchanged.
+
 ## UI lane: Marbles fits a tablet-width window at 800 to 900 px tall
 
 - On a window 480 to 600 px wide and 800 to 900 px tall, the Marbles screen is zoomed to 90%, so its Start race button sits above the 844 px fold. Its pick squares and back link stay at their size, since 49 px squares pushed the screen below the fold again. Phone and desktop widths are unchanged.

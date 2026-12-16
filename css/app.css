@@ -3221,7 +3221,7 @@ body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff; }
 }
 
 /* Set 1608: Three Doors and boost on a phone held sideways, up to 700 px wide (667 by 375): Deal ended 14 px under the fold in the two-column landscape layout. The game is zoomed 0.9 in this band; fold priority over the 18 targets under 44 px that this makes (recorded in the lane notes). 844 by 390 is unchanged (0 targets under 44 px). */
-@media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 700px) { body .game.threedoors, body .game.threedoorsboost { zoom: 0.9; } }
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 700px) { body .game.threedoors, body .game.threedoorsboost { zoom: 0.85; } }
 
 /* Set 1605: Sum to Ten and boost at 360 by 800: Roll ended 10 px under the fold after the panel's rows; the bet panel takes a 4 px top margin in this band. */
 @media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {

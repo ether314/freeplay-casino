@@ -9245,10 +9245,13 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1624 item 2 (561 by 844 fold census, 2026-12-16)
 - Folds 0 across 462 routes (101 stages measured, 0 gaps outside the band). The Blackjack felt fix of set 1620 holds: no fold remains at this bar.
 
+## Set 1624 item 3 (Three Doors at 667 by 375, 2026-12-16)
+- Zoom 0.9 to 0.85 in the landscape band (app.css, the threedoors rule): targets under 44 px 18 to 16; folds 0; overlaps 0 (2 routes). Kept: small gain, nothing lost. The remaining 16 are the door and pick buttons at the stage's own size, parked as the fold-priority trade-off.
+
 ## Queue for set 1624 (next; written 2026-12-16)
 1. (done in set 1624: census recorded, no change) 1280 by 720 small-target census after set 1623 (`node tools/ui/tap-size.cjs --width 1280 --height 720`): record the count per family and the three largest, and fix one family only if its fix adds no fold or overlap. Check: census recorded; fold-check and overlap-check at 1280 by 720 both 0 after any change.
 2. (done in set 1624: folds 0) 561 by 844 full fold census (`node tools/ui/fold-check.cjs --width 561 --height 844`), last re-run before the Blackjack felt fix of set 1620. Check: folds recorded; any new fold fixed with its tap count noted.
-3. Landscape 667 by 375 Three Doors tap targets (18 under 44 px, set 1608): try a zoom of 0.85 in that band only. Check: fold-check at 667 by 375 stays 0; Three Doors small-target count recorded either way.
+3. (done in set 1624: 18 to 16, kept) Landscape 667 by 375 Three Doors tap targets (18 under 44 px, set 1608): try a zoom of 0.85 in that band only. Check: fold-check at 667 by 375 stays 0; Three Doors small-target count recorded either way.
 
 ## Queue for set 1623 (items 1 and 2 done; item 3 next)
 1. (done in set 1623: 0 folds, 0 overlaps) Vision: a 1280 by 800 desktop census (fold-check and overlap-check, full list): a common laptop bar not yet swept since sets 1607 to 1622. Check: folds and overlaps recorded; any new one named with its cause.
