@@ -69,7 +69,7 @@ server.listen(0, '127.0.0.1', async () => {
       await page.getByRole('button', { name: 'Paytable' }).click();
       await page.waitForSelector('[role="dialog"]');
       const ptx = await page.locator('[role="dialog"]').innerText();
-      check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /12 equally/.test(ptx) && /You choose/.test(ptx) && /Press with a die/.test(ptx), 'the Paytable states the ' + v.pct + '% return for every call');
+      check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /12 equally/.test(ptx) && /You choose/.test(ptx) && /Press with a die/.test(ptx), 'the Paytable states the ' + v.pct + '% return for every choice');
       await page.keyboard.press('Escape');
     }
     // leaving with a head waiting for its choice pays the take-it amount (a head was won): deal until a head
