@@ -55177,4 +55177,10 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Shelf reach at 1024 by 768: the probe of set 1905 item 5 at 1024 (every shelf's last card reachable). Check: 0 unreachable.
 4. Widows on the lobby at 1440: `node tools/ui/text-widows.cjs --ids lobby --widths 1440`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1933 queued. Start item 1 at the next run.
+## Set 1933 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `overlap-check --ids lobby --width 1024 --height 768`: 640 controls, 0 overlapping pairs.
+- Item 2 (CLEAN): `tile-parts --seed-best --width 1024 --height 768`: 481 tiles, 0 overlapping badge pairs, 0 parts outside their tile.
+- Item 3 (CLEAN): shelf reach at 1024 by 768: 7 shelves, all scrollable, 0 unreachable last cards.
+- Item 4 (CLEAN): `text-widows --ids lobby --widths 1440`: 1944 measured, 0 one-word last lines.
+- Item 5: nothing to ship.
+- Queue status: set 1933 closed. Set 1934 is the next section; it is written in the next entry.
