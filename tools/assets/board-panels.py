@@ -89,6 +89,9 @@ def main():
         css = LIST.sub(lambda m: m.group(1) + ", ".join(want) + m.group(3), css, count=1)
         css = re.sub(r"the \d+ boards that each game stylesheet", f"the {len(want)} boards that each game stylesheet", css, count=1)
         open(SCENE, "w", encoding="utf-8").write(css)
+        added = [c for c in want if c not in have]
+        removed = [c for c in have if c not in want]
+        print(f"board-panels: added {len(added)}, removed {len(removed)}")  # queue 245 (3)
         print(f"board-panels: wrote {len(want)} boards to css/scene.css")
         return 0
     if have is None:
