@@ -9345,8 +9345,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - 474 routes, 11 folds (fold-check.cjs --width 360 --height 800). Stage gaps outside the band: 0.
 - Balloon Pump and boost (Deal 814), Pair Flip and boost (Deal 813), Hot Cold and boost (Deal 832), Treasure Dig and boost (Deal 832), Dial Window and boost (Deal 830): all 13 to 32 px under. Lottery (Draw 904): the known 360 by 800 case (UI-O1352-1, the Draw at 883 px was decided earlier; now 904 on this tree).
 
-## Queue for set 1639 (next; written 2026-12-16)
-1. Pair Flip and Balloon Pump at 360 by 800 (813 and 814 px, 13 and 14 px under): one band zoom at 0.95 (the 360 px band, 780 to 820 px tall), for those four routes. Check: fold-check 360 by 800 0 folds on pairflip, pairflipboost, balloonpump, balloonpumpboost; overlap-check 360 by 800 0 on those routes.
+## Set 1639 item 1 (Pair Flip and Balloon Pump at 360 by 800, 2026-12-16)
+- Before: Pair Flip Deal 813, Balloon Pump Deal 814 (13 and 14 px under). Rule (app.css UI-O1639-1, 341 to 380 px wide and 780 to 820 px tall): `.game:is(.pairflip, .balloonpump) { zoom: 0.95 }`. After: folds 0 on the four routes; overlaps 0 (106 controls); 390 by 844 folds 0.
+- Trade-off recorded: small tap targets on the four rise from 0 to 12. Fold outranks them, as in set 1638.
+
+## Queue for set 1639 (item 1 done; item 2 next)
+1. (done in set 1639 item 1: 0 folds; small targets 0 to 12, recorded)
 2. Hot Cold and Treasure Dig at 360 by 800 (832 px, 32 px under): a 0.9 band zoom, one family at a time. Check: as item 1, on hotcold, treasuredig and their boosts.
 3. Dial Window at 360 by 800 (830 px): measured alone first, because its sectors overlap at the 12 by 12 corners (see KNOWN_OVERLAPS). Check: fold-check 0 folds on dialwindow; overlap-check 0 new pairs.
 4. Lottery's Draw at 360 by 800 (904 px): re-measure the UI-O1352-1 decision on this tree before changing it. Check: the table of zoom against Draw bottom, recorded in these notes.

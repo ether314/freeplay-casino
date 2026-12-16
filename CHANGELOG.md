@@ -525,6 +525,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Pair Flip and Balloon Pump's buttons are on screen on a 360 by 800 phone
+
+- Pair Flip and Balloon Pump (and their Boost versions) are at 95% on a 360 by 800 phone, so Deal sits on screen (it was 13 and 14 px under). Phones at 390 by 844 and up are unchanged.
+
 ## UI lane: Dragon Tiger and Five Card's Deal buttons are on screen on a 320 by 568 phone
 
 - Dragon Tiger (with a shorter table, at 80%) and Five Card (at 75%) on a 320 by 568 phone, so Deal sits on screen (they were 279 and 121 px under the fold). Some chips and cards are smaller on that phone. Phones at 390 by 844 and up are unchanged.
