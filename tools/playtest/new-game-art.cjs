@@ -29,13 +29,14 @@ server.listen(0, '127.0.0.1', async () => {
         const tile = page.locator(`a.tile[href="#/${id}${suffix}"]`);
         check(await tile.count() === 1, `${width}px: the lobby has a tile for ${id}${suffix}`);
         await tile.scrollIntoViewIfNeeded();
-        await page.waitForSelector(`a.tile[href="#/${id}${suffix}"] .art-ga svg.ga-svg`, { timeout: 5000 }).catch(() => {});
+        await page.waitForSelector(`a.tile[href="#/${id}${suffix}"] .art-ga svg.ga-svg, a.tile[href="#/${id}${suffix}"] .art[class*="-cover-"] img`, { timeout: 5000 }).catch(() => {});
+        // a picture is either the game's own SVG (.art-ga) or, since the art lane's table covers, a rendered cover image (.art-table-cover, .art-coin-cover and the like)
         const info = await tile.evaluate((t) => {
-          const art = t.querySelector('.art-ga');
-          const svg = art && art.querySelector('svg.ga-svg');
-          if (!svg) return null;
-          const a = art.getBoundingClientRect(), s = svg.getBoundingClientRect(), tr = t.getBoundingClientRect();
-          return { cls: [...art.classList].find((c) => c.startsWith('art-ga-')), w: Math.round(s.width), h: Math.round(s.height), inside: s.left >= tr.left - 1 && s.right <= tr.right + 1 && s.top >= a.top - 1 && s.bottom <= a.bottom + 1, shapes: svg.querySelectorAll('*').length };
+          const art = t.querySelector('.art-ga') || t.querySelector('.art[class*="-cover-"]');
+          const pic = art && (art.querySelector('svg.ga-svg') || art.querySelector('img'));
+          if (!pic) return null;
+          const a = art.getBoundingClientRect(), s = pic.getBoundingClientRect(), tr = t.getBoundingClientRect();
+          return { cls: [...art.classList].find((c) => c.startsWith('art-ga-') || /^art-[a-z]+-cover-/.test(c)), w: Math.round(s.width), h: Math.round(s.height), inside: s.left >= tr.left - 1 && s.right <= tr.right + 1 && s.top >= a.top - 1 && s.bottom <= a.bottom + 1, shapes: pic.tagName.toLowerCase() === 'img' ? 3 : pic.querySelectorAll('*').length };
         });
         if (!info) throw new Error(`${width}px: ${id}${suffix} has no new picture`);
         if (info.w < 60 || info.h < 40 || !info.inside || info.shapes < 3) throw new Error(`${width}px: ${id}${suffix} picture is ${JSON.stringify(info)}`);
