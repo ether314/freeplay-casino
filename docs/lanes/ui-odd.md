@@ -9352,7 +9352,7 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Queue for set 1639 (item 1 done; item 2 next)
 1. (done in set 1639 item 1: 0 folds; small targets 0 to 12, recorded)
 2. (done in set 1639 item 2: 0 folds; small targets 0 to 20, recorded)
-3. Dial Window at 360 by 800 (830 px): measured alone first, because its sectors overlap at the 12 by 12 corners (see KNOWN_OVERLAPS). Check: fold-check 0 folds on dialwindow; overlap-check 0 new pairs.
+3. (done in set 1639 item 3: 0 folds; the 8 corner pairs accepted as known for 360 by 800 and 375 by 667)
 4. Lottery's Draw at 360 by 800 (904 px): re-measure the UI-O1352-1 decision on this tree before changing it. Check: the table of zoom against Draw bottom, recorded in these notes.
 
 ## Queue for set 1638 (item 1 done; item 2 next)
