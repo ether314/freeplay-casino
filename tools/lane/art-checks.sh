@@ -136,6 +136,10 @@ printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-1920" "$w19_code" "${w19_
 w32_out=$(WIDTHS=320 DPR=2 NODE_PATH=$(npm root -g) timeout 300 node tools/playtest/lobby-cover-boxes.cjs 2>&1); w32_code=$?
 w32_line=$(printf '%s\n' "$w32_out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['320']['byFamily']; print('320 px at DPR 2: ' + ', '.join('%s %d of %d upscaled' % (k, d[k]['upscaled'], d[k]['n']) for k in ('table', 'dice', 'other') if k in d))" 2>/dev/null)
 printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-320" "$w32_code" "${w32_line:-probe output not read}"
+# 1920 px per family at DPR 3 (queue 228 (1), informational): the wide desktop at the denser density, for the record. It gates nothing.
+w193_out=$(WIDTHS=1920 DPR=3 NODE_PATH=$(npm root -g) timeout 300 node tools/playtest/lobby-cover-boxes.cjs 2>&1); w193_code=$?
+w193_line=$(printf '%s\n' "$w193_out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['1920']['byFamily']; print('1920 px at DPR 3: ' + ', '.join('%s %d of %d upscaled' % (k, d[k]['upscaled'], d[k]['n']) for k in ('table', 'dice', 'other') if k in d))" 2>/dev/null)
+printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-1920-3" "$w193_code" "${w193_line:-probe output not read}"
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"

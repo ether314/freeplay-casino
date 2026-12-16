@@ -1,3 +1,7 @@
+## Games lane: new game Hot and Cold and Hot and Cold Boost
+
+- Pick a number from 1 to 9 against a hidden one: exact, hot, warm or cold pays by the number you picked, and every number returns exactly 96.0000%. Boost 102.0000%. Play money only.
+
 ## Games lane: new game Treasure Dig and Treasure Dig Boost
 
 - Dig any square of a 3 by 3 field for a buried treasure: a hit, near or far pays by the square you dug, and every square returns exactly 96.0000%. Boost 102.0000%. Play money only.
@@ -476,6 +480,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 ## UI lane: Roulette's table no longer overlaps its chips and bet line on a short desktop screen
 
 - On a desktop screen 600 to 760 px tall (such as 1280 by 720), Roulette's table is drawn at 90 percent, so its bottom row no longer sits on the chip row and the bet line. Nothing changes on taller screens or on phones.
+
+## UI lane: Blackjack's Deal button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Blackjack table is 520 px tall instead of 633 px, so Deal is on screen. The table is shorter, not zoomed. Nothing changes on phones or on wider screens.
 
 ## UI lane: Bingo's Call button is on screen on a tablet 561 by 844
 
