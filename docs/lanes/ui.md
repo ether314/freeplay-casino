@@ -54220,6 +54220,11 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 1. (PARKED, Tried: 4 times in all) Two-tone ring on `.gdf-opt:focus-visible` (white 3 px outline plus a dark `#1d0a33` box-shadow halo). Outline offset 2 px and a 5 px halo: Buy free spins 2.13:1 (1280 by 800) and 2.59:1 (boost). Outline offset 0 and a 3 px halo: 1.89:1 and 2.40:1; 390 px passes; 1024 px fails. The focus-contrast tool reads the pixels just beside the outline, and those stay pink: the halo is not read. Reverted: no change. Unblock would need a different measure of the ring (for example a 1 px light ring plus a 3 px dark ring drawn outside the outline) and the tool's reading checked against the pixels it samples. Recorded as a known limit: Gumdrop's Buy button stays at 2 to 2.4:1 focus at 1024 and 1280 px; the keyboard audit still passes (it has an outline).
 - Queue status: set 1862 closed (parked, no change). Set 1863 next, from the Vision list at the start of the next run.
 
+## Set 1863: stat rows and a sweep of the shared checks (2026-12-16)
+1. (DONE, UI-1863-1) `stat-align` (390 by 844, all 456 routes in 7 batches; the full run crashes on the browser, so batches): Mines and Mines Boost had the MULTIPLIER and PROFIT values 6 px apart (value tops 260 and 266). Cause: the two value strings have different line heights (1.00× is 42 px, the profit value 36 px), and the MULTIPLIER label wraps differently. Fix, scoped to `.game:is(.mines, .minesboost) .mn-readout`: labels get the Dice readout's two-line height, and values a fixed 30 px line. Check: `stat-align --ids mines,minesboost` exit 0; `audit --ids mines,minesboost` exit 0 at 320 by 568, 390 by 844 and 1280 by 800.
+- Checks run clean this set: `tile-art` (910 tiles, 0 faults), `grid-widows` (clean), `stat-align` (the other 454 routes clean).
+- Queue status: set 1863 closed. Set 1864 next, from the Vision list at the start of the next run.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
