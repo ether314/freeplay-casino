@@ -54820,4 +54820,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Lobby with no script: fallback message is 47 characters (set 1888). Decision: show a single line "Turn on JavaScript to play" in `index.html` (ui-owned). Check: `audit.cjs --ids lobby` exit 0 with JavaScript disabled, the line is visible at 390 px.
 4. Lobby scroll position restore after returning from a game (back button): probe that scrollTop is restored within 1 px for the same route. Check: probe exit 0.
 5. Lobby tile count per shelf at 1440 by 900 (the shelves scroll sideways): `tap-size` and `overlap-check` already pass; the check here is `shelf reach` probe at 1440: every shelf card reachable by its scroll control. Check: 0 unreachable.
-- Queue status: set 1906 queued. Start item 1 at the next run.
+## Set 1906 results (2026-12-16)
+- Item 1 (DONE, clean): press state. A first probe read `none` in both states because the first tile sat under the filter bar; re-probed on tile 20 (scrolled into view): hover lifts it 4 px, `:active` scales it to 0.97. No change.
+- Item 2 (DONE, clean): running animations on the lobby at 390 px: 0 under `prefers-reduced-motion: reduce`, 11 under no-preference (feel-lane art: coin, mascot, stars, clouds). No change.
+- Item 3 (DONE, FIXED): with JavaScript off the lobby showed "Freeplay needs JavaScript to run." flush at the left edge (0 px gutter, no style) at 390 px. `index.html` now wraps the message in a styled paragraph (16 px padding, Nunito 700 18 px, the theme's text token). Decision: keep the existing text, add the gutter and style. Screenshot read: the gutter is 16 px. Shipped with this set.
+- Item 4 (DONE, clean; the probe was corrected): a first run looked like a restore defect (2916 px back against 1400 px before). The scroll log shows the probe's click on a tile in a horizontal shelf scrolled the page to that tile (2916 px) before the route changed; the lobby then restored 2916 px, which is the position the player was at. No defect; no change.
+- Item 5 (DONE, clean): shelf reach at 1440 by 900: 7 shelves, all scrollable, last card reachable on each (overflow 1698 to 2628 px). No change.
+
+## Set 1907: the lobby's next checks and fixes (written 2026-12-16)
+1. Lobby with no script at 1280 px: `index.html` fallback is styled at desktop too (the paragraph sits at the top left with 16 px padding). Check: a screenshot read; `text-widows --ids lobby --widths 1280` exit 0 unchanged.
+2. Tile names in the blurb and the search results at 390 px after a query "slot": `overlap-check --ids lobby --filter` is not enough; probe that each filtered tile's name still contains its title (the `<mark>` split keeps the text). Check: 0 tiles whose accessible name lacks the title.
+3. Featured banner keyboard: Tab reaches each banner dot, and Enter on a dot moves the banner. Check: a probe; any dot not reachable or not operable is fixed in js/lobby.js (ui-owned).
+4. Recent chips at 1440 px with the seed: `overlap-check --ids lobby --seed-recent --width 1440 --height 900`. Check: exit 0.
+5. Dialog "Your numbers" at 320 px: `audit.cjs --ids progress --widths 320`. Check: exit 0.
+- Queue status: set 1907 queued. Start item 1 at the next run.
