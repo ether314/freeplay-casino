@@ -54977,4 +54977,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Tablet band at 768 by 1024: `node tools/ui/overlap-check.cjs --ids lobby --width 768 --height 1024`. Check: exit 0.
 4. Tablet band at 768 by 1024: `node tools/ui/fold-check.cjs --width 768 --height 1024 --ids lobby`. Check: exit 0, the lobby's no-action result recorded.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1918 queued. Start item 1 at the next run.
+## Set 1918 results (2026-12-16, all clean; no change needed)
+- Item 1 (DONE, clean): search "dice" at 320 by 568: 102 visible tiles, 0 whose name lacks its title.
+- Item 2 (DONE, clean): the Slots chip is reached and selected with Enter (aria-selected true) and shows 21 tiles; with "dice" added the empty state reads "0 games match “dice” in Slots".
+- Item 3 (DONE, clean): `overlap-check --ids lobby --width 768 --height 1024`: 636 controls, 0 overlapping pairs.
+- Item 4 (DONE, exit 0, the lobby limit recorded): `fold-check --width 768 --height 1024 --ids lobby`: 0 action buttons, 0 stages measured.
+- Item 5: nothing to ship (no change in this set).
+
+## Set 1919: the lobby's tile names and blurbs, read by a screen reader's order (written 2026-12-16)
+1. Reading order of the lobby headings at 390 by 844: list every heading and its level in DOM order (`h1`, `h2`, `h3`, with the shelf titles). Check: one `h1`; no level skipped (an `h1` followed by an `h3` is a finding, fixed in js/lobby.js).
+2. Each shelf is a named group (`role=group` with `aria-label`): probe that all shelves on the lobby have a non-empty label. Check: 0 unnamed.
+3. The tile link's blurb is read once: the tile's `aria-hidden` ENTER cue is excluded from the name (set 1903 item 1). Probe the name of 10 tiles at 390 and check no "ENTER" appears. Check: 0 names containing ENTER.
+4. The featured region is named "Featured" and carries `aria-roledescription=carousel`: probe. Check: both present.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1919 queued. Start item 1 at the next run.
