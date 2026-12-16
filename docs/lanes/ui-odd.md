@@ -9053,7 +9053,16 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1578 (2026-12-16)
 - Item 1 (desktop bet tools, 150 small targets left at 1280 by 720 after set 1577): the half, double and clear buttons (`.dice-bet-tools > .btn`) and `.bet-line > .btn` are 44 by 44 px in CSS on the 1024 px and 600 px band. The 42 px width was the short side. Result at 1280 by 720 (set 1558 routes): under 44 px 0 (630 targets; was 150). At 1024 by 600: under 44 px 0, folds 0, overlaps 0. Folds 0 and overlaps 0 at 1280 by 720.
 
-## Queue for set 1579 (item 2 next)
+## Queue for set 1580 (start item 1 next)
+1. Vision: run the full landscape-check on the 50 set 1558 routes at 568 by 320 and 667 by 375 after the desktop rules (set 1577 and 1578 touch only min-width 1024 px). Check: landscape-check exit 0; no SIDEWAYS or BELOW lines.
+2. Vision: the desktop back link at 1024 by 768 (landscape tablet) on the 50 routes: fold-check and tap-size recorded. Check: counts recorded; no route folds.
+3. Vision: a short write-up in the lane notes of which rule bands (min-width and max-height) each set 1560 to 1578 rule uses, so the next session can find them. Check: the list names every band used.
+
+## Set 1579 (2026-12-16)
+- Item 2 (decision: is the desktop bar a committed bar?): Decided no for CLAUDE.md, which only the owner changes. Lane decision: 1280 by 720 and 1024 by 600 are kept as measured desktop bars in this lane's notes (zero folds, zero overlaps, zero under 44 px on the 50 set 1558 routes since set 1578). Reason: the lane goal is phone and tablet first; desktop stays guarded by the census, not by a committed bar. Rejected: adding it to CLAUDE.md (an owner file).
+- Item 3 (census table): row added below: 1280 by 720 desktop, 0 under 44 px after set 1578 (was 234 in set 1575, 150 after set 1577); folds 0.
+
+## Queue for set 1580 (start item 1 next)
 1. (done in set 1578: under 44 px 0 at 1280 by 720.)
 2. Vision: the desktop bar decision (see item 3 of set 1575) recorded in the notes. Check: decision written with the reason.
 3. Vision: add the desktop census to the census table in the notes (1280 by 720: 0 under 44 px after set 1578). Check: table row present.
@@ -9098,6 +9107,7 @@ The queue has no unblocked item. Five new items, each with its check:
 | 900 by 600 | 0 | 0 |
 | 1024 by 600 | 0 | 0 |
 | 1024 by 768 | 0 | 0 |
+| 1280 by 720 (desktop, after set 1578) | 0 (was 234 at set 1575) | 0 |
 | 320 by 568 (not a committed bar) | 0 | 50 |
 
 Item 3 (census table): written. The 568 by 320 row is the two-half census of set 1563 on the full route list, not the 50-route set.
