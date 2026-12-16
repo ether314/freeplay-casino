@@ -315,6 +315,8 @@ const GAMES = [
   { id: 'nextcardboost', name: 'Next Card Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · call the next card higher, lower or the same · a sharp call pays 4.08× · 102% return for every call', mod: lazy('./games/nextcard-boost.js'), art: gameArt.artNextCard },
   { id: 'presswin', name: 'Press Your Win', cat: 'table', badge: 'NEW', blurb: 'Flip a coin: heads wins 1.92×, then take it or press it with a coin (3.84×) or a die (11.52×) · 96% return for every choice', mod: lazy('./games/presswin.js'), art: gameArt.artPressWin },
   { id: 'presswinboost', name: 'Press Your Win Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · flip a coin, then take or press your win · up to 12.24× · 102% return for every choice', mod: lazy('./games/presswin-boost.js'), art: gameArt.artPressWin },
+  { id: 'twinwheels', name: 'Twin Wheels', cat: 'table', badge: 'NEW', blurb: 'Two wheels, three and four sectors: choose one of six bets on how they land · the corner pays 11.52× · 96% return for every bet', mod: lazy('./games/twinwheels.js'), art: gameArt.artTwinWheels },
+  { id: 'twinwheelsboost', name: 'Twin Wheels Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · two wheels, six bets on how they land · the corner pays 12.24× · 102% return for every bet', mod: lazy('./games/twinwheels-boost.js'), art: gameArt.artTwinWheels },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -871,6 +873,8 @@ TRACK_FOR.nextcard = 'lounge';
 TRACK_FOR.nextcardboost = 'lounge';
 TRACK_FOR.presswin = 'lounge';
 TRACK_FOR.presswinboost = 'lounge';
+TRACK_FOR.twinwheels = 'lounge';
+TRACK_FOR.twinwheelsboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';

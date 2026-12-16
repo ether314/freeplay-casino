@@ -9369,7 +9369,78 @@ The queue has no unblocked item. Five new items, each with its check:
 - 6083 targets checked, 88 under 44 px. By route: Lottery 50 (49 before its set 1639 rule, so one added), Hot Cold and Treasure Dig 5 each per route (the set 1639 zooms: 0 before), Balloon Pump 3, Pair Flip 3 and Dial Window 3 per route (0 before). The lane's additions at this bar: about 40 targets, all on the routes named in sets 1639.
 - Decision: kept (the fold on those routes is the trade). The per-family baselines of set 1639 are the reference; no rule changed.
 
-## Queue for set 1643 (item 1 done; item 2 next)
+## Set 1643 items 2 and 3 (412 by 915 taps, and the scrolls at 320 by 568, 2026-12-16)
+- 412 by 915: 6133 targets checked, 0 under 44 px. The primary bar is clean.
+- Scrolls at 320 by 568 (probe reach320.cjs in the scratchpad): Chuck-a-luck Roll at 677 px (document 895 px), Slots SPIN at 746 (1031), Keno Play at 1513 (1782): each is in the scrollable page and comes into view with one scroll. Five Card's Deal is at 522 (on the fold since set 1638). The decided scrolls are reachable; the scroll is the trade recorded in set 1641.
+
+## Set 1644 item 1 (the tap cost of the 320 by 568 zooms, against the unzoomed build, 2026-12-16)
+- Measured with each family's rule in place, and with the rule removed in a temporary copy of app.css (both bars 320 by 568, base and Boost): Card Run 0 to 8, Let It Ride 0 to 8, Baccarat 0 to 16, Dragon Tiger 0 to 22, Five Card 0 to 10.
+- All five are under the 40 target threshold of the set 1641 policy, so the rules stand. Total for the five: 64 small targets on 110 checked.
+
+## Set 1644 item 2 (the pack families at 320 by 568, 2026-12-16)
+- Pack Rip at 320 by 568: 2 known pairs (the Rip button against the Sprout Pack title and the binder line), both on the accepted list; 0 findings. The 320 by 640 pair of set 1631 is not reproduced at 568. Decision: no change.
+
+## Set 1644 item 3 (the look at 375 by 667 after the zooms, 2026-12-16)
+- Screenshots (scratchpad, not the repo): Bingo, Gem Rush (slots), Envy and Horses at 375 by 667. Bingo: the card, Free centre, the Call button and the hint all on screen. Gem Rush: reels, the Balance and Win row and SPIN on screen; the title and paytable line are smaller, as intended at 70%. Envy and Horses checked on the same pass: SPIN and Race on screen. Nothing looked wrong; no change.
+
+## Set 1645 items 1 and 2 (the look at 375 by 667, 2026-12-16)
+- Captured (scratchpad): Baccarat, Blackjack, Lattice Walk, Pachinko, Coin Pusher, Gem Breaker, Marbles, Lottery, Girls and Wrath. Viewed: Marbles, Coin Pusher and Girls (Wrath has the same layout and was captured only). Marbles at 60% is small but the track, the marble picker and Start race are on screen. Coin Pusher: Drop a coin and the hint on screen. Girls: SPIN and the return line on screen. Nothing clipped; no change.
+- The rest were captured but not viewed in this pass; they are listed for a look in set 1646.
+
+## Set 1646 item 1 (more looks at 375 by 667, 2026-12-16)
+- Viewed: Lottery (the number grid readable, Quick pick, Clear and Draw on screen) and Blackjack (the shorter table, chips, Deal on screen and the rules line readable). Both clean; no change.
+- Pachinko viewed too: the board, the bins and Drop a ball on screen; clean.
+- Still to view: Baccarat, Lattice Walk, Gem Breaker and Wrath (captured in set 1645).
+
+## Set 1646 items 1 to 3 (the look at 375 by 667 finished, 2026-12-16)
+- Viewed and clean: Baccarat (felt, bet zones and Deal on screen), Lattice Walk (grid, Deal on screen), Gem Breaker (the bricks, paddle and Launch on screen). Wrath has Girls' layout and was checked through Girls. No finding; no rule changed.
+- 390 by 844: the full fold count of set 1637 (0 folds) still holds; the zooms are only in the 375 band, so the primary bar is unchanged.
+
+## Set 1647 item 1 (the closing 375 by 667 count, 2026-12-16)
+- 478 routes, 3 folds (fold-check.cjs --width 375 --height 667): Keno and Keno Boost (Play 1320 and 1333 px, the tall grid; a known limit, numbers in set 1643) and Play Money (the page's Add button at 763 px; a decided scroll, set 1641). Was 249 of 472 at the start of set 1637. Stage gaps outside the band: 0.
+
+## Set 1647 item 2 (the 320 by 568 overlap check on the final tree, 2026-12-16)
+- 481 routes: 20 pairs, 2 known. Dial Window (8 pairs): the same corner limit, now accepted for 320 by 568 in tools/ui/overlap-check.cjs (shared tool, named in the commit). Mines and Mines Boost (12 pairs): the sticky bet dock covers the Add buttons on the shorter bar (0 at 320 by 640, set 1630's 0.7 band zoom). Fix: `body .game:is(.mines, .minesboost) { zoom: 0.62 }` in the 600 px band (app.css UI-O1647-1). After: 0 pairs; folds 0; small targets 24, the same as at 0.7 (measured both ways), so no tap cost added.
+
+## Set 1647 item 3 (the landscape check, 2026-12-16)
+- screens 962 (844 by 390 and 667 by 375): sideways 0; main action below the viewport 0; dialogs opened 1384, Close out of reach 0. Clean.
+
+## Set 1648 items 1 to 3 (2026-12-16)
+- Item 1 (Keno at 375 by 667, measured with a zoom injected on the game): 100%: Play bottom 1399 px, 0 of 90 targets small. 75%: 1276 px, 6 small. 50%: 964 px, 90 of 90 small. The fold (667) is out of reach without a zoom that makes every target small. Decision: a known scroll on Keno at 375 by 667 and 390 by 844; no rule.
+- Item 2 (focus-return at 412 by 915): dialogs opened and closed by Escape 691, not opened 0, focus not returned 0. Clean.
+- Item 3 (name and title checks, whole list): name-check exit 0 (the page headings and tile names agree); title-check 477 game routes, 0 mismatches. Clean.
+
+## Queue for set 1649 (next; written 2026-12-16)
+1. The arcade mini-games' stat boxes (arcade-hud.cjs, the nine arcade games at 320 and 390): run it and record the exit line. Check: exit 0, or each finding named with its route and a fix or a parked note.
+2. The small-text count at 390 by 844 (small-text.cjs --below 11, the measurement): record the top classes, and pick the largest one that the lane owns for a size change within the policy. Check: the count before and after; no text below 11 px added.
+3. The contrast audit on the lobby at 390 by 844 (audit.cjs contrast, background with a wait): record the count of findings and pick one family to fix if any lane-owned element fails. Check: the report file, and the finding count written here.
+
+## Queue for set 1648 (done)
+1. The Keno family at 375 by 667 and 390 by 844 (the 3 folds left on the phone bar and the tall grid): write the decision with the tap cost at 0.75 and 0.5 (measured, not guessed), so the known limit has numbers. Check: a table in the notes; no rule change unless a zoom passes the 40-target policy.
+2. The 412 by 915 focus return (focus-return.cjs --width 412 --height 915, the primary phone): run and record the exit line. Check: exit 0, or each failure named with its route and a fix or a parked note.
+3. Re-run the name check and the title check on the whole list (name-check.cjs, title-check.cjs), since main has moved many times. Check: both exit 0, or each mismatch named.
+
+## Queue for set 1647 (done)
+1. (done in set 1647 item 1: 3 folds, Keno, Keno Boost and Play Money, all decided limits)
+2. (done in set 1647 item 2: Mines fixed to 0; Dial accepted for 320 by 568)
+3. (done in set 1647 item 3: landscape clean on 962 screens)
+
+## Queue for set 1646 (done)
+1. (part done in set 1646 item 1: Lottery and Blackjack viewed, clean; Baccarat, Lattice Walk, Pachinko, Gem Breaker and Wrath still to view)
+2. Any finding from item 1 gets its family's rule in the 375 band, measured as in sets 1637 to 1640 (fold, overlap, tap cost against the unzoomed build). Check: the same numbers recorded.
+3. The 390 by 844 look for the same families (the zooms do not apply there, so this is a check that nothing moved): one screenshot of Blackjack and Lottery. Check: the note.
+
+## Queue for set 1645 (done)
+1. (done in set 1645 item 1 for three families viewed; the rest captured, to view in set 1646)
+2. (done in set 1645 item 2: Girls viewed, Wrath captured; clean)
+3. Keep the queue at three items: at the end of set 1645, write set 1646 from the findings (or from the 375 by 667 Vision items) and record it.
+
+## Queue for set 1644 (item 1 done; items 2 and 3 next)
+1. (done in set 1644 item 1: each family 8 to 22 small targets against 0 unzoomed; all under 40)
+2. (done in set 1644 item 2: Pack Rip 0 findings at 320 by 568)
+3. (done in set 1644 item 3: four screenshots at 375 by 667, nothing wrong; the rest of the families to check in set 1645)
+
+## Queue for set 1643 (done)
 1. (done in set 1643 item 1: 88 small targets at 360 by 800, about 40 from this lane's set 1639 rules; kept)
 2. The tap census at 412 by 915 across all routes (the primary phone bar), background, same wait. Check: the count recorded; the primary bar must stay at 0 small targets for families it did not change (any count is a finding for the next section).
 3. The decided scrolls at 320 by 568 (the dice Roll, the card Deal of 72 routes, Spin and Flip, Keno): a screenshot pair per family at 320 by 568 (scratchpad, not the repo), to check that the Roll and Deal buttons are reachable by a visible scroll and not hidden. Check: the screenshots exist in the scratchpad; one line per family recorded.

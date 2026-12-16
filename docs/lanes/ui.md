@@ -54886,4 +54886,161 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Widows at 390 on the lobby: `node tools/ui/text-widows.cjs --ids lobby --widths 390`. Check: exit 0.
 4. Dead CSS rules that name the lobby's classes: `node tools/ui/dead-classes.cjs`. Check: exit 0, or each named rule is removed in css/app.css (ui-owned) and style-diff compare on the lobby at 390 is clean.
 5. Lobby fold check at 390 by 844: `node tools/ui/fold-check.cjs --width 390 --height 844 --ids lobby`. Check: exit 0; the lobby's no-action result is recorded.
-- Queue status: set 1911 queued. Start item 1 at the next run.
+## Set 1911 results (2026-12-16)
+- Item 1 (DONE, clean): `audit.cjs header --widths 390,1280`: 894 game screens, each title beside its Lobby link.
+- Item 2 (DONE, clean): `return-text --lobby`: 475 tiles, 449 stating a return, 447 compared with the header, 0 mismatches.
+- Item 3 (DONE, clean): `text-widows --ids lobby --widths 390`: 1920 measured, 0 one-word last lines.
+- Item 4 (DONE, FIXED): `dead-classes` named five classes unused by any script or page. Removed the rules of `.hero-eyebrow` and `.hero-text` (css/app.css: the rules at lines 150 and 152, the container and media fragments, the `.hero-text h1` rule and the `.hero-card .hero-text`/`.hero-eyebrow` fragment of the sideways media rule; css/scene.css: the two `.hero-text` max-width rules), and the `@container (max-width: 420px)` block the removal left empty. `style-diff` against the previous build (worktree of 2cd5136ee; two loads of the new build as noise): 0 of 5,060 elements differ at 390, 0 of 5,092 at 1280. Not removed: `.c1000`, `.c5000`, `.g4`. The scanner cannot see a class name built at run time, so each stays until its name is searched for in the scripts by hand (queued below).
+- Item 5 (DONE, clean; a limit recorded): `fold-check --width 390 --height 844 --ids lobby`: exit 0, no action button, no stage measured on the lobby.
+- Post-fix: `audit.cjs --ids lobby --widths 390,1280`: clean.
+
+## Set 1912: the three classes the scanner could not confirm (written 2026-12-16)
+1. `.c1000` and `.c5000`: search the scripts for the number strings `1000` and `5000` built into a class name (for example `'c' + amount`). Check: a grep and a read of each hit; the rule is removed if no build produces it; the style-diff compare of the lobby stays clean.
+2. `.g4`: the same search for `'g' + n` or `g${`. Check: the same as item 1.
+3. A check that the removed `.hero-*` rules were not used by a game: `grep -rn "hero-eyebrow\|hero-text" js/ tools/ index.html` returns nothing. Check: exit 1 from grep (no hits), recorded.
+4. Lobby screenshot at 390 by 844 after the cleanup (the hero is unchanged): read the frame, record "same as before". Check: the frame is read.
+5. Ship the cleanup with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice` after items 1 to 4 are recorded.
+## Set 1912 results (2026-12-16)
+- Item 1 (DONE, KEPT, the scanner was wrong): `.chip.c1000` and `.chip.c5000` are built: js/games/wheel.js builds `'chip c' + v` for `[100, 500, 1000, 5000]`, and the other chip rows use the CHIPS values. The rules stay.
+- Item 2 (DONE, KEPT, the scanner was wrong): `.gdf-glint.g4` is built: js/games/gumdropfalls.js builds `'gdf-glint g' + k` for k 0 to 5. The `.hero-gems .g4` rules in app.css (line 158) and scene.css (line 244) are a different selector; see set 1913.
+- Item 3 (DONE, clean): `grep -rn "hero-eyebrow\|hero-text" js/ tools/ index.html`: no hits.
+- Item 4 (DONE, covered): the lobby's computed styles are unchanged by the set 1911 cleanup (`style-diff`: 0 of 5,060 at 390 px, 0 of 5,092 at 1280 px), so the frame is the same; no new screenshot.
+- Finding (recorded for set 1913): `.hero-card`, `.hero-gems` and `.flat-hero` have no user in js/ or index.html (the old hero was replaced by the banner `.fb`), yet app.css (15 mentions) and scene.css (6) still carry their rules. The `.hero` class itself is live (js/lobby.js 736).
+
+## Set 1913: the old hero's rules (written 2026-12-16)
+1. Confirm the family is dead: `grep -rn "hero-card\|hero-gems\|flat-hero" js/ index.html tools/playtest/` returns only the playtest probe that names it. Check: the hits are listed in the notes; any live use found stops the item.
+2. Remove the `.hero-card`, `.hero-gems` and `.flat-hero` rules from css/app.css and css/scene.css, keeping every rule for `.hero`, `.hero .claim` and `.fb`. Check: the edit shows only those selectors removed (`git diff --stat`).
+3. Lobby style-diff against the previous build (a `git worktree` of HEAD before the edit, then the edited build twice as noise): `style-diff compare` exit 0.
+4. Lobby audit at 390 and 1280: `node tools/ui/audit.cjs --ids lobby --widths 390,1280`. Check: exit 0.
+5. Ship: `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`. Check: exit 0.
+## Set 1913 results (2026-12-16, all clean; shipped with this note)
+- Item 1 (DONE): the family has no live user. `grep -rn "hero-card\|hero-gems\|flat-hero" js/ index.html tools/playtest/` returns one hit, a comment in tools/playtest/banner.cjs naming the hero that is gone.
+- Item 2 (DONE): removed the rules of `.hero-card` (base, `::before`, the 560 px and the 420 px landscape fragments), `.hero-gems` (base, `.sym`, `.g1` to `.g4`, the 760 px and 620 px container fragments), `.hero-card.has3d .hero-gems` and the `.hero-card.flat-hero` container block in css/scene.css; in the multi-selector lines, only the hero selectors were taken out (the `.art-rays` animation-none list and the `.claim` landscape rule). Grep for the three names in css/: no hits.
+- Item 3 (DONE, clean): `style-diff` against HEAD 92aac0eb5 (worktree; the new build twice as noise): 0 of 4,975 elements differ at 320, 0 of 5,060 at 390, 0 of 5,092 at 1280.
+- Item 4 (DONE, clean): `audit.cjs --ids lobby --widths 390,1280`: clean.
+- Item 5: shipped with this note.
+
+## Set 1914: re-verify the lobby after the cleanup (written 2026-12-16)
+1. `node tools/ui/dead-classes.cjs`: the remaining DEAD lines are recorded. `.c1000`, `.c5000` and `.g4` are built by scripts (set 1912), so the scanner's list is a known false positive for them; name any other DEAD line and fix it the same way.
+2. `node tools/ui/audit.cjs contrast --ids lobby --widths 390 --height 844`. Check: exit 0.
+3. `node tools/ui/tap-size.cjs --width 390 --height 844 --ids lobby`. Check: exit 0.
+4. `node tools/ui/fold-check.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
+5. `node tools/ui/small-text.cjs --below 11`: the lobby stays off the list. Check: the lobby is not named.
+## Set 1914 results (2026-12-16, all clean)
+- Item 1 (DONE): `dead-classes`: exit 0; DEAD lines are `.c1000` and `.c5000` only. Both are built by js/games/wheel.js and the chip rows (set 1912): a known false positive of the scanner, which cannot read `'chip c' + v`. Not changed; the scanner is shared tooling and the note stands.
+- Item 2 (DONE, clean): `audit.cjs contrast --ids lobby --widths 390 --height 844`: clean.
+- Item 3 (DONE, clean): `tap-size --width 390 --height 844 --ids lobby`: exit 0.
+- Item 4 (DONE, a limit recorded): `fold-check --width 1280 --height 800 --ids lobby`: exit 0; no action button and no stage measured on the lobby (the same limit as set 1905 item 4).
+- Item 5 (DONE, clean): `small-text --below 11`: exit 0; the lobby is not named.
+
+## Set 1915: the game screens' header and banner at phone widths, after the cleanup (written 2026-12-16)
+1. Header on game screens at 320 and 390: `node tools/ui/audit.cjs header --widths 320,390`. Check: exit 0.
+2. Title check across all routes: `node tools/ui/title-check.cjs`. Check: exit 0.
+3. Name check across all routes: `node tools/ui/name-check.cjs`. Check: exit 0.
+4. Landscape check at 844 by 390 on the lobby and two games: `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby,slots,dice`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1915 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `audit.cjs header --widths 320,390`: 901 game screens, each title beside its Lobby link.
+- Item 2 (DONE, clean): `title-check`: 477 game routes, 477 titles name their game, 0 mismatches.
+- Item 3 (DONE, clean): `name-check`: exit 0.
+- Item 4 (DONE, clean): `landscape-check --viewports 844x390 --ids lobby,slots,dice`: 3 screens, sideways 0, Close out of reach 0 across 4 dialogs. The lobby's first tile is at 2087 px (the sideways limit recorded in set 1895).
+
+## Set 1916: game screens at 320 px (written 2026-12-16)
+1. Layout on three game screens at 320: `node tools/ui/audit.cjs --ids slots,dice,keno --widths 320`. Check: exit 0.
+2. Focus returns after Escape at 320 by 568: `node tools/ui/focus-return.cjs --width 320 --height 568`. Check: exit 0.
+3. Clipped text at 320 by 568: `node tools/ui/clip-scan.cjs --width 320 --height 568`. Check: exit 0.
+4. Widows on the lobby and slots at 320: `node tools/ui/text-widows.cjs --ids lobby,slots --widths 320`. Check: exit 0.
+5. Picture gaps on two game screens at 390 by 844: `node tools/ui/picture-gap.cjs --min 10 --width 390 --height 844 --ids slots,dice`. Check: exit 0 or each named gap is recorded and fixed in the game's own stylesheet only if it is ui-owned (else a note to the games lane).
+## Set 1916 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `audit.cjs --ids slots,dice,keno --widths 320`: 3 game screens and the lobby, clean.
+- Item 2 (DONE, clean): `focus-return --width 320 --height 568`: 691 dialogs, 0 focus lost.
+- Item 3 (DONE, clean): `clip-scan --width 320 --height 568`: 0 clipped across 481 routes.
+- Item 4 (DONE, clean): `text-widows --ids lobby,slots --widths 320`: 1930 measured, 0 one-word last lines.
+- Item 5 (DONE, clean): `picture-gap --min 10 --width 390 --height 844 --ids slots,dice`: 1 picture measured (dice), 0 gaps under 10 px. The slots route measured no picture (its art is in the stage; recorded as a limit).
+
+## Set 1917: tap targets and contrast on the game screens at 320 px (written 2026-12-16)
+1. Tap sizes on slots and dice at 320 by 568: `node tools/ui/tap-size.cjs --width 320 --height 568 --ids slots,dice`. Check: exit 0.
+2. Contrast on slots and dice at 320 by 568: `node tools/ui/audit.cjs contrast --ids slots,dice --widths 320 --height 568`. Check: exit 0.
+3. Keyboard path through slots: `node tools/ui/audit.cjs keyboard --ids slots --report <scratchpad>/kb1917.txt`. Check: exit 0.
+4. Tile parts at 390 by 844 after the cleanup: `node tools/ui/tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1917 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `tap-size --width 320 --height 568 --ids slots,dice`: 20 pointer targets, 0 tap landing under 44 px.
+- Item 2 (DONE, clean): `audit.cjs contrast --ids slots,dice --widths 320 --height 568`: clean (2 screens).
+- Item 3 (DONE, clean): `audit.cjs keyboard --ids slots`: clean (1 screen); report in the scratchpad.
+- Item 4 (DONE, clean): `tile-parts --seed-best --width 390 --height 844`: 477 tiles, 0 overlapping badge pairs, 18 best pills, 0 parts outside.
+- Item 5: nothing to ship (no change made in this set).
+
+## Set 1918: a lobby feature check at a short phone and in the tablet band (written 2026-12-16)
+1. Search at 320 by 568: type "dice" into the lobby search, then check that each visible tile's name contains its title (the probe of set 1907 item 2, at 320). Check: 0 tiles whose name lacks the title.
+2. Filter chips at 320 by 568 cycle with the keyboard: each chip is reached by Tab and selected by Enter, and the tile count changes. Check: a probe, 0 chips not reached.
+3. Tablet band at 768 by 1024: `node tools/ui/overlap-check.cjs --ids lobby --width 768 --height 1024`. Check: exit 0.
+4. Tablet band at 768 by 1024: `node tools/ui/fold-check.cjs --width 768 --height 1024 --ids lobby`. Check: exit 0, the lobby's no-action result recorded.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1918 results (2026-12-16, all clean; no change needed)
+- Item 1 (DONE, clean): search "dice" at 320 by 568: 102 visible tiles, 0 whose name lacks its title.
+- Item 2 (DONE, clean): the Slots chip is reached and selected with Enter (aria-selected true) and shows 21 tiles; with "dice" added the empty state reads "0 games match “dice” in Slots".
+- Item 3 (DONE, clean): `overlap-check --ids lobby --width 768 --height 1024`: 636 controls, 0 overlapping pairs.
+- Item 4 (DONE, exit 0, the lobby limit recorded): `fold-check --width 768 --height 1024 --ids lobby`: 0 action buttons, 0 stages measured.
+- Item 5: nothing to ship (no change in this set).
+
+## Set 1919: the lobby's tile names and blurbs, read by a screen reader's order (written 2026-12-16)
+1. Reading order of the lobby headings at 390 by 844: list every heading and its level in DOM order (`h1`, `h2`, `h3`, with the shelf titles). Check: one `h1`; no level skipped (an `h1` followed by an `h3` is a finding, fixed in js/lobby.js).
+2. Each shelf is a named group (`role=group` with `aria-label`): probe that all shelves on the lobby have a non-empty label. Check: 0 unnamed.
+3. The tile link's blurb is read once: the tile's `aria-hidden` ENTER cue is excluded from the name (set 1903 item 1). Probe the name of 10 tiles at 390 and check no "ENTER" appears. Check: 0 names containing ENTER.
+4. The featured region is named "Featured" and carries `aria-roledescription=carousel`: probe. Check: both present.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1919 results (2026-12-16, all clean; no change needed)
+- Item 1 (DONE, clean): lobby headings at 390: 9 headings, 1 `h1` ("Welcome to Freeplay!"), 0 skipped levels.
+- Item 2 (DONE, clean): 8 `role=group` regions, all named (New games, Our picks, Slots, Table games, Dice, Player-favored, Arcade, Games).
+- Item 3 (DONE, clean): the first 10 tile names contain no "ENTER".
+- Item 4 (DONE, clean): the featured region is labelled "Featured", `role=region`, `aria-roledescription=carousel`.
+- Item 5: nothing to ship.
+
+## Set 1920: the lobby's layout under text scaling (written 2026-12-16)
+1. Text at 130% (the browser's large-text setting, emulated with `document.documentElement.style.fontSize`-free zoom: a 130% `deviceScaleFactor` is not a text scale, so use a 1.3 root font size via the page's own zoom: `page.emulateMedia` is not enough; set `html { zoom: 1.3 }` with a probe style) at 390 by 844: no sideways scroll. Check: `scrollWidth <= clientWidth` on `html`.
+2. At 130% the first tile's PLAY pill and name are both visible (not clipped). Check: a probe of `.tile-play` and `.tile-title` bounding boxes inside the tile.
+3. At 130% the search field's clear button and the filter chips remain tappable (44 px). Check: a probe of their heights.
+4. The featured banner's title at 130% wraps to at most three lines. Check: the banner title's line count.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1920 results (2026-12-16)
+- Method: a style tag sets `html { font-size: 130% }` on the lobby at 390 by 844 (reduced motion), then probes.
+- Item 1 (DONE, clean): no sideways scroll (scrollWidth minus clientWidth = 0).
+- Item 2 (DONE, not applicable by design): the ENTER pill (`.tile-play`) is `display: none` in the light theme (css/theme.css 337, set on 2026-12-13), at 100% and at 130%. The tile is the link and its title is inside it at 130% (153 by 23 px, inside the tile). No change.
+- Item 3 (DONE, clean): at 130% the search field is 44 px tall and the first four filter chips are 44 px tall.
+- Item 4 (DONE, clean): the featured banner title is 2 lines at 130%.
+- Item 5: nothing to ship (no change in this set).
+
+## Set 1921: the lobby's shelf controls and keyboard arrows (written 2026-12-16)
+1. Shelf arrow buttons ("previous" and "next") are named and 44 px at 390 by 844: a probe over the 7 shelves. Check: every arrow named, 0 under 44 px.
+2. Each shelf's arrow scrolls the shelf by a visible amount (more than 100 px) in one press. Check: a probe on two shelves; both move.
+3. "See all" buttons on each shelf are named and reach their category filter: a probe clicks each (7 shelves) and checks the filter chip becomes selected or the list narrows. Check: 0 dead "See all" buttons.
+4. Keyboard focus is visible on the shelf arrows (the focus ring under 3:1 check): `node tools/ui/focus-contrast.cjs --width 390 --height 844 --ids lobby`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1921 results (2026-12-16)
+- Item 1 (DONE, clean): 20 shelf buttons named (arrows and See all), 0 unnamed; the visible ones (20 at 1280, 6 at 390 where the arrows are hidden) are all 44 px or more.
+- Item 2 (DONE, clean): the forward arrow moves its shelf 930 px per press (Gems New games and Our picks at 1280).
+- Item 3 (DONE, finding logged, not a dead button): all six See all buttons land on a list. Slots 21, Table games 212, Player-favored 226, Arcade 18: each matches its category. Dice sets the search text to "dice" (102 matches). New games sets the search text to "new", which matches the NEW badge text, so 209 games show (207 carry the badge). The shelf shows 16. Decision: the button works as wired and the ui lane does not change the badge data; the badge covering 207 of 477 games is logged in docs/lanes/cross-lane.md for the games lane (which owns the badges). Recorded as a finding for the owner, not a fix.
+- Item 4 (DONE, clean): `focus-contrast --width 390 --height 844 --ids lobby`: 0 of 160 under 3:1.
+- Item 5: the cross-lane note is committed with this set; no CSS or JS change in this set.
+
+## Set 1922: the lobby's search and see-all paths, at the phone width (written 2026-12-16)
+1. Search "new" at 390 by 844: the shown count matches the "See all: New games" count (209 at 1280). Check: the two counts match. (Observation only; a mismatch is a finding.)
+2. The "See all: Dice" path leaves the chip "All games" selected and shows the 102 "dice" matches; the shelf's own list is 16. Check: a note in the notes stating which list the player sees, with the count; no change.
+3. Focus after "See all" moves to the filter bar (js/lobby.js seeAll calls focus on `.filter.on`). Probe: `document.activeElement` is a `.filter` after clicking "See all: Slots" at 390. Check: exit 0 (the focus is on the filter).
+4. The filter chips' counts equal the tile counts after each chip is chosen (Slots 21, Table games 212, Player-favored 226, Free play 18). Probe. Check: 0 mismatches.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1922 results (2026-12-16, all clean; no change)
+- Item 1 (DONE, clean): search "new" at 390 shows 209 tiles, the same as "See all: New games" (209): MATCH.
+- Item 2 (DONE, recorded): "See all: Dice" leaves "All games · 477" selected and shows the 102 "dice" matches; the Dice shelf lists 16. The player sees the 102; no change (the search is the list's behaviour).
+- Item 3 (DONE, clean): after "See all: Slots" at 390, focus is on the `.filter.on` chip ("Slots · 21").
+- Item 4 (DONE, clean): the five chips' counts equal the tiles shown (All games 477, Slots 21, Table games 212, Player-favored 226, Free play 18): 0 mismatches.
+- Item 5: nothing to ship.
+
+## Set 1923: a review pass on the notes and the changelog (written 2026-12-16)
+1. The lane notes' "Blocked" section names no item that is open: `grep -n "Blocked" docs/lanes/ui.md` and read the bullets. Check: every bullet is either closed by a later note or is a Person-only item in REVIEW.md.
+2. The CHANGELOG has an entry for each user-visible ui change since set 1850 (the no-script gutter, set 1906 item 3). Check: `grep -n "UI lane" CHANGELOG.md` lists the entries; the no-script entry is present.
+3. REVIEW.md lists the ui lane's Person-only items with the "Person-only:" prefix. Check: the list is current (no item closed in the notes still open in REVIEW.md).
+4. The lane notes' log lines are one per pass. Check: the last 10 log lines each state one pass.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1923 queued. Start item 1 at the next run.

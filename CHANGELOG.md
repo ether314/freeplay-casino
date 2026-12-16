@@ -1,3 +1,7 @@
+## Games lane: new game Twin Wheels and Twin Wheels Boost
+
+Twin Wheels and Twin Wheels Boost: choose one of six bets on how a red wheel of three and a blue wheel of four land; every bet returns exactly 96% (Boost 102%).
+
 ## Games lane: new game Press Your Win and Press Your Win Boost
 
 Press Your Win and Press Your Win Boost: flip for a win, then take it or press it with a coin or a die; every choice returns exactly 96% (Boost 102%).

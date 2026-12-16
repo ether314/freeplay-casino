@@ -1,0 +1,29 @@
+/* Twin Wheels (games lane): a red and a blue wheel token that show a question mark until they stop, and six bet buttons in two rows of three. The chosen bet turns green (a win) or dark (a miss). */
+.twinwheels { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.twinwheels .game-head { width: 100%; }
+.twn-board { width: 100%; max-width: 340px; padding: 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.twn-row { display: flex; justify-content: center; gap: 16px; }
+.twn-wheel { width: 92px; height: 72px; font-size: 30px; display: flex; align-items: center; justify-content: center; border-radius: 36px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: var(--display); font-size: 30px; }
+.twn-red.stop { background: linear-gradient(#ff8a7a, #c8402a); color: #fff; }
+.twn-blue.stop { background: linear-gradient(#7ab8ff, #2a62c8); color: #fff; }
+.twn-bets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.twn-bet { min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 2px; }
+.twn-name { font-size: 12px; font-weight: 800; line-height: 1.1; text-align: center; }
+.twn-bet b { font-family: var(--display); font-size: 16px; line-height: 1; }
+.twn-bet small { font-size: 10px; font-weight: 700; }
+.twn-bet:disabled { cursor: default; opacity: 1; }
+.twn-bet.picked { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.7); }
+.twn-bet.won { background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; opacity: 1; }
+.twn-bet.lost { background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; opacity: 1; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .twinwheels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .twinwheels .game-head { grid-column: 1 / -1; }
+  .twinwheels .twn-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px; gap: 6px; }
+  .twinwheels .twn-wheel { height: 52px; }
+  .twinwheels .twn-bet { min-height: 56px; }
+  .twinwheels .dice-message, .twinwheels .bj-panel, .twinwheels .hint { grid-column: 2; width: 100%; margin: 0; }
+  .twinwheels .hint { display: none; }
+  .twinwheels .bj-panel { gap: 6px; }
+  .twinwheels .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
+  .twinwheels .chips .chip { width: 40px; height: 40px; font-size: 12px; }
+}

@@ -31,6 +31,19 @@ def found():
     return sorted(names)
 
 
+def where(selector):
+    """queue 245 (1): the css/ file that paints a board with the flat panel, so the fix can be found without a search."""
+    names = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "css", "*.css"))):
+        if os.path.basename(f) == "scene.css":
+            continue
+        for m in BOARD.finditer(open(f, encoding="utf-8").read()):
+            if m.group(1) == selector:
+                names.append(os.path.basename(f))
+                break
+    return "css/" + ", css/".join(names) if names else "css/ (no file found)"
+
+
 def listed(css):
     m = LIST.search(css)
     return [c.strip() for c in m.group(2).split(",")] if m else None
@@ -76,6 +89,9 @@ def main():
         css = LIST.sub(lambda m: m.group(1) + ", ".join(want) + m.group(3), css, count=1)
         css = re.sub(r"the \d+ boards that each game stylesheet", f"the {len(want)} boards that each game stylesheet", css, count=1)
         open(SCENE, "w", encoding="utf-8").write(css)
+        added = [c for c in want if c not in have]
+        removed = [c for c in have if c not in want]
+        print(f"board-panels: added {len(added)}, removed {len(removed)}")  # queue 245 (3)
         print(f"board-panels: wrote {len(want)} boards to css/scene.css")
         return 0
     if have is None:
@@ -84,7 +100,7 @@ def main():
     missing = [c for c in want if c not in have]
     extra = [c for c in have if c not in want]
     for c in missing:
-        print(f"{c}: a board in css/ with the flat panel, not in the list{owner_of(c)}")
+        print(f"{c}: a board in {where(c)} with the flat panel, not in the list{owner_of(c)}")
     for c in extra:
         print(f"{c}: in the list, but no stylesheet paints it as the flat panel any more{owner_of(c)}")
     n = len(missing) + len(extra)
@@ -110,8 +126,29 @@ def selftest():
     after = open(path, encoding="utf-8").read()
     shutil.rmtree(tmp)
     ok = rc == 1 and after == planted
-    print("SELFTEST owner-less removal refused, copy unchanged" if ok else "SELFTEST FAILED: --write did not refuse the owner-less board")
-    return 0 if ok else 1
+    # queue 244 (1): an extra that has an owner commit is removed by --write. owner_of is stubbed for the copy only, so no commit is needed.
+    global owner_of
+    real_owner = owner_of
+    owned = ".zzz-selftest-owned"
+    planted2 = LIST.sub(lambda mm: mm.group(1) + ", ".join(found()) + ", " + owned + mm.group(3), src, count=1)
+    tmp2 = tempfile.mkdtemp()
+    path2 = os.path.join(tmp2, "scene.css")
+    open(path2, "w", encoding="utf-8").write(planted2)
+    old_scene, old_argv = SCENE, sys.argv
+    SCENE, sys.argv = path2, ["board-panels.py", "--write"]
+    owner_of = lambda sel: " (selftest owner)" if sel == owned else real_owner(sel)
+    try:
+        rc2 = main()
+    finally:
+        SCENE, sys.argv, owner_of = old_scene, old_argv, real_owner
+    after2 = open(path2, encoding="utf-8").read()
+    shutil.rmtree(tmp2)
+    ok2 = rc2 == 0 and owned not in after2 and after2 != planted2
+    if ok and ok2:
+        print("SELFTEST owner-less removal refused, copy unchanged; owned extra removed by --write")
+    else:
+        print(f"SELFTEST FAILED: owner-less refused={ok}, owned removed={ok2}")
+    return 0 if (ok and ok2) else 1
 
 
 if __name__ == "__main__":
