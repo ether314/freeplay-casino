@@ -54344,3 +54344,11 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 - Item 4 (DONE, clean): reduced-motion probe (Playwright, `reducedMotion: 'reduce'`) on lobby, dice, keno at 390 px: 0 running animations. Control with no preference: 15 on the lobby, 1 on dice and keno, so the probe sees animations.
 - Item 5 (DONE, clean): `name-check.cjs` exit 0; `clip-scan.cjs --width 320 --height 568 --ids lobby`: 0 clipped.
 - Queue status: set 1876 complete; no code change in this set. Next: set 1877, five new Vision items, written and started at the next run.
+
+## Set 1877: next Vision items (written 2026-12-16)
+1. Focus ring on the bet-bar chips at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids dice,keno,slots`. Check: exit 0, 0 under 3:1.
+2. Landscape 667×375 on the twelve screens of set 1875: `landscape-check.cjs --viewports 667x375 --ids dice,keno,slots,plinko,coinflip,waterjugs,baccarat,roulette,mines,walk,bingo,lottery`. Check: 0 sideways scroll, 0 main action below the viewport.
+3. Contrast on the game screens at 320 px: `audit.cjs contrast --ids dice,keno,slots --widths 320 --height 568`. Check: exit 0.
+4. Small text on the game screens at 320 px: `small-text.cjs --below 11 --width 320 --height 568 --ids dice,keno,slots`. Check: 0 elements, or a recorded decision per class.
+5. Tap-target size on the lobby at 320 px: `tap-size.cjs --width 320 --height 568 --ids lobby`. Check: 0 under 44 px, or a recorded decision.
+- Queue status: set 1877 queued. Start item 1 at the next run.
