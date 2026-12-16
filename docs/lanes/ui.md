@@ -54205,6 +54205,11 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 1. (DONE, UI-1859-1) `tools/ui/headings.cjs` skipped visually hidden h1 (`.sr`), so Gumdrop Falls (only an sr h1 title; its visible name is the cabinet art) read as no title. The tool now counts an sr heading, since a screen reader reads it. That exposed a real double title on 14 screens (slots, slots boost, vault, vault boost, pride, greed, wrath, envy, sloth, gluttony, lust, girls, gem3d, gemhd): the sr h1 in the game head and the cabinet plaque from `js/games/slotkit.js`, both level 1. Fix: the plaque is `aria-level 2` (it is the visible logo under the one page title). Cross-lane (slotkit is games-lane shared code), logged in cross-lane.md. Check: `headings` exit 0 on all 455 routes ("one title heading each"); no selector reads aria-level 1 (grep).
 - Queue status: set 1859 closed. Set 1860 next, from the Vision list at the start of the next run.
 
+## Set 1860: the pinned bet panel on a 568 px phone (2026-12-16)
+1. (DECIDED, no change) `sticky-cover` at 320 by 568 and 390 by 568 (batch 1 of 6: 150 screens): the docked bet panel covers the roulette wheel (21 to 36%) and the Mines grid (47 to 54%). Tried: un-dock the panel below 600 px tall (`position: static`): covers 0, but the main action moves from 568 px to Spin 1513 and Start 802 px, so 4 of 4 folds. Reverted. Decision: keep the dock; on a 568 px phone the player scrolls the picture clear of the panel, and the action is the thing that must stay in reach. Recorded, not blocked.
+- Note: `sticky-cover` crashed with "Target page, context or browser has been closed" when run beside another heavy check; run it alone.
+- Queue status: set 1860 item 1 decided. Batches 2 to 6 of `sticky-cover` (chunk_02 to chunk_05 in the scratchpad) and `close-box` next, one at a time.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
