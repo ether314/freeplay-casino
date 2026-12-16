@@ -1,5 +1,6 @@
 # Lane: art
 
+> **Usage (2026-12-16, routine run): weekly figure: not visible. five-hour figure: not visible.** The session cannot read either figure, so the lane works as usual (README: "Usage limits: stop at 98%").
 > **Gate pointer (2026-12-16): the current queue is 251, at the end of this file (queue 250 is recorded above it).** The gate is `bash tools/lane/art-checks.sh --quick` (about 12 min; `--covers` about 2.5 min; `--blocks [FILE]` runs `--quick` and prints a verdict first). Verdict shapes: `VERDICT N blocks, N not at exit 0, TOTAL s, clean|dirty tree, N changed paths, N boards, N findings; slowest: name s (owner), ...` and `COVERS VERDICT: exit N, clean|dirty tree, N changed paths, boards N`. The board list is checked by `python3 tools/assets/board-panels.py --check`, with `--selftest` for the owner-less refusal (run by the gate).
 
 > **Pointer (2026-12-16): the latest queue is at the end of this file (queue 224 is next). Blocked (kind 2, the owner decides, REVIEW.md): table covers re-rendered at 1020 px (queue 219 (3), queue 221 (2)), and the dice covers lossless or sharp-YUV (queue 210 (1)).**
