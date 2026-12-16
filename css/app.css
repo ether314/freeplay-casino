@@ -1329,6 +1329,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 340px) and (max-height: 600px) { body .game:is(.dragontiger, .dragontigerboost) .dt-felt { height: 240px; } body .game:is(.dragontiger, .dragontigerboost) { zoom: 0.8; } body .game:is(.fivecard, .fivecardboost) { zoom: 0.75; } }
 /* UI-O1639-1: at 360 by 800 Pair Flip's and Balloon Pump's Deal sit 13 and 14 px under the fold (813 and 814 px). A 0.95 stage zoom in the 341 to 380 px and 780 to 820 px tall band, for those two families. */
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { body .game:is(.pairflip, .balloonpump) { zoom: 0.95; } }
+/* UI-O1639-2: at 360 by 800 Hot Cold's and Treasure Dig's Deal sit 32 px under the fold (832 px). A 0.9 stage zoom in the same 360 band, for those two families. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { body .game:is(.hotcold, .treasuredig) { zoom: 0.9; } }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */
