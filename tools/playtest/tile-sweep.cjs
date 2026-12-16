@@ -127,7 +127,7 @@ function allMain(family, floor) {
   for (const r of rules) {
     const argv = [__filename, '--rule', r, '--strict', '--floor', String(floor)];
     if (family) argv.push('--family', family);
-    const res = spawnSync('node', argv, { cwd: ROOT, encoding: 'utf8', timeout: 900000 });
+    const res = spawnSync('node', argv, { cwd: ROOT, encoding: 'utf8', timeout: 2400000 });
     const code = res.status === null ? 2 : res.status;
     const tail = (res.stdout || '').trim().split('\n').pop() || '';
     const m = tail.match(/rows: (\d+), under \d+ dB: (\d+)/);

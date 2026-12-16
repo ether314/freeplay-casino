@@ -4,6 +4,7 @@
 # all of them, not only the one for the page it was made for: item 102's 304 copies left the lobby block stale for one merge).
 #   bash tools/lane/art-checks.sh        # about ten minutes (run it in the background); exits 0 when all eight pass, 1 when any fails (each one's own exit code is printed)
 #   bash tools/lane/art-checks.sh --all  # also face-bands and tablet-face-bands (queue 573 item 131: the desktop SPIN, sheen, coin and logo bands; about seven minutes each, so about twenty-five in all)
+# tile-sweep-all (queue 202 item 1) runs the lobby tile sweep in all three rules at the SWEEP_FLOOR dB floor (default 38).
 # Not called by ship.cjs: it needs Pillow and numpy, and the smoke test is the push gate.
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 2
@@ -28,6 +29,17 @@ printf '%-22s exit %s  %s\n' "tile-dupes" "$code" "$(printf '%s\n' "$out" | grep
 out=$(node tools/playtest/track-lane-width.cjs 2>&1); code=$?
 printf '%-22s exit %s  %s\n' "track-lane-width" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | head -6; }
+# the live lobby tiles against their masters, every rule (queue 202 item 1; about eighteen minutes: run it in the background). SWEEP_FLOOR sets the dB floor (default 38);
+# a floor of 42 is the control that must exit 1.
+out=$(node tools/playtest/tile-sweep.cjs --all --strict --floor "${SWEEP_FLOOR:-38}" 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "tile-sweep-all" "$code" "$(printf '%s\n' "$out" | grep -E '^(base|phone|band)' | tr '\n' ' ' | cut -c1-150)"
+# one line of row totals per rule, so the family table can be checked by eye (queue 203 item 1)
+printf '%s\n' "$out" | awk -F'\t' '$1=="base"||$1=="phone"||$1=="band"{t[$1]=$3} END{printf "sweep rows: base %s, phone %s, band %s\n", t["base"]+0, t["phone"]+0, t["band"]+0}'
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | head -8; }
+# the wide families (pusher, pegs, marbles, stadium, gem stack, lucky): the full picture cut to 600 px against its master (queue 204 item 1; about three minutes)
+out=$(node tools/playtest/tile-sweep.cjs --full --strict --floor "${SWEEP_FLOOR:-38}" 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "tile-sweep-full" "$code" "$(printf '%s\n' "$out" | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -E '^full' | head -4; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
