@@ -54328,3 +54328,11 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 - Item 4 (DONE, clean): `focus-return.cjs --width 390 --height 844` on the same twelve: 14 dialogs, 0 not returned.
 - Item 5 (DONE, clean): `landscape-check.cjs --viewports 844x390 --ids lobby,dice,keno,slots`: 4 screens, 0 sideways scroll, 0 main action below, 0 Close out of reach.
 - Queue status: set 1875 complete (items 1 to 5; no defects found). Next: set 1876, five new Vision items, to be written and started at the next run. Nothing in set 1875 changed the CSS.
+
+## Set 1876: next Vision items (written 2026-12-16; set 1875 found nothing to fix)
+1. Phone width 360 px: `fold-check.cjs --width 360 --height 740` on the same twelve screens. Check: 0 folds, or a recorded height limit.
+2. Tablet width 768 px: `overlap-check.cjs --ids lobby,dice,keno --width 768 --height 1024`. Check: 0 overlapping pairs.
+3. Desktop 1440×900: `text-widows.cjs --widths 1440` on the lobby. Check: 0 one-word last lines, or a recorded limit.
+4. Reduced motion: confirm the lobby hero and tiles set no animation when `prefers-reduced-motion: reduce` is on (computed `animation-name` is `none` or duration ≤ 0.01 s). Check: a Playwright probe over lobby, dice, keno; exit 0.
+5. Long names: the longest game title in `js/main.js` at 320 px in the lobby tile. Check: `name-check.cjs` and `clip-scan.cjs --width 320 --height 568 --ids lobby`: both exit 0.
+- Queue status: set 1876 items 1 to 5 queued. Start item 1 at the next run.
