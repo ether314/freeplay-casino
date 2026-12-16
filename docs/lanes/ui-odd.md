@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Keno and Keno Boost at 1280 by 720: the overlap check finds 8 pairs (Add and Play, Halve and Double against the chip row above the sticky bet line; 463 routes, 8847 controls). Tried: (1) keno left out of the set 1607 600 to 799 px bet-tool rule (min-width 44 px, margin -10 px): still 8 pairs; (2) Play button padding 8 px in that band: still 8 pairs. Both reverted. Folds 0; 1024 by 600 clean. Evidence: probe of .game.keno .bet-line at 1280 by 720 (row 638 to 720, Play 60 px tall at y 648, Halve and Double at y 657). Would unblock: the sticky bet line's position over the chip row at this height (a layout decision for the keno stage, not a size change).
 - Tried (set 1617, Blackjack at 561 by 844): zoom 0.9 and 0.8 on the blackjack and boost screens in the 480 to 600 px, 800 to 900 px band. The Deal bottom moves only from 947 to 929 px (0.9) and 910 px (0.8), so most of the height is outside the zoomed element: the fold is in the stage's fixed-size parts. Reverted. Unblock: a layout change in the blackjack stage (the table and hand rows, games lane) with a fold check at 561 by 844 and 390 by 844.
 - Tried (set 1615, Marbles' pick squares at desktop bars): 55 CSS px squares (drawn at 44 on the 0.8 stage). At 1024 by 768 and 1280 by 720 the pick row folds the action button by 1 route (Start race); at 1024 by 600 folds 0. Under-44 at 1024 by 768 went 5 to 0. Reverted: fold priority. Unblock: a height change in the marbles track or the pick row (games lane marbles stage) before the squares can grow.
 - Tried (set 1615, Lottery at 844 by 390 and 667 by 375): zoom 0.7 instead of the 0.5 of the landscape band. The squares draw at about 31 px, so the under-44 count stays at 51 on each bar; folds 0, overlaps 0. No gain, reverted. Unblock: a zoom at 0.9 or more, which needs the Lottery panel's height (the draw area and the grid), a layout change in css/lottery.css (games lane) with a fold check.
@@ -9238,9 +9239,15 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1623 item 3 (Keno Boost at 390 by 844, decided 2026-12-16)
 - Measured again: folds 0; overlapping pairs 0; known 6 (Halve and Double bet, and Play, at 44 by 51 px, in the tool's KNOWN_LIMITS). The bet row is the keno dock's own sticky line, so a row-height change would move Play off the fold. Decision: keep the known limit, unchanged. Item closed.
 
+## Set 1624 item 1 (1280 by 720 tap census, 2026-12-16)
+- Under 44 px: 323 of 6003 targets (set 1623 recorded 335). Folds 0. By family: keno cells 160 (34 by 34, parked: a larger cell overlaps), lottery squares 49 (39 by 39, parked: 44 px pushes Draw under the fold), step buttons 28 (22 to 24 px), spot buttons 18 (40 px tall, roulette), pm buttons 16 (33 px), and 52 others at 35 to 54 px. No change made: every family with a fix is parked with its evidence above, and the fold outranks the tap size.
+
+## Set 1624 item 2 (561 by 844 fold census, 2026-12-16)
+- Folds 0 across 462 routes (101 stages measured, 0 gaps outside the band). The Blackjack felt fix of set 1620 holds: no fold remains at this bar.
+
 ## Queue for set 1624 (next; written 2026-12-16)
-1. 1280 by 720 small-target census after set 1623 (`node tools/ui/tap-size.cjs --width 1280 --height 720`): record the count per family and the three largest, and fix one family only if its fix adds no fold or overlap. Check: census recorded; fold-check and overlap-check at 1280 by 720 both 0 after any change.
-2. 561 by 844 full fold census (`node tools/ui/fold-check.cjs --width 561 --height 844`), last re-run before the Blackjack felt fix of set 1620. Check: folds recorded; any new fold fixed with its tap count noted.
+1. (done in set 1624: census recorded, no change) 1280 by 720 small-target census after set 1623 (`node tools/ui/tap-size.cjs --width 1280 --height 720`): record the count per family and the three largest, and fix one family only if its fix adds no fold or overlap. Check: census recorded; fold-check and overlap-check at 1280 by 720 both 0 after any change.
+2. (done in set 1624: folds 0) 561 by 844 full fold census (`node tools/ui/fold-check.cjs --width 561 --height 844`), last re-run before the Blackjack felt fix of set 1620. Check: folds recorded; any new fold fixed with its tap count noted.
 3. Landscape 667 by 375 Three Doors tap targets (18 under 44 px, set 1608): try a zoom of 0.85 in that band only. Check: fold-check at 667 by 375 stays 0; Three Doors small-target count recorded either way.
 
 ## Queue for set 1623 (items 1 and 2 done; item 3 next)
