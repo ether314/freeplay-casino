@@ -9422,9 +9422,13 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (Twin Wheels and Bucket Pick labels at 10 px): not changed in this run; the labels are at the lane's 10 px floor and the boxes were not measured. Queued for set 1651 with a measurement first.
 - Item 3 (fold-check 320 by 640): 212 folds of 480 routes. Grouped by action: see the scratchpad output; the largest groups are the same families as at 320 by 568 (Deal, Roll, Spin). Recorded; the families are the next section's first look.
 
-## Queue for set 1651 (next; written 2026-12-16)
+## Set 1651 item 2 (the near Deal families at 320 by 640, 2026-12-16)
+- Grouped: Deal 110, Roll 31, Spin 22 (plus SPIN 16), Start 5, Flip 5 of the 212 folds. The smallest Deal folds are 2 to 9 px under the fold: Pairing Up (642), Subset Sum, Tile Flip, Weighing Scale and Bucket Pick (647 to 649), with their boosts.
+- Trial: 0.95 band zoom on those ten. Folds 0, overlaps 0, but small targets 0 to 66 (over the 40 threshold). Reverted. Decided scroll: a 2 to 9 px scroll on ten routes.
+
+## Queue for set 1651 (items 2 done; items 1 and 3 next)
 1. Twin Wheels' and Bucket Pick's labels (10 px): measure the label box and the text width first (the probe as for Plinko). Check: a size decision written with the box numbers; a change only if the label fits at 11 px without overflow.
-2. The 320 by 640 folds by family (212 of 480): group them with their Deal, Roll, Spin and Draw bottoms, and pick the one family with the smallest fold as the first rule, measured with its tap cost. Check: the grouped list in the notes; the first family's rule or a decided scroll with its numbers.
+2. (done in set 1651 item 2: grouped; the smallest ten are a decided scroll, tap cost 66 over the threshold)
 3. The 320 by 640 overlap check on the final tree (background, with a wait). Check: the count recorded against 0 expected on the families the set 1630 rules cover.
 
 ## Queue for set 1650 (items 1 and 3 done; item 2 queued for 1651)
