@@ -9018,6 +9018,11 @@ The queue has no unblocked item. Five new items, each with its check:
 - Census on the set 1558 routes (50), 667 by 375: under 44 px 178 (630 targets), folds 0. The worst are First Tail and Boost (13 each), then 8 each for Lucky Seven, Plus Three, Twin, Thirteen, Same Suit, Over Fourteen and their boosts; the rest 7 each.
 - Tried (1) a 375 px band rule for the 25-family group (max-height 390 px): zoom 1 on game, panel, chips and bet line: 16 folds, taps 0. (2) The same rule with only chips and bet line at zoom 1: 2 folds, taps 176 (barely changed). Both reverted. The small targets here come from the game-level zoom 0.8 of the 561 to 420 px band (css/app.css, the `min-width: 561px and max-height: 420px` rule), which the fold fix needs. Parked under Blocked: a 375 px fold needs a height change in those stages.
 
+## Queue for set 1565 (start item 1 next)
+1. Hilo and Hilo Boost at 568 by 320 (parked in set 1564): probe the call-button stack (`.hl-calls`) and the bet bar at zoom 1 for a layout change that brings Deal above the 320 px fold without overlaps. Check: fold-check 0, overlap-check 0, tap-size under 44 px 0 on both routes.
+2. Cycle Count and boost at 568 by 320 (parked in set 1561): move the risk row beside the bet line in the Cycle Count stage (css/app.css only). Check: panel zoom 1 with overlap-check 0, fold-check 0, tap-size under 44 px 0 on both routes.
+3. Census at 360 by 800 on the set 1558 routes (50): counts recorded against the 568 by 320 and 667 by 375 numbers (415 and 178). Check: the census is recorded; no route's fold count increases.
+
 ## Queue for set 1562 (start item 1 next)
 1. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
 2. Standing check: 390 by 844 fold and tap on the 50-route group from set 1558 (the rules are landscape-only, so the result should match the committed state). Check: 0 folds and 0 under 44 px on those routes.
