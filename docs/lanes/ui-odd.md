@@ -9358,6 +9358,9 @@ The queue has no unblocked item. Five new items, each with its check:
 2. The Deal tables left at 320 by 568 after Blackjack, Card Run, Let It Ride, Baccarat, Dragon Tiger and Five Card (236 Deal folds in the count, the largest is the card family not yet given a rule): take the next family by its fold size, one rule each. Check: as item 1.
 3. The 4 stage gaps outside the band at 320 by 568: named by route in these notes, and decided (accept or fix). Check: the list and the decision written here.
 
+## Set 1640 item 2 (the 360 by 800 count after set 1639, 2026-12-16)
+- 476 routes, 0 folds (fold-check.cjs --width 360 --height 800). Stage gaps outside the band: 0. Set 1639's rules cleared the eleven folds of set 1638's count (Balloon Pump, Pair Flip, Hot Cold, Treasure Dig, Dial Window and Lottery).
+
 ## Queue for set 1640 (done; items 1 to 3 recorded or queued in set 1641)
 1. The full 320 by 568 fold count on this tree (fold-check.cjs --width 320 --height 568, background with a wait on its process). The set 1638 Deal fixes should show; record the count by family, the same way as set 1635. Check: the count and the families written here; no rule until the list is written.
 2. The full 360 by 800 fold count after set 1639 (background, same wait). Check: the count recorded; the list should now hold only Keno (a known limit) and any new family.
