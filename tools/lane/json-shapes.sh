@@ -10,7 +10,8 @@ shape() {
   n=$((n + 1))
   name=$1; shift
   out=$("$@" 2>/dev/null); code=$?
-  if printf '%s' "$out" | python3 -c 'import json, sys; d = json.loads(sys.stdin.read()); assert d.get("schema") == "art-gate/1"' 2>/dev/null; then
+  # queue 257 (3): a tree field, when present, is "clean tree" or a dirty-tree line, so a dirty verdict is never read as clean
+  if printf '%s' "$out" | python3 -c 'import json, re, sys; d = json.loads(sys.stdin.read()); assert d.get("schema") == "art-gate/1"; t = d.get("tree"); assert t is None or re.match(r"^(clean tree|dirty tree, [0-9]+ changed paths)$", t)' 2>/dev/null; then
     echo "$name  exit $code  ok (schema art-gate/1)"
   else
     echo "$name  exit $code  BAD shape (not JSON, or no schema)"; fail=1
