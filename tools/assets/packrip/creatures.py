@@ -419,6 +419,19 @@ def flag_mesh(name, center, w, thick, mat, rot=None):
     return flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in pts], thick, center, mat, rot)
 
 
+HEX_PTS = [(0.0, -1.0), (0.866, -0.5), (0.866, 0.5), (0.0, 1.0), (-0.866, 0.5), (-0.866, -0.5)]
+
+
+def hex_cell(name, center, w, thick, rim, fill, rot=None):
+    """Round 69 (Honeyglen): a honeycomb cell, a flat hexagon (point up) `w` wide in the wax color `rim` with a smaller one in `fill` standing proud of its front; centered on `center`. Returns two objects."""
+    off = Vector((0, -thick * 1.4, 0))
+    if rot is not None:
+        off = rot @ off
+    outer = flat_poly_mesh(name, [(x * w * 0.5, z * w * 0.5) for x, z in HEX_PTS], thick, center, rim, rot)
+    inner = flat_poly_mesh(name + "i", [(x * w * 0.34, z * w * 0.34) for x, z in HEX_PTS], thick, center + off, fill, rot)
+    return [outer, inner]
+
+
 FROND_PTS = [(0.05, -0.9), (0.08, -0.6), (0.5, -0.32), (0.1, -0.25), (0.58, 0.05), (0.1, 0.12), (0.46, 0.46), (0.06, 0.5), (0.0, 0.95), (-0.06, 0.5), (-0.46, 0.46), (-0.1, 0.12), (-0.58, 0.05), (-0.1, -0.25), (-0.5, -0.32), (-0.08, -0.6), (-0.05, -0.9)]
 
 
@@ -810,6 +823,18 @@ class Build:
                 if mid > 0.4:  # a second, smaller block on top, turned the other way
                     c1 = Vector((x, y - 0.03, zt + 0.04 + s0 * 2.5 + 0.1))
                     self.add(cube_obj("cbk2", c1, s0 * 0.72, tops[i], rot=rot_euler(0.4, -(i - 2) * 0.2 + 0.9, -0.35 + (i - 2) * 0.12)))
+        elif kind == "comb":  # a dark-honey band and five honeycomb cells: amber honey in the middle two, lavender outside; the three tallest carry a smaller cell on top
+            ca, cl, cw, cb = self.trim_mats("comb")
+            band(cb)
+            fills = [cl, ca, ca, ca, cl]
+            for i, x, y, h_, mid in tips:
+                ww = 0.46 + 0.14 * mid
+                rt = rot_euler(0, (i - 2) * 0.2, 0)
+                for ob in hex_cell("cmb", Vector((x, y - 0.03, zt + 0.04 + ww * 0.45)), ww, 0.016, cw, fills[i], rot=rt):
+                    self.add(ob)
+                if mid > 0.4:  # a second, smaller cell above the first, filled the other way
+                    for ob in hex_cell("cmb2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.45 + 0.3)), ww * 0.7, 0.016, cw, fills[(i + 2) % 5], rot=rot_euler(0, (i - 2) * 0.2 + 0.25, 0)):
+                        self.add(ob)
         elif kind == "quill":  # an ink-dark band and five feather quills: pale gold in the middle, burgundy beside it, ink blue outside
             qg, qb, qi, qk = self.trim_mats("quill")
             band(qk)
@@ -919,6 +944,8 @@ class Build:
             "acorn": (principled("acn", hsl(34, 0.62, 0.55), rough=0.4, coat=0.4, emit=hsl(34, 0.7, 0.4), estr=0.3), principled("acg", hsl(84, 0.55, 0.42), rough=0.4, coat=0.4, emit=hsl(84, 0.7, 0.3), estr=0.3), principled("acr", hsl(18, 0.7, 0.34), rough=0.4, coat=0.4, emit=hsl(18, 0.8, 0.26), estr=0.3), principled("ack", hsl(26, 0.4, 0.14), rough=0.5, metal=0.2, coat=0.5), principled("acc", hsl(28, 0.5, 0.24), rough=0.55, coat=0.2)),
             # round 66 (Playmoor): red, blue, yellow and green toy blocks, and a honey-wood band
             "block": (principled("bkr", hsl(4, 0.8, 0.5), rough=0.35, coat=0.5, emit=hsl(4, 0.9, 0.36), estr=0.3), principled("bkb", hsl(214, 0.75, 0.5), rough=0.35, coat=0.5, emit=hsl(214, 0.85, 0.36), estr=0.3), principled("bky", hsl(46, 0.92, 0.58), rough=0.35, coat=0.5, emit=hsl(46, 0.95, 0.42), estr=0.3), principled("bkw", hsl(32, 0.55, 0.42), rough=0.5, coat=0.2), principled("bkg", hsl(140, 0.6, 0.42), rough=0.35, coat=0.5, emit=hsl(140, 0.8, 0.3), estr=0.3)),
+            # round 69 (Honeyglen): amber honey glass, lavender, wax cream, and a dark-honey band
+            "comb": (principled("cba", hsl(38, 0.95, 0.52), rough=0.12, coat=1.0, trans=0.15, emit=hsl(38, 1.0, 0.5), estr=0.9), principled("cbl", hsl(268, 0.55, 0.6), rough=0.4, coat=0.5, emit=hsl(268, 0.7, 0.45), estr=0.4), principled("cbw", hsl(48, 0.5, 0.84), rough=0.5, coat=0.3, emit=hsl(48, 0.6, 0.7), estr=0.3), principled("cbb", hsl(28, 0.65, 0.24), rough=0.35, coat=0.5)),
             "quill": (principled("qug", hsl(44, 0.7, 0.72), rough=0.35, coat=0.5, emit=hsl(44, 0.8, 0.55), estr=0.45), principled("qub", hsl(346, 0.7, 0.3), rough=0.35, coat=0.5, emit=hsl(346, 0.8, 0.28), estr=0.35), principled("qui", hsl(226, 0.65, 0.34), rough=0.35, coat=0.5, emit=hsl(226, 0.8, 0.3), estr=0.4), principled("quk", hsl(250, 0.2, 0.1), rough=0.25, metal=0.4, coat=0.8)),
             # round 56 (Rainshrine): jade, pale green and lacquer red bamboo leaves, and an ink-black band
             "bamboo": (principled("bmj", hsl(150, 0.55, 0.36), rough=0.4, coat=0.5, emit=hsl(150, 0.7, 0.28), estr=0.35), principled("bmp", hsl(96, 0.5, 0.6), rough=0.4, coat=0.5, emit=hsl(96, 0.7, 0.44), estr=0.4), principled("bml", hsl(4, 0.8, 0.42), rough=0.3, coat=0.8, emit=hsl(4, 0.85, 0.34), estr=0.4), principled("bmk", hsl(240, 0.15, 0.1), rough=0.25, metal=0.4, coat=0.8)),
@@ -972,6 +999,9 @@ class Build:
         elif kind == "block":  # a toy block in red, blue or yellow, tumbled a little, standing out along d
             bs = L * (0.34 + 0.12 * mid) + 0.05
             self.add(cube_obj("mbk", base + d * L * 0.45, bs, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot_euler(0.45, th + 0.55, 0.3)))
+        elif kind == "comb":  # a honeycomb cell, wax rim and amber or lavender fill, its point along d
+            for ob in hex_cell("mhx", base + d * L * 0.45, L * (0.62 + 0.24 * mid) + 0.07, 0.014, mats[2], mats[int(abs(th) * 7 + L * 9) % 2], rot=rot):
+                self.add(ob)
         elif kind == "quill":  # a feather quill in pale gold, burgundy or ink blue, its tip along d
             self.add(quill_mesh("mqm", base + d * L * 0.45, L * (0.72 + 0.28 * mid) + 0.09, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "bamboo":  # a bamboo leaf in jade, pale green or lacquer red, its tip along d
@@ -1136,7 +1166,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block", "honeyglen": "comb"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -2006,6 +2036,57 @@ def playroom_props(c, rng, fit):
     return props
 
 
+def apiary_props(c, rng, fit):
+    """Honeyglen's props: bees, floating honeycomb cells, lavender sprigs, honey drops and pollen motes, and from Epic a hoop of honey light (a wider lavender one from Mythic)."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.45, z)))
+        s = rng.uniform(1.1, 1.7)
+        k = i % 5
+        if k == 0:  # a bee: a golden body with two dark stripes and two pale wings
+            fl = rng.choice((-1, 1))
+            by = principled("pbb", hsl(46, 0.95, 0.56), rough=0.4, emit=hsl(46, 1.0, 0.5), estr=0.6)
+            props.append(ell("pbe", P, (0.07 * s, 0.05 * s, 0.05 * s), by, seg=14, rings=10))
+            dk = principled("pbd", hsl(28, 0.5, 0.1), rough=0.5)
+            for dx in (-0.022, 0.026):
+                props.append(ell("pbs", P + Vector((dx * s, 0, 0)), (0.011 * s, 0.052 * s, 0.052 * s), dk, seg=10, rings=6))
+            wm = principled("pbw", (0.95, 0.97, 1.0, 1), rough=0.1, trans=0.6, emit=(0.8, 0.9, 1.0, 1), estr=0.5)
+            for wy in (-0.02, 0.025):
+                props.append(ell("pbg", P + Vector((-0.005 * s, wy * s, 0.055 * s)), (0.032 * s, 0.01 * s, 0.055 * s), wm, rot=rot_euler(0, fl * 0.35, 0.2), seg=10, rings=6))
+        elif k == 1:  # a loose honeycomb cell
+            hh = rng.choice((38, 268, 46))
+            rim = principled("phr", hsl(48, 0.5, 0.82), rough=0.5, emit=hsl(48, 0.6, 0.65), estr=0.3)
+            fill = principled("phf", hsl(hh, 0.9, 0.55), rough=0.2, coat=0.8, emit=hsl(hh, 0.95, 0.5), estr=0.7)
+            props.extend(hex_cell("phx", P, 0.2 * s, 0.012, rim, fill, rot=rot_euler(0, rng.uniform(-0.5, 0.5), 0)))
+        elif k == 2:  # a sprig of lavender: a thin stem and five violet buds
+            sm = principled("pls", hsl(110, 0.4, 0.4), rough=0.6)
+            props.append(tube("pst", [P, P + Vector((0.01 * s, 0, 0.12 * s)), P + Vector((-0.005 * s, 0, 0.24 * s))], [0.006 * s] * 3, sm, seg=5))
+            bud = principled("plb", hsl(rng.choice((262, 276, 290)), 0.6, 0.6), rough=0.4, emit=hsl(270, 0.7, 0.5), estr=0.5)
+            for j in range(5):
+                props.append(ell("plu", P + Vector((0.012 * s * (j % 2 * 2 - 1), 0, (0.12 + 0.035 * j) * s)), (0.016 * s, 0.016 * s, 0.026 * s), bud, seg=8, rings=6))
+        elif k == 3:  # a drop of honey
+            props.append(taper_ell("phd", P, (0.05 * s, 0.05 * s, 0.07 * s), principled("phm", hsl(38, 0.95, 0.5), rough=0.08, coat=1.0, trans=0.2, emit=hsl(38, 1.0, 0.5), estr=0.8), pinch=0.9, stretch=1.6))
+        else:  # three pollen motes
+            for j in range(3):
+                Q = P + Vector((rng.uniform(-0.1, 0.1), rng.uniform(-0.05, 0.05), rng.uniform(-0.08, 0.08)))
+                props.append(ell("ppm", Q, (0.022 * s,) * 3, emissive("ppe", hsl(52, 1.0, 0.65), 5.0), seg=8, rings=6))
+    if c["rarity"] >= 3:  # a hoop of honey light behind the creature, and a wider lavender one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.04, major_segments=96, minor_segments=8, location=(0, 0.1, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.55, 1)
+            ob.data.materials.append(emissive("hoop", hsl(42 if k == 0 else 268, 0.95 if k == 0 else 0.6, 0.6), 3.2))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -2050,6 +2131,8 @@ def spawn_props(c, rng, fit):
         return burrow_props(c, rng, fit)
     if c.get("set") == "playmoor":
         return playroom_props(c, rng, fit)
+    if c.get("set") == "honeyglen":
+        return apiary_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
