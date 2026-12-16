@@ -9324,7 +9324,8 @@ The queue has no unblocked item. Five new items, each with its check:
 4. (done in set 1637 item 4: 0.85 gives 32 folds and 54 pairs) A 0.85 zoom at 375 by 667.
 5. (done in set 1637 item 5: grouped above) The 32 folds at 375 by 667.
 6. (done in set 1637 item 6: 0.75 for the sins cabinets, 0 folds, 0 overlaps).
-7. The other slot cabinets at 375 by 667 (Gumdrop, Vault, Gem 3D, Slots, Gem HD, 688 to 727 px, about 9 routes): one band rule per family, the same way. Check: fold-check at 375 by 667 0 folds for that family; overlap-check on those routes 0.
+7. (done in set 1637 item 7: 0.7 for .slots, 0 folds, 0 overlaps).
+8. Gumdrop Falls at 375 by 667 (SPIN 688 and 706 px, base and boost): its own band rule, like the sins cabinets; the 320 by 640 rule is already in app.css. Check: fold-check 0 folds on gumdropfalls and gumdropfallsboost at 375 by 667; overlaps 0.
 
 ## Queue for set 1635 (done; items 1 and 2 recorded in sets 1636 and 1637)
 1. (done in set 1635: counts by action recorded; Deal is 244 across about 120 tables) 320 by 568 folds by family: group the 421 folds by the game's stage type (a card table, a board, a dial, a reel) and list the families with the most routes first. Check: the grouped list written in these notes with counts; no code change in this item.
