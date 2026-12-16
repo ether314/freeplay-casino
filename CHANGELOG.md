@@ -1,3 +1,6 @@
+## Games lane: new game Three Doors and Three Doors Boost
+
+- Pick one of three doors, the host opens an empty one, then stay (wins 1 in 3, pays 2.88x) or switch (wins 2 in 3, pays 1.44x): the same exact 96.0000% return whichever you choose. Boost 102.0000%. Play money only.
 ## Art lane: Mines' lobby cover shows the gem board (2026-12-16)
 
 The Mines card in the lobby now shows the current board, with gem tiles, as the game does.

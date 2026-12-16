@@ -287,6 +287,8 @@ const GAMES = [
   { id: 'urndrawboost', name: 'Urn Draw Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three balls from an urn, colors pay · two blue and the gold pays 7.4× · 102% return', mod: lazy('./games/urndraw-boost.js'), art: gameArt.artUrnDraw },
   { id: 'ropeslides', name: 'Ropes and Slides', cat: 'table', badge: 'NEW', blurb: 'Two dice move a token along a track with ropes and slides · the end square pays 1.54× · 96% return', mod: lazy('./games/ropeslides.js'), art: gameArt.artRopeSlides },
   { id: 'ropeslidesboost', name: 'Ropes and Slides Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · two dice, ropes and slides · the end square pays 1.78× · 102% return', mod: lazy('./games/ropeslides-boost.js'), art: gameArt.artRopeSlides },
+  { id: 'threedoors', name: 'Three Doors', cat: 'table', badge: 'NEW', blurb: 'Pick a door, the host opens an empty one, then stay or switch · stay pays 2.88×, switch 1.44× · 96% return either way', mod: lazy('./games/threedoors.js'), art: gameArt.artThreeDoors },
+  { id: 'threedoorsboost', name: 'Three Doors Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · pick a door, stay or switch · stay pays 3.06×, switch 1.53× · 102% return either way', mod: lazy('./games/threedoors-boost.js'), art: gameArt.artThreeDoors },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -815,6 +817,8 @@ TRACK_FOR.urndraw = 'lounge';
 TRACK_FOR.urndrawboost = 'lounge';
 TRACK_FOR.ropeslides = 'lounge';
 TRACK_FOR.ropeslidesboost = 'lounge';
+TRACK_FOR.threedoors = 'lounge';
+TRACK_FOR.threedoorsboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
