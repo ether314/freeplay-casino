@@ -1,0 +1,31 @@
+/* Scratch Six (games lane): a card of six cells in two rows of three, covered with a grey scratch pattern until tapped; a star, moon or sun shows underneath; the cells that make the card are gold. */
+.scratchsix { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.scratchsix .game-head { width: 100%; }
+.scx-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.scx-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.scx-cell { min-height: 64px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 2px solid #1b1230; background: #fffdf6; color: #1b1230; font-family: inherit; padding: 0; }
+.scx-cell b { font-size: 34px; line-height: 1; font-weight: 400; }
+.scx-cell.covered { background: repeating-linear-gradient(135deg, #c8c3d6 0 6px, #aaa3be 6px 12px); cursor: pointer; }
+.scx-cell.covered:disabled { cursor: default; opacity: 0.9; }
+.scx-cell.s0 b { color: #c8901a; }
+.scx-cell.s1 b { color: #3a74d9; }
+.scx-cell.s2 b { color: #d9503a; }
+.scx-cell.scoring { background: #f2c75c; border-color: #fff3c4; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.scx-cell.scoring b { color: #1b1230; }
+.scx-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
+.scx-risk { display: flex; gap: 8px; justify-content: center; }
+.scx-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.scx-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.scx-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .scratchsix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .scratchsix .game-head { grid-column: 1 / -1; }
+  .scratchsix .scx-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .scratchsix .scx-cell { min-height: 48px; }
+  .scratchsix .scx-row { gap: 6px; }
+  .scratchsix .scx-hand { margin-top: 6px; }
+  .scratchsix .dice-message, .scratchsix .bj-panel, .scratchsix .hint { grid-column: 2; width: 100%; margin: 0; }
+  .scratchsix .hint { display: none; }
+  .scratchsix .scx-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .scratchsix .bj-panel { gap: 4px; }
+}
