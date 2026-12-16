@@ -54361,3 +54361,12 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 - Item 5: next, `tap-size.cjs --width 320 --height 568 --ids lobby` (start at the next run).
 - Item 5 (DONE, clean): `tap-size.cjs --width 320 --height 568 --ids lobby`: 144 pointer targets, 1 search clear button, 0 under 44 px.
 - Queue status: set 1877 complete (item 3 fixed as UI-1877-1). Next: set 1878, five new Vision items, written at the next run.
+
+## Set 1878: wider contrast sweep (written 2026-12-16)
+The slots fix (UI-1877-1) was a label on a mid-tone plate that one width passed and another failed. Other game screens may have the same problem at other widths.
+1. Full contrast at phone width: `audit.cjs contrast --widths 320 --height 568` (about four minutes, run in the background with a PID wait). Check: exit 0. Fix each failing line in its own file, scoped to the width band it fails in, and re-check.
+2. Full contrast at 390×844: `audit.cjs contrast --widths 390 --height 844`. Check: exit 0, same method.
+3. Contrast at desktop 1280×800: `audit.cjs contrast --widths 1280 --height 800`. Check: exit 0.
+4. Keyboard focus at 390 px: `audit.cjs keyboard --report FILE` at 390 (the tool runs at 1280 by default; check whether it takes a width). Check: no visible control Tab skips, and no focus with no outline.
+5. Contrast of the lobby hero at 360×640: `audit.cjs contrast --ids lobby --widths 360 --height 640`. Check: exit 0.
+- Queue status: set 1878 queued. Start item 1 at the next run.
