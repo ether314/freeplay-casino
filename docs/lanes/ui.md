@@ -54926,4 +54926,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. `node tools/ui/tap-size.cjs --width 390 --height 844 --ids lobby`. Check: exit 0.
 4. `node tools/ui/fold-check.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
 5. `node tools/ui/small-text.cjs --below 11`: the lobby stays off the list. Check: the lobby is not named.
-- Queue status: set 1914 queued. Start item 1 at the next run.
+## Set 1914 results (2026-12-16, all clean)
+- Item 1 (DONE): `dead-classes`: exit 0; DEAD lines are `.c1000` and `.c5000` only. Both are built by js/games/wheel.js and the chip rows (set 1912): a known false positive of the scanner, which cannot read `'chip c' + v`. Not changed; the scanner is shared tooling and the note stands.
+- Item 2 (DONE, clean): `audit.cjs contrast --ids lobby --widths 390 --height 844`: clean.
+- Item 3 (DONE, clean): `tap-size --width 390 --height 844 --ids lobby`: exit 0.
+- Item 4 (DONE, a limit recorded): `fold-check --width 1280 --height 800 --ids lobby`: exit 0; no action button and no stage measured on the lobby (the same limit as set 1905 item 4).
+- Item 5 (DONE, clean): `small-text --below 11`: exit 0; the lobby is not named.
+
+## Set 1915: the game screens' header and banner at phone widths, after the cleanup (written 2026-12-16)
+1. Header on game screens at 320 and 390: `node tools/ui/audit.cjs header --widths 320,390`. Check: exit 0.
+2. Title check across all routes: `node tools/ui/title-check.cjs`. Check: exit 0.
+3. Name check across all routes: `node tools/ui/name-check.cjs`. Check: exit 0.
+4. Landscape check at 844 by 390 on the lobby and two games: `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby,slots,dice`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1915 queued. Start item 1 at the next run.
