@@ -9405,7 +9405,17 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1647 item 3 (the landscape check, 2026-12-16)
 - screens 962 (844 by 390 and 667 by 375): sideways 0; main action below the viewport 0; dialogs opened 1384, Close out of reach 0. Clean.
 
-## Queue for set 1648 (next; written 2026-12-16)
+## Set 1648 items 1 to 3 (2026-12-16)
+- Item 1 (Keno at 375 by 667, measured with a zoom injected on the game): 100%: Play bottom 1399 px, 0 of 90 targets small. 75%: 1276 px, 6 small. 50%: 964 px, 90 of 90 small. The fold (667) is out of reach without a zoom that makes every target small. Decision: a known scroll on Keno at 375 by 667 and 390 by 844; no rule.
+- Item 2 (focus-return at 412 by 915): dialogs opened and closed by Escape 691, not opened 0, focus not returned 0. Clean.
+- Item 3 (name and title checks, whole list): name-check exit 0 (the page headings and tile names agree); title-check 477 game routes, 0 mismatches. Clean.
+
+## Queue for set 1649 (next; written 2026-12-16)
+1. The arcade mini-games' stat boxes (arcade-hud.cjs, the nine arcade games at 320 and 390): run it and record the exit line. Check: exit 0, or each finding named with its route and a fix or a parked note.
+2. The small-text count at 390 by 844 (small-text.cjs --below 11, the measurement): record the top classes, and pick the largest one that the lane owns for a size change within the policy. Check: the count before and after; no text below 11 px added.
+3. The contrast audit on the lobby at 390 by 844 (audit.cjs contrast, background with a wait): record the count of findings and pick one family to fix if any lane-owned element fails. Check: the report file, and the finding count written here.
+
+## Queue for set 1648 (done)
 1. The Keno family at 375 by 667 and 390 by 844 (the 3 folds left on the phone bar and the tall grid): write the decision with the tap cost at 0.75 and 0.5 (measured, not guessed), so the known limit has numbers. Check: a table in the notes; no rule change unless a zoom passes the 40-target policy.
 2. The 412 by 915 focus return (focus-return.cjs --width 412 --height 915, the primary phone): run and record the exit line. Check: exit 0, or each failure named with its route and a fix or a parked note.
 3. Re-run the name check and the title check on the whole list (name-check.cjs, title-check.cjs), since main has moved many times. Check: both exit 0, or each mismatch named.
