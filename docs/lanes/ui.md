@@ -55297,4 +55297,5 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. The tiles' hover lift is off under reduced motion: a probe that `:hover` on a tile leaves `transform` as `none` under reduce. Check: `transform` is `none`.
 4. Focus rings under reduced motion are unchanged in colour: `focus-contrast --width 390 --height 844 --ids lobby`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1942 queued. Start item 1 at the next run.
+- Set 1942 results (2026-12-16): 1 PASS (slide 0 held, no pause); 2 PASS (scroll-behavior auto, transition 1e-05s); 3 PASS after fix: the first UI-1942-1 rule lost to `theme.css` line 330 (`.tile:hover`, same specificity, loads later), so it now uses `body .tile:hover, body .tile:focus-visible, body .tile:active` (probe: transform none); 4 PASS (focus-contrast lobby 390: 0 of 160; audit lobby 390,1280 clean); 5 ship.
+- Queue status: set 1942 closed. Set 1943 next: write its items from the Blocked list and the Vision list, then start item 1.
