@@ -527,7 +527,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 ## UI lane: Most games' main button is on screen on a 375 by 667 phone
 
-- Games are at 90% on a 375 by 667 phone (iPhone SE and similar), so the Deal, Roll and Spin buttons sit on screen on 103 more of the 472 screens (folds 249 to 146). The 390 by 844 and 320 by 568 phones are unchanged.
+- Games are at 85% on a 375 by 667 phone (iPhone SE and similar), so the Deal, Roll and Spin buttons sit on screen on most screens (folds 249 to 32 of 474). The 390 by 844 and 320 by 568 phones are unchanged.
 
 ## UI lane: Let It Ride's Deal button is on screen on a 320 by 568 phone
 
