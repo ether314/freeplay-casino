@@ -54166,9 +54166,10 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 - Set 1850 closed (Gem HD's 4.45:1 TOTAL BET label is a Blocked entry for set 1851).
 
 ## Set 1851: the Gem HD label and the Plinko labels (queue)
-1. (open) Gem HD's "TOTAL BET" label (4.45:1 at 320 by 568, `rgb(241,236,252)` on `rgb(106,82,91)`): find the rule that sets its colour (grep `.label` under `.game.gemhd` or `machine-gem-rush-hd` in css/ and js/games/gem-hd.js), and set it to #fff in that rule. Check: `audit contrast --ids gemhd --widths 320 --height 568` exit 0.
+1. (DONE 2026-12-16, UI-1851-1) Gem HD's "TOTAL BET" label (4.45:1 at 320 by 568, `rgb(241,236,252)` on `rgb(106,82,91)`): find the rule that sets its colour (grep `.label` under `.game.gemhd` or `machine-gem-rush-hd` in css/ and js/games/gem-hd.js), and set it to #fff in that rule. Check: `audit contrast --ids gemhd --widths 320 --height 568` exit 0.
 2. (open) Plinko's bucket labels at 7 to 8.8 px (games lane, `css/plinko.css` line 35): record the games lane's floor and its reason in the games lane's notes via `docs/lanes/cross-lane.md`, one line; no change here. Check: the line is in cross-lane.md.
-- Queue status: set 1851 written; item 1 next.
+- Item 1 DONE (UI-1851-1): the label is the cabinet's `.hud-cell.bet > .label` (slotkit.js), not `.bet-line`; `body .stage.machine-gem-rush-hd .hud-cell.bet > .label { color: #fff; }`. `audit contrast --ids gemhd --widths 320 --height 568`: exit 0, clean.
+- Queue status: set 1851 item 2 next.
 
 
 
