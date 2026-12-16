@@ -54444,3 +54444,19 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. Game header back link at 320 px: `audit.cjs header --widths 320`. Check: exit 0.
 5. Lobby search clear button size at 320 px: `tap-size.cjs --width 320 --height 568 --ids lobby`. Check: 0 under 44 px (set 1877 counted 1 clear button; re-check after shelf changes).
 - Queue status: set 1882 queued. Start item 1 at the next run.
+
+### Set 1882 results (2026-12-16)
+- Item 1 (DONE, clean): featured banner `.fb` at 320 and 390 px: 68 visible parts measured, 0 outside the banner box (288 by 396 and 358 by 396 px).
+- Item 2 (DONE, clean): `focus-contrast.cjs --width 320 --height 568 --ids lobby`: 0 of 160 under 3:1.
+- Item 3 (DONE, clean): `title-sizes.cjs` (its default run; it takes only 390 and 1280 px, and it reports 320 too): 466 routes at each width, at most two sizes per width (320: 20 and 22.4 px; 390: 26 and 22.4 px; 1280: 26 and 30.4 px). Its `--widths` flag is not supported, so an earlier attempt with it crashed and is not a result.
+- Item 4 (DONE, clean): `audit.cjs header --widths 320`: 437 game screens, each title beside its Lobby link.
+- Item 5 (DONE, clean): `tap-size.cjs --width 320 --height 568 --ids lobby`: 144 targets, 1 search clear button, 0 under 44 px.
+- Queue status: set 1882 complete. Next: set 1883, five new Vision items, written at the next run.
+
+## Set 1883: game-screen parts and the phone stage (written 2026-12-16)
+1. Game-screen parts inside their cabinet at 390 px: extend the containment measurement to `.game .stage .cabinet` children on dice, keno, slots and roulette. Check: 0 parts outside the cabinet box.
+2. Game-screen HUD overlap at 320 px: `overlap-check.cjs --ids dice,keno,slots,roulette --width 320 --height 568`. Check: 0 overlapping pairs.
+3. The 320 px contrast sweep: the 18 Plinko bucket labels are the games lane's (cross-lane.md). Check: no new failing line on any other screen at 320 px (`audit.cjs contrast --widths 320 --height 568`).
+4. Arcade mini-game stat boxes at 320 px: `arcade-hud.cjs --widths 320`. Check: exit 0.
+5. The coin art on the featured banner at 1280 px: `picture-gap.cjs --min 10 --width 1280 --height 800 --ids lobby`. Check: 0 under 10 px.
+- Queue status: set 1883 queued. Start item 1 at the next run.
