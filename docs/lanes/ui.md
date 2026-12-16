@@ -54886,4 +54886,18 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Widows at 390 on the lobby: `node tools/ui/text-widows.cjs --ids lobby --widths 390`. Check: exit 0.
 4. Dead CSS rules that name the lobby's classes: `node tools/ui/dead-classes.cjs`. Check: exit 0, or each named rule is removed in css/app.css (ui-owned) and style-diff compare on the lobby at 390 is clean.
 5. Lobby fold check at 390 by 844: `node tools/ui/fold-check.cjs --width 390 --height 844 --ids lobby`. Check: exit 0; the lobby's no-action result is recorded.
-- Queue status: set 1911 queued. Start item 1 at the next run.
+## Set 1911 results (2026-12-16)
+- Item 1 (DONE, clean): `audit.cjs header --widths 390,1280`: 894 game screens, each title beside its Lobby link.
+- Item 2 (DONE, clean): `return-text --lobby`: 475 tiles, 449 stating a return, 447 compared with the header, 0 mismatches.
+- Item 3 (DONE, clean): `text-widows --ids lobby --widths 390`: 1920 measured, 0 one-word last lines.
+- Item 4 (DONE, FIXED): `dead-classes` named five classes unused by any script or page. Removed the rules of `.hero-eyebrow` and `.hero-text` (css/app.css: the rules at lines 150 and 152, the container and media fragments, the `.hero-text h1` rule and the `.hero-card .hero-text`/`.hero-eyebrow` fragment of the sideways media rule; css/scene.css: the two `.hero-text` max-width rules), and the `@container (max-width: 420px)` block the removal left empty. `style-diff` against the previous build (worktree of 2cd5136ee; two loads of the new build as noise): 0 of 5,060 elements differ at 390, 0 of 5,092 at 1280. Not removed: `.c1000`, `.c5000`, `.g4`. The scanner cannot see a class name built at run time, so each stays until its name is searched for in the scripts by hand (queued below).
+- Item 5 (DONE, clean; a limit recorded): `fold-check --width 390 --height 844 --ids lobby`: exit 0, no action button, no stage measured on the lobby.
+- Post-fix: `audit.cjs --ids lobby --widths 390,1280`: clean.
+
+## Set 1912: the three classes the scanner could not confirm (written 2026-12-16)
+1. `.c1000` and `.c5000`: search the scripts for the number strings `1000` and `5000` built into a class name (for example `'c' + amount`). Check: a grep and a read of each hit; the rule is removed if no build produces it; the style-diff compare of the lobby stays clean.
+2. `.g4`: the same search for `'g' + n` or `g${`. Check: the same as item 1.
+3. A check that the removed `.hero-*` rules were not used by a game: `grep -rn "hero-eyebrow\|hero-text" js/ tools/ index.html` returns nothing. Check: exit 1 from grep (no hits), recorded.
+4. Lobby screenshot at 390 by 844 after the cleanup (the hero is unchanged): read the frame, record "same as before". Check: the frame is read.
+5. Ship the cleanup with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice` after items 1 to 4 are recorded.
+- Queue status: set 1912 queued. Start item 1 at the next run.
