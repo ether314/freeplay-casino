@@ -31,6 +31,19 @@ def found():
     return sorted(names)
 
 
+def where(selector):
+    """queue 245 (1): the css/ file that paints a board with the flat panel, so the fix can be found without a search."""
+    names = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "css", "*.css"))):
+        if os.path.basename(f) == "scene.css":
+            continue
+        for m in BOARD.finditer(open(f, encoding="utf-8").read()):
+            if m.group(1) == selector:
+                names.append(os.path.basename(f))
+                break
+    return "css/" + ", css/".join(names) if names else "css/ (no file found)"
+
+
 def listed(css):
     m = LIST.search(css)
     return [c.strip() for c in m.group(2).split(",")] if m else None
@@ -84,7 +97,7 @@ def main():
     missing = [c for c in want if c not in have]
     extra = [c for c in have if c not in want]
     for c in missing:
-        print(f"{c}: a board in css/ with the flat panel, not in the list{owner_of(c)}")
+        print(f"{c}: a board in {where(c)} with the flat panel, not in the list{owner_of(c)}")
     for c in extra:
         print(f"{c}: in the list, but no stylesheet paints it as the flat panel any more{owner_of(c)}")
     n = len(missing) + len(extra)
