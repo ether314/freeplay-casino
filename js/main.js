@@ -1,8 +1,13 @@
 // App shell: wallet bar, routing, limits, break lock and the "your numbers" panel.
+import { startTheme } from './theme.js';
+import { startCardSkin } from './card-skin.js';
+import { startSoundModes } from './sound-modes.js';
 import * as store from './store.js';
 import { h, s, fmt, fmtNum, fmtSigned, fmtDuration, modal, toast, countUp } from './ui.js';
 import * as lobby from './lobby.js';
 import * as gameArt from './games/new-game-art.js'; // lobby pictures for the 2026-12-09 games (games lane)
+import { artGumdropFalls, artGumdropFallsBoost } from './games/gumdropfalls-art.js'; // Gumdrop Falls' lobby picture (art lane, 2026-12-13)
+import { dressLobbyCards } from './slot-covers.js'; // the nine small slots' own lobby pictures (art lane, 2026-12-14)
 import { startAmbient } from './fx.js';
 import * as vaultrush from './games/vaultrush.js';
 import * as audio from './audio.js';
@@ -37,6 +42,8 @@ const GAMES = [
   { id: 'slots', name: 'Gem Rush', cat: 'slots', blurb: '5 reels · 10 lines · wild & scatter', mod: lazy('./games/slots.js'), art: lobby.artGemRush },
   { id: 'gem3d', name: 'Gem Rush 3D', cat: 'slots', blurb: 'Real 3D drum reels \u00b7 10 lines \u00b7 wild & scatter', mod: lazy('./games/gem3d.js'), art: lobby.artGem3d },
   { id: 'vaultrush', name: 'Vault Rush', cat: 'slots', blurb: 'Hold & Win respins · 4 jackpots', mod: lazy('./games/vault3d.js'), art: lobby.artVault },
+  { id: 'gumdropfalls', name: 'Gumdrop Falls', cat: 'slots', badge: 'NEW', blurb: 'Cascades · pay anywhere · multiplier bombs · 96% return', mod: lazy('./games/gumdropfalls.js'), art: artGumdropFalls },
+  { id: 'gumdropfallsboost', name: 'Gumdrop Falls Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · cascades · every pay about 6% higher · 102% return', mod: lazy('./games/gumdropfalls-boost.js'), art: artGumdropFallsBoost },
   { id: 'blackjack', name: 'Blackjack', cat: 'table', blurb: '6 decks · pays 3:2 · double down', mod: lazy('./games/blackjack.js'), art: lobby.artBlackjack },
   { id: 'blackjackboost', name: 'Blackjack Boost', cat: 'bonus', blurb: 'Player-favored · 6 decks · naturals pay 2.2:1 · 102% return', mod: lazy('./games/blackjack-boost.js'), art: lobby.artBlackjack },
   { id: 'diceclimb', name: 'Dice Climb', cat: 'table', blurb: 'Pick safe rolls · a 1 or 2 busts · 96% return', mod: lazy('./games/diceclimb.js'), art: lobby.artOneDie },
@@ -73,8 +80,8 @@ const GAMES = [
   { id: 'hiloboost', name: 'High-Low Boost', cat: 'bonus', blurb: 'Player-favored · higher or lower · ties push · 102% return', mod: lazy('./games/hilo-boost.js'), art: lobby.artHilo },
   { id: 'scratch', name: 'Scratch Card', cat: 'table', blurb: 'Scratch three of a kind · 96% return', mod: lazy('./games/scratch.js'), art: lobby.artScratch },
   { id: 'scratchboost', name: 'Scratch Card Boost', cat: 'bonus', blurb: 'Player-favored · scratch three of a kind · 102% return', mod: lazy('./games/scratch-boost.js'), art: lobby.artScratch },
-  { id: 'plinko', name: 'Plinko', cat: 'table', blurb: 'Drop a ball · nine bins · 96% return', mod: lazy('./games/plinko.js'), art: gameArt.artPlinko },
-  { id: 'plinkoboost', name: 'Plinko Boost', cat: 'bonus', blurb: 'Player-favored · drop a ball · nine bins · 102% return', mod: lazy('./games/plinko-boost.js'), art: gameArt.artPlinko },
+  { id: 'plinko', name: 'Plinko', cat: 'table', blurb: 'Drop balls · 8 to 16 rows · 96% return', mod: lazy('./games/plinko.js'), art: gameArt.artPlinko },
+  { id: 'plinkoboost', name: 'Plinko Boost', cat: 'bonus', blurb: 'Player-favored · drop balls · 8 to 16 rows · 102% return', mod: lazy('./games/plinko-boost.js'), art: gameArt.artPlinko },
   { id: 'mines', name: 'Mines', cat: 'table', blurb: 'Reveal safe cells · cash out any time · 96% return', mod: lazy('./games/mines.js'), art: lobby.artMines },
   { id: 'minesboost', name: 'Mines Boost', cat: 'bonus', blurb: 'Player-favored · reveal safe cells · cash out any time · 102% return', mod: lazy('./games/mines-boost.js'), art: lobby.artMines },
   { id: 'keno', name: 'Keno', cat: 'table', blurb: 'Pick 10 of 80 · 96% return', mod: lazy('./games/keno.js'), art: lobby.artKeno },
@@ -470,6 +477,7 @@ const GAMES = [
   { id: 'dig', name: 'Gem Dig', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · dig for three gems · points and XP only', mod: gemDig, art: gemDig.art },
   { id: 'memory', name: 'Gem Pairs', cat: 'arcade', badge: 'FREE PLAY', blurb: 'Arcade · find the pairs · points and XP only', mod: memory, art: memory.art },
 ];
+dressLobbyCards(GAMES); // each small slot's lobby `art` becomes its world's cover (js/slot-covers.js)
 
 const TRACK_FOR = { lobby: 'lobby', slots: 'gem', gem3d: 'gem', vaultrush: 'vault', blackjack: 'lounge', roulette: 'lounge', rouletteboost: 'lounge', dice: 'lounge', crash: 'gem', crashboost: 'gem', boostdice: 'lounge', coinflip: 'lounge', wheel: 'vault', hilo: 'lounge', scratch: 'vault', plinko: 'gem', plinkoboost: 'gem', mines: 'lounge', minesboost: 'lounge', keno: 'gem', kenoboost: 'gem', slotsboost: 'gem', vaultboost: 'vault' };
 TRACK_FOR.hiloboost = 'lounge';
@@ -892,6 +900,8 @@ TRACK_FOR.fourdice = 'lounge';
 TRACK_FOR.fourdiceboost = 'lounge';
 TRACK_FOR.longestrun = 'lounge';
 TRACK_FOR.longestrunboost = 'lounge';
+TRACK_FOR.gumdropfalls = 'candy';
+TRACK_FOR.gumdropfallsboost = 'candy';
 
 // ---- lock screen (break, out of coins) -------------------------------------------
 function showLock(r) {
@@ -944,8 +954,6 @@ function renderWallet() {
   netEl.className = 'net ' + (net > 0 ? 'up' : net < 0 ? 'down' : '');
 }
 
-const crown = () =>
-  s('svg', { class: 'crown-ico', viewBox: '0 0 64 64', 'aria-hidden': 'true' }, s('path', { d: 'M6 50 2 18l16 14 14-22 14 22 16-14-4 32Z', fill: 'currentColor' }), s('rect', { x: 8, y: 52, width: 48, height: 6, rx: 3, fill: 'currentColor' }));
 
 // ---- "your numbers" panel -----------------------------------------------------------------------
 function openNumbers() {
@@ -1109,7 +1117,7 @@ app.append(
   h(
     'header',
     { class: 'topbar' },
-    h('a', { class: 'brand', href: '#/' }, crown(), h('span', { class: 'brand-name', text: 'Freeplay' })),
+    h('a', { class: 'brand', href: '#/' }, h('img', { class: 'brand-mark', src: 'assets/ui/mark.svg', alt: '', width: '40', height: '40', draggable: 'false' }), h('span', { class: 'brand-name' }, ...[...'Freeplay'].map((c, i) => h('span', { class: 'bl bl' + i, text: c })))), // light theme, 2026-12-13 (cross-lane change for the art lane): the coin mark and one colour per letter; the name still reads "Freeplay"
     h('div', { class: 'pills' }, h('div', { class: 'pill coin' }, h('img', { class: 'coin-ico', src: 'assets/symbols/coin.svg', alt: '', draggable: 'false' }), h('span', { class: 'sr-only', text: 'Balance ' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)), // UI-V68-1 (cross-lane change for the features lane: the balance pill has a spoken name; one line)
     soundControl(),
     h('button', { class: 'icon-btn numbers-btn', text: 'Your numbers', onclick: openNumbers }),
@@ -1117,6 +1125,10 @@ app.append(
   view,
   h('footer', { class: 'footer' }, h('p', { text: 'For adults (18+).' }), h('p', {}, h('a', { href: '#/play-money', text: 'Play money' }))),
 );
+
+startTheme(); // light theme: marks each game's own dark parts (js/theme.js)
+startCardSkin(); // every card game's cards wear Blackjack's faces and back (js/card-skin.js, art lane)
+startSoundModes(); // the music follows the play: jackpot, big win, hot streak, high stakes ... (js/sound-modes.js, art lane)
 
 const ctx = { store, games: GAMES, ensurePlayable };
 let current = null;

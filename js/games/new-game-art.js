@@ -184,8 +184,9 @@ export const artPancakeSort = () => {
   const out = [];
   sizes.forEach((s, i) => {
     const w = 36 + s * 16, y = 22 + i * 20;
-    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#c26d3a', '#a65a30', '#8a4a2a'][s - 1], stroke: INK, 'stroke-width': 2 }));
-    const t = el('text', { x: 100, y: y + 13, 'text-anchor': 'middle', fill: INK, 'font-size': 12, 'font-weight': 800 });
+    out.push(el('rect', { x: 100 - w / 2, y, width: w, height: 17, rx: 8, fill: ['#ffd777', '#e8a86a', '#d98a4e', '#a05228', '#8a4624', '#733a1e'][s - 1], stroke: INK, 'stroke-width': 2 }));
+    // the three darkest pancakes carry a cream number, and are dark enough for it (5.2, 6.5 and 8.2 to 1): ink on the old browns read 3.1, 2.5 and 2.0
+    const t = el('text', { x: 100, y: y + 13, 'text-anchor': 'middle', fill: s >= 4 ? '#fff6dc' : INK, 'font-size': 12, 'font-weight': 800 });
     t.textContent = String(s);
     out.push(t);
   });
@@ -725,17 +726,22 @@ export const artLuckyFive = () => {
 };
 
 export const artPlinko = () => {
-  // a peg board with a ball falling through it, and nine bins at the foot: the centre bin is gold
+  // the game's own board (art lane, 2026-12-14, with the rebuilt Plinko): a white peg pyramid on dark navy, red balls with a lit ring where one has
+  // just struck, and the bucket row from red at the edges to yellow in the middle. The colours are the game's (css/plinko.css, js/games/plinko.js).
+  const P = 17.5;
+  const at = (r, j) => [100 + (j - (r + 2) / 2) * P, 11 + r * 16];
   const out = [];
-  for (let r = 0; r < 5; r++) {
-    for (let c = 0; c < r + 3; c++) {
-      out.push(el('circle', { cx: 100 + (c - (r + 2) / 2) * 16, cy: 30 + r * 14, r: 3, fill: '#ffe28a' }));
-    }
+  for (const [r, j] of [[2, 2], [4, 4]]) out.push(el('circle', { cx: at(r, j)[0], cy: at(r, j)[1], r: 6.2, fill: '#fff', opacity: 0.28 }));
+  for (let r = 0; r < 7; r++) for (let j = 0; j < r + 3; j++) out.push(el('circle', { cx: at(r, j)[0], cy: at(r, j)[1], r: 2.6, fill: '#fff' }));
+  for (let k = 0; k < 8; k++) {
+    const t = Math.abs(k - 3.5) / 3.5;
+    const x = 100 + (k - 3.5) * P - 7.6;
+    out.push(el('rect', { x, y: 122.8, width: 15.2, height: 18, rx: 3.2, fill: '#000', opacity: 0.45 }));
+    out.push(el('rect', { x, y: 120, width: 15.2, height: 18, rx: 3.2, fill: `rgb(255, ${Math.round(192 * (1 - t))}, ${Math.round(63 * t)})` }));
   }
-  out.push(el('circle', { cx: 92, cy: 56, r: 6, fill: GOLD, stroke: '#8a5a00', 'stroke-width': 1.5 }));
-  for (let i = 0; i < 9; i++) {
-    const x = 12 + i * 20;
-    out.push(el('rect', { x, y: 110, width: 18, height: 26, rx: 3, fill: i === 4 ? GOLD : '#2a1648', stroke: i === 4 ? '#8a5a00' : '#5a3c86', 'stroke-width': 1.5 }));
+  for (const [x, y] of [[96.8, 35.4], [124.6, 66.2], [84.4, 99.6]]) {
+    out.push(el('circle', { cx: x, cy: y, r: 4.9, fill: '#ff0a37' }));
+    out.push(el('circle', { cx: x - 1.5, cy: y - 1.7, r: 1.7, fill: '#fff', opacity: 0.45 }));
   }
   return frame('plinko', ...out);
 };
@@ -897,7 +903,8 @@ export const artSubsetSum = () => {
 export const artPairingUp = () => {
   // four people on the left, four jobs on the right, a few links and a gold pairing of three
   const out = [];
-  const Y = (i) => 22 + i * 30;
+  // the rows start 11 lower than they did: the lobby's BOOSTED badge covered the top half of person A
+  const Y = (i) => 33 + i * 27;
   const links = [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 3], [3, 3], [3, 0]];
   const gold = new Set(['0,1', '1,2', '2,3', '3,0']);
   links.forEach(([p, j]) => out.push(el('line', { x1: 52, y1: Y(p), x2: 148, y2: Y(j), stroke: gold.has(p + ',' + j) ? GOLD : 'rgba(255,255,255,0.5)', 'stroke-width': gold.has(p + ',' + j) ? 6 : 3, 'stroke-linecap': 'round' })));

@@ -1,0 +1,12 @@
+/* Coin Towers and Coin Towers Boost: the rendered coin (art lane, 2026-12-15, queue item 20). The coins of the piles were gold radial-gradient ellipses; each is now
+   a picture of a thick brushed-gold coin with a milled rim, a raised ring and a star (assets/cointowers/coin.webp, made by tools/assets/cointower-coin.py), stretched
+   over the coin's own box so the piles keep the heights the game gives them (a pile's height is what the player reads). Loaded on demand by js/card-skin.js when a
+   .cot-cols is on the page. Only the coin's picture, border and shadow change, never its size; the board's panel is the shared puzzle-board panel in css/scene.css. */
+html body .cot-cols .cot-coin {
+  border: 0;
+  border-radius: 0;
+  background: url('../assets/cointowers/coin.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.55));
+}
+/* the rail the piles stand on: gold, not white */
+html body .cot-cols { border-bottom-color: rgba(227, 180, 94, 0.85); }

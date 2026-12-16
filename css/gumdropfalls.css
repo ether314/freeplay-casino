@@ -1,0 +1,855 @@
+/* Gumdrop Falls: a 6 by 5 cascade slot in a candy valley (js/games/gumdropfalls.js). The art is rendered by tools/assets/gumdropfalls-*.py.
+   Lengths inside the grid are in cqw (hundredths of the grid's width) so one layout serves a phone and a desktop. */
+.gumdropfalls { --gf-rasp: #d42a8a; --gf-rasp-deep: #8a0c58; --gf-rasp-shadow: #5a0a44; --gf-ink: #3b0a4f; --gf-sun: #fff36b; --gf-grape: #8a3be0; --gf-grape-deep: #5a1fa8; }
+
+.gdf-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(150px, 186px) minmax(0, 1fr);
+  grid-template-areas: 'side main' 'bar bar';
+  gap: 10px 14px;
+  padding: 14px 14px 0;
+  border-radius: 22px;
+  background: #5b2aa8;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28), 0 18px 40px rgba(10, 0, 30, 0.55);
+  font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  font-weight: 400;
+  color: #fff;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.gdf-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    image-set(url('../assets/gumdropfalls/backdrop-1280.webp') 1x, url('../assets/gumdropfalls/backdrop-1920.webp') 1.5x) center / cover no-repeat,
+    linear-gradient(180deg, #5a35cf 0%, #9a55e2 42%, #ff8fd0 78%, #ffd0ea 100%);
+  transition: filter 0.6s;
+}
+/* Idle life: three clouds drift across the sky (tools/assets/gumdropfalls-scene.py --only clouds), and glints twinkle around the grid.
+   Only translate, scale and opacity move, so the compositor carries them. Both are hidden under reduced motion. */
+.gdf-cloud { position: absolute; left: 0; top: 2%; width: 23%; aspect-ratio: 440 / 146; background: url('../assets/gumdropfalls/cloud-a.webp') center / contain no-repeat; opacity: 0.95; translate: -110% 0; animation: gdf-drift 110s linear infinite; animation-delay: -30s; pointer-events: none; }
+.gdf-cloud.b { top: 13%; width: 16%; aspect-ratio: 440 / 130; background-image: url('../assets/gumdropfalls/cloud-b.webp'); opacity: 0.9; animation-duration: 150s; animation-delay: -95s; }
+.gdf-cloud.c { top: 24%; width: 12%; opacity: 0.8; animation-duration: 190s; animation-delay: -150s; }
+.gdf-glint { position: absolute; width: 16px; height: 16px; background: #fff; clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%); opacity: 0; animation: gdf-twinkle 4.2s ease-in-out infinite; pointer-events: none; }
+.gdf-glint.g0 { left: 5%; top: 33%; }
+.gdf-glint.g1 { left: 93%; top: 9%; animation-delay: -1.3s; }
+.gdf-glint.g2 { left: 96.5%; top: 47%; width: 12px; height: 12px; animation-delay: -2.6s; }
+.gdf-glint.g3 { left: 2%; top: 66%; width: 12px; height: 12px; animation-delay: -0.7s; }
+.gdf-glint.g4 { left: 30%; top: 3%; animation-delay: -3.3s; }
+.gdf-glint.g5 { left: 88%; top: 76%; animation-delay: -1.9s; }
+/* The free spins: the valley turns to dusk. It is the same valley rendered again under a blue-violet sky with stars, in cool light, with
+   deeper icing on the hills and lollipops that glow (tools/assets/gumdropfalls-scene.py --only backdrop-night). The dusk picture lies
+   over the day one and fades in; the drifting clouds cool with it. It was a colour filter on the day picture. */
+.gdf-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: image-set(url('../assets/gumdropfalls/backdrop-night-1280.webp') 1x, url('../assets/gumdropfalls/backdrop-night-1920.webp') 1.5x) center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.gdf-stage.free .gdf-backdrop::before { opacity: 1; }
+.gdf-cloud { transition: filter 0.9s ease; }
+.gdf-stage.free .gdf-cloud { filter: hue-rotate(-78deg) saturate(0.8) brightness(0.94); }
+
+/* ---------- the side column: logo, the two options, the free-spins counter, the win log, the play tools ---------- */
+.gdf-side { grid-area: side; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gdf-logo-box { position: relative; min-width: 0; }
+.gdf-logo { display: block; width: 100%; height: auto; aspect-ratio: 560 / 300; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(40, 0, 60, 0.45)); }
+/* Gumdrop Falls Boost: a gold tag across the foot of the logo */
+.gdf-boost-tag { position: absolute; left: 50%; bottom: -15px; translate: -50% 0; rotate: -4deg; padding: 1px 10px 2px; border: 2px solid #fff; border-radius: 99px; background: linear-gradient(180deg, #fff36b, #ffb400); box-shadow: 0 3px 0 #9a5a00, 0 6px 10px rgba(40, 0, 60, 0.45); color: #5a0a3a; font-size: 14px; line-height: 1.2; letter-spacing: 0.05em; white-space: nowrap; }
+.gdf-stage.gdf-boost .gdf-logo-box { margin-bottom: 16px; }
+.gdf-options { display: grid; gap: 10px; }
+.gdf-options[hidden], .gdf-spins[hidden], .gdf-overlay[hidden] { display: none; }
+.gdf-opt {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 62px;
+  padding: 8px 8px 9px;
+  border: 3px solid #fff;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--gf-rasp), var(--gf-rasp-deep));
+  box-shadow: 0 4px 0 var(--gf-rasp-shadow), 0 9px 14px rgba(40, 0, 60, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.15s;
+}
+.gdf-opt:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.gdf-opt:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--gf-rasp-shadow), 0 4px 8px rgba(40, 0, 60, 0.4); }
+.gdf-opt:disabled { filter: saturate(0.45) brightness(0.78); cursor: not-allowed; }
+.gdf-opt-title { font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; text-shadow: 0 2px 0 rgba(60, 0, 50, 0.6); }
+.gdf-buy-price { font-size: 21px; line-height: 1.1; color: var(--gf-sun); text-shadow: 0 2px 0 rgba(60, 0, 50, 0.7); font-variant-numeric: tabular-nums; }
+/* the ante card is the blue of the logo's second word, so the two cards are the logo's two colors (it was a dark teal, a color nothing else here has) */
+.gdf-ante { background: linear-gradient(180deg, #2468d6, #17409a); box-shadow: 0 4px 0 #0e2a6c, 0 9px 14px rgba(40, 0, 60, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.4); }
+.gdf-ante:active:not(:disabled) { box-shadow: 0 1px 0 #0e2a6c, 0 4px 8px rgba(40, 0, 60, 0.4); }
+.gdf-ante .gdf-opt-title { text-shadow: 0 2px 0 rgba(8, 20, 70, 0.6); }
+.gdf-ante-state { min-width: 52px; padding: 0 10px; border-radius: 99px; background: rgba(0, 0, 0, 0.42); font-size: 15px; line-height: 1.35; letter-spacing: 0.06em; }
+.gdf-ante.on { background: linear-gradient(180deg, #1f6ae0, #123fb8); box-shadow: 0 4px 0 #0e2a6c, 0 0 16px 3px rgba(255, 243, 107, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.45); }
+.gdf-ante.on .gdf-ante-state { background: var(--gf-sun); color: #0c1c52; }
+.gdf-opt-note { font-family: var(--body, system-ui, sans-serif); font-size: 12px; font-weight: 800; line-height: 1.2; }
+
+.gdf-spins {
+  display: grid;
+  justify-items: center;
+  padding: 8px 8px 6px;
+  border: 3px solid #fff;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--gf-grape), var(--gf-grape-deep));
+  box-shadow: 0 4px 0 #3a1278, 0 9px 14px rgba(40, 0, 60, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  animation: gdf-card-in 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.gdf-spins span { font-size: 14px; letter-spacing: 0.06em; text-shadow: 0 2px 0 rgba(40, 0, 80, 0.7); }
+.gdf-spins-n { font-size: 46px; line-height: 1; color: var(--gf-sun); -webkit-text-stroke: 6px var(--gf-ink); paint-order: stroke fill; }
+.gdf-spins-n.tick { animation: gdf-tick 0.36s ease-out; }
+/* on a wide stage in a window tall enough (a desktop) the counter is a tall card: the words on three lines over a large number, as in
+   the reference. A shorter window keeps the low card, so the win list under it holds more than one row. */
+@media (min-height: 760px) {
+  @container (min-width: 900px) {
+    .gdf-spins { gap: 4px; padding: 12px 8px 12px; }
+    .gdf-spins span { width: min-content; font-size: 23px; line-height: 1.02; letter-spacing: 0.05em; text-align: center; text-shadow: 0 3px 0 rgba(40, 0, 80, 0.7); }
+    .gdf-spins-n { font-size: 66px; text-shadow: 0 5px 0 #b0431f; }
+    .gdf-spins-n.tick { animation-name: gdf-tick-tall; } /* a smaller pop: the large number must not cover the words */
+  }
+}
+
+/* the win list: a candy panel with a striped rim. Each win drops in from the top and lands on the pile at the foot,
+   the newest on top, and the pile falls out through the floor when the next spin starts. --drop and --fall are set per row by the game. */
+.gdf-log {
+  position: relative; flex: 1 1 0; min-height: 58px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 6px 5px; /* 58: room for one row */
+  border: 5px solid transparent; border-radius: 20px;
+  background:
+    linear-gradient(118deg, transparent 0 20%, rgba(255, 255, 255, 0.12) 20% 33%, transparent 33% 54%, rgba(255, 255, 255, 0.08) 54% 61%, transparent 61%) padding-box,
+    linear-gradient(180deg, #f060bc, #d63a9e) padding-box,
+    repeating-linear-gradient(-45deg, #fff 0 7px, #ff5cae 7px 14px) border-box;
+  box-shadow: 0 4px 0 var(--gf-rasp-shadow), 0 9px 14px rgba(40, 0, 60, 0.4);
+  overflow: hidden;
+}
+.gdf-log-row { flex: none; display: grid; grid-template-columns: 22px 32px 1fr; align-items: center; gap: 5px; padding: 0 9px 0 5px; border: 2px solid #fff; border-radius: 999px; background: linear-gradient(180deg, var(--gf-rasp), #a3106c); box-shadow: 0 2px 0 rgba(90, 10, 68, 0.55); font-size: 16px; text-shadow: 0 2px 0 rgba(74, 6, 56, 0.85); animation: gdf-log-in 0.3s linear both; }
+.gdf-log-row b { font-weight: 400; text-align: right; color: var(--gf-sun); }
+.gdf-log-row img { width: 32px; height: 32px; }
+.gdf-log-row span { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gdf-log-row.out { position: absolute; left: 5px; right: 5px; animation: gdf-log-out 0.22s cubic-bezier(0.5, 0, 1, 0.7) forwards; }
+
+.gdf-tools .pm-tools { margin-top: 0; gap: 6px; }
+.gdf-tools .pm-row { gap: 6px; }
+/* Turbo and Auto spins are the site's play controls (js/games/playmode.js, css/play.css: navy pills with gold lettering). Inside this
+   stage they are candy pills: grape with a white rim, and sun yellow while Turbo is on. */
+.gdf-tools .pm-btn { min-height: 44px; padding: 6px 14px; border: 2px solid #fff; background: linear-gradient(180deg, var(--gf-grape), var(--gf-grape-deep)); color: #fff; font-family: inherit; font-weight: 400; font-size: 15px; letter-spacing: 0.04em; text-shadow: 0 1px 0 rgba(40, 0, 70, 0.7); box-shadow: 0 3px 0 #3a1278, 0 7px 12px rgba(40, 0, 60, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.35); }
+.gdf-tools .pm-btn.on { border-color: #fff; background: linear-gradient(180deg, #fff36b, #ffb52e); color: var(--gf-ink); text-shadow: none; box-shadow: 0 3px 0 #b3620a, 0 0 14px rgba(255, 243, 107, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.7); }
+.gdf-tools .pm-btn:active:not(:disabled) { box-shadow: 0 1px 0 #3a1278; }
+/* a white ring on a deep-grape halo (two-tone): the sun-yellow ring read 2.6 to 2.8:1 on the valley's purple (tools/ui/focus-contrast.cjs), and the halo keeps it readable on any colour behind */
+.gdf-tools .pm-btn:focus-visible, .gdf-tools .pm-stop:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 3px 0 #3a1278, 0 0 0 9px var(--gf-ink); }
+.gdf-tools .pm-btn.on:focus-visible { box-shadow: 0 3px 0 #b3620a, 0 0 0 9px var(--gf-ink); }
+.gdf-tools .pm-stop:focus-visible { box-shadow: 0 3px 0 var(--gf-rasp-shadow), 0 0 0 9px var(--gf-ink); }
+/* the note under the buttons ("Turbo is on…", a run's summary) sits on the status line's dark pill; it was bare white text on the valley */
+.gdf-tools .pm-note { min-height: 0; padding: 5px 14px; border-radius: 16px; background: rgba(40, 6, 66, 0.8); font-family: var(--body, system-ui, sans-serif); font-weight: 700; line-height: 1.35; color: #fff; text-wrap: balance; }
+.gdf-tools .pm-note:empty { display: none; }
+/* a run in progress: a grape panel with a white rim, AUTO on a sun-yellow tab, and a raspberry Stop like the SPIN button */
+.gdf-tools .pm-status { border: 2px solid rgba(255, 255, 255, 0.9); background: linear-gradient(180deg, rgba(90, 31, 168, 0.96), rgba(48, 12, 104, 0.96)); box-shadow: 0 4px 0 rgba(40, 0, 70, 0.55); font-family: var(--body, system-ui, sans-serif); color: #fff; }
+.gdf-tools .pm-status .tag { padding: 1px 10px 2px; border-radius: 99px; background: var(--gf-sun); color: var(--gf-ink); font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; letter-spacing: 0.08em; text-shadow: none; }
+.gdf-tools .pm-time { color: #e6d6ff; }
+.gdf-tools .pm-stop { min-height: 44px; min-width: 64px; border: 2px solid #fff; background: linear-gradient(180deg, var(--gf-rasp), var(--gf-rasp-deep)); box-shadow: 0 3px 0 var(--gf-rasp-shadow); font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; letter-spacing: 0.04em; }
+
+/* ---------- the middle: the banner, the framed grid, the status line ---------- */
+.gdf-main { grid-area: main; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.gdf-banner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 520px);
+  height: 46px;
+  border: 3px solid #fff;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #cf1f80, #a5105f 55%, #7f0a4c);
+  box-shadow: 0 4px 0 var(--gf-rasp-shadow), 0 9px 16px rgba(40, 0, 60, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+}
+.gdf-banner-idle, .gdf-banner-win { grid-area: 1 / 1; transition: opacity 0.2s, transform 0.2s; white-space: nowrap; }
+.gdf-banner-win { display: flex; align-items: baseline; gap: 10px; opacity: 0; transform: translateY(45%); }
+.gdf-stage.winning .gdf-banner-idle { opacity: 0; transform: translateY(-45%); }
+.gdf-stage.winning .gdf-banner-win { opacity: 1; transform: none; }
+/* the idle line and, while it turns over, the line it replaces share one cell and cross over */
+.gdf-banner-idle { display: grid; place-items: center; }
+.gdf-tip { grid-area: 1 / 1; display: inline-block; font-size: 17px; letter-spacing: 0.05em; text-shadow: 0 2px 0 rgba(70, 0, 50, 0.8); }
+.gdf-tip.in { animation: gdf-tip 0.42s ease-out; }
+.gdf-tip.out { animation: gdf-tip-out 0.42s ease-in forwards; }
+.gdf-banner-label { font-size: 15px; letter-spacing: 0.06em; color: #ffe3f3; text-shadow: 0 2px 0 rgba(70, 0, 50, 0.8); }
+.gdf-banner-amount { font-size: 27px; line-height: 1; color: var(--gf-sun); -webkit-text-stroke: 5px #5a0a3a; paint-order: stroke fill; font-variant-numeric: tabular-nums; }
+.gdf-banner-mult { font-style: normal; font-size: 27px; line-height: 1; color: #a8f6ff; -webkit-text-stroke: 5px #1a2f6e; paint-order: stroke fill; }
+.gdf-banner-mult:empty { display: none; }
+.gdf-banner-win.bump .gdf-banner-mult { animation: gdf-bump 0.32s cubic-bezier(0.2, 1.6, 0.4, 1); }
+/* the product pops from its left edge, into the room the multiplier left, so it never runs into the label beside it */
+.gdf-banner-win.multiplied .gdf-banner-amount { transform-origin: 0 50%; animation: gdf-bump 0.36s cubic-bezier(0.2, 1.6, 0.4, 1); }
+
+/* The frame is a candy-cane tube around a 3:2 grid: 1500 by 1030 with a 45 px tube, so its picture fits at every size. */
+.gdf-frame {
+  position: relative;
+  flex: none;
+  /* --gf-chrome: everything in the window's height that is not the frame (the site's header and the game's banner, line and bar) */
+  width: min(100%, (100vh - var(--gf-chrome, 356px)) * 1.456);
+  width: min(100%, (100dvh - var(--gf-chrome, 356px)) * 1.456);
+  min-width: min(100%, 420px);
+  aspect-ratio: 1500 / 1030;
+  border-radius: 4.4% / 6.4%;
+  /* flat pink under the picture of the tube, so nothing striped shows at its soft edge */
+  background: #ff5fa8;
+  box-shadow: 0 12px 24px rgba(30, 0, 50, 0.5);
+}
+/* the rendered tube (tools/assets/gumdropfalls-scene.py): 1560 by 1072 for the 1500 by 1030 frame, 1.0156 px a unit */
+.gdf-frame::after { content: ''; position: absolute; inset: -1.238% -1.2%; background: url('../assets/gumdropfalls/frame-1560.webp') center / 100% 100% no-repeat; pointer-events: none; z-index: 3; }
+/* The loading moment: until the sweets' pictures, the frame and the logo have arrived the grid's sweets are out of sight, and after
+   0.35 s a line and a candy bar say so (on a fast connection the wait is shorter and they are never seen). Then the sweets fade in. */
+.gdf-stage.loading .gdf-cells { visibility: hidden; }
+.gdf-stage.revealed .gdf-cells { animation: gdf-reveal 0.3s ease-out; }
+.gdf-loader { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 0 8%; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-size: clamp(17px, 2.2vw, 24px); letter-spacing: 0.03em; color: #fff; text-align: center; -webkit-text-stroke: 5px var(--gf-ink); paint-order: stroke fill; text-shadow: 0 3px 0 #23043a; animation: gdf-loader-in 0.25s ease-out 0.35s both; }
+.gdf-loader-bar { width: min(240px, 64cqi, 100%); width: min(240px, 100%); height: 16px; padding: 2px; border: 2px solid #fff; border-radius: 99px; background: rgba(26, 0, 58, 0.55); box-shadow: 0 3px 0 rgba(26, 0, 58, 0.5); }
+.gdf-loader-bar i { display: block; width: 0; min-width: 8px; height: 100%; border-radius: 99px; background: repeating-linear-gradient(115deg, #ff4fa3 0 8px, #fff 8px 14px); transition: width 0.25s ease-out; }
+@keyframes gdf-loader-in { from { opacity: 0; } }
+@keyframes gdf-reveal { from { opacity: 0; } }
+.gdf-grid {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 4.369%;
+  bottom: 4.369%;
+  container-type: inline-size;
+  border-radius: 2.6% / 3.9%;
+  overflow: hidden;
+  /* a bright blue-violet at the top that warms to pink-violet at the foot, as the reference clip's grid does (its panel reads about
+     #6d3df6 at the top and #b46eea at the foot); it was a duskier purple with a heavy inner shadow until 2026-12-13 */
+  background: linear-gradient(180deg, rgba(84, 60, 240, 0.9), rgba(120, 68, 244, 0.87) 55%, rgba(176, 92, 236, 0.85));
+  box-shadow: inset 0 0 0 2px rgba(60, 14, 110, 0.9), inset 0 6px 16px rgba(20, 0, 60, 0.3);
+}
+.gdf-lanes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
+.gdf-lanes i { border-right: 2px solid rgba(255, 255, 255, 0.1); }
+.gdf-lanes i:nth-child(odd) { background: rgba(255, 255, 255, 0.035); }
+.gdf-lanes i:last-child { border-right: 0; }
+.gdf-cells, .gdf-floats { position: absolute; inset: 0; }
+.gdf-floats { z-index: 4; pointer-events: none; }
+.gdf-sym { position: absolute; width: 16.6667%; height: 20%; pointer-events: none; }
+.gdf-sym img { position: absolute; left: 50%; top: 50%; display: block; height: 111%; width: auto; max-width: none; aspect-ratio: 1; translate: -50% -50%; }
+.gdf-sym.win { z-index: 2; animation: gdf-win 0.6s ease-in-out both; }
+/* the lollipop and the bomb are drawn larger than their cell and over their neighbors: they are the two that matter most */
+.gdf-lollipop, .gdf-bomb { z-index: 1; }
+.gdf-lollipop img, .gdf-bomb img { height: 126%; }
+.gdf-lollipop.landed img { animation: gdf-land-shine 0.55s ease-out; }
+.gdf-bomb.landed img { animation: gdf-land-shine 0.55s ease-out; }
+.gdf-sym.lolly-win { animation: gdf-lolly 0.7s ease-in-out infinite alternate; }
+/* extra free spins: the lollipops turn twice on their sticks while the card shows (the reference clip) */
+.gdf-sym.lolly-flip img { animation: gdf-flip 1.2s cubic-bezier(0.45, 0, 0.55, 1) 0.1s both; }
+.gdf-mult { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); font-size: 27px; font-size: 6.2cqw; line-height: 1; white-space: nowrap; color: #fff36b; -webkit-text-stroke: 0.26em #3b0a4f; paint-order: stroke fill; text-shadow: 0 0.09em 0 #23043a; }
+.gdf-mult.n3 { font-size: 23px; font-size: 5.2cqw; }
+.gdf-mult.n4 { font-size: 19px; font-size: 4.4cqw; }
+/* the bomb is gone within two frames of going off, behind the white starburst the effects layer draws (the reference clip) */
+.gdf-bomb.boom img { animation: gdf-boom 0.14s ease-in forwards; }
+/* a waiting bomb's fuse sputters: a spark over the one in the picture, in four poses */
+.gdf-bomb::after { content: ''; position: absolute; left: 86.8%; top: 3.4%; width: 3.4cqw; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(circle, #fff 0 22%, #fff3a8 40%, #ffb13d 68%); clip-path: polygon(50% 0, 58% 34%, 85% 15%, 66% 42%, 100% 50%, 66% 58%, 85% 85%, 58% 66%, 50% 100%, 42% 66%, 15% 85%, 34% 58%, 0 50%, 34% 42%, 15% 15%, 42% 34%); animation: gdf-fuse 0.36s steps(1) infinite; pointer-events: none; }
+.gdf-bomb.boom::after { display: none; }
+.gdf-bomb.boom .gdf-mult { color: var(--gf-sun); }
+.gdf-float { position: absolute; z-index: 5; transform: translate(-50%, -50%); white-space: nowrap; font-size: 26px; font-size: 6.2cqw; line-height: 1; color: #fff; -webkit-text-stroke: 0.22em #4a0f7a; paint-order: stroke fill; text-shadow: 0 0.09em 0 #2a0650; font-variant-numeric: tabular-nums; }
+.gdf-fly { position: absolute; z-index: 9; transform: translate(-50%, -50%); line-height: 1; white-space: nowrap; color: var(--gf-sun); -webkit-text-stroke: 0.26em #3b0a4f; paint-order: stroke fill; pointer-events: none; }
+
+.gdf-line { min-height: 28px; max-width: 100%; padding: 4px 16px; border-radius: 99px; background: rgba(40, 6, 66, 0.8); font-family: var(--body, system-ui, sans-serif); font-size: 15px; font-weight: 800; line-height: 20px; color: #fff; text-align: center; text-wrap: balance; }
+/* a win's sweet, drawn in the line in place of its name; the negative margins keep the line's height */
+.gdf-line-sym { display: inline-block; width: 26px; height: 26px; margin: -5px 0; vertical-align: middle; }
+/* A desktop or a tablet (not a phone, upright or sideways): the win banner sits on the frame's top edge and the pay line on its bottom
+   edge, each over the candy-cane tube and never over a sweet, as the reference clip's banner sits on its frame. The 42 px they give up
+   (8 + 14 above, 8 + 12 below) go to the grid wherever the window's height is what limits it: at 1280 by 720 the grid was 498 px wide,
+   53% of the stage, against the reference's 67%. */
+@media (min-width: 601px) and (min-height: 501px) {
+  .game.gumdropfalls { --gf-chrome: 314px; }
+  .gdf-banner { z-index: 4; margin-bottom: -22px; }
+  .gdf-line { position: relative; z-index: 4; margin-top: -20px; }
+}
+/* A laptop window under 700 px tall (a 1366 by 768 screen's browser shows about 650): the left column, not the frame, set the stage's height there,
+   449 px of logo, cards, win list and tools, so the stage ended 33 px below the fold at 650 and SPIN with it, 63 px at 620. Each part a size smaller
+   (the logo 62 px tall, the cards a row lower, 6 px gaps) and the frame given the room the shorter column leaves, so the stage and SPIN are in view
+   from 620 px tall. (Under 620 px the sideways-phone rules below take over at 500; 500 to 620 px is the recorded gap.) */
+@media (min-width: 601px) and (min-height: 501px) and (max-height: 699px) {
+  .game.gumdropfalls { --gf-chrome: 296px; }
+  .gdf-side { gap: 6px; }
+  .gdf-logo { width: auto; height: 62px; margin: 0 auto; }
+  .gdf-options { gap: 6px; }
+  .gdf-opt { min-height: 52px; padding: 5px 8px 6px; }
+  .gdf-opt-note { font-size: 11px; line-height: 1.15; } /* "Double chance of free spins" on one line in the 186 px column, not two */
+  .gdf-stage.gdf-boost .gdf-logo-box { margin-bottom: 10px; } /* the Boost tag hangs 15 px under the logo; it keeps 10 of the 16 px set aside for it */
+}
+
+/* ---------- the bar: balance, bet, win and the spin button ---------- */
+.gdf-bar {
+  grid-area: bar;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) auto;
+  align-items: center;
+  gap: 14px;
+  margin: 0 -14px;
+  padding: 10px 20px 12px;
+  border-top: 2px solid rgba(255, 255, 255, 0.4);
+  background: linear-gradient(180deg, rgba(46, 6, 72, 0.9), rgba(22, 2, 42, 0.96));
+}
+.gdf-cell { display: grid; gap: 2px; min-width: 0; }
+.gdf-label { font-size: 13px; letter-spacing: 0.12em; color: #ffd84a; }
+.gdf-val { font-size: 21px; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gdf-cell-win { justify-items: center; text-align: center; }
+.gdf-win-val { font-size: 34px; color: #ffe25c; text-shadow: 0 2px 0 #6a3a00, 0 0 16px rgba(255, 216, 74, 0.45); }
+.gdf-stepper { display: flex; align-items: center; gap: 8px; }
+.gdf-bet-val { min-width: 84px; text-align: center; }
+.gdf-step { flex: none; width: 44px; height: 44px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: linear-gradient(180deg, var(--gf-grape), var(--gf-grape-deep)); box-shadow: 0 3px 0 #3a1278; color: #fff; font: inherit; font-size: 26px; line-height: 1; cursor: pointer; }
+.gdf-step:disabled { opacity: 0.45; cursor: not-allowed; }
+.gdf-step:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #3a1278; }
+.gdf-spin {
+  width: 92px;
+  height: 92px;
+  margin: -30px 0 0;
+  padding: 0;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, var(--gf-rasp), #b3146f 60%, var(--gf-rasp-deep));
+  box-shadow: 0 6px 0 var(--gf-rasp-shadow), 0 12px 20px rgba(0, 0, 0, 0.5), inset 0 4px 0 rgba(255, 255, 255, 0.5), inset 0 -6px 10px rgba(80, 0, 50, 0.5);
+  color: #fff;
+  font: inherit;
+  font-size: 25px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 0 rgba(70, 0, 50, 0.85);
+  cursor: pointer;
+  transition: transform 0.1s, filter 0.15s;
+}
+.gdf-spin:hover:not(:disabled) { filter: brightness(1.1); }
+.gdf-spin:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 var(--gf-rasp-shadow), 0 6px 12px rgba(0, 0, 0, 0.5), inset 0 4px 0 rgba(255, 255, 255, 0.5); }
+.gdf-spin:disabled { filter: saturate(0.6) brightness(0.85); cursor: default; }
+.gdf-opt:focus-visible, .gdf-step:focus-visible, .gdf-spin:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
+/* the balance does not cover the stake: the control that fixes it (the minus button, or the ante switch) glows and hops for a moment */
+.gdf-step.nudge, .gdf-opt.nudge { box-shadow: 0 0 0 3px var(--gf-sun), 0 0 16px 5px rgba(255, 243, 107, 0.75); animation: gdf-nudge 0.48s ease-in-out 3; }
+
+/* ---------- the overlays ---------- */
+.gdf-dim { position: absolute; inset: 0; z-index: 6; background: radial-gradient(circle at 50% 44%, rgba(70, 14, 100, 0.5), rgba(18, 0, 36, 0.84)); opacity: 0; pointer-events: none; transition: opacity 0.26s; }
+.gdf-stage.dimmed .gdf-dim { opacity: 1; }
+.gdf-stage.soft .gdf-dim { opacity: 0.38; }
+.gdf-fx { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; pointer-events: none; }
+.gdf-overlay { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; padding: 16px; cursor: pointer; }
+.gdf-overlay.out > * { animation: gdf-out 0.24s ease-in forwards; }
+.gdf-card {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  max-width: min(92%, 470px);
+  padding: 20px 36px 22px;
+  border: 5px solid #fff;
+  border-radius: 30px;
+  background: linear-gradient(180deg, var(--gf-rasp), var(--gf-rasp-deep));
+  box-shadow: 0 8px 0 var(--gf-rasp-shadow), 0 20px 44px rgba(0, 0, 0, 0.6), inset 0 3px 0 rgba(255, 255, 255, 0.45);
+  text-align: center;
+  animation: gdf-card-in 0.48s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.gdf-card-kicker { font-size: 19px; letter-spacing: 0.08em; color: #ffe3f3; text-shadow: 0 2px 0 rgba(70, 0, 50, 0.8); }
+.gdf-card-num { font-size: 104px; line-height: 0.98; color: var(--gf-sun); -webkit-text-stroke: 12px var(--gf-ink); paint-order: stroke fill; text-shadow: 0 6px 0 #23043a; }
+.gdf-card-title { font-size: 44px; line-height: 1.05; -webkit-text-stroke: 8px var(--gf-ink); paint-order: stroke fill; }
+.gdf-card-note { margin-top: 8px; font-family: var(--body, system-ui, sans-serif); font-size: 15px; font-weight: 800; text-wrap: balance; }
+.gdf-overlay.extra .gdf-card { padding: 12px 34px 16px; background: linear-gradient(180deg, var(--gf-grape), var(--gf-grape-deep)); box-shadow: 0 8px 0 #3a1278, 0 20px 44px rgba(0, 0, 0, 0.6), inset 0 3px 0 rgba(255, 255, 255, 0.45); }
+.gdf-overlay.extra .gdf-card-num { font-size: 84px; }
+
+.gdf-big { position: relative; display: grid; justify-items: center; gap: 6px; max-width: 100%; text-align: center; }
+.gdf-big-glow { position: absolute; left: 50%; top: 52%; z-index: -1; width: min(150cqw, 900px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 240, 160, 0.9) 0%, rgba(255, 150, 70, 0.6) 20%, rgba(255, 96, 150, 0.36) 38%, rgba(255, 150, 220, 0) 62%), repeating-conic-gradient(from 0deg, rgba(255, 236, 180, 0.3) 0deg 9deg, rgba(255, 255, 255, 0) 9deg 22.5deg); -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 66%); mask-image: radial-gradient(circle, #000 20%, transparent 66%); animation: gdf-rays 18s linear infinite, gdf-glow-in 0.45s ease-out 0.3s both; pointer-events: none; }
+.gdf-big-stars { display: flex; align-items: flex-end; justify-content: center; margin-bottom: -14px; }
+/* A star waits at full size and clear, not at scale 0: a picture drawn at no size is stretched into a flat yellow block for the first
+   two frames of its pop (seen in a film of the win screen, 2026-12-13). */
+.gdf-big-star { width: 82px; height: 82px; opacity: 0; will-change: transform, opacity; }
+.gdf-big-star.s0 { rotate: -16deg; margin-right: -6px; }
+.gdf-big-star.s1 { width: 108px; height: 108px; margin-bottom: 16px; }
+.gdf-big-star.s2 { rotate: 16deg; margin-left: -6px; }
+.gdf-big-star.in { animation: gdf-star-in 0.3s cubic-bezier(0.2, 1.8, 0.4, 1) forwards; }
+.gdf-big-word { position: relative; isolation: isolate; transform-origin: 50% 100%; animation: gdf-word-in 0.34s cubic-bezier(0.25, 0.8, 0.4, 1) 0.13s both; display: flex; flex-wrap: wrap; justify-content: center; font-size: clamp(38px, 9.4cqw, 92px); line-height: 1.02; letter-spacing: 0.02em; color: var(--gf-sun); -webkit-text-stroke: 0.2em #4a0a5a; paint-order: stroke fill; filter: drop-shadow(0 0.07em 0 #2a0440) drop-shadow(0 0 0.1em rgba(255, 255, 255, 0.9)); }
+.gdf-big-word::before { content: ''; position: absolute; z-index: -1; inset: -0.05em -0.4em -0.1em; border-radius: 44% 56% 47% 53% / 60% 56% 64% 58%; background: radial-gradient(120% 90% at 50% 0%, #ff8a5c 0%, #f23a3a 42%, #c21534 78%, #94102f 100%); box-shadow: inset 0 0.07em 0 rgba(255, 255, 255, 0.6), inset 0 -0.1em 0.14em rgba(90, 0, 30, 0.55), 0 0.09em 0 #6e0a26, 0 0 0 0.05em #6e0a26; }
+/* The reference's win screen opens plaque first: the plaque grows in the middle with the amount already counting, the word then grows
+   out of the plaque's top edge as one piece while the plaque slides down to make room, and the stars follow. Each letter is its own
+   candy color, and hops once, one after another, when the word has landed. */
+.gdf-big-letter { display: inline-block; animation: gdf-letter-hop 0.34s ease-out both; animation-delay: calc(0.5s + var(--i) * 32ms); }
+.gdf-big-letter:nth-child(odd) { rotate: -3deg; }
+.gdf-big-letter:nth-child(even) { rotate: 3deg; translate: 0 0.03em; }
+.gdf-big-letter.c0 { color: #ff6ab8; --hi: #ffc2e2; --lo: #e22a8c; }
+.gdf-big-letter.c1 { color: #fff36b; --hi: #fffbc4; --lo: #ffb81f; }
+.gdf-big-letter.c2 { color: #86ea4f; --hi: #d6ffb0; --lo: #3fbf2a; }
+.gdf-big-letter.c3 { color: #4fd2ff; --hi: #c4f1ff; --lo: #1c9be8; }
+.gdf-big-letter.c4 { color: #ffa63d; --hi: #ffe0a8; --lo: #f26a12; }
+.gdf-big-letter.c5 { color: #cf8cff; --hi: #efd9ff; --lo: #9a4be6; }
+/* jelly letters: each is filled top to bottom from a pale tint through its candy color to a deeper shade, with a wet shine across its
+   shoulders. The letter itself draws the dark outline and a dark body; a copy of it on top (::after) carries the filling, because a
+   filling clipped to the letter's own text would be painted under its outline's inner half. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .gdf-big-letter[data-ch] { position: relative; -webkit-text-fill-color: #4a0a5a; }
+  .gdf-big-letter[data-ch]::after {
+    content: attr(data-ch); position: absolute; left: 0; top: 0;
+    -webkit-text-stroke: 0;
+    background:
+      radial-gradient(120% 30% at 50% 17%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.4) 62%, rgba(255, 255, 255, 0) 66%),
+      linear-gradient(180deg, var(--hi) 4%, currentColor 34%, currentColor 52%, var(--lo) 88%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+.gdf-big-gap { width: 0.28em; }
+.gdf-plaque { position: relative; isolation: isolate; margin-top: 10px; padding: 6px 38px 9px; border-radius: 99px; background: linear-gradient(180deg, #ff7ccb 0%, #f03fae 38%, #d1178d 72%, #a80e72 100%); box-shadow: 0 6px 0 #7c0a58, 0 0 0 4px #7c0a58, 0 16px 34px rgba(0, 0, 0, 0.55), inset 0 5px 0 rgba(255, 255, 255, 0.55), inset 0 -6px 9px rgba(110, 0, 70, 0.55); animation: gdf-plaque-in 0.5s cubic-bezier(0.3, 0.6, 0.4, 1) both; }
+/* the syrup splashes out of both ends (the amount sits on a splat, as on the reference clip's win screen) */
+.gdf-plaque::before, .gdf-plaque::after { content: ''; position: absolute; z-index: -1; top: 50%; height: 124%; aspect-ratio: 1; background: url('../assets/gumdropfalls/splash.svg') center / contain no-repeat; translate: 0 -50%; pointer-events: none; }
+.gdf-plaque::before { right: calc(100% - 0.5em); }
+.gdf-plaque::after { left: calc(100% - 0.5em); scale: -1 1; }
+.gdf-big-amount { display: block; font-size: clamp(34px, 7.4cqw, 68px); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; text-shadow: 0 3px 0 rgba(70, 0, 50, 0.85); }
+.gdf-big-amount.done { color: var(--gf-sun); animation: gdf-bump 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.gdf-big-sub { margin-top: 4px; padding: 3px 14px; border-radius: 99px; background: rgba(40, 6, 66, 0.82); font-family: var(--body, system-ui, sans-serif); font-size: 15px; font-weight: 800; text-wrap: balance; }
+
+/* ---------- the paytable ---------- */
+.gdf-paytable table img { width: 44px; height: 44px; display: block; }
+.gdf-pt-special { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; text-align: left; }
+.gdf-pt-special img { width: 44px; height: 44px; }
+
+/* ---------- the Buy free spins dialog ----------
+   The site's dialog (js/ui.js, modal) dressed as one of the game's candy cards. It is appended to the page's body, outside .gumdropfalls,
+   so the colors are set again here. */
+.modal-backdrop:has(> .gdf-modal) { background: radial-gradient(circle at 50% 44%, rgba(70, 14, 100, 0.74), rgba(18, 0, 36, 0.92)); }
+.modal.gdf-modal {
+  --gf-rasp: #d42a8a; --gf-rasp-deep: #8a0c58; --gf-rasp-shadow: #5a0a44; --gf-ink: #3b0a4f; --gf-sun: #fff36b; --gf-grape: #8a3be0; --gf-grape-deep: #5a1fa8;
+  width: min(420px, 100%);
+  padding: 20px 22px 24px;
+  border: 5px solid #fff;
+  border-radius: 30px;
+  background: linear-gradient(180deg, var(--gf-grape), var(--gf-grape-deep));
+  box-shadow: 0 8px 0 #3a1278, 0 26px 60px rgba(0, 0, 0, 0.6), inset 0 3px 0 rgba(255, 255, 255, 0.45);
+  color: #fff;
+  font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  font-weight: 400;
+  text-align: center;
+  animation: gdf-card-in 0.34s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.modal.gdf-modal > h2 { margin: 0 0 2px; background: none; color: #ffe3f3; font-family: inherit; font-weight: 400; font-size: 19px; letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 2px 0 rgba(40, 0, 70, 0.8); }
+.gdf-buy-body { display: grid; justify-items: center; }
+.gdf-buy-body p { margin: 0; }
+.gdf-buy-lollies { display: flex; justify-content: center; height: 78px; margin-top: 4px; }
+.gdf-buy-lolly { width: 72px; height: 78px; margin: 0 -7px; rotate: calc((var(--i) - 1.5) * 9deg); translate: 0 calc((var(--i) - 1.5) * (var(--i) - 1.5) * 3px); animation: gdf-buy-drop 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both; animation-delay: calc(0.16s + var(--i) * 70ms); }
+.gdf-buy-lolly img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 5px rgba(30, 0, 60, 0.5)); }
+.gdf-buy-head { font-size: 44px; line-height: 1.02; text-transform: uppercase; -webkit-text-stroke: 8px var(--gf-ink); paint-order: stroke fill; text-shadow: 0 4px 0 #23043a; }
+.gdf-buy-head strong { font-weight: 400; font-size: 1.3em; color: var(--gf-sun); }
+.gdf-buy-body .gdf-buy-cost { display: grid; justify-items: center; margin-top: 10px; padding: 5px 24px 8px; border-radius: 22px; background: rgba(26, 0, 58, 0.5); box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.22); }
+.gdf-buy-cost strong { font-weight: 400; font-size: 32px; line-height: 1.15; color: var(--gf-sun); font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 rgba(40, 0, 60, 0.8); }
+.gdf-buy-cost span, .gdf-buy-how { font-family: var(--body, system-ui, sans-serif); font-size: 15px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.gdf-buy-body .gdf-buy-how { margin-top: 12px; }
+.modal.gdf-modal .honest { margin-top: 12px; padding: 9px 14px; border-left: 0; border-radius: 14px; background: rgba(26, 0, 58, 0.5); color: #ffeeb0; font-family: var(--body, system-ui, sans-serif); font-size: 13.5px; font-weight: 600; line-height: 1.4; text-align: left; }
+.modal.gdf-modal .modal-actions { justify-content: center; gap: 12px; margin-top: 18px; }
+.modal.gdf-modal .btn { min-height: 52px; padding: 8px 22px; border: 3px solid #fff; border-radius: 99px; font-family: inherit; font-weight: 400; font-size: 20px; letter-spacing: 0.03em; text-shadow: none; }
+.modal.gdf-modal .btn-primary { background: linear-gradient(180deg, #fff36b, #ffb52e); color: var(--gf-ink); box-shadow: 0 5px 0 #b3620a, 0 12px 18px rgba(20, 0, 40, 0.45), inset 0 3px 0 rgba(255, 255, 255, 0.7); }
+.modal.gdf-modal .btn-primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #b3620a, 0 5px 10px rgba(20, 0, 40, 0.45), inset 0 3px 0 rgba(255, 255, 255, 0.7); }
+.modal.gdf-modal .btn-subtle { background: rgba(26, 0, 58, 0.45); color: #fff; box-shadow: 0 5px 0 rgba(26, 0, 58, 0.55); }
+.modal.gdf-modal .btn-subtle:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 rgba(26, 0, 58, 0.55); }
+.modal.gdf-modal .btn:hover:not(:disabled) { filter: brightness(1.08); }
+.modal.gdf-modal .btn:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
+/* The Auto spins dialog while this game is open: the same candy card. The dialog is the site's (js/games/playmode.js, .pm-modal), so
+   it is reached from the body, as Gem Rush's is (css/scene.css). Its choices are pills, sun yellow when chosen. */
+body:has(.game.gumdropfalls) .modal-backdrop:has(> .pm-modal) { background: radial-gradient(circle at 50% 44%, rgba(70, 14, 100, 0.74), rgba(18, 0, 36, 0.92)); }
+body:has(.game.gumdropfalls) .modal.pm-modal {
+  --gf-rasp: #d42a8a; --gf-rasp-deep: #8a0c58; --gf-rasp-shadow: #5a0a44; --gf-ink: #3b0a4f; --gf-sun: #fff36b; --gf-grape: #8a3be0; --gf-grape-deep: #5a1fa8;
+  width: min(480px, 100%);
+  padding: 20px 22px 24px;
+  border: 5px solid #fff;
+  border-radius: 30px;
+  background: linear-gradient(180deg, var(--gf-grape), var(--gf-grape-deep));
+  box-shadow: 0 8px 0 #3a1278, 0 26px 60px rgba(0, 0, 0, 0.6), inset 0 3px 0 rgba(255, 255, 255, 0.45);
+  color: #fff;
+  animation: gdf-card-in 0.34s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+body:has(.game.gumdropfalls) .modal.pm-modal > h2 { margin: 0 0 10px; background: none; color: #fff; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; font-size: 32px; line-height: 1.05; letter-spacing: 0.03em; text-align: center; text-transform: uppercase; -webkit-text-stroke: 7px var(--gf-ink); paint-order: stroke fill; text-shadow: 0 4px 0 #23043a; }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { gap: 12px; }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-label { color: #fff0f8; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; font-size: 14px; letter-spacing: 0.08em; text-shadow: 0 2px 0 rgba(40, 0, 70, 0.8); }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { flex: 1 1 auto; min-height: 44px; padding: 6px 12px; border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 99px; background: rgba(26, 0, 58, 0.5); color: #fff; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; font-size: 17px; letter-spacing: 0.02em; box-shadow: 0 3px 0 rgba(26, 0, 58, 0.55); }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt:hover { background: rgba(60, 20, 110, 0.7); }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt[aria-pressed='true'] { border-color: #fff; background: linear-gradient(180deg, #fff36b, #ffb52e); color: var(--gf-ink); box-shadow: 0 3px 0 #b3620a, inset 0 2px 0 rgba(255, 255, 255, 0.7); }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt:focus-visible, body:has(.game.gumdropfalls) .modal.pm-modal .btn:focus-visible { outline: 3px solid var(--gf-sun); outline-offset: 3px; }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-check { min-height: 44px; font-family: var(--body, system-ui, sans-serif); font-weight: 700; }
+body:has(.game.gumdropfalls) .modal.pm-modal .pm-check input { width: 22px; height: 22px; accent-color: #ffb52e; }
+body:has(.game.gumdropfalls) .modal.pm-modal .honest { padding: 9px 14px; border-left: 0; border-radius: 14px; background: rgba(26, 0, 58, 0.5); color: #ffeeb0; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+body:has(.game.gumdropfalls) .modal.pm-modal p.muted { color: #f1e4ff; font-weight: 600; }
+body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { justify-content: center; gap: 12px; margin-top: 18px; }
+body:has(.game.gumdropfalls) .modal.pm-modal .btn { min-height: 52px; padding: 8px 26px; border: 3px solid #fff; border-radius: 99px; font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; font-size: 20px; letter-spacing: 0.03em; text-shadow: none; }
+body:has(.game.gumdropfalls) .modal.pm-modal .btn-primary { min-width: 150px; background: linear-gradient(180deg, #fff36b, #ffb52e); color: var(--gf-ink); box-shadow: 0 5px 0 #b3620a, 0 12px 18px rgba(20, 0, 40, 0.45), inset 0 3px 0 rgba(255, 255, 255, 0.7); }
+body:has(.game.gumdropfalls) .modal.pm-modal .btn-primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #b3620a, inset 0 3px 0 rgba(255, 255, 255, 0.7); }
+body:has(.game.gumdropfalls) .modal.pm-modal .btn-subtle { background: rgba(26, 0, 58, 0.45); color: #fff; box-shadow: 0 5px 0 rgba(26, 0, 58, 0.55); }
+body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter: brightness(1.08); }
+/* On a phone the four loss limits share one row, so the whole card fits a 390 by 844 screen without scrolling. */
+@media (max-width: 480px) {
+  body:has(.game.gumdropfalls) .modal.pm-modal { padding: 16px 14px 20px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal > h2 { font-size: 27px; -webkit-text-stroke-width: 6px; margin-bottom: 6px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { gap: 10px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { min-width: 52px; padding: 6px 8px; font-size: 16px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opts { gap: 6px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { margin-top: 14px; }
+}
+@media (max-width: 380px) {
+  body:has(.game.gumdropfalls) .modal.pm-modal { padding: 14px 12px 18px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { min-width: 44px; padding: 6px 6px; font-size: 15px; letter-spacing: 0; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { flex-wrap: nowrap; gap: 8px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .btn { padding: 8px 16px; font-size: 18px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .btn-primary { flex: 1 1 auto; min-width: 0; }
+}
+/* a phone held sideways: the choices sit two to a row, which halves the scroll */
+/* a desktop window under 800 px tall (most laptops): the upright card is 713 px tall and would scroll, so the choices sit in two columns */
+@media (min-height: 620px) and (max-height: 799px) and (min-width: 640px) {
+  body:has(.game.gumdropfalls) .modal.pm-modal { width: min(780px, 100%); max-width: 780px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { grid-template-columns: 1fr 1fr; gap: 8px 22px; align-items: start; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { margin-top: 14px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { padding: 6px 8px; } /* four loss limits on one row of a column */
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opts { gap: 6px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-check { align-self: center; }
+}
+/* a phone held sideways, or a window under 620 px tall: two columns again, with everything a size smaller */
+@media (max-height: 619px) and (min-width: 640px) {
+  body:has(.game.gumdropfalls) .modal.pm-modal { width: min(760px, 100%); max-width: 760px; padding: 12px 20px 16px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal > h2 { font-size: 24px; -webkit-text-stroke-width: 5px; margin-bottom: 4px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { grid-template-columns: 1fr 1fr; gap: 8px 18px; align-items: start; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-check { align-self: center; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { min-width: 52px; padding: 6px 8px; font-size: 16px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { margin-top: 10px; }
+}
+/* The balance does not cover the price: the lollipops lose their color and the price turns pale, so the card reads "out of reach" */
+.gdf-buy-body.short .gdf-buy-lollies { filter: saturate(0.2) brightness(0.86); }
+.gdf-buy-body.short .gdf-buy-cost strong { color: #ffc2dd; }
+/* a lone button (no bet's free spins are within reach): the site puts it beside the title (css/app.css, UI-1773-1); in this card it
+   goes under the text. :not(.wide) leaves the Paytable's title row alone. */
+.modal.gdf-modal:not(.wide):has(> .modal-actions > .btn:only-child) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.modal.gdf-modal:not(.wide):has(> .modal-actions > .btn:only-child) > h2 { flex: 0 0 auto; margin: 0 0 2px; }
+.modal.gdf-modal:not(.wide):has(> .modal-actions > .btn:only-child) > .modal-body { order: 2; flex: 0 0 auto; margin-top: 0; }
+.modal.gdf-modal:not(.wide):has(> .modal-actions > .btn:only-child) > .modal-actions { order: 3; margin: 18px 0 0; }
+/* The Paytable in the same card: wider and left-aligned, the title beside its Close button, the table and the two special symbols on
+   dark candy panels (the amounts are sun yellow on the panel, not on the lighter top of the card, for their contrast). */
+.modal.wide.gdf-modal { width: min(640px, 100%); text-align: left; }
+/* :has() lifts this over the site's rule for a dialog with one button (css/app.css, UI-1773-1), which sets the title's flex-basis to auto */
+.modal.wide.gdf-modal:has(.gdf-paytable) > h2 { flex: 1 1 0; font-size: 27px; line-height: 1.05; letter-spacing: 0.03em; color: #fff; -webkit-text-stroke: 6px var(--gf-ink); paint-order: stroke fill; text-shadow: 0 3px 0 #23043a; }
+.modal.gdf-modal .gdf-paytable table { border-collapse: separate; border-spacing: 0; overflow: hidden; margin-bottom: 14px; border-radius: 18px; background: rgba(26, 0, 58, 0.55); box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.22); font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; }
+.modal.gdf-modal .gdf-paytable tr { border-bottom: 0; }
+.modal.gdf-modal .gdf-paytable tbody tr:nth-child(odd) { background: rgba(255, 255, 255, 0.08); }
+.modal.gdf-modal .gdf-paytable th { padding-top: 8px; padding-bottom: 6px; color: #ffe3f3; font-weight: 400; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+.modal.gdf-modal .gdf-paytable td { color: var(--gf-sun); font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.modal.gdf-modal .gdf-paytable td:nth-child(2) { color: #fff; }
+.modal.gdf-modal .gdf-paytable th:last-child, .modal.gdf-modal .gdf-paytable td:last-child { padding-right: 14px; }
+.modal.gdf-modal .gdf-paytable td:first-child { padding-left: 12px; }
+.modal.gdf-modal .gdf-paytable p.muted { color: #fff; font-family: var(--body, system-ui, sans-serif); font-size: 15px; font-weight: 600; line-height: 1.45; }
+.modal.gdf-modal .gdf-paytable .gdf-pt-special { padding: 9px 14px; border-radius: 16px; background: rgba(26, 0, 58, 0.42); }
+.modal.gdf-modal .gdf-paytable .honest { margin-top: 0; }
+/* a wide window (a desktop): the pays on the left, the rules beside them, so the whole card is in view without scrolling
+   (one column is 1061 px tall and scrolled by 380 px at 1366 by 768) */
+@media (min-width: 1180px) {
+  .modal.wide.gdf-modal:has(.gdf-paytable) { width: min(1120px, 100%); max-width: 1120px; }
+  .modal.gdf-modal .gdf-paytable { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); column-gap: 22px; align-items: start; }
+  .modal.gdf-modal .gdf-paytable table { margin-bottom: 0; }
+  .modal.gdf-modal .gdf-pt-notes > :first-child { margin-top: 0; }
+  .modal.gdf-modal .gdf-pt-notes > :last-child { margin-bottom: 0; }
+}
+/* the same in a window under 760 px tall: the rules a little tighter, so Boost's extra paragraph still fits a 720 px window */
+@media (min-width: 1180px) and (max-height: 759px) {
+  .modal.gdf-modal .gdf-pt-notes > p { margin-top: 0; margin-bottom: 9px; }
+  .modal.gdf-modal .gdf-paytable p.muted { font-size: 14.5px; line-height: 1.4; }
+  .modal.gdf-modal .gdf-paytable .gdf-pt-special { padding: 7px 12px; }
+}
+/* a phone: the picture sits in the box's top corner and the words run around it and then the full width of the box. Beside the
+   picture they stood in a column of about 22 letters: ten lines for the bombs' rule at 320 px */
+@media (max-width: 480px) {
+  .modal.gdf-modal .gdf-paytable .gdf-pt-special { display: flow-root; padding: 10px 14px 11px 12px; }
+  .modal.gdf-modal .gdf-paytable .gdf-pt-special img { float: left; width: 38px; height: 38px; margin: 2px 10px 0 0; }
+}
+@media (max-width: 480px) {
+  .modal.wide.gdf-modal { padding: 16px 12px 20px; }
+  .modal.wide.gdf-modal:has(.gdf-paytable) > h2 { font-size: 22px; -webkit-text-stroke-width: 5px; }
+  .modal.gdf-modal .gdf-paytable p.muted { font-size: 14.5px; }
+  .modal.gdf-modal .gdf-paytable th:last-child, .modal.gdf-modal .gdf-paytable td:last-child { padding-right: 10px; }
+  .modal.gdf-modal .gdf-paytable td:first-child { padding-left: 8px; }
+}
+@media (max-width: 360px) {
+  .modal.wide.gdf-modal { padding: 14px 7px 18px; }
+  .modal.wide.gdf-modal:has(.gdf-paytable) > h2 { font-size: 19px; }
+  .modal.gdf-modal .gdf-paytable td:nth-child(2) { padding-left: 10px; }
+}
+/* a phone: each sweet's row is two lines, its name over its three pays, so the highest bet's amounts (B4,000.00) fit a 320 px screen
+   with the sweets' pictures still shown. As one line, the row ran past the card's edge at the highest bet at 390 px and under, and the
+   site's table hides the picture column at 360 px and under. The roles are in the markup, since the rows are no longer table rows here. */
+@media (max-width: 480px) {
+  .modal.gdf-modal .gdf-paytable table, .modal.gdf-modal .gdf-paytable thead, .modal.gdf-modal .gdf-paytable tbody { display: block; }
+  .modal.gdf-modal .gdf-paytable tr { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); column-gap: 6px; align-items: center; padding: 0 12px 0 8px; }
+  .modal.gdf-modal .gdf-paytable th, .modal.gdf-modal .gdf-paytable td { display: block; min-width: 0; padding: 0; }
+  .modal.gdf-modal .gdf-paytable td:first-child { grid-area: 1 / 1 / span 2 / 2; padding: 0; }
+  .modal.gdf-modal .gdf-paytable td:nth-child(2) { grid-area: 1 / 2 / 2 / -1; padding: 6px 0 0 6px; text-align: left; font-size: 13px; line-height: 1.15; }
+  .modal.gdf-modal .gdf-paytable td:nth-child(n + 3) { grid-row: 2; padding: 1px 0 6px; text-align: right; font-size: 14px; line-height: 1.2; white-space: nowrap; }
+  .modal.gdf-modal .gdf-paytable td:nth-child(3), .modal.gdf-modal .gdf-paytable th:nth-child(3) { grid-column: 2; }
+  .modal.gdf-modal .gdf-paytable td:nth-child(4), .modal.gdf-modal .gdf-paytable th:nth-child(4) { grid-column: 3; }
+  .modal.gdf-modal .gdf-paytable td:nth-child(5), .modal.gdf-modal .gdf-paytable th:nth-child(5) { grid-column: 4; }
+  .modal.gdf-modal .gdf-paytable th { grid-row: 1; padding: 8px 0 6px; text-align: right; }
+  .modal.gdf-modal .gdf-paytable th:first-child { grid-column: 1; padding: 0; }
+  /* the "Symbol" heading has no column of its own here: it stands over the pictures and the start of the names, clear of "8-9" */
+  .modal.gdf-modal .gdf-paytable th:nth-child(2) { grid-column: 1 / 3; padding-left: 4px; text-align: left; }
+  .modal.gdf-modal .gdf-paytable table img { width: 44px; height: 44px; }
+}
+@media (max-width: 360px) {
+  .modal.gdf-modal .gdf-paytable tr { grid-template-columns: 34px repeat(3, minmax(0, 1fr)); column-gap: 4px; padding: 0 9px 0 6px; }
+  .modal.gdf-modal .gdf-paytable td:nth-child(2) { padding: 4px 0 0 5px; font-size: 12px; }
+  .modal.gdf-modal .gdf-paytable td:nth-child(n + 3) { padding: 0 0 4px; font-size: 13px; }
+  .modal.gdf-modal .gdf-paytable table img { width: 34px; height: 34px; }
+}
+/* under 340 px the highest bet's three amounts stood 4.5 px apart: a size smaller keeps 8 px or more between them */
+@media (max-width: 339px) {
+  .modal.gdf-modal .gdf-paytable tr { padding: 0 7px 0 5px; }
+  .modal.gdf-modal .gdf-paytable td:nth-child(n + 3) { font-size: 12px; }
+}
+/* a phone: both buttons share one row (Buy takes the wider share), so the card stays short enough for a 568 px screen */
+@media (max-width: 480px) {
+  .modal.gdf-modal .modal-actions { flex-wrap: nowrap; gap: 10px; }
+  .modal.gdf-modal .btn { padding: 8px 14px; font-size: 18px; white-space: nowrap; }
+  .modal.gdf-modal .btn-primary { flex: 1 1 auto; }
+}
+@media (max-width: 380px) {
+  .modal.gdf-modal { padding: 14px 12px 18px; }
+  .gdf-buy-lollies { height: 62px; }
+  .gdf-buy-lolly { width: 56px; height: 62px; }
+  .gdf-buy-head { font-size: 35px; -webkit-text-stroke-width: 7px; }
+  .gdf-buy-cost strong { font-size: 28px; }
+  .gdf-buy-body .gdf-buy-how { margin-top: 10px; }
+  .modal.gdf-modal .honest { margin-top: 10px; padding: 8px 12px; font-size: 13px; }
+  .modal.gdf-modal .modal-actions { gap: 6px; margin-top: 14px; }
+  .modal.gdf-modal .btn { padding: 8px 9px; font-size: 16px; letter-spacing: 0; }
+}
+/* a phone held sideways, or a short desktop window (the upright card is 525 px tall and needs a window of 585): the card is short,
+   so the lollipops sit beside the headline and the note keeps to two lines */
+@media (max-height: 480px), (max-height: 590px) and (min-width: 640px) {
+  .modal.gdf-modal { width: min(600px, 100%); padding: 12px 20px 16px; }
+  .gdf-buy-body { grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .gdf-buy-lollies { grid-row: span 2; height: 62px; margin: 0; }
+  .gdf-buy-lolly { width: 56px; height: 62px; margin: 0 -9px; }
+  .gdf-buy-head { font-size: 32px; -webkit-text-stroke-width: 6px; }
+  .gdf-buy-body .gdf-buy-cost { grid-auto-flow: column; align-items: baseline; column-gap: 10px; margin-top: 2px; padding: 2px 16px 4px; }
+  .gdf-buy-cost strong { font-size: 24px; }
+  .gdf-buy-body .gdf-buy-how, .modal.gdf-modal .honest { grid-column: 1 / -1; margin-top: 8px; }
+  .modal.gdf-modal .modal-actions { margin-top: 12px; }
+  .modal.gdf-modal .btn { min-height: 46px; }
+}
+
+@keyframes gdf-win { 0% { transform: scale(1); filter: none; } 22% { transform: scale(1.17) rotate(-4deg); filter: brightness(1.2); } 50% { transform: scale(1.06) rotate(3deg); filter: brightness(1.3) drop-shadow(0 0 6px #fff); } 78% { transform: scale(1.15) rotate(-2deg); filter: brightness(1.35) drop-shadow(0 0 8px #fff); } 100% { transform: scale(1.12); filter: brightness(1.5) drop-shadow(0 0 10px #fff); } }
+@keyframes gdf-land-shine { 0% { filter: brightness(1.9) drop-shadow(0 0 12px #fff); transform: scale(1.18); } 100% { filter: none; transform: none; } }
+@keyframes gdf-flip { from { transform: rotateY(0deg); } to { transform: rotateY(720deg); } }
+@keyframes gdf-lolly { from { transform: scale(1) rotate(-5deg); filter: brightness(1.1); } to { transform: scale(1.16) rotate(5deg); filter: brightness(1.35) drop-shadow(0 0 10px #fff); } }
+@keyframes gdf-boom { 0% { transform: scale(1); filter: none; opacity: 1; } 45% { transform: scale(1.22); filter: brightness(2); opacity: 1; } 100% { transform: scale(1.5); filter: brightness(3); opacity: 0; } }
+@keyframes gdf-fuse { 0% { scale: 1; rotate: 0deg; opacity: 1; } 25% { scale: 0.6; rotate: 22deg; opacity: 0.85; } 50% { scale: 1.2; rotate: 45deg; opacity: 1; } 75% { scale: 0.75; rotate: 12deg; opacity: 0.9; } }
+@keyframes gdf-tip { from { opacity: 0; transform: translateY(70%); } to { opacity: 1; transform: none; } }
+@keyframes gdf-tip-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-70%); } }
+@keyframes gdf-bump { 0% { scale: 1; } 40% { scale: 1.32; } 100% { scale: 1; } }
+@keyframes gdf-tick { 0% { scale: 1.45; } 100% { scale: 1; } }
+@keyframes gdf-tick-tall { 0% { scale: 1.24; } 100% { scale: 1; } }
+/* a win's row falls from the top of the list (gravity: slow, then fast), lands and settles with one small bounce */
+@keyframes gdf-log-in {
+  from { transform: translateY(var(--drop, -120px)); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.75); }
+  66% { transform: translateY(0); animation-timing-function: ease-out; }
+  82% { transform: translateY(-4px); animation-timing-function: ease-in; }
+  to { transform: none; }
+}
+@keyframes gdf-log-out { to { transform: translateY(var(--fall, 240px)); } }
+@keyframes gdf-card-in { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: 1; } }
+@keyframes gdf-nudge { 0%, 100% { transform: none; } 40% { transform: translateY(-5px) scale(1.12); } }
+@keyframes gdf-buy-drop { from { opacity: 0; transform: translateY(-46px) scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes gdf-letter-hop { 0% { transform: none; } 45% { transform: translateY(-0.14em); } 100% { transform: none; } }
+@keyframes gdf-word-in { 0% { opacity: 0; scale: 0.12; } 15% { opacity: 1; } 72% { opacity: 1; scale: 1.07; } 100% { opacity: 1; scale: 1; } }
+@keyframes gdf-plaque-in { 0% { opacity: 0; scale: 0.3; translate: 0 var(--lift, -60px); } 12% { opacity: 1; } 40% { opacity: 1; scale: 1; translate: 0 var(--lift, -60px); } 100% { opacity: 1; scale: 1; translate: 0 0; } }
+@keyframes gdf-glow-in { from { opacity: 0; scale: 0.5; } to { opacity: 1; scale: 1; } }
+@keyframes gdf-star-in { 0% { opacity: 0; scale: 0.2; } 30% { opacity: 1; } 100% { opacity: 1; scale: 1; } }
+@keyframes gdf-rays { to { rotate: 360deg; } }
+@keyframes gdf-drift { from { translate: -110% 0; } to { translate: calc(100cqw + 10%) 0; } }
+@keyframes gdf-twinkle { 0%, 55%, 100% { opacity: 0; scale: 0.3; } 72% { opacity: 0.95; scale: 1; } 86% { opacity: 0.2; scale: 0.6; } }
+@keyframes gdf-out { to { opacity: 0; scale: 0.8; } }
+
+/* ---------- a narrow desktop or a tablet ---------- */
+@media (max-width: 900px) {
+  .gdf-stage { grid-template-columns: minmax(132px, 160px) minmax(0, 1fr); gap: 10px 10px; }
+  .gdf-tip { font-size: 15px; }
+}
+
+/* ---------- a phone: one column, the options in a row above the grid, the play tools under the bar ---------- */
+@media (max-width: 600px) {
+  .gdf-stage { grid-template-columns: 31% minmax(0, 1fr); grid-template-areas: 'logo opts' 'main main' 'bar bar' 'tools tools'; align-items: center; gap: 8px; padding: 10px 8px 10px; border-radius: 18px; }
+  .gdf-side { display: contents; }
+  .gdf-cloud { width: 38%; top: 1%; }
+  .gdf-cloud.b { width: 28%; top: 12%; }
+  .gdf-cloud.c { width: 22%; top: 20%; }
+  /* the tall picture of the valley: more sky, the hills at the foot */
+  .gdf-backdrop {
+    background:
+      image-set(url('../assets/gumdropfalls/backdrop-tall-600.webp') 1x, url('../assets/gumdropfalls/backdrop-tall-900.webp') 2x) center bottom / cover no-repeat,
+      linear-gradient(180deg, #5a35cf 0%, #9a55e2 42%, #ff8fd0 78%, #ffd0ea 100%);
+  }
+  .gdf-backdrop::before { background: image-set(url('../assets/gumdropfalls/backdrop-tall-night-600.webp') 1x, url('../assets/gumdropfalls/backdrop-tall-night-900.webp') 2x) center bottom / cover no-repeat; }
+  .gdf-logo-box { grid-area: logo; }
+  .gdf-boost-tag { bottom: -15px; padding: 0 7px 1px; font-size: 11px; }
+  .gdf-stage.gdf-boost .gdf-logo-box { margin-bottom: 0; translate: 0 -8px; }
+  .gdf-options { grid-area: opts; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gdf-opt { min-height: 64px; padding: 5px 4px 6px; border-radius: 16px; }
+  .gdf-opt-title { font-size: 13px; }
+  .gdf-buy-price { font-size: 18px; }
+  .gdf-ante-state { font-size: 13px; }
+  .gdf-opt-note { font-size: 11px; }
+  .gdf-spins { grid-area: opts; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 4px 18px; }
+  .gdf-spins-n { font-size: 40px; }
+  .gdf-log { display: none; }
+  .gdf-main { gap: 6px; }
+  .gdf-banner { height: 40px; }
+  .gdf-tip { font-size: 14px; letter-spacing: 0.03em; }
+  .gdf-banner-label { font-size: 12px; }
+  .gdf-banner-amount, .gdf-banner-mult { font-size: 23px; -webkit-text-stroke-width: 4px; }
+  .gdf-frame { width: 100%; min-width: 0; }
+  .gdf-line { font-size: 14px; padding: 4px 12px; }
+  .gdf-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'bal win' 'bet spin'; gap: 6px 10px; margin: 0 -8px; padding: 8px 14px 10px; }
+  .gdf-cell-bal { grid-area: bal; }
+  .gdf-cell-win { grid-area: win; justify-items: end; text-align: right; }
+  .gdf-cell-bet { grid-area: bet; align-self: center; }
+  .gdf-spin { grid-area: spin; width: 76px; height: 76px; margin: 0; font-size: 24px; }
+  .gdf-label { font-size: 12px; }
+  .gdf-val { font-size: 19px; }
+  .gdf-win-val { font-size: 28px; }
+  .gdf-tools { grid-area: tools; }
+  .gdf-card { padding: 16px 22px 18px; }
+  .gdf-card-num { font-size: 84px; -webkit-text-stroke-width: 10px; }
+  .gdf-card-title { font-size: 34px; -webkit-text-stroke-width: 6px; }
+  .gdf-big-star { width: 60px; height: 60px; }
+  .gdf-big-star.s1 { width: 80px; height: 80px; margin-bottom: 12px; }
+  .gdf-plaque { padding: 4px 24px 7px; }
+}
+
+/* ---------- a phone held sideways: the options on the left, the grid in the middle, the bar as a column on the right.
+   The stage is as tall as the screen less 16 px, so one scroll shows all of it, and SPIN sits in the upper half of its column. ---------- */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 601px) {
+  .gdf-stage { grid-template-columns: clamp(104px, 15%, 132px) minmax(0, 1fr) clamp(132px, 19%, 168px); grid-template-areas: 'side main bar'; gap: 8px; padding: 8px; border-radius: 18px; }
+  .gdf-side { gap: 6px; }
+  .gdf-boost-tag { bottom: -10px; padding: 0 7px 1px; font-size: 11px; }
+  .gdf-stage.gdf-boost .gdf-logo-box { margin-bottom: 8px; }
+  .gdf-options { gap: 6px; }
+  .gdf-opt { min-height: 52px; padding: 4px 4px 6px; border-radius: 14px; }
+  .gdf-opt-title { font-size: 12px; }
+  .gdf-buy-price { font-size: 17px; }
+  .gdf-ante-state { font-size: 13px; }
+  .gdf-opt-note { font-size: 11px; }
+  .gdf-spins { padding: 4px 6px; }
+  .gdf-spins span { font-size: 12px; }
+  .gdf-spins-n { font-size: 38px; }
+  .gdf-log { display: none; }
+  .gdf-tools { margin-top: auto; }
+  .gdf-tools .pm-tools { align-items: stretch; }
+  .gdf-tools .pm-row { flex-direction: column; flex-wrap: nowrap; }
+  .gdf-tools .pm-btn { justify-content: center; gap: 5px; padding: 6px 4px; font-size: 13px; white-space: nowrap; }
+  .gdf-main { gap: 6px; justify-content: center; }
+  .gdf-banner { width: min(100%, 420px); height: 32px; border-width: 2px; }
+  .gdf-tip { font-size: 13px; letter-spacing: 0.03em; }
+  .gdf-banner-label { font-size: 12px; }
+  .gdf-banner-amount, .gdf-banner-mult { font-size: 20px; -webkit-text-stroke-width: 4px; }
+  /* 100 px: the 16 px of page left around the stage, its padding, the banner, the status line and the two gaps */
+  .gdf-frame { width: min(100%, (100vh - 100px) * 1.456); width: min(100%, (100dvh - 100px) * 1.456); min-width: 0; }
+  .gdf-line { min-height: 24px; padding: 2px 12px; font-size: 13px; line-height: 20px; }
+  .gdf-bar { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'win' 'spin' 'bet' 'bal'; align-content: space-evenly; justify-items: center; gap: 6px; margin: -8px -8px -8px 0; padding: 8px; border-top: 0; border-left: 2px solid rgba(255, 255, 255, 0.4); text-align: center; }
+  .gdf-cell { justify-items: center; }
+  .gdf-cell-bal { grid-area: bal; }
+  .gdf-cell-win { grid-area: win; }
+  .gdf-cell-bet { grid-area: bet; }
+  .gdf-spin { grid-area: spin; width: 84px; height: 84px; margin: 0; font-size: 24px; }
+  .gdf-stepper { flex-wrap: wrap; justify-content: center; gap: 4px 8px; }
+  .gdf-bet-val { order: -1; flex-basis: 100%; min-width: 0; }
+  .gdf-label { font-size: 12px; }
+  .gdf-val { font-size: 17px; }
+  .gdf-win-val { font-size: 22px; }
+  .gdf-card { padding: 10px 26px 12px; }
+  .gdf-card-num { font-size: 68px; -webkit-text-stroke-width: 9px; }
+  .gdf-card-title { font-size: 30px; -webkit-text-stroke-width: 6px; }
+  .gdf-overlay.extra .gdf-card-num { font-size: 60px; }
+  .gdf-big-star { width: 54px; height: 54px; }
+  .gdf-big-star.s1 { width: 72px; height: 72px; margin-bottom: 10px; }
+  .gdf-big-word { font-size: clamp(34px, 7.6cqw, 64px); }
+  .gdf-big-amount { font-size: clamp(30px, 6cqw, 52px); }
+  .gdf-plaque { padding: 3px 24px 6px; }
+}
+
+/* ---------- a large desktop window: the game grows past the site's 1060 px column ----------
+   The reference fills its screen. Held to the column, the game took 52% of a 1920 by 1080 window's width with a grid 729 px wide, and
+   39% of a 2560 by 1440 one. Here the frame is as tall as the window allows ((100dvh - 356px) * 1.456 wide, the frame's own rule) and
+   the game is as wide as that frame needs: the frame, the side column (186 px, or 17% of the stage once that is more), the 14 px gap
+   and the stage's 28 px of padding. It never passes the window less 32 px a side, nor 1640 px, and is never narrower than the column.
+   Windows under 1200 px wide or 880 px tall are untouched (there the frame is already as large as the window's height allows). */
+@media (min-width: 1200px) and (min-height: 880px) {
+  .game.gumdropfalls {
+    --gf-frame: calc((100dvh - var(--gf-chrome, 356px) - var(--gf-more, 0px)) * 1.456);
+    --gf-wide: max(100%, min(max(calc(var(--gf-frame) + 228px), calc((var(--gf-frame) + 37.24px) / 0.83)), calc(100vw - 64px), 1640px));
+    width: var(--gf-wide);
+    margin-inline: calc((100% - var(--gf-wide)) / 2);
+  }
+  .game.gumdropfalls .gdf-stage { grid-template-columns: minmax(150px, max(186px, 17%)) minmax(0, 1fr); }
+  /* a stage this wide is past the 1280 px picture: the valley is drawn from the 1920 px one on every screen */
+  .game.gumdropfalls .gdf-backdrop { background-image: url('../assets/gumdropfalls/backdrop-1920.webp'), linear-gradient(180deg, #5a35cf 0%, #9a55e2 42%, #ff8fd0 78%, #ffd0ea 100%); }
+  .game.gumdropfalls .gdf-backdrop::before { background-image: url('../assets/gumdropfalls/backdrop-night-1920.webp'); }
+}
+/* In a window of 1500 by 1000 px or more the grid is half as large again as in the column, so everything around it grows by --gf-k (1.2,
+   and 1.4 from 2000 by 1300): the side cards, the banner, the status line, the bar and the SPIN button, the cards and the win screen.
+   Left at their sizes they read as small print beside the grid (the bar was 9% of the stage's height; the reference's is 11%).
+   --gf-more is the height those larger parts add, which the frame gives up so the stage still ends above the fold. */
+@media (min-width: 1500px) and (min-height: 1000px) {
+  .game.gumdropfalls { --gf-k: 1.2; --gf-more: 36px; }
+}
+@media (min-width: 2000px) and (min-height: 1300px) {
+  .game.gumdropfalls { --gf-k: 1.4; --gf-more: 72px; }
+}
+@media (min-width: 1500px) and (min-height: 1000px) {
+  .game.gumdropfalls .gdf-side { gap: calc(10px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-options { gap: calc(10px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-opt { min-height: calc(62px * var(--gf-k)); padding-block: calc(8px * var(--gf-k)) calc(9px * var(--gf-k)); border-radius: calc(18px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-opt-title, .game.gumdropfalls .gdf-ante-state { font-size: calc(15px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-ante-state { min-width: calc(52px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-buy-price { font-size: calc(21px * var(--gf-k)); }
+  /* the ante card's note grows half as much, so "Double chance of free spins" stays on one line in the side column */
+  .game.gumdropfalls .gdf-opt-note { font-size: calc(12px * (1 + (var(--gf-k) - 1) / 2)); text-wrap: balance; }
+  .game.gumdropfalls .gdf-boost-tag { font-size: calc(14px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-spins { border-radius: calc(18px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-spins span { font-size: calc(23px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-spins-n { font-size: calc(66px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-log-row { grid-template-columns: calc(22px * var(--gf-k)) calc(32px * var(--gf-k)) 1fr; font-size: calc(16px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-log-row img { width: calc(32px * var(--gf-k)); height: calc(32px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-tools .pm-btn { min-height: calc(44px * var(--gf-k)); padding: calc(6px * var(--gf-k)) calc(14px * var(--gf-k)); font-size: calc(15px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-banner { width: min(100%, calc(520px * var(--gf-k))); height: calc(46px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-tip { font-size: calc(17px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-banner-label { font-size: calc(15px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-banner-amount, .game.gumdropfalls .gdf-banner-mult { font-size: calc(27px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-line { min-height: calc(28px * var(--gf-k)); padding: calc(4px * var(--gf-k)) calc(16px * var(--gf-k)); font-size: calc(15px * var(--gf-k)); line-height: calc(20px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-line-sym { width: calc(26px * var(--gf-k)); height: calc(26px * var(--gf-k)); margin-block: calc(-5px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-bar { gap: calc(14px * var(--gf-k)); padding: calc(10px * var(--gf-k)) calc(20px * var(--gf-k)) calc(12px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-label { font-size: calc(13px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-val { font-size: calc(21px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-win-val { font-size: calc(34px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-bet-val { min-width: calc(84px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-step { width: calc(44px * var(--gf-k)); height: calc(44px * var(--gf-k)); font-size: calc(26px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-spin { width: calc(92px * var(--gf-k)); height: calc(92px * var(--gf-k)); margin-top: calc(-30px * var(--gf-k)); font-size: calc(25px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-card { max-width: min(92%, calc(470px * var(--gf-k))); padding: calc(20px * var(--gf-k)) calc(36px * var(--gf-k)) calc(22px * var(--gf-k)); border-radius: calc(30px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-overlay.extra .gdf-card { padding: calc(12px * var(--gf-k)) calc(34px * var(--gf-k)) calc(16px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-card-kicker { font-size: calc(19px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-card-num { font-size: calc(104px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-overlay.extra .gdf-card-num { font-size: calc(84px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-card-title { font-size: calc(44px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-card-note, .game.gumdropfalls .gdf-big-sub { font-size: calc(15px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-big-star { width: calc(82px * var(--gf-k)); height: calc(82px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-big-star.s1 { width: calc(108px * var(--gf-k)); height: calc(108px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-big-word { font-size: calc(92px * var(--gf-k)); }
+  .game.gumdropfalls .gdf-big-amount { font-size: calc(68px * var(--gf-k)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gdf-sym.win, .gdf-sym.lolly-win, .gdf-sym.lolly-flip img, .gdf-lollipop.landed img, .gdf-bomb.landed img, .gdf-tip.in, .gdf-big-glow, .gdf-log-row, .gdf-spins, .gdf-card, .gdf-plaque, .gdf-big-word, .gdf-big-letter, .gdf-spins-n.tick, .gdf-banner-win.bump .gdf-banner-mult, .gdf-banner-win.multiplied .gdf-banner-amount, .gdf-big-amount.done, .modal.gdf-modal, .gdf-buy-lolly, .gdf-step.nudge, .gdf-opt.nudge { animation: none; }
+  body:has(.game.gumdropfalls) .modal.pm-modal { animation: none; }
+  .gdf-sym.win { filter: brightness(1.4) drop-shadow(0 0 8px #fff); }
+  .gdf-big-star.in { animation: none; opacity: 1; scale: 1; }
+  .gdf-bomb.boom img { animation: none; opacity: 0; }
+  .gdf-backdrop, .gdf-dim, .gdf-banner-idle, .gdf-banner-win { transition: none; }
+  .gdf-cloud, .gdf-glint, .gdf-bomb::after { display: none; }
+}

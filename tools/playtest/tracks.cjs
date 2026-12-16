@@ -1,7 +1,9 @@
 // Checks which music loop each dice route starts. The two-dice, three-dice and six-symbol rolls play Dice Rally; the other dice
 // games keep Dice Hall. It also prints the mean loudness of the two loops, for balancing (the lane aims for about 0.24 to 0.27).
 // Serves the repo on a free port for the run only. Usage: node tools/playtest/tracks.cjs   (about 30 seconds)
-//   --all   plays every track in TRACKS (TRACKS_PART=1 or 2 runs one half of them) for two seconds each and fails a track whose mean level is outside 0.2 to 0.35
+//   TRACKS_B=1  (with --all) measures a loop's SECOND time round instead: the new loops of js/audio-extra.js play a second tune on their odd repeat, so the
+//           guard waits out the first repeat and measures the next one (about 30 seconds a loop; loops without a second tune are skipped)
+//   --all   plays every track in TRACKS (TRACKS_PART=1 or 2 runs one half of them; TRACKS_ONLY=a,b runs the named ones) for two seconds each and fails a track whose mean level is outside 0.2 to 0.35
 //           (about three minutes; each track is measured in three windows and the mean is their average)
 const http = require('http');
 const fs = require('fs');
@@ -47,6 +49,8 @@ server.listen(0, '127.0.0.1', async () => {
       const half = Math.ceil(names.length / 2);
       if (process.env.TRACKS_PART === '1') names = names.slice(0, half);
       if (process.env.TRACKS_PART === '2') names = names.slice(half);
+      // TRACKS_ONLY=candy,candyfree measures the named loops alone (a lane checking the loops it just wrote)
+      if (process.env.TRACKS_ONLY) names = names.filter((n) => process.env.TRACKS_ONLY.split(',').includes(n));
       report.tracks = {};
       for (const name of names) {
         const fresh = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -57,7 +61,7 @@ server.listen(0, '127.0.0.1', async () => {
         });
         await fresh.goto(base + '#/lobby', { waitUntil: 'load' });
         await fresh.waitForTimeout(400);
-        report.tracks[name] = await fresh.evaluate(async (trackName) => {
+        report.tracks[name] = await fresh.evaluate(async ([trackName, second]) => {
           const A = await import('/js/audio.js');
           const wait = (ms) => new Promise((r) => setTimeout(r, ms));
           A.setMusic(true);
@@ -66,11 +70,16 @@ server.listen(0, '127.0.0.1', async () => {
           // the mean over one full loop (eight bars, capped at 14 seconds to fit the run): a short window samples one section
           // of the loop and reads its density, not its level
           const def = A.TRACK_DEFS[trackName];
-          const loopMs = Math.min(14000, (def.bars * 16 * 60000) / def.bpm / 4);
+          const fullMs = (def.bars * 16 * 60000) / def.bpm / 4;
+          const loopMs = Math.min(14000, fullMs);
+          if (second) {
+            if (!def.melodyB) return { title: def.title, mean: 0.26, seconds: 0, skipped: true };
+            await wait(fullMs - 800 + 150); // the first repeat ends, the second tune begins
+          }
           let sum = 0; let n = 0; const t0 = performance.now();
           while (performance.now() - t0 < loopMs) { sum += A.getLevel(); n++; await wait(25); }
-          return { title: def.title, mean: +(sum / n).toFixed(3), seconds: +(loopMs / 1000).toFixed(1) };
-        }, name);
+          return { title: def.title, mean: +(sum / n).toFixed(3), seconds: +(loopMs / 1000).toFixed(1), second: !!second };
+        }, [name, !!process.env.TRACKS_B]);
         await fresh.close();
       }
       report.outside = Object.entries(report.tracks).filter(([k, t]) => k !== 'lobby' && (t.mean < 0.2 || t.mean > 0.35)).map(([k]) => k);

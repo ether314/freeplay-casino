@@ -1,17 +1,114 @@
-/* ---------- 3D blackjack table (the flat felt is the fallback) ---------- */
-.bj3d { position: absolute; inset: 0; z-index: 0; display: none; border-radius: 28px; overflow: hidden; }
-.bj3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.felt.is3d { display: block; padding: 0; border: 0; background: none; box-shadow: none; max-width: 900px; aspect-ratio: 16 / 12; border-radius: 28px; }
+/* ---------- The Blackjack table: a rendered picture of the table, with the cards and chips drawn over it (js/bj3d.js). The flat felt is the fallback. ---------- */
+/* The stage has the picture's own shape: 16 by 10 from the wide seat, 5 by 6 from the phone's (the same 600 px query as js/bj3d.js). On a short
+   window the stage narrows so the bet bar stays on screen. */
+.bj3d { position: absolute; inset: 0; z-index: 0; display: none; border-radius: 22px; overflow: hidden; background: #0c0811; }
+.bj3d .bj-plate, .bj3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-user-select: none; user-select: none; }
+/* `body` here outranks the older rules for the 3D felt in css/app.css (a 4:3 width, and 16:14 on a phone), which would squash the picture */
+body .felt.is3d { display: block; padding: 0; border: 0; background: none; width: min(100%, 960px, max(420px, calc((100vh - 300px) * 1.6))); max-width: none; aspect-ratio: 16 / 10; border-radius: 22px; margin-left: auto; margin-right: auto; box-shadow: 0 0 0 1px rgba(255, 214, 120, 0.35), 0 18px 44px rgba(30, 12, 60, 0.35); }
 .felt.is3d .bj3d { display: block; }
 .felt.is3d::before { display: none; }
 .felt.is3d .cards { display: none; }
-.felt.is3d .hand { position: absolute; z-index: 3; min-height: 0; margin: 0; }
-.felt.is3d .hand-dealer { left: 20px; top: 14px; }
-.felt.is3d .hand-player { left: 20px; bottom: 14px; }
-.felt.is3d .hand-label { margin: 0; padding: 4px 12px; border-radius: 99px; background: rgba(8, 4, 30, 0.58); border: 1px solid rgba(247, 201, 72, 0.4); backdrop-filter: blur(4px); }
-.felt.is3d .bj-message { position: absolute; left: 0; right: 0; bottom: 5%; top: auto; transform: none; z-index: 3; pointer-events: none; font-size: 26px; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9); }
+/* each hand's label sits just left of its cards: js/bj3d.js writes where that is (--bj-dealer-x and the rest) as the hand grows. A hand is a box from
+   the stage's left edge to its cards, with the label at its right end: a label wider than the box ("You 17 (soft)") pushes the box's right edge out
+   over the first card instead of leaving the stage on the left, as it did while the label hung from a point (found at 390 px and again at 844 by 390,
+   2026-12-14). */
+.felt.is3d .hand { position: absolute; z-index: 3; min-height: 0; margin: 0; left: 4px; right: auto; min-width: max-content; text-align: right; transform: translateY(-50%); transition: width 0.3s ease, top 0.3s ease; pointer-events: none; }
+.felt.is3d .hand-dealer { width: calc(var(--bj-dealer-x, 36%) - 4px); top: var(--bj-dealer-y, 22%); bottom: auto; }
+.felt.is3d .hand-player { width: calc(var(--bj-player-x, 40%) - 4px); top: var(--bj-player-y, 60%); bottom: auto; }
+.felt.is3d .hand .hand-label { display: inline-block; width: max-content; }
+.felt.is3d .hand-label { margin: 0; padding: 5px 13px; border-radius: 99px; white-space: nowrap; color: #fff6dc; background: rgba(10, 6, 20, 0.62); border: 1px solid rgba(247, 201, 72, 0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.felt.is3d .hand-label .total { color: #ffd56a; font-weight: 800; }
+/* the result line lies on the padded rail, the dark band along the bottom of the picture */
+/* the rail is lit where the lamp reaches it (near-white text measured 2.6:1 on it, 2026-12-14), so the line carries its own dark plate. The plate
+   is a pseudo-element: a win's gold lettering takes the line's own background for its fill. */
+.felt.is3d .bj-message { position: absolute; left: 50%; right: auto; bottom: 2.6%; top: auto; transform: translateX(-50%); z-index: 3; width: max-content; max-width: 94%; min-height: 0; padding: 5px 20px 6px; pointer-events: none; font-size: 26px; line-height: 1.15; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); }
+.felt.is3d .bj-message::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 99px; background: rgba(10, 6, 18, 0.8); border: 1px solid rgba(247, 201, 72, 0.4); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); }
+.felt.is3d .bj-message:empty { display: none; }
+/* A win's lettering was a gradient clipped to the text, which is painted as the background and so sat under the plate. On the plate it is plain gold. */
+.felt.is3d .bj-message.win { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #ffd866; filter: none; text-shadow: 0 0 14px rgba(247, 201, 72, 0.55), 0 2px 6px rgba(0, 0, 0, 0.9); }
+.felt.is3d .bj-message.win::before { border-color: rgba(247, 201, 72, 0.85); box-shadow: 0 0 18px rgba(247, 201, 72, 0.35), 0 4px 14px rgba(0, 0, 0, 0.4); }
 @media (max-width: 760px) {
-  .felt.is3d { aspect-ratio: 4 / 3; }
   .felt.is3d .bj-message { font-size: 19px; }
   .felt.is3d .hand-label { font-size: 13px; padding: 3px 9px; }
 }
+@media (max-width: 600px) and (orientation: portrait) {
+  body .felt.is3d { width: 100%; aspect-ratio: 5 / 6; border-radius: 18px; }
+  .bj3d { border-radius: 18px; }
+  /* the longest line ("Blackjack! Pays 2.2 to 1. +B1,250.00") is 333 px of text at 19 px and took two lines at 390 px and under, over the bet circle:
+     the size follows the screen, so it is one line from 320 px up (measured at 320, 360, 390 and 430, 2026-12-14) */
+  .felt.is3d .bj-message { bottom: 1.8%; padding: 4px 10px 5px; max-width: 97%; font-size: clamp(14px, 4.55vw, 19px); text-wrap: balance; }
+  /* a compact label: a long hand's first card can lie near the left edge ("You 17 (soft)" measured 143 px against 137) */
+  .felt.is3d .hand-dealer { width: calc(max(var(--bj-dealer-x, 36%), 104px) - 4px); }
+  .felt.is3d .hand-player { width: calc(max(var(--bj-player-x, 40%), 84px) - 4px); }
+  .felt.is3d .hand .hand-label { font-size: 12px; letter-spacing: 0.06em; padding: 3px 4px 3px 8px; }
+  .felt.is3d .hand-label .total { margin-left: 4px; padding: 0 7px; font-size: 14px; }
+}
+/* the narrowest phones: the total alone, as a pill beside each hand. With its word, "You 17 (soft)" covered a third of the first card at 320 px. The word
+   stays in the page for a screen reader. */
+@media (max-width: 360px) and (orientation: portrait) {
+  .felt.is3d .hand .hand-label { font-size: 0; letter-spacing: 0; padding: 3px 4px; }
+  .felt.is3d .hand-label .total { margin-left: 0; font-size: 13px; letter-spacing: 0.06em; }
+}
+/* a phone held sideways (844 by 390, 667 by 375): the table on the left and the bet bar, or Hit and Stand, beside it, so the main button is on screen.
+   Stacked, Deal ended at 492 px on a 390 px tall screen (tools/ui/landscape-check.cjs, 2026-12-14). Only one of the two panels shows at a time.
+   From 601 px of width: under it the page's own two columns already put the bet bar beside the table. */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 601px) and (max-width: 960px) {
+  section.game:has(> .felt.is3d) { display: grid; grid-template-columns: min(56%, calc((100vh - 128px) * 1.6)) minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  section.game:has(> .felt.is3d) > * { grid-column: 1 / -1; }
+  section.game:has(> .felt.is3d) > .felt.is3d { grid-column: 1; grid-row: 2; width: 100%; margin: 0; }
+  section.game:has(> .felt.is3d) > .bj-panel { grid-column: 2; grid-row: 2; margin: 0; min-width: 0; max-width: none; }
+  /* until the rendered table has loaded, and where it cannot load (no WebGL), the flat felt takes the same left column, with the bet bar, or Hit and
+     Stand, at the top of the right one. Stacked, Deal ended at 631 px on a 390 px tall screen (measured with the table's picture blocked, 2026-12-14). */
+  section.game.blackjack:has(> .felt:not(.is3d)) { display: grid; grid-template-columns: min(56%, calc((100vh - 128px) * 1.6)) minmax(0, 1fr); column-gap: 12px; align-items: start; }
+  section.game.blackjack:has(> .felt:not(.is3d)) > * { grid-column: 1 / -1; }
+  section.game.blackjack:has(> .felt:not(.is3d)) > .felt { grid-column: 1; grid-row: 2; width: auto; margin: 0; }
+  section.game.blackjack:has(> .felt:not(.is3d)) > .bj-panel { grid-column: 2; grid-row: 2; margin: 0; min-width: 0; max-width: none; }
+}
+/* The flat felt at a sideways phone's height (any width up to 960 px). At its desktop size it is 408 px tall, so the player's cards were below the fold
+   (the hands ended at 290 and 492 px on a 390 px tall screen). Tighter spacing, and cards at one size here (58 by 84 px, the size app.css gives them
+   up to 760 px wide) so that the steps below depend on the screen's height alone: 84, 74, 67 and 50 px tall cards. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 960px) {
+  section.game.blackjack > .felt:not(.is3d) { padding: 10px 16px; gap: 6px; }
+  section.game.blackjack > .felt:not(.is3d) .hand { min-height: 0; }
+  section.game.blackjack > .felt:not(.is3d) .hand-label { margin-bottom: 4px; font-size: 13px; line-height: 20px; }
+  section.game.blackjack > .felt:not(.is3d) .hand-label .total { padding-top: 0; padding-bottom: 0; }
+  section.game.blackjack > .felt:not(.is3d) .cards { min-height: 84px; }
+  section.game.blackjack > .felt:not(.is3d) .card { width: 58px; height: 84px; }
+  section.game.blackjack > .felt:not(.is3d) .card .rk { font-size: 18px; }
+  section.game.blackjack > .felt:not(.is3d) .card .ctr { font-size: 30px; }
+  section.game.blackjack > .felt:not(.is3d) .bj-message { min-height: 22px; font-size: 16px; line-height: 22px; }
+}
+@media (orientation: landscape) and (max-height: 388px) and (max-width: 960px) { section.game.blackjack > .felt:not(.is3d) .cards { zoom: 0.88; } }
+@media (orientation: landscape) and (max-height: 369px) and (max-width: 960px) { section.game.blackjack > .felt:not(.is3d) .cards { zoom: 0.8; } }
+@media (orientation: landscape) and (max-height: 340px) and (max-width: 960px) { section.game.blackjack > .felt:not(.is3d) .cards { zoom: 0.6; } }
+/* the lettering on any sideways phone. The stage is 263 to 483 px wide there (the page's own two columns under 601 px), often on a screen wider than
+   the 760 px that makes the lettering compact: at 844 px the result line was 26 px (a win line took two lines, over the bet circle) and
+   "You 17 (soft)" was 193 px against 181. The line's size follows the screen: one line at 568, 667, 740, 844 and 932 px (measured). */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 960px) {
+  .felt.is3d .bj-message { bottom: 2%; padding: 4px 10px 5px; max-width: 97%; font-size: clamp(12px, 2.35vw, 19px); text-wrap: balance; }
+  .felt.is3d .hand .hand-label { font-size: 12px; letter-spacing: 0.06em; padding: 3px 4px 3px 8px; }
+  .felt.is3d .hand-label .total { margin-left: 4px; padding: 0 7px; font-size: 14px; }
+}
+/* under 641 px of width the stage is 263 px: the total alone, as on the narrowest upright phones */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
+  .felt.is3d .hand .hand-label { font-size: 0; letter-spacing: 0; padding: 3px 4px; }
+  .felt.is3d .hand-label .total { margin-left: 0; font-size: 13px; letter-spacing: 0.06em; }
+}
+/* The dealer's label is the total alone, a pill beside the first card, at every size. With its word ("Dealer 10") it lay over the discard holder: half
+   the pile of discards on a desktop and most of it on a phone (2026-12-14). The word stays in the page for a screen reader, and the player's label
+   keeps "You". The pill's size follows the bands above (--bj-pill); before the first deal there is no total, so there is no pill. */
+.felt.is3d .hand.hand-dealer .hand-label { font-size: 0; letter-spacing: 0; padding: 3px 4px; }
+.felt.is3d .hand.hand-dealer .hand-label .total { margin-left: 0; padding: 0 8px; font-size: var(--bj-pill, 16px); letter-spacing: 0.06em; }
+.felt.is3d .hand.hand-dealer .hand-label:has(.total:empty) { visibility: hidden; }
+/* the pill ends at the hand's pin on a phone too: the 104 px the dealer's box kept there was for the word */
+.felt.is3d .hand.hand-dealer { width: calc(var(--bj-dealer-x, 36%) - 4px); }
+@media (max-width: 760px) { .felt.is3d { --bj-pill: 14px; } }
+/* the narrowest phones: 51 px lie between the pile and the first card on a 288 px stage, so the pill is tighter (it lay over 19 px of the pile's corner) */
+@media (max-width: 360px) and (orientation: portrait) {
+  .felt.is3d { --bj-pill: 13px; }
+  .felt.is3d .hand.hand-dealer .hand-label { padding: 2px; }
+  .felt.is3d .hand.hand-dealer .hand-label .total { padding: 0 4px; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 960px) { .felt.is3d { --bj-pill: 14px; } }
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) { .felt.is3d { --bj-pill: 13px; } }
+@media (prefers-reduced-motion: reduce) { .felt.is3d .hand { transition: none; } }

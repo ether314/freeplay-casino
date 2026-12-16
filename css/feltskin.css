@@ -1,0 +1,125 @@
+/* The table look: a woven felt under a light pool, a padded leather rail with gold piping and a stitched seam.
+   Art lane, 2026-12-14, the owner's goal "apply the visual improvements for blackjack to all table games and all card games".
+
+   Blackjack's rendered table is a picture; the other table and card games draw their felt in CSS, and until now it was a flat dark green
+   (the eight `.felt` games) or a flat purple slab with a green box in it (the card games that draw `.hl-row`). This sheet dresses both the
+   same way: the felt is a green gradient with a fiber texture blended over it (assets/felt-fibers.webp, a 128 px tile, tileable), a warm pool of
+   light at the top and a dark vignette at the edges; the rail is leather with the same grain, a groove, gold piping and a dashed stitch.
+
+   It changes colors and shadows only: no size, padding, margin or border width moves, so every game's layout, the 16 px phone gutter and the
+   layout audit stay as they were. It loads when js/card-skin.js sees a `.felt` or a `.hl-row` in the page. The felt stays dark at its darkest
+   and brightest (the light pool is a 7% wash), so the cream text on it keeps its contrast (check-contrast.cjs). Roulette's board (`.rt-grid`)
+   shares the old felt rule and is left alone. */
+
+:root { --felt-fibers: url('../assets/felt-fibers.webp'); }
+
+/* ---- The eight `.felt` games: baccarat, blackjack's flat felt, craps, dice, dragon tiger, hi-lo, sic bo, three card poker ---- */
+html body .felt {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 20%, rgba(255, 246, 196, 0.07), rgba(255, 246, 196, 0) 72%) padding-box,
+    radial-gradient(ellipse 80% 80% at 50% 48%, rgba(0, 0, 0, 0) 54%, rgba(0, 0, 0, 0.5) 100%) padding-box,
+    var(--felt-fibers) 0 0 / 128px 128px repeat padding-box,
+    radial-gradient(ellipse at 50% 30%, #0d5a3c, #09432d 58%, #04261b) padding-box,
+    var(--felt-fibers) 0 0 / 128px 128px repeat border-box,
+    linear-gradient(160deg, #94502f, #54261a 28%, #2f150d 58%, #74381f) border-box;
+  background-blend-mode: normal, normal, overlay, normal, soft-light, normal;
+  box-shadow:
+    inset 0 0 0 2px rgba(10, 4, 2, 0.7),
+    inset 0 0 0 3px rgba(255, 214, 120, 0.5),
+    inset 0 16px 28px rgba(0, 0, 0, 0.42),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.26),
+    0 0 0 1px rgba(26, 11, 5, 0.9),
+    0 24px 34px -16px rgba(30, 10, 40, 0.5);
+  outline: 2px dashed rgba(255, 226, 160, 0.46);
+  outline-offset: -6px;
+}
+
+/* ---- The card games that draw their cards on a purple slab: the slab becomes the same felt, in the same rail ---- */
+html body .hl-row:not(.felt .hl-row) {
+  background:
+    radial-gradient(ellipse 70% 120% at 50% 0%, rgba(255, 246, 196, 0.07), rgba(255, 246, 196, 0) 72%),
+    radial-gradient(ellipse 90% 100% at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.46) 100%),
+    var(--felt-fibers) 0 0 / 128px 128px repeat,
+    radial-gradient(ellipse at 50% 30%, #0d5a3c, #09432d 58%, #04261b) !important;
+  background-blend-mode: normal, normal, overlay, normal;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 2px rgba(10, 4, 2, 0.7),
+    inset 0 0 0 3px rgba(255, 214, 120, 0.5),
+    inset 0 12px 22px rgba(0, 0, 0, 0.42),
+    0 0 0 2px #2f150d,
+    0 0 0 3px rgba(255, 214, 120, 0.5),
+    0 0 0 8px #5a2a1a,
+    0 0 0 9px #1a0b05,
+    0 20px 30px -12px rgba(30, 10, 40, 0.5);
+}
+
+/* The spot a card lands on: a shallow dish pressed into the felt instead of a second green picture */
+html body .hl-slot:not(.felt .hl-slot) {
+  background: radial-gradient(ellipse at 50% 38%, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.34)) !important;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 236, 170, 0.18);
+}
+
+/* A phone held sideways has almost no height: the rows sit 2 px from their neighbors, so the rail's outer rings would run behind the text below */
+@media (orientation: landscape) and (max-height: 430px) {
+  html body .hl-row:not(.felt .hl-row) {
+    box-shadow:
+      inset 0 0 0 2px rgba(10, 4, 2, 0.7),
+      inset 0 0 0 3px rgba(255, 214, 120, 0.5),
+      inset 0 8px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ---- Craps' printed pass line (2026-12-14). The felt was two dice and a sentence on an empty cloth. The shared label slot (`.felt::before`, which css/craps.css
+   switches off because it says "BLACKJACK PAYS 3 TO 2") prints the game's one bet along the TOP edge: the bottom edge is where the roll log lands after a
+   throw (it sat on the legend in the first version, at 320 and 390 px). It says only what holds on the base game and the Boost alike (a 7 or 11 on the
+   come-out wins), and it is painted behind the dice, the status line and the log (the felt is a stacking context and the label has z-index -1), so a
+   tumbling die never has ink over it. Decoration: CSS content, no pointer events. ---- */
+html body .craps-felt { isolation: isolate; }
+html body .craps-felt::before {
+  content: 'PASS LINE · 7 OR 11 WINS';
+  z-index: -1;
+  top: 4px; /* on the back wall below: the wall is 22 px tall and the label is about 14 px */
+  bottom: auto;
+  color: #ffe28a;
+  letter-spacing: 0.3em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+/* ---- Three Card Poker's printed rule (2026-12-15). Of the four felts that printed nothing, this is the only one with room: measured at 320, 390 and 1280 px, its
+   felt has 39 to 51 px free below the status line (Baccarat 8 to 18, Dragon Tiger and Sic Bo 18; their tops carry the PLAYER, DRAGON or dice). The shared label slot
+   prints along the bottom edge, 6 px up, which leaves 10 px or more clear of the status line at every width. It says only what holds on the base game and the Boost
+   alike (both notes: "The dealer needs Queen high or better"), is painted behind the contents (z-index -1 in the felt's own stacking context) and is decoration. ---- */
+html body .tcp-felt { isolation: isolate; }
+html body .tcp-felt::before {
+  content: 'DEALER NEEDS QUEEN HIGH';
+  z-index: -1;
+  bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(255, 226, 138, 0.62);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+/* After a deal the game writes its suggestion ("Suggested: play, Queen-6-4 or better") in the felt's last line, 12 px above the bottom edge, where the legend sits: the legend steps
+   aside while that line has text (found by tools/playtest/stage-skin.cjs after a deal: they overlapped by 10 px at 390 px). A browser without :has() prints no legend at all. */
+html body .tcp-felt:has(.tcp-hint:not(:empty))::before { content: none; }
+@supports not selector(:has(a)) { html body .tcp-felt::before { content: none; } }
+/* ---- Craps' back wall (2026-12-15). A real table has pyramid rubber on the far wall, where the dice are thrown; the felt had a bare edge. One 44 by 22 px
+   tile rendered in Blender (tools/assets/craps-wall.py, assets/craps/wall.webp, 1.2 KB, seamless: the scene is built wider than the tile) repeats along the top
+   of the felt, centered so both ends match, under the rail (the rail is the felt's 10 px border, so the wall starts at the padding box and follows its 22 px
+   inner corners). It is painted behind the contents and the label (z-index -2, the label is -1), with a soft shadow falling on the cloth. The label is now
+   gold on the rubber. The felt's size, padding and the dice's place are unchanged: the dice start 32 px down and the wall ends 32 px down (10 px of rail
+   plus 22 px). Only Craps and Craps Boost have a `.craps-felt`, so no other game draws it. ---- */
+html body .craps-felt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22px;
+  z-index: -2;
+  pointer-events: none;
+  border-radius: 22px 22px 0 0;
+  background: url('../assets/craps/wall.webp') 50% 0 / 44px 22px repeat-x;
+  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+}

@@ -4,6 +4,8 @@
 //   setTrack('lobby' | 'gem' | 'vault' | 'lounge' | 'arcade' | null)   sfx(name, arg)   getLevel()
 //   soundOn() / setSoundOn(on): the one switch the top bar and the M key use
 
+import { installExtra, remapSfx, worldTrack } from './audio-extra.js';
+
 const KEY = 'freeplay.audio';
 const SETTINGS_VERSION = 2; // version 1 stored "off" by default; version 2 is on by default
 const DEFAULTS = { v: SETTINGS_VERSION, music: true, fx: true, vol: 0.7 };
@@ -123,11 +125,18 @@ function ensure() {
 // ---------------------------------------------------------------------------------------------
 function adsr(param, t, peak, a, d, s, hold, r) {
   const sus = Math.max(0.0001, peak * s);
-  const end = t + Math.max(a + d, hold);
+  // The decay's end is worked out once and the hold's end taken from it. They used to be two sums, t + Math.max(a + d, hold) and
+  // t + a + d, which are the same moment when the decay outlasts the hold but can differ by one rounding step. For some start times
+  // the hold's end then came first, the browser set the level there, and the decay had nothing left to do: the note stayed at its
+  // peak until then and was cut off, instead of fading. It depended on how long the audio had been running: every marimba note
+  // (a 0.002, d 0.3) from 8 to 16 seconds and from 128 to 256 seconds in, every bell (d 1.1) from 32 to 64 and from 256 to 512
+  // (found by tools/playtest/gumdropfalls-sounds.cjs, 2026-12-13).
+  const decayEnd = t + a + d;
+  const end = Math.max(decayEnd, t + hold);
   param.cancelScheduledValues(t);
   param.setValueAtTime(0.0001, t);
   param.linearRampToValueAtTime(peak, t + a);
-  param.exponentialRampToValueAtTime(sus, t + a + d);
+  param.exponentialRampToValueAtTime(sus, decayEnd);
   param.setValueAtTime(sus, end);
   param.exponentialRampToValueAtTime(0.0001, end + r);
   return end + r;
@@ -155,6 +164,7 @@ function tone(t, dur, bus, o) {
   if (slide) osc.frequency.exponentialRampToValueAtTime(slide, t + Math.max(0.02, dur));
   osc.detune.value = detune;
   const g = ctx.createGain();
+  g.gain.value = 0; // silent until the envelope starts: a gain is 1 until its first scheduled value, and the source can start a sample before it
   const stop = adsr(g.gain, t, gain, a, d, s, dur, r);
   if (lp) {
     const fl = ctx.createBiquadFilter();
@@ -178,6 +188,10 @@ function noise(t, dur, bus, { type = 'highpass', freq = 6000, q = 0.7, gain = 0.
   fl.frequency.setValueAtTime(freq, t);
   if (sweep) fl.frequency.exponentialRampToValueAtTime(sweep, t + dur);
   const g = ctx.createGain();
+  // silent until the envelope starts. A gain is 1 until its first scheduled value, and the noise could start a sample before it:
+  // one sample at full level, a tick up to three times the effect's own peak, on about one play in three
+  // (found by tools/playtest/gumdropfalls-sounds.cjs, 2026-12-13)
+  g.gain.value = 0;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.linearRampToValueAtTime(gain, t + a);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -241,6 +255,7 @@ const INST = {
     mg.gain.exponentialRampToValueAtTime(f * 0.25, t + 0.4);
     mod.connect(mg).connect(car.frequency);
     const g = ctx.createGain();
+    g.gain.value = 0; // silent until the envelope starts (see noise, below)
     const stop = adsr(g.gain, t, 0.2 * v, 0.004, 0.6, 0.22, dur, 0.4);
     car.connect(g);
     route(g, bus, 0.28, 0.1);
@@ -380,7 +395,7 @@ const TRACKS = {
   // a bouncy dice-and-coins tune: C major, marimba lead, plucked comping
   tumble: {
     title: 'Dice Hall',
-    gain: 0.75, // a full-loop mean reads about 0.37 at full gain, above the other loops (0.25 to 0.31)
+    gain: 0.95, // 0.75 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.189 to 0.195, on the guard's lower limit of 0.2; it now reads 0.238 and 0.249
     bpm: 112,
     swing: 0.14,
     bars: 8,
@@ -418,7 +433,7 @@ const TRACKS = {
   // a brisk loop for the rolls of two, three and six dice: D major, 120 bpm, vibes over a driving beat
   rally: {
     title: 'Dice Rally',
-    gain: 0.42, // a fresh page reads about 0.36 at 0.6 (Dice Hall reads about 0.26 there)
+    gain: 0.56, // 0.42 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.18 to 0.186, on the guard's lower limit of 0.2; it now reads 0.242 and 0.243
     bpm: 120,
     swing: 0.1,
     bars: 8,
@@ -643,7 +658,7 @@ const TRACKS = {
   // a ticking carousel loop for the wheel: F major, 100 bpm, a marimba lead over a plucked tick
   wheelspin: {
     title: 'Wheel Spin',
-    gain: 1.9, // a full-loop mean reads about 0.36 at 2.5, so this brings it to about 0.27
+    gain: 2.7, // 1.9 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.18 to 0.194, under the guard's lower limit of 0.2; 2.45 read 0.211 and 0.224, and this reads 0.23
     bpm: 100,
     swing: 0.08,
     bars: 8,
@@ -1154,6 +1169,7 @@ const TRACKS = {
   // Gem Rush's lounge tune (art lane, 2026-11-23): slow D-minor sevenths with a soft pad, a bell lead and a brushed rim
   gemvelvet: {
     title: 'Velvet Crown',
+    gain: 1.18, // 1 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.2 to 0.211, on the guard's lower limit of 0.2; it now reads 0.236 and 0.241
     bpm: 84,
     swing: 0.12,
     bars: 8,
@@ -1442,6 +1458,86 @@ const TRACKS = {
       if (s === 10 && bar % 4 === 1) INST.bell(t, chord.notes[1] + 12, 0.3, 0.35, inst.pump);
     },
   },
+
+  // Gumdrop Falls (art lane, 2026-12-13, the owner's cascade slot): a bouncy music-box tune in F major, marimba over off-beat chords
+  candy: {
+    title: 'Gumdrop Falls',
+    gain: 0.7, // 0.57 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.19 to 0.196, on the guard's lower limit of 0.2; it now reads 0.234 and 0.24
+    bpm: 118,
+    swing: 0.14,
+    bars: 8,
+    chords: [
+      { root: 41, third: 4, notes: [60, 65, 69, 72] },
+      { root: 36, third: 4, notes: [60, 64, 67, 72] },
+      { root: 38, third: 3, notes: [62, 65, 69, 74] },
+      { root: 46, third: 4, notes: [62, 65, 70, 74] },
+      { root: 41, third: 4, notes: [60, 65, 69, 72] },
+      { root: 43, third: 3, notes: [62, 67, 70, 74] },
+      { root: 36, third: 4, notes: [60, 64, 67, 72] },
+      [{ root: 36, third: 4, notes: [60, 64, 67, 72] }, { root: 36, third: 4, notes: [58, 64, 67, 72] }],
+    ],
+    drums: { kick: 'x.....x.x.......', clap: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', shaker: '.g.g.g.g.g.g.g.g', rim: '..g.......g..g..' },
+    bass: (c, nc, s) => ({ 0: [c.root, 2], 3: [c.root + 12, 1], 6: [c.root + 7, 2], 8: [c.root, 2], 11: [c.root + 12, 1], 14: [nc.root + 12, 1] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'epiano', pat: '..x...x...x...x.', vel: 0.34 },
+    pad: false,
+    arp: (c, s) => (s % 4 === 1 ? c.notes[(s >> 2) % 4] + 12 : null),
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'A5 . C6 . A5 . F5 . G5 . A5 . C6 - . .',
+      'G5 . E5 . C5 . E5 . G5 - - . E5 . D5 .',
+      'F5 . A5 . D6 . A5 . F5 . A5 . D6 - . .',
+      'D6 . Bb5 . F5 . Bb5 . D6 - - . C6 . Bb5 .',
+      'A5 . C6 . F6 . C6 . A5 . C6 . F6 - . .',
+      'G5 . Bb5 . D6 . Bb5 . G5 . A5 . Bb5 - . .',
+      'C6 . . G5 . . E5 . G5 . . C6 . . E6 .',
+      'D6 . C6 . Bb5 . G5 . E5 - - . . . . .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s === 0 && bar % 2 === 0) INST.bell(t, chord.notes[3] + 12, 0.4, 0.4, inst.pump);
+      if (loop % 2 === 1 && s === 10) INST.bell(t, chord.notes[1] + 24, 0.3, 0.3, inst.pump);
+    },
+  },
+
+  // Gumdrop Falls' free spins: the same tune a tone up (G major) and faster, four on the floor with brass stabs
+  candyfree: {
+    title: 'Sugar Rush',
+    gain: 0.75, // 0.63 until 2026-12-13: once notes kept their fade (see adsr) tools/playtest/tracks.cjs read this loop at 0.193 to 0.209, on the guard's lower limit of 0.2; it now reads 0.232 and 0.236
+    bpm: 134,
+    swing: 0.1,
+    bars: 8,
+    pump: 0.8,
+    chords: [
+      { root: 43, third: 4, notes: [62, 67, 71, 74] },
+      { root: 38, third: 4, notes: [62, 66, 69, 74] },
+      { root: 40, third: 3, notes: [64, 67, 71, 76] },
+      { root: 36, third: 4, notes: [64, 67, 72, 76] },
+      { root: 43, third: 4, notes: [62, 67, 71, 74] },
+      { root: 45, third: 3, notes: [64, 69, 72, 76] },
+      { root: 38, third: 4, notes: [62, 66, 69, 74] },
+      [{ root: 38, third: 4, notes: [62, 66, 69, 74] }, { root: 38, third: 4, notes: [60, 66, 69, 74] }],
+    ],
+    drums: { kick: 'x...x...x...x...', clap: '....X.......X...', hat: '..x...x...x...x.', ohat: '..............o.', shaker: 'gggggggggggggggg' },
+    bass: (c, nc, s) => ({ 0: [c.root, 1], 2: [c.root + 12, 1], 4: [c.root, 1], 6: [c.root + 12, 1], 8: [c.root, 1], 10: [c.root + 12, 1], 12: [c.root + 7, 1], 14: [nc.root + 12, 1] })[s],
+    bassInst: 'bass',
+    comp: { inst: 'brass', pat: 'X.....x...x.....', vel: 0.5, up: 12 },
+    pad: false,
+    arp: (c, s) => (s % 2 === 1 ? c.notes[(s >> 1) % 4] + 12 : null),
+    leadInst: 'marimba',
+    melody: parseMelody([
+      'B5 . D6 . B5 . G5 . A5 . B5 . D6 - . .',
+      'A5 . F#5 . D5 . F#5 . A5 - - . F#5 . E5 .',
+      'G5 . B5 . E6 . B5 . G5 . B5 . E6 - . .',
+      'E6 . C6 . G5 . C6 . E6 - - . D6 . C6 .',
+      'B5 . D6 . G6 . D6 . B5 . D6 . G6 - . .',
+      'A5 . C6 . E6 . C6 . A5 . B5 . C6 - . .',
+      'D6 . . A5 . . F#5 . A5 . . D6 . . F#6 .',
+      'E6 . D6 . C6 . A5 . F#5 - - . . . . .',
+    ]),
+    extra(inst, t, s, bar, loop, chord) {
+      if (s % 8 === 0) INST.bell(t, chord.notes[3] + 12, 0.3, 0.4, inst.pump);
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -1471,6 +1567,8 @@ const FAMILIES = [
 // Gem Rush plays one of these tunes, picked at random each time the game opens (art lane, 2026-11-23)
 const GEM_RUSH_TUNES = ['gem', 'gemcrown', 'gemjackpot', 'gemstomp', 'gemvelvet'];
 export function trackFor(id, track) {
+  const world = worldTrack(id); // the nine small slots each play their own world's loop
+  if (world) return world;
   if (id === 'slots') return GEM_RUSH_TUNES[Math.floor(Math.random() * GEM_RUSH_TUNES.length)];
   if (track !== 'lounge') return track;
   for (const [re, name] of FAMILIES) if (re.test(id)) return name;
@@ -1767,10 +1865,128 @@ const SFX = {
   cashout(t) {
     [72, 76, 79, 84].forEach((m, i) => INST.bell(t + i * 0.06, m, 0.35, 0.7, fxBus));
   },
+  // ---- Gumdrop Falls (art lane, 2026-12-13, the owner's cascade slot): a candy set, all synthesized, timed to the grid's motion ----
+  // the old symbols drop out through the floor: a soft falling rush
+  gfwhoosh(t) {
+    noise(t, 0.42, fxBus, { type: 'bandpass', freq: 2600, sweep: 420, q: 0.8, gain: 0.2, a: 0.06 });
+    tone(t, 0.36, fxBus, { f: 520, slide: 170, gain: 0.09, a: 0.03, d: 0.3, s: 0.001, r: 0.05 });
+  },
+  // a column lands: a plop over a soft thud, a step higher for each column to the right (col = 0..5)
+  gfdrop(t, col = 0) {
+    const c = Math.max(0, Math.min(5, col | 0));
+    tone(t, 0.07, fxBus, { f: 250 + c * 24, slide: 520 + c * 46, gain: 0.13, a: 0.002, d: 0.06, s: 0.001, r: 0.03 });
+    tone(t, 0.09, fxBus, { f: 150, slide: 70, gain: 0.2, a: 0.001, d: 0.07, s: 0.001, r: 0.04 });
+    noise(t, 0.025, fxBus, { type: 'bandpass', freq: 1500 + c * 160, q: 1.2, gain: 0.05 });
+  },
+  // a lollipop lands: a bright chime, a note higher for each one in view (n = 0..5)
+  gflolly(t, n = 0) {
+    const m = [79, 83, 86, 91, 95, 98][Math.max(0, Math.min(5, n | 0))];
+    INST.bell(t, m, 0.4, 0.75, fxBus);
+    tone(t, 0.12, fxBus, { f: mtof(m + 12), gain: 0.06, d: 0.1, s: 0.001, r: 0.1, rev: 0.3 });
+    noise(t, 0.12, fxBus, { freq: 8000, gain: 0.05, rev: 0.2 });
+  },
+  // a candy bomb lands: a rubbery bounce with a fizz
+  gfbombland(t) {
+    tone(t, 0.16, fxBus, { type: 'triangle', f: 196, slide: 392, gain: 0.2, a: 0.003, d: 0.12, s: 0.001, r: 0.06, rev: 0.15 });
+    tone(t + 0.09, 0.12, fxBus, { type: 'triangle', f: 392, slide: 294, gain: 0.12, d: 0.1, s: 0.001, r: 0.05 });
+    noise(t, 0.3, fxBus, { type: 'bandpass', freq: 5200, sweep: 8200, q: 2, gain: 0.05, a: 0.02 });
+  },
+  // a cascade pays: a marimba run that starts a tone higher on each cascade of the spin (n = 0, 1, 2 ...)
+  gfwin(t, n = 0) {
+    const base = 72 + 2 * Math.max(0, Math.min(7, n | 0));
+    [0, 4, 7, 12, 16].forEach((k, i) => INST.marimba(t + i * 0.07, base + k, 0.2, 0.75, fxBus));
+    tone(t + 0.36, 0.25, fxBus, { f: mtof(base + 24), gain: 0.06, d: 0.2, s: 0.001, r: 0.2, rev: 0.4 });
+  },
+  // the winners burst: a handful of bubble pops and a puff of sugar
+  gfpop(t, n = 0) {
+    const up = Math.max(0, Math.min(7, n | 0)) * 40;
+    for (let i = 0; i < 6; i++) {
+      const at = t + i * 0.024 + Math.random() * 0.012;
+      tone(at, 0.05, fxBus, { f: 380 + i * 95 + up, slide: 1250 + i * 170 + up * 2, gain: 0.17, a: 0.001, d: 0.04, s: 0.001, r: 0.02 });
+    }
+    noise(t, 0.16, fxBus, { freq: 5200, gain: 0.09, rev: 0.2 });
+  },
+  // a bomb goes off: a thump, a fizz that opens up, and a bell that is higher for a bigger multiplier (level = 0..6)
+  gfbomb(t, level = 0) {
+    const lv = Math.max(0, Math.min(6, level | 0));
+    DRUM.kick(t, 0.85, fxBus);
+    noise(t, 0.4, fxBus, { type: 'bandpass', freq: 700, sweep: 6500, q: 0.7, gain: 0.2, rev: 0.25 });
+    INST.bell(t + 0.03, 76 + lv * 2, 0.4, 0.8, fxBus);
+    tone(t, 0.22, fxBus, { type: 'sawtooth', f: 180, slide: 720 + lv * 120, gain: 0.07, a: 0.01, d: 0.18, s: 0.001, r: 0.05, lp: 2400 });
+  },
+  // the multiplier flies to the win bar: a quick rising swish
+  gffly(t) {
+    noise(t, 0.32, fxBus, { type: 'bandpass', freq: 900, sweep: 5600, q: 1.4, gain: 0.22, a: 0.04 });
+    tone(t, 0.3, fxBus, { f: 480, slide: 1560, gain: 0.13, a: 0.02, d: 0.25, s: 0.001, r: 0.04 });
+  },
+  // the multiplier lands on the bar (final = 0), then the win is multiplied (final = 1): a ding, then a stab with bells
+  gfmult(t, final = 0) {
+    if (!final) {
+      INST.bell(t, 88, 0.3, 0.7, fxBus);
+      tone(t, 0.06, fxBus, { type: 'triangle', f: 1320, gain: 0.08, d: 0.05, s: 0.001, r: 0.03 });
+      return;
+    }
+    [65, 69, 72, 77].forEach((m) => INST.brass(t, m, 0.32, 0.8, fxBus));
+    [89, 93, 96].forEach((m, i) => INST.bell(t + i * 0.05, m, 0.4, 0.75, fxBus));
+    DRUM.kick(t, 0.7, fxBus);
+    noise(t, 0.5, fxBus, { freq: 6000, gain: 0.1, rev: 0.3 });
+  },
+  // four or more lollipops pay: a quick run of bells
+  gfscatter(t) {
+    [79, 83, 86, 91, 95].forEach((m, i) => INST.bell(t + i * 0.075, m, 0.35, 0.75, fxBus));
+  },
+  // the free spins start: a riser into a fanfare in F
+  gftrigger(t) {
+    noise(t, 0.9, fxBus, { type: 'bandpass', freq: 500, sweep: 6000, q: 1.2, gain: 0.16, a: 0.5, rev: 0.3 });
+    [65, 69, 72, 77, 81].forEach((m, i) => {
+      INST.brass(t + 0.85 + i * 0.11, m, 0.24, 0.85, fxBus);
+      INST.bell(t + 0.85 + i * 0.11, m + 12, 0.3, 0.6, fxBus);
+    });
+    [65, 69, 72, 77].forEach((m) => INST.brass(t + 1.45, m + 12, 1.1, 0.95, fxBus));
+    INST.bell(t + 1.45, 101, 1.0, 0.8, fxBus);
+    DRUM.crash(t + 1.45, 0.6, fxBus);
+    DRUM.kick(t + 1.45, 0.9, fxBus);
+  },
+  // five more free spins: a short happy run
+  gfretrigger(t) {
+    [72, 76, 79, 84, 88].forEach((m, i) => INST.marimba(t + i * 0.06, m, 0.2, 0.8, fxBus));
+    INST.bell(t + 0.32, 96, 0.5, 0.8, fxBus);
+    [72, 76, 79].forEach((m) => INST.brass(t + 0.32, m, 0.4, 0.6, fxBus));
+  },
+  // the win screen: a fanfare and a shower of coins, longer for a bigger win (tier = 0..3)
+  gfbig(t, tier = 0) {
+    const k = Math.max(0, Math.min(3, tier | 0));
+    [65, 69, 72, 77].forEach((m, i) => {
+      INST.brass(t + i * 0.09, m, 0.26, 0.9, fxBus);
+      INST.bell(t + i * 0.09, m + 12, 0.3, 0.6, fxBus);
+    });
+    [65, 69, 72, 77].forEach((m) => INST.brass(t + 0.42, m + 12, 0.9, 0.95, fxBus));
+    DRUM.crash(t + 0.42, 0.6, fxBus);
+    for (let r = 0; r <= k; r++) SFX.coins(t + 0.5 + r * 1.1, 60 + k * 16);
+  },
+  // one of the three stars pops in (i = 0, 1, 2)
+  gfstar(t, i = 0) {
+    const m = [84, 88, 91][Math.max(0, Math.min(2, i | 0))];
+    INST.bell(t, m, 0.4, 0.85, fxBus);
+    tone(t, 0.05, fxBus, { f: mtof(m - 12), slide: mtof(m), gain: 0.1, a: 0.001, d: 0.04, s: 0.001, r: 0.02 });
+    noise(t, 0.1, fxBus, { freq: 7000, gain: 0.05 });
+  },
+  // the free spins are over: a closing cadence (B flat, C, F)
+  gftotal(t) {
+    [[58, 62, 65, 70], [60, 64, 67, 72], [65, 69, 72, 77]].forEach((chord, i) => chord.forEach((m) => INST.brass(t + i * 0.28, m + (i === 2 ? 12 : 0), i === 2 ? 1.1 : 0.24, 0.85, fxBus)));
+    INST.bell(t + 0.56, 101, 1.0, 0.8, fxBus);
+    DRUM.crash(t + 0.56, 0.55, fxBus);
+  },
 };
+
+// the second sound bank (js/audio-extra.js, art lane, 2026-12-14): more instruments and drums, the slot worlds' and mode loops, and many more effects;
+// it adds to the tables above and to FAMILIES, and remaps a sound by the screen it plays on (a chip, a die, a reel stop each sound like their game)
+installExtra({ TRACKS, SFX, INST, DRUM, FAMILIES, tone, noise, parseMelody, midi, mtof, PENTA, fxBus: () => fxBus, musicBus: () => musicBus, ctx: () => ctx });
 
 /** The track definitions, for the checks in tools/ (the melodies must have 16 steps a bar). */
 export const TRACK_DEFS = TRACKS;
+/** Every effect's name (the checks in tools/ fire each one). */
+export const sfxNames = () => Object.keys(SFX);
 
 // listeners see every sfx call, with the sound on or off, so js/fx.js can light the screen for a result too
 const sfxListeners = new Set();
@@ -1790,7 +2006,7 @@ export function sfx(name, arg) {
   }
   if (!state.fx || !ctx || ctx.state !== 'running') return;
   try {
-    SFX[name]?.(ctx.currentTime + 0.01, arg);
+    SFX[remapSfx(name, SFX)]?.(ctx.currentTime + 0.01, arg);
   } catch (e) {
     console.warn('sfx failed', name, e);
   }
@@ -1869,13 +2085,29 @@ export function setVolume(v) {
   notify();
 }
 /** The track that should play on the current screen (starts it right away if music is on). */
+let baseTrack = null; // the loop the screen asked for; a mode (setMode) plays over it
+let modeNow = null;
 export function setTrack(name) {
+  baseTrack = name;
+  modeNow = null; // a new screen, or a game's own track change, ends any mode
   wanted = name;
   if (state.music && ctx && ctx.state === 'running') {
     if (name) startTrack(name);
     else stopMusic();
   }
 }
+/** A mode (jackpot, hot streak, high stakes ...) plays its own loop over the screen's; setMode(null), setTrack (a new screen) or a game's own setTrack ends it. */
+export function setMode(name) {
+  const next = name && TRACKS[name] ? name : null;
+  if (next === modeNow) return;
+  modeNow = next;
+  wanted = next || baseTrack;
+  if (state.music && ctx && ctx.state === 'running') {
+    if (wanted) startTrack(wanted);
+    else stopMusic();
+  }
+}
+export const getMode = () => modeNow;
 /** Lower everything while a dialog (reality check, break, limit) is on screen. */
 // the music (not the sound effects) drops to 30% for a moment, so a big-win fanfare reads over it; then it comes back
 const MUSIC_LEVEL = 0.72;

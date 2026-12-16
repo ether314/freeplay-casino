@@ -155,6 +155,7 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
     // UI-V8-1 (cross-lane change for the games lane): the multiplier is written every frame while it climbs. aria-busy holds those back; settle() releases them, so the result is read once.
     multEl.setAttribute('aria-busy', 'true');
     sfx('click');
+    sfx('rocket', 1800); // a short rising whoosh as the rocket leaves (art lane, 2026-12-14)
     paintButtons();
     tick();
   }

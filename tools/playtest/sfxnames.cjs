@@ -15,6 +15,12 @@ if (start < 0 || end < 0) {
   process.exit(2);
 }
 const table = new Set([...audio.slice(start, end).matchAll(/^  ([a-zA-Z_]+)\(/gm)].map((m) => m[1]));
+// the second bank (js/audio-extra.js): its own table, and the slot worlds' w_<world>_<spin|stop|win|lose> sounds
+const extra = fs.readFileSync(path.join(JS, 'audio-extra.js'), 'utf8');
+const xs = extra.indexOf('const SFX_EXTRA = {');
+const xe = extra.indexOf('\n};', xs);
+for (const m of extra.slice(xs, xe).matchAll(/^  ([a-zA-Z0-9_]+)\(/gm)) table.add(m[1]);
+for (const m of extra.matchAll(/^  (vegas|neon|royal|saloon|cosmos|deepsea|emerald|blossom|forge): \{$/gm)) for (const k of ['spin', 'stop', 'win', 'lose']) table.add(`w_${m[1]}_${k}`);
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
