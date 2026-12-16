@@ -55204,4 +55204,56 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Overlap at 360 by 740 on keno, dice and slots: `node tools/ui/overlap-check.cjs --width 360 --height 740 --ids keno,dice,slots`. Check: exit 0.
 4. Clipped text at 360 by 740: `node tools/ui/clip-scan.cjs --width 360 --height 740`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1935 queued. Start item 1 at the next run.
+## Set 1935 results (2026-12-16)
+- Item 1 (DECISION, the set 1876 scroll case; no change): `fold-check --width 360 --height 740` over 486 routes: 193 action buttons below the 740 px fold, 101 stages measured, 0 gaps outside the band. A 360 by 740 phone is shorter than the 844 px phone the rules are checked at; each button is reached by scrolling, and the 390 by 844 check (set 1902 and 1918) has 0 folds. Recorded as the scroll case, as set 1876 decided.
+- Item 2 (CLEAN): `tap-size --width 360 --height 740 --ids keno,dice,slots`: 109 pointer targets, 0 under 44 px.
+- Item 3 (CLEAN): `overlap-check --width 360 --height 740 --ids keno,dice,slots`: 127 controls, 0 overlapping pairs.
+- Item 4 (CLEAN): `clip-scan --width 360 --height 740`: 0 clipped across 487 routes.
+- Item 5: nothing to ship.
+
+## Set 1936: the lobby and game screens' names in the browser tab and history (written 2026-12-16)
+1. Tab titles of every route: `node tools/ui/title-check.cjs`. Check: exit 0 (set 1915 ran it: 477 routes, 0 mismatches; repeat after the latest merges).
+2. The history: going Back from a game returns to the lobby with its title restored: a probe at 390 by 844 that opens a game, goes back, and reads `document.title`. Check: the title is "Freeplay" or the lobby's title.
+3. Every game route's first heading matches its tab title's game name: `node tools/ui/name-check.cjs`. Check: exit 0.
+4. The lobby's skip link moves focus to the games list: a probe at 390 that presses Enter on the skip link and reads `document.activeElement`'s section. Check: focus is inside the lobby's games region.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1936 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `title-check`: 485 game routes, 485 titles naming the game, 0 mismatches.
+- Item 2 (CLEAN): a game opened from the lobby (tile 21) and Back: the title is "Six Again Boost · Freeplay" in the game, and "Freeplay" back on the lobby.
+- Item 3 (CLEAN): `name-check`: exit 0.
+- Item 4 (CLEAN): the skip link's Enter moves focus to a `.tile` inside the group named "Games".
+- Item 5: nothing to ship.
+
+## Set 1937: the game headers and returns on the phone widths (written 2026-12-16)
+1. Header return text against the notes on every route: `node tools/ui/return-text.cjs`. Check: exit 0, 0 mismatches (the header return, not the Paytable).
+2. The arcade stat rows at 390 by 844: `node tools/ui/arcade-hud.cjs --widths 390`. Check: exit 0 (repeat after the latest merges).
+3. Small text across the lobby and two game screens at 390: `node tools/ui/small-text.cjs --below 11`, the list read for the lobby and the dice and slots routes only. Check: the lobby and the two routes are not named.
+4. Landscape check at 667 by 375 on the arcade and the dice screens: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids arcade,dice`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1937 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `return-text` over all routes: 488 routes, 457 with a header return, 475 body returns checked, 0 mismatches.
+- Item 2 (CLEAN): `arcade-hud --widths 390`: no overflow and no "null" text on 9 arcade routes.
+- Item 3 (CLEAN): `small-text --below 11`: the lobby, dice and slots are not named. The routes with the most small text are plinko and plinkoboost (17 each), frogpond, bracketpick, dartaim: the games lane's routes; recorded, not changed by the ui lane.
+- Item 4 (CLEAN): `landscape-check --viewports 667x375 --ids arcade,dice`: 2 screens, sideways 0, Close out of reach 0.
+- Item 5: nothing to ship.
+
+## Set 1938: the lobby's copy and the blurbs at phone widths (written 2026-12-16)
+1. The lobby's blurbs contain no "undefined", "null" or "NaN" on any tile: a probe over all tiles at 390 by 844. Check: 0 tiles.
+2. The tile names contain no double spaces or leading or trailing spaces: a probe. Check: 0 tiles.
+3. The lobby's count line ("473 games") matches the number of tiles: a probe that reads the hero's count against `a.tile` count. Check: equal, or the difference is recorded with its cause.
+4. Every tile's badge text is one of the known badges (NEW, HOLD & WIN, POPULAR, 3D, MINI, PLAY, FREE PLAY and the others in js/lobby.js BADGE): a probe. Check: 0 unknown badge texts.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1938 results (2026-12-16, all clean)
+- Item 1 (CLEAN): 485 tiles at 390: 0 blurbs containing "undefined", "null" or "NaN".
+- Item 2 (CLEAN): 0 tile titles with double spaces or leading or trailing spaces.
+- Item 3 (CLEAN): the hero reads "485 games, free tokens every day, and nothing to buy." and the lobby has 485 tiles: equal.
+- Item 4 (CLEAN, with a note): the badge texts in use are NEW 211, BOOSTED 229, FREE PLAY 18, PLAY 13, SIN 7, CLASSIC 3, and one each of POPULAR, 3D, HOLD & WIN and HD. These come from each game's data, so there is no fixed list to check against. The NEW count (211 of 485, 43%) is the finding logged for the games lane in set 1921 (docs/lanes/cross-lane.md); it is unchanged.
+- Item 5: nothing to ship.
+
+## Set 1939: the lobby's pick and recent states at 320 and 390 (written 2026-12-16)
+1. The pick pill with "claimed" text fits its tile at 320 by 568: `node tools/ui/tile-parts.cjs --seed-best --width 320 --height 568` with a claimed pick seeded in `freeplay.v1` (a probe sets the claimed state, then the tool reads it). Check: 0 overlapping pairs.
+2. The recent chips at 390 by 844 with four seeded games wrap without overlap: `node tools/ui/overlap-check.cjs --ids lobby --seed-recent --width 390 --height 844`. Check: exit 0.
+3. The best pill's text at 320 by 568 fits its tile: a probe of `.tile-best` widths against their tile. Check: 0 pills wider than their tile.
+4. The filter chips' tap targets at 320 by 568: `node tools/ui/tap-size.cjs --width 320 --height 568 --ids lobby`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1939 queued. Start item 1 at the next run.

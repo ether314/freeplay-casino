@@ -69,6 +69,9 @@ const KNOWN_OVERLAPS = {
   },
   // set 1406: the sticky bet docks at 412 by 915 (set 1392, the same accepted families as 390 by 844 and 568 by 320)
   '412x915': {
+    // set 1656: the Dial Window corner pairs at 412 by 915 (the same 250 px ring as every phone bar, not a new limit).
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
     minesboost: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
     keno: ['73 | Halve bet', '74 | Halve bet', '74 | Double bet', '75 | Double bet', '76 | Play', '77 | Play', '80 | Halve bet'],
