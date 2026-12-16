@@ -9,6 +9,10 @@ Press Your Win and Press Your Win Boost: flip for a win, then take it or press i
 ## Games lane: new game Next Card and Next Card Boost
 
 Next Card and Next Card Boost: call the next card of a four-rank deck higher, lower or the same after seeing the first; every call at every first card returns exactly 96% (Boost 102%).
+## UI lane: Mines' buttons clear the bet dock on a short phone
+
+On a 320 by 640 phone, Mines and Mines Boost now zoom to 62%, so the bet dock no longer covers the Add buttons of the cell grid. Their Start and Clear buttons stay on screen.
+
 ## UI lane: the no-script message has the phone gutter
 
 With JavaScript off, the lobby's "Freeplay needs JavaScript to run." sat flush against the left edge at phone widths. It now has a 16 px gutter and the game font.
