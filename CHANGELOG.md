@@ -1,3 +1,7 @@
+## Games lane: new game Bucket Pick and Bucket Pick Boost
+
+- Choose which of five buckets a ball will fall into through four rows of pegs: every bucket returns exactly 96.0000%, the ends pay most. Boost 102.0000%. Play money only.
+
 ## Games lane: new game Dial Window and Dial Window Boost
 
 - Choose a window of 1, 2, 3, 4 or 6 sectors on a twelve-sector dial and where it starts; if the pointer stops inside it you win. Every width returns exactly 96.0000%, wherever the window sits. Boost 102.0000%. Play money only.
