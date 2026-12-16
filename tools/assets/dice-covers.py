@@ -215,7 +215,7 @@ def build(key):
     full = im.convert('RGB')
     if MASTER_DIR:   # --master DIR: the 680 by 416 composition, before the shrink, for the render check (not shipped)
         full.save(os.path.join(MASTER_DIR, f'master-{key}.png'))
-    return full.resize((340, 208), Image.LANCZOS)
+    return full.resize((510, 312), Image.LANCZOS)
 
 
 MASTER_DIR = None

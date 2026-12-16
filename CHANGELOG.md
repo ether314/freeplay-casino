@@ -1,3 +1,7 @@
+## Art lane: dice game covers are sharper (2026-12-16)
+
+The 54 dice game covers in the lobby (Dice Roll, Craps, Sic Bo and the rest of the dice games) are now drawn at 510 by 312 instead of 340 by 208, so they stay sharp on a phone's 3x screen. The file size is about 10 KB each.
+
 ## Games lane: new game Ropes and Slides and Ropes and Slides Boost
 
 - Two dice move a token along a 13-square track with ropes that lift it and slides that drop it; the square it ends on pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
