@@ -9211,8 +9211,11 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1619 census (561 by 844, full list, after the band rules)
 - Folds 1 of 456 action buttons: Blackjack (Deal 947 px, the parked item of set 1617). Was 5 at the start of set 1619 and 18 at the start of set 1617. Bingo, Dice Duel and Gumdrop Falls are clear.
 
-## Queue for set 1620 (start item 1 next)
-1. Vision: Blackjack at 561 by 844 (Deal 947 against 844): the zoom only moves it to 929 px, so the height sits in unzoomed blocks. Probe the stage's children (heights, margins) at 561 by 844 and find the tallest one; a band rule for that block (480 to 600 px wide, 800 to 900 px tall), checked for folds and overlaps. Check: fold-check, overlap-check at 561 by 844 and 390 by 844 on blackjack and blackjackboost.
+## Set 1620 item 1 (Blackjack at 561 by 844, 2026-12-16)
+- Deal was 947 px against 844. The cause (probe): the 3D felt is 633 px tall, and the bet panel starts under it at 813 px. Fix (UI-1620 comment, css/app.css): the felt is 520 px in the 480 to 600 px, 800 to 900 px band. Result: folds 0, overlaps 0, under 44 px 0 of 16 on blackjack and boost. A screenshot at 561 by 844 shows the whole table and the Deal button. The 0.9 zoom of set 1617 was the wrong lever: it moved Deal only to 929 px.
+
+## Queue for set 1620 (item 1 done; start item 2 next)
+1. (done in set 1620) Vision: Blackjack at 561 by 844 (Deal 947 against 844): the zoom only moves it to 929 px, so the height sits in unzoomed blocks. Probe the stage's children (heights, margins) at 561 by 844 and find the tallest one; a band rule for that block (480 to 600 px wide, 800 to 900 px tall), checked for folds and overlaps. Check: fold-check, overlap-check at 561 by 844 and 390 by 844 on blackjack and blackjackboost.
 2. Vision: a phone regression census after sets 1617 to 1619 (412 by 915 full list, fold-check and tap-size). The band rules are at 480 to 600 px wide, so the phone bars should be unchanged. Check: folds 0 expected; any new fold or under-44 route named.
 3. Vision: the 390 by 844 full-list overlap census (overlap-check): the bet panels of the zoomed families have not been swept at 390 since sets 1607 to 1619. Check: overlapping pairs 0 expected; any pair named with its stage.
 
