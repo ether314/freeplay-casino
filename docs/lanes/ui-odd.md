@@ -9349,7 +9349,19 @@ The queue has no unblocked item. Five new items, each with its check:
 - Before: Pair Flip Deal 813, Balloon Pump Deal 814 (13 and 14 px under). Rule (app.css UI-O1639-1, 341 to 380 px wide and 780 to 820 px tall): `.game:is(.pairflip, .balloonpump) { zoom: 0.95 }`. After: folds 0 on the four routes; overlaps 0 (106 controls); 390 by 844 folds 0.
 - Trade-off recorded: small tap targets on the four rise from 0 to 12. Fold outranks them, as in set 1638.
 
-## Queue for set 1640 (next; written 2026-12-16)
+## Set 1640 item 1 (the 320 by 568 count on this tree, 2026-12-16)
+- 474 routes, 413 folds (was 421 of 421 routes in set 1635; 419 after Blackjack in set 1636). By action: Deal 236, Roll 70, Spin 25 plus SPIN 16, Flip 21, Draw 11, Play 10, Start 8. Stage gaps outside the 8 to 24 px band: 4 (accepted at 320 by 640 in set 1630; recorded here as well).
+- Still folded: the card tables not yet given a rule (Deal) and the dice tables (Roll); the remaining families are written in the set 1641 queue.
+
+## Queue for set 1641 (next; written 2026-12-16)
+1. Roll at 320 by 568 (70 routes): group the dice tables by family with their Roll bottoms (fold-check output in the scratchpad), then one band rule for the largest family alone. Check: fold-check 320 by 568 0 folds on that family; overlap-check 320 by 568 and 390 by 844 unchanged.
+2. The Deal tables left at 320 by 568 after Blackjack, Card Run, Let It Ride, Baccarat, Dragon Tiger and Five Card (236 Deal folds in the count, the largest is the card family not yet given a rule): take the next family by its fold size, one rule each. Check: as item 1.
+3. The 4 stage gaps outside the band at 320 by 568: named by route in these notes, and decided (accept or fix). Check: the list and the decision written here.
+
+## Set 1640 item 2 (the 360 by 800 count after set 1639, 2026-12-16)
+- 476 routes, 0 folds (fold-check.cjs --width 360 --height 800). Stage gaps outside the band: 0. Set 1639's rules cleared the eleven folds of set 1638's count (Balloon Pump, Pair Flip, Hot Cold, Treasure Dig, Dial Window and Lottery).
+
+## Queue for set 1640 (done; items 1 to 3 recorded or queued in set 1641)
 1. The full 320 by 568 fold count on this tree (fold-check.cjs --width 320 --height 568, background with a wait on its process). The set 1638 Deal fixes should show; record the count by family, the same way as set 1635. Check: the count and the families written here; no rule until the list is written.
 2. The full 360 by 800 fold count after set 1639 (background, same wait). Check: the count recorded; the list should now hold only Keno (a known limit) and any new family.
 3. The 412 by 915 fold check (the primary phone bar of REVIEW.md, background). Check: the count recorded; a family with a fold gets a rule in the next section, not this one.

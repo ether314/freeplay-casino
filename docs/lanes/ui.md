@@ -54833,4 +54833,31 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Featured banner keyboard: Tab reaches each banner dot, and Enter on a dot moves the banner. Check: a probe; any dot not reachable or not operable is fixed in js/lobby.js (ui-owned).
 4. Recent chips at 1440 px with the seed: `overlap-check --ids lobby --seed-recent --width 1440 --height 900`. Check: exit 0.
 5. Dialog "Your numbers" at 320 px: `audit.cjs --ids progress --widths 320`. Check: exit 0.
-- Queue status: set 1907 queued. Start item 1 at the next run.
+## Set 1907 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): no-script lobby at 1280 by 800: the message sits at the top left with its 16 px padding (screenshot read).
+- Item 2 (DONE, clean): search "slot" at 390 px: 4 visible tiles, 0 whose name lacks the title.
+- Item 3 (DONE, clean): banner controls by keyboard: Enter on Next moves slide 0 to 1 to 2, Previous moves 2 to 1; labelled "Previous slide", "Next slide", "Pause the banner". The dots are `aria-hidden` progress marks, not controls, so they are not in the tab order by design.
+- Item 4 (DONE, clean): `overlap-check --ids lobby --seed-recent --width 1440 --height 900`: 634 controls, 0 overlapping pairs.
+- Item 5 (DONE, clean): `audit.cjs --ids progress --widths 320`: clean.
+
+## Set 1908: keyboard, tap gaps and title checks on the lobby (written 2026-12-16)
+1. Tile parts at a short phone, 360 by 740: `node tools/ui/tile-parts.cjs --seed-best --width 360 --height 740`. Check: exit 0.
+2. Keyboard audit of the lobby: `node tools/ui/audit.cjs keyboard --ids lobby --report <scratchpad>/kb1908.txt`. Check: exit 0.
+3. Lobby contrast at 320 by 568: `node tools/ui/audit.cjs contrast --ids lobby --widths 320 --height 568`. Check: exit 0.
+4. Small-control gaps on the lobby at 390: `node tools/ui/tap-gap.cjs --width 390 --height 844`, lobby only where it takes ids. Check: the count of pairs is recorded; any pair in the lobby's own controls under 8 px apart is fixed in css/app.css.
+5. Browser tab titles: `node tools/ui/title-check.cjs`. Check: exit 0.
+## Set 1908 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `tile-parts --seed-best --width 360 --height 740`: 473 tiles, 0 overlapping badge pairs, 18 best pills, 0 parts outside their tile (pick and best pair not present at this seed, so 0 pairs checked).
+- Item 2 (DONE, clean): `audit.cjs keyboard --ids lobby`: clean (1 screen); report in the scratchpad.
+- Item 3 (DONE, clean): `audit.cjs contrast --ids lobby --widths 320 --height 568`: clean.
+- Item 4 (DONE, clean): `tap-gap --width 390 --height 844`: 0 pairs closer than 8 px across 477 routes, lobby included.
+- Item 5 (DONE, clean): `title-check`: 473 game titles name their tile, 0 mismatches.
+- Note: `index.html` changed on disk between sets 1907 and 1908 (after the shipped 1de74469c merge, from another lane's merge). It was left as it is; the lobby checks above ran on it and were clean.
+
+## Set 1909: the banner under reduced motion, and very wide desktops (written 2026-12-16)
+1. Banner stays still under reduced motion: a probe at `prefers-reduced-motion: reduce`, 390 by 844: the active dot index is the same after 7 seconds, and the Pause button is absent. Check: probe exit 0 (the code sets `autoSlides` from the media query at mount).
+2. Lobby at 2560 by 1440: `node tools/ui/overlap-check.cjs --ids lobby --width 2560 --height 1440`. Check: exit 0.
+3. Lobby at 1920 by 1080: `node tools/ui/tile-parts.cjs --seed-best --width 1920 --height 1080`. Check: exit 0.
+4. Lobby at 1920 by 1080, shelf reach: the probe of set 1905 item 5 at 1920. Check: 0 unreachable last cards.
+5. Lobby contrast at 1920 by 1080: `node tools/ui/audit.cjs contrast --ids lobby --widths 1280 --height 800` is the closest run; use `--widths 1920 --height 1080` if the tool accepts it. Check: exit 0.
+- Queue status: set 1909 queued. Start item 1 at the next run.
