@@ -1,3 +1,19 @@
+## Games lane: new game Track Pick and Track Pick Boost
+
+Track Pick and Track Pick Boost: choose the winner of a three-runner race (wheels of 5, 8 and 10 sectors, a photo finish pays nobody); every runner returns exactly 96% (Boost 102%).
+
+## Games lane: new game Bracket Pick and Bracket Pick Boost
+
+Bracket Pick and Bracket Pick Boost: choose the champion of a four-player knockout bracket (a die, a coin and a final coin); every player returns exactly 96% (Boost 102%).
+
+## Games lane: new game Bucket Pick and Bucket Pick Boost
+
+- Choose which of five buckets a ball will fall into through four rows of pegs: every bucket returns exactly 96.0000%, the ends pay most. Boost 102.0000%. Play money only.
+
+## Games lane: new game Dial Window and Dial Window Boost
+
+- Choose a window of 1, 2, 3, 4 or 6 sectors on a twelve-sector dial and where it starts; if the pointer stops inside it you win. Every width returns exactly 96.0000%, wherever the window sits. Boost 102.0000%. Play money only.
+
 ## Games lane: new game Pair Flip and Pair Flip Boost
 
 - Twelve tiles hide six pairs: choose to flip 2, 3 or 4 tiles and look for a match, a pair or two pairs. Every mode returns exactly 96.0000%, whichever tiles you flip. Boost 102.0000%. Play money only.
@@ -504,6 +520,12 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 ## UI lane: Dice Duel's Roll button is on screen on a tablet 561 by 844
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Sicbo, Mines and Pick Three fit a 320 by 640 phone
+
+- On a 320 px wide phone no taller than 640 px, the bet dock covered the bottom rows of Sicbo, Mines and Pick Three. Those screens are zoomed to 70% in that size band, so their bottom rows sit above the dock. Taller or wider phones are unchanged.
+- At 340 px wide and less, Gumdrop Falls' bet stepper is 12 px narrower, so its plus button no longer runs 6 px into SPIN.
+- On a 320 px phone no taller than 660 px, Gumdrop Falls' playfield is zoomed to 75%, so SPIN sits above the fold.
 
 ## UI lane: Four Doors' doors fit a 360 px phone
 

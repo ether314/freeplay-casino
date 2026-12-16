@@ -1631,3 +1631,50 @@ export const artPairFlip = () => {
   }
   return frame('pairflip', ...out);
 };
+
+export const artDialWindow = () => {
+  // a ring of twelve sectors with a three-sector window outlined in teal and the pointer's stop gold inside it
+  const out = [];
+  const cx = 100, cy = 82, R = 46;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * 2 * Math.PI;
+    const inWin = i >= 1 && i <= 3;
+    out.push(el('circle', { cx: cx + R * Math.sin(a), cy: cy - R * Math.cos(a), r: 10, fill: i === 2 ? GOLD : '#5a4a7a', stroke: inWin ? TEAL : INK, 'stroke-width': inWin ? 3.5 : 1.5 }));
+  }
+  const t = el('text', { x: cx, y: cy + 8, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 800, fill: GOLD });
+  t.textContent = '×3';
+  out.push(t);
+  return frame('dialwindow', ...out);
+};
+
+export const artBucketPick = () => {
+  // a pyramid of pegs with a gold ball bouncing down it and five buckets under it, the middle one gold
+  const out = [];
+  for (let r = 0; r < 4; r++) for (let k = 0; k <= r; k++) out.push(el('circle', { cx: 100 + (k - r / 2) * 26, cy: 26 + r * 20, r: 3.2, fill: '#e8e2f5' }));
+  out.push(el('circle', { cx: 100 + 13, cy: 84, r: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  for (let b = 0; b < 5; b++) out.push(el('rect', { x: 100 + (b - 2) * 26 - 11, y: 112, width: 22, height: 30, rx: 5, fill: b === 3 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 1.5 }));
+  return frame('bucketpick', ...out);
+};
+
+export const artBracketPick = () => {
+  // a bracket: four players in two matches, two winners, one gold champion
+  const out = [];
+  const line = (d) => el('path', { d, fill: 'none', stroke: '#e8e2f5', 'stroke-width': 3, 'stroke-linecap': 'round' });
+  for (const y of [34, 62, 94, 122]) out.push(el('rect', { x: 28, y: y - 8, width: 38, height: 16, rx: 5, fill: y === 62 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 1.5 }));
+  out.push(line('M66 34 H84 V48 H98'), line('M66 62 H84 V48'), line('M66 94 H84 V108 H98'), line('M66 122 H84 V108'), line('M98 48 H112 V78 H126'), line('M98 108 H112 V78'));
+  out.push(el('rect', { x: 126, y: 66, width: 46, height: 24, rx: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('bracketpick', ...out);
+};
+
+export const artTrackPick = () => {
+  // three lanes with a gold runner in each at a different distance, and a finish line
+  const out = [];
+  const reach = [44, 96, 140];
+  for (let i = 0; i < 3; i++) {
+    const y = 40 + i * 36;
+    out.push(el('rect', { x: 24, y: y - 11, width: 152, height: 22, rx: 11, fill: '#2a2040', stroke: '#6a5a8a', 'stroke-width': 1.5 }));
+    out.push(el('circle', { cx: 36 + reach[i] * 0.85, cy: y, r: 8, fill: i === 2 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 2 }));
+  }
+  out.push(el('rect', { x: 166, y: 26, width: 6, height: 96, fill: '#e8e2f5' }));
+  return frame('trackpick', ...out);
+};
