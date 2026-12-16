@@ -1783,3 +1783,15 @@ export const artFrogPond = () => {
   out.push(el('path', { d: 'M20 138 Q60 126 100 138 T180 138', fill: 'none', stroke: '#9ad0ff', 'stroke-width': 3, 'stroke-linecap': 'round' }));
   return frame('frogpond', ...out);
 };
+
+export const artSealedBid = () => {
+  // a face-down house card with a gold seal beside a face-up bid card
+  const out = [];
+  out.push(el('rect', { x: 28, y: 44, width: 62, height: 88, rx: 9, fill: '#5a4a7a', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('circle', { cx: 59, cy: 88, r: 14, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('text', { x: 59, y: 94, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: INK }, '?'));
+  out.push(el('rect', { x: 110, y: 44, width: 62, height: 88, rx: 9, fill: '#fffdf6', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('text', { x: 141, y: 102, 'text-anchor': 'middle', 'font-size': 44, 'font-weight': 800, fill: INK }, '5'));
+  out.push(el('path', { d: 'M94 88 H106 M101 82 L107 88 L101 94', fill: 'none', stroke: '#7be0a0', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('sealedbid', ...out);
+};
