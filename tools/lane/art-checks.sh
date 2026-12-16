@@ -5,12 +5,26 @@
 # js/lobby.js, and after any new copy under assets/symbols-3d/webp/ (every generator chooses from the copies on disk, so a new copy can change
 # all of them, not only the one for the page it was made for: item 102's 304 copies left the lobby block stale for one merge).
 #   bash tools/lane/art-checks.sh        # about ten minutes (run it in the background); exits 0 when all eight pass, 1 when any fails (each one's own exit code is printed)
+#   bash tools/lane/art-checks.sh --blocks # the --quick gate with a time per block (queue 232 (2)), then its exit code
 #   bash tools/lane/art-checks.sh --covers # only the cover blocks (queue 229 (2)), about two and a half minutes
 #   bash tools/lane/art-checks.sh --quick  # the gate without the two tile sweeps (queue 204 item 2), about five minutes
 #   bash tools/lane/art-checks.sh --all  # also face-bands and tablet-face-bands (queue 573 item 131: the desktop SPIN, sheen, coin and logo bands; about seven minutes each, so about twenty-five in all)
 # tile-sweep-all (queue 202 item 1) runs the lobby tile sweep in all three rules at the SWEEP_FLOOR dB floor (default 38).
 # Not called by ship.cjs: it needs Pillow and numpy, and the smoke test is the push gate.
 set -u
+# --blocks (queue 232 (2)): the --quick gate with a time per block (the gap since each block's line printed), then the gate's own exit code.
+if [ "${1:-}" = "--blocks" ]; then
+  bash "$0" --quick 2>&1 | python3 -u -c "
+import sys, time
+t = prev = time.time()
+for line in sys.stdin:
+    now = time.time()
+    print('%7.1f  %s' % (now - prev, line.rstrip()[:150]), flush=True)
+    prev = now
+print('TOTAL %.1f' % (time.time() - t), flush=True)
+"
+  exit "${PIPESTATUS[0]}"
+fi
 cd "$(git rev-parse --show-toplevel)" || exit 2
 rc=0
 checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-side-bar-copies logo-side-bands backdrop-ladders near-lossless-copies packrip-thumbs hosting-png-ignore track-turf-light pitch-backdrop table-pool-green board-panels"

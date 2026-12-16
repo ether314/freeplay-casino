@@ -9255,10 +9255,20 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2, overlap sweep at 1024 by 768 (463 routes, 8847 controls): 8 pairs, all keno and keno boost (Add against Halve, Double and Play), the same family as item 1. The 85 and 80 percent zooms did not clear them; 75 percent does (0 pairs at 1024 by 768, 1280 by 720 and 1024 by 600; folds 0). Shipped as 136c0b1c4.
 - Item 3, tap census at 768 by 1024 (5986 targets): 0 under 44 px. Nothing to fix at this bar.
 
-## Queue for set 1626 (next; written 2026-12-16)
-1. Full-list overlap sweep at 1280 by 800 after set 1625 (keno change is outside its band, so a check is needed): `node tools/ui/overlap-check.cjs --width 1280 --height 800`. Check: overlapping pairs 0 or each one fixed or parked with evidence.
-2. Keno at 1280 by 720 and 1024 by 768 for the zoom: measure the pays and chip row at 75 percent and whether the keno board's own small cells (160 at 34 by 34 px) can grow there without a fold or overlap. Check: overlap-check and fold-check stay 0 at both bars; small-target count recorded either way.
-3. Phone 390 by 844 full-list fold check after the set 1624 and 1625 CSS changes: `node tools/ui/fold-check.cjs --width 390 --height 844`. Check: folds 0 (or each one fixed or parked with evidence).
+## Set 1626 items 1 to 3 (2026-12-16)
+- Item 1, overlap sweep at 1280 by 800 (463 routes, 8847 controls): 0 overlapping pairs. Clean.
+- Item 3, fold check at 390 by 844 (462 routes): 0 folds, 101 stages measured. Clean.
+- Item 2, keno cells at 1280 by 720 and 1024 by 768 after the set 1625 75 percent zoom: the 160 cells draw at 26 by 26 px (1280 by 720) and 33 by 33 px (1024 by 768), down from 34 px before the zoom. The count under 44 px is unchanged (160 cells, already under before). Decision: keep the zoom. The 75 percent zoom is the only setting that clears the 8 overlapped pairs, and an overlapped control cannot be tapped at all, so a smaller cell that can be tapped is the better trade. Parked as a regression to recover: a wider board in this band would need the dock widened too (a layout change), so it is Vision for a later set, not a fix now.
+
+## Queue for set 1627 (next; written 2026-12-16)
+1. Keno board width in the 600 to 799 band: test a 440 px board (the dock widened to match) with the 75 percent zoom, so the cells draw at 28 to 30 px instead of 26 to 33. Check: overlap-check and fold-check at 1280 by 720, 1024 by 768 and 1024 by 600 stay 0; small-target count not higher than 168 on the two routes.
+2. Full census at 1024 by 768 (tap-size, all routes), recorded per family, since the set 1625 zoom changed the keno and Keno Boost counts. Check: census recorded; any family newly under 44 px by the zoom named.
+3. Vision: a phone 360 by 800 full-list overlap sweep (not run since set 1622). Check: overlapping pairs recorded; any new pair fixed or parked.
+
+## Queue for set 1626 (done; items recorded)
+1. (done in set 1626: 0 pairs) Full-list overlap sweep at 1280 by 800 after set 1625 (keno change is outside its band, so a check is needed): `node tools/ui/overlap-check.cjs --width 1280 --height 800`. Check: overlapping pairs 0 or each one fixed or parked with evidence.
+2. (recorded in set 1626: kept the zoom, cells 26 to 33 px) Keno at 1280 by 720 and 1024 by 768 for the zoom: measure the pays and chip row at 75 percent and whether the keno board's own small cells (160 at 34 by 34 px) can grow there without a fold or overlap. Check: overlap-check and fold-check stay 0 at both bars; small-target count recorded either way.
+3. (done in set 1626: 0 folds) Phone 390 by 844 full-list fold check after the set 1624 and 1625 CSS changes: `node tools/ui/fold-check.cjs --width 390 --height 844`. Check: folds 0 (or each one fixed or parked with evidence).
 
 ## Queue for set 1625 (done; items 1 to 3 shipped or recorded)
 1. (done in set 1625: zoom 85 percent in the band, overlaps 0) Keno overlap at 1280 by 720: try a third approach, the bet line's sticky offset only in the 600 to 799 px band (position static there, or a bottom offset that keeps Play in view). Check: overlap-check and fold-check at 1280 by 720 for keno and kenoboost both 0; 1024 by 600 and 1280 by 800 still 0.
