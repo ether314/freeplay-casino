@@ -9149,8 +9149,11 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1611 (2026-12-16)
 - Item 1 (crash cabinet zoom): the cabinet's 0.9 zoom (css/crash.css, games lane, the 720 px band) is kept, because zoom 1 folds the Bet button by 7 px. Instead, in the same band (901 px and wider, 600 to 760 px tall) the auto buttons, bet tools and back link are 49 CSS px, which draws at 44 px (UI-1611 comments, css/app.css). Result: crash and crashboost under 44 px 0 of 30 targets at 1280 by 720 and 1024 by 600 (was 18); folds 0 and overlaps 0 at both bars.
 
-## Queue for set 1612 (start item 1 next)
-1. Vision: the arcade's three small links (`a.`, 18 to 22 px tall) and two 40 px buttons at 1280 by 720 (from the set 1610 item 3 list). Check: tap-size on the arcade route at 1280 by 720 and 1024 by 600; their owning CSS named before any change (css/minigames.css is the features lane's: a cross-lane line if it is touched).
+## Set 1612 (2026-12-16)
+- Item 1 (arcade text links at 1280 by 720): the three inline links (next game, achievements count, level) were 18 to 22 px tall above 1100 px wide (the 900 to 1100 px rule of app.css does not reach them). A desktop rule (UI-1612 comment, css/app.css) gives them 44 px with a -4 px margin. A -10 px margin overlapped the next-game link by 4 px; -4 px does not. Result at 1280 by 720 and 1024 by 600: targets under 44 px 0 of 21, overlaps 0, folds 0.
+
+## Queue for set 1612 (item 1 done; start item 2 next)
+1. (done in set 1612) Vision: the arcade's three small links (`a.`, 18 to 22 px tall) and two 40 px buttons at 1280 by 720 (from the set 1610 item 3 list). Check: tap-size on the arcade route at 1280 by 720 and 1024 by 600; their owning CSS named before any change (css/minigames.css is the features lane's: a cross-lane line if it is touched).
 2. Vision: the Keno board cells (`button.kn-cell`, 34 px, 160 targets at 1280 by 720): measure keno and kenoboost at 844 by 390 and 1280 by 720 with the cell at 40 px; keep only if folds 0 and overlaps 0 at both bars. Check: fold-check, overlap-check and tap-size on keno, kenoboost.
 3. Vision: the Lottery squares at 1280 by 720 (`button.lt-num`, 39 px, 49 targets): the 360 by 800 trade-off (set 1599) is a width bound; at 1280 wide the squares may fit 44 px. Check: tap-size and fold-check on lottery at 1280 by 720 and 1024 by 600.
 
