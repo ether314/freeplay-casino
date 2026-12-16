@@ -54208,7 +54208,9 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 ## Set 1860: the pinned bet panel on a 568 px phone (2026-12-16)
 1. (DECIDED, no change) `sticky-cover` at 320 by 568 and 390 by 568 (batch 1 of 6: 150 screens): the docked bet panel covers the roulette wheel (21 to 36%) and the Mines grid (47 to 54%). Tried: un-dock the panel below 600 px tall (`position: static`): covers 0, but the main action moves from 568 px to Spin 1513 and Start 802 px, so 4 of 4 folds. Reverted. Decision: keep the dock; on a 568 px phone the player scrolls the picture clear of the panel, and the action is the thing that must stay in reach. Recorded, not blocked.
 - Note: `sticky-cover` crashed with "Target page, context or browser has been closed" when run beside another heavy check; run it alone.
-- Queue status: set 1860 item 1 decided. Batches 2 to 6 of `sticky-cover` (chunk_02 to chunk_05 in the scratchpad) and `close-box` next, one at a time.
+2. (DECIDED, no change) `sticky-cover` on all 456 routes at 320 by 568 and 390 by 568 (7 batches, run one at a time): the only other hit is Pack Rip, where the sticky `.pr-actions` bar covers `.pr-fx` (49% at 320, 23% at 390). `.pr-fx` is a screen-blend glow over the pack (`pointer-events: none`), not the pack art, so it is decorative; decided not to change it.
+3. (DONE, no change) `close-box` on all 456 routes at 320 and 390 px: 1,286 dialog checks; Close outside its box or the viewport 0; no Close control 0. `sticky-focus` at 390 and 1280: 542 focused controls over 21 screens, 0 under the top bar.
+- Queue status: set 1860 closed (decisions and clean checks, no code change). Set 1861 next, from the Vision list at the start of the next run.
 
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
