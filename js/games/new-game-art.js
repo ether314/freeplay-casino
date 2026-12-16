@@ -1521,3 +1521,17 @@ export const artUrnDraw = () => {
   drawn.forEach(([x, y, f], i) => out.push(el('circle', { cx: x, cy: y, r: 11, fill: f, stroke: i === 1 ? '#fff3c4' : INK, 'stroke-width': i === 1 ? 3.5 : 1.5 })));
   return frame('urndraw', ...out);
 };
+
+export const artRopeSlides = () => {
+  // a track of squares in two rows with a rope (up, teal) and a slide (down, pink) and the token on the end square
+  const out = [];
+  const w = 24, x0 = 12, ys = [50, 84];
+  const pos = (i) => (i < 7 ? [x0 + i * (w + 3), ys[0]] : [x0 + (i - 7) * (w + 3), ys[1]]);
+  for (let i = 0; i <= 12; i++) { const [x, y] = pos(i); out.push(el('rect', { x, y, width: w, height: 28, rx: 5, fill: i === 12 ? GOLD : 'rgba(255,255,255,0.14)', stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 1 })); }
+  const mid = (i) => { const [x, y] = pos(i); return [x + w / 2, y + 14]; };
+  const line = (a, b, c) => { const [x1, y1] = mid(a), [x2, y2] = mid(b); out.push(el('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': 3.5, 'stroke-linecap': 'round' })); };
+  line(3, 8, TEAL); line(11, 4, PINK);
+  const [tx, ty] = mid(12);
+  out.push(el('circle', { cx: tx, cy: ty, r: 7, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  return frame('ropeslides', ...out);
+};
