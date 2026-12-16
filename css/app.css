@@ -1645,7 +1645,7 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (min-width: 901px) and (max-height: 760px) { body .game.gemstack .gs-screen { zoom: 0.7; } }
 @media (min-width: 901px) and (min-height: 761px) and (max-height: 860px) { body .game.gemstack .gs-screen { zoom: 0.85; } }
 /* UI-set-743-4: Bingo's Call sat at 892 px (172 px below the fold at 1280 by 720). At 901 px and wider the screen is zoomed to 0.72 up to 760 px high (Call at about 700 px) and 0.85 from 761 to 860 px high. Taller windows are unchanged. */
-@media (min-width: 901px) and (max-height: 760px) { body .game.bingo { zoom: 0.72; } }
+@media (min-width: 901px) and (max-height: 760px) { body .game.bingo { zoom: 0.68; } }
 @media (min-width: 901px) and (min-height: 761px) and (max-height: 860px) { body .game.bingo { zoom: 0.85; } }
 /* UI-set-744-1: at 1366 by 768 (the most common laptop window) the 0.85 band left Gem Stack's Drop at 796 px (28 px below the fold) and Bingo's Call at 771 px (3 px below). From 761 to 800 px high Gem Stack is zoomed to 0.75 (Drop at 739 px) and Bingo to 0.8 (Call at 731 px). */
 @media (min-width: 901px) and (min-height: 761px) and (max-height: 800px) { body .game.gemstack .gs-screen { zoom: 0.75; } }
@@ -3100,3 +3100,50 @@ body .game:is(.diceduel, .diceduelboost) .ck-pay { color: #3d3358; }
   body .game:is(.horses, .horsesboost, .baccarat, .baccaratboost, .coinpusher, .nudge, .nudgeboost, .diceduel, .diceduelboost, .cheapestroute, .cheapestrouteboost, .mirrormaze, .mirrormazeboost, .tidepools, .tidepoolsboost, .mapcolors, .mapcolorsboost, .hailstone, .treeheight, .treeheightboost, .stacksort, .stacksortboost, .latincheck, .latincheckboost, .magicsquare, .magicsquareboost, .ladderclimb, .ladderclimbboost, .stablematch, .stablematchboost, .hailstoneboost, .compasspick, .compasspickboost) .dice-bet-tools > .btn { min-width: 47px; min-height: 47px; }
   body .game:is(.horses, .horsesboost, .baccarat, .baccaratboost, .coinpusher, .nudge, .nudgeboost, .diceduel, .diceduelboost, .cheapestroute, .cheapestrouteboost, .mirrormaze, .mirrormazeboost, .tidepools, .tidepoolsboost, .mapcolors, .mapcolorsboost, .hailstone, .treeheight, .treeheightboost, .stacksort, .stacksortboost, .latincheck, .latincheckboost, .magicsquare, .magicsquareboost, .ladderclimb, .ladderclimbboost, .stablematch, .stablematchboost, .hailstoneboost, .compasspick, .compasspickboost) :is(.cr-riskbtn, .mc-riskbtn, .ss-riskbtn, .lc-riskbtn, .cc-riskbtn, .sg-riskbtn, .gt-riskbtn, .sm-riskbtn, .ldc-riskbtn) { min-height: 47px; }
 }
+
+/* UI-1850-1: the TOTAL BET label on Gem HD and Greed prints #f1ecfc on a brown stage, 4.1:1 at 320 by 568 (WCAG AA 4.5:1); the label is white there (about 6:1). */
+body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff; }
+/* Set 1596: Mines and boost at 360 by 800: the mine-count buttons ended 19 px under the bet panel's top, so they overlapped the Add buttons. The board takes 0.92 zoom in this band, which frees the room. */
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game:is(.mines, .minesboost) .mn-screen { zoom: 0.92; }
+}
+
+/* Set 1597: the Calm and Wild risk buttons of Hailstone, Tree Height, Mirror Maze, Magic Square and their boosts draw at 41 px under the 0.94 zoom of the 360 by 800 band; 47 px in CSS draws them at 44 px. */
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game:is(.hailstone, .hailstoneboost, .treeheight, .treeheightboost, .mirrormaze, .mirrormazeboost, .magicsquare, .magicsquareboost, .tidepools, .tidepoolsboost) :is(.hs-riskbtn, .th-riskbtn, .mm-riskbtn, .ms-riskbtn, .tp-riskbtn) { min-height: 47px; }
+}
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game.coinpusher button.btn { min-height: 47px; }
+}
+
+/* Set 1602: Baccarat and boost at 412 by 915 draw their bet tools and header back link at 40 px under the 0.9 zoom of UI-O1363-1; 49 px in CSS draws them at 44 px. */
+@media (orientation: portrait) and (min-width: 381px) and (max-width: 420px) and (min-height: 880px) and (max-height: 940px) {
+  body .game:is(.baccarat, .baccaratboost) .game-head a.back { min-height: 49px; }
+  body .game:is(.baccarat, .baccaratboost) .dice-bet-tools > .btn { min-width: 49px; min-height: 49px; }
+}
+
+/* Set 1603: Lattice Walk and boost at a phone's height (360 by 800 and 412 by 915): the board's grid is 240 px wide, not 300, so its rows are shorter and Deal ends on screen. */
+@media (max-width: 420px) and (min-height: 760px) and (max-height: 940px) {
+  body .game:is(.latticewalk, .latticewalkboost) .lwk-grid { max-width: 200px; }
+  body .game:is(.latticewalk, .latticewalkboost) .bj-panel { margin-top: 10px; }
+  body .game:is(.latticewalk, .latticewalkboost) .lwk-board { padding: 6px 8px 4px; }
+}
+
+/* Set 1605: Sum to Ten and boost at 360 by 800: Roll ended 10 px under the fold after the panel's rows; the bet panel takes a 4 px top margin in this band. */
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game:is(.sumtoten, .sumtotenboost) .bj-panel { margin-top: 4px; }
+}
+
+/* UI-1851-1: Gem Rush 3D HD TOTAL BET label is the cabinet label (.hud-cell .label), not .bet-line; white on the mid-tone plate passes 4.5:1 at 320x568. */
+body .stage.machine-gem-rush-hd .hud-cell.bet > .label { color: #fff; }
+/* UI-1852-1: the featured-banner eyebrow ("FREE TO PLAY", "NEW GAME") is the lobby's smallest text at 11 px; 12 px keeps it legible at 320 px (small-text --below 12 lists it). */
+body .fb-eyebrow { font-size: 12px; }
+/* UI-1853-1: Marbles at a landscape phone (844 by 390) ran full size and its Start race button ended 107 px below the fold; zoom it to fit. */
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 900px) { body .game.marbles { zoom: 0.68; } }
+/* UI-1854-1: Lottery and Bingo at a landscape phone (844 by 390) ran full size; their Draw and Call buttons sat 273 px and 48 px below the fold. Zoom the two screens to fit. */
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 900px) { body .game.lottery { zoom: 0.5; } body .game.bingo { zoom: 0.85; } }
+/* UI-1855-1: at 667 by 375 the Bingo, Lottery, Marbles and Pack Rip main buttons still sat 5 to 29 px below the fold after the 844 by 390 zooms (UI-1853-1, UI-1854-1). A tighter band for heights up to 380 px, and Pack Rip zoomed to fit. */
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 900px) { body .game.packrip { zoom: 0.85; } }
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 380px) and (max-width: 900px) { body .game.bingo { zoom: 0.8; } body .game.lottery { zoom: 0.47; } body .game.marbles { zoom: 0.64; } }
+/* UI-1856-1: at 568 by 320 six main buttons sat 73 to 333 px below the fold (Bingo, Lottery, Marbles, Pack Rip, Dice Race and its boost). A band for heights up to 330 px zooms each screen to fit. Gumdrop Falls is left as a recorded height limit (its SPIN button ends at 794 px). */
+@media (orientation: landscape) and (min-height: 300px) and (max-height: 330px) and (max-width: 900px) { body .game.bingo { zoom: 0.6; } body .game.lottery { zoom: 0.38; } body .game.marbles { zoom: 0.5; } body .game.packrip { zoom: 0.4; } body .game.dicerace, body .game.diceraceboost { zoom: 0.7; } }

@@ -54153,7 +54153,47 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 3. (open) `text-widows.cjs --ids lobby --widths 320`: 0 one-word last lines in the lobby's text at 320 px. Check: 0, or each named.
 4. (open) `focus-return.cjs --width 320 --height 568`: exit 0 (focus back on the opener after Escape at 320 px).
 5. (open) `overlap.cjs --root .game-head --widths 320`: 0 header screens with an overlap at 320 px. Check: 0 of the screens with the header.
-- Queue status: set 1849 written; item 1 next.
+- Set 1849 results: (1) `clip-scan --width 320 --height 568`: 0 clipped labels. (2) `picture-gap --min 10 --width 320 --height 568`: 0 of 99 closer than 10 px. (3) `text-widows --ids lobby --widths 320`: 58 one-word last lines, all lobby tile titles ending in "Boost" (for example "Triple Seven Boost", "Coin Towers Boost"). Tried: `text-wrap: balance` on `.tile-title` (no change, 58 before and after; reverted). The last two words already carry a non-breaking space (UI-1787-1, `js/lobby.js` markQuery note), and at 320 px the pair "Seven Boost" is wider than the tile line, so it breaks anyway. Decision, recorded: a lobby title limit, the same as the three-word-title limit in section 104; the names are not changed. (4) `focus-return --width 320 --height 568`: 631 dialogs, 0 focus failures. (5) `overlap --root .game-head --widths 320`: 0 of 450 screens.
+- Set 1849 closed (item 3 is a recorded decision, not a fix).
+
+## Set 1850: the small-screen tap targets and contrast (queue)
+1. (open) `tap-gap.cjs --width 320 --height 568`: a measurement; record the count and name any pair on a lobby or cabinet control with its fix or its reason.
+2. (open) `audit.cjs contrast --widths 320 --height 568`: CONTRAST clean on the screens at the narrowest phone. Check: exit 0, or each failing line named with its fix.
+3. (open) `small-text.cjs --below 11 --width 1280 --height 800`: 0 under 11 px, or the classes named and raised in the desktop band only.
+4. (open) `audit.cjs --ids lobby,keno,gem3d --widths 1280 --height 800`: exit 0 (layout at the desktop width for one lobby and two game screens).
+5. (open) `landscape-check.cjs --viewports 568x320`: 0 sideways scroll; each main action below the viewport named with its reason.
+- Set 1850 results: (1) `tap-gap --width 320 --height 568`: 0 pairs on 451 routes. (2) `audit contrast --widths 320 --height 568`: 5 lines under AA before the fix: Greed and Gem HD's "TOTAL BET" label (4.1 and 4.15:1, `#f1ecfc` on brown), and 3 Plinko bucket multipliers (games lane, the tool's 1.28:1 on black text over the red bucket is a measurement of the bucket's own label, recorded as a games-lane item). Fixed by UI-1850-1 (`css/app.css`, appended: `body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff }`): Greed now passes; Gem HD measures 4.45:1 after it and the rule did not change its printed colour, so Gem HD is parked (see the Blocked section, next bullet). (3) `small-text --below 11 --width 1280 --height 800`: 34 under 11 px, all Plinko's bucket labels at 8.8 px (the games-lane floor, recorded). (4) `audit --ids lobby,keno,gem3d --widths 1280 --height 800`: clean. (5) `landscape-check --viewports 568x320`: sideways 0; main action below the viewport 8 (the short-band height limit of sets 1826 and 1841; recorded, no regression claimed), dialogs with Close out of reach 0.
+- Set 1850 closed (Gem HD's 4.45:1 TOTAL BET label is a Blocked entry for set 1851).
+
+## Set 1851: the Gem HD label and the Plinko labels (queue)
+1. (DONE 2026-12-16, UI-1851-1) Gem HD's "TOTAL BET" label (4.45:1 at 320 by 568, `rgb(241,236,252)` on `rgb(106,82,91)`): find the rule that sets its colour (grep `.label` under `.game.gemhd` or `machine-gem-rush-hd` in css/ and js/games/gem-hd.js), and set it to #fff in that rule. Check: `audit contrast --ids gemhd --widths 320 --height 568` exit 0.
+2. (open) Plinko's bucket labels at 7 to 8.8 px (games lane, `css/plinko.css` line 35): record the games lane's floor and its reason in the games lane's notes via `docs/lanes/cross-lane.md`, one line; no change here. Check: the line is in cross-lane.md.
+- Item 1 DONE (UI-1851-1): the label is the cabinet's `.hud-cell.bet > .label` (slotkit.js), not `.bet-line`; `body .stage.machine-gem-rush-hd .hud-cell.bet > .label { color: #fff; }`. `audit contrast --ids gemhd --widths 320 --height 568`: exit 0, clean.
+- Set 1851 closed (item 2 is the cross-lane line in cross-lane.md; the Plinko 7 px floor is the games lane's).
+
+## Set 1852: from the Vision list (2026-12-16; closed in one pass)
+1. (DONE, UI-1852-1) Featured-banner eyebrow (`.fb-eyebrow`, "FREE TO PLAY" / "NEW GAME") was 11 px at phone widths: `body .fb-eyebrow { font-size: 12px; }` in css/app.css. Check: `small-text --below 12 --width 320 --height 568` no longer lists fb-eyebrow (it did before); `audit --ids lobby --widths 320,390` exit 0, clean. Remaining under 12 px: lobby tile badges 11 px (decided floor, set 1845), Plinko buckets 7 px and pack-rip / gumdrop notes (games lane).
+2. (CLOSED, no defect) Vision 3, the phone-landscape lobby first tile. The tool reports the grid's first tile at y 2087 px, but the first game row ("New games") is visible at y about 348 px at 844 by 390 (screenshot checked).
+3. (CLOSED, already fixed) Vision 4, filter pills under 12 px: they no longer appear in small-text at 320 px.
+4. (PARKED, Tried:) Vision 5, result-line contrast at 1280 px for crash, mines, keno, horses: `result-contrast.cjs` exits 2 with "no round defined" for all four ids, so the check cannot run as written. Would need the tool to take those ids' round definitions. Not a lane fix: the tool belongs to shared tooling.
+## Set 1853: from the Vision list (2026-12-16)
+1. (DONE, UI-1853-1) Marbles at a landscape phone (844 by 390): the Start race button ended at 497 px (107 px below the fold). A landscape band `(orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 900px)` sets `body .game.marbles { zoom: 0.68; }` in css/app.css. 0.72 left it at 391 px (1 px over), so 0.68 chosen. Check: `landscape-check --viewports 844x390 --ids marbles` main action below 0; `audit --ids marbles` exit 0 at 390 wide and at 844x390. Zoom shrinks printed text in that band (small-text counts it, zoom-driven, recorded like the other landscape bands).
+- Queue status: set 1853 item 1 done; set 1854 next, from the Vision list at the start of the next run.
+
+## Set 1854: landscape phone main buttons (2026-12-16; closed)
+1. (DONE, UI-1854-1) Lottery and Bingo at 844 by 390 ran full size: Lottery's Draw button ended at 663 px, Bingo's Call at 438 px. Landscape band (331 to 400 px tall, up to 900 px wide): `body .game.lottery { zoom: 0.5; }` and `body .game.bingo { zoom: 0.85; }`. Lottery at 0.6 still left Draw at 432 px, so 0.5 chosen. Check: `landscape-check --viewports 844x390 --ids bingo,lottery` main action below 0; `audit --ids bingo,lottery` exit 0 at 390 wide and at 844x390.
+- Queue status: set 1854 item 1 done. Remaining 844x390 misses (Vision): Lottery and Marbles done; check the landscape-check again for any others, then take the next Vision item.
+
+2. (DONE, UI-1855-1) Full 844 by 390 landscape check: 451 screens, main action below 0 (after set 1853 and 1854). Full 667 by 375 check: 4 misses (Bingo 384, Lottery 379, Marbles 380, Pack Rip 404 px bottoms against 375). Fix: band `(max-height: 380px)` tightens Bingo to 0.8, Lottery 0.47, Marbles 0.64; Pack Rip (`body .game.packrip`) zoom 0.85 in the 331 to 400 band. Check: landscape-check 667x375 on those four: main action below 0; 844x390 on them: 0; audit exit 0 at 390 portrait and at 667x375.
+- Queue status: set 1855 next, from the Vision list at the start of the next run.
+
+## Set 1856: the 568 by 320 landscape fold (2026-12-16)
+1. (DONE, UI-1856-1) Full 568 by 320 landscape check: 8 main buttons below the fold: Bingo 484, Dice Race and its boost 428, Gumdrop Falls and its boost 794, Lottery 651, Marbles 393, Pack Rip 618 px. Band `(min-height: 300px) and (max-height: 330px)`, max-width 900 px: Bingo 0.6, Lottery 0.38, Marbles 0.5, Pack Rip 0.4, Dice Race and boost 0.7. Gumdrop Falls not changed: its SPIN button ends at 794 px, so zoom would print the board below a readable size; decided by the lane as a recorded height limit, not a block. Check: landscape-check 568x320 on the six: main action below 0; audit --ids six --height 320 --widths 568 exit 0; 844x390 and 667x375 on the six: 0 below.
+- Queue status: set 1856 item 1 done. Gumdrop Falls at 568 by 320 is a recorded height limit (decided, not blocking). Set 1857 next, from the Vision list at the start of the next run.
+
+- Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
+- Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
+
 
 
 
