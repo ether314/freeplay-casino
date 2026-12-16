@@ -132,6 +132,9 @@ HONEYGLEN = {
     "ember": ("HONEYGLEN", "EMBER PACK", "5 CARDS", (84, 44, 4), (222, 140, 16), (255, 240, 196), (255, 214, 120)),
     "prism": ("HONEYGLEN", "PRISM PACK", "5 CARDS", (46, 24, 88), (128, 84, 190), (246, 236, 255), (220, 200, 255)),
 }
+# round 71: a pack whose mascot has a small body (a Phoenix with thin wings) runs bigger; (set, tier) -> factor on the 920 px default
+SIZES = {("cloudreach", "ember"): 1.25, ("glasshouse", "ember"): 1.25}
+
 STAMPS = {"glowfen": "star", "starfall": "star", "frostveil": "flake", "tidepool": "bubble", "cindervale": "ember", "cloudreach": "cloud", "gearwick": "gear", "sandmere": "grain", "gloomwood": "leaf", "dawnpetal": "petal", "sweetmoor": "sprinkle", "gemhollow": "shard", "stormcrest": "bolt", "hollowmoon": "crescent", "neonvale": "chevron", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block", "honeyglen": "comb"}
 
 
@@ -148,7 +151,7 @@ def main():
     jobs = []
     for i, t in enumerate(tiers):
         title, tier, sub, d, m, l, g = table[t]
-        size = int(round(920 * (float(os.environ.get("PACK_PRISM_SCALE", "1.15")) if t == "prism" else 1.0)))  # round 58: the Prism tier's mascot can run bigger (a narrower egg)
+        size = int(round(920 * (float(os.environ.get("PACK_PRISM_SCALE", "1.15")) if t == "prism" else 1.0) * float(os.environ.get("PACK_SCALE", SIZES.get((setid, t), 1.0)))))  # round 58: the Prism tier's mascot can run bigger (a narrower egg); round 71: so can a small Phoenix (SIZES), PACK_SCALE overrides for a test
         jobs.append('("%s" "%s" "%s" "%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d "%s" %d "%s")' % (
             os.path.join(out, "label-%s.png" % t), os.path.join(raw, "%02d.png" % mascots[list(table).index(t)]), title, tier, sub,
             *d, *m, *l, *g, 777 + i * 13, theme, size, stamp))
