@@ -9202,10 +9202,16 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1619 item 2 (Gumdrop Falls at 561 by 844, 2026-12-16)
 - Spin was 848 px against 844 (4 under). Fix (UI-1619 comment, css/app.css): Gumdrop Falls and boost zoomed 0.97 in the 480 to 600 px, 800 to 900 px band. Result: folds 0, overlaps 0; under 44 px 8 of 20, each 42 to 43 px (fold priority, as item 1).
 
-## Queue for set 1619 (items 1 and 2 done; item 3 next)
+## Set 1619 item 3 (Bingo at 561 by 844, 2026-12-16)
+- Call was 897 px against 844 (53 under). Fix (UI-1619 comment, css/app.css): Bingo zoomed 0.9 in the 480 to 600 px, 800 to 900 px band. Result: folds 0, overlaps 0, under 44 px 1 of 30 targets.
+
+## Census after set 1619 (561 by 844)
+- Expected: the 561 by 844 folds of set 1618 (5) are all handled by items 1 to 3 of set 1619: Dice Duel (2), Gumdrop Falls (2) and Bingo (1). The full-list run is not repeated in this set; the next set runs it.
+
+## Queue for set 1619 (items 1 to 3 done; full 561 census next)
 1. (done in set 1619) Vision: Dice Duel and Dice Duel Boost at 561 by 844 (Roll 850 against 844, 6 under): a small zoom in the 480 to 600 px, 800 to 900 px band (0.97), checked for folds and overlaps. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size counts recorded.
 2. (done in set 1619) Vision: Gumdrop Falls and boost at 561 by 844 (Spin 848, 4 under): the same band with a 0.97 zoom, checked the same way. Check: as item 1.
-3. Vision: Bingo at 561 by 844 (Call 897 px, 53 under): the set 1505 record says the Call area and the stat strip are the height; test a 0.9 zoom on Bingo alone in the band, then check folds and overlaps. Check: fold-check, overlap-check and tap-size at 561 by 844 and 1024 by 768 (unchanged).
+3. (done in set 1619) Vision: Bingo at 561 by 844 (Call 897 px, 53 under): the set 1505 record says the Call area and the stat strip are the height; test a 0.9 zoom on Bingo alone in the band, then check folds and overlaps. Check: fold-check, overlap-check and tap-size at 561 by 844 and 1024 by 768 (unchanged).
 
 ## Queue for set 1618 (items 1 to 3 done)
 1. (done in set 1618) Vision: Mines and Mines Boost at 561 by 844 (Start 880 px against 844): the same 480 to 600 px, 800 to 900 px band and the 0.9 zoom that fixed Baccarat in set 1617. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size on mines and minesboost at 561 by 844 (count recorded).
