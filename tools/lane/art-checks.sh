@@ -5,6 +5,7 @@
 # js/lobby.js, and after any new copy under assets/symbols-3d/webp/ (every generator chooses from the copies on disk, so a new copy can change
 # all of them, not only the one for the page it was made for: item 102's 304 copies left the lobby block stale for one merge).
 #   bash tools/lane/art-checks.sh        # about ten minutes (run it in the background); exits 0 when all eight pass, 1 when any fails (each one's own exit code is printed)
+#   bash tools/lane/art-checks.sh --covers # only the cover blocks (queue 229 (2)), about two and a half minutes
 #   bash tools/lane/art-checks.sh --quick  # the gate without the two tile sweeps (queue 204 item 2), about five minutes
 #   bash tools/lane/art-checks.sh --all  # also face-bands and tablet-face-bands (queue 573 item 131: the desktop SPIN, sheen, coin and logo bands; about seven minutes each, so about twenty-five in all)
 # tile-sweep-all (queue 202 item 1) runs the lobby tile sweep in all three rules at the SWEEP_FLOOR dB floor (default 38).
@@ -20,6 +21,8 @@ checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-si
 # hosting-png-ignore joined at queue 573 item 154 (firebase.json ignores the master PNGs under assets/*/ and no page code names one; about a second)
 # packrip-thumbs joined at queue 573 item 150 (the set rack chips' 24, 48 and 72 px copies, about 10 seconds); rerun `python3 tools/assets/packrip-thumbs.py --write` after a new set or pack picture
 [ "${1:-}" = "--all" ] && checks="$checks face-bands tablet-face-bands"
+[ "${1:-}" = "--covers" ] && checks=""
+if [ "${1:-}" != "--covers" ]; then  # --covers (queue 229 (2)): only the cover blocks below run
 # the measured boxes the backdrop ladders are read against must still be what the pages draw (queue 573 item 138; about 35 seconds)
 out=$(VERIFY=1 node tools/playtest/backdrop-boxes.cjs 2>&1); code=$?
 printf '%-22s exit %s  %s\n' "backdrop-boxes" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
@@ -33,7 +36,7 @@ out=$(node tools/playtest/track-lane-width.cjs 2>&1); code=$?
 printf '%-22s exit %s  %s\n' "track-lane-width" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | head -6; }
 # --quick skips the two tile sweeps (queue 204 item 2): the rest of the gate runs in about five minutes
-if [ "${1:-}" = "--quick" ]; then echo "tile-sweep-all skipped (--quick)"; echo "tile-sweep-full skipped (--quick)"; else
+if [ "${1:-}" = "--quick" ] || [ "${1:-}" = "--covers" ]; then echo "tile-sweep-all skipped (--quick)"; echo "tile-sweep-full skipped (--quick)"; else
 # the live lobby tiles against their masters, every rule (queue 202 item 1; about eighteen minutes: run it in the background). SWEEP_FLOOR sets the dB floor (default 38);
 # a floor of 42 is the control that must exit 1.
 out=$(node tools/playtest/tile-sweep.cjs --all --strict --floor "${SWEEP_FLOOR:-38}" 2>&1); code=$?
@@ -46,6 +49,7 @@ out=$(node tools/playtest/tile-sweep.cjs --full --strict --floor "${SWEEP_FLOOR:
 printf '%-22s exit %s  %s\n' "tile-sweep-full" "$code" "$(printf '%s\n' "$out" | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -E '^full' | head -4; }
 fi
+fi  # end of the non-cover blocks (--covers runs only the cover blocks below)
 # dice-covers (queue 211 item 3, informational): the shipped Dice Roll cover against its own 680 by 416 master, built in a temp directory (never written into the repo), read with the same-resampler check at 138 by 84 css at DPR 2 and 3. It exits 0 and does not gate until the floor (42 dB) is met (docs/lanes/art.md, queue 209 and 210).
 dice_tmp=$(mktemp -d)
 out=$(python3 -I - "$dice_tmp" <<'PYEOF' 2>&1
