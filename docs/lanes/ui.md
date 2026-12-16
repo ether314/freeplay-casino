@@ -54596,3 +54596,12 @@ The 18 Plinko bucket labels fail 4.5:1 at 320 px (set 1878), and they are the on
 4. The search field's focus ring at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids lobby`. Check: exit 0.
 5. The `/` shortcut on desktop focuses the search (the placeholder says so at 1024 px+). Check: a 1280 probe: press `/` and check `document.activeElement` is `.game-search`.
 - Queue status: set 1891 queued. Start item 1 at the next run.
+
+### Set 1891 results (2026-12-16)
+- Item 1 (DONE, computed, not pixel-sampled): the empty-search count line "0 games match “zzqqxx”" is 14 px, weight 600, colour rgb(93, 79, 128) on the light page: about 6.7 to 7.3:1 against white and cream, above 4.5:1. The screenshot attempt failed because the line sits below the fold; the value is computed from the computed colour, not measured on pixels. Limit recorded.
+- Item 2 (DONE): search "zz" with the Slots filter: 0 tiles, message "0 games match “zz” in Slots".
+- Item 3 (DONE): clearing the search returns the 21 Slots tiles; All games returns 469.
+- Item 4 (DONE): the search field's focus ring at 390 px is a 2 px solid rgb(74, 34, 200) outline: well above 3:1 on the light field.
+- Item 5 (DONE): at 1280 px, the `/` key focuses `.game-search`.
+- Page errors during the set: 0.
+- Queue status: set 1891 complete. Next: set 1892, five new items, written at the next run.
