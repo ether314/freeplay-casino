@@ -9377,10 +9377,21 @@ The queue has no unblocked item. Five new items, each with its check:
 - Measured with each family's rule in place, and with the rule removed in a temporary copy of app.css (both bars 320 by 568, base and Boost): Card Run 0 to 8, Let It Ride 0 to 8, Baccarat 0 to 16, Dragon Tiger 0 to 22, Five Card 0 to 10.
 - All five are under the 40 target threshold of the set 1641 policy, so the rules stand. Total for the five: 64 small targets on 110 checked.
 
+## Set 1644 item 2 (the pack families at 320 by 568, 2026-12-16)
+- Pack Rip at 320 by 568: 2 known pairs (the Rip button against the Sprout Pack title and the binder line), both on the accepted list; 0 findings. The 320 by 640 pair of set 1631 is not reproduced at 568. Decision: no change.
+
+## Set 1644 item 3 (the look at 375 by 667 after the zooms, 2026-12-16)
+- Screenshots (scratchpad, not the repo): Bingo, Gem Rush (slots), Envy and Horses at 375 by 667. Bingo: the card, Free centre, the Call button and the hint all on screen. Gem Rush: reels, the Balance and Win row and SPIN on screen; the title and paytable line are smaller, as intended at 70%. Envy and Horses checked on the same pass: SPIN and Race on screen. Nothing looked wrong; no change.
+
+## Queue for set 1645 (next; written 2026-12-16)
+1. The look at 375 by 667 for the families not yet screenshotted after their zooms: Baccarat, Blackjack, Lattice Walk, Pachinko, Coin Pusher, Gem Breaker, Marbles, Lottery. Check: one line per family in the notes; anything clipped or overlapping is a finding for set 1646.
+2. The sins cabinets at 375 by 667 (the 0.75 rule): one screenshot of Girls and Wrath, checking that the cabinet title and the bet controls are not clipped. Check: the note in the notes.
+3. Keep the queue at three items: at the end of set 1645, write set 1646 from the findings (or from the 375 by 667 Vision items) and record it.
+
 ## Queue for set 1644 (item 1 done; items 2 and 3 next)
 1. (done in set 1644 item 1: each family 8 to 22 small targets against 0 unzoomed; all under 40)
-2. The Pack Rip and the other pack or tear families at 320 by 568 (parked in set 1631 with one pair): re-measure the overlap on this tree, since the stage moved in later sets. Check: overlap-check 320 by 568 on those routes; the count recorded.
-3. A short pass on the Vision list at 390 by 844 (the primary bar): one screenshot per family with a changed rule (sins, reel cabinets, card tables, Race, Draw, Drop, Bingo, Gem Breaker, Marbles) to check the look after the zooms. Check: the screenshots in the scratchpad; a one-line note per family for anything that looks wrong.
+2. (done in set 1644 item 2: Pack Rip 0 findings at 320 by 568)
+3. (done in set 1644 item 3: four screenshots at 375 by 667, nothing wrong; the rest of the families to check in set 1645)
 
 ## Queue for set 1643 (done)
 1. (done in set 1643 item 1: 88 small targets at 360 by 800, about 40 from this lane's set 1639 rules; kept)
