@@ -54275,6 +54275,16 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 2. (DONE) New measurement `tools/ui/dead-classes.cjs`: lists the class names css/app.css uses that no script under js/ or tools/, and no index.html, mentions. It exits 0 (a measurement). First run: 893 names, 14 mentioned by no script or page: bac-player, brand-tag, coinflipboost, crown-ico, gold-text (in one page only), hero-3d, hero-eyebrow, hero-rays, hero-text (in the lobby's built markup, to check), jp-grand, jp-major, jp-mini, jp-minor, wj-board, woff2 (the last is a file extension, not a class).
 - Queue status: set 1870 items 1 and 2 done. Set 1871 next: the 13 real dead names from item 2 (after the `hero-text` and `gold-text` checks): for each, remove its rules and check with `style-diff` on the routes it could touch (lobby, and a game screen for the jp-* and wj-* ones if they are game rules), `compare` exit 0 per route. Then five new Vision items.
 
+## Set 1871: the dead names, and a correction to set 1865 (2026-12-16)
+1. (CORRECTION) Set 1865 item 2 (hero text overlap, `.hero-text`) reported "0 of 1 screens have that element": the element is gone from the lobby, so that check measured nothing. The hero's text is now the banner's `.fb-copy`. Re-checked non-vacuously: `overlap --root .fb-copy --ids lobby` at 1024 by 768, 1280 by 800 and 1920 by 1080: 1 of 1 screen has the element, 0 overlaps at each size. The conclusion of item 2 holds, now measured.
+2. (CHECKED against the rendered screens) Of the 14 names `dead-classes` lists: `c1000` and `c5000` are live (Keno and Mines), `g4` is live (Gumdrop Falls): these are generated names, not dead. `hero-text` is not on the lobby (corrected in item 1). The rest (bac-player, brand-tag, coinflipboost, crown-ico, has3d, hero-3d, hero-eyebrow, hero-rays, jp-grand, wj-board) have no element on the 8 routes probed, but `coinflipboost` is an alternative in `:is()` lists that the live `coinflip` screen uses, and several names sit in comma lists. They are NOT removed in this set.
+- Queue status: set 1871 closed (no code change; item 1 is a correction). Set 1872 next: remove the single-selector rules for the dead names (crown-ico 5 rules, brand-tag 1, hero-rays 1, hero-eyebrow 4, jp-grand 1), one group per commit, each proved by `style-diff dump`/`compare` on the lobby (`-`) and at 390, 1280 wide. The `:is()` and comma lists (coinflipboost, bac-player, wj-board, has3d) are edited by hand in a later set, each with its own style-diff.
+
+## Set 1872: the dead rules, group 1 (2026-12-16)
+1. (DONE) Removed eight single-selector rules for classes no script or page uses: `.crown-ico` (2 rules and the topbar variants, 4 sizes), `.brand-tag` (1), `.hero-rays` (1), `.jp-plaque.jp-grand` (1). The comma list `.brand-tag, .icon-btn { display: none; }` stays (its `.icon-btn` part is live). Check: `style-diff dump` on `-@390`, `-@1280`, `keno@390`, `dice@1280`, `plinko@390` before and after, with a second dump as the noise reference: `compare` exit 0, "STYLE DIFF: clean (5 screens)".
+- Item 2 (group 2, DONE): removed the four `.hero-eyebrow` rules (no element on the lobby or any probed screen; `hero-eyebrow` is not in any script). Same five-screen `style-diff` check: compare exit 0, "clean (5 screens)".
+- Queue status: set 1872 items 1 and 2 done. Next: the `:is()` and comma-list names (coinflipboost, bac-player, wj-board, has3d), edited by hand in set 1873, each with its own style-diff; then the five new Vision items.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
@@ -54287,3 +54297,18 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 
 
 
+
+## Set 1873: the dead rules, group 2 by hand (2026-12-16)
+- Item 1 (DONE): removed the `coinflipboost` alternative from 33 `:is(...)` lists. No `coinflipboost` route exists in `js/main.js` (only `id: 'coinflip'`). Check: `style-diff` on `coinflip@390`, `coinflip@1280`, `-@390`: compare exit 0, "clean (3 screens)".
+- Item 2 (DONE): removed the single-selector rules `.wj-board` (`body .game:is(.waterjugs, .waterjugsboost) > .wj-board`) and `.bac-player` (`body .game:is(.baccarat, .baccaratboost) .bac-zone.bac-player`). Check: `style-diff` on `waterjugs@390`, `baccarat@390`, `lobby@390`, `-@390`: compare exit 0, "clean (4 screens)".
+- Item 3 (DONE): removed the two `.hero-card.has3d` rules (the `@container` rule for `.hero-3d` and the landscape rule for `canvas`). `has3d` and `hero-3d` are in no script. Check: `style-diff` on `-@390`, `-@1280` before and after: compare exit 0, "clean (2 screens)".
+- Set 1872 closed: items 1 and 2 done.
+- Queue status: set 1873 done. Next: set 1874, five Vision items, started at the next run.
+
+## Set 1874: the last dead names (2026-12-16)
+- Item 1 (DONE): removed `.brand-tag` from the comma list `.brand-tag, .icon-btn { display: none; }`, which is now `.icon-btn` only. Check: `style-diff` on `-@390` and `-@1280` before and after: compare exit 0, "clean (2 screens)".
+- Item 2 (DONE): `dead-classes.cjs` now reports 885 names, 6 mentioned by no script. `.brand-tag` is gone from the list. `.c1000` is built from a template string and is live (keno, mines); the other four are checked as live in set 1871 or are template names. No CSS change.
+- Queue status: set 1874 items 1 and 2 done. Next, the Vision items (queued in order):
+  3. Lobby tile-badge contrast at 1280 px: `audit.cjs contrast --ids - --widths 1280 --height 800`. Check: exit 0.
+  4. Phone-width header spacing at 320 px for the game heads: `text-spacing.cjs --width 320 --height 568`. Check: exit 0.
+  5. Focus outline on the lobby shelf cards at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids -`. Check: exit 0.
