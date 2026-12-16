@@ -55086,4 +55086,16 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 5. Focus returns after Escape at 1280 by 800: `node tools/ui/focus-return.cjs --width 1280 --height 800`. Check: exit 0.
 - INCIDENT (found and repaired in set 1926, item 1): commit 4cffd37e3 (the Keno focus fix, set 1924 item 1) replaced css/app.css with a stale copy taken from a backup file made before sets 1913 and 1919 to 1925 had merged. Effect: 534 lines of css/app.css were lost from main's version (the set 1879 pick-pill override `body .tile-frame > .tile-pick { top: 38px }` was among them, so the lobby pick pill overlapped the FREE PLAY badge at 320 px), and the hero-card, hero-gems and flat-hero rules that set 1913 removed came back. Repair: css/app.css restored from its parent (4cffd37e3^), then only the Keno rule added. Diff from the parent is now 2 lines (the Keno rule). Checks after the repair: `tile-parts --seed-best --width 320 --height 568` 0 overlapping pairs (was 1); `tile-parts --width 390 --height 844` 0; `focus-contrast --width 1280 --height 800 --ids keno,kenoboost` 0 of 188 under 3:1. Lesson, recorded for the lane: a backup must be made from the working file immediately before an edit, never reused from an earlier session; check `git diff --stat <parent> -- <file>` before every commit that touches a shared stylesheet.
 - Item 1 (DONE after the repair): `tile-parts --seed-best --width 320 --height 568`: 0 overlapping badge pairs; the FREE PLAY badge and the pick pill are clear again.
-- Queue status: set 1926 items 2 to 5 remain.
+- Item 2 (CLEAN): `audit.cjs --ids slots,dice,keno --widths 1024`: 3 game screens and the lobby.
+- Item 3 (CLEAN): `audit.cjs contrast --ids lobby --widths 768 --height 1024`: clean.
+- Item 4 (CLEAN): `audit.cjs keyboard --ids keno`: clean (1 screen).
+- Item 5 (CLEAN): `focus-return --width 1280 --height 800`: 691 dialogs, 0 focus lost.
+- Set 1926 closed. Set 1927 next.
+
+## Set 1927: the lobby at a 667 by 375 landscape phone and at 768 (written 2026-12-16)
+1. Landscape phone 667 by 375 on the lobby: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby`. Check: exit 0.
+2. Tap sizes on the lobby at 768 by 1024: `node tools/ui/tap-size.cjs --width 768 --height 1024 --ids lobby`. Check: exit 0.
+3. Widows on the lobby at 768: `node tools/ui/text-widows.cjs --ids lobby --widths 768`. Check: exit 0.
+4. Title sizes across the routes at 320, 390 and 1280 (the default run): `node tools/ui/title-sizes.cjs`. Check: exit 0, at most two sizes per width.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1927 queued. Start item 1 at the next run.
