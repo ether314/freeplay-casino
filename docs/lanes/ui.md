@@ -54252,6 +54252,14 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 - Queue status: set 1866 closed (item 1 shipped as UI-1866-1; item 2 decided; items 3 to 5 pass). Set 1867 next: five Vision items from the lane goal, each with its check, written at the start of the next run.
 - (Items as they were queued:) 3. lobby tile blurb size at 320 (`small-text --below 12 --ids lobby` lists the blurb only if it is under 12 px; fix only if listed). 4. lobby shelf name at 320 (`text-widows --ids lobby --widths 320` 0 after item 1; `audit` clean). 5. lobby header pills (`Session` and `Your numbers`) at 320 under 12 px (`small-text --below 12`); fix only if listed and the audit stays clean.
 
+## Set 1867: five checks across the lobby and the games (2026-12-16; closed, no code change)
+1. (PASS) Lobby text contrast (`audit contrast --ids lobby`): clean at 390 by 844 and 1280 by 800.
+2. (PASS) Focus return (`focus-return --width 320 --height 568`): 655 dialogs closed by Escape, 0 not opened, 0 focus lost.
+3. (PASS) Keyboard audit (`audit keyboard`, 1280 by 800): clean on 460 screens.
+4. (PASS) Arcade stat boxes (`arcade-hud --widths 1280`): no overflow or null text on 9 routes.
+5. (PASS) Tab titles (`title-check`): 459 of 459 game routes name their game; lobby title "Freeplay".
+- Queue status: set 1867 closed; all five passed with no code change. Set 1868 next: five new Vision items from the lane goal, each with its check, written at the start of the next run. The lane's remaining open items are the parked Gumdrop Falls focus ring (Blocked) and the Plinko bucket floor (games lane).
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
