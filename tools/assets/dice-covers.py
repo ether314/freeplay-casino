@@ -218,6 +218,21 @@ def build(key):
     return full.resize((510, 312), Image.LANCZOS)
 
 
+def save_cover(im, dst):
+    """Writes a cover as WebP. With cwebp installed, the sharp-YUV encode at q92 (the chroma filter keeps the dice's edges: 43.0 dB at 276 by 168 device px in 20 KB, against 35.9 dB for PIL's q84 in 14 KB, queue 210 (1)); without it, PIL's q84."""
+    import shutil
+    import subprocess
+    import tempfile
+    cw = shutil.which('cwebp')
+    if cw:
+        with tempfile.TemporaryDirectory() as d:
+            png = os.path.join(d, 'cover.png')
+            im.save(png, 'PNG')
+            subprocess.run([cw, '-q', '92', '-sharp_yuv', '-m', '6', '-quiet', png, '-o', dst], check=True)
+    else:
+        im.save(dst, 'WEBP', quality=84, method=6)
+
+
 MASTER_DIR = None
 
 if __name__ == '__main__':
@@ -237,7 +252,7 @@ if __name__ == '__main__':
     for k in keys:
         im = build(k)
         dst = os.path.join(DICE, f'cover-{k}.webp')
-        im.save(dst, 'WEBP', quality=84, method=6)
+        save_cover(im, dst)
         n = os.path.getsize(dst)
         total += n
         out.append(im)
