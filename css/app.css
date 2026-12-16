@@ -148,7 +148,6 @@ html { scroll-padding-top: 140px; }
 .hero-card::before { content: ''; position: absolute; inset: 8px; z-index: 3; border-radius: 16px; border: 4px dotted rgba(255, 226, 150, 0.85); box-shadow: inset 0 0 0 1px rgba(40, 16, 0, 0.5); pointer-events: none; animation: bulbs 1.4s ease-in-out infinite alternate; } /* UI-L144-1: a 1 px dark inner line keeps the dotted frame legible at small sizes */
 @keyframes bulbs { to { opacity: 0.45; } }
 .hero-text { position: relative; z-index: 2; max-width: 56%; }
-.hero-eyebrow { display: inline-block; font-family: var(--display); font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.6); border-radius: 99px; padding: 3px 12px; margin-bottom: 12px; background: rgba(12, 6, 9, 0.84); }
 
 @media (min-width: 561px) { body .hero-eyebrow { font-size: 12px; } }
 .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.875rem, 4.4vw, 2.875rem); line-height: 1.05; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(40, 16, 0, 0.6)) drop-shadow(0 0 20px rgba(227, 180, 94, 0.25)); }
@@ -687,7 +686,6 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
 @container (max-width: 620px) {
   .hero-gems { opacity: 0.2; width: 80%; }
-  .hero-eyebrow { font-size: 12px; letter-spacing: 0.1em; white-space: nowrap; }
 }
 @container (max-width: 420px) {
   .hero-text { max-width: none; }
@@ -743,7 +741,6 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   /* a machine whose title is on its marquee (an sr-only h1) keeps its return text between Lobby and Paytable: on a row of its own it pushed Vault Rush Boost's SPIN to 850 px on an 844 px phone (art lane, 2026-12-14) */
   .game-head:has(> h1.sr) > .muted.small:not(.gdf-head-note) { flex: 0 1 auto; order: 0; margin-left: auto; text-align: center; }
 
-  .hero-eyebrow { font-size: 12px; letter-spacing: 0.06em; padding: 3px 10px; }
   .filters { gap: 10px; } /* UI-L149-3: 6 px left the 44 px pills almost touching; 10 px separates them */
   .filter { font-size: 13px; padding: 6px 13px; min-height: 44px; display: inline-flex; align-items: center; }
 
@@ -792,7 +789,6 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 @media (max-width: 360px) {
-  .hero-eyebrow { font-size: 12px; letter-spacing: 0.04em; white-space: normal; line-height: 1.35; border-radius: 14px; padding: 4px 12px; text-align: center; max-width: 100%; text-wrap: balance; }
 }
   .ck-dice { gap: 10px; }
   .btn-ghost { min-width: 44px; }
