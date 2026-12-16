@@ -450,6 +450,22 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Coin Pusher's clear button is full size on a 360 by 800 phone
+
+- The Clear button draws at 44 px on a 360 by 800 phone (it drew at 43 px). Nothing changes on larger phones.
+
+## UI lane: the risk buttons of Hailstone, Tree Height, Mirror Maze, Magic Square, Tide Pools and their boosts are full size on a 360 by 800 phone
+
+- The Calm and Wild buttons draw at 44 px on a 360 by 800 phone (they drew at 41 px). Nothing changes on larger phones.
+
+## UI lane: Mines and its boost have no overlapping buttons on a 360 by 800 phone
+
+- The mine-count buttons no longer sit on top of the bet buttons on a 360 by 800 phone: the board is drawn at 92% in that size. Nothing changes on larger phones.
+
+## UI lane: the bet tools and risk buttons of about thirty more games are full size on a 360 by 800 phone
+
+- The half, double and clear buttons and the Calm and Wild risk buttons draw at 44 px on a 360 by 800 phone, on the games that had them at 41 to 43 px. Nothing changes on larger phones.
+
 ## UI lane: Pick Rank and its boost have full-size rank buttons on a 360 by 800 phone
 
 - The thirteen rank buttons and the bet tools draw at 44 px on a 360 by 800 phone (they drew at 41 px). Nothing changes on larger phones.
@@ -1908,6 +1924,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A twenty-first set, **Rootholm**: 45 creatures of an underground burrow (RTH-001 to RTH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of earthy brown walls with a round sunlit window, roots, jars, lanterns, mushrooms and a stepping-stone path that fill in as the rarity rises, with acorn crowns, manes, trims and marks, a card back ringed with acorns, three packs (green Sprout, rust Ember, violet Prism), an acorn-shaped foil glitter and acorn sparks in the rip. The set rack now holds twenty-one sets, so it shows nine and an All chip that opens the picker sheet.
 - Pack Rip: the small rack-chip pictures of all sixty packs were redrawn from the current pack art (they still showed the packs before the stamped crimp and the Hart mascots), and a new check, `tools/playtest/packrip-names.cjs`, confirms that every card name fits its name bar beside the ornaments.
 - Pack Rip: three packs show a new mascot so the rows repeat less: the Glowfen Ember pack a cyan whale (it blended with the orange rays), the Starfall Ember pack a yellow horned ram, and the Rootholm Sprout pack a blue droplet; their lobby banners and small rack chips follow.
+- Pack Rip: the Sandmere Sprout pack shows a green crested blob instead of a violet cat, and the lobby banners of Gearwick, Rainshrine and Archivale now show the same Prism creature (the Hart) as their packs.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Sprout pack's picture is bigger and bolder in eight sets. Cloudreach, Gearwick, Sandmere, Gloomwood, Dawnpetal, Sweetmoor, Gemhollow and Neonvale showed a small winged creature on the label; each now shows a big round or wide creature with ears or a tail, in a color that stands off its pack (Pillowpip, Whirligig, Duskit, Sporepup, Pollenpup, Caramelit, Lumit and Bytelet), and the three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Prism pack's picture is 15 percent bigger in all nineteen sets. The Mythic on the Prism label (a round, haloed creature with a crown) was about two thirds the size of the Ember pack's Legend, so the Prism row read smaller than the other two at the size the rack and the lobby tile draw. The creature now fills more of the label window, with its crown and halo still clear of the set name, and the ribbon text always sits on top of the creature's floor ring (Cloudreach's "PRISM PACK" was crossed by the ring until this). Play money only; the return is still 102%.
