@@ -9470,7 +9470,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2, Roulette's 0 cell after scroll (320 by 640): scrolled 400 px; the element at the cell's centre is the 0 button on both routes (roulette: 614 at rest, 214 after scroll; rouletteboost: 574 and 174). The accepted family is reachable.
 - Item 3, Pick Three and SicBo at 375 by 667: 0 overlapping pairs on four routes (96 controls).
 
-## Queue for set 1657 (set 1656 done; items 1 to 3 next)
+## Set 1657 items 1 to 3 (2026-12-16)
+- Item 1, full 1024 by 768 run: 489 routes, 9467 controls, 134 behind an open modal, 0 known, 8 pairs (exit 1). All 8 are the Dial Window corner pairs; added the 1024x768 key (known 8, 0 pairs).
+- Item 2, Roulette's 0 cell after a 400 px scroll: at 360 by 800 the cell moves from 773 to 373 px (roulette and rouletteboost); at 375 by 667 from 534 to 134 px (roulette) and 517 to 117 px (rouletteboost). On all four routes the element at the cell's centre is the 0 button. Reachable by scroll on both bars.
+- Item 3, full 768 by 1024 run: 489 routes, the same 8 Dial Window pairs (exit 1). Added the 768x1024 key (known 8, 0 pairs).
+
+## Queue for set 1658 (set 1657 done; items 1 to 3 next)
+1. A short-bar check at 1366 by 1024 and 1280 by 800 (the landscape tablets): a full overlap run on each (background, one wait for both). Check: the counts recorded; any family not in a key named, fixed or accepted with its reason.
+2. The landscape phone bars 844 by 390 and 667 by 375: a full overlap run with the existing key set. Check: counts recorded against 0 expected for families not already known.
+3. A repeat of the 320 by 640 full run after this section (the last full run was before the 375 and 412 keys changed), to confirm the 0-pair state on the final tree. Check: 0 pairs, known count recorded.
+
+## Queue for set 1657 (done)
 1. The full 1024 by 768 overlap run on the final tree (desktop, background with a wait). Check: the count recorded; any new family named, fixed or accepted with its reason.
 2. The same reachability probe as set 1656 item 2 for Roulette's 0 cell at 360 by 800 and 375 by 667 (the two bars with accepted Roulette pairs). Check: the 0 cell is the element at its centre after a scroll on both bars.
 3. The full 768 by 1024 tablet overlap run on the final tree (background, after item 1 finishes). Check: the count recorded against the known list.

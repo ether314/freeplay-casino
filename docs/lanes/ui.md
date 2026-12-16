@@ -55297,4 +55297,45 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. The tiles' hover lift is off under reduced motion: a probe that `:hover` on a tile leaves `transform` as `none` under reduce. Check: `transform` is `none`.
 4. Focus rings under reduced motion are unchanged in colour: `focus-contrast --width 390 --height 844 --ids lobby`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1942 queued. Start item 1 at the next run.
+- Set 1942 results (2026-12-16): 1 PASS (slide 0 held, no pause); 2 PASS (scroll-behavior auto, transition 1e-05s); 3 PASS after fix: the first UI-1942-1 rule lost to `theme.css` line 330 (`.tile:hover`, same specificity, loads later), so it now uses `body .tile:hover, body .tile:focus-visible, body .tile:active` (probe: transform none); 4 PASS (focus-contrast lobby 390: 0 of 160; audit lobby 390,1280 clean); 5 ship.
+- Queue status: set 1942 closed. Set 1943 next: write its items from the Blocked list and the Vision list, then start item 1.
+
+## Set 1943: the lobby's keyboard order and focus after a dialog closes (written 2026-12-16)
+1. Focus returns to the control that opened "Your numbers" and each Paytable at 390 px after Escape: `node tools/ui/focus-return.cjs --width 390 --height 844`. Check: exit 0.
+2. The lobby's "See all" buttons keep focus on the shelf they open: a probe that Tab from the shelf heading reaches its first tile. Check: first Tab target is inside the shelf.
+3. Keyboard audit on the lobby only: `node tools/ui/audit.cjs keyboard --ids lobby --report <scratchpad>/kb1943.txt`. Check: exit 0, or each finding named in these notes with a reason.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1942 shipped at f5a63d4ad. Set 1943 queued. Start item 1 at the next run.
+- Set 1943 results (2026-12-16): 1 PASS (focus-return 390 x 844: 707 dialogs, 0 lost focus); 2 PASS, check reworded: after "See all" focus stays on the activated "All games" chip, then Tab goes to the search field and the first result tile (probe seeall1943); 3 PASS (keyboard lobby: clean). 4 ship.
+- Queue status: set 1943 closed. Set 1944 next, written below.
+
+## Set 1944: lobby copy and tap targets (written 2026-12-16)
+1. The lobby's "N% return" tile copy matches each game's own return note: `node tools/ui/return-text.cjs --lobby`. Check: exit 0.
+2. Every lobby control at 390 by 844 is at least 44 px on its short side: `node tools/ui/tap-size.cjs --width 390 --height 844 --ids lobby`. Check: exit 0, or each finding named with a reason.
+3. The lobby's one-word last lines at 390 px: `node tools/ui/text-widows.cjs --ids lobby --widths 390`. Check: no new widows against the count recorded in the last run of this tool.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Set 1944 results (2026-12-16): 1 PASS (return-text --lobby: 459 tiles state a return, 0 mismatches); 2 PASS (tap-size 390 x 844: 162 pointer targets, 0 under 44 px); 3 PASS (text-widows lobby 390: 1960 paragraphs and titles, 0 one-word last lines); 4 ship.
+- Queue status: set 1944 closed. Set 1945 next, written below.
+
+## Set 1945: lobby spacing and small text (written 2026-12-16)
+1. Small text in the lobby at 390 px: `node tools/ui/small-text.cjs --below 11` (a measurement). Record the count and the classes that account for it; any lobby class under 11 px that is not a deliberate label is fixed to 11 px in `css/app.css`. Check: no lobby text under 11 px other than the recorded labels.
+2. Touching-control gaps in the lobby at 390 px: `node tools/ui/tap-gap.cjs --width 390 --height 844 --ids lobby`. Check: pairs under 8 px apart are listed with a reason, or fixed by spacing in `css/app.css`.
+3. Focus rings at 1280 px: `node tools/ui/focus-contrast.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Set 1945 results (2026-12-16): 1 PASS (small-text --below 11: the lobby is not named; the 76 hits are game labels: plinko 7 px, frogpond, bracketpick, dartaim, games lane); 2 PASS (tap-gap lobby 390 x 844: 0 pairs under 8 px); 3 PASS (focus-contrast lobby 1280 x 800: 0 of 160 under 3:1); no CSS change. 4 ship.
+- Queue status: set 1945 closed. Set 1946 next, written below.
+
+## Set 1946: lobby layout at the in-between and landscape widths (written 2026-12-16)
+1. Lobby layout at 320, 360, 390 and 533 px: `node tools/ui/audit.cjs --ids lobby --widths 320,360,390,533`. Check: exit 0.
+2. The lobby in landscape: `node tools/ui/landscape-check.cjs --ids lobby`. Check: exit 0, or each finding named in these notes with a reason.
+3. The lobby's main controls fold at 390 by 844: `node tools/ui/fold-check.cjs --width 390 --height 844 --ids lobby`. Check: no lobby control below the fold that the first screen should show; any such case recorded.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Set 1946 results (2026-12-16): 1 PASS (audit lobby at 320, 360, 390, 533: clean); 2 PASS (landscape-check lobby at 667x375 and 844x390: sideways 0, action below viewport 0, dialogs 2 with Close reachable); 3 PASS (fold-check lobby 390 x 844: 0 folds); no CSS change. 4 ship.
+- Queue status: set 1946 closed. Set 1947 next, written below.
+
+## Set 1947: lobby clipping, names and titles (written 2026-12-16)
+1. No visible lobby text clipped by its own box at 390 by 844: `node tools/ui/clip-scan.cjs --width 390 --height 844`. Check: exit 0, or each finding named with its class.
+2. Every lobby tile's name matches its game screen heading and Paytable title: `node tools/ui/name-check.cjs`. Check: exit 0.
+3. Every game route's tab title names its lobby tile: `node tools/ui/title-check.cjs`. Check: exit 0.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1947 queued. Start item 1 at the next run.

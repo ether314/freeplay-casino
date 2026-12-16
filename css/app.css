@@ -3283,3 +3283,5 @@ body .tile-frame > .tile-pick { top: 38px; }
 @media (max-width: 360px) { body .tile-frame:has(> .tile-pick) > .tile-best { display: none; } }
 /* UI-1924-1: a keyboard focus ring on a Keno bet chip (Keno, Keno Boost) measured 2.13:1 against the stage's dark plate at 1280 by 800 (the violet ring of css/theme.css). A white ring with a dark outer ring keeps 3:1 there. Scoped to Keno from 561 px up: at 390 px the violet ring already passes, and a white ring there fails 8 controls. */
 @media (min-width: 561px) { body .game:is(.keno, .kenoboost) .chips .chip:focus-visible { outline: 3px solid #fff !important; outline-offset: 2px; box-shadow: 0 0 0 5px #1d0f3d; } }
+/* UI-1942-1: under reduced motion a tile does not lift on hover, focus or press (the lift is a movement a visitor asked the page not to make). The shadow and the focus ring still show the state. Measured: a hovered tile at 390 by 844 lifted 4 px (matrix ... -4) before this rule. */
+@media (prefers-reduced-motion: reduce) { body .tile:hover, body .tile:focus-visible, body .tile:active { transform: none; } }
