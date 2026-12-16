@@ -9218,7 +9218,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - 412 by 915 (458 routes): folds 0 of 458 action buttons; under 44 px 0 of 5918 targets. Unchanged by the 480 to 600 px band rules.
 - 390 by 844 overlap sweep: 0 new overlapping pairs; the one printed line is the accepted Keno Boost overlap (Play 30 by 51 px, a known limit in the tool).
 
-## Queue for set 1621 (start item 1 next)
+## Set 1621 items 1 and 2 (2026-12-16)
+- Item 2 (1024 by 600 full-list folds, 460 routes): folds 0 of 459 action buttons. Clear after the desktop back-link, Marbles and band rules.
+- Item 1 (844 by 390 full-list overlap sweep, 461 routes): 0 overlapping pairs; 8800 controls measured, 134 behind an open modal and skipped. Clear after sets 1607 to 1620.
+
+## Queue for set 1622 (start item 1 next)
+1. Vision: Keno Boost at 390 by 844 (the known tool limit: Play 30 by 51 px overlaps a neighbour): measure the bet row alone and find the row's height; a height change that clears it with folds 0 at 390 by 844 is kept; otherwise record the cause. Check: overlap-check and fold-check at 390 by 844 on keno and kenoboost.
+2. Vision: the Lottery squares at 390 by 844 (the set 1599 trade-off is for 360 by 800): test 44 px squares at 390 wide with the grid's gap (check the width fits seven columns). Check: tap-size and fold-check at 390 by 844 and 412 by 915 on lottery.
+3. Vision: a final full-list tap census at 390 by 844 after set 1621 (phone target count), so the next lane sees a clean number. Check: under-44 count recorded in this file.
+
+## Queue for set 1621 (items 1 and 2 done)
 1. Vision: the 844 by 390 chip and pick-rank families (set 1614 record: chips and pick squares at 33 px under the 0.75 stage zoom). Keep parked unless a stage-height change is found; instead, sweep the 844 by 390 overlap census for new pairs since sets 1607 to 1620. Check: overlap-check at 844 by 390 on all routes; any new pair named.
 2. Vision: a 1024 by 600 full-list fold census after set 1620 (the desktop back-link and Marbles rules). Check: folds 0 expected; any new fold named with its cause.
 3. Vision: the Keno Boost overlap at 390 by 844 (Play 30 by 51 px, the known limit): measure the Keno Boost bet row alone; if a row-height change clears it with folds 0 at 390 by 844, make it; if not, record the cause. Check: overlap-check at 390 by 844 on keno and kenoboost.
