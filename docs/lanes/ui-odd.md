@@ -9389,7 +9389,8 @@ The queue has no unblocked item. Five new items, each with its check:
 
 ## Set 1646 item 1 (more looks at 375 by 667, 2026-12-16)
 - Viewed: Lottery (the number grid readable, Quick pick, Clear and Draw on screen) and Blackjack (the shorter table, chips, Deal on screen and the rules line readable). Both clean; no change.
-- Still to view: Baccarat, Lattice Walk, Pachinko, Gem Breaker and Wrath (captured in set 1645).
+- Pachinko viewed too: the board, the bins and Drop a ball on screen; clean.
+- Still to view: Baccarat, Lattice Walk, Gem Breaker and Wrath (captured in set 1645).
 
 ## Queue for set 1646 (next; written 2026-12-16)
 1. (part done in set 1646 item 1: Lottery and Blackjack viewed, clean; Baccarat, Lattice Walk, Pachinko, Gem Breaker and Wrath still to view)
