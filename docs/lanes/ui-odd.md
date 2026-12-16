@@ -9181,10 +9181,13 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1617 item 2 (Keno at 561 by 844, 2026-12-16)
 - Play was 933 px against 844 (the 0.9 zoom gave 877, 0.8 clears it). Fix (UI-1617 comment, css/app.css): Keno and boost screens zoomed 0.8 in the 480 to 600 px, 800 to 900 px band. Result: folds 0, overlaps 0 on 2 routes. Cost: targets under 44 px 0 to 162 of 178 on those two routes (the cells draw smaller). Decided: the fold outranks the tap size, as in the lane's rule; the cost is recorded here, and the board's cell size is the next thing to look at for a later set.
 
-## Queue for set 1617 (item 1 parked, item 2 done; item 3 next)
+## Set 1617 item 3 (Baccarat at 561 by 844, 2026-12-16)
+- Deal was 892 px against 844. Fix (UI-1617 comment, css/app.css): the Baccarat screens are zoomed 0.9 in the 480 to 600 px, 800 to 900 px band, with the bet tools and back link at 49 CSS px (they draw at 44). Result: folds 0 and overlaps 0 on 2 routes; under 44 px 0 of 26 targets. 412 by 915 folds 0 (unchanged).
+
+## Queue for set 1617 (items 1 to 3 done or parked; set 1618 next)
 1. (tried and parked in set 1617, see Blocked) Vision: the 561 by 844 folds, in order of size: Blackjack (Deal 947 px against 844, 103 under), Keno and Boost (Play 933), Baccarat and Boost (892). Take Blackjack first: measure its stage's height at 561 by 844 (fold-check and a probe of the bet panel), then a band rule for 480 to 600 px wide and 800 to 900 px tall. Check: fold-check at 561 by 844, 390 by 844 and 412 by 915 (no new fold); overlap-check at the same bars.
 2. (done in set 1617, the cost recorded) Vision: Keno and Boost at 561 by 844 (Play 933 against 844): the board height is the cause (set 1512 record: the board is 564 px tall at 667 by 375). Test one board height cap in the 480 to 600 px band. Check: fold-check at 561 by 844; overlap-check on keno and kenoboost at 561 by 844 and 390 by 844.
-3. Vision: Baccarat and Boost at 561 by 844 (Deal 892 against 844): the 0.9 zoom of UI-O1363-1 is for 412 by 915; test the same 0.9 zoom for 480 to 600 px wide at 800 to 900 px tall. Check: fold-check at 561 by 844 and 412 by 915; tap-size on baccarat at 561 by 844 (under-44 recorded).
+3. (done in set 1617) Vision: Baccarat and Boost at 561 by 844 (Deal 892 against 844): the 0.9 zoom of UI-O1363-1 is for 412 by 915; test the same 0.9 zoom for 480 to 600 px wide at 800 to 900 px tall. Check: fold-check at 561 by 844 and 412 by 915; tap-size on baccarat at 561 by 844 (under-44 recorded).
 
 ## Queue for set 1616 (items 1 to 3 done)
 1. (done in set 1616) Vision: a regression census at the 360 by 800 phone bar (full list): fold-check and tap-size, after sets 1607 to 1615. Check: folds recorded (set 1605 had 2: Lottery parked and Sum to Ten, fixed); any new fold named; under-44 count recorded against 49.
