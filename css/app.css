@@ -1315,6 +1315,10 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game.slots { zoom: 0.7; } }
 /* UI-O1637-8: Gumdrop Falls' SPIN sat 21 px (base) and 39 px (Boost) under the fold at 375 by 667 even at 85% (SPIN 688 and 706). A 0.75 zoom on the .gumdropfalls class in the same band; its 320 px rule (set 1631) is unchanged. */
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game.gumdropfalls { zoom: 0.75; } }
+/* UI-O1637-10: the card tables' Deal sat 25 to 54 px under the fold at 375 by 667 even at 85% (Blackjack 718, Baccarat 692, Lattice Walk 721). A 0.75 zoom for those six screens in the same band. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game:is(.blackjack, .blackjackboost, .baccarat, .baccaratboost, .latticewalk, .latticewalkboost) { zoom: 0.75; } }
+/* UI-O1637-10b: Blackjack's 3D felt is shorter in the same 375 band (the felt is 214 px at 320, as set 1636), so its Deal clears the fold at 0.75. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game:is(.blackjack, .blackjackboost) .felt.is3d { height: 214px; } }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */
