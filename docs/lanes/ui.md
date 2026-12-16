@@ -54297,3 +54297,18 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 
 
 
+
+## Set 1873: the dead rules, group 2 by hand (2026-12-16)
+- Item 1 (DONE): removed the `coinflipboost` alternative from 33 `:is(...)` lists. No `coinflipboost` route exists in `js/main.js` (only `id: 'coinflip'`). Check: `style-diff` on `coinflip@390`, `coinflip@1280`, `-@390`: compare exit 0, "clean (3 screens)".
+- Item 2 (DONE): removed the single-selector rules `.wj-board` (`body .game:is(.waterjugs, .waterjugsboost) > .wj-board`) and `.bac-player` (`body .game:is(.baccarat, .baccaratboost) .bac-zone.bac-player`). Check: `style-diff` on `waterjugs@390`, `baccarat@390`, `lobby@390`, `-@390`: compare exit 0, "clean (4 screens)".
+- Item 3 (DONE): removed the two `.hero-card.has3d` rules (the `@container` rule for `.hero-3d` and the landscape rule for `canvas`). `has3d` and `hero-3d` are in no script. Check: `style-diff` on `-@390`, `-@1280` before and after: compare exit 0, "clean (2 screens)".
+- Set 1872 closed: items 1 and 2 done.
+- Queue status: set 1873 done. Next: set 1874, five Vision items, started at the next run.
+
+## Set 1874: the last dead names (2026-12-16)
+- Item 1 (DONE): removed `.brand-tag` from the comma list `.brand-tag, .icon-btn { display: none; }`, which is now `.icon-btn` only. Check: `style-diff` on `-@390` and `-@1280` before and after: compare exit 0, "clean (2 screens)".
+- Item 2 (DONE): `dead-classes.cjs` now reports 885 names, 6 mentioned by no script. `.brand-tag` is gone from the list. `.c1000` is built from a template string and is live (keno, mines); the other four are checked as live in set 1871 or are template names. No CSS change.
+- Queue status: set 1874 items 1 and 2 done. Next, the Vision items (queued in order):
+  3. Lobby tile-badge contrast at 1280 px: `audit.cjs contrast --ids - --widths 1280 --height 800`. Check: exit 0.
+  4. Phone-width header spacing at 320 px for the game heads: `text-spacing.cjs --width 320 --height 568`. Check: exit 0.
+  5. Focus outline on the lobby shelf cards at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids -`. Check: exit 0.

@@ -9249,12 +9249,21 @@ The queue has no unblocked item. Five new items, each with its check:
 - Zoom 0.9 to 0.85 in the landscape band (app.css, the threedoors rule): targets under 44 px 18 to 16; folds 0; overlaps 0 (2 routes). Kept: small gain, nothing lost. The remaining 16 are the door and pick buttons at the stage's own size, parked as the fold-priority trade-off.
 
 ## Set 1625 item 1 (keno overlap at 1280 by 720, resolved 2026-12-16)
-- Cause (measured): the keno page is 995 px tall in a 720 px window, and the sticky bet line (658 to 720) sat over the full-width chip row (660 to 720) at rest. Fix: `body .game:is(.keno, .kenoboost) { zoom: 0.85 }` in the 1024-plus, 600 to 799 px band (app.css, set 1625 block). Result: overlaps 8 to 0 at 1280 by 720, 0 at 1024 by 600 and 1280 by 800; folds 0 at all three; small targets on the two routes 160 to 168 (the dock buttons shrink; the overlapped ones could not be tapped). The two failed tries above stay in Blocked as the record.
+- Cause (measured): the keno page is 995 px tall in a 720 px window, and the sticky bet line (658 to 720) sat over the full-width chip row (660 to 720) at rest. Fix: `body .game:is(.keno, .kenoboost) { zoom: 0.75 }` in the 1024-plus, 600 to 799 px band (app.css, set 1625 block). The 85 percent first try left 8 pairs at 1024 by 768 (the full sweep, same family), and 80 percent did too; 75 percent clears it. Result: overlaps 8 to 0 at 1280 by 720, 1024 by 768 and 1024 by 600 (1280 by 800 was clean before, outside the band); folds 0 at all three; small targets on the two routes 160 to 168 (the dock buttons shrink; the overlapped ones could not be tapped). The two failed tries above stay in Blocked as the record.
 
-## Queue for set 1625 (next; written 2026-12-16)
+## Set 1625 items 2 and 3 (2026-12-16)
+- Item 2, overlap sweep at 1024 by 768 (463 routes, 8847 controls): 8 pairs, all keno and keno boost (Add against Halve, Double and Play), the same family as item 1. The 85 and 80 percent zooms did not clear them; 75 percent does (0 pairs at 1024 by 768, 1280 by 720 and 1024 by 600; folds 0). Shipped as 136c0b1c4.
+- Item 3, tap census at 768 by 1024 (5986 targets): 0 under 44 px. Nothing to fix at this bar.
+
+## Queue for set 1626 (next; written 2026-12-16)
+1. Full-list overlap sweep at 1280 by 800 after set 1625 (keno change is outside its band, so a check is needed): `node tools/ui/overlap-check.cjs --width 1280 --height 800`. Check: overlapping pairs 0 or each one fixed or parked with evidence.
+2. Keno at 1280 by 720 and 1024 by 768 for the zoom: measure the pays and chip row at 75 percent and whether the keno board's own small cells (160 at 34 by 34 px) can grow there without a fold or overlap. Check: overlap-check and fold-check stay 0 at both bars; small-target count recorded either way.
+3. Phone 390 by 844 full-list fold check after the set 1624 and 1625 CSS changes: `node tools/ui/fold-check.cjs --width 390 --height 844`. Check: folds 0 (or each one fixed or parked with evidence).
+
+## Queue for set 1625 (done; items 1 to 3 shipped or recorded)
 1. (done in set 1625: zoom 85 percent in the band, overlaps 0) Keno overlap at 1280 by 720: try a third approach, the bet line's sticky offset only in the 600 to 799 px band (position static there, or a bottom offset that keeps Play in view). Check: overlap-check and fold-check at 1280 by 720 for keno and kenoboost both 0; 1024 by 600 and 1280 by 800 still 0.
-2. Overlap sweep at 1024 by 768 (not run in this lane since set 1622): `node tools/ui/overlap-check.cjs --width 1024 --height 768`. Check: overlapping pairs recorded; any new pair fixed or parked with its evidence.
-3. Tablet 768 by 1024 small-target census (last run before set 1623): `node tools/ui/tap-size.cjs --width 768 --height 1024`. Check: count per family recorded; any family with a fix that adds no fold or overlap done.
+2. (done in set 1625: 8 keno pairs, cleared by a 75 percent zoom) Overlap sweep at 1024 by 768 (not run in this lane since set 1622): `node tools/ui/overlap-check.cjs --width 1024 --height 768`. Check: overlapping pairs recorded; any new pair fixed or parked with its evidence.
+3. (done in set 1625: 0 under 44 px) Tablet 768 by 1024 small-target census (last run before set 1623): `node tools/ui/tap-size.cjs --width 768 --height 1024`. Check: count per family recorded; any family with a fix that adds no fold or overlap done.
 
 ## Queue for set 1624 (done; items 1 to 3 shipped or parked)
 1. (done in set 1624: census recorded, no change) 1280 by 720 small-target census after set 1623 (`node tools/ui/tap-size.cjs --width 1280 --height 720`): record the count per family and the three largest, and fix one family only if its fix adds no fold or overlap. Check: census recorded; fold-check and overlap-check at 1280 by 720 both 0 after any change.
