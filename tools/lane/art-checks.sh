@@ -12,6 +12,12 @@
 # tile-sweep-all (queue 202 item 1) runs the lobby tile sweep in all three rules at the SWEEP_FLOOR dB floor (default 38).
 # Not called by ship.cjs: it needs Pillow and numpy, and the smoke test is the push gate.
 set -u
+# --selftest-only (queue 243 (2)): just the owner-less refusal test from queue 242 (3), about a second, for a session that edits the board list.
+if [ "${1:-}" = "--selftest-only" ]; then
+  st_out=$(python3 tools/assets/board-panels.py --selftest 2>&1); st_code=$?
+  printf '%s\n' "$st_out" | grep -E '^SELFTEST' | tail -1
+  exit "$st_code"
+fi
 # --blocks (queue 232 (2)): the --quick gate with a time per block (the gap since each block's line printed), then the gate's own exit code.
 if [ "${1:-}" = "--blocks" ]; then
   art_dirty=$(git status --porcelain | wc -l)
@@ -43,7 +49,10 @@ def owner_of(name):
 
 slow = sorted(rows, reverse=True)[:3]
 boards = os.environ.get('ART_BOARDS', '') or 'board list not read'
-tree = 'clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
+# queue 243 (3): the verdict says whether the owner-less refusal still holds (the selftest-owner-less line of the gate)
+st = [v for v in verdicts if v.startswith('selftest-owner-less')]
+boards += ', selftest ' + ('ok' if st and re.search(r'\\bexit 0\\b', st[0]) else ('FAILED' if st else 'not run'))
+tree ='clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
 print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s (%s)' % (n, g, owner_of(n)) for g, n in slow)), flush=True)
 print('VERDICT LINES', flush=True)
 for v in verdicts:
