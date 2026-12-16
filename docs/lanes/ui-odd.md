@@ -9285,10 +9285,20 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1, Gumdrop Falls at 320 by 640: fold 2 to 0 with a 75 percent stage zoom (shipped 2362e02b9).
 - Item 2, Pack Rip at 320 by 640: one pair left; two tries failed, parked in Blocked.
 
-## Queue for set 1632 (next; written 2026-12-16)
-1. Full-list overlap sweep at 1280 by 1024 (a 5:4 desktop window, never run in this lane): `node tools/ui/overlap-check.cjs --width 1280 --height 1024`. Check: overlapping pairs recorded; any new pair fixed or parked with evidence.
-2. The 360 by 800 Roulette and Keno parked pairs (sets 1628 and 1629): re-measure after the set 1630 and 1631 CSS changes, in case the layout has moved, and record the new count. Check: counts recorded; no new fold at 360 by 800.
-3. Vision: a short tablet overlap check at 768 by 1024 after set 1625 (keno zoom in the 600 to 799 band does not reach it, but check). Check: overlapping pairs 0 or recorded.
+## Set 1632 items 1 to 3 (2026-12-16)
+- Item 1, overlap sweep at 1280 by 1024 (465 routes, 8911 controls): 0 pairs. Clean.
+- Item 2, re-measure of the parked 360 by 800 pairs (roulette, rouletteboost, keno, kenoboost): 18 pairs (Roulette 6, Keno 12), 0 folds; the same as the parked count, so the layout has not moved.
+- Item 3, overlap sweep at 768 by 1024 (465 routes): 0 pairs. Clean.
+
+## Queue for set 1633 (next; written 2026-12-16)
+1. Overlap sweep at 1024 by 1366 (iPad Pro portrait; the fold was 0 in set 1629, the overlaps were not run): `node tools/ui/overlap-check.cjs --width 1024 --height 1366`. Check: overlapping pairs recorded; any new pair fixed or parked with evidence.
+2. Small-target census at 390 by 844 (the primary bar), by family, since sets 1624 to 1631 changed several phone bands: `node tools/ui/tap-size.cjs --width 390 --height 844`. Check: count and families recorded; any family newly under 44 px by a set of this run named and fixed only if the fix adds no fold or overlap.
+3. Landscape 844 by 390 check after set 1631 (the gumdrop stage zoom is in the 340-and-under band, so it should not reach it): `node tools/ui/landscape-check.cjs`. Check: sideways 0, below 0, dialog close out of reach 0; any change named.
+
+## Queue for set 1632 (done; items recorded)
+1. (done in set 1632: 0 pairs) Full-list overlap sweep at 1280 by 1024 (a 5:4 desktop window, never run in this lane): `node tools/ui/overlap-check.cjs --width 1280 --height 1024`. Check: overlapping pairs recorded; any new pair fixed or parked with evidence.
+2. (done in set 1632: 18 pairs, unchanged) The 360 by 800 Roulette and Keno parked pairs (sets 1628 and 1629): re-measure after the set 1630 and 1631 CSS changes, in case the layout has moved, and record the new count. Check: counts recorded; no new fold at 360 by 800.
+3. (done in set 1632: 0 pairs) Vision: a short tablet overlap check at 768 by 1024 after set 1625 (keno zoom in the 600 to 799 band does not reach it, but check). Check: overlapping pairs 0 or recorded.
 
 ## Queue for set 1631 (done; items recorded or parked)
 1. (done in set 1631: 75 percent stage zoom, folds 0) Gumdrop Falls and boost at 320 by 640: SPIN is below the fold (2 folds, pre-existing). Measure the stage and bet row heights at that size and try a 340-and-under, 660-and-under band zoom on the stage (not the dock). Check: fold-check at 320 by 640 0 for both; overlap-check 0 kept; 390 by 844 unchanged.
