@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Decided (set 1599, Lottery at 360 by 800): 49 number squares at 41 px. Seven columns fill the phone's width, so 47 px squares would not fit; six columns add two rows and push Draw further under the fold. Trade-off kept; the only small targets left in the full 360 by 800 census.
 - Parked (set 1596, Roulette and boost at 360 by 800): the table wrap starts at 754 px and is 742 px tall, and the Bet on 0 cell overlaps Spin by 11 to 16 px. Needs a stage layout change. Tried: none yet.
 - Parked (set 1596, Keno and boost at 360 by 800): the board screen is 924 px tall (220 to 1144), and its numbers 51 to 54 overlap Halve, Double and Play. Needs a board height change. Tried: none yet.
 - Closed (set 1594): Pick Rank and boost, the 41 px trade-off from set 1524. Fixed with 47 px CSS in the 360 band, folds 0.
@@ -9092,8 +9093,11 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1597 (2026-12-16)
 - Item 2 (13 families with 2 small targets per route at 360 by 800): the Calm and Wild risk buttons of Hailstone, Tree Height, Mirror Maze, Magic Square and Tide Pools (with boosts) at 47 px CSS in the 360 band. Ten routes: folds 0, overlaps 0 (180 controls), under 44 px 0 (130 targets). Left: Coin Pusher's `Clear` button (144 by 43 px, one target) and the rest of the 360 list (census of set 1595).
 
-## Queue for set 1599 (start item 1 next)
-1. Lottery at 360 by 800, the last 49 small targets (number buttons at 41 px): needs a stage layout change (its Draw button is 104 px under the fold). Probe: measure the number grid's columns; a 6-column grid instead of 8 would make the numbers 47 px without a taller grid. Check: under 44 px 0; fold-check 0 (Draw at or under 800).
+## Set 1599 (2026-12-16)
+- Item 1 (Lottery's 49 number buttons at 360 by 800): the grid is 7 columns of aspect-ratio 1 squares (lottery.css line 4), so each square is set by the width of the panel (about 300 px of content at 360 px), not by a height rule. At 47 px each, 7 columns need about 365 px with gaps, wider than the phone. Six columns need nine rows, which adds height and would push Draw further under the fold (already 104 px under). Decided: the 41 px squares stay; recorded as a width-bound trade-off in Blocked, not a fold fix. The 49 targets are the only small targets left in the full 360 by 800 census.
+
+## Queue for set 1600 (start item 2 next)
+1. (decided in set 1599: width-bound trade-off, see Blocked.)
 2. Roulette and Keno overlaps at 360 by 800 (parked, set 1596): probe the board height. Check: overlap-check 0 on both routes.
 3. Vision: the 412 by 915 full-list tap census after sets 1592 to 1598 (phone bar). Check: total under 44 px recorded; 0 folds.
 
