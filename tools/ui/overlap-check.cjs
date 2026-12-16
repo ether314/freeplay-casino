@@ -51,6 +51,11 @@ const KNOWN_OVERLAPS = {
     dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
   },
+  // set 1647: the same Dial Window corner pairs at 320 by 568 (the ring geometry, not a new limit; the zoom scales both sides).
+  '320x568': {
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+  },
   // set 1639: the same Dial Window corner pairs on the phone bars 360 by 800 and 375 by 667 (measured with and without the
   // band zoom: the zoom scales both sides, so the count does not move). Not a new limit: the ring is the same 250 px dial.
   '360x800': {
