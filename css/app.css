@@ -3101,6 +3101,8 @@ body .game:is(.diceduel, .diceduelboost) .ck-pay { color: #3d3358; }
   body .game:is(.horses, .horsesboost, .baccarat, .baccaratboost, .coinpusher, .nudge, .nudgeboost, .diceduel, .diceduelboost, .cheapestroute, .cheapestrouteboost, .mirrormaze, .mirrormazeboost, .tidepools, .tidepoolsboost, .mapcolors, .mapcolorsboost, .hailstone, .treeheight, .treeheightboost, .stacksort, .stacksortboost, .latincheck, .latincheckboost, .magicsquare, .magicsquareboost, .ladderclimb, .ladderclimbboost, .stablematch, .stablematchboost, .hailstoneboost, .compasspick, .compasspickboost) :is(.cr-riskbtn, .mc-riskbtn, .ss-riskbtn, .lc-riskbtn, .cc-riskbtn, .sg-riskbtn, .gt-riskbtn, .sm-riskbtn, .ldc-riskbtn) { min-height: 47px; }
 }
 
+/* UI-1850-1: the TOTAL BET label on Gem HD and Greed prints #f1ecfc on a brown stage, 4.1:1 at 320 by 568 (WCAG AA 4.5:1); the label is white there (about 6:1). */
+body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff; }
 /* Set 1596: Mines and boost at 360 by 800: the mine-count buttons ended 19 px under the bet panel's top, so they overlapped the Add buttons. The board takes 0.92 zoom in this band, which frees the room. */
 @media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
   body .game:is(.mines, .minesboost) .mn-screen { zoom: 0.92; }
@@ -3112,4 +3114,17 @@ body .game:is(.diceduel, .diceduelboost) .ck-pay { color: #3d3358; }
 }
 @media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
   body .game.coinpusher button.btn { min-height: 47px; }
+}
+
+/* Set 1602: Baccarat and boost at 412 by 915 draw their bet tools and header back link at 40 px under the 0.9 zoom of UI-O1363-1; 49 px in CSS draws them at 44 px. */
+@media (orientation: portrait) and (min-width: 381px) and (max-width: 420px) and (min-height: 880px) and (max-height: 940px) {
+  body .game:is(.baccarat, .baccaratboost) .game-head a.back { min-height: 49px; }
+  body .game:is(.baccarat, .baccaratboost) .dice-bet-tools > .btn { min-width: 49px; min-height: 49px; }
+}
+
+/* Set 1603: Lattice Walk and boost at a phone's height (360 by 800 and 412 by 915): the board's grid is 240 px wide, not 300, so its rows are shorter and Deal ends on screen. */
+@media (max-width: 420px) and (min-height: 760px) and (max-height: 940px) {
+  body .game:is(.latticewalk, .latticewalkboost) .lwk-grid { max-width: 200px; }
+  body .game:is(.latticewalk, .latticewalkboost) .bj-panel { margin-top: 10px; }
+  body .game:is(.latticewalk, .latticewalkboost) .lwk-board { padding: 6px 8px 4px; }
 }
