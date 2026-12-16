@@ -61,6 +61,16 @@
     (fill-poly image layer (poly '(-0.025 -0.52) '(0.025 -0.52) '(0.025 0.34) '(-0.025 0.34)) '(90 60 44))
     (fill-poly image layer (poly '(0.0 -0.52) '(0.2 -0.47) '(0.0 -0.42)) '(236 84 70))))
 
+;; round 78 (Millstead): a tulip about `len` high turned by angle `a` (a = 0 has the cup pointing up), centered on (x, y): a cup of three petals in c1 with a pale stripe in c2, and a green stem and leaf in c3
+(define (back-tulip image layer x y a len c1 c2 c3)
+  (let* ((ca (cos a)) (sa (sin a)) (k len))
+    (define (pt u v) (list (+ x (* k u ca) (- (* k v sa))) (+ y (* k u sa) (* k v ca))))
+    (define (poly . ps) (apply append (map (lambda (q) (pt (car q) (cadr q))) ps)))
+    (fill-poly image layer (poly '(-0.026 0.16) '(0.026 0.16) '(0.026 0.54) '(-0.026 0.54)) c3)
+    (fill-poly image layer (poly '(0.02 0.5) '(0.27 0.2) '(0.02 0.32)) c3)
+    (fill-poly image layer (poly '(-0.2 0.2) '(-0.32 -0.05) '(-0.34 -0.5) '(-0.14 -0.28) '(0.0 -0.56) '(0.14 -0.28) '(0.34 -0.5) '(0.32 -0.05) '(0.2 0.2)) c1)
+    (fill-poly image layer (poly '(-0.06 0.12) '(-0.08 -0.2) '(0.0 -0.5) '(0.08 -0.2) '(0.06 0.12)) c2)))
+
 ;; round 66 (Playmoor): a toy block of side `len` turned by angle `a`, centered on (x, y): the block in c1, a lighter face inside it in c2 and a round pip on the face
 (define (back-block image layer x y a len c1 c2)
   (let* ((ca (cos a)) (sa (sin a)) (k (* len 0.5)))
@@ -153,7 +163,7 @@
 
 (define (card-back-job job)
   (let* ((out (list-ref job 0)) (title (list-ref job 1)) (dark (list-ref job 2)) (mid (list-ref job 3)) (light (list-ref job 4)) (glow (list-ref job 5)) (seed (list-ref job 6))
-         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (moon (equal? theme "moon")) (neon (equal? theme "neon")) (paper (equal? theme "paper")) (fair (equal? theme "fair")) (glass (equal? theme "glass")) (shrine (equal? theme "shrine")) (library (equal? theme "library")) (burrow (equal? theme "burrow")) (playroom (equal? theme "playroom")) (apiary (equal? theme "apiary")) (harbor (equal? theme "harbor")) (clean (or (equal? theme "harbor") (equal? theme "apiary") (equal? theme "playroom") (equal? theme "burrow") (equal? theme "library") (equal? theme "shrine") (equal? theme "glass") (equal? theme "fair") (equal? theme "paper") (equal? theme "neon") (equal? theme "moon") (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
+         (theme (if (> (length job) 7) (list-ref job 7) "")) (night (equal? theme "night")) (frost (equal? theme "frost")) (deep (equal? theme "deep")) (cinder (equal? theme "cinder")) (sky (equal? theme "sky")) (gear (equal? theme "gear")) (dune (equal? theme "dune")) (wood (equal? theme "wood")) (bloom (equal? theme "bloom")) (sweet (equal? theme "sweet")) (cave (equal? theme "cave")) (storm (equal? theme "storm")) (moon (equal? theme "moon")) (neon (equal? theme "neon")) (paper (equal? theme "paper")) (fair (equal? theme "fair")) (glass (equal? theme "glass")) (shrine (equal? theme "shrine")) (library (equal? theme "library")) (burrow (equal? theme "burrow")) (playroom (equal? theme "playroom")) (apiary (equal? theme "apiary")) (harbor (equal? theme "harbor")) (mill (equal? theme "mill")) (clean (or (equal? theme "mill") (equal? theme "harbor") (equal? theme "apiary") (equal? theme "playroom") (equal? theme "burrow") (equal? theme "library") (equal? theme "shrine") (equal? theme "glass") (equal? theme "fair") (equal? theme "paper") (equal? theme "neon") (equal? theme "moon") (equal? theme "storm") (equal? theme "bloom") (equal? theme "sweet") (equal? theme "cave") (equal? theme "wood") (equal? theme "dune") (equal? theme "gear") (equal? theme "night") (equal? theme "gold") (equal? theme "frost") (equal? theme "deep") (equal? theme "cinder") (equal? theme "sky"))) (r (rng-make (* 131 (list-ref job 6))))
          (W 640) (H 896) (cx 320) (cy 448)
          (image (car (gimp-image-new W H RGB)))
          (bg (car (gimp-layer-new image W H RGBA-IMAGE "bg" 100 LAYER-MODE-NORMAL))))
@@ -675,6 +685,31 @@
                       (begin
                         (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) '(96 84 24) (* rad 1.6))
                         (fill-ellipse image gl x y rad rad '(255 244 180) 0)))
+                  (loop (+ k 1)))))
+          (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
+    ;; Millstead: a ring of ten tulips round the compass star (cups pointing outward; red, yellow and pink in turn, a pale bead between each pair, a thin pale ring) and a few drifting petals (wholly inside the canvas, clear of the title bands)
+    (if mill
+        (let ((qv (new-layer image "tulips" W H LAYER-MODE-NORMAL 100)) (gl (new-layer image "mill-glow" W H LAYER-MODE-SCREEN 100))
+              (c1s '((236 54 72) (252 202 62) (240 124 176))) (c2s '((252 236 214) (255 250 230) (255 240 244))) (gs '((120 40 50) (110 90 20) (110 50 80))))
+          (gimp-image-select-ellipse image CHANNEL-OP-REPLACE (- cx 214) (- cy 214) 428 428)
+          (gimp-image-select-ellipse image CHANNEL-OP-SUBTRACT (- cx 210) (- cy 210) 420 420)
+          (gimp-context-set-foreground '(250 240 214))
+          (gimp-edit-fill qv FILL-FOREGROUND)
+          (gimp-selection-none image)
+          (let loop ((k 0))
+            (if (< k 10)
+                (let* ((a (* k 0.628319)) (xc (+ cx (* 244 (cos a)))) (yc (+ cy (* 244 (sin a)))) (ab (+ a 0.314159)) (xb (+ cx (* 214 (cos ab)))) (yb (+ cy (* 214 (sin ab)))) (i (modulo k 3)))
+                  (fill-ellipse image gl xc yc 52 52 (list-ref gs i) 28)
+                  (back-tulip image qv xc yc (- a 1.570796) 104 (list-ref c1s i) (list-ref c2s i) '(70 150 80))
+                  (fill-ellipse image qv xb yb 7 7 '(250 240 214) 0)
+                  (loop (+ k 1)))))
+          (let loop ((k 0))
+            (if (< k 40)
+                (let* ((rad (between r 2.2 4.6)) (x (between r (+ rad 16) (- W rad 16))) (y (between r (+ rad 136) (- 746 rad))))
+                  (if (> (+ (expt (- x cx) 2) (expt (- y cy) 2)) 84000)
+                      (begin
+                        (fill-ellipse image gl x y (* rad 2.6) (* rad 2.6) '(96 50 70) (* rad 1.6))
+                        (fill-ellipse image gl x y rad rad '(255 214 226) 0)))
                   (loop (+ k 1)))))
           (plug-in-gauss RUN-NONINTERACTIVE image gl 0.5 0.5 0)))
     ; Rootholm: a ring of ten acorns round the compass star (caps pointing outward, tan and olive green in turn, a pale bead between each pair, a thin pale ring) and a few fireflies (wholly inside the canvas, clear of the title bands)
