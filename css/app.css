@@ -2997,3 +2997,12 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
   body .game:is(.latincheck, .roundrobin, .codebreaker, .magicsquare, .subsetsum, .pairparity, .twinorsuit, .tripleheads, .majoritycoins, .doubleheads, .mixedcoins, .doubleace, .quadheads, .flushthree, .bothblack) .bj-panel > .bet-line { row-gap: 4px; }
   body .game:is(.latincheck, .roundrobin, .codebreaker, .magicsquare, .subsetsum, .pairparity, .twinorsuit, .tripleheads, .majoritycoins, .doubleheads, .mixedcoins, .doubleace, .quadheads, .flushthree, .bothblack) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
 }
+
+/* Set 1563: Lucky Five and boost at zoom 1 in the 330 px landscape band, with the bet-line gap and wrapping bet tools. */
+@media (orientation: landscape) and (max-height: 330px) {
+  body .game:is(.lucky5, .lucky5boost) { zoom: 1; }
+  body .game:is(.lucky5, .lucky5boost) .bj-panel { zoom: 1; }
+  body .game:is(.lucky5, .lucky5boost) .bj-panel > .chips { zoom: 1; }
+  body .game:is(.lucky5, .lucky5boost) .bj-panel > .bet-line { zoom: 1; row-gap: 4px; }
+  body .game:is(.lucky5, .lucky5boost) .dice-bet-tools { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+}

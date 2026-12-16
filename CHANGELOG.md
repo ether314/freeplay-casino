@@ -439,6 +439,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Lucky Five and its boost have full-size chips on a short landscape phone
+
+- Lucky Five and Lucky Five Boost keep full-size chips and bet buttons when the phone is held sideways and under 330 px tall, with the bet tools wrapping onto a second row where needed.
+
 ## UI lane: 15 more card, dice and puzzle games have fuller chips and buttons on a short landscape phone
 
 - Latin Check, Round Robin, Codebreaker, Magic Square, Subset Sum, Pair Parity, Twin or Suit, Triple Heads, Majority Coins, Double Heads, Mixed Coins, Double Ace, Quad Heads, Flush Three and Both Black, with their boosts, now keep full-size chips and bet buttons when the phone is held sideways and under 330 px tall. Their bet tools wrap onto a second row where needed.
