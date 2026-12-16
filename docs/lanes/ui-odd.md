@@ -9128,9 +9128,14 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1608 (2026-12-16)
 - Item 1 (landscape 667 by 375 full-list census, 453 screens): sideways 0, dialogs with Close out of reach 0, main action below the viewport 2 (Three Doors and boost, 14 px). Fixed by the 0.9 zoom in the 331 to 400 px band up to 700 px wide (the Set 1608 comment in css/app.css): main action below 0, overlaps 0, targets under 44 px 18 at 667 by 375 (decided, Blocked above); 844 by 390 targets under 44 px 0.
 
-## Queue for set 1609 (start item 1 next)
-1. Vision: the 667 by 375 full-list small-target count (tap-size) after the Three Doors zoom, naming any route over 20 targets. Check: count recorded.
-2. Vision: the 1024 by 768 full-list small-target count (tap-size) to compare with 1024 by 600. Check: count recorded in the census table; any route under 44 px named.
+## Set 1609 (2026-12-16)
+- Item 1 (667 by 375 small targets, after set 1608): 18 under 44 px on Three Doors and boost (the decided cost, Blocked above); every other route under 44 px 0 at this bar.
+- Item 2 (1024 by 768 full-list tap census, 450 routes): 69 targets under 44 px of 5920 (1 search clear button checked). By route: marbles 6; slots, gem3d, vaultrush, slotsboost, pride, greed, wrath, envy, sloth, gluttony, lust, girls, wheel 4 each; vaultboost 3, gemhd 3, arcade 3; bingo 1, coinpusher 1. Folds at this bar were 0 in the set 1607 census.
+- By kind: the +/- step buttons (button.step, 24 to 27 px, 28 targets), the pm buttons (button.pm-btn, 30 to 35 px, about 27), the mb-pick squares (35 px, 5) and the back link (35 to 37 px, 3). The back link is the set 1607 rule and sits under 44 px here, so the rule's match at 1024 by 768 is not complete. Not changed in this set: the step and pm buttons are in the game-specific stages (a per-game size decision), and the next set reads the back link's computed height before any rule.
+
+## Queue for set 1609 (items 1 and 2 done in set 1609; start item 3 next)
+1. (done: 667 by 375 targets, 18 on Three Doors, decided.)
+2. (done: 1024 by 768 targets, 69, by kind in set 1609.)
 3. Vision: the full 1280 by 720 tap-size census (after UI-1607 rules), naming the lottery squares and the 42 to 45 px bet tools by route. Check: counts recorded; no new fold.
 
 ## Set 1604 (2026-12-16)
