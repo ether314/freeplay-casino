@@ -852,7 +852,7 @@ class Build:
         elif kind == "sail":  # a dark wet-wood band and three big sails on thick masts (five narrow ones overlapped into spikes): coral, cream and sun yellow, the middle one tallest; the middle two carry a smaller jib on top
             sw, sr, sy, sk = self.trim_mats("sail")
             band(sk)
-            cols = {0: sr, 2: sw, 4: sy}
+            cols = {0: sw, 2: sr, 4: sw}  # round 75: cream sails beside a coral one (cream in the middle merged with the Mythic's white halo ring)
             for i, x, y, h_, mid in tips:
                 if i not in cols:
                     continue
@@ -860,7 +860,7 @@ class Build:
                 for ob in sail_mesh("csl", Vector((x * 1.15, y - 0.03, zt + 0.04 + ww * 0.5)), ww, 0.016, cols[i], sk, rot=rot_euler(0, (i - 2) * 0.12, 0)):
                     self.add(ob)
                 if mid > 0.4:  # a smaller jib above the middle sail, in coral
-                    for ob in sail_mesh("csl2", Vector((x * 1.15, y - 0.03, zt + 0.04 + ww * 0.5 + 0.42)), ww * 0.55, 0.016, sr, sk, rot=rot_euler(0, 0.1, 0)):
+                    for ob in sail_mesh("csl2", Vector((x * 1.15, y - 0.03, zt + 0.04 + ww * 0.5 + 0.42)), ww * 0.55, 0.016, sy, sk, rot=rot_euler(0, 0.1, 0)):
                         self.add(ob)
         elif kind == "quill":  # an ink-dark band and five feather quills: pale gold in the middle, burgundy beside it, ink blue outside
             qg, qb, qi, qk = self.trim_mats("quill")
@@ -1057,7 +1057,15 @@ class Build:
         if kind == "cog":
             self.add(cog_mesh("mc", Vector((0, yb, cz + 0.1)), r0 + 0.55, r0 + 0.43, 14, 0.04, mats[0], hole=r0 + 0.2))
             return
-        n = 13 if kind == "sun" else 5 if kind == "sail" else 9
+        if kind == "sail":  # round 75: three big sails behind the head, cream, coral and yellow (five small ones read as flames and pins)
+            sw, sr, sy, sk = mats
+            for deg, col, ww in ((-40, sw, 1.05), (0, sr, 1.35), (40, sy, 1.05)):
+                th = math.radians(deg)
+                d = Vector((math.sin(th), 0, math.cos(th)))
+                for ob in sail_mesh("msl", Vector((0, yb, cz)) + d * (r0 * 1.05 + ww * 0.45), ww, 0.016, col, sk, rot=rot_euler(0, th * 0.7, 0)):
+                    self.add(ob)
+            return
+        n = 13 if kind == "sun" else 9
         for k in range(n):
             th = math.radians(-72 + 144 * k / (n - 1))
             d = Vector((math.sin(th), 0, math.cos(th)))
