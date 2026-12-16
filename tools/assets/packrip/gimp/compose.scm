@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "mill" (Millstead, round 78), "harbor" (Sailhaven, round 75), "apiary" (Honeyglen, round 69), "playroom" (Playmoor, round 66), "burrow" (Rootholm, round 62), "library" (Archivale, round 59), "shrine" (Rainshrine, round 56), "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "shore" (Palmshore, round 84), "mill" (Millstead, round 78), "harbor" (Sailhaven, round 75), "apiary" (Honeyglen, round 69), "playroom" (Playmoor, round 66), "burrow" (Rootholm, round 62), "library" (Archivale, round 59), "shrine" (Rainshrine, round 56), "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -800,8 +800,9 @@
     (if (equal? theme "apiary") (apiary-land image W H rarity r light glow))
     (if (equal? theme "harbor") (harbor-land image W H rarity r light glow))
     (if (equal? theme "mill") (mill-land image W H rarity r light glow))
+    (if (equal? theme "shore") (shore-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 (if (equal? theme "shrine") 28 (if (equal? theme "library") 30 (if (equal? theme "burrow") 28 (if (equal? theme "playroom") 24 (if (equal? theme "apiary") 26 (if (equal? theme "harbor") 26 (if (equal? theme "mill") 24 55)))))))))))))))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 (if (equal? theme "shrine") 28 (if (equal? theme "library") 30 (if (equal? theme "burrow") 28 (if (equal? theme "playroom") 24 (if (equal? theme "apiary") 26 (if (equal? theme "harbor") 26 (if (equal? theme "mill") 24 (if (equal? theme "shore") 26 55))))))))))))))))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -3193,7 +3194,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass" "shrine" "library" "burrow" "playroom" "apiary" "harbor" "mill"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass" "shrine" "library" "burrow" "playroom" "apiary" "harbor" "mill" "shore"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -3204,7 +3205,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) ((equal? theme "shrine") 42) ((equal? theme "library") 46) ((equal? theme "burrow") 50) ((equal? theme "playroom") 30) ((equal? theme "apiary") 28) ((equal? theme "harbor") 26) ((equal? theme "mill") 24) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) ((equal? theme "shrine") 42) ((equal? theme "library") 46) ((equal? theme "burrow") 50) ((equal? theme "playroom") 30) ((equal? theme "apiary") 28) ((equal? theme "harbor") 26) ((equal? theme "mill") 24) ((equal? theme "shore") 24) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
@@ -3227,3 +3228,243 @@
 (define (compose-all jobs-path)
   (load jobs-path)
   (for-each compose-one *jobs*))
+
+;; Palmshore (round 84): a sunny tropical lagoon beach. A warm blue sky with a big sun at the right and soft clouds (gulls from Rare), a far green island with a little volcano on the horizon,
+; a turquoise sea that pales toward the shore with a white foam line, pale sand with ripples, two leaning palms at the edges, a striped beach umbrella and surfboards (from Uncommon), scallop shells
+; (from Uncommon), a starfish and a crab (from Rare), tiki torches (from Epic) and a rose-and-gold dusk over the whole scene from Mythic. The optional last argument is the pack label's, as in mill-land.
+
+; a palm with its foot at (x, yb) and a trunk hh tall that leans by `lean` at the top: a curved trunk in two browns, nine drooping fronds in two greens and three coconuts
+(define (sh-palm image layer x yb hh lean)
+  (let* ((xt (+ x lean)) (yt (- yb hh)) (xm (+ x (* lean 0.1))) (ym (- yb (* hh 0.55))) (len (* hh 0.46)) (cq (max 1.8 (* hh 0.03))))
+    (let loop ((k 0))
+      (if (< k 12)
+          (let* ((t0 (/ k 12.0)) (t1 (/ (+ k 1) 12.0))
+                 (ax (+ (* (- 1 t0) (- 1 t0) x) (* 2 (- 1 t0) t0 xm) (* t0 t0 xt)))
+                 (ay (+ (* (- 1 t0) (- 1 t0) yb) (* 2 (- 1 t0) t0 ym) (* t0 t0 yt)))
+                 (bx (+ (* (- 1 t1) (- 1 t1) x) (* 2 (- 1 t1) t1 xm) (* t1 t1 xt)))
+                 (by (+ (* (- 1 t1) (- 1 t1) yb) (* 2 (- 1 t1) t1 ym) (* t1 t1 yt))))
+            (glass-bar image layer ax ay bx by (* hh 0.05 (- 1.0 (* 0.45 t0))) (if (even? k) '(132 94 62) '(112 78 54)))
+            (loop (+ k 1)))))
+    (let fr ((j 0))
+      (if (< j 9)
+          (let* ((a (+ 3.14159 (* 3.14159 (/ (+ j 0.5) 9.0)))) (dx (cos a)) (dy (sin a)) (dr (* len 0.7 (abs dx))))
+            (let seg ((s 0))
+              (if (< s 8)
+                  (let* ((t0 (/ s 8.0)) (t1 (/ (+ s 1) 8.0))
+                         (px0 (+ xt (* dx len t0))) (py0 (+ yt (* dy len t0 0.75) (* dr t0 t0)))
+                         (px1 (+ xt (* dx len t1))) (py1 (+ yt (* dy len t1 0.75) (* dr t1 t1)))
+                         (w (* len 0.11 (- 1.0 (* 0.8 t0)))))
+                    (glass-bar image layer px0 py0 px1 py1 w (if (even? j) '(36 124 70) '(54 148 80)))
+                    (glass-bar image layer px0 (- py0 (* w 0.3)) px1 (- py1 (* w 0.3)) (* w 0.45) (if (even? j) '(92 190 102) '(116 210 112)))
+                    (seg (+ s 1)))))
+            (fr (+ j 1)))))
+    (fill-ellipse image layer (- xt (* hh 0.03)) (+ yt (* hh 0.035)) cq cq '(92 60 40) 0)
+    (fill-ellipse image layer (+ xt (* hh 0.03)) (+ yt (* hh 0.04)) cq cq '(108 70 46) 0)
+    (fill-ellipse image layer xt (+ yt (* hh 0.07)) cq cq '(84 54 36) 0)))
+
+; a beach umbrella with its foot at (x, yb) and a pole s tall: a cone of six coral and cream gores
+(define (sh-umbrella image layer x yb s)
+  (let* ((xt (+ x (* s 0.08))) (yt (- yb s)) (w (* s 0.62)) (ap (- yt (* s 0.2))))
+    (glass-bar image layer x yb xt yt (* s 0.03) '(160 118 84))
+    (let loop ((k 0))
+      (if (< k 6)
+          (let* ((t0 (* 3.14159 (/ k 6.0))) (t1 (* 3.14159 (/ (+ k 1) 6.0))))
+            (safe-poly image layer (list xt ap (+ xt (* w (cos t0))) (+ yt (* s 0.1 (sin t0))) (+ xt (* w (cos t1))) (+ yt (* s 0.1 (sin t1)))) (if (even? k) '(240 92 84) '(255 246 226)))
+            (loop (+ k 1)))))
+    (fill-ellipse image layer xt ap (max 1.8 (* s 0.03)) (max 1.8 (* s 0.03)) '(150 104 72) 0)))
+
+; a surfboard standing on the sand at (x, yb), L tall and leaning by dx at the top, in color col with a pale stripe
+(define (sh-board image layer x yb L dx col)
+  (let ((w (* L 0.11)))
+    (safe-poly image layer (list (- x w) yb (+ x w) yb (+ x dx w) (+ (- yb L) (* L 0.18)) (+ x dx) (- yb L) (- (+ x dx) w) (+ (- yb L) (* L 0.18))) col)
+    (glass-bar image layer x (- yb (* L 0.04)) (+ x dx) (+ (- yb L) (* L 0.06)) (max 1.6 (* L 0.035)) '(255 248 230))))
+
+; a scallop shell with its hinge at (x, y) and s wide: a fan with a scalloped edge in color col and darker ribs
+(define (sh-shell image layer x y s col)
+  (let* ((pts (let loop ((i 24) (acc '()))
+                (if (< i 0)
+                    acc
+                    (let* ((a (+ 3.14159 (* 3.14159 (/ i 24.0)))) (rr (* s (+ 0.84 (* 0.16 (abs (sin (* 3.14159 7.0 (/ i 24.0)))))))))
+                      (loop (- i 1) (cons (+ x (* rr (cos a))) (cons (+ y (* rr 0.9 (sin a))) acc))))))))
+    (safe-poly image layer (append (list x y) pts) col)
+    (let rib ((k 1))
+      (if (< k 6)
+          (let ((a (+ 3.14159 (* 3.14159 (/ k 6.0)))))
+            (glass-bar image layer x y (+ x (* s 0.84 (cos a))) (+ y (* s 0.76 (sin a))) (max 1.4 (* s 0.04)) (scale-color col 0.84))
+            (rib (+ k 1)))))
+    (lib-rect image layer (- x (* s 0.12)) (- y (* s 0.06)) (+ x (* s 0.12)) (+ y (* s 0.05)) (scale-color col 0.7))))
+
+; a five-armed starfish of radius s at (x, y) turned by a: coral with pale dots down each arm
+(define (sh-star image layer x y s a col)
+  (let ((pts (let loop ((i 9) (acc '()))
+               (if (< i 0)
+                   acc
+                   (let* ((t (+ a (* 0.62832 i))) (rr (if (even? i) s (* s 0.42))))
+                     (loop (- i 1) (cons (+ x (* rr (cos t))) (cons (+ y (* rr 0.8 (sin t))) acc))))))))
+    (safe-poly image layer pts col)
+    (let dots ((i 0))
+      (if (< i 5)
+          (let ((t (+ a (* 1.25664 i))))
+            (fill-ellipse image layer (+ x (* s 0.5 (cos t))) (+ y (* s 0.4 (sin t))) (max 1.6 (* s 0.07)) (max 1.6 (* s 0.07)) '(255 226 196) 0)
+            (dots (+ i 1)))))))
+
+; a crab of body width s at (x, y): a red-orange shell, two raised claws, eye stalks and three legs a side
+(define (sh-crab image layer x y s)
+  (let ((e (max 1.5 (* s 0.06))))
+    (let legs ((k 0))
+      (if (< k 3)
+          (let ((dy (* s 0.1 (- k 1))))
+            (glass-bar image layer (- x (* s 0.3)) (+ y dy) (- x (* s 0.62)) (+ y dy (* s 0.2)) (* s 0.05) '(214 84 52))
+            (glass-bar image layer (+ x (* s 0.3)) (+ y dy) (+ x (* s 0.62)) (+ y dy (* s 0.2)) (* s 0.05) '(214 84 52))
+            (legs (+ k 1)))))
+    (glass-bar image layer (- x (* s 0.34)) (- y (* s 0.1)) (- x (* s 0.56)) (- y (* s 0.38)) (* s 0.06) '(226 96 60))
+    (glass-bar image layer (+ x (* s 0.34)) (- y (* s 0.1)) (+ x (* s 0.56)) (- y (* s 0.38)) (* s 0.06) '(226 96 60))
+    (fill-ellipse image layer (- x (* s 0.56)) (- y (* s 0.42)) (* s 0.13) (* s 0.1) '(240 110 70) 0)
+    (fill-ellipse image layer (+ x (* s 0.56)) (- y (* s 0.42)) (* s 0.13) (* s 0.1) '(240 110 70) 0)
+    (fill-ellipse image layer x y (* s 0.4) (* s 0.26) '(236 100 62) 0)
+    (fill-ellipse image layer (- x (* s 0.08)) (- y (* s 0.06)) (* s 0.24) (* s 0.14) '(250 140 96) 0)
+    (lib-rect image layer (- (- x (* s 0.14)) e) (- y (* s 0.38)) (+ (- x (* s 0.14)) e) (- y (* s 0.22)) '(236 100 62))
+    (lib-rect image layer (- (+ x (* s 0.14)) e) (- y (* s 0.38)) (+ (+ x (* s 0.14)) e) (- y (* s 0.22)) '(236 100 62))
+    (fill-ellipse image layer (- x (* s 0.14)) (- y (* s 0.4)) (* e 1.4) (* e 1.4) '(30 30 40) 0)
+    (fill-ellipse image layer (+ x (* s 0.14)) (- y (* s 0.4)) (* e 1.4) (* e 1.4) '(30 30 40) 0)))
+
+; a gull of wing span s at (x, y): two curved white strokes
+(define (sh-gull image layer x y s)
+  (glass-bar image layer (- x s) (+ y (* s 0.08)) (- x (* s 0.5)) (- y (* s 0.2)) (max 1.6 (* s 0.07)) '(250 250 252))
+  (glass-bar image layer (- x (* s 0.5)) (- y (* s 0.2)) x y (max 1.6 (* s 0.07)) '(250 250 252))
+  (glass-bar image layer x y (+ x (* s 0.5)) (- y (* s 0.2)) (max 1.6 (* s 0.07)) '(250 250 252))
+  (glass-bar image layer (+ x (* s 0.5)) (- y (* s 0.2)) (+ x s) (+ y (* s 0.08)) (max 1.6 (* s 0.07)) '(250 250 252)))
+
+; a tiki torch with its foot at (x, yb) and a pole s tall: a bamboo pole and a lit flame
+(define (sh-torch image layer x yb s)
+  (glass-bar image layer x yb x (- yb s) (* s 0.05) '(152 112 72))
+  (lib-rect image layer (- x (* s 0.05)) (- yb s (* s 0.03)) (+ x (* s 0.05)) (- yb (* s 0.94)) '(112 76 50))
+  (fill-ellipse image layer x (- yb s (* s 0.14)) (* s 0.11) (* s 0.18) '(246 140 40) (* s 0.03))
+  (fill-ellipse image layer x (- yb s (* s 0.1)) (* s 0.06) (* s 0.11) '(255 226 110) (* s 0.02)))
+
+(define (shore-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define fy (if (pair? opt) -0.1 0.0))
+  (define sy (if (pair? opt) 0.11 0.0))
+  (define yg (* H (+ 0.5 (* fy 0.5))))
+  (define yq (* H (+ 0.74 (* fy 0.55))))
+  (define sxn (* W 0.8))
+  (define syn (* H (+ 0.13 (* sy 0.3))))
+  ; the sky: a warm clear blue, paler and creamier at the horizon
+  (let ((sk (new-layer image "sh-sky" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(58 168 232))
+    (gimp-context-set-background '(252 236 200))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.02) (* W 0.5) yg))
+  ; a rose-and-gold dusk over the sky, from Mythic
+  (if (>= rarity 5)
+      (let ((dk (new-layer image "sh-dusk" W H LAYER-MODE-NORMAL 42)))
+        (gimp-context-set-gradient "FG to BG (RGB)")
+        (gimp-context-set-foreground '(250 120 140))
+        (gimp-context-set-background '(255 190 96))
+        (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 0 W yg)
+        (gimp-edit-blend dk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) 0 (* W 0.5) yg)
+        (gimp-selection-none image)))
+  ; the sun at the right (a screen glow and a plain yellow disc), and soft clouds
+  (let ((sn (new-layer image "sh-sun" W H LAYER-MODE-SCREEN 80)) (cl (new-layer image "sh-clouds" W H LAYER-MODE-NORMAL 90)))
+    (fill-ellipse image sn sxn syn (* u 200) (* u 200) '(80 66 20) (* u 130))
+    (fill-ellipse image cl sxn syn (* u 48) (* u 48) '(255 230 110) (* u 16))
+    (let loop ((k 0))
+      (if (< k (+ 3 (min rarity 3)))
+          (let ((x (* W (list-ref '(0.2 0.55 0.06 0.4 0.95 0.72) k))) (y (* H (+ (list-ref '(0.14 0.24 0.3 0.08 0.34 0.3) k) (* sy 0.5)))) (q (* u (list-ref '(66 52 46 44 38 36) k))))
+            (ml-cloud image cl x y q)
+            (loop (+ k 1))))))
+  ; gulls, from Rare
+  (if (>= rarity 2)
+      (let ((gl (new-layer image "sh-gulls" W H LAYER-MODE-NORMAL 95)))
+        (sh-gull image gl (* W 0.3) (* H (+ 0.2 (* sy 0.4))) (* u 22))
+        (sh-gull image gl (* W 0.38) (* H (+ 0.25 (* sy 0.4))) (* u 15))
+        (if (>= rarity 3) (sh-gull image gl (* W 0.58) (* H (+ 0.16 (* sy 0.4))) (* u 18)))))
+  ; the sea: deep blue at the horizon, bright turquoise at the shore
+  (let ((sea (new-layer image "sh-sea" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(30 138 206))
+    (gimp-context-set-background '(110 232 214))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 yg W (- yq yg))
+    (gimp-edit-blend sea BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) yg (* W 0.5) yq)
+    (gimp-selection-none image)
+    (let loop ((k 0))
+      (if (< k 26)
+          (let* ((t (between r 0.04 0.96)) (y (+ yg (* (- yq yg) (expt t 1.4)))) (x (* W (between r 0.02 0.92))) (len (* u (+ 8 (* 40 t)))))
+            (lib-rect image sea x y (+ x len) (+ y (* u (+ 1.2 (* 1.6 t)))) '(228 250 252))
+            (loop (+ k 1))))))
+  ; the far island: a green hill with a little volcano and tufts of palms, in the haze
+  (let ((is (new-layer image "sh-island" W H LAYER-MODE-NORMAL 100)))
+    (safe-poly image is (list (* W 0.5) yg (* W 0.56) (- yg (* H 0.02)) (* W 0.62) (- yg (* H 0.07)) (* W 0.66) (- yg (* H 0.1)) (* W 0.7) (- yg (* H 0.07)) (* W 0.78) (- yg (* H 0.03)) (* W 0.9) yg) '(86 160 150))
+    (safe-poly image is (list (* W 0.62) yg (* W 0.66) (- yg (* H 0.1)) (* W 0.72) yg) '(98 172 156))
+    (fill-ellipse image is (* W 0.66) (- yg (* H 0.1)) (* u 7) (* u 3) '(120 90 86) 0)
+    (let loop ((k 0))
+      (if (< k 5)
+          (let ((x (* W (+ 0.54 (* 0.07 k)))))
+            (sh-palm image is x (+ yg (* H 0.004)) (* u (+ 26 (* 6 (modulo k 3)))) (* u (- 4 (* 3 (modulo k 3)))))
+            (loop (+ k 1)))))
+    (fill-ellipse image is (* W 0.38) (+ yg (* H 0.004)) (* W 0.12) (* H 0.01) '(96 168 156) (* u 4)))
+  (let ((hz (new-layer image "sh-haze" W H LAYER-MODE-NORMAL 60)))
+    (gimp-context-set-gradient "FG to Transparent")
+    (gimp-context-set-foreground '(236 248 250))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 (- yg (* H 0.1)) W (* H 0.1))
+    (gimp-edit-blend hz BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) yg (* W 0.5) (- yg (* H 0.08)))
+    (gimp-selection-none image))
+  ; the sand, pale gold and darker toward the viewer, with a damp strip and ripples
+  (let ((sd (new-layer image "sh-sand" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(255 242 204))
+    (gimp-context-set-background '(226 186 128))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 yq W (- H yq))
+    (gimp-edit-blend sd BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) yq (* W 0.5) H)
+    (gimp-selection-none image)
+    (lib-rect image sd 0 yq W (+ yq (* u 9)) '(206 178 128))
+    (let loop ((k 0))
+      (if (< k 14)
+          (let* ((t (between r 0.1 0.95)) (y (+ yq (* (- H yq) t))) (x (* W (between r 0.0 0.9))) (len (* u (between r 30 110))))
+            (lib-rect image sd x y (+ x len) (+ y (* u (+ 1.2 (* 1.6 t)))) '(214 176 120))
+            (loop (+ k 1))))))
+  ; the foam line where the lagoon meets the sand
+  (let ((fm (new-layer image "sh-foam" W H LAYER-MODE-NORMAL 94)))
+    (let loop ((k 0))
+      (if (< k 22)
+          (let ((x (* W (/ (+ k 0.5) 22.0))))
+            (fill-ellipse image fm x (+ yq (* u (* 2.4 (sin (* k 1.3))))) (* u 30) (* u 3.6) '(250 254 255) (* u 2.4))
+            (loop (+ k 1)))))
+    (fill-ellipse image fm (* W 0.5) (- yq (* u 7)) (* W 0.5) (* u 2.6) '(210 244 246) (* u 3)))
+  ; palms at the two edges
+  (let ((pl (new-layer image "sh-palms" W H LAYER-MODE-NORMAL 100)))
+    (sh-palm image pl (* W 0.07) (+ yq (* H 0.13)) (* H 0.5) (* W 0.1))
+    (sh-palm image pl (* W 0.95) (+ yq (* H 0.12)) (* H 0.4) (* W -0.07)))
+  ; a striped umbrella and two surfboards, and scallop shells on the sand, from Uncommon
+  (if (>= rarity 1)
+      (let ((pr (new-layer image "sh-props" W H LAYER-MODE-NORMAL 100)))
+        (sh-board image pr (* W 0.7) (+ yq (* H 0.11)) (* u 120) (* u 20) '(236 96 90))
+        (sh-board image pr (* W 0.74) (+ yq (* H 0.115)) (* u 108) (* u 12) '(70 190 196))
+        (sh-umbrella image pr (* W 0.84) (+ yq (* H 0.13)) (* u 150))
+        (sh-shell image pr (* W 0.22) (+ yq (* H 0.12)) (* u 30) '(250 176 170))
+        (sh-shell image pr (* W 0.3) (+ yq (* H 0.15)) (* u 22) '(255 236 206))
+        (sh-shell image pr (* W 0.58) (+ yq (* H 0.16)) (* u 26) '(252 206 160))))
+  ; a starfish and a crab, from Rare
+  (if (>= rarity 2)
+      (let ((cr (new-layer image "sh-critters" W H LAYER-MODE-NORMAL 100)))
+        (sh-star image cr (* W 0.4) (+ yq (* H 0.115)) (* u 24) 0.3 '(244 120 84))
+        (sh-star image cr (* W 0.66) (+ yq (* H 0.19)) (* u 17) 1.1 '(250 168 120))
+        (sh-crab image cr (* W 0.16) (+ yq (* H 0.17)) (* u 34))))
+  ; tiki torches, from Epic
+  (if (>= rarity 3)
+      (let ((tk (new-layer image "sh-torches" W H LAYER-MODE-NORMAL 100)) (tg (new-layer image "sh-torch-glow" W H LAYER-MODE-SCREEN 70)))
+        (sh-torch image tk (* W 0.34) (+ yq (* H 0.1)) (* u 110))
+        (sh-torch image tk (* W 0.62) (+ yq (* H 0.105)) (* u 100))
+        (fill-ellipse image tg (* W 0.34) (- (+ yq (* H 0.1)) (* u 124)) (* u 60) (* u 60) '(120 60 16) (* u 40))
+        (fill-ellipse image tg (* W 0.62) (- (+ yq (* H 0.105)) (* u 114)) (* u 54) (* u 54) '(120 60 16) (* u 36))))
+  ; sun beams from the right, and sparkles drifting in the air
+  (let ((bm (new-layer image "sh-beams" W H LAYER-MODE-SCREEN (if (pair? opt) 14 22))) (gl (new-layer image "sh-glints" W H LAYER-MODE-SCREEN 100)))
+    (fill-poly image bm (list (* W 0.8) 0 (* W 0.88) 0 (* W 0.2) H (* W -0.1) H) '(120 108 56))
+    (plug-in-gauss RUN-NONINTERACTIVE image bm (* u 22) (* u 22) 0)
+    (let loop ((k 0))
+      (if (< k (+ 6 (* 2 rarity)))
+          (let* ((x (between r (* W 0.08) (* W 0.92))) (y (* H (between r 0.1 (+ 0.5 fy)))) (q (* u (between r 3.5 7))))
+            (fill-ellipse image gl x y (* q 2.2) (* q 2.2) '(80 70 30) (* q 1.6))
+            (fill-ellipse image gl x y q q '(255 248 210) (* q 0.5))
+            (loop (+ k 1)))))))
