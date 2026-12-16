@@ -17267,3 +17267,9 @@ RESULT queue 219 (3), 2026-12-16, DONE, the owner's decision table (estimates ar
 | Table | 17 games (118 image requests in the lobby) | 1.47 MB (lobby) | about 2.9 MB (lobby, estimate) | Mines measured at 2.02 times the bytes |
 
 At the 332 css card, 3x: the table cover reads about 7 dB better at 1020 px (measured for Mines only). The REVIEW.md item asks the owner to weigh about 1.5 MB more on the lobby against that gain.
+RESULT queue 220 (1), 2026-12-16, DONE: the cover box probe now breaks the counts down by family. Upscaled at 3x (of the covers drawn): 390 px, table 119 of 123, dice 47 of 52; 1280 and 1920 px, table 119 of 139, dice 47 of 59; 320 px, table 2 of 120, dice 0 of 50. The one "other" cover upscaled at 390 and wider is Blackjack's (`assets/blackjack/`), which another generator makes at 510 px too.
+QUEUE 220 (open, each with its check; written 2026-12-16):
+1. Done above (the per-family breakdown).
+2. Walk: the Walk cover is 510 px and drawn by `card-hands.py` (a drawn illustration, so its source size is set by the script, not a capture). Read its natural width and its drawn width at 390 px, and say whether it is among the upscaled covers. Check: the two numbers here.
+3. The ui lane's answer: check `docs/lanes/cross-lane.md` for a reply from the ui lane (a cap on the card width) on the next session start; if there is no reply, the cover decision stays with the owner (REVIEW.md). Check: the line is read and the result is recorded here.
+4. Vision (for the next session): a smoke check that a cover's natural width is at least its drawn width at 2x for the 320 px card (the one width where most covers are not upscaled), so a regression at the narrow phone is caught. Check: a line in the probe's output that names the count.

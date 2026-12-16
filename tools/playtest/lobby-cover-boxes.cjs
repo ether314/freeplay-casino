@@ -27,7 +27,9 @@ const srv = http.createServer((q, s) => {
       const ups = rows.filter((r) => r.cssW * 3 > r.nat + 0.5);
       const worst = ups.reduce((a, r) => (r.cssW * 3 / r.nat > (a ? a.cssW * 3 / a.nat : 0) ? r : a), null);
       const srcs = {}; rows.forEach((r) => { const k = r.src.split('/').pop(); srcs[k] = srcs[k] || { nat: r.nat, cssW: Math.round(r.cssW) }; });
-      return { n: rows.length, upscaledAt3x: ups.length, worst: worst && { src: worst.src.split('/').pop(), cssW: Math.round(worst.cssW), nat: worst.nat }, sample: Object.entries(srcs).slice(0, 3) };
+      const fam = (src) => (src.includes('/dice/') ? 'dice' : src.includes('/tables/') ? 'table' : 'other');
+      const byFamily = {}; rows.forEach((r) => { const f = fam(r.src); byFamily[f] = byFamily[f] || { n: 0, upscaled: 0 }; byFamily[f].n++; if (r.cssW * 3 > r.nat + 0.5) byFamily[f].upscaled++; });
+      return { byFamily, n: rows.length, upscaledAt3x: ups.length, worst: worst && { src: worst.src.split('/').pop(), cssW: Math.round(worst.cssW), nat: worst.nat }, sample: Object.entries(srcs).slice(0, 3) };
     });
     await ctx.close();
   }
