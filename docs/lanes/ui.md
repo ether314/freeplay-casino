@@ -54765,3 +54765,10 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 4. Shelves horizontal scroll reach: each shelf's last card reachable by scrolling its own row at 390 px (a probe scrolls each shelf to its end). Check: 0 shelves whose last card cannot be reached.
 5. Lobby contrast at 1024×768: `audit.cjs contrast --ids lobby --widths 1024 --height 768`. Check: exit 0.
 - Queue status: set 1902 queued. Start item 1 at the next run.
+
+### Set 1902 results (2026-12-16)
+- Item 1 (DONE, clean): `tap-size.cjs --width 390 --height 844 --ids lobby`: 162 targets, 1 search clear button, 0 under 44 px.
+- Item 2 (DONE, clean): `text-widows.cjs --ids lobby --widths 390`: 1904 measured, 0 one-word last lines.
+- Item 3 (DONE, clean): `tile-parts.cjs --seed-best --width 390 --height 844`: 471 tiles, 0 overlapping, 0 outside.
+- Item 4 (DONE, clean): a probe scrolled each of the 7 shelves to its end at 390 px: each last card is reachable (16, 16, 21 and the others; 0 unreachable).
+- Item 5: see the next line.
