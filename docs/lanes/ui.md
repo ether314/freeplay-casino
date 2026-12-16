@@ -55056,4 +55056,165 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Keno landscape bet row at 568 by 320 and 844 by 390: the result line covers the half and double buttons. Check: `node tools/ui/landscape-check.cjs --viewports 568x320 --ids keno` exit 0.
 4. Keno Play at 1024 by 768 (788 px, fold 768): the action panel's payout pills. Check: `node tools/ui/fold-check.cjs --width 1024 --height 768 --ids keno` exit 0, or the measured blocks recorded and a fix in css/app.css.
 5. Roulette Spin at 1000 px at 1280 by 800 (UI-V60-2, UI-V56-6): the table's spot height. Check: `node tools/ui/fold-check.cjs --width 1280 --height 800 --ids roulette` exit 0.
-- Queue status: set 1924 queued (items 1 to 5 are the first five of ten open bullets; the rest follow in set 1925). Start item 1 at the next run.
+## Set 1924 results (2026-12-16)
+- Item 1 (RESOLVED, fixed): Keno and Keno Boost bet-chip focus ring. Cause: the violet ring of css/theme.css (`#4a22c8`) sits on the stage's dark plate inside a marked isle at 1280 by 800 (8 of 188 controls under 3:1 before). Tried 1: a global white ring on `.chips .chip:focus-visible` cleared Keno but failed 20 controls on other chip games at 390 px (baseline 0 of 236). Tried 2: scoped to Keno at all widths; failed 8 controls at 390 px. Fix (css/app.css, last rule): scoped to Keno and Keno Boost, from 561 px up, a white 3 px ring with a dark outer ring. Check now: `focus-contrast --width 1280 --height 800 --ids keno,kenoboost` 0 of 188 under 3:1; `focus-contrast --width 390 --height 844 --ids keno,kenoboost,sixcount,threecard,dicedifference` 0 of 236; `audit.cjs --ids keno,kenoboost --widths 390,1280` clean; clip-scan at 1280 0. Closes the Keno focus-ring entry in the Blocked section.
+- Item 2 (RESOLVED by later changes, clean): `fold-check --width 533 --height 768 --ids sixsymbols,sixsymbolsboost`: 2 action buttons, 0 folds, 2 stages measured. The 1076 px fold recorded in the blocked list no longer occurs.
+- Item 3 (PARKED, with evidence; a layout decision): `overlap-check --ids keno --width 844 --height 390`: 10 overlapping pairs; `--width 568 --height 320`: the same 10 listed as known. The partners are keno board cells (numbers 25 to 29 in the bottom row). Cause: `.kn-board` is 420 px tall at 844 by 390 (top 174, bottom 594), and `.bet-line` starts at y 308 (x 232 to 612), so the board's bottom rows sit under the bet row. The bet row's own three controls (Halve bet 372 to 416, Double bet 422 to 469, Play 481 to 594) do not overlap each other. Tried: nothing yet. Options recorded for the next session: (a) let the Keno screen scroll in short landscape with the bet row after the board (a flow change in css/app.css, the screen's `.bj-panel`), or (b) scale the board so its bottom row ends above y 300 (about 126 px tall, too small for 80 cells, rejected). Decision: (a) when the item is taken up; it changes the layout of a games-lane screen, so it needs its own check: `overlap-check --ids keno --width 844 --height 390` at 0 pairs and `landscape-check --viewports 844x390 --ids keno` exit 0.
+- Item 4 (RESOLVED, clean): `fold-check --width 1024 --height 768 --ids keno`: 1 action button, 0 folds; `overlap-check --ids keno --width 1024 --height 768`: 0 pairs. The Play fold recorded in the Blocked list no longer occurs.
+- Item 5 (RESOLVED, clean): `fold-check --width 1280 --height 800 --ids roulette,rouletteboost`: 2 action buttons, 0 folds, so the Spin at 1000 px recorded in UI-V56-6 / UI-V60-2 is on screen.
+- Blocked list after set 1924: the Keno focus ring (item 1), the sixsymbols fold (item 2), the Keno Play fold (item 4) and the roulette Spin (item 5) are closed. The Keno landscape overlap (item 3) is parked with its evidence and the decision recorded above. Set 1925 takes the other open bullets.
+- Queue status: set 1924 complete (item 3 parked with its decision). Set 1925 next: the other open Blocked bullets.
+
+## Set 1925: the remaining open Blocked bullets (written 2026-12-16)
+1. UI-1656 (the 481 to 560 px band; dice, sixsymbols and the bet-bar games fold at 533 by 768, 32 routes): `node tools/ui/fold-check.cjs --width 533 --height 768` for every route. Check: folds 0; any fold named with its route and fixed in css/app.css or parked with the stage named.
+2. UI-1649 (sixsymbols at 533 by 768): closed by set 1924 item 2 (0 folds). Check: the entry is moved to "RESOLVED" in the Blocked list.
+3. Section 21 item 1 (blurbs at three or more lines at 1280 px, 78 of 240): a probe that counts the lobby's tile blurbs with three or more lines at 1280 by 800. Check: the count is recorded; a count of 0 closes the entry; a nonzero count is the copy's length, a decision recorded (the blurbs are shared copy in js/main.js, so a change there is a cross-lane note).
+4. Section 24 item 1 (the Blackjack contrast flake): `node tools/ui/audit.cjs contrast --ids blackjack --widths 1280 --height 800` run twice. Check: both exit 0; if one fails, the failing line is named with its measured ratio and the flake recorded.
+5. UI-V60-2 (roulette spot height at 1280 by 800): `fold-check --width 1280 --height 800 --ids roulette` is clean (set 1924 item 5). Check: the table's spot height is measured and recorded; the entry closes when the Spin fold is 0 and the table's spots are 34 px or more.
+- Item 1 (PARKED with evidence; kind 1, a games-lane change): `fold-check --width 533 --height 768` over all 480 routes: 36 folds (the set 1656 count was 32), 101 stages measured. Routes: baccarat, baccaratboost, bingo, blackjack, blackjackboost, coinpusher, envy, gem3d, gembreaker, gemhd, gemstack, girls, gluttony, greed, gumdropfalls, gumdropfallsboost, latincheck, latincheckboost, latticewalk, latticewalkboost, lottery, lust, packrip, plinko, plinkoboost, pride, ringecho, ringechoboost, sloth, slots, slotsboost, switchgrid, switchgridboost, vaultboost, vaultrush, wrath. The cause is the one recorded for UI-1656: the bet bar is the last child of its game, so it cannot stick. Tried: set 1657 (sticky at 560 px and below, reverted). Next (recorded for the games lane, a cross-lane note): move the bet bar before the stage's tall content in the markup, or give the stage a `max-height` so the action row fits at 768 px. Two tries are used (set 1657 and this check); the family is parked here until the games lane takes the markup change.
+- Item 2 (RESOLVED, closed by set 1924 item 2): UI-1649 sixsymbols at 533 by 768 has 0 folds.
+- Item 3 (ACCEPTED, a copy decision): at 1280 by 800, 254 of 477 lobby tile blurbs are three lines (a probe reading the tile's text height against its line height). The tile is designed for it: no text clipped (`clip-scan` 0 at 1280 in set 1916), no overlap (`overlap-check` 0 at 1280 in set 1903). The earlier "78 of 240" count (section 21) used another measure; not reconciled. Decision: keep the blurbs; shortening them is copy in js/main.js (the games lane owns the copy), and no check here shows a defect.
+- Item 4 (CLEAN): `audit.cjs contrast --ids blackjack --widths 1280 --height 800`, run twice: both exit 0 ("CONTRAST: clean"). The Section 24 flake did not recur in two runs.
+- Item 5 (CLEAN): roulette at 1280 by 800: 49 spots, smallest 44 px tall, widths 56 to 235 px; the 168 px spots are the grid's tall outside cells, which are at least 44 px. UI-V60-2 and UI-V56-6 close: the Spin is on screen (set 1924 item 5).
+- Queue status: set 1925 done except the parked UI-1656 family (item 1).
+
+## Set 1926: checks after this lane's last changes (written 2026-12-16)
+1. Lobby tile parts at a 320 by 568 phone with the seeded bests: `node tools/ui/tile-parts.cjs --seed-best --width 320 --height 568`. Check: exit 0.
+2. Game screens at 1024 by 768: `node tools/ui/audit.cjs --ids slots,dice,keno --widths 1024`. Check: exit 0.
+3. Lobby contrast at 768 by 1024: `node tools/ui/audit.cjs contrast --ids lobby --widths 768 --height 1024`. Check: exit 0.
+4. Keyboard path through Keno after the chip ring change: `node tools/ui/audit.cjs keyboard --ids keno --report <scratchpad>/kb1926.txt`. Check: exit 0.
+5. Focus returns after Escape at 1280 by 800: `node tools/ui/focus-return.cjs --width 1280 --height 800`. Check: exit 0.
+- INCIDENT (found and repaired in set 1926, item 1): commit 4cffd37e3 (the Keno focus fix, set 1924 item 1) replaced css/app.css with a stale copy taken from a backup file made before sets 1913 and 1919 to 1925 had merged. Effect: 534 lines of css/app.css were lost from main's version (the set 1879 pick-pill override `body .tile-frame > .tile-pick { top: 38px }` was among them, so the lobby pick pill overlapped the FREE PLAY badge at 320 px), and the hero-card, hero-gems and flat-hero rules that set 1913 removed came back. Repair: css/app.css restored from its parent (4cffd37e3^), then only the Keno rule added. Diff from the parent is now 2 lines (the Keno rule). Checks after the repair: `tile-parts --seed-best --width 320 --height 568` 0 overlapping pairs (was 1); `tile-parts --width 390 --height 844` 0; `focus-contrast --width 1280 --height 800 --ids keno,kenoboost` 0 of 188 under 3:1. Lesson, recorded for the lane: a backup must be made from the working file immediately before an edit, never reused from an earlier session; check `git diff --stat <parent> -- <file>` before every commit that touches a shared stylesheet.
+- Item 1 (DONE after the repair): `tile-parts --seed-best --width 320 --height 568`: 0 overlapping badge pairs; the FREE PLAY badge and the pick pill are clear again.
+- Item 2 (CLEAN): `audit.cjs --ids slots,dice,keno --widths 1024`: 3 game screens and the lobby.
+- Item 3 (CLEAN): `audit.cjs contrast --ids lobby --widths 768 --height 1024`: clean.
+- Item 4 (CLEAN): `audit.cjs keyboard --ids keno`: clean (1 screen).
+- Item 5 (CLEAN): `focus-return --width 1280 --height 800`: 691 dialogs, 0 focus lost.
+- Set 1926 closed. Set 1927 next.
+
+## Set 1927: the lobby at a 667 by 375 landscape phone and at 768 (written 2026-12-16)
+1. Landscape phone 667 by 375 on the lobby: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids lobby`. Check: exit 0.
+2. Tap sizes on the lobby at 768 by 1024: `node tools/ui/tap-size.cjs --width 768 --height 1024 --ids lobby`. Check: exit 0.
+3. Widows on the lobby at 768: `node tools/ui/text-widows.cjs --ids lobby --widths 768`. Check: exit 0.
+4. Title sizes across the routes at 320, 390 and 1280 (the default run): `node tools/ui/title-sizes.cjs`. Check: exit 0, at most two sizes per width.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1927 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `landscape-check --viewports 667x375 --ids lobby`: sideways 0, main action below the viewport 0, Close out of reach 0 (the lobby's first tile at 2076 px is the sideways-lobby limit of set 1895).
+- Item 2 (CLEAN): `tap-size --width 768 --height 1024 --ids lobby`: 193 pointer targets, 0 under 44 px.
+- Item 3 (CLEAN): `text-widows --ids lobby --widths 768`: 1928 measured, 0 one-word last lines.
+- Item 4 (CLEAN): `title-sizes`: exit 0; at 1280, 480 routes, 2 title sizes (26 px and 30.4 px). Three screens have no visible title or heading by design (progress, arcade, play-money): their headings are screen-reader only or absent; recorded, not changed.
+- Item 5: nothing to ship.
+
+## Set 1928: the lobby's feature banner and the recent chips at 768 (written 2026-12-16)
+1. Featured banner at 768 by 1024: `node tools/ui/audit.cjs --ids lobby --widths 768`. Check: exit 0.
+2. Recent chips at 768 by 1024 with the seed: `node tools/ui/overlap-check.cjs --ids lobby --seed-recent --width 768 --height 1024`. Check: exit 0.
+3. Picture gap of the banner at 768: a probe of the gap above and below the banner's art within the banner box. Check: 8 to 24 px each way, or recorded.
+4. The three screens with no visible title (progress, arcade, play-money) read their name from `aria-label` or a screen-reader heading: a probe of each heading's text. Check: each has a non-empty name.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1928 results (2026-12-16)
+- Item 1 (CLEAN): `audit.cjs --ids lobby --widths 768`: clean.
+- Item 2 (CLEAN): `overlap-check --ids lobby --seed-recent --width 768 --height 1024`: 642 controls, 0 overlapping pairs.
+- Item 3 (ACCEPTED, a design decision): the banner's mascot sits 26 px below the banner's top and 33 px above its bottom at 768 by 1024 (the banner box is 129 to 449 px). The 8 to 24 px band is the game-picture rule of `picture-gap`, and the mascot is the banner's own decoration, placed to the right of the copy. Decision: keep; no change.
+- Item 4 (CLEAN): the three screens with no visible title have named headings: progress "Your numbers" (tab title "Your numbers · Freeplay"), arcade "Arcade", play-money "Play money". The scanner's "no visible title" line is its own rule; no change.
+- Item 5: nothing to ship.
+
+## Set 1929: the lobby's first-time and returning visitor (written 2026-12-16)
+1. First visit (no saved data) at 390 by 844: the banner plays and the tiles render with no console error. Probe: `pageerror` count 0 and the first tile visible. Check: 0 errors.
+2. Returning visit with a seeded recent list and a seeded best score: the lobby renders the recent chips and the best pills with no overlap at 390. Check: `overlap-check --ids lobby --seed-recent --width 390 --height 844` exit 0.
+3. The "Your numbers" button reads its state: a probe that the header button's name contains "Your numbers". Check: name present.
+4. The Sound button reports its state to a screen reader: `aria-pressed` or the label reflects "Sound on" / "Sound off". Probe. Check: the name changes when the state changes.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1929 results (2026-12-16, all clean)
+- Item 1 (CLEAN): first visit at 390 by 844: 0 page errors, 0 console errors, the first tile visible.
+- Item 2 (CLEAN): `overlap-check --ids lobby --seed-recent --width 390 --height 844`: 629 controls, 0 overlapping pairs.
+- Item 3 (CLEAN): the "Your numbers" header button's name is "Your numbers".
+- Item 4 (CLEAN): the Sound button is a toggle named "Sound" with the state in its text and `aria-pressed`: "Sound on" with pressed true, then "Sound off" with pressed false after a click.
+- Item 5: nothing to ship.
+- Queue status: set 1929 closed.
+
+## Set 1930: the game screens' stage and bet bar at 1280 by 800 (written 2026-12-16)
+1. Fold check on every game screen at 1280 by 800 (the desktop default): `node tools/ui/fold-check.cjs --width 1280 --height 800`. Check: folds 0, or each named route recorded with its stage.
+2. Overlap check on the game screens at 1280 by 800, the first 60 routes: `node tools/ui/overlap-check.cjs --width 1280 --height 800 --ids <the first 60 route ids from audit.cjs list>`. Check: exit 0.
+3. Clip scan at 1280 by 800: `node tools/ui/clip-scan.cjs --width 1280 --height 800`. Check: exit 0.
+4. Tap sizes on the game screens at 1280 by 800 (pointer targets): `node tools/ui/tap-size.cjs --width 1280 --height 800`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1930 results (2026-12-16)
+- Item 1 (CLEAN): `fold-check --width 1280 --height 800` over 482 routes: 0 folds, 101 stages measured.
+- Item 2 (CLEAN): `overlap-check --width 1280 --height 800` over the first 60 routes from `audit.cjs list`: 1,277 controls, 0 overlapping pairs.
+- Item 3 (CLEAN): `clip-scan --width 1280 --height 800`: 0 clipped across 483 routes.
+- Item 4 (DECISION, recorded): `tap-size --width 1280 --height 800`: 6,214 pointer targets, 222 under 44 px. The 44 px floor is the lane's phone rule (the audit enforces it at 320 and 390 px, where the game screens are clean in sets 1916 and 1917). Desktop pointers are not held to the phone floor here; no change.
+- Item 5: nothing to ship.
+
+## Set 1931: the game screens' Paytable and Your numbers at phone width (written 2026-12-16)
+1. Paytable text on the dice and slots screens at 390 by 844 has no one-word last lines: `node tools/ui/dialog-widows.cjs --ids dice,slots`. Check: exit 0.
+2. Return text of the dice and slots Paytables matches their notes: `node tools/ui/return-text.cjs --paytable --ids dice,slots`. Check: exit 0, 0 mismatches.
+3. Headings of the game screens name the games: `node tools/ui/headings.cjs --ids dice,slots,keno`. Check: exit 0.
+4. Focus after Escape from a Paytable at 320 by 568: `node tools/ui/focus-return.cjs --width 320 --height 568`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1931 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `dialog-widows --ids dice,slots`: 3 dialogs, 7 paragraphs at 390, 0 one-word last lines.
+- Item 2 (CLEAN, checked by simulator): `return-text --paytable --ids dice,slots`: 0 mismatches; dice has no Paytable control; the slots Paytable reads 101%, which no note states, so it was checked with `node tools/simulate-slots-exact.mjs`: Gem Rush exact return 101.0000% (Gem Rush Boost 102.0000%). Match.
+- Item 3 (CLEAN): `headings --ids dice,slots,keno` at 390: 3 routes, one title heading each.
+- Item 4 (CLEAN): `focus-return --width 320 --height 568`: 699 dialogs, 0 focus lost.
+- Item 5: nothing to ship.
+
+## Set 1932: the lobby's keyboard tour at 390 and the arcade screen (written 2026-12-16)
+1. Tab order on the lobby at 390 by 844 reaches the header, the banner controls, the filter chips, then the first shelf: `node tools/ui/audit.cjs keyboard --ids lobby --report <scratchpad>/kb1932.txt`. Check: exit 0.
+2. The arcade screen at 390 by 844: `node tools/ui/audit.cjs --ids arcade --widths 390`. Check: exit 0.
+3. The arcade stat boxes: `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0.
+4. The arcade tile links at 390 name their games: a probe of the arcade tiles' names against their titles, as set 1903 item 1 did for the lobby. Check: 0 mismatches.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1932 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `audit.cjs keyboard --ids lobby`: clean (1 screen).
+- Item 2 (CLEAN): `audit.cjs --ids arcade --widths 390`: clean.
+- Item 3 (CLEAN): `arcade-hud --widths 320,390`: no overflow and no "null" text on 9 arcade routes.
+- Item 4 (CLEAN, a probe fault fixed): the first probe read the arcade links' titles from a child element the arcade does not use, and reported 16 "mismatches". The arcade's game links carry the game name as their own text ("Whack-a-Gem", "Stack Tower", "Gem Pairs", "Quick Draw", "Gem Catch", "Gem Echo", "High Striker", "Lockpick", "Gem Dig" and the rest); none is empty. No change.
+- Item 5: nothing to ship.
+
+## Set 1933: the shelf and tile pages at 1024 and 1440 (written 2026-12-16)
+1. Overlap on the lobby at 1024 by 768: `node tools/ui/overlap-check.cjs --ids lobby --width 1024 --height 768`. Check: exit 0.
+2. Tile parts at 1024 by 768 with seeded bests: `node tools/ui/tile-parts.cjs --seed-best --width 1024 --height 768`. Check: exit 0.
+3. Shelf reach at 1024 by 768: the probe of set 1905 item 5 at 1024 (every shelf's last card reachable). Check: 0 unreachable.
+4. Widows on the lobby at 1440: `node tools/ui/text-widows.cjs --ids lobby --widths 1440`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1933 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `overlap-check --ids lobby --width 1024 --height 768`: 640 controls, 0 overlapping pairs.
+- Item 2 (CLEAN): `tile-parts --seed-best --width 1024 --height 768`: 481 tiles, 0 overlapping badge pairs, 0 parts outside their tile.
+- Item 3 (CLEAN): shelf reach at 1024 by 768: 7 shelves, all scrollable, 0 unreachable last cards.
+- Item 4 (CLEAN): `text-widows --ids lobby --widths 1440`: 1944 measured, 0 one-word last lines.
+- Item 5: nothing to ship.
+- Queue status: set 1933 closed.
+
+## Set 1934: the tablet band, 768 by 1024, on game screens (written 2026-12-16)
+1. Fold check over every route at 768 by 1024: `node tools/ui/fold-check.cjs --width 768 --height 1024`. Check: folds 0, or each named route recorded with its stage and the cause.
+2. Tap sizes on three game screens at 768 by 1024: `node tools/ui/tap-size.cjs --width 768 --height 1024 --ids keno,dice,slots`. Check: exit 0.
+3. Overlap on the same three screens at 768 by 1024: `node tools/ui/overlap-check.cjs --width 768 --height 1024 --ids keno,dice,slots`. Check: exit 0.
+4. Clipped text at 768 by 1024: `node tools/ui/clip-scan.cjs --width 768 --height 1024`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1934 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `fold-check --width 768 --height 1024` over 486 routes: 486 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the band.
+- Item 2 (CLEAN): `tap-size --width 768 --height 1024 --ids keno,dice,slots`: 109 pointer targets, 0 under 44 px.
+- Item 3 (CLEAN): `overlap-check --width 768 --height 1024 --ids keno,dice,slots`: 127 controls, 0 overlapping pairs.
+- Item 4 (CLEAN): `clip-scan --width 768 --height 1024`: 0 clipped across 487 routes.
+- Item 5: nothing to ship.
+
+## Set 1935: the phone band at 360 by 740 on game screens (written 2026-12-16)
+1. Fold check at 360 by 740 over every route: `node tools/ui/fold-check.cjs --width 360 --height 740`. Check: each fold named by route and stage; the count is recorded (set 1876 recorded a 360 by 740 fold family as a scroll case).
+2. Tap sizes at 360 by 740 on keno, dice and slots: `node tools/ui/tap-size.cjs --width 360 --height 740 --ids keno,dice,slots`. Check: exit 0.
+3. Overlap at 360 by 740 on keno, dice and slots: `node tools/ui/overlap-check.cjs --width 360 --height 740 --ids keno,dice,slots`. Check: exit 0.
+4. Clipped text at 360 by 740: `node tools/ui/clip-scan.cjs --width 360 --height 740`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1935 results (2026-12-16)
+- Item 1 (DECISION, the set 1876 scroll case; no change): `fold-check --width 360 --height 740` over 486 routes: 193 action buttons below the 740 px fold, 101 stages measured, 0 gaps outside the band. A 360 by 740 phone is shorter than the 844 px phone the rules are checked at; each button is reached by scrolling, and the 390 by 844 check (set 1902 and 1918) has 0 folds. Recorded as the scroll case, as set 1876 decided.
+- Item 2 (CLEAN): `tap-size --width 360 --height 740 --ids keno,dice,slots`: 109 pointer targets, 0 under 44 px.
+- Item 3 (CLEAN): `overlap-check --width 360 --height 740 --ids keno,dice,slots`: 127 controls, 0 overlapping pairs.
+- Item 4 (CLEAN): `clip-scan --width 360 --height 740`: 0 clipped across 487 routes.
+- Item 5: nothing to ship.
+
+## Set 1936: the lobby and game screens' names in the browser tab and history (written 2026-12-16)
+1. Tab titles of every route: `node tools/ui/title-check.cjs`. Check: exit 0 (set 1915 ran it: 477 routes, 0 mismatches; repeat after the latest merges).
+2. The history: going Back from a game returns to the lobby with its title restored: a probe at 390 by 844 that opens a game, goes back, and reads `document.title`. Check: the title is "Freeplay" or the lobby's title.
+3. Every game route's first heading matches its tab title's game name: `node tools/ui/name-check.cjs`. Check: exit 0.
+4. The lobby's skip link moves focus to the games list: a probe at 390 that presses Enter on the skip link and reads `document.activeElement`'s section. Check: focus is inside the lobby's games region.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1936 queued. Start item 1 at the next run.

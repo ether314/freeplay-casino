@@ -65,7 +65,32 @@ def owner_of(selector):
         return ""
 
 
+def explain(selectors):
+    """queue 248 (1), 249 (1): the two tests a board is judged by, with the result of each, for each selector given."""
+    css = open(SCENE, encoding="utf-8").read()
+    painted_all = found()
+    mm = LIST.search(css)
+    listed_all = [x.strip() for x in mm.group(2).split(",")] if mm else []
+    for selector in selectors:
+        painted = selector in painted_all
+        in_list = selector in listed_all
+        if "--json" in sys.argv:  # queue 250 (2): one JSON object per selector
+            import json
+            print(json.dumps({"selector": selector, "painted": painted, "listed": in_list}, sort_keys=True))
+            continue
+        print(f"{selector}: flat-panel test {'passes (a css/ rule paints it)' if painted else 'fails (no css/ rule paints it)'}")
+        print(f"{selector}: list test {'passes (it is in the list)' if in_list else 'fails (it is not in the list)'}")
+    return 0
+
+
 def main():
+    if "--explain" in sys.argv:
+        i = sys.argv.index("--explain")
+        selectors = [a for a in sys.argv[i + 1:] if a.startswith(".")]  # queue 249 (1): every selector after the flag
+        if not selectors:
+            print("board-panels: --explain needs a selector, for example --explain .bb-board")
+            return 1
+        return explain(selectors)
     css = open(SCENE, encoding="utf-8").read()
     want = found()
     have = listed(css)
@@ -95,6 +120,16 @@ def main():
         print(f"board-panels: added {len(added)}, removed {len(removed)}")  # queue 245 (3)
         print(f"board-panels: wrote {len(want)} boards to css/scene.css")
         return 0
+    if "--json" in sys.argv:  # queue 249 (2): the same check, as one JSON object for a script
+        import json
+        missing = [c for c in want if c not in (have or [])]
+        extra = [c for c in (have or []) if c not in want]
+        if have is None:
+            missing, extra = [], []
+        out = {"boards": len(want), "findings": len(missing) + len(extra) + (0 if have is not None else 1),
+               "missing": missing, "extra": extra, "listed": have is not None}
+        print(json.dumps(out, sort_keys=True))
+        return 0 if out["findings"] == 0 else 1
     if have is None:
         print("RESULT board-panels: 1 finding (no list in css/scene.css)")
         return 1
@@ -145,11 +180,15 @@ def selftest():
         SCENE, sys.argv, owner_of = old_scene, old_argv, real_owner
     after2 = open(path2, encoding="utf-8").read()
     shutil.rmtree(tmp2)
-    ok2 = rc2 == 0 and owned not in after2 and after2 != planted2
+    def boards_in(text):  # queue 247 (1): the listed boards of a copy
+        mm = LIST.search(text)
+        return [x.strip() for x in mm.group(2).split(",")] if mm else []
+    kept = boards_in(after2) == [b for b in boards_in(planted2) if b != owned]
+    ok2 = rc2 == 0 and owned not in after2 and after2 != planted2 and kept
     real_after = hashlib.sha256(open(SCENE, "rb").read()).hexdigest()
     real_ok = real_before == real_after
     if ok and ok2 and real_ok:
-        print(f"SELFTEST owner-less removal refused, copy unchanged; owned extra removed by --write; real list unchanged; copy of {len(found())} boards")  # queue 246 (2)
+        print(f"SELFTEST owner-less removal refused, copy unchanged; owned extra removed by --write; other boards kept; real list unchanged; copy of {len(found())} boards")  # queue 246 (2), 247 (1)
     else:
         print(f"SELFTEST FAILED: owner-less refused={ok}, owned removed={ok2}, real list unchanged={real_ok}")
     return 0 if (ok and ok2 and real_ok) else 1

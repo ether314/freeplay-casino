@@ -12,10 +12,20 @@
 # tile-sweep-all (queue 202 item 1) runs the lobby tile sweep in all three rules at the SWEEP_FLOOR dB floor (default 38).
 # Not called by ship.cjs: it needs Pillow and numpy, and the smoke test is the push gate.
 set -u
+# queue 253 (2): --covers --json sends the progress lines to a log file, so stdout carries only the JSON object
+if [ "${1:-}" = "--covers" ] && [ "${2:-}" = "--json" ]; then ART_LOG=$(mktemp); exec 3>&1 1>"$ART_LOG"; echo "progress log: $ART_LOG" >&2; fi
 # --selftest-only (queue 243 (2)): just the owner-less refusal test from queue 242 (3), about a second, for a session that edits the board list.
 if [ "${1:-}" = "--selftest-only" ]; then
+  # queue 247 (2): run from the repo root; anywhere else the paths below do not exist
+  [ -f tools/assets/board-panels.py ] || { echo "--selftest-only must run from the repo root (no tools/assets/board-panels.py here)"; exit 1; }
   st_out=$(python3 tools/assets/board-panels.py --selftest 2>&1); st_code=$?
-  printf '%s\n' "$st_out" | grep -E '^SELFTEST' | tail -1
+  st_line=$(printf '%s\n' "$st_out" | grep -E '^SELFTEST' | tail -1)
+  if [ "${2:-}" = "--json" ]; then  # queue 250 (3): one JSON line, so a script reads the result without parsing the sentence
+    printf '%s' "$st_line" | ST_CODE="$st_code" python3 -c 'import json, os, sys; print(json.dumps({"exit": int(os.environ["ST_CODE"]), "ok": os.environ["ST_CODE"] == "0", "line": sys.stdin.read().strip()}, sort_keys=True))'
+  else
+    echo "art-checks --selftest-only (queue 248 (2)): the owner-less refusal test, run alone"
+    printf '%s\n' "$st_line"
+  fi
   exit "$st_code"
 fi
 # --blocks (queue 232 (2)): the --quick gate with a time per block (the gap since each block's line printed), then the gate's own exit code.
@@ -23,8 +33,19 @@ if [ "${1:-}" = "--blocks" ]; then
   art_dirty=$(git status --porcelain | wc -l)
   if [ "$art_dirty" -ne 0 ]; then echo "--blocks refuses a dirty tree ($art_dirty changed paths): commit or stash first, so the verdict describes committed code (queue 239 (1))"; exit 2; fi
   art_boards=$(python3 tools/assets/board-panels.py --check 2>/dev/null | grep '^RESULT board-panels' | tail -1 | sed 's/^RESULT board-panels: //' | cut -c1-120)
-  bash "$0" --quick 2>&1 | ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" python3 -u -c "
-import os, re, sys, time
+  # queue 251 (1): --blocks [FILE] [--json]; the verdict is one JSON object with --json (ART_JSON)
+  art_file=/dev/null; art_json=""
+  for a in "${@:2}"; do if [ "$a" = "--json" ]; then art_json=1; else art_file="$a"; fi; done
+  # queue 252 (1): the gate's own exit reaches the filter as a GATE_EXIT line, and the filter writes it to art_exit for the shell's exit
+  art_exit=$(mktemp)
+  { bash "$0" --quick 2>&1; echo "GATE_EXIT $?"; } | ART_EXIT_FILE="$art_exit" ART_JSON="$art_json" ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" python3 -u -c "
+import json, os, re, sys, time
+gate_exit = None
+def board_nums(text):
+    # queue 253 (1): the board count and findings as integers (null when the board list was not read)
+    m = re.search(r'(\d+) boards', text)
+    f = re.search(r'(\d+) finding', text)
+    return (int(m.group(1)) if m else None, int(f.group(1)) if f else None)
 t = prev = time.time()
 rows = []
 verdicts = []
@@ -33,6 +54,10 @@ for line in sys.stdin:
     now = time.time()
     gap = now - prev
     text = line.rstrip()
+    gm = re.match(r'GATE_EXIT (\d+)$', text)
+    if gm:
+        gate_exit = int(gm.group(1))
+        continue
     table.append('%7.1f  %s%s' % (gap, text[:150], ' [cut at 150]' if len(text) > 150 else ''))
     if re.search(r'\\bexit \\d+\\b', text):
         verdicts.append(text[:150])
@@ -51,17 +76,23 @@ slow = sorted(rows, reverse=True)[:3]
 boards = os.environ.get('ART_BOARDS', '') or 'board list not read'
 # queue 243 (3): the verdict says whether the owner-less refusal still holds (the selftest-owner-less line of the gate)
 st = [v for v in verdicts if v.startswith('selftest-owner-less')]
-boards += ', selftest ' + ('ok' if st and re.search(r'\\bexit 0\\b', st[0]) else ('FAILED' if st else 'not run'))
+st_state = 'ok' if st and re.search(r'\\bexit 0\\b', st[0]) else ('FAILED' if st else 'not run')
+boards += ', selftest ' + st_state
 tree ='clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
-print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s (%s)' % (n, g, owner_of(n)) for g, n in slow)), flush=True)
+if os.environ.get('ART_JSON'):
+    print(json.dumps({'blocks': len(verdicts), 'not_at_exit_0': len(bad), 'total_s': round(total, 1), 'tree': tree, 'boards': board_nums(os.environ.get('ART_BOARDS', ''))[0], 'findings': board_nums(os.environ.get('ART_BOARDS', ''))[1], 'selftest': st_state, 'slowest': [n for g, n in slow], 'gate_exit': gate_exit}, sort_keys=True), flush=True)
+else:
+    print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s (%s)' % (n, g, owner_of(n)) for g, n in slow)), flush=True)
 print('VERDICT LINES', flush=True)
 for v in verdicts:
     print(v, flush=True)
 print('TABLE (time since the previous line, then the line; [cut at 150] marks a shortened line)', flush=True)
 for row in table:
     print(row, flush=True)
-" | tee "${2:-/dev/null}"
-  exit "${PIPESTATUS[0]}"
+open(os.environ['ART_EXIT_FILE'], 'w').write(str(gate_exit if gate_exit is not None else 1))
+" | tee "$art_file"
+  art_code=$(cat "$art_exit"); rm -f "$art_exit"
+  exit "$art_code"
 fi
 cd "$(git rev-parse --show-toplevel)" || exit 2
 rc=0
@@ -231,6 +262,10 @@ if [ "${1:-}" = "--covers" ]; then
   art_bl=$(python3 tools/assets/board-panels.py --check 2>/dev/null | grep '^RESULT board-panels' | tail -1 | sed 's/^RESULT board-panels: //')
   if [ "$art_tree" -eq 0 ]; then art_t="clean tree"; else art_t="dirty tree, $art_tree changed paths"; fi
   # queue 245 (2): the covers verdict carries the selftest result, as the blocks verdict does (queue 243 (3))
-  echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}, selftest $([ "$st_code" -eq 0 ] && echo ok || echo FAILED)"
+  if [ "${2:-}" = "--json" ]; then  # queue 252 (2): the covers verdict as one JSON object, the same fields as the blocks verdict where they overlap
+    ART_RC="$rc" ART_T="$art_t" ART_B="${art_bl:-}" ART_ST="$([ "$st_code" -eq 0 ] && echo ok || echo FAILED)" python3 -c 'import json, os, re; t = os.environ["ART_B"]; m = re.search(r"(\d+) boards", t); f = re.search(r"(\d+) finding", t); print(json.dumps({"exit": int(os.environ["ART_RC"]), "tree": os.environ["ART_T"], "boards": int(m.group(1)) if m else None, "findings": int(f.group(1)) if f else None, "selftest": os.environ["ART_ST"]}, sort_keys=True))' >&3
+  else
+    echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}, selftest $([ "$st_code" -eq 0 ] && echo ok || echo FAILED)"
+  fi
 fi
 exit $rc

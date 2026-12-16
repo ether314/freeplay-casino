@@ -1,3 +1,19 @@
+## Games lane: new game Frog Pond and Frog Pond Boost
+
+Frog Pond and Frog Pond Boost: choose a pad a frog making four hops of one or two pads will land on; every pad returns exactly 96% (Boost 102%).
+
+## Games lane: new game Dart Aim and Dart Aim Boost
+
+Dart Aim and Dart Aim Boost: choose where to aim a dart at a three-ring board; every aim returns exactly 96% (Boost 102%).
+
+## Games lane: new game Combo Lock and Combo Lock Boost
+
+Combo Lock and Combo Lock Boost: set three dials, then a secret code opens them; matching dials pay, in Calm or Wild; exactly 96% for every guess (Boost 102%).
+
+## Games lane: new game Scratch Six and Scratch Six Boost
+
+Scratch Six and Scratch Six Boost: scratch a six-cell card of stars, moons and suns; four alike or more pays, in Calm or Wild; exactly 96% (Boost 102%).
+
 ## Games lane: new game Twin Wheels and Twin Wheels Boost
 
 Twin Wheels and Twin Wheels Boost: choose one of six bets on how a red wheel of three and a blue wheel of four land; every bet returns exactly 96% (Boost 102%).
@@ -9,6 +25,18 @@ Press Your Win and Press Your Win Boost: flip for a win, then take it or press i
 ## Games lane: new game Next Card and Next Card Boost
 
 Next Card and Next Card Boost: call the next card of a four-rank deck higher, lower or the same after seeing the first; every call at every first card returns exactly 96% (Boost 102%).
+## UI lane: Mines' Add buttons clear the bet dock on a 375 by 667 phone
+
+Mines and Mines Boost now zoom to 75% on a 375 by 667 phone, so the bet dock no longer covers the Add row of the mode bets (12 overlapping controls per screen, now 0). The Roulette board's lower rows stay under the dock until you scroll, as they already did.
+
+## UI lane: Twin Wheels' and Bucket Pick's small labels are 11 px
+
+The bet and bucket labels on Twin Wheels and Bucket Pick grew from 10 to 11 px. They still fit in their boxes on a 320 px phone.
+
+## UI lane: Mines' buttons clear the bet dock on a short phone
+
+On a 320 by 640 phone, Mines and Mines Boost now zoom to 62%, so the bet dock no longer covers the Add buttons of the cell grid. Their Start and Clear buttons stay on screen.
+
 ## UI lane: the no-script message has the phone gutter
 
 With JavaScript off, the lobby's "Freeplay needs JavaScript to run." sat flush against the left edge at phone widths. It now has a 16 px gutter and the game font.

@@ -1317,8 +1317,12 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { body .game:is(.dialwindow, .dialwindowboost) { zoom: 0.95; } }
 /* UI-O1639-4: Lottery's Draw sat at 904 px at 360 by 800 (the 0.94 group zoom of UI-O1352-1). Measured: 0.9 gives 801 px (1 px over), 0.85 gives 764 px with 37 px number tiles (41 at 0.94). Lottery takes 0.85 in the 360 band; the number tiles are the trade-off. */
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { html body .game.lottery { zoom: 0.85; } }
-/* UI-O1647-1: at 320 by 568 the sticky bet dock covers the Add buttons of Mines and Mines Boost (12 overlapping pairs at 0.7; 0 at 320 by 640). A 0.62 zoom for those two in the 600 px tall and less band. */
-@media (max-width: 340px) and (max-height: 600px) { body .game:is(.mines, .minesboost) { zoom: 0.62; } }
+/* UI-O1647-1: at 320 by 568 the sticky bet dock covers the Add buttons of Mines and Mines Boost (12 overlapping pairs at 0.7; 0 at 320 by 640). A 0.62 zoom for those two in the 660 px tall and less band. UI-W1652-1: at 320 by 640 the 0.7 zoom of set 1630 left 14 overlapping pairs per route (the dock over the Add row); 0.62 gives 0 with 24 small targets, the same count as at 0.7. */
+@media (max-width: 340px) and (max-height: 660px) { body .game:is(.mines, .minesboost) { zoom: 0.62; } }
+/* UI-W1654-1: the sub-labels of Twin Wheels' bets (.twn-bet small) and Bucket Pick's buckets (.bkt-bucket small) were 10 px. Both fit at 11 px: a 31 px label in a 99 px bet and a 44 px bucket. The 11 px floor is the small-text rule of set 1649. */
+body .game .twn-bet small, body .game .bkt-bucket small { font-size: 11px; }
+/* UI-W1655-1: at 375 by 667 the sticky bet dock covers the Add row of Mines and Mines Boost (6 to 41 px, 12 pairs per route at 0.85). Trial: a 0.75 zoom in the 375 band. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game:is(.mines, .minesboost) { zoom: 0.75; } }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */
@@ -3277,3 +3281,5 @@ body .tile-frame > .tile-pick { top: 38px; }
 
 /* UI-1881-1: on a narrow phone tile (320 to 360 px wide, 136 to 150 px) today's pick pill wraps to two lines and reaches the best-score pill at the bottom-left of the same tile. On that tile only, the best-score pill is hidden; the score still shows on the game screen and in the Arcade table. */
 @media (max-width: 360px) { body .tile-frame:has(> .tile-pick) > .tile-best { display: none; } }
+/* UI-1924-1: a keyboard focus ring on a Keno bet chip (Keno, Keno Boost) measured 2.13:1 against the stage's dark plate at 1280 by 800 (the violet ring of css/theme.css). A white ring with a dark outer ring keeps 3:1 there. Scoped to Keno from 561 px up: at 390 px the violet ring already passes, and a white ring there fails 8 controls. */
+@media (min-width: 561px) { body .game:is(.keno, .kenoboost) .chips .chip:focus-visible { outline: 3px solid #fff !important; outline-offset: 2px; box-shadow: 0 0 0 5px #1d0f3d; } }

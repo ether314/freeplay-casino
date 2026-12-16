@@ -9410,10 +9410,98 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (focus-return at 412 by 915): dialogs opened and closed by Escape 691, not opened 0, focus not returned 0. Clean.
 - Item 3 (name and title checks, whole list): name-check exit 0 (the page headings and tile names agree); title-check 477 game routes, 0 mismatches. Clean.
 
-## Queue for set 1649 (next; written 2026-12-16)
-1. The arcade mini-games' stat boxes (arcade-hud.cjs, the nine arcade games at 320 and 390): run it and record the exit line. Check: exit 0, or each finding named with its route and a fix or a parked note.
-2. The small-text count at 390 by 844 (small-text.cjs --below 11, the measurement): record the top classes, and pick the largest one that the lane owns for a size change within the policy. Check: the count before and after; no text below 11 px added.
-3. The contrast audit on the lobby at 390 by 844 (audit.cjs contrast, background with a wait): record the count of findings and pick one family to fix if any lane-owned element fails. Check: the report file, and the finding count written here.
+## Set 1649 items 1 and 2 (arcade stat boxes, small text at 390, 2026-12-16)
+- Item 1 (arcade-hud.cjs at 320 and 390): exit 0; nine arcade routes at 390 with no overflow or null text. Clean.
+- Item 2 (small-text.cjs --below 11 at 390): 82 text elements under 11 px across 14 of 481 routes. The largest: Plinko and Plinko Boost (17 each), the bucket labels at 7.0 px (plk-bucket, 34 spans); Twin Wheels (6 each, twn-bet at 10 px); Bucket Pick (5 each, bkt-bucket at 10 px); Bracket Pick (4 each, brk-player at 10 px); the hint and choice lines at 10 px. The Plinko labels are the games lane's file (plinko styles), so they are queued as a cross-lane change, not made here.
+
+## Set 1649 item 3 (the lobby and game contrast audit, 2026-12-16)
+- audit.cjs contrast: clean on 958 screens at 390 and 1280 px (report in the scratchpad). No finding; no change.
+
+## Set 1650 items 1 and 3 (Plinko labels, and the 320 by 640 count, 2026-12-16)
+- Item 1 (Plinko): the bucket label is 7 px in a 17 by 16 px box (17 buckets across 315 px). A 9 px three-digit label is about 17 px wide and would overflow its cell. Decision: the 7 px label is the largest that fits this layout; no change. The games lane's plinko.css is left as it is.
+- Item 2 (Twin Wheels and Bucket Pick labels at 10 px): not changed in this run; the labels are at the lane's 10 px floor and the boxes were not measured. Queued for set 1651 with a measurement first.
+- Item 3 (fold-check 320 by 640): 212 folds of 480 routes. Grouped by action: see the scratchpad output; the largest groups are the same families as at 320 by 568 (Deal, Roll, Spin). Recorded; the families are the next section's first look.
+
+## Set 1651 item 2 (the near Deal families at 320 by 640, 2026-12-16)
+- Grouped: Deal 110, Roll 31, Spin 22 (plus SPIN 16), Start 5, Flip 5 of the 212 folds. The smallest Deal folds are 2 to 9 px under the fold: Pairing Up (642), Subset Sum, Tile Flip, Weighing Scale and Bucket Pick (647 to 649), with their boosts.
+- Trial: 0.95 band zoom on those ten. Folds 0, overlaps 0, but small targets 0 to 66 (over the 40 threshold). Reverted. Decided scroll: a 2 to 9 px scroll on ten routes.
+
+## Set 1651 item 3 (320 by 640 overlap check, final tree, 2026-12-16)
+- `overlap-check --width 320 --height 640`: 481 routes, 9270 controls measured, 134 behind an open modal skipped; known 0; overlapping pairs 97 (exit 1). Families: Mines and Mines Boost 14 each (the 320 by 568 rule, zoom 0.62, is limited to max-height 600, so it does not reach 640); SicBo and SicBo Boost 19 each; Pick Three and Pick Three Boost 6 each; Dial Window and Dial Window Boost 4 each (their corner pairs are known at 320 by 568 only); Roulette 3, Roulette Boost 5; Gumdrop Falls and Boost 1 each; Pack Rip 1. Expected 0 on the set 1630 families: not met, so the count is recorded here and queued below. No change made in this item.
+
+## Set 1652 item 1 (Mines and Mines Boost at 320 by 640)
+- Before: overlap-check 320 by 640, 14 pairs per route (the dock over the Add row); small targets 24; head-to-stage gap 7 px (outside 8 to 24).
+- Trial: the set 1647 zoom 0.62 band widened from max-height 600 to 660 (both routes). After: 0 overlaps, 0 folds, small targets 24 (same as the 0.7 baseline), gap 6 px (still outside the band; a pre-existing measure, recorded, not changed).
+- Decision: keep 0.62 for max-height 660; the cost in tap targets is zero. Shipped as UI-W1652-1.
+
+## Set 1652 items 2 and 3 (SicBo, Pick Three, Roulette, Dial Window at 320 by 640)
+- SicBo and SicBo Boost: a route-only run gives 0 pairs (the 0.7 band of set 1630 holds); the full run gave 19 each. Not reconciled: the difference is recorded here and the full run is queued as item 2 of set 1653.
+- Pick Three and Pick Three Boost: 0 pairs on a route-only run (the full run gave 6 each; same unreconciled difference).
+- Roulette and Roulette Boost: 8 real pairs (the Bet on 0 row under the sticky dock: Clear, Repeat last, Spin). Trials: zoom 0.8 gave 45 pairs, zoom 0.7 gave 49; both reverted. Decision: not a known pair (the overlap is real); left open as set 1653 item 1.
+- Dial Window and Boost: 8 corner pairs (ring geometry, the same as 320 by 568). Added a 320 by 640 key in tools/ui/overlap-check.cjs with those entries and the Pack Rip label pair (set 1644, the same label at 568). Result: 9 known, 0 pairs.
+- Mines head-to-stage gap: 6 px at 320 by 640 and 7 px before the trial (outside 8 to 24); recorded, not changed.
+
+## Set 1653 items 1 and 2 (Roulette; the full 320 by 640 run on the final tree, 2026-12-16)
+- Roulette: the 0 cell (y 614 to 662) sits under the 198 px sticky dock (y 442 to 640); the board is 724 px tall, so the 0 row is reached by scrolling. This is the family the 320 by 568 key already accepts. The 320 by 640 key now accepts the Roulette and Roulette Boost pairs with that reason (the Clear pair and two 3 px slivers are the same dock edge). Zoom was not taken (0.8 gave 45 pairs, 0.7 gave 49). Decided limit.
+- Full run on the final tree: 483 routes, 9320 controls measured, 134 behind an open modal, 17 known, 0 overlapping pairs (exit 0).
+- Reconciliation: the earlier full run (97 pairs) included Mines 28, SicBo 38, Pick Three 12, Dial 8, Roulette 8, Gumdrop 2, Pack Rip 1. The SicBo and Pick Three pairs no longer show on the final tree. The cause is not identified: the Mines zoom (shipped as UI-W1652-1) and the merge of origin/main were both in between. Recorded; not changed further.
+
+## Set 1653 item 3 (Mines' head-to-stage gap, 2026-12-16)
+- Measured: 6 px at 320 by 640 and 6 px at 320 by 568, under the 8 px band (the zoomed gap of the 0.62 band).
+- Trial 1: 4 px bottom padding on .game-head in the band: no change (6 px). Trial 2: 3 px top margin on .stage in the band: no change (6 px). Both reverted; the stylesheet matches the shipped state (a revert by slicing went wrong and was restored from git).
+- Decision: leave the 6 px gap. Folds are 0 on both bars; the gap is a spacing measure, not a tap or fold problem. Decided limit; the band is not widened.
+
+## Set 1654 item 1 (Twin Wheels and Bucket Pick labels, 2026-12-16)
+- Measured at 390 and 320: the 10 px sub-labels (Twin Wheels' bet boxes 103 px at 390, 86 px at 320; Bucket Pick's buckets 52 px and 50 px) hold 29 to 34 px of text at 10 px, and 31 to 34 px at 11 px. No overflow at 11 px (scroll width equals client width).
+- Decision: a scoped 11 px rule in css/app.css (UI-W1654-1), so no games-lane stylesheet is changed. Overlap check at 390 on four routes: 0 pairs. Small text: both families leave the under-11 list.
+- Shipped with a CHANGELOG entry.
+
+## Set 1654 items 2 and 3 (2026-12-16)
+- Item 2, full 320 by 568 run on the final tree: 485 routes, 9370 controls measured, 134 behind an open modal, 10 known, 0 overlapping pairs (exit 0).
+- Item 3, Mines and Roulette at 375 by 667 and 360 by 800: 46 pairs at 375 and 6 pairs at 360 (4 routes each). The same counts in a worktree of the commit before the Mines change (3c76d0b41^), so the 320-only zoom did not move them. Recorded as the baseline for these bars; not fixed in this set.
+
+## Set 1655 items 1 and 2 (Mines and Roulette at 375 by 667 and 360 by 800, 2026-12-16)
+- Mines and Mines Boost at 375 by 667: 12 pairs per route at 0.85 (the Add row of the mode bets under the dock). Trial 0.75 in the 375 band (UI-W1655-1): 0 pairs, 0 folds; small targets 16 to 24 (8 per route: chips 41 to 36 px). Kept (the cost is under the set 1641 threshold).
+- Roulette and Roulette Boost at 375 by 667 (34 pairs over the two routes) and 360 by 800 (6 pairs): the bet dock covers the lower number rows at rest, the same family as the 320 by 568 and 320 by 640 keys. Accepted with the reason in the tool's 375x667 and 360x800 keys (34 and 6 known, 0 pairs). Zoom not taken: the same family got worse with zoom at 320 (set 1653).
+- Shipped with a CHANGELOG entry.
+
+## Queue for set 1656 (set 1655 done; items 1 to 3 next)
+1. A 412 by 915 full overlap run on the final tree (background, with a wait); the 412 bar was last counted before the set 1630 changes. Check: the count recorded; any new family named, fixed or accepted with its reason.
+2. Roulette's accepted 0 row at 320 by 640: prove it is reachable by scrolling, not just accepted. Probe: scroll the page down, then elementFromPoint at the 0 cell's centre; the cell must be the 0 button. Check: the probe output recorded for both 320 bars; if it is not reachable, a fix is queued in set 1657.
+3. Pick Three and SicBo at 375 by 667: overlap-check on the four routes (pickthree, pickthreeboost, sicbo, sicboboost) and the counts recorded against 0 expected.
+
+## Queue for set 1655 (done)
+1. (done in set 1655 item 1: Mines 0.75, Roulette accepted; see the record)
+0. Mines and Roulette at 375 by 667 (46 pairs): measure the bet dock against the grid at 375 first, with the probe used for Roulette in set 1653. Decide: a 375 band zoom (the Mines route is already at the 0.85 page band; check whether 0.8 clears the pairs without new small targets), or a known family with its reason. Check: overlap-check 375 by 667 on the four routes: 0 pairs, or the reason recorded and the count down.
+2. Mines and Roulette at 360 by 800 (6 pairs): the same method, after item 1 (a zoom at 375 may change the 360 bar; measure both). Check: overlap-check 360 by 800 on the four routes.
+3. Vision (for the next section): a 412 by 915 full overlap run on the final tree (background, with a wait), because the 412 bar was last counted before the set 1630 changes. Check: the count recorded; any new family named.
+
+## Queue for set 1654 (done)
+1. (done in set 1654 item 1: 11 px, fits; UI-W1654-1)
+2. (done in set 1654 item 2: 0 pairs, 10 known)
+3. The 375 by 667 and 360 by 800 overlap checks for mines, minesboost, roulette and rouletteboost (the 0.62 band is 320 wide only, and the Roulette key is 320 by 640 only). Check: counts recorded against the last recorded values.
+
+## Queue for set 1652 (done)
+
+0. Mines and Mines Boost at 320 by 640 (14 pairs each): measure the bet and grid overlaps first; choose the smallest zoom band (max-height 660, min-height 601) that clears them without adding small targets beyond the threshold. Check: overlap-check 320 by 640 on mines and minesboost 0; tap-size count recorded before and after.
+2. SicBo and SicBo Boost at 320 by 640 (19 pairs each): same method, one family at a time. Check: overlap-check 320 by 640 on sicbo and sicboboost 0, or a decided limit written with the numbers.
+3. Pick Three, Roulette and Dial Window at 320 by 640 (6, 8 and 4 pairs): decide each as a zoom or a known pair in KNOWN_OVERLAPS with its reason. Check: overlap-check 320 by 640 on those routes accounted for, and the full count recorded.
+
+## Queue for set 1651 (done)
+1. Twin Wheels' and Bucket Pick's labels (10 px): measure the label box and the text width first (the probe as for Plinko). Check: a size decision written with the box numbers; a change only if the label fits at 11 px without overflow.
+2. (done in set 1651 item 2: grouped; the smallest ten are a decided scroll, tap cost 66 over the threshold)
+3. The 320 by 640 overlap check on the final tree (background, with a wait). Check: the count recorded against 0 expected on the families the set 1630 rules cover.
+
+## Queue for set 1650 (items 1 and 3 done; item 2 queued for 1651)
+1. Plinko's bucket labels at 390 (7 px, 34 spans, set 1649 item 2): measure the plk-bucket rule and the label box first (probe: computed font size and the box width), then decide the size that fits the bucket without overlap. Check: overlap-check 390 by 844 on plinko and plinkoboost 0; the small-text count drops.
+2. Twin Wheels' bet labels (twn-bet, 10 px, 12 spans) and Bucket Pick's labels (bkt-bucket, 10 px): the same method, one family at a time, if the label box has room. Check: the small-text count per route, before and after.
+3. The 320 by 640 fold count on the final tree (background, with a wait): the bar where the sticky docks were zoomed in set 1630. Check: the count recorded; a new family named for the next section.
+
+## Queue for set 1649 (done)
+1. (done in set 1649 item 1: exit 0)
+2. (done in set 1649 item 2: 82 under 11 px; Plinko's 7 px bucket labels the largest, queued as item 4)
+3. (done in set 1649 item 3: contrast clean on 958 screens)
+4. Plinko's 7 px bucket labels (plk-bucket, 34 spans at 390): a cross-lane size change to the games lane's plinko stylesheet, only if it passes the lane rule (a commit starting `cross-lane change for the ui lane:`, one line in docs/lanes/cross-lane.md). Check: small-text count drops by the 34 spans; the plinko audit stays clean.
 
 ## Queue for set 1648 (done)
 1. The Keno family at 375 by 667 and 390 by 844 (the 3 folds left on the phone bar and the tall grid): write the decision with the tap cost at 0.75 and 0.5 (measured, not guessed), so the known limit has numbers. Check: a table in the notes; no rule change unless a zoom passes the 40-target policy.

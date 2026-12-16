@@ -1729,3 +1729,57 @@ export const artTwinWheels = () => {
   wheel(144, 88, 40, 4, '#3a74d9', GOLD);
   return frame('twinwheels', ...out);
 };
+
+export const artScratchSix = () => {
+  // a scratch card: six cells in two rows, four of them scratched to show gold stars, a coin edge beside it
+  const out = [];
+  out.push(el('rect', { x: 30, y: 36, width: 140, height: 104, rx: 12, fill: '#e8e2f5', stroke: INK, 'stroke-width': 3 }));
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const x = 42 + c * 42, y = 50 + r * 44, on = (r * 3 + c) % 5 !== 4;
+    out.push(el('rect', { x, y, width: 34, height: 36, rx: 7, fill: on ? '#fffdf6' : '#aaa3be', stroke: INK, 'stroke-width': 2 }));
+    if (on) out.push(el('path', { d: `M${x + 17} ${y + 6} l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1 z`, fill: GOLD, stroke: INK, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
+  }
+  out.push(el('circle', { cx: 160, cy: 132, r: 14, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }));
+  return frame('scratchsix', ...out);
+};
+
+export const artComboLock = () => {
+  // a padlock body with three dials showing digits, a gold shackle above
+  const out = [];
+  out.push(el('path', { d: 'M66 70 V52 a34 34 0 0 1 68 0 V70', fill: 'none', stroke: '#e8e2f5', 'stroke-width': 10, 'stroke-linecap': 'round' }));
+  out.push(el('rect', { x: 36, y: 66, width: 128, height: 82, rx: 14, fill: GOLD, stroke: INK, 'stroke-width': 3 }));
+  [['2', 58], ['7', 100], ['4', 142]].forEach(([d, x], i) => {
+    out.push(el('rect', { x: x - 17, y: 82, width: 34, height: 50, rx: 7, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+    out.push(el('text', { x: x, y: 116, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: INK }, String([2, 7, 4][i] % 5)));
+  });
+  return frame('combolock', ...out);
+};
+
+export const artDartAim = () => {
+  // a dartboard of three rings with a dart in the bull and a gold ring highlighted
+  const out = [];
+  const ring = (r, fill) => out.push(el('circle', { cx: 100, cy: 90, r, fill, stroke: INK, 'stroke-width': 2.5 }));
+  ring(64, '#5a4a7a'); ring(44, '#3a74d9'); ring(24, '#d9503a'); ring(8, GOLD);
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * Math.PI * 2;
+    out.push(el('line', { x1: 100 + Math.cos(a) * 24, y1: 90 + Math.sin(a) * 24, x2: 100 + Math.cos(a) * 64, y2: 90 + Math.sin(a) * 64, stroke: INK, 'stroke-width': 1.5 }));
+  }
+  out.push(el('path', { d: 'M104 86 L150 40', stroke: '#e8e2f5', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  out.push(el('path', { d: 'M150 40 l8 -14 M150 40 l14 -8 M150 40 l10 -10', stroke: '#fffdf6', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('dartaim', ...out);
+};
+
+export const artFrogPond = () => {
+  // a row of lily pads with a green frog on one and gold ripples
+  const out = [];
+  [34, 66, 98, 130, 162].forEach((x, i) => {
+    out.push(el('ellipse', { cx: x, cy: 112, rx: 17, ry: 11, fill: i === 2 ? GOLD : '#2f7a4a', stroke: INK, 'stroke-width': 2.5 }));
+  });
+  out.push(el('ellipse', { cx: 98, cy: 86, rx: 18, ry: 14, fill: '#6bd47a', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('circle', { cx: 90, cy: 74, r: 6, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: 106, cy: 74, r: 6, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: 90, cy: 75, r: 2.4, fill: INK }));
+  out.push(el('circle', { cx: 106, cy: 75, r: 2.4, fill: INK }));
+  out.push(el('path', { d: 'M20 138 Q60 126 100 138 T180 138', fill: 'none', stroke: '#9ad0ff', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('frogpond', ...out);
+};

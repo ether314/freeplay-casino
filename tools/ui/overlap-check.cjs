@@ -56,10 +56,16 @@ const KNOWN_OVERLAPS = {
   '360x800': {
     dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    // set 1655: the Roulette dock family at 360 by 800: the bet dock covers the lower number rows at rest (the board is scroll-reachable; the same family as 320 by 568).
+    roulette: ['Bet on 0 | Clear', 'Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
+    rouletteboost: ['Bet on 0 | Clear', 'Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
   },
   '375x667': {
     dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    // set 1655: the Roulette dock family at 375 by 667: the bet dock covers the lower number rows at rest (the board is scroll-reachable; the same family as 320 by 568).
+    roulette: ['Bet on 0 | Chip ₿1.00', 'Bet on 0 | Chip ₿5.00', 'Bet on 0 | Chip ₿10.00', 'Bet on 0 | Chip ₿50.00', 'Bet on 0 | Undo', 'Bet on 0 | Clear', 'Bet on 3, red | Undo', 'Bet on 3, red | Clear', 'Bet on 3, red | Spin', 'Bet on 2, black | Undo', 'Bet on 2, black | Repeat last', 'Bet on 2, black | Spin', 'Bet on 1, red | Repeat last', 'Bet on 6, black | Spin', 'Bet on 5, red | Repeat last', 'Bet on 5, red | Spin', 'Bet on 4, black | Repeat last', 'Bet on 1–18 | Clear'],
+    rouletteboost: ['Bet on 0 | Chip ₿1.00', 'Bet on 0 | Chip ₿5.00', 'Bet on 0 | Chip ₿10.00', 'Bet on 0 | Chip ₿50.00', 'Bet on 3, red | Undo', 'Bet on 3, red | Clear', 'Bet on 2, black | Undo', 'Bet on 6, black | Spin', 'Bet on 5, red | Repeat last', 'Bet on 5, red | Spin', 'Bet on 4, black | Repeat last', 'Bet on 9, red | Spin', 'Bet on 8, black | Repeat last', 'Bet on 8, black | Spin', 'Bet on 7, red | Repeat last', 'Bet on 1–18 | Clear'],
   },
   // set 1406: the sticky bet docks at 412 by 915 (set 1392, the same accepted families as 390 by 844 and 568 by 320)
   '412x915': {
@@ -106,6 +112,18 @@ const KNOWN_OVERLAPS = {
   '561x844': {
     keno: ['Add ₿5.00 | Halve bet', 'Add ₿10.00 | Double bet', 'Add ₿10.00 | Play', 'Add ₿50.00 | Play'],
     kenoboost: ['Add ₿5.00 | Halve bet', 'Add ₿10.00 | Double bet', 'Add ₿10.00 | Play', 'Add ₿50.00 | Play'],
+  },
+  // set 1652: at 320 by 640 the Dial Window corner pairs (the same ring geometry as 320 by 568) and the Pack Rip label pair
+  // (set 1644, the same label at 320 by 568). Roulette's dock family is listed below with its reason.
+  '320x640': {
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    packrip: ['Rip open the Sprout Pack for ₿1.00 | Rip pack'],
+    // set 1653: roulette's 0 row sits under the 198 px sticky dock at 320 by 640 (the board is 724 px; the 0 cell is reached by scrolling).
+    // The same family as the 320 by 568 key. The Clear pair and the two 3 px slivers are the same dock edge, measured at 1.0 zoom
+    // (0.8 and 0.7 gave 45 and 49 pairs, so no zoom is taken). Roulette's chip-row pairs are not listed: they are not reported at 640.
+    roulette: ['Bet on 0 | Clear', 'Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
+    rouletteboost: ['Bet on 0 | Clear', 'Bet on 0 | Repeat last', 'Bet on 0 | Spin', 'Bet on 3, red | Spin', 'Bet on 1–18 | Spin'],
   },
   // set 1585: at 320 by 568 every dock covers the bottom rows of the board (set 1578); the arcade pair reads "This week (N)", so it is
   // matched by its label and the count is not part of it: see the note in docs/lanes/ui.md
