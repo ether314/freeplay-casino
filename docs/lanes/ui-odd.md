@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Pack Rip at 320 by 640 (set 1631 item 2): one pair, the Sprout Pack picture (y 307 to 541) against the Rip pack button (y 510 to 570). Tried: (1) a 196 px picture height at 340 px and less: the overlap fell from 32 to 12 px; (2) 180 px: still one pair, so the picture's inner layout holds its bottom edge. Both reverted. Would unblock: the pack picture's own layout (the pack and the rack share a row, a games-lane file), not a height rule.
 - Roulette at 360 by 800, the header-space fix (set 1629 item 1): measured above the board: game head 139 to 210, the top area (wheel 328 px tall at 278, then the side block) 234 to 730, the board wrap at 754 and the sticky dock at 594 to 800 (its top at 732 once it has taken its place). Tried: (1) a 90 percent board zoom (set 1628), (2) a 70 percent wheel zoom in the 380-and-under, 760 to 820 px band: the zoom reads 0.7 but the wheel's box stays 328 px and the board stays at 754, so the rule does nothing to the layout (6 pairs, reverted). Would unblock: the wheel's box size at phone width (its own height is set by the 3D element, not by the zoom), a change in the roulette stage file (games lane) or a height rule for .wheel-wrap in this band.
 - Roulette and Keno at 360 by 800 (set 1628 items 2 and 3): the sticky bet dock (phone rule, set UI-B1297-1, kept on purpose so Spin and Play stay on the fold) covers the top of each board at rest, because the header and copy above the board leave the board's first rows at 760 px, under the dock's 732 px top. Roulette: 6 pairs (Bet on 0 against Clear, Repeat last, Spin); tried a 90 percent board zoom in the 380-and-under, 760 to 820 px band: still 6 pairs, reverted. Keno and Keno Boost: 12 pairs; tried an 85 percent screen zoom in the same band: 20 pairs (worse), reverted. Clean at 390 by 844 (Roulette 0; Keno known 12). Would unblock: the header above the board on a 360 by 800 phone (a layout decision for the screen, not a size change). Parked after two tries each.
 - Keno and Keno Boost at 1280 by 720: the overlap check finds 8 pairs (Add and Play, Halve and Double against the chip row above the sticky bet line; 463 routes, 8847 controls). Tried: (1) keno left out of the set 1607 600 to 799 px bet-tool rule (min-width 44 px, margin -10 px): still 8 pairs; (2) Play button padding 8 px in that band: still 8 pairs. Both reverted. Folds 0; 1024 by 600 clean. Evidence: probe of .game.keno .bet-line at 1280 by 720 (row 638 to 720, Play 60 px tall at y 648, Halve and Double at y 657). Would unblock: the sticky bet line's position over the chip row at this height (a layout decision for the keno stage, not a size change).
@@ -9280,9 +9281,18 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1631 item 1 (Gumdrop Falls fold at 320 by 640, 2026-12-16)
 - SPIN's bottom was 752 px at rest (fold 640) on both routes, pre-existing (set 1630 measured it before its change too). The stage (gdf-stage, 205 to 832) holds SPIN at its foot. Zoom on the stage only: 80 percent leaves SPIN at 670 px (not enough); 75 percent puts it inside the fold, folds 0, overlaps 0 (2 routes). Rule: `body .game:is(.gumdropfalls, .gumdropfallsboost) .gdf-stage { zoom: 0.75 }` at 340 px and less, 660 px and less (app.css, set 1631). 390 by 844 fold check unchanged (0 folds).
 
-## Queue for set 1631 (next; written 2026-12-16)
+## Set 1631 items 1 and 2 (2026-12-16)
+- Item 1, Gumdrop Falls at 320 by 640: fold 2 to 0 with a 75 percent stage zoom (shipped 2362e02b9).
+- Item 2, Pack Rip at 320 by 640: one pair left; two tries failed, parked in Blocked.
+
+## Queue for set 1632 (next; written 2026-12-16)
+1. Full-list overlap sweep at 1280 by 1024 (a 5:4 desktop window, never run in this lane): `node tools/ui/overlap-check.cjs --width 1280 --height 1024`. Check: overlapping pairs recorded; any new pair fixed or parked with evidence.
+2. The 360 by 800 Roulette and Keno parked pairs (sets 1628 and 1629): re-measure after the set 1630 and 1631 CSS changes, in case the layout has moved, and record the new count. Check: counts recorded; no new fold at 360 by 800.
+3. Vision: a short tablet overlap check at 768 by 1024 after set 1625 (keno zoom in the 600 to 799 band does not reach it, but check). Check: overlapping pairs 0 or recorded.
+
+## Queue for set 1631 (done; items recorded or parked)
 1. (done in set 1631: 75 percent stage zoom, folds 0) Gumdrop Falls and boost at 320 by 640: SPIN is below the fold (2 folds, pre-existing). Measure the stage and bet row heights at that size and try a 340-and-under, 660-and-under band zoom on the stage (not the dock). Check: fold-check at 320 by 640 0 for both; overlap-check 0 kept; 390 by 844 unchanged.
-2. Pack Rip at 320 by 640: the Sprout Pack rip button overlaps the Rip pack label by 32 px. Measure both boxes; fix by a margin on the pack screen at 340 px and less only. Check: overlap-check on packrip at 320 by 640 0; 390 by 844 packrip overlaps 0.
+2. (parked in Blocked after two tries: the picture's inner layout) Pack Rip at 320 by 640: the Sprout Pack rip button overlaps the Rip pack label by 32 px. Measure both boxes; fix by a margin on the pack screen at 340 px and less only. Check: overlap-check on packrip at 320 by 640 0; 390 by 844 packrip overlaps 0.
 3. Vision: an overlap sweep at 1280 by 1024 (a 5:4 desktop window). Check: overlapping pairs recorded; any new pair fixed or parked.
 
 ## Queue for set 1630 (done; items recorded or queued)
