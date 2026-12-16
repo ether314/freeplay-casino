@@ -30,7 +30,8 @@ const srv = http.createServer((q, s) => {
       const srcs = {}; rows.forEach((r) => { const k = r.src.split('/').pop(); srcs[k] = srcs[k] || { nat: r.nat, cssW: Math.round(r.cssW) }; });
       const fam = (src) => (src.includes('/dice/') ? 'dice' : src.includes('/tables/') ? 'table' : 'other');
       const byFamily = {}; rows.forEach((r) => { const f = fam(r.src); byFamily[f] = byFamily[f] || { n: 0, upscaled: 0 }; byFamily[f].n++; if (r.cssW * DPR > r.nat + 0.5) byFamily[f].upscaled++; });
-      return { byFamily, n: rows.length, upscaledAt3x: ups.length, worst: worst && { src: worst.src.split('/').pop(), cssW: Math.round(worst.cssW), nat: worst.nat }, sample: Object.entries(srcs).slice(0, 3) };
+      const upNames = [...new Set(ups.map((r) => r.src.split('/').pop()))];
+      return { byFamily, upNames, n: rows.length, upscaledAt3x: ups.length, worst: worst && { src: worst.src.split('/').pop(), cssW: Math.round(worst.cssW), nat: worst.nat }, sample: Object.entries(srcs).slice(0, 3) };
     }, DPR);
     await ctx.close();
   }
