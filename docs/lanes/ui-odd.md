@@ -9330,8 +9330,8 @@ The queue has no unblocked item. Five new items, each with its check:
 10. (done in set 1637 item 10: 0 folds on the six card-table routes at 375 by 667)
 11. (done in set 1637 item 11: 0 folds on Horses, Lottery, Pachinko and Coin Pusher at 375 by 667)
 12. (done in set 1637 item 12: 6 folds at 375 by 667; 0 at 390 by 844)
-13. Bingo's Call (838 px) and Gem Breaker's Launch (788 px) at 375 by 667: one zoom per family, measured as the others were. Check: fold-check 0 folds on bingo and gembreaker at 375 by 667; overlap-check 0; 390 by 844 folds unchanged.
-14. Marbles' Start race (875 px) and Play Money's first control (763 px) at 375 by 667. Check: as item 13, on marbles and playmoney.
+13. (done in set 1637 item 13: 0 folds on Bingo, Gem Breaker and Marbles at 375 by 667; small targets 8 to 37, recorded)
+14. Play Money's first control (763 px) at 375 by 667: a page-level control, not a game, so check which element it is before a rule. Check: fold-check 0 folds on play-money at 375 by 667; overlap-check 0.
 
 ## Queue for set 1635 (done; items 1 and 2 recorded in sets 1636 and 1637)
 1. (done in set 1635: counts by action recorded; Deal is 244 across about 120 tables) 320 by 568 folds by family: group the 421 folds by the game's stage type (a card table, a board, a dial, a reel) and list the families with the most routes first. Check: the grouped list written in these notes with counts; no code change in this item.

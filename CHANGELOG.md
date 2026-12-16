@@ -525,6 +525,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Bingo, Gem Breaker and Marbles' buttons are on screen on a 375 by 667 phone
+
+- Gem Breaker is at 65%, and Bingo and Marbles at 60%, on a 375 by 667 phone, so Call, Launch and Start race sit on screen. Their boards are smaller on that phone, and the tiles are harder to tap. Phones at 390 by 844 and up are unchanged.
+
 ## UI lane: Race, Draw and Drop buttons are on screen on a 375 by 667 phone
 
 - Horses is at 75%, Lottery and Pachinko at 70% and Coin Pusher at 65% on a 375 by 667 phone, so Race, Draw and Drop sit on screen. Phones at 390 by 844 and up are unchanged.
