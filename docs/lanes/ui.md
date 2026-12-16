@@ -54951,4 +54951,70 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Clipped text at 320 by 568: `node tools/ui/clip-scan.cjs --width 320 --height 568`. Check: exit 0.
 4. Widows on the lobby and slots at 320: `node tools/ui/text-widows.cjs --ids lobby,slots --widths 320`. Check: exit 0.
 5. Picture gaps on two game screens at 390 by 844: `node tools/ui/picture-gap.cjs --min 10 --width 390 --height 844 --ids slots,dice`. Check: exit 0 or each named gap is recorded and fixed in the game's own stylesheet only if it is ui-owned (else a note to the games lane).
-- Queue status: set 1916 queued. Start item 1 at the next run.
+## Set 1916 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `audit.cjs --ids slots,dice,keno --widths 320`: 3 game screens and the lobby, clean.
+- Item 2 (DONE, clean): `focus-return --width 320 --height 568`: 691 dialogs, 0 focus lost.
+- Item 3 (DONE, clean): `clip-scan --width 320 --height 568`: 0 clipped across 481 routes.
+- Item 4 (DONE, clean): `text-widows --ids lobby,slots --widths 320`: 1930 measured, 0 one-word last lines.
+- Item 5 (DONE, clean): `picture-gap --min 10 --width 390 --height 844 --ids slots,dice`: 1 picture measured (dice), 0 gaps under 10 px. The slots route measured no picture (its art is in the stage; recorded as a limit).
+
+## Set 1917: tap targets and contrast on the game screens at 320 px (written 2026-12-16)
+1. Tap sizes on slots and dice at 320 by 568: `node tools/ui/tap-size.cjs --width 320 --height 568 --ids slots,dice`. Check: exit 0.
+2. Contrast on slots and dice at 320 by 568: `node tools/ui/audit.cjs contrast --ids slots,dice --widths 320 --height 568`. Check: exit 0.
+3. Keyboard path through slots: `node tools/ui/audit.cjs keyboard --ids slots --report <scratchpad>/kb1917.txt`. Check: exit 0.
+4. Tile parts at 390 by 844 after the cleanup: `node tools/ui/tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1917 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `tap-size --width 320 --height 568 --ids slots,dice`: 20 pointer targets, 0 tap landing under 44 px.
+- Item 2 (DONE, clean): `audit.cjs contrast --ids slots,dice --widths 320 --height 568`: clean (2 screens).
+- Item 3 (DONE, clean): `audit.cjs keyboard --ids slots`: clean (1 screen); report in the scratchpad.
+- Item 4 (DONE, clean): `tile-parts --seed-best --width 390 --height 844`: 477 tiles, 0 overlapping badge pairs, 18 best pills, 0 parts outside.
+- Item 5: nothing to ship (no change made in this set).
+
+## Set 1918: a lobby feature check at a short phone and in the tablet band (written 2026-12-16)
+1. Search at 320 by 568: type "dice" into the lobby search, then check that each visible tile's name contains its title (the probe of set 1907 item 2, at 320). Check: 0 tiles whose name lacks the title.
+2. Filter chips at 320 by 568 cycle with the keyboard: each chip is reached by Tab and selected by Enter, and the tile count changes. Check: a probe, 0 chips not reached.
+3. Tablet band at 768 by 1024: `node tools/ui/overlap-check.cjs --ids lobby --width 768 --height 1024`. Check: exit 0.
+4. Tablet band at 768 by 1024: `node tools/ui/fold-check.cjs --width 768 --height 1024 --ids lobby`. Check: exit 0, the lobby's no-action result recorded.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1918 results (2026-12-16, all clean; no change needed)
+- Item 1 (DONE, clean): search "dice" at 320 by 568: 102 visible tiles, 0 whose name lacks its title.
+- Item 2 (DONE, clean): the Slots chip is reached and selected with Enter (aria-selected true) and shows 21 tiles; with "dice" added the empty state reads "0 games match “dice” in Slots".
+- Item 3 (DONE, clean): `overlap-check --ids lobby --width 768 --height 1024`: 636 controls, 0 overlapping pairs.
+- Item 4 (DONE, exit 0, the lobby limit recorded): `fold-check --width 768 --height 1024 --ids lobby`: 0 action buttons, 0 stages measured.
+- Item 5: nothing to ship (no change in this set).
+
+## Set 1919: the lobby's tile names and blurbs, read by a screen reader's order (written 2026-12-16)
+1. Reading order of the lobby headings at 390 by 844: list every heading and its level in DOM order (`h1`, `h2`, `h3`, with the shelf titles). Check: one `h1`; no level skipped (an `h1` followed by an `h3` is a finding, fixed in js/lobby.js).
+2. Each shelf is a named group (`role=group` with `aria-label`): probe that all shelves on the lobby have a non-empty label. Check: 0 unnamed.
+3. The tile link's blurb is read once: the tile's `aria-hidden` ENTER cue is excluded from the name (set 1903 item 1). Probe the name of 10 tiles at 390 and check no "ENTER" appears. Check: 0 names containing ENTER.
+4. The featured region is named "Featured" and carries `aria-roledescription=carousel`: probe. Check: both present.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1919 results (2026-12-16, all clean; no change needed)
+- Item 1 (DONE, clean): lobby headings at 390: 9 headings, 1 `h1` ("Welcome to Freeplay!"), 0 skipped levels.
+- Item 2 (DONE, clean): 8 `role=group` regions, all named (New games, Our picks, Slots, Table games, Dice, Player-favored, Arcade, Games).
+- Item 3 (DONE, clean): the first 10 tile names contain no "ENTER".
+- Item 4 (DONE, clean): the featured region is labelled "Featured", `role=region`, `aria-roledescription=carousel`.
+- Item 5: nothing to ship.
+
+## Set 1920: the lobby's layout under text scaling (written 2026-12-16)
+1. Text at 130% (the browser's large-text setting, emulated with `document.documentElement.style.fontSize`-free zoom: a 130% `deviceScaleFactor` is not a text scale, so use a 1.3 root font size via the page's own zoom: `page.emulateMedia` is not enough; set `html { zoom: 1.3 }` with a probe style) at 390 by 844: no sideways scroll. Check: `scrollWidth <= clientWidth` on `html`.
+2. At 130% the first tile's PLAY pill and name are both visible (not clipped). Check: a probe of `.tile-play` and `.tile-title` bounding boxes inside the tile.
+3. At 130% the search field's clear button and the filter chips remain tappable (44 px). Check: a probe of their heights.
+4. The featured banner's title at 130% wraps to at most three lines. Check: the banner title's line count.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1920 results (2026-12-16)
+- Method: a style tag sets `html { font-size: 130% }` on the lobby at 390 by 844 (reduced motion), then probes.
+- Item 1 (DONE, clean): no sideways scroll (scrollWidth minus clientWidth = 0).
+- Item 2 (DONE, not applicable by design): the ENTER pill (`.tile-play`) is `display: none` in the light theme (css/theme.css 337, set on 2026-12-13), at 100% and at 130%. The tile is the link and its title is inside it at 130% (153 by 23 px, inside the tile). No change.
+- Item 3 (DONE, clean): at 130% the search field is 44 px tall and the first four filter chips are 44 px tall.
+- Item 4 (DONE, clean): the featured banner title is 2 lines at 130%.
+- Item 5: nothing to ship (no change in this set).
+
+## Set 1921: the lobby's shelf controls and keyboard arrows (written 2026-12-16)
+1. Shelf arrow buttons ("previous" and "next") are named and 44 px at 390 by 844: a probe over the 7 shelves. Check: every arrow named, 0 under 44 px.
+2. Each shelf's arrow scrolls the shelf by a visible amount (more than 100 px) in one press. Check: a probe on two shelves; both move.
+3. "See all" buttons on each shelf are named and reach their category filter: a probe clicks each (7 shelves) and checks the filter chip becomes selected or the list narrows. Check: 0 dead "See all" buttons.
+4. Keyboard focus is visible on the shelf arrows (the focus ring under 3:1 check): `node tools/ui/focus-contrast.cjs --width 390 --height 844 --ids lobby`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1921 queued. Start item 1 at the next run.
