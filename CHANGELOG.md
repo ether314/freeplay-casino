@@ -525,6 +525,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: The reel cabinets' SPIN button is on screen on a 375 by 667 phone
+
+- Slots, Gem Machine, Gem HD, Vault and Vault Rush are at 70% on a 375 by 667 phone, so SPIN sits on screen (it was up to 70 px under the fold). Phones at 390 by 844 and up are unchanged.
+
 ## UI lane: The sins cabinets' SPIN button is on screen on a 375 by 667 phone
 
 - Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth and Wrath are at 75% on a 375 by 667 phone, so SPIN sits on screen (it was 32 px under the fold). Phones at 390 by 844 and up are unchanged.
