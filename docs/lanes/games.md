@@ -1,5 +1,7 @@
 # Games lane: notes and backlog
 
+> New here? Read `docs/lanes/games-howto.md` first: the loop for adding a game, how to make a return exact, and the pitfalls (written 2026-12-16).
+
 Owns: `js/games/`, `tools/simulate-*.mjs`, the README game table.
 Goal (set by the user): grow the library with new games of different types (table, slot, card, dice, instant-win), plus
 player-favored variants where they fit the existing pattern. For each new game: `js/games/<name>.js`, a simulator in
