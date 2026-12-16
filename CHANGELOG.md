@@ -1,3 +1,7 @@
+## Games lane: new game Four Doors and Four Doors Boost
+
+- Pick one of four doors, the host opens two empty ones, then stay (wins 1 in 4, pays 3.84x) or switch (wins 3 in 4, pays 1.28x): the same exact 96.0000% return whichever you choose. Boost 102.0000%. Play money only.
+
 ## Games lane: new game Tile Match and Tile Match Boost
 
 - Four tiles drawn from eight (four colors, each a circle and a square); color pairs and the split of shapes pay, and the paired or odd tiles are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
