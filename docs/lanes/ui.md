@@ -54280,6 +54280,10 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 2. (CHECKED against the rendered screens) Of the 14 names `dead-classes` lists: `c1000` and `c5000` are live (Keno and Mines), `g4` is live (Gumdrop Falls): these are generated names, not dead. `hero-text` is not on the lobby (corrected in item 1). The rest (bac-player, brand-tag, coinflipboost, crown-ico, has3d, hero-3d, hero-eyebrow, hero-rays, jp-grand, wj-board) have no element on the 8 routes probed, but `coinflipboost` is an alternative in `:is()` lists that the live `coinflip` screen uses, and several names sit in comma lists. They are NOT removed in this set.
 - Queue status: set 1871 closed (no code change; item 1 is a correction). Set 1872 next: remove the single-selector rules for the dead names (crown-ico 5 rules, brand-tag 1, hero-rays 1, hero-eyebrow 4, jp-grand 1), one group per commit, each proved by `style-diff dump`/`compare` on the lobby (`-`) and at 390, 1280 wide. The `:is()` and comma lists (coinflipboost, bac-player, wj-board, has3d) are edited by hand in a later set, each with its own style-diff.
 
+## Set 1872: the dead rules, group 1 (2026-12-16)
+1. (DONE) Removed eight single-selector rules for classes no script or page uses: `.crown-ico` (2 rules and the topbar variants, 4 sizes), `.brand-tag` (1), `.hero-rays` (1), `.jp-plaque.jp-grand` (1). The comma list `.brand-tag, .icon-btn { display: none; }` stays (its `.icon-btn` part is live). Check: `style-diff dump` on `-@390`, `-@1280`, `keno@390`, `dice@1280`, `plinko@390` before and after, with a second dump as the noise reference: `compare` exit 0, "STYLE DIFF: clean (5 screens)".
+- Queue status: set 1872 item 1 done. Group 2 (hero-eyebrow, 4 rules; coinflipboost, bac-player, wj-board, has3d in `:is()` and comma lists, by hand) next, each with its own style-diff.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 

@@ -118,9 +118,7 @@ html { scroll-padding-top: 140px; }
 .skip-link:focus { top: 8px; outline: 3px solid #fff; outline-offset: 2px; }
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 10px clamp(16px, 3vw, 28px); background: linear-gradient(180deg, rgba(38, 18, 24, 0.96), rgba(12, 6, 9, 0.94)); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, transparent, #8c5b14 15%, #f4d686 50%, #8c5b14 85%, transparent) 1; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
 .brand { display: flex; align-items: center; gap: 10px; }
-.crown-ico { width: 34px; height: 34px; color: var(--gold); filter: drop-shadow(0 0 8px rgba(247, 201, 72, 0.7)); }
 .brand-name { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.12em; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6)); }
-.brand-tag { font-family: var(--display); font-weight: 600; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.4); border-radius: 99px; padding: 2px 10px; }
 .pills { margin-left: auto; display: flex; gap: 10px; align-items: center; }
 .pill { display: flex; align-items: center; gap: 8px; border: 1px solid rgba(218, 178, 98, 0.55); background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(44, 22, 28, 0.55)); border-radius: 99px; padding: 4px 16px 4px 6px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6); }
 .pill .bal-num { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; min-width: 5.75rem; }
@@ -149,7 +147,6 @@ html { scroll-padding-top: 140px; }
 .view .pg-card { background: linear-gradient(180deg, rgba(227, 180, 94, 0.07), rgba(227, 180, 94, 0.01)), rgba(14, 8, 10, 0.78); border: 1px solid rgba(218, 178, 98, 0.36); }
 .hero-card::before { content: ''; position: absolute; inset: 8px; z-index: 3; border-radius: 16px; border: 4px dotted rgba(255, 226, 150, 0.85); box-shadow: inset 0 0 0 1px rgba(40, 16, 0, 0.5); pointer-events: none; animation: bulbs 1.4s ease-in-out infinite alternate; } /* UI-L144-1: a 1 px dark inner line keeps the dotted frame legible at small sizes */
 @keyframes bulbs { to { opacity: 0.45; } }
-.hero-rays { position: absolute; width: 640px; height: 640px; right: -150px; top: -300px; background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255, 234, 176, 0.2) 10deg, rgba(255, 234, 176, 0.05) 26deg, transparent 40deg); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 80%); mask-image: linear-gradient(180deg, #000 0%, transparent 80%); }
 .hero-text { position: relative; z-index: 2; max-width: 56%; }
 .hero-eyebrow { display: inline-block; font-family: var(--display); font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.6); border-radius: 99px; padding: 3px 12px; margin-bottom: 12px; background: rgba(12, 6, 9, 0.84); }
 
@@ -372,7 +369,6 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .jp-plaque.jp-mini { border-color: #3ec6ff; background: linear-gradient(180deg, #1f6fb0, #0c2f5a); }
 .jp-plaque.jp-minor { border-color: #ff4fa3; background: linear-gradient(180deg, #b81f6f, #52103a); }
 .jp-plaque.jp-major { border-color: #ff5d6c; background: linear-gradient(180deg, #c81d2c, #5a0a14); }
-.jp-plaque.jp-grand { border-color: #ffe27a; background: linear-gradient(180deg, #d99a12, #6a3c00); }
 
 .jp-plaque { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 4px 8px rgba(0, 0, 0, 0.4); }
 .jp-plaque.hit { transform: scale(1.08); box-shadow: 0 0 22px rgba(255, 226, 138, 0.95); animation: winpop 0.9s ease-in-out infinite; }
@@ -738,10 +734,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
   .icon-btn.numbers-btn { order: 9; flex: 1 0 100%; margin-left: 0; padding: 7px 12px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-align: center; border-color: rgba(227, 180, 94, 0.5); }
   .topbar .brand-name { font-size: 20px; }
-  .topbar .crown-ico { width: 24px; height: 24px; }
   .topbar .pill { font-size: 16px; padding: 3px 12px 3px 5px; }
   .brand-name { font-size: 23px; }
-  .crown-ico { width: 28px; height: 28px; }
   .topbar { gap: 8px; }
 
   .game-head { flex-wrap: wrap; row-gap: 2px; }
@@ -2525,14 +2519,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: portrait) and (min-width: 561px) and (max-width: 760px) {
   .topbar .sound-label { display: none; }
   .topbar .brand-name { font-size: 18px; }
-  .topbar .crown-ico { width: 22px; height: 22px; }
   .topbar .pill { font-size: 15px; }
   .topbar { gap: 8px; }
   .topbar .icon-btn.numbers-btn { letter-spacing: 0.06em; padding: 7px 8px; }
   .topbar .pill .bal-num { min-width: 4.5rem; }
   .topbar { padding-left: 16px; padding-right: 16px; }
   .topbar .brand-name { font-size: 16px; }
-  .topbar .crown-ico { display: none; }
   .topbar .pill { font-size: 14px; }
   .step { width: 44px; height: 44px; } /* UI-O1311-1: the bet steppers were 34 px from 561 to 760 px portrait (the 44 px size applied at 560 px and under only); Slots' - and + measured 34 px at 667 by 844 */
 }
