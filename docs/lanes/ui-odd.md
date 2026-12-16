@@ -8999,6 +8999,11 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (census at 568 by 320, both halves): counts recorded in set 1558 (423 and 583); the next census is due after this set.
 - Item 3 (390 by 844 standing check on the set 1558 group): carried to the next queue.
 
+## Set 1563 (2026-12-16)
+- Item 1 (tap census at 568 by 320, both halves, after set 1562): under 44 px 200 (half a, 2658 targets) and 215 (half b, 2277 targets), 415 in total. Set 1558 recorded 423 and 583 (1006). The set 1562 group and the earlier families account for the drop.
+- Set 1562 shipped as d4d6873df (shipped to main, smoke passed on 18 routes including slots and chuckaluck).
+- Next: Hilo and Lucky Five probe (zoom 1 Deal at 518 px and Spin at 327 px), then the 390 by 844 standing check.
+
 ## Queue for set 1562 (start item 1 next)
 1. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
 2. Standing check: 390 by 844 fold and tap on the 50-route group from set 1558 (the rules are landscape-only, so the result should match the committed state). Check: 0 folds and 0 under 44 px on those routes.
