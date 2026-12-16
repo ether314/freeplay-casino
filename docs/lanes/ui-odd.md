@@ -9193,6 +9193,14 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1618 item 3 (drop games at 561 by 844, 2026-12-16)
 - Pachinko 849, Gem Breaker 873, Gem Stack 896, Coin Pusher 873 and Wheel 893 against 844. Fix (UI-1618 comment, css/app.css): the five (Wheel by its class, wheel-game) zoomed 0.9 in the 480 to 600 px, 800 to 900 px band; Marbles (item 2) is in the same band. Result: folds 0 and overlaps 0 on the five; under 44 px 8 of 28 (back links at 40 px, 5 of them, and 3 buttons): fold priority.
 
+## Set 1618 census (561 by 844, full list, after the band rules)
+- Folds 5 of 453 measured action buttons (456 routes; 3 buttons not measured in this run, Blackjack among them, not re-checked here): Bingo (Call 897 px, 53 under), Dice Duel and boost (Roll 850, 6 under), Gumdrop Falls and boost (Spin 848, 4 under). Was 18 at the start of set 1617.
+
+## Queue for set 1619 (start item 1 next)
+1. Vision: Dice Duel and Dice Duel Boost at 561 by 844 (Roll 850 against 844, 6 under): a small zoom in the 480 to 600 px, 800 to 900 px band (0.97), checked for folds and overlaps. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size counts recorded.
+2. Vision: Gumdrop Falls and boost at 561 by 844 (Spin 848, 4 under): the same band with a 0.97 zoom, checked the same way. Check: as item 1.
+3. Vision: Bingo at 561 by 844 (Call 897 px, 53 under): the set 1505 record says the Call area and the stat strip are the height; test a 0.9 zoom on Bingo alone in the band, then check folds and overlaps. Check: fold-check, overlap-check and tap-size at 561 by 844 and 1024 by 768 (unchanged).
+
 ## Queue for set 1618 (items 1 to 3 done)
 1. (done in set 1618) Vision: Mines and Mines Boost at 561 by 844 (Start 880 px against 844): the same 480 to 600 px, 800 to 900 px band and the 0.9 zoom that fixed Baccarat in set 1617. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size on mines and minesboost at 561 by 844 (count recorded).
 2. (done in set 1618, cost recorded) Vision: Marbles at 561 by 844 (Start race 894 px): the marbles stage is zoomed 0.8 on desktop (set 1613); test a 0.9 zoom in the same band as item 1 for marbles alone. Check: fold-check, overlap-check and tap-size at 561 by 844 and 1024 by 768 (unchanged).
