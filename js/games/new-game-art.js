@@ -1768,3 +1768,18 @@ export const artDartAim = () => {
   out.push(el('path', { d: 'M150 40 l8 -14 M150 40 l14 -8 M150 40 l10 -10', stroke: '#fffdf6', 'stroke-width': 3, 'stroke-linecap': 'round' }));
   return frame('dartaim', ...out);
 };
+
+export const artFrogPond = () => {
+  // a row of lily pads with a green frog on one and gold ripples
+  const out = [];
+  [34, 66, 98, 130, 162].forEach((x, i) => {
+    out.push(el('ellipse', { cx: x, cy: 112, rx: 17, ry: 11, fill: i === 2 ? GOLD : '#2f7a4a', stroke: INK, 'stroke-width': 2.5 }));
+  });
+  out.push(el('ellipse', { cx: 98, cy: 86, rx: 18, ry: 14, fill: '#6bd47a', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('circle', { cx: 90, cy: 74, r: 6, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: 106, cy: 74, r: 6, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: 90, cy: 75, r: 2.4, fill: INK }));
+  out.push(el('circle', { cx: 106, cy: 75, r: 2.4, fill: INK }));
+  out.push(el('path', { d: 'M20 138 Q60 126 100 138 T180 138', fill: 'none', stroke: '#9ad0ff', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('frogpond', ...out);
+};
