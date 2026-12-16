@@ -3081,3 +3081,8 @@ body .game:is(.diceduel, .diceduelboost) .ck-pay { color: #3d3358; }
   body .game:is(.diceclimb, .diceclimbboost) button.btn:not(.dice-bet-tools > .btn) { min-height: 47px; }
   body .game:is(.symmetrygrid, .symmetrygridboost) .game-head a.back, body .game:is(.symmetrygrid, .symmetrygridboost) button.link { min-height: 49px; }
 }
+
+/* Set 1593: the Bingo cells at 360 by 800 draw at 43 px under the 0.94 zoom of the narrow portrait band; 47 px in CSS draws them at 44 px. */
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game.bingo .bg-cell { min-width: 47px; min-height: 47px; }
+}

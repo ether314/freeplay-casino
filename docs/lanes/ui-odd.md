@@ -9077,9 +9077,14 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (360 by 800 fold check on all 450 routes; the route list has grown since set 1586 from 448): folds 5: Lattice Walk and boost (913 px), Lottery (904 px) (both parked in Blocked, set 1589), and Rope Slides and boost (804 px, a new route not in the 448 list).
 - Fix: Rope Slides and boost take the 10 px panel margin of the Bead String and Rope Knots rule (set 1588). Folds 0; overlaps 0; under 44 px 0 at 360 by 800; 390 by 844 folds 0.
 
-## Queue for set 1593 (start item 1 next)
-1. Lottery (49 small targets at 360 by 800): the 0.94 zoom group, its bet and draw controls. Probe the stack first; the Draw button is parked (Blocked set 1589), so this item covers only the small targets, with fold-check 0. Check: under 44 px down, fold-check 0.
-2. Bingo (25 at 360 by 800): the same probe. Check: under 44 px 0; fold-check 0.
+## Set 1593 (2026-12-16)
+- Item 2 (Bingo, 25 small targets at 360 by 800): cells at 47 px CSS in the 360 band. Folds 0; overlaps 0; under 44 px 0 (30 targets). Fixed.
+- Item 1 (Lottery, 49 small targets, `button.lt-num` at 41 px): probe with 47 px numbers: under 44 px 0, but the Draw button goes from 904 to 929 px (fold 800). Reverted: the fold is worse, so the 41 px numbers stay as the recorded trade-off. Second try in the Lottery parked item (set 1589); Blocked now needs a stage layout change (the 49-number grid).
+- Item 3 (Pick Rank and boost, 16 each): not started in this set; carried.
+
+## Queue for set 1594 (start item 3 next)
+1. (probed in set 1593: 47 px numbers fold worse, 904 to 929 px; kept at 41 px; parked.)
+2. (done in set 1593: Bingo at 0.)
 3. Pick Rank and boost (16 each): the 41 px trade-off of set 1524. Check: decision written in the notes; or 44 px with fold-check 0.
 
 ## Set 1592 (2026-12-16)

@@ -450,6 +450,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: the Bingo cells are full size on a 360 by 800 phone
+
+- The Bingo number cells draw at 44 px on a 360 by 800 phone (they drew at 43 px). Nothing changes on larger phones.
+
 ## UI lane: Dice Climb, Switch Grid, Gear Train, Symmetry Grid and their boosts have full-size buttons on a 360 by 800 phone
 
 - The half, double and clear buttons, the risk buttons and the Dice Climb cash-out buttons draw at 44 px on a 360 by 800 phone (they drew at 41 to 43 px). Nothing changes on larger phones.
