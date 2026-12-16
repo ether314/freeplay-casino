@@ -6,6 +6,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Parked (set 1589, Lattice Walk and boost at 360 by 800): the board is 363 px tall (228 to 591 px), so Deal ends 113 px under the 800 px fold. Needs a board change (tile size or width), a stage change. Tried: none yet; probe next.
+- Parked (set 1589, Lottery at 360 by 800): zoomed 0.94 by the 360 group; the panel is 401 px tall, so Draw (855 to 904 px) is 104 px under the fold. Needs a stage layout change. Tried: none yet.
 - Parked (set 1571, 360 by 800, 6 routes with 3 small buttons each: compasspick, ladderclimb, stablematch and boosts): 41 to 43 px buttons inside the 0.94 zoom group. Tried: 47 px CSS on the game buttons: under 44 px 18 to 12, but folds 0 to 4. Decided: fold priority, the trade-off stays. Unblock: a height change in those stages that frees room for 47 px buttons.
 - Parked (set 1565, Cycle Count and boost at 568 by 320, second probe): at panel zoom 1 the risk row overlaps Deal by 46 by 24 px, and moving the row down 24 px would put its bottom 8 px past the fold. Unblock: shrink the 72 px dice-message in grid row 3 column 1, then move the risk row down. Tried: zoom 1 (4 overlap pairs), zoom 0.95 (kept).
 - Parked (set 1564, the 25-family group at 667 by 375): 178 targets under 44 px (First Tail 13 per route). Tried twice: zoom 1 on the whole group gives 16 folds; zoom 1 on chips and bet line only gives 2 folds and no fix. The cause is the game-level zoom 0.8 of the 561 to 420 px band, which the folds need. Unblock: a height change in the First Tail and related stages, not a zoom change.
@@ -9050,10 +9052,77 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1572 (2026-12-16)
 - Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
 
-## Queue for set 1578 (item 1 next)
-1. Vision (desktop): the 42 to 66 px `button.btn` targets, 3 per route at 1280 by 720 (set 1558 routes, 150 in all): find the game classes and set 44 px min-height in the desktop band. Check: under 44 px drops; fold-check 0 at 1280 by 720 and 1024 by 600; overlap-check 0.
+## Set 1578 (2026-12-16)
+- Item 1 (desktop bet tools, 150 small targets left at 1280 by 720 after set 1577): the half, double and clear buttons (`.dice-bet-tools > .btn`) and `.bet-line > .btn` are 44 by 44 px in CSS on the 1024 px and 600 px band. The 42 px width was the short side. Result at 1280 by 720 (set 1558 routes): under 44 px 0 (630 targets; was 150). At 1024 by 600: under 44 px 0, folds 0, overlaps 0. Folds 0 and overlaps 0 at 1280 by 720.
+
+## Set 1580 (2026-12-16)
+- Item 1 (landscape-check at 568 by 320 and 667 by 375, set 1558 routes): exit 0, no SIDEWAYS or BELOW lines.
+- Item 2 (1024 by 768 landscape tablet, set 1558 routes): folds 0, under 44 px 0 (630 targets), overlaps 0 (882 controls).
+
+## Set 1583 (2026-12-16)
+- Item 2 (390 by 844 phone census, set 1558 routes, after sets 1560 to 1582): folds 0, under 44 px 0 (630 targets). No regression.
+
+## Set 1584 (2026-12-16)
+- Item 1 (412 by 915 census, set 1558 routes): folds 0, under 44 px 0 (630 targets).
+- Item 2 (561 by 844 secondary bar census, set 1558 routes): folds 0, under 44 px 0 (630 targets).
+- Item 3 (360 by 800 count in the census table): the table row is 18, matching the measured count after set 1570.
+
+## Set 1587 (2026-12-16)
+- Item 2 (Bell Bonus, Star Double, Wild Triple and boosts, 6 routes, 801 to 805 px at 360 by 800): reels 10 px top and bottom (`!important`), pays row 6 px top and 10 px bottom, panel 10 px top, in the 360 band. Folds 0; overlaps 0 (90 controls) at 360 and 390; under 44 px 0 (60 targets at 360).
+
+## Set 1588 (2026-12-16)
+- Item 1 (Bead String and Rope Knots, and boosts, 4 routes, 802 to 803 px): the bet panel's top margin is 10 px in the 360 band (was 16). Folds 0 at 360 by 800 and 390 by 844; overlaps 0 (72 controls); under 44 px 0 (52 targets).
+
+## Queue for set 1590 (start item 1 next)
+1. Re-run the full 360 by 800 fold check on all 448 routes (the remaining list after sets 1586 to 1589). Check: folds count recorded; any family still folding named in the queue.
+2. Wild, Heads, and the other route families still on the full list at 360 by 800 under 44 px: census by family. Check: a per-family count recorded.
+3. Vision: write the Lattice Walk layout probe (the board's height at 360 by 800, 363 px) into the notes with the options (smaller tile size, or board width). Check: the options are written with their expected fold result.
+
+## Set 1589 (2026-12-16)
+- Item 3 (Cherry Scatter and boost, 824 px): reels 10 px top and bottom (`!important`), pays row 6 top and 10 bottom, panel 10 px top, in the 360 band. Folds 0 at 360 by 800 and 390 by 844; overlaps 0; under 44 px 0 (20 targets).
+- Lattice Walk and Lottery left for a stage layout change (not a margin change): Lattice Walk's board is 363 px tall (228 to 591 px), so its Deal sits 113 px under the fold at 360 by 800; Lottery is zoomed 0.94 by the 360 group and its Draw button (855 to 904 px) sits 104 px under the fold after its 400 px panel. Both go to Blocked with these figures.
+
+## Queue for set 1590 (start item 1 next)
+1. (done in set 1588: folds 0 on 4 routes.)
+2. (done in set 1587: folds 0 on 6 routes.)
+3. (done in set 1589: Cherry Scatter fixed; Lattice Walk and Lottery parked in Blocked.)
+
+## Set 1586 (2026-12-16)
+- Item 1 (360 by 800 fold check on every route, 448 routes): 29 folds (101 stages measured), the first full-list count. Recorded in the queue below.
+- Fix (faces family, 14 routes: Two, Three, Four, Five Faces, Face Pick, Double Pick, Triple Pick and boosts): Roll at 803 px, 3 px over. Margins in the 360 band: face row 10 px top and 8 px bottom (`!important`, since the landscape rule at line ~2183 sets 4 and 8), die screen bottom 8 px (kept in the 8 to 24 band for the stage gap). Result: folds 0 on these 14 routes at 360 by 800; overlaps 0 (294 controls); under 44 px 0 (220 targets); 390 by 844 folds 0.
+- Remaining 360 by 800 folds (15 routes): Bead String and boost (803 px), Bell Bonus and boost (817), Cherry Scatter and boost (824), Lattice Walk and boost (913), Lottery (904), Rope Knots and boost (802), Star Double and boost (821), Wild Triple and boost (817). Each is a family to try next.
+
+## Queue for set 1585 (start item 1 next)
+1. (done in set 1584: folds 0, under 44 px 0.)
+2. (done in set 1584: folds 0, under 44 px 0.)
+3. (done in set 1584: table row 18 matches.)
+
+## Set 1582 (2026-12-16)
+- Item 1 (lobby tap check at 1280 by 720): under 44 px 0 (208 targets, 1 search clear checked).
+- Item 3 (lobby overlap check at 412 by 915): overlapping pairs 0 (591 controls).
+
+
+## Queue for set 1587 (start item 1 next)
+1. Vision: the 360 by 800 census of the other 280 routes (the lobby and the full route list minus the set 1558 routes) for folds: `fold-check --width 360 --height 800` on all routes, counts recorded. Check: counts recorded; any fold listed by route.
+2. Vision: the full route list at 568 by 320 for under-44 px targets (a single number per route group). Check: a number per family recorded in the notes.
+3. Vision: the 1280 by 720 full route list for `a.back` below 44 px (should be 0 after set 1577). Check: 0 back links under 44 px.
+
+## Rule bands added in sets 1560 to 1578 (2026-12-16)
+Use this list to find the rules; each band is at the end of `css/app.css` unless noted.
+- `(orientation: landscape) and (max-height: 330px)`: the short landscape phone (568 by 320). Zoom 1 groups for the card, dice and puzzle families (sets 1560 to 1565), the Lucky Five rule (set 1564), the 15-family group (set 1562). Hilo and Cycle Count stay at their own zooms.
+- `(max-width: 380px) and (max-height: 820px)`: the 360 by 800 phone (set 1565 Cluster Pop gap, set 1567 Compass Pick buttons, set 1569 Ladder Climb and Stable Match risk buttons).
+- `(orientation: portrait) and (max-width: 380px) and (min-height: 760px) and (max-height: 820px)`: the 0.94 zoom group of UI-O1352-1 at 360 by 800 (set 1570 header back link and game links).
+- `(min-width: 1024px) and (min-height: 600px)`: the desktop screens (sets 1577 back link and game links, 1578 bet tools and bet-line buttons).
+- Not in this list: the 561 to 420 px landscape zoom rule (set-era, UI-O1287-1) and its 0.8 and 0.9 zooms, which the fold fixes depend on.
+
+## Set 1579 (2026-12-16)
+- Item 2 (decision: is the desktop bar a committed bar?): Decided no for CLAUDE.md, which only the owner changes. Lane decision: 1280 by 720 and 1024 by 600 are kept as measured desktop bars in this lane's notes (zero folds, zero overlaps, zero under 44 px on the 50 set 1558 routes since set 1578). Reason: the lane goal is phone and tablet first; desktop stays guarded by the census, not by a committed bar. Rejected: adding it to CLAUDE.md (an owner file).
+- Item 3 (census table): row added below: 1280 by 720 desktop, 0 under 44 px after set 1578 (was 234 in set 1575, 150 after set 1577); folds 0.
+
+## Queue for set 1580 (start item 1 next)
+1. (done in set 1578: under 44 px 0 at 1280 by 720.)
 2. Vision: the desktop bar decision (see item 3 of set 1575) recorded in the notes. Check: decision written with the reason.
-3. Vision: add the desktop census to the census table in the notes (1280 by 720: 150 under 44 px). Check: table row present.
+3. Vision: add the desktop census to the census table in the notes (1280 by 720: 0 under 44 px after set 1578). Check: table row present.
 
 ## Set 1577 (2026-12-16)
 - Items 1 and 2 (desktop back link and game links, 1024 px wide and 600 px tall or more): `a.back` at 44 px and `button.link` at 44 px. At 1280 by 720 (set 1558 routes): under 44 px down from 234 to 150 (the 50 back links and 34 links are fixed; the 150 left are `button.btn` at 42 to 66 px, 3 per route, carried to the queue). Folds 0 and overlaps 0 at 1280 by 720 and 1024 by 600; 390 by 844 folds 0 and under 44 px 0.
@@ -9095,6 +9164,7 @@ The queue has no unblocked item. Five new items, each with its check:
 | 900 by 600 | 0 | 0 |
 | 1024 by 600 | 0 | 0 |
 | 1024 by 768 | 0 | 0 |
+| 1280 by 720 (desktop, after set 1578) | 0 (was 234 at set 1575) | 0 |
 | 320 by 568 (not a committed bar) | 0 | 50 |
 
 Item 3 (census table): written. The 568 by 320 row is the two-half census of set 1563 on the full route list, not the 50-route set.
