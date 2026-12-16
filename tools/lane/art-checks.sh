@@ -15,6 +15,7 @@ set -u
 # --blocks (queue 232 (2)): the --quick gate with a time per block (the gap since each block's line printed), then the gate's own exit code.
 if [ "${1:-}" = "--blocks" ]; then
   art_dirty=$(git status --porcelain | wc -l)
+  if [ "$art_dirty" -ne 0 ]; then echo "--blocks refuses a dirty tree ($art_dirty changed paths): commit or stash first, so the verdict describes committed code (queue 239 (1))"; exit 2; fi
   art_boards=$(python3 tools/assets/board-panels.py --check 2>/dev/null | grep '^RESULT board-panels' | tail -1 | sed 's/^RESULT board-panels: //' | cut -c1-120)
   bash "$0" --quick 2>&1 | ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" python3 -u -c "
 import os, re, sys, time
