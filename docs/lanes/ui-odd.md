@@ -9190,10 +9190,13 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1618 item 2 (Marbles at 561 by 844, 2026-12-16)
 - Start race was 894 px against 844. Fix (UI-1618 comment, css/app.css): Marbles zoomed 0.9 in the 480 to 600 px, 800 to 900 px band. Result: folds 0, overlaps 0, under 44 px 6 of 8 (5 pick squares and the back link at 40 px). Tried: 49 px pick squares and back link on top: the fold returned (1), so reverted to the zoom alone (fold priority).
 
-## Queue for set 1618 (items 1 and 2 done; item 3 next)
+## Set 1618 item 3 (drop games at 561 by 844, 2026-12-16)
+- Pachinko 849, Gem Breaker 873, Gem Stack 896, Coin Pusher 873 and Wheel 893 against 844. Fix (UI-1618 comment, css/app.css): the five (Wheel by its class, wheel-game) zoomed 0.9 in the 480 to 600 px, 800 to 900 px band; Marbles (item 2) is in the same band. Result: folds 0 and overlaps 0 on the five; under 44 px 8 of 28 (back links at 40 px, 5 of them, and 3 buttons): fold priority.
+
+## Queue for set 1618 (items 1 to 3 done)
 1. (done in set 1618) Vision: Mines and Mines Boost at 561 by 844 (Start 880 px against 844): the same 480 to 600 px, 800 to 900 px band and the 0.9 zoom that fixed Baccarat in set 1617. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size on mines and minesboost at 561 by 844 (count recorded).
 2. (done in set 1618, cost recorded) Vision: Marbles at 561 by 844 (Start race 894 px): the marbles stage is zoomed 0.8 on desktop (set 1613); test a 0.9 zoom in the same band as item 1 for marbles alone. Check: fold-check, overlap-check and tap-size at 561 by 844 and 1024 by 768 (unchanged).
-3. Vision: the falling-ball and drop games at 561 by 844 (Pachinko 849, Gem Breaker 873, Gem Stack 896, Coin Pusher 873, Wheel 893): test a shared 0.9 zoom in the band for those five routes together, then split any that still fold. Check: fold-check at 561 by 844 and 412 by 915 (no new fold).
+3. (done in set 1618) Vision: the falling-ball and drop games at 561 by 844 (Pachinko 849, Gem Breaker 873, Gem Stack 896, Coin Pusher 873, Wheel 893): test a shared 0.9 zoom in the band for those five routes together, then split any that still fold. Check: fold-check at 561 by 844 and 412 by 915 (no new fold).
 
 ## Queue for set 1617 (items 1 to 3 done or parked)
 1. (tried and parked in set 1617, see Blocked) Vision: the 561 by 844 folds, in order of size: Blackjack (Deal 947 px against 844, 103 under), Keno and Boost (Play 933), Baccarat and Boost (892). Take Blackjack first: measure its stage's height at 561 by 844 (fold-check and a probe of the bet panel), then a band rule for 480 to 600 px wide and 800 to 900 px tall. Check: fold-check at 561 by 844, 390 by 844 and 412 by 915 (no new fold); overlap-check at the same bars.

@@ -473,6 +473,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a desktop screen 600 to 760 px tall (such as 1280 by 720), Roulette's table is drawn at 90 percent, so its bottom row no longer sits on the chip row and the bet line. Nothing changes on taller screens or on phones.
 
+## UI lane: Marbles, Pachinko, Gem Breaker, Gem Stack, Coin Pusher and Wheel fit a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), these six games are drawn at 90 percent, so their main buttons are on screen. Nothing changes on phones or on wider screens.
+
 ## UI lane: Mines' Start button is on screen on a tablet 561 by 844
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Mines screen is drawn at 90 percent, so its Start button is on screen; its tools and back link keep 44 px tap areas. Nothing changes on phones or on wider screens.
