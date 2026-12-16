@@ -1712,3 +1712,20 @@ export const artPressWin = () => {
   for (const [x, y] of [[152, 86], [168, 86], [160, 94], [152, 102], [168, 102]]) out.push(el('circle', { cx: x, cy: y, r: 3, fill: INK }));
   return frame('presswin', ...out);
 };
+
+export const artTwinWheels = () => {
+  // a red wheel cut in three and a blue wheel cut in four, side by side
+  const out = [];
+  const wheel = (cx, cy, r, n, fill, hi) => {
+    out.push(el('circle', { cx, cy, r, fill, stroke: INK, 'stroke-width': 3 }));
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 - Math.PI / 2;
+      out.push(el('line', { x1: cx, y1: cy, x2: cx + Math.cos(a) * r, y2: cy + Math.sin(a) * r, stroke: INK, 'stroke-width': 2 }));
+    }
+    const a0 = -Math.PI / 2, a1 = a0 + (Math.PI * 2) / n;
+    out.push(el('path', { d: `M${cx} ${cy} L${cx + Math.cos(a0) * r} ${cy + Math.sin(a0) * r} A${r} ${r} 0 0 1 ${cx + Math.cos(a1) * r} ${cy + Math.sin(a1) * r} Z`, fill: hi, stroke: INK, 'stroke-width': 2 }));
+  };
+  wheel(56, 88, 40, 3, '#d9503a', GOLD);
+  wheel(144, 88, 40, 4, '#3a74d9', GOLD);
+  return frame('twinwheels', ...out);
+};
