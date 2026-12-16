@@ -55354,4 +55354,12 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 2. No lobby labels overlap their partners at 1280 by 800: `node tools/ui/overlap-check.cjs --ids lobby --width 1280 --height 800`. Check: exit 0.
 3. The lobby at the smallest phone held sideways: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids lobby`. Check: exit 0, or each finding named with a reason.
 4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1949 queued. Start item 1 at the next run.
+- Set 1949 results (2026-12-16): 1 PASS (tile-parts 390 x 844 seed-best: 485 tiles, 0 overlapping badge pairs); 2 PASS (overlap-check lobby 1280 x 800: 644 controls, 0 overlapping pairs); 3 PASS (landscape-check lobby 320 x 568: sideways 0, action below 0); no CSS change. 4 ship.
+- Queue status: set 1949 closed. Set 1950 next, written below.
+
+## Set 1950: standing items 4 and 0b verified, then the lone pill (written 2026-12-16)
+1. Standing item 4 (Top Die pill separators at 390): already satisfied. The odds are their own block in `css/app.css` (line 1553, `body .td-pick .td-odds { display: block; }`), and a probe of `topdie` and `topdieboost` at 390 by 844 shows six "Highest N | odds to 1" pills with no dot at a line start. Marked DONE 2026-12-16.
+2. Standing item 0b (arcade main control below an 800 px desktop window): `node tools/ui/fold-check.cjs --width 1280 --height 800 --ids gemstack,gembreaker` gives 0 folds, 2 action buttons measured. Marked DONE 2026-12-16 for those two; the other arcade screens are a separate check.
+3. Standing item 0a (a lone pill on the last row of a pill row): measure the last-row count for each pill row class on every route at 390 px with a probe, and name each route with a lone last-row pill. Check: the probe finds no route, or each route found gets its row fixed in `css/app.css` and is re-measured.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1950 queued. Start item 3 at the next run.
