@@ -9053,9 +9053,13 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1578 (2026-12-16)
 - Item 1 (desktop bet tools, 150 small targets left at 1280 by 720 after set 1577): the half, double and clear buttons (`.dice-bet-tools > .btn`) and `.bet-line > .btn` are 44 by 44 px in CSS on the 1024 px and 600 px band. The 42 px width was the short side. Result at 1280 by 720 (set 1558 routes): under 44 px 0 (630 targets; was 150). At 1024 by 600: under 44 px 0, folds 0, overlaps 0. Folds 0 and overlaps 0 at 1280 by 720.
 
-## Queue for set 1580 (start item 1 next)
-1. Vision: run the full landscape-check on the 50 set 1558 routes at 568 by 320 and 667 by 375 after the desktop rules (set 1577 and 1578 touch only min-width 1024 px). Check: landscape-check exit 0; no SIDEWAYS or BELOW lines.
-2. Vision: the desktop back link at 1024 by 768 (landscape tablet) on the 50 routes: fold-check and tap-size recorded. Check: counts recorded; no route folds.
+## Set 1580 (2026-12-16)
+- Item 1 (landscape-check at 568 by 320 and 667 by 375, set 1558 routes): exit 0, no SIDEWAYS or BELOW lines.
+- Item 2 (1024 by 768 landscape tablet, set 1558 routes): folds 0, under 44 px 0 (630 targets), overlaps 0 (882 controls).
+
+## Queue for set 1581 (item 3 next)
+1. (done in set 1580: exit 0, no findings.)
+2. (done in set 1580: folds 0, under 44 px 0, overlaps 0 at 1024 by 768.)
 3. Vision: a short write-up in the lane notes of which rule bands (min-width and max-height) each set 1560 to 1578 rule uses, so the next session can find them. Check: the list names every band used.
 
 ## Set 1579 (2026-12-16)
