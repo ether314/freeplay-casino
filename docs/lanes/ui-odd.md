@@ -9349,11 +9349,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - Before: Pair Flip Deal 813, Balloon Pump Deal 814 (13 and 14 px under). Rule (app.css UI-O1639-1, 341 to 380 px wide and 780 to 820 px tall): `.game:is(.pairflip, .balloonpump) { zoom: 0.95 }`. After: folds 0 on the four routes; overlaps 0 (106 controls); 390 by 844 folds 0.
 - Trade-off recorded: small tap targets on the four rise from 0 to 12. Fold outranks them, as in set 1638.
 
-## Queue for set 1639 (item 1 done; item 2 next)
+## Queue for set 1640 (next; written 2026-12-16)
+1. The full 320 by 568 fold count on this tree (fold-check.cjs --width 320 --height 568, background with a wait on its process). The set 1638 Deal fixes should show; record the count by family, the same way as set 1635. Check: the count and the families written here; no rule until the list is written.
+2. The full 360 by 800 fold count after set 1639 (background, same wait). Check: the count recorded; the list should now hold only Keno (a known limit) and any new family.
+3. The 412 by 915 fold check (the primary phone bar of REVIEW.md, background). Check: the count recorded; a family with a fold gets a rule in the next section, not this one.
+
+## Queue for set 1639 (closed: items 1 to 4 done in sets 1639's records)
+
 1. (done in set 1639 item 1: 0 folds; small targets 0 to 12, recorded)
 2. (done in set 1639 item 2: 0 folds; small targets 0 to 20, recorded)
 3. (done in set 1639 item 3: 0 folds; the 8 corner pairs accepted as known for 360 by 800 and 375 by 667)
-4. Lottery's Draw at 360 by 800 (904 px): re-measure the UI-O1352-1 decision on this tree before changing it. Check: the table of zoom against Draw bottom, recorded in these notes.
+4. (done in set 1639 item 4: 0.85, the table recorded above)
 
 ## Queue for set 1638 (item 1 done; item 2 next)
 1. (done in set 1638 item 1: 0 folds at 320 by 568; small targets 0 to 16, recorded)
