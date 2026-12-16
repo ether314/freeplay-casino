@@ -54674,3 +54674,12 @@ Lobby checks are now close to saturated; the next items cover game screens the l
 ### Set 1896 (2026-12-16): Plinko bucket labels, attempt 2, PARKED
 - Attempt 2: a pale plate behind each bucket label (`.plk-bucket > span { background: rgba(255,255,255,.9); color:#000; ... }`, a CSS-only change, no markup). The computed colours are black text on near-white (253,247,230), about 18:1, yet `audit.cjs contrast --ids plinko,plinkoboost --widths 320,390` still reports 36 lines at 1.28:1 on exactly those colours. The checker's pixels and the computed values disagree, so the checker is measuring something other than the plate (its sample looks like the bucket's own shadow or the glyph edge). Not resolved here. Reverted: `css/plinko.css` is back to its committed version.
 - Attempts so far: 1 white with shadow (1.93 to 3.38:1); 2 pale plate (checker 1.28:1 against a 18:1 computed pair). Two attempts used: parked under the rule. Next step for whoever owns the checker: explain how `contrast` picks the background for a 7 px glyph inside a plated span, then decide. Cross-lane log updated in `docs/lanes/cross-lane.md`.
+
+## Set 1897: the contrast checker's sampling (written 2026-12-16)
+The Plinko plate result (set 1896) shows the contrast checker can report a failure on a pair whose computed colours pass. Settle that before any more label work.
+1. Read how `audit.cjs contrast` picks the background for a text element (its sample region, the layers it counts, and whether it uses the element's own box or the pixels around it). Record the rule in the notes. Check: the rule written down, with the line numbers in `tools/ui/audit.cjs`.
+2. Reproduce on one plate: a `.plk-bucket > span` with the plate, at 320×568, with the checker's sample region printed. Check: the sample region and the colours it used, in the notes.
+3. Decide whether the checker is right (the bucket's shadow or the glyph edge is really behind the text) or wrong (it should sample the plate). If wrong, fix the sampling for text on its own plate and re-run the Plinko lines. Check: `audit.cjs contrast --ids plinko,plinkoboost --widths 320,390 --height 568` exit 0 after the fix, and no other screen changes (full sweep at 320 px).
+4. If the checker is right, record the plate as failing for a real reason and close the item with that finding.
+5. Report in the cross-lane log what the checker does for small text on a plate, so the games lane knows.
+- Queue status: set 1897 queued. Start item 1 at the next run.
