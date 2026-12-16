@@ -54233,7 +54233,11 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 
 ## Set 1865: the lobby's Boost titles (2026-12-16)
 1. (DONE, UI-1865-1) The lobby had 60 one-word title lines at 320 px, all "Boost" titles. Cause, found in this set: the UI-1787-1 commit (cadcb1e71) only changed the search match to read non-breaking spaces; the non-breaking join it described was never added, so the last word could fall alone. Fix: js/lobby.js line 470 joins the name's last word to the one before it with a non-breaking space (`g.name.replace(/ (\S+)$/, '\u00a0$1')`). Check: `text-widows --ids lobby` at 320, 390 and 1280: one-word last lines 0 (was 60 at 320; 0 at 390 and 1280 before). `audit --ids lobby` exit 0 at 320 and 390; at 1280 by 800 exit 0; `text-spacing --ids lobby` clean; the search match still finds names (its match already reads non-breaking spaces).
-- Queue status: set 1865 item 1 done. Vision items 2 to 5 of set 1865 are written in the Vision list below: next is the first of them at the start of the next run.
+- Queue status: set 1865 item 1 done. Set 1865 items 2 to 5 (queued, each with its check; start at item 2 next run):
+2. Hero text at a desktop window: `overlap.cjs --root .hero-text --widths 1280,1024 --height 800` exits 0 (no text over the hero art). Fix only if it fails.
+3. Cabinet plaque titles at 320 px: `title-sizes.cjs --widths 320` counts at most two sizes per width, and the plaque text is not clipped (`clip-scan --width 320 --height 568` exit 0).
+4. Picture gap at a short phone: `picture-gap.cjs --min 10 --width 320 --height 568` lists no game whose picture has more than 10 px of empty space above or below it; a finding is fixed with a band rule, a recorded limit if the fix moves the main action below the fold.
+5. Lobby shelves at 1280: the first shelf's name and cards sit above the fold at 1280 by 800 (`landscape-check`-style position; measured with a probe, the first card top under 500 px). A finding is fixed in css/app.css, a no-change decision if the lobby already fits.
 
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
