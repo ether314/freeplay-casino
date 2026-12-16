@@ -9040,9 +9040,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (900 by 600 and 1024 by 768 census, set 1558 routes): folds 0 and under 44 px 0 at both sizes (630 targets each).
 - Item 2 (320 by 568 portrait census, set 1558 routes): under 44 px 0 (630 targets), but folds 50 of 50 routes: every game's main action sits 30 to 170 px under the 568 px fold. 320 by 568 is not one of the committed bars in CLAUDE.md (390 by 844 and 412 by 915; 360 by 800 and 561 by 844 secondary), so no fix this set. Decided: recorded as the smallest-phone census, not a regression. Unblock if the owner adds it as a bar.
 
-## Queue for set 1569 (start item 1 next)
+## Set 1569 (2026-12-16)
+- Item 2 (Ladder Climb and Stable Match, and boosts, at 360 by 800): the risk buttons (`.sm-riskbtn`, `.ldc-riskbtn`) are set to 47 px in CSS on the 380 px band, so they draw at 44 px. Folds 0, overlaps 0; under 44 px down from 7 to 5 per route (the rest are the header back link, shared button.link and 41 px buttons: the UI-O1352-1 trade-off, shared with every route).
+
+## Queue for set 1570 (item 1 next)
 1. Shared 41 px controls at 360 by 800 (header back link, button.link, 41 px buttons on Compass Pick): find the rule of UI-O1352-1 that scales them and give the back link and buttons 47 px in CSS on the same max-width 380 px band. Check: tap-size under 44 px 0 on compasspick and compasspickboost, fold-check 0.
-2. Stable Match and Ladder Climb at 360 by 800 (7 per route, set 1565 census): same approach if the targets are 41 px. Check: under 44 px 0 on both routes and their boosts; fold-check 0.
+2. (done in set 1569: risk buttons at 44 px; the 5 remaining per route are the shared controls of item 1.)
 3. Vision: a 320 by 568 bar decision note in REVIEW.md is not needed (not a committed bar). Instead, add the 360 by 800 census to the lane's notes as the regular check. Check: the notes list the 360 census numbers.
 
 ## Set 1568 (2026-12-16)
