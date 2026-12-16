@@ -16,9 +16,14 @@ set -u
 if [ "${1:-}" = "--selftest-only" ]; then
   # queue 247 (2): run from the repo root; anywhere else the paths below do not exist
   [ -f tools/assets/board-panels.py ] || { echo "--selftest-only must run from the repo root (no tools/assets/board-panels.py here)"; exit 1; }
-  echo "art-checks --selftest-only (queue 248 (2)): the owner-less refusal test, run alone"
   st_out=$(python3 tools/assets/board-panels.py --selftest 2>&1); st_code=$?
-  printf '%s\n' "$st_out" | grep -E '^SELFTEST' | tail -1
+  st_line=$(printf '%s\n' "$st_out" | grep -E '^SELFTEST' | tail -1)
+  if [ "${2:-}" = "--json" ]; then  # queue 250 (3): one JSON line, so a script reads the result without parsing the sentence
+    printf '%s' "$st_line" | ST_CODE="$st_code" python3 -c 'import json, os, sys; print(json.dumps({"ok": os.environ["ST_CODE"] == "0", "line": sys.stdin.read().strip()}, sort_keys=True))'
+  else
+    echo "art-checks --selftest-only (queue 248 (2)): the owner-less refusal test, run alone"
+    printf '%s\n' "$st_line"
+  fi
   exit "$st_code"
 fi
 # --blocks (queue 232 (2)): the --quick gate with a time per block (the gap since each block's line printed), then the gate's own exit code.

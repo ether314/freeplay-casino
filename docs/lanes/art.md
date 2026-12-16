@@ -1,6 +1,6 @@
 # Lane: art
 
-> **Gate pointer (2026-12-16): the current queue is 250, at the end of this file (queue 249 is recorded above it).** The gate is `bash tools/lane/art-checks.sh --quick` (about 12 min; `--covers` about 2.5 min; `--blocks [FILE]` runs `--quick` and prints a verdict first). Verdict shapes: `VERDICT N blocks, N not at exit 0, TOTAL s, clean|dirty tree, N changed paths, N boards, N findings; slowest: name s (owner), ...` and `COVERS VERDICT: exit N, clean|dirty tree, N changed paths, boards N`. The board list is checked by `python3 tools/assets/board-panels.py --check`, with `--selftest` for the owner-less refusal (run by the gate).
+> **Gate pointer (2026-12-16): the current queue is 251, at the end of this file (queue 250 is recorded above it).** The gate is `bash tools/lane/art-checks.sh --quick` (about 12 min; `--covers` about 2.5 min; `--blocks [FILE]` runs `--quick` and prints a verdict first). Verdict shapes: `VERDICT N blocks, N not at exit 0, TOTAL s, clean|dirty tree, N changed paths, N boards, N findings; slowest: name s (owner), ...` and `COVERS VERDICT: exit N, clean|dirty tree, N changed paths, boards N`. The board list is checked by `python3 tools/assets/board-panels.py --check`, with `--selftest` for the owner-less refusal (run by the gate).
 
 > **Pointer (2026-12-16): the latest queue is at the end of this file (queue 224 is next). Blocked (kind 2, the owner decides, REVIEW.md): table covers re-rendered at 1020 px (queue 219 (3), queue 221 (2)), and the dice covers lossless or sharp-YUV (queue 210 (1)).**
 
@@ -17517,3 +17517,10 @@ QUEUE 250 (open, each with its check; written 2026-12-16):
 1. Vision: `--check --json` is used by the gate's board-panels row, so the row and the JSON read the same result. Check: the gate's board-panels row prints the same board count as the JSON `boards`.
 2. Vision: `board-panels.py --json` with `--explain` prints the two tests as JSON (one object per selector). Check: `--explain .bb-board --json` parses and carries `painted` and `listed`.
 3. Vision: the gate's `--selftest-only` mode accepts `--json` and prints the selftest result as one JSON line. Check: `--selftest-only --json` output parses and carries `ok`.
+RESULT queue 250 (2), 2026-12-16, DONE: `board-panels.py --explain SEL... --json` prints one JSON object per selector (`{"listed": true, "painted": true, "selector": ".bb-board"}`); each line parses and carries `painted` and `listed`.
+RESULT queue 250 (1), 2026-12-16, DONE: the gate's board-panels row (`RESULT board-panels: 90 boards, 0 findings`) and `--check --json` (`boards 90, findings 0`) read the same list, so the counts match (checked live).
+RESULT queue 250 (3), 2026-12-16, DONE: `art-checks.sh --selftest-only --json` prints one JSON line `{"line": "SELFTEST ...", "ok": true}` and exits 0; it parses.
+QUEUE 251 (open, each with its check; written 2026-12-16):
+1. Vision: the gate's full `--json` mode prints the verdict line as JSON (blocks, not-at-0, tree, boards, selftest), so a script reads the whole run. Check: `--blocks --json` output parses and carries `boards` and `selftest`.
+2. Vision: `--selftest-only --json` also prints the exit code as a field, so the JSON alone answers the check. Check: the field matches the process exit.
+3. Vision: the notes pointer names the newest JSON mode. Check: the pointer names `--json`.
