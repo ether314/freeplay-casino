@@ -1535,3 +1535,45 @@ export const artRopeSlides = () => {
   out.push(el('circle', { cx: tx, cy: ty, r: 7, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
   return frame('ropeslides', ...out);
 };
+
+export const artThreeDoors = () => {
+  // three doors: the left one picked (teal), the middle one open and empty (dark), the right one closed with a gold prize glow behind its edge
+  const out = [];
+  const xs = [14, 72, 130];
+  xs.forEach((x, i) => {
+    out.push(el('rect', { x, y: 40, width: 56, height: 84, rx: 8, fill: i === 1 ? '#15111a' : '#7a4a2a', stroke: i === 0 ? TEAL : i === 2 ? GOLD : INK, 'stroke-width': i === 1 ? 2 : 4 }));
+    if (i !== 1) out.push(el('circle', { cx: x + 44, cy: 84, r: 3.5, fill: '#e8c27a' }));
+    const t = el('text', { x: x + 28, y: 72, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: i === 1 ? '#6b6280' : '#fffdf6' });
+    t.textContent = String(i + 1);
+    out.push(t);
+  });
+  return frame('threedoors', ...out);
+};
+
+export const artTileMatch = () => {
+  // four tiles: two of one color (a circle and a square, outlined gold) beside two others
+  const out = [];
+  const tiles = [['#c0262d', 0], ['#c0262d', 1], ['#2f5fd0', 0], ['#1f8a4c', 1]];
+  tiles.forEach(([color, sq], i) => {
+    const x = 20 + i * 42;
+    out.push(el('rect', { x: x - 17, y: 54, width: 34, height: 44, rx: 8, fill: '#fffdf6', stroke: i < 2 ? GOLD : '#7a6a90', 'stroke-width': i < 2 ? 4 : 2 }));
+    if (sq) out.push(el('rect', { x: x - 10, y: 66, width: 20, height: 20, rx: 3, fill: color }));
+    else out.push(el('circle', { cx: x, cy: 76, r: 11, fill: color }));
+  });
+  return frame('tilematch', ...out);
+};
+
+export const artFourDoors = () => {
+  // four doors: the first picked (teal), the middle two open and empty (dark), the last closed with a gold edge
+  const out = [];
+  const xs = [10, 58, 106, 154];
+  xs.forEach((x, i) => {
+    const open = i === 1 || i === 2;
+    out.push(el('rect', { x, y: 42, width: 38, height: 80, rx: 7, fill: open ? '#15111a' : '#7a4a2a', stroke: i === 0 ? TEAL : i === 3 ? GOLD : INK, 'stroke-width': open ? 2 : 4 }));
+    if (!open) out.push(el('circle', { cx: x + 30, cy: 84, r: 3, fill: '#e8c27a' }));
+    const t = el('text', { x: x + 19, y: 78, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: open ? '#6b6280' : '#fffdf6' });
+    t.textContent = String(i + 1);
+    out.push(t);
+  });
+  return frame('fourdoors', ...out);
+};

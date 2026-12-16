@@ -44,6 +44,71 @@ out=$(node tools/playtest/tile-sweep.cjs --full --strict --floor "${SWEEP_FLOOR:
 printf '%-22s exit %s  %s\n' "tile-sweep-full" "$code" "$(printf '%s\n' "$out" | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -E '^full' | head -4; }
 fi
+# dice-covers (queue 211 item 3, informational): the shipped Dice Roll cover against its own 680 by 416 master, built in a temp directory (never written into the repo), read with the same-resampler check at 138 by 84 css at DPR 2 and 3. It exits 0 and does not gate until the floor (42 dB) is met (docs/lanes/art.md, queue 209 and 210).
+dice_tmp=$(mktemp -d)
+out=$(python3 -I - "$dice_tmp" <<'PYEOF' 2>&1
+import importlib.util, subprocess, sys, os
+tmp = sys.argv[1]
+spec = importlib.util.spec_from_file_location('dc', 'tools/assets/dice-covers.py')
+dc = importlib.util.module_from_spec(spec); spec.loader.exec_module(dc)
+dc.MASTER_DIR = tmp
+dc.build('dice')
+master = os.path.join(tmp, 'master-dice.png')
+vals = []
+for d in ('2', '3'):
+    o = subprocess.run([sys.executable, '-I', 'tools/playtest/lanczos-render-check.py', 'assets/dice/cover-dice.webp', master, '138', '84', d], capture_output=True, text=True).stdout
+    vals.append(o.rsplit(': ', 1)[-1].strip())
+print('RESULT dice-covers (informational, floor 42 dB): Dice Roll at 138 by 84 css, DPR 2 ' + vals[0] + ', DPR 3 ' + vals[1])
+PYEOF
+)
+code=$?
+rm -rf "$dice_tmp"
+printf '%-22s exit %s  %s\n' "dice-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { printf '%s\n' "$out" | tail -4; }
+# table-covers (queue 214 item 1, informational): the shipped Mines table cover against a rebuild of its committed capture (tools/assets/captures/mines.png), built in a temp directory and read with the same-resampler check at 170 by 104 css at DPR 2 and 3. It exits 0 and gates nothing.
+mines_tmp=$(mktemp -d)
+out=$(python3 -I - "$mines_tmp" <<'PYEOF' 2>&1
+import importlib.util, subprocess, sys, os
+from PIL import Image
+tmp = sys.argv[1]
+spec = importlib.util.spec_from_file_location('tc', 'tools/assets/table-covers.py')
+tc = importlib.util.module_from_spec(spec); spec.loader.exec_module(tc)
+ref = os.path.join(tmp, 'mines-ref.png')
+tc.build('mines', Image.open('tools/assets/captures/mines.png').convert('RGB')).save(ref)
+vals = []
+for d in ('2', '3'):
+    o = subprocess.run([sys.executable, '-I', 'tools/playtest/lanczos-render-check.py', 'assets/tables/cover-mines.webp', ref, '170', '104', d], capture_output=True, text=True).stdout
+    vals.append(o.rsplit(': ', 1)[-1].strip())
+print('RESULT table-covers (informational): Mines at 170 by 104 css, DPR 2 ' + vals[0] + ', DPR 3 ' + vals[1])
+PYEOF
+)
+code=$?
+rm -rf "$mines_tmp"
+printf '%-22s exit %s  %s\n' "table-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { printf '%s\n' "$out" | tail -4; }
+# first-paint-covers (queue 218 item 1, informational): each first-paint table cover (Roulette, Plinko, Walk) read against its own decoded file after a sharp-YUV re-encode (the round trip). The floor is 40 dB; it gates nothing.
+fp_tmp=$(mktemp -d)
+out=$(python3 -I - "$fp_tmp" <<'PYEOF' 2>&1
+import subprocess, sys, os
+from PIL import Image
+tmp = sys.argv[1]
+res = []
+for g in ('roulette', 'plinko', 'walk'):
+    dec = os.path.join(tmp, g + '.png'); enc = os.path.join(tmp, g + '.webp')
+    Image.open('assets/tables/cover-%s.webp' % g).convert('RGB').save(dec)
+    subprocess.run(['cwebp', '-q', '92', '-sharp_yuv', '-m', '6', '-quiet', dec, '-o', enc], check=True)
+    vals = []
+    for d in ('2', '3'):
+        o = subprocess.run([sys.executable, '-I', 'tools/playtest/lanczos-render-check.py', enc, dec, '170', '104', d], capture_output=True, text=True).stdout
+        vals.append(o.rsplit(': ', 1)[-1].strip().replace(' dB', ''))
+    res.append('%s %s/%s' % (g, vals[0], vals[1]))
+print('RESULT first-paint-covers (informational, round-trip floor 40 dB, DPR 2/3): ' + ', '.join(res))
+PYEOF
+)
+code=$?
+rm -rf "$fp_tmp"
+printf '%-22s exit %s  %s\n' "first-paint-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { printf '%s\n' "$out" | tail -4; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"

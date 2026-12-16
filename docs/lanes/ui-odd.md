@@ -6,6 +6,9 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Decided (set 1608, Three Doors and boost at 667 by 375): the Deal button was 14 px under the fold (landscape census, two routes; 0 at 844 by 390). Fix: zoom 0.9 on the game in the 331 to 400 px band up to 700 px wide. Tried: zoom 0.95 (fold 0, still 18 targets under 44 px); shorter doors (72 px) cleared the targets but left Deal 2 routes under the fold, because the fold is the bet panel's column, not the door row. Kept 0.9: fold priority, with 18 targets under 44 px at 667 by 375 as the recorded cost. Unblock: a bet-panel height change in the Three Doors stage (games lane).
+- Decided (set 1607, desktop 1280 by 720): the 44 px tap rules for the header back link and game links (sets 1577, 1578) pushed 13 routes' action buttons 1 to 33 px under the fold. Fix: the back link and game links keep 44 px but take a -10 px vertical margin (no layout height), and the 44 px bet tools now start at 800 px tall. Tried: a -10 px margin on the bet tools too (folds 0, but Undo and Clear overlapped Spin by 3 px on Roulette at 1024 by 600); reverted. Cost: 1280 by 720 small targets 102 to 86 on the 17 touched routes (bet tools 42 to 45 px there). Fold priority, as decided before.
+- Parked (set 1607, Roulette and Roulette Boost at 1280 by 720): 22 overlapping pairs (Undo and Clear over the Spin row, 11 per route) with the same count on main before this set. Keno and Keno Boost add 8 more at this size. Stage layout issue, as at 360 by 800. Tried: none in this set. Unblock: a stage change in the roulette and keno screens.
 - Closed (set 1603): Lattice Walk and Boost folds at 360 by 800 (113 px) and 412 by 915 (8 px). Fixed by a narrower display grid and tighter board padding in the 420 px band.
 - Decided (set 1599, Lottery at 360 by 800): 49 number squares at 41 px. Seven columns fill the phone's width, so 47 px squares would not fit; six columns add two rows and push Draw further under the fold. Trade-off kept; the only small targets left in the full 360 by 800 census.
 - Parked (set 1596, 1600 tries, Roulette and boost at 360 by 800): zoom 0.8 on the table gave 3 to 6 overlaps. the table wrap starts at 754 px and is 742 px tall, and the Bet on 0 cell overlaps Spin by 11 to 16 px. Needs a stage layout change. Tried: none yet.
@@ -9113,10 +9116,27 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (full 360 by 800 census after set 1603): folds 2: Lottery (904 px, parked) and Sum to Ten (810 px). Sum to Ten was not in the earlier 450-route census (set 1586 to 1604 runs were clean), so it is a new fold on a route whose CSS this lane did not change in those sets; the cause was not isolated, and the fix is a band rule (bet panel top margin 4 px, 360 band): folds 0, overlaps 0 (38 controls), under 44 px 0 (26 targets), 390 by 844 folds 0. Recorded as a regression found by the census, not caused by a named commit.
 - Total under 44 px at 360 by 800: 49 (Lottery only).
 
+## Set 1607 (2026-12-16)
+- Item 2 (desktop census, 1280 by 720 and 1024 by 600, 450 routes): 1280 by 720 folds were 15 before the fix: 13 routes at 1 to 33 px from the 44 px desktop rules in sets 1577 and 1578 (the same 13 fold 0 with those three blocks removed), and Lattice Walk and boost at 17 px, which fold with or without the desktop rules. Fix: rules at 600 px tall with a -10 px margin for the back link and game links; bet tools at 800 px; a 240 px Lattice Walk grid in a 600 to 760 px band (the Set 1607 comment in css/app.css). Result: 1280 by 720 folds 0 (450 routes); 1024 by 600 folds 0 (450 routes); overlaps 0 on the 17 touched routes at 1024 by 600; 22 pairs at 1280 by 720 are Roulette and Roulette Boost (parked above). One full run showed Roulette at 724 px (4 px under); three reruns alone gave 0, so it reads as a measurement flake under the flakes rule, to reopen if it recurs.
+- Keno at 1280 by 720: 4 overlapping pairs per route (parked, set 1596 record).
+
 ## Queue for set 1606 (start item 2 next)
 1. (done in set 1605: folds 2 found, Sum to Ten fixed, Lottery parked; total under 44 px 49.)
 2. Vision: the 1024 by 768 and 1280 by 720 full-list census (desktop) for folds, overlaps and small targets, with the Keno and Roulette overlaps listed by name. Check: counts recorded; any new overlap named.
 3. Vision: the landscape 667 by 375 full-list census after the 330 band rules. Check: landscape-check exit 0, or the findings named and queued.
+
+## Set 1608 (2026-12-16)
+- Item 1 (landscape 667 by 375 full-list census, 453 screens): sideways 0, dialogs with Close out of reach 0, main action below the viewport 2 (Three Doors and boost, 14 px). Fixed by the 0.9 zoom in the 331 to 400 px band up to 700 px wide (the Set 1608 comment in css/app.css): main action below 0, overlaps 0, targets under 44 px 18 at 667 by 375 (decided, Blocked above); 844 by 390 targets under 44 px 0.
+
+## Set 1609 (2026-12-16)
+- Item 1 (667 by 375 small targets, after set 1608): 18 under 44 px on Three Doors and boost (the decided cost, Blocked above); every other route under 44 px 0 at this bar.
+- Item 2 (1024 by 768 full-list tap census, 450 routes): 69 targets under 44 px of 5920 (1 search clear button checked). By route: marbles 6; slots, gem3d, vaultrush, slotsboost, pride, greed, wrath, envy, sloth, gluttony, lust, girls, wheel 4 each; vaultboost 3, gemhd 3, arcade 3; bingo 1, coinpusher 1. Folds at this bar were 0 in the set 1607 census.
+- By kind: the +/- step buttons (button.step, 24 to 27 px, 28 targets), the pm buttons (button.pm-btn, 30 to 35 px, about 27), the mb-pick squares (35 px, 5) and the back link (35 to 37 px, 3). The back link is the set 1607 rule and sits under 44 px here, so the rule's match at 1024 by 768 is not complete. Not changed in this set: the step and pm buttons are in the game-specific stages (a per-game size decision), and the next set reads the back link's computed height before any rule.
+
+## Queue for set 1609 (items 1 and 2 done in set 1609; start item 3 next)
+1. (done: 667 by 375 targets, 18 on Three Doors, decided.)
+2. (done: 1024 by 768 targets, 69, by kind in set 1609.)
+3. Vision: the full 1280 by 720 tap-size census (after UI-1607 rules), naming the lottery squares and the 42 to 45 px bet tools by route. Check: counts recorded; no new fold.
 
 ## Set 1604 (2026-12-16)
 - Item 3 (full 390 by 844 census, 450 routes): folds 0 (449 action buttons), under 44 px 0 (5802 targets). Phone bar clean after sets 1592 to 1603.

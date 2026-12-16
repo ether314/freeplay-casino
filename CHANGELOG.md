@@ -1,3 +1,18 @@
+## Games lane: new game Four Doors and Four Doors Boost
+
+- Pick one of four doors, the host opens two empty ones, then stay (wins 1 in 4, pays 3.84x) or switch (wins 3 in 4, pays 1.28x): the same exact 96.0000% return whichever you choose. Boost 102.0000%. Play money only.
+
+## Games lane: new game Tile Match and Tile Match Boost
+
+- Four tiles drawn from eight (four colors, each a circle and a square); color pairs and the split of shapes pay, and the paired or odd tiles are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Three Doors and Three Doors Boost
+
+- Pick one of three doors, the host opens an empty one, then stay (wins 1 in 3, pays 2.88x) or switch (wins 2 in 3, pays 1.44x): the same exact 96.0000% return whichever you choose. Boost 102.0000%. Play money only.
+## Art lane: Mines' lobby cover shows the gem board (2026-12-16)
+
+The Mines card in the lobby now shows the current board, with gem tiles, as the game does.
+
 ## Art lane: dice game covers are sharper (2026-12-16)
 
 The 54 dice game covers in the lobby (Dice Roll, Craps, Sic Bo and the rest of the dice games) are now drawn at 510 by 312 instead of 340 by 208, so they stay sharp on a phone's 3x screen. The file size is about 10 KB each.
@@ -453,6 +468,14 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Three Doors fits a phone held sideways at 667 by 375
+
+- On a phone held sideways at 667 by 375, the Deal button of Three Doors and its boost sat 14 px under the bottom of the screen. The game is slightly smaller on phones up to 700 px wide. Nothing changes at 844 by 390 or on taller screens.
+
+## UI lane: Desktop games at 1280 by 720 keep their Deal button on screen
+
+- On a short desktop screen (1280 by 720), Lattice Walk and its boost, Baccarat, Pachinko, Wheel, Mines and others had their action button 1 to 33 px under the fold. The 44 px tap sizes for the header back link and the bet tools added that height. The header back link and the game links keep their 44 px tap area but take a negative vertical margin, so the page height does not change. The bet tools are 44 px only from 800 px tall, since a negative margin there overlapped Spin on Roulette at 1024 by 600. Lattice Walk's board is narrower on a short desktop screen. Nothing changes on phones or taller screens.
 
 ## UI lane: Sum to Ten and its boost fit on a 360 by 800 phone
 

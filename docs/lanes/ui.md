@@ -54180,6 +54180,31 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 1. (DONE, UI-1853-1) Marbles at a landscape phone (844 by 390): the Start race button ended at 497 px (107 px below the fold). A landscape band `(orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 900px)` sets `body .game.marbles { zoom: 0.68; }` in css/app.css. 0.72 left it at 391 px (1 px over), so 0.68 chosen. Check: `landscape-check --viewports 844x390 --ids marbles` main action below 0; `audit --ids marbles` exit 0 at 390 wide and at 844x390. Zoom shrinks printed text in that band (small-text counts it, zoom-driven, recorded like the other landscape bands).
 - Queue status: set 1853 item 1 done; set 1854 next, from the Vision list at the start of the next run.
 
+## Set 1854: landscape phone main buttons (2026-12-16; closed)
+1. (DONE, UI-1854-1) Lottery and Bingo at 844 by 390 ran full size: Lottery's Draw button ended at 663 px, Bingo's Call at 438 px. Landscape band (331 to 400 px tall, up to 900 px wide): `body .game.lottery { zoom: 0.5; }` and `body .game.bingo { zoom: 0.85; }`. Lottery at 0.6 still left Draw at 432 px, so 0.5 chosen. Check: `landscape-check --viewports 844x390 --ids bingo,lottery` main action below 0; `audit --ids bingo,lottery` exit 0 at 390 wide and at 844x390.
+- Queue status: set 1854 item 1 done. Remaining 844x390 misses (Vision): Lottery and Marbles done; check the landscape-check again for any others, then take the next Vision item.
+
+2. (DONE, UI-1855-1) Full 844 by 390 landscape check: 451 screens, main action below 0 (after set 1853 and 1854). Full 667 by 375 check: 4 misses (Bingo 384, Lottery 379, Marbles 380, Pack Rip 404 px bottoms against 375). Fix: band `(max-height: 380px)` tightens Bingo to 0.8, Lottery 0.47, Marbles 0.64; Pack Rip (`body .game.packrip`) zoom 0.85 in the 331 to 400 band. Check: landscape-check 667x375 on those four: main action below 0; 844x390 on them: 0; audit exit 0 at 390 portrait and at 667x375.
+- Queue status: set 1855 next, from the Vision list at the start of the next run.
+
+## Set 1856: the 568 by 320 landscape fold (2026-12-16)
+1. (DONE, UI-1856-1) Full 568 by 320 landscape check: 8 main buttons below the fold: Bingo 484, Dice Race and its boost 428, Gumdrop Falls and its boost 794, Lottery 651, Marbles 393, Pack Rip 618 px. Band `(min-height: 300px) and (max-height: 330px)`, max-width 900 px: Bingo 0.6, Lottery 0.38, Marbles 0.5, Pack Rip 0.4, Dice Race and boost 0.7. Gumdrop Falls not changed: its SPIN button ends at 794 px, so zoom would print the board below a readable size; decided by the lane as a recorded height limit, not a block. Check: landscape-check 568x320 on the six: main action below 0; audit --ids six --height 320 --widths 568 exit 0; 844x390 and 667x375 on the six: 0 below.
+- Queue status: set 1856 item 1 done. Gumdrop Falls at 568 by 320 is a recorded height limit (decided, not blocking). Set 1857 next, from the Vision list at the start of the next run.
+
+## Set 1857: portrait folds at 320 by 568 and stale REVIEW items (2026-12-16; closed)
+1. (DECIDED) Fold check at 320 by 568 portrait: 399 of 449 main actions below the fold (`fold-check --width 320 --height 568`). This is the scroll case for a 568 px tall phone. The fold standard is 390 by 844 (the default), and REVIEW.md's 2026-12-03 question about 320 by 568 is answered here: no change to 399 screens; a player scrolls a short phone. Recorded as the lane's decision, not a block.
+2. (CHECKED, no change) REVIEW.md item "Dice Roll on desktop, 900 to 1366 px, 844 px tall, Roll 7 to 17 px below the fold": `fold-check --width 900|1024|1366 --height 844 --ids dice` reports 0 folds. Stale; not reproduced.
+3. (CHECKED, no change) REVIEW.md item "Baccarat's Deal 63 px below the fold at 667 by 375": `landscape-check --viewports 667x375 --ids baccarat,baccaratboost` reports 0 below. Stale; not reproduced.
+- Queue status: set 1857 closed (no code change; the three items above). Set 1858 next, from the Vision list at the start of the next run; the lane's rule is a real change per run, so set 1858 starts with the first Vision item that changes a file.
+
+## Set 1858: text-spacing check false positives (2026-12-16)
+1. (DONE, UI-1858-1, shared tooling) `tools/ui/text-spacing.cjs` listed 560 rows, all false: (a) sr-only text is clipped on purpose, but the check tested the class `sr` and missed `sr-only`; now skips `.sr, .sr-only`; (b) lobby shelf names past the window's right edge are cards inside a horizontal scroller, which is off-screen until scrolled; now skips elements inside a scrolling ancestor for the past-edge test. The clipped test still applies everywhere. A CSS wrap rule was tried first (`overflow-wrap: anywhere` on `.shelf-name`) and changed nothing; reverted. Check: `text-spacing` exit 0 on all 453 routes at 390 px ("clean").
+- Queue status: set 1858 closed. Set 1859 next, from the Vision list at the start of the next run.
+
+## Set 1859: screen titles for screen readers (2026-12-16)
+1. (DONE, UI-1859-1) `tools/ui/headings.cjs` skipped visually hidden h1 (`.sr`), so Gumdrop Falls (only an sr h1 title; its visible name is the cabinet art) read as no title. The tool now counts an sr heading, since a screen reader reads it. That exposed a real double title on 14 screens (slots, slots boost, vault, vault boost, pride, greed, wrath, envy, sloth, gluttony, lust, girls, gem3d, gemhd): the sr h1 in the game head and the cabinet plaque from `js/games/slotkit.js`, both level 1. Fix: the plaque is `aria-level 2` (it is the visible logo under the one page title). Cross-lane (slotkit is games-lane shared code), logged in cross-lane.md. Check: `headings` exit 0 on all 455 routes ("one title heading each"); no selector reads aria-level 1 (grep).
+- Queue status: set 1859 closed. Set 1860 next, from the Vision list at the start of the next run.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
