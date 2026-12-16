@@ -17129,3 +17129,9 @@ QUEUE 203 (open, each with its check):
 3. (Vision) Pusher composition: retry only if a new approach is recorded first (queue 194 parked after two attempts). Not a work item until a new approach is written down.
 
 RESULT queue 203 (1), 2026-12-16: `tools/lane/art-checks.sh` prints one line after the sweep block, `sweep rows: base N, phone N, band N`, from the per-rule rows (the awk parser checked on the recorded totals: base 162, phone 48, band 6). Check: the gate output carries the line when the sweep runs. Done.
+
+RESULT queue 203 (2), 2026-12-16: `docs/lanes/README.md` (Layout audit section) has a board-panels line for lanes that add a `-board` class. The check found three more new boards on main (`.lwk-board`, `.rsl-board`, `.urn-board`), fixed by `--write` and logged in docs/lanes/cross-lane.md. `--check` exits 0 with 75 boards. Done.
+QUEUE 204 (open, each with its check):
+1. Add the wide-family full-picture sweep to the gate: `tools/lane/art-checks.sh` runs `node tools/playtest/tile-sweep.cjs --full --strict` as one more block (floor from SWEEP_FLOOR, default 38). Check: the gate prints a `full` line and exits 0 on the current tree; the readings recorded in queue 199 (41.8 to 49.7 dB) still hold.
+2. (Vision) A quick mode for the pre-push loop: `bash tools/lane/art-checks.sh --quick` skips the tile sweeps (about 18 minutes) and runs the rest. Check: `--quick` exits 0 in under five minutes on the current tree.
+3. (Vision) Measure the dice tile box height in the live lobby at three widths and record it here, so the 188 px figure in the tile notes is checked rather than remembered. Check: three readings (one per width) in this file, each matching the box the page draws.
