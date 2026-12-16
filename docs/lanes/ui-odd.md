@@ -9043,7 +9043,15 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1569 (2026-12-16)
 - Item 2 (Ladder Climb and Stable Match, and boosts, at 360 by 800): the risk buttons (`.sm-riskbtn`, `.ldc-riskbtn`) are set to 47 px in CSS on the 380 px band, so they draw at 44 px. Folds 0, overlaps 0; under 44 px down from 7 to 5 per route (the rest are the header back link, shared button.link and 41 px buttons: the UI-O1352-1 trade-off, shared with every route).
 
-## Queue for set 1570 (item 1 next)
+## Queue for set 1571 (item 1 next)
+1. The 18 remaining 41 to 43 px `button.btn` targets at 360 by 800 (6 routes each, set 1570 census): find the game classes and their rule, and give them 47 px in CSS inside the same band. Check: under 44 px 0 on the 50-route set at 360 by 800; fold-check 0; overlap-check 0.
+2. Confirm the 360 by 800 census after the set 1570 rule at 390 by 844 (unchanged: the band is max-width 380 px). Check: 390 by 844 under 44 px count equal to the set 1566 figure (0).
+3. Vision: a 360 by 800 landscape-free check is already clean; add the 360 census numbers to the regular census table in the notes. Check: the table lists 360 by 800 at 18.
+
+## Set 1570 (2026-12-16)
+- Item 1 (shared 41 px controls at 360 by 800): the header back link (`.game-head a.back`) and `button.link` are 47 px in CSS inside the 0.94 zoom group (the portrait 380 px band of UI-O1352-1). Folds 50 of 50 at 360 by 800: 0. Overlaps 0 (882 controls). Under 44 px across the 50 routes: 58 down to 18 (630 targets). The 18 left are per-game `button.btn` at 41 to 43 px and 63 px wide, on 6 routes each; those are game-specific bet tools, carried to the queue.
+
+## Queue for set 1571 (item 1 next)
 1. Shared 41 px controls at 360 by 800 (header back link, button.link, 41 px buttons on Compass Pick): find the rule of UI-O1352-1 that scales them and give the back link and buttons 47 px in CSS on the same max-width 380 px band. Check: tap-size under 44 px 0 on compasspick and compasspickboost, fold-check 0.
 2. (done in set 1569: risk buttons at 44 px; the 5 remaining per route are the shared controls of item 1.)
 3. Vision: a 320 by 568 bar decision note in REVIEW.md is not needed (not a committed bar). Instead, add the 360 by 800 census to the lane's notes as the regular check. Check: the notes list the 360 census numbers.
