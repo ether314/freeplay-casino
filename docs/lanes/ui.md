@@ -54654,3 +54654,11 @@ Lobby checks are now close to saturated; the next items cover game screens the l
 - Item 4 (DONE, clean): `audit.cjs --ids arcade --widths 320 --height 568`: clean.
 - Item 5 (DONE, clean): `text-widows.cjs --ids lobby --widths 700`: 1896 measured, 0 one-word last lines.
 - Queue status: set 1894 complete. Next: set 1895, written at the next run.
+
+## Set 1895: landscape and link focus (written 2026-12-16)
+1. Lobby in landscape at 568×320: `landscape-check.cjs --viewports 568x320 --ids lobby`. Check: 0 sideways, 0 main action below the viewport (the lobby has no main action: check the first tile's name is reachable).
+2. Tile links' focus ring at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids lobby` (set 1878 ran the lobby at 320 and 1280). Check: exit 0.
+3. Tile link names: every `.tile-frame` link has an accessible name that matches its game (`name-check.cjs`). Check: exit 0.
+4. Lobby at 1920×1080 (large desktop): `audit.cjs --ids lobby --widths 1920 --height 1080`. Check: exit 0.
+5. Lobby tile parts at 1920×1080: `tile-parts.cjs --seed-best --width 1920 --height 1080`. Check: exit 0.
+- Queue status: set 1895 queued. Start item 1 at the next run.
