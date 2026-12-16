@@ -311,6 +311,10 @@ const GAMES = [
   { id: 'trackpickboost', name: 'Track Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose the winner of a three-runner race · the long shot pays 13.60× · 102% return for every runner', mod: lazy('./games/trackpick-boost.js'), art: gameArt.artTrackPick },
   { id: 'hintshop', name: 'Hint Shop', cat: 'table', badge: 'NEW', blurb: 'Buy a hint about a hidden die, then guess it · no hint pays 5.76× · a pair of faces 1.92× · 96% return however you play', mod: lazy('./games/hintshop.js'), art: gameArt.artHintShop },
   { id: 'hintshopboost', name: 'Hint Shop Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · buy a hint about a hidden die, then guess it · no hint pays 6.12× · 102% return however you play', mod: lazy('./games/hintshop-boost.js'), art: gameArt.artHintShop },
+  { id: 'nextcard', name: 'Next Card', cat: 'table', badge: 'NEW', blurb: 'A card is turned over: call the next one higher, lower or the same · a sharp call pays 3.84× · 96% return for every call', mod: lazy('./games/nextcard.js'), art: gameArt.artNextCard },
+  { id: 'nextcardboost', name: 'Next Card Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · call the next card higher, lower or the same · a sharp call pays 4.08× · 102% return for every call', mod: lazy('./games/nextcard-boost.js'), art: gameArt.artNextCard },
+  { id: 'presswin', name: 'Press Your Win', cat: 'table', badge: 'NEW', blurb: 'Flip a coin: heads wins 1.92×, then take it or press it with a coin (3.84×) or a die (11.52×) · 96% return for every choice', mod: lazy('./games/presswin.js'), art: gameArt.artPressWin },
+  { id: 'presswinboost', name: 'Press Your Win Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · flip a coin, then take or press your win · up to 12.24× · 102% return for every choice', mod: lazy('./games/presswin-boost.js'), art: gameArt.artPressWin },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -863,6 +867,10 @@ TRACK_FOR.trackpick = 'lounge';
 TRACK_FOR.trackpickboost = 'lounge';
 TRACK_FOR.hintshop = 'lounge';
 TRACK_FOR.hintshopboost = 'lounge';
+TRACK_FOR.nextcard = 'lounge';
+TRACK_FOR.nextcardboost = 'lounge';
+TRACK_FOR.presswin = 'lounge';
+TRACK_FOR.presswinboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';

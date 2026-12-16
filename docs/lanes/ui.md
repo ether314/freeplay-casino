@@ -54794,4 +54794,83 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Landscape phone (844 by 390): `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby`. Check: exit 0.
 4. Clipped text on the lobby at 390 px: `node tools/ui/clip-scan.cjs --width 390 --height 844`. Check: exit 0.
 5. Small text on the lobby at 390 px: `node tools/ui/small-text.cjs --below 11`, lobby only if the tool takes ids. Check: the count of text under 11 px is recorded; any new line under 11 px is fixed or named.
-- Queue status: set 1904 queued. Start item 1 at the next run.
+## Set 1904 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `focus-contrast --width 390 --height 844 --ids lobby`: 0 of 160 focused controls under 3:1.
+- Item 2 (DONE, clean): `tap-size --width 320 --height 568 --ids lobby`: 144 pointer targets, 0 tap landing under 44 px.
+- Item 3 (DONE, clean): `landscape-check --viewports 844x390 --ids lobby`: sideways 0, main action below viewport 0, Close out of reach 0.
+- Item 4 (DONE, clean): `clip-scan --width 390 --height 844`: 0 clipped text across 475 routes.
+- Item 5 (DONE, clean for the lobby): `small-text --below 11`: 64 under-11 px lines across 10 routes, all in game screens (plinko, bucketpick, bracketpick, hintshop, trackrace); the lobby is not among them. The game lines belong to the games lane.
+
+## Set 1905: the lobby at desktop and tablet widths, and focus on dialogs (written 2026-12-16)
+1. Overlap at 1440 by 900: `node tools/ui/overlap-check.cjs --ids lobby --width 1440 --height 900`. Check: exit 0.
+2. Tile parts at 1440 by 900: `node tools/ui/tile-parts.cjs --seed-best --width 1440 --height 900`. Check: exit 0.
+3. Focus back to the opener after Escape at 390 px: `node tools/ui/focus-return.cjs --width 390 --height 844`. Check: exit 0.
+4. Fold check of the lobby at 360 by 740: `node tools/ui/fold-check.cjs --width 360 --height 740 --ids lobby`. Check: exit 0 (lobby has no main action; the stage gap is what is measured).
+5. Widows on the lobby at 1280: `node tools/ui/text-widows.cjs --ids lobby --widths 1280`. Check: exit 0.
+## Set 1905 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `overlap-check --ids lobby --width 1440 --height 900`: 630 controls, 0 overlapping pairs.
+- Item 2 (DONE, clean): `tile-parts --seed-best --width 1440 --height 900`: 471 tiles, 0 overlapping badge pairs, 18 best pills, 0 parts outside their tile.
+- Item 3 (DONE, clean): `focus-return --width 390 --height 844`: 679 dialogs opened and closed by Escape, 0 focus lost.
+- Item 4 (DONE, exit 0, a limit recorded): `fold-check --width 360 --height 740 --ids lobby`: 0 action buttons and 0 stages measured on the lobby, so the check says nothing about the lobby's folds. The lobby has no main action; a fold of its tiles is the scroll case in set 1876.
+- Item 5 (DONE, clean): `text-widows --ids lobby --widths 1280`: 1904 measured, 0 one-word last lines.
+
+## Set 1906: the lobby's own fixes, from what the checks left open (written 2026-12-16)
+1. Hover state of a tile at 390 px (touch hold is not hover; check the `:focus-visible` and `:active` rules): probe that a pressed tile shows `transform` or colour change in under 200 ms via computed style, under `prefers-reduced-motion: no-preference`. Check: probe result recorded; a missing press state is added in css/theme.css or css/app.css with the probe re-run.
+2. Lobby tile art under reduced motion: probe that `.tile .shine` and `.bubble` animations are `none` or paused under `prefers-reduced-motion: reduce`. Check: probe result recorded; any running animation under reduce is removed in the ui files (the feel lane's motion.css is not touched).
+3. Lobby with no script: fallback message is 47 characters (set 1888). Decision: show a single line "Turn on JavaScript to play" in `index.html` (ui-owned). Check: `audit.cjs --ids lobby` exit 0 with JavaScript disabled, the line is visible at 390 px.
+4. Lobby scroll position restore after returning from a game (back button): probe that scrollTop is restored within 1 px for the same route. Check: probe exit 0.
+5. Lobby tile count per shelf at 1440 by 900 (the shelves scroll sideways): `tap-size` and `overlap-check` already pass; the check here is `shelf reach` probe at 1440: every shelf card reachable by its scroll control. Check: 0 unreachable.
+## Set 1906 results (2026-12-16)
+- Item 1 (DONE, clean): press state. A first probe read `none` in both states because the first tile sat under the filter bar; re-probed on tile 20 (scrolled into view): hover lifts it 4 px, `:active` scales it to 0.97. No change.
+- Item 2 (DONE, clean): running animations on the lobby at 390 px: 0 under `prefers-reduced-motion: reduce`, 11 under no-preference (feel-lane art: coin, mascot, stars, clouds). No change.
+- Item 3 (DONE, FIXED): with JavaScript off the lobby showed "Freeplay needs JavaScript to run." flush at the left edge (0 px gutter, no style) at 390 px. `index.html` now wraps the message in a styled paragraph (16 px padding, Nunito 700 18 px, the theme's text token). Decision: keep the existing text, add the gutter and style. Screenshot read: the gutter is 16 px. Shipped with this set.
+- Item 4 (DONE, clean; the probe was corrected): a first run looked like a restore defect (2916 px back against 1400 px before). The scroll log shows the probe's click on a tile in a horizontal shelf scrolled the page to that tile (2916 px) before the route changed; the lobby then restored 2916 px, which is the position the player was at. No defect; no change.
+- Item 5 (DONE, clean): shelf reach at 1440 by 900: 7 shelves, all scrollable, last card reachable on each (overflow 1698 to 2628 px). No change.
+
+## Set 1907: the lobby's next checks and fixes (written 2026-12-16)
+1. Lobby with no script at 1280 px: `index.html` fallback is styled at desktop too (the paragraph sits at the top left with 16 px padding). Check: a screenshot read; `text-widows --ids lobby --widths 1280` exit 0 unchanged.
+2. Tile names in the blurb and the search results at 390 px after a query "slot": `overlap-check --ids lobby --filter` is not enough; probe that each filtered tile's name still contains its title (the `<mark>` split keeps the text). Check: 0 tiles whose accessible name lacks the title.
+3. Featured banner keyboard: Tab reaches each banner dot, and Enter on a dot moves the banner. Check: a probe; any dot not reachable or not operable is fixed in js/lobby.js (ui-owned).
+4. Recent chips at 1440 px with the seed: `overlap-check --ids lobby --seed-recent --width 1440 --height 900`. Check: exit 0.
+5. Dialog "Your numbers" at 320 px: `audit.cjs --ids progress --widths 320`. Check: exit 0.
+## Set 1907 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): no-script lobby at 1280 by 800: the message sits at the top left with its 16 px padding (screenshot read).
+- Item 2 (DONE, clean): search "slot" at 390 px: 4 visible tiles, 0 whose name lacks the title.
+- Item 3 (DONE, clean): banner controls by keyboard: Enter on Next moves slide 0 to 1 to 2, Previous moves 2 to 1; labelled "Previous slide", "Next slide", "Pause the banner". The dots are `aria-hidden` progress marks, not controls, so they are not in the tab order by design.
+- Item 4 (DONE, clean): `overlap-check --ids lobby --seed-recent --width 1440 --height 900`: 634 controls, 0 overlapping pairs.
+- Item 5 (DONE, clean): `audit.cjs --ids progress --widths 320`: clean.
+
+## Set 1908: keyboard, tap gaps and title checks on the lobby (written 2026-12-16)
+1. Tile parts at a short phone, 360 by 740: `node tools/ui/tile-parts.cjs --seed-best --width 360 --height 740`. Check: exit 0.
+2. Keyboard audit of the lobby: `node tools/ui/audit.cjs keyboard --ids lobby --report <scratchpad>/kb1908.txt`. Check: exit 0.
+3. Lobby contrast at 320 by 568: `node tools/ui/audit.cjs contrast --ids lobby --widths 320 --height 568`. Check: exit 0.
+4. Small-control gaps on the lobby at 390: `node tools/ui/tap-gap.cjs --width 390 --height 844`, lobby only where it takes ids. Check: the count of pairs is recorded; any pair in the lobby's own controls under 8 px apart is fixed in css/app.css.
+5. Browser tab titles: `node tools/ui/title-check.cjs`. Check: exit 0.
+## Set 1908 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `tile-parts --seed-best --width 360 --height 740`: 473 tiles, 0 overlapping badge pairs, 18 best pills, 0 parts outside their tile (pick and best pair not present at this seed, so 0 pairs checked).
+- Item 2 (DONE, clean): `audit.cjs keyboard --ids lobby`: clean (1 screen); report in the scratchpad.
+- Item 3 (DONE, clean): `audit.cjs contrast --ids lobby --widths 320 --height 568`: clean.
+- Item 4 (DONE, clean): `tap-gap --width 390 --height 844`: 0 pairs closer than 8 px across 477 routes, lobby included.
+- Item 5 (DONE, clean): `title-check`: 473 game titles name their tile, 0 mismatches.
+- Note: `index.html` changed on disk between sets 1907 and 1908 (after the shipped 1de74469c merge, from another lane's merge). It was left as it is; the lobby checks above ran on it and were clean.
+
+## Set 1909: the banner under reduced motion, and very wide desktops (written 2026-12-16)
+1. Banner stays still under reduced motion: a probe at `prefers-reduced-motion: reduce`, 390 by 844: the active dot index is the same after 7 seconds, and the Pause button is absent. Check: probe exit 0 (the code sets `autoSlides` from the media query at mount).
+2. Lobby at 2560 by 1440: `node tools/ui/overlap-check.cjs --ids lobby --width 2560 --height 1440`. Check: exit 0.
+3. Lobby at 1920 by 1080: `node tools/ui/tile-parts.cjs --seed-best --width 1920 --height 1080`. Check: exit 0.
+4. Lobby at 1920 by 1080, shelf reach: the probe of set 1905 item 5 at 1920. Check: 0 unreachable last cards.
+5. Lobby contrast at 1920 by 1080: `node tools/ui/audit.cjs contrast --ids lobby --widths 1280 --height 800` is the closest run; use `--widths 1920 --height 1080` if the tool accepts it. Check: exit 0.
+## Set 1909 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): reduced motion holds the banner: slide 0 at 0 s and 7 s, no Pause button. Normal motion: first probe stayed on slide 0 because the banner wakes only after a visitor's first pointer move, touch, key, wheel or scroll (js/lobby.js 664 to 667; intended). A second probe moved the pointer off the banner and it advanced to slide 1 after 7.6 s (PASS). A pointer over the banner pauses it by design (`:hover`).
+- Item 2 (DONE, clean): `overlap-check --ids lobby --width 2560 --height 1440`: 632 controls, 0 overlapping pairs.
+- Item 3 (DONE, clean): `tile-parts --seed-best --width 1920 --height 1080`: 473 tiles, 0 overlapping badge pairs, 18 best pills, 0 parts outside.
+- Item 4 (DONE, clean): shelf reach at 1920 by 1080: 7 shelves, all scrollable, 0 unreachable last cards.
+- Item 5 (DONE, clean): `audit.cjs contrast --ids lobby --widths 1920 --height 1080`: clean.
+
+## Set 1910: the lobby read as a player sees it, and a layout gate (written 2026-12-16)
+1. Screenshot read at 1920 by 1080 of the lobby's first screen: write the one thing that most looks off in the notes (or "nothing"); fix it in css/app.css or css/theme.css when the fix is clear and ui-owned. Check: the screenshot is read, the finding is recorded, and `audit.cjs contrast --ids lobby --widths 1920 --height 1080` stays exit 0 after any fix.
+2. Screenshot read at 390 by 844 of the lobby's first screen after the no-script and banner work. Check: the finding is recorded; a fix is ui-owned and re-audited with `audit.cjs --ids lobby --widths 390`.
+3. Empty search state at 1280 by 800: type "zzqx" into the lobby search, screenshot, and read the message. Check: a message names the query and offers a way back; the search clear control is named.
+4. Layout gate: `node tools/ui/audit.cjs --ids lobby --widths 390,1280`. Check: exit 0.
+5. Lobby keyboard path through the filter tablist and the first shelf: `node tools/ui/focus-contrast.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
+- Queue status: set 1910 queued. Start item 1 at the next run.

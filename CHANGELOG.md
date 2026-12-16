@@ -1,3 +1,14 @@
+## Games lane: new game Press Your Win and Press Your Win Boost
+
+Press Your Win and Press Your Win Boost: flip for a win, then take it or press it with a coin or a die; every choice returns exactly 96% (Boost 102%).
+
+## Games lane: new game Next Card and Next Card Boost
+
+Next Card and Next Card Boost: call the next card of a four-rank deck higher, lower or the same after seeing the first; every call at every first card returns exactly 96% (Boost 102%).
+## UI lane: the no-script message has the phone gutter
+
+With JavaScript off, the lobby's "Freeplay needs JavaScript to run." sat flush against the left edge at phone widths. It now has a 16 px gutter and the game font.
+
 ## Games lane: new game Hint Shop and Hint Shop Boost
 
 Hint Shop and Hint Shop Boost: buy a hint (none, odd or even, a pair of faces) about a hidden die, then guess it; every hint and every strategy returns exactly 96% (Boost 102%).
@@ -524,6 +535,18 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 ## UI lane: Dice Duel's Roll button is on screen on a tablet 561 by 844
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Lottery's Draw button is on screen on a 360 by 800 phone
+
+- Lottery is at 85% on a 360 by 800 phone (it was 94%), so the Draw button sits on screen (it was 104 px under). The number tiles are about 37 px on that phone, as before they were 41 px. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Dial Window's Deal button is on screen on a 360 by 800 phone
+
+- Dial Window and Dial Window Boost are at 95% on a 360 by 800 phone, so Deal sits on screen (it was 30 px under). The dial's sectors overlap at their corners on every phone, as before. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Hot Cold and Treasure Dig's buttons are on screen on a 360 by 800 phone
+
+- Hot Cold and Treasure Dig (and their Boost versions) are at 90% on a 360 by 800 phone, so Deal sits on screen (it was 32 px under). Some board tiles are smaller on that phone. Phones at 390 by 844 and up are unchanged.
 
 ## UI lane: Pair Flip and Balloon Pump's buttons are on screen on a 360 by 800 phone
 
@@ -2134,6 +2157,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: the Hollowmoon Ember pack now shows a winged red-orange Ghostfire Phoenix and the Cindervale Ember pack a violet Ashen Phoenix, instead of two more orange crested Lions; both banners match.
 - A twenty-fourth set, **Sailhaven**: 45 creatures of a fishing harbor on a bright morning (SLH-001 to SLH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a peach-and-blue sky with a low sun, a teal sea with sun glints, a headland village of little pastel houses and a wooden quay, where sailboats, bollards, buoys, gulls, barrels, a drying net and a quay lamp fill in as the rarity rises, with sail crowns, manes, trims and marks, a card back ringed with little sailboats, three packs (teal Sprout, coral Ember, periwinkle Prism), sailboat-shaped foil glitter and little sailboats drifting down in the rip. The set rack now holds twenty-four sets; the sheet that the All chip opens shows all of them.
 - A twenty-fifth set, **Millstead**: 45 creatures of a spring Dutch village (MLS-001 to MLS-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a clear blue sky with puffy clouds, a brick windmill with lattice sails, brick stepped-gable houses, tulip rows in red, yellow, pink and white that fan toward the viewer and a canal and brick lane, where a second windmill, tulip buckets, ducks, hot-air balloons and a rainbow fill in as the rarity rises, with tulip crowns, manes, trims and marks, a card back ringed with ten tulips, three packs (Delft-blue Sprout, tulip-red Ember, magenta Prism), tulip-shaped foil glitter and little tulips drifting down in the rip. The set rack now holds twenty-five sets; the sheet that the All chip opens shows all of them.
+- Pack Rip: Millstead's Sprout pack shows a big, wide green Stalklet instead of the small winged Rushlet, and its two Mythic cards wear a clearer tulip crown (the stripes are a paler tint of each tulip, and the gold halo ring now stands wide behind the crown instead of cutting across it).
 - Pack Rip: Sailhaven's three Legend cards and two Mythic cards, and its Ember and Prism packs, now carry big readable sails (a cream, coral and yellow row behind the Legends' heads; a coral sail between two cream ones on the Mythics' crowns) instead of spiky fans.
 - Pack Rip: the Hollowmoon and Cindervale Ember packs show their Phoenix a little bigger, to fill the label like the other two Phoenix packs.
 - Pack Rip: seven pack pictures have a new mascot so that each set's three packs stand apart: the Tidepool Sprout (orange cat) and Ember (blue whale) packs, the Frostveil Sprout (orange), the Cindervale Sprout (teal), the Dawnpetal Sprout (cyan), the Gearwick Ember (a red-orange drake) and the Cloudreach Ember (a gold phoenix); the rack chips and the set banners follow.
