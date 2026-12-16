@@ -9365,7 +9365,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1642 item 3 (Keno at 375 by 667 and 390 by 844: the known limit, with its numbers)
 - Keno's grid is 1320 px tall at 375 by 667 (Play at 1320), a page-length board; the 75% zoom of set 1625 is the only one tried for the short desktop bars and gave 160 to 168 small targets there. At 375 by 667 a zoom to the fold would need about 50%, with cells near 20 px. Decision: a known limit, a scroll; recorded with these numbers.
 
-## Queue for set 1642 (next; written 2026-12-16)
+## Queue for set 1643 (next; written 2026-12-16)
+1. The tap census at 360 by 800 across all routes (tap-size.cjs, background with a wait on its process), to measure the small targets this lane added at that bar in sets 1639 and 1640 (Lottery, Hot Cold, Treasure Dig, Pair Flip, Balloon Pump, Dial Window). Check: the total recorded against the unzoomed baseline measured the same way (git stash); a rule whose cost is above 40 small targets on its family is named for review, not changed.
+2. The tap census at 412 by 915 across all routes (the primary phone bar), background, same wait. Check: the count recorded; the primary bar must stay at 0 small targets for families it did not change (any count is a finding for the next section).
+3. The decided scrolls at 320 by 568 (the dice Roll, the card Deal of 72 routes, Spin and Flip, Keno): a screenshot pair per family at 320 by 568 (scratchpad, not the repo), to check that the Roll and Deal buttons are reachable by a visible scroll and not hidden. Check: the screenshots exist in the scratchpad; one line per family recorded.
+
+## Queue for set 1642 (done; set 1643 next)
 1. (done in set 1642 items 1 and 2: decided scroll, with the numbers recorded above)
 2. (done in set 1642 item 2: decided scroll)
 3. (done in set 1642 item 3: Keno a known limit, numbers recorded)
