@@ -9296,10 +9296,21 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2, tap census at 390 by 844 (5915 targets): 0 under 44 px. Clean.
 - Item 3, landscape check at 844 by 390 and 667 by 375 (938 screens): sideways 0, main action below the viewport 0, dialogs with Close out of reach 0. Clean.
 
-## Queue for set 1634 (next; written 2026-12-16)
+## Set 1634 item 2 (1366 by 1024 overlap sweep, 2026-12-16)
+- 473 routes, 9105 controls: 8 pairs, the same Dial Window and boost corners as at 1024 by 1366. Accepted: the ring of 44 px round sectors on a 250 px dial has square boxes that overlap at the corners (the circles do not touch; no ring of this radius avoids it). Added to KNOWN_OVERLAPS in tools/ui/overlap-check.cjs (set 1635, both tablet bars), so the check now prints them as known: 8 known, 0 findings at 1024 by 1366 and 1366 by 1024.
+
+## Set 1634 item 3 (320 by 568 portrait fold check, 2026-12-16)
+- 472 routes, 101 stages measured: 421 folds (the main action ends below 568 px, for example zigzagboost's Deal at 701 px), and 4 stages with a gap above the stage outside 8 to 24 px. This is the first portrait run at 568 tall: the lane's notes had 568 only as a landscape height. It is a baseline, not a regression: most stages are taller than a 568 px window at this width. Not fixed in this set; the families are queued for set 1635 by the stage type that causes the fold. Decision: the 320 by 568 handset is not a primary bar, so the fix is family by family, each with its own check.
+
+## Queue for set 1635 (next; written 2026-12-16)
+1. 320 by 568 folds by family: group the 421 folds by the game's stage type (a card table, a board, a dial, a reel) and list the families with the most routes first. Check: the grouped list written in these notes with counts; no code change in this item.
+2. The largest 320 by 568 family from item 1: one band rule (340 px and less, 600 px tall and less) that reduces the stage or the dock for that family only. Check: fold-check at 320 by 568 for that family's routes 0; overlap-check at 320 by 640 and 390 by 844 for those routes unchanged.
+3. Vision: a 375 by 667 fold check (the most common small phone in portrait), counted once per family, so the 320 by 568 work can share its fixes. Check: folds recorded.
+
+## Queue for set 1634 (done; items recorded or parked)
 1. (investigated in set 1634: layout identical at 768 and 1024, tool question parked) Dial Window at 1024 by 1366: read tools/ui/overlap-check.cjs for why the corner pair is reported at that size; if the fix is a games-lane file, make the smallest cross-lane change (commit prefix `cross-lane change for the ui lane:`, one line in docs/lanes/cross-lane.md). Check: overlap-check at 1024 by 1366 for dialwindow and dialwindowboost 0; 768 by 1024 and 390 by 844 unchanged.
-2. Vision: an overlap sweep at 1366 by 1024 (an iPad Pro held sideways). Check: overlapping pairs recorded; any new pair fixed or parked.
-3. Vision: a fold check at 320 by 568 (a short phone held upright, the smallest portrait bar the lane has not run). Check: folds recorded; any fold fixed or parked with evidence.
+2. (done in set 1634: 8 Dial Window pairs, accepted as known) Vision: an overlap sweep at 1366 by 1024 (an iPad Pro held sideways). Check: overlapping pairs recorded; any new pair fixed or parked.
+3. (done in set 1634: 421 folds, a baseline; families queued in set 1635) Vision: a fold check at 320 by 568 (a short phone held upright, the smallest portrait bar the lane has not run). Check: folds recorded; any fold fixed or parked with evidence.
 
 ## Queue for set 1633 (done; items recorded or parked)
 1. (done in set 1633: 8 Dial Window pairs, parked) Overlap sweep at 1024 by 1366 (iPad Pro portrait; the fold was 0 in set 1629, the overlaps were not run): `node tools/ui/overlap-check.cjs --width 1024 --height 1366`. Check: overlapping pairs recorded; any new pair fixed or parked with evidence.
