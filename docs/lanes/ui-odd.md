@@ -9077,10 +9077,18 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (360 by 800 fold check on all 450 routes; the route list has grown since set 1586 from 448): folds 5: Lattice Walk and boost (913 px), Lottery (904 px) (both parked in Blocked, set 1589), and Rope Slides and boost (804 px, a new route not in the 448 list).
 - Fix: Rope Slides and boost take the 10 px panel margin of the Bead String and Rope Knots rule (set 1588). Folds 0; overlaps 0; under 44 px 0 at 360 by 800; 390 by 844 folds 0.
 
-## Queue for set 1592 (start item 1 next)
-1. Dice Climb and boost (8 each at 360 by 800): the 41 to 43 px targets, same class as the set 1571 probe. Check: under 44 px 0 on both routes; fold-check 0; overlap-check 0.
-2. Symmetry Grid and boost (7 each) and Switch Grid and boost (5 each): same check.
-3. Gear Train and boost (5 each): same check; then record the census by family in the notes.
+## Queue for set 1593 (start item 1 next)
+1. Lottery (49 small targets at 360 by 800): the 0.94 zoom group, its bet and draw controls. Probe the stack first; the Draw button is parked (Blocked set 1589), so this item covers only the small targets, with fold-check 0. Check: under 44 px down, fold-check 0.
+2. Bingo (25 at 360 by 800): the same probe. Check: under 44 px 0; fold-check 0.
+3. Pick Rank and boost (16 each): the 41 px trade-off of set 1524. Check: decision written in the notes; or 44 px with fold-check 0.
+
+## Set 1592 (2026-12-16)
+- Item 1 (Dice Climb and boost, 5 each; Switch Grid, Gear Train, Symmetry Grid and boosts): bet tools and risk buttons at 47 px CSS on the 360 band (Symmetry Grid at 49 px, because its zoom is 0.9); Dice Climb's cash-out buttons at 47 px; Symmetry Grid's header back link and Paytable link at 49 px. Eight routes at 360 by 800: folds 0 (before the Symmetry tune, 0 too), overlaps 0 (148 controls), under 44 px down from 24 to 0 (106 targets). 390 by 844 folds 0.
+
+## Queue for set 1593 (item 2 next)
+1. (done in set 1592: under 44 px 0 on Dice Climb and boost.)
+2. (done in set 1592: Symmetry Grid and Switch Grid at 0.)
+3. (done in set 1592: Gear Train at 0.)
 
 ## Set 1591 (2026-12-16)
 - Item 2 (full 360 by 800 tap census, all routes, after set 1590): under 44 px 289 of 5798 targets, across 45 routes. The worst: Lottery 49, Bingo 25, Pick Rank and boost 16 each, Dice Climb and boost 8 each, Symmetry Grid and boost 7 each, Switch Grid and boost 5 each, Gear Train and boost 5 each. The 41 px Pick Rank targets are the UI-O1352-1 trade-off (Blocked, set 1524).
