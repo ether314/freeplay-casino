@@ -17398,3 +17398,11 @@ QUEUE 235 (open, each with its check; written 2026-12-16):
 1. Vision: the `--blocks` verdict names the gate's total time next to the block count, so a session compares runs by one figure. Check: the verdict line carries the TOTAL and the gate exits 0.
 2. Vision: write the verdict to the file's first line too, so `head -1` reads the result without reading the table. Check: the first line of the file is the verdict.
 3. Vision: the lobby-cover-boxes probe's `RESULT` line names the count of covers per family at each width in one line, so a reader can compare widths by eye. Check: the lines print and the gate exits 0.
+RESULT queue 235 (1), 2026-12-16, DONE: the `--blocks` verdict carries the total: `VERDICT 27 blocks, 0 not at exit 0, TOTAL 688.9 s; slowest: reel-bands 127.9 s, ...` (blocks6, exit 0).
+RESULT queue 235 (2), 2026-12-16, DONE: the verdict is the file's first line; the verdict lines follow, then the table (blocks6).
+RESULT queue 235 (3), 2026-12-16, DONE, no change needed: each width already prints its own per-family line (320, 390 at 2x and 3x, 1280 at 3x, 1920 at 2x and 3x, and the 1280 desktop floor at 2x), so a combined line would repeat them.
+A gate failure on the way: `board-panels` found `.pfl-board` (another lane's new board on main); the list was regenerated and logged in cross-lane.md (commit with prefix, queue 235).
+QUEUE 236 (open, each with its check; written 2026-12-16):
+1. Vision: `--blocks` writes its verdict into the timing file's first line only when the gate runs on a clean tree; a dirty tree gets a note on the verdict line. Check: the verdict line names the tree state, and the gate exits 0.
+2. Vision: the table's `RESULT` text is cut at 150 characters; the cut is noted in the table header, so a reader knows a line was shortened. Check: the table header says so and the gate exits 0.
+3. Vision: `board-panels` is the gate's most frequent failure in this lane's log (queue 224 to 235: five cross-lane fixes); add a count of those fixes to the notes so a later session sees the trend. Check: the count is recorded.
