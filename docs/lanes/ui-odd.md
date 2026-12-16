@@ -9026,10 +9026,14 @@ The queue has no unblocked item. Five new items, each with its check:
 
 - Item 2 (Cycle Count and boost, probe at 568 by 320): measured at the committed panel zoom 0.95 (scratch `ccgrid.cjs`): panel 112 to 241 px, Deal 199 to 241 px, risk row 260 to 304 px (fold 320, so 16 px of headroom). At panel zoom 1, Deal grows and the Wild (and Calm) risk button overlaps Deal by 46 by 24 px (overlap-check 4 pairs, folds 0, taps 0). Moving the risk row down 24 px to clear Deal would put its bottom at 328 px, 8 px past the fold. Reverted to 0.95. Unblock: shrink the dice-message (72 px tall in grid row 3, column 1), then move the risk row down. Second try in this block; parked.
 
-## Queue for set 1566 (start item 1 next)
-1. Cycle Count and boost at 568 by 320 (unblocks Blocked set 1565): shrink the `.dice-message` in grid row 3 (css/app.css, the 330 px band), then move `.cc-risk` down 24 px and set the panel to zoom 1. Check: overlap-check 0, fold-check 0, tap-size under 44 px 0 on both routes.
+## Queue for set 1566 (items 2 and 3 next)
+1. (probed in set 1566: the risk row cannot clear Deal and stay under the fold in this stage; closed until the stage changes, see Blocked.)
 2. Census at 412 by 915 on the set 1558 routes (50): tap-size and fold-check recorded against 0 under 44 px at 390 by 844. Check: counts recorded; no fold added.
 3. Census at 1024 by 600 (tablet landscape) on the set 1558 routes: fold-check and tap-size recorded. Check: counts recorded; the bars for tablets are 1024 by 600 and 1024 by 768 in CLAUDE.md terms.
+
+## Set 1566 (2026-12-16)
+- Item 1 (Cycle Count, unblock probe): at panel zoom 1 the panel is 172 px tall (112 to 284), so grid row 3 starts at 286 px. Smaller dice message (12 px font, 2 px padding, 33 px tall) and the risk row pushed down 26 px cleared the overlap (overlap-check 0, folds 0, taps under 44 px 0). But the risk row then ends at 330 px, 10 px past the 320 px fold: fold-check does not measure it, and landscape-check did not list it either. Reverted. The row cannot fit below Deal in this stage at zoom 1; the fix needs the risk row inside the panel or beside the board, a stage change. Recorded as the second try in Blocked (set 1565).
+- Items 2 and 3 (412 by 915 census, 1024 by 600 census): next.
 
 ## Queue for set 1565 (start item 1 next)
 1. Hilo and Hilo Boost at 568 by 320 (parked in set 1564): probe the call-button stack (`.hl-calls`) and the bet bar at zoom 1 for a layout change that brings Deal above the 320 px fold without overlaps. Check: fold-check 0, overlap-check 0, tap-size under 44 px 0 on both routes.
