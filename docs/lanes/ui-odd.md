@@ -9321,7 +9321,9 @@ The queue has no unblocked item. Five new items, each with its check:
 1. Card Run at 320 by 568 (618 px, the smallest remaining Deal fold): probe the stage and dock positions as for Blackjack (set 1636), one band rule for Card Run alone. Check: fold-check 320 by 568 on cardrun 0 folds; overlap-check 320 by 568 and 390 by 844 on cardrun unchanged.
 2. Let It Ride at 320 by 568 (635 px): the same method, one family alone. Check: as item 1, on letitride.
 3. (done in set 1637 item 3: a 0.9 zoom, folds 249 to 146) Deal tables at 375 by 667: the remaining 146 folds are the deeper ones; group them by family.
-4. A 0.85 zoom at 375 by 667 for the remaining folds, measured against the overlap baseline of 72 pairs (the 0.9 trial gave 60). Check: fold count below 146 and overlap pairs not above 60.
+4. (done in set 1637 item 4: 0.85 gives 32 folds and 54 pairs) A 0.85 zoom at 375 by 667.
+5. (done in set 1637 item 5: grouped above) The 32 folds at 375 by 667.
+6. The seven sins cabinets (SPIN at 699 px, 8 routes): one band rule for that family alone, measured with fold-check at 375 by 667 and overlap-check at 375 by 667 against the 54 pairs. Check: 0 folds on those 8 routes; overlaps not above 54.
 
 ## Queue for set 1635 (done; items 1 and 2 recorded in sets 1636 and 1637)
 1. (done in set 1635: counts by action recorded; Deal is 244 across about 120 tables) 320 by 568 folds by family: group the 421 folds by the game's stage type (a card table, a board, a dial, a reel) and list the families with the most routes first. Check: the grouped list written in these notes with counts; no code change in this item.
