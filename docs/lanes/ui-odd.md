@@ -9057,10 +9057,14 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (landscape-check at 568 by 320 and 667 by 375, set 1558 routes): exit 0, no SIDEWAYS or BELOW lines.
 - Item 2 (1024 by 768 landscape tablet, set 1558 routes): folds 0, under 44 px 0 (630 targets), overlaps 0 (882 controls).
 
-## Queue for set 1582 (start item 1 next)
-1. Vision: check the 1280 by 720 desktop census after set 1578 on the lobby route (the `lobby` id) for small targets; record the count. Check: count recorded; the lobby's own controls are measured.
+## Set 1582 (2026-12-16)
+- Item 1 (lobby tap check at 1280 by 720): under 44 px 0 (208 targets, 1 search clear checked).
+- Item 3 (lobby overlap check at 412 by 915): overlapping pairs 0 (591 controls).
+
+## Queue for set 1583 (item 2 next)
+1. (done in set 1582: 0 under 44 px on the lobby at 1280 by 720.)
 2. Vision: the 390 by 844 phone fold census after every set since 1560 (the rules are landscape, 360 and desktop only): record one line. Check: folds 0 and under 44 px 0 on the 50 routes.
-3. Vision: the 412 by 915 bar on the lobby (`lobby` id) at 412 by 915 overlap-check. Check: overlapping pairs 0.
+3. (done in set 1582: 0 overlapping pairs on the lobby at 412 by 915.)
 
 ## Rule bands added in sets 1560 to 1578 (2026-12-16)
 Use this list to find the rules; each band is at the end of `css/app.css` unless noted.
