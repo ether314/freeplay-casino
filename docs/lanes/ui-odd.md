@@ -9142,7 +9142,15 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1610 (2026-12-16)
 - Item 1 (arcade back link, `a.mg-back`): 44 px tall with a -4 px margin from 1024 by 600 (UI-1610 comment, css/app.css). Result at 1280 by 720: the back link is off the under-44 list (was 1 at 85 by 36); folds 0 and overlaps 0 on arcade, crash and whack at 1280 by 720 and 1024 by 600. The rest of the arcade's small targets at 1280 by 720: crash auto buttons (item 3), 2 buttons at 40 px and 3 links at 18 to 22 px on arcade (not a back link; left for a later set).
 
-## Queue for set 1610 (items 1 and 2 done or parked; start item 3 next)
+## Set 1610 (item 3, 2026-12-16)
+- Item 3 (crash auto buttons): the 561 to 1100 px rule (44 px) did not reach 1280 wide, so the buttons were 34 px drawn. A desktop rule for widths over 1100 px (UI-1610 comment, css/app.css) takes them to about 40 px drawn: the crash cabinet is zoomed, so 44 CSS px shows as 40. Folds 0 and overlaps 0 at 1280 by 720 and 1024 by 600. Crash and boost keep 18 targets under 44 px on screen (the 40 px auto buttons, 40 px bet buttons and the back link); the zoom of the crash cabinet is the cause, a layout choice left for a later set. The pm buttons (item 3's other half) are 33 px on the slot-style cabinets, the same zoom issue as the steppers, and are not changed.
+
+## Queue for set 1611 (start item 1 next)
+1. Vision: the crash cabinet's zoom at 1280 by 720 (the cause of the 40 px auto buttons and 40 px bet buttons): measure the cabinet at zoom 1 and 0.9 for folds, overlaps and targets; keep the zoom that gives the most 44 px targets with 0 folds and 0 overlaps. Check: fold-check, overlap-check and tap-size at 1280 by 720 and 1024 by 600 on crash and crashboost.
+2. Vision: the pm buttons (`button.pm-btn`, 26 to 33 px tall, about 27 targets at 1280 by 720) on the slot-style cabinets: the same zoom question as the steppers. Check: tap-size counts at both bars, 0 folds, 0 overlaps.
+3. Vision: the arcade's three links (`a.`, 18 to 22 px tall) and two 40 px buttons at 1280 by 720. Check: tap-size on the arcade route at both bars.
+
+
 1. (done in set 1610) Vision: the arcade back link (`a.mg-back`, 87 by 36 px, 9 targets at 1280 by 720) and the header back links (`a.back`, 7 targets at 54 by 35 px): give them the negative-margin 44 px pattern from 600 px tall, if the arcade's own header allows it. Check: tap-size at 1280 by 720 on the arcade routes and the back-link routes; fold-check and overlap-check at 1280 by 720 and 1024 by 600 unchanged.
 2. (tried and parked in set 1610, see Blocked) Vision: the +/- step buttons (`button.step`, 22 to 24 px, 26 targets at 1280 by 720 and 28 at 1024 by 768) in the games that use them. Find the owning stages first (the `grep` of `button.step` in js/games and css), then decide per family. Check: tap-size counts at both bars; no new fold or overlap.
 3. Vision: the crash auto buttons (`button.crash-auto`, 52 by 34 px, 8 targets) and the pm buttons (`button.pm-btn`, 33 px tall, 16 targets at 1280 by 720). Check: tap-size counts; no new fold at 1280 by 720, 844 by 390 and 390 by 844.
