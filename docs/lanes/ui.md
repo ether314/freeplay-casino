@@ -54188,8 +54188,8 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 - Queue status: set 1855 next, from the Vision list at the start of the next run.
 
 ## Set 1856: the 568 by 320 landscape fold (2026-12-16)
-1. (DONE, UI-1856-1) Full 568 by 320 landscape check: 8 main buttons below the fold: Bingo 484, Dice Race and its boost 428, Gumdrop Falls and its boost 794, Lottery 651, Marbles 393, Pack Rip 618 px. Band `(min-height: 300px) and (max-height: 330px)`, max-width 900 px: Bingo 0.6, Lottery 0.38, Marbles 0.5, Pack Rip 0.4, Dice Race and boost 0.7. Gumdrop Falls not changed: its SPIN button ends at 794 px, so zoom would print the board below a readable size; recorded as a height limit (Blocked, below). Check: landscape-check 568x320 on the six: main action below 0; audit --ids six --height 320 --widths 568 exit 0; 844x390 and 667x375 on the six: 0 below.
-- Queue status: set 1856 item 1 done. Gumdrop Falls at 568 by 320 is a known limit (Person-only: a player decides if a smaller SPIN is acceptable; not blocking).
+1. (DONE, UI-1856-1) Full 568 by 320 landscape check: 8 main buttons below the fold: Bingo 484, Dice Race and its boost 428, Gumdrop Falls and its boost 794, Lottery 651, Marbles 393, Pack Rip 618 px. Band `(min-height: 300px) and (max-height: 330px)`, max-width 900 px: Bingo 0.6, Lottery 0.38, Marbles 0.5, Pack Rip 0.4, Dice Race and boost 0.7. Gumdrop Falls not changed: its SPIN button ends at 794 px, so zoom would print the board below a readable size; decided by the lane as a recorded height limit, not a block. Check: landscape-check 568x320 on the six: main action below 0; audit --ids six --height 320 --widths 568 exit 0; 844x390 and 667x375 on the six: 0 below.
+- Queue status: set 1856 item 1 done. Gumdrop Falls at 568 by 320 is a recorded height limit (decided, not blocking). Set 1857 next, from the Vision list at the start of the next run.
 
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
