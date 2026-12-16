@@ -9184,8 +9184,11 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1617 item 3 (Baccarat at 561 by 844, 2026-12-16)
 - Deal was 892 px against 844. Fix (UI-1617 comment, css/app.css): the Baccarat screens are zoomed 0.9 in the 480 to 600 px, 800 to 900 px band, with the bet tools and back link at 49 CSS px (they draw at 44). Result: folds 0 and overlaps 0 on 2 routes; under 44 px 0 of 26 targets. 412 by 915 folds 0 (unchanged).
 
-## Queue for set 1618 (start item 1 next)
-1. Vision: Mines and Mines Boost at 561 by 844 (Start 880 px against 844): the same 480 to 600 px, 800 to 900 px band and the 0.9 zoom that fixed Baccarat in set 1617. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size on mines and minesboost at 561 by 844 (count recorded).
+## Set 1618 item 1 (Mines at 561 by 844, 2026-12-16)
+- Start was 880 px against 844. Fix (UI-1618 comment, css/app.css): Mines and boost zoomed 0.9 in the 480 to 600 px, 800 to 900 px band; the back link, the mine-count buttons and the bet tools at 49 CSS px. Result: folds 0 and overlaps 0 on 2 routes; under 44 px 4 of 26 (0 before the zoom; the zoom alone gave 14, the 49 px tools brought 10 back).
+
+## Queue for set 1618 (item 1 done; start item 2 next)
+1. (done in set 1618) Vision: Mines and Mines Boost at 561 by 844 (Start 880 px against 844): the same 480 to 600 px, 800 to 900 px band and the 0.9 zoom that fixed Baccarat in set 1617. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size on mines and minesboost at 561 by 844 (count recorded).
 2. Vision: Marbles at 561 by 844 (Start race 894 px): the marbles stage is zoomed 0.8 on desktop (set 1613); test a 0.9 zoom in the same band as item 1 for marbles alone. Check: fold-check, overlap-check and tap-size at 561 by 844 and 1024 by 768 (unchanged).
 3. Vision: the falling-ball and drop games at 561 by 844 (Pachinko 849, Gem Breaker 873, Gem Stack 896, Coin Pusher 873, Wheel 893): test a shared 0.9 zoom in the band for those five routes together, then split any that still fold. Check: fold-check at 561 by 844 and 412 by 915 (no new fold).
 
