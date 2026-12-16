@@ -9154,8 +9154,11 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1612 (2026-12-16)
 - Item 1 (arcade text links at 1280 by 720): the three inline links (next game, achievements count, level) were 18 to 22 px tall above 1100 px wide (the 900 to 1100 px rule of app.css does not reach them). A desktop rule (UI-1612 comment, css/app.css) gives them 44 px with a -4 px margin. A -10 px margin overlapped the next-game link by 4 px; -4 px does not. Result at 1280 by 720 and 1024 by 600: targets under 44 px 0 of 21, overlaps 0, folds 0.
 
-## Queue for set 1613 (start item 1 next)
-1. Vision: a regression census after the set 1607 to 1612 desktop rules, at the phone bars: full list at 390 by 844 (fold-check and tap-size) and 412 by 915 (fold-check). Check: folds 0; any new under-44 route named; counts recorded in this file.
+## Set 1613 (2026-12-16)
+- Item 1 (phone-bar regression census after sets 1607 to 1612, 456 routes): 390 by 844 folds 0 (455 action buttons), under 44 px 0 of 5866 targets; 412 by 915 folds 0 (456 action buttons). The desktop rules do not reach the phone bars.
+
+## Queue for set 1613 (item 1 done; start item 2 next)
+1. (done in set 1613) Vision: a regression census after the set 1607 to 1612 desktop rules, at the phone bars: full list at 390 by 844 (fold-check and tap-size) and 412 by 915 (fold-check). Check: folds 0; any new under-44 route named; counts recorded in this file.
 2. Vision: the Roulette bet rows at 1280 by 720 (22 overlapping pairs: Undo and Clear over Spin). Measure the stage's bet row against Spin at this bar; a height change for the row only, with overlap-check at 1280 by 720 and 1024 by 600 on roulette and rouletteboost. Check: overlaps 0 at both bars; folds 0.
 3. Vision: the slot-style cabinets' zoom at 1280 by 720 (app.css around line 1207, zoom 0.65 on the pm buttons): test 0.8 on slots, slotsboost, gem3d and vaultrush for folds and overlaps. Check: folds 0 and overlaps 0 at both desktop bars; under-44 count recorded before and after.
 4. Vision: the 844 by 390 landscape bar full-list tap census after the set 1607 to 1612 rules (the bet tools now have a -10 px margin from 600 px tall). Check: landscape-check exit clean and the under-44 count compared with set 1604.
