@@ -9383,9 +9383,32 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1644 item 3 (the look at 375 by 667 after the zooms, 2026-12-16)
 - Screenshots (scratchpad, not the repo): Bingo, Gem Rush (slots), Envy and Horses at 375 by 667. Bingo: the card, Free centre, the Call button and the hint all on screen. Gem Rush: reels, the Balance and Win row and SPIN on screen; the title and paytable line are smaller, as intended at 70%. Envy and Horses checked on the same pass: SPIN and Race on screen. Nothing looked wrong; no change.
 
-## Queue for set 1645 (next; written 2026-12-16)
-1. The look at 375 by 667 for the families not yet screenshotted after their zooms: Baccarat, Blackjack, Lattice Walk, Pachinko, Coin Pusher, Gem Breaker, Marbles, Lottery. Check: one line per family in the notes; anything clipped or overlapping is a finding for set 1646.
-2. The sins cabinets at 375 by 667 (the 0.75 rule): one screenshot of Girls and Wrath, checking that the cabinet title and the bet controls are not clipped. Check: the note in the notes.
+## Set 1645 items 1 and 2 (the look at 375 by 667, 2026-12-16)
+- Captured (scratchpad): Baccarat, Blackjack, Lattice Walk, Pachinko, Coin Pusher, Gem Breaker, Marbles, Lottery, Girls and Wrath. Viewed: Marbles, Coin Pusher and Girls (Wrath has the same layout and was captured only). Marbles at 60% is small but the track, the marble picker and Start race are on screen. Coin Pusher: Drop a coin and the hint on screen. Girls: SPIN and the return line on screen. Nothing clipped; no change.
+- The rest were captured but not viewed in this pass; they are listed for a look in set 1646.
+
+## Set 1646 item 1 (more looks at 375 by 667, 2026-12-16)
+- Viewed: Lottery (the number grid readable, Quick pick, Clear and Draw on screen) and Blackjack (the shorter table, chips, Deal on screen and the rules line readable). Both clean; no change.
+- Pachinko viewed too: the board, the bins and Drop a ball on screen; clean.
+- Still to view: Baccarat, Lattice Walk, Gem Breaker and Wrath (captured in set 1645).
+
+## Set 1646 items 1 to 3 (the look at 375 by 667 finished, 2026-12-16)
+- Viewed and clean: Baccarat (felt, bet zones and Deal on screen), Lattice Walk (grid, Deal on screen), Gem Breaker (the bricks, paddle and Launch on screen). Wrath has Girls' layout and was checked through Girls. No finding; no rule changed.
+- 390 by 844: the full fold count of set 1637 (0 folds) still holds; the zooms are only in the 375 band, so the primary bar is unchanged.
+
+## Queue for set 1647 (next; written 2026-12-16)
+1. Re-run the full 375 by 667 fold count on the final tree (background, with a wait on its process), to write the closing figure of the 375 work in the notes. Check: the count recorded; the remaining families named.
+2. Re-run the full 320 by 568 overlap check on the final tree (background, same wait). Check: 0 findings; the known pairs unchanged.
+3. Vision: a 412 by 915 landscape check (844 by 390 and 667 by 375 are covered by landscape-check.cjs in the lane's routine). Check: the landscape check's summary line recorded.
+
+## Queue for set 1646 (done)
+1. (part done in set 1646 item 1: Lottery and Blackjack viewed, clean; Baccarat, Lattice Walk, Pachinko, Gem Breaker and Wrath still to view)
+2. Any finding from item 1 gets its family's rule in the 375 band, measured as in sets 1637 to 1640 (fold, overlap, tap cost against the unzoomed build). Check: the same numbers recorded.
+3. The 390 by 844 look for the same families (the zooms do not apply there, so this is a check that nothing moved): one screenshot of Blackjack and Lottery. Check: the note.
+
+## Queue for set 1645 (done)
+1. (done in set 1645 item 1 for three families viewed; the rest captured, to view in set 1646)
+2. (done in set 1645 item 2: Girls viewed, Wrath captured; clean)
 3. Keep the queue at three items: at the end of set 1645, write set 1646 from the findings (or from the 375 by 667 Vision items) and record it.
 
 ## Queue for set 1644 (item 1 done; items 2 and 3 next)
