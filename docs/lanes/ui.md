@@ -54723,3 +54723,11 @@ The Plinko plate result (set 1896) shows the contrast checker can report a failu
 - Item 5 (DONE, clean): `audit.cjs contrast --ids lobby --widths 390 --height 844`: clean.
 - Queue status: set 1899 items 1, 2, 4 and 5 done; item 3 open (needs the filter option). Next: set 1900, written at the next run.
 - Item 3 (DONE, clean, with a limit): both checks now take `--filter NAME`. `overlap-check.cjs --filter` measured the same 617 controls with and without the filter: that tool counts the page's controls (chips, search, footer), not the shelf tiles, so the filter does not change its set. The tile-level result is the one that counts: `tile-parts.cjs --seed-best --filter "Player-favored" --width 320 --height 568`: 223 tiles, 0 overlapping, 0 outside. Also `--filter Slots --width 390`: 21 tiles, clean. Best-score pills are 0 under those filters (none of the seeded arcade games is in them), so the pill cases were not covered by this run.
+
+## Set 1900: the filtered and seeded states, measured (written 2026-12-16)
+1. Best-score pills under the Table-games filter at 320 px (seed bests): `tile-parts.cjs --seed-best --filter "Table" --width 320 --height 568`. Check: exit 0. (The seeded arcade games are in other filters, so this checks the pill cases under a filter that has none.)
+2. The pick pill under the Slots filter at 390 px: `tile-parts.cjs --seed-best --filter "Slots" --width 390 --height 844` (set 1899 ran it: 21 tiles, but the pick pill is not in that set; check where it is). Check: exit 0 and the pick tile is named in the notes if present.
+3. Lobby tile parts with Free play at 1280 px: `tile-parts.cjs --seed-best --filter "Free" --width 1280 --height 800`. Check: exit 0.
+4. Filter chip contrast at 320 px: `audit.cjs contrast --ids lobby --widths 320 --height 568` (the default state; the chips' active and inactive text). Check: exit 0.
+5. Filter chips' focus ring at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids lobby` (set 1891 covered the search; the chips are not yet measured). Check: exit 0.
+- Queue status: set 1900 queued. Start item 1 at the next run.
