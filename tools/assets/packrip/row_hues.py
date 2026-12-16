@@ -22,7 +22,6 @@ TIERS = ("sprout", "ember", "prism")
 # (set, tier a, tier b): the reason the pair stays
 KNOWN = {
     ("frostveil", "ember", "prism"): "every Legend (195, 160, 200) and Mythic (205, 170) of this ice set is blue or cyan, so the pair cannot be separated by the choice of mascot; the Sprout (orange) breaks the row instead",
-    ("cindervale", "ember", "prism"): "tried the Hart (270, violet) in round 68: it blends into the violet Prism backdrop, while the red Queen with star eyes stands out; the orange Lion (Ember) and the Queen read apart in the packs",
     ("sandmere", "ember", "prism"): "tried the Hart (350, red) in round 68: it blends into the magenta sunset of the Prism backdrop, the gold Queen (50) is the only mascot that pops there; the orange Drake (24) is the Ember",
     ("papermere", "ember", "prism"): "a yellow Lion (48) and an orange Queen (20) on pale paper; the Hart (225, blue) would repeat the blue Sprout, and the Mythic halo and finish set the Queen apart",
 }

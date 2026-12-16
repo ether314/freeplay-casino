@@ -54352,3 +54352,21 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 4. Small text on the game screens at 320 px: `small-text.cjs --below 11 --width 320 --height 568 --ids dice,keno,slots`. Check: 0 elements, or a recorded decision per class.
 5. Tap-target size on the lobby at 320 px: `tap-size.cjs --width 320 --height 568 --ids lobby`. Check: 0 under 44 px, or a recorded decision.
 - Queue status: set 1877 queued. Start item 1 at the next run.
+
+### Set 1877 results (2026-12-16)
+- Item 1 (DONE, clean): `focus-contrast.cjs --width 390 --height 844 --ids dice,keno,slots`: 0 of 125 under 3:1.
+- Item 2 (DONE, clean): `landscape-check.cjs --viewports 667x375` on the twelve screens: 0 sideways, 0 main action below, 14 dialogs with Close in reach.
+- Item 3 (FIXED, UI-1877-1): `audit.cjs contrast --ids dice,keno,slots --widths 320 --height 568` failed on one line: slots@320 "TOTAL BET" label, 4.15:1 (rgb 241,236,252 on 105,87,92). Fix: `css/app.css` `@media (max-width: 560px) { body .game:is(.slots, .slotsboost) .hud-cell.bet > .label { color: #fff; } }`, the same kind of fix as UI-1851-1 for Gem Rush HD. The first attempt (only up to 360 px) left slots@390 at 4.29:1; widened to 560 px. Re-check `contrast --ids slots,slotsboost --widths 320,390,560 --height 568`: clean (6 screens). Computed colour: white at 320 and 390 px, unchanged at 1280 px. A `style-diff` compare of the slots screens reported no differing element; that does not match the colour probe, and I did not resolve why. The probe and the contrast audit are the evidence for this change.
+- Item 4 (DONE, clean): `small-text.cjs --below 11 --width 320 --height 568 --ids dice,keno,slots`: 0 elements.
+- Item 5: next, `tap-size.cjs --width 320 --height 568 --ids lobby` (start at the next run).
+- Item 5 (DONE, clean): `tap-size.cjs --width 320 --height 568 --ids lobby`: 144 pointer targets, 1 search clear button, 0 under 44 px.
+- Queue status: set 1877 complete (item 3 fixed as UI-1877-1). Next: set 1878, five new Vision items, written at the next run.
+
+## Set 1878: wider contrast sweep (written 2026-12-16)
+The slots fix (UI-1877-1) was a label on a mid-tone plate that one width passed and another failed. Other game screens may have the same problem at other widths.
+1. Full contrast at phone width: `audit.cjs contrast --widths 320 --height 568` (about four minutes, run in the background with a PID wait). Check: exit 0. Fix each failing line in its own file, scoped to the width band it fails in, and re-check.
+2. Full contrast at 390×844: `audit.cjs contrast --widths 390 --height 844`. Check: exit 0, same method.
+3. Contrast at desktop 1280×800: `audit.cjs contrast --widths 1280 --height 800`. Check: exit 0.
+4. Keyboard focus at 390 px: `audit.cjs keyboard --report FILE` at 390 (the tool runs at 1280 by default; check whether it takes a width). Check: no visible control Tab skips, and no focus with no outline.
+5. Contrast of the lobby hero at 360×640: `audit.cjs contrast --ids lobby --widths 360 --height 640`. Check: exit 0.
+- Queue status: set 1878 queued. Start item 1 at the next run.

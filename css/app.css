@@ -3238,3 +3238,6 @@ body .game:is(.mines, .minesboost) .mn-readout .dice-stat strong { line-height: 
 /* UI-1866-2: the Plinko band rules (sets 1680 and 1681) target .pl-screen, which the board no longer uses (it is .plk-board now), so they never applied: the board stood 280 px tall at 320 by 568 and the Bet button ended at 712 px. Band for phones up to 700 px tall: the board at 180 px wide. */
 @media (max-width: 560px) and (max-height: 700px) { body .game.plinko .plk-board { width: min(180px, 100%); margin: 0 auto; } }
 @media (max-width: 360px) and (max-height: 600px) { body .game.plinko .plk-board { width: min(140px, 100%); } body .game.plinko .plk-panel { padding: 10px; gap: 8px; } body .game.plinko .plk-pair { gap: 8px; } body .game.plinko .plk-go { min-height: 44px !important; height: 44px !important; } }
+
+/* UI-1877-1: the slots and slotsboost TOTAL BET label sits on a mid-tone plate; at 320 px it measured 4.15:1 (needs 4.5:1). White passes on it, as UI-1851-1 found for Gem Rush HD. Scoped to phone widths up to 560 px: the plate colour changes between 320 px and 390 px, and both fail. */
+@media (max-width: 560px) { body .game:is(.slots, .slotsboost) .hud-cell.bet > .label { color: #fff; } }
