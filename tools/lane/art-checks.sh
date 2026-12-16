@@ -31,8 +31,11 @@ if [ "${1:-}" = "--blocks" ]; then
   art_dirty=$(git status --porcelain | wc -l)
   if [ "$art_dirty" -ne 0 ]; then echo "--blocks refuses a dirty tree ($art_dirty changed paths): commit or stash first, so the verdict describes committed code (queue 239 (1))"; exit 2; fi
   art_boards=$(python3 tools/assets/board-panels.py --check 2>/dev/null | grep '^RESULT board-panels' | tail -1 | sed 's/^RESULT board-panels: //' | cut -c1-120)
-  bash "$0" --quick 2>&1 | ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" python3 -u -c "
-import os, re, sys, time
+  # queue 251 (1): --blocks [FILE] [--json]; the verdict is one JSON object with --json (ART_JSON)
+  art_file=/dev/null; art_json=""
+  for a in "${@:2}"; do if [ "$a" = "--json" ]; then art_json=1; else art_file="$a"; fi; done
+  bash "$0" --quick 2>&1 | ART_JSON="$art_json" ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" python3 -u -c "
+import json, os, re, sys, time
 t = prev = time.time()
 rows = []
 verdicts = []
@@ -59,16 +62,20 @@ slow = sorted(rows, reverse=True)[:3]
 boards = os.environ.get('ART_BOARDS', '') or 'board list not read'
 # queue 243 (3): the verdict says whether the owner-less refusal still holds (the selftest-owner-less line of the gate)
 st = [v for v in verdicts if v.startswith('selftest-owner-less')]
-boards += ', selftest ' + ('ok' if st and re.search(r'\\bexit 0\\b', st[0]) else ('FAILED' if st else 'not run'))
+st_state = 'ok' if st and re.search(r'\\bexit 0\\b', st[0]) else ('FAILED' if st else 'not run')
+boards += ', selftest ' + st_state
 tree ='clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
-print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s (%s)' % (n, g, owner_of(n)) for g, n in slow)), flush=True)
+if os.environ.get('ART_JSON'):
+    print(json.dumps({'blocks': len(verdicts), 'not_at_exit_0': len(bad), 'total_s': round(total, 1), 'tree': tree, 'boards': os.environ.get('ART_BOARDS', '') or 'board list not read', 'selftest': st_state, 'slowest': [n for g, n in slow]}, sort_keys=True), flush=True)
+else:
+    print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s (%s)' % (n, g, owner_of(n)) for g, n in slow)), flush=True)
 print('VERDICT LINES', flush=True)
 for v in verdicts:
     print(v, flush=True)
 print('TABLE (time since the previous line, then the line; [cut at 150] marks a shortened line)', flush=True)
 for row in table:
     print(row, flush=True)
-" | tee "${2:-/dev/null}"
+" | tee "$art_file"
   exit "${PIPESTATUS[0]}"
 fi
 cd "$(git rev-parse --show-toplevel)" || exit 2
