@@ -9168,7 +9168,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1613 item 5 (header back links at 1024 by 768)
 - The three back links at 35 to 37 px were on marbles (zoom 0.8 in its stage), not a rule miss: the 44 px rule is applied (computed 44 px) and the zoom draws it at 35. A 55 px rule for marbles' back link at 1024 by 600 and up (UI-1613 comment, css/app.css): drawn at 44; folds 0 and overlaps 0 at 1024 by 768, 1280 by 720 and 1024 by 600; marbles' under-44 count 6 to 5 at 1024 by 768. Other zoomed routes' back links were not checked in this set.
 
-## Queue for set 1613 (items 1, 2, 4 and 5 done; item 3 parked; set 1614 next)
+## Queue for set 1614 (start item 1 next)
+1. Vision: the chips at 844 by 390 (512 at 33 px and 192 at 35 px, the biggest share of the landscape tap count): read each chip's cumulative zoom with a probe (as in set 1613 item 5), then give the chips a zoom-aware CSS size on the landscape band only where the folds and overlaps stay 0. Check: tap-size at 844 by 390 on the 20 routes with the most chips; fold-check and overlap-check at 844 by 390 unchanged.
+2. Vision: the zoomed header back links at 1024 by 768 on every route (the marbles fix of set 1613 covers one route): a probe lists each a.back whose cumulative zoom is under 1, then a zoom-aware min-height for those routes. Check: tap-size at 1024 by 768 and 1280 by 720 with a.back absent from the under-44 list; folds 0.
+3. Vision: the pick rank family's targets at 844 by 390 (pickrank and boost, 21 each): the pick buttons' zoom and size; keep only if folds 0 and overlaps 0. Check: tap-size on pickrank and pickrankboost at 844 by 390 and 667 by 375.
+
+## Queue for set 1613 (items 1, 2, 4 and 5 done; item 3 parked)
 1. (done in set 1613) Vision: a regression census after the set 1607 to 1612 desktop rules, at the phone bars: full list at 390 by 844 (fold-check and tap-size) and 412 by 915 (fold-check). Check: folds 0; any new under-44 route named; counts recorded in this file.
 2. (done in set 1613) Vision: the Roulette bet rows at 1280 by 720 (22 overlapping pairs: Undo and Clear over Spin). Measure the stage's bet row against Spin at this bar; a height change for the row only, with overlap-check at 1280 by 720 and 1024 by 600 on roulette and rouletteboost. Check: overlaps 0 at both bars; folds 0.
 3. (tried and parked in set 1613, see Blocked) Vision: the slot-style cabinets' zoom at 1280 by 720 (app.css around line 1207, zoom 0.65 on the pm buttons): test 0.8 on slots, slotsboost, gem3d and vaultrush for folds and overlaps. Check: folds 0 and overlaps 0 at both desktop bars; under-44 count recorded before and after.
