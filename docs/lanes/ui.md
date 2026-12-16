@@ -54698,3 +54698,11 @@ The Plinko plate result (set 1896) shows the contrast checker can report a failu
 4. Table game picture gaps at 390 px: `picture-gap.cjs --min 8 --width 390 --height 844 --ids baccarat,roulette`. Check: 0 under 8 px, or a recorded decision.
 5. Arcade pages at 1280×800: `audit.cjs --ids arcade --widths 1280 --height 800`. Check: exit 0.
 - Queue status: set 1898 queued. Start item 1 at the next run.
+
+### Set 1898 results (2026-12-16)
+- Item 1 (DONE, clean): `arcade-hud.cjs --widths 390`: no overflow or null text on 9 arcade routes.
+- Item 2 (DONE, clean): `dialog-widows.cjs --ids baccarat,roulette,blackjack`: 3 dialogs, 6 paragraphs, 0 one-word last lines.
+- Item 3 (DONE, clean): `overlap-check.cjs --ids baccarat,roulette,blackjack --width 320 --height 568`: 95 controls, 0 overlapping.
+- Item 4 (DONE, nothing measured): `picture-gap.cjs --min 8 --ids baccarat,roulette`: 0 pictures on the 2 routes, so no gap was measured. The table games have no picture in the tool's sense; the item needs a different subject. Recorded; not counted as a clean result.
+- Item 5 (DONE, clean): `audit.cjs --ids arcade --widths 1280 --height 800`: clean.
+- Queue status: set 1898 complete (item 4 measured nothing). Next: set 1899, written at the next run.
