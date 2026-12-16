@@ -54638,3 +54638,11 @@ Lobby checks are now close to saturated; the next items cover game screens the l
 - Item 4 (DONE, clean): `focus-contrast.cjs --width 320 --height 568 --ids dice,keno,slots`: 0 of 125 under 3:1.
 - Item 5 (DONE, clean): `tap-size.cjs --width 390 --height 844 --ids dice,keno,slots,roulette`: 164 targets, 0 under 44 px.
 - Queue status: set 1893 complete. Next: set 1894, written at the next run. The lane's checks now pass across the lobby and game screens at the widths the notes name; the next sets should look at a width or state no set has covered yet (for example a 600 px tablet width and the Arcade pages at 320 px).
+
+## Set 1894: widths no set has covered (written 2026-12-16)
+1. Tablet 600×900 on the lobby: `audit.cjs --ids lobby --widths 600 --height 900`. Check: exit 0.
+2. Tablet 600×900 on dice and keno: `audit.cjs --ids dice,keno --widths 600 --height 900`. Check: exit 0.
+3. Tablet 600×900 tile parts: `tile-parts.cjs --seed-best --width 600 --height 900`. Check: exit 0.
+4. Arcade page at 320×568: `audit.cjs --ids arcade --widths 320 --height 568`. Check: exit 0.
+5. Lobby at 700 px wide (between phone and tablet): `text-widows.cjs --ids lobby --widths 700`. Check: 0 one-word last lines.
+- Queue status: set 1894 queued. Start item 1 at the next run.
