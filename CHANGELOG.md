@@ -1,3 +1,7 @@
+## Games lane: new game Pair Flip and Pair Flip Boost
+
+- Twelve tiles hide six pairs: choose to flip 2, 3 or 4 tiles and look for a match, a pair or two pairs. Every mode returns exactly 96.0000%, whichever tiles you flip. Boost 102.0000%. Play money only.
+
 ## Games lane: new game Balloon Pump and Balloon Pump Boost
 
 - Choose how many pumps to go for before a balloon pops on one of 24 pumps: the further you go the more it pays, and every target returns exactly 96.0000%. Boost 102.0000%. Play money only.
