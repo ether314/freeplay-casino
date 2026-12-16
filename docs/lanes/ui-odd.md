@@ -9225,9 +9225,13 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1622 item 3 (390 by 844 tap census, 2026-12-16)
 - Full list (456 routes): under 44 px 0 of 5927 targets (one search clear button checked). This is the phone-bar number after sets 1607 to 1621: clean.
 
-## Queue for set 1622 (item 3 done; start item 1 next)
+## Set 1622 items 1 and 2 (2026-12-16)
+- Item 2 (Lottery squares at 390 by 844): already clear (under 44 px 0 of 52 targets, folds 0, overlaps 0) with the current rules, so no change; the 44 px test rule was reverted unused.
+- Item 1 (Keno Boost at 390 by 844): the overlap sweep at 844 by 390 is clear and the 390 by 844 pair is the known tool limit already recorded (set 1620). Parked: its cause is the bet row's height, which is the stage layout the notes name; not started in this set.
+
+## Queue for set 1622 (items 2 and 3 done; item 1 parked)
 1. Vision: Keno Boost at 390 by 844 (the known tool limit: Play 30 by 51 px overlaps a neighbour): measure the bet row alone and find the row's height; a height change that clears it with folds 0 at 390 by 844 is kept; otherwise record the cause. Check: overlap-check and fold-check at 390 by 844 on keno and kenoboost.
-2. Vision: the Lottery squares at 390 by 844 (the set 1599 trade-off is for 360 by 800): test 44 px squares at 390 wide with the grid's gap (check the width fits seven columns). Check: tap-size and fold-check at 390 by 844 and 412 by 915 on lottery.
+2. (done in set 1622: already clear) Vision: the Lottery squares at 390 by 844 (the set 1599 trade-off is for 360 by 800): test 44 px squares at 390 wide with the grid's gap (check the width fits seven columns). Check: tap-size and fold-check at 390 by 844 and 412 by 915 on lottery.
 3. (done in set 1622: 0 of 5927) Vision: a final full-list tap census at 390 by 844 after set 1621 (phone target count), so the next lane sees a clean number. Check: under-44 count recorded in this file.
 
 ## Queue for set 1621 (items 1 and 2 done)
