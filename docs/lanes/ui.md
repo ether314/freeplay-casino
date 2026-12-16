@@ -54169,7 +54169,15 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 1. (DONE 2026-12-16, UI-1851-1) Gem HD's "TOTAL BET" label (4.45:1 at 320 by 568, `rgb(241,236,252)` on `rgb(106,82,91)`): find the rule that sets its colour (grep `.label` under `.game.gemhd` or `machine-gem-rush-hd` in css/ and js/games/gem-hd.js), and set it to #fff in that rule. Check: `audit contrast --ids gemhd --widths 320 --height 568` exit 0.
 2. (open) Plinko's bucket labels at 7 to 8.8 px (games lane, `css/plinko.css` line 35): record the games lane's floor and its reason in the games lane's notes via `docs/lanes/cross-lane.md`, one line; no change here. Check: the line is in cross-lane.md.
 - Item 1 DONE (UI-1851-1): the label is the cabinet's `.hud-cell.bet > .label` (slotkit.js), not `.bet-line`; `body .stage.machine-gem-rush-hd .hud-cell.bet > .label { color: #fff; }`. `audit contrast --ids gemhd --widths 320 --height 568`: exit 0, clean.
-- Queue status: set 1851 item 2 next.
+- Set 1851 closed (item 2 is the cross-lane line in cross-lane.md; the Plinko 7 px floor is the games lane's).
+
+## Set 1852: from the Vision list (2026-12-16; closed in one pass)
+1. (DONE, UI-1852-1) Featured-banner eyebrow (`.fb-eyebrow`, "FREE TO PLAY" / "NEW GAME") was 11 px at phone widths: `body .fb-eyebrow { font-size: 12px; }` in css/app.css. Check: `small-text --below 12 --width 320 --height 568` no longer lists fb-eyebrow (it did before); `audit --ids lobby --widths 320,390` exit 0, clean. Remaining under 12 px: lobby tile badges 11 px (decided floor, set 1845), Plinko buckets 7 px and pack-rip / gumdrop notes (games lane).
+2. (CLOSED, no defect) Vision 3, the phone-landscape lobby first tile. The tool reports the grid's first tile at y 2087 px, but the first game row ("New games") is visible at y about 348 px at 844 by 390 (screenshot checked).
+3. (CLOSED, already fixed) Vision 4, filter pills under 12 px: they no longer appear in small-text at 320 px.
+4. (PARKED, Tried:) Vision 5, result-line contrast at 1280 px for crash, mines, keno, horses: `result-contrast.cjs` exits 2 with "no round defined" for all four ids, so the check cannot run as written. Would need the tool to take those ids' round definitions. Not a lane fix: the tool belongs to shared tooling.
+- Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
+- Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
 
 
