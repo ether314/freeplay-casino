@@ -54476,3 +54476,9 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. `focus-return.cjs --width 320 --height 568` (set 1875 ran it at 390). Check: exit 0.
 5. `landscape-check.cjs --viewports 844x390 --ids dice,keno,slots,roulette`. Check: 0 sideways scroll, 0 main action below the viewport.
 - Queue status: set 1884 queued. Start item 1 at the next run.
+
+### Set 1884 results (2026-12-16)
+- Item 3 (DONE, clean): `small-text.cjs --below 11 --width 390 --height 844 --ids dice,keno,slots,roulette`: 0 elements under 11 px.
+- Item 4 (DONE, clean): `focus-return.cjs --width 320 --height 568`: 675 dialogs, 0 not returned.
+- Item 5 (DONE, clean): `landscape-check.cjs --viewports 844x390 --ids dice,keno,slots,roulette`: 4 screens, 0 sideways, 0 main action below, 5 dialogs with Close in reach.
+- Items 1 and 2 remain open in the queue (lobby picture gaps; cabinet containment on dice, keno and roulette markup).
