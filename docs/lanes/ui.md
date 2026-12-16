@@ -54380,3 +54380,12 @@ The slots fix (UI-1877-1) was a label on a mid-tone plate that one width passed 
 - Item 4 (keyboard at 390 px, 460 screens): clean.
 - Item 5 (lobby at 360×640): clean.
 - Queue status: set 1878 complete. Next: set 1879, five new Vision items, written at the next run. The Plinko bucket item is with the games lane.
+
+## Set 1879: lobby tile overlaps (written 2026-12-16)
+The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other tile parts may overlap the same way.
+1. Overlap of lobby tile parts at 320×568: `overlap-check.cjs --ids lobby --width 320 --height 568`. Check: 0 overlapping pairs, or a fix.
+2. Overlap at 360×640: `overlap-check.cjs --ids lobby --width 360 --height 640`. Check: same.
+3. Overlap at 390×844: `overlap-check.cjs --ids lobby --width 390 --height 844`. Check: same.
+4. Dialog text contrast at 320×568: `audit.cjs contrast --dialogs --widths 320 --height 568`. Check: exit 0.
+5. Pills on game screens at 320: `two-pill-survey.cjs` and `overlap-check.cjs --ids dice,keno --width 320 --height 568`. Check: exit 0, 0 overlapping pairs.
+- Queue status: set 1879 queued. Start item 1 at the next run.
