@@ -9047,9 +9047,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1571 (2026-12-16)
 - Item 1 (the 18 remaining 41 to 43 px buttons at 360 by 800, on compasspick, ladderclimb, stablematch and boosts, 3 each): probe with a 47 px CSS rule on `.game-head ~ .btn.big`, `.bet-line > .btn` and `.dice-bet-tools > .btn` inside the same band. Result: under 44 px down from 18 to 12, but folds 0 to 4 (the taller buttons push Deal under the 800 px fold). Reverted: fold priority, the 6 targets stay as the recorded trade-off.
 
-## Queue for set 1572 (item 2 next)
+## Set 1572 (2026-12-16)
+- Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
+
+## Queue for set 1573 (item 3 next)
 1. (probed in set 1571: 47 px buttons fold 4 routes; reverted. Parked under Blocked as the trade-off.)
-2. Confirm the 360 by 800 census after the set 1570 rule at 390 by 844 (unchanged: the band is max-width 380 px). Check: 390 by 844 under 44 px count equal to the set 1566 figure (0).
+2. (done in set 1572: 0 under 44 px, 0 folds at 390 by 844.)
 3. Vision: a 360 by 800 landscape-free check is already clean; add the 360 census numbers to the regular census table in the notes. Check: the table lists 360 by 800 at 18.
 
 ## Set 1570 (2026-12-16)
