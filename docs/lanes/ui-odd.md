@@ -9060,15 +9060,25 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1583 (2026-12-16)
 - Item 2 (390 by 844 phone census, set 1558 routes, after sets 1560 to 1582): folds 0, under 44 px 0 (630 targets). No regression.
 
-## Queue for set 1584 (start item 1 next)
-1. Vision: 412 by 915 census on the set 1558 routes after sets 1560 to 1582 (the phone bar in CLAUDE.md): folds and under 44 px recorded. Check: folds 0, under 44 px 0.
-2. Vision: 561 by 844 (the secondary bar) census on the set 1558 routes: folds and under 44 px recorded. Check: counts recorded; no route folds.
-3. Vision: 360 by 800 census after set 1570: the count of under-44 px targets is recorded in the census table. Check: table row matches the measured count (18).
+## Set 1584 (2026-12-16)
+- Item 1 (412 by 915 census, set 1558 routes): folds 0, under 44 px 0 (630 targets).
+- Item 2 (561 by 844 secondary bar census, set 1558 routes): folds 0, under 44 px 0 (630 targets).
+- Item 3 (360 by 800 count in the census table): the table row is 18, matching the measured count after set 1570.
+
+## Queue for set 1585 (start item 1 next)
+1. (done in set 1584: folds 0, under 44 px 0.)
+2. (done in set 1584: folds 0, under 44 px 0.)
+3. (done in set 1584: table row 18 matches.)
 
 ## Set 1582 (2026-12-16)
 - Item 1 (lobby tap check at 1280 by 720): under 44 px 0 (208 targets, 1 search clear checked).
 - Item 3 (lobby overlap check at 412 by 915): overlapping pairs 0 (591 controls).
 
+
+## Queue for set 1586 (start item 1 next)
+1. Vision: the 360 by 800 census of the other 280 routes (the lobby and the full route list minus the set 1558 routes) for folds: `fold-check --width 360 --height 800` on all routes, counts recorded. Check: counts recorded; any fold listed by route.
+2. Vision: the full route list at 568 by 320 for under-44 px targets (a single number per route group). Check: a number per family recorded in the notes.
+3. Vision: the 1280 by 720 full route list for `a.back` below 44 px (should be 0 after set 1577). Check: 0 back links under 44 px.
 
 ## Rule bands added in sets 1560 to 1578 (2026-12-16)
 Use this list to find the rules; each band is at the end of `css/app.css` unless noted.
