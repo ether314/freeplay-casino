@@ -55338,4 +55338,12 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 2. Every lobby tile's name matches its game screen heading and Paytable title: `node tools/ui/name-check.cjs`. Check: exit 0.
 3. Every game route's tab title names its lobby tile: `node tools/ui/title-check.cjs`. Check: exit 0.
 4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1947 queued. Start item 1 at the next run.
+- Set 1947 results (2026-12-16): 1 PASS (clip-scan 390 x 844: 0 clipped across 489 routes); 2 PASS (name-check: 485 tiles, 0 mismatches; 9 by containment); 3 PASS (title-check: 485 of 485 game titles name the game, 0 mismatches); no CSS change. 4 ship.
+- Queue status: set 1947 closed. Set 1948 next, written below.
+
+## Set 1948: lobby tap targets at the smallest phone and focus return at desktop (written 2026-12-16)
+1. Lobby tap targets at 320 by 568 (the smallest common phone): `node tools/ui/tap-size.cjs --width 320 --height 568 --ids lobby`. Check: exit 0.
+2. Focus returns to its opener after "Your numbers" and each Paytable at 1280 by 800: `node tools/ui/focus-return.cjs --width 1280 --height 800`. Check: exit 0.
+3. Heading structure of the lobby: `node tools/ui/headings.cjs --ids lobby`. Check: exit 0, one h1 and no skipped levels.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1948 queued. Start item 1 at the next run.
