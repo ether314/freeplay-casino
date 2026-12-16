@@ -54706,3 +54706,11 @@ The Plinko plate result (set 1896) shows the contrast checker can report a failu
 - Item 4 (DONE, nothing measured): `picture-gap.cjs --min 8 --ids baccarat,roulette`: 0 pictures on the 2 routes, so no gap was measured. The table games have no picture in the tool's sense; the item needs a different subject. Recorded; not counted as a clean result.
 - Item 5 (DONE, clean): `audit.cjs --ids arcade --widths 1280 --height 800`: clean.
 - Queue status: set 1898 complete (item 4 measured nothing). Next: set 1899, written at the next run.
+
+## Set 1899: the lobby's shelf order and the filter counts (written 2026-12-16)
+1. Filter counts match the tiles: for each filter chip, its count ("Slots · 21") equals the number of tiles shown when it is clicked, at 390 px. Check: a probe over all filters; 0 mismatches.
+2. Shelf headings name a non-empty shelf: every visible shelf heading has at least one card. Check: a probe at 390 px; 0 empty shelves.
+3. Lobby with "Player-favored" filter at 320 px: `overlap-check.cjs --ids lobby --width 320 --height 568` after the filter is clicked (a probe). Check: 0 overlapping pairs.
+4. Lobby first-load time-to-first-tile: a probe reads the first `.tile-frame` after load (ms). Check: under 3000 ms on the local server; recorded number.
+5. Lobby contrast after the filter chips' active state at 390 px: `audit.cjs contrast --ids lobby --widths 390 --height 844` (the default state). Check: exit 0.
+- Queue status: set 1899 queued. Start item 1 at the next run.
