@@ -9073,8 +9073,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1588 (2026-12-16)
 - Item 1 (Bead String and Rope Knots, and boosts, 4 routes, 802 to 803 px): the bet panel's top margin is 10 px in the 360 band (was 16). Folds 0 at 360 by 800 and 390 by 844; overlaps 0 (72 controls); under 44 px 0 (52 targets).
 
-## Queue for set 1590 (start item 1 next)
-1. Re-run the full 360 by 800 fold check on all 448 routes (the remaining list after sets 1586 to 1589). Check: folds count recorded; any family still folding named in the queue.
+## Set 1590 (2026-12-16)
+- Item 1 (360 by 800 fold check on all 450 routes; the route list has grown since set 1586 from 448): folds 5: Lattice Walk and boost (913 px), Lottery (904 px) (both parked in Blocked, set 1589), and Rope Slides and boost (804 px, a new route not in the 448 list).
+- Fix: Rope Slides and boost take the 10 px panel margin of the Bead String and Rope Knots rule (set 1588). Folds 0; overlaps 0; under 44 px 0 at 360 by 800; 390 by 844 folds 0.
+
+## Queue for set 1591 (item 2 next)
+1. (done in set 1590: 5 folds left, 2 parked and Rope Slides fixed; see the record.)
 2. Wild, Heads, and the other route families still on the full list at 360 by 800 under 44 px: census by family. Check: a per-family count recorded.
 3. Vision: write the Lattice Walk layout probe (the board's height at 360 by 800, 363 px) into the notes with the options (smaller tile size, or board width). Check: the options are written with their expected fold result.
 
