@@ -469,6 +469,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: The arcade's back link is a 44 px tap target on a desktop screen
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the arcade's back link is 44 px tall, not 36 px. A -4 px margin keeps the page height the same. Nothing changes on phones.
+
 ## UI lane: Three Doors fits a phone held sideways at 667 by 375
 
 - On a phone held sideways at 667 by 375, the Deal button of Three Doors and its boost sat 14 px under the bottom of the screen. The game is slightly smaller on phones up to 700 px wide. Nothing changes at 844 by 390 or on taller screens.
