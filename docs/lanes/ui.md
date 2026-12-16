@@ -54990,4 +54990,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. The tile link's blurb is read once: the tile's `aria-hidden` ENTER cue is excluded from the name (set 1903 item 1). Probe the name of 10 tiles at 390 and check no "ENTER" appears. Check: 0 names containing ENTER.
 4. The featured region is named "Featured" and carries `aria-roledescription=carousel`: probe. Check: both present.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1919 queued. Start item 1 at the next run.
+## Set 1919 results (2026-12-16, all clean; no change needed)
+- Item 1 (DONE, clean): lobby headings at 390: 9 headings, 1 `h1` ("Welcome to Freeplay!"), 0 skipped levels.
+- Item 2 (DONE, clean): 8 `role=group` regions, all named (New games, Our picks, Slots, Table games, Dice, Player-favored, Arcade, Games).
+- Item 3 (DONE, clean): the first 10 tile names contain no "ENTER".
+- Item 4 (DONE, clean): the featured region is labelled "Featured", `role=region`, `aria-roledescription=carousel`.
+- Item 5: nothing to ship.
+
+## Set 1920: the lobby's layout under text scaling (written 2026-12-16)
+1. Text at 130% (the browser's large-text setting, emulated with `document.documentElement.style.fontSize`-free zoom: a 130% `deviceScaleFactor` is not a text scale, so use a 1.3 root font size via the page's own zoom: `page.emulateMedia` is not enough; set `html { zoom: 1.3 }` with a probe style) at 390 by 844: no sideways scroll. Check: `scrollWidth <= clientWidth` on `html`.
+2. At 130% the first tile's PLAY pill and name are both visible (not clipped). Check: a probe of `.tile-play` and `.tile-title` bounding boxes inside the tile.
+3. At 130% the search field's clear button and the filter chips remain tappable (44 px). Check: a probe of their heights.
+4. The featured banner's title at 130% wraps to at most three lines. Check: the banner title's line count.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1920 queued. Start item 1 at the next run.
