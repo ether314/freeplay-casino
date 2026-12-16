@@ -467,14 +467,14 @@ export function mount(root, ctx) {
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
       h('div', { class: 'tile-frame' }, artIO ? artSlot : g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
-      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name)), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ · /g, '\u00a0· ').replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', 'aria-hidden': 'true', text: 'ENTER' })), // UI-V9au-3: the name is read, not the cue
+      h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name.replace(/ (\S+)$/, '\u00a0$1'))), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ · /g, '\u00a0· ').replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', 'aria-hidden': 'true', text: 'ENTER' })), // UI-V9au-3: the name is read, not the cue
     );
   };
 
   // UI-W222b-1: the query's first match in a name is wrapped in <mark> (the name's own text is unchanged)
   function markQuery(text) {
     if (!query) return text;
-    // UI-1787-1: the name's last space is a non-breaking space (the tile keeps its last two words together), so the match reads the name with plain spaces. The length is the same, so the slice points at the same letters.
+    // UI-1787-1 (joined in UI-1865-1): the name's last space is a non-breaking space (the tile keeps its last two words together), so the match reads the name with plain spaces. The length is the same, so the slice points at the same letters.
     const i = text.replace(/ /g, ' ').toLowerCase().indexOf(query);
     if (i < 0) return text;
     return [text.slice(0, i), h('mark', { class: 'q-mark', text: text.slice(i, i + query.length) }), text.slice(i + query.length)];
