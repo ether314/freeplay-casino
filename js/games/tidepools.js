@@ -134,7 +134,7 @@ export function mountPools(root, ctx, { pays: calmPays, wild: wildPays, title, p
     bandsRow.querySelectorAll('.tp-band').forEach((b) => b.classList.toggle('on', Number(b.dataset.b) === bandIdx));
     board.classList.add('done');
     board.dataset.water = String(water);
-    board.dataset.band = String(bandIdx);
+    board.dataset.rank = String(bandIdx);
     board.setAttribute('aria-label', `${board.getAttribute('aria-label')} The pools hold ${water} unit${water === 1 ? '' : 's'} of water.`);
     const pay = tables()[bandIdx];
     const line = water === 0 ? 'A dry row' : `${water} unit${water === 1 ? '' : 's'} of water`;

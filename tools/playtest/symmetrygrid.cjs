@@ -17,7 +17,7 @@ const readOf = (page) => page.evaluate(() => ({
   no: [...document.querySelectorAll('.sg2-move.no')].map((e) => e.dataset.id),
   note: document.querySelector('.sg2-note').textContent,
   transform: document.querySelector('.sg2-grid').style.transform,
-  band: document.querySelector('.sg2-board').dataset.band,
+  band: document.querySelector('.sg2-board').dataset.rank,
 }));
 const done = (page) => page.waitForFunction(() => document.querySelector('.sg2-board.done') && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 25000 });
 server.listen(0, '127.0.0.1', async () => {
