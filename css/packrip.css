@@ -371,6 +371,15 @@
 .pr-face[data-set='archivale'].r-epic .pr-art::after, .pr-face[data-set='archivale'].r-legend .pr-art::after { background-image: url('../assets/packrip/archivale/foil-glitter.webp'); }
 .pr-face[data-set='rootholm'].r-epic .pr-art::after, .pr-face[data-set='rootholm'].r-legend .pr-art::after { background-image: url('../assets/packrip/rootholm/foil-glitter.webp'); }
 .pr-face[data-set='playmoor'].r-epic .pr-art::after, .pr-face[data-set='playmoor'].r-legend .pr-art::after { background-image: url('../assets/packrip/playmoor/foil-glitter.webp'); }
+.pr-pack[data-set='honeyglen'] { --pimg: url('../assets/packrip/honeyglen/pack-sprout.webp'); }
+.pr-pack[data-set='honeyglen'][data-tier='ember'] { --pimg: url('../assets/packrip/honeyglen/pack-ember.webp'); }
+.pr-pack[data-set='honeyglen'][data-tier='prism'] { --pimg: url('../assets/packrip/honeyglen/pack-prism.webp'); }
+.pr-card[data-set='honeyglen'] { --bimg: url('../assets/packrip/honeyglen/back-sprout.webp'); }
+.pr-card[data-set='honeyglen'][data-tier='ember'] { --bimg: url('../assets/packrip/honeyglen/back-ember.webp'); }
+.pr-card[data-set='honeyglen'][data-tier='prism'] { --bimg: url('../assets/packrip/honeyglen/back-prism.webp'); }
+.pr-card[data-set='honeyglen'][data-last='true'] { --bimg: url('../assets/packrip/honeyglen/back-gold.webp'); }
+.pr-face[data-set='honeyglen'] { --ornp: polygon(25% 6%, 75% 6%, 98% 50%, 75% 94%, 25% 94%, 2% 50%); --ornc: #e29a14; }
+.pr-face[data-set='honeyglen'].r-epic .pr-art::after, .pr-face[data-set='honeyglen'].r-legend .pr-art::after { background-image: url('../assets/packrip/honeyglen/foil-glitter.webp'); }
 @keyframes pr-glit { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.85; } }
 /* the Mythic holo seal: a round foil stamp in the picture's lower left corner (tools/assets/packrip/stamp.py), its colors slowly turning */
 .r-mythic .pr-art::after { content: ''; position: absolute; left: 3.4%; bottom: 3%; width: 17.5%; aspect-ratio: 1; pointer-events: none; background: url('../assets/packrip/foil-stamp.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)); animation: pr-seal 5.5s ease-in-out infinite; }
