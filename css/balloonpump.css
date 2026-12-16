@@ -1,0 +1,28 @@
+/* Balloon Pump (games lane): a round balloon that grows with each pump (its size is the --size custom property, 0.35 to 1), a pump counter, and six target buttons in a 3 by 2 grid showing the number
+   of pumps and the pay. A popped balloon turns red and says POP; a whole one turns gold. */
+.balloonpump { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.balloonpump .game-head { width: 100%; }
+.blp-board { width: 100%; max-width: 340px; padding: 12px 10px 12px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.blp-stage { height: 128px; display: flex; align-items: flex-end; justify-content: center; }
+.blp-balloon { --size: 0.35; width: 104px; height: 120px; transform: scale(var(--size)); transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%; background: radial-gradient(circle at 35% 30%, #ff9aa8, #d83a52 60%, #9c1f36); display: flex; align-items: center; justify-content: center; color: #fffdf6; font-family: var(--display); font-size: 40px; transition: transform 0.05s linear; }
+.blp-balloon b { transform: scale(calc(1 / max(var(--size), 0.5))); }
+.blp-balloon.whole { background: radial-gradient(circle at 35% 30%, #ffe28a, #f2c75c 60%, #c8901a); color: #1b1230; }
+.blp-balloon.popped { background: radial-gradient(circle at 50% 50%, #5a1a24, #2a0a10); border-radius: 30% 70% 40% 60%; color: #ffb3bd; }
+.blp-count { text-align: center; font-weight: 800; font-size: 16px; color: var(--gold2); margin: 8px 0 10px; min-height: 22px; }
+.blp-targets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.blp-target { min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; }
+.blp-target b { font-family: var(--display); font-size: 22px; line-height: 1; }
+.blp-target small { font-size: 12px; font-weight: 700; }
+.blp-target:disabled { cursor: default; opacity: 1; }
+.blp-target.picked { border-color: #7fd0c4; box-shadow: 0 0 12px rgba(127, 208, 196, 0.7); }
+.blp-target.won { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+.blp-target.lost { background: linear-gradient(#2a2330, #15111a); color: #b9b2c9; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .balloonpump { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .balloonpump .game-head { grid-column: 1 / -1; }
+  .balloonpump .blp-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; max-width: 280px; }
+  .balloonpump .blp-stage { height: 90px; }
+  .balloonpump .dice-message, .balloonpump .bj-panel, .balloonpump .hint { grid-column: 2; width: 100%; margin: 0; }
+  .balloonpump .hint { display: none; }
+  .balloonpump .bj-panel { gap: 6px; }
+}

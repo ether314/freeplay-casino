@@ -1606,3 +1606,14 @@ export const artHotCold = () => {
   }
   return frame('hotcold', ...out);
 };
+
+export const artBalloonPump = () => {
+  // a round red balloon with a highlight, a knot and a string, and a small pump handle beneath
+  const out = [];
+  out.push(el('ellipse', { cx: 100, cy: 70, rx: 36, ry: 44, fill: '#d83a52', stroke: INK, 'stroke-width': 3 }));
+  out.push(el('ellipse', { cx: 86, cy: 52, rx: 9, ry: 14, fill: 'rgba(255,255,255,0.45)' }));
+  out.push(el('path', { d: 'M94 115 L106 115 L100 122 Z', fill: '#9c1f36', stroke: INK, 'stroke-width': 2 }));
+  out.push(el('path', { d: 'M100 122 Q92 132 100 140', stroke: '#e8e2f5', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round' }));
+  out.push(el('rect', { x: 130, y: 118, width: 44, height: 10, rx: 4, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('balloonpump', ...out);
+};
