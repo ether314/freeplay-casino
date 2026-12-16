@@ -9149,7 +9149,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1611 (2026-12-16)
 - Item 1 (crash cabinet zoom): the cabinet's 0.9 zoom (css/crash.css, games lane, the 720 px band) is kept, because zoom 1 folds the Bet button by 7 px. Instead, in the same band (901 px and wider, 600 to 760 px tall) the auto buttons, bet tools and back link are 49 CSS px, which draws at 44 px (UI-1611 comments, css/app.css). Result: crash and crashboost under 44 px 0 of 30 targets at 1280 by 720 and 1024 by 600 (was 18); folds 0 and overlaps 0 at both bars.
 
-## Queue for set 1611 (item 1 done; start item 2 next)
+## Queue for set 1612 (start item 1 next)
+1. Vision: the arcade's three small links (`a.`, 18 to 22 px tall) and two 40 px buttons at 1280 by 720 (from the set 1610 item 3 list). Check: tap-size on the arcade route at 1280 by 720 and 1024 by 600; their owning CSS named before any change (css/minigames.css is the features lane's: a cross-lane line if it is touched).
+2. Vision: the Keno board cells (`button.kn-cell`, 34 px, 160 targets at 1280 by 720): measure keno and kenoboost at 844 by 390 and 1280 by 720 with the cell at 40 px; keep only if folds 0 and overlaps 0 at both bars. Check: fold-check, overlap-check and tap-size on keno, kenoboost.
+3. Vision: the Lottery squares at 1280 by 720 (`button.lt-num`, 39 px, 49 targets): the 360 by 800 trade-off (set 1599) is a width bound; at 1280 wide the squares may fit 44 px. Check: tap-size and fold-check on lottery at 1280 by 720 and 1024 by 600.
+
+## Queue for set 1611 (items 1 and 2 done or parked)
 1. (done in set 1611) Vision: the crash cabinet's zoom at 1280 by 720 (the cause of the 40 px auto buttons and 40 px bet buttons): measure the cabinet at zoom 1 and 0.9 for folds, overlaps and targets; keep the zoom that gives the most 44 px targets with 0 folds and 0 overlaps. Check: fold-check, overlap-check and tap-size at 1280 by 720 and 1024 by 600 on crash and crashboost.
 2. (tried and parked in set 1611, see Blocked) Vision: the pm buttons (`button.pm-btn`, 26 to 33 px tall, about 27 targets at 1280 by 720) on the slot-style cabinets: the same zoom question as the steppers. Check: tap-size counts at both bars, 0 folds, 0 overlaps.
 3. Vision: the arcade's three links (`a.`, 18 to 22 px tall) and two 40 px buttons at 1280 by 720. Check: tap-size on the arcade route at both bars.
