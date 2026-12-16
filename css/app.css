@@ -3039,3 +3039,6 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 @media (min-width: 1024px) and (min-height: 600px) {
   body .game button.link { min-height: 44px; }
 }
+
+/* UI-1846-1: Dice Duel and its boost: the odds pills (Equal, Lower, Higher) print #5d4f80 on #f3eeff, 3.1:1 at 1280 (WCAG AA needs 4.5:1); the text is darkened to #3d3358 (about 9:1) on the same pill. */
+body .game:is(.diceduel, .diceduelboost) .ck-pay { color: #3d3358; }
