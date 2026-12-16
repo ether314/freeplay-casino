@@ -9402,10 +9402,18 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1647 item 2 (the 320 by 568 overlap check on the final tree, 2026-12-16)
 - 481 routes: 20 pairs, 2 known. Dial Window (8 pairs): the same corner limit, now accepted for 320 by 568 in tools/ui/overlap-check.cjs (shared tool, named in the commit). Mines and Mines Boost (12 pairs): the sticky bet dock covers the Add buttons on the shorter bar (0 at 320 by 640, set 1630's 0.7 band zoom). Fix: `body .game:is(.mines, .minesboost) { zoom: 0.62 }` in the 600 px band (app.css UI-O1647-1). After: 0 pairs; folds 0; small targets 24, the same as at 0.7 (measured both ways), so no tap cost added.
 
-## Queue for set 1647 (next; written 2026-12-16)
+## Set 1647 item 3 (the landscape check, 2026-12-16)
+- screens 962 (844 by 390 and 667 by 375): sideways 0; main action below the viewport 0; dialogs opened 1384, Close out of reach 0. Clean.
+
+## Queue for set 1648 (next; written 2026-12-16)
+1. The Keno family at 375 by 667 and 390 by 844 (the 3 folds left on the phone bar and the tall grid): write the decision with the tap cost at 0.75 and 0.5 (measured, not guessed), so the known limit has numbers. Check: a table in the notes; no rule change unless a zoom passes the 40-target policy.
+2. The 412 by 915 focus return (focus-return.cjs --width 412 --height 915, the primary phone): run and record the exit line. Check: exit 0, or each failure named with its route and a fix or a parked note.
+3. Re-run the name check and the title check on the whole list (name-check.cjs, title-check.cjs), since main has moved many times. Check: both exit 0, or each mismatch named.
+
+## Queue for set 1647 (done)
 1. (done in set 1647 item 1: 3 folds, Keno, Keno Boost and Play Money, all decided limits)
 2. (done in set 1647 item 2: Mines fixed to 0; Dial accepted for 320 by 568)
-3. Vision: a 412 by 915 landscape check (844 by 390 and 667 by 375 are covered by landscape-check.cjs in the lane's routine). Check: the landscape check's summary line recorded.
+3. (done in set 1647 item 3: landscape clean on 962 screens)
 
 ## Queue for set 1646 (done)
 1. (part done in set 1646 item 1: Lottery and Blackjack viewed, clean; Baccarat, Lattice Walk, Pachinko, Gem Breaker and Wrath still to view)
