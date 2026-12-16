@@ -17326,3 +17326,24 @@ QUEUE 227 (open, each with its check; written 2026-12-16):
 1. Vision: the lobby-cover-boxes probe prints per-family counts at 320 px DPR 2 as well (the narrowest phone), so the record covers the three phone widths. Check: the line prints and the gate exits 0.
 2. Vision: the `Blocked` lines in this file name their REVIEW.md item by its date, so a later session finds both. Check: each Blocked line for queues 224 to 226 names its REVIEW.md item.
 3. Vision: add the 1280 px desktop count to the gate's summary (one line) so the floor's number is in one place. Check: the summary line prints and the gate exits 0.
+RESULT queue 227 (1), 2026-12-16, DONE: `art-checks.sh` prints `320 px at DPR 2: table 0 of 120 upscaled, dice 0 of 50, other 0 of 4` (informational). Full `--quick` gate: exit 0, every block exit 0 (quick9).
+RESULT queue 227 (2), 2026-12-16, DONE, no change needed: the Blocked lines that exist name their REVIEW.md item by date (queue 225 (2) to REVIEW 2026-12-16 "1020 px re-render"). Queue 224 has no Blocked line, so there is no item to name.
+RESULT queue 227 (3), 2026-12-16, DONE, no change needed: the 1280 px count already prints on the `lobby-desktop-floor` line (`3 upscaled (floor 3)`), so the summary is that line.
+QUEUE 228 (open, each with its check; written 2026-12-16):
+1. Vision: the lobby-cover-boxes probe run at 390 px DPR 3 is printed as informational (already) and the 1920 DPR 3 line is added for the record. Check: the line prints and the gate exits 0.
+2. Vision: keep the art gate under ten minutes: time the `--quick` run and write the figure in this file, so a session knows whether a background wait is needed. Check: the timed figure is recorded.
+3. Vision: the `Usage:` line in this file names both figures on every session start, once a usage display is visible to the lane. Check: a session that sees a figure writes it here.
+RESULT queue 228 (1), 2026-12-16, DONE: `art-checks.sh` prints `1920 px at DPR 3: table 119 of 139 upscaled, dice 47 of 59, other 1 of 4` (informational, the denser density). Gate exit 0 (quick10).
+RESULT queue 228 (2), 2026-12-16, DONE: the `--quick` gate took 697 s (11 min 37 s) on the tree at quick10. That is over ten minutes, so a session runs it in the background with one wait (see "Never sit waiting on a test"). Recorded, not gated.
+QUEUE 229 (open, each with its check; written 2026-12-16):
+1. Vision: the gate's informational lines (the cover probes at four widths and two densities) take about 5 minutes of the 697 s. Time each block and write the table in this file, so a later session can choose which lines to skip with `--quick`. Check: the table is recorded.
+2. Vision: a `--covers` flag runs only the cover probes and the two floors, about the cover blocks' share of the time, for a session that touches only a cover. Check: `--covers` exits 0 and prints the floors.
+3. Vision: the 1920 px DPR 3 line is the one a phone-free desktop reader needs; add the 1280 px DPR 3 line too. Check: the line prints and the gate exits 0.
+RESULT queue 229 (3), 2026-12-16, DONE: `art-checks.sh` prints `1280 px at DPR 3: table 119 of 139 upscaled, dice 47 of 59, other 1 of 4` (informational). The `board-panels` gate found `.tdg-board` (games lane, Treasure Dig) painted flat and not in the list: fixed with `--write` (78 to 79), logged in `docs/lanes/cross-lane.md`. Full `--quick` gate: exit 0 (quick12).
+QUEUE 230 (open, each with its check; written 2026-12-16):
+1. Vision: a short note at the top of `tools/lane/art-checks.sh` that a new `.tdg-board`-style board must run `board-panels.py --write` before the push (the gate's most frequent failure in this lane's log). Check: the note exists and `bash -n` passes.
+2. Vision: the gate prints a count of cover-probe blocks it ran, so a `--quick` run shows at a glance how many informational lines it added. Check: the count prints and the gate exits 0.
+3. Vision: record in the Blocked section that queue 229 (1) (time each block) and (2) (`--covers`) are open, with the reason they take a full gate run each. Check: the Blocked line exists.
+RESULT queue 230 (1), 2026-12-16, DONE: `art-checks.sh` has a note under the shebang: a new `.xx-board` must be in the board-panels list before a push (`--write`, logged in cross-lane). Gate exit to be confirmed on the run below.
+RESULT queue 230 (2), 2026-12-16, DROPPED: the script does not keep its own output, so it cannot count the informational lines it printed. Counting them would mean a counter at each print site, which is more churn than the figure is worth. Recorded here so it is not reopened.
+RESULT queue 230 (3), 2026-12-16, DONE: Blocked, kind 1 (queue 229 (1) and (2)): each needs a full `--quick` run (about 11 min) to check, and the timing run for (1) is the same run that proves (2), so both wait on one background run. Not a person-only block; the next session takes them as one section.

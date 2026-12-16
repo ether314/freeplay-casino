@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# A new board (any css/ rule with a `.xx-board` class that paints the flat panel) must be in the list before a push:
+# run `python3 tools/assets/board-panels.py --write` and log it in docs/lanes/cross-lane.md. This is the gate's most frequent failure.
 # The art lane's eight model checks (near-lossless-copies joined at queue 573 item 139) and the backdrop box verify (queue 573 item 138; queue 573 item 109; the phone logo check joined at item 114, the sideways SPIN bar check at item 129, the sideways logo check at item 128, the backdrop ladders at item 133). Run it after any change to a `srcset` ladder or band table in js/games/slots.js or
 # js/lobby.js, and after any new copy under assets/symbols-3d/webp/ (every generator chooses from the copies on disk, so a new copy can change
 # all of them, not only the one for the page it was made for: item 102's 304 copies left the lobby block stale for one merge).
@@ -132,6 +134,18 @@ if [ "$dt_code" -ne 0 ] || [ -z "$dt_n" ] || [ "$dt_n" -gt 3 ]; then echo "lobby
 w19_out=$(WIDTHS=1920 DPR=2 NODE_PATH=$(npm root -g) timeout 300 node tools/playtest/lobby-cover-boxes.cjs 2>&1); w19_code=$?
 w19_line=$(printf '%s\n' "$w19_out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['1920']['byFamily']; print('1920 px at DPR 2: ' + ', '.join('%s %d of %d upscaled' % (k, d[k]['upscaled'], d[k]['n']) for k in ('table', 'dice', 'other') if k in d))" 2>/dev/null)
 printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-1920" "$w19_code" "${w19_line:-probe output not read}"
+# 320 px per family at DPR 2 (queue 227 (1), informational): the narrowest phone, for the record. It gates nothing.
+w32_out=$(WIDTHS=320 DPR=2 NODE_PATH=$(npm root -g) timeout 300 node tools/playtest/lobby-cover-boxes.cjs 2>&1); w32_code=$?
+w32_line=$(printf '%s\n' "$w32_out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['320']['byFamily']; print('320 px at DPR 2: ' + ', '.join('%s %d of %d upscaled' % (k, d[k]['upscaled'], d[k]['n']) for k in ('table', 'dice', 'other') if k in d))" 2>/dev/null)
+printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-320" "$w32_code" "${w32_line:-probe output not read}"
+# 1920 px per family at DPR 3 (queue 228 (1), informational): the wide desktop at the denser density, for the record. It gates nothing.
+w193_out=$(WIDTHS=1920 DPR=3 NODE_PATH=$(npm root -g) timeout 300 node tools/playtest/lobby-cover-boxes.cjs 2>&1); w193_code=$?
+w193_line=$(printf '%s\n' "$w193_out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['1920']['byFamily']; print('1920 px at DPR 3: ' + ', '.join('%s %d of %d upscaled' % (k, d[k]['upscaled'], d[k]['n']) for k in ('table', 'dice', 'other') if k in d))" 2>/dev/null)
+printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-1920-3" "$w193_code" "${w193_line:-probe output not read}"
+# 1280 px per family at DPR 3 (queue 229 (3), informational): the laptop-width desktop at the denser density, for the record. It gates nothing.
+w123_out=$(WIDTHS=1280 DPR=3 NODE_PATH=$(npm root -g) timeout 300 node tools/playtest/lobby-cover-boxes.cjs 2>&1); w123_code=$?
+w123_line=$(printf '%s\n' "$w123_out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['1280']['byFamily']; print('1280 px at DPR 3: ' + ', '.join('%s %d of %d upscaled' % (k, d[k]['upscaled'], d[k]['n']) for k in ('table', 'dice', 'other') if k in d))" 2>/dev/null)
+printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-1280-3" "$w123_code" "${w123_line:-probe output not read}"
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"

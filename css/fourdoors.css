@@ -22,4 +22,8 @@
   .fourdoors .dice-message, .fourdoors .bj-panel, .fourdoors .hint, .fourdoors .fdr-choices { grid-column: 2; width: 100%; margin: 0; }
   .fourdoors .hint { display: none; }
   .fourdoors .bj-panel { gap: 6px; }
+  .fourdoors .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
+  .fourdoors .fdr-choice { min-height: 44px; }
+  .fourdoors .chips .chip { width: 40px; height: 40px; font-size: 12px; }
+  .fourdoors .bet-line { gap: 6px; row-gap: 4px; }
 }

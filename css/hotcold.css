@@ -1,0 +1,26 @@
+/* Hot and Cold (games lane): the numbers 1 to 9 as a 3 by 3 keypad, each a tap target showing its number and the pay for an exact pick. After a pick every number shows how hot or cold it is
+   against the hidden number (the hidden one says hidden) and the picked number is outlined. */
+.hotcold { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hotcold .game-head { width: 100%; }
+.hcl-board { width: 100%; max-width: 330px; padding: 14px 10px 12px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.hcl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hcl-cell { min-height: 84px; aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#7a5a2a, #4a3416); color: #fffdf6; font-family: inherit; cursor: pointer; }
+.hcl-cell.k4 { background: linear-gradient(#5a4a7a, #342a4a); }
+.hcl-cell.k3 { background: linear-gradient(#6a5a3a, #3e3420); }
+.hcl-cell b { font-family: var(--display); font-size: 22px; line-height: 1; }
+.hcl-cell small { font-size: 12px; font-weight: 700; }
+.hcl-cell:disabled { cursor: default; opacity: 1; }
+.hcl-cell.exact { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+.hcl-cell.hot { background: linear-gradient(#6a4a2a, #3a2a16); }
+.hcl-cell.warm { background: linear-gradient(#5a4a3a, #2e2418); }
+.hcl-cell.cold { background: linear-gradient(#2a2330, #15111a); color: #b9b2c9; }
+.hcl-cell.picked { border-color: #7fd0c4; box-shadow: 0 0 12px rgba(127, 208, 196, 0.7); }
+@media (orientation: landscape) and (max-height: 430px) {
+  .hotcold { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .hotcold .game-head { grid-column: 1 / -1; }
+  .hotcold .hcl-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; max-width: 250px; }
+  .hotcold .hcl-cell { min-height: 54px; }
+  .hotcold .dice-message, .hotcold .bj-panel, .hotcold .hint { grid-column: 2; width: 100%; margin: 0; }
+  .hotcold .hint { display: none; }
+  .hotcold .bj-panel { gap: 6px; }
+}

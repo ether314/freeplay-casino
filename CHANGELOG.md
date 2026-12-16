@@ -1,3 +1,15 @@
+## Games lane: new game Balloon Pump and Balloon Pump Boost
+
+- Choose how many pumps to go for before a balloon pops on one of 24 pumps: the further you go the more it pays, and every target returns exactly 96.0000%. Boost 102.0000%. Play money only.
+
+## Games lane: new game Hot and Cold and Hot and Cold Boost
+
+- Pick a number from 1 to 9 against a hidden one: exact, hot, warm or cold pays by the number you picked, and every number returns exactly 96.0000%. Boost 102.0000%. Play money only.
+
+## Games lane: new game Treasure Dig and Treasure Dig Boost
+
+- Dig any square of a 3 by 3 field for a buried treasure: a hit, near or far pays by the square you dug, and every square returns exactly 96.0000%. Boost 102.0000%. Play money only.
+
 ## Games lane: new game Four Doors and Four Doors Boost
 
 - Pick one of four doors, the host opens two empty ones, then stay (wins 1 in 4, pays 3.84x) or switch (wins 3 in 4, pays 1.28x): the same exact 96.0000% return whichever you choose. Boost 102.0000%. Play money only.
@@ -472,6 +484,30 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 ## UI lane: Roulette's table no longer overlaps its chips and bet line on a short desktop screen
 
 - On a desktop screen 600 to 760 px tall (such as 1280 by 720), Roulette's table is drawn at 90 percent, so its bottom row no longer sits on the chip row and the bet line. Nothing changes on taller screens or on phones.
+
+## UI lane: Blackjack's Deal button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Blackjack table is 520 px tall instead of 633 px, so Deal is on screen. The table is shorter, not zoomed. Nothing changes on phones or on wider screens.
+
+## UI lane: Bingo's Call button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Bingo screen is drawn at 90 percent, so Call is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Gumdrop Falls' Spin button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Gumdrop Falls and its boost are drawn at 97 percent, so Spin is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Dice Duel's Roll button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Marbles fits a tablet-width window at 800 to 900 px tall
+
+- On a window 480 to 600 px wide and 800 to 900 px tall, the Marbles screen is zoomed to 90%, so its Start race button sits above the 844 px fold. Its pick squares and back link stay at their size, since 49 px squares pushed the screen below the fold again. Phone and desktop widths are unchanged.
+
+## UI lane: Marbles, Pachinko, Gem Breaker, Gem Stack, Coin Pusher and Wheel fit a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), these six games are drawn at 90 percent, so their main buttons are on screen. Nothing changes on phones or on wider screens.
 
 ## UI lane: Mines' Start button is on screen on a tablet 561 by 844
 

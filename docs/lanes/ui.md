@@ -54208,7 +54208,67 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 ## Set 1860: the pinned bet panel on a 568 px phone (2026-12-16)
 1. (DECIDED, no change) `sticky-cover` at 320 by 568 and 390 by 568 (batch 1 of 6: 150 screens): the docked bet panel covers the roulette wheel (21 to 36%) and the Mines grid (47 to 54%). Tried: un-dock the panel below 600 px tall (`position: static`): covers 0, but the main action moves from 568 px to Spin 1513 and Start 802 px, so 4 of 4 folds. Reverted. Decision: keep the dock; on a 568 px phone the player scrolls the picture clear of the panel, and the action is the thing that must stay in reach. Recorded, not blocked.
 - Note: `sticky-cover` crashed with "Target page, context or browser has been closed" when run beside another heavy check; run it alone.
-- Queue status: set 1860 item 1 decided. Batches 2 to 6 of `sticky-cover` (chunk_02 to chunk_05 in the scratchpad) and `close-box` next, one at a time.
+2. (DECIDED, no change) `sticky-cover` on all 456 routes at 320 by 568 and 390 by 568 (7 batches, run one at a time): the only other hit is Pack Rip, where the sticky `.pr-actions` bar covers `.pr-fx` (49% at 320, 23% at 390). `.pr-fx` is a screen-blend glow over the pack (`pointer-events: none`), not the pack art, so it is decorative; decided not to change it.
+3. (DONE, no change) `close-box` on all 456 routes at 320 and 390 px: 1,286 dialog checks; Close outside its box or the viewport 0; no Close control 0. `sticky-focus` at 390 and 1280: 542 focused controls over 21 screens, 0 under the top bar.
+- Queue status: set 1860 closed (decisions and clean checks, no code change). Set 1861 next, from the Vision list at the start of the next run.
+
+## Set 1861: the focus ring on Keno and Gumdrop Falls, third attempt (2026-12-16; closed, parked)
+1. (PARKED, Tried: 3 times) The theme ring (`css/theme.css` line 106, `#4a22c8` with `!important`) is 2.1 to 2.8:1 on the dark Keno and Gumdrop Falls boards. Tried: (a) a pale lilac `#d9c8ff` ring on all four screens: Keno Add passes, but the game header links (cream) and Gumdrop's mid-tone pink buttons fail (12 of 218 failing); (b) the lilac limited to controls outside `.game-head`: Keno passes at 1280 and 390, Gumdrop buttons still fail (6 of 218); (c) the lilac by width (`min-width` 901 px, then 1100 px): the light and dark panels switch at widths that depend on layout, so 1024 and 1100 px fail (8 of 188). Reverted: no change. Unblock: a ring that holds on both light and dark (for example a two-tone ring: a light outline and a dark box-shadow halo), tried on Gumdrop's pink stage with focus-contrast. Not a person's decision: the lane can try it next time.
+- Queue status: set 1861 closed (parked item, no change). Set 1862 next, from the Vision list at the start of the next run.
+
+## Set 1862: the Gumdrop Falls focus ring, the two-tone idea (2026-12-16; closed, parked for good)
+1. (PARKED, Tried: 4 times in all) Two-tone ring on `.gdf-opt:focus-visible` (white 3 px outline plus a dark `#1d0a33` box-shadow halo). Outline offset 2 px and a 5 px halo: Buy free spins 2.13:1 (1280 by 800) and 2.59:1 (boost). Outline offset 0 and a 3 px halo: 1.89:1 and 2.40:1; 390 px passes; 1024 px fails. The focus-contrast tool reads the pixels just beside the outline, and those stay pink: the halo is not read. Reverted: no change. Unblock would need a different measure of the ring (for example a 1 px light ring plus a 3 px dark ring drawn outside the outline) and the tool's reading checked against the pixels it samples. Recorded as a known limit: Gumdrop's Buy button stays at 2 to 2.4:1 focus at 1024 and 1280 px; the keyboard audit still passes (it has an outline).
+- Queue status: set 1862 closed (parked, no change). Set 1863 next, from the Vision list at the start of the next run.
+
+## Set 1863: stat rows and a sweep of the shared checks (2026-12-16)
+1. (DONE, UI-1863-1) `stat-align` (390 by 844, all 456 routes in 7 batches; the full run crashes on the browser, so batches): Mines and Mines Boost had the MULTIPLIER and PROFIT values 6 px apart (value tops 260 and 266). Cause: the two value strings have different line heights (1.00× is 42 px, the profit value 36 px), and the MULTIPLIER label wraps differently. Fix, scoped to `.game:is(.mines, .minesboost) .mn-readout`: labels get the Dice readout's two-line height, and values a fixed 30 px line. Check: `stat-align --ids mines,minesboost` exit 0; `audit --ids mines,minesboost` exit 0 at 320 by 568, 390 by 844 and 1280 by 800.
+- Checks run clean this set: `tile-art` (910 tiles, 0 faults), `grid-widows` (clean), `stat-align` (the other 454 routes clean).
+- Queue status: set 1863 closed. Set 1864 next, from the Vision list at the start of the next run.
+
+## Set 1864: the coin-shower, pill and max-balance checks (2026-12-16; closed, no code change)
+1. (CHECKED clean) `shower-line` on all 456 routes in 7 batches (the full run times out; batches are clean): the result line is the pointer target under the coin shower on every route with a result line.
+2. (CHECKED clean) `max-balance` 4 screens, 0 faults; `dot-start` 458 screens at 390 by 844, 0 findings.
+3. (CHECKED, measurement) `two-pill-survey` at 390: 460 routes, 186 with an odds row, 0 stacked two-pill rows, 0 page errors. 22 routes have a last row with one pill spanned by the grid rule; that is the handled case, not a fault.
+- Queue status: set 1864 closed (no code change). The last several sets were checks that came back clean. Set 1865 next: write five new Vision items from the lane goal (phone and desktop look, not checks), each with its check, and start the first.
+
+## Set 1865: the lobby's Boost titles (2026-12-16)
+1. (DONE, UI-1865-1) The lobby had 60 one-word title lines at 320 px, all "Boost" titles. Cause, found in this set: the UI-1787-1 commit (cadcb1e71) only changed the search match to read non-breaking spaces; the non-breaking join it described was never added, so the last word could fall alone. Fix: js/lobby.js line 470 joins the name's last word to the one before it with a non-breaking space (`g.name.replace(/ (\S+)$/, '\u00a0$1')`). Check: `text-widows --ids lobby` at 320, 390 and 1280: one-word last lines 0 (was 60 at 320; 0 at 390 and 1280 before). `audit --ids lobby` exit 0 at 320 and 390; at 1280 by 800 exit 0; `text-spacing --ids lobby` clean; the search match still finds names (its match already reads non-breaking spaces).
+- Queue status: set 1865 item 1 done. Set 1865 items 2 to 5 (queued, each with its check; start at item 2 next run):
+2. Hero text at a desktop window: `overlap.cjs --root .hero-text --widths 1280,1024 --height 800` exits 0 (no text over the hero art). Fix only if it fails.
+3. Cabinet plaque titles at 320 px: `title-sizes.cjs --widths 320` counts at most two sizes per width, and the plaque text is not clipped (`clip-scan --width 320 --height 568` exit 0).
+4. Picture gap at a short phone: `picture-gap.cjs --min 10 --width 320 --height 568` lists no game whose picture has more than 10 px of empty space above or below it; a finding is fixed with a band rule, a recorded limit if the fix moves the main action below the fold.
+5. Lobby shelves at 1280: the first shelf's name and cards sit above the fold at 1280 by 800 (`landscape-check`-style position; measured with a probe, the first card top under 500 px). A finding is fixed in css/app.css, a no-change decision if the lobby already fits.
+
+2. (CHECKED, passes, no change) Hero text: `overlap --root .hero-text` at 1024 by 768, 1280 by 800 and 1920 by 1080: 0 overlaps. (The combined widths run crashed the browser; each width run alone.)
+3. (CHECKED, passes, no change) Cabinet plaques at 320 by 568: `title-sizes` 2 sizes (20 px and 22.4 px) and 16 cabinet screens title by picture with a screen-reader heading (the design); `clip-scan` 0 clipped. The 3 pages without a game title (progress, arcade, play-money) have their own visible headings (arcade h2 "Arcade"; progress h1 "Your numbers"); the title check reads game titles only.
+4. (CHECKED, passes, no change) `picture-gap --min 10 --width 320 --height 568`: 101 pictures, 0 closer than 10 px.
+5. (CHECKED, passes, no change) Lobby shelves at 1280 by 800: first shelf card top 485 px (under 500). At 390 by 844 the shelves sit below the taller phone hero (966 px), as designed.
+- Queue status: set 1865 closed (item 1 shipped as UI-1865-1; items 2 to 5 checked, no change). Set 1866 next: five Vision items from the lane goal, each with its check, written at the start of the next run.
+
+## Set 1866: the lobby's phone first screen, and the smallest lobby text (2026-12-16)
+1. (DONE, UI-1866-1) Lobby tile badges (NEW, FEATURED) were 11 px, the only text under 12 px on the lobby at 320 px. `.tile-frame > .badge { font-size: 12px; }` in css/app.css. Check: `small-text --below 12 --width 320 --height 568 --ids lobby` 0 elements under 12 px; `text-widows --ids lobby --widths 320` 0 one-word lines (unchanged); `audit --ids lobby --widths 320,390` exit 0; `tile-art` exit 0 (every frame inside its tile).
+2. (DECIDED, no change) The phone first screen: at 390 by 844 the featured banner is 396 px tall, so the first shelf card starts at 966 px (the shelf heading at 908). The banner is the lobby's designed hero (its slides are laid out for that height); shrinking it would reflow the slides and is a design call. Kept. The shelves are reached by a scroll, as the hero is meant to lead into them.
+- Items 3 to 5 checked (below): `small-text --below 12 --ids lobby` at 320 by 568 and 390 by 844: 0 elements under 12 px, so the blurb, shelf names and header pills need no change; `text-widows --ids lobby --widths 320`: 0 one-word lines.
+- Queue status: set 1866 closed (item 1 shipped as UI-1866-1; item 2 decided; items 3 to 5 pass). Set 1867 next: five Vision items from the lane goal, each with its check, written at the start of the next run.
+- (Items as they were queued:) 3. lobby tile blurb size at 320 (`small-text --below 12 --ids lobby` lists the blurb only if it is under 12 px; fix only if listed). 4. lobby shelf name at 320 (`text-widows --ids lobby --widths 320` 0 after item 1; `audit` clean). 5. lobby header pills (`Session` and `Your numbers`) at 320 under 12 px (`small-text --below 12`); fix only if listed and the audit stays clean.
+
+## Set 1867: five checks across the lobby and the games (2026-12-16; closed, no code change)
+1. (PASS) Lobby text contrast (`audit contrast --ids lobby`): clean at 390 by 844 and 1280 by 800.
+2. (PASS) Focus return (`focus-return --width 320 --height 568`): 655 dialogs closed by Escape, 0 not opened, 0 focus lost.
+3. (PASS) Keyboard audit (`audit keyboard`, 1280 by 800): clean on 460 screens.
+4. (PASS) Arcade stat boxes (`arcade-hud --widths 1280`): no overflow or null text on 9 routes.
+5. (PASS) Tab titles (`title-check`): 459 of 459 game routes name their game; lobby title "Freeplay".
+- Queue status: set 1867 closed; all five passed with no code change. Set 1868 next: five new Vision items from the lane goal, each with its check, written at the start of the next run. The lane's remaining open items are the parked Gumdrop Falls focus ring (Blocked) and the Plinko bucket floor (games lane).
+
+## Set 1868: a player's look at desktop (2026-12-16; closed, no code change)
+1. (REVIEWED, no defect) Lobby at 1280 by 800 (screenshot): the hero, the Daily tokens card, the New games and Our picks shelves, the header and the tile titles all read cleanly. The Rock Paper Scissors tile is cut at the right edge only because the shelf scrolls (by design).
+2. (REVIEWED, no defect) Keno at 1280 by 800 (screenshot): the board, the 10-hit to 4-hit odds rows (5 then 3 pills, the last row centred), the bet line and the Play button all fit the window.
+- Queue status: set 1868 closed. Desktop reads clean in the two screens looked at; the recorded open items are the parked Gumdrop Falls focus ring and the games lane's Plinko bucket floor. Set 1869 next: five new Vision items from the lane goal, each with its check, written at the start of the next run.
+
+## Set 1869: Plinko on short phones, and the dead band rules (2026-12-16)
+1. (DONE, UI-1866-2) The Plinko short-phone bands from sets 1680 and 1681 target `.pl-screen`, which the board no longer uses (it is `.plk-board`). So they never applied, and at 320 by 568 the Bet button ended at 712 px (fold 568); at 390 by 664 at 724 px (fold 664). Fix, in css/app.css: a band for phones up to 700 px tall with the board at 180 px wide (`.plk-board`); a band for 360 px wide and 600 px tall with the board at 140 px, the panel padding 10 px and gaps 8 px, and the Bet button (`.plk-go`, class `big`) at 44 px (`!important`, because `.big` wins otherwise). Check: `fold-check --width 320 --height 568 --ids plinko,plinkoboost` 0 folds (Bet bottom 570 before the 140 px board, 0 after); `fold-check --width 390 --height 664` 0 folds; `audit --ids plinko,plinkoboost` exit 0 at 320 by 568 and 390 by 664; `overlap-check --ids plinko --width 320 --height 568` 0 overlaps; small text under 11 px: only the existing 7 px bucket labels (games lane floor), no new ones. Screenshot read by eye at 320 by 568: the board is smaller and still legible, the Bet button fully on screen.
+- Recorded: the Plinko bucket numbers stay at 7 px (games lane's `css/plinko.css` floor), unchanged.
+- Queue status: set 1869 closed (item 1 shipped as UI-1866-2). Set 1870 next: five new Vision items from the lane goal, each with its check, written at the start of the next run.
 
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
