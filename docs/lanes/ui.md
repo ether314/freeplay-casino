@@ -54460,3 +54460,11 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. Arcade mini-game stat boxes at 320 px: `arcade-hud.cjs --widths 320`. Check: exit 0.
 5. The coin art on the featured banner at 1280 px: `picture-gap.cjs --min 10 --width 1280 --height 800 --ids lobby`. Check: 0 under 10 px.
 - Queue status: set 1883 queued. Start item 1 at the next run.
+
+### Set 1883 results (2026-12-16)
+- Item 1 (DONE for slots only): `.cabinet` parts inside the cabinet at 390 px: slots 63 parts, 0 outside. dice, keno and roulette have no `.cabinet` element (their stages use other markup), so the check did not measure them. Scope limit recorded; not extended in this set.
+- Item 2 (DONE, clean): `overlap-check.cjs --ids dice,keno,slots,roulette --width 320 --height 568`: 191 controls, 4 routes, 0 overlapping pairs.
+- Item 3 (DONE, no new fault): `audit.cjs contrast --widths 320 --height 568`: 469 screens; 18 lines, all the known Plinko bucket labels.
+- Item 4 (DONE, clean): `arcade-hud.cjs --widths 320`: no overflow or null text on 9 arcade routes.
+- Item 5 (DONE in form, measured nothing): `picture-gap.cjs --ids lobby` reports 0 pictures on the lobby, so the featured banner's coin art was not measured. Open: a lobby picture-gap probe is needed; queued for set 1884.
+- Queue status: set 1883 complete. Next: set 1884, five new Vision items, written at the next run.
