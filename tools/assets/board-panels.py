@@ -145,11 +145,15 @@ def selftest():
         SCENE, sys.argv, owner_of = old_scene, old_argv, real_owner
     after2 = open(path2, encoding="utf-8").read()
     shutil.rmtree(tmp2)
-    ok2 = rc2 == 0 and owned not in after2 and after2 != planted2
+    def boards_in(text):  # queue 247 (1): the listed boards of a copy
+        mm = LIST.search(text)
+        return [x.strip() for x in mm.group(2).split(",")] if mm else []
+    kept = boards_in(after2) == [b for b in boards_in(planted2) if b != owned]
+    ok2 = rc2 == 0 and owned not in after2 and after2 != planted2 and kept
     real_after = hashlib.sha256(open(SCENE, "rb").read()).hexdigest()
     real_ok = real_before == real_after
     if ok and ok2 and real_ok:
-        print(f"SELFTEST owner-less removal refused, copy unchanged; owned extra removed by --write; real list unchanged; copy of {len(found())} boards")  # queue 246 (2)
+        print(f"SELFTEST owner-less removal refused, copy unchanged; owned extra removed by --write; other boards kept; real list unchanged; copy of {len(found())} boards")  # queue 246 (2), 247 (1)
     else:
         print(f"SELFTEST FAILED: owner-less refused={ok}, owned removed={ok2}, real list unchanged={real_ok}")
     return 0 if (ok and ok2 and real_ok) else 1
