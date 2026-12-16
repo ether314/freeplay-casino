@@ -17324,3 +17324,10 @@ QUEUE 227 (open, each with its check; written 2026-12-16):
 1. Vision: the lobby-cover-boxes probe prints per-family counts at 320 px DPR 2 as well (the narrowest phone), so the record covers the three phone widths. Check: the line prints and the gate exits 0.
 2. Vision: the `Blocked` lines in this file name their REVIEW.md item by its date, so a later session finds both. Check: each Blocked line for queues 224 to 226 names its REVIEW.md item.
 3. Vision: add the 1280 px desktop count to the gate's summary (one line) so the floor's number is in one place. Check: the summary line prints and the gate exits 0.
+RESULT queue 227 (1), 2026-12-16, DONE: `art-checks.sh` prints `320 px at DPR 2: table 0 of 120 upscaled, dice 0 of 50, other 0 of 4` (informational). Full `--quick` gate: exit 0, every block exit 0 (quick9).
+RESULT queue 227 (2), 2026-12-16, DONE, no change needed: the Blocked lines that exist name their REVIEW.md item by date (queue 225 (2) to REVIEW 2026-12-16 "1020 px re-render"). Queue 224 has no Blocked line, so there is no item to name.
+RESULT queue 227 (3), 2026-12-16, DONE, no change needed: the 1280 px count already prints on the `lobby-desktop-floor` line (`3 upscaled (floor 3)`), so the summary is that line.
+QUEUE 228 (open, each with its check; written 2026-12-16):
+1. Vision: the lobby-cover-boxes probe run at 390 px DPR 3 is printed as informational (already) and the 1920 DPR 3 line is added for the record. Check: the line prints and the gate exits 0.
+2. Vision: keep the art gate under ten minutes: time the `--quick` run and write the figure in this file, so a session knows whether a background wait is needed. Check: the timed figure is recorded.
+3. Vision: the `Usage:` line in this file names both figures on every session start, once a usage display is visible to the lane. Check: a session that sees a figure writes it here.
