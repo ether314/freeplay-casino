@@ -54565,3 +54565,9 @@ The 18 Plinko bucket labels fail 4.5:1 at 320 px (set 1878), and they are the on
 4. Plinko small text below 11 px at 390 px: `small-text.cjs --below 11 --width 390 --height 844 --ids plinko`. Check: the 7 px bucket labels are the only entries; a decision recorded for them.
 5. Plinko fold at 390 px: `fold-check.cjs --width 390 --height 844 --ids plinko,plinkoboost`. Check: 0 folds.
 - Queue status: set 1889 queued. Start item 1 at the next run.
+
+### Set 1889: the Plinko bucket labels (PARKED with evidence, 2026-12-16)
+- Tried 1: white bucket labels with a dark text-shadow (`css/plinko.css` line 36): 36 lines fail at 320 and 390 px, 1.93 to 3.38:1. Worse than black on the dim buckets (black gives 1.28:1). Reverted; the file is back to the games lane's version (git status clean for css/plinko.css).
+- Why text colour cannot fix it: the mid-tone buckets (for example rgb 95,86,30 and 135,67,32) sit between the two thresholds: black gives at most 1.28:1 on them and white at most 3.38:1. Only a pale label plate behind the number (a markup or background change in `js/games/plinko.js` and `css/plinko.css`) can reach 4.5:1 with black text.
+- Blocked: the fix changes the games lane's bucket markup and look, which is its decision. Logged for the games lane in `docs/lanes/cross-lane.md` with this evidence. The ui lane does not change the bucket markup.
+- Items 2 to 5 of set 1889 depend on item 1 being done; they are skipped for this set. The 320 px contrast sweep stays at 18 known lines (all Plinko), which is the recorded state.
