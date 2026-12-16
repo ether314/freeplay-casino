@@ -17414,3 +17414,11 @@ QUEUE 237 (open, each with its check; written 2026-12-16):
 1. Vision: the `board-panels` check says which lane owns each new board (from the commit that added its selector), so a cross-lane note names the right lane without a search. Check: the check's output names the owning commit for each finding.
 2. Vision: a `board-panels.py --write` dry-run mode prints the boards it would add without writing, so a session can read the change first. Check: the dry run prints the boards and leaves `css/scene.css` unchanged.
 3. Vision: put the board-panels count (84 boards, 0 findings) in the lane notes' log line, so the trend is one number per run. Check: the count appears in the notes.
+RESULT queue 237 (1), 2026-12-16, DONE: each missing board's finding names the commit that last changed its selector (`(last changed in 50a20e9c5 Bracket Pick ...)`), so the cross-lane note names the right lane.
+RESULT queue 237 (2), 2026-12-16, DONE: `python3 tools/assets/board-panels.py --write --dry-run` prints what `--write` would add and remove, and leaves css/scene.css unchanged (it printed `add .brk-board`, `add .trk-board`).
+RESULT queue 237 (3), 2026-12-16, DONE: board-panels at queue 237: 86 boards, 0 findings (after the `.brk-board`/`.trk-board` fix); the next run reads this number.
+A note on the gate output: a check piped into `tail` exits 0 whatever it found; the `check exit 0` I first saw was `tail`'s code. The check on its own exits 1 with the findings (this is the shell habit in docs/lanes/README.md).
+QUEUE 238 (open, each with its check; written 2026-12-16):
+1. Vision: `board-panels --check` prints its owner note only for missing boards; the extra (listed but no longer flat) boards get the commit that last touched their selector too. Check: an extra board's finding names a commit, and the check exits 1 on a planted extra.
+2. Vision: the `--dry-run` output lists each board with its owner note, so a session sees the lane before it writes. Check: the dry run prints the owner note per added board.
+3. Vision: record the board-panels count on every `--blocks` verdict line (`boards 86, 0 findings`), so the verdict shows the list is current without reading the table. Check: the verdict carries the count and the gate exits 0.
