@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Checks that the three packs of each Pack Rip set (Sprout, Ember, Prism) do not show mascots of the same hue.
+
+The mascots come from the dict in pack_art.py (the one check_mascots.py compares with banner.py); each mascot's hue is the `hue` field of its
+creature in js/games/packrip-cards.js, which the Blender builder uses as the body color. Rounds 63 and 67 found the rows that repeat a hue by
+looking at 200 px sheets of the packs; this does the same by number, so a new set or a changed mascot is checked before it ships. Two mascots of one
+set closer than --min degrees on the hue circle are a clash, unless the pair is in KNOWN with its reason. Exits 1 on a clash that is not known,
+and on a KNOWN entry that no longer clashes (so the list cannot rot).
+
+    python3 tools/assets/packrip/row_hues.py [--min 30]
+    python3 tools/assets/packrip/row_hues.py --control   # plants a clash in one set; passes only if the check reports it
+    python3 tools/assets/packrip/row_hues.py --list      # prints every set's three hues
+"""
+import json, os, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, HERE)
+from check_mascots import pack_table  # noqa: E402  (check_mascots exits on import only when run as a script, see below)
+
+TIERS = ("sprout", "ember", "prism")
+# (set, tier a, tier b): the reason the pair stays
+KNOWN = {
+    ("frostveil", "ember", "prism"): "every Legend (195, 160, 200) and Mythic (205, 170) of this ice set is blue or cyan, so the pair cannot be separated by the choice of mascot; the Sprout (orange) breaks the row instead",
+    ("papermere", "ember", "prism"): "a yellow Lion (48) and an orange Queen (20) on pale paper; the Hart (225, blue) would repeat the blue Sprout, and the Mythic halo and finish set the Queen apart",
+}
+
+
+def hues():
+    js = ("import { SETS, setById } from '%s/js/games/packrip-cards.js';"
+          "const o = {}; for (const s of SETS) o[s.id] = setById(s.id).creatures.map((c) => c.hue);"
+          "console.log(JSON.stringify(o));" % ROOT)
+    out = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+def gap(a, b):
+    d = abs(a - b) % 360
+    return min(d, 360 - d)
+
+
+def clashes(table, hue, limit):
+    found = []
+    for setid, ids in sorted(table.items()):
+        h = [hue[setid][i] for i in ids]
+        for a in range(3):
+            for b in range(a + 1, 3):
+                if gap(h[a], h[b]) < limit:
+                    found.append((setid, TIERS[a], TIERS[b], h[a], h[b], gap(h[a], h[b])))
+    return found
+
+
+def main():
+    limit = int(sys.argv[sys.argv.index("--min") + 1]) if "--min" in sys.argv else 30
+    table, hue = pack_table(), hues()
+    if "--list" in sys.argv:
+        for setid, ids in sorted(table.items()):
+            print(setid.ljust(11), " ".join("%s %3d" % (t, hue[setid][i]) for t, i in zip(TIERS, ids)))
+        return 0
+    if "--control" in sys.argv:
+        k = sorted(table)[0]
+        bent = dict(table)
+        ids = list(bent[k])
+        # point the Prism mascot at a creature whose hue is within a few degrees of the Sprout's
+        target = hue[k][ids[0]]
+        ids[2] = min(range(len(hue[k])), key=lambda i: (gap(hue[k][i], target), i == ids[0]))
+        bent[k] = ids
+        got = [c for c in clashes(bent, hue, limit) if c[0] == k]
+        ok = bool(got)
+        print(("ok" if ok else "FAIL") + f": the control (a Prism mascot of the Sprout's hue in {k}) is reported: {got}")
+        return 0 if ok else 1
+    found = clashes(table, hue, limit)
+    bad = 0
+    seen = set()
+    for setid, ta, tb, ha, hb, g in found:
+        key = (setid, ta, tb)
+        seen.add(key)
+        if key in KNOWN:
+            print(f"known: {setid} {ta} {ha} and {tb} {hb} ({g} apart): {KNOWN[key]}")
+        else:
+            print(f"FAIL: {setid}: {ta} hue {ha} and {tb} hue {hb} are {g} degrees apart (under {limit})")
+            bad += 1
+    for key in sorted(KNOWN):
+        if key not in seen:
+            print(f"FAIL: KNOWN lists {key} but it no longer clashes; remove it")
+            bad += 1
+    print(f"{'FAIL' if bad else 'ok'}: {len(table)} sets, {len(found)} close pairs under {limit} degrees, {bad} not accepted")
+    return 1 if bad else 0
+
+
+sys.exit(main())
