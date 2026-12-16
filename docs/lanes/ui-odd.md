@@ -9343,7 +9343,7 @@ The queue has no unblocked item. Five new items, each with its check:
 
 ## Queue for set 1638 (item 1 done; item 2 next)
 1. (done in set 1638 item 1: 0 folds at 320 by 568; small targets 0 to 16, recorded)
-2. Dragon Tiger at 320 by 568 (Deal 847 px) and Five Card (689 px): the same method, one family each. Check: as item 1, on dragontiger and fivecard.
+2. (done in set 1638 item 2: 0 folds on Dragon Tiger and Five Card at 320 by 568; small targets 0 to 32, recorded)
 3. The 360 by 800 fold count on every route (the committed secondary bar): fold-check.cjs --width 360 --height 800 in the background with a wait on its process. Check: the count and the families recorded; no rule until the list is written.
 
 ## Queue for set 1635 (done; items 1 and 2 recorded in sets 1636 and 1637)
