@@ -501,6 +501,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Marbles fits a tablet-width window at 800 to 900 px tall
+
+- On a window 480 to 600 px wide and 800 to 900 px tall, the Marbles screen is zoomed to 90%, so its Start race button sits above the 844 px fold. Its pick squares and back link stay at their size, since 49 px squares pushed the screen below the fold again. Phone and desktop widths are unchanged.
+
 ## UI lane: Marbles, Pachinko, Gem Breaker, Gem Stack, Coin Pusher and Wheel fit a tablet 561 by 844
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), these six games are drawn at 90 percent, so their main buttons are on screen. Nothing changes on phones or on wider screens.
