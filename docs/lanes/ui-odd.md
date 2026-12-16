@@ -9341,6 +9341,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - Before: Deal 726 to 782 px (no band rule applied at 100%; felt 205 to 555). Rule (app.css UI-O1638-1): at 340 px and less, 600 px tall and less, the Baccarat felt is 240 px and the stage 80%. After: folds 0; overlaps 0 (36 controls); 390 by 844 folds 0; 320 by 640 unaffected (outside the 600 px band).
 - Trade-off recorded: small tap targets on these two routes rise from 0 to 16 (bet-zone chips shrink at 80%). The fold outranks the tap size, as on Keno and Bingo; the zoom stays.
 
+## Set 1638 item 3 (360 by 800 fold count, 2026-12-16)
+- 474 routes, 11 folds (fold-check.cjs --width 360 --height 800). Stage gaps outside the band: 0.
+- Balloon Pump and boost (Deal 814), Pair Flip and boost (Deal 813), Hot Cold and boost (Deal 832), Treasure Dig and boost (Deal 832), Dial Window and boost (Deal 830): all 13 to 32 px under. Lottery (Draw 904): the known 360 by 800 case (UI-O1352-1, the Draw at 883 px was decided earlier; now 904 on this tree).
+
+## Queue for set 1639 (next; written 2026-12-16)
+1. Pair Flip and Balloon Pump at 360 by 800 (813 and 814 px, 13 and 14 px under): one band zoom at 0.95 (the 360 px band, 780 to 820 px tall), for those four routes. Check: fold-check 360 by 800 0 folds on pairflip, pairflipboost, balloonpump, balloonpumpboost; overlap-check 360 by 800 0 on those routes.
+2. Hot Cold and Treasure Dig at 360 by 800 (832 px, 32 px under): a 0.9 band zoom, one family at a time. Check: as item 1, on hotcold, treasuredig and their boosts.
+3. Dial Window at 360 by 800 (830 px): measured alone first, because its sectors overlap at the 12 by 12 corners (see KNOWN_OVERLAPS). Check: fold-check 0 folds on dialwindow; overlap-check 0 new pairs.
+4. Lottery's Draw at 360 by 800 (904 px): re-measure the UI-O1352-1 decision on this tree before changing it. Check: the table of zoom against Draw bottom, recorded in these notes.
+
 ## Queue for set 1638 (item 1 done; item 2 next)
 1. (done in set 1638 item 1: 0 folds at 320 by 568; small targets 0 to 16, recorded)
 2. (done in set 1638 item 2: 0 folds on Dragon Tiger and Five Card at 320 by 568; small targets 0 to 32, recorded)
