@@ -9178,9 +9178,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (768 by 1024, 456 routes): folds 0 of 456 action buttons; under 44 px 0 of 5892 targets.
 - Item 3 (561 by 844, secondary bar): folds 18 (baccarat and boost, bingo, blackjack, coin pusher, diceduel and boost, gembreaker, gemstack, gumdropfalls and boost, keno and boost, marbles, mines and boost, pachinko, wheel). The same 18 routes give the same bottom pixels on the tree before set 1607 (worktree 91c457745^), so these are pre-existing, not a regression. The earlier 561 by 844 clean record covered only the 50-route set. Queued as a fold item for a later set.
 
-## Queue for set 1617 (start item 1 next)
+## Set 1617 item 2 (Keno at 561 by 844, 2026-12-16)
+- Play was 933 px against 844 (the 0.9 zoom gave 877, 0.8 clears it). Fix (UI-1617 comment, css/app.css): Keno and boost screens zoomed 0.8 in the 480 to 600 px, 800 to 900 px band. Result: folds 0, overlaps 0 on 2 routes. Cost: targets under 44 px 0 to 162 of 178 on those two routes (the cells draw smaller). Decided: the fold outranks the tap size, as in the lane's rule; the cost is recorded here, and the board's cell size is the next thing to look at for a later set.
+
+## Queue for set 1617 (item 1 parked, item 2 done; item 3 next)
 1. (tried and parked in set 1617, see Blocked) Vision: the 561 by 844 folds, in order of size: Blackjack (Deal 947 px against 844, 103 under), Keno and Boost (Play 933), Baccarat and Boost (892). Take Blackjack first: measure its stage's height at 561 by 844 (fold-check and a probe of the bet panel), then a band rule for 480 to 600 px wide and 800 to 900 px tall. Check: fold-check at 561 by 844, 390 by 844 and 412 by 915 (no new fold); overlap-check at the same bars.
-2. Vision: Keno and Boost at 561 by 844 (Play 933 against 844): the board height is the cause (set 1512 record: the board is 564 px tall at 667 by 375). Test one board height cap in the 480 to 600 px band. Check: fold-check at 561 by 844; overlap-check on keno and kenoboost at 561 by 844 and 390 by 844.
+2. (done in set 1617, the cost recorded) Vision: Keno and Boost at 561 by 844 (Play 933 against 844): the board height is the cause (set 1512 record: the board is 564 px tall at 667 by 375). Test one board height cap in the 480 to 600 px band. Check: fold-check at 561 by 844; overlap-check on keno and kenoboost at 561 by 844 and 390 by 844.
 3. Vision: Baccarat and Boost at 561 by 844 (Deal 892 against 844): the 0.9 zoom of UI-O1363-1 is for 412 by 915; test the same 0.9 zoom for 480 to 600 px wide at 800 to 900 px tall. Check: fold-check at 561 by 844 and 412 by 915; tap-size on baccarat at 561 by 844 (under-44 recorded).
 
 ## Queue for set 1616 (items 1 to 3 done)
