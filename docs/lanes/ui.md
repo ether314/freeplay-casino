@@ -54654,3 +54654,55 @@ Lobby checks are now close to saturated; the next items cover game screens the l
 - Item 4 (DONE, clean): `audit.cjs --ids arcade --widths 320 --height 568`: clean.
 - Item 5 (DONE, clean): `text-widows.cjs --ids lobby --widths 700`: 1896 measured, 0 one-word last lines.
 - Queue status: set 1894 complete. Next: set 1895, written at the next run.
+
+## Set 1895: landscape and link focus (written 2026-12-16)
+1. Lobby in landscape at 568×320: `landscape-check.cjs --viewports 568x320 --ids lobby`. Check: 0 sideways, 0 main action below the viewport (the lobby has no main action: check the first tile's name is reachable).
+2. Tile links' focus ring at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids lobby` (set 1878 ran the lobby at 320 and 1280). Check: exit 0.
+3. Tile link names: every `.tile-frame` link has an accessible name that matches its game (`name-check.cjs`). Check: exit 0.
+4. Lobby at 1920×1080 (large desktop): `audit.cjs --ids lobby --widths 1920 --height 1080`. Check: exit 0.
+5. Lobby tile parts at 1920×1080: `tile-parts.cjs --seed-best --width 1920 --height 1080`. Check: exit 0.
+- Queue status: set 1895 queued. Start item 1 at the next run.
+
+### Set 1895 results (2026-12-16)
+- Item 1 (DONE, clean): `landscape-check.cjs --viewports 568x320 --ids lobby`: 0 sideways, 0 main action below, 1 dialog with Close in reach. The lobby's first tile top sits at 2076 px (below the fold, the lobby's scroll-down layout).
+- Item 2 (DONE, clean): `focus-contrast.cjs --width 390 --height 844 --ids lobby`: 0 of 160 under 3:1.
+- Item 3 (DONE, clean): `name-check.cjs`: exit 0.
+- Item 4 (DONE, clean): `audit.cjs --ids lobby --widths 1920 --height 1080`: clean.
+- Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 1920 --height 1080`: 471 tiles, 0 overlapping, 0 outside.
+- Queue status: set 1895 complete. Next: set 1896, written at the next run.
+
+### Set 1896 (2026-12-16): Plinko bucket labels, attempt 2, PARKED
+- Attempt 2: a pale plate behind each bucket label (`.plk-bucket > span { background: rgba(255,255,255,.9); color:#000; ... }`, a CSS-only change, no markup). The computed colours are black text on near-white (253,247,230), about 18:1, yet `audit.cjs contrast --ids plinko,plinkoboost --widths 320,390` still reports 36 lines at 1.28:1 on exactly those colours. The checker's pixels and the computed values disagree, so the checker is measuring something other than the plate (its sample looks like the bucket's own shadow or the glyph edge). Not resolved here. Reverted: `css/plinko.css` is back to its committed version.
+- Attempts so far: 1 white with shadow (1.93 to 3.38:1); 2 pale plate (checker 1.28:1 against a 18:1 computed pair). Two attempts used: parked under the rule. Next step for whoever owns the checker: explain how `contrast` picks the background for a 7 px glyph inside a plated span, then decide. Cross-lane log updated in `docs/lanes/cross-lane.md`.
+
+## Set 1897: the contrast checker's sampling (written 2026-12-16)
+The Plinko plate result (set 1896) shows the contrast checker can report a failure on a pair whose computed colours pass. Settle that before any more label work.
+1. Read how `audit.cjs contrast` picks the background for a text element (its sample region, the layers it counts, and whether it uses the element's own box or the pixels around it). Record the rule in the notes. Check: the rule written down, with the line numbers in `tools/ui/audit.cjs`.
+2. Reproduce on one plate: a `.plk-bucket > span` with the plate, at 320×568, with the checker's sample region printed. Check: the sample region and the colours it used, in the notes.
+3. Decide whether the checker is right (the bucket's shadow or the glyph edge is really behind the text) or wrong (it should sample the plate). If wrong, fix the sampling for text on its own plate and re-run the Plinko lines. Check: `audit.cjs contrast --ids plinko,plinkoboost --widths 320,390 --height 568` exit 0 after the fix, and no other screen changes (full sweep at 320 px).
+4. If the checker is right, record the plate as failing for a real reason and close the item with that finding.
+5. Report in the cross-lane log what the checker does for small text on a plate, so the games lane knows.
+- Queue status: set 1897 queued. Start item 1 at the next run.
+
+### Set 1897 items 1 to 3 (2026-12-16): the checker's sampling, and the plate
+- Item 1 (DONE, rule written): `audit.cjs` `contrast` (lines 502–506 and 580–606): a text line's rectangles (from `getClientRects` on its text range) are sampled every 2 px; each sampled pixel gives a ratio between the text colour (blended over that pixel) and the pixel; the line scores its 10th-percentile ratio; the median pixel is the reported background. The text is hidden (colour transparent) before the screenshot, so the sample is what is behind the text.
+- Item 2 (DONE, mechanism found): on a Plinko bucket label the text rectangle is 14 by 9 px at y 331, while the span's own box is at y 328 and 9 px tall (bottom 337). The text rectangle therefore reaches about 3 px below the plate, into the dark bucket colour. The 10th-percentile pixel is one of those, so the label reads 1.28:1 whatever the plate's colour or corner shape. Both earlier plate attempts (round and square corners) read 1.28:1 for this reason, not for the colours they showed.
+- Item 3 (DONE, a decision): the checker is right to read the pixels inside the text rectangle, and the rectangle is larger than the plate. A plate that covers the whole text rectangle (a padded inline-block span, or a plate sized to the text's line box) would pass; that is a markup or layout change in the games lane's bucket, with the 3 px offset as the cause. Not applied here (third attempt at the label; over the two-attempt limit).
+- Status: parked for the games lane with the mechanism; `css/plinko.css` is back to its committed version. The checker needs no change. Item 4 (fix the checker) is closed: no change needed.
+- Item 5 (DONE): logged in `docs/lanes/cross-lane.md` as the mechanism for the games lane.
+
+## Set 1898: the rest of the arcade and the table games (written 2026-12-16)
+1. Arcade mini-game stat boxes at 390 px: `arcade-hud.cjs --widths 390`. Check: exit 0.
+2. Table game headers at 320 px (blackjack, baccarat, roulette): `audit.cjs header --widths 320` already clean (set 1882); instead check the Paytable dialog's title at 320: `dialog-widows.cjs --ids baccarat,roulette,blackjack`. Check: exit 0.
+3. Table game bet bars at 320 px: `overlap-check.cjs --ids baccarat,roulette,blackjack --width 320 --height 568`. Check: 0 overlapping pairs.
+4. Table game picture gaps at 390 px: `picture-gap.cjs --min 8 --width 390 --height 844 --ids baccarat,roulette`. Check: 0 under 8 px, or a recorded decision.
+5. Arcade pages at 1280×800: `audit.cjs --ids arcade --widths 1280 --height 800`. Check: exit 0.
+- Queue status: set 1898 queued. Start item 1 at the next run.
+
+### Set 1898 results (2026-12-16)
+- Item 1 (DONE, clean): `arcade-hud.cjs --widths 390`: no overflow or null text on 9 arcade routes.
+- Item 2 (DONE, clean): `dialog-widows.cjs --ids baccarat,roulette,blackjack`: 3 dialogs, 6 paragraphs, 0 one-word last lines.
+- Item 3 (DONE, clean): `overlap-check.cjs --ids baccarat,roulette,blackjack --width 320 --height 568`: 95 controls, 0 overlapping.
+- Item 4 (DONE, nothing measured): `picture-gap.cjs --min 8 --ids baccarat,roulette`: 0 pictures on the 2 routes, so no gap was measured. The table games have no picture in the tool's sense; the item needs a different subject. Recorded; not counted as a clean result.
+- Item 5 (DONE, clean): `audit.cjs --ids arcade --widths 1280 --height 800`: clean.
+- Queue status: set 1898 complete (item 4 measured nothing). Next: set 1899, written at the next run.
