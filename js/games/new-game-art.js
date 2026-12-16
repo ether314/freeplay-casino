@@ -1549,3 +1549,16 @@ export const artThreeDoors = () => {
   });
   return frame('threedoors', ...out);
 };
+
+export const artTileMatch = () => {
+  // four tiles: two of one color (a circle and a square, outlined gold) beside two others
+  const out = [];
+  const tiles = [['#c0262d', 0], ['#c0262d', 1], ['#2f5fd0', 0], ['#1f8a4c', 1]];
+  tiles.forEach(([color, sq], i) => {
+    const x = 20 + i * 42;
+    out.push(el('rect', { x: x - 17, y: 54, width: 34, height: 44, rx: 8, fill: '#fffdf6', stroke: i < 2 ? GOLD : '#7a6a90', 'stroke-width': i < 2 ? 4 : 2 }));
+    if (sq) out.push(el('rect', { x: x - 10, y: 66, width: 20, height: 20, rx: 3, fill: color }));
+    else out.push(el('circle', { cx: x, cy: 76, r: 11, fill: color }));
+  });
+  return frame('tilematch', ...out);
+};

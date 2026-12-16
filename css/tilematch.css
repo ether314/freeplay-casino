@@ -1,0 +1,32 @@
+/* Tile Match (games lane): four drawn tiles in a row (a colored circle or square and its name); the paired tiles are outlined gold; the hand is named underneath. */
+.tilematch { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.tilematch .game-head { width: 100%; }
+.tmt-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.tmt-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.tmt-die { aspect-ratio: 1 / 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; background: #fffdf6; border: 2px solid #1b1230; color: #1b1230; font-weight: 800; }
+.tmt-die.empty { background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 4px, transparent 4.5px) center / 26px 26px no-repeat, rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+.tmt-die b { font-size: 34px; line-height: 1; font-weight: 800; }
+.tmt-die.c0 b { color: #c0262d; }
+.tmt-die.c1 b { color: #2f5fd0; }
+.tmt-die.c2 b { color: #1f8a4c; }
+.tmt-die.c3 b { color: #c8901a; }
+.tmt-die small { font-size: 11px; text-align: center; line-height: 1.1; }
+.tmt-die.scoring { background: #f2c75c; border-color: #fff3c4; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.tmt-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
+.tmt-risk { display: flex; gap: 8px; justify-content: center; }
+.tmt-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.tmt-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.tmt-riskbtn:disabled { opacity: 0.6; }
+@media (max-width: 359px) { .tmt-die b { font-size: 28px; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .tilematch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .tilematch .game-head { grid-column: 1 / -1; }
+  .tilematch .tmt-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .tilematch .tmt-die { aspect-ratio: 1 / 1; }
+  .tilematch .tmt-die b { font-size: 30px; }
+  .tilematch .tmt-hand { margin-top: 6px; }
+  .tilematch .dice-message, .tilematch .bj-panel, .tilematch .hint { grid-column: 2; width: 100%; margin: 0; }
+  .tilematch .hint { display: none; }
+  .tilematch .tmt-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .tilematch .bj-panel { gap: 6px; }
+}
