@@ -9357,10 +9357,27 @@ The queue has no unblocked item. Five new items, each with its check:
 - A band zoom is taken only when the fold clears and the small tap targets it adds stay small: up to about 40 on the family's routes (the card and board cases of sets 1637 to 1640: 8 to 37). A family that would add more (the dice tables: 514) is a decided scroll, recorded with the numbers.
 - Test before writing a rule: fold-check at 320 by 568, overlap-check at 320 by 568 and 390 by 844, and a tap-size comparison with the zoom against the unzoomed build (git stash). Revert the rule when the trade fails.
 
-## Queue for set 1642 (next; written 2026-12-16)
-1. The Deal families at 320 by 568 that fold by less than 60 px (the policy above): list them from the set 1640 count (scratchpad f320q.txt, action Deal), take the smallest first, and test each with the tap comparison. Check: each family either a rule with its tap numbers recorded, or a decided scroll with its numbers.
-2. The Spin and Flip families at 320 by 568 (SPIN 41 plus 16, Flip 21): the same test, one family at a time. Check: as item 1.
-3. Keno and Keno Boost at 375 by 667 and 390 by 844 folds: the tall grid stays a known limit; record its tap cost at 0.75 (set 1625) against the fold, so the limit is written with numbers. Check: the note in the notes with the figures.
+## Set 1642 items 1 and 2 (the 320 by 568 Deal and Spin families under the policy, 2026-12-16)
+- Deal folds under 60 px (72 routes, 570 to 625 px): a 0.85 trial gives 0 folds, but 424 of 876 targets under 44 px (0 before). Reverted; decided scroll.
+- Spin and Flip (62 routes): a 0.85 trial leaves 43 folds (the deeper slot cabinets) and adds 239 small targets (0 before, measured on the 685 targets). Reverted; decided scroll.
+- Both fail the policy by a wide margin; the card and board cases that did pass (sets 1637 to 1640) added 8 to 37 small targets each.
+
+## Set 1642 item 3 (Keno at 375 by 667 and 390 by 844: the known limit, with its numbers)
+- Keno's grid is 1320 px tall at 375 by 667 (Play at 1320), a page-length board; the 75% zoom of set 1625 is the only one tried for the short desktop bars and gave 160 to 168 small targets there. At 375 by 667 a zoom to the fold would need about 50%, with cells near 20 px. Decision: a known limit, a scroll; recorded with these numbers.
+
+## Set 1643 item 1 (the 360 by 800 tap census, 2026-12-16)
+- 6083 targets checked, 88 under 44 px. By route: Lottery 50 (49 before its set 1639 rule, so one added), Hot Cold and Treasure Dig 5 each per route (the set 1639 zooms: 0 before), Balloon Pump 3, Pair Flip 3 and Dial Window 3 per route (0 before). The lane's additions at this bar: about 40 targets, all on the routes named in sets 1639.
+- Decision: kept (the fold on those routes is the trade). The per-family baselines of set 1639 are the reference; no rule changed.
+
+## Queue for set 1643 (item 1 done; item 2 next)
+1. (done in set 1643 item 1: 88 small targets at 360 by 800, about 40 from this lane's set 1639 rules; kept)
+2. The tap census at 412 by 915 across all routes (the primary phone bar), background, same wait. Check: the count recorded; the primary bar must stay at 0 small targets for families it did not change (any count is a finding for the next section).
+3. The decided scrolls at 320 by 568 (the dice Roll, the card Deal of 72 routes, Spin and Flip, Keno): a screenshot pair per family at 320 by 568 (scratchpad, not the repo), to check that the Roll and Deal buttons are reachable by a visible scroll and not hidden. Check: the screenshots exist in the scratchpad; one line per family recorded.
+
+## Queue for set 1642 (done; set 1643 next)
+1. (done in set 1642 items 1 and 2: decided scroll, with the numbers recorded above)
+2. (done in set 1642 item 2: decided scroll)
+3. (done in set 1642 item 3: Keno a known limit, numbers recorded)
 
 ## Queue for set 1641 (done or decided; set 1642 next)
 1. (decided scroll, set 1641 item 1: the dice tables' Roll at 320 by 568; see the record above)
