@@ -54336,3 +54336,11 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 4. Reduced motion: confirm the lobby hero and tiles set no animation when `prefers-reduced-motion: reduce` is on (computed `animation-name` is `none` or duration ≤ 0.01 s). Check: a Playwright probe over lobby, dice, keno; exit 0.
 5. Long names: the longest game title in `js/main.js` at 320 px in the lobby tile. Check: `name-check.cjs` and `clip-scan.cjs --width 320 --height 568 --ids lobby`: both exit 0.
 - Queue status: set 1876 items 1 to 5 queued. Start item 1 at the next run.
+
+### Set 1876 results (2026-12-16)
+- Item 1 (DECIDED, scroll case, no code change): `fold-check.cjs --width 360 --height 740` on the twelve screens: 8 folds (baccarat 839, bingo 829, coinflip 788, keno 1388, lottery 1008, plinko 772, slots 781, waterjugs 771 px bottoms). Decision: at 360×740 the action is reached by scrolling, as set 1857 decided for 320×568. The gate stays 390×844 (0 folds, set 1875). Keno's 1388 px would need a change to every game's layout; not worth it on a short phone, and recorded here as a height limit, not a defect.
+- Item 2 (DONE, clean): `overlap-check.cjs --ids lobby,dice,keno --width 768 --height 1024`: 732 controls, 0 overlapping pairs.
+- Item 3 (DONE, clean): `text-widows.cjs --ids lobby --widths 1440`: 1856 paragraphs and titles, 0 one-word last lines.
+- Item 4 (DONE, clean): reduced-motion probe (Playwright, `reducedMotion: 'reduce'`) on lobby, dice, keno at 390 px: 0 running animations. Control with no preference: 15 on the lobby, 1 on dice and keno, so the probe sees animations.
+- Item 5 (DONE, clean): `name-check.cjs` exit 0; `clip-scan.cjs --width 320 --height 568 --ids lobby`: 0 clipped.
+- Queue status: set 1876 complete; no code change in this set. Next: set 1877, five new Vision items, written and started at the next run.
