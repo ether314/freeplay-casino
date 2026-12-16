@@ -9040,10 +9040,13 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (900 by 600 and 1024 by 768 census, set 1558 routes): folds 0 and under 44 px 0 at both sizes (630 targets each).
 - Item 2 (320 by 568 portrait census, set 1558 routes): under 44 px 0 (630 targets), but folds 50 of 50 routes: every game's main action sits 30 to 170 px under the 568 px fold. 320 by 568 is not one of the committed bars in CLAUDE.md (390 by 844 and 412 by 915; 360 by 800 and 561 by 844 secondary), so no fix this set. Decided: recorded as the smallest-phone census, not a regression. Unblock if the owner adds it as a bar.
 
-## Queue for set 1567 (item 3 next)
-1. (done in set 1567: 0 folds, 0 under 44 px at both sizes.)
-2. (done in set 1567: 50 folds at 320 by 568, not a committed bar; recorded.)
-3. Vision: the 44 px tap minimum on the 41 px Compass Pick and Boost targets at 360 by 800 (set 1524 trade-off): probe whether a width-only padding rule can reach 44 px without a fold. Check: under 44 px 0 at 360 by 800 with fold-check 0.
+## Queue for set 1569 (start item 1 next)
+1. Shared 41 px controls at 360 by 800 (header back link, button.link, 41 px buttons on Compass Pick): find the rule of UI-O1352-1 that scales them and give the back link and buttons 47 px in CSS on the same max-width 380 px band. Check: tap-size under 44 px 0 on compasspick and compasspickboost, fold-check 0.
+2. Stable Match and Ladder Climb at 360 by 800 (7 per route, set 1565 census): same approach if the targets are 41 px. Check: under 44 px 0 on both routes and their boosts; fold-check 0.
+3. Vision: a 320 by 568 bar decision note in REVIEW.md is not needed (not a committed bar). Instead, add the 360 by 800 census to the lane's notes as the regular check. Check: the notes list the 360 census numbers.
+
+## Set 1568 (2026-12-16)
+- Item 3 (Compass Pick at 360 by 800, Vision): a rule at max-width 380 px and max-height 820 px sets the direction and risk buttons to 47 px in CSS, so the 0.94 zoom draws them at 44 px. 44 px min-height alone did not change the drawn size (it stayed 41). Result: folds 0, overlaps 0, under 44 px down from 15 to 5 per route (the rest are the header back link and shared buttons at 41 px, the UI-O1352-1 trade-off). Recorded as an improvement; the Blocked trade-off remains for those shared controls.
 
 ## Queue for set 1565 (start item 1 next)
 1. Hilo and Hilo Boost at 568 by 320 (parked in set 1564): probe the call-button stack (`.hl-calls`) and the bet bar at zoom 1 for a layout change that brings Deal above the 320 px fold without overlaps. Check: fold-check 0, overlap-check 0, tap-size under 44 px 0 on both routes.
