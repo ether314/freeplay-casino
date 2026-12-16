@@ -55362,4 +55362,11 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 2. Standing item 0b (arcade main control below an 800 px desktop window): `node tools/ui/fold-check.cjs --width 1280 --height 800 --ids gemstack,gembreaker` gives 0 folds, 2 action buttons measured. Marked DONE 2026-12-16 for those two; the other arcade screens are a separate check.
 3. Standing item 0a (a lone pill on the last row of a pill row): measure the last-row count for each pill row class on every route at 390 px with a probe, and name each route with a lone last-row pill. Check: the probe finds no route, or each route found gets its row fixed in `css/app.css` and is re-measured.
 4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1950 queued. Start item 3 at the next run.
+- Set 1950 results (2026-12-16): 1 DONE (standing 4 already satisfied: odds block, six pills, no dot at a line start); 2 DONE (standing 0b: fold-check 1280 x 800 gemstack, gembreaker: 0 folds); 3 PASS (audit pills 390 x 844 across 485 screens: clean, so no lone last-row pill); 4 no ship needed (no change). Visual review of the lobby (standing 3) at 390 and 1280: first screen reads well. Decision: the Daily tokens paragraph keeps its 84 px inset (`theme.css` line 270); it is the guard that keeps the first lines clear of the mascot, which sits at the card's top right. Recorded, not changed.
+- Queue status: set 1950 closed. Set 1951 next, written below.
+
+## Set 1951: screenshot review lap from the cursor (written 2026-12-16)
+1. Screenshot review at 390 px, six routes after the review cursor `chuckaluckboost`: `node tools/ui/audit.cjs shots --after chuckaluckboost --count 6 --out <scratchpad>/lap1951-390 --widths 390`. Look at each image; fix any clipping, cramped text or awkward spacing in `css/app.css`, then move the cursor to the last route. Check: `audit.cjs --ids <those six> --widths 390` exit 0.
+2. Screenshot review at 1280 px over the same six routes, same fix rule. Check: `audit.cjs --ids <those six> --widths 1280` exit 0.
+3. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`, and move the review cursor in the notes.
+- Queue status: set 1951 queued. Start item 1 at the next run.
