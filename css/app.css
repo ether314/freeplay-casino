@@ -1307,6 +1307,32 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 340px) and (max-height: 600px) { body .game:is(.cardrun, .cardrunboost) { zoom: 0.85; } }
 /* UI-O1637-2: Let It Ride's Deal sat 67 px under the fold at 320 by 568 (635 px: table 209 to 375, choices, dice message, dock 509 to 635). The same 0.85 stage zoom in the same band as Card Run brings it onto the fold. */
 @media (max-width: 340px) and (max-height: 600px) { body .game:is(.letitride, .letitrideboost) { zoom: 0.85; } }
+/* UI-O1637-3: at 375 by 667 the Deal folds spread 0 to 140 px below the fold (145 routes). A 0.9 stage zoom in the 375 px band. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game { zoom: 0.85; } }
+/* UI-O1637-6: the seven sins cabinets' SPIN sat 32 px under the fold at 375 by 667 even at the 85% band zoom (stage 185 to 772, SPIN 643 to 699). A 0.75 zoom for these screens only (Girls has its own stage class, so it is named too), in the same band. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game:has(.stage[class*="sin-"], .stage.girls) { zoom: 0.75; } }
+/* UI-O1637-7: the reel cabinets (Slots, Gem 3D, Gem HD, Vault, Vault Rush) run their SPIN 58 to 70 px under the fold at 375 by 667 even at 85% (SPIN 654 to 725). A 0.7 zoom for the shared .slots class in the same band (the sins cabinets, also .slots, are at 0.75 already). */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game.slots { zoom: 0.7; } }
+/* UI-O1637-8: Gumdrop Falls' SPIN sat 21 px (base) and 39 px (Boost) under the fold at 375 by 667 even at 85% (SPIN 688 and 706). A 0.75 zoom on the .gumdropfalls class in the same band; its 320 px rule (set 1631) is unchanged. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game.gumdropfalls { zoom: 0.75; } }
+/* UI-O1637-10: the card tables' Deal sat 25 to 54 px under the fold at 375 by 667 even at 85% (Blackjack 718, Baccarat 692, Lattice Walk 721). A 0.75 zoom for those six screens in the same band. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game:is(.blackjack, .blackjackboost, .baccarat, .baccaratboost, .latticewalk, .latticewalkboost) { zoom: 0.75; } }
+/* UI-O1637-10b: Blackjack's 3D felt is shorter in the same 375 band (the felt is 214 px at 320, as set 1636), so its Deal clears the fold at 0.75. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game:is(.blackjack, .blackjackboost) .felt.is3d { height: 214px; } }
+/* UI-O1637-11: at 375 by 667 the Race (Horses, 702 px), Draw (Lottery, 742 px) and Drop a ball (Pachinko, 768 px) buttons sit under the fold at 85%. One zoom per family in the same band: Horses 75%, Lottery and Pachinko 70%, Coin Pusher 65% (at 70% its Drop is 6 px under). */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game:is(.horses, .horsesboost) { zoom: 0.75; } body .game:is(.lottery, .pachinko) { zoom: 0.7; } body .game.coinpusher { zoom: 0.65; } }
+/* UI-O1637-13: at 375 by 667 the Call (Bingo, 838 px), Launch (Gem Breaker, 788 px) and Start race (Marbles, 875 px) buttons sit under the fold at 85%. One zoom per family in the same band: Gem Breaker 65%, Bingo and Marbles 60% (at 65% Bingo's Call is 7 px under). */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game.gembreaker { zoom: 0.65; } body .game:is(.bingo, .marbles) { zoom: 0.6; } }
+/* UI-O1638-1: Baccarat's Deal sat 214 px under the fold at 320 by 568 (782 px; felt 205 to 555, road row, zones, dock 668 to 782). At 340 px and less, 600 px tall and less: the felt is 240 px (110 px shorter) and the stage zoom 80%, for Baccarat and its Boost only. */
+@media (max-width: 340px) and (max-height: 600px) { body .game:is(.baccarat, .baccaratboost) .bac-felt { height: 240px; } body .game:is(.baccarat, .baccaratboost) { zoom: 0.8; } }
+/* UI-O1638-2: at 320 by 568 Dragon Tiger's Deal sat 279 px under the fold (847 px; a 456 px felt) and Five Card's 121 px under (689 px). In the 340 px and 600 px band: Dragon Tiger's felt is 240 px and its stage 80%; Five Card's stage 75%. Each family has its own rule. */
+@media (max-width: 340px) and (max-height: 600px) { body .game:is(.dragontiger, .dragontigerboost) .dt-felt { height: 240px; } body .game:is(.dragontiger, .dragontigerboost) { zoom: 0.8; } body .game:is(.fivecard, .fivecardboost) { zoom: 0.75; } }
+/* UI-O1639-1: at 360 by 800 Pair Flip's and Balloon Pump's Deal sit 13 and 14 px under the fold (813 and 814 px). A 0.95 stage zoom in the 341 to 380 px and 780 to 820 px tall band, for those two families. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { body .game:is(.pairflip, .balloonpump) { zoom: 0.95; } }
+/* UI-O1639-2: at 360 by 800 Hot Cold's and Treasure Dig's Deal sit 32 px under the fold (832 px). A 0.9 stage zoom in the same 360 band, for those two families. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { body .game:is(.hotcold, .treasuredig) { zoom: 0.9; } }
+/* UI-O1639-3: at 360 by 800 Dial Window's Deal sits 30 px under the fold (830 px). A 0.95 stage zoom in the same 360 band, for Dial Window and its Boost only. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { body .game:is(.dialwindow, .dialwindowboost) { zoom: 0.95; } }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */

@@ -6,6 +6,7 @@
 // Usage: node tools/ui/overlap-check.cjs [--ids a,b] [--width 844] [--height 390]
 //   --ids     limits the run to those routes ('lobby' is the empty route); without it, every route
 //   --width   and --height set the viewport (default 390 by 844, a phone held upright)
+//   --filter  NAME  clicks the lobby filter chip starting with NAME before the lobby is measured (set 1899)
 //   --seed-recent  stores four game ids in localStorage freeplay.recent before the run, so the lobby's
 //             Recently played chips render (a fresh page has none). Added in set 1681.
 // Prints one OVERLAP row per pair and a summary line. Exits 1 when any pair overlaps, 0 otherwise.
@@ -19,6 +20,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, def) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : def);
 const WIDTH = Number(arg('--width', 390));
 const HEIGHT = Number(arg('--height', 844));
+const FILTER = arg('--filter', null); // set 1899: a lobby filter chip to click first, e.g. --filter "Player-favored"
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
 const srv = http.createServer((q, r) => {
   let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
@@ -46,6 +48,16 @@ const KNOWN_OVERLAPS = {
     dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
   },
   '1366x1024': {
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+  },
+  // set 1639: the same Dial Window corner pairs on the phone bars 360 by 800 and 375 by 667 (measured with and without the
+  // band zoom: the zoom scales both sides, so the count does not move). Not a new limit: the ring is the same 250 px dial.
+  '360x800': {
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+  },
+  '375x667': {
     dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
   },
@@ -155,6 +167,11 @@ const MEASURE = () => {
   for (const id of ids) {
     await pg.goto(`http://localhost:${port}/#/${id}`, { waitUntil: 'load' });
     await pg.waitForTimeout(1200);
+    // Set 1899: --filter NAME clicks the lobby filter chip whose label starts with NAME before measuring (the lobby only)
+    if (FILTER && id === 'lobby') {
+      await pg.evaluate((name) => { const f = [...document.querySelectorAll('button.filter')].find((b) => b.textContent.trim().startsWith(name)); if (f) f.click(); }, FILTER);
+      await pg.waitForTimeout(400);
+    }
     const res = await pg.evaluate(MEASURE);
     controls += res.controls;
     covered += res.covered;

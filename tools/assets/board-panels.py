@@ -42,7 +42,12 @@ def owner_of(selector):
     try:
         out = subprocess.run(["git", "log", "-S" + selector, "--format=%h %s", "-1", "--", "css"], capture_output=True, text=True, timeout=60)
         line = out.stdout.strip()
-        return f" (last changed in {line[:110]})" if line else ""
+        if not line:
+            return ""
+        import re as _re
+        m = _re.search(r"for the ([a-z]+) lane", line)  # queue 239 (2): a cross-lane commit names its lane
+        lane = f" [{m.group(1)} lane]" if m else ""
+        return f" (last changed in {line[:110]}){lane}"
     except Exception:
         return ""
 
@@ -62,6 +67,12 @@ def main():
             for c in added + removed:
                 print(("add " if c in added else "remove ") + c + owner_of(c))
             return 0
+        # queue 241 (3): a removal with no owner commit is a board a human should read first; refuse rather than drop it
+        unowned = [c for c in have if c not in want and not owner_of(c)]
+        if unowned:
+            print("board-panels: refusing to write, these listed boards no longer paint the flat panel and have no owner commit: " + ", ".join(unowned))
+            print("board-panels: read them, then remove them by hand or with a commit that names the owner")
+            return 1
         css = LIST.sub(lambda m: m.group(1) + ", ".join(want) + m.group(3), css, count=1)
         css = re.sub(r"the \d+ boards that each game stylesheet", f"the {len(want)} boards that each game stylesheet", css, count=1)
         open(SCENE, "w", encoding="utf-8").write(css)

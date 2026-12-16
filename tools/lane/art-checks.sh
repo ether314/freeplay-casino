@@ -34,10 +34,17 @@ for line in sys.stdin:
     prev = now
 total = time.time() - t
 bad = [v for v in verdicts if not re.search(r'\\bexit 0\\b', v)]
+def owner_of(name):
+    # queue 241 (1): the lane that owns a block, from where its script lives (tools/assets is art's, tools/playtest is shared)
+    for d, who in (('tools/assets', 'art'), ('tools/playtest', 'shared'), ('tools/lane', 'shared')):
+        if os.path.isdir(d) and any(f.startswith(name + '.') and f.endswith(('.py', '.cjs', '.mjs', '.js', '.sh')) for f in os.listdir(d)):
+            return who
+    return 'unknown'
+
 slow = sorted(rows, reverse=True)[:3]
 boards = os.environ.get('ART_BOARDS', '') or 'board list not read'
 tree = 'clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
-print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s' % (n, g) for g, n in slow)), flush=True)
+print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s (%s)' % (n, g, owner_of(n)) for g, n in slow)), flush=True)
 print('VERDICT LINES', flush=True)
 for v in verdicts:
     print(v, flush=True)
@@ -58,6 +65,11 @@ checks="reel-bands lobby-centre-bands tablet-reel-bands logo-phone-bands spin-si
 # packrip-thumbs joined at queue 573 item 150 (the set rack chips' 24, 48 and 72 px copies, about 10 seconds); rerun `python3 tools/assets/packrip-thumbs.py --write` after a new set or pack picture
 [ "${1:-}" = "--all" ] && checks="$checks face-bands tablet-face-bands"
 [ "${1:-}" = "--covers" ] && checks=""
+if [ "${1:-}" = "--covers" ]; then  # queue 240 (3): a cover-only change still sees a missing board (the full gate runs it in the check list)
+out=$(python3 tools/assets/board-panels.py --check 2>&1); code=$?
+printf '%-22s exit %s  %s\n' "board-panels" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
+[ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -vE '^    |^#' | head -6; }
+fi
 if [ "${1:-}" != "--covers" ]; then  # --covers (queue 229 (2)): only the cover blocks below run
 # the measured boxes the backdrop ladders are read against must still be what the pages draw (queue 573 item 138; about 35 seconds)
 out=$(VERIFY=1 node tools/playtest/backdrop-boxes.cjs 2>&1); code=$?
@@ -199,5 +211,12 @@ if [ "${1:-}" != "--covers" ]; then
     printf '%-22s exit %s  %s\n' "packrip-$c" "$code" "$(printf '%s\n' "$out" | tail -1 | cut -c1-150)"
     [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | tail -5; }
   done
+fi
+# queue 241 (2): --covers ends with a verdict line in the same shape as --blocks (tree and board count), so a cover change reads like a full run
+if [ "${1:-}" = "--covers" ]; then
+  art_tree=$(git status --porcelain | wc -l)
+  art_bl=$(python3 tools/assets/board-panels.py --check 2>/dev/null | grep '^RESULT board-panels' | tail -1 | sed 's/^RESULT board-panels: //')
+  if [ "$art_tree" -eq 0 ]; then art_t="clean tree"; else art_t="dirty tree, $art_tree changed paths"; fi
+  echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}"
 fi
 exit $rc

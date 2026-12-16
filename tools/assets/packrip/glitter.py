@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip glitter: the tileable speck texture the epic and legend holo uses (tools/assets/packrip/gimp/glitter.scm).
 
-    python3 tools/assets/packrip/glitter.py OUT.png [seed] [kind]   (kind: spark, the shared tile, or petal leaf gear flake bubble ember cloud grain star sprinkle shard bolt crescent chevron fold bunting frond bamboo quill acorn block comb sail)
+    python3 tools/assets/packrip/glitter.py OUT.png [seed] [kind]   (kind: spark, the shared tile, or petal leaf gear flake bubble ember cloud grain star sprinkle shard bolt crescent chevron fold bunting frond bamboo quill acorn block comb sail tulip)
     convert OUT.png -quality 80 -define webp:method=6 assets/packrip/foil-glitter.webp
 """
 import os
