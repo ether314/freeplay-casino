@@ -10,6 +10,7 @@ and on a KNOWN entry that no longer clashes (so the list cannot rot).
     python3 tools/assets/packrip/row_hues.py [--min 30]
     python3 tools/assets/packrip/row_hues.py --control   # plants a clash in one set; passes only if the check reports it
     python3 tools/assets/packrip/row_hues.py --list      # prints every set's three hues
+    python3 tools/assets/packrip/row_hues.py --shapes    # counts the Sprout mascots by body and feature, and names the empty cells (a measurement, exits 0)
 
 It also checks, across sets, that no two Sprout mascots are the same creature: the same body shape and the same feature (ears, fins ...) in hues
 under --min degrees apart (round 80 found Hollowmoon's Wispkin and Cindervale's Geyserling were both a wide teal blob with fins). The Ember and
@@ -40,6 +41,27 @@ def creatures():
           "console.log(JSON.stringify(o));" % ROOT)
     out = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True).stdout
     return json.loads(out)
+
+
+BODIES = ("round", "tall", "wide", "drop", "spike")
+FEATURES = ("ears", "horns", "wings", "antlers", "tail", "crest", "fins", "halo")
+
+
+def shapes(table, crs):
+    """Prints how many Sprout mascots have each body and feature (round 83: 15 of the 25 were wide blobs before round 81), so a new set picks a silhouette the row lacks."""
+    grid = {}
+    for setid, ids in sorted(table.items()):
+        c = crs[setid][ids[0]]
+        grid.setdefault((c[1], c[2]), []).append("%s %s" % (setid, c[3]))
+    print("Sprout mascots by body (rows) and feature (columns), %d sets" % len(table))
+    print("".ljust(7) + "".join(f.ljust(8) for f in FEATURES) + "total")
+    for b, bn in enumerate(BODIES):
+        print(bn.ljust(7) + "".join(str(len(grid.get((b, f), []))).ljust(8) for f in range(len(FEATURES))) + str(sum(len(grid.get((b, f), [])) for f in range(len(FEATURES)))))
+    empty = ["%s %s" % (BODIES[b], FEATURES[f]) for b in range(len(BODIES)) for f in range(len(FEATURES)) if (b, f) not in grid]
+    print("empty cells (%d of %d): %s" % (len(empty), len(BODIES) * len(FEATURES), ", ".join(empty)))
+    crowded = sorted(grid.items(), key=lambda kv: -len(kv[1]))[:3]
+    for (b, f), names in crowded:
+        print("most used: %s %s x%d: %s" % (BODIES[b], FEATURES[f], len(names), ", ".join(names)))
 
 
 def hues():
@@ -80,6 +102,9 @@ def main():
     if "--list" in sys.argv:
         for setid, ids in sorted(table.items()):
             print(setid.ljust(11), " ".join("%s %3d" % (t, hue[setid][i]) for t, i in zip(TIERS, ids)))
+        return 0
+    if "--shapes" in sys.argv:
+        shapes(table, creatures())
         return 0
     if "--control" in sys.argv:
         k = sorted(table)[0]
