@@ -198,6 +198,10 @@ printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-1920-3" "$w193_code" "${w
 w123_out=$(WIDTHS=1280 DPR=3 NODE_PATH=$(npm root -g) timeout 300 node tools/playtest/lobby-cover-boxes.cjs 2>&1); w123_code=$?
 w123_line=$(printf '%s\n' "$w123_out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['1280']['byFamily']; print('1280 px at DPR 3: ' + ', '.join('%s %d of %d upscaled' % (k, d[k]['upscaled'], d[k]['n']) for k in ('table', 'dice', 'other') if k in d))" 2>/dev/null)
 printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-1280-3" "$w123_code" "${w123_line:-probe output not read}"
+# queue 242 (3): the board list must refuse to drop an owner-less board. A planted extra is put in a temporary copy and --write must refuse it.
+st_out=$(python3 tools/assets/board-panels.py --selftest 2>&1); st_code=$?
+printf '%-22s exit %s  %s\n' "selftest-owner-less" "$st_code" "$(printf '%s\n' "$st_out" | grep -E '^SELFTEST' | tail -1 | cut -c1-150)"
+[ "$st_code" -eq 0 ] || { rc=1; printf '%s\n' "$st_out" | tail -4; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"

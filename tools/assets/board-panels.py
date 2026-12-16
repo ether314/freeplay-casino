@@ -92,5 +92,27 @@ def main():
     return 1 if n else 0
 
 
+def selftest():
+    """queue 242 (3): plant an owner-less extra in a temporary copy of the list, and check that --write refuses and leaves the copy alone."""
+    import shutil, tempfile
+    global SCENE
+    src = open(SCENE, encoding="utf-8").read()
+    planted = LIST.sub(lambda mm: mm.group(1) + ", ".join(found()) + ", .zzz-selftest-owner-less" + mm.group(3), src, count=1)
+    tmp = tempfile.mkdtemp()
+    path = os.path.join(tmp, "scene.css")
+    open(path, "w", encoding="utf-8").write(planted)
+    old_scene, old_argv = SCENE, sys.argv
+    SCENE, sys.argv = path, ["board-panels.py", "--write"]
+    try:
+        rc = main()
+    finally:
+        SCENE, sys.argv = old_scene, old_argv
+    after = open(path, encoding="utf-8").read()
+    shutil.rmtree(tmp)
+    ok = rc == 1 and after == planted
+    print("SELFTEST owner-less removal refused, copy unchanged" if ok else "SELFTEST FAILED: --write did not refuse the owner-less board")
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(selftest() if "--selftest" in sys.argv else main())

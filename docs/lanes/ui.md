@@ -54873,4 +54873,44 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Empty search state at 1280 by 800: type "zzqx" into the lobby search, screenshot, and read the message. Check: a message names the query and offers a way back; the search clear control is named.
 4. Layout gate: `node tools/ui/audit.cjs --ids lobby --widths 390,1280`. Check: exit 0.
 5. Lobby keyboard path through the filter tablist and the first shelf: `node tools/ui/focus-contrast.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
-- Queue status: set 1910 queued. Start item 1 at the next run.
+## Set 1910 results (2026-12-16)
+- Item 1 (DONE, decision recorded, no change): the 1920 by 1080 first screen reads well (banner, Daily tokens card, shelves in a 1280 px column). One observation: shelf cards are cut at the column edge with no fade. Decision: keep the hard edge. It is the scroll cue, the same edge at 1280 and 1440, and a fade over the last card would hide a playable tile at the scroll end.
+- Item 2 (DONE, decision recorded, no change): the 390 by 844 first screen fits the gutters. "Your numbers" sits on its own row under the header row at 390 px; that is the header's layout in the audit (set 1866), so no change.
+- Item 3 (DONE, clean): search "zzqx" at 1280 by 800: "0 games match “zzqx”", and a button named "Clear search" (132 by 46 px) gives the way back.
+- Item 4 (DONE, clean): `audit.cjs --ids lobby --widths 390,1280`: clean.
+- Item 5 (DONE, clean): `focus-contrast --width 1280 --height 800 --ids lobby`: 0 of 160 under 3:1.
+
+## Set 1911: the header, return text and dead rules on the lobby (written 2026-12-16)
+1. Header at 390 and 1280: `node tools/ui/audit.cjs header --widths 390,1280`. Check: exit 0.
+2. Lobby return text: `node tools/ui/return-text.cjs --lobby`. Check: exit 0, 0 mismatches.
+3. Widows at 390 on the lobby: `node tools/ui/text-widows.cjs --ids lobby --widths 390`. Check: exit 0.
+4. Dead CSS rules that name the lobby's classes: `node tools/ui/dead-classes.cjs`. Check: exit 0, or each named rule is removed in css/app.css (ui-owned) and style-diff compare on the lobby at 390 is clean.
+5. Lobby fold check at 390 by 844: `node tools/ui/fold-check.cjs --width 390 --height 844 --ids lobby`. Check: exit 0; the lobby's no-action result is recorded.
+## Set 1911 results (2026-12-16)
+- Item 1 (DONE, clean): `audit.cjs header --widths 390,1280`: 894 game screens, each title beside its Lobby link.
+- Item 2 (DONE, clean): `return-text --lobby`: 475 tiles, 449 stating a return, 447 compared with the header, 0 mismatches.
+- Item 3 (DONE, clean): `text-widows --ids lobby --widths 390`: 1920 measured, 0 one-word last lines.
+- Item 4 (DONE, FIXED): `dead-classes` named five classes unused by any script or page. Removed the rules of `.hero-eyebrow` and `.hero-text` (css/app.css: the rules at lines 150 and 152, the container and media fragments, the `.hero-text h1` rule and the `.hero-card .hero-text`/`.hero-eyebrow` fragment of the sideways media rule; css/scene.css: the two `.hero-text` max-width rules), and the `@container (max-width: 420px)` block the removal left empty. `style-diff` against the previous build (worktree of 2cd5136ee; two loads of the new build as noise): 0 of 5,060 elements differ at 390, 0 of 5,092 at 1280. Not removed: `.c1000`, `.c5000`, `.g4`. The scanner cannot see a class name built at run time, so each stays until its name is searched for in the scripts by hand (queued below).
+- Item 5 (DONE, clean; a limit recorded): `fold-check --width 390 --height 844 --ids lobby`: exit 0, no action button, no stage measured on the lobby.
+- Post-fix: `audit.cjs --ids lobby --widths 390,1280`: clean.
+
+## Set 1912: the three classes the scanner could not confirm (written 2026-12-16)
+1. `.c1000` and `.c5000`: search the scripts for the number strings `1000` and `5000` built into a class name (for example `'c' + amount`). Check: a grep and a read of each hit; the rule is removed if no build produces it; the style-diff compare of the lobby stays clean.
+2. `.g4`: the same search for `'g' + n` or `g${`. Check: the same as item 1.
+3. A check that the removed `.hero-*` rules were not used by a game: `grep -rn "hero-eyebrow\|hero-text" js/ tools/ index.html` returns nothing. Check: exit 1 from grep (no hits), recorded.
+4. Lobby screenshot at 390 by 844 after the cleanup (the hero is unchanged): read the frame, record "same as before". Check: the frame is read.
+5. Ship the cleanup with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice` after items 1 to 4 are recorded.
+## Set 1912 results (2026-12-16)
+- Item 1 (DONE, KEPT, the scanner was wrong): `.chip.c1000` and `.chip.c5000` are built: js/games/wheel.js builds `'chip c' + v` for `[100, 500, 1000, 5000]`, and the other chip rows use the CHIPS values. The rules stay.
+- Item 2 (DONE, KEPT, the scanner was wrong): `.gdf-glint.g4` is built: js/games/gumdropfalls.js builds `'gdf-glint g' + k` for k 0 to 5. The `.hero-gems .g4` rules in app.css (line 158) and scene.css (line 244) are a different selector; see set 1913.
+- Item 3 (DONE, clean): `grep -rn "hero-eyebrow\|hero-text" js/ tools/ index.html`: no hits.
+- Item 4 (DONE, covered): the lobby's computed styles are unchanged by the set 1911 cleanup (`style-diff`: 0 of 5,060 at 390 px, 0 of 5,092 at 1280 px), so the frame is the same; no new screenshot.
+- Finding (recorded for set 1913): `.hero-card`, `.hero-gems` and `.flat-hero` have no user in js/ or index.html (the old hero was replaced by the banner `.fb`), yet app.css (15 mentions) and scene.css (6) still carry their rules. The `.hero` class itself is live (js/lobby.js 736).
+
+## Set 1913: the old hero's rules (written 2026-12-16)
+1. Confirm the family is dead: `grep -rn "hero-card\|hero-gems\|flat-hero" js/ index.html tools/playtest/` returns only the playtest probe that names it. Check: the hits are listed in the notes; any live use found stops the item.
+2. Remove the `.hero-card`, `.hero-gems` and `.flat-hero` rules from css/app.css and css/scene.css, keeping every rule for `.hero`, `.hero .claim` and `.fb`. Check: the edit shows only those selectors removed (`git diff --stat`).
+3. Lobby style-diff against the previous build (a `git worktree` of HEAD before the edit, then the edited build twice as noise): `style-diff compare` exit 0.
+4. Lobby audit at 390 and 1280: `node tools/ui/audit.cjs --ids lobby --widths 390,1280`. Check: exit 0.
+5. Ship: `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`. Check: exit 0.
+- Queue status: set 1913 queued. Start item 1 at the next run.
