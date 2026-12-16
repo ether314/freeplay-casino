@@ -1562,3 +1562,18 @@ export const artTileMatch = () => {
   });
   return frame('tilematch', ...out);
 };
+
+export const artFourDoors = () => {
+  // four doors: the first picked (teal), the middle two open and empty (dark), the last closed with a gold edge
+  const out = [];
+  const xs = [10, 58, 106, 154];
+  xs.forEach((x, i) => {
+    const open = i === 1 || i === 2;
+    out.push(el('rect', { x, y: 42, width: 38, height: 80, rx: 7, fill: open ? '#15111a' : '#7a4a2a', stroke: i === 0 ? TEAL : i === 3 ? GOLD : INK, 'stroke-width': open ? 2 : 4 }));
+    if (!open) out.push(el('circle', { cx: x + 30, cy: 84, r: 3, fill: '#e8c27a' }));
+    const t = el('text', { x: x + 19, y: 78, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: open ? '#6b6280' : '#fffdf6' });
+    t.textContent = String(i + 1);
+    out.push(t);
+  });
+  return frame('fourdoors', ...out);
+};

@@ -54197,6 +54197,14 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 3. (CHECKED, no change) REVIEW.md item "Baccarat's Deal 63 px below the fold at 667 by 375": `landscape-check --viewports 667x375 --ids baccarat,baccaratboost` reports 0 below. Stale; not reproduced.
 - Queue status: set 1857 closed (no code change; the three items above). Set 1858 next, from the Vision list at the start of the next run; the lane's rule is a real change per run, so set 1858 starts with the first Vision item that changes a file.
 
+## Set 1858: text-spacing check false positives (2026-12-16)
+1. (DONE, UI-1858-1, shared tooling) `tools/ui/text-spacing.cjs` listed 560 rows, all false: (a) sr-only text is clipped on purpose, but the check tested the class `sr` and missed `sr-only`; now skips `.sr, .sr-only`; (b) lobby shelf names past the window's right edge are cards inside a horizontal scroller, which is off-screen until scrolled; now skips elements inside a scrolling ancestor for the past-edge test. The clipped test still applies everywhere. A CSS wrap rule was tried first (`overflow-wrap: anywhere` on `.shelf-name`) and changed nothing; reverted. Check: `text-spacing` exit 0 on all 453 routes at 390 px ("clean").
+- Queue status: set 1858 closed. Set 1859 next, from the Vision list at the start of the next run.
+
+## Set 1859: screen titles for screen readers (2026-12-16)
+1. (DONE, UI-1859-1) `tools/ui/headings.cjs` skipped visually hidden h1 (`.sr`), so Gumdrop Falls (only an sr h1 title; its visible name is the cabinet art) read as no title. The tool now counts an sr heading, since a screen reader reads it. That exposed a real double title on 14 screens (slots, slots boost, vault, vault boost, pride, greed, wrath, envy, sloth, gluttony, lust, girls, gem3d, gemhd): the sr h1 in the game head and the cabinet plaque from `js/games/slotkit.js`, both level 1. Fix: the plaque is `aria-level 2` (it is the visible logo under the one page title). Cross-lane (slotkit is games-lane shared code), logged in cross-lane.md. Check: `headings` exit 0 on all 455 routes ("one title heading each"); no selector reads aria-level 1 (grep).
+- Queue status: set 1859 closed. Set 1860 next, from the Vision list at the start of the next run.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
