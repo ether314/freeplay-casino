@@ -6,6 +6,8 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Parked (set 1589, Lattice Walk and boost at 360 by 800): the board is 363 px tall (228 to 591 px), so Deal ends 113 px under the 800 px fold. Needs a board change (tile size or width), a stage change. Tried: none yet; probe next.
+- Parked (set 1589, Lottery at 360 by 800): zoomed 0.94 by the 360 group; the panel is 401 px tall, so Draw (855 to 904 px) is 104 px under the fold. Needs a stage layout change. Tried: none yet.
 - Parked (set 1571, 360 by 800, 6 routes with 3 small buttons each: compasspick, ladderclimb, stablematch and boosts): 41 to 43 px buttons inside the 0.94 zoom group. Tried: 47 px CSS on the game buttons: under 44 px 18 to 12, but folds 0 to 4. Decided: fold priority, the trade-off stays. Unblock: a height change in those stages that frees room for 47 px buttons.
 - Parked (set 1565, Cycle Count and boost at 568 by 320, second probe): at panel zoom 1 the risk row overlaps Deal by 46 by 24 px, and moving the row down 24 px would put its bottom 8 px past the fold. Unblock: shrink the 72 px dice-message in grid row 3 column 1, then move the risk row down. Tried: zoom 1 (4 overlap pairs), zoom 0.95 (kept).
 - Parked (set 1564, the 25-family group at 667 by 375): 178 targets under 44 px (First Tail 13 per route). Tried twice: zoom 1 on the whole group gives 16 folds; zoom 1 on chips and bet line only gives 2 folds and no fix. The cause is the game-level zoom 0.8 of the 561 to 420 px band, which the folds need. Unblock: a height change in the First Tail and related stages, not a zoom change.
@@ -9071,10 +9073,19 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1588 (2026-12-16)
 - Item 1 (Bead String and Rope Knots, and boosts, 4 routes, 802 to 803 px): the bet panel's top margin is 10 px in the 360 band (was 16). Folds 0 at 360 by 800 and 390 by 844; overlaps 0 (72 controls); under 44 px 0 (52 targets).
 
-## Queue for set 1589 (item 3 next)
+## Queue for set 1590 (start item 1 next)
+1. Re-run the full 360 by 800 fold check on all 448 routes (the remaining list after sets 1586 to 1589). Check: folds count recorded; any family still folding named in the queue.
+2. Wild, Heads, and the other route families still on the full list at 360 by 800 under 44 px: census by family. Check: a per-family count recorded.
+3. Vision: write the Lattice Walk layout probe (the board's height at 360 by 800, 363 px) into the notes with the options (smaller tile size, or board width). Check: the options are written with their expected fold result.
+
+## Set 1589 (2026-12-16)
+- Item 3 (Cherry Scatter and boost, 824 px): reels 10 px top and bottom (`!important`), pays row 6 top and 10 bottom, panel 10 px top, in the 360 band. Folds 0 at 360 by 800 and 390 by 844; overlaps 0; under 44 px 0 (20 targets).
+- Lattice Walk and Lottery left for a stage layout change (not a margin change): Lattice Walk's board is 363 px tall (228 to 591 px), so its Deal sits 113 px under the fold at 360 by 800; Lottery is zoomed 0.94 by the 360 group and its Draw button (855 to 904 px) sits 104 px under the fold after its 400 px panel. Both go to Blocked with these figures.
+
+## Queue for set 1590 (start item 1 next)
 1. (done in set 1588: folds 0 on 4 routes.)
 2. (done in set 1587: folds 0 on 6 routes.)
-3. 360 by 800 folds, Cherry Scatter, Lottery and Lattice Walk (7 routes, 824 to 913 px): Lattice Walk is 113 px over, so probe the layout first and record. Check: fold-check 0 on the 3 families, or the probe recorded as a Blocked item.
+3. (done in set 1589: Cherry Scatter fixed; Lattice Walk and Lottery parked in Blocked.)
 
 ## Set 1586 (2026-12-16)
 - Item 1 (360 by 800 fold check on every route, 448 routes): 29 folds (101 stages measured), the first full-list count. Recorded in the queue below.

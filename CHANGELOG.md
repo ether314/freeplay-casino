@@ -450,6 +450,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Cherry Scatter and its boost fit on a 360 by 800 phone
+
+- Spin on these games sat 24 px under the bottom of a 360 by 800 phone. Tighter reel, pays and panel margins bring it on screen. Nothing changes on larger phones.
+
 ## UI lane: Bead String, Rope Knots and their boosts fit on a 360 by 800 phone
 
 - Deal on these games sat 2 to 3 px under the bottom of a 360 by 800 phone. A slightly smaller gap above the bet panel brings it on screen. Nothing changes on larger phones.
