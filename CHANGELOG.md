@@ -473,6 +473,22 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a desktop screen 600 to 760 px tall (such as 1280 by 720), Roulette's table is drawn at 90 percent, so its bottom row no longer sits on the chip row and the bet line. Nothing changes on taller screens or on phones.
 
+## UI lane: Marbles, Pachinko, Gem Breaker, Gem Stack, Coin Pusher and Wheel fit a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), these six games are drawn at 90 percent, so their main buttons are on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Mines' Start button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Mines screen is drawn at 90 percent, so its Start button is on screen; its tools and back link keep 44 px tap areas. Nothing changes on phones or on wider screens.
+
+## UI lane: Baccarat's Deal button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Baccarat table is drawn at 90 percent, so its Deal button is on screen; its bet buttons and back link keep 44 px tap areas. Nothing changes on phones or on wider screens.
+
+## UI lane: Keno's Play button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Keno screen is drawn at 80 percent, so its Play button is on screen. Its board cells are smaller there. Nothing changes on phones or on wider screens.
+
 ## UI lane: Four games' back links are 44 px tap targets on a desktop screen
 
 - On a desktop screen (1024 px wide and 600 px tall or more), the header back links of Marbles, Bingo, Coin Pusher and Wheel draw at 44 px tall, not 35 to 37 px. Nothing changes on phones.
@@ -1985,6 +2001,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: three packs show a new mascot so the rows repeat less: the Glowfen Ember pack a cyan whale (it blended with the orange rays), the Starfall Ember pack a yellow horned ram, and the Rootholm Sprout pack a blue droplet; their lobby banners and small rack chips follow.
 - Pack Rip: the Sandmere Sprout pack shows a green crested blob instead of a violet cat, and the lobby banners of Gearwick, Rainshrine and Archivale now show the same Prism creature (the Hart) as their packs.
 - A twenty-second set, **Playmoor**: 45 creatures of a sunny toy room (PLM-001 to PLM-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a striped wall, an arched window with red curtains, a honey-wood floor and a round play rug, where blocks, a toy shelf and balloons fill in as the rarity rises and a rainbow arches over the window from Epic, with toy-block crowns, manes, trims and marks, a card back ringed with colored blocks, three packs (blue Sprout, red Ember, violet Prism), block-shaped foil glitter and little blocks tumbling in the rip. The set rack now holds twenty-two sets; the sheet that the All chip opens shows all of them.
+- A twenty-third set, **Honeyglen**: 45 creatures of a honeybee meadow (HNG-001 to HNG-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of lavender rows running to the horizon under a summer sky, where sunflowers, a beehive and a straw skep, honeycomb clusters and flying bees fill in as the rarity rises, with honeycomb crowns, manes, trims and marks, a card back ringed with honeycomb cells, three packs (green Sprout, honey Ember, lavender Prism), hexagon foil glitter and little honeycomb cells drifting down in the rip. The set rack now holds twenty-three sets; the sheet that the All chip opens shows all of them.
 - Pack Rip: seven pack pictures have a new mascot so that each set's three packs stand apart: the Tidepool Sprout (orange cat) and Ember (blue whale) packs, the Frostveil Sprout (orange), the Cindervale Sprout (teal), the Dawnpetal Sprout (cyan), the Gearwick Ember (a red-orange drake) and the Cloudreach Ember (a gold phoenix); the rack chips and the set banners follow.
 - Pack Rip: the Fairgleam Prism pack shows the blue Carousel Hart instead of the red Queen, so the set's three packs are red, yellow and blue.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
