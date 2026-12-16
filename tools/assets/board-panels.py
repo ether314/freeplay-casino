@@ -110,8 +110,29 @@ def selftest():
     after = open(path, encoding="utf-8").read()
     shutil.rmtree(tmp)
     ok = rc == 1 and after == planted
-    print("SELFTEST owner-less removal refused, copy unchanged" if ok else "SELFTEST FAILED: --write did not refuse the owner-less board")
-    return 0 if ok else 1
+    # queue 244 (1): an extra that has an owner commit is removed by --write. owner_of is stubbed for the copy only, so no commit is needed.
+    global owner_of
+    real_owner = owner_of
+    owned = ".zzz-selftest-owned"
+    planted2 = LIST.sub(lambda mm: mm.group(1) + ", ".join(found()) + ", " + owned + mm.group(3), src, count=1)
+    tmp2 = tempfile.mkdtemp()
+    path2 = os.path.join(tmp2, "scene.css")
+    open(path2, "w", encoding="utf-8").write(planted2)
+    old_scene, old_argv = SCENE, sys.argv
+    SCENE, sys.argv = path2, ["board-panels.py", "--write"]
+    owner_of = lambda sel: " (selftest owner)" if sel == owned else real_owner(sel)
+    try:
+        rc2 = main()
+    finally:
+        SCENE, sys.argv, owner_of = old_scene, old_argv, real_owner
+    after2 = open(path2, encoding="utf-8").read()
+    shutil.rmtree(tmp2)
+    ok2 = rc2 == 0 and owned not in after2 and after2 != planted2
+    if ok and ok2:
+        print("SELFTEST owner-less removal refused, copy unchanged; owned extra removed by --write")
+    else:
+        print(f"SELFTEST FAILED: owner-less refused={ok}, owned removed={ok2}")
+    return 0 if (ok and ok2) else 1
 
 
 if __name__ == "__main__":
