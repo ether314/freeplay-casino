@@ -9109,8 +9109,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1603 (2026-12-16)
 - Item 1 (Lattice Walk and boost, 360 by 800 and 412 by 915): in the 420 px and 760 to 940 px height band, the board grid is 200 px wide (was 300; 240 px saved 60 px and left Deal 53 px under the fold), the bet panel's top margin is 10 px, and the board padding is 6, 8, 4 px. Result: 360 by 800 folds 0 (was 913 px Deal); 412 by 915 folds 0 (boost was 923). Overlaps 0 at both (36 controls each). The board squares are display-only divs (`js/games/latticewalk.js`, aria-hidden), so the smaller squares are not tap targets.
 
-## Queue for set 1605 (start item 1 next)
-1. Vision: the 360 by 800 full-list census after set 1603 (the Lattice Walk change): folds and under 44 px recorded, and the 360 total written in the census table. Check: counts recorded; the table row is current.
+## Set 1605 (2026-12-16)
+- Item 1 (full 360 by 800 census after set 1603): folds 2: Lottery (904 px, parked) and Sum to Ten (810 px). Sum to Ten was not in the earlier 450-route census (set 1586 to 1604 runs were clean), so it is a new fold on a route whose CSS this lane did not change in those sets; the cause was not isolated, and the fix is a band rule (bet panel top margin 4 px, 360 band): folds 0, overlaps 0 (38 controls), under 44 px 0 (26 targets), 390 by 844 folds 0. Recorded as a regression found by the census, not caused by a named commit.
+- Total under 44 px at 360 by 800: 49 (Lottery only).
+
+## Queue for set 1606 (start item 2 next)
+1. (done in set 1605: folds 2 found, Sum to Ten fixed, Lottery parked; total under 44 px 49.)
 2. Vision: the 1024 by 768 and 1280 by 720 full-list census (desktop) for folds, overlaps and small targets, with the Keno and Roulette overlaps listed by name. Check: counts recorded; any new overlap named.
 3. Vision: the landscape 667 by 375 full-list census after the 330 band rules. Check: landscape-check exit 0, or the findings named and queued.
 

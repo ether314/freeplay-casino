@@ -3128,6 +3128,12 @@ body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff; }
   body .game:is(.latticewalk, .latticewalkboost) .bj-panel { margin-top: 10px; }
   body .game:is(.latticewalk, .latticewalkboost) .lwk-board { padding: 6px 8px 4px; }
 }
+
+/* Set 1605: Sum to Ten and boost at 360 by 800: Roll ended 10 px under the fold after the panel's rows; the bet panel takes a 4 px top margin in this band. */
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game:is(.sumtoten, .sumtotenboost) .bj-panel { margin-top: 4px; }
+}
+
 /* UI-1851-1: Gem Rush 3D HD TOTAL BET label is the cabinet label (.hud-cell .label), not .bet-line; white on the mid-tone plate passes 4.5:1 at 320x568. */
 body .stage.machine-gem-rush-hd .hud-cell.bet > .label { color: #fff; }
 /* UI-1852-1: the featured-banner eyebrow ("FREE TO PLAY", "NEW GAME") is the lobby's smallest text at 11 px; 12 px keeps it legible at 320 px (small-text --below 12 lists it). */
