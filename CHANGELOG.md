@@ -1,3 +1,14 @@
+## Games lane: new game Three Doors and Three Doors Boost
+
+- Pick one of three doors, the host opens an empty one, then stay (wins 1 in 3, pays 2.88x) or switch (wins 2 in 3, pays 1.44x): the same exact 96.0000% return whichever you choose. Boost 102.0000%. Play money only.
+## Art lane: Mines' lobby cover shows the gem board (2026-12-16)
+
+The Mines card in the lobby now shows the current board, with gem tiles, as the game does.
+
+## Art lane: dice game covers are sharper (2026-12-16)
+
+The 54 dice game covers in the lobby (Dice Roll, Craps, Sic Bo and the rest of the dice games) are now drawn at 510 by 312 instead of 340 by 208, so they stay sharp on a phone's 3x screen. The file size is about 10 KB each.
+
 ## Games lane: new game Ropes and Slides and Ropes and Slides Boost
 
 - Two dice move a token along a 13-square track with ropes that lift it and slides that drop it; the square it ends on pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
@@ -1941,6 +1952,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: the small rack-chip pictures of all sixty packs were redrawn from the current pack art (they still showed the packs before the stamped crimp and the Hart mascots), and a new check, `tools/playtest/packrip-names.cjs`, confirms that every card name fits its name bar beside the ornaments.
 - Pack Rip: three packs show a new mascot so the rows repeat less: the Glowfen Ember pack a cyan whale (it blended with the orange rays), the Starfall Ember pack a yellow horned ram, and the Rootholm Sprout pack a blue droplet; their lobby banners and small rack chips follow.
 - Pack Rip: the Sandmere Sprout pack shows a green crested blob instead of a violet cat, and the lobby banners of Gearwick, Rainshrine and Archivale now show the same Prism creature (the Hart) as their packs.
+- A twenty-second set, **Playmoor**: 45 creatures of a sunny toy room (PLM-001 to PLM-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a striped wall, an arched window with red curtains, a honey-wood floor and a round play rug, where blocks, a toy shelf and balloons fill in as the rarity rises and a rainbow arches over the window from Epic, with toy-block crowns, manes, trims and marks, a card back ringed with colored blocks, three packs (blue Sprout, red Ember, violet Prism), block-shaped foil glitter and little blocks tumbling in the rip. The set rack now holds twenty-two sets; the sheet that the All chip opens shows all of them.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Sprout pack's picture is bigger and bolder in eight sets. Cloudreach, Gearwick, Sandmere, Gloomwood, Dawnpetal, Sweetmoor, Gemhollow and Neonvale showed a small winged creature on the label; each now shows a big round or wide creature with ears or a tail, in a color that stands off its pack (Pillowpip, Whirligig, Duskit, Sporepup, Pollenpup, Caramelit, Lumit and Bytelet), and the three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Prism pack's picture is 15 percent bigger in all nineteen sets. The Mythic on the Prism label (a round, haloed creature with a crown) was about two thirds the size of the Ember pack's Legend, so the Prism row read smaller than the other two at the size the rack and the lobby tile draw. The creature now fills more of the label window, with its crown and halo still clear of the set name, and the ribbon text always sits on top of the creature's floor ring (Cloudreach's "PRISM PACK" was crossed by the ring until this). Play money only; the return is still 102%.

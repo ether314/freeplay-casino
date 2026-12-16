@@ -116,22 +116,27 @@ STARFALL = {
 
 
 # round 60: the shape each set stamps along its crimp seals (the glitter kinds of gimp/glitter.scm; Glowfen and Starfall a star, Papermere a folded diamond)
+PLAYMOOR = {
+    "sprout": ("PLAYMOOR", "SPROUT PACK", "5 CARDS", (20, 44, 100), (62, 122, 214), (216, 236, 255), (160, 204, 255)),
+    "ember": ("PLAYMOOR", "EMBER PACK", "5 CARDS", (96, 18, 18), (214, 58, 50), (255, 228, 214), (255, 178, 150)),
+    "prism": ("PLAYMOOR", "PRISM PACK", "5 CARDS", (44, 24, 84), (124, 78, 180), (246, 234, 255), (218, 196, 255)),
+}
 ROOTHOLM = {
     "sprout": ("ROOTHOLM", "SPROUT PACK", "5 CARDS", (20, 40, 18), (70, 120, 52), (228, 246, 200), (190, 234, 150)),
     "ember": ("ROOTHOLM", "EMBER PACK", "5 CARDS", (70, 26, 10), (176, 76, 28), (255, 232, 204), (255, 190, 124)),
     "prism": ("ROOTHOLM", "PRISM PACK", "5 CARDS", (40, 22, 66), (104, 64, 150), (240, 228, 255), (214, 192, 255)),
 }
-STAMPS = {"glowfen": "star", "starfall": "star", "frostveil": "flake", "tidepool": "bubble", "cindervale": "ember", "cloudreach": "cloud", "gearwick": "gear", "sandmere": "grain", "gloomwood": "leaf", "dawnpetal": "petal", "sweetmoor": "sprinkle", "gemhollow": "shard", "stormcrest": "bolt", "hollowmoon": "crescent", "neonvale": "chevron", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn"}
+STAMPS = {"glowfen": "star", "starfall": "star", "frostveil": "flake", "tidepool": "bubble", "cindervale": "ember", "cloudreach": "cloud", "gearwick": "gear", "sandmere": "grain", "gloomwood": "leaf", "dawnpetal": "petal", "sweetmoor": "sprinkle", "gemhollow": "shard", "stormcrest": "bolt", "hollowmoon": "crescent", "neonvale": "chevron", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block"}
 
 
 def main():
     a = sys.argv[1:]
     raw, out = a[0], a[1]
     setid = a[a.index("--set") + 1] if "--set" in a else "glowfen"
-    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST, "hollowmoon": HOLLOWMOON, "neonvale": NEONVALE, "papermere": PAPERMERE, "fairgleam": FAIRGLEAM, "glasshouse": GLASSHOUSE, "rainshrine": RAINSHRINE, "archivale": ARCHIVALE, "rootholm": ROOTHOLM}[setid]
-    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm", "hollowmoon": "moon", "neonvale": "neon", "papermere": "paper", "fairgleam": "fair", "glasshouse": "glass", "rainshrine": "shrine", "archivale": "library", "rootholm": "burrow"}.get(setid, "")
+    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST, "hollowmoon": HOLLOWMOON, "neonvale": NEONVALE, "papermere": PAPERMERE, "fairgleam": FAIRGLEAM, "glasshouse": GLASSHOUSE, "rainshrine": RAINSHRINE, "archivale": ARCHIVALE, "rootholm": ROOTHOLM, "playmoor": PLAYMOOR}[setid]
+    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm", "hollowmoon": "moon", "neonvale": "neon", "papermere": "paper", "fairgleam": "fair", "glasshouse": "glass", "rainshrine": "shrine", "archivale": "library", "rootholm": "burrow", "playmoor": "playroom"}.get(setid, "")
     tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
-    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else {"glowfen": [0, 73, 78], "starfall": [3, 51, 52], "frostveil": [0, 40, 43], "tidepool": [0, 40, 43], "cindervale": [0, 40, 43], "cloudreach": [13, 40, 43], "gearwick": [13, 42, 44], "sandmere": [14, 41, 43], "gloomwood": [8, 41, 43], "dawnpetal": [6, 40, 43], "sweetmoor": [6, 41, 43], "gemhollow": [8, 41, 43], "stormcrest": [3, 41, 43], "hollowmoon": [3, 40, 43], "neonvale": [4, 40, 44], "papermere": [4, 40, 43], "fairgleam": [0, 40, 43], "glasshouse": [2, 40, 43], "rainshrine": [6, 40, 44], "archivale": [2, 40, 44], "rootholm": [12, 41, 43]}[setid]
+    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else {"glowfen": [0, 73, 78], "starfall": [3, 51, 52], "frostveil": [0, 40, 43], "tidepool": [0, 40, 43], "cindervale": [0, 40, 43], "cloudreach": [13, 40, 43], "gearwick": [13, 42, 44], "sandmere": [14, 41, 43], "gloomwood": [8, 41, 43], "dawnpetal": [6, 40, 43], "sweetmoor": [6, 41, 43], "gemhollow": [8, 41, 43], "stormcrest": [3, 41, 43], "hollowmoon": [3, 40, 43], "neonvale": [4, 40, 44], "papermere": [4, 40, 43], "fairgleam": [0, 40, 43], "glasshouse": [2, 40, 43], "rainshrine": [6, 40, 44], "archivale": [2, 40, 44], "rootholm": [12, 41, 43], "playmoor": [2, 41, 44]}[setid]
     stamp = "" if os.environ.get("PACK_STAMP") == "0" else STAMPS.get(setid, "star")  # round 60: the shape stamped along the crimp seals (a glitter kind); PACK_STAMP=0 leaves the seals plain
     os.makedirs(out, exist_ok=True)
     jobs = []
