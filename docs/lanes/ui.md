@@ -55076,4 +55076,12 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 - Item 3 (ACCEPTED, a copy decision): at 1280 by 800, 254 of 477 lobby tile blurbs are three lines (a probe reading the tile's text height against its line height). The tile is designed for it: no text clipped (`clip-scan` 0 at 1280 in set 1916), no overlap (`overlap-check` 0 at 1280 in set 1903). The earlier "78 of 240" count (section 21) used another measure; not reconciled. Decision: keep the blurbs; shortening them is copy in js/main.js (the games lane owns the copy), and no check here shows a defect.
 - Item 4 (CLEAN): `audit.cjs contrast --ids blackjack --widths 1280 --height 800`, run twice: both exit 0 ("CONTRAST: clean"). The Section 24 flake did not recur in two runs.
 - Item 5 (CLEAN): roulette at 1280 by 800: 49 spots, smallest 44 px tall, widths 56 to 235 px; the 168 px spots are the grid's tall outside cells, which are at least 44 px. UI-V60-2 and UI-V56-6 close: the Spin is on screen (set 1924 item 5).
-- Queue status: set 1925 done except the parked UI-1656 family (item 1). Next: set 1926, written at the next run, from the open Vision list.
+- Queue status: set 1925 done except the parked UI-1656 family (item 1).
+
+## Set 1926: checks after this lane's last changes (written 2026-12-16)
+1. Lobby tile parts at a 320 by 568 phone with the seeded bests: `node tools/ui/tile-parts.cjs --seed-best --width 320 --height 568`. Check: exit 0.
+2. Game screens at 1024 by 768: `node tools/ui/audit.cjs --ids slots,dice,keno --widths 1024`. Check: exit 0.
+3. Lobby contrast at 768 by 1024: `node tools/ui/audit.cjs contrast --ids lobby --widths 768 --height 1024`. Check: exit 0.
+4. Keyboard path through Keno after the chip ring change: `node tools/ui/audit.cjs keyboard --ids keno --report <scratchpad>/kb1926.txt`. Check: exit 0.
+5. Focus returns after Escape at 1280 by 800: `node tools/ui/focus-return.cjs --width 1280 --height 800`. Check: exit 0.
+- Queue status: set 1926 queued. Start item 1 at the next run.
