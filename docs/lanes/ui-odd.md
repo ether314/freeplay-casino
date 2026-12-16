@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Parked (set 1571, 360 by 800, 6 routes with 3 small buttons each: compasspick, ladderclimb, stablematch and boosts): 41 to 43 px buttons inside the 0.94 zoom group. Tried: 47 px CSS on the game buttons: under 44 px 18 to 12, but folds 0 to 4. Decided: fold priority, the trade-off stays. Unblock: a height change in those stages that frees room for 47 px buttons.
 - Parked (set 1565, Cycle Count and boost at 568 by 320, second probe): at panel zoom 1 the risk row overlaps Deal by 46 by 24 px, and moving the row down 24 px would put its bottom 8 px past the fold. Unblock: shrink the 72 px dice-message in grid row 3 column 1, then move the risk row down. Tried: zoom 1 (4 overlap pairs), zoom 0.95 (kept).
 - Parked (set 1564, the 25-family group at 667 by 375): 178 targets under 44 px (First Tail 13 per route). Tried twice: zoom 1 on the whole group gives 16 folds; zoom 1 on chips and bet line only gives 2 folds and no fix. The cause is the game-level zoom 0.8 of the 561 to 420 px band, which the folds need. Unblock: a height change in the First Tail and related stages, not a zoom change.
 - Parked (set 1564, Hilo and Hilo Boost at 568 by 320): tried twice. Zoom 1 on the game and panel puts Deal's bottom at 508 px (fold 320) with 2 overlapping pairs (Add and Halve bet); panel zoom 0.9 has no folds but 16 targets under 44 px (14 before). Both reverted. Unblock: a layout change in the Hilo stage (the call buttons and the bet bar), not a zoom change.
@@ -9043,7 +9044,41 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1569 (2026-12-16)
 - Item 2 (Ladder Climb and Stable Match, and boosts, at 360 by 800): the risk buttons (`.sm-riskbtn`, `.ldc-riskbtn`) are set to 47 px in CSS on the 380 px band, so they draw at 44 px. Folds 0, overlaps 0; under 44 px down from 7 to 5 per route (the rest are the header back link, shared button.link and 41 px buttons: the UI-O1352-1 trade-off, shared with every route).
 
-## Queue for set 1570 (item 1 next)
+## Set 1571 (2026-12-16)
+- Item 1 (the 18 remaining 41 to 43 px buttons at 360 by 800, on compasspick, ladderclimb, stablematch and boosts, 3 each): probe with a 47 px CSS rule on `.game-head ~ .btn.big`, `.bet-line > .btn` and `.dice-bet-tools > .btn` inside the same band. Result: under 44 px down from 18 to 12, but folds 0 to 4 (the taller buttons push Deal under the 800 px fold). Reverted: fold priority, the 6 targets stay as the recorded trade-off.
+
+## Set 1572 (2026-12-16)
+- Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
+
+## Queue for set 1574 (item 1 next)
+1. Vision: a fold-and-tap census on the 25-family group at 412 by 915 landscape-free portrait is not needed (0); instead measure 1024 by 600 overlaps on the set 1558 routes (overlap-check). Check: overlapping pairs 0 at 1024 by 600.
+2. Vision: measure the 568 by 320 fold census for the set 1558 routes only, to name the 4 games that fold most, as a note for the next probe. Check: the four largest fold offsets are recorded in the notes.
+3. Vision: check that the 360 by 800 header back link (set 1570) does not overlap the game title at 360 by 800 (overlap-check on the 50 routes). Check: overlapping pairs 0 with the title included.
+
+## Set 1573 census table (2026-12-16, set 1558 routes, 50)
+| Bar | Under 44 px (of 630) | Folds |
+|---|---|---|
+| 390 by 844 | 0 | 0 |
+| 412 by 915 | 0 | 0 |
+| 360 by 800 | 18 | 0 |
+| 667 by 375 | 178 | 0 |
+| 568 by 320 | 415 (two halves, 2658 and 2277 targets) | see fold census |
+| 900 by 600 | 0 | 0 |
+| 1024 by 600 | 0 | 0 |
+| 1024 by 768 | 0 | 0 |
+| 320 by 568 (not a committed bar) | 0 | 50 |
+
+Item 3 (census table): written. The 568 by 320 row is the two-half census of set 1563 on the full route list, not the 50-route set.
+
+## Queue for set 1574 (item 1 next)
+1. (probed in set 1571: 47 px buttons fold 4 routes; reverted. Parked under Blocked as the trade-off.)
+2. (done in set 1572: 0 under 44 px, 0 folds at 390 by 844.)
+3. (done in set 1573: census table written.)
+
+## Set 1570 (2026-12-16)
+- Item 1 (shared 41 px controls at 360 by 800): the header back link (`.game-head a.back`) and `button.link` are 47 px in CSS inside the 0.94 zoom group (the portrait 380 px band of UI-O1352-1). Folds 50 of 50 at 360 by 800: 0. Overlaps 0 (882 controls). Under 44 px across the 50 routes: 58 down to 18 (630 targets). The 18 left are per-game `button.btn` at 41 to 43 px and 63 px wide, on 6 routes each; those are game-specific bet tools, carried to the queue.
+
+## Queue for set 1571 (item 1 next)
 1. Shared 41 px controls at 360 by 800 (header back link, button.link, 41 px buttons on Compass Pick): find the rule of UI-O1352-1 that scales them and give the back link and buttons 47 px in CSS on the same max-width 380 px band. Check: tap-size under 44 px 0 on compasspick and compasspickboost, fold-check 0.
 2. (done in set 1569: risk buttons at 44 px; the 5 remaining per route are the shared controls of item 1.)
 3. Vision: a 320 by 568 bar decision note in REVIEW.md is not needed (not a committed bar). Instead, add the 360 by 800 census to the lane's notes as the regular check. Check: the notes list the 360 census numbers.
