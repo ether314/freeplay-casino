@@ -12,6 +12,20 @@
 # tile-sweep-all (queue 202 item 1) runs the lobby tile sweep in all three rules at the SWEEP_FLOOR dB floor (default 38).
 # Not called by ship.cjs: it needs Pillow and numpy, and the smoke test is the push gate.
 set -u
+# --selftest-only (queue 243 (2)): just the owner-less refusal test from queue 242 (3), about a second, for a session that edits the board list.
+if [ "${1:-}" = "--selftest-only" ]; then
+  # queue 247 (2): run from the repo root; anywhere else the paths below do not exist
+  [ -f tools/assets/board-panels.py ] || { echo "--selftest-only must run from the repo root (no tools/assets/board-panels.py here)"; exit 1; }
+  st_out=$(python3 tools/assets/board-panels.py --selftest 2>&1); st_code=$?
+  st_line=$(printf '%s\n' "$st_out" | grep -E '^SELFTEST' | tail -1)
+  if [ "${2:-}" = "--json" ]; then  # queue 250 (3): one JSON line, so a script reads the result without parsing the sentence
+    printf '%s' "$st_line" | ST_CODE="$st_code" python3 -c 'import json, os, sys; print(json.dumps({"ok": os.environ["ST_CODE"] == "0", "line": sys.stdin.read().strip()}, sort_keys=True))'
+  else
+    echo "art-checks --selftest-only (queue 248 (2)): the owner-less refusal test, run alone"
+    printf '%s\n' "$st_line"
+  fi
+  exit "$st_code"
+fi
 # --blocks (queue 232 (2)): the --quick gate with a time per block (the gap since each block's line printed), then the gate's own exit code.
 if [ "${1:-}" = "--blocks" ]; then
   art_dirty=$(git status --porcelain | wc -l)
@@ -43,7 +57,10 @@ def owner_of(name):
 
 slow = sorted(rows, reverse=True)[:3]
 boards = os.environ.get('ART_BOARDS', '') or 'board list not read'
-tree = 'clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
+# queue 243 (3): the verdict says whether the owner-less refusal still holds (the selftest-owner-less line of the gate)
+st = [v for v in verdicts if v.startswith('selftest-owner-less')]
+boards += ', selftest ' + ('ok' if st and re.search(r'\\bexit 0\\b', st[0]) else ('FAILED' if st else 'not run'))
+tree ='clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
 print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s (%s)' % (n, g, owner_of(n)) for g, n in slow)), flush=True)
 print('VERDICT LINES', flush=True)
 for v in verdicts:
@@ -221,6 +238,7 @@ if [ "${1:-}" = "--covers" ]; then
   art_tree=$(git status --porcelain | wc -l)
   art_bl=$(python3 tools/assets/board-panels.py --check 2>/dev/null | grep '^RESULT board-panels' | tail -1 | sed 's/^RESULT board-panels: //')
   if [ "$art_tree" -eq 0 ]; then art_t="clean tree"; else art_t="dirty tree, $art_tree changed paths"; fi
-  echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}"
+  # queue 245 (2): the covers verdict carries the selftest result, as the blocks verdict does (queue 243 (3))
+  echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}, selftest $([ "$st_code" -eq 0 ] && echo ok || echo FAILED)"
 fi
 exit $rc

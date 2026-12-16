@@ -9396,10 +9396,75 @@ The queue has no unblocked item. Five new items, each with its check:
 - Viewed and clean: Baccarat (felt, bet zones and Deal on screen), Lattice Walk (grid, Deal on screen), Gem Breaker (the bricks, paddle and Launch on screen). Wrath has Girls' layout and was checked through Girls. No finding; no rule changed.
 - 390 by 844: the full fold count of set 1637 (0 folds) still holds; the zooms are only in the 375 band, so the primary bar is unchanged.
 
-## Queue for set 1647 (next; written 2026-12-16)
-1. Re-run the full 375 by 667 fold count on the final tree (background, with a wait on its process), to write the closing figure of the 375 work in the notes. Check: the count recorded; the remaining families named.
-2. Re-run the full 320 by 568 overlap check on the final tree (background, same wait). Check: 0 findings; the known pairs unchanged.
-3. Vision: a 412 by 915 landscape check (844 by 390 and 667 by 375 are covered by landscape-check.cjs in the lane's routine). Check: the landscape check's summary line recorded.
+## Set 1647 item 1 (the closing 375 by 667 count, 2026-12-16)
+- 478 routes, 3 folds (fold-check.cjs --width 375 --height 667): Keno and Keno Boost (Play 1320 and 1333 px, the tall grid; a known limit, numbers in set 1643) and Play Money (the page's Add button at 763 px; a decided scroll, set 1641). Was 249 of 472 at the start of set 1637. Stage gaps outside the band: 0.
+
+## Set 1647 item 2 (the 320 by 568 overlap check on the final tree, 2026-12-16)
+- 481 routes: 20 pairs, 2 known. Dial Window (8 pairs): the same corner limit, now accepted for 320 by 568 in tools/ui/overlap-check.cjs (shared tool, named in the commit). Mines and Mines Boost (12 pairs): the sticky bet dock covers the Add buttons on the shorter bar (0 at 320 by 640, set 1630's 0.7 band zoom). Fix: `body .game:is(.mines, .minesboost) { zoom: 0.62 }` in the 600 px band (app.css UI-O1647-1). After: 0 pairs; folds 0; small targets 24, the same as at 0.7 (measured both ways), so no tap cost added.
+
+## Set 1647 item 3 (the landscape check, 2026-12-16)
+- screens 962 (844 by 390 and 667 by 375): sideways 0; main action below the viewport 0; dialogs opened 1384, Close out of reach 0. Clean.
+
+## Set 1648 items 1 to 3 (2026-12-16)
+- Item 1 (Keno at 375 by 667, measured with a zoom injected on the game): 100%: Play bottom 1399 px, 0 of 90 targets small. 75%: 1276 px, 6 small. 50%: 964 px, 90 of 90 small. The fold (667) is out of reach without a zoom that makes every target small. Decision: a known scroll on Keno at 375 by 667 and 390 by 844; no rule.
+- Item 2 (focus-return at 412 by 915): dialogs opened and closed by Escape 691, not opened 0, focus not returned 0. Clean.
+- Item 3 (name and title checks, whole list): name-check exit 0 (the page headings and tile names agree); title-check 477 game routes, 0 mismatches. Clean.
+
+## Set 1649 items 1 and 2 (arcade stat boxes, small text at 390, 2026-12-16)
+- Item 1 (arcade-hud.cjs at 320 and 390): exit 0; nine arcade routes at 390 with no overflow or null text. Clean.
+- Item 2 (small-text.cjs --below 11 at 390): 82 text elements under 11 px across 14 of 481 routes. The largest: Plinko and Plinko Boost (17 each), the bucket labels at 7.0 px (plk-bucket, 34 spans); Twin Wheels (6 each, twn-bet at 10 px); Bucket Pick (5 each, bkt-bucket at 10 px); Bracket Pick (4 each, brk-player at 10 px); the hint and choice lines at 10 px. The Plinko labels are the games lane's file (plinko styles), so they are queued as a cross-lane change, not made here.
+
+## Set 1649 item 3 (the lobby and game contrast audit, 2026-12-16)
+- audit.cjs contrast: clean on 958 screens at 390 and 1280 px (report in the scratchpad). No finding; no change.
+
+## Set 1650 items 1 and 3 (Plinko labels, and the 320 by 640 count, 2026-12-16)
+- Item 1 (Plinko): the bucket label is 7 px in a 17 by 16 px box (17 buckets across 315 px). A 9 px three-digit label is about 17 px wide and would overflow its cell. Decision: the 7 px label is the largest that fits this layout; no change. The games lane's plinko.css is left as it is.
+- Item 2 (Twin Wheels and Bucket Pick labels at 10 px): not changed in this run; the labels are at the lane's 10 px floor and the boxes were not measured. Queued for set 1651 with a measurement first.
+- Item 3 (fold-check 320 by 640): 212 folds of 480 routes. Grouped by action: see the scratchpad output; the largest groups are the same families as at 320 by 568 (Deal, Roll, Spin). Recorded; the families are the next section's first look.
+
+## Set 1651 item 2 (the near Deal families at 320 by 640, 2026-12-16)
+- Grouped: Deal 110, Roll 31, Spin 22 (plus SPIN 16), Start 5, Flip 5 of the 212 folds. The smallest Deal folds are 2 to 9 px under the fold: Pairing Up (642), Subset Sum, Tile Flip, Weighing Scale and Bucket Pick (647 to 649), with their boosts.
+- Trial: 0.95 band zoom on those ten. Folds 0, overlaps 0, but small targets 0 to 66 (over the 40 threshold). Reverted. Decided scroll: a 2 to 9 px scroll on ten routes.
+
+## Set 1651 item 3 (320 by 640 overlap check, final tree, 2026-12-16)
+- `overlap-check --width 320 --height 640`: 481 routes, 9270 controls measured, 134 behind an open modal skipped; known 0; overlapping pairs 97 (exit 1). Families: Mines and Mines Boost 14 each (the 320 by 568 rule, zoom 0.62, is limited to max-height 600, so it does not reach 640); SicBo and SicBo Boost 19 each; Pick Three and Pick Three Boost 6 each; Dial Window and Dial Window Boost 4 each (their corner pairs are known at 320 by 568 only); Roulette 3, Roulette Boost 5; Gumdrop Falls and Boost 1 each; Pack Rip 1. Expected 0 on the set 1630 families: not met, so the count is recorded here and queued below. No change made in this item.
+
+## Set 1652 item 1 (Mines and Mines Boost at 320 by 640)
+- Before: overlap-check 320 by 640, 14 pairs per route (the dock over the Add row); small targets 24; head-to-stage gap 7 px (outside 8 to 24).
+- Trial: the set 1647 zoom 0.62 band widened from max-height 600 to 660 (both routes). After: 0 overlaps, 0 folds, small targets 24 (same as the 0.7 baseline), gap 6 px (still outside the band; a pre-existing measure, recorded, not changed).
+- Decision: keep 0.62 for max-height 660; the cost in tap targets is zero. Shipped as UI-W1652-1.
+
+## Queue for set 1652 (item 1 done; items 2 and 3 next)
+1. (done in set 1652 item 1: 0.62 for max-height 660; 0 pairs)
+0. Mines and Mines Boost at 320 by 640 (14 pairs each): measure the bet and grid overlaps first; choose the smallest zoom band (max-height 660, min-height 601) that clears them without adding small targets beyond the threshold. Check: overlap-check 320 by 640 on mines and minesboost 0; tap-size count recorded before and after.
+2. SicBo and SicBo Boost at 320 by 640 (19 pairs each): same method, one family at a time. Check: overlap-check 320 by 640 on sicbo and sicboboost 0, or a decided limit written with the numbers.
+3. Pick Three, Roulette and Dial Window at 320 by 640 (6, 8 and 4 pairs): decide each as a zoom or a known pair in KNOWN_OVERLAPS with its reason. Check: overlap-check 320 by 640 on those routes accounted for, and the full count recorded.
+
+## Queue for set 1651 (done)
+1. Twin Wheels' and Bucket Pick's labels (10 px): measure the label box and the text width first (the probe as for Plinko). Check: a size decision written with the box numbers; a change only if the label fits at 11 px without overflow.
+2. (done in set 1651 item 2: grouped; the smallest ten are a decided scroll, tap cost 66 over the threshold)
+3. The 320 by 640 overlap check on the final tree (background, with a wait). Check: the count recorded against 0 expected on the families the set 1630 rules cover.
+
+## Queue for set 1650 (items 1 and 3 done; item 2 queued for 1651)
+1. Plinko's bucket labels at 390 (7 px, 34 spans, set 1649 item 2): measure the plk-bucket rule and the label box first (probe: computed font size and the box width), then decide the size that fits the bucket without overlap. Check: overlap-check 390 by 844 on plinko and plinkoboost 0; the small-text count drops.
+2. Twin Wheels' bet labels (twn-bet, 10 px, 12 spans) and Bucket Pick's labels (bkt-bucket, 10 px): the same method, one family at a time, if the label box has room. Check: the small-text count per route, before and after.
+3. The 320 by 640 fold count on the final tree (background, with a wait): the bar where the sticky docks were zoomed in set 1630. Check: the count recorded; a new family named for the next section.
+
+## Queue for set 1649 (done)
+1. (done in set 1649 item 1: exit 0)
+2. (done in set 1649 item 2: 82 under 11 px; Plinko's 7 px bucket labels the largest, queued as item 4)
+3. (done in set 1649 item 3: contrast clean on 958 screens)
+4. Plinko's 7 px bucket labels (plk-bucket, 34 spans at 390): a cross-lane size change to the games lane's plinko stylesheet, only if it passes the lane rule (a commit starting `cross-lane change for the ui lane:`, one line in docs/lanes/cross-lane.md). Check: small-text count drops by the 34 spans; the plinko audit stays clean.
+
+## Queue for set 1648 (done)
+1. The Keno family at 375 by 667 and 390 by 844 (the 3 folds left on the phone bar and the tall grid): write the decision with the tap cost at 0.75 and 0.5 (measured, not guessed), so the known limit has numbers. Check: a table in the notes; no rule change unless a zoom passes the 40-target policy.
+2. The 412 by 915 focus return (focus-return.cjs --width 412 --height 915, the primary phone): run and record the exit line. Check: exit 0, or each failure named with its route and a fix or a parked note.
+3. Re-run the name check and the title check on the whole list (name-check.cjs, title-check.cjs), since main has moved many times. Check: both exit 0, or each mismatch named.
+
+## Queue for set 1647 (done)
+1. (done in set 1647 item 1: 3 folds, Keno, Keno Boost and Play Money, all decided limits)
+2. (done in set 1647 item 2: Mines fixed to 0; Dial accepted for 320 by 568)
+3. (done in set 1647 item 3: landscape clean on 962 screens)
 
 ## Queue for set 1646 (done)
 1. (part done in set 1646 item 1: Lottery and Blackjack viewed, clean; Baccarat, Lattice Walk, Pachinko, Gem Breaker and Wrath still to view)

@@ -142,20 +142,12 @@ html { scroll-padding-top: 140px; }
 .footer p { margin: 4px 0; }
 
 .hero { position: relative; display: grid; grid-template-columns: 1fr 310px; gap: 18px; align-items: stretch; margin-bottom: 26px; }
-.hero-card { container-type: inline-size; position: relative; overflow: hidden; padding: 34px 32px; min-height: 230px; border-radius: 22px; border: 2px solid rgba(218, 178, 98, 0.6); background: radial-gradient(circle at 82% 36%, rgba(176, 34, 56, 0.5), transparent 55%), radial-gradient(circle at 0% 100%, rgba(13, 74, 54, 0.45), transparent 50%), linear-gradient(135deg, #2c0f16, #1a0b10 55%, #0c0608); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(227, 180, 94, 0.08); }
 
 .view .pg-card { background: linear-gradient(180deg, rgba(227, 180, 94, 0.07), rgba(227, 180, 94, 0.01)), rgba(14, 8, 10, 0.78); border: 1px solid rgba(218, 178, 98, 0.36); }
-.hero-card::before { content: ''; position: absolute; inset: 8px; z-index: 3; border-radius: 16px; border: 4px dotted rgba(255, 226, 150, 0.85); box-shadow: inset 0 0 0 1px rgba(40, 16, 0, 0.5); pointer-events: none; animation: bulbs 1.4s ease-in-out infinite alternate; } /* UI-L144-1: a 1 px dark inner line keeps the dotted frame legible at small sizes */
 @keyframes bulbs { to { opacity: 0.45; } }
 
 .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.875rem, 4.4vw, 2.875rem); line-height: 1.05; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(40, 16, 0, 0.6)) drop-shadow(0 0 20px rgba(227, 180, 94, 0.25)); }
 .hero p { margin: 0; color: #f1e7d6; max-width: 40ch; font-family: var(--serif); font-style: italic; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
-.hero-gems { position: absolute; right: 18px; top: 10px; bottom: 10px; width: 46%; z-index: 1; pointer-events: none; }
-.hero-gems .sym { position: absolute; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(255, 226, 138, 0.35)); animation: float 5s ease-in-out infinite; }
-.hero-gems .g1 { width: 150px; right: 150px; top: 16px; }
-.hero-gems .g2 { width: 118px; right: 12px; top: 6px; animation-delay: -1.4s; }
-.hero-gems .g3 { width: 104px; right: 32px; bottom: 6px; animation-delay: -2.4s; }
-.hero-gems .g4 { width: 92px; right: 190px; bottom: 0; animation-delay: -3.4s; }
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 .claim { padding: 22px; border-radius: 22px; border: 1px solid rgba(218, 178, 98, 0.6); background: linear-gradient(180deg, rgba(227, 180, 94, 0.12), rgba(227, 180, 94, 0.02)), rgba(14, 8, 10, 0.8); display: flex; flex-direction: column; gap: 8px; justify-content: center; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4), inset 0 0 30px rgba(247, 201, 72, 0.08); }
@@ -611,7 +603,6 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }
-  .hero-gems { opacity: 0.35; width: 70%; }
   .icon-btn { display: none; }
   .icon-btn.numbers-btn { display: block; }
   .pill { font-size: 17px; }
@@ -635,7 +626,7 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .art-rays, .hero-card::before, .hero-gems .sym, body .art-3d .sym.c, .btn-spin { animation: none; }
+  .art-rays, body .art-3d .sym.c, .btn-spin { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -682,9 +673,6 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   .brand-name { display: none; }
 }
 
-@container (max-width: 620px) {
-  .hero-gems { opacity: 0.2; width: 80%; }
-}
 
 @media (max-width: 900px) {
   .topbar { flex-wrap: wrap; row-gap: 6px; }
@@ -1136,7 +1124,6 @@ body .bac-zone-odds { text-wrap: balance; }
 
 @media (min-width: 845px) { .tiles > a.tile:last-child:nth-child(3n+1) { grid-column: 2; } }
 
-@media (max-width: 560px) { .hero-card { padding: 16px 20px; min-height: 0; } }
 /* UI-V450-1: the dice win-chance slider's hit area is its 28 px box; at phone widths it is 44 px, the lane's control rule. The track stays centred. */
 @media (max-width: 560px) { body .game.dice .dice-slider input[type='range'] { min-height: 44px; } }
 /* UI-V460-1: dice's bet panel has a 16 px top margin on phones; Roll sat 1 px inside the 844 px fold at 390 by 844, so fold-check flickered. 8 px puts Roll at 835 px. */
@@ -1330,6 +1317,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { body .game:is(.dialwindow, .dialwindowboost) { zoom: 0.95; } }
 /* UI-O1639-4: Lottery's Draw sat at 904 px at 360 by 800 (the 0.94 group zoom of UI-O1352-1). Measured: 0.9 gives 801 px (1 px over), 0.85 gives 764 px with 37 px number tiles (41 at 0.94). Lottery takes 0.85 in the 360 band; the number tiles are the trade-off. */
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { html body .game.lottery { zoom: 0.85; } }
+/* UI-O1647-1: at 320 by 568 the sticky bet dock covers the Add buttons of Mines and Mines Boost (12 overlapping pairs at 0.7; 0 at 320 by 640). A 0.62 zoom for those two in the 660 px tall and less band. UI-W1652-1: at 320 by 640 the 0.7 zoom of set 1630 left 14 overlapping pairs per route (the dock over the Add row); 0.62 gives 0 with 24 small targets, the same count as at 0.7. */
+@media (max-width: 340px) and (max-height: 660px) { body .game:is(.mines, .minesboost) { zoom: 0.62; } }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */
@@ -1376,7 +1365,7 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 /* UI-W429-14: the threshold is 760 px tall now (was 600): at 360 by 640 the dock still covered the result line (wheel, overlap check) */
 @media (max-width: 560px) and (max-height: 760px) { .game.wheel-game .dice-message { order: -1; } }
 /* UI-W208-1: the lobby hero was 452 px tall at 390 by 700 (65% of the screen), so the games sat 1241 px down. On phones up to 560 px wide and 760 px tall the card's padding, title and italic line are a step tighter. The hero keeps its art and its text. */
-@media (max-width: 560px) and (max-height: 760px) { .hero-card { padding: 16px 18px; } .hero h1 { font-size: 28px; margin-bottom: 8px; } .hero p { font-size: 17px; line-height: 1.5; } }
+@media (max-width: 560px) and (max-height: 760px) { .hero h1 { font-size: 28px; margin-bottom: 8px; } .hero p { font-size: 17px; line-height: 1.5; } }
 /* UI-W208-5: the "Jump to the games" button shows only on short phones (up to 560 px wide, 760 px tall), where the games sit far below the hero. */
 .jump-floor { display: none; }
 /* UI-W422-1: at 390 by 844 no game tile starts above the fold (the first tile is at 1457 px, the hero ends at 591), so the jump button also shows on phones up to 900 px tall. */
@@ -1388,7 +1377,7 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 /* UI-W215-5: on short phones (up to 560 px wide, 760 px tall) the progress card's header sat at 678 px at 390 by 700, under the fold. The hero's bottom margin and the Jump button's bottom margin are tighter there, so the header sits under 660. */
 @media (max-width: 560px) and (max-height: 760px) { .hero { margin-bottom: 14px; } .jump-floor { margin-bottom: 4px; } }
 /* UI-W375-3: a phone held sideways (short and wide) gets less hero padding, so the first tile starts about 28 px higher (677 to 649 px at 844 by 390) */
-@media (orientation: landscape) and (max-height: 430px) { .hero { margin-bottom: 12px; } .hero-card, .claim { padding-top: 10px; padding-bottom: 10px; } }
+@media (orientation: landscape) and (max-height: 430px) { .hero { margin-bottom: 12px; } .claim { padding-top: 10px; padding-bottom: 10px; } }
 /* UI-O850-1: a phone held sideways: the hero's decorative coin (a canvas in flow) sat 2 px above the card's top edge, and the card's overflow clipped its top. Moved down 12 px with a relative offset, so the layout does not move. */
 /* UI-W378-4: the five category pills sit on one row on a phone held sideways (123 px of three rows to 34 px); the first tile moves from 651 to 562 px at 844 by 390 */
 @media (orientation: landscape) and (max-height: 430px) { .filters { display: flex; flex-wrap: wrap; grid-template-columns: none; } .filters > .filter:first-child { grid-column: auto; } .filter { padding: 6px 12px; } }
@@ -1691,7 +1680,7 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (min-width: 561px) and (max-height: 380px) { body .game.acefirst, body .game.acehunt, body .game.aceorking, body .game.aces5, body .game.alldiff, body .game.allsame, body .game.anypair, body .game.bellbonus, body .game.bigdie, body .game.bothbig, body .game.craps, body .game.dicerun, body .game.dicethirteen, body .game.doubles, body .game.eitherbig, body .game.exactlytwo, body .game.faces, body .game.headshigh, body .game.hightotal, body .game.loneone, body .game.lowdice, body .game.lowthree, body .game.neighbour, body .game.nosix, body .game.odddie, body .game.oddtotal, body .game.pickcolor, body .game.pickrank, body .game.picksuit, body .game.plus3, body .game.reddog, body .game.redfive, body .game.sevenoreleven, body .game.sixcount, body .game.smalldoubles, body .game.starpair, body .game.tailseven, body .game.topcard, body .game.triple, body .game.tworeel, body .game.walk, body .game.wildtriple { zoom: 0.7; } }
 @media (min-width: 561px) and (max-height: 380px) { body .game.fivecard, body .game.stardouble, body .game.plus3, body .game.reddog, body .game.starpair, body .game.walk { zoom: 0.65; } }
 /* UI-set-755-1: on a phone held sideways the lobby hero took 257 px, so the first row of game tiles started at 471 px on a 390 px screen (no tile visible without a scroll). From 561 px wide and 420 px high or less the hero keeps only its coin, as a 96 px strip (the claim text and the hero text are hidden there): the first row starts at 310 px at 844 by 390 and at 361 px at 667 by 375. The hero is unchanged in portrait and taller windows. */
-@media (min-width: 561px) and (max-height: 420px) { .hero .claim { display: none !important; } .hero-card { height: 96px !important; min-height: 0 !important; } }
+@media (min-width: 561px) and (max-height: 420px) { .hero .claim { display: none !important; } }
 /* Set 1041 (item 860): on a phone held sideways (667 by 375) the first game tile sat 417 px down, under the top bar, the hero, the filter bar (two rows, 96 px)
    and the search box. The filter chips stay 44 px tall (the tap rule) and scroll sideways on one row (52 px saved); the section title "The Gaming Floor" is hidden
    visually (still read by screen readers, the lane's usual pattern for headings), 42 px saved. The tile then starts at 323 px. Rejected: shrinking the chips below 44 px. */
@@ -3288,3 +3277,5 @@ body .tile-frame > .tile-pick { top: 38px; }
 
 /* UI-1881-1: on a narrow phone tile (320 to 360 px wide, 136 to 150 px) today's pick pill wraps to two lines and reaches the best-score pill at the bottom-left of the same tile. On that tile only, the best-score pill is hidden; the score still shows on the game screen and in the Arcade table. */
 @media (max-width: 360px) { body .tile-frame:has(> .tile-pick) > .tile-best { display: none; } }
+/* UI-1924-1: a keyboard focus ring on a Keno bet chip (Keno, Keno Boost) measured 2.13:1 against the stage's dark plate at 1280 by 800 (the violet ring of css/theme.css). A white ring with a dark outer ring keeps 3:1 there. Scoped to Keno from 561 px up: at 390 px the violet ring already passes, and a white ring there fails 8 controls. */
+@media (min-width: 561px) { body .game:is(.keno, .kenoboost) .chips .chip:focus-visible { outline: 3px solid #fff !important; outline-offset: 2px; box-shadow: 0 0 0 5px #1d0f3d; } }
