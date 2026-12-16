@@ -1,3 +1,7 @@
+## Games lane: new game Combo Lock and Combo Lock Boost
+
+Combo Lock and Combo Lock Boost: set three dials, then a secret code opens them; matching dials pay, in Calm or Wild; exactly 96% for every guess (Boost 102%).
+
 ## Games lane: new game Scratch Six and Scratch Six Boost
 
 Scratch Six and Scratch Six Boost: scratch a six-cell card of stars, moons and suns; four alike or more pays, in Calm or Wild; exactly 96% (Boost 102%).

@@ -34,8 +34,11 @@ if [ "${1:-}" = "--blocks" ]; then
   # queue 251 (1): --blocks [FILE] [--json]; the verdict is one JSON object with --json (ART_JSON)
   art_file=/dev/null; art_json=""
   for a in "${@:2}"; do if [ "$a" = "--json" ]; then art_json=1; else art_file="$a"; fi; done
-  bash "$0" --quick 2>&1 | ART_JSON="$art_json" ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" python3 -u -c "
+  # queue 252 (1): the gate's own exit reaches the filter as a GATE_EXIT line, and the filter writes it to art_exit for the shell's exit
+  art_exit=$(mktemp)
+  { bash "$0" --quick 2>&1; echo "GATE_EXIT $?"; } | ART_EXIT_FILE="$art_exit" ART_JSON="$art_json" ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" python3 -u -c "
 import json, os, re, sys, time
+gate_exit = None
 t = prev = time.time()
 rows = []
 verdicts = []
@@ -44,6 +47,10 @@ for line in sys.stdin:
     now = time.time()
     gap = now - prev
     text = line.rstrip()
+    gm = re.match(r'GATE_EXIT (\d+)$', text)
+    if gm:
+        gate_exit = int(gm.group(1))
+        continue
     table.append('%7.1f  %s%s' % (gap, text[:150], ' [cut at 150]' if len(text) > 150 else ''))
     if re.search(r'\\bexit \\d+\\b', text):
         verdicts.append(text[:150])
@@ -66,7 +73,7 @@ st_state = 'ok' if st and re.search(r'\\bexit 0\\b', st[0]) else ('FAILED' if st
 boards += ', selftest ' + st_state
 tree ='clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
 if os.environ.get('ART_JSON'):
-    print(json.dumps({'blocks': len(verdicts), 'not_at_exit_0': len(bad), 'total_s': round(total, 1), 'tree': tree, 'boards': os.environ.get('ART_BOARDS', '') or 'board list not read', 'selftest': st_state, 'slowest': [n for g, n in slow]}, sort_keys=True), flush=True)
+    print(json.dumps({'blocks': len(verdicts), 'not_at_exit_0': len(bad), 'total_s': round(total, 1), 'tree': tree, 'boards': os.environ.get('ART_BOARDS', '') or 'board list not read', 'selftest': st_state, 'slowest': [n for g, n in slow], 'gate_exit': gate_exit}, sort_keys=True), flush=True)
 else:
     print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s (%s)' % (n, g, owner_of(n)) for g, n in slow)), flush=True)
 print('VERDICT LINES', flush=True)
@@ -75,8 +82,10 @@ for v in verdicts:
 print('TABLE (time since the previous line, then the line; [cut at 150] marks a shortened line)', flush=True)
 for row in table:
     print(row, flush=True)
+open(os.environ['ART_EXIT_FILE'], 'w').write(str(gate_exit if gate_exit is not None else 1))
 " | tee "$art_file"
-  exit "${PIPESTATUS[0]}"
+  art_code=$(cat "$art_exit"); rm -f "$art_exit"
+  exit "$art_code"
 fi
 cd "$(git rev-parse --show-toplevel)" || exit 2
 rc=0
