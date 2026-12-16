@@ -73,6 +73,11 @@ const KNOWN_OVERLAPS = {
     dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
   },
+  '1280x800': {
+    // set 1658: the Dial Window corner pairs at 1280 by 800 (the same 250 px ring as every bar, not a new limit).
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+  },
   '1024x768': {
     // set 1657: the Dial Window corner pairs (the same 250 px ring as every bar, not a new limit).
     dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
