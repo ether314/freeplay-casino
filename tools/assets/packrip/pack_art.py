@@ -133,7 +133,7 @@ HONEYGLEN = {
     "prism": ("HONEYGLEN", "PRISM PACK", "5 CARDS", (46, 24, 88), (128, 84, 190), (246, 236, 255), (220, 200, 255)),
 }
 # round 71: a pack whose mascot has a small body (a Phoenix with thin wings) runs bigger; (set, tier) -> factor on the 920 px default
-SIZES = {("cloudreach", "ember"): 1.25, ("glasshouse", "ember"): 1.25}
+SIZES = {("cloudreach", "ember"): 1.25, ("glasshouse", "ember"): 1.25, ("hollowmoon", "ember"): 1.15, ("cindervale", "ember"): 1.15}
 
 STAMPS = {"glowfen": "star", "starfall": "star", "frostveil": "flake", "tidepool": "bubble", "cindervale": "ember", "cloudreach": "cloud", "gearwick": "gear", "sandmere": "grain", "gloomwood": "leaf", "dawnpetal": "petal", "sweetmoor": "sprinkle", "gemhollow": "shard", "stormcrest": "bolt", "hollowmoon": "crescent", "neonvale": "chevron", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block", "honeyglen": "comb"}
 

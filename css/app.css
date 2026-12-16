@@ -3241,3 +3241,6 @@ body .game:is(.mines, .minesboost) .mn-readout .dice-stat strong { line-height: 
 
 /* UI-1877-1: the slots and slotsboost TOTAL BET label sits on a mid-tone plate; at 320 px it measured 4.15:1 (needs 4.5:1). White passes on it, as UI-1851-1 found for Gem Rush HD. Scoped to phone widths up to 560 px: the plate colour changes between 320 px and 390 px, and both fail. */
 @media (max-width: 560px) { body .game:is(.slots, .slotsboost) .hud-cell.bet > .label { color: #fff; } }
+
+/* UI-1878-1: the vault tile's decorative MINI bubble (z-index 4) painted over the HOLD & WIN badge (z-index 3) at 320 px, so the badge text sat on the bubble's light colour (1.84:1). The badge now paints above the bubble; its text sits on its own violet. */
+.tile-frame > .badge { z-index: 5; }
