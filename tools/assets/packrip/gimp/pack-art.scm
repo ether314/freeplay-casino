@@ -29,6 +29,7 @@
          (burrow (and (> (length job) 10) (equal? (list-ref job 10) "burrow")))
          (playroom (and (> (length job) 10) (equal? (list-ref job 10) "playroom")))
          (apiary (and (> (length job) 10) (equal? (list-ref job 10) "apiary")))
+         (harbor (and (> (length job) 10) (equal? (list-ref job 10) "harbor")))
          (stamp (if (> (length job) 12) (list-ref job 12) ""))
          (W 1024) (H 1600) (r (rng-make seed))
          (image (car (gimp-image-new W H RGB)))
@@ -62,7 +63,7 @@
       (plug-in-gauss RUN-NONINTERACTIVE image ho 3 3 0))
     ; rays behind the mascot
     ; pack rounds, round 14: the 18 equal wedges read as flat beige bands across the whole label; they now alternate wide and narrow and fade out with the distance from the mascot (a radial layer mask), a sunburst that glows from the middle
-    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper fair glass shrine library burrow playroom apiary) 26 42))))
+    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper fair glass shrine library burrow playroom apiary harbor) 26 42))))
       (let loop ((k 0))
         (if (< k 18)
             (let* ((a (* k (/ 6.2832 18))) (a2 (+ a (if (even? k) 0.15 0.06))) (R 1400))
@@ -213,6 +214,8 @@
     (if playroom (playroom-land image W H 3 r light glow 0.19))
     ; Honeyglen: the card backdrop's meadow (lavender rows, sunflowers, a hive, honeycomb, bees), at the Epic level
     (if apiary (apiary-land image W H 3 r light glow 0.19))
+    ; Sailhaven: the card backdrop's morning harbor (a low sun, a teal sea, a headland village, sailboats, a wooden quay), at the Epic level
+    (if harbor (harbor-land image W H 3 r light glow 0.19))
     ; the mascot, with a halo of its own light
     (let* ((m (car (gimp-file-load-layer RUN-NONINTERACTIVE image mascot))))
       (gimp-image-insert-layer image m 0 -1)
@@ -223,7 +226,7 @@
       (let ((halo (car (gimp-layer-copy m FALSE))))
         (gimp-image-insert-layer image halo 0 -1)
         (gimp-context-set-foreground glow)
-        (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper fair glass shrine library burrow playroom apiary)
+        (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper fair glass shrine library burrow playroom apiary harbor)
             ; blur the silhouette, keep its alpha as a mask, then fill: the glow stays around the mascot instead of flooding the night sky
             (begin
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)
