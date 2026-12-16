@@ -55330,4 +55330,12 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 2. The lobby in landscape: `node tools/ui/landscape-check.cjs --ids lobby`. Check: exit 0, or each finding named in these notes with a reason.
 3. The lobby's main controls fold at 390 by 844: `node tools/ui/fold-check.cjs --width 390 --height 844 --ids lobby`. Check: no lobby control below the fold that the first screen should show; any such case recorded.
 4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1946 queued. Start item 1 at the next run.
+- Set 1946 results (2026-12-16): 1 PASS (audit lobby at 320, 360, 390, 533: clean); 2 PASS (landscape-check lobby at 667x375 and 844x390: sideways 0, action below viewport 0, dialogs 2 with Close reachable); 3 PASS (fold-check lobby 390 x 844: 0 folds); no CSS change. 4 ship.
+- Queue status: set 1946 closed. Set 1947 next, written below.
+
+## Set 1947: lobby clipping, names and titles (written 2026-12-16)
+1. No visible lobby text clipped by its own box at 390 by 844: `node tools/ui/clip-scan.cjs --width 390 --height 844`. Check: exit 0, or each finding named with its class.
+2. Every lobby tile's name matches its game screen heading and Paytable title: `node tools/ui/name-check.cjs`. Check: exit 0.
+3. Every game route's tab title names its lobby tile: `node tools/ui/title-check.cjs`. Check: exit 0.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1947 queued. Start item 1 at the next run.
