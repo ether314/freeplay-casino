@@ -9068,8 +9068,11 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1587 (2026-12-16)
 - Item 2 (Bell Bonus, Star Double, Wild Triple and boosts, 6 routes, 801 to 805 px at 360 by 800): reels 10 px top and bottom (`!important`), pays row 6 px top and 10 px bottom, panel 10 px top, in the 360 band. Folds 0; overlaps 0 (90 controls) at 360 and 390; under 44 px 0 (60 targets at 360).
 
-## Queue for set 1588 (item 1 next)
-1. 360 by 800 folds, Bead String and Rope Knots (4 routes, 802 to 803 px): the same margin approach on their pick and die rows. Check: fold-check 0 on the 4 routes; overlap-check 0; under 44 px 0; 390 by 844 folds 0.
+## Set 1588 (2026-12-16)
+- Item 1 (Bead String and Rope Knots, and boosts, 4 routes, 802 to 803 px): the bet panel's top margin is 10 px in the 360 band (was 16). Folds 0 at 360 by 800 and 390 by 844; overlaps 0 (72 controls); under 44 px 0 (52 targets).
+
+## Queue for set 1589 (item 3 next)
+1. (done in set 1588: folds 0 on 4 routes.)
 2. (done in set 1587: folds 0 on 6 routes.)
 3. 360 by 800 folds, Cherry Scatter, Lottery and Lattice Walk (7 routes, 824 to 913 px): Lattice Walk is 113 px over, so probe the layout first and record. Check: fold-check 0 on the 3 families, or the probe recorded as a Blocked item.
 
