@@ -55003,4 +55003,18 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. At 130% the search field's clear button and the filter chips remain tappable (44 px). Check: a probe of their heights.
 4. The featured banner's title at 130% wraps to at most three lines. Check: the banner title's line count.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1920 queued. Start item 1 at the next run.
+## Set 1920 results (2026-12-16)
+- Method: a style tag sets `html { font-size: 130% }` on the lobby at 390 by 844 (reduced motion), then probes.
+- Item 1 (DONE, clean): no sideways scroll (scrollWidth minus clientWidth = 0).
+- Item 2 (DONE, not applicable by design): the ENTER pill (`.tile-play`) is `display: none` in the light theme (css/theme.css 337, set on 2026-12-13), at 100% and at 130%. The tile is the link and its title is inside it at 130% (153 by 23 px, inside the tile). No change.
+- Item 3 (DONE, clean): at 130% the search field is 44 px tall and the first four filter chips are 44 px tall.
+- Item 4 (DONE, clean): the featured banner title is 2 lines at 130%.
+- Item 5: nothing to ship (no change in this set).
+
+## Set 1921: the lobby's shelf controls and keyboard arrows (written 2026-12-16)
+1. Shelf arrow buttons ("previous" and "next") are named and 44 px at 390 by 844: a probe over the 7 shelves. Check: every arrow named, 0 under 44 px.
+2. Each shelf's arrow scrolls the shelf by a visible amount (more than 100 px) in one press. Check: a probe on two shelves; both move.
+3. "See all" buttons on each shelf are named and reach their category filter: a probe clicks each (7 shelves) and checks the filter chip becomes selected or the list narrows. Check: 0 dead "See all" buttons.
+4. Keyboard focus is visible on the shelf arrows (the focus ring under 3:1 check): `node tools/ui/focus-contrast.cjs --width 390 --height 844 --ids lobby`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1921 queued. Start item 1 at the next run.
