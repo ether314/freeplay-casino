@@ -17315,3 +17315,11 @@ QUEUE 226 (open, each with its check; written 2026-12-16):
 1. Vision: add a per-family line at 1920 px DPR 2 to the gate output (queue 225 (3)). Check: the line prints and the gate still exits 0.
 2. Vision: the Blocked line for queue 225 (2) (Roulette 69 KB against the 60 KB threshold, Plinko's new framing) also goes in REVIEW.md as a kind-2 owner decision, linked from the Blocked section. Check: REVIEW.md has the item and the Blocked line links to it.
 3. Vision: name the gate's `set -u` rule in the lane notes shell habits, so a new control variable gets a default. Check: the line exists in `docs/lanes/art.md`'s Blocked section or the shell habits, and `bash -n tools/lane/art-checks.sh` passes.
+RESULT queue 226 (1), 2026-12-16, DONE: `art-checks.sh` prints `1920 px at DPR 2: table 2 of 139 upscaled, dice 0 of 59 upscaled, other 1 of 4 upscaled` as an informational line (about 19 s). Full `--quick` gate: exit 0, every block exit 0 (quick8).
+RESULT queue 226 (2), 2026-12-16, DONE: the Roulette and Plinko 1020 decision is in REVIEW.md as a person-only item (kind 2 owner decision, linked from the Blocked line for queue 225 (2)).
+RESULT queue 226 (3), 2026-12-16, DONE: the `set -u` rule is in the shell habits: a control variable read by the gate gets a `:-` default.
+Usage: weekly figure: not visible; five-hour figure: not visible (this session has no usage display). Work continues as usual per the rule.
+QUEUE 227 (open, each with its check; written 2026-12-16):
+1. Vision: the lobby-cover-boxes probe prints per-family counts at 320 px DPR 2 as well (the narrowest phone), so the record covers the three phone widths. Check: the line prints and the gate exits 0.
+2. Vision: the `Blocked` lines in this file name their REVIEW.md item by its date, so a later session finds both. Check: each Blocked line for queues 224 to 226 names its REVIEW.md item.
+3. Vision: add the 1280 px desktop count to the gate's summary (one line) so the floor's number is in one place. Check: the summary line prints and the gate exits 0.
