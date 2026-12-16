@@ -1617,3 +1617,17 @@ export const artBalloonPump = () => {
   out.push(el('rect', { x: 130, y: 118, width: 44, height: 10, rx: 4, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
   return frame('balloonpump', ...out);
 };
+
+export const artPairFlip = () => {
+  // a 4 by 3 grid of tiles: two matching star tiles flipped face up (cream with a gold star), the rest face down (violet)
+  const out = [];
+  const s = 30, gap = 6, x0 = 100 - (4 * s + 3 * gap) / 2, y0 = 30;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+    const up = (r === 0 && c === 1) || (r === 2 && c === 2);
+    out.push(el('rect', { x: x0 + c * (s + gap), y: y0 + r * (s + gap), width: s, height: s, rx: 6, fill: up ? '#fffdf6' : '#5a4a7a', stroke: up ? GOLD : INK, 'stroke-width': up ? 3.5 : 1.5 }));
+    const t = el('text', { x: x0 + c * (s + gap) + s / 2, y: y0 + r * (s + gap) + 22, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: up ? '#b8860b' : '#c9bfe0' });
+    t.textContent = up ? '★' : '?';
+    out.push(t);
+  }
+  return frame('pairflip', ...out);
+};
