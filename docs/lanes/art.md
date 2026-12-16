@@ -17503,3 +17503,4 @@ QUEUE 248 (open, each with its check; written 2026-12-16):
 1. Vision: `board-panels.py --explain SELECTOR` prints the two tests a board is judged by (the flat-panel body test and the list membership), with the result of each. Check: `--explain .bb-board` prints both results and exits 0.
 2. Vision: `art-checks.sh --selftest-only` prints its mode name on its first line, so a pasted result says what ran. Check: the output's first line names the mode.
 3. Vision: the pointer at the top of this file names the latest queue each time a queue is written. Check: the pointer names queue 248.
+RESULT queue 248 (1), 2026-12-16, DONE: `board-panels.py --explain SELECTOR` prints the flat-panel test and the list test, each with its result. `.bb-board`: both pass (exit 0). `.nope-board`: both fail (exit 0). `--explain` with no selector exits 1 with one line.
