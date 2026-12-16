@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "playroom" (Playmoor, round 66), "burrow" (Rootholm, round 62), "library" (Archivale, round 59), "shrine" (Rainshrine, round 56), "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "apiary" (Honeyglen, round 69), "playroom" (Playmoor, round 66), "burrow" (Rootholm, round 62), "library" (Archivale, round 59), "shrine" (Rainshrine, round 56), "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -797,8 +797,9 @@
     (if (equal? theme "library") (library-land image W H rarity r light glow))
     (if (equal? theme "burrow") (burrow-land image W H rarity r light glow))
     (if (equal? theme "playroom") (playroom-land image W H rarity r light glow))
+    (if (equal? theme "apiary") (apiary-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 (if (equal? theme "shrine") 28 (if (equal? theme "library") 30 (if (equal? theme "burrow") 28 (if (equal? theme "playroom") 24 55))))))))))))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 (if (equal? theme "shrine") 28 (if (equal? theme "library") 30 (if (equal? theme "burrow") 28 (if (equal? theme "playroom") 24 (if (equal? theme "apiary") 26 55)))))))))))))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -2294,6 +2295,178 @@
             (pl-star image sp x y q '(255 240 180))
             (loop (+ k 1)))))))
 
+;; Honeyglen (round 69): a honeybee meadow on a summer morning. A periwinkle sky going to cream at the horizon with soft clouds and a pale sun, green and lilac hills,
+;; rows of lavender running to the horizon, a white beehive and a straw skep at the edges (from Uncommon), sunflowers and poppies at the bottom corners (from Uncommon),
+;; honeycomb clusters in the upper corners (from Rare, larger from Epic) with a honey glow, bees in the air (from Rare), daylight beams and pollen sparkles.
+;; The optional last argument is the pack label's, as in playroom-land.
+(define (ap-hex image layer x y R c)
+  (let loop ((k 0) (pts '()))
+    (if (< k 6)
+        (let ((a (- (* k 1.047198) 1.570796)))
+          (loop (+ k 1) (append pts (list (+ x (* R (cos a))) (+ y (* R (sin a)))))))
+        (safe-poly image layer pts c))))
+
+; a cluster of honeycomb cells: nc by nr, the first cell centered on (x0, y0), each of circumradius R; every cell is wax with a honey inset, some capped in pale wax, some filled in lavender
+(define (ap-comb image layer r x0 y0 nc nr R)
+  (let loop ((j 0))
+    (if (< j nr)
+        (begin
+          (let loop2 ((i 0))
+            (if (< i nc)
+                (let* ((x (+ x0 (* i 1.732 R) (if (odd? j) (* 0.866 R) 0.0))) (y (+ y0 (* j 1.5 R))) (t (between r 0 1)))
+                  (ap-hex image layer x y R '(250 238 196))
+                  (ap-hex image layer x y (* R 0.8) (cond ((< t 0.18) '(236 214 252)) ((< t 0.4) '(250 230 160)) (else (list (ri (between r 238 252)) (ri (between r 160 188)) (ri (between r 44 70))))))
+                  (ap-hex image layer (- x (* R 0.12)) (- y (* R 0.14)) (* R 0.3) '(255 248 214))
+                  (loop2 (+ i 1)))))
+          (loop (+ j 1))))))
+
+; a sunflower: x, y the middle of its head, R its radius, with a dark brown disc, a ring of petals and a green stem down to the ground
+(define (ap-sunflower image layer x y R yg)
+  (glass-bar image layer x (+ y (* R 0.6)) (+ x (* R 0.12)) yg (max 2 (* R 0.14)) '(70 130 60))
+  (fill-ellipse image layer (+ x (* R 0.55)) (+ y (* R 2.0)) (* R 0.55) (* R 0.26) '(88 156 70) 0)
+  (let loop ((k 0))
+    (if (< k 14)
+        (let* ((a (* k 0.448799)) (px (+ x (* R 0.86 (cos a)))) (py (+ y (* R 0.86 (sin a)))))
+          (fill-ellipse image layer px py (* R 0.3) (* R 0.3) (if (even? k) '(252 206 52) '(246 184 36)) 0)
+          (loop (+ k 1)))))
+  (fill-ellipse image layer x y (* R 0.62) (* R 0.62) '(112 70 30) 0)
+  (fill-ellipse image layer (- x (* R 0.1)) (- y (* R 0.1)) (* R 0.36) (* R 0.36) '(148 96 44) 0))
+
+; a white beehive on a stand: three boxes under a honey-gold gabled roof, x its middle, y its base, s half the width of a box
+(define (ap-hive image layer x y s)
+  (let ((hb (* s 0.62)))
+    (lib-rect image layer (- x (* s 0.8)) (- y (* s 0.5)) (+ x (* s 0.8)) y '(150 100 56))
+    (let loop ((k 0))
+      (if (< k 3)
+          (let ((yb (- y (* s 0.5) (* k hb))))
+            (lib-rect image layer (- x s) (- yb hb) (+ x s) yb '(252 246 228))
+            (lib-rect image layer (- x s) (- yb (* hb 0.12)) (+ x s) yb '(214 196 150))
+            (lib-rect image layer (- x (* s 0.34)) (- yb (* hb 0.44)) (+ x (* s 0.34)) (- yb (* hb 0.3)) '(70 44 24))
+            (loop (+ k 1)))))
+    (let ((yr (- y (* s 0.5) (* 3 hb))))
+      (safe-poly image layer (list (- x (* s 1.2)) yr (+ x (* s 1.2)) yr (+ x (* s 0.7)) (- yr (* s 0.5)) (- x (* s 0.7)) (- yr (* s 0.5))) '(232 168 52))
+      (safe-poly image layer (list (- x (* s 1.2)) yr (+ x (* s 1.2)) yr (+ x (* s 1.1)) (- yr (* s 0.12)) (- x (* s 1.1)) (- yr (* s 0.12))) '(176 112 34)))))
+
+; a straw skep: a dome of golden coils with an arched doorway, x its middle, y its base, s half its width
+(define (ap-skep image layer x y s)
+  (fill-ellipse image layer x y s (* s 1.15) '(234 186 84) 0)
+  (lib-rect image layer (- x s) y (+ x s) (+ y (* s 0.12)) '(120 80 40))
+  (let loop ((k 1))
+    (if (< k 5)
+        (let ((yy (- y (* s 0.2 k))))
+          (glass-bar image layer (- x (* s (sqrt (max 0.0 (- 1.0 (expt (/ (* 0.2 k) 1.15) 2)))))) yy (+ x (* s (sqrt (max 0.0 (- 1.0 (expt (/ (* 0.2 k) 1.15) 2)))))) yy (max 1.5 (* s 0.05)) '(176 124 40))
+          (loop (+ k 1)))))
+  (fill-ellipse image layer x (- y (* s 0.22)) (* s 0.24) (* s 0.3) '(70 44 24) 0)
+  (lib-rect image layer (- x (* s 0.24)) (- y (* s 0.22)) (+ x (* s 0.24)) y '(70 44 24)))
+
+; a small bee seen from the side: a golden body with two dark stripes and a pale wing, x y its middle, q its length
+(define (ap-bee image layer x y q)
+  (fill-ellipse image layer (+ x (* q 0.05)) (- y (* q 0.34)) (* q 0.26) (* q 0.17) '(240 248 255) 0)
+  (fill-ellipse image layer x y (* q 0.5) (* q 0.3) '(252 200 44) 0)
+  (glass-bar image layer (- x (* q 0.14)) (- y (* q 0.28)) (- x (* q 0.14)) (+ y (* q 0.28)) (* q 0.14) '(48 30 14))
+  (glass-bar image layer (+ x (* q 0.14)) (- y (* q 0.26)) (+ x (* q 0.14)) (+ y (* q 0.26)) (* q 0.14) '(48 30 14))
+  (fill-ellipse image layer (- x (* q 0.46)) y (* q 0.17) (* q 0.17) '(48 30 14) 0))
+
+(define (apiary-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define fy (if (pair? opt) -0.1 0.0))
+  (define sy (if (pair? opt) 0.11 0.0))
+  (define yg (* H (+ 0.58 (* fy 0.5))))
+  (define cx (* W 0.5))
+  ; the sky: periwinkle to cream
+  (let ((sk (new-layer image "ap-sky" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(134 170 232))
+    (gimp-context-set-background '(255 238 204))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.08) (* W 0.5) yg))
+  ; a pale sun with a wide glow, and soft clouds
+  (let ((sn (new-layer image "ap-sun" W H LAYER-MODE-SCREEN 80)) (cl (new-layer image "ap-clouds" W H LAYER-MODE-NORMAL 70)))
+    (fill-ellipse image sn (* W 0.78) (* H (+ 0.2 (* sy 0.6))) (* u 190) (* u 190) '(110 96 40) (* u 120))
+    (fill-ellipse image sn (* W 0.78) (* H (+ 0.2 (* sy 0.6))) (* u 52) (* u 52) '(255 250 220) (* u 16))
+    (let loop ((k 0))
+      (if (< k 6)
+          (let ((x (* W (list-ref '(0.2 0.55 0.9 0.35 0.7 0.08) k))) (y (* H (+ (list-ref '(0.2 0.14 0.3 0.34 0.4 0.4) k) (* sy 0.5)))) (q (* u (list-ref '(70 90 60 54 66 50) k))))
+            (fill-ellipse image cl x y (* q 1.6) (* q 0.42) '(255 252 246) (* q 0.34))
+            (fill-ellipse image cl (+ x (* q 0.5)) (- y (* q 0.2)) (* q 0.8) (* q 0.4) '(255 252 246) (* q 0.3))
+            (loop (+ k 1))))))
+  ; far hills: lilac blue, then green
+  (let ((hl (new-layer image "ap-hills" W H LAYER-MODE-NORMAL 100)))
+    (fill-ellipse image hl (* W 0.15) (+ yg (* H 0.03)) (* W 0.5) (* H 0.09) '(176 168 224) (* u 10))
+    (fill-ellipse image hl (* W 0.8) (+ yg (* H 0.025)) (* W 0.52) (* H 0.075) '(190 176 230) (* u 10))
+    (fill-ellipse image hl (* W 0.45) (+ yg (* H 0.05)) (* W 0.6) (* H 0.07) '(140 196 150) (* u 8))
+    (fill-ellipse image hl (* W 0.05) (+ yg (* H 0.06)) (* W 0.4) (* H 0.06) '(120 184 126) (* u 8))
+    (fill-ellipse image hl (* W 0.98) (+ yg (* H 0.06)) (* W 0.42) (* H 0.06) '(124 188 130) (* u 8)))
+  ; the meadow ground, grass green going darker toward the front
+  (let ((gr (new-layer image "ap-ground" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(150 204 120))
+    (gimp-context-set-background '(70 140 84))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 (+ yg (* H 0.045)) W (- H (+ yg (* H 0.045))))
+    (gimp-edit-blend gr BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (+ yg (* H 0.045)) (* W 0.5) H)
+    (gimp-selection-none image))
+  ; the lavender rows: triangles from the horizon, violet rows with green aisles, and florets along them
+  (let ((rw (new-layer image "ap-rows" W H LAYER-MODE-NORMAL 100)) (y0 (+ yg (* H 0.05))))
+    (let loop ((i -8))
+      (if (<= i 8)
+          (let* ((xb (+ cx (* i W 0.3))) (w (* W 0.11)) (cc (if (even? i) '(150 104 206) '(170 126 224))))
+            (safe-poly image rw (list (+ cx (* i W 0.012)) y0 (- xb w) H (+ xb w) H) cc)
+            (safe-poly image rw (list (+ cx (* i W 0.012)) y0 (- xb (* w 0.3)) H (+ xb (* w 0.3)) H) (scale-color cc 1.18))
+            (loop (+ i 1)))))
+    (let loop ((k 0))
+      (if (< k 240)
+          (let* ((i (- (ri (between r 0 17)) 8)) (t (expt (between r 0.04 1.0) 1.6)) (xb (+ cx (* i W 0.3))) (y (+ y0 (* (- H y0) t)))
+                 (x (+ (+ cx (* i W 0.012)) (* t (- xb (+ cx (* i W 0.012)))) (* (between r -1 1) t W 0.09))) (q (* u (+ 1.5 (* 11 t)))))
+            (if (and (> x (* q 2)) (< x (- W (* q 2)))) ; an ellipse wholly off the canvas gives an empty selection, which fills the whole layer
+                (fill-ellipse image rw x y q (* q 1.5) (list (ri (between r 176 226)) (ri (between r 128 168)) (ri (between r 226 252))) 0))
+            (loop (+ k 1))))))
+  ; the hive and the skep at the edges, from Uncommon
+  (if (>= rarity 1)
+      (let ((hv (new-layer image "ap-hives" W H LAYER-MODE-NORMAL 100)))
+        (ap-hive image hv (* W 0.1) (* H (+ 0.8 (* fy 0.3))) (* u 36))
+        (if (>= rarity 2) (ap-skep image hv (* W 0.9) (* H (+ 0.79 (* fy 0.3))) (* u 44)))))
+  ; sunflowers and poppies at the bottom corners, from Uncommon
+  (if (>= rarity 1)
+      (let ((fw (new-layer image "ap-flowers" W H LAYER-MODE-NORMAL 100)) (yb (* H (+ 0.97 (* fy 0.2)))))
+        (ap-sunflower image fw (* W 0.06) (- yb (* u 190)) (* u 44) yb)
+        (if (>= rarity 2) (ap-sunflower image fw (* W 0.94) (- yb (* u 160)) (* u 38) yb))
+        (if (>= rarity 3) (ap-sunflower image fw (* W 0.18) (- yb (* u 100)) (* u 28) yb))
+        (let loop ((k 0))
+          (if (< k (+ 3 rarity))
+              (let ((x (* W (between r 0.04 0.96))) (y (* H (between r (+ 0.86 (* fy 0.3)) 0.98))))
+                (fill-ellipse image fw x y (* u 9) (* u 9) '(228 62 52) 0)
+                (fill-ellipse image fw x y (* u 3.4) (* u 3.4) '(40 24 20) 0)
+                (loop (+ k 1)))))))
+  ; honeycomb clusters in the upper corners, from Rare (larger from Epic), with a honey glow
+  (if (>= rarity 2)
+      (let ((hc (new-layer image "ap-comb" W H LAYER-MODE-NORMAL 94)) (hg (new-layer image "ap-comb-glow" W H LAYER-MODE-SCREEN 70)) (ty (* H (+ 0.03 (* sy 1.3)))))
+        (fill-ellipse image hg (* W 0.04) (+ ty (* u 40)) (* u 200) (* u 170) '(120 80 10) (* u 100))
+        (fill-ellipse image hg (* W 0.96) (+ ty (* u 40)) (* u 200) (* u 170) '(120 80 10) (* u 100))
+        (ap-comb image hc r (* W -0.01) ty (if (>= rarity 3) 4 3) (if (>= rarity 3) 4 3) (* u 36))
+        (ap-comb image hc r (- W (* u (if (>= rarity 3) 170 120))) ty (if (>= rarity 3) 4 3) (if (>= rarity 3) 4 3) (* u 36))))
+  ; bees in the air, from Rare
+  (if (>= rarity 2)
+      (let ((bs (new-layer image "ap-bees" W H LAYER-MODE-NORMAL 100)))
+        (let loop ((k 0))
+          (if (< k (+ 2 rarity))
+              (let ((x (* W (between r 0.1 0.9))) (y (* H (between r (+ 0.14 (* sy 0.8)) (+ 0.62 (* fy 0.4))))))
+                (if (or (< x (* W 0.3)) (> x (* W 0.7)))
+                    (begin (glass-bar image bs (- x (* u 56)) (+ y (* u 14)) (- x (* u 14)) y (* u 1.6) '(255 240 200))
+                           (ap-bee image bs x y (* u (between r 16 24)))))
+                (loop (+ k 1)))))))
+  ; daylight beams from the sun across the meadow
+  (let ((bm (new-layer image "ap-beams" W H LAYER-MODE-SCREEN (if (pair? opt) 16 30))) (y0 (* H (+ 0.2 (* sy 0.6)))))
+    (fill-poly image bm (list (* W 0.74) y0 (* W 0.82) y0 (* W 0.5) H (* W 0.1) H) '(150 134 70))
+    (fill-poly image bm (list (* W 0.76) y0 (* W 0.8) y0 (* W 0.98) H (* W 0.66) H) '(120 108 56))
+    (plug-in-gauss RUN-NONINTERACTIVE image bm (* u 16) (* u 16) 0))
+  ; pollen sparkles
+  (let ((sp (new-layer image "ap-sparkles" W H LAYER-MODE-SCREEN 100)))
+    (let loop ((k 0))
+      (if (< k (+ 8 (* 2 rarity)))
+          (let* ((x (between r (* W 0.08) (* W 0.92))) (y (* H (between r 0.12 (+ 0.86 fy)))) (q (* u (between r 3.5 7))))
+            (fill-ellipse image sp x y (* q 2.2) (* q 2.2) '(80 70 16) (* q 1.6))
+            (fill-ellipse image sp x y q q '(255 244 170) (* q 0.5))
+            (loop (+ k 1)))))))
+
 ;; Rootholm (round 62): a cozy burrow. An earth wall of umber and loam with pebbles, a round window in a wooden ring looking out on a sunlit green hill, hanging roots and two thick root pillars at the edges, a packed-earth floor with a worn path
 ; and stepping stones, a shelf of jars (from Uncommon), hanging lanterns (from Uncommon), red-capped mushrooms in moss, a fairy ring of glowing mushrooms (from Epic), floating acorns (from Rare), daylight from the window and fireflies.
 ; The optional last argument is the pack label's, as in library-land.
@@ -2546,7 +2719,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass" "shrine" "library" "burrow" "playroom"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass" "shrine" "library" "burrow" "playroom" "apiary"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -2557,7 +2730,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) ((equal? theme "shrine") 42) ((equal? theme "library") 46) ((equal? theme "burrow") 50) ((equal? theme "playroom") 30) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) ((equal? theme "shrine") 42) ((equal? theme "library") 46) ((equal? theme "burrow") 50) ((equal? theme "playroom") 30) ((equal? theme "apiary") 28) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE
