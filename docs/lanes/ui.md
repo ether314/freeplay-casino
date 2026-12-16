@@ -54683,3 +54683,10 @@ The Plinko plate result (set 1896) shows the contrast checker can report a failu
 4. If the checker is right, record the plate as failing for a real reason and close the item with that finding.
 5. Report in the cross-lane log what the checker does for small text on a plate, so the games lane knows.
 - Queue status: set 1897 queued. Start item 1 at the next run.
+
+### Set 1897 items 1 to 3 (2026-12-16): the checker's sampling, and the plate
+- Item 1 (DONE, rule written): `audit.cjs` `contrast` (lines 502–506 and 580–606): a text line's rectangles (from `getClientRects` on its text range) are sampled every 2 px; each sampled pixel gives a ratio between the text colour (blended over that pixel) and the pixel; the line scores its 10th-percentile ratio; the median pixel is the reported background. The text is hidden (colour transparent) before the screenshot, so the sample is what is behind the text.
+- Item 2 (DONE, mechanism found): on a Plinko bucket label the text rectangle is 14 by 9 px at y 331, while the span's own box is at y 328 and 9 px tall (bottom 337). The text rectangle therefore reaches about 3 px below the plate, into the dark bucket colour. The 10th-percentile pixel is one of those, so the label reads 1.28:1 whatever the plate's colour or corner shape. Both earlier plate attempts (round and square corners) read 1.28:1 for this reason, not for the colours they showed.
+- Item 3 (DONE, a decision): the checker is right to read the pixels inside the text rectangle, and the rectangle is larger than the plate. A plate that covers the whole text rectangle (a padded inline-block span, or a plate sized to the text's line box) would pass; that is a markup or layout change in the games lane's bucket, with the 3 px offset as the cause. Not applied here (third attempt at the label; over the two-attempt limit).
+- Status: parked for the games lane with the mechanism; `css/plinko.css` is back to its committed version. The checker needs no change. Item 4 (fix the checker) is closed: no change needed.
+- Item 5 (DONE): logged in `docs/lanes/cross-lane.md` as the mechanism for the games lane.
