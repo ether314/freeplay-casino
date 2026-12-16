@@ -54282,7 +54282,8 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 
 ## Set 1872: the dead rules, group 1 (2026-12-16)
 1. (DONE) Removed eight single-selector rules for classes no script or page uses: `.crown-ico` (2 rules and the topbar variants, 4 sizes), `.brand-tag` (1), `.hero-rays` (1), `.jp-plaque.jp-grand` (1). The comma list `.brand-tag, .icon-btn { display: none; }` stays (its `.icon-btn` part is live). Check: `style-diff dump` on `-@390`, `-@1280`, `keno@390`, `dice@1280`, `plinko@390` before and after, with a second dump as the noise reference: `compare` exit 0, "STYLE DIFF: clean (5 screens)".
-- Queue status: set 1872 item 1 done. Group 2 (hero-eyebrow, 4 rules; coinflipboost, bac-player, wj-board, has3d in `:is()` and comma lists, by hand) next, each with its own style-diff.
+- Item 2 (group 2, DONE): removed the four `.hero-eyebrow` rules (no element on the lobby or any probed screen; `hero-eyebrow` is not in any script). Same five-screen `style-diff` check: compare exit 0, "clean (5 screens)".
+- Queue status: set 1872 items 1 and 2 done. Next: the `:is()` and comma-list names (coinflipboost, bac-player, wj-board, has3d), edited by hand in set 1873, each with its own style-diff; then the five new Vision items.
 
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
