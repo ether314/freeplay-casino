@@ -9314,7 +9314,10 @@ The queue has no unblocked item. Five new items, each with its check:
 - 472 routes, 249 folds (fold-check.cjs --width 375 --height 667); stage gaps outside the 8 to 24 px band: 0. By action: Deal 145, Roll 29, Spin 24 plus SPIN 16, Draw 7, Flip 5, Walk 4, Start 4, Race 4 (the other 7 are labels split by a space). Deal is still the largest family at 375 by 667, so the card-table fix is shared with the 320 by 568 work.
 - Decision: no CSS in this set. The band rules of sets 1636 (600 px tall and less) do not reach 667 px, so the 375 by 667 Deal rows need their own rule, measured first.
 
-## Queue for set 1637 (next; written 2026-12-16)
+## Set 1637 item 1 (Card Run at 320 by 568, 2026-12-16)
+- Before: Deal 566 to 618 px, 50 px under the 568 fold (table 213 to 333, dice message 351 to 399, odds 409 to 476, dock 492 to 618). Rule: `body .game:is(.cardrun, .cardrunboost) { zoom: 0.85 }` at 340 px and less, 600 px tall and less (app.css, UI-O1637-1). After: folds 0; overlaps 0 (30 controls); 390 by 844 folds 0. Tap census at 320 by 568: 8 targets under 44 px on these two routes (recorded, not measured before the change).
+
+## Queue for set 1637 (item 1 done; item 2 next)
 1. Card Run at 320 by 568 (618 px, the smallest remaining Deal fold): probe the stage and dock positions as for Blackjack (set 1636), one band rule for Card Run alone. Check: fold-check 320 by 568 on cardrun 0 folds; overlap-check 320 by 568 and 390 by 844 on cardrun unchanged.
 2. Let It Ride at 320 by 568 (635 px): the same method, one family alone. Check: as item 1, on letitride.
 3. Deal tables at 375 by 667 (145 folds): group by family with the counts, then fix the largest one with a rule that does not touch the 320 by 568 rules. Check: fold-check 375 by 667 on that family's routes 0; 390 by 844 folds unchanged.
