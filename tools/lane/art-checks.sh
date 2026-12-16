@@ -114,6 +114,12 @@ for dpr in 2 3; do
   out=$(WIDTHS=390 DPR=$dpr NODE_PATH=$(npm root -g) timeout 300 node tools/playtest/lobby-cover-boxes.cjs 2>&1); code=$?
   line=$(printf '%s\n' "$out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['390']; print('390 px at DPR $dpr: table %d of %d upscaled, dice %d of %d' % (d['byFamily'].get('table',{}).get('upscaled',0), d['byFamily'].get('table',{}).get('n',0), d['byFamily'].get('dice',{}).get('upscaled',0), d['byFamily'].get('dice',{}).get('n',0)))" 2>/dev/null)
   printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes" "$code" "${line:-probe output not read}"
+  # floor (queue 223 (2)): at 2x no phone cover may upscale; a rise above 0 fails the gate (a control: LCB_MOCK_UPSCALED=1 must fail)
+  if [ "$dpr" = "2" ]; then
+    n2=$(printf '%s\n' "$out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['390']['byFamily']; print(d.get('table',{}).get('upscaled',0)+d.get('dice',{}).get('upscaled',0))" 2>/dev/null)
+    [ -n "$LCB_MOCK_UPSCALED" ] && n2=$LCB_MOCK_UPSCALED
+    if [ -z "$n2" ] || [ "$n2" -gt 0 ]; then echo "lobby-cover-boxes FLOOR: $n2 phone covers upscale at 2x (floor 0)"; rc=1; fi
+  fi
   [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | tail -3; }
 done
 for c in $checks; do
