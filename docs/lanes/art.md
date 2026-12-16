@@ -17497,3 +17497,4 @@ QUEUE 247 (open, each with its check; written 2026-12-16):
 2. Vision: `--selftest-only` exits with its own message when run outside the repo root (no `tools/assets/board-panels.py`), instead of a Python traceback. Check: running it from `/tmp` prints one line and exits 1.
 3. Vision: the `--check` finding for an extra board names the commit that removed its paint, so the list fix is clear from the output. Check: an extra finding names a commit (the existing owner note) and exits 1 on a planted extra.
 RESULT queue 247 (1), 2026-12-16, DONE: the removal test compares the listed boards of its copy before and after `--write` and requires the same set, minus the owned extra. The selftest line says `other boards kept` and exits 0.
+RESULT queue 247 (2), 2026-12-16, DONE: `--selftest-only` run outside the repo root prints one line (`--selftest-only must run from the repo root ...`) and exits 1 (tested from /tmp). Inside the root it exits 0.
