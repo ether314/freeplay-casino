@@ -55217,4 +55217,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Every game route's first heading matches its tab title's game name: `node tools/ui/name-check.cjs`. Check: exit 0.
 4. The lobby's skip link moves focus to the games list: a probe at 390 that presses Enter on the skip link and reads `document.activeElement`'s section. Check: focus is inside the lobby's games region.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1936 queued. Start item 1 at the next run.
+## Set 1936 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `title-check`: 485 game routes, 485 titles naming the game, 0 mismatches.
+- Item 2 (CLEAN): a game opened from the lobby (tile 21) and Back: the title is "Six Again Boost · Freeplay" in the game, and "Freeplay" back on the lobby.
+- Item 3 (CLEAN): `name-check`: exit 0.
+- Item 4 (CLEAN): the skip link's Enter moves focus to a `.tile` inside the group named "Games".
+- Item 5: nothing to ship.
+
+## Set 1937: the game headers and returns on the phone widths (written 2026-12-16)
+1. Header return text against the notes on every route: `node tools/ui/return-text.cjs`. Check: exit 0, 0 mismatches (the header return, not the Paytable).
+2. The arcade stat rows at 390 by 844: `node tools/ui/arcade-hud.cjs --widths 390`. Check: exit 0 (repeat after the latest merges).
+3. Small text across the lobby and two game screens at 390: `node tools/ui/small-text.cjs --below 11`, the list read for the lobby and the dice and slots routes only. Check: the lobby and the two routes are not named.
+4. Landscape check at 667 by 375 on the arcade and the dice screens: `node tools/ui/landscape-check.cjs --viewports 667x375 --ids arcade,dice`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1937 queued. Start item 1 at the next run.
