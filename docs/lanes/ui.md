@@ -54532,3 +54532,11 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. Dialog Close button reach at 320 px: `focus-return.cjs --width 320 --height 568` (set 1884 clean). Check: exit 0 after set 1885 changes.
 5. The 390 px tile-parts run with the pick pill claimed and unclaimed: `tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0.
 - Queue status: set 1887 queued. Start item 1 at the next run.
+
+### Set 1887 results (2026-12-16)
+- Item 1 (DONE, clean): filter buttons per visual row at 320 and 390 px: 5 buttons in rows of 1, 2, 2. The last row holds two, so no lone last line (the lane's rule for pills and odds rows). The first row holds "All games" alone: a wrap pattern, recorded, not changed.
+- Item 2 (DONE, clean): `audit.cjs header --widths 320`: 441 game screens, each title beside its Lobby link.
+- Item 3 (DONE, clean): `text-widows.cjs --ids lobby --widths 390`: 1896 measured, 0 one-word last lines.
+- Item 4 (DONE, clean): `focus-return.cjs --width 320 --height 568`: 675 dialogs, 0 not returned.
+- Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 390 --height 844`: 469 tiles, 0 overlapping, 0 outside.
+- Queue status: set 1887 complete. Next: set 1888, five new Vision items, at the next run.
