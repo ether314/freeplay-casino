@@ -54794,4 +54794,30 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Landscape phone (844 by 390): `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby`. Check: exit 0.
 4. Clipped text on the lobby at 390 px: `node tools/ui/clip-scan.cjs --width 390 --height 844`. Check: exit 0.
 5. Small text on the lobby at 390 px: `node tools/ui/small-text.cjs --below 11`, lobby only if the tool takes ids. Check: the count of text under 11 px is recorded; any new line under 11 px is fixed or named.
-- Queue status: set 1904 queued. Start item 1 at the next run.
+## Set 1904 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `focus-contrast --width 390 --height 844 --ids lobby`: 0 of 160 focused controls under 3:1.
+- Item 2 (DONE, clean): `tap-size --width 320 --height 568 --ids lobby`: 144 pointer targets, 0 tap landing under 44 px.
+- Item 3 (DONE, clean): `landscape-check --viewports 844x390 --ids lobby`: sideways 0, main action below viewport 0, Close out of reach 0.
+- Item 4 (DONE, clean): `clip-scan --width 390 --height 844`: 0 clipped text across 475 routes.
+- Item 5 (DONE, clean for the lobby): `small-text --below 11`: 64 under-11 px lines across 10 routes, all in game screens (plinko, bucketpick, bracketpick, hintshop, trackrace); the lobby is not among them. The game lines belong to the games lane.
+
+## Set 1905: the lobby at desktop and tablet widths, and focus on dialogs (written 2026-12-16)
+1. Overlap at 1440 by 900: `node tools/ui/overlap-check.cjs --ids lobby --width 1440 --height 900`. Check: exit 0.
+2. Tile parts at 1440 by 900: `node tools/ui/tile-parts.cjs --seed-best --width 1440 --height 900`. Check: exit 0.
+3. Focus back to the opener after Escape at 390 px: `node tools/ui/focus-return.cjs --width 390 --height 844`. Check: exit 0.
+4. Fold check of the lobby at 360 by 740: `node tools/ui/fold-check.cjs --width 360 --height 740 --ids lobby`. Check: exit 0 (lobby has no main action; the stage gap is what is measured).
+5. Widows on the lobby at 1280: `node tools/ui/text-widows.cjs --ids lobby --widths 1280`. Check: exit 0.
+## Set 1905 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `overlap-check --ids lobby --width 1440 --height 900`: 630 controls, 0 overlapping pairs.
+- Item 2 (DONE, clean): `tile-parts --seed-best --width 1440 --height 900`: 471 tiles, 0 overlapping badge pairs, 18 best pills, 0 parts outside their tile.
+- Item 3 (DONE, clean): `focus-return --width 390 --height 844`: 679 dialogs opened and closed by Escape, 0 focus lost.
+- Item 4 (DONE, exit 0, a limit recorded): `fold-check --width 360 --height 740 --ids lobby`: 0 action buttons and 0 stages measured on the lobby, so the check says nothing about the lobby's folds. The lobby has no main action; a fold of its tiles is the scroll case in set 1876.
+- Item 5 (DONE, clean): `text-widows --ids lobby --widths 1280`: 1904 measured, 0 one-word last lines.
+
+## Set 1906: the lobby's own fixes, from what the checks left open (written 2026-12-16)
+1. Hover state of a tile at 390 px (touch hold is not hover; check the `:focus-visible` and `:active` rules): probe that a pressed tile shows `transform` or colour change in under 200 ms via computed style, under `prefers-reduced-motion: no-preference`. Check: probe result recorded; a missing press state is added in css/theme.css or css/app.css with the probe re-run.
+2. Lobby tile art under reduced motion: probe that `.tile .shine` and `.bubble` animations are `none` or paused under `prefers-reduced-motion: reduce`. Check: probe result recorded; any running animation under reduce is removed in the ui files (the feel lane's motion.css is not touched).
+3. Lobby with no script: fallback message is 47 characters (set 1888). Decision: show a single line "Turn on JavaScript to play" in `index.html` (ui-owned). Check: `audit.cjs --ids lobby` exit 0 with JavaScript disabled, the line is visible at 390 px.
+4. Lobby scroll position restore after returning from a game (back button): probe that scrollTop is restored within 1 px for the same route. Check: probe exit 0.
+5. Lobby tile count per shelf at 1440 by 900 (the shelves scroll sideways): `tap-size` and `overlap-check` already pass; the check here is `shelf reach` probe at 1440: every shelf card reachable by its scroll control. Check: 0 unreachable.
+- Queue status: set 1906 queued. Start item 1 at the next run.
