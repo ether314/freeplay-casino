@@ -54519,3 +54519,16 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Item 4 (DONE, clean): `audit.cjs --ids arcade --widths 390 --height 844`: clean (the `arcade` route exists).
 - Item 5 (DONE, with a gap): `audit.cjs keyboard --widths 390`: clean on 470 screens. Its report does not name the lobby's filter chips, so I cannot confirm they were in the run; open: check the chips with a direct Tab probe.
 - Queue status: set 1886 items 1, 2, 4 and 5 done (5 with the chip gap); item 3's claimed state and item 5's chip probe are open. Next: set 1887, five new items, at the next run.
+
+### Set 1886 gaps closed (2026-12-16)
+- Item 3 (DONE, clean): the pick pill in both states at 320 px: unclaimed "Today's pick · +10 XP" and claimed "Today's pick · claimed", each 126 by 42 px, inside the tile, not over the badge. Seeded with `pickDay` = today's local date.
+- Item 5 (DONE, clean): the lobby's filter buttons use a roving tab index (All games in the tab order, the others at -1); ArrowRight moves focus across all of them (All, Slots, Table games, Player-favored, Free play). The keyboard audit's report does not name the chips, but the arrow test covers them.
+- Set 1886 complete.
+
+## Set 1887: the claimed and filter states and the game head (written 2026-12-16)
+1. The filter row at 320 px: `overlap-check.cjs --ids lobby --width 320 --height 568` already covers the chips as controls; add the filter row's wrap: the chips must stay on one scrollable row or wrap without a lone pill on the last line. Check: a probe that counts the filter buttons per visual row at 320 px is recorded, and no row holds one button alone.
+2. The game head at 320 px on dice, keno, slots: the title beside the Lobby link is checked by `audit.cjs header --widths 320` (set 1882 clean). Check: re-run after set 1886; exit 0.
+3. The featured banner's eyebrow when the featured game is new: `text-widows.cjs --ids lobby --widths 390`. Check: 0 one-word last lines.
+4. Dialog Close button reach at 320 px: `focus-return.cjs --width 320 --height 568` (set 1884 clean). Check: exit 0 after set 1885 changes.
+5. The 390 px tile-parts run with the pick pill claimed and unclaimed: `tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0.
+- Queue status: set 1887 queued. Start item 1 at the next run.
