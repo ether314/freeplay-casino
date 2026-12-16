@@ -1,3 +1,7 @@
+## Games lane: new game Next Card and Next Card Boost
+
+Next Card and Next Card Boost: call the next card of a four-rank deck higher, lower or the same after seeing the first; every call at every first card returns exactly 96% (Boost 102%).
+
 ## Games lane: new game Hint Shop and Hint Shop Boost
 
 Hint Shop and Hint Shop Boost: buy a hint (none, odd or even, a pair of faces) about a hidden die, then guess it; every hint and every strategy returns exactly 96% (Boost 102%).

@@ -67,7 +67,7 @@ server.listen(0, '127.0.0.1', async () => {
       await page.getByRole('button', { name: 'Paytable' }).click();
       await page.waitForSelector('[role="dialog"]');
       const ptx = await page.locator('[role="dialog"]').innerText();
-      check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /4 equally/.test(ptx) && /A call that/.test(ptx) && /Wins on 2 of 4/.test(ptx), 'the Paytable states the ' + v.pct + '% return for every player');
+      check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /4 equally/.test(ptx) && /A call that/.test(ptx) && /Wins on 2 of 4/.test(ptx), 'the Paytable states the ' + v.pct + '% return for every call');
       await page.keyboard.press('Escape');
     }
     // leaving mid-round returns the stake

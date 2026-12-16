@@ -1689,3 +1689,15 @@ export const artHintShop = () => {
   out.push(el('circle', { cx: 100, cy: 58, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
   return frame('hintshop', ...out);
 };
+
+export const artNextCard = () => {
+  // a face-up card beside a face-down card, with an up and a down arrow between them
+  const out = [];
+  out.push(el('rect', { x: 28, y: 44, width: 56, height: 80, rx: 8, fill: '#fffdf6', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('text', { x: 56, y: 96, 'text-anchor': 'middle', 'font-size': 38, 'font-weight': 800, fill: INK }, '3'));
+  out.push(el('rect', { x: 116, y: 44, width: 56, height: 80, rx: 8, fill: '#5a4a7a', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('text', { x: 144, y: 96, 'text-anchor': 'middle', 'font-size': 38, 'font-weight': 800, fill: GOLD }, '?'));
+  out.push(el('path', { d: 'M100 62 L108 74 H92 Z', fill: GOLD, stroke: INK, 'stroke-width': 1.5 }));
+  out.push(el('path', { d: 'M100 106 L92 94 H108 Z', fill: '#e8e2f5', stroke: INK, 'stroke-width': 1.5 }));
+  return frame('nextcard', ...out);
+};
