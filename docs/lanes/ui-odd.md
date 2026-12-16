@@ -9396,8 +9396,11 @@ The queue has no unblocked item. Five new items, each with its check:
 - Viewed and clean: Baccarat (felt, bet zones and Deal on screen), Lattice Walk (grid, Deal on screen), Gem Breaker (the bricks, paddle and Launch on screen). Wrath has Girls' layout and was checked through Girls. No finding; no rule changed.
 - 390 by 844: the full fold count of set 1637 (0 folds) still holds; the zooms are only in the 375 band, so the primary bar is unchanged.
 
+## Set 1647 item 1 (the closing 375 by 667 count, 2026-12-16)
+- 478 routes, 3 folds (fold-check.cjs --width 375 --height 667): Keno and Keno Boost (Play 1320 and 1333 px, the tall grid; a known limit, numbers in set 1643) and Play Money (the page's Add button at 763 px; a decided scroll, set 1641). Was 249 of 472 at the start of set 1637. Stage gaps outside the band: 0.
+
 ## Queue for set 1647 (next; written 2026-12-16)
-1. Re-run the full 375 by 667 fold count on the final tree (background, with a wait on its process), to write the closing figure of the 375 work in the notes. Check: the count recorded; the remaining families named.
+1. (done in set 1647 item 1: 3 folds, Keno, Keno Boost and Play Money, all decided limits)
 2. Re-run the full 320 by 568 overlap check on the final tree (background, same wait). Check: 0 findings; the known pairs unchanged.
 3. Vision: a 412 by 915 landscape check (844 by 390 and 667 by 375 are covered by landscape-check.cjs in the lane's routine). Check: the landscape check's summary line recorded.
 
