@@ -107,6 +107,13 @@ const KNOWN_OVERLAPS = {
     keno: ['Add ₿5.00 | Halve bet', 'Add ₿10.00 | Double bet', 'Add ₿10.00 | Play', 'Add ₿50.00 | Play'],
     kenoboost: ['Add ₿5.00 | Halve bet', 'Add ₿10.00 | Double bet', 'Add ₿10.00 | Play', 'Add ₿50.00 | Play'],
   },
+  // set 1652: at 320 by 640 the Dial Window corner pairs (the same ring geometry as 320 by 568) and the Pack Rip label pair
+  // (set 1644, the same label at 320 by 568). Measured after the Pick Three and Mines fixes; Roulette is not accepted (a real overlap, see its notes).
+  '320x640': {
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    packrip: ['Rip open the Sprout Pack for ₿1.00 | Rip pack'],
+  },
   // set 1585: at 320 by 568 every dock covers the bottom rows of the board (set 1578); the arcade pair reads "This week (N)", so it is
   // matched by its label and the count is not part of it: see the note in docs/lanes/ui.md
   '320x568': {
