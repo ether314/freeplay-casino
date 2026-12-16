@@ -54495,3 +54495,11 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. Chip row (Recently played) at 390 px with the seed: `overlap-check.cjs --ids lobby --seed-recent --width 390 --height 844`. Check: 0 overlapping pairs.
 5. Lobby hero at 1024×768: `audit.cjs --ids lobby --widths 1024 --height 768`. Check: exit 0.
 - Queue status: set 1885 queued. Start item 1 at the next run.
+
+### Set 1885 results (2026-12-16)
+- Item 1 (DONE, clean): bet-row buttons against their row at 390 px: dice 4 controls, roulette 4, keno 3, all inside their row. A first keno reading (3 outside by up to 341 px) came from a probe fault: `closest('.bj-panel')` picked a zero-size hidden ancestor on keno, so the box was wrong. The row itself spans 16 to 374 px and its buttons sit at 164 to 341 px. Probe fixed in the reading, not in a committed tool; note for the next probe: compare against the row, not a panel ancestor that may be hidden.
+- Item 2 (DONE, clean): `text-widows.cjs --ids lobby --widths 320`: 1896 paragraphs and titles, 0 one-word last lines.
+- Item 3 (DONE, clean): `tap-size.cjs --width 320 --height 568 --ids lobby`: 144 targets, 0 under 44 px (the search field is among them).
+- Item 4 (DONE, clean): `overlap-check.cjs --ids lobby --seed-recent --width 390 --height 844`: 619 controls, 0 overlapping pairs.
+- Item 5 (DONE, clean): `audit.cjs --ids lobby --widths 1024 --height 768`: clean.
+- Queue status: set 1885 complete. Next: set 1886, five new Vision items, written at the next run.
