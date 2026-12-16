@@ -1333,6 +1333,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { body .game:is(.hotcold, .treasuredig) { zoom: 0.9; } }
 /* UI-O1639-3: at 360 by 800 Dial Window's Deal sits 30 px under the fold (830 px). A 0.95 stage zoom in the same 360 band, for Dial Window and its Boost only. */
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { body .game:is(.dialwindow, .dialwindowboost) { zoom: 0.95; } }
+/* UI-O1639-4: Lottery's Draw sat at 904 px at 360 by 800 (the 0.94 group zoom of UI-O1352-1). Measured: 0.9 gives 801 px (1 px over), 0.85 gives 764 px with 37 px number tiles (41 at 0.94). Lottery takes 0.85 in the 360 band; the number tiles are the trade-off. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { html body .game.lottery { zoom: 0.85; } }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */

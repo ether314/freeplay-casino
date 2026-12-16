@@ -525,6 +525,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Lottery's Draw button is on screen on a 360 by 800 phone
+
+- Lottery is at 85% on a 360 by 800 phone (it was 94%), so the Draw button sits on screen (it was 104 px under). The number tiles are about 37 px on that phone, as before they were 41 px. Phones at 390 by 844 and up are unchanged.
+
 ## UI lane: Dial Window's Deal button is on screen on a 360 by 800 phone
 
 - Dial Window and Dial Window Boost are at 95% on a 360 by 800 phone, so Deal sits on screen (it was 30 px under). The dial's sectors overlap at their corners on every phone, as before. Phones at 390 by 844 and up are unchanged.

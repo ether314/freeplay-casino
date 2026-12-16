@@ -9353,7 +9353,7 @@ The queue has no unblocked item. Five new items, each with its check:
 1. (done in set 1639 item 1: 0 folds; small targets 0 to 12, recorded)
 2. (done in set 1639 item 2: 0 folds; small targets 0 to 20, recorded)
 3. (done in set 1639 item 3: 0 folds; the 8 corner pairs accepted as known for 360 by 800 and 375 by 667)
-4. Lottery's Draw at 360 by 800 (904 px): re-measure the UI-O1352-1 decision on this tree before changing it. Check: the table of zoom against Draw bottom, recorded in these notes.
+4. (done in set 1639 item 4: 0.85, the table recorded above)
 
 ## Queue for set 1638 (item 1 done; item 2 next)
 1. (done in set 1638 item 1: 0 folds at 320 by 568; small targets 0 to 16, recorded)
