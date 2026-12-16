@@ -54605,3 +54605,11 @@ The 18 Plinko bucket labels fail 4.5:1 at 320 px (set 1878), and they are the on
 - Item 5 (DONE): at 1280 px, the `/` key focuses `.game-search`.
 - Page errors during the set: 0.
 - Queue status: set 1891 complete. Next: set 1892, five new items, written at the next run.
+
+## Set 1892: the desktop lobby and the game chrome (written 2026-12-16)
+1. Desktop lobby at 1280×800: `audit.cjs --ids lobby --widths 1280 --height 800`. Check: exit 0.
+2. Desktop game chrome at 1280×800 for dice and keno: `audit.cjs --ids dice,keno --widths 1280 --height 800`. Check: exit 0.
+3. Desktop tile-parts at 1280×800 with the seed: `tile-parts.cjs --seed-best --width 1280 --height 800`. Check: exit 0.
+4. Lobby focus ring at 1280×800: `focus-contrast.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
+5. Lobby text widows at 1280: `text-widows.cjs --ids lobby --widths 1280`. Check: 0 one-word last lines.
+- Queue status: set 1892 queued. Start item 1 at the next run.
