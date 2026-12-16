@@ -54324,3 +54324,40 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 4. `focus-return.cjs --width 390 --height 844` on the same twelve screens. Check: exit 0.
 5. `landscape-check.cjs --viewports 844x390 --ids lobby,dice,keno,slots`. Check: 0 below the viewport, 0 sideways scroll.
 - Queue status: set 1875 items 1 and 2 clean (no change needed). Items 3 to 5 next, at the start of the next run.
+- Item 3 (DONE, clean): `fold-check.cjs --width 390 --height 844` on dice, keno, slots, plinko, coinflip, waterjugs, baccarat, roulette, mines, walk, bingo, lottery: 12 routes, 0 folds, 0 stage gaps outside 8 to 24 px.
+- Item 4 (DONE, clean): `focus-return.cjs --width 390 --height 844` on the same twelve: 14 dialogs, 0 not returned.
+- Item 5 (DONE, clean): `landscape-check.cjs --viewports 844x390 --ids lobby,dice,keno,slots`: 4 screens, 0 sideways scroll, 0 main action below, 0 Close out of reach.
+- Queue status: set 1875 complete (items 1 to 5; no defects found). Next: set 1876, five new Vision items, to be written and started at the next run. Nothing in set 1875 changed the CSS.
+
+## Set 1876: next Vision items (written 2026-12-16; set 1875 found nothing to fix)
+1. Phone width 360 px: `fold-check.cjs --width 360 --height 740` on the same twelve screens. Check: 0 folds, or a recorded height limit.
+2. Tablet width 768 px: `overlap-check.cjs --ids lobby,dice,keno --width 768 --height 1024`. Check: 0 overlapping pairs.
+3. Desktop 1440×900: `text-widows.cjs --widths 1440` on the lobby. Check: 0 one-word last lines, or a recorded limit.
+4. Reduced motion: confirm the lobby hero and tiles set no animation when `prefers-reduced-motion: reduce` is on (computed `animation-name` is `none` or duration ≤ 0.01 s). Check: a Playwright probe over lobby, dice, keno; exit 0.
+5. Long names: the longest game title in `js/main.js` at 320 px in the lobby tile. Check: `name-check.cjs` and `clip-scan.cjs --width 320 --height 568 --ids lobby`: both exit 0.
+- Queue status: set 1876 items 1 to 5 queued. Start item 1 at the next run.
+
+### Set 1876 results (2026-12-16)
+- Item 1 (DECIDED, scroll case, no code change): `fold-check.cjs --width 360 --height 740` on the twelve screens: 8 folds (baccarat 839, bingo 829, coinflip 788, keno 1388, lottery 1008, plinko 772, slots 781, waterjugs 771 px bottoms). Decision: at 360×740 the action is reached by scrolling, as set 1857 decided for 320×568. The gate stays 390×844 (0 folds, set 1875). Keno's 1388 px would need a change to every game's layout; not worth it on a short phone, and recorded here as a height limit, not a defect.
+- Item 2 (DONE, clean): `overlap-check.cjs --ids lobby,dice,keno --width 768 --height 1024`: 732 controls, 0 overlapping pairs.
+- Item 3 (DONE, clean): `text-widows.cjs --ids lobby --widths 1440`: 1856 paragraphs and titles, 0 one-word last lines.
+- Item 4 (DONE, clean): reduced-motion probe (Playwright, `reducedMotion: 'reduce'`) on lobby, dice, keno at 390 px: 0 running animations. Control with no preference: 15 on the lobby, 1 on dice and keno, so the probe sees animations.
+- Item 5 (DONE, clean): `name-check.cjs` exit 0; `clip-scan.cjs --width 320 --height 568 --ids lobby`: 0 clipped.
+- Queue status: set 1876 complete; no code change in this set. Next: set 1877, five new Vision items, written and started at the next run.
+
+## Set 1877: next Vision items (written 2026-12-16)
+1. Focus ring on the bet-bar chips at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids dice,keno,slots`. Check: exit 0, 0 under 3:1.
+2. Landscape 667×375 on the twelve screens of set 1875: `landscape-check.cjs --viewports 667x375 --ids dice,keno,slots,plinko,coinflip,waterjugs,baccarat,roulette,mines,walk,bingo,lottery`. Check: 0 sideways scroll, 0 main action below the viewport.
+3. Contrast on the game screens at 320 px: `audit.cjs contrast --ids dice,keno,slots --widths 320 --height 568`. Check: exit 0.
+4. Small text on the game screens at 320 px: `small-text.cjs --below 11 --width 320 --height 568 --ids dice,keno,slots`. Check: 0 elements, or a recorded decision per class.
+5. Tap-target size on the lobby at 320 px: `tap-size.cjs --width 320 --height 568 --ids lobby`. Check: 0 under 44 px, or a recorded decision.
+- Queue status: set 1877 queued. Start item 1 at the next run.
+
+### Set 1877 results (2026-12-16)
+- Item 1 (DONE, clean): `focus-contrast.cjs --width 390 --height 844 --ids dice,keno,slots`: 0 of 125 under 3:1.
+- Item 2 (DONE, clean): `landscape-check.cjs --viewports 667x375` on the twelve screens: 0 sideways, 0 main action below, 14 dialogs with Close in reach.
+- Item 3 (FIXED, UI-1877-1): `audit.cjs contrast --ids dice,keno,slots --widths 320 --height 568` failed on one line: slots@320 "TOTAL BET" label, 4.15:1 (rgb 241,236,252 on 105,87,92). Fix: `css/app.css` `@media (max-width: 560px) { body .game:is(.slots, .slotsboost) .hud-cell.bet > .label { color: #fff; } }`, the same kind of fix as UI-1851-1 for Gem Rush HD. The first attempt (only up to 360 px) left slots@390 at 4.29:1; widened to 560 px. Re-check `contrast --ids slots,slotsboost --widths 320,390,560 --height 568`: clean (6 screens). Computed colour: white at 320 and 390 px, unchanged at 1280 px. A `style-diff` compare of the slots screens reported no differing element; that does not match the colour probe, and I did not resolve why. The probe and the contrast audit are the evidence for this change.
+- Item 4 (DONE, clean): `small-text.cjs --below 11 --width 320 --height 568 --ids dice,keno,slots`: 0 elements.
+- Item 5: next, `tap-size.cjs --width 320 --height 568 --ids lobby` (start at the next run).
+- Item 5 (DONE, clean): `tap-size.cjs --width 320 --height 568 --ids lobby`: 144 pointer targets, 1 search clear button, 0 under 44 px.
+- Queue status: set 1877 complete (item 3 fixed as UI-1877-1). Next: set 1878, five new Vision items, written at the next run.
