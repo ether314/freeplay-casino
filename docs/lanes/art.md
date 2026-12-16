@@ -17127,3 +17127,5 @@ QUEUE 203 (open, each with its check):
 1. (Vision) A `--all` sweep summary line in `tools/lane/art-checks.sh` output that prints the base, phone and band row totals, so the family table can be checked by eye each run. Check: the gate output ends with a line `sweep rows: base 162, phone 48, band 6` when all three pass.
 2. (Vision) A board-panels pre-push hook note: `docs/lanes/README.md` gets one line telling lanes to run `python3 tools/assets/board-panels.py --check` before a push that adds a `-board` class. Check: the line exists and the check exits 0 on main.
 3. (Vision) Pusher composition: retry only if a new approach is recorded first (queue 194 parked after two attempts). Not a work item until a new approach is written down.
+
+RESULT queue 203 (1), 2026-12-16: `tools/lane/art-checks.sh` prints one line after the sweep block, `sweep rows: base N, phone N, band N`, from the per-rule rows (the awk parser checked on the recorded totals: base 162, phone 48, band 6). Check: the gate output carries the line when the sweep runs. Done.

@@ -33,6 +33,9 @@ printf '%-22s exit %s  %s\n' "track-lane-width" "$code" "$(printf '%s\n' "$out" 
 # a floor of 42 is the control that must exit 1.
 out=$(node tools/playtest/tile-sweep.cjs --all --strict --floor "${SWEEP_FLOOR:-38}" 2>&1); code=$?
 printf '%-22s exit %s  %s\n' "tile-sweep-all" "$code" "$(printf '%s\n' "$out" | grep -E '^(base|phone|band)' | tr '\n' ' ' | cut -c1-150)"
+# one line of row totals per rule, so the family table can be checked by eye (queue 203 item 1)
+printf '%s\n' "$out" | awk -F'\t' '$1=="base"||$1=="phone"||$1=="band"{t[$1]=$3} END{printf "sweep rows: base %s, phone %s, band %s\n", t["base"]+0, t["phone"]+0, t["band"]+0}'
+
 [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | head -8; }
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
