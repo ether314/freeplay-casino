@@ -503,7 +503,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 ## UI lane: Keno's bet line no longer covers its chips on a short desktop screen
 
-- On a desktop window 1024 px wide and 600 to 799 px tall, the keno screen is zoomed to 85%, so its chip row sits above the sticky bet line (Add, Halve, Double, Play) instead of under it. At 1280 by 720 the overlap check found 8 overlapping pairs; it finds none now, and nothing folds at 1024 by 600 or 1280 by 720. Phone widths and taller desktop windows are unchanged.
+- On a desktop window 1024 px wide and 600 to 799 px tall, the keno screen is zoomed to 75%, so its chip row sits above the sticky bet line (Add, Halve, Double, Play) instead of under it. At 1280 by 720 and 1024 by 768 the overlap check found 8 overlapping pairs each; it finds none now, and nothing folds at 1024 by 600, 1024 by 768 or 1280 by 720. Phone widths and taller desktop windows are unchanged.
 
 ## UI lane: Three Doors' landscape zoom is 85% on a 667 by 375 phone
 
