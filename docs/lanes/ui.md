@@ -54393,3 +54393,54 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 ### Set 1879 results (2026-12-16)
 - Item 1 (DONE, clean): `overlap-check.cjs --ids lobby --width 320 --height 568`: 607 controls, 0 overlapping pairs. Limit: this check measures controls only. It would not have seen the HOLD & WIN bubble (UI-1878-1), which is decoration; that fault was found by the contrast sweep instead. Items 2 to 5 need a decorative-part check too: add one if item 2 or 3 misses a fault.
 - Queue status: set 1879 item 1 done; items 2 to 5 next.
+- Item 2 (DONE, clean): `overlap-check.cjs --ids lobby --width 360 --height 640`: 607 controls, 0 overlapping pairs.
+- Item 3 (DONE, clean): same at 390×844: 0 overlapping pairs.
+- Added the check the limit in item 1 asked for: `tools/ui/tile-parts.cjs` (set 1879). It measures each lobby tile's badge against its `.bubble`, `.tile-pick` and pill parts (decoration included). First run found one real overlap, at 320, 390 and 1280: the "Today's pick" pill (top 10 px, right) sat on the FREE PLAY badge of the same tile (UI-1879-1). The first fix (`.tile-frame .tile-pick { top: 38px }`) did nothing: `css/minigames.css` sets the same selector later, so the rule is now `body .tile-frame > .tile-pick { top: 38px; }`. Re-run: 0 overlapping pairs at 320, 390 and 1280. Lobby controls still 0 overlapping at 320 px; lobby contrast clean at 320, 390, 1280.
+- Item 4 (next): `audit.cjs contrast --dialogs --widths 320 --height 568`.
+- Item 5 (next): two-pill survey and game-screen overlap at 320 px.
+- Item 4 (DONE, no new defect): `audit.cjs contrast --dialogs --widths 320 --height 568`: 463 screens; 18 lines, all the known Plinko bucket labels (games lane, set 1878); no dialog text fails.
+- Item 5 (DONE, clean): `overlap-check.cjs --ids dice,keno --width 320 --height 568`: 114 controls, 0 overlapping pairs. `two-pill-survey.cjs` (its run is at 390 px): 0 stacked two-pill rows; 22 routes whose last row is alone under 3+ pills are spanned by the `.ck-pays` grid rule it names.
+- Queue status: set 1879 complete; UI-1879-1 fixed the tile pill. Next: set 1880, five new Vision items, written at the next run.
+
+## Set 1880: tile and dialog follow-ups (written 2026-12-16)
+1. `tile-parts.cjs` at 568 px tall, 320 and 360 wide: check 0 overlaps (the 360 run is not yet done).
+2. `tile-parts.cjs` on the lobby at a 1024×768 desktop: check 0 overlaps.
+3. Pick pill contrast on the moved pill at 320 px: `audit.cjs contrast --ids lobby --widths 320 --height 568` (rerun after UI-1879-1; was clean in set 1879).
+4. Tile parts for the best-score pill (`.tile-best`, bottom-left) against the pick pill: extend `tile-parts.cjs` to check those two pairs, then run at 320 and 390.
+5. Ship `tile-parts.cjs` in the lane's check list: add one line to the lane notes' list of checks.
+
+### Set 1880 results (2026-12-16)
+- `tile-parts.cjs` gained `--seed-best` (sets a best score on the 18 arcade games in `freeplay.v1` before the run, so the best-score pills render) and now also checks `.tile-best` against the badge. Without the seed a fresh lobby shows none, which is why the set 1879 run covered no best pills.
+- Item 1 (DONE, clean): `tile-parts.cjs --seed-best` at 360×640: 461 tiles, 18 best pills, 0 overlapping badge pairs.
+- Item 2 (DONE, clean): same at 1024×768: 0 overlapping.
+- Item 3 (DONE, clean, from set 1879): lobby contrast after the pill move at 320, 390 and 1280: clean.
+- Item 4 (DONE, clean at 320, 360, 390 with the seed): best pills against the badge. Limit: the check compares badges with pills and bubbles, not pill with pill (the pick pill and best pill are on different corners, top-right and bottom-left, so they cannot overlap at these widths by construction; not measured).
+- Item 5 (DONE): `tools/ui/tile-parts.cjs` is listed here as a lobby check; run it after any change to `.badge`, `.bubble`, `.tile-pick` or `.tile-best`.
+- Queue status: set 1880 complete. Next: set 1881, five new Vision items, written at the next run.
+
+## Set 1881: next Vision items (written 2026-12-16)
+1. Pill against pill on the lobby: extend `tile-parts.cjs` to compare `.tile-pick` with `.tile-best` on each tile, run with `--seed-best` at 320 and 390. Check: 0 overlapping pairs.
+2. Badge against the tile's own frame edge at 320 px: check that `.badge` stays inside `.tile-frame` (no part outside the tile box). Check: 0 parts outside, at 320 and 390.
+3. Game-screen cabinet labels on mid-tone plates at 390 px: `audit.cjs contrast --ids slots,keno,dice --widths 390 --height 844` (the 390 sweep was clean in set 1878; re-check after set 1877 change). Check: exit 0.
+4. Reduced-motion on the lobby pill and badge: confirm none of `.tile-pick`, `.tile-best` or `.badge` animates under `prefers-reduced-motion: reduce`. Check: a Playwright probe, 0 running animations on those selectors.
+5. Lobby tile parts at 1440×900: `tile-parts.cjs --seed-best --width 1440 --height 900`. Check: 0 overlapping badge pairs.
+- Queue status: set 1881 queued. Start item 1 at the next run.
+
+### Set 1881 results (2026-12-16)
+- Item 1 (FOUND, OPEN): `tile-parts.cjs` now checks pick against best (`pick and best pairs checked`). At 320×568 one tile (the pick tile with a best score) overlaps: the pick pill is 126 by 42 px there (it wraps to two lines) and reaches the best pill at the bottom-left (70 by 22 px). At 390 px: 0. The tile is only 136 by 83 px at 320 px. Options considered: a smaller pick font (breaks the 11 px floor in `small-text`), nowrap (overflows a 136 px tile), moving the best pill (it sits bottom-left on every tile). Not changed; next run decides. The check exits 1 at 320 until then.
+- Items 2 to 5: next.
+- Blocked item resolved (set 1881 item 1, decision UI-1881-1): on a narrow phone tile (320 to 360 px wide), the best-score pill is hidden on the one tile that carries today's pick, because the pick pill wraps and reaches it. Rejected: a smaller pick font (breaks the 11 px floor), nowrap (overflows the 136 px tile), moving the best pill (bottom-left on every tile). The score still shows on the game screen and in the Arcade table. Check after the change: `tile-parts.cjs --seed-best` at 320, 360 and 390: 0 overlapping badge pairs; pick and best pairs 0 at 320 and 360 (the pill is hidden there, so nothing to measure), 1 checked and 0 overlapping at 390. Lobby controls at 320: 0 overlapping. Lobby contrast at 320 and 390: clean.
+- Set 1881 items 2 to 5: next.
+- Item 2 (DONE, clean): `tile-parts.cjs` now also reports parts outside their tile (`parts outside their tile`): 0 at 320 and 390 px.
+- Item 3 (DONE, clean): `audit.cjs contrast --ids slots,slotsboost,keno,dice --widths 390 --height 844`: clean (4 screens).
+- Item 4 (DONE, clean; no animation to stop): a Playwright probe on `.badge`, `.tile-pick` and `.tile-best` at 390 px: 0 running animations with `reducedMotion: reduce`, and also 0 with no preference, so the parts do not animate at all.
+- Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 1440 --height 900`: 463 tiles, 0 overlapping, 0 outside their tile.
+- Queue status: set 1881 complete. Next: set 1882, five new Vision items, written at the next run.
+
+## Set 1882: lobby parts and headers (written 2026-12-16)
+1. Featured banner parts inside the banner at 320 px: extend the containment check to `.fb` (the featured banner's badge, eyebrow and coin art) with `tile-parts.cjs`-style measurement. Check: 0 parts outside `.fb` at 320 and 390.
+2. Shelf card focus ring at 320 px: `focus-contrast.cjs --width 320 --height 568 --ids lobby`. Check: exit 0.
+3. Title sizes on the lobby: `title-sizes.cjs --widths 320,390,1280`. Check: at most two title sizes per width.
+4. Game header back link at 320 px: `audit.cjs header --widths 320`. Check: exit 0.
+5. Lobby search clear button size at 320 px: `tap-size.cjs --width 320 --height 568 --ids lobby`. Check: 0 under 44 px (set 1877 counted 1 clear button; re-check after shelf changes).
+- Queue status: set 1882 queued. Start item 1 at the next run.

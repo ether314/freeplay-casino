@@ -1631,3 +1631,27 @@ export const artPairFlip = () => {
   }
   return frame('pairflip', ...out);
 };
+
+export const artDialWindow = () => {
+  // a ring of twelve sectors with a three-sector window outlined in teal and the pointer's stop gold inside it
+  const out = [];
+  const cx = 100, cy = 82, R = 46;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * 2 * Math.PI;
+    const inWin = i >= 1 && i <= 3;
+    out.push(el('circle', { cx: cx + R * Math.sin(a), cy: cy - R * Math.cos(a), r: 10, fill: i === 2 ? GOLD : '#5a4a7a', stroke: inWin ? TEAL : INK, 'stroke-width': inWin ? 3.5 : 1.5 }));
+  }
+  const t = el('text', { x: cx, y: cy + 8, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 800, fill: GOLD });
+  t.textContent = '×3';
+  out.push(t);
+  return frame('dialwindow', ...out);
+};
+
+export const artBucketPick = () => {
+  // a pyramid of pegs with a gold ball bouncing down it and five buckets under it, the middle one gold
+  const out = [];
+  for (let r = 0; r < 4; r++) for (let k = 0; k <= r; k++) out.push(el('circle', { cx: 100 + (k - r / 2) * 26, cy: 26 + r * 20, r: 3.2, fill: '#e8e2f5' }));
+  out.push(el('circle', { cx: 100 + 13, cy: 84, r: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  for (let b = 0; b < 5; b++) out.push(el('rect', { x: 100 + (b - 2) * 26 - 11, y: 112, width: 22, height: 30, rx: 5, fill: b === 3 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 1.5 }));
+  return frame('bucketpick', ...out);
+};
