@@ -54162,7 +54162,13 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 3. (open) `small-text.cjs --below 11 --width 1280 --height 800`: 0 under 11 px, or the classes named and raised in the desktop band only.
 4. (open) `audit.cjs --ids lobby,keno,gem3d --widths 1280 --height 800`: exit 0 (layout at the desktop width for one lobby and two game screens).
 5. (open) `landscape-check.cjs --viewports 568x320`: 0 sideways scroll; each main action below the viewport named with its reason.
-- Queue status: set 1850 written; item 1 next.
+- Set 1850 results: (1) `tap-gap --width 320 --height 568`: 0 pairs on 451 routes. (2) `audit contrast --widths 320 --height 568`: 5 lines under AA before the fix: Greed and Gem HD's "TOTAL BET" label (4.1 and 4.15:1, `#f1ecfc` on brown), and 3 Plinko bucket multipliers (games lane, the tool's 1.28:1 on black text over the red bucket is a measurement of the bucket's own label, recorded as a games-lane item). Fixed by UI-1850-1 (`css/app.css`, appended: `body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff }`): Greed now passes; Gem HD measures 4.45:1 after it and the rule did not change its printed colour, so Gem HD is parked (see the Blocked section, next bullet). (3) `small-text --below 11 --width 1280 --height 800`: 34 under 11 px, all Plinko's bucket labels at 8.8 px (the games-lane floor, recorded). (4) `audit --ids lobby,keno,gem3d --widths 1280 --height 800`: clean. (5) `landscape-check --viewports 568x320`: sideways 0; main action below the viewport 8 (the short-band height limit of sets 1826 and 1841; recorded, no regression claimed), dialogs with Close out of reach 0.
+- Set 1850 closed (Gem HD's 4.45:1 TOTAL BET label is a Blocked entry for set 1851).
+
+## Set 1851: the Gem HD label and the Plinko labels (queue)
+1. (open) Gem HD's "TOTAL BET" label (4.45:1 at 320 by 568, `rgb(241,236,252)` on `rgb(106,82,91)`): find the rule that sets its colour (grep `.label` under `.game.gemhd` or `machine-gem-rush-hd` in css/ and js/games/gem-hd.js), and set it to #fff in that rule. Check: `audit contrast --ids gemhd --widths 320 --height 568` exit 0.
+2. (open) Plinko's bucket labels at 7 to 8.8 px (games lane, `css/plinko.css` line 35): record the games lane's floor and its reason in the games lane's notes via `docs/lanes/cross-lane.md`, one line; no change here. Check: the line is in cross-lane.md.
+- Queue status: set 1851 written; item 1 next.
 
 
 
