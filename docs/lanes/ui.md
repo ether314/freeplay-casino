@@ -55124,4 +55124,10 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. The "Your numbers" button reads its state: a probe that the header button's name contains "Your numbers". Check: name present.
 4. The Sound button reports its state to a screen reader: `aria-pressed` or the label reflects "Sound on" / "Sound off". Probe. Check: the name changes when the state changes.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1929 queued. Start item 1 at the next run.
+## Set 1929 results (2026-12-16, all clean)
+- Item 1 (CLEAN): first visit at 390 by 844: 0 page errors, 0 console errors, the first tile visible.
+- Item 2 (CLEAN): `overlap-check --ids lobby --seed-recent --width 390 --height 844`: 629 controls, 0 overlapping pairs.
+- Item 3 (CLEAN): the "Your numbers" header button's name is "Your numbers".
+- Item 4 (CLEAN): the Sound button is a toggle named "Sound" with the state in its text and `aria-pressed`: "Sound on" with pressed true, then "Sound off" with pressed false after a click.
+- Item 5: nothing to ship.
+- Queue status: set 1929 closed. Set 1930 next, written at the next run.
