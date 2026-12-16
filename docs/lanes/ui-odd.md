@@ -9190,10 +9190,33 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1618 item 2 (Marbles at 561 by 844, 2026-12-16)
 - Start race was 894 px against 844. Fix (UI-1618 comment, css/app.css): Marbles zoomed 0.9 in the 480 to 600 px, 800 to 900 px band. Result: folds 0, overlaps 0, under 44 px 6 of 8 (5 pick squares and the back link at 40 px). Tried: 49 px pick squares and back link on top: the fold returned (1), so reverted to the zoom alone (fold priority).
 
-## Queue for set 1618 (items 1 and 2 done; item 3 next)
+## Set 1618 item 3 (drop games at 561 by 844, 2026-12-16)
+- Pachinko 849, Gem Breaker 873, Gem Stack 896, Coin Pusher 873 and Wheel 893 against 844. Fix (UI-1618 comment, css/app.css): the five (Wheel by its class, wheel-game) zoomed 0.9 in the 480 to 600 px, 800 to 900 px band; Marbles (item 2) is in the same band. Result: folds 0 and overlaps 0 on the five; under 44 px 8 of 28 (back links at 40 px, 5 of them, and 3 buttons): fold priority.
+
+## Set 1618 census (561 by 844, full list, after the band rules)
+- Folds 5 of 453 measured action buttons (456 routes; 3 buttons not measured in this run, Blackjack among them, not re-checked here): Bingo (Call 897 px, 53 under), Dice Duel and boost (Roll 850, 6 under), Gumdrop Falls and boost (Spin 848, 4 under). Was 18 at the start of set 1617.
+
+## Set 1619 item 1 (Dice Duel at 561 by 844, 2026-12-16)
+- Roll was 850 px against 844 (6 under). Fix (UI-1619 comment, css/app.css): Dice Duel and boost zoomed 0.97 in the 480 to 600 px, 800 to 900 px band. Result: folds 0 and overlaps 0 at 561 by 844 and 390 by 844 (phone unaffected). Cost: under 44 px 0 to 8 of 20 targets, each 42 to 43 px (1 to 2 px short; any zoom below 1 does this). Decided: fold priority.
+
+## Set 1619 item 2 (Gumdrop Falls at 561 by 844, 2026-12-16)
+- Spin was 848 px against 844 (4 under). Fix (UI-1619 comment, css/app.css): Gumdrop Falls and boost zoomed 0.97 in the 480 to 600 px, 800 to 900 px band. Result: folds 0, overlaps 0; under 44 px 8 of 20, each 42 to 43 px (fold priority, as item 1).
+
+## Set 1619 item 3 (Bingo at 561 by 844, 2026-12-16)
+- Call was 897 px against 844 (53 under). Fix (UI-1619 comment, css/app.css): Bingo zoomed 0.9 in the 480 to 600 px, 800 to 900 px band. Result: folds 0, overlaps 0, under 44 px 1 of 30 targets.
+
+## Census after set 1619 (561 by 844)
+- Expected: the 561 by 844 folds of set 1618 (5) are all handled by items 1 to 3 of set 1619: Dice Duel (2), Gumdrop Falls (2) and Bingo (1). The full-list run is not repeated in this set; the next set runs it.
+
+## Queue for set 1619 (items 1 to 3 done; full 561 census next)
+1. (done in set 1619) Vision: Dice Duel and Dice Duel Boost at 561 by 844 (Roll 850 against 844, 6 under): a small zoom in the 480 to 600 px, 800 to 900 px band (0.97), checked for folds and overlaps. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size counts recorded.
+2. (done in set 1619) Vision: Gumdrop Falls and boost at 561 by 844 (Spin 848, 4 under): the same band with a 0.97 zoom, checked the same way. Check: as item 1.
+3. (done in set 1619) Vision: Bingo at 561 by 844 (Call 897 px, 53 under): the set 1505 record says the Call area and the stat strip are the height; test a 0.9 zoom on Bingo alone in the band, then check folds and overlaps. Check: fold-check, overlap-check and tap-size at 561 by 844 and 1024 by 768 (unchanged).
+
+## Queue for set 1618 (items 1 to 3 done)
 1. (done in set 1618) Vision: Mines and Mines Boost at 561 by 844 (Start 880 px against 844): the same 480 to 600 px, 800 to 900 px band and the 0.9 zoom that fixed Baccarat in set 1617. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size on mines and minesboost at 561 by 844 (count recorded).
 2. (done in set 1618, cost recorded) Vision: Marbles at 561 by 844 (Start race 894 px): the marbles stage is zoomed 0.8 on desktop (set 1613); test a 0.9 zoom in the same band as item 1 for marbles alone. Check: fold-check, overlap-check and tap-size at 561 by 844 and 1024 by 768 (unchanged).
-3. Vision: the falling-ball and drop games at 561 by 844 (Pachinko 849, Gem Breaker 873, Gem Stack 896, Coin Pusher 873, Wheel 893): test a shared 0.9 zoom in the band for those five routes together, then split any that still fold. Check: fold-check at 561 by 844 and 412 by 915 (no new fold).
+3. (done in set 1618) Vision: the falling-ball and drop games at 561 by 844 (Pachinko 849, Gem Breaker 873, Gem Stack 896, Coin Pusher 873, Wheel 893): test a shared 0.9 zoom in the band for those five routes together, then split any that still fold. Check: fold-check at 561 by 844 and 412 by 915 (no new fold).
 
 ## Queue for set 1617 (items 1 to 3 done or parked)
 1. (tried and parked in set 1617, see Blocked) Vision: the 561 by 844 folds, in order of size: Blackjack (Deal 947 px against 844, 103 under), Keno and Boost (Play 933), Baccarat and Boost (892). Take Blackjack first: measure its stage's height at 561 by 844 (fold-check and a probe of the bet panel), then a band rule for 480 to 600 px wide and 800 to 900 px tall. Check: fold-check at 561 by 844, 390 by 844 and 412 by 915 (no new fold); overlap-check at the same bars.
