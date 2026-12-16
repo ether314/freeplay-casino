@@ -55306,3 +55306,13 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Keyboard audit on the lobby only: `node tools/ui/audit.cjs keyboard --ids lobby --report <scratchpad>/kb1943.txt`. Check: exit 0, or each finding named in these notes with a reason.
 4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
 - Queue status: set 1942 shipped at f5a63d4ad. Set 1943 queued. Start item 1 at the next run.
+- Set 1943 results (2026-12-16): 1 PASS (focus-return 390 x 844: 707 dialogs, 0 lost focus); 2 PASS, check reworded: after "See all" focus stays on the activated "All games" chip, then Tab goes to the search field and the first result tile (probe seeall1943); 3 PASS (keyboard lobby: clean). 4 ship.
+- Queue status: set 1943 closed. Set 1944 next, written below.
+
+## Set 1944: lobby copy and tap targets (written 2026-12-16)
+1. The lobby's "N% return" tile copy matches each game's own return note: `node tools/ui/return-text.cjs --lobby`. Check: exit 0.
+2. Every lobby control at 390 by 844 is at least 44 px on its short side: `node tools/ui/tap-size.cjs --width 390 --height 844 --ids lobby`. Check: exit 0, or each finding named with a reason.
+3. The lobby's one-word last lines at 390 px: `node tools/ui/text-widows.cjs --ids lobby --widths 390`. Check: no new widows against the count recorded in the last run of this tool.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1944 queued. Start item 1 at the next run.
+
