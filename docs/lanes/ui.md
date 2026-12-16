@@ -54630,3 +54630,11 @@ Lobby checks are now close to saturated; the next items cover game screens the l
 4. Game screens' focus rings at 320 px: `focus-contrast.cjs --width 320 --height 568 --ids dice,keno,slots`. Check: exit 0.
 5. Tap sizes on the game screens at 390 px: `tap-size.cjs --width 390 --height 844 --ids dice,keno,slots,roulette`. Check: 0 under 44 px, or a recorded decision.
 - Queue status: set 1893 queued. Start item 1 at the next run.
+
+### Set 1893 results (2026-12-16)
+- Item 1 (DONE, clean): `audit.cjs keyboard --widths 320`: clean on 470 screens.
+- Item 2 (DONE, clean): `audit.cjs header --widths 390`: 443 game screens, each title beside its Lobby link.
+- Item 3 (DONE, clean): `audit.cjs contrast --dialogs --widths 390 --height 844`: 471 screens clean.
+- Item 4 (DONE, clean): `focus-contrast.cjs --width 320 --height 568 --ids dice,keno,slots`: 0 of 125 under 3:1.
+- Item 5 (DONE, clean): `tap-size.cjs --width 390 --height 844 --ids dice,keno,slots,roulette`: 164 targets, 0 under 44 px.
+- Queue status: set 1893 complete. Next: set 1894, written at the next run. The lane's checks now pass across the lobby and game screens at the widths the notes name; the next sets should look at a width or state no set has covered yet (for example a 600 px tablet width and the Arcade pages at 320 px).
