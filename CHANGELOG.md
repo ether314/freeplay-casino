@@ -1,3 +1,7 @@
+## Games lane: new game Scratch Six and Scratch Six Boost
+
+Scratch Six and Scratch Six Boost: scratch a six-cell card of stars, moons and suns; four alike or more pays, in Calm or Wild; exactly 96% (Boost 102%).
+
 ## Games lane: new game Twin Wheels and Twin Wheels Boost
 
 Twin Wheels and Twin Wheels Boost: choose one of six bets on how a red wheel of three and a blue wheel of four land; every bet returns exactly 96% (Boost 102%).

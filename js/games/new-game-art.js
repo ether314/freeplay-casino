@@ -1729,3 +1729,16 @@ export const artTwinWheels = () => {
   wheel(144, 88, 40, 4, '#3a74d9', GOLD);
   return frame('twinwheels', ...out);
 };
+
+export const artScratchSix = () => {
+  // a scratch card: six cells in two rows, four of them scratched to show gold stars, a coin edge beside it
+  const out = [];
+  out.push(el('rect', { x: 30, y: 36, width: 140, height: 104, rx: 12, fill: '#e8e2f5', stroke: INK, 'stroke-width': 3 }));
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const x = 42 + c * 42, y = 50 + r * 44, on = (r * 3 + c) % 5 !== 4;
+    out.push(el('rect', { x, y, width: 34, height: 36, rx: 7, fill: on ? '#fffdf6' : '#aaa3be', stroke: INK, 'stroke-width': 2 }));
+    if (on) out.push(el('path', { d: `M${x + 17} ${y + 6} l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1 z`, fill: GOLD, stroke: INK, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
+  }
+  out.push(el('circle', { cx: 160, cy: 132, r: 14, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }));
+  return frame('scratchsix', ...out);
+};

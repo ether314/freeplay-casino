@@ -32,3 +32,14 @@ Read this first when you take a new game. It is the short version of what the la
 - Run heavy checks (audit, landscape-check, the regression pass, the whole-lobby smoke) one at a time: under load they print false failures (empty bands, NO-BUTTON, "no return on screen").
 - The regression pass is `node tools/simulate-all.mjs` then `bash tools/playtest/new-games.sh` (about 25 minutes together); the whole-lobby smoke is its own task (about 25 minutes); neither gates a push.
 - `simulate-gumdropfalls.mjs` fails in `simulate-all` on a README-versus-quick-run mismatch: it is another session's Monte Carlo slot, not a games-lane game.
+- Do not run `register` (it edits `js/main.js`, `index.html` and `tools/playtest/new-games.sh`) while `new-games.sh` or the whole-lobby smoke is running: the run serves or reads those files live (item 214: bash read a half-new `new-games.sh` and ended with "unexpected EOF"). Write the math, simulator, screen and playtest while a long run goes, and register after it ends.
+- Commit work in progress to the lane branch (`git push origin claude/games-packrip`, never `main`) when the Stop hook complains about uncommitted files; ship to `main` only after the checks.
+
+## Mechanic ideas that gave exact returns (2026-12-16, items 212 to 217)
+- **A pick among players of unequal strength** (Bracket Pick): a die, a coin and a final coin give 24 outcomes with wins 8, 4, 6, 6; pay 23.04 / w.
+- **A race with unequal wheels and dead heats losing** (Track Pick): search die-size triples where every win count divides 96 x outcomes; 5, 8, 10 works (30, 120, 200 wins of 400).
+- **Buying information** (Hint Shop): a hint that leaves s faces pays 0.96 x s; the simulator enumerates every strategy (a guess per hint value), not only one.
+- **A decision after a card is seen** (Next Card): only offer calls whose win count divides the pay numerator (a four-rank deck: counts 1, 2, 3 give 3.84 / c).
+- **Take or press** (Press Your Win): chain pays so each stage keeps pay x chance = 0.96 (1.92 at 1/2, 3.84 at 1/4, 11.52 at 1/12).
+- **A menu of propositions over two results** (Twin Wheels): pick propositions whose win counts divide 1152 / 96 = 12 and the pay is 11.52 / w.
+
