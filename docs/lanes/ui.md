@@ -55299,3 +55299,10 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
 - Set 1942 results (2026-12-16): 1 PASS (slide 0 held, no pause); 2 PASS (scroll-behavior auto, transition 1e-05s); 3 PASS after fix: the first UI-1942-1 rule lost to `theme.css` line 330 (`.tile:hover`, same specificity, loads later), so it now uses `body .tile:hover, body .tile:focus-visible, body .tile:active` (probe: transform none); 4 PASS (focus-contrast lobby 390: 0 of 160; audit lobby 390,1280 clean); 5 ship.
 - Queue status: set 1942 closed. Set 1943 next: write its items from the Blocked list and the Vision list, then start item 1.
+
+## Set 1943: the lobby's keyboard order and focus after a dialog closes (written 2026-12-16)
+1. Focus returns to the control that opened "Your numbers" and each Paytable at 390 px after Escape: `node tools/ui/focus-return.cjs --width 390 --height 844`. Check: exit 0.
+2. The lobby's "See all" buttons keep focus on the shelf they open: a probe that Tab from the shelf heading reaches its first tile. Check: first Tab target is inside the shelf.
+3. Keyboard audit on the lobby only: `node tools/ui/audit.cjs keyboard --ids lobby --report <scratchpad>/kb1943.txt`. Check: exit 0, or each finding named in these notes with a reason.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1942 shipped at f5a63d4ad. Set 1943 queued. Start item 1 at the next run.
