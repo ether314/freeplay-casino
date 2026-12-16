@@ -1,3 +1,14 @@
+## Games lane: new game Ropes and Slides and Ropes and Slides Boost
+
+- Two dice move a token along a 13-square track with ropes that lift it and slides that drop it; the square it ends on pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Urn Draw and Urn Draw Boost
+
+- Three balls drawn without replacement from an urn of three red, two blue and one gold; the colors drawn pay and the gold or matching balls are lit. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Lattice Walk and Lattice Walk Boost
+
+- A walker crosses a 6 by 6 grid on ten coin flips, stepping right or down; the exit cell pays by its distance along its edge and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: Gumdrop Falls' win screen follows Turbo (2026-12-15)
 - At Turbo the Gumdrop Falls win screen counted and held for as long as at normal speed (about 5.3 to 5.6 s). It now runs at Turbo's 0.55 of that (about 3 s): the count, the three star beats, the hold, the coin fountain and the music dip. Normal speed is unchanged, and reduced motion keeps its short count and its full reading time.
 - `tools/playtest/gumdropfalls.cjs --motion` now prints how long each win screen was up, and with `--turbo` fails any over 4.3 s.
@@ -438,6 +449,26 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Bead String, Rope Knots and their boosts fit on a 360 by 800 phone
+
+- Deal on these games sat 2 to 3 px under the bottom of a 360 by 800 phone. A slightly smaller gap above the bet panel brings it on screen. Nothing changes on larger phones.
+
+## UI lane: Bell Bonus, Star Double, Wild Triple and their boosts fit on a 360 by 800 phone
+
+- The main action (Spin) of these games sat up to 21 px under the bottom of a 360 by 800 phone. Tighter reel, pays and panel margins in that size bring it on screen. Nothing changes on larger phones.
+
+## UI lane: the face-pick games fit on a 360 by 800 phone
+
+- Two, Three, Four and Five Faces, Face Pick, Double Pick, Triple Pick and their boosts: the main action (Roll) sat 3 px under the bottom of a 360 by 800 phone. Tighter margins above and below the face row and the die screen bring it on screen. Nothing changes on larger phones.
+
+## UI lane: the desktop bet tools and bet-line buttons are full size
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the half, double and clear buttons and the bet-line buttons are 44 by 44 px, up from 42 px. Nothing changes on phones.
+
+## UI lane: the desktop header back link and game links are 44 px tall
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the Back link and the game's text links are 44 px tall, up from 24 and 26 px. Nothing changes on phones.
 
 ## UI lane: the header back link and the game links are full-size on a 360 by 800 phone
 

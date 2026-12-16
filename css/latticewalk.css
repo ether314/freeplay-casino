@@ -1,0 +1,28 @@
+/* Lattice Walk (games lane): a six by six grid; the walk is traced with arrows, the exit cell is gold and named underneath. */
+.latticewalk { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.latticewalk .game-head { width: 100%; }
+.lwk-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.lwk-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; max-width: 300px; margin: 0 auto; }
+.lwk-cell { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); color: #fffdf6; font-weight: 800; font-size: 20px; }
+.lwk-cell.start { background: rgba(127, 208, 196, 0.25); border-color: #7fd0c4; }
+.lwk-cell.seen { background: rgba(255, 253, 246, 0.2); border-color: rgba(255, 253, 246, 0.5); }
+.lwk-cell.here { background: #fffdf6; color: #1b1230; border-color: #fff3c4; }
+.lwk-cell.scoring { background: #f2c75c; color: #1b1230; border-color: #fff3c4; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.lwk-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
+.lwk-risk { display: flex; gap: 8px; justify-content: center; }
+.lwk-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.lwk-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.lwk-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .latticewalk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .latticewalk .game-head { grid-column: 1 / -1; }
+  .latticewalk .lwk-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .latticewalk .lwk-grid { max-width: 190px; }
+  .latticewalk .lwk-cell { font-size: 14px; }
+  .latticewalk .lwk-hand { margin-top: 6px; }
+  .latticewalk .dice-message, .latticewalk .bj-panel, .latticewalk .hint { grid-column: 2; width: 100%; margin: 0; }
+  .latticewalk .hint { display: none; }
+  .latticewalk .lwk-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .latticewalk .bj-panel { gap: 4px; }
+}
+@media (max-width: 359px) { .lwk-cell { font-size: 16px; } }

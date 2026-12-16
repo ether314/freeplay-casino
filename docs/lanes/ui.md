@@ -54118,7 +54118,17 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 3. (open) `landscape-check.cjs --viewports 667x375`: 0 sideways scroll; each main action below the viewport named with its reason. Check: 0 sideways scroll.
 4. (open) `focus-return.cjs --width 561 --height 900`: exit 0 (focus back on the opener in the 561 band).
 5. (open) `tap-gap.cjs --width 390 --height 844`: 0 pairs under 8 px, or each named with its fix. Check: 0 pairs.
-- Queue status: set 1845 written; item 1 next.
+- Set 1845 results: (1) `audit --ids lobby,keno,dice --widths 320`: clean. (2) `small-text --below 11 --width 320 --height 568`: 475 elements under 11 px on 3 routes before the fix. The lobby tile badges (NEW, HOT, PLAY) were 10.5 px from `css/theme.css` on every route. Fixed by UI-1845-1 (`css/app.css`, appended: `.tile-frame > .badge { font-size: 11px }`); after the fix the lobby is clear, and the audit of lobby and plinko at 320 and 390 is clean. Decision, recorded: the 34 Plinko bucket labels stay at their 7 px floor (`css/plinko.css`, games lane); 17 buckets in a 320 px board leave about 17 px per bucket, so a larger floor would overflow. (3) `landscape-check --viewports 667x375`: sideways 0; main action below the viewport 6 (Bingo Call 435, Lottery Draw 664, Marbles Start race 450, Pack Rip 404, Cherry Scatter Spin 385 and its boost, 10 px over). Recorded limit: the first four are the known height limit of set 1826; Cherry Scatter (both variants) is 10 px over and is not a regression from this set (its rules do not reach 667 px wide); dialogs with Close out of reach 0. (4) `focus-return --width 561 --height 900`: 619 dialogs, 0 failures. (5) `tap-gap --width 390 --height 844`: 0 pairs.
+- Set 1845 closed.
+
+## Set 1846: the games lane's label floors and the 667 by 375 Cherry Scatter (queue)
+1. (open) `small-text.cjs --below 11 --width 667 --height 375`: the classes and sizes named, each raised in the landscape band only where the fold check allows. Check: 0 under 11 px, or each class named with its reason.
+2. (open) `fold-check.cjs --width 667 --height 375 --ids cherryscatter,cherryscatterboost`: measured the Spin's bottom and the stage gap. Check: report what it prints; if the Spin is below 375 px, find the one rule in `css/app.css` that lifts it 10 px within the landscape band, and check the bottom again.
+3. (open) `audit.cjs contrast --dialogs --widths 1280 --height 800`: CONTRAST clean on the dialogs at the desktop width. Check: exit 0.
+4. (open) `overlap.cjs --root .stage --widths 1024`: 0 stages with an overlap at tablet width. Check: 0 of the stages.
+5. (open) `picture-gap.cjs --min 10 --width 1280 --height 800`: 0 pictures closer than 10 px at the desktop width, or each named. Check: 0 of the pictures.
+- Queue status: set 1846 written; item 1 next.
+
 
 
 
