@@ -469,13 +469,25 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: The arcade's text links are 44 px tall on a desktop screen
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the arcade's links (the next game, the achievements count and the level) have 44 px tap areas. The lines keep their height. Nothing changes on phones.
+
+## UI lane: Crash's auto buttons are taller on a desktop screen
+
+- On a desktop screen, the Crash screen's tap targets (auto buttons, bet buttons and the back link) draw at 44 px or more at 1280 by 720 and 1024 by 600; they were 34 to 40 px. The Crash screen's layout does not change, and nothing changes on phones.
+
+## UI lane: The arcade's back link is a 44 px tap target on a desktop screen
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the arcade's back link is 44 px tall, not 36 px. A -4 px margin keeps the page height the same. Nothing changes on phones.
+
 ## UI lane: Three Doors fits a phone held sideways at 667 by 375
 
 - On a phone held sideways at 667 by 375, the Deal button of Three Doors and its boost sat 14 px under the bottom of the screen. The game is slightly smaller on phones up to 700 px wide. Nothing changes at 844 by 390 or on taller screens.
 
 ## UI lane: Desktop games at 1280 by 720 keep their Deal button on screen
 
-- On a short desktop screen (1280 by 720), Lattice Walk and its boost, Baccarat, Pachinko, Wheel, Mines and others had their action button 1 to 33 px under the fold. The 44 px tap sizes for the header back link and the bet tools added that height. The header back link and the game links keep their 44 px tap area but take a negative vertical margin, so the page height does not change. The bet tools are 44 px only from 800 px tall, since a negative margin there overlapped Spin on Roulette at 1024 by 600. Lattice Walk's board is narrower on a short desktop screen. Nothing changes on phones or taller screens.
+- On a short desktop screen (1280 by 720), Lattice Walk and its boost, Baccarat, Pachinko, Wheel, Mines and others had their action button 1 to 33 px under the fold. The 44 px tap sizes for the header back link and the bet tools added that height. The header back link and the game links keep their 44 px tap area but take a negative vertical margin, so the page height does not change. The bet tools are 44 px from 600 px tall too, with the same margin, except on Roulette, where the margin overlapped Spin at 1024 by 600. Lattice Walk's board is narrower on a short desktop screen. Nothing changes on phones or taller screens.
 
 ## UI lane: Sum to Ten and its boost fit on a 360 by 800 phone
 
