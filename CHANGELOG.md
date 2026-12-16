@@ -525,6 +525,22 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Pair Flip and Balloon Pump's buttons are on screen on a 360 by 800 phone
+
+- Pair Flip and Balloon Pump (and their Boost versions) are at 95% on a 360 by 800 phone, so Deal sits on screen (it was 13 and 14 px under). Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Dragon Tiger and Five Card's Deal buttons are on screen on a 320 by 568 phone
+
+- Dragon Tiger (with a shorter table, at 80%) and Five Card (at 75%) on a 320 by 568 phone, so Deal sits on screen (they were 279 and 121 px under the fold). Some chips and cards are smaller on that phone. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Baccarat's Deal button is on screen on a 320 by 568 phone
+
+- Baccarat and Baccarat Boost have a shorter table and are at 80% on a 320 by 568 phone, so the Deal button (214 px under the fold before) sits on screen. Some bet-zone chips are smaller on that phone. Phones at 390 by 844 and up, and 320 by 640, are unchanged.
+
+## UI lane: Bingo, Gem Breaker and Marbles' buttons are on screen on a 375 by 667 phone
+
+- Gem Breaker is at 65%, and Bingo and Marbles at 60%, on a 375 by 667 phone, so Call, Launch and Start race sit on screen. Their boards are smaller on that phone, and the tiles are harder to tap. Phones at 390 by 844 and up are unchanged.
+
 ## UI lane: Race, Draw and Drop buttons are on screen on a 375 by 667 phone
 
 - Horses is at 75%, Lottery and Pachinko at 70% and Coin Pusher at 65% on a 375 by 667 phone, so Race, Draw and Drop sit on screen. Phones at 390 by 844 and up are unchanged.
@@ -2117,6 +2133,7 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: the Tidepool Sprout pack now shows a wide magenta shell creature and the Gloomwood Sprout pack a blue crested one, so fewer Sprout packs share the same cat-eared blob; both banners match.
 - Pack Rip: the Hollowmoon Ember pack now shows a winged red-orange Ghostfire Phoenix and the Cindervale Ember pack a violet Ashen Phoenix, instead of two more orange crested Lions; both banners match.
 - A twenty-fourth set, **Sailhaven**: 45 creatures of a fishing harbor on a bright morning (SLH-001 to SLH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a peach-and-blue sky with a low sun, a teal sea with sun glints, a headland village of little pastel houses and a wooden quay, where sailboats, bollards, buoys, gulls, barrels, a drying net and a quay lamp fill in as the rarity rises, with sail crowns, manes, trims and marks, a card back ringed with little sailboats, three packs (teal Sprout, coral Ember, periwinkle Prism), sailboat-shaped foil glitter and little sailboats drifting down in the rip. The set rack now holds twenty-four sets; the sheet that the All chip opens shows all of them.
+- A twenty-fifth set, **Millstead**: 45 creatures of a spring Dutch village (MLS-001 to MLS-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a clear blue sky with puffy clouds, a brick windmill with lattice sails, brick stepped-gable houses, tulip rows in red, yellow, pink and white that fan toward the viewer and a canal and brick lane, where a second windmill, tulip buckets, ducks, hot-air balloons and a rainbow fill in as the rarity rises, with tulip crowns, manes, trims and marks, a card back ringed with ten tulips, three packs (Delft-blue Sprout, tulip-red Ember, magenta Prism), tulip-shaped foil glitter and little tulips drifting down in the rip. The set rack now holds twenty-five sets; the sheet that the All chip opens shows all of them.
 - Pack Rip: Sailhaven's three Legend cards and two Mythic cards, and its Ember and Prism packs, now carry big readable sails (a cream, coral and yellow row behind the Legends' heads; a coral sail between two cream ones on the Mythics' crowns) instead of spiky fans.
 - Pack Rip: the Hollowmoon and Cindervale Ember packs show their Phoenix a little bigger, to fill the label like the other two Phoenix packs.
 - Pack Rip: seven pack pictures have a new mascot so that each set's three packs stand apart: the Tidepool Sprout (orange cat) and Ember (blue whale) packs, the Frostveil Sprout (orange), the Cindervale Sprout (teal), the Dawnpetal Sprout (cyan), the Gearwick Ember (a red-orange drake) and the Cloudreach Ember (a gold phoenix); the rack chips and the set banners follow.

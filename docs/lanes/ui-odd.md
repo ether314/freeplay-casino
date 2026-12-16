@@ -9311,27 +9311,54 @@ The queue has no unblocked item. Five new items, each with its check:
 - Fold count at 320 by 568: 421 before these, 419 now (Blackjack and Boost). The other Deal tables (Baccarat, Dragon Tiger, Five Card, Let It Ride, Card Run) still need their own rules.
 
 ## Set 1637 item 3 (375 by 667 folds, Vision item 3, 2026-12-16)
-- 472 routes, 249 folds (fold-check.cjs --width 375 --height 667); stage gaps outside the 8 to 24 px band: 0. By action: Deal 145, Roll 29, Spin 24 plus SPIN 16, Draw 7, Flip 5, Walk 4, Start 4, Race 4 (the other 7 are labels split by a space). Deal is still the largest family at 375 by 667, so the card-table fix is shared with the 320 by 568 work.
-- Decision: no CSS in this set. The band rules of sets 1636 (600 px tall and less) do not reach 667 px, so the 375 by 667 Deal rows need their own rule, measured first.
+- 472 routes, 249 folds (fold-check.cjs --width 375 --height 667); stage gaps outside the 8 to 24 px band: 0. By action: Deal 145, Roll 29, Spin 24 plus SPIN 16, Draw 7, Flip 5, Walk 4, Start 4, Race 4.
 
 ## Set 1637 item 1 (Card Run at 320 by 568, 2026-12-16)
-- Before: Deal 566 to 618 px, 50 px under the 568 fold (table 213 to 333, dice message 351 to 399, odds 409 to 476, dock 492 to 618). Rule: `body .game:is(.cardrun, .cardrunboost) { zoom: 0.85 }` at 340 px and less, 600 px tall and less (app.css, UI-O1637-1). After: folds 0; overlaps 0 (30 controls); 390 by 844 folds 0. Tap census at 320 by 568: 8 targets under 44 px on these two routes (recorded, not measured before the change).
+- Before: Deal 566 to 618 px, 50 px under the 568 fold. Rule: `body .game:is(.cardrun, .cardrunboost) { zoom: 0.85 }` at 340 px and less, 600 px tall and less (app.css UI-O1637-1). After: folds 0; overlaps 0 (30 controls); 390 by 844 folds 0. Tap census: 8 under 44 px on these two routes.
 
-## Queue for set 1637 (item 1 done; item 2 next)
-1. Card Run at 320 by 568 (618 px, the smallest remaining Deal fold): probe the stage and dock positions as for Blackjack (set 1636), one band rule for Card Run alone. Check: fold-check 320 by 568 on cardrun 0 folds; overlap-check 320 by 568 and 390 by 844 on cardrun unchanged.
-2. Let It Ride at 320 by 568 (635 px): the same method, one family alone. Check: as item 1, on letitride.
-3. (done in set 1637 item 3: a 0.9 zoom, folds 249 to 146) Deal tables at 375 by 667: the remaining 146 folds are the deeper ones; group them by family.
-4. (done in set 1637 item 4: 0.85 gives 32 folds and 54 pairs) A 0.85 zoom at 375 by 667.
-5. (done in set 1637 item 5: grouped above) The 32 folds at 375 by 667.
-6. (done in set 1637 item 6: 0.75 for the sins cabinets, 0 folds, 0 overlaps).
-7. (done in set 1637 item 7: 0.7 for .slots, 0 folds, 0 overlaps).
-8. (done in set 1637 item 8: 0.75 for Gumdrop Falls, 0 folds, 0 overlaps).
-9. (done in set 1637 item 9: 16 folds left, listed above)
-10. (done in set 1637 item 10: 0 folds on the six card-table routes at 375 by 667)
-11. (done in set 1637 item 11: 0 folds on Horses, Lottery, Pachinko and Coin Pusher at 375 by 667)
-12. (done in set 1637 item 12: 6 folds at 375 by 667; 0 at 390 by 844)
-13. Bingo's Call (838 px) and Gem Breaker's Launch (788 px) at 375 by 667: one zoom per family, measured as the others were. Check: fold-check 0 folds on bingo and gembreaker at 375 by 667; overlap-check 0; 390 by 844 folds unchanged.
-14. Marbles' Start race (875 px) and Play Money's first control (763 px) at 375 by 667. Check: as item 13, on marbles and playmoney.
+## Set 1637 item 2 (Let It Ride at 320 by 568, 2026-12-16)
+- Before: Deal 583 to 635 px, 67 px under the fold. Rule: `body .game:is(.letitride, .letitrideboost) { zoom: 0.85 }` in the same band (app.css UI-O1637-2). After: folds 0; overlaps 0 (34 controls); 390 by 844 folds 0.
+
+## Set 1637 items 4 to 5 (375 by 667 at 85%, and the grouping of the folds left)
+- Rule changed to `zoom: 0.85` for the 375 band (UI-O1637-3, after a 0.9 trial). Folds 32 of 474 (0.9 gave 146; 100% gave 249). Overlaps 54 on 475 routes (0.9 gave 60 on 473; the baseline 72 on 473). Routes were added on main in between, so the figures are close, not exact.
+- The 32 left, by family: the seven sins cabinets (SPIN 699), the reel cabinets (Slots, Gem 3D, Gem HD, Vault, Vault Rush: SPIN 654 to 725), Gumdrop Falls (SPIN 688 and 706), the card tables (Baccarat 692, Blackjack 718, Lattice Walk 721), Horses (Race 702), Lottery (Draw 742), Pachinko (Drop 768), Coin Pusher (Drop 788), Gem Breaker (Launch 788), Bingo (Call 838), Marbles (Start race 875), Play Money (763) and Keno (1320, a known limit).
+
+## Set 1637 items 6 to 13 (one band rule per family, 375 by 667)
+- Sins cabinets (item 6): `body .game:has(.stage[class*="sin-"], .stage.girls) { zoom: 0.75 }` (UI-O1637-6). 0.8 left SPIN 11 px under; Girls has the stage class `girls`, so it is named. Folds 8 to 0; overlaps 0.
+- Reel cabinets (item 7): `body .game.slots { zoom: 0.7 }` (UI-O1637-7). 0.75 left four routes folded. Folds 4 to 0 on 11 routes; overlaps 0.
+- Gumdrop Falls (item 8): `body .game.gumdropfalls { zoom: 0.75 }` (UI-O1637-8). Folds 2 to 0; overlaps 0; 320 by 640 unchanged.
+- Card tables (item 10): `.game:is(.blackjack, .blackjackboost, .baccarat, .baccaratboost, .latticewalk, .latticewalkboost) { zoom: 0.75 }` plus Blackjack's felt at 214 px (UI-O1637-10 and 10b). Folds 6 to 0; overlaps 0.
+- Race, Draw and Drop (item 11): Horses 75% (`.horses, .horsesboost`); Lottery and Pachinko 70%; Coin Pusher 65% (at 70% it was 6 px under) (UI-O1637-11). Folds 4 to 0; overlaps 0.
+- Bingo, Gem Breaker and Marbles (item 13): Gem Breaker 65%; Bingo and Marbles 60% (at 65% Bingo was 7 px under) (UI-O1637-13). Folds 3 to 0; overlaps 0. Trade-off: small tap targets on these three rise from 8 to 37 (the board tiles shrink with the zoom). The fold outranks the tap size, as on Keno, so the zoom stays.
+
+## Set 1637 item 9 and 12 (counts after the rules)
+- 375 by 667: 249 at the start, 16 after item 9, 6 after items 10 and 11 (Bingo, Gem Breaker, Marbles, Play Money, Keno, Keno Boost). 390 by 844: 0 folds of 474 (unchanged).
+
+## Set 1637 item 14 (Play Money at 375 by 667: decided scroll)
+- Play money is the lobby's Play-money page, not a game. Its first control (the Add button under the balance) sits at 763 px, 96 px under the fold, and the page scrolls. Decision: a scroll, not a zoom: a page has no main action to keep on the fold, and zooming it would shrink the balance and the tiles.
+
+## Set 1638 item 1 (Baccarat at 320 by 568, 2026-12-16)
+- Before: Deal 726 to 782 px (no band rule applied at 100%; felt 205 to 555). Rule (app.css UI-O1638-1): at 340 px and less, 600 px tall and less, the Baccarat felt is 240 px and the stage 80%. After: folds 0; overlaps 0 (36 controls); 390 by 844 folds 0; 320 by 640 unaffected (outside the 600 px band).
+- Trade-off recorded: small tap targets on these two routes rise from 0 to 16 (bet-zone chips shrink at 80%). The fold outranks the tap size, as on Keno and Bingo; the zoom stays.
+
+## Set 1638 item 3 (360 by 800 fold count, 2026-12-16)
+- 474 routes, 11 folds (fold-check.cjs --width 360 --height 800). Stage gaps outside the band: 0.
+- Balloon Pump and boost (Deal 814), Pair Flip and boost (Deal 813), Hot Cold and boost (Deal 832), Treasure Dig and boost (Deal 832), Dial Window and boost (Deal 830): all 13 to 32 px under. Lottery (Draw 904): the known 360 by 800 case (UI-O1352-1, the Draw at 883 px was decided earlier; now 904 on this tree).
+
+## Set 1639 item 1 (Pair Flip and Balloon Pump at 360 by 800, 2026-12-16)
+- Before: Pair Flip Deal 813, Balloon Pump Deal 814 (13 and 14 px under). Rule (app.css UI-O1639-1, 341 to 380 px wide and 780 to 820 px tall): `.game:is(.pairflip, .balloonpump) { zoom: 0.95 }`. After: folds 0 on the four routes; overlaps 0 (106 controls); 390 by 844 folds 0.
+- Trade-off recorded: small tap targets on the four rise from 0 to 12. Fold outranks them, as in set 1638.
+
+## Queue for set 1639 (item 1 done; item 2 next)
+1. (done in set 1639 item 1: 0 folds; small targets 0 to 12, recorded)
+2. Hot Cold and Treasure Dig at 360 by 800 (832 px, 32 px under): a 0.9 band zoom, one family at a time. Check: as item 1, on hotcold, treasuredig and their boosts.
+3. Dial Window at 360 by 800 (830 px): measured alone first, because its sectors overlap at the 12 by 12 corners (see KNOWN_OVERLAPS). Check: fold-check 0 folds on dialwindow; overlap-check 0 new pairs.
+4. Lottery's Draw at 360 by 800 (904 px): re-measure the UI-O1352-1 decision on this tree before changing it. Check: the table of zoom against Draw bottom, recorded in these notes.
+
+## Queue for set 1638 (item 1 done; item 2 next)
+1. (done in set 1638 item 1: 0 folds at 320 by 568; small targets 0 to 16, recorded)
+2. (done in set 1638 item 2: 0 folds on Dragon Tiger and Five Card at 320 by 568; small targets 0 to 32, recorded)
+3. The 360 by 800 fold count on every route (the committed secondary bar): fold-check.cjs --width 360 --height 800 in the background with a wait on its process. Check: the count and the families recorded; no rule until the list is written.
 
 ## Queue for set 1635 (done; items 1 and 2 recorded in sets 1636 and 1637)
 1. (done in set 1635: counts by action recorded; Deal is 244 across about 120 tables) 320 by 568 folds by family: group the 421 folds by the game's stage type (a card table, a board, a dial, a reel) and list the families with the most routes first. Check: the grouped list written in these notes with counts; no code change in this item.
