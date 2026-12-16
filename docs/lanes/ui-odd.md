@@ -9033,7 +9033,13 @@ The queue has no unblocked item. Five new items, each with its check:
 
 ## Set 1566 (2026-12-16)
 - Item 1 (Cycle Count, unblock probe): at panel zoom 1 the panel is 172 px tall (112 to 284), so grid row 3 starts at 286 px. Smaller dice message (12 px font, 2 px padding, 33 px tall) and the risk row pushed down 26 px cleared the overlap (overlap-check 0, folds 0, taps under 44 px 0). But the risk row then ends at 330 px, 10 px past the 320 px fold: fold-check does not measure it, and landscape-check did not list it either. Reverted. The row cannot fit below Deal in this stage at zoom 1; the fix needs the risk row inside the panel or beside the board, a stage change. Recorded as the second try in Blocked (set 1565).
-- Items 2 and 3 (412 by 915 census, 1024 by 600 census): next.
+- Item 2 (412 by 915 census, set 1558 routes, 50): folds 0, under 44 px 0 (630 targets).
+- Item 3 (1024 by 600 census, same routes): folds 0, under 44 px 0 (630 targets).
+
+## Queue for set 1567 (start item 1 next)
+1. Census at 900 by 600 and 1024 by 768 (tablet bars) on the set 1558 routes: fold-check and tap-size recorded. Check: counts recorded; no route folds at either size.
+2. Census at 320 by 568 (portrait, the smallest phone) on the set 1558 routes: fold-check and tap-size recorded. Check: counts recorded; the 320 by 568 trade-offs are named in Blocked, and no new fold.
+3. Vision: the 44 px tap minimum on the 41 px Compass Pick and Boost targets at 360 by 800 (set 1524 trade-off): probe whether a width-only padding rule can reach 44 px without a fold. Check: under 44 px 0 at 360 by 800 with fold-check 0.
 
 ## Queue for set 1565 (start item 1 next)
 1. Hilo and Hilo Boost at 568 by 320 (parked in set 1564): probe the call-button stack (`.hl-calls`) and the bet bar at zoom 1 for a layout change that brings Deal above the 320 px fold without overlaps. Check: fold-check 0, overlap-check 0, tap-size under 44 px 0 on both routes.
