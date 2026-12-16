@@ -461,6 +461,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: Three Doors fits a phone held sideways at 667 by 375
+
+- On a phone held sideways at 667 by 375, the Deal button of Three Doors and its boost sat 14 px under the bottom of the screen. The game is slightly smaller on phones up to 700 px wide. Nothing changes at 844 by 390 or on taller screens.
+
 ## UI lane: Desktop games at 1280 by 720 keep their Deal button on screen
 
 - On a short desktop screen (1280 by 720), Lattice Walk and its boost, Baccarat, Pachinko, Wheel, Mines and others had their action button 1 to 33 px under the fold. The 44 px tap sizes for the header back link and the bet tools added that height. The header back link and the game links keep their 44 px tap area but take a negative vertical margin, so the page height does not change. The bet tools are 44 px only from 800 px tall, since a negative margin there overlapped Spin on Roulette at 1024 by 600. Lattice Walk's board is narrower on a short desktop screen. Nothing changes on phones or taller screens.
