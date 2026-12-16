@@ -1,6 +1,6 @@
 ## Art lane: Mines' lobby cover shows the gem board (2026-12-16)
 
-The Mines card in the lobby now shows the current board, with gem tiles, as the game does. Plinko and Crash covers were rebuilt from the current game too, so their balls and multiplier match the live screens.
+The Mines card in the lobby now shows the current board, with gem tiles, as the game does.
 
 ## Art lane: dice game covers are sharper (2026-12-16)
 
