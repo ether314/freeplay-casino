@@ -55164,4 +55164,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. The arcade stat boxes: `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0.
 4. The arcade tile links at 390 name their games: a probe of the arcade tiles' names against their titles, as set 1903 item 1 did for the lobby. Check: 0 mismatches.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1932 queued. Start item 1 at the next run.
+## Set 1932 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `audit.cjs keyboard --ids lobby`: clean (1 screen).
+- Item 2 (CLEAN): `audit.cjs --ids arcade --widths 390`: clean.
+- Item 3 (CLEAN): `arcade-hud --widths 320,390`: no overflow and no "null" text on 9 arcade routes.
+- Item 4 (CLEAN, a probe fault fixed): the first probe read the arcade links' titles from a child element the arcade does not use, and reported 16 "mismatches". The arcade's game links carry the game name as their own text ("Whack-a-Gem", "Stack Tower", "Gem Pairs", "Quick Draw", "Gem Catch", "Gem Echo", "High Striker", "Lockpick", "Gem Dig" and the rest); none is empty. No change.
+- Item 5: nothing to ship.
+
+## Set 1933: the shelf and tile pages at 1024 and 1440 (written 2026-12-16)
+1. Overlap on the lobby at 1024 by 768: `node tools/ui/overlap-check.cjs --ids lobby --width 1024 --height 768`. Check: exit 0.
+2. Tile parts at 1024 by 768 with seeded bests: `node tools/ui/tile-parts.cjs --seed-best --width 1024 --height 768`. Check: exit 0.
+3. Shelf reach at 1024 by 768: the probe of set 1905 item 5 at 1024 (every shelf's last card reachable). Check: 0 unreachable.
+4. Widows on the lobby at 1440: `node tools/ui/text-widows.cjs --ids lobby --widths 1440`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1933 queued. Start item 1 at the next run.
