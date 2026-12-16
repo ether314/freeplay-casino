@@ -55378,4 +55378,11 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 2. The same six routes at 1280 px. Check: `audit.cjs --ids <those six> --widths 1280` exit 0.
 3. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
 - Set 1952 results (2026-12-16, item 1 so far): the lap from threecardboost at 390 px: sicbo, topdie, repeatroll and boosts (12 images). Finding: the Sic Bo stake panel (the shared dark `.bj-panel`, radius 0) has square corners under the rounded pick panel above it. Fix: UI-1952-1 in `css/app.css`, `body .game:is(.sicbo, .sicboboost) .bj-panel { border-radius: 16px; }`, rounding only. Checks after: screenshot at 390 looks matched, audit sicbo,sicboboost at 390 and 1280 clean (exit 0). Top Die and Repeat Roll reviewed: clean; Top Die's light prompt box has square edges, accepted as the prompt strip. Review cursor: topdieboost (to be moved after this lap's item 2).
-- Queue status: set 1952 item 1 done; item 2 (1280 px for the same six) and item 3 (ship) remain.
+- Set 1952 closed: 2 PASS (audit 1280 for sicbo, sicboboost, topdie, topdieboost, repeatroll, repeatrollboost: clean); 3 SHIPPED (3b7258321). Review cursor: topdieboost.
+- Queue status: set 1952 closed. Set 1953 next, written below.
+
+## Set 1953: screenshot review lap from topdieboost (written 2026-12-16)
+1. Screenshot review at 390 px from the cursor `topdieboost`, six routes: `node tools/ui/audit.cjs shots --after topdieboost --count 6 --out <scratchpad>/lap1953-390 --widths 390`. Look at the images, fix clipping, cramped text or awkward corners in `css/app.css` (appended rules, each with a UI-1953-n comment), and move the cursor to the last route. Check: `audit.cjs --ids <those six> --widths 390` exit 0.
+2. The same six at 1280 px. Check: exit 0.
+3. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1953 queued. Start item 1 at the next run.
