@@ -54176,6 +54176,10 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 2. (CLOSED, no defect) Vision 3, the phone-landscape lobby first tile. The tool reports the grid's first tile at y 2087 px, but the first game row ("New games") is visible at y about 348 px at 844 by 390 (screenshot checked).
 3. (CLOSED, already fixed) Vision 4, filter pills under 12 px: they no longer appear in small-text at 320 px.
 4. (PARKED, Tried:) Vision 5, result-line contrast at 1280 px for crash, mines, keno, horses: `result-contrast.cjs` exits 2 with "no round defined" for all four ids, so the check cannot run as written. Would need the tool to take those ids' round definitions. Not a lane fix: the tool belongs to shared tooling.
+## Set 1853: from the Vision list (2026-12-16)
+1. (DONE, UI-1853-1) Marbles at a landscape phone (844 by 390): the Start race button ended at 497 px (107 px below the fold). A landscape band `(orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 900px)` sets `body .game.marbles { zoom: 0.68; }` in css/app.css. 0.72 left it at 391 px (1 px over), so 0.68 chosen. Check: `landscape-check --viewports 844x390 --ids marbles` main action below 0; `audit --ids marbles` exit 0 at 390 wide and at 844x390. Zoom shrinks printed text in that band (small-text counts it, zoom-driven, recorded like the other landscape bands).
+- Queue status: set 1853 item 1 done; set 1854 next, from the Vision list at the start of the next run.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
