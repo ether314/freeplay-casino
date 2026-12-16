@@ -1,0 +1,36 @@
+/* Dart Aim (games lane): a round dartboard (an SVG of three rings cut into 12 wedges, drawn from the script) above three aim buttons that show the pay for each ring. The ring the dart lands in is lit gold and the wedge itself
+   brighter; the chosen aim is outlined teal and turns green (a pay of x1 or more) or dark (less). */
+.dartaim { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dartaim .game-head { width: 100%; }
+.dta-board { width: 100%; max-width: 340px; padding: 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.dta-svg { width: 190px; height: 190px; }
+.dta-cell { stroke: #1b1230; stroke-width: 1; }
+.dta-r0 { fill: #d9503a; }
+.dta-r0.odd { fill: #f0795f; }
+.dta-r1 { fill: #3a74d9; }
+.dta-r1.odd { fill: #5b90ea; }
+.dta-r2 { fill: #5a4a7a; }
+.dta-r2.odd { fill: #6d5b92; }
+.dta-cell.ringhit { fill: #e3b45e; }
+.dta-cell.hit { fill: #fff3c4; }
+.dta-dart { fill: #1b1230; stroke: #fffdf6; stroke-width: 2; }
+.dta-aims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.dta-aim { min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 2px; }
+.dta-name { font-size: 14px; font-weight: 800; line-height: 1.1; }
+.dta-aim small { font-size: 10px; font-weight: 700; line-height: 1.15; text-align: center; }
+.dta-aim:disabled { cursor: default; opacity: 1; }
+.dta-aim.picked { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.7); }
+.dta-aim.won { background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; }
+.dta-aim.lost { background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .dartaim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .dartaim .game-head { grid-column: 1 / -1; }
+  .dartaim .dta-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px; gap: 4px; }
+  .dartaim .dta-svg { width: 130px; height: 130px; }
+  .dartaim .dta-aim { min-height: 52px; }
+  .dartaim .dice-message, .dartaim .bj-panel, .dartaim .hint { grid-column: 2; width: 100%; margin: 0; }
+  .dartaim .hint { display: none; }
+  .dartaim .bj-panel { gap: 6px; }
+  .dartaim .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
+  .dartaim .chips .chip { width: 40px; height: 40px; font-size: 12px; }
+}

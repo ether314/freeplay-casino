@@ -1,3 +1,7 @@
+## Games lane: new game Dart Aim and Dart Aim Boost
+
+Dart Aim and Dart Aim Boost: choose where to aim a dart at a three-ring board; every aim returns exactly 96% (Boost 102%).
+
 ## Games lane: new game Combo Lock and Combo Lock Boost
 
 Combo Lock and Combo Lock Boost: set three dials, then a secret code opens them; matching dials pay, in Calm or Wild; exactly 96% for every guess (Boost 102%).
