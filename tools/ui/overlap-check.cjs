@@ -38,6 +38,17 @@ const ids = process.argv.includes('--ids')
 // printed as "known", not as a finding: keno and kenoboost (set 1570), mines and minesboost (set 1571), roulette and rouletteboost (set 1572).
 // A pair not in this list is a finding, and so is a known pair that moves.
 const KNOWN_OVERLAPS = {
+  // set 1635: the Dial Window ring of 12 round 44 px sectors on a 250 px dial. Each sector is tested by its square box, and a sector
+  // and the next one round the ring sit 32 by 33 px apart, so their boxes overlap by 12 by 12 px while the round buttons do not touch.
+  // The ring cannot hold 44 px squares with no corner overlap on a 250 px dial (that needs a radius near 120 px). Same at both bars.
+  '1024x1366': {
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+  },
+  '1366x1024': {
+    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
+  },
   // set 1406: the sticky bet docks at 412 by 915 (set 1392, the same accepted families as 390 by 844 and 568 by 320)
   '412x915': {
     mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
