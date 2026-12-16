@@ -55151,4 +55151,57 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Headings of the game screens name the games: `node tools/ui/headings.cjs --ids dice,slots,keno`. Check: exit 0.
 4. Focus after Escape from a Paytable at 320 by 568: `node tools/ui/focus-return.cjs --width 320 --height 568`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1931 queued. Start item 1 at the next run.
+## Set 1931 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `dialog-widows --ids dice,slots`: 3 dialogs, 7 paragraphs at 390, 0 one-word last lines.
+- Item 2 (CLEAN, checked by simulator): `return-text --paytable --ids dice,slots`: 0 mismatches; dice has no Paytable control; the slots Paytable reads 101%, which no note states, so it was checked with `node tools/simulate-slots-exact.mjs`: Gem Rush exact return 101.0000% (Gem Rush Boost 102.0000%). Match.
+- Item 3 (CLEAN): `headings --ids dice,slots,keno` at 390: 3 routes, one title heading each.
+- Item 4 (CLEAN): `focus-return --width 320 --height 568`: 699 dialogs, 0 focus lost.
+- Item 5: nothing to ship.
+
+## Set 1932: the lobby's keyboard tour at 390 and the arcade screen (written 2026-12-16)
+1. Tab order on the lobby at 390 by 844 reaches the header, the banner controls, the filter chips, then the first shelf: `node tools/ui/audit.cjs keyboard --ids lobby --report <scratchpad>/kb1932.txt`. Check: exit 0.
+2. The arcade screen at 390 by 844: `node tools/ui/audit.cjs --ids arcade --widths 390`. Check: exit 0.
+3. The arcade stat boxes: `node tools/ui/arcade-hud.cjs --widths 320,390`. Check: exit 0.
+4. The arcade tile links at 390 name their games: a probe of the arcade tiles' names against their titles, as set 1903 item 1 did for the lobby. Check: 0 mismatches.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1932 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `audit.cjs keyboard --ids lobby`: clean (1 screen).
+- Item 2 (CLEAN): `audit.cjs --ids arcade --widths 390`: clean.
+- Item 3 (CLEAN): `arcade-hud --widths 320,390`: no overflow and no "null" text on 9 arcade routes.
+- Item 4 (CLEAN, a probe fault fixed): the first probe read the arcade links' titles from a child element the arcade does not use, and reported 16 "mismatches". The arcade's game links carry the game name as their own text ("Whack-a-Gem", "Stack Tower", "Gem Pairs", "Quick Draw", "Gem Catch", "Gem Echo", "High Striker", "Lockpick", "Gem Dig" and the rest); none is empty. No change.
+- Item 5: nothing to ship.
+
+## Set 1933: the shelf and tile pages at 1024 and 1440 (written 2026-12-16)
+1. Overlap on the lobby at 1024 by 768: `node tools/ui/overlap-check.cjs --ids lobby --width 1024 --height 768`. Check: exit 0.
+2. Tile parts at 1024 by 768 with seeded bests: `node tools/ui/tile-parts.cjs --seed-best --width 1024 --height 768`. Check: exit 0.
+3. Shelf reach at 1024 by 768: the probe of set 1905 item 5 at 1024 (every shelf's last card reachable). Check: 0 unreachable.
+4. Widows on the lobby at 1440: `node tools/ui/text-widows.cjs --ids lobby --widths 1440`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1933 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `overlap-check --ids lobby --width 1024 --height 768`: 640 controls, 0 overlapping pairs.
+- Item 2 (CLEAN): `tile-parts --seed-best --width 1024 --height 768`: 481 tiles, 0 overlapping badge pairs, 0 parts outside their tile.
+- Item 3 (CLEAN): shelf reach at 1024 by 768: 7 shelves, all scrollable, 0 unreachable last cards.
+- Item 4 (CLEAN): `text-widows --ids lobby --widths 1440`: 1944 measured, 0 one-word last lines.
+- Item 5: nothing to ship.
+- Queue status: set 1933 closed.
+
+## Set 1934: the tablet band, 768 by 1024, on game screens (written 2026-12-16)
+1. Fold check over every route at 768 by 1024: `node tools/ui/fold-check.cjs --width 768 --height 1024`. Check: folds 0, or each named route recorded with its stage and the cause.
+2. Tap sizes on three game screens at 768 by 1024: `node tools/ui/tap-size.cjs --width 768 --height 1024 --ids keno,dice,slots`. Check: exit 0.
+3. Overlap on the same three screens at 768 by 1024: `node tools/ui/overlap-check.cjs --width 768 --height 1024 --ids keno,dice,slots`. Check: exit 0.
+4. Clipped text at 768 by 1024: `node tools/ui/clip-scan.cjs --width 768 --height 1024`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1934 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `fold-check --width 768 --height 1024` over 486 routes: 486 action buttons measured, 0 folds, 101 stages measured, 0 gaps outside the band.
+- Item 2 (CLEAN): `tap-size --width 768 --height 1024 --ids keno,dice,slots`: 109 pointer targets, 0 under 44 px.
+- Item 3 (CLEAN): `overlap-check --width 768 --height 1024 --ids keno,dice,slots`: 127 controls, 0 overlapping pairs.
+- Item 4 (CLEAN): `clip-scan --width 768 --height 1024`: 0 clipped across 487 routes.
+- Item 5: nothing to ship.
+
+## Set 1935: the phone band at 360 by 740 on game screens (written 2026-12-16)
+1. Fold check at 360 by 740 over every route: `node tools/ui/fold-check.cjs --width 360 --height 740`. Check: each fold named by route and stage; the count is recorded (set 1876 recorded a 360 by 740 fold family as a scroll case).
+2. Tap sizes at 360 by 740 on keno, dice and slots: `node tools/ui/tap-size.cjs --width 360 --height 740 --ids keno,dice,slots`. Check: exit 0.
+3. Overlap at 360 by 740 on keno, dice and slots: `node tools/ui/overlap-check.cjs --width 360 --height 740 --ids keno,dice,slots`. Check: exit 0.
+4. Clipped text at 360 by 740: `node tools/ui/clip-scan.cjs --width 360 --height 740`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1935 queued. Start item 1 at the next run.

@@ -1754,3 +1754,17 @@ export const artComboLock = () => {
   });
   return frame('combolock', ...out);
 };
+
+export const artDartAim = () => {
+  // a dartboard of three rings with a dart in the bull and a gold ring highlighted
+  const out = [];
+  const ring = (r, fill) => out.push(el('circle', { cx: 100, cy: 90, r, fill, stroke: INK, 'stroke-width': 2.5 }));
+  ring(64, '#5a4a7a'); ring(44, '#3a74d9'); ring(24, '#d9503a'); ring(8, GOLD);
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * Math.PI * 2;
+    out.push(el('line', { x1: 100 + Math.cos(a) * 24, y1: 90 + Math.sin(a) * 24, x2: 100 + Math.cos(a) * 64, y2: 90 + Math.sin(a) * 64, stroke: INK, 'stroke-width': 1.5 }));
+  }
+  out.push(el('path', { d: 'M104 86 L150 40', stroke: '#e8e2f5', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  out.push(el('path', { d: 'M150 40 l8 -14 M150 40 l14 -8 M150 40 l10 -10', stroke: '#fffdf6', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('dartaim', ...out);
+};
