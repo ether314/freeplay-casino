@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Parked (set 1564, the 25-family group at 667 by 375): 178 targets under 44 px (First Tail 13 per route). Tried twice: zoom 1 on the whole group gives 16 folds; zoom 1 on chips and bet line only gives 2 folds and no fix. The cause is the game-level zoom 0.8 of the 561 to 420 px band, which the folds need. Unblock: a height change in the First Tail and related stages, not a zoom change.
 - Parked (set 1564, Hilo and Hilo Boost at 568 by 320): tried twice. Zoom 1 on the game and panel puts Deal's bottom at 508 px (fold 320) with 2 overlapping pairs (Add and Halve bet); panel zoom 0.9 has no folds but 16 targets under 44 px (14 before). Both reverted. Unblock: a layout change in the Hilo stage (the call buttons and the bet bar), not a zoom change.
 - Parked (set 1561, Cycle Count and boost at 568 by 320): the Calm and Wild risk buttons sit below the bet line and overlap Deal at panel zoom 1 (4 pairs). At zoom 0.95 there are no overlaps and 16 targets at 42 px. Unblock: move the risk row beside the bet line in the Cycle Count stage (a layout change). Tried: zoom 1 (4 overlaps), zoom 0.95 (kept, 16 at 42 px).
 - Tried (set 1524, tap census at 360 by 800): 41 px visual targets (pick rank, compass, Lottery numbers, bet tools) are 44 px in CSS, shrunk to 41 px by the 0.94 zoom of UI-O1352-1, the fold fix for the 360 by 800 band. A width-only fix cannot reach 44 px on screen. A 47 px CSS height (set 1521) moved 26 routes' folds 1 to 6 px. Decided: the 41 px visual size stays, since the fold fix is the higher priority at this size. Recorded trade-off, not a regression. The same kind of trade-off at 412 by 915: Baccarat and Baccarat Boost are zoomed 0.9 by UI-O1363-1 (their Deal sat 95 px under the fold), so their 44 px controls are 40 px on screen (set 1525 census: 8 targets under 44 px, all Baccarat, both halves otherwise 0).
@@ -9012,6 +9013,10 @@ The queue has no unblocked item. Five new items, each with its check:
 
 ## Set 1564 standing check (2026-12-16)
 - Item 3 (390 by 844 standing check on the set 1558 group, 50 routes): folds 0, overlapping pairs 0 (882 controls), tap-size under 44 px 0 (630 targets). Portrait is unchanged by the landscape rules, as expected.
+
+## Set 1564 census at 667 by 375 (2026-12-16)
+- Census on the set 1558 routes (50), 667 by 375: under 44 px 178 (630 targets), folds 0. The worst are First Tail and Boost (13 each), then 8 each for Lucky Seven, Plus Three, Twin, Thirteen, Same Suit, Over Fourteen and their boosts; the rest 7 each.
+- Tried (1) a 375 px band rule for the 25-family group (max-height 390 px): zoom 1 on game, panel, chips and bet line: 16 folds, taps 0. (2) The same rule with only chips and bet line at zoom 1: 2 folds, taps 176 (barely changed). Both reverted. The small targets here come from the game-level zoom 0.8 of the 561 to 420 px band (css/app.css, the `min-width: 561px and max-height: 420px` rule), which the fold fix needs. Parked under Blocked: a 375 px fold needs a height change in those stages.
 
 ## Queue for set 1562 (start item 1 next)
 1. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
