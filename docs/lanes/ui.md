@@ -54749,3 +54749,19 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 4. Free-play games' focus rings at 390 px: `focus-contrast.cjs --width 390 --height 844 --ids gemstack,gembreaker,coinpusher`. Check: exit 0.
 5. Free-play games' header back link at 320 px: `audit.cjs header --widths 320`. Check: exit 0 (the full header run covers them).
 - Queue status: set 1901 queued. Start item 1 at the next run.
+
+### Set 1901 results (2026-12-16)
+- Item 1 (DONE, clean): `audit.cjs --ids catch --widths 390 --height 844`: clean.
+- Item 2 (DONE, clean): `audit.cjs --ids catch --widths 320 --height 568`: clean.
+- Item 3 (DONE, clean): `audit.cjs --ids gemstack,gembreaker,coinpusher --widths 390 --height 844`: clean (3 game screens).
+- Item 4 (DONE, clean): `focus-contrast.cjs --width 390 --height 844 --ids gemstack,gembreaker,coinpusher`: 0 of 25 under 3:1.
+- Item 5 (DONE, clean): `audit.cjs header --widths 320`: 445 game screens, each title beside its Lobby link.
+- Queue status: set 1901 complete. Next: set 1902, written at the next run.
+
+## Set 1902: the lobby's shelves at the widths the lobby audit names (written 2026-12-16)
+1. Shelf card tap targets at 390 px: `tap-size.cjs --width 390 --height 844 --ids lobby` (cards are links). Check: 0 under 44 px, or a recorded decision.
+2. Shelf card names' widows at 390 px: `text-widows.cjs --ids lobby --widths 390`. Check: 0 one-word last lines.
+3. Shelf card tile-parts at 390 px across all shelves: `tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0.
+4. Shelves horizontal scroll reach: each shelf's last card reachable by scrolling its own row at 390 px (a probe scrolls each shelf to its end). Check: 0 shelves whose last card cannot be reached.
+5. Lobby contrast at 1024×768: `audit.cjs contrast --ids lobby --widths 1024 --height 768`. Check: exit 0.
+- Queue status: set 1902 queued. Start item 1 at the next run.
