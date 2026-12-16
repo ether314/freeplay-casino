@@ -54548,3 +54548,11 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. Lobby at 1440×900 with the recent strip seeded: `overlap-check.cjs --ids lobby --seed-recent --width 1440 --height 900`. Check: 0 overlapping pairs.
 5. Game head at 1024 px for dice and keno: `audit.cjs --ids dice,keno --widths 1024 --height 768`. Check: exit 0.
 - Queue status: set 1888 queued. Start item 1 at the next run.
+
+### Set 1888 results (2026-12-16)
+- Item 1 (DONE, clean): `tap-size.cjs --width 320 --height 568 --ids lobby`: 144 targets, 0 under 44 px. The mute control is among the targets; its accessible name was not separately read in this set.
+- Item 2 (DONE, clean): banner art (`.fb-coin`, `.fb-star`, `.fb-mascot`) at 390 px with reduced motion: 0 running animations.
+- Item 3 (PARTLY, recorded): with JavaScript off, the lobby's `main` shows 47 characters of visible text. Not blank, but it is not the shelf names the item expected: the lobby is built by script, so with no script the shelves are absent. Decision: a no-script lobby is a recorded limit (the game is a script app); no change. Open only if the owner wants a static fallback.
+- Item 4 (DONE, clean): `overlap-check.cjs --ids lobby --seed-recent --width 1440 --height 900`: 632 controls, 0 overlapping.
+- Item 5 (DONE, clean): `audit.cjs --ids dice,keno --widths 1024 --height 768`: clean.
+- Queue status: set 1888 complete. Next: set 1889, five new Vision items, written at the next run.
