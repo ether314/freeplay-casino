@@ -1,3 +1,7 @@
+## Games lane: new game Dial Window and Dial Window Boost
+
+- Choose a window of 1, 2, 3, 4 or 6 sectors on a twelve-sector dial and where it starts; if the pointer stops inside it you win. Every width returns exactly 96.0000%, wherever the window sits. Boost 102.0000%. Play money only.
+
 ## Games lane: new game Pair Flip and Pair Flip Boost
 
 - Twelve tiles hide six pairs: choose to flip 2, 3 or 4 tiles and look for a match, a pair or two pairs. Every mode returns exactly 96.0000%, whichever tiles you flip. Boost 102.0000%. Play money only.
@@ -508,6 +512,8 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 ## UI lane: Sicbo, Mines and Pick Three fit a 320 by 640 phone
 
 - On a 320 px wide phone no taller than 640 px, the bet dock covered the bottom rows of Sicbo, Mines and Pick Three. Those screens are zoomed to 70% in that size band, so their bottom rows sit above the dock. Taller or wider phones are unchanged.
+- At 340 px wide and less, Gumdrop Falls' bet stepper is 12 px narrower, so its plus button no longer runs 6 px into SPIN.
+- On a 320 px phone no taller than 660 px, Gumdrop Falls' playfield is zoomed to 75%, so SPIN sits above the fold.
 
 ## UI lane: Four Doors' doors fit a 360 px phone
 
