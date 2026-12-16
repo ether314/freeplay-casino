@@ -54951,4 +54951,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Clipped text at 320 by 568: `node tools/ui/clip-scan.cjs --width 320 --height 568`. Check: exit 0.
 4. Widows on the lobby and slots at 320: `node tools/ui/text-widows.cjs --ids lobby,slots --widths 320`. Check: exit 0.
 5. Picture gaps on two game screens at 390 by 844: `node tools/ui/picture-gap.cjs --min 10 --width 390 --height 844 --ids slots,dice`. Check: exit 0 or each named gap is recorded and fixed in the game's own stylesheet only if it is ui-owned (else a note to the games lane).
-- Queue status: set 1916 queued. Start item 1 at the next run.
+## Set 1916 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `audit.cjs --ids slots,dice,keno --widths 320`: 3 game screens and the lobby, clean.
+- Item 2 (DONE, clean): `focus-return --width 320 --height 568`: 691 dialogs, 0 focus lost.
+- Item 3 (DONE, clean): `clip-scan --width 320 --height 568`: 0 clipped across 481 routes.
+- Item 4 (DONE, clean): `text-widows --ids lobby,slots --widths 320`: 1930 measured, 0 one-word last lines.
+- Item 5 (DONE, clean): `picture-gap --min 10 --width 390 --height 844 --ids slots,dice`: 1 picture measured (dice), 0 gaps under 10 px. The slots route measured no picture (its art is in the stage; recorded as a limit).
+
+## Set 1917: tap targets and contrast on the game screens at 320 px (written 2026-12-16)
+1. Tap sizes on slots and dice at 320 by 568: `node tools/ui/tap-size.cjs --width 320 --height 568 --ids slots,dice`. Check: exit 0.
+2. Contrast on slots and dice at 320 by 568: `node tools/ui/audit.cjs contrast --ids slots,dice --widths 320 --height 568`. Check: exit 0.
+3. Keyboard path through slots: `node tools/ui/audit.cjs keyboard --ids slots --report <scratchpad>/kb1917.txt`. Check: exit 0.
+4. Tile parts at 390 by 844 after the cleanup: `node tools/ui/tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1917 queued. Start item 1 at the next run.
