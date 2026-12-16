@@ -1,3 +1,6 @@
+## Games lane: new game Next Card and Next Card Boost
+
+Next Card and Next Card Boost: call the next card of a four-rank deck higher, lower or the same after seeing the first; every call at every first card returns exactly 96% (Boost 102%).
 ## UI lane: the no-script message has the phone gutter
 
 With JavaScript off, the lobby's "Freeplay needs JavaScript to run." sat flush against the left edge at phone widths. It now has a 16 px gutter and the game font.
