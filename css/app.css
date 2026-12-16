@@ -3072,3 +3072,22 @@ body .game:is(.diceduel, .diceduelboost) .ck-pay { color: #3d3358; }
   body .game:is(.cherryscatter, .cherryscatterboost) .ck-pays { margin-top: 6px; margin-bottom: 10px; }
   body .game:is(.cherryscatter, .cherryscatterboost) .bj-panel { margin-top: 10px; }
 }
+
+/* Set 1592: the bet tools (half, double, clear) and the risk buttons of Dice Climb, Switch Grid, Gear Train and Symmetry Grid (with boosts) at 360 by 800 draw at 41 px under the 0.94 zoom; 47 px in CSS draws them at 44 px. */
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game:is(.diceclimb, .diceclimbboost, .switchgrid, .switchgridboost, .geartrain, .geartrainboost, .symmetrygrid, .symmetrygridboost) .dice-bet-tools > .btn { min-width: 47px; min-height: 47px; }
+  body .game:is(.switchgrid, .switchgridboost, .geartrain, .geartrainboost) .sg-riskbtn, body .game:is(.geartrain, .geartrainboost) .gt-riskbtn { min-height: 47px; }
+  body .game:is(.symmetrygrid, .symmetrygridboost) .sg2-riskbtn, body .game:is(.symmetrygrid, .symmetrygridboost) .dice-bet-tools > .btn { min-height: 49px; min-width: 49px; }
+  body .game:is(.diceclimb, .diceclimbboost) button.btn:not(.dice-bet-tools > .btn) { min-height: 47px; }
+  body .game:is(.symmetrygrid, .symmetrygridboost) .game-head a.back, body .game:is(.symmetrygrid, .symmetrygridboost) button.link { min-height: 49px; }
+}
+
+/* Set 1593: the Bingo cells at 360 by 800 draw at 43 px under the 0.94 zoom of the narrow portrait band; 47 px in CSS draws them at 44 px. */
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game.bingo .bg-cell { min-width: 47px; min-height: 47px; }
+}
+
+/* Set 1594: Pick Rank and boost at 360 by 800: the 13 rank buttons and the bet tools draw at 41 px under the 0.94 zoom; 47 px in CSS draws them at 44 px. */
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game:is(.pickrank, .pickrankboost) .pr-rank, body .game:is(.pickrank, .pickrankboost) .dice-bet-tools > .btn { min-width: 47px; min-height: 47px; }
+}

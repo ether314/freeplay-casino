@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Closed (set 1594): Pick Rank and boost, the 41 px trade-off from set 1524. Fixed with 47 px CSS in the 360 band, folds 0.
 - Parked (set 1589, Lattice Walk and boost at 360 by 800): the board is 363 px tall (228 to 591 px), so Deal ends 113 px under the 800 px fold. Needs a board change (tile size or width), a stage change. Tried: none yet; probe next.
 - Parked (set 1589, Lottery at 360 by 800): zoomed 0.94 by the 360 group; the panel is 401 px tall, so Draw (855 to 904 px) is 104 px under the fold. Needs a stage layout change. Tried: none yet.
 - Parked (set 1571, 360 by 800, 6 routes with 3 small buttons each: compasspick, ladderclimb, stablematch and boosts): 41 to 43 px buttons inside the 0.94 zoom group. Tried: 47 px CSS on the game buttons: under 44 px 18 to 12, but folds 0 to 4. Decided: fold priority, the trade-off stays. Unblock: a height change in those stages that frees room for 47 px buttons.
@@ -9077,7 +9078,38 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (360 by 800 fold check on all 450 routes; the route list has grown since set 1586 from 448): folds 5: Lattice Walk and boost (913 px), Lottery (904 px) (both parked in Blocked, set 1589), and Rope Slides and boost (804 px, a new route not in the 448 list).
 - Fix: Rope Slides and boost take the 10 px panel margin of the Bead String and Rope Knots rule (set 1588). Folds 0; overlaps 0; under 44 px 0 at 360 by 800; 390 by 844 folds 0.
 
-## Queue for set 1591 (item 2 next)
+## Set 1593 (2026-12-16)
+- Item 2 (Bingo, 25 small targets at 360 by 800): cells at 47 px CSS in the 360 band. Folds 0; overlaps 0; under 44 px 0 (30 targets). Fixed.
+- Item 1 (Lottery, 49 small targets, `button.lt-num` at 41 px): probe with 47 px numbers: under 44 px 0, but the Draw button goes from 904 to 929 px (fold 800). Reverted: the fold is worse, so the 41 px numbers stay as the recorded trade-off. Second try in the Lottery parked item (set 1589); Blocked now needs a stage layout change (the 49-number grid).
+- Item 3 (Pick Rank and boost, 16 each): not started in this set; carried.
+
+## Queue for set 1595 (start item 1 next)
+1. Full 360 by 800 tap census across all routes after sets 1592 to 1594: record the total under 44 px (the set 1590 figure was 289). Check: total recorded; per-family list named in the notes.
+2. Remaining 360 by 800 families with 5 to 7 small targets per route (Symmetry Grid is done; check Ladder Climb, Stable Match, Cyclecount, Compass Pick remnants). Check: each family at 0 or its trade-off written.
+3. Vision: the 390 by 844 full-list fold check after the 360 band changes (band is max-width 380 px, so should be unchanged). Check: folds count matches the pre-set figure.
+
+## Set 1594 (2026-12-16)
+- Item 3 (Pick Rank and boost, 16 each at 360 by 800): the rank buttons and bet tools at 47 px CSS in the 360 band. Folds 0 (the set 1524 trade-off was before the fold fixes of this lane's later sets; it no longer folds), overlaps 0 (56 controls), under 44 px 0 (44 targets). The Pick Rank 41 px trade-off in Blocked (set 1524) is closed.
+
+## Queue for set 1595 (start item 1 next)
+1. (probed in set 1593: 47 px numbers fold worse, 904 to 929 px; kept at 41 px; parked.)
+2. (done in set 1593: Bingo at 0.)
+3. (done in set 1594: Pick Rank at 0, folds 0.)
+
+## Set 1592 (2026-12-16)
+- Item 1 (Dice Climb and boost, 5 each; Switch Grid, Gear Train, Symmetry Grid and boosts): bet tools and risk buttons at 47 px CSS on the 360 band (Symmetry Grid at 49 px, because its zoom is 0.9); Dice Climb's cash-out buttons at 47 px; Symmetry Grid's header back link and Paytable link at 49 px. Eight routes at 360 by 800: folds 0 (before the Symmetry tune, 0 too), overlaps 0 (148 controls), under 44 px down from 24 to 0 (106 targets). 390 by 844 folds 0.
+
+## Queue for set 1593 (item 2 next)
+1. (done in set 1592: under 44 px 0 on Dice Climb and boost.)
+2. (done in set 1592: Symmetry Grid and Switch Grid at 0.)
+3. (done in set 1592: Gear Train at 0.)
+
+## Set 1591 (2026-12-16)
+- Item 2 (full 360 by 800 tap census, all routes, after set 1590): under 44 px 289 of 5798 targets, across 45 routes. The worst: Lottery 49, Bingo 25, Pick Rank and boost 16 each, Dice Climb and boost 8 each, Symmetry Grid and boost 7 each, Switch Grid and boost 5 each, Gear Train and boost 5 each. The 41 px Pick Rank targets are the UI-O1352-1 trade-off (Blocked, set 1524).
+- Correction: the set 1590 commit message says 4 folds left; the full run has 3 (Lattice Walk and boost, Lottery). Rope Slides was the 2 others and is fixed. Notes are right; the commit message stays as shipped (main is not rewritten).
+
+
+## Queue for set 1592 (start item 1 next)
 1. (done in set 1590: 5 folds left, 2 parked and Rope Slides fixed; see the record.)
 2. Wild, Heads, and the other route families still on the full list at 360 by 800 under 44 px: census by family. Check: a per-family count recorded.
 3. Vision: write the Lattice Walk layout probe (the board's height at 360 by 800, 363 px) into the notes with the options (smaller tile size, or board width). Check: the options are written with their expected fold result.
