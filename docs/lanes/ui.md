@@ -54690,3 +54690,11 @@ The Plinko plate result (set 1896) shows the contrast checker can report a failu
 - Item 3 (DONE, a decision): the checker is right to read the pixels inside the text rectangle, and the rectangle is larger than the plate. A plate that covers the whole text rectangle (a padded inline-block span, or a plate sized to the text's line box) would pass; that is a markup or layout change in the games lane's bucket, with the 3 px offset as the cause. Not applied here (third attempt at the label; over the two-attempt limit).
 - Status: parked for the games lane with the mechanism; `css/plinko.css` is back to its committed version. The checker needs no change. Item 4 (fix the checker) is closed: no change needed.
 - Item 5 (DONE): logged in `docs/lanes/cross-lane.md` as the mechanism for the games lane.
+
+## Set 1898: the rest of the arcade and the table games (written 2026-12-16)
+1. Arcade mini-game stat boxes at 390 px: `arcade-hud.cjs --widths 390`. Check: exit 0.
+2. Table game headers at 320 px (blackjack, baccarat, roulette): `audit.cjs header --widths 320` already clean (set 1882); instead check the Paytable dialog's title at 320: `dialog-widows.cjs --ids baccarat,roulette,blackjack`. Check: exit 0.
+3. Table game bet bars at 320 px: `overlap-check.cjs --ids baccarat,roulette,blackjack --width 320 --height 568`. Check: 0 overlapping pairs.
+4. Table game picture gaps at 390 px: `picture-gap.cjs --min 8 --width 390 --height 844 --ids baccarat,roulette`. Check: 0 under 8 px, or a recorded decision.
+5. Arcade pages at 1280×800: `audit.cjs --ids arcade --widths 1280 --height 800`. Check: exit 0.
+- Queue status: set 1898 queued. Start item 1 at the next run.
