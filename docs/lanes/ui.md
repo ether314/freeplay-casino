@@ -54370,3 +54370,13 @@ The slots fix (UI-1877-1) was a label on a mid-tone plate that one width passed 
 4. Keyboard focus at 390 px: `audit.cjs keyboard --report FILE` at 390 (the tool runs at 1280 by default; check whether it takes a width). Check: no visible control Tab skips, and no focus with no outline.
 5. Contrast of the lobby hero at 360×640: `audit.cjs contrast --ids lobby --widths 360 --height 640`. Check: exit 0.
 - Queue status: set 1878 queued. Start item 1 at the next run.
+
+### Set 1878 results (2026-12-16)
+- Item 1 (320×568 full sweep, 461 screens, 19 lines under 4.5:1):
+  - FIXED, UI-1878-1: lobby "HOLD & WIN" badge (1.84:1). The vault tile's decorative MINI bubble (`.bubble.b2`, z-index 4) painted over the badge (z-index 3) and its text. The badge now sits above it (`.tile-frame > .badge { z-index: 5; }`). Lobby contrast clean at 320, 390, 1280.
+  - OPEN, games lane: 18 Plinko bucket labels at 7 px (plinko and plinkoboost, black on bucket colours the checker samples at 1.28:1). The bucket colour and text colour are the games lane's decision (`css/plinko.css` line 36: `color: #000`). Logged in `docs/lanes/cross-lane.md` for the games lane. Not changed here.
+- Item 2 (390×844 full sweep, 461 screens): clean.
+- Item 3 (1280×800 full sweep, 461 screens): clean.
+- Item 4 (keyboard at 390 px, 460 screens): clean.
+- Item 5 (lobby at 360×640): clean.
+- Queue status: set 1878 complete. Next: set 1879, five new Vision items, written at the next run. The Plinko bucket item is with the games lane.
