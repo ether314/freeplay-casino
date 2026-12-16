@@ -398,6 +398,15 @@
 .pr-card[data-set='millstead'][data-last='true'] { --bimg: url('../assets/packrip/millstead/back-gold.webp'); }
 .pr-face[data-set='millstead'] { --ornp: polygon(23% 77%, 4% 50%, 0% 19%, 30% 33%, 50% 0%, 70% 33%, 100% 19%, 96% 50%, 77% 77%, 55% 77%, 55% 100%, 45% 100%, 45% 77%); --ornc: #d63049; }
 .pr-face[data-set='millstead'].r-epic .pr-art::after, .pr-face[data-set='millstead'].r-legend .pr-art::after { background-image: url('../assets/packrip/millstead/foil-glitter.webp'); }
+.pr-pack[data-set='palmshore'] { --pimg: url('../assets/packrip/palmshore/pack-sprout.webp'); }
+.pr-pack[data-set='palmshore'][data-tier='ember'] { --pimg: url('../assets/packrip/palmshore/pack-ember.webp'); }
+.pr-pack[data-set='palmshore'][data-tier='prism'] { --pimg: url('../assets/packrip/palmshore/pack-prism.webp'); }
+.pr-card[data-set='palmshore'] { --bimg: url('../assets/packrip/palmshore/back-sprout.webp'); }
+.pr-card[data-set='palmshore'][data-tier='ember'] { --bimg: url('../assets/packrip/palmshore/back-ember.webp'); }
+.pr-card[data-set='palmshore'][data-tier='prism'] { --bimg: url('../assets/packrip/palmshore/back-prism.webp'); }
+.pr-card[data-set='palmshore'][data-last='true'] { --bimg: url('../assets/packrip/palmshore/back-gold.webp'); }
+.pr-face[data-set='palmshore'] { --ornp: polygon(50% 95%, 7% 95%, 2% 75%, 6% 57%, 15% 45%, 19% 25%, 29% 18%, 40% 14%, 50% 5%, 60% 14%, 71% 18%, 81% 25%, 85% 45%, 94% 57%, 98% 75%, 93% 95%, 56% 95%, 56% 100%, 44% 100%, 44% 95%); --ornc: #e5604a; }
+.pr-face[data-set='palmshore'].r-epic .pr-art::after, .pr-face[data-set='palmshore'].r-legend .pr-art::after { background-image: url('../assets/packrip/palmshore/foil-glitter.webp'); }
 @keyframes pr-glit { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.85; } }
 /* the Mythic holo seal: a round foil stamp in the picture's lower left corner (tools/assets/packrip/stamp.py), its colors slowly turning */
 .r-mythic .pr-art::after { content: ''; position: absolute; left: 3.4%; bottom: 3%; width: 17.5%; aspect-ratio: 1; pointer-events: none; background: url('../assets/packrip/foil-stamp.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 0.6cqw 0.9cqw rgba(0, 0, 0, 0.55)); animation: pr-seal 5.5s ease-in-out infinite; }

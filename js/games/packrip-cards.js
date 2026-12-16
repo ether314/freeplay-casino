@@ -309,6 +309,15 @@ const LIST_MILLSTEAD = {
   mythic: [['The Millstead Queen', 50, 0, 7], ['The Tulip Hart', 330, 3, 7]],
 };
 
+const LIST_PALMSHORE = {
+  common: [['Pearlkit', 335, 0, 0], ['Surflet', 198, 1, 2], ['Cocokit', 22, 2, 4], ['Shellet', 345, 3, 5], ['Palmlet', 118, 1, 5], ['Conchlet', 12, 3, 1], ['Starfin', 52, 2, 6], ['Brinekit', 215, 0, 4], ['Sandkit', 42, 4, 0], ['Mangolet', 36, 0, 2], ['Lagoonet', 178, 2, 5], ['Kelplet', 100, 4, 6], ['Limekit', 80, 1, 0], ['Breezit', 262, 3, 2], ['Reefkit', 300, 4, 4]],
+  uncommon: [['Sand Crab', 18, 2, 6], ['Palm Gecko', 112, 1, 4], ['Surf Otter', 202, 2, 6], ['Shell Hermit', 340, 0, 5], ['Coco Monkey', 30, 1, 0], ['Gull Pup', 195, 0, 2], ['Reef Turtle', 150, 2, 6], ['Mangrove Frog', 168, 0, 6], ['Tiki Parrot', 8, 3, 2], ['Dune Hare', 46, 1, 0], ['Mango Bat', 28, 0, 2], ['Coral Seal', 322, 4, 6]],
+  rare: [['Palm Stag', 130, 1, 3], ['Reef Ram', 190, 3, 1], ['Surf Wolf', 214, 4, 0], ['Coconut Roc', 34, 1, 2], ['Tiki Drake', 8, 2, 4], ['Pearl Heron', 330, 4, 5], ['Lagoon Ray', 186, 2, 6], ['Sunset Bat', 12, 0, 2]],
+  epic: [['Volcano Roc', 14, 3, 2], ['Shellback Wyrm', 176, 4, 6], ['Hibiscus Hart', 340, 2, 3], ['Tidal Salamander', 196, 0, 6], ['Monsoon Hound', 262, 3, 0]],
+  legend: [['Palmmane Lion', 48, 2, 0], ['Lagoon Drake', 190, 3, 1], ['Sunset Phoenix', 10, 3, 2]],
+  mythic: [['The Palmshore Queen', 50, 0, 7], ['The Coral Hart', 340, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -343,6 +352,7 @@ export const SETS = [
   { id: 'honeyglen', name: 'Honeyglen', code: 'HNG', creatures: build(LIST_HONEYGLEN, 'honeyglen') },
   { id: 'sailhaven', name: 'Sailhaven', code: 'SLH', creatures: build(LIST_SAILHAVEN, 'sailhaven') },
   { id: 'millstead', name: 'Millstead', code: 'MLS', creatures: build(LIST_MILLSTEAD, 'millstead') },
+  { id: 'palmshore', name: 'Palmshore', code: 'PLS', creatures: build(LIST_PALMSHORE, 'palmshore') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -837,7 +847,26 @@ const CLOSER_MILL = [
   ['Its halo is a ring of tulips.', 'Few have seen its halo bloom over the whole village.'],
 ];
 const GRAND_MILL = ['Every windmill in the polder turns toward it.', 'Every tulip in the fields opens at once.', 'It is seen once in a hundred springs.'];
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER], fairgleam: [OPENER_FAIR, CLOSER_FAIR, GRAND_FAIR], glasshouse: [OPENER_GLASS, CLOSER_GLASS, GRAND_GLASS], rainshrine: [OPENER_SHRINE, CLOSER_SHRINE, GRAND_SHRINE], archivale: [OPENER_LIBRARY, CLOSER_LIBRARY, GRAND_LIBRARY], rootholm: [OPENER_BURROW, CLOSER_BURROW, GRAND_BURROW], playmoor: [OPENER_PLAYROOM, CLOSER_PLAYROOM, GRAND_PLAYROOM], honeyglen: [OPENER_APIARY, CLOSER_APIARY, GRAND_APIARY], sailhaven: [OPENER_HARBOR, CLOSER_HARBOR, GRAND_HARBOR], millstead: [OPENER_MILL, CLOSER_MILL, GRAND_MILL]};
+const OPENER_SHORE = {
+  ember: ['It basks on the sun-warmed rocks.', 'It glows like the last light on the water.', 'It naps beside a tiki torch on the sand.'],
+  aurum: ['It shines like the sand at noon.', 'It counts the shells on the beach by heart.', 'It sleeps in a hammock of golden light.'],
+  grove: ['It hides in the shade of a leaning palm.', 'It hums in a thicket of green fronds.', 'It dozes on a bed of warm moss by the dunes.'],
+  gale: ['It rides the sea breeze along the shore.', 'It chases the gulls over the lagoon.', 'It dances with the wind in the palm tops.'],
+  tide: ['It paddles in the bright shallows.', 'It splashes where the foam meets the sand.', 'It drifts on the warm turquoise water.'],
+  umbra: ['It naps in the cool shade of the beach hut.', 'It hides in a cave at the edge of the cove.', 'It hums to the slow rolling of the surf.'],
+};
+const CLOSER_SHORE = [
+  ['Its ears catch every note of the surf.', 'Its ears turn like little shells.'],
+  ['Its horns are polished by the sea.', 'Its horns shine like pearl.'],
+  ['Its wings are spotted like a seabird\'s.', 'Its wings flutter like a flag in the sea breeze.'],
+  ['Its antlers are hung with strings of shells.', 'Its antlers are wound with flowers.'],
+  ['Its tail sweeps patterns in the wet sand.', 'Its tail is a curl of foam.'],
+  ['Its crest is a fan of bright fronds.', 'Its crest opens like a hibiscus.'],
+  ['Its fins ripple like the lagoon at noon.', 'Its fins flash like fish in the shallows.'],
+  ['Its halo is a ring of shells.', 'Few have seen its halo shine over the whole bay.'],
+];
+const GRAND_SHORE = ['Every palm on the shore leans toward it.', 'Every wave on the lagoon turns to gold.', 'It is seen once in a hundred summers.'];
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER], fairgleam: [OPENER_FAIR, CLOSER_FAIR, GRAND_FAIR], glasshouse: [OPENER_GLASS, CLOSER_GLASS, GRAND_GLASS], rainshrine: [OPENER_SHRINE, CLOSER_SHRINE, GRAND_SHRINE], archivale: [OPENER_LIBRARY, CLOSER_LIBRARY, GRAND_LIBRARY], rootholm: [OPENER_BURROW, CLOSER_BURROW, GRAND_BURROW], playmoor: [OPENER_PLAYROOM, CLOSER_PLAYROOM, GRAND_PLAYROOM], honeyglen: [OPENER_APIARY, CLOSER_APIARY, GRAND_APIARY], sailhaven: [OPENER_HARBOR, CLOSER_HARBOR, GRAND_HARBOR], millstead: [OPENER_MILL, CLOSER_MILL, GRAND_MILL], palmshore: [OPENER_SHORE, CLOSER_SHORE, GRAND_SHORE]};
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 
