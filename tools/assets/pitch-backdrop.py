@@ -1,122 +1,152 @@
-# Penalty pitch backdrop (art lane, manager decision 2026-12-09: game backdrops, one per ship; bg-pitch, the ninth).
-# The turf of the penalty pitch seen from above: mown stripes, a white goal line at the top, the goal area and the penalty box,
-# drawn where bg-pitch.svg (1200 by 400) draws them, so the game's own ball and keeper sit on the same lines. The stage
-# stretches it to its box (100% by 100%). Rendered top-down with Cycles at 1500 x 500 (or 3000 x 1000 with hd). Deterministic.
-#
-# Run from the repo root:  blender -b --python tools/assets/pitch-backdrop.py -- assets/pitch/bg-pitch-1500.png
-#                          blender -b --python tools/assets/pitch-backdrop.py -- assets/pitch/bg-pitch-3000.png hd
-#                          blender -b --python tools/assets/pitch-backdrop.py -- assets/pitch/bg-pitch-400.png size=400x135
+#!/usr/bin/env python3
+"""The Penalty pitch strip (art lane, queue item 17, 2026-12-15): the turf under the goal, seen from above, drawn with Pillow and numpy.
+
+The first version was a Blender render lifted out of the dark by tools/assets/pitch-turf-lift.py (a dim bottle-green slab with faint stripes and a bare spot). This one is lit like the
+stadium behind it: broad mown stripes with soft edges and a visible lengthwise grain, a pool of floodlight around the penalty spot that falls off to the corners, chalk-white lines with a
+slightly broken edge, and the penalty mark itself (a chalk disc on a worn patch), which css/penaltyskin.css now hides the game's own 8 px dot for. The lines sit where bg-pitch.svg drew
+them (a 1200 by 400 frame, stretched to the stage's box), so the game's own ball and keeper stay on the same lines. The ball rests at 50% by 112% of the goal box, which is 21.6% down this strip.
+
+    python3 tools/assets/pitch-backdrop.py          # writes assets/pitch/bg-pitch-1500.png, -720.png and -400.png and the two webp copies the stage loads
+    python3 tools/assets/pitch-backdrop.py --out DIR # the PNGs only, into DIR (a look before replacing the masters)
+    python3 tools/assets/pitch-backdrop.py --check   # the committed masters equal what this script draws, and each webp copy reads 41.5 dB or better against its master (tools/lane/art-checks.sh)
+
+Deterministic (fixed seed). tools/assets/pitch-turf-lift.py and the old Blender version are retired: this script makes the finished picture.
+"""
 import math
 import os
 import sys
 
-import bpy
-from mathutils import Vector
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 
-argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-HD = 'hd' in argv
-SIZE = next((a[5:] for a in argv if a.startswith('size=')), None)  # size=400x135: render at the stage's own box (queue 149)
-OUT = os.path.abspath(next((a for a in argv if a != 'hd' and not a.startswith('size=')), 'assets/pitch/bg-pitch-1500.png'))
-W, H = (3000, 1000) if HD else (1500, 500)
-if SIZE:
-    W, H = (int(v) for v in SIZE.split('x'))
-SVG_W, SVG_H = 1200.0, 400.0
-WORLD_W, WORLD_H = 60.0, 20.0
+W, H = 1500, 500
+SX, SY = W / 1200.0, H / 400.0  # the svg frame's pixels to ours
+rng = np.random.default_rng(20261215)
 
 
-def to_world(px, py):
-    """svg pixel (1200 by 400, y down) to world units, so the lines land where the svg draws them."""
-    return Vector((px / SVG_W * WORLD_W - WORLD_W / 2, WORLD_H / 2 - py / SVG_H * WORLD_H, 0.0))
+def noise(h, w, blur):
+    """Gaussian noise blurred by `blur` pixels, scaled back to a standard deviation of 1 (Pillow blurs only 8-bit images)."""
+    a = np.clip(128 + rng.normal(0, 1, (h, w)) * 42, 0, 255).astype(np.uint8)
+    b = np.asarray(Image.fromarray(a, 'L').filter(ImageFilter.GaussianBlur(blur)), np.float32)
+    b = b - b.mean()
+    return b / max(float(b.std()), 1e-6)
 
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
-scene = bpy.context.scene
-scene.render.engine = 'CYCLES'
-scene.cycles.samples = 96
-scene.cycles.use_denoising = False  # this Blender build has no OpenImageDenoiser
-scene.render.resolution_x = W
-scene.render.resolution_y = H
-scene.render.resolution_percentage = 100
-scene.render.image_settings.file_format = 'PNG'
-scene.render.image_settings.color_mode = 'RGB'
-scene.view_settings.view_transform = 'Standard'  # keeps the svg's turf greens
-world = bpy.data.worlds.new('world')
-scene.world = world
-world.use_nodes = True
-world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.02, 0.05, 0.03, 1.0)
-world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.5
+def main():
+    check = '--check' in sys.argv
+    out = None
+    if '--out' in sys.argv:
+        out = sys.argv[sys.argv.index('--out') + 1]
+        os.makedirs(out, exist_ok=True)
+    xs = np.linspace(0, 1, W, dtype=np.float32)[None, :]
+    ys = np.linspace(0, 1, H, dtype=np.float32)[:, None]
 
-# the turf: green with mown stripes from a wave texture, darker towards the bottom edge
-turf = bpy.data.materials.new('turf')
-turf.use_nodes = True
-nt = turf.node_tree
-nd = nt.nodes
-bsdf = nd['Principled BSDF']
-bsdf.inputs['Roughness'].default_value = 0.9
-coord = nd.new('ShaderNodeTexCoord')
-wave = nd.new('ShaderNodeTexWave')
-wave.wave_type = 'BANDS'
-wave.bands_direction = 'X'
-wave.inputs['Scale'].default_value = 20.0
-wave.inputs['Distortion'].default_value = 0.0
-ramp = nd.new('ShaderNodeValToRGB')
-ramp.color_ramp.elements[0].color = (0.024, 0.21, 0.075, 1.0)
-ramp.color_ramp.elements[0].position = 0.0
-ramp.color_ramp.elements[1].color = (0.032, 0.28, 0.100, 1.0)
-ramp.color_ramp.elements[1].position = 1.0
-nt.links.new(coord.outputs['Object'], wave.inputs['Vector'])
-nt.links.new(wave.outputs['Fac'], ramp.inputs['Fac'])
-nt.links.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0))
-pitch = bpy.context.active_object
-pitch.scale = (WORLD_W, WORLD_H, 1)
-pitch.data.materials.append(turf)
+    # ---- turf: mown stripes (twelve across, soft edges), a lengthwise grain, a fine speckle -----------------------------------------------------------------------------
+    band = np.floor(xs * 12.0) % 2
+    frac = (xs * 12.0) % 1.0
+    edge = np.minimum(frac, 1 - frac)
+    soft = np.clip(edge / 0.06, 0, 1)  # 0 at a band's edge, 1 in its body
+    stripe = 1.0 + (band * 2 - 1) * 0.085 * soft  # light and dark bands, flattening toward the seams
+    grain_small = rng.normal(0, 1, (6, 1100)).astype(np.float32)
+    grain = np.asarray(Image.fromarray(grain_small).resize((W, H), Image.BICUBIC), np.float32)  # streaks along the length of the pitch
+    speck = noise(H, W, 0.9)
+    lum = stripe * (1.0 + 0.014 * grain + 0.004 * speck)
 
-white = bpy.data.materials.new('white')
-white.use_nodes = True
-wb = white.node_tree.nodes['Principled BSDF']
-wb.inputs['Base Color'].default_value = (1.0, 1.0, 0.97, 1.0)
-wb.inputs['Roughness'].default_value = 0.5
-wb.inputs['Emission Color'].default_value = (0.9, 0.9, 0.86, 1.0)
-wb.inputs['Emission Strength'].default_value = 0.4
+    # ---- the floodlight pool: bright around the spot, falling off to the corners and the bottom edge -------------------------------------------------------------------------
+    cx, cy = 0.5, 0.216
+    d = np.sqrt(((xs - cx) / 0.62) ** 2 + ((ys - cy) / 0.95) ** 2)
+    pool = 1.12 - 0.56 * np.clip(d, 0, 1.3) ** 1.5
+    lum = lum * pool
+
+    base = np.array([48, 120, 62], np.float32)  # the mid green; the pool and stripes move it a little either side
+    tint = np.array([1.0, 1.0, 1.0], np.float32)
+    img = base[None, None, :] * lum[:, :, None] * tint[None, None, :]
+    # greener in the shade, a touch yellower in the light
+    img[:, :, 0] *= 0.92 + 0.16 * np.clip(pool - 0.62, 0, 0.5)[:, :] * 1.0
+    img = np.clip(img, 0, 255)
+    turf = Image.fromarray(img.astype(np.uint8), 'RGB').convert('RGBA')
+
+    # ---- the worn patch round the penalty mark, then the chalk: lines and the mark ----------------------------------------------------------------------------------------------
+    spot_x, spot_y = W * 0.5, H * 0.216
+    wear = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    wd = ImageDraw.Draw(wear)
+    r = H * 0.075
+    wd.ellipse([spot_x - r * 1.5, spot_y - r, spot_x + r * 1.5, spot_y + r], fill=(150, 128, 70, 85))
+    wear = wear.filter(ImageFilter.GaussianBlur(H * 0.03))
+    turf.alpha_composite(wear)
+
+    chalk = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(chalk)
+
+    def line(p1, p2, w):
+        cd.line([(p1[0] * SX, p1[1] * SY), (p2[0] * SX, p2[1] * SY)], fill=(246, 247, 238, 255), width=int(round(w)))
+
+    # the goal line along the top, the goal area and the penalty box, as bg-pitch.svg drew them
+    line((0, 10), (1200, 10), 7)
+    line((460, 10), (436, 52), 6)
+    line((436, 52), (764, 52), 6)
+    line((764, 52), (740, 10), 6)
+    line((230, 10), (130, 214), 6)
+    line((130, 214), (1070, 214), 6)
+    line((1070, 214), (970, 10), 6)
+    cd.ellipse([spot_x - 10, spot_y - 7, spot_x + 10, spot_y + 7], fill=(246, 247, 238, 255))  # the mark, a little squashed like the rest of the strip
+    chalk = chalk.filter(ImageFilter.GaussianBlur(2.0))
+    a = np.asarray(chalk, np.float32)
+    crumble = noise(H, W, 0.8)
+    a[:, :, 3] = np.clip(a[:, :, 3] * (0.9 + 0.12 * crumble), 0, 255)
+    chalk = Image.fromarray(a.astype(np.uint8), 'RGBA')
+    # a soft shadow under the chalk, so the lines sit in the grass instead of on it
+    shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    sa = np.asarray(chalk, np.float32)[:, :, 3] * 0.35
+    shadow = Image.fromarray(np.dstack([np.zeros((H, W, 3), np.uint8), sa.astype(np.uint8)]), 'RGBA').filter(ImageFilter.GaussianBlur(2.2))
+    turf.alpha_composite(shadow, (2, 3))
+    turf.alpha_composite(chalk)
+
+    master = turf.convert('RGB')
+    if check:
+        return check_files(master)
+    dest = out or os.path.join('assets', 'pitch')
+    os.makedirs(dest, exist_ok=True)
+    p1500 = os.path.join(dest, 'bg-pitch-1500.png')
+    master.save(p1500, optimize=True)
+    master.resize((720, 252), Image.LANCZOS).save(os.path.join(dest, 'bg-pitch-720.png'), optimize=True)
+    master.resize((400, 135), Image.LANCZOS).save(os.path.join(dest, 'bg-pitch-400.png'), optimize=True)
+    print('wrote', p1500, 'and the 720 and 400 px copies in', dest)
+    if not out:
+        runpy_webp()
 
 
-def line(p1, p2, width_px=5.0):
-    """A white strip from p1 to p2 (svg pixels), about width_px svg pixels wide."""
-    a, b = to_world(*p1), to_world(*p2)
-    mid = (a + b) / 2
-    d = b - a
-    length = d.length
-    ang = math.atan2(d.y, d.x)
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(mid.x, mid.y, 0.02))
-    o = bpy.context.active_object
-    o.scale = (length / 2 + 0.05, width_px / SVG_H * WORLD_H / 2, 1)
-    o.rotation_euler = (0, 0, ang)
-    o.data.materials.append(white)
+def psnr(a, b):
+    a = np.asarray(a.convert('RGB'), np.float32)
+    b = np.asarray(b.convert('RGB'), np.float32)
+    mse = float(((a - b) ** 2).mean())
+    return 99.0 if mse == 0 else 10 * math.log10(255.0 ** 2 / mse)
 
 
-# the goal line along the top, then the goal area and the penalty box, as in bg-pitch.svg
-line((0, 10), (1200, 10), 5)
-line((460, 10), (436, 52), 4)
-line((436, 52), (764, 52), 4)
-line((764, 52), (740, 10), 4)
-line((230, 10), (130, 214), 4)
-line((130, 214), (1070, 214), 4)
-line((1070, 214), (970, 10), 4)
+def check_files(master):
+    """The masters on disk are what this script draws, and each webp copy reads the lane's bar (41.5 dB) against its master."""
+    bad = []
+    disk = Image.open(os.path.join('assets', 'pitch', 'bg-pitch-1500.png')).convert('RGB')
+    if psnr(master, disk) < 60:
+        bad.append('assets/pitch/bg-pitch-1500.png is not what the script draws: rerun python3 tools/assets/pitch-backdrop.py')
+    lows = []
+    for n in (400, 720):
+        png = Image.open(os.path.join('assets', 'pitch', f'bg-pitch-{n}.png'))
+        webp = Image.open(os.path.join('assets', f'bg-pitch-{n}.webp'))
+        v = psnr(png, webp)
+        lows.append(v)
+        if v < 41.5:
+            bad.append(f'bg-pitch-{n}.webp reads {v:.1f} dB against its master, under 41.5')
+    for b in bad:
+        print(b)
+    print('RESULT pitch: 2 copies, lowest %.1f dB, masters %s' % (min(lows), 'match' if not bad else 'DIFFER'))
+    return 1 if bad else 0
 
-# light from above and a top-down orthographic camera that frames the whole pitch
-bpy.ops.object.light_add(type='AREA', location=(0.0, 0.0, 30.0))
-soft = bpy.context.active_object
-soft.data.energy = 2400
-soft.data.size = 60
-soft.data.color = (1.0, 0.97, 0.88)
-bpy.ops.object.camera_add(location=(0.0, 0.0, 30.0), rotation=(0.0, 0.0, 0.0))
-cam = bpy.context.active_object
-cam.data.type = 'ORTHO'
-cam.data.ortho_scale = WORLD_W
-scene.camera = cam
 
-scene.render.filepath = OUT
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
-bpy.ops.render.render(write_still=True)
-print('wrote', OUT)
+def runpy_webp():
+    import runpy
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pitch-backdrop-webp.py'), run_name='__main__')
+
+
+if __name__ == '__main__':
+    sys.exit(main() or 0)

@@ -5,6 +5,7 @@ import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
+import { drawSphere } from '../ball-sprite.js';
 
 const W = 360;
 const H = 540;
@@ -236,6 +237,7 @@ export function mount(root) {
       // a lit-sphere look (art lane): a soft highlight up and to the left, and a shaded lower edge
       const bx = b.body.position.x;
       const by = b.body.position.y;
+      if (drawSphere(g, 'assets/balls/chrome.webp', bx, by, BALL_R)) continue; // the rendered sphere's light over the ball's color (js/ball-sprite.js); the gradient below is the fallback
       const sheen = g.createRadialGradient(bx - BALL_R * 0.35, by - BALL_R * 0.4, 0.4, bx, by, BALL_R);
       sheen.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
       sheen.addColorStop(0.4, 'rgba(255, 255, 255, 0.14)');

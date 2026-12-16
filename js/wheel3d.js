@@ -1,4 +1,5 @@
-// A real 3D roulette wheel (Three.js): wooden bowl, gold frets, raised hub, and a ball that spirals in and bounces into the pocket.
+// A real 3D roulette wheel (Three.js): a lacquered walnut bowl (the grain is a Blender render, assets/roulette/bowl.webp), gold frets, brass deflectors,
+// a brass turret over a walnut cone, and a ball that spirals in and bounces into the pocket.
 import { createStageRenderer, makeEnvironment, fitToContainer, easeOutCubic, mod, trackOnScreen } from './three-kit.js';
 import { reducedMotion } from './ui.js';
 import { sfx } from './audio.js';
@@ -26,8 +27,8 @@ function wheelTexture(THREE, renderer, order, reds) {
   cv.width = cv.height = S;
   const g = cv.getContext('2d');
   const bg = g.createRadialGradient(c, c, 0, c, c, c);
-  bg.addColorStop(0, '#2d1b5a');
-  bg.addColorStop(1, '#120a2e');
+  bg.addColorStop(0, '#4a2610');
+  bg.addColorStop(1, '#1a0c05');
   g.fillStyle = bg;
   g.fillRect(0, 0, S, S);
   order.forEach((n, i) => {
@@ -43,6 +44,15 @@ function wheelTexture(THREE, renderer, order, reds) {
     pg.addColorStop(1, col[0]);
     g.fillStyle = pg;
     g.fill();
+    // the pocket is cut into the wheel: a soft shadow falls inside it from each divider and from the outer lip
+    g.save();
+    g.clip();
+    g.strokeStyle = 'rgba(0,0,0,0.9)';
+    g.shadowColor = 'rgba(0,0,0,0.75)';
+    g.shadowBlur = 18;
+    g.lineWidth = 12;
+    g.stroke();
+    g.restore();
     g.strokeStyle = '#e9b92f';
     g.lineWidth = 3;
     g.stroke();
@@ -51,6 +61,9 @@ function wheelTexture(THREE, renderer, order, reds) {
     g.rotate(i * STEP);
     g.translate(0, -420);
     g.fillStyle = '#fff';
+    g.shadowColor = 'rgba(0,0,0,0.65)';
+    g.shadowBlur = 7;
+    g.shadowOffsetY = 3;
     g.font = 'bold 56px system-ui, Arial, sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
@@ -76,19 +89,41 @@ function wheelTexture(THREE, renderer, order, reds) {
 export async function createWheel3D(container, { order, reds }) {
   const { THREE, renderer } = await createStageRenderer(container);
   const onScreen = trackOnScreen(container); // skip drawing while the wheel is scrolled out of view (the spin tween still runs, because the game awaits it)
+  let disposed = false;
   const scene = new THREE.Scene();
   scene.environment = makeEnvironment(THREE, renderer);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
   scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-  const key = new THREE.DirectionalLight(0xffeccc, 2.8);
+  const key = new THREE.DirectionalLight(0xffeccc, 2.3);
   key.position.set(4, 9, 5);
   scene.add(key);
-  const warm = new THREE.PointLight(0xffd9a0, 70, 30, 2);
-  warm.position.set(0, 4.2, 1);
+  const warm = new THREE.PointLight(0xffd9a0, 38, 30, 2);
+  warm.position.set(0, 4.6, -0.6);
   scene.add(warm);
 
   const gold = new THREE.MeshStandardMaterial({ color: 0xf2b830, metalness: 1, roughness: 0.25, envMapIntensity: 1.5 });
-  const wood = new THREE.MeshStandardMaterial({ color: 0x6a3a18, roughness: 0.38, metalness: 0.2, envMapIntensity: 1, side: THREE.DoubleSide });
+  // the bowl is walnut under a clear coat. The grain loads after the first frame; until then the plain brown shows. It is mirrored at both ends
+  // (twice around), so the turned bowl has no seam.
+  const wood = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0, clearcoat: 0.65, clearcoatRoughness: 0.12, envMapIntensity: 0.8, side: THREE.DoubleSide });
+  wood.color.set(0x8a5a36);
+  let grain = null;
+  new THREE.TextureLoader().load(new URL('../assets/roulette/bowl.webp', import.meta.url).href, (t) => {
+    if (disposed) return t.dispose();
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = THREE.MirroredRepeatWrapping;
+    t.wrapT = THREE.MirroredRepeatWrapping;
+    t.repeat.set(2, 1);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    grain = t;
+    wood.map = t;
+    wood.color.set(0xffffff);
+    wood.needsUpdate = true;
+    for (const m of grainUsers) {
+      m.map = t;
+      m.needsUpdate = true;
+    }
+  });
+  const grainUsers = []; // other parts that take the same grain once it has loaded
 
   // bowl (a lathe of the outer profile) + gold rim
   const bowlPts = [[3.12, 0], [3.4, 0.07], [3.8, 0.3], [4.05, 0.52], [4.22, 0.6], [4.36, 0.5], [4.42, 0.25], [4.44, -0.45], [0.01, -0.45]].map(([x, y]) => new THREE.Vector2(x, y));
@@ -97,6 +132,17 @@ export async function createWheel3D(container, { order, reds }) {
   rim.rotation.x = Math.PI / 2;
   rim.position.y = 0.62;
   scene.add(rim);
+  // eight brass deflectors stand on the sloped track: the ball clips them on its way in, as on a real wheel
+  const pegGeo = new THREE.OctahedronGeometry(0.11, 0).scale(0.8, 1.7, 0.8);
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+    const r = 3.72;
+    const peg = new THREE.Mesh(pegGeo, gold);
+    peg.position.set(Math.sin(a) * r, surfaceY(r) + 0.13, -Math.cos(a) * r);
+    peg.rotation.y = -a;
+    peg.rotation.z = 0.5;
+    scene.add(peg);
+  }
 
   // soft contact shadow
   const sc = document.createElement('canvas');
@@ -115,7 +161,7 @@ export async function createWheel3D(container, { order, reds }) {
   const wheel = new THREE.Group();
   scene.add(wheel);
   const tex = wheelTexture(THREE, renderer, order, reds);
-  wheel.add(new THREE.Mesh(new THREE.CircleGeometry(DISC, 96).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.32, metalness: 0.15, envMapIntensity: 0.8 })));
+  wheel.add(new THREE.Mesh(new THREE.CircleGeometry(DISC, 96).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.52, metalness: 0, envMapIntensity: 0.55 })));
   const fretGeo = new THREE.BoxGeometry(0.035, 0.07, 1.2);
   for (let i = 0; i < 37; i++) {
     const a = (i - 0.5) * STEP;
@@ -125,7 +171,20 @@ export async function createWheel3D(container, { order, reds }) {
     wheel.add(f);
   }
   const hubPts = [[0.001, 0.62], [0.14, 0.62], [0.22, 0.5], [0.5, 0.34], [1.1, 0.2], [1.75, 0.09], [1.95, 0]].map(([x, y]) => new THREE.Vector2(x, y));
-  wheel.add(new THREE.Mesh(new THREE.LatheGeometry(hubPts, 64), new THREE.MeshStandardMaterial({ color: 0x2a1a52, metalness: 0.7, roughness: 0.3, envMapIntensity: 1.2 })));
+  const cone = new THREE.MeshPhysicalMaterial({ color: 0x8a5a36, roughness: 0.5, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.35, envMapIntensity: 0.45 });
+  grainUsers.push(cone);
+  if (grain) {
+    cone.map = grain;
+    cone.color.set(0xffffff);
+  }
+  wheel.add(new THREE.Mesh(new THREE.LatheGeometry(hubPts, 64), cone));
+  // two brass steps where the cone meets the pockets and the turret
+  for (const [r, y, w] of [[1.78, 0.1, 0.07], [0.62, 0.3, 0.05]]) {
+    const step = new THREE.Mesh(new THREE.TorusGeometry(r, w, 10, 72), gold);
+    step.rotation.x = Math.PI / 2;
+    step.position.y = y;
+    wheel.add(step);
+  }
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.05, 10, 96), gold);
   ring.rotation.x = Math.PI / 2;
   ring.position.y = 0.04;
@@ -145,8 +204,32 @@ export async function createWheel3D(container, { order, reds }) {
   }
 
   // the ball
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.1, 28, 18), new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.35, roughness: 0.12, envMapIntensity: 1.8 }));
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.1, 28, 18), new THREE.MeshPhysicalMaterial({ color: 0xfaf6ec, metalness: 0, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6 }));
   scene.add(ball);
+  // the ball's soft contact shadow, and a short light streak behind it while it is fast (the streak is off with reduced motion)
+  const ballShadow = new THREE.Mesh(new THREE.CircleGeometry(0.15, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false }));
+  scene.add(ballShadow);
+  const TRAIL = 6;
+  const trail = [];
+  for (let i = 0; i < TRAIL; i++) {
+    const g = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfff4dc, transparent: true, opacity: 0.34 * (1 - i / TRAIL), depthWrite: false }));
+    g.scale.setScalar(1 - i * 0.1);
+    g.visible = false;
+    scene.add(g);
+    trail.push(g);
+  }
+  const wp = new THREE.Vector3();
+  const hideTrail = () => trail.forEach((g) => (g.visible = false));
+  // the streak lies on the ball's orbit, behind it: its length is the angle the ball covers in about 55 ms, so it looks the same at any frame rate
+  const setTrail = (r, y, rate) => {
+    const step = Math.min(0.2, (rate * 55) / TRAIL);
+    for (let i = 0; i < TRAIL; i++) {
+      const g = trail[i];
+      g.visible = step > 0.015;
+      const a = ballAngle + (i + 1) * step;
+      g.position.set(Math.sin(a) * r, y, -Math.cos(a) * r);
+    }
+  };
   let ballAngle = -0.9;
   const placeBall = (r, y) => ball.position.set(Math.sin(ballAngle) * r, y, -Math.cos(ballAngle) * r);
   placeBall(POCKET_R, 0.13);
@@ -192,7 +275,10 @@ export async function createWheel3D(container, { order, reds }) {
       if (p < 1) {
         scene.attach(ball);
         placeBall(r, y);
+        if (reducedMotion()) hideTrail();
+        else setTrail(r, y, (Math.abs(tween.b1 - tween.b0) * 2.2 * Math.pow(1 - p, 1.2)) / tween.dur);
       } else {
+        hideTrail();
         ballAngle = tween.b1;
         scene.attach(ball);
         placeBall(POCKET_R, 0.13);
@@ -204,7 +290,16 @@ export async function createWheel3D(container, { order, reds }) {
     } else if (!reducedMotion()) {
       wheel.rotation.y -= 0.0022;
     }
-    if (onScreen.on) renderer.render(scene, camera);
+    if (onScreen.on) {
+      scene.updateMatrixWorld();
+      ball.getWorldPosition(wp);
+      const floor = surfaceY(Math.hypot(wp.x, wp.z));
+      const lift = Math.max(0, wp.y - floor - 0.1);
+      ballShadow.position.set(wp.x, floor + 0.012, wp.z);
+      ballShadow.scale.setScalar(1 + lift * 0.8);
+      ballShadow.material.opacity = 0.42 / (1 + lift * 5);
+      renderer.render(scene, camera);
+    }
   };
   raf = requestAnimationFrame(loop);
 
@@ -224,6 +319,7 @@ export async function createWheel3D(container, { order, reds }) {
       });
     },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(raf);
       onScreen.stop();
       stopFit();

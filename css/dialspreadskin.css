@@ -1,0 +1,19 @@
+/* Dial Spread and Dial Spread Boost: the rendered dials and keys (art lane, 2026-12-15, queue item 16). The dials were flat gradient boxes (and a dashed outline before the
+   first spin) and the ten keys flat translucent rectangles. Now each dial is a brass-bezeled window (assets/dialspread/dials.webp: an empty dark one, a rolling violet blur,
+   a settled ivory face) and each key a brass-rimmed cap (keys.webp: ebony, amber for the span between the lowest and highest dial, lit gold for a digit that came up).
+   Loaded on demand by js/card-skin.js when a .ds-dials is on the page. Only the picture, border and shadow change, never the size: the digits stay the game's own text on
+   top, with a color that reads on the picture, and the state comes from the classes the game sets (empty, rolling, span, lit), so js/games/dialspread.js is untouched. The game's own corner radii (14 px on a dial, 6 px on a key) are kept: they match the pictures' corners, and the lit key's glow follows them. */
+html body .ds-dials .ds-dial {
+  border: 0;
+  background: url('../assets/dialspread/dials.webp') 100% 0 / 300% 100% no-repeat !important;
+  box-shadow: none !important;
+}
+html body .ds-dials .ds-dial.empty { background-position: 0% 0 !important; }
+html body .ds-dials .ds-dial.rolling { background-position: 50% 0 !important; }
+html body .ds-scale .ds-cell {
+  border-color: transparent;
+  background: url('../assets/dialspread/keys.webp') 0% 0 / 300% 100% no-repeat !important;
+  color: #e3dbf8;
+}
+html body .ds-scale .ds-cell.span { background-position: 50% 0 !important; color: #fff3d0; }
+html body .ds-scale .ds-cell.lit { background-position: 100% 0 !important; color: #1b1230; box-shadow: 0 0 10px rgba(255, 220, 120, 0.8); }

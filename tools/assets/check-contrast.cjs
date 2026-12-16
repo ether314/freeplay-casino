@@ -7,6 +7,8 @@
 // An element FAILS if its 10th-percentile ratio (the worst tenth of the pixels behind it) is under 4.5, or under 3.0 for large text (at least 24 px, or 18.66 px and bold). The 10th percentile
 // is used rather than the minimum so one stray bright speck does not condemn a line, but a text that is unreadable over a tenth of its width does.
 //
+// Since 2026-12-14 it waits for the page's layout to hold still first, skips text a scrolling box hides or that moved, and measures a failure
+// again on up to three fresh screenshots, then on a screenshot of its own pixels (a tall page is drawn in strips, and a busy machine can screenshot it with strips still blank).
 // The ambient floating-dust canvas is hidden while measuring, because a speck passing under a letter at that instant is not a stable property of the page.
 // Text inside a rotated element is skipped and counted (its axis-aligned box takes in background it is not on, which gave false failures on the tilted dice of the Chuck-a-luck tile).
 // Disabled controls are skipped: WCAG 1.4.3 exempts inactive user-interface components.
@@ -41,6 +43,8 @@ const server = http.createServer((req, res) => {
 // runs in the page: the text elements worth measuring
 function collect() {
   const out = [];
+  window.__ccEls = [];
+  out.clipped = 0; // text cut off or scrolled out of sight by a box it sits in
   out.rotated = 0; // text inside a rotated element: its axis-aligned box includes background the text is not on, so it cannot be measured this way
   const vw = innerWidth, vh = innerHeight;
   for (const el of document.querySelectorAll('body *')) {
@@ -78,9 +82,21 @@ function collect() {
       if (t && t !== 'none') { const m = t.match(/matrix\(([^)]+)\)/); if (m) { const v = m[1].split(',').map(Number); if (Math.abs(v[1]) > 0.01 || Math.abs(v[2]) > 0.01) { rot = true; break; } } else { rot = true; break; } }
     }
     if (rot) { out.rotated++; continue; }
-    out.push({ text: own.slice(0, 40), rgb: [+m[1], +m[2], +m[3]], alpha, size: parseFloat(cs.fontSize), bold: parseInt(cs.fontWeight, 10) >= 700, rect: [Math.max(0, L), Math.max(0, T), Math.min(vw, R), Math.min(vh, B)], cls: (typeof el.className === 'string' ? el.className : '').split(/\s+/)[0] || el.tagName.toLowerCase() });
+    // text scrolled or clipped out of sight by a box it sits in (a shelf's cards past its right edge, a banner's waiting slides) is not painted:
+    // the pixels in its box are another element's. It is skipped and counted (the lobby's shelves scroll sideways since 2026-12-13).
+    let cut = false;
+    for (let o = el.parentElement; o && o !== document.body; o = o.parentElement) {
+      const c = getComputedStyle(o);
+      if (c.overflowX === 'visible' && c.overflowY === 'visible') continue;
+      const b = o.getBoundingClientRect();
+      if ((c.overflowX !== 'visible' && (L < b.left - 0.5 || R > b.right + 0.5)) || (c.overflowY !== 'visible' && (T < b.top - 0.5 || B > b.bottom + 0.5))) { cut = true; break; }
+    }
+    if (cut) { out.clipped++; continue; }
+    const eb = el.getBoundingClientRect();
+    (window.__ccEls = window.__ccEls || []).push(el);
+    out.push({ at: [eb.left, eb.top], text: own.slice(0, 40), rgb: [+m[1], +m[2], +m[3]], alpha, size: parseFloat(cs.fontSize), bold: parseInt(cs.fontWeight, 10) >= 700, rect: [Math.max(0, L), Math.max(0, T), Math.min(vw, R), Math.min(vh, B)], cls: (typeof el.className === 'string' ? el.className : '').split(/\s+/)[0] || el.tagName.toLowerCase() });
   }
-  return { items: out, rotated: out.rotated };
+  return { items: out, rotated: out.rotated, clipped: out.clipped };
 }
 
 // runs in the page: contrast of each element against the text-free screenshot (base64 PNG)
@@ -132,16 +148,56 @@ server.listen(0, '127.0.0.1', async () => {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
     await page.goto(base + '#/' + id, { waitUntil: 'load' });
     await page.waitForTimeout(1800);
+    // The lobby lays itself out over a few seconds (shelves, the banner, 441 tiles' art), longer on a busy machine: a box read before it settles
+    // is somewhere else by the screenshot, and the pixels behind it are another element's (2026-12-14: 102 to 240 lobby texts read about 1.02
+    // that way, more the busier the machine). So wait until the page's height and a sample of boxes hold still for two looks in a row.
+    let last = '';
+    let still = 0;
+    for (let i = 0; i < 40 && still < 2; i++) {
+      const sig = await page.evaluate(() => { const els = document.querySelectorAll('main a, main h2, main button'); let t = document.documentElement.scrollHeight + ':' + els.length; for (let k = 0; k < els.length; k += 9) { const r = els[k].getBoundingClientRect(); t += '|' + Math.round(r.left) + ',' + Math.round(r.top); } return t; });
+      still = sig === last ? still + 1 : 0;
+      last = sig;
+      await page.waitForTimeout(400);
+    }
     const collected = await page.evaluate(collect);
-    const items = collected.items;
+    let items = collected.items;
     // the ambient layer is a canvas of floating gold dust at random positions: a speck behind a letter at the instant of the screenshot is not a property of the page (it moved a Star Pair Boost chip from 7:1 to 3.95:1 on one run), so it is hidden while measuring
     await page.addStyleTag({ content: '.ambient { display: none !important; } * { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; caret-color: transparent !important; } svg text { fill: transparent !important; stroke: none !important; }' });
     await page.waitForTimeout(250);
     const png = (await page.screenshot()).toString('base64');
-    const res = await page.evaluate(measure, { png, items });
-    const bad = res.filter((r) => r.p10 < r.need);
+    // anything that moved between its box being read and the screenshot is not measured, and is counted
+    const now = await page.evaluate(() => (window.__ccEls || []).map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top]; }));
+    const before = items.length;
+    items = items.filter((it, i) => now[i] && Math.abs(now[i][0] - it.at[0]) < 1 && Math.abs(now[i][1] - it.at[1]) < 1);
+    collected.moved = before - items.length;
+    const res = (await page.evaluate(measure, { png, items })).map((r, i) => ({ ...r, i }));
+    let bad = res.filter((r) => r.p10 < r.need);
+    // A failure is measured again, up to three times, on a fresh screenshot: a tall page's layers (each lobby tile's frame is one) are
+    // drawn a strip at a time, and on a busy machine the screenshot can be taken with some strips still blank, so the pixels behind a
+    // badge read as the page's cream (2026-12-14: whole rows of the lobby's tiles, 90 to 240 texts a run). What fails every time is real.
+    for (let k = 0; k < 3 && bad.length; k++) {
+      await page.waitForTimeout(1500);
+      const png2 = (await page.screenshot()).toString('base64');
+      const res2 = await page.evaluate(measure, { png: png2, items: bad.map((r) => items[r.i]) });
+      bad = res2.map((r, j) => ({ ...r, i: bad[j].i })).filter((r) => r.p10 < r.need);
+    }
+    // What still fails is measured once more on a screenshot of its own few pixels, which is drawn whole: one blank strip outlived three
+    // tall screenshots while a smoke test ran beside this check (an ink "A" on a gold disc, 9:1, read 2.06 on one of its four tiles).
+    if (bad.length && bad.length <= 60) {
+      const kept = [];
+      for (const r of bad) {
+        const it = items[r.i];
+        const [x0, y0, x1, y1] = it.rect.map(Math.round);
+        const w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0);
+        if (x0 < 0 || y0 < 0) { kept.push(r); continue; }
+        const png3 = (await page.screenshot({ clip: { x: x0, y: y0, width: w, height: h } })).toString('base64');
+        const [r3] = await page.evaluate(measure, { png: png3, items: [{ ...it, rect: [0, 0, w, h] }] });
+        if (r3.p10 < r3.need) kept.push({ ...r3, i: r.i });
+      }
+      bad = kept;
+    }
     failing += bad.length;
-    all[id] = { measured: res.length, rotatedSkipped: collected.rotated, failures: bad };
+    all[id] = { measured: res.length, rotatedSkipped: collected.rotated, clippedSkipped: collected.clipped, movedSkipped: collected.moved, failures: bad };
     await page.close();
   }
   await browser.close();
@@ -149,7 +205,7 @@ server.listen(0, '127.0.0.1', async () => {
   if (asJson) { console.log(JSON.stringify(all, null, 1)); }
   else {
     for (const [id, r] of Object.entries(all)) {
-      console.log(`${(id || '(lobby)').padEnd(12)} ${String(r.measured).padStart(3)} text elements, ${r.failures.length} under the threshold${r.rotatedSkipped ? `, ${r.rotatedSkipped} in rotated elements not measured` : ''}`);
+      console.log(`${(id || '(lobby)').padEnd(12)} ${String(r.measured).padStart(3)} text elements, ${r.failures.length} under the threshold${r.rotatedSkipped ? `, ${r.rotatedSkipped} in rotated elements not measured` : ''}${r.clippedSkipped ? `, ${r.clippedSkipped} scrolled or clipped out of sight not measured` : ''}${r.movedSkipped ? `, ${r.movedSkipped} that moved before the screenshot not measured` : ''}`);
       for (const f of r.failures.sort((a, b) => a.p10 - b.p10).slice(0, 8)) console.log(`    ${String(f.p10).padStart(5)} (needs ${f.need}${f.large ? ', large' : ''}, ${f.size}px)  ${f.cls}: "${f.text}"`);
     }
     console.log(failing ? `${failing} text element(s) under the contrast threshold` : 'all measured text meets the contrast threshold');

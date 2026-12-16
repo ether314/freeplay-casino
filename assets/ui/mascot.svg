@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230" role="img" aria-label="Sunny, the Freeplay coin">
+  <defs>
+    <radialGradient id="g" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#fff6b8"/><stop offset=".45" stop-color="#ffd23d"/><stop offset="1" stop-color="#f59a00"/></radialGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cff"/><stop offset="1" stop-color="#5b2be0"/></linearGradient>
+  </defs>
+  <ellipse cx="110" cy="218" rx="58" ry="8" fill="#2a1650" opacity=".12"/>
+  <!-- legs and shoes -->
+  <path d="M88 176v26M132 176v26" stroke="#e08a00" stroke-width="10" stroke-linecap="round"/>
+  <path d="M68 210c0-9 9-13 20-13s14 5 14 13z" fill="url(#s)"/><path d="M118 210c0-8 3-13 14-13s20 4 20 13z" fill="url(#s)"/>
+  <!-- left arm on the hip, right arm waving -->
+  <path d="M36 120c-14 6-18 22-8 32" fill="none" stroke="#e08a00" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="30" cy="154" r="11" fill="#fff" stroke="#d9cfee" stroke-width="2"/>
+  <path d="M182 96c16-8 22-26 16-44" fill="none" stroke="#e08a00" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="197" cy="46" r="12" fill="#fff" stroke="#d9cfee" stroke-width="2"/>
+  <path d="M190 34l-3-9M198 32v-10M206 35l4-8" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M190 34l-3-9M198 32v-10M206 35l4-8" stroke="#d9cfee" stroke-width="1.5" stroke-linecap="round" opacity=".0"/>
+  <!-- the coin -->
+  <circle cx="110" cy="108" r="80" fill="#c97700"/>
+  <circle cx="110" cy="104" r="78" fill="url(#g)"/>
+  <circle cx="110" cy="104" r="63" fill="none" stroke="#fff3a8" stroke-width="5" opacity=".75"/>
+  <path d="M52 78a62 62 0 0 1 44-34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+  <!-- face -->
+  <ellipse cx="86" cy="96" rx="10" ry="13" fill="#2a1650"/><ellipse cx="134" cy="96" rx="10" ry="13" fill="#2a1650"/>
+  <circle cx="89.500" cy="90.500" r="4" fill="#fff"/><circle cx="137.500" cy="90.500" r="4" fill="#fff"/>
+  <path d="M84 122q26 30 52 0z" fill="#7a1d3a"/><path d="M96 134q14 10 28 0q-14-8-28 0z" fill="#ff7aa8"/>
+  <path d="M84 122q26 30 52 0" fill="none" stroke="#2a1650" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="118" r="10" fill="#ff7aa8" opacity=".55"/><circle cx="156" cy="118" r="10" fill="#ff7aa8" opacity=".55"/>
+  <!-- sparkles -->
+  <path d="M30 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ff5fa2"/>
+  <path d="M168 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#7c4dff"/>
+  <path d="M14 96l2.500 6 6 2.500-6 2.500-2.500 6-2.500-6-6-2.500 6-2.500z" fill="#22b8ee"/>
+</svg>

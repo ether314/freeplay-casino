@@ -34,7 +34,8 @@ server.listen(0, '127.0.0.1', async () => {
     await page.getByRole('button', { name: 'Start', exact: true }).first().click();
     // the marker rises and falls up the gauge; let it climb for a moment, then tap the gauge to stop it
     await page.waitForTimeout(900);
-    const gauge = page.locator('canvas, .gs-screen, .gs-canvas').first();
+    // .hs-gauge since High Striker became DOM; the old canvas selectors stay for the older build (a bare `canvas` first would find a hidden backdrop canvas, with no box)
+    const gauge = (await page.locator('.hs-gauge').count()) ? page.locator('.hs-gauge').first() : page.locator('canvas, .gs-screen, .gs-canvas').first();
     const box = await gauge.boundingBox();
     if (!box) throw new Error('no gauge on the page');
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
@@ -50,7 +51,7 @@ server.listen(0, '127.0.0.1', async () => {
     console.log(`score: ${score}; swing: ${swing}`);
     if (!score && !swing) throw new Error('no score or swing count on the page');
     await page.evaluate(() => {
-      const g = document.querySelector('.gs-screen') || document.querySelector('canvas');
+      const g = document.querySelector('.hs-gauge') || document.querySelector('.gs-screen') || document.querySelector('canvas');
       if (g) g.scrollIntoView({ block: 'center' });
     });
     await page.waitForTimeout(250);

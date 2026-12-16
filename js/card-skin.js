@@ -1,0 +1,180 @@
+// Every card game's cards wear Blackjack's faces and back (art lane, 2026-12-14, the owner's goal: "apply the visual improvements for blackjack
+// to all table games and all card games").
+//
+// The card games draw their cards in the page: a div with a rank and a suit as text (`.hl-card`, `.tcp-card`, `.dt-card`, `.bac-card`, and
+// Blackjack's flat felt `.card .face`). This file watches the page, and when one of them appears it reads the rank and the suit from the
+// text, draws that card with the rendered table's own drawing (js/card-art.js: the court figures, the pips, the jumbo indices) and sets the
+// picture as the card's background (css/cardskin.css). The text stays in the page, invisible, for screen readers, the playtests and any game
+// that reads it back. A card that is face down takes the rendered back.
+//
+// Nothing in the games changes: a new game with one of these card classes is skinned without being listed anywhere. The drawing code and
+// the stylesheet load when the first card appears, so a page with no cards pays for this file only (about 1 KB).
+//
+// The same watch loads css/feltskin.css (the woven felt and the padded rail) when a `.felt` or a `.hl-row` appears, css/slotskin.css (each small
+// slot's own world: a rendered scene, a frame, plates) when one of the small slots' reel boxes appears, css/slotwin.css (each slot's win screen)
+// on any slot page, js/dice-skin.js (the rendered dice) when a die is drawn, js/win-cells.js (the winning cells of the small slots pulse) and js/sym-skin.js (each world's own symbols) when their reels appear.
+import { needStyle } from './style-on-demand.js';
+
+// [the card, its rank text, its suit text]: the part of a card that carries the picture, and where its two texts are
+const FACES = [
+  ['.hl-card:not(.ghost)', '.hl-r', '.hl-s'],
+  ['.tcp-card:not(.ghost):not(.back)', '.tcp-r', '.tcp-s'],
+  ['.dt-card:not(.ghost)', '.dt-r', '.dt-s'],
+  ['.bac-card', '.bac-r', '.bac-s'],
+  ['.card > .card-inner > .face', '.rk', '.st'],
+];
+// a card whose whole text is a rank and a suit ("K♥"): the pick games' cards and Let It Ride's
+const WHOLE = ['.lr-card', '.pr-card[style*="width:76px"]'];
+const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
+
+// the stages the games draw on, each with the sheet that dresses it: the table felt and the card rows (css/feltskin.css), Roulette's walnut stage (css/roulettestage.css), Keno's lottery balls (css/kenoballs.css), Lucky Wheel's stage (css/wheelstage.css), and the small slots'
+// reel boxes (css/slotskin.css), and every slot page's win screen (css/slotwin.css). A sheet loads once, when the first of its stages appears.
+// Dice are dressed by a script of their own (js/dice-skin.js), started once when the first die is drawn.
+const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top, .st-die, .sa-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die';
+let diceStarted = false;
+const COIN_SEL = '.coin3d, .cp-coin, .ft-coin';
+let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
+const WIN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels'; // the small slots whose winning cells are marked (js/win-cells.js)
+let winStarted = false;
+const SYM_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board'; // the small slots' reels, whose symbols are modeled per world (js/sym-skin.js)
+let symStarted = false;
+const STAGES = [
+  ['.felt, .hl-row', 'css/feltskin.css'],
+  ['.rl-top', 'css/roulettestage.css'],
+  ['.kn-board', 'css/kenoballs.css'],
+  ['.wheel-game', 'css/wheelstage.css'],
+  ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
+  ['.coin3d, .cp-coin, .ft-coin', 'css/coinskin.css'], // the in-game coins: rendered faces (css/coinskin.css)
+  ['.wk-steps, .ew-track, .tb-balls', 'css/walkskin.css'], // the thin strips of Random Walk, Edge Walk and Two From the Bag: rendered slabs and balls (css/walkskin.css)
+  ['.mn-grid', 'css/minesskin.css'], // the tiles of Mines and Mines Boost: rendered gold-framed tiles, a cut emerald, a lit bomb and a fireball (css/minesskin.css)
+  ['.cot-cols', 'css/cointowersskin.css'], // the coins of Coin Towers and Coin Towers Boost: a rendered brushed-gold coin (css/cointowersskin.css)
+  ['.ds-dials', 'css/dialspreadskin.css'], // the dials and keys of Dial Spread and Dial Spread Boost: brass-bezeled dials and capped keys (css/dialspreadskin.css)
+  ['.gd-grid', 'css/gemdigskin.css'], // Gem Dig's field: earth tiles, dug pits and a rendered diamond (css/gemdigskin.css)
+  ['.gp-grid', 'css/gempairsskin.css'], // Gem Pairs' cards: a gold frame round violet enamel on the back, ivory with a gold-ringed dish on the front, a glowing dish when matched (css/gempairsskin.css, assets/gempairs/plates.webp; art lane, queue item 24)
+  ['.ge-grid', 'css/gemechoskin.css'], // Gem Echo's pads: a faceted gem in a gold bezel, dark and lit (css/gemechoskin.css, assets/gemecho/plates.webp; art lane, queue item 25)
+  ['.lp-row', 'css/lockpickskin.css'], // Lockpick's three dials: a brass bezel round a satin-ebony drum, a knurled flange and an up-and-down cue (css/lockpickskin.css, assets/lockpick/dials.webp; art lane, queue item 26)
+  ['.wg-grid', 'css/whackskin.css'], // Whack-a-Gem's holes: a rocky pit with a front lip the gem, crown or bomb rises from behind, and a rendered bomb (css/whackskin.css, assets/whack/; art lane, queue item 27)
+  ['.hs-gauge', 'css/strikeskin.css'], // High Striker's gauge and marker: a glass tube in a brass frame with ticks, and a brass roller with a pink gem (css/strikeskin.css, assets/strike/; art lane, queue item 28)
+  ['.gc-field', 'css/catchskin.css'], // Gem Catch's basket: a gold-rimmed wicker bowl (css/catchskin.css, assets/catch/basket.webp; art lane, queue item 29)
+  ['.st-board', 'css/stackskin.css'], // Stack Tower's slabs: enamel slabs with a brass inlay, three colors by position, stretched as a border-image; tools/assets/stack-slab.py
+  ['.pen-goal', 'css/penaltyskin.css'], // the Penalty Shootout goal and keeper: rendered net, frame and keeper (css/penaltyskin.css)
+  ['.game:is(.slots, .slotsboost, .gem3d, .gem3dboost, .gemhd, .gemhdboost, .girls, .girlsboost, .vaultrush, .vaultboost, .triple, .tripleboost, .nudge, .nudgeboost, .wildtriple, .wildtripleboost, .bellbonus, .bellbonusboost, .stardouble, .stardoubleboost, .tworeel, .tworeelboost, .lucky5, .lucky5boost, .cherryscatter, .cherryscatterboost, .clusterpop, .clusterpopboost)', 'css/slotwin.css'],
+];
+const stagesLoaded = new Set();
+
+const FACE_SEL = FACES.map((f) => f[0]).concat(WHOLE).join(',');
+const BACK_SEL = BACKS.join(',');
+const ANY_SEL = FACE_SEL + ',' + BACK_SEL;
+const RANK = /^(10|[2-9AJQK])$/;
+const SUIT = /^[♠♥♦♣]/;
+
+let art = null; // the loaded drawing code
+const pictures = new Map(); // 'K♥' or 'back', at a size -> a promise of an object URL
+const SMALL = 220; // a card drawn narrower than this many device pixels takes the half-size picture
+
+function load() {
+  if (!art) art = Promise.all([import('./card-art.js'), needStyle('css/cardskin.css')]).then(([m]) => m);
+  return art;
+}
+
+/** A picture's object URL: drawn once, at full size or half, and kept. */
+function picture(key, small) {
+  const id = key + (small ? '@s' : '');
+  if (!pictures.has(id)) {
+    pictures.set(id, load().then((m) => new Promise((resolve) => {
+      let c = key === 'back' ? m.cardBackCanvas() : m.cardFaceCanvas(key.slice(0, -1), key.slice(-1));
+      if (small) {
+        const half = document.createElement('canvas');
+        half.width = c.width / 2;
+        half.height = c.height / 2;
+        const g = half.getContext('2d');
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(c, 0, 0, half.width, half.height);
+        c = half;
+      }
+      c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), 'image/webp', 0.92);
+    })));
+  }
+  return pictures.get(id);
+}
+
+const smallAt = (el) => el.getBoundingClientRect().width * (window.devicePixelRatio || 1) < SMALL;
+
+function dress(el, key, back) {
+  if (!key || el.dataset.cs === key) return;
+  el.dataset.cs = key;
+  picture(key, smallAt(el)).then((url) => {
+    if (!url || el.dataset.cs !== key) return;
+    el.style.setProperty(back ? '--cs-back' : '--cs-face', `url(${url})`);
+    el.classList.add(back ? 'cs-back' : 'cs-on');
+  });
+}
+
+function keyOf(rank, suit) {
+  const r = (rank || '').trim().toUpperCase() === 'T' ? '10' : (rank || '').trim().toUpperCase();
+  const s = (suit || '').trim();
+  return RANK.test(r) && SUIT.test(s) ? r + s[0] : null;
+}
+
+function scan(root) {
+  if (!root || root.nodeType !== 1) return;
+  for (const [sel, sheet] of STAGES) {
+    if (!stagesLoaded.has(sheet) && (root.matches(sel) || root.querySelector(sel))) { stagesLoaded.add(sheet); needStyle(sheet); }
+  }
+  if (!diceStarted && (root.matches(DICE_SEL) || root.querySelector(DICE_SEL))) {
+    diceStarted = true;
+    import('./dice-skin.js').then((m) => m.startDiceSkin());
+  }
+  if (!coinStarted && (root.matches(COIN_SEL) || root.querySelector(COIN_SEL))) {
+    coinStarted = true;
+    import('./coin-skin.js').then((m) => m.startCoinSkin());
+  }
+  if (!winStarted && (root.matches(WIN_SEL) || root.querySelector(WIN_SEL))) {
+    winStarted = true;
+    import('./win-cells.js').then((m) => m.startWinCells());
+  }
+  if (!symStarted && (root.matches(SYM_SEL) || root.querySelector(SYM_SEL))) {
+    symStarted = true;
+    import('./sym-skin.js').then((m) => m.startSymSkin());
+  }
+  const here = (sel) => (root.matches(sel) ? [root] : []).concat([...root.querySelectorAll(sel)]);
+  for (const [card, rk, st] of FACES) {
+    for (const el of here(card)) {
+      const r = el.querySelector(rk);
+      const s = el.querySelector(st);
+      if (r && s) dress(el, keyOf(r.textContent, s.textContent), false);
+    }
+  }
+  for (const el of here(WHOLE.join(','))) {
+    const m = (el.textContent || '').trim().match(/^(10|[2-9AJQK])([♠♥♦♣])/);
+    if (m) dress(el, keyOf(m[1], m[2]), false);
+    else if (el.classList.contains('cs-on')) { el.classList.remove('cs-on'); delete el.dataset.cs; } // Let It Ride turns a card back into a dot
+  }
+  for (const el of here(BACK_SEL)) dress(el, 'back', true);
+}
+
+export function startCardSkin() {
+  if (typeof MutationObserver === 'undefined') return;
+  const pending = new Set();
+  let queued = false;
+  const flush = () => {
+    queued = false;
+    const roots = [...pending];
+    pending.clear();
+    for (const r of roots) if (r.isConnected) scan(r);
+  };
+  const queue = (el) => {
+    pending.add(el);
+    if (!queued) { queued = true; requestAnimationFrame(flush); }
+  };
+  new MutationObserver((list) => {
+    for (const m of list) {
+      if (m.type === 'childList') {
+        for (const n of m.addedNodes) if (n.nodeType === 1) queue(n);
+        // a card whose text was replaced (Let It Ride writes "K♥" into a card it already has)
+        if (m.target.nodeType === 1 && m.target.matches(FACE_SEL)) queue(m.target);
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+  queue(document.body);
+}

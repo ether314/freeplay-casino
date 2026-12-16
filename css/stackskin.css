@@ -1,0 +1,20 @@
+/* Stack Tower's slabs, rendered (art lane, 2026-12-15, queue item 30; the picture is made by tools/assets/stack-slab.py and stack-slab-finish.py).
+   The game sets each slab's left, width and bottom itself (the width is whatever overlap is left, down to a sliver) and colors them by position (.st-block:nth-child:
+   gold, pink, cyan). Each picture is one 64 by 52 file (a 24 px end cap, 16 px of the middle, a 24 px end cap at 2x) laid on the slab as a border-image: the 12 px caps keep
+   their round ends, the middle stretches, and a narrow slab scales its caps down instead of growing. The border width stays 0, so the box is the game's box. The falling
+   chips are gold. The game's perfect-drop glow (.st-perfect's box-shadow) is left alone; only the plain drop shadow is set here. */
+html body .st-board :is(.st-block, .st-chip) {
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  background: none;
+  border-image: url('../assets/stack/slab-gold.webp') 0 24 0 24 fill / 0 12px 0 12px stretch;
+}
+html body .st-board .st-block:nth-child(3n + 1) {
+  border-image-source: url('../assets/stack/slab-pink.webp');
+}
+html body .st-board .st-block:nth-child(3n + 2) {
+  border-image-source: url('../assets/stack/slab-cyan.webp');
+}
+html body .st-board :is(.st-block, .st-chip):not(.st-perfect) {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
