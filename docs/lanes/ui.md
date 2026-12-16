@@ -54136,7 +54136,15 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 3. (open) `clip-scan.cjs --width 1280 --height 800`: exit 0 (no clipped labels at the desktop width).
 4. (open) `title-sizes.cjs --widths 1280`: at most two title sizes.
 5. (open) `tap-gap.cjs --width 1280 --height 800`: a measurement; record the count and name any pair on a lobby or cabinet control with its fix.
-- Queue status: set 1847 written; item 1 next.
+- Set 1847 results: (1) DONE: Cherry Scatter's Spin inside 375 px at 667 by 375 by UI-1847-1 (`css/app.css`, appended: the reels zoom 0.76 in the 331 to 400 px tall landscape band). `fold-check` on cherryscatter and cherryscatterboost at 667 by 375: 0 folds; `audit --ids cherryscatter --widths 667 --height 375` and `--widths 568 --height 320`: clean. (2) PARKED, Tried: `focus-contrast --width 1280 --height 800`: 8 of 8,036 rings under 3:1. Gumdrop Falls buy-free-spins (yellow ring on lilac, 2.64 and 2.79:1) and Keno's Add buttons (purple ring on dark grey, 2.13:1). Attempt 1 (UI-1847-2, a cream ring with a dark halo on `button:focus-visible` of those four routes) made it worse (12 rings under 3:1) and was reverted; the Keno purple ring did not change, so the rule does not reach the Add buttons' own focus style. Evidence in `scratchpad/fcl1280-1847.txt`. What would unblock it: find the focus rule that paints the Keno Add button (its ring is `rgb(74,34,200)`) and the Gumdrop buy button, then set the ring colour in that rule. Parked as an item in set 1848. (3) `clip-scan --width 1280 --height 800`: 0 clipped labels. (4) `title-sizes --widths 1280`: 2 sizes (26 px on 422 routes, 30.4 px on 9). (5) `tap-gap --width 1280 --height 800`: 547 pairs on 9 of 451 routes, 268 each on Keno and Keno Boost (the 44 px board grid, tight by design), and 4 Marbles picks, 2 Wheel bet tools, one each on Gem Rush, Slots and Vault. Decision, recorded: the Keno board grid and the Marbles picks are left as designed (a tight grid is the board's shape, and a wider gap changes the board's size at the desktop width); the Wheel bet tools, the 5 to 7 px spacing set 1842 recorded, are unchanged.
+- Set 1847 closed (item 2 parked with evidence).
+
+## Set 1848: the focus rings on Keno and Gumdrop Falls (queue)
+1. (open) Find the focus rule that paints the Keno Add button's ring (`rgb(74,34,200)`, `button "Add ₿1.00"`) with `grep -rn "focus-visible" css/ js/games/keno*.js`, and set its ring colour light enough for 3:1 on the dark chip row. Check: `focus-contrast --width 1280 --height 800 --ids keno,kenoboost --list` prints no LIST line for Add.
+2. (open) The Gumdrop Falls buy-free-spins ring (`rgb(255,243,107)` on the lilac button): darken the button's own background at focus, not the ring, if the ring's colour is set by the game. Check: `focus-contrast --width 1280 --height 800 --ids gumdropfalls,gumdropfallsboost --list` prints no LIST line for the buy button.
+3. (open) `focus-return --width 1280 --height 800`: exit 0 (focus back on the opener after the change).
+- Queue status: set 1848 written; item 1 next.
+
 
 
 

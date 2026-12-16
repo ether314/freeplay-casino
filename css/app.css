@@ -3072,3 +3072,7 @@ body .game:is(.diceduel, .diceduelboost) .ck-pay { color: #3d3358; }
   body .game:is(.cherryscatter, .cherryscatterboost) .ck-pays { margin-top: 6px; margin-bottom: 10px; }
   body .game:is(.cherryscatter, .cherryscatterboost) .bj-panel { margin-top: 10px; }
 }
+
+/* UI-1847-1: Cherry Scatter and its boost in the 331 to 400 px tall landscape band (667 by 375): the reels zoom 0.76 (from 0.84 above) brings the Spin inside 375 px. UI-O1271-1 covers 330 px tall and is unchanged. */
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) { body .game:is(.cherryscatter) > .cs-reels { zoom: 0.76; } }
+
