@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Tried (set 1617, Blackjack at 561 by 844): zoom 0.9 and 0.8 on the blackjack and boost screens in the 480 to 600 px, 800 to 900 px band. The Deal bottom moves only from 947 to 929 px (0.9) and 910 px (0.8), so most of the height is outside the zoomed element: the fold is in the stage's fixed-size parts. Reverted. Unblock: a layout change in the blackjack stage (the table and hand rows, games lane) with a fold check at 561 by 844 and 390 by 844.
 - Tried (set 1615, Marbles' pick squares at desktop bars): 55 CSS px squares (drawn at 44 on the 0.8 stage). At 1024 by 768 and 1280 by 720 the pick row folds the action button by 1 route (Start race); at 1024 by 600 folds 0. Under-44 at 1024 by 768 went 5 to 0. Reverted: fold priority. Unblock: a height change in the marbles track or the pick row (games lane marbles stage) before the squares can grow.
 - Tried (set 1615, Lottery at 844 by 390 and 667 by 375): zoom 0.7 instead of the 0.5 of the landscape band. The squares draw at about 31 px, so the under-44 count stays at 51 on each bar; folds 0, overlaps 0. No gain, reverted. Unblock: a zoom at 0.9 or more, which needs the Lottery panel's height (the draw area and the grid), a layout change in css/lottery.css (games lane) with a fold check.
 - Tried (set 1614, Craps at 844 by 390): zoom 0.85 instead of the 0.75 of the 420 px group rule (app.css, about 55 families at 420 px tall or less). Craps folds 1 (the fold is the cause of the 0.75), overlaps 0, targets under 44 px 4 on the route. Reverted. The zoom group is the fold fix; the 33 px chips, Pick Rank buttons and steppers stay the recorded trade-off at this bar.
@@ -9172,10 +9173,20 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1613 item 5 (header back links at 1024 by 768)
 - The three back links at 35 to 37 px were on marbles (zoom 0.8 in its stage), not a rule miss: the 44 px rule is applied (computed 44 px) and the zoom draws it at 35. A 55 px rule for marbles' back link at 1024 by 600 and up (UI-1613 comment, css/app.css): drawn at 44; folds 0 and overlaps 0 at 1024 by 768, 1280 by 720 and 1024 by 600; marbles' under-44 count 6 to 5 at 1024 by 768. Set 1614 item 2 extended it to Bingo (zoom 0.8, 55 px), Coin Pusher (0.85, 52 px) and Wheel (0.85, 52 px; its stage class is wheel-game): at 1024 by 768 the four back links draw at 44 px, folds 0, overlaps 0 at all three bars. The class name is the trap: `.wheel` matches nothing on the Wheel route.
 
-## Queue for set 1616 (start item 1 next)
-1. Vision: a regression census at the 360 by 800 phone bar (full list): fold-check and tap-size, after sets 1607 to 1615. Check: folds recorded (set 1605 had 2: Lottery parked and Sum to Ten, fixed); any new fold named; under-44 count recorded against 49.
-2. Vision: the tablet bars after sets 1607 to 1615: 768 by 1024 (fold-check and tap-size, full list). Check: folds 0 expected; any new fold or under-44 route named.
-3. Vision: the 561 by 844 bar (full list fold-check and overlap-check). Check: folds 0 and overlaps 0 expected; any new one named with its cause.
+## Set 1616 items 1 to 3 (phone and tablet census, 2026-12-16)
+- Item 1 (360 by 800, 456 routes): folds 1 (Lottery, parked), under 44 px 49 of 5851 (all Lottery squares, decided). No regression from sets 1607 to 1615.
+- Item 2 (768 by 1024, 456 routes): folds 0 of 456 action buttons; under 44 px 0 of 5892 targets.
+- Item 3 (561 by 844, secondary bar): folds 18 (baccarat and boost, bingo, blackjack, coin pusher, diceduel and boost, gembreaker, gemstack, gumdropfalls and boost, keno and boost, marbles, mines and boost, pachinko, wheel). The same 18 routes give the same bottom pixels on the tree before set 1607 (worktree 91c457745^), so these are pre-existing, not a regression. The earlier 561 by 844 clean record covered only the 50-route set. Queued as a fold item for a later set.
+
+## Queue for set 1617 (start item 1 next)
+1. (tried and parked in set 1617, see Blocked) Vision: the 561 by 844 folds, in order of size: Blackjack (Deal 947 px against 844, 103 under), Keno and Boost (Play 933), Baccarat and Boost (892). Take Blackjack first: measure its stage's height at 561 by 844 (fold-check and a probe of the bet panel), then a band rule for 480 to 600 px wide and 800 to 900 px tall. Check: fold-check at 561 by 844, 390 by 844 and 412 by 915 (no new fold); overlap-check at the same bars.
+2. Vision: Keno and Boost at 561 by 844 (Play 933 against 844): the board height is the cause (set 1512 record: the board is 564 px tall at 667 by 375). Test one board height cap in the 480 to 600 px band. Check: fold-check at 561 by 844; overlap-check on keno and kenoboost at 561 by 844 and 390 by 844.
+3. Vision: Baccarat and Boost at 561 by 844 (Deal 892 against 844): the 0.9 zoom of UI-O1363-1 is for 412 by 915; test the same 0.9 zoom for 480 to 600 px wide at 800 to 900 px tall. Check: fold-check at 561 by 844 and 412 by 915; tap-size on baccarat at 561 by 844 (under-44 recorded).
+
+## Queue for set 1616 (items 1 to 3 done)
+1. (done in set 1616) Vision: a regression census at the 360 by 800 phone bar (full list): fold-check and tap-size, after sets 1607 to 1615. Check: folds recorded (set 1605 had 2: Lottery parked and Sum to Ten, fixed); any new fold named; under-44 count recorded against 49.
+2. (done in set 1616) Vision: the tablet bars after sets 1607 to 1615: 768 by 1024 (fold-check and tap-size, full list). Check: folds 0 expected; any new fold or under-44 route named.
+3. (done in set 1616: 18 pre-existing folds, see record) Vision: the 561 by 844 bar (full list fold-check and overlap-check). Check: folds 0 and overlaps 0 expected; any new one named with its cause.
 
 ## Queue for set 1615 (items 1 to 3 parked or tried)
 1. (tried and parked in set 1614: craps folds at 0.85; see Blocked) Vision: the stage zoom in the 844 by 390 band for Craps (0.75): measure the bet panel's headroom at zoom 0.85 on craps alone (fold-check, overlap-check). If 0 folds and 0 overlaps, try the same on fivecard and pickrank. Check: fold-check, overlap-check and tap-size at 844 by 390 on those routes; record each figure.
