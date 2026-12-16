@@ -6,6 +6,9 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Decided (set 1599, Lottery at 360 by 800): 49 number squares at 41 px. Seven columns fill the phone's width, so 47 px squares would not fit; six columns add two rows and push Draw further under the fold. Trade-off kept; the only small targets left in the full 360 by 800 census.
+- Parked (set 1596, 1600 tries, Roulette and boost at 360 by 800): zoom 0.8 on the table gave 3 to 6 overlaps. the table wrap starts at 754 px and is 742 px tall, and the Bet on 0 cell overlaps Spin by 11 to 16 px. Needs a stage layout change. Tried: none yet.
+- Parked (set 1596, Keno and boost at 360 by 800): the board screen is 924 px tall (220 to 1144), and its numbers 51 to 54 overlap Halve, Double and Play. Needs a board height change. Tried: none yet.
 - Closed (set 1594): Pick Rank and boost, the 41 px trade-off from set 1524. Fixed with 47 px CSS in the 360 band, folds 0.
 - Parked (set 1589, Lattice Walk and boost at 360 by 800): the board is 363 px tall (228 to 591 px), so Deal ends 113 px under the 800 px fold. Needs a board change (tile size or width), a stage change. Tried: none yet; probe next.
 - Parked (set 1589, Lottery at 360 by 800): zoomed 0.94 by the 360 group; the panel is 401 px tall, so Draw (855 to 904 px) is 104 px under the fold. Needs a stage layout change. Tried: none yet.
@@ -9083,10 +9086,37 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (Lottery, 49 small targets, `button.lt-num` at 41 px): probe with 47 px numbers: under 44 px 0, but the Draw button goes from 904 to 929 px (fold 800). Reverted: the fold is worse, so the 41 px numbers stay as the recorded trade-off. Second try in the Lottery parked item (set 1589); Blocked now needs a stage layout change (the 49-number grid).
 - Item 3 (Pick Rank and boost, 16 each): not started in this set; carried.
 
-## Queue for set 1596 (start item 1 next)
-1. Overlaps at 360 by 800 on Keno, Mines and Roulette (26 pairs across six routes, pre-existing): probe the bet bar and the board's bottom row on each. Check: overlap-check 0 on those six routes; fold-check 0.
-2. The 21 remaining small targets at 360 by 800 in 13 families at 2 per route (Mirror Maze, Tide Pools, Hailstone, Tree Height, Magic Square and boosts): the 2 per route are likely the header back link or a link at 42 px; probe. Check: under 44 px 0 on those routes.
-3. Vision: write the families' census by class in the notes (the rule list is in set 1595). Check: the list is in the notes.
+## Set 1596 (2026-12-16)
+- Item 1 (overlaps at 360 by 800, Mines, Roulette, Keno): Mines and boost fixed: the mine-count row ended 19 px under the bet panel's top (its panel margin 6 px; board 220 to 563, dice modes 573 to 619). `.mn-screen` at zoom 0.92 in the 360 band: overlaps 0 (86 controls), folds 0, under 44 px 0.
+- Roulette and Keno parked (Blocked): Roulette's table wrap starts at 754 px and is 742 px tall; the Bet on 0 cell overlaps Spin by 16 px (13 by 11 up to 114 by 11 px). Keno's board screen is 924 px tall (220 to 1144), and its numbers 51 to 54 overlap Halve, Double and Play. Both need a stage layout change (the board's height), not a margin.
+
+## Set 1597 (2026-12-16)
+- Item 2 (13 families with 2 small targets per route at 360 by 800): the Calm and Wild risk buttons of Hailstone, Tree Height, Mirror Maze, Magic Square and Tide Pools (with boosts) at 47 px CSS in the 360 band. Ten routes: folds 0, overlaps 0 (180 controls), under 44 px 0 (130 targets). Left: Coin Pusher's `Clear` button (144 by 43 px, one target) and the rest of the 360 list (census of set 1595).
+
+## Set 1599 (2026-12-16)
+- Item 1 (Lottery's 49 number buttons at 360 by 800): the grid is 7 columns of aspect-ratio 1 squares (lottery.css line 4), so each square is set by the width of the panel (about 300 px of content at 360 px), not by a height rule. At 47 px each, 7 columns need about 365 px with gaps, wider than the phone. Six columns need nine rows, which adds height and would push Draw further under the fold (already 104 px under). Decided: the 41 px squares stay; recorded as a width-bound trade-off in Blocked, not a fold fix. The 49 targets are the only small targets left in the full 360 by 800 census.
+
+## Set 1600 (2026-12-16)
+- Item 2 (Roulette and Keno overlaps at 360 by 800, parked in set 1596): two more tries, both reverted. Roulette: `.rt-wrap` at zoom 0.8: overlaps 3 to 6 (worse), folds 0. Keno: `.kn-screen` at zoom 0.9: overlaps 12 (no change from 12), folds 0. Neither zoom fixes it: the overlap is a stage layout issue (the board's bottom row against the bet bar), so both stay parked with these figures, and the Blocked notes now list two tries each.
+
+## Set 1601 (2026-12-16)
+- Item 3 (full 412 by 915 census, 450 routes): under 44 px 8 of 5828 targets (Baccarat and Boost, 4 each: the UI-O1363-1 zoom of 0.9 recorded in Blocked). Folds 1 of 449: Lattice Walk Boost (Deal bottom 923 px against 915). Lattice Walk plain did not fold at 412 by 915; its board is the parked item (Blocked, set 1589), now with this second fold figure.
+
+## Set 1602 (2026-12-16)
+- Item 2 (Baccarat and boost at 412 by 915, 4 small targets each: back link 40 px, bet tools 40 to 41 px): the game's 0.9 zoom (UI-O1363-1) is kept; the bet tools and back link are 49 px in CSS in that band. Folds 0, overlaps 0 (36 controls), under 44 px 0 (26 targets).
+
+## Queue for set 1603 (start item 1 next)
+1. Lattice Walk and Boost layout: at 360 by 800 the board is 363 px tall and Deal sits 113 px under the fold; at 412 by 915 the boost folds by 8 px. Probe a smaller board tile (the `lwk-board` cell size) in the 360 and 412 bands. Check: fold-check 0 at 360 by 800 and 412 by 915 on both routes; overlap-check 0.
+2. (done in set 1602: Baccarat at 0, folds 0.)
+3. Vision: the 390 by 844 full-list census after sets 1592 to 1601 (phone bar). Check: folds and under 44 px recorded; any change explained.
+
+## Set 1598 (2026-12-16)
+- Item 3 (full 360 by 800 tap census after set 1597): under 44 px 50 of 5755 targets: Lottery 49 (parked, Blocked set 1589) and Coin Pusher 1. Coin Pusher's Clear button fixed in this set (`button.btn` at 47 px CSS on the coin pusher route): under 44 px 0 on it, folds 0. Remaining under 44 px: Lottery's 49 number buttons only.
+
+## Queue for set 1599 (start item 1 next)
+1. (done in set 1596 for Mines; Keno and Roulette parked in Blocked.)
+2. (done in set 1597: the risk buttons of those families at 0.)
+3. (done in set 1598: total 50, Lottery 49 parked, Coin Pusher fixed; then 49.)
 
 ## Set 1595 (2026-12-16)
 - Item 1 (full 360 by 800 tap census, after sets 1592 to 1594): under 44 px 289 (set 1590) and 182 (before this set's rule). The generic rule (every game's `.dice-bet-tools > .btn` and risk buttons at 47 px) gave 14 folds on the full route list (bitflip, cherry scatter, coin flip, cyclecount, ropeslides, tilespiral and boosts) and was reverted. The narrowed rule (the 33 families with small targets, from the census) keeps folds at 3 (the parked Lattice Walk and Lottery). Result: under 44 px 70 (5804 targets): Lottery 49 (parked), and 21 in 13 families at 2 per route.

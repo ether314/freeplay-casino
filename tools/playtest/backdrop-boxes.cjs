@@ -78,6 +78,10 @@ srv.listen(0, '127.0.0.1', async () => {
       const pg = await ctx.newPage();
       await pg.goto(base + '#/' + (route === 'lobby' ? '' : route), { waitUntil: 'load' });
       await pg.waitForTimeout(900 * slow);
+      if (route === 'lobby') {   // the lobby's categories are collapsed behind their "See all" buttons (queue 204 item 3's probe found no dice tile without them): open every section first, once per page load
+        for (let k = 0; k < 60; k++) { const n = await pg.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'See all'); if (!b) return 0; b.click(); return 1; }); if (!n) break; await pg.waitForTimeout(250 * slow); }
+        await pg.waitForTimeout(400 * slow);
+      }
       if (route === 'lobby') {   // the lazy tiles render once they have been scrolled past, at any window width: do it once before the widths, so a run at one width finds them
         const total = await pg.evaluate(() => document.documentElement.scrollHeight);
         for (let y = 0; y < total; y += Math.max(300, HEIGHT - 100)) { await pg.evaluate((y) => window.scrollTo(0, y), y); await pg.waitForTimeout(150 * slow); }
