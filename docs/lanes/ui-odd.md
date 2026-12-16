@@ -9299,10 +9299,38 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1634 item 2 (1366 by 1024 overlap sweep, 2026-12-16)
 - 473 routes, 9105 controls: 8 pairs, the same Dial Window and boost corners as at 1024 by 1366. Accepted: the ring of 44 px round sectors on a 250 px dial has square boxes that overlap at the corners (the circles do not touch; no ring of this radius avoids it). Added to KNOWN_OVERLAPS in tools/ui/overlap-check.cjs (set 1635, both tablet bars), so the check now prints them as known: 8 known, 0 findings at 1024 by 1366 and 1366 by 1024.
 
-## Queue for set 1634 (next; written 2026-12-16)
+## Set 1634 item 3 (320 by 568 portrait fold check, 2026-12-16)
+- 472 routes, 101 stages measured: 421 folds (the main action ends below 568 px, for example zigzagboost's Deal at 701 px), and 4 stages with a gap above the stage outside 8 to 24 px. This is the first portrait run at 568 tall: the lane's notes had 568 only as a landscape height. It is a baseline, not a regression: most stages are taller than a 568 px window at this width. Not fixed in this set; the families are queued for set 1635 by the stage type that causes the fold. Decision: the 320 by 568 handset is not a primary bar, so the fix is family by family, each with its own check.
+
+## Set 1635 item 1 (320 by 568 folds by family, 2026-12-16)
+- 421 folds over 421 routes, by the action that falls below the fold: Deal 244 (about 120 card and dice tables), Roll 70, Spin 41 (25 and 16 with the other spelling), Flip 21, Draw 11, Play 10, Start 7. The Deal group is not one layout: Blackjack's Deal ends at 570 px (2 px), Blackjack Boost at 570, Card Run at 618, Let It Ride at 635, Five Card at 689, Baccarat at 782 and Dragon Tiger at 847.
+- Tried (item 2 starting point): a 210 px felt (the 3D table, 222 px) in the 340 and 600 px band: Blackjack cleared, Blackjack Boost stayed at 570, the other card tables stayed folded (Baccarat 782, Dragon Tiger 847, Five Card 689, Let It Ride 635, Card Run 618). Reverted, since it only cleared one route. Decision: the Deal fold is a per-family job, so item 2 is one family at a time, starting with Blackjack Boost (2 px).
+
+## Set 1636 item 2 (Blackjack and Boost at 320 by 568, 2026-12-16)
+- Blackjack and Blackjack Boost have the same layout (felt 205 to 427, dock 443 to 570, Deal 517 to 570, 2 px under the fold). Rule: `body .game:is(.blackjack, .blackjackboost) .felt.is3d { height: 214px }` at 340 px and less, 600 px and less (app.css, set 1636). Result: folds 0 on both at 320 by 568; overlaps 0; 390 by 844 folds 0. The 210 px test of set 1635 cleared Blackjack only; 214 clears both.
+- Fold count at 320 by 568: 421 before these, 419 now (Blackjack and Boost). The other Deal tables (Baccarat, Dragon Tiger, Five Card, Let It Ride, Card Run) still need their own rules.
+
+## Set 1637 item 3 (375 by 667 folds, Vision item 3, 2026-12-16)
+- 472 routes, 249 folds (fold-check.cjs --width 375 --height 667); stage gaps outside the 8 to 24 px band: 0. By action: Deal 145, Roll 29, Spin 24 plus SPIN 16, Draw 7, Flip 5, Walk 4, Start 4, Race 4 (the other 7 are labels split by a space). Deal is still the largest family at 375 by 667, so the card-table fix is shared with the 320 by 568 work.
+- Decision: no CSS in this set. The band rules of sets 1636 (600 px tall and less) do not reach 667 px, so the 375 by 667 Deal rows need their own rule, measured first.
+
+## Set 1637 item 1 (Card Run at 320 by 568, 2026-12-16)
+- Before: Deal 566 to 618 px, 50 px under the 568 fold (table 213 to 333, dice message 351 to 399, odds 409 to 476, dock 492 to 618). Rule: `body .game:is(.cardrun, .cardrunboost) { zoom: 0.85 }` at 340 px and less, 600 px tall and less (app.css, UI-O1637-1). After: folds 0; overlaps 0 (30 controls); 390 by 844 folds 0. Tap census at 320 by 568: 8 targets under 44 px on these two routes (recorded, not measured before the change).
+
+## Queue for set 1637 (item 1 done; item 2 next)
+1. Card Run at 320 by 568 (618 px, the smallest remaining Deal fold): probe the stage and dock positions as for Blackjack (set 1636), one band rule for Card Run alone. Check: fold-check 320 by 568 on cardrun 0 folds; overlap-check 320 by 568 and 390 by 844 on cardrun unchanged.
+2. Let It Ride at 320 by 568 (635 px): the same method, one family alone. Check: as item 1, on letitride.
+3. Deal tables at 375 by 667 (145 folds): group by family with the counts, then fix the largest one with a rule that does not touch the 320 by 568 rules. Check: fold-check 375 by 667 on that family's routes 0; 390 by 844 folds unchanged.
+
+## Queue for set 1635 (done; items 1 and 2 recorded in sets 1636 and 1637)
+1. (done in set 1635: counts by action recorded; Deal is 244 across about 120 tables) 320 by 568 folds by family: group the 421 folds by the game's stage type (a card table, a board, a dial, a reel) and list the families with the most routes first. Check: the grouped list written in these notes with counts; no code change in this item.
+2. (done in set 1636 for Blackjack and Boost; the other Deal tables need a per-family rule) The largest 320 by 568 family from item 1: one band rule (340 px and less, 600 px tall and less) that reduces the stage or the dock for that family only. Check: fold-check at 320 by 568 for that family's routes 0; overlap-check at 320 by 640 and 390 by 844 for those routes unchanged.
+3. Vision: a 375 by 667 fold check (the most common small phone in portrait), counted once per family, so the 320 by 568 work can share its fixes. Check: folds recorded.
+
+## Queue for set 1634 (done; items recorded or parked)
 1. (investigated in set 1634: layout identical at 768 and 1024, tool question parked) Dial Window at 1024 by 1366: read tools/ui/overlap-check.cjs for why the corner pair is reported at that size; if the fix is a games-lane file, make the smallest cross-lane change (commit prefix `cross-lane change for the ui lane:`, one line in docs/lanes/cross-lane.md). Check: overlap-check at 1024 by 1366 for dialwindow and dialwindowboost 0; 768 by 1024 and 390 by 844 unchanged.
 2. (done in set 1634: 8 Dial Window pairs, accepted as known) Vision: an overlap sweep at 1366 by 1024 (an iPad Pro held sideways). Check: overlapping pairs recorded; any new pair fixed or parked.
-3. Vision: a fold check at 320 by 568 (a short phone held upright, the smallest portrait bar the lane has not run). Check: folds recorded; any fold fixed or parked with evidence.
+3. (done in set 1634: 421 folds, a baseline; families queued in set 1635) Vision: a fold check at 320 by 568 (a short phone held upright, the smallest portrait bar the lane has not run). Check: folds recorded; any fold fixed or parked with evidence.
 
 ## Queue for set 1633 (done; items recorded or parked)
 1. (done in set 1633: 8 Dial Window pairs, parked) Overlap sweep at 1024 by 1366 (iPad Pro portrait; the fold was 0 in set 1629, the overlaps were not run): `node tools/ui/overlap-check.cjs --width 1024 --height 1366`. Check: overlapping pairs recorded; any new pair fixed or parked with evidence.

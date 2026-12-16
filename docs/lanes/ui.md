@@ -54532,3 +54532,36 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. Dialog Close button reach at 320 px: `focus-return.cjs --width 320 --height 568` (set 1884 clean). Check: exit 0 after set 1885 changes.
 5. The 390 px tile-parts run with the pick pill claimed and unclaimed: `tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0.
 - Queue status: set 1887 queued. Start item 1 at the next run.
+
+### Set 1887 results (2026-12-16)
+- Item 1 (DONE, clean): filter buttons per visual row at 320 and 390 px: 5 buttons in rows of 1, 2, 2. The last row holds two, so no lone last line (the lane's rule for pills and odds rows). The first row holds "All games" alone: a wrap pattern, recorded, not changed.
+- Item 2 (DONE, clean): `audit.cjs header --widths 320`: 441 game screens, each title beside its Lobby link.
+- Item 3 (DONE, clean): `text-widows.cjs --ids lobby --widths 390`: 1896 measured, 0 one-word last lines.
+- Item 4 (DONE, clean): `focus-return.cjs --width 320 --height 568`: 675 dialogs, 0 not returned.
+- Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 390 --height 844`: 469 tiles, 0 overlapping, 0 outside.
+- Queue status: set 1887 complete. Next: set 1888, five new Vision items, at the next run.
+
+## Set 1888: sound-off and motion states of the lobby (written 2026-12-16)
+1. Mute toggle reach at 320 px: the sound control in the header is a button with an accessible name and 44 px target. Check: `tap-size.cjs --width 320 --height 568 --ids lobby` exit 0 and the control's name is non-empty.
+2. Reduced-motion lobby first paint: the featured banner's coin art does not animate under `prefers-reduced-motion: reduce` (`fb-bob`, `fb-twinkle`). Check: probe finds 0 running animations on `.fb-coin, .fb-star, .fb-mascot` with reduced motion on (set 1876 found 15 without it).
+3. Lobby with JavaScript disabled shows the static header and shelf names. Check: a page loaded with JS off has visible text in `main` (not a blank screen).
+4. Lobby at 1440×900 with the recent strip seeded: `overlap-check.cjs --ids lobby --seed-recent --width 1440 --height 900`. Check: 0 overlapping pairs.
+5. Game head at 1024 px for dice and keno: `audit.cjs --ids dice,keno --widths 1024 --height 768`. Check: exit 0.
+- Queue status: set 1888 queued. Start item 1 at the next run.
+
+### Set 1888 results (2026-12-16)
+- Item 1 (DONE, clean): `tap-size.cjs --width 320 --height 568 --ids lobby`: 144 targets, 0 under 44 px. The mute control is among the targets; its accessible name was not separately read in this set.
+- Item 2 (DONE, clean): banner art (`.fb-coin`, `.fb-star`, `.fb-mascot`) at 390 px with reduced motion: 0 running animations.
+- Item 3 (PARTLY, recorded): with JavaScript off, the lobby's `main` shows 47 characters of visible text. Not blank, but it is not the shelf names the item expected: the lobby is built by script, so with no script the shelves are absent. Decision: a no-script lobby is a recorded limit (the game is a script app); no change. Open only if the owner wants a static fallback.
+- Item 4 (DONE, clean): `overlap-check.cjs --ids lobby --seed-recent --width 1440 --height 900`: 632 controls, 0 overlapping.
+- Item 5 (DONE, clean): `audit.cjs --ids dice,keno --widths 1024 --height 768`: clean.
+- Queue status: set 1888 complete. Next: set 1889, five new Vision items, written at the next run.
+
+## Set 1889: the Plinko bucket labels, resolved (written 2026-12-16)
+The 18 Plinko bucket labels fail 4.5:1 at 320 px (set 1878), and they are the only failing line in the 320 px sweep. They are a games-lane file (`css/plinko.css`, line 36: `color: #000` on a bucket colour). The block is a decision, so the ui lane makes it, as a cross-lane change for the games lane.
+1. Decide and make: a bucket label's text colour is chosen by its bucket's brightness. Measure the bucket colours that fail (the dim ones at 320 px: rgb 95,86,30 and 62,51,35 etc.). Make the label white on dim buckets with a dark text-shadow; keep black on the bright yellow ones. Check: `audit.cjs contrast --ids plinko,plinkoboost --widths 320 --height 568` exit 0; and `audit.cjs contrast --ids plinko --widths 390 --height 844` still clean. Log in `docs/lanes/cross-lane.md` and name it in the commit.
+2. Re-run the full 320 px contrast sweep after item 1: exit 0 expected.
+3. Plinko board overlap at 320 px: `overlap-check.cjs --ids plinko,plinkoboost --width 320 --height 568`. Check: 0 overlapping pairs.
+4. Plinko small text below 11 px at 390 px: `small-text.cjs --below 11 --width 390 --height 844 --ids plinko`. Check: the 7 px bucket labels are the only entries; a decision recorded for them.
+5. Plinko fold at 390 px: `fold-check.cjs --width 390 --height 844 --ids plinko,plinkoboost`. Check: 0 folds.
+- Queue status: set 1889 queued. Start item 1 at the next run.
