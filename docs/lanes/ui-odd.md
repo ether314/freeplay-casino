@@ -9050,10 +9050,30 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1572 (2026-12-16)
 - Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
 
-## Queue for set 1573 (item 3 next)
+## Queue for set 1574 (item 1 next)
+1. Vision: a fold-and-tap census on the 25-family group at 412 by 915 landscape-free portrait is not needed (0); instead measure 1024 by 600 overlaps on the set 1558 routes (overlap-check). Check: overlapping pairs 0 at 1024 by 600.
+2. Vision: measure the 568 by 320 fold census for the set 1558 routes only, to name the 4 games that fold most, as a note for the next probe. Check: the four largest fold offsets are recorded in the notes.
+3. Vision: check that the 360 by 800 header back link (set 1570) does not overlap the game title at 360 by 800 (overlap-check on the 50 routes). Check: overlapping pairs 0 with the title included.
+
+## Set 1573 census table (2026-12-16, set 1558 routes, 50)
+| Bar | Under 44 px (of 630) | Folds |
+|---|---|---|
+| 390 by 844 | 0 | 0 |
+| 412 by 915 | 0 | 0 |
+| 360 by 800 | 18 | 0 |
+| 667 by 375 | 178 | 0 |
+| 568 by 320 | 415 (two halves, 2658 and 2277 targets) | see fold census |
+| 900 by 600 | 0 | 0 |
+| 1024 by 600 | 0 | 0 |
+| 1024 by 768 | 0 | 0 |
+| 320 by 568 (not a committed bar) | 0 | 50 |
+
+Item 3 (census table): written. The 568 by 320 row is the two-half census of set 1563 on the full route list, not the 50-route set.
+
+## Queue for set 1574 (item 1 next)
 1. (probed in set 1571: 47 px buttons fold 4 routes; reverted. Parked under Blocked as the trade-off.)
 2. (done in set 1572: 0 under 44 px, 0 folds at 390 by 844.)
-3. Vision: a 360 by 800 landscape-free check is already clean; add the 360 census numbers to the regular census table in the notes. Check: the table lists 360 by 800 at 18.
+3. (done in set 1573: census table written.)
 
 ## Set 1570 (2026-12-16)
 - Item 1 (shared 41 px controls at 360 by 800): the header back link (`.game-head a.back`) and `button.link` are 47 px in CSS inside the 0.94 zoom group (the portrait 380 px band of UI-O1352-1). Folds 50 of 50 at 360 by 800: 0. Overlaps 0 (882 controls). Under 44 px across the 50 routes: 58 down to 18 (630 targets). The 18 left are per-game `button.btn` at 41 to 43 px and 63 px wide, on 6 routes each; those are game-specific bet tools, carried to the queue.
