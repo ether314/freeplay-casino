@@ -54503,3 +54503,11 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Item 4 (DONE, clean): `overlap-check.cjs --ids lobby --seed-recent --width 390 --height 844`: 619 controls, 0 overlapping pairs.
 - Item 5 (DONE, clean): `audit.cjs --ids lobby --widths 1024 --height 768`: clean.
 - Queue status: set 1885 complete. Next: set 1886, five new Vision items, written at the next run.
+
+## Set 1886: the first-run path and the recent-play strip (written 2026-12-16)
+1. First run, no saved state, at 390 px: the lobby's first screen shows the featured banner and the first shelf card with no empty states. Check: a probe with a fresh localStorage finds no element with text "undefined" or "NaN" in the first viewport.
+2. Recent-play strip with four games seeded at 320 px: `overlap-check.cjs --ids lobby --seed-recent --width 320 --height 568`. Check: 0 overlapping pairs.
+3. Daily pick banner (`.tile-pick`) on the day it is claimed versus unclaimed: its text width at 320 px must stay within its tile (tile-parts containment). Check: `tile-parts.cjs --seed-best --width 320 --height 568` exit 0 (it also covers the claimed state when the store has `pickDay` set to today).
+4. Arcade pages at 390 px: `audit.cjs --ids arcade --widths 390 --height 844`, if the route exists (check with `audit.cjs list` first). Check: exit 0, or record that no arcade route exists.
+5. Keyboard reach of the lobby filter chips at 390 px: `audit.cjs keyboard --widths 390 --report FILE` covers them; re-check the lobby filter chips appear in its output. Check: exit 0.
+- Queue status: set 1886 queued. Start item 1 at the next run.
