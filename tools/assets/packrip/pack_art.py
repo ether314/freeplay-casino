@@ -132,6 +132,9 @@ HONEYGLEN = {
     "ember": ("HONEYGLEN", "EMBER PACK", "5 CARDS", (84, 44, 4), (222, 140, 16), (255, 240, 196), (255, 214, 120)),
     "prism": ("HONEYGLEN", "PRISM PACK", "5 CARDS", (46, 24, 88), (128, 84, 190), (246, 236, 255), (220, 200, 255)),
 }
+# round 71: a pack whose mascot has a small body (a Phoenix with thin wings) runs bigger; (set, tier) -> factor on the 920 px default
+SIZES = {("cloudreach", "ember"): 1.25, ("glasshouse", "ember"): 1.25}
+
 STAMPS = {"glowfen": "star", "starfall": "star", "frostveil": "flake", "tidepool": "bubble", "cindervale": "ember", "cloudreach": "cloud", "gearwick": "gear", "sandmere": "grain", "gloomwood": "leaf", "dawnpetal": "petal", "sweetmoor": "sprinkle", "gemhollow": "shard", "stormcrest": "bolt", "hollowmoon": "crescent", "neonvale": "chevron", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block", "honeyglen": "comb"}
 
 
@@ -142,13 +145,13 @@ def main():
     table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST, "hollowmoon": HOLLOWMOON, "neonvale": NEONVALE, "papermere": PAPERMERE, "fairgleam": FAIRGLEAM, "glasshouse": GLASSHOUSE, "rainshrine": RAINSHRINE, "archivale": ARCHIVALE, "rootholm": ROOTHOLM, "playmoor": PLAYMOOR, "honeyglen": HONEYGLEN}[setid]
     theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm", "hollowmoon": "moon", "neonvale": "neon", "papermere": "paper", "fairgleam": "fair", "glasshouse": "glass", "rainshrine": "shrine", "archivale": "library", "rootholm": "burrow", "playmoor": "playroom", "honeyglen": "apiary"}.get(setid, "")
     tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
-    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else {"glowfen": [0, 73, 78], "starfall": [3, 51, 52], "frostveil": [6, 40, 43], "tidepool": [2, 41, 43], "cindervale": [12, 40, 43], "cloudreach": [13, 42, 43], "gearwick": [13, 41, 44], "sandmere": [14, 41, 43], "gloomwood": [8, 41, 43], "dawnpetal": [3, 40, 43], "sweetmoor": [6, 41, 43], "gemhollow": [8, 41, 43], "stormcrest": [3, 41, 43], "hollowmoon": [3, 40, 43], "neonvale": [4, 40, 44], "papermere": [4, 40, 43], "fairgleam": [0, 40, 44], "glasshouse": [2, 40, 43], "rainshrine": [6, 40, 44], "archivale": [2, 40, 44], "rootholm": [12, 41, 43], "playmoor": [2, 41, 44], "honeyglen": [12, 40, 43]}[setid]
+    mascots = [int(x) for x in a[a.index("--mascots") + 1].split(",")] if "--mascots" in a else {"glowfen": [0, 73, 78], "starfall": [8, 49, 53], "frostveil": [6, 40, 43], "tidepool": [12, 41, 43], "cindervale": [12, 40, 43], "cloudreach": [13, 42, 43], "gearwick": [13, 41, 44], "sandmere": [14, 41, 43], "gloomwood": [11, 41, 43], "dawnpetal": [3, 40, 43], "sweetmoor": [6, 41, 43], "gemhollow": [8, 41, 43], "stormcrest": [3, 41, 43], "hollowmoon": [3, 40, 43], "neonvale": [4, 40, 44], "papermere": [4, 40, 43], "fairgleam": [0, 40, 44], "glasshouse": [14, 42, 43], "rainshrine": [6, 40, 43], "archivale": [2, 40, 44], "rootholm": [12, 41, 43], "playmoor": [2, 41, 44], "honeyglen": [12, 40, 43]}[setid]
     stamp = "" if os.environ.get("PACK_STAMP") == "0" else STAMPS.get(setid, "star")  # round 60: the shape stamped along the crimp seals (a glitter kind); PACK_STAMP=0 leaves the seals plain
     os.makedirs(out, exist_ok=True)
     jobs = []
     for i, t in enumerate(tiers):
         title, tier, sub, d, m, l, g = table[t]
-        size = int(round(920 * (float(os.environ.get("PACK_PRISM_SCALE", "1.15")) if t == "prism" else 1.0)))  # round 58: the Prism tier's mascot can run bigger (a narrower egg)
+        size = int(round(920 * (float(os.environ.get("PACK_PRISM_SCALE", "1.15")) if t == "prism" else 1.0) * float(os.environ.get("PACK_SCALE", SIZES.get((setid, t), 1.0)))))  # round 58: the Prism tier's mascot can run bigger (a narrower egg); round 71: so can a small Phoenix (SIZES), PACK_SCALE overrides for a test
         jobs.append('("%s" "%s" "%s" "%s" "%s" (%d %d %d) (%d %d %d) (%d %d %d) (%d %d %d) %d "%s" %d "%s")' % (
             os.path.join(out, "label-%s.png" % t), os.path.join(raw, "%02d.png" % mascots[list(table).index(t)]), title, tier, sub,
             *d, *m, *l, *g, 777 + i * 13, theme, size, stamp))

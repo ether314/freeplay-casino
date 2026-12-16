@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Keno and Keno Boost at 1280 by 720: the overlap check finds 8 pairs (Add and Play, Halve and Double against the chip row above the sticky bet line; 463 routes, 8847 controls). Tried: (1) keno left out of the set 1607 600 to 799 px bet-tool rule (min-width 44 px, margin -10 px): still 8 pairs; (2) Play button padding 8 px in that band: still 8 pairs. Both reverted. Folds 0; 1024 by 600 clean. Evidence: probe of .game.keno .bet-line at 1280 by 720 (row 638 to 720, Play 60 px tall at y 648, Halve and Double at y 657). Would unblock: the sticky bet line's position over the chip row at this height (a layout decision for the keno stage, not a size change).
 - Tried (set 1617, Blackjack at 561 by 844): zoom 0.9 and 0.8 on the blackjack and boost screens in the 480 to 600 px, 800 to 900 px band. The Deal bottom moves only from 947 to 929 px (0.9) and 910 px (0.8), so most of the height is outside the zoomed element: the fold is in the stage's fixed-size parts. Reverted. Unblock: a layout change in the blackjack stage (the table and hand rows, games lane) with a fold check at 561 by 844 and 390 by 844.
 - Tried (set 1615, Marbles' pick squares at desktop bars): 55 CSS px squares (drawn at 44 on the 0.8 stage). At 1024 by 768 and 1280 by 720 the pick row folds the action button by 1 route (Start race); at 1024 by 600 folds 0. Under-44 at 1024 by 768 went 5 to 0. Reverted: fold priority. Unblock: a height change in the marbles track or the pick row (games lane marbles stage) before the squares can grow.
 - Tried (set 1615, Lottery at 844 by 390 and 667 by 375): zoom 0.7 instead of the 0.5 of the landscape band. The squares draw at about 31 px, so the under-44 count stays at 51 on each bar; folds 0, overlaps 0. No gain, reverted. Unblock: a zoom at 0.9 or more, which needs the Lottery panel's height (the draw area and the grid), a layout change in css/lottery.css (games lane) with a fold check.
@@ -9235,6 +9236,50 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1623 item 2 (667 by 375 tap census, full list, 2026-12-16)
 - Under 44 px: 1830 of 5908 targets. Correction to set 1608/1609: the 18 targets recorded there were Three Doors only (two routes); the full landscape count at this bar is this figure. It is the same family as 844 by 390 (1834 before this session, 1835 after set 1613): lottery 51, keno and boost 50 each, pick rank 20 each, the chip and bet families at 33 to 35 px under the 0.75 and 0.65 stage zooms of the 420 px group. Not a regression from this session; recorded as the bar's whole-bar sizing question, with the parked items of sets 1614 and 1615 as its causes.
 
+## Set 1623 item 3 (Keno Boost at 390 by 844, decided 2026-12-16)
+- Measured again: folds 0; overlapping pairs 0; known 6 (Halve and Double bet, and Play, at 44 by 51 px, in the tool's KNOWN_LIMITS). The bet row is the keno dock's own sticky line, so a row-height change would move Play off the fold. Decision: keep the known limit, unchanged. Item closed.
+
+## Set 1624 item 1 (1280 by 720 tap census, 2026-12-16)
+- Under 44 px: 323 of 6003 targets (set 1623 recorded 335). Folds 0. By family: keno cells 160 (34 by 34, parked: a larger cell overlaps), lottery squares 49 (39 by 39, parked: 44 px pushes Draw under the fold), step buttons 28 (22 to 24 px), spot buttons 18 (40 px tall, roulette), pm buttons 16 (33 px), and 52 others at 35 to 54 px. No change made: every family with a fix is parked with its evidence above, and the fold outranks the tap size.
+
+## Set 1624 item 2 (561 by 844 fold census, 2026-12-16)
+- Folds 0 across 462 routes (101 stages measured, 0 gaps outside the band). The Blackjack felt fix of set 1620 holds: no fold remains at this bar.
+
+## Set 1624 item 3 (Three Doors at 667 by 375, 2026-12-16)
+- Zoom 0.9 to 0.85 in the landscape band (app.css, the threedoors rule): targets under 44 px 18 to 16; folds 0; overlaps 0 (2 routes). Kept: small gain, nothing lost. The remaining 16 are the door and pick buttons at the stage's own size, parked as the fold-priority trade-off.
+
+## Set 1625 item 1 (keno overlap at 1280 by 720, resolved 2026-12-16)
+- Cause (measured): the keno page is 995 px tall in a 720 px window, and the sticky bet line (658 to 720) sat over the full-width chip row (660 to 720) at rest. Fix: `body .game:is(.keno, .kenoboost) { zoom: 0.75 }` in the 1024-plus, 600 to 799 px band (app.css, set 1625 block). The 85 percent first try left 8 pairs at 1024 by 768 (the full sweep, same family), and 80 percent did too; 75 percent clears it. Result: overlaps 8 to 0 at 1280 by 720, 1024 by 768 and 1024 by 600 (1280 by 800 was clean before, outside the band); folds 0 at all three; small targets on the two routes 160 to 168 (the dock buttons shrink; the overlapped ones could not be tapped). The two failed tries above stay in Blocked as the record.
+
+## Set 1625 items 2 and 3 (2026-12-16)
+- Item 2, overlap sweep at 1024 by 768 (463 routes, 8847 controls): 8 pairs, all keno and keno boost (Add against Halve, Double and Play), the same family as item 1. The 85 and 80 percent zooms did not clear them; 75 percent does (0 pairs at 1024 by 768, 1280 by 720 and 1024 by 600; folds 0). Shipped as 136c0b1c4.
+- Item 3, tap census at 768 by 1024 (5986 targets): 0 under 44 px. Nothing to fix at this bar.
+
+## Set 1626 items 1 to 3 (2026-12-16)
+- Item 1, overlap sweep at 1280 by 800 (463 routes, 8847 controls): 0 overlapping pairs. Clean.
+- Item 3, fold check at 390 by 844 (462 routes): 0 folds, 101 stages measured. Clean.
+- Item 2, keno cells at 1280 by 720 and 1024 by 768 after the set 1625 75 percent zoom: the 160 cells draw at 26 by 26 px (1280 by 720) and 33 by 33 px (1024 by 768), down from 34 px before the zoom. The count under 44 px is unchanged (160 cells, already under before). Decision: keep the zoom. The 75 percent zoom is the only setting that clears the 8 overlapped pairs, and an overlapped control cannot be tapped at all, so a smaller cell that can be tapped is the better trade. Parked as a regression to recover: a wider board in this band would need the dock widened too (a layout change), so it is Vision for a later set, not a fix now.
+
+## Queue for set 1627 (next; written 2026-12-16)
+1. Keno board width in the 600 to 799 band: test a 440 px board (the dock widened to match) with the 75 percent zoom, so the cells draw at 28 to 30 px instead of 26 to 33. Check: overlap-check and fold-check at 1280 by 720, 1024 by 768 and 1024 by 600 stay 0; small-target count not higher than 168 on the two routes.
+2. Full census at 1024 by 768 (tap-size, all routes), recorded per family, since the set 1625 zoom changed the keno and Keno Boost counts. Check: census recorded; any family newly under 44 px by the zoom named.
+3. Vision: a phone 360 by 800 full-list overlap sweep (not run since set 1622). Check: overlapping pairs recorded; any new pair fixed or parked.
+
+## Queue for set 1626 (done; items recorded)
+1. (done in set 1626: 0 pairs) Full-list overlap sweep at 1280 by 800 after set 1625 (keno change is outside its band, so a check is needed): `node tools/ui/overlap-check.cjs --width 1280 --height 800`. Check: overlapping pairs 0 or each one fixed or parked with evidence.
+2. (recorded in set 1626: kept the zoom, cells 26 to 33 px) Keno at 1280 by 720 and 1024 by 768 for the zoom: measure the pays and chip row at 75 percent and whether the keno board's own small cells (160 at 34 by 34 px) can grow there without a fold or overlap. Check: overlap-check and fold-check stay 0 at both bars; small-target count recorded either way.
+3. (done in set 1626: 0 folds) Phone 390 by 844 full-list fold check after the set 1624 and 1625 CSS changes: `node tools/ui/fold-check.cjs --width 390 --height 844`. Check: folds 0 (or each one fixed or parked with evidence).
+
+## Queue for set 1625 (done; items 1 to 3 shipped or recorded)
+1. (done in set 1625: zoom 85 percent in the band, overlaps 0) Keno overlap at 1280 by 720: try a third approach, the bet line's sticky offset only in the 600 to 799 px band (position static there, or a bottom offset that keeps Play in view). Check: overlap-check and fold-check at 1280 by 720 for keno and kenoboost both 0; 1024 by 600 and 1280 by 800 still 0.
+2. (done in set 1625: 8 keno pairs, cleared by a 75 percent zoom) Overlap sweep at 1024 by 768 (not run in this lane since set 1622): `node tools/ui/overlap-check.cjs --width 1024 --height 768`. Check: overlapping pairs recorded; any new pair fixed or parked with its evidence.
+3. (done in set 1625: 0 under 44 px) Tablet 768 by 1024 small-target census (last run before set 1623): `node tools/ui/tap-size.cjs --width 768 --height 1024`. Check: count per family recorded; any family with a fix that adds no fold or overlap done.
+
+## Queue for set 1624 (done; items 1 to 3 shipped or parked)
+1. (done in set 1624: census recorded, no change) 1280 by 720 small-target census after set 1623 (`node tools/ui/tap-size.cjs --width 1280 --height 720`): record the count per family and the three largest, and fix one family only if its fix adds no fold or overlap. Check: census recorded; fold-check and overlap-check at 1280 by 720 both 0 after any change.
+2. (done in set 1624: folds 0) 561 by 844 full fold census (`node tools/ui/fold-check.cjs --width 561 --height 844`), last re-run before the Blackjack felt fix of set 1620. Check: folds recorded; any new fold fixed with its tap count noted.
+3. (done in set 1624: 18 to 16, kept) Landscape 667 by 375 Three Doors tap targets (18 under 44 px, set 1608): try a zoom of 0.85 in that band only. Check: fold-check at 667 by 375 stays 0; Three Doors small-target count recorded either way.
+
 ## Queue for set 1623 (items 1 and 2 done; item 3 next)
 1. (done in set 1623: 0 folds, 0 overlaps) Vision: a 1280 by 800 desktop census (fold-check and overlap-check, full list): a common laptop bar not yet swept since sets 1607 to 1622. Check: folds and overlaps recorded; any new one named with its cause.
 2. (done in set 1623: 1830 under 44 px, same family as 844 by 390) Vision: the 667 by 375 tap census (full list) after set 1608's Three Doors zoom: the 18 targets there are the recorded trade-off; confirm nothing else is under 44 px at this bar. Check: under-44 count recorded; any route other than Three Doors named.
@@ -9243,7 +9288,7 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Queue for set 1622 (items 2 and 3 done; item 1 parked)
 1. Vision: Keno Boost at 390 by 844 (the known tool limit: Play 30 by 51 px overlaps a neighbour): measure the bet row alone and find the row's height; a height change that clears it with folds 0 at 390 by 844 is kept; otherwise record the cause. Check: overlap-check and fold-check at 390 by 844 on keno and kenoboost.
 2. (done in set 1622: already clear) Vision: the Lottery squares at 390 by 844 (the set 1599 trade-off is for 360 by 800): test 44 px squares at 390 wide with the grid's gap (check the width fits seven columns). Check: tap-size and fold-check at 390 by 844 and 412 by 915 on lottery.
-3. (done in set 1622: 0 of 5927) Vision: a final full-list tap census at 390 by 844 after set 1621 (phone target count), so the next lane sees a clean number. Check: under-44 count recorded in this file.
+3. (done in set 1623: decided, known limit kept) (done in set 1622: 0 of 5927) Vision: a final full-list tap census at 390 by 844 after set 1621 (phone target count), so the next lane sees a clean number. Check: under-44 count recorded in this file.
 
 ## Queue for set 1621 (items 1 and 2 done)
 1. Vision: the 844 by 390 chip and pick-rank families (set 1614 record: chips and pick squares at 33 px under the 0.75 stage zoom). Keep parked unless a stage-height change is found; instead, sweep the 844 by 390 overlap census for new pairs since sets 1607 to 1620. Check: overlap-check at 844 by 390 on all routes; any new pair named.
