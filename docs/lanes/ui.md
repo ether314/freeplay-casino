@@ -54511,3 +54511,11 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. Arcade pages at 390 px: `audit.cjs --ids arcade --widths 390 --height 844`, if the route exists (check with `audit.cjs list` first). Check: exit 0, or record that no arcade route exists.
 5. Keyboard reach of the lobby filter chips at 390 px: `audit.cjs keyboard --widths 390 --report FILE` covers them; re-check the lobby filter chips appear in its output. Check: exit 0.
 - Queue status: set 1886 queued. Start item 1 at the next run.
+
+### Set 1886 results (2026-12-16)
+- Item 1 (DONE, clean): fresh lobby at 390 px (no saved state): 0 text nodes reading undefined, NaN, null or [object Object]. The probe reads the whole lobby, not only the first viewport.
+- Item 2 (DONE, clean): `overlap-check.cjs --ids lobby --seed-recent --width 320 --height 568`: 619 controls, 0 overlapping pairs.
+- Item 3 (PARTLY DONE): `tile-parts.cjs --seed-best --width 320 --height 568`: 469 tiles, 0 overlapping, 0 outside. The claimed state of the pick pill (its text when `pickDay` is today) is NOT yet measured; open for the next run.
+- Item 4 (DONE, clean): `audit.cjs --ids arcade --widths 390 --height 844`: clean (the `arcade` route exists).
+- Item 5 (DONE, with a gap): `audit.cjs keyboard --widths 390`: clean on 470 screens. Its report does not name the lobby's filter chips, so I cannot confirm they were in the run; open: check the chips with a direct Tab probe.
+- Queue status: set 1886 items 1, 2, 4 and 5 done (5 with the chip gap); item 3's claimed state and item 5's chip probe are open. Next: set 1887, five new items, at the next run.
