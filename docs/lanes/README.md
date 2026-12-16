@@ -198,6 +198,8 @@ of a few minutes.
 - A check piped into `tail` or `head` exits 0 whatever it found: `node tools/ui/audit.cjs ... | tail -1 && git commit` commits on a failing audit. Run the check on its own, read its exit code, and only then commit or ship.
 
 ### Layout audit (any lane)
+- Before a push that adds a game stylesheet with a `.xx-board` class, run `python3 tools/assets/board-panels.py --check`. If it reports a board not in the list, run `--write` and log it in `docs/lanes/cross-lane.md` (the art gate caught three such boards on main on 2026-12-16).
+
 
 - `node tools/ui/audit.cjs` checks the lobby at six widths and every game screen at 320 and 390 px for sideways
   scroll, undersized tap targets, clipped dialogs, page errors, a 16px side gutter (the game column or the lobby hero,
