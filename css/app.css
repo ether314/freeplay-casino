@@ -1309,6 +1309,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (max-width: 340px) and (max-height: 600px) { body .game:is(.letitride, .letitrideboost) { zoom: 0.85; } }
 /* UI-O1637-3: at 375 by 667 the Deal folds spread 0 to 140 px below the fold (145 routes). A 0.9 stage zoom in the 375 px band. */
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game { zoom: 0.85; } }
+/* UI-O1637-6: the seven sins cabinets' SPIN sat 32 px under the fold at 375 by 667 even at the 85% band zoom (stage 185 to 772, SPIN 643 to 699). A 0.75 zoom for these screens only (Girls has its own stage class, so it is named too), in the same band. */
+@media (min-width: 341px) and (max-width: 380px) and (min-height: 640px) and (max-height: 680px) { body .game:has(.stage[class*="sin-"], .stage.girls) { zoom: 0.75; } }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */
