@@ -9050,8 +9050,11 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1572 (2026-12-16)
 - Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
 
-## Queue for set 1574 (item 1 next)
-1. Vision: a fold-and-tap census on the 25-family group at 412 by 915 landscape-free portrait is not needed (0); instead measure 1024 by 600 overlaps on the set 1558 routes (overlap-check). Check: overlapping pairs 0 at 1024 by 600.
+## Set 1574 (2026-12-16)
+- Item 1 (overlap-check at 1024 by 600, set 1558 routes): overlapping pairs 0 (882 controls).
+
+## Queue for set 1574 (item 2 next)
+1. (done in set 1574: 0 overlapping pairs at 1024 by 600.)
 2. Vision: measure the 568 by 320 fold census for the set 1558 routes only, to name the 4 games that fold most, as a note for the next probe. Check: the four largest fold offsets are recorded in the notes.
 3. Vision: check that the 360 by 800 header back link (set 1570) does not overlap the game title at 360 by 800 (overlap-check on the 50 routes). Check: overlapping pairs 0 with the title included.
 
