@@ -1678,3 +1678,14 @@ export const artTrackPick = () => {
   out.push(el('rect', { x: 166, y: 26, width: 6, height: 96, fill: '#e8e2f5' }));
   return frame('trackpick', ...out);
 };
+
+export const artHintShop = () => {
+  // a cup with a question mark over a die, and three hint tags under it
+  const out = [];
+  out.push(el('path', { d: 'M70 34 H130 L122 84 H78 Z', fill: '#5a4a7a', stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+  out.push(el('rect', { x: 84, y: 92, width: 32, height: 32, rx: 6, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  for (const [x, y] of [[93, 101], [107, 101], [100, 108], [93, 115], [107, 115]]) out.push(el('circle', { cx: x, cy: y, r: 2.6, fill: INK }));
+  for (let i = 0; i < 3; i++) out.push(el('rect', { x: 34 + i * 48, y: 134, width: 36, height: 14, rx: 5, fill: i === 1 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 1.5 }));
+  out.push(el('circle', { cx: 100, cy: 58, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('hintshop', ...out);
+};

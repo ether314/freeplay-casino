@@ -1,3 +1,7 @@
+## Games lane: new game Hint Shop and Hint Shop Boost
+
+Hint Shop and Hint Shop Boost: buy a hint (none, odd or even, a pair of faces) about a hidden die, then guess it; every hint and every strategy returns exactly 96% (Boost 102%).
+
 ## Games lane: new game Track Pick and Track Pick Boost
 
 Track Pick and Track Pick Boost: choose the winner of a three-runner race (wheels of 5, 8 and 10 sectors, a photo finish pays nobody); every runner returns exactly 96% (Boost 102%).
