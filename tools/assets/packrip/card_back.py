@@ -115,6 +115,12 @@ ARCHIVALE = {
     "prism": ("ARCHIVALE", (24, 24, 72), (70, 76, 160), (232, 236, 255), (190, 200, 255)),
     "gold": ("ARCHIVALE", (36, 24, 6), (128, 92, 20), (255, 232, 160), (255, 214, 110)),
 }
+PLAYMOOR = {
+    "sprout": ("PLAYMOOR", (20, 44, 100), (62, 122, 214), (216, 236, 255), (160, 204, 255)),
+    "ember": ("PLAYMOOR", (96, 18, 18), (214, 58, 50), (255, 228, 214), (255, 178, 150)),
+    "prism": ("PLAYMOOR", (44, 24, 84), (124, 78, 180), (246, 234, 255), (218, 196, 255)),
+    "gold": ("PLAYMOOR", (36, 24, 6), (128, 92, 20), (255, 232, 160), (255, 214, 110)),
+}
 ROOTHOLM = {
     "sprout": ("ROOTHOLM", (20, 40, 18), (70, 120, 52), (228, 246, 200), (190, 234, 150)),
     "ember": ("ROOTHOLM", (70, 26, 10), (176, 76, 28), (255, 232, 204), (255, 190, 124)),
@@ -145,8 +151,8 @@ def main():
     a = sys.argv[1:]
     out = a[0]
     setid = a[a.index("--set") + 1] if "--set" in a else "glowfen"
-    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST, "hollowmoon": HOLLOWMOON, "neonvale": NEONVALE, "papermere": PAPERMERE, "fairgleam": FAIRGLEAM, "glasshouse": GLASSHOUSE, "rainshrine": RAINSHRINE, "archivale": ARCHIVALE, "rootholm": ROOTHOLM}[setid]
-    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm", "hollowmoon": "moon", "neonvale": "neon", "papermere": "paper", "fairgleam": "fair", "glasshouse": "glass", "rainshrine": "shrine", "archivale": "library", "rootholm": "burrow"}.get(setid, "")
+    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST, "hollowmoon": HOLLOWMOON, "neonvale": NEONVALE, "papermere": PAPERMERE, "fairgleam": FAIRGLEAM, "glasshouse": GLASSHOUSE, "rainshrine": RAINSHRINE, "archivale": ARCHIVALE, "rootholm": ROOTHOLM, "playmoor": PLAYMOOR}[setid]
+    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm", "hollowmoon": "moon", "neonvale": "neon", "papermere": "paper", "fairgleam": "fair", "glasshouse": "glass", "rainshrine": "shrine", "archivale": "library", "rootholm": "burrow", "playmoor": "playroom"}.get(setid, "")
     tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
     os.makedirs(out, exist_ok=True)
     jobs = []
