@@ -230,6 +230,7 @@ if [ "${1:-}" = "--covers" ]; then
   art_tree=$(git status --porcelain | wc -l)
   art_bl=$(python3 tools/assets/board-panels.py --check 2>/dev/null | grep '^RESULT board-panels' | tail -1 | sed 's/^RESULT board-panels: //')
   if [ "$art_tree" -eq 0 ]; then art_t="clean tree"; else art_t="dirty tree, $art_tree changed paths"; fi
-  echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}"
+  # queue 245 (2): the covers verdict carries the selftest result, as the blocks verdict does (queue 243 (3))
+  echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}, selftest $([ "$st_code" -eq 0 ] && echo ok || echo FAILED)"
 fi
 exit $rc

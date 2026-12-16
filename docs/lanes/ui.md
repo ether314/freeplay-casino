@@ -55017,4 +55017,30 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. "See all" buttons on each shelf are named and reach their category filter: a probe clicks each (7 shelves) and checks the filter chip becomes selected or the list narrows. Check: 0 dead "See all" buttons.
 4. Keyboard focus is visible on the shelf arrows (the focus ring under 3:1 check): `node tools/ui/focus-contrast.cjs --width 390 --height 844 --ids lobby`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1921 queued. Start item 1 at the next run.
+## Set 1921 results (2026-12-16)
+- Item 1 (DONE, clean): 20 shelf buttons named (arrows and See all), 0 unnamed; the visible ones (20 at 1280, 6 at 390 where the arrows are hidden) are all 44 px or more.
+- Item 2 (DONE, clean): the forward arrow moves its shelf 930 px per press (Gems New games and Our picks at 1280).
+- Item 3 (DONE, finding logged, not a dead button): all six See all buttons land on a list. Slots 21, Table games 212, Player-favored 226, Arcade 18: each matches its category. Dice sets the search text to "dice" (102 matches). New games sets the search text to "new", which matches the NEW badge text, so 209 games show (207 carry the badge). The shelf shows 16. Decision: the button works as wired and the ui lane does not change the badge data; the badge covering 207 of 477 games is logged in docs/lanes/cross-lane.md for the games lane (which owns the badges). Recorded as a finding for the owner, not a fix.
+- Item 4 (DONE, clean): `focus-contrast --width 390 --height 844 --ids lobby`: 0 of 160 under 3:1.
+- Item 5: the cross-lane note is committed with this set; no CSS or JS change in this set.
+
+## Set 1922: the lobby's search and see-all paths, at the phone width (written 2026-12-16)
+1. Search "new" at 390 by 844: the shown count matches the "See all: New games" count (209 at 1280). Check: the two counts match. (Observation only; a mismatch is a finding.)
+2. The "See all: Dice" path leaves the chip "All games" selected and shows the 102 "dice" matches; the shelf's own list is 16. Check: a note in the notes stating which list the player sees, with the count; no change.
+3. Focus after "See all" moves to the filter bar (js/lobby.js seeAll calls focus on `.filter.on`). Probe: `document.activeElement` is a `.filter` after clicking "See all: Slots" at 390. Check: exit 0 (the focus is on the filter).
+4. The filter chips' counts equal the tile counts after each chip is chosen (Slots 21, Table games 212, Player-favored 226, Free play 18). Probe. Check: 0 mismatches.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+## Set 1922 results (2026-12-16, all clean; no change)
+- Item 1 (DONE, clean): search "new" at 390 shows 209 tiles, the same as "See all: New games" (209): MATCH.
+- Item 2 (DONE, recorded): "See all: Dice" leaves "All games · 477" selected and shows the 102 "dice" matches; the Dice shelf lists 16. The player sees the 102; no change (the search is the list's behaviour).
+- Item 3 (DONE, clean): after "See all: Slots" at 390, focus is on the `.filter.on` chip ("Slots · 21").
+- Item 4 (DONE, clean): the five chips' counts equal the tiles shown (All games 477, Slots 21, Table games 212, Player-favored 226, Free play 18): 0 mismatches.
+- Item 5: nothing to ship.
+
+## Set 1923: a review pass on the notes and the changelog (written 2026-12-16)
+1. The lane notes' "Blocked" section names no item that is open: `grep -n "Blocked" docs/lanes/ui.md` and read the bullets. Check: every bullet is either closed by a later note or is a Person-only item in REVIEW.md.
+2. The CHANGELOG has an entry for each user-visible ui change since set 1850 (the no-script gutter, set 1906 item 3). Check: `grep -n "UI lane" CHANGELOG.md` lists the entries; the no-script entry is present.
+3. REVIEW.md lists the ui lane's Person-only items with the "Person-only:" prefix. Check: the list is current (no item closed in the notes still open in REVIEW.md).
+4. The lane notes' log lines are one per pass. Check: the last 10 log lines each state one pass.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1923 queued. Start item 1 at the next run.
