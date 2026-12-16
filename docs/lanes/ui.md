@@ -54239,6 +54239,12 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 4. Picture gap at a short phone: `picture-gap.cjs --min 10 --width 320 --height 568` lists no game whose picture has more than 10 px of empty space above or below it; a finding is fixed with a band rule, a recorded limit if the fix moves the main action below the fold.
 5. Lobby shelves at 1280: the first shelf's name and cards sit above the fold at 1280 by 800 (`landscape-check`-style position; measured with a probe, the first card top under 500 px). A finding is fixed in css/app.css, a no-change decision if the lobby already fits.
 
+2. (CHECKED, passes, no change) Hero text: `overlap --root .hero-text` at 1024 by 768, 1280 by 800 and 1920 by 1080: 0 overlaps. (The combined widths run crashed the browser; each width run alone.)
+3. (CHECKED, passes, no change) Cabinet plaques at 320 by 568: `title-sizes` 2 sizes (20 px and 22.4 px) and 16 cabinet screens title by picture with a screen-reader heading (the design); `clip-scan` 0 clipped. The 3 pages without a game title (progress, arcade, play-money) have their own visible headings (arcade h2 "Arcade"; progress h1 "Your numbers"); the title check reads game titles only.
+4. (CHECKED, passes, no change) `picture-gap --min 10 --width 320 --height 568`: 101 pictures, 0 closer than 10 px.
+5. (CHECKED, passes, no change) Lobby shelves at 1280 by 800: first shelf card top 485 px (under 500). At 390 by 844 the shelves sit below the taller phone hero (966 px), as designed.
+- Queue status: set 1865 closed (item 1 shipped as UI-1865-1; items 2 to 5 checked, no change). Set 1866 next: five Vision items from the lane goal, each with its check, written at the start of the next run.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
