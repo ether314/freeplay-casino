@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Decided (set 1608, Three Doors and boost at 667 by 375): the Deal button was 14 px under the fold (landscape census, two routes; 0 at 844 by 390). Fix: zoom 0.9 on the game in the 331 to 400 px band up to 700 px wide. Tried: zoom 0.95 (fold 0, still 18 targets under 44 px); shorter doors (72 px) cleared the targets but left Deal 2 routes under the fold, because the fold is the bet panel's column, not the door row. Kept 0.9: fold priority, with 18 targets under 44 px at 667 by 375 as the recorded cost. Unblock: a bet-panel height change in the Three Doors stage (games lane).
 - Decided (set 1607, desktop 1280 by 720): the 44 px tap rules for the header back link and game links (sets 1577, 1578) pushed 13 routes' action buttons 1 to 33 px under the fold. Fix: the back link and game links keep 44 px but take a -10 px vertical margin (no layout height), and the 44 px bet tools now start at 800 px tall. Tried: a -10 px margin on the bet tools too (folds 0, but Undo and Clear overlapped Spin by 3 px on Roulette at 1024 by 600); reverted. Cost: 1280 by 720 small targets 102 to 86 on the 17 touched routes (bet tools 42 to 45 px there). Fold priority, as decided before.
 - Parked (set 1607, Roulette and Roulette Boost at 1280 by 720): 22 overlapping pairs (Undo and Clear over the Spin row, 11 per route) with the same count on main before this set. Keno and Keno Boost add 8 more at this size. Stage layout issue, as at 360 by 800. Tried: none in this set. Unblock: a stage change in the roulette and keno screens.
 - Closed (set 1603): Lattice Walk and Boost folds at 360 by 800 (113 px) and 412 by 915 (8 px). Fixed by a narrower display grid and tighter board padding in the 420 px band.
@@ -9124,8 +9125,11 @@ The queue has no unblocked item. Five new items, each with its check:
 2. Vision: the 1024 by 768 and 1280 by 720 full-list census (desktop) for folds, overlaps and small targets, with the Keno and Roulette overlaps listed by name. Check: counts recorded; any new overlap named.
 3. Vision: the landscape 667 by 375 full-list census after the 330 band rules. Check: landscape-check exit 0, or the findings named and queued.
 
-## Queue for set 1608 (start item 1 next)
-1. Vision: the landscape 667 by 375 full-list census after the 330 px band rules (landscape-check). Check: landscape-check exit 0, or the findings named and queued.
+## Set 1608 (2026-12-16)
+- Item 1 (landscape 667 by 375 full-list census, 453 screens): sideways 0, dialogs with Close out of reach 0, main action below the viewport 2 (Three Doors and boost, 14 px). Fixed by the 0.9 zoom in the 331 to 400 px band up to 700 px wide (the Set 1608 comment in css/app.css): main action below 0, overlaps 0, targets under 44 px 18 at 667 by 375 (decided, Blocked above); 844 by 390 targets under 44 px 0.
+
+## Queue for set 1609 (start item 1 next)
+1. Vision: the 667 by 375 full-list small-target count (tap-size) after the Three Doors zoom, naming any route over 20 targets. Check: count recorded.
 2. Vision: the 1024 by 768 full-list small-target count (tap-size) to compare with 1024 by 600. Check: count recorded in the census table; any route under 44 px named.
 3. Vision: the full 1280 by 720 tap-size census (after UI-1607 rules), naming the lottery squares and the 42 to 45 px bet tools by route. Check: counts recorded; no new fold.
 
