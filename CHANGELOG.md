@@ -505,6 +505,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Sicbo, Mines and Pick Three fit a 320 by 640 phone
+
+- On a 320 px wide phone no taller than 640 px, the bet dock covered the bottom rows of Sicbo, Mines and Pick Three. Those screens are zoomed to 70% in that size band, so their bottom rows sit above the dock. Taller or wider phones are unchanged.
+
 ## UI lane: Four Doors' doors fit a 360 px phone
 
 - At 380 px wide and less the four doors were 83 px wide in a 70 px column, so each door overlapped its neighbour by 4 px. On those widths each door now fills its column; the 120 px height is unchanged. Wider phones and desktops are unchanged.
