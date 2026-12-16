@@ -9172,7 +9172,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1613 item 5 (header back links at 1024 by 768)
 - The three back links at 35 to 37 px were on marbles (zoom 0.8 in its stage), not a rule miss: the 44 px rule is applied (computed 44 px) and the zoom draws it at 35. A 55 px rule for marbles' back link at 1024 by 600 and up (UI-1613 comment, css/app.css): drawn at 44; folds 0 and overlaps 0 at 1024 by 768, 1280 by 720 and 1024 by 600; marbles' under-44 count 6 to 5 at 1024 by 768. Set 1614 item 2 extended it to Bingo (zoom 0.8, 55 px), Coin Pusher (0.85, 52 px) and Wheel (0.85, 52 px; its stage class is wheel-game): at 1024 by 768 the four back links draw at 44 px, folds 0, overlaps 0 at all three bars. The class name is the trap: `.wheel` matches nothing on the Wheel route.
 
-## Queue for set 1615 (items 1 to 3 parked or tried; set 1616 next)
+## Queue for set 1616 (start item 1 next)
+1. Vision: a regression census at the 360 by 800 phone bar (full list): fold-check and tap-size, after sets 1607 to 1615. Check: folds recorded (set 1605 had 2: Lottery parked and Sum to Ten, fixed); any new fold named; under-44 count recorded against 49.
+2. Vision: the tablet bars after sets 1607 to 1615: 768 by 1024 (fold-check and tap-size, full list). Check: folds 0 expected; any new fold or under-44 route named.
+3. Vision: the 561 by 844 bar (full list fold-check and overlap-check). Check: folds 0 and overlaps 0 expected; any new one named with its cause.
+
+## Queue for set 1615 (items 1 to 3 parked or tried)
 1. (tried and parked in set 1614: craps folds at 0.85; see Blocked) Vision: the stage zoom in the 844 by 390 band for Craps (0.75): measure the bet panel's headroom at zoom 0.85 on craps alone (fold-check, overlap-check). If 0 folds and 0 overlaps, try the same on fivecard and pickrank. Check: fold-check, overlap-check and tap-size at 844 by 390 on those routes; record each figure.
 2. (tried and parked in set 1615, see Blocked) Vision: the Lottery squares at 844 by 390 (`button.lt-num`, 22 px, 49 per route): the landscape band zooms lottery 0.47 (app.css, the 330 to 380 px band), so check the 331 to 400 px band rules for lottery alone. Check: fold-check and overlap-check at 844 by 390 and 667 by 375 on lottery; tap-size counts recorded.
 3. (tried and parked in set 1615, see Blocked) Vision: the mb-pick squares (`button.mb-pick`, 35 px, 5 per route at 1024 by 768 on marbles, bingo and the others): name the owning zoom and test a 44 px square with fold-check and overlap-check at 1024 by 768. Check: counts recorded; 0 folds, 0 overlaps.
