@@ -9472,7 +9472,7 @@ The queue has no unblocked item. Five new items, each with its check:
 
 ## Set 1657 items 1 to 3 (2026-12-16)
 - Item 1, full 1024 by 768 run: 489 routes, 9467 controls, 134 behind an open modal, 0 known, 8 pairs (exit 1). All 8 are the Dial Window corner pairs; added the 1024x768 key (known 8, 0 pairs).
-- Item 2, Roulette's 0 cell after a scroll at 360 by 800 (134 and 117 px after 400 px) and 375 by 667 (373 and 373 at 773 px... the 0 cell is the element at its centre on all four routes at both bars: 360 by 800 hit is the 0 button on roulette and rouletteboost; 375 by 667 the same). Reachable by scroll on both bars.
+- Item 2, Roulette's 0 cell after a 400 px scroll: at 360 by 800 the cell moves from 773 to 373 px (roulette and rouletteboost); at 375 by 667 from 534 to 134 px (roulette) and 517 to 117 px (rouletteboost). On all four routes the element at the cell's centre is the 0 button. Reachable by scroll on both bars.
 - Item 3, full 768 by 1024 run: 489 routes, the same 8 Dial Window pairs (exit 1). Added the 768x1024 key (known 8, 0 pairs).
 
 ## Queue for set 1658 (set 1657 done; items 1 to 3 next)
