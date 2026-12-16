@@ -9036,9 +9036,13 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2 (412 by 915 census, set 1558 routes, 50): folds 0, under 44 px 0 (630 targets).
 - Item 3 (1024 by 600 census, same routes): folds 0, under 44 px 0 (630 targets).
 
-## Queue for set 1567 (start item 1 next)
-1. Census at 900 by 600 and 1024 by 768 (tablet bars) on the set 1558 routes: fold-check and tap-size recorded. Check: counts recorded; no route folds at either size.
-2. Census at 320 by 568 (portrait, the smallest phone) on the set 1558 routes: fold-check and tap-size recorded. Check: counts recorded; the 320 by 568 trade-offs are named in Blocked, and no new fold.
+## Set 1567 (2026-12-16)
+- Item 1 (900 by 600 and 1024 by 768 census, set 1558 routes): folds 0 and under 44 px 0 at both sizes (630 targets each).
+- Item 2 (320 by 568 portrait census, set 1558 routes): under 44 px 0 (630 targets), but folds 50 of 50 routes: every game's main action sits 30 to 170 px under the 568 px fold. 320 by 568 is not one of the committed bars in CLAUDE.md (390 by 844 and 412 by 915; 360 by 800 and 561 by 844 secondary), so no fix this set. Decided: recorded as the smallest-phone census, not a regression. Unblock if the owner adds it as a bar.
+
+## Queue for set 1567 (item 3 next)
+1. (done in set 1567: 0 folds, 0 under 44 px at both sizes.)
+2. (done in set 1567: 50 folds at 320 by 568, not a committed bar; recorded.)
 3. Vision: the 44 px tap minimum on the 41 px Compass Pick and Boost targets at 360 by 800 (set 1524 trade-off): probe whether a width-only padding rule can reach 44 px without a fold. Check: under 44 px 0 at 360 by 800 with fold-check 0.
 
 ## Queue for set 1565 (start item 1 next)
