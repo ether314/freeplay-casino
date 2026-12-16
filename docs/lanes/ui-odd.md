@@ -9050,14 +9050,20 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1572 (2026-12-16)
 - Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
 
+## Queue for set 1577 (item 1 next)
+1. Vision (desktop): the header back link at 1280 by 720 is 24 px tall on all 50 routes. Give `a.back` a 44 px min-height at min-width 1024 px and min-height 600 px, in css/app.css only. Check: tap-size under 44 px drops by 50 at 1280 by 720; fold-check 0; overlap-check 0.
+2. Vision (desktop): `button.link` at 79 by 26 px on 34 routes at 1280 by 720: find its rule and give it a 44 px min-height in the same band. Check: under 44 px drops by 34; overlap-check 0.
+3. Vision: decide whether the desktop bar (1280 by 720) joins the committed bars in CLAUDE.md. Record the decision in the notes with the reason. Check: the decision is written in the notes.
+
 ## Set 1575 (2026-12-16)
 - Item 1 (text-range probe, header back link against the title box at 360 by 800, set 1558 routes, scratch `titleback.cjs`): intersecting pairs 0 of 50 routes.
 - Item 2 (768 by 1024 tablet portrait, set 1558 routes): folds 0, under 44 px 0 (630 targets), overlapping pairs 0 (882 controls).
+- Item 3 (1280 by 720 desktop landscape, set 1558 routes): folds 0, overlapping pairs 0 (882 controls). Under 44 px: 234 of 630, on every route: the header back link (`a.back`, 66 by 24 px, 50 of 50) and button.link (79 by 26 px, 34 routes), and a 42 px button (50 routes). This is a desktop mouse surface, not a committed phone bar, so it is recorded as a finding, not fixed in this set. Queued as the next Vision item (a desktop back-link height of 44 px at 1024 px and wider).
 
 ## Queue for set 1576 (item 3 next)
 1. (done in set 1575: 0 intersecting pairs.)
 2. (done in set 1575: 0 folds, 0 under 44 px, 0 overlaps at 768 by 1024.)
-3. Vision: a 1280 by 720 desktop-landscape census on the set 1558 routes: overlap-check and fold-check recorded. Check: counts recorded; no route overlaps.
+3. (done in set 1575: 0 folds, 0 overlaps; 234 small desktop targets recorded.)
 
 ## Set 1574 (2026-12-16)
 - Item 1 (overlap-check at 1024 by 600, set 1558 routes): overlapping pairs 0 (882 controls).
