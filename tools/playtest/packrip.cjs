@@ -359,6 +359,8 @@ server.listen(0, '127.0.0.1', async () => {
       await sp.locator('.pr-pip.on').last().click();
       await sp.waitForSelector('[role="dialog"] .pr-face.big');
       await sp.waitForTimeout(400);
+      // wait for the card's art and frame to finish loading (a busy machine took longer than 400 ms); a picture that never loads still fails the check below after 6 s
+      await sp.waitForFunction(() => { const f = document.querySelector('[role="dialog"] .pr-face.big'); const ok = (i) => !!i && i.complete && i.naturalWidth > 0; return !!f && ok(f.querySelector('.pr-art img')) && ok(f.querySelector('.pr-frame')); }, null, { timeout: 6000 }).catch(() => {});
       const sface = await sp.evaluate(() => { const f = document.querySelector('[role="dialog"] .pr-face.big'); const ok = (i) => !!i && i.complete && i.naturalWidth > 0; return { code: f.querySelector('.pr-code').textContent, set: f.dataset.set, art: ok(f.querySelector('.pr-art img')), frame: ok(f.querySelector('.pr-frame')) }; });
       check(new RegExp(`^${S.code}-\\d{3}$`).test(sface.code) && sface.set === S.id && sface.art && sface.frame, `a ${S.name} card carries its own code (${sface.code}) and its art and frame load`);
       await sp.screenshot({ path: path.join(outDir, `packrip-${S.id}-view-390.png`) });
