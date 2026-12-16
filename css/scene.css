@@ -142,12 +142,10 @@ html .coin3d:not(.is-flip) { filter: none; } /* a filter flattens preserve-3d, s
 .hero-card.has3d .hero-gems { display: none; }
 /* the card is 608 px of content on a laptop: the 3D coin gets its own column beside the copy, at full brightness */
 @container (max-width: 620px) {
-  .hero-text { max-width: 60%; }
   .hero-3d { width: 40%; }
 }
 /* phones stack the copy across the full card, so the 3D coin sits behind it, faded */
 @container (max-width: 420px) {
-  .hero-text { max-width: none; }
   /* up and to the right, behind the title, so the body copy stays clear */
   /* the coin is shorter and higher, so it clears the title's first line ("Welcome to the"): it sat on "THE" at 390 px (UI lane, V4) */
   .hero-3d { opacity: 0.55; width: 50%; height: 34%; top: 10px; bottom: auto; right: -2%; }
