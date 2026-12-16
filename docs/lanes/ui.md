@@ -55346,4 +55346,12 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 2. Focus returns to its opener after "Your numbers" and each Paytable at 1280 by 800: `node tools/ui/focus-return.cjs --width 1280 --height 800`. Check: exit 0.
 3. Heading structure of the lobby: `node tools/ui/headings.cjs --ids lobby`. Check: exit 0, one h1 and no skipped levels.
 4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1948 queued. Start item 1 at the next run.
+- Set 1948 results (2026-12-16): 1 PASS (tap-size lobby 320 x 568: 144 targets, 0 under 44 px); 2 PASS (focus-return 1280 x 800: 707 dialogs, 0 lost focus); 3 PASS (headings lobby: clean, one title heading); no CSS change. 4 ship.
+- Queue status: set 1948 closed. Set 1949 next, written below.
+
+## Set 1949: lobby overlap and phone-landscape at the smallest sizes (written 2026-12-16)
+1. No lobby tile parts overlap at 390 by 844 with best-seed data: `node tools/ui/tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0, or each overlapping pair named with a fix or a reason.
+2. No lobby labels overlap their partners at 1280 by 800: `node tools/ui/overlap-check.cjs --ids lobby --width 1280 --height 800`. Check: exit 0.
+3. The lobby at the smallest phone held sideways: `node tools/ui/landscape-check.cjs --viewports 320x568 --ids lobby`. Check: exit 0, or each finding named with a reason.
+4. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1949 queued. Start item 1 at the next run.
