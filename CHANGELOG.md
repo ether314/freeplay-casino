@@ -469,6 +469,10 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
 
+## UI lane: The arcade's text links are 44 px tall on a desktop screen
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the arcade's links (the next game, the achievements count and the level) have 44 px tap areas. The lines keep their height. Nothing changes on phones.
+
 ## UI lane: Crash's auto buttons are taller on a desktop screen
 
 - On a desktop screen, the Crash screen's tap targets (auto buttons, bet buttons and the back link) draw at 44 px or more at 1280 by 720 and 1024 by 600; they were 34 to 40 px. The Crash screen's layout does not change, and nothing changes on phones.

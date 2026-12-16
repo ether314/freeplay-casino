@@ -3146,6 +3146,11 @@ body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff; }
   body .game.crash .game-head a.back, body .game.crashboost .game-head a.back { min-height: 49px; }
 }
 
+/* Set 1612: the arcade's text links (the next game, the achievements count and the level) are 44 px tall on a desktop screen (1024 px wide, 600 px tall or more) with a -10 px margin, so the lines keep their height. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  body .arcade-next a, body .arcade-achs a, body .arcade-level a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -4px; }
+}
+
 /* Set 1610: the arcade's back link (a.mg-back, and the mini-game screens) is 44 px tall on a desktop screen (1024 px wide, 600 px tall or more) with a -4 px vertical margin, so its 36 px line keeps the layout height. */
 @media (min-width: 1024px) and (min-height: 600px) {
   body a.mg-back { min-height: 44px; margin-block: -4px; }
