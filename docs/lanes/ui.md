@@ -54900,4 +54900,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. A check that the removed `.hero-*` rules were not used by a game: `grep -rn "hero-eyebrow\|hero-text" js/ tools/ index.html` returns nothing. Check: exit 1 from grep (no hits), recorded.
 4. Lobby screenshot at 390 by 844 after the cleanup (the hero is unchanged): read the frame, record "same as before". Check: the frame is read.
 5. Ship the cleanup with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice` after items 1 to 4 are recorded.
-- Queue status: set 1912 queued. Start item 1 at the next run.
+## Set 1912 results (2026-12-16)
+- Item 1 (DONE, KEPT, the scanner was wrong): `.chip.c1000` and `.chip.c5000` are built: js/games/wheel.js builds `'chip c' + v` for `[100, 500, 1000, 5000]`, and the other chip rows use the CHIPS values. The rules stay.
+- Item 2 (DONE, KEPT, the scanner was wrong): `.gdf-glint.g4` is built: js/games/gumdropfalls.js builds `'gdf-glint g' + k` for k 0 to 5. The `.hero-gems .g4` rules in app.css (line 158) and scene.css (line 244) are a different selector; see set 1913.
+- Item 3 (DONE, clean): `grep -rn "hero-eyebrow\|hero-text" js/ tools/ index.html`: no hits.
+- Item 4 (DONE, covered): the lobby's computed styles are unchanged by the set 1911 cleanup (`style-diff`: 0 of 5,060 at 390 px, 0 of 5,092 at 1280 px), so the frame is the same; no new screenshot.
+- Finding (recorded for set 1913): `.hero-card`, `.hero-gems` and `.flat-hero` have no user in js/ or index.html (the old hero was replaced by the banner `.fb`), yet app.css (15 mentions) and scene.css (6) still carry their rules. The `.hero` class itself is live (js/lobby.js 736).
+
+## Set 1913: the old hero's rules (written 2026-12-16)
+1. Confirm the family is dead: `grep -rn "hero-card\|hero-gems\|flat-hero" js/ index.html tools/playtest/` returns only the playtest probe that names it. Check: the hits are listed in the notes; any live use found stops the item.
+2. Remove the `.hero-card`, `.hero-gems` and `.flat-hero` rules from css/app.css and css/scene.css, keeping every rule for `.hero`, `.hero .claim` and `.fb`. Check: the edit shows only those selectors removed (`git diff --stat`).
+3. Lobby style-diff against the previous build (a `git worktree` of HEAD before the edit, then the edited build twice as noise): `style-diff compare` exit 0.
+4. Lobby audit at 390 and 1280: `node tools/ui/audit.cjs --ids lobby --widths 390,1280`. Check: exit 0.
+5. Ship: `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`. Check: exit 0.
+- Queue status: set 1913 queued. Start item 1 at the next run.
