@@ -9128,10 +9128,20 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1608 (2026-12-16)
 - Item 1 (landscape 667 by 375 full-list census, 453 screens): sideways 0, dialogs with Close out of reach 0, main action below the viewport 2 (Three Doors and boost, 14 px). Fixed by the 0.9 zoom in the 331 to 400 px band up to 700 px wide (the Set 1608 comment in css/app.css): main action below 0, overlaps 0, targets under 44 px 18 at 667 by 375 (decided, Blocked above); 844 by 390 targets under 44 px 0.
 
+## Set 1607 (continued, 2026-12-16)
+- The first set 1607 ship made the bet tools 44 px only from 800 px tall. The full 1280 by 720 tap census then read 1534 targets under 44 px (mostly 42 px bet and Deal buttons on about 100 routes), so that trade was too costly. The final rule: from 600 to 799 px tall the bet tools are 44 px with a -10 px margin, except Roulette and Roulette Boost; 800 px and up keeps the plain 44 px rule.
+- Result (full lists, 455 routes): 1280 by 720 folds 0 (454 action buttons measured); 1024 by 600 overlaps 0 (8651 controls, 134 behind a modal); 1280 by 720 targets under 44 px 335 of 5885 (was 1534). The 335: Keno board cells 160 (34 px, Keno and boost), Lottery squares 49 (decided, Blocked), step buttons 26, pm buttons 16, arcade back link 9, crash auto 8, back links 7, bet and Deal buttons 17 at 35 to 54 px, coin pusher and whack 1 each. Not changed: Keno cells (a board size decision, parked at 360 by 800 too), the rest recorded for the next set.
+- Roulette at 1280 by 720: 22 overlapping pairs (parked above). Its tools stay at the 1578 rule (800 px tall and up) and at 1280 by 720 they are 42 px.
+
 ## Set 1609 (2026-12-16)
 - Item 1 (667 by 375 small targets, after set 1608): 18 under 44 px on Three Doors and boost (the decided cost, Blocked above); every other route under 44 px 0 at this bar.
 - Item 2 (1024 by 768 full-list tap census, 450 routes): 69 targets under 44 px of 5920 (1 search clear button checked). By route: marbles 6; slots, gem3d, vaultrush, slotsboost, pride, greed, wrath, envy, sloth, gluttony, lust, girls, wheel 4 each; vaultboost 3, gemhd 3, arcade 3; bingo 1, coinpusher 1. Folds at this bar were 0 in the set 1607 census.
 - By kind: the +/- step buttons (button.step, 24 to 27 px, 28 targets), the pm buttons (button.pm-btn, 30 to 35 px, about 27), the mb-pick squares (35 px, 5) and the back link (35 to 37 px, 3). The back link is the set 1607 rule and sits under 44 px here, so the rule's match at 1024 by 768 is not complete. Not changed in this set: the step and pm buttons are in the game-specific stages (a per-game size decision), and the next set reads the back link's computed height before any rule.
+
+## Queue for set 1610 (start item 1 next)
+1. Vision: the arcade back link (`a.mg-back`, 87 by 36 px, 9 targets at 1280 by 720) and the header back links (`a.back`, 7 targets at 54 by 35 px): give them the negative-margin 44 px pattern from 600 px tall, if the arcade's own header allows it. Check: tap-size at 1280 by 720 on the arcade routes and the back-link routes; fold-check and overlap-check at 1280 by 720 and 1024 by 600 unchanged.
+2. Vision: the +/- step buttons (`button.step`, 22 to 24 px, 26 targets at 1280 by 720 and 28 at 1024 by 768) in the games that use them. Find the owning stages first (the `grep` of `button.step` in js/games and css), then decide per family. Check: tap-size counts at both bars; no new fold or overlap.
+3. Vision: the crash auto buttons (`button.crash-auto`, 52 by 34 px, 8 targets) and the pm buttons (`button.pm-btn`, 33 px tall, 16 targets at 1280 by 720). Check: tap-size counts; no new fold at 1280 by 720, 844 by 390 and 390 by 844.
 
 ## Queue for set 1609 (items 1 and 2 done in set 1609; start item 3 next)
 1. (done: 667 by 375 targets, 18 on Three Doors, decided.)

@@ -475,7 +475,7 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 ## UI lane: Desktop games at 1280 by 720 keep their Deal button on screen
 
-- On a short desktop screen (1280 by 720), Lattice Walk and its boost, Baccarat, Pachinko, Wheel, Mines and others had their action button 1 to 33 px under the fold. The 44 px tap sizes for the header back link and the bet tools added that height. The header back link and the game links keep their 44 px tap area but take a negative vertical margin, so the page height does not change. The bet tools are 44 px only from 800 px tall, since a negative margin there overlapped Spin on Roulette at 1024 by 600. Lattice Walk's board is narrower on a short desktop screen. Nothing changes on phones or taller screens.
+- On a short desktop screen (1280 by 720), Lattice Walk and its boost, Baccarat, Pachinko, Wheel, Mines and others had their action button 1 to 33 px under the fold. The 44 px tap sizes for the header back link and the bet tools added that height. The header back link and the game links keep their 44 px tap area but take a negative vertical margin, so the page height does not change. The bet tools are 44 px from 600 px tall too, with the same margin, except on Roulette, where the margin overlapped Spin at 1024 by 600. Lattice Walk's board is narrower on a short desktop screen. Nothing changes on phones or taller screens.
 
 ## UI lane: Sum to Ten and its boost fit on a 360 by 800 phone
 
