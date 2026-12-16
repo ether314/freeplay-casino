@@ -9277,8 +9277,11 @@ The queue has no unblocked item. Five new items, each with its check:
 - Gumdrop Falls and boost: the plus button of the bet stepper ran 6 px into SPIN (stepper 188 px, from 30 to 218, against SPIN at 212). Fixed: `body .game:is(.gumdropfalls, .gumdropfallsboost) .gdf-stepper .gdf-bet-val { min-width: 72px }` at 340 px and less (app.css, so the games lane's gumdropfalls.css is not touched). Overlaps 2 to 0 on both; folds stay 2 on both, measured before the change too (pre-existing: SPIN is below the 640 px fold at this size). Queued for set 1631 to fix the fold.
 - Pack Rip at 320 by 640: 1 pair, the Sprout Pack rip button (150 by 32 px overlap) against the Rip pack label. Not yet tried: queued for set 1631.
 
+## Set 1631 item 1 (Gumdrop Falls fold at 320 by 640, 2026-12-16)
+- SPIN's bottom was 752 px at rest (fold 640) on both routes, pre-existing (set 1630 measured it before its change too). The stage (gdf-stage, 205 to 832) holds SPIN at its foot. Zoom on the stage only: 80 percent leaves SPIN at 670 px (not enough); 75 percent puts it inside the fold, folds 0, overlaps 0 (2 routes). Rule: `body .game:is(.gumdropfalls, .gumdropfallsboost) .gdf-stage { zoom: 0.75 }` at 340 px and less, 660 px and less (app.css, set 1631). 390 by 844 fold check unchanged (0 folds).
+
 ## Queue for set 1631 (next; written 2026-12-16)
-1. Gumdrop Falls and boost at 320 by 640: SPIN is below the fold (2 folds, pre-existing). Measure the stage and bet row heights at that size and try a 340-and-under, 660-and-under band zoom on the stage (not the dock). Check: fold-check at 320 by 640 0 for both; overlap-check 0 kept; 390 by 844 unchanged.
+1. (done in set 1631: 75 percent stage zoom, folds 0) Gumdrop Falls and boost at 320 by 640: SPIN is below the fold (2 folds, pre-existing). Measure the stage and bet row heights at that size and try a 340-and-under, 660-and-under band zoom on the stage (not the dock). Check: fold-check at 320 by 640 0 for both; overlap-check 0 kept; 390 by 844 unchanged.
 2. Pack Rip at 320 by 640: the Sprout Pack rip button overlaps the Rip pack label by 32 px. Measure both boxes; fix by a margin on the pack screen at 340 px and less only. Check: overlap-check on packrip at 320 by 640 0; 390 by 844 packrip overlaps 0.
 3. Vision: an overlap sweep at 1280 by 1024 (a 5:4 desktop window). Check: overlapping pairs recorded; any new pair fixed or parked.
 
