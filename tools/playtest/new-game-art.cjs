@@ -9,7 +9,7 @@ const server = http.createServer((req, res) => {
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
 });
 const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'newart-'));
-const IDS = ['geartrain', 'cheapestroute', 'symmetrygrid', 'mirrormaze', 'tidepools', 'roombooking', 'mapcolors', 'hailstone', 'treeheight', 'stacksort', 'heapswaps', 'linkup', 'towermoves', 'pancakesort', 'nimheaps', 'slidepuzzle', 'latincheck', 'roundrobin', 'codebreaker', 'magicsquare', 'subsetsum', 'pairingup', 'mirrorrun', 'ladderclimb', 'chainreact', 'waterjugs', 'bitflip', 'stablematch', 'parkinglot', 'longestclimb', 'cointowers', 'bridgehands', 'ropeknots', 'lanternrow', 'elevatorstops', 'tilespiral', 'dominolinks', 'seatingchart', 'weighingscale', 'beadstring', 'tightrope', 'rollingdie', 'tugofwar', 'hatcheck', 'dicehands', 'oddone', 'coupondice', 'ladderrungs', 'mailboxmix', 'pairingdice', 'lowdrop', 'rundice', 'mirrordice', 'sumedge', 'gapdice', 'spreaddice', 'evenoddsplit', 'secondhigh', 'dicedifference', 'headsrow', 'cardpair', 'luckypairs', 'diceorder'];
+const IDS = ['geartrain', 'cheapestroute', 'symmetrygrid', 'mirrormaze', 'tidepools', 'roombooking', 'mapcolors', 'hailstone', 'treeheight', 'stacksort', 'heapswaps', 'linkup', 'towermoves', 'pancakesort', 'nimheaps', 'slidepuzzle', 'latincheck', 'roundrobin', 'codebreaker', 'magicsquare', 'subsetsum', 'pairingup', 'mirrorrun', 'ladderclimb', 'chainreact', 'waterjugs', 'bitflip', 'stablematch', 'parkinglot', 'longestclimb', 'cointowers', 'bridgehands', 'ropeknots', 'lanternrow', 'elevatorstops', 'tilespiral', 'dominolinks', 'seatingchart', 'weighingscale', 'beadstring', 'tightrope', 'rollingdie', 'tugofwar', 'hatcheck', 'dicehands', 'oddone', 'coupondice', 'ladderrungs', 'mailboxmix', 'pairingdice', 'lowdrop', 'rundice', 'mirrordice', 'sumedge', 'gapdice', 'spreaddice', 'evenoddsplit', 'secondhigh', 'dicedifference', 'headsrow', 'cardpair', 'luckypairs', 'diceorder', 'latticewalk', 'urndraw'];
 server.listen(0, '127.0.0.1', async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
@@ -29,20 +29,21 @@ server.listen(0, '127.0.0.1', async () => {
         const tile = page.locator(`a.tile[href="#/${id}${suffix}"]`);
         check(await tile.count() === 1, `${width}px: the lobby has a tile for ${id}${suffix}`);
         await tile.scrollIntoViewIfNeeded();
-        await page.waitForSelector(`a.tile[href="#/${id}${suffix}"] .art-ga svg.ga-svg`, { timeout: 5000 }).catch(() => {});
+        await page.waitForSelector(`a.tile[href="#/${id}${suffix}"] .art-ga svg.ga-svg, a.tile[href="#/${id}${suffix}"] .art[class*="-cover-"] img`, { timeout: 5000 }).catch(() => {});
+        // a picture is either the game's own SVG (.art-ga) or, since the art lane's table covers, a rendered cover image (.art-table-cover, .art-coin-cover and the like)
         const info = await tile.evaluate((t) => {
-          const art = t.querySelector('.art-ga');
-          const svg = art && art.querySelector('svg.ga-svg');
-          if (!svg) return null;
-          const a = art.getBoundingClientRect(), s = svg.getBoundingClientRect(), tr = t.getBoundingClientRect();
-          return { cls: [...art.classList].find((c) => c.startsWith('art-ga-')), w: Math.round(s.width), h: Math.round(s.height), inside: s.left >= tr.left - 1 && s.right <= tr.right + 1 && s.top >= a.top - 1 && s.bottom <= a.bottom + 1, shapes: svg.querySelectorAll('*').length };
+          const art = t.querySelector('.art-ga') || t.querySelector('.art[class*="-cover-"]');
+          const pic = art && (art.querySelector('svg.ga-svg') || art.querySelector('img'));
+          if (!pic) return null;
+          const a = art.getBoundingClientRect(), s = pic.getBoundingClientRect(), tr = t.getBoundingClientRect();
+          return { cls: [...art.classList].find((c) => c.startsWith('art-ga-') || /^art-[a-z]+-cover-/.test(c)), w: Math.round(s.width), h: Math.round(s.height), inside: s.left >= tr.left - 1 && s.right <= tr.right + 1 && s.top >= a.top - 1 && s.bottom <= a.bottom + 1, shapes: pic.tagName.toLowerCase() === 'img' ? 3 : pic.querySelectorAll('*').length };
         });
         if (!info) throw new Error(`${width}px: ${id}${suffix} has no new picture`);
         if (info.w < 60 || info.h < 40 || !info.inside || info.shapes < 3) throw new Error(`${width}px: ${id}${suffix} picture is ${JSON.stringify(info)}`);
         styles.add(info.cls);
         if (suffix === '') await tile.screenshot({ path: path.join(outDir, `${id}-${width}.png`) });
       }
-      check(styles.size === 63, `${width}px: sixty-three different pictures (${[...styles].join(', ')})`);
+      check(styles.size === 65, `${width}px: sixty-five different pictures (${[...styles].join(', ')})`);
       await page.context().close();
     }
     check(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors[0] : ''));

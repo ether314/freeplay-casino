@@ -9050,8 +9050,37 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1572 (2026-12-16)
 - Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
 
-## Queue for set 1574 (item 1 next)
-1. Vision: a fold-and-tap census on the 25-family group at 412 by 915 landscape-free portrait is not needed (0); instead measure 1024 by 600 overlaps on the set 1558 routes (overlap-check). Check: overlapping pairs 0 at 1024 by 600.
+## Queue for set 1578 (item 1 next)
+1. Vision (desktop): the 42 to 66 px `button.btn` targets, 3 per route at 1280 by 720 (set 1558 routes, 150 in all): find the game classes and set 44 px min-height in the desktop band. Check: under 44 px drops; fold-check 0 at 1280 by 720 and 1024 by 600; overlap-check 0.
+2. Vision: the desktop bar decision (see item 3 of set 1575) recorded in the notes. Check: decision written with the reason.
+3. Vision: add the desktop census to the census table in the notes (1280 by 720: 150 under 44 px). Check: table row present.
+
+## Set 1577 (2026-12-16)
+- Items 1 and 2 (desktop back link and game links, 1024 px wide and 600 px tall or more): `a.back` at 44 px and `button.link` at 44 px. At 1280 by 720 (set 1558 routes): under 44 px down from 234 to 150 (the 50 back links and 34 links are fixed; the 150 left are `button.btn` at 42 to 66 px, 3 per route, carried to the queue). Folds 0 and overlaps 0 at 1280 by 720 and 1024 by 600; 390 by 844 folds 0 and under 44 px 0.
+
+## Queue for set 1578 (item 1 next)
+1. (done in set 1577: back link 44 px; under 44 px 234 to 184.)
+2. (done in set 1577: game links 44 px; under 44 px 184 to 150.)
+3. Vision: decide whether the desktop bar (1280 by 720) joins the committed bars in CLAUDE.md. Record the decision in the notes with the reason. Check: the decision is written in the notes.
+
+## Set 1575 (2026-12-16)
+- Item 1 (text-range probe, header back link against the title box at 360 by 800, set 1558 routes, scratch `titleback.cjs`): intersecting pairs 0 of 50 routes.
+- Item 2 (768 by 1024 tablet portrait, set 1558 routes): folds 0, under 44 px 0 (630 targets), overlapping pairs 0 (882 controls).
+- Item 3 (1280 by 720 desktop landscape, set 1558 routes): folds 0, overlapping pairs 0 (882 controls). Under 44 px: 234 of 630, on every route: the header back link (`a.back`, 66 by 24 px, 50 of 50) and button.link (79 by 26 px, 34 routes), and a 42 px button (50 routes). This is a desktop mouse surface, not a committed phone bar, so it is recorded as a finding, not fixed in this set. Queued as the next Vision item (a desktop back-link height of 44 px at 1024 px and wider).
+
+## Queue for set 1576 (item 3 next)
+1. (done in set 1575: 0 intersecting pairs.)
+2. (done in set 1575: 0 folds, 0 under 44 px, 0 overlaps at 768 by 1024.)
+3. (done in set 1575: 0 folds, 0 overlaps; 234 small desktop targets recorded.)
+
+## Set 1574 (2026-12-16)
+- Item 1 (overlap-check at 1024 by 600, set 1558 routes): overlapping pairs 0 (882 controls).
+
+- Item 2 (568 by 320 fold census, set 1558 routes): folds 0 of 50 (the landscape rules of sets 1560 to 1562 hold). No offsets to rank, so the worst-four note is not needed.
+- Item 3 (360 by 800 header back link against the title): overlap-check on the 50 routes at 360 by 800 covers the back link as a control, and reports 0 overlapping pairs (882 controls, set 1570 run). The title is text, not a control, so this check does not cover it; carried to the next queue as a text-range probe.
+
+## Queue for set 1575 (start item 1 next)
+1. (done in set 1574: 0 overlapping pairs at 1024 by 600.)
 2. Vision: measure the 568 by 320 fold census for the set 1558 routes only, to name the 4 games that fold most, as a note for the next probe. Check: the four largest fold offsets are recorded in the notes.
 3. Vision: check that the 360 by 800 header back link (set 1570) does not overlap the game title at 360 by 800 (overlap-check on the 50 routes). Check: overlapping pairs 0 with the title included.
 

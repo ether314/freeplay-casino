@@ -1497,3 +1497,27 @@ export const artDiceOrder = () => {
   });
   return frame('diceorder', ...out);
 };
+
+export const artLatticeWalk = () => {
+  // a 6 by 6 grid with a walk of right and down steps from the top-left cell to an exit on the bottom row, the exit gold
+  const out = [];
+  const cell = 17, x0 = 21, y0 = 22;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) out.push(el('rect', { x: x0 + c * cell, y: y0 + r * cell, width: cell - 2, height: cell - 2, rx: 3, fill: 'rgba(255,255,255,0.12)', stroke: 'rgba(255,255,255,0.3)', 'stroke-width': 1 }));
+  const path = [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [3, 2], [3, 3], [4, 3], [5, 3]];
+  const pts = path.map(([r, c]) => `${x0 + c * cell + (cell - 2) / 2},${y0 + r * cell + (cell - 2) / 2}`).join(' ');
+  out.push(el('polyline', { points: pts, fill: 'none', stroke: '#fffdf6', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  out.push(el('rect', { x: x0 + 3 * cell, y: y0 + 5 * cell, width: cell - 2, height: cell - 2, rx: 3, fill: GOLD, stroke: '#fff3c4', 'stroke-width': 2 }));
+  out.push(el('circle', { cx: x0 + (cell - 2) / 2, cy: y0 + (cell - 2) / 2, r: 4.5, fill: TEAL }));
+  return frame('latticewalk', ...out);
+};
+
+export const artUrnDraw = () => {
+  // an urn with six balls (three red, two blue, one gold) and three of them drawn out below it
+  const out = [];
+  out.push(el('path', { d: 'M52 34 Q52 22 66 22 L134 22 Q148 22 148 34 L142 82 Q140 92 128 92 L72 92 Q60 92 58 82 Z', fill: 'rgba(255,255,255,0.1)', stroke: '#b9b2c9', 'stroke-width': 3 }));
+  const inside = [[78, 64, '#c0262d'], [100, 58, '#c0262d'], [122, 64, '#2f5fd0'], [88, 80, '#c0262d'], [112, 80, '#2f5fd0'], [100, 74, GOLD]];
+  inside.forEach(([x, y, f]) => out.push(el('circle', { cx: x, cy: y, r: 9, fill: f, stroke: INK, 'stroke-width': 1.5 })));
+  const drawn = [[60, 116, '#c0262d'], [100, 116, GOLD], [140, 116, '#2f5fd0']];
+  drawn.forEach(([x, y, f], i) => out.push(el('circle', { cx: x, cy: y, r: 11, fill: f, stroke: i === 1 ? '#fff3c4' : INK, 'stroke-width': i === 1 ? 3.5 : 1.5 })));
+  return frame('urndraw', ...out);
+};
