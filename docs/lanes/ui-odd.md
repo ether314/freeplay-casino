@@ -9050,9 +9050,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1572 (2026-12-16)
 - Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
 
-## Queue for set 1575 (start item 1 next)
+## Set 1575 (2026-12-16)
+- Item 2 (768 by 1024 tablet portrait, set 1558 routes): folds 0, under 44 px 0 (630 targets), overlapping pairs 0 (882 controls).
+
+## Queue for set 1575 (item 1 next)
 1. Text-range probe: the header title and the back link at 360 by 800 on the set 1558 routes: the title box and the back link box must not intersect. Check: 0 intersecting pairs.
-2. Tablet check at 768 by 1024 (portrait tablet bar) on the set 1558 routes: fold-check and tap-size recorded. Check: counts recorded; no new fold.
+2. (done in set 1575: 0 folds, 0 under 44 px, 0 overlaps at 768 by 1024.)
 3. Vision: a 1280 by 720 desktop-landscape census on the set 1558 routes: overlap-check and fold-check recorded. Check: counts recorded; no route overlaps.
 
 ## Set 1574 (2026-12-16)
