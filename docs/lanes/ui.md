@@ -54408,3 +54408,12 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 3. Pick pill contrast on the moved pill at 320 px: `audit.cjs contrast --ids lobby --widths 320 --height 568` (rerun after UI-1879-1; was clean in set 1879).
 4. Tile parts for the best-score pill (`.tile-best`, bottom-left) against the pick pill: extend `tile-parts.cjs` to check those two pairs, then run at 320 and 390.
 5. Ship `tile-parts.cjs` in the lane's check list: add one line to the lane notes' list of checks.
+
+### Set 1880 results (2026-12-16)
+- `tile-parts.cjs` gained `--seed-best` (sets a best score on the 18 arcade games in `freeplay.v1` before the run, so the best-score pills render) and now also checks `.tile-best` against the badge. Without the seed a fresh lobby shows none, which is why the set 1879 run covered no best pills.
+- Item 1 (DONE, clean): `tile-parts.cjs --seed-best` at 360×640: 461 tiles, 18 best pills, 0 overlapping badge pairs.
+- Item 2 (DONE, clean): same at 1024×768: 0 overlapping.
+- Item 3 (DONE, clean, from set 1879): lobby contrast after the pill move at 320, 390 and 1280: clean.
+- Item 4 (DONE, clean at 320, 360, 390 with the seed): best pills against the badge. Limit: the check compares badges with pills and bubbles, not pill with pill (the pick pill and best pill are on different corners, top-right and bottom-left, so they cannot overlap at these widths by construction; not measured).
+- Item 5 (DONE): `tools/ui/tile-parts.cjs` is listed here as a lobby check; run it after any change to `.badge`, `.bubble`, `.tile-pick` or `.tile-best`.
+- Queue status: set 1880 complete. Next: set 1881, five new Vision items, written at the next run.

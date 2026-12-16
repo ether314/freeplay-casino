@@ -2,7 +2,9 @@
 // (.bubble), the "Today's pick" pill (.tile-pick) and the best-score pills. overlap-check.cjs measures
 // controls only, so it cannot see these; the HOLD & WIN fault (UI-1878-1) was a bubble over the badge.
 //
-// Usage: node tools/ui/tile-parts.cjs [--width 390] [--height 844]
+// Usage: node tools/ui/tile-parts.cjs [--width 390] [--height 844] [--seed-best]
+//   --seed-best stores a best score for the 18 arcade games before the run, so the best-score pills render
+//   (a fresh page has none). Added in set 1880.
 // Prints one row per overlapping pair and a summary. Exits 1 on any overlap, 0 otherwise. Added in set 1879 (ui lane).
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -27,6 +29,11 @@ const srv = http.createServer((q, r) => {
   const port = srv.address().port;
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
+  if (process.argv.includes('--seed-best')) {
+    const ids = ['gemstack','gembreaker','bingo','marbles','lottery','penalty','gemswap','pachinko','coinpusher','whack','stack','reaction','catch','echo','strike','lockpick','dig','memory'];
+    const best = Object.fromEntries(ids.map((id) => [id, 100]));
+    await pg.addInitScript((best) => { try { localStorage.setItem('freeplay.v1', JSON.stringify({ arcade: { best, plays: 1, counts: {}, recent: {}, xp: 0, lastPlayed: {} } })); } catch (e) {} }, best);
+  }
   await pg.goto(`http://localhost:${port}/#/`, { waitUntil: 'load' });
   await pg.waitForTimeout(1200);
   const res = await pg.evaluate(() => {
@@ -37,7 +44,7 @@ const srv = http.createServer((q, r) => {
       if (!badge || badge.offsetParent === null) continue;
       tiles++; badges++;
       const br = badge.getBoundingClientRect();
-      const others = [...tile.querySelectorAll('.bubble, .tile-pick, [class*="pill"]')].filter((e) => !e.contains(badge) && e.offsetParent !== null);
+      const others = [...tile.querySelectorAll('.bubble, .tile-pick, .tile-best, [class*="pill"]')].filter((e) => !e.contains(badge) && e.offsetParent !== null);
       for (const o of others) {
         const r = o.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) continue;
@@ -46,10 +53,10 @@ const srv = http.createServer((q, r) => {
         if (ox > 2 && oy > 2) rows.push(`${badge.textContent.trim()} badge | ${o.className} "${o.textContent.trim().slice(0, 20)}" (${Math.round(ox)} by ${Math.round(oy)} px)`);
       }
     }
-    return { tiles, badges, rows };
+    return { tiles, badges, rows, bests: document.querySelectorAll('.tile-best').length };
   });
   for (const r of res.rows) console.log('OVERLAP ' + r);
-  console.log(`tile-parts: ${res.tiles} tiles with a badge at ${WIDTH} by ${HEIGHT} px; overlapping badge pairs ${res.rows.length}`);
+  console.log(`tile-parts: ${res.tiles} tiles with a badge at ${WIDTH} by ${HEIGHT} px; overlapping badge pairs ${res.rows.length}; best-score pills shown ${res.bests}`);
   await b.close();
   srv.close();
   process.exit(res.rows.length ? 1 : 0);
