@@ -9354,12 +9354,20 @@ The queue has no unblocked item. Five new items, each with its check:
 - Still folded: the card tables not yet given a rule (Deal) and the dice tables (Roll); the remaining families are written in the set 1641 queue.
 
 ## Queue for set 1641 (next; written 2026-12-16)
-1. Roll at 320 by 568 (70 routes): group the dice tables by family with their Roll bottoms (fold-check output in the scratchpad), then one band rule for the largest family alone. Check: fold-check 320 by 568 0 folds on that family; overlap-check 320 by 568 and 390 by 844 unchanged.
+1. (decided scroll, set 1641 item 1: the dice tables' Roll at 320 by 568; see the record above)
 2. The Deal tables left at 320 by 568 after Blackjack, Card Run, Let It Ride, Baccarat, Dragon Tiger and Five Card (236 Deal folds in the count, the largest is the card family not yet given a rule): take the next family by its fold size, one rule each. Check: as item 1.
 3. The 4 stage gaps outside the band at 320 by 568: named by route in these notes, and decided (accept or fix). Check: the list and the decision written here.
 
 ## Set 1640 item 2 (the 360 by 800 count after set 1639, 2026-12-16)
 - 476 routes, 0 folds (fold-check.cjs --width 360 --height 800). Stage gaps outside the band: 0. Set 1639's rules cleared the eleven folds of set 1638's count (Balloon Pump, Pair Flip, Hot Cold, Treasure Dig, Dial Window and Lottery).
+
+## Set 1640 item 3 (the 412 by 915 count, 2026-12-16)
+- 476 routes, 0 folds (fold-check.cjs --width 412 --height 915). Stage gaps outside the band: 0. The primary phone bar is clear.
+
+## Set 1641 item 1 (the dice tables' Roll at 320 by 568: decided scroll, 2026-12-16)
+- 70 dice routes fold on Roll (620 to 697 px at 100%). Tried: 0.8 on the 70 (folds 70 to 9), then 0.72 for the five roots that still folded (chuck, diceduel, repeatroll, sumtoten, topdie): folds 0, overlaps 0, 390 by 844 folds 0.
+- Cost: small tap targets on those 70 routes rose from 0 to 514 of 836 (the bet tiles shrink to about 33 px). That is far more than the card or board cases, where the change was 8 to 37 targets. Decision: a decided scroll at 320 by 568 for the dice tables; the zoom is reverted (not shipped). Primary bars (390 by 844, 412 by 915) and 360 by 800 are unaffected.
+- Note for the next run: the root classes differ from the route ids for some games (Chuck-a-luck is class `chuck`, Sum to Ten is `sumtoten`); check the class with a probe before writing a rule.
 
 ## Queue for set 1640 (done; items 1 to 3 recorded or queued in set 1641)
 1. The full 320 by 568 fold count on this tree (fold-check.cjs --width 320 --height 568, background with a wait on its process). The set 1638 Deal fixes should show; record the count by family, the same way as set 1635. Check: the count and the families written here; no rule until the list is written.
