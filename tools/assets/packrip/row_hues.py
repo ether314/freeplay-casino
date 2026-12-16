@@ -31,10 +31,6 @@ KNOWN = {
 }
 # (set a, set b) in alphabetical order: why two Sprout mascots of the same shape stay
 KNOWN_TWINS = {
-    ("archivale", "gearwick"): "a violet wide cat-eared blob (Dustlet 270, Whirligig 280) on a library and a clockwork pack; to be swapped for a different silhouette (queue item 76)",
-    ("cindervale", "dawnpetal"): "a wide blob with fins, teal (Geyserling 185) on a volcano pack and blue (Ripplit 205) on a blossom pack; to be swapped for a different silhouette (queue item 78)",
-    ("playmoor", "rainshrine"): "a wide blob with a crest, orange (Stitchlet 20) on a toy-room pack and red (Lanternlet 8) on a shrine pack; to be swapped for a different silhouette (queue item 79)",
-    ("gemhollow", "sweetmoor"): "a round cat-eared blob, yellow (Lumit 52) and orange (Caramelit 38) on a crystal cave and a candy moor; to be swapped for a different silhouette (queue item 77)",
 }
 
 
