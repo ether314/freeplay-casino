@@ -3289,3 +3289,5 @@ body .tile-frame > .tile-pick { top: 38px; }
 body .game:is(.sicbo, .sicboboost) .bj-panel { border-radius: 16px; }
 /* UI-1953-1: the instruction line on a light game page (Gem Stack, Bingo) is a cream strip with no padding, so its text touched the strip edges. It gets the strip padding and rounding; a dark table (data-isle) is untouched. */
 body .game > .dice-message:not(:where([data-isle] *)) { padding: 6px 14px; border-radius: 14px; }
+/* UI-1954-1: the Coin Pusher instruction strip sat on the dark dock below it with no gap (0 px after UI-1953-1 added its padding); it gets 4 px of air (8 px pushed the Drop button below the fold at 390 by 844). */
+body .game.coinpusher > .dice-message { margin-bottom: 4px; }
