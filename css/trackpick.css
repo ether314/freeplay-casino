@@ -1,0 +1,29 @@
+/* Track Pick (games lane): three lanes, each a runner button on the left, a ten-step track with a gold marker and the distance on the right. The chosen runner is outlined teal;
+   the runners in front turn green-gold; the result turns the chosen button green (a win) or dark (a miss). */
+.trackpick { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.trackpick .game-head { width: 100%; }
+.trk-board { width: 100%; max-width: 340px; padding: 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.trk-lane { display: grid; grid-template-columns: 92px minmax(0, 1fr) 16px; gap: 8px; align-items: center; }
+.trk-runner { min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 2px; }
+.trk-name { font-size: 13px; font-weight: 800; line-height: 1.1; }
+.trk-runner b { font-family: var(--display); font-size: 16px; line-height: 1; }
+.trk-runner small { font-size: 10px; font-weight: 700; }
+.trk-runner:disabled { cursor: default; opacity: 1; }
+.trk-runner.picked { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.7); }
+.trk-runner.won { background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; }
+.trk-runner.lost { background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; }
+.trk-track { position: relative; height: 26px; border-radius: 13px; background: repeating-linear-gradient(90deg, #2a2040 0, #2a2040 calc(100% / 9 - 2px), #3a2f55 calc(100% / 9 - 2px), #3a2f55 calc(100% / 9)); border: 1px solid #6a5a8a; }
+.trk-mark { position: absolute; top: 3px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe28a, #e3b45e 60%, #9c6a10); transition: left 0.35s ease-out; }
+.trk-mark.lead { box-shadow: 0 0 8px 2px rgba(123, 224, 160, 0.9); }
+.trk-dist { font-style: normal; font-weight: 800; font-size: 14px; color: #fffdf6; text-align: center; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .trackpick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .trackpick .game-head { grid-column: 1 / -1; }
+  .trackpick .trk-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px; gap: 4px; }
+  .trackpick .trk-runner { min-height: 48px; }
+  .trackpick .dice-message, .trackpick .bj-panel, .trackpick .hint { grid-column: 2; width: 100%; margin: 0; }
+  .trackpick .hint { display: none; }
+  .trackpick .bj-panel { gap: 6px; }
+  .trackpick .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
+  .trackpick .chips .chip { width: 40px; height: 40px; font-size: 12px; }
+}
