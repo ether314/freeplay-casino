@@ -37,7 +37,8 @@ const FIND = `(() => {
     const range = document.createRange();
     for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) range.selectNode(n);
     const tr = range.getBoundingClientRect(), br = e.getBoundingClientRect();
-    const clipped = /hidden|clip/.test(cs.overflowY + cs.overflowX) && tr.width > 0 && (tr.top < br.top - 2 || tr.bottom > br.bottom + 2 || tr.left < br.left - 2 || tr.right > br.right + 2);
+    const hiddenByDesign = br.width <= 1 && br.height <= 1; // the visually-hidden pattern (1 px box, clip: rect(0 0 0 0)) is clipped on purpose, as the bet label at 340-375 px is (css/app.css UI-1181)
+    const clipped = !hiddenByDesign && /hidden|clip/.test(cs.overflowY + cs.overflowX) && tr.width > 0 && (tr.top < br.top - 2 || tr.bottom > br.bottom + 2 || tr.left < br.left - 2 || tr.right > br.right + 2);
     const r = e.getBoundingClientRect();
     // A card in a horizontal scroller (the lobby shelves) sits past the window's edge until scrolled to, so it is not past the edge.
     let inScroller = false;
