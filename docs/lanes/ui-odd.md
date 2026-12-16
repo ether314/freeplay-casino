@@ -9414,10 +9414,18 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (arcade-hud.cjs at 320 and 390): exit 0; nine arcade routes at 390 with no overflow or null text. Clean.
 - Item 2 (small-text.cjs --below 11 at 390): 82 text elements under 11 px across 14 of 481 routes. The largest: Plinko and Plinko Boost (17 each), the bucket labels at 7.0 px (plk-bucket, 34 spans); Twin Wheels (6 each, twn-bet at 10 px); Bucket Pick (5 each, bkt-bucket at 10 px); Bracket Pick (4 each, brk-player at 10 px); the hint and choice lines at 10 px. The Plinko labels are the games lane's file (plinko styles), so they are queued as a cross-lane change, not made here.
 
-## Queue for set 1649 (items 1 and 2 done; item 3 next)
+## Set 1649 item 3 (the lobby and game contrast audit, 2026-12-16)
+- audit.cjs contrast: clean on 958 screens at 390 and 1280 px (report in the scratchpad). No finding; no change.
+
+## Queue for set 1650 (next; written 2026-12-16)
+1. Plinko's bucket labels at 390 (7 px, 34 spans, set 1649 item 2): measure the plk-bucket rule and the label box first (probe: computed font size and the box width), then decide the size that fits the bucket without overlap. Check: overlap-check 390 by 844 on plinko and plinkoboost 0; the small-text count drops.
+2. Twin Wheels' bet labels (twn-bet, 10 px, 12 spans) and Bucket Pick's labels (bkt-bucket, 10 px): the same method, one family at a time, if the label box has room. Check: the small-text count per route, before and after.
+3. The 320 by 640 fold count on the final tree (background, with a wait): the bar where the sticky docks were zoomed in set 1630. Check: the count recorded; a new family named for the next section.
+
+## Queue for set 1649 (done)
 1. (done in set 1649 item 1: exit 0)
 2. (done in set 1649 item 2: 82 under 11 px; Plinko's 7 px bucket labels the largest, queued as item 4)
-3. The contrast audit on the lobby at 390 by 844 (audit.cjs contrast, background with a wait): record the count of findings and pick one family to fix if any lane-owned element fails. Check: the report file, and the finding count written here.
+3. (done in set 1649 item 3: contrast clean on 958 screens)
 4. Plinko's 7 px bucket labels (plk-bucket, 34 spans at 390): a cross-lane size change to the games lane's plinko stylesheet, only if it passes the lane rule (a commit starting `cross-lane change for the ui lane:`, one line in docs/lanes/cross-lane.md). Check: small-text count drops by the 34 spans; the plinko audit stays clean.
 
 ## Queue for set 1648 (done)
