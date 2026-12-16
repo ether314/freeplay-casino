@@ -1300,6 +1300,13 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 /* Set 1631 (gumdrop falls): at 340 px wide and less, 660 px tall and less, the playfield is zoomed 75% so SPIN (bottom at 752 px at rest) sits above the 640 px fold; 80% left it at 670 px. */
 @media (max-width: 340px) and (max-height: 660px) { body .game:is(.gumdropfalls, .gumdropfallsboost) .gdf-stage { zoom: 0.75; } }
 
+/* Set 1636 (blackjack): at 340 px wide and 600 px tall and less, the 3D felt is 214 px (222 before), which lifts the bet dock and its Deal button (2 px under the fold) above it on Blackjack and Blackjack Boost. */
+@media (max-width: 340px) and (max-height: 600px) { body .game:is(.blackjack, .blackjackboost) .felt.is3d { height: 214px; } }
+
+/* UI-O1637-1: Card Run's Deal sat 50 px under the fold at 320 by 568 (618 px: table 213 to 333, dice message, odds row, dock 492 to 618). A 0.85 stage zoom in the 340 px and 600 px band brings the Deal onto the fold; this is one family's rule. */
+@media (max-width: 340px) and (max-height: 600px) { body .game:is(.cardrun, .cardrunboost) { zoom: 0.85; } }
+/* UI-O1637-2: Let It Ride's Deal sat 67 px under the fold at 320 by 568 (635 px: table 209 to 375, choices, dice message, dock 509 to 635). The same 0.85 stage zoom in the same band as Card Run brings it onto the fold. */
+@media (max-width: 340px) and (max-height: 600px) { body .game:is(.letitride, .letitrideboost) { zoom: 0.85; } }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */

@@ -525,6 +525,18 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
 
+## UI lane: Let It Ride's Deal button is on screen on a 320 by 568 phone
+
+- Let It Ride and Let It Ride Boost are at 85% on a 320 by 568 phone, so the Deal button (67 px under the fold before) sits on screen. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Card Run's Deal button is on screen on a 320 by 568 phone
+
+- Card Run and Card Run Boost are at 85% on a 320 by 568 phone, so the Deal button (50 px under the fold before) sits on screen. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Blackjack's Deal button is on screen on a 320 by 568 phone
+
+- On a phone 340 px wide and 600 px tall or less, the Blackjack table's felt is 214 px tall (222 before), so its Deal button sits above the fold. Blackjack and Blackjack Boost, both. Wider or taller phones are unchanged.
+
 ## UI lane: Sicbo, Mines and Pick Three fit a 320 by 640 phone
 
 - On a 320 px wide phone no taller than 640 px, the bet dock covered the bottom rows of Sicbo, Mines and Pick Three. Those screens are zoomed to 70% in that size band, so their bottom rows sit above the dock. Taller or wider phones are unchanged.
@@ -2080,6 +2092,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip: the Cloudreach and Glasshouse Ember packs show their Phoenix a quarter bigger, so the mascot fills the label at lobby and rack sizes.
 - Pack Rip: the Tidepool Sprout pack now shows a wide magenta shell creature and the Gloomwood Sprout pack a blue crested one, so fewer Sprout packs share the same cat-eared blob; both banners match.
 - Pack Rip: the Hollowmoon Ember pack now shows a winged red-orange Ghostfire Phoenix and the Cindervale Ember pack a violet Ashen Phoenix, instead of two more orange crested Lions; both banners match.
+- A twenty-fourth set, **Sailhaven**: 45 creatures of a fishing harbor on a bright morning (SLH-001 to SLH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a peach-and-blue sky with a low sun, a teal sea with sun glints, a headland village of little pastel houses and a wooden quay, where sailboats, bollards, buoys, gulls, barrels, a drying net and a quay lamp fill in as the rarity rises, with sail crowns, manes, trims and marks, a card back ringed with little sailboats, three packs (teal Sprout, coral Ember, periwinkle Prism), sailboat-shaped foil glitter and little sailboats drifting down in the rip. The set rack now holds twenty-four sets; the sheet that the All chip opens shows all of them.
+- Pack Rip: Sailhaven's three Legend cards and two Mythic cards, and its Ember and Prism packs, now carry big readable sails (a cream, coral and yellow row behind the Legends' heads; a coral sail between two cream ones on the Mythics' crowns) instead of spiky fans.
 - Pack Rip: the Hollowmoon and Cindervale Ember packs show their Phoenix a little bigger, to fill the label like the other two Phoenix packs.
 - Pack Rip: seven pack pictures have a new mascot so that each set's three packs stand apart: the Tidepool Sprout (orange cat) and Ember (blue whale) packs, the Frostveil Sprout (orange), the Cindervale Sprout (teal), the Dawnpetal Sprout (cyan), the Gearwick Ember (a red-orange drake) and the Cloudreach Ember (a gold phoenix); the rack chips and the set banners follow.
 - Pack Rip: the Fairgleam Prism pack shows the blue Carousel Hart instead of the red Queen, so the set's three packs are red, yellow and blue.

@@ -2,7 +2,7 @@
 ; light rays, bokeh and a few motifs that belong to the element), puts the Blender render on it with a glow behind it and a contact shadow
 ; under it, then a vignette, a soft bloom and a little film grain, and writes a PNG. tools/assets/packrip/compose.py writes the job list and runs it.
 ;
-; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "apiary" (Honeyglen, round 69), "playroom" (Playmoor, round 66), "burrow" (Rootholm, round 62), "library" (Archivale, round 59), "shrine" (Rainshrine, round 56), "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
+; A job is (id in-path out-path size rarity seed dark mid light glow element [theme]); the theme is "harbor" (Sailhaven, round 75), "apiary" (Honeyglen, round 69), "playroom" (Playmoor, round 66), "burrow" (Rootholm, round 62), "library" (Archivale, round 59), "shrine" (Rainshrine, round 56), "glass" (Glasshouse, round 53), "fair" (Fairgleam, round 52), "paper" (Papermere, round 50), "neon" (Neonvale, round 49), "moon" (Hollowmoon, round 48), "storm" (Stormcrest, round 47), "cave" (Gemhollow, round 45), "sweet" (Sweetmoor, round 43), "night" (Starfall), "frost" (Frostveil), "deep" (Tidepool), "cinder" (Cindervale), "sky" (Cloudreach), "gear" (Gearwick), "dune" (Sandmere), "wood" (Gloomwood) or "bloom" (Dawnpetal); the colors are (r g b) lists in 0-255.
 ; Run: gimp -i -n -b '(begin (load "compose.scm") (compose-all "jobs.scm") (gimp-quit 0))'
 
 (define (rng-make seed)
@@ -798,8 +798,9 @@
     (if (equal? theme "burrow") (burrow-land image W H rarity r light glow))
     (if (equal? theme "playroom") (playroom-land image W H rarity r light glow))
     (if (equal? theme "apiary") (apiary-land image W H rarity r light glow))
+    (if (equal? theme "harbor") (harbor-land image W H rarity r light glow))
     ; the ground: a lit patch where the creature stands
-    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 (if (equal? theme "shrine") 28 (if (equal? theme "library") 30 (if (equal? theme "burrow") 28 (if (equal? theme "playroom") 24 (if (equal? theme "apiary") 26 55)))))))))))))))))))
+    (let ((fl (new-layer image "floor" W H LAYER-MODE-SCREEN (if (equal? theme "dune") 20 (if (equal? theme "wood") 30 (if (equal? theme "bloom") 24 (if (equal? theme "sweet") 26 (if (equal? theme "cave") 34 (if (equal? theme "storm") 30 (if (equal? theme "moon") 30 (if (equal? theme "neon") 24 (if (equal? theme "paper") 20 (if (equal? theme "fair") 30 (if (equal? theme "glass") 26 (if (equal? theme "shrine") 28 (if (equal? theme "library") 30 (if (equal? theme "burrow") 28 (if (equal? theme "playroom") 24 (if (equal? theme "apiary") 26 (if (equal? theme "harbor") 26 55))))))))))))))))))))
       (fill-ellipse image fl (* W 0.5) (* H 0.82) (* W 0.4) (* H 0.07) (scale-color light 0.8) (* W 0.04)))))
 
 ;; Sweetmoor (round 43): a candy moor in the morning. A mint-to-cream sky with cotton-candy clouds and a peppermint sun, frosting hills in strawberry and mint, two giant lollipops at the edges
@@ -2467,6 +2468,214 @@
             (fill-ellipse image sp x y q q '(255 244 170) (* q 0.5))
             (loop (+ k 1)))))))
 
+;; Sailhaven (round 75): a fishing harbor on a bright morning. A peach-to-blue sky with a low sun and thin clouds, a teal sea with sun glints, a green headland of tiny pastel houses with terracotta roofs, sailboats with cream sails (from Uncommon),
+; a wooden quay with bollards, rope and buoys, gulls and barrels (from Rare), a drying net and lamps (from Epic), and a golden path of light on the water (Mythic).
+; The optional last argument is the pack label's, as in library-land.
+(define (hb-crest x cx0 rx cy0 ry) (- cy0 (* ry (sqrt (max 0.0 (- 1.0 (let ((d (/ (- x cx0) rx))) (* d d))))))))
+
+; a little house with its foot at (x, yb), about w wide: a wall in color wall, a roof in color roof, a dark door and a blue window
+(define (hb-house image layer x yb w wall roof)
+  (lib-rect image layer (- x (* w 0.5)) (- yb (* w 0.8)) (+ x (* w 0.5)) yb wall)
+  (lib-rect image layer (+ x (* w 0.1)) (- yb (* w 0.8)) (+ x (* w 0.5)) yb (scale-color wall 0.86))
+  (safe-poly image layer (list (- x (* w 0.62)) (- yb (* w 0.78)) (+ x (* w 0.62)) (- yb (* w 0.78)) x (- yb (* w 1.42))) roof)
+  (safe-poly image layer (list x (- yb (* w 1.42)) (+ x (* w 0.62)) (- yb (* w 0.78)) x (- yb (* w 0.78))) (scale-color roof 0.84))
+  (lib-rect image layer (- x (* w 0.34)) (- yb (* w 0.34)) (- x (* w 0.14)) yb '(88 58 44))
+  (lib-rect image layer (+ x (* w 0.04)) (- yb (* w 0.56)) (+ x (* w 0.26)) (- yb (* w 0.34)) '(84 128 168)))
+
+; a sailboat of mast height about s sitting on the water at (x, yw): a coral, blue or yellow hull, a cream mainsail and jib on a dark mast, and a pennant
+(define (hb-boat image layer x yw s hull)
+  (lib-rect image layer (- x (* s 0.02)) (- yw (* s 1.18)) (+ x (* s 0.02)) (- yw (* s 0.14)) '(92 62 44))
+  (safe-poly image layer (list (+ x (* s 0.05)) (- yw (* s 1.12)) (+ x (* s 0.05)) (- yw (* s 0.24)) (+ x (* s 0.56)) (- yw (* s 0.24))) '(255 250 238))
+  (safe-poly image layer (list (+ x (* s 0.05)) (- yw (* s 1.12)) (+ x (* s 0.05)) (- yw (* s 0.24)) (+ x (* s 0.2)) (- yw (* s 0.24))) '(240 224 200))
+  (safe-poly image layer (list (- x (* s 0.05)) (- yw (* s 1.0)) (- x (* s 0.05)) (- yw (* s 0.24)) (- x (* s 0.46)) (- yw (* s 0.24))) '(250 236 214))
+  (safe-poly image layer (list x (- yw (* s 1.18)) (+ x (* s 0.2)) (- yw (* s 1.12)) x (- yw (* s 1.06))) '(236 84 70))
+  (safe-poly image layer (list (- x (* s 0.62)) (- yw (* s 0.2)) (+ x (* s 0.66)) (- yw (* s 0.2)) (+ x (* s 0.42)) yw (- x (* s 0.4)) yw) hull)
+  (lib-rect image layer (- x (* s 0.62)) (- yw (* s 0.2)) (+ x (* s 0.66)) (- yw (* s 0.15)) (scale-color hull 1.3))
+  (fill-ellipse image layer x (+ yw (* s 0.06)) (* s 0.6) (* s 0.05) '(40 120 150) (* s 0.03)))
+
+; a gull of half-span s at (x, y): two thin wings bent into a V
+(define (hb-gull image layer x y s)
+  (glass-bar image layer (- x s) (- y (* s 0.1)) (- x (* s 0.42)) (- y (* s 0.46)) (* s 0.16) '(255 255 255))
+  (glass-bar image layer (- x (* s 0.42)) (- y (* s 0.46)) x y (* s 0.16) '(250 252 255))
+  (glass-bar image layer x y (+ x (* s 0.42)) (- y (* s 0.46)) (* s 0.16) '(250 252 255))
+  (glass-bar image layer (+ x (* s 0.42)) (- y (* s 0.46)) (+ x s) (- y (* s 0.1)) (* s 0.16) '(255 255 255)))
+
+; a red and white buoy of height about s standing on y = yb at x
+(define (hb-buoy image layer x yb s)
+  (fill-ellipse image layer x (- yb (* s 0.38)) (* s 0.34) (* s 0.38) '(236 66 56) 0)
+  (safe-poly image layer (list (- x (* s 0.31)) (- yb (* s 0.5)) (+ x (* s 0.31)) (- yb (* s 0.5)) (+ x (* s 0.33)) (- yb (* s 0.3)) (- x (* s 0.33)) (- yb (* s 0.3))) '(252 248 240))
+  (lib-rect image layer (- x (* s 0.05)) (- yb (* s 1.0)) (+ x (* s 0.05)) (- yb (* s 0.7)) '(110 80 56))
+  (fill-ellipse image layer x (- yb (* s 0.72)) (* s 0.1) (* s 0.1) '(250 200 70) 0)
+  (fill-ellipse image layer (- x (* s 0.12)) (- yb (* s 0.5)) (* s 0.09) (* s 0.12) '(255 160 150) 0))
+
+; a mooring bollard of height about s standing on y = yb at x, and a coil of rope beside it
+(define (hb-bollard image layer x yb s)
+  (fill-ellipse image layer x yb (* s 0.4) (* s 0.1) '(60 38 28) (* s 0.03))
+  (lib-rect image layer (- x (* s 0.26)) (- yb s) (+ x (* s 0.26)) yb '(70 78 92))
+  (lib-rect image layer (- x (* s 0.26)) (- yb s) (- x (* s 0.1)) yb '(104 116 134))
+  (fill-ellipse image layer x (- yb s) (* s 0.26) (* s 0.08) '(130 142 160) 0)
+  (lib-rect image layer (- x (* s 0.3)) (- yb (* s 0.82)) (+ x (* s 0.3)) (- yb (* s 0.7)) '(54 60 72))
+  (fill-ellipse image layer (+ x (* s 0.7)) (- yb (* s 0.06)) (* s 0.36) (* s 0.1) '(206 168 108) 0)
+  (fill-ellipse image layer (+ x (* s 0.7)) (- yb (* s 0.12)) (* s 0.3) (* s 0.08) '(232 196 132) 0)
+  (fill-ellipse image layer (+ x (* s 0.7)) (- yb (* s 0.17)) (* s 0.18) (* s 0.045) '(170 132 84) 0))
+
+; a barrel of height about s standing on y = yb at x
+(define (hb-barrel image layer x yb s)
+  (fill-ellipse image layer x yb (* s 0.4) (* s 0.1) '(60 38 28) (* s 0.03))
+  (safe-poly image layer (list (- x (* s 0.34)) (- yb s) (+ x (* s 0.34)) (- yb s) (+ x (* s 0.42)) (- yb (* s 0.5)) (+ x (* s 0.34)) yb (- x (* s 0.34)) yb (- x (* s 0.42)) (- yb (* s 0.5))) '(150 100 60))
+  (safe-poly image layer (list (- x (* s 0.34)) (- yb s) (- x (* s 0.14)) (- yb s) (- x (* s 0.18)) yb (- x (* s 0.34)) yb (- x (* s 0.42)) (- yb (* s 0.5))) '(188 134 84))
+  (lib-rect image layer (- x (* s 0.4)) (- yb (* s 0.82)) (+ x (* s 0.4)) (- yb (* s 0.74)) '(70 52 44))
+  (lib-rect image layer (- x (* s 0.4)) (- yb (* s 0.28)) (+ x (* s 0.4)) (- yb (* s 0.2)) '(70 52 44))
+  (fill-ellipse image layer x (- yb s) (* s 0.34) (* s 0.09) '(206 156 100) 0))
+
+; a drying net hung between two poles from (xa, yt) to (xb, yt), `h` tall: a grid of fine rope in color col
+(define (hb-net image layer xa xb yt h col u)
+  (glass-bar image layer xa (- yt (* h 0.2)) xa (+ yt h) (* u 4) '(96 66 46))
+  (glass-bar image layer xb (- yt (* h 0.2)) xb (+ yt h) (* u 4) '(96 66 46))
+  (let loop ((k 0))
+    (if (<= k 9)
+        (let ((x (+ xa (* (- xb xa) (/ k 9.0)))))
+          (glass-bar image layer x yt (+ x (* u 3)) (+ yt (* h (- 1.0 (* 0.12 (sin (* 3.14159 (/ k 9.0))))))) (* u 1.1) col)
+          (loop (+ k 1)))))
+  (let loop ((k 0))
+    (if (<= k 5)
+        (let ((y (+ yt (* h (/ k 5.0) 0.92))))
+          (glass-bar image layer xa y xb (+ y (* u 6)) (* u 1.1) col)
+          (loop (+ k 1))))))
+
+(define (harbor-land image W H rarity r light glow . opt)
+  (define u (/ W 768.0))
+  (define fy (if (pair? opt) -0.1 0.0))
+  (define sy (if (pair? opt) 0.11 0.0))
+  (define yg (* H (+ 0.55 (* fy 0.5))))
+  (define yq (* H (+ 0.8 (* fy 0.55))))
+  (define cx (* W 0.5))
+  (define sx (* W 0.22))
+  (define sun-y (* H (+ 0.36 (* sy 0.6))))
+  ; the sky: soft blue to peach at the horizon
+  (let ((sk (new-layer image "hb-sky" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(120 186 234))
+    (gimp-context-set-background '(255 228 190))
+    (gimp-edit-blend sk BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (* H 0.05) (* W 0.5) yg))
+  ; the low morning sun with a wide warm glow, and thin clouds lit pink underneath
+  (let ((sn (new-layer image "hb-sun" W H LAYER-MODE-SCREEN 90)) (cl (new-layer image "hb-clouds" W H LAYER-MODE-NORMAL 74)))
+    (fill-ellipse image sn sx sun-y (* u 250) (* u 250) '(110 70 24) (* u 150))
+    (fill-ellipse image sn sx sun-y (* u 120) (* u 120) '(150 100 30) (* u 60))
+    (fill-ellipse image sn sx sun-y (* u 50) (* u 50) '(255 220 120) (* u 12))
+    (let loop ((k 0))
+      (if (< k 6)
+          (let ((x (* W (list-ref '(0.52 0.84 0.36 0.7 0.1 0.94) k))) (y (* H (+ (list-ref '(0.14 0.24 0.3 0.4 0.22 0.4) k) (* sy 0.5)))) (q (* u (list-ref '(80 70 56 62 50 46) k))))
+            (fill-ellipse image cl x (+ y (* q 0.1)) (* q 1.7) (* q 0.3) '(255 214 196) (* q 0.16))
+            (fill-ellipse image cl x y (* q 1.6) (* q 0.34) '(255 250 244) (* q 0.3))
+            (fill-ellipse image cl (+ x (* q 0.5)) (- y (* q 0.18)) (* q 0.7) (* q 0.32) '(255 250 244) (* q 0.26))
+            (loop (+ k 1))))))
+  ; far blue hills, a green headland on the right with the village, and a low green point on the left
+  (let ((hl (new-layer image "hb-hills" W H LAYER-MODE-NORMAL 100)) (hx (* W 0.8)) (hrx (* W 0.46)) (hy (+ yg (* H 0.012))) (hry (* H 0.085)))
+    (fill-ellipse image hl (* W 0.5) (+ yg (* H 0.004)) (* W 0.62) (* H 0.034) '(176 202 226) (* u 6))
+    (fill-ellipse image hl hx hy hrx hry '(150 198 146) (* u 8))
+    (fill-ellipse image hl (* W 0.86) (+ hy (* H 0.02)) (* W 0.3) (* H 0.045) '(126 182 128) (* u 8))
+    (fill-ellipse image hl (* W 0.04) (+ yg (* H 0.01)) (* W 0.26) (* H 0.04) '(140 192 140) (* u 8))
+    ; the village: houses along the crest, small ones at the back
+    (let loop ((k 0))
+      (if (< k (+ 7 (* 2 (min rarity 3))))
+          (let* ((x (+ hx (* hrx (between r -0.78 0.8)))) (yb (+ (hb-crest x hx hrx hy hry) (* u (between r 4 14)))) (w (* u (between r 18 30)))
+                 (wall (list-ref '((252 238 208) (240 150 120) (250 214 120) (160 204 232) (252 238 208) (236 170 150)) (ri (between r 0 5))))
+                 (roof (list-ref '((196 92 64) (176 76 56) (92 132 172) (206 108 72)) (ri (between r 0 3)))))
+            (hb-house image hl x yb w wall roof)
+            (loop (+ k 1)))))
+    ; a few trees on the headland
+    (let loop ((k 0))
+      (if (< k 6)
+          (let* ((x (+ hx (* hrx (between r -0.9 0.9)))) (yb (+ (hb-crest x hx hrx hy hry) (* u 14))) (q (* u (between r 12 20))))
+            (if (< x (- W (* q 2))) ; an ellipse wholly off the canvas gives an empty selection, which fills the whole layer
+                (begin (lib-rect image hl (- x (* q 0.06)) (- yb (* q 0.5)) (+ x (* q 0.06)) yb '(110 80 56))
+                       (fill-ellipse image hl x (- yb (* q 0.8)) (* q 0.38) (* q 0.46) '(92 164 110) 0)))
+            (loop (+ k 1))))))
+  ; the sea: teal at the horizon going deep blue toward the quay
+  (let ((sa (new-layer image "hb-sea" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(142 214 216))
+    (gimp-context-set-background '(38 118 168))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 (+ yg (* H 0.038)) W (- yq (+ yg (* H 0.038)) (* H -0.05)))
+    (gimp-edit-blend sa BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) (+ yg (* H 0.038)) (* W 0.5) yq)
+    (gimp-selection-none image))
+  ; the quay's far edge: a stone footing and a timber lip, then the planks
+  (let ((qy (new-layer image "hb-quay" W H LAYER-MODE-NORMAL 100)))
+    (gimp-context-set-gradient "FG to BG (RGB)")
+    (gimp-context-set-foreground '(206 156 100))
+    (gimp-context-set-background '(112 72 46))
+    (gimp-image-select-rectangle image CHANNEL-OP-REPLACE 0 yq W (- H yq))
+    (gimp-edit-blend qy BLEND-FG-BG-RGB LAYER-MODE-NORMAL GRADIENT-LINEAR 100 0 REPEAT-NONE FALSE FALSE 1 0 TRUE (* W 0.5) yq (* W 0.5) H)
+    (gimp-selection-none image)
+    (lib-rect image qy 0 (- yq (* u 16)) W yq '(86 62 52))
+    (lib-rect image qy 0 (- yq (* u 16)) W (- yq (* u 12)) '(124 94 76))
+    (lib-rect image qy 0 yq W (+ yq (* u 7)) '(232 186 124))
+    ; plank seams that spread toward the viewer, and staggered joints
+    (let loop ((k 1))
+      (if (< k 9)
+          (let* ((t (expt (/ k 9.0) 1.5)) (y (+ yq (* (- H yq) t))))
+            (lib-rect image qy 0 y W (+ y (* u (+ 1.4 (* 2.6 t)))) '(84 54 38))
+            (let jl ((j 0))
+              (if (< j 6)
+                  (let ((x (+ (* W (/ (+ j (if (even? k) 0.3 0.8)) 6.0)))))
+                    (lib-rect image qy x y (+ x (* u 1.6)) (+ y (* (- H yq) (- (expt (/ (+ k 1) 9.0) 1.5) t))) '(96 62 42))
+                    (jl (+ j 1)))))
+            (loop (+ k 1))))))
+  ; bollards, coiled rope and buoys at the quay, from Uncommon
+  (if (>= rarity 1)
+      (let ((pr (new-layer image "hb-props" W H LAYER-MODE-NORMAL 100)))
+        (hb-bollard image pr (* W 0.08) (+ yq (* H 0.07)) (* u 46))
+        (hb-bollard image pr (* W 0.9) (+ yq (* H 0.075)) (* u 46))
+        (hb-buoy image pr (* W 0.19) (+ yq (* H 0.045)) (* u 36))
+        (if (>= rarity 2) (hb-buoy image pr (* W 0.8) (+ yq (* H 0.048)) (* u 32)))
+        (if (>= rarity 2) (hb-barrel image pr (* W 0.965) (+ yq (* H 0.15)) (* u 74)))
+        (if (>= rarity 2) (hb-barrel image pr (* W 0.035) (+ yq (* H 0.16)) (* u 66)))))
+  ; sailboats on the water, from Uncommon (more from Rare)
+  (if (>= rarity 1)
+      (let ((bt (new-layer image "hb-boats" W H LAYER-MODE-NORMAL 100)))
+        (hb-boat image bt (* W 0.34) (+ yg (* H 0.06)) (* u 44) '(240 120 96))
+        (hb-boat image bt (* W 0.62) (+ yg (* H 0.1)) (* u 66) '(88 150 214))
+        (if (>= rarity 2) (hb-boat image bt (* W 0.1) (+ yg (* H 0.13)) (* u 80) '(250 206 84)))
+        (if (>= rarity 2) (hb-boat image bt (* W 0.9) (+ yg (* H 0.15)) (* u 90) '(240 120 96)))
+        (if (>= rarity 4) (hb-boat image bt (* W 0.5) (+ yg (* H 0.025)) (* u 28) '(88 150 214)))))
+  ; gulls, from Rare
+  (if (>= rarity 2)
+      (let ((gl (new-layer image "hb-gulls" W H LAYER-MODE-NORMAL 100)))
+        (hb-gull image gl (* W 0.12) (* H (+ 0.16 (* sy 0.4))) (* u 22))
+        (hb-gull image gl (* W 0.3) (* H (+ 0.09 (* sy 0.4))) (* u 16))
+        (hb-gull image gl (* W 0.86) (* H (+ 0.12 (* sy 0.4))) (* u 20))
+        (if (>= rarity 3) (hb-gull image gl (* W 0.7) (* H (+ 0.07 (* sy 0.4))) (* u 14)))
+        (if (>= rarity 4) (hb-gull image gl (* W 0.93) (* H (+ 0.2 (* sy 0.4))) (* u 13)))))
+  ; a drying net on two poles and glowing quay lamps, from Epic
+  (if (>= rarity 3)
+      (let ((nt (new-layer image "hb-net" W H LAYER-MODE-NORMAL 82)) (lg (new-layer image "hb-lamps" W H LAYER-MODE-SCREEN 80)))
+        (hb-net image nt (* W 0.015) (* W 0.12) (+ yg (* H 0.14)) (* H 0.17) '(236 226 196) u)
+        (lib-rect image nt (- (* W 0.94) (* u 3)) (+ yg (* H 0.1)) (+ (* W 0.94) (* u 3)) (+ yq (* H 0.02)) '(70 50 40))
+        (fill-ellipse image nt (* W 0.94) (+ yg (* H 0.1)) (* u 9) (* u 11) '(255 220 130) 0)
+        (fill-ellipse image lg (* W 0.94) (+ yg (* H 0.1)) (* u 70) (* u 70) '(150 100 24) (* u 40))))
+  ; light across the harbor from the sun, and on the sea a glittering path
+  (let ((bm (new-layer image "hb-beams" W H LAYER-MODE-SCREEN (if (pair? opt) 16 28))))
+    (fill-poly image bm (list (- sx (* u 20)) sun-y (+ sx (* u 24)) sun-y (* W 0.66) H (* W 0.1) H) '(150 124 60))
+    (fill-poly image bm (list (- sx (* u 8)) sun-y (+ sx (* u 10)) sun-y (* W 0.9) H (* W 0.46) H) '(110 92 44))
+    (plug-in-gauss RUN-NONINTERACTIVE image bm (* u 18) (* u 18) 0))
+  (let ((gl (new-layer image "hb-glints" W H LAYER-MODE-SCREEN 100)))
+    (let loop ((k 0))
+      (if (< k (+ 18 (* 6 rarity)))
+          (let* ((t (expt (between r 0.02 1.0) 1.1)) (y (+ yg (* H 0.04) (* t (- yq yg (* H 0.05)))))
+                 (px (if (< (between r 0 1) (+ 0.5 (* 0.07 rarity))) (+ sx (* (between r -1 1) u 90 (+ 0.3 t))) (* W (between r 0.04 0.96))))
+                 (len (* u (between r 8 30) (+ 0.5 t))))
+            (if (and (> px len) (< px (- W len)))
+                (lib-rect image gl (- px len) y (+ px len) (+ y (* u (+ 1.4 (* 2 t)))) '(255 244 200)))
+            (loop (+ k 1)))))
+    ; sparkles in the air
+    (let loop ((k 0))
+      (if (< k (+ 6 (* 2 rarity)))
+          (let* ((x (between r (* W 0.08) (* W 0.92))) (y (* H (between r 0.12 (+ 0.5 fy)))) (q (* u (between r 3.5 7))))
+            (fill-ellipse image gl x y (* q 2.2) (* q 2.2) '(80 70 24) (* q 1.6))
+            (fill-ellipse image gl x y q q '(255 248 200) (* q 0.5))
+            (loop (+ k 1)))))))
+
 ;; Rootholm (round 62): a cozy burrow. An earth wall of umber and loam with pebbles, a round window in a wooden ring looking out on a sunlit green hill, hanging roots and two thick root pillars at the edges, a packed-earth floor with a worn path
 ; and stepping stones, a shelf of jars (from Uncommon), hanging lanterns (from Uncommon), red-capped mushrooms in moss, a fairy ring of glowing mushrooms (from Epic), floating acorns (from Rare), daylight from the window and fireflies.
 ; The optional last argument is the pack label's, as in library-land.
@@ -2719,7 +2928,7 @@
         (gimp-context-set-foreground glow)
         ; Glowfen's halo fills the whole frame (that wash is part of the shipped look, and it would drown a night sky). The night theme masks the fill
         ; with the blurred creature's own alpha, so only the glow around the creature is tinted.
-        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass" "shrine" "library" "burrow" "playroom" "apiary"))
+        (if (member theme (list "night" "frost" "deep" "cinder" "sky" "gear" "dune" "wood" "bloom" "sweet" "cave" "storm" "moon" "neon" "paper" "fair" "glass" "shrine" "library" "burrow" "playroom" "apiary" "harbor"))
             (let ((mk (car (gimp-layer-create-mask halo ADD-MASK-ALPHA))))
               (gimp-layer-add-mask halo mk)
               (gimp-layer-set-edit-mask halo FALSE)
@@ -2730,7 +2939,7 @@
       ; make sure the order is: backdrop..., shadow, halo, creature
       (gimp-image-raise-item-to-top image crt))
     ; vignette
-    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) ((equal? theme "shrine") 42) ((equal? theme "library") 46) ((equal? theme "burrow") 50) ((equal? theme "playroom") 30) ((equal? theme "apiary") 28) (else 78)))))
+    (let ((vg (new-layer image "vignette" W H LAYER-MODE-NORMAL (cond ((equal? theme "frost") 40) ((equal? theme "deep") 55) ((equal? theme "cinder") 58) ((equal? theme "sky") 30) ((equal? theme "gear") 50) ((equal? theme "dune") 44) ((equal? theme "wood") 58) ((equal? theme "bloom") 30) ((equal? theme "sweet") 28) ((equal? theme "cave") 44) ((equal? theme "storm") 46) ((equal? theme "moon") 48) ((equal? theme "neon") 44) ((equal? theme "paper") 26) ((equal? theme "fair") 42) ((equal? theme "glass") 40) ((equal? theme "shrine") 42) ((equal? theme "library") 46) ((equal? theme "burrow") 50) ((equal? theme "playroom") 30) ((equal? theme "apiary") 28) ((equal? theme "harbor") 26) (else 78)))))
       (gimp-context-set-foreground '(0 0 0))
       (gimp-context-set-gradient "FG to Transparent")
       (gimp-edit-blend vg BLEND-FG-TRANSPARENT LAYER-MODE-NORMAL GRADIENT-RADIAL 100 0 REPEAT-NONE TRUE FALSE 1 0 TRUE

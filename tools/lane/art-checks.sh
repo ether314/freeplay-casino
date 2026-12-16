@@ -14,8 +14,11 @@
 set -u
 # --blocks (queue 232 (2)): the --quick gate with a time per block (the gap since each block's line printed), then the gate's own exit code.
 if [ "${1:-}" = "--blocks" ]; then
-  bash "$0" --quick 2>&1 | python3 -u -c "
-import re, sys, time
+  art_dirty=$(git status --porcelain | wc -l)
+  if [ "$art_dirty" -ne 0 ]; then echo "--blocks refuses a dirty tree ($art_dirty changed paths): commit or stash first, so the verdict describes committed code (queue 239 (1))"; exit 2; fi
+  art_boards=$(python3 tools/assets/board-panels.py --check 2>/dev/null | grep '^RESULT board-panels' | tail -1 | sed 's/^RESULT board-panels: //' | cut -c1-120)
+  bash "$0" --quick 2>&1 | ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" python3 -u -c "
+import os, re, sys, time
 t = prev = time.time()
 rows = []
 verdicts = []
@@ -24,7 +27,7 @@ for line in sys.stdin:
     now = time.time()
     gap = now - prev
     text = line.rstrip()
-    table.append('%7.1f  %s' % (gap, text[:150]))
+    table.append('%7.1f  %s%s' % (gap, text[:150], ' [cut at 150]' if len(text) > 150 else ''))
     if re.search(r'\\bexit \\d+\\b', text):
         verdicts.append(text[:150])
         rows.append((gap, text.split()[0]))
@@ -32,11 +35,13 @@ for line in sys.stdin:
 total = time.time() - t
 bad = [v for v in verdicts if not re.search(r'\\bexit 0\\b', v)]
 slow = sorted(rows, reverse=True)[:3]
-print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s; slowest: %s' % (len(verdicts), len(bad), total, ', '.join('%s %.1f s' % (n, g) for g, n in slow)), flush=True)
+boards = os.environ.get('ART_BOARDS', '') or 'board list not read'
+tree = 'clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
+print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s' % (n, g) for g, n in slow)), flush=True)
 print('VERDICT LINES', flush=True)
 for v in verdicts:
     print(v, flush=True)
-print('TABLE (time since the previous line, then the line)', flush=True)
+print('TABLE (time since the previous line, then the line; [cut at 150] marks a shortened line)', flush=True)
 for row in table:
     print(row, flush=True)
 " | tee "${2:-/dev/null}"
@@ -186,4 +191,13 @@ for c in $checks; do
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
   [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | grep -vE '^    |^#' | head -6; }
 done
+# the Pack Rip pack mascots (queue item 58, 2026-12-16; about two seconds): the id tables in pack_art.py and banner.py agree for every set, and no set's Sprout, Ember and Prism mascots share a hue
+# unless the pair is accepted in row_hues.py's KNOWN list with its reason. A new set or a changed mascot must pass both before a push.
+if [ "${1:-}" != "--covers" ]; then
+  for c in check_mascots row_hues; do
+    out=$(python3 "tools/assets/packrip/$c.py" 2>&1); code=$?
+    printf '%-22s exit %s  %s\n' "packrip-$c" "$code" "$(printf '%s\n' "$out" | tail -1 | cut -c1-150)"
+    [ "$code" -eq 0 ] || { rc=1; printf '%s\n' "$out" | tail -5; }
+  done
+fi
 exit $rc
