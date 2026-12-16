@@ -54939,4 +54939,16 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Name check across all routes: `node tools/ui/name-check.cjs`. Check: exit 0.
 4. Landscape check at 844 by 390 on the lobby and two games: `node tools/ui/landscape-check.cjs --viewports 844x390 --ids lobby,slots,dice`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1915 queued. Start item 1 at the next run.
+## Set 1915 results (2026-12-16, all clean)
+- Item 1 (DONE, clean): `audit.cjs header --widths 320,390`: 901 game screens, each title beside its Lobby link.
+- Item 2 (DONE, clean): `title-check`: 477 game routes, 477 titles name their game, 0 mismatches.
+- Item 3 (DONE, clean): `name-check`: exit 0.
+- Item 4 (DONE, clean): `landscape-check --viewports 844x390 --ids lobby,slots,dice`: 3 screens, sideways 0, Close out of reach 0 across 4 dialogs. The lobby's first tile is at 2087 px (the sideways limit recorded in set 1895).
+
+## Set 1916: game screens at 320 px (written 2026-12-16)
+1. Layout on three game screens at 320: `node tools/ui/audit.cjs --ids slots,dice,keno --widths 320`. Check: exit 0.
+2. Focus returns after Escape at 320 by 568: `node tools/ui/focus-return.cjs --width 320 --height 568`. Check: exit 0.
+3. Clipped text at 320 by 568: `node tools/ui/clip-scan.cjs --width 320 --height 568`. Check: exit 0.
+4. Widows on the lobby and slots at 320: `node tools/ui/text-widows.cjs --ids lobby,slots --widths 320`. Check: exit 0.
+5. Picture gaps on two game screens at 390 by 844: `node tools/ui/picture-gap.cjs --min 10 --width 390 --height 844 --ids slots,dice`. Check: exit 0 or each named gap is recorded and fixed in the game's own stylesheet only if it is ui-owned (else a note to the games lane).
+- Queue status: set 1916 queued. Start item 1 at the next run.
