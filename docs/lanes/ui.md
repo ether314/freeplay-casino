@@ -54398,3 +54398,13 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Added the check the limit in item 1 asked for: `tools/ui/tile-parts.cjs` (set 1879). It measures each lobby tile's badge against its `.bubble`, `.tile-pick` and pill parts (decoration included). First run found one real overlap, at 320, 390 and 1280: the "Today's pick" pill (top 10 px, right) sat on the FREE PLAY badge of the same tile (UI-1879-1). The first fix (`.tile-frame .tile-pick { top: 38px }`) did nothing: `css/minigames.css` sets the same selector later, so the rule is now `body .tile-frame > .tile-pick { top: 38px; }`. Re-run: 0 overlapping pairs at 320, 390 and 1280. Lobby controls still 0 overlapping at 320 px; lobby contrast clean at 320, 390, 1280.
 - Item 4 (next): `audit.cjs contrast --dialogs --widths 320 --height 568`.
 - Item 5 (next): two-pill survey and game-screen overlap at 320 px.
+- Item 4 (DONE, no new defect): `audit.cjs contrast --dialogs --widths 320 --height 568`: 463 screens; 18 lines, all the known Plinko bucket labels (games lane, set 1878); no dialog text fails.
+- Item 5 (DONE, clean): `overlap-check.cjs --ids dice,keno --width 320 --height 568`: 114 controls, 0 overlapping pairs. `two-pill-survey.cjs` (its run is at 390 px): 0 stacked two-pill rows; 22 routes whose last row is alone under 3+ pills are spanned by the `.ck-pays` grid rule it names.
+- Queue status: set 1879 complete; UI-1879-1 fixed the tile pill. Next: set 1880, five new Vision items, written at the next run.
+
+## Set 1880: tile and dialog follow-ups (written 2026-12-16)
+1. `tile-parts.cjs` at 568 px tall, 320 and 360 wide: check 0 overlaps (the 360 run is not yet done).
+2. `tile-parts.cjs` on the lobby at a 1024×768 desktop: check 0 overlaps.
+3. Pick pill contrast on the moved pill at 320 px: `audit.cjs contrast --ids lobby --widths 320 --height 568` (rerun after UI-1879-1; was clean in set 1879).
+4. Tile parts for the best-score pill (`.tile-best`, bottom-left) against the pick pill: extend `tile-parts.cjs` to check those two pairs, then run at 320 and 390.
+5. Ship `tile-parts.cjs` in the lane's check list: add one line to the lane notes' list of checks.
