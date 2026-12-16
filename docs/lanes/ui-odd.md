@@ -9328,7 +9328,8 @@ The queue has no unblocked item. Five new items, each with its check:
 8. (done in set 1637 item 8: 0.75 for Gumdrop Falls, 0 folds, 0 overlaps).
 9. (done in set 1637 item 9: 16 folds left, listed above)
 10. (done in set 1637 item 10: 0 folds on the six card-table routes at 375 by 667)
-11. The Horses, Lottery, Pachinko and Coin Pusher families at 375 by 667 (Race 702, Draw 742, Drop 768 to 788): group the fixes by family, one rule each. Check: fold-check 0 folds on each family's routes; overlap-check 0.
+11. (done in set 1637 item 11: 0 folds on Horses, Lottery, Pachinko and Coin Pusher at 375 by 667)
+12. Full 375 by 667 fold count after items 10 and 11 (background), then the 390 by 844 and 320 by 568 folds to confirm nothing moved. Check: the figures written here; the 375 count should be 0 or the remaining named families (Bingo, Gem Breaker, Marbles, Play Money, Keno).
 
 ## Queue for set 1635 (done; items 1 and 2 recorded in sets 1636 and 1637)
 1. (done in set 1635: counts by action recorded; Deal is 244 across about 120 tables) 320 by 568 folds by family: group the 421 folds by the game's stage type (a card table, a board, a dial, a reel) and list the families with the most routes first. Check: the grouped list written in these notes with counts; no code change in this item.
