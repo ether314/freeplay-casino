@@ -9369,7 +9369,16 @@ The queue has no unblocked item. Five new items, each with its check:
 - 6083 targets checked, 88 under 44 px. By route: Lottery 50 (49 before its set 1639 rule, so one added), Hot Cold and Treasure Dig 5 each per route (the set 1639 zooms: 0 before), Balloon Pump 3, Pair Flip 3 and Dial Window 3 per route (0 before). The lane's additions at this bar: about 40 targets, all on the routes named in sets 1639.
 - Decision: kept (the fold on those routes is the trade). The per-family baselines of set 1639 are the reference; no rule changed.
 
-## Queue for set 1643 (item 1 done; item 2 next)
+## Set 1643 items 2 and 3 (412 by 915 taps, and the scrolls at 320 by 568, 2026-12-16)
+- 412 by 915: 6133 targets checked, 0 under 44 px. The primary bar is clean.
+- Scrolls at 320 by 568 (probe reach320.cjs in the scratchpad): Chuck-a-luck Roll at 677 px (document 895 px), Slots SPIN at 746 (1031), Keno Play at 1513 (1782): each is in the scrollable page and comes into view with one scroll. Five Card's Deal is at 522 (on the fold since set 1638). The decided scrolls are reachable; the scroll is the trade recorded in set 1641.
+
+## Queue for set 1644 (next; written 2026-12-16)
+1. The tap census at 320 by 568 for the families that now have a zoom (sets 1637 to 1640: Card Run, Let It Ride, Baccarat, Dragon Tiger, Five Card), against the unzoomed baseline, so each trade is recorded with its number. Check: one line per family in the notes; a family over 40 small targets is named for review.
+2. The Pack Rip and the other pack or tear families at 320 by 568 (parked in set 1631 with one pair): re-measure the overlap on this tree, since the stage moved in later sets. Check: overlap-check 320 by 568 on those routes; the count recorded.
+3. A short pass on the Vision list at 390 by 844 (the primary bar): one screenshot per family with a changed rule (sins, reel cabinets, card tables, Race, Draw, Drop, Bingo, Gem Breaker, Marbles) to check the look after the zooms. Check: the screenshots in the scratchpad; a one-line note per family for anything that looks wrong.
+
+## Queue for set 1643 (done)
 1. (done in set 1643 item 1: 88 small targets at 360 by 800, about 40 from this lane's set 1639 rules; kept)
 2. The tap census at 412 by 915 across all routes (the primary phone bar), background, same wait. Check: the count recorded; the primary bar must stay at 0 small targets for families it did not change (any count is a finding for the next section).
 3. The decided scrolls at 320 by 568 (the dice Roll, the card Deal of 72 routes, Spin and Flip, Keno): a screenshot pair per family at 320 by 568 (scratchpad, not the repo), to check that the Roll and Deal buttons are reachable by a visible scroll and not hidden. Check: the screenshots exist in the scratchpad; one line per family recorded.
