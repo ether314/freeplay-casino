@@ -16,8 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 # set: (pack mascot ids: Common, Legend, Mythic; field edge color, field middle color)
 SETS = {
-    "glowfen": ([0, 74, 78], (6, 40, 38), (22, 128, 104)),
-    "starfall": ([3, 48, 52], (2, 10, 40), (14, 62, 138)),
+    "glowfen": ([0, 73, 78], (6, 40, 38), (22, 128, 104)),
+    "starfall": ([3, 51, 52], (2, 10, 40), (14, 62, 138)),
     "frostveil": ([0, 40, 43], (4, 26, 54), (24, 104, 170)),
     "tidepool": ([0, 40, 43], (2, 30, 46), (14, 116, 130)),
     "cindervale": ([0, 40, 43], (26, 4, 8), (156, 38, 24)),
@@ -36,7 +36,7 @@ SETS = {
     "glasshouse": ([2, 40, 43], (10, 40, 38), (60, 140, 100)),
     "rainshrine": ([6, 40, 43], (18, 32, 42), (96, 130, 140)),
     "archivale": ([2, 40, 43], (20, 22, 54), (120, 40, 66)),
-    "rootholm": ([2, 41, 43], (34, 22, 16), (122, 84, 44)),
+    "rootholm": ([12, 41, 43], (34, 22, 16), (122, 84, 44)),
 }
 W, H, PW = 960, 240, 300  # banner size, panel width
 
