@@ -28,7 +28,7 @@ const FIND = `(() => {
   const out = [];
   const vis = (e) => e.offsetParent !== null;
   for (const e of document.querySelectorAll('body *')) {
-    if (e.closest('[aria-hidden="true"]') || e.classList.contains('sr') || !vis(e)) continue;
+    if (e.closest('[aria-hidden="true"]') || e.closest('.sr, .sr-only') || !vis(e)) continue; // sr-only text is clipped on purpose (UI-1858-1)
     const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
     if (!own) continue;
     const cs = getComputedStyle(e);
@@ -39,7 +39,10 @@ const FIND = `(() => {
     const tr = range.getBoundingClientRect(), br = e.getBoundingClientRect();
     const clipped = /hidden|clip/.test(cs.overflowY + cs.overflowX) && tr.width > 0 && (tr.top < br.top - 2 || tr.bottom > br.bottom + 2 || tr.left < br.left - 2 || tr.right > br.right + 2);
     const r = e.getBoundingClientRect();
-    const past = r.width > 0 && r.right > window.innerWidth + 1;
+    // A card in a horizontal scroller (the lobby shelves) sits past the window's edge until scrolled to, so it is not past the edge.
+    let inScroller = false;
+    for (let p = e.parentElement; p && !inScroller; p = p.parentElement) { const ps = getComputedStyle(p); if (/auto|scroll/.test(ps.overflowX) && p.scrollWidth > p.clientWidth + 1) inScroller = true; }
+    const past = !inScroller && r.width > 0 && r.right > window.innerWidth + 1;
     if (clipped || past) out.push({ tag: e.tagName.toLowerCase(), cls: String(e.className).split(' ')[0].slice(0, 30), why: clipped ? 'clipped' : 'past the edge', text: [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ').slice(0, 24) });
   }
   return out;
