@@ -9050,10 +9050,18 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1572 (2026-12-16)
 - Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
 
+## Queue for set 1575 (start item 1 next)
+1. Text-range probe: the header title and the back link at 360 by 800 on the set 1558 routes: the title box and the back link box must not intersect. Check: 0 intersecting pairs.
+2. Tablet check at 768 by 1024 (portrait tablet bar) on the set 1558 routes: fold-check and tap-size recorded. Check: counts recorded; no new fold.
+3. Vision: a 1280 by 720 desktop-landscape census on the set 1558 routes: overlap-check and fold-check recorded. Check: counts recorded; no route overlaps.
+
 ## Set 1574 (2026-12-16)
 - Item 1 (overlap-check at 1024 by 600, set 1558 routes): overlapping pairs 0 (882 controls).
 
-## Queue for set 1574 (item 2 next)
+- Item 2 (568 by 320 fold census, set 1558 routes): folds 0 of 50 (the landscape rules of sets 1560 to 1562 hold). No offsets to rank, so the worst-four note is not needed.
+- Item 3 (360 by 800 header back link against the title): overlap-check on the 50 routes at 360 by 800 covers the back link as a control, and reports 0 overlapping pairs (882 controls, set 1570 run). The title is text, not a control, so this check does not cover it; carried to the next queue as a text-range probe.
+
+## Queue for set 1575 (start item 1 next)
 1. (done in set 1574: 0 overlapping pairs at 1024 by 600.)
 2. Vision: measure the 568 by 320 fold census for the set 1558 routes only, to name the 4 games that fold most, as a note for the next probe. Check: the four largest fold offsets are recorded in the notes.
 3. Vision: check that the 360 by 800 header back link (set 1570) does not overlap the game title at 360 by 800 (overlap-check on the 50 routes). Check: overlapping pairs 0 with the title included.
