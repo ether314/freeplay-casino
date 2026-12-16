@@ -17390,3 +17390,10 @@ QUEUE 234 (open, each with its check; written 2026-12-16):
 1. Vision: a `--blocks` run in the gate's CI-style summary (exit code and the slowest three blocks on one line) so a session reads the verdict without the table. Check: the summary line prints and the gate exits 0.
 2. Vision: the timing table's `RESULT` lines are printed in full at the end of the table, so a session can read the verdicts in the same file. Check: the file ends with the verdict lines.
 3. Vision: the lobby-cover-boxes 390 px DPR 2 floor and the 1280 px desktop floor have printed their own lines since queue 223/224; add one line to REVIEW.md noting that both floors are live, so the owner knows the gate enforces them. Check: the REVIEW.md line exists.
+RESULT queue 234 (1), 2026-12-16, DONE: `--blocks` ends with one verdict line: `VERDICT 27 blocks, 0 not at exit 0; slowest: reel-bands 126.3 s, logo-side-bands 83.3 s, logo-phone-bands 82.4 s` (blocks4, exit 0).
+RESULT queue 234 (2), 2026-12-16, DONE: the `--blocks` file ends with `VERDICT LINES` and every block's exit line, so the verdicts are in the file (blocks4).
+RESULT queue 234 (3), 2026-12-16, DONE: REVIEW.md has a person-only note that the gate enforces the 390 px (0 upscaled) and 1280 px (3 upscaled) floors.
+QUEUE 235 (open, each with its check; written 2026-12-16):
+1. Vision: the `--blocks` verdict names the gate's total time next to the block count, so a session compares runs by one figure. Check: the verdict line carries the TOTAL and the gate exits 0.
+2. Vision: write the verdict to the file's first line too, so `head -1` reads the result without reading the table. Check: the first line of the file is the verdict.
+3. Vision: the lobby-cover-boxes probe's `RESULT` line names the count of covers per family at each width in one line, so a reader can compare widths by eye. Check: the lines print and the gate exits 0.
