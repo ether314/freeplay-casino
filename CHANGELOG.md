@@ -1,3 +1,7 @@
+## Art lane: Mines' lobby cover shows the gem board (2026-12-16)
+
+The Mines card in the lobby now shows the current board, with gem tiles, as the game does.
+
 ## Art lane: dice game covers are sharper (2026-12-16)
 
 The 54 dice game covers in the lobby (Dice Roll, Craps, Sic Bo and the rest of the dice games) are now drawn at 510 by 312 instead of 340 by 208, so they stay sharp on a phone's 3x screen. The file size is about 10 KB each.
