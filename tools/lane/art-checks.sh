@@ -21,7 +21,7 @@ if [ "${1:-}" = "--selftest-only" ]; then
   st_out=$(python3 tools/assets/board-panels.py --selftest 2>&1); st_code=$?
   st_line=$(printf '%s\n' "$st_out" | grep -E '^SELFTEST' | tail -1)
   if [ "${2:-}" = "--json" ]; then  # queue 250 (3): one JSON line, so a script reads the result without parsing the sentence
-    printf '%s' "$st_line" | ST_CODE="$st_code" python3 -c 'import json, os, sys; print(json.dumps({"exit": int(os.environ["ST_CODE"]), "ok": os.environ["ST_CODE"] == "0", "line": sys.stdin.read().strip()}, sort_keys=True))'
+    printf '%s' "$st_line" | ST_CODE="$st_code" python3 -c 'import json, os, sys; print(json.dumps({"exit": int(os.environ["ST_CODE"]), "ok": os.environ["ST_CODE"] == "0", "line": sys.stdin.read().strip(), "schema": "art-gate/1"}, sort_keys=True))'
   else
     echo "art-checks --selftest-only (queue 248 (2)): the owner-less refusal test, run alone"
     printf '%s\n' "$st_line"
@@ -41,6 +41,7 @@ if [ "${1:-}" = "--blocks" ]; then
   { bash "$0" --quick 2>&1; echo "GATE_EXIT $?"; } | ART_EXIT_FILE="$art_exit" ART_JSON="$art_json" ART_BOARDS="$art_boards" ART_DIRTY="$art_dirty" python3 -u -c "
 import json, os, re, sys, time
 gate_exit = None
+OUT = sys.stderr if os.environ.get('ART_JSON') else sys.stdout  # queue 254 (1): with --json only the verdict object reaches stdout
 def board_nums(text):
     # queue 253 (1): the board count and findings as integers (null when the board list was not read)
     m = re.search(r'(\d+) boards', text)
@@ -80,15 +81,15 @@ st_state = 'ok' if st and re.search(r'\\bexit 0\\b', st[0]) else ('FAILED' if st
 boards += ', selftest ' + st_state
 tree ='clean tree' if os.environ.get('ART_DIRTY', '0') == '0' else 'dirty tree, ' + os.environ.get('ART_DIRTY', '?') + ' changed paths'
 if os.environ.get('ART_JSON'):
-    print(json.dumps({'blocks': len(verdicts), 'not_at_exit_0': len(bad), 'total_s': round(total, 1), 'tree': tree, 'boards': board_nums(os.environ.get('ART_BOARDS', ''))[0], 'findings': board_nums(os.environ.get('ART_BOARDS', ''))[1], 'selftest': st_state, 'slowest': [n for g, n in slow], 'gate_exit': gate_exit}, sort_keys=True), flush=True)
+    print(json.dumps({'blocks': len(verdicts), 'not_at_exit_0': len(bad), 'total_s': round(total, 1), 'tree': tree, 'boards': board_nums(os.environ.get('ART_BOARDS', ''))[0], 'findings': board_nums(os.environ.get('ART_BOARDS', ''))[1], 'selftest': st_state, 'slowest': [n for g, n in slow], 'gate_exit': gate_exit, 'schema': 'art-gate/1'}, sort_keys=True), flush=True)
 else:
     print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s, %s, %s; slowest: %s' % (len(verdicts), len(bad), total, tree, boards, ', '.join('%s %.1f s (%s)' % (n, g, owner_of(n)) for g, n in slow)), flush=True)
-print('VERDICT LINES', flush=True)
+print('VERDICT LINES', flush=True, file=OUT)
 for v in verdicts:
-    print(v, flush=True)
-print('TABLE (time since the previous line, then the line; [cut at 150] marks a shortened line)', flush=True)
+    print(v, flush=True, file=OUT)
+print('TABLE (time since the previous line, then the line; [cut at 150] marks a shortened line)', flush=True, file=OUT)
 for row in table:
-    print(row, flush=True)
+    print(row, flush=True, file=OUT)
 open(os.environ['ART_EXIT_FILE'], 'w').write(str(gate_exit if gate_exit is not None else 1))
 " | tee "$art_file"
   art_code=$(cat "$art_exit"); rm -f "$art_exit"
@@ -263,7 +264,7 @@ if [ "${1:-}" = "--covers" ]; then
   if [ "$art_tree" -eq 0 ]; then art_t="clean tree"; else art_t="dirty tree, $art_tree changed paths"; fi
   # queue 245 (2): the covers verdict carries the selftest result, as the blocks verdict does (queue 243 (3))
   if [ "${2:-}" = "--json" ]; then  # queue 252 (2): the covers verdict as one JSON object, the same fields as the blocks verdict where they overlap
-    ART_RC="$rc" ART_T="$art_t" ART_B="${art_bl:-}" ART_ST="$([ "$st_code" -eq 0 ] && echo ok || echo FAILED)" python3 -c 'import json, os, re; t = os.environ["ART_B"]; m = re.search(r"(\d+) boards", t); f = re.search(r"(\d+) finding", t); print(json.dumps({"exit": int(os.environ["ART_RC"]), "tree": os.environ["ART_T"], "boards": int(m.group(1)) if m else None, "findings": int(f.group(1)) if f else None, "selftest": os.environ["ART_ST"]}, sort_keys=True))' >&3
+    ART_RC="$rc" ART_T="$art_t" ART_B="${art_bl:-}" ART_ST="$([ "$st_code" -eq 0 ] && echo ok || echo FAILED)" python3 -c 'import json, os, re; t = os.environ["ART_B"]; m = re.search(r"(\d+) boards", t); f = re.search(r"(\d+) finding", t); print(json.dumps({"exit": int(os.environ["ART_RC"]), "tree": os.environ["ART_T"], "boards": int(m.group(1)) if m else None, "findings": int(f.group(1)) if f else None, "selftest": os.environ["ART_ST"], "schema": "art-gate/1"}, sort_keys=True))' >&3
   else
     echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}, selftest $([ "$st_code" -eq 0 ] && echo ok || echo FAILED)"
   fi

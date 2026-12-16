@@ -76,7 +76,7 @@ def explain(selectors):
         in_list = selector in listed_all
         if "--json" in sys.argv:  # queue 250 (2): one JSON object per selector
             import json
-            print(json.dumps({"selector": selector, "painted": painted, "listed": in_list}, sort_keys=True))
+            print(json.dumps({"selector": selector, "painted": painted, "listed": in_list, "schema": "art-gate/1"}, sort_keys=True))
             continue
         print(f"{selector}: flat-panel test {'passes (a css/ rule paints it)' if painted else 'fails (no css/ rule paints it)'}")
         print(f"{selector}: list test {'passes (it is in the list)' if in_list else 'fails (it is not in the list)'}")
@@ -127,7 +127,7 @@ def main():
         if have is None:
             missing, extra = [], []
         out = {"boards": len(want), "findings": len(missing) + len(extra) + (0 if have is not None else 1),
-               "missing": missing, "extra": extra, "listed": have is not None}
+               "missing": missing, "extra": extra, "listed": have is not None, "schema": "art-gate/1"}
         print(json.dumps(out, sort_keys=True))
         return 0 if out["findings"] == 0 else 1
     if have is None:
