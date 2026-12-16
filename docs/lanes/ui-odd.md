@@ -9387,8 +9387,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - Captured (scratchpad): Baccarat, Blackjack, Lattice Walk, Pachinko, Coin Pusher, Gem Breaker, Marbles, Lottery, Girls and Wrath. Viewed: Marbles, Coin Pusher and Girls (Wrath has the same layout and was captured only). Marbles at 60% is small but the track, the marble picker and Start race are on screen. Coin Pusher: Drop a coin and the hint on screen. Girls: SPIN and the return line on screen. Nothing clipped; no change.
 - The rest were captured but not viewed in this pass; they are listed for a look in set 1646.
 
+## Set 1646 item 1 (more looks at 375 by 667, 2026-12-16)
+- Viewed: Lottery (the number grid readable, Quick pick, Clear and Draw on screen) and Blackjack (the shorter table, chips, Deal on screen and the rules line readable). Both clean; no change.
+- Still to view: Baccarat, Lattice Walk, Pachinko, Gem Breaker and Wrath (captured in set 1645).
+
 ## Queue for set 1646 (next; written 2026-12-16)
-1. View the captured screenshots at 375 by 667 not yet looked at: Baccarat, Blackjack, Lattice Walk, Pachinko, Gem Breaker, Lottery and Wrath (scratchpad shot375-<id>.png). Check: one line per family in the notes; anything clipped or overlapping is a finding for item 2.
+1. (part done in set 1646 item 1: Lottery and Blackjack viewed, clean; Baccarat, Lattice Walk, Pachinko, Gem Breaker and Wrath still to view)
 2. Any finding from item 1 gets its family's rule in the 375 band, measured as in sets 1637 to 1640 (fold, overlap, tap cost against the unzoomed build). Check: the same numbers recorded.
 3. The 390 by 844 look for the same families (the zooms do not apply there, so this is a check that nothing moved): one screenshot of Blackjack and Lottery. Check: the note.
 
