@@ -6,6 +6,7 @@ The other ui session keeps `docs/lanes/ui.md` and the even routes.
 Usage (2026-12-08, set 1018 resume): weekly figure: not visible. Five-hour figure: not visible. This session cannot read the usage display, so it does not stop on a guess and works as usual (see "Usage limits: stop at 98%").
 
 ## Blocked
+- Parked (set 1565, Cycle Count and boost at 568 by 320, second probe): at panel zoom 1 the risk row overlaps Deal by 46 by 24 px, and moving the row down 24 px would put its bottom 8 px past the fold. Unblock: shrink the 72 px dice-message in grid row 3 column 1, then move the risk row down. Tried: zoom 1 (4 overlap pairs), zoom 0.95 (kept).
 - Parked (set 1564, the 25-family group at 667 by 375): 178 targets under 44 px (First Tail 13 per route). Tried twice: zoom 1 on the whole group gives 16 folds; zoom 1 on chips and bet line only gives 2 folds and no fix. The cause is the game-level zoom 0.8 of the 561 to 420 px band, which the folds need. Unblock: a height change in the First Tail and related stages, not a zoom change.
 - Parked (set 1564, Hilo and Hilo Boost at 568 by 320): tried twice. Zoom 1 on the game and panel puts Deal's bottom at 508 px (fold 320) with 2 overlapping pairs (Add and Halve bet); panel zoom 0.9 has no folds but 16 targets under 44 px (14 before). Both reverted. Unblock: a layout change in the Hilo stage (the call buttons and the bet bar), not a zoom change.
 - Parked (set 1561, Cycle Count and boost at 568 by 320): the Calm and Wild risk buttons sit below the bet line and overlap Deal at panel zoom 1 (4 pairs). At zoom 0.95 there are no overlaps and 16 targets at 42 px. Unblock: move the risk row beside the bet line in the Cycle Count stage (a layout change). Tried: zoom 1 (4 overlaps), zoom 0.95 (kept, 16 at 42 px).
@@ -9021,13 +9022,20 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1565 (2026-12-16)
 - Item 3 (census at 360 by 800, set 1558 routes, 50): under 44 px 58 (630 targets), by route: Compass Pick and Boost 15 each, Ladder Climb, Stable Match and boosts 7 each. Folds 2: Cluster Pop and Boost (Deal bottom 811 px against 800).
 - Cluster Pop and Boost: a portrait rule at max-width 380 px and max-height 820 px (gap 8px, colour gap 0): folds 0 at 360 by 800, overlaps 0, taps under 44 px 0 (28 targets), 390 by 844 fold 0. Committed as the Cluster Pop changelog entry.
-- Next: Compass Pick and Boost, 15 under 44 px each at 360 by 800 (queue item 4 below).
+- Compass Pick and Boost (15 each at 360 by 800): the targets are 41 px, the same 0.94 zoom of UI-O1352-1 recorded under Blocked (set 1524). Decided: the trade-off stays, since the fold fix is the higher priority at this size. Not a new regression; queue item 4 closed.
+
+- Item 2 (Cycle Count and boost, probe at 568 by 320): measured at the committed panel zoom 0.95 (scratch `ccgrid.cjs`): panel 112 to 241 px, Deal 199 to 241 px, risk row 260 to 304 px (fold 320, so 16 px of headroom). At panel zoom 1, Deal grows and the Wild (and Calm) risk button overlaps Deal by 46 by 24 px (overlap-check 4 pairs, folds 0, taps 0). Moving the risk row down 24 px to clear Deal would put its bottom at 328 px, 8 px past the fold. Reverted to 0.95. Unblock: shrink the dice-message (72 px tall in grid row 3, column 1), then move the risk row down. Second try in this block; parked.
+
+## Queue for set 1566 (start item 1 next)
+1. Cycle Count and boost at 568 by 320 (unblocks Blocked set 1565): shrink the `.dice-message` in grid row 3 (css/app.css, the 330 px band), then move `.cc-risk` down 24 px and set the panel to zoom 1. Check: overlap-check 0, fold-check 0, tap-size under 44 px 0 on both routes.
+2. Census at 412 by 915 on the set 1558 routes (50): tap-size and fold-check recorded against 0 under 44 px at 390 by 844. Check: counts recorded; no fold added.
+3. Census at 1024 by 600 (tablet landscape) on the set 1558 routes: fold-check and tap-size recorded. Check: counts recorded; the bars for tablets are 1024 by 600 and 1024 by 768 in CLAUDE.md terms.
 
 ## Queue for set 1565 (start item 1 next)
 1. Hilo and Hilo Boost at 568 by 320 (parked in set 1564): probe the call-button stack (`.hl-calls`) and the bet bar at zoom 1 for a layout change that brings Deal above the 320 px fold without overlaps. Check: fold-check 0, overlap-check 0, tap-size under 44 px 0 on both routes.
-2. Cycle Count and boost at 568 by 320 (parked in set 1561): move the risk row beside the bet line in the Cycle Count stage (css/app.css only). Check: panel zoom 1 with overlap-check 0, fold-check 0, tap-size under 44 px 0 on both routes.
+2. (probed in set 1565, see below; still open) Cycle Count and boost at 568 by 320: shrink the dice-message (72 px tall, grid row 3 column 1) so the risk row can move down 24 px. Check: panel zoom 1 with overlap-check 0, fold-check 0, tap-size under 44 px 0 on both routes.
 3. (done in set 1565) Census at 360 by 800: 58 under 44 px, 2 folds (Cluster Pop, fixed).
-4. Compass Pick and Boost at 360 by 800: 15 under 44 px each. Check: tap-size under 44 px 0 on both routes, fold-check 0, overlap-check 0.
+4. (closed in set 1565, decided trade-off: 41 px from the 0.94 zoom of UI-O1352-1, see Blocked set 1524.)
 
 ## Queue for set 1562 (start item 1 next)
 1. Tap census at 568 by 320, both halves: `tap-size --width 568 --height 320 --ids <half>`. Check: counts recorded against 423 and 583 (set 1558).
