@@ -54540,3 +54540,11 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Item 4 (DONE, clean): `focus-return.cjs --width 320 --height 568`: 675 dialogs, 0 not returned.
 - Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 390 --height 844`: 469 tiles, 0 overlapping, 0 outside.
 - Queue status: set 1887 complete. Next: set 1888, five new Vision items, at the next run.
+
+## Set 1888: sound-off and motion states of the lobby (written 2026-12-16)
+1. Mute toggle reach at 320 px: the sound control in the header is a button with an accessible name and 44 px target. Check: `tap-size.cjs --width 320 --height 568 --ids lobby` exit 0 and the control's name is non-empty.
+2. Reduced-motion lobby first paint: the featured banner's coin art does not animate under `prefers-reduced-motion: reduce` (`fb-bob`, `fb-twinkle`). Check: probe finds 0 running animations on `.fb-coin, .fb-star, .fb-mascot` with reduced motion on (set 1876 found 15 without it).
+3. Lobby with JavaScript disabled shows the static header and shelf names. Check: a page loaded with JS off has visible text in `main` (not a blank screen).
+4. Lobby at 1440×900 with the recent strip seeded: `overlap-check.cjs --ids lobby --seed-recent --width 1440 --height 900`. Check: 0 overlapping pairs.
+5. Game head at 1024 px for dice and keno: `audit.cjs --ids dice,keno --widths 1024 --height 768`. Check: exit 0.
+- Queue status: set 1888 queued. Start item 1 at the next run.
