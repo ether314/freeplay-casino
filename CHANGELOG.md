@@ -1,3 +1,7 @@
+## Games lane: new game Urn Draw and Urn Draw Boost
+
+- Three balls drawn without replacement from an urn of three red, two blue and one gold; the colors drawn pay and the gold or matching balls are lit. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
 ## Games lane: new game Lattice Walk and Lattice Walk Boost
 
 - A walker crosses a 6 by 6 grid on ten coin flips, stepping right or down; the exit cell pays by its distance along its edge and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.

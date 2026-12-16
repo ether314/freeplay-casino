@@ -1510,3 +1510,14 @@ export const artLatticeWalk = () => {
   out.push(el('circle', { cx: x0 + (cell - 2) / 2, cy: y0 + (cell - 2) / 2, r: 4.5, fill: TEAL }));
   return frame('latticewalk', ...out);
 };
+
+export const artUrnDraw = () => {
+  // an urn with six balls (three red, two blue, one gold) and three of them drawn out below it
+  const out = [];
+  out.push(el('path', { d: 'M52 34 Q52 22 66 22 L134 22 Q148 22 148 34 L142 82 Q140 92 128 92 L72 92 Q60 92 58 82 Z', fill: 'rgba(255,255,255,0.1)', stroke: '#b9b2c9', 'stroke-width': 3 }));
+  const inside = [[78, 64, '#c0262d'], [100, 58, '#c0262d'], [122, 64, '#2f5fd0'], [88, 80, '#c0262d'], [112, 80, '#2f5fd0'], [100, 74, GOLD]];
+  inside.forEach(([x, y, f]) => out.push(el('circle', { cx: x, cy: y, r: 9, fill: f, stroke: INK, 'stroke-width': 1.5 })));
+  const drawn = [[60, 116, '#c0262d'], [100, 116, GOLD], [140, 116, '#2f5fd0']];
+  drawn.forEach(([x, y, f], i) => out.push(el('circle', { cx: x, cy: y, r: 11, fill: f, stroke: i === 1 ? '#fff3c4' : INK, 'stroke-width': i === 1 ? 3.5 : 1.5 })));
+  return frame('urndraw', ...out);
+};

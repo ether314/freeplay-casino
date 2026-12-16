@@ -1,0 +1,31 @@
+/* Urn Draw (games lane): three drawn balls in a row (a colored ball and its name); the gold ball or matching balls are outlined gold; the hand is named underneath. */
+.urndraw { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.urndraw .game-head { width: 100%; }
+.urn-board { width: 100%; max-width: 240px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.urn-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.urn-die { aspect-ratio: 1 / 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; background: #fffdf6; border: 2px solid #1b1230; color: #1b1230; font-weight: 800; }
+.urn-die.empty { background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 4px, transparent 4.5px) center / 26px 26px no-repeat, rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); }
+.urn-die b { font-size: 44px; line-height: 1; font-weight: 400; }
+.urn-die.ball-red b { color: #c0262d; }
+.urn-die.ball-blue b { color: #2f5fd0; }
+.urn-die.ball-gold b { color: #c8901a; }
+.urn-die small { font-size: 13px; }
+.urn-die.scoring { background: #f2c75c; border-color: #fff3c4; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.urn-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
+.urn-risk { display: flex; gap: 8px; justify-content: center; }
+.urn-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.urn-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.urn-riskbtn:disabled { opacity: 0.6; }
+@media (max-width: 359px) { .urn-die b { font-size: 36px; } }
+@media (orientation: landscape) and (max-height: 430px) {
+  .urndraw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .urndraw .game-head { grid-column: 1 / -1; }
+  .urndraw .urn-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .urndraw .urn-die { aspect-ratio: 1 / 1; }
+  .urndraw .urn-die b { font-size: 30px; }
+  .urndraw .urn-hand { margin-top: 6px; }
+  .urndraw .dice-message, .urndraw .bj-panel, .urndraw .hint { grid-column: 2; width: 100%; margin: 0; }
+  .urndraw .hint { display: none; }
+  .urndraw .urn-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .urndraw .bj-panel { gap: 6px; }
+}
