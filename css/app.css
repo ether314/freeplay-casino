@@ -3030,10 +3030,17 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
   body .game button.link { min-height: 47px; }
 }
 
+/* UI-1845-1: the lobby tile badges (NEW, HOT, PLAY) are 10.5 px in theme.css; 11 px here, at every width, so the smallest printed label on the lobby is 11 px. The Plinko bucket labels stay at their 7 px floor, which the 17-bucket board needs at 320 px (games lane). */
+.tile-frame > .badge { font-size: 11px; }
 /* Set 1577: the header back link on a desktop screen (1024 px and wider, 600 px tall and more) is 44 px tall, the tap minimum, not 24 px. */
 @media (min-width: 1024px) and (min-height: 600px) {
   body .game .game-head a.back { min-height: 44px; display: inline-flex; align-items: center; }
 }
 @media (min-width: 1024px) and (min-height: 600px) {
   body .game button.link { min-height: 44px; }
+}
+
+/* Set 1578: the bet tools (half, double, clear) and the Deal-row buttons on a desktop screen (1024 px wide and 600 px tall or more) are 44 px tall, the tap minimum. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  body .game .dice-bet-tools > .btn, body .game .bet-line > .btn { min-width: 44px; min-height: 44px; }
 }
