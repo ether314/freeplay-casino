@@ -17480,3 +17480,5 @@ QUEUE 245 (open, each with its check; written 2026-12-16):
 1. Vision: the board-panels finding prints the board's selector file (the `css/` file that paints it), so the fix can be found without a search. Check: a planted finding names its file.
 2. Vision: `--selftest-only` also runs in `--covers` mode's verdict line, so a cover-only change shows the refusal still holds. Check: the `--covers` verdict carries `selftest ok`.
 3. Vision: `board-panels --write` prints the number of boards it added and removed on its own line, so the cross-lane entry can be copied from the output. Check: the write prints `added N, removed M`.
+RESULT queue 245 (1), 2026-12-16, DONE: a missing-board finding names its file (`.bb-board: a board in css/balancebeam.css with the flat panel, not in the list`). Tested on a temporary copy of the list with `.bb-board` removed: the finding names `css/balancebeam.css` and the check exits 1. The real list is untouched.
+RESULT queue 245 (2), 2026-12-16, DONE: `--covers` ends with `COVERS VERDICT: exit 0, dirty tree, 2 changed paths, boards 90 boards, 0 findings, selftest ok` (covers run before commit; the dirty tree is the two edits).
