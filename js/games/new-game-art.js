@@ -1665,3 +1665,16 @@ export const artBracketPick = () => {
   out.push(el('rect', { x: 126, y: 66, width: 46, height: 24, rx: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
   return frame('bracketpick', ...out);
 };
+
+export const artTrackPick = () => {
+  // three lanes with a gold runner in each at a different distance, and a finish line
+  const out = [];
+  const reach = [44, 96, 140];
+  for (let i = 0; i < 3; i++) {
+    const y = 40 + i * 36;
+    out.push(el('rect', { x: 24, y: y - 11, width: 152, height: 22, rx: 11, fill: '#2a2040', stroke: '#6a5a8a', 'stroke-width': 1.5 }));
+    out.push(el('circle', { cx: 36 + reach[i] * 0.85, cy: y, r: 8, fill: i === 2 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 2 }));
+  }
+  out.push(el('rect', { x: 166, y: 26, width: 6, height: 96, fill: '#e8e2f5' }));
+  return frame('trackpick', ...out);
+};
