@@ -9050,9 +9050,17 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1572 (2026-12-16)
 - Item 2 (390 by 844 confirmation, set 1558 routes): under 44 px 0 (630 targets), folds 0. Unchanged by the 360 band rules, as expected.
 
-## Queue for set 1577 (item 1 next)
-1. Vision (desktop): the header back link at 1280 by 720 is 24 px tall on all 50 routes. Give `a.back` a 44 px min-height at min-width 1024 px and min-height 600 px, in css/app.css only. Check: tap-size under 44 px drops by 50 at 1280 by 720; fold-check 0; overlap-check 0.
-2. Vision (desktop): `button.link` at 79 by 26 px on 34 routes at 1280 by 720: find its rule and give it a 44 px min-height in the same band. Check: under 44 px drops by 34; overlap-check 0.
+## Queue for set 1578 (item 1 next)
+1. Vision (desktop): the 42 to 66 px `button.btn` targets, 3 per route at 1280 by 720 (set 1558 routes, 150 in all): find the game classes and set 44 px min-height in the desktop band. Check: under 44 px drops; fold-check 0 at 1280 by 720 and 1024 by 600; overlap-check 0.
+2. Vision: the desktop bar decision (see item 3 of set 1575) recorded in the notes. Check: decision written with the reason.
+3. Vision: add the desktop census to the census table in the notes (1280 by 720: 150 under 44 px). Check: table row present.
+
+## Set 1577 (2026-12-16)
+- Items 1 and 2 (desktop back link and game links, 1024 px wide and 600 px tall or more): `a.back` at 44 px and `button.link` at 44 px. At 1280 by 720 (set 1558 routes): under 44 px down from 234 to 150 (the 50 back links and 34 links are fixed; the 150 left are `button.btn` at 42 to 66 px, 3 per route, carried to the queue). Folds 0 and overlaps 0 at 1280 by 720 and 1024 by 600; 390 by 844 folds 0 and under 44 px 0.
+
+## Queue for set 1578 (item 1 next)
+1. (done in set 1577: back link 44 px; under 44 px 234 to 184.)
+2. (done in set 1577: game links 44 px; under 44 px 184 to 150.)
 3. Vision: decide whether the desktop bar (1280 by 720) joins the committed bars in CLAUDE.md. Record the decision in the notes with the reason. Check: the decision is written in the notes.
 
 ## Set 1575 (2026-12-16)
