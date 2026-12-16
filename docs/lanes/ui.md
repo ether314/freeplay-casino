@@ -54270,6 +54270,11 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 - Recorded: the Plinko bucket numbers stay at 7 px (games lane's `css/plinko.css` floor), unchanged.
 - Queue status: set 1869 closed (item 1 shipped as UI-1866-2). Set 1870 next: five new Vision items from the lane goal, each with its check, written at the start of the next run.
 
+## Set 1870: dead rules (2026-12-16)
+1. (DONE) Removed the Plinko rules that named `.pl-screen` and `.pl-last` (seven `body .game.plinko` rules in css/app.css; the board is `.plk-board` now, so they matched nothing). Check: `style-diff dump` of plinko and plinkoboost at 320, 390, 844 and 1280 wide (seven screens, 123 elements each) before and after: `compare` exit 0, "0 of 123 elements differ" on every screen, with a second dump as the noise reference.
+2. (DONE) New measurement `tools/ui/dead-classes.cjs`: lists the class names css/app.css uses that no script under js/ or tools/, and no index.html, mentions. It exits 0 (a measurement). First run: 893 names, 14 mentioned by no script or page: bac-player, brand-tag, coinflipboost, crown-ico, gold-text (in one page only), hero-3d, hero-eyebrow, hero-rays, hero-text (in the lobby's built markup, to check), jp-grand, jp-major, jp-mini, jp-minor, wj-board, woff2 (the last is a file extension, not a class).
+- Queue status: set 1870 items 1 and 2 done. Set 1871 next: the 13 real dead names from item 2 (after the `hero-text` and `gold-text` checks): for each, remove its rules and check with `style-diff` on the routes it could touch (lobby, and a game screen for the jp-* and wj-* ones if they are game rules), `compare` exit 0 per route. Then five new Vision items.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 

@@ -1637,7 +1637,7 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 /* UI-set-733-2: the search field is 46 px at 390 px and the filter pills beside it are 44 px; the field goes to 44 px, the same row height, which keeps the tap bar. */
 @media (min-width: 361px) and (max-width: 560px) { body .game-search { height: 44px; min-height: 44px; } }
 /* UI-set-743-1: on a short desktop window (1280 by 720) Plinko's Drop sat 23 px below the fold: its board is 460 px and its chips 60 px. At 901 px and wider with 760 px of height or less, the board is 400 px and the chips 48 px, which brings Drop to 681 px. Taller windows are unchanged. */
-@media (min-width: 901px) and (max-height: 760px) { body .game.plinko .pl-screen { width: min(400px, 100%); } body .game.plinko .chips .chip { width: 48px; height: 48px; } }
+@media (min-width: 901px) and (max-height: 760px) { body .game.plinko .chips .chip { width: 48px; height: 48px; } }
 /* UI-set-743-2: on a 1280 by 720 window Gem Breaker's Launch sat at 832 px (112 px below the fold). At 901 px and wider with 760 px of height or less the screen is zoomed to 0.8 (canvas 300 px wide), which puts Launch at 719 px. Taller windows are unchanged. */
 @media (min-width: 901px) and (max-height: 760px) { body .game.gembreaker .gs-screen { zoom: 0.8; } }
 @media (min-width: 901px) and (min-height: 761px) and (max-height: 860px) { body .game.gembreaker .gs-screen { zoom: 0.85; } }
@@ -2688,15 +2688,15 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.chainreact, .chainreactboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.8; margin: 0 !important; width: 100%; }
 }
 /* UI-1680-1 (set 1680, Vision 1): Plinko on a phone 700 px tall or less: a narrower board, tighter gaps and smaller chips, so Drop shows above the fold */
-@media (max-width: 560px) and (max-height: 700px) { body .game.plinko .pl-screen { width: min(220px, 100%); gap: 6px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
+@media (max-width: 560px) and (max-height: 700px) { body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
 /* UI-1681 item 2: a phone 600 px tall or less (320 by 568): the Plinko board and chips shrink further, so Drop is above the fold. */
-@media (max-width: 560px) and (max-height: 600px) { body .game.plinko .pl-screen { width: min(190px, 100%); } body .game.plinko .bj-panel .chips .chip { width: 40px; height: 40px; font-size: 11px; } }
+@media (max-width: 560px) and (max-height: 600px) { body .game.plinko .bj-panel .chips .chip { width: 40px; height: 40px; font-size: 11px; } }
 /* UI-1681 item 2 (attempt 2): at 600 px tall or less the empty history row no longer holds 26 px, the board is 160 px and the chips keep the 44 px tap target. */
-@media (max-width: 560px) and (max-height: 600px) { body .game.plinko .pl-last { min-height: 0; } body .game.plinko .pl-screen { width: min(160px, 100%); gap: 4px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; } }
+@media (max-width: 560px) and (max-height: 600px) { body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; } }
 /* UI-1681 item 2 (attempt 3): at 600 px tall or less the Plinko caption is 18 px with no margin, and the chip row sits closer to it. */
 @media (max-width: 560px) and (max-height: 600px) { body .game.plinko .dice-message { font-size: 18px; line-height: 1.25; margin: 0; } body .game.plinko .bj-panel { margin-top: 0; } }
 /* UI-1685 item 5: phones 601 to 760 px tall (414 by 736 and similar; shorter phones keep the 600 px rule): the same Plinko sizes as the 700 px rule above, so Drop is in view. */
-@media (max-width: 560px) and (min-height: 601px) and (max-height: 760px) { body .game.plinko .pl-screen { width: min(220px, 100%); gap: 6px; } body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
+@media (max-width: 560px) and (min-height: 601px) and (max-height: 760px) { body .game.plinko .bj-panel .chips .chip { width: 44px; height: 44px; font-size: 12px; } }
 /* UI-1687 item 1: on the two-column jump chips (phones up to 480 px wide) the category sits on its own line, so "PLAYER-FAVORED" does not break at its hyphen. */
 @media (max-width: 480px) { .jump-list > .jump-chip { flex-wrap: wrap; row-gap: 0; } .jump-list > .jump-chip > .jump-cat { flex-basis: 100%; } }
 /* UI-1688 item 2: the top bar stays above the result and bet lines (z 61, 62) when a page scrolls under it, so a message no longer paints over the coin counter at 320 by 568. Modals (80) and toasts (90) still draw above it. */
@@ -2893,7 +2893,7 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
 @media (min-width: 600px) and (max-width: 900px) and (max-height: 430px) { body .game.scratch, body .game.scratchboost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: start; } body .game.scratch > .game-head, body .game.scratchboost > .game-head { grid-column: 1 / -1; } body .game.scratch > .sc-screen, body .game.scratchboost > .sc-screen { grid-column: 1; grid-row: 2 / span 3; } body .game.scratch > .bj-panel, body .game.scratchboost > .bj-panel { grid-column: 2; grid-row: 2 / span 2; } body .game.scratch > .hint, body .game.scratchboost > .hint { grid-column: 2; } }
 
 /* UI-O1509-2: on a landscape phone (600 to 900 px wide, 430 px tall or shorter, such as 844 by 390 and 667 by 375) Plinko and Plinko Boost put the board on the left and the bet panel (with Drop) and hint on the right, as the tablet band does for the other card and board games (UI-O1494-3). Drop sat at 699 and 709 px at the two landscape bars (set 1508); now it sits beside the board (set 1509). */
-@media (min-width: 600px) and (max-width: 900px) and (max-height: 430px) { body .game.plinko, body .game.plinkoboost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: start; } body .game.plinko > .game-head, body .game.plinkoboost > .game-head { grid-column: 1 / -1; } body .game.plinko > .pl-screen, body .game.plinkoboost > .pl-screen { grid-column: 1; grid-row: 2 / span 3; } body .game.plinko > .bj-panel, body .game.plinkoboost > .bj-panel { grid-column: 2; grid-row: 2; } body .game.plinko > .hint, body .game.plinkoboost > .hint { grid-column: 2; } }
+@media (min-width: 600px) and (max-width: 900px) and (max-height: 430px) { body .game.plinko, body .game.plinkoboost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: start; } body .game.plinko > .game-head, body .game.plinkoboost > .game-head { grid-column: 1 / -1; } body .game.plinko > .bj-panel, body .game.plinkoboost > .bj-panel { grid-column: 2; grid-row: 2; } body .game.plinko > .hint, body .game.plinkoboost > .hint { grid-column: 2; } }
 
 /* UI-O1509-3: on a landscape phone (600 to 900 px wide, 430 px tall or shorter, such as 844 by 390 and 667 by 375) Horses and Horses Boost put the track and the picks on the left and the bet panel (with Race) and hint on the right, as the tablet band does (UI-O1494-3). Race sat at 614 and 624 px at the two landscape bars (set 1508); now it sits beside the track (set 1509). */
 @media (min-width: 600px) and (max-width: 900px) and (max-height: 430px) { body .game.horses, body .game.horsesboost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: start; } body .game.horses > .game-head, body .game.horsesboost > .game-head { grid-column: 1 / -1; } body .game.horses > .hr-screen, body .game.horsesboost > .hr-screen { grid-column: 1; grid-row: 2 / span 3; } body .game.horses > .hr-picks, body .game.horsesboost > .hr-picks { grid-column: 1; grid-row: 5; } body .game.horses > .bj-panel, body .game.horsesboost > .bj-panel { grid-column: 2; grid-row: 2 / span 2; } body .game.horses > .hint, body .game.horsesboost > .hint { grid-column: 2; grid-row: 4; } }
@@ -3221,7 +3221,7 @@ body .game:is(.gemhd, .greed) .bet-line > .label { color: #fff; }
 }
 
 /* Set 1608: Three Doors and boost on a phone held sideways, up to 700 px wide (667 by 375): Deal ended 14 px under the fold in the two-column landscape layout. The game is zoomed 0.9 in this band; fold priority over the 18 targets under 44 px that this makes (recorded in the lane notes). 844 by 390 is unchanged (0 targets under 44 px). */
-@media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 700px) { body .game.threedoors, body .game.threedoorsboost { zoom: 0.9; } }
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) and (max-width: 700px) { body .game.threedoors, body .game.threedoorsboost { zoom: 0.85; } }
 
 /* Set 1605: Sum to Ten and boost at 360 by 800: Roll ended 10 px under the fold after the panel's rows; the bet panel takes a 4 px top margin in this band. */
 @media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
