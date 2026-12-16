@@ -54109,7 +54109,17 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 3. (open) `return-text.cjs --lobby`: exit 0 (each lobby tile's "N% return" matches its game note). Check: exit 0, or the mismatch named and fixed in the game's copy, not the note.
 4. (open) `text-widows.cjs --ids lobby --widths 1280`: 0 one-word last lines. Check: 0, or each named.
 5. (open) `dialog-widows.cjs`: exit 0 (no paragraph in the dialogs at 390 ends on one word). Check: exit 0.
-- Queue status: set 1844 written; item 1 next.
+- Set 1844 results, all clean: (1) `name-check`: exit 0. (2) `title-check`: 441 of 441 game tabs name their game, 0 mismatches. (3) `return-text --lobby`: 441 tiles, 415 state a return, 413 compared with the header and 4 with the note, 0 mismatches. (4) `text-widows --ids lobby --widths 1280`: 0 one-word last lines of 1,784. (5) `dialog-widows` at 390: 619 dialogs, 0 one-word last lines of 1,440 paragraphs.
+- Set 1844 closed.
+
+## Set 1845: the smallest phone sizes and landscape phones (queue)
+1. (open) `audit.cjs --ids lobby,keno,dice --widths 320`: exit 0 (layout at the narrowest phone width). Check: exit 0.
+2. (open) `small-text.cjs --below 11 --width 320 --height 568`: 0 under 11 px, or the classes named and raised in the 320 band only.
+3. (open) `landscape-check.cjs --viewports 667x375`: 0 sideways scroll; each main action below the viewport named with its reason. Check: 0 sideways scroll.
+4. (open) `focus-return.cjs --width 561 --height 900`: exit 0 (focus back on the opener in the 561 band).
+5. (open) `tap-gap.cjs --width 390 --height 844`: 0 pairs under 8 px, or each named with its fix. Check: 0 pairs.
+- Queue status: set 1845 written; item 1 next.
+
 
 
 
