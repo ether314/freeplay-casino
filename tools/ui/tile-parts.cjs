@@ -53,10 +53,34 @@ const srv = http.createServer((q, r) => {
         if (ox > 2 && oy > 2) rows.push(`${badge.textContent.trim()} badge | ${o.className} "${o.textContent.trim().slice(0, 20)}" (${Math.round(ox)} by ${Math.round(oy)} px)`);
       }
     }
-    return { tiles, badges, rows, bests: document.querySelectorAll('.tile-best').length };
+    // Set 1881: the pick pill against the best-score pill on the same tile.
+    let pairs = 0;
+    for (const tile of document.querySelectorAll('.tile-frame')) {
+      const pick = tile.querySelector(':scope > .tile-pick'), best = tile.querySelector(':scope > .tile-best');
+      if (!pick || !best || pick.offsetParent === null || best.offsetParent === null) continue;
+      pairs++;
+      const a = pick.getBoundingClientRect(), c = best.getBoundingClientRect();
+      const ox = Math.min(a.right, c.right) - Math.max(a.left, c.left), oy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top);
+      if (ox > 2 && oy > 2) rows.push(`pick pill | best pill "${best.textContent.trim().slice(0, 20)}" (${Math.round(ox)} by ${Math.round(oy)} px)`);
+    }
+    // Set 1881 item 2: every part (badge, pills, bubbles) lies inside its tile's box.
+    let outside = 0;
+    for (const tile of document.querySelectorAll('.tile-frame')) {
+      const t = tile.getBoundingClientRect();
+      for (const o of tile.querySelectorAll(':scope > .badge, :scope > .tile-pick, :scope > .tile-best, .bubble')) {
+        if (o.offsetParent === null) continue;
+        const r = o.getBoundingClientRect();
+        if (r.width === 0) continue;
+        if (r.left < t.left - 1 || r.right > t.right + 1 || r.top < t.top - 1 || r.bottom > t.bottom + 1) {
+          outside++;
+          rows.push(`outside tile: ${o.className} "${o.textContent.trim().slice(0, 20)}" (left ${Math.round(r.left - t.left)}, right ${Math.round(t.right - r.right)} px to the edge)`);
+        }
+      }
+    }
+    return { tiles, badges, rows, bests: document.querySelectorAll('.tile-best').length, pairs, outside };
   });
   for (const r of res.rows) console.log('OVERLAP ' + r);
-  console.log(`tile-parts: ${res.tiles} tiles with a badge at ${WIDTH} by ${HEIGHT} px; overlapping badge pairs ${res.rows.length}; best-score pills shown ${res.bests}`);
+  console.log(`tile-parts: ${res.tiles} tiles with a badge at ${WIDTH} by ${HEIGHT} px; overlapping badge pairs ${res.rows.length}; best-score pills shown ${res.bests}; pick and best pairs checked ${res.pairs}; parts outside their tile ${res.outside}`);
   await b.close();
   srv.close();
   process.exit(res.rows.length ? 1 : 0);
