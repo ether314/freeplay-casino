@@ -9199,9 +9199,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1619 item 1 (Dice Duel at 561 by 844, 2026-12-16)
 - Roll was 850 px against 844 (6 under). Fix (UI-1619 comment, css/app.css): Dice Duel and boost zoomed 0.97 in the 480 to 600 px, 800 to 900 px band. Result: folds 0 and overlaps 0 at 561 by 844 and 390 by 844 (phone unaffected). Cost: under 44 px 0 to 8 of 20 targets, each 42 to 43 px (1 to 2 px short; any zoom below 1 does this). Decided: fold priority.
 
-## Queue for set 1619 (item 1 done; start item 2 next)
+## Set 1619 item 2 (Gumdrop Falls at 561 by 844, 2026-12-16)
+- Spin was 848 px against 844 (4 under). Fix (UI-1619 comment, css/app.css): Gumdrop Falls and boost zoomed 0.97 in the 480 to 600 px, 800 to 900 px band. Result: folds 0, overlaps 0; under 44 px 8 of 20, each 42 to 43 px (fold priority, as item 1).
+
+## Queue for set 1619 (items 1 and 2 done; item 3 next)
 1. (done in set 1619) Vision: Dice Duel and Dice Duel Boost at 561 by 844 (Roll 850 against 844, 6 under): a small zoom in the 480 to 600 px, 800 to 900 px band (0.97), checked for folds and overlaps. Check: fold-check and overlap-check at 561 by 844 and 390 by 844; tap-size counts recorded.
-2. Vision: Gumdrop Falls and boost at 561 by 844 (Spin 848, 4 under): the same band with a 0.97 zoom, checked the same way. Check: as item 1.
+2. (done in set 1619) Vision: Gumdrop Falls and boost at 561 by 844 (Spin 848, 4 under): the same band with a 0.97 zoom, checked the same way. Check: as item 1.
 3. Vision: Bingo at 561 by 844 (Call 897 px, 53 under): the set 1505 record says the Call area and the stat strip are the height; test a 0.9 zoom on Bingo alone in the band, then check folds and overlaps. Check: fold-check, overlap-check and tap-size at 561 by 844 and 1024 by 768 (unchanged).
 
 ## Queue for set 1618 (items 1 to 3 done)
