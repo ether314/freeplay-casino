@@ -9302,9 +9302,13 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1634 item 3 (320 by 568 portrait fold check, 2026-12-16)
 - 472 routes, 101 stages measured: 421 folds (the main action ends below 568 px, for example zigzagboost's Deal at 701 px), and 4 stages with a gap above the stage outside 8 to 24 px. This is the first portrait run at 568 tall: the lane's notes had 568 only as a landscape height. It is a baseline, not a regression: most stages are taller than a 568 px window at this width. Not fixed in this set; the families are queued for set 1635 by the stage type that causes the fold. Decision: the 320 by 568 handset is not a primary bar, so the fix is family by family, each with its own check.
 
+## Set 1635 item 1 (320 by 568 folds by family, 2026-12-16)
+- 421 folds over 421 routes, by the action that falls below the fold: Deal 244 (about 120 card and dice tables), Roll 70, Spin 41 (25 and 16 with the other spelling), Flip 21, Draw 11, Play 10, Start 7. The Deal group is not one layout: Blackjack's Deal ends at 570 px (2 px), Blackjack Boost at 570, Card Run at 618, Let It Ride at 635, Five Card at 689, Baccarat at 782 and Dragon Tiger at 847.
+- Tried (item 2 starting point): a 210 px felt (the 3D table, 222 px) in the 340 and 600 px band: Blackjack cleared, Blackjack Boost stayed at 570, the other card tables stayed folded (Baccarat 782, Dragon Tiger 847, Five Card 689, Let It Ride 635, Card Run 618). Reverted, since it only cleared one route. Decision: the Deal fold is a per-family job, so item 2 is one family at a time, starting with Blackjack Boost (2 px).
+
 ## Queue for set 1635 (next; written 2026-12-16)
-1. 320 by 568 folds by family: group the 421 folds by the game's stage type (a card table, a board, a dial, a reel) and list the families with the most routes first. Check: the grouped list written in these notes with counts; no code change in this item.
-2. The largest 320 by 568 family from item 1: one band rule (340 px and less, 600 px tall and less) that reduces the stage or the dock for that family only. Check: fold-check at 320 by 568 for that family's routes 0; overlap-check at 320 by 640 and 390 by 844 for those routes unchanged.
+1. (done in set 1635: counts by action recorded; Deal is 244 across about 120 tables) 320 by 568 folds by family: group the 421 folds by the game's stage type (a card table, a board, a dial, a reel) and list the families with the most routes first. Check: the grouped list written in these notes with counts; no code change in this item.
+2. (started in set 1635: Blackjack Boost is 2 px under the fold; the other Deal tables need a per-family rule) The largest 320 by 568 family from item 1: one band rule (340 px and less, 600 px tall and less) that reduces the stage or the dock for that family only. Check: fold-check at 320 by 568 for that family's routes 0; overlap-check at 320 by 640 and 390 by 844 for those routes unchanged.
 3. Vision: a 375 by 667 fold check (the most common small phone in portrait), counted once per family, so the 320 by 568 work can share its fixes. Check: folds recorded.
 
 ## Queue for set 1634 (done; items recorded or parked)
