@@ -1,3 +1,7 @@
+## Games lane: new game Pair Flip and Pair Flip Boost
+
+- Twelve tiles hide six pairs: choose to flip 2, 3 or 4 tiles and look for a match, a pair or two pairs. Every mode returns exactly 96.0000%, whichever tiles you flip. Boost 102.0000%. Play money only.
+
 ## Games lane: new game Balloon Pump and Balloon Pump Boost
 
 - Choose how many pumps to go for before a balloon pops on one of 24 pumps: the further you go the more it pays, and every target returns exactly 96.0000%. Boost 102.0000%. Play money only.
@@ -500,6 +504,10 @@ Before the first card was bought, Scratch Card and Scratch Card Boost showed nin
 ## UI lane: Dice Duel's Roll button is on screen on a tablet 561 by 844
 
 - On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Four Doors' doors fit a 360 px phone
+
+- At 380 px wide and less the four doors were 83 px wide in a 70 px column, so each door overlapped its neighbour by 4 px. On those widths each door now fills its column; the 120 px height is unchanged. Wider phones and desktops are unchanged.
 
 ## UI lane: Keno's bet line no longer covers its chips on a short desktop screen
 
@@ -2045,6 +2053,8 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - Pack Rip packs, a review of all 69: the Starfall, Glasshouse and Rainshrine packs now show mascots that stand out from their labels (a magenta Dusklet, a blue Lunar Leviathan and the gold Star Regent on Starfall's three packs; a violet Trowelkit and an orange Sunhouse Phoenix on Glasshouse's Sprout and Ember packs; the gold Shrine Queen on Rainshrine's Prism pack), with the three banners and the rack chips redrawn to match.
 - Pack Rip: the Cloudreach and Glasshouse Ember packs show their Phoenix a quarter bigger, so the mascot fills the label at lobby and rack sizes.
 - Pack Rip: the Tidepool Sprout pack now shows a wide magenta shell creature and the Gloomwood Sprout pack a blue crested one, so fewer Sprout packs share the same cat-eared blob; both banners match.
+- Pack Rip: the Hollowmoon Ember pack now shows a winged red-orange Ghostfire Phoenix and the Cindervale Ember pack a violet Ashen Phoenix, instead of two more orange crested Lions; both banners match.
+- Pack Rip: the Hollowmoon and Cindervale Ember packs show their Phoenix a little bigger, to fill the label like the other two Phoenix packs.
 - Pack Rip: seven pack pictures have a new mascot so that each set's three packs stand apart: the Tidepool Sprout (orange cat) and Ember (blue whale) packs, the Frostveil Sprout (orange), the Cindervale Sprout (teal), the Dawnpetal Sprout (cyan), the Gearwick Ember (a red-orange drake) and the Cloudreach Ember (a gold phoenix); the rack chips and the set banners follow.
 - Pack Rip: the Fairgleam Prism pack shows the blue Carousel Hart instead of the red Queen, so the set's three packs are red, yellow and blue.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
