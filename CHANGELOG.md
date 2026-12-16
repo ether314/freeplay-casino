@@ -1,3 +1,7 @@
+## Games lane: new game Press Your Win and Press Your Win Boost
+
+Press Your Win and Press Your Win Boost: flip for a win, then take it or press it with a coin or a die; every choice returns exactly 96% (Boost 102%).
+
 ## Games lane: new game Next Card and Next Card Boost
 
 Next Card and Next Card Boost: call the next card of a four-rank deck higher, lower or the same after seeing the first; every call at every first card returns exactly 96% (Boost 102%).
