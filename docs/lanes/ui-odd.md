@@ -9296,9 +9296,12 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 2, tap census at 390 by 844 (5915 targets): 0 under 44 px. Clean.
 - Item 3, landscape check at 844 by 390 and 667 by 375 (938 screens): sideways 0, main action below the viewport 0, dialogs with Close out of reach 0. Clean.
 
+## Set 1634 item 2 (1366 by 1024 overlap sweep, 2026-12-16)
+- 473 routes, 9105 controls: 8 pairs, the same Dial Window and boost corners as at 1024 by 1366. Accepted: the ring of 44 px round sectors on a 250 px dial has square boxes that overlap at the corners (the circles do not touch; no ring of this radius avoids it). Added to KNOWN_OVERLAPS in tools/ui/overlap-check.cjs (set 1635, both tablet bars), so the check now prints them as known: 8 known, 0 findings at 1024 by 1366 and 1366 by 1024.
+
 ## Queue for set 1634 (next; written 2026-12-16)
 1. (investigated in set 1634: layout identical at 768 and 1024, tool question parked) Dial Window at 1024 by 1366: read tools/ui/overlap-check.cjs for why the corner pair is reported at that size; if the fix is a games-lane file, make the smallest cross-lane change (commit prefix `cross-lane change for the ui lane:`, one line in docs/lanes/cross-lane.md). Check: overlap-check at 1024 by 1366 for dialwindow and dialwindowboost 0; 768 by 1024 and 390 by 844 unchanged.
-2. Vision: an overlap sweep at 1366 by 1024 (an iPad Pro held sideways). Check: overlapping pairs recorded; any new pair fixed or parked.
+2. (done in set 1634: 8 Dial Window pairs, accepted as known) Vision: an overlap sweep at 1366 by 1024 (an iPad Pro held sideways). Check: overlapping pairs recorded; any new pair fixed or parked.
 3. Vision: a fold check at 320 by 568 (a short phone held upright, the smallest portrait bar the lane has not run). Check: folds recorded; any fold fixed or parked with evidence.
 
 ## Queue for set 1633 (done; items recorded or parked)
