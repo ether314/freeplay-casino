@@ -17331,3 +17331,9 @@ QUEUE 228 (open, each with its check; written 2026-12-16):
 1. Vision: the lobby-cover-boxes probe run at 390 px DPR 3 is printed as informational (already) and the 1920 DPR 3 line is added for the record. Check: the line prints and the gate exits 0.
 2. Vision: keep the art gate under ten minutes: time the `--quick` run and write the figure in this file, so a session knows whether a background wait is needed. Check: the timed figure is recorded.
 3. Vision: the `Usage:` line in this file names both figures on every session start, once a usage display is visible to the lane. Check: a session that sees a figure writes it here.
+RESULT queue 228 (1), 2026-12-16, DONE: `art-checks.sh` prints `1920 px at DPR 3: table 119 of 139 upscaled, dice 47 of 59, other 1 of 4` (informational, the denser density). Gate exit 0 (quick10).
+RESULT queue 228 (2), 2026-12-16, DONE: the `--quick` gate took 697 s (11 min 37 s) on the tree at quick10. That is over ten minutes, so a session runs it in the background with one wait (see "Never sit waiting on a test"). Recorded, not gated.
+QUEUE 229 (open, each with its check; written 2026-12-16):
+1. Vision: the gate's informational lines (the cover probes at four widths and two densities) take about 5 minutes of the 697 s. Time each block and write the table in this file, so a later session can choose which lines to skip with `--quick`. Check: the table is recorded.
+2. Vision: a `--covers` flag runs only the cover probes and the two floors, about the cover blocks' share of the time, for a session that touches only a cover. Check: `--covers` exits 0 and prints the floors.
+3. Vision: the 1920 px DPR 3 line is the one a phone-free desktop reader needs; add the 1280 px DPR 3 line too. Check: the line prints and the gate exits 0.

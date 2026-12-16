@@ -1,3 +1,7 @@
+## Games lane: new game Hot and Cold and Hot and Cold Boost
+
+- Pick a number from 1 to 9 against a hidden one: exact, hot, warm or cold pays by the number you picked, and every number returns exactly 96.0000%. Boost 102.0000%. Play money only.
+
 ## Games lane: new game Treasure Dig and Treasure Dig Boost
 
 - Dig any square of a 3 by 3 field for a buried treasure: a hit, near or far pays by the square you dug, and every square returns exactly 96.0000%. Boost 102.0000%. Play money only.
