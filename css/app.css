@@ -3110,3 +3110,6 @@ body .game:is(.diceduel, .diceduelboost) .ck-pay { color: #3d3358; }
 @media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
   body .game:is(.hailstone, .hailstoneboost, .treeheight, .treeheightboost, .mirrormaze, .mirrormazeboost, .magicsquare, .magicsquareboost, .tidepools, .tidepoolsboost) :is(.hs-riskbtn, .th-riskbtn, .mm-riskbtn, .ms-riskbtn, .tp-riskbtn) { min-height: 47px; }
 }
+@media (max-width: 380px) and (min-height: 760px) and (max-height: 820px) {
+  body .game.coinpusher button.btn { min-height: 47px; }
+}

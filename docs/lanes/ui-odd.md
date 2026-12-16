@@ -9092,10 +9092,18 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1597 (2026-12-16)
 - Item 2 (13 families with 2 small targets per route at 360 by 800): the Calm and Wild risk buttons of Hailstone, Tree Height, Mirror Maze, Magic Square and Tide Pools (with boosts) at 47 px CSS in the 360 band. Ten routes: folds 0, overlaps 0 (180 controls), under 44 px 0 (130 targets). Left: Coin Pusher's `Clear` button (144 by 43 px, one target) and the rest of the 360 list (census of set 1595).
 
-## Queue for set 1598 (start item 3 next)
+## Queue for set 1599 (start item 1 next)
+1. Lottery at 360 by 800, the last 49 small targets (number buttons at 41 px): needs a stage layout change (its Draw button is 104 px under the fold). Probe: measure the number grid's columns; a 6-column grid instead of 8 would make the numbers 47 px without a taller grid. Check: under 44 px 0; fold-check 0 (Draw at or under 800).
+2. Roulette and Keno overlaps at 360 by 800 (parked, set 1596): probe the board height. Check: overlap-check 0 on both routes.
+3. Vision: the 412 by 915 full-list tap census after sets 1592 to 1598 (phone bar). Check: total under 44 px recorded; 0 folds.
+
+## Set 1598 (2026-12-16)
+- Item 3 (full 360 by 800 tap census after set 1597): under 44 px 50 of 5755 targets: Lottery 49 (parked, Blocked set 1589) and Coin Pusher 1. Coin Pusher's Clear button fixed in this set (`button.btn` at 47 px CSS on the coin pusher route): under 44 px 0 on it, folds 0. Remaining under 44 px: Lottery's 49 number buttons only.
+
+## Queue for set 1599 (start item 1 next)
 1. (done in set 1596 for Mines; Keno and Roulette parked in Blocked.)
 2. (done in set 1597: the risk buttons of those families at 0.)
-3. Vision: the full 360 by 800 census after set 1597 (with the Coin Pusher Clear button), recorded as one number. Check: the total recorded.
+3. (done in set 1598: total 50, Lottery 49 parked, Coin Pusher fixed; then 49.)
 
 ## Set 1595 (2026-12-16)
 - Item 1 (full 360 by 800 tap census, after sets 1592 to 1594): under 44 px 289 (set 1590) and 182 (before this set's rule). The generic rule (every game's `.dice-bet-tools > .btn` and risk buttons at 47 px) gave 14 folds on the full route list (bitflip, cherry scatter, coin flip, cyclecount, ropeslides, tilespiral and boosts) and was reverted. The narrowed rule (the 33 families with small targets, from the census) keeps folds at 3 (the parked Lattice Walk and Lottery). Result: under 44 px 70 (5804 targets): Lottery 49 (parked), and 21 in 13 families at 2 per route.
