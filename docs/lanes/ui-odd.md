@@ -9337,8 +9337,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1637 item 14 (Play Money at 375 by 667: decided scroll)
 - Play money is the lobby's Play-money page, not a game. Its first control (the Add button under the balance) sits at 763 px, 96 px under the fold, and the page scrolls. Decision: a scroll, not a zoom: a page has no main action to keep on the fold, and zooming it would shrink the balance and the tiles.
 
-## Queue for set 1638 (next; written 2026-12-16)
-1. Baccarat at 320 by 568 (Deal 782 px, the largest 320 card fold after Dragon Tiger): probe the felt, road row, zones and dock as for Blackjack (set 1636), then one band rule for the Baccarat family alone (base and Boost). Check: fold-check 320 by 568 0 folds on baccarat and baccaratboost; overlap-check 320 by 568 and 390 by 844 unchanged for those routes.
+## Set 1638 item 1 (Baccarat at 320 by 568, 2026-12-16)
+- Before: Deal 726 to 782 px (no band rule applied at 100%; felt 205 to 555). Rule (app.css UI-O1638-1): at 340 px and less, 600 px tall and less, the Baccarat felt is 240 px and the stage 80%. After: folds 0; overlaps 0 (36 controls); 390 by 844 folds 0; 320 by 640 unaffected (outside the 600 px band).
+- Trade-off recorded: small tap targets on these two routes rise from 0 to 16 (bet-zone chips shrink at 80%). The fold outranks the tap size, as on Keno and Bingo; the zoom stays.
+
+## Queue for set 1638 (item 1 done; item 2 next)
+1. (done in set 1638 item 1: 0 folds at 320 by 568; small targets 0 to 16, recorded)
 2. Dragon Tiger at 320 by 568 (Deal 847 px) and Five Card (689 px): the same method, one family each. Check: as item 1, on dragontiger and fivecard.
 3. The 360 by 800 fold count on every route (the committed secondary bar): fold-check.cjs --width 360 --height 800 in the background with a wait on its process. Check: the count and the families recorded; no rule until the list is written.
 
