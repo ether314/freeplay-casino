@@ -54324,3 +54324,7 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 4. `focus-return.cjs --width 390 --height 844` on the same twelve screens. Check: exit 0.
 5. `landscape-check.cjs --viewports 844x390 --ids lobby,dice,keno,slots`. Check: 0 below the viewport, 0 sideways scroll.
 - Queue status: set 1875 items 1 and 2 clean (no change needed). Items 3 to 5 next, at the start of the next run.
+- Item 3 (DONE, clean): `fold-check.cjs --width 390 --height 844` on dice, keno, slots, plinko, coinflip, waterjugs, baccarat, roulette, mines, walk, bingo, lottery: 12 routes, 0 folds, 0 stage gaps outside 8 to 24 px.
+- Item 4 (DONE, clean): `focus-return.cjs --width 390 --height 844` on the same twelve: 14 dialogs, 0 not returned.
+- Item 5 (DONE, clean): `landscape-check.cjs --viewports 844x390 --ids lobby,dice,keno,slots`: 4 screens, 0 sideways scroll, 0 main action below, 0 Close out of reach.
+- Queue status: set 1875 complete (items 1 to 5; no defects found). Next: set 1876, five new Vision items, to be written and started at the next run. Nothing in set 1875 changed the CSS.
