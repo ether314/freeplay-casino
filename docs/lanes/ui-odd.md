@@ -9077,7 +9077,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - Item 1 (360 by 800 fold check on all 450 routes; the route list has grown since set 1586 from 448): folds 5: Lattice Walk and boost (913 px), Lottery (904 px) (both parked in Blocked, set 1589), and Rope Slides and boost (804 px, a new route not in the 448 list).
 - Fix: Rope Slides and boost take the 10 px panel margin of the Bead String and Rope Knots rule (set 1588). Folds 0; overlaps 0; under 44 px 0 at 360 by 800; 390 by 844 folds 0.
 
-## Queue for set 1591 (item 2 next)
+## Queue for set 1592 (start item 1 next)
+1. Dice Climb and boost (8 each at 360 by 800): the 41 to 43 px targets, same class as the set 1571 probe. Check: under 44 px 0 on both routes; fold-check 0; overlap-check 0.
+2. Symmetry Grid and boost (7 each) and Switch Grid and boost (5 each): same check.
+3. Gear Train and boost (5 each): same check; then record the census by family in the notes.
+
+## Set 1591 (2026-12-16)
+- Item 2 (full 360 by 800 tap census, all routes, after set 1590): under 44 px 289 of 5798 targets, across 45 routes. The worst: Lottery 49, Bingo 25, Pick Rank and boost 16 each, Dice Climb and boost 8 each, Symmetry Grid and boost 7 each, Switch Grid and boost 5 each, Gear Train and boost 5 each. The 41 px Pick Rank targets are the UI-O1352-1 trade-off (Blocked, set 1524).
+- Correction: the set 1590 commit message says 4 folds left; the full run has 3 (Lattice Walk and boost, Lottery). Rope Slides was the 2 others and is fixed. Notes are right; the commit message stays as shipped (main is not rewritten).
+
+
+## Queue for set 1592 (start item 1 next)
 1. (done in set 1590: 5 folds left, 2 parked and Rope Slides fixed; see the record.)
 2. Wild, Heads, and the other route families still on the full list at 360 by 800 under 44 px: census by family. Check: a per-family count recorded.
 3. Vision: write the Lattice Walk layout probe (the board's height at 360 by 800, 363 px) into the notes with the options (smaller tile size, or board width). Check: the options are written with their expected fold result.
