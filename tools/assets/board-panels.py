@@ -74,6 +74,10 @@ def explain(selectors):
     for selector in selectors:
         painted = selector in painted_all
         in_list = selector in listed_all
+        if "--json" in sys.argv:  # queue 250 (2): one JSON object per selector
+            import json
+            print(json.dumps({"selector": selector, "painted": painted, "listed": in_list}, sort_keys=True))
+            continue
         print(f"{selector}: flat-panel test {'passes (a css/ rule paints it)' if painted else 'fails (no css/ rule paints it)'}")
         print(f"{selector}: list test {'passes (it is in the list)' if in_list else 'fails (it is not in the list)'}")
     return 0

@@ -17517,3 +17517,4 @@ QUEUE 250 (open, each with its check; written 2026-12-16):
 1. Vision: `--check --json` is used by the gate's board-panels row, so the row and the JSON read the same result. Check: the gate's board-panels row prints the same board count as the JSON `boards`.
 2. Vision: `board-panels.py --json` with `--explain` prints the two tests as JSON (one object per selector). Check: `--explain .bb-board --json` parses and carries `painted` and `listed`.
 3. Vision: the gate's `--selftest-only` mode accepts `--json` and prints the selftest result as one JSON line. Check: `--selftest-only --json` output parses and carries `ok`.
+RESULT queue 250 (2), 2026-12-16, DONE: `board-panels.py --explain SEL... --json` prints one JSON object per selector (`{"listed": true, "painted": true, "selector": ".bb-board"}`); each line parses and carries `painted` and `listed`.
