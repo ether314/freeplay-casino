@@ -12,6 +12,8 @@
 # tile-sweep-all (queue 202 item 1) runs the lobby tile sweep in all three rules at the SWEEP_FLOOR dB floor (default 38).
 # Not called by ship.cjs: it needs Pillow and numpy, and the smoke test is the push gate.
 set -u
+# queue 253 (2): --covers --json sends the progress lines to a log file, so stdout carries only the JSON object
+if [ "${1:-}" = "--covers" ] && [ "${2:-}" = "--json" ]; then ART_LOG=$(mktemp); exec 3>&1 1>"$ART_LOG"; echo "progress log: $ART_LOG" >&2; fi
 # --selftest-only (queue 243 (2)): just the owner-less refusal test from queue 242 (3), about a second, for a session that edits the board list.
 if [ "${1:-}" = "--selftest-only" ]; then
   # queue 247 (2): run from the repo root; anywhere else the paths below do not exist
@@ -261,7 +263,7 @@ if [ "${1:-}" = "--covers" ]; then
   if [ "$art_tree" -eq 0 ]; then art_t="clean tree"; else art_t="dirty tree, $art_tree changed paths"; fi
   # queue 245 (2): the covers verdict carries the selftest result, as the blocks verdict does (queue 243 (3))
   if [ "${2:-}" = "--json" ]; then  # queue 252 (2): the covers verdict as one JSON object, the same fields as the blocks verdict where they overlap
-    ART_RC="$rc" ART_T="$art_t" ART_B="${art_bl:-}" ART_ST="$([ "$st_code" -eq 0 ] && echo ok || echo FAILED)" python3 -c 'import json, os, re; t = os.environ["ART_B"]; m = re.search(r"(\d+) boards", t); f = re.search(r"(\d+) finding", t); print(json.dumps({"exit": int(os.environ["ART_RC"]), "tree": os.environ["ART_T"], "boards": int(m.group(1)) if m else None, "findings": int(f.group(1)) if f else None, "selftest": os.environ["ART_ST"]}, sort_keys=True))'
+    ART_RC="$rc" ART_T="$art_t" ART_B="${art_bl:-}" ART_ST="$([ "$st_code" -eq 0 ] && echo ok || echo FAILED)" python3 -c 'import json, os, re; t = os.environ["ART_B"]; m = re.search(r"(\d+) boards", t); f = re.search(r"(\d+) finding", t); print(json.dumps({"exit": int(os.environ["ART_RC"]), "tree": os.environ["ART_T"], "boards": int(m.group(1)) if m else None, "findings": int(f.group(1)) if f else None, "selftest": os.environ["ART_ST"]}, sort_keys=True))' >&3
   else
     echo "COVERS VERDICT: exit $rc, $art_t, boards ${art_bl:-not read}, selftest $([ "$st_code" -eq 0 ] && echo ok || echo FAILED)"
   fi
