@@ -9232,9 +9232,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1623 item 1 (1280 by 800 census, 2026-12-16)
 - Folds 0 of 460 action buttons; overlapping pairs 0 of 8801 controls (134 behind an open modal, skipped). A clean laptop bar after sets 1607 to 1622.
 
-## Queue for set 1623 (item 1 done; start item 2 next)
+## Set 1623 item 2 (667 by 375 tap census, full list, 2026-12-16)
+- Under 44 px: 1830 of 5908 targets. Correction to set 1608/1609: the 18 targets recorded there were Three Doors only (two routes); the full landscape count at this bar is this figure. It is the same family as 844 by 390 (1834 before this session, 1835 after set 1613): lottery 51, keno and boost 50 each, pick rank 20 each, the chip and bet families at 33 to 35 px under the 0.75 and 0.65 stage zooms of the 420 px group. Not a regression from this session; recorded as the bar's whole-bar sizing question, with the parked items of sets 1614 and 1615 as its causes.
+
+## Queue for set 1623 (items 1 and 2 done; item 3 next)
 1. (done in set 1623: 0 folds, 0 overlaps) Vision: a 1280 by 800 desktop census (fold-check and overlap-check, full list): a common laptop bar not yet swept since sets 1607 to 1622. Check: folds and overlaps recorded; any new one named with its cause.
-2. Vision: the 667 by 375 tap census (full list) after set 1608's Three Doors zoom: the 18 targets there are the recorded trade-off; confirm nothing else is under 44 px at this bar. Check: under-44 count recorded; any route other than Three Doors named.
+2. (done in set 1623: 1830 under 44 px, same family as 844 by 390) Vision: the 667 by 375 tap census (full list) after set 1608's Three Doors zoom: the 18 targets there are the recorded trade-off; confirm nothing else is under 44 px at this bar. Check: under-44 count recorded; any route other than Three Doors named.
 3. Vision: Keno Boost at 390 by 844 (parked in set 1622): measure the bet row's height and the Play button's box alone, then decide whether a row-height change in the keno stage can clear the pair with folds 0. Check: overlap-check and fold-check at 390 by 844 on keno and kenoboost.
 
 ## Queue for set 1622 (items 2 and 3 done; item 1 parked)
