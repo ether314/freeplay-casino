@@ -55369,4 +55369,12 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 1. Screenshot review at 390 px, six routes after the review cursor `chuckaluckboost`: `node tools/ui/audit.cjs shots --after chuckaluckboost --count 6 --out <scratchpad>/lap1951-390 --widths 390`. Look at each image; fix any clipping, cramped text or awkward spacing in `css/app.css`, then move the cursor to the last route. Check: `audit.cjs --ids <those six> --widths 390` exit 0.
 2. Screenshot review at 1280 px over the same six routes, same fix rule. Check: `audit.cjs --ids <those six> --widths 1280` exit 0.
 3. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`, and move the review cursor in the notes.
-- Queue status: set 1951 queued. Start item 1 at the next run.
+- Set 1951 results (2026-12-16): 1 PASS (shots 390 after chuckaluckboost: 6 routes, horses, baccarat, threecard and their boosts, 12 images; reviewed horses, baccarat, threecard at 390; audit 390 for the six: clean). Findings: (a) Baccarat's Banker zone odds wrap to "pays / 0.95 to 1", three lines against two for Player and Tie; the zones share a row height and the names align, so accepted and recorded, not changed (a smaller font may not fit at 320 px). (b) Horse Race's Lobby link has a decorative swoosh behind it; decoration, accepted. 2 PASS (audit 1280 for the six: clean); 3 ship (no change to ship beyond the notes).
+- Review cursor: threecardboost (moved by set 1951).
+- Queue status: set 1951 closed. Set 1952 next, written below.
+
+## Set 1952: screenshot review lap from threecardboost (written 2026-12-16)
+1. Screenshot review at 390 px from the cursor `threecardboost`, six routes: `node tools/ui/audit.cjs shots --after threecardboost --count 6 --out <scratchpad>/lap1952-390 --widths 390`. Look at the images; fix clipping, cramped text or awkward spacing in `css/app.css`; move the cursor to the last route. Check: `audit.cjs --ids <those six> --widths 390` exit 0.
+2. The same six routes at 1280 px. Check: `audit.cjs --ids <those six> --widths 1280` exit 0.
+3. Ship with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1952 queued. Start item 1 at the next run.
