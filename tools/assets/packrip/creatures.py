@@ -882,15 +882,16 @@ class Build:
                     for ob in sail_mesh("csl2", Vector((x * 1.15, y - 0.03, zt + 0.04 + ww * 0.5 + 0.42)), ww * 0.55, 0.016, sy, sk, rot=rot_euler(0, 0.1, 0)):
                         self.add(ob)
         elif kind == "tulip":  # a leaf-green band and five tulips: red in the middle, pink beside it, yellow outside; the three tallest carry a smaller one on top
-            tr, ty, tp, tg, tc = self.trim_mats("tulip")
+            tr, ty, tp, tg, tc, lr, ly, lp = self.trim_mats("tulip")
             band(tg)
             cols = [ty, tp, tr, tp, ty]
+            lite = [ly, lp, lr, lp, ly]  # round 79: the middle-petal stripe is a paler tint of the tulip's own color (a cream stripe made white cross bars against the Mythic's halo ring)
             for i, x, y, h_, mid in tips:
                 ww = 0.78 + 0.24 * mid
-                for ob in tulip_mesh("ctu", Vector((x, y - 0.03, zt + 0.04 + ww * 0.5)), ww, 0.016, cols[i], tc, tg, rot=rot_euler(0, (i - 2) * 0.16, 0)):
+                for ob in tulip_mesh("ctu", Vector((x, y - 0.03, zt + 0.04 + ww * 0.5)), ww, 0.016, cols[i], lite[i], tg, rot=rot_euler(0, (i - 2) * 0.16, 0)):
                     self.add(ob)
                 if mid > 0.4:  # a smaller tulip above the first, in the next color along
-                    for ob in tulip_mesh("ctu2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.5 + 0.38)), ww * 0.6, 0.016, cols[(i + 1) % 5], tc, tg, rot=rot_euler(0, (i - 2) * 0.16 + 0.2, 0)):
+                    for ob in tulip_mesh("ctu2", Vector((x, y - 0.03, zt + 0.04 + ww * 0.5 + 0.38)), ww * 0.6, 0.016, cols[(i + 1) % 5], lite[(i + 1) % 5], tg, rot=rot_euler(0, (i - 2) * 0.16 + 0.2, 0)):
                         self.add(ob)
         elif kind == "quill":  # an ink-dark band and five feather quills: pale gold in the middle, burgundy beside it, ink blue outside
             qg, qb, qi, qk = self.trim_mats("quill")
@@ -1006,7 +1007,7 @@ class Build:
             # round 74 (Sailhaven): cream sailcloth, coral red, sun yellow, and a dark wet-wood band and masts
             "sail": (principled("sls", hsl(44, 0.35, 0.9), rough=0.8, emit=hsl(44, 0.4, 0.8), estr=0.35), principled("slr", hsl(8, 0.8, 0.52), rough=0.75, emit=hsl(8, 0.9, 0.44), estr=0.4), principled("sly", hsl(46, 0.92, 0.6), rough=0.75, emit=hsl(46, 0.95, 0.52), estr=0.42), principled("slk", hsl(24, 0.45, 0.16), rough=0.5, coat=0.3)),
             # round 78 (Millstead): tulip red, spring yellow, pink and cream petals, and leaf green for the band and stems
-            "tulip": (principled("tlr", hsl(354, 0.8, 0.5), rough=0.4, coat=0.5, emit=hsl(354, 0.9, 0.4), estr=0.4), principled("tly", hsl(48, 0.95, 0.58), rough=0.4, coat=0.5, emit=hsl(48, 0.95, 0.5), estr=0.42), principled("tlp", hsl(326, 0.7, 0.65), rough=0.4, coat=0.5, emit=hsl(326, 0.8, 0.52), estr=0.42), principled("tlg", hsl(116, 0.5, 0.32), rough=0.5, coat=0.3, emit=hsl(116, 0.6, 0.24), estr=0.3), principled("tlc", hsl(50, 0.6, 0.92), rough=0.4, coat=0.4, emit=hsl(50, 0.7, 0.82), estr=0.4)),
+            "tulip": (principled("tlr", hsl(354, 0.8, 0.5), rough=0.4, coat=0.5, emit=hsl(354, 0.9, 0.4), estr=0.4), principled("tly", hsl(48, 0.95, 0.58), rough=0.4, coat=0.5, emit=hsl(48, 0.95, 0.5), estr=0.42), principled("tlp", hsl(326, 0.7, 0.65), rough=0.4, coat=0.5, emit=hsl(326, 0.8, 0.52), estr=0.42), principled("tlg", hsl(116, 0.5, 0.32), rough=0.5, coat=0.3, emit=hsl(116, 0.6, 0.24), estr=0.3), principled("tlc", hsl(50, 0.6, 0.92), rough=0.4, coat=0.4, emit=hsl(50, 0.7, 0.82), estr=0.4), principled("tlR", hsl(354, 0.75, 0.68), rough=0.4, coat=0.4, emit=hsl(354, 0.8, 0.55), estr=0.4), principled("tlY", hsl(48, 0.95, 0.76), rough=0.4, coat=0.4, emit=hsl(48, 0.95, 0.65), estr=0.4), principled("tlP", hsl(326, 0.7, 0.8), rough=0.4, coat=0.4, emit=hsl(326, 0.8, 0.68), estr=0.4)),
             "quill": (principled("qug", hsl(44, 0.7, 0.72), rough=0.35, coat=0.5, emit=hsl(44, 0.8, 0.55), estr=0.45), principled("qub", hsl(346, 0.7, 0.3), rough=0.35, coat=0.5, emit=hsl(346, 0.8, 0.28), estr=0.35), principled("qui", hsl(226, 0.65, 0.34), rough=0.35, coat=0.5, emit=hsl(226, 0.8, 0.3), estr=0.4), principled("quk", hsl(250, 0.2, 0.1), rough=0.25, metal=0.4, coat=0.8)),
             # round 56 (Rainshrine): jade, pale green and lacquer red bamboo leaves, and an ink-black band
             "bamboo": (principled("bmj", hsl(150, 0.55, 0.36), rough=0.4, coat=0.5, emit=hsl(150, 0.7, 0.28), estr=0.35), principled("bmp", hsl(96, 0.5, 0.6), rough=0.4, coat=0.5, emit=hsl(96, 0.7, 0.44), estr=0.4), principled("bml", hsl(4, 0.8, 0.42), rough=0.3, coat=0.8, emit=hsl(4, 0.85, 0.34), estr=0.4), principled("bmk", hsl(240, 0.15, 0.1), rough=0.25, metal=0.4, coat=0.8)),
@@ -1226,7 +1227,8 @@ class Build:
     def f_halo(self):
         p = self.top_point()
         em = emissive("halo", hsl(46, 1.0, 0.7), 7.0)
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.62, minor_radius=0.055, major_segments=64, minor_segments=14, location=(0, 0.05, p.z + 0.45), rotation=(-0.22, 0, 0))
+        big = self.c["rarity"] == 5 and CROWNS.get(OPT["--set"]) == "tulip"  # round 79 (Millstead): the tall tulip crown fills the small ring, so the ring is wider and stands behind the crown
+        bpy.ops.mesh.primitive_torus_add(major_radius=1.0 if big else 0.62, minor_radius=0.055, major_segments=64, minor_segments=14, location=(0, 0.65 if big else 0.05, p.z + (0.55 if big else 0.45)), rotation=(-0.22, 0, 0))
         ob = bpy.context.object
         ob.data.materials.append(em)
         for q in ob.data.polygons:
