@@ -118,9 +118,7 @@ html { scroll-padding-top: 140px; }
 .skip-link:focus { top: 8px; outline: 3px solid #fff; outline-offset: 2px; }
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 10px clamp(16px, 3vw, 28px); background: linear-gradient(180deg, rgba(38, 18, 24, 0.96), rgba(12, 6, 9, 0.94)); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, transparent, #8c5b14 15%, #f4d686 50%, #8c5b14 85%, transparent) 1; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
 .brand { display: flex; align-items: center; gap: 10px; }
-.crown-ico { width: 34px; height: 34px; color: var(--gold); filter: drop-shadow(0 0 8px rgba(247, 201, 72, 0.7)); }
 .brand-name { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: 0.12em; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6)); }
-.brand-tag { font-family: var(--display); font-weight: 600; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.4); border-radius: 99px; padding: 2px 10px; }
 .pills { margin-left: auto; display: flex; gap: 10px; align-items: center; }
 .pill { display: flex; align-items: center; gap: 8px; border: 1px solid rgba(218, 178, 98, 0.55); background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(44, 22, 28, 0.55)); border-radius: 99px; padding: 4px 16px 4px 6px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6); }
 .pill .bal-num { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; min-width: 5.75rem; }
@@ -149,9 +147,7 @@ html { scroll-padding-top: 140px; }
 .view .pg-card { background: linear-gradient(180deg, rgba(227, 180, 94, 0.07), rgba(227, 180, 94, 0.01)), rgba(14, 8, 10, 0.78); border: 1px solid rgba(218, 178, 98, 0.36); }
 .hero-card::before { content: ''; position: absolute; inset: 8px; z-index: 3; border-radius: 16px; border: 4px dotted rgba(255, 226, 150, 0.85); box-shadow: inset 0 0 0 1px rgba(40, 16, 0, 0.5); pointer-events: none; animation: bulbs 1.4s ease-in-out infinite alternate; } /* UI-L144-1: a 1 px dark inner line keeps the dotted frame legible at small sizes */
 @keyframes bulbs { to { opacity: 0.45; } }
-.hero-rays { position: absolute; width: 640px; height: 640px; right: -150px; top: -300px; background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255, 234, 176, 0.2) 10deg, rgba(255, 234, 176, 0.05) 26deg, transparent 40deg); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 80%); mask-image: linear-gradient(180deg, #000 0%, transparent 80%); }
 .hero-text { position: relative; z-index: 2; max-width: 56%; }
-.hero-eyebrow { display: inline-block; font-family: var(--display); font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: var(--gold2); border: 1px solid rgba(218, 178, 98, 0.6); border-radius: 99px; padding: 3px 12px; margin-bottom: 12px; background: rgba(12, 6, 9, 0.84); }
 
 @media (min-width: 561px) { body .hero-eyebrow { font-size: 12px; } }
 .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.875rem, 4.4vw, 2.875rem); line-height: 1.05; letter-spacing: 0.05em; margin-bottom: 12px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(40, 16, 0, 0.6)) drop-shadow(0 0 20px rgba(227, 180, 94, 0.25)); }
@@ -372,7 +368,6 @@ p.muted, .mg-rules, .honest { text-wrap: balance; }
 .jp-plaque.jp-mini { border-color: #3ec6ff; background: linear-gradient(180deg, #1f6fb0, #0c2f5a); }
 .jp-plaque.jp-minor { border-color: #ff4fa3; background: linear-gradient(180deg, #b81f6f, #52103a); }
 .jp-plaque.jp-major { border-color: #ff5d6c; background: linear-gradient(180deg, #c81d2c, #5a0a14); }
-.jp-plaque.jp-grand { border-color: #ffe27a; background: linear-gradient(180deg, #d99a12, #6a3c00); }
 
 .jp-plaque { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 4px 8px rgba(0, 0, 0, 0.4); }
 .jp-plaque.hit { transform: scale(1.08); box-shadow: 0 0 22px rgba(255, 226, 138, 0.95); animation: winpop 0.9s ease-in-out infinite; }
@@ -691,7 +686,6 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
 @container (max-width: 620px) {
   .hero-gems { opacity: 0.2; width: 80%; }
-  .hero-eyebrow { font-size: 12px; letter-spacing: 0.1em; white-space: nowrap; }
 }
 @container (max-width: 420px) {
   .hero-text { max-width: none; }
@@ -738,10 +732,8 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
   .icon-btn.numbers-btn { order: 9; flex: 1 0 100%; margin-left: 0; padding: 7px 12px; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.14em; text-align: center; border-color: rgba(227, 180, 94, 0.5); }
   .topbar .brand-name { font-size: 20px; }
-  .topbar .crown-ico { width: 24px; height: 24px; }
   .topbar .pill { font-size: 16px; padding: 3px 12px 3px 5px; }
   .brand-name { font-size: 23px; }
-  .crown-ico { width: 28px; height: 28px; }
   .topbar { gap: 8px; }
 
   .game-head { flex-wrap: wrap; row-gap: 2px; }
@@ -749,7 +741,6 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
   /* a machine whose title is on its marquee (an sr-only h1) keeps its return text between Lobby and Paytable: on a row of its own it pushed Vault Rush Boost's SPIN to 850 px on an 844 px phone (art lane, 2026-12-14) */
   .game-head:has(> h1.sr) > .muted.small:not(.gdf-head-note) { flex: 0 1 auto; order: 0; margin-left: auto; text-align: center; }
 
-  .hero-eyebrow { font-size: 12px; letter-spacing: 0.06em; padding: 3px 10px; }
   .filters { gap: 10px; } /* UI-L149-3: 6 px left the 44 px pills almost touching; 10 px separates them */
   .filter { font-size: 13px; padding: 6px 13px; min-height: 44px; display: inline-flex; align-items: center; }
 
@@ -798,7 +789,6 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 }
 
 @media (max-width: 360px) {
-  .hero-eyebrow { font-size: 12px; letter-spacing: 0.04em; white-space: normal; line-height: 1.35; border-radius: 14px; padding: 4px 12px; text-align: center; max-width: 100%; text-wrap: balance; }
 }
   .ck-dice { gap: 10px; }
   .btn-ghost { min-width: 44px; }
@@ -1228,7 +1218,6 @@ body .wheel-stage { overflow: clip; overflow-clip-margin: 24px; }
 body label.pg-setting { align-items: flex-start; }
 body label.pg-setting > input[type='checkbox'] { margin-top: 3px; }
 
-@container (max-width: 420px) { .hero-card.has3d .hero-3d { top: -4px; } }
 
 @media (max-width: 560px) { body .pg-page { padding-left: 0; padding-right: 0; } }
 
@@ -1362,7 +1351,6 @@ body .wheel-table th { vertical-align: bottom; } /* UI-L168-1: a two-line header
 /* UI-W375-3: a phone held sideways (short and wide) gets less hero padding, so the first tile starts about 28 px higher (677 to 649 px at 844 by 390) */
 @media (orientation: landscape) and (max-height: 430px) { .hero { margin-bottom: 12px; } .hero-card, .claim { padding-top: 10px; padding-bottom: 10px; } }
 /* UI-O850-1: a phone held sideways: the hero's decorative coin (a canvas in flow) sat 2 px above the card's top edge, and the card's overflow clipped its top. Moved down 12 px with a relative offset, so the layout does not move. */
-@media (orientation: landscape) and (max-height: 430px) { .hero-card.has3d canvas { position: relative; top: 12px; } }
 /* UI-W378-4: the five category pills sit on one row on a phone held sideways (123 px of three rows to 34 px); the first tile moves from 651 to 562 px at 844 by 390 */
 @media (orientation: landscape) and (max-height: 430px) { .filters { display: flex; flex-wrap: wrap; grid-template-columns: none; } .filters > .filter:first-child { grid-column: auto; } .filter { padding: 6px 12px; } }
 /* UI-W380-5: the tile's Play button was 42 px tall on a phone held sideways (280 of 280); the phone tap target is 44 px */
@@ -1709,17 +1697,17 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (max-width: 560px) { body .game-search { width: 100%; } } /* UI-set-842-158: the search box stopped at 360 px wide, so on a phone wider than about 392 px it ended short of the filter row; it fills its row now */
 
 /* UI-O1135-1: Coin Flip on a phone held sideways. The chips sit beside the bet line, one row, and the block margins close up. Check: Flip on screen at 667 by 375 (set 1157). */
-@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .bj-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 12px; margin-top: 4px; } body .game:is(.coinflip, .coinflipboost) .bj-panel > .chips { grid-column: 1; grid-row: 1; flex-wrap: nowrap; gap: 4px; } body .game:is(.coinflip, .coinflipboost) .bj-panel > .bet-line { grid-column: 2; grid-row: 1; margin: 0; flex-wrap: nowrap; } }
+@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip) .bj-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 12px; margin-top: 4px; } body .game:is(.coinflip) .bj-panel > .chips { grid-column: 1; grid-row: 1; flex-wrap: nowrap; gap: 4px; } body .game:is(.coinflip) .bj-panel > .bet-line { grid-column: 2; grid-row: 1; margin: 0; flex-wrap: nowrap; } }
 /* UI-O1136-1: Coin Flip, shorter coin and tighter screen rows on a phone held sideways. Check: Flip on screen at 667 by 375 (set 1157). */
-@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .coin3d { width: 96px !important; height: 96px !important; } body .game:is(.coinflip, .coinflipboost) .cf-screen { gap: 2px; padding-top: 2px; padding-bottom: 2px; } body .game:is(.coinflip, .coinflipboost) .dice-panel { margin-bottom: 0; } body .game:is(.coinflip, .coinflipboost) .dice-message { margin: 0; padding-top: 0; padding-bottom: 0; } }
+@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip) .coin3d { width: 96px !important; height: 96px !important; } body .game:is(.coinflip) .cf-screen { gap: 2px; padding-top: 2px; padding-bottom: 2px; } body .game:is(.coinflip) .dice-panel { margin-bottom: 0; } body .game:is(.coinflip) .dice-message { margin: 0; padding-top: 0; padding-bottom: 0; } }
 /* UI-O1137-1: Coin Flip, shorter mode buttons and readout on a phone held sideways. Check: Flip on screen at 667 by 375 (set 1157). */
-@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .dice-modes { gap: 4px; } body .game:is(.coinflip, .coinflipboost) .dice-mode { padding-top: 4px; padding-bottom: 4px; min-height: 0; } body .game:is(.coinflip, .coinflipboost) .cf-readout { margin: 0; gap: 2px; } body .game:is(.coinflip, .coinflipboost) .dice-stat { padding-top: 0; padding-bottom: 0; } body .game:is(.coinflip, .coinflipboost) .bj-panel { margin-top: 0; } }
+@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip) .dice-modes { gap: 4px; } body .game:is(.coinflip) .dice-mode { padding-top: 4px; padding-bottom: 4px; min-height: 0; } body .game:is(.coinflip) .cf-readout { margin: 0; gap: 2px; } body .game:is(.coinflip) .dice-stat { padding-top: 0; padding-bottom: 0; } body .game:is(.coinflip) .bj-panel { margin-top: 0; } }
 /* UI-O1138-1: Coin Flip, shorter Flip button, coin and readout line on a phone held sideways. Check: Flip on screen at 667 by 375 (set 1157). */
-@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .coin3d { width: 88px !important; height: 88px !important; } body .game:is(.coinflip, .coinflipboost) .bj-panel > .bet-line .btn.big { height: 48px; min-height: 48px; padding-top: 0; padding-bottom: 0; } body .game:is(.coinflip, .coinflipboost) .cf-pay { padding-top: 2px; padding-bottom: 2px; min-height: 0; } body .game:is(.coinflip, .coinflipboost) .game-head { margin-bottom: 0; padding-bottom: 0; } }
+@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip) .coin3d { width: 88px !important; height: 88px !important; } body .game:is(.coinflip) .bj-panel > .bet-line .btn.big { height: 48px; min-height: 48px; padding-top: 0; padding-bottom: 0; } body .game:is(.coinflip) .cf-pay { padding-top: 2px; padding-bottom: 2px; min-height: 0; } body .game:is(.coinflip) .game-head { margin-bottom: 0; padding-bottom: 0; } }
 /* UI-O1139-1: Coin Flip, tighter message and panel rows on a phone held sideways. Check: Flip on screen at 667 by 375 (set 1157). */
-@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .dice-message { min-height: 0; line-height: 1.2; } body .game:is(.coinflip, .coinflipboost) .cf-screen { gap: 0; } body .game:is(.coinflip, .coinflipboost) .bj-panel { gap: 2px 12px; } body .game:is(.coinflip, .coinflipboost) .dice-panel { height: auto; } }
+@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip) .dice-message { min-height: 0; line-height: 1.2; } body .game:is(.coinflip) .cf-screen { gap: 0; } body .game:is(.coinflip) .bj-panel { gap: 2px 12px; } body .game:is(.coinflip) .dice-panel { height: auto; } }
 /* UI-O1140-1: Coin Flip, a smaller coin and no screen padding on a phone held sideways. Check: Flip on screen at 667 by 375 (set 1158). */
-@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .coin3d { width: 80px !important; height: 80px !important; } body .game:is(.coinflip, .coinflipboost) .cf-screen { padding-top: 0; padding-bottom: 0; } body .game:is(.coinflip, .coinflipboost) .cf-pay { padding: 0 10px; line-height: 1.1; } body .game:is(.coinflip, .coinflipboost) .cf-readout { gap: 0; } }
+@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip) .coin3d { width: 80px !important; height: 80px !important; } body .game:is(.coinflip) .cf-screen { padding-top: 0; padding-bottom: 0; } body .game:is(.coinflip) .cf-pay { padding: 0 10px; line-height: 1.1; } body .game:is(.coinflip) .cf-readout { gap: 0; } }
 /* UI-O1141-1: Heads or Reds on a phone held sideways. The chips sit beside the bet line, the card slot is 100 px, and the Play button and screen rows are shorter. Check: Play on screen at 667 by 375 (set 1159). */
 @media (orientation: landscape) and (max-height: 430px) { body .game:is(.headsred, .headsredboost) .bj-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; margin-top: 4px; } body .game:is(.headsred, .headsredboost) .bj-panel > .chips { grid-column: 1; grid-row: 1; flex-wrap: nowrap; gap: 4px; } body .game:is(.headsred, .headsredboost) .bj-panel > .bet-line { grid-column: 2; grid-row: 1; margin: 0; flex-wrap: nowrap; } body .game:is(.headsred, .headsredboost) .hl-slot { height: 100px !important; } body .game:is(.headsred, .headsredboost) .hl-card { zoom: 0.7; } body .game:is(.headsred, .headsredboost) .bj-panel > .bet-line .btn.big { height: 48px; min-height: 48px; } body .game:is(.headsred, .headsredboost) .ck-screen { padding-top: 4px; padding-bottom: 4px; } }
 /* UI-O1142-1: Heads or Reds, tighter odds, message and card rows on a phone held sideways. Check: Play on screen at 667 by 375 (set 1159). */
@@ -1737,7 +1725,7 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 /* UI-O1148-1: Ladder on a phone held sideways. The rungs are shorter (the rung inline style is 44 px), the chips sit beside the bet line and the Start button is shorter. Check: Start on screen at 667 by 375 (set 1164). */
 @media (orientation: landscape) and (max-height: 430px) { body .game.ladder .lad-ladder { gap: 4px !important; } body .game.ladder .lad-rung { min-height: 24px !important; padding-top: 0 !important; padding-bottom: 0 !important; } body .game.ladder .lad-rung span, body .game.ladder .lad-rung strong { font-size: 13px; line-height: 1.1; } body .game.ladder .lad-ladder { margin-top: 0; margin-bottom: 0; } body .game.ladder .lad-rung { margin-bottom: 0 !important; } body .game.ladder .dice-message { margin: 0; padding-top: 0; padding-bottom: 0; min-height: 0; } body .game.ladder .bj-panel { margin-top: 0; } body .game.ladder .ck-screen { padding-top: 0; padding-bottom: 0; } body .game.ladder .bj-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; margin-top: 4px; } body .game.ladder .bj-panel > .chips { grid-column: 1; grid-row: 1; flex-wrap: nowrap; gap: 4px; } body .game.ladder .bj-panel > .bet-line { grid-column: 2; grid-row: 1; margin: 0; flex-wrap: nowrap; } body .game.ladder .bj-panel > .bet-line .btn.big { height: 48px; min-height: 48px; } }
 /* UI-O1149-1: Coin Flip and Over or Under, the mode buttons back to a 44 px tap height on a phone held sideways (UI-O1137-1 had cut them to 34 px). The height comes back from the coin (72 px). Check: the mode buttons 44 px tall, Flip on screen at 667 by 375 (set 1169). */
-@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .dice-mode { min-height: 44px; padding-top: 0; padding-bottom: 0; } body .game:is(.coinflip, .coinflipboost) .coin3d { width: 72px !important; height: 72px !important; } }
+@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip) .dice-mode { min-height: 44px; padding-top: 0; padding-bottom: 0; } body .game:is(.coinflip) .coin3d { width: 72px !important; height: 72px !important; } }
 /* UI-O1150-1: Over or Under, the mode buttons back to a 44 px tap height on a phone held sideways (UI-O1143-1 had cut them to 34 px); the dice drop to 50 px to make the height up. Check: the mode buttons 44 px tall, Roll on screen at 667 by 375 (set 1169). */
 @media (orientation: landscape) and (max-height: 430px) { body .game:is(.overunder, .overunderboost) .dice-mode { min-height: 44px; padding-top: 0; padding-bottom: 0; } body .game:is(.overunder, .overunderboost) .ck-die { width: 50px !important; height: 50px !important; } }
 /* UI-O1150-2: Over or Under, tighter panel and screen gaps on a phone held sideways (the boost Roll was 3 px below the fold after UI-O1150-1). Check: Roll on screen at 667 by 375 (set 1169). */
@@ -1745,9 +1733,9 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 /* UI-O1152-1: Over or Under, a 2 px gap between the mode buttons and the odds pills on a phone held sideways (the pills touched the mode row at 667 by 375, set 1172). Roll stays on screen (it was 347 px, 28 px to spare). Check: gap at least 2 px, Roll on screen at 667 by 375, sideways 0 (set 1173). */
 @media (orientation: landscape) and (max-height: 430px) { body .game:is(.overunder, .overunderboost) .ck-pays { margin-top: 2px; } }
 /* UI-O1153-1: Coin Flip, an 8 px gap between the coin and the message on a phone held sideways (the coin's H glyph ran into "Call it, set your stake" at 844 by 390 and touched it at 667 by 375, set 1173). Check: gap at least 8 px, Flip on screen at 667 by 375 and 844 by 390, sideways 0. */
-@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .dice-message { padding-top: 8px; } }
+@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip) .dice-message { padding-top: 8px; } }
 /* UI-O1154-1: Coin Flip, the coin's H sits inside the rim on a phone held sideways (the face's text is a fixed 74 px, larger than the 72 px coin, so the H spilled past the rim). The text is 40 px here. Check: the H inside the rim in a 2x screenshot at 568 by 320 and 667 by 375; Flip on screen (set 1176). */
-@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip, .coinflipboost) .coin-face { font-size: 40px; } }
+@media (orientation: landscape) and (max-height: 430px) { body .game:is(.coinflip) .coin-face { font-size: 40px; } }
 /* UI-O1155-1: Gem Echo on a phone held sideways. The four gems sit in one row (squares of about 70 px) instead of a 2 by 2 grid of 143 px squares, so the bottom row is on screen. The grid is one of the arcade's, and minigames.css loads later, so the rules carry a body prefix. Check: no gem bottom below 375 px at 667 by 375 (set 1179). */
 @media (orientation: landscape) and (max-height: 430px) { body .mg .ge-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 360px); gap: 10px; } }
 /* UI-O1156-1: Reaction on a phone held sideways. The pad is a 130 px circle (from 300 px), so the pad ends on screen at 667 by 375 (it ended at 528 px). minigames.css loads later, so the rule carries a body prefix. Check: no button past 375 px at 667 by 375; the pad's bottom visible (set 1179). */
@@ -2525,14 +2513,12 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 @media (orientation: portrait) and (min-width: 561px) and (max-width: 760px) {
   .topbar .sound-label { display: none; }
   .topbar .brand-name { font-size: 18px; }
-  .topbar .crown-ico { width: 22px; height: 22px; }
   .topbar .pill { font-size: 15px; }
   .topbar { gap: 8px; }
   .topbar .icon-btn.numbers-btn { letter-spacing: 0.06em; padding: 7px 8px; }
   .topbar .pill .bal-num { min-width: 4.5rem; }
   .topbar { padding-left: 16px; padding-right: 16px; }
   .topbar .brand-name { font-size: 16px; }
-  .topbar .crown-ico { display: none; }
   .topbar .pill { font-size: 14px; }
   .step { width: 44px; height: 44px; } /* UI-O1311-1: the bet steppers were 34 px from 561 to 760 px portrait (the 44 px size applied at 560 px and under only); Slots' - and + measured 34 px at 667 by 844 */
 }
@@ -2653,7 +2639,7 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.pickbox, .pickboxboost) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
   body .game:is(.pickbox, .pickboxboost) > .game-head { grid-column: 1 / -1; }
   body .game:is(.pickbox, .pickboxboost) > .pb-grid { width: 100%; max-width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  body .game:is(.coinflip, .coinflipboost) > .bj-panel { column-gap: 20px; }
+  body .game:is(.coinflip) > .bj-panel { column-gap: 20px; }
   body .game:is(.pickbox, .pickboxboost) > :not(.game-head):not(.bj-panel):not(.dice-message):not(.hint) { grid-column: 1; }
   body .game:is(.pickbox, .pickboxboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: 100%; }
   body .game:is(.pickbox, .pickboxboost) > .dice-message { grid-column: 2; grid-row: 3; margin: 0 !important; width: 100%; zoom: 0.8; }
@@ -2661,10 +2647,10 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 
 /* UI-O1365-3: Coin Flip and its boost at 568 by 320 (Vision 1, set 1369): the bet panel is 261 px wide in the stack and its Flip button sat 159 px below the fold (479 px). The two-column arrangement of Latin Check (UI-O1326-1): the head across both columns, the coin and the mode buttons on the left, the bet panel at the top of the right column at 88 percent zoom. Landscape, up to 330 px high only; 667 by 375 keeps its stack. */
 @media (orientation: landscape) and (max-height: 330px) {
-  body .game:is(.coinflip, .coinflipboost) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
-  body .game:is(.coinflip, .coinflipboost) > .game-head { grid-column: 1 / -1; }
-  body .game:is(.coinflip, .coinflipboost) > :not(.game-head):not(.bj-panel):not(.hint) { grid-column: 1; }
-  body .game:is(.coinflip, .coinflipboost) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: 100%; }
+  body .game:is(.coinflip) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  body .game:is(.coinflip) > .game-head { grid-column: 1 / -1; }
+  body .game:is(.coinflip) > :not(.game-head):not(.bj-panel):not(.hint) { grid-column: 1; }
+  body .game:is(.coinflip) > .bj-panel { grid-column: 2; grid-row: 2; zoom: 0.88; margin: 0 !important; width: 100%; }
 }
 
 /* UI-O1383-1: the game header on short landscape phones (561 px and up, 380 px high or less): the header row sits 6 px higher, so the "← Lobby" link's 44 px box (its tap target, kept at 44 px since set 1382) ends above the first row of the game. The header's own content moves 6 px up into the 22 px gap under the top bar; nothing below the header moves, so the fold is unchanged. */
@@ -2677,7 +2663,6 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
   body .game:is(.ladderclimb, .ladderclimbboost, .waterjugs, .waterjugsboost) > .bj-panel { zoom: 0.75; }
   body .game:is(.ladderclimb, .ladderclimbboost, .waterjugs, .waterjugsboost) > .dice-message { zoom: 0.75; }
   body .game:is(.ladderclimb, .ladderclimbboost) > .lc-board { zoom: 0.85; }
-  body .game:is(.waterjugs, .waterjugsboost) > .wj-board { zoom: 0.85; }
 }
 
 /* UI-O1384-2: Chain Reaction and its boost at 568 by 320 (games lane, new in this lane's run, set 1384): the message stacks above the bet panel in the right column and Deal sits at 432 px (449 on the boost). The Latin Check two-column arrangement (UI-O1326-1): the board, the message and the risk row on the left, the bet panel at the top of the right column at 80 percent zoom. Landscape up to 330 px high only. */
@@ -2772,7 +2757,6 @@ body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 
 /* UI-1738-1: text contrast on a phone held sideways (tools/ui/audit.cjs contrast --widths 844 --height 390). Baccarat's Player zone name and odds, and Sic Bo's Small and Big labels, fell under 4.5:1 on their own colours; the fix is here, not in the games lane's css/baccarat.css or sicbo.css, and is limited to the landscape band. */
 @media (orientation: landscape) and (max-height: 430px) {
-  body .game:is(.baccarat, .baccaratboost) .bac-zone.bac-player { background: linear-gradient(180deg, #2a62dd, #17398f); }
   body .game:is(.baccarat, .baccaratboost) .bac-zone-odds { color: #fff; }
   body .game:is(.sicbo, .sicboboost) .sb-bet.on { color: #140b00; }
   body .dice-mode.on { color: #140b00; } /* set 1739: 'Roll under' measured 3.22:1 at 667 by 375 on the gold selected state */
