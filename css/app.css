@@ -1319,6 +1319,8 @@ body label:has(> input[type='checkbox']):not(.pg-setting) { display: inline-flex
 @media (min-width: 341px) and (max-width: 380px) and (min-height: 780px) and (max-height: 820px) { html body .game.lottery { zoom: 0.85; } }
 /* UI-O1647-1: at 320 by 568 the sticky bet dock covers the Add buttons of Mines and Mines Boost (12 overlapping pairs at 0.7; 0 at 320 by 640). A 0.62 zoom for those two in the 660 px tall and less band. UI-W1652-1: at 320 by 640 the 0.7 zoom of set 1630 left 14 overlapping pairs per route (the dock over the Add row); 0.62 gives 0 with 24 small targets, the same count as at 0.7. */
 @media (max-width: 340px) and (max-height: 660px) { body .game:is(.mines, .minesboost) { zoom: 0.62; } }
+/* UI-W1654-1: the sub-labels of Twin Wheels' bets (.twn-bet small) and Bucket Pick's buckets (.bkt-bucket small) were 10 px. Both fit at 11 px: a 31 px label in a 99 px bet and a 44 px bucket. The 11 px floor is the small-text rule of set 1649. */
+body .game .twn-bet small, body .game .bkt-bucket small { font-size: 11px; }
 /* UI-W244-1: at 320 the four 60 px roulette chips wrapped 3 + 1 (chip row 268 px, 4 x 60 + 3 x 14 gaps = 282), which made the sticky panel 346 px tall. 52 px chips and an 8 px gap keep one row (232 px). Taps stay 52 px. */
 @media (max-width: 340px) { .game.roulette .chips { gap: 8px; } .game.roulette .chips .chip { width: 52px; height: 52px; } }
 /* UI-W245-5: at 320 the lottery's Quick pick, Clear and Draw (121 + 80 + 123 px, 10 px gaps) wrapped, so Draw sat on its own row. 12 px side padding on the action row keeps all three on one row (288 of 304 px). */
