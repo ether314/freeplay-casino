@@ -9353,13 +9353,43 @@ The queue has no unblocked item. Five new items, each with its check:
 - 474 routes, 413 folds (was 421 of 421 routes in set 1635; 419 after Blackjack in set 1636). By action: Deal 236, Roll 70, Spin 25 plus SPIN 16, Flip 21, Draw 11, Play 10, Start 8. Stage gaps outside the 8 to 24 px band: 4 (accepted at 320 by 640 in set 1630; recorded here as well).
 - Still folded: the card tables not yet given a rule (Deal) and the dice tables (Roll); the remaining families are written in the set 1641 queue.
 
-## Queue for set 1641 (next; written 2026-12-16)
-1. Roll at 320 by 568 (70 routes): group the dice tables by family with their Roll bottoms (fold-check output in the scratchpad), then one band rule for the largest family alone. Check: fold-check 320 by 568 0 folds on that family; overlap-check 320 by 568 and 390 by 844 unchanged.
+## Policy for the 320 by 568 folds (set 1641, 2026-12-16)
+- A band zoom is taken only when the fold clears and the small tap targets it adds stay small: up to about 40 on the family's routes (the card and board cases of sets 1637 to 1640: 8 to 37). A family that would add more (the dice tables: 514) is a decided scroll, recorded with the numbers.
+- Test before writing a rule: fold-check at 320 by 568, overlap-check at 320 by 568 and 390 by 844, and a tap-size comparison with the zoom against the unzoomed build (git stash). Revert the rule when the trade fails.
+
+## Set 1642 items 1 and 2 (the 320 by 568 Deal and Spin families under the policy, 2026-12-16)
+- Deal folds under 60 px (72 routes, 570 to 625 px): a 0.85 trial gives 0 folds, but 424 of 876 targets under 44 px (0 before). Reverted; decided scroll.
+- Spin and Flip (62 routes): a 0.85 trial leaves 43 folds (the deeper slot cabinets) and adds 239 small targets (0 before, measured on the 685 targets). Reverted; decided scroll.
+- Both fail the policy by a wide margin; the card and board cases that did pass (sets 1637 to 1640) added 8 to 37 small targets each.
+
+## Set 1642 item 3 (Keno at 375 by 667 and 390 by 844: the known limit, with its numbers)
+- Keno's grid is 1320 px tall at 375 by 667 (Play at 1320), a page-length board; the 75% zoom of set 1625 is the only one tried for the short desktop bars and gave 160 to 168 small targets there. At 375 by 667 a zoom to the fold would need about 50%, with cells near 20 px. Decision: a known limit, a scroll; recorded with these numbers.
+
+## Queue for set 1643 (next; written 2026-12-16)
+1. The tap census at 360 by 800 across all routes (tap-size.cjs, background with a wait on its process), to measure the small targets this lane added at that bar in sets 1639 and 1640 (Lottery, Hot Cold, Treasure Dig, Pair Flip, Balloon Pump, Dial Window). Check: the total recorded against the unzoomed baseline measured the same way (git stash); a rule whose cost is above 40 small targets on its family is named for review, not changed.
+2. The tap census at 412 by 915 across all routes (the primary phone bar), background, same wait. Check: the count recorded; the primary bar must stay at 0 small targets for families it did not change (any count is a finding for the next section).
+3. The decided scrolls at 320 by 568 (the dice Roll, the card Deal of 72 routes, Spin and Flip, Keno): a screenshot pair per family at 320 by 568 (scratchpad, not the repo), to check that the Roll and Deal buttons are reachable by a visible scroll and not hidden. Check: the screenshots exist in the scratchpad; one line per family recorded.
+
+## Queue for set 1642 (done; set 1643 next)
+1. (done in set 1642 items 1 and 2: decided scroll, with the numbers recorded above)
+2. (done in set 1642 item 2: decided scroll)
+3. (done in set 1642 item 3: Keno a known limit, numbers recorded)
+
+## Queue for set 1641 (done or decided; set 1642 next)
+1. (decided scroll, set 1641 item 1: the dice tables' Roll at 320 by 568; see the record above)
 2. The Deal tables left at 320 by 568 after Blackjack, Card Run, Let It Ride, Baccarat, Dragon Tiger and Five Card (236 Deal folds in the count, the largest is the card family not yet given a rule): take the next family by its fold size, one rule each. Check: as item 1.
 3. The 4 stage gaps outside the band at 320 by 568: named by route in these notes, and decided (accept or fix). Check: the list and the decision written here.
 
 ## Set 1640 item 2 (the 360 by 800 count after set 1639, 2026-12-16)
 - 476 routes, 0 folds (fold-check.cjs --width 360 --height 800). Stage gaps outside the band: 0. Set 1639's rules cleared the eleven folds of set 1638's count (Balloon Pump, Pair Flip, Hot Cold, Treasure Dig, Dial Window and Lottery).
+
+## Set 1640 item 3 (the 412 by 915 count, 2026-12-16)
+- 476 routes, 0 folds (fold-check.cjs --width 412 --height 915). Stage gaps outside the band: 0. The primary phone bar is clear.
+
+## Set 1641 item 1 (the dice tables' Roll at 320 by 568: decided scroll, 2026-12-16)
+- 70 dice routes fold on Roll (620 to 697 px at 100%). Tried: 0.8 on the 70 (folds 70 to 9), then 0.72 for the five roots that still folded (chuck, diceduel, repeatroll, sumtoten, topdie): folds 0, overlaps 0, 390 by 844 folds 0.
+- Cost: small tap targets on those 70 routes rose from 0 to 514 of 836 (the bet tiles shrink to about 33 px). That is far more than the card or board cases, where the change was 8 to 37 targets. Decision: a decided scroll at 320 by 568 for the dice tables; the zoom is reverted (not shipped). Primary bars (390 by 844, 412 by 915) and 360 by 800 are unaffected.
+- Note for the next run: the root classes differ from the route ids for some games (Chuck-a-luck is class `chuck`, Sum to Ten is `sumtoten`); check the class with a probe before writing a rule.
 
 ## Queue for set 1640 (done; items 1 to 3 recorded or queued in set 1641)
 1. The full 320 by 568 fold count on this tree (fold-check.cjs --width 320 --height 568, background with a wait on its process). The set 1638 Deal fixes should show; record the count by family, the same way as set 1635. Check: the count and the families written here; no rule until the list is written.
