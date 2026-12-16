@@ -17510,3 +17510,4 @@ QUEUE 249 (open, each with its check; written 2026-12-16):
 1. Vision: `--explain` also accepts several selectors in one call and prints both tests for each. Check: `--explain .bb-board .nope-board` prints four lines and exits 0.
 2. Vision: `board-panels --check --json` prints the counts and findings as one JSON object, for a script that reads the gate. Check: the output parses as JSON and carries `boards` and `findings`.
 3. Vision: `--selftest-only` returns the owned-removal test's copy size in its own field, so the number is not parsed from the sentence. Check: the JSON-free output carries `copy 90` on a line of its own. (Superseded if item 2 lands first.)
+RESULT queue 249 (1), 2026-12-16, DONE: `--explain` takes every selector after the flag and prints both tests for each. `--explain .bb-board .nope-board` prints four lines and exits 0. A bare `--explain` exits 1 with one line.

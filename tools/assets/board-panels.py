@@ -65,24 +65,28 @@ def owner_of(selector):
         return ""
 
 
-def explain(selector):
-    """queue 248 (1): the two tests a board is judged by, with the result of each."""
+def explain(selectors):
+    """queue 248 (1), 249 (1): the two tests a board is judged by, with the result of each, for each selector given."""
     css = open(SCENE, encoding="utf-8").read()
-    painted = selector in found()
+    painted_all = found()
     mm = LIST.search(css)
-    in_list = bool(mm) and selector in [x.strip() for x in mm.group(2).split(",")]
-    print(f"{selector}: flat-panel test {'passes (a css/ rule paints it)' if painted else 'fails (no css/ rule paints it)'}")
-    print(f"{selector}: list test {'passes (it is in the list)' if in_list else 'fails (it is not in the list)'}")
+    listed_all = [x.strip() for x in mm.group(2).split(",")] if mm else []
+    for selector in selectors:
+        painted = selector in painted_all
+        in_list = selector in listed_all
+        print(f"{selector}: flat-panel test {'passes (a css/ rule paints it)' if painted else 'fails (no css/ rule paints it)'}")
+        print(f"{selector}: list test {'passes (it is in the list)' if in_list else 'fails (it is not in the list)'}")
     return 0
 
 
 def main():
     if "--explain" in sys.argv:
         i = sys.argv.index("--explain")
-        if i + 1 >= len(sys.argv):
+        selectors = [a for a in sys.argv[i + 1:] if a.startswith(".")]  # queue 249 (1): every selector after the flag
+        if not selectors:
             print("board-panels: --explain needs a selector, for example --explain .bb-board")
             return 1
-        return explain(sys.argv[i + 1])
+        return explain(selectors)
     css = open(SCENE, encoding="utf-8").read()
     want = found()
     have = listed(css)
