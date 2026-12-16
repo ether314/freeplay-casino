@@ -90,7 +90,7 @@ export function mountFour(root, ctx, { pays, title, pct }) {
     board.dataset.opened = round.opened.join(',');
     sfx('card');
     const other = [0, 1, 2, 3].find((d) => d !== i && !round.opened.includes(d));
-    message.textContent = `The host opens doors ${round.opened.map((d) => d + 1).join(' and ')}: both empty. Stay on door ${i + 1} (pays ${fmtX(pays[0])}) or switch to door ${other + 1} (pays ${fmtX(pays[1])})?`;
+    message.textContent = `Doors ${round.opened.map((d) => d + 1).join(' and ')} are empty. Stay on ${i + 1} (${fmtX(pays[0])}) or switch to ${other + 1} (${fmtX(pays[1])})?`;
     phase = 'choose';
     paint();
   }
