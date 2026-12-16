@@ -9482,7 +9482,17 @@ The queue has no unblocked item. Five new items, each with its check:
 - 667 by 375 (full run): 30 pairs: Dial Window corners 8, Keno and Keno Boost Add row 4, Roulette and Roulette Boost bet rows and Spin 18. Keys added with a reason; the six checked routes now show 0 pairs (32 known). The full 667 run is not repeated yet: queued as set 1659 item 1.
 - Tool defect found while adding the 667 keys: the block had `roulette` and `keno` twice, so the later list silently replaced the earlier one. Merged; a scan of every key block finds no other duplicates.
 
-## Queue for set 1659 (set 1658 done; items 1 to 3 next)
+## Set 1659 items 1 to 3 (2026-12-16)
+- Item 1, full runs on the final tree: 667 by 375, 491 routes, 9492 controls, 32 known, 0 pairs (exit 0); 844 by 390, 491 routes, 9506 controls, 8 known, 0 pairs (exit 0).
+- Item 2, tap census at 667 by 375 (roulette, keno and dial routes): 108 small targets of 310 checked. Keno and Keno Boost: 50 each (the 24 px number cells, 100 of them: a 100-cell grid does not fit 44 px in this bar's height). Dial Window: 4 each. Decided limit: the Keno grid stays at 24 px on the landscape phone; a zoom would shrink the cells and grow the count. Recorded, not changed.
+- Item 3, duplicate-key guard: `node tools/ui/overlap-check.cjs --check-keys` scans its own KNOWN_OVERLAPS blocks for a repeated route or property name and exits 1 (it runs before any browser or audit code). Control: a planted duplicate in a scratch copy exits 1 and names it ("REPEATED KEY 667x375 keno x2"); the real file exits 0.
+
+## Queue for set 1660 (set 1659 done; items 1 to 3 next)
+1. Run `node tools/ui/overlap-check.cjs --check-keys` in the lane's pre-ship routine, not just by hand: add it to the shared-rules note in docs/lanes/README.md only if the owner's rules allow it (the lane notes are ui-odd's; do not edit the shared README). Check: the check is run before each ship of a key change, and the notes say so.
+2. The 320 by 568 and 320 by 640 keno and pickthree tap counts (the grid families at the small bars): the same census as set 1659 item 2, with a decided limit per family in the notes. Check: counts recorded; any family over the threshold named with its reason.
+3. Vision (for the next section): a 390 by 844 tap census for the Dial Window ring's 4 small corners (the one phone bar where the ring is not already recorded), to confirm the ring's tap cost stays unchanged by any zoom. Check: the count recorded against the 390 baseline.
+
+## Queue for set 1659 (done)
 1. Full 667 by 375 and 844 by 390 runs on the final tree (background, one wait): expect 0 pairs with the keys added in set 1658. Check: the counts recorded; any new family named.
 2. Tap census at 667 by 375 for the families the landscape keys accept (roulette, keno, Dial Window): tap-size on the routes, small targets counted against the set 1641 threshold (about 40 per family). Check: counts recorded; a decided limit or a zoom trial named.
 3. Shared tool: a duplicate-key guard in tools/ui/overlap-check.cjs that exits 1 when a key block repeats a route name (the defect found in set 1658). Check: the guard passes on the current tree and fails on a planted duplicate (a control run), with the full run unchanged.

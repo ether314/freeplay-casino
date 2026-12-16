@@ -15,6 +15,28 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+// --check-keys: scans this file's KNOWN_OVERLAPS blocks for a route or a property name written twice. A repeated name in an object
+// literal is not an error in JavaScript: the later list silently replaces the earlier one (set 1658 found this in the 667 by 375 block).
+// The check reads the source, runs before any browser starts, and exits 1 on a repeat.
+if (process.argv.includes('--check-keys')) {
+  const src = fs.readFileSync(__filename, 'utf8').split('\n');
+  const repeats = [];
+  for (let i = 0; i < src.length; i++) {
+    const head = /^  '([^']+)': \{$/.exec(src[i]);
+    if (!head) continue;
+    const seen = new Map();
+    let j = i + 1;
+    for (; j < src.length && src[j] !== '  },'; j++) {
+      const prop = /^    (\w+): \[/.exec(src[j]);
+      if (prop) seen.set(prop[1], (seen.get(prop[1]) || 0) + 1);
+    }
+    for (const [name, n] of seen) if (n > 1) repeats.push(`${head[1]} ${name} x${n} (line ${i + 1})`);
+    i = j;
+  }
+  if (repeats.length) { console.log('REPEATED KEY ' + repeats.join('\nREPEATED KEY ')); process.exit(1); }
+  console.log('keys ok: no route or property written twice in KNOWN_OVERLAPS');
+  process.exit(0);
+}
 
 const ROOT = path.resolve(__dirname, '../..');
 const arg = (name, def) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : def);
