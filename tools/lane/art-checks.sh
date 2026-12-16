@@ -19,22 +19,26 @@ import re, sys, time
 t = prev = time.time()
 rows = []
 verdicts = []
+table = []
 for line in sys.stdin:
     now = time.time()
     gap = now - prev
     text = line.rstrip()
-    print('%7.1f  %s' % (gap, text[:150]), flush=True)
-    if re.search(r'\bexit \d+\b', text):
+    table.append('%7.1f  %s' % (gap, text[:150]))
+    if re.search(r'\\bexit \\d+\\b', text):
         verdicts.append(text[:150])
         rows.append((gap, text.split()[0]))
     prev = now
-print('TOTAL %.1f' % (time.time() - t), flush=True)
-bad = [v for v in verdicts if not re.search(r'\bexit 0\b', v)]
+total = time.time() - t
+bad = [v for v in verdicts if not re.search(r'\\bexit 0\\b', v)]
 slow = sorted(rows, reverse=True)[:3]
-print('VERDICT %d blocks, %d not at exit 0; slowest: %s' % (len(verdicts), len(bad), ', '.join('%s %.1f s' % (n, g) for g, n in slow)), flush=True)
+print('VERDICT %d blocks, %d not at exit 0, TOTAL %.1f s; slowest: %s' % (len(verdicts), len(bad), total, ', '.join('%s %.1f s' % (n, g) for g, n in slow)), flush=True)
 print('VERDICT LINES', flush=True)
 for v in verdicts:
     print(v, flush=True)
+print('TABLE (time since the previous line, then the line)', flush=True)
+for row in table:
+    print(row, flush=True)
 " | tee "${2:-/dev/null}"
   exit "${PIPESTATUS[0]}"
 fi
