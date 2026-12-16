@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# A new board (any css/ rule with a `.xx-board` class that paints the flat panel) must be in the list before a push:
+# run `python3 tools/assets/board-panels.py --write` and log it in docs/lanes/cross-lane.md. This is the gate's most frequent failure.
 # The art lane's eight model checks (near-lossless-copies joined at queue 573 item 139) and the backdrop box verify (queue 573 item 138; queue 573 item 109; the phone logo check joined at item 114, the sideways SPIN bar check at item 129, the sideways logo check at item 128, the backdrop ladders at item 133). Run it after any change to a `srcset` ladder or band table in js/games/slots.js or
 # js/lobby.js, and after any new copy under assets/symbols-3d/webp/ (every generator chooses from the copies on disk, so a new copy can change
 # all of them, not only the one for the page it was made for: item 102's 304 copies left the lobby block stale for one merge).
