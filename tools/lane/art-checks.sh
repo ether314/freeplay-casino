@@ -128,6 +128,10 @@ dt_n=$(printf '%s\n' "$dt_out" | tail -1 | python3 -c "import json,sys; d=json.l
 [ -n "${LCB_MOCK_DESKTOP:-}" ] && dt_n=$LCB_MOCK_DESKTOP
 printf '%-22s exit %s  RESULT 1280 px at DPR 2: %s upscaled (floor 3)\n' "lobby-desktop-floor" "$dt_code" "${dt_n:-unread}"
 if [ "$dt_code" -ne 0 ] || [ -z "$dt_n" ] || [ "$dt_n" -gt 3 ]; then echo "lobby-desktop-floor FLOOR: ${dt_n:-unread} covers upscale at 1280 px, DPR 2 (floor 3)"; rc=1; fi
+# 1920 px per family at DPR 2 (queue 226 (1), informational): the wide-desktop count by family, for the record. It gates nothing.
+w19_out=$(WIDTHS=1920 DPR=2 NODE_PATH=$(npm root -g) timeout 300 node tools/playtest/lobby-cover-boxes.cjs 2>&1); w19_code=$?
+w19_line=$(printf '%s\n' "$w19_out" | tail -1 | python3 -c "import json,sys; d=json.loads(sys.stdin.read())['1920']['byFamily']; print('1920 px at DPR 2: ' + ', '.join('%s %d of %d upscaled' % (k, d[k]['upscaled'], d[k]['n']) for k in ('table', 'dice', 'other') if k in d))" 2>/dev/null)
+printf '%-22s exit %s  RESULT %s\n' "lobby-cover-boxes-1920" "$w19_code" "${w19_line:-probe output not read}"
 for c in $checks; do
   out=$(python3 "tools/assets/$c.py" --check 2>&1); code=$?
   printf '%-22s exit %s  %s\n' "$c" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
