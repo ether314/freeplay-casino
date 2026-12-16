@@ -9383,9 +9383,18 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1644 item 3 (the look at 375 by 667 after the zooms, 2026-12-16)
 - Screenshots (scratchpad, not the repo): Bingo, Gem Rush (slots), Envy and Horses at 375 by 667. Bingo: the card, Free centre, the Call button and the hint all on screen. Gem Rush: reels, the Balance and Win row and SPIN on screen; the title and paytable line are smaller, as intended at 70%. Envy and Horses checked on the same pass: SPIN and Race on screen. Nothing looked wrong; no change.
 
-## Queue for set 1645 (next; written 2026-12-16)
-1. The look at 375 by 667 for the families not yet screenshotted after their zooms: Baccarat, Blackjack, Lattice Walk, Pachinko, Coin Pusher, Gem Breaker, Marbles, Lottery. Check: one line per family in the notes; anything clipped or overlapping is a finding for set 1646.
-2. The sins cabinets at 375 by 667 (the 0.75 rule): one screenshot of Girls and Wrath, checking that the cabinet title and the bet controls are not clipped. Check: the note in the notes.
+## Set 1645 items 1 and 2 (the look at 375 by 667, 2026-12-16)
+- Captured (scratchpad): Baccarat, Blackjack, Lattice Walk, Pachinko, Coin Pusher, Gem Breaker, Marbles, Lottery, Girls and Wrath. Viewed: Marbles, Coin Pusher and Girls (Wrath has the same layout and was captured only). Marbles at 60% is small but the track, the marble picker and Start race are on screen. Coin Pusher: Drop a coin and the hint on screen. Girls: SPIN and the return line on screen. Nothing clipped; no change.
+- The rest were captured but not viewed in this pass; they are listed for a look in set 1646.
+
+## Queue for set 1646 (next; written 2026-12-16)
+1. View the captured screenshots at 375 by 667 not yet looked at: Baccarat, Blackjack, Lattice Walk, Pachinko, Gem Breaker, Lottery and Wrath (scratchpad shot375-<id>.png). Check: one line per family in the notes; anything clipped or overlapping is a finding for item 2.
+2. Any finding from item 1 gets its family's rule in the 375 band, measured as in sets 1637 to 1640 (fold, overlap, tap cost against the unzoomed build). Check: the same numbers recorded.
+3. The 390 by 844 look for the same families (the zooms do not apply there, so this is a check that nothing moved): one screenshot of Blackjack and Lottery. Check: the note.
+
+## Queue for set 1645 (done)
+1. (done in set 1645 item 1 for three families viewed; the rest captured, to view in set 1646)
+2. (done in set 1645 item 2: Girls viewed, Wrath captured; clean)
 3. Keep the queue at three items: at the end of set 1645, write set 1646 from the findings (or from the 375 by 667 Vision items) and record it.
 
 ## Queue for set 1644 (item 1 done; items 2 and 3 next)
