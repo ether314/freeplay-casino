@@ -305,6 +305,10 @@ const GAMES = [
   { id: 'dialwindowboost', name: 'Dial Window Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose a window on a twelve-sector dial · one sector pays 12.24× · 102% return for every width', mod: lazy('./games/dialwindow-boost.js'), art: gameArt.artDialWindow },
   { id: 'bucketpick', name: 'Bucket Pick', cat: 'table', badge: 'NEW', blurb: 'Choose the bucket a ball will fall into through four rows of pegs · an end bucket pays 15.36× · 96% return for every bucket', mod: lazy('./games/bucketpick.js'), art: gameArt.artBucketPick },
   { id: 'bucketpickboost', name: 'Bucket Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose the bucket a ball falls into · an end bucket pays 16.32× · 102% return for every bucket', mod: lazy('./games/bucketpick-boost.js'), art: gameArt.artBucketPick },
+  { id: 'bracketpick', name: 'Bracket Pick', cat: 'table', badge: 'NEW', blurb: 'Choose the champion of a four-player knockout bracket · the long shot pays 5.76× · 96% return for every player', mod: lazy('./games/bracketpick.js'), art: gameArt.artBracketPick },
+  { id: 'bracketpickboost', name: 'Bracket Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose the champion of a four-player knockout · the long shot pays 6.12× · 102% return for every player', mod: lazy('./games/bracketpick-boost.js'), art: gameArt.artBracketPick },
+  { id: 'trackpick', name: 'Track Pick', cat: 'table', badge: 'NEW', blurb: 'Choose the winner of a three-runner race, each on its own wheel · the long shot pays 12.80× · a photo finish pays nobody · 96% return for every runner', mod: lazy('./games/trackpick.js'), art: gameArt.artTrackPick },
+  { id: 'trackpickboost', name: 'Track Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose the winner of a three-runner race · the long shot pays 13.60× · 102% return for every runner', mod: lazy('./games/trackpick-boost.js'), art: gameArt.artTrackPick },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -851,6 +855,10 @@ TRACK_FOR.dialwindow = 'lounge';
 TRACK_FOR.dialwindowboost = 'lounge';
 TRACK_FOR.bucketpick = 'lounge';
 TRACK_FOR.bucketpickboost = 'lounge';
+TRACK_FOR.bracketpick = 'lounge';
+TRACK_FOR.bracketpickboost = 'lounge';
+TRACK_FOR.trackpick = 'lounge';
+TRACK_FOR.trackpickboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
