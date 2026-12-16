@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip card art, step two: put each Blender render on its element's backdrop with GIMP (tools/assets/packrip/gimp/compose.scm).
 
-    python3 tools/assets/packrip/compose.py creatures.json RAWDIR OUTDIR [--ids 0,5] [--size 384] [--theme night|frost|deep|cinder|sky|gear|dune|wood|bloom|sweet|cave|storm|moon|neon|paper|fair|glass|shrine|library|burrow]
+    python3 tools/assets/packrip/compose.py creatures.json RAWDIR OUTDIR [--ids 0,5] [--size 384] [--theme night|frost|deep|cinder|sky|gear|dune|wood|bloom|sweet|cave|storm|moon|neon|paper|fair|glass|shrine|library|burrow|playroom]
 
 RAWDIR holds the Blender output (00.png ...); OUTDIR gets the composed PNGs. WebP conversion is `webp.sh`.
 """
