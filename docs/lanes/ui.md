@@ -55111,4 +55111,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Picture gap of the banner at 768: a probe of the gap above and below the banner's art within the banner box. Check: 8 to 24 px each way, or recorded.
 4. The three screens with no visible title (progress, arcade, play-money) read their name from `aria-label` or a screen-reader heading: a probe of each heading's text. Check: each has a non-empty name.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1928 queued. Start item 1 at the next run.
+## Set 1928 results (2026-12-16)
+- Item 1 (CLEAN): `audit.cjs --ids lobby --widths 768`: clean.
+- Item 2 (CLEAN): `overlap-check --ids lobby --seed-recent --width 768 --height 1024`: 642 controls, 0 overlapping pairs.
+- Item 3 (ACCEPTED, a design decision): the banner's mascot sits 26 px below the banner's top and 33 px above its bottom at 768 by 1024 (the banner box is 129 to 449 px). The 8 to 24 px band is the game-picture rule of `picture-gap`, and the mascot is the banner's own decoration, placed to the right of the copy. Decision: keep; no change.
+- Item 4 (CLEAN): the three screens with no visible title have named headings: progress "Your numbers" (tab title "Your numbers · Freeplay"), arcade "Arcade", play-money "Play money". The scanner's "no visible title" line is its own rule; no change.
+- Item 5: nothing to ship.
+
+## Set 1929: the lobby's first-time and returning visitor (written 2026-12-16)
+1. First visit (no saved data) at 390 by 844: the banner plays and the tiles render with no console error. Probe: `pageerror` count 0 and the first tile visible. Check: 0 errors.
+2. Returning visit with a seeded recent list and a seeded best score: the lobby renders the recent chips and the best pills with no overlap at 390. Check: `overlap-check --ids lobby --seed-recent --width 390 --height 844` exit 0.
+3. The "Your numbers" button reads its state: a probe that the header button's name contains "Your numbers". Check: name present.
+4. The Sound button reports its state to a screen reader: `aria-pressed` or the label reflects "Sound on" / "Sound off". Probe. Check: the name changes when the state changes.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1929 queued. Start item 1 at the next run.
