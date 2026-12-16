@@ -1631,3 +1631,18 @@ export const artPairFlip = () => {
   }
   return frame('pairflip', ...out);
 };
+
+export const artDialWindow = () => {
+  // a ring of twelve sectors with a three-sector window outlined in teal and the pointer's stop gold inside it
+  const out = [];
+  const cx = 100, cy = 82, R = 46;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * 2 * Math.PI;
+    const inWin = i >= 1 && i <= 3;
+    out.push(el('circle', { cx: cx + R * Math.sin(a), cy: cy - R * Math.cos(a), r: 10, fill: i === 2 ? GOLD : '#5a4a7a', stroke: inWin ? TEAL : INK, 'stroke-width': inWin ? 3.5 : 1.5 }));
+  }
+  const t = el('text', { x: cx, y: cy + 8, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 800, fill: GOLD });
+  t.textContent = '×3';
+  out.push(t);
+  return frame('dialwindow', ...out);
+};
