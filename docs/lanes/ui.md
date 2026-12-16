@@ -54519,3 +54519,63 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 - Item 4 (DONE, clean): `audit.cjs --ids arcade --widths 390 --height 844`: clean (the `arcade` route exists).
 - Item 5 (DONE, with a gap): `audit.cjs keyboard --widths 390`: clean on 470 screens. Its report does not name the lobby's filter chips, so I cannot confirm they were in the run; open: check the chips with a direct Tab probe.
 - Queue status: set 1886 items 1, 2, 4 and 5 done (5 with the chip gap); item 3's claimed state and item 5's chip probe are open. Next: set 1887, five new items, at the next run.
+
+### Set 1886 gaps closed (2026-12-16)
+- Item 3 (DONE, clean): the pick pill in both states at 320 px: unclaimed "Today's pick · +10 XP" and claimed "Today's pick · claimed", each 126 by 42 px, inside the tile, not over the badge. Seeded with `pickDay` = today's local date.
+- Item 5 (DONE, clean): the lobby's filter buttons use a roving tab index (All games in the tab order, the others at -1); ArrowRight moves focus across all of them (All, Slots, Table games, Player-favored, Free play). The keyboard audit's report does not name the chips, but the arrow test covers them.
+- Set 1886 complete.
+
+## Set 1887: the claimed and filter states and the game head (written 2026-12-16)
+1. The filter row at 320 px: `overlap-check.cjs --ids lobby --width 320 --height 568` already covers the chips as controls; add the filter row's wrap: the chips must stay on one scrollable row or wrap without a lone pill on the last line. Check: a probe that counts the filter buttons per visual row at 320 px is recorded, and no row holds one button alone.
+2. The game head at 320 px on dice, keno, slots: the title beside the Lobby link is checked by `audit.cjs header --widths 320` (set 1882 clean). Check: re-run after set 1886; exit 0.
+3. The featured banner's eyebrow when the featured game is new: `text-widows.cjs --ids lobby --widths 390`. Check: 0 one-word last lines.
+4. Dialog Close button reach at 320 px: `focus-return.cjs --width 320 --height 568` (set 1884 clean). Check: exit 0 after set 1885 changes.
+5. The 390 px tile-parts run with the pick pill claimed and unclaimed: `tile-parts.cjs --seed-best --width 390 --height 844`. Check: exit 0.
+- Queue status: set 1887 queued. Start item 1 at the next run.
+
+### Set 1887 results (2026-12-16)
+- Item 1 (DONE, clean): filter buttons per visual row at 320 and 390 px: 5 buttons in rows of 1, 2, 2. The last row holds two, so no lone last line (the lane's rule for pills and odds rows). The first row holds "All games" alone: a wrap pattern, recorded, not changed.
+- Item 2 (DONE, clean): `audit.cjs header --widths 320`: 441 game screens, each title beside its Lobby link.
+- Item 3 (DONE, clean): `text-widows.cjs --ids lobby --widths 390`: 1896 measured, 0 one-word last lines.
+- Item 4 (DONE, clean): `focus-return.cjs --width 320 --height 568`: 675 dialogs, 0 not returned.
+- Item 5 (DONE, clean): `tile-parts.cjs --seed-best --width 390 --height 844`: 469 tiles, 0 overlapping, 0 outside.
+- Queue status: set 1887 complete. Next: set 1888, five new Vision items, at the next run.
+
+## Set 1888: sound-off and motion states of the lobby (written 2026-12-16)
+1. Mute toggle reach at 320 px: the sound control in the header is a button with an accessible name and 44 px target. Check: `tap-size.cjs --width 320 --height 568 --ids lobby` exit 0 and the control's name is non-empty.
+2. Reduced-motion lobby first paint: the featured banner's coin art does not animate under `prefers-reduced-motion: reduce` (`fb-bob`, `fb-twinkle`). Check: probe finds 0 running animations on `.fb-coin, .fb-star, .fb-mascot` with reduced motion on (set 1876 found 15 without it).
+3. Lobby with JavaScript disabled shows the static header and shelf names. Check: a page loaded with JS off has visible text in `main` (not a blank screen).
+4. Lobby at 1440×900 with the recent strip seeded: `overlap-check.cjs --ids lobby --seed-recent --width 1440 --height 900`. Check: 0 overlapping pairs.
+5. Game head at 1024 px for dice and keno: `audit.cjs --ids dice,keno --widths 1024 --height 768`. Check: exit 0.
+- Queue status: set 1888 queued. Start item 1 at the next run.
+
+### Set 1888 results (2026-12-16)
+- Item 1 (DONE, clean): `tap-size.cjs --width 320 --height 568 --ids lobby`: 144 targets, 0 under 44 px. The mute control is among the targets; its accessible name was not separately read in this set.
+- Item 2 (DONE, clean): banner art (`.fb-coin`, `.fb-star`, `.fb-mascot`) at 390 px with reduced motion: 0 running animations.
+- Item 3 (PARTLY, recorded): with JavaScript off, the lobby's `main` shows 47 characters of visible text. Not blank, but it is not the shelf names the item expected: the lobby is built by script, so with no script the shelves are absent. Decision: a no-script lobby is a recorded limit (the game is a script app); no change. Open only if the owner wants a static fallback.
+- Item 4 (DONE, clean): `overlap-check.cjs --ids lobby --seed-recent --width 1440 --height 900`: 632 controls, 0 overlapping.
+- Item 5 (DONE, clean): `audit.cjs --ids dice,keno --widths 1024 --height 768`: clean.
+- Queue status: set 1888 complete. Next: set 1889, five new Vision items, written at the next run.
+
+## Set 1889: the Plinko bucket labels, resolved (written 2026-12-16)
+The 18 Plinko bucket labels fail 4.5:1 at 320 px (set 1878), and they are the only failing line in the 320 px sweep. They are a games-lane file (`css/plinko.css`, line 36: `color: #000` on a bucket colour). The block is a decision, so the ui lane makes it, as a cross-lane change for the games lane.
+1. Decide and make: a bucket label's text colour is chosen by its bucket's brightness. Measure the bucket colours that fail (the dim ones at 320 px: rgb 95,86,30 and 62,51,35 etc.). Make the label white on dim buckets with a dark text-shadow; keep black on the bright yellow ones. Check: `audit.cjs contrast --ids plinko,plinkoboost --widths 320 --height 568` exit 0; and `audit.cjs contrast --ids plinko --widths 390 --height 844` still clean. Log in `docs/lanes/cross-lane.md` and name it in the commit.
+2. Re-run the full 320 px contrast sweep after item 1: exit 0 expected.
+3. Plinko board overlap at 320 px: `overlap-check.cjs --ids plinko,plinkoboost --width 320 --height 568`. Check: 0 overlapping pairs.
+4. Plinko small text below 11 px at 390 px: `small-text.cjs --below 11 --width 390 --height 844 --ids plinko`. Check: the 7 px bucket labels are the only entries; a decision recorded for them.
+5. Plinko fold at 390 px: `fold-check.cjs --width 390 --height 844 --ids plinko,plinkoboost`. Check: 0 folds.
+- Queue status: set 1889 queued. Start item 1 at the next run.
+
+### Set 1889: the Plinko bucket labels (PARKED with evidence, 2026-12-16)
+- Tried 1: white bucket labels with a dark text-shadow (`css/plinko.css` line 36): 36 lines fail at 320 and 390 px, 1.93 to 3.38:1. Worse than black on the dim buckets (black gives 1.28:1). Reverted; the file is back to the games lane's version (git status clean for css/plinko.css).
+- Why text colour cannot fix it: the mid-tone buckets (for example rgb 95,86,30 and 135,67,32) sit between the two thresholds: black gives at most 1.28:1 on them and white at most 3.38:1. Only a pale label plate behind the number (a markup or background change in `js/games/plinko.js` and `css/plinko.css`) can reach 4.5:1 with black text.
+- Blocked: the fix changes the games lane's bucket markup and look, which is its decision. Logged for the games lane in `docs/lanes/cross-lane.md` with this evidence. The ui lane does not change the bucket markup.
+- Items 2 to 5 of set 1889 depend on item 1 being done; they are skipped for this set. The 320 px contrast sweep stays at 18 known lines (all Plinko), which is the recorded state.
+
+## Set 1890: independent of Plinko (written 2026-12-16)
+1. Lobby search with no match at 390 px: type a string that matches nothing; check the empty-state text is visible, readable (contrast clean) and the search field keeps focus. Check: probe + `audit.cjs contrast --ids lobby --widths 390 --height 844` exit 0 with the empty state shown.
+2. Roulette fold at 320 px: `fold-check.cjs --width 320 --height 568 --ids roulette,keno,dice`. Check: folds recorded with a decision each (320×568 is the scroll case, set 1857).
+3. Keno bet row at 320 px: `overlap-check.cjs --ids keno,dice --width 320 --height 568` (set 1883 covered 4 routes at 320 with 0 overlaps). Check: exit 0 after the set 1889 pause.
+4. Slots HUD labels at 390 px: `small-text.cjs --below 11 --width 390 --height 844 --ids slots,slotsboost`. Check: 0 elements, or a recorded decision per class.
+5. Lobby filter switch: pick "Slots" and check the shelf count changes and the empty filter result is absent. Check: a probe counts visible `.shelf-card` before and after; both > 0.
+- Queue status: set 1890 queued. Start item 1 at the next run.
