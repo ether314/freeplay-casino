@@ -54425,3 +54425,7 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 4. Reduced-motion on the lobby pill and badge: confirm none of `.tile-pick`, `.tile-best` or `.badge` animates under `prefers-reduced-motion: reduce`. Check: a Playwright probe, 0 running animations on those selectors.
 5. Lobby tile parts at 1440×900: `tile-parts.cjs --seed-best --width 1440 --height 900`. Check: 0 overlapping badge pairs.
 - Queue status: set 1881 queued. Start item 1 at the next run.
+
+### Set 1881 results (2026-12-16)
+- Item 1 (FOUND, OPEN): `tile-parts.cjs` now checks pick against best (`pick and best pairs checked`). At 320×568 one tile (the pick tile with a best score) overlaps: the pick pill is 126 by 42 px there (it wraps to two lines) and reaches the best pill at the bottom-left (70 by 22 px). At 390 px: 0. The tile is only 136 by 83 px at 320 px. Options considered: a smaller pick font (breaks the 11 px floor in `small-text`), nowrap (overflows a 136 px tile), moving the best pill (it sits bottom-left on every tile). Not changed; next run decides. The check exits 1 at 320 until then.
+- Items 2 to 5: next.
