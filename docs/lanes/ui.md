@@ -54613,3 +54613,20 @@ The 18 Plinko bucket labels fail 4.5:1 at 320 px (set 1878), and they are the on
 4. Lobby focus ring at 1280×800: `focus-contrast.cjs --width 1280 --height 800 --ids lobby`. Check: exit 0.
 5. Lobby text widows at 1280: `text-widows.cjs --ids lobby --widths 1280`. Check: 0 one-word last lines.
 - Queue status: set 1892 queued. Start item 1 at the next run.
+
+### Set 1892 results (2026-12-16)
+- Item 1 (DONE, clean): `audit.cjs --ids lobby --widths 1280 --height 800`: clean.
+- Item 2 (DONE, clean): `audit.cjs --ids dice,keno --widths 1280 --height 800`: clean (2 game screens and the lobby).
+- Item 3 (DONE, clean): `tile-parts.cjs --seed-best --width 1280 --height 800`: 469 tiles, 0 overlapping, 0 outside.
+- Item 4 (DONE, clean): `focus-contrast.cjs --width 1280 --height 800 --ids lobby`: 0 of 160 under 3:1.
+- Item 5 (DONE, clean): `text-widows.cjs --ids lobby --widths 1280`: 1896 measured, 0 one-word last lines.
+- Queue status: set 1892 complete. Next: set 1893, written at the next run.
+
+## Set 1893: the games lane's screens at phone width (written 2026-12-16)
+Lobby checks are now close to saturated; the next items cover game screens the lobby checks do not reach.
+1. Keyboard reach on the game screens at 320 px: `audit.cjs keyboard --widths 320 --report FILE`. Check: exit 0.
+2. Header back link on the game screens at 390: `audit.cjs header --widths 390`. Check: exit 0.
+3. Dialog contrast at 390 px: `audit.cjs contrast --dialogs --widths 390 --height 844`. Check: exit 0 (the 320 run had only the Plinko lines).
+4. Game screens' focus rings at 320 px: `focus-contrast.cjs --width 320 --height 568 --ids dice,keno,slots`. Check: exit 0.
+5. Tap sizes on the game screens at 390 px: `tap-size.cjs --width 390 --height 844 --ids dice,keno,slots,roulette`. Check: 0 under 44 px, or a recorded decision.
+- Queue status: set 1893 queued. Start item 1 at the next run.
