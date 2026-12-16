@@ -54153,7 +54153,12 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 3. (open) `text-widows.cjs --ids lobby --widths 320`: 0 one-word last lines in the lobby's text at 320 px. Check: 0, or each named.
 4. (open) `focus-return.cjs --width 320 --height 568`: exit 0 (focus back on the opener after Escape at 320 px).
 5. (open) `overlap.cjs --root .game-head --widths 320`: 0 header screens with an overlap at 320 px. Check: 0 of the screens with the header.
-- Queue status: set 1849 written; item 1 next.
+- Set 1849 results: (1) `clip-scan --width 320 --height 568`: 0 clipped labels. (2) `picture-gap --min 10 --width 320 --height 568`: 0 of 99 closer than 10 px. (3) `text-widows --ids lobby --widths 320`: 58 one-word last lines, all lobby tile titles ending in "Boost" (for example "Triple Seven Boost", "Coin Towers Boost"). Tried: `text-wrap: balance` on `.tile-title` (no change, 58 before and after; reverted). The last two words already carry a non-breaking space (UI-1787-1, `js/lobby.js` markQuery note), and at 320 px the pair "Seven Boost" is wider than the tile line, so it breaks anyway. Decision, recorded: a lobby title limit, the same as the three-word-title limit in section 104; the names are not changed. (4) `focus-return --width 320 --height 568`: 631 dialogs, 0 focus failures. (5) `overlap --root .game-head --widths 320`: 0 of 450 screens.
+- Set 1849 closed (item 3 is a recorded decision, not a fix).
+
+## Set 1850: next queue (to write at the start of the next run)
+- Queue status: set 1850 to be written from the Vision list at the start of the next run; the lane has no open item in sets 1846 to 1849 other than the Blocked focus-ring entries.
+
 
 
 
