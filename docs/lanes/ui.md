@@ -54260,6 +54260,11 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 5. (PASS) Tab titles (`title-check`): 459 of 459 game routes name their game; lobby title "Freeplay".
 - Queue status: set 1867 closed; all five passed with no code change. Set 1868 next: five new Vision items from the lane goal, each with its check, written at the start of the next run. The lane's remaining open items are the parked Gumdrop Falls focus ring (Blocked) and the Plinko bucket floor (games lane).
 
+## Set 1868: a player's look at desktop (2026-12-16; closed, no code change)
+1. (REVIEWED, no defect) Lobby at 1280 by 800 (screenshot): the hero, the Daily tokens card, the New games and Our picks shelves, the header and the tile titles all read cleanly. The Rock Paper Scissors tile is cut at the right edge only because the shelf scrolls (by design).
+2. (REVIEWED, no defect) Keno at 1280 by 800 (screenshot): the board, the 10-hit to 4-hit odds rows (5 then 3 pills, the last row centred), the bet line and the Play button all fit the window.
+- Queue status: set 1868 closed. Desktop reads clean in the two screens looked at; the recorded open items are the parked Gumdrop Falls focus ring and the games lane's Plinko bucket floor. Set 1869 next: five new Vision items from the lane goal, each with its check, written at the start of the next run.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
