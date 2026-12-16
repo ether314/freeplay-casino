@@ -798,6 +798,18 @@ class Build:
                     rt1 = rot_euler(0, (i - 2) * 0.24 + 0.22, 0)
                     self.add(acorn_mesh("cam2", c1, ww * 0.72, 0.014, cols[(i + 1) % 5], rot=rt1))
                     self.add(acorn_cap_mesh("cac2", c1, ww * 0.72, 0.014, ac, rot=rt1))
+        elif kind == "block":  # a wood band and five toy blocks: red in the middle, blue beside it, yellow outside; the three tallest carry a smaller block on top
+            kr, kb, ky, kw, kg = self.trim_mats("block")
+            band(kw)
+            cols = [ky, kb, kr, kb, ky]
+            tops = [kg, kr, kb, ky, kg]
+            for i, x, y, h_, mid in tips:
+                s0 = 0.17 + 0.05 * mid  # half the block's side
+                c0 = Vector((x, y - 0.03, zt + 0.04 + s0 * 1.25))
+                self.add(cube_obj("cbk", c0, s0, cols[i], rot=rot_euler(0.5, (i - 2) * 0.2 + 0.55, 0.3 - (i - 2) * 0.1)))
+                if mid > 0.4:  # a second, smaller block on top, turned the other way
+                    c1 = Vector((x, y - 0.03, zt + 0.04 + s0 * 2.5 + 0.1))
+                    self.add(cube_obj("cbk2", c1, s0 * 0.72, tops[i], rot=rot_euler(0.4, -(i - 2) * 0.2 + 0.9, -0.35 + (i - 2) * 0.12)))
         elif kind == "quill":  # an ink-dark band and five feather quills: pale gold in the middle, burgundy beside it, ink blue outside
             qg, qb, qi, qk = self.trim_mats("quill")
             band(qk)
@@ -905,6 +917,8 @@ class Build:
             # round 59 (Archivale): pale-gold, burgundy and ink-blue feather quills, and an ink-dark band
             # round 62 (Rootholm): tan, olive-green and chestnut acorns, a dark-root band and a darker cap
             "acorn": (principled("acn", hsl(34, 0.62, 0.55), rough=0.4, coat=0.4, emit=hsl(34, 0.7, 0.4), estr=0.3), principled("acg", hsl(84, 0.55, 0.42), rough=0.4, coat=0.4, emit=hsl(84, 0.7, 0.3), estr=0.3), principled("acr", hsl(18, 0.7, 0.34), rough=0.4, coat=0.4, emit=hsl(18, 0.8, 0.26), estr=0.3), principled("ack", hsl(26, 0.4, 0.14), rough=0.5, metal=0.2, coat=0.5), principled("acc", hsl(28, 0.5, 0.24), rough=0.55, coat=0.2)),
+            # round 66 (Playmoor): red, blue, yellow and green toy blocks, and a honey-wood band
+            "block": (principled("bkr", hsl(4, 0.8, 0.5), rough=0.35, coat=0.5, emit=hsl(4, 0.9, 0.36), estr=0.3), principled("bkb", hsl(214, 0.75, 0.5), rough=0.35, coat=0.5, emit=hsl(214, 0.85, 0.36), estr=0.3), principled("bky", hsl(46, 0.92, 0.58), rough=0.35, coat=0.5, emit=hsl(46, 0.95, 0.42), estr=0.3), principled("bkw", hsl(32, 0.55, 0.42), rough=0.5, coat=0.2), principled("bkg", hsl(140, 0.6, 0.42), rough=0.35, coat=0.5, emit=hsl(140, 0.8, 0.3), estr=0.3)),
             "quill": (principled("qug", hsl(44, 0.7, 0.72), rough=0.35, coat=0.5, emit=hsl(44, 0.8, 0.55), estr=0.45), principled("qub", hsl(346, 0.7, 0.3), rough=0.35, coat=0.5, emit=hsl(346, 0.8, 0.28), estr=0.35), principled("qui", hsl(226, 0.65, 0.34), rough=0.35, coat=0.5, emit=hsl(226, 0.8, 0.3), estr=0.4), principled("quk", hsl(250, 0.2, 0.1), rough=0.25, metal=0.4, coat=0.8)),
             # round 56 (Rainshrine): jade, pale green and lacquer red bamboo leaves, and an ink-black band
             "bamboo": (principled("bmj", hsl(150, 0.55, 0.36), rough=0.4, coat=0.5, emit=hsl(150, 0.7, 0.28), estr=0.35), principled("bmp", hsl(96, 0.5, 0.6), rough=0.4, coat=0.5, emit=hsl(96, 0.7, 0.44), estr=0.4), principled("bml", hsl(4, 0.8, 0.42), rough=0.3, coat=0.8, emit=hsl(4, 0.85, 0.34), estr=0.4), principled("bmk", hsl(240, 0.15, 0.1), rough=0.25, metal=0.4, coat=0.8)),
@@ -955,6 +969,9 @@ class Build:
             aw = L * (0.7 + 0.26 * mid) + 0.09
             self.add(acorn_mesh("mam", ac0, aw, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
             self.add(acorn_cap_mesh("mac", ac0, aw, 0.014, mats[4], rot=rot))
+        elif kind == "block":  # a toy block in red, blue or yellow, tumbled a little, standing out along d
+            bs = L * (0.34 + 0.12 * mid) + 0.05
+            self.add(cube_obj("mbk", base + d * L * 0.45, bs, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot_euler(0.45, th + 0.55, 0.3)))
         elif kind == "quill":  # a feather quill in pale gold, burgundy or ink blue, its tip along d
             self.add(quill_mesh("mqm", base + d * L * 0.45, L * (0.72 + 0.28 * mid) + 0.09, 0.014, mats[int(abs(th) * 7 + L * 9) % 3], rot=rot))
         elif kind == "bamboo":  # a bamboo leaf in jade, pale green or lacquer red, its tip along d
@@ -1119,7 +1136,7 @@ def body_material_flat(col):
 # the Mythic crown each set wears (Glowfen keeps the plain gold crown): see Build.set_crown
 CROWN_GROW = (1.35, 1.3, 1.5)
 RARE_GROW = 1.35
-CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn"}
+CROWNS = {"starfall": "star", "frostveil": "ice", "tidepool": "coral", "cindervale": "flame", "cloudreach": "cloud", "gearwick": "cog", "sandmere": "sun", "gloomwood": "leaf", "dawnpetal": "bloom", "sweetmoor": "candy", "gemhollow": "crystal", "stormcrest": "bolt", "hollowmoon": "moon", "neonvale": "neon", "papermere": "fold", "fairgleam": "bunting", "glasshouse": "frond", "rainshrine": "bamboo", "archivale": "quill", "rootholm": "acorn", "playmoor": "block"}
 FEATURES = [Build.f_ears, Build.f_horns, Build.f_wings, Build.f_antlers, Build.f_tail, Build.f_crest, Build.f_fins, Build.f_halo]
 
 
@@ -1945,6 +1962,50 @@ def burrow_props(c, rng, fit):
     return props
 
 
+def playroom_props(c, rng, fit):
+    """Playmoor's props: toy blocks in four colors, balloons on strings, glass marbles, crayons, confetti stars, and from Epic a hoop of warm light (a wider blue one from Mythic)."""
+    hw, z0, z1 = fit
+    props = []
+    for i in range(6 + c["rarity"] * 2):
+        for _ in range(20):
+            x = rng.uniform(-2.5, 2.5)
+            z = rng.uniform(z0 - 0.1, z1 + 0.6)
+            if abs(x) < hw * 0.9 and z0 + 0.1 < z < z1 - 0.1:
+                continue
+            break
+        P = Vector((x, rng.uniform(-1.3, 0.8), max(0.45, z)))
+        s = rng.uniform(0.85, 1.4)
+        k = i % 4
+        if k == 0:  # a toy block
+            hh = rng.choice((4, 214, 46, 140))
+            bm_ = principled("pbk", hsl(hh, 0.8, 0.5), rough=0.35, coat=0.5, emit=hsl(hh, 0.9, 0.36), estr=0.3)
+            props.append(cube_obj("pbc", P, 0.07 * s, bm_, rot=rot_euler(rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0, 1.5))))
+        elif k == 1:  # a balloon: a glossy ellipsoid on a thin string
+            hh = rng.choice((4, 214, 46, 320, 140))
+            props.append(ell("pbl", P, (0.075 * s, 0.075 * s, 0.095 * s), principled("pbm", hsl(hh, 0.85, 0.55), rough=0.15, coat=0.8, emit=hsl(hh, 0.9, 0.4), estr=0.35), seg=14, rings=10))
+            props.append(tube("pbs", [P + Vector((0, 0, -0.1 * s)), P + Vector((0.02 * s, 0, -0.2 * s)), P + Vector((-0.02 * s, 0, -0.32 * s))], [0.004] * 3, principled("pbt", hsl(40, 0.2, 0.9), rough=0.6), seg=5))
+        elif k == 2:  # a glass marble
+            hh = rng.choice((200, 150, 320, 30))
+            props.append(ell("pmb", P, (0.055 * s, 0.055 * s, 0.055 * s), principled("pmg", hsl(hh, 0.7, 0.6), rough=0.05, coat=1.0, trans=0.5, emit=hsl(hh, 0.8, 0.45), estr=0.4), seg=12, rings=8))
+        else:  # a crayon, lying at a slant
+            hh = rng.choice((4, 214, 46, 140, 28))
+            ang = rng.uniform(-0.9, 0.9)
+            d = Vector((math.sin(ang), 0, math.cos(ang)))
+            props.append(tube("pcr", [P - d * 0.1 * s, P + d * 0.1 * s], [0.022 * s] * 2, principled("pcm", hsl(hh, 0.85, 0.5), rough=0.5, emit=hsl(hh, 0.9, 0.35), estr=0.3), seg=8))
+    for i in range(5 + c["rarity"] * 2):  # confetti stars in the toy colors
+        P = Vector((rng.uniform(-2.6, 2.6), rng.uniform(-1.2, 0.6), rng.uniform(0.3, z1 + 0.8)))
+        s = rng.uniform(0.6, 1.2)
+        props.append(star_mesh("conf", P, 0.16 * s, 0.045 * s, 0.025, emissive("cnf", hsl(rng.choice((4, 214, 46, 140, 320)), 0.85, 0.66), 4.5), rot_euler(0, rng.uniform(-0.4, 0.4), rng.uniform(0, 3))))
+    if c["rarity"] >= 3:  # a hoop of warm yellow light behind the creature, and a wider blue one from Mythic
+        for k in range(1 if c["rarity"] < 5 else 2):
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.65 + 0.5 * k, minor_radius=0.04, major_segments=96, minor_segments=8, location=(0, 0.1, 0.02))
+            ob = bpy.context.object
+            ob.scale = (1, 0.55, 1)
+            ob.data.materials.append(emissive("hoop", hsl(46 if k == 0 else 214, 0.9 if k == 0 else 0.8, 0.62), 3.2))
+            props.append(ob)
+    return props
+
+
 def spawn_props(c, rng, fit):
     """Small things floating around the creature, outside the middle where its face is. `fit` is (cx, half_width, z0, z1)."""
     if c.get("set") == "starfall":
@@ -1987,6 +2048,8 @@ def spawn_props(c, rng, fit):
         return library_props(c, rng, fit)
     if c.get("set") == "rootholm":
         return burrow_props(c, rng, fit)
+    if c.get("set") == "playmoor":
+        return playroom_props(c, rng, fit)
     e = c["element"]
     n = 6 + c["rarity"] * 2
     hw, z0, z1 = fit
