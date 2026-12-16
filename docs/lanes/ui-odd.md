@@ -9456,9 +9456,29 @@ The queue has no unblocked item. Five new items, each with its check:
 - Decision: a scoped 11 px rule in css/app.css (UI-W1654-1), so no games-lane stylesheet is changed. Overlap check at 390 on four routes: 0 pairs. Small text: both families leave the under-11 list.
 - Shipped with a CHANGELOG entry.
 
-## Queue for set 1654 (item 1 done; items 2 and 3 next)
+## Set 1654 items 2 and 3 (2026-12-16)
+- Item 2, full 320 by 568 run on the final tree: 485 routes, 9370 controls measured, 134 behind an open modal, 10 known, 0 overlapping pairs (exit 0).
+- Item 3, Mines and Roulette at 375 by 667 and 360 by 800: 46 pairs at 375 and 6 pairs at 360 (4 routes each). The same counts in a worktree of the commit before the Mines change (3c76d0b41^), so the 320-only zoom did not move them. Recorded as the baseline for these bars; not fixed in this set.
+
+## Set 1655 items 1 and 2 (Mines and Roulette at 375 by 667 and 360 by 800, 2026-12-16)
+- Mines and Mines Boost at 375 by 667: 12 pairs per route at 0.85 (the Add row of the mode bets under the dock). Trial 0.75 in the 375 band (UI-W1655-1): 0 pairs, 0 folds; small targets 16 to 24 (8 per route: chips 41 to 36 px). Kept (the cost is under the set 1641 threshold).
+- Roulette and Roulette Boost at 375 by 667 (34 pairs over the two routes) and 360 by 800 (6 pairs): the bet dock covers the lower number rows at rest, the same family as the 320 by 568 and 320 by 640 keys. Accepted with the reason in the tool's 375x667 and 360x800 keys (34 and 6 known, 0 pairs). Zoom not taken: the same family got worse with zoom at 320 (set 1653).
+- Shipped with a CHANGELOG entry.
+
+## Queue for set 1656 (set 1655 done; items 1 to 3 next)
+1. A 412 by 915 full overlap run on the final tree (background, with a wait); the 412 bar was last counted before the set 1630 changes. Check: the count recorded; any new family named, fixed or accepted with its reason.
+2. Roulette's accepted 0 row at 320 by 640: prove it is reachable by scrolling, not just accepted. Probe: scroll the page down, then elementFromPoint at the 0 cell's centre; the cell must be the 0 button. Check: the probe output recorded for both 320 bars; if it is not reachable, a fix is queued in set 1657.
+3. Pick Three and SicBo at 375 by 667: overlap-check on the four routes (pickthree, pickthreeboost, sicbo, sicboboost) and the counts recorded against 0 expected.
+
+## Queue for set 1655 (done)
+1. (done in set 1655 item 1: Mines 0.75, Roulette accepted; see the record)
+0. Mines and Roulette at 375 by 667 (46 pairs): measure the bet dock against the grid at 375 first, with the probe used for Roulette in set 1653. Decide: a 375 band zoom (the Mines route is already at the 0.85 page band; check whether 0.8 clears the pairs without new small targets), or a known family with its reason. Check: overlap-check 375 by 667 on the four routes: 0 pairs, or the reason recorded and the count down.
+2. Mines and Roulette at 360 by 800 (6 pairs): the same method, after item 1 (a zoom at 375 may change the 360 bar; measure both). Check: overlap-check 360 by 800 on the four routes.
+3. Vision (for the next section): a 412 by 915 full overlap run on the final tree (background, with a wait), because the 412 bar was last counted before the set 1630 changes. Check: the count recorded; any new family named.
+
+## Queue for set 1654 (done)
 1. (done in set 1654 item 1: 11 px, fits; UI-W1654-1)
-2. The 320 by 568 full overlap run on the final tree, in background with a wait. Check: the count recorded against the known list; any new pair named and either fixed or accepted with its reason.
+2. (done in set 1654 item 2: 0 pairs, 10 known)
 3. The 375 by 667 and 360 by 800 overlap checks for mines, minesboost, roulette and rouletteboost (the 0.62 band is 320 wide only, and the Roulette key is 320 by 640 only). Check: counts recorded against the last recorded values.
 
 ## Queue for set 1652 (done)
