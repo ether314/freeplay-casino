@@ -55243,4 +55243,17 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. The lobby's count line ("473 games") matches the number of tiles: a probe that reads the hero's count against `a.tile` count. Check: equal, or the difference is recorded with its cause.
 4. Every tile's badge text is one of the known badges (NEW, HOLD & WIN, POPULAR, 3D, MINI, PLAY, FREE PLAY and the others in js/lobby.js BADGE): a probe. Check: 0 unknown badge texts.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1938 queued. Start item 1 at the next run.
+## Set 1938 results (2026-12-16, all clean)
+- Item 1 (CLEAN): 485 tiles at 390: 0 blurbs containing "undefined", "null" or "NaN".
+- Item 2 (CLEAN): 0 tile titles with double spaces or leading or trailing spaces.
+- Item 3 (CLEAN): the hero reads "485 games, free tokens every day, and nothing to buy." and the lobby has 485 tiles: equal.
+- Item 4 (CLEAN, with a note): the badge texts in use are NEW 211, BOOSTED 229, FREE PLAY 18, PLAY 13, SIN 7, CLASSIC 3, and one each of POPULAR, 3D, HOLD & WIN and HD. These come from each game's data, so there is no fixed list to check against. The NEW count (211 of 485, 43%) is the finding logged for the games lane in set 1921 (docs/lanes/cross-lane.md); it is unchanged.
+- Item 5: nothing to ship.
+
+## Set 1939: the lobby's pick and recent states at 320 and 390 (written 2026-12-16)
+1. The pick pill with "claimed" text fits its tile at 320 by 568: `node tools/ui/tile-parts.cjs --seed-best --width 320 --height 568` with a claimed pick seeded in `freeplay.v1` (a probe sets the claimed state, then the tool reads it). Check: 0 overlapping pairs.
+2. The recent chips at 390 by 844 with four seeded games wrap without overlap: `node tools/ui/overlap-check.cjs --ids lobby --seed-recent --width 390 --height 844`. Check: exit 0.
+3. The best pill's text at 320 by 568 fits its tile: a probe of `.tile-best` widths against their tile. Check: 0 pills wider than their tile.
+4. The filter chips' tap targets at 320 by 568: `node tools/ui/tap-size.cjs --width 320 --height 568 --ids lobby`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1939 queued. Start item 1 at the next run.
