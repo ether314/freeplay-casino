@@ -54393,3 +54393,8 @@ The HOLD & WIN fault (UI-1878-1) was a decorative bubble over a badge. Other til
 ### Set 1879 results (2026-12-16)
 - Item 1 (DONE, clean): `overlap-check.cjs --ids lobby --width 320 --height 568`: 607 controls, 0 overlapping pairs. Limit: this check measures controls only. It would not have seen the HOLD & WIN bubble (UI-1878-1), which is decoration; that fault was found by the contrast sweep instead. Items 2 to 5 need a decorative-part check too: add one if item 2 or 3 misses a fault.
 - Queue status: set 1879 item 1 done; items 2 to 5 next.
+- Item 2 (DONE, clean): `overlap-check.cjs --ids lobby --width 360 --height 640`: 607 controls, 0 overlapping pairs.
+- Item 3 (DONE, clean): same at 390×844: 0 overlapping pairs.
+- Added the check the limit in item 1 asked for: `tools/ui/tile-parts.cjs` (set 1879). It measures each lobby tile's badge against its `.bubble`, `.tile-pick` and pill parts (decoration included). First run found one real overlap, at 320, 390 and 1280: the "Today's pick" pill (top 10 px, right) sat on the FREE PLAY badge of the same tile (UI-1879-1). The first fix (`.tile-frame .tile-pick { top: 38px }`) did nothing: `css/minigames.css` sets the same selector later, so the rule is now `body .tile-frame > .tile-pick { top: 38px; }`. Re-run: 0 overlapping pairs at 320, 390 and 1280. Lobby controls still 0 overlapping at 320 px; lobby contrast clean at 320, 390, 1280.
+- Item 4 (next): `audit.cjs contrast --dialogs --widths 320 --height 568`.
+- Item 5 (next): two-pill survey and game-screen overlap at 320 px.

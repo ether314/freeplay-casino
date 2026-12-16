@@ -1,0 +1,56 @@
+// Checks that a lobby tile's badge does not overlap its other parts: the decorative bubbles of the art
+// (.bubble), the "Today's pick" pill (.tile-pick) and the best-score pills. overlap-check.cjs measures
+// controls only, so it cannot see these; the HOLD & WIN fault (UI-1878-1) was a bubble over the badge.
+//
+// Usage: node tools/ui/tile-parts.cjs [--width 390] [--height 844]
+// Prints one row per overlapping pair and a summary. Exits 1 on any overlap, 0 otherwise. Added in set 1879 (ui lane).
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '../..');
+const arg = (name, def) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : def);
+const WIDTH = Number(arg('--width', 390));
+const HEIGHT = Number(arg('--height', 844));
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
+const srv = http.createServer((q, r) => {
+  let p = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
+  if (p.endsWith('/')) p += 'index.html';
+  fs.readFile(p, (e, d) => {
+    if (e) { r.writeHead(404); r.end(); return; }
+    r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
+    r.end(d);
+  });
+});
+
+(async () => {
+  await new Promise((ok) => srv.listen(0, ok));
+  const port = srv.address().port;
+  const b = await chromium.launch();
+  const pg = await b.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
+  await pg.goto(`http://localhost:${port}/#/`, { waitUntil: 'load' });
+  await pg.waitForTimeout(1200);
+  const res = await pg.evaluate(() => {
+    const rows = [];
+    let tiles = 0, badges = 0;
+    for (const tile of document.querySelectorAll('.tile-frame')) {
+      const badge = tile.querySelector(':scope > .badge');
+      if (!badge || badge.offsetParent === null) continue;
+      tiles++; badges++;
+      const br = badge.getBoundingClientRect();
+      const others = [...tile.querySelectorAll('.bubble, .tile-pick, [class*="pill"]')].filter((e) => !e.contains(badge) && e.offsetParent !== null);
+      for (const o of others) {
+        const r = o.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        const ox = Math.min(br.right, r.right) - Math.max(br.left, r.left);
+        const oy = Math.min(br.bottom, r.bottom) - Math.max(br.top, r.top);
+        if (ox > 2 && oy > 2) rows.push(`${badge.textContent.trim()} badge | ${o.className} "${o.textContent.trim().slice(0, 20)}" (${Math.round(ox)} by ${Math.round(oy)} px)`);
+      }
+    }
+    return { tiles, badges, rows };
+  });
+  for (const r of res.rows) console.log('OVERLAP ' + r);
+  console.log(`tile-parts: ${res.tiles} tiles with a badge at ${WIDTH} by ${HEIGHT} px; overlapping badge pairs ${res.rows.length}`);
+  await b.close();
+  srv.close();
+  process.exit(res.rows.length ? 1 : 0);
+})();
