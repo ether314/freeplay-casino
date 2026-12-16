@@ -9102,9 +9102,12 @@ The queue has no unblocked item. Five new items, each with its check:
 ## Set 1601 (2026-12-16)
 - Item 3 (full 412 by 915 census, 450 routes): under 44 px 8 of 5828 targets (Baccarat and Boost, 4 each: the UI-O1363-1 zoom of 0.9 recorded in Blocked). Folds 1 of 449: Lattice Walk Boost (Deal bottom 923 px against 915). Lattice Walk plain did not fold at 412 by 915; its board is the parked item (Blocked, set 1589), now with this second fold figure.
 
-## Queue for set 1602 (start item 1 next)
+## Set 1602 (2026-12-16)
+- Item 2 (Baccarat and boost at 412 by 915, 4 small targets each: back link 40 px, bet tools 40 to 41 px): the game's 0.9 zoom (UI-O1363-1) is kept; the bet tools and back link are 49 px in CSS in that band. Folds 0, overlaps 0 (36 controls), under 44 px 0 (26 targets).
+
+## Queue for set 1603 (start item 1 next)
 1. Lattice Walk and Boost layout: at 360 by 800 the board is 363 px tall and Deal sits 113 px under the fold; at 412 by 915 the boost folds by 8 px. Probe a smaller board tile (the `lwk-board` cell size) in the 360 and 412 bands. Check: fold-check 0 at 360 by 800 and 412 by 915 on both routes; overlap-check 0.
-2. Baccarat and Boost at 412 by 915: 4 small targets each (the UI-O1363-1 zoom 0.9). Probe whether 47 px CSS on the bet tools clears them without a fold. Check: under 44 px 0; fold-check 0 at 412 by 915.
+2. (done in set 1602: Baccarat at 0, folds 0.)
 3. Vision: the 390 by 844 full-list census after sets 1592 to 1601 (phone bar). Check: folds and under 44 px recorded; any change explained.
 
 ## Set 1598 (2026-12-16)
