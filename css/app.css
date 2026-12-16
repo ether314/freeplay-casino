@@ -3029,3 +3029,6 @@ body .stage.vault .win-lines { background: rgba(12, 8, 3, 0.62); border-radius: 
   body .game .game-head a.back, body .game .game-head .back { min-height: 47px; }
   body .game button.link { min-height: 47px; }
 }
+
+/* UI-1845-1: the lobby tile badges (NEW, HOT, PLAY) are 10.5 px in theme.css; 11 px here, at every width, so the smallest printed label on the lobby is 11 px. The Plinko bucket labels stay at their 7 px floor, which the 17-bucket board needs at 320 px (games lane). */
+.tile-frame > .badge { font-size: 11px; }
