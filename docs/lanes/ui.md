@@ -55283,4 +55283,18 @@ Set 1900 found the lobby's filtered states clean. Next, the game screens that th
 3. Fold check of the lobby's banner and first shelf at 414 by 896: `node tools/ui/fold-check.cjs --width 414 --height 896 --ids lobby`. Check: exit 0 (the lobby has no action; recorded).
 4. Tile parts at 414 by 896 with seeded bests: `node tools/ui/tile-parts.cjs --seed-best --width 414 --height 896`. Check: exit 0.
 5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
-- Queue status: set 1941 queued. Start item 1 at the next run.
+## Set 1941 results (2026-12-16, all clean)
+- Item 1 (CLEAN): `audit.cjs --ids lobby --widths 360,414`: clean.
+- Item 2 (CLEAN): `audit.cjs --ids lobby --widths 375,430`: clean.
+- Item 3 (CLEAN, a limit recorded): `fold-check --width 414 --height 896 --ids lobby`: exit 0; the lobby has no action button and no stage measured.
+- Item 4 (CLEAN): `tile-parts --seed-best --width 414 --height 896`: 485 tiles, 0 overlapping badge pairs, 0 parts outside their tile.
+- Item 5: nothing to ship.
+- Queue status: set 1941 closed. Set 1942 next, written below.
+
+## Set 1942: the lobby's motion and focus under reduced motion (written 2026-12-16)
+1. Under reduced motion the featured banner holds slide 0 and shows no Pause button (set 1909 item 1, re-run): a probe at 390 by 844, 7 s. Check: slide index unchanged; no `.fb-pause`.
+2. Under reduced motion the shelf arrows scroll without animation: the scroll position changes in one step (no smooth-scroll transition on `.shelf-row`). Probe: read `getComputedStyle(row).scrollBehavior` and the `transition` on the row. Check: `scroll-behavior` is `auto` under reduce, or the row has no transition.
+3. The tiles' hover lift is off under reduced motion: a probe that `:hover` on a tile leaves `transform` as `none` under reduce. Check: `transform` is `none`.
+4. Focus rings under reduced motion are unchanged in colour: `focus-contrast --width 390 --height 844 --ids lobby`. Check: exit 0.
+5. Ship any change from these items with `node tools/lane/ship.cjs --smoke coinflip,waterjugs,slots,keno,dice`.
+- Queue status: set 1942 queued. Start item 1 at the next run.
