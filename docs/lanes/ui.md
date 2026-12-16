@@ -54571,3 +54571,11 @@ The 18 Plinko bucket labels fail 4.5:1 at 320 px (set 1878), and they are the on
 - Why text colour cannot fix it: the mid-tone buckets (for example rgb 95,86,30 and 135,67,32) sit between the two thresholds: black gives at most 1.28:1 on them and white at most 3.38:1. Only a pale label plate behind the number (a markup or background change in `js/games/plinko.js` and `css/plinko.css`) can reach 4.5:1 with black text.
 - Blocked: the fix changes the games lane's bucket markup and look, which is its decision. Logged for the games lane in `docs/lanes/cross-lane.md` with this evidence. The ui lane does not change the bucket markup.
 - Items 2 to 5 of set 1889 depend on item 1 being done; they are skipped for this set. The 320 px contrast sweep stays at 18 known lines (all Plinko), which is the recorded state.
+
+## Set 1890: independent of Plinko (written 2026-12-16)
+1. Lobby search with no match at 390 px: type a string that matches nothing; check the empty-state text is visible, readable (contrast clean) and the search field keeps focus. Check: probe + `audit.cjs contrast --ids lobby --widths 390 --height 844` exit 0 with the empty state shown.
+2. Roulette fold at 320 px: `fold-check.cjs --width 320 --height 568 --ids roulette,keno,dice`. Check: folds recorded with a decision each (320×568 is the scroll case, set 1857).
+3. Keno bet row at 320 px: `overlap-check.cjs --ids keno,dice --width 320 --height 568` (set 1883 covered 4 routes at 320 with 0 overlaps). Check: exit 0 after the set 1889 pause.
+4. Slots HUD labels at 390 px: `small-text.cjs --below 11 --width 390 --height 844 --ids slots,slotsboost`. Check: 0 elements, or a recorded decision per class.
+5. Lobby filter switch: pick "Slots" and check the shelf count changes and the empty filter result is absent. Check: a probe counts visible `.shelf-card` before and after; both > 0.
+- Queue status: set 1890 queued. Start item 1 at the next run.
