@@ -54714,3 +54714,11 @@ The Plinko plate result (set 1896) shows the contrast checker can report a failu
 4. Lobby first-load time-to-first-tile: a probe reads the first `.tile-frame` after load (ms). Check: under 3000 ms on the local server; recorded number.
 5. Lobby contrast after the filter chips' active state at 390 px: `audit.cjs contrast --ids lobby --widths 390 --height 844` (the default state). Check: exit 0.
 - Queue status: set 1899 queued. Start item 1 at the next run.
+
+### Set 1899 results (2026-12-16)
+- Item 1 (DONE, clean): each of the five filter chips' counts equals the tiles it shows at 390 px: All 471, Slots 21, Table games 209, Player-favored 223, Free play 18; 0 mismatches, 0 page errors.
+- Item 2 (DONE, clean): 7 lobby shelves, all visible, none empty.
+- Item 3 (OPEN, not run): the overlap check after a filter click needs a `--filter` option in `overlap-check.cjs`; the tool does not click filters. Open for the next run: add the option, then run it at 320 px with Player-favored selected.
+- Item 4 (DONE, clean): first tile after load at 390 px: 741 ms on the local server (a recorded number; the target was under 3000 ms).
+- Item 5 (DONE, clean): `audit.cjs contrast --ids lobby --widths 390 --height 844`: clean.
+- Queue status: set 1899 items 1, 2, 4 and 5 done; item 3 open (needs the filter option). Next: set 1900, written at the next run.
