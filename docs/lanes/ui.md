@@ -54127,7 +54127,17 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 3. (open) `audit.cjs contrast --dialogs --widths 1280 --height 800`: CONTRAST clean on the dialogs at the desktop width. Check: exit 0.
 4. (open) `overlap.cjs --root .stage --widths 1024`: 0 stages with an overlap at tablet width. Check: 0 of the stages.
 5. (open) `picture-gap.cjs --min 10 --width 1280 --height 800`: 0 pictures closer than 10 px at the desktop width, or each named. Check: 0 of the pictures.
-- Queue status: set 1846 written; item 1 next.
+- Set 1846 results: (1) `small-text --below 11 --width 667 --height 375`: 1,846 elements on 206 routes, from the landscape band zoom (game screens zoomed to fit 375 px high; CSS sizes 11 px or more except Plinko's 7 px floor). Decision, recorded: not raised, the same as set 1842 item 3 (a larger label would push the main action below 375 px). (2) `fold-check` on Cherry Scatter at 667 by 375: the Spin is 10 px below the viewport; the reels rule that fits it (`css/app.css`, UI-O1271-1) applies only at 330 px tall, so the 375 px band has no rule. Carried to set 1847 item 1 as the fix. (3) `audit contrast --dialogs --widths 1280 --height 800`: 6 lines under AA, all Dice Duel's odds pills (3.1 to 3.2:1, `rgb(93,79,128)` on `rgb(243,238,255)`). Fixed by UI-1846-1 (`css/app.css`, appended: `body .game:is(.diceduel, .diceduelboost) .ck-pay { color: #3d3358 }`), after which the dialog contrast is clean on 447 screens. (4) `overlap --root .stage --widths 1024`: 0 of 448. (5) `picture-gap --min 10 --width 1280 --height 800`: 0 of 101.
+- Set 1846 closed (item 2 carried to set 1847 item 1).
+
+## Set 1847: Cherry Scatter at 375 px tall, and the remaining desktop checks (queue)
+1. (open) Cherry Scatter's Spin at 667 by 375 (10 px below the viewport, carried from set 1846 item 2): add one landscape rule for 331 to 400 px tall that lifts the reels zoom from 0.84 to the size that brings the Spin's bottom to 375 px or less, in `css/app.css` next to UI-O1271-1. Check: `fold-check --width 667 --height 375 --ids cherryscatter,cherryscatterboost` shows the Spin inside 375 px; `audit --ids cherryscatter --widths 667` exit 0 with `--height 375`; the 568 by 320 rule (UI-O1271-1) still holds.
+2. (open) `focus-contrast.cjs --width 1280 --height 800`: exit 0 (focus rings at 3:1 at the desktop width).
+3. (open) `clip-scan.cjs --width 1280 --height 800`: exit 0 (no clipped labels at the desktop width).
+4. (open) `title-sizes.cjs --widths 1280`: at most two title sizes.
+5. (open) `tap-gap.cjs --width 1280 --height 800`: a measurement; record the count and name any pair on a lobby or cabinet control with its fix.
+- Queue status: set 1847 written; item 1 next.
+
 
 
 
