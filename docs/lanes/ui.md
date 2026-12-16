@@ -54265,6 +54265,11 @@ Set 1829 ran these checks before sets 1830 to 1843 changed game copy and headers
 2. (REVIEWED, no defect) Keno at 1280 by 800 (screenshot): the board, the 10-hit to 4-hit odds rows (5 then 3 pills, the last row centred), the bet line and the Play button all fit the window.
 - Queue status: set 1868 closed. Desktop reads clean in the two screens looked at; the recorded open items are the parked Gumdrop Falls focus ring and the games lane's Plinko bucket floor. Set 1869 next: five new Vision items from the lane goal, each with its check, written at the start of the next run.
 
+## Set 1869: Plinko on short phones, and the dead band rules (2026-12-16)
+1. (DONE, UI-1866-2) The Plinko short-phone bands from sets 1680 and 1681 target `.pl-screen`, which the board no longer uses (it is `.plk-board`). So they never applied, and at 320 by 568 the Bet button ended at 712 px (fold 568); at 390 by 664 at 724 px (fold 664). Fix, in css/app.css: a band for phones up to 700 px tall with the board at 180 px wide (`.plk-board`); a band for 360 px wide and 600 px tall with the board at 140 px, the panel padding 10 px and gaps 8 px, and the Bet button (`.plk-go`, class `big`) at 44 px (`!important`, because `.big` wins otherwise). Check: `fold-check --width 320 --height 568 --ids plinko,plinkoboost` 0 folds (Bet bottom 570 before the 140 px board, 0 after); `fold-check --width 390 --height 664` 0 folds; `audit --ids plinko,plinkoboost` exit 0 at 320 by 568 and 390 by 664; `overlap-check --ids plinko --width 320 --height 568` 0 overlaps; small text under 11 px: only the existing 7 px bucket labels (games lane floor), no new ones. Screenshot read by eye at 320 by 568: the board is smaller and still legible, the Bet button fully on screen.
+- Recorded: the Plinko bucket numbers stay at 7 px (games lane's `css/plinko.css` floor), unchanged.
+- Queue status: set 1869 closed (item 1 shipped as UI-1866-2). Set 1870 next: five new Vision items from the lane goal, each with its check, written at the start of the next run.
+
 - Lobby widows at 320 px stay at 58 (all "Boost" titles, the recorded lobby limit); unchanged by this set.
 - Queue status: set 1852 closed. Next: set 1853 from the Vision list, at the start of the next run.
 
