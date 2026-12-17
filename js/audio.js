@@ -5,6 +5,7 @@
 //   soundOn() / setSoundOn(on): the one switch the top bar and the M key use
 
 import { installExtra, remapSfx, worldTrack } from './audio-extra.js';
+import { createLoungeBed } from './music-extra.js';
 
 const KEY = 'freeplay.audio';
 const SETTINGS_VERSION = 2; // version 1 stored "off" by default; version 2 is on by default
@@ -41,6 +42,7 @@ let noiseBuf;
 let levelData;
 let wanted = null;
 let ducked = false;
+let lounge = null; // the extra lounge bed (js/music-extra.js), under every screen's own loop
 const instances = [];
 let timer = 0;
 
@@ -78,6 +80,7 @@ function ensure() {
   fxBus = ctx.createGain();
   fxBus.gain.value = 0.9;
   fxBus.connect(master);
+  lounge = createLoungeBed(ctx, musicBus);
 
   // reverb from a synthetic impulse response
   const len = Math.floor(ctx.sampleRate * 2.4);
@@ -2021,9 +2024,17 @@ export const onChange = (fn) => {
   return () => listeners.delete(fn);
 };
 
+// the lounge bed plays only while music is on and the context is running; muting it stops it cleanly
+function syncLounge() {
+  if (!lounge) return;
+  if (state.music && ctx.state === 'running') lounge.start();
+  else lounge.stop();
+}
+
 async function apply() {
   if (!(state.music || state.fx)) {
     stopMusic();
+    syncLounge();
     notify();
     return;
   }
@@ -2035,6 +2046,7 @@ async function apply() {
   }
   if (state.music && wanted) startTrack(wanted);
   else if (!state.music) stopMusic();
+  syncLounge();
   notify();
 }
 
@@ -2066,6 +2078,7 @@ export function listenForFirstGesture() {
     if (!ensure()) return;
     ctx.resume().then(() => {
       if (state.music && wanted) startTrack(wanted);
+      syncLounge();
       notify();
     }, () => {});
   };
