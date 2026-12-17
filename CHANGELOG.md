@@ -1,3 +1,7 @@
+## Slot machine
+
+- Auto spins' "Stop if I am down" has a No limit choice after ₿50, so a run is no longer capped at ₿50 of losses; the default limit, the Stop button and the balance check are unchanged.
+
 ## Art lane: Coin Pusher's coins are rendered gold coins (2026-12-17)
 - Coin Pusher's coins were flat gold gradient discs. Each is now a rendered coin seen from above, with a milled rim, a raised ring and a star, turned to the coin's own angle as it slides. Size, physics and counting are unchanged.
 - `tools/assets/cointower-coin.py` can now render the coin from straight above; one 3.4 KB picture (`assets/coinpusher/coin.webp`) is drawn 1 to 1 at the screen's pixel density. One small edit in `js/games/coinpusher.js` (logged in `docs/lanes/cross-lane.md`); the old drawn coin is the fallback until the picture loads. `tools/playtest/coinpusher-skin.cjs` reads back the painted pixels and is a step in `tools/assets/check-all.cjs`.

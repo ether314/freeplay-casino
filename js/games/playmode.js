@@ -4,8 +4,8 @@
 //  - Speed is the biggest lever on how many rounds you play per hour. Real-money regulators (UK, Ontario) ban
 //    turbo and autoplay outright. This is play money, so both are allowed, but only as opt-in tools with limits.
 //  - Turbo and Auto both still count in Your numbers, and the reality check still applies to them.
-//  - An Auto run always has a spin count and a loss limit, locks your bet, and never starts a spin that could take
-//    you past the loss limit. It ends by itself on a big win, a bonus, a dialog, a reality check, or if you leave the tab.
+//  - An Auto run always has a spin count and a loss limit (or No limit, which has none), locks your bet, and never
+//    starts a spin that could take you past a set loss limit. It ends by itself on a big win, a bonus, a dialog, a reality check, or if you leave the tab.
 //  - Wins that return no more than the bet are shown quietly (no fanfare, no win sound): that is a loss, not a win.
 //  - One master switch in "Your numbers" turns both off at once. Turning it back on only takes effect tomorrow.
 import { h, s, fmt, fmtSigned, fmtDuration, modal, toast, isModalOpen } from '../ui.js';
@@ -13,7 +13,8 @@ import * as store from '../store.js';
 
 // Infinity is the infinite run: no spin count, so it ends only at the loss limit, a big win, a bonus feature, or Stop
 export const SPIN_CHOICES = [10, 25, 50, Infinity];
-export const LOSS_CHOICES = [500, 1000, 2000, 5000]; // units: ₿5, ₿10, ₿20, ₿50
+// Units: ₿5, ₿10, ₿20, ₿50. Infinity is "No limit": the run has no loss limit, so it ends only at its spin count, a stop, or the other ends.
+export const LOSS_CHOICES = [500, 1000, 2000, 5000, Infinity];
 export const WIN_STOP_CHOICES = [10, 25, 50, 0]; // x the bet; 0 = never stop on a win
 
 // Milliseconds. Turbo is about twice as fast as normal, never instant.
@@ -143,7 +144,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
     const se = store.getSession();
     run = { ...cfg, total: cfg.spins, left: cfg.spins, played: 0, start: Date.now(), baseWagered: se.wagered, baseWon: se.won, stop: null, wake: null };
     note.textContent = '';
-    live.textContent = `Auto spins started: ${cfg.spins === Infinity ? 'no spin limit' : `up to ${cfg.spins} spins`}, loss limit ${fmt(cfg.loss)}.`;
+    live.textContent = `Auto spins started: ${cfg.spins === Infinity ? 'no spin limit' : `up to ${cfg.spins} spins`}, ${cfg.loss === Infinity ? 'no loss limit' : `loss limit ${fmt(cfg.loss)}`}.`;
     timer = setInterval(renderStatus, 1000);
     paint();
     renderStatus();
@@ -228,7 +229,9 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
       return;
     }
     note.textContent = '';
-    const pick = { spins: 10, loss: losses.find((v) => v >= bet * 4) ?? losses[losses.length - 1], winStop: 10, stopOnFeature: true };
+    // The default is the smallest finite limit of at least four spins, so "No limit" is only ever picked by hand (or when no finite limit covers the bet).
+    const finiteLosses = losses.filter(Number.isFinite);
+    const pick = { spins: 10, loss: finiteLosses.find((v) => v >= bet * 4) ?? finiteLosses[finiteLosses.length - 1] ?? Infinity, winStop: 10, stopOnFeature: true };
     const summary = h('p', { class: 'honest pm-summary' });
     const groups = [];
     const sync = () => {
@@ -239,7 +242,9 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
         (endless
           ? `At ${fmt(bet)} a spin, there is no spin limit: the run goes on until a stop below ends it. `
           : `At ${fmt(bet)} a spin, ${pick.spins} spins put up to ${fmt(bet * pick.spins)} through the machine. `) +
-        `You cannot lose more than ${fmt(pick.loss)} in this run: it stops before any spin that could pass that. ` +
+        (pick.loss === Infinity
+          ? 'There is no loss limit: this run goes on until a stop below or its spin count ends it, or your balance runs out. '
+          : `You cannot lose more than ${fmt(pick.loss)} in this run: it stops before any spin that could pass that. `) +
         keepLine;
     };
     const group = (label, values, key, show) => {
@@ -252,7 +257,7 @@ export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => t
       'div',
       { class: 'pm-setup' },
       group('Number of spins', SPIN_CHOICES, 'spins', (v) => (v === Infinity ? 'Infinite' : String(v))),
-      group('Stop if I am down', losses, 'loss', (v) => fmt(v)),
+      group('Stop if I am down', losses, 'loss', (v) => (v === Infinity ? 'No limit' : fmt(v))),
       group('Stop on a single win of', WIN_STOP_CHOICES, 'winStop', (v) => (v ? `${v}× my bet` : 'Never')),
       h('label', { class: 'pm-check' }, feature, ' Stop after a bonus feature'),
       summary,
