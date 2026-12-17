@@ -4,6 +4,7 @@
 #   blender -b -P tools/assets/cointower-coin.py -- --out DIR [--samples 256] [--ss 2]
 #
 # One PNG (RGBA, transparent): coin.png. tools/assets/cointower-coin-finish.py crops it to the coin and writes assets/cointowers/coin.webp.
+# `--elev 90 --square 1 --name coin-top` looks straight down on the face instead (Coin Pusher's coins, seen from above): tools/assets/pusher-coin-finish.py writes assets/coinpusher/coin.webp.
 import math
 import os
 import sys
@@ -22,7 +23,7 @@ OUT = opt("--out", "/tmp/cointower-coin")
 SAMPLES = int(opt("--samples", "256"))
 SS = int(opt("--ss", "2"))
 os.makedirs(OUT, exist_ok=True)
-ELEV = 17.5   # degrees above the table: the face is an ellipse about 0.3 as tall as it is wide
+ELEV = float(opt("--elev", "17.5"))   # degrees above the table: the face is an ellipse about 0.3 as tall as it is wide (90: straight down, a circle)
 THICK = 0.16  # of a coin whose radius is 1
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -31,8 +32,9 @@ sc.render.engine = "CYCLES"
 sc.cycles.samples = SAMPLES
 sc.cycles.device = "CPU"
 sc.cycles.use_denoising = False
-sc.render.resolution_x = 640 * SS // 2
-sc.render.resolution_y = 300 * SS // 2
+SQUARE = opt("--square", "0") == "1"
+sc.render.resolution_x = (480 if SQUARE else 640) * SS // 2
+sc.render.resolution_y = (480 if SQUARE else 300) * SS // 2
 sc.render.film_transparent = True
 sc.view_settings.view_transform = "Standard"
 sc.view_settings.look = "None"
@@ -133,7 +135,7 @@ cam.data.type = "ORTHO"
 cam.data.ortho_scale = 2.2
 sc.camera = cam
 
-sc.render.filepath = os.path.join(OUT, "coin.png")
+sc.render.filepath = os.path.join(OUT, opt("--name", "coin") + ".png")
 sc.render.image_settings.file_format = "PNG"
 sc.render.image_settings.color_mode = "RGBA"
 bpy.ops.render.render(write_still=True)

@@ -5,6 +5,7 @@ import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
+import { spriteCanvas } from '../ball-sprite.js';
 
 const W = 360;
 const H = 540;
@@ -143,6 +144,14 @@ export function mount(root) {
     g.save();
     g.translate(x, y);
     g.rotate(angle);
+    // the rendered coin (js/ball-sprite.js, assets/coinpusher/coin.webp), turned to this coin's angle; the drawn coin below is the fallback until it has loaded
+    const pic = spriteCanvas('assets/coinpusher/coin.webp', COIN_R * 2 * (window.devicePixelRatio || 1));
+    if (pic) {
+      g.globalAlpha = counted ? 0.7 : 1;
+      g.drawImage(pic, -COIN_R, -COIN_R, COIN_R * 2, COIN_R * 2);
+      g.restore();
+      return;
+    }
     const grad = g.createRadialGradient(-4, -5, 2, 0, 0, COIN_R);
     grad.addColorStop(0, '#fff3b0');
     grad.addColorStop(0.5, '#f7c948');

@@ -33,3 +33,26 @@ export function drawSphere(g, url, x, y, r) {
   g.globalCompositeOperation = prev;
   return true;
 }
+
+const small = new Map();
+
+/**
+ * A picture at the size it is drawn, as an offscreen canvas of `px` by `px` device pixels (null until the picture has loaded). A canvas game that draws the same sprite
+ * dozens of times a frame (Coin Pusher's coins) draws this copy 1 to 1 instead of scaling the big file down every time. The copy remembers its url in `.spriteUrl`.
+ */
+export function spriteCanvas(url, px) {
+  px = Math.max(1, Math.round(px));
+  const key = `${url}|${px}`;
+  let c = small.get(key);
+  if (c) return c;
+  const img = sheet(url);
+  if (!img.complete || !img.naturalWidth) return null;
+  c = document.createElement('canvas');
+  c.width = c.height = px;
+  c.spriteUrl = url;
+  const x = c.getContext('2d');
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(img, 0, 0, px, px);
+  small.set(key, c);
+  return c;
+}

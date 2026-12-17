@@ -1,3 +1,7 @@
+## Art lane: Coin Pusher's coins are rendered gold coins (2026-12-17)
+- Coin Pusher's coins were flat gold gradient discs. Each is now a rendered coin seen from above, with a milled rim, a raised ring and a star, turned to the coin's own angle as it slides. Size, physics and counting are unchanged.
+- `tools/assets/cointower-coin.py` can now render the coin from straight above; one 3.4 KB picture (`assets/coinpusher/coin.webp`) is drawn 1 to 1 at the screen's pixel density. One small edit in `js/games/coinpusher.js` (logged in `docs/lanes/cross-lane.md`); the old drawn coin is the fallback until the picture loads. `tools/playtest/coinpusher-skin.cjs` reads back the painted pixels and is a step in `tools/assets/check-all.cjs`.
+
 ## Art lane: Gumdrop Falls' win screen follows Turbo (2026-12-15)
 - At Turbo the Gumdrop Falls win screen counted and held for as long as at normal speed (about 5.3 to 5.6 s). It now runs at Turbo's 0.55 of that (about 3 s): the count, the three star beats, the hold, the coin fountain and the music dip. Normal speed is unchanged, and reduced motion keeps its short count and its full reading time.
 - `tools/playtest/gumdropfalls.cjs --motion` now prints how long each win screen was up, and with `--turbo` fails any over 4.3 s.
