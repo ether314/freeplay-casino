@@ -2,6 +2,122 @@
 - Coin Pusher's coins were flat gold gradient discs. Each is now a rendered coin seen from above, with a milled rim, a raised ring and a star, turned to the coin's own angle as it slides. Size, physics and counting are unchanged.
 - `tools/assets/cointower-coin.py` can now render the coin from straight above; one 3.4 KB picture (`assets/coinpusher/coin.webp`) is drawn 1 to 1 at the screen's pixel density. One small edit in `js/games/coinpusher.js` (logged in `docs/lanes/cross-lane.md`); the old drawn coin is the fallback until the picture loads. `tools/playtest/coinpusher-skin.cjs` reads back the painted pixels and is a step in `tools/assets/check-all.cjs`.
 
+## Games lane: new game Sealed Bid and Sealed Bid Boost
+
+Sealed Bid and Sealed Bid Boost: bid against a sealed house rank; a higher bid wins, a tie returns the stake; every bid returns exactly 96% (Boost 102%).
+## UI lane: tiles stay still under reduced motion
+
+A tile no longer lifts on hover, focus or press when the visitor asks for reduced motion. The shadow and the focus ring still show the state.
+
+## Games lane: new game Frog Pond and Frog Pond Boost
+
+Frog Pond and Frog Pond Boost: choose a pad a frog making four hops of one or two pads will land on; every pad returns exactly 96% (Boost 102%).
+
+## Games lane: new game Dart Aim and Dart Aim Boost
+
+Dart Aim and Dart Aim Boost: choose where to aim a dart at a three-ring board; every aim returns exactly 96% (Boost 102%).
+
+## Games lane: new game Combo Lock and Combo Lock Boost
+
+Combo Lock and Combo Lock Boost: set three dials, then a secret code opens them; matching dials pay, in Calm or Wild; exactly 96% for every guess (Boost 102%).
+
+## Games lane: new game Scratch Six and Scratch Six Boost
+
+Scratch Six and Scratch Six Boost: scratch a six-cell card of stars, moons and suns; four alike or more pays, in Calm or Wild; exactly 96% (Boost 102%).
+
+## Games lane: new game Twin Wheels and Twin Wheels Boost
+
+Twin Wheels and Twin Wheels Boost: choose one of six bets on how a red wheel of three and a blue wheel of four land; every bet returns exactly 96% (Boost 102%).
+
+## Games lane: new game Press Your Win and Press Your Win Boost
+
+Press Your Win and Press Your Win Boost: flip for a win, then take it or press it with a coin or a die; every choice returns exactly 96% (Boost 102%).
+
+## Games lane: new game Next Card and Next Card Boost
+
+Next Card and Next Card Boost: call the next card of a four-rank deck higher, lower or the same after seeing the first; every call at every first card returns exactly 96% (Boost 102%).
+## UI lane: Mines' Add buttons clear the bet dock on a 375 by 667 phone
+
+Mines and Mines Boost now zoom to 75% on a 375 by 667 phone, so the bet dock no longer covers the Add row of the mode bets (12 overlapping controls per screen, now 0). The Roulette board's lower rows stay under the dock until you scroll, as they already did.
+
+## UI lane: Twin Wheels' and Bucket Pick's small labels are 11 px
+
+The bet and bucket labels on Twin Wheels and Bucket Pick grew from 10 to 11 px. They still fit in their boxes on a 320 px phone.
+
+## UI lane: Mines' buttons clear the bet dock on a short phone
+
+On a 320 by 640 phone, Mines and Mines Boost now zoom to 62%, so the bet dock no longer covers the Add buttons of the cell grid. Their Start and Clear buttons stay on screen.
+
+## UI lane: the no-script message has the phone gutter
+
+With JavaScript off, the lobby's "Freeplay needs JavaScript to run." sat flush against the left edge at phone widths. It now has a 16 px gutter and the game font.
+
+## Games lane: new game Hint Shop and Hint Shop Boost
+
+Hint Shop and Hint Shop Boost: buy a hint (none, odd or even, a pair of faces) about a hidden die, then guess it; every hint and every strategy returns exactly 96% (Boost 102%).
+
+## Games lane: new game Track Pick and Track Pick Boost
+
+Track Pick and Track Pick Boost: choose the winner of a three-runner race (wheels of 5, 8 and 10 sectors, a photo finish pays nobody); every runner returns exactly 96% (Boost 102%).
+
+## Games lane: new game Bracket Pick and Bracket Pick Boost
+
+Bracket Pick and Bracket Pick Boost: choose the champion of a four-player knockout bracket (a die, a coin and a final coin); every player returns exactly 96% (Boost 102%).
+
+## Games lane: new game Bucket Pick and Bucket Pick Boost
+
+- Choose which of five buckets a ball will fall into through four rows of pegs: every bucket returns exactly 96.0000%, the ends pay most. Boost 102.0000%. Play money only.
+
+## Games lane: new game Dial Window and Dial Window Boost
+
+- Choose a window of 1, 2, 3, 4 or 6 sectors on a twelve-sector dial and where it starts; if the pointer stops inside it you win. Every width returns exactly 96.0000%, wherever the window sits. Boost 102.0000%. Play money only.
+
+## Games lane: new game Pair Flip and Pair Flip Boost
+
+- Twelve tiles hide six pairs: choose to flip 2, 3 or 4 tiles and look for a match, a pair or two pairs. Every mode returns exactly 96.0000%, whichever tiles you flip. Boost 102.0000%. Play money only.
+
+## Games lane: new game Balloon Pump and Balloon Pump Boost
+
+- Choose how many pumps to go for before a balloon pops on one of 24 pumps: the further you go the more it pays, and every target returns exactly 96.0000%. Boost 102.0000%. Play money only.
+
+## Games lane: new game Hot and Cold and Hot and Cold Boost
+
+- Pick a number from 1 to 9 against a hidden one: exact, hot, warm or cold pays by the number you picked, and every number returns exactly 96.0000%. Boost 102.0000%. Play money only.
+
+## Games lane: new game Treasure Dig and Treasure Dig Boost
+
+- Dig any square of a 3 by 3 field for a buried treasure: a hit, near or far pays by the square you dug, and every square returns exactly 96.0000%. Boost 102.0000%. Play money only.
+
+## Games lane: new game Four Doors and Four Doors Boost
+
+- Pick one of four doors, the host opens two empty ones, then stay (wins 1 in 4, pays 3.84x) or switch (wins 3 in 4, pays 1.28x): the same exact 96.0000% return whichever you choose. Boost 102.0000%. Play money only.
+
+## Games lane: new game Tile Match and Tile Match Boost
+
+- Four tiles drawn from eight (four colors, each a circle and a square); color pairs and the split of shapes pay, and the paired or odd tiles are lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Three Doors and Three Doors Boost
+
+- Pick one of three doors, the host opens an empty one, then stay (wins 1 in 3, pays 2.88x) or switch (wins 2 in 3, pays 1.44x): the same exact 96.0000% return whichever you choose. Boost 102.0000%. Play money only.
+## Art lane: Mines' lobby cover shows the gem board (2026-12-16)
+
+The Mines card in the lobby now shows the current board, with gem tiles, as the game does.
+
+## Art lane: dice game covers are sharper (2026-12-16)
+
+The 54 dice game covers in the lobby (Dice Roll, Craps, Sic Bo and the rest of the dice games) are now drawn at 510 by 312 instead of 340 by 208, so they stay sharp on a phone's 3x screen. The file size is about 10 KB each.
+
+## Games lane: new game Ropes and Slides and Ropes and Slides Boost
+
+- Two dice move a token along a 13-square track with ropes that lift it and slides that drop it; the square it ends on pays. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Urn Draw and Urn Draw Boost
+
+- Three balls drawn without replacement from an urn of three red, two blue and one gold; the colors drawn pay and the gold or matching balls are lit. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
+
+## Games lane: new game Lattice Walk and Lattice Walk Boost
+
+- A walker crosses a 6 by 6 grid on ten coin flips, stepping right or down; the exit cell pays by its distance along its edge and is lit gold. Calm or Wild table; 96.0000% exact, Boost 102.0000% exact. Play money only.
 ## Art lane: Gumdrop Falls' win screen follows Turbo (2026-12-15)
 - At Turbo the Gumdrop Falls win screen counted and held for as long as at normal speed (about 5.3 to 5.6 s). It now runs at Turbo's 0.55 of that (about 3 s): the count, the three star beats, the hold, the coin fountain and the music dip. Normal speed is unchanged, and reduced motion keeps its short count and its full reading time.
 - `tools/playtest/gumdropfalls.cjs --motion` now prints how long each win screen was up, and with `--turbo` fails any over 4.3 s.
@@ -442,6 +558,244 @@ The six Horse Race lanes were flat green bars. The turf picture now has soft lig
 ## Art lane: Scratch Card shows its gold foil before you buy a card
 
 Before the first card was bought, Scratch Card and Scratch Card Boost showed nine plain cream squares. They now show the same glittering gold foil, a little toned down, so the card looks ready to scratch. Buying a card brings the foil to full colour, and a finished card still shows its symbols.
+
+## UI lane: Roulette's table no longer overlaps its chips and bet line on a short desktop screen
+
+- On a desktop screen 600 to 760 px tall (such as 1280 by 720), Roulette's table is drawn at 90 percent, so its bottom row no longer sits on the chip row and the bet line. Nothing changes on taller screens or on phones.
+
+## UI lane: Blackjack's Deal button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Blackjack table is 520 px tall instead of 633 px, so Deal is on screen. The table is shorter, not zoomed. Nothing changes on phones or on wider screens.
+
+## UI lane: Bingo's Call button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Bingo screen is drawn at 90 percent, so Call is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Gumdrop Falls' Spin button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Gumdrop Falls and its boost are drawn at 97 percent, so Spin is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Dice Duel's Roll button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), Dice Duel and its boost are drawn at 97 percent, so Roll is on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Lottery's Draw button is on screen on a 360 by 800 phone
+
+- Lottery is at 85% on a 360 by 800 phone (it was 94%), so the Draw button sits on screen (it was 104 px under). The number tiles are about 37 px on that phone, as before they were 41 px. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Dial Window's Deal button is on screen on a 360 by 800 phone
+
+- Dial Window and Dial Window Boost are at 95% on a 360 by 800 phone, so Deal sits on screen (it was 30 px under). The dial's sectors overlap at their corners on every phone, as before. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Hot Cold and Treasure Dig's buttons are on screen on a 360 by 800 phone
+
+- Hot Cold and Treasure Dig (and their Boost versions) are at 90% on a 360 by 800 phone, so Deal sits on screen (it was 32 px under). Some board tiles are smaller on that phone. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Pair Flip and Balloon Pump's buttons are on screen on a 360 by 800 phone
+
+- Pair Flip and Balloon Pump (and their Boost versions) are at 95% on a 360 by 800 phone, so Deal sits on screen (it was 13 and 14 px under). Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Dragon Tiger and Five Card's Deal buttons are on screen on a 320 by 568 phone
+
+- Dragon Tiger (with a shorter table, at 80%) and Five Card (at 75%) on a 320 by 568 phone, so Deal sits on screen (they were 279 and 121 px under the fold). Some chips and cards are smaller on that phone. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Baccarat's Deal button is on screen on a 320 by 568 phone
+
+- Baccarat and Baccarat Boost have a shorter table and are at 80% on a 320 by 568 phone, so the Deal button (214 px under the fold before) sits on screen. Some bet-zone chips are smaller on that phone. Phones at 390 by 844 and up, and 320 by 640, are unchanged.
+
+## UI lane: Bingo, Gem Breaker and Marbles' buttons are on screen on a 375 by 667 phone
+
+- Gem Breaker is at 65%, and Bingo and Marbles at 60%, on a 375 by 667 phone, so Call, Launch and Start race sit on screen. Their boards are smaller on that phone, and the tiles are harder to tap. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Race, Draw and Drop buttons are on screen on a 375 by 667 phone
+
+- Horses is at 75%, Lottery and Pachinko at 70% and Coin Pusher at 65% on a 375 by 667 phone, so Race, Draw and Drop sit on screen. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: The card tables' Deal button is on screen on a 375 by 667 phone
+
+- Blackjack, Baccarat and Lattice Walk (and their Boost versions) are at 75% on a 375 by 667 phone, and Blackjack's table is shorter, so Deal sits on screen. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Gumdrop Falls' SPIN button is on screen on a 375 by 667 phone
+
+- Gumdrop Falls and Gumdrop Falls Boost are at 75% on a 375 by 667 phone, so SPIN sits on screen (it was up to 39 px under the fold). Phones at 390 by 844 and up are unchanged.
+
+## UI lane: The reel cabinets' SPIN button is on screen on a 375 by 667 phone
+
+- Slots, Gem Machine, Gem HD, Vault and Vault Rush are at 70% on a 375 by 667 phone, so SPIN sits on screen (it was up to 70 px under the fold). Phones at 390 by 844 and up are unchanged.
+
+## UI lane: The sins cabinets' SPIN button is on screen on a 375 by 667 phone
+
+- Envy, Girls, Gluttony, Greed, Lust, Pride, Sloth and Wrath are at 75% on a 375 by 667 phone, so SPIN sits on screen (it was 32 px under the fold). Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Most games' main button is on screen on a 375 by 667 phone
+
+- Games are at 85% on a 375 by 667 phone (iPhone SE and similar), so the Deal, Roll and Spin buttons sit on screen on most screens (folds 249 to 32 of 474). The 390 by 844 and 320 by 568 phones are unchanged.
+
+## UI lane: Let It Ride's Deal button is on screen on a 320 by 568 phone
+
+- Let It Ride and Let It Ride Boost are at 85% on a 320 by 568 phone, so the Deal button (67 px under the fold before) sits on screen. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Card Run's Deal button is on screen on a 320 by 568 phone
+
+- Card Run and Card Run Boost are at 85% on a 320 by 568 phone, so the Deal button (50 px under the fold before) sits on screen. Phones at 390 by 844 and up are unchanged.
+
+## UI lane: Blackjack's Deal button is on screen on a 320 by 568 phone
+
+- On a phone 340 px wide and 600 px tall or less, the Blackjack table's felt is 214 px tall (222 before), so its Deal button sits above the fold. Blackjack and Blackjack Boost, both. Wider or taller phones are unchanged.
+
+## UI lane: Sicbo, Mines and Pick Three fit a 320 by 640 phone
+
+- On a 320 px wide phone no taller than 640 px, the bet dock covered the bottom rows of Sicbo, Mines and Pick Three. Those screens are zoomed to 70% in that size band, so their bottom rows sit above the dock. Taller or wider phones are unchanged.
+- At 340 px wide and less, Gumdrop Falls' bet stepper is 12 px narrower, so its plus button no longer runs 6 px into SPIN.
+- On a 320 px phone no taller than 660 px, Gumdrop Falls' playfield is zoomed to 75%, so SPIN sits above the fold.
+
+## UI lane: Four Doors' doors fit a 360 px phone
+
+- At 380 px wide and less the four doors were 83 px wide in a 70 px column, so each door overlapped its neighbour by 4 px. On those widths each door now fills its column; the 120 px height is unchanged. Wider phones and desktops are unchanged.
+
+## UI lane: Keno's bet line no longer covers its chips on a short desktop screen
+
+- On a desktop window 1024 px wide and 600 to 799 px tall, the keno screen is zoomed to 75%, so its chip row sits above the sticky bet line (Add, Halve, Double, Play) instead of under it. At 1280 by 720 and 1024 by 768 the overlap check found 8 overlapping pairs each; it finds none now, and nothing folds at 1024 by 600, 1024 by 768 or 1280 by 720. Phone widths and taller desktop windows are unchanged.
+
+## UI lane: Three Doors' landscape zoom is 85% on a 667 by 375 phone
+
+- On a phone held sideways at 667 by 375, Three Doors is zoomed to 85% instead of 90%, so two more of its tap targets reach the 44 px minimum (16 under it, was 18). The fold, the overlaps and every other screen are unchanged.
+
+## UI lane: Marbles fits a tablet-width window at 800 to 900 px tall
+
+- On a window 480 to 600 px wide and 800 to 900 px tall, the Marbles screen is zoomed to 90%, so its Start race button sits above the 844 px fold. Its pick squares and back link stay at their size, since 49 px squares pushed the screen below the fold again. Phone and desktop widths are unchanged.
+
+## UI lane: Marbles, Pachinko, Gem Breaker, Gem Stack, Coin Pusher and Wheel fit a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), these six games are drawn at 90 percent, so their main buttons are on screen. Nothing changes on phones or on wider screens.
+
+## UI lane: Mines' Start button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Mines screen is drawn at 90 percent, so its Start button is on screen; its tools and back link keep 44 px tap areas. Nothing changes on phones or on wider screens.
+
+## UI lane: Baccarat's Deal button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Baccarat table is drawn at 90 percent, so its Deal button is on screen; its bet buttons and back link keep 44 px tap areas. Nothing changes on phones or on wider screens.
+
+## UI lane: Keno's Play button is on screen on a tablet 561 by 844
+
+- On a tablet-width window 480 to 600 px wide and 800 to 900 px tall (such as 561 by 844), the Keno screen is drawn at 80 percent, so its Play button is on screen. Its board cells are smaller there. Nothing changes on phones or on wider screens.
+
+## UI lane: Four games' back links are 44 px tap targets on a desktop screen
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the header back links of Marbles, Bingo, Coin Pusher and Wheel draw at 44 px tall, not 35 to 37 px. Nothing changes on phones.
+
+## UI lane: The arcade's text links are 44 px tall on a desktop screen
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the arcade's links (the next game, the achievements count and the level) have 44 px tap areas. The lines keep their height. Nothing changes on phones.
+
+## UI lane: Crash's auto buttons are taller on a desktop screen
+
+- On a desktop screen, the Crash screen's tap targets (auto buttons, bet buttons and the back link) draw at 44 px or more at 1280 by 720 and 1024 by 600; they were 34 to 40 px. The Crash screen's layout does not change, and nothing changes on phones.
+
+## UI lane: The arcade's back link is a 44 px tap target on a desktop screen
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the arcade's back link is 44 px tall, not 36 px. A -4 px margin keeps the page height the same. Nothing changes on phones.
+
+## UI lane: Three Doors fits a phone held sideways at 667 by 375
+
+- On a phone held sideways at 667 by 375, the Deal button of Three Doors and its boost sat 14 px under the bottom of the screen. The game is slightly smaller on phones up to 700 px wide. Nothing changes at 844 by 390 or on taller screens.
+
+## UI lane: Desktop games at 1280 by 720 keep their Deal button on screen
+
+- On a short desktop screen (1280 by 720), Lattice Walk and its boost, Baccarat, Pachinko, Wheel, Mines and others had their action button 1 to 33 px under the fold. The 44 px tap sizes for the header back link and the bet tools added that height. The header back link and the game links keep their 44 px tap area but take a negative vertical margin, so the page height does not change. The bet tools are 44 px from 600 px tall too, with the same margin, except on Roulette, where the margin overlapped Spin at 1024 by 600. Lattice Walk's board is narrower on a short desktop screen. Nothing changes on phones or taller screens.
+
+## UI lane: Sum to Ten and its boost fit on a 360 by 800 phone
+
+- Roll on Sum to Ten and Boost sat 10 px under the bottom of a 360 by 800 phone; the bet panel now sits closer to the dice. Nothing changes on larger phones.
+
+## UI lane: Lattice Walk and its boost fit on a 360 by 800 and a 412 by 915 phone
+
+- The board is narrower and a little tighter on these phones, so Deal ends on screen (it ended 113 px under the fold at 360 by 800, and 8 px under at 412 by 915 for the boost). The board's squares are display-only and are a little smaller. Nothing changes on larger phones.
+
+## UI lane: Baccarat and its boost have full-size bet tools on a 412 by 915 phone
+
+- The half, double and clear buttons and the Lobby link draw at 44 px on a 412 by 915 phone (they drew at 40 px). Nothing changes on other phones.
+
+## UI lane: Coin Pusher's clear button is full size on a 360 by 800 phone
+
+- The Clear button draws at 44 px on a 360 by 800 phone (it drew at 43 px). Nothing changes on larger phones.
+
+## UI lane: the risk buttons of Hailstone, Tree Height, Mirror Maze, Magic Square, Tide Pools and their boosts are full size on a 360 by 800 phone
+
+- The Calm and Wild buttons draw at 44 px on a 360 by 800 phone (they drew at 41 px). Nothing changes on larger phones.
+
+## UI lane: Mines and its boost have no overlapping buttons on a 360 by 800 phone
+
+- The mine-count buttons no longer sit on top of the bet buttons on a 360 by 800 phone: the board is drawn at 92% in that size. Nothing changes on larger phones.
+
+## UI lane: the bet tools and risk buttons of about thirty more games are full size on a 360 by 800 phone
+
+- The half, double and clear buttons and the Calm and Wild risk buttons draw at 44 px on a 360 by 800 phone, on the games that had them at 41 to 43 px. Nothing changes on larger phones.
+
+## UI lane: Pick Rank and its boost have full-size rank buttons on a 360 by 800 phone
+
+- The thirteen rank buttons and the bet tools draw at 44 px on a 360 by 800 phone (they drew at 41 px). Nothing changes on larger phones.
+
+## UI lane: the Bingo cells are full size on a 360 by 800 phone
+
+- The Bingo number cells draw at 44 px on a 360 by 800 phone (they drew at 43 px). Nothing changes on larger phones.
+
+## UI lane: Dice Climb, Switch Grid, Gear Train, Symmetry Grid and their boosts have full-size buttons on a 360 by 800 phone
+
+- The half, double and clear buttons, the risk buttons and the Dice Climb cash-out buttons draw at 44 px on a 360 by 800 phone (they drew at 41 to 43 px). Nothing changes on larger phones.
+
+## UI lane: Rope Slides and its boost fit on a 360 by 800 phone
+
+- Deal on Rope Slides sat 4 px under the bottom of a 360 by 800 phone. The same smaller gap above the bet panel as Bead String and Rope Knots brings it on screen. Nothing changes on larger phones.
+
+## UI lane: Cherry Scatter and its boost fit on a 360 by 800 phone
+
+- Spin on these games sat 24 px under the bottom of a 360 by 800 phone. Tighter reel, pays and panel margins bring it on screen. Nothing changes on larger phones.
+
+## UI lane: Bead String, Rope Knots and their boosts fit on a 360 by 800 phone
+
+- Deal on these games sat 2 to 3 px under the bottom of a 360 by 800 phone. A slightly smaller gap above the bet panel brings it on screen. Nothing changes on larger phones.
+
+## UI lane: Bell Bonus, Star Double, Wild Triple and their boosts fit on a 360 by 800 phone
+
+- The main action (Spin) of these games sat up to 21 px under the bottom of a 360 by 800 phone. Tighter reel, pays and panel margins in that size bring it on screen. Nothing changes on larger phones.
+
+## UI lane: the face-pick games fit on a 360 by 800 phone
+
+- Two, Three, Four and Five Faces, Face Pick, Double Pick, Triple Pick and their boosts: the main action (Roll) sat 3 px under the bottom of a 360 by 800 phone. Tighter margins above and below the face row and the die screen bring it on screen. Nothing changes on larger phones.
+
+## UI lane: the desktop bet tools and bet-line buttons are full size
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the half, double and clear buttons and the bet-line buttons are 44 by 44 px, up from 42 px. Nothing changes on phones.
+
+## UI lane: the desktop header back link and game links are 44 px tall
+
+- On a desktop screen (1024 px wide and 600 px tall or more), the Back link and the game's text links are 44 px tall, up from 24 and 26 px. Nothing changes on phones.
+
+## UI lane: the header back link and the game links are full-size on a 360 by 800 phone
+
+- On a 360 by 800 phone (portrait), the Back link and the game's text links draw at 44 px, up from 41 px. Across the 50-route set, the small targets at this size fall from 58 to 18. Nothing changes on larger phones.
+
+## UI lane: Ladder Climb and Stable Match and their boosts have full-size risk buttons on a 360 by 800 phone
+
+- The risk buttons draw at 44 px on a 360 by 800 phone (they drew at 41 px). Nothing changes on larger phones.
+
+## UI lane: Compass Pick and its boost have full-size direction and risk buttons on a 360 by 800 phone
+
+- The direction and risk buttons draw at 44 px on a 360 by 800 phone (they drew at 41 px). Nothing changes on larger phones.
+
+## UI lane: Cluster Pop and its boost fit on a 360 by 800 phone
+
+- The Deal button of Cluster Pop and Cluster Pop Boost sat 11 px under the bottom of a 360 by 800 phone. A tighter board and colour gap bring it on screen. Nothing changes on the larger phones.
+
+## UI lane: Lucky Five and its boost have full-size chips on a short landscape phone
+
+- Lucky Five and Lucky Five Boost keep full-size chips and bet buttons when the phone is held sideways and under 330 px tall, with the bet tools wrapping onto a second row where needed.
+
+## UI lane: 15 more card, dice and puzzle games have fuller chips and buttons on a short landscape phone
+
+- Latin Check, Round Robin, Codebreaker, Magic Square, Subset Sum, Pair Parity, Twin or Suit, Triple Heads, Majority Coins, Double Heads, Mixed Coins, Double Ace, Quad Heads, Flush Three and Both Black, with their boosts, now keep full-size chips and bet buttons when the phone is held sideways and under 330 px tall. Their bet tools wrap onto a second row where needed.
 
 ## UI lane: 25 more card, dice and puzzle games have fuller chips and buttons on a short landscape phone
 
@@ -1834,6 +2188,27 @@ On a 390 by 844 phone, the daily chest card on the progress page is a little tig
 - A twentieth set, **Archivale**: 45 creatures of a moonlit library (ARV-001 to ARV-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of an ink-blue hall with a tall arched window and a full moon, far shelves of books in the dark, bookcases at both edges with colored spines and pale-gold bands, a burgundy carpet with gold diamonds running to the window, moonbeams, brass lamps with green shades, loose pages drifting, open books floating and a rolling ladder on the rarer cards. Each rarity wears the set's own feather quills: on the Uncommon to Epic heads, in a fan behind the Legend, and as a dark band of five quills on the Mythic. Three foil packs in library green, burgundy and ink blue (Sprout a violet Common, Ember the blue Quillmane Lion, Prism the gold Archive Queen), four card backs with a ring of ten quills, a quill glitter for the Epic and Legend holo, and a fall of little gold quills when a rare card turns over. With twenty sets the rack still shows nine and an All chip. Play money only; the return is still 102%.
 - Pack Rip: every pack's foil crimp now carries a row of small stamps of its set's own shape (stars on Glowfen and Starfall, snowflakes on Frostveil, cogs on Gearwick, leaves on Gloomwood, quills on Archivale and so on), top and bottom, so the sixty packs no longer share one plain rib. The label stays the star at the rack's size. Play money only; the return is still 102%.
 - Pack Rip: the Prism packs of Gearwick, Rainshrine and Archivale now show the set's Hart (a cyan, a green and a green droplet with a crown) instead of a yellow Queen, so the row of twenty Prism packs no longer has five yellow Queens. Play money only; the return is still 102%.
+- A twenty-first set, **Rootholm**: 45 creatures of an underground burrow (RTH-001 to RTH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of earthy brown walls with a round sunlit window, roots, jars, lanterns, mushrooms and a stepping-stone path that fill in as the rarity rises, with acorn crowns, manes, trims and marks, a card back ringed with acorns, three packs (green Sprout, rust Ember, violet Prism), an acorn-shaped foil glitter and acorn sparks in the rip. The set rack now holds twenty-one sets, so it shows nine and an All chip that opens the picker sheet.
+- Pack Rip: the small rack-chip pictures of all sixty packs were redrawn from the current pack art (they still showed the packs before the stamped crimp and the Hart mascots), and a new check, `tools/playtest/packrip-names.cjs`, confirms that every card name fits its name bar beside the ornaments.
+- Pack Rip: three packs show a new mascot so the rows repeat less: the Glowfen Ember pack a cyan whale (it blended with the orange rays), the Starfall Ember pack a yellow horned ram, and the Rootholm Sprout pack a blue droplet; their lobby banners and small rack chips follow.
+- Pack Rip: the Sandmere Sprout pack shows a green crested blob instead of a violet cat, and the lobby banners of Gearwick, Rainshrine and Archivale now show the same Prism creature (the Hart) as their packs.
+- A twenty-second set, **Playmoor**: 45 creatures of a sunny toy room (PLM-001 to PLM-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a striped wall, an arched window with red curtains, a honey-wood floor and a round play rug, where blocks, a toy shelf and balloons fill in as the rarity rises and a rainbow arches over the window from Epic, with toy-block crowns, manes, trims and marks, a card back ringed with colored blocks, three packs (blue Sprout, red Ember, violet Prism), block-shaped foil glitter and little blocks tumbling in the rip. The set rack now holds twenty-two sets; the sheet that the All chip opens shows all of them.
+- A twenty-third set, **Honeyglen**: 45 creatures of a honeybee meadow (HNG-001 to HNG-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of lavender rows running to the horizon under a summer sky, where sunflowers, a beehive and a straw skep, honeycomb clusters and flying bees fill in as the rarity rises, with honeycomb crowns, manes, trims and marks, a card back ringed with honeycomb cells, three packs (green Sprout, honey Ember, lavender Prism), hexagon foil glitter and little honeycomb cells drifting down in the rip. The set rack now holds twenty-three sets; the sheet that the All chip opens shows all of them.
+- Pack Rip packs, a review of all 69: the Starfall, Glasshouse and Rainshrine packs now show mascots that stand out from their labels (a magenta Dusklet, a blue Lunar Leviathan and the gold Star Regent on Starfall's three packs; a violet Trowelkit and an orange Sunhouse Phoenix on Glasshouse's Sprout and Ember packs; the gold Shrine Queen on Rainshrine's Prism pack), with the three banners and the rack chips redrawn to match.
+- Pack Rip: the Cloudreach and Glasshouse Ember packs show their Phoenix a quarter bigger, so the mascot fills the label at lobby and rack sizes.
+- Pack Rip: the Tidepool Sprout pack now shows a wide magenta shell creature and the Gloomwood Sprout pack a blue crested one, so fewer Sprout packs share the same cat-eared blob; both banners match.
+- Pack Rip: the Hollowmoon Ember pack now shows a winged red-orange Ghostfire Phoenix and the Cindervale Ember pack a violet Ashen Phoenix, instead of two more orange crested Lions; both banners match.
+- A twenty-fourth set, **Sailhaven**: 45 creatures of a fishing harbor on a bright morning (SLH-001 to SLH-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a peach-and-blue sky with a low sun, a teal sea with sun glints, a headland village of little pastel houses and a wooden quay, where sailboats, bollards, buoys, gulls, barrels, a drying net and a quay lamp fill in as the rarity rises, with sail crowns, manes, trims and marks, a card back ringed with little sailboats, three packs (teal Sprout, coral Ember, periwinkle Prism), sailboat-shaped foil glitter and little sailboats drifting down in the rip. The set rack now holds twenty-four sets; the sheet that the All chip opens shows all of them.
+- A twenty-fifth set, **Millstead**: 45 creatures of a spring Dutch village (MLS-001 to MLS-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a clear blue sky with puffy clouds, a brick windmill with lattice sails, brick stepped-gable houses, tulip rows in red, yellow, pink and white that fan toward the viewer and a canal and brick lane, where a second windmill, tulip buckets, ducks, hot-air balloons and a rainbow fill in as the rarity rises, with tulip crowns, manes, trims and marks, a card back ringed with ten tulips, three packs (Delft-blue Sprout, tulip-red Ember, magenta Prism), tulip-shaped foil glitter and little tulips drifting down in the rip. The set rack now holds twenty-five sets; the sheet that the All chip opens shows all of them.
+- A twenty-sixth set, **Palmshore**: 45 creatures of a sunny tropical lagoon beach (PLS-001 to PLS-045; 15 Common, 12 Uncommon, 8 Rare, 5 Epic, 3 Legend, 2 Mythic) on backdrops of a warm blue sky with a big sun, a green island with a little volcano, a turquoise sea with a foam line, pale sand and two leaning palms, where a striped umbrella, surfboards, shells, gulls, a starfish, a crab, lit tiki torches and a rose-and-gold dusk fill in as the rarity rises, with scallop-shell crowns, manes, trims and marks, a card back ringed with ten shells, three packs (turquoise Sprout with a violet winged Breezit, coral Ember with a Sunset Phoenix, hibiscus-pink Prism with the yellow Queen), shell-shaped foil glitter and little shells drifting down in the rip. The set rack now holds twenty-six sets; the sheet that the All chip opens shows all of them.
+- Pack Rip: Millstead's Sprout pack shows a big, wide green Stalklet instead of the small winged Rushlet, and its two Mythic cards wear a clearer tulip crown (the stripes are a paler tint of each tulip, and the gold halo ring now stands wide behind the crown instead of cutting across it).
+- Pack Rip: Hollowmoon's Sprout pack shows a teal horned Mistlet instead of the wide blob it shared with Cindervale's Sprout pack.
+- Pack Rip: four more Sprout packs have a new mascot so no two sets share the same creature: Archivale shows a green winged Marginet, Gemhollow a tall yellow Citrinit, Dawnpetal a blue Cloudkit with a pink-tipped tail and Rainshrine a red winged Umbrellet; their banners and rack chips match.
+- Pack Rip: the Papermere and Playmoor packs (all six) show the set's little folded-diamond or toy-block stamps along the foil crimp in a deep color, so they read on the pale seals where they had nearly disappeared.
+- Pack Rip: Sailhaven's three Legend cards and two Mythic cards, and its Ember and Prism packs, now carry big readable sails (a cream, coral and yellow row behind the Legends' heads; a coral sail between two cream ones on the Mythics' crowns) instead of spiky fans.
+- Pack Rip: the Hollowmoon and Cindervale Ember packs show their Phoenix a little bigger, to fill the label like the other two Phoenix packs.
+- Pack Rip: seven pack pictures have a new mascot so that each set's three packs stand apart: the Tidepool Sprout (orange cat) and Ember (blue whale) packs, the Frostveil Sprout (orange), the Cindervale Sprout (teal), the Dawnpetal Sprout (cyan), the Gearwick Ember (a red-orange drake) and the Cloudreach Ember (a gold phoenix); the rack chips and the set banners follow.
+- Pack Rip: the Fairgleam Prism pack shows the blue Carousel Hart instead of the red Queen, so the set's three packs are red, yellow and blue.
 - Pack Rip: the Ember pack's picture is bigger and bolder in nine sets. Ten sets showed a small winged bird or drake on a wide label; nine of them now show a Lion or a horned Drake whose body fills the label window (Glasshouse, Fairgleam, Gloomwood, Dawnpetal, Gemhollow, Sandmere, Hollowmoon, Papermere, Neonvale; Gearwick keeps its cyan bird against its warm label). Three packs that repeated a color in their set changed picture too: Hollowmoon's Sprout is a cyan Wispkin, Papermere's Sprout a blue Origlet and Neonvale's Prism the cyan Skyline Hart. The three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Sprout pack's picture is bigger and bolder in eight sets. Cloudreach, Gearwick, Sandmere, Gloomwood, Dawnpetal, Sweetmoor, Gemhollow and Neonvale showed a small winged creature on the label; each now shows a big round or wide creature with ears or a tail, in a color that stands off its pack (Pillowpip, Whirligig, Duskit, Sporepup, Pollenpup, Caramelit, Lumit and Bytelet), and the three-creature banners follow. Play money only; the return is still 102%.
 - Pack Rip: the Prism pack's picture is 15 percent bigger in all nineteen sets. The Mythic on the Prism label (a round, haloed creature with a crown) was about two thirds the size of the Ember pack's Legend, so the Prism row read smaller than the other two at the size the rack and the lobby tile draw. The creature now fills more of the label window, with its crown and halo still clear of the set name, and the ribbon text always sits on top of the creature's floor ring (Cloudreach's "PRISM PACK" was crossed by the ring until this). Play money only; the return is still 102%.

@@ -1,0 +1,31 @@
+/* Four Doors (games lane): four tall doors in a row, each a tap target. A door shows its number and a small state word: closed, your pick, empty (opened by the host), you stayed or switched (your final door)
+   and prize. Stay and Switch are two big buttons under the message. */
+.fourdoors { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.fourdoors .game-head { width: 100%; }
+.fdr-board { width: 100%; max-width: 360px; padding: 14px 10px 12px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.fdr-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.fdr-door { min-height: 120px; aspect-ratio: 1 / 1.45; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 12px 12px 4px 4px; border: 2px solid #1b1230; background: linear-gradient(#7a4a2a, #4a2a16); color: #fffdf6; font-family: inherit; cursor: pointer; }
+.fdr-door b { font-family: var(--display); font-size: 30px; line-height: 1; }
+.fdr-door small { font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
+/* Set 1628: at 380 px wide and less the door's 1 to 1.45 aspect ratio made each door 83 px wide in a 70 px column, so neighbours overlapped by 4 px. Narrow screens size each door to its column; the 120 px height is kept. */
+@media (max-width: 380px) { .fdr-door { width: 100%; aspect-ratio: auto; } }
+.fdr-door:disabled { cursor: default; opacity: 1; }
+.fdr-door.picked { border-color: #7fd0c4; box-shadow: 0 0 12px rgba(127, 208, 196, 0.6); }
+.fdr-door.opened { background: linear-gradient(#2a2330, #15111a); color: #b9b2c9; }
+.fdr-door.final { border-color: #f2c75c; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
+.fdr-door.prize { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+.fdr-choices { display: flex; gap: 10px; justify-content: center; width: 100%; }
+.fdr-choice { min-height: 48px; min-width: 120px; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .fourdoors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .fourdoors .game-head { grid-column: 1 / -1; }
+  .fourdoors .fdr-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .fourdoors .fdr-door { min-height: 90px; }
+  .fourdoors .dice-message, .fourdoors .bj-panel, .fourdoors .hint, .fourdoors .fdr-choices { grid-column: 2; width: 100%; margin: 0; }
+  .fourdoors .hint { display: none; }
+  .fourdoors .bj-panel { gap: 6px; }
+  .fourdoors .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
+  .fourdoors .fdr-choice { min-height: 44px; }
+  .fourdoors .chips .chip { width: 40px; height: 40px; font-size: 12px; }
+  .fourdoors .bet-line { gap: 6px; row-gap: 4px; }
+}

@@ -1,7 +1,7 @@
 # Lobby covers for the dice games (art lane, 2026-12-14): the rendered dice of tools/assets/casino-die.py on a sunburst and a felt dish, one palette per game.
 # Composed with PIL from the resting-dice sprite sheets (assets/dice/casino-<color>-rest.webp: six faces across, three rotations down, 192 px cells with
 # the shadow baked in), at 680 by 416 and shrunk to 340 by 208. Writes assets/dice/cover-<id>.webp (a few KB each).
-#   python3 -I tools/assets/dice-covers.py [--only craps,sicbo] [--sheet OUT.png]
+#   python3 -I tools/assets/dice-covers.py [--only craps,sicbo] [--sheet OUT.png] [--master DIR]   (--master writes the 680 by 416 pictures to DIR)
 import math
 import os
 import sys
@@ -212,8 +212,28 @@ def build(key):
             d.ellipse((x - 5, H * 0.9 - 5, x + 5, H * 0.9 + 5), fill=(255, 240, 150, 200))
     for color, face, row, fx, fy, size, tilt in sorted(dice, key=lambda t: t[4]):
         put_die(im, color, face, row, W * fx, H * (fy + SEAT - 0.02 * (len(dice) <= 3)), size * (1.2 if len(dice) <= 3 else 1.0), tilt)
-    return im.convert('RGB').resize((340, 208), Image.LANCZOS)
+    full = im.convert('RGB')
+    if MASTER_DIR:   # --master DIR: the 680 by 416 composition, before the shrink, for the render check (not shipped)
+        full.save(os.path.join(MASTER_DIR, f'master-{key}.png'))
+    return full.resize((510, 312), Image.LANCZOS)
 
+
+def save_cover(im, dst):
+    """Writes a cover as WebP. With cwebp installed, the sharp-YUV encode at q92 (the chroma filter keeps the dice's edges: 43.0 dB at 276 by 168 device px in 20 KB, against 35.9 dB for PIL's q84 in 14 KB, queue 210 (1)); without it, PIL's q84."""
+    import shutil
+    import subprocess
+    import tempfile
+    cw = shutil.which('cwebp')
+    if cw:
+        with tempfile.TemporaryDirectory() as d:
+            png = os.path.join(d, 'cover.png')
+            im.save(png, 'PNG')
+            subprocess.run([cw, '-q', '92', '-sharp_yuv', '-m', '6', '-quiet', png, '-o', dst], check=True)
+    else:
+        im.save(dst, 'WEBP', quality=84, method=6)
+
+
+MASTER_DIR = None
 
 if __name__ == '__main__':
     only = []
@@ -221,6 +241,9 @@ if __name__ == '__main__':
     argv = sys.argv[1:]
     if '--only' in argv:
         only = argv[argv.index('--only') + 1].split(',')
+    if '--master' in argv:
+        MASTER_DIR = argv[argv.index('--master') + 1]
+        os.makedirs(MASTER_DIR, exist_ok=True)
     if '--sheet' in argv:
         sheet = argv[argv.index('--sheet') + 1]
     keys = only or list(GAMES)
@@ -229,7 +252,7 @@ if __name__ == '__main__':
     for k in keys:
         im = build(k)
         dst = os.path.join(DICE, f'cover-{k}.webp')
-        im.save(dst, 'WEBP', quality=84, method=6)
+        save_cover(im, dst)
         n = os.path.getsize(dst)
         total += n
         out.append(im)

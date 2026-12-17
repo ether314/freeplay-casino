@@ -26,6 +26,12 @@
          (glass (and (> (length job) 10) (equal? (list-ref job 10) "glass")))
          (shrine (and (> (length job) 10) (equal? (list-ref job 10) "shrine")))
          (library (and (> (length job) 10) (equal? (list-ref job 10) "library")))
+         (burrow (and (> (length job) 10) (equal? (list-ref job 10) "burrow")))
+         (playroom (and (> (length job) 10) (equal? (list-ref job 10) "playroom")))
+         (apiary (and (> (length job) 10) (equal? (list-ref job 10) "apiary")))
+         (harbor (and (> (length job) 10) (equal? (list-ref job 10) "harbor")))
+         (mill (and (> (length job) 10) (equal? (list-ref job 10) "mill")))
+         (shore (and (> (length job) 10) (equal? (list-ref job 10) "shore")))
          (stamp (if (> (length job) 12) (list-ref job 12) ""))
          (W 1024) (H 1600) (r (rng-make seed))
          (image (car (gimp-image-new W H RGB)))
@@ -59,7 +65,7 @@
       (plug-in-gauss RUN-NONINTERACTIVE image ho 3 3 0))
     ; rays behind the mascot
     ; pack rounds, round 14: the 18 equal wedges read as flat beige bands across the whole label; they now alternate wide and narrow and fade out with the distance from the mascot (a radial layer mask), a sunburst that glows from the middle
-    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper fair glass shrine library) 26 42))))
+    (let ((ray (new-layer image "rays" W H LAYER-MODE-SCREEN (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper fair glass shrine library burrow playroom apiary harbor mill shore) 26 42))))
       (let loop ((k 0))
         (if (< k 18)
             (let* ((a (* k (/ 6.2832 18))) (a2 (+ a (if (even? k) 0.15 0.06))) (R 1400))
@@ -204,6 +210,18 @@
     (if shrine (shrine-land image W H 3 r light glow 0.19))
     ; Archivale: the card backdrop's moonlit library (arched window, shelves, lamps, a burgundy carpet, floating books), at the Epic level
     (if library (library-land image W H 3 r light glow 0.19))
+    ; Rootholm: the card backdrop's cozy burrow (a round window on a sunlit hill, roots, jars, lanterns, mushrooms, a worn path), at the Epic level
+    (if burrow (burrow-land image W H 3 r light glow 0.19))
+    ; Playmoor: the card backdrop's sunny toy room (an arched window with red curtains, a striped wall, a play rug, blocks, balloons, a rainbow), at the Epic level
+    (if playroom (playroom-land image W H 3 r light glow 0.19))
+    ; Honeyglen: the card backdrop's meadow (lavender rows, sunflowers, a hive, honeycomb, bees), at the Epic level
+    (if apiary (apiary-land image W H 3 r light glow 0.19))
+    ; Sailhaven: the card backdrop's morning harbor (a low sun, a teal sea, a headland village, sailboats, a wooden quay), at the Epic level
+    (if harbor (harbor-land image W H 3 r light glow 0.19))
+    ; Millstead: the card backdrop's spring village (a windmill, brick gables, tulip rows, a canal, a brick lane), at the Epic level
+    (if mill (mill-land image W H 3 r light glow 0.19))
+    ; Palmshore: the card backdrop's lagoon beach (palms, a turquoise sea, pale sand, an umbrella and shells), at the Epic level
+    (if shore (shore-land image W H 3 r light glow 0.19))
     ; the mascot, with a halo of its own light
     (let* ((m (car (gimp-file-load-layer RUN-NONINTERACTIVE image mascot))))
       (gimp-image-insert-layer image m 0 -1)
@@ -214,7 +232,7 @@
       (let ((halo (car (gimp-layer-copy m FALSE))))
         (gimp-image-insert-layer image halo 0 -1)
         (gimp-context-set-foreground glow)
-        (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper fair glass shrine library)
+        (if (or night frost deep cinder sky gear dune wood bloom sweet cave storm moon neon paper fair glass shrine library burrow playroom apiary harbor mill shore)
             ; blur the silhouette, keep its alpha as a mask, then fill: the glow stays around the mascot instead of flooding the night sky
             (begin
               (plug-in-gauss RUN-NONINTERACTIVE image halo 60 60 0)
@@ -269,11 +287,14 @@
         (let ((st (new-layer image "stamps" W H LAYER-MODE-NORMAL 78)))
           (let loop ((k 0))
             (if (< k 16)
-                (let* ((x (+ 32 (* k 64))) (t (if (even? k) -0.35 0.35)))
-                  (glitter-flavor image st stamp (+ x 2.5) 98 26 t (scale-color dark 0.3))
-                  (glitter-flavor image st stamp (+ x 2.5) 1513 26 t (scale-color dark 0.3))
-                  (glitter-flavor image st stamp x 95 26 t (scale-color light 1.0))
-                  (glitter-flavor image st stamp x 1510 26 t (scale-color light 1.0))
+                (let* ((x (+ 32 (* k 64))) (t (if (even? k) -0.35 0.35))
+                       ; round 82: the pale seals of Papermere and Playmoor (a cream paper and a pale toy-room blue) lost a pale stamp, so there the face is the deep tone and the shadow the pale one
+                       (face (if (or paper playroom) (scale-color dark 1.0) (scale-color light 1.0)))
+                       (shade (if (or paper playroom) (scale-color light 1.0) (scale-color dark 0.3))))
+                  (glitter-flavor image st stamp (+ x 2.5) 98 26 t shade)
+                  (glitter-flavor image st stamp (+ x 2.5) 1513 26 t shade)
+                  (glitter-flavor image st stamp x 95 26 t face)
+                  (glitter-flavor image st stamp x 1510 26 t face)
                   (loop (+ k 1)))))))
     ; pack rounds, round 9: the tear line the game cuts along (13.4% of the height, y 214) is marked as a pack's perforation: a row of short dashes and a notch at each edge
     (let ((pf (new-layer image "perforation" W H LAYER-MODE-NORMAL 88)))

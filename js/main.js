@@ -281,6 +281,52 @@ const GAMES = [
   { id: 'luckypairsboost', name: 'Lucky Seven Pairs Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three pairs of dice, 7 or 11 pays · three lucky pairs pays 33.57× · 102% return', mod: lazy('./games/luckypairs-boost.js'), art: gameArt.artLuckyPairs },
   { id: 'diceorder', name: 'Dice Order', cat: 'table', badge: 'NEW', blurb: 'Three dice in order, and three alike, a straight or a climb pays · three alike pays 10× · 96% return', mod: lazy('./games/diceorder.js'), art: gameArt.artDiceOrder },
   { id: 'diceorderboost', name: 'Dice Order Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three dice, patterns pay · a straight pays 1.74× · 102% return', mod: lazy('./games/diceorder-boost.js'), art: gameArt.artDiceOrder },
+  { id: 'latticewalk', name: 'Lattice Walk', cat: 'table', badge: 'NEW', blurb: 'A walker crosses a grid on coin flips, and the exit cell pays · straight along an edge pays 5.11× · 96% return', mod: lazy('./games/latticewalk.js'), art: gameArt.artLatticeWalk },
+  { id: 'latticewalkboost', name: 'Lattice Walk Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a coin-flip walk across a grid, exits pay · along an edge pays 5.12× · 102% return', mod: lazy('./games/latticewalk-boost.js'), art: gameArt.artLatticeWalk },
+  { id: 'urndraw', name: 'Urn Draw', cat: 'table', badge: 'NEW', blurb: 'Three balls drawn from an urn of red, blue and one gold · two blue and the gold pays 6.6× · 96% return', mod: lazy('./games/urndraw.js'), art: gameArt.artUrnDraw },
+  { id: 'urndrawboost', name: 'Urn Draw Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three balls from an urn, colors pay · two blue and the gold pays 7.4× · 102% return', mod: lazy('./games/urndraw-boost.js'), art: gameArt.artUrnDraw },
+  { id: 'ropeslides', name: 'Ropes and Slides', cat: 'table', badge: 'NEW', blurb: 'Two dice move a token along a track with ropes and slides · the end square pays 1.54× · 96% return', mod: lazy('./games/ropeslides.js'), art: gameArt.artRopeSlides },
+  { id: 'ropeslidesboost', name: 'Ropes and Slides Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · two dice, ropes and slides · the end square pays 1.78× · 102% return', mod: lazy('./games/ropeslides-boost.js'), art: gameArt.artRopeSlides },
+  { id: 'threedoors', name: 'Three Doors', cat: 'table', badge: 'NEW', blurb: 'Pick a door, the host opens an empty one, then stay or switch · stay pays 2.88×, switch 1.44× · 96% return either way', mod: lazy('./games/threedoors.js'), art: gameArt.artThreeDoors },
+  { id: 'threedoorsboost', name: 'Three Doors Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · pick a door, stay or switch · stay pays 3.06×, switch 1.53× · 102% return either way', mod: lazy('./games/threedoors-boost.js'), art: gameArt.artThreeDoors },
+  { id: 'tilematch', name: 'Tile Match', cat: 'table', badge: 'NEW', blurb: 'Four tiles drawn from eight, and color pairs and the shape split pay · four colors of one shape pays 6.3× · 96% return', mod: lazy('./games/tilematch.js'), art: gameArt.artTileMatch },
+  { id: 'tilematchboost', name: 'Tile Match Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four tiles from eight, pairs and shapes pay · four colors of one shape pays 8.4× · 102% return', mod: lazy('./games/tilematch-boost.js'), art: gameArt.artTileMatch },
+  { id: 'fourdoors', name: 'Four Doors', cat: 'table', badge: 'NEW', blurb: 'Pick a door, the host opens two empty ones, then stay or switch · stay pays 3.84×, switch 1.28× · 96% return either way', mod: lazy('./games/fourdoors.js'), art: gameArt.artFourDoors },
+  { id: 'fourdoorsboost', name: 'Four Doors Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · four doors, stay or switch · stay pays 4.08×, switch 1.36× · 102% return either way', mod: lazy('./games/fourdoors-boost.js'), art: gameArt.artFourDoors },
+  { id: 'treasuredig', name: 'Treasure Dig', cat: 'table', badge: 'NEW', blurb: 'Dig a square of a 3 by 3 field: a hit, near or far pays · corners pay 4.64× for a hit · 96% return on every square', mod: lazy('./games/treasuredig.js'), art: gameArt.artTreasureDig },
+  { id: 'treasuredigboost', name: 'Treasure Dig Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · dig any square · corners pay 5.18× for a hit · 102% return on every square', mod: lazy('./games/treasuredig-boost.js'), art: gameArt.artTreasureDig },
+  { id: 'hotcold', name: 'Hot and Cold', cat: 'table', badge: 'NEW', blurb: 'Pick a number from 1 to 9, exact, hot or cold pays · an exact edge pick pays 6.14× · 96% return on every number', mod: lazy('./games/hotcold.js'), art: gameArt.artHotCold },
+  { id: 'hotcoldboost', name: 'Hot and Cold Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · pick a number from 1 to 9 · an exact edge pick pays 6.68× · 102% return on every number', mod: lazy('./games/hotcold-boost.js'), art: gameArt.artHotCold },
+  { id: 'balloonpump', name: 'Balloon Pump', cat: 'table', badge: 'NEW', blurb: 'Choose how many pumps to go for before the balloon pops · 22 pumps pays 11.52× · 96% return on every target', mod: lazy('./games/balloonpump.js'), art: gameArt.artBalloonPump },
+  { id: 'balloonpumpboost', name: 'Balloon Pump Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose how many pumps to go for · 22 pumps pays 12.24× · 102% return on every target', mod: lazy('./games/balloonpump-boost.js'), art: gameArt.artBalloonPump },
+  { id: 'pairflip', name: 'Pair Flip', cat: 'table', badge: 'NEW', blurb: 'Twelve tiles hide six pairs: choose to flip 2, 3 or 4 · flip 2 and match pays 10.56× · 96% return in every mode', mod: lazy('./games/pairflip.js'), art: gameArt.artPairFlip },
+  { id: 'pairflipboost', name: 'Pair Flip Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · flip 2, 3 or 4 tiles to find pairs · flip 2 and match pays 11.22× · 102% return in every mode', mod: lazy('./games/pairflip-boost.js'), art: gameArt.artPairFlip },
+  { id: 'dialwindow', name: 'Dial Window', cat: 'table', badge: 'NEW', blurb: 'Choose a window on a twelve-sector dial and where it starts · one sector pays 11.52× · 96% return for every width', mod: lazy('./games/dialwindow.js'), art: gameArt.artDialWindow },
+  { id: 'dialwindowboost', name: 'Dial Window Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose a window on a twelve-sector dial · one sector pays 12.24× · 102% return for every width', mod: lazy('./games/dialwindow-boost.js'), art: gameArt.artDialWindow },
+  { id: 'bucketpick', name: 'Bucket Pick', cat: 'table', badge: 'NEW', blurb: 'Choose the bucket a ball will fall into through four rows of pegs · an end bucket pays 15.36× · 96% return for every bucket', mod: lazy('./games/bucketpick.js'), art: gameArt.artBucketPick },
+  { id: 'bucketpickboost', name: 'Bucket Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose the bucket a ball falls into · an end bucket pays 16.32× · 102% return for every bucket', mod: lazy('./games/bucketpick-boost.js'), art: gameArt.artBucketPick },
+  { id: 'bracketpick', name: 'Bracket Pick', cat: 'table', badge: 'NEW', blurb: 'Choose the champion of a four-player knockout bracket · the long shot pays 5.76× · 96% return for every player', mod: lazy('./games/bracketpick.js'), art: gameArt.artBracketPick },
+  { id: 'bracketpickboost', name: 'Bracket Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose the champion of a four-player knockout · the long shot pays 6.12× · 102% return for every player', mod: lazy('./games/bracketpick-boost.js'), art: gameArt.artBracketPick },
+  { id: 'trackpick', name: 'Track Pick', cat: 'table', badge: 'NEW', blurb: 'Choose the winner of a three-runner race, each on its own wheel · the long shot pays 12.80× · a photo finish pays nobody · 96% return for every runner', mod: lazy('./games/trackpick.js'), art: gameArt.artTrackPick },
+  { id: 'trackpickboost', name: 'Track Pick Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose the winner of a three-runner race · the long shot pays 13.60× · 102% return for every runner', mod: lazy('./games/trackpick-boost.js'), art: gameArt.artTrackPick },
+  { id: 'hintshop', name: 'Hint Shop', cat: 'table', badge: 'NEW', blurb: 'Buy a hint about a hidden die, then guess it · no hint pays 5.76× · a pair of faces 1.92× · 96% return however you play', mod: lazy('./games/hintshop.js'), art: gameArt.artHintShop },
+  { id: 'hintshopboost', name: 'Hint Shop Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · buy a hint about a hidden die, then guess it · no hint pays 6.12× · 102% return however you play', mod: lazy('./games/hintshop-boost.js'), art: gameArt.artHintShop },
+  { id: 'nextcard', name: 'Next Card', cat: 'table', badge: 'NEW', blurb: 'A card is turned over: call the next one higher, lower or the same · a sharp call pays 3.84× · 96% return for every call', mod: lazy('./games/nextcard.js'), art: gameArt.artNextCard },
+  { id: 'nextcardboost', name: 'Next Card Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · call the next card higher, lower or the same · a sharp call pays 4.08× · 102% return for every call', mod: lazy('./games/nextcard-boost.js'), art: gameArt.artNextCard },
+  { id: 'presswin', name: 'Press Your Win', cat: 'table', badge: 'NEW', blurb: 'Flip a coin: heads wins 1.92×, then take it or press it with a coin (3.84×) or a die (11.52×) · 96% return for every choice', mod: lazy('./games/presswin.js'), art: gameArt.artPressWin },
+  { id: 'presswinboost', name: 'Press Your Win Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · flip a coin, then take or press your win · up to 12.24× · 102% return for every choice', mod: lazy('./games/presswin-boost.js'), art: gameArt.artPressWin },
+  { id: 'twinwheels', name: 'Twin Wheels', cat: 'table', badge: 'NEW', blurb: 'Two wheels, three and four sectors: choose one of six bets on how they land · the corner pays 11.52× · 96% return for every bet', mod: lazy('./games/twinwheels.js'), art: gameArt.artTwinWheels },
+  { id: 'twinwheelsboost', name: 'Twin Wheels Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · two wheels, six bets on how they land · the corner pays 12.24× · 102% return for every bet', mod: lazy('./games/twinwheels-boost.js'), art: gameArt.artTwinWheels },
+  { id: 'scratchsix', name: 'Scratch Six', cat: 'table', badge: 'NEW', blurb: 'Scratch six cells, each a star, moon or sun · four alike pays 2.50×, six alike 23.28× · Calm or Wild · 96% return', mod: lazy('./games/scratchsix.js'), art: gameArt.artScratchSix },
+  { id: 'scratchsixboost', name: 'Scratch Six Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · scratch six cells · four alike pays 2.70×, six alike 25.86× · Calm or Wild · 102% return', mod: lazy('./games/scratchsix-boost.js'), art: gameArt.artScratchSix },
+  { id: 'combolock', name: 'Combo Lock', cat: 'table', badge: 'NEW', blurb: 'Set three dials, then the lock opens: each matching dial counts · all three pay 36× · Calm or Wild · 96% return whatever you guess', mod: lazy('./games/combolock.js'), art: gameArt.artComboLock },
+  { id: 'combolockboost', name: 'Combo Lock Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · set three dials · all three pay 43.50× · Calm or Wild · 102% return whatever you guess', mod: lazy('./games/combolock-boost.js'), art: gameArt.artComboLock },
+  { id: 'dartaim', name: 'Dart Aim', cat: 'table', badge: 'NEW', blurb: 'Choose where to aim a dart at a three-ring board: center, middle or edge · an edge bull pays 3.84× · 96% return for every aim', mod: lazy('./games/dartaim.js'), art: gameArt.artDartAim },
+  { id: 'dartaimboost', name: 'Dart Aim Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · aim a dart at a three-ring board · an edge bull pays 4.08× · 102% return for every aim', mod: lazy('./games/dartaim-boost.js'), art: gameArt.artDartAim },
+  { id: 'frogpond', name: 'Frog Pond', cat: 'table', badge: 'NEW', blurb: 'A frog makes four hops of one or two pads: choose a pad it will land on · pad 8 pays 15.36× · 96% return for every pad', mod: lazy('./games/frogpond.js'), art: gameArt.artFrogPond },
+  { id: 'frogpondboost', name: 'Frog Pond Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose a pad a hopping frog will land on · pad 8 pays 16.32× · 102% return for every pad', mod: lazy('./games/frogpond-boost.js'), art: gameArt.artFrogPond },
+  { id: 'sealedbid', name: 'Sealed Bid', cat: 'table', badge: 'NEW', blurb: 'The house seals a rank: bid 2, 3 or 5, higher wins and a tie returns your stake · a bid of 2 pays 4.76× · 96% return for every bid', mod: lazy('./games/sealedbid.js'), art: gameArt.artSealedBid },
+  { id: 'sealedbidboost', name: 'Sealed Bid Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · bid against a sealed house rank · a tie returns your stake · a bid of 2 pays 5.12× · 102% return for every bid', mod: lazy('./games/sealedbid-boost.js'), art: gameArt.artSealedBid },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -803,6 +849,52 @@ TRACK_FOR.luckypairs = 'lounge';
 TRACK_FOR.luckypairsboost = 'lounge';
 TRACK_FOR.diceorder = 'lounge';
 TRACK_FOR.diceorderboost = 'lounge';
+TRACK_FOR.latticewalk = 'lounge';
+TRACK_FOR.latticewalkboost = 'lounge';
+TRACK_FOR.urndraw = 'lounge';
+TRACK_FOR.urndrawboost = 'lounge';
+TRACK_FOR.ropeslides = 'lounge';
+TRACK_FOR.ropeslidesboost = 'lounge';
+TRACK_FOR.threedoors = 'lounge';
+TRACK_FOR.threedoorsboost = 'lounge';
+TRACK_FOR.tilematch = 'lounge';
+TRACK_FOR.tilematchboost = 'lounge';
+TRACK_FOR.fourdoors = 'lounge';
+TRACK_FOR.fourdoorsboost = 'lounge';
+TRACK_FOR.treasuredig = 'lounge';
+TRACK_FOR.treasuredigboost = 'lounge';
+TRACK_FOR.hotcold = 'lounge';
+TRACK_FOR.hotcoldboost = 'lounge';
+TRACK_FOR.balloonpump = 'lounge';
+TRACK_FOR.balloonpumpboost = 'lounge';
+TRACK_FOR.pairflip = 'lounge';
+TRACK_FOR.pairflipboost = 'lounge';
+TRACK_FOR.dialwindow = 'lounge';
+TRACK_FOR.dialwindowboost = 'lounge';
+TRACK_FOR.bucketpick = 'lounge';
+TRACK_FOR.bucketpickboost = 'lounge';
+TRACK_FOR.bracketpick = 'lounge';
+TRACK_FOR.bracketpickboost = 'lounge';
+TRACK_FOR.trackpick = 'lounge';
+TRACK_FOR.trackpickboost = 'lounge';
+TRACK_FOR.hintshop = 'lounge';
+TRACK_FOR.hintshopboost = 'lounge';
+TRACK_FOR.nextcard = 'lounge';
+TRACK_FOR.nextcardboost = 'lounge';
+TRACK_FOR.presswin = 'lounge';
+TRACK_FOR.presswinboost = 'lounge';
+TRACK_FOR.twinwheels = 'lounge';
+TRACK_FOR.twinwheelsboost = 'lounge';
+TRACK_FOR.scratchsix = 'lounge';
+TRACK_FOR.scratchsixboost = 'lounge';
+TRACK_FOR.combolock = 'lounge';
+TRACK_FOR.combolockboost = 'lounge';
+TRACK_FOR.dartaim = 'lounge';
+TRACK_FOR.dartaimboost = 'lounge';
+TRACK_FOR.frogpond = 'lounge';
+TRACK_FOR.frogpondboost = 'lounge';
+TRACK_FOR.sealedbid = 'lounge';
+TRACK_FOR.sealedbidboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';

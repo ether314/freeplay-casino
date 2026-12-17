@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pack Rip card backs: one per pack tier, and a gold one for the last card of every pack, painted with GIMP (tools/assets/packrip/gimp/card-back.scm).
 
-    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism,gold] [--set starfall|frostveil|tidepool|cindervale|cloudreach|gearwick|sandmere|gloomwood|dawnpetal|sweetmoor|gemhollow|stormcrest|hollowmoon|neonvale|papermere|fairgleam|glasshouse|rainshrine|archivale]
+    python3 tools/assets/packrip/card_back.py OUTDIR [--tiers sprout,ember,prism,gold] [--set starfall|frostveil|tidepool|cindervale|cloudreach|gearwick|sandmere|gloomwood|dawnpetal|sweetmoor|gemhollow|stormcrest|hollowmoon|neonvale|papermere|fairgleam|glasshouse|rainshrine|archivale|rootholm|sailhaven|millstead]
 
 OUTDIR gets back-<tier>.png (640 by 896); webp.sh-style conversion is done by the caller (`convert ... -quality 86`).
 """
@@ -115,6 +115,42 @@ ARCHIVALE = {
     "prism": ("ARCHIVALE", (24, 24, 72), (70, 76, 160), (232, 236, 255), (190, 200, 255)),
     "gold": ("ARCHIVALE", (36, 24, 6), (128, 92, 20), (255, 232, 160), (255, 214, 110)),
 }
+PLAYMOOR = {
+    "sprout": ("PLAYMOOR", (20, 44, 100), (62, 122, 214), (216, 236, 255), (160, 204, 255)),
+    "ember": ("PLAYMOOR", (96, 18, 18), (214, 58, 50), (255, 228, 214), (255, 178, 150)),
+    "prism": ("PLAYMOOR", (44, 24, 84), (124, 78, 180), (246, 234, 255), (218, 196, 255)),
+    "gold": ("PLAYMOOR", (36, 24, 6), (128, 92, 20), (255, 232, 160), (255, 214, 110)),
+}
+HONEYGLEN = {
+    "sprout": ("HONEYGLEN", (18, 52, 22), (74, 150, 74), (226, 250, 200), (186, 240, 150)),
+    "ember": ("HONEYGLEN", (84, 44, 4), (222, 140, 16), (255, 240, 196), (255, 214, 120)),
+    "prism": ("HONEYGLEN", (46, 24, 88), (128, 84, 190), (246, 236, 255), (220, 200, 255)),
+    "gold": ("HONEYGLEN", (40, 26, 4), (140, 96, 16), (255, 236, 168), (255, 214, 110)),
+}
+MILLSTEAD = {
+    "sprout": ("MILLSTEAD", (22, 52, 120), (70, 110, 200), (222, 238, 255), (170, 210, 255)),
+    "ember": ("MILLSTEAD", (120, 16, 32), (226, 50, 70), (255, 232, 226), (255, 170, 160)),
+    "prism": ("MILLSTEAD", (84, 20, 96), (176, 70, 190), (255, 236, 252), (240, 190, 250)),
+    "gold": ("MILLSTEAD", (40, 28, 6), (150, 104, 20), (255, 238, 176), (255, 216, 110)),
+}
+PALMSHORE = {
+    "sprout": ("PALMSHORE", (6, 70, 96), (28, 170, 190), (214, 252, 250), (170, 236, 240)),
+    "ember": ("PALMSHORE", (128, 28, 24), (240, 96, 60), (255, 234, 216), (255, 190, 150)),
+    "prism": ("PALMSHORE", (96, 12, 64), (222, 56, 128), (255, 230, 242), (255, 176, 214)),
+    "gold": ("PALMSHORE", (40, 28, 6), (150, 104, 20), (255, 238, 176), (255, 216, 110)),
+}
+SAILHAVEN = {
+    "sprout": ("SAILHAVEN", (12, 56, 80), (46, 140, 170), (214, 248, 248), (170, 240, 236)),
+    "ember": ("SAILHAVEN", (86, 28, 18), (214, 90, 58), (255, 236, 214), (255, 196, 140)),
+    "prism": ("SAILHAVEN", (34, 38, 104), (100, 110, 206), (236, 238, 255), (210, 214, 255)),
+    "gold": ("SAILHAVEN", (36, 26, 6), (138, 96, 20), (255, 236, 170), (255, 214, 110)),
+}
+ROOTHOLM = {
+    "sprout": ("ROOTHOLM", (20, 40, 18), (70, 120, 52), (228, 246, 200), (190, 234, 150)),
+    "ember": ("ROOTHOLM", (70, 26, 10), (176, 76, 28), (255, 232, 204), (255, 190, 124)),
+    "prism": ("ROOTHOLM", (40, 22, 66), (104, 64, 150), (240, 228, 255), (214, 192, 255)),
+    "gold": ("ROOTHOLM", (36, 24, 6), (128, 92, 20), (255, 232, 160), (255, 214, 110)),
+}
 RAINSHRINE = {
     "sprout": ("RAINSHRINE", (10, 38, 44), (28, 100, 104), (214, 244, 238), (150, 230, 200)),
     "ember": ("RAINSHRINE", (64, 12, 20), (172, 40, 50), (255, 228, 220), (255, 186, 150)),
@@ -139,8 +175,8 @@ def main():
     a = sys.argv[1:]
     out = a[0]
     setid = a[a.index("--set") + 1] if "--set" in a else "glowfen"
-    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST, "hollowmoon": HOLLOWMOON, "neonvale": NEONVALE, "papermere": PAPERMERE, "fairgleam": FAIRGLEAM, "glasshouse": GLASSHOUSE, "rainshrine": RAINSHRINE, "archivale": ARCHIVALE}[setid]
-    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm", "hollowmoon": "moon", "neonvale": "neon", "papermere": "paper", "fairgleam": "fair", "glasshouse": "glass", "rainshrine": "shrine", "archivale": "library"}.get(setid, "")
+    table = {"glowfen": TIERS, "starfall": STARFALL, "frostveil": FROSTVEIL, "tidepool": TIDEPOOL, "cindervale": CINDERVALE, "cloudreach": CLOUDREACH, "gearwick": GEARWICK, "sandmere": SANDMERE, "gloomwood": GLOOMWOOD, "dawnpetal": DAWNPETAL, "sweetmoor": SWEETMOOR, "gemhollow": GEMHOLLOW, "stormcrest": STORMCREST, "hollowmoon": HOLLOWMOON, "neonvale": NEONVALE, "papermere": PAPERMERE, "fairgleam": FAIRGLEAM, "glasshouse": GLASSHOUSE, "rainshrine": RAINSHRINE, "archivale": ARCHIVALE, "rootholm": ROOTHOLM, "playmoor": PLAYMOOR, "honeyglen": HONEYGLEN, "sailhaven": SAILHAVEN, "millstead": MILLSTEAD, "palmshore": PALMSHORE}[setid]
+    theme = {"starfall": "night", "frostveil": "frost", "tidepool": "deep", "cindervale": "cinder", "cloudreach": "sky", "gearwick": "gear", "sandmere": "dune", "gloomwood": "wood", "dawnpetal": "bloom", "sweetmoor": "sweet", "gemhollow": "cave", "stormcrest": "storm", "hollowmoon": "moon", "neonvale": "neon", "papermere": "paper", "fairgleam": "fair", "glasshouse": "glass", "rainshrine": "shrine", "archivale": "library", "rootholm": "burrow", "playmoor": "playroom", "honeyglen": "apiary", "sailhaven": "harbor", "millstead": "mill", "palmshore": "shore"}.get(setid, "")
     tiers = a[a.index("--tiers") + 1].split(",") if "--tiers" in a else list(table)
     os.makedirs(out, exist_ok=True)
     jobs = []

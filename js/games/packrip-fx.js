@@ -28,6 +28,12 @@ export const SET_FLAVOR = {
   glasshouse: { kind: 'frond', color: '#7fe3a6', gravity: 80, drag: 1.6 }, // little fern fronds, drifting down
   rainshrine: { kind: 'bamboo', color: '#8fe0b8', gravity: 95, drag: 1.5 }, // little bamboo leaves, slanting down like rain
   archivale: { kind: 'quill', color: '#e8c36a', gravity: 70, drag: 1.7 }, // little feather quills, drifting down
+  rootholm: { kind: 'acorn', color: '#d8a45a', gravity: 115, drag: 1.4 }, // little acorns, tumbling down
+  playmoor: { kind: 'block', color: '#ffcf4a', gravity: 110, drag: 1.4 }, // little toy blocks, tumbling down
+  honeyglen: { kind: 'comb', color: '#ffc43a', gravity: 60, drag: 1.3 }, // little honeycomb cells, drifting down
+  sailhaven: { kind: 'sail', color: '#ffb48a', gravity: 55, drag: 1.3 }, // little sailboats, drifting down
+  millstead: { kind: 'tulip', color: '#ff7a96', gravity: 55, drag: 1.3 }, // little tulips, drifting down
+  palmshore: { kind: 'shell', color: '#ffa090', gravity: 55, drag: 1.3 }, // little scallop shells, drifting down
 };
 
 /** The drifting shapes, each drawn about (0, 0) at radius r with the canvas's own fill and stroke. */
@@ -45,6 +51,12 @@ const FLAVOR_SHAPES = {
   crescent(c, r) { c.beginPath(); c.arc(0, 0, r, 0.81, Math.PI * 2 - 0.81); c.arc(r * 0.35, 0, r * 0.8, 5.15, 1.133, true); c.closePath(); c.fill(); },
   chevron(c, r) { c.beginPath(); c.moveTo(-r, r * 0.1); c.lineTo(0, -r * 0.9); c.lineTo(r, r * 0.1); c.lineTo(r, r * 0.55); c.lineTo(0, -r * 0.35); c.lineTo(-r, r * 0.55); c.closePath(); c.fill(); },
   bamboo(c, r) { const P = [[0, -0.95], [0.22, -0.55], [0.34, -0.05], [0.27, 0.45], [0, 0.98], [-0.15, 0.45], [-0.26, -0.05], [-0.2, -0.55]]; c.beginPath(); P.forEach(([x, y], i) => (i ? c.lineTo(x * r * 1.5, y * r) : c.moveTo(x * r * 1.5, y * r))); c.closePath(); c.fill(); },
+  block(c, r) { c.beginPath(); c.moveTo(-r * 0.75, -r * 0.55); c.lineTo(0, -r * 0.95); c.lineTo(r * 0.75, -r * 0.55); c.lineTo(r * 0.75, r * 0.55); c.lineTo(0, r * 0.95); c.lineTo(-r * 0.75, r * 0.55); c.closePath(); c.fill(); },
+  shell(c, r) { const P = [[0.0, 0.7], [-0.69, 0.7], [-0.76, 0.24], [-0.56, -0.06], [-0.47, -0.51], [-0.21, -0.53], [-0.0, -0.8], [0.21, -0.53], [0.47, -0.51], [0.56, -0.06], [0.76, 0.24], [0.69, 0.7]]; c.beginPath(); P.forEach(([x, y], i) => (i ? c.lineTo(x * r * 1.1, y * r) : c.moveTo(x * r * 1.1, y * r))); c.closePath(); c.fill(); },
+  tulip(c, r) { const P = [[-0.3, 0.55], [-0.52, 0], [-0.56, -0.62], [-0.22, -0.34], [0, -1], [0.22, -0.34], [0.56, -0.62], [0.52, 0], [0.3, 0.55], [0.06, 0.55], [0.06, 1], [-0.06, 1], [-0.06, 0.55]]; c.beginPath(); P.forEach(([x, y], i) => (i ? c.lineTo(x * r * 1.1, y * r) : c.moveTo(x * r * 1.1, y * r))); c.closePath(); c.fill(); },
+  sail(c, r) { const P = [[0.04, -1], [0.78, 0.3], [0.06, 0.3], [0.68, 0.46], [0.44, 0.82], [-0.46, 0.82], [-0.72, 0.46], [-0.06, 0.3], [-0.54, 0.3], [-0.06, -0.78]]; c.beginPath(); P.forEach(([x, y], i) => (i ? c.lineTo(x * r * 1.1, y * r) : c.moveTo(x * r * 1.1, y * r))); c.closePath(); c.fill(); },
+  comb(c, r) { c.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 - Math.PI / 2; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.moveTo(0, -r * 0.55); for (let k = 5; k >= 0; k--) { const a = k * Math.PI / 3 - Math.PI / 2; c.lineTo(Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55); } c.closePath(); c.fill('evenodd'); },
+  acorn(c, r) { const P = [[0, 1], [0.12, 0.85], [0.38, 0.5], [0.5, 0.05], [0.5, -0.18], [0.6, -0.22], [0.62, -0.4], [0.45, -0.66], [0.1, -0.78], [0.06, -1], [-0.04, -1], [-0.1, -0.78], [-0.45, -0.66], [-0.62, -0.4], [-0.6, -0.22], [-0.5, -0.18], [-0.5, 0.05], [-0.38, 0.5], [-0.12, 0.85]]; c.beginPath(); P.forEach(([x, y], i) => (i ? c.lineTo(x * r * 1.2, y * r) : c.moveTo(x * r * 1.2, y * r))); c.closePath(); c.fill(); },
   quill(c, r) { const P = [[0.03, -1.0], [0.04, -0.5], [0.2, -0.3], [0.4, -0.1], [0.28, 0.06], [0.4, 0.2], [0.3, 0.5], [0.04, 1.0], [-0.1, 0.62], [-0.3, 0.4], [-0.2, 0.22], [-0.38, 0.04], [-0.18, -0.28], [-0.04, -0.5], [-0.03, -1.0]]; c.beginPath(); P.forEach(([x, y], i) => (i ? c.lineTo(x * r * 1.2, -y * r) : c.moveTo(x * r * 1.2, -y * r))); c.closePath(); c.fill(); },
   frond(c, r) { const P = [[0.05, -0.9], [0.08, -0.6], [0.5, -0.32], [0.1, -0.25], [0.58, 0.05], [0.1, 0.12], [0.46, 0.46], [0.06, 0.5], [0, 0.95], [-0.06, 0.5], [-0.46, 0.46], [-0.1, 0.12], [-0.58, 0.05], [-0.1, -0.25], [-0.5, -0.32], [-0.08, -0.6], [-0.05, -0.9]]; c.beginPath(); P.forEach(([x, y], i) => (i ? c.lineTo(x * r, -y * r) : c.moveTo(x * r, -y * r))); c.closePath(); c.fill(); },
   flag(c, r) { c.beginPath(); c.moveTo(-r * 0.7, -r * 0.8); c.lineTo(r * 0.7, -r * 0.8); c.lineTo(r * 0.7, r * 0.8); c.lineTo(0, r * 0.3); c.lineTo(-r * 0.7, r * 0.8); c.closePath(); c.fill(); },

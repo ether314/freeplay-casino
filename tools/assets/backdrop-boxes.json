@@ -7,12 +7,6 @@
     "min": 264,
     "maxAt": "mines@599",
     "cover": true
-   },
-   ".art.art-mines": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
    }
   }
  },
@@ -82,228 +76,13 @@
    }
   }
  },
- "bg-stadium-wide": {
-  "aspect": 0.9091,
-  "rules": {
-   ".art.art-penalty": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-stadium-phone": {
-  "aspect": 0.9091,
-  "rules": {
-   ".art.art-penalty": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-marbles-wide": {
-  "aspect": 1.5,
-  "rules": {
-   ".art.art-marbles": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-marbles-phone": {
-  "aspect": 1.5,
-  "rules": {
-   ".art.art-marbles": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-pegs-wide": {
-  "aspect": 0.8333,
-  "rules": {
-   ".art.art-pachinko": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-pegs-phone": {
-  "aspect": 0.8333,
-  "rules": {
-   ".art.art-pachinko": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-pusher-wide": {
-  "aspect": 1.5,
-  "rules": {
-   ".art.art-coinpusher": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-pusher-phone": {
-  "aspect": 1.5,
-  "rules": {
-   ".art.art-coinpusher": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
  "bg-crash": {
   "aspect": 0.5333,
   "rules": {
-   ".art.art-crash": {
-    "max": 501.6,
-    "min": 352.5,
-    "maxAt": "lobby@540",
-    "cover": true
-   },
    ".crash .crash-view": {
     "max": 640,
     "min": 288,
     "maxAt": "crash@768",
-    "cover": true
-   }
-  }
- },
- "bg-rl-wide": {
-  "aspect": 0.625,
-  "rules": {
-   ".art.art-rl": {
-    "max": 501.6,
-    "min": 300.8,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-rl-phone": {
-  "aspect": 0.625,
-  "rules": {
-   ".art.art-rl": {
-    "max": 501.6,
-    "min": 300.8,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-dice-wide": {
-  "aspect": 0.625,
-  "rules": {
-   ".art.art-dice": {
-    "max": 501.6,
-    "min": 300.8,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-dice-phone": {
-  "aspect": 0.625,
-  "rules": {
-   ".art.art-dice": {
-    "max": 501.6,
-    "min": 300.8,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-catch-wide": {
-  "aspect": 0.6667,
-  "rules": {
-   ".art.art-catch": {
-    "max": 501.6,
-    "min": 282,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-catch-phone": {
-  "aspect": 0.6667,
-  "rules": {
-   ".art.art-catch": {
-    "max": 501.6,
-    "min": 282,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-stack": {
-  "aspect": 0.6667,
-  "rules": {
-   ".art.art-stack": {
-    "max": 501.6,
-    "min": 282,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-whack": {
-  "aspect": 0.6667,
-  "rules": {
-   ".art.art-whack": {
-    "max": 501.6,
-    "min": 282,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-pairs-tile": {
-  "aspect": 0.6667,
-  "rules": {
-   ".art.art-memory": {
-    "max": 501.6,
-    "min": 282,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-draw-wide": {
-  "aspect": 0.6667,
-  "rules": {
-   ".art.art-reaction": {
-    "max": 501.6,
-    "min": 282,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-draw-phone": {
-  "aspect": 0.6667,
-  "rules": {
-   ".art.art-reaction": {
-    "max": 501.6,
-    "min": 282,
-    "maxAt": "lobby@540",
     "cover": true
    }
   }
@@ -341,28 +120,6 @@
    }
   }
  },
- "bg-keno-wide": {
-  "aspect": 0.8,
-  "rules": {
-   ".art.art-keno": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-keno-phone": {
-  "aspect": 0.8,
-  "rules": {
-   ".art.art-keno": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
  "bg-lucky-wide": {
   "aspect": 1.5,
   "rules": {
@@ -380,28 +137,6 @@
    ".art.art-lottery": {
     "max": 501.6,
     "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-swap-wide": {
-  "aspect": 0.6667,
-  "rules": {
-   ".art.art-gemswap": {
-    "max": 501.6,
-    "min": 282,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-swap-phone": {
-  "aspect": 0.6667,
-  "rules": {
-   ".art.art-gemswap": {
-    "max": 501.6,
-    "min": 282,
     "maxAt": "lobby@540",
     "cover": true
    }
@@ -425,17 +160,6 @@
     "max": 384.6,
     "min": 291.4,
     "maxAt": "penalty@480",
-    "cover": true
-   }
-  }
- },
- "bg-pegs": {
-  "aspect": 0.8333,
-  "rules": {
-   "svg.pl-board": {
-    "max": 474.8,
-    "min": 302.8,
-    "maxAt": "plinko@599",
     "cover": true
    }
   }

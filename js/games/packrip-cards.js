@@ -264,6 +264,60 @@ const LIST_ARCHIVALE = {
   mythic: [['The Archive Queen', 50, 0, 7], ['The Folio Hart', 140, 3, 7]],
 };
 
+const LIST_ROOTHOLM = {
+  common: [['Acornlet', 35, 0, 0], ['Burrowkit', 205, 1, 4], ['Gravelet', 300, 2, 5], ['Crumblet', 50, 3, 5], ['Rootlet', 120, 0, 6], ['Mosskit', 95, 1, 1], ['Thimblet', 340, 2, 4], ['Kernelet', 110, 4, 0], ['Clodlet', 20, 4, 5], ['Grublet', 150, 0, 2], ['Cobblet', 185, 1, 0], ['Pipkit', 300, 2, 6], ['Tussocklet', 225, 3, 4], ['Sprigkit', 172, 1, 6], ['Crocklet', 10, 0, 2]],
+  uncommon: [['Burrow Mole', 28, 3, 0], ['Acorn Squirrel', 60, 4, 4], ['Root Rabbit', 140, 1, 0], ['Cap Toad', 332, 1, 6], ['Tunnel Badger', 270, 2, 0], ['Hearth Moth', 48, 4, 2], ['Hearth Wren', 32, 1, 5], ['Clover Hare', 115, 2, 0], ['Pantry Mouse', 190, 0, 0], ['Moss Newt', 160, 1, 4], ['Thistle Hog', 80, 4, 5], ['Cellar Bat', 285, 3, 2]],
+  rare: [['Warren Stag', 345, 1, 3], ['Den Fox', 205, 3, 0], ['Truffle Boar', 305, 2, 1], ['Root Ram', 130, 2, 1], ['Cellar Owl', 250, 4, 5], ['Tunnel Drake', 185, 2, 1], ['Bramble Wolf', 210, 4, 0], ['Fungus Bat', 320, 0, 2]],
+  epic: [['Briar Roc', 350, 3, 5], ['Loam Wyrm', 120, 3, 1], ['Heartwood Hart', 30, 2, 3], ['Hearth Salamander', 24, 0, 6], ['Digger Hound', 205, 3, 1]],
+  legend: [['Hearthmane Lion', 36, 2, 0], ['Rootholm Drake', 130, 4, 1], ['Hearthwing Phoenix', 42, 3, 2]],
+  mythic: [['The Root Queen', 85, 0, 7], ['The Hearth Hart', 28, 3, 7]],
+};
+
+const LIST_PLAYMOOR = {
+  common: [['Plushlet', 345, 0, 0], ['Buttonkit', 215, 1, 4], ['Stitchlet', 20, 2, 5], ['Rattlekit', 52, 3, 5], ['Pomlet', 300, 0, 6], ['Jinglet', 48, 1, 1], ['Bibkit', 190, 2, 4], ['Squeaklet', 130, 4, 0], ['Blocklet', 8, 4, 5], ['Crayonet', 270, 0, 2], ['Marblet', 175, 1, 0], ['Yarnlet', 335, 2, 6], ['Ribbonet', 100, 0, 6], ['Wobblet', 230, 3, 2], ['Patchlet', 38, 0, 4]],
+  uncommon: [['Button Bear', 30, 2, 0], ['Rattle Duck', 52, 1, 2], ['Patch Bunny', 335, 1, 0], ['Yarn Cat', 268, 3, 0], ['Pillow Seal', 205, 2, 6], ['Block Frog', 120, 1, 6], ['Jingle Pup', 18, 4, 0], ['Sock Fox', 345, 3, 4], ['Crayon Newt', 155, 0, 4], ['Drum Mouse', 225, 0, 0], ['Bell Goat', 188, 1, 1], ['Tassel Owl', 290, 4, 5]],
+  rare: [['Rocker Stag', 30, 1, 3], ['Puppet Fox', 85, 3, 4], ['Marionette Wolf', 262, 4, 0], ['Carousel Ram', 310, 2, 1], ['Kite Roc', 200, 1, 5], ['Quilt Drake', 150, 2, 1], ['Tin Heron', 185, 4, 5], ['Tinsel Bat', 52, 0, 2]],
+  epic: [['Windup Roc', 355, 3, 5], ['Toybox Wyrm', 120, 3, 1], ['Carousel Hart', 205, 2, 3], ['Spinning Salamander', 42, 0, 6], ['Rocket Hound', 15, 3, 0]],
+  legend: [['Plushmane Lion', 350, 2, 0], ['Playmoor Drake', 200, 4, 1], ['Balloon Phoenix', 55, 3, 2]],
+  mythic: [['The Toybox Queen', 305, 0, 7], ['The Music-Box Hart', 160, 3, 7]],
+};
+
+const LIST_HONEYGLEN = {
+  common: [['Humlet', 50, 0, 0], ['Waxlet', 42, 1, 4], ['Pollinet', 56, 2, 5], ['Dronelet', 24, 4, 3], ['Lavenlet', 270, 0, 6], ['Clovet', 128, 4, 0], ['Nectarlet', 38, 1, 6], ['Stingkit', 14, 3, 6], ['Bumblet', 60, 3, 5], ['Tendrilet', 150, 0, 4], ['Rilllet', 190, 2, 6], ['Thistlet', 296, 0, 3], ['Mallowlet', 330, 1, 0], ['Daisylet', 64, 2, 3], ['Bellet', 226, 3, 4]],
+  uncommon: [['Honey Bear', 36, 2, 0], ['Comb Mouse', 52, 0, 4], ['Lavender Lamb', 276, 2, 1], ['Clover Bunny', 118, 1, 0], ['Wax Moth', 62, 0, 2], ['Nectar Finch', 46, 0, 5], ['Teasel Hog', 302, 4, 5], ['Dew Frog', 172, 0, 6], ['Poppy Fox', 12, 3, 4], ['Bluebell Pup', 222, 4, 0], ['Sage Newt', 148, 3, 4], ['Poppy Beetle', 350, 4, 1]],
+  rare: [['Drone Stag', 50, 1, 3], ['Hive Ram', 262, 3, 1], ['Foxglove Wolf', 310, 4, 0], ['Honey Roc', 38, 1, 2], ['Hornet Hound', 10, 4, 0], ['Clover Drake', 108, 2, 1], ['Dewdrop Heron', 182, 4, 5], ['Bluebell Stag', 232, 1, 3]],
+  epic: [['Royal Jelly Wyrm', 46, 4, 6], ['Lavender Roc', 280, 3, 2], ['Hive Hart', 206, 2, 3], ['Clover Salamander', 132, 0, 6], ['Poppy Hound', 356, 3, 0]],
+  legend: [['Lavendermane Lion', 272, 2, 5], ['Honeyglen Drake', 40, 3, 1], ['Sunflower Phoenix', 58, 3, 2]],
+  mythic: [['The Honeyglen Queen', 50, 0, 7], ['The Dewglass Hart', 168, 3, 7]],
+};
+
+const LIST_SAILHAVEN = {
+  common: [['Floatlet', 8, 0, 0], ['Gullet', 205, 1, 5], ['Pierkit', 28, 2, 4], ['Netlet', 120, 4, 0], ['Dockpip', 48, 3, 5], ['Mastlet', 190, 1, 6], ['Wavelet', 195, 2, 6], ['Cleatkit', 262, 2, 4], ['Anchorlet', 235, 4, 1], ['Pinchkit', 350, 2, 1], ['Skiffit', 58, 0, 2], ['Brinelet', 168, 3, 6], ['Ropelet', 36, 1, 4], ['Bollardkit', 300, 4, 5], ['Clamlet', 150, 3, 0]],
+  uncommon: [['Wharf Seal', 212, 0, 6], ['Dock Cat', 34, 3, 0], ['Pier Pelican', 52, 4, 5], ['Net Crab', 12, 3, 1], ['Quay Otter', 176, 0, 4], ['Mast Wren', 160, 1, 5], ['Rope Hare', 118, 1, 0], ['Buoy Puffin', 346, 0, 5], ['Sail Moth', 290, 0, 2], ['Tackle Toad', 96, 0, 6], ['Skiff Fox', 22, 4, 0], ['Barnacle Boar', 244, 1, 1]],
+  rare: [['Wharf Stag', 28, 1, 3], ['Mooring Ram', 262, 3, 1], ['Fisher Wolf', 232, 4, 0], ['Gull Roc', 52, 1, 2], ['Sloop Drake', 150, 2, 1], ['Reef Heron', 180, 4, 5], ['Regatta Ray', 350, 2, 6], ['Spinnaker Bat', 296, 1, 2]],
+  epic: [['Monsoon Roc', 218, 3, 2], ['Galleon Wyrm', 46, 4, 6], ['Mariner Hart', 168, 2, 3], ['Spyglass Owl', 276, 2, 5], ['Anchor Hound', 8, 2, 0]],
+  legend: [['Sailmane Lion', 8, 2, 5], ['Corsair Drake', 275, 2, 1], ['Sunrise Albatross', 46, 3, 2]],
+  mythic: [['The Sailhaven Queen', 50, 0, 7], ['The Daybreak Hart', 195, 3, 7]],
+};
+
+const LIST_MILLSTEAD = {
+  common: [['Tulipkit', 352, 0, 0], ['Windlet', 200, 1, 2], ['Vanelet', 215, 3, 5], ['Clogkit', 28, 2, 4], ['Canalet', 190, 4, 6], ['Dikelet', 120, 1, 0], ['Gablet', 8, 3, 1], ['Cheeselet', 52, 0, 4], ['Bulblet', 300, 4, 0], ['Stalklet', 105, 2, 5], ['Brickit', 18, 2, 1], ['Locklet', 235, 0, 6], ['Barnlet', 40, 1, 4], ['Rushlet', 150, 3, 2], ['Spokelet', 268, 4, 5]],
+  uncommon: [['Mill Mouse', 44, 0, 0], ['Clog Goat', 350, 1, 1], ['Tulip Hare', 332, 1, 0], ['Canal Otter', 205, 2, 6], ['Windmill Wren', 198, 0, 5], ['Dike Frog', 122, 0, 6], ['Gable Cat', 24, 3, 0], ['Barge Duck', 55, 4, 4], ['Marsh Stork', 178, 2, 2], ['Wheel Fox', 16, 3, 4], ['Lock Toad', 78, 0, 6], ['Brick Boar', 14, 4, 1]],
+  rare: [['Tulip Stag', 345, 1, 3], ['Mill Ram', 260, 3, 1], ['Canal Wolf', 230, 4, 0], ['Windmill Roc', 48, 1, 2], ['Dike Drake', 130, 2, 4], ['Gable Heron', 185, 4, 5], ['Barge Ray', 340, 2, 6], ['Clog Bat', 295, 0, 2]],
+  epic: [['Vane Roc', 212, 3, 2], ['Millstone Wyrm', 52, 4, 6], ['Tulipfield Hart', 170, 2, 3], ['Kiln Salamander', 14, 0, 6], ['Polder Hound', 268, 3, 0]],
+  legend: [['Tulipmane Lion', 355, 2, 0], ['Millstead Drake', 215, 3, 1], ['Vane Phoenix', 48, 3, 2]],
+  mythic: [['The Millstead Queen', 50, 0, 7], ['The Tulip Hart', 330, 3, 7]],
+};
+
+const LIST_PALMSHORE = {
+  common: [['Pearlkit', 335, 0, 0], ['Surflet', 198, 1, 2], ['Cocokit', 22, 2, 4], ['Shellet', 345, 3, 5], ['Palmlet', 118, 1, 5], ['Conchlet', 12, 3, 1], ['Starfin', 52, 2, 6], ['Brinekit', 215, 0, 4], ['Sandkit', 42, 4, 0], ['Mangolet', 36, 0, 2], ['Lagoonet', 178, 2, 5], ['Kelplet', 100, 4, 6], ['Limekit', 80, 1, 0], ['Breezit', 262, 3, 2], ['Reefkit', 300, 4, 4]],
+  uncommon: [['Sand Crab', 18, 2, 6], ['Palm Gecko', 112, 1, 4], ['Surf Otter', 202, 2, 6], ['Shell Hermit', 340, 0, 5], ['Coco Monkey', 30, 1, 0], ['Gull Pup', 195, 0, 2], ['Reef Turtle', 150, 2, 6], ['Mangrove Frog', 168, 0, 6], ['Tiki Parrot', 8, 3, 2], ['Dune Hare', 46, 1, 0], ['Mango Bat', 28, 0, 2], ['Coral Seal', 322, 4, 6]],
+  rare: [['Palm Stag', 130, 1, 3], ['Reef Ram', 190, 3, 1], ['Surf Wolf', 214, 4, 0], ['Coconut Roc', 34, 1, 2], ['Tiki Drake', 8, 2, 4], ['Pearl Heron', 330, 4, 5], ['Lagoon Ray', 186, 2, 6], ['Sunset Bat', 12, 0, 2]],
+  epic: [['Volcano Roc', 14, 3, 2], ['Shellback Wyrm', 176, 4, 6], ['Hibiscus Hart', 340, 2, 3], ['Tidal Salamander', 196, 0, 6], ['Monsoon Hound', 262, 3, 0]],
+  legend: [['Palmmane Lion', 48, 2, 0], ['Lagoon Drake', 190, 3, 1], ['Sunset Phoenix', 10, 3, 2]],
+  mythic: [['The Palmshore Queen', 50, 0, 7], ['The Coral Hart', 340, 3, 7]],
+};
+
 /** Every creature as { id (its number within its set), set, name, rarity (index into RARITIES), hue, body, feature }. */
 export const RARITY_IDS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'mythic'];
 const build = (list, set) => {
@@ -293,6 +347,12 @@ export const SETS = [
   { id: 'glasshouse', name: 'Glasshouse', code: 'GLH', creatures: build(LIST_GLASSHOUSE, 'glasshouse') },
   { id: 'rainshrine', name: 'Rainshrine', code: 'RNS', creatures: build(LIST_RAINSHRINE, 'rainshrine') },
   { id: 'archivale', name: 'Archivale', code: 'ARV', creatures: build(LIST_ARCHIVALE, 'archivale') },
+  { id: 'rootholm', name: 'Rootholm', code: 'RTH', creatures: build(LIST_ROOTHOLM, 'rootholm') },
+  { id: 'playmoor', name: 'Playmoor', code: 'PLM', creatures: build(LIST_PLAYMOOR, 'playmoor') },
+  { id: 'honeyglen', name: 'Honeyglen', code: 'HNG', creatures: build(LIST_HONEYGLEN, 'honeyglen') },
+  { id: 'sailhaven', name: 'Sailhaven', code: 'SLH', creatures: build(LIST_SAILHAVEN, 'sailhaven') },
+  { id: 'millstead', name: 'Millstead', code: 'MLS', creatures: build(LIST_MILLSTEAD, 'millstead') },
+  { id: 'palmshore', name: 'Palmshore', code: 'PLS', creatures: build(LIST_PALMSHORE, 'palmshore') },
 ];
 export const setById = (id) => SETS.find((s) => s.id === id) || SETS[0];
 export const CREATURES = SETS[0].creatures; // the first set, kept under its old name
@@ -692,7 +752,121 @@ const CLOSER_LIBRARY = [
   ['Its halo is a ring of lamplight.', 'Few have seen its halo light the whole library.'],
 ];
 const GRAND_LIBRARY = ['Every lamp in the library flares when it wakes.', 'Every book on the shelves opens at once.', 'It is seen once in a hundred winters.'];
-const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER], fairgleam: [OPENER_FAIR, CLOSER_FAIR, GRAND_FAIR], glasshouse: [OPENER_GLASS, CLOSER_GLASS, GRAND_GLASS], rainshrine: [OPENER_SHRINE, CLOSER_SHRINE, GRAND_SHRINE], archivale: [OPENER_LIBRARY, CLOSER_LIBRARY, GRAND_LIBRARY]};
+const OPENER_BURROW = {
+  ember: ['It naps beside the warm hearth.', 'It keeps its paws by the stove.', 'It glows like the last coal under the ash.'],
+  aurum: ['It hoards gold acorns under the floor.', 'It shines like honey in a clay jar.', 'It polishes a brass doorknob each dawn.'],
+  grove: ['It tends moss in the front hall.', 'It sleeps in a bed of clover.', 'It smells of fresh soil and green roots.'],
+  gale: ['It rides the draft down the tunnel.', 'It whistles through the chimney pipe.', 'It follows the breeze to the pantry.'],
+  tide: ['It drinks from the cellar spring.', 'It splashes in the puddle by the door.', 'It floats a leaf boat down the drain.'],
+  umbra: ['It naps in the dark of the cellar.', 'It sneaks through the pantry at night.', 'It sleeps the long winter underground.'],
+};
+const CLOSER_BURROW = [
+  ['Its ears twitch at every footstep above.', 'Its ears catch the rain on the roof.'],
+  ['Its horns are worn smooth from digging.', 'Its horns hold a few spare acorn caps.'],
+  ['Its wings are dusted with soil.', 'Its wings hum in the tunnel dark.'],
+  ['Its antlers are tangled with roots.', 'Its antlers hold little lanterns.'],
+  ['Its tail curls round its tea cup.', 'Its tail sweeps the doorstep clean.'],
+  ['Its crest is a tuft of dry grass.', 'Its crest rises when it smells supper.'],
+  ['Its fins paddle through the puddles.', 'Its fins are webbed for the wet cellar.'],
+  ['Its halo is a ring of lantern light.', 'Few have seen its halo light the whole burrow.'],
+];
+const GRAND_BURROW = ['Every lantern in the burrow flares when it wakes.', 'The roots overhead bloom all at once.', 'It is seen once in a hundred winters.'];
+const OPENER_PLAYROOM = {
+  ember: ['It warms its paws by the nursery fire.', 'It glows like a red crayon in the sun.', 'It naps in a patch of afternoon light.'],
+  aurum: ['It hides gold stars in the toy chest.', 'It shines like a little brass bell.', 'It counts its marbles every morning.'],
+  grove: ['It sleeps in a pile of green blocks.', 'It plays hide and seek in the curtains.', 'It naps on the soft play rug.'],
+  gale: ['It chases balloons across the ceiling.', 'It spins like a top in the draft.', 'It rides the breeze from the window.'],
+  tide: ['It splashes in the bath toy bucket.', 'It floats a paper boat in a puddle.', 'It blows soap bubbles by the window.'],
+  umbra: ['It hides in the dark of the toy chest.', 'It plays with shadows after bedtime.', 'It whispers to the dolls at night.'],
+};
+const CLOSER_PLAYROOM = [
+  ['Its ears flop when it giggles.', 'Its ears are stitched with red thread.'],
+  ['Its horns are painted in bright stripes.', 'Its horns hang with tiny jingle bells.'],
+  ['Its wings are folded from paper.', 'Its wings spin like a pinwheel.'],
+  ['Its antlers hold strings of paper stars.', 'Its antlers carry a toy mobile.'],
+  ['Its tail ends in a round pompom.', 'Its tail wags a wind-up key.'],
+  ['Its crest is a tuft of bright yarn.', 'Its crest bobs like a party hat.'],
+  ['Its fins flap like bath toys.', 'Its fins squeak when it swims.'],
+  ['Its halo is a ring of balloons.', 'Few have seen its halo light the whole playroom.'],
+];
+const GRAND_PLAYROOM = ['Every music box in the playroom starts to play.', 'Every balloon in the room floats up at once.', 'It is seen once in a hundred birthdays.'];
+const OPENER_APIARY = {
+  ember: ['It warms its wings on a sunny hive wall.', 'It glows like a poppy at noon.', 'It naps in the warm hum of the hive.'],
+  aurum: ['It gathers gold dust from every flower.', 'It shines like a drop of fresh honey.', 'It counts the cells of the comb by heart.'],
+  grove: ['It sleeps in a bed of clover.', 'It hides among the tall green stems.', 'It rolls in the cool grass at dawn.'],
+  gale: ['It rides the morning breeze over the field.', 'It chases the dew from leaf to leaf.', 'It glides between the lavender rows.'],
+  tide: ['It sips from the bluebells after rain.', 'It floats on a ripple in the brook.', 'It hums by the meadow pond.'],
+  umbra: ['It naps in the shade of the lavender.', 'It dreams of fields of violet.', 'It hums a slow tune at dusk.'],
+};
+const CLOSER_APIARY = [
+  ['Its ears twitch at every buzz.', 'Its ears are dusted with pollen.'],
+  ['Its horns are sticky with honey.', 'Its horns are shaped like little combs.'],
+  ['Its wings hum too fast to see.', 'Its wings are as thin as petals.'],
+  ['Its antlers hold a small paper hive.', 'Its antlers are wound with clover.'],
+  ['Its tail ends in a soft golden stripe.', 'Its tail sweeps pollen along the path.'],
+  ['Its crest is a tuft of lavender.', 'Its crest bobs like a flower in the wind.'],
+  ['Its fins ripple like a bluebell.', 'Its fins shine with morning dew.'],
+  ['Its halo is a ring of honeycomb.', 'Few have seen its halo light the whole meadow.'],
+];
+const GRAND_APIARY = ['Every hive in the meadow begins to hum together.', 'Every flower turns to face it at once.', 'It is seen once in a hundred summers.'];
+const OPENER_HARBOR = {
+  ember: ['It warms its paws on a sunny roof tile.', 'It glows like a coral sail at sunrise.', 'It dozes by the warm bakery wall.'],
+  aurum: ['It shines like the first gold of the morning.', 'It counts the fish on the quay by heart.', 'It naps on a sun-baked plank.'],
+  grove: ['It sleeps in a heap of drying nets.', 'It hides among the moss on the old pier.', 'It hums in a window box of herbs.'],
+  gale: ['It rides the sea breeze past the masts.', 'It chases the gulls along the quay.', 'It glides over the morning harbor.'],
+  tide: ['It rocks on the swell beside the boats.', 'It splashes in the shallows by the steps.', 'It drifts in with the early tide.'],
+  umbra: ['It naps in the shade of a folded sail.', 'It hides in the shadow under the pier.', 'It hums a slow song to the sleeping boats.'],
+};
+const CLOSER_HARBOR = [
+  ['Its ears turn toward every gull.', 'Its ears flap like little sails.'],
+  ['Its horns are tied with bright rope.', 'Its horns shine like brass fittings.'],
+  ['Its wings are as white as sailcloth.', 'Its wings catch every breath of wind.'],
+  ['Its antlers hold a tangle of ribbons and nets.', 'Its antlers stand as tall as a ship\'s mast.'],
+  ['Its tail curls like a coil of rope.', 'Its tail leaves a ripple behind it.'],
+  ['Its crest is a little pennant.', 'Its crest bobs like a flag in the wind.'],
+  ['Its fins ripple like bunting.', 'Its fins flash like fish in the shallows.'],
+  ['Its halo is a ring of little sails.', 'Few have seen its halo light the whole harbor.'],
+];
+const GRAND_HARBOR = ['Every boat in the harbor turns toward it at once.', 'Every bell on the quay begins to ring.', 'It is seen once in a hundred mornings.'];
+const OPENER_MILL = {
+  ember: ['It warms itself by the baker\'s brick oven.', 'It glows like a tulip in the evening sun.', 'It naps beside a kiln of fresh red bricks.'],
+  aurum: ['It shines like a field of yellow tulips.', 'It counts the cheeses at the market by heart.', 'It sleeps on a sack of sunny flour.'],
+  grove: ['It hides in a long row of green stems.', 'It hums in a window box of young shoots.', 'It dozes on a bank of fresh spring grass.'],
+  gale: ['It spins with the sails of the old windmill.', 'It chases the wind along the dike.', 'It rides a gust over the tulip rows.'],
+  tide: ['It paddles in the quiet canal.', 'It splashes beside the lock gate.', 'It drifts under the little brick bridge.'],
+  umbra: ['It naps in the cool shade of the mill.', 'It hides in the dark of the flour loft.', 'It hums to the slow turning of the great wheel.'],
+};
+const CLOSER_MILL = [
+  ['Its ears turn with every breath of wind.', 'Its ears spin like tiny windmill sails.'],
+  ['Its horns shine like polished brass.', 'Its horns are wound with ribbon from the fair.'],
+  ['Its wings turn slowly like a windmill\'s sails.', 'Its wings are patterned like a tulip petal.'],
+  ['Its antlers bloom with a bouquet of tulips.', 'Its antlers are crowned with spring blossoms.'],
+  ['Its tail curls like a tulip stem.', 'Its tail sweeps the petals into little heaps.'],
+  ['Its crest is a bright bunch of tulips.', 'Its crest opens a little more each morning.'],
+  ['Its fins ripple like the canal at dawn.', 'Its fins flash like fish under the bridge.'],
+  ['Its halo is a ring of tulips.', 'Few have seen its halo bloom over the whole village.'],
+];
+const GRAND_MILL = ['Every windmill in the polder turns toward it.', 'Every tulip in the fields opens at once.', 'It is seen once in a hundred springs.'];
+const OPENER_SHORE = {
+  ember: ['It basks on the sun-warmed rocks.', 'It glows like the last light on the water.', 'It naps beside a tiki torch on the sand.'],
+  aurum: ['It shines like the sand at noon.', 'It counts the shells on the beach by heart.', 'It sleeps in a hammock of golden light.'],
+  grove: ['It hides in the shade of a leaning palm.', 'It hums in a thicket of green fronds.', 'It dozes on a bed of warm moss by the dunes.'],
+  gale: ['It rides the sea breeze along the shore.', 'It chases the gulls over the lagoon.', 'It dances with the wind in the palm tops.'],
+  tide: ['It paddles in the bright shallows.', 'It splashes where the foam meets the sand.', 'It drifts on the warm turquoise water.'],
+  umbra: ['It naps in the cool shade of the beach hut.', 'It hides in a cave at the edge of the cove.', 'It hums to the slow rolling of the surf.'],
+};
+const CLOSER_SHORE = [
+  ['Its ears catch every note of the surf.', 'Its ears turn like little shells.'],
+  ['Its horns are polished by the sea.', 'Its horns shine like pearl.'],
+  ['Its wings are spotted like a seabird\'s.', 'Its wings flutter like a flag in the sea breeze.'],
+  ['Its antlers are hung with strings of shells.', 'Its antlers are wound with flowers.'],
+  ['Its tail sweeps patterns in the wet sand.', 'Its tail is a curl of foam.'],
+  ['Its crest is a fan of bright fronds.', 'Its crest opens like a hibiscus.'],
+  ['Its fins ripple like the lagoon at noon.', 'Its fins flash like fish in the shallows.'],
+  ['Its halo is a ring of shells.', 'Few have seen its halo shine over the whole bay.'],
+];
+const GRAND_SHORE = ['Every palm on the shore leans toward it.', 'Every wave on the lagoon turns to gold.', 'It is seen once in a hundred summers.'];
+const LORE = { glowfen: [OPENER, CLOSER, GRAND], starfall: [OPENER_STAR, CLOSER_STAR, GRAND_STAR], frostveil: [OPENER_FROST, CLOSER_FROST, GRAND_FROST], tidepool: [OPENER_TIDEPOOL, CLOSER_TIDEPOOL, GRAND_TIDEPOOL], cindervale: [OPENER_CINDER, CLOSER_CINDER, GRAND_CINDER], cloudreach: [OPENER_CLOUD, CLOSER_CLOUD, GRAND_CLOUD], gearwick: [OPENER_GEAR, CLOSER_GEAR, GRAND_GEAR], sandmere: [OPENER_SAND, CLOSER_SAND, GRAND_SAND], gloomwood: [OPENER_WOOD, CLOSER_WOOD, GRAND_WOOD], dawnpetal: [OPENER_BLOOM, CLOSER_BLOOM, GRAND_BLOOM], sweetmoor: [OPENER_SWEET, CLOSER_SWEET, GRAND_SWEET], gemhollow: [OPENER_CAVE, CLOSER_CAVE, GRAND_CAVE], stormcrest: [OPENER_STORM, CLOSER_STORM, GRAND_STORM], hollowmoon: [OPENER_MOON, CLOSER_MOON, GRAND_MOON], neonvale: [OPENER_NEON, CLOSER_NEON, GRAND_NEON], papermere: [OPENER_PAPER, CLOSER_PAPER, GRAND_PAPER], fairgleam: [OPENER_FAIR, CLOSER_FAIR, GRAND_FAIR], glasshouse: [OPENER_GLASS, CLOSER_GLASS, GRAND_GLASS], rainshrine: [OPENER_SHRINE, CLOSER_SHRINE, GRAND_SHRINE], archivale: [OPENER_LIBRARY, CLOSER_LIBRARY, GRAND_LIBRARY], rootholm: [OPENER_BURROW, CLOSER_BURROW, GRAND_BURROW], playmoor: [OPENER_PLAYROOM, CLOSER_PLAYROOM, GRAND_PLAYROOM], honeyglen: [OPENER_APIARY, CLOSER_APIARY, GRAND_APIARY], sailhaven: [OPENER_HARBOR, CLOSER_HARBOR, GRAND_HARBOR], millstead: [OPENER_MILL, CLOSER_MILL, GRAND_MILL], palmshore: [OPENER_SHORE, CLOSER_SHORE, GRAND_SHORE]};
 const LEVELS = [[2, 3], [4, 2], [5, 2], [6, 3], [8, 3], [10, 3]]; // per rarity: lowest level and how many levels it spreads over (up to 12)
 export const SET_CODE = 'GLF'; // the first set's code; cardInfo reads each creature's own set
 

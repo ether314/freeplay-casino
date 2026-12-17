@@ -126,7 +126,7 @@ export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title
     const word = same.length === 0 ? 'No symmetry' : `${same.length} of 6 moves match`;
     noteEl.textContent = word;
     board.classList.add('done');
-    board.dataset.band = String(band);
+    board.dataset.rank = String(band);
     board.setAttribute('aria-label', `${board.getAttribute('aria-label')} ${word}: ${BAND_LABELS[band]}.`);
     const pay = tables()[band];
     const line = `${BAND_LABELS[band]}`;

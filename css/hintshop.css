@@ -1,0 +1,32 @@
+/* Hint Shop (games lane): a cup that shows "?" and then the hint and then the die, a row of three hint buttons and a row of six face buttons (those the hint rules out are dimmed). */
+.hintshop { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hintshop .game-head { width: 100%; }
+.hnt-board { width: 100%; max-width: 340px; padding: 10px 8px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.hnt-cup { align-self: center; min-width: 110px; min-height: 52px; padding: 0 14px; display: flex; align-items: center; justify-content: center; border-radius: 14px 14px 26px 26px; background: linear-gradient(#5a4a7a, #342a4a); border: 2px solid #1b1230; color: #fffdf6; font-family: var(--display); font-size: 24px; }
+.hnt-cup.hint { color: #ffe28a; font-size: 18px; }
+.hnt-cup.lifted { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; font-size: 30px; }
+.hnt-hints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.hnt-hint { min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 2px; }
+.hnt-name { font-size: 12px; font-weight: 800; line-height: 1.1; text-align: center; }
+.hnt-hint b { font-family: var(--display); font-size: 16px; line-height: 1; }
+.hnt-hint small { font-size: 10px; font-weight: 700; }
+.hnt-hint:disabled, .hnt-face:disabled { cursor: default; opacity: 1; }
+.hnt-hint.picked, .hnt-face.picked { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.7); }
+.hnt-faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.hnt-face { min-height: 48px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: var(--display); font-size: 20px; cursor: pointer; padding: 0; }
+.hnt-face.off { opacity: 0.35; }
+.hnt-face.won { background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; opacity: 1; }
+.hnt-face.lost { background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; opacity: 1; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .hintshop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .hintshop .game-head { grid-column: 1 / -1; }
+  .hintshop .hnt-board { grid-column: 1; grid-row: 2 / span 3; padding: 6px; gap: 4px; }
+  .hintshop .hnt-cup { min-height: 40px; }
+  .hintshop .hnt-hint { min-height: 48px; }
+  .hintshop .hnt-face { min-height: 44px; }
+  .hintshop .dice-message, .hintshop .bj-panel, .hintshop .hint { grid-column: 2; width: 100%; margin: 0; }
+  .hintshop .hint { display: none; }
+  .hintshop .bj-panel { gap: 6px; }
+  .hintshop .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
+  .hintshop .chips .chip { width: 40px; height: 40px; font-size: 12px; }
+}

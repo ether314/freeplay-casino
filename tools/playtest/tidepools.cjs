@@ -20,7 +20,7 @@ const readOf = (page) => page.evaluate(() => {
     cols: [0, 1, 2, 3, 4, 5].map(col),
     total: document.querySelector('.tp-total').textContent,
     water: Number(document.querySelector('.tp-board').dataset.water),
-    band: document.querySelector('.tp-board').dataset.band,
+    band: document.querySelector('.tp-board').dataset.rank,
     lit: [...document.querySelectorAll('.tp-band.on')].map((e) => Number(e.dataset.b)),
   };
 });

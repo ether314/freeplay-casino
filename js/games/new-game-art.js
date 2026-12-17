@@ -1497,3 +1497,301 @@ export const artDiceOrder = () => {
   });
   return frame('diceorder', ...out);
 };
+
+export const artLatticeWalk = () => {
+  // a 6 by 6 grid with a walk of right and down steps from the top-left cell to an exit on the bottom row, the exit gold
+  const out = [];
+  const cell = 17, x0 = 21, y0 = 22;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) out.push(el('rect', { x: x0 + c * cell, y: y0 + r * cell, width: cell - 2, height: cell - 2, rx: 3, fill: 'rgba(255,255,255,0.12)', stroke: 'rgba(255,255,255,0.3)', 'stroke-width': 1 }));
+  const path = [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [3, 2], [3, 3], [4, 3], [5, 3]];
+  const pts = path.map(([r, c]) => `${x0 + c * cell + (cell - 2) / 2},${y0 + r * cell + (cell - 2) / 2}`).join(' ');
+  out.push(el('polyline', { points: pts, fill: 'none', stroke: '#fffdf6', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  out.push(el('rect', { x: x0 + 3 * cell, y: y0 + 5 * cell, width: cell - 2, height: cell - 2, rx: 3, fill: GOLD, stroke: '#fff3c4', 'stroke-width': 2 }));
+  out.push(el('circle', { cx: x0 + (cell - 2) / 2, cy: y0 + (cell - 2) / 2, r: 4.5, fill: TEAL }));
+  return frame('latticewalk', ...out);
+};
+
+export const artUrnDraw = () => {
+  // an urn with six balls (three red, two blue, one gold) and three of them drawn out below it
+  const out = [];
+  out.push(el('path', { d: 'M52 34 Q52 22 66 22 L134 22 Q148 22 148 34 L142 82 Q140 92 128 92 L72 92 Q60 92 58 82 Z', fill: 'rgba(255,255,255,0.1)', stroke: '#b9b2c9', 'stroke-width': 3 }));
+  const inside = [[78, 64, '#c0262d'], [100, 58, '#c0262d'], [122, 64, '#2f5fd0'], [88, 80, '#c0262d'], [112, 80, '#2f5fd0'], [100, 74, GOLD]];
+  inside.forEach(([x, y, f]) => out.push(el('circle', { cx: x, cy: y, r: 9, fill: f, stroke: INK, 'stroke-width': 1.5 })));
+  const drawn = [[60, 116, '#c0262d'], [100, 116, GOLD], [140, 116, '#2f5fd0']];
+  drawn.forEach(([x, y, f], i) => out.push(el('circle', { cx: x, cy: y, r: 11, fill: f, stroke: i === 1 ? '#fff3c4' : INK, 'stroke-width': i === 1 ? 3.5 : 1.5 })));
+  return frame('urndraw', ...out);
+};
+
+export const artRopeSlides = () => {
+  // a track of squares in two rows with a rope (up, teal) and a slide (down, pink) and the token on the end square
+  const out = [];
+  const w = 24, x0 = 12, ys = [50, 84];
+  const pos = (i) => (i < 7 ? [x0 + i * (w + 3), ys[0]] : [x0 + (i - 7) * (w + 3), ys[1]]);
+  for (let i = 0; i <= 12; i++) { const [x, y] = pos(i); out.push(el('rect', { x, y, width: w, height: 28, rx: 5, fill: i === 12 ? GOLD : 'rgba(255,255,255,0.14)', stroke: 'rgba(255,255,255,0.35)', 'stroke-width': 1 })); }
+  const mid = (i) => { const [x, y] = pos(i); return [x + w / 2, y + 14]; };
+  const line = (a, b, c) => { const [x1, y1] = mid(a), [x2, y2] = mid(b); out.push(el('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': 3.5, 'stroke-linecap': 'round' })); };
+  line(3, 8, TEAL); line(11, 4, PINK);
+  const [tx, ty] = mid(12);
+  out.push(el('circle', { cx: tx, cy: ty, r: 7, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  return frame('ropeslides', ...out);
+};
+
+export const artThreeDoors = () => {
+  // three doors: the left one picked (teal), the middle one open and empty (dark), the right one closed with a gold prize glow behind its edge
+  const out = [];
+  const xs = [14, 72, 130];
+  xs.forEach((x, i) => {
+    out.push(el('rect', { x, y: 40, width: 56, height: 84, rx: 8, fill: i === 1 ? '#15111a' : '#7a4a2a', stroke: i === 0 ? TEAL : i === 2 ? GOLD : INK, 'stroke-width': i === 1 ? 2 : 4 }));
+    if (i !== 1) out.push(el('circle', { cx: x + 44, cy: 84, r: 3.5, fill: '#e8c27a' }));
+    const t = el('text', { x: x + 28, y: 72, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: i === 1 ? '#6b6280' : '#fffdf6' });
+    t.textContent = String(i + 1);
+    out.push(t);
+  });
+  return frame('threedoors', ...out);
+};
+
+export const artTileMatch = () => {
+  // four tiles: two of one color (a circle and a square, outlined gold) beside two others
+  const out = [];
+  const tiles = [['#c0262d', 0], ['#c0262d', 1], ['#2f5fd0', 0], ['#1f8a4c', 1]];
+  tiles.forEach(([color, sq], i) => {
+    const x = 20 + i * 42;
+    out.push(el('rect', { x: x - 17, y: 54, width: 34, height: 44, rx: 8, fill: '#fffdf6', stroke: i < 2 ? GOLD : '#7a6a90', 'stroke-width': i < 2 ? 4 : 2 }));
+    if (sq) out.push(el('rect', { x: x - 10, y: 66, width: 20, height: 20, rx: 3, fill: color }));
+    else out.push(el('circle', { cx: x, cy: 76, r: 11, fill: color }));
+  });
+  return frame('tilematch', ...out);
+};
+
+export const artFourDoors = () => {
+  // four doors: the first picked (teal), the middle two open and empty (dark), the last closed with a gold edge
+  const out = [];
+  const xs = [10, 58, 106, 154];
+  xs.forEach((x, i) => {
+    const open = i === 1 || i === 2;
+    out.push(el('rect', { x, y: 42, width: 38, height: 80, rx: 7, fill: open ? '#15111a' : '#7a4a2a', stroke: i === 0 ? TEAL : i === 3 ? GOLD : INK, 'stroke-width': open ? 2 : 4 }));
+    if (!open) out.push(el('circle', { cx: x + 30, cy: 84, r: 3, fill: '#e8c27a' }));
+    const t = el('text', { x: x + 19, y: 78, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: open ? '#6b6280' : '#fffdf6' });
+    t.textContent = String(i + 1);
+    out.push(t);
+  });
+  return frame('fourdoors', ...out);
+};
+
+export const artTreasureDig = () => {
+  // a 3 by 3 field: the middle square carries a gold star (the treasure), the squares touching it are lighter, the dug corner is outlined teal
+  const out = [];
+  const s = 34, x0 = 49, y0 = 30;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const center = r === 1 && c === 1;
+    out.push(el('rect', { x: x0 + c * (s + 4), y: y0 + r * (s + 4), width: s, height: s, rx: 6, fill: center ? GOLD : r === 0 && c === 0 ? '#6a5a3a' : '#4a3a22', stroke: r === 0 && c === 0 ? TEAL : INK, 'stroke-width': r === 0 && c === 0 ? 3.5 : 1.5 }));
+  }
+  const star = el('text', { x: x0 + 1 * (s + 4) + s / 2, y: y0 + 1 * (s + 4) + 26, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: INK });
+  star.textContent = '\u2605';
+  out.push(star);
+  return frame('treasuredig', ...out);
+};
+
+export const artHotCold = () => {
+  // the numbers 1 to 9 as a 3 by 3 keypad: the middle one gold (the hidden number), its neighbours warm, the far corners cold
+  const out = [];
+  const s = 34, x0 = 49, y0 = 30;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const n = r * 3 + c + 1;
+    const fill = n === 5 ? GOLD : [2, 4, 6, 8].includes(n) ? '#a05a2a' : '#2a2330';
+    out.push(el('rect', { x: x0 + c * (s + 4), y: y0 + r * (s + 4), width: s, height: s, rx: 6, fill, stroke: INK, 'stroke-width': 1.5 }));
+    const t = el('text', { x: x0 + c * (s + 4) + s / 2, y: y0 + r * (s + 4) + 24, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: n === 5 ? INK : '#fffdf6' });
+    t.textContent = String(n);
+    out.push(t);
+  }
+  return frame('hotcold', ...out);
+};
+
+export const artBalloonPump = () => {
+  // a round red balloon with a highlight, a knot and a string, and a small pump handle beneath
+  const out = [];
+  out.push(el('ellipse', { cx: 100, cy: 70, rx: 36, ry: 44, fill: '#d83a52', stroke: INK, 'stroke-width': 3 }));
+  out.push(el('ellipse', { cx: 86, cy: 52, rx: 9, ry: 14, fill: 'rgba(255,255,255,0.45)' }));
+  out.push(el('path', { d: 'M94 115 L106 115 L100 122 Z', fill: '#9c1f36', stroke: INK, 'stroke-width': 2 }));
+  out.push(el('path', { d: 'M100 122 Q92 132 100 140', stroke: '#e8e2f5', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round' }));
+  out.push(el('rect', { x: 130, y: 118, width: 44, height: 10, rx: 4, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('balloonpump', ...out);
+};
+
+export const artPairFlip = () => {
+  // a 4 by 3 grid of tiles: two matching star tiles flipped face up (cream with a gold star), the rest face down (violet)
+  const out = [];
+  const s = 30, gap = 6, x0 = 100 - (4 * s + 3 * gap) / 2, y0 = 30;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+    const up = (r === 0 && c === 1) || (r === 2 && c === 2);
+    out.push(el('rect', { x: x0 + c * (s + gap), y: y0 + r * (s + gap), width: s, height: s, rx: 6, fill: up ? '#fffdf6' : '#5a4a7a', stroke: up ? GOLD : INK, 'stroke-width': up ? 3.5 : 1.5 }));
+    const t = el('text', { x: x0 + c * (s + gap) + s / 2, y: y0 + r * (s + gap) + 22, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: up ? '#b8860b' : '#c9bfe0' });
+    t.textContent = up ? '★' : '?';
+    out.push(t);
+  }
+  return frame('pairflip', ...out);
+};
+
+export const artDialWindow = () => {
+  // a ring of twelve sectors with a three-sector window outlined in teal and the pointer's stop gold inside it
+  const out = [];
+  const cx = 100, cy = 82, R = 46;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * 2 * Math.PI;
+    const inWin = i >= 1 && i <= 3;
+    out.push(el('circle', { cx: cx + R * Math.sin(a), cy: cy - R * Math.cos(a), r: 10, fill: i === 2 ? GOLD : '#5a4a7a', stroke: inWin ? TEAL : INK, 'stroke-width': inWin ? 3.5 : 1.5 }));
+  }
+  const t = el('text', { x: cx, y: cy + 8, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 800, fill: GOLD });
+  t.textContent = '×3';
+  out.push(t);
+  return frame('dialwindow', ...out);
+};
+
+export const artBucketPick = () => {
+  // a pyramid of pegs with a gold ball bouncing down it and five buckets under it, the middle one gold
+  const out = [];
+  for (let r = 0; r < 4; r++) for (let k = 0; k <= r; k++) out.push(el('circle', { cx: 100 + (k - r / 2) * 26, cy: 26 + r * 20, r: 3.2, fill: '#e8e2f5' }));
+  out.push(el('circle', { cx: 100 + 13, cy: 84, r: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  for (let b = 0; b < 5; b++) out.push(el('rect', { x: 100 + (b - 2) * 26 - 11, y: 112, width: 22, height: 30, rx: 5, fill: b === 3 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 1.5 }));
+  return frame('bucketpick', ...out);
+};
+
+export const artBracketPick = () => {
+  // a bracket: four players in two matches, two winners, one gold champion
+  const out = [];
+  const line = (d) => el('path', { d, fill: 'none', stroke: '#e8e2f5', 'stroke-width': 3, 'stroke-linecap': 'round' });
+  for (const y of [34, 62, 94, 122]) out.push(el('rect', { x: 28, y: y - 8, width: 38, height: 16, rx: 5, fill: y === 62 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 1.5 }));
+  out.push(line('M66 34 H84 V48 H98'), line('M66 62 H84 V48'), line('M66 94 H84 V108 H98'), line('M66 122 H84 V108'), line('M98 48 H112 V78 H126'), line('M98 108 H112 V78'));
+  out.push(el('rect', { x: 126, y: 66, width: 46, height: 24, rx: 7, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('bracketpick', ...out);
+};
+
+export const artTrackPick = () => {
+  // three lanes with a gold runner in each at a different distance, and a finish line
+  const out = [];
+  const reach = [44, 96, 140];
+  for (let i = 0; i < 3; i++) {
+    const y = 40 + i * 36;
+    out.push(el('rect', { x: 24, y: y - 11, width: 152, height: 22, rx: 11, fill: '#2a2040', stroke: '#6a5a8a', 'stroke-width': 1.5 }));
+    out.push(el('circle', { cx: 36 + reach[i] * 0.85, cy: y, r: 8, fill: i === 2 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 2 }));
+  }
+  out.push(el('rect', { x: 166, y: 26, width: 6, height: 96, fill: '#e8e2f5' }));
+  return frame('trackpick', ...out);
+};
+
+export const artHintShop = () => {
+  // a cup with a question mark over a die, and three hint tags under it
+  const out = [];
+  out.push(el('path', { d: 'M70 34 H130 L122 84 H78 Z', fill: '#5a4a7a', stroke: INK, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+  out.push(el('rect', { x: 84, y: 92, width: 32, height: 32, rx: 6, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  for (const [x, y] of [[93, 101], [107, 101], [100, 108], [93, 115], [107, 115]]) out.push(el('circle', { cx: x, cy: y, r: 2.6, fill: INK }));
+  for (let i = 0; i < 3; i++) out.push(el('rect', { x: 34 + i * 48, y: 134, width: 36, height: 14, rx: 5, fill: i === 1 ? GOLD : '#5a4a7a', stroke: INK, 'stroke-width': 1.5 }));
+  out.push(el('circle', { cx: 100, cy: 58, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 2 }));
+  return frame('hintshop', ...out);
+};
+
+export const artNextCard = () => {
+  // a face-up card beside a face-down card, with an up and a down arrow between them
+  const out = [];
+  out.push(el('rect', { x: 28, y: 44, width: 56, height: 80, rx: 8, fill: '#fffdf6', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('text', { x: 56, y: 96, 'text-anchor': 'middle', 'font-size': 38, 'font-weight': 800, fill: INK }, '3'));
+  out.push(el('rect', { x: 116, y: 44, width: 56, height: 80, rx: 8, fill: '#5a4a7a', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('text', { x: 144, y: 96, 'text-anchor': 'middle', 'font-size': 38, 'font-weight': 800, fill: GOLD }, '?'));
+  out.push(el('path', { d: 'M100 62 L108 74 H92 Z', fill: GOLD, stroke: INK, 'stroke-width': 1.5 }));
+  out.push(el('path', { d: 'M100 106 L92 94 H108 Z', fill: '#e8e2f5', stroke: INK, 'stroke-width': 1.5 }));
+  return frame('nextcard', ...out);
+};
+
+export const artPressWin = () => {
+  // a gold coin that won, an arrow pressing up, and a die waiting beside it
+  const out = [];
+  out.push(el('circle', { cx: 66, cy: 92, r: 34, fill: GOLD, stroke: INK, 'stroke-width': 3 }));
+  out.push(el('text', { x: 66, y: 103, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: INK }, 'H'));
+  out.push(el('path', { d: 'M118 120 V60 M104 74 L118 58 L132 74', fill: 'none', stroke: '#7be0a0', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  out.push(el('rect', { x: 140, y: 74, width: 40, height: 40, rx: 8, fill: '#fffdf6', stroke: INK, 'stroke-width': 2.5 }));
+  for (const [x, y] of [[152, 86], [168, 86], [160, 94], [152, 102], [168, 102]]) out.push(el('circle', { cx: x, cy: y, r: 3, fill: INK }));
+  return frame('presswin', ...out);
+};
+
+export const artTwinWheels = () => {
+  // a red wheel cut in three and a blue wheel cut in four, side by side
+  const out = [];
+  const wheel = (cx, cy, r, n, fill, hi) => {
+    out.push(el('circle', { cx, cy, r, fill, stroke: INK, 'stroke-width': 3 }));
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 - Math.PI / 2;
+      out.push(el('line', { x1: cx, y1: cy, x2: cx + Math.cos(a) * r, y2: cy + Math.sin(a) * r, stroke: INK, 'stroke-width': 2 }));
+    }
+    const a0 = -Math.PI / 2, a1 = a0 + (Math.PI * 2) / n;
+    out.push(el('path', { d: `M${cx} ${cy} L${cx + Math.cos(a0) * r} ${cy + Math.sin(a0) * r} A${r} ${r} 0 0 1 ${cx + Math.cos(a1) * r} ${cy + Math.sin(a1) * r} Z`, fill: hi, stroke: INK, 'stroke-width': 2 }));
+  };
+  wheel(56, 88, 40, 3, '#d9503a', GOLD);
+  wheel(144, 88, 40, 4, '#3a74d9', GOLD);
+  return frame('twinwheels', ...out);
+};
+
+export const artScratchSix = () => {
+  // a scratch card: six cells in two rows, four of them scratched to show gold stars, a coin edge beside it
+  const out = [];
+  out.push(el('rect', { x: 30, y: 36, width: 140, height: 104, rx: 12, fill: '#e8e2f5', stroke: INK, 'stroke-width': 3 }));
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const x = 42 + c * 42, y = 50 + r * 44, on = (r * 3 + c) % 5 !== 4;
+    out.push(el('rect', { x, y, width: 34, height: 36, rx: 7, fill: on ? '#fffdf6' : '#aaa3be', stroke: INK, 'stroke-width': 2 }));
+    if (on) out.push(el('path', { d: `M${x + 17} ${y + 6} l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1 z`, fill: GOLD, stroke: INK, 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
+  }
+  out.push(el('circle', { cx: 160, cy: 132, r: 14, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }));
+  return frame('scratchsix', ...out);
+};
+
+export const artComboLock = () => {
+  // a padlock body with three dials showing digits, a gold shackle above
+  const out = [];
+  out.push(el('path', { d: 'M66 70 V52 a34 34 0 0 1 68 0 V70', fill: 'none', stroke: '#e8e2f5', 'stroke-width': 10, 'stroke-linecap': 'round' }));
+  out.push(el('rect', { x: 36, y: 66, width: 128, height: 82, rx: 14, fill: GOLD, stroke: INK, 'stroke-width': 3 }));
+  [['2', 58], ['7', 100], ['4', 142]].forEach(([d, x], i) => {
+    out.push(el('rect', { x: x - 17, y: 82, width: 34, height: 50, rx: 7, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+    out.push(el('text', { x: x, y: 116, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: INK }, String([2, 7, 4][i] % 5)));
+  });
+  return frame('combolock', ...out);
+};
+
+export const artDartAim = () => {
+  // a dartboard of three rings with a dart in the bull and a gold ring highlighted
+  const out = [];
+  const ring = (r, fill) => out.push(el('circle', { cx: 100, cy: 90, r, fill, stroke: INK, 'stroke-width': 2.5 }));
+  ring(64, '#5a4a7a'); ring(44, '#3a74d9'); ring(24, '#d9503a'); ring(8, GOLD);
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * Math.PI * 2;
+    out.push(el('line', { x1: 100 + Math.cos(a) * 24, y1: 90 + Math.sin(a) * 24, x2: 100 + Math.cos(a) * 64, y2: 90 + Math.sin(a) * 64, stroke: INK, 'stroke-width': 1.5 }));
+  }
+  out.push(el('path', { d: 'M104 86 L150 40', stroke: '#e8e2f5', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  out.push(el('path', { d: 'M150 40 l8 -14 M150 40 l14 -8 M150 40 l10 -10', stroke: '#fffdf6', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('dartaim', ...out);
+};
+
+export const artFrogPond = () => {
+  // a row of lily pads with a green frog on one and gold ripples
+  const out = [];
+  [34, 66, 98, 130, 162].forEach((x, i) => {
+    out.push(el('ellipse', { cx: x, cy: 112, rx: 17, ry: 11, fill: i === 2 ? GOLD : '#2f7a4a', stroke: INK, 'stroke-width': 2.5 }));
+  });
+  out.push(el('ellipse', { cx: 98, cy: 86, rx: 18, ry: 14, fill: '#6bd47a', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('circle', { cx: 90, cy: 74, r: 6, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: 106, cy: 74, r: 6, fill: '#fffdf6', stroke: INK, 'stroke-width': 2 }));
+  out.push(el('circle', { cx: 90, cy: 75, r: 2.4, fill: INK }));
+  out.push(el('circle', { cx: 106, cy: 75, r: 2.4, fill: INK }));
+  out.push(el('path', { d: 'M20 138 Q60 126 100 138 T180 138', fill: 'none', stroke: '#9ad0ff', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+  return frame('frogpond', ...out);
+};
+
+export const artSealedBid = () => {
+  // a face-down house card with a gold seal beside a face-up bid card
+  const out = [];
+  out.push(el('rect', { x: 28, y: 44, width: 62, height: 88, rx: 9, fill: '#5a4a7a', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('circle', { cx: 59, cy: 88, r: 14, fill: GOLD, stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('text', { x: 59, y: 94, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: INK }, '?'));
+  out.push(el('rect', { x: 110, y: 44, width: 62, height: 88, rx: 9, fill: '#fffdf6', stroke: INK, 'stroke-width': 2.5 }));
+  out.push(el('text', { x: 141, y: 102, 'text-anchor': 'middle', 'font-size': 44, 'font-weight': 800, fill: INK }, '5'));
+  out.push(el('path', { d: 'M94 88 H106 M101 82 L107 88 L101 94', fill: 'none', stroke: '#7be0a0', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return frame('sealedbid', ...out);
+};
