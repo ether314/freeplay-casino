@@ -2,6 +2,10 @@
 
 - Auto spins' "Stop if I am down" has a No limit choice after ₿50, so a run is no longer capped at ₿50 of losses; the default limit, the Stop button and the balance check are unchanged.
 
+## Sound: an extra lounge music bed (2026-12-17)
+
+A quiet casino-lounge loop now plays under every screen's own music while music is on: a walking bass, a soft chord pad and a light lead melody in A minor at 96 BPM. It is synthesized live in the browser (no audio files), with the same melody on every visit. It stops when sound is muted and starts again when it is unmuted, and it waits for the first press or tap like the rest of the music. The sound effects are unchanged.
+
 ## Art lane: Coin Pusher's coins are rendered gold coins (2026-12-17)
 - Coin Pusher's coins were flat gold gradient discs. Each is now a rendered coin seen from above, with a milled rim, a raised ring and a star, turned to the coin's own angle as it slides. Size, physics and counting are unchanged.
 - `tools/assets/cointower-coin.py` can now render the coin from straight above; one 3.4 KB picture (`assets/coinpusher/coin.webp`) is drawn 1 to 1 at the screen's pixel density. One small edit in `js/games/coinpusher.js` (logged in `docs/lanes/cross-lane.md`); the old drawn coin is the fallback until the picture loads. `tools/playtest/coinpusher-skin.cjs` reads back the painted pixels and is a step in `tools/assets/check-all.cjs`.
