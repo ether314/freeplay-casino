@@ -247,10 +247,10 @@ def numbers_mask(size):
         cu = bpy.data.curves.new('n%d' % n, 'FONT')
         cu.body = str(n)
         cu.font = font
-        cu.size = 0.245
+        cu.size = 0.31  # as large as a pocket takes: they must read on a phone
         cu.align_x = 'CENTER'
         cu.align_y = 'CENTER'
-        cu.offset = 0.002
+        cu.offset = 0.004
         o = link(bpy.data.objects.new('n%d' % n, cu))
         o.location = (2.89 * math.sin(a), 2.89 * math.cos(a), 0)
         o.rotation_euler = (0, 0, -a)
