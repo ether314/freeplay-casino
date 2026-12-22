@@ -4,14 +4,19 @@
 .threedoors .game-head { width: 100%; }
 .tdr-board { width: 100%; max-width: 340px; padding: 14px 10px 12px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
 .tdr-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.tdr-door { min-height: 120px; aspect-ratio: 1 / 1.45; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 12px 12px 4px 4px; border: 2px solid #1b1230; background: linear-gradient(#7a4a2a, #4a2a16); color: #fffdf6; font-family: inherit; cursor: pointer; }
+.tdr-door { position: relative; min-height: 120px; aspect-ratio: 1 / 1.45; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 12px 12px 4px 4px; border: 2px solid #1b1230; color: #2a1404; font-family: inherit; cursor: pointer; }
+/* The doors are Blender renders (art lane, tools/assets/game-pieces.py): closed, open on an empty room, and open on the prize. All three are named on the closed door (two of them at no size),
+   so they are loaded before the host opens one. The state word wears its own cream label, so it reads on any of the three pictures. */
+.tdr-door { background: #4a2a16 url(../assets/pieces/door-closed.webp) center / 100% 100% no-repeat; }
+.tdr-door::after { content: ''; position: absolute; width: 0; height: 0; background: url(../assets/pieces/door-empty.webp), url(../assets/pieces/door-prize.webp); }
+.tdr-door small { background: #f6e6bc; color: #2a1404; border-radius: 4px; padding: 1px 4px; line-height: 1.2; text-align: center; }
 .tdr-door b { font-family: var(--display); font-size: 34px; line-height: 1; }
 .tdr-door small { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
 .tdr-door:disabled { cursor: default; opacity: 1; }
 .tdr-door.picked { border-color: #7fd0c4; box-shadow: 0 0 12px rgba(127, 208, 196, 0.6); }
-.tdr-door.opened { background: linear-gradient(#2a2330, #15111a); color: #b9b2c9; }
+.tdr-door.opened { background: #15111a url(../assets/pieces/door-empty.webp) center / 100% 100% no-repeat; color: #e8e2f5; }
 .tdr-door.final { border-color: #f2c75c; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }
-.tdr-door.prize { background: linear-gradient(#f2c75c, #c8901a); color: #1b1230; }
+.tdr-door.prize { background: #f2c75c url(../assets/pieces/door-prize.webp) center / 100% 100% no-repeat; color: #1b1230; }
 .tdr-choices { display: flex; gap: 10px; justify-content: center; width: 100%; }
 .tdr-choice { min-height: 48px; min-width: 120px; }
 @media (orientation: landscape) and (max-height: 430px) {

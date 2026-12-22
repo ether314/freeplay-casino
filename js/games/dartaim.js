@@ -37,12 +37,18 @@ export function mountDarts(root, ctx, { pays, title, pct }) {
   const board = h('div', { class: 'dta-board', role: 'group', 'aria-label': 'A dartboard with three rings and twelve wedges, and three aims' });
   const dartSvg = svg('svg', { viewBox: '0 0 200 200', class: 'dta-svg', 'aria-hidden': 'true' });
   const cells = [];
+  // The board and the dart are Blender renders (art lane, tools/assets/game-pieces.py). The drawn wedges stay on top of the picture as the hit lights; if the picture fails, they are the board.
+  const boardArt = svg('image', { href: 'assets/pieces/dartboard.webp', x: '0', y: '0', width: '200', height: '200' });
+  boardArt.addEventListener('load', () => dartSvg.classList.add('has-art'));
+  dartSvg.append(boardArt);
   for (let ring = 0; ring < 3; ring++) for (let n = 0; n < WEDGES; n++) {
     const c = svg('path', { d: wedgePath(R[ring][0], R[ring][1], n), class: 'dta-cell dta-r' + ring + (n % 2 ? ' odd' : ''), 'data-ring': String(ring), 'data-n': String(n) });
     cells.push(c); dartSvg.append(c);
   }
   const dart = svg('circle', { class: 'dta-dart', r: '6', cx: '100', cy: '100', opacity: '0' });
   dartSvg.append(dart);
+  const dartArt = svg('image', { class: 'dta-dart-art', href: 'assets/pieces/dart.webp', x: '50', y: '50', width: '100', height: '100', opacity: '0' }); // its point is the middle of the picture
+  dartSvg.append(dartArt);
   const aimBtns = AIMS.map((name, a) => h('button', { class: 'dta-aim', 'data-aim': String(a), disabled: true, 'aria-label': `Aim at the ${name.toLowerCase()}: bull ${COUNTS[a][0]} in 12 pays ${fmtX(pays[a][0])}, middle ring ${COUNTS[a][1]} in 12 pays ${fmtX(pays[a][1])}, outer ring ${COUNTS[a][2]} in 12 pays ${fmtX(pays[a][2])}`, onclick: () => pick(a) },
     h('span', { class: 'dta-name', text: name }), h('small', { text: pays[a].map(fmtX).join(' · ') })));
   board.append(dartSvg, h('div', { class: 'dta-aims' }, aimBtns));
@@ -68,7 +74,7 @@ export function mountDarts(root, ctx, { pays, title, pct }) {
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
     aimBtns.forEach((c) => (c.disabled = phase !== 'pick'));
   }
-  const reset = () => { cells.forEach((c) => c.classList.remove('hit', 'ringhit')); dart.setAttribute('opacity', '0'); aimBtns.forEach((c) => c.classList.remove('picked', 'won', 'lost')); };
+  const reset = () => { cells.forEach((c) => c.classList.remove('hit', 'ringhit')); dart.setAttribute('opacity', '0'); dartArt.setAttribute('opacity', '0'); aimBtns.forEach((c) => c.classList.remove('picked', 'won', 'lost')); };
 
   function deal() {
     if (busy || dead || phase !== 'idle') return;
@@ -103,6 +109,9 @@ export function mountDarts(root, ctx, { pays, title, pct }) {
     dart.setAttribute('cx', (100 + mid * Math.cos(ang)).toFixed(2));
     dart.setAttribute('cy', (100 + mid * Math.sin(ang)).toFixed(2));
     dart.setAttribute('opacity', '1');
+    dartArt.setAttribute('x', (100 + mid * Math.cos(ang) - 50).toFixed(2));
+    dartArt.setAttribute('y', (100 + mid * Math.sin(ang) - 50).toFixed(2));
+    dartArt.setAttribute('opacity', '1');
     cells.filter((c) => Number(c.dataset.ring) === ring).forEach((c) => c.classList.add('ringhit'));
     cells.find((c) => Number(c.dataset.ring) === ring && Number(c.dataset.n) === n).classList.add('hit');
     sfx('click');

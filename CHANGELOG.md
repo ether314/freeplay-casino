@@ -1,3 +1,7 @@
+## Art lane: real 3D pieces inside Dart Aim, the door games and Balloon Pump (2026-12-22)
+
+- Dart Aim is played on a rendered sisal dartboard with chrome wires, and a brass dart with teal flights now flies into it. The doors of Three Doors and Four Doors are panelled wood with a brass plate and knob; an opened door swings out on a dark room, and the prize door opens on gold coins and gems. Balloon Pump's balloon is glossy latex: red while pumping, gold if it holds, and in shreds when it pops. It is also drawn larger at the low pump counts. Boost versions look the same. Pays and odds are unchanged.
+
 ## Art lane: Horse Race and the free-play cards in 3D (2026-12-22)
 
 - Horse Race's card shows six toy racehorses with their riders on a turf track. Gem Stack, Gem Breaker, Reaction, Catch, Stack, Whack and Memory have rendered cards too: cut gems, candy bricks and a steel ball, an arcade push button, a gold bowl of emeralds, a tower over a night skyline, a mole under a mallet, and a diamond on its card.

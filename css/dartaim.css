@@ -14,6 +14,17 @@
 .dta-cell.ringhit { fill: #e3b45e; }
 .dta-cell.hit { fill: #fff3c4; }
 .dta-dart { fill: #1b1230; stroke: #fffdf6; stroke-width: 2; }
+/* with the rendered board in (js/games/dartaim.js), the wedges are only its lights and the rendered dart takes the dot's place */
+.dta-svg.has-art { overflow: visible; }
+.dta-svg.has-art .dta-cell { fill: transparent; stroke: none; }
+.dta-svg.has-art .dta-cell.ringhit { fill: rgba(255, 208, 90, 0.45); }
+.dta-svg.has-art .dta-cell.hit { fill: rgba(255, 248, 210, 0.75); stroke: #fff3c4; stroke-width: 2; }
+.dta-svg.has-art .dta-dart { display: none; }
+.dta-svg:not(.has-art) .dta-dart-art { display: none; }
+.dta-dart-art { filter: drop-shadow(-4px 5px 3px rgba(0, 0, 0, 0.55)); transform-box: fill-box; transform-origin: 50% 50%; }
+.dta-dart-art[opacity='1'] { animation: dta-throw 0.2s ease-out; }
+@keyframes dta-throw { from { transform: translate(26px, -20px) scale(1.4); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dta-dart-art[opacity='1'] { animation: none; } }
 .dta-aims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
 .dta-aim { min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 10px; border: 2px solid #1b1230; background: linear-gradient(#5a4a7a, #342a4a); color: #fffdf6; font-family: inherit; cursor: pointer; padding: 2px; }
 .dta-name { font-size: 14px; font-weight: 800; line-height: 1.1; }
