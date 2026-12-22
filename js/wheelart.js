@@ -1,7 +1,8 @@
 // The Lucky Wheel's face, drawn from the same SEGMENTS table the game spins on, so the picture cannot drift from the odds.
-// Layers, back to front: a gold rim with glowing bulbs, a dark groove, the slices (a shade from the hub to the edge, gold
-// dividers), the labels (outlined, so they read on any slice, and set along the radius on thin slices so they stay inside
-// them), and a gold hub. It turns with the wheel, so it carries no highlight that would have to stay put.
+// Layers, back to front: the slices (a shade from the hub to the edge, gold dividers), the labels (outlined, so they read on
+// any slice, and set along the radius on thin slices so they stay inside them), and over them a rendered brass rim with lamps
+// and a hub cap (a drawn rim and hub stand in until it loads). It turns with the wheel, so it carries no highlight that
+// would have to stay put.
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, kids = []) => {
   const n = document.createElementNS(NS, tag);
@@ -46,6 +47,8 @@ export function buildWheelArt(segments) {
     bulbs.append(el('circle', { cx: num(x), cy: num(y), r: 2.7, fill: lit ? '#fffbe6' : '#ffd36a', stroke: '#8a5a14', 'stroke-width': 0.5 }));
   }
   svg.append(glows, bulbs);
+  // the drawn rim, lamps and hub: the render below replaces them once it has loaded
+  const drawn = [...svg.querySelectorAll(':scope > circle'), glows, bulbs];
 
   // slices
   let start = 0;
@@ -117,11 +120,26 @@ export function buildWheelArt(segments) {
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(([entry]) => fitLabels(entry.contentRect.width)).observe(svg);
 
   // hub
-  svg.append(
+  const hub = [
     el('circle', { cx: 100, cy: 100, r: 17, fill: 'url(#wa-hub)', stroke: '#5a3a0c', 'stroke-width': 0.8 }),
     el('circle', { cx: 100, cy: 100, r: 9.5, fill: '#6a4310', stroke: '#3a2308', 'stroke-width': 0.6 }),
     el('circle', { cx: 100, cy: 100, r: 6.5, fill: 'url(#wa-hub)' }),
     el('ellipse', { cx: 97, cy: 96.5, rx: 3, ry: 1.6, fill: '#fff', opacity: 0.55 }),
-  );
+  ];
+  svg.append(...hub);
+
+  // the brass rim, its lamps and the hub cap rendered in Blender (tools/assets/money-wheel-rim.py), with a little bloom over the lit lamps. The
+  // drawn ones stay until it has loaded, and for good if it fails. It turns with the wheel, so it is lit the same from every side.
+  const bloom = el('g', { filter: 'url(#wa-glow)', opacity: 0.75 });
+  for (let i = 0; i < BULBS; i += 2) {
+    const [x, y] = point(93.2, (i / BULBS) * 360);
+    bloom.append(el('circle', { cx: num(x), cy: num(y), r: 4.2, fill: '#fff1c0' }));
+  }
+  const render = el('image', { href: 'assets/wheel/rim.webp', x: 0, y: 0, width: 200, height: 200 });
+  render.addEventListener('load', () => {
+    for (const n of [...drawn, ...hub]) n.remove();
+    render.after(bloom);
+  }, { once: true });
+  svg.append(render);
   return { svg };
 }

@@ -1,3 +1,7 @@
+## Art lane: the Lucky Wheel has a rendered brass rim (2026-12-22)
+
+- The wheel's rim, lamps and hub are now modeled in Blender: turned brass with a row of small studs, 24 glass lamps and a domed hub cap. The colored slices and labels are drawn from the odds as before. One picture of 106 KB, loaded with the wheel; the old drawn rim shows until it arrives.
+
 ## Art lane: the bet chips are rendered clay chips (2026-12-22)
 
 - The ₿1, ₿5, ₿10 and ₿50 chips are now modeled in Blender: clay with striped edge spots, pressed diamonds, a raised gold ring and a matte center, in place of the flat drawn ones. Every game with chips gets them. Four pictures of about 22 KB each.

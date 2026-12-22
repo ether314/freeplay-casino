@@ -929,6 +929,20 @@
   "path": "assets/machine/gemrush-plaque-boost-band-480-lossless.webp",
   "reading": 47.8
  },
+ "rim.webp": {
+  "boxes": [
+   504,
+   520,
+   680,
+   756,
+   768
+  ],
+  "bytes": 106046,
+  "level": 20,
+  "master": "assets/wheel/rim.png",
+  "path": "assets/wheel/rim.webp",
+  "reading": 42.5
+ },
  "roulette-wheel.webp": {
   "boxes": [
    540,
