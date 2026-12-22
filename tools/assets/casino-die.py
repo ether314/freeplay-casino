@@ -4,7 +4,7 @@
 # Art lane, 2026-12-14, the owner's goal "use the same skills like blender or gimp to make the dice games way more hyper realistic", and
 # 2026-12-22 ("make the assets hyper realistic ... roulette wheel, dice").
 #
-#   blender -b -P tools/assets/casino-die.py -- --out DIR [--size 384] [--samples 96] [--color red|ivory|green|all] [--set rest|tumble|all] [--only 3]
+#   blender -b -P tools/assets/casino-die.py -- --out DIR [--size 384] [--samples 64] [--color red|ivory|green|all] [--set rest|tumble|all] [--only 3]
 #
 # Pictures (PNG, transparent background, the shadow baked in by a shadow-catcher plane):
 #   rest-<color>-<value>-<variant>.png   the die resting on felt, <value> up, three-quarter view; <variant> is the turn of the die on the felt (0..2),
@@ -30,13 +30,14 @@ def opt(name, default):
 
 OUT = opt("--out", "/tmp/casino-die")
 SIZE = int(opt("--size", "384"))
-SAMPLES = int(opt("--samples", "96"))
+SAMPLES = int(opt("--samples", "64"))
 SS = int(opt("--ss", "2"))  # supersampling: render at SS times the size, then shrink: the noise averages out (no denoiser in this Blender build)
 COLORS = ["red", "ivory", "green"] if opt("--color", "all") == "all" else [opt("--color", "all")]
 SETS = ["rest", "tumble"] if opt("--set", "all") == "all" else [opt("--set", "all")]
 ONLY = int(opt("--only", "0"))
-# the camera's height above the felt, in degrees: the resting die is read from its top face, so the rest set is shot steeper (58) than the tumble set (36)
-PITCH = float(opt("--pitch", "36"))
+# the camera's height above the felt, in degrees: the resting die is read from its top face, so the rest set is shot steeper (58) than the tumble set (36).
+# --pitch sets one angle for both sets; without it each set gets its own (a run without the flag once shot the resting dice at 36).
+PITCH = {s: float(opt("--pitch", d)) for s, d in (("rest", "58"), ("tumble", "36"))}
 os.makedirs(OUT, exist_ok=True)
 
 HALF = 1.0  # the cube is 2 units on a side (19 mm, so 1 unit is 9.5 mm)
@@ -190,6 +191,14 @@ def build_die(color):
     return cube, paint
 
 
+def aim(sc, which):
+    pitch = math.radians(PITCH[which])
+    dist = 15.5
+    cam = sc.camera
+    cam.location = (0, -dist * math.cos(pitch), dist * math.sin(pitch) + 0.9)
+    cam.rotation_euler = (Vector((0, 0, 0.75)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+
+
 def build_scene():
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
@@ -290,16 +299,11 @@ def build_scene():
     softbox("box-left", (-8.0, -1.0, 3.0), 1.6, 6.0, 2.4, (0.86, 0.92, 1.0))
     softbox("box-right", (8.0, 1.5, 3.5), 0.9, 6.0, 2.0, (1.0, 0.86, 0.72))
     softbox("box-front", (-1.0, -9.0, 2.0), 7.0, 0.7, 1.2, (1.0, 0.98, 0.95))
-    # camera: 85 mm, three-quarter view from the front, PITCH degrees above the felt
+    # camera: 85 mm, three-quarter view from the front (aim() sets its height for each set)
     bpy.ops.object.camera_add()
     cam = bpy.context.object
     cam.data.lens = 85
     cam.data.sensor_width = 36
-    dist = 15.5
-    pitch = math.radians(PITCH)
-    cam.location = (0, -dist * math.cos(pitch), dist * math.sin(pitch) + 0.9)
-    tgt = Vector((0, 0, 0.75))
-    cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
     sc.camera = cam
     return sc
 
@@ -326,6 +330,7 @@ def main():
         cube.parent = parent
         paint.parent = parent
         if "rest" in SETS:
+            aim(sc, "rest")
             for value in range(1, 7):
                 if ONLY and value != ONLY:
                     continue
@@ -339,6 +344,7 @@ def main():
                     render(os.path.join(OUT, f"rest-{color}-{value}-{variant}.png"))
                     print("rendered", color, value, variant, flush=True)
         if "tumble" in SETS:
+            aim(sc, "tumble")
             rnd = random.Random(7)
             sc.render.use_motion_blur = True
             sc.render.motion_blur_shutter = 0.6
