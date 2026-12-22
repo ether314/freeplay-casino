@@ -1,3 +1,10 @@
+## Art lane: the roulette wheel rebuilt in Blender (2026-12-22)
+
+- Roulette's live 3D wheel is now one modeled wheel: a lacquered mahogany bowl with brass trim and eight chrome diamonds, numbered pockets between chrome frets, a burl veneer cone, a brass turret, and reflections from a rendered room. The ball settles in the pocket as before; odds and timing are unchanged.
+- The lobby's roulette tile is a render of that same wheel. The old one had overlapping pockets and no numbers.
+- Weight: the game downloads 69 KB of new wheel files (no model file: the shape is 3 KB and the game builds it). The lobby tile is larger on sharp screens, 170 KB instead of 114 KB at 3x and up.
+- One script, `tools/assets/roulette-model.py`, makes all of it; `tools/playtest/wheel-model.cjs` checks the wheel loads and refuses a shape whose numbers differ from the game's.
+
 ## Slot machine
 
 - Auto spins' "Stop if I am down" has a No limit choice after ₿50, so a run is no longer capped at ₿50 of losses; the default limit, the Stop button and the balance check are unchanged.

@@ -866,11 +866,11 @@
    698,
    720
   ],
-  "bytes": 114228,
-  "level": 20,
+  "bytes": 169898,
+  "level": 40,
   "master": "assets/machine/roulette-wheel.png",
   "path": "assets/machine/roulette-wheel.webp",
-  "reading": 43.5
+  "reading": 44.1
  },
  "ruby-288.webp": {
   "boxes": [

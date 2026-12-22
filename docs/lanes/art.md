@@ -17570,3 +17570,11 @@ QUEUE 257 (open, each with its check; written 2026-12-16):
 1. Vision: the gate's `json-shapes` row names the covers shape too when the gate runs `--covers` (it is then four shapes). Check: `--covers` prints the row with `4 shapes ok`.
 2. Vision: `json-shapes.sh` records its last result in the lane notes' log line at the top, so the notes show the shape state without a run. Check: the notes' top line names the last json-shapes result. (Notes-only: a RUN line would make a merge conflict, so this is a hand-written line; see queue 239 (3).)
 3. Vision: a shape check for the `--json` verdicts' `tree` field values (clean or dirty tree), so a dirty verdict is never read as clean. Check: `json-shapes.sh` fails when `tree` is neither `clean tree` nor a dirty-tree string.
+
+## Blender realism pass (2026-12-22, the owner: "you use blender to make the assets hyper realeistic for the casino like routlette whjeel, dice and other assets")
+
+Order: (1) the roulette wheel, (2) the dice, (3) chips and the other pieces. Blender 4.0.2 and python3-numpy come from apt each session (not in the setup script).
+
+RESULT (1), 2026-12-22, DONE: the wheel. `tools/assets/roulette-model.py` models it once and writes the shape (`assets/roulette/wheel.json`, lathe profiles with Blender-baked shading), the rotor picture, the studio map and the 576 px lobby master; `js/wheel3d.js` rebuilds the meshes from the shape. `roulette-wheel-copies.py` replaces the four old per-size scripts. Checks: `tools/playtest/wheel-model.cjs` 0 findings (68,680 bytes of the wheel's own files; a shape with two numbers swapped is refused), `near-lossless-copies.py --check` 44 copies 0 under floor, roulette-spin-result, -pick, -boost, wheel-result, wheel-labels, wheel-glass pass. `stage-skin.cjs` has one failure that is not this change (the Lucky Seven lobby tile shows no cover, `cover-luckyseven.webp`): open item below.
+Decisions: no GLB download (the wheel is turned parts, so the game builds them from 3 KB); the 576 copy is near-lossless level 40 (170 KB, 44 dB; rejected: lossy q90 at 87 KB, which looks the same at 4x zoom but reads 37 dB, under the lane's 42 dB bar); the 3x+ tile therefore costs 56 KB more than before.
+Open: (a) `stage-skin.cjs` expects `assets/tables/cover-luckyseven.webp` on the lobby tile and finds none. Check: stage-skin exits 0.
