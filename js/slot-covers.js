@@ -120,6 +120,7 @@ for (const id of [
 for (const id of [
   'latticewalk', 'urndraw', 'ropeslides', 'threedoors', 'tilematch', 'fourdoors', 'treasuredig', 'hotcold', 'balloonpump', 'pairflip', 'dialwindow', 'bucketpick',
   'bracketpick', 'trackpick', 'hintshop', 'nextcard', 'presswin', 'twinwheels', 'scratchsix', 'combolock', 'dartaim', 'frogpond', 'sealedbid', 'lottery',
+  'horses', 'gemstack', 'gembreaker', 'reaction', 'catch', 'stack', 'whack', 'memory',   // the race and the free-play games
 ]) TABLE_COVERS[id] = `assets/tables/cover-${id}.webp`;
 
 export const tableArt = (id, boost = false) => () =>

@@ -1,3 +1,7 @@
+## Art lane: Horse Race and the free-play cards in 3D (2026-12-22)
+
+- Horse Race's card shows six toy racehorses with their riders on a turf track. Gem Stack, Gem Breaker, Reaction, Catch, Stack, Whack and Memory have rendered cards too: cut gems, candy bricks and a steel ball, an arcade push button, a gold bowl of emeralds, a tower over a night skyline, a mole under a mallet, and a diamond on its card.
+
 ## Art lane: real 3D pictures on 25 lobby cards (2026-12-22)
 
 - Twenty-three games showed a flat icon on their lobby card (balloon, padlock, dartboard, doors, urn and so on), and Lottery showed one too. Each card is now a picture of real objects rendered in Blender: a glass urn with balls, a brass padlock, a sisal dartboard with a steel dart, a wire ball cage, wooden doors, a rope and a slide, and the rest. Their Boost versions share them. Boost Dice now shows the casino dice instead of the old gold-edged ones.
