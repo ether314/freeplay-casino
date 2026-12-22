@@ -937,11 +937,11 @@
    756,
    768
   ],
-  "bytes": 106046,
+  "bytes": 111974,
   "level": 20,
   "master": "assets/wheel/rim.png",
   "path": "assets/wheel/rim.webp",
-  "reading": 42.5
+  "reading": 42.3
  },
  "roulette-wheel.webp": {
   "boxes": [

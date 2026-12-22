@@ -146,14 +146,20 @@ for i in range(BULBS):
     bpy.ops.object.shade_smooth()
 
 # the hub: one large domed cap in satin brass (rough enough that the ring of light reads as a soft shade, not as rings), a groove and a bead
-hub_brass = material('hub-brass', (1.0, 0.78, 0.36), 0.40, metallic=1.0)
+hub_brass = material('hub-brass', (1.0, 0.76, 0.32), 0.24, metallic=1.0)
 hub = [(0.118 * math.sin(t / 24 * 1.25), 0.045 + 0.150 * math.cos(t / 24 * 1.25), 1) for t in range(25)]
-hub += [(0.120, 0.050, 2), (0.132, 0.050, 0)]
-hub += arc(0.132, 0.170, 0.034, 0.048, 14, 0)[1:]
+hub += [(0.120, 0.050, 2), (0.127, 0.050, 0)]
+hub += arc(0.127, 0.170, 0.034, 0.048, 14, 0)[1:]
 hub += [(0.176, 0.000, 2)]
 lathe('hub', hub, [brass, hub_brass, lacquer])
 
 world(s)
+# one soft lamp straight over the axle: the polished cap gets a highlight at its crown, which stays put as the wheel turns
+lamp = bpy.data.lights.new('over-the-axle', 'AREA')
+lamp.shape, lamp.size, lamp.energy, lamp.color = 'DISK', 0.34, 3.0, (1.0, 0.96, 0.88)
+lamp_ob = bpy.data.objects.new('over-the-axle', lamp)
+lamp_ob.location = (0, 0, 0.75)
+s.collection.objects.link(lamp_ob)
 cam_data = bpy.data.cameras.new('top')
 cam_data.type = 'ORTHO'
 cam_data.ortho_scale = 2.0
