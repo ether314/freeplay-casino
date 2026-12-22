@@ -1,3 +1,8 @@
+## Art lane: the dice are polished casino dice (2026-12-22)
+
+- The red and green dice are now clear acetate, like real casino dice: the far pips show faintly inside, and each face has a soft sheen. The ivory dice have the same sheen. This is every dice game's table and roll, and the dice on the lobby cards.
+- Same size and position as before, and about the same download (sheets 669 to 674 KB, the 54 lobby cards 900 to 904 KB).
+
 ## Art lane: the roulette wheel rebuilt in Blender (2026-12-22)
 
 - Roulette's live 3D wheel is now one modeled wheel: a lacquered mahogany bowl with brass trim and eight chrome diamonds, numbered pockets between chrome frets, a burl veneer cone, a brass turret, and reflections from a rendered room. The ball settles in the pocket as before; odds and timing are unchanged.
