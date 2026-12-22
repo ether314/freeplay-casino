@@ -956,6 +956,25 @@ def s_dartaim():
         fl.matrix_world = Matrix.Translation(tip) @ rot
 
 
+def frog(fx, fy):
+    """A toy frog sitting on z = 0.2, facing -y."""
+    skin = textured(mat("#4cc43a", 0.22, coat=0.9), 7, 0.12, ("#38a828", "#66d44a"))
+    belly = mat("#e8f0a0", 0.3, coat=0.7)
+    sphere(0.62, skin, (fx, fy + 0.08, 0.72), (1.0, 1.12, 0.78), (16, 0, 0))
+    sphere(0.45, belly, (fx, fy - 0.3, 0.62), (0.95, 0.72, 0.74))
+    sphere(0.48, skin, (fx, fy - 0.24, 1.14), (1.15, 0.92, 0.68))
+    for sx in (-1, 1):
+        sphere(0.23, skin, (fx + sx * 0.3, fy - 0.24, 1.42))
+        sphere(0.18, lacquer("#f8f6ea", 0.05), (fx + sx * 0.31, fy - 0.38, 1.47))
+        sphere(0.095, lacquer("#0a0a0a", 0.02), (fx + sx * 0.31, fy - 0.535, 1.485))
+        sphere(0.4, skin, (fx + sx * 0.6, fy + 0.1, 0.42), (0.72, 1.15, 0.6), (0, 0, sx * 22))
+        tube([(fx + sx * 0.36, fy - 0.3, 0.75), (fx + sx * 0.5, fy - 0.55, 0.45), (fx + sx * 0.44, fy - 0.72, 0.26)], 0.1, skin)
+        for t in (-1, 0, 1):
+            tube([(fx + sx * 0.44, fy - 0.72, 0.24), (fx + sx * 0.44 + t * 0.15, fy - 0.92, 0.22)], 0.045, skin, smooth=False)
+            tube([(fx + sx * 0.72, fy - 0.2, 0.24), (fx + sx * 0.88 + t * 0.13, fy - 0.52, 0.22)], 0.045, skin, smooth=False)
+    tube([(fx - 0.3, fy - 0.66, 1.08), (fx, fy - 0.69, 1.02), (fx + 0.3, fy - 0.66, 1.08)], 0.018, mat("#14401a", 0.6))
+
+
 def s_frogpond():
     studio(34, 9.4, (0, -0.15, 0.55))
     water = textured(mat("#063a48", 0.03, coat=1.0), 1.6, 0.22)
@@ -973,22 +992,7 @@ def s_frogpond():
     leaf = textured(mat("#2a8a34", 0.35, coat=0.5), 5, 0.25, ("#1c6a28", "#3aa040"))
     for i, (x, y) in enumerate(((-3.0, -0.3), (-1.55, 0.55), (0.0, -0.25), (1.6, 0.6), (3.0, -0.35))):
         pad(x, y, 0.78 if i != 2 else 1.05, gold(0.3) if i == 2 else leaf, (200, 320, 230, 20, 150)[i])
-    skin = textured(mat("#4cc43a", 0.22, coat=0.9), 7, 0.12, ("#38a828", "#66d44a"))
-    belly = mat("#e8f0a0", 0.3, coat=0.7)
-    fx, fy = 0.0, -0.25
-    sphere(0.62, skin, (fx, fy + 0.08, 0.72), (1.0, 1.12, 0.78), (16, 0, 0))
-    sphere(0.45, belly, (fx, fy - 0.3, 0.62), (0.95, 0.72, 0.74))
-    sphere(0.48, skin, (fx, fy - 0.24, 1.14), (1.15, 0.92, 0.68))
-    for sx in (-1, 1):
-        sphere(0.23, skin, (fx + sx * 0.3, fy - 0.24, 1.42))
-        sphere(0.18, lacquer("#f8f6ea", 0.05), (fx + sx * 0.31, fy - 0.38, 1.47))
-        sphere(0.095, lacquer("#0a0a0a", 0.02), (fx + sx * 0.31, fy - 0.535, 1.485))
-        sphere(0.4, skin, (fx + sx * 0.6, fy + 0.1, 0.42), (0.72, 1.15, 0.6), (0, 0, sx * 22))
-        tube([(fx + sx * 0.36, fy - 0.3, 0.75), (fx + sx * 0.5, fy - 0.55, 0.45), (fx + sx * 0.44, fy - 0.72, 0.26)], 0.1, skin)
-        for t in (-1, 0, 1):
-            tube([(fx + sx * 0.44, fy - 0.72, 0.24), (fx + sx * 0.44 + t * 0.15, fy - 0.92, 0.22)], 0.045, skin, smooth=False)
-            tube([(fx + sx * 0.72, fy - 0.2, 0.24), (fx + sx * 0.88 + t * 0.13, fy - 0.52, 0.22)], 0.045, skin, smooth=False)
-    tube([(fx - 0.3, fy - 0.66, 1.08), (fx, fy - 0.69, 1.02), (fx + 0.3, fy - 0.66, 1.08)], 0.018, mat("#14401a", 0.6))
+    frog(0.0, -0.25)
 
 
 def s_sealedbid():

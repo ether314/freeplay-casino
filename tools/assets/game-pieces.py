@@ -16,7 +16,9 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435), "door-empty": (300, 435), "door-prize": (300, 435),
          "balloon-red": (312, 360), "balloon-gold": (312, 360), "balloon-popped": (312, 360),
          "ball-red": (168, 168), "ball-blue": (168, 168), "ball-gold": (168, 168), "tile": (192, 240), "tile-lit": (192, 240), "tile-back": (192, 240),
-         "wheel-red": (384, 384), "wheel-blue": (384, 384), **{"horse-%d" % i: (276, 204) for i in range(1, 7)}}
+         "wheel-red": (384, 384), "wheel-blue": (384, 384), **{"horse-%d" % i: (276, 204) for i in range(1, 7)},
+         "frog": (144, 144), "lilypad": (144, 112), "foil-silver": (240, 160), "foil-gold": (240, 160),
+         "drum": (168, 138), "drum-hit": (168, 138), "drum-miss": (168, 138), "dial": (600, 600)}
 
 
 def wanted():
@@ -329,6 +331,109 @@ def horse_piece(i):
 
 for _i in range(1, 7):
     globals()["p_horse_%d" % _i] = lambda i=_i: horse_piece(i)
+
+
+# ---------------- Frog Pond
+def p_frog():
+    G.SAMPLES = max(G.SAMPLES, 1)
+    G.studio(30, 2.12, (0, -0.15, 0.76))
+    for o in list(bpy.context.scene.collection.objects):
+        if o.type == "MESH" and o.is_shadow_catcher:
+            bpy.data.objects.remove(o)
+    bpy.context.scene.render.resolution_x, bpy.context.scene.render.resolution_y = 288, 288
+    G.frog(0.0, 0.0)
+
+
+def p_lilypad():
+    front("lilypad", 2.1, 1.0, True)
+    leaf = G.textured(G.mat("#2c9038", 0.32, coat=0.6), 5, 0.3, ("#1f7a2c", "#46b04a"))
+    pts = [(0, 0)] + [(0.99 * math.cos(math.radians(a)), 0.76 * math.sin(math.radians(a))) for a in range(104, 437, 6)]
+    G.prism(pts, 0.16, leaf, (0, 0.1, 1.0), (90, 0, 0), round_=0.06)
+    vein = G.mat("#7ac860", 0.4)
+    for a in (150, 195, 240, 285, 330, 20, 65):
+        G.tube([(0, -0.08, 1.0), (0.8 * math.cos(math.radians(a)), -0.08, 1.0 + 0.6 * math.sin(math.radians(a)))], 0.012, vein, smooth=False)
+
+
+# ---------------- scratch foil: a crumpled metal plate
+def foil(name, color, figure):
+    """Crumpled leaf: a grid with jittered heights, flat shaded, so every facet catches the light differently."""
+    front(name, 3.0, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    rnd = random.Random(31 if "gold" in name else 17)
+    nx, ny = 11, 8
+    verts, faces = [], []
+    for j in range(ny + 1):
+        for i in range(nx + 1):
+            edge = i in (0, nx) or j in (0, ny)
+            x = -1.48 + 2.96 * i / nx + (0 if edge else rnd.uniform(-0.09, 0.09))
+            z = 0.02 + 1.96 * j / ny + (0 if edge else rnd.uniform(-0.08, 0.08))
+            verts.append((x, 0.1 + (0 if edge else rnd.uniform(-0.045, 0.045)), z))
+    for j in range(ny):
+        for i in range(nx):
+            a = j * (nx + 1) + i
+            quad = (a, a + 1, a + nx + 2, a + nx + 1)
+            faces += [(quad[0], quad[1], quad[2]), (quad[0], quad[2], quad[3])]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    shades = []
+    for c in (figure[0], color, figure[1]):
+        m = G.mat(c, 0.28, metal=0.7, coat=0.5, emit=0.16)
+        m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = G.lin(c)
+        me.materials.append(m)
+        shades.append(m)
+    for p in me.polygons:
+        p.material_index = rnd.choice((0, 1, 1, 1, 2))
+        p.use_smooth = False
+    G.link(bpy.data.objects.new(name, me))
+
+
+def p_foil_silver():
+    foil("foil-silver", "#cdd2de", ("#9aa0b0", "#f6f8ff"))
+
+
+def p_foil_gold():
+    foil("foil-gold", "#f2c04a", ("#c08a1c", "#ffe9a0"))
+
+
+# ---------------- Combo Lock: a brass window on an ivory drum, the game's digit sits on top
+def drum(name, color, emit):
+    front(name, 2.0, 0.82, True)
+    body = G.mat(color, 0.3, coat=0.6, emit=emit)
+    body.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = G.lin(color)
+    G.cyl(0.9, 1.56, body, (0, 0.55, 0.82), (0, 90, 0), round_=0.03)  # the drum's curve catches the light in a band
+    brass = G.gold(0.22)
+    for z in (0.09, 1.55):
+        G.box((1.96, 0.3, 0.16), brass, (0, -0.4, z), round_=0.07)
+    for x in (-0.9, 0.9):
+        G.box((0.18, 0.3, 1.6), brass, (x, -0.4, 0.82), round_=0.07)
+        for z in (0.2, 1.44):
+            G.sphere(0.05, G.steel(0.15), (x, -0.58, z))
+
+
+def p_drum():
+    drum("drum", "#f6efdc", 0.12)
+
+
+def p_drum_hit():
+    drum("drum-hit", "#5fd68c", 0.16)
+
+
+def p_drum_miss():
+    drum("drum-miss", "#3a3244", 0.05)
+
+
+# ---------------- Dial Window: a walnut dial with a brass rim and a gold pin where the game marks its center
+def p_dial():
+    front("dial", 10.0, 5.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    G.cyl(4.94, 0.4, G.walnut(), (0, 0.4, 5.0), (90, 0, 0), round_=0.14)
+    G.ring(4.8, 0.17, G.gold(0.2), (0, 0.16, 5.0), (90, 0, 0))
+    G.ring(2.45, 0.08, G.gold(0.2), (0, 0.16, 5.0), (90, 0, 0))
+    for i in range(12):
+        a = math.radians(i * 30 + 15)
+        G.tube([(2.6 * math.sin(a), 0.18, 5.0 + 2.6 * math.cos(a)), (4.6 * math.sin(a), 0.18, 5.0 + 4.6 * math.cos(a))], 0.03, G.gold(0.2), smooth=False)
+    G.cyl(0.55, 0.2, G.gold(0.16), (0, 0.1, 5.0), (90, 0, 0), round_=0.08)
+    G.sphere(0.24, G.gold(0.1), (0, -0.05, 5.0))
 
 
 def main():

@@ -34,3 +34,7 @@
   body .game.scratch .sc-screen { gap: 8px; }
   body .game.scratch .bj-panel { margin-top: 8px; gap: 8px; }
 }
+
+/* The scratch panel is Blender-rendered gold foil (art lane, tools/assets/game-pieces.py). */
+.sc-foil { background: url(../assets/pieces/foil-gold.webp) center / cover no-repeat; }
+.sc-foil::after { background: none; }

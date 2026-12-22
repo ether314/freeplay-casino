@@ -32,3 +32,8 @@
   .combolock .clk-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .combolock .bj-panel { gap: 4px; }
 }
+
+/* The dials' windows are Blender renders (art lane, tools/assets/game-pieces.py): an ivory drum in a brass frame, green for a match, dark for a miss. */
+.clk-digit { background: url(../assets/pieces/drum.webp) center / 100% 100% no-repeat; border-color: transparent; }
+.clk-digit.hit { background: url(../assets/pieces/drum-hit.webp) center / 100% 100% no-repeat; }
+.clk-digit.miss { background: url(../assets/pieces/drum-miss.webp) center / 100% 100% no-repeat; }

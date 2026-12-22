@@ -30,3 +30,7 @@
   .frogpond .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
   .frogpond .chips .chip { width: 40px; height: 40px; font-size: 12px; }
 }
+
+/* The frog and the lily pads are Blender renders (art lane, tools/assets/game-pieces.py). */
+.frg-frog { font-size: 0; background: url(../assets/pieces/frog.webp) center / contain no-repeat; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); }
+.frg-pad:not(.bank):not(.landed) { background: url(../assets/pieces/lilypad.webp) center / 100% 100% no-repeat; border-color: transparent; text-shadow: 0 1px 3px #0a2a10, 0 0 2px #0a2a10; }

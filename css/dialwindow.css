@@ -31,3 +31,7 @@
   .dialwindow .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
   .dialwindow .chips .chip { width: 40px; height: 40px; font-size: 12px; }
 }
+
+/* The dial is a Blender render (art lane, tools/assets/game-pieces.py): walnut with a brass rim and a gold pin; the twelve numbers sit on it. */
+.dwn-dial { background: url(../assets/pieces/dial.webp) center / contain no-repeat; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5); }
+.dwn-centre { font-size: 0; }

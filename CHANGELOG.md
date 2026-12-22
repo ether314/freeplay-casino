@@ -1,3 +1,7 @@
+## Art lane: foil, lock drums, a dial, a frog pond and earth tiles (2026-12-22)
+
+- Scratch Six is covered in silver foil and Scratch Card in gold foil. Combo Lock's digits sit on ivory drums in brass frames, green for a match. Dial Window has a walnut dial with a brass rim. Frog Pond has a rendered frog and lily pads. Treasure Dig and Hot and Cold are dug in rendered earth, with a gold tile for the prize. Boost versions look the same. Pays and odds are unchanged.
+
 ## Art lane: rendered racehorses and Twin Wheels (2026-12-22)
 
 - Horse Race's runners are now rendered toy racehorses with jockeys in the lane colors, each with its own coat and a small number on the saddle cloth. Twin Wheels spins two rendered brass-rimmed wheels, red with three sectors and blue with four, and each stops with its number under a gold pointer. Boost versions look the same. Pays and odds are unchanged.

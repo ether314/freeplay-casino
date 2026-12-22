@@ -29,3 +29,6 @@
   .scratchsix .scx-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .scratchsix .bj-panel { gap: 4px; }
 }
+
+/* The covered cells are Blender-rendered silver foil (art lane, tools/assets/game-pieces.py). */
+.scx-cell.covered { background: url(../assets/pieces/foil-silver.webp) center / 100% 100% no-repeat; border-color: transparent; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45); }

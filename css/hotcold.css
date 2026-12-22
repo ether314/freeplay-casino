@@ -24,3 +24,9 @@
   .hotcold .hint { display: none; }
   .hotcold .bj-panel { gap: 6px; }
 }
+
+/* The squares are Gem Dig's rendered earth tiles (assets/gemdig/plates.webp): packed earth, a blue-lit pit for cold, an ember for hot, and a gold tile for the spot itself (art lane). */
+.hcl-cell.hcl-cell { background: url(../assets/gemdig/plates.webp) 0 0 / 400% 100% no-repeat; color: #fffdf6; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+.hcl-cell.hcl-cell.cold { background-position: 66.667% 0; }
+.hcl-cell.hcl-cell.hot { background-position: 100% 0; }
+.hcl-cell.hcl-cell.exact { background: url(../assets/pieces/tile-lit.webp) center / 100% 100% no-repeat; color: #1b1230; text-shadow: none; }
