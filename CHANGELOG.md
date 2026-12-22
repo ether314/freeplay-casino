@@ -1,3 +1,7 @@
+## Art lane: rendered racehorses and Twin Wheels (2026-12-22)
+
+- Horse Race's runners are now rendered toy racehorses with jockeys in the lane colors, each with its own coat and a small number on the saddle cloth. Twin Wheels spins two rendered brass-rimmed wheels, red with three sectors and blue with four, and each stops with its number under a gold pointer. Boost versions look the same. Pays and odds are unchanged.
+
 ## Art lane: cards, balls, tiles and coins in twelve more games (2026-12-22)
 
 - Next Card, Sealed Bid and Multiplier Duo now use the casino's rendered card back, and turned cards are cream with a gold line. Urn Draw draws glossy red, blue and gold balls. Bucket Pick and Track Pick move a gold ball. Tile Match and Pair Flip use rendered ivory and violet tiles. Heads Row, Roll Flip and Press Your Win flip the rendered gold and steel coins, and Hint Shop's lifted cup and Press Your Win's second throw show a real die. Boost versions look the same. Pays and odds are unchanged.

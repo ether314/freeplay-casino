@@ -15,7 +15,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 # name: (width, height) in pixels, three device pixels to a CSS pixel of the box it fills
 SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435), "door-empty": (300, 435), "door-prize": (300, 435),
          "balloon-red": (312, 360), "balloon-gold": (312, 360), "balloon-popped": (312, 360),
-         "ball-red": (168, 168), "ball-blue": (168, 168), "ball-gold": (168, 168), "tile": (192, 240), "tile-lit": (192, 240), "tile-back": (192, 240)}
+         "ball-red": (168, 168), "ball-blue": (168, 168), "ball-gold": (168, 168), "tile": (192, 240), "tile-lit": (192, 240), "tile-back": (192, 240),
+         "wheel-red": (384, 384), "wheel-blue": (384, 384), **{"horse-%d" % i: (276, 204) for i in range(1, 7)}}
 
 
 def wanted():
@@ -285,6 +286,49 @@ def p_tile_lit():
 
 def p_tile_back():
     tile("tile-back", "#5c43a4")
+
+
+# ---------------- Twin Wheels: a wheel of n equal sectors, numbered so each number reads upright under the pointer at the top
+def wheel(name, n, shades):
+    front(name, 10.0, 5.0, True)
+    bpy.context.scene.view_settings.exposure = 0.1
+    zc = 5.0
+    G.cyl(4.96, 0.5, G.walnut(), (0, 0.35, zc), (90, 0, 0), round_=0.14)
+    G.ring(4.72, 0.22, G.gold(0.2), (0, 0.05, zc), (90, 0, 0))
+    for k in range(n):
+        mid = k * 360 / n
+        pts = [(4.5 * math.cos(math.radians(mid - 90 - 180 / n + j * 360 / n / 24)), -4.5 * math.sin(math.radians(mid - 90 - 180 / n + j * 360 / n / 24))) for j in range(25)]
+        G.prism([(0.0, 0.0)] + pts, 0.08, G.mat(shades[k % len(shades)], 0.22, coat=1.0), (0, 0.1, zc), (90, 0, 0), round_=0)
+        edge = math.radians(mid + 180 / n)
+        G.tube([(0, -0.02, zc), (4.5 * math.sin(edge), -0.02, zc + 4.5 * math.cos(edge))], 0.06, G.gold(0.16), smooth=False)
+        G.sphere(0.17, G.steel(0.12), (4.55 * math.sin(edge), -0.12, zc + 4.55 * math.cos(edge)))
+        a = math.radians(mid)
+        G.text(str(k + 1), 2.3, G.mat("#fffaf0", 0.3, emit=0.5), (2.9 * math.sin(a), -0.08, zc + 2.9 * math.cos(a)), (90, mid, 0), depth=0.05)
+    G.cyl(1.05, 0.3, G.gold(0.16), (0, -0.05, zc), (90, 0, 0), round_=0.12)
+    G.sphere(0.45, G.gold(0.1), (0, -0.25, zc))
+
+
+def p_wheel_red():
+    wheel("wheel-red", 3, ["#d2222c", "#9c1220", "#ee4a3c"])
+
+
+def p_wheel_blue():
+    wheel("wheel-blue", 4, ["#2460d8", "#12389a", "#3c86f0", "#1a4cb8"])
+
+
+# ---------------- Horse Race: the toy racehorse of the lobby card, one coat and one silk per lane (the silks are the game's lane colors)
+HORSES = [("#8a4a18", "#ff5d6c"), ("#4a2a12", "#ffd24a"), ("#8d9299", "#22d283"), ("#17121a", "#7be8ff"), ("#b8793a", "#b07aff"), ("#e8e2d8", "#ff9ac8")]
+
+
+def horse_piece(i):
+    front("horse-%d" % i, 2.12, 0.95, True)
+    bpy.context.scene.view_settings.exposure = 0.3
+    coat, silks = HORSES[i - 1]
+    G.horse(0.02, 0.0, coat, silks)
+
+
+for _i in range(1, 7):
+    globals()["p_horse_%d" % _i] = lambda i=_i: horse_piece(i)
 
 
 def main():

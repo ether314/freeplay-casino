@@ -83,10 +83,10 @@ export function mountTwin(root, ctx, { pays, title, pct }) {
     board.dataset.bet = String(i);
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 450);
     if (dead) return;
-    red.textContent = String(r); red.classList.add('stop'); sfx('click');
+    red.textContent = String(r); red.dataset.v = String(r); red.classList.add('stop'); sfx('click');
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 450);
     if (dead) return;
-    blue.textContent = String(b); blue.classList.add('stop'); sfx('click');
+    blue.textContent = String(b); blue.dataset.v = String(b); blue.classList.add('stop'); sfx('click');
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 300);
     if (dead) return;
     const win = betWins(n, i);

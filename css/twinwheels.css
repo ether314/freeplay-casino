@@ -27,3 +27,21 @@
   .twinwheels .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
   .twinwheels .chips .chip { width: 40px; height: 40px; font-size: 12px; }
 }
+
+/* The two wheels are Blender renders (art lane, tools/assets/game-pieces.py): a brass rim, numbered sectors and a gold pointer. When a wheel stops, the game sets data-v and the wheel turns that number under the pointer.
+   The number stays in the page for screen readers; before the stop a "?" sits on the hub. */
+.twn-wheel.twn-wheel { position: relative; isolation: isolate; width: 104px; height: 104px; border: 0; border-radius: 50%; background: none; color: #fff; text-shadow: 0 1px 4px #000, 0 0 6px #000; }
+.twn-wheel::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: center / contain no-repeat; transform: rotate(var(--a, 0deg)); }
+.twn-red::before { background-image: url(../assets/pieces/wheel-red.webp); }
+.twn-blue::before { background-image: url(../assets/pieces/wheel-blue.webp); }
+.twn-wheel::after { content: ''; position: absolute; top: -6px; left: 50%; width: 18px; height: 20px; margin-left: -9px; background: linear-gradient(90deg, #fff0a8, #e8ac26 55%, #8a5c0c); clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6)); }
+.twn-red[data-v='2'] { --a: -120deg; }
+.twn-red[data-v='3'] { --a: -240deg; }
+.twn-blue[data-v='2'] { --a: -90deg; }
+.twn-blue[data-v='3'] { --a: -180deg; }
+.twn-blue[data-v='4'] { --a: -270deg; }
+.twn-wheel.twn-wheel.stop { font-size: 0; }
+.twn-wheel.stop::before { animation: twn-spin 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes twn-spin { from { transform: rotate(calc(var(--a, 0deg) - 720deg)); } to { transform: rotate(var(--a, 0deg)); } }
+@media (prefers-reduced-motion: reduce) { .twn-wheel.stop::before { animation: none; } }
+@media (orientation: landscape) and (max-height: 430px) { .twn-wheel.twn-wheel { width: 68px; height: 68px; font-size: 22px; } }

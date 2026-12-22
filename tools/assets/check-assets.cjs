@@ -26,7 +26,7 @@ const literal = new Map(); // path -> files that mention it
 const prefixes = new Set();
 for (const file of sources) {
   const text = fs.readFileSync(file, 'utf8');
-  // (?<!tools\/) skips the generators' own paths, which comments mention (tools/assets/horses.py is not an asset)
+  // (?<!tools\/) skips the generators' own paths, which comments mention (tools/assets/coinfaces.py is not an asset)
   for (const m of text.matchAll(/(?<!tools\/)assets\/[A-Za-z0-9_\-.\/]*/g)) {
     let ref = m[0];
     const next = text[m.index + ref.length];
