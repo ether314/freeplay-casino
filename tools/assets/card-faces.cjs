@@ -31,6 +31,7 @@ server.listen(0, '127.0.0.1', async () => {
     for (const r of ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']) {
       for (const [k, glyph] of Object.entries(SUITS)) out[r + k] = m.cardFaceCanvas(r, glyph).toDataURL('image/png');
     }
+    await m.loadCardBack(); // the rendered back (assets/cards/back.webp), as the games draw it
     out.back = m.cardBackCanvas().toDataURL('image/png');
     return out;
   });

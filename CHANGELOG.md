@@ -1,3 +1,7 @@
+## Art lane: the lobby cards show the new art (2026-12-22)
+
+- European Roulette's lobby card still showed the old light-wood wheel: it is a photo of the game, and it had not been taken again. It now shows the new wheel. The Lucky Wheel, Blackjack, Three Card, Pick a Card and Ace First cards show the new rim, chips and card back.
+
 ## Art lane: a rendered card back (2026-12-22)
 
 - The back of the playing cards, in every card game and on the blackjack table, is now a Blender render: linen card stock, a raised gold-foil lattice and a medallion with a faceted diamond. One picture of 98 KB, loaded with the first face-down card.
