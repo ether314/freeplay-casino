@@ -87,61 +87,6 @@
    }
   }
  },
- "bg-gemstack-wide": {
-  "aspect": 1.5,
-  "rules": {
-   ".art.art-gemstack": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-gemstack-phone": {
-  "aspect": 1.5,
-  "rules": {
-   ".art.art-gemstack": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-breaker": {
-  "aspect": 1.5,
-  "rules": {
-   ".art.art-breaker": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-lucky-wide": {
-  "aspect": 1.5,
-  "rules": {
-   ".art.art-lottery": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
- "bg-lucky-phone": {
-  "aspect": 1.5,
-  "rules": {
-   ".art.art-lottery": {
-    "max": 501.6,
-    "min": 247.2,
-    "maxAt": "lobby@540",
-    "cover": true
-   }
-  }
- },
  "bg-whack-strike": {
   "aspect": 0.6667,
   "rules": {
