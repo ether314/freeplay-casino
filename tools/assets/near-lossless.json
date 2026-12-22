@@ -109,6 +109,82 @@
   "path": "assets/symbols-3d/webp/bars.webp",
   "reading": 47.7
  },
+ "chip-c100.webp": {
+  "boxes": [
+   80,
+   88,
+   96,
+   104,
+   120,
+   127,
+   132,
+   144,
+   156,
+   180
+  ],
+  "bytes": 23050,
+  "level": 40,
+  "master": "assets/chips/chip-c100.png",
+  "path": "assets/chips/chip-c100.webp",
+  "reading": 46.1
+ },
+ "chip-c1000.webp": {
+  "boxes": [
+   80,
+   88,
+   96,
+   104,
+   120,
+   127,
+   132,
+   144,
+   156,
+   180
+  ],
+  "bytes": 22456,
+  "level": 40,
+  "master": "assets/chips/chip-c1000.png",
+  "path": "assets/chips/chip-c1000.webp",
+  "reading": 46.5
+ },
+ "chip-c500.webp": {
+  "boxes": [
+   80,
+   88,
+   96,
+   104,
+   120,
+   127,
+   132,
+   144,
+   156,
+   180
+  ],
+  "bytes": 21664,
+  "level": 40,
+  "master": "assets/chips/chip-c500.png",
+  "path": "assets/chips/chip-c500.webp",
+  "reading": 46.2
+ },
+ "chip-c5000.webp": {
+  "boxes": [
+   80,
+   88,
+   96,
+   104,
+   120,
+   127,
+   132,
+   144,
+   156,
+   180
+  ],
+  "bytes": 23060,
+  "level": 40,
+  "master": "assets/chips/chip-c5000.png",
+  "path": "assets/chips/chip-c5000.webp",
+  "reading": 46.2
+ },
  "coin-192.webp": {
   "boxes": [
    129,

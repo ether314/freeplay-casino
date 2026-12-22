@@ -426,10 +426,13 @@ body.shake #app { animation: shake 0.5s; }
 @media (hover: hover) { .chip:hover { transform: translateY(-4px) scale(1.06); } }
 .chip:active { transform: translateY(2px); }
 .chip.sel { outline: 3px solid var(--gold); outline-offset: 4px; }
-.chip.c100 { --chip: #2563eb; }
-.chip.c500 { --chip: #c1202f; }
-.chip.c1000 { --chip: #15803d; }
-.chip.c5000 { --chip: #6d28d9; }
+/* The four bet chips are Blender renders (art lane, 2026-12-22: tools/assets/casino-chips.py); the color under each shows until it loads. */
+.chip:is(.c100, .c500, .c1000, .c5000) { background: var(--chip) center / 100% 100% no-repeat; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.38), 0 8px 13px rgba(0, 0, 0, 0.42); }
+.chip:is(.c100, .c500, .c1000, .c5000)::before { content: none; }
+.chip.c100 { --chip: #2563eb; background-image: url(../assets/chips/chip-c100.webp); }
+.chip.c500 { --chip: #c1202f; background-image: url(../assets/chips/chip-c500.webp); }
+.chip.c1000 { --chip: #15803d; background-image: url(../assets/chips/chip-c1000.webp); }
+.chip.c5000 { --chip: #6d28d9; background-image: url(../assets/chips/chip-c5000.webp); }
 
 /* Set 1056 (item 893): the landscape chips were 40 px, under the 44 px tap rule; 44 px now. The bet dock grows 4 px. */
 @media (orientation: landscape) and (max-height: 430px) { .chip { width: 44px; height: 44px; font-size: 12px; } .step { width: 44px; height: 44px; } } /* set 1059 (item 900): the bet steppers were 34 px on a phone held sideways (slots at 568 by 320) */

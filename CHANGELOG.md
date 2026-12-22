@@ -1,3 +1,7 @@
+## Art lane: the bet chips are rendered clay chips (2026-12-22)
+
+- The ₿1, ₿5, ₿10 and ₿50 chips are now modeled in Blender: clay with striped edge spots, pressed diamonds, a raised gold ring and a matte center, in place of the flat drawn ones. Every game with chips gets them. Four pictures of about 22 KB each.
+
 ## Art lane: the dice are polished casino dice (2026-12-22)
 
 - The red and green dice are now clear acetate, like real casino dice: the far pips show faintly inside, and each face has a soft sheen. The ivory dice have the same sheen. This is every dice game's table and roll, and the dice on the lobby cards.
