@@ -12,7 +12,7 @@ import { reducedMotion } from './ui.js';
 import { CHIP_HOP_MS, chipHop } from './bj3d-motion.js';
 import { sfx } from './audio.js';
 import { needStyle } from './style-on-demand.js';
-import { cardFaceCanvas, cardBackCanvas, rrect } from './card-art.js';
+import { cardFaceCanvas, cardBackCanvas, loadCardBack, rrect } from './card-art.js';
 
 export { cardFaceCanvas }; // tools/assets/blackjack-faces.cjs imports it from here
 
@@ -267,6 +267,7 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
     cardGeo.rotateX(-Math.PI / 2);
   }
   const edge = new THREE.MeshStandardMaterial({ color: 0xf1ede2, roughness: 0.7 });
+  await loadCardBack(); // the rendered back; the drawn one stands in if it cannot load
   const backTex = cardBackTexture(THREE, renderer);
   const faceCache = new Map();
   const faceTex = (rank, suit) => {

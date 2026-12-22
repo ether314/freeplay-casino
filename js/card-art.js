@@ -451,6 +451,23 @@ export function rrect(g, x, y, w, h, r) {
   g.closePath();
 }
 
+// The back is a Blender render (tools/assets/card-back.py, assets/cards/back.webp): linen stock, a gold-foil lattice and a medallion. Await
+// loadCardBack() before the first cardBackCanvas(); the drawing below stands in if the picture cannot be loaded.
+let backArt = null;
+let backLoad = null;
+export function loadCardBack() {
+  backLoad ||= new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      backArt = img;
+      resolve(true);
+    };
+    img.onerror = () => resolve(false);
+    img.src = 'assets/cards/back.webp';
+  });
+  return backLoad;
+}
+
 /** The back: crimson lattice in a white border, a gold frame and a medallion. It reads the same either way up, and matches the card in the shoe's mouth. */
 export function cardBackCanvas() {
   const c = document.createElement('canvas');
@@ -459,6 +476,10 @@ export function cardBackCanvas() {
   const g = c.getContext('2d');
   const W = TEX_W;
   const H = TEX_H;
+  if (backArt) {
+    g.drawImage(backArt, 0, 0, W, H);
+    return c;
+  }
   paper(g);
   const m = 30;
   g.save();

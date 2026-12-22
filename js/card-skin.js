@@ -81,7 +81,7 @@ function load() {
 function picture(key, small) {
   const id = key + (small ? '@s' : '');
   if (!pictures.has(id)) {
-    pictures.set(id, load().then((m) => new Promise((resolve) => {
+    pictures.set(id, load().then(async (m) => { if (key === 'back') await m.loadCardBack(); return m; }).then((m) => new Promise((resolve) => {
       let c = key === 'back' ? m.cardBackCanvas() : m.cardFaceCanvas(key.slice(0, -1), key.slice(-1));
       if (small) {
         const half = document.createElement('canvas');

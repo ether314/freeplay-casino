@@ -1,3 +1,7 @@
+## Art lane: a rendered card back (2026-12-22)
+
+- The back of the playing cards, in every card game and on the blackjack table, is now a Blender render: linen card stock, a raised gold-foil lattice and a medallion with a faceted diamond. One picture of 98 KB, loaded with the first face-down card.
+
 ## Art lane: the Lucky Wheel has a rendered brass rim (2026-12-22)
 
 - The wheel's rim, lamps and hub are now modeled in Blender: turned brass with a row of small studs, 24 glass lamps and a domed hub cap. The colored slices and labels are drawn from the odds as before. One picture of 112 KB, loaded with the wheel; the old drawn rim shows until it arrives.
