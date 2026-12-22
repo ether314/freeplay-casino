@@ -1,0 +1,1012 @@
+# Lobby cards for the games that showed a flat icon: each card's idea built as real objects (brass, wood, glass, latex, sisal) and photographed
+# in one studio (art lane, 2026-12-22, the owner: "use blender to make the assets hyper realistic for the casino").
+#
+#   blender -b -P tools/assets/game-covers.py -- --out DIR [--only urndraw,dartaim] [--samples 64] [--faces DIR]   (renders DIR/<id>.png, transparent)
+#   python3 -I tools/assets/game-covers.py --compose DIR [--only a,b] [--sheet OUT.png]   (sets each on its sunburst: assets/tables/cover-<id>.webp)
+#
+# --faces is the folder tools/assets/card-faces.cjs writes (the two card games show the game's own faces). Cycles on the CPU, about a minute a card.
+import math
+import os
+import random
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+
+# id: (sunburst inner, sunburst outer)
+COLORS = {
+    "latticewalk": ("#2a9ab8", "#04222e"), "urndraw": ("#8a4ab8", "#1c0a2e"), "ropeslides": ("#2e9a5a", "#06220f"), "threedoors": ("#c98a2a", "#2e1704"),
+    "tilematch": ("#2f6fd8", "#06153a"), "fourdoors": ("#a8a030", "#242004"), "treasuredig": ("#d08028", "#321404"), "hotcold": ("#d0503a", "#330a06"),
+    "balloonpump": ("#e0457b", "#3a0a1e"), "pairflip": ("#7a55e0", "#140a38"), "dialwindow": ("#4a5ad8", "#0c0a34"), "bucketpick": ("#1f9a8a", "#032a26"),
+    "bracketpick": ("#5a4ab8", "#120c34"), "trackpick": ("#3a9a4a", "#08240c"), "hintshop": ("#3a6ac8", "#0a1438"), "nextcard": ("#2a4ab0", "#08102e"),
+    "presswin": ("#b9741c", "#2b1604"), "twinwheels": ("#7a3a9a", "#1a0a2a"), "scratchsix": ("#9a5af0", "#1a0a3a"), "combolock": ("#3a7a8a", "#04202a"),
+    "dartaim": ("#c0303a", "#30060a"), "frogpond": ("#5bb83a", "#0d2a08"), "sealedbid": ("#8a3a5a", "#2a0a18"), "lottery": ("#3a5ad0", "#0a1240"),
+}
+
+
+def only_list():
+    a = sys.argv
+    return a[a.index("--only") + 1].split(",") if "--only" in a else list(COLORS)
+
+
+# ------------------------------------------------------------------ composing (plain Python with Pillow)
+def compose(src):
+    import importlib.util
+
+    def load(name, file):
+        spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, file))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return m
+
+    from PIL import Image
+    D = load("dice_covers", "dice-covers.py")
+    T = load("table_covers", "table-covers.py")
+    out = os.path.join(ROOT, "assets", "tables")
+    made = []
+    for key in only_list():
+        path = os.path.join(src, f"{key}.png")
+        if not os.path.exists(path):
+            continue
+        inner, outer = COLORS[key]
+        im = D.backdrop(inner, outer, 26)
+        shot = Image.open(path).convert("RGBA").convert("RGBa").resize((D.W, D.H), Image.LANCZOS).convert("RGBA")
+        im.alpha_composite(shot)
+        small = im.convert("RGB").resize((510, 312), Image.LANCZOS)
+        dst = os.path.join(out, f"cover-{key}.webp")
+        T.save_cover(small, dst)
+        print(f"cover-{key}.webp", os.path.getsize(dst), "bytes")
+        made.append(small)
+    if "--sheet" in sys.argv and made:
+        sh = Image.new("RGB", (4 * 516, ((len(made) + 3) // 4) * 318), (255, 255, 255))
+        for i, im in enumerate(made):
+            sh.paste(im, ((i % 4) * 516 + 3, (i // 4) * 318 + 3))
+        sh.save(sys.argv[sys.argv.index("--sheet") + 1])
+
+
+if "--compose" in sys.argv:
+    compose(sys.argv[sys.argv.index("--compose") + 1])
+    sys.exit(0)
+
+# ------------------------------------------------------------------ the studio (Blender)
+import bmesh  # noqa: E402
+import bpy  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
+
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+
+
+def opt(name, default):
+    return argv[argv.index(name) + 1] if name in argv else default
+
+
+OUT = opt("--out", "/tmp/game-covers")
+SAMPLES = int(opt("--samples", "64"))
+FACES = opt("--faces", "")
+FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+RW, RH = 1020, 624
+
+
+def lin(h):
+    """'#rrggbb' as linear RGBA, the space Blender's colors live in."""
+    h = h.lstrip("#")
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c) + (1.0,)
+
+
+# ---------------- materials
+def mat(color, rough=0.35, metal=0.0, coat=0.0, trans=0.0, ior=1.45, emit=0.0, spec=0.5, name="m"):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = lin(color)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    b.inputs["Coat Weight"].default_value = coat
+    b.inputs["Coat Roughness"].default_value = 0.05
+    b.inputs["Transmission Weight"].default_value = trans
+    b.inputs["IOR"].default_value = ior
+    b.inputs["Specular IOR Level"].default_value = spec
+    if emit:
+        b.inputs["Emission Color"].default_value = lin(color)
+        b.inputs["Emission Strength"].default_value = emit
+    return m
+
+
+def textured(m, scale, bump=0.0, colors=None, stretch=(1, 1, 1), detail=4):
+    """Adds noise to a material: a bump (grain, weave, pores) and, with `colors`, a two-tone figure (wood, sand, leather)."""
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = stretch
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = scale
+    nz.inputs["Detail"].default_value = detail
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    if colors:
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.36
+        ramp.color_ramp.elements[0].color = lin(colors[0])
+        ramp.color_ramp.elements[1].position = 0.64
+        ramp.color_ramp.elements[1].color = lin(colors[1])
+        nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    if bump:
+        bp = nt.nodes.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = bump
+        bp.inputs["Distance"].default_value = 0.05
+        nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+        nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def walnut(stretch=(0.25, 2.2, 2.2)):
+    return textured(mat("#4a2410", 0.3, coat=0.6), 3.0, 0.05, ("#2a1206", "#6a3616"), stretch)
+
+
+def maple():
+    return textured(mat("#c89050", 0.32, coat=0.5), 3.0, 0.04, ("#b07838", "#dcae70"), (0.3, 2.4, 2.4))
+
+
+def brass():
+    return textured(mat("#d8a648", 0.24, metal=1.0), 40, 0.02)
+
+
+def gold(rough=0.18):
+    return mat("#ffc94a", rough, metal=1.0)
+
+
+def steel(rough=0.2):
+    return mat("#c9ced6", rough, metal=1.0)
+
+
+def ivory():
+    return mat("#f3ead2", 0.18, coat=0.7)
+
+
+def lacquer(color, rough=0.16):
+    return mat(color, rough, coat=0.9)
+
+
+# ---------------- shapes
+def link(o):
+    bpy.context.collection.objects.link(o)
+    return o
+
+
+def obj_from_bm(bm, name, m=None, smooth=True, angle=38):
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = link(bpy.data.objects.new(name, me))
+    if m:
+        me.materials.append(m)
+    if smooth:
+        for p in me.polygons:
+            p.use_smooth = True
+        me.use_auto_smooth = True
+        me.auto_smooth_angle = math.radians(angle)
+    return o
+
+
+def place(o, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1)):
+    o.location = loc
+    o.rotation_euler = tuple(math.radians(r) for r in rot)
+    o.scale = scale
+    return o
+
+
+def bevel(o, width, segments=3):
+    mod = o.modifiers.new("bevel", "BEVEL")
+    mod.width = width
+    mod.segments = segments
+    mod.limit_method = "ANGLE"
+    return o
+
+
+def box(size, m, loc=(0, 0, 0), rot=(0, 0, 0), round_=0.06, seg=4):
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1)
+    bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
+    o = obj_from_bm(bm, "box", m)
+    if round_:
+        bevel(o, min(round_, min(size) * 0.48), seg)
+    return place(o, loc, rot)
+
+
+def cyl(r, depth, m, loc=(0, 0, 0), rot=(0, 0, 0), verts=72, round_=0.03, r2=None):
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=verts, radius1=r, radius2=r if r2 is None else r2, depth=depth)
+    o = obj_from_bm(bm, "cyl", m)
+    if round_:
+        bevel(o, round_)
+    return place(o, loc, rot)
+
+
+def sphere(r, m, loc=(0, 0, 0), scale=(1, 1, 1), rot=(0, 0, 0)):
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=56, v_segments=32, radius=r)
+    return place(obj_from_bm(bm, "sphere", m, angle=80), loc, rot, scale)
+
+
+def lathe(profile, m, loc=(0, 0, 0), rot=(0, 0, 0), steps=96, angle=38):
+    """Turns the (radius, height) profile about the z axis."""
+    bm = bmesh.new()
+    rings = []
+    for i in range(steps):
+        a = 2 * math.pi * i / steps
+        rings.append([bm.verts.new((r * math.cos(a), r * math.sin(a), z)) for r, z in profile])
+    for i in range(steps):
+        p, q = rings[i], rings[(i + 1) % steps]
+        for k in range(len(profile) - 1):
+            bm.faces.new((p[k], q[k], q[k + 1], p[k + 1]))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return place(obj_from_bm(bm, "lathe", m, angle=angle), loc, rot)
+
+
+def tube(points, r, m, cyclic=False, smooth=True):
+    cu = bpy.data.curves.new("tube", "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = r
+    cu.bevel_resolution = 8
+    cu.use_fill_caps = True
+    sp = cu.splines.new("BEZIER" if smooth else "POLY")
+    if smooth:
+        sp.bezier_points.add(len(points) - 1)
+        for p, co in zip(sp.bezier_points, points):
+            p.co = co
+            p.handle_left_type = p.handle_right_type = "AUTO"
+    else:
+        sp.points.add(len(points) - 1)
+        for p, co in zip(sp.points, points):
+            p.co = (*co, 1)
+    sp.use_cyclic_u = cyclic
+    o = link(bpy.data.objects.new("tube", cu))
+    cu.materials.append(m)
+    return o
+
+
+def ring(R, r, m, loc=(0, 0, 0), rot=(0, 0, 0)):
+    pts = [(R * math.cos(2 * math.pi * i / 72), R * math.sin(2 * math.pi * i / 72), 0) for i in range(72)]
+    return place(tube(pts, r, m, cyclic=True), loc, rot)
+
+
+def prism(outline, depth, m, loc=(0, 0, 0), rot=(0, 0, 0), round_=0.03):
+    """A flat shape (x, y points) given a thickness along z."""
+    bm = bmesh.new()
+    low = [bm.verts.new((x, y, 0)) for x, y in outline]
+    high = [bm.verts.new((x, y, depth)) for x, y in outline]
+    n = len(outline)
+    bm.faces.new(high)
+    bm.faces.new(list(reversed(low)))
+    for i in range(n):
+        bm.faces.new((low[i], low[(i + 1) % n], high[(i + 1) % n], high[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = obj_from_bm(bm, "prism", m)
+    if round_:
+        bevel(o, round_)
+    return place(o, loc, rot)
+
+
+def star_points(R, r, n=5):
+    return [((R if i % 2 == 0 else r) * math.cos(math.pi / 2 + i * math.pi / n), (R if i % 2 == 0 else r) * math.sin(math.pi / 2 + i * math.pi / n)) for i in range(2 * n)]
+
+
+def arrow_points(length, shaft, head, head_len):
+    h = length / 2
+    return [(-shaft / 2, -h), (shaft / 2, -h), (shaft / 2, h - head_len), (head / 2, h - head_len), (0, h), (-head / 2, h - head_len), (-shaft / 2, h - head_len)]
+
+
+def rounded_rect(w, h, r, n=8):
+    pts = []
+    for cx, cy, a0 in ((w / 2 - r, h / 2 - r, 0), (-w / 2 + r, h / 2 - r, 90), (-w / 2 + r, -h / 2 + r, 180), (w / 2 - r, -h / 2 + r, 270)):
+        for i in range(n + 1):
+            a = math.radians(a0 + 90 * i / n)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
+_font = []
+
+
+def text(body, size, m, loc=(0, 0, 0), rot=(0, 0, 0), depth=0.025):
+    if not _font:
+        _font.append(bpy.data.fonts.load(FONT_PATH))
+    cu = bpy.data.curves.new("text", "FONT")
+    cu.body = body
+    cu.font = _font[0]
+    cu.size = size
+    cu.extrude = depth
+    cu.bevel_depth = min(0.012, size * 0.012)
+    cu.align_x = "CENTER"
+    cu.align_y = "CENTER"
+    o = link(bpy.data.objects.new("text", cu))
+    cu.materials.append(m)
+    return place(o, loc, rot)
+
+
+def card(image, w, h, loc, rot=(0, 0, 0), thick=0.05):
+    """A playing card wearing `image` on its top face."""
+    outline = rounded_rect(w, h, w * 0.07)
+    body = prism(outline, thick, mat("#f2eee6", 0.4), loc, rot, round_=0.008)
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("uv")
+    face = bm.faces.new([bm.verts.new((x, y, 0)) for x, y in outline])
+    for loop in face.loops:
+        loop[uv].uv = ((loop.vert.co.x + w / 2) / w, (loop.vert.co.y + h / 2) / h)
+    m = mat("#ffffff", 0.32, coat=0.25, spec=0.3)
+    nt = m.node_tree
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(image)
+    nt.links.new(tex.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    top = obj_from_bm(bm, "face", m, smooth=False)
+    top.parent = body
+    top.location = (0, 0, thick + 0.002)
+    return body
+
+
+def die(value, size, body_mat, pip_mat, loc, yaw=0.0):
+    """A small die resting with `value` up; the two sides on show carry their own pips."""
+    s = size / 2
+    holder = link(bpy.data.objects.new("die", None))
+    box((size, size, size), body_mat, (0, 0, 0), round_=size * 0.11).parent = holder
+    spots = {1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)], 4: [(-1, -1), (1, -1), (-1, 1), (1, 1)],
+             5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)], 6: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1)]}
+    others = [v for v in (1, 2, 3, 4, 5, 6) if v not in (value, 7 - value)]
+    faces = [(value, Vector((0, 0, 1)), Vector((1, 0, 0)), Vector((0, 1, 0))), (others[0], Vector((0, -1, 0)), Vector((1, 0, 0)), Vector((0, 0, 1))),
+             (others[1], Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))]
+    for v, n, a, b in faces:
+        for x, y in spots[v]:
+            p = n * (s - size * 0.028) + a * (x * s * 0.5) + b * (y * s * 0.5)
+            sc = tuple(1 - 0.62 * abs(n[i]) for i in range(3))
+            sphere(size * 0.095, pip_mat, p, sc).parent = holder
+    holder.location = loc
+    holder.rotation_euler = (0, 0, math.radians(yaw))
+    return holder
+
+
+# ---------------- camera and light
+def studio(pitch, width, target):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    _font.clear()
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = SAMPLES
+    sc.cycles.use_denoising = False
+    sc.cycles.max_bounces = 8
+    sc.cycles.transmission_bounces = 8
+    sc.cycles.sample_clamp_indirect = 6
+    sc.render.film_transparent = True
+    sc.render.resolution_x, sc.render.resolution_y = RW, RH
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.color_mode = "RGBA"
+    sc.view_settings.view_transform = "Filmic"
+    sc.view_settings.look = "Medium High Contrast"
+    sc.view_settings.exposure = 0.25
+    w = bpy.data.worlds.new("w")
+    sc.world = w
+    w.use_nodes = True
+    bg = w.node_tree.nodes["Background"]
+    bg.inputs["Color"].default_value = (0.30, 0.27, 0.26, 1)
+    bg.inputs["Strength"].default_value = 0.7
+    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 0, 0))
+    bpy.context.object.is_shadow_catcher = True
+    k = width / 9.0  # the lights keep their places relative to the set
+
+    def area(loc, size, energy, color, glossy=True):
+        L = bpy.data.lights.new("a", "AREA")
+        L.size = size * k
+        L.energy = energy * k * k
+        L.color = color
+        o = link(bpy.data.objects.new("a", L))
+        o.location = Vector(loc) * k
+        o.rotation_euler = (Vector(target) - o.location).to_track_quat("-Z", "Y").to_euler()
+        o.visible_glossy = glossy
+
+    area((-6, -5, 9), 5.0, 850, (1.0, 0.95, 0.88))
+    area((8, -4, 4), 5.0, 230, (0.84, 0.91, 1.0))
+    area((2, 8, 6), 6.0, 420, (1.0, 0.98, 0.95), glossy=False)
+
+    def softbox(loc, wd, ht, strength, color):
+        me = bpy.data.meshes.new("s")
+        me.from_pydata([(-wd / 2, -ht / 2, 0), (wd / 2, -ht / 2, 0), (wd / 2, ht / 2, 0), (-wd / 2, ht / 2, 0)], [], [(0, 1, 2, 3)])
+        o = link(bpy.data.objects.new("s", me))
+        o.location = Vector(loc) * k
+        o.scale = (k, k, k)
+        o.rotation_euler = (Vector(target) - o.location).to_track_quat("Z", "Y").to_euler()
+        m = bpy.data.materials.new("s")
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.remove(nt.nodes["Principled BSDF"])
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Color"].default_value = (*color, 1)
+        em.inputs["Strength"].default_value = strength
+        nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+        me.materials.append(m)
+        o.visible_camera = o.visible_shadow = o.visible_diffuse = False
+
+    softbox((-7, -2, 6), 2.0, 7.0, 2.2, (0.9, 0.94, 1.0))
+    softbox((7, -1, 5), 1.2, 6.0, 1.8, (1.0, 0.88, 0.74))
+    softbox((-1, 5, 9), 9.0, 3.0, 1.0, (1.0, 0.96, 0.9))
+    softbox((0, -10, 7), 8.0, 1.2, 0.9, (1.0, 0.98, 0.96))
+    cam = bpy.data.cameras.new("cam")
+    cam.lens = 80
+    cam.sensor_width = 36
+    o = link(bpy.data.objects.new("cam", cam))
+    dist = (width / 2) / math.tan(math.atan(18 / 80))
+    p = math.radians(pitch)
+    o.location = Vector(target) + Vector((0, -dist * math.cos(p), dist * math.sin(p)))
+    o.rotation_euler = (Vector(target) - o.location).to_track_quat("-Z", "Y").to_euler()
+    sc.camera = o
+
+
+# ---------------- the cards
+def s_latticewalk():
+    studio(52, 8.4, (0, -0.1, 0.1))
+    cell = 0.82
+    box((6 * cell + 0.5, 6 * cell + 0.5, 0.3), walnut(), (0, 0, 0.15), round_=0.12)
+    a, b = maple(), textured(mat("#8a5a2c", 0.32, coat=0.5), 3.0, 0.04, ("#7a4c22", "#a06c38"), (0.3, 2.4, 2.4))
+
+    def at(r, c, z):
+        return ((c - 2.5) * cell, (2.5 - r) * cell, z)
+
+    for r in range(6):
+        for c in range(6):
+            box((cell - 0.07, cell - 0.07, 0.12), a if (r + c) % 2 == 0 else b, at(r, c, 0.34), round_=0.03)
+    box((cell - 0.04, cell - 0.04, 0.24), gold(0.22), at(5, 3, 0.42), round_=0.07)
+    path = [(0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (3, 2), (3, 3), (4, 3), (5, 3)]
+    tube([at(r, c, 0.47 if r < 5 else 0.6) for r, c in path], 0.075, brass(), smooth=False)
+    for r, c in path[1:-1]:
+        sphere(0.11, brass(), at(r, c, 0.47))
+    sphere(0.3, lacquer("#12a88a", 0.05), at(0, 0, 0.7))
+
+
+def s_urndraw():
+    studio(17, 8.0, (0, 0, 1.75))
+    glass = mat("#eef6ff", 0.015, trans=1.0, ior=1.3)
+    prof = [(0.0, 0.62), (0.9, 0.66), (1.55, 1.1), (1.8, 1.9), (1.66, 2.65), (1.25, 3.15), (1.15, 3.3), (1.4, 3.55),
+            (1.34, 3.56), (1.08, 3.32), (1.18, 3.12), (1.58, 2.62), (1.72, 1.9), (1.48, 1.14), (0.88, 0.72), (0.0, 0.7)]
+    lathe(prof, glass, (0, 0.6, 0))
+    lathe([(0.0, 0.0), (1.25, 0.0), (1.3, 0.12), (0.75, 0.3), (0.55, 0.5), (0.95, 0.64), (0.0, 0.66)], brass(), (0, 0.6, 0))
+    ring(1.4, 0.07, brass(), (0, 0.6, 3.56))
+    red, blue, au = lacquer("#d01020", 0.04), lacquer("#1546d8", 0.04), gold(0.14)
+    for x, y, z, m in [(-0.72, 0.4, 1.34, red), (0.04, 0.0, 1.2, au), (0.74, 0.5, 1.36, blue), (-0.4, 1.1, 1.52, blue), (0.5, 1.2, 1.55, red), (0.05, 0.55, 2.02, red)]:
+        sphere(0.45, m, (x, y, z))
+    for x, m in [(-2.35, red), (0.0, au), (2.35, blue)]:
+        sphere(0.55, m, (x, -1.45 if x == 0 else -0.9, 0.55))
+
+
+def s_ropeslides():
+    studio(50, 10.4, (0, -0.1, 0.1))
+    wood, frame_ = maple(), walnut()
+    step = 1.22
+    pos = []
+    for i in range(7):
+        pos.append(((i - 3) * step, 1.25))
+    for i in range(6):
+        pos.append(((i - 2.5) * step, -1.25))
+    box((7 * step + 0.35, 1.45, 0.22), frame_, (0, 1.25, 0.11), round_=0.1)
+    box((6 * step + 0.35, 1.45, 0.22), frame_, (0, -1.25, 0.11), round_=0.1)
+    for i, (x, y) in enumerate(pos):
+        box((step - 0.12, 1.2, 0.14), gold(0.24) if i == 12 else wood, (x, y, 0.27), round_=0.05)
+    hemp = textured(mat("#c79a55", 0.8, spec=0.2), 30, 0.6, ("#9a7238", "#d8b474"))
+    (x1, y1), (x2, y2) = pos[2], pos[9]
+    for phase in (0, math.pi):
+        pts = []
+        for k in range(61):
+            t = k / 60
+            px, py = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
+            pz = 0.46 + 0.75 * math.sin(math.pi * t)
+            a = t * 34 + phase
+            pts.append((px + 0.07 * math.cos(a), py, pz + 0.07 * math.sin(a)))
+        tube(pts, 0.078, hemp)
+    for x, y in ((x1, y1), (x2, y2)):
+        sphere(0.2, hemp, (x, y, 0.46))
+    (x1, y1), (x2, y2) = pos[5], pos[11]
+    mid = ((x1 + x2) / 2 + 0.35, (y1 + y2) / 2)
+    chrome = steel(0.12)
+    bed = [(x1, y1, 1.0), (mid[0], mid[1], 0.7), (x2, y2, 0.42)]
+    for dx, r in ((-0.3, 0.075), (0.3, 0.075)):
+        tube([(p[0] + dx, p[1], p[2] + 0.1) for p in bed], r, chrome)
+    for dx in (-0.18, -0.06, 0.06, 0.18):
+        tube([(p[0] + dx, p[1], p[2] - 0.02) for p in bed], 0.072, chrome)
+    cyl(0.08, 0.85, chrome, (x1, y1, 0.65))
+    px, py = pos[12]
+    lathe([(0.0, 0), (0.4, 0), (0.42, 0.12), (0.2, 0.28), (0.13, 0.66), (0.22, 0.72), (0.0, 0.74)], lacquer("#f6f1e4"), (px, py, 0.34))
+    sphere(0.26, lacquer("#f6f1e4"), (px, py, 1.28))
+
+
+def doors(n):
+    width = 9.0 if n == 3 else 9.6
+    studio(10, width, (0, 0, 1.95))
+    wood = textured(mat("#8a4a20", 0.3, coat=0.6), 3.0, 0.06, ("#6a3414", "#a85e2c"), (2.4, 2.4, 0.25))
+    panel = textured(mat("#98542a", 0.28, coat=0.6), 3.0, 0.05, ("#7a3e1a", "#b86c36"), (2.4, 2.4, 0.25))
+    w, h = (2.15, 3.5) if n == 3 else (1.75, 3.3)
+    gap = w + (0.6 if n == 3 else 0.45)
+    open_ = {3: (1,), 4: (1, 2)}[n]
+    picked, prize = 0, n - 1
+    for i in range(n):
+        x = (i - (n - 1) / 2) * gap
+        rim = lacquer("#14b89a", 0.2) if i == picked else gold(0.2) if i == prize else walnut((2.2, 2.2, 0.25))
+        for sx in (-1, 1):
+            box((0.17, 0.5, h + 0.2), rim, (x + sx * (w / 2 + 0.08), 0, (h + 0.2) / 2), round_=0.05)
+        box((w + 0.5, 0.56, 0.22), rim, (x, 0, h + 0.28), round_=0.06)
+        if i in open_:
+            box((w, 0.1, h), mat("#07050a", 0.95, spec=0.05), (x, 0.3, h / 2), round_=0)
+            # the leaf swung open toward the camera, hinged at the left
+            a = math.radians(-68)
+            cx, cy = x - w / 2 + math.cos(a) * w / 2, -0.25 + math.sin(a) * w / 2
+            box((w, 0.14, h - 0.04), wood, (cx, cy, h / 2), (0, 0, -68), round_=0.04)
+            continue
+        box((w, 0.2, h - 0.02), wood, (x, 0, h / 2), round_=0.03)
+        for z, ph in ((h * 0.74, h * 0.34), (h * 0.28, h * 0.38)):
+            box((w * 0.7, 0.1, ph), panel, (x, -0.11, z), round_=0.07)
+        cyl(0.36 if n == 3 else 0.32, 0.06, brass(), (x, -0.2, h * 0.73), (90, 0, 0), round_=0.02)
+        text(str(i + 1), 0.52 if n == 3 else 0.46, lacquer("#241006"), (x, -0.245, h * 0.73), (90, 0, 0))
+        sphere(0.14, gold(0.14), (x + w * 0.33, -0.3, h * 0.47))
+        cyl(0.05, 0.16, brass(), (x + w * 0.33, -0.18, h * 0.47), (90, 0, 0), round_=0)
+        if i == prize:
+            glow = mat("#ffd25a", 0.5, emit=9.0)
+            box((0.05, 0.05, h - 0.1), glow, (x - w / 2 - 0.005, -0.1, h / 2), round_=0)
+            box((w, 0.05, 0.05), glow, (x, -0.12, 0.03), round_=0)
+
+
+def s_tilematch():
+    studio(55, 8.3, (0, 0, 0.2))
+    shades = [("#d41420", 0), ("#d41420", 1), ("#1c50d0", 0), ("#10904a", 1)]
+    for i, (color, square) in enumerate(shades):
+        x = (i - 1.5) * 1.75
+        yaw = (7, -5, 4, -8)[i]
+        back = lacquer("#0f6a46") if i >= 2 else gold(0.22)
+        box((1.45, 2.0, 0.28), back, (x, 0, 0.16), (0, 0, yaw), round_=0.12)
+        box((1.34 if i < 2 else 1.45, 1.89 if i < 2 else 2.0, 0.3), ivory(), (x, 0, 0.45), (0, 0, yaw), round_=0.12)
+        if square:
+            box((0.78, 0.78, 0.12), lacquer(color, 0.06), (x, 0, 0.62), (0, 0, yaw), round_=0.09)
+        else:
+            sphere(0.46, lacquer(color, 0.06), (x, 0, 0.6), (1, 1, 0.3))
+        ring(0.6, 0.02, brass(), (x, 0, 0.605))
+
+
+def s_fourdoors():
+    doors(4)
+
+
+def s_threedoors():
+    doors(3)
+
+
+def s_treasuredig():
+    studio(52, 8.6, (0.35, -0.1, 0.2))
+    wood = walnut()
+    s = 1.28
+    box((3 * s + 0.6, 3 * s + 0.6, 0.2), wood, (0, 0, 0.1))
+    for x, y, w, d in ((0, 1.5 * s + 0.2, 3 * s + 0.6, 0.22), (0, -1.5 * s - 0.2, 3 * s + 0.6, 0.22), (1.5 * s + 0.2, 0, 0.22, 3 * s + 0.6), (-1.5 * s - 0.2, 0, 0.22, 3 * s + 0.6)):
+        box((w, d, 0.55), wood, (x, y, 0.3), round_=0.07)
+    sand = textured(mat("#d8a860", 0.95, spec=0.1), 16, 0.9, ("#b88440", "#e8c480"), detail=8)
+    dug = textured(mat("#8a5a2a", 0.95, spec=0.1), 16, 0.9, ("#6a421c", "#9a6a34"), detail=8)
+    rnd = random.Random(3)
+    for r in range(3):
+        for c in range(3):
+            x, y = (c - 1) * s, (1 - r) * s
+            if r == 1 and c == 1:
+                box((s - 0.1, s - 0.1, 0.1), dug, (x, y, 0.24), round_=0.03)
+                continue
+            box((s - 0.1, s - 0.1, 0.34 + rnd.uniform(-0.03, 0.04)), dug if (r, c) == (0, 0) else sand, (x, y, 0.37), round_=0.12)
+    prism(star_points(0.66, 0.3), 0.2, gold(0.14), (0, 0, 0.52), (10, 0, 0), round_=0.05)
+    for x, y, z, tilt in ((-0.35, -0.35, 0.34, 6), (0.36, -0.3, 0.33, -9), (0.3, 0.36, 0.34, 12)):
+        cyl(0.27, 0.07, gold(0.22), (x, y, z), (tilt, -tilt, 0), round_=0.02)
+    ring(0.45, 0.055, lacquer("#14b89a"), (-s, s, 0.6))
+    # a spade beside the tray
+    blade = [(-0.42, 0.55), (0.42, 0.55), (0.42, -0.15), (0.0, -0.75), (-0.42, -0.15)]
+    prism(blade, 0.09, steel(0.3), (2.9, -0.95, 0.06), (0, 0, -14), round_=0.03)
+    tube([(3.03, -0.42, 0.18), (3.45, 1.25, 0.2)], 0.11, maple(), smooth=False)
+    tube([(3.18, 1.32, 0.2), (3.74, 1.18, 0.2)], 0.12, walnut(), smooth=False)
+
+
+def s_hotcold():
+    studio(52, 7.7, (0, -0.15, 0.2))
+    box((4.5, 4.5, 0.4), mat("#15121a", 0.35, metal=0.7), (0, 0, 0.2), round_=0.25)
+    ring_ = steel(0.25)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cyl(0.09, 0.08, ring_, (sx * 2.0, sy * 2.0, 0.42))
+    for n in range(1, 10):
+        r, c = (n - 1) // 3, (n - 1) % 3
+        x, y = (c - 1) * 1.35, (1 - r) * 1.35
+        m = gold(0.2) if n == 5 else lacquer("#d86414") if n in (2, 4, 6, 8) else lacquer("#2a3350")
+        up = 0.62 if n == 5 else 0.56
+        box((1.14, 1.14, 0.42), m, (x, y, up), round_=0.17)
+        text(str(n), 0.62, lacquer("#241006") if n == 5 else lacquer("#fff8ec"), (x, y, up + 0.215))
+
+
+def s_balloonpump():
+    studio(9, 8.8, (0.1, 0, 2.15))
+    latex = mat("#e01436", 0.09, coat=1.0, trans=0.12, ior=1.2)
+    b = sphere(1.45, latex, (-0.6, 0, 2.95), (1.0, 1.0, 1.16), (0, -7, 0))
+    for v in b.data.vertices:  # drawn down toward the neck
+        t = max(0.0, -v.co.z / 1.45)
+        v.co.x *= 1 - 0.34 * t ** 2
+        v.co.y *= 1 - 0.34 * t ** 2
+        v.co.z *= 1 + 0.07 * t ** 3
+    cyl(0.13, 0.3, latex, (-0.83, 0, 1.08), (0, -7, 0), r2=0.08)
+    ring(0.13, 0.055, latex, (-0.86, 0, 0.93))
+    hose = mat("#1c1c22", 0.5)
+    tube([(-0.86, 0, 0.92), (-0.7, -0.2, 0.3), (0.3, -0.55, 0.14), (1.5, -0.2, 0.3), (2.05, 0, 0.42)], 0.09, hose)
+    x = 2.5
+    box((1.5, 0.75, 0.18), walnut(), (x, 0, 0.09), round_=0.06)
+    lathe([(0.0, 0.18), (0.5, 0.18), (0.52, 0.34), (0.4, 0.4), (0.4, 2.3), (0.46, 2.34), (0.46, 2.5), (0.12, 2.54), (0.0, 2.54)], brass(), (x, 0, 0))
+    cyl(0.07, 1.2, steel(0.15), (x, 0, 3.0), round_=0)
+    cyl(0.14, 1.5, maple(), (x, 0, 3.66), (0, 90, 0), round_=0.08)
+
+
+def s_pairflip():
+    studio(54, 8.0, (0, -0.1, 0.15))
+    s, gap = 1.22, 0.2
+    violet = lacquer("#4c28a8")
+    for r in range(3):
+        for c in range(4):
+            x, y = (c - 1.5) * (s + gap), (1 - r) * (s + gap)
+            up = (r, c) in ((0, 1), (2, 2))
+            if up:
+                box((s, s, 0.3), gold(0.22), (x, y, 0.3), round_=0.12)
+                box((s - 0.16, s - 0.16, 0.06), ivory(), (x, y, 0.45), round_=0.05)
+                prism(star_points(0.43, 0.19), 0.1, gold(0.16), (x, y, 0.47), round_=0.03)
+            else:
+                box((s, s, 0.3), violet, (x, y, 0.16), round_=0.12)
+                pts = [(x + px, y + py, 0.312) for px, py in rounded_rect(s - 0.26, s - 0.26, 0.12, 4)]
+                tube(pts, 0.022, gold(0.25), cyclic=True, smooth=False)
+                text("?", 0.62, gold(0.25), (x, y, 0.315))
+
+
+def s_dialwindow():
+    studio(46, 7.2, (0, -0.2, 0.3))
+    lathe([(0.0, 0.0), (2.62, 0.0), (2.7, 0.14), (2.55, 0.34), (2.4, 0.3), (2.34, 0.38), (0.0, 0.38)], brass(), angle=30)
+    cyl(2.3, 0.06, lacquer("#151040", 0.12), (0, 0, 0.4), round_=0.01)
+    R = 1.78
+    for i in range(12):
+        a = math.radians(i * 30)
+        x, y = R * math.sin(a), R * math.cos(a)
+        sphere(0.31, gold(0.12) if i == 2 else lacquer("#8a62e8", 0.06), (x, y, 0.46), (1, 1, 0.62))
+        ring(0.33, 0.035, brass(), (x, y, 0.45))
+    teal = mat("#19d8b0", 0.15, coat=1.0, emit=0.7)
+    outer = [(math.sin(math.radians(a)) * 2.19, math.cos(math.radians(a)) * 2.19, 0.52) for a in range(15, 106, 6)]
+    inner = [(math.sin(math.radians(a)) * 1.37, math.cos(math.radians(a)) * 1.37, 0.52) for a in range(105, 14, -6)]
+    tube(outer + inner, 0.065, teal, cyclic=True, smooth=False)
+    a = math.radians(60)
+    tube([(0, 0, 0.66), (math.sin(a) * 1.2, math.cos(a) * 1.2, 0.62)], 0.07, steel(0.14), smooth=False)
+    sphere(0.22, gold(0.14), (0, 0, 0.62), (1, 1, 0.7))
+    text("×3", 0.82, gold(0.18), (0, -0.78, 0.46), depth=0.05)
+
+
+def s_bucketpick():
+    studio(12, 8.4, (0, 0, 2.35))
+    box((5.6, 0.25, 4.7), walnut((0.25, 2.2, 2.2)), (0, 0.5, 2.55), round_=0.12)
+    b = brass()
+    for r in range(4):
+        for k in range(r + 1):
+            x, z = (k - r / 2) * 1.05, 4.4 - r * 0.66
+            cyl(0.09, 0.5, b, (x, 0.18, z), (90, 0, 0), round_=0)
+            sphere(0.12, b, (x, -0.08, z))
+    sphere(0.3, gold(0.1), (0.55, -0.1, 1.95))
+    for i in range(5):
+        x = (i - 2) * 1.06
+        m = gold(0.22) if i == 3 else textured(mat("#8a5a9a", 0.3, coat=0.7), 3.0, 0.03)
+        lathe([(0.0, 0.0), (0.36, 0.0), (0.49, 0.98), (0.51, 1.04), (0.46, 1.05), (0.34, 0.1), (0.0, 0.1)], m, (x, -0.12, 0.05))
+        ring(0.415, 0.03, b, (x, -0.12, 0.5))
+
+
+def s_bracketpick():
+    studio(52, 10.2, (0.15, -0.1, 0.15))
+    b = brass()
+    box((8.6, 5.0, 0.22), mat("#1a1438", 0.6), (0, 0, 0.11), round_=0.15)
+    ys = (1.8, 0.6, -0.6, -1.8)
+    for i, y in enumerate(ys):
+        m = gold(0.22) if i == 1 else maple()
+        box((1.7, 0.72, 0.3), m, (-3.1, y, 0.37), round_=0.1)
+        sphere(0.17, lacquer(["#d41420", "#1c50d0", "#10904a", "#7a3ab8"][i], 0.08), (-3.55, y, 0.56))
+
+    def rail(pts):
+        tube([(x, y, 0.3) for x, y in pts], 0.065, b, smooth=False)
+
+    rail([(-2.25, 1.8), (-1.4, 1.8), (-1.4, 0.6), (-2.25, 0.6)])
+    rail([(-2.25, -0.6), (-1.4, -0.6), (-1.4, -1.8), (-2.25, -1.8)])
+    rail([(-1.4, 1.2), (-0.5, 1.2)])
+    rail([(-1.4, -1.2), (-0.5, -1.2)])
+    for y in (1.2, -1.2):
+        box((1.4, 0.66, 0.3), gold(0.22) if y > 0 else maple(), (0.2, y, 0.37), round_=0.1)
+    rail([(0.9, 1.2), (1.5, 1.2), (1.5, -1.2), (0.9, -1.2)])
+    rail([(1.5, 0), (2.2, 0)])
+    g = gold(0.14)
+    lathe([(0.0, 0), (0.72, 0), (0.74, 0.14), (0.5, 0.2), (0.16, 0.36), (0.13, 0.8), (0.26, 0.92), (0.7, 1.22), (0.88, 1.75), (0.92, 2.15),
+           (0.82, 2.15), (0.76, 1.75), (0.55, 1.34), (0.0, 1.16)], g, (3.05, 0, 0.2))
+    for sx in (-1, 1):
+        tube([(3.05 + sx * 0.82, 0, 2.15), (3.05 + sx * 1.35, 0, 2.0), (3.05 + sx * 1.22, 0, 1.45), (3.05 + sx * 0.66, 0, 1.35)], 0.075, g)
+
+
+def s_trackpick():
+    studio(46, 10.0, (0, -0.1, 0.2))
+    bed, rail = maple(), walnut()
+    reach = (0.3, 0.55, 0.82)
+    colors = ("#7a3ae0", "#e01436")
+    for i, f in enumerate(reach):
+        y = 1.6 - i * 1.6
+        box((8.4, 1.05, 0.2), bed, (0, y, 0.1), round_=0.04)
+        for s in (-1, 1):
+            box((8.4, 0.2, 0.42), rail, (0, y + s * 0.62, 0.21), round_=0.09)
+        x = -3.7 + f * 6.6
+        sphere(0.46, gold(0.12) if i == 2 else lacquer(colors[i], 0.04), (x, y, 0.66))
+        cyl(0.24, 0.04, brass(), (-3.75, y, 0.22))
+    black, white = lacquer("#121216", 0.25), lacquer("#f4f2ee", 0.25)
+    for k in range(18):
+        for j in range(2):
+            box((0.22, 0.25, 0.06), black if (j + k) % 2 else white, (2.95 + j * 0.22, -2.15 + k * 0.25, 0.46), round_=0.008)
+    post = steel(0.2)
+    for y in (2.45, -2.45):
+        cyl(0.11, 1.5, post, (3.06, y, 0.75))
+        sphere(0.2, gold(0.14), (3.06, y, 1.55))
+
+
+def s_hintshop():
+    studio(30, 9.0, (0, -0.2, 1.1))
+    leather = textured(mat("#6a3418", 0.5, coat=0.15), 14, 0.35, ("#532610", "#80421e"))
+    lathe([(0.0, 3.0), (0.8, 3.0), (0.92, 2.92), (1.3, 0.14), (1.42, 0.06), (1.32, 0.0), (1.2, 0.1), (0.0, 0.1)], leather, (-0.9, 0.5, 0.0))
+    for z, r in ((0.45, 1.285), (2.6, 0.98)):
+        ring(r, 0.045, brass(), (-0.9, 0.5, z))
+    text("?", 1.15, gold(0.2), (-0.9, -0.66, 1.55), (81, 0, 0), depth=0.06)
+    die(5, 1.35, lacquer("#c80c1c", 0.05), lacquer("#f8f4ea", 0.3), (1.5, -0.1, 0.69), 24)
+    for i, (x, yaw) in enumerate(((-2.5, 12), (0.1, -4), (2.6, -15))):
+        tag = [(-0.62, -0.34), (0.45, -0.34), (0.75, 0.0), (0.45, 0.34), (-0.62, 0.34)]
+        prism(tag, 0.09, gold(0.24) if i == 1 else mat("#f2e6c8", 0.6), (x, -1.9, 0.02), (0, 0, yaw), round_=0.02)
+        a = math.radians(yaw)
+        ring(0.08, 0.025, steel(0.3), (x + 0.42 * math.cos(a), -1.9 + 0.42 * math.sin(a), 0.115))
+        text("?", 0.46, lacquer("#3a1c0a"), (x - 0.18 * math.cos(a), -1.9 - 0.18 * math.sin(a), 0.115), (0, 0, yaw), depth=0.012)
+
+
+def s_nextcard():
+    studio(56, 8.6, (0, 0, 0.1))
+    card(os.path.join(FACES, "3s.png"), 2.25, 3.15, (-2.3, 0, 0.05), (0, 0, 8))
+    card(os.path.join(FACES, "back.png"), 2.25, 3.15, (2.3, 0, 0.05), (0, 0, -8))
+    prism(arrow_points(1.45, 0.34, 0.86, 0.6), 0.22, gold(0.18), (-0.0, 0.88, 0.1), round_=0.05)
+    prism(arrow_points(1.45, 0.34, 0.86, 0.6), 0.22, steel(0.16), (0.0, -0.88, 0.1), (0, 0, 180), round_=0.05)
+
+
+def coin(r, loc, rot, letter):
+    holder = link(bpy.data.objects.new("coin", None))
+    g = gold(0.2)
+    cyl(r, r * 0.2, g, verts=96, round_=r * 0.03).parent = holder
+    for i in range(84):  # the reeded edge
+        a = 2 * math.pi * i / 84
+        cyl(r * 0.016, r * 0.19, g, (r * math.cos(a), r * math.sin(a), 0), verts=8, round_=0).parent = holder
+    for s in (1,):
+        ring(r * 0.84, r * 0.04, g, (0, 0, s * r * 0.1)).parent = holder
+        text(letter, r * 1.05, gold(0.12), (0, 0, s * r * 0.11), depth=r * 0.05).parent = holder
+        for i in range(26):
+            a = 2 * math.pi * i / 26
+            sphere(r * 0.035, g, (r * 0.72 * math.cos(a), r * 0.72 * math.sin(a), s * r * 0.1)).parent = holder
+    holder.location = loc
+    holder.rotation_euler = tuple(math.radians(v) for v in rot)
+    return holder
+
+
+def s_presswin():
+    studio(17, 8.6, (0, 0, 1.4))
+    coin(1.45, (-2.0, 0, 1.45), (90, 0, 16), "H")
+    prism(arrow_points(2.7, 0.55, 1.35, 1.0), 0.45, mat("#18c060", 0.14, coat=1.0, emit=0.25), (0.35, 0.2, 1.75), (90, 0, 0), round_=0.08)
+    die(5, 1.55, ivory(), lacquer("#181418", 0.2), (2.6, -0.1, 0.79), 28)
+
+
+def wheel_prop(x, n, color, color2):
+    R = 1.85
+    zc = 2.55
+    holder = link(bpy.data.objects.new("wheel", None))
+    for k in range(n):
+        a0, a1 = 90 - 360 / n * k, 90 - 360 / n * (k + 1)
+        pts = [(0, 0)] + [(R * math.cos(math.radians(a0 + (a1 - a0) * j / 24)), R * math.sin(math.radians(a0 + (a1 - a0) * j / 24))) for j in range(25)]
+        m = gold(0.24) if k == 0 else lacquer(color if k % 2 else color2, 0.14)
+        prism(pts, 0.24, m, round_=0.01).parent = holder
+    b = brass()
+    ring(R + 0.06, 0.14, b, (0, 0, 0.14)).parent = holder
+    for k in range(n * 4):
+        a = 2 * math.pi * k / (n * 4)
+        sphere(0.07, steel(0.15), (R * 0.93 * math.cos(a), R * 0.93 * math.sin(a), 0.27)).parent = holder
+    sphere(0.34, b, (0, 0, 0.24), (1, 1, 0.8)).parent = holder
+    for k in range(n):
+        a = math.radians(90 - 360 / n * k)
+        tube([(0, 0, 0.25), (R * math.cos(a), R * math.sin(a), 0.25)], 0.035, b, smooth=False).parent = holder
+    holder.location = (x, 0, zc)
+    holder.rotation_euler = (math.radians(90), 0, 0)
+    cyl(0.16, zc, b, (x, 0.25, zc / 2))
+    lathe([(0.0, 0), (1.0, 0), (1.05, 0.14), (0.6, 0.26), (0.0, 0.3)], walnut(), (x, 0.25, 0))
+    prism([(-0.24, 0.34), (0.24, 0.34), (0.0, -0.2)], 0.16, lacquer("#f4f0e8"), (x, -0.3, zc + R + 0.03), (90, 0, 0), round_=0.03)
+
+
+def s_twinwheels():
+    studio(8, 9.7, (0, 0, 2.4))
+    wheel_prop(-2.25, 3, "#d81e28", "#90101c")
+    wheel_prop(2.25, 4, "#1c60e0", "#0c2c80")
+
+
+def s_scratchsix():
+    studio(62, 7.4, (0.1, -0.1, 0.1))
+    paper = textured(mat("#cfc4f0", 0.55, coat=0.15), 60, 0.08)
+    box((5.3, 3.8, 0.08), paper, (0, 0, 0.05), (0, 0, -3), round_=0.03)
+    foil = textured(mat("#b8bcc8", 0.34, metal=1.0), 9, 0.35, detail=8)
+    for r in range(2):
+        for c in range(3):
+            x, y = (c - 1) * 1.6, (0.5 - r) * 1.62
+            x, y = x * math.cos(math.radians(-3)) - y * math.sin(math.radians(-3)), x * math.sin(math.radians(-3)) + y * math.cos(math.radians(-3))
+            on = (r * 3 + c) != 4
+            box((1.34, 1.34, 0.03), mat("#fbf8ee", 0.4) if on else foil, (x, y, 0.1), (0, 0, -3), round_=0.01)
+            if on:
+                prism(star_points(0.5, 0.22), 0.05, gold(0.22), (x, y, 0.11), (0, 0, -3), round_=0.015)
+    coin(0.62, (2.35, -1.45, 0.26), (8, -6, 20), "★")
+    rnd = random.Random(5)
+    for _ in range(70):
+        x, y = rnd.gauss(1.5, 0.4), rnd.gauss(-1.5, 0.28)
+        pts = [(rnd.uniform(0.02, 0.07) * math.cos(a), rnd.uniform(0.015, 0.05) * math.sin(a)) for a in (0, 2.1, 4.2)]
+        prism(pts, 0.012, foil, (x, y, 0.1), (rnd.uniform(-20, 20), rnd.uniform(-20, 20), rnd.uniform(0, 360)), round_=0)
+
+
+def s_combolock():
+    studio(12, 7.0, (0, 0, 1.95))
+    body = textured(mat("#d8a43c", 0.28, metal=1.0), 2.0, 0.03, ("#c8942e", "#e8b852"), (0.2, 1, 14))
+    box((3.9, 1.3, 2.5), body, (0, 0, 1.3), round_=0.34, seg=5)
+    chrome = steel(0.1)
+    arc = [(-1.15, 0, 2.4), (-1.15, 0, 3.0)] + [(-1.15 * math.cos(math.radians(a)), 0, 3.0 + 1.0 * math.sin(math.radians(a))) for a in range(15, 180, 15)] + [(1.15, 0, 3.0), (1.15, 0, 2.4)]
+    tube(arc, 0.23, chrome, smooth=False)
+    for x in (-1.15, 1.15):
+        cyl(0.34, 0.16, brass(), (x, 0, 2.58))
+    for i, d in enumerate("224"):
+        x = (i - 1) * 1.08
+        box((0.94, 0.12, 1.45), mat("#1a1208", 0.6), (x, -0.63, 1.28), round_=0.04)
+        cyl(0.66, 0.78, ivory(), (x, -0.22, 1.28), (0, 90, 0), round_=0.05)
+        for k, a in ((-1, -40), (0, 0), (1, 40)):
+            rad = 0.668
+            text(str((int(d) + k) % 10), 0.62, lacquer("#181008"), (x, -0.22 - rad * math.cos(math.radians(a)), 1.28 - rad * math.sin(math.radians(a))), (90 + a, 0, 0), depth=0.008)
+        for s in (-1, 1):
+            cyl(0.7, 0.07, chrome, (x + s * 0.44, -0.22, 1.28), (0, 90, 0), round_=0.02)
+
+
+def s_dartaim():
+    studio(10, 8.7, (0.25, 0, 2.55))
+    sisal = lambda c: textured(mat(c, 0.92, spec=0.15), 55, 0.7, detail=8)  # noqa: E731
+    zc = 2.55
+    cyl(2.5, 0.4, sisal("#141018"), (0, 0.25, zc), (90, 0, 0), round_=0.08)
+    ring(2.5, 0.09, steel(0.3), (0, 0.05, zc), (90, 0, 0))
+
+    def sector(r0, r1, a0, a1, color, y):
+        arc = lambda r, s: [(r * math.cos(math.radians(a0 + (a1 - a0) * s(j) / 8)), r * math.sin(math.radians(a0 + (a1 - a0) * s(j) / 8))) for j in range(9)]  # noqa: E731
+        prism(arc(r1, lambda j: j) + arc(r0, lambda j: 8 - j), 0.05, sisal(color), (0, y, zc), (90, 0, 0), round_=0)
+
+    for k in range(12):
+        a0, a1 = k * 30, (k + 1) * 30
+        sector(1.45, 2.15, a0, a1, "#6a48b0" if k % 2 else "#e8dcc0", 0.05)
+        sector(0.68, 1.45, a0, a1, "#1c58d0" if k % 2 else "#d82028", 0.05)
+    cyl(0.68, 0.05, sisal("#10843c"), (0, 0.02, zc), (90, 0, 0), round_=0)
+    cyl(0.28, 0.05, gold(0.3), (0, -0.01, zc), (90, 0, 0), round_=0.01)
+    wire = steel(0.16)
+    for r in (0.28, 0.68, 1.45, 2.15):
+        ring(r, 0.018, wire, (0, -0.035, zc), (90, 0, 0))
+    for k in range(12):
+        a = math.radians(k * 30)
+        tube([(0.68 * math.cos(a), -0.035, zc + 0.68 * math.sin(a)), (2.15 * math.cos(a), -0.035, zc + 2.15 * math.sin(a))], 0.015, wire, smooth=False)
+    for k in range(12):
+        a = math.radians(k * 30 + 15)
+        text(str((20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19)[(2 - k) % 12]), 0.24, steel(0.25), (2.33 * math.cos(a), -0.06, zc + 2.33 * math.sin(a)), (90, 0, 0), depth=0.012)
+    # the dart, stuck in the bull and leaning out toward the camera, up and to the right
+    d = Vector((0.66, -0.62, 0.42)).normalized()
+    tip = Vector((0.04, -0.02, zc + 0.03))
+    q = d.to_track_quat("Z", "Y")
+
+    def along(o, t):
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = q
+        o.location = tip + d * t
+        return o
+
+    along(lathe([(0.0, -0.1), (0.035, 0.1), (0.04, 0.55), (0.0, 0.56)], steel(0.1)), 0)
+    along(lathe([(0.04, 0.5), (0.13, 0.62), (0.15, 0.7)] + [(0.15 if i % 2 else 0.125, 0.7 + i * 0.07) for i in range(1, 13)] + [(0.15, 1.6), (0.07, 1.75), (0.0, 1.76)], brass()), 0)
+    along(lathe([(0.0, 1.7), (0.055, 1.72), (0.05, 2.35), (0.0, 2.36)], lacquer("#141018")), 0)
+    flight = lacquer("#19d8b0", 0.2)
+    for a in (20, 110, 200, 290):
+        fl = prism([(0.03, 1.95), (0.55, 2.4), (0.55, 2.98), (0.03, 2.62)], 0.02, flight, round_=0.005)
+        rot = q.to_matrix().to_4x4() @ Matrix.Rotation(math.radians(a), 4, "Z") @ Matrix.Rotation(math.radians(90), 4, "X")
+        # the flight was drawn in the x-y plane with its length along y: stand it up so y runs along the dart
+        fl.matrix_world = Matrix.Translation(tip) @ rot
+
+
+def s_frogpond():
+    studio(34, 9.4, (0, -0.15, 0.55))
+    water = textured(mat("#063a48", 0.03, coat=1.0), 1.6, 0.22)
+    cyl(1.0, 0.1, water, (0, 0, 0.05), round_=0.02).scale = (4.5, 2.5, 1)
+    stone = textured(mat("#8a8478", 0.8), 9, 0.8, ("#6a645a", "#a8a294"))
+    rnd = random.Random(11)
+    for i in range(46):
+        a = 2 * math.pi * i / 46
+        sphere(0.3, stone, (4.55 * math.cos(a), 2.55 * math.sin(a), 0.08), (rnd.uniform(0.9, 1.3), rnd.uniform(0.75, 1.0), rnd.uniform(0.5, 0.85)), (0, 0, math.degrees(a) + 90 + rnd.uniform(-20, 20)))
+
+    def pad(x, y, r, m, notch):
+        pts = [(0, 0)] + [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in range(notch + 14, notch + 347, 8)]
+        prism(pts, 0.09, m, (x, y, 0.1), round_=0.035)
+
+    leaf = textured(mat("#2a8a34", 0.35, coat=0.5), 5, 0.25, ("#1c6a28", "#3aa040"))
+    for i, (x, y) in enumerate(((-3.0, -0.3), (-1.55, 0.55), (0.0, -0.25), (1.6, 0.6), (3.0, -0.35))):
+        pad(x, y, 0.78 if i != 2 else 1.05, gold(0.3) if i == 2 else leaf, (200, 320, 230, 20, 150)[i])
+    skin = textured(mat("#4cc43a", 0.22, coat=0.9), 7, 0.12, ("#38a828", "#66d44a"))
+    belly = mat("#e8f0a0", 0.3, coat=0.7)
+    fx, fy = 0.0, -0.25
+    sphere(0.62, skin, (fx, fy + 0.08, 0.72), (1.0, 1.12, 0.78), (16, 0, 0))
+    sphere(0.45, belly, (fx, fy - 0.3, 0.62), (0.95, 0.72, 0.74))
+    sphere(0.48, skin, (fx, fy - 0.24, 1.14), (1.15, 0.92, 0.68))
+    for sx in (-1, 1):
+        sphere(0.23, skin, (fx + sx * 0.3, fy - 0.24, 1.42))
+        sphere(0.18, lacquer("#f8f6ea", 0.05), (fx + sx * 0.31, fy - 0.38, 1.47))
+        sphere(0.095, lacquer("#0a0a0a", 0.02), (fx + sx * 0.31, fy - 0.535, 1.485))
+        sphere(0.4, skin, (fx + sx * 0.6, fy + 0.1, 0.42), (0.72, 1.15, 0.6), (0, 0, sx * 22))
+        tube([(fx + sx * 0.36, fy - 0.3, 0.75), (fx + sx * 0.5, fy - 0.55, 0.45), (fx + sx * 0.44, fy - 0.72, 0.26)], 0.1, skin)
+        for t in (-1, 0, 1):
+            tube([(fx + sx * 0.44, fy - 0.72, 0.24), (fx + sx * 0.44 + t * 0.15, fy - 0.92, 0.22)], 0.045, skin, smooth=False)
+            tube([(fx + sx * 0.72, fy - 0.2, 0.24), (fx + sx * 0.88 + t * 0.13, fy - 0.52, 0.22)], 0.045, skin, smooth=False)
+    tube([(fx - 0.3, fy - 0.66, 1.08), (fx, fy - 0.69, 1.02), (fx + 0.3, fy - 0.66, 1.08)], 0.018, mat("#14401a", 0.6))
+
+
+def s_sealedbid():
+    studio(56, 8.6, (0, 0, 0.1))
+    card(os.path.join(FACES, "back.png"), 2.3, 3.22, (-2.25, 0, 0.05), (0, 0, 9))
+    card(os.path.join(FACES, "5d.png"), 2.3, 3.22, (2.25, 0, 0.05), (0, 0, -9))
+    wax = textured(mat("#a80c14", 0.22, coat=0.8), 5, 0.3)
+    rnd = random.Random(2)
+    blob = [((0.72 + rnd.uniform(-0.07, 0.1)) * math.cos(a), (0.72 + rnd.uniform(-0.07, 0.1)) * math.sin(a)) for a in (2 * math.pi * i / 28 for i in range(28))]
+    prism(blob, 0.14, wax, (-2.25, 0, 0.1), round_=0.06)
+    ring(0.46, 0.055, wax, (-2.25, 0, 0.25))
+    text("?", 0.62, wax, (-2.25, 0, 0.25), (0, 0, 9), depth=0.05)
+    prism(arrow_points(1.3, 0.3, 0.76, 0.52), 0.2, gold(0.18), (0, 0, 0.1), (0, 0, -90), round_=0.05)
+
+
+def s_lottery():
+    studio(14, 8.8, (0.2, 0, 2.05))
+    b = brass()
+    cx, cz, R = -0.75, 2.35, 1.75
+    for a in range(0, 180, 30):
+        ring(R, 0.035, b, (cx, 0.5, cz), (90, 0, a))
+    for z in (-1.0, 0.0, 1.0):
+        ring(math.sqrt(R * R - z * z), 0.035, b, (cx, 0.5, cz + z))
+    for sx in (-1, 1):
+        cyl(0.1, cz, b, (cx + sx * (R + 0.18), 0.5, cz / 2))
+        cyl(0.19, 0.3, b, (cx + sx * (R + 0.1), 0.5, cz), (0, 90, 0))
+    box((2 * R + 1.1, 1.5, 0.28), walnut(), (cx, 0.5, 0.14), round_=0.09)
+    tube([(cx + R + 0.25, 0.5, cz), (cx + R + 0.6, 0.5, cz), (cx + R + 0.6, 0.5, cz - 0.7)], 0.06, b, smooth=False)
+    sphere(0.17, walnut(), (cx + R + 0.6, 0.5, cz - 0.8))
+    colors = ["#d81e28", "#1c60e0", "#10a04a", "#f0b020", "#8a3ae0", "#f4f2ee"]
+    rnd = random.Random(9)
+    spots = []
+    while len(spots) < 17:
+        p = Vector((rnd.uniform(-1.3, 1.3), rnd.uniform(-0.9, 0.9), rnd.uniform(-1.45, -0.25)))
+        if p.length < R - 0.36 and all((p - q).length > 0.6 for q in spots):
+            spots.append(p)
+    for i, p in enumerate(spots):
+        sphere(0.32, lacquer(colors[i % 6], 0.05), (cx + p.x, 0.5 + p.y, cz + p.z))
+
+    def numbered(n, color, loc, r):
+        sphere(r, lacquer(color, 0.04), loc)
+        cyl(r * 0.55, 0.02, lacquer("#fbf8f0", 0.2), (loc[0], loc[1] - r * 0.99, loc[2]), (90, 0, 0), round_=0)
+        text(str(n), r * 0.62, lacquer("#141018"), (loc[0], loc[1] - r * 1.02, loc[2]), (90, 0, 0), depth=0.006)
+
+    numbered(7, "#d81e28", (2.35, -0.9, 0.62), 0.62)
+    numbered(21, "#1c60e0", (3.45, -0.2, 0.5), 0.5)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for key in opt("--only", ",".join(COLORS)).split(","):
+        globals()["s_" + key]()
+        bpy.context.scene.render.filepath = os.path.join(OUT, key + ".png")
+        bpy.ops.render.render(write_still=True)
+        print("RENDERED", key, flush=True)
+
+
+main()
