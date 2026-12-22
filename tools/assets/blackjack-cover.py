@@ -11,6 +11,7 @@ im = Image.open(sys.argv[1]).convert('RGB')
 x0, y0, w = 340, 180, 1240
 h = round(w * 208 / 340)
 im = im.crop((x0, y0, x0 + w, y0 + h)).resize((510, 312), Image.LANCZOS)
-dst = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'blackjack', 'cover-blackjack.webp')
+out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'blackjack')
+dst = os.path.join(out, 'cover-blackjack.webp')
 im.save(dst, 'WEBP', quality=86, method=6)
 print('cover-blackjack.webp', os.path.getsize(dst), 'bytes')

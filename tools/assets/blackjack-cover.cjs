@@ -12,6 +12,9 @@ server.listen(0, '127.0.0.1', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
   await ctx.addInitScript((value) => {
     crypto.getRandomValues = (buf) => { buf.fill(value); return buf; };
+    // the table's small jitter (card angles, chip turn) comes from Math.random: seeded, so the same picture comes out every time (tools/playtest/cover-fresh.py)
+    let seed = value;
+    Math.random = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     const real = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, attrs) { return real.call(this, type, /webgl/.test(type) ? { ...(attrs || {}), preserveDrawingBuffer: true } : attrs); };
   }, 1884);

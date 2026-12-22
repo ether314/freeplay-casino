@@ -15,7 +15,8 @@ spec = importlib.util.spec_from_file_location('dice_covers', os.path.join(HERE, 
 D = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(D)
 W, H = D.W, D.H
-OUT = os.path.join(HERE, '..', '..', 'assets', 'tables')
+# --out DIR writes somewhere else (tools/playtest/cover-fresh.py composes the covers to compare them with the committed ones)
+OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.join(HERE, '..', '..', 'assets', 'tables')
 
 # id: (sunburst inner, sunburst outer, rays, felt light, felt dark, card height on the 680 px canvas, fan angle step in degrees, horizontal pitch as a share of a card's width)
 GAMES = {
