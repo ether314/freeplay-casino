@@ -1,6 +1,8 @@
 # A casino die, rendered like a studio product shot: a polished cellulose cube with true square corners (a hair of bevel), drilled pips filled
-# with paint flush to the surface, soft box lighting, and the contact shadow of a die on felt. Art lane, 2026-12-14, the owner's goal "use the same
-# skills like blender or gimp to make the dice games way more hyper realistic".
+# with paint flush to the surface, soft box lighting, and the contact shadow of a die on felt. The red and green dice are clear acetate, as casino
+# dice are: the light goes through and the far pips show faintly in the depth; softboxes the camera never sees give the polished faces their sheen.
+# Art lane, 2026-12-14, the owner's goal "use the same skills like blender or gimp to make the dice games way more hyper realistic", and
+# 2026-12-22 ("make the assets hyper realistic ... roulette wheel, dice").
 #
 #   blender -b -P tools/assets/casino-die.py -- --out DIR [--size 384] [--samples 96] [--color red|ivory|green|all] [--set rest|tumble|all] [--only 3]
 #
@@ -28,7 +30,7 @@ def opt(name, default):
 
 OUT = opt("--out", "/tmp/casino-die")
 SIZE = int(opt("--size", "384"))
-SAMPLES = int(opt("--samples", "48"))
+SAMPLES = int(opt("--samples", "96"))
 SS = int(opt("--ss", "2"))  # supersampling: render at SS times the size, then shrink: the noise averages out (no denoiser in this Blender build)
 COLORS = ["red", "ivory", "green"] if opt("--color", "all") == "all" else [opt("--color", "all")]
 SETS = ["rest", "tumble"] if opt("--set", "all") == "all" else [opt("--set", "all")]
@@ -85,12 +87,16 @@ def mat_die(color):
     else:
         base, sss, sss_r = (0.93, 0.88, 0.74, 1), 0.45, (0.9, 0.7, 0.45)
     b.inputs["Base Color"].default_value = base
-    b.inputs["Roughness"].default_value = 0.1
+    b.inputs["Roughness"].default_value = 0.045
+    if color in ("red", "green"):
+        # precision dice are clear acetate: the light goes through, and the far pips show faintly in the depth
+        b.inputs["Transmission Weight"].default_value = 0.5
+        b.inputs["Base Color"].default_value = (0.68, 0.008, 0.016, 1) if color == "red" else (0.008, 0.30, 0.09, 1)
     b.inputs["IOR"].default_value = 1.49
     b.inputs["Subsurface Weight"].default_value = sss
     b.inputs["Subsurface Radius"].default_value = sss_r
     b.inputs["Subsurface Scale"].default_value = 0.22
-    b.inputs["Coat Weight"].default_value = 0.35
+    b.inputs["Coat Weight"].default_value = 0.6
     b.inputs["Coat Roughness"].default_value = 0.03
     b.inputs["Specular IOR Level"].default_value = 0.55
     # a whisper of surface waviness, as polished plastic has, so highlights are not CG-perfect
@@ -98,7 +104,7 @@ def mat_die(color):
     noise.inputs["Scale"].default_value = 28
     noise.inputs["Detail"].default_value = 3
     bump = m.node_tree.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.008
+    bump.inputs["Strength"].default_value = 0.0015
     m.node_tree.links.new(noise.outputs["Fac"], bump.inputs["Height"])
     m.node_tree.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     return m
@@ -120,8 +126,8 @@ def build_die(color):
     cube = bpy.context.object
     cube.name = "die"
     bev = cube.modifiers.new("bevel", "BEVEL")
-    bev.width = 0.035
-    bev.segments = 3
+    bev.width = 0.06
+    bev.segments = 4
     bev.limit_method = "ANGLE"
     bpy.ops.object.modifier_apply(modifier="bevel")
     bpy.ops.object.shade_smooth()
@@ -240,8 +246,50 @@ def build_scene():
         return L
     area("key", (-5.5, -6.0, 8.5), 7.0, 620, (1.0, 0.96, 0.9), size_y=5.0)
     area("fill", (7.0, -4.0, 4.0), 6.0, 150, (0.85, 0.92, 1.0))
-    area("rim", (1.5, 8.0, 5.0), 8.0, 300, (1.0, 1.0, 1.0), size_y=1.6)
-    area("top", (0, 0, 9.0), 4.0, 50, (1.0, 1.0, 1.0))
+    area("rim", (1.5, 8.0, 5.0), 8.0, 300, (1.0, 1.0, 1.0), size_y=1.6).visible_glossy = False  # its mirror image was a hard white cap on the top face
+    area("top", (0, 0, 9.0), 4.0, 70, (1.0, 1.0, 1.0))
+    # softboxes the camera never sees: they are what the polished faces reflect
+    def softbox(name, loc, w_, h_, strength, color, soft=False):
+        me = bpy.data.meshes.new(name)
+        me.from_pydata([(-w_ / 2, -h_ / 2, 0), (w_ / 2, -h_ / 2, 0), (w_ / 2, h_ / 2, 0), (-w_ / 2, h_ / 2, 0)], [], [(0, 1, 2, 3)])
+        o = bpy.data.objects.new(name, me)
+        bpy.context.collection.objects.link(o)
+        o.location = loc
+        o.rotation_euler = (Vector((0, 0, 0.8)) - Vector(loc)).to_track_quat("Z", "Y").to_euler()
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.remove(nt.nodes["Principled BSDF"])
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Color"].default_value = (*color, 1)
+        em.inputs["Strength"].default_value = strength
+        nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+        if soft:
+            # brightest in the middle, gone at the edge, so its reflection is a sheen and not a shape
+            tc = nt.nodes.new("ShaderNodeTexCoord")
+            sc_ = nt.nodes.new("ShaderNodeMapping")
+            sc_.inputs["Scale"].default_value = (2 / w_, 2 / h_, 1)
+            ln = nt.nodes.new("ShaderNodeVectorMath")
+            ln.operation = "LENGTH"
+            mr = nt.nodes.new("ShaderNodeMapRange")
+            mr.interpolation_type = "SMOOTHSTEP"
+            mr.inputs["From Min"].default_value = 1.0
+            mr.inputs["From Max"].default_value = 0.0
+            mr.inputs["To Min"].default_value = 0.0
+            mr.inputs["To Max"].default_value = strength
+            nt.links.new(tc.outputs["Object"], sc_.inputs["Vector"])
+            nt.links.new(sc_.outputs["Vector"], ln.inputs[0])
+            nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
+            nt.links.new(mr.outputs["Result"], em.inputs["Strength"])
+        me.materials.append(m)
+        o.visible_camera = False
+        o.visible_shadow = False
+        o.visible_diffuse = False
+        return o
+    softbox("box-back", (-2.6, 5.6, 8.2), 11.0, 7.0, 1.1, (1.0, 0.95, 0.86), soft=True)
+    softbox("box-left", (-8.0, -1.0, 3.0), 1.6, 6.0, 2.4, (0.86, 0.92, 1.0))
+    softbox("box-right", (8.0, 1.5, 3.5), 0.9, 6.0, 2.0, (1.0, 0.86, 0.72))
+    softbox("box-front", (-1.0, -9.0, 2.0), 7.0, 0.7, 1.2, (1.0, 0.98, 0.95))
     # camera: 85 mm, three-quarter view from the front, PITCH degrees above the felt
     bpy.ops.object.camera_add()
     cam = bpy.context.object
