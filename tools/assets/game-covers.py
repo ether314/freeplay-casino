@@ -21,6 +21,9 @@ COLORS = {
     "bracketpick": ("#5a4ab8", "#120c34"), "trackpick": ("#3a9a4a", "#08240c"), "hintshop": ("#3a6ac8", "#0a1438"), "nextcard": ("#2a4ab0", "#08102e"),
     "presswin": ("#b9741c", "#2b1604"), "twinwheels": ("#7a3a9a", "#1a0a2a"), "scratchsix": ("#9a5af0", "#1a0a3a"), "combolock": ("#3a7a8a", "#04202a"),
     "dartaim": ("#c0303a", "#30060a"), "frogpond": ("#5bb83a", "#0d2a08"), "sealedbid": ("#8a3a5a", "#2a0a18"), "lottery": ("#3a5ad0", "#0a1240"),
+    # the race and the free-play games
+    "horses": ("#2e9a4a", "#06240f"), "gemstack": ("#5a4ac8", "#120c38"), "gembreaker": ("#8a3ab8", "#220a34"), "reaction": ("#6a52c8", "#160c3a"),
+    "catch": ("#3a5ab8", "#0c1238"), "stack": ("#b0508a", "#2a0c2c"), "whack": ("#7a4ac0", "#1a0c34"), "memory": ("#b0405a", "#2c0a16"),
 }
 
 
@@ -1032,6 +1035,226 @@ def s_lottery():
 
     numbered(7, "#d81e28", (2.35, -0.9, 0.62), 0.62)
     numbered(21, "#1c60e0", (3.45, -0.2, 0.5), 0.5)
+
+
+def horse(x, y, coat_color, silks, k=1.0):
+    """A galloping toy racehorse with its rider, facing +x."""
+    holder = link(bpy.data.objects.new("horse", None))
+    coat = lacquer(coat_color, 0.22)
+    dark = mat("#1c100a", 0.45)
+    cloth = lacquer(silks, 0.2)
+
+    def put(o):
+        o.parent = holder
+        return o
+
+    put(sphere(0.3, coat, (0, 0, 0.66), (1.45, 0.72, 0.8)))
+    put(sphere(0.23, coat, (0.3, 0, 0.67), (1.0, 0.82, 1.02)))
+    put(sphere(0.24, coat, (-0.3, 0, 0.69), (1.05, 0.86, 1.0)))
+
+    def limb(points, radii, m):
+        o = tube(points, 1.0, m)
+        for bp, r in zip(o.data.splines[0].bezier_points, radii):
+            bp.radius = r
+        return put(o)
+
+    limb([(0.3, 0, 0.7), (0.5, 0, 0.93), (0.62, 0, 1.08)], (0.17, 0.11, 0.085), coat)
+    put(sphere(0.11, coat, (0.7, 0, 1.08), (1.5, 0.82, 0.92), (0, 34, 0)))
+    put(sphere(0.066, coat, (0.84, 0, 0.99), (1.15, 0.9, 0.95)))
+    for s in (-1, 1):
+        put(cyl(0.035, 0.12, coat, (0.62, s * 0.052, 1.21), (s * -10, 8, 0), verts=16, round_=0, r2=0.004))
+        put(sphere(0.022, dark, (0.73, s * 0.085, 1.11)))
+    limb([(0.66, 0, 1.18), (0.5, 0, 1.08), (0.3, 0, 0.92), (0.15, 0, 0.88)], (0.02, 0.05, 0.05, 0.015), dark)
+    limb([(-0.48, 0, 0.76), (-0.7, 0, 0.82), (-0.9, 0, 0.66), (-1.0, 0, 0.5)], (0.05, 0.095, 0.075, 0.01), dark)
+    for sy, reach in ((-0.13, 0.0), (0.13, 0.1)):
+        for pts in ([(0.32, sy, 0.58), (0.6 - reach, sy, 0.42), (0.84 - reach, sy, 0.24 + reach)], [(-0.32, sy, 0.62), (-0.46 + reach, sy, 0.36), (-0.8 + reach, sy, 0.16)]):
+            limb(pts, (0.085, 0.045, 0.034), coat)
+            put(cyl(0.05, 0.07, dark, pts[-1], (0, 40 if pts[0][0] < 0 else -50, 0), verts=20, round_=0.01))
+    put(box((0.34, 0.45, 0.06), ivory(), (-0.02, 0, 0.9), round_=0.02))
+    put(sphere(0.15, cloth, (0.04, 0, 1.13), (1.25, 0.85, 0.82), (0, 40, 0)))
+    for s in (-1, 1):
+        limb([(-0.04, s * 0.14, 1.04), (0.12, s * 0.23, 0.96), (0.03, s * 0.24, 0.74)], (0.06, 0.05, 0.035), ivory())
+        limb([(0.1, s * 0.13, 1.18), (0.3, s * 0.13, 1.06), (0.45, s * 0.08, 1.07)], (0.048, 0.038, 0.03), cloth)
+    put(sphere(0.095, mat("#e8b088", 0.45), (0.25, 0, 1.33)))
+    put(sphere(0.103, cloth, (0.235, 0, 1.365), (1.05, 1.02, 0.72)))
+    holder.location = (x, y, 0.2)
+    holder.scale = (k, k, k)
+
+
+def s_horses():
+    studio(40, 10.0, (0.05, -0.1, 0.55))
+    lanes = [textured(mat(c, 0.85, spec=0.2), 45, 0.8, detail=8) for c in ("#2f8a34", "#3da442")]
+    for i in range(6):
+        box((8.6, 0.84, 0.2), lanes[i % 2], (0, (2.5 - i) * 0.86, 0.1), round_=0.02)
+    for y in (2.68, -2.68):
+        box((8.8, 0.16, 0.42), walnut(), (0, y, 0.21), round_=0.06)
+    black, white = lacquer("#121216", 0.25), lacquer("#f4f2ee", 0.25)
+    for k in range(20):
+        for j in range(2):
+            box((0.2, 0.258, 0.04), black if (j + k) % 2 else white, (3.35 + j * 0.2, -2.45 + k * 0.258, 0.205), round_=0.004)
+    runners = [("#7a3c14", "#d81e28", 0.3), ("#a85a20", "#f2b418", 1.35), ("#d8d4cc", "#10a04a", -0.55), ("#201614", "#18b8e0", -1.9), ("#c89048", "#8a3ae0", 2.1), ("#5a2c12", "#f0508a", -1.1)]
+    for i, (coat, silks, x) in enumerate(runners):
+        horse(x, (2.5 - i) * 0.86, coat, silks, 1.05)
+
+
+def gem(outline, depth, color, loc, rot=(0, 0, 0), facet=0.14):
+    """A cut stone: the outline thickened, its edges cut in one flat facet."""
+    m = mat(color, 0.03, coat=1.0, trans=0.45, ior=1.6, emit=0.12, spec=0.8)
+    o = prism(outline, depth, m, loc, rot, round_=0)
+    for p in o.data.polygons:
+        p.use_smooth = False
+    bevel(o, facet, 1)
+    return o
+
+
+def octagon(w, h, c):
+    return [(-w / 2 + c, -h / 2), (w / 2 - c, -h / 2), (w / 2, -h / 2 + c), (w / 2, h / 2 - c), (w / 2 - c, h / 2), (-w / 2 + c, h / 2), (-w / 2, h / 2 - c), (-w / 2, -h / 2 + c)]
+
+
+def stone(r, color, loc, rot=(0, 0, 0), squash=(1, 1, 1)):
+    m = mat(color, 0.02, coat=1.0, trans=0.35, ior=1.7, emit=0.1, spec=0.9)
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
+    return place(obj_from_bm(bm, "stone", m, smooth=False), loc, rot, squash)
+
+
+def s_gemstack():
+    studio(22, 8.2, (0, 0, 1.55))
+    plate = lathe([(0.0, 0), (2.9, 0), (3.0, 0.12), (2.8, 0.22), (0.0, 0.22)], gold(0.22))
+    plate.scale = (1, 0.55, 1)
+    for i, (color, w, dx, yaw) in enumerate((("#e01030", 3.7, 0.0, 6), ("#f0a810", 3.0, 0.22, -7), ("#10a850", 2.4, -0.1, 4))):
+        gem(octagon(w, 1.5, 0.4), 0.62, color, (dx, 0, 0.3 + i * 0.66), (0, 0, yaw))
+    gem(octagon(1.9, 1.35, 0.38), 0.62, "#2470e8", (0.55, 0, 2.75), (0, -9, -10))
+    for x, z, r in ((-2.3, 2.6, 0.22), (2.5, 1.9, 0.16), (-1.7, 3.3, 0.12)):
+        prism(star_points(r, r * 0.22, 4), 0.04, mat("#fff6d0", 0.3, emit=3.0), (x, -0.4, z), (90, 0, 0), round_=0)
+
+
+def s_gembreaker():
+    studio(12, 8.8, (0, 0, 2.2))
+    colors = ("#e82038", "#f4b414", "#14b050")
+    gaps = {(0, 0), (0, 3), (1, 4)}
+    for r in range(3):
+        for c in range(5):
+            if (r, c) in gaps:
+                continue
+            x, z = (c - 2) * 1.28, 3.95 - r * 0.6
+            box((1.16, 0.55, 0.48), lacquer(colors[r], 0.07), (x, 0.3, z), round_=0.12)
+    rnd = random.Random(4)
+    for _ in range(9):  # the brick just hit, in pieces
+        box((rnd.uniform(0.1, 0.24),) * 3, lacquer("#f4b414", 0.1), (2.56 + rnd.uniform(-0.5, 0.45), rnd.uniform(-0.2, 0.3), 2.75 + rnd.uniform(-0.45, 0.35)),
+            (rnd.uniform(0, 90), rnd.uniform(0, 90), rnd.uniform(0, 90)), round_=0.03)
+    sphere(0.34, steel(0.06), (1.7, -0.1, 1.9))
+    for k, (dx, dz) in enumerate(((0.38, 0.3), (0.68, 0.55))):
+        sphere(0.2 - k * 0.07, mat("#ffffff", 0.3, emit=1.2), (1.7 - dx * 1.2, -0.05, 1.9 - dz * 1.1))
+    cyl(0.24, 2.2, gold(0.18), (0.4, -0.1, 0.45), (0, 90, 0), round_=0.08)
+    for s in (-1, 1):
+        cyl(0.27, 0.34, lacquer("#e82038", 0.1), (0.4 + s * 1.22, -0.1, 0.45), (0, 90, 0), round_=0.12)
+
+
+def s_reaction():
+    studio(36, 7.6, (0, -0.1, 0.55))
+    box((4.9, 4.2, 0.3), textured(mat("#3a3a48", 0.35, metal=0.9), 2, 0.02, ("#343442", "#44445a"), (0.2, 8, 1)), (0, 0, 0.15), round_=0.14)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cyl(0.14, 0.1, steel(0.2), (sx * 2.1, sy * 1.75, 0.34))
+    lathe([(0.0, 0.3), (1.85, 0.3), (1.9, 0.5), (1.7, 0.72), (1.45, 0.74), (1.4, 0.55), (0.0, 0.55)], brass())
+    lathe([(0.0, 0.55), (1.34, 0.55), (1.34, 0.95), (1.22, 1.2), (0.9, 1.42), (0.45, 1.54), (0.0, 1.57)], mat("#14c060", 0.07, coat=1.0, emit=0.35), angle=60)
+    for i in range(16):
+        a = 2 * math.pi * i / 16
+        sphere(0.085, mat("#ffe070", 0.2, emit=2.5 if i % 2 else 0.3), (1.99 * math.cos(a), 1.99 * math.sin(a), 0.36))
+
+
+def s_catch():
+    studio(16, 8.6, (0, 0, 2.05))
+    lathe([(0.0, 0.0), (1.25, 0.0), (1.9, 0.45), (2.25, 1.2), (2.34, 1.34), (2.16, 1.36), (1.8, 0.62), (1.18, 0.18), (0.0, 0.18)], gold(0.24))
+    ring(2.25, 0.11, brass(), (0, 0, 1.33))
+    for z, r in ((0.45, 1.93), (0.85, 2.12)):
+        ring(r, 0.05, brass(), (0, 0, z))
+    rnd = random.Random(8)
+    for x, y in ((-1.1, 0.0), (0.0, -0.5), (1.1, 0.1), (-0.4, 0.6), (0.6, 0.6), (-0.6, -0.4)):
+        stone(0.55, "#0cb060", (x, y, 0.95 + rnd.uniform(0, 0.25)), (rnd.uniform(0, 90), rnd.uniform(0, 90), 0), (1, 1, 0.85))
+    for x, z, r in ((-1.55, 3.0, 0.5), (0.35, 3.5, 0.5), (1.75, 2.6, 0.42)):
+        stone(r, "#0cc068", (x, 0, z), (rnd.uniform(0, 90), rnd.uniform(0, 90), 20))
+        for dx in (-0.22, 0.2):
+            tube([(x + dx, 0.2, z + r + 0.15), (x + dx, 0.2, z + r + 0.7)], 0.022, mat("#cfffe4", 0.4, emit=1.0), smooth=False)
+
+
+def s_stack():
+    studio(16, 8.8, (0, 0, 2.2))
+    rnd = random.Random(12)
+    night = mat("#171230", 0.6)
+    lit = mat("#ffd873", 0.4, emit=2.2)
+    for x, h in ((-3.9, 2.3), (-3.05, 1.5), (-2.25, 2.0), (2.25, 1.7), (3.05, 2.6), (3.9, 1.4)):
+        box((0.74, 0.6, h), night, (x, 1.6, h / 2), round_=0.03)
+        for k in range(int(h / 0.3) - 1):
+            for dx in (-0.18, 0.18):
+                if rnd.random() < 0.55:
+                    box((0.13, 0.02, 0.13), lit, (x + dx, 1.29, 0.25 + k * 0.3), round_=0)
+    colors = ("#18b8e0", "#f0508a", "#f4b414", "#8a4ae8", "#18c080")
+    for i, (dx, w) in enumerate(((0.0, 3.3), (0.12, 3.05), (-0.08, 2.8), (0.14, 2.55), (0.02, 2.35))):
+        box((w, 1.5, 0.56), lacquer(colors[i], 0.1), (dx, 0, 0.29 + i * 0.58), round_=0.14)
+    box((2.35, 1.5, 0.56), lacquer("#f0508a", 0.1), (0.75, 0, 3.7), (0, 5, 0), round_=0.14)
+
+
+def s_whack():
+    studio(34, 8.6, (0, -0.1, 0.9))
+    box((7.0, 4.4, 0.5), textured(mat("#8a4a20", 0.35, coat=0.6), 3.0, 0.06, ("#6a3414", "#a85e2c"), (0.25, 2.4, 2.4)), (0, 0, 0.25), round_=0.18)
+    hole = mat("#08040a", 0.95, spec=0.05)
+    spots = ((-1.8, 0.95), (1.7, 0.95), (-1.8, -0.95), (1.5, -0.9))
+    for x, y in spots:
+        cyl(0.92, 0.03, hole, (x, y, 0.505), round_=0).scale = (1, 0.8, 1)
+        ring(0.93, 0.085, brass(), (x, y, 0.52)).scale = (1, 0.8, 1)
+    x, y = spots[3]
+    fur = textured(mat("#8a5630", 0.75, spec=0.25), 40, 0.5, ("#7a4a28", "#9c6a40"))
+    lathe([(0.0, 1.9), (0.3, 1.84), (0.52, 1.66), (0.64, 1.35), (0.68, 0.9), (0.72, 0.4), (0.0, 0.4)], fur, (x, y, 0.1), angle=60)
+    sphere(0.3, mat("#e8c49a", 0.7), (x, y - 0.55, 1.45), (1.2, 0.7, 0.85))
+    sphere(0.14, lacquer("#f06a80", 0.15), (x, y - 0.76, 1.6))
+    for s in (-1, 1):
+        sphere(0.1, lacquer("#0a0806", 0.02), (x + s * 0.24, y - 0.6, 1.84))
+        sphere(0.13, fur, (x + s * 0.5, y - 0.1, 1.85))
+        box((0.1, 0.05, 0.17), ivory(), (x + s * 0.058, y - 0.73, 1.29), round_=0.02)
+        sphere(0.17, mat("#e8a890", 0.6), (x + s * 0.55, y - 0.6, 0.62), (1.1, 1.0, 0.65))
+    # the mallet, raised
+    wood = maple()
+    tube([(-0.2, -0.3, 1.5), (-2.4, -0.9, 2.5)], 0.14, wood, smooth=False)
+    head = cyl(0.55, 1.35, lacquer("#d81e28", 0.12), (-0.05, -0.26, 1.43), round_=0.14)
+    head.rotation_euler = (Vector((0.42, 0.11, 0.9))).to_track_quat("Z", "Y").to_euler()
+
+
+def s_memory():
+    studio(50, 8.4, (0, -0.1, 0.3))
+    back = lacquer("#3c1c90", 0.18)
+    g = gold(0.25)
+    for x, yaw in ((-2.6, 12), (2.6, -12)):
+        place(prism(rounded_rect(1.95, 2.8, 0.18), 0.09, back, round_=0.02), (x, 0, 0.04), (0, 0, yaw))
+        a = math.radians(yaw)
+
+        def at(px, py, z=0.14):
+            return (x + px * math.cos(a) - py * math.sin(a), px * math.sin(a) + py * math.cos(a), z)
+
+        tube([at(px, py) for px, py in rounded_rect(1.66, 2.5, 0.12, 4)], 0.025, g, cyclic=True, smooth=False)
+        for k in range(-3, 4):
+            off = k * 0.45
+            for slope in (1, -1):
+                xs = [v for v in (-0.78, 0.78)]
+                pts = []
+                for px in xs:
+                    py = slope * px + off
+                    if abs(py) > 1.2:
+                        py = math.copysign(1.2, py)
+                        px = (py - off) / slope
+                    pts.append((px, py))
+                if abs(pts[0][0] - pts[1][0]) > 0.05:
+                    tube([at(*p) for p in pts], 0.012, g, smooth=False)
+    box((2.3, 3.2, 0.12), ivory(), (0, 0, 0.36), round_=0.06)
+    tube([(px, py, 0.425) for px, py in rounded_rect(2.02, 2.92, 0.16, 4)], 0.025, g, cyclic=True, smooth=False)
+    # a brilliant: the crown above the girdle and the point below it, flat faceted
+    ice = mat("#38b8ff", 0.02, coat=1.0, trans=0.3, ior=2.0, emit=0.12, spec=1.0)
+    gemstone = lathe([(0.0, 0.0), (1.0, 0.82), (1.0, 0.9), (0.62, 1.25), (0.0, 1.25)], ice, (0, -0.55, 0.75), rot=(-34, 0, 0), steps=10, angle=10)
+    for p in gemstone.data.polygons:
+        p.use_smooth = False
+    for x, y, r in ((-0.85, 1.0, 0.2), (0.9, -0.55, 0.15)):
+        prism(star_points(r, r * 0.22, 4), 0.02, mat("#fff6d0", 0.3, emit=3.0), (x, y, 0.45), round_=0)
 
 
 def main():
