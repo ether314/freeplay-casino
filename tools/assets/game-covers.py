@@ -446,7 +446,7 @@ def studio(pitch, width, target):
 
 # ---------------- the cards
 def s_latticewalk():
-    studio(52, 8.4, (0, -0.1, 0.1))
+    studio(52, 9.7, (0, 0.42, 0.1))  # the board low in the frame: the lobby's badge sits over the top left corner
     cell = 0.82
     box((6 * cell + 0.5, 6 * cell + 0.5, 0.3), walnut(), (0, 0, 0.15), round_=0.12)
     a, b = maple(), textured(mat("#8a5a2c", 0.32, coat=0.5), 3.0, 0.04, ("#7a4c22", "#a06c38"), (0.3, 2.4, 2.4))
@@ -481,7 +481,7 @@ def s_urndraw():
 
 
 def s_ropeslides():
-    studio(50, 10.4, (0, -0.1, 0.1))
+    studio(50, 10.6, (0, 0.5, 0.1))
     wood, frame_ = maple(), walnut()
     step = 1.22
     pos = []
@@ -494,27 +494,58 @@ def s_ropeslides():
     for i, (x, y) in enumerate(pos):
         box((step - 0.12, 1.2, 0.14), gold(0.24) if i == 12 else wood, (x, y, 0.27), round_=0.05)
     hemp = textured(mat("#c79a55", 0.8, spec=0.2), 30, 0.6, ("#9a7238", "#d8b474"))
-    (x1, y1), (x2, y2) = pos[2], pos[9]
-    for phase in (0, math.pi):
+    (x1, y1), (x2, y2) = pos[1], pos[9]
+
+    def arch(p, q, t, top):
+        return Vector((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, 0.5 + top * math.sin(math.pi * t)))
+
+    for phase in (0, 2 * math.pi / 3, 4 * math.pi / 3):
         pts = []
-        for k in range(61):
-            t = k / 60
-            px, py = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
-            pz = 0.46 + 0.75 * math.sin(math.pi * t)
-            a = t * 34 + phase
-            pts.append((px + 0.07 * math.cos(a), py, pz + 0.07 * math.sin(a)))
-        tube(pts, 0.078, hemp)
+        for k in range(121):
+            t = k / 120
+            c = arch((x1, y1), (x2, y2), t, 1.5)
+            side = (arch((x1, y1), (x2, y2), min(1, t + 0.01), 1.5) - arch((x1, y1), (x2, y2), max(0, t - 0.01), 1.5)).normalized()
+            a_ = side.orthogonal().normalized()
+            b_ = side.cross(a_)
+            a = t * 46 + phase
+            pts.append(c + a_ * (0.11 * math.cos(a)) + b_ * (0.11 * math.sin(a)))
+        tube(pts, 0.105, hemp)
     for x, y in ((x1, y1), (x2, y2)):
-        sphere(0.2, hemp, (x, y, 0.46))
-    (x1, y1), (x2, y2) = pos[5], pos[11]
-    mid = ((x1 + x2) / 2 + 0.35, (y1 + y2) / 2)
+        sphere(0.3, hemp, (x, y, 0.5))
+    # the chute: a half pipe swept from the high end down to its square
+    start_, end_ = Vector((pos[5][0], pos[5][1], 1.75)), Vector((pos[10][0], pos[10][1], 0.42))
+    ctrl = Vector(((start_.x + end_.x) / 2 + 0.9, (start_.y + end_.y) / 2, 0.55))
+
+    def at(t):
+        return start_ * (1 - t) ** 2 + ctrl * (2 * t * (1 - t)) + end_ * t ** 2
+
+    bm = bmesh.new()
+    rows, edges = [], ([], [])
+    for k in range(41):
+        t = k / 40
+        c = at(t)
+        d = at(min(1, t + 0.01)) - at(max(0, t - 0.01))
+        side = Vector((-d.y, d.x, 0)).normalized()
+        row = []
+        for j in range(13):
+            a = math.radians(180 + 180 * j / 12)
+            row.append(bm.verts.new(c + side * (0.46 * math.cos(a)) + Vector((0, 0, 0.34 * math.sin(a) + 0.34))))
+        rows.append(row)
+        edges[0].append(row[0].co.copy())
+        edges[1].append(row[-1].co.copy())
+    for p, q in zip(rows, rows[1:]):
+        for j in range(12):
+            bm.faces.new((p[j], p[j + 1], q[j + 1], q[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    chute = obj_from_bm(bm, "chute", lacquer("#e0245a", 0.1), angle=80)
+    mod = chute.modifiers.new("solid", "SOLIDIFY")
+    mod.thickness = 0.07
+    mod.offset = 0
     chrome = steel(0.12)
-    bed = [(x1, y1, 1.0), (mid[0], mid[1], 0.7), (x2, y2, 0.42)]
-    for dx, r in ((-0.3, 0.075), (0.3, 0.075)):
-        tube([(p[0] + dx, p[1], p[2] + 0.1) for p in bed], r, chrome)
-    for dx in (-0.18, -0.06, 0.06, 0.18):
-        tube([(p[0] + dx, p[1], p[2] - 0.02) for p in bed], 0.072, chrome)
-    cyl(0.08, 0.85, chrome, (x1, y1, 0.65))
+    for e in edges:
+        tube(e, 0.075, chrome, smooth=False)
+    for x_, z_ in ((start_.x - 0.3, start_.z), (start_.x + 0.3, start_.z)):
+        cyl(0.07, z_, chrome, (x_, start_.y + 0.12, z_ / 2 + 0.2))
     px, py = pos[12]
     lathe([(0.0, 0), (0.4, 0), (0.42, 0.12), (0.2, 0.28), (0.13, 0.66), (0.22, 0.72), (0.0, 0.74)], lacquer("#f6f1e4"), (px, py, 0.34))
     sphere(0.26, lacquer("#f6f1e4"), (px, py, 1.28))
@@ -617,7 +648,7 @@ def s_hotcold():
     for n in range(1, 10):
         r, c = (n - 1) // 3, (n - 1) % 3
         x, y = (c - 1) * 1.35, (1 - r) * 1.35
-        m = gold(0.2) if n == 5 else lacquer("#d86414") if n in (2, 4, 6, 8) else lacquer("#2a3350")
+        m = lacquer("#f4b81c", 0.14) if n == 5 else lacquer("#d86414") if n in (2, 4, 6, 8) else lacquer("#2a3350")
         up = 0.62 if n == 5 else 0.56
         box((1.14, 1.14, 0.42), m, (x, y, up), round_=0.17)
         text(str(n), 0.62, lacquer("#241006") if n == 5 else lacquer("#fff8ec"), (x, y, up + 0.215))
@@ -781,12 +812,15 @@ def coin(r, loc, rot, letter):
     for i in range(84):  # the reeded edge
         a = 2 * math.pi * i / 84
         cyl(r * 0.016, r * 0.19, g, (r * math.cos(a), r * math.sin(a), 0), verts=8, round_=0).parent = holder
-    for s in (1,):
-        ring(r * 0.84, r * 0.04, g, (0, 0, s * r * 0.1)).parent = holder
-        text(letter, r * 1.05, gold(0.12), (0, 0, s * r * 0.11), depth=r * 0.05).parent = holder
-        for i in range(26):
-            a = 2 * math.pi * i / 26
-            sphere(r * 0.035, g, (r * 0.72 * math.cos(a), r * 0.72 * math.sin(a), s * r * 0.1)).parent = holder
+    ring(r * 0.84, r * 0.045, g, (0, 0, r * 0.1)).parent = holder
+    dark = mat("#8a5608", 0.3, metal=1.0)
+    if letter == "*":
+        prism(star_points(r * 0.52, r * 0.23), r * 0.09, dark, (0, 0, r * 0.08), round_=r * 0.02).parent = holder
+    else:
+        text(letter, r * 1.0, dark, (0, 0, r * 0.11), depth=r * 0.06).parent = holder
+    for i in range(26):
+        a = 2 * math.pi * i / 26
+        sphere(r * 0.035, g, (r * 0.7 * math.cos(a), r * 0.7 * math.sin(a), r * 0.1)).parent = holder
     holder.location = loc
     holder.rotation_euler = tuple(math.radians(v) for v in rot)
     return holder
@@ -843,7 +877,7 @@ def s_scratchsix():
             box((1.34, 1.34, 0.03), mat("#fbf8ee", 0.4) if on else foil, (x, y, 0.1), (0, 0, -3), round_=0.01)
             if on:
                 prism(star_points(0.5, 0.22), 0.05, gold(0.22), (x, y, 0.11), (0, 0, -3), round_=0.015)
-    coin(0.62, (2.35, -1.45, 0.26), (8, -6, 20), "★")
+    coin(0.62, (2.35, -1.45, 0.26), (8, -6, 20), "*")
     rnd = random.Random(5)
     for _ in range(70):
         x, y = rnd.gauss(1.5, 0.4), rnd.gauss(-1.5, 0.28)
@@ -872,7 +906,7 @@ def s_combolock():
 
 
 def s_dartaim():
-    studio(10, 8.7, (0.25, 0, 2.55))
+    studio(10, 9.2, (0.25, 0, 2.55))
     sisal = lambda c: textured(mat(c, 0.92, spec=0.15), 55, 0.7, detail=8)  # noqa: E731
     zc = 2.55
     cyl(2.5, 0.4, sisal("#141018"), (0, 0.25, zc), (90, 0, 0), round_=0.08)

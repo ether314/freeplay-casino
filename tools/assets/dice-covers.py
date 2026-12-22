@@ -67,6 +67,8 @@ def gold_line(im, pts, width=6, alpha=230):
 
 # id: (inner, outer, rays, dish felt or None, dish rim, [(color, face, row, x, y, size, tilt)], extra)
 GAMES = {
+    # 2026-12-22: Boost Dice still showed the old gold-edged dice
+    'boostdice': ('#e0a21c', '#3a2204', 30, '#8a5a0c', '#fff0a0', [('red', 6, 0, 0.36, 0.54, 180, -10), ('ivory', 4, 1, 0.64, 0.52, 180, 10)], None),
     'craps': ('#1c8a52', '#04281a', 28, '#0f5a36', '#e8b830',
               [('red', 3, 0, 0.36, 0.55, 176, 14), ('red', 4, 2, 0.64, 0.52, 176, -10)], None),
     'sicbo': ('#5a2a86', '#12051f', 30, '#2a0f45', '#e8b830',

@@ -1,3 +1,7 @@
+## Art lane: real 3D pictures on 25 lobby cards (2026-12-22)
+
+- Twenty-three games showed a flat icon on their lobby card (balloon, padlock, dartboard, doors, urn and so on), and Lottery showed one too. Each card is now a picture of real objects rendered in Blender: a glass urn with balls, a brass padlock, a sisal dartboard with a steel dart, a wire ball cage, wooden doors, a rope and a slide, and the rest. Their Boost versions share them. Boost Dice now shows the casino dice instead of the old gold-edged ones.
+
 ## Art lane: the lobby cards show the new art (2026-12-22)
 
 - European Roulette's lobby card still showed the old light-wood wheel: it is a photo of the game, and it had not been taken again. It now shows the new wheel. The Lucky Wheel, Blackjack, Three Card, Pick a Card and Ace First cards show the new rim, chips and card back.

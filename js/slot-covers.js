@@ -21,7 +21,7 @@ export const worldArt = (world, boost = false) => () =>
 
 /** Gives each small slot's entry in the game list its world's picture. */
 /** The dice games whose cards show a rendered cover (tools/assets/dice-covers.py: the rendered dice on a dish, a palette each); their Boosts wear the same one, a little warmer. */
-export const DICE_COVERS = ['craps', 'sicbo', 'chuckaluck', 'dice', 'twodice', 'bigdie', 'odddie', 'topdie', 'repeatroll', 'dicerace', 'diceclimb', 'dicehands', 'coupondice', 'diceduel',
+export const DICE_COVERS = ['boostdice', 'craps', 'sicbo', 'chuckaluck', 'dice', 'twodice', 'bigdie', 'odddie', 'topdie', 'repeatroll', 'dicerace', 'diceclimb', 'dicehands', 'coupondice', 'diceduel',
   // 2026-12-15, tools/assets/dice-covers.py: the other games whose tiles draw dice
   'sumtoten', 'sixagain', 'sixsymbols', 'sixcount', 'doubles', 'lowdice', 'smalldoubles', 'nosix', 'sevenoreleven', 'dicerun', 'fourdice', 'rollingdie', 'rundice', 'mirrordice', 'sumedge', 'gapdice', 'spreaddice', 'dicedifference', 'diceorder',
   // 2026-12-15: fourteen games the lobby files under cards that deal dice
@@ -114,6 +114,12 @@ for (const id of [
   // the last 28 (2026-12-15): photographed boards, three card hands and four drawn pictures
   'twobag', 'scratch', 'bingo', 'marbles', 'penalty', 'gemswap', 'pachinko', 'pickbox', 'rising', 'plus3', 'luckyseven', 'rps', 'edgewalk', 'subsetsum', 'dialspread', 'gapfill', 'walk',
   'echo', 'strike', 'lockpick', 'dig', 'bitflip', 'tileflip',
+]) TABLE_COVERS[id] = `assets/tables/cover-${id}.webp`;
+
+// 2026-12-22, tools/assets/game-covers.py: the games that showed a flat icon, each one's idea built as real objects and photographed in Blender
+for (const id of [
+  'latticewalk', 'urndraw', 'ropeslides', 'threedoors', 'tilematch', 'fourdoors', 'treasuredig', 'hotcold', 'balloonpump', 'pairflip', 'dialwindow', 'bucketpick',
+  'bracketpick', 'trackpick', 'hintshop', 'nextcard', 'presswin', 'twinwheels', 'scratchsix', 'combolock', 'dartaim', 'frogpond', 'sealedbid', 'lottery',
 ]) TABLE_COVERS[id] = `assets/tables/cover-${id}.webp`;
 
 export const tableArt = (id, boost = false) => () =>
