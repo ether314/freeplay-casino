@@ -1266,4 +1266,5 @@ def main():
         print("RENDERED", key, flush=True)
 
 
-main()
+if __name__ == "__main__":  # game-pieces.py loads this file for its shapes and lights
+    main()

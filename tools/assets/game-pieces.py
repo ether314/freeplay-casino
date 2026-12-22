@@ -1,0 +1,263 @@
+# The pieces drawn inside the games, rendered head on in the studio of tools/assets/game-covers.py (art lane, 2026-12-22): Dart Aim's board and
+# dart, the doors of Three Doors and Four Doors, and Balloon Pump's balloon.
+#
+#   blender -b -P tools/assets/game-pieces.py -- --out DIR [--only dartboard,dart] [--samples 96]     (renders DIR/<name>.png, transparent)
+#   python3 -I tools/assets/game-pieces.py --web DIR [--only a,b]                                      (writes assets/pieces/<name>.webp)
+import math
+import os
+import random
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+
+# name: (width, height) in pixels, three device pixels to a CSS pixel of the box it fills
+SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435), "door-empty": (300, 435), "door-prize": (300, 435),
+         "balloon-red": (312, 360), "balloon-gold": (312, 360), "balloon-popped": (312, 360)}
+
+
+def wanted():
+    a = sys.argv
+    return a[a.index("--only") + 1].split(",") if "--only" in a else list(SIZES)
+
+
+if "--web" in sys.argv:
+    src = sys.argv[sys.argv.index("--web") + 1]
+    out = os.path.join(ROOT, "assets", "pieces")
+    os.makedirs(out, exist_ok=True)
+    for name in wanted():
+        dst = os.path.join(out, name + ".webp")
+        subprocess.run(["cwebp", "-q", "90", "-alpha_q", "100", "-sharp_yuv", "-m", "6", "-quiet", os.path.join(src, name + ".png"), "-o", dst], check=True)
+        print(name + ".webp", os.path.getsize(dst), "bytes")
+    sys.exit(0)
+
+import importlib.util  # noqa: E402
+
+import bpy  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("game_covers", os.path.join(HERE, "game-covers.py"))
+G = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(G)
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+
+
+def opt(name, default):
+    return argv[argv.index(name) + 1] if name in argv else default
+
+
+OUT = opt("--out", "/tmp/game-pieces")
+G.SAMPLES = int(opt("--samples", "96"))
+
+
+def front(name, width, zc):
+    """The studio looking straight ahead: orthographic, `width` units across, centred on height zc."""
+    G.studio(0, 9.0, (0, 0, zc))
+    sc = bpy.context.scene
+    for o in list(sc.collection.objects):
+        if o.type == "MESH" and o.is_shadow_catcher:
+            bpy.data.objects.remove(o)
+    cam = sc.camera
+    w, h = SIZES[name]
+    cam.data.type = "ORTHO"
+    cam.data.ortho_scale = width if w >= h else width * h / w
+    cam.location = (0, -30, zc)
+    cam.rotation_euler = (math.radians(90), 0, 0)
+    sc.render.resolution_x, sc.render.resolution_y = w * 2, h * 2  # rendered double and shrunk: there is no denoiser
+
+
+# ---------------- the dartboard: the game's own rings (radius 30, 58 and 86 of a 200 box) and twelve wedges, 20 box units to a unit
+def p_dartboard():
+    front("dartboard", 10.0, 5.0)
+    zc = 5.0
+    sisal = lambda c: G.textured(G.mat(c, 0.92, spec=0.15), 30, 0.8, detail=8)  # noqa: E731
+    G.cyl(4.96, 0.5, sisal("#0e0a12"), (0, 0.35, zc), (90, 0, 0), round_=0.12)
+    G.ring(4.9, 0.075, G.steel(0.3), (0, 0.08, zc), (90, 0, 0))
+
+    def sector(r0, r1, n, color):
+        def arc(r, order):
+            out = []
+            for j in order:
+                a = math.radians(n * 30 - 90 + 30 * j / 10)  # the game's angle: clockwise on the screen from the top
+                out.append((r * math.cos(a), -r * math.sin(a)))
+            return out
+
+        pts = arc(r1, range(11)) + (arc(r0, range(10, -1, -1)) if r0 else [(0.0, 0.0)])
+        G.prism(pts, 0.06, sisal(color), (0, 0.1, zc), (90, 0, 0), round_=0)
+
+    for n in range(12):
+        odd = n % 2
+        sector(0, 1.5, n, "#f0684a" if odd else "#c8281c")
+        sector(1.5, 2.9, n, "#4a8cf0" if odd else "#1c54c0")
+        sector(2.9, 4.3, n, "#8a6ac0" if odd else "#4c3478")
+    wire = G.steel(0.14)
+    for r in (1.5, 2.9, 4.3):
+        G.ring(r, 0.028, wire, (0, 0.0, zc), (90, 0, 0))
+    for n in range(12):
+        a = math.radians(n * 30 - 90)
+        G.tube([(0, 0.0, zc), (4.3 * math.cos(a), 0.0, zc - 4.3 * math.sin(a))], 0.022, wire, smooth=False)
+        a = math.radians(n * 30 - 75)
+        G.sphere(0.12, G.gold(0.2), (4.6 * math.cos(a), 0.05, zc - 4.6 * math.sin(a)))
+
+
+def p_dart():
+    front("dart", 5.0, 5.0)
+    # no baked shadow (a catcher greyed the whole square): the game's style drops one
+    d = Vector((0.6, -0.62, 0.5)).normalized()
+    tip = Vector((0.0, 0.0, 5.0))
+    q = d.to_track_quat("Z", "Y")
+
+    def along(o):
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = q
+        o.location = tip
+        o.scale = (1.3, 1.3, 1.0)
+
+    along(G.lathe([(0.0, -0.05), (0.035, 0.12), (0.045, 0.6), (0.0, 0.61)], G.steel(0.1)))
+    along(G.lathe([(0.045, 0.55), (0.14, 0.68), (0.165, 0.76)] + [(0.165 if i % 2 else 0.135, 0.76 + i * 0.07) for i in range(1, 13)] + [(0.165, 1.66), (0.08, 1.82), (0.0, 1.83)], G.brass()))
+    along(G.lathe([(0.0, 1.75), (0.06, 1.78), (0.055, 2.45), (0.0, 2.46)], G.lacquer("#141018")))
+    flight = G.lacquer("#19d8b0", 0.18)
+    for a in (35, 125, 215, 305):
+        fl = G.prism([(0.03, 1.95), (0.62, 2.42), (0.62, 3.05), (0.03, 2.65)], 0.025, flight, round_=0.005)
+        fl.matrix_world = Matrix.Translation(tip) @ q.to_matrix().to_4x4() @ Matrix.Rotation(math.radians(a), 4, "Z") @ Matrix.Rotation(math.radians(90), 4, "X")
+
+
+# ---------------- the doors: 2 units wide, 2.9 tall, one for each state the games show
+def woods():
+    wood = G.textured(G.mat("#7a4018", 0.32, coat=0.6), 3.0, 0.06, ("#5a2a0e", "#9a5426"), (2.4, 2.4, 0.25))
+    panel = G.textured(G.mat("#8a4a20", 0.3, coat=0.6), 3.0, 0.05, ("#6a3414", "#aa622e"), (2.4, 2.4, 0.25))
+    frame = G.textured(G.mat("#4a2410", 0.3, coat=0.6), 3.0, 0.05, ("#2e1408", "#6a3818"), (2.4, 2.4, 0.25))
+    return wood, panel, frame
+
+
+def doorframe(frame):
+    for sx in (-1, 1):
+        G.box((0.17, 0.5, 2.92), frame, (sx * 0.915, 0, 1.45), round_=0.05)
+    G.box((2.0, 0.52, 0.17), frame, (0, 0, 2.815), round_=0.05)
+    G.box((2.0, 0.52, 0.09), G.brass(), (0, 0, 0.045), round_=0.02)
+
+
+def p_door_closed():
+    front("door-closed", 2.0, 1.45)
+    wood, panel, frame = woods()
+    doorframe(frame)
+    G.box((1.68, 0.2, 2.66), wood, (0, 0.05, 1.4), round_=0.02)
+    for z, h in ((2.38, 0.46), (0.52, 0.62)):
+        G.box((1.26, 0.12, h), panel, (0, -0.07, z), round_=0.07)
+    # the brass plate the game writes the number and its state on
+    G.box((1.3, 0.09, 0.98), G.brass(), (0, -0.1, 1.45), round_=0.04)
+    G.box((1.16, 0.06, 0.84), G.mat("#ecd8a8", 0.34, metal=0.35, coat=0.4), (0, -0.145, 1.45), round_=0.03)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            G.sphere(0.028, G.steel(0.2), (sx * 0.6, -0.16, 1.45 + sz * 0.45))
+    G.sphere(0.11, G.gold(0.14), (0.62, -0.2, 0.93))
+    G.cyl(0.045, 0.14, G.brass(), (0.62, -0.1, 0.93), (90, 0, 0), round_=0)
+
+
+def p_door_empty():
+    front("door-empty", 2.0, 1.45)
+    wood, panel, frame = woods()
+    doorframe(frame)
+    G.box((1.7, 0.1, 2.68), G.mat("#1a1420", 0.9, spec=0.1), (0, 0.55, 1.4), round_=0)
+    for sx in (-1, 1):  # the reveal: the inside of the doorway going back
+        G.box((0.08, 0.5, 2.68), G.mat("#2a1c24", 0.7), (sx * 0.8, 0.3, 1.4), round_=0)
+    G.box((1.68, 0.5, 0.05), G.mat("#2c2230", 0.7), (0, 0.3, 0.11), round_=0)
+    # the leaf, swung out toward the room on its left hinge, so its lit face shows
+    a = math.radians(-70)
+    cx, cy = -0.82 + math.cos(a) * 0.82, math.sin(a) * 0.82 - 0.2
+    G.box((1.64, 0.12, 2.62), wood, (cx, cy, 1.4), (0, 0, -70), round_=0.03)
+    G.sphere(0.09, G.gold(0.14), (-0.82 + math.cos(a) * 1.46 + 0.1, math.sin(a) * 1.46 - 0.2, 1.3))
+
+
+def p_door_prize():
+    front("door-prize", 2.0, 1.45)
+    _, _, frame = woods()
+    doorframe(frame)
+    # a warm room, brightest behind the words
+    glow = G.mat("#ffe9a0", 0.5, emit=1.0)
+    nt = glow.node_tree
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ln = nt.nodes.new("ShaderNodeVectorMath")
+    ln.operation = "LENGTH"
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.1
+    ramp.color_ramp.elements[0].color = G.lin("#fff6c8")
+    ramp.color_ramp.elements[1].position = 1.5
+    ramp.color_ramp.elements[1].color = G.lin("#d88a10")
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Max"].default_value = 1.5
+    ramp.color_ramp.elements[1].position = 1.0
+    nt.links.new(tc.outputs["Object"], ln.inputs[0])
+    nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Emission Color"])
+    nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    G.box((1.7, 0.1, 2.68), glow, (0, 0.5, 1.4), round_=0)
+    rnd = random.Random(6)
+    g = G.gold(0.2)
+    for _ in range(95):
+        x = rnd.uniform(-0.76, 0.76)
+        top = 0.62 - abs(x) * 0.45
+        G.cyl(0.16, 0.035, g, (x, rnd.uniform(-0.05, 0.3), rnd.uniform(0.11, max(0.12, top))), (rnd.uniform(20, 100), rnd.uniform(-35, 35), rnd.uniform(0, 180)), verts=28, round_=0.008)
+    G.stone(0.2, "#e8183c", (-0.34, -0.22, 0.5), (20, 30, 0))
+    G.stone(0.17, "#18a8ff", (0.4, -0.2, 0.42), (40, 0, 20))
+    G.stone(0.14, "#10c060", (0.05, -0.24, 0.66), (0, 25, 40))
+    for x, z, r in ((-0.55, 2.35, 0.17), (0.56, 2.05, 0.12), (0.5, 0.82, 0.1)):
+        G.prism(G.star_points(r, r * 0.22, 4), 0.02, G.mat("#ffffff", 0.3, emit=3.0), (x, -0.25, z), (90, 0, 0), round_=0)
+
+
+# ---------------- the balloon: the game's box is 104 by 120 and it grows from the bottom
+def balloon(name, color, trans, rough, metal):
+    front(name, 2.6, 1.5)
+    latex = G.mat(color, rough, metal=metal, coat=1.0, trans=trans, ior=1.2)
+    b = G.sphere(1.23, latex, (0, 0, 1.72), (1.0, 1.0, 1.0))
+    for v in b.data.vertices:  # drawn down toward the neck
+        t = max(0.0, -v.co.z / 1.23)
+        v.co.x *= 1 - 0.36 * t ** 2
+        v.co.y *= 1 - 0.36 * t ** 2
+        v.co.z *= 1 + 0.08 * t ** 3
+    G.cyl(0.12, 0.26, latex, (0, 0, 0.36), r2=0.06)
+    G.cyl(0.16, 0.14, latex, (0, 0, 0.19), r2=0.09, round_=0.02)
+    G.ring(0.12, 0.05, latex, (0, 0, 0.29))
+
+
+def p_balloon_red():
+    balloon("balloon-red", "#d80c30", 0.1, 0.1, 0.0)
+
+
+def p_balloon_gold():
+    balloon("balloon-gold", "#f4b824", 0.0, 0.16, 0.75)
+
+
+def p_balloon_popped():
+    front("balloon-popped", 2.6, 1.5)
+    latex = G.mat("#b00a28", 0.2, coat=0.9)
+    rnd = random.Random(21)
+    for i in range(16):  # shreds flung outward, ragged and curled
+        a = 2 * math.pi * i / 16 + rnd.uniform(-0.14, 0.14)
+        d = rnd.uniform(0.62, 1.08)
+        n = rnd.randint(4, 6)
+        pts = [(rnd.uniform(0.09, 0.34) * math.cos(2 * math.pi * k / n) * 1.3, rnd.uniform(0.06, 0.2) * math.sin(2 * math.pi * k / n)) for k in range(n)]
+        o = G.prism(pts, 0.025, latex, (d * math.cos(a), rnd.uniform(-0.2, 0.2), 1.55 + d * math.sin(a) * 1.05), round_=0.008)
+        o.rotation_euler = (math.radians(90 + rnd.uniform(-50, 50)), math.radians(-math.degrees(a) + rnd.uniform(-30, 30)), math.radians(rnd.uniform(-30, 30)))
+    G.cyl(0.12, 0.26, latex, (0, 0, 0.36), r2=0.06)
+    G.cyl(0.16, 0.14, latex, (0, 0, 0.19), r2=0.09, round_=0.02)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for name in opt("--only", ",".join(SIZES)).split(","):
+        globals()["p_" + name.replace("-", "_")]()
+        path = os.path.join(OUT, name + ".png")
+        bpy.context.scene.render.filepath = path
+        bpy.ops.render.render(write_still=True)
+        img = bpy.data.images.load(path)
+        img.scale(*SIZES[name])
+        img.filepath_raw = path
+        img.file_format = "PNG"
+        img.save()
+        print("RENDERED", name, flush=True)
+
+
+main()
