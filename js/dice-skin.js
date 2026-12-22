@@ -13,11 +13,12 @@ import { needStyle } from './style-on-demand.js';
 // [the die, the colour of its picture, how to read its value (1 to 6, or 0 while it has none)]
 const num = (s) => { const n = parseInt(s, 10); return n >= 1 && n <= 6 ? n : 0; };
 // the tile games (Dice Hands, Coupon Dice, and since 2026-12-15 Run Dice, Mirror Dice, Sum Edge, Gap Dice, Spread Dice, Dice Difference and Dice Order) put the face in the tile's class (`f3`)
-const TILES = ['dhd-die', 'cpn-die', 'rdc-die', 'mir-die', 'sed-die', 'gap-die', 'spd-die', 'dfd-die', 'dor-die'];
+// Even Odd Split, Low Drop, Lucky Pairs, Odd One, Pairing Dice, Ladder Rungs, Ropes and Slides and Second High drew a dice character and a digit on a white tile until 2026-12-22
+const TILES = ['dhd-die', 'cpn-die', 'rdc-die', 'mir-die', 'sed-die', 'gap-die', 'spd-die', 'dfd-die', 'dor-die', 'eos-die', 'low-die', 'lsp-die', 'odd-die', 'prd-die', 'rng-die', 'rsl-die', 'shg-die'];
 const FAMILIES = [
   ['.craps-die', 'red', (el) => Math.min(6, el.querySelectorAll('.pip.on').length)],
   ['.ck-die.has-face', 'ivory', (el) => num(el.getAttribute('data-face'))],
-  ['.td-die, .st-die, .sa-die', 'ivory', (el) => num(el.textContent)],   // Sum to Ten and Six Again draw a digit in a square the same way
+  ['.td-die, .st-die, .sa-die, .nh-die, .rf-die', 'ivory', (el) => num(el.textContent)],   // Sum to Ten and Six Again draw a digit in a square the same way
   ['.rr-die, .dr-die, .dc-die', 'green', (el) => num(el.textContent)],   // Repeat Roll, Dice Race and Dice Climb roll the green set (2026-12-15): three games that are about a run of rolls, not one throw
   ['.rdl-top', 'red', (el) => num(el.textContent)],   // Rolling Die: the big digit of a roll card is the top face of that roll
   [TILES.map((c) => `.${c}:not(.empty)`).join(', '), 'ivory', (el) => { const m = /(?:^|\s)f([1-6])(?:\s|$)/.exec(el.className); return m ? +m[1] : 0; }],

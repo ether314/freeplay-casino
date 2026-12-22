@@ -40,7 +40,10 @@ html body [data-ds='green'][data-dv='0'] { background-image: url('../assets/dice
 
 /* Sum to Ten keeps up to ten die slots on show and Six Again one between rolls; their slots that have not rolled (a "?" or a dot) were dim squares, and as dice in the air they would
    read as rolled ones, so they stay dim (2026-12-15). */
-html body :is(.st-die, .sa-die)[data-dv='0'] { opacity: 0.38; }
+html body :is(.st-die, .sa-die, .nh-die, .rf-die)[data-dv='0'] { opacity: 0.38; }
+
+/* the hand tiles were taller than wide (1 by 1.25), which stretched the rendered die: a die is square */
+html body :is(.dhd-die, .cpn-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die, .eos-die, .low-die, .lsp-die, .odd-die, .prd-die, .rng-die, .rsl-die, .shg-die)[data-ds] { aspect-ratio: 1 !important; min-height: 0 !important; }
 
 /* a die that scores or is the top one keeps the games' own highlight (an outline, or the gold glow the hand tiles had) */
 html body [data-ds].scoring { filter: drop-shadow(0 0 10px rgba(242, 199, 92, 0.95)); }

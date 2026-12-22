@@ -1,3 +1,7 @@
+## Art lane: casino dice in ten more games (2026-12-22)
+
+- Even Odd Split, Low Drop, Lucky Pairs, Odd One, Pairing Dice, Ladder Rungs, Ropes and Slides and Second High showed each die as a dice character and a number on a white tile. They now roll the rendered casino dice, and the dice that score glow gold. New High and Roll Flip, which showed a bare number, do too. The older tile dice games are no longer stretched taller than wide. Boost versions look the same.
+
 ## Art lane: real 3D pieces inside Dart Aim, the door games and Balloon Pump (2026-12-22)
 
 - Dart Aim is played on a rendered sisal dartboard with chrome wires, and a brass dart with teal flights now flies into it. The doors of Three Doors and Four Doors are panelled wood with a brass plate and knob; an opened door swings out on a dark room, and the prize door opens on gold coins and gems. Balloon Pump's balloon is glossy latex: red while pumping, gold if it holds, and in shreds when it pops. It is also drawn larger at the low pump counts. Boost versions look the same. Pays and odds are unchanged.

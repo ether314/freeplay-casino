@@ -14,7 +14,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
 # name: (width, height) in pixels, three device pixels to a CSS pixel of the box it fills
 SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435), "door-empty": (300, 435), "door-prize": (300, 435),
-         "balloon-red": (312, 360), "balloon-gold": (312, 360), "balloon-popped": (312, 360)}
+         "balloon-red": (312, 360), "balloon-gold": (312, 360), "balloon-popped": (312, 360),
+         "ball-red": (168, 168), "ball-blue": (168, 168), "ball-gold": (168, 168), "tile": (192, 240), "tile-lit": (192, 240)}
 
 
 def wanted():
@@ -243,6 +244,38 @@ def p_balloon_popped():
         o.rotation_euler = (math.radians(90 + rnd.uniform(-50, 50)), math.radians(-math.degrees(a) + rnd.uniform(-30, 30)), math.radians(rnd.uniform(-30, 30)))
     G.cyl(0.12, 0.26, latex, (0, 0, 0.36), r2=0.06)
     G.cyl(0.16, 0.14, latex, (0, 0, 0.19), r2=0.09, round_=0.02)
+
+
+# ---------------- draw balls (Urn Draw, Bucket Pick, Track Pick) and the ivory tile (Tile Match and the card-like squares)
+def ball(name, mat):
+    front(name, 2.1, 1.0)
+    G.sphere(1.0, mat, (0, 0, 1.0))
+
+
+def p_ball_red():
+    ball("ball-red", G.mat("#c4101c", 0.08, coat=1.0))
+
+
+def p_ball_blue():
+    ball("ball-blue", G.mat("#1c50d0", 0.08, coat=1.0))
+
+
+def p_ball_gold():
+    ball("ball-gold", G.gold(0.18))
+
+
+def tile(name, color):
+    front(name, 2.0, 1.25)
+    body = G.textured(G.mat(color, 0.24, coat=0.7), 2.0, 0.015, detail=4)
+    G.box((1.9, 0.5, 2.4), body, (0, 0.2, 1.25), round_=0.2)
+
+
+def p_tile():
+    tile("tile", "#f4ecd8")
+
+
+def p_tile_lit():
+    tile("tile-lit", "#f4c24a")
 
 
 def main():
