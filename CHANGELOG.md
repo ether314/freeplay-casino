@@ -1,6 +1,7 @@
 ## Art lane: the bet chips are rendered clay chips (2026-12-22)
 
 - The ₿1, ₿5, ₿10 and ₿50 chips are now modeled in Blender: clay with striped edge spots, pressed diamonds, a raised gold ring and a matte center, in place of the flat drawn ones. Every game with chips gets them. Four pictures of about 22 KB each.
+- The chips on the blackjack table are the same ones, and the value on the top chip now reads upright.
 
 ## Art lane: the dice are polished casino dice (2026-12-22)
 

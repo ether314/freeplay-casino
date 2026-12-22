@@ -78,48 +78,55 @@ function cardBackTexture(THREE, renderer) {
   return finish(THREE, renderer, cardBackCanvas());
 }
 
-/** A chip's face and its edge: six pale inserts, a ring, and the amount on a cream inlay. */
-function chipTextures(THREE, renderer, amount) {
+/**
+ * A chip's face and its edge. The face is the bet buttons' Blender render (`art`, assets/chips/, tools/assets/casino-chips.py) with a cream
+ * inlay and the amount over its middle; without it (the picture did not load) the face is drawn: six pale inserts and a ring.
+ */
+function chipTextures(THREE, renderer, amount, art) {
   const [color, deep, label] = CHIP[amount];
   const S = 256;
   const top = document.createElement('canvas');
   top.width = top.height = S;
   const g = top.getContext('2d');
+  if (art) g.drawImage(art, 0, 0, S, S);
   g.translate(S / 2, S / 2);
-  const body = g.createRadialGradient(0, 0, 40, 0, 0, S / 2);
-  body.addColorStop(0, color);
-  body.addColorStop(1, deep);
-  g.fillStyle = body;
-  g.beginPath();
-  g.arc(0, 0, S / 2, 0, 6.2832);
-  g.fill();
-  g.fillStyle = '#f6f0e0';
-  for (let i = 0; i < 6; i++) {
-    g.save();
-    g.rotate((i / 6) * 6.2832);
+  if (!art) {
+    const body = g.createRadialGradient(0, 0, 40, 0, 0, S / 2);
+    body.addColorStop(0, color);
+    body.addColorStop(1, deep);
+    g.fillStyle = body;
     g.beginPath();
-    g.arc(0, 0, S / 2, -0.2, 0.2);
-    g.arc(0, 0, S / 2 - 30, 0.2, -0.2, true);
-    g.closePath();
+    g.arc(0, 0, S / 2, 0, 6.2832);
     g.fill();
-    g.restore();
+    g.fillStyle = '#f6f0e0';
+    for (let i = 0; i < 6; i++) {
+      g.save();
+      g.rotate((i / 6) * 6.2832);
+      g.beginPath();
+      g.arc(0, 0, S / 2, -0.2, 0.2);
+      g.arc(0, 0, S / 2 - 30, 0.2, -0.2, true);
+      g.closePath();
+      g.fill();
+      g.restore();
+    }
+    g.strokeStyle = 'rgba(255,255,255,.85)';
+    g.lineWidth = 4;
+    g.beginPath();
+    g.arc(0, 0, 90, 0, 6.2832);
+    g.stroke();
   }
-  g.strokeStyle = 'rgba(255,255,255,.85)';
-  g.lineWidth = 4;
-  g.beginPath();
-  g.arc(0, 0, 90, 0, 6.2832);
-  g.stroke();
+  const inlay = art ? 67 : 80; // the render's inlay ends inside its gold ring
   g.fillStyle = '#f7f1e2';
   g.beginPath();
-  g.arc(0, 0, 80, 0, 6.2832);
+  g.arc(0, 0, inlay, 0, 6.2832);
   g.fill();
   g.strokeStyle = color;
   g.lineWidth = 5;
   g.beginPath();
-  g.arc(0, 0, 70, 0, 6.2832);
+  g.arc(0, 0, inlay - 10, 0, 6.2832);
   g.stroke();
   g.fillStyle = deep;
-  g.font = `400 ${label.length > 2 ? 58 : 68}px 'Lilita One', system-ui, Arial, sans-serif`;
+  g.font = `400 ${label.length > 2 ? (art ? 52 : 58) : art ? 60 : 68}px 'Lilita One', system-ui, Arial, sans-serif`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillText(label, 0, 4);
@@ -130,7 +137,8 @@ function chipTextures(THREE, renderer, amount) {
   sg.fillStyle = color;
   sg.fillRect(0, 0, 192, 16);
   sg.fillStyle = '#f6f0e0';
-  for (let i = 0; i < 6; i++) sg.fillRect(i * 32 + 10, 0, 12, 16);
+  // the face's six spots continue down the edge: each is two pale bars, centered every 60 degrees from 30 (32 px apart on this 360-degree strip)
+  for (let i = 0; i < 6; i++) for (const off of [-5.9, 1.6]) sg.fillRect(i * 32 + 16 + off, 0, 4.3, 16);
   sg.fillStyle = 'rgba(0,0,0,.18)';
   sg.fillRect(0, 0, 192, 2);
   sg.fillRect(0, 14, 192, 2);
@@ -277,10 +285,12 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
     return m;
   };
 
+  // the same renders as the bet buttons, so they are in the cache; a missing one leaves that chip drawn
+  const chipArt = await Promise.all(DENOMS.map((d) => loadPicture(`assets/chips/chip-c${d}.webp`).catch(() => null)));
   const chipCache = new Map();
   const chipMats = (amount) => {
     if (!chipCache.has(amount)) {
-      const t = chipTextures(THREE, renderer, amount);
+      const t = chipTextures(THREE, renderer, amount, chipArt[DENOMS.indexOf(amount)]);
       const face = new THREE.MeshStandardMaterial({ map: t.top, roughness: 0.5 });
       chipCache.set(amount, [new THREE.MeshStandardMaterial({ map: t.side, roughness: 0.55 }), face, face]);
     }
@@ -473,7 +483,8 @@ export async function createBlackjackScene(container, { variant = 'base' } = {})
         c.castShadow = true;
         c.receiveShadow = true;
         c.position.copy(T(sx + (Math.random() - 0.5) * 0.0016, sy + (Math.random() - 0.5) * 0.0016, CHIP_T / 2 + 0.0002 + i * (CHIP_T + 0.00008)));
-        c.rotation.y = Math.random() * 6.28;
+        // any turn under the top chip; the top one reads upright from the player's seat (a quarter turn brings the face's up to the far side)
+        c.rotation.y = i === n - 1 ? Math.PI / 2 + (Math.random() - 0.5) * 0.4 : Math.random() * 6.28;
         c.userData.y = c.position.y;
         group.add(c);
       }
