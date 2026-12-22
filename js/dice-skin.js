@@ -20,6 +20,9 @@ const FAMILIES = [
   ['.ck-die.has-face', 'ivory', (el) => num(el.getAttribute('data-face'))],
   ['.td-die, .st-die, .sa-die, .nh-die, .rf-die', 'ivory', (el) => num(el.textContent)],   // Sum to Ten and Six Again draw a digit in a square the same way
   ['.rr-die, .dr-die, .dc-die', 'green', (el) => num(el.textContent)],   // Repeat Roll, Dice Race and Dice Climb roll the green set (2026-12-15): three games that are about a run of rolls, not one throw
+  // Hint Shop's cup is a die only once it is lifted, and Press Your Win's second throw only when it is a die: null takes the mark off again
+  ['.hnt-cup', 'ivory', (el) => (el.classList.contains('lifted') ? num(el.textContent) || null : null)],
+  ['.prw-second', 'ivory', (el) => num(el.textContent) || null],
   ['.rdl-top', 'red', (el) => num(el.textContent)],   // Rolling Die: the big digit of a roll card is the top face of that roll
   [TILES.map((c) => `.${c}:not(.empty)`).join(', '), 'ivory', (el) => { const m = /(?:^|\s)f([1-6])(?:\s|$)/.exec(el.className); return m ? +m[1] : 0; }],
 ];
@@ -32,6 +35,7 @@ function mark(el) {
   for (const [sel, color, read] of FAMILIES) {
     if (!el.matches(sel.replace(/:not\(\.empty\)/g, ''))) continue;
     const value = el.matches(sel) ? read(el) : 0;
+    if (value === null) { ['data-ds', 'data-dv', 'data-dr'].forEach((k) => el.removeAttribute(k)); return; }
     if (!rows.has(el)) rows.set(el, turn++ % 3);
     const set = (k, v) => { if (el.getAttribute(k) !== v) el.setAttribute(k, v); };
     set('data-ds', color);

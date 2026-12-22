@@ -15,7 +15,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 # name: (width, height) in pixels, three device pixels to a CSS pixel of the box it fills
 SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435), "door-empty": (300, 435), "door-prize": (300, 435),
          "balloon-red": (312, 360), "balloon-gold": (312, 360), "balloon-popped": (312, 360),
-         "ball-red": (168, 168), "ball-blue": (168, 168), "ball-gold": (168, 168), "tile": (192, 240), "tile-lit": (192, 240)}
+         "ball-red": (168, 168), "ball-blue": (168, 168), "ball-gold": (168, 168), "tile": (192, 240), "tile-lit": (192, 240), "tile-back": (192, 240)}
 
 
 def wanted():
@@ -52,10 +52,12 @@ OUT = opt("--out", "/tmp/game-pieces")
 G.SAMPLES = int(opt("--samples", "96"))
 
 
-def front(name, width, zc):
+def front(name, width, zc, true_color=False):
     """The studio looking straight ahead: orthographic, `width` units across, centred on height zc."""
     G.studio(0, 9.0, (0, 0, zc))
     sc = bpy.context.scene
+    if true_color:  # Filmic washes out a saturated ball or a cream tile
+        sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure = "Standard", "None", -0.15
     for o in list(sc.collection.objects):
         if o.type == "MESH" and o.is_shadow_catcher:
             bpy.data.objects.remove(o)
@@ -247,35 +249,42 @@ def p_balloon_popped():
 
 
 # ---------------- draw balls (Urn Draw, Bucket Pick, Track Pick) and the ivory tile (Tile Match and the card-like squares)
-def ball(name, mat):
-    front(name, 2.1, 1.0)
-    G.sphere(1.0, mat, (0, 0, 1.0))
+def ball(name, make):  # the material is made after the studio, which empties the file
+    front(name, 2.1, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.35
+    G.sphere(1.0, make(), (0, 0, 1.0))
 
 
 def p_ball_red():
-    ball("ball-red", G.mat("#c4101c", 0.08, coat=1.0))
+    ball("ball-red", lambda: G.mat("#c4101c", 0.08, coat=1.0))
 
 
 def p_ball_blue():
-    ball("ball-blue", G.mat("#1c50d0", 0.08, coat=1.0))
+    ball("ball-blue", lambda: G.mat("#1c50d0", 0.08, coat=1.0))
 
 
 def p_ball_gold():
-    ball("ball-gold", G.gold(0.18))
+    ball("ball-gold", lambda: G.mat("#ffcc33", 0.14, metal=0.65, coat=1.0, emit=0.12))
 
 
 def tile(name, color):
-    front(name, 2.0, 1.25)
-    body = G.textured(G.mat(color, 0.24, coat=0.7), 2.0, 0.015, detail=4)
+    front(name, 2.0, 1.25, True)
+    body = G.textured(G.mat(color, 0.24, coat=0.7, emit=0.14), 2.0, 0.015, detail=4)
+    nt = body.node_tree
+    nt.nodes["Principled BSDF"].inputs["Emission Color"].default_value = G.lin(color)
     G.box((1.9, 0.5, 2.4), body, (0, 0.2, 1.25), round_=0.2)
 
 
 def p_tile():
-    tile("tile", "#f4ecd8")
+    tile("tile", "#fffaee")
 
 
 def p_tile_lit():
-    tile("tile-lit", "#f4c24a")
+    tile("tile-lit", "#ffd454")
+
+
+def p_tile_back():
+    tile("tile-back", "#5c43a4")
 
 
 def main():

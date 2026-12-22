@@ -30,3 +30,7 @@
   .tilematch .tmt-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .tilematch .bj-panel { gap: 6px; }
 }
+
+/* The drawn tiles are Blender renders (art lane, tools/assets/game-pieces.py): ivory, and gold for the ones that pay. */
+.tmt-die:not(.empty) { background: url(../assets/pieces/tile.webp) center / 100% 100% no-repeat; border-color: transparent; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45); }
+.tmt-die.scoring:not(.empty) { background: url(../assets/pieces/tile-lit.webp) center / 100% 100% no-repeat; border-color: #fff3c4; box-shadow: 0 0 12px rgba(242, 199, 92, 0.75); }

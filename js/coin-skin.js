@@ -11,11 +11,11 @@ let sizer = null;
 // The flat coins of Coin Pattern and First Tail (.cp-coin, .ft-coin) are a div the game restyles on every flip, with its letter as the text. The skin reads that
 // letter, as the dice skin reads a die's digit: an "H" marks the coin data-cs="h" (the gold face), a "T" data-cs="t" (the steel one), anything else (the "?" of a
 // coin not flipped yet, the dash of one that was never reached) leaves it unmarked, so the game's own blank coin shows. css/coinskin.css paints by the mark.
-const FLAT = '.cp-coin, .ft-coin';
+const FLAT = '.cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin'; // the last three: Heads Row, Roll Flip and Press Your Win (2026-12-22)
 function mark(el) {
   const t = (el.textContent || '').trim();
-  if (t === 'H') el.dataset.cs = 'h';
-  else if (t === 'T') el.dataset.cs = 't';
+  if (t === 'H' || t === 'Heads') el.dataset.cs = 'h';
+  else if (t === 'T' || t === 'Tails') el.dataset.cs = 't';
   else delete el.dataset.cs;
 }
 

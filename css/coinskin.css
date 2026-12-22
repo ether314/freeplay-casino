@@ -44,3 +44,11 @@ html body .coin3d .coin-face.back { transform: rotateX(180deg) translateZ(calc(v
 html body [data-cs] { background-repeat: no-repeat !important; background-position: center !important; background-size: 100% 100% !important; font-size: 0 !important; color: transparent !important; text-shadow: none !important; border: 0 !important; }
 html body [data-cs="h"] { background-image: url('../assets/coins/face-gold.webp') !important; }
 html body [data-cs="t"] { background-image: url('../assets/coins/face-steel.webp') !important; }
+
+/* Heads Row and Press Your Win drew their flips as tall or wide pills: a coin is round (2026-12-22) */
+html body :is(.hrw-die, .prw-coin)[data-cs] { aspect-ratio: 1 !important; border: 0 !important; border-radius: 50% !important; box-shadow: none !important; }
+html body .hrw-die[data-cs] > * { opacity: 0; }
+html body .prw-coin[data-cs] { width: 84px !important; height: 84px !important; }
+html body :is(.hrw-die.scoring, .prw-coin.win)[data-cs] { filter: drop-shadow(0 0 8px rgba(242, 199, 92, 0.95)); }
+html body .prw-coin.lose[data-cs] { filter: grayscale(0.7) brightness(0.7); }
+@media (orientation: landscape) and (max-height: 430px) { html body .prw-coin[data-cs] { width: 52px !important; height: 52px !important; } }

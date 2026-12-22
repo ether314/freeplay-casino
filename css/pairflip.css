@@ -36,3 +36,8 @@
   .pairflip .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
   .pairflip .chips .chip { width: 40px; height: 40px; font-size: 12px; }
 }
+
+/* The tiles are Blender renders (art lane, tools/assets/game-pieces.py): violet face down, ivory face up. */
+.pfl-tile { background: url(../assets/pieces/tile-back.webp) center / 100% 100% no-repeat; border-color: transparent; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45); }
+.pfl-tile.up { background: url(../assets/pieces/tile.webp) center / 100% 100% no-repeat; border-color: transparent; }
+.pfl-tile.chosen { border-color: #7fd0c4; box-shadow: 0 0 10px rgba(127, 208, 196, 0.7); }

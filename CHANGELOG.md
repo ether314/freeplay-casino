@@ -1,3 +1,7 @@
+## Art lane: cards, balls, tiles and coins in twelve more games (2026-12-22)
+
+- Next Card, Sealed Bid and Multiplier Duo now use the casino's rendered card back, and turned cards are cream with a gold line. Urn Draw draws glossy red, blue and gold balls. Bucket Pick and Track Pick move a gold ball. Tile Match and Pair Flip use rendered ivory and violet tiles. Heads Row, Roll Flip and Press Your Win flip the rendered gold and steel coins, and Hint Shop's lifted cup and Press Your Win's second throw show a real die. Boost versions look the same. Pays and odds are unchanged.
+
 ## Art lane: casino dice in ten more games (2026-12-22)
 
 - Even Odd Split, Low Drop, Lucky Pairs, Odd One, Pairing Dice, Ladder Rungs, Ropes and Slides and Second High showed each die as a dice character and a number on a white tile. They now roll the rendered casino dice, and the dice that score glow gold. New High and Roll Flip, which showed a bare number, do too. The older tile dice games are no longer stretched taller than wide. Boost versions look the same.

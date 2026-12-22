@@ -28,3 +28,8 @@
   .nextcard .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
   .nextcard .chips .chip { width: 40px; height: 40px; font-size: 12px; }
 }
+
+/* The card wears the casino's rendered back (assets/cards/back.webp, art lane) until it is turned; a turned card is cream with a gold line. */
+.nxc-card { background: #2a1a5a url(../assets/cards/back.webp) center / cover no-repeat; border-color: transparent; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
+.nextcard .nxc-card:not(.up) { font-size: 0; }
+.nxc-card.up { background: linear-gradient(160deg, #fffef9, #efe6cf); color: #1b1230; box-shadow: inset 0 0 0 3px #fffdf6, inset 0 0 0 5px #d3ac52, 0 4px 10px rgba(0, 0, 0, 0.5); }

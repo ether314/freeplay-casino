@@ -80,3 +80,7 @@ html body .rdl-card:not(.empty) { position: relative; }
 html body .rdl-top[data-ds] { flex: none; width: 128%; aspect-ratio: 1; margin: -9% 0 -13%; position: relative; z-index: 1; pointer-events: none; }
 html body .rdl-card.empty .rdl-top[data-ds] { visibility: hidden; }
 html body .rdl-card:not(.empty) .rdl-dir { position: absolute; z-index: 2; right: 2px; top: 15px; width: 17px; height: 17px; display: grid; place-items: center; font-size: 14px; border-radius: 50%; background: rgba(255, 253, 246, 0.92); box-shadow: 0 0 0 1px rgba(27, 18, 48, 0.18); }
+
+/* Hint Shop's lifted cup and Press Your Win's second throw become a die: a square one, whatever box the game gave them (2026-12-22) */
+html body :is(.hnt-cup, .prw-second)[data-ds] { width: 76px !important; height: 76px !important; min-width: 0 !important; min-height: 0 !important; align-self: center; }
+@media (orientation: landscape) and (max-height: 430px) { html body :is(.hnt-cup, .prw-second)[data-ds] { width: 52px !important; height: 52px !important; } }

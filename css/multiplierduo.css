@@ -26,3 +26,7 @@
   .multiplierduo .md-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .multiplierduo .bj-panel { gap: 6px; }
 }
+
+/* A face-down card wears the casino's rendered back (assets/cards/back.webp, art lane). */
+.md-card[data-state='down'] { background: #2a1a5a url(../assets/cards/back.webp) center / cover no-repeat; }
+.md-card[data-state='down'] :is(small, b) { text-shadow: 0 1px 6px #14062e, 0 0 3px #14062e; }

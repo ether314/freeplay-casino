@@ -29,3 +29,11 @@
   .urndraw .urn-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .urndraw .bj-panel { gap: 6px; }
 }
+
+/* The drawn balls are Blender renders (art lane, tools/assets/game-pieces.py): the tile is a dark slot and the dot is the ball, with its color's name under it. */
+.urn-die:is(.ball-red, .ball-blue, .ball-gold) { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.16); color: #fffdf6; gap: 4px; }
+.urn-die:is(.ball-red, .ball-blue, .ball-gold) b { width: 78%; aspect-ratio: 1; font-size: 0; background: center / contain no-repeat; }
+.urn-die.ball-red b { background-image: url(../assets/pieces/ball-red.webp); }
+.urn-die.ball-blue b { background-image: url(../assets/pieces/ball-blue.webp); }
+.urn-die.ball-gold b { background-image: url(../assets/pieces/ball-gold.webp); }
+.urn-die.scoring { background: rgba(242, 199, 92, 0.32); border-color: #fff3c4; color: #fffdf6; }
