@@ -3009,6 +3009,41 @@ const scenarios = {
     if (process.env.SHOTS) await page.locator('.pg-bests').screenshot({ path: `${process.env.SHOTS}/bestwhen.png` });
   },
 
+  async stackline(t) {
+    // Stack Tower draws a line at the top of the best tower: on the 4th slab's top for a best of 3, none on a first play.
+    for (const best of [3, 0]) {
+      const page = await t.page({ seed: { arcade: { best: best ? { stack: best } : {}, plays: 1, counts: { stack: 1 } } }, width: 320 });
+      await open(page, t.base, '#/stack');
+      await start(page);
+      const got = await page.evaluate(() => {
+        const line = document.querySelector('.st-best');
+        if (!line) return null;
+        const stage = document.querySelector('.mg-stage').getBoundingClientRect();
+        const base = document.querySelector('.st-block').getBoundingClientRect();
+        const r = line.getBoundingClientRect();
+        const label = line.querySelector('b').getBoundingClientRect();
+        return { text: line.textContent, above: Math.round((base.bottom - r.top) / base.height), inside: label.right <= stage.right && label.left >= stage.left && label.top >= stage.top };
+      });
+      if (best) t.check('the line sits on top of the best tower, labeled, inside the stage', !!got && got.text === 'Best 3' && got.above === 4 && got.inside, JSON.stringify(got));
+      else t.check('a first play has no line', got === null, JSON.stringify(got));
+      if (best && process.env.SHOTS) await page.locator('.mg-stage').screenshot({ path: `${process.env.SHOTS}/stackline.png` });
+      await page.context().close();
+    }
+  },
+
+  async stripLater(t) {
+    // Once the chest and the bonus are both taken the lobby strip says when they come back; while either is open it does not.
+    const day = today();
+    for (const [seed, shown] of [[{}, false], [{ chestDay: day }, false], [{ chestDay: day, dailyBonusDay: day }, true]]) {
+      const page = await t.page({ seed, width: 320 });
+      await open(page, t.base, '#/');
+      const line = page.locator('.pg-strip-later');
+      t.check(`${Object.keys(seed).join(' and ') || 'nothing'} taken: the midnight line is ${shown ? 'shown' : 'hidden'}`, (await line.isVisible()) === shown && (await overflow(page)) <= 0);
+      if (shown && process.env.SHOTS) await page.locator('.pg-strip').screenshot({ path: `${process.env.SHOTS}/later.png` });
+      await page.context().close();
+    }
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

@@ -451,6 +451,8 @@ export function rewardStrip() {
   const goals = h('a', { class: 'pg-strip-link pg-strip-goals', href: '#/progress', onclick: () => sfx('click') });
   const claims = h('div', { class: 'pg-strip-claims' }, rewards.map((r) => r.el), weekly);
   const notSaved = h('p', { class: 'pg-unsaved', hidden: true, text: 'This browser is not saving: progress ends when you reload or close the page.' });
+  // Both taken: say when they are back, so the row does not just go quiet.
+  const later = h('p', { class: 'pg-strip-later muted small', text: 'Chest and bonus open again at midnight.' });
   const el = h(
     'section',
     { class: 'pg-strip', 'aria-label': 'Rewards' },
@@ -458,6 +460,7 @@ export function rewardStrip() {
     h('div', { class: 'pg-strip-level' }, name, bar),
     h('div', { class: 'pg-strip-links' }, progressLink, link('#/arcade', 'Arcade'), goals),
     claims,
+    later,
   );
   function render() {
     const st = store.getState();
@@ -480,6 +483,7 @@ export function rewardStrip() {
     weeklyCount.textContent = `${ready} ready`;
     weekly.setAttribute('aria-label', `Weekly ${ready} ready: claim on the Progress page`);
     claims.hidden = !ready && rewards.every((r) => r.el.hidden);
+    later.hidden = store.canOpenChest() || store.canClaimDailyBonus();
   }
   const off = store.subscribe(render);
   render();
