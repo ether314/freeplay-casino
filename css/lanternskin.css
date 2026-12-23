@@ -1,0 +1,4 @@
+/* Lantern Row's lamps are Blender renders (art lane, tools/assets/game-pieces.py; js/card-skin.js loads this sheet): a lit paper lantern and a
+   dark one. The dot each lamp holds stays for screen readers and is drawn at size 0. */
+.lnt-lamp.lnt-lamp.on, .lnt-lamp.lnt-lamp.off { font-size: 0; border-color: transparent; background: url(../assets/pieces/lantern-dark.webp) center / contain no-repeat; box-shadow: none; }
+.lnt-lamp.lnt-lamp.on { background-image: url(../assets/pieces/lantern-lit.webp); filter: drop-shadow(0 0 7px rgba(255, 180, 60, 0.75)); }

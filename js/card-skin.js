@@ -22,6 +22,7 @@ const FACES = [
   ['.dt-card:not(.ghost)', '.dt-r', '.dt-s'],
   ['.bac-card', '.bac-r', '.bac-s'],
   ['.card > .card-inner > .face', '.rk', '.st'],
+  ['.bhd-card:not(.empty)', 'b', 'span'],
 ];
 // a card whose whole text is a rank and a suit ("K♥"): the pick games' cards and Let It Ride's
 const WHOLE = ['.lr-card', '.pr-card[style*="width:76px"]'];
@@ -35,7 +36,7 @@ let diceStarted = false;
 const COIN_SEL = '.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin';
 let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
 // the puzzle boards drawn in SVG, whose pieces get a rendered gloss (js/gloss-skin.js); their HTML tiles are in css/glossskin.css
-const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg';
+const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg';
 let glossStarted = false;
 const WIN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels'; // the small slots whose winning cells are marked (js/win-cells.js)
 let winStarted = false;
@@ -51,7 +52,8 @@ const STAGES = [
   ['.wk-steps, .ew-track, .tb-balls', 'css/walkskin.css'], // the thin strips of Random Walk, Edge Walk and Two From the Bag: rendered slabs and balls (css/walkskin.css)
   ['.pk-card, .pc-coin', 'css/pickskin.css'], // Pick a Card and Pick a Coin: card backs, ivory faces and rendered coins (css/pickskin.css)
   ['.rps-hands', 'css/rpsskin.css'], // Rock Paper Scissors: a rendered stone, sheet of paper and scissors (css/rpsskin.css)
-  ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg', 'css/glossskin.css'],
+  ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg, .crx-tile, .lgc-tile, .spl-cell, .dml-end, .sch-seat, .hch-guest, .mbx-guest, .elv-floor, .wsc-pan, .trp-cell, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .rkn-rope', 'css/glossskin.css'],
+  ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
   ['.mn-grid', 'css/minesskin.css'], // the tiles of Mines and Mines Boost: rendered gold-framed tiles, a cut emerald, a lit bomb and a fireball (css/minesskin.css)
   ['.cot-cols', 'css/cointowersskin.css'], // the coins of Coin Towers and Coin Towers Boost: a rendered brushed-gold coin (css/cointowersskin.css)
   ['.ds-dials', 'css/dialspreadskin.css'], // the dials and keys of Dial Spread and Dial Spread Boost: brass-bezeled dials and capped keys (css/dialspreadskin.css)
@@ -107,7 +109,8 @@ function picture(key, small) {
 const smallAt = (el) => el.getBoundingClientRect().width * (window.devicePixelRatio || 1) < SMALL;
 
 function dress(el, key, back) {
-  if (!key || el.dataset.cs === key) return;
+  // a game that rewrites className drops the skin's class: the same card in the same place must be dressed again
+  if (!key || (el.dataset.cs === key && el.classList.contains(back ? 'cs-back' : 'cs-on'))) return;
   el.dataset.cs = key;
   picture(key, smallAt(el)).then((url) => {
     if (!url || el.dataset.cs !== key) return;

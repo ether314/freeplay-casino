@@ -7,7 +7,7 @@ const RULES = [
   ['.sp-tile > rect, .lc-cell > rect, .ms-cell > rect, .cb-peg > rect, .tp-slot > .tp-block', 'gloss-tile'],
   ['.nh-stick', 'gloss-stick'],
   ['.tm-disk > rect, .pk-cake > rect', 'gloss-bar'],
-  ['.lu-pt > circle, .mc-node > circle, .th-node > circle, .hp-node > circle, .rr-player > circle, .cb-mark', 'gloss-disc'],
+  ['.lu-pt > circle, .mc-node > circle, .th-node > circle, .hp-node > circle, .rr-player > circle, .cb-mark, .bds-bead', 'gloss-disc'],
 ];
 const layers = new Set();
 

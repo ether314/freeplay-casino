@@ -21,6 +21,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "drum": (168, 138), "drum-hit": (168, 138), "drum-miss": (168, 138), "dial": (600, 600),
          "rps-rock": (216, 216), "rps-paper": (216, 216), "rps-scissors": (216, 216),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
+         "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
 
@@ -610,6 +611,42 @@ def p_gloss_bar():
 
 def p_gloss_stick():
     gloss("gloss-stick", 0.6, 1.05, 3, 7, 3, 0.04, 0.34)
+
+
+def lantern(name, lit):
+    """A ribbed paper lantern between two brass caps, with a tassel; lit, it glows from inside."""
+    front(name, 1.5, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    n_a, n_z = 96, 60
+    verts = []
+    for j in range(n_z + 1):
+        t = -1 + 2 * j / n_z
+        r = 0.66 * math.sqrt(max(0.0, 1 - (t * 0.88) ** 2)) * (1 + 0.028 * math.cos(t * math.pi * 7))
+        verts += [(r * math.cos(2 * math.pi * i / n_a), r * math.sin(2 * math.pi * i / n_a), 1.12 + 0.62 * t) for i in range(n_a)]
+    faces = [(j * n_a + i, j * n_a + (i + 1) % n_a, (j + 1) * n_a + (i + 1) % n_a, (j + 1) * n_a + i) for j in range(n_z) for i in range(n_a)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    m = G.mat("#ff9a1e" if lit else "#5a3440", 0.45, coat=0.4, emit=0.75 if lit else 0.0)
+    if lit:
+        m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = G.lin("#ffb43c")
+    me.materials.append(m)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    G.link(bpy.data.objects.new(name, me))
+    brass = G.brass()
+    for z, r in ((1.76, 0.34), (0.48, 0.34)):
+        G.cyl(r, 0.14, brass, (0, 0, z), round_=0.03)
+    G.tube([(0, 0, 1.8), (0, 0, 2.02)], 0.035, brass)
+    G.sphere(0.075, brass, (0, 0, 0.34))
+    G.cyl(0.1, 0.3, G.mat("#c8202c" if lit else "#6a2a34", 0.6), (0, 0, 0.14), r2=0.05, round_=0)
+
+
+def p_lantern_lit():
+    lantern("lantern-lit", True)
+
+
+def p_lantern_dark():
+    lantern("lantern-dark", False)
 
 
 def main():

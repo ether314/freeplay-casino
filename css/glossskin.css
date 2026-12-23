@@ -8,3 +8,15 @@
 }
 .bf-cell::after { inset: -2px; }
 .rb-bar::after { background-image: url(../assets/pieces/gloss-bar.webp); }
+
+/* the second batch: rows of flat tiles. Tall ones take the upright layer, long ones the flat one */
+.crx-tile, .lgc-tile, .dml-end, .sch-seat, .hch-guest, .mbx-guest, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .wsc-weight,
+.trp-step, .rkn-rope, .rkn-loop { position: relative; }
+.crx-tile::after, button.sp-tile::after, .spl-cell::after, .lwk-cell::after, .wsc-weight::after, .trp-step::after, .tgw-card::after,
+.lgc-tile::after, .dml-end::after, .sch-seat::after, .hch-guest::after, .mbx-guest::after, .elv-floor::after, .trp-cell::after,
+.brk-player::after, .rkn-rope::after, .rkn-loop::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: url(../assets/pieces/gloss-tile.webp) center / 100% 100% no-repeat;
+}
+.lgc-tile::after, .dml-end::after, .sch-seat::after, .hch-guest::after, .mbx-guest::after, .elv-floor::after, .trp-cell::after { background-image: url(../assets/pieces/gloss-stick.webp); }
+.brk-player::after, .rkn-rope::after, .rkn-loop::after { background-image: url(../assets/pieces/gloss-bar.webp); }

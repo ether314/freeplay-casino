@@ -1,3 +1,7 @@
+## Art lane: lanterns, hand cards and more glossy tiles (2026-12-23)
+
+- Lantern Row hangs rendered paper lanterns, lit and dark. Bridge Hands deals the real card faces. The tiles on a dozen more games (Domino Links, Seating Chart, Hat Check, Mailbox Mix, Star Pair, Lattice Walk, Bracket Pick and others) and the beads of Bead String are now glossy. Pays and odds are unchanged.
+
 ## Art lane: glossy pieces on the puzzle boards (2026-12-23)
 
 - The tiles, disks, pancakes, sticks and round nodes on about twenty puzzle games (Slide Puzzle, Latin Check, Magic Square, Code Breaker, Tower Moves, Pancake Sort, Nim Heaps, Link Up and others) are now glossy moulded pieces, lit like the rest of the casino, in the same colors as before. Pays and odds are unchanged.
