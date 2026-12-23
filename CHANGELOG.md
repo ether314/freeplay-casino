@@ -1,3 +1,7 @@
+## Art lane: Track Pick's runners (2026-12-23)
+
+- The turtle, fox and falcon are rendered figures on their lanes (they were three identical gold dots), and the lobby picture races the same three in place of marbles.
+
 ## Art lane: a real city behind Stack Tower (2026-12-23)
 
 - The night skyline is rebuilt in Blender: three depths of buildings with window grids, water tanks and antennas, a cratered moon with its halo, stars and clouds, in place of one row of flat black blocks.

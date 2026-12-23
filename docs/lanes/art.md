@@ -17665,3 +17665,9 @@ Next renders (open):
 - DONE 2026-12-23: Balloon Pump's floor pump (`blp-pump.webp`, two frames; `.stroke` on the board for the handle), matching its lobby picture.
 - DONE 2026-12-23: Stack Tower's city (`tools/assets/stack-backdrop.py` rebuilt). Stage copies are now `bg-stack-box-990` (the 660 by 480 box) and `-874` (the 380 by 447 box), cwebp `-sharp_yuv -q 90`, 48 and 43 KB, 42.0 dB at the box (copies at the box's own width read 39 to 41 even at q95). The unused-on-screen wide copies are `-sharp_yuv -q 86`, 38 to 43 dB, as the old flat ones were.
 - Survey the screens not yet looked at (tilematch, fourdoors, ropeslides, latticewalk, hintshop, nextcard, presswin, twinwheels, scratchsix, sealedbid, bracketpick, trackpick) and list the flat ones here.
+RESULT 2026-12-23: Track Pick's runners are renders (`run-turtle/fox/falcon.webp`; `run_turtle()` and friends in game-covers.py, shared with the lobby picture).
+
+Next renders (open, from the survey of the last twelve screens):
+- Bracket Pick: a gem beside each entrant in its own color (Ruby red, Moss green, Sky blue, Sun gold), cut with `brilliant()`. Check: its playtest, audit, a crop at 390 px.
+- Ropes and Slides: the jump squares (3 to 8, 5 to 10, 7 to 2, 11 to 4) get a small rendered rope or slide. Check: its playtest, audit at 320.
+- Press Your Win: look at the coin and die reveal mid-round; render them there if they are flat.
