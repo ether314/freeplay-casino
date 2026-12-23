@@ -1994,3 +1994,6 @@ html body .mg .lp-row .lp-digit.right { border-color: #7cf2b0; box-shadow: 0 0 0
 .st-mark { position: absolute; left: 6px; z-index: 2; padding: 1px 7px; border-radius: 99px; background: rgba(14, 6, 28, 0.85); color: #ffe28a; font: 800 0.75rem/1.4 var(--ui); pointer-events: none; }
 /* ---- Gem Catch: a caught crown turns the basket gold for a moment ---- */
 .gc-basket.gold { filter: brightness(1.35) drop-shadow(0 0 10px #ffd54a); }
+
+/* a best set today, on the Progress page's mini-game table (drawn here, so the cell's text stays the best alone) */
+.pg-today::after { content: 'New today'; display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 99px; background: #c9f7da; color: #0b5a2d; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }

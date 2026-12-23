@@ -3,6 +3,12 @@
 - The felt tables and card slabs have path-traced rails: padded leather, stitches, brass piping and lacquered mahogany.
 - Craps has a modeled back wall of rubber pyramids.
 
+## Features lane: your quickest tap and today's bests (2026-12-23)
+
+- Quick Draw's start card shows the quickest single tap you have ever made.
+- Opening a second or later chest in a week says which one it was.
+- The Progress page marks a best you set today.
+
 ## Art lane: a real rope in Tightrope (2026-12-23)
 
 - Tightrope's walker is a gold ball on a hemp rope.

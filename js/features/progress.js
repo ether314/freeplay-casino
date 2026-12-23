@@ -187,6 +187,12 @@ function weeklySection() {
     h('div', { class: 'pg-week-facts muted' }, glance, weekXpLine, weekGamesLine, lastLine, resetLine));
 }
 
+/** What a chest just opened says: its XP, and from the second of a week which chest it was. */
+export function chestSaid(xp) {
+  const n = store.getState().week.chests || 0;
+  return `The chest held ${xp} XP${n > 1 ? `\u00a0· your ${n}${n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} this week` : ''}`;
+}
+
 /** The balance after each of the newest moves, oldest first, drawn as one line with its ends and range in words. */
 export function balanceLine(history) {
   if (history.length < 2) return null;
@@ -375,7 +381,7 @@ export function rewardStrip() {
   const chip = (what, value) => [h('span', { class: 'pg-chip-what', text: what }), ' ', h('span', { class: 'pg-chip-do', text: value })];
   // One entry per reward that is claimed here: what it says, when it is ready, how to take it, and the toast after.
   const rewards = [
-    { cls: 'pg-strip-chest', what: 'Chest', value: 'Open', label: 'Chest: open today\u2019s chest', ready: () => store.canOpenChest(), take: () => store.openChest(), said: (xp) => `The chest held ${xp} XP` },
+    { cls: 'pg-strip-chest', what: 'Chest', value: 'Open', label: 'Chest: open today\u2019s chest', ready: () => store.canOpenChest(), take: () => store.openChest(), said: (xp) => chestSaid(xp) },
     { cls: 'pg-strip-bonus', what: 'Bonus', value: `+${store.DAILY_BONUS_XP} XP`, label: `Bonus +${store.DAILY_BONUS_XP} XP: claim the daily bonus`, ready: () => store.canClaimDailyBonus(), take: () => store.claimDailyBonus(), said: (xp) => `+${xp} XP daily bonus` },
     { cls: 'pg-strip-challenge', what: 'Challenge', value: `+${store.CHALLENGE_XP} XP`, label: `Challenge +${store.CHALLENGE_XP} XP: claim today\u2019s challenge`, ready: () => store.challenge().ready, take: () => store.claimChallenge(), said: (xp) => `+${xp} XP for today's challenge` },
   ];
@@ -471,7 +477,7 @@ export function mount(root, ctx) {
           disabled: !chestOpen,
           onclick: () => {
             const xp = store.openChest();
-            if (xp) toast(`The chest held ${xp} XP`);
+            if (xp) toast(chestSaid(xp));
           },
         }),
         h(
@@ -754,7 +760,8 @@ export function mount(root, ctx) {
               const best = st.arcade.best[id];
               return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', {}, best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}`,
                 // drawn by the stylesheet, so the cell's text stays the best alone
-                best == null ? null : h('span', { class: `pg-stars pg-stars-${starsFor(id, best)}`, role: 'img', 'aria-label': `${starsFor(id, best)} of 3 stars` })), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
+                best == null ? null : h('span', { class: `pg-stars pg-stars-${starsFor(id, best)}`, role: 'img', 'aria-label': `${starsFor(id, best)} of 3 stars` }),
+                st.arcade.bestOn?.[id] === store.today() ? h('span', { class: 'pg-today', role: 'img', 'aria-label': 'New best today' }) : null), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
             }),
           ),
         ),

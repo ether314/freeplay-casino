@@ -1990,6 +1990,44 @@ const scenarios = {
     t.check('not with fewer flashes', calm.score >= 30 && calm.gold === 0, JSON.stringify(calm));
   },
 
+  async quickesttap(t) {
+    // The start card names the quickest tap on record, and a quicker one replaces it.
+    const page = await t.page({ seed: { stats: { quickest: 9000 } } });
+    await open(page, t.base, '#/reaction');
+    t.check('the start card names the quickest tap', /Your quickest tap: 9000 ms\.$/.test(await overlayText(page)), await overlayText(page));
+    await start(page);
+    await page.waitForSelector('.qd-pad.go', { timeout: 10000 });
+    await page.waitForTimeout(200);
+    await page.locator('.qd-pad').dispatchEvent('pointerdown', { button: 0, isPrimary: true });
+    const got = (await state(page)).stats.quickest;
+    t.check('a quicker tap replaces it', got >= 100 && got < 9000, String(got));
+    const moved = await page.evaluate(async () => { const m = await import('/js/store.js'); const file = m.exportProgress(); file.stats.quickest = 110; m.importProgress(file); return m.getState().stats.quickest; });
+    t.check('an import keeps the quicker of the two', moved === 110, String(moved));
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/reaction');
+    t.check('with no tap yet nothing is claimed', !/quickest/.test(await overlayText(fresh)));
+  },
+
+  async chestweek(t) {
+    // The second chest of a week says it is the second.
+    const W = await weekly();
+    const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, chests: 1, games: [], claimed: [] } } });
+    await open(page, t.base, '#/');
+    await watchRewards(page);
+    await page.locator('.pg-strip-chest').click();
+    await page.waitForTimeout(200);
+    const said = (await rewardsSeen(page)).toasts.join(' | ');
+    t.check('the toast counts the week\'s chests', /The chest held \d+ XP · your 2nd this week/.test(said), said);
+  },
+
+  async newtoday(t) {
+    // A best set today is marked on the Progress page's table; an older one is not.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40, stack: 12 }, plays: 2, counts: { whack: 1, stack: 1 }, bestOn: { whack: today(), stack: '2020-01-06' } } } });
+    await open(page, t.base, '#/progress');
+    const marked = await page.locator('.pg-bests tr:has(.pg-today) a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    t.check('only today\'s best is marked', JSON.stringify(marked) === '["#/whack"]', JSON.stringify(marked));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
