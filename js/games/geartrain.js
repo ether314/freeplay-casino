@@ -169,7 +169,7 @@ export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, p
     turnsEl.textContent = `Home after ${turns} turn${turns === 1 ? '' : 's'}`;
     bandsRow.querySelectorAll('.gt-band').forEach((b) => b.classList.toggle('on', Number(b.dataset.b) === band));
     board.classList.add('done');
-    board.dataset.band = String(band);
+    board.dataset.tier = String(band); // not data-band: js/theme.js uses that name
     board.setAttribute('aria-label', `Gears with ${teeth.join(', ')} teeth. The marks are home after ${turns} turns of the first gear.`);
     const pay = tables()[band];
     const line = `${teeth.join(' · ')} teeth: ${turns} turn${turns === 1 ? '' : 's'}`;
