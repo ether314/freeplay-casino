@@ -2607,7 +2607,7 @@ const scenarios = {
     t.check('the key is one line at 320 px', keyRows === 1, String(keyRows));
     t.check('a key names the marks', (await page.locator('.lp-key').isVisible()) && /▲ higher.*▼ lower.*✓ right/.test(key), key);
     const voice = await page.locator('.mg-voice').textContent();
-    t.check('the hints are said', voice === '5 5 5: first lower, second right, third higher.', voice);
+    t.check('the hints are said', voice.trim() === '5 5 5: first lower, second right, third higher.', voice);
     const fits = await page.evaluate(() => {
       const list = document.querySelector('.lp-history').getBoundingClientRect();
       return document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.lp-mark')].every((m) => { const r = m.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.height < 36 && list.width > 0; });
