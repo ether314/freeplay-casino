@@ -50,6 +50,7 @@ server.listen(0, '127.0.0.1', async () => {
     const answerReality = async () => {
       const keep = page.locator('.modal-backdrop button', { hasText: 'Keep playing' }).first();
       if ((await keep.count()) === 0) return;
+      await page.waitForTimeout(700); // the check ignores clicks for its first 600 ms (js/ui.js noDefault)
       await keep.click();
       realityAnswers++;
       await page.waitForTimeout(300);
