@@ -163,11 +163,11 @@ server.listen(0, '127.0.0.1', async () => {
     await page.screenshot({ path: path.join(outDir, 'packrip-binder-390.png') });
     await page.keyboard.press('Escape');
 
-    // the lobby lists it under Player-favored, with its NEW badge
+    // the lobby lists it under Player-favored. No NEW badge: since 2026-12-23 NEW marks only the New games shelf (js/lobby.js NEWEST), and later games have moved Pack Rip off it
     await page.goto(base + '#/', { waitUntil: 'load' });
     await page.waitForSelector('a.tile');
     const tile = await page.$$eval('a.tile[href="#/packrip"]', (els) => els.map((e) => e.innerText));
-    check(tile.length === 1 && /NEW/.test(tile[0]) && /102%\s+return/.test(tile[0]), 'the lobby tile shows NEW and its 102% return');
+    check(tile.length === 1 && !/NEW/.test(tile[0]) && /102%\s+return/.test(tile[0]), 'the lobby tile shows its 102% return and no NEW badge');
     await page.goto(base + '#/packrip', { waitUntil: 'load' });
     await page.waitForSelector('.pr-pack');
 

@@ -9,6 +9,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { STRIP, STOPS, PAY, PAIR, resolve, returnFor, profitFor } from './nudge-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const SPIN_TICKS = 14;
@@ -27,6 +28,7 @@ export function mountNudge(root, ctx, { pay, pair, title, subtitle, pays, note }
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => spin());
 
   const reelCells = [0, 1, 2].map(() => h('div', { class: 'tr-reel', style: REEL }, symImg(null)));
@@ -67,6 +69,12 @@ export function mountNudge(root, ctx, { pay, pair, title, subtitle, pays, note }
     // The stops are drawn when you spin; the nudge (if any) is decided from them, so the reels only show a decided result.
     const stops = [randInt(STOPS), randInt(STOPS), randInt(STOPS)];
     const res = resolve(stops);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const ret = returnFor(stake, stops, pay, pair);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let t = 0; t < SPIN_TICKS; t++) {
         reelCells.forEach((cell) => cell.replaceChildren(symImg(STRIP[randInt(STOPS)])));
@@ -85,9 +93,7 @@ export function mountNudge(root, ctx, { pay, pair, title, subtitle, pays, note }
       await sleep(reducedMotion() ? 0 : 200);
     }
 
-    const ret = returnFor(stake, stops, pay, pair);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const profit = profitFor(stops, pay, pair);
     if (res.kind === 'none') {
       sfx('lose');
@@ -136,6 +142,7 @@ export function mountNudge(root, ctx, { pay, pair, title, subtitle, pays, note }
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

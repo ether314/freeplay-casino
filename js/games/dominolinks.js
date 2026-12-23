@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { DOMINOES, DEALS, BANDS, COUNTS, PAYS, WILD_PAYS, outcomeOf, returnFor } from './dominolinks-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -29,6 +30,7 @@ export function mountLinks(root, ctx, { pays: calmPays, wild: wildPays, title, p
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const dominoes = Array.from({ length: DOMINOES }, (_, i) => h('div', { class: 'dml-domino empty', 'data-i': String(i), 'aria-hidden': 'true' }, h('span', { class: 'dml-end l', text: '' }), h('span', { class: 'dml-end r', text: '' })));
@@ -95,6 +97,9 @@ export function mountLinks(root, ctx, { pays: calmPays, wild: wildPays, title, p
     clearBoard();
     const id = Array.from({ length: 10 }, () => randInt(3)).reduce((acc, d, i) => acc + d * 3 ** i, 0);
     const o = outcomeOf(id);
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < DOMINOES; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
@@ -120,10 +125,7 @@ export function mountLinks(root, ctx, { pays: calmPays, wild: wildPays, title, p
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 240);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     const k = o.count;
     board.dataset.deal = String(id);
@@ -183,5 +185,5 @@ export function mountLinks(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { CELLS, ARRANGEMENTS, LINES, COUNTS, PAYS, WILD_PAYS, LINE_CELLS, magicLines, returnFor } from './magicsquare-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -35,6 +36,7 @@ export function mount(root, ctx) {
 /** Shared by Magic Square (96%) and its Boost (102%): the same board and rule, a bigger pay for a true magic square. */
 export function mountMagic(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.magicsquare.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -116,6 +118,9 @@ export function mountMagic(root, ctx, { pays: calmPays, wild: wildPays, title, p
     ['grid', 'lines'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Magic lines: –';
     const grid = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    const pays = tables();
+    const ret = returnFor(stake, grid, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw(grid, 0);
     for (let i = 0; i < CELLS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 55 : 140);
@@ -127,10 +132,7 @@ export function mountMagic(root, ctx, { pays: calmPays, wild: wildPays, title, p
     if (dead) return;
     const lines = magicLines(grid);
     const k = lines.length;
-    const pays = tables();
-    const ret = returnFor(stake, grid, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     draw(grid, CELLS, lines);
     board.classList.add('done');
     board.dataset.grid = grid.join('');
@@ -188,5 +190,5 @@ export function mountMagic(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

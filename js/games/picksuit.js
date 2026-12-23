@@ -8,6 +8,7 @@ import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { RANKS, SUITS, rankOf } from './cardrun-math.js';
 import { PAY, suitOf, bothSuit, returnFor } from './picksuit-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const DRAW_MS = 700;
@@ -31,6 +32,7 @@ export function mountPickSuit(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let chosen = -1; // suit index 0..3, -1 = none yet
   const offSpace = onSpace(() => deal());
 
@@ -98,15 +100,19 @@ export function mountPickSuit(root, ctx, { pay, title, subtitle, note }) {
     message.textContent = 'Dealing…';
     slots.forEach((s) => s.replaceChildren(backEl()));
     const cards = drawTwo();
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = bothSuit(suit, cards[0], cards[1]);
+    const ret = returnFor(stake, won, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < 2; i++) {
       if (!reducedMotion()) await sleep(DRAW_MS / 2);
       slots[i].replaceChildren(faceEl(cards[i]));
       sfx('flip');
     }
-    const won = bothSuit(suit, cards[0], cards[1]);
-    const ret = returnFor(stake, won, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = cards.map((c) => RANKS[rankOf(c)] + SUITS[suitOf(c)]).join(' · ');
     if (!won) {
       sfx('lose');
@@ -144,6 +150,7 @@ export function mountPickSuit(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

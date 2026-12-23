@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { RANKS, OUTCOMES, CALLS, PAY_BY_WINS, ranksOf, winsFor, calls, offered, payFor, returnFor } from './nextcard-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -24,6 +25,8 @@ export function mountNext(root, ctx, { table, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | call | wait
   let round = null; // { stake, n }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const first = h('div', { class: 'nxc-card', 'aria-live': 'polite', text: '?' });
@@ -69,6 +72,7 @@ export function mountNext(root, ctx, { table, title, pct }) {
     ['first', 'call', 'next', 'win'].forEach((k) => delete board.dataset[k]);
     reset();
     round = { stake: bet, n: randInt(OUTCOMES) };
+    owe(bet); // every call pays the same return from this card: leaving before one gives the stake back
     const f = ranksOf(round.n).first;
     board.dataset.first = String(f);
     first.textContent = String(f + 1);
@@ -96,15 +100,15 @@ export function mountNext(root, ctx, { table, title, pct }) {
     callBtns[c].classList.add('picked');
     board.dataset.call = String(c);
     paint();
+    const ret = returnFor(stake, n, c, table);
+    owe(ret);
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
     if (dead) return;
     const win = calls(f, nx, c);
-    const ret = returnFor(stake, n, c, table);
     next.textContent = String(nx + 1);
     next.classList.remove('down');
     next.classList.add('up');
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.next = String(nx);
     board.dataset.win = win ? '1' : '0';
@@ -162,8 +166,8 @@ export function mountNext(root, ctx, { table, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the call) returns the stake: nothing was decided
-      if (round && phase === 'call') { store.payout(round.stake); store.finishRound(); }
+      // leaving mid-round: the stake back before the call, the call's pay once it is made
+      owed.close();
       round = null;
     },
   };

@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { DIALS, OUTCOMES, PAYS, WILD_PAYS, spread, returnFor } from './dialspread-math.js';
 
@@ -28,6 +29,7 @@ export function mountDials(root, ctx, { pays: calmPays, wild: wildPays, title, p
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const dials = Array.from({ length: DIALS }, () => h('div', { class: 'ds-dial empty', 'aria-hidden': 'true' }, h('b', { text: '' })));
   const cells = Array.from({ length: 10 }, (_, i) => h('div', { class: 'ds-cell', 'data-n': String(i) }, h('span', { text: String(i) })));
@@ -82,6 +84,9 @@ export function mountDials(root, ctx, { pays: calmPays, wild: wildPays, title, p
     cells.forEach((c) => c.classList.remove('lit', 'span'));
     dials.forEach((d) => { d.className = 'ds-dial empty'; d.querySelector('b').textContent = ''; delete d.dataset.v; });
     const digits = Array.from({ length: DIALS }, () => randInt(10));
+    const pays = tables();
+    const ret = returnFor(stake, digits, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < DIALS; i++) {
       // a quick roll of random digits, then the dial settles
       if (!reducedMotion()) {
@@ -101,10 +106,7 @@ export function mountDials(root, ctx, { pays: calmPays, wild: wildPays, title, p
     }
     const lo = Math.min(...digits), hi = Math.max(...digits);
     const r = spread(digits);
-    const pays = tables();
-    const ret = returnFor(stake, digits, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     cells.forEach((c, n) => { if (n >= lo && n <= hi) c.classList.add('span'); if (digits.includes(n)) c.classList.add('lit'); });
     note.textContent = `${hi} − ${lo} = ${r}`;
     board.classList.add('done');
@@ -158,5 +160,5 @@ export function mountDials(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

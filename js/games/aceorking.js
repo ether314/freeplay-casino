@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, isAceOrKing, returnFor } from './aceorking-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const RANK = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
@@ -28,6 +29,7 @@ export function mountAceorKing(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => draw());
 
   const slot = h('div', { class: 'hl-slot', style: 'width:110px;height:160px' }, h('div', { class: 'hl-card ghost', style: 'width:110px;height:160px' }));
@@ -65,16 +67,20 @@ export function mountAceorKing(root, ctx, { pay, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Drawing…';
     const card = randInt(52);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = isAceOrKing(card);
+    const ret = returnFor(stake, won, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) await sleep(FLIP_MS / 2);
     const rank = RANK[card % 13];
     const suit = SYMS[Math.floor(card / 13)];
     const red = Math.floor(card / 13) === 1 || Math.floor(card / 13) === 2;
     slot.replaceChildren(h('div', { class: 'hl-card flip-in' + (red ? ' red' : ''), style: 'width:110px;height:160px' }, h('span', { class: 'hl-r', text: rank }), h('span', { class: 'hl-s', text: suit })));
     if (!reducedMotion()) await sleep(FLIP_MS / 2);
-    const won = isAceOrKing(card);
-    const ret = returnFor(stake, won, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -110,6 +116,7 @@ export function mountAceorKing(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

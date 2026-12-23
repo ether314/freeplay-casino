@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { FLIPS, PAY, firstTailOf, returnFor } from './firsttail-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FLIP_MS = 420;
@@ -31,6 +32,7 @@ export function mountFirstTail(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = 0; // 0 = no flip chosen yet
   const offSpace = onSpace(() => flip());
 
@@ -91,6 +93,13 @@ export function mountFirstTail(root, ctx, { pay, title, subtitle, note }) {
       c.setAttribute('style', BLANK);
       c.textContent = '?';
     });
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = first === chosen;
+    const ret = returnFor(stake, won, pay[chosen]);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < shown; i++) {
       if (!reducedMotion()) {
         for (let t = 0; t < 3; t++) {
@@ -104,10 +113,7 @@ export function mountFirstTail(root, ctx, { pay, title, subtitle, note }) {
       sfx('flip');
     }
     for (let i = shown; i < FLIPS; i++) coins[i].textContent = '–';
-    const won = first === chosen;
-    const ret = returnFor(stake, won, pay[chosen]);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = flips.slice(0, shown).map((x) => (x ? 'T' : 'H')).join(' ');
     if (first === 0) {
       sfx('lose');
@@ -149,6 +155,7 @@ export function mountFirstTail(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

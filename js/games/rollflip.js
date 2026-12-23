@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { DIE_FACES, PICKS, MULTIPLES, allHeads, returnFor } from './rollflip-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 420;
@@ -35,6 +36,7 @@ export function mountRollFlip(root, ctx, { multiples, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = null;
   const offSpace = onSpace(() => roll());
 
@@ -99,6 +101,12 @@ export function mountRollFlip(root, ctx, { multiples, title, subtitle, note }) {
     // The die sets the number of coins, and each coin is an independent flip (true for heads).
     const n = randInt(DIE_FACES) + 1;
     const flips = Array.from({ length: n }, () => randInt(2) === 0);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const ret = returnFor(stake, chosen, flips, multiples);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let t = 0; t < 2; t++) {
         die.textContent = String(randInt(DIE_FACES) + 1);
@@ -117,10 +125,8 @@ export function mountRollFlip(root, ctx, { multiples, title, subtitle, note }) {
       await sleep(ROLL_MS / 2);
     }
 
-    const ret = returnFor(stake, chosen, flips, multiples);
     const won = ret > 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = `The die shows ${n}: ${flips.map((f) => (f ? 'H' : 'T')).join(' ')}`;
     const outcome = allHeads(flips) ? 'All heads.' : 'At least one tail.';
     if (!won) {
@@ -158,6 +164,7 @@ export function mountRollFlip(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

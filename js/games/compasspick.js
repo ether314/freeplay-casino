@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SECTORS, NAMES, SHORT, PAYS, WILD_PAYS, steps, returnFor } from './compasspick-math.js';
 
@@ -32,6 +33,7 @@ export function mountCompass(root, ctx, { pays: calmPays, wild: wildPays, title,
   try { const p = Number(localStorage.getItem(PICK_KEY)); if (Number.isInteger(p) && p >= 0 && p < SECTORS) pick = p; } catch { /* storage blocked: North */ }
   let turns = 0; // whole turns of the needle so far
   const offSpace = onSpace(() => spin());
+  const owed = owedRound();
 
   const dirBtns = NAMES.map((name, i) => h('button', { class: 'cp2-dir', role: 'radio', 'aria-checked': i === pick ? 'true' : 'false', 'aria-label': name, 'data-i': String(i), style: `--a:${i * 45}deg`, onclick: () => choose(i) }, SHORT[i]));
   const needle = h('div', { class: 'cp2-needle', 'aria-hidden': 'true' }, h('i'));
@@ -92,6 +94,9 @@ export function mountCompass(root, ctx, { pays: calmPays, wild: wildPays, title,
     message.className = 'dice-message';
     message.textContent = 'Spinning…';
     const landed = randInt(SECTORS);
+    const pays = tables();
+    const ret = returnFor(stake, mine, landed, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     const extra = reducedMotion() ? 0 : 3;
     turns += extra;
     const dur = reducedMotion() ? 0 : store.turboOn() ? 1.3 : 2.5;
@@ -101,10 +106,7 @@ export function mountCompass(root, ctx, { pays: calmPays, wild: wildPays, title,
     await sleep(dur ? dur * 1000 + 100 : 0);
     if (dead) return;
     const d = steps(mine, landed);
-    const pays = tables();
-    const ret = returnFor(stake, mine, landed, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     dirBtns[landed].classList.add('hit');
     if (landed !== mine) dirBtns[mine].classList.add('near');
     compass.dataset.landed = String(landed);
@@ -161,5 +163,5 @@ export function mountCompass(root, ctx, { pays: calmPays, wild: wildPays, title,
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

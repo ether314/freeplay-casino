@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { FACES, PICKS, MULTIPLES, isSafe, returnFor } from './diceclimb-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 380;
@@ -30,6 +31,7 @@ export function mountDiceClimb(root, ctx, { multiples, title, subtitle, note }) 
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = -1;
   const offSpace = onSpace(() => roll());
   const payOf = (k) => Number((multiples[k] - 1).toFixed(2));
@@ -89,11 +91,19 @@ export function mountDiceClimb(root, ctx, { multiples, title, subtitle, note }) 
       d.textContent = '?';
     });
 
-    // Roll one die at a time. The climb ends at the first bust, or after the chosen number of safe rolls.
+    // Every roll is drawn now and shown one die at a time: the climb ends at the first bust, or after the chosen number of safe rolls.
+    const faces = Array.from({ length: chosen }, () => randInt(FACES) + 1);
+    const bustAt = faces.findIndex((f) => !isSafe(f));
+    const won = bustAt < 0;
+    const ret = returnFor(stake, chosen, won, multiples);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     const shown = [];
-    let bustAt = -1;
     for (let i = 0; i < chosen; i++) {
-      const face = randInt(FACES) + 1;
+      const face = faces[i];
       if (!reducedMotion()) {
         for (let t = 0; t < 2; t++) {
           dice[i].textContent = String(randInt(FACES) + 1);
@@ -106,16 +116,10 @@ export function mountDiceClimb(root, ctx, { multiples, title, subtitle, note }) 
       dice[i].textContent = String(face);
       sfx('flip');
       await sleep(ROLL_MS / 2);
-      if (!isSafe(face)) {
-        bustAt = i;
-        break;
-      }
+      if (!isSafe(face)) break;
     }
 
-    const won = bustAt < 0;
-    const ret = returnFor(stake, chosen, won, multiples);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = shown.join(' · ');
     if (!won) {
       sfx('lose');
@@ -152,6 +156,7 @@ export function mountDiceClimb(root, ctx, { multiples, title, subtitle, note }) 
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

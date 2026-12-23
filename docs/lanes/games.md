@@ -8,7 +8,28 @@ player-favored variants where they fit the existing pattern. For each new game: 
 `tools/simulate-<name>.mjs` that proves the return (exact enumeration preferred), a README row and a lobby entry.
 Done when each new game plays in the lobby and its simulator output matches the README claim.
 
-## State on 2026-12-09 (read this first)
+## State on 2026-12-23 (read this first)
+
+- Session of 2026-12-23 on branch `claude/fervent-euler-kdmv60` (the owner: "pick off lane 1 and keep moving"). weekly figure: not visible. five-hour figure: not
+  visible to the main session; review agents it started hit the five-hour limit (reset 07:10 UTC), after which work resumed.
+- Money bug fixed: leaving a game mid-round lost the stake (about 110 routes: the payout sat after an animation, or a game waited for a choice). Every game now
+  owes the round through `js/games/owed.js` (pays once: at the end, on leaving, or on pagehide; a page restored from the back/forward cache after that refuses writes and reloads).
+  Proof: `node tools/playtest/leave-check.cjs` (and `--close`), `node tools/playtest/leave-back-check.cjs` (and `--control`).
+- Decision (leave policy): while a round animates, leaving pays the drawn result; while it waits for a choice, leaving refunds only when nothing that changes the
+  choice's value has been shown, else it makes the neutral move (stand, keep, take, the dealt hand) and pays that; cash-out games cash out. Rejected: refunding
+  every waiting round (Scratch Six would have let a player drop losing cards, about 166% return).
+- Branch and ship: `node tools/lane/ship.cjs --smoke <routes>` from the branch above.
+- Shipped 2026-12-23: the leave fix (`5476c8110`; the five-hour limit stopped the session during the ship, reset 12:10 UTC, and `main` had it; weekly and
+  five-hour figures: not visible). Then Respin Wheel, Video Poker and Andar Bahar with their Boosts (six routes, registered in the lobby).
+- `leave-check` reports Video Poker as OWN: a hold-and-draw round has no single right outcome for it to compare with. Leaving before Draw keeps the dealt
+  hand (or draws with the cards held); `tools/playtest/videopoker.cjs` proves it. Rejected: drawing all five on leaving (it throws away a dealt winner).
+- Done since: Gumdrop Falls' Auto spins card fits 390 by 844 (`811560477`). Regression pass: simulate-all 234 (232 pass, 1 no exact figure, 1 the Gumdrop
+  Falls mismatch, now fixed), new-games.sh 106 of 106. The mismatch was a long sampled run compared with a short one: `--long` today gives base 96.03, 96.02,
+  95.92 (as written) and Boost 102.02, 102.03, 101.97 (README updated); simulate-all now reports such rows as SAMPLED on the simulator's own tolerance.
+- Queue (next, in order): (1) bet bar below the fold at 533 by 768 on 36 routes (`cross-lane.md`); (2) next Vision game (candidates: Casino War, Fan-Tan,
+  Limbo).
+
+## State on 2026-12-09
 
 - On `main`: Pack Rip (102% on every tier, simulator-proved, no hidden pity timer; Binder, card viewer, Paytable spread) and 14 exact-return games from two sessions of this lane: Cluster Pop, Domino Chain, Ring Echo, Multiplier Duo, Tile Flip, Orbit Match, Color Runs, Compass Pick, Gap Fill, Zigzag, Tangle, Cycle Count, Balance Beam, Bracket, Dial Spread, Switch Grid, and since 2026-12-09 Gear Train, Cheapest Route, Symmetry Grid, Mirror Maze, Tide Pools, Room Booking, Map Colors, Hailstone. Each has a Boost (102%) except Pack Rip, which is 102% itself. Checks: `node tools/simulate-all.mjs` (152 simulators, 151 pass, 1 no exact figure), `bash tools/playtest/new-games.sh` (25 playtests), whole-lobby smoke (324 routes, 0 errors).
 - Calm/Wild (2026-12-09): each of the eight newest games (Gear Train, Cheapest Route, Symmetry Grid, Mirror Maze, Tide Pools, Room Booking, Map Colors, Hailstone) lets the player pick a Calm or Wild pay table before each deal. Same return on both (96.0000%, or 102.0000% on the Boost), proved in each simulator; Wild pays nothing for the commonest results and moves the money to the rare ones; the Paytable shows both; the choice is saved per game in localStorage (`freeplay.<game>.risk.v1`). Each game's playtest plays both tables on both routes and resets the wallet for each. Lobby pictures for all eight are in `js/games/new-game-art.js`.

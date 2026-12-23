@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, result, returnFor } from './diceduel-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -27,6 +28,7 @@ export function mountDiceDuel(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
   const yourDice = [0, 1].map(() => h('div', { class: 'ck-die', style: 'width:84px;height:84px;font-size:64px' }, FACES[0]));
@@ -70,6 +72,15 @@ export function mountDiceDuel(root, ctx, { pay, title, subtitle, note }) {
     message.textContent = 'Rolling…';
     const mine = [randInt(6) + 1, randInt(6) + 1];
     const theirs = [randInt(6) + 1, randInt(6) + 1];
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const myTotal = mine[0] + mine[1];
+    const houseSum = theirs[0] + theirs[1];
+    const res = result(myTotal, houseSum);
+    const ret = returnFor(stake, res, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         yourDice.forEach((d) => (d.textContent = FACES[randInt(6)]));
@@ -80,14 +91,9 @@ export function mountDiceDuel(root, ctx, { pay, title, subtitle, note }) {
     }
     show(yourDice, mine);
     show(houseDice, theirs);
-    const myTotal = mine[0] + mine[1];
-    const houseSum = theirs[0] + theirs[1];
     yourTotal.textContent = String(myTotal);
     houseTotal.textContent = String(houseSum);
-    const res = result(myTotal, houseSum);
-    const ret = returnFor(stake, res, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (res === 'push') {
       sfx('click');
       message.className = 'dice-message';
@@ -133,6 +139,7 @@ export function mountDiceDuel(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

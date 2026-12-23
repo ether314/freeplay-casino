@@ -5,8 +5,8 @@
 export const WEEKLY_POOL = [
   { id: 'rounds25', text: 'Play 25 table rounds', key: 'rounds', goal: 25, xp: 40 },
   { id: 'rounds60', text: 'Play 60 table rounds', key: 'rounds', goal: 60, xp: 80 },
-  { id: 'payouts5', text: 'Collect 5 payouts', key: 'payouts', goal: 5, xp: 40 },
-  { id: 'payouts15', text: 'Collect 15 payouts', key: 'payouts', goal: 15, xp: 80 },
+  { id: 'payouts5', text: 'Win 5 rounds', key: 'payouts', goal: 5, xp: 40 },
+  { id: 'payouts15', text: 'Win 15 rounds', key: 'payouts', goal: 15, xp: 80 },
   { id: 'wager500', text: 'Wager ₿500.00 in total', key: 'wagered', goal: 50000, xp: 40 },
   { id: 'wager2000', text: 'Wager ₿2,000.00 in total', key: 'wagered', goal: 200000, xp: 80 },
   { id: 'arcade5', text: 'Play five different mini-games', key: 'games', goal: 5, xp: 40 },

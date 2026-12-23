@@ -694,8 +694,8 @@ let dialogRuns = 0; // --dialogs (set 1742): how many dialogs were opened and me
 async function contrast(browser, base) {
   const widths = opt.widths ? list(opt.widths).map(Number) : [390, 1280];
   const probe = await browser.newPage();
-  // the lobby, every game, and the play-money page (linked from the footer on every screen)
-  const ids = opt.ids ? takeIds(opt.ids, await gameIds(probe, base)).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base), ['play-money']);
+  // the lobby, every game, the Progress and Arcade pages, and the play-money page (linked from the footer on every screen)
+  const ids = opt.ids ? takeIds(opt.ids, await gameIds(probe, base)).map((x) => (x === 'lobby' ? '' : x)) : [''].concat(await gameIds(probe, base), ['progress', 'arcade', 'play-money']);
   await probe.close();
   const findings = [];
   let screens = 0;

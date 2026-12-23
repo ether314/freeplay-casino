@@ -7,6 +7,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SYMBOLS, SLOTS, PAYS, WILD_PAYS, best, returnFor } from './orbitmatch-math.js';
 
@@ -31,6 +32,7 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
   let dead = false;
   let turns = 0; // whole turns of the inner ring so far, so it keeps turning the same way
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const slot = (ring, i) => h('div', { class: `ob-slot ${ring}`, style: `--a:${i * 60}deg`, 'data-i': String(i) }, h('span', { class: 'ob-sym', text: '' }));
   const outerSlots = Array.from({ length: SLOTS }, (_, i) => slot('outer', i));
@@ -85,6 +87,9 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const outer = Array.from({ length: SLOTS }, () => randInt(SYMBOLS));
     const inner = Array.from({ length: SLOTS }, () => randInt(SYMBOLS));
     const top = best(outer, inner);
+    const pays = tables();
+    const ret = returnFor(stake, outer, inner, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     // start from rotation 0, wherever the ring was
     innerRing.style.transition = 'none';
     innerRing.style.setProperty('--tt', '0s');
@@ -111,10 +116,7 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
     if (!reducedMotion()) sfx('spin');
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 1050 : 2050);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, outer, inner, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     top.matches.forEach((i) => {
       outerSlots[i].classList.add('hit');
       innerSlots[(i + top.rotation) % SLOTS].classList.add('hit');
@@ -173,7 +175,7 @@ export function mountOrbit(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }
 
 // exact chance of each best score, from the enumeration in tools/simulate-orbitmatch.mjs (counts out of 16,777,216)

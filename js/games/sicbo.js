@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { multiplier, describeRoll, BASE_PAYS } from './sicbo-rules.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 420;
@@ -32,6 +33,7 @@ export function mountSicBo(root, ctx, { pays, title, subtitle, note }) {
   let bet = 500;
   let pick = 'small';
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
   const dice = [dieEl(), dieEl(), dieEl()];
@@ -95,6 +97,13 @@ export function mountSicBo(root, ctx, { pays, title, subtitle, note }) {
     const d = [randInt(6) + 1, randInt(6) + 1, randInt(6) + 1];
     dice.forEach((x) => x.el.classList.add('rolling'));
     sfx('dice');
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const m = multiplier(chosen, d, pays);
+    const ret = Math.round(stake * m);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     await sleep(ROLL_MS);
     dice.forEach((x) => x.el.classList.remove('rolling'));
     setDice(d);
@@ -102,10 +111,7 @@ export function mountSicBo(root, ctx, { pays, title, subtitle, note }) {
     readout.textContent = `${d.join(' · ')}  =  ${r.total}${r.triple ? '  ·  triple' : ''}`;
     await sleep(260);
 
-    const m = multiplier(chosen, d, pays);
-    const ret = Math.round(stake * m);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const won = ret > stake;
     if (won) {
       sfx('cashout');
@@ -153,6 +159,7 @@ export function mountSicBo(root, ctx, { pays, title, subtitle, note }) {
   setDice([1, 1, 1]);
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

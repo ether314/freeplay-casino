@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { FACES, TARGET, PICKS, MULTIPLES, bucketOf, returnFor } from './sumtoten-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 340;
@@ -32,6 +33,8 @@ export function mountSumToTen(root, ctx, { multiples, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   let pick = -1;
+  let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => roll());
   const labelOf = (k) => (k === 5 ? '5+' : String(k));
   const payOf = (k) => Number((multiples[k] - 1).toFixed(2));
@@ -93,33 +96,39 @@ export function mountSumToTen(root, ctx, { multiples, title, subtitle, note }) {
     });
     total.textContent = 'Total: 0';
 
-    // Roll until the running total reaches the target. The count is the number of rolls it took.
+    // Roll until the running total reaches the target, all before the dice tumble. The count is the number of rolls it took.
     const rolls = [];
     let sum = 0;
     while (sum < TARGET) {
       const face = randInt(FACES) + 1;
-      const i = rolls.length;
       rolls.push(face);
       sum += face;
+    }
+    const count = rolls.length;
+    const ret = returnFor(stake, chosen, count, multiples);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
+
+    let running = 0;
+    for (const [i, face] of rolls.entries()) {
+      running += face;
       if (!reducedMotion()) {
         for (let t = 0; t < 2; t++) {
           dice[i].textContent = String(randInt(FACES) + 1);
           sfx('tick');
           await sleep(ROLL_MS / 3);
+          if (dead) return;
         }
       }
-      dice[i].setAttribute('style', sum >= TARGET ? LAST : DIE);
+      dice[i].setAttribute('style', running >= TARGET ? LAST : DIE);
       dice[i].textContent = String(face);
-      total.textContent = `Total: ${sum}`;
+      total.textContent = `Total: ${running}`;
       sfx('flip');
       await sleep(ROLL_MS / 2);
+      if (dead) return;
     }
 
-    const count = rolls.length;
-    const ret = returnFor(stake, chosen, count, multiples);
     const won = ret > 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = rolls.join(' + ');
     if (!won) {
       sfx('lose');
@@ -157,7 +166,9 @@ export function mountSumToTen(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       offSpace();
+      owed.close();
     },
   };
 }

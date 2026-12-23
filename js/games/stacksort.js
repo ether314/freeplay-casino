@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { TILES, ORDERS, PAYS, WILD_PAYS, COUNTS, rowsFor, isSorted, returnFor } from './stacksort-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -25,6 +26,7 @@ export function mount(root, ctx) {
 /** Shared by Stack Sort (96%) and its Boost (102%): the same tiles and rule, bigger pays at 0 and 5 passes. */
 export function mountStack(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.stacksort.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -87,6 +89,9 @@ export function mountStack(root, ctx, { pays: calmPays, wild: wildPays, title, p
     delete board.dataset.rows;
     const order = shuffle([1, 2, 3, 4, 5, 6]);
     const rows = rowsFor(order);
+    const pays = tables();
+    const ret = returnFor(stake, order, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     rowsEl.replaceChildren(makeRow(0, order, 0));
     for (let i = 0; i < TILES; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 200);
@@ -103,10 +108,7 @@ export function mountStack(root, ctx, { pays: calmPays, wild: wildPays, title, p
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
     if (dead) return;
     const passes = rows.length - 1;
-    const pays = tables();
-    const ret = returnFor(stake, order, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.passes = String(passes);
     board.dataset.rows = rows.map((r) => r.join('')).join('|');
@@ -161,5 +163,5 @@ export function mountStack(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

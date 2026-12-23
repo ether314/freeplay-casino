@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY } from './dragontiger-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -34,6 +35,7 @@ export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let side = 'dragon';
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => play());
 
   const dragonSlot = h('div', { class: 'dt-slot' }, h('div', { class: 'dt-label', text: 'DRAGON' }), h('div', { class: 'dt-card ghost' }));
@@ -89,6 +91,12 @@ export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
     const t = randInt(13) + 1;
     const ds = SUITS[randInt(4)];
     const ts = SUITS[randInt(4)];
+    const ret = d === t ? Math.round(stake / 2) : (d > t ? 'dragon' : 'tiger') === side ? Math.round(stake * (1 + pay)) : 0; // a tie returns half the stake on either bet
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     dragonSlot.replaceChildren(h('div', { class: 'dt-label', text: 'DRAGON' }), cardEl(d, ds, 'flip-in'));
     sfx('card');
     if (!reducedMotion()) await sleep(REVEAL_MS);
@@ -96,17 +104,14 @@ export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
     sfx('card');
     if (!reducedMotion()) await sleep(REVEAL_MS / 2);
 
-    let ret = 0;
     let text;
     let kind;
     if (d === t) {
-      ret = Math.round(stake / 2); // a tie returns half the stake on either bet
       kind = 'push';
       text = `A tie. Half your ${fmt(stake)} comes back.`;
     } else {
       const winner = d > t ? 'dragon' : 'tiger';
       if (winner === side) {
-        ret = Math.round(stake * (1 + pay));
         kind = 'win';
         text = `${winner === 'dragon' ? 'Dragon' : 'Tiger'} wins! You win ${fmt(stake)}.`;
       } else {
@@ -114,8 +119,7 @@ export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
         text = `${winner === 'dragon' ? 'Dragon' : 'Tiger'} wins. Not this time.`;
       }
     }
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     resultGlow(root, ret, stake);
     if (kind === 'lose') sfx('lose');
     else if (kind === 'push' || isQuietWin(ret, stake)) sfx('click');
@@ -147,6 +151,7 @@ export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

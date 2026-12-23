@@ -193,6 +193,7 @@ export function mount(root, ctx) {
   };
   field.addEventListener('pointermove', onMove);
   field.addEventListener('pointerdown', onMove);
+  field.addEventListener('pointerleave', onMove); // a fast mouse leaves between two moves: the basket still reaches that edge
 
   const onKeyDown = (e) => {
     if (!running) return;

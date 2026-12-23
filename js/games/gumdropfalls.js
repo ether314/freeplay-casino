@@ -1006,7 +1006,18 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       store.finishRound({});
     }
   };
-  window.addEventListener('pagehide', settle);
+  // a page brought back from the back/forward cache after that would finish the show and pay it again, so it is loaded fresh
+  let stale = false;
+  const onHide = (e) => {
+    stale ||= owed > 0;
+    settle();
+    if (e.persisted && stale) store.freeze(); // the show still running on a restored page must not pay again before the reload lands
+  };
+  const onShow = (e) => {
+    if (e.persisted && stale) location.reload();
+  };
+  window.addEventListener('pagehide', onHide);
+  window.addEventListener('pageshow', onShow);
 
   // the first screen: a grid with no win on it
   {
@@ -1080,7 +1091,8 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
       unsubBalance();
       fx.destroy();
       offSpace();
-      window.removeEventListener('pagehide', settle);
+      window.removeEventListener('pagehide', onHide);
+      window.removeEventListener('pageshow', onShow);
     },
   };
 }

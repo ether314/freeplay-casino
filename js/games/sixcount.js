@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, sixes, returnFor } from './sixcount-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -27,6 +28,7 @@ export function mountSixCount(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
   const diceEls = [0, 1, 2, 3].map(() => h('div', { class: 'ck-die', style: 'width:76px;height:76px;font-size:56px' }, FACES[0]));
@@ -65,6 +67,13 @@ export function mountSixCount(root, ctx, { pay, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Rolling…';
     const faces = [randInt(6) + 1, randInt(6) + 1, randInt(6) + 1, randInt(6) + 1];
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const k = sixes(faces);
+    const ret = returnFor(stake, k, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
@@ -73,10 +82,7 @@ export function mountSixCount(root, ctx, { pay, title, subtitle, note }) {
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
-    const k = sixes(faces);
-    const ret = returnFor(stake, k, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (k === 0) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -113,6 +119,7 @@ export function mountSixCount(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

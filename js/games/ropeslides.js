@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { DICE, ROLLS, HANDS, COUNTS, PAYS, WILD_PAYS, handOf, scoringAt, rollOf, returnFor, route, JUMPS, END, SQUARES } from './ropeslides-math.js';
 import { needStyle } from '../style-on-demand.js';
@@ -30,6 +31,7 @@ export function mountSlides(root, ctx, { pays: calmPays, wild: wildPays, title, 
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const PIPS = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
   const squares = Array.from({ length: END + 1 }, (_, i) => h('div', { class: 'rsl-sq' + (i === 0 ? ' start' : '') + (i === END ? ' goal' : ''), 'data-sq': String(i), 'aria-hidden': 'true' }, h('b', { text: String(i) }), h('small', { text: i === 0 ? 'start' : i === END ? 'end' : JUMPS[i] !== undefined ? (JUMPS[i] > i ? '↑' : '↓') + JUMPS[i] : '' })));
@@ -96,6 +98,9 @@ export function mountSlides(root, ctx, { pays: calmPays, wild: wildPays, title, 
     setToken(0);
     const id = Array.from({ length: DICE }, () => randInt(6)).reduce((acc, d, i) => acc + d * 6 ** i, 0);
     const dice = rollOf(id);
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < DICE; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
@@ -118,10 +123,7 @@ export function mountSlides(root, ctx, { pays: calmPays, wild: wildPays, title, 
     handEl.textContent = `Final square: ${SQUARES[hand]}`;
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.roll = String(id);
     board.dataset.faces = dice.join('');
@@ -181,5 +183,5 @@ export function mountSlides(root, ctx, { pays: calmPays, wild: wildPays, title, 
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

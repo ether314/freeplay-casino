@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SLOTS, PAYS, WILD_PAYS, meetRound, returnFor } from './bracket-math.js';
 
@@ -30,6 +31,7 @@ export function mountBracket(root, ctx, { pays: calmPays, wild: wildPays, title,
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const slotEls = Array.from({ length: SLOTS }, () => h('div', { class: 'br-slot empty', 'aria-hidden': 'true' }, h('b', { text: '' })));
   // the three rounds drawn under the slots: round 1 joins pairs of slots, round 2 joins halves of four, round 3 joins all eight
@@ -84,6 +86,9 @@ export function mountBracket(root, ctx, { pays: calmPays, wild: wildPays, title,
     rounds.querySelectorAll('.br-bar').forEach((b) => b.classList.remove('meet'));
     slotEls.forEach((s) => { s.className = 'br-slot empty'; s.querySelector('b').textContent = ''; delete s.dataset.seed; });
     const order = shuffle([1, 2, 3, 4, 5, 6, 7, 8]);
+    const pays = tables();
+    const ret = returnFor(stake, order, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < SLOTS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 150);
       if (dead) return;
@@ -96,10 +101,7 @@ export function mountBracket(root, ctx, { pays: calmPays, wild: wildPays, title,
     if (dead) return;
     const a = order.indexOf(1), b = order.indexOf(2);
     const round = meetRound(a, b);
-    const pays = tables();
-    const ret = returnFor(stake, order, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     // light the one bar that joins the two strongest seeds: it is the round-th row, over the slots they share
     const bars = [...rounds.querySelectorAll(`.br-bar[data-round="${round}"]`)];
     const span = round === 1 ? 2 : round === 2 ? 4 : 8;
@@ -155,5 +157,5 @@ export function mountBracket(root, ctx, { pays: calmPays, wild: wildPays, title,
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

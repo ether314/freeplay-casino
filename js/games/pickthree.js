@@ -7,6 +7,7 @@ import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, matches, returnFor } from './pickthree-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const NUMS = Array.from({ length: 10 }, (_, i) => i + 1);
@@ -28,6 +29,7 @@ export function mountPickThree(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let picks = [];
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => draw());
 
   const numBtns = NUMS.map((n) => h('button', { class: 'ck-num', 'aria-label': `Number ${n}`, 'aria-pressed': 'false', text: String(n), onclick: () => toggle(n) }));
@@ -81,15 +83,19 @@ export function mountPickThree(root, ctx, { pay, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Drawing…';
     const drawn = shuffle(NUMS.slice()).slice(0, 3);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const k = matches(mine, drawn);
+    const ret = returnFor(stake, k, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < 3; i++) {
       if (!reducedMotion()) await sleep(DRAW_MS);
       drawnEls[i].textContent = String(drawn[i]);
       sfx('tick');
     }
-    const k = matches(mine, drawn);
-    const ret = returnFor(stake, k, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (k === 0 || k === 1) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -127,6 +133,7 @@ export function mountPickThree(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { LANTERNS, ROWS, BANDS, COUNTS, PAYS, WILD_PAYS, longestDark, bandOf, returnFor } from './lanternrow-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -29,6 +30,7 @@ export function mountLanterns(root, ctx, { pays: calmPays, wild: wildPays, title
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const tiles = Array.from({ length: LANTERNS }, (_, i) => h('div', { class: 'lnt-lamp empty', 'data-i': String(i), 'aria-hidden': 'true', text: '' }));
@@ -90,6 +92,9 @@ export function mountLanterns(root, ctx, { pays: calmPays, wild: wildPays, title
     counter.textContent = 'Longest dark gap: –';
     clearLamps();
     const row = Array.from({ length: LANTERNS }, () => randInt(2));
+    const pays = tables();
+    const ret = returnFor(stake, row, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < LANTERNS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 25 : 90);
       if (dead) return;
@@ -108,10 +113,7 @@ export function mountLanterns(root, ctx, { pays: calmPays, wild: wildPays, title
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, row, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.row = row.join('');
     board.dataset.start = String(start);
@@ -169,5 +171,5 @@ export function mountLanterns(root, ctx, { pays: calmPays, wild: wildPays, title
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

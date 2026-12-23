@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PLACES, PAYS, BANDS, classOf, bandOf, returnFor } from './hotcold-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -24,6 +25,8 @@ export function mountDig(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | dig | wait
   let round = null; // { stake, hidden }
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const cells = Array.from({ length: PLACES }, (_, i) => h('button', { class: 'hcl-cell k' + classOf(i), 'data-cell': String(i), 'aria-label': `Number ${i + 1}, an exact pick pays ${fmtX(pays[classOf(i)][0])}`, disabled: true, onclick: () => pick(i) }, h('b', { text: String(i + 1) }), h('small', { text: fmtX(pays[classOf(i)][0]) })));
@@ -62,6 +65,7 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     ['hidden', 'picked', 'rank'].forEach((k) => delete board.dataset[k]);
     resetCells();
     round = { stake: bet, hidden: randInt(PLACES) };
+    owe(round.stake); // nothing is shown until a number is picked: leaving gives the stake back
     board.dataset.hidden = String(round.hidden);
     phase = 'pick';
     message.className = 'dice-message';
@@ -76,6 +80,8 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     paint();
     const { stake, hidden } = round;
     const d = bandOf(i, hidden);
+    const ret = returnFor(stake, hidden, i, pays);
+    owe(ret); // picked: leaving now pays the pick
     cells[i].classList.add('picked');
     sfx('click');
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 450);
@@ -87,9 +93,7 @@ export function mountDig(root, ctx, { pays, title, pct }) {
       c.querySelector('b').textContent = String(k + 1);
       c.querySelector('small').textContent = k === hidden ? 'hidden' : ['', 'hot', 'warm', 'cold'][dd];
     });
-    const ret = returnFor(stake, hidden, i, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.picked = String(i);
     board.dataset.rank = String(d);
@@ -149,8 +153,9 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the pick) returns the stake: nothing was decided
-      if (round) { store.payout(round.stake); store.finishRound(); round = null; }
+      // the stake back before the choice, the drawn pay once it is made
+      owed.close();
+      round = null;
     },
   };
 }

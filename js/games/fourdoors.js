@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { CASES, PAYS, CHOICES, prizeOf, openedFor, playOut, returnFor } from './fourdoors-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -23,6 +24,8 @@ export function mountFour(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | pick | choose
   let round = null; // { stake, n, pick, opened }
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const doors = [0, 1, 2, 3].map((i) => h('button', { class: 'fdr-door', 'data-door': String(i), 'aria-label': `Door ${i + 1}`, disabled: true, onclick: () => pickDoor(i) }, h('b', { text: String(i + 1) }), h('small', { text: 'closed' })));
@@ -67,6 +70,7 @@ export function mountFour(root, ctx, { pays, title, pct }) {
     ['case', 'pick', 'opened', 'choice', 'prize', 'final', 'win'].forEach((k) => delete board.dataset[k]);
     resetDoors();
     round = { stake: bet, n: randInt(CASES), pick: -1, opened: [] };
+    owe(round.stake); // leaving before Stay or Switch gives the stake back (both are worth the same whatever opens)
     board.dataset.case = String(round.n);
     phase = 'pick';
     message.className = 'dice-message';
@@ -101,15 +105,15 @@ export function mountFour(root, ctx, { pays, title, pct }) {
     paint();
     const { stake, n, pick } = round;
     const r = playOut(n, pick, choice);
+    const ret = returnFor(stake, n, pick, choice, pays);
+    owe(ret); // chosen: leaving now pays what the door holds
     board.dataset.choice = String(choice);
     reveal(r.finalDoor, choice === 1 ? 'you switched' : 'you stayed', 'final');
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 500);
     if (dead) return;
     const prize = prizeOf(n);
     doors.forEach((d, i) => { if (i === prize) { d.classList.add('prize'); d.querySelector('small').textContent = 'prize'; } });
-    const ret = returnFor(stake, n, pick, choice, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.prize = String(prize);
     board.dataset.final = String(r.finalDoor);
@@ -169,8 +173,9 @@ export function mountFour(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the reveal) returns the stake: nothing was decided, and no information carries into a new round
-      if (round) { store.payout(round.stake); store.finishRound(); round = null; }
+      // the stake back before the choice, the drawn pay once it is made
+      owed.close();
+      round = null;
     },
   };
 }

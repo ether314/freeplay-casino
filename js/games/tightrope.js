@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { EDGE, STEPS, LISTS, BANDS, COUNTS, PAYS, WILD_PAYS, flipsOf, walk, bandOf, returnFor } from './tightrope-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
@@ -26,6 +27,7 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const cells = Array.from({ length: 2 * EDGE + 1 }, (_, i) => h('div', { class: 'trp-cell' + (Math.abs(i - EDGE) === EDGE ? ' edge' : '') + (i === EDGE ? ' mid' : ''), 'data-pos': String(i - EDGE), 'aria-hidden': 'true' }, h('small', { text: i - EDGE > 0 ? `+${i - EDGE}` : String(i - EDGE) }), h('b', { text: '' })));
@@ -87,6 +89,9 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const id = Array.from({ length: STEPS }, () => randInt(2)).reduce((acc, bit, i) => acc | (bit << i), 0);
     const w = walk(flipsOf(id));
     const flips = flipsOf(id);
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const taken = w.path.length - 1;
     for (let i = 1; i <= taken; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 260);
@@ -98,10 +103,7 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.flips = flips.slice(0, taken).map((f) => (f ? 'R' : 'L')).join('');
     board.dataset.path = w.path.join(',');
@@ -161,5 +163,5 @@ export function mountRope(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

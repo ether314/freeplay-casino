@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { TILES, STARS, RETURN, starsIn, returnFor } from './starpair-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 // Tiles are sized inline, because the tile styles in css/ belong to the other lanes.
@@ -31,6 +32,9 @@ export function mountStarPair(root, ctx, { table, title, subtitle, note }) {
   let busy = false;
   let stars = null; // a Set of tile indexes holding stars, while a round is open
   let picks = [];
+  let dead = false;
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => deal());
 
   const tiles = Array.from({ length: TILES }, (_, i) => h('button', { class: 'sp-tile', style: HIDDEN, 'aria-label': `Tile ${i + 1}`, onclick: () => pick(i) }, '?'));
@@ -73,6 +77,7 @@ export function mountStarPair(root, ctx, { table, title, subtitle, note }) {
     if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     stars = layStars();
     picks = [];
+    owe(bet); // no tile is turned yet: leaving gives the stake back
     tiles.forEach((t, i) => {
       t.replaceChildren();
       t.textContent = '?';
@@ -92,19 +97,23 @@ export function mountStarPair(root, ctx, { table, title, subtitle, note }) {
     tiles[i].textContent = star ? '★' : '·';
     sfx('flip');
     if (picks.length < 2) {
+      // one tile is seen: leaving now turns the first other tile too, as the player could (a refund would dodge a first miss)
+      const other = tiles.findIndex((_, k) => !picks.includes(k));
+      owe(returnFor(bet, starsIn([...stars], [...picks, other]), table));
       busy = false;
       message.textContent = 'Pick one more tile.';
       paint();
       return;
     }
     // Two picks made: settle the round.
-    if (!reducedMotion()) await sleep(250);
     const count = starsIn([...stars], picks);
     const ret = returnFor(bet, count, table);
+    owe(ret);
+    if (!reducedMotion()) await sleep(250);
+    if (dead) return;
     stars = null;
     const stake = bet;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (count === 0) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -140,7 +149,9 @@ export function mountStarPair(root, ctx, { table, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       offSpace();
+      owed.close();
     },
   };
 }

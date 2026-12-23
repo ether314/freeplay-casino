@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { UP_EDGE, DOWN_EDGE, PICKS, MULTIPLES, walk, returnFor } from './edgewalk-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const STEP_MS = 260;
@@ -32,6 +33,7 @@ export function mountEdgeWalk(root, ctx, { multiples, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = null;
   const offSpace = onSpace(() => walkNow());
 
@@ -103,6 +105,12 @@ export function mountEdgeWalk(root, ctx, { multiples, title, subtitle, note }) {
     // The whole walk is decided now and shown one flip at a time.
     const { steps, end } = walk(randInt);
     let pos = 0;
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const ret = returnFor(stake, chosen, end, multiples);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (const step of steps) {
       pos += step;
       if (!reducedMotion()) sfx('tick');
@@ -111,10 +119,8 @@ export function mountEdgeWalk(root, ctx, { multiples, title, subtitle, note }) {
       await sleep(reducedMotion() ? 60 : STEP_MS);
     }
 
-    const ret = returnFor(stake, chosen, end, multiples);
     const won = ret > 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const edge = end === UP_EDGE ? `+${UP_EDGE}` : `${DOWN_EDGE}`;
     const label0 = `Reached ${edge} after ${steps.length} flips`;
     if (!won) {
@@ -150,6 +156,7 @@ export function mountEdgeWalk(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

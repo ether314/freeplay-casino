@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { HORSES, MULTIPLE, returnFor } from './horses-math.js';
+import { owedRound } from './owed.js';
 
 const COLOURS = ['#ff5d6c', '#ffd24a', '#22d283', '#7be8ff', '#b07aff', '#ff9ac8'];
 const CHIPS = [100, 500, 1000, 5000];
@@ -28,6 +29,7 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
   let bet = 500;
   let pick = 0;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => race());
 
   const lanes = COLOURS.map((c, i) => {
@@ -90,13 +92,17 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
       l.horse.style.transition = reducedMotion() ? 'none' : `left ${RACE_MS}ms cubic-bezier(.25,.6,.3,1)`;
       requestAnimationFrame(() => (l.horse.style.left = `calc(4px + ${dist} * (100% - 38px))`));
     });
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = winner === pick;
+    const ret = won ? returnFor(stake, multiple) : 0;
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) await sleep(RACE_MS + 150);
     else await sleep(50);
 
-    const won = winner === pick;
-    const ret = won ? returnFor(stake, multiple) : 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     resultGlow(root, ret, stake);
     lanes.forEach((l, i) => l.lane.classList.toggle('winner', i === winner));
     if (!won) {
@@ -140,6 +146,7 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

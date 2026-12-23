@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { RUNGS, P_HOLD, multiplierAt, returnFor, TARGET, BOOST_TARGET } from './ladder-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const RUNG_MS = 420;
@@ -20,6 +21,8 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
   let bet = 500;
   let busy = false;
   let climbing = null; // { stake, rungs } while a climb is live
+  let dead = false;
+  const owed = owedRound(); // what a live climb still owes (js/games/owed.js)
   const offSpace = onSpace(() => (climbing ? cashOut() : start()));
 
   const rungEls = Array.from({ length: rungs }, (_, i) => h('div', { class: 'ck-num lad-rung', style: 'width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 14px', 'aria-label': `Rung ${i + 1}` }, h('span', { text: `Rung ${i + 1}` }), h('strong', { text: `${multLabel(i + 1)}×` })));
@@ -61,12 +64,25 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
     paintRungs();
   }
 
+  // Owed while a climb is on: the stake before the first rung, then the cash-out of the rungs held (nothing once a rung gives way).
+  // Paying ends the climb, so a page brought back from the browser's cache cannot climb a paid one on.
+  function owe(ret) {
+    owed.set(() => {
+      climbing = null;
+      busy = false;
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+      paint();
+    });
+  }
+
   function start() {
     if (busy || climbing) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     climbing = { stake: bet, rungs: 0 };
+    owe(bet);
     message.className = 'dice-message';
     message.textContent = 'Climb a rung, or cash out now.';
     sfx('chip');
@@ -77,8 +93,11 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
     if (busy || !climbing) return;
     busy = true;
     paint();
-    if (!reducedMotion()) await sleep(RUNG_MS / 2);
+    const run = climbing;
     const held = randInt(1000) < HOLD_PER_1000; // the chance to hold a rung is p
+    owe(held ? returnFor(run.stake, run.rungs + 1, target, p) : 0); // drawn: leaving mid-rung pays it
+    if (!reducedMotion()) await sleep(RUNG_MS / 2);
+    if (dead || climbing !== run) return; // left, and paid, while the rung was tried
     if (!held) return lose();
     climbing.rungs++;
     sfx('tick');
@@ -89,11 +108,11 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
   }
 
   function lose() {
-    const stake = climbing.stake;
-    store.finishRound();
+    const { stake, rungs: reached } = climbing;
+    owed.pay(); // nothing comes back: this only counts the round
     sfx('lose');
     message.className = 'dice-message lose';
-    message.textContent = `The ladder gave way on rung ${climbing.rungs + 1}. Not this time.`;
+    message.textContent = `The ladder gave way on rung ${reached + 1}. Not this time.`;
     climbing = null;
     busy = false;
     setBet(Math.min(stake, Math.floor(store.getState().balance / 100) * 100));
@@ -108,8 +127,7 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
   function settle(k, top) {
     const stake = climbing.stake;
     const ret = returnFor(stake, k, target, p);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay(); // the cash-out owed since rung k held
     climbing = null;
     busy = false;
     if (isQuietWin(ret, stake)) {
@@ -143,7 +161,9 @@ export function mountLadder(root, ctx, { target, title, subtitle, note, p = P_HO
   );
   return {
     unmount() {
+      dead = true;
       offSpace();
+      owed.close(); // a live climb is cashed out (no rung yet: the stake comes back)
     },
   };
 }

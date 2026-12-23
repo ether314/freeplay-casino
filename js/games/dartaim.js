@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { WEDGES, AIMS, RINGS, COUNTS, PAYS, ringOf, returnFor } from './dartaim-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -32,6 +33,8 @@ export function mountDarts(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | pick | wait
   let round = null; // { stake, n }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const board = h('div', { class: 'dta-board', role: 'group', 'aria-label': 'A dartboard with three rings and twelve wedges, and three aims' });
@@ -86,6 +89,7 @@ export function mountDarts(root, ctx, { pays, title, pct }) {
     ['outcome', 'aim', 'ring', 'wedge', 'win'].forEach((k) => delete board.dataset[k]);
     reset();
     round = { stake: bet, n: randInt(WEDGES) };
+    owe(bet); // nothing is shown yet: leaving gives the stake back
     board.dataset.outcome = String(round.n);
     phase = 'pick';
     message.className = 'dice-message';
@@ -102,6 +106,8 @@ export function mountDarts(root, ctx, { pays, title, pct }) {
     const ring = ringOf(a, n);
     aimBtns[a].classList.add('picked');
     board.dataset.aim = String(a);
+    const ret = returnFor(stake, a, n, pays);
+    owe(ret);
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 450);
     if (dead) return;
     const mid = (R[ring][0] + R[ring][1]) / 2;
@@ -118,9 +124,7 @@ export function mountDarts(root, ctx, { pays, title, pct }) {
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 400);
     if (dead) return;
     const pay = pays[a][ring];
-    const ret = returnFor(stake, a, n, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.ring = String(ring);
     board.dataset.wedge = String(n);
@@ -180,8 +184,8 @@ export function mountDarts(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the aim) returns the stake: nothing was decided
-      if (round && phase === 'pick') { store.payout(round.stake); store.finishRound(); }
+      // leaving mid-round: the stake back before the aim, the dart's pay once it is thrown
+      owed.close();
       round = null;
     },
   };

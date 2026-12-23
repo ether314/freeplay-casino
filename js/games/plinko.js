@@ -13,6 +13,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { ROW_CHOICES, RISKS, multsFor, bucketFor, pathOf, multText } from './plinko-math.js';
+import { owedRound } from './owed.js';
 
 // the rendered peg and ball (art lane, from tools/assets/game-pieces.py); the board draws plain dots until they load
 const piece = (name) => Object.assign(new Image(), { src: `assets/pieces/${name}.webp` });
@@ -51,6 +52,8 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
   let lastLand = 0;
   let lastDrop = 0;
   const balls = [];
+  const owed = owedRound(); // the balls still falling (js/games/owed.js)
+  const payFalling = () => { for (const b of balls.splice(0)) land(b, false); };
   const halos = [];
   const G = { w: 0, h: 0, g: 0, gy: 0, pr: 0, br: 0, cx: 0, y0: 0, dpr: 1 }; // the board's measures, in CSS px
 
@@ -124,8 +127,12 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
     // On a phone held sideways (css/plinko.css sets --plk-wide there) the board is as wide as it can be and its rows move closer together to fit the
     // screen's height: with one pitch for both directions the board was 270 px wide, a bucket 16 px and its label 7 px. `sq` is the rows' pitch over
     // the columns', 1 everywhere else.
-    const wide = getComputedStyle(boardBox).getPropertyValue('--plk-wide').trim() === '1';
-    const sq = wide ? Math.min(1, Math.max(0.55, (window.innerHeight - 110) / (w * 0.94))) : 1;
+    const style = getComputedStyle(boardBox);
+    const wide = style.getPropertyValue('--plk-wide').trim() === '1';
+    // A small phone held upright (css/plinko.css sets --plk-max-h there) keeps the board's full width, so the buckets stay wide enough for their
+    // labels, and moves the rows closer until the board is that tall. At 140 px wide a 16-row bucket was 4.6 px and "10.4" spilled over three of them.
+    const maxH = parseFloat(style.getPropertyValue('--plk-max-h')) || 0;
+    const sq = wide ? Math.min(1, Math.max(0.55, (window.innerHeight - 110) / (w * 0.94))) : maxH ? Math.min(1, Math.max(0.45, maxH / (w * 0.94))) : 1;
     const hgt = Math.round(w * 0.94 * sq);
     const g = Math.min(w / (rows + 2.2), hgt / sq / (rows + 1.15));
     const gy = g * sq;
@@ -234,6 +241,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
       }
       if (e >= rows + 1) {
         balls.splice(k, 1);
+        if (!balls.length) owed.clear();
         land(b, true);
       }
     }
@@ -262,6 +270,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
     b.lean = (Math.random() - 0.5) * 0.3; // a little off the peg's middle, so two balls on one path do not hide each other
     b.lift = Array.from({ length: 5 }, () => 0.26 + Math.random() * 0.16);
     balls.push(b);
+    owed.set(payFalling); // leaving, or closing the tab, pays every ball in the air
     if (balls.length === 1) { message.className = 'dice-message plk-msg'; message.textContent = 'Dropping…'; }
     paint();
     run();
@@ -271,7 +280,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
   function land(b, show) {
     const ret = Math.round(b.stake * b.mult); // whole cents by design (whole-token stakes, one-decimal multipliers); round removes float noise
     if (ret > 0) store.payout(ret);
-    store.finishRound();
+    store.finishRound({ stake: b.stake }); // other balls are still falling: this round is this ball's stake alone
     if (!show) return;
     const el = bucketRow.children[b.bucket];
     if (el) {
@@ -329,7 +338,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
       if (frame) cancelAnimationFrame(frame);
       watch?.disconnect();
       offSpace();
-      for (const b of balls.splice(0)) land(b, false); // a ball still falling is paid now
+      owed.close(); // a ball still falling is paid now
     },
   };
 }

@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { COINS, PAY, patternOf, patternName, returnFor } from './coinpattern-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FLIP_MS = 420;
@@ -31,6 +32,7 @@ export function mountCoinPattern(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = -1; // -1 = no pattern chosen yet
   const offSpace = onSpace(() => flip());
 
@@ -89,6 +91,14 @@ export function mountCoinPattern(root, ctx, { pay, title, subtitle, note }) {
       c.textContent = '?';
     });
     const flips = Array.from({ length: COINS }, () => randInt(2) === 1); // true = tails
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const got = patternOf(flips);
+    const won = got === chosen;
+    const ret = returnFor(stake, won, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < COINS; i++) {
       if (!reducedMotion()) {
         for (let t = 0; t < 3; t++) {
@@ -101,11 +111,7 @@ export function mountCoinPattern(root, ctx, { pay, title, subtitle, note }) {
       coins[i].textContent = flips[i] ? 'T' : 'H';
       sfx('flip');
     }
-    const got = patternOf(flips);
-    const won = got === chosen;
-    const ret = returnFor(stake, won, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = flips.map((x) => (x ? 'T' : 'H')).join(' · ');
     if (!won) {
       sfx('lose');
@@ -143,6 +149,7 @@ export function mountCoinPattern(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

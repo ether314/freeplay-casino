@@ -41,17 +41,20 @@ const fresh = () => ({
   quickAllowed: true, // master switch for Turbo and Auto spins; switching it back ON only applies tomorrow
   nextQuickAllowed: null,
   turbo: false,
-  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0, gems: 0, pairs: 0, taps: 0, cracks: 0, crowns: 0, slabs: 0, perfects: 0, guesses: 0, echoRounds: 0, memoryGames: 0, catchGames: 0, reactionGames: 0, lockpickGames: 0 },
+  // won: every token paid back, stakes included. wins: rounds that paid more than they took. biggestWin: the most one won.
+  stats: { wagered: 0, won: 0, wins: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0, gems: 0, pairs: 0, taps: 0, cracks: 0, crowns: 0, slabs: 0, perfects: 0, guesses: 0, echoRounds: 0, memoryGames: 0, catchGames: 0, reactionGames: 0, lockpickGames: 0 },
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
-  arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} }, // best score, play count, the last five scores, lifetime mini-game XP, and the day each game was last played
+  arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {}, bestOn: {} }, // best score, play count, the last five scores, lifetime mini-game XP, the day each game was last played and the day its best was set
   arcadeSort: null, // the Arcade table's sort: { key: 'best' | 'plays', dir: 'asc' | 'desc' }, or null for the list order
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
   chestDay: null, // the day the daily chest was opened
   lastGame: null, // the mini-game played most recently, for the lobby's Continue link
   pickDay: null, // the day today's arcade pick bonus was claimed
+  chestCounted: null, // the day a progress reset took chestDay away: that day's chest is already in the counts
+  pickCounted: null, // the same for pickDay
   week: freshWeek(), // this calendar week's counters for the weekly challenges, and the ids already claimed
   games: {}, // lifetime tallies per game id: { rounds, wagered, won, biggest }. Lifetime stats, so reset progress keeps them.
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
@@ -62,7 +65,7 @@ function rollover(s) {
   if (s.day !== today()) {
     s.day = today();
     s.roundsToday = 0;
-    s.stats.days = (s.stats.days || 0) + 1; // days on the floor: each new local day the floor is opened
+    s.stats.days = Math.max(1, s.stats.days || 0) + 1; // days on the floor: each new local day, the first one included
     if (s.nextQuickAllowed != null) {
       s.quickAllowed = s.nextQuickAllowed;
       s.nextQuickAllowed = null;
@@ -96,13 +99,17 @@ function sanitize(raw, base) {
   out.chestDay = raw.chestDay == null ? null : day(raw.chestDay, null);
   out.lastGame = typeof raw.lastGame === 'string' && raw.lastGame.length < 40 ? raw.lastGame : null;
   out.pickDay = raw.pickDay == null ? null : day(raw.pickDay, null);
+  out.chestCounted = raw.chestCounted == null ? null : day(raw.chestCounted, null);
+  out.pickCounted = raw.pickCounted == null ? null : day(raw.pickCounted, null);
   out.stats = { ...base.stats };
   if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
-  out.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} };
+  out.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {}, bestOn: {} };
   if (isObj(raw.arcade)) out.arcade.xp = Math.floor(num(raw.arcade.xp, 0, 0, 1e9));
   if (isObj(raw.arcade)) {
     out.arcade.plays = Math.floor(num(raw.arcade.plays, 0, 0));
-    if (isObj(raw.arcade.lastPlayed)) for (const [id, v] of Object.entries(raw.arcade.lastPlayed)) if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && id.length < 40) out.arcade.lastPlayed[id] = v;
+    for (const key of ['lastPlayed', 'bestOn']) {
+      if (isObj(raw.arcade[key])) for (const [id, v] of Object.entries(raw.arcade[key])) if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && id.length < 40) out.arcade[key][id] = v;
+    }
     if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0);
     if (isObj(raw.arcade.counts)) for (const [id, v] of Object.entries(raw.arcade.counts)) out.arcade.counts[id] = Math.floor(num(v, 0, 0));
     if (isObj(raw.arcade.recent)) for (const [id, list] of Object.entries(raw.arcade.recent)) {
@@ -113,7 +120,8 @@ function sanitize(raw, base) {
   out.settings = { ...base.settings };
   if (isObj(raw.settings)) for (const k of Object.keys(base.settings)) out.settings[k] = flag(raw.settings[k], base.settings[k]);
   out.achievements = {};
-  if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) out.achievements[id] = num(t, 0, 0);
+  // An unlock time of 0 or less (or junk) is no unlock: kept, it would read as locked and pay its XP again.
+  if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) if (num(t, 0, 0) > 0) out.achievements[id] = t;
   // Only well-formed ledger entries; the newest HISTORY_MAX are kept, however many were saved.
   const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
   out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
@@ -128,38 +136,86 @@ function sanitize(raw, base) {
   return out;
 }
 
+// Every tab of this browser shares one save. `seen` is the text this tab last read or wrote: when the stored text differs,
+// another tab has saved since, and this tab takes that copy (sync) before it writes anything.
+let seen = null;
+
 function load() {
   const base = fresh();
+  // A new floor has been opened on one day already, today. (fresh() itself says 0, the default for a save without the count.)
+  const started = () => {
+    base.stats.days = 1;
+    return base;
+  };
   let raw;
   try {
     raw = localStorage.getItem(KEY);
-    if (!raw) return rollover(base);
+    seen = raw;
+    if (!raw) return rollover(started());
     const parsed = JSON.parse(raw);
     // A save that is not an object (a number, a string, null) is treated as no save.
-    return rollover(isObj(parsed) ? sanitize(parsed, base) : base);
+    if (!isObj(parsed)) return rollover(started());
+    const saved = sanitize(parsed, base);
+    // A saved floor has been open on one day at least: a save from before the count began on the first day says 0.
+    saved.stats.days = Math.max(1, saved.stats.days);
+    return rollover(saved);
   } catch {
     // Truncated or unreadable JSON: start fresh, as before. Storage being blocked lands here too.
-    return base;
+    return started();
   }
 }
 
 let state = load();
 let currentGame = null; // which game or mini-game is open, so chip history can say where a bet was placed
 const listeners = new Set();
-const session = { wagered: 0, won: 0, rounds: 0, seconds: 0, lastRealityAt: 0, fast: 0, auto: 0 };
+const session = { wagered: 0, won: 0, rounds: 0, seconds: 0, lastRealityAt: 0, fast: 0, auto: 0, minis: 0 };
 // The XP at the start of this visit, so the lobby can say what this visit has added. A reload starts it again.
 let sessionStartXp = state.xp;
 let unsavedSeconds = 0;
+// The round in play: what placeBet has taken and payout has given back since the last round closed. It is not saved.
+// `left` is set on leaving the screen: a round that was never closed is dropped by the next bet.
+let pot = { stake: 0, back: 0, left: false };
+let drawnDay = today(); // the day the screens were last drawn for (tickSecond redraws them when it changes)
+
+// A page that settled a round on its way out can be shown again from the browser's back/forward cache with that round still on screen.
+// It is about to reload (js/games/owed.js); until then it must not move or save any tokens, so those writes are refused.
+let frozen = false;
+export function freeze() {
+  frozen = true;
+}
 
 function save() {
+  if (frozen) return;
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    const text = JSON.stringify(state);
+    localStorage.setItem(KEY, text);
+    seen = text;
   } catch {
     /* private mode etc.: keep playing in memory */
   }
 }
-function emit() {
-  listeners.forEach((fn) => fn(state));
+// The save as the screens show it, in one key order: all but the time played, which another tab saves every 15 seconds.
+const shown = (s) => JSON.stringify(s, (k, v) => (k === 'seconds' ? 0 : isObj(v) ? Object.fromEntries(Object.entries(v).sort()) : v));
+/** Another tab saved since this one last did: take its copy. Returns true when it did. A stored text that is not a save is
+ *  left alone. With `redraw` the listeners are told, unless only the time played moved on: a screen that rebuilt itself
+ *  for that would drop keyboard focus every 15 seconds. */
+function sync(redraw = false) {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw || raw === seen || !isObj(JSON.parse(raw))) return false;
+  } catch {
+    return false;
+  }
+  const xp = state.xp;
+  const before = redraw ? shown(state) : '';
+  state = load();
+  sessionStartXp = Math.max(0, sessionStartXp + state.xp - xp); // XP made in another tab is not this visit's
+  if (redraw && shown(state) !== before) emit(true);
+  return true;
+}
+/** `remote` is true when the change came from another tab: a listener may redraw then, and must not write. */
+function emit(remote = false) {
+  listeners.forEach((fn) => fn(state, remote));
 }
 function log(k, a) {
   state.history.push({ t: Date.now(), k, g: currentGame, a, b: state.balance });
@@ -170,6 +226,7 @@ export const getState = () => rollover(state);
 export const getSession = () => ({ ...session, net: session.won - session.wagered });
 /** XP added since this page loaded (never negative: a reset starts the count again). */
 export const sessionXp = () => Math.max(0, state.xp - sessionStartXp);
+/** Calls fn(state, remote) on every change; `remote` marks a change made in another tab (see emit). */
 export function subscribe(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
@@ -184,6 +241,7 @@ function tally() {
 
 export function setCurrentGame(id) {
   currentGame = id || null;
+  pot.left = true;
 }
 
 export const canClaimDaily = () => rollover(state).claimedDay !== today();
@@ -227,7 +285,9 @@ export function lockReason() {
 
 /** Take a stake out of the balance. Returns false if it is not allowed. */
 export function placeBet(amount) {
-  if (lockReason() || amount < MIN_BET || amount > state.balance) return false;
+  if (frozen || lockReason() || amount < MIN_BET || amount > state.balance) return false;
+  if (pot.left) pot = { stake: 0, back: 0, left: false };
+  pot.stake += amount;
   state.balance -= amount;
   state.stats.wagered += amount;
   session.wagered += amount;
@@ -241,27 +301,41 @@ export function placeBet(amount) {
   return true;
 }
 
+/** Tokens paid back: a win, a push or part of a stake. Whether the round was won is settled by finishRound. */
 export function payout(amount) {
-  if (amount <= 0) return;
+  if (frozen || amount <= 0) return;
+  pot.back += amount;
   state.balance += amount;
   state.stats.won += amount;
-  state.stats.biggestWin = Math.max(state.stats.biggestWin, amount);
   rollover(state);
-  state.week.payouts += 1;
   session.won += amount;
   const g = tally();
-  if (g) {
-    g.won += amount;
-    g.biggest = Math.max(g.biggest, amount);
-  }
+  if (g) g.won += amount;
   log('win', amount);
   save();
   emit();
 }
 
-/** kind = { fast, auto }: lets "Your numbers" show how much of your play was on Turbo or Auto spins. */
+/** A round is won only when it paid back more than it took, so a push counts for nothing here: not for Winner or Big hit,
+ *  the biggest win, or the weekly payout challenges. `stake` is the closing round's own, when more than one is open. */
+function settle(stake = pot.stake) {
+  const profit = Math.round(pot.back - stake); // whole cents: a float's last digit must not turn a push into a win
+  pot.stake = Math.max(0, pot.stake - stake);
+  pot.back = 0;
+  if (profit <= 0) return;
+  state.stats.wins += 1;
+  state.stats.biggestWin = Math.max(state.stats.biggestWin, profit);
+  state.week.payouts += 1;
+  const g = tally();
+  if (g) g.biggest = Math.max(g.biggest, profit);
+}
+
+/** kind = { fast, auto }: lets "Your numbers" show how much of your play was on Turbo or Auto spins.
+ *  kind.stake: this round's stake, for a game with several rounds in flight at once (Plinko's balls). */
 export function finishRound(kind = {}) {
+  if (frozen) return;
   rollover(state);
+  settle(kind.stake);
   state.roundsToday += 1;
   state.stats.rounds += 1;
   state.xp += 1; // one XP per round
@@ -317,7 +391,17 @@ export function startBreak(minutes) {
   emit();
 }
 
+/** js/main.js calls this once a second while the page is visible. */
 export function tickSecond() {
+  sync(true); // a tab whose storage events were held back catches up here
+  // Midnight passed, or the computer slept through it, with this tab open: start the new day and redraw, so the claims open
+  // again. A tab nobody is looking at rolls over when it is next seen. (No midnight timer: it would drift through sleep.)
+  if (drawnDay !== today()) {
+    drawnDay = today();
+    rollover(state);
+    save();
+    emit();
+  }
   state.stats.seconds += 1;
   session.seconds += 1;
   if (++unsavedSeconds >= 15) {
@@ -358,7 +442,7 @@ export function claimDailyBonus() {
 }
 
 /** Records a finished mini-game: best score per game, play count and XP. Mini-games never touch the balance. */
-/** XP for the first time each mini-game is played. Once per game, ever; reset progress does not give it again. */
+/** XP for the first time each mini-game is played. A progress reset clears the play counts, so it is paid again after one. */
 export const FIRST_PLAY_XP = 15;
 
 // The pick bonus of the last play, handed once to the result overlay that follows it (see takePickXp).
@@ -388,12 +472,14 @@ export function recordArcade(gameId, score, xp) {
   const pickBonus = gameId === dailyPickId(today()) && rollover(state).pickDay !== today() ? PICK_XP : 0;
   if (pickBonus) {
     state.pickDay = today();
-    state.stats.picks = (state.stats.picks || 0) + 1; // lifetime: days the pick bonus was claimed
+    if (state.pickCounted !== today()) state.stats.picks = (state.stats.picks || 0) + 1; // lifetime: days the pick bonus was claimed
   }
   const bonus = first ? FIRST_PLAY_XP : 0;
   const newBest = score > prev;
   state.arcade.best[gameId] = Math.max(prev, score);
+  if (newBest && score > 0) state.arcade.bestOn = { ...(state.arcade.bestOn || {}), [gameId]: today() };
   state.arcade.plays += 1;
+  session.minis += 1;
   state.arcade.counts = { ...(state.arcade.counts || {}), [gameId]: ((state.arcade.counts || {})[gameId] || 0) + 1 };
   state.arcade.recent = { ...(state.arcade.recent || {}), [gameId]: [...((state.arcade.recent || {})[gameId] || []), score].slice(-5) };
   pendingPickXp = pickBonus;
@@ -431,8 +517,11 @@ export function resetProgress() {
   sessionStartXp = 0;
   state.xp = 0;
   state.history = [];
-  state.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: state.arcade.xp || 0, lastPlayed: {} }; // the lifetime XP total survives a reset
+  state.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: state.arcade.xp || 0, lastPlayed: {}, bestOn: {} }; // the lifetime XP total survives a reset
   state.lastGame = null;
+  // The pick and the chest open again after a reset, and pay their XP again, but their day is not counted twice.
+  state.pickCounted = state.pickDay || state.pickCounted;
+  state.chestCounted = state.chestDay || state.chestCounted;
   state.pickDay = null;
   state.dailyBonusDay = null;
   state.challengeDay = null;
@@ -449,9 +538,11 @@ export function openChest() {
   if (!canOpenChest()) return 0;
   const xp = CHEST_MIN_XP + Math.floor(Math.random() * (CHEST_MAX_XP - CHEST_MIN_XP + 1));
   state.chestDay = today();
-  state.stats.chests += 1;
-  state.week.chests = (state.week.chests || 0) + 1; // this week's chests
-  state.stats.chestXp = (state.stats.chestXp || 0) + xp;
+  if (state.chestCounted !== today()) {
+    state.stats.chests += 1;
+    state.week.chests = (state.week.chests || 0) + 1; // this week's chests
+    state.stats.chestXp = (state.stats.chestXp || 0) + xp; // counted with the chest, so "XP a chest" stays a true average
+  }
   state.xp += xp;
   save();
   emit();
@@ -511,6 +602,7 @@ export function exportProgress() {
     arcade: s.arcade,
     games: s.games,
     history: s.history,
+    pickDay: s.pickDay,
     dailyBonusDay: s.dailyBonusDay,
     challengeDay: s.challengeDay,
     chestDay: s.chestDay,
@@ -527,11 +619,19 @@ export function importProgress(raw) {
   }
   const clean = sanitize(raw, fresh()); // only the progress fields below are read from the file
   rollover(state);
+  const xpBefore = state.xp;
   state.xp = Math.max(state.xp, clean.xp);
+  sessionStartXp += state.xp - xpBefore; // XP brought in by a file was not earned this visit
+  state.arcade.xp = Math.max(state.arcade.xp || 0, clean.arcade.xp);
+  for (const [id, d] of Object.entries(clean.arcade.lastPlayed)) if (!(state.arcade.lastPlayed[id] >= d)) state.arcade.lastPlayed[id] = d;
   for (const [id, t] of Object.entries(clean.achievements)) {
     state.achievements[id] = state.achievements[id] ? Math.min(state.achievements[id], t) : t;
   }
-  for (const id of Object.keys(clean.arcade.best)) state.arcade.best[id] = Math.max(state.arcade.best[id] || 0, clean.arcade.best[id]);
+  for (const id of Object.keys(clean.arcade.best)) {
+    // the day a best was set goes with the best that is kept
+    if (clean.arcade.best[id] > (state.arcade.best[id] || 0)) (state.arcade.bestOn ||= {})[id] = clean.arcade.bestOn[id];
+    state.arcade.best[id] = Math.max(state.arcade.best[id] || 0, clean.arcade.best[id]);
+  }
   for (const id of Object.keys(clean.arcade.recent)) if (!state.arcade.recent[id]) state.arcade.recent[id] = clean.arcade.recent[id];
   for (const id of Object.keys(clean.arcade.counts)) state.arcade.counts[id] = Math.max(state.arcade.counts[id] || 0, clean.arcade.counts[id]);
   state.arcade.plays = Math.max(state.arcade.plays, clean.arcade.plays);
@@ -543,6 +643,7 @@ export function importProgress(raw) {
   state.dailyBonusDay = [state.dailyBonusDay, clean.dailyBonusDay].filter(Boolean).sort().pop() || null;
   state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
   state.chestDay = [state.chestDay, clean.chestDay].filter(Boolean).sort().pop() || null;
+  state.pickDay = [state.pickDay, clean.pickDay].filter(Boolean).sort().pop() || null;
   for (const k of Object.keys(state.stats)) state.stats[k] = Math.max(state.stats[k] || 0, (clean.stats && clean.stats[k]) || 0);
   if (clean.week.start && clean.week.start === state.week.start) {
     for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
@@ -563,4 +664,12 @@ export const getGameStats = () =>
     .map(([id, g]) => ({ id, rounds: g.rounds || 0, wagered: g.wagered || 0, won: g.won || 0, biggest: g.biggest || 0 }))
     .sort((a, b) => b.rounds - a.rounds || b.wagered - a.wagered);
 
-window.addEventListener('pagehide', save);
+window.addEventListener('pagehide', () => {
+  if (!sync()) save(); // a tab left open from before never writes over a newer save
+});
+window.addEventListener('storage', (e) => {
+  if (e.key === KEY) sync(true);
+});
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) sync(true); // back from the back/forward cache
+});

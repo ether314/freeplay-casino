@@ -7,14 +7,15 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { handName, shouldPlay, anteBonus, settlePlayed, payoutUnits } from './tcp-rules.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 const SUITS = ['♠', '♥', '♦', '♣'];
 const DEAL_MS = 460;
 
-function cardEl(id, hidden = false) {
-  if (hidden) return h('div', { class: 'tcp-card back', 'aria-label': 'Dealer card, face down' }, h('span', { text: '♣♦' }));
+function cardEl(id, hidden = false, whose = 'Dealer') {
+  if (hidden) return h('div', { class: 'tcp-card back', 'aria-label': `${whose} card, face down` }, h('span', { text: '♣♦' }));
   const rank = (id % 13) + 2;
   const suit = SUITS[Math.floor(id / 13)];
   const red = suit === '♥' || suit === '♦';
@@ -40,6 +41,9 @@ export function mountThreeCard(root, ctx, { pay, title, subtitle, note }) {
   let phase = 'bet'; // bet | decide | done
   let busy = false;
   let hand = null; // { player: [ids], dealer: [ids] }
+  let dead = false;
+  const owed = owedRound();
+  const owe = (total) => owed.set(() => { if (total > 0) store.payout(total); store.finishRound(); });
   const offSpace = onSpace(() => primary());
 
   const dealerRow = slots('Dealer');
@@ -100,15 +104,22 @@ export function mountThreeCard(root, ctx, { pay, title, subtitle, note }) {
     const drawn = [];
     for (let i = 0; i < 6; i++) drawn.push(pool.splice(randInt(pool.length), 1)[0]);
     hand = { player: drawn.slice(0, 3), dealer: drawn.slice(3) };
+    owe(ante); // the cards are still face down: leaving now gives the ante back
 
     for (let i = 0; i < 3; i++) {
-      playerRow.cards.children[i].replaceWith(cardEl(hand.player[i]));
+      playerRow.cards.children[i].replaceWith(cardEl(0, true, 'Your'));
       sfx('card');
       await sleep(DEAL_MS);
+      if (dead) return;
       dealerRow.cards.children[i].replaceWith(cardEl(0, true));
       sfx('card');
       await sleep(DEAL_MS / 2);
+      if (dead) return;
     }
+    // your three cards turn over together; from here leaving folds the hand: the ante is lost, the bonus still pays
+    hand.player.forEach((id, i) => playerRow.cards.children[i].replaceWith(cardEl(id)));
+    sfx('flip');
+    owe(Math.round(anteBonus(hand.player) * ante));
     playerRow.name.textContent = handName(hand.player);
     const suggestion = shouldPlay(hand.player) ? 'play' : 'fold';
     hint.textContent = `Suggested: ${suggestion === 'play' ? 'play, Queen-6-4 or better' : 'fold, below Queen-6-4'}.`;
@@ -131,22 +142,24 @@ export function mountThreeCard(root, ctx, { pay, title, subtitle, note }) {
     phase = 'done';
     const bonus = anteBonus(hand.player);
     const net = played ? settlePlayed(hand.player, hand.dealer, pay) : -1;
+    const units = payoutUnits({ played, net, bonus });
+    const totalPayout = Math.round(units * ante);
+    owe(totalPayout);
 
     // reveal the dealer's cards in turn
     for (let i = 0; i < 3; i++) {
       dealerRow.cards.children[i].replaceWith(cardEl(hand.dealer[i]));
       sfx('card');
       await sleep(DEAL_MS / 2);
+      if (dead) return;
     }
     dealerRow.name.textContent = handName(hand.dealer);
     await sleep(200);
+    if (dead) return;
 
-    const units = payoutUnits({ played, net, bonus });
-    const totalPayout = Math.round(units * ante);
     const stakeSpent = played ? 2 * ante : ante;
     const won = totalPayout > stakeSpent;
-    if (totalPayout > 0) store.payout(totalPayout);
-    store.finishRound();
+    owed.pay();
 
     let text;
     if (!played) {
@@ -198,14 +211,10 @@ export function mountThreeCard(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       offSpace();
-      // Leaving mid-hand folds it: the ante is settled (the bonus still pays) rather than lost without a result.
-      if (phase === 'decide' && hand) {
-        const pay = Math.round(anteBonus(hand.player) * ante);
-        if (pay > 0) store.payout(pay);
-        store.finishRound();
-        phase = 'done';
-      }
+      // Leaving mid-hand settles it: the ante back while the cards are face down, a fold at the decision, the result after it.
+      owed.close();
     },
   };
 }

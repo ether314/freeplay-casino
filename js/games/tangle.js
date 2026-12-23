@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { TILES, ORDERS, MAX_INVERSIONS, PAYS, WILD_PAYS, inversionPairs, distance, returnFor } from './tangle-math.js';
 
@@ -29,6 +30,7 @@ export function mountTangle(root, ctx, { pays: calmPays, wild: wildPays, title, 
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const tiles = Array.from({ length: TILES }, () => h('div', { class: 'tg-tile empty', 'aria-hidden': 'true' }));
   const tags = h('div', { class: 'tg-tags', 'aria-hidden': 'true' });
@@ -80,6 +82,9 @@ export function mountTangle(root, ctx, { pays: calmPays, wild: wildPays, title, 
     tags.replaceChildren();
     tiles.forEach((t) => { t.className = 'tg-tile empty'; t.textContent = ''; delete t.dataset.v; });
     const order = shuffle([1, 2, 3, 4, 5]);
+    const pays = tables();
+    const ret = returnFor(stake, order, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < TILES; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 200);
       if (dead) return;
@@ -93,10 +98,7 @@ export function mountTangle(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const pairs = inversionPairs(order);
     const n = pairs.length;
     const d = distance(order);
-    const pays = tables();
-    const ret = returnFor(stake, order, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     // one tag per inverted pair, naming the two numbers that stand the wrong way round
     pairs.forEach(([i, j]) => tags.append(h('span', { class: 'tg-tag', text: `${order[i]}>${order[j]}` })));
     if (n === 0) tags.append(h('span', { class: 'tg-tag ok', text: 'in order' }));
@@ -151,5 +153,5 @@ export function mountTangle(root, ctx, { pays: calmPays, wild: wildPays, title, 
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

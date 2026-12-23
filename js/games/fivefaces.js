@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, inFive, returnFor } from './fivefaces-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -28,6 +29,7 @@ export function mountFiveFaces(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let picks = [1, 2, 3, 4, 5];
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
   const dieEl = h('div', { class: 'ck-die', text: FACES[0] });
@@ -81,6 +83,13 @@ export function mountFiveFaces(root, ctx, { pay, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Rolling…';
     const face = randInt(6) + 1;
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = inFive(mine, face);
+    const ret = returnFor(stake, won, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         dieEl.textContent = FACES[randInt(6)];
@@ -89,10 +98,7 @@ export function mountFiveFaces(root, ctx, { pay, title, subtitle, note }) {
       }
     }
     dieEl.textContent = FACES[face - 1];
-    const won = inFive(mine, face);
-    const ret = returnFor(stake, won, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -128,6 +134,7 @@ export function mountFiveFaces(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

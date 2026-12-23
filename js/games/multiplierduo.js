@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PRIZES, MULTS, WILD, multipleFor, returnFor } from './multiplierduo-math.js';
 
@@ -28,6 +29,7 @@ export function mountDuo(root, ctx, { prizes: calmPrizes, wild, title, pct }) {
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const prizeCard = h('div', { class: 'md-card prize', 'data-state': 'down' }, h('small', { text: 'PRIZE' }), h('b', { text: '?' }));
   const multCard = h('div', { class: 'md-card mult', 'data-state': 'down' }, h('small', { text: 'MULTIPLIER' }), h('b', { text: '?' }));
@@ -85,6 +87,8 @@ export function mountDuo(root, ctx, { prizes: calmPrizes, wild, title, pct }) {
     const { prizes, mults } = strips();
     const p = randInt(prizes.length);
     const m = randInt(mults.length);
+    const ret = returnFor(stake, p, m, prizes, mults);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     const gap = reducedMotion() ? 0 : store.turboOn() ? 220 : 520;
     await sleep(gap);
     if (dead) return;
@@ -98,10 +102,8 @@ export function mountDuo(root, ctx, { prizes: calmPrizes, wild, title, pct }) {
     sfx('card');
     await sleep(gap / 2);
     if (dead) return;
-    const ret = returnFor(stake, p, m, prizes, mults);
     const mult = multipleFor(p, m, prizes, mults);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const line = `${fmtX(prizes[p])} prize × ${fmtX(mults[m])} multiplier = ${fmtX(mult)}`;
     if (ret === 0) {
       sfx('lose');
@@ -161,5 +163,5 @@ export function mountDuo(root, ctx, { prizes: calmPrizes, wild, title, pct }) {
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

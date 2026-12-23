@@ -39,8 +39,8 @@ function paytable(pay = PAYTABLE, name = 'Vault Rush 3D', scale = 1) {
   });
 }
 
-/** Builds the Hold & Win board and plays the whole feature. Returns { total, grand }. */
-async function playBoard(grid, bet, swapIn, swapOut, scale = 1) {
+/** Builds the Hold & Win board and plays a drawn feature (cfg.drawBonus). Returns { total, grand }, or null if the player left. */
+async function playBoard({ start, result }, bet, swapIn, swapOut, scale = 1) {
   const cellEls = Array.from({ length: CELLS }, () => h('div', { class: 'hw-cell' }));
   const dots = [0, 1, 2].map(() => h('span', { class: 'dot' }));
   const hwTotal = h('span', { class: 'hw-total', text: fmt(0) });
@@ -74,13 +74,12 @@ async function playBoard(grid, bet, swapIn, swapOut, scale = 1) {
     el.replaceChildren(h('div', { class: 'hw-coin' }, coin.jackpot ? h('span', { class: 'jp', text: coin.jackpot }) : null, h('span', { class: 'amt', text: fmt(coin.mult * bet) })));
   };
 
-  const start = new Array(CELLS).fill(null);
-  for (const idx of coinCells(grid)) start[idx] = pickCoin(randInt, scale);
-  const result = runBonus(start, randInt, scale);
+  // false once the player has left: the show and its sounds stop (the feature is paid already, js/games/owed.js)
+  const wait = (ms) => sleep(ms).then(() => board.isConnected);
   let running = 0;
   setDots(START_RESPINS);
   swapIn(board);
-  await sleep(500);
+  if (!(await wait(500))) return null;
   start.forEach((c, i) => {
     if (c) {
       setCoin(i, c);
@@ -88,12 +87,12 @@ async function playBoard(grid, bet, swapIn, swapOut, scale = 1) {
     }
   });
   hwTotal.textContent = fmt(running);
-  await sleep(900);
+  if (!(await wait(900))) return null;
   for (const step of result.steps) {
     const empties = cellEls.filter((c) => !c.classList.contains('filled'));
     empties.forEach((c) => c.classList.add('spinning'));
     sfx('respin');
-    await sleep(700);
+    if (!(await wait(700))) return null;
     empties.forEach((c) => c.classList.remove('spinning'));
     for (const idx of step.landed) {
       setCoin(idx, result.cells[idx]);
@@ -101,7 +100,7 @@ async function playBoard(grid, bet, swapIn, swapOut, scale = 1) {
     }
     hwTotal.textContent = fmt(running);
     setDots(step.respins);
-    await sleep(step.landed.length ? 700 : 350);
+    if (!(await wait(step.landed.length ? 700 : 350))) return null;
   }
   if (result.grand) {
     running += GRAND * scale * bet;
@@ -109,9 +108,9 @@ async function playBoard(grid, bet, swapIn, swapOut, scale = 1) {
     jackpotEls.GRAND.classList.add('hit');
     coinShower(180);
     winBanner('GRAND JACKPOT', GRAND * scale * bet);
-    await sleep(1800);
+    if (!(await wait(1800))) return null;
   }
-  await sleep(600);
+  if (!(await wait(600))) return null;
   swapOut(board);
   return { total: result.totalMult * bet, grand: result.grand };
 }
@@ -133,25 +132,35 @@ const cfg = {
   paytable() {
     return paytable(this.pay, this.paytableName, this.scale ?? 1);
   },
-  async bonus({ grid, bet, S, kit, sceneEl, spinBtn, winEl, store, total }) {
+  /** The Hold & Win feature, drawn with the reels so leaving mid-feature still pays it. null when the grid does not trigger it. */
+  drawBonus(grid, bet) {
     const cells = coinCells(grid);
     if (cells.length < TRIGGER) return null;
+    const scale = this.scale ?? 1;
+    const start = new Array(CELLS).fill(null);
+    for (const idx of cells) start[idx] = pickCoin(randInt, scale);
+    const result = runBonus(start, randInt, scale);
+    return { start, result, total: result.totalMult * bet };
+  },
+  async bonus({ grid, bet, drawn, S, kit, sceneEl, spinBtn, winEl, total }) {
+    const cells = coinCells(grid);
     S.showWins3d([{ type: 'bonus', count: cells.length, cells: cells.map((i) => [i % 5, Math.floor(i / 5)]) }]);
     kit.winLines.textContent = `${cells.length} bonus coins! Hold & Win starts…`;
     spinBtn.textContent = 'BONUS';
     sfx('bonus');
     await sleep(1600);
+    if (!sceneEl.isConnected) return null;
     S.clearWins3d();
     kit.cabinet.classList.add('bonus');
     const out = await playBoard(
-      grid,
+      drawn,
       bet,
       (board) => sceneEl.replaceWith(board),
       (board) => board.replaceWith(sceneEl),
       this.scale ?? 1,
     );
+    if (!out) return null;
     kit.cabinet.classList.remove('bonus');
-    store.payout(out.total);
     countUp(winEl, total + out.total, 900);
     kit.winLines.textContent = `Hold & Win paid ${fmt(out.total)}.`;
     kit.cabinet.classList.add('winning');
@@ -168,7 +177,7 @@ export function mount(root, ctx) {
 }
 
 // Vault Rush Boost 3D: the same drum reels on the boosted paytable and coin scale (about 102% return).
-export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', paytableName: 'Vault Rush Boost 3D', machineClass: 'machine-vault-rush-boost', returnPct: 102, pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: BOOST_SCALE };
+export const boostCfg = { ...cfg, title: 'VAULT RUSH BOOST 3D', paytableName: 'Vault Rush Boost 3D', machineClass: 'machine-vault-rush-boost', returnPct: 102, pay: BOOST_PAYTABLE, scatterPay: BOOST_SCATTER_PAY, scale: BOOST_SCALE, fallbackCtx: { pay: BOOST_PAYTABLE, scale: BOOST_SCALE, title: 'VAULT RUSH BOOST' } };
 export function mountBoost(root, ctx) {
   return gem.mount(root, ctx, boostCfg);
 }

@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, majorityHeads, returnFor } from './majoritycoins-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FLIP_MS = 700;
@@ -26,6 +27,7 @@ export function mountMajorityCoins(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => flip());
 
   const coinEls = [0, 1, 2].map(() => h('div', { class: 'coin3d', style: 'width:96px;height:96px' }, h('div', { class: 'coin-face front', style: 'font-size:40px', text: 'H' }), h('div', { class: 'coin-face back', style: 'font-size:40px', text: 'T' })));
@@ -68,11 +70,15 @@ export function mountMajorityCoins(root, ctx, { pay, title, subtitle, note }) {
       c.style.transition = reducedMotion() ? 'none' : `transform ${FLIP_MS}ms cubic-bezier(.2,.7,.2,1)`;
       c.style.transform = `rotateX(${(4 * 360) + (results[i] ? 0 : 180)}deg)`;
     });
-    if (!reducedMotion()) await sleep(FLIP_MS);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
     const won = majorityHeads(results[0], results[1], results[2]);
     const ret = returnFor(stake, won, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
+    if (!reducedMotion()) await sleep(FLIP_MS);
+    owed.pay();
     const label = results.map((r) => (r ? 'H' : 'T')).join(' ');
     if (!won) {
       sfx('lose');
@@ -106,6 +112,7 @@ export function mountMajorityCoins(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

@@ -4,6 +4,8 @@
 //   NOFIGURE  the README row gives no exact figure, so there is nothing to compare
 //   FAIL      a README figure is not in the output at its own precision: the claim and the simulator disagree (or the output format changed)
 //   ERROR     the simulator exited non-zero or took longer than the limit
+//   SAMPLED   the README figures come from a long sampled run (the row says "simulated:"), which a short run cannot reproduce digit for digit; the
+//             simulator's own tolerance check must pass (with --boost too when the row names it). Re-run it with --long after changing the game.
 // Each simulator runs in its own process with a time limit, so one slow enumeration cannot stall the rest.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -27,20 +29,28 @@ const names = readdirSync(join(here))
   .filter((f) => /^simulate-.*\.mjs$/.test(f) && f !== 'simulate-all.mjs' && f.includes(filter))
   .sort();
 
-const tally = { PASS: 0, NOFIGURE: 0, FAIL: 0, ERROR: 0 };
+const tally = { PASS: 0, SAMPLED: 0, NOFIGURE: 0, FAIL: 0, ERROR: 0 };
 for (const file of names) {
   const claims = claimsFor(file);
   // Exact figures: a percentage with a decimal point, e.g. 96.0000% or 101.98%. Skip rounded ones like "about 99%".
   const figures = [...new Set(claims.flatMap((c) => [...c.matchAll(/(\d+\.\d+)%/g)].map((m) => m[1])))];
   let out = '';
   let status;
+  const sampled = claims.some((c) => c.includes('simulated:'));
+  const run = (args) => execFileSync(process.execPath, [join(here, file), ...args], { cwd: root, encoding: 'utf8', timeout: LIMIT_MS, stdio: ['ignore', 'pipe', 'pipe'] });
   try {
-    out = execFileSync(process.execPath, [join(here, file)], { cwd: root, encoding: 'utf8', timeout: LIMIT_MS, stdio: ['ignore', 'pipe', 'pipe'] });
+    out = run([]);
+    if (sampled && claims.some((c) => c.includes('--boost'))) out += run(['--boost']);
   } catch (err) {
     status = 'ERROR';
     out = String(err.stdout || '') + String(err.stderr || '');
     console.log(`ERROR     ${file}: ${err.signal === 'SIGTERM' ? `timed out after ${LIMIT_MS / 1000}s` : `exit ${err.status}`}`);
     tally.ERROR++;
+    continue;
+  }
+  if (sampled) {
+    console.log(`SAMPLED   ${file}: within its own tolerance (README, long run: ${figures.join(', ')}%)`);
+    tally.SAMPLED++;
     continue;
   }
   if (figures.length === 0) {
@@ -63,4 +73,4 @@ for (const file of names) {
     tally.FAIL++;
   }
 }
-console.log(`\n${names.length} simulators: ${tally.PASS} pass, ${tally.FAIL} fail, ${tally.NOFIGURE} no exact figure, ${tally.ERROR} error`);
+console.log(`\n${names.length} simulators: ${tally.PASS} pass, ${tally.SAMPLED} sampled, ${tally.FAIL} fail, ${tally.NOFIGURE} no exact figure, ${tally.ERROR} error`);

@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, PAYTABLE, SCATTER_PAY, LINES, WILD, GEM_PAYTABLE, GEM_SCATTER_PAY } from './slots-math.js';
 import { buildStage, LINE_COLORS, mostWinsOneCell } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import * as flat from './slots.js';
 import { createStageRenderer, makeEnvironment, symbolTexture, glowTexture, roundedRect, fitToContainer, easeOutBack, mod, webglAvailable, trackOnScreen } from '../three-kit.js';
 
@@ -71,12 +72,13 @@ export const DEFAULT_CFG = {
   fallback: flat,
 };
 
-/** cfg lets another game reuse the 3D reels: symbols, math, labels, fallback, and optional paytable() / bonus() hooks. */
+/** cfg lets another game reuse the 3D reels: symbols, math, labels, fallback, and optional paytable() / drawBonus() + bonus() hooks. */
 export function mount(root, ctx, cfg = DEFAULT_CFG) {
   const { SYMBOLS, STRIP_LENGTH, gridAt, evaluate, LABEL } = cfg;
   const rndSym = () => SYMBOLS[randInt(SYMBOLS.length)];
-  if (!webglAvailable()) return cfg.fallback.mount(root, ctx);
+  if (!webglAvailable()) return cfg.fallback.mount(root, cfg.fallbackCtx ? { ...ctx, ...cfg.fallbackCtx } : ctx); // a boosted cfg keeps its own pays on the flat machine
   const { store } = ctx;
+  const owed = owedRound(); // what a spin in flight still owes (js/games/owed.js)
   let betIdx = 2;
   let busy = false;
   let alive = true;
@@ -93,8 +95,8 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
     betIdx = Math.max(0, Math.min(BETS.length - 1, betIdx + delta));
     betEl.textContent = fmt(BETS[betIdx]);
   }
-  // Gem Rush 3D and Gem Rush 3D HD pay back 101%; Vault Rush 3D passes its own paytable (99%), and its Auto note keeps the default wording
-  const keepLine = (cfg.pay ?? PAYTABLE) === GEM_PAYTABLE ? 'On average the machine pays back about ₿101 for every ₿100 you put through it.' : undefined;
+  // the Auto setup states the machine's return: Gem Rush 3D and HD 101%, Vault Rush 3D 99% and its Boost 102%
+  const keepLine = (cfg.pay ?? PAYTABLE) === GEM_PAYTABLE ? 'On average the machine pays back about ₿101 for every ₿100 you put through it.' : (cfg.pay ?? PAYTABLE) === PAYTABLE ? 'On average the machine keeps about ₿1 of every ₿100 you put through it.' : 'On average the machine pays back about ₿102 for every ₿100 you put through it.';
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], ready: () => !!S, keepLine });
   const kit = buildStage({ title: cfg.title, tagline: cfg.tagline, theme: cfg.theme, reelsEl: sceneEl, winEl, betEl, spinBtn, bump: setBet, store, bare: true, tools: controls.el });
   if (cfg.machineClass) kit.stage.classList.add(cfg.machineClass); // a per-machine hook for css/app.css
@@ -562,14 +564,27 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
 
     const p = pace();
     const next = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
+    const result = evaluate(next, bet, cfg.pay ?? PAYTABLE, cfg.scatterPay ?? SCATTER_PAY);
+    const drawn = cfg.drawBonus?.(next, bet) ?? null; // a feature (Vault Rush's Hold & Win) is drawn with the reels
+    // the round is decided: leaving while it plays pays all of it (js/games/owed.js)
+    let linePaid = false;
+    const payLine = () => {
+      if (!linePaid && result.total > 0) store.payout(result.total);
+      linePaid = true;
+    };
+    owed.set(() => {
+      payLine();
+      if (drawn) store.payout(drawn.total);
+      controls.finish({ auto });
+    });
     const base = reducedMotion() ? Math.min(200, p.reel3d) : p.reel3d;
     await Promise.all(next.map((col, i) => S.spinReel(i, col, base + i * p.stagger3d, i * p.delay3d)));
+    if (!alive) return { spun: false };
     grid = next;
 
-    const result = evaluate(grid, bet, cfg.pay ?? PAYTABLE, cfg.scatterPay ?? SCATTER_PAY);
     let total = result.total;
     if (result.total > 0) {
-      store.payout(result.total);
+      payLine(); // the line win lands as the reels stop; a feature and the round stay owed
       const quiet = isQuietWin(result.total, bet);
       S.showWins3d(result.wins, { quiet });
       countUp(winEl, result.total, p.count);
@@ -597,14 +612,13 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       sfx('lose');
     }
     let feature = false;
-    if (cfg.bonus) {
-      const b = await cfg.bonus({ grid, bet, S, kit, sceneEl, spinBtn, winEl, store, total: result.total });
-      if (b) {
-        feature = true;
-        total += b.total || 0;
-      }
+    if (drawn) {
+      const b = await cfg.bonus({ grid, bet, drawn, S, kit, sceneEl, spinBtn, winEl, total: result.total });
+      if (!alive) return { spun: false };
+      feature = true;
+      total += b.total;
     }
-    controls.finish({ auto });
+    owed.pay();
     busy = false;
     spinning(kit.cabinet, false);
     resultGlow(kit.cabinet, result.total, bet);
@@ -660,6 +674,7 @@ export function mount(root, ctx, cfg = DEFAULT_CFG) {
       controls.destroy();
       kit.destroy();
       document.removeEventListener('keydown', onKey);
+      owed.close(); // a spin in flight is paid before the scene that would have paid it is torn down
       S?.dispose();
     },
   };

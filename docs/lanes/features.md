@@ -68,27 +68,14 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent checked every finding; 66 of 67 held). Being
-built now in five sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
+From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent checked every finding; 66 of 67 held). Built in
+sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Save safety and rules.** A second tab overwrites the whole save, including a break and the Turbo/Auto off switch;
-      a push counts as a win; days on the floor start at 0; three achievements are practically out of reach; import drops
-      fields; no rollover past midnight; reset farming.
-- [ ] **Mini-games: input and timing.** High Striker stops on release; rounds run while hidden or under a dialog; two
-      thumbs cancel each other in Whack; answers are covered at once; Start drops keyboard focus; doubled sounds; a double
-      tap spends a turn; the pick line can leak to another game; Striker can be won blind; confusing score copy.
-- [ ] **Mini-games: phones and the light theme.** Fields clipped at 320 to 375 px; Best runs out of its box; Lockpick
-      history and dials; play area below the fold; no catch or miss feedback; the dark title and stats on the light site;
-      text under the result card; reduced effects still throws coins; XP bar and next goal on results.
-- [ ] **Progress page.** The Daily chest card holds every lifetime counter; disabled buttons look live; any tap loses the
-      filter and focus; 9,700 px on a phone; Reset button 1.6:1; locked cards 2.8:1; amounts wrap; loose lines; a Today card;
-      medals and progress bars; level titles past 10.
-- [ ] **Arcade page.** A cabinet of game cards with cover art and stars above the table; the table fits tablets and phones;
-      a heading and a Today block; visible links; "played 1 times".
-- [ ] **Lobby and toasts.** A stray Enter at the reality check closes the floor until midnight; toasts cover each other and
-      the bet buttons; Continue is overlapped; progress and arcade pages are thousands of pixels down; claim rewards in
-      place; the card is a wall of text.
+- [ ] **Whack-a-Gem's golden gem:** now and then one worth more that is gone sooner. Check: a seeded round shows one and
+      scores it.
+- [ ] **A third star is celebrated once** (`chipBurst`, off with reduced motion). Check: the burst on earning it, not after.
+- [ ] **Today's pick on the lobby card names your best and next star.** Check: a seeded best shows both.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -99,21 +86,21 @@ built now in five sections, each on its own branch, then reviewed and merged one
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- Gem Dig warm and cold hints: an empty cell shows how many gems touch it, so digging is a skill. Check: a seeded field
-  shows the right neighbor counts.
-- Gem Echo's lead-in: the first gem lights 1 ms after Start; show "Watch" for a beat first. Check: no pad lights in the
-  first 500 ms.
-- Gem Pairs keeps a tap made during the 0.8 s mismatch hold instead of dropping it. Check: a tap at 350 ms flips its
-  card when the hold ends.
-- Stack Tower's 5 px perfect window may be stepped over above about 19 slabs at 60 fps (read from the code, not tested).
-  Check: a 60 fps simulation hits the window on every slab.
-- Time-played achievements unlock only at the next store change (`tickSecond` does not emit). Check: an idle tab earns one.
-- A balance sparkline above the chip history. Check: an SVG line with one point per shown move.
-- Gem Catch: a mouse that leaves the field fast can leave the basket short of the edge. Check: a move far outside puts the
-  basket at the edge.
+- Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
+  are on screen at 320 px.
+- A mini-game medal row on the Progress page's Arcade table: the stars beside each best. Check: seeded bests show them.
+- Gem Catch speeds a gem up with a trail so the hard ones can be read. Check: a fast gem carries the class.
+- Stack Tower's perfect run is named as it grows ("3 in a row"). Check: two seeded perfect drops show the line.
 
 ## Decisions
 
+- High Striker's line marks the best swing of the game in play, not a saved best (2026-12-23): a swing has no saved
+  record, and the arcade best is a total of five. Rejected: a new saved field for one line.
+- Gem Dig's empty cells show how many gems touch them (2026-12-23), so a round is deduction, not luck. A full field gets
+  easier to clear; points and XP are unchanged. Rejected: warm and cold colors alone, which colorblind players cannot read.
+- The lobby strip stays right under the hero on a phone held sideways (2026-12-23). At 390 px of height the first game card
+  starts at 347 px without the strip, so no strip height brings it onto the first screen; the strip was only thinned there
+  (54 px). Rejected: moving it below the shelves, which would hide the claims.
 - Lobby rewards (2026-12-23): a one-row strip under the hero at every size (level and XP bar, claim chips for what is ready,
   links to Progress and Arcade); the full card is compacted and stays where the ui lane put it. Rejected: moving the whole
   card back above the games (at 1280 by 800 it pushes the first tile below the fold, ui item 851), and keeping claims only on
@@ -208,6 +195,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Whole-lobby runs
 
+- 2026-12-23, about 13:00 UTC (the store merge, before `77f4dd1c6`): 488 routes, no page errors, exit 0 under
+  `SMOKE_STRICT=1`.
+
 - 2026-11-25, 02:10 UTC, the layout sweep again after the lane's commits since ce35277b (the perfect-games, slabs, crowns and codes counters, the title face, the Gem Dig gem, the Lockpick value, the High Striker band): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (678 and 627 text boxes); the Progress page alone at 390 px, 0 overlaps (237 boxes). Observation, not changed: the Progress page is now 7,865 px tall at 390 px wide, about nine phone screens of counters. Whether it should be split or grouped is the owner's call.
 
 - 2026-11-25, the layout sweep for this lane (after the Progress page and Quick Draw changes from other sessions): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (674 and 623 text boxes). `name-check` and `title-check` 0 mismatches. `text-widows`: no one-word last line on any lane route (the lobby has 94, the ui lane's). `dialog-widows` 0 one-word last lines (292 dialogs). `fold-check`: no lane route below the fold (the five cross-lane routes are listed under Decisions). `focus-return` 292 dialogs, all back on their opener. `picture-gap` 0 gaps under 10 px. The sweep found nothing to fix on this lane's screens.
@@ -250,6 +240,39 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Marks of a best (2026-12-23).** High Striker keeps a line at this game's best swing; Gem Echo's card names the longest
+  run; Arcade cards flag a best set this week (`arcade.bestOn`, saved, imported and reset with the bests). Checks:
+  `features.cjs` strikemark, echolongest, weekbest.
+
+- **Stars on the result card (2026-12-23).** Every mini-game's result says its stars and the score for the next one; the
+  card fits all nine stages at 320 px. The "This visit" line counts mini-games. The unlock date on achievement cards was
+  already there. Checks: `features.cjs` nextstar, resulttall, sessionrecap.
+
+- **Gem Dig hints and a balance line (2026-12-23).** Each dug empty cell shows the gems touching it (`gemsTouching`); the
+  chip history has a line of the balance over its newest 40 moves (`balanceLine`). Checks: `features.cjs` dighints,
+  balanceline; `progress-check.cjs` (neighbors).
+
+- **Mini-game play fixes (2026-12-23).** Gem Echo waits a beat on "watch"; Gem Pairs keeps a card tapped while a wrong
+  pair shows; Gem Catch's basket follows a mouse out of the field; Stack Tower's perfect window widens with the slab's
+  speed (`perfectWindow`); time achievements unlock on an idle tab. Checks: `features.cjs` echolead, pairsqueued,
+  catchedge, timeachieve; `progress-check.cjs` (Stack).
+
+- **The daily chest opens (2026-12-23).** A claim on the lobby strip shakes a chest, lifts its lid and raises the XP out of
+  it; none of it with reduced motion or "Fewer flashes and shakes" (`features.cjs`: stripclaims, stripcalm).
+
+- **Save safety and rules, 2026-12-23.** A second or older tab takes the newer save before it writes, so it cannot undo a
+  break or a Turbo and Auto off switch; a push or part return is not a win (`stats.wins`); days on the floor count the
+  first day; Lightning, Flawless pairs and Dead center are reachable; import keeps mini-game XP, last-played days and pick;
+  a tab left open past midnight rolls over; a chest or pick counts once a day across resets. Checks: `progress-check.cjs`
+  (49) and `features.cjs` multitab, midnight, leveltoastreset.
+
+- **The audit's screens, 2026-12-23.** Mini-games act on the press, wait behind dialogs and hidden tabs, show answers
+  before the result card and keep keyboard focus; they sit on the light page, fit 320 px phones and show the level bar and
+  next goal on results. "Your numbers" opens on a Today card with folding lists. The Arcade is a card per game with stars
+  (`js/features/medals.js`) over a table that becomes labeled cards on narrow screens. The lobby has a reward strip and a
+  compact progress card; the reality check chooses nothing by accident and toasts stack under the header. Checks: the new
+  `features.cjs` scenarios (mg*, pgtoday, arcadecards, rewardstrip, stripclaims, compactcard, realitycheck, toast*).
 
 - A covered mini-game board cannot be tabbed to (2026-12-23): the board is `inert` while the start or result card is up, so Tab does not walk into cells hidden under it, and focus that was on the board moves to the card, not to a button (a key still being tapped must not start the next game). The card is a named group. `features.cjs` `cardontop` checks it, including a Gem Dig round played from the keyboard.
 - One-step goals show no fraction (2026-12-23): the lobby card read "Play your first round. 0 of 1 round." (`features.cjs`: nextfraction).

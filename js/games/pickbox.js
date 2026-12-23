@@ -7,6 +7,7 @@ import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { BOXES, PRIZES, BOOST_PRIZES, returnFor } from './pickbox-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const REVEAL_MS = 120;
@@ -18,6 +19,9 @@ export function mountBox(root, ctx, { prizes: prizeList, title, subtitle, pays, 
   let busy = false;
   let prizes = null; // shuffled prizes for the current deal, or null between rounds
   let stakeOut = 0;
+  let dead = false;
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => deal());
 
   const boxes = Array.from({ length: BOXES }, (_, i) => h('button', { class: 'sc-cell pb-box', 'aria-label': `Box ${i + 1}`, disabled: true, onclick: () => pick(i) }, h('span', { class: 'sc-symbol', text: '?' })));
@@ -54,6 +58,7 @@ export function mountBox(root, ctx, { prizes: prizeList, title, subtitle, pays, 
     if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     stakeOut = bet;
     prizes = shuffle([...prizeList]);
+    owe(stakeOut); // no box is open yet: leaving gives the stake back
     boxes.forEach((b) => {
       delete b.dataset.open;
       b.replaceChildren(h('span', { class: 'sc-symbol', text: '?' }));
@@ -70,6 +75,8 @@ export function mountBox(root, ctx, { prizes: prizeList, title, subtitle, pays, 
     const stake = stakeOut;
     paint();
     const mult = prizes[i];
+    const ret = returnFor(stake, mult);
+    owe(ret);
     // Open the chosen box first, then the rest, so the reveal reads as one sequence.
     const order = [i, ...boxes.map((_, j) => j).filter((j) => j !== i)];
     for (const j of order) {
@@ -77,10 +84,9 @@ export function mountBox(root, ctx, { prizes: prizeList, title, subtitle, pays, 
       boxes[j].replaceChildren(h('span', { class: 'sc-symbol' + (prizes[j] > 0 ? ' pb-hit' : ' pb-miss'), text: label(prizes[j]) }));
       if (j === i && !reducedMotion()) await sleep(REVEAL_MS * 3);
       else if (!reducedMotion()) await sleep(REVEAL_MS);
+      if (dead) return;
     }
-    const ret = returnFor(stake, mult);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     prizes = null;
     if (ret === 0) {
       sfx('lose');
@@ -124,7 +130,9 @@ export function mountBox(root, ctx, { prizes: prizeList, title, subtitle, pays, 
   );
   return {
     unmount() {
+      dead = true;
       offSpace();
+      owed.close();
     },
   };
 }

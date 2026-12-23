@@ -2,6 +2,85 @@
 
 - Ring Echo's wheel and Compass Pick's dial sit in the Money Wheel's rendered brass rim with its lamps and hub, and the compass has a rendered red needle.
 
+## Features lane: marks of your best (2026-12-23)
+
+- High Striker leaves a line on the gauge where your best swing of the game stopped.
+- Gem Echo's result card names the longest sequence you have repeated.
+- The Arcade page flags the games where you set a new best this week.
+
+## Features lane: stars on every mini-game result (2026-12-23)
+
+- A mini-game's result card shows how many of three stars your best score has, and the score the next one takes.
+- The lobby card's "This visit" line now counts the mini-games you played.
+- On very narrow phones a long result card no longer cuts off its Lobby button.
+
+## Features lane: Gem Dig hints and a balance line (2026-12-23)
+
+- Gem Dig: every empty cell you dig now shows how many gems touch it, so you can work out where they are.
+- The Progress page draws your balance over the last moves as a line above the chip history.
+
+## Features lane: smoother mini-games (2026-12-23)
+
+- Gem Echo shows "watch" for a moment before the first gem lights.
+- Gem Pairs no longer drops a tap made while a wrong pair is still showing: that card turns next.
+- Gem Catch's basket reaches the edge when the mouse leaves the field quickly.
+- Stack Tower: a perfect drop is still possible on fast, high slabs.
+- The time-on-the-floor achievements unlock even while you only look around.
+
+## Features lane: the daily chest opens (2026-12-23)
+
+- Claiming the chest under the lobby banner now opens it: a shake, the lid lifts and the XP rises out. Skipped with reduced motion or "Fewer flashes and shakes".
+
+## Features lane: your save is safe across tabs, and the rules count what they say (2026-12-23)
+
+- Playing in two tabs, or going back to an old one, no longer overwrites your progress, balance, break or Turbo and Auto setting.
+- A push, or getting only part of your stake back, no longer counts as a win for Winner, Big hit, biggest win or the weekly challenges, which now read "Win 5 rounds".
+- Lightning, Flawless pairs and Dead center are now reachable (a Quick Draw score of 350, a Gem Pairs score of 108, a High Striker score of 140), and a tap within a tenth of a second of the green counts as early.
+- Days on the floor counts your first day. A tab left open past midnight starts the new day on its own, and an imported progress file keeps your mini-game XP, last-played days and pick.
+- After Reset progress, level-up messages show again, and the chest or pick count once a day toward achievements.
+
+## Games lane: new game Andar Bahar and Andar Bahar Boost
+
+Andar Bahar and its Boost: bet on the side or on the number of cards to the joker's match. Every bet's return is exact in the simulator.
+
+## Games lane: new game Video Poker and Video Poker Boost
+
+Video Poker (Jacks or Better) and its Boost: deal five, hold, draw. 96.1472% and 102.0110% exact with the best holds, solved over every deal.
+
+## Games lane: new game Respin Wheel and Respin Wheel Boost
+
+Respin Wheel and its Boost: a wheel with two free respins, in Calm and Wild. 96.0000% and 102.0000% exact.
+
+## Features lane: rewards on the lobby, and a reality check that waits for you (2026-12-23)
+
+- A strip under the lobby banner shows your level, an XP bar and links to Progress and Arcade. A ready daily chest, bonus or challenge can be claimed right there. Rewards are XP only.
+- The "Your progress" card is much shorter, with the other lines behind "More", and new players no longer see rows of zeros. Its Continue button is whole again.
+- The reality check no longer picks a choice for you, and a break chosen during a game keeps its lock screen open.
+- Messages that arrive together stack under the header instead of covering each other or the bet buttons. "Your numbers" links to Progress and Arcade.
+
+## Features lane: the Arcade is a wall of game cards with stars (2026-12-23)
+
+- Each mini-game has a card with its picture, your best and one to three stars, with the next star's score. Today's pick and games you have not tried are marked.
+- Today's pick and "Try next" come first; the numbers and the sortable table moved below. On phones and tablets each table row is a small labeled card, so nothing scrolls sideways.
+- Links in sentences are underlined, and a game played once says "played once".
+
+## Features lane: "Your numbers" shows today first and folds the long lists (2026-12-23)
+
+- A Today card holds the daily chest, bonus, table challenge and arcade pick, says how many are done, and links to the pick. Buttons jump to Trophies, Games, History and Settings.
+- Achievements show the three nearest with progress bars and medals; the full list and the older chip history open on request.
+- The level box shows the titles ahead, with new ones at levels 15, 20, 30 and 40. Mini-game totals moved off the chest card to a tile for each game you play.
+- A button you have used reads as used, Reset is red enough to read, Import works from the keyboard, and the page keeps your filter, ticks and focus when it redraws.
+
+## Games lane: leaving a game mid-round no longer loses your stake (2026-12-23)
+
+- Leaving a game (back to the lobby, or closing or reloading the tab) while a round is running now pays the round, or gives the stake back if the game is still
+  waiting for your choice and nothing shown changes what that choice is worth. It used to lose the stake in about 110 games. A page brought back with the Back
+  button can no longer pay the same round twice.
+- Plinko's buckets are readable on small phones. The NEW tag now marks only the newest games.
+- The Auto spins setup states each slot machine's real return (some said the machine keeps about 7%). Without WebGL, Vault Rush Boost now opens the boosted machine,
+  and the saloon win sound plays its coins again. Cheapest Route and Symmetry Grid remember your Calm or Wild choice.
+- Gumdrop Falls' Auto spins card fits a 390 by 844 phone again without scrolling.
+
 ## Art lane: a brass balance beam and Bucket Pick's studs (2026-12-23)
 
 - Balance Beam has a brass beam, column and dishes, and Bucket Pick drops its ball through rendered studs.

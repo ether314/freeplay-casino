@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { PEOPLE, SETS, PEOPLE_NAMES, BAND_LABELS, COUNTS, PAYS, WILD_PAYS, adjOf, maxMatching, perfectCount, bandOf, returnFor } from './pairingup-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -40,6 +41,7 @@ export function mountPairing(root, ctx, { pays: calmPays, wild: wildPays, title,
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const svg = svgEl('svg', { class: 'pu-svg', viewBox: '0 0 336 192', 'aria-hidden': 'true' });
@@ -108,6 +110,9 @@ export function mountPairing(root, ctx, { pays: calmPays, wild: wildPays, title,
     ['links', 'pairs', 'ways'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Paired: –';
     const n = Array.from({ length: 16 }, () => randInt(2)).reduce((acc, bit, i) => acc | (bit << i), 0);
+    const pays = tables();
+    const ret = returnFor(stake, n, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const adj = adjOf(n);
     const links = [];
     for (let p = 0; p < PEOPLE; p++) for (let j = 0; j < 4; j++) if (adj[p] >> j & 1) links.push([p, j]);
@@ -136,10 +141,7 @@ export function mountPairing(root, ctx, { pays: calmPays, wild: wildPays, title,
     if (dead) return;
     const ways = size === PEOPLE ? perfectCount(adj) : 0;
     const band = bandOf(adj);
-    const pays = tables();
-    const ret = returnFor(stake, n, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     draw(links, pairs);
     board.classList.add('done');
     board.dataset.links = links.map(([p, j]) => `${PEOPLE_NAMES[p]}${j + 1}`).join(',');
@@ -198,5 +200,5 @@ export function mountPairing(root, ctx, { pays: calmPays, wild: wildPays, title,
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

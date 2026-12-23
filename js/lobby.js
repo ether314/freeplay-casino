@@ -1,7 +1,7 @@
 // The lobby: hero banner, once-a-day tokens card, category filter and the game tiles.
 import { h, s, fmt, toast } from './ui.js';
 import { DAILY_COINS, TOP_UP_COINS } from './store.js';
-import { progressCard } from './features/progress.js';
+import { progressCard, rewardStrip } from './features/progress.js';
 import { dailyPickId, PICK_XP } from './features/pick.js';
 import { bestNote } from './features/arcade.js';
 
@@ -315,9 +315,20 @@ let lastQuery = '';
 // UI-W436-1: the page height the player left the lobby at. Back from a game lands here, not at the top (the lobby is rebuilt on each visit).
 let lastLobbyY = 0;
 
+// The newest games, newest first. tools/lane/new-game.cjs register puts each new game at the front; add one here by hand otherwise. The order of the
+// games in js/main.js is not the order they were added (register inserts after a chosen game), so it cannot say which are newest.
+const NEWEST = ['andarbahar', 'videopoker', 'respinwheel', 'sealedbid', 'frogpond', 'dartaim', 'combolock', 'scratchsix', 'twinwheels', 'presswin', 'nextcard', 'hintshop', 'trackpick', 'bracketpick', 'bucketpick', 'dialwindow'];
+
 export function mount(root, ctx) {
   const { store, games } = ctx;
   let filter = lastFilter;
+
+  // NEW marks only the games on the New games shelf: Gumdrop Falls (pinned) and the newest games, 16 in all. A game that has dropped off the shelf
+  // keeps its 'NEW' entry, and the lobby shows it as PLAY: by 2026-12-16 207 of 477 tiles said NEW, so it told a player nothing.
+  const rawBadge = (g) => g.badge || BADGE[g.id] || '';
+  const newestList = ['gumdropfalls', ...NEWEST].slice(0, 16).map((id) => games.find((g) => g.id === id)).filter(Boolean);
+  const fresh = new Set(newestList.map((g) => g.id));
+  const badgeOf = (g) => (rawBadge(g) === 'NEW' && !fresh.has(g.id) ? '' : rawBadge(g));
 
   // UI-V9c-2: Left and Right move between the tiles in a row; the ends stop (no wrap into the next row)
   // UI-V9g-5: the search names the grid it filters (aria-controls)
@@ -466,7 +477,7 @@ export function mount(root, ctx) {
     return h(
       'a',
       { class: 'tile', href: '#/' + g.id, 'data-cat': g.cat },
-      h('div', { class: 'tile-frame' }, artIO ? artSlot : g.art(), h('span', { class: 'badge', text: g.badge || BADGE[g.id] || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
+      h('div', { class: 'tile-frame' }, artIO ? artSlot : g.art(), h('span', { class: 'badge', text: badgeOf(g) || 'PLAY' }), bestPill(g), pickPill(g), h('span', { class: 'shine' })),
       h('div', { class: 'tile-info' }, h('div', { class: 'tile-title' }, markQuery(g.name.replace(/ (\S+)$/, '\u00a0$1'))), h('div', { class: 'tile-blurb', text: g.blurb.replace(/ · /g, '\u00a0· ').replace(/ (\S+)$/, '\u00a0$1') }), h('span', { class: 'tile-play', 'aria-hidden': 'true', text: 'ENTER' })), // UI-V9au-3: the name is read, not the cue
     );
   };
@@ -498,7 +509,7 @@ export function mount(root, ctx) {
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => { fitArt(); requestAnimationFrame(fitEnterPills); }).observe(tiles);
   function renderTiles() {
     for (const el of tiles.querySelectorAll('.art-slot')) { artIO?.unobserve(el); artWaiting.delete(el); }
-    const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}${(g.badge || BADGE[g.id]) === 'NEW' ? ' new' : ''}`.toLowerCase().includes(query)));
+    const shown = games.filter((g) => (filter === 'all' || g.cat === filter) && (!query || `${g.name} ${g.blurb}${badgeOf(g) === 'NEW' ? ' new' : ''}`.toLowerCase().includes(query)));
     shownGames = shown; // UI-V9b-2: Enter in the search opens the one game shown
     tiles.replaceChildren(...shown.map(tile));
     fitArt();
@@ -562,7 +573,11 @@ export function mount(root, ctx) {
   };
 
   const mascot = (cls) => h('img', { class: cls, src: 'assets/ui/mascot.svg', alt: '', draggable: 'false' });
+  // What the claim card offers. It is redrawn only when this changes, so a focused button keeps the focus.
+  const claimOffer = () => `${store.canClaimDaily()} ${store.canTopUp()}`;
+  let claimDrawn = '';
   function renderClaim() {
+    claimDrawn = claimOffer();
     // The Add button: under the daily amount the purse can take TOP_UP_COINS at any time, so it can go above ₿100.00.
     const add = store.canTopUp()
       ? [
@@ -609,7 +624,10 @@ export function mount(root, ctx) {
   renderFilters();
   renderTiles();
   renderClaim();
+  // Midnight, or a claim or a spend in another tab, changes the offer while the lobby is open.
+  const offClaim = store.subscribe(() => { if (claimOffer() !== claimDrawn) renderClaim(); });
   const progress = progressCard();
+  const rewards = rewardStrip(); // the one-row level and claim strip right under the hero (features lane)
 
   // ---- The featured banner (light theme, 2026-12-13): a greeting and four games that cross-fade. It replaces the "Welcome to the House" card.
   // It moves on by itself every 7 s, waits while the pointer or the focus is on it, and has a pause button (WCAG 2.2.2).
@@ -627,7 +645,7 @@ export function mount(root, ctx) {
       h(
         'a',
         { class: `fb-slide fb-game fb-c${i + 1}`, href: '#/' + g.id, 'aria-label': `Featured game: ${g.name}. ${g.blurb}` },
-        h('div', { class: 'fb-copy' }, h('span', { class: 'fb-eyebrow', text: (g.badge || BADGE[g.id]) === 'NEW' ? 'NEW GAME' : 'FEATURED' }), h('span', { class: 'fb-title', text: g.name }), h('span', { class: 'fb-blurb', text: g.blurb }), h('span', { class: 'fb-cta', text: 'Play now' })),
+        h('div', { class: 'fb-copy' }, h('span', { class: 'fb-eyebrow', text: badgeOf(g) === 'NEW' ? 'NEW GAME' : 'FEATURED' }), h('span', { class: 'fb-title', text: g.name }), h('span', { class: 'fb-blurb', text: g.blurb }), h('span', { class: 'fb-cta', text: 'Play now' })),
         h('div', { class: 'fb-art', 'aria-hidden': 'true' }, h('div', { class: 'fb-frame' }, g.art())),
       ),
     ),
@@ -667,7 +685,6 @@ export function mount(root, ctx) {
   const slideTimer = autoSlides ? setInterval(() => { if (slidesAwake && !slidesPaused && !document.hidden && !banner.matches(':hover, :focus-within')) showSlide(slideAt + 1); }, 7000) : 0;
 
   // ---- Shelves: rows that scroll sideways, one per kind of game, above the full list. "See all" sets the list below to that kind.
-  const badgeOf = (g) => g.badge || BADGE[g.id] || '';
   const byId = (ids) => ids.map((id) => games.find((g) => g.id === id)).filter(Boolean);
   const seeAll = (cat, q = '') => {
     filter = cat; lastFilter = cat;
@@ -677,9 +694,8 @@ export function mount(root, ctx) {
     toGames();
     filterBar.querySelector('.filter.on')?.focus({ preventScroll: true });
   };
-  const newest = games.filter((g) => badgeOf(g) === 'NEW');
   const shelfList = [
-    { id: 'new', title: 'New games', list: [...byId(['gumdropfalls']), ...newest.filter((g) => g.id !== 'gumdropfalls').reverse()].slice(0, 16), all: () => seeAll('all', 'new') },
+    { id: 'new', title: 'New games', list: newestList, all: () => seeAll('all', 'new') },
     // hand-picked: the site keeps no play counts, so there is no "popular" row
     { id: 'picks', title: 'Our picks', list: byId(['slots', 'blackjack', 'roulette', 'plinko', 'crash', 'mines', 'keno', 'vaultrush', 'hilo', 'dice', 'scratch', 'baccarat', 'packrip', 'clusterpop', 'coinflip', 'horses']) },
     { id: 'slots', title: 'Slots', list: games.filter((g) => g.cat === 'slots'), all: () => seeAll('slots') },
@@ -737,6 +753,7 @@ export function mount(root, ctx) {
         banner,
         claim,
       ),
+      rewards.el,
       h('button', {
         class: 'btn btn-ghost jump-floor',
         type: 'button',
@@ -782,7 +799,9 @@ export function mount(root, ctx) {
       window.removeEventListener('scroll', rememberY);
       clearInterval(slideTimer);
       bannerSeen?.disconnect();
+      offClaim();
       progress.dispose();
+      rewards.dispose();
     },
   };
 }

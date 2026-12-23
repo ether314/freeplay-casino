@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { RTP, CELLS, MINE_CHOICES, multAfter } from './mines-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 
@@ -34,6 +35,7 @@ export function mount(root, ctx) {
 /** Shared by Mines (96%) and its player-favored variant: same grid and rule, different return target and labels. */
 export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
   const { store } = ctx;
+  const owed = owedRound(); // what a live round still owes (js/games/owed.js)
   let bet = 500;
   let mines = 3;
   let game = null; // { stake, mines: Set, picked: Set, over: bool }
@@ -96,12 +98,24 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
     });
   }
 
+  // Owed while a round is on: the stake until the first safe cell, then what cashing out now pays. Paying ends the round, so a page
+  // brought back from the browser's cache cannot play a paid round on.
+  function owe(ret) {
+    owed.set(() => {
+      game.over = true;
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+      paint();
+    });
+  }
+
   function start() {
     if (game && !game.over) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     game = { stake: bet, mines: placeMines(mines), picked: new Set(), over: false, mineCount: mines };
+    owe(bet);
     tiles.forEach((t) => {
       t.className = 'mn-cell';
       t.replaceChildren();
@@ -121,7 +135,8 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
       reveal(true);
       message.className = 'dice-message lose';
       message.textContent = `A mine! You lose ${fmt(game.stake)}.`;
-      store.finishRound();
+      owe(0); // nothing comes back: this only counts the round
+      owed.pay();
       resultGlow(root, 0, game.stake);
       paint();
       setBet(Math.min(game.stake, Math.floor(store.getState().balance / 100) * 100));
@@ -132,6 +147,7 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
     tiles[i].setAttribute('aria-label', (tiles[i].getAttribute('aria-label') || 'Cell ' + (i + 1)) + ', safe'); // UI-V113-1 (cross-lane change for the games lane): a revealed safe cell says so
     tiles[i].replaceChildren(h('span', { class: 'mn-gem', text: '◆' }));
     sfx('tick');
+    owe(Math.round(game.stake * multAfter(game.picked.size, game.mineCount, rtp))); // leaving now cashes out
     if (game.picked.size === CELLS - game.mineCount) {
       cashOut(); // every safe cell found: cash out automatically
       return;
@@ -155,8 +171,7 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
     const k = game.picked.size;
     const m = multAfter(k, game.mineCount, rtp);
     const ret = Math.round(game.stake * m);
-    store.payout(ret);
-    store.finishRound();
+    owed.pay(); // the cash-out owed since the last safe cell
     resultGlow(root, ret, game.stake);
     reveal(true);
     const stake = game.stake;
@@ -192,6 +207,7 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
   return {
     unmount() {
       offSpace();
+      owed.close(); // a live round is cashed out (no safe cell yet: the stake comes back)
     },
   };
 }

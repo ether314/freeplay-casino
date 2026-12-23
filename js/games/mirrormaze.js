@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { CELLS, SIZE, OUTCOMES, SLASH, BACKSLASH, BAND_LABELS, PAYS, WILD_PAYS, trace, bandOf, returnFor } from './mirrormaze-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -35,6 +36,7 @@ export function mount(root, ctx) {
 /** Shared by Mirror Maze (96%) and its Boost (102%): the same grid and beam, bigger pays for 6 to 7 and 8 or more bounces. */
 export function mountMaze(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.mirrormaze.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -119,6 +121,8 @@ export function mountMaze(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     bandsRow.querySelectorAll('.mm-band').forEach((b) => b.classList.remove('on'));
     cellEls.forEach((g) => { g.querySelector('.mm-mirror')?.remove(); g.classList.remove('has', 'hit'); g.dataset.v = ''; g.classList.add('blank'); });
     const grid = Array.from({ length: CELLS }, () => randInt(3));
+    const ret = returnFor(stake, grid, tables());
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < CELLS; i++) {
       cellEls[i].classList.remove('blank');
       drawMirror(i, grid[i]);
@@ -151,9 +155,7 @@ export function mountMaze(root, ctx, { pays: calmPays, wild: wildPays, title, pc
         }
       }
     }
-    const ret = returnFor(stake, grid, tables());
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     totalEl.textContent = t.bounces === 0 ? 'A straight shot: 0 bounces' : `Bounces: ${t.bounces}`;
     bandsRow.querySelectorAll('.mm-band').forEach((b) => b.classList.toggle('on', Number(b.dataset.b) === bandIdx));
     board.classList.add('done');
@@ -209,5 +211,5 @@ export function mountMaze(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

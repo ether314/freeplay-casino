@@ -327,6 +327,12 @@ const GAMES = [
   { id: 'frogpondboost', name: 'Frog Pond Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose a pad a hopping frog will land on · pad 8 pays 16.32× · 102% return for every pad', mod: lazy('./games/frogpond-boost.js'), art: gameArt.artFrogPond },
   { id: 'sealedbid', name: 'Sealed Bid', cat: 'table', badge: 'NEW', blurb: 'The house seals a rank: bid 2, 3 or 5, higher wins and a tie returns your stake · a bid of 2 pays 4.76× · 96% return for every bid', mod: lazy('./games/sealedbid.js'), art: gameArt.artSealedBid },
   { id: 'sealedbidboost', name: 'Sealed Bid Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · bid against a sealed house rank · a tie returns your stake · a bid of 2 pays 5.12× · 102% return for every bid', mod: lazy('./games/sealedbid-boost.js'), art: gameArt.artSealedBid },
+  { id: 'respinwheel', name: 'Respin Wheel', cat: 'table', badge: 'NEW', blurb: 'Spin again on Respin · ten prizes · Calm or Wild · 96% return', mod: lazy('./games/respinwheel.js'), art: gameArt.artRespinWheel },
+  { id: 'respinwheelboost', name: 'Respin Wheel Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a richer top prize · 102% return', mod: lazy('./games/respinwheel-boost.js'), art: gameArt.artRespinWheel },
+  { id: 'videopoker', name: 'Video Poker', cat: 'table', badge: 'NEW', blurb: 'Hold and draw · Jacks or Better · 96% return', mod: lazy('./games/videopoker.js'), art: gameArt.artVideoPoker },
+  { id: 'videopokerboost', name: 'Video Poker Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · hold and draw · 102% return', mod: lazy('./games/videopoker-boost.js'), art: gameArt.artVideoPoker },
+  { id: 'andarbahar', name: 'Andar Bahar', cat: 'table', badge: 'NEW', blurb: 'Andar or Bahar · match the joker · 96% to 98% return', mod: lazy('./games/andarbahar.js'), art: gameArt.artAndarBahar },
+  { id: 'andarbaharboost', name: 'Andar Bahar Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · richer pays · 102% return', mod: lazy('./games/andarbahar-boost.js'), art: gameArt.artAndarBahar },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -895,6 +901,12 @@ TRACK_FOR.frogpond = 'lounge';
 TRACK_FOR.frogpondboost = 'lounge';
 TRACK_FOR.sealedbid = 'lounge';
 TRACK_FOR.sealedbidboost = 'lounge';
+TRACK_FOR.respinwheel = 'lounge';
+TRACK_FOR.respinwheelboost = 'lounge';
+TRACK_FOR.videopoker = 'lounge';
+TRACK_FOR.videopokerboost = 'lounge';
+TRACK_FOR.andarbahar = 'lounge';
+TRACK_FOR.andarbaharboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
@@ -1053,9 +1065,12 @@ function openNumbers() {
   const realitySel = h('select', { 'aria-label': 'Reality check interval' }, [10, 20, 30, 60].map((m) => h('option', { value: m, text: m + ' minutes', selected: m === st.realityMinutes })));
 
   // Master switch for Turbo and Auto spins: OFF works at once, ON only takes effect tomorrow.
+  // A press does what the button reads, not what the save says now: another tab may have turned them off since it was
+  // painted, and a press on "Turn off" must never schedule them back on.
+  let shownOn = false;
   const quickState = h('strong', {});
   const quickBtn = h('button', { class: 'btn btn-ghost', onclick: () => {
-    if (store.quickAllowed()) {
+    if (shownOn) {
       store.setQuickAllowed(false);
       toast('Turbo and Auto spins are off');
     } else {
@@ -1065,7 +1080,7 @@ function openNumbers() {
     paintQuick();
   } });
   const paintQuick = () => {
-    const on = store.quickAllowed();
+    const on = (shownOn = store.quickAllowed());
     const waiting = store.getState().nextQuickAllowed === true;
     quickState.textContent = on ? 'On' : waiting ? 'Off, comes back tomorrow' : 'Off';
     quickBtn.textContent = on ? 'Turn off' : waiting ? 'Waiting for tomorrow' : 'Turn on (from tomorrow)';
@@ -1074,10 +1089,14 @@ function openNumbers() {
   };
   paintQuick();
   const pace = se.seconds >= 120 ? (se.rounds / (se.seconds / 60)).toFixed(1) + ' rounds a minute' : '—';
+  // The Progress and Arcade pages were only linked from the lobby's progress card, far down the lobby. A link closes the dialog
+  // itself, so the new page keeps the focus (closing on the route change would hand it back to "Your numbers").
+  const pageLink = (href, text) => h('a', { class: 'btn btn-ghost', href, text, onclick: (e) => e.target.closest('.modal').querySelector('.modal-actions button').click() });
 
   const body = h(
     'div',
     { class: 'numbers' },
+    h('div', { class: 'setting wrap' }, pageLink('#/progress', 'Progress'), pageLink('#/arcade', 'Arcade')),
     h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}\u00a0· ${se.rounds}\u00a0rounds\u00a0· ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
     h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favored games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
@@ -1097,6 +1116,8 @@ function openNumbers() {
     } }))),
   );
   modal({ title: 'Your numbers', body, className: 'wide', actions: [{ label: 'Close', value: true, primary: true }] });
+  // The switch follows a change made elsewhere (another tab, or midnight) while the dialog is open.
+  const off = store.subscribe(() => (quickBtn.isConnected ? paintQuick() : off()));
 }
 
 // ---- reality check ------------------------------------------------------------------------------
@@ -1110,6 +1131,7 @@ async function reality() {
   const choice = await modal({
     title: `${st.realityMinutes} minutes of play`,
     dismissible: false,
+    noDefault: true, // the check can open in the middle of a key run or a tap: none of those may choose
     body: h('div', {}, h('p', { text: `This session: ${fmtSigned(se.net)}over ${se.rounds} rounds.` }), h('p', { class: 'muted', text: 'Is this still how you want to spend the next while?' })),
     actions: [
       { label: 'I am done for today', value: 'day', primary: true },
@@ -1120,7 +1142,8 @@ async function reality() {
   duck(false);
   if (choice === 'day' || choice === 30) {
     store.startBreak(choice);
-    location.hash = '#/';
+    // leave the game first and let the route run: a hash change after the lock opens would close it and take its focus
+    if (location.hash !== '#/') await new Promise((done) => { window.addEventListener('hashchange', done, { once: true }); location.hash = '#/'; });
     showLock(store.lockReason());
   }
   realityOpen = false;

@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { STRIP, STOPS, PAY, returnFor } from './tworeel-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const SPIN_TICKS = 12;
@@ -19,6 +20,7 @@ export function mountTwoReel(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => spin());
 
   const reelCells = [0, 1].map(() => h('div', { class: 'tw-reel', style: REEL }, symImg(null)));
@@ -57,6 +59,12 @@ export function mountTwoReel(root, ctx, { pay, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Spinning…';
     const row = [randInt(STOPS), randInt(STOPS)].map((s) => STRIP[s]);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const ret = returnFor(stake, row, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let t = 0; t < SPIN_TICKS; t++) {
         reelCells.forEach((cell) => cell.replaceChildren(symImg(STRIP[randInt(STOPS)])));
@@ -67,9 +75,7 @@ export function mountTwoReel(root, ctx, { pay, title, subtitle, note }) {
     reelCells.forEach((cell, i) => cell.replaceChildren(symImg(row[i])));
     sfx('spin');
     await sleep(reducedMotion() ? 0 : 250);
-    const ret = returnFor(stake, row, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (ret === 0) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -107,6 +113,7 @@ export function mountTwoReel(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };
