@@ -1,6 +1,8 @@
 # Lane: features
 
 Usage figures: five-hour figure: not visible; weekly figure: not visible (checked 2026-12-23, this session has no usage display).
+The five-hour limit was reached once on 2026-12-23 and stopped five parallel agents before they committed; it reset at 07:10 UTC.
+Since then the lane runs one or two agent sections at a time, and each agent commits after every item.
 
 ## Goal
 
