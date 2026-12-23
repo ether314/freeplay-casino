@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { RETURN, NAMES, hand, returnFor } from './fourdice-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -28,6 +29,7 @@ export function mountFourDice(root, ctx, { table, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
   const diceEls = Array.from({ length: DICE }, () => h('div', { class: 'ck-die', text: FACES[0] }));
@@ -65,6 +67,13 @@ export function mountFourDice(root, ctx, { table, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Rolling…';
     const faces = Array.from({ length: DICE }, () => randInt(6) + 1);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const name = hand(faces);
+    const ret = returnFor(stake, name, table);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
@@ -73,10 +82,7 @@ export function mountFourDice(root, ctx, { table, title, subtitle, note }) {
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
-    const name = hand(faces);
-    const ret = returnFor(stake, name, table);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = faces.join(' · ');
     if (ret === 0) {
       sfx('lose');
@@ -117,6 +123,7 @@ export function mountFourDice(root, ctx, { table, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

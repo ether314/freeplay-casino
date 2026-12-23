@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { RTP, odds, payoutFor } from './hilo-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -35,6 +36,8 @@ export function mountHiLo(root, ctx, { rtp, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   let current = null; // { rank, suit }
+  let dead = false;
+  const owed = owedRound(); // what a dealt card or a call in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => (current ? call('higher') : deal()));
 
   const table = h('div', { class: 'felt hl-felt' });
@@ -79,12 +82,24 @@ export function mountHiLo(root, ctx, { rtp, title, subtitle, note }) {
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = !idle));
   }
 
+  // Owed while a round is on: the stake while the card waits for its call, then the drawn result of the call. Paying ends the round,
+  // so a page brought back from the browser's cache cannot call on a card whose stake already came back.
+  function owe(ret) {
+    owed.set(() => {
+      current = null;
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+      paint();
+    });
+  }
+
   function deal() {
     if (busy || current) return;
     if (!ctx.ensurePlayable()) return;
     if (bet < MIN_BET) return toast('Pick a bet first.');
     if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     current = { rank: randInt(13) + 1, suit: SUITS[randInt(4)], stake: bet };
+    owe(bet);
     cardSlot.replaceChildren(cardEl(current.rank, current.suit));
     nextSlot.replaceChildren(h('div', { class: 'hl-card ghost' }));
     sfx('card');
@@ -102,10 +117,6 @@ export function mountHiLo(root, ctx, { rtp, title, subtitle, note }) {
     higherBtn.disabled = lowerBtn.disabled = true;
     const r2 = randInt(13) + 1;
     const suit = SUITS[randInt(4)];
-    if (!reducedMotion()) await sleep(PAUSE_MS / 2);
-    nextSlot.replaceChildren(cardEl(r2, suit, 'flip-in'));
-    sfx('card');
-    if (!reducedMotion()) await sleep(PAUSE_MS / 2);
 
     let ret = 0;
     let text;
@@ -125,8 +136,14 @@ export function mountHiLo(root, ctx, { rtp, title, subtitle, note }) {
       kind = 'lose';
       text = `${RANKS[r2 - 1]}. Not this time.`;
     }
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owe(ret); // drawn: leaving while the card turns pays it
+    if (!reducedMotion()) await sleep(PAUSE_MS / 2);
+    if (dead) return;
+    nextSlot.replaceChildren(cardEl(r2, suit, 'flip-in'));
+    sfx('card');
+    if (!reducedMotion()) await sleep(PAUSE_MS / 2);
+    if (dead) return;
+    owed.pay();
     resultGlow(root, ret, stake);
     current = null;
     busy = false;
@@ -162,7 +179,9 @@ export function mountHiLo(root, ctx, { rtp, title, subtitle, note }) {
   );
   return {
     unmount() {
-      offSpace(); // a round already in flight still settles, so no stake can vanish
+      dead = true;
+      offSpace();
+      owed.close(); // a card waiting for its call returns the stake; a call in flight is paid its drawn result
     },
   };
 }

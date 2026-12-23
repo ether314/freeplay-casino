@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { COUPLES, GUESTS, SEATINGS, NAMES, COUNTS, PAYS, WILD_PAYS, togetherAt, returnFor } from './seatingchart-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -29,6 +30,7 @@ export function mountSeats(root, ctx, { pays: calmPays, wild: wildPays, title, p
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const tiles = Array.from({ length: GUESTS }, (_, i) => h('div', { class: 'sch-seat empty', 'data-i': String(i), 'aria-hidden': 'true', text: '' }));
@@ -91,6 +93,9 @@ export function mountSeats(root, ctx, { pays: calmPays, wild: wildPays, title, p
     clearSeats();
     const order = Array.from({ length: GUESTS }, (_, i) => i);
     for (let i = GUESTS - 1; i > 0; i--) { const j = randInt(i + 1); [order[i], order[j]] = [order[j], order[i]]; }
+    const pays = tables();
+    const ret = returnFor(stake, order, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < GUESTS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 25 : 130);
       if (dead) return;
@@ -112,10 +117,7 @@ export function mountSeats(root, ctx, { pays: calmPays, wild: wildPays, title, p
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, order, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     const k = at.length;
     board.dataset.seating = order.join('');
@@ -174,5 +176,5 @@ export function mountSeats(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

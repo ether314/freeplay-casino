@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { MEN, WOMEN, PROFILES, BANDS, COUNTS, PAYS, WILD_PAYS, PERMS, outcomeOf, returnFor } from './stablematch-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -30,6 +31,7 @@ export function mountMatch(root, ctx, { pays: calmPays, wild: wildPays, title, p
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const menRows = MEN.map((m, i) => h('div', { class: 'sm-row', 'data-person': m }, h('b', { text: m }), h('span', { class: 'sm-list', text: '–' })));
@@ -97,6 +99,9 @@ export function mountMatch(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const digits = Array.from({ length: 6 }, () => randInt(6));
     const id = digits.reduce((acc, d, i) => acc + d * 6 ** i, 0);
     const o = outcomeOf(id);
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < 6; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 110);
       if (dead) return;
@@ -126,10 +131,7 @@ export function mountMatch(root, ctx, { pays: calmPays, wild: wildPays, title, p
     o.match.forEach((w, m) => pairs.append(h('span', { class: 'sm-pair' + (o.profile.men[m][0] === w ? ' first' : ''), 'data-pair': MEN[m] + WOMEN[w], text: `${MEN[m]}–${WOMEN[w]}` })));
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 280);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.profile = String(id);
     board.dataset.match = o.match.map((w) => WOMEN[w]).join('');
@@ -190,5 +192,5 @@ export function mountMatch(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

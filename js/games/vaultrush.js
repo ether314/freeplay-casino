@@ -9,6 +9,7 @@ import { PAYTABLE, LINES } from './slots-math.js';
 import { STRIP_LENGTH, gridAt, evaluate, coinCells, pickCoin, runBonus, TRIGGER, CELLS, START_RESPINS, GRAND, COIN_TABLE } from './holdwin-math.js';
 import { createReels, buildStage, clearWins, showWins, flashCells } from './slotkit.js';
 import { createPlayControls, pace, isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 
 const BETS = [100, 200, 500, 1000, 2500, 5000];
 const LABEL = { cherry: 'Ruby', lemon: 'Topaz', grape: 'Amethyst', bell: 'Emerald', bar: 'Gold bars', seven: 'Lucky 7', diamond: 'Diamond', crown: 'Crown', coin: 'Bonus coin' };
@@ -22,8 +23,10 @@ export function mount(root, ctx) {
   const scale = ctx.scale ?? 1;
   const title = ctx.title ?? 'VAULT RUSH';
   const { store } = ctx;
+  const owed = owedRound(); // what a spin in flight still owes (js/games/owed.js)
   let betIdx = 2;
   let busy = false;
+  let alive = true;
   let grid = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
 
   const rl = createReels({ img, filler: rndSym });
@@ -39,7 +42,8 @@ export function mount(root, ctx) {
     betEl.textContent = fmt(BETS[betIdx]);
   }
 
-  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx] });
+  const keepLine = ctx.title ? 'On average the machine pays back about ₿102 for every ₿100 you put through it.' : 'On average the machine keeps about ₿1 of every ₿100 you put through it.'; // the Boost fallback passes its title
+  const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], keepLine });
   const kit = buildStage({ theme: 'vault', title, tagline: `${TRIGGER} or more bonus coins start Hold & Win.`, reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
   controls.attach(kit.cabinet);
 
@@ -78,10 +82,16 @@ export function mount(root, ctx) {
     el.replaceChildren(h('div', { class: 'hw-coin' }, coin.jackpot ? h('span', { class: 'jp', text: coin.jackpot }) : null, h('span', { class: 'amt', text: fmt(coin.mult * bet) })));
   }
 
-  async function playBonus(base, bet) {
+  // The Hold & Win feature, drawn with the reels so leaving mid-feature still pays it.
+  function drawBonus(base) {
     const start = new Array(CELLS).fill(null);
     for (const idx of coinCells(base)) start[idx] = pickCoin(randInt, scale);
-    const result = runBonus(start, randInt, scale);
+    return { start, result: runBonus(start, randInt, scale) };
+  }
+
+  /** Plays a drawn feature on the board. Returns { total, grand }, or null if the player left (it is paid already). */
+  async function playBonus({ start, result }, bet) {
+    const wait = (ms) => sleep(ms).then(() => alive);
     cellEls.forEach((c) => {
       c.className = 'hw-cell';
       c.replaceChildren();
@@ -95,7 +105,7 @@ export function mount(root, ctx) {
     setDots(START_RESPINS);
     kit.cabinet.classList.add('bonus');
     rl.reelsEl.replaceWith(board);
-    await sleep(500);
+    if (!(await wait(500))) return null;
     start.forEach((c, i) => {
       if (c) {
         setCoin(i, c, bet);
@@ -103,12 +113,12 @@ export function mount(root, ctx) {
       }
     });
     hwTotal.textContent = fmt(running);
-    await sleep(900);
+    if (!(await wait(900))) return null;
     for (const step of result.steps) {
       const empties = cellEls.filter((c) => !c.classList.contains('filled'));
       empties.forEach((c) => c.classList.add('spinning'));
       sfx('respin');
-      await sleep(700);
+      if (!(await wait(700))) return null;
       empties.forEach((c) => c.classList.remove('spinning'));
       for (const idx of step.landed) {
         setCoin(idx, result.cells[idx], bet);
@@ -116,7 +126,7 @@ export function mount(root, ctx) {
       }
       hwTotal.textContent = fmt(running);
       setDots(step.respins);
-      await sleep(step.landed.length ? 700 : 350);
+      if (!(await wait(step.landed.length ? 700 : 350))) return null;
     }
     if (result.grand) {
       running += GRAND * scale * bet;
@@ -124,9 +134,9 @@ export function mount(root, ctx) {
       jackpotEls.GRAND.el.classList.add('hit');
       coinShower(180);
       winBanner('GRAND JACKPOT', GRAND * scale * bet);
-      await sleep(1800);
+      if (!(await wait(1800))) return null;
     }
-    await sleep(600);
+    if (!(await wait(600))) return null;
     board.replaceWith(rl.reelsEl);
     kit.cabinet.classList.remove('bonus');
     return { total: result.totalMult * bet, grand: result.grand };
@@ -150,14 +160,29 @@ export function mount(root, ctx) {
 
     const p = pace();
     const next = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
+    const res = evaluate(next, bet, pay);
+    const coins = coinCells(next);
+    const feature = coins.length >= TRIGGER;
+    const drawn = feature ? drawBonus(next) : null;
+    // the round is decided: leaving while it plays pays all of it (js/games/owed.js)
+    let linePaid = false;
+    const payLine = () => {
+      if (!linePaid && res.total > 0) store.payout(res.total);
+      linePaid = true;
+    };
+    owed.set(() => {
+      payLine();
+      if (drawn) store.payout(drawn.result.totalMult * bet);
+      controls.finish({ auto });
+    });
     const base = reducedMotion() ? Math.min(120, p.reel) : p.reel;
     await Promise.all(next.map((col, i) => rl.spinReel(i, col, grid[i], base + i * p.stagger)));
+    if (!alive) return { spun: false };
     grid = next;
 
-    const res = evaluate(grid, bet, pay);
     let total = res.total;
     if (res.total > 0) {
-      store.payout(res.total);
+      payLine(); // the line win lands as the reels stop; a feature and the round stay owed
       const quiet = isQuietWin(res.total, bet);
       showWins(kit, rl, res.wins, { quiet });
       countUp(winEl, res.total, Math.min(700, p.count));
@@ -167,16 +192,15 @@ export function mount(root, ctx) {
       sfx('lose');
     }
 
-    const coins = coinCells(grid);
-    const feature = coins.length >= TRIGGER;
     if (feature) {
       flashCells(kit, rl, coins.map((i) => [i % 5, Math.floor(i / 5)]));
       kit.winLines.textContent = `${coins.length} bonus coins! Hold & Win starts…`;
       spinBtn.textContent = 'BONUS';
       sfx('bonus');
       await sleep(1500);
-      const bonus = await playBonus(grid, bet);
-      store.payout(bonus.total);
+      if (!alive) return { spun: false };
+      const bonus = await playBonus(drawn, bet);
+      if (!bonus) return { spun: false };
       total += bonus.total;
       countUp(winEl, total, 900);
       kit.winLines.textContent = `Hold & Win paid ${fmt(bonus.total)}.`;
@@ -190,7 +214,7 @@ export function mount(root, ctx) {
       winBanner('BIG WIN', total);
     }
 
-    controls.finish({ auto });
+    owed.pay();
     busy = false;
     spinning(kit.cabinet, false);
     resultGlow(kit.cabinet, total, bet);
@@ -202,17 +226,21 @@ export function mount(root, ctx) {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
       h('tr', {}, h('td', {}, img(n)), h('td', { text: LABEL[n] + (n === 'crown' ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
     );
-    const jackpots = COIN_TABLE.filter((c) => c.jackpot).map((c) => `${c.jackpot} ×${c.mult}`).join(', ');
+    // the boosted variant pays its coins, jackpots and GRAND on the coin scale, so the text states those figures
+    const x = (m) => String(Number((m * scale).toFixed(2)));
+    const jackpots = COIN_TABLE.filter((c) => c.jackpot).map((c) => `${c.jackpot} ×${x(c.mult)}`).join(', ');
     modal({
-      title: 'Vault Rush paytable',
+      title: ctx.title ? 'Vault Rush Boost paytable' : 'Vault Rush paytable',
       className: 'wide',
       body: h(
         'div',
         { class: 'paytable' },
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted', text: `Line values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild.` }),
-        h('p', { class: 'muted', text: `Hold & Win: ${TRIGGER} or more bonus coins anywhere lock in place and start the feature with ${START_RESPINS} respins. Each new coin resets the respins to ${START_RESPINS}. It ends when you run out of respins or all ${CELLS} cells are full. Coins pay between 0.5× and 10× your bet, plus ${jackpots}. Filling every cell adds the GRAND, ×${GRAND} your bet.` }),
-        h('p', { class: 'honest', text: 'Long-run return is about 99%: on average the game keeps about ₿1 of every ₿100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins, so most sessions never see it.' }),
+        h('p', { class: 'muted', text: `Hold & Win: ${TRIGGER} or more bonus coins anywhere lock in place and start the feature with ${START_RESPINS} respins. Each new coin resets the respins to ${START_RESPINS}. It ends when you run out of respins or all ${CELLS} cells are full. Coins pay between ${x(0.5)}× and ${x(10)}× your bet, plus ${jackpots}. Filling every cell adds the GRAND, ×${x(GRAND)} your bet.` }),
+        h('p', { class: 'honest', text: ctx.title
+          ? 'Long-run return is about 102%: on average the game pays back about ₿102 for every ₿100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins, so most sessions never see it.'
+          : 'Long-run return is about 99%: on average the game keeps about ₿1 of every ₿100 wagered. About a third of the return comes from Hold & Win, which lands roughly once in 120 spins, so most sessions never see it.' }),
       ),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
@@ -238,9 +266,11 @@ export function mount(root, ctx) {
 
   return {
     unmount() {
+      alive = false;
       controls.destroy();
       kit.destroy();
       document.removeEventListener('keydown', onKey);
+      owed.close(); // a spin in flight is paid now
     },
   };
 }

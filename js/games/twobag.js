@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { PICKS, MULTIPLES, drawBalls, redCount, returnFor } from './twobag-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 420;
@@ -33,6 +34,7 @@ export function mountTwoBag(root, ctx, { multiples, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = null;
   const offSpace = onSpace(() => roll());
 
@@ -93,6 +95,12 @@ export function mountTwoBag(root, ctx, { multiples, title, subtitle, note }) {
 
     // The draw is decided now and shown one ball at a time.
     const drawn = drawBalls(randInt);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const ret = returnFor(stake, chosen, drawn, multiples);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let t = 0; t < 2; t++) {
         sfx('tick');
@@ -108,10 +116,8 @@ export function mountTwoBag(root, ctx, { multiples, title, subtitle, note }) {
     }
 
     const reds = redCount(drawn);
-    const ret = returnFor(stake, chosen, drawn, multiples);
     const won = ret > 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const countText = reds === 0 ? 'no red' : reds === 1 ? 'one red' : 'both red';
     const label = `Drawn ${NAME[drawn[0]]} and ${NAME[drawn[1]]}, ${countText}`;
     if (!won) {
@@ -145,6 +151,7 @@ export function mountTwoBag(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

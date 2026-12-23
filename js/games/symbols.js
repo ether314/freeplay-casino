@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SYMBOLS, PER_MATCH, matches, returnFor } from './symbols-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 900;
@@ -18,6 +19,7 @@ export function mountSymbols(root, ctx, { perMatch, title, subtitle, note }) {
   let bet = 500;
   let pick = 0;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
   const dice = [0, 1, 2].map(() => h('div', { class: 'ck-die', style: 'width:92px;height:92px;display:grid;place-items:center' }, symImg('cherry', '70%')));
@@ -68,6 +70,13 @@ export function mountSymbols(root, ctx, { perMatch, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Rolling…';
     const faces = [randInt(6), randInt(6), randInt(6)];
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const k = matches(pick, faces);
+    const ret = returnFor(stake, k, perMatch);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         dice.forEach((d) => d.replaceChildren(symImg(SYMBOLS[randInt(6)], '70%')));
@@ -76,10 +85,7 @@ export function mountSymbols(root, ctx, { perMatch, title, subtitle, note }) {
       }
     }
     faces.forEach((f, i) => dice[i].replaceChildren(symImg(SYMBOLS[f], '70%')));
-    const k = matches(pick, faces);
-    const ret = returnFor(stake, k, perMatch);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const name = SYMBOLS[pick];
     if (k === 0) {
       sfx('lose');
@@ -118,6 +124,7 @@ export function mountSymbols(root, ctx, { perMatch, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

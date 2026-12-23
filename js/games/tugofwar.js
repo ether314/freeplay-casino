@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { ROUNDS, SETS, BANDS, COUNTS, PAYS, WILD_PAYS, rollsOf, pull, bandOf, returnFor } from './tugofwar-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -29,6 +30,7 @@ export function mountTug(root, ctx, { pays: calmPays, wild: wildPays, title, pct
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const cards = Array.from({ length: ROUNDS }, (_, i) => h('div', { class: 'tgw-card empty', 'data-i': String(i), 'aria-hidden': 'true' }, h('small', { text: `Round ${i + 1}` }), h('span', { class: 'tgw-red', text: '' }), h('span', { class: 'tgw-blue', text: '' }), h('b', { class: 'tgw-move', text: '' })));
@@ -94,6 +96,9 @@ export function mountTug(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const id = Array.from({ length: ROUNDS * 2 }, () => randInt(6)).reduce((acc, d, i) => acc + d * 6 ** i, 0);
     const rounds = rollsOf(id);
     const g = pull(rounds);
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < ROUNDS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 520);
       if (dead) return;
@@ -112,10 +117,7 @@ export function mountTug(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     const dist = Math.abs(g.end);
     board.dataset.rolls = rounds.map(([r, b]) => `${r}-${b}`).join(' ');
@@ -176,5 +178,5 @@ export function mountTug(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

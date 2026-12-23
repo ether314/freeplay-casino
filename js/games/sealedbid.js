@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { RANKS, BIDS, PAYS, houseOf, resultOf, returnFor } from './sealedbid-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -24,6 +25,8 @@ export function mountBid(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | pick | wait
   let round = null; // { stake, n }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const house = h('div', { class: 'sbd-card down', 'aria-live': 'polite', text: '?' });
@@ -67,6 +70,7 @@ export function mountBid(root, ctx, { pays, title, pct }) {
     ['outcome', 'bid', 'house', 'result'].forEach((k) => delete board.dataset[k]);
     reset();
     round = { stake: bet, n: randInt(RANKS) };
+    owe(bet); // nothing is shown yet: leaving gives the stake back
     board.dataset.outcome = String(round.n);
     phase = 'pick';
     message.className = 'dice-message';
@@ -83,13 +87,13 @@ export function mountBid(root, ctx, { pays, title, pct }) {
     bidBtns[i].classList.add('picked');
     board.dataset.bid = String(BIDS[i]);
     mine.textContent = String(BIDS[i]); mine.classList.remove('down'); mine.classList.add('up');
+    const ret = returnFor(stake, i, n, pays);
+    owe(ret);
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
     if (dead) return;
     const res = resultOf(i, n);
-    const ret = returnFor(stake, i, n, pays);
     house.textContent = String(houseOf(n)); house.classList.remove('down'); house.classList.add('up');
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.house = String(houseOf(n));
     board.dataset.result = res;
@@ -151,8 +155,8 @@ export function mountBid(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the bid) returns the stake: nothing was decided
-      if (round && phase === 'pick') { store.payout(round.stake); store.finishRound(); }
+      // leaving mid-round: the stake back before the bid, the bid's pay once it is placed
+      owed.close();
       round = null;
     },
   };

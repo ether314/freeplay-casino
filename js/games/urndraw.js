@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { DICE, HANDS, COUNTS, PAYS, WILD_PAYS, COLORS, handOf, scoringAt, rollOf, drawNumber, returnFor } from './urndraw-math.js';
 const ROLLS = 120;
@@ -28,6 +29,7 @@ export function mountUrn(root, ctx, { pays: calmPays, wild: wildPays, title, pct
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const NAMES = { red: 'Red', blue: 'Blue', gold: 'Gold' };
   const tiles = Array.from({ length: DICE }, (_, i) => h('div', { class: 'urn-die empty', 'data-i': String(i), 'aria-hidden': 'true' }, h('b', { text: '' }), h('small', { text: '' })));
@@ -92,6 +94,9 @@ export function mountUrn(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     while (picks.length < DICE) { const b = randInt(6); if (!picks.includes(b)) picks.push(b); }
     const id = drawNumber(picks);
     const dice = rollOf(id);
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < DICE; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
@@ -106,10 +111,7 @@ export function mountUrn(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     handEl.textContent = `Hand: ${HANDS[hand]}`;
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.roll = String(id);
     board.dataset.faces = dice.join('');
@@ -167,5 +169,5 @@ export function mountUrn(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

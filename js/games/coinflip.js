@@ -6,6 +6,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 
 export const RTP = 1.02;
 export const PAYOUT_NUM = 204; // 2.04 in hundredths: 2 × RTP
@@ -20,6 +21,7 @@ export function mount(root, ctx) {
   let bet = 500;
   let call = 'heads';
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let spun = 0; // total degrees the coin has turned
   const offSpace = onSpace(() => flip());
 
@@ -80,12 +82,16 @@ export function mount(root, ctx) {
     spun = Math.floor(spun / 360) * 360 + 4 * 360 + (result === 'tails' ? 180 : 0);
     coin.style.transition = reducedMotion() ? 'none' : `transform ${FLIP_MS}ms cubic-bezier(.2,.7,.2,1)`;
     coin.style.transform = `rotateX(${spun}deg)`;
-    if (!reducedMotion()) await sleep(FLIP_MS);
-
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
     const won = result === call;
     const ret = won ? payoutFor(stake) : 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
+    if (!reducedMotion()) await sleep(FLIP_MS);
+
+    owed.pay();
     resultGlow(root, ret, stake);
     if (!won) {
       sfx('lose');
@@ -128,6 +134,7 @@ export function mount(root, ctx) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

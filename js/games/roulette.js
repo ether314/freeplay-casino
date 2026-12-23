@@ -6,6 +6,7 @@ import { webglAvailable } from '../three-kit.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { REDS, colorOf, multipleFor, BASE_TOTALS } from './roulette-math.js';
+import { owedRound } from './owed.js';
 
 const ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
 const CHIPS = [100, 500, 1000, 5000];
@@ -52,6 +53,7 @@ export function mount(root, ctx) {
 /** The wheel, the table and the bets. `totals` sets what a win pays (BASE_TOTALS, or BOOST_TOTALS for the boost). */
 export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = '' }) {
   const { store } = ctx;
+  const owed = owedRound(); // what a spin in flight still owes (js/games/owed.js)
   let chip = 500;
   let busy = false;
   let wheelAngle = 0;
@@ -220,19 +222,26 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     clearHits();
 
     const n = randInt(37);
-    await animateSpin(n);
-
     let ret = 0;
+    const won = [];
     for (const [key, amt] of bets) {
       const m = multipleFor(key, n, totals);
       if (m) {
         ret += amt * m;
-        spots.get(key).btn.classList.add('hit');
+        won.push(key);
       }
     }
+    // the number is drawn: leaving while the wheel turns pays it (js/games/owed.js)
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
+    await animateSpin(n);
+    if (!alive) return;
+
+    for (const key of won) spots.get(key).btn.classList.add('hit');
     spots.get('n:' + n).btn.classList.add('hit');
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     resultGlow(root, ret, stake);
     sfx(ret > 0 ? 'win' : 'lose');
     resultEl.textContent = String(n);
@@ -294,6 +303,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
   return {
     unmount() {
       alive = false;
+      owed.close(); // a spin in flight is paid before the wheel is torn down
       wheel3d?.dispose();
     },
   };

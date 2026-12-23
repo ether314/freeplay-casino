@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { TOTALS, returnFor, BOOST_NUM } from './twodice-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -18,6 +19,7 @@ export function mountTwoDice(root, ctx, { num, title, subtitle, note }) {
   let bet = 500;
   let pick = 7;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
   const diceEls = [0, 1].map(() => h('div', { class: 'ck-die', text: FACES[0] }));
@@ -70,6 +72,14 @@ export function mountTwoDice(root, ctx, { num, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Rolling…';
     const faces = [randInt(6) + 1, randInt(6) + 1];
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const total = faces[0] + faces[1];
+    const won = total === pick;
+    const ret = won ? returnFor(stake, total, num) : 0;
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
@@ -78,12 +88,8 @@ export function mountTwoDice(root, ctx, { num, title, subtitle, note }) {
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
-    const total = faces[0] + faces[1];
-    const won = total === pick;
     // Pay on the stake, not the displayed figure: the payout is the exact integer return for the stake.
-    const ret = won ? returnFor(stake, total, num) : 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -126,6 +132,7 @@ export function mountTwoDice(root, ctx, { num, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

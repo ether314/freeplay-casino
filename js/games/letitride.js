@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { PAY, BETS, HAND_NAME, handKey, handPay, ridesFirst, ridesSecond, returnUnits } from './letitride-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 420;
@@ -38,6 +39,8 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
   let cards = null;
   let stayFirst = false;
   let stayFinal = false;
+  let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const player = Array.from({ length: 3 }, (_, i) => h('div', { class: 'lr-card', style: BLANK, text: '·', 'aria-label': `Your card ${i + 1}` }));
@@ -108,14 +111,17 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
       [deck[k], deck[j]] = [deck[j], deck[k]];
     }
     cards = deck.slice(0, 5);
+    owe(false, false); // leaving now withdraws both bets; the third rides, as it always does
     for (let i = 0; i < 3; i++) {
       if (!reducedMotion()) {
         sfx('tick');
         await sleep(ROLL_MS / 2);
+        if (dead) return;
       }
       showCard(player[i], cards[i]);
       sfx('flip');
       await sleep(ROLL_MS / 2);
+      if (dead) return;
     }
 
     const suggestion = ridesFirst(cards.slice(0, 3)) ? 'ride' : 'withdraw';
@@ -129,10 +135,12 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
     if (state === 'first') {
       stayFirst = stay;
       state = 'busy';
+      owe(stayFirst, false);
       paint();
       showCard(community[0], cards[3]);
       sfx('flip');
       await sleep(ROLL_MS);
+      if (dead) return;
       const suggestion = ridesSecond(cards.slice(0, 4)) ? 'ride' : 'withdraw';
       state = 'second';
       message.textContent = `Bet 2: ride or withdraw? The house suggests ${suggestion}.`;
@@ -140,12 +148,20 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
     } else if (state === 'second') {
       stayFinal = stay;
       state = 'busy';
+      owe(stayFirst, stayFinal);
       paint();
       showCard(community[1], cards[4]);
       sfx('flip');
       await sleep(ROLL_MS);
+      if (dead) return;
       resolve();
     }
+  }
+
+  /** What leaving now pays: the drawn hand with these choices, where a bet not yet decided is withdrawn (its stake comes back). */
+  function owe(first, final) {
+    const ret = Math.round(bet * returnUnits(handPay(cards, table), first, final));
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   }
 
   function resolve() {
@@ -154,8 +170,7 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
     const handName = HAND_NAME[handKey(cards)];
     const units = returnUnits(handPay(cards, table), stayFirst, stayFinal);
     const ret = Math.round(stake * units);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (ret > wager) {
       sfx('cashout');
       message.className = 'dice-message win';
@@ -195,7 +210,9 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       offSpace();
+      owed.close();
     },
   };
 }

@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { TARGET, PICKS, MULTIPLES, rollChain, totalOf, returnFor } from './sixagain-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 420;
@@ -31,6 +32,7 @@ export function mountSixAgain(root, ctx, { multiples, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = null;
   const offSpace = onSpace(() => roll());
 
@@ -91,6 +93,12 @@ export function mountSixAgain(root, ctx, { multiples, title, subtitle, note }) {
     // The whole chain is decided now and shown one die at a time: a six rolls again, any other face ends it.
     const rolls = rollChain(randInt);
     let running = 0;
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const ret = returnFor(stake, chosen, rolls, multiples);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (const face of rolls) {
       const el = h('div', { class: 'sa-die', style: BLANK, text: '·', 'aria-label': 'Die' });
       row.append(el);
@@ -111,10 +119,8 @@ export function mountSixAgain(root, ctx, { multiples, title, subtitle, note }) {
 
     const total = totalOf(rolls);
     const reached = total >= TARGET;
-    const ret = returnFor(stake, chosen, rolls, multiples);
     const won = ret > 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = `${rolls.join(' · ')} = ${total}`;
     const outcome = reached ? `Reached ${TARGET}` : `Stayed under ${TARGET}`;
     if (!won) {
@@ -149,6 +155,7 @@ export function mountSixAgain(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, JACKPOT, payMultiple } from './keno-math.js';
+import { owedRound } from './owed.js';
 
 export const RTP = 0.96;
 export const SPOTS = 10;
@@ -43,6 +44,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
   let bet = 500;
   let picks = new Set();
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => play());
 
   const board = h('div', { class: 'kn-board', role: 'group', 'aria-label': 'Numbers 1 to 80' });
@@ -124,6 +126,14 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
 
     const numbers = drawNumbers();
     const hits = new Set();
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const matches = hits.size;
+    const mult = payMultiple(matches, pay, jackpot);
+    const ret = Math.round(stake * mult);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < numbers.length; i++) {
       const n = numbers[i];
       const isHit = picks.has(n);
@@ -134,11 +144,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
       if (!reducedMotion()) await sleep(DRAW_MS);
     }
 
-    const matches = hits.size;
-    const mult = payMultiple(matches, pay, jackpot);
-    const ret = Math.round(stake * mult);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     resultGlow(root, ret, stake);
     if (matches === SPOTS) {
       sfx('big');
@@ -182,6 +188,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

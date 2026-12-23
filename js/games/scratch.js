@@ -8,6 +8,7 @@ import { randInt, shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { TIERS, tierFor } from './scratch-math.js';
+import { owedRound } from './owed.js';
 
 const SYMBOLS = ['star', 'bell', 'seven', 'diamond', 'crown', 'coin'];
 const CHIPS = [100, 500, 1000, 5000];
@@ -50,6 +51,7 @@ export function mountScratch(root, ctx, { tiers, title, subtitle, note }) {
   let bet = 500;
   let card = null; // { tier, grid, stake, revealed: Set }
   let busy = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => (card && !card.done ? revealAll() : buy()));
 
   let drag = false; // true while the pointer is held down, so sweeping across cells scratches them
@@ -106,6 +108,9 @@ export function mountScratch(root, ctx, { tiers, title, subtitle, note }) {
     if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
     const tier = tierFor(randInt(1000), tiers);
     card = { tier, grid: buildGrid(tier, tiers), stake: bet, revealed: new Set(), done: false };
+    // the card is decided now: leaving before the foil is off pays it, as scratching it would
+    const ret = tiers[tier].mult ? Math.floor(bet * tiers[tier].mult) : 0;
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     cells.forEach((c, i) => {
       c.foil.classList.remove('gone');
       c.cell.classList.remove('win', 'win-cell');
@@ -140,8 +145,7 @@ export function mountScratch(root, ctx, { tiers, title, subtitle, note }) {
     const { tier, stake } = card;
     const prize = tiers[tier];
     const ret = prize.mult ? Math.floor(stake * prize.mult) : 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     resultGlow(root, ret, stake);
     if (prize.mult) {
       cells.forEach((c, i) => {
@@ -183,6 +187,7 @@ export function mountScratch(root, ctx, { tiers, title, subtitle, note }) {
   return {
     unmount() {
       offSpace();
+      owed.close();
       document.removeEventListener('pointerup', onUp);
     },
   };

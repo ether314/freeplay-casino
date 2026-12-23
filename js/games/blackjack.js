@@ -8,6 +8,7 @@ import { webglAvailable } from '../three-kit.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { BASE_NATURAL_PAY } from './blackjack-rules.js';
+import { owedRound } from './owed.js';
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -56,6 +57,8 @@ export function mount(root, ctx) {
 export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
   const { store } = ctx;
   const naturalText = natural === BASE_NATURAL_PAY ? '3 to 2' : `${natural.toFixed(2)} to 1`;
+  const owed = owedRound(); // what the hand on the table still owes (js/games/owed.js)
+  let open = false; // a stake is on the table and not paid yet
   let shoe = newShoe();
   let player = [];
   let dealer = [];
@@ -76,9 +79,9 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
 
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
   const clearBtn = h('button', { class: 'btn btn-ghost', text: 'Clear', onclick: () => setBet(0) });
-  const hitBtn = h('button', { class: 'btn btn-primary big', text: 'Hit', onclick: () => hit() });
-  const standBtn = h('button', { class: 'btn btn-ghost big', text: 'Stand', onclick: () => stand() });
-  const doubleBtn = h('button', { class: 'btn btn-ghost big', text: 'Double', onclick: () => doubleDown() });
+  const hitBtn = h('button', { class: 'btn btn-primary big', text: 'Hit', onclick: () => (open ? hit() : nextHand()) });
+  const standBtn = h('button', { class: 'btn btn-ghost big', text: 'Stand', onclick: () => (open ? stand() : nextHand()) });
+  const doubleBtn = h('button', { class: 'btn btn-ghost big', text: 'Double', onclick: () => (open ? doubleDown() : nextHand()) });
 
   const betPanel = h(
     'div',
@@ -128,6 +131,47 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     return shoe.pop();
   };
 
+  // How a hand ends from its cards and the stake on it: [what comes back, what the table says, win, lose or push].
+  function judge(pHand, dHand, stake) {
+    const p = score(pHand).total;
+    const d = score(dHand).total;
+    const pbj = isBJ(pHand);
+    const dbj = isBJ(dHand);
+    if (p > 21) return [0, 'Bust. Dealer wins.', 'lose'];
+    if (pbj && !dbj) return [stake * (1 + natural), `Blackjack! Pays ${naturalText}.`, 'win'];
+    if (dbj && !pbj) return [0, 'Dealer has blackjack.', 'lose'];
+    if (pbj && dbj) return [stake, 'Two blackjacks. Push.', 'push'];
+    if (d > 21) return [stake * 2, 'Dealer busts. You win!', 'win'];
+    if (p > d) return [stake * 2, 'You win!', 'win'];
+    if (p < d) return [0, 'Dealer wins.', 'lose'];
+    return [stake, 'Push. Bet returned.', 'push'];
+  }
+
+  // What standing now returns: the dealer plays on from the `left` cards still in the shoe, read here without dealing them.
+  function standReturn(pHand, dHand, left, stake) {
+    const d = dHand.slice();
+    if (score(pHand).total <= 21 && !isBJ(pHand) && !isBJ(d)) while (score(d).total < 17) d.push(shoe[--left]);
+    return judge(pHand, d, stake)[0];
+  }
+
+  // Owed while a hand is on: what standing right now pays, so leaving the table plays the hand out that way.
+  function owe(ret) {
+    open = true;
+    owed.set(() => {
+      open = false;
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
+  }
+
+  // A page brought back from the browser's cache can show a hand that leaving it already paid: that hand takes no more moves.
+  function nextHand() {
+    phase = 'bet';
+    busy = false;
+    say('That hand was played out when you left.');
+    setBet(baseBet);
+  }
+
   async function addCard(hand, container, faceDown = false) {
     const c = draw();
     hand.push(c);
@@ -168,11 +212,13 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     say('Dealing…');
     showControls();
     shoe = newShoe(); // a fresh six-deck shoe for every hand, so the return does not depend on the cards left
-    await addCard(player, playerCards);
-    await addCard(dealer, dealerCards);
-    await addCard(player, playerCards);
+    const n = shoe.length; // the deal is already fixed in the shoe (player, dealer, player, dealer): leaving now stands on it
+    owe(standReturn([shoe[n - 1], shoe[n - 3]], [shoe[n - 2], shoe[n - 4]], n - 4, wager));
+    await addCard(player, playerCards); if (!alive) return;
+    await addCard(dealer, dealerCards); if (!alive) return;
+    await addCard(player, playerCards); if (!alive) return;
     holeHidden = true;
-    holeEl = await addCard(dealer, dealerCards, true);
+    holeEl = await addCard(dealer, dealerCards, true); if (!alive) return;
     holeHidden = true;
     updateTotals();
     const up = dealer[0];
@@ -192,7 +238,9 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     if (phase !== 'play' || busy) return;
     busy = true;
     showControls();
+    owe(standReturn([...player, shoe[shoe.length - 1]], dealer, shoe.length - 1, wager)); // the card this hit draws, then a stand
     await addCard(player, playerCards);
+    if (!alive) return;
     const t = score(player).total;
     if (t > 21) return settle();
     if (t === 21) return stand();
@@ -207,7 +255,8 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     say('Dealer plays…');
     showControls();
     await reveal();
-    while (score(dealer).total < 17) await addCard(dealer, dealerCards);
+    while (alive && score(dealer).total < 17) await addCard(dealer, dealerCards);
+    if (!alive) return;
     return settle();
   }
 
@@ -215,34 +264,22 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
     if (phase !== 'play' || busy || player.length !== 2) return;
     if (!store.placeBet(wager)) return toast('Not enough crypto tokens to double.');
     wager *= 2;
+    owe(standReturn([...player, shoe[shoe.length - 1]], dealer, shoe.length - 1, wager)); // both stakes ride on the one card
     scene?.doubleBet?.(); // a second stack beside the bet on the rendered table (art lane, cross-lane, one line)
     busy = true;
     showControls();
     await addCard(player, playerCards);
+    if (!alive) return;
     if (score(player).total > 21) return settle();
     return stand();
   }
 
   async function settle() {
     if (holeHidden) await reveal();
-    const p = score(player).total;
-    const d = score(dealer).total;
+    if (!alive) return;
     const pbj = isBJ(player);
-    const dbj = isBJ(dealer);
-    let ret = 0;
-    let text;
-    let kind;
-    if (p > 21) [text, kind] = ['Bust. Dealer wins.', 'lose'];
-    else if (pbj && !dbj) [ret, text, kind] = [wager * (1 + natural), `Blackjack! Pays ${naturalText}.`, 'win'];
-    else if (dbj && !pbj) [text, kind] = ['Dealer has blackjack.', 'lose'];
-    else if (pbj && dbj) [ret, text, kind] = [wager, 'Two blackjacks. Push.', 'push'];
-    else if (d > 21) [ret, text, kind] = [wager * 2, 'Dealer busts. You win!', 'win'];
-    else if (p > d) [ret, text, kind] = [wager * 2, 'You win!', 'win'];
-    else if (p < d) [text, kind] = ['Dealer wins.', 'lose'];
-    else [ret, text, kind] = [wager, 'Push. Bet returned.', 'push'];
-
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    const [ret, text, kind] = judge(player, dealer, wager);
+    owed.pay(); // the sum owed is this hand's: the same cards, judged the same way
     resultGlow(root, ret, wager);
     sfx(kind === 'win' ? (pbj ? 'blackjack' : 'win') : kind === 'lose' ? 'lose' : 'push'); // a natural and a push have their own sounds (art lane, 2026-12-14)
     if (kind === 'win') scene?.celebrate(pbj); // a natural also gets the glint across its two cards
@@ -298,6 +335,7 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
   return {
     unmount() {
       alive = false;
+      owed.close(); // a hand still on the table is stood and paid
       scene?.dispose();
     },
   };

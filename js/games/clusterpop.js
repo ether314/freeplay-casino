@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SETS, CELLS, gridCount, clusters, multipleFor, returnFor } from './clusterpop-math.js';
 
@@ -34,6 +35,7 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const cells = Array.from({ length: CELLS }, () => h('div', { class: 'cp-cell empty', 'aria-hidden': 'true' }));
   const board = h('div', { class: 'cp-board', role: 'img', 'aria-label': 'Gem grid, not dealt yet' }, cells);
@@ -82,6 +84,8 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
     const grid = Array.from({ length: CELLS }, () => randInt(colors));
+    const ret = returnFor(stake, grid, pays());
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     cells.forEach((c) => { c.className = 'cp-cell empty'; c.textContent = ''; });
     board.setAttribute('aria-label', 'Dealing');
     for (let i = 0; i < CELLS; i++) {
@@ -93,9 +97,7 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
       if (dead) return;
     }
     const found = clusters(grid);
-    const ret = returnFor(stake, grid, pays());
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     found.forEach((cl) => cl.cells.forEach((i) => cells[i].classList.add('hit')));
     cells.forEach((c) => { if (!c.classList.contains('hit')) c.classList.add('lone'); }); // lone gems pay nothing, so they step back
     board.setAttribute('aria-label', 'Gem grid: ' + grid.map((c, i) => `${i + 1} ${NAME[c]}`).join(', '));
@@ -147,5 +149,5 @@ export function mountCluster(root, ctx, { boost, title, pct }) {
       h('p', { class: 'hint', text: 'Nine gems in three, four or five colors. Touching same-color gems form clusters, and every cluster pays by its size. A ' + pct + '% return on average; Space deals.' }),
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

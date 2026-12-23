@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { ROLLS, LISTS, MEAN, DIRS, BANDS, COUNTS, PAYS, WILD_PAYS, dirsOf, play, bandOf, returnFor } from './rollingdie-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -29,6 +30,7 @@ export function mountDie(root, ctx, { pays: calmPays, wild: wildPays, title, pct
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const ARROWS = { N: '↑', S: '↓', W: '←', E: '→' };
@@ -91,6 +93,9 @@ export function mountDie(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const id = Array.from({ length: ROLLS }, () => randInt(4)).reduce((acc, d, i) => acc | (d << (2 * i)), 0);
     const dirs = dirsOf(id);
     const g = play(dirs);
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     let running = 0;
     for (let i = 0; i < ROLLS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 50 : 420);
@@ -107,10 +112,7 @@ export function mountDie(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     const dist = Math.abs(g.sum - MEAN);
     board.dataset.rolls = dirs.map((d) => DIRS[d]).join('');
@@ -171,5 +173,5 @@ export function mountDie(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

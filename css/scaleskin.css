@@ -1,0 +1,5 @@
+/* Weighing Scale (art lane, 2026-12-23): the beam is the brass rail, the post a brass column and each pan a hanging brass dish on two chains
+   (assets/pieces/mb-rail.webp, rail-brass.webp, scale-pan.webp, from tools/assets/game-pieces.py). The weights, totals and tilt are the game's. */
+html body .wsc-beam { height: 13px; background: url('../assets/pieces/mb-rail.webp') center / 100% 100% no-repeat !important; border-radius: 6px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4)); }
+html body .wsc-post { width: 9px; margin-left: -4.5px; background: url('../assets/pieces/rail-brass.webp') center / 100% 100% no-repeat !important; }
+html body .wsc-pan { border: 0 !important; border-radius: 0 !important; padding: 8px 10px 34px !important; align-content: flex-end; justify-content: center; min-height: 100px; background: url('../assets/pieces/scale-pan.webp') center bottom / 100% auto no-repeat !important; }

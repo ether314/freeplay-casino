@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SEGMENTS, VALUES, WILD_VALUES, multipleAt, returnFor } from './ringecho-math.js';
 
@@ -29,6 +30,7 @@ export function mountRing(root, ctx, { values: calmValues, wild: wildValues, tit
   let turns = 0; // full turns so far, so each spin keeps turning the same way
   let at = 0; // the segment under the pointer
   const offSpace = onSpace(() => spin());
+  const owed = owedRound();
 
   const segs = calmValues.map((v, i) => h('div', { class: 'rg-seg', style: `--a:${i * 30}deg`, 'data-i': String(i) }, h('span', { text: v ? fmtX(v) : '·' })));
   const ring = h('div', { class: 'rg-ring', 'aria-hidden': 'true' }, segs);
@@ -94,6 +96,8 @@ export function mountRing(root, ctx, { values: calmValues, wild: wildValues, tit
     message.className = 'dice-message';
     message.textContent = 'Spinning…';
     const stop = randInt(SEGMENTS);
+    const ret = returnFor(stake, stop, values);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     // turn the ring so segment `stop` ends under the pointer: it sits at stop*30 degrees, so the ring turns by minus that, plus whole turns
     const extra = reducedMotion() ? 0 : 3;
     turns += extra;
@@ -104,10 +108,8 @@ export function mountRing(root, ctx, { values: calmValues, wild: wildValues, tit
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 1450 : 2650);
     if (dead) return;
     at = stop;
-    const ret = returnFor(stake, stop, values);
     const mult = multipleAt(stop, values);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     light(stop);
     const own = values[stop], left = values[(stop + SEGMENTS - 1) % SEGMENTS], right = values[(stop + 1) % SEGMENTS];
     const side = (v) => (v ? fmtX(v) : 'a blank');
@@ -159,5 +161,5 @@ export function mountRing(root, ctx, { values: calmValues, wild: wildValues, tit
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

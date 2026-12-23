@@ -11,7 +11,8 @@
 //        --readme-row "..." --readme-boost-row "..." --changelog "..." [--bg "#1a3a5a,#08121c"] [--after <previousGameId>]
 //       Adds the game to the shared files in one go: the two GAMES entries and TRACK_FOR lines in js/main.js, the stylesheet link in index.html, the art function
 //       (from --art-file) and its .art-ga-<artclass> rule, the id in tools/playtest/new-game-art.cjs (and its count word), the id in tools/playtest/new-games.sh,
-//       the two README rows after the last Boost row of the previous game (--after) and a CHANGELOG heading. Then run tools/check-unique.mjs yourself.
+//       the two README rows after the last Boost row of the previous game (--after), the front of the lobby's NEWEST list (js/lobby.js) and a CHANGELOG
+//       heading. Then run tools/check-unique.mjs yourself.
 //
 // Exit 0: done / clean. Exit 1: a clash or a missing piece (nothing is written when check fails).
 'use strict';
@@ -110,6 +111,13 @@ if (cmd === 'check') {
   let sh = read('tools/playtest/new-games.sh');
   if (!/GAMES="[^"]*"/.test(sh)) die('cannot find GAMES= in tools/playtest/new-games.sh');
   sh = sh.replace(/GAMES="([^"]*)"/, (m, g) => `GAMES="${g} ${id}"`);
+  // the lobby's newest list (the NEW badge and the New games shelf): this game goes first
+  let lobby = read('js/lobby.js');
+  const newestRe = /const NEWEST = \[([^\]]*)\];/;
+  const nm = lobby.match(newestRe);
+  if (!nm) die('cannot find NEWEST in js/lobby.js');
+  const newest = [`'${id}'`, ...nm[1].split(',').map((x) => x.trim()).filter(Boolean)].slice(0, 16);
+  lobby = lobby.replace(newestRe, `const NEWEST = [${newest.join(', ')}];`);
   // README rows
   const readme = read('README.md').split('\n');
   const idx = readme.findIndex((l) => l.startsWith(`| ${opt['after-name'] || ''}`) && /Boost/.test(l) && opt['after-name']);
@@ -121,6 +129,7 @@ if (cmd === 'check') {
   // all checks passed: write
   write('js/main.js', main);
   write('index.html', html);
+  write('js/lobby.js', lobby);
   fs.appendFileSync(path.join(ROOT, 'js/games/new-game-art.js'), '\n' + art.trimEnd() + '\n');
   fs.appendFileSync(path.join(ROOT, 'css/newgameart.css'), `.art-ga-${opt.artclass} { background: radial-gradient(circle at 50% 45%, ${bg[0]}, ${bg[1]} 72%); }\n`);
   write('tools/playtest/new-game-art.cjs', artCheck);

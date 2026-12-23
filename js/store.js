@@ -151,7 +151,15 @@ const session = { wagered: 0, won: 0, rounds: 0, seconds: 0, lastRealityAt: 0, f
 let sessionStartXp = state.xp;
 let unsavedSeconds = 0;
 
+// A page that settled a round on its way out can be shown again from the browser's back/forward cache with that round still on screen.
+// It is about to reload (js/games/owed.js); until then it must not move or save any tokens, so those writes are refused.
+let frozen = false;
+export function freeze() {
+  frozen = true;
+}
+
 function save() {
+  if (frozen) return;
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
@@ -227,7 +235,7 @@ export function lockReason() {
 
 /** Take a stake out of the balance. Returns false if it is not allowed. */
 export function placeBet(amount) {
-  if (lockReason() || amount < MIN_BET || amount > state.balance) return false;
+  if (frozen || lockReason() || amount < MIN_BET || amount > state.balance) return false;
   state.balance -= amount;
   state.stats.wagered += amount;
   session.wagered += amount;
@@ -242,7 +250,7 @@ export function placeBet(amount) {
 }
 
 export function payout(amount) {
-  if (amount <= 0) return;
+  if (frozen || amount <= 0) return;
   state.balance += amount;
   state.stats.won += amount;
   state.stats.biggestWin = Math.max(state.stats.biggestWin, amount);
@@ -261,6 +269,7 @@ export function payout(amount) {
 
 /** kind = { fast, auto }: lets "Your numbers" show how much of your play was on Turbo or Auto spins. */
 export function finishRound(kind = {}) {
+  if (frozen) return;
   rollover(state);
   state.roundsToday += 1;
   state.stats.rounds += 1;

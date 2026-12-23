@@ -18,6 +18,27 @@
 - The level box shows the titles ahead, with new ones at levels 15, 20, 30 and 40. Mini-game totals moved off the chest card to a tile for each game you play.
 - A button you have used reads as used, Reset is red enough to read, Import works from the keyboard, and the page keeps your filter, ticks and focus when it redraws.
 
+## Games lane: leaving a game mid-round no longer loses your stake (2026-12-23)
+
+- Leaving a game (back to the lobby, or closing or reloading the tab) while a round is running now pays the round, or gives the stake back if the game is still
+  waiting for your choice and nothing shown changes what that choice is worth. It used to lose the stake in about 110 games. A page brought back with the Back
+  button can no longer pay the same round twice.
+- Plinko's buckets are readable on small phones. The NEW tag now marks only the newest games.
+- The Auto spins setup states each slot machine's real return (some said the machine keeps about 7%). Without WebGL, Vault Rush Boost now opens the boosted machine,
+  and the saloon win sound plays its coins again. Cheapest Route and Symmetry Grid remember your Calm or Wild choice.
+
+## Art lane: a brass balance beam and Bucket Pick's studs (2026-12-23)
+
+- Balance Beam has a brass beam, column and dishes, and Bucket Pick drops its ball through rendered studs.
+
+## Art lane: glass jugs, a rope and a brass ladder (2026-12-23)
+
+- Water Jugs pours into clear glasses, Tug of War pulls a hemp rope with a red flag on it, and Ladder Climb runs on brass rails and rungs. Their lobby cards show them.
+
+## Art lane: pancakes, a brass balance and brass pegs (2026-12-23)
+
+- Pancake Sort now stacks real-looking pancakes on a wooden board. Weighing Scale has a brass beam and two dishes hanging on chains. Tower Moves stands its disks on brass pegs in a wooden base. Their lobby cards show them.
+
 ## Features lane: the mini-games join the light site and fit small phones (2026-12-23)
 
 - The mini-game title, score boxes and rules are light like the rest of the site; the board keeps its dark art.

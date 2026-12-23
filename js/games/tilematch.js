@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { DICE, HANDS_TOTAL as ROLLS, HANDS, COUNTS, PAYS, WILD_PAYS, handOf, scoringAt, rollOf, returnFor, colorOf, shapeOf, COLORS, SHAPES } from './tilematch-math.js';
 
@@ -27,6 +28,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const GLYPH = ['●', '■'];
   const tiles = Array.from({ length: DICE }, (_, i) => h('div', { class: 'tmt-die empty', 'data-i': String(i), 'aria-hidden': 'true' }, h('b', { text: '' }), h('small', { text: '' })));
@@ -91,6 +93,9 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
     while (picks.length < DICE) { const c = randInt(8); if (!picks.includes(c)) picks.push(c); }
     const id = picks.reduce((m, c) => m | (1 << c), 0);
     const dice = rollOf(id);
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < DICE; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
@@ -105,10 +110,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
     handEl.textContent = `Draw: ${HANDS[hand]}`;
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.roll = String(id);
     board.dataset.faces = dice.join('');
@@ -166,5 +168,5 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

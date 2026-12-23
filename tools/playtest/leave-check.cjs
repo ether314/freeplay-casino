@@ -1,0 +1,266 @@
+// Leave-mid-round check: leaving a game while a round is running must never lose the player money.
+// For each route, with the page's crypto RNG seeded, it (1) plays one round to the end with reduced motion, clicking through any
+// decisions, and notes the balance the round ends on; it tries seeds until a round pays something back. (2) It plays the same seeded
+// round again with motion on and leaves for the lobby at up to three points: just after the stake is taken, after the first decision and
+// after the last decision. Leaving may refund the stake (balance back at the start) or settle the round (the finished balance). A balance
+// below both is money the player lost by leaving.
+// Verdicts: OK, LOST (money lost by leaving), NOBET (the route takes no stake), NOWIN (no paying round in the seeds tried),
+// UNFINISHED (the round never finished, so only a refund would prove it safe and it did not refund), ERROR.
+// Usage: node tools/playtest/leave-check.cjs [--ids a,b] [--jobs 4] [--seeds 16] [--boosts] [--close] [--report FILE]
+//   --close      leave by reloading the tab instead of going to the lobby, as a closed or reloaded tab does
+//   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
+// Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
+// LOST line on them by hand.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
+const argv = process.argv.slice(2);
+const opt = {};
+for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
+const JOBS = Math.max(1, Number(opt.jobs || 4));
+const SEEDS = Math.max(1, Number(opt.seeds || 16));
+const START = 100000; // hundredths: a wallet large enough that no bet is refused
+
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+
+// Runs in the page before any script: a seeded crypto RNG (window.__seed(n) restarts it) and a full wallet.
+const INIT = ({ seed, start }) => {
+  let s = seed | 0;
+  window.__seed = (n) => { s = n | 0; };
+  const next = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return (t ^ (t >>> 14)) >>> 0; };
+  Crypto.prototype.getRandomValues = function (arr) { const b = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength); for (let i = 0; i < b.length; i++) b[i] = next() & 255; return arr; };
+  if (!sessionStorage.getItem('leave-check')) { localStorage.setItem('freeplay.v1', JSON.stringify({ balance: start })); sessionStorage.setItem('leave-check', '1'); }
+};
+
+// Page-side helpers, installed once per page: find the Deal button and the buttons that can be a decision.
+const HELPERS = () => {
+  const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
+  const NAMES = /^(deal|roll|spin|flip|play|draw|walk|start race|start|race|bet|rip pack|rip|ride|launch|drop a coin|drop a ball|drop|climb|call|buy card|shoot|throw|reveal|pull|go)\b/i;
+  const root = () => document.querySelector('main .game') || document.querySelector('main');
+  const TOOL = /^(½|2×|clear|max|min|paytable|auto|turbo|add|\+|−|-|stop|repeat last|rules|binder|sound|mute)\b/i;
+  window.__lc = {
+    primary() {
+      const bs = [...root().querySelectorAll('button')].filter(vis);
+      return bs.find((b) => b.matches('.btn-primary.big, .btn-spin')) || bs.find((b) => b.classList.contains('btn-primary')) || bs.find((b) => NAMES.test(b.textContent.trim())) || null;
+    },
+    candidates(primaryEl) {
+      const bs = [...root().querySelectorAll('button, [role="button"], .tile-pick')].filter((b) => vis(b) && !b.disabled && b.getAttribute('aria-disabled') !== 'true' && !b.classList.contains('chip') && !b.classList.contains('link') && !b.classList.contains('back') && b.getAttribute('role') !== 'radio' && b.getAttribute('role') !== 'tab' && !TOOL.test(b.textContent.trim()) && b !== primaryEl);
+      return bs;
+    },
+    balance() { try { return JSON.parse(localStorage.getItem('freeplay.v1')).balance; } catch { return null; } },
+    wagered() { try { return JSON.parse(localStorage.getItem('freeplay.v1')).stats.wagered || 0; } catch { return 0; } },
+    rounds() { try { return JSON.parse(localStorage.getItem('freeplay.v1')).stats.rounds || 0; } catch { return 0; } },
+    newRound(t) { return NAMES.test(t); },
+    visible(e) { return vis(e); },
+  };
+};
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function open(browser, base, id, seed, reduced) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+  await ctx.addInitScript(INIT, { seed, start: START });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(base + '#/' + id, { waitUntil: 'load' });
+  // a player deals a moment after arriving: by then the lazy 3D tables are up, and leaving must cope with their animations too
+  await page.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => {});
+  await page.waitForTimeout(reduced ? 150 : 400);
+  await page.evaluate(HELPERS);
+  return { ctx, page, errors };
+}
+
+const bal = (page) => page.evaluate(() => window.__lc.balance());
+async function until(page, fn, ms, step = 20) {
+  const t = Date.now();
+  for (;;) {
+    const v = await page.evaluate(fn);
+    if (v) return v;
+    if (Date.now() - t > ms) return null;
+    await sleep(step);
+  }
+}
+
+/** Make the primary button usable and click it: true once the stake has left the wallet. */
+async function placeStake(page, id, seed) {
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const clicked = await page.evaluate((s) => {
+      const p = window.__lc.primary();
+      if (!p || p.disabled) return false;
+      window.__seed(s * 7919 + 17); // not the page's load seed, or a Quick pick and its draw would replay each other
+      window.__primary = p;
+      window.__label = p.textContent.trim();
+      p.click();
+      return true;
+    }, seed);
+    if (clicked && (await until(page, () => window.__lc.wagered() > 0, 1500, 10))) return true;
+    // a game may need a choice or a number first: chips, Quick pick, a board spot or one of the choice buttons
+    await page.evaluate(({ attempt, id }) => {
+      const root = document.querySelector('main .game') || document.querySelector('main');
+      const q = [...root.querySelectorAll('button')].filter((b) => !b.disabled);
+      const quick = q.find((b) => /quick pick/i.test(b.textContent));
+      if (quick) { quick.click(); return; }
+      if (attempt === 0) { root.querySelector('.chip.c500:not([disabled])')?.click(); root.querySelector('[data-key="red"], .rl-spot, .rl-bet')?.click(); return; }
+      const choices = window.__lc.candidates(window.__lc.primary()).filter((b) => !/quick pick/i.test(b.textContent));
+      const radios = q.filter((b) => b.getAttribute('role') === 'radio' && b.getAttribute('aria-checked') !== 'true');
+      const list = [...choices, ...radios];
+      list[(attempt - 1) % Math.max(1, list.length)]?.click();
+    }, { attempt, id });
+    await sleep(120);
+  }
+  return false;
+}
+
+/** True once the round is over: every game records it with store.finishRound(). */
+const rounds = (page) => page.evaluate(() => window.__lc.rounds());
+
+/** The next decision the game offers: waits until the round is over (returns done) or, when nothing happens for a moment, clicks an offered choice (returns its index). */
+async function step(page, want, ms, safe = false) {
+  const t = Date.now();
+  for (;;) {
+    if ((await rounds(page)) > 0) return { done: true };
+    if (Date.now() - t > 900) {
+      const r = await page.evaluate(({ want, safe }) => {
+        const L = window.__lc;
+        const p = window.__primary && window.__primary.isConnected ? window.__primary : L.primary();
+        const c = L.candidates(p);
+        const list = p && !p.disabled && L.visible(p) && p.textContent.trim() !== window.__label ? [...c, p] : c;
+        if (!list.length) return null;
+        let i = want;
+        if (i == null) { i = safe ? list.findIndex((b) => /^(stand|cash out|take|keep|collect|stay|hold|bank|stop here|reveal all)\b/i.test(b.textContent.trim())) : 0; if (i < 0) i = 0; }
+        i = Math.min(i, list.length - 1);
+        list[i].click();
+        return { i };
+      }, { want, safe });
+      if (r) return r;
+    }
+    if (Date.now() - t > ms) return { timeout: true };
+    await sleep(40);
+  }
+}
+
+async function finishedRun(browser, base, id, seed, safe) {
+  const { ctx, page, errors } = await open(browser, base, id, seed, true);
+  try {
+    if (!(await placeStake(page, id, seed))) return { nobet: true, errors };
+    const decisions = [];
+    let finished = false;
+    for (let n = 0; n < 40; n++) {
+      await sleep(30);
+      const r = await step(page, null, 12000, safe);
+      if (r.done) { finished = true; break; }
+      if (r.timeout) break;
+      decisions.push(r.i);
+    }
+    await sleep(250);
+    const last = await bal(page);
+    const stake = await page.evaluate(() => window.__lc.wagered()); // every stake of the round, doubles included
+    return { stake, finished, end: last, decisions, errors };
+  } finally { await ctx.close(); }
+}
+
+async function leftRun(browser, base, id, seed, decisions, k, wait) {
+  const { ctx, page, errors } = await open(browser, base, id, seed, false);
+  try {
+    if (!(await placeStake(page, id, seed))) return { nobet: true, errors };
+    for (let n = 0; n < k; n++) {
+      await sleep(30);
+      const r = await step(page, decisions[n], 12000);
+      if (r.done || r.timeout) return { short: true, errors };
+    }
+    // leaving: to the lobby (the router unmounts the game), or with --close by reloading the tab (only pagehide runs)
+    if (opt.close) await page.reload({ waitUntil: 'load' });
+    else await page.evaluate(() => { location.hash = '#/'; });
+    await sleep(wait);
+    return { end: await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).balance), errors };
+  } finally { await ctx.close(); }
+}
+
+async function leaveAll(browser, base, id, seed, d) {
+  const floor = d.finished ? Math.min(d.end, START) : START;
+  const points = [...new Set([0, Math.min(1, d.decisions.length), d.decisions.length])];
+  const seen = [];
+  for (const k of points) {
+    let l = await leftRun(browser, base, id, seed, d.decisions, k, 1800);
+    if (l.errors.length) return { verdict: 'ERROR', note: l.errors[0].slice(0, 160) };
+    if (l.nobet || l.short) continue;
+    if (l.end < floor) l = await leftRun(browser, base, id, seed, d.decisions, k, 9000); // a late settle counts
+    if (l.short || l.nobet) continue;
+    seen.push(`leave@${k}=${l.end - START}`);
+    if (l.end < floor) return { verdict: d.finished ? 'LOST' : 'UNFINISHED', note: `seed ${seed} stake ${d.stake} finished ${d.finished ? d.end - START : 'n/a'} ${seen.join(' ')} decisions ${d.decisions.length}` };
+  }
+  return { verdict: 'OK', note: `seed ${seed} stake ${d.stake} finished ${d.finished ? d.end - START : 'n/a'} ${seen.join(' ')}` };
+}
+
+async function check(browser, base, id) {
+  let tried = 0;
+  for (let seed = 1; seed <= SEEDS; seed++) {
+    const rounds = [];
+    for (const safe of [false, true]) {
+      const d = await finishedRun(browser, base, id, seed, safe);
+      if (opt.debug) console.log('debug', id, seed, safe, JSON.stringify(d));
+      if (d.errors.length) return { id, verdict: 'ERROR', note: d.errors[0].slice(0, 160) };
+      if (d.nobet) return { id, verdict: 'NOBET' };
+      tried++;
+      if (d.finished && d.end <= START - d.stake) { if (!d.decisions.length) break; continue; } // a losing round proves nothing
+      if (!rounds.some((r) => r.decisions.join() === d.decisions.join())) rounds.push(d);
+      if (!d.decisions.length) break; // nothing to choose: the two strategies are the same round
+    }
+    if (!rounds.length) continue;
+    let ok = null;
+    for (const d of rounds) {
+      const r = await leaveAll(browser, base, id, seed, d);
+      if (r.verdict !== 'OK') return { id, ...r };
+      ok = r;
+    }
+    return { id, ...ok };
+  }
+  return { id, verdict: 'NOWIN', note: `${tried} losing rounds` };
+}
+
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  let ids = opt.ids ? String(opt.ids).split(',').filter(Boolean) : null;
+  if (!ids) {
+    const b = await chromium.launch();
+    const page = await b.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.goto(base + '#/', { waitUntil: 'load' });
+    await page.waitForSelector('a.tile', { timeout: 15000 });
+    ids = await page.$$eval('a.tile', (els) => [...new Set(els.map((e) => (e.getAttribute('href') || '').replace(/^#\//, '')).filter(Boolean))]);
+    await b.close();
+    if (!opt.boosts) ids = ids.filter((id) => !(id.endsWith('boost') && ids.includes(id.slice(0, -5))));
+  }
+  const queue = [...ids];
+  const results = [];
+  const log = (line) => { console.log(line); if (opt.report) fs.appendFileSync(String(opt.report), line + '\n'); };
+  if (opt.report) fs.writeFileSync(String(opt.report), '');
+  const worker = async () => {
+    while (queue.length) {
+      const id = queue.shift();
+      const browser = await chromium.launch();
+      let r;
+      try {
+        r = await Promise.race([check(browser, base, id), sleep(240000).then(() => ({ id, verdict: 'ERROR', note: 'timed out after 240 s' }))]);
+      } catch (e) {
+        r = { id, verdict: 'ERROR', note: e.message.split('\n')[0].slice(0, 160) };
+      } finally { await browser.close().catch(() => {}); }
+      results.push(r);
+      log(`${r.verdict.padEnd(10)} ${r.id}${r.note ? '  ' + r.note : ''}`);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, worker));
+  const tally = results.reduce((t, r) => ({ ...t, [r.verdict]: (t[r.verdict] || 0) + 1 }), {});
+  log(`${results.length} routes: ${Object.entries(tally).map(([k, v]) => `${v} ${k}`).join(', ')}`);
+  log('DONE');
+  server.close();
+  server.closeAllConnections?.();
+  process.exitCode = tally.LOST || tally.ERROR ? 1 : 0;
+  setImmediate(() => process.exit());
+});

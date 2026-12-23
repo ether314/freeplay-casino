@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { FACES, HINTS, PAYS, hintValue, candidates, returnFor } from './hintshop-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -26,6 +27,8 @@ export function mountHint(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | hint | guess | wait
   let round = null; // { stake, face, hint }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const hintBtns = HINTS.map((hn, i) => h('button', { class: 'hnt-hint', 'data-hint': String(i), 'aria-label': `${hn.name}: guess from ${hn.size} faces, pays ${fmtX(pays[i])}`, disabled: true, onclick: () => buy(i) },
@@ -69,6 +72,7 @@ export function mountHint(root, ctx, { pays, title, pct }) {
     ['face', 'hint', 'shown', 'guess', 'win'].forEach((k) => delete board.dataset[k]);
     reset();
     round = { stake: bet, face: randInt(FACES), hint: -1 };
+    owe(bet); // nothing is guessed yet: leaving gives the stake back (every hint pays the same return)
     board.dataset.face = String(round.face);
     phase = 'hint';
     message.className = 'dice-message';
@@ -100,14 +104,14 @@ export function mountHint(root, ctx, { pays, title, pct }) {
     const { stake, face, hint } = round;
     faceBtns[g].classList.add('picked');
     board.dataset.guess = String(g);
+    const ret = returnFor(stake, face, hint, g, pays);
+    owe(ret);
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
     if (dead) return;
     const win = g === face;
-    const ret = returnFor(stake, face, hint, g, pays);
     cup.textContent = String(face + 1);
     cup.classList.add('lifted');
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.win = win ? '1' : '0';
     faceBtns[g].classList.add(win ? 'won' : 'lost');
@@ -164,8 +168,8 @@ export function mountHint(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the guess) returns the stake: nothing was decided
-      if (round && (phase === 'hint' || phase === 'guess')) { store.payout(round.stake); store.finishRound(); }
+      // leaving mid-round: the stake back before the guess, the guess's pay once it is made
+      owed.close();
       round = null;
     },
   };

@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { LENGTH, STRINGS, COUNTS, PAYS, WILD_PAYS, longestMirror, returnFor } from './mirrorrun-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -31,6 +32,7 @@ export function mountMirror(root, ctx, { pays: calmPays, wild: wildPays, title, 
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const tiles = Array.from({ length: LENGTH }, (_, i) => h('div', { class: 'mr-tile empty', 'data-i': String(i), 'aria-hidden': 'true', text: '' }));
@@ -92,6 +94,9 @@ export function mountMirror(root, ctx, { pays: calmPays, wild: wildPays, title, 
     counter.textContent = 'Longest mirror: –';
     clearTiles();
     const s = Array.from({ length: LENGTH }, () => randInt(3));
+    const pays = tables();
+    const ret = returnFor(stake, s, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < LENGTH; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 90);
       if (dead) return;
@@ -111,10 +116,7 @@ export function mountMirror(root, ctx, { pays: calmPays, wild: wildPays, title, 
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, s, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.row = s.map((x) => NAMES[x]).join('');
     board.dataset.start = String(start);
@@ -171,5 +173,5 @@ export function mountMirror(root, ctx, { pays: calmPays, wild: wildPays, title, 
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

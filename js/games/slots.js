@@ -1,5 +1,6 @@
 // "Gem Rush": 5 reels x 3 rows, 10 paylines, wild crown, scatter star. Math lives in slots-math.js.
 // (Internal symbol keys keep their original names; the art and labels are gems.)
+import { owedRound } from './owed.js';
 import { h, fmt, modal, countUp, reducedMotion, isModalOpen, toast } from '../ui.js';
 import { coinShower, winBanner, resultGlow, spinning } from '../fx.js';
 import { randInt } from '../rng.js';
@@ -350,6 +351,7 @@ export function mount(root, ctx) {
     : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false', 'data-sym': name });
   const heading = ctx.heading ?? (title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost');
   const { store } = ctx;
+  const owed = owedRound(); // what a spin in flight still owes (js/games/owed.js)
   let betIdx = 2;
   let busy = false;
   let grid = gridAt([0, 0, 0, 0, 0].map(() => randInt(STRIP_LENGTH)));
@@ -384,7 +386,7 @@ export function mount(root, ctx) {
   }
 
   // the Auto spins note says what the machine keeps: Gem Rush pays back more than it takes (101%), so the note says so
-  const keepLine = pay === GEM_PAYTABLE ? 'On average the machine pays back about ₿101 for every ₿100 you put through it.' : pay !== PAYTABLE ? 'On average the machine pays back about ₿102 for every ₿100 you put through it.' : undefined;
+  const keepLine = pay === GEM_PAYTABLE ? 'On average the machine pays back about ₿101 for every ₿100 you put through it.' : pay !== PAYTABLE ? 'On average the machine pays back about ₿102 for every ₿100 you put through it.' : 'On average the machine keeps about ₿1 of every ₿100 you put through it.';
   const controls = createPlayControls({ ctx, spin, spinBtn, getBet: () => BETS[betIdx], keepLine });
   // Boost's stage carries the class boost, for its own warm backdrop (round-forty-eight RA; css/scene.css)
   const kit = buildStage({ theme: (ctx.theme ?? 'gem') + (title === 'GEM RUSH BOOST' ? ' boost' : ''), title, tagline: ctx.tagline ?? 'Match 3 or more from the left on any of 10 lines.', reelsEl: rl.reelsEl, winEl, betEl, spinBtn, bump: setBet, store, tools: controls.el });
@@ -439,6 +441,12 @@ export function mount(root, ctx) {
     const anticipate = gemRush && !reducedMotion() && TOP_SYMBOLS.some((sym) => next.slice(0, 3).every((col) => col[1] === sym || col[1] === 'crown'));
     const slow = anticipate ? 900 : 0;
     if (gemRush) sfx('ratchet', base + 4 * p.stagger + slow); // the drum ratchets until the last reel stops
+    // the round is decided now: leaving while the reels turn pays it (js/games/owed.js)
+    const result = evaluate(next, bet, pay, scatterPay);
+    owed.set(() => {
+      if (result.total > 0) store.payout(result.total);
+      controls.finish({ auto });
+    });
     if (anticipate) {
       kit.cabinet.classList.add('anticipate');
       setTimeout(() => sfx('tension', slow), base + 4 * p.stagger);
@@ -446,10 +454,9 @@ export function mount(root, ctx) {
     await Promise.all(next.map((col, i) => rl.spinReel(i, col, grid[i], base + i * p.stagger + (i === 4 ? slow : 0))));
     kit.cabinet.classList.remove('anticipate');
     grid = next;
+    owed.pay();
 
-    const result = evaluate(grid, bet, pay, scatterPay);
     if (result.total > 0) {
-      store.payout(result.total);
       const quiet = isQuietWin(result.total, bet);
       showWins(kit, rl, result.wins, { quiet, sound: gemRush ? (w) => gemWinSound(w, result.total / bet) : sinIndex !== null ? (w) => sinSound(w, sinIndex) : null });
       if (gemRush) labelWins(kit, rl, result.wins, fmt, quiet); // the amount of each line win, on its middle cell (the art lane's target 3)
@@ -564,7 +571,6 @@ export function mount(root, ctx) {
       kit.winLines.classList.remove('star');
       sfx('lose');
     }
-    controls.finish({ auto });
     busy = false;
     spinning(kit.cabinet, false);
     resultGlow(kit.cabinet, result.total, bet);
@@ -623,6 +629,7 @@ export function mount(root, ctx) {
 
   return {
     unmount() {
+      owed.close();
       controls.destroy();
       kit.destroy();
       document.removeEventListener('keydown', onKey);

@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { TILES, SYMBOLS, MODES, PAYS, WINS_OF, SUBSETS_OF, wins, returnFor } from './pairflip-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -27,6 +28,8 @@ export function mountPairs(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | mode | flip | wait
   let round = null; // { stake, layout, mode, flipped }
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const tiles = Array.from({ length: TILES }, (_, i) => h('button', { class: 'pfl-tile', 'data-tile': String(i), 'aria-label': `Tile ${i + 1}, face down`, disabled: true, onclick: () => flip(i) }, h('b', { text: '?' })));
@@ -72,6 +75,7 @@ export function mountPairs(root, ctx, { pays, title, pct }) {
     const layout = Array.from({ length: TILES }, (_, i) => Math.floor(i / 2));
     for (let i = TILES - 1; i > 0; i--) { const j = randInt(i + 1); [layout[i], layout[j]] = [layout[j], layout[i]]; }
     round = { stake: bet, layout, mode: -1, flipped: [] };
+    owe(round.stake); // nothing is face up yet: leaving gives the stake back
     board.dataset.layout = layout.join('');
     phase = 'mode';
     message.className = 'dice-message';
@@ -97,6 +101,10 @@ export function mountPairs(root, ctx, { pays, title, pct }) {
     show(i, round.layout[i], 'chosen');
     sfx('card');
     const need = MODES[round.mode];
+    // a tile shows: leaving now takes the other flips in board order (every face-down tile is alike) and pays them, as playing on would
+    const picks = [...round.flipped];
+    for (let k = 0; picks.length < need; k++) if (!picks.includes(k)) picks.push(k);
+    owe(returnFor(round.stake, round.layout, picks, round.mode, pays));
     if (round.flipped.length < need) {
       message.textContent = `${need - round.flipped.length} more to flip.`;
       paint();
@@ -111,8 +119,7 @@ export function mountPairs(root, ctx, { pays, title, pct }) {
     // reveal the rest of the board dimly
     tiles.forEach((c, k) => { if (!flipped.includes(k)) show(k, layout[k], 'rest'); });
     const ret = returnFor(stake, layout, flipped, mode, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.flipped = flipped.join(',');
     board.dataset.win = win ? '1' : '0';
@@ -171,8 +178,9 @@ export function mountPairs(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the last tile) returns the stake: nothing was decided
-      if (round) { store.payout(round.stake); store.finishRound(); round = null; }
+      // the stake back before the first tile; after that the flips are finished for you and paid
+      owed.close();
+      round = null;
     },
   };
 }

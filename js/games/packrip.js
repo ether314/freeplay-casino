@@ -12,6 +12,7 @@ import { isQuietWin, quietLine } from './playmode.js';
 import { TIERS, RARITIES, SLOTS, drawPack, packTotal, returnFor, chanceAtLeastOne, oneIn, chanceTotalAtLeast, medianTotal, BANDS, bandChances } from './packrip-math.js';
 import { SETS, setById, RARITY_IDS, creaturesOf, creatureSvg, completesRarity, cardInfo, artUrl, thumbUrl } from './packrip-cards.js';
 import { makeFx, enabled as fxOn, RARITY_LIGHT } from './packrip-fx.js';
+import { owedRound } from './owed.js';
 
 const SET_KEY = 'freeplay.packrip.set.v1';
 const binderKey = (setId) => (setId === 'glowfen' ? 'freeplay.packrip.binder.v1' : `freeplay.packrip.binder.${setId}.v1`); // the first set keeps its original key, so no one loses a binder
@@ -82,6 +83,7 @@ export function mount(root, ctx) {
   try { tier = TIERS.find((t) => t.id === localStorage.getItem(TIER_KEY)) || TIERS[0]; } catch { /* storage blocked: Sprout */ }
   let phase = 'ready'; // ready | tearing | deck | done
   let busy = false;
+  const owed = owedRound(); // what a pack in flight still owes (js/games/owed.js)
   let dead = false;
   const recent = []; // this visit's own pack totals, newest first
   let pending = null; // { tier, stake, cards, idx, settled }
@@ -319,6 +321,7 @@ export function mount(root, ctx) {
       return { rarity: r, creature: pool[randInt(pool.length)] };
     });
     pending = { tier, set, stake: tier.stake, cards, idx: 0, settled: false };
+    owed.set(() => settle()); // leaving, or closing the tab, pays the whole pack
     message.className = 'dice-message';
     message.textContent = 'Ripping…';
     // a crinkling tear: three quick scratches
@@ -477,6 +480,7 @@ export function mount(root, ctx) {
   // ---- paying out: when the last card turns, on Reveal all, or when the player leaves mid-reveal ----
   function settle() {
     if (!pending || pending.settled) return;
+    owed.clear();
     pending.settled = true;
     const { stake, cards } = pending;
     const rarities = cards.map((c) => c.rarity);
@@ -630,7 +634,7 @@ export function mount(root, ctx) {
       timers.forEach(clearTimeout);
       fx.destroy();
       // leaving mid-reveal never loses a pack: it is paid as if every card had been turned
-      if (pending && !pending.settled) settle();
+      owed.close();
     },
   };
 }

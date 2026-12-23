@@ -8,7 +8,19 @@ player-favored variants where they fit the existing pattern. For each new game: 
 `tools/simulate-<name>.mjs` that proves the return (exact enumeration preferred), a README row and a lobby entry.
 Done when each new game plays in the lobby and its simulator output matches the README claim.
 
-## State on 2026-12-09 (read this first)
+## State on 2026-12-23 (read this first)
+
+- Session of 2026-12-23 on branch `claude/fervent-euler-kdmv60` (the owner: "pick off lane 1 and keep moving"). weekly figure: not visible. five-hour figure: not
+  visible to the main session; review agents it started hit the five-hour limit (reset 07:10 UTC), after which work resumed.
+- Money bug fixed: leaving a game mid-round lost the stake (about 110 routes: the payout sat after an animation, or a game waited for a choice). Every game now
+  owes the round through `js/games/owed.js` (pays once: at the end, on leaving, or on pagehide; a page restored from the back/forward cache after that refuses writes and reloads).
+  Proof: `node tools/playtest/leave-check.cjs` (and `--close`), `node tools/playtest/leave-back-check.cjs` (and `--control`).
+- Decision (leave policy): while a round animates, leaving pays the drawn result; while it waits for a choice, leaving refunds only when nothing that changes the
+  choice's value has been shown, else it makes the neutral move (stand, keep, take, the dealt hand) and pays that; cash-out games cash out. Rejected: refunding
+  every waiting round (Scratch Six would have let a player drop losing cards, about 166% return).
+- Branch and ship: `node tools/lane/ship.cjs --smoke <routes>` from the branch above.
+
+## State on 2026-12-09
 
 - On `main`: Pack Rip (102% on every tier, simulator-proved, no hidden pity timer; Binder, card viewer, Paytable spread) and 14 exact-return games from two sessions of this lane: Cluster Pop, Domino Chain, Ring Echo, Multiplier Duo, Tile Flip, Orbit Match, Color Runs, Compass Pick, Gap Fill, Zigzag, Tangle, Cycle Count, Balance Beam, Bracket, Dial Spread, Switch Grid, and since 2026-12-09 Gear Train, Cheapest Route, Symmetry Grid, Mirror Maze, Tide Pools, Room Booking, Map Colors, Hailstone. Each has a Boost (102%) except Pack Rip, which is 102% itself. Checks: `node tools/simulate-all.mjs` (152 simulators, 151 pass, 1 no exact figure), `bash tools/playtest/new-games.sh` (25 playtests), whole-lobby smoke (324 routes, 0 errors).
 - Calm/Wild (2026-12-09): each of the eight newest games (Gear Train, Cheapest Route, Symmetry Grid, Mirror Maze, Tide Pools, Room Booking, Map Colors, Hailstone) lets the player pick a Calm or Wild pay table before each deal. Same return on both (96.0000%, or 102.0000% on the Boost), proved in each simulator; Wild pays nothing for the commonest results and moves the money to the rare ones; the Paytable shows both; the choice is saved per game in localStorage (`freeplay.<game>.risk.v1`). Each game's playtest plays both tables on both routes and resets the wallet for each. Lobby pictures for all eight are in `js/games/new-game-art.js`.

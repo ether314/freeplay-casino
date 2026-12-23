@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { DICE, ROLLS, HANDS, COUNTS, PAYS, WILD_PAYS, handOf, scoringAt, rollOf, returnFor } from './rundice-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
@@ -26,6 +27,7 @@ export function mountRun(root, ctx, { pays: calmPays, wild: wildPays, title, pct
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const PIPS = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -89,6 +91,9 @@ export function mountRun(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     clearDice();
     const id = Array.from({ length: DICE }, () => randInt(6)).reduce((acc, d, i) => acc + d * 6 ** i, 0);
     const dice = rollOf(id);
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < DICE; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
@@ -103,10 +108,7 @@ export function mountRun(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     handEl.textContent = `Hand: ${HANDS[hand]}`;
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.roll = String(id);
     board.dataset.faces = dice.join('');
@@ -164,5 +166,5 @@ export function mountRun(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

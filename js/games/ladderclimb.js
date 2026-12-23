@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { RAILS, LEVELS, LADDERS, SETS, COUNTS, PAYS, WILD_PAYS, pathOf, returnFor } from './ladderclimb-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -40,6 +41,7 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const svg = svgEl('svg', { class: 'ldc-svg', viewBox: '0 0 336 206', 'aria-hidden': 'true' });
@@ -112,6 +114,9 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
     counter.textContent = 'Ends on rail: –';
     const ladder = Array.from({ length: LEVELS }, () => randInt(8));
     lastLadder = ladder;
+    const pays = tables();
+    const ret = returnFor(stake, ladder, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw(ladder, 0, [], -1);
     for (let l = 1; l <= LEVELS; l++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 85);
@@ -135,10 +140,7 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const end = path[LEVELS];
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 200);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, ladder, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     draw(ladder, LEVELS, walk, end);
     board.classList.add('done');
     board.dataset.ladder = ladder.join('');
@@ -197,5 +199,5 @@ export function mountLadder(root, ctx, { pays: calmPays, wild: wildPays, title, 
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

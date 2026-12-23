@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { CHIPS, SPLITS, PAYS, WILD_PAYS, difference, returnFor } from './balancebeam-math.js';
 import { needStyle } from '../style-on-demand.js';
@@ -31,6 +32,7 @@ export function mountBeam(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const chipEl = (n) => h('span', { class: 'bb-chip', 'data-n': String(n), text: String(n) });
   const leftPan = h('div', { class: 'bb-pan left' });
@@ -87,6 +89,9 @@ export function mountBeam(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const order = shuffle([...CHIPS]);
     const left = order.slice(0, 3).sort((a, b) => a - b);
     const right = order.slice(3).sort((a, b) => a - b);
+    const pays = tables();
+    const ret = returnFor(stake, left, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < 6; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 170);
       if (dead) return;
@@ -97,10 +102,7 @@ export function mountBeam(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     if (dead) return;
     const diff = difference(left);
     const heavier = left.reduce((a, b) => a + b, 0) > right.reduce((a, b) => a + b, 0) ? 'left' : 'right';
-    const pays = tables();
-    const ret = returnFor(stake, left, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     // the beam tips toward the heavier pan: up to 14 degrees for the biggest difference of 9
     beam.style.setProperty('--tilt', `${(heavier === 'left' ? -1 : 1) * Math.round((diff / 9) * 14 * 10) / 10}deg`);
     if (!reducedMotion()) sfx('stop');
@@ -156,5 +158,5 @@ export function mountBeam(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

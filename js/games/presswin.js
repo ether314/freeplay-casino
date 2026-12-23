@@ -1,6 +1,6 @@
 // Press Your Win: a coin is flipped after Deal. Tails loses. Heads wins 1.92x, and then you choose: take it, press with a coin (heads again makes it 3.84x) or press with a die (a one makes it 11.52x). Every choice
 // returns exactly 96.0000% (tools/simulate-presswin.mjs). Shared with the player-favored Boost (js/games/presswin-boost.js). Play money only. Leaving the screen while a head is waiting for its choice pays the
-// take-it amount (a head was won), not the stake.
+// take-it amount (a head was won), not the stake; leaving while a coin or die is in the air pays what it shows.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { OUTCOMES, CHOICES, PAYS, partsOf, pressWins, returnFor } from './presswin-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -25,6 +26,8 @@ export function mountPress(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | flip | choose | wait
   let round = null; // { stake, n }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const coin = h('div', { class: 'prw-coin', 'aria-live': 'polite', text: '?' });
@@ -57,8 +60,7 @@ export function mountPress(root, ctx, { pays, title, pct }) {
   const reset = () => { coin.textContent = '?'; coin.className = 'prw-coin'; second.textContent = ''; second.className = 'prw-coin prw-second'; choiceBtns.forEach((b) => b.classList.remove('picked', 'won', 'lost')); };
 
   function finish(ret, stake, line, big) {
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     const win = ret > 0;
     board.dataset.win = win ? '1' : '0';
@@ -96,6 +98,8 @@ export function mountPress(root, ctx, { pays, title, pct }) {
     const stake = bet;
     round = { stake, n: randInt(OUTCOMES) };
     board.dataset.outcome = String(round.n);
+    // the flip is decided: from here to the choice, leaving takes it (a head pays the take-it amount)
+    owe(returnFor(stake, round.n, 0, pays));
     const { heads } = partsOf(round.n);
     phase = 'flip';
     message.className = 'dice-message';
@@ -126,6 +130,7 @@ export function mountPress(root, ctx, { pays, title, pct }) {
       choiceBtns[0].classList.add('won');
       return finish(returnFor(stake, n, 0, pays), stake, `Heads, and you took it: ${fmtX(pays[0])}.`, false);
     }
+    owe(returnFor(stake, n, c, pays));
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
     if (dead) return;
     const win = pressWins(c, roll);
@@ -166,8 +171,8 @@ export function mountPress(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving with a head waiting for its choice pays the take-it amount: the head was won
-      if (round && phase === 'choose') { store.payout(returnFor(round.stake, round.n, 0, pays)); store.finishRound(); }
+      // leaving mid-round pays what is owed: the take-it amount with a head waiting for its choice, or what a press in the air shows
+      owed.close();
       round = null;
     },
   };

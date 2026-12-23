@@ -348,6 +348,7 @@ subscribe(() => {
   setTimeout(() => {
     glowQueued = false;
     const now = getSession();
+    if (now.rounds === seen.rounds) return; // settled by leaving its screen: nothing to celebrate on the next one
     const stake = now.wagered - seen.wagered;
     const ret = now.won - seen.won;
     seen = now;
@@ -370,6 +371,10 @@ subscribe(() => {
 // a stake left unfinished on another screen must not count against the next game's first round
 addEventListener('hashchange', () => {
   seen = getSession();
+  // the screen being left may pay its round as it unmounts, after this listener; that is not a result to glow on the next screen
+  setTimeout(() => {
+    seen = getSession();
+  }, 0);
 });
 
 // ---- mini-games: sound and a pop from the score line and the result overlay ----

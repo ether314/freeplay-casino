@@ -7,6 +7,7 @@ import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { sameColour, returnFor, PAY, isRed } from './samecolor-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const RANK = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
@@ -31,6 +32,7 @@ export function mountSameColour(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => deal());
 
   let slots = [ghost(), ghost()];
@@ -75,16 +77,20 @@ export function mountSameColour(root, ctx, { pay, title, subtitle, note }) {
     slots[0] = cardEl(c1);
     show();
     sfx('card');
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = sameColour(c1, c2);
+    const ret = returnFor(stake, won, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     await sleep(reducedMotion() ? 0 : 320);
     slots[1] = cardEl(c2);
     show();
     sfx('card');
     await sleep(reducedMotion() ? 0 : 320);
 
-    const won = sameColour(c1, c2);
-    const ret = returnFor(stake, won, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -122,6 +128,7 @@ export function mountSameColour(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

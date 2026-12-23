@@ -8,6 +8,7 @@ import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, returnFor, isAce } from './acefirst-math.js';
 import { RANKS, SUITS, rankOf, suitOf } from './cardrun-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FLIP_MS = 600;
@@ -39,6 +40,7 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => deal());
 
   const slots = [0, 1, 2].map(() => h('div', { class: 'af-slot' }, backEl()));
@@ -85,6 +87,13 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
     message.textContent = 'Turning cards…';
     slots.forEach((s) => s.replaceChildren(backEl()));
     const cards = drawCards(SHOW);
+    const first = cards.findIndex(isAce); // where the first ace falls decides the round: -1 when there is none
+    const ret = returnFor(stake, first, pay);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     // Turn cards one at a time and stop at the first ace.
     let turned = 0;
     for (let i = 0; i < SHOW; i++) {
@@ -94,12 +103,8 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
       turned = i + 1;
       if (isAce(cards[i])) break;
     }
-    const before = cards.slice(0, turned).findIndex(isAce);
-    const ace = before >= 0;
-    const countBefore = ace ? before : -1;
-    const ret = returnFor(stake, countBefore, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    const countBefore = first;
+    owed.pay();
     const label = cards.slice(0, turned).map((c) => RANKS[rankOf(c)] + SUITS[suitOf(c)]).join(' · ');
     if (ret === 0) {
       sfx('lose');
@@ -136,6 +141,7 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

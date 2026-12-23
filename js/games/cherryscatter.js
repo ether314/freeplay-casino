@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { STOPS, PAY, windowAt, cherriesIn, returnFor } from './cherryscatter-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const SPIN_TICKS = 14;
@@ -30,6 +31,7 @@ export function mountCherryScatter(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => spin());
 
   // Three reels, two cells each: cells[reel][row].
@@ -70,6 +72,13 @@ export function mountCherryScatter(root, ctx, { pay, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Spinning…';
     const stops = [randInt(STOPS), randInt(STOPS), randInt(STOPS)];
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const cherries = cherriesIn(stops);
+    const ret = returnFor(stake, cherries, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let t = 0; t < SPIN_TICKS; t++) {
         for (let r = 0; r < 3; r++) show(r, windowAt(randInt(STOPS)));
@@ -81,10 +90,7 @@ export function mountCherryScatter(root, ctx, { pay, title, subtitle, note }) {
     sfx('spin');
     await sleep(reducedMotion() ? 0 : 250);
 
-    const cherries = cherriesIn(stops);
-    const ret = returnFor(stake, cherries, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (ret === 0) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -124,6 +130,7 @@ export function mountCherryScatter(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

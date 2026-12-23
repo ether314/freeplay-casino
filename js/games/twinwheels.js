@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { OUTCOMES, BETS, COUNTS, PAYS, wheelsOf, wins as betWins, returnFor } from './twinwheels-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -23,6 +24,8 @@ export function mountTwin(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | pick | wait
   let round = null; // { stake, n }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const red = h('div', { class: 'twn-wheel twn-red', 'aria-live': 'polite', text: '?' });
@@ -65,6 +68,7 @@ export function mountTwin(root, ctx, { pays, title, pct }) {
     ['outcome', 'bet', 'red', 'blue', 'win'].forEach((k) => delete board.dataset[k]);
     reset();
     round = { stake: bet, n: randInt(OUTCOMES) };
+    owe(bet); // nothing is shown yet: leaving gives the stake back
     board.dataset.outcome = String(round.n);
     phase = 'pick';
     message.className = 'dice-message';
@@ -81,6 +85,8 @@ export function mountTwin(root, ctx, { pays, title, pct }) {
     const { red: r, blue: b } = wheelsOf(n);
     betBtns[i].classList.add('picked');
     board.dataset.bet = String(i);
+    const ret = returnFor(stake, n, i, pays);
+    owe(ret);
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 450);
     if (dead) return;
     red.textContent = String(r); red.dataset.v = String(r); red.classList.add('stop'); sfx('click');
@@ -90,9 +96,7 @@ export function mountTwin(root, ctx, { pays, title, pct }) {
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 300);
     if (dead) return;
     const win = betWins(n, i);
-    const ret = returnFor(stake, n, i, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.red = String(r);
     board.dataset.blue = String(b);
@@ -151,8 +155,8 @@ export function mountTwin(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the choice) returns the stake: nothing was decided
-      if (round && phase === 'pick') { store.payout(round.stake); store.finishRound(); }
+      // leaving mid-round: the stake back before the choice, the wheels' pay once it is made
+      owed.close();
       round = null;
     },
   };

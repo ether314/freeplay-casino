@@ -9,6 +9,7 @@ import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SYMBOLS, PAYS, WILD_PAYS, TILES, PICK, ARRANGEMENT, pairOf, returnFor } from './tileflip-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const GLYPH = ['★', '♛', '◆', '●'];
@@ -29,6 +30,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
   const payWord = (p) => (p === 0 ? 'nothing' : fmtX(p));
   let bet = 500;
   let busy = false; // a deal or a result is being shown
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let dead = false;
   let round = null; // { stake, layout, flipped: [tile indexes], settled }
   const offSpace = onSpace(() => primary());
@@ -87,6 +89,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
     if (!store.placeBet(bet)) return toast('Not enough ₿ for that bet.');
     const layout = shuffle([...ARRANGEMENT]);
     round = { stake: bet, layout, flipped: [], settled: false };
+    owed.set(() => finish()); // leaving, or closing the tab, flips the rest and pays
     tiles.forEach((t, i) => { t.className = 'tf-tile'; t.querySelector('.tf-face').textContent = '?'; t.setAttribute('aria-label', `Tile ${i + 1}, face down`); });
     board.classList.remove('done');
     message.className = 'dice-message';
@@ -136,6 +139,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
     if (!round || round.settled) return;
     while (round.flipped.length < PICK) round.flipped.push(tiles.findIndex((_, i) => !round.flipped.includes(i))); // leaving early: the next tiles are flipped for you
     round.settled = true;
+    owed.clear();
     const { stake, layout, flipped } = round;
     const syms = flipped.map((k) => layout[k]);
     const s = pairOf(syms);
@@ -201,7 +205,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
     unmount() {
       dead = true;
       offSpace();
-      if (playing()) finish(); // leaving mid-round never loses the stake
+      owed.close(); // leaving mid-round never loses the stake
     },
   };
 }

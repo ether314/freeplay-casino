@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, NAMES, SYMBOLS, outcomeOf, returnFor } from './rps-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const SHAKE_MS = 600;
@@ -26,6 +27,7 @@ export function mountRps(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let mine = -1; // -1 = no hand chosen yet
   const offSpace = onSpace(() => play());
 
@@ -83,6 +85,13 @@ export function mountRps(root, ctx, { pay, title, subtitle, note }) {
     mineEl.textContent = SYMBOLS[pick];
     mineEl.dataset.hand = pick; // the art lane's sheet (css/rpsskin.css) draws the rendered stone, sheet or scissors
     const theirs = randInt(3);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const result = outcomeOf(pick, theirs);
+    const ret = returnFor(stake, result, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let i = 0; i < 6; i++) {
         const shaken = randInt(3);
@@ -94,10 +103,7 @@ export function mountRps(root, ctx, { pay, title, subtitle, note }) {
     }
     theirsEl.textContent = SYMBOLS[theirs];
     theirsEl.dataset.hand = theirs;
-    const result = outcomeOf(pick, theirs);
-    const ret = returnFor(stake, result, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = `${NAMES[pick]} against ${NAMES[theirs]}`;
     if (result === 'push') {
       sfx('click');
@@ -137,6 +143,7 @@ export function mountRps(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

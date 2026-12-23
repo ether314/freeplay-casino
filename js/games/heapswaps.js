@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { KEYS, ORDERS, BAND_LABELS, COUNTS, PAYS, WILD_PAYS, build, bandOf, returnFor } from './heapswaps-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -34,6 +35,7 @@ export function mount(root, ctx) {
 /** Shared by Heap Swaps (96%) and its Boost (102%): the same keys and rule, bigger pays at the two ends. */
 export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.heapswaps.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -108,6 +110,9 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     draw([]);
     const order = shuffle([1, 2, 3, 4, 5, 6, 7]);
     const { heap: finalHeap, steps } = build(order);
+    const pays = tables();
+    const ret = returnFor(stake, order, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const fast = reducedMotion() ? 0 : store.turboOn() ? 0.5 : 1;
     const heap = [];
     let swaps = 0;
@@ -133,10 +138,7 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     if (dead) return;
     draw(heap);
     const band = bandOf(swaps);
-    const pays = tables();
-    const ret = returnFor(stake, order, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.swaps = String(swaps);
     board.dataset.order = order.join(',');
@@ -192,5 +194,5 @@ export function mountHeap(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

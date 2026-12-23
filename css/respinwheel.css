@@ -1,0 +1,29 @@
+/* Respin Wheel (games lane): a round SVG wheel of 12 sectors (ten prizes with their pays printed on them, two green Respin sectors), the sector the pointer is on lit gold; the spin count is named underneath. */
+.respinwheel { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.respinwheel .game-head { width: 100%; }
+.rsw-board { width: 100%; max-width: 372px; padding: 14px 8px 10px; border-radius: 16px; background: rgba(8, 6, 10, 0.55); border: 1px solid var(--line); }
+.rsw-svg { display: block; width: 210px; height: 210px; margin: 0 auto; }
+.rsw-cell { fill: #5a4a7a; stroke: #1b1230; stroke-width: 1.5; }
+.rsw-cell.odd { fill: #6d5b92; }
+.rsw-cell.respin { fill: #2f7a4a; }
+.rsw-cell.lit { fill: #f2c75c; }
+.rsw-cell.final { fill: #fff3c4; }
+.rsw-lab { fill: #fffdf6; font-family: var(--display); font-size: 13px; pointer-events: none; }
+.rsw-cell.lit + .rsw-lab, .rsw-cell.final + .rsw-lab { fill: #1b1230; }
+.rsw-hub { fill: #1b1230; stroke: #fffdf6; stroke-width: 2; }
+.rsw-hand { text-align: center; font-weight: 800; font-size: 17px; color: var(--gold2); margin-top: 12px; }
+.rsw-risk { display: flex; gap: 8px; justify-content: center; }
+.rsw-riskbtn { min-height: 44px; min-width: 96px; padding: 6px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-weight: 800; }
+.rsw-riskbtn[aria-checked='true'] { border-color: var(--gold); background: rgba(227, 180, 94, 0.2); }
+.rsw-riskbtn:disabled { opacity: 0.6; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .respinwheel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }
+  .respinwheel .game-head { grid-column: 1 / -1; }
+  .respinwheel .rsw-board { grid-column: 1; grid-row: 2 / span 3; padding: 8px; }
+  .respinwheel .rsw-svg { width: 150px; height: 150px; }
+  .respinwheel .rsw-hand { margin-top: 6px; }
+  .respinwheel .dice-message, .respinwheel .bj-panel, .respinwheel .hint { grid-column: 2; width: 100%; margin: 0; }
+  .respinwheel .hint { display: none; }
+  .respinwheel .rsw-risk { grid-column: 1; grid-row: 5; margin: 0; }
+  .respinwheel .bj-panel { gap: 4px; }
+}
