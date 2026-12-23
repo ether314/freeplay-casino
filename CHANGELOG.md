@@ -1,3 +1,8 @@
+## Art lane: modeled table rails (2026-12-23)
+
+- The felt tables and card slabs have path-traced rails: padded leather, stitches, brass piping and lacquered mahogany.
+- Craps has a modeled back wall of rubber pyramids.
+
 ## Art lane: a real rope in Tightrope (2026-12-23)
 
 - Tightrope's walker is a gold ball on a hemp rope.

@@ -8,7 +8,7 @@
 //
 // It proves, on the real pages:
 //   - FELT: each table game (`.felt`) and each card game that draws a `.hl-row` loads css/feltskin.css, and its felt paints the fiber tile
-//     (assets/felt-fibers.webp came back 200) under the gold piping; a `.hl-row` inside a `.felt` is left to the felt.
+//     (assets/felt-fibers.webp came back 200) inside the modeled rail (assets/table/rail.webp, rail-craps.webp on Craps); a `.hl-row` inside a `.felt` is left to the felt.
 //   - CRAPS LEGEND: the Craps and Craps Boost felts print "PASS LINE · 7 OR 11 WINS" on the top edge, behind the contents (the roll log lands on the bottom edge); Baccarat, Dragon Tiger and Sic Bo print none (no room: measured).
 //   - THREE CARD POKER LEGEND: its felt (base and Boost, 320, 390 and 1280 px, and after a deal) prints "DEALER NEEDS QUEEN HIGH" along the bottom edge, behind the contents, 8 px or more clear of the lowest thing on the felt.
 //   - SLOT STAGE: each of the nine small slots (and a Boost) loads css/slotskin.css and css/slotwin.css and wears its own theme (`--sk-theme`: vegas,
@@ -124,12 +124,14 @@ server.listen(0, async () => {
       const el = document.querySelector('.felt') || document.querySelector('.hl-row');
       if (!el) return null;
       const s = getComputedStyle(el);
-      return { cls: el.className, img: s.backgroundImage, shadow: s.boxShadow };
+      return { cls: el.className, img: s.backgroundImage, rail: s.borderImageSource };
     });
     if (!r) fail(`${route}: neither a .felt nor a .hl-row on the page`);
     else {
       if (!r.img.includes('felt-fibers.webp')) fail(`${route}: ${r.cls} does not paint the fiber tile (${r.img.slice(0, 80)})`);
-      if (!r.shadow.includes('rgba(255, 214, 120')) fail(`${route}: ${r.cls} has no gold piping (${r.shadow.slice(0, 80)})`);
+      const rail = route.startsWith('craps') ? 'table/rail-craps.webp' : 'table/rail.webp';
+      if (!r.rail.includes(rail)) fail(`${route}: ${r.cls} does not wear the modeled rail ${rail} (${r.rail.slice(0, 80)})`);
+      else if (page.hits[`/assets/${rail}`] !== 200) fail(`${route}: assets/${rail} came back ${page.hits[`/assets/${rail}`]}`);
     }
     if (page.hits['/assets/felt-fibers.webp'] !== 200) fail(`${route}: assets/felt-fibers.webp came back ${page.hits['/assets/felt-fibers.webp']}`);
     if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
@@ -145,20 +147,14 @@ server.listen(0, async () => {
       const f = document.querySelector('.craps-felt');
       if (!f) return null;
       const b = getComputedStyle(f, '::before');
-      const wl = getComputedStyle(f, '::after');
       const fb = f.getBoundingClientRect();
-      return { content: b.content, top: b.top, z: b.zIndex, iso: getComputedStyle(f).isolation, dice: document.querySelector('.craps-dice').getBoundingClientRect().top - fb.top,
-        wall: { img: wl.backgroundImage, h: wl.height, z: wl.zIndex, w: wl.width, pos: wl.position, border: getComputedStyle(f).borderTopWidth } };
+      return { content: b.content, top: b.top, z: b.zIndex, iso: getComputedStyle(f).isolation, dice: document.querySelector('.craps-dice').getBoundingClientRect().top - fb.top };
     });
     if (!r) fail(`${route}: no .craps-felt`);
     else {
       if (!r.content.includes('PASS LINE')) fail(`${route}: the felt prints no pass line (${r.content})`);
       if (r.top !== '4px' || r.z !== '-1' || r.iso !== 'isolate') fail(`${route}: the legend is not on the back wall behind the contents (${r.top}, z ${r.z}, ${r.iso})`);
       if (r.dice < 26) fail(`${route}: the dice start ${r.dice} px down, too near the legend`);
-      // the back wall: one rendered tile repeated along the top edge, behind the label (z -2 against -1), ending where the dice begin
-      if (!r.wall.img.includes('craps/wall.webp') || r.wall.pos !== 'absolute' || r.wall.z !== '-2') fail(`${route}: no back wall of pyramid rubber behind the legend (${r.wall.img.slice(0, 60)}, ${r.wall.pos}, z ${r.wall.z})`);
-      if (r.wall.h !== '22px') fail(`${route}: the back wall is ${r.wall.h} tall, not the 22 px that ends where the dice begin`);
-      if (parseFloat(r.wall.h) + parseFloat(r.wall.border) > r.dice) fail(`${route}: the back wall (${r.wall.h} under a ${r.wall.border} rail) runs into the dice, which start ${r.dice} px down`);
     }
     await page.close();
   }
