@@ -1,3 +1,7 @@
+## Art lane: Sic Bo's bets are printed on the felt (2026-12-23)
+
+- The eight betting boxes were dark buttons under the table. They are now cream-lined boxes on green felt, like a real layout; your picked bet stays gold.
+
 ## Art lane: the roulette layout is printed on the cloth (2026-12-23)
 
 - The number boxes were flat buttons. The felt's weave now shows through their red, black and green paint, with cream lines like a printed layout.
