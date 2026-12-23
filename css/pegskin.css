@@ -1,0 +1,3 @@
+/* Bucket Pick (art lane, 2026-12-23): the pegs are Plinko's rendered studs (assets/pieces/plk-peg.webp), a little larger than the old dots with a
+   drawn shadow. The ball and where everything sits are the game's. */
+html body .bkt-peg { width: 10px; height: 10px; margin: -1px 0 0 -1px; background: url('../assets/pieces/plk-peg.webp') center / 100% 100% no-repeat; box-shadow: 2px 3px 3px rgba(0, 0, 0, 0.5); }

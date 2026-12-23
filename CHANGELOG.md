@@ -1,3 +1,7 @@
+## Art lane: a brass balance beam and Bucket Pick's studs (2026-12-23)
+
+- Balance Beam has a brass beam, column and dishes, and Bucket Pick drops its ball through rendered studs.
+
 ## Art lane: glass jugs, a rope and a brass ladder (2026-12-23)
 
 - Water Jugs pours into clear glasses, Tug of War pulls a hemp rope with a red flag on it, and Ladder Climb runs on brass rails and rungs. Their lobby cards show them.

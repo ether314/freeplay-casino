@@ -1,0 +1,6 @@
+/* Balance Beam (art lane, 2026-12-23): a brass beam, a brass column and two brass dishes under the chips (assets/pieces/mb-rail.webp,
+   rail-brass.webp, scale-pan.webp). The chips, the tilt and where the pans sit are the game's. */
+html body .bb-beam { height: 12px; background: url('../assets/pieces/mb-rail.webp') center / 100% 100% no-repeat !important; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4)); }
+html body .bb-post { background: url('../assets/pieces/rail-brass.webp') center / 100% 100% no-repeat !important; }
+html body .bb-board .bb-pan { background: url('../assets/pieces/scale-pan.webp') center bottom / 100% auto no-repeat !important; border: 0 !important; border-radius: 0 !important; padding: 4px 2px 15px !important; align-content: flex-end; min-height: 78px; gap: 2px; }
+html body .bb-pan::after { display: none; }
