@@ -82,6 +82,7 @@ export function mount(root, ctx) {
     setTimeout(() => p.remove(), 650);
   }
 
+  let roundGold = 0; // golden gems caught this round, named on the result
   function hit(i) {
     if (!running || fr.clock.paused) return;
     const x = holes[i];
@@ -91,6 +92,7 @@ export function mount(root, ctx) {
     score = Math.max(0, score + pts);
     if (kind === 'bomb') cue.lose(); // a gem or a crown is sounded by the feel layer, from the score
     popText(x.hole, (pts > 0 ? '+' : '') + pts, kind);
+    if (kind === 'gold') roundGold += 1;
     if (kind === 'gold' && !store.getState().settings.reducedEffects) winSparkles(x.hole, 10); // off with reduced motion too
     clearHole(x);
     fr.score.textContent = String(score);
@@ -119,6 +121,7 @@ export function mount(root, ctx) {
     fr.clock.clear();
     holes.forEach(clearHole);
     score = 0;
+    roundGold = 0;
     fr.score.textContent = '0';
     fr.hide();
     endAt = Date.now() + ROUND_MS;
@@ -143,7 +146,8 @@ export function mount(root, ctx) {
     if (r.newBest && score > 0) cue.best();
     fr.best.textContent = String(r.best);
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'Time!';
-    fr.show(heading, `You scored ${score} and earned ${xp} XP.`, [
+    const gold = roundGold ? ` ${roundGold} golden ${roundGold === 1 ? 'gem' : 'gems'} among them.` : '';
+    fr.show(heading, `You scored ${score} and earned ${xp} XP.${gold}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);

@@ -64,10 +64,24 @@ export function recentAchievements(unlocked, defs = ACHIEVEMENTS, n = 3) {
     .slice(0, n);
 }
 
-/** The first locked achievement in list order, or null when all are unlocked. Pure. */
-export function nextAchievement(unlocked, defs = ACHIEVEMENTS) {
-  return defs.find((a) => !unlocked[a.id]) || null;
+/** The locked achievement closest to done, or null when all are unlocked. `share(a)` is how far along one is (0 to 1);
+ *  among equals, such as a new player's row of noughts, the first in list order. Pure. */
+export function nextAchievement(unlocked, defs = ACHIEVEMENTS, share = () => 0) {
+  let next = null;
+  let best = -1;
+  for (const a of defs) {
+    if (unlocked[a.id]) continue;
+    const s = share(a);
+    if (s > best) [next, best] = [a, s];
+  }
+  return next;
 }
+// Only a goal at least half way counts as close: before that the list order leads a new player through the first steps (a
+// level or a day count starts above nothing, which would otherwise win on the first visit).
+const shareDone = (st) => (a) => {
+  const p = achievementProgress(a.id, st);
+  return p && p.value * 2 >= p.goal ? p.value / p.goal : 0;
+};
 
 export function dailyTotals(history) {
   const byDay = new Map();
@@ -185,6 +199,12 @@ function weeklySection() {
     h('p', { class: 'muted small pg-days-left', text: daysLeftLabel(daysLeftInWeek()) }),
     h('ul', { class: 'pg-weekly-list' }, rows),
     h('div', { class: 'pg-week-facts muted' }, glance, weekXpLine, weekGamesLine, lastLine, resetLine));
+}
+
+/** What a chest just opened says: its XP, and from the second of a week which chest it was. */
+export function chestSaid(xp) {
+  const n = store.getState().week.chests || 0;
+  return `The chest held ${xp} XP${n > 1 ? `\u00a0· your ${n}${n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} this week` : ''}`;
 }
 
 /** The balance after each of the newest moves, oldest first, drawn as one line with its ends and range in words. */
@@ -329,7 +349,7 @@ export function progressCard() {
     const played = [rounds || !xpNow ? count(rounds, 'round') : null, minis ? count(minis, 'mini-game') : null];
     recap.textContent = `This visit: ${[`+${xpNow} XP`, ...played.filter(Boolean)].join(', ')}`;
     recap.hidden = !rounds && !minis && !xpNow;
-    const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
+    const next = nextAchievement(st.achievements, ACHIEVEMENTS, shareDone(st));
     const nextFraction = next ? achievementProgress(next.id, st) : null;
     nextLine.textContent = (next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.').replace(/ (\S+)$/, '\u00a0$1');
     const pickId = dailyPickId(store.today());
@@ -375,7 +395,7 @@ export function rewardStrip() {
   const chip = (what, value) => [h('span', { class: 'pg-chip-what', text: what }), ' ', h('span', { class: 'pg-chip-do', text: value })];
   // One entry per reward that is claimed here: what it says, when it is ready, how to take it, and the toast after.
   const rewards = [
-    { cls: 'pg-strip-chest', what: 'Chest', value: 'Open', label: 'Chest: open today\u2019s chest', ready: () => store.canOpenChest(), take: () => store.openChest(), said: (xp) => `The chest held ${xp} XP` },
+    { cls: 'pg-strip-chest', what: 'Chest', value: 'Open', label: 'Chest: open today\u2019s chest', ready: () => store.canOpenChest(), take: () => store.openChest(), said: (xp) => chestSaid(xp) },
     { cls: 'pg-strip-bonus', what: 'Bonus', value: `+${store.DAILY_BONUS_XP} XP`, label: `Bonus +${store.DAILY_BONUS_XP} XP: claim the daily bonus`, ready: () => store.canClaimDailyBonus(), take: () => store.claimDailyBonus(), said: (xp) => `+${xp} XP daily bonus` },
     { cls: 'pg-strip-challenge', what: 'Challenge', value: `+${store.CHALLENGE_XP} XP`, label: `Challenge +${store.CHALLENGE_XP} XP: claim today\u2019s challenge`, ready: () => store.challenge().ready, take: () => store.claimChallenge(), said: (xp) => `+${xp} XP for today's challenge` },
   ];
@@ -406,12 +426,14 @@ export function rewardStrip() {
   for (const r of rewards) r.el = h('button', { class: `btn btn-primary pg-chip ${r.cls}`, type: 'button', 'aria-label': r.label, onclick: () => take(r) }, chip(r.what, r.value));
   const weeklyCount = h('span', { class: 'pg-chip-do' });
   const weekly = h('a', { class: 'btn btn-ghost pg-chip pg-strip-weekly', href: '#/progress', onclick: () => sfx('click') }, h('span', { class: 'pg-chip-what', text: 'Weekly' }), ' ', weeklyCount);
+  // With none of the week's three waiting to be claimed, how many are done: nothing to press, only where the week stands.
+  const goals = h('a', { class: 'pg-strip-link pg-strip-goals', href: '#/progress', onclick: () => sfx('click') });
   const claims = h('div', { class: 'pg-strip-claims' }, rewards.map((r) => r.el), weekly);
   const el = h(
     'section',
     { class: 'pg-strip', 'aria-label': 'Rewards' },
     h('div', { class: 'pg-strip-level' }, name, bar),
-    h('div', { class: 'pg-strip-links' }, progressLink, link('#/arcade', 'Arcade')),
+    h('div', { class: 'pg-strip-links' }, progressLink, link('#/arcade', 'Arcade'), goals),
     claims,
   );
   function render() {
@@ -425,6 +447,11 @@ export function rewardStrip() {
     for (const r of rewards) r.el.hidden = !r.ready();
     const ready = readyWeekly(st.week);
     weekly.hidden = !ready;
+    const set = challengesFor(st.week.start || weekStart());
+    const done = set.filter((c) => store.weeklyProgress(c).done).length;
+    goals.hidden = !!ready || !done;
+    goals.textContent = `Week ${done} of ${set.length}`;
+    goals.setAttribute('aria-label', `${done} of ${set.length} weekly challenges done this week`);
     weeklyCount.textContent = `${ready} ready`;
     weekly.setAttribute('aria-label', `Weekly ${ready} ready: claim on the Progress page`);
     claims.hidden = !ready && rewards.every((r) => r.el.hidden);
@@ -471,7 +498,7 @@ export function mount(root, ctx) {
           disabled: !chestOpen,
           onclick: () => {
             const xp = store.openChest();
-            if (xp) toast(`The chest held ${xp} XP`);
+            if (xp) toast(chestSaid(xp));
           },
         }),
         h(
@@ -506,6 +533,7 @@ export function mount(root, ctx) {
         { class: 'pg-row', 'data-card': '' },
         h('h3', { text: 'Table challenge' }),
         h('p', { text: challengeLine() }),
+        h('p', { class: 'muted small pg-counts', text: 'Every round you bet on counts. Mini-games and free games do not.' }),
         meter(c.done ? c.goal : Math.min(c.rounds, c.goal), c.goal, "Today's table challenge"),
         h('button', {
           class: 'btn btn-primary',
@@ -564,6 +592,7 @@ export function mount(root, ctx) {
       .sort((x, y) => (y.p ? y.p.value / y.p.goal : 0) - (x.p ? x.p.value / x.p.goal : 0) || x.i - y.i)
       .slice(0, 3);
     const medal = (a, on) => h('span', { class: `pg-medal ${on ? medalFor(a.xp) : 'locked'}`, 'aria-hidden': 'true' });
+    const shelf = ACHIEVEMENTS.filter((a) => st.achievements[a.id]).sort((a, b) => b.xp - a.xp || st.achievements[b.id] - st.achievements[a.id]).slice(0, 3);
     const badges = ACHIEVEMENTS.map((a) => {
       const when = st.achievements[a.id];
       const p = when ? null : achievementProgress(a.id, st);
@@ -600,7 +629,7 @@ export function mount(root, ctx) {
     }
     show();
     const recent = recentAchievements(st.achievements);
-    const next = nextAchievement(st.achievements);
+    const next = nextAchievement(st.achievements, ACHIEVEMENTS, shareDone(st));
     return [
       heading,
       nextHint(next),
@@ -613,6 +642,10 @@ export function mount(root, ctx) {
         h('span', { class: 'pg-ach-week', text: achievementsWeekLine(st.achievements) }),
         h('span', { class: 'pg-ach-week-xp', text: achievementsWeekXpLine(st.achievements) }),
       ),
+      // the three unlocks that paid the most XP (the newer first among equals), once there are three
+      shelf.length === 3
+        ? h('ul', { class: 'pg-shelf', 'aria-label': 'Your biggest trophies' }, shelf.map((a) => h('li', {}, medal(a, true), h('strong', { text: a.name }), h('span', { class: 'muted small', text: `+${a.xp} XP` }))))
+        : null,
       h(
         'div',
         { class: 'pg-recent' },
@@ -748,7 +781,8 @@ export function mount(root, ctx) {
               const best = st.arcade.best[id];
               return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', {}, best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}`,
                 // drawn by the stylesheet, so the cell's text stays the best alone
-                best == null ? null : h('span', { class: `pg-stars pg-stars-${starsFor(id, best)}`, role: 'img', 'aria-label': `${starsFor(id, best)} of 3 stars` })), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
+                best == null ? null : h('span', { class: `pg-stars pg-stars-${starsFor(id, best)}`, role: 'img', 'aria-label': `${starsFor(id, best)} of 3 stars` }),
+                st.arcade.bestOn?.[id] === store.today() ? h('span', { class: 'pg-today', role: 'img', 'aria-label': 'New best today' }) : null), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
             }),
           ),
         ),

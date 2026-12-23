@@ -81,6 +81,7 @@ export function mount(root, ctx) {
     if (ms < FLOOR_MS) return early();
     times.push(ms);
     store.addLifetime('taps', 1); // lifetime timed taps over all rounds
+    store.noteTap(ms);
     setPad('hit', `${Math.round(ms)} ms`);
     fr.score.textContent = String(scoreFor(avg()));
     phase = 'idle';
@@ -123,6 +124,7 @@ export function mount(root, ctx) {
     phase = 'done';
     const score = scoreFor(avg());
     const xp = 10 + Math.min(40, Math.floor(score / 10));
+    const before = store.getState().arcade.recent?.[ID]?.at(-1); // the last round's points, read before this one joins them
     const r = store.recordArcade(ID, score, xp);
     store.addLifetime('reactionGames', 1); // lifetime Quick Draw games finished
     cue.finish(score > 0);
@@ -131,7 +133,9 @@ export function mount(root, ctx) {
     setPad('idle', ''); // the result card sits over the pad, so a word left on it would show through
     const heading = !score ? `Under ${CEIL} ms scores` : r.newBest ? newBestHeading(r, score) : 'Quick Draw';
     const tip = score ? '' : ' Tap as soon as the pad turns green.';
-    fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.${tip}`, [
+    const by = score - before;
+    const change = before === undefined || !score ? '' : by ? ` ${Math.abs(by)} ${Math.abs(by) === 1 ? 'point' : 'points'} ${by > 0 ? 'more' : 'fewer'} than last time.` : ' The same as last time.';
+    fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.${change}${tip}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ], { extra: bars() });
@@ -139,7 +143,8 @@ export function mount(root, ctx) {
 
   // No label until a round starts: the start screen's text sits over the pad, so a label there would show through it.
   setPad('idle', '');
-  fr.show('Quick Draw', 'Five rounds. Wait for the green, then tap as fast as you can.', [{ label: 'Start', primary: true, onClick: start }]);
+  const quickest = store.getState().stats.quickest;
+  fr.show('Quick Draw', 'Five rounds. Wait for the green, then tap as fast as you can.' + (quickest ? ` Your quickest tap: ${quickest} ms.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

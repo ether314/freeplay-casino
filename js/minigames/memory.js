@@ -38,7 +38,9 @@ export function mount(root, ctx) {
   // The attempts so far sit in the HUD's Time stat: each extra attempt costs a little, so the count is what the score is made of.
   const attemptsText = (n) => String(n);
   const grid = h('div', { class: 'gp-grid' });
-  fr.board.append(grid);
+  // the pairs found this round, in the order they were found
+  const found = h('div', { class: 'gp-found', role: 'img', 'aria-label': 'Pairs found: none yet' });
+  fr.board.append(grid, found);
   fr.time.textContent = attemptsText(0);
   fr.score.textContent = `${scoreFor(0)} of ${top}`;
 
@@ -76,6 +78,8 @@ export function mount(root, ctx) {
         winSparkles(a.el, 8); // a found pair sparkles on its card (item 209; the sparkles stay off with reduced motion)
         matched += 1; // the feel layer (js/fx.js) already chimes once per matched pair, so no cue here
         store.addLifetime('pairs', 1); // lifetime pairs matched over all rounds
+        found.append(h('img', { src: `assets/symbols/${a.sym}.svg`, alt: '', draggable: 'false' }));
+        found.setAttribute('aria-label', `Pairs found: ${matched} of ${SYMBOLS.length}`);
         open = [];
         busy = false;
         if (matched === SYMBOLS.length) finish();
@@ -112,6 +116,8 @@ export function mount(root, ctx) {
       return c;
     });
     grid.replaceChildren(...cards.map((c) => c.el));
+    found.replaceChildren();
+    found.setAttribute('aria-label', 'Pairs found: none yet');
     open = [];
     waiting = null;
     matched = 0;

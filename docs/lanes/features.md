@@ -77,9 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Dig's result names the digs to spare** when every gem is found. Check: a seeded field shows the count.
-- [ ] **The daily challenge card says which games count.** Check: each pool entry names them.
-- [ ] **A trophy shelf at the top of Progress:** the three biggest unlocks drawn large. Check: seeded unlocks show three.
+- [ ] **Stack Tower's start card names the tallest tower.** Check: a seeded best reads "12 slabs".
+- [ ] **A perfect game of Gem Pairs gets its own heading.** Check: eight matching picks read it.
+- [ ] **The Progress page's chest row names the biggest chest ever opened.** Check: a seeded value reads.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -92,18 +92,19 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 - Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
   are on screen at 320 px.
-- The chest on the lobby strip shows this week's chest count after opening. Check: the toast names it.
 - Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
   `audio.js` (needs a hook from the feel lane).
-- Gem Catch: a crown drop flashes the basket gold. Check: a caught crown adds the class.
-- Lockpick: a digit that was right stays locked in for the next guess. Check: after a guess the right digit keeps its value
-  and is marked.
-- The lobby's strip says how many weekly challenges are done of three. Check: a seeded week reads "1 of 3".
-- Sound of a new best on the Progress page's table: a small "New" mark for a best set today. Check: seeded `bestOn`.
-- Stack Tower: the camera shows the height reached as a ruler mark every ten slabs. Check: a ten-slab tower shows one.
+- The daily pick's Arcade line says when tomorrow's pick changes. Check: the line names the next midnight.
+
+- The Arcade table's empty state invites a first game. Check: a new player sees the line.
+- Echo's start card names the longest run on record. Check: a seeded best reads "N gems".
+- Lockpick's start card says the fewest guesses ever. Check: a seeded best reads.
 
 ## Decisions
 
+- 2026-12-23: the lobby card and Trophies name the achievement closest to done only once one is at least half way;
+  before that, the next in list order. Rejected: always the highest share, which tells a first-time visitor to reach
+  level 5 (a level starts above nothing).
 - The pick's standing (best and next star) is on the Arcade page's pick line, not the lobby card (2026-12-23): the card is
   held to 380 px on a phone. Rejected: putting it behind the card's "More", where no one would see it.
 - High Striker's line marks the best swing of the game in play, not a saved best (2026-12-23): a swing has no saved
@@ -207,6 +208,12 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Whole-lobby runs
 
+- 2026-12-23, about 15:45 UTC, the layout sweep on the 11 lane routes: `audit.cjs all` clean (layout, contrast, keyboard,
+  arcade HUD), `text-overlap` 0 pairs at 320 and 390 px (560 and 523 boxes), `focus-contrast` 0 of 128 under 3:1.
+  Nothing to fix.
+
+- 2026-12-23, about 14:55 UTC, on `000461836`: 498 routes, no page errors, exit 0 under `SMOKE_STRICT=1`.
+
 - 2026-12-23, about 13:00 UTC (the store merge, before `77f4dd1c6`): 488 routes, no page errors, exit 0 under
   `SMOKE_STRICT=1`.
 
@@ -252,6 +259,34 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Star total, set dates, closest swing (2026-12-23).** The Arcade page counts the stars earned of 27 and each card says
+  when its best was set (where on record); High Striker's card names the closest of the five swings. The queued "stars
+  still to go on a result" went to the Arcade page instead: the result card is full at 320 px. Checks: `features.cjs`
+  cardwhen, strikeclose.
+
+- **Spare guesses, the change since last time, golden gems (2026-12-23).** Lockpick's card says how many guesses were
+  left, Quick Draw's how its points compare with the last round, Whack-a-Gem's how many golden gems were among the score.
+  Checks: `features.cjs` lockspare, lastround, whackgold.
+
+- **Round recaps (2026-12-23).** Gem Catch counts the crowns, Stack Tower names the longest perfect run, and a broken
+  Gem Echo round can play its sequence again ("Show again": `frame.peek()` puts the card aside and brings it back). The
+  three-button card keeps every button on a 320 px phone. Checks: `features.cjs` catchcrowns, stackbestrun, echoagain.
+
+- **Found pairs, where the week stands, the nearest goal (2026-12-23).** Gem Pairs lines the found symbols up under the
+  grid; the lobby strip says "Week 1 of 3" when nothing there waits to be claimed; "Next:" names a goal past half way
+  first. Checks: `features.cjs` foundrow, stripgoals, nearnext.
+
+- **Quickest tap, chest count, new today (2026-12-23).** Quick Draw's start card names your quickest tap ever
+  (`stats.quickest`, merged as the smaller of two); a chest toast says which of the week it was; the Progress table marks
+  a best set today. Checks: `features.cjs` quickesttap, chestweek, newtoday.
+
+- **Right digits, height marks, crown flash (2026-12-23).** Lockpick rings a digit found right; Stack Tower writes the
+  height beside every tenth slab; a caught crown turns Gem Catch's basket gold (not with "Fewer flashes and shakes").
+  Checks: `features.cjs` lockright, stackmarks, crownflash.
+
+- **Trophy shelf (2026-12-23).** The three unlocks that paid the most XP stand on a ledge in Trophies; the table challenge
+  says which rounds count; Gem Dig's card names the digs to spare. Checks: `features.cjs` trophyshelf, digspare.
 
 - **Nearest goals first and last week (2026-12-23).** The Arcade page can list the games closest to a star first; "Locked
   only" lists achievements nearest first; the Progress page looks back on the last week played (`lastWeek`). The store

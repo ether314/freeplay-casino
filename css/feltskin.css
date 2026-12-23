@@ -54,6 +54,33 @@ html body .hl-row:not(.felt .hl-row) {
     0 20px 30px -12px rgba(30, 10, 40, 0.5);
 }
 
+/* ---- The modeled rail (art lane, 2026-12-23; tools/assets/table-rail.py): padded leather, real stitches, brass piping and lacquered mahogany, path-traced
+   and cut nine ways (slice 192 of 768, the four middles repeat). It is drawn as a border image that reaches outside the box, so no size moves. The
+   CSS rail above stays underneath: it is what shows if the picture does not load. The dashed outline goes, because the render has its own stitches.
+   Blackjack's 3D table (`.is3d`) is a whole rendered table already and takes none of it. ---- */
+html body .felt:not(.is3d) {
+  border-image: url('../assets/table/rail.webp') 192 / 44px / 10px round;
+  outline: none;
+  box-shadow:
+    inset 0 16px 28px rgba(0, 0, 0, 0.42),
+    inset 0 -10px 22px rgba(0, 0, 0, 0.26),
+    0 26px 32px -10px rgba(30, 10, 40, 0.55);
+}
+/* Craps' rail carries the back wall too: rows of rubber pyramids where the dice are thrown. At these sizes the wall ends above the
+   pass line legend and the dice. */
+html body .felt.craps-felt:not(.is3d) { border-image: url('../assets/table/rail-craps.webp') 192 / 36px / 10px round; }
+html body .hl-row:not(.felt .hl-row) {
+  border-image: url('../assets/table/rail.webp') 192 / 22px / 9px round; /* thinner than the felt's: a card nearly fills this slab, and the nearest title is 10 px above it */
+  box-shadow:
+    inset 0 12px 22px rgba(0, 0, 0, 0.42),
+    0 22px 28px -12px rgba(30, 10, 40, 0.55);
+}
+@media (max-width: 480px) {
+  html body .felt:not(.is3d) { border-image-width: 34px; border-image-outset: 8px; }
+  html body .felt.craps-felt:not(.is3d) { border-image-width: 30px; border-image-outset: 8px; }
+  html body .hl-row:not(.felt .hl-row) { border-image-width: 22px; }
+}
+
 /* The spot a card lands on: a shallow dish pressed into the felt instead of a second green picture */
 html body .hl-slot:not(.felt .hl-slot) {
   background: radial-gradient(ellipse at 50% 38%, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.34)) !important;
@@ -62,10 +89,11 @@ html body .hl-slot:not(.felt .hl-slot) {
 
 /* A phone held sideways has almost no height: the rows sit 2 px from their neighbors, so the rail's outer rings would run behind the text below */
 @media (orientation: landscape) and (max-height: 430px) {
+  html body .felt:not(.is3d), html body .felt.craps-felt:not(.is3d) { border-image-width: 28px; border-image-outset: 4px; }
   html body .hl-row:not(.felt .hl-row) {
+    border-image-width: 16px;
+    border-image-outset: 2px;
     box-shadow:
-      inset 0 0 0 2px rgba(10, 4, 2, 0.7),
-      inset 0 0 0 3px rgba(255, 214, 120, 0.5),
       inset 0 8px 16px rgba(0, 0, 0, 0.4);
   }
 }
@@ -79,7 +107,7 @@ html body .craps-felt { isolation: isolate; }
 html body .craps-felt::before {
   content: 'PASS LINE · 7 OR 11 WINS';
   z-index: -1;
-  top: 4px; /* on the back wall below: the wall is 22 px tall and the label is about 14 px */
+  top: 4px; /* just under the rail's back wall */
   bottom: auto;
   color: #ffe28a;
   letter-spacing: 0.3em;
@@ -104,22 +132,46 @@ html body .tcp-felt::before {
    aside while that line has text (found by tools/playtest/stage-skin.cjs after a deal: they overlapped by 10 px at 390 px). A browser without :has() prints no legend at all. */
 html body .tcp-felt:has(.tcp-hint:not(:empty))::before { content: none; }
 @supports not selector(:has(a)) { html body .tcp-felt::before { content: none; } }
-/* ---- Craps' back wall (2026-12-15). A real table has pyramid rubber on the far wall, where the dice are thrown; the felt had a bare edge. One 44 by 22 px
-   tile rendered in Blender (tools/assets/craps-wall.py, assets/craps/wall.webp, 1.2 KB, seamless: the scene is built wider than the tile) repeats along the top
-   of the felt, centered so both ends match, under the rail (the rail is the felt's 10 px border, so the wall starts at the padding box and follows its 22 px
-   inner corners). It is painted behind the contents and the label (z-index -2, the label is -1), with a soft shadow falling on the cloth. The label is now
-   gold on the rubber. The felt's size, padding and the dice's place are unchanged: the dice start 32 px down and the wall ends 32 px down (10 px of rail
-   plus 22 px). Only Craps and Craps Boost have a `.craps-felt`, so no other game draws it. ---- */
-html body .craps-felt::after {
+
+/* ---- Sic Bo's dice dome (2026-12-23; tools/assets/dice-dome.py). The three dice sit in a path-traced tray under a glass cover: the tray is painted
+   behind the dice and the glass's reflections over them, both as pieces of the dice row, sized by it, so every breakpoint's die size carries its own
+   dome. Decoration only: no pointer events, nothing to read. ---- */
+html body .sb-felt .sb-dice { position: relative; isolation: isolate; width: max-content; justify-self: center; margin: 2px 0 26px; }
+html body .sb-felt .sb-dice::before,
+html body .sb-felt .sb-dice::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 22px;
-  z-index: -2;
+  inset: -8.3% -5.9% -39% -5.9%;
+  background: url('../assets/table/dome-tray.webp') center / 100% 100% no-repeat;
   pointer-events: none;
-  border-radius: 22px 22px 0 0;
-  background: url('../assets/craps/wall.webp') 50% 0 / 44px 22px repeat-x;
-  box-shadow: 0 5px 9px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(0, 0, 0, 0.6);
 }
+html body .sb-felt .sb-dice::before { z-index: -1; }
+html body .sb-felt .sb-dice::after { z-index: 2; background-image: url('../assets/table/dome-glass.webp'); }
+/* the shaker: tray, dice and glass jolt together while the dice tumble inside */
+@media (prefers-reduced-motion: no-preference) {
+  html body .sb-felt .sb-dice:has(.rolling) { animation: domeShake 0.42s ease-in-out; }
+}
+@keyframes domeShake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-4px, 1px) rotate(-0.6deg); } 40% { transform: translate(4px, -2px) rotate(0.6deg); } 60% { transform: translate(-3px, -1px); } 80% { transform: translate(2px, 1px); } }
+
+/* ---- Craps' puck (2026-12-23; tools/assets/craps-puck.py). OFF beside the dice on the come-out, turned over to ON while a point is running: the
+   roll log says which (a point step with no win or lose step yet), so the game's code has no part in it. Decoration: the log says the same in words. A
+   browser without :has() shows no puck rather than one that never turns. ---- */
+@supports selector(:has(a)) {
+  html body .craps-felt::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 62px;
+    left: max(14px, calc(50% - 196px));
+    width: 46px;
+    height: 46px;
+    background: url('../assets/table/puck-off.webp') center / contain no-repeat;
+    pointer-events: none;
+  }
+  html body .craps-felt:has(.craps-step.point):not(:has(.craps-step.win, .craps-step.lose))::after { background-image: url('../assets/table/puck-on.webp'); }
+  @media (prefers-reduced-motion: no-preference) {
+    html body .craps-felt:has(.craps-step.point):not(:has(.craps-step.win, .craps-step.lose))::after { animation: puckTurn 0.45s ease-out; }
+  }
+  @media (max-width: 340px) { html body .craps-felt::after { top: 68px; left: 2px; width: 34px; height: 34px; } } /* the dice stay 96 px there: the puck goes to the rail */
+}
+@keyframes puckTurn { 0% { transform: translateY(-14px) scaleY(0.1); } 60% { transform: translateY(-4px) scaleY(1.08); } 100% { transform: none; } }

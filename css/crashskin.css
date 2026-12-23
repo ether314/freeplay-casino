@@ -1,0 +1,17 @@
+/* Crash's rocket (art lane, 2026-12-23): assets/pieces/rocket.webp and flame.webp (tools/assets/crash-rocket.py), placed and turned by
+   js/crash-skin.js. The crash is the fireball the Mines tiles use. Loaded on demand. */
+html body .crash-view .crash-rocket { position: absolute; left: 0; top: 0; width: clamp(62px, 20%, 124px); aspect-ratio: 3 / 2; pointer-events: none; }
+html body .crash-view .crash-rocket[hidden] { display: none; }
+.crash-rocket > i { position: absolute; display: block; }
+.crash-rocket > .ship { inset: 0; background: url('../assets/pieces/rocket.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45)); }
+.crash-rocket > .flame { left: -43%; top: 31%; width: 50%; height: 37.5%; background: url('../assets/pieces/flame.webp') center / 100% 100% no-repeat; transform-origin: right center; opacity: 0; }
+.crash-rocket[data-state='flying'] > .flame, .crash-rocket[data-state='won'] > .flame { opacity: 1; }
+.crash-rocket > .boom { left: 50%; top: 50%; width: 130%; aspect-ratio: 1; transform: translate(-50%, -50%); background: url('../assets/mines/pieces.webp') 100% 0 / 300% 100% no-repeat; opacity: 0; }
+.crash-rocket[data-state='crashed'] > .ship { opacity: 0; }
+.crash-rocket[data-state='crashed'] > .boom { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .crash-rocket[data-state='flying'] > .flame, .crash-rocket[data-state='won'] > .flame { animation: rocketFlame 0.13s ease-in-out infinite alternate; }
+  .crash-rocket[data-state='crashed'] > .boom { animation: rocketBoom 0.45s ease-out; }
+}
+@keyframes rocketFlame { from { transform: scale(0.86, 0.92); } to { transform: scale(1.12, 1.05); } }
+@keyframes rocketBoom { 0% { transform: translate(-50%, -50%) scale(0.3); } 70% { transform: translate(-50%, -50%) scale(1.2); } 100% { transform: translate(-50%, -50%) scale(1); } }

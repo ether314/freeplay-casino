@@ -1,3 +1,72 @@
+## Features lane: your stars, and when (2026-12-23)
+
+- The Arcade page counts your stars out of 27, and each card says when its best was set.
+- High Striker says how close your best swing came.
+
+## Art lane: a rocket in Crash (2026-12-23)
+
+- A modeled rocket rides Crash's climb, flame and all, and goes up in a fireball when it crashes.
+
+## Features lane: how the round went (2026-12-23)
+
+- Lockpick says how many guesses you had to spare.
+- Quick Draw says how many points more or fewer you made than last time.
+- Whack-a-Gem says how many golden gems you caught.
+
+## Art lane: a puck on the Craps table (2026-12-23)
+
+- Craps has a modeled puck beside the dice: OFF on the come-out, turned to ON while a point is running.
+
+## Features lane: more from each round (2026-12-23)
+
+- After a wrong gem in Gem Echo, "Show again" plays the sequence once more.
+- Gem Catch says how many crowns you caught, and Stack Tower your longest run of perfect drops.
+
+## Art lane: Sic Bo's dice dome (2026-12-23)
+
+- Sic Bo's three dice sit in a modeled brass tray under a glass cover, and it jolts when they roll.
+
+## Features lane: what you have found, and where the week stands (2026-12-23)
+
+- Gem Pairs lines up the pairs you have found under the grid.
+- The lobby's strip shows how many of the week's challenges are done.
+- "Next:" names the achievement you are closest to, once one is more than half done.
+
+## Art lane: modeled table rails (2026-12-23)
+
+- The felt tables and card slabs have path-traced rails: padded leather, stitches, brass piping and lacquered mahogany.
+- Craps has a modeled back wall of rubber pyramids.
+
+## Features lane: your quickest tap and today's bests (2026-12-23)
+
+- Quick Draw's start card shows the quickest single tap you have ever made.
+- Opening a second or later chest in a week says which one it was.
+- The Progress page marks a best you set today.
+
+## Art lane: a real rope in Tightrope (2026-12-23)
+
+- Tightrope's walker is a gold ball on a hemp rope.
+
+## Features lane: small helps in three mini-games (2026-12-23)
+
+- Lockpick rings a digit in green once a guess shows it is right.
+- Stack Tower writes the height beside every tenth slab.
+- Catching a crown in Gem Catch turns the basket gold for a moment.
+
+## Art lane: real cars in Parking Lot (2026-12-23)
+
+- Parking Lot parks rendered cars, seen from above in their own colors, on a dark asphalt street.
+
+## Features lane: a trophy shelf (2026-12-23)
+
+- The Progress page stands your three biggest achievements on a shelf.
+- The table challenge says what counts: every round you bet on, but not mini-games or free games.
+- Gem Dig tells you how many digs you had to spare when you find all three gems.
+
+## Art lane: struck coins (2026-12-23)
+
+- The coin games' coins are re-rendered: a gold H and a silver T with a reeded edge, a raised rim, beads and a grained field. Their lobby cards show the same coins.
+
 ## All lanes: no new games (2026-12-23)
 
 - Owner decision: the floor is complete. No lane adds a game or mini-game, and the ship check refuses a new lobby entry.

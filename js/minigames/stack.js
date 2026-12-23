@@ -42,6 +42,7 @@ export function mount(root, ctx) {
   let score = 0;
   let perfects = 0; // perfect drops this game, shown in the Time stat
   let inRow = 0; // perfect drops one after another: named on the board from the second, worth nothing extra
+  let longRow = 0; // the longest such run of this game, named on the result
   let running = false;
   let raf = 0;
   let last = 0;
@@ -135,6 +136,7 @@ export function mount(root, ctx) {
       perfects += 1;
       fr.time.textContent = `${perfects} perfect`;
       inRow += 1;
+      longRow = Math.max(longRow, inRow);
       if (inRow > 1) sayRun(`${inRow} in a row`);
     }
     else {
@@ -143,6 +145,12 @@ export function mount(root, ctx) {
     }
     score = blocks.length - 1;
     fr.score.textContent = String(score);
+    // every tenth slab wears its height, so a tall tower reads at a glance
+    if (score % 10 === 0) {
+      const mark = h('span', { class: 'st-mark', 'aria-hidden': 'true', text: String(score) });
+      mark.style.bottom = score * BLOCK_H + 'px';
+      tower.append(mark);
+    }
     camera();
     newMover();
   }
@@ -158,7 +166,8 @@ export function mount(root, ctx) {
     fr.best.textContent = slabs(r.best);
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'The tower fell';
     fr.later(() => {
-      fr.show(heading, `You stacked ${score} slab${score === 1 ? '' : 's'} and earned ${xp} XP.`, [
+      const run = longRow > 1 ? ` Longest perfect run: ${longRow} in a row.` : '';
+      fr.show(heading, `You stacked ${score} slab${score === 1 ? '' : 's'} and earned ${xp} XP.${run}`, [
         { label: 'Try again', primary: true, onClick: start },
         { label: 'Lobby', onClick: () => (location.hash = '#/') },
       ]);
@@ -185,6 +194,7 @@ export function mount(root, ctx) {
     score = 0;
     perfects = 0;
     inRow = 0;
+    longRow = 0;
     fr.board.querySelectorAll('.st-run').forEach((el) => el.remove());
     fr.time.textContent = '0 perfect';
     fr.score.textContent = '0';

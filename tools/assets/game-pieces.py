@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1121,6 +1121,115 @@ def p_compass_needle():
         ob = bpy.data.objects.new("facet", me)
         me.materials.append(G.mat(color, 0.22, coat=0.6, metal=0.45, emit=0.06))
         bpy.context.scene.collection.objects.link(ob)
+
+
+# ---------------- the coin games' two faces: a struck coin seen straight on, with a reeded edge, a raised rim, a ring of beads, a domed field and a letter
+def coin_face(name, letter, metal, shade, field):
+    front(name, 2.1, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.18
+
+    def card(loc, wd, ht, strength, color):  # a light the metal mirrors and the camera never sees
+        o = G.box((wd, 0.02, ht), G.mat(color, 1.0, emit=strength), loc, round_=0)
+        o.rotation_euler = (-math.atan2(loc[2], -loc[1]), 0, math.atan2(loc[0], -loc[1]))
+        o.visible_camera = o.visible_shadow = o.visible_diffuse = False
+
+    card((-6.0, -7.0, 5.0), 5.0, 4.0, 2.6, "#ffffff")
+    card((7.0, -8.0, -1.0), 2.5, 7.0, 1.1, "#ffe9c4")
+    card((0.0, -9.0, -6.0), 9.0, 2.0, 0.6, "#c9d8ff")
+    card((-2.6, -9.0, 2.4), 3.6, 3.0, 1.5, "#fff7e6")  # the broad soft light the field mirrors, upper left
+    body = G.mat(metal, 0.24, metal=1.0)
+    face = (90, 0, 0)
+    G.cyl(0.985, 0.12, body, (0, 0, 0), face, verts=128, round_=0.012)
+    for i in range(120):  # the reeded edge
+        a = 2 * math.pi * i / 120
+        G.cyl(0.017, 0.12, body, (0.99 * math.cos(a), 0, 0.99 * math.sin(a)), face, verts=10, round_=0)
+    G.ring(0.925, 0.055, G.mat(metal, 0.14, metal=1.0), (0, -0.065, 0), face)
+    for i in range(64):  # beads
+        a = 2 * math.pi * (i + 0.5) / 64
+        G.sphere(0.028, G.mat(metal, 0.16, metal=1.0), (0.83 * math.cos(a), -0.065, 0.83 * math.sin(a)))
+    G.sphere(0.79, G.textured(G.mat(field, 0.3, metal=1.0), 55, 0.06), (0, -0.035, 0), scale=(1, 0.13, 1))
+    G.ring(0.72, 0.014, G.mat(metal, 0.18, metal=1.0), (0, -0.085, 0), face)
+    dark = G.mat(shade, 0.3, metal=1.0)
+    for side in (-1, 1):  # a small star each side of the letter
+        G.prism([(0.075 * math.sin(math.pi * k / 5) * (1 if k % 2 == 0 else 0.45), 0.075 * math.cos(math.pi * k / 5) * (1 if k % 2 == 0 else 0.45)) for k in range(10)],
+                0.04, dark, (0.55 * side, -0.11, 0), face, round_=0.006)
+    # the letter: a bright struck edge around a darker top, so it reads at 40 px and still catches the light
+    G.text(letter, 1.08, G.mat(metal, 0.16, metal=1.0), (0, -0.115, -0.005), face, depth=0.035)
+    G.text(letter, 1.0, dark, (0, -0.16, -0.005), face, depth=0.012)
+
+
+def p_coin_face_gold():
+    coin_face("coin-face-gold", "H", "#ffc54a", "#6e4304", "#f2b63a")
+
+
+def p_coin_face_silver():
+    coin_face("coin-face-silver", "T", "#d6e4ea", "#17414f", "#b4d2dc")
+
+
+# ---------------- Parking Lot: the six cars from above, nose up, one in each of the game's car colors (js/games/parkinglot.js)
+def car(name, color):
+    front(name, 2.05, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.38
+
+    def card(loc, wd, ht, strength, tint):  # a light the paint and glass mirror and the camera never sees
+        o = G.box((wd, 0.02, ht), G.mat(tint, 1.0, emit=strength), loc, round_=0)
+        o.rotation_euler = (-math.atan2(loc[2], -loc[1]), 0, math.atan2(loc[0], -loc[1]))
+        o.visible_camera = o.visible_shadow = o.visible_diffuse = False
+
+    card((-5.0, -7.0, 3.0), 3.0, 7.0, 1.8, "#ffffff")
+    card((6.0, -7.0, -2.0), 1.2, 6.0, 0.9, "#ffeacb")
+    paint = G.mat(color, 0.16, coat=1.0, metal=0.35)
+    glass = G.mat("#4a678f", 0.03, coat=1.0, metal=0.75)
+    trim = G.mat("#15161a", 0.45)
+    face = (90, 0, 0)
+
+    def plate(points, depth, m, y, round_):
+        G.prism(points, depth, m, (0, y, 0), face, round_=round_)
+
+    for x in (-0.74, 0.74):
+        for z in (-0.95, 0.98):
+            G.box((0.2, 0.34, 0.6), trim, (x, 0.12, z), round_=0.09)
+        G.box((0.22, 0.12, 0.16), paint, (x * 1.14, -0.3, 0.55), rot=(0, 14 if x < 0 else -14, 0), round_=0.05)  # mirrors
+    body = [(0.5, 1.55), (0.7, 1.4), (0.79, 0.98), (0.73, 0.35), (0.75, -0.5), (0.8, -1.02), (0.72, -1.42), (0.54, -1.55)]
+    plate(body + [(-x, z) for x, z in reversed(body)], 0.42, paint, 0.14, 0.17)
+    hood = [(0.36, 1.42), (0.56, 0.82), (-0.56, 0.82), (-0.36, 1.42)]
+    plate(hood, 0.07, paint, -0.27, 0.035)
+    plate([(-0.66, 0.78), (0.66, 0.78), (0.6, -1.12), (-0.6, -1.12)], 0.1, trim, -0.27, 0.05)  # the glasshouse's frame
+    plate([(-0.6, 0.72), (0.6, 0.72), (0.49, 0.25), (-0.49, 0.25)], 0.06, glass, -0.37, 0.025)  # windshield
+    plate([(-0.5, -0.74), (0.5, -0.74), (0.55, -1.05), (-0.55, -1.05)], 0.06, glass, -0.37, 0.025)  # rear window
+    for side in (-1, 1):
+        plate([(side * 0.55, 0.2), (side * 0.615, 0.5), (side * 0.575, -0.95), (side * 0.53, -0.7)], 0.05, glass, -0.37, 0.012)
+    plate([(-0.5, 0.22), (0.5, 0.22), (0.5, -0.71), (-0.5, -0.71)], 0.13, paint, -0.37, 0.07)  # roof
+    for x in (-0.33, 0.33):  # creases along the roof
+        G.box((0.035, 0.04, 0.72), paint, (x, -0.505, -0.245), round_=0.015)
+    for x in (-0.5, 0.5):
+        G.box((0.3, 0.08, 0.11), G.mat("#fff6da", 0.15, emit=1.3), (x, -0.3, 1.36), rot=(0, -24 if x > 0 else 24, 0), round_=0.04)
+        G.box((0.32, 0.08, 0.09), G.mat("#e0182e", 0.2, emit=0.8), (x, -0.3, -1.45), round_=0.03)
+    G.box((0.5, 0.06, 0.05), trim, (0, -0.3, 1.47), round_=0.02)  # grille
+
+
+def p_car_1():
+    car("car-1", "#ffc93f")
+
+
+def p_car_2():
+    car("car-2", "#2fbf78")
+
+
+def p_car_3():
+    car("car-3", "#3f8ff0")
+
+
+def p_car_4():
+    car("car-4", "#ee4453")
+
+
+def p_car_5():
+    car("car-5", "#b654c4")
+
+
+def p_car_6():
+    car("car-6", "#f4823c")
 
 
 def main():
