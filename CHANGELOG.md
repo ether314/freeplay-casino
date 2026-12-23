@@ -1,3 +1,7 @@
+## Art lane: steel vaults in Vault Key (2026-12-23)
+
+- Vault Key and its Boost version now have real vault doors: steel with a brass wheel, glowing when you have the key, and swinging open on gold bars. The four cards wear the casino's card back and turn up a gold key or a padlock. The lobby card shows them.
+
 ## Art lane: lamp buttons on Switch Grid (2026-12-23)
 
 - Switch Grid and its Boost version now light real lamp buttons: a domed glass in a brass frame that glows when lit and goes dark when pressed off. The lobby card shows them too.

@@ -1,0 +1,17 @@
+/* Vault Key (art lane, 2026-12-23): the four cards wear the casino's card back and turn up a rendered gold key or padlock; the three doors are
+   rendered steel vaults (assets/pieces/vault-*.webp, vk-*.webp, from tools/assets/game-pieces.py). The game marks each with data-face. It styles
+   them inline, so these rules need !important. A prize sits on a cream plate at the foot of its door. */
+html body .vk-card { display: flex !important; align-items: flex-end !important; justify-content: center !important; padding: 0 0 6px !important; }
+html body .vk-card[data-face='hidden'] { background: url('../assets/cards/back.webp') center / 100% 100% no-repeat !important; color: transparent !important; }
+html body .vk-card[data-face='key'] { background: url('../assets/pieces/vk-key.webp') center 12% / 72% auto no-repeat, #fff3c4 !important; }
+html body .vk-card[data-face='lock'] { background: url('../assets/pieces/vk-lock.webp') center 12% / 72% auto no-repeat, #e9e6f2 !important; }
+html body .vk-door { display: flex !important; align-items: flex-end !important; justify-content: center !important; padding: 0 0 5px !important; box-shadow: none !important; border-radius: 12px !important; color: transparent !important; line-height: 24px !important; }
+html body .vk-door[data-face='off'] { background: url('../assets/pieces/vault-off.webp') center / 100% 100% no-repeat !important; }
+html body .vk-door[data-face='on'] { background: url('../assets/pieces/vault-on.webp') center / 100% 100% no-repeat !important; }
+html body .vk-door[data-face='on']:not(:disabled):hover { filter: brightness(1.12); }
+html body .vk-door[data-face='shown'] { background: linear-gradient(#fffaeb, #fffaeb) center bottom 5px / 74px 24px no-repeat, url('../assets/pieces/vault-off.webp') center / 100% 100% no-repeat !important; color: #6e4f06 !important; }
+html body .vk-door[data-face='open'] { background: linear-gradient(#ffe9a0, #ffe9a0) center bottom 5px / 74px 24px no-repeat, url('../assets/pieces/vault-open.webp') center / 100% 100% no-repeat !important; color: #3d2a00 !important; }
+/* The panel behind has a vault painted on it: a see-through card or door let its dial show across the renders, so they are opaque and dim by light instead. */
+html body .vk-card, html body .vk-door { opacity: 1 !important; }
+html body .vk-door[data-face='off'], html body .vk-door[data-face='shown'] { filter: brightness(0.82) saturate(0.85); }
+html body .vk-card[data-face='key'][style*='opacity'] { filter: saturate(0.5) brightness(0.85); }

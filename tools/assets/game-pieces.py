@@ -24,6 +24,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
          "lamp-lit": (150, 150), "lamp-off": (150, 150),
+         "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
 
@@ -811,6 +812,105 @@ def p_lamp_lit():
 
 def p_lamp_off():
     lamp("lamp-off", False)
+
+
+# ---------------- Vault Key: a steel vault door (shut, shut and waiting to be picked, open on its gold), the key and the padlock of the four cards
+def vault(name, state):
+    front(name, 2.2, 1.3, True)
+    bpy.context.scene.view_settings.exposure = -0.3 if state == "off" else 0.05
+    wall = G.textured(G.mat("#3c3a56", 0.45, metal=0.7), 26, 0.05)
+    steel = G.textured(G.mat("#b9c0cc", 0.3, metal=1.0), 60, 0.03, stretch=(1, 1, 8))
+    dark, gold = G.steel(0.35), G.gold(0.18)
+    for size, loc in (((0.22, 0.5, 1.92), (-0.99, 0, 1.3)), ((0.22, 0.5, 1.92), (0.99, 0, 1.3)), ((2.2, 0.5, 0.34), (0, 0, 2.43)), ((2.2, 0.5, 0.34), (0, 0, 0.17))):
+        G.box(size, wall, loc, round_=0.05)
+    G.box((1.8, 0.1, 2.0), G.mat("#140f1c", 0.9, spec=0.1), (0, 0.6, 1.3), round_=0)
+    cz = 1.3
+    G.ring(0.89, 0.075, dark, (0, -0.2, cz), (90, 0, 0))
+    door = G.link(bpy.data.objects.new("door", None))
+    door.location = (-0.84, -0.2, cz)
+
+    def on_door(o):  # parts are placed around the door's middle, which sits 0.84 to the right of its hinge
+        o.location.x += 0.84
+        o.location.y += 0.2
+        o.location.z -= cz
+        o.parent = door
+        return o
+
+    on_door(G.cyl(0.84, 0.24, steel, (0, -0.2, cz), (90, 0, 0), verts=96, round_=0.05))
+    for r, m in ((0.66, dark), (0.4, steel)):
+        on_door(G.ring(r, 0.035, m, (0, -0.33, cz), (90, 0, 0)))
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        on_door(G.sphere(0.055, G.steel(0.16), (0.755 * math.cos(a), -0.32, cz + 0.755 * math.sin(a))))
+    wheel = gold if state != "off" else G.mat("#9a7c44", 0.35, metal=1.0)
+    on_door(G.ring(0.34, 0.05, wheel, (0, -0.47, cz), (90, 0, 0)))
+    for i in range(3):
+        a = math.pi * i / 3 + math.pi / 6
+        dx, dz = 0.44 * math.cos(a), 0.44 * math.sin(a)
+        on_door(G.tube([(-dx, -0.47, cz - dz), (dx, -0.47, cz + dz)], 0.038, wheel, smooth=False))
+        for s in (-1, 1):
+            on_door(G.sphere(0.07, wheel, (s * dx, -0.47, cz + s * dz)))
+    on_door(G.cyl(0.13, 0.26, wheel, (0, -0.4, cz), (90, 0, 0), round_=0.04))
+    for z in (cz - 0.45, cz + 0.45):
+        G.cyl(0.07, 0.3, dark, (-0.89, -0.27, z), round_=0.02)
+    if state == "on":
+        G.ring(0.9, 0.03, G.mat("#ffd65a", 0.3, emit=3.0), (0, -0.3, cz), (90, 0, 0))
+    if state == "open":
+        door.rotation_euler = (0, 0, math.radians(-100))
+        g = G.gold(0.16)
+        for row, n in enumerate((4, 3, 2, 1)):
+            for i in range(n):
+                G.box((0.36, 0.3, 0.17), g, ((i - (n - 1) / 2) * 0.39, 0.2, 0.44 + row * 0.19), round_=0.035)
+        rnd = random.Random(4)
+        for _ in range(36):
+            G.cyl(0.11, 0.03, g, (rnd.uniform(-0.75, 0.75), rnd.uniform(-0.15, 0.1), rnd.uniform(0.38, 0.5)), (rnd.uniform(-30, 30), rnd.uniform(-30, 30), 0), verts=24, round_=0.008)
+        for x, z, r in ((-0.35, 1.75, 0.15), (0.5, 1.45, 0.11), (0.2, 2.02, 0.08)):
+            G.prism(G.star_points(r, r * 0.22, 4), 0.02, G.mat("#ffe9a0", 0.3, emit=3.0), (x, -0.2, z), (90, 0, 0), round_=0)
+
+
+def p_vault_off():
+    vault("vault-off", "off")
+
+
+def p_vault_on():
+    vault("vault-on", "on")
+
+
+def p_vault_open():
+    vault("vault-open", "open")
+
+
+def p_vk_key():
+    front("vk-key", 2.0, 1.35, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    g = G.gold(0.2)
+    holder = G.link(bpy.data.objects.new("key", None))
+    holder.location, holder.rotation_euler = (0, 0, 1.35), (0, math.radians(32), 0)
+
+    def add(o):
+        o.parent = holder
+        return o
+
+    add(G.ring(0.36, 0.12, g, (0, 0, 0.58), (90, 0, 0)))
+    add(G.ring(0.19, 0.045, g, (0, 0, 0.58), (90, 0, 0)))
+    add(G.cyl(0.12, 1.3, g, (0, 0, -0.4), round_=0.04))
+    add(G.cyl(0.18, 0.12, g, (0, 0, 0.14), round_=0.035))
+    for z, w in ((-0.98, 0.4), (-0.74, 0.28)):
+        add(G.box((w, 0.16, 0.15), g, (w / 2, 0, z), round_=0.035))
+
+
+def p_vk_lock():
+    front("vk-lock", 2.0, 1.35, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    steel, brass = G.steel(0.16), G.textured(G.mat("#c99a3c", 0.28, metal=1.0), 50, 0.02, stretch=(1, 1, 7))
+    G.tube([(-0.38, 0, 1.25)] + [(0.38 * math.cos(math.pi - math.pi * i / 12), 0, 1.75 + 0.38 * math.sin(math.pi * i / 12)) for i in range(13)] + [(0.38, 0, 1.25)], 0.11, steel, smooth=False)
+    G.box((1.3, 0.5, 1.02), brass, (0, 0, 0.82), round_=0.16)
+    hole = G.mat("#1c1208", 0.5)
+    G.cyl(0.13, 0.04, hole, (0, -0.26, 0.93), (90, 0, 0), round_=0)
+    G.box((0.1, 0.04, 0.3), hole, (0, -0.26, 0.74), round_=0.02)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            G.sphere(0.05, G.steel(0.2), (sx * 0.5, -0.24, 0.82 + sz * 0.36))
 
 
 def main():

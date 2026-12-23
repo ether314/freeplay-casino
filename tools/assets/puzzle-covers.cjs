@@ -15,8 +15,30 @@ const IDS = 'newhigh ladder pickthree switchgrid geartrain cheapestroute symmetr
 const EXTRA = 'twobag scratch bingo marbles penalty gemswap pachinko pickbox overunder rising alldiff bothbig eitherbig justonebig loneone allsame rps plus3 edgewalk subsetsum dialspread gapfill luckyseven walk echo strike lockpick dig bitflip tileflip'.split(' ');
 const SEED = 17;
 // the games whose board is not a dark panel marked data-isle: the arcade games (press Start, photograph the arena a moment later) and Scratch Card's grid
-const BOARD_OF = { scratch: '.sc-grid', echo: '.mg-board', strike: '.mg-board', lockpick: '.mg-stage', dig: '.mg-board' };
+const BOARD_OF = { vaultkey: '.cover-wrap', scratch: '.sc-grid', echo: '.mg-board', strike: '.mg-board', lockpick: '.mg-stage', dig: '.mg-board' };
 const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
+// games whose picture takes some play first. Vault Key: cards are tried until one holds the key (the doors light up), then both rows are wrapped into one box
+const PREP = {
+  vaultkey: async (page) => {
+    for (let i = 0; i < 12; i++) {
+      await page.locator('.vk-card').first().click({ timeout: 4000 });
+      await page.waitForTimeout(900);
+      if (await page.locator('.vk-door[data-face="on"]').count()) break;
+      await page.waitForTimeout(900);
+      await page.locator('.game button.btn-primary').first().click({ timeout: 4000 });
+      await page.waitForTimeout(700);
+    }
+    await page.evaluate(() => {
+      const cards = document.querySelector('.vk-cards'), doors = document.querySelector('.vk-doors'), wrap = document.createElement('div');
+      wrap.className = 'cover-wrap';
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:360px;margin:0 auto;border-radius:18px;overflow:hidden';
+      cards.before(wrap);
+      wrap.append(cards, doors);
+      cards.style.margin = doors.style.margin = '0';
+    });
+    await page.waitForTimeout(600);
+  },
+};
 const WAIT = { symmetrygrid: 7500, switchgrid: 900 }; // ms after the deal: Symmetry turns through six moves before it rests; Switch Grid is taken with lamps still lit
 const PICK_FIRST = { newhigh: '.nh-pick' }; // the roll button stays off until a pick is made: without one the photo shows unrolled dice
 const out = process.argv[2];
@@ -52,6 +74,7 @@ server.listen(0, '127.0.0.1', async () => {
       if (PICK_FIRST[id]) await page.locator(PICK_FIRST[id]).first().click({ timeout: 4000 }).catch(() => console.log(id, 'no pick button'));
       await page.locator(PICK_FIRST[id] ? '.game button.btn-primary.big' : '.game button.btn-primary').first().click({ timeout: 4000 }).catch(() => console.log(id, 'no primary button'));
       await page.waitForTimeout(WAIT[id] || 4600);
+      if (PREP[id]) await PREP[id](page);
     }
     // the picture is the board alone: no win screen, no coins in the air, no page decoration behind the rounded corners
     await page.addStyleTag({ content: 'html, body, #app, .game, main { background: transparent !important; } body::before, body::after, #app::before, #app::after { display: none !important; }' });
