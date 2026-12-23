@@ -18,7 +18,15 @@ const SEED = 17;
 const BOARD_OF = { compasspick: '.cover-wrap', vaultkey: '.cover-wrap', scratch: '.sc-grid', echo: '.mg-board', strike: '.mg-board', lockpick: '.mg-stage', dig: '.mg-board' };
 const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
 // games whose picture takes some play first. Vault Key: cards are tried until one holds the key (the doors light up), then both rows are wrapped into one box
+// a wide table shot at a phone's width, where it stacks taller and fills more of the picture
+const NARROW = ['fantan', 'shutbox', 'yacht'];
+
 const PREP = {
+  fantan: async (page) => { // the full heap of buttons beside the wand, before the count: a reload brings the dealt-out tray back
+    await page.reload();
+    await page.waitForSelector('.ftn-bead', { timeout: 8000 });
+    await page.waitForTimeout(1500);
+  },
   nimheaps: async (page) => { // full heaps, so the picture shows plenty of matches
     for (let i = 0; i < 14 && await page.locator('.nh-stick').count() < 12; i++) {
       await page.locator('.game button.btn-primary.big').first().click({ timeout: 4000 });
@@ -104,7 +112,7 @@ server.listen(0, '127.0.0.1', async () => {
   const browser = await chromium.launch();
   const queue = [...only];
   const one = async (id) => {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 3 });
+    const ctx = await browser.newContext({ viewport: { width: NARROW.includes(id) ? 390 : 1280, height: 1000 }, deviceScaleFactor: 3 });
     await ctx.addInitScript((s) => {
       let a = s >>> 0; // mulberry32: the same stream every time
       const next = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0); };

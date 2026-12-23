@@ -1,3 +1,8 @@
+## Art lane: a real Fan-Tan table, and four photographed lobby tiles (2026-12-23)
+
+- Fan-Tan's heap is porcelain buttons, covered by a brass cup, with the croupier's bamboo wand on the cloth.
+- The Fan-Tan, Andar Bahar, Shut the Box and Yacht lobby tiles show the real tables; they were flat drawings.
+
 ## Art lane: the dolly on the winning roulette number (2026-12-23)
 
 - After a spin, a glass marker with a brass foot stands on the winning number, as a croupier sets it, until the next spin.
