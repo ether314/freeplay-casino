@@ -170,7 +170,7 @@ function weeklySection() {
   const resetLine = h('p', { class: 'pg-week-reset small', text: resetText(nextWeekStart()) });
   const weekXp = w.xpClaimed || 0;
   const weekXpLine = h('p', { class: 'pg-week-xp small', text: weekXp ? `${weekXp} XP claimed from weekly challenges this week.` : '' });
-  const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} payouts.` });
+  const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} ${w.payouts === 1 ? 'round' : 'rounds'} won.` });
   const weekGames = (w.games || []).length;
   const weekGamesLine = h('p', { class: 'pg-week-games small', text: weekGames ? `${weekGames} ${weekGames === 1 ? 'mini-game' : 'mini-games'} played this week.` : '' });
   return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges", 'data-card': '' },
@@ -677,7 +677,13 @@ export function mount(root, ctx) {
       } })),
     );
 
-    const active = page.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+    // A redraw replaces every control, so the one holding keyboard focus is found again: by its data-k, or for a link by
+    // what it is and reads.
+    const held = page.contains(document.activeElement) ? document.activeElement : null;
+    const nameOf = (el) => el.dataset.k || `${el.tagName} ${el.getAttribute('href')} ${el.textContent}`;
+    const alike = (name) => [...page.querySelectorAll('a[href], button, input')].filter((el) => nameOf(el) === name);
+    const active = held && nameOf(held);
+    const nth = held ? Math.max(0, alike(active).indexOf(held)) : 0;
     page.replaceChildren(
       h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
       h('header', { class: 'pg-head' }, h('h1', { text: 'Your numbers' /* UI-W426-2 (cross-lane, features lane): the page opens with its H1; styling kept in minigames.css */ }), h('p', { class: 'muted', text: 'XP, level and achievements never add tokens and never cash out.' })),
@@ -729,7 +735,7 @@ export function mount(root, ctx) {
     );
     // A re-render replaced the control that had focus: its new copy takes it. A button that is now spent hands it to its card.
     if (active) {
-      const again = page.querySelector(`[data-k="${active}"]`);
+      const again = alike(active)[nth];
       const target = again && again.disabled ? again.closest('[data-card]') : again;
       if (target) {
         if (target !== again) target.setAttribute('tabindex', '-1');

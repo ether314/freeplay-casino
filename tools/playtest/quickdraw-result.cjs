@@ -32,8 +32,9 @@ server.listen(0, '127.0.0.1', async () => {
     await page.goto(base + '#/reaction', { waitUntil: 'load' });
     await page.waitForTimeout(1200);
     await page.getByRole('button', { name: 'Start', exact: true }).first().click();
-    // the pad turns green after a random 1.2 to 4 seconds; wait for it, then tap it at once
+    // the pad turns green after a random 1.2 to 4 seconds; wait for it, then tap it (under 100 ms would count as early)
     await page.locator('button.qd-pad.go').first().waitFor({ state: 'attached', timeout: 15000 });
+    await page.waitForTimeout(150);
     await page.locator('button.qd-pad').first().click();
     await page.waitForTimeout(400);
     const cls = (await page.locator('button.qd-pad').first().getAttribute('class')) || '';

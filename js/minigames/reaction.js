@@ -18,7 +18,7 @@ export function mount(root, ctx) {
   const fr = frame({
     title: 'Quick Draw',
     timeLabel: 'Round',
-    rules: 'Wait for the green. Tap as soon as it shows. Tapping early restarts that round. Five rounds; a quick average scores higher. With the keyboard, Tab to the pad and press Enter.',
+    rules: 'Wait for the green. Tap as soon as it shows. Tapping early, or within a tenth of a second of the green, restarts that round. Five rounds; a quick average scores higher. With the keyboard, Tab to the pad and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);

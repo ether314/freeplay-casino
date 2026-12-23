@@ -141,13 +141,13 @@ async function main() {
     JSON.stringify({ balance: 5000, xp: 120, stats: { rounds: 9 }, arcade: { best: { whack: 300 }, plays: 4 } }),
   );
   check(
-    'an older save keeps its progress and gets zeros for new counters',
+    'an older save keeps its progress, gets zeros for new counters and counts the day it is on',
     older.balance === 5000 &&
       older.xp === 120 &&
       older.arcade.best.whack === 300 &&
       older.arcade.plays === 4 &&
       older.stats.rounds === 9 &&
-      older.stats.days === 0 &&
+      older.stats.days === 1 &&
       older.arcade.xp === 0,
     JSON.stringify({ balance: older.balance, xp: older.xp, best: older.arcade.best, days: older.stats.days }),
   );
@@ -261,6 +261,23 @@ async function main() {
     JSON.stringify({ ok: result.ok, xp: merged.xp, stats: merged.stats, plays: merged.arcade.plays, games: merged.games, balance: merged.balance }),
   );
 
+  // 12b. A file carries the mini-game XP total, the days each game was last played and today's pick. Its XP is not counted as
+  // earned this visit, and an unlock time of 0 or nothing neither re-locks an achievement nor adds one.
+  const from = await loadModule(JSON.stringify({ ...base, xp: 200, pickDay: TODAY, arcade: { ...base.arcade, xp: 80, lastPlayed: { whack: TODAY, stack: YESTERDAY } } }));
+  const file = JSON.parse(JSON.stringify(from.exportProgress()));
+  const into = await loadModule(undefined);
+  into.importProgress(file);
+  const taken = into.getState();
+  const own = await loadModule(JSON.stringify({ ...base, xp: 30, achievements: { 'first-round': 1000 }, arcade: { ...base.arcade, xp: 90, lastPlayed: { stack: TODAY } } }));
+  own.importProgress({ ...file, achievements: { 'first-round': null, 'first-win': 0, 'big-hit': -5 } });
+  const mixed = own.getState();
+  check(
+    'an import keeps the mini-game XP, last-played days and pick, adds nothing to this visit, and ignores unlock times of 0',
+    taken.arcade.xp === 80 && taken.arcade.lastPlayed.whack === TODAY && taken.arcade.lastPlayed.stack === YESTERDAY && taken.pickDay === TODAY && taken.xp === 200 && into.sessionXp() === 0 &&
+      mixed.arcade.xp === 90 && mixed.arcade.lastPlayed.stack === TODAY && own.sessionXp() === 0 && JSON.stringify(mixed.achievements) === '{"first-round":1000}' && own.unlockAchievement('first-round', 10) === false,
+    JSON.stringify({ xp: taken.arcade.xp, lastPlayed: taken.arcade.lastPlayed, pick: taken.pickDay, visit: into.sessionXp(), mixed: mixed.arcade, achievements: mixed.achievements }),
+  );
+
   // 13. A reset starts the floor again, and keeps the balance, the lifetime tallies and the achievements.
   const reset = await loadModule(
     JSON.stringify({
@@ -291,6 +308,22 @@ async function main() {
       after.arcade.xp === 77 &&
       after.achievements['first-win'] === 123,
     JSON.stringify({ xp: after.xp, history: after.history.length, best: after.arcade.best, balance: after.balance }),
+  );
+
+  // 13b. A reset opens the chest and the pick again, but a day counts once in the lifetime and weekly counts, even over a reload.
+  const { dailyPickId: pickToday } = await import(pathToFileURL(path.join(JS, 'features', 'pick.js')).href);
+  let farm = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const claims = [];
+  for (let i = 0; i < 6; i++) {
+    claims.push(farm.openChest() > 0 && farm.recordArcade(pickToday(TODAY), 5, 5).pick > 0);
+    farm.resetProgress();
+    farm = await loadModule(mem.get(KEY));
+  }
+  const counted = farm.getState();
+  check(
+    'six chests and picks with resets in one day are paid each time and counted once',
+    claims.every(Boolean) && counted.stats.chests === 1 && counted.week.chests === 1 && counted.stats.picks === 1 && counted.stats.chestXp >= 10 && counted.stats.chestXp <= 50,
+    JSON.stringify({ claims, chests: counted.stats.chests, week: counted.week.chests, picks: counted.stats.picks, chestXp: counted.stats.chestXp }),
   );
 
   // 14. The level curve: each level starts where xpForLevel says, and one XP less is the level before.
@@ -472,18 +505,82 @@ async function main() {
     JSON.stringify({ rounds: manyRounds.getState().roundsToday, betAfter500, lock: manyRounds.lockReason() && manyRounds.lockReason().kind }),
   );
 
-  // 24. Lifetime counters add up: wagered and won sum the bets and payouts, and biggestWin is the largest payout.
+  // 24. Lifetime counters add up: wagered and won sum the bets and payouts, and biggestWin is the most one round won.
   const lifeTotals = await loadModule(JSON.stringify({ ...base, xp: 0 }));
   lifeTotals.placeBet(100);
-  lifeTotals.placeBet(300);
   lifeTotals.payout(1000);
+  lifeTotals.finishRound();
+  lifeTotals.placeBet(300);
   lifeTotals.payout(250);
+  lifeTotals.finishRound();
   const lifetime = lifeTotals.getState().stats;
   check(
     'lifetime counters add up: wagered, won and the biggest win',
-    lifetime.wagered === 400 && lifetime.won === 1250 && lifetime.biggestWin === 1000,
-    JSON.stringify({ wagered: lifetime.wagered, won: lifetime.won, biggestWin: lifetime.biggestWin }),
+    lifetime.wagered === 400 && lifetime.won === 1250 && lifetime.biggestWin === 900 && lifetime.wins === 1,
+    JSON.stringify({ wagered: lifetime.wagered, won: lifetime.won, biggestWin: lifetime.biggestWin, wins: lifetime.wins }),
   );
+
+  // 24b. A push is not a win: the stake back unlocks neither Winner nor Big hit and counts no weekly payout; a return above
+  // the stake does. Two bets in one round are one stake; part of a stake back is not a win either.
+  const { ACHIEVEMENTS: winDefs } = await import(pathToFileURL(path.join(JS, 'features', 'achievements.js')).href);
+  const winMet = (s) => ['first-win', 'big-hit'].filter((id) => winDefs.find((a) => a.id === id).test(s)).join();
+  const tbl = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 100000 }));
+  const play = (bets, returns) => {
+    for (const bet of bets) tbl.placeBet(bet);
+    for (const ret of returns) tbl.payout(ret);
+    tbl.finishRound();
+    const s = tbl.getState();
+    return { met: winMet(s), wins: s.stats.wins, best: s.stats.biggestWin, week: s.week.payouts };
+  };
+  tbl.setCurrentGame('dice');
+  const push = play([5000], [5000]);
+  const doubled = play([2000, 2000], [4000]); // blackjack: doubled, then a push
+  const part = play([5000], [1000]);
+  const slots = play([1000], [400, 600]); // two payouts that only give the stake back
+  const float = play([100], [100.00000000000001]);
+  const winner = play([5000], [10000]);
+  const game = tbl.getState().games.dice;
+  check(
+    'a push or part of the stake back is not a win; a return above the stake is',
+    [push, doubled, part, slots, float].every((r) => r.met === '' && r.wins === 0 && r.best === 0 && r.week === 0) &&
+      winner.met === 'first-win,big-hit' && winner.wins === 1 && winner.best === 5000 && winner.week === 1 && game.biggest === 5000 && game.won === 21100.00000000000001,
+    JSON.stringify({ push, doubled, part, slots, float, winner, game }),
+  );
+
+  // 24c. Several rounds in flight (Plinko's balls) are each settled against their own stake, in whatever order they land.
+  const balls = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 100000 }));
+  for (const bet of [1000, 200, 500]) balls.placeBet(bet);
+  const land = (stake, ret) => {
+    if (ret > 0) balls.payout(ret);
+    balls.finishRound({ stake });
+    return `${balls.getState().stats.wins}/${balls.getState().stats.biggestWin}`;
+  };
+  const landed = [land(200, 600), land(500, 500), land(1000, 900)];
+  balls.placeBet(100);
+  balls.payout(150);
+  balls.finishRound();
+  const afterBalls = balls.getState().stats;
+  check(
+    'balls in flight are each settled against their own stake',
+    landed.join() === '1/400,1/400,1/400' && afterBalls.wins === 2 && afterBalls.biggestWin === 400,
+    JSON.stringify({ landed, wins: afterBalls.wins, best: afterBalls.biggestWin }),
+  );
+
+  // 24d. A round left unfinished on another screen is dropped by the next bet; one that finishes late still has its stake.
+  const left = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 100000 }));
+  left.setCurrentGame('scratch');
+  left.placeBet(5000); // left before the card was scratched
+  left.setCurrentGame('dice');
+  left.placeBet(100);
+  left.payout(200);
+  left.finishRound();
+  const dropped = left.getState().stats.wins;
+  left.placeBet(5000); // the screen is left during the animation, and the round finishes behind the lobby
+  left.setCurrentGame(null);
+  left.payout(5000);
+  left.finishRound();
+  const late = left.getState().stats.wins;
+  check('a round left unfinished is dropped by the next bet, and a late finish still has its stake', dropped === 1 && late === 1, JSON.stringify({ dropped, late }));
 
   // 25. The Add button: under the daily amount it adds the top-up at once, never at or above it, and it clears the broke lock.
   const lowPurse = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 5000 }));
@@ -571,6 +668,30 @@ async function main() {
     'a new day adds one to stats.days, clears roundsToday, and keeps the lifetime counters',
     dayState.stats.days === 5 && dayState.roundsToday === 0 && dayState.stats.rounds === 90 && dayState.day === TODAY,
     JSON.stringify({ days: dayState.stats.days, roundsToday: dayState.roundsToday, rounds: dayState.stats.rounds, day: dayState.day }),
+  );
+
+  // 29b. Days on the floor counts the first day too: no save reads 1, a save from yesterday that still says 0 reads 2, and
+  // the seventh day, not the eighth, meets Week on the floor.
+  const { ACHIEVEMENTS: defs } = await import(pathToFileURL(path.join(JS, 'features', 'achievements.js')).href);
+  const weekOnFloor = defs.find((a) => a.id === 'days-7');
+  const newFloor = await loadModule(undefined);
+  const day1 = newFloor.getState().stats.days;
+  const stale = await load(JSON.stringify({ ...base, day: YESTERDAY, stats: { ...base.stats, days: 0 } }));
+  // A save written today by code that did not count the first day: the floor has been open on one day, not none.
+  const sameDay = (await load(JSON.stringify({ ...base, day: TODAY, stats: { ...base.stats, days: 0, rounds: 3 } }))).stats.days;
+  newFloor.claimDailyBonus(); // writes the save
+  const walk = [day1];
+  const met = [weekOnFloor.test(newFloor.getState())];
+  for (let d = 2; d <= 7; d++) {
+    const s = await load(JSON.stringify({ ...JSON.parse(mem.get(KEY)), day: YESTERDAY })); // the next day's page load
+    walk.push(s.stats.days);
+    met.push(weekOnFloor.test(s));
+    mem.set(KEY, JSON.stringify(s));
+  }
+  check(
+    'days on the floor counts the first day: 1 to 7 over seven days, and Week on the floor is met on the seventh',
+    day1 === 1 && sameDay === 1 && stale.stats.days === 2 && walk.join() === '1,2,3,4,5,6,7' && met.join() === 'false,false,false,false,false,false,true',
+    JSON.stringify({ day1, sameDay, stale: stale.stats.days, walk, met }),
   );
 
   // 30. A new week clears this week's counters and claimed challenges, and keeps the lifetime stats and the arcade bests.

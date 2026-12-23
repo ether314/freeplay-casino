@@ -1,3 +1,11 @@
+## Features lane: your save is safe across tabs, and the rules count what they say (2026-12-23)
+
+- Playing in two tabs, or going back to an old one, no longer overwrites your progress, balance, break or Turbo and Auto setting.
+- A push, or getting only part of your stake back, no longer counts as a win for Winner, Big hit, biggest win or the weekly challenges, which now read "Win 5 rounds".
+- Lightning, Flawless pairs and Dead center are now reachable (a Quick Draw score of 350, a Gem Pairs score of 108, a High Striker score of 140), and a tap within a tenth of a second of the green counts as early.
+- Days on the floor counts your first day. A tab left open past midnight starts the new day on its own, and an imported progress file keeps your mini-game XP, last-played days and pick.
+- After Reset progress, level-up messages show again, and the chest or pick count once a day toward achievements.
+
 ## Features lane: rewards on the lobby, and a reality check that waits for you (2026-12-23)
 
 - A strip under the lobby banner shows your level, an XP bar and links to Progress and Arcade. A ready daily chest, bonus or challenge can be claimed right there. Rewards are XP only.

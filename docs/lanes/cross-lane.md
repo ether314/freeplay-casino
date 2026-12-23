@@ -1338,3 +1338,7 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-23, games lane (cross-lane, feel): js/audio-extra.js, one identifier: the saloon world's win sound called an undeclared SFX.coins, threw, and dropped its coin clatter. Now A.SFX.coins.
 - 2026-12-23, games lane (cross-lane, features): js/store.js gains freeze(). A page that settled a round on pagehide and is then restored by Back refuses placeBet, payout, finishRound and save until it has reloaded (js/games/owed.js), so it cannot pay the round again. tools/playtest/leave-back-check.cjs proves it.
 - 2026-12-23, games lane (cross-lane, feel): js/fx.js, the store watcher no longer glows the next screen for a round that was paid as its own screen was left.
+- 2026-12-23 features lane, for the games lane: `js/games/plinko.js` passes each ball's stake to `store.finishRound({ stake })`, because with several balls in flight the store cannot tell which stake a ball had; a push or part return is no longer a win.
+- 2026-12-23 features lane, for the feel lane: `js/sound-modes.js` plays no level-up flourish when the level change came from another tab.
+- 2026-12-23 features lane, for the ui lane: `js/main.js` makes "Turn off" in "Your numbers" act on what the button shows, and `js/lobby.js` redraws the Daily tokens card after midnight or a change in another tab.
+
