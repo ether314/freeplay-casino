@@ -150,6 +150,17 @@ server.listen(0, async () => {
   }
   ok(`felt: ${FELT_GAMES.length + ROW_GAMES.length} routes checked`);
 
+  // Shut the Box's flip tiles are rendered maple (css/shutboxskin.css)
+  for (const route of ['shutbox', 'shutboxboost']) {
+    const page = await open(route);
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.sbx-tile')).backgroundImage.includes('shutbox-tiles.webp'), null, { timeout: 5000 }).catch(() => fail(`${route}: the tiles have no rendered wood`));
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/shutbox-tiles.webp'] !== 200) fail(`${route}: assets/pieces/shutbox-tiles.webp came back ${page.hits['/assets/pieces/shutbox-tiles.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('shut the box: the tiles are rendered wood');
+
   // Crash's rocket (js/crash-skin.js, css/crashskin.css): on the pad at rest, flying once the line has points, the fireball when the graph is
   // marked crashed. The line and the mark are written by hand, so the check does not wait for a round.
   for (const route of ['crash', 'crashboost']) {

@@ -48,13 +48,15 @@ server.listen(0, async () => {
     const cs = getComputedStyle(el);
     return {
       ds: el.dataset.ds, dv: el.dataset.dv, dr: el.dataset.dr, img: cs.backgroundImage, size: cs.backgroundSize, w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height),
-      pips: el.querySelectorAll('.pip.on').length, face: el.dataset.face || null, text: (el.textContent || '').trim(), hasContent: el.children.length > 0 || (el.textContent || '').trim().length > 0, anim: cs.animationName,
+      pips: el.querySelectorAll('.pip.on').length, lit: el.querySelectorAll('i.on').length, face: el.dataset.face || null, text: (el.textContent || '').trim(), hasContent: el.children.length > 0 || (el.textContent || '').trim().length > 0, anim: cs.animationName,
     };
   }), sel);
 
   // ---- real rolls ----
   const REAL = [
     ['craps', '.craps-die', 'red', (d) => String(d.pips)],
+    ['yacht', '.yht-face', 'ivory', (d) => String(d.lit)],
+    ['shutbox', '.sbx-die', 'ivory', (d) => String(d.lit)],
     ['sicbo', '.craps-die', 'red', (d) => String(d.pips)],
     ['twodice', '.ck-die', 'ivory', (d) => d.face],
     ['chuckaluck', '.ck-die', 'ivory', (d) => d.face],

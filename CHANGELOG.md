@@ -1,3 +1,8 @@
+## Art lane: casino dice for Yacht and Shut the Box, wooden flip tiles (2026-12-23)
+
+- Yacht and Shut the Box roll the casino's ivory dice.
+- Shut the Box's tiles are maple blocks on brass pins.
+
 ## Features lane: records worth seeing (2026-12-23)
 
 - Stack Tower's start card names your tallest tower.
