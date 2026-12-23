@@ -17662,6 +17662,6 @@ Open: `tools/playtest/hero-turn.cjs` fails on a clean main ("no hero canvas"): i
 RESULT 2026-12-23: Quick Draw's pad is a render (`qd-domes.webp`, four states in one picture; `css/reactionskin.css`).
 
 Next renders (open):
-- Balloon Pump: a hand pump with a hose beside the balloon, which is small and alone on the stage. Check: its playtest, the fold check, a crop at 390 px.
+- DONE 2026-12-23: Balloon Pump's floor pump (`blp-pump.webp`, two frames; `.stroke` on the board for the handle), matching its lobby picture.
 - Stack Tower: the skyline behind the slabs is flat black shapes; render a dusk skyline backdrop. Check: its playtest, contrast on stack.
 - Survey the screens not yet looked at (tilematch, fourdoors, ropeslides, latticewalk, hintshop, nextcard, presswin, twinwheels, scratchsix, sealedbid, bracketpick, trackpick) and list the flat ones here.

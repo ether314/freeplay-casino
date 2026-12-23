@@ -1,3 +1,7 @@
+## Art lane: a pump at Balloon Pump (2026-12-23)
+
+- Balloon Pump and its Boost have a rendered brass floor pump with a hose to the balloon's knot; its handle strokes as the pumps count up.
+
 ## Art lane: Quick Draw's arcade button (2026-12-23)
 
 - Quick Draw's pad is a rendered arcade dome button with a chrome bezel: purple while waiting, red if too early, green to go, gold on a hit.

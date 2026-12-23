@@ -56,6 +56,7 @@ export function mountPump(root, ctx, { pays, title, pct }) {
     targets.forEach((c) => (c.disabled = phase !== 'choose'));
   }
   const setPumps = (n) => {
+    board.classList.toggle('stroke', n % 2 === 1); // the drawn pump's handle goes down and up (css/balloonpump.css)
     counter.textContent = `Pumps: ${n}`;
     balloon.querySelector('b').textContent = String(n);
     balloon.style.setProperty('--size', String(0.35 + 0.65 * (n / POPS)));
@@ -98,6 +99,7 @@ export function mountPump(root, ctx, { pays, title, pct }) {
       setPumps(n);
       if (n % 4 === 0) sfx('click');
     }
+    board.classList.remove('stroke');
     const win = wins(pop, t);
     if (!win) { balloon.classList.add('popped'); balloon.querySelector('b').textContent = 'POP'; counter.textContent = `Popped on pump ${pop}`; sfx('click'); }
     else { balloon.classList.add('whole'); counter.textContent = `Whole after ${k} pumps (it would have popped on ${pop})`; }
