@@ -77,10 +77,11 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **The Arcade cards' "Set today" line and stars read well at 320** with long bests. Check: seeded screenshot, a fix or
-      a note.
-- [ ] **The Progress page's weekly cards fit at 320 with large wagered figures.** Check: seeded values, no sideways scroll.
-- [ ] **A reduced-motion player gets no "Get ready" fade or flash** (the badge is still). Check: computed animation none.
+- [ ] **Chip history can be narrowed to wins or bets** on the Progress page. Check: the choice filters the rows and keeps
+      focus.
+- [ ] **A mini-game's best large score is written with a thousands comma** on its card and HUD. Check: 12,340.
+- [ ] **A fresh review of this evening's changes** (self-read of `git diff b0336cdd6`), fixing what it turns up. Check: the
+      finding list, with a check per fix.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -262,6 +263,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **One-line ribbons at 320 (2026-12-23).** "New best this week" broke over two lines on every Arcade card. The weekly
+  cards read fine with large figures; the "Get ready" badge has no motion to remove (both queued items closed). Check:
+  `features.cjs` ribbonline.
 
 - **Cards on a phone held sideways (2026-12-23).** The stage is at least 200 px there: Lockpick's start card ran 23 px
   over, Gem Echo's result card 13. Start cards at 320 were fine. The achievement badges already say Locked or Unlocked

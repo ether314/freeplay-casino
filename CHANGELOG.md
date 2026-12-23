@@ -1,3 +1,7 @@
+## Features lane: tidier Arcade cards (2026-12-23)
+
+- On narrow phones the Arcade cards' ribbons sit on one line.
+
 ## Features lane: cards on a sideways phone (2026-12-23)
 
 - With the phone held sideways, Lockpick's opening card and Gem Echo's result no longer run off the bottom.
