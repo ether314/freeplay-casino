@@ -2,6 +2,10 @@
 
 - Eighteen lobby pictures retaken. Orbit Match, Longest Run and Water Jugs now show their new symbols, coins and pitchers. The others mostly take a new background color.
 
+## Games lane: dialogs keep the keyboard (2026-12-23)
+
+- While a dialog is open (the reality check included), a game finishing behind it can no longer move the keyboard back to its own buttons.
+
 ## Art lane: a real goalkeeper for Penalty Shootout (2026-12-23)
 
 - The toy figure of egg shapes is replaced by a proportioned athlete: long-sleeved jersey, shorts, socks, boots, gloves with fingers, a face and hair, standing and diving. The lobby picture shows the new keeper.

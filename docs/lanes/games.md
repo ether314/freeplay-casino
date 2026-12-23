@@ -29,8 +29,8 @@ lines without a figure. Text and dialog checks over every route: all clean after
 edges, all fixed (`tools/playtest/money-edges.cjs`). Random Walk had slipped past leave-check as NOBET: its "+1" choices were read as stepper buttons
 (fixed; the other 18 NOBET routes take no stake). Second pass of the queue: all clean (simulate-all, leave-check both modes and the Back check, 109 playtests, audit,
 fold 0). Two tabs playing at once lose no stake or payout. leave-check now searches for a paying round, so no staking game is left NOWIN (15 were).
-Next, if anything: (1) a focus trap in `js/ui.js` modal() so no screen can take the keys from an open dialog; (2) an exact-figure README row for
-`simulate-slots.mjs` (NOFIGURE); (3) the queue again from item 1 after other lanes' changes.
+Dialogs now hold the keyboard themselves (`js/ui.js`, see cross-lane).
+Next: (1) an exact-figure README row for `simulate-slots.mjs` (NOFIGURE); (2) the queue again from item 1 after other lanes' changes.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
