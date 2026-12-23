@@ -1,3 +1,7 @@
+## Games lane: one press, one round (2026-12-23)
+
+- Holding Enter on a game's button no longer plays round after round. One press is one round, as it already was with Space and the slots.
+
 ## Art lane: Baccarat's and Dragon Tiger's bets are printed on the felt (2026-12-23)
 
 - The bet buttons under both tables are now cream-lined boxes on green felt, with Player, Tie and Banker lettered in their colors. The picked bet keeps its bright fill.
