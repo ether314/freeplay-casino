@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -941,6 +941,33 @@ def p_lotto_gold():
 
 def p_lotto_red():
     lotto("lotto-red", "#c81430")
+
+
+# ---------------- Ladder: a wooden rung in brass collars (walnut, or honey oak once climbed) and the brass rail they sit on
+def rung(name, lit):
+    front(name, 10.2, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    colors = ("#b5701f", "#f2c46a") if lit else ("#2b1409", "#6b3a1a")
+    wood = G.textured(G.mat(colors[1], 0.28, coat=0.7, emit=0.12 if lit else 0.0), 2.2, 0.05, colors, (0.22, 3.0, 3.6), detail=8)
+    G.box((9.5, 0.55, 1.1), wood, (0, 0, 1.0), round_=0.27)
+    brass = G.textured(G.mat("#e0b04c" if lit else "#b88c3c", 0.24, metal=1.0), 30, 0.02, stretch=(8, 1, 1))
+    for sx in (-4.56, 4.56):
+        G.box((0.62, 0.68, 1.26), brass, (sx, -0.02, 1.0), round_=0.16)
+        G.sphere(0.15, G.steel(0.18), (sx, -0.4, 1.0), scale=(1, 0.5, 1))
+
+
+def p_rung_wood():
+    rung("rung-wood", False)
+
+
+def p_rung_lit():
+    rung("rung-lit", True)
+
+
+def p_rail_brass():
+    front("rail-brass", 0.5, 5.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    G.cyl(0.21, 10.4, G.mat("#c79a44", 0.22, metal=1.0), (0, 0, 5.0), round_=0.05)
 
 
 def main():

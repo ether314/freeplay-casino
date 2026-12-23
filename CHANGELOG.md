@@ -1,3 +1,7 @@
+## Art lane: a real ladder in Ladder (2026-12-23)
+
+- Ladder and its Boost version now climb wooden rungs in brass collars on two brass rails: dark walnut while waiting, honey oak once climbed. The lobby card shows it two rungs up.
+
 ## Art lane: lottery balls in Pick Three of Ten (2026-12-23)
 
 - Pick Three of Ten and its Boost version now use glossy lottery balls: ivory on the keypad, gold when picked, red for the three drawn. The lobby card shows a real draw.
