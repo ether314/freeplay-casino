@@ -16,6 +16,7 @@ const FINISH_Y = 470; // a marble below this line has finished
 const RAMP_W = 250;
 const RAMP_H = 10;
 const RAMP_YS = [118, 212, 306, 400];
+const RAIL = Object.assign(new Image(), { src: 'assets/pieces/mb-rail.webp' }); // tools/assets/game-pieces.py
 const STEP = 1000 / 60;
 const NUDGE_MS = 22000; // a marble still rolling this long is nudged
 const FORCE_MS = 45000; // after this, the rest are placed by how far down they are
@@ -206,11 +207,15 @@ export function mount(root) {
       g.save();
       g.translate(b.position.x, b.position.y);
       g.rotate(b.angle);
-      const grad = g.createLinearGradient(0, -RAMP_H / 2, 0, RAMP_H / 2);
-      grad.addColorStop(0, '#f7c948');
-      grad.addColorStop(1, '#8a5a00');
-      g.fillStyle = grad;
-      g.fillRect(-RAMP_W / 2, -RAMP_H / 2, RAMP_W, RAMP_H);
+      // the rendered brass rail (art lane), a canvas px taller than the body on each side; the gradient stands in until it loads
+      if (RAIL.complete && RAIL.naturalWidth) g.drawImage(RAIL, -RAMP_W / 2, -RAMP_H / 2 - 1, RAMP_W, RAMP_H + 2);
+      else {
+        const grad = g.createLinearGradient(0, -RAMP_H / 2, 0, RAMP_H / 2);
+        grad.addColorStop(0, '#f7c948');
+        grad.addColorStop(1, '#8a5a00');
+        g.fillStyle = grad;
+        g.fillRect(-RAMP_W / 2, -RAMP_H / 2, RAMP_W, RAMP_H);
+      }
       g.restore();
     }
 

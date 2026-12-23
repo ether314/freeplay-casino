@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -968,6 +968,63 @@ def p_rail_brass():
     front("rail-brass", 0.5, 5.0, True)
     bpy.context.scene.view_settings.exposure = 0.0
     G.cyl(0.21, 10.4, G.mat("#c79a44", 0.22, metal=1.0), (0, 0, 5.0), round_=0.05)
+
+
+# ---------------- Plinko's peg and ball, drawn on the game's canvas (js/games/plinko.js casts their shadows itself)
+def bead(name, color, rough, emit):
+    front(name, 2.06, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    G.sphere(1.0, G.mat(color, rough, coat=1.0, spec=0.8, emit=emit), (0, 0, 1.0))
+
+
+def p_plk_peg():
+    bead("plk-peg", "#f7f9ff", 0.12, 0.32)
+
+
+def p_plk_ball():
+    bead("plk-ball", "#ff0a37", 0.08, 0.16)
+
+
+# ---------------- Coin Pusher: the coin seen from above (tools/assets/pusher-coin-finish.py writes it), the chrome paddle and the brass shelf
+def p_pusher_coin():
+    front("pusher-coin", 2.06, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 1.3
+    G.coin(1.0, (0, 0, 1.0), (90, 0, 0), "*")
+    for m in bpy.data.materials:  # a star light enough to still read as gold at 30 px
+        col = m.node_tree and m.node_tree.nodes.get("Principled BSDF") and m.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
+        if col and all(abs(col.default_value[i] - G.lin("#8a5608")[i]) < 0.01 for i in range(3)):
+            col.default_value = G.lin("#c4861a")
+
+
+def p_pusher_plate():
+    front("pusher-plate", 1.0, 2.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    chrome = G.textured(G.mat("#d9deea", 0.16, metal=1.0), 30, 0.015, stretch=(1, 1, 8))
+    G.box((0.94, 0.5, 3.94), chrome, (0, 0, 2.0), round_=0.3)
+    G.box((0.22, 0.1, 3.0), G.mat("#c81f4e", 0.14, coat=1.0, emit=0.08), (0, -0.27, 2.0), round_=0.08)
+    for z in (0.3, 3.7):
+        G.sphere(0.17, G.gold(0.2), (0, -0.28, z), scale=(1, 0.5, 1))
+
+
+def p_pusher_shelf():
+    front("pusher-shelf", 13.34, 0.5, True)
+    bpy.context.scene.view_settings.exposure = 0.7
+    brass = G.textured(G.mat("#d8a53c", 0.26, metal=1.0), 24, 0.02, stretch=(10, 1, 1))
+    G.box((13.32, 0.6, 0.98), brass, (0, 0, 0.5), round_=0.2)
+    for x in (-6.2, -3.1, 0.0, 3.1, 6.2):
+        G.sphere(0.17, G.steel(0.2), (x, -0.32, 0.46), scale=(1, 0.45, 1))
+
+
+# ---------------- Marble Race's ramp: a polished brass rail with steel end caps, drawn along each ramp (250 by 12 canvas px)
+def p_mb_rail():
+    front("mb-rail", 25.0, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.9
+    brass = G.mat("#f0bc48", 0.2, metal=1.0, coat=0.4)
+    G.cyl(0.56, 24.2, brass, (0, 0, 1.0), (0, 90, 0), verts=48, round_=0.05)
+    for x in (-12.0, 12.0):
+        G.cyl(0.6, 0.9, G.steel(0.18), (x, 0, 1.0), (0, 90, 0), verts=48, round_=0.25)
+    for x in (-6.0, 0.0, 6.0):
+        G.cyl(0.59, 0.35, G.gold(0.16), (x, 0, 1.0), (0, 90, 0), verts=48, round_=0.05)
 
 
 def main():

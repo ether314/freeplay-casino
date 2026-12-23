@@ -6,6 +6,18 @@
 - Gem Catch shows what happened: "+10" over the basket, a red flash and "-1 life" where a gem or bomb struck.
 - The result card shows your level bar and the next arcade goal, and nothing from the board shows through it. "Fewer flashes and shakes" now also stops the coins and glows over the view.
 
+## Art lane: brass rails in Marble Race (2026-12-23)
+
+- Marble Race's ramps are now polished brass rails with steel end caps, and its lobby card shows the marbles mid-race.
+
+## Art lane: real metal in Coin Pusher (2026-12-23)
+
+- Coin Pusher's coins are newly rendered with a milled rim and a clear star, the pink bar is now a chrome paddle, and the shelf is a brass rail with rivets.
+
+## Art lane: studs and a lacquered ball in Plinko (2026-12-23)
+
+- Plinko and its Boost version now have rendered pegs and a glossy red ball that cast shadows on the board, and a shine on the slots and recent results. The layout and colors are unchanged.
+
 ## Features lane: the mini-games respond to the press and wait for you (2026-12-23)
 
 - High Striker stopped its marker when your finger lifted, so a dead-center tap could score nothing. It now stops on the press, and so does Whack-a-Gem (two thumbs at once both count). Each High Striker swing starts at a different place, so it cannot be won by tapping on a beat without looking.

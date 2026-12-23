@@ -37,6 +37,10 @@
 .plk-buckets.tight .plk-bucket { letter-spacing: -0.05em; }
 .plk-bucket.hit { animation: plk-dip 0.32s ease-out; }
 @keyframes plk-dip { 0% { transform: translateY(0); } 38% { transform: translateY(34%); filter: brightness(1.25); } 100% { transform: translateY(0); } }
+/* a lighting layer over each slot and result (art lane): the color stays the game's, the shine and edge shade are rendered */
+.plk-bucket { position: relative; }
+.plk-bucket::after, .plk-chip::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: url('../assets/pieces/gloss-bar.webp') center / 100% 100% no-repeat; opacity: 0.55; pointer-events: none; }
+.plk-chip { position: relative; }
 /* the last four results, newest on top */
 .plk-last { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 176px; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
 .plk-chip { flex: 0 0 44px; display: grid; place-items: center; background: var(--plk-c, #ffc000); color: #000; font-weight: 800; font-size: 12px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18); animation: plk-in 0.28s ease-out; }
