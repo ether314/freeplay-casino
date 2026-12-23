@@ -1,3 +1,7 @@
+## Art lane: Coin Pusher's coins (2026-12-23)
+
+- The coin is struck in relief: a raised lip, a dished field, a ring of beads and a faceted star, in place of a flat printed disc.
+
 ## Art lane: Gem Breaker plays in front of a sunset sea (2026-12-23)
 
 - The flat striped disc is replaced by a rendered sunset: clouds, a setting sun and water that carries its reflection.

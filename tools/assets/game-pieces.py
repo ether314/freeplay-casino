@@ -1005,13 +1005,39 @@ def p_plk_ball():
 
 # ---------------- Coin Pusher: the coin seen from above (tools/assets/pusher-coin-finish.py writes it), the chrome paddle and the brass shelf
 def p_pusher_coin():
+    # struck in relief: a raised lip and a dished field, a ring of beads, and a star cut in ten facets that alternate light and dark. The coin turns in play, so
+    # everything is the same all the way round: the depth is in the shape and the two golds, not in a lamp from one side
     front("pusher-coin", 2.06, 1.0, True)
-    bpy.context.scene.view_settings.exposure = 1.3
-    G.coin(1.0, (0, 0, 1.0), (90, 0, 0), "*")
-    for m in bpy.data.materials:  # a star light enough to still read as gold at 30 px
-        col = m.node_tree and m.node_tree.nodes.get("Principled BSDF") and m.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
-        if col and all(abs(col.default_value[i] - G.lin("#8a5608")[i]) < 0.01 for i in range(3)):
-            col.default_value = G.lin("#c4861a")
+    bpy.context.scene.view_settings.exposure = 0.35
+    _cards()
+    gold, field = G.mat("#f2b52c", 0.2, metal=1.0, emit=0.16), G.mat("#d8961a", 0.34, metal=1.0, emit=0.13)
+    bright, deep = G.mat("#ffe08a", 0.16, metal=1.0, emit=0.42), G.mat("#96600a", 0.26, metal=1.0, emit=0.08)
+
+    def facing(o):  # made flat on the floor, stood up to face the camera
+        o.rotation_euler = (math.radians(90), 0, 0)
+        return o
+
+    facing(G.cyl(1.0, 0.2, gold, (0, 0.1, 1.0), verts=128, round_=0.035))
+    for i in range(96):  # the reeded edge
+        a = 2 * math.pi * i / 96
+        G.sphere(0.02, gold, (0.99 * math.cos(a), 0.02, 1.0 + 0.99 * math.sin(a)))
+    G.lathe([(0.0, 0.0), (0.4, 0.004), (0.66, 0.016), (0.8, 0.05), (0.84, 0.1), (0.89, 0.105), (0.93, 0.07), (0.935, 0.0)], field, loc=(0, 0.01, 1.0), rot=(90, 0, 0))
+    G.ring(0.865, 0.042, bright, (0, -0.1, 1.0), (90, 0, 0))
+    for i in range(30):
+        a = 2 * math.pi * i / 30
+        G.sphere(0.036, bright, (0.72 * math.cos(a), -0.05, 1.0 + 0.72 * math.sin(a)))
+    star = G.star_points(0.56, 0.235)
+    n = len(star)
+    verts = [(x, -0.04, 1.0 + z) for x, z in star] + [(0.0, -0.23, 1.0)]
+    me = bpy.data.meshes.new("facets")
+    me.from_pydata(verts, [], [(i, (i + 1) % n, n) for i in range(n)])
+    me.materials.append(bright)
+    me.materials.append(deep)
+    for i, poly in enumerate(me.polygons):
+        poly.material_index = i % 2
+    o = bpy.data.objects.new("star", me)
+    bpy.context.collection.objects.link(o)
+    G.tube([(x, -0.045, 1.0 + z) for x, z in star], 0.016, deep, cyclic=True, smooth=False)
 
 
 def p_pusher_plate():
