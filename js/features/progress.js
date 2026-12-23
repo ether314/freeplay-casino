@@ -1,7 +1,8 @@
-// The Progress page (#/progress) and the small progress card in the lobby: level, daily bonus, achievements,
+// The Progress page (#/progress), and the reward strip and small progress card in the lobby: level, daily bonus, achievements,
 // chip history and settings. Everything here is local and play money: XP and points never become tokens.
 import * as store from '../store.js';
-import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
+import { h, fmt, fmtSigned, modal, reducedMotion, toast } from '../ui.js';
+import { sfx } from '../audio.js';
 import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts } from './achievements.js';
 import { WEEKLY_POOL, challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
 import { LEVEL_TITLES, levelTitle } from './levels.js';
@@ -247,19 +248,21 @@ export function xpToNext(xp) {
 export function progressCard() {
   const levelEl = h('strong', { class: 'pg-level' });
   const bar = h('i');
-  const line = h('p', { class: 'muted small' });
-  const floorLine = h('p', { class: 'muted small pg-floor' });
-  const triedLine = h('p', { class: 'muted small pg-tried' });
-  const latestLine = h('p', { class: 'muted small pg-latest' });
-  const recap = h('p', { class: 'pg-recap small' });
+  const xpLine = h('p', { class: 'muted small pg-xp' });
+  const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
+  const pickLink = h('a', { class: 'btn btn-ghost pg-pick small', href: '#/' });
+  // Three chips, one sentence each. A count of zero is hidden (or, for achievements, worded as what there is to earn).
+  const achievedLine = h('p', { class: 'pg-stat pg-achieved' });
+  const triedLine = h('p', { class: 'pg-stat pg-tried' });
+  const floorLine = h('p', { class: 'pg-stat pg-floor' });
   const nextLine = h('p', { class: 'pg-next small' });
-  const xpLine = h('p', { class: 'muted small' });
   const readyLine = h('p', { class: 'pg-ready small' });
   const weekXpLine = h('p', { class: 'muted small pg-week-xp' });
   const mostLine = h('p', { class: 'pg-most small' });
   const chestLine = h('p', { class: 'pg-chest-card small' });
-  const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
-  const pickLink = h('a', { class: 'pg-pick small', href: '#/' });
+  const bonusLine = h('p', { class: 'muted small pg-bonus-line' });
+  const latestLine = h('p', { class: 'muted small pg-latest' });
+  const recap = h('p', { class: 'pg-recap small' });
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
@@ -269,23 +272,35 @@ export function progressCard() {
     const ready = readyWeekly(st.week);
     readyLine.textContent = ready ? `${ready} weekly challenge${ready > 1 ? 's' : ''} ready to claim` : '';
     readyLine.hidden = !ready;
-    weekXpLine.textContent = `This week: +${weekClaimedXp(st.week)} XP from challenges.`;
+    const weekXp = weekClaimedXp(st.week);
+    weekXpLine.textContent = `This week: +${weekXp} XP from challenges.`;
+    weekXpLine.hidden = !weekXp;
     const top = mostPlayed(st.arcade.counts);
     mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top}\u00a0· ${st.arcade.counts[top]} ${st.arcade.counts[top] === 1 ? 'play' : 'plays'}` : '';
     mostLine.hidden = !top;
     const range = `${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP`;
     const chestsWeek = st.week.chests || 0;
     chestLine.textContent = (store.canOpenChest() ? `Chest waiting: ${range}` : `Chest opened today (${range})`) + (chestsWeek ? `\u00a0· ${chestsWeek} this week` : '');
-    const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
-    line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements\u00a0· ${dailyLine()}`;
-    floorLine.textContent = daysLine(st.stats.days || 0);
+    bonusLine.textContent = dailyLine();
+    const got = achievementCount();
+    achievedLine.textContent = got ? `${got} of ${ACHIEVEMENTS.length} achievements` : `${ACHIEVEMENTS.length} achievements to earn`;
+    const days = st.stats.days || 0;
+    floorLine.textContent = daysLine(days);
+    floorLine.hidden = !days;
     const tried = ARCADE_IDS.filter((id) => (st.arcade.counts?.[id] || 0) > 0).length;
     triedLine.textContent = `${tried} of ${ARCADE_IDS.length} mini-games tried`;
+    triedLine.hidden = !tried;
     // The newest unlock of any group, or nothing before the first one.
     const newest = Object.entries(st.achievements || {}).sort((a, b) => b[1] - a[1])[0];
     const newestDef = newest ? ACHIEVEMENTS.find((a) => a.id === newest[0]) : null;
     latestLine.textContent = newestDef ? `Latest: ${newestDef.name}.` : '';
-    recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
+    latestLine.hidden = !newestDef;
+    const xpNow = store.sessionXp();
+    const rounds = store.getSession().rounds;
+    // Mini-games add XP but no table rounds, so a visit of only those names the XP alone.
+    recap.textContent = rounds || !xpNow ? `This visit: +${xpNow} XP, ${rounds} ${rounds === 1 ? 'round' : 'rounds'}` : `This visit: +${xpNow} XP`;
+    recap.hidden = !rounds && !xpNow;
+    const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     const nextFraction = next ? achievementProgress(next.id, st) : null;
     nextLine.textContent = (next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.').replace(/ (\S+)$/, '\u00a0$1');
     const pickId = dailyPickId(store.today());
@@ -295,32 +310,93 @@ export function progressCard() {
     continueLink.hidden = !last;
     if (last) {
       continueLink.href = '#/' + last;
-      continueLink.textContent = `Continue: ${GAME_NAMES[last] || last}\u00a0· best ${st.arcade.best[last] ?? 0}`;
+      // one span holds the whole label (the link is a flex box, which would drop the spaces between parts), and the name has
+      // its own inside it, so that it never breaks at a hyphen ("Whack-a-Gem"). The text reads the same.
+      continueLink.replaceChildren(h('span', {}, 'Continue: ', h('span', { class: 'pg-nowrap', text: GAME_NAMES[last] || last }), `\u00a0· best ${st.arcade.best[last] ?? 0}`));
     }
   };
   const off = store.subscribe(render);
   render();
   const el = h(
     'section',
-    { class: 'pg-card', 'aria-label': 'Your progress' },
+    { class: 'pg-card pg-compact', 'aria-label': 'Your progress' },
     h('div', { class: 'pg-card-top' }, h('span', { class: 'pg-eyebrow', text: 'YOUR PROGRESS' }), levelEl),
-    h('div', { class: 'pg-bar', role: 'presentation' }, bar),
-    xpLine,
-    readyLine,
-    weekXpLine,
-    mostLine,
-    chestLine,
-    line,
-    floorLine,
-    triedLine,
-    latestLine,
-    recap,
+    h('div', { class: 'pg-barrow' }, h('div', { class: 'pg-bar', role: 'presentation' }, bar), xpLine),
+    h('div', { class: 'pg-actions' }, continueLink, pickLink),
+    h('div', { class: 'pg-stats' }, achievedLine, triedLine, floorLine,
+      h('details', { class: 'pg-more' }, h('summary', { text: 'More' }), readyLine, weekXpLine, mostLine, chestLine, bonusLine, latestLine, recap)),
     nextLine,
-    pickLink,
-    continueLink,
-    h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
-    h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade: every mini‑game and what to try next' }), // UI-L159-1 (cross-lane, ui lane): a non-breaking hyphen keeps "mini-game" on one line at 390 px
+    h('div', { class: 'pg-links' },
+      h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Progress and settings' }),
+      h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade' })),
   );
+  return { el, dispose: off };
+}
+
+/** A one-row reward strip for the lobby, under the hero at every size: the level and its XP bar, links to Progress and Arcade,
+ *  and a button for each reward that is ready now (the daily chest, the daily bonus, today's finished challenge). Finished
+ *  weekly challenges link to the Progress page, where they are claimed. XP only. Returns { el, dispose } like progressCard().
+ *  It uses neither .pg-card nor .pg-open, which the lobby's own layout and order checks look for. */
+export function rewardStrip() {
+  const name = h('strong', { class: 'pg-strip-name' });
+  const fill = h('i');
+  const bar = h('div', { class: 'pg-bar pg-strip-bar', role: 'progressbar', 'aria-valuemin': '0' }, fill);
+  const link = (href, text) => h('a', { class: 'pg-strip-link', href, text, onclick: () => sfx('click') });
+  const progressLink = link('#/progress', 'Progress');
+  const chip = (what, value) => [h('span', { class: 'pg-chip-what', text: what }), ' ', h('span', { class: 'pg-chip-do', text: value })];
+  // One entry per reward that is claimed here: what it says, when it is ready, how to take it, and the toast after.
+  const rewards = [
+    { cls: 'pg-strip-chest', what: 'Chest', value: 'Open', label: 'Chest: open today\u2019s chest', ready: () => store.canOpenChest(), take: () => store.openChest(), said: (xp) => `The chest held ${xp} XP` },
+    { cls: 'pg-strip-bonus', what: 'Bonus', value: `+${store.DAILY_BONUS_XP} XP`, label: `Bonus +${store.DAILY_BONUS_XP} XP: claim the daily bonus`, ready: () => store.canClaimDailyBonus(), take: () => store.claimDailyBonus(), said: (xp) => `+${xp} XP daily bonus` },
+    { cls: 'pg-strip-challenge', what: 'Challenge', value: `+${store.CHALLENGE_XP} XP`, label: `Challenge +${store.CHALLENGE_XP} XP: claim today\u2019s challenge`, ready: () => store.challenge().ready, take: () => store.claimChallenge(), said: (xp) => `+${xp} XP for today's challenge` },
+  ];
+  const take = (r) => {
+    // read before claiming: the claim re-renders the strip at once and hides this button
+    const chipAt = r.el.getBoundingClientRect();
+    const stripAt = el.getBoundingClientRect();
+    const hadFocus = document.activeElement === r.el;
+    const xp = r.take();
+    if (!xp) return render(); // taken meanwhile (another day, another tab): just redraw
+    sfx('coin'); // the same sound as a claim on the Progress page
+    toast(r.said(xp));
+    if (!reducedMotion() && !store.getState().settings.reducedEffects) {
+      const pop = h('span', { class: 'pg-pop', 'aria-hidden': 'true', text: `+${xp} XP` });
+      pop.style.left = chipAt.left - stripAt.left + chipAt.width / 2 + 'px';
+      pop.style.top = chipAt.top - stripAt.top + 'px';
+      el.append(pop);
+      setTimeout(() => pop.remove(), 1000);
+    }
+    // the button is gone: keep the keyboard in the strip, on the next reward or the Progress link
+    if (hadFocus) (rewards.find((x) => !x.el.hidden)?.el || progressLink).focus({ preventScroll: true });
+  };
+  for (const r of rewards) r.el = h('button', { class: `btn btn-primary pg-chip ${r.cls}`, type: 'button', 'aria-label': r.label, onclick: () => take(r) }, chip(r.what, r.value));
+  const weeklyCount = h('span', { class: 'pg-chip-do' });
+  const weekly = h('a', { class: 'btn btn-ghost pg-chip pg-strip-weekly', href: '#/progress', onclick: () => sfx('click') }, h('span', { class: 'pg-chip-what', text: 'Weekly' }), ' ', weeklyCount);
+  const claims = h('div', { class: 'pg-strip-claims' }, rewards.map((r) => r.el), weekly);
+  const el = h(
+    'section',
+    { class: 'pg-strip', 'aria-label': 'Rewards' },
+    h('div', { class: 'pg-strip-level' }, name, bar),
+    h('div', { class: 'pg-strip-links' }, progressLink, link('#/arcade', 'Arcade')),
+    claims,
+  );
+  function render() {
+    const st = store.getState();
+    const lb = levelBar(st.xp);
+    name.textContent = `Level ${lb.level}\u00a0· ${levelTitle(lb.level)}`;
+    fill.style.width = lb.pct + '%';
+    bar.setAttribute('aria-label', `XP to level ${lb.level + 1}`);
+    bar.setAttribute('aria-valuemax', lb.need);
+    bar.setAttribute('aria-valuenow', lb.now);
+    for (const r of rewards) r.el.hidden = !r.ready();
+    const ready = readyWeekly(st.week);
+    weekly.hidden = !ready;
+    weeklyCount.textContent = `${ready} ready`;
+    weekly.setAttribute('aria-label', `Weekly ${ready} ready: claim on the Progress page`);
+    claims.hidden = !ready && rewards.every((r) => r.el.hidden);
+  }
+  const off = store.subscribe(render);
+  render();
   return { el, dispose: off };
 }
 

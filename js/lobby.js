@@ -1,7 +1,7 @@
 // The lobby: hero banner, once-a-day tokens card, category filter and the game tiles.
 import { h, s, fmt, toast } from './ui.js';
 import { DAILY_COINS, TOP_UP_COINS } from './store.js';
-import { progressCard } from './features/progress.js';
+import { progressCard, rewardStrip } from './features/progress.js';
 import { dailyPickId, PICK_XP } from './features/pick.js';
 import { bestNote } from './features/arcade.js';
 
@@ -610,6 +610,7 @@ export function mount(root, ctx) {
   renderTiles();
   renderClaim();
   const progress = progressCard();
+  const rewards = rewardStrip(); // the one-row level and claim strip right under the hero (features lane)
 
   // ---- The featured banner (light theme, 2026-12-13): a greeting and four games that cross-fade. It replaces the "Welcome to the House" card.
   // It moves on by itself every 7 s, waits while the pointer or the focus is on it, and has a pause button (WCAG 2.2.2).
@@ -737,6 +738,7 @@ export function mount(root, ctx) {
         banner,
         claim,
       ),
+      rewards.el,
       h('button', {
         class: 'btn btn-ghost jump-floor',
         type: 'button',
@@ -783,6 +785,7 @@ export function mount(root, ctx) {
       clearInterval(slideTimer);
       bannerSeen?.disconnect();
       progress.dispose();
+      rewards.dispose();
     },
   };
 }
