@@ -1,6 +1,7 @@
 // Shared layout for the arcade mini-games: header, score line, a stage, and an overlay for start and results.
 import { h, isModalOpen } from '../ui.js';
-import { takePickXp } from '../store.js';
+import * as store from '../store.js';
+import { ACHIEVEMENTS, achievementProgress, nextInGroup } from '../features/achievements.js';
 
 // A tap this soon after Start is the second half of a double tap, not a move.
 const GUARD_MS = 300;
@@ -83,9 +84,28 @@ export const onPress = (act) => ({
   },
 });
 
+// After a round, the result card shows where the player stands: the level bar and the next arcade goal.
+function standing() {
+  const st = store.getState();
+  const level = store.levelFor(st.xp);
+  const from = store.xpForLevel(level);
+  const to = store.xpForLevel(level + 1);
+  const bar = h('i');
+  bar.style.width = `${Math.min(100, Math.round(((st.xp - from) / (to - from)) * 100))}%`;
+  const next = nextInGroup(st.achievements, 'Arcade') ?? ACHIEVEMENTS.find((a) => !st.achievements[a.id]);
+  const fraction = next ? achievementProgress(next.id, st) : null;
+  return h(
+    'div',
+    { class: 'mg-standing' },
+    h('p', { class: 'mg-level small', text: `Level ${level} \u00b7 ${to - st.xp} XP to level ${level + 1}` }),
+    h('span', { class: 'mg-xp', 'aria-hidden': 'true' }, bar),
+    next ? h('p', { class: 'mg-next small', text: `Next: ${next.name}. ${next.text}${fraction ? ` ${fraction.text}.` : ''}` }) : null,
+  );
+}
+
 /** Builds the frame. The game draws into `board`; `show()` puts a message over the stage. */
 export function frame({ title, rules, timeLabel = 'Time' }) {
-  takePickXp(); // a pick bonus left over from a round whose card never showed belongs to that round, not to this one
+  store.takePickXp(); // a pick bonus left over from a round whose card never showed belongs to that round, not to this one
   const score = h('strong', { class: 'mg-score', text: '0' });
   const time = h('strong', { class: 'mg-time', text: '' });
   const best = h('strong', { class: 'mg-best', text: '0' });
@@ -113,6 +133,8 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     clock.clear();
   };
 
+  let played = false; // a round has started, so the next card is a result
+
   // A held Enter or Space must not press the board over and over.
   board.addEventListener('keydown', (e) => {
     if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
@@ -129,11 +151,12 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   stage.addEventListener('click', guard, true);
 
   const show = (heading, text, buttons, { fromBoard } = {}) => {
-    const pick = takePickXp(); // a pick play's bonus, shown once on its result
+    const pick = store.takePickXp(); // a pick play's bonus, shown once on its result
     overlay.replaceChildren(
       h('h3', { text: heading }),
       h('p', { text }),
       ...(pick ? [h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` })] : []),
+      ...(played ? [standing()] : []),
       h(
         'div',
         { class: 'mg-actions' },
@@ -149,12 +172,24 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     board.inert = true;
     if (onBoard) overlay.focus({ preventScroll: true });
   };
+  // On a small phone the foot of the board (the basket, the base slab) can start below the screen, or its top under the
+  // header, and a game field takes the swipe that would scroll to it. So the page moves just enough to show the board,
+  // keeping its top below the header.
+  const bringIntoView = () => {
+    const rect = stage.getBoundingClientRect();
+    const header = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0);
+    const above = rect.top - header - 4; // how far the board's top is below the header
+    if (above >= 0 && rect.bottom <= window.innerHeight) return;
+    window.scrollBy({ top: above < 0 ? above : Math.min(rect.bottom - window.innerHeight + 4, above), behavior: 'instant' });
+  };
   // Start was pressed on the card: focus goes on to the board's first control, so the keyboard carries straight on.
   const hide = () => {
     const fromCard = overlay.contains(document.activeElement);
     overlay.hidden = true;
     board.inert = false;
+    played = true;
     guardUntil = performance.now() + GUARD_MS;
+    bringIntoView();
     if (!fromCard) return;
     const first = board.matches('[tabindex]') ? board : board.querySelector('button:not(:disabled), select, [tabindex="0"]');
     (first || board).focus({ preventScroll: true });

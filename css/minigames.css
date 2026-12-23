@@ -4,7 +4,7 @@
   max-width: 560px;
   margin: 0 auto;
   padding: 16px;
-  color: #fff7e0;
+  color: var(--ink, #2a1650);
 }
 .mg-head {
   display: flex;
@@ -14,19 +14,22 @@
 }
 .mg-head h2 {
   margin: 0;
-  font-family: var(--display); /* the same display face as the other game titles (REVIEW: art lane, 2026-11-24) */
+  font-family: var(--fun, var(--display)); /* the same face as the other game titles on the light page */
   font-size: clamp(1.4rem, 4vw, 1.9rem);
-  color: #ffe28a;
+  color: var(--ink, #2a1650);
 }
 .mg-back {
-  color: #ffe28a;
+  color: var(--accent-ink, #5226d9);
   text-decoration: none;
   font-weight: 700;
   padding: 6px 10px;
   border-radius: 999px;
-  background: rgba(255, 226, 138, 0.1);
+  background: rgba(106, 53, 255, 0.1);
 }
-.mg-back:focus-visible,
+.mg-back:focus-visible {
+  outline: 3px solid var(--accent, #6a35ff);
+  outline-offset: 2px;
+}
 .mg button:focus-visible {
   outline: 3px solid #ffe28a;
   outline-offset: 2px;
@@ -50,14 +53,22 @@
   align-items: center;
   padding: 8px 6px;
   border-radius: 14px;
-  background: rgba(20, 10, 40, 0.7);
-  border: 1px solid rgba(255, 226, 138, 0.2);
+  background: #fff;
+  border: 1px solid var(--card-line, rgba(90, 60, 170, 0.16));
+  box-shadow: var(--card-shadow, 0 2px 0 rgba(90, 60, 170, 0.08));
 }
 .mg-stat span {
   font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.75;
+  color: var(--ink2, #5d4f80);
+}
+.mg-stat strong small {
+  display: block;
+  white-space: normal;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--ink2, #5d4f80);
 }
 .mg-stat strong {
   /* Scales down on phones so a value such as "120 of 120" or "Swing 1 of 5" fits its box; 1.5rem on wide screens. */
@@ -68,6 +79,7 @@
   overflow-wrap: anywhere;
 }
 .mg-stage {
+  color: #fff7e0; /* the stage keeps its dark art on the light page */
   position: relative;
   min-height: 360px;
   border-radius: 18px;
@@ -118,6 +130,89 @@
 }
 .mg-rules {
   margin: 12px 2px 0;
+}
+
+/* The result card's level bar and next goal. */
+.mg-standing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: min(100%, 260px);
+}
+.mg-standing p {
+  color: #e9dcff;
+}
+.mg-xp {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.mg-xp i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd76a, #ffb72e);
+}
+
+/* Narrow phones: the tower and the basket fields keep their 300 by 380 game units and are drawn smaller to fit. */
+@media (max-width: 383px) {
+  .mg-board:has(> .gc-field) { padding-inline: 0; }
+}
+@media (max-width: 367px) {
+  .mg .st-board,
+  .mg .gc-field { zoom: 0.96; }
+}
+@media (max-width: 335px) {
+  .mg .st-board,
+  .mg .gc-field { zoom: 0.84; }
+}
+
+/* Gem Catch says what happened where it happened. */
+.gc-pop {
+  position: absolute;
+  z-index: 2;
+  font-weight: 800;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  animation: gc-rise 0.65s ease-out forwards;
+}
+.gc-pop.good { color: #ffe28a; }
+.gc-pop.bad { color: #ff9a9a; }
+@keyframes gc-rise {
+  to { transform: translateY(-26px); opacity: 0; }
+}
+.gc-field.gc-hurt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 4px #ff5a5a, inset 0 0 36px rgba(255, 60, 60, 0.7);
+  pointer-events: none;
+}
+.mg.calm .gc-pop {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gc-pop { animation: none; }
+}
+
+/* "Fewer flashes and shakes" (Settings) also stops the coins, sparkles and glows thrown over the whole view. */
+body:has(.mg.calm) .fx-chip-layer,
+body:has(.mg.calm) .fx-sparkle-layer {
+  display: none;
+}
+body:has(.mg.calm) #main.fx-win,
+body:has(.mg.calm) #main.fx-lose,
+.mg.calm .fx-win,
+.mg.calm .fx-lose,
+.mg.calm .mg-score.mg-pop,
+.mg.calm .mg-score.mg-hurt {
+  animation: none !important;
 }
 
 /* ---- Whack-a-Gem ---- */
@@ -1111,6 +1206,23 @@
 .lp-history li {
   margin: 4px 0;
 }
+/* Three dials on one row at every width; the Try button takes the row under them. */
+html body .mg .lp-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 107.5px));
+  justify-content: center;
+  gap: 8px;
+}
+html body .mg .lp-row .lp-try {
+  grid-column: 1 / -1;
+}
+html body .mg .lp-row .lp-digit {
+  width: 100%;
+  padding-inline: 30%;
+}
+.mg-stage:has(> .mg-overlay:not([hidden])) .lp-history {
+  visibility: hidden;
+}
 .art-lockpick .lp-tile {
   position: absolute;
   inset: 24% 14%;
@@ -1240,6 +1352,7 @@
   body .mg > .mg-hud:has(.mg-time:empty) { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 6px 0 0; }
   body .mg > .mg-stage { grid-column: 2; grid-row: 1 / 4; align-self: start; }
   body .mg > .mg-rules { grid-column: 1 / -1; grid-row: 4; }
+  body .mg .mg-next { display: none; }
   body .mg .mg-board { padding: 6px; }
   body .mg .wg-grid { width: min(100%, calc(100vh - 96px)); width: min(100%, calc(100dvh - 96px)); }
   body .mg .gp-grid { width: min(100%, 212px); }

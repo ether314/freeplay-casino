@@ -2,6 +2,14 @@
 
 - Pancake Sort now stacks real-looking pancakes on a wooden board. Weighing Scale has a brass beam and two dishes hanging on chains. Tower Moves stands its disks on brass pegs in a wooden base. Their lobby cards show them.
 
+## Features lane: the mini-games join the light site and fit small phones (2026-12-23)
+
+- The mini-game title, score boxes and rules are light like the rest of the site; the board keeps its dark art.
+- Gem Catch and Stack Tower fit a narrow phone (gems could fall out of sight and cost a life), and Start brings the whole board onto the screen.
+- A long best value no longer runs out of its box; Lockpick's three dials share a row and the newest hint stays in view.
+- Gem Catch shows what happened: "+10" over the basket, a red flash and "-1 life" where a gem or bomb struck.
+- The result card shows your level bar and the next arcade goal, and nothing from the board shows through it. "Fewer flashes and shakes" now also stops the coins and glows over the view.
+
 ## Art lane: brass rails in Marble Race (2026-12-23)
 
 - Marble Race's ramps are now polished brass rails with steel end caps, and its lobby card shows the marbles mid-race.
