@@ -46,6 +46,8 @@ const STAGES = [
   ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
   ['.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin', 'css/coinskin.css'], // the in-game coins: rendered faces (css/coinskin.css)
   ['.wk-steps, .ew-track, .tb-balls', 'css/walkskin.css'], // the thin strips of Random Walk, Edge Walk and Two From the Bag: rendered slabs and balls (css/walkskin.css)
+  ['.pk-card, .pc-coin', 'css/pickskin.css'], // Pick a Card and Pick a Coin: card backs, ivory faces and rendered coins (css/pickskin.css)
+  ['.rps-hands', 'css/rpsskin.css'], // Rock Paper Scissors: a rendered stone, sheet of paper and scissors (css/rpsskin.css)
   ['.mn-grid', 'css/minesskin.css'], // the tiles of Mines and Mines Boost: rendered gold-framed tiles, a cut emerald, a lit bomb and a fireball (css/minesskin.css)
   ['.cot-cols', 'css/cointowersskin.css'], // the coins of Coin Towers and Coin Towers Boost: a rendered brushed-gold coin (css/cointowersskin.css)
   ['.ds-dials', 'css/dialspreadskin.css'], // the dials and keys of Dial Spread and Dial Spread Boost: brass-bezeled dials and capped keys (css/dialspreadskin.css)

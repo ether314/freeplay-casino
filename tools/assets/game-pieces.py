@@ -1,5 +1,5 @@
-# The pieces drawn inside the games, rendered head on in the studio of tools/assets/game-covers.py (art lane, 2026-12-22): Dart Aim's board and
-# dart, the doors of Three Doors and Four Doors, and Balloon Pump's balloon.
+# The pieces drawn inside the games, rendered head on in the studio of tools/assets/game-covers.py (art lane, 2026-12-22): boards, doors, balloons,
+# balls, tiles, wheels, horses, foil, drums, a dial, a frog, coins and the hands of Rock Paper Scissors (SIZES lists every one).
 #
 #   blender -b -P tools/assets/game-pieces.py -- --out DIR [--only dartboard,dart] [--samples 96]     (renders DIR/<name>.png, transparent)
 #   python3 -I tools/assets/game-pieces.py --web DIR [--only a,b]                                      (writes assets/pieces/<name>.webp)
@@ -18,7 +18,9 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "ball-red": (168, 168), "ball-blue": (168, 168), "ball-gold": (168, 168), "tile": (192, 240), "tile-lit": (192, 240), "tile-back": (192, 240),
          "wheel-red": (384, 384), "wheel-blue": (384, 384), **{"horse-%d" % i: (276, 204) for i in range(1, 7)},
          "frog": (144, 144), "lilypad": (144, 112), "foil-silver": (240, 160), "foil-gold": (240, 160),
-         "drum": (168, 138), "drum-hit": (168, 138), "drum-miss": (168, 138), "dial": (600, 600)}
+         "drum": (168, 138), "drum-hit": (168, 138), "drum-miss": (168, 138), "dial": (600, 600),
+         "rps-rock": (216, 216), "rps-paper": (216, 216), "rps-scissors": (216, 216),
+         "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
 
 def wanted():
@@ -38,8 +40,9 @@ if "--web" in sys.argv:
 
 import importlib.util  # noqa: E402
 
+import bmesh  # noqa: E402
 import bpy  # noqa: E402
-from mathutils import Matrix, Vector  # noqa: E402
+from mathutils import Matrix, Vector, noise  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("game_covers", os.path.join(HERE, "game-covers.py"))
 G = importlib.util.module_from_spec(_spec)
@@ -434,6 +437,109 @@ def p_dial():
         G.tube([(2.6 * math.sin(a), 0.18, 5.0 + 2.6 * math.cos(a)), (4.6 * math.sin(a), 0.18, 5.0 + 4.6 * math.cos(a))], 0.03, G.gold(0.2), smooth=False)
     G.cyl(0.55, 0.2, G.gold(0.16), (0, 0.1, 5.0), (90, 0, 0), round_=0.08)
     G.sphere(0.24, G.gold(0.1), (0, -0.05, 5.0))
+
+
+def p_rps_rock():
+    front("rps-rock", 2.3, 1.0)
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+    rnd = random.Random(5)
+    for v in bm.verts:
+        v.co *= 0.9 + 0.3 * noise.noise(v.co * 1.7 + Vector((3.1, 0.4, 7.7))) + rnd.uniform(-0.035, 0.035)
+        v.co.x *= 1.14
+        v.co.z *= 0.84
+    me = bpy.data.meshes.new("rock")
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(G.textured(G.mat("#8d8c94", 0.62, spec=0.35), 3.2, 0.5, ("#5f5d68", "#b9b6bd")))
+    o = G.link(bpy.data.objects.new("rock", me))
+    o.location = (0, 0, 1.0)
+    o.rotation_euler = (math.radians(8), math.radians(-6), math.radians(20))
+
+
+def paper_y(x, z):
+    """The curl of the sheet: a slow wave across it and the top right corner lifting toward the camera."""
+    lift = max(0.0, (x + z - 0.55)) ** 2
+    return 0.11 * math.sin(x * 2.3) - 0.55 * lift
+
+
+def p_rps_paper():
+    front("rps-paper", 2.3, 1.0)
+    bpy.context.scene.view_settings.exposure = -0.05
+    nx, nz = 24, 30
+    w, h = 1.42, 1.86
+    verts = [(-w / 2 + w * i / nx, paper_y(-w / 2 + w * i / nx, -h / 2 + h * j / nz), -h / 2 + h * j / nz) for j in range(nz + 1) for i in range(nx + 1)]
+    faces = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz) for i in range(nx)]
+    me = bpy.data.meshes.new("paper")
+    me.from_pydata(verts, [], faces)
+    me.materials.append(G.textured(G.mat("#f6f3ea", 0.55, emit=0.04), 26, 0.06))
+    for poly in me.polygons:
+        poly.use_smooth = True
+    sheet = G.link(bpy.data.objects.new("paper", me))
+    parts = [sheet]
+    ink = G.mat("#7b93c4", 0.6)
+    for k in range(6):
+        z = 0.48 - 0.22 * k
+        xs = [-0.55 + (1.1 if k < 5 else 0.66) * i / 20 for i in range(21)]
+        parts.append(G.tube([(x, paper_y(x, z) - 0.012, z) for x in xs], 0.014, ink))
+    holder = G.link(bpy.data.objects.new("sheet", None))
+    for o in parts:
+        o.parent = holder
+    holder.location = (0, 0, 1.0)
+    holder.rotation_euler = (0, math.radians(-9), math.radians(-14))
+
+
+def p_rps_scissors():
+    front("rps-scissors", 2.3, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    steel, red = G.steel(0.18), G.lacquer("#d4202c", 0.16)
+    blade = [(-0.015, -0.12), (0.19, -0.06), (0.12, 0.45), (0.015, 1.08), (-0.015, 1.08)]
+    for side, y in ((-1, -0.04), (1, 0.04)):
+        a = math.radians(21 * side)  # positive turns the blade toward -x
+        arm = G.link(bpy.data.objects.new("arm%d" % side, None))
+        pts = [(x * -side, z) for x, z in blade]
+        if side > 0:
+            pts.reverse()
+        G.prism(pts, 0.07, steel, (0, 0, 0), (90, 0, 0), round_=0.02).parent = arm
+        # the shank runs down from the pivot to its ring, on the other side of the blade
+        G.tube([(0.02 * side, 0, -0.05), (0.1 * side, 0, -0.34), (0.2 * side, 0, -0.56)], 0.075, red).parent = arm
+        r = G.ring(0.25, 0.09, red, (0.29 * side, 0, -0.79), (90, 0, 0))
+        r.parent = arm
+        arm.location = (0, y, 1.04)
+        arm.rotation_euler = (0, -a, 0)
+    G.cyl(0.085, 0.24, G.brass(), (0, 0, 1.04), (90, 0, 0), round_=0.02)
+
+
+def pick_coin(name, letter, metal=None):
+    front(name, 2.16, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.35
+    holder = G.coin(1.0, (0, 0, 1.0), (90, 0, 0), letter)
+    if metal:
+        m = metal()
+        for o in holder.children_recursive:
+            if o.data and hasattr(o.data, "materials"):
+                o.data.materials.clear()
+                o.data.materials.append(m)
+    holder.rotation_euler = (math.radians(82), 0, math.radians(10))
+
+
+def p_pick_coin():
+    pick_coin("pick-coin", "?")
+
+
+def p_pick_coin_star():
+    pick_coin("pick-coin-star", "*")
+
+
+def p_pick_coin_blank():
+    pick_coin("pick-coin-blank", " ", lambda: G.steel(0.3))
+
+
+def p_pick_star():
+    front("pick-star", 2.2, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.55
+    o = G.prism(G.star_points(1.06, 0.48), 0.3, G.gold(0.16), (0, 0, 0.94), (90, 0, 0), round_=0.11)
+    o.rotation_euler = (math.radians(96), 0, math.radians(8))
 
 
 def main():

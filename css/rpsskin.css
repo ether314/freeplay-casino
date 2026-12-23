@@ -1,0 +1,10 @@
+/* Rock Paper Scissors drawn with renders (art lane; js/card-skin.js loads this sheet): a stone, a sheet of paper and scissors. The symbols
+   stay in the page for screen readers and are drawn at size 0. */
+.rps-hands .rps-hand { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; }
+.rps-sym { display: block; width: 40px; height: 40px; font-size: 0; background: center / contain no-repeat; }
+.rps-sym[data-hand='0'], .game.game .ck-die.ck-die[data-hand='0'] { background-image: url(../assets/pieces/rps-rock.webp) !important; }
+.rps-sym[data-hand='1'], .game.game .ck-die.ck-die[data-hand='1'] { background-image: url(../assets/pieces/rps-paper.webp) !important; }
+.rps-sym[data-hand='2'], .game.game .ck-die.ck-die[data-hand='2'] { background-image: url(../assets/pieces/rps-scissors.webp) !important; }
+.game.game .ck-die.ck-die[data-hand] { font-size: 0 !important; background-color: #2f2450 !important; background-position: center !important; background-size: 88% 88% !important; background-repeat: no-repeat !important; border: 2px solid rgba(255, 255, 255, 0.22); }
+/* a phone held sideways is short: the icon goes beside the name, so Play stays on the screen */
+@media (orientation: landscape) and (max-height: 430px) { .rps-hands .rps-hand { flex-direction: row; } .rps-sym { width: 24px; height: 24px; } }

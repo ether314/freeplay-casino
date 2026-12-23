@@ -76,6 +76,7 @@ export function mountPickCard(root, ctx, { pay, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Shuffling…';
     const winner = randInt(CARDS);
+    cardBtns.forEach((b) => (b.dataset.face = 'shuffle')); // the art lane's sheet (css/pickskin.css) draws each state
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         cardBtns.forEach((b) => (b.textContent = ['♠', '♥', '♦', '♣'][randInt(4)]));
@@ -83,7 +84,7 @@ export function mountPickCard(root, ctx, { pay, title, subtitle, note }) {
         await sleep(70);
       }
     }
-    cardBtns.forEach((b, i) => (b.textContent = i === winner ? '★' : '·'));
+    cardBtns.forEach((b, i) => { b.textContent = i === winner ? '★' : '·'; b.dataset.face = i === winner ? 'win' : 'blank'; });
     const won = chosen === winner;
     const ret = returnFor(stake, won, pay);
     if (ret > 0) store.payout(ret);

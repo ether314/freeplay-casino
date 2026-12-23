@@ -1,0 +1,15 @@
+/* Pick a Card and Pick a Coin, drawn with renders (art lane; js/card-skin.js loads this sheet). The text in each button stays for screen
+   readers and is drawn at size 0. data-face is set by the games: shuffle, win or blank; without it the card or coin is waiting. */
+.pk-card.pk-card { font-size: 0 !important; border: 2px solid transparent; background: url(../assets/cards/back.webp) center / 100% 100% no-repeat; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45); }
+.pk-card.pk-card[data-face='win'] { background: url(../assets/pieces/pick-star.webp) center / 78% auto no-repeat, linear-gradient(160deg, #fffdf6, #efe2c0); }
+.pk-card.pk-card[data-face='blank'] { background: radial-gradient(circle, #b9a988 0 5px, transparent 6px), linear-gradient(160deg, #f4efe0, #d8cfb8); }
+.pk-card.pk-card.on { border-color: #ffd24a; box-shadow: 0 0 0 2px #ffd24a, 0 6px 14px rgba(0, 0, 0, 0.45); }
+
+.pc-coin.pc-coin { font-size: 0 !important; border: 0; background: url(../assets/pieces/pick-coin.webp) center / 100% 100% no-repeat; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45); }
+.pc-coin.pc-coin[data-face='win'] { background-image: url(../assets/pieces/pick-coin-star.webp); }
+.pc-coin.pc-coin[data-face='blank'] { background-image: url(../assets/pieces/pick-coin-blank.webp); }
+.pc-coin.pc-coin.on { box-shadow: 0 0 0 3px #ffd24a, 0 6px 14px rgba(0, 0, 0, 0.45); }
+
+.pk-card[data-face='shuffle'], .pc-coin[data-face='shuffle'] { animation: pick-shuffle 0.28s ease-in-out infinite alternate; }
+@keyframes pick-shuffle { from { transform: translateY(-4px) rotate(-3deg); } to { transform: translateY(4px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .pk-card[data-face='shuffle'], .pc-coin[data-face='shuffle'] { animation: none; } }

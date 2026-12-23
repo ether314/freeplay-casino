@@ -29,7 +29,7 @@ export function mountRps(root, ctx, { pay, title, subtitle, note }) {
   let mine = -1; // -1 = no hand chosen yet
   const offSpace = onSpace(() => play());
 
-  const handBtns = NAMES.map((name, i) => h('button', { class: 'btn btn-ghost rps-hand', 'aria-label': name, 'aria-pressed': 'false', text: `${SYMBOLS[i]} ${name}`, onclick: () => choose(i) }));
+  const handBtns = NAMES.map((name, i) => h('button', { class: 'btn btn-ghost rps-hand', 'aria-label': name, 'aria-pressed': 'false', onclick: () => choose(i) }, h('span', { class: 'rps-sym', 'data-hand': String(i), 'aria-hidden': 'true', text: SYMBOLS[i] }), ` ${name}`));
   const mineEl = h('div', { class: 'ck-die', text: '?' });
   const theirsEl = h('div', { class: 'ck-die', text: '?' });
   const message = h('div', { class: 'dice-message', text: 'Pick a hand, set your stake, then play.' });
@@ -81,15 +81,19 @@ export function mountRps(root, ctx, { pay, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Shaking…';
     mineEl.textContent = SYMBOLS[pick];
+    mineEl.dataset.hand = pick; // the art lane's sheet (css/rpsskin.css) draws the rendered stone, sheet or scissors
     const theirs = randInt(3);
     if (!reducedMotion()) {
       for (let i = 0; i < 6; i++) {
-        theirsEl.textContent = SYMBOLS[randInt(3)];
+        const shaken = randInt(3);
+        theirsEl.textContent = SYMBOLS[shaken];
+        theirsEl.dataset.hand = shaken;
         sfx('tick');
         await sleep(SHAKE_MS / 6);
       }
     }
     theirsEl.textContent = SYMBOLS[theirs];
+    theirsEl.dataset.hand = theirs;
     const result = outcomeOf(pick, theirs);
     const ret = returnFor(stake, result, pay);
     if (ret > 0) store.payout(ret);
