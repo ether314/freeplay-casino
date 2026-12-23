@@ -2374,6 +2374,56 @@ const scenarios = {
     t.check('the key of the hole with the gem scores it, but not while a dialog is open', held === '0' && Number(await page.locator('.mg-score').textContent()) >= 10, `${held} then ${await page.locator('.mg-score').textContent()}`);
   },
 
+  async gridarrows(t) {
+    // Arrows walk Gem Dig's cells and Gem Pairs' cards; a dug cell hands the focus on.
+    const page = await t.page();
+    await page.addInitScript(() => { let i = 0; Math.random = () => ((i++ % 25) + 0.5) / 25; }); // the gems are the first three cells
+    const at = (sel) => page.evaluate((sel) => [...document.querySelectorAll(sel)].indexOf(document.activeElement), sel);
+    await open(page, t.base, '#/dig');
+    await start(page);
+    await page.locator('.gd-cell').nth(6).focus();
+    for (const k of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) await page.keyboard.press(k);
+    t.check('a lap of the arrows comes back', (await at('.gd-cell')) === 6, String(await at('.gd-cell')));
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    t.check('a dug cell hands the focus to the next one', (await at('.gd-cell')) === 8, String(await at('.gd-cell')));
+    await page.keyboard.press('ArrowLeft');
+    t.check('the dug cell is passed over', (await at('.gd-cell')) === 6, String(await at('.gd-cell')));
+    await open(page, t.base, '#/memory');
+    await start(page);
+    await page.locator('.gp-card').nth(3).focus();
+    await page.keyboard.press('ArrowRight');
+    t.check('the end of a row stops the arrow', (await at('.gp-card')) === 3, String(await at('.gp-card')));
+    await page.keyboard.press('ArrowDown');
+    t.check('down goes a row', (await at('.gp-card')) === 7, String(await at('.gp-card')));
+  },
+
+  async middletick(t) {
+    // High Striker ticks as the marker passes the middle; a whole swing passes it at least twice.
+    const page = await t.page();
+    await open(page, t.base, '#/strike');
+    await page.evaluate(() => { window.__sfxLog = []; });
+    await start(page);
+    await page.waitForTimeout(2100);
+    const ticks = await page.evaluate(() => window.__sfxLog.filter((e) => e.name === 'tick').length);
+    t.check('the middle is ticked, once a pass', ticks >= 2 && ticks <= 4, String(ticks));
+  },
+
+  async bombbuzz(t) {
+    // A wrong gem shakes the phone, unless fewer shakes were asked for.
+    const run = async (seed) => {
+      const page = await t.page(seed ? { seed } : {});
+      await page.addInitScript(() => { Math.random = () => 0; window.__buzz = []; navigator.vibrate = (n) => window.__buzz.push(n); });
+      await open(page, t.base, '#/echo');
+      await start(page);
+      await page.waitForFunction(() => /your turn/.test(document.querySelector('.ge-status').textContent), null, { timeout: 8000 });
+      await page.locator('.ge-pad').nth(1).click();
+      return page.evaluate(() => window.__buzz);
+    };
+    t.check('a wrong gem buzzes once', JSON.stringify(await run()) === '[60]');
+    t.check('not with fewer flashes and shakes', JSON.stringify(await run({ settings: { reducedEffects: true } })) === '[]');
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

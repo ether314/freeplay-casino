@@ -2,6 +2,16 @@
 
 - Rope Knots' seven ends are coils of dyed rope with numbered brass tags, and each tied pair shows a hemp knot.
 
+## Features lane: arrows, a tick and a buzz (2026-12-23)
+
+- Arrow keys move around Gem Dig and Gem Pairs.
+- High Striker ticks each time the marker passes the middle.
+- On a phone that can, a bomb or a wrong gem gives a short shake.
+
+## Games lane: buttons stay on screen (2026-12-23)
+
+- On a 390 by 844 phone, 16 screens (Lucky Numbers and several Boost games with long names) now show their Deal, Spin or Draw button without scrolling.
+
 ## Art lane: chairs at the Seating Chart (2026-12-23)
 
 - Seating Chart's ten seats are velvet chairs with gilt frames, one color per couple, each with an ivory place card. Couples side by side glow gold.

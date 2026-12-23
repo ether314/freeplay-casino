@@ -244,6 +244,24 @@ export function numberKeys(count, act, { pad = false } = {}) {
   return () => window.removeEventListener('keydown', onKey);
 }
 
+/** Arrow keys move the focus over a board's grid of buttons, `cols` to a row; a button that is disabled is passed over,
+ *  and the edge of a row or of the board is where it stops. */
+export function arrowGrid(grid, cols) {
+  grid.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
+    if (!step || e.ctrlKey || e.metaKey || e.altKey) return;
+    const all = [...grid.querySelectorAll('button')];
+    let i = all.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault(); // the page does not scroll under a board being walked
+    const row = Math.floor(i / cols);
+    for (i += step; i >= 0 && i < all.length; i += step) {
+      if (Math.abs(step) === 1 && Math.floor(i / cols) !== row) return;
+      if (!all[i].disabled) return all[i].focus();
+    }
+  });
+}
+
 /** The best label in a game's header: "120" when there is no known perfect, "120 of 150" when there is. */
 export const bestLabel = (best, perfect) => (perfect ? `${best} of ${perfect}` : String(best));
 

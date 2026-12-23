@@ -2,7 +2,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel, newBestHeading } from './frame.js';
+import { frame, bestLabel, newBestHeading, arrowGrid } from './frame.js';
 import * as cue from './cue.js';
 import { chipBurst, winSparkles } from '../fx.js';
 
@@ -28,7 +28,7 @@ export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Pairs',
     timeLabel: 'Attempts',
-    rules: 'Find the eight matching pairs. Each attempt costs a little, so fewer attempts score more. The top score is 120. With the keyboard, Tab to a card and press Enter.',
+    rules: 'Find the eight matching pairs. Each attempt costs a little, so fewer attempts score more. The top score is 120. With the keyboard, Tab to a card, move with the arrow keys and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
@@ -41,6 +41,7 @@ export function mount(root, ctx) {
   // the pairs found this round, in the order they were found
   const found = h('div', { class: 'gp-found', role: 'img', 'aria-label': 'Pairs found: none yet' });
   fr.board.append(grid, found);
+  arrowGrid(grid, 4);
   fr.time.textContent = attemptsText(0);
   fr.score.textContent = `${scoreFor(0)} of ${top}`;
 

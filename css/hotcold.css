@@ -30,3 +30,6 @@
 .hcl-cell.hcl-cell.cold { --p: 66.667%; }
 .hcl-cell.hcl-cell.hot { --p: 100%; }
 .hcl-cell.hcl-cell.exact { background: url(../assets/pieces/tile-lit.webp) center / 100% 100% no-repeat; color: #1b1230; text-shadow: none; }
+
+/* A 390 by 844 phone: tighter spacing keeps the action button on screen, the longer Boost heading included. */
+@media (max-width: 480px) and (min-height: 700px) and (max-height: 880px) { body .game.hotcold > .game-head { margin-bottom: 4px; } body .game.hotcold > .bj-panel { margin-top: 4px; gap: 8px; } body .game.hotcold .bet-line { row-gap: 6px; } }

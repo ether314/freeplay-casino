@@ -3,7 +3,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel } from './frame.js';
+import { frame, bestLabel, arrowGrid } from './frame.js';
 import * as cue from './cue.js';
 import { FIELDS, FIELD_NAME, digScore, fieldPerfect, gemsTouching, placeGemsIn } from './dig-field.js';
 
@@ -30,7 +30,7 @@ export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Dig',
     timeLabel: 'Digs left',
-    rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell shows how many gems touch it, sides and corners. You have twelve digs. With the keyboard, Tab to a cell and press Enter.',
+    rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell shows how many gems touch it, sides and corners. You have twelve digs. With the keyboard, the arrow keys move between cells; Tab to a cell and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
@@ -40,7 +40,9 @@ export function mount(root, ctx) {
   const status = h('p', { class: 'gd-status', 'aria-live': 'polite', text: '' });
   const cellName = (i) => `Cell ${Math.floor(i / SIZE) + 1}, ${(i % SIZE) + 1}`;
   const cells = Array.from({ length: CELLS }, (_, i) => h('button', { class: 'gd-cell', 'aria-label': cellName(i), onclick: () => dig(i) }));
-  fr.board.append(status, h('div', { class: 'gd-grid' }, cells));
+  const field = h('div', { class: 'gd-grid' }, cells);
+  fr.board.append(status, field);
+  arrowGrid(field, SIZE);
 
   let gems = new Set();
   let digs = 0;
@@ -72,7 +74,9 @@ export function mount(root, ctx) {
     fr.score.textContent = `${digScore(found)} of ${PERFECT}`;
     status.textContent = `${heard}${DIGS - digs} ${DIGS - digs === 1 ? 'dig' : 'digs'} left. ${GEMS - found} ${GEMS - found === 1 ? 'gem' : 'gems'} to find.`;
     fr.time.textContent = digsLeft();
-    if (found === GEMS || digs === DIGS) end(fromBoard);
+    if (found === GEMS || digs === DIGS) return end(fromBoard);
+    // a dug cell is disabled and would drop the focus: it moves on to the next cell still to dig, for the keyboard
+    if (fromBoard) (cells.slice(i + 1).find((c) => !c.disabled) || cells.find((c) => !c.disabled))?.focus({ preventScroll: true });
   }
 
   function end(fromBoard) {
