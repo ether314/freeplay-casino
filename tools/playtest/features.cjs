@@ -3044,6 +3044,40 @@ const scenarios = {
     }
   },
 
+  async exportsaid(t) {
+    // The export's toast says what went into the file.
+    const page = await t.page({ seed: { xp: 1200, achievements: { 'first-round': 1 }, arcade: { best: { whack: 40, stack: 3 }, plays: 2, counts: { whack: 1, stack: 1 } }, settings: { quietToasts: true } } });
+    await open(page, t.base, '#/progress');
+    const download = page.waitForEvent('download');
+    await page.locator('button', { hasText: 'Export progress' }).click();
+    const file = JSON.parse(fs.readFileSync(await (await download).path(), 'utf8'));
+    const want = `Progress saved to a file: ${file.xp.toLocaleString('en-US')} XP, ${Object.keys(file.achievements).length} achievements, 2 mini-game bests`;
+    const said = await page.locator('.toast').allTextContents();
+    t.check('the toast says what the file holds', said.includes(want), JSON.stringify(said) + ' want ' + want);
+  },
+
+  async beatline(t) {
+    // A round that beats a best from an earlier day says which and since when; a best set today, no beat, or a first score
+    // says nothing. The store is written as a game writes it, on the real frame.
+    for (const [on, score, want] of [['2026-02-20', 95, 'That beats 90, your best since Feb 20.'], ['2026-02-28', 95, 'That beats 90, your best since yesterday.'], ['2026-03-01', 95, null], ['2026-02-20', 40, null]]) {
+      const page = await t.page({ seed: { arcade: { best: { whack: 90 }, plays: 1, counts: { whack: 1 }, bestOn: { whack: on } } }, width: 390 });
+      await page.clock.install({ time: new Date('2026-03-01T12:00:00') });
+      await open(page, t.base, '#/whack');
+      const got = await page.evaluate(async (score) => {
+        const f = await import('/js/minigames/frame.js');
+        const s = await import('/js/store.js');
+        const fr = f.frame({ title: 'Probe', rules: 'r' });
+        document.querySelector('.mg').after(fr.el);
+        fr.hide();
+        s.recordArcade('whack', score, 1);
+        fr.show('Done', 'Text.', [{ label: 'Play again', onClick() {} }]);
+        return { line: fr.el.querySelector('.mg-beat')?.textContent ?? null, said: fr.el.querySelector('.mg-voice').textContent };
+      }, score);
+      t.check(`best of ${on}, scored ${score}: ${want ?? 'no line'}`, got.line === want && (!want || got.said.endsWith(want)), JSON.stringify(got));
+      await page.context().close();
+    }
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
