@@ -658,10 +658,16 @@ const scenarios = {
     await open(page, t.base, '#/');
     const writer = await newTab(t, page.context(), 'css/app.css', errors);
     await page.bringToFront();
-    await page.evaluate(() => { window.__sfxLog = []; });
+    // toasts and sounds are collected in the page, so a loaded machine cannot miss a short-lived toast
+    await page.evaluate(() => {
+      window.__sfxLog = [];
+      window.__toasts = [];
+      new MutationObserver((records) => records.forEach((r) => r.addedNodes.forEach((n) => n.classList?.contains('toast') && window.__toasts.push(n.textContent)))).observe(document.body, { subtree: true, childList: true });
+    });
     const day = today();
     await writeSave(writer, { xp: 400, day, claimedDay: day, stats: { rounds: 100 } });
-    const seen = await toastsFor(page, 3600); // the level-up sound waits 2.6 s behind a win
+    await page.waitForTimeout(3600); // the level-up sound waits 2.6 s behind a win
+    const seen = await page.evaluate(() => window.__toasts);
     t.check('the lobby card shows the level reached in the other tab', /^Level 5/.test((await page.locator('.pg-level').textContent()) || ''), await page.locator('.pg-level').textContent());
     const st = await state(page);
     t.check('this tab writes no unlock of its own', Object.keys(st.achievements || {}).length === 0, JSON.stringify(st.achievements));
