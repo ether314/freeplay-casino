@@ -1342,3 +1342,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-23 features lane, for the feel lane: `js/sound-modes.js` plays no level-up flourish when the level change came from another tab.
 - 2026-12-23 features lane, for the ui lane: `js/main.js` makes "Turn off" in "Your numbers" act on what the button shows, and `js/lobby.js` redraws the Daily tokens card after midnight or a change in another tab.
 
+- 2026-12-23, art lane: ran `python3 tools/assets/board-panels.py --write` (css/scene.css, the ui lane's file): `.rsw-board` of the games lane's new Respin Wheel was not in the flat-panel list, and `art-checks.sh` failed on it.
