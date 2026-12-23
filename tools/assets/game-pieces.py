@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1230,6 +1230,62 @@ def p_car_5():
 
 def p_car_6():
     car("car-6", "#f4823c")
+
+
+# ---------------- Seating Chart: a velvet chair with a gilt frame, seen from the front, one color per couple
+def chair(name, velvet, lit=True):
+    front(name, 2.0, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.1
+
+    def card(loc, wd, ht, strength, tint):  # a light the gilt mirrors and the camera never sees
+        o = G.box((wd, 0.02, ht), G.mat(tint, 1.0, emit=strength), loc, round_=0)
+        o.rotation_euler = (-math.atan2(loc[2], -loc[1]), 0, math.atan2(loc[0], -loc[1]))
+        o.visible_camera = o.visible_shadow = o.visible_diffuse = False
+
+    card((-5.0, -7.0, 3.0), 3.0, 7.0, 1.6, "#ffffff")
+    card((6.0, -7.0, -2.0), 1.2, 6.0, 0.9, "#ffeacb")
+    gilt = G.gold(0.24) if lit else G.mat("#6a6470", 0.4, metal=0.8)
+    pile = G.textured(G.mat(velvet, 0.82, spec=0.2), 46, 0.35, detail=6)
+    face = (90, 0, 0)
+
+    def arch(w, bottom, shoulder, top):  # the outline of a chair back: straight sides under a rounded head
+        head = [(w * math.cos(math.radians(a)), shoulder + (top - shoulder) * math.sin(math.radians(a))) for a in range(0, 181, 15)]
+        return [(-w, bottom), (w, bottom)] + head
+
+    G.prism(arch(0.86, -0.42, 0.88, 1.42), 0.22, gilt, (0, 0.3, 0), face, round_=0.09)
+    G.prism(arch(0.7, -0.34, 0.86, 1.26), 0.3, pile, (0, 0.12, 0), face, round_=0.14)
+    G.sphere(0.09, gilt, (0, 0.2, 1.42))  # the crest
+    for x, z in ((-0.62, -1.02), (0.62, -1.02)):  # the back legs, thinner and in the seat's shade
+        G.box((0.13, 0.13, 0.8), gilt, (x, 0.45, z), round_=0.05)
+    G.box((1.86, 0.8, 0.34), pile, (0, -0.12, -0.52), round_=0.15)  # the cushion
+    G.box((1.9, 0.84, 0.13), gilt, (0, -0.12, -0.74), round_=0.05)  # the seat rail under it
+    for x in (-0.78, 0.78):  # the front legs: a tapered stem on a ball foot
+        G.box((0.18, 0.18, 0.62), gilt, (x, -0.42, -1.09), round_=0.07)
+        G.sphere(0.12, gilt, (x, -0.42, -1.39))
+
+
+def p_chair_1():
+    chair("chair-1", "#f27d95")
+
+
+def p_chair_2():
+    chair("chair-2", "#f6b04a")
+
+
+def p_chair_3():
+    chair("chair-3", "#d8cc3a")
+
+
+def p_chair_4():
+    chair("chair-4", "#3fbf96")
+
+
+def p_chair_5():
+    chair("chair-5", "#5f8ff0")
+
+
+def p_chair_empty():
+    chair("chair-empty", "#3a3444", lit=False)
 
 
 def main():
