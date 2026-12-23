@@ -199,7 +199,12 @@ async function leaveAll(browser, base, id, seed, d) {
   return { verdict: 'OK', note: `seed ${seed} stake ${d.stake} finished ${d.finished ? d.end - START : 'n/a'} ${seen.join(' ')}` };
 }
 
+// Games this check cannot judge. Its model is one right outcome per round; in a hold-and-draw game leaving before the draw keeps the dealt hand, which a
+// player who holds and draws can beat or lose to. Each has its own playtest that leaves the game and checks what is paid.
+const OWN_CHECK = { videopoker: 'tools/playtest/videopoker.cjs', videopokerboost: 'tools/playtest/videopoker.cjs' };
+
 async function check(browser, base, id) {
+  if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
   for (let seed = 1; seed <= SEEDS; seed++) {
     const rounds = [];

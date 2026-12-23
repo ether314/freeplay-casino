@@ -1,3 +1,15 @@
+## Games lane: new game Andar Bahar and Andar Bahar Boost
+
+Andar Bahar and its Boost: bet on the side or on the number of cards to the joker's match. Every bet's return is exact in the simulator.
+
+## Games lane: new game Video Poker and Video Poker Boost
+
+Video Poker (Jacks or Better) and its Boost: deal five, hold, draw. 96.1472% and 102.0110% exact with the best holds, solved over every deal.
+
+## Games lane: new game Respin Wheel and Respin Wheel Boost
+
+Respin Wheel and its Boost: a wheel with two free respins, in Calm and Wild. 96.0000% and 102.0000% exact.
+
 ## Games lane: leaving a game mid-round no longer loses your stake (2026-12-23)
 
 - Leaving a game (back to the lobby, or closing or reloading the tab) while a round is running now pays the round, or gives the stake back if the game is still
