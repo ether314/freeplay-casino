@@ -96,6 +96,10 @@
 .mg-overlay[hidden] {
   display: none;
 }
+.mg-overlay:focus-visible {
+  outline: 3px solid #ffe28a;
+  outline-offset: -6px;
+}
 .mg-overlay h3 {
   margin: 0;
   font-size: 1.6rem;

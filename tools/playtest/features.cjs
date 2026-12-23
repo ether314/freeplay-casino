@@ -2727,7 +2727,23 @@ const scenarios = {
         return [...new Set(found)];
       });
       t.check(`${id}: nothing from the board paints over the start card`, stray.length === 0, JSON.stringify(stray.slice(0, 4)));
+      // Tab from the back link goes to the card's button, not to the controls the card covers
+      await page.locator('.mg-back').focus();
+      await page.keyboard.press('Tab');
+      const next = await page.evaluate(() => ({ inCard: !!document.activeElement.closest('.mg-overlay'), what: document.activeElement.className }));
+      t.check(`${id}: Tab skips the covered board and reaches the card`, next.inCard, next.what);
     }
+    // a board that had focus gives it to the result card, and gets it back on Play again
+    await open(page, t.base, '#/dig');
+    await start(page);
+    const cells = page.locator('.gd-cell');
+    for (let i = 0; i < 25 && !(await page.locator('.mg-overlay:not([hidden]) h3').count()); i++) { await cells.nth(i).focus(); await page.keyboard.press('Enter'); }
+    await finished(page, 5000);
+    t.check('the result card takes focus from the covered board', await page.evaluate(() => document.activeElement.classList.contains('mg-overlay')));
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+    t.check('Tab then Enter on the result plays again, with the board usable', (await page.locator('.mg-overlay').isHidden()) && !(await page.evaluate(() => document.querySelector('.mg-board').inert)));
   },
 
   async phonewidth(t) {

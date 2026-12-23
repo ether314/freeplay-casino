@@ -1,3 +1,7 @@
+## Features lane: keyboard focus stays off a covered board (2026-12-23)
+
+- While a mini-game's start or result card is up, Tab no longer reaches the board hidden under it. When a round ends with focus on the board, focus moves to the card, so Tab goes on to "Play again".
+
 ## Features lane: the "Next" line says it once (2026-12-23)
 
 - The lobby card read "Play your first round. 0 of 1 round." One-step goals now show no fraction; counts such as "₿9.00 of ₿50.00" or "0 of 10 games" stay.
