@@ -114,6 +114,7 @@ for (const id of [
   // the last 28 (2026-12-15): photographed boards, three card hands and four drawn pictures
   'twobag', 'scratch', 'bingo', 'marbles', 'penalty', 'gemswap', 'pachinko', 'pickbox', 'rising', 'plus3', 'luckyseven', 'rps', 'edgewalk', 'subsetsum', 'dialspread', 'gapfill', 'walk',
   'echo', 'strike', 'lockpick', 'dig', 'bitflip', 'tileflip',
+  'fantan', 'andarbahar', 'shutbox', 'yacht', // 2026-12-23: the four table games whose tiles were still flat drawings
 ]) TABLE_COVERS[id] = `assets/tables/cover-${id}.webp`;
 
 // 2026-12-22, tools/assets/game-covers.py: the games that showed a flat icon, each one's idea built as real objects and photographed in Blender

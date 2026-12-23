@@ -1,0 +1,20 @@
+/* Hat Check (art lane, 2026-12-23): each tile is a velvet cubby holding a felt top hat (assets/pieces/hat-0.webp to hat-6.webp, one color per
+   letter, hat-empty.webp before the deal; tools/assets/game-pieces.py). The guest's letter sits above it and the hat's letter on an ivory check
+   ticket below. js/card-skin.js loads this sheet when the row appears; the game's markup is unchanged. */
+html body .hch-row .hch-guest { border: 1px solid rgba(255, 255, 255, 0.2); padding: 4px 0 5px; background: url('../assets/pieces/hat-empty.webp') center 44% / auto 43% no-repeat, linear-gradient(#35284a, #171020 82%); }
+html body .hch-row .hch-guest.h0 { background-image: url('../assets/pieces/hat-0.webp'), linear-gradient(#35284a, #171020 82%); }
+html body .hch-row .hch-guest.h1 { background-image: url('../assets/pieces/hat-1.webp'), linear-gradient(#35284a, #171020 82%); }
+html body .hch-row .hch-guest.h2 { background-image: url('../assets/pieces/hat-2.webp'), linear-gradient(#35284a, #171020 82%); }
+html body .hch-row .hch-guest.h3 { background-image: url('../assets/pieces/hat-3.webp'), linear-gradient(#35284a, #171020 82%); }
+html body .hch-row .hch-guest.h4 { background-image: url('../assets/pieces/hat-4.webp'), linear-gradient(#35284a, #171020 82%); }
+html body .hch-row .hch-guest.h5 { background-image: url('../assets/pieces/hat-5.webp'), linear-gradient(#35284a, #171020 82%); }
+html body .hch-row .hch-guest.h6 { background-image: url('../assets/pieces/hat-6.webp'), linear-gradient(#35284a, #171020 82%); }
+html body .hch-row .hch-guest::after { content: none; }  /* the hat is a render: no flat gloss over the tile (css/glossskin.css) */
+html body .hch-row .hch-guest small { color: rgba(255, 255, 255, 0.9); }
+html body .hch-row .hch-guest b { align-self: stretch; margin: 0 5px; border-radius: 4px; font-size: 17px; line-height: 20px; min-height: 20px; text-align: center; color: #1b1230; background: linear-gradient(#fffdf4, #f0e1bd); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); }
+html body .hch-row .hch-guest.empty b { visibility: hidden; }
+@media (orientation: landscape) and (max-height: 520px) {
+  html body .hch-row .hch-guest { padding: 2px 0; }
+  html body .hch-row .hch-guest b { font-size: 13px; line-height: 15px; min-height: 15px; }
+  html body .hch-row .hch-guest small { font-size: 11px; }
+}

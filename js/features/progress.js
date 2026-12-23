@@ -451,6 +451,7 @@ export function rewardStrip() {
     bar.setAttribute('aria-label', `XP toward level ${lb.level + 1}`);
     bar.setAttribute('aria-valuemax', lb.need);
     bar.setAttribute('aria-valuenow', lb.now);
+    bar.setAttribute('aria-valuetext', `${lb.need - lb.now} XP to level ${lb.level + 1}`); // a bare percentage says little
     for (const r of rewards) r.el.hidden = !r.ready();
     const ready = readyWeekly(st.week);
     weekly.hidden = !ready;

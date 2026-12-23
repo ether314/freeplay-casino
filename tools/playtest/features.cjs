@@ -2414,10 +2414,12 @@ const scenarios = {
     const page = await t.page();
     await open(page, t.base, '#/strike');
     await page.evaluate(() => { window.__sfxLog = []; });
+    const began = await page.evaluate(() => performance.now());
     await start(page);
     await page.waitForTimeout(2100);
-    const ticks = await page.evaluate(() => window.__sfxLog.filter((e) => e.name === 'tick').length);
-    t.check('the middle is ticked, once a pass', ticks >= 2 && ticks <= 4, String(ticks));
+    // the first swing takes 1.6 s there and back, so it passes the middle once every 0.8 s, however long the wait ran
+    const seen = await page.evaluate((began) => ({ ticks: window.__sfxLog.filter((e) => e.name === 'tick').length, ms: performance.now() - began }), began);
+    t.check('the middle is ticked, once a pass', seen.ticks >= 2 && seen.ticks <= Math.floor(seen.ms / 800) + 1, JSON.stringify(seen));
   },
 
   async bombbuzz(t) {
@@ -2452,6 +2454,119 @@ const scenarios = {
     await hold('KeyD');
     await page.keyboard.up('Control');
     t.check('Ctrl+D is left to the browser', Math.abs((await x()) - c) <= 2, JSON.stringify([c, await x()]));
+  },
+
+  async resultvoice(t) {
+    // A screen reader is told the result, and a lost life; nothing is said on the start card or once a round starts.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.5; }); // every drop is a gem, in the middle
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page, t.base, '#/catch');
+    const voice = () => page.locator('.mg-voice').textContent();
+    t.check('the start card says nothing of its own', (await voice()) === '');
+    await start(page);
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForFunction(() => /Lost a life/.test(document.querySelector('.mg-voice').textContent), null, { timeout: 15000 });
+    t.check('a lost life is said, with the lives left', (await voice()) === 'Lost a life. 2 lives left.', await voice());
+    await finished(page, 30000);
+    await page.keyboard.up('ArrowLeft');
+    const said = await voice();
+    t.check('the result is said: the heading and the words', /^(First score|Out of lives|New best, \+\d+)\. You caught \d+ points and earned \d+ XP\./.test(said), said);
+    await page.locator('.mg-overlay button', { hasText: 'Play again' }).click();
+    t.check('a new round starts with silence', (await voice()) === '');
+  },
+
+  async nextpick(t) {
+    // Once today's pick bonus is claimed, the Arcade page says when the next pick comes.
+    const page = await t.page({ seed: { pickDay: today() } });
+    await open(page, t.base, '#/arcade');
+    const line = await page.locator('p.arcade-pick').textContent();
+    t.check('a claimed pick names midnight', /Bonus claimed today\. A new pick comes at midnight\./.test(line), line);
+  },
+
+  async pairsvoice(t) {
+    // A turned card is named, a miss and a match are said, and a card turned back is hidden again.
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await start(page);
+    const faces = await page.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src').split('/').pop().replace('.svg', '')));
+    const name = (i) => faces[i][0].toUpperCase() + faces[i].slice(1);
+    const other = faces.findIndex((f) => f !== faces[0]);
+    const twin = faces.findIndex((f, i) => i && f === faces[0]);
+    const card = (i) => page.locator('.gp-card').nth(i);
+    await card(0).click();
+    t.check('a turned card is named', (await card(0).getAttribute('aria-label')) === name(0), await card(0).getAttribute('aria-label'));
+    await card(other).click();
+    await page.waitForTimeout(950);
+    const miss = await page.locator('.mg-voice').textContent();
+    t.check('a miss is said and both are hidden again', miss === `No match: ${name(0)} and ${name(other)}.` && (await card(0).getAttribute('aria-label')) === 'Hidden card', miss);
+    await card(0).click();
+    await card(twin).click();
+    await page.waitForTimeout(600);
+    const hit = await page.locator('.mg-voice').textContent();
+    t.check('a match is said and the cards say so', hit === `${name(0)}: a pair.` && (await card(twin).getAttribute('aria-label')) === `${name(0)}, matched`, hit);
+  },
+
+  async whackvoice(t) {
+    // A bomb and the last ten seconds are said. With the dice pinned high every pop is a bomb.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.9; });
+    await open(page, t.base, '#/whack');
+    await start(page);
+    await page.waitForFunction(() => document.querySelector('.wg-hole .wg-bomb'), null, { timeout: 8000 });
+    await page.evaluate(() => [...document.querySelectorAll('.wg-hole')].find((h) => h.querySelector('.wg-bomb')).dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 })));
+    const bomb = await page.locator('.mg-voice').textContent();
+    t.check('a bomb is said with the score', bomb === 'Bomb. Score 0.', bomb);
+    await page.waitForFunction(() => document.querySelector('.mg-voice').textContent === 'Ten seconds left.', null, { timeout: 30000 }).catch(() => {});
+    const left = parseFloat(await page.locator('.mg-time').textContent());
+    t.check('the last ten seconds are said', (await page.locator('.mg-voice').textContent()) === 'Ten seconds left.' && left <= 10.1 && left > 7, String(left));
+  },
+
+  async playvoice(t) {
+    // Gem Echo says the sequence in words; Quick Draw says when to wait and when to tap.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.3; }); // gem 2 every round
+    await open(page, t.base, '#/echo');
+    await start(page);
+    const voice = () => page.locator('.mg-voice').textContent();
+    t.check('the first gem is named', (await voice()) === 'Round 1: emerald.', await voice());
+    await page.waitForFunction(() => /your turn/.test(document.querySelector('.ge-status').textContent), null, { timeout: 8000 });
+    await page.locator('.ge-pad').nth(1).click();
+    await page.waitForFunction(() => /^Round 2:/.test(document.querySelector('.mg-voice').textContent), null, { timeout: 8000 });
+    t.check('the next round names both', (await voice()) === 'Round 2: emerald, emerald.', await voice());
+    await open(page, t.base, '#/reaction');
+    await page.evaluate(() => {
+      window.__said = [];
+      const v = document.querySelector('.mg-voice');
+      new MutationObserver(() => window.__said.push(v.textContent)).observe(v, { childList: true, characterData: true, subtree: true });
+    });
+    await start(page);
+    await page.waitForSelector('.qd-pad.go', { timeout: 10000 });
+    await page.waitForTimeout(150);
+    const said = await page.evaluate(() => window.__said.filter(Boolean));
+    t.check('it says wait, then the word to tap', /^Round 1 of 5\. Wait for green/.test(said[0] || '') && said.at(-1) === (await page.locator('.qd-label').textContent()), JSON.stringify(said));
+  },
+
+  async digvoice(t) {
+    // A found gem is said and named, and at the end so is each gem that was missed. The gems are the first three cells.
+    const page = await t.page();
+    await page.addInitScript(() => { let i = 0; Math.random = () => (i++ % 3) / 25 + 0.001; });
+    await open(page, t.base, '#/dig');
+    await start(page);
+    const cell = (i) => page.locator('.gd-cell').nth(i);
+    await cell(0).click();
+    t.check('a found gem is said', /^A gem\. 11 digs left\./.test(await page.locator('.gd-status').textContent()), await page.locator('.gd-status').textContent());
+    t.check('its cell says so', / a gem$/.test(await cell(0).getAttribute('aria-label')), await cell(0).getAttribute('aria-label'));
+    for (let i = 3; i < 14; i++) await cell(i).click();
+    await finished(page, 6000);
+    t.check('a missed gem is named at the end', / a gem was here$/.test(await cell(1).getAttribute('aria-label')), await cell(1).getAttribute('aria-label'));
+  },
+
+  async levelwords(t) {
+    const page = await t.page({ seed: { xp: 130 } });
+    await open(page, t.base, '#/');
+    const words = await page.locator('.pg-strip-bar').getAttribute('aria-valuetext');
+    t.check('the lobby bar says the XP to the next level', words === '95 XP to level 4', words);
   },
 
   async echolead(t) {

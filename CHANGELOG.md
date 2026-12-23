@@ -1,3 +1,74 @@
+## Art lane: dice on the Sic Bo and Chuck-a-luck buttons (2026-12-23)
+
+- Each 1 to 6 bet button shows its die face beside the number.
+
+## Art lane: brass mailboxes at Mailbox Mix (2026-12-23)
+
+- Mailbox Mix's six boxes are brass post-office doors, each with a colored envelope.
+
+## Art lane: a real ball and marker chips at Bingo (2026-12-23)
+
+- The called number shows on a lacquered ball, and dabbed squares carry glossy marker chips.
+
+## Art lane: a real Fan-Tan table, and four photographed lobby tiles (2026-12-23)
+
+- Fan-Tan's heap is porcelain buttons, covered by a brass cup, with the croupier's bamboo wand on the cloth.
+- The Fan-Tan, Andar Bahar, Shut the Box and Yacht lobby tiles show the real tables; they were flat drawings.
+
+## Art lane: the dolly on the winning roulette number (2026-12-23)
+
+- After a spin, a glass marker with a brass foot stands on the winning number, as a croupier sets it, until the next spin.
+
+## Features lane: Gem Dig by ear (2026-12-23)
+
+- With a screen reader, Gem Dig says when you find a gem and where the missed ones were.
+- The lobby's XP bar reads as the XP to your next level.
+
+## Art lane: top hats at Hat Check (2026-12-23)
+
+- Hat Check's tiles hold felt top hats, one color per letter, over an ivory check ticket.
+
+## Features lane: playable by ear (2026-12-23)
+
+- With a screen reader, Gem Pairs names each card you turn and says whether it matched.
+- Gem Echo says each sequence in words, and Quick Draw says when to tap.
+- Whack-a-Gem announces a bomb and the last ten seconds.
+
+## Art lane: lift doors at Elevator Stops (2026-12-23)
+
+- Elevator Stops' eight floors are brass lift doors. Where the lift stops, the doors open on a lit car.
+
+## Art lane: lacquered disks at Tower Moves (2026-12-23)
+
+- Tower Moves' four disks are turned, lacquered wood.
+
+## Art lane: matchsticks at Nim Heaps (2026-12-23)
+
+- Nim Heaps' sticks are matches with a head color for each heap. The winning move's matches catch fire, and a lost hand's are burnt out.
+
+## Features lane: results read aloud (2026-12-23)
+
+- With a screen reader, every mini-game round now announces its result, and Gem Catch each life you lose.
+- Once today's pick is claimed, the Arcade page says a new one comes at midnight.
+
+## Art lane: medallions on Map Colors and Link Up (2026-12-23)
+
+- Map Colors' regions and Link Up's points are the same enamel medallions as Round Robin's players, in each game's colors.
+
+## Art lane: ceramic blocks at Code Breaker (2026-12-23)
+
+- Code Breaker's colors are glazed ceramic blocks, and its black and white marks are domed pegs with metal rims.
+
+## Art lane: pearl beads at Bead String (2026-12-23)
+
+- Bead String's beads are glazed pink and aqua pearls on a gold cord.
+- The empty necklace now shows before your first deal.
+
+## Art lane: medallions at Round Robin (2026-12-23)
+
+- Round Robin's five players are enamel medallions with beaded gilt rims; a leader turns gold.
+- Player A's win count now shows: it was drawn above the top of the picture.
+
 ## Games lane: dialogs keep the keys (2026-12-23)
 
 - Shut the Box (and its Boost) and Pack Rip no longer move the keyboard to the table while the reality check or another dialog is open. Before, Enter could play on behind it.
