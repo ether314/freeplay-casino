@@ -505,10 +505,15 @@ const scenarios = {
       return p;
     };
     const shut = async (p) => { await p.goto('about:blank'); await p.close(); }; // leaving fires pagehide, as closing the tab does
-    const roll = async (p) => {
+    // Roll one round and wait for it to be counted; `refused` clicks Roll where the tables are closed and waits for the screen.
+    const roll = async (p, refused = false) => {
+      await p.bringToFront(); // a tab behind another gets few animation frames
+      const before = (await state(p))?.stats.rounds || 0;
       await p.locator('.chip.c500').first().click({ timeout: 3000 }).catch(() => {});
       await p.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 3000 }).catch(() => {});
-      await p.waitForTimeout(1500);
+      if (refused) return p.waitForSelector('.modal.lock', { timeout: 5000 }).catch(() => {});
+      await p.waitForFunction(([k, n]) => (JSON.parse(localStorage.getItem(k) || 'null')?.stats.rounds || 0) > n, [KEY, before], { polling: 100, timeout: 15000 }).catch(() => {});
+      await p.waitForTimeout(300); // the Roll button is ready again
     };
     const use = (p, fn) => p.evaluate(`import('/js/store.js').then((m) => { ${fn} })`);
     const load = async () => (await t.page()).context(); // a context of its own, so one case cannot leak into the next
@@ -538,7 +543,7 @@ const scenarios = {
     await use(a, 'm.openChest(); m.startBreak("day");');
     const taken = await state(a);
     await shut(a);
-    await roll(b);
+    await roll(b, true);
     t.check('the old tab shows the break screen instead of rolling', (await b.locator('.modal.lock').count()) === 1 && /on a break/.test((await b.locator('.modal.lock').textContent()) || ''));
     await shut(b);
     after = await state(await tab(ctx, '#/'));
