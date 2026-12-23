@@ -1,0 +1,7 @@
+/* Pick a Box (art lane, 2026-12-23): rendered gift boxes in place of the drawn gift and the bare prize tiles (assets/pieces/gift-*.webp, from
+   tools/assets/game-pieces.py). The game marks an opened prize .pb-hit or .pb-miss; the box follows that, and the prize sits on a label at its foot.
+   `html body` puts these above css/scratch.css whichever sheet loads first. */
+html body .pb-box:not([data-open='1']) { background: #3a2390 url('../assets/pieces/gift-closed.webp') center / 100% 100% no-repeat; }
+html body .pb-box[data-open='1']:has(.pb-hit) { background: url('../assets/pieces/gift-win.webp') center / 100% 100% no-repeat, radial-gradient(circle at 50% 55%, #c9962c 0%, #6a3fb0 48%, #3a2390 100%); }
+html body .pb-box[data-open='1']:has(.pb-miss) { background: url('../assets/pieces/gift-empty.webp') center / 100% 100% no-repeat, #251757; }
+html body .pb-box[data-open='1'] .sc-symbol { position: absolute; left: 50%; bottom: 5px; width: auto; height: auto; transform: translateX(-50%); padding: 1px 9px; border-radius: 999px; background: #fffaeb; white-space: nowrap; line-height: 1.35; font-size: clamp(13px, 3.9vw, 17px); }

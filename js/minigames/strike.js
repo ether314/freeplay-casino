@@ -4,7 +4,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel, newBestHeading } from './frame.js';
+import { frame, bestLabel, newBestHeading, onPress } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'strike';
@@ -27,7 +27,7 @@ export function mount(root, ctx) {
   fr.time.textContent = `1 of ${SWINGS}`;
 
   const marker = h('div', { class: 'hs-marker', 'aria-hidden': 'true' });
-  const gauge = h('button', { class: 'hs-gauge', 'aria-label': 'Stop the marker', 'data-live': '0', onclick: stop }, h('span', { class: 'hs-sweet', 'aria-hidden': 'true' }), marker);
+  const gauge = h('button', { class: 'hs-gauge', 'aria-label': 'Stop the marker', 'data-live': '0', ...onPress(stop) }, h('span', { class: 'hs-sweet', 'aria-hidden': 'true' }), marker);
   const status = h('p', { class: 'hs-status', 'aria-live': 'polite', text: '' });
   fr.board.append(status, h('div', { class: 'hs-wrap' }, gauge));
 
@@ -38,12 +38,7 @@ export function mount(root, ctx) {
   let period = 1600;
   let pos = 50;
   let raf = 0;
-  let timers = [];
-  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-  const clearTimers = () => {
-    timers.forEach(clearTimeout);
-    timers = [];
-  };
+  let heldAt = 0; // when a pause stopped the marker, so it carries on from the same place
 
   // The marker moves on a sine wave. Each swing is a little quicker than the one before.
   // The position is a function of the clock, so a stop records the right place even if animation frames arrive late.
@@ -58,8 +53,11 @@ export function mount(root, ctx) {
   function next() {
     swing += 1;
     period = Math.max(900, 1600 - (swing - 1) * 120);
-    t0 = performance.now();
-    pos = 50;
+    // Each swing starts somewhere else on its way up or down, so a stop cannot be timed without looking.
+    const now = performance.now();
+    t0 = now - Math.random() * period;
+    pos = position(now);
+    marker.style.bottom = `${pos}%`;
     live = true;
     gauge.dataset.live = '1';
     status.textContent = `Swing ${swing} of ${SWINGS}: tap to stop the marker.`;
@@ -68,7 +66,7 @@ export function mount(root, ctx) {
   }
 
   function stop() {
-    if (!live) return;
+    if (!live || fr.clock.paused) return;
     live = false;
     cancelAnimationFrame(raf);
     pos = position(performance.now());
@@ -81,8 +79,18 @@ export function mount(root, ctx) {
     marker.style.bottom = `${at}%`;
     fr.score.textContent = `${total} of ${PERFECT}`;
     status.textContent = `Stopped at ${at}: ${points} points.`;
-    later(() => (swing === SWINGS ? finish() : next()), 900);
+    fr.later(() => (swing === SWINGS ? finish() : next()), 900);
   }
+
+  fr.clock.onPause(() => {
+    heldAt = performance.now();
+    cancelAnimationFrame(raf);
+  });
+  fr.clock.onResume(() => {
+    if (!live) return;
+    t0 += performance.now() - heldAt;
+    raf = requestAnimationFrame(tick);
+  });
 
   function finish() {
     const xp = 10 + Math.min(40, Math.floor(total / 10));
@@ -100,7 +108,7 @@ export function mount(root, ctx) {
 
   function start() {
     if (!ctx.ensurePlayable()) return;
-    clearTimers();
+    fr.clock.clear();
     cancelAnimationFrame(raf);
     swing = 0;
     total = 0;
@@ -116,7 +124,7 @@ export function mount(root, ctx) {
     unmount() {
       live = false;
       cancelAnimationFrame(raf);
-      clearTimers();
+      fr.dispose();
     },
   };
 }

@@ -3,15 +3,16 @@
 #
 #   python3 tools/playtest/cover-fresh.py [--keep DIR] [--plant ID] [--compare-only]
 #
-# The table and card games' lobby cards are photographs of the game, or hands drawn with the game's own card art. When that art changes, the
-# card does not change by itself: the roulette card kept the old wheel after the wheel was rebuilt. This takes every such picture again into a
-# temporary folder (table-covers, card-covers, card-hands, blackjack-cover) and compares it with the committed one. A picture is STALE when it
+# The table, card and puzzle games' lobby cards are photographs of the game, or hands drawn with the game's own card art. When that art changes, the
+# card does not change by itself: the roulette card kept the old wheel after the wheel was rebuilt, and the puzzle cards kept flat tiles after
+# the boards got glossy ones. This takes every such picture again into a
+# temporary folder (table-covers, card-covers, puzzle-covers, card-hands, blackjack-cover) and compares it with the committed one. A picture is STALE when it
 # reads under 35.5 dB against the fresh one, or when more than 0.3% of its pixels differ by over 40 levels in a channel. Exit 1 on any.
 # The boards in MOVING are photographed mid-animation, so two photos of the same art differ (up to 22 dB and 6%, measured 2026-12-22): they are
-# listed as "moved" for a look by eye, and fail only past 12% of pixels (a redesign: the old roulette wheel read 25%). A small change to a
+# listed as "moved" for a look by eye (the idle roulette rotor, High Striker's needle and Blackjack's last dealt card among them), and fail only past 12% of pixels (a redesign: the old roulette wheel read 25%). A small change to a
 # moving board's art can therefore slip through.
 # --plant ID paints a patch over ID's fresh picture first, to see that the comparison notices; --keep DIR leaves the fresh pictures there, and
-# --compare-only compares what is already in it without taking the pictures again. About four minutes. Needs Playwright, Pillow, numpy and cwebp.
+# --compare-only compares what is already in it without taking the pictures again. About eight minutes. Needs Playwright, Pillow, numpy and cwebp.
 import glob
 import math
 import os
@@ -25,7 +26,7 @@ from PIL import Image, ImageDraw
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 A = os.path.join(ROOT, 'tools', 'assets')
 FLOOR_DB, MOST_CHANGED, MOVING_MOST = 35.5, 0.003, 0.12
-MOVING = {'plinko', 'crash', 'mines', 'keno', 'pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'}
+MOVING = {'plinko', 'crash', 'mines', 'keno', 'pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust', 'roulette', 'strike', 'blackjack', 'switchgrid'}
 
 
 def opt(name):
@@ -44,6 +45,12 @@ def main():
     os.makedirs(out, exist_ok=True)
     if '--compare-only' not in sys.argv:
         py = [sys.executable, '-I']
+        # the puzzle photos first: the steps after it make a few of the same ids another way, and must have the last word on them
+        run('node', os.path.join(A, 'puzzle-covers.cjs'), os.path.join(work, 'puzzle'))
+        run(*py, os.path.join(A, 'puzzle-covers.py'), '--src', os.path.join(work, 'puzzle'), '--out', out)
+        for p in glob.glob(os.path.join(out, 'cover-*.webp')):  # it also composes ids whose lobby card is a dice picture elsewhere
+            if not os.path.exists(os.path.join(ROOT, 'assets', 'tables', os.path.basename(p))):
+                os.remove(p)
         run('node', os.path.join(A, 'table-covers.cjs'), os.path.join(work, 'table'))
         run(*py, os.path.join(A, 'table-covers.py'), os.path.join(work, 'table'), '--out', out)
         run('node', os.path.join(A, 'card-covers.cjs'), os.path.join(work, 'card'))

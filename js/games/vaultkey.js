@@ -52,8 +52,8 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
   const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => deal());
 
-  const cards = Array.from({ length: CARDS }, (_, i) => h('button', { class: 'vk-card', style: CARD_HIDDEN, 'aria-label': `Card ${i + 1}`, onclick: () => pickCard(i) }, '?'));
-  const doors = Array.from({ length: DOORS }, (_, j) => h('button', { class: 'vk-door', style: DOOR_OFF, 'aria-label': `Door ${j + 1}`, onclick: () => pickDoor(j) }, '?'));
+  const cards = Array.from({ length: CARDS }, (_, i) => h('button', { class: 'vk-card', 'data-face': 'hidden', style: CARD_HIDDEN, 'aria-label': `Card ${i + 1}`, onclick: () => pickCard(i) }, '?'));
+  const doors = Array.from({ length: DOORS }, (_, j) => h('button', { class: 'vk-door', 'data-face': 'off', style: DOOR_OFF, 'aria-label': `Door ${j + 1}`, onclick: () => pickDoor(j) }, '?'));
   const message = h('div', { class: 'dice-message', text: 'Set your stake, then deal. One of four cards hides the key to the vault.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });
@@ -91,8 +91,8 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
     pick = -1;
     phase = 'cards';
     owe(stake); // nothing is turned yet: leaving gives the stake back
-    cards.forEach((c) => { c.textContent = '?'; c.setAttribute('style', CARD_HIDDEN); });
-    doors.forEach((d) => { d.textContent = '?'; d.setAttribute('style', DOOR_OFF); });
+    cards.forEach((c) => { c.textContent = '?'; c.setAttribute('style', CARD_HIDDEN); c.dataset.face = 'hidden'; });
+    doors.forEach((d) => { d.textContent = '?'; d.setAttribute('style', DOOR_OFF); d.dataset.face = 'off'; });
     message.className = 'dice-message';
     message.textContent = 'Pick a card. One of the four hides the key.';
     paint();
@@ -131,6 +131,7 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
     owe(returnFor(stake, outcomeMultiple(keyAt, i, layout, 0)));
     cards[i].textContent = found ? 'KEY' : 'LOCK';
     cards[i].setAttribute('style', found ? CARD_KEY : CARD_LOCK);
+    cards[i].dataset.face = found ? 'key' : 'lock'; // css/vaultskin.css draws the card and the vault by this
     sfx('flip');
     if (!reducedMotion()) await sleep(250);
     if (dead) return;
@@ -138,12 +139,13 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
       // Show where the key was, then settle the loss.
       cards[keyAt].textContent = 'KEY';
       cards[keyAt].setAttribute('style', CARD_KEY + 'opacity:.6;');
+      cards[keyAt].dataset.face = 'key';
       settle(0, 'A lock.');
       return;
     }
     phase = 'doors';
     busy = false;
-    doors.forEach((d) => d.setAttribute('style', DOOR_ON));
+    doors.forEach((d) => { d.setAttribute('style', DOOR_ON); d.dataset.face = 'on'; });
     message.className = 'dice-message win';
     message.textContent = 'The key! Pick a vault door.';
     paint();
@@ -158,6 +160,7 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
     layout.forEach((m, k) => {
       doors[k].textContent = `${m}×`;
       doors[k].setAttribute('style', DOOR_SHOWN + (k === j ? 'box-shadow:inset 0 0 0 3px #e0b020;' : 'opacity:.6;'));
+      doors[k].dataset.face = k === j ? 'open' : 'shown';
     });
     if (!reducedMotion()) await sleep(250);
     if (dead) return;

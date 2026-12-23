@@ -15,6 +15,12 @@ import { isQuietWin, quietLine } from './playmode.js';
 import { ROW_CHOICES, RISKS, multsFor, bucketFor, pathOf, multText } from './plinko-math.js';
 import { owedRound } from './owed.js';
 
+// the rendered peg and ball (art lane, from tools/assets/game-pieces.py); the board draws plain dots until they load
+const piece = (name) => Object.assign(new Image(), { src: `assets/pieces/${name}.webp` });
+const PEG = piece('plk-peg');
+const BALL = piece('plk-ball');
+const ready = (img) => img.complete && img.naturalWidth > 0;
+
 const MAX_BALLS = 30; // in flight at once
 const HOP_MS = 185; // one row at 16 rows; fewer rows put the pegs farther apart, and a hop takes longer by the square root of that
 const HALO_MS = 340;
@@ -54,6 +60,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
   // ---- the board
   const canvas = h('canvas', { class: 'plk-canvas', 'aria-hidden': 'true' });
   const g2 = canvas.getContext('2d');
+  [PEG, BALL].forEach((img) => { if (!ready(img)) img.addEventListener('load', () => draw(performance.now()), { once: true }); }); // a still board repaints with them
   const bucketRow = h('div', { class: 'plk-buckets', role: 'img' });
   const lastStack = h('div', { class: 'plk-last', 'aria-hidden': 'true' });
   const boardBox = h('div', { class: 'plk-pegs' }, canvas);
@@ -188,27 +195,33 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
       g2.arc(halos[i].x, halos[i].y, pr * (1.7 + 1.5 * a), 0, Math.PI * 2);
       g2.fill();
     }
-    g2.fillStyle = '#fff';
-    g2.beginPath();
-    for (let r = 0; r < rows; r++) {
-      for (let j = 0; j < r + 3; j++) {
-        const x = pegX(r, j);
-        const y = pegY(r);
-        g2.moveTo(x + pr, y);
-        g2.arc(x, y, pr, 0, Math.PI * 2);
-      }
-    }
-    g2.fill();
+    // every peg's shadow in one path, then the rendered studs over them (a plain white dot until the picture has arrived)
+    const pegs = [];
+    for (let r = 0; r < rows; r++) for (let j = 0; j < r + 3; j++) pegs.push([pegX(r, j), pegY(r)]);
+    const dots = (dx, dy, rad, fill) => {
+      g2.fillStyle = fill;
+      g2.beginPath();
+      for (const [x, y] of pegs) { g2.moveTo(x + dx + rad, y + dy); g2.arc(x + dx, y + dy, rad, 0, Math.PI * 2); }
+      g2.fill();
+    };
+    dots(pr * 0.55, pr * 0.9, pr * 1.15, 'rgba(0, 0, 0, 0.45)');
+    const stud = pr * 1.25;
+    if (ready(PEG)) for (const [x, y] of pegs) g2.drawImage(PEG, x - stud, y - stud, stud * 2, stud * 2);
+    else dots(0, 0, pr, '#fff');
     for (const b of balls) {
       const [x, y] = place(b, now);
-      g2.fillStyle = '#ff0a37';
+      g2.fillStyle = 'rgba(0, 0, 0, 0.4)';
       g2.beginPath();
-      g2.arc(x, y, br, 0, Math.PI * 2);
+      g2.arc(x + br * 0.35, y + br * 0.55, br, 0, Math.PI * 2);
       g2.fill();
-      g2.fillStyle = 'rgba(255, 255, 255, 0.28)';
-      g2.beginPath();
-      g2.arc(x - br * 0.3, y - br * 0.34, br * 0.34, 0, Math.PI * 2);
-      g2.fill();
+      const ball = br * 1.08;
+      if (ready(BALL)) g2.drawImage(BALL, x - ball, y - ball, ball * 2, ball * 2);
+      else {
+        g2.fillStyle = '#ff0a37';
+        g2.beginPath();
+        g2.arc(x, y, br, 0, Math.PI * 2);
+        g2.fill();
+      }
     }
   }
 

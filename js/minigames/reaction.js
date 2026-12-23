@@ -1,14 +1,16 @@
 // Quick Draw: five rounds. The stage waits, then turns green. Tap as soon as it does.
-// Tapping early restarts that round. Score = 600 minus your average reaction in milliseconds (never below 0).
+// Tapping early restarts that round, and so does a tap within 100 ms of the green, which no one can react to.
+// Score = 600 minus your average reaction in milliseconds (never below 0).
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, newBestHeading } from './frame.js';
+import { frame, newBestHeading, onPress } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'reaction';
 const ROUNDS = 5;
 const CEIL = 600;
+const FLOOR_MS = 100; // faster than this is a guess, not a reaction
 
 export const scoreFor = (avgMs) => Math.max(0, Math.round(CEIL - avgMs));
 
@@ -25,16 +27,19 @@ export function mount(root, ctx) {
   fr.best.textContent = bestText(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = `1 of ${ROUNDS}`;
 
-  const pad = h('button', { class: 'qd-pad', 'aria-label': 'Reaction pad', onpointerdown: onTap, onclick: (e) => { if (e.detail === 0) onTap(e); } });
+  const pad = h('button', { class: 'qd-pad', 'aria-label': 'Reaction pad', ...onPress(onTap) });
   const label = h('span', { class: 'qd-label', text: '' });
   pad.append(label);
   fr.board.append(pad);
 
   let times = [];
-  let phase = 'idle'; // idle | wait | go | done
+  let phase = 'idle'; // idle | wait | go | held | done
   let goAt = 0;
-  let timers = [];
-  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  let pending = 0; // the one timer a round waits on
+  const later = (fn, ms) => {
+    fr.clock.cancel(pending);
+    pending = fr.later(fn, ms);
+  };
 
   function setPad(state, text) {
     pad.className = 'qd-pad ' + state;
@@ -46,7 +51,7 @@ export function mount(root, ctx) {
     // The round is named on the pad: round 1 is the first one played, counted from the rounds already timed.
     setPad('wait', `Round ${times.length + 1} of ${ROUNDS}. Wait for green…`);
     fr.time.textContent = `${times.length + 1} of ${ROUNDS}`;
-    fr.score.textContent = String(scoreFor(avg()));
+    fr.score.textContent = times.length ? String(scoreFor(avg())) : '0';
     later(
       () => {
         if (phase !== 'wait') return;
@@ -60,22 +65,21 @@ export function mount(root, ctx) {
 
   const avg = () => (times.length ? times.reduce((a, b) => a + b, 0) / times.length : 0);
 
-  function onTap(e) {
-    if (e && e.button) return;
-    if (phase === 'wait') {
-      // Too early: restart this round.
-      timers.forEach(clearTimeout);
-      timers = [];
-      cue.lose();
+  // Too early: restart this round. The buzz is the feel layer's (js/fx.js watches the pad turn `early`).
+  function early() {
+    phase = 'wait';
     setPad('early', 'Too early. Wait for green…');
-      later(startRound, 700);
-      return;
-    }
+    later(startRound, 700);
+  }
+
+  function onTap() {
+    if (fr.clock.paused) return;
+    if (phase === 'wait') return early();
     if (phase !== 'go') return;
     const ms = performance.now() - goAt;
+    if (ms < FLOOR_MS) return early();
     times.push(ms);
     store.addLifetime('taps', 1); // lifetime timed taps over all rounds
-    cue.hit();
     setPad('hit', `${Math.round(ms)} ms`);
     fr.score.textContent = String(scoreFor(avg()));
     phase = 'idle';
@@ -86,10 +90,20 @@ export function mount(root, ctx) {
     }
   }
 
+  // A wait or a green that the player could not see does not count: that round starts again.
+  fr.clock.onPause(() => {
+    if (phase !== 'wait' && phase !== 'go') return;
+    fr.clock.cancel(pending);
+    phase = 'held';
+    setPad('wait', 'Paused');
+  });
+  fr.clock.onResume(() => {
+    if (phase === 'held') startRound();
+  });
+
   function start() {
     if (!ctx.ensurePlayable()) return;
-    timers.forEach(clearTimeout);
-    timers = [];
+    fr.clock.clear();
     times = [];
     fr.hide();
     fr.score.textContent = '0';
@@ -106,8 +120,9 @@ export function mount(root, ctx) {
     if (r.newBest && score > 0) cue.best();
     fr.best.textContent = bestText(r.best);
     setPad('idle', 'Done');
-    const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'Quick Draw';
-    fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.`, [
+    const heading = !score ? `Under ${CEIL} ms scores` : r.newBest ? newBestHeading(r, score) : 'Quick Draw';
+    const tip = score ? '' : ' Tap as soon as the pad turns green.';
+    fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.${tip}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);
@@ -120,7 +135,7 @@ export function mount(root, ctx) {
   return {
     unmount() {
       phase = 'done';
-      timers.forEach(clearTimeout);
+      fr.dispose();
     },
   };
 }

@@ -36,7 +36,7 @@ let diceStarted = false;
 const COIN_SEL = '.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin';
 let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
 // the puzzle boards drawn in SVG, whose pieces get a rendered gloss (js/gloss-skin.js); their HTML tiles are in css/glossskin.css
-const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg';
+const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg, .gt-svg';
 let glossStarted = false;
 const WIN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels'; // the small slots whose winning cells are marked (js/win-cells.js)
 let winStarted = false;
@@ -52,8 +52,13 @@ const STAGES = [
   ['.wk-steps, .ew-track, .tb-balls', 'css/walkskin.css'], // the thin strips of Random Walk, Edge Walk and Two From the Bag: rendered slabs and balls (css/walkskin.css)
   ['.pk-card, .pc-coin', 'css/pickskin.css'], // Pick a Card and Pick a Coin: card backs, ivory faces and rendered coins (css/pickskin.css)
   ['.rps-hands', 'css/rpsskin.css'], // Rock Paper Scissors: a rendered stone, sheet of paper and scissors (css/rpsskin.css)
-  ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg, .crx-tile, .lgc-tile, .spl-cell, .dml-end, .sch-seat, .hch-guest, .mbx-guest, .elv-floor, .wsc-pan, .trp-cell, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .rkn-rope', 'css/glossskin.css'],
+  ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg, .crx-tile, .lgc-tile, .spl-cell, .dml-end, .sch-seat, .hch-guest, .mbx-guest, .elv-floor, .wsc-pan, .trp-cell, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .rkn-rope, .gf-cells, .cp2-compass, .ob-stage, .dm-row, .lt-grid, .lad-ladder, .bb-pan, .cc-tile, .tg-tile, .zz-bar, .cr-gem, .tf-tile', 'css/glossskin.css'],
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
+  ['.sg-cell', 'css/switchskin.css'], // Switch Grid: rendered lamp buttons, lit and dark (css/switchskin.css)
+  ['.pickthree .ck-num, .pickthreeboost .ck-num', 'css/ballskin.css'], // Pick Three of Ten: rendered lottery balls (css/ballskin.css)
+  ['.lad-rung', 'css/ladderskin.css'], // Ladder: rendered wooden rungs on brass rails (css/ladderskin.css)
+  ['.vk-card', 'css/vaultskin.css'], // Vault Key: rendered vault doors, a gold key and a padlock (css/vaultskin.css)
+  ['.pb-box', 'css/pickboxskin.css'], // Pick a Box: rendered gift boxes, closed, full of coins and empty (css/pickboxskin.css)
   ['.mn-grid', 'css/minesskin.css'], // the tiles of Mines and Mines Boost: rendered gold-framed tiles, a cut emerald, a lit bomb and a fireball (css/minesskin.css)
   ['.cot-cols', 'css/cointowersskin.css'], // the coins of Coin Towers and Coin Towers Boost: a rendered brushed-gold coin (css/cointowersskin.css)
   ['.ds-dials', 'css/dialspreadskin.css'], // the dials and keys of Dial Spread and Dial Spread Boost: brass-bezeled dials and capped keys (css/dialspreadskin.css)

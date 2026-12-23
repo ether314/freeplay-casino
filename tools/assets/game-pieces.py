@@ -21,7 +21,10 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "drum": (168, 138), "drum-hit": (168, 138), "drum-miss": (168, 138), "dial": (600, 600),
          "rps-rock": (216, 216), "rps-paper": (216, 216), "rps-scissors": (216, 216),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
-         "lantern-lit": (78, 117), "lantern-dark": (78, 117),
+         **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
+         "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
 
@@ -58,9 +61,9 @@ if "--web" in sys.argv:
     os.makedirs(out, exist_ok=True)
     for name in wanted():
         dst = os.path.join(out, name + ".webp")
-        if name.startswith("gloss-"):
+        if name.startswith(("gloss-", "gear-")):
             relight(os.path.join(src, name + ".png"))
-        subprocess.run(["cwebp", "-q", "90", "-alpha_q", "100", "-sharp_yuv", "-m", "6", "-quiet", os.path.join(src, name + ("-layer.png" if name.startswith("gloss-") else ".png")), "-o", dst], check=True)
+        subprocess.run(["cwebp", "-q", "90", "-alpha_q", "100", "-sharp_yuv", "-m", "6", "-quiet", os.path.join(src, name + ("-layer.png" if name.startswith(("gloss-", "gear-")) else ".png")), "-o", dst], check=True)
         print(name + ".webp", os.path.getsize(dst), "bytes")
     sys.exit(0)
 
@@ -568,9 +571,9 @@ def p_pick_star():
     o.rotation_euler = (math.radians(96), 0, math.radians(8))
 
 
-def gloss(name, hw, hh, p, q, edge, dome, depth):
+def gloss(name, hw, hh, p, q, edge, dome, depth, m=None, view=None):
     """A grey moulded shape seen head on: a superellipse outline (p, q set how square each side is), rounded at the rim and a little domed."""
-    front(name, 2 * hw, 1.0, True)
+    front(name, view or 2 * hw, 1.0, True)
     bpy.context.scene.view_settings.exposure = 0.0
     n_t, n_r = 144, 40
     verts, faces = [(0.0, -(depth + dome), 1.0)], []
@@ -591,7 +594,7 @@ def gloss(name, hw, hh, p, q, edge, dome, depth):
             faces.append((a + i, b + i, b + (i + 1) % n_t, a + (i + 1) % n_t))
     me = bpy.data.meshes.new(name)
     me.from_pydata(verts, [], faces)
-    me.materials.append(G.mat("#7d7d7d", 0.22, coat=0.6))
+    me.materials.append(m() if m else G.mat("#7d7d7d", 0.22, coat=0.6))  # `m` makes the material after the studio, which empties the file
     for poly in me.polygons:
         poly.use_smooth = True
     G.link(bpy.data.objects.new(name, me))
@@ -647,6 +650,339 @@ def p_lantern_lit():
 
 def p_lantern_dark():
     lantern("lantern-dark", False)
+
+
+def gear(n):
+    """A machined gear in grey, on the outline Gear Train draws (js/games/geartrain.js, gearPath): the lighting layer of one tooth count."""
+    r, step = n * 4.2, 2 * math.pi / n
+    ro, ri = r + 6, r - 1
+    front("gear-%d" % n, 2.0, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    pts = []
+    for i in range(n):
+        a = i * step - math.pi / 2
+        for da, rr in ((-0.3, ri), (-0.2, ro), (0.2, ro), (0.3, ri)):  # y points down in the page, up here
+            pts.append((math.cos(a + da * step * 1.6) * rr / ro, -math.sin(a + da * step * 1.6) * rr / ro))
+    m = G.mat("#7d7d7d", 0.24, coat=0.5)
+    G.prism(pts, 0.18, m, (0, 0, 1.0), (90, 0, 0), round_=0.07)  # the face sits at y = -0.18, toward the camera
+    G.ring(0.68 * r / ro, 0.05, m, (0, -0.18, 1.0), (90, 0, 0))
+    G.cyl(0.55 * r / ro, 0.12, m, (0, -0.19, 1.0), (90, 0, 0), round_=0.055)
+
+
+for _n in (4, 6, 8, 9, 10, 12):
+    globals()["p_gear_%d" % _n] = lambda n=_n: gear(n)
+
+
+# ---------------- Pick a Box: a wrapped box, the same box open over a heap of coins, and open and empty (the game writes the prize over the bottom)
+def ribbon_strip(points, width, m, parent):
+    """A flat ribbon along `points` (x, z), `width` deep in y, smoothed with a Catmull-Rom spline."""
+    pts = [points[0]] + points + [points[-1]]
+    line = []
+    for i in range(1, len(pts) - 2):
+        for k in range(10):
+            t = k / 10
+            line.append(tuple(0.5 * (2 * pts[i][j] + (pts[i + 1][j] - pts[i - 1][j]) * t + (2 * pts[i - 1][j] - 5 * pts[i][j] + 4 * pts[i + 1][j] - pts[i + 2][j]) * t * t
+                                     + (3 * pts[i][j] - pts[i - 1][j] - 3 * pts[i + 1][j] + pts[i + 2][j]) * t ** 3) for j in (0, 1)))
+    line.append(points[-1])
+    verts, faces = [], []
+    for x, z in line:
+        verts += [(x, -width / 2, z), (x, width / 2, z)]
+    for i in range(len(line) - 1):
+        faces.append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1))
+    me = bpy.data.meshes.new("ribbon")
+    me.from_pydata(verts, [], faces)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    me.materials.append(m)
+    o = G.link(bpy.data.objects.new("ribbon", me))
+    o.modifiers.new("thick", "SOLIDIFY").thickness = 0.035
+    o.parent = parent
+    return o
+
+
+def giftbox(name, state):
+    front(name, 3.5, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.1
+    tilt, turn = G.link(bpy.data.objects.new("tilt", None)), G.link(bpy.data.objects.new("turn", None))
+    tilt.rotation_euler = (math.radians(25 if state == "closed" else 33), 0, 0)  # an open box is tipped further, to look into it
+    turn.rotation_euler = (0, 0, math.radians(28))
+    turn.parent = tilt
+
+    def put(o, parent=turn):
+        o.parent = parent
+        return o
+
+    red, deep = G.lacquer("#d8142c", 0.2), G.lacquer("#ac0c22", 0.22)
+    band = G.mat("#ffcc52", 0.3, metal=0.75, coat=0.5, emit=0.07)  # a little light of its own: pure gold read olive on the shaded sides
+    if state == "closed":
+        put(G.box((1.8, 1.8, 1.3), red, (0, 0, 0.65), round_=0.09))
+    else:
+        for size, loc in (((1.8, 0.1, 1.3), (0, -0.85, 0.65)), ((1.8, 0.1, 1.3), (0, 0.85, 0.65)), ((0.1, 1.8, 1.3), (-0.85, 0, 0.65)), ((0.1, 1.8, 1.3), (0.85, 0, 0.65))):
+            put(G.box(size, red, loc, round_=0.035))
+        lining = G.mat("#4a0a1c", 0.85, spec=0.1)
+        put(G.box((1.62, 1.62, 0.06), lining, (0, 0, 0.14), round_=0))
+        put(G.box((1.6, 0.02, 1.1), lining, (0, 0.79, 0.74), round_=0))
+        for sx in (-0.79, 0.79):
+            put(G.box((0.02, 1.6, 1.1), lining, (sx, 0, 0.74), round_=0))
+    for size, loc in (((0.3, 0.025, 1.3), (0, -0.905, 0.65)), ((0.025, 0.3, 1.3), (0.905, 0, 0.65)), ((0.025, 0.3, 1.3), (-0.905, 0, 0.65))):
+        put(G.box(size, band, loc, round_=0.008))
+
+    lid = G.link(bpy.data.objects.new("lid", None))
+    lid.parent = turn
+    put(G.box((1.98, 1.98, 0.34), deep, (0, 0, 0), round_=0.08), lid)
+    for size in ((0.32, 2.0, 0.03), (2.0, 0.32, 0.03)):
+        put(G.box(size, band, (0, 0, 0.175), round_=0.01), lid)
+    for sx, sy in ((0.995, 0), (-0.995, 0), (0, 0.995), (0, -0.995)):
+        put(G.box((0.02 if sx else 0.32, 0.02 if sy else 0.32, 0.34), band, (sx, sy, 0), round_=0.005), lid)
+    bow = G.link(bpy.data.objects.new("bow", None))
+    bow.parent = lid
+    bow.location = (0, 0, 0.19)
+    bow.rotation_euler = (0, 0, math.radians(-28))
+    for side in (-1, 1):
+        ribbon_strip([(0, 0.04), (side * 0.3, 0.42), (side * 0.66, 0.46), (side * 0.72, 0.2), (side * 0.42, 0.06), (0, 0.06)], 0.36, band, bow)
+        ribbon_strip([(0, 0.06), (side * 0.4, 0.09), (side * 0.66, 0.03), (side * 0.86, 0.05)], 0.22, band, bow)
+    put(G.sphere(0.17, band, (0, 0, 0.12), scale=(1, 1, 0.85)), bow)
+
+    if state == "closed":
+        lid.location = (0, 0, 1.38)
+    elif state == "win":
+        lid.location, lid.rotation_euler = (0.35, 1.0, 1.55), (math.radians(68), math.radians(14), math.radians(-6))
+        lid.scale = (0.72, 0.72, 0.72)
+        rnd = random.Random(11)
+        g = G.gold(0.17)
+        for _ in range(150):
+            x, y = rnd.uniform(-0.68, 0.68), rnd.uniform(-0.68, 0.68)
+            top = 1.55 - 0.6 * max(abs(x), abs(y))
+            put(G.cyl(0.2, 0.05, g, (x, y, rnd.uniform(max(0.3, top - 0.45), top)), (rnd.uniform(-40, 40), rnd.uniform(-40, 40), rnd.uniform(0, 180)), verts=32, round_=0.012))
+        for x, y, z, rx, ry in ((-0.3, -0.45, 1.34, 62, -12), (0.35, -0.3, 1.47, 54, 18), (0.02, 0.1, 1.66, 40, 0)):
+            put(G.coin(0.3, (x, y, z), (rx, ry, 0), "*"))
+        G.stone(0.17, "#18a8ff", (-0.62, -0.75, 1.25), (20, 30, 0))
+        for x, z, r in ((-1.25, 2.05, 0.2), (-0.7, 2.45, 0.12), (1.45, 0.95, 0.13)):
+            G.prism(G.star_points(r, r * 0.22, 4), 0.02, G.mat("#ffe9a0", 0.3, emit=3.0), (x, -0.8, z), (90, 0, 0), round_=0)
+    else:
+        lid.location, lid.rotation_euler = (1.0, 0.75, 0.95), (math.radians(16), math.radians(72), 0)
+        lid.scale = (0.78, 0.78, 0.78)
+
+
+def p_gift_closed():
+    giftbox("gift-closed", "closed")
+
+
+def p_gift_win():
+    giftbox("gift-win", "win")
+
+
+def p_gift_empty():
+    giftbox("gift-empty", "empty")
+
+
+# ---------------- Switch Grid's lights: a domed square glass in a brass bezel, lit from inside or dark
+def lamp(name, lit):
+    def glass():
+        if not lit:
+            return G.mat("#3b2c5c", 0.1, coat=1.0, spec=0.8)
+        m = G.mat("#ffcf4a", 0.14, coat=1.0, emit=0.8)
+        nt = m.node_tree
+        tc, dist = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeVectorMath")
+        dist.operation = "DISTANCE"
+        dist.inputs[1].default_value = (-0.1, -0.55, 1.12)
+        mr, ramp = nt.nodes.new("ShaderNodeMapRange"), nt.nodes.new("ShaderNodeValToRGB")
+        mr.inputs["From Max"].default_value = 1.0
+        ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[0].color = 0.05, G.lin("#fffbe0")
+        ramp.color_ramp.elements[1].position, ramp.color_ramp.elements[1].color = 0.95, G.lin("#e8960a")
+        nt.links.new(tc.outputs["Object"], dist.inputs[0])
+        nt.links.new(dist.outputs["Value"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
+        for socket in ("Emission Color", "Base Color"):
+            nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs[socket])
+        return m
+
+    gloss(name, 0.8, 0.8, 7, 7, 5, 0.1, 0.4, m=glass, view=2.0)
+    hw, p = 0.86, 7
+    outline = []
+    for i in range(96):
+        c, s = math.cos(2 * math.pi * i / 96), math.sin(2 * math.pi * i / 96)
+        outline.append((hw * math.copysign(abs(c) ** (2 / p), c), -0.08, 1.0 + hw * math.copysign(abs(s) ** (2 / p), s)))
+    G.tube(outline, 0.11, G.brass() if lit else G.mat("#8a7450", 0.3, metal=1.0), cyclic=True, smooth=False)
+
+
+def p_lamp_lit():
+    lamp("lamp-lit", True)
+
+
+def p_lamp_off():
+    lamp("lamp-off", False)
+
+
+# ---------------- Vault Key: a steel vault door (shut, shut and waiting to be picked, open on its gold), the key and the padlock of the four cards
+def vault(name, state):
+    front(name, 2.2, 1.3, True)
+    bpy.context.scene.view_settings.exposure = -0.3 if state == "off" else 0.05
+    wall = G.textured(G.mat("#3c3a56", 0.45, metal=0.7), 26, 0.05)
+    steel = G.textured(G.mat("#b9c0cc", 0.3, metal=1.0), 60, 0.03, stretch=(1, 1, 8))
+    dark, gold = G.steel(0.35), G.gold(0.18)
+    for size, loc in (((0.22, 0.5, 1.92), (-0.99, 0, 1.3)), ((0.22, 0.5, 1.92), (0.99, 0, 1.3)), ((2.2, 0.5, 0.34), (0, 0, 2.43)), ((2.2, 0.5, 0.34), (0, 0, 0.17))):
+        G.box(size, wall, loc, round_=0.05)
+    G.box((1.8, 0.1, 2.0), G.mat("#140f1c", 0.9, spec=0.1), (0, 0.6, 1.3), round_=0)
+    cz = 1.3
+    G.ring(0.89, 0.075, dark, (0, -0.2, cz), (90, 0, 0))
+    door = G.link(bpy.data.objects.new("door", None))
+    door.location = (-0.84, -0.2, cz)
+
+    def on_door(o):  # parts are placed around the door's middle, which sits 0.84 to the right of its hinge
+        o.location.x += 0.84
+        o.location.y += 0.2
+        o.location.z -= cz
+        o.parent = door
+        return o
+
+    on_door(G.cyl(0.84, 0.24, steel, (0, -0.2, cz), (90, 0, 0), verts=96, round_=0.05))
+    for r, m in ((0.66, dark), (0.4, steel)):
+        on_door(G.ring(r, 0.035, m, (0, -0.33, cz), (90, 0, 0)))
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        on_door(G.sphere(0.055, G.steel(0.16), (0.755 * math.cos(a), -0.32, cz + 0.755 * math.sin(a))))
+    wheel = gold if state != "off" else G.mat("#9a7c44", 0.35, metal=1.0)
+    on_door(G.ring(0.34, 0.05, wheel, (0, -0.47, cz), (90, 0, 0)))
+    for i in range(3):
+        a = math.pi * i / 3 + math.pi / 6
+        dx, dz = 0.44 * math.cos(a), 0.44 * math.sin(a)
+        on_door(G.tube([(-dx, -0.47, cz - dz), (dx, -0.47, cz + dz)], 0.038, wheel, smooth=False))
+        for s in (-1, 1):
+            on_door(G.sphere(0.07, wheel, (s * dx, -0.47, cz + s * dz)))
+    on_door(G.cyl(0.13, 0.26, wheel, (0, -0.4, cz), (90, 0, 0), round_=0.04))
+    for z in (cz - 0.45, cz + 0.45):
+        G.cyl(0.07, 0.3, dark, (-0.89, -0.27, z), round_=0.02)
+    if state == "on":
+        G.ring(0.9, 0.03, G.mat("#ffd65a", 0.3, emit=3.0), (0, -0.3, cz), (90, 0, 0))
+    if state == "open":
+        door.rotation_euler = (0, 0, math.radians(-100))
+        g = G.gold(0.16)
+        for row, n in enumerate((4, 3, 2, 1)):
+            for i in range(n):
+                G.box((0.36, 0.3, 0.17), g, ((i - (n - 1) / 2) * 0.39, 0.2, 0.44 + row * 0.19), round_=0.035)
+        rnd = random.Random(4)
+        for _ in range(36):
+            G.cyl(0.11, 0.03, g, (rnd.uniform(-0.75, 0.75), rnd.uniform(-0.15, 0.1), rnd.uniform(0.38, 0.5)), (rnd.uniform(-30, 30), rnd.uniform(-30, 30), 0), verts=24, round_=0.008)
+        for x, z, r in ((-0.35, 1.75, 0.15), (0.5, 1.45, 0.11), (0.2, 2.02, 0.08)):
+            G.prism(G.star_points(r, r * 0.22, 4), 0.02, G.mat("#ffe9a0", 0.3, emit=3.0), (x, -0.2, z), (90, 0, 0), round_=0)
+
+
+def p_vault_off():
+    vault("vault-off", "off")
+
+
+def p_vault_on():
+    vault("vault-on", "on")
+
+
+def p_vault_open():
+    vault("vault-open", "open")
+
+
+def p_vk_key():
+    front("vk-key", 2.0, 1.35, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    g = G.gold(0.2)
+    holder = G.link(bpy.data.objects.new("key", None))
+    holder.location, holder.rotation_euler = (0, 0, 1.35), (0, math.radians(32), 0)
+
+    def add(o):
+        o.parent = holder
+        return o
+
+    add(G.ring(0.36, 0.12, g, (0, 0, 0.58), (90, 0, 0)))
+    add(G.ring(0.19, 0.045, g, (0, 0, 0.58), (90, 0, 0)))
+    add(G.cyl(0.12, 1.3, g, (0, 0, -0.4), round_=0.04))
+    add(G.cyl(0.18, 0.12, g, (0, 0, 0.14), round_=0.035))
+    for z, w in ((-0.98, 0.4), (-0.74, 0.28)):
+        add(G.box((w, 0.16, 0.15), g, (w / 2, 0, z), round_=0.035))
+
+
+def p_vk_lock():
+    front("vk-lock", 2.0, 1.35, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    steel, brass = G.steel(0.16), G.textured(G.mat("#c99a3c", 0.28, metal=1.0), 50, 0.02, stretch=(1, 1, 7))
+    G.tube([(-0.38, 0, 1.25)] + [(0.38 * math.cos(math.pi - math.pi * i / 12), 0, 1.75 + 0.38 * math.sin(math.pi * i / 12)) for i in range(13)] + [(0.38, 0, 1.25)], 0.11, steel, smooth=False)
+    G.box((1.3, 0.5, 1.02), brass, (0, 0, 0.82), round_=0.16)
+    hole = G.mat("#1c1208", 0.5)
+    G.cyl(0.13, 0.04, hole, (0, -0.26, 0.93), (90, 0, 0), round_=0)
+    G.box((0.1, 0.04, 0.3), hole, (0, -0.26, 0.74), round_=0.02)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            G.sphere(0.05, G.steel(0.2), (sx * 0.5, -0.24, 0.82 + sz * 0.36))
+
+
+# ---------------- lottery balls with a white face for the game's number (Pick Three of Ten)
+def lotto(name, color):
+    front(name, 2.08, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    m = G.mat(color, 0.1, coat=1.0, spec=0.7)
+    nt = m.node_tree
+    tc, xyz, cut, mix = (nt.nodes.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeSeparateXYZ", "ShaderNodeMath", "ShaderNodeMixRGB"))
+    cut.operation = "LESS_THAN"
+    cut.inputs[1].default_value = -0.77  # the cap facing the camera
+    mix.inputs["Color1"].default_value, mix.inputs["Color2"].default_value = G.lin(color), G.lin("#fbf8f0")
+    nt.links.new(tc.outputs["Object"], xyz.inputs[0])
+    nt.links.new(xyz.outputs["Y"], cut.inputs[0])
+    nt.links.new(cut.outputs[0], mix.inputs["Fac"])
+    nt.links.new(mix.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    G.sphere(1.0, m, (0, 0, 1.0))
+    G.ring(0.64, 0.02, G.gold(0.2), (0, -0.775, 1.0), (90, 0, 0))
+
+
+def p_lotto_white():
+    lotto("lotto-white", "#d9d2e8")
+
+
+def p_lotto_gold():
+    lotto("lotto-gold", "#f0a814")
+
+
+def p_lotto_red():
+    lotto("lotto-red", "#c81430")
+
+
+# ---------------- Ladder: a wooden rung in brass collars (walnut, or honey oak once climbed) and the brass rail they sit on
+def rung(name, lit):
+    front(name, 10.2, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    colors = ("#b5701f", "#f2c46a") if lit else ("#2b1409", "#6b3a1a")
+    wood = G.textured(G.mat(colors[1], 0.28, coat=0.7, emit=0.12 if lit else 0.0), 2.2, 0.05, colors, (0.22, 3.0, 3.6), detail=8)
+    G.box((9.5, 0.55, 1.1), wood, (0, 0, 1.0), round_=0.27)
+    brass = G.textured(G.mat("#e0b04c" if lit else "#b88c3c", 0.24, metal=1.0), 30, 0.02, stretch=(8, 1, 1))
+    for sx in (-4.56, 4.56):
+        G.box((0.62, 0.68, 1.26), brass, (sx, -0.02, 1.0), round_=0.16)
+        G.sphere(0.15, G.steel(0.18), (sx, -0.4, 1.0), scale=(1, 0.5, 1))
+
+
+def p_rung_wood():
+    rung("rung-wood", False)
+
+
+def p_rung_lit():
+    rung("rung-lit", True)
+
+
+def p_rail_brass():
+    front("rail-brass", 0.5, 5.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    G.cyl(0.21, 10.4, G.mat("#c79a44", 0.22, metal=1.0), (0, 0, 5.0), round_=0.05)
+
+
+# ---------------- Plinko's peg and ball, drawn on the game's canvas (js/games/plinko.js casts their shadows itself)
+def bead(name, color, rough, emit):
+    front(name, 2.06, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    G.sphere(1.0, G.mat(color, rough, coat=1.0, spec=0.8, emit=emit), (0, 0, 1.0))
+
+
+def p_plk_peg():
+    bead("plk-peg", "#f7f9ff", 0.12, 0.32)
+
+
+def p_plk_ball():
+    bead("plk-ball", "#ff0a37", 0.08, 0.16)
 
 
 def main():

@@ -35,6 +35,7 @@ ONLY = int(opt("--only", "0"))
 ROUGH = float(opt("--rough", "1.6"))   # a multiplier on the metals' roughness
 KEY = float(opt("--key", "120"))       # the key light's power
 SKY = float(opt("--sky", "1.4"))       # the studio gradient's strength
+INK = float(opt("--ink", "0.12" if opt("--pose", "all") == "face" else "1.0"))  # the letter's tone on the in-game face
 os.makedirs(OUT, exist_ok=True)
 
 R = 1.0          # the coin's radius: 1 unit is 12 mm, so a 24 mm coin
@@ -51,8 +52,9 @@ def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def mat_metal(kind, rough_scale=1.0):
+def mat_metal(kind, rough_scale=1.0, tone=1.0):
     color, rough = METAL[kind]
+    color = (color[0] * tone, color[1] * tone, color[2] * tone, 1)
     m = bpy.data.materials.new(f"metal-{kind}")
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
@@ -119,7 +121,9 @@ def build_coin(kind):
         bpy.context.view_layer.objects.active = o
         bpy.ops.object.shade_smooth()
         o.data.materials.clear()
-        o.data.materials.append(mat_metal(kind, 0.8 if o.name.startswith("glyph") else 1.0))
+        glyph_part = o.name.startswith("glyph")
+        # the in-game face is read at 40 to 100 px: there the letter is toned dark, or only its edges show against the face
+        o.data.materials.append(mat_metal(kind, 0.8 if glyph_part else 1.0, INK if glyph_part else 1.0))
     holder = bpy.data.objects.new("coin", None)
     bpy.context.collection.objects.link(holder)
     for o in parts:

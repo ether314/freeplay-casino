@@ -405,11 +405,10 @@ new MutationObserver((records) => {
       sfx('chip'); // the round starts: a chip goes down (memory's start was silent)
     } else if (mgRunning) {
       mgRunning = false; // the overlay came back: the round is over
-      // a new best gets the win fanfare; any other scored round the cash-out; no score the lose sound
+      // The result's sounds are the game's own (js/minigames/cue.js); a second one here doubled them, and could play the
+      // lose sound over a cracked lock. A new best still sparkles, so it shows as well as sounds.
       const heading = r.target.querySelector('h3')?.textContent || '';
-      const newBest = /new best/i.test(heading);
-      sfx(newBest ? 'win' : mgLast > 0 ? 'cashout' : 'lose');
-      if (newBest) winSparkles(sc, 14); // the score sparkles too, so a new best shows as well as sounds
+      if (/new best|first score/i.test(heading)) winSparkles(sc, 14);
     }
   }
   const n = parseInt(sc.textContent, 10);

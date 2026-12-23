@@ -1,6 +1,8 @@
 # Lane: features
 
-Usage figures: five-hour figure: not visible; weekly figure: not visible (checked 2026-11-24, this session has no usage display).
+Usage figures: five-hour figure: not visible; weekly figure: not visible (checked 2026-12-23, this session has no usage display).
+The five-hour limit was reached once on 2026-12-23 and stopped five parallel agents before they committed; it reset at 07:10 UTC.
+Since then the lane runs one or two agent sections at a time, and each agent commits after every item.
 
 ## Goal
 
@@ -53,8 +55,8 @@ specifics:
 
 ## Design rules this lane keeps
 
-- Mini-games and the daily bonus pay **XP and arcade points, never dollar tokens**. Tokens keep their one daily top-up
-  and no instant refill, so the play-money guardrails in the README still hold.
+- Mini-games and the daily bonus pay **XP and arcade points, never dollar tokens**. The only refill is the Add button under
+  ₿100.00 (the owner's choice, CLAUDE.md), so the play-money guardrails in the README still hold.
 - **No streak bonuses.** The README lists them as left out on purpose.
 - Achievements are permanent. "Reset progress" clears XP, level, chip history, arcade bests and the daily bonus
   day. It does not touch the balance, limits, breaks or lifetime stats, so it cannot be used to get around self-limits.
@@ -66,21 +68,65 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
+From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent checked every finding; 66 of 67 held). Being
+built now in five sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
+`features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Hard field: the screen.** The rules are shipped (`js/minigames/dig-field.js`, check 43: 7×7, five gems, twenty digs, 150). The layout audit ran clean on 2026-11-25. What is left is the owner's decision on one best key for two field sizes, and then the tablet-width grid. Switching `FIELD_NAME` to `hard` is the one line that puts it on screen, once both are done.
-- [ ] **Layout sweep for this lane's screens (recurring).** With the audit refused, run the separate layout tools on the lane's
-      routes: `tools/ui/text-widows.cjs` (no one-word last line on `strike`), `tools/playtest/text-overlap.cjs --width=320` and
-      `--width=390` on `whack stack memory reaction catch echo strike lockpick dig arcade progress` (0 overlaps), and
-      `tools/ui/fold-check.cjs`, `name-check.cjs`, `focus-return.cjs`, `dialog-widows.cjs`, `picture-gap.cjs` and
-      `title-sizes.cjs`, filtered to those routes. Record the result under Whole-lobby runs. Cross-lane findings go in the
-      notes as "Cross-lane, for the owners". No screen change without a finding.
-- [ ] **Lifetime Stack Tower games finished.** The Progress page says how many Stack Tower games have ended over all rounds: "Stack Tower: 30 games finished." A lifetime `stats.stackGames` counter is added to when a game ends. Check: a seeded `stats.stackGames` of 30 shows that line; a new player shows "Stack Tower: 0 games finished.".
+- [ ] **Save safety and rules.** A second tab overwrites the whole save, including a break and the Turbo/Auto off switch;
+      a push counts as a win; days on the floor start at 0; three achievements are practically out of reach; import drops
+      fields; no rollover past midnight; reset farming.
+- [ ] **Mini-games: input and timing.** High Striker stops on release; rounds run while hidden or under a dialog; two
+      thumbs cancel each other in Whack; answers are covered at once; Start drops keyboard focus; doubled sounds; a double
+      tap spends a turn; the pick line can leak to another game; Striker can be won blind; confusing score copy.
+- [ ] **Mini-games: phones and the light theme.** Fields clipped at 320 to 375 px; Best runs out of its box; Lockpick
+      history and dials; play area below the fold; no catch or miss feedback; the dark title and stats on the light site;
+      text under the result card; reduced effects still throws coins; XP bar and next goal on results.
+- [ ] **Progress page.** The Daily chest card holds every lifetime counter; disabled buttons look live; any tap loses the
+      filter and focus; 9,700 px on a phone; Reset button 1.6:1; locked cards 2.8:1; amounts wrap; loose lines; a Today card;
+      medals and progress bars; level titles past 10.
+- [ ] **Arcade page.** A cabinet of game cards with cover art and stars above the table; the table fits tablets and phones;
+      a heading and a Today block; visible links; "played 1 times".
+- [ ] **Lobby and toasts.** A stray Enter at the reality check closes the floor until midnight; toasts cover each other and
+      the bet buttons; Continue is overlapped; progress and arcade pages are thousands of pixels down; claim rewards in
+      place; the card is a wall of text.
+- [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
+      routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
+      `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
 - [ ] **Whole-lobby smoke.** `GAMES=all SMOKE_JOBS=12 SMOKE_STRICT=1 node tools/playtest/smoke.cjs`, at most once every
       few hours. Record the result under "Whole-lobby runs" below. This item stays open.
 
+## Vision
+
+Ideas from the lane goal, not yet queued. Each names the check that would prove it.
+
+- Gem Dig warm and cold hints: an empty cell shows how many gems touch it, so digging is a skill. Check: a seeded field
+  shows the right neighbor counts.
+- Gem Echo's lead-in: the first gem lights 1 ms after Start; show "Watch" for a beat first. Check: no pad lights in the
+  first 500 ms.
+- Gem Pairs keeps a tap made during the 0.8 s mismatch hold instead of dropping it. Check: a tap at 350 ms flips its
+  card when the hold ends.
+- Stack Tower's 5 px perfect window may be stepped over above about 19 slabs at 60 fps (read from the code, not tested).
+  Check: a 60 fps simulation hits the window on every slab.
+- Time-played achievements unlock only at the next store change (`tickSecond` does not emit). Check: an idle tab earns one.
+- A balance sparkline above the chip history. Check: an SVG line with one point per shown move.
+- Gem Catch: a mouse that leaves the field fast can leave the basket short of the edge. Check: a move far outside puts the
+  basket at the edge.
+
 ## Decisions
 
-- Hard field on screen: phones keep the classic field (2026-11-25). Measured: the grid is capped at 320 px, so a 7 by 7 cell is about 26 px at 320 px and 36 px at 390 px, under the audit's 44 px tap rule. A 44 px cell needs a grid at least 344 px wide. So the hard field shows only where the grid is that wide (a tablet or desktop layout). Rejected: a 7 by 7 grid on phones, and a grid that scrolls sideways (the audit fails sideways scroll). The grid's 320 px cap changes with it, and the audit checks the change. Also measured: the classic 5 by 5 cells are 39 px at 320 px already, which the audit may flag at that width.
+- Lobby rewards (2026-12-23): a one-row strip under the hero at every size (level and XP bar, claim chips for what is ready,
+  links to Progress and Arcade); the full card is compacted and stays where the ui lane put it. Rejected: moving the whole
+  card back above the games (at 1280 by 800 it pushes the first tile below the fold, ui item 851), and keeping claims only on
+  the Progress page.
+- Achievement thresholds (2026-12-23): Lightning is a 250 ms average (score 350), Flawless pairs 108, Dead center 140, with a
+  100 ms "too early" floor in Quick Draw; ids are kept, so earned ones stay. Rejected: keeping them (practically impossible by
+  play, and Lightning could be beaten by blind early taps).
+- Gem Dig's hard field is not built (2026-12-23). Phones cannot give 6 by 6 or 7 by 7 cells 44 px at 320 to 360 px (the
+  classic cells are already 37.6 px at 320), and a second field needs a second best key across the arcade page, achievements
+  and challenges. The rules stay in `dig-field.js`. Rejected: a tablet-only hard field (two perfect scores under one key).
+- The pick notes on the results (commit 4901aab, reverted) stay reverted: the result overlay in `frame.js` already names the
+  bonus once for all nine games.
+
 - The four stage pictures from the art lane stay (2026-11-25). Looked at each at 390 px in play: Gem Echo, Gem Dig and Lockpick read
   well. The one fix is High Striker's status line, which now has a dark band. The art lane's question ("look at them in a real
   round") is answered in REVIEW.md; the boxes stay open for a person.
@@ -133,8 +179,6 @@ Each item is one cycle and names the check that proves it.
 - Arcade week is a seventh weekly challenge. The three weekly challenges still come from offsets 0, 2 and 4, which are
   distinct for any pool of at least five, so this does not change how a week's three are chosen, only which pool they come from.
 
-- Hard field stays open rather than being built now: Gem Dig on `main` came from another features session, and the
-  bigger field would change its file. Build it on top of `main`'s version once that session is done with the file.
 - Weekly challenges are not a streak: a week that is missed pays nothing and nothing is lost. Claims are kept across a
   progress reset within the same week.
 - A payout counts as one collected payout whatever its size, so the payout challenges measure how often you win.
@@ -160,31 +204,7 @@ Each item is one cycle and names the check that proves it.
 
 ## Blocked
 
-- 2026-11-25, paused at the owner's request ("pause and merge to main"). In flight when paused: the full audit (`node tools/ui/audit.cjs all --report <scratchpad file>`) was stopped before it finished, so it has no result. Nothing else is half-done. What is next, in order: (1) run the full audit again, in the background, with the lane wait file, about eight minutes, and record the result here; (2) the owner's decision on one best key for the two Gem Dig field sizes, then the tablet-width grid for the hard field.
-- 2026-11-25, the layout audit ran in this session and is clean: `node tools/ui/audit.cjs --report <scratchpad file>` exits 0, "AUDIT: clean (280 game screens and the lobby)". The audit is no longer what blocks Hard field. What blocks it now is the owner's decision on one best key for two field sizes (see the bullet below). The audit should be run again before any screen change that follows it.
-- Hard field on wider screens (2026-11-25): a 7 by 7 field only where the grid is at least 344 px wide would give one game two perfect scores (90 on a phone, 150 on a tablet) under one best key (`arcade.best.dig`), and the arcade's "Perfect score" line and best label would mean two things. Recommendation for the owner: either keep the hard field off, or make it its own arcade game with its own best key, which is a games-lane decision too. Parked until the owner picks; the rules stay in `dig-field.js`, checked by `progress-check.cjs` 43.
-- 2026-11-25, what is next: the backlog holds Hard field (blocked on the full layout audit) and the two recurring runs (the layout
-  sweep and the whole-lobby smoke, the latter due a few hours after its last run). The first step for any session that can run
-  the audit is `node tools/ui/audit.cjs --report <file>` from the lane branch, then Hard field. Until then, the lane's reachable
-  work is done: the review items it can answer are answered (titles, gem, stat boxes, stage pictures, Quick Draw start screen), and
-  the in-game HUD and result-overlay checks are in `features.cjs`.
-- 2026-11-24, state of the backlog: no open item can be built without a screen change. The pure-logic checks in
-  `tools/playtest/progress-check.cjs` (41 checks, including two 60-day soaks through the store's own calls) cover the save,
-  the rewards, the self-limits (round limit, breaks, reality check, Turbo switch, round cap), the weekly and pick tables, the
-  achievement and level tables, and the session and sort rules. `tools/playtest/xp-pacing.cjs` measures the XP pace. The one item left that changes a screen is Hard field, which waits on the layout
-  audit below and on the Gem Dig file (see Decisions). The next step is the audit, from a session where it is allowed.
-- Layout audit (`node tools/ui/audit.cjs`): refused permission by the auto-mode classifier in this session (2026-11-24),
-  so no change that alters a screen can be checked here. Every remaining backlog item except the recurring smoke run
-  changes a screen. Unblock: run the audit from a session where it is allowed (or grant the Bash permission), then build
-  Hard field, and the backlog items that need the audit.
-- The pick notes on the results (commit 4901aab, reverted on the lane branch) are superseded and must not be re-applied. The
-  result overlay in `js/minigames/frame.js` already names the bonus once for all nine mini-games (`takePickXp`); re-applying
-  `pickNote` would name it twice. Checked by `features.cjs` (pickoverlay, stackpick, gppick, qdpick) on 2026-11-24.
-- Arcade table sort by this week's plays. Needs its own "This week" column: the table has no room for a fifth column at 320 px
-  without a design pass, and the "N this week" line in the Plays cell is already tested by main (`.arcade-week` checks). Its
-  check also needs fixing: ascending order puts unplayed games first, so the second click lands on an unplayed game, not
-  Whack-a-Gem. Unblock by choosing: (a) a new "This week" column with the inline line removed (update four checks), or
-  (b) keep the inline line and drop the sort.
+Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Whole-lobby runs
 
@@ -231,6 +251,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- A covered mini-game board cannot be tabbed to (2026-12-23): the board is `inert` while the start or result card is up, so Tab does not walk into cells hidden under it, and focus that was on the board moves to the card, not to a button (a key still being tapped must not start the next game). The card is a named group. `features.cjs` `cardontop` checks it, including a Gem Dig round played from the keyboard.
+- One-step goals show no fraction (2026-12-23): the lobby card read "Play your first round. 0 of 1 round." (`features.cjs`: nextfraction).
+- Mini-games held sideways, and clear start cards (2026-12-23): at 844 by 390 and 667 by 375 the score boxes stand beside the board and each board is sized to the height left, so all nine fit; Whack-a-Gem's holes no longer paint over its start card (`isolation: isolate` on `.mg-board`). Gem Catch maps the finger into field units, so its basket stays under it at any scale. `features.cjs`: landscape, cardontop; `BREAK=layout` fails 13 checks, as it should.
+- The lane's checks run clean again (2026-12-23): `features.cjs` reads no-break spaces and hyphens as plain text and its weekly scenario no longer depends on the week; `progress-check.cjs` runs all 43 checks (it stopped after 33 without a `MutationObserver` stub); High Striker's tile blurb fits two lines on a phone.
 - Lifetime Lockpick games: "Lockpick: 12 games finished." on the Progress page, from `stats.lockpickGames` (`features.cjs`: lockpickgames)
 - Lifetime Quick Draw games: "Quick Draw: 9 games finished." on the Progress page, from `stats.reactionGames` (`features.cjs`: reactiongames)
 - Lifetime Gem Catch games: "Gem Catch: 20 games finished." on the Progress page, from `stats.catchGames` (`features.cjs`: catchgames)

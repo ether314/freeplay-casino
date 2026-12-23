@@ -14,6 +14,8 @@ const SIZE = FIELD.size;
 const CELLS = SIZE * SIZE;
 const GEMS = FIELD.gems;
 const DIGS = FIELD.digs;
+const REVEAL_MS = 1300; // how long the field stays up, with the missed gems shown, before the result card
+const FOUND_MS = 700; // the same after the last gem is found
 
 export { digScore };
 /** The most a game can score: every gem in the field found. */
@@ -46,9 +48,11 @@ export function mount(root, ctx) {
   const digsLeft = () => String(DIGS - digs);
   let found = 0;
   let live = false;
+  let cardTimer = 0;
 
   function dig(i) {
-    if (!live || cells[i].disabled) return;
+    if (!live || cells[i].disabled || fr.clock.paused) return;
+    const fromBoard = fr.board.contains(document.activeElement); // noted before the cell is disabled and drops focus
     cells[i].disabled = true;
     digs += 1;
     if (gems.has(i)) {
@@ -56,7 +60,6 @@ export function mount(root, ctx) {
       cells[i].classList.add('gd-found');
       // The gem itself, the same sprite Whack-a-Gem and Gem Pairs use (REVIEW: art lane, 2026-11-25).
       cells[i].append(h('img', { class: 'gd-gem', src: 'assets/symbols/diamond.svg', alt: '', draggable: 'false' }));
-      cue.hit();
     } else {
       cells[i].classList.add('gd-empty');
       cue.miss();
@@ -64,10 +67,10 @@ export function mount(root, ctx) {
     fr.score.textContent = `${digScore(found)} of ${PERFECT}`;
     status.textContent = `${DIGS - digs} ${DIGS - digs === 1 ? 'dig' : 'digs'} left. ${GEMS - found} ${GEMS - found === 1 ? 'gem' : 'gems'} to find.`;
     fr.time.textContent = digsLeft();
-    if (found === GEMS || digs === DIGS) end();
+    if (found === GEMS || digs === DIGS) end(fromBoard);
   }
 
-  function end() {
+  function end(fromBoard) {
     live = false;
     cells.forEach((c) => (c.disabled = true));
     gems.forEach((i) => {
@@ -83,14 +86,21 @@ export function mount(root, ctx) {
     status.textContent = found === GEMS ? 'All three gems found.' : `${found} of ${GEMS} found. The rest are shown.`;
     cue.finish(points > 0);
     if (r.newBest && points > 0) cue.best();
-    fr.show(found === GEMS ? 'All three gems' : 'Dig over', `You found ${found} of ${GEMS} gems in ${digs} ${digs === 1 ? 'dig' : 'digs'}: ${points} points and ${xp} XP.`, [
-      { label: 'Play again', primary: true, onClick: start },
-      { label: 'Lobby', onClick: () => (location.hash = '#/') },
-    ]);
+    const all = found === GEMS;
+    const text = `You found ${found} of ${GEMS} gems in ${digs} ${digs === 1 ? 'dig' : 'digs'}: ${points} points and ${xp} XP.`;
+    cardTimer = fr.later(
+      () =>
+        fr.show(all ? 'All three gems' : 'Dig over', text, [
+          { label: 'Play again', primary: true, onClick: start },
+          { label: 'Lobby', onClick: () => (location.hash = '#/') },
+        ], { fromBoard }),
+      all ? FOUND_MS : REVEAL_MS,
+    );
   }
 
   function start() {
     if (!ctx.ensurePlayable()) return;
+    fr.clock.cancel(cardTimer);
     gems = placeGems();
     digs = 0;
     found = 0;
@@ -112,6 +122,7 @@ export function mount(root, ctx) {
   return {
     unmount() {
       live = false;
+      fr.dispose();
     },
   };
 }

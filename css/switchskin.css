@@ -1,0 +1,5 @@
+/* Switch Grid (art lane, 2026-12-23): the lights are rendered lamp buttons, a domed glass in a brass bezel, lit or dark (assets/pieces/lamp-*.webp,
+   from tools/assets/game-pieces.py). The game's own .on and .press classes drive them; its press ring and glow stay. */
+html body .sg-cell { border-color: transparent; background: url('../assets/pieces/lamp-off.webp') center / calc(100% + 4px) calc(100% + 4px) no-repeat; background-origin: border-box; }
+html body .sg-cell.on { border-color: transparent; background: url('../assets/pieces/lamp-lit.webp') center / calc(100% + 4px) calc(100% + 4px) no-repeat; background-origin: border-box; box-shadow: 0 0 16px rgba(255, 190, 60, 0.75); }
+html body .sg-cell.press { border-color: #ff8fbf; }

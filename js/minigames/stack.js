@@ -39,7 +39,6 @@ export function mount(root, ctx) {
   let running = false;
   let raf = 0;
   let last = 0;
-  let timers = [];
 
   const place = (el, left, width, idx) => {
     el.style.left = left + 'px';
@@ -68,7 +67,7 @@ export function mount(root, ctx) {
     el.style.width = width + 'px';
     el.style.bottom = bottom + 'px';
     tower.append(el);
-    timers.push(setTimeout(() => el.remove(), 700));
+    fr.later(() => el.remove(), 700);
   }
 
   function frameLoop(now) {
@@ -90,7 +89,7 @@ export function mount(root, ctx) {
   }
 
   function drop() {
-    if (!running || !mover) return;
+    if (!running || !mover || fr.clock.paused) return;
     const top = blocks[blocks.length - 1];
     const topEnd = top.left + top.width;
     const mEnd = mover.x + mover.width;
@@ -139,20 +138,24 @@ export function mount(root, ctx) {
     if (r.newBest && score > 0) cue.best();
     fr.best.textContent = slabs(r.best);
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'The tower fell';
-    timers.push(
-      setTimeout(() => {
-        fr.show(heading, `You stacked ${score} slab${score === 1 ? '' : 's'} and earned ${xp} XP.`, [
-          { label: 'Try again', primary: true, onClick: start },
-          { label: 'Lobby', onClick: () => (location.hash = '#/') },
-        ]);
-      }, 650),
-    );
+    fr.later(() => {
+      fr.show(heading, `You stacked ${score} slab${score === 1 ? '' : 's'} and earned ${xp} XP.`, [
+        { label: 'Try again', primary: true, onClick: start },
+        { label: 'Lobby', onClick: () => (location.hash = '#/') },
+      ]);
+    }, 650);
   }
+
+  fr.clock.onPause(() => cancelAnimationFrame(raf));
+  fr.clock.onResume(() => {
+    if (!running) return;
+    last = performance.now();
+    raf = requestAnimationFrame(frameLoop);
+  });
 
   function start() {
     if (!ctx.ensurePlayable()) return;
-    timers.forEach(clearTimeout);
-    timers = [];
+    fr.clock.clear();
     tower.replaceChildren();
     tower.style.transform = 'translateY(0px)';
     blocks = [];
@@ -192,7 +195,7 @@ export function mount(root, ctx) {
     unmount() {
       running = false;
       cancelAnimationFrame(raf);
-      timers.forEach(clearTimeout);
+      fr.dispose();
       window.removeEventListener('keydown', onKey);
       fr.stage.removeEventListener('pointerdown', onPointer);
     },

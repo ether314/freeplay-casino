@@ -79,6 +79,7 @@
 .mg-board {
   position: relative;
   padding: 16px;
+  isolation: isolate; /* the board's own layers (the whack holes' rims) stay under the start and result card */
 }
 .mg-overlay {
   position: absolute;
@@ -94,6 +95,10 @@
 }
 .mg-overlay[hidden] {
   display: none;
+}
+.mg-overlay:focus-visible {
+  outline: 3px solid #ffe28a;
+  outline-offset: -6px;
 }
 .mg-overlay h3 {
   margin: 0;
@@ -122,6 +127,7 @@
   gap: 12px;
   width: min(100%, 360px);
   margin: 0 auto;
+  touch-action: none; /* a tap counts the moment it lands, so it is never taken for a scroll */
 }
 .wg-hole {
   position: relative;
@@ -938,6 +944,17 @@
 .ge-emerald { background: radial-gradient(circle at 35% 30%, #b8ffd9, #14a058 60%, #0a5a32); color: #22d283; }
 .ge-topaz { background: radial-gradient(circle at 35% 30%, #fff3b0, #e8a317 60%, #7a5208); color: #ffd24a; }
 .ge-amethyst { background: radial-gradient(circle at 35% 30%, #e6c9ff, #7b3fe4 60%, #3a1575); color: #b48cff; }
+/* after a wrong tap: the gem that was wanted, and the one that was tapped, crossed */
+.ge-pad.answer {
+  outline: 4px solid #fff4c2;
+  outline-offset: 4px;
+}
+.ge-pad.wrong {
+  opacity: 1;
+  outline: 4px dashed #ff6b6b;
+  outline-offset: 4px;
+  background: linear-gradient(45deg, transparent 45%, #ffffff 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, #ffffff 45% 55%, transparent 55%), #7a0d22;
+}
 .ge-pad:focus-visible {
   outline: 3px solid #ffe28a;
   outline-offset: 4px;
@@ -987,6 +1004,7 @@
   position: relative;
   width: 96px;
   height: 300px;
+  touch-action: none; /* the stop is timed from the touch, so it is never taken for a scroll */
   border: 3px solid #d9b25a;
   border-radius: 48px;
   padding: 0;
@@ -1210,3 +1228,31 @@
 
 /* Arcade table: the "Try next" game's row stands out a little. */
 .pg-arcade tr.arcade-suggested td { background: rgba(255, 215, 106, 0.08); }
+
+/* Phone held sideways: the board stays on screen. The head and the stat boxes stand beside the stage, not above it,
+   and each board is sized to the height left under the site header. Without this the bottom of Whack-a-Gem, Gem Pairs,
+   Gem Catch, High Striker and Gem Dig sat below the screen during play (the Gem Catch basket could not be seen). */
+@media (orientation: landscape) and (max-height: 430px) and (min-width: 520px) {
+  body .mg { display: grid; grid-template-columns: 160px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 10px; max-width: 780px; padding: 6px 12px; }
+  body .mg > .mg-head { grid-column: 1; grid-row: 1; gap: 4px; }
+  body .mg > .mg-head h2 { font-size: 1.25rem; }
+  body .mg > .mg-hud,
+  body .mg > .mg-hud:has(.mg-time:empty) { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 6px 0 0; }
+  body .mg > .mg-stage { grid-column: 2; grid-row: 1 / 4; align-self: start; }
+  body .mg > .mg-rules { grid-column: 1 / -1; grid-row: 4; }
+  body .mg .mg-board { padding: 6px; }
+  body .mg .wg-grid { width: min(100%, calc(100vh - 96px)); width: min(100%, calc(100dvh - 96px)); }
+  body .mg .gp-grid { width: min(100%, 212px); }
+  body .mg .gd-status { margin-bottom: 4px; }
+  body .mg .gd-grid { gap: 4px; width: min(100%, calc(100vh - 130px)); width: min(100%, calc(100dvh - 130px)); }
+  body .mg .qd-pad { width: min(100%, 210px); }
+  body .mg .hs-status { margin-bottom: 4px; }
+  body .mg .hs-gauge { height: min(230px, calc(100vh - 140px)); height: min(230px, calc(100dvh - 140px)); }
+  /* the tower and the basket field keep their 300 by 380 game units, so they are drawn smaller, not resized */
+  body .mg .st-board,
+  body .mg .gc-field { transform: scale(0.74); transform-origin: top center; margin-bottom: -99px; }
+}
+@media (orientation: landscape) and (max-height: 340px) and (min-width: 520px) {
+  body .mg .st-board,
+  body .mg .gc-field { transform: scale(0.64); margin-bottom: -137px; }
+}

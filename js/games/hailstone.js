@@ -131,7 +131,7 @@ export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     bandsRow.querySelectorAll('.hs-band').forEach((b) => b.classList.toggle('on', Number(b.dataset.b) === bandIdx));
     board.classList.add('done');
     board.dataset.steps = String(steps);
-    board.dataset.band = String(bandIdx);
+    board.dataset.tier = String(bandIdx); // not data-band: js/theme.js uses that name
     board.setAttribute('aria-label', `The number ${start} reaches 1 after ${steps} step${steps === 1 ? '' : 's'}, climbing as high as ${top}.`);
     const pay = tables()[bandIdx];
     const lineText = `${start} falls to 1 in ${steps} step${steps === 1 ? '' : 's'}`;

@@ -7,6 +7,73 @@
 - The Auto spins setup states each slot machine's real return (some said the machine keeps about 7%). Without WebGL, Vault Rush Boost now opens the boosted machine,
   and the saloon win sound plays its coins again. Cheapest Route and Symmetry Grid remember your Calm or Wild choice.
 
+## Art lane: studs and a lacquered ball in Plinko (2026-12-23)
+
+- Plinko and its Boost version now have rendered pegs and a glossy red ball that cast shadows on the board, and a shine on the slots and recent results. The layout and colors are unchanged.
+
+## Features lane: the mini-games respond to the press and wait for you (2026-12-23)
+
+- High Striker stopped its marker when your finger lifted, so a dead-center tap could score nothing. It now stops on the press, and so does Whack-a-Gem (two thumbs at once both count). Each High Striker swing starts at a different place, so it cannot be won by tapping on a beat without looking.
+- A round waits while a dialog is open or the tab is hidden: lives, time and sequences no longer run out behind the reality check or "Your numbers".
+- After a wrong tap Gem Echo shows the right gem, and Gem Dig keeps the field up with the missed gems shown, before the result card.
+- With the keyboard, Start moves you straight to the board, and a held Enter presses once. A double tap on Start no longer spends your first turn.
+- Result and hit sounds play once (cracking a lock could play the lose sound). A first play is headed "First score" instead of "New best, +525"; Quick Draw shows 0 until your first tap, and counts a tap within 100 ms of the green as too early.
+
+## Art lane: a real ladder in Ladder (2026-12-23)
+
+- Ladder and its Boost version now climb wooden rungs in brass collars on two brass rails: dark walnut while waiting, honey oak once climbed. The lobby card shows it two rungs up.
+
+## Art lane: lottery balls in Pick Three of Ten (2026-12-23)
+
+- Pick Three of Ten and its Boost version now use glossy lottery balls: ivory on the keypad, gold when picked, red for the three drawn. The lobby card shows a real draw.
+
+## Art lane: steel vaults in Vault Key (2026-12-23)
+
+- Vault Key and its Boost version now have real vault doors: steel with a brass wheel, glowing when you have the key, and swinging open on gold bars. The four cards wear the casino's card back and turn up a gold key or a padlock. The lobby card shows them.
+
+## Art lane: lamp buttons on Switch Grid (2026-12-23)
+
+- Switch Grid and its Boost version now light real lamp buttons: a domed glass in a brass frame that glows when lit and goes dark when pressed off. The lobby card shows them too.
+
+## Art lane: real gift boxes in Pick a Box (2026-12-23)
+
+- Pick a Box and its Boost version now use rendered gift boxes: wrapped with a bow while closed, then open over a heap of coins for a prize, or open and empty. The prize sits on a label at the foot of each box, and the lobby card shows the new boxes.
+
+## Art lane: readable coins and up-to-date lobby cards (2026-12-23)
+
+- The "H" and "T" on the rendered coins were so faint that heads and tails were hard to read, above all on small coins. Both letters are now dark and clear.
+- More than fifty puzzle and arcade cards in the lobby now show the game as it looks today: glossy pieces, lanterns, rendered dice and the new coins.
+- On Tightrope and Elevator Stops, the glint on the dim cells no longer looks like a stray mark beside the number.
+
+## Features lane: keyboard focus stays off a covered board (2026-12-23)
+
+- While a mini-game's start or result card is up, Tab no longer reaches the board hidden under it. When a round ends with focus on the board, focus moves to the card, so Tab goes on to "Play again".
+
+## Art lane: Gear Train and Hailstone keep their dark board (2026-12-23)
+
+- After a deal, the board on Gear Train and Hailstone (and their Boost versions) turned a washed-out gray and its text was hard to read. It now stays dark.
+
+## Art lane: machined gears on Gear Train (2026-12-23)
+
+- Gear Train's three gears are now machined pieces with raised rims, in the same colors. Pays and odds are unchanged.
+
+## Features lane: the "Next" line says it once (2026-12-23)
+
+- The lobby card read "Play your first round. 0 of 1 round." One-step goals now show no fraction; counts such as "₿9.00 of ₿50.00" or "0 of 10 games" stay.
+
+## Features lane: the mini-games fit a phone held sideways, and the start cards are clear (2026-12-23)
+
+- Held sideways, the bottom of Whack-a-Gem, Gem Pairs, Gem Catch, High Striker and Gem Dig sat below the screen during play; the Gem Catch basket could not be seen. The score boxes now stand beside the board, and each board is sized to the height left, so all nine games fit at 844 by 390 and 667 by 375. Gem Catch's basket still follows the finger exactly.
+- Whack-a-Gem's rocky holes were painted over its start card, hiding part of the instructions. Every board now stays under its start and result cards.
+
+## Art lane: glossy dominoes, lottery grid, compass and more (2026-12-23)
+
+- The dominoes, number rows, chips, bars, lottery grid, compass points and orbit discs on fourteen more games (Domino Chain, Gap Fill, Zigzag, Balance Beam, Lucky Numbers, Compass Pick, Orbit Match and others) are now glossy. Pays and odds are unchanged.
+
+## Features lane: the arcade tiles line up again (2026-12-23)
+
+- High Striker's lobby blurb wrapped to a third line on a phone and stretched its row of tiles. It now reads "Arcade · five swings · points and XP only", like the other mini-games. The features lane's own check (541 checks) passes again: it now reads text with no-break spaces as plain spaces, and its weekly-challenge scenario no longer depends on the week it runs in.
+
 ## Art lane: lanterns, hand cards and more glossy tiles (2026-12-23)
 
 - Lantern Row hangs rendered paper lanterns, lit and dark. Bridge Hands deals the real card faces. The tiles on a dozen more games (Domino Links, Seating Chart, Hat Check, Mailbox Mix, Star Pair, Lattice Walk, Bracket Pick and others) and the beads of Bead String are now glossy. Pays and odds are unchanged.
