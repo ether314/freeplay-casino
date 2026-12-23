@@ -1,3 +1,7 @@
+## Art lane: lamp buttons on Switch Grid (2026-12-23)
+
+- Switch Grid and its Boost version now light real lamp buttons: a domed glass in a brass frame that glows when lit and goes dark when pressed off. The lobby card shows them too.
+
 ## Art lane: real gift boxes in Pick a Box (2026-12-23)
 
 - Pick a Box and its Boost version now use rendered gift boxes: wrapped with a bow while closed, then open over a heap of coins for a prize, or open and empty. The prize sits on a label at the foot of each box, and the lobby card shows the new boxes.

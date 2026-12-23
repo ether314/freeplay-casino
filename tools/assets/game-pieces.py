@@ -23,6 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
 
@@ -569,9 +570,9 @@ def p_pick_star():
     o.rotation_euler = (math.radians(96), 0, math.radians(8))
 
 
-def gloss(name, hw, hh, p, q, edge, dome, depth):
+def gloss(name, hw, hh, p, q, edge, dome, depth, m=None, view=None):
     """A grey moulded shape seen head on: a superellipse outline (p, q set how square each side is), rounded at the rim and a little domed."""
-    front(name, 2 * hw, 1.0, True)
+    front(name, view or 2 * hw, 1.0, True)
     bpy.context.scene.view_settings.exposure = 0.0
     n_t, n_r = 144, 40
     verts, faces = [(0.0, -(depth + dome), 1.0)], []
@@ -592,7 +593,7 @@ def gloss(name, hw, hh, p, q, edge, dome, depth):
             faces.append((a + i, b + i, b + (i + 1) % n_t, a + (i + 1) % n_t))
     me = bpy.data.meshes.new(name)
     me.from_pydata(verts, [], faces)
-    me.materials.append(G.mat("#7d7d7d", 0.22, coat=0.6))
+    me.materials.append(m() if m else G.mat("#7d7d7d", 0.22, coat=0.6))  # `m` makes the material after the studio, which empties the file
     for poly in me.polygons:
         poly.use_smooth = True
     G.link(bpy.data.objects.new(name, me))
@@ -772,6 +773,44 @@ def p_gift_win():
 
 def p_gift_empty():
     giftbox("gift-empty", "empty")
+
+
+# ---------------- Switch Grid's lights: a domed square glass in a brass bezel, lit from inside or dark
+def lamp(name, lit):
+    def glass():
+        if not lit:
+            return G.mat("#3b2c5c", 0.1, coat=1.0, spec=0.8)
+        m = G.mat("#ffcf4a", 0.14, coat=1.0, emit=0.8)
+        nt = m.node_tree
+        tc, dist = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeVectorMath")
+        dist.operation = "DISTANCE"
+        dist.inputs[1].default_value = (-0.1, -0.55, 1.12)
+        mr, ramp = nt.nodes.new("ShaderNodeMapRange"), nt.nodes.new("ShaderNodeValToRGB")
+        mr.inputs["From Max"].default_value = 1.0
+        ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[0].color = 0.05, G.lin("#fffbe0")
+        ramp.color_ramp.elements[1].position, ramp.color_ramp.elements[1].color = 0.95, G.lin("#e8960a")
+        nt.links.new(tc.outputs["Object"], dist.inputs[0])
+        nt.links.new(dist.outputs["Value"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
+        for socket in ("Emission Color", "Base Color"):
+            nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs[socket])
+        return m
+
+    gloss(name, 0.8, 0.8, 7, 7, 5, 0.1, 0.4, m=glass, view=2.0)
+    hw, p = 0.86, 7
+    outline = []
+    for i in range(96):
+        c, s = math.cos(2 * math.pi * i / 96), math.sin(2 * math.pi * i / 96)
+        outline.append((hw * math.copysign(abs(c) ** (2 / p), c), -0.08, 1.0 + hw * math.copysign(abs(s) ** (2 / p), s)))
+    G.tube(outline, 0.11, G.brass() if lit else G.mat("#8a7450", 0.3, metal=1.0), cyclic=True, smooth=False)
+
+
+def p_lamp_lit():
+    lamp("lamp-lit", True)
+
+
+def p_lamp_off():
+    lamp("lamp-off", False)
 
 
 def main():

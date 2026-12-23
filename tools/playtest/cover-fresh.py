@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 A = os.path.join(ROOT, 'tools', 'assets')
 FLOOR_DB, MOST_CHANGED, MOVING_MOST = 35.5, 0.003, 0.12
-MOVING = {'plinko', 'crash', 'mines', 'keno', 'pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust', 'roulette', 'strike', 'blackjack'}
+MOVING = {'plinko', 'crash', 'mines', 'keno', 'pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust', 'roulette', 'strike', 'blackjack', 'switchgrid'}
 
 
 def opt(name):
