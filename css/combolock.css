@@ -34,6 +34,6 @@
 }
 
 /* The dials' windows are Blender renders (art lane, tools/assets/game-pieces.py): an ivory drum in a brass frame, green for a match, dark for a miss. */
-.clk-digit { background: url(../assets/pieces/drum.webp) center / 100% 100% no-repeat; border-color: transparent; }
+.clk-digit { background: url(../assets/pieces/drum.webp) center / 100% 100% no-repeat; border-color: transparent; font-size: 28px; line-height: 1; }
 .clk-digit.hit { background: url(../assets/pieces/drum-hit.webp) center / 100% 100% no-repeat; }
 .clk-digit.miss { background: url(../assets/pieces/drum-miss.webp) center / 100% 100% no-repeat; }

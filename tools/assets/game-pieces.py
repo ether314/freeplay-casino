@@ -152,11 +152,11 @@ def p_door_closed():
     for z, h in ((2.38, 0.46), (0.52, 0.62)):
         G.box((1.26, 0.12, h), panel, (0, -0.07, z), round_=0.07)
     # the brass plate the game writes the number and its state on
-    G.box((1.3, 0.09, 0.98), G.brass(), (0, -0.1, 1.45), round_=0.04)
-    G.box((1.16, 0.06, 0.84), G.mat("#ecd8a8", 0.34, metal=0.35, coat=0.4), (0, -0.145, 1.45), round_=0.03)
+    G.box((1.34, 0.09, 1.22), G.brass(), (0, -0.1, 1.5), round_=0.04)
+    G.box((1.24, 0.06, 1.12), G.mat("#f2e2b8", 0.4, metal=0.2, coat=0.3, emit=0.06), (0, -0.145, 1.5), round_=0.02)
     for sx in (-1, 1):
         for sz in (-1, 1):
-            G.sphere(0.028, G.steel(0.2), (sx * 0.6, -0.16, 1.45 + sz * 0.45))
+            G.sphere(0.028, G.steel(0.2), (sx * 0.63, -0.16, 1.5 + sz * 0.57))
     G.sphere(0.11, G.gold(0.14), (0.62, -0.2, 0.93))
     G.cyl(0.045, 0.14, G.brass(), (0.62, -0.1, 0.93), (90, 0, 0), round_=0)
 
@@ -403,7 +403,7 @@ def drum(name, color, emit):
     G.cyl(0.9, 1.56, body, (0, 0.55, 0.82), (0, 90, 0), round_=0.03)  # the drum's curve catches the light in a band
     brass = G.gold(0.22)
     for z in (0.09, 1.55):
-        G.box((1.96, 0.3, 0.16), brass, (0, -0.4, z), round_=0.07)
+        G.box((1.96, 0.3, 0.11), brass, (0, -0.4, z), round_=0.05)
     for x in (-0.9, 0.9):
         G.box((0.18, 0.3, 1.6), brass, (x, -0.4, 0.82), round_=0.07)
         for z in (0.2, 1.44):
@@ -411,11 +411,11 @@ def drum(name, color, emit):
 
 
 def p_drum():
-    drum("drum", "#f6efdc", 0.12)
+    drum("drum", "#fdf7e6", 0.34)
 
 
 def p_drum_hit():
-    drum("drum-hit", "#5fd68c", 0.16)
+    drum("drum-hit", "#72e39c", 0.34)
 
 
 def p_drum_miss():

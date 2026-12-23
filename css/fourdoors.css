@@ -34,3 +34,6 @@
   .fourdoors .chips .chip { width: 40px; height: 40px; font-size: 12px; }
   .fourdoors .bet-line { gap: 6px; row-gap: 4px; }
 }
+
+/* the number sits on the door's brass plate, not on the wood above it (the contrast check reads what is behind the digit) */
+.fdr-door b { position: relative; top: 6px; }

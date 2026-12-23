@@ -28,3 +28,6 @@
   .threedoors .hint { display: none; }
   .threedoors .bj-panel { gap: 6px; }
 }
+
+/* the number sits on the door's brass plate, not on the wood above it (the contrast check reads what is behind the digit) */
+.tdr-door b { position: relative; top: 5px; }

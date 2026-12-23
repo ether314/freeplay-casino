@@ -25,7 +25,7 @@
 }
 
 /* The squares are Gem Dig's rendered earth tiles (assets/gemdig/plates.webp: packed earth, an empty pit, a lit pit, a pit with an ember) and a gold tile for the treasure (art lane). */
-.tdg-cell.tdg-cell { background: url(../assets/gemdig/plates.webp) 0 0 / 400% 100% no-repeat; color: #fffdf6; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
-.tdg-cell.tdg-cell.far { background-position: 33.333% 0; color: #d9d3ea; }
-.tdg-cell.tdg-cell.near { background-position: 100% 0; }
+.tdg-cell.tdg-cell { --p: 0%; background: linear-gradient(rgba(16, 9, 2, 0.24), rgba(16, 9, 2, 0.24)), url(../assets/gemdig/plates.webp) var(--p) 0 / 400% 100% no-repeat; color: #fffdf6; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+.tdg-cell.tdg-cell.far { --p: 33.333%; color: #d9d3ea; }
+.tdg-cell.tdg-cell.near { --p: 100%; }
 .tdg-cell.tdg-cell.hit { background: url(../assets/pieces/tile-lit.webp) center / 100% 100% no-repeat; color: #1b1230; text-shadow: none; }
