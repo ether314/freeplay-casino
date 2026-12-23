@@ -4,6 +4,10 @@
 - Opening a second or later chest in a week says which one it was.
 - The Progress page marks a best you set today.
 
+## Art lane: a real rope in Tightrope (2026-12-23)
+
+- Tightrope's walker is a gold ball on a hemp rope.
+
 ## Features lane: small helps in three mini-games (2026-12-23)
 
 - Lockpick rings a digit in green once a guess shows it is right.

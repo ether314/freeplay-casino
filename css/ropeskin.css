@@ -1,0 +1,7 @@
+/* Tightrope (art lane, 2026-12-23): the rendered hemp rope of Tug of War (assets/pieces/tug-rope.webp) runs across the seven steps, and the marker
+   is a rendered gold ball standing on it. The fall mark, the edges and where the marker goes are the game's. */
+html body .trp-rope { position: relative; }
+html body .trp-rope::after { content: ''; position: absolute; left: -4px; right: -4px; bottom: 6px; height: 11px; pointer-events: none; z-index: 1; background: url('../assets/pieces/tug-rope.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.55)); }
+html body .trp-cell b { position: relative; z-index: 2; padding-bottom: 0; margin-bottom: 12px; }
+html body .trp-cell.here:not(.fell) b { width: 24px; height: 24px; color: transparent; background: url('../assets/pieces/ball-gold.webp') center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); }
+html body .trp-cell.fell b { margin-bottom: 17px; }
