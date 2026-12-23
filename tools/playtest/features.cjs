@@ -2712,6 +2712,45 @@ const scenarios = {
     t.check('the summary arrives with the file', JSON.stringify(got) === JSON.stringify(past), JSON.stringify(got));
   },
 
+  async waitsrule(t) {
+    // Each timed game's rules say what happens when you switch away.
+    const page = await t.page();
+    for (const id of ['whack', 'catch', 'stack', 'strike', 'reaction']) {
+      await open(page, t.base, '#/' + id);
+      const rules = await page.locator('.mg-rules').textContent();
+      t.check(`${id}: the rules say what switching away does`, /Switch away and /.test(rules), rules.slice(-60));
+    }
+  },
+
+  async topslab(t) {
+    // The tower's result says how wide its top slab was. The first drop lands near the middle, the rest run out.
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    await start(page);
+    for (let i = 0; i < 40 && !(await page.locator('.mg-overlay:not([hidden]) h3').count()); i++) {
+      await page.keyboard.press('Space');
+      await page.waitForTimeout(650);
+    }
+    await finished(page, 5000);
+    const words = await overlayText(page);
+    const score = Number(/You stacked (\d+)/.exec(words)?.[1]);
+    const width = Number(/top slab was (\d+)% as wide as the base\./.exec(words)?.[1]);
+    t.check('the result names the top slab\'s width, or none for an empty tower', score ? width >= 1 && width <= 100 : Number.isNaN(width), words);
+  },
+
+  async strikeframe(t) {
+    // A first frame stamped before the swing was set up must not step the marker back over the middle and tick twice.
+    const page = await t.page();
+    await page.addInitScript(() => { const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (fn) => raf((now) => fn(window.__late ? now - 40 : now)); });
+    await open(page, t.base, '#/strike');
+    // the start is pinned just past the middle, on the way up
+    await page.evaluate(() => { window.__sfxLog = []; window.__late = true; Math.random = () => 0.005; });
+    await start(page);
+    await page.waitForTimeout(200);
+    const ticks = await page.evaluate(() => window.__sfxLog.filter((e) => e.name === 'tick').length);
+    t.check('no tick before the marker comes back to the middle', ticks === 0, String(ticks));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
@@ -4662,6 +4701,8 @@ const scenarios = {
       await page.setViewportSize({ width: w, height: ht });
       for (const [id, sel] of Object.entries(controls)) {
         await open(page, t.base, '#/' + id);
+        // the pointer left where the last Start was can sit on this one's bottom edge: the 1px hover lift then never settles
+        await page.mouse.move(0, 0);
         await start(page);
         await page.waitForTimeout(150);
         const boxes = await page.locator(sel).evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), Math.round(r.left), Math.round(r.right), Math.round(Math.min(r.width, r.height))]; }));

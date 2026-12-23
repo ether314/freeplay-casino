@@ -2,6 +2,15 @@
 
 - Mines now shows an emerald cut with real facets, a cast-iron bomb with a twisted fuse and sparks, and a rendered fireball in place of a flat octagon, a smooth ball and a cartoon star. Crash uses the same blast, and the lobby picture shows the new emeralds.
 
+## Features lane: High Striker's ticks (2026-12-23)
+
+- High Striker no longer sometimes ticks twice extra as a swing starts.
+
+## Features lane: what happens when you look away (2026-12-23)
+
+- The timed mini-games' rules say that switching away pauses the round.
+- Stack Tower's result says how wide your top slab was.
+
 ## Art lane: Orbit Match's pieces (2026-12-23)
 
 - The typed symbols on the discs are now a rendered gold star, crown, emerald and ruby.

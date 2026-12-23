@@ -21,7 +21,7 @@ export function mount(root, ctx) {
   const fr = frame({
     title: 'Stack Tower',
     timeLabel: 'Perfect',
-    rules: 'Tap, click or press Space to drop each slab onto the one below. The overhang falls away. A perfect drop keeps its full width. Miss the tower completely and it ends.',
+    rules: 'Tap, click or press Space to drop each slab onto the one below. The overhang falls away. A perfect drop keeps its full width. Miss the tower completely and it ends. Switch away and the round waits for you.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
@@ -167,7 +167,8 @@ export function mount(root, ctx) {
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'The tower fell';
     fr.later(() => {
       const run = longRow > 1 ? ` Longest perfect run: ${longRow} in a row.` : '';
-      fr.show(heading, `You stacked ${score} slab${score === 1 ? '' : 's'} and earned ${xp} XP.${run}`, [
+      const top = score ? ` The top slab was ${Math.max(1, Math.round((blocks.at(-1).width / BASE_W) * 100))}% as wide as the base.` : '';
+      fr.show(heading, `You stacked ${score} slab${score === 1 ? '' : 's'} and earned ${xp} XP.${top}${run}`, [
         { label: 'Try again', primary: true, onClick: start },
         { label: 'Lobby', onClick: () => (location.hash = '#/') },
       ]);

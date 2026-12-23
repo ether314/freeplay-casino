@@ -19,7 +19,7 @@ export function mount(root, ctx) {
   const fr = frame({
     title: 'High Striker',
     timeLabel: 'Swing',
-    rules: 'The marker rises and falls up the gauge. Tap to stop it. The middle scores the most, and the score falls off quickly away from it. Five swings. With the keyboard, Tab to the gauge and press Enter or Space.',
+    rules: 'The marker rises and falls up the gauge. Tap to stop it. The middle scores the most, and the score falls off quickly away from it. Five swings. With the keyboard, Tab to the gauge and press Enter or Space. Switch away and the swing waits for you.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
@@ -45,10 +45,12 @@ export function mount(root, ctx) {
   // The marker moves on a sine wave. Each swing is a little quicker than the one before.
   // The position is a function of the clock, so a stop records the right place even if animation frames arrive late.
   const position = (now) => 50 + 50 * Math.sin((2 * Math.PI * (now - t0)) / period);
-  function tick(now) {
+  function tick() {
     if (!live) return;
     const was = pos;
-    pos = position(now);
+    // the clock now, not the frame's timestamp: that can be a little older than the swing's start, and stepping back over
+    // the middle and forward again sounded two extra ticks
+    pos = position(performance.now());
     marker.style.bottom = `${pos}%`;
     if ((was - 50) * (pos - 50) < 0) cue.miss(); // a tick as the marker passes the middle, for the ear (sound on)
     raf = requestAnimationFrame(tick);

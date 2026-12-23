@@ -77,10 +77,10 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **High Striker's marker keeps running behind a dialog** (it has no pause hook, so the swing is wherever it is when
-      you return). Check: the marker stands still while covered.
-- [ ] **The mini-games' rules line says a round pauses** when you look away. Check: the line holds it.
-- [ ] **Stack Tower's result says how wide the last slab was** against the first. Check: the card names it.
+- [ ] **Gem Catch's result says how many gems and bombs** went into the score, beside its crowns. Check: the card holds it.
+- [ ] **Whack-a-Gem's result says how many taps hit** out of how many gems rose. Check: the card holds both.
+- [ ] **A keyboard way back to the lobby from a result card** is one Tab away: check the order is Play again, then Lobby.
+      Check: Tab from the card lands on them in turn.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -262,6 +262,15 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **High Striker's two stray ticks (2026-12-23).** A first animation frame stamped earlier than the swing's start stepped
+  the marker back over the middle and forward again. `tick()` reads the clock itself now. Check: `features.cjs`
+  strikeframe (2 ticks without the fix, 0 with it).
+
+- **What switching away does; the tower's top slab (2026-12-23).** The five timed games' rules say the round waits (Quick
+  Draw: starts over); Stack Tower's result names the top slab's width against the base. High Striker already paused (that
+  queued item was wrong). `landscape` failed once the merged layout put the test's resting pointer on a Start button's
+  bottom edge (hover lift flicker); it moves the pointer away. Checks: `features.cjs` waitsrule, topslab.
 
 - **A beat before a round resumes; last week in the export (2026-12-23).** Back from a hidden tab or a dialog, a round on
   screen with something moving (an animation loop or a waiting timer) holds 900 ms under "Get ready…"; a still board
