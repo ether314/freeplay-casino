@@ -620,6 +620,87 @@ const scenarios = {
     t.check('no page errors in any tab', errors.length === 0, errors.slice(0, 3).join(' | '));
   },
 
+  async heldtabs(t) {
+    // A tab whose storage events are held back still catches up on its next tick and when it comes back from the
+    // back/forward cache, and never writes its old copy over a newer save as it closes.
+    const errors = [];
+    const shows = (p, text) => p.waitForFunction((want) => document.querySelector('.bal-num')?.textContent === want, text, { polling: 200, timeout: 8000 }).then(() => true, () => false);
+    const ctx = (await t.page()).context();
+    const writer = await newTab(t, ctx, 'css/app.css', errors);
+    const day = today();
+    await writeSave(writer, { balance: 10000, day, claimedDay: day });
+
+    const ticking = await newTab(t, ctx, '#/', errors, () => {
+      const add = window.addEventListener.bind(window);
+      window.addEventListener = (type, ...rest) => { if (type !== 'storage') add(type, ...rest); };
+    });
+    await writeSave(writer, { balance: 4200 });
+    t.check('with no storage event, the next tick redraws the newer balance', await shows(ticking, '₿42.00'), await ticking.locator('.bal-num').textContent());
+    await ticking.close();
+
+    const cached = await newTab(t, ctx, '#/', errors, HELD);
+    await writeSave(writer, { balance: 3100 });
+    await cached.bringToFront();
+    await cached.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+    t.check('back from the back/forward cache, it redraws the newer balance', await shows(cached, '₿31.00'), await cached.locator('.bal-num').textContent());
+
+    await writeSave(writer, { balance: 2000, stats: { rounds: 7 } });
+    await cached.goto('about:blank'); // leaving fires pagehide, as closing the tab does
+    const st = await state(writer);
+    t.check('closing it leaves the newer save as it was', st.balance === 2000 && st.stats.rounds === 7, JSON.stringify({ balance: st.balance, rounds: st.stats.rounds }));
+    t.check('no page errors in any tab', errors.length === 0, errors.slice(0, 3).join(' | '));
+  },
+
+  async remotequiet(t) {
+    // Progress made in another tab is drawn here, and nothing more: no unlock written from this tab, no toast, no sound.
+    const errors = [];
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const writer = await newTab(t, page.context(), 'css/app.css', errors);
+    await page.bringToFront();
+    await page.evaluate(() => { window.__sfxLog = []; });
+    const day = today();
+    await writeSave(writer, { xp: 400, day, claimedDay: day, stats: { rounds: 100 } });
+    const seen = await toastsFor(page, 3600); // the level-up sound waits 2.6 s behind a win
+    t.check('the lobby card shows the level reached in the other tab', /^Level 5/.test((await page.locator('.pg-level').textContent()) || ''), await page.locator('.pg-level').textContent());
+    const st = await state(page);
+    t.check('this tab writes no unlock of its own', Object.keys(st.achievements || {}).length === 0, JSON.stringify(st.achievements));
+    t.check('no toast for the other tab\'s level or unlocks', seen.length === 0, JSON.stringify(seen));
+    const sounds = (await page.evaluate(() => window.__sfxLog)).map((e) => e.name);
+    t.check('no level-up sound here', !sounds.includes('levelup'), JSON.stringify(sounds));
+    t.check('no page errors in any tab', errors.length === 0, errors.slice(0, 3).join(' | '));
+  },
+
+  async quietsave(t) {
+    // Another window saves the time played every 15 seconds. That alone does not rebuild the Progress page here, and a
+    // change that does rebuild it keeps the keyboard focus and the ticked filter.
+    const errors = [];
+    const page = await t.page();
+    await open(page, t.base, '#/progress');
+    await page.evaluate("import('/js/store.js').then((m) => m.setRealityMinutes(30))"); // makes the save
+    const writer = await newTab(t, page.context(), 'css/app.css', errors);
+    await page.bringToFront();
+    const wins = page.locator('.pg-filter', { hasText: 'Wins' });
+    const box = page.locator('.pg-locked-box');
+    await box.check();
+    await wins.focus();
+    await page.evaluate(() => { window.__held = document.activeElement; });
+    await writeSave(writer, { stats: { seconds: 900 } });
+    await page.waitForTimeout(700);
+    t.check('a save of time played alone rebuilds nothing', await page.evaluate(() => window.__held.isConnected && document.activeElement === window.__held), await page.evaluate(() => `${document.activeElement.tagName} ${document.activeElement.className}`));
+    t.check('and the filter stays ticked', await box.isChecked());
+
+    await writeSave(writer, { xp: 400, achievements: { 'first-round': 1000 } });
+    await page.waitForFunction(() => document.querySelector('.pg-big')?.textContent === '5', null, { polling: 200, timeout: 5000 }).catch(() => {});
+    t.check('a real change from the other tab is drawn', (await page.locator('.pg-big').textContent()) === '5');
+    const focused = () => page.evaluate(() => `${document.activeElement.tagName} ${document.activeElement.textContent.slice(0, 20)}`);
+    t.check('the focused filter button keeps the focus through the rebuild', (await focused()) === 'BUTTON Wins', await focused());
+    t.check('Locked only stays ticked and keeps hiding the unlocked rows', (await box.isChecked()) && (await page.locator('.pg-ach.on').count()) === 1 && (await page.locator('.pg-ach.on:visible').count()) === 0);
+    await page.locator('.pg-filter', { hasText: 'Bets' }).press('Enter');
+    t.check('a filter pressed with the keyboard keeps the focus', (await focused()) === 'BUTTON Bets', await focused());
+    t.check('no page errors in any tab', errors.length === 0, errors.slice(0, 3).join(' | '));
+  },
+
   async midnight(t) {
     // A tab left open past midnight rolls over on its own: the claims open again and Monday starts a new week.
     const W = await weekly();

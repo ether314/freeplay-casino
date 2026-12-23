@@ -180,8 +180,12 @@ function save() {
     /* private mode etc.: keep playing in memory */
   }
 }
-/** Another tab saved since this one last did: take its copy. Returns true when it did. A stored text that is not a save is left alone. */
-function sync() {
+// The save as the screens show it, in one key order: all but the time played, which another tab saves every 15 seconds.
+const shown = (s) => JSON.stringify(s, (k, v) => (k === 'seconds' ? 0 : isObj(v) ? Object.fromEntries(Object.entries(v).sort()) : v));
+/** Another tab saved since this one last did: take its copy. Returns true when it did. A stored text that is not a save is
+ *  left alone. With `redraw` the listeners are told, unless only the time played moved on: a screen that rebuilt itself
+ *  for that would drop keyboard focus every 15 seconds. */
+function sync(redraw = false) {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw || raw === seen || !isObj(JSON.parse(raw))) return false;
@@ -189,8 +193,10 @@ function sync() {
     return false;
   }
   const xp = state.xp;
+  const before = redraw ? shown(state) : '';
   state = load();
   sessionStartXp = Math.max(0, sessionStartXp + state.xp - xp); // XP made in another tab is not this visit's
+  if (redraw && shown(state) !== before) emit(true);
   return true;
 }
 /** `remote` is true when the change came from another tab: a listener may redraw then, and must not write. */
@@ -372,7 +378,7 @@ export function startBreak(minutes) {
 
 /** js/main.js calls this once a second while the page is visible. */
 export function tickSecond() {
-  if (sync()) emit(true); // a tab whose storage events were held back catches up here
+  sync(true); // a tab whose storage events were held back catches up here
   // Midnight passed, or the computer slept through it, with this tab open: start the new day and redraw, so the claims open
   // again. A tab nobody is looking at rolls over when it is next seen. (No midnight timer: it would drift through sleep.)
   if (drawnDay !== today()) {
@@ -641,8 +647,8 @@ window.addEventListener('pagehide', () => {
   if (!sync()) save(); // a tab left open from before never writes over a newer save
 });
 window.addEventListener('storage', (e) => {
-  if (e.key === KEY && sync()) emit(true);
+  if (e.key === KEY) sync(true);
 });
 window.addEventListener('pageshow', (e) => {
-  if (e.persisted && sync()) emit(true); // back from the back/forward cache
+  if (e.persisted) sync(true); // back from the back/forward cache
 });

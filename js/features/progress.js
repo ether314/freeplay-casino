@@ -307,8 +307,20 @@ export function mount(root, ctx) {
   const page = h('section', { class: 'pg-page' });
   root.append(page);
   let filter = 'all'; // chip history filter: all | bet | win | claim
+  let achShow = 'all'; // the achievements shown: all | locked | unlocked
+  // A redraw replaces every control, so the one holding keyboard focus is found again by what it is and reads.
+  const what = (el) => `${el.tagName} ${el.className.replace(/ on$/, '')} ${el.getAttribute('href')} ${el.textContent}`;
+  const alike = (key) => [...page.querySelectorAll('a[href], button, input')].filter((el) => what(el) === key);
 
   function render() {
+    const held = page.contains(document.activeElement) ? document.activeElement : null;
+    const key = held && what(held);
+    const nth = held ? alike(key).indexOf(held) : 0;
+    draw();
+    if (held) alike(key)[nth]?.focus({ preventScroll: true });
+  }
+
+  function draw() {
     const st = store.getState();
     const lb = levelBar(st.xp);
     const history = store.getHistory().filter((e) => filter === 'all' || e.k === filter).slice(0, 40);
@@ -329,11 +341,15 @@ export function mount(root, ctx) {
     // The list is built once per render; the checkbox above hides the unlocked rows in place.
     const achs = h('ul', { class: 'pg-achs' });
     // Two boxes filter the list in place: Locked only and Unlocked only (ticking one unticks the other).
-    const applyAchFilter = () => achs.querySelectorAll('.pg-ach').forEach((li) => {
-      li.hidden = (lockedBox.checked && li.classList.contains('on')) || (unlockedBox.checked && !li.classList.contains('on'));
-    });
-    const lockedBox = h('input', { type: 'checkbox', class: 'pg-locked-box', onchange: () => { if (lockedBox.checked) unlockedBox.checked = false; applyAchFilter(); } });
-    const unlockedBox = h('input', { type: 'checkbox', class: 'pg-unlocked-box', onchange: () => { if (unlockedBox.checked) lockedBox.checked = false; applyAchFilter(); } });
+    const applyAchFilter = () => {
+      lockedBox.checked = achShow === 'locked';
+      unlockedBox.checked = achShow === 'unlocked';
+      achs.querySelectorAll('.pg-ach').forEach((li) => {
+        li.hidden = (achShow === 'locked' && li.classList.contains('on')) || (achShow === 'unlocked' && !li.classList.contains('on'));
+      });
+    };
+    const lockedBox = h('input', { type: 'checkbox', class: 'pg-locked-box', onchange: () => { achShow = lockedBox.checked ? 'locked' : 'all'; applyAchFilter(); } });
+    const unlockedBox = h('input', { type: 'checkbox', class: 'pg-unlocked-box', onchange: () => { achShow = unlockedBox.checked ? 'unlocked' : 'all'; applyAchFilter(); } });
     const badges = ACHIEVEMENTS.map((a) => {
       const when = st.achievements[a.id];
       return h(
@@ -345,6 +361,7 @@ export function mount(root, ctx) {
       );
     });
     achs.append(...badges);
+    applyAchFilter(); // the ticked box holds through a redraw
 
     const rows = history.map((e) => {
       const game = e.g ? (ctx.games.find((g) => g.id === e.g)?.name ?? GAME_NAMES[e.g] ?? e.g) : 'Lobby';
