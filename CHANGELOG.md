@@ -1,3 +1,7 @@
+## Games lane: Yacht keys and dialogs (2026-12-23)
+
+- In Yacht, pressing 1 to 5 while a dialog is open no longer holds a die behind it.
+
 ## Features lane: a warning when nothing is being saved (2026-12-23)
 
 - If your browser blocks or refuses saving, the lobby and the Progress page now say your progress will not be kept.
