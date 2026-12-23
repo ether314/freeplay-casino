@@ -239,7 +239,8 @@ export function mount(root, ctx) {
 
   placeBasket();
   drawLives();
-  fr.show('Gem Catch', 'Gems fall from the top. Slide the basket under them. Three lives: a missed gem or a bomb costs one.', [{ label: 'Start', primary: true, onClick: start }]);
+  const toBeat = store.getState().arcade.best[ID];
+  fr.show('Gem Catch', 'Gems fall from the top. Slide the basket under them. Three lives: a missed gem or a bomb costs one.' + (toBeat ? ` Your best: ${toBeat} points.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

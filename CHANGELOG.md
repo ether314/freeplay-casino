@@ -1,3 +1,9 @@
+## Features lane: hear the gems, play them by number (2026-12-23)
+
+- Each gem in Gem Echo has its own note, so you can remember a sequence by ear.
+- With a keyboard, 1 to 4 play Gem Echo and 1 to 9 tap the holes in Whack-a-Gem.
+- Gem Catch, High Striker and Gem Dig show your record on their start cards.
+
 ## Features lane: new titles and counts (2026-12-23)
 
 - A level that gives you a new title says so.

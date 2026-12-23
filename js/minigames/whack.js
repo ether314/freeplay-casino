@@ -2,7 +2,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, newBestHeading, onPress } from './frame.js';
+import { frame, newBestHeading, onPress, numberKeys } from './frame.js';
 import * as cue from './cue.js';
 import { winSparkles } from '../fx.js';
 
@@ -15,7 +15,7 @@ const GOLD_LIFE = 0.65; // a golden gem hides sooner than the others
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Whack-a-Gem',
-    rules: 'Tap a gem while it is up: +10. A crown is worth +30, and a rare golden gem +50, but it hides sooner. Bombs cost 15. Misses are free. You have 30 seconds. With the keyboard, Tab to a hole and press Enter.',
+    rules: 'Tap a gem while it is up: +10. A crown is worth +30, and a rare golden gem +50, but it hides sooner. Bombs cost 15. Misses are free. You have 30 seconds. With the keyboard, keys 1 to 9 tap the holes row by row (a number pad works as it is laid out), or Tab to a hole and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
@@ -156,9 +156,11 @@ export function mount(root, ctx) {
   const toBeat = store.getState().arcade.best[ID];
   fr.show('Whack-a-Gem', 'Gems pop out of nine holes. Tap them before they hide. Bombs cost points, so watch for the black ones.' + (toBeat ? ` Your best: ${toBeat} points.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
+  const dropKeys = numberKeys(holes.length, hit, { pad: true });
   return {
     unmount() {
       running = false;
+      dropKeys();
       clearInterval(tick);
       holes.forEach(clearHole);
       fr.dispose();
