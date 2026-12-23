@@ -2,6 +2,11 @@
 
 - Quick Draw's pad is a rendered arcade dome button with a chrome bezel: purple while waiting, red if too early, green to go, gold on a hit.
 
+## Features lane: room between the chip columns (2026-12-23)
+
+- On narrow phones the chip history and daily totals no longer run their columns together.
+- Gem Dig's start card says that a count includes the corners.
+
 ## Art lane: the urn at Urn Draw (2026-12-23)
 
 - Urn Draw and its Boost show the urn the balls are drawn from: a rendered glass urn holding the game's three red, two blue and one gold.

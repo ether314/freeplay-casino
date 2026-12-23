@@ -137,7 +137,7 @@ export function mount(root, ctx) {
   status.textContent = `${DIGS} digs. ${GEMS} gems hidden in the field.`;
   fr.time.textContent = digsLeft();
   const full = store.getState().stats.digFull || 0;
-  fr.show('Gem Dig', 'Dig for three hidden gems with twelve digs. An empty cell shows how many gems touch it.' + (full ? ` All three found ${full === 1 ? 'once' : `${full} times`} on record.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
+  fr.show('Gem Dig', 'Dig for three hidden gems with twelve digs. An empty cell shows how many gems touch it, corners included.' + (full ? ` All three found ${full === 1 ? 'once' : `${full} times`} on record.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

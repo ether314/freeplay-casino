@@ -77,10 +77,10 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Dig's start card says how to read a count** with one worked line. Check: the card holds it at 320 px.
-- [ ] **The Progress page's chip history table reads well at 320 px:** screenshot it and fix what crowds. Check: a named
-      finding and its check, or a note that there is none.
-- [ ] **Quick Draw's result lists the five taps** as a row of marks, fastest one picked out. Check: the row has five.
+- [ ] **The achievements list reads well at 320 px:** screenshot it and fix what crowds. Check: a named finding and its
+      check, or a note that there is none.
+- [ ] **The weekly challenges say how many days are left on each card's line** only once, not repeated. Check: read the card.
+- [ ] **A mini-game's result card names the next star's score** when one is close (within a tenth). Check: the card holds it.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -260,6 +260,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Chip tables at 320, Gem Dig's start card (2026-12-23).** The history and daily totals tables get 4 px between
+  columns (app.css leaves 1 px, so words and amounts ran together); Gem Dig's start card says corners count. The queued
+  Quick Draw taps row already existed. Check: `features.cjs` historygaps.
 
 - **Echo's run, what is left today, a tidier table at 320 (2026-12-23).** Gem Echo's best names its longest run; the
   Today card lists what is still open; in the Arcade table's stacked rows the notes fit one line ("First: +15 XP",
