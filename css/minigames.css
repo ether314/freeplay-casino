@@ -2080,3 +2080,7 @@ body .pg-unsaved[hidden] { display: none; }
 /* Fast taps on a stage are not a double-tap zoom, and a finger held on a board selects nothing and opens no menu. */
 .mg-stage { touch-action: manipulation; }
 body .mg .mg-board { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* The round's score is past the saved best (frame.js). */
+body .mg .mg-stat.mg-ahead { background: #fff3c4; border-color: #e0a100; box-shadow: 0 0 0 2px #ffcf3d; }
+body .mg .mg-stat.mg-ahead span { color: #6b4500; font-weight: 800; white-space: nowrap; letter-spacing: 0.01em; }
+body .mg .mg-stat.mg-ahead strong { color: #4a2f00; }

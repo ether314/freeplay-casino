@@ -2938,6 +2938,48 @@ const scenarios = {
     t.check('a save with every top score has earned every arcade achievement', got.arcade >= 15 && !got.unmet.length && !got.short.length, JSON.stringify(got));
   },
 
+  async pastbest(t) {
+    // While a round's score is above the saved best the Score box says "New best", said once; it steps back when the score
+    // falls under again, and a first play (or a game whose score is not a running total) never shows it.
+    const run = async (id, best, scores) => {
+      const page = await t.page({ seed: { arcade: { best: best ? { [id]: best } : {}, plays: 1, counts: { [id]: 1 } } }, width: 320 });
+      await open(page, t.base, '#/' + id);
+      const got = await page.evaluate(async (scores) => {
+        const f = await import('/js/minigames/frame.js');
+        const fr = f.frame({ title: 'Probe', rules: 'r' });
+        document.querySelector('.mg').after(fr.el);
+        fr.hide();
+        const box = fr.el.querySelector('.mg-stat');
+        const out = [];
+        for (const s of scores) {
+          fr.score.textContent = s;
+          await new Promise((r) => setTimeout(r, 0));
+          out.push([box.querySelector('span').textContent, box.classList.contains('mg-ahead'), fr.el.querySelector('.mg-passed').textContent]);
+        }
+        // read while ahead: one line, inside its box
+        fr.score.textContent = '999';
+        await new Promise((r) => setTimeout(r, 0));
+        const label = box.querySelector('span');
+        const fits = label.getBoundingClientRect().height < 1.8 * parseFloat(getComputedStyle(label).fontSize) && label.scrollWidth <= box.clientWidth;
+        fr.hide();
+        out.push([box.querySelector('span').textContent, box.classList.contains('mg-ahead'), fr.el.querySelector('.mg-passed').textContent]);
+        return { out, fits };
+      }, scores);
+      if (process.env.SHOTS && id === 'whack' && best) await page.locator('.mg-hud').last().screenshot({ path: `${process.env.SHOTS}/past.png` });
+      await page.context().close();
+      return got;
+    };
+    const whack = await run('whack', 30, ['20', '30', '40', '25', '45']);
+    t.check('the box says New best only above the best, and says so aloud', JSON.stringify(whack.out) === JSON.stringify([['Score', false, ''], ['Score', false, ''], ['New best', true, 'Past your best.'], ['Score', false, 'Past your best.'], ['New best', true, 'Past your best.'], ['Score', false, '']]), JSON.stringify(whack.out));
+    t.check('the words fit the box at 320', whack.fits);
+    const echo = await run('echo', 14, ['14 of 204', '30 of 204']);
+    t.check('a score written "30 of 204" counts', echo.out[0][1] === false && echo.out[1][1] === true, JSON.stringify(echo.out));
+    const first = await run('whack', 0, ['500']);
+    t.check('a first play has no best to pass', first.out[0][1] === false, JSON.stringify(first.out));
+    const pairs = await run('memory', 60, ['100']);
+    t.check('Gem Pairs, whose score counts down, never shows it', pairs.out[0][1] === false, JSON.stringify(pairs.out));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

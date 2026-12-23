@@ -89,6 +89,14 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- **Chip history says Today and Yesterday** instead of today's and yesterday's dates. Check: seeded rows across three days.
+- **Quick Draw's opening card names your best average in milliseconds**, not only points. Check: seeded best of 350 reads 250 ms.
+- **The Progress page's bests table says when each was set** ("today", "3 days ago"), from `arcade.bestOn`. Check: seeded dates.
+- **Stack Tower draws a faint line at your best height** during a round, so there is something to climb to. Check: the line
+  sits at the best slab and is gone on a first play.
+- **The lobby strip says the chest and bonus return at midnight** once both are taken (today it just goes quiet). Check:
+  after both claims; hidden while either is open.
+
 
 ## Decisions
 
@@ -260,6 +268,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **A round that passes your best says so (2026-12-23).** The Score box turns gold and reads "New best" (said once) in
+  the six games whose score is a running total, and steps back if a bomb drops it under. Decided: no sound mid-round, so
+  Gem Echo's tones stay clear. Check: `features.cjs` pastbest.
 
 - **A guard for reachable goals (2026-12-23).** Every star and arcade achievement is held against its game's top score,
   read from the game's own code; a control run with a 151 star on High Striker fails it. All reachable today. The weekly

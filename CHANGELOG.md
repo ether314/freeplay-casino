@@ -1,3 +1,7 @@
+## Features lane: see your best fall (2026-12-23)
+
+- In six mini-games the score box turns gold and says "New best" the moment a round passes your best.
+
 ## Art lane: Horse Race has a real course (2026-12-23)
 
 - The lanes were flat green stripes. They are now grass mown in bands, with a white running rail on posts, a winning post, and the start and finish painted on the turf.
