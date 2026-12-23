@@ -40,12 +40,16 @@ server.listen(0, '127.0.0.1', async () => {
       return m && !/Rolling/.test(m.textContent || '') && /(match|No |Not this time)/.test(m.textContent || '');
     }, null, { timeout: 30000 });
     await page.waitForTimeout(400);
+<<<<<<< HEAD
+    const faces = await page.locator('.ck-die').evaluateAll((els) => els.map((e) => (e.getAttribute('data-face') ? '⚀⚁⚂⚃⚄⚅'[e.getAttribute('data-face') - 1] : e.textContent.trim()))); // drawn as a picture with data-face, or as the glyph
+=======
     // the faces are pictures (js/dice-faces.js): each box names its number in data-face and holds a loaded img
     const boxes = await page.locator('.ck-dice .ck-die').evaluateAll((els) => els.map((el) => {
       const img = el.querySelector('img');
       return { face: Number(el.getAttribute('data-face')), drawn: !!img && img.complete && img.naturalWidth > 0 };
     }));
     const faces = boxes.map((b) => b.face);
+>>>>>>> origin/main
     const msg = ((await page.locator('.dice-message').first().textContent()) || '').trim();
     console.log(`dice faces: ${JSON.stringify(faces)}`);
     console.log(`message: "${msg}"`);

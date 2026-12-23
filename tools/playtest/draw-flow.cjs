@@ -26,6 +26,7 @@ server.listen(0, '127.0.0.1', async () => {
       await page.locator('.chip.c100').first().click({ timeout: 1500 }).catch(() => {});
       const msgs = [];
       for (let i = 0; i < 12; i++) {
+        await page.waitForFunction(() => !document.querySelector('.bw'), null, { timeout: 15000 }).catch(() => {}); // a big-win banner covers the table until it leaves
         const draw = page.locator('button', { hasText: /^\s*Draw\s*$/ }).first();
         if (!(await draw.isEnabled({ timeout: 500 }).catch(() => false))) { msgs.push('DRAW DISABLED at ' + i); break; }
         await draw.click({ timeout: 1500 });
