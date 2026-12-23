@@ -2096,6 +2096,11 @@ const scenarios = {
     await finished(page, 8000);
     const heard = (await page.evaluate(() => window.__sfxLog)).map((e) => e.name);
     t.check('no round-start sound: the card only stepped aside', !heard.includes('chip') && heard.includes('chime'), JSON.stringify(heard));
+    const once = await page.locator('.mg-voice').textContent();
+    await page.locator('.mg-overlay button', { hasText: 'Show again' }).click();
+    const twice = await page.locator('.mg-voice').textContent();
+    t.check('a second showing is said too, as new words to a screen reader', /^Round \d+: /.test(once) && twice !== once && twice.trim() === once, JSON.stringify([once, twice]));
+    await finished(page, 8000);
     const lit = await page.evaluate(() => window.__lit);
     t.check('the missed gem lights with the card away', lit.some(([i, away]) => i === 0 && away), JSON.stringify(lit));
     const marks = await page.locator('.ge-pad').evaluateAll((els) => els.map((e) => ['answer', 'wrong'].filter((c) => e.classList.contains(c)).join('')));
@@ -2602,7 +2607,7 @@ const scenarios = {
     t.check('the key is one line at 320 px', keyRows === 1, String(keyRows));
     t.check('a key names the marks', (await page.locator('.lp-key').isVisible()) && /▲ higher.*▼ lower.*✓ right/.test(key), key);
     const voice = await page.locator('.mg-voice').textContent();
-    t.check('the hints are said', voice === '5 5 5: first lower, second right, third higher.', voice);
+    t.check('the hints are said', voice.trim() === '5 5 5: first lower, second right, third higher.', voice);
     const fits = await page.evaluate(() => {
       const list = document.querySelector('.lp-history').getBoundingClientRect();
       return document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.lp-mark')].every((m) => { const r = m.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.height < 36 && list.width > 0; });
