@@ -79,6 +79,7 @@
 .mg-board {
   position: relative;
   padding: 16px;
+  isolation: isolate; /* the board's own layers (the whack holes' rims) stay under the start and result card */
 }
 .mg-overlay {
   position: absolute;
@@ -1210,3 +1211,31 @@
 
 /* Arcade table: the "Try next" game's row stands out a little. */
 .pg-arcade tr.arcade-suggested td { background: rgba(255, 215, 106, 0.08); }
+
+/* Phone held sideways: the board stays on screen. The head and the stat boxes stand beside the stage, not above it,
+   and each board is sized to the height left under the site header. Without this the bottom of Whack-a-Gem, Gem Pairs,
+   Gem Catch, High Striker and Gem Dig sat below the screen during play (the Gem Catch basket could not be seen). */
+@media (orientation: landscape) and (max-height: 430px) and (min-width: 520px) {
+  body .mg { display: grid; grid-template-columns: 160px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 10px; max-width: 780px; padding: 6px 12px; }
+  body .mg > .mg-head { grid-column: 1; grid-row: 1; gap: 4px; }
+  body .mg > .mg-head h2 { font-size: 1.25rem; }
+  body .mg > .mg-hud,
+  body .mg > .mg-hud:has(.mg-time:empty) { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 6px 0 0; }
+  body .mg > .mg-stage { grid-column: 2; grid-row: 1 / 4; align-self: start; }
+  body .mg > .mg-rules { grid-column: 1 / -1; grid-row: 4; }
+  body .mg .mg-board { padding: 6px; }
+  body .mg .wg-grid { width: min(100%, calc(100vh - 96px)); width: min(100%, calc(100dvh - 96px)); }
+  body .mg .gp-grid { width: min(100%, 212px); }
+  body .mg .gd-status { margin-bottom: 4px; }
+  body .mg .gd-grid { gap: 4px; width: min(100%, calc(100vh - 130px)); width: min(100%, calc(100dvh - 130px)); }
+  body .mg .qd-pad { width: min(100%, 210px); }
+  body .mg .hs-status { margin-bottom: 4px; }
+  body .mg .hs-gauge { height: min(230px, calc(100vh - 140px)); height: min(230px, calc(100dvh - 140px)); }
+  /* the tower and the basket field keep their 300 by 380 game units, so they are drawn smaller, not resized */
+  body .mg .st-board,
+  body .mg .gc-field { transform: scale(0.74); transform-origin: top center; margin-bottom: -99px; }
+}
+@media (orientation: landscape) and (max-height: 340px) and (min-width: 520px) {
+  body .mg .st-board,
+  body .mg .gc-field { transform: scale(0.64); margin-bottom: -137px; }
+}

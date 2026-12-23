@@ -2,6 +2,15 @@
 
 - Gear Train's three gears are now machined pieces with raised rims, in the same colors. Pays and odds are unchanged.
 
+## Features lane: the "Next" line says it once (2026-12-23)
+
+- The lobby card read "Play your first round. 0 of 1 round." One-step goals now show no fraction; counts such as "₿9.00 of ₿50.00" or "0 of 10 games" stay.
+
+## Features lane: the mini-games fit a phone held sideways, and the start cards are clear (2026-12-23)
+
+- Held sideways, the bottom of Whack-a-Gem, Gem Pairs, Gem Catch, High Striker and Gem Dig sat below the screen during play; the Gem Catch basket could not be seen. The score boxes now stand beside the board, and each board is sized to the height left, so all nine games fit at 844 by 390 and 667 by 375. Gem Catch's basket still follows the finger exactly.
+- Whack-a-Gem's rocky holes were painted over its start card, hiding part of the instructions. Every board now stays under its start and result cards.
+
 ## Art lane: glossy dominoes, lottery grid, compass and more (2026-12-23)
 
 - The dominoes, number rows, chips, bars, lottery grid, compass points and orbit discs on fourteen more games (Domino Chain, Gap Fill, Zigzag, Balance Beam, Lucky Numbers, Compass Pick, Orbit Match and others) are now glossy. Pays and odds are unchanged.

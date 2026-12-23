@@ -119,7 +119,9 @@ export function mount(root, ctx) {
 
   function setFromPointer(e) {
     const rect = field.getBoundingClientRect();
-    basketX = Math.max(0, Math.min(W - BASKET_W, e.clientX - rect.left - BASKET_W / 2));
+    // the field is drawn smaller on a phone held sideways, so the pointer is read back into the field's own units
+    const x = (e.clientX - rect.left) * (rect.width ? W / rect.width : 1);
+    basketX = Math.max(0, Math.min(W - BASKET_W, x - BASKET_W / 2));
     placeBasket();
   }
 

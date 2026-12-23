@@ -87,10 +87,11 @@ const PROGRESS = {
   sampler: { goal: 4, value: (st) => ['whack', 'stack', 'memory', 'reaction'].filter((id) => st.arcade.best[id] != null).length, unit: 'games' },
 };
 
-/** "12 of 100 rounds" for a locked count-based achievement, or null when it has no fraction. */
+/** "12 of 100 rounds" for a locked count-based achievement, or null when it has no fraction. A goal of one step has
+ *  none: "Play your first round. 0 of 1 round." says the same thing twice. */
 export function achievementProgress(id, st) {
   const p = PROGRESS[id];
-  if (!p) return null;
+  if (!p || p.goal <= 1) return null;
   const value = Math.min(p.value(st) || 0, p.goal);
   const show = (n) => (p.money ? fmt(n) : n.toLocaleString('en-US'));
   return { value, goal: p.goal, text: p.money ? `${show(value)} of ${show(p.goal)}` : `${show(value)} of ${show(p.goal)} ${p.unit}` };
