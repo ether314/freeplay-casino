@@ -385,7 +385,7 @@ export function rewardStrip() {
     const lb = levelBar(st.xp);
     name.textContent = `Level ${lb.level}\u00a0· ${levelTitle(lb.level)}`;
     fill.style.width = lb.pct + '%';
-    bar.setAttribute('aria-label', `XP to level ${lb.level + 1}`);
+    bar.setAttribute('aria-label', `XP toward level ${lb.level + 1}`);
     bar.setAttribute('aria-valuemax', lb.need);
     bar.setAttribute('aria-valuenow', lb.now);
     for (const r of rewards) r.el.hidden = !r.ready();

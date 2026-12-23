@@ -1,7 +1,7 @@
 // Stack Tower: a slab slides across the stage. Drop it on the one below; the overhang is cut away.
 // A perfect drop keeps its full width. Miss the tower completely and it ends. Points and XP only.
 import * as store from '../store.js';
-import { h } from '../ui.js';
+import { h, isModalOpen } from '../ui.js';
 import { frame, newBestHeading } from './frame.js';
 import * as cue from './cue.js';
 
@@ -182,7 +182,7 @@ export function mount(root, ctx) {
   const onKey = (e) => {
     if (e.code !== 'Space' || e.repeat) return;
     if (e.target.closest && e.target.closest('button, a, input')) return;
-    if (!running) return;
+    if (!running || isModalOpen()) return; // Space meant for a dialog never drops a slab behind it
     e.preventDefault();
     drop();
   };
