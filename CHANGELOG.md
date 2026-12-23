@@ -1,3 +1,9 @@
+## Features lane: easier to read at a glance (2026-12-23)
+
+- The Progress page shows the stars beside each mini-game best.
+- Stack Tower counts perfect drops made one after another. It is for bragging only: it pays nothing extra.
+- In Gem Catch, the faster something falls, the longer its trail.
+
 ## Features lane: a golden gem and a third-star moment (2026-12-23)
 
 - Whack-a-Gem now and then pops up a golden gem: worth 50, but gone sooner.

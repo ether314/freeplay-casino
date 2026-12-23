@@ -1779,6 +1779,53 @@ const scenarios = {
     t.check('the next one only counts them', /All 3 stars\./.test(again) && !/Third star/.test(again), again);
   },
 
+  async progstars(t) {
+    // The Progress page's mini-game table shows each best's stars, and leaves its words as they were.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40, memory: 120 }, plays: 2, counts: { whack: 1, memory: 1 } } } });
+    await open(page, t.base, '#/progress');
+    const stars = await page.locator('.pg-bests .pg-stars').evaluateAll((els) => els.map((e) => [e.closest('tr').querySelector('a').getAttribute('href'), e.getAttribute('aria-label'), getComputedStyle(e, '::before').content]));
+    t.check('each played game has its stars', JSON.stringify(stars) === JSON.stringify([['#/whack', '2 of 3 stars', '"★★"'], ['#/memory', '3 of 3 stars', '"★★★"']]), JSON.stringify(stars));
+  },
+
+  async stackrun(t) {
+    // Two perfect drops one after another are named; the drop is pressed on the frame the slab lines up.
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    await start(page);
+    const said = await page.evaluate(() => new Promise((done) => {
+      const lines = [];
+      new MutationObserver(() => { const e = document.querySelector('.st-run'); if (e && lines.at(-1) !== e.textContent) lines.push(e.textContent); }).observe(document.querySelector('.mg-board'), { childList: true, subtree: true });
+      const began = performance.now();
+      let wait = 0;
+      const step = () => {
+        const moving = document.querySelector('.st-moving');
+        const under = moving?.previousElementSibling;
+        if (wait > 0) wait -= 1;
+        else if (moving && under && Math.abs(parseFloat(moving.style.left) - parseFloat(under.style.left)) < 2.4) {
+          window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true }));
+          wait = 8;
+        }
+        if (lines.length >= 2 || performance.now() - began > 30000) done(lines);
+        else requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }));
+    t.check('the second and third perfect drops are counted in a row', JSON.stringify(said.slice(0, 2)) === JSON.stringify(['2 in a row', '3 in a row']), JSON.stringify(said));
+  },
+
+  async catchtrail(t) {
+    // A falling gem carries a trail that is longer the faster it falls.
+    const trail = async (r) => {
+      const page = await t.page();
+      await page.addInitScript((v) => { Math.random = () => v; }, r);
+      await open(page, t.base, '#/catch');
+      await start(page);
+      return page.locator('.gc-item').first().evaluate((e) => parseFloat(e.style.getPropertyValue('--trail')));
+    };
+    const [slow, fast] = [await trail(0.3), await trail(0.99)];
+    t.check('a faster gem has a longer trail', fast > slow, JSON.stringify({ slow, fast }));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

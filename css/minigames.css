@@ -1944,3 +1944,21 @@ body .view .arcade-page .arcade-now p.arcade-next {
 /* ---- Whack-a-Gem's golden gem: the same cut stone, turned gold, with a glow behind it ---- */
 .wg-item.gold img { filter: sepia(1) saturate(7) hue-rotate(-8deg) brightness(1.12) drop-shadow(0 0 8px #ffd54a) drop-shadow(0 0 3px #fff3b0); }
 .wg-pop.gold { color: #ffd54a; }
+
+/* ---- Stars beside a best on the Progress page's mini-game table ---- */
+.pg-stars { display: inline-block; margin-left: 8px; white-space: nowrap; letter-spacing: 1px; }
+.pg-stars::before { color: #e8a400; }
+.pg-stars::after { color: #d9d3e8; }
+.pg-stars-0::after { content: '\2605\2605\2605'; }
+.pg-stars-1::before { content: '\2605'; }
+.pg-stars-1::after { content: '\2605\2605'; }
+.pg-stars-2::before { content: '\2605\2605'; }
+.pg-stars-2::after { content: '\2605'; }
+.pg-stars-3::before { content: '\2605\2605\2605'; }
+
+/* ---- Stack Tower: perfect drops one after another are named ---- */
+.st-run { position: absolute; z-index: 3; left: 0; right: 0; top: 10px; margin: 0; text-align: center; color: #ffe28a; font: 400 1.4rem/1.2 var(--fun); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); pointer-events: none; }
+
+/* ---- Gem Catch: a trail above a falling thing, longer the faster it falls ---- */
+.gc-item::before { content: ''; position: absolute; left: 35%; right: 35%; bottom: 80%; height: var(--trail, 0px); border-radius: 99px; background: linear-gradient(to top, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); pointer-events: none; }
+.mg.calm .gc-item::before { display: none; }
