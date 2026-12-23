@@ -40,7 +40,7 @@ server.listen(0, '127.0.0.1', async () => {
       return m && !/Rolling/.test(m.textContent || '') && /(match|No |Not this time)/.test(m.textContent || '');
     }, null, { timeout: 30000 });
     await page.waitForTimeout(400);
-    const faces = (await page.locator('.ck-die').allTextContents()).map((t) => t.trim());
+    const faces = await page.locator('.ck-die').evaluateAll((els) => els.map((e) => (e.getAttribute('data-face') ? '⚀⚁⚂⚃⚄⚅'[e.getAttribute('data-face') - 1] : e.textContent.trim()))); // drawn as a picture with data-face, or as the glyph
     const msg = ((await page.locator('.dice-message').first().textContent()) || '').trim();
     console.log(`dice faces: ${JSON.stringify(faces)}`);
     console.log(`message: "${msg}"`);

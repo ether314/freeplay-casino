@@ -44,7 +44,7 @@ server.listen(0, '127.0.0.1', async () => {
     const balls = await page.locator('.lt-ball').count();
     console.log(`balls shown: ${balls}`);
     console.log(`result line: "${msg}"`);
-    if (!msg || /Ready|Pick|machine picked/.test(msg)) throw new Error('the draw did not write a result line');
+    if (!/match/i.test(msg)) throw new Error('the draw did not write a result line');
     await page.evaluate(() => {
       const d = document.querySelector('.lt-draw-wrap');
       if (d) d.scrollIntoView({ block: 'center' });

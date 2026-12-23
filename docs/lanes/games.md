@@ -19,6 +19,10 @@ payout it broke (counted the hits before the draw; paid nothing for about nine h
 differs by click timing only and was not changed. Lesson: a payout must come from the drawn result, never from a set or counter the animation fills;
 and "both sides paid the same" (leave-check) says nothing about whether the amount is right.
 
+All playtests (2026-12-23): the 280 outside new-games.sh ran. Three games-lane checks were stale and are fixed (draw-flow met the big-win banner,
+lottery-result and chuckaluck-result expected old text). Still failing and not this lane's: 3 features mini-game checks (cross-lane.md), 19 that failed the
+same way before the leave fix (art, feel and UI checks such as dice-counts, blackjack-double), long sweeps over the 280 s limit, and tools that need arguments.
+
 Queue (maintenance, in order):
 1. Return proofs: `node tools/simulate-all.mjs`; fix any FAIL or ERROR. Check: exits with 0 failures.
 2. Money safety: `node tools/playtest/leave-check.cjs`, then `--close`; fix any route that loses a stake. Check: both clean.
