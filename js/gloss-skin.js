@@ -14,7 +14,8 @@ const RULES = [
   ['.wjg-jug', 'jug-glass'],
   ['.ldc-rail', 'rail-brass'],
   ['.ldc-rung', 'mb-rail'],
-  ['.lu-pt > circle, .mc-node > circle, .th-node > circle, .hp-node > circle, .bds-bead.empty', 'gloss-disc'],
+  ['.th-node > circle, .hp-node > circle, .bds-bead.empty', 'gloss-disc'],
+  ['.lu-pt > circle, .mc-node > circle', 'medal'], // Link Up's points and Map Colors' regions, by their color
   ['.cb-peg > rect', 'cbtile'], // Code Breaker: glazed blocks by color, and domed pegs for the marks
   ['.cb-mark.black', 'mark-black'],
   ['.cb-mark.white', 'mark-white'],
@@ -26,6 +27,13 @@ const RULES = [
 const layers = new Set();
 
 const set = (el, name, value) => { if (el.getAttribute(name) !== value) el.setAttribute(name, value); };
+
+/** Which medallion a disc's group takes: a Round Robin player (or its leader), a Map Colors color number, or a Link Up group (none, the biggest, the rest). */
+function medalOf(g) {
+  if (g.classList.contains('rr-player')) return g.classList.contains('lead') ? 'lead' : g.dataset.player.toLowerCase();
+  if (g.classList.contains('mc-node')) return g.dataset.color === undefined ? 'n' : 'agefch'[Number(g.dataset.color)] || 'n';
+  return g.dataset.g === '' ? 'w' : Number(g.dataset.g) === 0 ? 'a' : 'dcbef'[(Number(g.dataset.g) - 1) % 5];
+}
 
 /** The picture and the box of a shape's layer. A gear's outline is a path: its box is the circle through its tooth tips (geartrain.js). */
 function fit(shape, name) {
@@ -41,7 +49,7 @@ function fit(shape, name) {
   if (name === 'medal') { // by player and lead; drawn a little past the disc, over its outline
     const g = shape.parentNode;
     const [x, y, w, h] = box(shape);
-    return [`medal-${g.classList.contains('lead') ? 'lead' : g.dataset.player.toLowerCase()}`, [x - 2, y - 2, w + 4, h + 4]];
+    return [`medal-${medalOf(g)}`, [x - 2, y - 2, w + 4, h + 4]];
   }
   if (name !== 'gear') return [name, box(shape)];
   const teeth = Number(shape.closest('.gt-gear').dataset.teeth);

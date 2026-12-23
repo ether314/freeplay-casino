@@ -1,3 +1,7 @@
+## Art lane: medallions on Map Colors and Link Up (2026-12-23)
+
+- Map Colors' regions and Link Up's points are the same enamel medallions as Round Robin's players, in each game's colors.
+
 ## Art lane: ceramic blocks at Code Breaker (2026-12-23)
 
 - Code Breaker's colors are glazed ceramic blocks, and its black and white marks are domed pegs with metal rims.
