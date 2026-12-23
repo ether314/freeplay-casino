@@ -2060,3 +2060,7 @@ html body .mg .lp-row .lp-digit.right { border-color: #7cf2b0; box-shadow: 0 0 0
 @media (orientation: landscape) and (max-height: 430px) {
   html body .mg .mg-stage { min-height: 200px; }
 }
+/* "New best this week" broke over two lines on the 137px cards of a 320px phone. */
+@media (max-width: 367px) {
+  .arcade-ribbons .arcade-ribbon { font-size: 0.6rem; padding-inline: 5px; letter-spacing: 0; white-space: nowrap; }
+}
