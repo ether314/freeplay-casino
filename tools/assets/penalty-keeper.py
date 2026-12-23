@@ -1,6 +1,6 @@
-# The Penalty Shootout goalkeeper, rendered like a studio product shot of a toy figure: a glossy pink kit, navy shorts, yellow socks and boots, big yellow gloves, in two poses (the ready
-# stance, and a full-length dive toward the left of the picture; the dive to the right is that picture mirrored by the page). Art lane, 2026-12-15, queue item 11: the old keeper was a flat
-# SVG that the page tilted by 52 degrees to dive, so the arms and legs never changed.
+# The Penalty Shootout goalkeeper: a grown athlete in a pink long-sleeved jersey, navy shorts, yellow socks, black boots and white gloves with fingers, in two poses (the ready
+# stance, and a full-length dive toward the left of the picture; the dive to the right is that picture mirrored by the page). Art lane, 2026-12-15, queue item 11 made the first one a toy
+# figure of egg shapes; 2026-12-23 gave it an athlete's proportions: each garment is a set of tapered limbs fused into one smooth surface.
 #
 #   blender -b -P tools/assets/penalty-keeper.py -- --out DIR [--size 512] [--samples 64] [--ss 2] [--only ready|dive]
 #
@@ -36,10 +36,11 @@ def P(x, y, d=0.0):
     return Vector(((x - 30) * U, -d * U, (88 - y) * U))
 
 
-def mat(name, base, rough=0.4, coat=0.0, sss=0.0, sss_color=None, metallic=0.0):
+def mat(name, base, rough=0.4, coat=0.0, sss=0.0, metallic=0.0, weave=0.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (*base, 1)
     b.inputs["Roughness"].default_value = rough
     b.inputs["Metallic"].default_value = metallic
@@ -48,45 +49,87 @@ def mat(name, base, rough=0.4, coat=0.0, sss=0.0, sss_color=None, metallic=0.0):
     if sss:
         b.inputs["Subsurface Weight"].default_value = sss
         b.inputs["Subsurface Radius"].default_value = (1.0, 0.4, 0.25)
+        b.inputs["Subsurface Scale"].default_value = 0.02
+    if weave:  # cloth: soft creases and a fine grain
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        normal = None
+        for scale, dist, strength in ((9.0, 0.03, weave), (90.0, 0.004, weave * 0.6)):
+            nz = nt.nodes.new("ShaderNodeTexNoise")
+            nz.inputs["Scale"].default_value = scale
+            nz.inputs["Detail"].default_value = 3.0
+            nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+            bump = nt.nodes.new("ShaderNodeBump")
+            bump.inputs["Distance"].default_value = dist
+            bump.inputs["Strength"].default_value = strength
+            nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
+            if normal is not None:
+                nt.links.new(normal.outputs["Normal"], bump.inputs["Normal"])
+            normal = bump
+        nt.links.new(normal.outputs["Normal"], b.inputs["Normal"])
     return m
 
 
-def ellipsoid(name, center, radii, material, parent=None, rot=(0, 0, 0), segs=48):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=segs, ring_count=segs // 2, location=center)
+def fuse(name, parts, material, depth=1.0, voxel=0.0055, soften=6):
+    """One smooth surface from tapered limbs: parts are (p0, p1, r0, r1) in Blender units; `depth` flattens it front to back."""
+    made = []
+    for p0, p1, r0, r1 in parts:
+        p0, p1 = Vector(p0), Vector(p1)
+        for c, r in ((p0, r0), (p1, r1)):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=c, segments=32, ring_count=16)
+            made.append(bpy.context.object)
+        d = p1 - p0
+        if d.length > 1e-4:
+            bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=r0, radius2=r1, depth=d.length, location=(p0 + p1) / 2)
+            o = bpy.context.object
+            o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+            made.append(o)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in made:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = made[0]
+    bpy.ops.object.join()
     o = bpy.context.object
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     o.name = name
+    o.scale = (1.0, depth, 1.0)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    rm = o.modifiers.new("remesh", "REMESH")
+    rm.mode, rm.voxel_size, rm.use_smooth_shade = "VOXEL", voxel, True
+    sm = o.modifiers.new("smooth", "SMOOTH")
+    sm.factor, sm.iterations = 0.7, soften
+    o.data.materials.clear()
+    o.data.materials.append(material)
+    return o
+
+
+def ball(center, radii, material, rot=None):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=48, ring_count=24, location=center)
+    o = bpy.context.object
     o.scale = radii
-    o.rotation_euler = rot
+    if rot is not None:
+        o.rotation_euler = rot
     o.data.materials.append(material)
     bpy.ops.object.shade_smooth()
-    if parent:
-        o.parent = parent
     return o
 
 
-def capsule(name, p0, p1, r, material, parent=None):
-    """A smooth limb segment between two points: one stretched ellipsoid, so there is no seam where a cylinder meets its end caps."""
-    p0, p1 = Vector(p0), Vector(p1)
-    d = p1 - p0
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=48, ring_count=24, location=(p0 + p1) / 2)
-    o = bpy.context.object
-    o.name = name
-    o.scale = (r, r, d.length / 2 + r * 0.62)
-    o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
-    o.data.materials.append(material)
-    bpy.ops.object.shade_smooth()
-    if parent:
-        o.parent = parent
-    return [o]
+# the joints of each pose, as points of the old SVG (x right, y down) with a depth toward the viewer: [left of the picture, right of the picture] where there are two
+GROW = 1.07
 
-
-def empty(name, loc, parent=None):
-    o = bpy.data.objects.new(name, None)
-    bpy.context.collection.objects.link(o)
-    o.location = loc
-    if parent:
-        o.parent = parent
-    return o
+POSES = {
+    "ready": {
+        "chest": (30, 30, 0), "waist": (30, 44, -0.5), "pelvis": (30, 51, -1), "neck": (30, 21, 0.5), "head": (30, 12.5, 1),
+        "shoulder": [(20.5, 27, 0), (39.5, 27, 0)], "elbow": [(10.5, 36, 0), (49.5, 36, 0)], "wrist": [(7.5, 44, 6), (52.5, 44, 6)],
+        "hip": [(24.8, 52, -0.5), (35.2, 52, -0.5)], "knee": [(19.5, 66.5, 4), (40.5, 66.5, 4)], "ankle": [(17.5, 82.5, 0), (42.5, 82.5, 0)],
+        "toe": [(14.5, 86, 6), (45.5, 86, 6)], "turn": 0.0,
+    },
+    "dive": {  # arms stretched past the head, one leg driving and one bent; then the whole figure is laid over toward the left
+        "chest": (30, 30, 0), "waist": (30, 44, -0.5), "pelvis": (30, 51, -1), "neck": (30, 21, 0.5), "head": (30, 12.5, 1),
+        "shoulder": [(21, 25, 0), (39, 25, 0)], "elbow": [(20, 11, 1), (38, 11, 1)], "wrist": [(23, -2, 3), (34, -2, 3)],
+        "hip": [(24.8, 52, -0.5), (35.2, 52, -0.5)], "knee": [(21, 68, 2), (41, 65, 6)], "ankle": [(17, 83, 0), (39, 79, -3)],
+        "toe": [(14.5, 88, 3), (39.5, 86, -1)], "turn": -70.0,
+    },
+}
 
 
 def build(pose):
@@ -102,75 +145,107 @@ def build(pose):
     scene.render.film_transparent = True
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.look = "None"
+    scene.view_settings.exposure = -0.62  # under the lamps below, Standard washes the kit out
     # the materials are made after the factory reset, which clears every datablock
-    global SHIRT, SHORTS, SOCK, BAND, BOOT, SOLE, SKIN, HAIR, GLOVE, CUFF, EYE, WHITE
-    SHIRT = mat("shirt", (0.92, 0.1, 0.36), 0.38, coat=0.7)
-    SHORTS = mat("shorts", (0.018, 0.016, 0.1), 0.5, coat=0.3)
-    SOCK = mat("sock", (0.95, 0.62, 0.02), 0.45, coat=0.2)
-    BAND = mat("band", (0.03, 0.012, 0.1), 0.45)
-    BOOT = mat("boot", (0.012, 0.01, 0.02), 0.3, coat=0.9)
-    SOLE = mat("sole", (0.8, 0.8, 0.86), 0.4)
-    SKIN = mat("skin", (0.9, 0.56, 0.36), 0.5, sss=0.35)
-    HAIR = mat("hair", (0.03, 0.014, 0.008), 0.55, coat=0.3)
-    GLOVE = mat("glove", (1.0, 0.62, 0.02), 0.35, coat=0.8)
-    CUFF = mat("cuff", (0.9, 0.9, 0.95), 0.5)
-    EYE = mat("eye", (0.008, 0.004, 0.02), 0.2, coat=1.0)
-    WHITE = mat("white", (0.9, 0.9, 0.95), 0.45)
+    shirt = mat("shirt", (0.82, 0.045, 0.27), 0.62, weave=0.5)
+    trim = mat("trim", (0.014, 0.012, 0.07), 0.55, weave=0.3)
+    shorts = mat("shorts", (0.016, 0.015, 0.085), 0.6, weave=0.5)
+    sock = mat("sock", (0.92, 0.56, 0.01), 0.7, weave=0.6)
+    boot = mat("boot", (0.012, 0.011, 0.016), 0.22, coat=1.0)
+    white = mat("white", (0.82, 0.82, 0.85), 0.5)
+    skin = mat("skin", (0.62, 0.3, 0.17), 0.48, sss=0.5)
+    lip = mat("lip", (0.36, 0.11, 0.09), 0.4)
+    hair = mat("hair", (0.028, 0.013, 0.006), 0.45, coat=0.25, weave=1.0)
+    eye = mat("eye", (0.01, 0.006, 0.006), 0.12, coat=1.0)
+    palm = mat("palm", (0.86, 0.87, 0.9), 0.55, weave=0.25)
+    grip = mat("grip", (1.0, 0.55, 0.0), 0.45, coat=0.4)
 
-    pelvis = P(30, 60)
-    root = empty("root", pelvis)
+    J = POSES[pose]
+    turn = math.radians(J["turn"])
+    pivot = P(30, 60)
 
-    # joint angles, in degrees about the picture's axis (positive swings a hanging limb toward the left of the picture)
-    if pose == "ready":
-        body = 0
-        arm_l, arm_r = 52, -52      # arms out and down, as the old figure held them
-        leg_l, leg_r = 6, -6
-        elbow = 0
-    else:  # dive, toward the left of the picture: the body turned 74 degrees (head to the left), arms stretched past the head, legs trailing and apart
-        body = -70
-        arm_l, arm_r = 160, 176
-        leg_l, leg_r = 24, -18
-        elbow = 0
+    def at(pt):
+        v = P(30 + (pt[0] - 30) * GROW, 88 + (pt[1] - 88) * GROW, pt[2]) - pivot
+        c, s = math.cos(turn), math.sin(turn)
+        return Vector((v.x * c + v.z * s, v.y, -v.x * s + v.z * c)) + pivot
 
-    root.rotation_euler = Euler((0, math.radians(body), 0))
+    def lerp(a, b, t):
+        return a.lerp(b, t)
 
-    # torso, neck, head
-    ellipsoid("torso", P(30, 43, 0) - pelvis, Vector((15.5 * U, 8.6 * U, 19 * U)), SHIRT, root)
-    ellipsoid("collar", P(30, 25.5, 0) - pelvis, Vector((7.8 * U, 5.2 * U, 2.0 * U)), WHITE, root)
-    ellipsoid("neck", P(30, 23, 0) - pelvis, Vector((4.2 * U, 3.6 * U, 4.0 * U)), SKIN, root)
-    ellipsoid("head", P(30, 14, 0) - pelvis, Vector((9.6 * U, 9.2 * U, 9.8 * U)), SKIN, root)
-    ellipsoid("hair", P(30, 10.2, -0.8) - pelvis, Vector((10.1 * U, 9.6 * U, 6.9 * U)), HAIR, root)
-    ellipsoid("earL", P(20.4, 15, 0) - pelvis, Vector((1.6 * U, 1.6 * U, 2.8 * U)), SKIN, root)
-    ellipsoid("earR", P(39.6, 15, 0) - pelvis, Vector((1.6 * U, 1.6 * U, 2.8 * U)), SKIN, root)
-    ellipsoid("eyeL", P(26.4, 14.8, 8.6) - pelvis, Vector((1.25 * U, 0.8 * U, 1.5 * U)), EYE, root)
-    ellipsoid("eyeR", P(33.6, 14.8, 8.6) - pelvis, Vector((1.25 * U, 0.8 * U, 1.5 * U)), EYE, root)
-    ellipsoid("mouth", P(30, 19.6, 8.6) - pelvis, Vector((2.6 * U, 0.6 * U, 0.7 * U)), EYE, root)
-    ellipsoid("nose", P(30, 16.8, 9.6) - pelvis, Vector((1.1 * U, 1.1 * U, 1.1 * U)), SKIN, root)
+    def pair(key):
+        return [at(J[key][0]), at(J[key][1])]
 
-    # arms: a pivot at each shoulder, a pink sleeve, a skin forearm below it, the cuff and the big glove
-    for side, ang in ((-1, arm_l), (1, arm_r)):
-        sx = 30 + side * 13.5
-        piv = empty(f"shoulder{side}", P(sx, 29) - pelvis, root)
-        piv.rotation_euler = Euler((0, math.radians(ang), 0))
-        sleeve_end = Vector((0, 0, -9.5 * U))
-        capsule(f"sleeve{side}", Vector((0, 0, 0)), sleeve_end, 4.6 * U, SHIRT, piv)
-        capsule(f"arm{side}", sleeve_end, Vector((0, 0, -17 * U)), 3.3 * U, SKIN, piv)
-        ellipsoid(f"cuff{side}", Vector((0, 0, -17.8 * U)), Vector((4.1 * U, 3.7 * U, 1.8 * U)), CUFF, piv)
-        g = ellipsoid(f"glove{side}", Vector((0, 0, -23.6 * U)), Vector((6.6 * U, 4.8 * U, 7.3 * U)), GLOVE, piv)
-        # finger ridges: three small dark grooves on the palm side
-        for k in (-1, 0, 1):
-            ellipsoid(f"groove{side}{k}", Vector((k * 2.6 * U, -4.4 * U, -23.0 * U)), Vector((0.45 * U, 0.5 * U, 4.2 * U)), BAND, piv)
+    chest, waist, pelvis, neck, hd = (at(J[k]) for k in ("chest", "waist", "pelvis", "neck", "head"))
+    sh, el, wr, hip, kn, an, toe = (pair(k) for k in ("shoulder", "elbow", "wrist", "hip", "knee", "ankle", "toe"))
+    u = U * GROW
 
-    # legs: a pivot at each hip, navy shorts, then the yellow sock with its dark band, then the boot
-    for side, ang in ((-1, leg_l), (1, leg_r)):
-        hx = 30 + side * 6.8
-        piv = empty(f"hip{side}", P(hx, 58) - pelvis, root)
-        piv.rotation_euler = Euler((0, math.radians(ang), 0))
-        capsule(f"short{side}", Vector((0, 0, 0)), Vector((0, 0, -9 * U)), 5.2 * U, SHORTS, piv)
-        capsule(f"sock{side}", Vector((0, 0, -9 * U)), Vector((0, 0, -23 * U)), 4.1 * U, SOCK, piv)
-        ellipsoid(f"band{side}", Vector((0, 0, -15.5 * U)), Vector((4.25 * U, 4.25 * U, 1.3 * U)), BAND, piv)
-        ellipsoid(f"boot{side}", Vector((side * 0.8 * U, -1.4 * U, -27.2 * U)), Vector((5.6 * U, 6.6 * U, 3.5 * U)), BOOT, piv)
-        ellipsoid(f"sole{side}", Vector((side * 0.8 * U, -1.4 * U, -29.8 * U)), Vector((5.7 * U, 6.7 * U, 0.9 * U)), SOLE, piv)
+    # the jersey: shoulders, chest and waist, with long sleeves to the wrists
+    torso = [(sh[0], sh[1], 4.4 * u, 4.4 * u), (lerp(sh[0], chest, 0.4), lerp(sh[1], chest, 0.4), 6.2 * u, 6.2 * u), (chest, waist, 8.4 * u, 6.6 * u),
+             (waist, lerp(waist, pelvis, 0.55), 6.6 * u, 6.9 * u), (neck, chest, 3.4 * u, 6.0 * u)]
+    fuse("torso", torso, shirt, depth=0.72, soften=14)
+    for k in (0, 1):
+        fuse(f"sleeve{k}", [(sh[k], lerp(sh[k], el[k], 0.5), 4.3 * u, 3.7 * u), (lerp(sh[k], el[k], 0.5), el[k], 3.7 * u, 2.8 * u),
+                            (el[k], lerp(el[k], wr[k], 0.3), 2.8 * u, 3.1 * u), (lerp(el[k], wr[k], 0.3), wr[k], 3.1 * u, 2.0 * u)], shirt, soften=8)
+        fuse(f"cuff{k}", [(lerp(el[k], wr[k], 0.86), wr[k], 2.4 * u, 2.3 * u)], trim)
+    up = (neck - chest).normalized()
+    across = Vector((up.z, 0, -up.x))  # to the right of the picture when upright
+    front = Vector((0, -1, 0))
+    fuse("collar", [(neck - up * 0.8 * u + across * (i - 1) * 1.6 * u, neck - up * 0.8 * u + across * i * 1.6 * u, 2.9 * u, 2.9 * u) for i in (0, 1, 2)], trim, depth=0.95)
+    # the shorts, to just over the knee, and the waistband
+    for k in (0, 1):
+        fuse(f"short{k}", [(lerp(waist, pelvis, 0.45), hip[k], 6.2 * u, 5.6 * u), (hip[k], lerp(hip[k], kn[k], 0.66), 5.6 * u, 4.2 * u)], shorts, depth=0.92, soften=8)
+    fuse("band", [(lerp(waist, pelvis, 0.4) - across * 3.2 * u, lerp(waist, pelvis, 0.4) + across * 3.2 * u, 4.3 * u, 4.3 * u)], trim, depth=1.12)
+    for k in (0, 1):
+        fuse(f"knee{k}", [(lerp(hip[k], kn[k], 0.55), kn[k], 3.9 * u, 3.0 * u), (kn[k], lerp(kn[k], an[k], 0.14), 3.0 * u, 2.7 * u)], skin)
+        fuse(f"sock{k}", [(lerp(kn[k], an[k], 0.13), lerp(kn[k], an[k], 0.36), 3.2 * u, 3.6 * u), (lerp(kn[k], an[k], 0.36), an[k], 3.6 * u, 1.9 * u)], sock)
+        fuse(f"sockband{k}", [(lerp(kn[k], an[k], 0.16), lerp(kn[k], an[k], 0.22), 3.5 * u, 3.65 * u)], trim)
+        heel = an[k] + (an[k] - kn[k]).normalized() * 2.2 * u
+        fuse(f"boot{k}", [(an[k], heel, 2.3 * u, 2.6 * u), (heel, toe[k], 2.8 * u, 1.9 * u)], boot, soften=4)
+        for t in (0.3, 0.46):  # the boot's two stripes
+            c = lerp(heel, toe[k], t) + front * 2.5 * u
+            ball(c, (0.55 * u, 0.5 * u, 1.9 * u), white, (0, turn + (0.5 if k else -0.5), 0))
+
+    # the gloves: a palm, four fingers and a thumb, spread and facing the kicker, on a strapped wrist
+    for k in (0, 1):
+        side = 1 if k else -1
+        along = (wr[k] - el[k]).normalized()
+        if pose == "ready":
+            along = (along * 0.35 + Vector((side * 0.7, 0, -0.55))).normalized()
+        out = Vector((along.z, 0, -along.x)) * -side  # across the hand, toward the thumb
+        root = wr[k] + along * 1.0 * u + front * 0.8 * u
+        u = U * GROW * 1.22  # keepers' gloves are big
+        fuse(f"palm{k}", [(root - out * 1.1 * u, root + along * 4.4 * u - out * 1.4 * u, 2.3 * u, 2.3 * u), (root + out * 1.1 * u, root + along * 4.4 * u + out * 1.4 * u, 2.3 * u, 2.3 * u),
+                          (root, root + along * 3.0 * u, 2.9 * u, 3.0 * u)], palm, depth=0.8, voxel=0.0045, soften=4)
+        for f, (off, length, spread) in enumerate(((-2.6, 4.0, -0.2), (-0.85, 4.9, -0.06), (0.9, 5.1, 0.07), (2.55, 4.5, 0.2))):
+            base = root + along * 4.6 * u + out * off * u
+            tip = base + (along + out * spread).normalized() * length * u
+            fuse(f"finger{k}{f}", [(base, tip, 1.05 * u, 0.92 * u)], palm, voxel=0.004, soften=2)
+            ball(tip - along * 0.5 * u + front * 0.75 * u, (0.6 * u, 0.4 * u, 1.1 * u), grip, (0, math.atan2(along.x, along.z), 0))
+        t0 = root + along * 1.4 * u + out * 2.6 * u
+        fuse(f"thumb{k}", [(t0, t0 + (along * 0.55 + out * 0.85).normalized() * 3.6 * u, 1.35 * u, 1.05 * u)], palm, voxel=0.004, soften=2)
+        fuse(f"strap{k}", [(wr[k] - along * 0.4 * u, wr[k] + along * 1.3 * u, 2.5 * u, 2.7 * u)], grip)
+        ball(root + along * 2.3 * u + front * 2.35 * u, (1.5 * u, 0.5 * u, 2.0 * u), grip, (0, math.atan2(along.x, along.z), 0))
+        u = U * GROW
+
+    # the neck and head: skull, jaw and chin, ears, nose, eyes under brows, a mouth, and short hair
+    fuse("neck", [(lerp(chest, neck, 0.75), lerp(neck, hd, 0.55), 2.7 * u, 2.5 * u)], skin)
+    up = (hd - neck).normalized()
+    across = Vector((up.z, 0, -up.x))
+
+    def face(x, z, d):
+        return hd + across * x * u + up * z * u + front * d * u
+
+    fuse("head", [(face(0, 1.4, 0), face(0, -0.4, 0.3), 5.3 * u, 5.0 * u), (face(0, -0.4, 0.3), face(0, -4.2, 1.6), 4.7 * u, 2.3 * u),
+                  (face(-2.6, -2.2, 1.2), face(0, -4.6, 2.2), 2.0 * u, 1.6 * u), (face(2.6, -2.2, 1.2), face(0, -4.6, 2.2), 2.0 * u, 1.6 * u)], skin, depth=0.98, voxel=0.0045, soften=8)
+    fuse("nose", [(face(0, 0.4, 4.9), face(0, -1.5, 5.6), 0.55 * u, 0.95 * u)], skin, voxel=0.003, soften=3)
+    tilt = (0, math.atan2(up.x, up.z), 0)
+    for s in (-1, 1):
+        ball(face(s * 5.1, -0.4, -0.2), (0.9 * u, 1.1 * u, 1.7 * u), skin, tilt)
+        ball(face(s * 1.95, 0.35, 4.65), (0.78 * u, 0.5 * u, 0.55 * u), eye, tilt)
+        ball(face(s * 2.1, 1.5, 4.75), (1.45 * u, 0.55 * u, 0.42 * u), hair, tilt)
+    ball(face(0, -2.85, 4.55), (1.75 * u, 0.6 * u, 0.5 * u), lip, tilt)
+    fuse("hair", [(face(0, 2.5, -0.6), face(0, 4.0, 0.8), 5.55 * u, 3.9 * u), (face(-3.4, 2.0, 0.6), face(3.4, 2.0, 0.6), 2.3 * u, 2.3 * u),
+                  (face(-4.4, 0.6, -1.4), face(4.4, 0.6, -1.4), 1.9 * u, 1.9 * u), (face(-1.6, 4.4, 2.6), face(2.4, 4.8, 2.0), 1.7 * u, 1.3 * u)], hair, depth=1.0, voxel=0.0045, soften=4)
 
     # ---- lights and camera -----------------------------------------------------------------------------------------------------------------------------------
     world = bpy.data.worlds.new("w")
