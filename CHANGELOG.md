@@ -1,3 +1,7 @@
+## Art lane: dice on the Sic Bo and Chuck-a-luck buttons (2026-12-23)
+
+- Each 1 to 6 bet button shows its die face beside the number.
+
 ## Art lane: brass mailboxes at Mailbox Mix (2026-12-23)
 
 - Mailbox Mix's six boxes are brass post-office doors, each with a colored envelope.

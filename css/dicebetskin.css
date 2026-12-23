@@ -1,0 +1,11 @@
+/* Sic Bo and Chuck-a-luck (art lane, 2026-12-23): each 1 to 6 bet button shows the rendered die face for its number (assets/dice/face-N-128.webp,
+   tools/assets/casino-die.py) beside the figure, so the buttons keep their height. js/card-skin.js loads this sheet when the buttons appear. */
+html body .sicbo .sb-bet.num, html body .chuck .ck-picks .ck-num { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 5px; }
+html body .sicbo .sb-bet.num::before, html body .chuck .ck-picks .ck-num::before { content: ''; flex: 0 0 auto; width: 26px; height: 26px; background: url('../assets/dice/face-1-128.webp') center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)); }
+html body .sicbo .sb-bet.num[data-bet='2']::before, html body .chuck .ck-picks .ck-num:nth-of-type(2)::before { background-image: url('../assets/dice/face-2-128.webp'); }
+html body .sicbo .sb-bet.num[data-bet='3']::before, html body .chuck .ck-picks .ck-num:nth-of-type(3)::before { background-image: url('../assets/dice/face-3-128.webp'); }
+html body .sicbo .sb-bet.num[data-bet='4']::before, html body .chuck .ck-picks .ck-num:nth-of-type(4)::before { background-image: url('../assets/dice/face-4-128.webp'); }
+html body .sicbo .sb-bet.num[data-bet='5']::before, html body .chuck .ck-picks .ck-num:nth-of-type(5)::before { background-image: url('../assets/dice/face-5-128.webp'); }
+html body .sicbo .sb-bet.num[data-bet='6']::before, html body .chuck .ck-picks .ck-num:nth-of-type(6)::before { background-image: url('../assets/dice/face-6-128.webp'); }
+@media (max-width: 360px) { html body .chuck .ck-picks .ck-num { gap: 3px; } html body .chuck .ck-picks .ck-num::before { width: 19px; height: 19px; } }
+@media (max-width: 379px) { html body .sicbo .sb-bet.num { flex-direction: column; gap: 1px; padding: 4px 2px; } html body .sicbo .sb-bet.num::before { width: 22px; height: 22px; } }
