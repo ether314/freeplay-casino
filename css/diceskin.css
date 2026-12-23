@@ -84,3 +84,16 @@ html body .rdl-card:not(.empty) .rdl-dir { position: absolute; z-index: 2; right
 /* Hint Shop's lifted cup and Press Your Win's second throw become a die: a square one, whatever box the game gave them (2026-12-22) */
 html body :is(.hnt-cup, .prw-second)[data-ds] { width: 76px !important; height: 76px !important; min-width: 0 !important; min-height: 0 !important; align-self: center; }
 @media (orientation: landscape) and (max-height: 430px) { html body :is(.hnt-cup, .prw-second)[data-ds] { width: 52px !important; height: 52px !important; } }
+
+/* Yacht and Shut the Box (2026-12-23): their dice boxes are small, so the picture is drawn a quarter larger than the box, and Yacht marks a roll on
+   the button around the face, not on the face. */
+html body .sbx-die[data-ds] { scale: 1.3; margin-inline: 3px; }
+html body .yht-face[data-ds] { scale: 1.22; }
+@media (prefers-reduced-motion: no-preference) {
+  html body .yht-die.rolling .yht-face[data-ds] {
+    background-image: url('../assets/dice/casino-ivory-tumble.webp') !important;
+    background-size: 800% 100% !important;
+    background-position: calc(var(--ds-f) * 100% / 7) 0 !important;
+    animation: ds-flip 0.42s steps(8, end) infinite !important;
+  }
+}

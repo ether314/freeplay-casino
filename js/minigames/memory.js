@@ -144,7 +144,8 @@ export function mount(root, ctx) {
     chipBurst(root); // the board is cleared: the coins fly (item 184; a celebration, no money)
     if (r.newBest) cue.best();
     fr.best.textContent = bestLabel(r.best, top);
-    const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'All pairs found';
+    // a clear with no miss says so, whether or not it is a new best
+    const heading = attempts === IDEAL ? 'Perfect pairs' : r.newBest && score > 0 ? newBestHeading(r, score) : 'All pairs found';
     later(() => {
       fr.show(heading, `You found every pair in ${attempts} attempts: ${score} points and ${xp} XP.`, [
         { label: 'Play again', primary: true, onClick: start },

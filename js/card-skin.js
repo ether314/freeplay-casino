@@ -31,7 +31,7 @@ const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
 // the stages the games draw on, each with the sheet that dresses it: the table felt and the card rows (css/feltskin.css), Roulette's walnut stage (css/roulettestage.css), Keno's lottery balls (css/kenoballs.css), Lucky Wheel's stage (css/wheelstage.css), and the small slots'
 // reel boxes (css/slotskin.css), and every slot page's win screen (css/slotwin.css). A sheet loads once, when the first of its stages appears.
 // Dice are dressed by a script of their own (js/dice-skin.js), started once when the first die is drawn.
-const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top, .st-die, .sa-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die, .eos-die, .low-die, .lsp-die, .odd-die, .prd-die, .rng-die, .rsl-die, .shg-die, .nh-die, .rf-die, .hnt-cup, .prw-second';
+const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top, .st-die, .sa-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die, .eos-die, .low-die, .lsp-die, .odd-die, .prd-die, .rng-die, .rsl-die, .shg-die, .nh-die, .rf-die, .hnt-cup, .prw-second, .yht-face, .sbx-die';
 let diceStarted = false;
 const COIN_SEL = '.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin';
 let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
@@ -63,10 +63,12 @@ const STAGES = [
   ['.bkt-peg', 'css/pegskin.css'], // Bucket Pick: Plinko's studs (css/pegskin.css)
   ['.pkl-street', 'css/lotskin.css'], // Parking Lot: rendered cars from above (css/lotskin.css)
   ['.trp-rope', 'css/ropeskin.css'], // Tightrope: the hemp rope and a gold ball (css/ropeskin.css)
+  ['.sch-row', 'css/chairskin.css'], // Seating Chart: rendered velvet chairs (css/chairskin.css)
   ['.wsc-board', 'css/scaleskin.css'], // Weighing Scale: a brass beam, post and hanging pans (css/scaleskin.css)
   ['.lad-rung', 'css/ladderskin.css'], // Ladder: rendered wooden rungs on brass rails (css/ladderskin.css)
   ['.vk-card', 'css/vaultskin.css'], // Vault Key: rendered vault doors, a gold key and a padlock (css/vaultskin.css)
   ['.pb-box', 'css/pickboxskin.css'], // Pick a Box: rendered gift boxes, closed, full of coins and empty (css/pickboxskin.css)
+  ['.sbx-tiles', 'css/shutboxskin.css'], // Shut the Box's flip tiles: maple blocks on brass pins (css/shutboxskin.css, assets/pieces/shutbox-tiles.webp)
   ['.mn-grid', 'css/minesskin.css'], // the tiles of Mines and Mines Boost: rendered gold-framed tiles, a cut emerald, a lit bomb and a fireball (css/minesskin.css)
   ['.cot-cols', 'css/cointowersskin.css'], // the coins of Coin Towers and Coin Towers Boost: a rendered brushed-gold coin (css/cointowersskin.css)
   ['.ds-dials', 'css/dialspreadskin.css'], // the dials and keys of Dial Spread and Dial Spread Boost: brass-bezeled dials and capped keys (css/dialspreadskin.css)

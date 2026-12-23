@@ -2,6 +2,41 @@
 
 - On a 390 by 844 phone, 16 screens (Lucky Numbers and several Boost games with long names) now show their Deal, Spin or Draw button without scrolling.
 
+## Art lane: chairs at the Seating Chart (2026-12-23)
+
+- Seating Chart's ten seats are velvet chairs with gilt frames, one color per couple, each with an ivory place card. Couples side by side glow gold.
+
+## Features lane: hear the gems, play them by number (2026-12-23)
+
+- Each gem in Gem Echo has its own note, so you can remember a sequence by ear.
+- With a keyboard, 1 to 4 play Gem Echo and 1 to 9 tap the holes in Whack-a-Gem.
+- Gem Catch, High Striker and Gem Dig show your record on their start cards.
+
+## Art lane: casino dice on the face buttons (2026-12-23)
+
+- The face buttons of Face Pick and the Two to Five Faces games show the top of the ivory casino die, with dimpled pips, in place of text symbols.
+
+## Features lane: new titles and counts (2026-12-23)
+
+- A level that gives you a new title says so.
+- The daily bonus says how many times you have claimed it.
+- Whack-a-Gem's start card shows your best.
+
+## Features lane: the record to beat (2026-12-23)
+
+- Gem Echo and Lockpick name your record on their start cards.
+
+## Art lane: casino dice for Yacht and Shut the Box, wooden flip tiles (2026-12-23)
+
+- Yacht and Shut the Box roll the casino's ivory dice.
+- Shut the Box's tiles are maple blocks on brass pins.
+
+## Features lane: records worth seeing (2026-12-23)
+
+- Stack Tower's start card names your tallest tower.
+- A Gem Pairs game with no miss is headed "Perfect pairs".
+- The Progress page names the biggest daily chest you have opened.
+
 ## Features lane: your stars, and when (2026-12-23)
 
 - The Arcade page counts your stars out of 27, and each card says when its best was set.

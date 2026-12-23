@@ -201,6 +201,13 @@ function weeklySection() {
     h('div', { class: 'pg-week-facts muted' }, glance, weekXpLine, weekGamesLine, lastLine, resetLine));
 }
 
+/** What a claimed daily bonus says: its XP, and from the second time how many have been claimed. A count, not a streak:
+ *  missing days changes nothing. */
+export function bonusSaid(xp) {
+  const n = store.getState().stats.bonuses || 0;
+  return `+${xp} XP daily bonus${n > 1 ? `\u00a0· ${n.toLocaleString('en-US')} claimed in all` : ''}`;
+}
+
 /** What a chest just opened says: its XP, and from the second of a week which chest it was. */
 export function chestSaid(xp) {
   const n = store.getState().week.chests || 0;
@@ -396,7 +403,7 @@ export function rewardStrip() {
   // One entry per reward that is claimed here: what it says, when it is ready, how to take it, and the toast after.
   const rewards = [
     { cls: 'pg-strip-chest', what: 'Chest', value: 'Open', label: 'Chest: open today\u2019s chest', ready: () => store.canOpenChest(), take: () => store.openChest(), said: (xp) => chestSaid(xp) },
-    { cls: 'pg-strip-bonus', what: 'Bonus', value: `+${store.DAILY_BONUS_XP} XP`, label: `Bonus +${store.DAILY_BONUS_XP} XP: claim the daily bonus`, ready: () => store.canClaimDailyBonus(), take: () => store.claimDailyBonus(), said: (xp) => `+${xp} XP daily bonus` },
+    { cls: 'pg-strip-bonus', what: 'Bonus', value: `+${store.DAILY_BONUS_XP} XP`, label: `Bonus +${store.DAILY_BONUS_XP} XP: claim the daily bonus`, ready: () => store.canClaimDailyBonus(), take: () => store.claimDailyBonus(), said: (xp) => bonusSaid(xp) },
     { cls: 'pg-strip-challenge', what: 'Challenge', value: `+${store.CHALLENGE_XP} XP`, label: `Challenge +${store.CHALLENGE_XP} XP: claim today\u2019s challenge`, ready: () => store.challenge().ready, take: () => store.claimChallenge(), said: (xp) => `+${xp} XP for today's challenge` },
   ];
   const take = (r) => {
@@ -509,6 +516,7 @@ export function mount(root, ctx) {
           h('span', { class: 'pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('span', { class: 'pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('span', { class: 'pg-chest-xp', text: chestsOpened || st.stats.chestXp ? chestXpText(st.stats.chestXp || 0, chestsOpened) : '' }),
+          st.stats.chestBest ? h('span', { class: 'pg-chest-best', text: `The biggest held ${st.stats.chestBest} XP.` }) : null,
         ),
       ),
       h(
@@ -523,7 +531,7 @@ export function mount(root, ctx) {
           disabled: !bonusOpen,
           onclick: () => {
             const xp = store.claimDailyBonus();
-            if (xp) toast(`+${xp} XP daily bonus`);
+            if (xp) toast(bonusSaid(xp));
           },
         }),
         h('p', { class: 'muted small', text: 'The daily bonus is XP. Your balance still tops up once a day, as before.' }),

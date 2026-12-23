@@ -2168,12 +2168,17 @@ const scenarios = {
       const page = await t.page(recent ? { seed: { arcade: { best: { reaction: recent }, plays: 1, counts: { reaction: 1 }, recent: { reaction: [recent] } } } } : {});
       await open(page, t.base, '#/reaction');
       await start(page);
-      for (let i = 0; i < 5; i++) {
-        await page.waitForSelector('.qd-pad.go', { timeout: 10000 });
-        await page.waitForTimeout(300);
-        await page.locator('.qd-pad').dispatchEvent('pointerdown', { button: 0, isPrimary: true });
-      }
-      await finished(page, 10000);
+      // tapped from inside the page, 200 ms after each green: a round trip from here would count as reaction time
+      await page.evaluate(() => {
+        const pad = document.querySelector('.qd-pad');
+        let green = false;
+        new MutationObserver(() => {
+          const now = pad.classList.contains('go');
+          if (now && !green) setTimeout(() => pad.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, isPrimary: true })), 200);
+          green = now;
+        }).observe(pad, { attributes: true, attributeFilter: ['class'] });
+      });
+      await finished(page, 30000);
       return overlayText(page);
     };
     const after = await run(5);
@@ -2235,6 +2240,138 @@ const scenarios = {
     const off = Math.round(Math.min(...stops.map((s) => Math.abs(s - 50))));
     const text = await overlayText(page);
     t.check('the closest swing is named', text.endsWith(off === 0 ? 'Closest swing: dead middle.' : `Closest swing: ${off} from the middle.`), text + ' | ' + JSON.stringify(stops));
+  },
+
+  async tallest(t) {
+    const page = await t.page({ seed: { arcade: { best: { stack: 12 }, plays: 1, counts: { stack: 1 } } } });
+    await open(page, t.base, '#/stack');
+    t.check('the start card names the tallest tower', /Your tallest tower: 12 slabs\.$/.test(await overlayText(page)), await overlayText(page));
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/stack');
+    t.check('a new player is told of no tower', !/tallest/.test(await overlayText(fresh)));
+  },
+
+  async perfectpairs(t) {
+    // Eight attempts, all matching: the card says it was perfect.
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await start(page);
+    const faces = await page.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
+    for (const src of new Set(faces)) {
+      for (const i of faces.flatMap((f, i) => (f === src ? [i] : []))) await page.locator('.gp-card').nth(i).click();
+      await page.waitForTimeout(500);
+    }
+    await finished(page, 8000);
+    const heading = await page.locator('.mg-overlay h3').textContent();
+    t.check('eight matching picks are a perfect game', heading === 'Perfect pairs' && /in 8 attempts/.test(await overlayText(page)), heading);
+  },
+
+  async biggestchest(t) {
+    // The chest row names the biggest chest, kept as chests are opened.
+    const page = await t.page({ seed: { stats: { chests: 3, chestXp: 60, chestBest: 200 } } });
+    await open(page, t.base, '#/progress');
+    const line = () => page.locator('.pg-chest-best').textContent();
+    t.check('the biggest chest reads', (await line()) === 'The biggest held 200 XP.', await line());
+    await page.locator('.pg-chest-open').click();
+    t.check('a smaller chest leaves it', (await line()) === 'The biggest held 200 XP.', await line());
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('before the first chest there is no such line', (await fresh.locator('.pg-chest-best').count()) === 0);
+    await fresh.locator('.pg-chest-open').click();
+    const xp = (await state(fresh)).stats.chestBest;
+    t.check('the first chest is the biggest so far', xp > 0 && (await fresh.locator('.pg-chest-best').textContent()) === `The biggest held ${xp} XP.`, String(xp));
+  },
+
+  async startrecords(t) {
+    // Gem Echo and Lockpick name the record to beat; a new player is told of none, and the Arcade page invites them.
+    const page = await t.page({ seed: { arcade: { best: { echo: 55, lockpick: 80 }, plays: 2, counts: { echo: 1, lockpick: 1 } } } });
+    await open(page, t.base, '#/echo');
+    t.check('Gem Echo names the longest run', /Your longest run: 5 gems\.$/.test(await overlayText(page)), await overlayText(page));
+    await open(page, t.base, '#/lockpick');
+    t.check('Lockpick names the quickest crack', /Your quickest crack: 3 guesses\.$/.test(await overlayText(page)), await overlayText(page));
+    const fresh = await t.page();
+    for (const id of ['echo', 'lockpick']) {
+      await open(fresh, t.base, '#/' + id);
+      t.check(`${id}: a new player is told of no record`, !/Your (longest|quickest)/.test(await overlayText(fresh)));
+    }
+    await open(fresh, t.base, '#/arcade');
+    t.check('the Arcade page invites a first game', (await fresh.locator('.arcade-totals').textContent()) === 'No plays yet. Pick any card and have a go.');
+  },
+
+  async newtitle(t) {
+    // A level that changes the title says so; the chip's toast is read from the page.
+    const page = await t.page({ seed: { xp: 99, arcade: { best: { whack: 70 }, plays: 1, counts: { whack: 1 } } } });
+    await open(page, t.base, '#/whack');
+    t.check('the start card names the best to beat', /Your best: 70 points\.$/.test(await overlayText(page)), await overlayText(page));
+    // a save of its own: a best on record would unlock achievements on load and pass level 3 before anyone looked
+    const near = await t.page({ seed: { xp: 99 } });
+    await open(near, t.base, '#/');
+    await watchRewards(near);
+    await near.locator('.pg-strip-bonus').click();
+    await near.waitForTimeout(400);
+    const seen = (await rewardsSeen(near)).toasts.join(' | ');
+    t.check('level 3 brings a new title and says so', /Level 3 · Regular, your new title\. /.test(seen), seen);
+  },
+
+  async bonuscount(t) {
+    const page = await t.page({ seed: { stats: { bonuses: 4 } } });
+    await open(page, t.base, '#/');
+    await watchRewards(page);
+    await page.locator('.pg-strip-bonus').click();
+    await page.waitForTimeout(200);
+    const said = (await rewardsSeen(page)).toasts.join(' | ');
+    t.check('the toast counts the bonuses claimed', /\+25 XP daily bonus · 5 claimed in all/.test(said), said);
+  },
+
+  async startbests(t) {
+    // Gem Catch and High Striker name the best to beat, Gem Dig how often all three gems were found; new players none.
+    const page = await t.page({ seed: { arcade: { best: { catch: 120, strike: 88 }, plays: 2, counts: { catch: 1, strike: 1 } }, stats: { digFull: 4 } } });
+    for (const [id, want] of [['catch', /Your best: 120 points\.$/], ['strike', /Your best: 88 points\.$/], ['dig', /All three found 4 times so far\.$/]]) {
+      await open(page, t.base, '#/' + id);
+      t.check(`${id} names the record`, want.test(await overlayText(page)), await overlayText(page));
+    }
+    const fresh = await t.page();
+    await fresh.addInitScript(() => { let i = 0; Math.random = () => (i++ % 3) / 25 + 0.001; });
+    for (const id of ['catch', 'strike', 'dig']) {
+      await open(fresh, t.base, '#/' + id);
+      t.check(`${id}: a new player is told of no record`, !/Your best|All three found/.test(await overlayText(fresh)));
+    }
+    // the dice pinned above: the gems are the first three cells, and finding them counts once
+    await start(fresh);
+    for (let i = 0; i < 3; i++) await fresh.locator('.gd-cell').nth(i).click();
+    await finished(fresh, 6000);
+    t.check('a field cleared of gems is counted', (await state(fresh)).stats.digFull === 1, String((await state(fresh)).stats.digFull));
+  },
+
+  async numberkeys(t) {
+    // Keys 1 to 4 play Gem Echo's gems, each with its own note; 1 to 9 tap Whack-a-Gem's holes. A dialog takes no key.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.3; }); // gem 2 (Echo); a plain gem in hole 3 (Whack)
+    await open(page, t.base, '#/echo');
+    await page.evaluate(() => { window.__sfxLog = []; });
+    await start(page);
+    const turn = (n) => page.waitForFunction((n) => new RegExp(`Round ${n}: your turn`).test(document.querySelector('.ge-status').textContent), n, { timeout: 12000 });
+    await turn(1);
+    await page.keyboard.press('Digit2');
+    await turn(2);
+    await page.keyboard.press('Numpad2');
+    await page.keyboard.press('Digit2');
+    await turn(3);
+    t.check('two rounds are cleared from the number keys', (await page.locator('.mg-score').textContent()).startsWith('5 of'), await page.locator('.mg-score').textContent());
+    const chimes = (await page.evaluate(() => window.__sfxLog)).filter((e) => e.name === 'chime').length;
+    t.check('each gem shown and played sounds its note', chimes >= 9, String(chimes)); // 1+2+3 shown, 1+2 played
+    await open(page, t.base, '#/whack');
+    await start(page);
+    const up = () => page.locator('.wg-hole').evaluateAll((els) => els.findIndex((e) => e.querySelector('img')));
+    await page.waitForFunction(() => document.querySelector('.wg-hole img'), null, { timeout: 8000 });
+    const hole = await up();
+    await page.evaluate(() => { const d = document.createElement('div'); d.id = 'probe'; d.className = 'modal-backdrop'; document.body.append(d); }); // what ui.js's dialogs are made of
+    await page.keyboard.press(`Digit${hole + 1}`);
+    const held = await page.locator('.mg-score').textContent();
+    await page.evaluate(() => document.getElementById('probe').remove());
+    await page.waitForFunction(() => document.querySelector('.wg-hole img'), null, { timeout: 8000 });
+    await page.keyboard.press(`Digit${(await up()) + 1}`);
+    t.check('the key of the hole with the gem scores it, but not while a dialog is open', held === '0' && Number(await page.locator('.mg-score').textContent()) >= 10, `${held} then ${await page.locator('.mg-score').textContent()}`);
   },
 
   async echolead(t) {
@@ -3171,7 +3308,7 @@ const scenarios = {
     const fresh = await t.page();
     await open(fresh, t.base, '#/arcade');
     const none = (await fresh.locator('.arcade-totals').textContent()) || '';
-    t.check('with no plays the totals say so', none === 'No plays yet.', none);
+    t.check('with no plays the totals say so', none === 'No plays yet. Pick any card and have a go.', none);
     const firstsSeeded = (await page.locator('.arcade-firsts').textContent()) || '';
     t.check('the first plays left: seven untried games, 15 XP each', firstsSeeded === '7 first plays left: 15 XP each.', firstsSeeded);
     const firstsNone = (await fresh.locator('.arcade-firsts').textContent()) || '';

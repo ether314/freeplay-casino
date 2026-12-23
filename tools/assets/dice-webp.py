@@ -19,11 +19,12 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DICE = os.path.join(HERE, "..", "..", "assets", "dice")
-QUALITY = 92
+QUALITY = 96  # the satin faces of casino-die.py carry a fine grain: at 92 they measured 38.4 dB, under the 39 dB bar
 MIN_PSNR = 39.0
 
 failed = False
-for src in sorted(glob.glob(os.path.join(DICE, "*.png"))):
+# the faces by default (the lobby dice die-N are converted by naming them: dice-webp.py "die-*.png"); the felt backdrops are left alone
+for src in sorted(glob.glob(os.path.join(DICE, sys.argv[1] if len(sys.argv) > 1 else "face-[1-6].png"))):
     name = os.path.splitext(os.path.basename(src))[0]
     out = os.path.join(DICE, name + ".webp")
     im = Image.open(src).convert("RGBA")
