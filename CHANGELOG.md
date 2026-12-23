@@ -2,6 +2,12 @@
 
 - Ruby, Sky, Moss and Sun each have their own rendered gem, on their buttons, in the winners' slots and on the lobby picture.
 
+## Games lane: win lines and whole hundredths (2026-12-23)
+
+- Dragon Tiger Boost's win line now states what you won (1.13 to 1), not your stake. Payments were correct.
+- Gumdrop Falls says "Paid" for the whole return, so it no longer reads as profit.
+- The wallet holds whole hundredths: some slot pays had left fractions behind.
+
 ## Art lane: Track Pick's runners (2026-12-23)
 
 - The turtle, fox and falcon are rendered figures on their lanes (they were three identical gold dots), and the lobby picture races the same three in place of marbles.

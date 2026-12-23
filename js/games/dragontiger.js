@@ -113,7 +113,7 @@ export function mountDragonTiger(root, ctx, { pay, title, subtitle, note }) {
       const winner = d > t ? 'dragon' : 'tiger';
       if (winner === side) {
         kind = 'win';
-        text = `${winner === 'dragon' ? 'Dragon' : 'Tiger'} wins! You win ${fmt(stake)}.`;
+        text = `${winner === 'dragon' ? 'Dragon' : 'Tiger'} wins! You win ${fmt(ret - stake)}.`;
       } else {
         kind = 'lose';
         text = `${winner === 'dragon' ? 'Dragon' : 'Tiger'} wins. Not this time.`;
