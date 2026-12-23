@@ -1,3 +1,9 @@
+## Art lane: readable coins and up-to-date lobby cards (2026-12-23)
+
+- The "H" and "T" on the rendered coins were so faint that heads and tails were hard to read, above all on small coins. Both letters are now dark and clear.
+- More than fifty puzzle and arcade cards in the lobby now show the game as it looks today: glossy pieces, lanterns, rendered dice and the new coins.
+- On Tightrope and Elevator Stops, the glint on the dim cells no longer looks like a stray mark beside the number.
+
 ## Features lane: keyboard focus stays off a covered board (2026-12-23)
 
 - While a mini-game's start or result card is up, Tab no longer reaches the board hidden under it. When a round ends with focus on the board, focus moves to the card, so Tab goes on to "Play again".
