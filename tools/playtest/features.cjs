@@ -2007,7 +2007,7 @@ const scenarios = {
     t.check('with no tap yet nothing is claimed', !/quickest/i.test(await overlayText(fresh)));
   },
 
-  async chestweek(t) {
+  async chesttoast(t) {
     // The second chest of a week says it is the second.
     const W = await weekly();
     const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, chests: 1, games: [], claimed: [] } } });
@@ -2107,7 +2107,7 @@ const scenarios = {
     t.check('the card and the marks come back as they were', (await overlayText(page)) === before && JSON.stringify(marks) === '["answer","wrong","",""]', JSON.stringify(marks));
   },
 
-  async catchcrowns(t) {
+  async crownresult(t) {
     // The result counts the crowns caught. With the dice pinned every drop is a crown near the left.
     const page = await t.page();
     await page.addInitScript(() => { Math.random = () => 0.2; });
@@ -2749,6 +2749,107 @@ const scenarios = {
     await page.waitForTimeout(200);
     const ticks = await page.evaluate(() => window.__sfxLog.filter((e) => e.name === 'tick').length);
     t.check('no tick before the marker comes back to the middle', ticks === 0, String(ticks));
+  },
+
+  async catchbombs(t) {
+    // The result counts the bombs that landed in the basket. With the dice pinned to 0.1 every drop is a bomb on the left.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.1; });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page, t.base, '#/catch');
+    await start(page);
+    const box = await page.locator('.gc-field').boundingBox();
+    await page.mouse.move(box.x + (40 / 300) * box.width, box.y + box.height - 20);
+    await finished(page, 30000);
+    const words = await overlayText(page);
+    t.check('three bombs are counted', /You caught 0 points and earned 10 XP\. 3 bombs hit the basket\./.test(words), words);
+  },
+
+  async whackhits(t) {
+    // The result says how many of the gems that came up were tapped: here the first two, then none.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.4; });
+    await open(page, t.base, '#/whack');
+    await start(page);
+    for (let i = 0; i < 2; i++) {
+      await page.waitForSelector('.wg-hole.up', { timeout: 6000 });
+      await page.locator('.wg-hole.up').first().dispatchEvent('pointerdown', { button: 0, isPrimary: true });
+      await page.waitForTimeout(100);
+    }
+    await finished(page, 45000);
+    const words = await overlayText(page);
+    const m = /You tapped (\d+) of the (\d+) gems and crowns that came up\./.exec(words);
+    t.check('the tapped gems are counted out of those that rose', !!m && m[1] === '2' && Number(m[2]) > 20, words);
+  },
+
+  async resulttab(t) {
+    // From a result card, Tab goes to Play again and then to Lobby.
+    for (const id of ['dig', 'lockpick', 'strike']) {
+      const page = await t.page();
+      await open(page, t.base, '#/' + id);
+      await start(page);
+      if (id === 'dig') for (let i = 0; i < 25 && !(await page.locator('.gd-cell').nth(i).isDisabled()); i++) await page.locator('.gd-cell').nth(i).press('Enter');
+      if (id === 'lockpick') for (let i = 0; i < 10 && !(await page.locator('.lp-try').isDisabled()); i++) await page.locator('.lp-try').press('Enter');
+      if (id === 'strike') for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 6000 }); await page.locator('.hs-gauge').press('Enter'); }
+      await finished(page, 8000);
+      const at = () => page.evaluate(() => document.activeElement?.classList.contains('mg-overlay') ? 'card' : (document.activeElement?.textContent || '').trim());
+      const first = await at();
+      await page.keyboard.press('Tab');
+      const second = await at();
+      await page.keyboard.press('Tab');
+      const third = await at();
+      t.check(`${id}: the card, then Play again, then Lobby`, first === 'card' && second === 'Play again' && third === 'Lobby', JSON.stringify([first, second, third]));
+    }
+  },
+
+  async cardsfit(t) {
+    // A real finished round of every mini-game: the whole card shows without scrolling inside it, at 320 by 568 and held sideways.
+    const sizes = process.env.CARD_SIZES ? JSON.parse(process.env.CARD_SIZES) : [[320, 568], [667, 375]];
+    // records on each, so the start cards carry their longest words
+    const bests = { dig: 90, lockpick: 80, strike: 120, echo: 140, memory: 100, stack: 30, reaction: 400, catch: 500, whack: 300 };
+    const enter = async (page, sel) => page.locator(sel).press('Enter');
+    const play = {
+      dig: async (p) => { for (let i = 0; i < 25 && !(await p.locator('.gd-cell').nth(i).isDisabled()); i++) await p.locator('.gd-cell').nth(i).press('Enter'); },
+      lockpick: async (p) => { for (let i = 0; i < 10 && !(await p.locator('.lp-try').isDisabled()); i++) await enter(p, '.lp-try'); },
+      strike: async (p) => { for (let i = 0; i < 5; i++) { await p.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 6000 }); await enter(p, '.hs-gauge'); } },
+      echo: async (p) => { await p.waitForFunction(() => /your turn/.test(document.querySelector('.ge-status').textContent), null, { timeout: 8000 }); await p.locator('.ge-pad').nth(1).click(); },
+      memory: async (p) => solvePairs(p, false),
+      stack: async (p) => { for (let i = 0; i < 60 && !(await p.locator('.mg-overlay:not([hidden])').count()); i++) { await p.keyboard.press('Space'); await p.waitForTimeout(500); } },
+      reaction: async (p) => { for (let i = 0; i < 5; i++) { await p.waitForSelector('.qd-pad.go', { timeout: 12000 }); await p.waitForTimeout(120); await enter(p, '.qd-pad'); } },
+      catch: async () => {},
+      whack: async () => {},
+    };
+    for (const [w, ht] of sizes) for (const [id, go] of Object.entries(play)) {
+      const page = await t.page({ seed: { arcade: { best: { [id]: bests[id] }, plays: 1, counts: { [id]: 1 }, recent: { [id]: [bests[id]] } }, stats: { digFull: 12, quickest: 150 } } });
+      await page.setViewportSize({ width: w, height: ht });
+      await page.addInitScript((id) => { if (id === 'echo') Math.random = () => 0; }, id);
+      await open(page, t.base, '#/' + id);
+      // the start card first, with the best it names
+      const opening = await page.locator('.mg-overlay').evaluate((o) => o.scrollHeight - o.clientHeight);
+      t.check(`${id} at ${w} by ${ht}: the whole start card shows`, opening <= 1, `${opening} px over`);
+      await page.mouse.move(0, 0);
+      await start(page);
+      await go(page);
+      await finished(page, 45000);
+      const fit = await page.locator('.mg-overlay').evaluate((o) => {
+        const shown = [...o.children].filter((c) => c.getClientRects().length);
+        const used = shown.at(-1).getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
+        return { over: o.scrollHeight - o.clientHeight, wide: document.documentElement.scrollWidth - innerWidth, spare: Math.round(o.clientHeight - used) };
+      });
+      t.check(`${id} at ${w} by ${ht}: the whole result card shows`, fit.over <= 1 && fit.wide <= 0, JSON.stringify(fit));
+      // today's pick adds a line to one game's card a day: there is room for it
+      t.check(`${id} at ${w} by ${ht}: with room for the pick's line`, fit.spare >= 20, JSON.stringify(fit));
+      if (process.env.SHOTS) await page.locator('.mg-stage').screenshot({ path: `${process.env.SHOTS}/card-${id}-${w}.png` });
+      await page.context().close();
+    }
+  },
+
+  async recentsaid(t) {
+    const page = await t.page({ seed: { arcade: { best: { catch: 90 }, plays: 3, counts: { catch: 3 }, recent: { catch: [40, 90, 50] } } } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('tr[data-id="catch"] .pg-recent a');
+    const said = await link.getAttribute('aria-label');
+    t.check('the last five are said with their order', said === 'Newest first: 50, 90, 40. Average 60.' && (await link.textContent()) === '50 · 90 · 40 (avg 60)', said);
   },
 
   async echolead(t) {
@@ -4357,6 +4458,7 @@ const scenarios = {
             if (ob.left < sb.left - 0.5 || ob.right > sb.right + 0.5) bad.push(`overlay ${Math.round(ob.left)}-${Math.round(ob.right)} outside the stage ${Math.round(sb.left)}-${Math.round(sb.right)}`);
             for (const el of ov.querySelectorAll('h3, p, button')) {
               const r = el.getBoundingClientRect();
+              if (!el.getClientRects().length) continue; // the next goal is left off the narrowest cards
               if (r.right > ob.right + 0.5 || r.left < ob.left - 0.5) bad.push(`${el.tagName.toLowerCase()} "${(el.textContent || '').slice(0, 18)}" outside the overlay`);
             }
             if (document.documentElement.scrollWidth > window.innerWidth) bad.push('sideways scroll');
@@ -5102,6 +5204,10 @@ server.listen(0, '127.0.0.1', async () => {
   const report = {};
   let failed = 0;
   try {
+    // a name used twice keeps only the later scenario, silently: two were never run that way (2026-12-23)
+    const declared = [...fs.readFileSync(__filename, 'utf8').matchAll(/^  async ([A-Za-z0-9_]+)\(t\)/gm)].map((m) => m[1]);
+    const twice = declared.filter((n, k) => declared.indexOf(n) !== k);
+    if (twice.length) throw new Error(`scenario names used twice: ${twice.join(', ')}`);
     const names = Object.keys(scenarios).filter((n) => !ONLY.length || ONLY.includes(n));
     const queue = [...names];
     const worker = async () => {

@@ -3,6 +3,20 @@
 - The slabs and bricks are rendered cut stones in gold bezels, six colors, in place of plain gradient bars; Gem Breaker's paddle is a gold rod.
 - Gem Stack's sky is re-rendered: the moon is a cratered ball lit from one side (the old one had a black disc stuck over it), and the two flat ribbons are aurora curtains.
 
+## Features lane: cards on a sideways phone (2026-12-23)
+
+- With the phone held sideways, Lockpick's opening card and Gem Echo's result no longer run off the bottom.
+
+## Features lane: results fit small phones (2026-12-23)
+
+- On the narrowest phones, mini-game result cards no longer run off the bottom.
+- With a screen reader, the Arcade page's last five scores are read newest first.
+
+## Features lane: what made up your score (2026-12-23)
+
+- Gem Catch's result says how many bombs hit the basket.
+- Whack-a-Gem's result says how many of the gems that came up you tapped.
+
 ## Art lane: the Mines gem, bomb and blast (2026-12-23)
 
 - Mines now shows an emerald cut with real facets, a cast-iron bomb with a twisted fuse and sparks, and a rendered fireball in place of a flat octagon, a smooth ball and a cartoon star. Crash uses the same blast, and the lobby picture shows the new emeralds.

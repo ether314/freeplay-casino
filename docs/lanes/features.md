@@ -77,10 +77,10 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Catch's result says how many gems and bombs** went into the score, beside its crowns. Check: the card holds it.
-- [ ] **Whack-a-Gem's result says how many taps hit** out of how many gems rose. Check: the card holds both.
-- [ ] **A keyboard way back to the lobby from a result card** is one Tab away: check the order is Play again, then Lobby.
-      Check: Tab from the card lands on them in turn.
+- [ ] **The Arcade cards' "Set today" line and stars read well at 320** with long bests. Check: seeded screenshot, a fix or
+      a note.
+- [ ] **The Progress page's weekly cards fit at 320 with large wagered figures.** Check: seeded values, no sideways scroll.
+- [ ] **A reduced-motion player gets no "Get ready" fade or flash** (the badge is still). Check: computed animation none.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -262,6 +262,20 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Cards on a phone held sideways (2026-12-23).** The stage is at least 200 px there: Lockpick's start card ran 23 px
+  over, Gem Echo's result card 13. Start cards at 320 were fine. The achievement badges already say Locked or Unlocked
+  (queued item closed). Check: `features.cjs` cardsfit (320 by 568 and 667 by 375; `CARD_SIZES` sets others).
+
+- **Result cards fit the smallest phone (2026-12-23).** A real finished round of each game at 320 by 568: five cards ran
+  10 to 38 px past their 356 px (the only fit check measured width, with made-up words). Under 368 px a result card is
+  tighter and leaves out the "Next" line. "Last five" is said "Newest first: …". The lobby strip at 320 needed nothing.
+  Checks: `features.cjs` cardsfit, recentsaid.
+
+- **What the score was made of; two hidden checks (2026-12-23).** Gem Catch's result counts the bombs that hit the
+  basket, Whack-a-Gem's how many of the gems and crowns that rose were tapped; Tab from a card goes Play again, then
+  Lobby. `features.cjs` had two scenario names used twice (`catchcrowns`, `chestweek`), so one of each never ran: renamed
+  (`crownresult`, `chesttoast`), and the runner now refuses a duplicate. Checks: catchbombs, whackhits, resulttab.
 
 - **High Striker's two stray ticks (2026-12-23).** A first animation frame stamped earlier than the swing's start stepped
   the marker back over the middle and forward again. `tick()` reads the clock itself now. Check: `features.cjs`
