@@ -32,9 +32,24 @@ def feather_shadow(im):
     return im
 
 
+def lone_bomb(src):
+    """The bomb by itself, cropped to what is drawn and padded to a square: Whack-a-Gem's and Gem Catch's (assets/pieces/bomb.webp).
+    DIR is from: blender -b -P tools/assets/mines-pieces.py -- --out DIR --kind pieces --only bomb --bare --scale 4"""
+    im = Image.open(os.path.join(src, 'piece-bomb.png')).convert('RGBA')
+    im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox())
+    side = max(im.size)
+    sq = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+    sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+    out = os.path.join('assets', 'pieces', 'bomb.webp')
+    sq.resize((128, 128), Image.LANCZOS).save(out, 'WEBP', quality=82, alpha_quality=90, method=6)
+    print(out, os.path.getsize(out), 'bytes')
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    if sys.argv[1] == '--bare-bomb':
+        return lone_bomb(sys.argv[2])
     src = sys.argv[1]
     os.makedirs(os.path.join('assets', 'mines'), exist_ok=True)
     for name, parts, side in FAMILIES:

@@ -1,3 +1,16 @@
+## Art lane: Chuck-a-Luck has its cage (2026-12-23)
+
+- The three dice now sit inside a brass wire cage on two uprights with a crank, on the game screen and in the lobby picture.
+
+## Art lane: Gem Catch's lobby picture shows the woven basket (2026-12-23)
+
+- The lobby tile had a smooth gold bowl; it now shows the basket the game draws.
+
+## Art lane: a woven basket and a real bomb in Gem Catch (2026-12-23)
+
+- The basket is now woven strand by strand with a twisted gold rim, where it was a dark flat tray.
+- Gem Catch's bombs were a shaded circle with an orange chip. They, and Whack-a-Gem's, are now the Mines bomb: cast iron, brass collar, twisted fuse.
+
 ## Features lane: taps on phones only play (2026-12-23)
 
 - On a phone, fast taps in the mini-games no longer zoom the page, and holding a finger on a board no longer selects text.
