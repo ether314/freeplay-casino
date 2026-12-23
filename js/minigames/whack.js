@@ -60,6 +60,7 @@ export function mount(root, ctx) {
     const elapsed = ROUND_MS - (endAt - Date.now());
     const life = Math.max(550, 950 - (elapsed / ROUND_MS) * 400) * (kind === 'gold' ? GOLD_LIFE : 1);
     x.kind = kind;
+    if (kind !== 'bomb') rose += 1;
     x.item.className = 'wg-item ' + kind;
     x.item.replaceChildren(kind === 'bomb' ? h('span', { class: 'wg-bomb', 'aria-hidden': 'true' }) : h('img', { src: ICON[kind], alt: '', draggable: 'false' }));
     x.hole.classList.add('up');
@@ -84,6 +85,8 @@ export function mount(root, ctx) {
 
   let roundGold = 0; // golden gems caught this round, named on the result
   let warned = false; // the ten-second line is said once a round
+  let rose = 0; // gems and crowns that came up this round (bombs are not for tapping), and how many were tapped
+  let tapped = 0;
   function hit(i) {
     if (!running || fr.clock.paused) return;
     const x = holes[i];
@@ -94,6 +97,7 @@ export function mount(root, ctx) {
     if (kind === 'bomb') cue.lose(); // a gem or a crown is sounded by the feel layer, from the score
     if (kind === 'bomb') fr.say(`Bomb. Score ${score}.`);
     popText(x.hole, (pts > 0 ? '+' : '') + pts, kind);
+    if (kind !== 'bomb') tapped += 1;
     if (kind === 'gold') roundGold += 1;
     if (kind === 'gold' && !store.getState().settings.reducedEffects) winSparkles(x.hole, 10); // off with reduced motion too
     clearHole(x);
@@ -129,6 +133,8 @@ export function mount(root, ctx) {
     score = 0;
     roundGold = 0;
     warned = false;
+    rose = 0;
+    tapped = 0;
     fr.score.textContent = '0';
     fr.hide();
     endAt = Date.now() + ROUND_MS;
@@ -154,7 +160,8 @@ export function mount(root, ctx) {
     fr.best.textContent = String(r.best);
     const heading = r.newBest && score > 0 ? newBestHeading(r, score) : 'Time!';
     const gold = roundGold ? ` ${roundGold} golden ${roundGold === 1 ? 'gem' : 'gems'} among them.` : '';
-    fr.show(heading, `You scored ${score} and earned ${xp} XP.${gold}`, [
+    const hits = rose ? ` You tapped ${tapped} of the ${rose} gems and crowns that came up.` : '';
+    fr.show(heading, `You scored ${score} and earned ${xp} XP.${hits}${gold}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);

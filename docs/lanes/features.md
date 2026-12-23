@@ -77,10 +77,11 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Catch's result says how many gems and bombs** went into the score, beside its crowns. Check: the card holds it.
-- [ ] **Whack-a-Gem's result says how many taps hit** out of how many gems rose. Check: the card holds both.
-- [ ] **A keyboard way back to the lobby from a result card** is one Tab away: check the order is Play again, then Lobby.
-      Check: Tab from the card lands on them in turn.
+- [ ] **The Arcade page's "Last five" says which is newest** to a screen reader and in words on a phone. Check: the cell
+      names it.
+- [ ] **A result card fits at 320 by 568 with its longest text** in every mini-game. Check: seeded worst-case cards measured.
+- [ ] **The lobby strip's level bar and buttons read well at 320 px with all three states** (chest open, claimed, pick
+      done). Check: a screenshot and a note or a fix.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -262,6 +263,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **What the score was made of; two hidden checks (2026-12-23).** Gem Catch's result counts the bombs that hit the
+  basket, Whack-a-Gem's how many of the gems and crowns that rose were tapped; Tab from a card goes Play again, then
+  Lobby. `features.cjs` had two scenario names used twice (`catchcrowns`, `chestweek`), so one of each never ran: renamed
+  (`crownresult`, `chesttoast`), and the runner now refuses a duplicate. Checks: catchbombs, whackhits, resulttab.
 
 - **High Striker's two stray ticks (2026-12-23).** A first animation frame stamped earlier than the swing's start stepped
   the marker back over the middle and forward again. `tick()` reads the clock itself now. Check: `features.cjs`

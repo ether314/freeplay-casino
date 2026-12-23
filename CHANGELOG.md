@@ -1,3 +1,8 @@
+## Features lane: what made up your score (2026-12-23)
+
+- Gem Catch's result says how many bombs hit the basket.
+- Whack-a-Gem's result says how many of the gems that came up you tapped.
+
 ## Features lane: High Striker's ticks (2026-12-23)
 
 - High Striker no longer sometimes ticks twice extra as a swing starts.

@@ -2007,7 +2007,7 @@ const scenarios = {
     t.check('with no tap yet nothing is claimed', !/quickest/i.test(await overlayText(fresh)));
   },
 
-  async chestweek(t) {
+  async chesttoast(t) {
     // The second chest of a week says it is the second.
     const W = await weekly();
     const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, chests: 1, games: [], claimed: [] } } });
@@ -2107,7 +2107,7 @@ const scenarios = {
     t.check('the card and the marks come back as they were', (await overlayText(page)) === before && JSON.stringify(marks) === '["answer","wrong","",""]', JSON.stringify(marks));
   },
 
-  async catchcrowns(t) {
+  async crownresult(t) {
     // The result counts the crowns caught. With the dice pinned every drop is a crown near the left.
     const page = await t.page();
     await page.addInitScript(() => { Math.random = () => 0.2; });
@@ -2749,6 +2749,57 @@ const scenarios = {
     await page.waitForTimeout(200);
     const ticks = await page.evaluate(() => window.__sfxLog.filter((e) => e.name === 'tick').length);
     t.check('no tick before the marker comes back to the middle', ticks === 0, String(ticks));
+  },
+
+  async catchbombs(t) {
+    // The result counts the bombs that landed in the basket. With the dice pinned to 0.1 every drop is a bomb on the left.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.1; });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page, t.base, '#/catch');
+    await start(page);
+    const box = await page.locator('.gc-field').boundingBox();
+    await page.mouse.move(box.x + (40 / 300) * box.width, box.y + box.height - 20);
+    await finished(page, 30000);
+    const words = await overlayText(page);
+    t.check('three bombs are counted', /You caught 0 points and earned 10 XP\. 3 bombs hit the basket\./.test(words), words);
+  },
+
+  async whackhits(t) {
+    // The result says how many of the gems that came up were tapped: here the first two, then none.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.4; });
+    await open(page, t.base, '#/whack');
+    await start(page);
+    for (let i = 0; i < 2; i++) {
+      await page.waitForSelector('.wg-hole.up', { timeout: 6000 });
+      await page.locator('.wg-hole.up').first().dispatchEvent('pointerdown', { button: 0, isPrimary: true });
+      await page.waitForTimeout(100);
+    }
+    await finished(page, 45000);
+    const words = await overlayText(page);
+    const m = /You tapped (\d+) of the (\d+) gems and crowns that came up\./.exec(words);
+    t.check('the tapped gems are counted out of those that rose', !!m && m[1] === '2' && Number(m[2]) > 20, words);
+  },
+
+  async resulttab(t) {
+    // From a result card, Tab goes to Play again and then to Lobby.
+    for (const id of ['dig', 'lockpick', 'strike']) {
+      const page = await t.page();
+      await open(page, t.base, '#/' + id);
+      await start(page);
+      if (id === 'dig') for (let i = 0; i < 25 && !(await page.locator('.gd-cell').nth(i).isDisabled()); i++) await page.locator('.gd-cell').nth(i).press('Enter');
+      if (id === 'lockpick') for (let i = 0; i < 10 && !(await page.locator('.lp-try').isDisabled()); i++) await page.locator('.lp-try').press('Enter');
+      if (id === 'strike') for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 6000 }); await page.locator('.hs-gauge').press('Enter'); }
+      await finished(page, 8000);
+      const at = () => page.evaluate(() => document.activeElement?.classList.contains('mg-overlay') ? 'card' : (document.activeElement?.textContent || '').trim());
+      const first = await at();
+      await page.keyboard.press('Tab');
+      const second = await at();
+      await page.keyboard.press('Tab');
+      const third = await at();
+      t.check(`${id}: the card, then Play again, then Lobby`, first === 'card' && second === 'Play again' && third === 'Lobby', JSON.stringify([first, second, third]));
+    }
   },
 
   async echolead(t) {
@@ -5102,6 +5153,10 @@ server.listen(0, '127.0.0.1', async () => {
   const report = {};
   let failed = 0;
   try {
+    // a name used twice keeps only the later scenario, silently: two were never run that way (2026-12-23)
+    const declared = [...fs.readFileSync(__filename, 'utf8').matchAll(/^  async ([A-Za-z0-9_]+)\(t\)/gm)].map((m) => m[1]);
+    const twice = declared.filter((n, k) => declared.indexOf(n) !== k);
+    if (twice.length) throw new Error(`scenario names used twice: ${twice.join(', ')}`);
     const names = Object.keys(scenarios).filter((n) => !ONLY.length || ONLY.includes(n));
     const queue = [...names];
     const worker = async () => {

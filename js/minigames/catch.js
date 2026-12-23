@@ -92,6 +92,7 @@ export function mount(root, ctx) {
   }
   let hurtTimer = 0;
   let roundCrowns = 0; // crowns caught this round, named on the result
+  let roundBombs = 0; // bombs that landed in the basket this round, named on the result
   function hurt(x, y) {
     note('-1 life', x, y, 'bad');
     field.classList.add('gc-hurt');
@@ -121,6 +122,7 @@ export function mount(root, ctx) {
       if (caught) {
         if (it.kind === 'bomb') {
           lives -= 1; // the buzz is the feel layer's (js/fx.js watches the lives drop)
+          roundBombs += 1;
           it.el.classList.add('hit');
           hurt(basketX + 8, BASKET_Y - 34);
           sayLives();
@@ -163,6 +165,7 @@ export function mount(root, ctx) {
   function start() {
     if (!ctx.ensurePlayable()) return;
     roundCrowns = 0;
+    roundBombs = 0;
     items.forEach((it) => it.el.remove());
     items = [];
     field.querySelectorAll('.gc-pop, .gc-item').forEach((el) => el.remove());
@@ -199,7 +202,8 @@ export function mount(root, ctx) {
     drawLives();
     const heading = r.newBest && s > 0 ? newBestHeading(r, s) : 'Out of lives';
     const crowns = roundCrowns ? ` ${roundCrowns} ${roundCrowns === 1 ? 'crown' : 'crowns'} among them.` : '';
-    fr.show(heading, `You caught ${s} points and earned ${xp} XP.${crowns}`, [
+    const bombs = roundBombs ? ` ${roundBombs} ${roundBombs === 1 ? 'bomb' : 'bombs'} hit the basket.` : '';
+    fr.show(heading, `You caught ${s} points and earned ${xp} XP.${crowns}${bombs}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);
