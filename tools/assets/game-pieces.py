@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "dolly": (96, 144), "bead-a": (60, 60), "bead-b": (60, 60), "cup": (480, 320), "wand": (408, 36), "bingo-ball": (276, 276), "bingo-chip": (144, 144), "bingo-free": (144, 144), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "dolly": (96, 144), "bead-a": (60, 60), "bead-b": (60, 60), "cup": (480, 320), "wand": (408, 36), "bingo-ball": (276, 276), "bingo-chip": (144, 144), "bingo-free": (144, 144), "mbx-empty": (114, 194), "mbx-0": (114, 194), "mbx-1": (114, 194), "mbx-2": (114, 194), "mbx-3": (114, 194), "mbx-4": (114, 194), "mbx-5": (114, 194), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1841,6 +1841,59 @@ def p_bingo_chip():
 
 def p_bingo_free():
     marker("bingo-free", "#35d98b", "#11854f")
+
+
+# ---------------- Mailbox Mix: a brass post-office box door with its name plate and slot, empty or with a colored envelope tucked into it
+def mailbox(name, paper):
+    front(name, 2.0, 0.0, True)  # 2 units wide, 3.4 tall
+    bpy.context.scene.view_settings.exposure = 0.15
+    _cards()
+    brass = G.gold(0.28)
+    brushed = G.textured(G.mat("#b8892e", 0.34, metal=0.9), 5.0, 0.1, stretch=(14, 14, 0.5), detail=5)
+    G.box((2.0, 0.3, 3.4), brass, (0, 0.3, 0), round_=0.14)
+    G.box((1.74, 0.14, 0.72), G.mat("#1c1826", 0.55), (0, 0.14, 1.22), round_=0.08)  # the name plate
+    G.box((1.74, 0.14, 2.28), brushed, (0, 0.14, -0.45), round_=0.08)  # the door
+    G.box((1.34, 0.08, 0.2), G.mat("#0d0b12", 0.6), (0, 0.06, 0.45), round_=0.05)  # the slot
+    G.box((1.46, 0.06, 0.07), brass, (0, 0.02, 0.6), round_=0.025)  # its brass lip
+    G.cyl(0.15, 0.1, brass, (0, 0.03, -1.32), (90, 0, 0), verts=40)  # the lock
+    G.box((0.05, 0.05, 0.14), G.mat("#0d0b12", 0.6), (0, -0.04, -1.32), round_=0.015)
+    for x in (-0.72, 0.72):
+        for z in (0.82, -1.44):
+            G.sphere(0.065, brass, (x, 0.05, z), scale=(1, 0.5, 1))  # screws
+    if paper:
+        sheet = G.mat(paper, 0.62, spec=0.2, emit=0.22)
+        crease = G.mat(paper, 0.7, spec=0.2, emit=0.04)
+        G.box((1.48, 0.07, 1.34), sheet, (0, -0.05, -0.28), round_=0.02)  # the envelope, standing out of the slot
+        for a, b in (((-0.72, 0.36), (0, -0.1)), ((0, -0.1), (0.72, 0.36))):  # the flap's fold
+            G.tube([(a[0], -0.11, a[1]), (b[0], -0.11, b[1])], 0.018, crease)
+
+
+def p_mbx_empty():
+    mailbox("mbx-empty", None)
+
+
+def p_mbx_0():
+    mailbox("mbx-0", "#ffb3c0")
+
+
+def p_mbx_1():
+    mailbox("mbx-1", "#ffd9a0")
+
+
+def p_mbx_2():
+    mailbox("mbx-2", "#ece48a")
+
+
+def p_mbx_3():
+    mailbox("mbx-3", "#b8e6a0")
+
+
+def p_mbx_4():
+    mailbox("mbx-4", "#9fe0c9")
+
+
+def p_mbx_5():
+    mailbox("mbx-5", "#a9c4ff")
 
 
 def main():

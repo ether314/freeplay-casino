@@ -1,3 +1,7 @@
+## Art lane: brass mailboxes at Mailbox Mix (2026-12-23)
+
+- Mailbox Mix's six boxes are brass post-office doors, each with a colored envelope.
+
 ## Art lane: a real ball and marker chips at Bingo (2026-12-23)
 
 - The called number shows on a lacquered ball, and dabbed squares carry glossy marker chips.
