@@ -1,3 +1,7 @@
+## Features lane: A and D in Gem Catch (2026-12-23)
+
+- The basket also moves with the A and D keys.
+
 ## Features lane: arrows, a tick and a buzz (2026-12-23)
 
 - Arrow keys move around Gem Dig and Gem Pairs.

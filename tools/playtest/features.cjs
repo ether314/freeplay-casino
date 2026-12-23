@@ -2424,6 +2424,25 @@ const scenarios = {
     t.check('not with fewer flashes and shakes', JSON.stringify(await run({ settings: { reducedEffects: true } })) === '[]');
   },
 
+  async catchad(t) {
+    // Holding D moves the basket right and A moves it left; a chord with Ctrl does not.
+    const page = await t.page();
+    await open(page, t.base, '#/catch');
+    await start(page);
+    const x = () => page.locator('.gc-basket').evaluate((e) => Math.round(e.getBoundingClientRect().left));
+    const hold = async (key) => { await page.keyboard.down(key); await page.waitForTimeout(250); await page.keyboard.up(key); await page.waitForTimeout(60); };
+    const a = await x();
+    await hold('KeyD');
+    const b = await x();
+    await hold('KeyA');
+    const c = await x();
+    t.check('D steers right and A left', b > a + 20 && c < b - 20, JSON.stringify([a, b, c]));
+    await page.keyboard.down('Control');
+    await hold('KeyD');
+    await page.keyboard.up('Control');
+    t.check('Ctrl+D is left to the browser', Math.abs((await x()) - c) <= 2, JSON.stringify([c, await x()]));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

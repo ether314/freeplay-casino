@@ -1,4 +1,4 @@
-// Gem Catch: move the basket with the mouse, a touch drag or the arrow keys. Gems fall; catch them.
+// Gem Catch: move the basket with the mouse, a touch drag, the arrow keys or A and D. Gems fall; catch them.
 // Crowns are worth 30. A gem you miss, or a bomb you catch, costs a life. Three lives, then the round ends.
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
@@ -21,7 +21,7 @@ export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Catch',
     timeLabel: 'Lives',
-    rules: 'Move the basket with the mouse, a touch drag or the arrow keys. Catch gems (+10) and crowns (+30). A missed gem or a bomb costs a life. Three lives.',
+    rules: 'Move the basket with the mouse, a touch drag, the arrow keys or A and D. Catch gems (+10) and crowns (+30). A missed gem or a bomb costs a life. Three lives.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
@@ -209,16 +209,15 @@ export function mount(root, ctx) {
   field.addEventListener('pointerdown', onMove);
   field.addEventListener('pointerleave', onMove); // a fast mouse leaves between two moves: the basket still reaches that edge
 
+  // the arrows, or A and D (by where they sit on the keyboard); a chord such as Ctrl+D is the browser's
+  const STEER = { ArrowLeft: -1, ArrowRight: 1, KeyA: -1, KeyD: 1 };
   const onKeyDown = (e) => {
-    if (!running) return;
-    if (e.code === 'ArrowLeft') keyDir = -1;
-    else if (e.code === 'ArrowRight') keyDir = 1;
-    else return;
+    if (!running || !(e.code in STEER) || e.ctrlKey || e.metaKey || e.altKey) return;
+    keyDir = STEER[e.code];
     e.preventDefault();
   };
   const onKeyUp = (e) => {
-    if (e.code === 'ArrowLeft' && keyDir === -1) keyDir = 0;
-    if (e.code === 'ArrowRight' && keyDir === 1) keyDir = 0;
+    if (keyDir === STEER[e.code]) keyDir = 0;
   };
   // a key released while the window is away sends no keyup, so the basket stops at once
   const onBlur = () => {
