@@ -1,3 +1,7 @@
+## Art lane: glossy pieces on the puzzle boards (2026-12-23)
+
+- The tiles, disks, pancakes, sticks and round nodes on about twenty puzzle games (Slide Puzzle, Latin Check, Magic Square, Code Breaker, Tower Moves, Pancake Sort, Nim Heaps, Link Up and others) are now glossy moulded pieces, lit like the rest of the casino, in the same colors as before. Pays and odds are unchanged.
+
 ## Art lane: the pick games and Rock Paper Scissors in 3D (2026-12-23)
 
 - Pick a Card deals real card backs that shuffle and turn to ivory faces, with a gold star on the winner. Pick a Coin uses rendered coins: a question mark while waiting, a star on the winner, plain steel on the others. Rock Paper Scissors shows a rendered stone, sheet of paper and red-handled scissors on the buttons and the two tiles. Boost versions look the same. Pays and odds are unchanged.

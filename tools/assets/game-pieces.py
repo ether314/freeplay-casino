@@ -20,6 +20,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "frog": (144, 144), "lilypad": (144, 112), "foil-silver": (240, 160), "foil-gold": (240, 160),
          "drum": (168, 138), "drum-hit": (168, 138), "drum-miss": (168, 138), "dial": (600, 600),
          "rps-rock": (216, 216), "rps-paper": (216, 216), "rps-scissors": (216, 216),
+         "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
 
@@ -28,13 +29,37 @@ def wanted():
     return a[a.index("--only") + 1].split(",") if "--only" in a else list(SIZES)
 
 
+def relight(path):
+    """A grey render becomes a lighting layer for any color: white where the light lifts it above the middle of the face, black where it falls
+    below, clear where it is the same. Laid over a flat tile it gives that tile the studio's highlights and shading."""
+    from PIL import Image
+
+    im = Image.open(path).convert("RGBA")
+    px = im.load()
+    w, h = im.size
+    mid = sorted(px[x, y][1] for x in range(w * 3 // 8, w * 5 // 8) for y in range(h * 3 // 8, h * 5 // 8))
+    ref = mid[len(mid) // 2]
+    out = Image.new("RGBA", im.size)
+    op = out.load()
+    for y in range(h):
+        for x in range(w):
+            g, a = px[x, y][1], px[x, y][3]
+            if g >= ref:
+                op[x, y] = (255, 255, 255, round(min(1.0, 0.95 * (g - ref) / max(1, 255 - ref)) * a))
+            else:
+                op[x, y] = (0, 0, 0, round(min(1.0, 0.8 * (ref - g) / max(1, ref)) * a))
+    out.save(path.replace(".png", "-layer.png"))
+
+
 if "--web" in sys.argv:
     src = sys.argv[sys.argv.index("--web") + 1]
     out = os.path.join(ROOT, "assets", "pieces")
     os.makedirs(out, exist_ok=True)
     for name in wanted():
         dst = os.path.join(out, name + ".webp")
-        subprocess.run(["cwebp", "-q", "90", "-alpha_q", "100", "-sharp_yuv", "-m", "6", "-quiet", os.path.join(src, name + ".png"), "-o", dst], check=True)
+        if name.startswith("gloss-"):
+            relight(os.path.join(src, name + ".png"))
+        subprocess.run(["cwebp", "-q", "90", "-alpha_q", "100", "-sharp_yuv", "-m", "6", "-quiet", os.path.join(src, name + ("-layer.png" if name.startswith("gloss-") else ".png")), "-o", dst], check=True)
         print(name + ".webp", os.path.getsize(dst), "bytes")
     sys.exit(0)
 
@@ -540,6 +565,51 @@ def p_pick_star():
     bpy.context.scene.view_settings.exposure = 0.55
     o = G.prism(G.star_points(1.06, 0.48), 0.3, G.gold(0.16), (0, 0, 0.94), (90, 0, 0), round_=0.11)
     o.rotation_euler = (math.radians(96), 0, math.radians(8))
+
+
+def gloss(name, hw, hh, p, q, edge, dome, depth):
+    """A grey moulded shape seen head on: a superellipse outline (p, q set how square each side is), rounded at the rim and a little domed."""
+    front(name, 2 * hw, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    n_t, n_r = 144, 40
+    verts, faces = [(0.0, -(depth + dome), 1.0)], []
+    for j in range(1, n_r + 1):
+        r = math.sin(math.pi / 2 * j / n_r)  # rings crowd toward the rim, where the surface turns
+        for i in range(n_t):
+            t = 2 * math.pi * i / n_t
+            c, s = math.cos(t), math.sin(t)
+            x = hw * r * math.copysign(abs(c) ** (2 / p), c)
+            z = hh * r * math.copysign(abs(s) ** (2 / q), s)
+            y = depth * max(0.0, 1 - r ** edge) ** 0.5 + dome * (1 - r * r)
+            verts.append((x, -y, 1.0 + z))
+    for i in range(n_t):
+        faces.append((0, 1 + i, 1 + (i + 1) % n_t))
+    for j in range(n_r - 1):
+        a, b = 1 + j * n_t, 1 + (j + 1) * n_t
+        for i in range(n_t):
+            faces.append((a + i, b + i, b + (i + 1) % n_t, a + (i + 1) % n_t))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.materials.append(G.mat("#7d7d7d", 0.22, coat=0.6))
+    for poly in me.polygons:
+        poly.use_smooth = True
+    G.link(bpy.data.objects.new(name, me))
+
+
+def p_gloss_tile():
+    gloss("gloss-tile", 1.0, 1.0, 9, 9, 7, 0.05, 0.2)
+
+
+def p_gloss_disc():
+    gloss("gloss-disc", 1.0, 1.0, 2, 2, 2.4, 0.12, 0.42)
+
+
+def p_gloss_bar():
+    gloss("gloss-bar", 1.8, 0.48, 7, 3, 3, 0.04, 0.34)
+
+
+def p_gloss_stick():
+    gloss("gloss-stick", 0.6, 1.05, 3, 7, 3, 0.04, 0.34)
 
 
 def main():

@@ -1,0 +1,63 @@
+// The puzzle boards' pieces in gloss (art lane, 2026-12-23). Their tiles, disks, sticks and nodes are flat SVG shapes in the game's own colors.
+// This lays a rendered lighting layer (assets/pieces/gloss-*.webp, made by tools/assets/game-pieces.py) over each shape, so it reads as a glossy
+// moulded piece and keeps its color. The games are not changed: the layer is an <image> placed right after the shape, under its number.
+// The HTML tiles of the same boards get theirs from css/glossskin.css.
+const NS = 'http://www.w3.org/2000/svg';
+const RULES = [
+  ['.sp-tile > rect, .lc-cell > rect, .ms-cell > rect, .cb-peg > rect, .tp-slot > .tp-block', 'gloss-tile'],
+  ['.nh-stick', 'gloss-stick'],
+  ['.tm-disk > rect, .pk-cake > rect', 'gloss-bar'],
+  ['.lu-pt > circle, .mc-node > circle, .th-node > circle, .hp-node > circle, .rr-player > circle, .cb-mark', 'gloss-disc'],
+];
+const layers = new Set();
+
+const set = (el, name, value) => { if (el.getAttribute(name) !== value) el.setAttribute(name, value); };
+
+function box(el) {
+  const n = (a) => Number(el.getAttribute(a)) || 0;
+  if (el.tagName === 'circle') return [n('cx') - n('r'), n('cy') - n('r'), 2 * n('r'), 2 * n('r')];
+  return [n('x'), n('y'), n('width'), n('height')];
+}
+
+function dress() {
+  for (const [selector, name] of RULES) {
+    for (const shape of document.querySelectorAll(selector)) {
+      let layer = shape.glossLayer;
+      if (!layer || layer.previousSibling !== shape) {
+        if (layer) layer.remove();
+        layer = document.createElementNS(NS, 'image');
+        for (const [a, v] of [['class', 'gl-skin'], ['href', `assets/pieces/${name}.webp`], ['preserveAspectRatio', 'none'], ['aria-hidden', 'true'], ['pointer-events', 'none']]) layer.setAttribute(a, v);
+        shape.after(layer);
+        shape.glossLayer = layer;
+        layer.glossShape = shape;
+        layers.add(layer);
+      }
+      const [x, y, w, h] = box(shape);
+      set(layer, 'x', String(x));
+      set(layer, 'y', String(y));
+      set(layer, 'width', String(w));
+      set(layer, 'height', String(h));
+      const style = getComputedStyle(shape);
+      set(layer, 'opacity', style.fill === 'none' ? '0' : style.opacity);
+    }
+  }
+  for (const layer of layers) {
+    if (layer.glossShape.isConnected) continue;
+    layer.remove();
+    layers.delete(layer);
+  }
+}
+
+let queued = false;
+const later = () => {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; dress(); });
+};
+
+export function startGlossSkin() {
+  // our own writes to a layer must not queue another pass
+  new MutationObserver((list) => { if (list.some((m) => !(m.target.classList && m.target.classList.contains('gl-skin')))) later(); })
+    .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['x', 'y', 'width', 'height', 'r', 'cx', 'cy', 'class', 'fill'] });
+  dress();
+}

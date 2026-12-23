@@ -1,0 +1,10 @@
+/* The puzzle boards' HTML tiles in gloss (art lane; js/card-skin.js loads this sheet): a rendered lighting layer over each tile's own color
+   (assets/pieces/gloss-*.webp). The SVG pieces of the same boards are dressed by js/gloss-skin.js. */
+.sg2-cell, .ss-tile, .sb-tile, .th-key, .hp-key, .bf-cell { position: relative; }
+.cr-cell:not(.empty)::after, .sg2-cell::after, .ss-tile:not(.empty)::after, .sb-tile:not(.empty)::after, .th-key:not(.empty)::after,
+.hp-key:not(.empty)::after, .bf-cell::after, .pkl-slot.full::after, .rb-bar::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: url(../assets/pieces/gloss-tile.webp) center / 100% 100% no-repeat;
+}
+.bf-cell::after { inset: -2px; }
+.rb-bar::after { background-image: url(../assets/pieces/gloss-bar.webp); }
