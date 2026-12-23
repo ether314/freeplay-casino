@@ -77,11 +77,11 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **The Arcade page's "Last five" says which is newest** to a screen reader and in words on a phone. Check: the cell
-      names it.
-- [ ] **A result card fits at 320 by 568 with its longest text** in every mini-game. Check: seeded worst-case cards measured.
-- [ ] **The lobby strip's level bar and buttons read well at 320 px with all three states** (chest open, claimed, pick
-      done). Check: a screenshot and a note or a fix.
+- [ ] **A result card fits on a phone held sideways** (844 by 390, 667 by 375) in every game, as it now does at 320.
+      Check: `cardsfit` at those sizes.
+- [ ] **A start card fits at 320 by 568 with its longest words** (records on it). Check: seeded start cards measured.
+- [ ] **The Progress page's achievement badges say locked or unlocked** to a screen reader without the colour. Check: each
+      badge's name holds the state.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -263,6 +263,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Result cards fit the smallest phone (2026-12-23).** A real finished round of each game at 320 by 568: five cards ran
+  10 to 38 px past their 356 px (the only fit check measured width, with made-up words). Under 368 px a result card is
+  tighter and leaves out the "Next" line. "Last five" is said "Newest first: …". The lobby strip at 320 needed nothing.
+  Checks: `features.cjs` cardsfit, recentsaid.
 
 - **What the score was made of; two hidden checks (2026-12-23).** Gem Catch's result counts the bombs that hit the
   basket, Whack-a-Gem's how many of the gems and crowns that rose were tapped; Tab from a card goes Play again, then

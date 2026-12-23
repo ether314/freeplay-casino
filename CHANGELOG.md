@@ -1,3 +1,8 @@
+## Features lane: results fit small phones (2026-12-23)
+
+- On the narrowest phones, mini-game result cards no longer run off the bottom.
+- With a screen reader, the Arcade page's last five scores are read newest first.
+
 ## Features lane: what made up your score (2026-12-23)
 
 - Gem Catch's result says how many bombs hit the basket.

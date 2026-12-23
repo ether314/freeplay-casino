@@ -2802,6 +2802,49 @@ const scenarios = {
     }
   },
 
+  async cardsfit(t) {
+    // A real finished round of every mini-game at 320 by 568: the whole result card shows without scrolling inside it.
+    const enter = async (page, sel) => page.locator(sel).press('Enter');
+    const play = {
+      dig: async (p) => { for (let i = 0; i < 25 && !(await p.locator('.gd-cell').nth(i).isDisabled()); i++) await p.locator('.gd-cell').nth(i).press('Enter'); },
+      lockpick: async (p) => { for (let i = 0; i < 10 && !(await p.locator('.lp-try').isDisabled()); i++) await enter(p, '.lp-try'); },
+      strike: async (p) => { for (let i = 0; i < 5; i++) { await p.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 6000 }); await enter(p, '.hs-gauge'); } },
+      echo: async (p) => { await p.waitForFunction(() => /your turn/.test(document.querySelector('.ge-status').textContent), null, { timeout: 8000 }); await p.locator('.ge-pad').nth(1).click(); },
+      memory: async (p) => solvePairs(p, false),
+      stack: async (p) => { for (let i = 0; i < 60 && !(await p.locator('.mg-overlay:not([hidden])').count()); i++) { await p.keyboard.press('Space'); await p.waitForTimeout(500); } },
+      reaction: async (p) => { for (let i = 0; i < 5; i++) { await p.waitForSelector('.qd-pad.go', { timeout: 12000 }); await p.waitForTimeout(120); await enter(p, '.qd-pad'); } },
+      catch: async () => {},
+      whack: async () => {},
+    };
+    for (const [id, go] of Object.entries(play)) {
+      const page = await t.page({ seed: { arcade: { best: { [id]: 5 }, plays: 1, counts: { [id]: 1 }, recent: { [id]: [5] } } } });
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.addInitScript((id) => { if (id === 'echo') Math.random = () => 0; }, id);
+      await open(page, t.base, '#/' + id);
+      await start(page);
+      await go(page);
+      await finished(page, 45000);
+      const fit = await page.locator('.mg-overlay').evaluate((o) => {
+        const shown = [...o.children].filter((c) => c.getClientRects().length);
+        const used = shown.at(-1).getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
+        return { over: o.scrollHeight - o.clientHeight, wide: document.documentElement.scrollWidth - innerWidth, spare: Math.round(o.clientHeight - used) };
+      });
+      t.check(`${id}: the whole result card shows`, fit.over <= 1 && fit.wide <= 0, JSON.stringify(fit));
+      // today's pick adds a line to one game's card a day: there is room for it
+      t.check(`${id}: with room for the pick's line`, fit.spare >= 20, JSON.stringify(fit));
+      if (process.env.SHOTS) await page.locator('.mg-stage').screenshot({ path: `${process.env.SHOTS}/card-${id}.png` });
+      await page.context().close();
+    }
+  },
+
+  async recentsaid(t) {
+    const page = await t.page({ seed: { arcade: { best: { catch: 90 }, plays: 3, counts: { catch: 3 }, recent: { catch: [40, 90, 50] } } } });
+    await open(page, t.base, '#/arcade');
+    const link = page.locator('tr[data-id="catch"] .pg-recent a');
+    const said = await link.getAttribute('aria-label');
+    t.check('the last five are said with their order', said === 'Newest first: 50, 90, 40. Average 60.' && (await link.textContent()) === '50 · 90 · 40 (avg 60)', said);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

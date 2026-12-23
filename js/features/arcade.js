@@ -112,6 +112,12 @@ function recentText(list) {
   return `${[...list].reverse().join(' · ')} (avg ${avg})`;
 }
 
+/** The same in words, for a screen reader: the order is said, and the dots are not read out. */
+function recentSaid(list) {
+  const avg = Math.round(list.reduce((a, b) => a + b, 0) / list.length);
+  return `Newest first: ${[...list].reverse().join(', ')}. Average ${avg}.`;
+}
+
 /** The next arcade achievement, with its fraction when it counts something: "Next in the arcade: Quick hands, 0 of 30 points." */
 function arcadeNextText(st) {
   const next = nextInGroup(st.achievements || {}, 'Arcade');
@@ -178,7 +184,7 @@ export function mount(root) {
       h('td', { class: 'num', 'data-label': 'Plays' }, h('span', { text: String(counts[g.id] || 0) }), !(counts[g.id] > 0) ? h('div', { class: 'muted small arcade-first', text: `First: +${store.FIRST_PLAY_XP} XP` }) : null, st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null),
       h('td', { class: 'num arcade-week', 'data-label': 'This week', text: st.week?.plays?.[g.id] > 0 ? String(st.week.plays[g.id]) : '—' }),
       h('td', { class: 'num pg-recent', 'data-label': 'Last five' }, (st.arcade.recent?.[g.id] || []).length
-        ? h('a', { href: '#/' + g.id, text: recentText(st.arcade.recent[g.id]) }) // the scores link to the game's own screen
+        ? h('a', { href: '#/' + g.id, 'aria-label': recentSaid(st.arcade.recent[g.id]), text: recentText(st.arcade.recent[g.id]) }) // the scores link to the game's own screen
         : recentText([])));
     byId[g.id] = tr;
     return tr;
