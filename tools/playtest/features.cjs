@@ -2168,12 +2168,17 @@ const scenarios = {
       const page = await t.page(recent ? { seed: { arcade: { best: { reaction: recent }, plays: 1, counts: { reaction: 1 }, recent: { reaction: [recent] } } } } : {});
       await open(page, t.base, '#/reaction');
       await start(page);
-      for (let i = 0; i < 5; i++) {
-        await page.waitForSelector('.qd-pad.go', { timeout: 10000 });
-        await page.waitForTimeout(300);
-        await page.locator('.qd-pad').dispatchEvent('pointerdown', { button: 0, isPrimary: true });
-      }
-      await finished(page, 10000);
+      // tapped from inside the page, 200 ms after each green: a round trip from here would count as reaction time
+      await page.evaluate(() => {
+        const pad = document.querySelector('.qd-pad');
+        let green = false;
+        new MutationObserver(() => {
+          const now = pad.classList.contains('go');
+          if (now && !green) setTimeout(() => pad.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, isPrimary: true })), 200);
+          green = now;
+        }).observe(pad, { attributes: true, attributeFilter: ['class'] });
+      });
+      await finished(page, 30000);
       return overlayText(page);
     };
     const after = await run(5);
