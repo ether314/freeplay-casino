@@ -8,7 +8,8 @@
 //
 // It proves, on the real pages:
 //   - FELT: each table game (`.felt`) and each card game that draws a `.hl-row` loads css/feltskin.css, and its felt paints the fiber tile
-//     (assets/felt-fibers.webp came back 200) inside the modeled rail (assets/table/rail.webp, rail-craps.webp on Craps); a `.hl-row` inside a `.felt` is left to the felt.
+//     (assets/felt-fibers.webp came back 200) inside the modeled rail (assets/table/rail.webp, rail-craps.webp on Craps); a `.hl-row` inside a `.felt` is left to the felt. Sic Bo's dice sit in the rendered
+//     dome (assets/table/dome-tray.webp behind them, dome-glass.webp over them, no pointer events).
 //   - CRAPS LEGEND: the Craps and Craps Boost felts print "PASS LINE · 7 OR 11 WINS" on the top edge, behind the contents (the roll log lands on the bottom edge); Baccarat, Dragon Tiger and Sic Bo print none (no room: measured).
 //   - THREE CARD POKER LEGEND: its felt (base and Boost, 320, 390 and 1280 px, and after a deal) prints "DEALER NEEDS QUEEN HIGH" along the bottom edge, behind the contents, 8 px or more clear of the lowest thing on the felt.
 //   - SLOT STAGE: each of the nine small slots (and a Boost) loads css/slotskin.css and css/slotwin.css and wears its own theme (`--sk-theme`: vegas,
@@ -134,6 +135,15 @@ server.listen(0, async () => {
       else if (page.hits[`/assets/${rail}`] !== 200) fail(`${route}: assets/${rail} came back ${page.hits[`/assets/${rail}`]}`);
     }
     if (page.hits['/assets/felt-fibers.webp'] !== 200) fail(`${route}: assets/felt-fibers.webp came back ${page.hits['/assets/felt-fibers.webp']}`);
+    // Sic Bo's dice sit in the rendered dome: the tray behind them, the glass over them, and neither takes a tap
+    if (route === 'sicbo') {
+      const d = await page.evaluate(() => ['::before', '::after'].map((p) => { const s = getComputedStyle(document.querySelector('.sb-dice'), p); return { img: s.backgroundImage, pe: s.pointerEvents }; }));
+      for (const [i, name] of ['dome-tray', 'dome-glass'].entries()) {
+        if (!d[i].img.includes(`table/${name}.webp`)) fail(`${route}: the dice have no ${name} (${d[i].img.slice(0, 80)})`);
+        else if (d[i].pe !== 'none') fail(`${route}: ${name} takes taps`);
+        else if (page.hits[`/assets/table/${name}.webp`] !== 200) fail(`${route}: assets/table/${name}.webp came back ${page.hits[`/assets/table/${name}.webp`]}`);
+      }
+    }
     if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
     await page.close();
   }
