@@ -1,3 +1,7 @@
+## Art lane: a puck on the Craps table (2026-12-23)
+
+- Craps has a modeled puck beside the dice: OFF on the come-out, turned to ON while a point is running.
+
 ## Art lane: Sic Bo's dice dome (2026-12-23)
 
 - Sic Bo's three dice sit in a modeled brass tray under a glass cover, and it jolts when they roll.

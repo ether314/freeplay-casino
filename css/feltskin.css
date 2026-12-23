@@ -152,3 +152,26 @@ html body .sb-felt .sb-dice::after { z-index: 2; background-image: url('../asset
   html body .sb-felt .sb-dice:has(.rolling) { animation: domeShake 0.42s ease-in-out; }
 }
 @keyframes domeShake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-4px, 1px) rotate(-0.6deg); } 40% { transform: translate(4px, -2px) rotate(0.6deg); } 60% { transform: translate(-3px, -1px); } 80% { transform: translate(2px, 1px); } }
+
+/* ---- Craps' puck (2026-12-23; tools/assets/craps-puck.py). OFF beside the dice on the come-out, turned over to ON while a point is running: the
+   roll log says which (a point step with no win or lose step yet), so the game's code has no part in it. Decoration: the log says the same in words. A
+   browser without :has() shows no puck rather than one that never turns. ---- */
+@supports selector(:has(a)) {
+  html body .craps-felt::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 62px;
+    left: max(14px, calc(50% - 196px));
+    width: 46px;
+    height: 46px;
+    background: url('../assets/table/puck-off.webp') center / contain no-repeat;
+    pointer-events: none;
+  }
+  html body .craps-felt:has(.craps-step.point):not(:has(.craps-step.win, .craps-step.lose))::after { background-image: url('../assets/table/puck-on.webp'); }
+  @media (prefers-reduced-motion: no-preference) {
+    html body .craps-felt:has(.craps-step.point):not(:has(.craps-step.win, .craps-step.lose))::after { animation: puckTurn 0.45s ease-out; }
+  }
+  @media (max-width: 340px) { html body .craps-felt::after { top: 68px; left: 2px; width: 34px; height: 34px; } } /* the dice stay 96 px there: the puck goes to the rail */
+}
+@keyframes puckTurn { 0% { transform: translateY(-14px) scaleY(0.1); } 60% { transform: translateY(-4px) scaleY(1.08); } 100% { transform: none; } }

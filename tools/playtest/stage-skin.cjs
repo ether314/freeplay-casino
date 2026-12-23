@@ -9,7 +9,7 @@
 // It proves, on the real pages:
 //   - FELT: each table game (`.felt`) and each card game that draws a `.hl-row` loads css/feltskin.css, and its felt paints the fiber tile
 //     (assets/felt-fibers.webp came back 200) inside the modeled rail (assets/table/rail.webp, rail-craps.webp on Craps); a `.hl-row` inside a `.felt` is left to the felt. Sic Bo's dice sit in the rendered
-//     dome (assets/table/dome-tray.webp behind them, dome-glass.webp over them, no pointer events).
+//     dome (assets/table/dome-tray.webp behind them, dome-glass.webp over them, no pointer events). Craps' puck turns with the point.
 //   - CRAPS LEGEND: the Craps and Craps Boost felts print "PASS LINE · 7 OR 11 WINS" on the top edge, behind the contents (the roll log lands on the bottom edge); Baccarat, Dragon Tiger and Sic Bo print none (no room: measured).
 //   - THREE CARD POKER LEGEND: its felt (base and Boost, 320, 390 and 1280 px, and after a deal) prints "DEALER NEEDS QUEEN HIGH" along the bottom edge, behind the contents, 8 px or more clear of the lowest thing on the felt.
 //   - SLOT STAGE: each of the nine small slots (and a Boost) loads css/slotskin.css and css/slotwin.css and wears its own theme (`--sk-theme`: vegas,
@@ -148,6 +148,26 @@ server.listen(0, async () => {
     await page.close();
   }
   ok(`felt: ${FELT_GAMES.length + ROW_GAMES.length} routes checked`);
+
+  // Craps' puck: OFF at rest, ON while the log holds a point step and no win or lose step, OFF again once the round is decided. The log steps are
+  // written by hand here, so the check does not wait for a throw to set a point.
+  for (const route of ['craps', 'crapsboost']) {
+    const page = await open(route);
+    const faces = await page.evaluate(() => {
+      const f = document.querySelector('.craps-felt'), log = f.querySelector('.craps-log');
+      const face = () => (getComputedStyle(f, '::after').backgroundImage.match(/table\/puck-(on|off)\.webp/) || [])[1] || 'none';
+      const step = (kind) => log.append(Object.assign(document.createElement('span'), { className: `craps-step ${kind}`, textContent: kind }));
+      const seen = [face()];
+      step('point'); seen.push(face());
+      step('win'); seen.push(face());
+      return seen.join(',');
+    });
+    await page.waitForTimeout(400);
+    if (faces !== 'off,on,off') fail(`${route}: the puck went ${faces}, expected off,on,off`);
+    for (const name of ['puck-off', 'puck-on']) if (page.hits[`/assets/table/${name}.webp`] !== 200) fail(`${route}: assets/table/${name}.webp came back ${page.hits[`/assets/table/${name}.webp`]}`);
+    await page.close();
+  }
+  ok('felt: the Craps puck is OFF, ON for a point, OFF after');
 
   // Craps prints its one bet along the TOP edge, behind the dice, the status line and the roll log (the bottom edge is where the log lands: the first version sat there
   // and collided). The other felts keep the label off (it says BLACKJACK PAYS 3 TO 2).
