@@ -1,3 +1,9 @@
+## Features lane: a trophy shelf (2026-12-23)
+
+- The Progress page stands your three biggest achievements on a shelf.
+- The table challenge says what counts: every round you bet on, but not mini-games or free games.
+- Gem Dig tells you how many digs you had to spare when you find all three gems.
+
 ## Features lane: what is nearest, and last week (2026-12-23)
 
 - The Arcade page has a "Closest to a star first" button.

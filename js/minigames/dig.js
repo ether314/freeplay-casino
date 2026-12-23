@@ -92,7 +92,9 @@ export function mount(root, ctx) {
     cue.finish(points > 0);
     if (r.newBest && points > 0) cue.best();
     const all = found === GEMS;
-    const text = `You found ${found} of ${GEMS} gems in ${digs} ${digs === 1 ? 'dig' : 'digs'}: ${points} points and ${xp} XP.`;
+    const spare = DIGS - digs;
+    const toSpare = all && spare ? ` ${spare} ${spare === 1 ? 'dig' : 'digs'} to spare.` : '';
+    const text = `You found ${found} of ${GEMS} gems in ${digs} ${digs === 1 ? 'dig' : 'digs'}: ${points} points and ${xp} XP.${toSpare}`;
     cardTimer = fr.later(
       () =>
         fr.show(all ? 'All three gems' : 'Dig over', text, [
