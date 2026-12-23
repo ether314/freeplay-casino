@@ -76,6 +76,7 @@ Respin Wheel and its Boost: a wheel with two free respins, in Calm and Wild. 96.
 - The Auto spins setup states each slot machine's real return (some said the machine keeps about 7%). Without WebGL, Vault Rush Boost now opens the boosted machine,
   and the saloon win sound plays its coins again. Cheapest Route and Symmetry Grid remember your Calm or Wild choice.
 - Gumdrop Falls' Auto spins card fits a 390 by 844 phone again without scrolling.
+- In short windows (533 by 768, or a small laptop), the bet bar is tighter and more games keep their Deal button on screen.
 
 ## Art lane: a brass balance beam and Bucket Pick's studs (2026-12-23)
 

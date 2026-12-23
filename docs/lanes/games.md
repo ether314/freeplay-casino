@@ -26,8 +26,9 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Done since: Gumdrop Falls' Auto spins card fits 390 by 844 (`811560477`). Regression pass: simulate-all 234 (232 pass, 1 no exact figure, 1 the Gumdrop
   Falls mismatch, now fixed), new-games.sh 106 of 106. The mismatch was a long sampled run compared with a short one: `--long` today gives base 96.03, 96.02,
   95.92 (as written) and Boost 102.02, 102.03, 101.97 (README updated); simulate-all now reports such rows as SAMPLED on the simulator's own tolerance.
-- Queue (next, in order): (1) bet bar below the fold at 533 by 768 on 36 routes (`cross-lane.md`); (2) next Vision game (candidates: Casino War, Fan-Tan,
-  Limbo).
+- Bet bar below the fold at 533 by 768: 49 routes to 16 (the large slot stages, left for the art lane). Check: `node tools/ui/fold-check.cjs --width 533 --height 768`
+  (run the whole list: it also checks the gap above each stage).
+- Queue (next, in order): (1) next Vision game (candidates: Casino War, Fan-Tan, Limbo).
 
 ## State on 2026-12-09
 
