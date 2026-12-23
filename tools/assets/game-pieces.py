@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1013,6 +1013,18 @@ def p_pusher_shelf():
     G.box((13.32, 0.6, 0.98), brass, (0, 0, 0.5), round_=0.2)
     for x in (-6.2, -3.1, 0.0, 3.1, 6.2):
         G.sphere(0.17, G.steel(0.2), (x, -0.32, 0.46), scale=(1, 0.45, 1))
+
+
+# ---------------- Marble Race's ramp: a polished brass rail with steel end caps, drawn along each ramp (250 by 12 canvas px)
+def p_mb_rail():
+    front("mb-rail", 25.0, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.9
+    brass = G.mat("#f0bc48", 0.2, metal=1.0, coat=0.4)
+    G.cyl(0.56, 24.2, brass, (0, 0, 1.0), (0, 90, 0), verts=48, round_=0.05)
+    for x in (-12.0, 12.0):
+        G.cyl(0.6, 0.9, G.steel(0.18), (x, 0, 1.0), (0, 90, 0), verts=48, round_=0.25)
+    for x in (-6.0, 0.0, 6.0):
+        G.cyl(0.59, 0.35, G.gold(0.16), (x, 0, 1.0), (0, 90, 0), verts=48, round_=0.05)
 
 
 def main():

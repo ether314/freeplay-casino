@@ -1,3 +1,7 @@
+## Art lane: brass rails in Marble Race (2026-12-23)
+
+- Marble Race's ramps are now polished brass rails with steel end caps, and its lobby card shows the marbles mid-race.
+
 ## Art lane: real metal in Coin Pusher (2026-12-23)
 
 - Coin Pusher's coins are newly rendered with a milled rim and a clear star, the pink bar is now a chrome paddle, and the shelf is a brass rail with rivets.
