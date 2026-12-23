@@ -3,6 +3,21 @@
 - Round Robin's five players are enamel medallions with beaded gilt rims; a leader turns gold.
 - Player A's win count now shows: it was drawn above the top of the picture.
 
+## Games lane: Keno pays again (2026-12-23)
+
+- Keno and Keno Boost had paid nothing on matching numbers since the leave-a-game fix earlier today: the matches were counted before the draw. They are counted from the draw now.
+
+## Features lane: fixes to today's additions (2026-12-23)
+
+- The Progress page's Today card no longer wears a "New today" mark.
+- Records that are only now being kept say "on record".
+- "Show again" in Gem Echo no longer plays the round-start sound.
+- A progress reset no longer counts the day's bonus twice.
+
+## Features lane: A and D in Gem Catch (2026-12-23)
+
+- The basket also moves with the A and D keys.
+
 ## Art lane: real rope at Rope Knots (2026-12-23)
 
 - Rope Knots' seven ends are coils of dyed rope with numbered brass tags, and each tied pair shows a hemp knot.

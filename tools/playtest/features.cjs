@@ -1994,7 +1994,7 @@ const scenarios = {
     // The start card names the quickest tap on record, and a quicker one replaces it.
     const page = await t.page({ seed: { stats: { quickest: 9000 } } });
     await open(page, t.base, '#/reaction');
-    t.check('the start card names the quickest tap', /Your quickest tap: 9000 ms\.$/.test(await overlayText(page)), await overlayText(page));
+    t.check('the start card names the quickest tap', /Quickest tap on record: 9000 ms\.$/.test(await overlayText(page)), await overlayText(page));
     await start(page);
     await page.waitForSelector('.qd-pad.go', { timeout: 10000 });
     await page.waitForTimeout(200);
@@ -2005,7 +2005,7 @@ const scenarios = {
     t.check('an import keeps the quicker of the two', moved === 110, String(moved));
     const fresh = await t.page();
     await open(fresh, t.base, '#/reaction');
-    t.check('with no tap yet nothing is claimed', !/quickest/.test(await overlayText(fresh)));
+    t.check('with no tap yet nothing is claimed', !/quickest/i.test(await overlayText(fresh)));
   },
 
   async chestweek(t) {
@@ -2024,8 +2024,10 @@ const scenarios = {
     // A best set today is marked on the Progress page's table; an older one is not.
     const page = await t.page({ seed: { arcade: { best: { whack: 40, stack: 12 }, plays: 2, counts: { whack: 1, stack: 1 }, bestOn: { whack: today(), stack: '2020-01-06' } } } });
     await open(page, t.base, '#/progress');
-    const marked = await page.locator('.pg-bests tr:has(.pg-today) a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    const marked = await page.locator('.pg-bests tr:has(.pg-new-today) a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
     t.check('only today\'s best is marked', JSON.stringify(marked) === '["#/whack"]', JSON.stringify(marked));
+    const card = await page.locator('.pg-daily').evaluate((e) => getComputedStyle(e, '::after').content);
+    t.check('the Today card carries no such mark', card === 'none' || card === 'normal', card);
   },
 
   async foundrow(t) {
@@ -2056,7 +2058,7 @@ const scenarios = {
     const page = await t.page({ seed: { week } });
     await open(page, t.base, '#/');
     const goals = page.locator('.pg-strip-goals');
-    t.check('the strip reads 1 of 3', (await goals.isVisible()) && (await goals.textContent()) === 'Week 1 of 3' && (await goals.getAttribute('aria-label')) === '1 of 3 weekly challenges done this week', await goals.textContent());
+    t.check('the strip reads Weekly 1 of 3', (await goals.isVisible()) && (await goals.textContent()) === 'Weekly 1 of 3' && (await goals.getAttribute('aria-label')) === '1 of 3 weekly challenges done this week', await goals.textContent());
     const fresh = await t.page();
     await open(fresh, t.base, '#/');
     t.check('a week with nothing done says nothing', !(await fresh.locator('.pg-strip-goals').isVisible()));
@@ -2090,8 +2092,11 @@ const scenarios = {
       window.__lit = [];
       document.querySelectorAll('.ge-pad').forEach((p, i) => new MutationObserver(() => { if (p.classList.contains('on')) window.__lit.push([i, document.querySelector('.mg-overlay').hidden]); }).observe(p, { attributes: true, attributeFilter: ['class'] }));
     });
+    await page.evaluate(() => { window.__sfxLog = []; });
     await page.locator('.mg-overlay button', { hasText: 'Show again' }).click();
     await finished(page, 8000);
+    const heard = (await page.evaluate(() => window.__sfxLog)).map((e) => e.name);
+    t.check('no round-start sound: the card only stepped aside', !heard.includes('chip') && heard.includes('chime'), JSON.stringify(heard));
     const lit = await page.evaluate(() => window.__lit);
     t.check('the missed gem lights with the card away', lit.some(([i, away]) => i === 0 && away), JSON.stringify(lit));
     const marks = await page.locator('.ge-pad').evaluateAll((els) => els.map((e) => ['answer', 'wrong'].filter((c) => e.classList.contains(c)).join('')));
@@ -2271,15 +2276,18 @@ const scenarios = {
     const page = await t.page({ seed: { stats: { chests: 3, chestXp: 60, chestBest: 200 } } });
     await open(page, t.base, '#/progress');
     const line = () => page.locator('.pg-chest-best').textContent();
-    t.check('the biggest chest reads', (await line()) === 'The biggest held 200 XP.', await line());
+    t.check('the biggest chest reads', (await line()) === 'Biggest on record: 200 XP.', await line());
     await page.locator('.pg-chest-open').click();
-    t.check('a smaller chest leaves it', (await line()) === 'The biggest held 200 XP.', await line());
+    t.check('a smaller chest leaves it', (await line()) === 'Biggest on record: 200 XP.', await line());
+    const older = await t.page({ seed: { stats: { chests: 30, chestXp: 900, chestBest: 12 } } });
+    await open(older, t.base, '#/progress');
+    t.check('a record below the average is left out, as an older chest was bigger', (await older.locator('.pg-chest-best').count()) === 0);
     const fresh = await t.page();
     await open(fresh, t.base, '#/progress');
     t.check('before the first chest there is no such line', (await fresh.locator('.pg-chest-best').count()) === 0);
     await fresh.locator('.pg-chest-open').click();
     const xp = (await state(fresh)).stats.chestBest;
-    t.check('the first chest is the biggest so far', xp > 0 && (await fresh.locator('.pg-chest-best').textContent()) === `The biggest held ${xp} XP.`, String(xp));
+    t.check('the first chest is the biggest so far', xp > 0 && (await fresh.locator('.pg-chest-best').textContent()) === `Biggest on record: ${xp} XP.`, String(xp));
   },
 
   async startrecords(t) {
@@ -2320,13 +2328,16 @@ const scenarios = {
     await page.locator('.pg-strip-bonus').click();
     await page.waitForTimeout(200);
     const said = (await rewardsSeen(page)).toasts.join(' | ');
-    t.check('the toast counts the bonuses claimed', /\+25 XP daily bonus · 5 claimed in all/.test(said), said);
+    t.check('the toast counts the bonuses claimed', /\+25 XP daily bonus · 5 claimed on record/.test(said), said);
+    await page.evaluate(async () => { const m = await import('/js/store.js'); m.resetProgress(); m.claimDailyBonus(); });
+    const counted = (await state(page)).stats.bonuses;
+    t.check('a claim after a reset is not counted again the same day', counted === 5, String(counted));
   },
 
   async startbests(t) {
     // Gem Catch and High Striker name the best to beat, Gem Dig how often all three gems were found; new players none.
     const page = await t.page({ seed: { arcade: { best: { catch: 120, strike: 88 }, plays: 2, counts: { catch: 1, strike: 1 } }, stats: { digFull: 4 } } });
-    for (const [id, want] of [['catch', /Your best: 120 points\.$/], ['strike', /Your best: 88 points\.$/], ['dig', /All three found 4 times so far\.$/]]) {
+    for (const [id, want] of [['catch', /Your best: 120 points\.$/], ['strike', /Your best: 88 points\.$/], ['dig', /All three found 4 times on record\.$/]]) {
       await open(page, t.base, '#/' + id);
       t.check(`${id} names the record`, want.test(await overlayText(page)), await overlayText(page));
     }
@@ -2422,6 +2433,25 @@ const scenarios = {
     };
     t.check('a wrong gem buzzes once', JSON.stringify(await run()) === '[60]');
     t.check('not with fewer flashes and shakes', JSON.stringify(await run({ settings: { reducedEffects: true } })) === '[]');
+  },
+
+  async catchad(t) {
+    // Holding D moves the basket right and A moves it left; a chord with Ctrl does not.
+    const page = await t.page();
+    await open(page, t.base, '#/catch');
+    await start(page);
+    const x = () => page.locator('.gc-basket').evaluate((e) => Math.round(e.getBoundingClientRect().left));
+    const hold = async (key) => { await page.keyboard.down(key); await page.waitForTimeout(250); await page.keyboard.up(key); await page.waitForTimeout(60); };
+    const a = await x();
+    await hold('KeyD');
+    const b = await x();
+    await hold('KeyA');
+    const c = await x();
+    t.check('D steers right and A left', b > a + 20 && c < b - 20, JSON.stringify([a, b, c]));
+    await page.keyboard.down('Control');
+    await hold('KeyD');
+    await page.keyboard.up('Control');
+    t.check('Ctrl+D is left to the browser', Math.abs((await x()) - c) <= 2, JSON.stringify([c, await x()]));
   },
 
   async echolead(t) {

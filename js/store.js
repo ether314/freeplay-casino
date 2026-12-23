@@ -54,6 +54,7 @@ const fresh = () => ({
   lastGame: null, // the mini-game played most recently, for the lobby's Continue link
   pickDay: null, // the day today's arcade pick bonus was claimed
   chestCounted: null, // the day a progress reset took chestDay away: that day's chest is already in the counts
+  bonusCounted: null, // the same for dailyBonusDay
   pickCounted: null, // the same for pickDay
   week: freshWeek(), // this calendar week's counters for the weekly challenges, and the ids already claimed
   lastWeek: null, // what the last week with any play came to (see rollover)
@@ -106,6 +107,7 @@ function sanitize(raw, base) {
   out.lastGame = typeof raw.lastGame === 'string' && raw.lastGame.length < 40 ? raw.lastGame : null;
   out.pickDay = raw.pickDay == null ? null : day(raw.pickDay, null);
   out.chestCounted = raw.chestCounted == null ? null : day(raw.chestCounted, null);
+  out.bonusCounted = raw.bonusCounted == null ? null : day(raw.bonusCounted, null);
   out.pickCounted = raw.pickCounted == null ? null : day(raw.pickCounted, null);
   out.stats = { ...base.stats };
   if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
@@ -443,7 +445,7 @@ export const canClaimDailyBonus = () => state.dailyBonusDay !== today();
 export function claimDailyBonus() {
   if (!canClaimDailyBonus()) return 0;
   state.dailyBonusDay = today();
-  state.stats.bonuses = (state.stats.bonuses || 0) + 1; // XP bonuses claimed in all
+  if (state.bonusCounted !== today()) state.stats.bonuses = (state.stats.bonuses || 0) + 1; // XP bonuses claimed
   state.xp += DAILY_BONUS_XP;
   save();
   emit();
@@ -540,6 +542,7 @@ export function resetProgress() {
   // The pick and the chest open again after a reset, and pay their XP again, but their day is not counted twice.
   state.pickCounted = state.pickDay || state.pickCounted;
   state.chestCounted = state.chestDay || state.chestCounted;
+  state.bonusCounted = state.dailyBonusDay || state.bonusCounted;
   state.pickDay = null;
   state.dailyBonusDay = null;
   state.challengeDay = null;

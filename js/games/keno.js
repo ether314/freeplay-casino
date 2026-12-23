@@ -127,7 +127,7 @@ export function mountKeno(root, ctx, { pay, jackpot, title, subtitle, note }) {
     const numbers = drawNumbers();
     const hits = new Set();
     // the round is decided: leaving while it plays pays it (js/games/owed.js)
-    const matches = hits.size;
+    const matches = numbers.filter((n) => picks.has(n)).length; // counted from the draw: `hits` only fills as the balls show
     const mult = payMultiple(matches, pay, jackpot);
     const ret = Math.round(stake * mult);
     owed.set(() => {

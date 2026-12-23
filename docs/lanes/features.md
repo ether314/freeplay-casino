@@ -77,11 +77,6 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Catch can be steered with A and D as well as the arrows.** Check: holding D moves the basket right.
-- [ ] **A result card moves focus to "Play again" after a short moment**, so Enter starts the next round. Check: it takes
-      focus after the guard time, and a held key from the round does not start one.
-- [ ] **The Progress page's chest, bonus and challenge buttons say what they paid** on the button after a claim. Check:
-      the text reads the XP.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -97,6 +92,13 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 - The daily pick's Arcade line says when tomorrow's pick changes. Check: the line names the next midnight.
 
 ## Decisions
+
+- 2026-12-23: a record that starts being kept today is worded "on record" rather than dated or backfilled. Rejected:
+  guessing old values from averages.
+- 2026-12-23: a result card keeps focus on the card, not on "Play again" after a moment (the queued item is dropped): the
+  frame holds it there on purpose, so a key still being tapped in a game cannot start the next round.
+- 2026-12-23: the chest button does not show what the last chest paid (dropped): that amount is not saved, and the toast
+  and the chest facts already say it.
 
 - 2026-12-23: the lobby card and Trophies name the achievement closest to done only once one is at least half way;
   before that, the next in list order. Rejected: always the highest share, which tells a first-time visitor to reach
@@ -255,6 +257,15 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Five fixes from a fresh review of the day's work (2026-12-23).** The "New today" mark shared its class with the Today
+  card, which wore it on every visit (now `pg-new-today`). Records kept only from today (`chestBest`, `quickest`,
+  `digFull`, `bonuses`) say "on record", and the chest and tap lines are left out where an older one must beat them.
+  "Show again" no longer reads as a new round to `js/fx.js` (cross-lane line). A progress reset no longer counts the
+  day's bonus twice (`bonusCounted`). The strip reads "Weekly 1 of 3". Checks: newtoday, biggestchest, bonuscount,
+  stripgoals, echoagain.
+
+- **A and D in Gem Catch (2026-12-23).** The basket also steers with A and D. Check: `features.cjs` catchad.
 
 - **Arrows, the middle tick, a buzz (2026-12-23).** Arrow keys walk Gem Dig's cells and Gem Pairs' cards (`arrowGrid()`),
   a dug cell hands the focus on; High Striker ticks as the marker passes the middle (sound on); a bomb or a wrong gem
