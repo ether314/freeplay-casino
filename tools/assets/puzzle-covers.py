@@ -30,6 +30,7 @@ IDS = ('newhigh ladder pickthree switchgrid geartrain cheapestroute symmetrygrid
        'ropeknots lanternrow elevatorstops tilespiral dominolinks seatingchart weighingscale beadstring tightrope tugofwar hatcheck oddone ladderrungs mailboxmix lowdrop '
        'evenoddsplit secondhigh bracket balancebeam cyclecount tangle zigzag compasspick colorruns orbitmatch multiplierduo ringecho dominochain exactlytwo vaultkey longestrun '
        'doublepick triplepick threecolor '
+       'fantan andarbahar shutbox yacht '
        'twobag scratch bingo marbles penalty gemswap pachinko pickbox overunder rising alldiff bothbig eitherbig justonebig loneone allsame rps plus3 edgewalk subsetsum dialspread gapfill luckyseven walk echo strike lockpick dig bitflip tileflip').split()
 BOX_W, BOX_H = 480, 280    # the board is fitted inside this on the 680 by 416 canvas
 MAX_ASPECT = 4.6           # a band wider than this (a strip of dice across the whole page) is cropped to its middle

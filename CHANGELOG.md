@@ -2,6 +2,27 @@
 
 - With a screen reader, the Arcade and Progress tables name their columns, and sort arrows are no longer read as shapes.
 
+## Art lane: dice on the Sic Bo and Chuck-a-luck buttons (2026-12-23)
+
+- Each 1 to 6 bet button shows its die face beside the number.
+
+## Art lane: brass mailboxes at Mailbox Mix (2026-12-23)
+
+- Mailbox Mix's six boxes are brass post-office doors, each with a colored envelope.
+
+## Art lane: a real ball and marker chips at Bingo (2026-12-23)
+
+- The called number shows on a lacquered ball, and dabbed squares carry glossy marker chips.
+
+## Art lane: a real Fan-Tan table, and four photographed lobby tiles (2026-12-23)
+
+- Fan-Tan's heap is porcelain buttons, covered by a brass cup, with the croupier's bamboo wand on the cloth.
+- The Fan-Tan, Andar Bahar, Shut the Box and Yacht lobby tiles show the real tables; they were flat drawings.
+
+## Art lane: the dolly on the winning roulette number (2026-12-23)
+
+- After a spin, a glass marker with a brass foot stands on the winning number, as a croupier sets it, until the next spin.
+
 ## Features lane: Gem Dig by ear (2026-12-23)
 
 - With a screen reader, Gem Dig says when you find a gem and where the missed ones were.

@@ -17645,3 +17645,13 @@ RESULT 2026-12-23 (nim heaps): `match-0..2`, `match-lit`, `match-spent` (the `fl
 RESULT 2026-12-23 (tower moves): `disk-0..3` from the new `lathe()` helper (a profile spun round the vertical axis), one per size; `.tm-svg` now loads `css/glossskin.css`. Next renders: Elevator Stops' doors, Hat Check's hats.
 RESULT 2026-12-23 (elevator stops): `floor-shut/hit/open` pieces and `css/liftskin.css`; cover retaken. Next renders: Hat Check's hats, then another survey of the lobby pictures.
 RESULT 2026-12-23 (hat check): `hat-0..6` and `hat-empty` (lathe brim and crown) with `css/hatskin.css`; cover retaken. Next: another survey of the screens for flat pieces.
+RESULT 2026-12-23 (roulette dolly): `dolly.webp` (glass with `film_transparent_glass`, so the felt shows through) on `.spot.hit[data-key^='n:']::after` in `css/roulettestage.css`. Next: a survey of the other table games for a piece a real table has and ours lacks.
+RESULT 2026-12-23 (fan-tan): `bead-a/b`, `cup`, `wand` with `css/fantanskin.css`; covers for fantan, andarbahar, shutbox and yacht through puzzle-covers (`NARROW` captures the three at a phone width). Every lobby tile now shows a photograph or render. Next: survey the other core tables (bingo, horses, lucky wheel, coin pusher, pachinko, scratch, hi-lo, plinko).
+RESULT 2026-12-23 (bingo): `bingo-ball`, `bingo-chip`, `bingo-free` with `css/bingoskin.css`; cover retaken with chips down. Coin Pusher already uses rendered coins, shelf and plate; its sparse look is the game's empty shelf, not the art. Next: Pachinko's pegs and balls, then Plinko.
+RESULT 2026-12-23 (mailbox mix): `mbx-empty`, `mbx-0..5` with `css/mailskin.css`; cover retaken. The core tables have been surveyed; the pieces left flat are small symbol strips in puzzle games already carrying the gloss skin.
+
+### Next renders (open, 2026-12-23)
+
+1. DONE 2026-12-23: dice on the Sic Bo and Chuck-a-luck number buttons (`css/dicebetskin.css`). `chuckaluck-result` had been failing since the faces became pictures; it now reads them.
+2. Pachinko: brass pins from a render in place of the drawn gradient circles. Check: the Pachinko test, a before and after crop at 390 px.
+3. Roulette's betting cloth: a woven felt render under the printed cells. Check: the four roulette tests, contrast on roulette and rouletteboost.

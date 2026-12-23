@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "dolly": (96, 144), "bead-a": (60, 60), "bead-b": (60, 60), "cup": (480, 320), "wand": (408, 36), "bingo-ball": (276, 276), "bingo-chip": (144, 144), "bingo-free": (144, 144), "mbx-empty": (114, 194), "mbx-0": (114, 194), "mbx-1": (114, 194), "mbx-2": (114, 194), "mbx-3": (114, 194), "mbx-4": (114, 194), "mbx-5": (114, 194), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1738,6 +1738,162 @@ def p_hat_6():
 
 def p_hat_empty():
     tophat("hat-empty", "#2a2533")
+
+
+# ---------------- Roulette: the dolly, the clear marker a croupier sets on the winning number
+def p_dolly():
+    front("dolly", 1.56, 0.98, True)
+    bpy.context.scene.view_settings.exposure = 0.35
+    bpy.context.scene.cycles.film_transparent_glass = True  # the felt shows through the glass
+    _cards()
+    brass = G.gold(0.18)
+    glass = G.mat("#eef6ff", 0.02, trans=0.96, coat=1.0, emit=0.05)
+    parts = [
+        lathe([(0.02, 0.0), (0.68, 0.0), (0.72, 0.07), (0.7, 0.16), (0.6, 0.22), (0.02, 0.22)], brass),  # the foot
+        lathe([(0.02, 0.22), (0.54, 0.22), (0.56, 0.34), (0.4, 0.56), (0.28, 0.86), (0.3, 1.1), (0.44, 1.3), (0.5, 1.5), (0.42, 1.66), (0.02, 1.7)], glass),  # the body
+        lathe([(0.02, 1.66), (0.3, 1.66), (0.32, 1.74), (0.22, 1.82), (0.02, 1.83)], brass),  # the collar
+        G.sphere(0.19, G.mat("#e3193f", 0.05, coat=1.0, emit=0.5), (0, 0, 1.96)),  # the ruby on top
+    ]
+    pivot = bpy.data.objects.new("pivot", None)
+    bpy.context.collection.objects.link(pivot)
+    for o in parts:
+        o.parent = pivot
+    pivot.rotation_euler = (math.radians(14), 0, 0)
+
+
+# ---------------- Fan-Tan: porcelain buttons seen from above, the upturned brass cup that covers the heap, and the croupier's bamboo wand
+def button(name, color, ring):
+    front(name, 2.04, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.3
+    _cards()
+    glaze = G.textured(G.mat(color, 0.08, coat=1.0, emit=0.1), 2.2, 0.03, detail=3)
+    o = lathe([(0.02, -0.2), (0.86, -0.2), (0.99, -0.02), (0.97, 0.14), (0.86, 0.3), (0.7, 0.3), (0.56, 0.18), (0.3, 0.16), (0.02, 0.17)], glaze)
+    o.rotation_euler = (math.radians(90), 0, 0)  # the lathe's axis turned toward the camera
+    G.ring(0.62, 0.035, G.mat(ring, 0.1, coat=1.0, emit=0.15), (0, -0.22, 0), (90, 0, 0))
+    for x in (-0.17, 0.17):
+        G.sphere(0.085, G.mat("#3b3348", 0.5), (x, -0.17, 0), scale=(1, 0.4, 1))  # the two thread holes
+
+
+def p_bead_a():
+    button("bead-a", "#f6efe0", "#2f5fb3")
+
+
+def p_bead_b():
+    button("bead-b", "#eef3f2", "#b3383f")
+
+
+def p_cup():
+    front("cup", 2.2, 0.09, True)
+    bpy.context.scene.view_settings.exposure = 0.1
+    _cards()
+    brass = G.gold(0.2)
+    bright = G.gold(0.1)
+    parts = [
+        lathe([(0.02, 0.0), (0.98, 0.0), (1.02, 0.04), (1.0, 0.1), (0.93, 0.11), (0.9, 0.2), (0.82, 0.36), (0.66, 0.5), (0.44, 0.59), (0.2, 0.63), (0.02, 0.64)], brass),  # the cup, upside down
+        lathe([(0.02, 0.62), (0.13, 0.62), (0.1, 0.68), (0.09, 0.73), (0.19, 0.8), (0.18, 0.89), (0.08, 0.95), (0.02, 0.96)], bright),  # its knob
+    ]
+    parts.append(G.ring(0.905, 0.022, bright, (0, 0, 0.2), (0, 0, 0)))
+    parts.append(G.ring(0.52, 0.016, bright, (0, 0, 0.562), (0, 0, 0)))
+    pivot = bpy.data.objects.new("pivot", None)
+    bpy.context.collection.objects.link(pivot)
+    for o in parts:
+        o.parent = pivot
+    pivot.rotation_euler = (math.radians(38), 0, 0)
+
+
+def p_wand():
+    front("wand", 10.5, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.2
+    _cards()
+    bamboo = G.textured(G.mat("#d8ab5c", 0.22, coat=0.8, emit=0.06), 3.0, 0.1, stretch=(0.3, 14, 14), detail=4)
+    node = G.mat("#8a6128", 0.3, coat=0.8)
+    G.cyl(0.19, 8.6, bamboo, (0.5, 0, 0), (0, 90, 0), verts=32)
+    for x in (-1.9, 1.4, 4.1):
+        G.ring(0.19, 0.045, node, (x, 0, 0), (0, 90, 0))  # the bamboo's joints
+    G.cyl(0.27, 1.5, G.mat("#8c1622", 0.35, coat=0.7), (-4.0, 0, 0), (0, 90, 0), verts=32)  # the lacquered grip
+    for x in (-4.75, -3.25):
+        G.ring(0.27, 0.06, G.gold(0.2), (x, 0, 0), (0, 90, 0))
+    G.sphere(0.24, G.gold(0.2), (-4.9, 0, 0))
+    G.sphere(0.19, G.mat("#f2ead8", 0.2, coat=1.0), (4.85, 0, 0), scale=(1.6, 1, 1))  # the ivory tip
+
+
+# ---------------- Bingo: the lacquered ball the caller holds up, and the glossy marker chips set on called squares
+def p_bingo_ball():
+    lotto("bingo-ball", "#3b62d8")
+
+
+def marker(name, color, deep):
+    front(name, 2.06, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.3
+    _cards()
+    plastic = G.mat(color, 0.1, coat=1.0, spec=0.6, emit=0.2)
+    o = lathe([(0.02, -0.14), (0.92, -0.14), (1.0, -0.04), (0.98, 0.1), (0.9, 0.2), (0.8, 0.2), (0.74, 0.1), (0.7, 0.1), (0.64, 0.16), (0.58, 0.1), (0.02, 0.13)], plastic)
+    o.rotation_euler = (math.radians(90), 0, 0)
+    G.ring(0.86, 0.022, G.mat(deep, 0.15, coat=1.0), (0, -0.21, 0), (90, 0, 0))
+    for i in range(24):  # the milled edge
+        a = 2 * math.pi * i / 24
+        G.sphere(0.04, G.mat(deep, 0.2, coat=1.0), (0.945 * math.cos(a), -0.16, 0.945 * math.sin(a)))
+
+
+def p_bingo_chip():
+    marker("bingo-chip", "#ffbe2e", "#c07a08")
+
+
+def p_bingo_free():
+    marker("bingo-free", "#35d98b", "#11854f")
+
+
+# ---------------- Mailbox Mix: a brass post-office box door with its name plate and slot, empty or with a colored envelope tucked into it
+def mailbox(name, paper):
+    front(name, 2.0, 0.0, True)  # 2 units wide, 3.4 tall
+    bpy.context.scene.view_settings.exposure = 0.15
+    _cards()
+    brass = G.gold(0.28)
+    brushed = G.textured(G.mat("#b8892e", 0.34, metal=0.9), 5.0, 0.1, stretch=(14, 14, 0.5), detail=5)
+    G.box((2.0, 0.3, 3.4), brass, (0, 0.3, 0), round_=0.14)
+    G.box((1.74, 0.14, 0.72), G.mat("#1c1826", 0.55), (0, 0.14, 1.22), round_=0.08)  # the name plate
+    G.box((1.74, 0.14, 2.28), brushed, (0, 0.14, -0.45), round_=0.08)  # the door
+    G.box((1.34, 0.08, 0.2), G.mat("#0d0b12", 0.6), (0, 0.06, 0.45), round_=0.05)  # the slot
+    G.box((1.46, 0.06, 0.07), brass, (0, 0.02, 0.6), round_=0.025)  # its brass lip
+    G.cyl(0.15, 0.1, brass, (0, 0.03, -1.32), (90, 0, 0), verts=40)  # the lock
+    G.box((0.05, 0.05, 0.14), G.mat("#0d0b12", 0.6), (0, -0.04, -1.32), round_=0.015)
+    for x in (-0.72, 0.72):
+        for z in (0.82, -1.44):
+            G.sphere(0.065, brass, (x, 0.05, z), scale=(1, 0.5, 1))  # screws
+    if paper:
+        sheet = G.mat(paper, 0.62, spec=0.2, emit=0.22)
+        crease = G.mat(paper, 0.7, spec=0.2, emit=0.04)
+        G.box((1.48, 0.07, 1.34), sheet, (0, -0.05, -0.28), round_=0.02)  # the envelope, standing out of the slot
+        for a, b in (((-0.72, 0.36), (0, -0.1)), ((0, -0.1), (0.72, 0.36))):  # the flap's fold
+            G.tube([(a[0], -0.11, a[1]), (b[0], -0.11, b[1])], 0.018, crease)
+
+
+def p_mbx_empty():
+    mailbox("mbx-empty", None)
+
+
+def p_mbx_0():
+    mailbox("mbx-0", "#ffb3c0")
+
+
+def p_mbx_1():
+    mailbox("mbx-1", "#ffd9a0")
+
+
+def p_mbx_2():
+    mailbox("mbx-2", "#ece48a")
+
+
+def p_mbx_3():
+    mailbox("mbx-3", "#b8e6a0")
+
+
+def p_mbx_4():
+    mailbox("mbx-4", "#9fe0c9")
+
+
+def p_mbx_5():
+    mailbox("mbx-5", "#a9c4ff")
 
 
 def main():
