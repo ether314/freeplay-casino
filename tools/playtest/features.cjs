@@ -2584,6 +2584,40 @@ const scenarios = {
     t.check('stays claimed after a reload', await page.locator('button', { hasText: 'Claimed today' }).isDisabled());
   },
 
+  async pgtoday(t) {
+    // The Progress page: a Today card, the long lists folded until asked for, and focus that survives a re-render.
+    const page = await t.page({ seed: { xp: 127, roundsToday: 10, day: today(), claimedDay: today(), history: Array.from({ length: 20 }, (_, i) => ({ t: Date.now() - i * 1000, k: 'bet', a: 100, g: 'dice', b: 9000 })) } });
+    await open(page, t.base, '#/progress');
+    t.check('the Today card counts its four rows', /^\d of 4 done$/.test(((await page.locator('.pg-today-count').textContent()) || '').trim()));
+    const shownRows = () => page.locator('.pg-history tbody tr:visible').count();
+    const before = await shownRows();
+    await page.locator('button', { hasText: 'Show all 20 moves' }).click();
+    t.check('history opens from 8 rows to all 20', before === 8 && (await shownRows()) === 20, `${before} then ${await shownRows()}`);
+    t.check('the achievement list starts folded', !(await page.locator('.pg-achs').isVisible()));
+    await page.locator('.pg-ach-tools .pg-more').click();
+    t.check('"Show all" opens the achievement list', await page.locator('.pg-achs').isVisible());
+    await page.locator('.pg-filter', { hasText: 'Bets' }).click();
+    const focused = () => page.evaluate(() => document.activeElement?.dataset?.k || document.activeElement?.tagName);
+    t.check('a re-render keeps focus on the filter that was pressed', (await focused()) === 'filter-bet', await focused());
+    t.check('and leaves the achievement list open', await page.locator('.pg-achs').isVisible());
+    await page.locator('.pg-locked-box').check();
+    await page.locator('.pg-filter', { hasText: 'All' }).click();
+    t.check('"Locked only" stays ticked across a re-render', await page.locator('.pg-locked-box').isChecked());
+    await page.locator('.pg-today button', { hasText: 'Claim 30 XP' }).click();
+    await page.waitForTimeout(200);
+    const where = await page.evaluate(() => [document.activeElement?.closest('.pg-row')?.querySelector('h3')?.textContent || document.activeElement?.tagName]);
+    t.check('a claimed button hands focus to its row', where[0] === 'Table challenge', String(where[0]));
+    const fill = await page.locator('.pg-today button', { hasText: 'Done today' }).evaluate((b) => getComputedStyle(b).backgroundImage);
+    t.check('a spent button is flat, not gold', fill === 'none', fill);
+    await page.locator('.pg-jump button', { hasText: 'Settings' }).click();
+    const settings = await page.evaluate(() => { const h2 = [...document.querySelectorAll('.pg-page h2')].find((x) => x.textContent === 'Settings'); const r = h2.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, vh: innerHeight, hash: location.hash }; });
+    t.check('a jump button scrolls to its part and keeps the address', settings.top >= 0 && settings.bottom <= settings.vh && settings.hash === '#/progress', JSON.stringify(settings));
+    const chooser = page.waitForEvent('filechooser', { timeout: 3000 }).then(() => true, () => false);
+    await page.locator('button', { hasText: 'Import progress' }).focus();
+    await page.keyboard.press('Enter');
+    t.check('Import progress opens the file picker from the keyboard', await chooser);
+  },
+
   async challenge(t) {
     const seed = (rounds) => ({ day: today(), claimedDay: today(), roundsToday: rounds, xp: 0 });
     let page = await t.page({ seed: seed(9) });
@@ -2598,7 +2632,7 @@ const scenarios = {
     t.check('claim leaves the tokens alone', st.balance === 10000, String(st.balance));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('stays claimed after a reload', await page.locator('button', { hasText: 'Claim 30 XP' }).isDisabled());
+    t.check('stays claimed after a reload, and says so', await page.locator('.pg-today button', { hasText: 'Done today' }).isDisabled());
   },
 
   async achievements(t) {

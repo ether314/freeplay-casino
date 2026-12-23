@@ -477,7 +477,6 @@ body:has(.mg.calm) #main.fx-lose,
   border-radius: 14px;
   background: rgba(20, 10, 40, 0.55);
   border: 1px dashed rgba(255, 226, 138, 0.25);
-  opacity: 0.6;
 }
 .pg-ach.on {
   opacity: 1;
@@ -1368,4 +1367,234 @@ html body .mg .lp-row .lp-digit {
 @media (orientation: landscape) and (max-height: 340px) and (min-width: 520px) {
   body .mg .st-board,
   body .mg .gc-field { transform: scale(0.64); margin-bottom: -137px; }
+}
+
+/* ---- Progress page: the Today card, medals, bars and totals (light page) ---- */
+.pg-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.pg-jump .btn {
+  min-height: 44px;
+  padding: 6px 14px;
+}
+.pg-today > h2 {
+  margin: 0;
+}
+.pg-today-count {
+  font-weight: 800;
+}
+.pg-daily .pg-row {
+  border-top: 1px solid var(--card-line, rgba(90, 60, 170, 0.16));
+  padding-top: 10px;
+  margin-top: 10px;
+}
+/* Each row of the Today card: what it is on the left, its button on the right. */
+.pg-daily .pg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: center;
+}
+.pg-row > * {
+  grid-column: 1 / -1;
+}
+.pg-row > :is(h3, h3 + p) {
+  grid-column: 1;
+}
+.pg-row > :is(button, a.pg-play) {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.pg-row h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.pg-row p {
+  margin: 4px 0;
+}
+.pg-chest-facts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  margin-top: 6px;
+}
+.pg-play {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.pg-meter {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 4px 0;
+  border-radius: 999px;
+  background: #ece5ff;
+  overflow: hidden;
+}
+.pg-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffc928, #ff5fa2);
+}
+.pg-next-title {
+  margin: 8px 0 4px;
+  font-weight: 800;
+}
+.pg-road {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.pg-road li {
+  padding: 6px 0;
+  border-radius: 10px;
+  background: #f3efff;
+  color: var(--ink2, #5d4f80);
+  font-size: 0.75rem;
+}
+.pg-road li.reached {
+  background: #fff0bd;
+  color: var(--ink, #2a1650);
+}
+.pg-road b {
+  display: block;
+  font-size: 0.95rem;
+}
+.pg-week-facts p,
+.pg-ach-facts {
+  margin: 4px 0;
+}
+.pg-ach-facts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+}
+.pg-h4 {
+  margin: 14px 0 8px;
+  font-size: 1rem;
+  color: var(--ink, #2a1650);
+}
+.pg-almost,
+.pg-career {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.pg-near,
+.pg-career li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  align-content: start;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--card-line, rgba(90, 60, 170, 0.16));
+  background: #fff;
+}
+.pg-near .pg-medal {
+  grid-row: span 3;
+}
+.pg-near > :not(.pg-medal) {
+  grid-column: 2;
+}
+.pg-career li {
+  align-items: start;
+}
+.pg-career li[hidden] {
+  display: none;
+}
+.pg-career img {
+  border-radius: 10px;
+  object-fit: cover;
+}
+.pg-career p {
+  margin: 2px 0;
+}
+.pg-career a {
+  font-weight: 800;
+  color: var(--accent-ink, #5226d9);
+  display: inline-block;
+  min-height: 24px;
+}
+.pg-medal {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.55), 0 1px 3px rgba(40, 20, 80, 0.3);
+}
+.pg-medal.bronze { background: linear-gradient(160deg, #f0b27a, #a8602a); }
+.pg-medal.silver { background: linear-gradient(160deg, #f4f6fb, #9aa3b8); }
+.pg-medal.gold { background: linear-gradient(160deg, #ffe58a, #d99a00); }
+.pg-medal.locked { background: #d9d3e8; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.6); }
+.pg-ach:not(.on) strong {
+  color: var(--ink2, #5d4f80);
+}
+.pg-ach-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 16px;
+  margin-bottom: 10px;
+}
+.pg-ach-tools .pg-locked-only {
+  min-height: 44px;
+  margin: 0;
+}
+.pg-more {
+  min-height: 44px;
+  margin: 6px 0;
+}
+.pg-page .pg-table td.num {
+  white-space: nowrap;
+}
+/* A spent button must not look like a live one. */
+body .view .pg-page .btn.btn-primary:disabled {
+  background: #efecf7;
+  border-color: #d9d2ee;
+  color: #5d4f80;
+  box-shadow: none;
+  text-shadow: none;
+  filter: none;
+  opacity: 1;
+}
+/* Reset is the one destructive button: a red that reads on white (it was pale pink, made for the old dark page). */
+body .view .pg-page .btn.btn-danger,
+body .view .pg-page .btn.btn-danger:hover {
+  color: #a8261a;
+  border-color: #d4574a;
+}
+body .view .pg-page .btn.btn-danger:hover {
+  background: #fdecea;
+}
+/* Level and Today sit side by side from tablet width; each is as tall as its own content. */
+.pg-top > * {
+  align-self: start;
+}
+@media (min-width: 761px) {
+  .pg-weekly-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pg-weekly-row {
+    align-content: start;
+  }
+}
+@media (max-width: 359px) {
+  .pg-road {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
