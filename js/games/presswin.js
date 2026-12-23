@@ -57,7 +57,7 @@ export function mountPress(root, ctx, { pays, title, pct }) {
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
     choiceBtns.forEach((b) => { b.disabled = phase !== 'choose'; b.classList.toggle('off', phase === 'idle' || phase === 'flip'); });
   }
-  const reset = () => { coin.textContent = '?'; coin.className = 'prw-coin'; second.textContent = ''; second.className = 'prw-coin prw-second'; choiceBtns.forEach((b) => b.classList.remove('picked', 'won', 'lost')); };
+  const reset = () => { coin.textContent = '?'; coin.className = 'prw-coin'; delete coin.dataset.face; second.textContent = ''; second.className = 'prw-coin prw-second'; delete second.dataset.face; choiceBtns.forEach((b) => b.classList.remove('picked', 'won', 'lost')); };
 
   function finish(ret, stake, line, big) {
     owed.pay();
@@ -106,8 +106,11 @@ export function mountPress(root, ctx, { pays, title, pct }) {
     message.textContent = 'The coin is in the air…';
     sfx('click');
     paint();
+    coin.classList.add('air');
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
     if (dead) return;
+    coin.classList.remove('air');
+    coin.dataset.face = heads ? 'h' : 't'; // the picture (css/presswin.css); the word stays for screen readers
     coin.textContent = heads ? 'Heads' : 'Tails';
     coin.classList.add(heads ? 'win' : 'lose');
     board.dataset.heads = String(heads);
@@ -131,8 +134,12 @@ export function mountPress(root, ctx, { pays, title, pct }) {
       return finish(returnFor(stake, n, 0, pays), stake, `Heads, and you took it: ${fmtX(pays[0])}.`, false);
     }
     owe(returnFor(stake, n, c, pays));
+    second.dataset.face = c === 1 ? 'spin' : 'roll';
+    second.classList.add('air');
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
     if (dead) return;
+    second.classList.remove('air');
+    second.dataset.face = c === 1 ? (roll % 2 === 0 ? 'h' : 't') : 'd' + (roll + 1);
     const win = pressWins(c, roll);
     board.dataset.roll = String(roll);
     second.textContent = c === 1 ? (roll % 2 === 0 ? 'Heads' : 'Tails') : String(roll + 1);

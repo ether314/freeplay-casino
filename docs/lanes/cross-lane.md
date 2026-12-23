@@ -1361,3 +1361,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-23, games lane, `js/store.js` (features lane file): `payout()` rounds to whole hundredths. Slot line and bonus pays (gem3d, gemhd, slotsboost, vaultboost) left wallets with fractions of a cent, which the next load floored away. Found by `leave-check.cjs --money`.
 2026-12-23, art lane changed `js/games/bracketpick.js` and `css/bracketpick.css` (games): the winners' slots carry `data-player`, and each entrant shows a rendered gem. No change to odds or money.
 2026-12-23, art lane changed `css/ropeslides.css` (games): the track is two rows (7-12 above 0-6) with a rendered rope or slide for each jump in the gap. CSS only.
+2026-12-23, art lane changed `js/games/presswin.js` and `css/presswin.css` (games): the coin and second token carry `data-face` and an `air` class, and show renders; the words stay in the DOM. No change to odds or money.

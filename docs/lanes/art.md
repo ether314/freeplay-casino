@@ -17670,4 +17670,4 @@ RESULT 2026-12-23: Track Pick's runners are renders (`run-turtle/fox/falcon.webp
 Next renders (open, from the survey of the last twelve screens):
 - DONE 2026-12-23: Bracket Pick's four gems (`gem-ruby`, `gem-diamond`, `gem-emerald`, `gem-gold`), in the buttons, the winners' slots and the lobby picture.
 - DONE 2026-12-23: Ropes and Slides' four jumps (`rsl-links.webp`, drawn for seven columns: squares 7-12 above 0-6). Its lobby picture already had a rope and a slide.
-- Press Your Win: look at the coin and die reveal mid-round; render them there if they are flat.
+- DONE 2026-12-23: Press Your Win's coin and die (`pick-coin-h`, `pick-coin-t`, the dice faces). The survey list is finished; next is a fresh look at more screens.

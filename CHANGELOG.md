@@ -1,3 +1,7 @@
+## Art lane: a real coin and die at Press Your Win (2026-12-23)
+
+- The two text ovals are now a rendered gold "H" coin, a silver "T" coin and the casino die showing the roll, with a flip and a tumble while they are in the air (not under reduced motion).
+
 ## Art lane: ropes and slides you can see (2026-12-23)
 
 - Ropes and Slides and its Boost put the four jumps on the board as rendered hemp ropes and red slides, between a row of squares 7 to 12 and a row of 0 to 6 above the start.
