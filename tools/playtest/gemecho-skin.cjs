@@ -108,9 +108,15 @@ server.listen(0, async () => {
   const status = await page.evaluate(() => document.querySelector('.ge-status').textContent);
   const after = await readPads(page);
   if (!/Wrong gem in round 4/.test(status)) fail(`a wrong tap in round 4 gave the status "${status}"`); else ok('a wrong tap ends the game ("Wrong gem in round 4.")');
-  const lit = after.filter((c) => /\bon\b/.test(c.cls));
-  const badEnd = after.map((c, i) => ({ c, i })).filter((x) => !dimOk(x.c, x.i));
-  if (lit.length || badEnd.length) fail(`after the game ${lit.length} pads are lit and ${badEnd.length} are not on their dark picture`); else ok('after the game every pad is back on its dark picture');
+  // the game then shows what was wanted: the right pad stays lit and ringed (.answer), the tapped one is crossed (.wrong) and dark
+  const right = seq4[0];
+  const lit = after.map((c, i) => ({ c, i })).filter((x) => /\bon\b/.test(x.c.cls)).map((x) => x.i);
+  const badEnd = after.map((c, i) => ({ c, i })).filter((x) => x.i !== right && !dimOk(x.c, x.i));
+  const shown = after[right];
+  if (lit.join() !== String(right) || !/\banswer\b/.test(shown.cls) || !/\bwrong\b/.test(after[wrong].cls)) fail(`after the wrong tap pads ${lit.join() || 'none'} are lit, expected only ${NAMES[right]} as the answer, with ${NAMES[wrong]} crossed`);
+  else if (!near(pos(shown.posx), (2 * right + 1) * STEP, 0.03) || badEnd.length) fail(`after the wrong tap the answer paints ${shown.posx} and ${badEnd.length} other pads are not on their dark picture`);
+  else ok('after a wrong tap the right pad stays on its lit picture as the answer, and the other three are dark');
+  if (SHOTS && !CONTROL) await page.locator('.ge-grid').screenshot({ path: path.join(SHOTS, 'gemecho-answer-390.png') });
 
   // every light the game turned on or off, against the picture
   const ev = await page.evaluate(() => window.__ev);
