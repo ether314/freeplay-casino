@@ -1909,11 +1909,18 @@ const scenarios = {
     const page2 = await t.page({ seed: { week: { start: W.weekStart(), rounds: 12, payouts: 4, wagered: 340000, claimed: [] } } });
     await open(page2, t.base, '#/progress');
     const line = ((await page2.locator('.pg-week-line').textContent()) || '');
-    t.check('this week shows its rounds, wagered and payouts', /This week so far: 12 table rounds, .*3,400\.00 wagered, 4 payouts\./.test(line), line);
+    t.check('this week shows its rounds, wagered and payouts', /This week so far: 12 table rounds, .*3,400\.00 wagered, 4 rounds won\./.test(line), line);
     const page3 = await t.page({ seed: { week: { start: W.weekStart(new Date(Date.now() - 8 * 864e5)), rounds: 12, payouts: 4, wagered: 340000, claimed: [] } } });
     await open(page3, t.base, '#/progress');
     const fresh = ((await page3.locator('.pg-week-line').textContent()) || '');
-    t.check('a new week shows zeros', /0 table rounds, .*0\.00 wagered, 0 payouts\./.test(fresh), fresh);
+    t.check('a new week shows zeros', /0 table rounds, .*0\.00 wagered, 0 rounds won\./.test(fresh), fresh);
+    // Only a round that pays more than it took counts, so the challenges and this line say rounds won, not payouts.
+    const one = await t.page({ seed: { week: { start: W.weekStart(), rounds: 3, payouts: 1, wagered: 300, claimed: [] } } });
+    await open(one, t.base, '#/progress');
+    const single = (await one.locator('.pg-week-line').textContent()) || '';
+    t.check('one win reads "1 round won"', / 1 round won\./.test(single), single);
+    const wins = W.WEEKLY_POOL.filter((c) => c.key === 'payouts').map((c) => `${c.id}: ${c.text}`);
+    t.check('the win challenges ask for rounds won', wins.join() === 'payouts5: Win 5 rounds,payouts15: Win 15 rounds', wins.join());
   },
 
   async chestkeeper(t) {
