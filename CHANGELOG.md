@@ -2,6 +2,10 @@
 
 - In six mini-games the score box turns gold and says "New best" the moment a round passes your best.
 
+## Art lane: the roulette wheel's diamonds are solid brass (2026-12-23)
+
+- The eight diamonds on the bowl showed as faint gray slivers. They are now raised brass, each with its shadow on the wood.
+
 ## Art lane: Horse Race has a real course (2026-12-23)
 
 - The lanes were flat green stripes. They are now grass mown in bands, with a white running rail on posts, a winning post, and the start and finish painted on the turf.
