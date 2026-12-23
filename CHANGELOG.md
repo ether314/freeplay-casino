@@ -2,6 +2,12 @@
 
 - Sic Bo's three dice sit in a modeled brass tray under a glass cover, and it jolts when they roll.
 
+## Features lane: what you have found, and where the week stands (2026-12-23)
+
+- Gem Pairs lines up the pairs you have found under the grid.
+- The lobby's strip shows how many of the week's challenges are done.
+- "Next:" names the achievement you are closest to, once one is more than half done.
+
 ## Art lane: modeled table rails (2026-12-23)
 
 - The felt tables and card slabs have path-traced rails: padded leather, stitches, brass piping and lacquered mahogany.

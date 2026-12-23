@@ -64,10 +64,24 @@ export function recentAchievements(unlocked, defs = ACHIEVEMENTS, n = 3) {
     .slice(0, n);
 }
 
-/** The first locked achievement in list order, or null when all are unlocked. Pure. */
-export function nextAchievement(unlocked, defs = ACHIEVEMENTS) {
-  return defs.find((a) => !unlocked[a.id]) || null;
+/** The locked achievement closest to done, or null when all are unlocked. `share(a)` is how far along one is (0 to 1);
+ *  among equals, such as a new player's row of noughts, the first in list order. Pure. */
+export function nextAchievement(unlocked, defs = ACHIEVEMENTS, share = () => 0) {
+  let next = null;
+  let best = -1;
+  for (const a of defs) {
+    if (unlocked[a.id]) continue;
+    const s = share(a);
+    if (s > best) [next, best] = [a, s];
+  }
+  return next;
 }
+// Only a goal at least half way counts as close: before that the list order leads a new player through the first steps (a
+// level or a day count starts above nothing, which would otherwise win on the first visit).
+const shareDone = (st) => (a) => {
+  const p = achievementProgress(a.id, st);
+  return p && p.value * 2 >= p.goal ? p.value / p.goal : 0;
+};
 
 export function dailyTotals(history) {
   const byDay = new Map();
@@ -335,7 +349,7 @@ export function progressCard() {
     const played = [rounds || !xpNow ? count(rounds, 'round') : null, minis ? count(minis, 'mini-game') : null];
     recap.textContent = `This visit: ${[`+${xpNow} XP`, ...played.filter(Boolean)].join(', ')}`;
     recap.hidden = !rounds && !minis && !xpNow;
-    const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
+    const next = nextAchievement(st.achievements, ACHIEVEMENTS, shareDone(st));
     const nextFraction = next ? achievementProgress(next.id, st) : null;
     nextLine.textContent = (next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.').replace(/ (\S+)$/, '\u00a0$1');
     const pickId = dailyPickId(store.today());
@@ -412,12 +426,14 @@ export function rewardStrip() {
   for (const r of rewards) r.el = h('button', { class: `btn btn-primary pg-chip ${r.cls}`, type: 'button', 'aria-label': r.label, onclick: () => take(r) }, chip(r.what, r.value));
   const weeklyCount = h('span', { class: 'pg-chip-do' });
   const weekly = h('a', { class: 'btn btn-ghost pg-chip pg-strip-weekly', href: '#/progress', onclick: () => sfx('click') }, h('span', { class: 'pg-chip-what', text: 'Weekly' }), ' ', weeklyCount);
+  // With none of the week's three waiting to be claimed, how many are done: nothing to press, only where the week stands.
+  const goals = h('a', { class: 'pg-strip-link pg-strip-goals', href: '#/progress', onclick: () => sfx('click') });
   const claims = h('div', { class: 'pg-strip-claims' }, rewards.map((r) => r.el), weekly);
   const el = h(
     'section',
     { class: 'pg-strip', 'aria-label': 'Rewards' },
     h('div', { class: 'pg-strip-level' }, name, bar),
-    h('div', { class: 'pg-strip-links' }, progressLink, link('#/arcade', 'Arcade')),
+    h('div', { class: 'pg-strip-links' }, progressLink, link('#/arcade', 'Arcade'), goals),
     claims,
   );
   function render() {
@@ -431,6 +447,11 @@ export function rewardStrip() {
     for (const r of rewards) r.el.hidden = !r.ready();
     const ready = readyWeekly(st.week);
     weekly.hidden = !ready;
+    const set = challengesFor(st.week.start || weekStart());
+    const done = set.filter((c) => store.weeklyProgress(c).done).length;
+    goals.hidden = !!ready || !done;
+    goals.textContent = `Week ${done} of ${set.length}`;
+    goals.setAttribute('aria-label', `${done} of ${set.length} weekly challenges done this week`);
     weeklyCount.textContent = `${ready} ready`;
     weekly.setAttribute('aria-label', `Weekly ${ready} ready: claim on the Progress page`);
     claims.hidden = !ready && rewards.every((r) => r.el.hidden);
@@ -608,7 +629,7 @@ export function mount(root, ctx) {
     }
     show();
     const recent = recentAchievements(st.achievements);
-    const next = nextAchievement(st.achievements);
+    const next = nextAchievement(st.achievements, ACHIEVEMENTS, shareDone(st));
     return [
       heading,
       nextHint(next),

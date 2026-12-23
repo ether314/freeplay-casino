@@ -1997,3 +1997,7 @@ html body .mg .lp-row .lp-digit.right { border-color: #7cf2b0; box-shadow: 0 0 0
 
 /* a best set today, on the Progress page's mini-game table (drawn here, so the cell's text stays the best alone) */
 .pg-today::after { content: 'New today'; display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 99px; background: #c9f7da; color: #0b5a2d; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+
+/* ---- Gem Pairs: the pairs found so far, in a row under the grid (it keeps its height while empty) ---- */
+.gp-found { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 28px; margin-top: 8px; }
+.gp-found img { width: 28px; height: 28px; object-fit: contain; }
