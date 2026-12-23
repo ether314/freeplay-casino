@@ -317,10 +317,12 @@ export function progressCard() {
     latestLine.textContent = newestDef ? `Latest: ${newestDef.name}.` : '';
     latestLine.hidden = !newestDef;
     const xpNow = store.sessionXp();
-    const rounds = store.getSession().rounds;
-    // Mini-games add XP but no table rounds, so a visit of only those names the XP alone.
-    recap.textContent = rounds || !xpNow ? `This visit: +${xpNow} XP, ${rounds} ${rounds === 1 ? 'round' : 'rounds'}` : `This visit: +${xpNow} XP`;
-    recap.hidden = !rounds && !xpNow;
+    const { rounds, minis } = store.getSession();
+    // Table rounds and mini-games are counted apart. A visit with XP but neither (a claim) names the XP alone.
+    const count = (n, what) => `${n} ${n === 1 ? what : what + 's'}`;
+    const played = [rounds || !xpNow ? count(rounds, 'round') : null, minis ? count(minis, 'mini-game') : null];
+    recap.textContent = `This visit: ${[`+${xpNow} XP`, ...played.filter(Boolean)].join(', ')}`;
+    recap.hidden = !rounds && !minis && !xpNow;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     const nextFraction = next ? achievementProgress(next.id, st) : null;
     nextLine.textContent = (next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.').replace(/ (\S+)$/, '\u00a0$1');

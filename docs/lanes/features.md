@@ -72,10 +72,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Achievement cards say when they were unlocked.** Check: a seeded timestamp shows as a date on its card.
-- [ ] **Each mini-game's result card names the next star and what it takes.** Check: a seeded result shows the score of
-      the next star.
-- [ ] **A "so far this visit" line on the lobby card:** rounds, mini-games and XP. Check: play two rounds, the line counts them.
+- [ ] **High Striker shows the best hit as a line on the tower.** Check: a seeded best draws the line at its height.
+- [ ] **Gem Echo's result card names the longest sequence repeated.** Check: a seeded best shows the length.
+- [ ] **The arcade page marks the games with a new best this week.** Check: a seeded best from this week shows the mark.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -88,9 +87,11 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 - Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
   are on screen at 320 px.
-- High Striker shows the best hit as a line on the tower. Check: a seeded best draws the line at its height.
-- Gem Echo's best sequence length on its result card. Check: a seeded best shows the length.
-- The arcade page marks the games with a new best this week. Check: a seeded best from this week shows the mark.
+- Whack-a-Gem's board gets a golden gem now and then, worth more and gone sooner. Check: a seeded round shows one and
+  scores it.
+- Today's pick has a one-line reason to beat: your best and the next star on the lobby card. Check: a seeded best shows both.
+- A confetti moment when a third star is earned (`chipBurst`, off with reduced motion). Check: the burst on the third star
+  only, once.
 
 ## Decisions
 
@@ -238,6 +239,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Stars on the result card (2026-12-23).** Every mini-game's result says its stars and the score for the next one; the
+  card fits all nine stages at 320 px. The "This visit" line counts mini-games. The unlock date on achievement cards was
+  already there. Checks: `features.cjs` nextstar, resulttall, sessionrecap.
 
 - **Gem Dig hints and a balance line (2026-12-23).** Each dug empty cell shows the gems touching it (`gemsTouching`); the
   chip history has a line of the balance over its newest 40 moves (`balanceLine`). Checks: `features.cjs` dighints,

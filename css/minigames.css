@@ -99,7 +99,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center; /* a card that cannot hold everything starts at its top and scrolls: nothing is cut off */
+  overflow-y: auto;
   gap: 10px;
   padding: 20px;
   text-align: center;
@@ -1462,7 +1463,7 @@ html body .mg .lp-row .lp-digit {
   body .mg > .mg-hud:has(.mg-time:empty) { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 6px 0 0; }
   body .mg > .mg-stage { grid-column: 2; grid-row: 1 / 4; align-self: start; }
   body .mg > .mg-rules { grid-column: 1 / -1; grid-row: 4; }
-  body .mg .mg-next { display: none; }
+  body .mg .mg-next, body .mg .mg-stars { display: none; }
   body .mg .mg-board { padding: 6px; }
   body .mg .wg-grid { width: min(100%, calc(100vh - 96px)); width: min(100%, calc(100dvh - 96px)); }
   body .mg .gp-grid { width: min(100%, 212px); }
@@ -1925,3 +1926,13 @@ body .view .arcade-page .arcade-now p.arcade-next {
 .pg-line polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .pg-line .pg-line-now { stroke: var(--accent-ink); stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .pg-balance figcaption { margin-top: 6px; text-wrap: pretty; }
+
+/* ---- The result card: how the best score stands in stars ---- */
+.mg .mg-stars { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 8px; margin: 0; }
+.mg-star-row i { font-style: normal; font-size: 1.15rem; line-height: 1; color: rgba(255, 255, 255, 0.28); }
+.mg-star-row i.on { color: #ffc933; }
+/* on the narrowest phones the card is 356 px tall: closer lines keep both buttons on it */
+@media (max-width: 367px) {
+  .mg .mg-overlay { gap: 6px; padding: 12px; }
+  .mg .mg-actions { margin-top: 0; }
+}

@@ -1,6 +1,7 @@
 // Shared layout for the arcade mini-games: header, score line, a stage, and an overlay for start and results.
 import { h, isModalOpen } from '../ui.js';
 import * as store from '../store.js';
+import { STARS, nextStarAt, starsFor } from '../features/medals.js';
 import { ACHIEVEMENTS, achievementProgress, nextInGroup } from '../features/achievements.js';
 
 // A tap this soon after Start is the second half of a double tap, not a move.
@@ -85,8 +86,16 @@ export const onPress = (act) => ({
 });
 
 // After a round, the result card shows where the player stands: the level bar and the next arcade goal.
-function standing() {
+function standing(id) {
   const st = store.getState();
+  // how the best score now stands in stars, and the score the next one takes
+  const got = starsFor(id, st.arcade.best[id]);
+  const atNext = nextStarAt(id, st.arcade.best[id]);
+  const stars = STARS[id]
+    ? h('p', { class: 'mg-stars small' },
+        h('span', { class: 'mg-star-row', 'aria-hidden': 'true' }, [1, 2, 3].map((n) => h('i', { class: n <= got ? 'on' : '', text: '\u2605' }))),
+        atNext === null ? 'All 3 stars.' : `${got} of 3 stars. Next at ${atNext} ${id === 'stack' ? 'slabs' : 'points'}.`)
+    : null;
   const level = store.levelFor(st.xp);
   const from = store.xpForLevel(level);
   const to = store.xpForLevel(level + 1);
@@ -99,12 +108,14 @@ function standing() {
     { class: 'mg-standing' },
     h('p', { class: 'mg-level small', text: `Level ${level} \u00b7 ${to - st.xp} XP to level ${level + 1}` }),
     h('span', { class: 'mg-xp', 'aria-hidden': 'true' }, bar),
+    stars,
     next ? h('p', { class: 'mg-next small', text: `Next: ${next.name}. ${next.text}${fraction ? ` ${fraction.text}.` : ''}` }) : null,
   );
 }
 
 /** Builds the frame. The game draws into `board`; `show()` puts a message over the stage. */
 export function frame({ title, rules, timeLabel = 'Time' }) {
+  const id = location.hash.replace(/^#\//, ''); // the game this frame is for, as its route names it
   store.takePickXp(); // a pick bonus left over from a round whose card never showed belongs to that round, not to this one
   const score = h('strong', { class: 'mg-score', text: '0' });
   const time = h('strong', { class: 'mg-time', text: '' });
@@ -156,7 +167,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
       h('h3', { text: heading }),
       h('p', { text }),
       ...(pick ? [h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` })] : []),
-      ...(played ? [standing()] : []),
+      ...(played ? [standing(id)] : []),
       h(
         'div',
         { class: 'mg-actions' },

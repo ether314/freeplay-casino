@@ -166,7 +166,7 @@ function load() {
 let state = load();
 let currentGame = null; // which game or mini-game is open, so chip history can say where a bet was placed
 const listeners = new Set();
-const session = { wagered: 0, won: 0, rounds: 0, seconds: 0, lastRealityAt: 0, fast: 0, auto: 0 };
+const session = { wagered: 0, won: 0, rounds: 0, seconds: 0, lastRealityAt: 0, fast: 0, auto: 0, minis: 0 };
 // The XP at the start of this visit, so the lobby can say what this visit has added. A reload starts it again.
 let sessionStartXp = state.xp;
 let unsavedSeconds = 0;
@@ -476,6 +476,7 @@ export function recordArcade(gameId, score, xp) {
   const newBest = score > prev;
   state.arcade.best[gameId] = Math.max(prev, score);
   state.arcade.plays += 1;
+  session.minis += 1;
   state.arcade.counts = { ...(state.arcade.counts || {}), [gameId]: ((state.arcade.counts || {})[gameId] || 0) + 1 };
   state.arcade.recent = { ...(state.arcade.recent || {}), [gameId]: [...((state.arcade.recent || {})[gameId] || []), score].slice(-5) };
   pendingPickXp = pickBonus;

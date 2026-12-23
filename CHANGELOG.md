@@ -1,3 +1,9 @@
+## Features lane: stars on every mini-game result (2026-12-23)
+
+- A mini-game's result card shows how many of three stars your best score has, and the score the next one takes.
+- The lobby card's "This visit" line now counts the mini-games you played.
+- On very narrow phones a long result card no longer cuts off its Lobby button.
+
 ## Features lane: Gem Dig hints and a balance line (2026-12-23)
 
 - Gem Dig: every empty cell you dig now shows how many gems touch it, so you can work out where they are.

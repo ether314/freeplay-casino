@@ -1675,6 +1675,31 @@ const scenarios = {
     t.check('with no history there is no line', (await fresh.locator('.pg-balance').count()) === 0);
   },
 
+  async nextstar(t) {
+    // A result card says how many stars the best score has and what the next one takes.
+    const page = await t.page({ seed: { arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } } } });
+    await open(page, t.base, '#/memory');
+    t.check('the start card has no star line', (await page.locator('.mg-stars').count()) === 0);
+    await start(page);
+    await page.waitForTimeout(200);
+    await solvePairs(page, false);
+    const line = ((await page.locator('.mg-stars').textContent().catch(() => '')) || '').trim();
+    t.check('a perfect run earns all three stars', /All 3 stars\./.test(line) && (await page.locator('.mg-star-row i.on').count()) === 3, line);
+    const low = await t.page({ seed: { arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } } } });
+    await open(low, t.base, '#/memory');
+    await start(low);
+    await low.waitForTimeout(200);
+    // one wrong pair first, so the run scores 116 and the old best's two stars stay two
+    const faces = await low.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
+    const other = faces.findIndex((f) => f !== faces[0]);
+    await low.locator('.gp-card').nth(0).click();
+    await low.locator('.gp-card').nth(other).click();
+    await low.waitForTimeout(1000);
+    await solvePairs(low, false);
+    const two = ((await low.locator('.mg-stars').textContent().catch(() => '')) || '').trim();
+    t.check('short of the top it names the next star', /2 of 3 stars\. Next at 120 points\./.test(two) && (await low.locator('.mg-star-row i.on').count()) === 2, two);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
@@ -2500,6 +2525,7 @@ const scenarios = {
     await page.waitForTimeout(150);
     // 20 XP from the play, plus the 15 first-play bonus, since this is the first play of that game.
     t.check('XP earned during the visit shows on the card (20 plus the first-play 15)', /This visit: \+35 XP/.test((await recap()) || ''), await recap());
+    t.check('and the mini-game played is counted', /, 1 mini-game$/.test((await recap()) || ''), await recap());
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
     t.check('a reload starts the recap from zero again', /This visit: \+0 XP/.test((await recap()) || ''), await recap());
@@ -3256,6 +3282,7 @@ const scenarios = {
             const stage = document.querySelector('.mg-stage');
             const fr = f.frame({ title: 'Probe', rules: 'r' });
             stage.append(fr.el);
+            fr.hide(); // as after a round: the card then carries the level, star and next-goal lines
             fr.show(heading, text, [
               { label: 'Play again', primary: true, onClick() {} },
               { label: 'Lobby', onClick() {} },
@@ -3278,6 +3305,40 @@ const scenarios = {
         t.check(`a "${heading}" result fits the stage at ${width} px`, problems.length === 0, problems.join('; '));
       }
       await page.close();
+    }
+  },
+
+  async resulttall(t) {
+    // After a round the card also holds the level bar, the stars and the next goal: on every mini-game's own stage its
+    // buttons must still be inside the card at 320, 390 and 1280 px.
+    for (const [width, height] of [[320, 568], [390, 844], [1280, 800]]) {
+      const page = await t.page({ seed: { arcade: { best: { whack: 40, stack: 12, memory: 100, reaction: 250, catch: 60, echo: 60, strike: 110, lockpick: 55, dig: 60 }, plays: 9, counts: {} } } });
+      await page.setViewportSize({ width, height });
+      const bad = [];
+      for (const id of ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig']) {
+        await open(page, t.base, '#/' + id);
+        const problem = await page.evaluate(async () => {
+          const f = await import('/js/minigames/frame.js');
+          // a second frame laid over the game's own stage, so the card has the room that game gives it
+          const stage = document.querySelector('.mg-stage');
+          const fr = f.frame({ title: 'Probe', rules: 'r' });
+          fr.stage.style.cssText = 'position:absolute;inset:0;margin:0';
+          stage.append(fr.stage);
+          fr.hide();
+          fr.show('Out of guesses', 'The code was 9 4 7. You ran out of guesses after ten tries, so the round scores nothing.', [{ label: 'Play again', primary: true, onClick() {} }, { label: 'Lobby', onClick() {} }]);
+          const ov = fr.stage.querySelector('.mg-overlay');
+          const box = ov.getBoundingClientRect();
+          const out = [...ov.querySelectorAll('h3, p, button')].filter((e) => e.getClientRects().length).filter((e) => { const r = e.getBoundingClientRect(); return r.top < box.top - 0.5 || r.bottom > box.bottom + 0.5; });
+          const scrolls = ov.scrollHeight > ov.clientHeight + 1 && !/auto|scroll/.test(getComputedStyle(ov).overflowY);
+          const found = out.length || scrolls ? `${out.map((e) => e.textContent.slice(0, 14)).join(' / ')} (card ${Math.round(box.height)} px, content ${ov.scrollHeight})` : '';
+          fr.dispose();
+          fr.stage.remove();
+          return found;
+        });
+        if (problem) bad.push(`${id}: ${problem}`);
+      }
+      t.check(`at ${width}x${height} every mini-game's result card holds its lines and buttons`, bad.length === 0, bad.join('; '));
+      await page.context().close();
     }
   },
 
