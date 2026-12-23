@@ -1,3 +1,9 @@
+## Features lane: what you have found, and where the week stands (2026-12-23)
+
+- Gem Pairs lines up the pairs you have found under the grid.
+- The lobby's strip shows how many of the week's challenges are done.
+- "Next:" names the achievement you are closest to, once one is more than half done.
+
 ## Features lane: your quickest tap and today's bests (2026-12-23)
 
 - Quick Draw's start card shows the quickest single tap you have ever made.

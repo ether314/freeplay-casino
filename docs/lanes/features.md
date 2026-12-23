@@ -77,9 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Pairs shows the found pairs in a row under the grid.** Check: two matches show two symbols.
-- [ ] **The lobby strip says how many weekly challenges are done.** Check: a seeded week reads "1 of 3".
-- [ ] **The achievement the lobby names is the one closest to done.** Check: seeded progress picks it.
+- [ ] **Gem Catch's result names the crowns caught that round.** Check: a round with a crown says so.
+- [ ] **Stack Tower's result names the longest run of perfect drops.** Check: two perfects in a row read "2 in a row".
+- [ ] **Gem Echo: "Show me again" on the result card** replays the sequence that was missed. Check: the pads light in order.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -94,13 +94,16 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
   are on screen at 320 px.
 - Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
   `audio.js` (needs a hook from the feel lane).
-- Gem Echo: a replay button on the result card shows the sequence that was missed. Check: the pads light in order.
-
-- Gem Catch's result names how many crowns were caught that round. Check: a round with a crown says so.
-- Stack Tower's result names the longest run of perfect drops. Check: two perfects in a row read "2 in a row".
+- Lockpick's result says how many guesses were left, as Gem Dig does for digs. Check: a first-guess crack says so.
+- Quick Draw names how this round's average compares with the last round's. Check: a seeded recent score is compared.
+- Whack-a-Gem's result says how many golden gems were caught. Check: a caught golden gem is counted.
+- The Arcade card of a game shows the day its best was set. Check: seeded `bestOn` reads on the card.
 
 ## Decisions
 
+- 2026-12-23: the lobby card and Trophies name the achievement closest to done only once one is at least half way;
+  before that, the next in list order. Rejected: always the highest share, which tells a first-time visitor to reach
+  level 5 (a level starts above nothing).
 - The pick's standing (best and next star) is on the Arcade page's pick line, not the lobby card (2026-12-23): the card is
   held to 380 px on a phone. Rejected: putting it behind the card's "More", where no one would see it.
 - High Striker's line marks the best swing of the game in play, not a saved best (2026-12-23): a swing has no saved
@@ -251,6 +254,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Found pairs, where the week stands, the nearest goal (2026-12-23).** Gem Pairs lines the found symbols up under the
+  grid; the lobby strip says "Week 1 of 3" when nothing there waits to be claimed; "Next:" names a goal past half way
+  first. Checks: `features.cjs` foundrow, stripgoals, nearnext.
 
 - **Quickest tap, chest count, new today (2026-12-23).** Quick Draw's start card names your quickest tap ever
   (`stats.quickest`, merged as the smaller of two); a chest toast says which of the week it was; the Progress table marks

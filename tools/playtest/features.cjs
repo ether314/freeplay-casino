@@ -2028,6 +2028,48 @@ const scenarios = {
     t.check('only today\'s best is marked', JSON.stringify(marked) === '["#/whack"]', JSON.stringify(marked));
   },
 
+  async foundrow(t) {
+    // Each pair found adds its symbol to the row under the grid; a new deal empties it.
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await start(page);
+    const faces = await page.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
+    const pairs = [...new Set(faces)].slice(0, 2).map((src) => faces.flatMap((f, i) => (f === src ? [i] : [])));
+    for (const [a, b] of pairs) {
+      await page.locator('.gp-card').nth(a).click();
+      await page.locator('.gp-card').nth(b).click();
+      await page.waitForTimeout(600);
+    }
+    const row = await page.locator('.gp-found img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
+    const want = pairs.map(([a]) => faces[a]);
+    t.check('two matches show their two symbols in order', JSON.stringify(row) === JSON.stringify(want) && (await page.locator('.gp-found').getAttribute('aria-label')) === 'Pairs found: 2 of 8', JSON.stringify({ row, want }));
+  },
+
+  async stripgoals(t) {
+    // With nothing to claim, the lobby strip says how many of the week's challenges are done; with nothing done, nothing.
+    const W = await weekly();
+    const list = W.challengesFor(W.weekStart());
+    const first = list[0];
+    const week = { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, chests: 0, games: [], claimed: [first.id] };
+    if (first.key === 'games') week.games = ['whack', 'stack', 'catch', 'memory', 'dig'];
+    else week[first.key] = first.goal;
+    const page = await t.page({ seed: { week } });
+    await open(page, t.base, '#/');
+    const goals = page.locator('.pg-strip-goals');
+    t.check('the strip reads 1 of 3', (await goals.isVisible()) && (await goals.textContent()) === 'Week 1 of 3' && (await goals.getAttribute('aria-label')) === '1 of 3 weekly challenges done this week', await goals.textContent());
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/');
+    t.check('a week with nothing done says nothing', !(await fresh.locator('.pg-strip-goals').isVisible()));
+  },
+
+  async nearnext(t) {
+    // The lobby card names the locked achievement closest to done once one is at least half way.
+    const page = await t.page({ seed: { achievements: { 'first-round': 1, 'first-win': 2 }, stats: { rounds: 90 } } });
+    await open(page, t.base, '#/');
+    const line = ((await page.locator('.pg-next').textContent()) || '').replace(/\u00a0/g, ' ');
+    t.check('the card names the goal 90 of 100 done', /^Next: .+90 of 100/.test(line), line);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
