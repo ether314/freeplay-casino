@@ -1,3 +1,7 @@
+## Games lane: dialogs keep the keys (2026-12-23)
+
+- Shut the Box (and its Boost) and Pack Rip no longer move the keyboard to the table while the reality check or another dialog is open. Before, Enter could play on behind it.
+
 ## Games lane: Keno pays again (2026-12-23)
 
 - Keno and Keno Boost had paid nothing on matching numbers since the leave-a-game fix earlier today: the matches were counted before the draw. They are counted from the draw now.
