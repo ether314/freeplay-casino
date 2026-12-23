@@ -2058,11 +2058,16 @@ const scenarios = {
   },
 
   async nextfraction(t) {
-    // The lobby card's Next line gives the fraction for a count-based achievement: a new player's next is First round, 0 of 1 round.
+    // The lobby card's Next line gives the fraction for a count of several steps, and none for a single step: a new
+    // player's next is First round, which says itself; with the two first ones unlocked, Big hit shows money so far.
     const page = await t.page();
     await open(page, t.base, '#/');
     const text = ((await page.locator('.pg-next').textContent()) || '').trim();
-    t.check('the Next line gives the fraction: "First round ... 0 of 1 round."', text.includes('Next: First round.') && text.includes('0 of 1 round.'), text);
+    t.check('a one-step goal has no fraction: "Next: First round. Play your first round."', text === 'Next: First round. Play your first round.', text);
+    const later = await t.page({ seed: { achievements: { 'first-round': 1, 'first-win': 2 }, stats: { rounds: 3, won: 900, biggestWin: 900 } } });
+    await open(later, t.base, '#/');
+    const big = ((await later.locator('.pg-next').textContent()) || '').trim();
+    t.check('a count of several steps shows its fraction', big === 'Next: Big hit. Win ₿50.00 or more in one round. ₿9.00 of ₿50.00.', big);
   },
 
   async digtable(t) {
