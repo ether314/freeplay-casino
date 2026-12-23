@@ -170,6 +170,7 @@ export function mountBeads(root, ctx, { pays: calmPays, wild: wildPays, title, p
   const hintText = () => `Twelve two-color beads on a necklace; its period and mirror symmetry pay. ${risk === 'wild' ? 'Wild: a plain necklace (no repeat, no mirror) pays nothing, all one color pays ' + fmtX(tables()[7]) + '.' : 'Calm: a plain necklace pays ' + fmtX(tables()[0]) + ', all one color pays ' + fmtX(tables()[7]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
+  clearBeads(); // the empty necklace is there before the first deal, as the board's label says
   root.append(
     h('section', { class: 'game beadstring' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: `${pct}% return` }), h('button', { class: 'link', text: 'Paytable', onclick: showPaytable })),
