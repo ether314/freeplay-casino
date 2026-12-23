@@ -507,3 +507,6 @@
 @media (max-height: 340px) { .pr-rackcol { gap: 2px; } .pr-setchip { min-height: 0; padding: 1px 0; } .pr-chipimg { width: calc(var(--sw) - 18px); } }
 /* UI-1683 item 1 (attempt 2): a landscape phone 340 px tall or less: the set rack becomes one row across the top of the stage, so each set chip keeps its 44 px height. */
 @media (max-height: 340px) { .pr-rack { top: 0; bottom: auto; left: 50%; transform: translateX(-50%); width: min(100%, 540px); } .pr-rack .pr-rackcol { flex-direction: row; gap: 4px; } .pr-setchip { min-height: 44px; width: 44px; padding: 2px 0; } .pr-chipimg { display: none; } .pr-swipe { top: 60px; left: 8px; transform: none; } }
+
+/* A short, narrow window (533 by 768 and the like): a smaller pack and card so the action button stays on screen. */
+@media (min-width: 481px) and (max-width: 900px) and (min-height: 431px) and (max-height: 800px) { body .game.packrip { --pw: min(44vw, 210px, 20vh); --cw: min(48vw, 232px, 22vh); } }
