@@ -47,3 +47,6 @@
   body .lt-ball { width: 46px; height: 46px; font-size: 18px; } body .lt-draw { min-height: 46px; } body .lt-draw-wrap { gap: 6px; min-height: 58px; }
   .game.lottery .gs-actions .btn { padding-top: 12px; padding-bottom: 12px; } .game.lottery { gap: 8px; }
 }
+
+/* A short, narrow window (533 by 768 and the like): nine numbers to a row, one row fewer, so the action button stays on screen. */
+@media (min-width: 481px) and (max-width: 900px) and (min-height: 431px) and (max-height: 800px) { body .game.lottery .lt-panel { width: min(460px, 100%); margin-inline: auto; } body .game.lottery .lt-grid { grid-template-columns: repeat(9, 1fr); gap: 4px; } }
