@@ -1860,3 +1860,19 @@ export const artFanTan = () => {
   out.push(el('text', { x: 100, y: 62, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: '#3b2606' }, '1 2 3 4'));
   return frame('fantan', ...out);
 };
+
+export const artShutBox = () => {
+  // a wooden box with its nine tiles, three of them flipped down, and two dice on the felt
+  const out = [];
+  out.push(el('rect', { x: 10, y: 34, width: 180, height: 112, rx: 14, fill: '#0f5a3c', stroke: '#8a5a2b', 'stroke-width': 8 }));
+  for (let t = 1; t <= 9; t++) {
+    const x = 20 + (t - 1) * 18, down = t === 3 || t === 6 || t === 7;
+    out.push(el('rect', { x, y: down ? 72 : 48, width: 15, height: down ? 14 : 38, rx: 3, fill: down ? '#7a5222' : '#ffe0a3', stroke: '#5a3c18', 'stroke-width': 1.5 }));
+    if (!down) out.push(el('text', { x: x + 7.5, y: 73, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#4a2a08' }, String(t)));
+  }
+  for (const [x, pips] of [[64, [[8, 8], [16, 16], [24, 24]]], [106, [[8, 8], [24, 8], [16, 16], [8, 24], [24, 24]]]]) {
+    out.push(el('rect', { x, y: 100, width: 32, height: 32, rx: 7, fill: '#fffdf6' }));
+    for (const [px, py] of pips) out.push(el('circle', { cx: x + px, cy: 100 + py, r: 3, fill: '#241a12' }));
+  }
+  return frame('shutbox', ...out);
+};

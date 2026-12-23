@@ -1,3 +1,7 @@
+## Games lane: new game Shut the Box and Shut the Box Boost
+
+- Shut the Box and Shut the Box Boost: roll, then close tiles that add up to the roll; a mark-the-best-move switch shows the solver's choice.
+
 ## Games lane: new game Fan-Tan and Fan-Tan Boost
 
 - Fan-Tan and Fan-Tan Boost: beads under a brass bowl, raked away in fours; five kinds of bet, with a board that shows which numbers win, push or lose.
