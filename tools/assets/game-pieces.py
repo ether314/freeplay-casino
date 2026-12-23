@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1108,6 +1108,19 @@ def p_tug_flag():
     G.cyl(0.085, 3.0, G.gold(0.18), (0, 0, 1.6), verts=24)
     G.sphere(0.17, G.gold(0.16), (0, 0, 3.15))
     G.prism([(0.05, 3.0), (1.4, 2.55), (0.05, 1.95)], 0.1, G.mat("#d51f38", 0.4, coat=0.4, emit=0.08), (0, 0.05, 0), (90, 0, 0), round_=0.03)
+
+
+# ---------------- Compass Pick: a faceted pointer, tip up, its two halves lit and shaded like a real needle
+def p_compass_needle():
+    front("compass-needle", 1.2, 2.4, True)
+    bpy.context.scene.view_settings.exposure = 0.25
+    tip, left, right, ridge = (0, 0, 4.75), (-0.55, 0, 0.1), (0.55, 0, 0.1), (0, -0.4, 0.75)
+    for tri, color in (((tip, left, ridge), "#ff4a5c"), ((tip, ridge, right), "#b0142a"), ((left, right, ridge), "#8a0f21")):
+        me = bpy.data.meshes.new("facet")
+        me.from_pydata(tri, [], [(0, 1, 2)])
+        ob = bpy.data.objects.new("facet", me)
+        me.materials.append(G.mat(color, 0.22, coat=0.6, metal=0.45, emit=0.06))
+        bpy.context.scene.collection.objects.link(ob)
 
 
 def main():

@@ -57,6 +57,8 @@ const STAGES = [
   ['.sg-cell', 'css/switchskin.css'], // Switch Grid: rendered lamp buttons, lit and dark (css/switchskin.css)
   ['.pickthree .ck-num, .pickthreeboost .ck-num', 'css/ballskin.css'], // Pick Three of Ten: rendered lottery balls (css/ballskin.css)
   ['.tgw-track', 'css/tugskin.css'], // Tug of War: a rendered rope and flag (css/tugskin.css)
+  ['.rg-ring', 'css/dialskin.css'], // Ring Echo and Compass Pick: the Money Wheel's rendered brass rim (css/dialskin.css)
+  ['.cp2-compass', 'css/dialskin.css'],
   ['.bb-board', 'css/beamskin.css'], // Balance Beam: brass beam, column and dishes (css/beamskin.css)
   ['.bkt-peg', 'css/pegskin.css'], // Bucket Pick: Plinko's studs (css/pegskin.css)
   ['.wsc-board', 'css/scaleskin.css'], // Weighing Scale: a brass beam, post and hanging pans (css/scaleskin.css)

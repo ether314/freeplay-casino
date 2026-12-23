@@ -4,6 +4,10 @@
 - The round that earns a game's third star says "Third star!" and throws a few coins.
 - The Arcade page's "Today's pick" line shows your best in that game and the next star.
 
+## Art lane: brass rims on Ring Echo and Compass Pick (2026-12-23)
+
+- Ring Echo's wheel and Compass Pick's dial sit in the Money Wheel's rendered brass rim with its lamps and hub, and the compass has a rendered red needle.
+
 ## Features lane: marks of your best (2026-12-23)
 
 - High Striker leaves a line on the gauge where your best swing of the game stopped.
