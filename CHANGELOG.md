@@ -1,3 +1,8 @@
+## Features lane: what you saved, what you beat (2026-12-23)
+
+- Exporting progress now says what went into the file.
+- Beating a mini-game best that had stood for a while says since when.
+
 ## Features lane: a line to beat (2026-12-23)
 
 - Stack Tower marks the height of your best tower.

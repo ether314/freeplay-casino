@@ -89,13 +89,12 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- **The result card of a best says what it beat** ("was 90, set Feb 20"). Check: seeded best, one finished round.
-- **A first visit to the Arcade says which game to try** (today's pick, with its bonus) rather than a row of "Not played".
-  Check: an empty save names the pick.
 - **The Progress page's "Your games" list can be sorted** by rounds or biggest win, like the Arcade table. Check: order
   changes and focus stays.
-- **An export says what it holds** in its toast ("120 XP, 8 achievements, 9 bests"). Check: the toast after a seeded export.
-- **The level-up toast names the new title when the level earns one.** Check: seeded XP just under a titled level.
+- **The weekly card says which mini-games are still unplayed** this week, beside those played. Check: seeded week.
+- **A quiet player can see recent unlocks**: the Progress page marks achievements earned today. Check: seeded unlock times.
+- **The daily challenge line says how far along it is** ("2 of 5 rounds"). Check: seeded partial progress.
+- **Gem Dig's opening card says how many times all three were found** next to the best. Check: seeded record.
 
 ## Decisions
 
@@ -267,6 +266,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **What you saved, what you beat (2026-12-23).** The export toast counts its XP, achievements and bests; a round that
+  beats an older best says since when it stood (left off the smallest cards). Dropped as already there: the level-up title
+  and the Arcade pick. Checks: `features.cjs` exportsaid, beatline.
 
 - **Something to climb to, something to come back for (2026-12-23).** Stack Tower draws a dashed "Best N" line at the top
   of your best tower; with the chest and bonus both taken the lobby strip says they return at midnight (rejected: leaving

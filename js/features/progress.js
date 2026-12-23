@@ -864,14 +864,17 @@ export function mount(root, ctx) {
   }
 
   function exportProgressFile() {
-    const blob = new Blob([JSON.stringify(store.exportProgress(), null, 2)], { type: 'application/json' });
+    const saved = store.exportProgress();
+    const blob = new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = h('a', { href: url, download: `freeplay-progress-${store.today()}.json` });
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('Progress saved to a file');
+    // what the file holds, so a player knows it is the save they meant to keep
+    const count = (n, one) => `${n.toLocaleString('en-US')} ${n === 1 ? one : one + 's'}`;
+    toast(`Progress saved to a file: ${saved.xp.toLocaleString('en-US')} XP, ${count(Object.keys(saved.achievements).length, 'achievement')}, ${count(Object.keys(saved.arcade.best).length, 'mini-game best')}`);
   }
 
   async function importProgressFile(e) {
