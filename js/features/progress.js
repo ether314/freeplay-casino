@@ -205,7 +205,7 @@ function weeklySection() {
  *  missing days changes nothing. */
 export function bonusSaid(xp) {
   const n = store.getState().stats.bonuses || 0;
-  return `+${xp} XP daily bonus${n > 1 ? `\u00a0· ${n.toLocaleString('en-US')} claimed in all` : ''}`;
+  return `+${xp} XP daily bonus${n > 1 ? `\u00a0· ${n.toLocaleString('en-US')} claimed on record` : ''}`;
 }
 
 /** What a chest just opened says: its XP, and from the second of a week which chest it was. */
@@ -457,7 +457,7 @@ export function rewardStrip() {
     const set = challengesFor(st.week.start || weekStart());
     const done = set.filter((c) => store.weeklyProgress(c).done).length;
     goals.hidden = !!ready || !done;
-    goals.textContent = `Week ${done} of ${set.length}`;
+    goals.textContent = `Weekly ${done} of ${set.length}`;
     goals.setAttribute('aria-label', `${done} of ${set.length} weekly challenges done this week`);
     weeklyCount.textContent = `${ready} ready`;
     weekly.setAttribute('aria-label', `Weekly ${ready} ready: claim on the Progress page`);
@@ -516,7 +516,8 @@ export function mount(root, ctx) {
           h('span', { class: 'pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('span', { class: 'pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('span', { class: 'pg-chest-xp', text: chestsOpened || st.stats.chestXp ? chestXpText(st.stats.chestXp || 0, chestsOpened) : '' }),
-          st.stats.chestBest ? h('span', { class: 'pg-chest-best', text: `The biggest held ${st.stats.chestBest} XP.` }) : null,
+          // kept from 2026-12-23: left out while the average of all chests is above it, as an older one was bigger
+          st.stats.chestBest && st.stats.chestBest * Math.max(1, chestsOpened) >= (st.stats.chestXp || 0) ? h('span', { class: 'pg-chest-best', text: `Biggest on record: ${st.stats.chestBest} XP.` }) : null,
         ),
       ),
       h(
@@ -790,7 +791,7 @@ export function mount(root, ctx) {
               return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', {}, best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}`,
                 // drawn by the stylesheet, so the cell's text stays the best alone
                 best == null ? null : h('span', { class: `pg-stars pg-stars-${starsFor(id, best)}`, role: 'img', 'aria-label': `${starsFor(id, best)} of 3 stars` }),
-                st.arcade.bestOn?.[id] === store.today() ? h('span', { class: 'pg-today', role: 'img', 'aria-label': 'New best today' }) : null), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
+                st.arcade.bestOn?.[id] === store.today() ? h('span', { class: 'pg-new-today', role: 'img', 'aria-label': 'New best today' }) : null), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
             }),
           ),
         ),

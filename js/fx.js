@@ -399,6 +399,7 @@ new MutationObserver((records) => {
   }
   for (const r of records) {
     if (r.type !== 'attributes' || !r.target.classList?.contains('mg-overlay')) continue;
+    if (r.target.dataset.peek !== undefined) continue; // frame.peek(): the card only steps aside
     if (r.target.hidden) {
       mgRunning = true; // the start overlay went away: a round is running
       mgLast = parseInt(sc.textContent, 10) || 0;

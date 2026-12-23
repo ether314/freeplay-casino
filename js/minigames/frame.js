@@ -216,9 +216,11 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   // focus where it had been. Returns the call that brings it back.
   const peek = () => {
     const held = overlay.contains(document.activeElement) ? document.activeElement : null;
+    overlay.dataset.peek = ''; // js/fx.js leaves a card that only steps aside alone: no round starts or ends
     overlay.hidden = true;
     return () => {
       overlay.hidden = false;
+      queueMicrotask(() => delete overlay.dataset.peek); // after the watcher has seen the card come back
       held?.focus({ preventScroll: true });
     };
   };
