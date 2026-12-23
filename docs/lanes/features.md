@@ -77,9 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Lockpick's result says how many guesses were left.** Check: a first-guess crack says so.
-- [ ] **Quick Draw says how this round's average compares with the last one.** Check: a seeded recent score is compared.
-- [ ] **Whack-a-Gem's result counts the golden gems caught.** Check: a caught golden gem is named.
+- [ ] **A result names the stars still to go across all nine games.** Check: seeded bests total correctly.
+- [ ] **High Striker's card names the hardest swing ever beside this one.** Check: a seeded best reads on the card.
+- [ ] **The Arcade card shows the day each best was set.** Check: seeded `bestOn` reads on the card.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -94,12 +94,10 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
   are on screen at 320 px.
 - Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
   `audio.js` (needs a hook from the feel lane).
-- The Arcade card of a game shows the day its best was set. Check: seeded `bestOn` reads on the card.
-
-- A game's result names the stars still to go across all nine games. Check: seeded bests total correctly.
-- Gem Dig's card says how many gems have been dug up over all rounds, at each hundred. Check: a seeded count of 99 says
-  it on the next gem.
-- High Striker's card names the hardest swing ever beside this one. Check: a seeded best reads on the card.
+- Stack Tower's start card names the tallest tower ever. Check: a seeded best reads "12 slabs".
+- Gem Pairs: a perfect game (eight attempts) gets its own heading. Check: eight matching picks read it.
+- The Progress page's chest row shows the biggest chest ever opened. Check: a seeded value reads.
+- The daily pick's Arcade line says when tomorrow's pick changes. Check: the line names the next midnight.
 
 ## Decisions
 
@@ -256,6 +254,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Spare guesses, the change since last time, golden gems (2026-12-23).** Lockpick's card says how many guesses were
+  left, Quick Draw's how its points compare with the last round, Whack-a-Gem's how many golden gems were among the score.
+  Checks: `features.cjs` lockspare, lastround, whackgold.
 
 - **Round recaps (2026-12-23).** Gem Catch counts the crowns, Stack Tower names the longest perfect run, and a broken
   Gem Echo round can play its sequence again ("Show again": `frame.peek()` puts the card aside and brings it back). The

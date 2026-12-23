@@ -2,6 +2,12 @@
 
 - A modeled rocket rides Crash's climb, flame and all, and goes up in a fireball when it crashes.
 
+## Features lane: how the round went (2026-12-23)
+
+- Lockpick says how many guesses you had to spare.
+- Quick Draw says how many points more or fewer you made than last time.
+- Whack-a-Gem says how many golden gems you caught.
+
 ## Art lane: a puck on the Craps table (2026-12-23)
 
 - Craps has a modeled puck beside the dice: OFF on the come-out, turned to ON while a point is running.
