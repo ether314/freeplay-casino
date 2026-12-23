@@ -2582,6 +2582,32 @@ const scenarios = {
     t.check('the sorted column shows an arrow and is named without it', /^Best [▲▼]$/.test(shown) && (await page.getByRole('button', { name: 'Best', exact: true }).count()) === 1, shown);
   },
 
+  async lockmarks(t) {
+    // A past guess shows each digit with a mark, a key says what the marks mean, and the hints are said. The code is 2 5 8.
+    const page = await t.page();
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, t.base, '#/lockpick');
+    await page.evaluate(() => { const code = [0.25, 0.55, 0.85]; let i = 0; Math.random = () => code[i++ % 3]; });
+    await start(page);
+    t.check('no key before a guess', !(await page.locator('.lp-key').isVisible()));
+    await page.locator('.lp-try').click();
+    await page.locator('.lp-try').click();
+    const rows = await page.locator('.lp-history li .lp-marks').evaluateAll((els) => els.map((e) => [...e.children].map((c) => c.textContent.replace(/\s/g, ''))));
+    t.check('each guess shows three digits with their marks', JSON.stringify(rows) === JSON.stringify([['5▼', '5✓', '5▲'], ['5▼', '5✓', '5▲']]), JSON.stringify(rows));
+    const key = await page.locator('.lp-key').textContent();
+    const keyRows = await page.locator('.lp-key > span').evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size);
+    t.check('the key is one line at 320 px', keyRows === 1, String(keyRows));
+    t.check('a key names the marks', (await page.locator('.lp-key').isVisible()) && /▲ higher.*▼ lower.*✓ right/.test(key), key);
+    const voice = await page.locator('.mg-voice').textContent();
+    t.check('the hints are said', voice === '5 5 5: first lower, second right, third higher.', voice);
+    const fits = await page.evaluate(() => {
+      const list = document.querySelector('.lp-history').getBoundingClientRect();
+      return document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.lp-mark')].every((m) => { const r = m.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.height < 36 && list.width > 0; });
+    });
+    t.check('the tiles fit at 320 px, one line each', fits);
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/lockmarks.png`, fullPage: true });
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

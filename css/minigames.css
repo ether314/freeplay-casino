@@ -1306,6 +1306,36 @@ body:has(.mg.calm) #main.fx-lose,
 .lp-history li {
   margin: 4px 0;
 }
+/* a past guess: three tiles, each a digit and a mark whose shape as well as colour says which way to go */
+.lp-marks {
+  display: inline-flex;
+  gap: 6px;
+  vertical-align: middle;
+}
+.lp-mark {
+  display: inline-block;
+  min-width: 3.4em;
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1.5px solid currentColor;
+  background: #1a0c33;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+.lp-mark.higher { color: #ffd98a; }
+.lp-mark.lower { color: #a8d8ff; }
+.lp-mark.right { color: #7cf2b0; }
+.lp-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+}
+.lp-key[hidden] { display: none; }
+.lp-key .lp-mark { min-width: 0; }
 /* Three dials on one row at every width; the Try button takes the row under them. */
 html body .mg .lp-row {
   display: grid;
@@ -1320,6 +1350,7 @@ html body .mg .lp-row .lp-digit {
   width: 100%;
   padding-inline: 30%;
 }
+.mg-stage:has(> .mg-overlay:not([hidden])) .lp-key,
 .mg-stage:has(> .mg-overlay:not([hidden])) .lp-history {
   visibility: hidden;
 }

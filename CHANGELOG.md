@@ -2,6 +2,11 @@
 
 - Gem Catch, Whack-a-Gem, Gem Dig and Gem Pairs show a new rendered, faceted diamond in place of the flat drawing; Whack-a-Gem's golden gem is its own gold render instead of a tinted diamond. Gem Pairs' other seven symbols are the rendered ones too.
 
+## Features lane: Lockpick guesses at a glance (2026-12-23)
+
+- Each past guess in Lockpick shows three tiles with ▲ (higher), ▼ (lower) or ✓ (right), with a key above.
+- With a screen reader, the hints are now read after each guess.
+
 ## Art lane: brass pins at Pachinko (2026-12-23)
 
 - Pachinko's pins are domed brass nail heads with a glint.
