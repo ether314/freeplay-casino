@@ -2,6 +2,10 @@
 
 - In Yacht, pressing 1 to 5 while a dialog is open no longer holds a die behind it.
 
+## Art lane: Gem Echo's stones are properly cut (2026-12-23)
+
+- The four pads were nearly flat squares of color. Each is now a step-cut gem with visible facets, held by gold claws, and it flashes brighter when lit.
+
 ## Features lane: a warning when nothing is being saved (2026-12-23)
 
 - If your browser blocks or refuses saving, the lobby and the Progress page now say your progress will not be kept.
