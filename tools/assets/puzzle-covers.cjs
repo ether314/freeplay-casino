@@ -19,6 +19,12 @@ const BOARD_OF = { compasspick: '.cover-wrap', vaultkey: '.cover-wrap', scratch:
 const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
 // games whose picture takes some play first. Vault Key: cards are tried until one holds the key (the doors light up), then both rows are wrapped into one box
 const PREP = {
+  tightrope: async (page) => { // a round that stays on, so the ball shows on the rope
+    for (let i = 0; i < 10 && await page.locator('.trp-cell.fell').count(); i++) {
+      await page.locator('.game button.btn-primary.big').first().click({ timeout: 4000 });
+      await page.waitForTimeout(4600);
+    }
+  },
   compasspick: async (page) => { // the brass rim sits outside the dial, so it is photographed in a box with room for it
     await page.evaluate(() => {
       const dial = document.querySelector('.cp2-compass'), wrap = document.createElement('div');

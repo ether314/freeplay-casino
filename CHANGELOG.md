@@ -1,3 +1,7 @@
+## Art lane: a real rope in Tightrope (2026-12-23)
+
+- Tightrope's walker is a gold ball on a hemp rope.
+
 ## Art lane: real cars in Parking Lot (2026-12-23)
 
 - Parking Lot parks rendered cars, seen from above in their own colors, on a dark asphalt street.
