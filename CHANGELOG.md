@@ -4,6 +4,18 @@
 - The table challenge says what counts: every round you bet on, but not mini-games or free games.
 - Gem Dig tells you how many digs you had to spare when you find all three gems.
 
+## Art lane: struck coins (2026-12-23)
+
+- The coin games' coins are re-rendered: a gold H and a silver T with a reeded edge, a raised rim, beads and a grained field. Their lobby cards show the same coins.
+
+## All lanes: no new games (2026-12-23)
+
+- Owner decision: the floor is complete. No lane adds a game or mini-game, and the ship check refuses a new lobby entry.
+
+## Games lane: new game Yacht and Yacht Boost
+
+- Yacht and Yacht Boost: five dice, three rolls, hold what you like; a mark-the-best-holds switch shows the solver's choice.
+
 ## Features lane: what is nearest, and last week (2026-12-23)
 
 - The Arcade page has a "Closest to a star first" button.

@@ -1,0 +1,48 @@
+/* Yacht: five ivory dice on a sea-blue table, each a button to hold it; the pays below. */
+.yht-stage { width: min(620px, 100%); margin: 0 auto; padding: 12px 8px 8px; box-sizing: border-box; border-radius: 18px; border: 5px solid #8a5a2b; background: radial-gradient(ellipse at 50% 35%, #15567a, #0b3553 60%, #051d30); box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.25); }
+.yht-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; justify-items: center; }
+.yht-die { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; max-width: 76px; padding: 4px 0; border: 2px solid transparent; border-radius: 14px; background: none; cursor: pointer; }
+.yht-die:disabled { cursor: default; }
+.yht-face { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: min(100% - 6px, 62px); aspect-ratio: 1; padding: 7px; box-sizing: border-box; border-radius: 12px; background: linear-gradient(145deg, #ffffff, #e9e2d0); box-shadow: 0 5px 0 #b8ad92, 0 8px 10px rgba(0, 0, 0, 0.5); transition: transform 0.15s; }
+.yht-face i { width: 68%; aspect-ratio: 1; margin: auto; border-radius: 50%; }
+.yht-face i.on { background: #241a12; }
+.yht-tag { font-size: 12px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
+.yht-die:disabled .yht-tag { visibility: hidden; }
+.yht-die.held { border-color: #ffd447; background: rgba(255, 212, 71, 0.18); }
+.yht-die.held .yht-face { transform: translateY(-3px); }
+.yht-die.held .yht-tag { visibility: visible; color: #ffd447; }
+.yht-die.best .yht-tag::after { content: ' ★'; color: #7dffb0; }
+.yht-die.best:not(.held) { border-color: #3fce77; border-style: dashed; }
+.yht-die.rolling .yht-face { animation: yhtTumble 0.45s linear; }
+@keyframes yhtTumble { 25% { transform: rotate(90deg) translateY(-5px); } 50% { transform: rotate(180deg) translateY(2px); } 75% { transform: rotate(270deg) translateY(-3px); } 100% { transform: rotate(360deg); } }
+.yht-state { text-align: center; color: #ffe08a; font-weight: 800; font-size: 14px; padding-top: 4px; }
+.yht-pays { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; width: min(620px, 100%); margin: 6px auto 0; }
+.yht-pay { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; min-height: 44px; padding: 3px 2px; text-align: center; border-radius: 12px; border: 2px solid #eadfc8; background: #fffaf0; color: #241a4a; font-size: 12px; font-weight: 700; }
+.yht-pay b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.yht-pay.hit { background: linear-gradient(180deg, #ffe89a, #ffc62e); border-color: #c8901a; }
+.yht-hint { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: #241a4a; font-weight: 700; font-size: 14px; cursor: pointer; }
+.yht-hint input { width: 20px; height: 20px; accent-color: #6a3fc8; }
+@media (max-height: 700px) and (max-width: 560px) {
+  .yht-face { width: min(100% - 8px, 48px); padding: 5px; }
+  .yht-stage { padding: 8px 6px 4px; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  body .game.yacht { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; row-gap: 4px; align-items: start; }
+  body .game.yacht > .game-head { grid-column: 1 / -1; }
+  body .game.yacht > .yht-stage { grid-column: 1; grid-row: 2 / span 2; margin: 0; padding: 6px 4px 4px; }
+  body .game.yacht .yht-face { width: min(100% - 8px, 42px); padding: 4px; }
+  body .game.yacht > .yht-pays { grid-column: 1; grid-row: 4; margin: 0; }
+  body .game.yacht > .dice-message { grid-column: 2; grid-row: 2; margin: 0; }
+  body .game.yacht > .yht-hint { grid-column: 2; grid-row: 3; }
+  body .game.yacht > .bj-panel { grid-column: 2; grid-row: 4; margin-top: 0; }
+  body .game.yacht .bj-panel .chips { margin: 0; }
+  body .game.yacht .bj-panel .bet-line { flex-wrap: nowrap; justify-content: center; gap: 6px; margin: 4px 0 0; }
+  body .game.yacht .bj-panel .bet-line .label { display: none; }
+  body .game.yacht .bj-panel .bet-line .bet-amount { font-size: 17px; min-width: 0; }
+  body .game.yacht .bj-panel .bet-line .yht-go { min-width: 0; min-height: 44px; margin: 0; padding: 6px 10px; font-size: 16px; }
+  body .game.yacht > .hint { grid-column: 1 / -1; }
+  body .game.yacht .bj-panel .bet-line .yht-go { white-space: nowrap; }
+  /* the bet cannot change mid-turn, so its buttons make room for the longer label */
+  body .game.yacht.playing .dice-bet-tools { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .yht-face { transition: none; } .yht-die.rolling .yht-face { animation: none; } }

@@ -6,8 +6,10 @@ Since then the lane runs one or two agent sections at a time, and each agent com
 
 ## Goal
 
-Give players reasons to come back. Small skill or arcade mini-games, plus platform features: achievements, a player
+Give players reasons to come back. The existing skill and arcade mini-games, plus platform features: achievements, a player
 level, a daily bonus, chip history and settings. Everything stays play money and local-only.
+
+**No new mini-games or games (owner, 2026-12-23).** Work on the ones that exist; `ship.cjs` refuses a new lobby id.
 
 Owns: `js/store.js`, `js/features/`, `js/minigames/`, `css/minigames.css`.
 Does not touch: `js/games/` (except adding a hook), `css/app.css`, `js/audio.js`.

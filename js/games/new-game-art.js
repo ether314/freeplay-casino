@@ -1876,3 +1876,17 @@ export const artShutBox = () => {
   }
   return frame('shutbox', ...out);
 };
+
+export const artYacht = () => {
+  // five dice alike on a sea-blue table, under a little sail
+  const out = [];
+  out.push(el('path', { d: 'M100 14 L100 66 L62 66 Z', fill: '#fffdf6', stroke: GOLD, 'stroke-width': 2 }));
+  out.push(el('path', { d: 'M104 24 L104 66 L134 66 Z', fill: '#ffd447' }));
+  out.push(el('path', { d: 'M56 70 L144 70 L128 86 L72 86 Z', fill: '#8a5a2b', stroke: GOLD, 'stroke-width': 2 }));
+  for (let i = 0; i < 5; i++) {
+    const x = 12 + i * 36, y = i % 2 ? 108 : 98;
+    out.push(el('rect', { x, y, width: 32, height: 32, rx: 7, fill: '#fffdf6' }));
+    for (const [px, py] of [[8, 8], [24, 8], [16, 16], [8, 24], [24, 24]]) out.push(el('circle', { cx: x + px, cy: y + py, r: 3, fill: '#241a12' }));
+  }
+  return frame('yacht', ...out);
+};

@@ -3,7 +3,7 @@
 These are things I could not check myself, so they are documented here rather than assumed to be good. Each item says what
 was done and what has not been checked. Tick an item only after it has actually been checked.
 
-No item in this file is a gate. Nothing waits on a person: merges, pushes and new games proceed without these checks. Open
+No item in this file is a gate. Nothing waits on a person: merges and pushes proceed without these checks. Open
 items stay unticked as a record of what is unverified, and they are picked up whenever someone checks them.
 
 ## Pacing (the person's decision)

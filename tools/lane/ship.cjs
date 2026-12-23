@@ -92,13 +92,12 @@ function smoke(ids) {
   for (let i = 0; i < 3 && !merged; i++) merged = mergeMain();
   if (!merged) stop(5, 'could not fetch origin after three tries. Run it again; nothing is lost.');
 
-  // 2. Check the merged tree once.
+  // 2. Check the merged tree once. The uniqueness check runs on every ship: it also refuses a new game (owner, 2026-12-23).
+  const uniq = spawnSync(process.execPath, ['tools/check-unique.mjs'], { cwd: ROOT, encoding: 'utf8' });
+  if (uniq.status !== 0) stop(4, `tools/check-unique.mjs failed:\n${(uniq.stdout + uniq.stderr).trim().split('\n').slice(0, 12).join('\n')}`);
   if (opt.smoke) {
     const broken = await checkScripts();
     if (broken.length) stop(4, `these scripts do not parse:\n${broken.join('\n')}`);
-    // A lobby id, track key or README row listed twice (a new game that reused another game's id) fails here, not after the push.
-    const uniq = spawnSync(process.execPath, ['tools/check-unique.mjs'], { cwd: ROOT, encoding: 'utf8' });
-    if (uniq.status !== 0) stop(4, `tools/check-unique.mjs failed:\n${(uniq.stdout + uniq.stderr).trim().split('\n').slice(0, 12).join('\n')}`);
     const bad = smoke(String(opt.smoke).split(',').filter(Boolean));
     if (bad.length) stop(4, `smoke test failed:\n${bad.join('\n')}`);
     say('scripts parse and the smoke test passed on the merged tree');
