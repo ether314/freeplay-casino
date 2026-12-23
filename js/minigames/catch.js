@@ -63,7 +63,7 @@ export function mount(root, ctx) {
     items.push({ el, x, y: -30, kind, speed });
     el.style.transform = `translate(${x}px, -30px)`;
     const gap = Math.max(380, 900 - elapsed * 9);
-    spawnTimer = setTimeout(spawn, gap);
+    spawnTimer = fr.later(spawn, gap);
   }
 
   function removeItem(it) {
@@ -91,13 +91,11 @@ export function mount(root, ctx) {
       const caught = it.y + 26 >= BASKET_Y && it.y <= BASKET_Y + 26 && it.x + 28 > basketX && it.x < basketX + BASKET_W;
       if (caught) {
         if (it.kind === 'bomb') {
-          lives -= 1;
-          cue.lose();
+          lives -= 1; // the buzz is the feel layer's (js/fx.js watches the lives drop)
           it.el.classList.add('hit');
         } else {
           score += PTS[it.kind];
           if (it.kind === 'crown') store.addLifetime('crowns', 1); // lifetime crowns caught over all rounds
-          cue.hit();
         }
         removeItem(it);
         hud();
@@ -129,7 +127,7 @@ export function mount(root, ctx) {
     if (!ctx.ensurePlayable()) return;
     items.forEach((it) => it.el.remove());
     items = [];
-    clearTimeout(spawnTimer);
+    fr.clock.clear();
     basketX = (W - BASKET_W) / 2;
     placeBasket();
     score = 0;
@@ -147,7 +145,7 @@ export function mount(root, ctx) {
   function finish() {
     running = false;
     cancelAnimationFrame(raf);
-    clearTimeout(spawnTimer);
+    fr.clock.cancel(spawnTimer);
     items.forEach((it) => it.el.remove());
     items = [];
     const s = scoreFor(score);
@@ -168,7 +166,7 @@ export function mount(root, ctx) {
 
   // Pointer or touch drag moves the basket; touch-action is none on the field so a drag does not scroll the page.
   const onMove = (e) => {
-    if (running) setFromPointer(e);
+    if (running && !fr.clock.paused) setFromPointer(e);
   };
   field.addEventListener('pointermove', onMove);
   field.addEventListener('pointerdown', onMove);
@@ -184,8 +182,22 @@ export function mount(root, ctx) {
     if (e.code === 'ArrowLeft' && keyDir === -1) keyDir = 0;
     if (e.code === 'ArrowRight' && keyDir === 1) keyDir = 0;
   };
+  // a key released while the window is away sends no keyup, so the basket stops at once
+  const onBlur = () => {
+    keyDir = 0;
+  };
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', onBlur);
+  fr.clock.onPause(() => {
+    keyDir = 0;
+    cancelAnimationFrame(raf);
+  });
+  fr.clock.onResume(() => {
+    if (!running) return;
+    last = performance.now();
+    raf = requestAnimationFrame(frameLoop);
+  });
 
   placeBasket();
   drawLives();
@@ -195,9 +207,10 @@ export function mount(root, ctx) {
     unmount() {
       running = false;
       cancelAnimationFrame(raf);
-      clearTimeout(spawnTimer);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
+      fr.dispose();
     },
   };
 }

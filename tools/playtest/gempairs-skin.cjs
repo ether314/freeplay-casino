@@ -115,7 +115,7 @@ server.listen(0, async () => {
   }
   if (!failures.length) ok(`all ${syms.length} pairs: each matched pair's fronts move to the glowing dish (100%), the rest stay on the ivory front, every back stays violet`);
   await page.waitForTimeout(900);
-  const done = await page.evaluate(() => /All pairs found|new best/i.test(document.body.innerText));
+  const done = await page.evaluate(() => /All pairs found|new best|first score/i.test(document.body.innerText));
   if (!done) fail('the game did not reach "All pairs found"'); else ok('the game plays to "All pairs found"');
   if (page.errs.length) fail(`page error ${page.errs[0]}`);
   const sheet = fs.statSync(path.join(ROOT, 'assets', 'gempairs', 'plates.webp')).size;

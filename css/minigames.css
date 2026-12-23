@@ -127,6 +127,7 @@
   gap: 12px;
   width: min(100%, 360px);
   margin: 0 auto;
+  touch-action: none; /* a tap counts the moment it lands, so it is never taken for a scroll */
 }
 .wg-hole {
   position: relative;
@@ -943,6 +944,17 @@
 .ge-emerald { background: radial-gradient(circle at 35% 30%, #b8ffd9, #14a058 60%, #0a5a32); color: #22d283; }
 .ge-topaz { background: radial-gradient(circle at 35% 30%, #fff3b0, #e8a317 60%, #7a5208); color: #ffd24a; }
 .ge-amethyst { background: radial-gradient(circle at 35% 30%, #e6c9ff, #7b3fe4 60%, #3a1575); color: #b48cff; }
+/* after a wrong tap: the gem that was wanted, and the one that was tapped, crossed */
+.ge-pad.answer {
+  outline: 4px solid #fff4c2;
+  outline-offset: 4px;
+}
+.ge-pad.wrong {
+  opacity: 1;
+  outline: 4px dashed #ff6b6b;
+  outline-offset: 4px;
+  background: linear-gradient(45deg, transparent 45%, #ffffff 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, #ffffff 45% 55%, transparent 55%), #7a0d22;
+}
 .ge-pad:focus-visible {
   outline: 3px solid #ffe28a;
   outline-offset: 4px;
@@ -992,6 +1004,7 @@
   position: relative;
   width: 96px;
   height: 300px;
+  touch-action: none; /* the stop is timed from the touch, so it is never taken for a scroll */
   border: 3px solid #d9b25a;
   border-radius: 48px;
   padding: 0;

@@ -2,7 +2,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, newBestHeading } from './frame.js';
+import { frame, newBestHeading, onPress } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'whack';
@@ -22,7 +22,7 @@ export function mount(root, ctx) {
   const grid = h('div', { class: 'wg-grid' });
   for (let i = 0; i < 9; i++) {
     const item = h('span', { class: 'wg-item' });
-    const hole = h('button', { class: 'wg-hole', 'aria-label': `Hole ${i + 1}`, onclick: () => hit(i) }, h('span', { class: 'wg-mound' }), item);
+    const hole = h('button', { class: 'wg-hole', 'aria-label': `Hole ${i + 1}`, ...onPress(() => hit(i)) }, h('span', { class: 'wg-mound' }), item);
     holes.push({ hole, item, kind: null, timer: 0 });
     grid.append(hole);
   }
@@ -35,6 +35,7 @@ export function mount(root, ctx) {
   let running = false;
   let tick = 0;
   let spawnTimer = 0;
+  let left = 0; // the time left when a pause began
 
   const kindAt = () => {
     const r = Math.random();
@@ -42,7 +43,7 @@ export function mount(root, ctx) {
   };
 
   function clearHole(x) {
-    clearTimeout(x.timer);
+    fr.clock.cancel(x.timer);
     x.kind = null;
     x.hole.classList.remove('up');
     x.item.replaceChildren();
@@ -60,14 +61,14 @@ export function mount(root, ctx) {
     x.item.className = 'wg-item ' + kind;
     x.item.replaceChildren(kind === 'bomb' ? h('span', { class: 'wg-bomb', 'aria-hidden': 'true' }) : h('img', { src: ICON[kind], alt: '', draggable: 'false' }));
     x.hole.classList.add('up');
-    x.timer = setTimeout(() => clearHole(x), life);
+    x.timer = fr.later(() => clearHole(x), life);
   }
 
   function scheduleSpawn() {
     if (!running) return;
     const elapsed = ROUND_MS - (endAt - Date.now());
     const gap = Math.max(330, 800 - (elapsed / ROUND_MS) * 450);
-    spawnTimer = setTimeout(() => {
+    spawnTimer = fr.later(() => {
       spawn();
       scheduleSpawn();
     }, gap);
@@ -80,17 +81,29 @@ export function mount(root, ctx) {
   }
 
   function hit(i) {
-    if (!running) return;
+    if (!running || fr.clock.paused) return;
     const x = holes[i];
     if (!x.kind) return;
     const kind = x.kind;
     const pts = PTS[kind];
     score = Math.max(0, score + pts);
-    if (kind === 'bomb') cue.lose(); else cue.hit();
+    if (kind === 'bomb') cue.lose(); // a gem or a crown is sounded by the feel layer, from the score
     popText(x.hole, (pts > 0 ? '+' : '') + pts, kind);
     clearHole(x);
     fr.score.textContent = String(score);
   }
+
+  // Time stands still while the player cannot see the holes.
+  fr.clock.onPause(() => {
+    if (!running) return;
+    left = Math.max(0, endAt - Date.now());
+    clearInterval(tick);
+  });
+  fr.clock.onResume(() => {
+    if (!running) return;
+    endAt = Date.now() + left;
+    tick = setInterval(update, 100);
+  });
 
   function update() {
     const left = Math.max(0, endAt - Date.now());
@@ -100,6 +113,7 @@ export function mount(root, ctx) {
 
   function start() {
     if (!ctx.ensurePlayable()) return;
+    fr.clock.clear();
     holes.forEach(clearHole);
     score = 0;
     fr.score.textContent = '0';
@@ -117,7 +131,7 @@ export function mount(root, ctx) {
     if (!running) return;
     running = false;
     clearInterval(tick);
-    clearTimeout(spawnTimer);
+    fr.clock.cancel(spawnTimer);
     holes.forEach(clearHole);
     fr.time.textContent = '0.0s';
     const xp = 10 + Math.min(40, Math.floor(score / 10));
@@ -138,8 +152,8 @@ export function mount(root, ctx) {
     unmount() {
       running = false;
       clearInterval(tick);
-      clearTimeout(spawnTimer);
       holes.forEach(clearHole);
+      fr.dispose();
     },
   };
 }

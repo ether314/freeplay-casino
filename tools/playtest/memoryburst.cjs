@@ -63,7 +63,7 @@ server.listen(0, '127.0.0.1', async () => {
     report.pairsCleared = cleared.length;
     report.chipsAtEnd = await page.evaluate(() => window.__maxChips);
     report.finishText = await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, .mg-title, .mg-result, [role="dialog"] *')].map((e) => e.textContent.trim()).filter((t) => t && t.length < 80).slice(0, 8));
-    report.allPairsFound = report.finishText.some((t) => /All pairs found|best|Best/.test(t));
+    report.allPairsFound = report.finishText.some((t) => /All pairs found|First score|best|Best/.test(t));
     report.reducedMotion = reduce;
     report.ok = report.pairsCleared === 8 && report.chipsAtHalf === 0 && (reduce ? report.chipsAtEnd === 0 : report.chipsAtEnd >= MIN_CHIPS) && report.allPairsFound && report.errors.length === 0;
     console.log(JSON.stringify(report, null, 1));

@@ -93,9 +93,12 @@ server.listen(0, async () => {
     for (let s = 0; s < 5; s++) {
       await page.waitForFunction(() => document.querySelector('.hs-gauge').dataset.live === '1', null, { timeout: 8000 });
       const b1 = await page.evaluate(() => parseFloat(document.querySelector('.hs-marker').style.bottom));
-      await page.waitForTimeout(260 + s * 40);
+      // a swing starts at a random place, so two looks can straddle a turn and read alike: a third look in between
+      await page.waitForTimeout(130);
+      const mid = await page.evaluate(() => parseFloat(document.querySelector('.hs-marker').style.bottom));
+      await page.waitForTimeout(130 + s * 40);
       const b2 = await page.evaluate(() => parseFloat(document.querySelector('.hs-marker').style.bottom));
-      if (Math.abs(b2 - b1) > 1) moved++;
+      if (Math.abs(b2 - b1) > 1 || Math.abs(mid - b1) > 1) moved++;
       if (s < 3) {
         // aim at the middle from inside the page (a click event the moment the marker passes 44 to 56%), so the first three stops earn points; the last two are real mouse clicks
         await page.evaluate(() => new Promise((resolve) => { const g = document.querySelector('.hs-gauge'), m = g.querySelector('.hs-marker'); const tick = () => { const b = parseFloat(m.style.bottom); if (b > 44 && b < 56) { g.click(); resolve(); } else requestAnimationFrame(tick); }; tick(); }));
@@ -112,7 +115,7 @@ server.listen(0, async () => {
     if (total <= 0) fail('no stop earned a point: the sum check proves nothing');
     else if (!badStop && swings === 5) ok(`five stops, each where its marker said, and the score line added up to ${total} of 150`);
     await page.waitForTimeout(1200);
-    const done = await page.evaluate(() => /Five swings done|New best/.test(document.body.textContent) && !!document.querySelector('[role=dialog], .mg-overlay'));
+    const done = await page.evaluate(() => /Five swings done|New best|First score/.test(document.body.textContent) && !!document.querySelector('[role=dialog], .mg-overlay'));
     if (done) ok('the five swings end in the result card'); else fail('no result card after five swings');
     const after = await read(page);
     if (/gauge\.webp/.test(after.gimg) && /marker\.webp/.test(after.mimg)) ok('the pictures are still on after the round'); else fail('a picture was lost after the round');
