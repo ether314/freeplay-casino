@@ -45,6 +45,8 @@ export function mount(root, ctx) {
   let elapsed = 0;
 
   // Lives are shown in the HUD's Time stat ("2 lives"), so the board has no separate lives box.
+  // the last life needs no line of its own: the result follows at once
+  const sayLives = () => { if (lives > 0) fr.say(`Lost a life. ${lives} ${lives === 1 ? 'life' : 'lives'} left.`); };
   const drawLives = () => {
     fr.time.textContent = `${Math.max(0, lives)} ${lives === 1 ? 'life' : 'lives'}`;
   };
@@ -121,6 +123,7 @@ export function mount(root, ctx) {
           lives -= 1; // the buzz is the feel layer's (js/fx.js watches the lives drop)
           it.el.classList.add('hit');
           hurt(basketX + 8, BASKET_Y - 34);
+          sayLives();
         } else {
           score += PTS[it.kind];
           note(`+${PTS[it.kind]}`, basketX + 18, BASKET_Y - 34, 'good');
@@ -137,6 +140,7 @@ export function mount(root, ctx) {
           lives -= 1;
           cue.miss();
           hurt(it.x, H - 40);
+          sayLives();
           hud();
           removeItem(it);
           if (lives <= 0) return finish();

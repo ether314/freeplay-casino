@@ -123,6 +123,10 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const board = h('div', { class: 'mg-board' });
   const overlay = h('div', { class: 'mg-overlay', tabindex: '-1', role: 'group' });
   const stage = h('div', { class: 'mg-stage' }, board, overlay);
+  // what a screen reader is told: a round's result, and what a game says while it runs. The card alone is silent unless the
+  // focus happens to move to it.
+  const voice = h('p', { class: 'sr-only mg-voice', role: 'status' });
+  const say = (text) => { voice.textContent = text; };
   const el = h(
     'section',
     { class: 'mg', 'aria-label': title },
@@ -130,6 +134,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     h('div', { class: 'mg-hud' }, stat('Score', score), stat(timeLabel, time), stat('Best', best)),
     stage,
     h('p', { class: 'mg-rules muted small', text: rules }),
+    voice,
   );
   // A round waits while the tab is hidden or a dialog (the reality check, Your numbers, a paytable) is over the page.
   const clock = pausableClock();
@@ -188,6 +193,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     overlay.hidden = false;
     board.inert = true;
     if (onBoard) overlay.focus({ preventScroll: true });
+    if (played) say(`${heading}. ${text}`); // not the start card: it is read where it stands
   };
   // On a small phone the foot of the board (the basket, the base slab) can start below the screen, or its top under the
   // header, and a game field takes the swipe that would scroll to it. So the page moves just enough to show the board,
@@ -204,6 +210,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     const fromCard = overlay.contains(document.activeElement);
     overlay.hidden = true;
     board.inert = false;
+    say('');
     played = true;
     starsBefore = starsFor(id, store.getState().arcade.best[id]);
     guardUntil = performance.now() + GUARD_MS;
@@ -224,7 +231,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
       held?.focus({ preventScroll: true });
     };
   };
-  return { el, board, stage, score, time, best, show, hide, peek, clock, later: clock.later, dispose };
+  return { el, board, stage, score, time, best, show, hide, peek, say, clock, later: clock.later, dispose };
 }
 
 /** Number keys for a game's board: `act(n)` gets 0 for the 1 key, and so on up to `count`. The number pad counts as it

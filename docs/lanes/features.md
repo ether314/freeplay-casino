@@ -77,6 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
+- [ ] **A screen reader hears the time running out** in Whack-a-Gem (ten seconds left). Check: the region says it once.
+- [ ] **A screen reader hears a bomb and what it cost** in Whack-a-Gem. Check: the region says it on a bomb.
+- [ ] **Gem Pairs says a match or a miss** with the card names. Check: the region names the pair.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -89,7 +92,6 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 - Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
   are on screen at 320 px.
-- The daily pick's Arcade line says when tomorrow's pick changes. Check: the line names the next midnight.
 
 ## Decisions
 
@@ -206,6 +208,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Whole-lobby runs
 
+- 2026-12-23, about 17:50 UTC, on `a0464f118`: 500 routes, no page errors, exit 0 under `SMOKE_STRICT=1`.
+
 - 2026-12-23, about 15:45 UTC, the layout sweep on the 11 lane routes: `audit.cjs all` clean (layout, contrast, keyboard,
   arcade HUD), `text-overlap` 0 pairs at 320 and 390 px (560 and 523 boxes), `focus-contrast` 0 of 128 under 3:1.
   Nothing to fix.
@@ -257,6 +261,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Results said aloud (2026-12-23).** `frame.js` has a polite live region outside the board: a round's heading and words,
+  and `fr.say()` for what happens while it runs (Gem Catch's lost lives). The Arcade page says a new pick comes at
+  midnight once today's is claimed. Checks: `features.cjs` resultvoice, nextpick.
 
 - **Five fixes from a fresh review of the day's work (2026-12-23).** The "New today" mark shared its class with the Today
   card, which wore it on every visit (now `pg-new-today`). Records kept only from today (`chestBest`, `quickest`,

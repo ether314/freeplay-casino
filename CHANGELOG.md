@@ -2,6 +2,11 @@
 
 - Nim Heaps' sticks are matches with a head color for each heap. The winning move's matches catch fire, and a lost hand's are burnt out.
 
+## Features lane: results read aloud (2026-12-23)
+
+- With a screen reader, every mini-game round now announces its result, and Gem Catch each life you lose.
+- Once today's pick is claimed, the Arcade page says a new one comes at midnight.
+
 ## Art lane: medallions on Map Colors and Link Up (2026-12-23)
 
 - Map Colors' regions and Link Up's points are the same enamel medallions as Round Robin's players, in each game's colors.

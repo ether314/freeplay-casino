@@ -2454,6 +2454,34 @@ const scenarios = {
     t.check('Ctrl+D is left to the browser', Math.abs((await x()) - c) <= 2, JSON.stringify([c, await x()]));
   },
 
+  async resultvoice(t) {
+    // A screen reader is told the result, and a lost life; nothing is said on the start card or once a round starts.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.5; }); // every drop is a gem, in the middle
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page, t.base, '#/catch');
+    const voice = () => page.locator('.mg-voice').textContent();
+    t.check('the start card says nothing of its own', (await voice()) === '');
+    await start(page);
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForFunction(() => /Lost a life/.test(document.querySelector('.mg-voice').textContent), null, { timeout: 15000 });
+    t.check('a lost life is said, with the lives left', (await voice()) === 'Lost a life. 2 lives left.', await voice());
+    await finished(page, 30000);
+    await page.keyboard.up('ArrowLeft');
+    const said = await voice();
+    t.check('the result is said: the heading and the words', /^(First score|Out of lives|New best, \+\d+)\. You caught \d+ points and earned \d+ XP\./.test(said), said);
+    await page.locator('.mg-overlay button', { hasText: 'Play again' }).click();
+    t.check('a new round starts with silence', (await voice()) === '');
+  },
+
+  async nextpick(t) {
+    // Once today's pick bonus is claimed, the Arcade page says when the next pick comes.
+    const page = await t.page({ seed: { pickDay: today() } });
+    await open(page, t.base, '#/arcade');
+    const line = await page.locator('p.arcade-pick').textContent();
+    t.check('a claimed pick names midnight', /Bonus claimed today\. A new pick comes at midnight\./.test(line), line);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
