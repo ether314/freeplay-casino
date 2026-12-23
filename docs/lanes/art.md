@@ -17626,3 +17626,11 @@ RESULT 2026-12-23 (tightrope): `css/ropeskin.css` reuses `tug-rope` and `ball-go
 OWNER, 2026-12-23: the art session's sole job is to keep generating hyper-realistic Blender assets for the casino. No new games, in any lane (`CLAUDE.md`).
 RESULT 2026-12-23 (table rails): `tools/assets/table-rail.py` renders `assets/table/rail.webp` and `rail-craps.webp` (768 px nine-slice, slice 192; middles repeat every 384 px, sun and sky light only, felt side a shadow catcher); `css/feltskin.css` draws them as `border-image` with an outset on `.felt` and `.hl-row`, so no box changes size. The outset is held under the measured space above (8 px on felt, 10 px on slabs). The CSS wall tile and `craps-wall*.py` are gone. Checks: layout and contrast audits clean on 11 routes, `stage-skin.cjs --only felt`.
 Next renders: (1) Sic Bo's glass dice dome, (2) a Craps ON/OFF puck, (3) a card shoe for Baccarat and Dragon Tiger, (4) retake the lobby pictures that show these tables (`cover-fresh.py`).
+
+## Bullion and silver coins (2026-12-23, the owner: "gold bullion, gold bars and silver coins too to have a numismatic feel")
+
+- `tools/assets/bullion.py` makes `assets/bullion/`: coin-gold, coin-silver, bar, stacks, hoard (all our own stamps; "FREEPLAY MINT", a crown, a star, the floor's coin sign). `bullion.ingot()`, `token()`, `copy_of()` are for other scenes.
+- Placed: win shower and chip burst, big-win hoard, balance pill, welcome banner, `vault-open` and `door-prize` (game-pieces.py). RESULT: chipburst, showerclean, showertaps, rapidburst, arcadeburst, dailycoins, bingoline, the three burst tests, three/four doors and the lobby picture checks pass; `forcewin` keno fails the same way on unchanged main.
+- Load: +8 KB a page (coin picture 1.4 to 10.7 KB), lobby +55 KB. weight.cjs: blackjack, dice and slots are over budget on unchanged main (1501, 810, 804 KB against 1270, 570, 770); not caused here, still open.
+- Usage figures: not visible.
+

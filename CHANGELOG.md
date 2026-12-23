@@ -1,3 +1,9 @@
+## Art lane: gold bullion and silver coins (2026-12-23)
+
+- New rendered art: struck gold and silver coins, a stamped gold bar, coin stacks and a treasure hoard (our own designs).
+- A big win drops a hoard of bars and coins under its banner, and the coin shower mixes gold, silver and bars.
+- The balance coin, the welcome banner, the open vault and the prize door use the new coins and bars.
+
 ## Features lane: what you have found, and where the week stands (2026-12-23)
 
 - Gem Pairs lines up the pairs you have found under the grid.

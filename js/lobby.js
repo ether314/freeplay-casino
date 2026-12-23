@@ -639,7 +639,7 @@ export function mount(root, ctx) {
       'div',
       { class: 'fb-slide fb-hello' },
       h('div', { class: 'fb-copy' }, h('span', { class: 'fb-eyebrow', text: 'FREE TO PLAY · JUST FOR FUN' }), h('h1', { class: 'fb-title', text: 'Welcome to Freeplay!' }), h('p', { class: 'fb-blurb', text: `${games.length} games, free tokens every day, and nothing to buy.` }), h('button', { class: 'fb-cta', type: 'button', text: 'Browse the games', onclick: toGames })),
-      h('div', { class: 'fb-art', 'aria-hidden': 'true' }, h('span', { class: 'fb-coin fb-coin1' }), h('span', { class: 'fb-coin fb-coin2' }), h('span', { class: 'fb-star fb-star1' }), h('span', { class: 'fb-star fb-star2' }), mascot('fb-mascot')),
+      h('div', { class: 'fb-art', 'aria-hidden': 'true' }, h('span', { class: 'fb-coin fb-coin1' }), h('span', { class: 'fb-coin fb-coin2' }), h('span', { class: 'fb-star fb-star1' }), h('span', { class: 'fb-star fb-star2' }), mascot('fb-mascot'), h('img', { class: 'fb-stacks', src: 'assets/bullion/stacks.webp', alt: '', draggable: 'false' })),
     ),
     ...featuredGames.map((g, i) =>
       h(
