@@ -19,6 +19,19 @@ FAMILIES = [
 ]
 
 
+def feather_shadow(im):
+    """The shadow catcher is a square and would leave its edge on the tile: fade the dark, see-through pixels out toward the sides."""
+    px = im.load()
+    w, h = im.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a and a < 170 and max(r, g, b) < 60:
+                d = (((x + 0.5) / w - 0.5) ** 2 + ((y + 0.5) / h - 0.5) ** 2) ** 0.5
+                px[x, y] = (r, g, b, int(a * max(0.0, min(1.0, (0.42 - d) / 0.14))))
+    return im
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -28,6 +41,8 @@ def main():
         sheet = Image.new('RGBA', (side * len(parts), side), (0, 0, 0, 0))
         for i, p in enumerate(parts):
             im = Image.open(os.path.join(src, p + '.png')).convert('RGBA').resize((side, side), Image.LANCZOS)
+            if p in ('piece-gem', 'piece-bomb'):
+                im = feather_shadow(im)
             sheet.paste(im, (i * side, 0))
         out = os.path.join('assets', 'mines', name + '.webp')
         sheet.save(out, 'WEBP', quality=80, alpha_quality=88, method=6)

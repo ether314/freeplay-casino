@@ -1,3 +1,7 @@
+## Art lane: the Mines gem, bomb and blast (2026-12-23)
+
+- Mines now shows an emerald cut with real facets, a cast-iron bomb with a twisted fuse and sparks, and a rendered fireball in place of a flat octagon, a smooth ball and a cartoon star. Crash uses the same blast, and the lobby picture shows the new emeralds.
+
 ## Art lane: Orbit Match's pieces (2026-12-23)
 
 - The typed symbols on the discs are now a rendered gold star, crown, emerald and ruby.
