@@ -7,7 +7,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const RULES = [
   ['.sp-tile > rect, .lc-cell > rect, .ms-cell > rect, .cb-peg > rect, .tp-slot > .tp-block', 'gloss-tile'],
   ['.nh-stick', 'gloss-stick'],
-  ['.tm-disk > rect', 'gloss-bar'],
+  ['.tm-disk > rect', 'disk'], // Tower Moves: lacquered disks, one render per size
   ['.pk-cake > rect', 'pancake'],
   ['.tm-svg > rect:first-of-type, .pk-svg > rect:first-of-type', 'rung-wood'],
   ['.tm-svg > rect:not(:first-of-type)', 'rail-brass'],
@@ -38,6 +38,7 @@ function medalOf(g) {
 
 /** The picture and the box of a shape's layer. A gear's outline is a path: its box is the circle through its tooth tips (geartrain.js). */
 function fit(shape, name) {
+  if (name === 'disk') return [`disk-${shape.parentNode.dataset.d}`, box(shape)];
   if (name === 'match') {
     const state = shape.classList.contains('lost') ? 'spent' : shape.classList.contains('take') ? 'lit' : shape.dataset.heap;
     return [`match-${state}`, box(shape)];

@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1580,6 +1580,65 @@ def p_match_lit():
 
 def p_match_spent():
     match("match-spent", "#2a2020", "spent")
+
+
+# ---------------- Tower Moves: four lacquered disks turned on a lathe, one per size, seen from the side
+def lathe(profile, m, loc=(0, 0, 0), steps=160):
+    """A solid of revolution around the vertical axis from `profile`, a list of (radius, height) from bottom to top."""
+    verts, faces = [], []
+    for i in range(steps):
+        a = 2 * math.pi * i / steps
+        verts.extend((r * math.cos(a), r * math.sin(a), z) for r, z in profile)
+    n = len(profile)
+    for i in range(steps):
+        j = (i + 1) % steps
+        faces.extend((i * n + k, j * n + k, j * n + k + 1, i * n + k + 1) for k in range(n - 1))
+    faces.append(tuple(i * n for i in range(steps))[::-1])
+    faces.append(tuple(i * n + n - 1 for i in range(steps)))
+    me = bpy.data.meshes.new("lathe")
+    me.from_pydata(verts, [], faces)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    o = bpy.data.objects.new("lathe", me)
+    me.materials.append(m)
+    bpy.context.collection.objects.link(o)
+    o.location = loc
+    return o
+
+
+def disk(name, color, width):
+    front(name, width, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.3
+    _cards()
+    lacquer = G.textured(G.mat(color, 0.16, coat=1.0, emit=0.08), 1.4, 0.04, detail=4)
+    R, h = width / 2 - 0.02, 1.16  # half height, in the same units
+    prof = []
+
+    def arc(cr, cz, rad, a0, a1, n=10):  # a rounded corner of the profile
+        for i in range(n + 1):
+            a = math.radians(a0 + (a1 - a0) * i / n)
+            prof.append((cr + rad * math.cos(a), cz + rad * math.sin(a)))
+
+    arc(R - 0.5, -h + 0.5, 0.5, -90, 0)
+    prof.extend([(R, -0.2), (R - 0.13, -0.07), (R - 0.13, 0.07), (R, 0.2)])  # a turned groove round the middle
+    arc(R - 0.5, h - 0.5, 0.5, 0, 90)
+    lathe(prof, lacquer)
+
+
+def p_disk_0():
+    disk("disk-0", "#ffcf58", 4.0)
+
+
+def p_disk_1():
+    disk("disk-1", "#5fd695", 6.0)
+
+
+def p_disk_2():
+    disk("disk-2", "#6aaaff", 8.0)
+
+
+def p_disk_3():
+    disk("disk-3", "#ff7482", 10.0)
 
 
 def main():
