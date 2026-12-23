@@ -4,6 +4,11 @@
 - The lobby's strip shows how many of the week's challenges are done.
 - "Next:" names the achievement you are closest to, once one is more than half done.
 
+## Art lane: modeled table rails (2026-12-23)
+
+- The felt tables and card slabs have path-traced rails: padded leather, stitches, brass piping and lacquered mahogany.
+- Craps has a modeled back wall of rubber pyramids.
+
 ## Features lane: your quickest tap and today's bests (2026-12-23)
 
 - Quick Draw's start card shows the quickest single tap you have ever made.
