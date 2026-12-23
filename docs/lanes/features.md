@@ -77,12 +77,10 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Echo's best says how long the sequence was,** as Lockpick's best names its guesses. Check: the HUD or start card
-      names the length.
-- [ ] **The Arcade page reads well at 320 px end to end:** screenshot it and fix what crowds. Check: a named finding and its
-      check, or a note that there is none.
-- [ ] **The Progress page's Today card says what is left to do today** (chest, pick, bonus) in one line. Check: the line
-      shrinks as each is claimed.
+- [ ] **Gem Dig's start card says how to read a count** with one worked line. Check: the card holds it at 320 px.
+- [ ] **The Progress page's chip history table reads well at 320 px:** screenshot it and fix what crowds. Check: a named
+      finding and its check, or a note that there is none.
+- [ ] **Quick Draw's result lists the five taps** as a row of marks, fastest one picked out. Check: the row has five.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -262,6 +260,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Echo's run, what is left today, a tidier table at 320 (2026-12-23).** Gem Echo's best names its longest run; the
+  Today card lists what is still open; in the Arcade table's stacked rows the notes fit one line ("First: +15 XP",
+  "Perfect: 204", then "100% of 204" once played, without repeating the perfect score). Checks: `features.cjs` echobest,
+  todayleft, tablenotes.
 
 - **Lockpick guesses at a glance (2026-12-23).** Each past guess is three tiles, a digit with ▲, ▼ or ✓, with a one-line
   key; the sentence stays for screen readers and is now said after each guess (only the count was). `lockpick-skin.cjs`

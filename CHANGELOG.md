@@ -1,3 +1,9 @@
+## Features lane: today at a glance (2026-12-23)
+
+- The Progress page's Today card lists what you can still claim.
+- Gem Echo's best says how many gems your longest run had.
+- The Arcade table's small notes no longer wrap on narrow phones.
+
 ## Features lane: Lockpick guesses at a glance (2026-12-23)
 
 - Each past guess in Lockpick shows three tiles with ▲ (higher), ▼ (lower) or ✓ (right), with a key above.

@@ -489,11 +489,13 @@ export function mount(root, ctx) {
     const done = [!bonusOpen, !chestOpen, c.done, st.pickDay === day].filter(Boolean).length;
     const pickId = dailyPickId(day);
     const chestsOpened = st.stats.chests || 0;
+    const left = [chestOpen && 'the chest', bonusOpen && 'the bonus', !c.done && 'the table challenge', st.pickDay !== day && 'the arcade pick'].filter(Boolean);
     return h(
       'div',
       { class: 'pg-daily pg-today', 'data-card': '' },
       h('h2', { class: 'pg-eyebrow', text: 'TODAY' }),
       h('p', { class: 'pg-today-count', text: `${done} of 4 done` }),
+      h('p', { class: 'pg-today-left muted small', text: left.length ? `Still open: ${left.join(', ')}.` : 'All done for today. Everything opens again tomorrow.' }),
       h(
         'div',
         { class: 'pg-row pg-chest', 'data-card': '' },
