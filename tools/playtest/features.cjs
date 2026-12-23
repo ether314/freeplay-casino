@@ -2149,6 +2149,66 @@ const scenarios = {
     t.check('the card names the run of two', /Longest perfect run: 2 in a row\.$/.test(text), text);
   },
 
+  async lockspare(t) {
+    // A crack says how many guesses were left. With the dice at zero the code is 0 0 0.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0; });
+    await open(page, t.base, '#/lockpick');
+    await start(page);
+    for (const d of await page.locator('.lp-digit').all()) await d.selectOption('0');
+    await page.locator('.lp-try').click();
+    await finished(page, 6000);
+    const text = await overlayText(page);
+    t.check('a first-guess crack leaves nine to spare', /after 1 guess: 100 points and \d+ XP\. 9 guesses to spare\./.test(text), text);
+  },
+
+  async lastround(t) {
+    // Quick Draw names the change from the last round's points; a first round names none. Each tap waits 300 ms after green.
+    const run = async (recent) => {
+      const page = await t.page(recent ? { seed: { arcade: { best: { reaction: recent }, plays: 1, counts: { reaction: 1 }, recent: { reaction: [recent] } } } } : {});
+      await open(page, t.base, '#/reaction');
+      await start(page);
+      for (let i = 0; i < 5; i++) {
+        await page.waitForSelector('.qd-pad.go', { timeout: 10000 });
+        await page.waitForTimeout(300);
+        await page.locator('.qd-pad').dispatchEvent('pointerdown', { button: 0, isPrimary: true });
+      }
+      await finished(page, 10000);
+      return overlayText(page);
+    };
+    const after = await run(5);
+    const m = after.match(/: (\d+) points and \d+ XP\. (\d+) points more than last time\./);
+    t.check('the change from the last round is named', !!m && Number(m[1]) - 5 === Number(m[2]), after);
+    const first = await run();
+    t.check('a first round compares with nothing', !/last time/.test(first), first);
+  },
+
+  async whackgold(t) {
+    // The result counts the golden gems. With the dice pinned in the golden band every pop is one.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.63; });
+    await open(page, t.base, '#/whack');
+    await start(page);
+    await page.evaluate(() => new Promise((done) => {
+      let hits = 0;
+      const step = () => {
+        const up = [...document.querySelectorAll('.wg-hole')].find((h) => h.querySelector('img') && !h.dataset.done);
+        if (up) {
+          up.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }));
+          hits += 1;
+        }
+        if (hits >= 2 || !document.querySelector('.mg-overlay').hidden) return done();
+        requestAnimationFrame(step);
+      };
+      step();
+    }));
+    const got = Number(await page.locator('.mg-score').textContent());
+    await finished(page, 40000);
+    const text = await overlayText(page);
+    const m = text.match(/You scored (\d+).* (\d+) golden gems? among them\./);
+    t.check('the golden gems are counted', got >= 50 && !!m && Number(m[2]) * 50 === Number(m[1]), text + ' | ' + got);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

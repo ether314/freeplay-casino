@@ -97,7 +97,9 @@ export function mount(root, ctx) {
     fr.score.textContent = `${points} of 100`;
     status.textContent = cracked ? `Cracked in ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}.` : `Out of guesses. The code was ${code.join(' ')}.`;
     const won = guesses === 1 ? 'First-guess crack!' : 'Cracked';
-    fr.show(cracked ? won : 'Out of guesses', cracked ? `The code opened after ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}: ${points} points and ${xp} XP.` : `The code was ${code.join(' ')}. No points this time, and ${xp} XP for playing.`, [
+    const left = MAX_GUESSES - guesses;
+    const spare = left ? ` ${left} ${left === 1 ? 'guess' : 'guesses'} to spare.` : ' The very last guess.';
+    fr.show(cracked ? won : 'Out of guesses', cracked ? `The code opened after ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}: ${points} points and ${xp} XP.${spare}` : `The code was ${code.join(' ')}. No points this time, and ${xp} XP for playing.`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);

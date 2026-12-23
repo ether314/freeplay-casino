@@ -124,6 +124,7 @@ export function mount(root, ctx) {
     phase = 'done';
     const score = scoreFor(avg());
     const xp = 10 + Math.min(40, Math.floor(score / 10));
+    const before = store.getState().arcade.recent?.[ID]?.at(-1); // the last round's points, read before this one joins them
     const r = store.recordArcade(ID, score, xp);
     store.addLifetime('reactionGames', 1); // lifetime Quick Draw games finished
     cue.finish(score > 0);
@@ -132,7 +133,9 @@ export function mount(root, ctx) {
     setPad('idle', ''); // the result card sits over the pad, so a word left on it would show through
     const heading = !score ? `Under ${CEIL} ms scores` : r.newBest ? newBestHeading(r, score) : 'Quick Draw';
     const tip = score ? '' : ' Tap as soon as the pad turns green.';
-    fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.${tip}`, [
+    const by = score - before;
+    const change = before === undefined || !score ? '' : by ? ` ${Math.abs(by)} ${Math.abs(by) === 1 ? 'point' : 'points'} ${by > 0 ? 'more' : 'fewer'} than last time.` : ' The same as last time.';
+    fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.${change}${tip}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ], { extra: bars() });

@@ -1,3 +1,9 @@
+## Features lane: how the round went (2026-12-23)
+
+- Lockpick says how many guesses you had to spare.
+- Quick Draw says how many points more or fewer you made than last time.
+- Whack-a-Gem says how many golden gems you caught.
+
 ## Features lane: more from each round (2026-12-23)
 
 - After a wrong gem in Gem Echo, "Show again" plays the sequence once more.
