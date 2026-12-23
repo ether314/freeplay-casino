@@ -3,6 +3,10 @@
 - The Arcade page counts your stars out of 27, and each card says when its best was set.
 - High Striker says how close your best swing came.
 
+## Art lane: a rocket in Crash (2026-12-23)
+
+- A modeled rocket rides Crash's climb, flame and all, and goes up in a fireball when it crashes.
+
 ## Features lane: how the round went (2026-12-23)
 
 - Lockpick says how many guesses you had to spare.

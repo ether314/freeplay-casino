@@ -164,6 +164,7 @@ function scan(root) {
     import('./sym-skin.js').then((m) => m.startSymSkin());
   }
   const here = (sel) => (root.matches(sel) ? [root] : []).concat([...root.querySelectorAll(sel)]);
+  for (const view of here('.crash-view')) import('./crash-skin.js').then((m) => m.dressRocket(view)); // the rocket on Crash's climb
   for (const [card, rk, st] of FACES) {
     for (const el of here(card)) {
       const r = el.querySelector(rk);

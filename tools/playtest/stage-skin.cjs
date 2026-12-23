@@ -10,6 +10,7 @@
 //   - FELT: each table game (`.felt`) and each card game that draws a `.hl-row` loads css/feltskin.css, and its felt paints the fiber tile
 //     (assets/felt-fibers.webp came back 200) inside the modeled rail (assets/table/rail.webp, rail-craps.webp on Craps); a `.hl-row` inside a `.felt` is left to the felt. Sic Bo's dice sit in the rendered
 //     dome (assets/table/dome-tray.webp behind them, dome-glass.webp over them, no pointer events). Craps' puck turns with the point.
+//   - CRASH: js/crash-skin.js puts the rendered rocket on the climb (ready, flying, crashed).
 //   - CRAPS LEGEND: the Craps and Craps Boost felts print "PASS LINE · 7 OR 11 WINS" on the top edge, behind the contents (the roll log lands on the bottom edge); Baccarat, Dragon Tiger and Sic Bo print none (no room: measured).
 //   - THREE CARD POKER LEGEND: its felt (base and Boost, 320, 390 and 1280 px, and after a deal) prints "DEALER NEEDS QUEEN HIGH" along the bottom edge, behind the contents, 8 px or more clear of the lowest thing on the felt.
 //   - SLOT STAGE: each of the nine small slots (and a Boost) loads css/slotskin.css and css/slotwin.css and wears its own theme (`--sk-theme`: vegas,
@@ -148,6 +149,29 @@ server.listen(0, async () => {
     await page.close();
   }
   ok(`felt: ${FELT_GAMES.length + ROW_GAMES.length} routes checked`);
+
+  // Crash's rocket (js/crash-skin.js, css/crashskin.css): on the pad at rest, flying once the line has points, the fireball when the graph is
+  // marked crashed. The line and the mark are written by hand, so the check does not wait for a round.
+  for (const route of ['crash', 'crashboost']) {
+    const page = await open(route);
+    await page.waitForSelector('.crash-rocket[data-state]', { timeout: 5000 }).catch(() => {});
+    const seen = await page.evaluate(async () => {
+      const r = document.querySelector('.crash-rocket');
+      const svg = document.querySelector('.crash-graph');
+      if (!r || !svg) return 'no rocket';
+      const next = () => new Promise((ok) => setTimeout(ok, 50));
+      const out = [r.dataset.state];
+      svg.querySelector('.line').setAttribute('d', 'M0 160L150 90L300 20'); await next(); out.push(r.dataset.state);
+      svg.classList.add('crashed'); await next(); out.push(r.dataset.state);
+      return out.join(',');
+    });
+    if (seen !== 'ready,flying,crashed') fail(`${route}: the rocket went ${seen}, expected ready,flying,crashed`);
+    await page.waitForTimeout(300);
+    for (const path of ['/assets/pieces/rocket.webp', '/assets/pieces/flame.webp', '/assets/mines/pieces.webp']) if (page.hits[path] !== 200) fail(`${route}: ${path.slice(1)} came back ${page.hits[path]}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('crash: the rocket waits, flies and blows up with the graph');
 
   // Craps' puck: OFF at rest, ON while the log holds a point step and no win or lose step, OFF again once the round is decided. The log steps are
   // written by hand here, so the check does not wait for a throw to set a point.
