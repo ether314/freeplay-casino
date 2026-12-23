@@ -10,6 +10,13 @@
 .ob-sym { font-size: 24px; font-weight: 800; line-height: 1; color: #1b1230; }
 .ob-slot.inner .ob-sym { font-size: 21px; }
 .ob-slot.s0 .ob-sym { color: #a06d00; } .ob-slot.s1 .ob-sym { color: #8a2be2; } .ob-slot.s2 .ob-sym { color: #0a7a5a; } .ob-slot.s3 .ob-sym { color: #b3411a; }
+/* the four symbols are rendered pieces (art lane, 2026-12-23): a gold star, a crown, an emerald and a ruby. The glyph stays in the element for screen readers, at no size */
+.ob-slot .ob-sym { display: block; width: 36px; height: 36px; font-size: 0; background: center / contain no-repeat; filter: drop-shadow(0 1px 1px rgba(50, 25, 0, 0.75)); }
+.ob-slot.inner .ob-sym { width: 31px; height: 31px; font-size: 0; }
+.ob-slot.s0 .ob-sym { background-image: url(../assets/pieces/pick-star.webp); }
+.ob-slot.s1 .ob-sym { background-image: url(../assets/symbols-3d/webp/crown-96.webp); background-size: 145%; }
+.ob-slot.s2 .ob-sym { background-image: url(../assets/symbols-3d/webp/emerald-96.webp); background-size: 122%; }
+.ob-slot.s3 .ob-sym { background-image: url(../assets/symbols-3d/webp/ruby-96.webp); background-size: 122%; }
 .ob-slot.hit { background: linear-gradient(180deg, #ffe9a8, #f2c75c); box-shadow: 0 0 0 3px #fff, 0 0 14px rgba(255, 220, 120, 0.9); }
 .ob-stage.done .ob-slot:not(.hit) { opacity: 0.6; }
 .ob-hub { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #c28a2a); }
