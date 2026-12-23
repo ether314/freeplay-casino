@@ -1350,3 +1350,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-23, features lane (cross-lane, feel): js/fx.js, one line in the mini-game watcher: a result card with `data-peek` (Gem Echo's "Show again", `frame.peek()`) is skipped, so it plays no round-start sound and no second sparkles.
 - 2026-12-23 art lane, `js/games/roundrobin.js`: player A's win label sat above the viewBox and never showed; it now sits beside A's disc, and the other labels moved 4 units out (games lane file).
 - 2026-12-23 art lane, `js/games/beadstring.js`: the empty necklace is now drawn at mount; the board was blank before the first deal though its label named twelve empty beads (games lane file).
+2026-12-23, art lane changed `js/games/pachinko.js` (games): the pin sprite draws the rendered brass pin (`assets/pieces/pk-pin.webp`), with the old stud until it loads. Physics unchanged.

@@ -1,3 +1,7 @@
+## Art lane: brass pins at Pachinko (2026-12-23)
+
+- Pachinko's pins are domed brass nail heads with a glint.
+
 ## Art lane: dice on the Sic Bo and Chuck-a-luck buttons (2026-12-23)
 
 - Each 1 to 6 bet button shows its die face beside the number.
