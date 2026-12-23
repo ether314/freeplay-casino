@@ -250,6 +250,9 @@ const scenarios = {
     await playQuickDraw(page);
     const text = await overlayText(page);
     t.check('five rounds give an average and points', /Average \d+ ms over 5 rounds: \d+ points/.test(text), text);
+    const bars = await page.locator('.qd-bars span').evaluateAll((els) => els.map((e) => ({ ms: Number(e.textContent), h: e.querySelector('i').getBoundingClientRect().height, quick: e.classList.contains('quick') })));
+    const least = Math.min(...bars.map((b) => b.ms));
+    t.check('the card draws the five times, the quickest marked', bars.length === 5 && bars.every((b) => b.quick === (b.ms === least)) && bars.every((a) => bars.every((b) => a.ms <= b.ms ? a.h <= b.h + 0.5 : true)), JSON.stringify(bars));
     const st = await state(page);
     t.check('best saved and counted once', typeof st.arcade.best.reaction === 'number' && st.arcade.counts.reaction === 1, JSON.stringify(st.arcade));
     await page.reload({ waitUntil: 'load' });
@@ -1824,6 +1827,32 @@ const scenarios = {
     };
     const [slow, fast] = [await trail(0.3), await trail(0.99)];
     t.check('a faster gem has a longer trail', fast > slow, JSON.stringify({ slow, fast }));
+  },
+
+  async firstguess(t) {
+    // A code cracked with the first guess is named as such. With the dice at zero the code is 0 0 0.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0; });
+    await open(page, t.base, '#/lockpick');
+    await start(page);
+    for (const d of await page.locator('.lp-digit').all()) await d.selectOption('0');
+    await page.locator('.lp-try').click();
+    await finished(page, 6000);
+    const heading = (await page.locator('.mg-overlay h3').textContent()) || '';
+    t.check('the card calls it a first-guess crack', heading === 'First-guess crack!', heading);
+    const text = await overlayText(page);
+    t.check('and says one guess, 100 points', /after 1 guess: 100 points/.test(text), text);
+  },
+
+  async pairsrecord(t) {
+    // Gem Pairs' start card names the best run in attempts; with no best it says nothing of one.
+    const page = await t.page({ seed: { arcade: { best: { memory: 112 }, plays: 1, counts: { memory: 1 } } } });
+    await open(page, t.base, '#/memory');
+    const text = await overlayText(page);
+    t.check('a best of 112 reads as 10 attempts', / Your best: 10 attempts\.$/.test(text), text);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/memory');
+    t.check('a new player is told of no best', !/Your best/.test(await overlayText(fresh)));
   },
 
   async echolead(t) {

@@ -111,6 +111,14 @@ export function mount(root, ctx) {
     startRound();
   }
 
+  // The five times as bars under the result's words: a slower tap is a taller bar, the quickest is marked.
+  function bars() {
+    const whole = times.map((t) => Math.round(t));
+    const [quick, slow] = [Math.min(...whole), Math.max(...whole)];
+    return h('div', { class: 'qd-bars', role: 'img', 'aria-label': `Your times: ${whole.join(', ')} ms. Quickest ${quick} ms.` },
+      whole.map((ms) => h('span', { class: ms === quick ? 'quick' : '' }, h('i', { style: `height:${Math.max(4, Math.round((ms / slow) * 26))}px` }), h('small', { text: String(ms) }))));
+  }
+
   function finish() {
     phase = 'done';
     const score = scoreFor(avg());
@@ -126,7 +134,7 @@ export function mount(root, ctx) {
     fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.${tip}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
-    ]);
+    ], { extra: bars() });
   }
 
   // No label until a round starts: the start screen's text sits over the pad, so a label there would show through it.

@@ -1,3 +1,9 @@
+## Features lane: a picture of your reactions (2026-12-23)
+
+- Quick Draw's result card shows your five times as bars, with the quickest picked out.
+- Cracking Lockpick's code on the first guess is now called out.
+- Gem Pairs tells you your best (fewest attempts) before you start.
+
 ## Features lane: easier to read at a glance (2026-12-23)
 
 - The Progress page shows the stars beside each mini-game best.

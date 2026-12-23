@@ -147,7 +147,10 @@ export function mount(root, ctx) {
     }, 500);
   }
 
-  fr.show('Gem Pairs', 'Turn two cards at a time. Find all eight pairs in as few attempts as you can.', [{ label: 'Start', primary: true, onClick: start }]);
+  // the best run so far, in the game's own terms: each attempt past the eighth cost four points
+  const best = store.getState().arcade.best[ID] ?? 0;
+  const record = best > 0 ? ` Your best: ${IDEAL + Math.round((top - best) / 4)} attempts.` : '';
+  fr.show('Gem Pairs', `Turn two cards at a time. Find all eight pairs in as few attempts as you can.${record}`, [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {
