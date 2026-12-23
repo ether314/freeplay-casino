@@ -310,6 +310,22 @@ async function main() {
     JSON.stringify({ xp: after.xp, history: after.history.length, best: after.arcade.best, balance: after.balance }),
   );
 
+  // 13b. A reset opens the chest and the pick again, but a day counts once in the lifetime and weekly counts, even over a reload.
+  const { dailyPickId: pickToday } = await import(pathToFileURL(path.join(JS, 'features', 'pick.js')).href);
+  let farm = await loadModule(JSON.stringify({ ...base, xp: 0 }));
+  const claims = [];
+  for (let i = 0; i < 6; i++) {
+    claims.push(farm.openChest() > 0 && farm.recordArcade(pickToday(TODAY), 5, 5).pick > 0);
+    farm.resetProgress();
+    farm = await loadModule(mem.get(KEY));
+  }
+  const counted = farm.getState();
+  check(
+    'six chests and picks with resets in one day are paid each time and counted once',
+    claims.every(Boolean) && counted.stats.chests === 1 && counted.week.chests === 1 && counted.stats.picks === 1 && counted.stats.chestXp >= 10 && counted.stats.chestXp <= 50,
+    JSON.stringify({ claims, chests: counted.stats.chests, week: counted.week.chests, picks: counted.stats.picks, chestXp: counted.stats.chestXp }),
+  );
+
   // 14. The level curve: each level starts where xpForLevel says, and one XP less is the level before.
   const curve = await loadModule(undefined);
   const badLevels = [];

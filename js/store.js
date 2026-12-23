@@ -53,6 +53,8 @@ const fresh = () => ({
   chestDay: null, // the day the daily chest was opened
   lastGame: null, // the mini-game played most recently, for the lobby's Continue link
   pickDay: null, // the day today's arcade pick bonus was claimed
+  chestCounted: null, // the day a progress reset took chestDay away: that day's chest is already in the counts
+  pickCounted: null, // the same for pickDay
   week: freshWeek(), // this calendar week's counters for the weekly challenges, and the ids already claimed
   games: {}, // lifetime tallies per game id: { rounds, wagered, won, biggest }. Lifetime stats, so reset progress keeps them.
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
@@ -97,6 +99,8 @@ function sanitize(raw, base) {
   out.chestDay = raw.chestDay == null ? null : day(raw.chestDay, null);
   out.lastGame = typeof raw.lastGame === 'string' && raw.lastGame.length < 40 ? raw.lastGame : null;
   out.pickDay = raw.pickDay == null ? null : day(raw.pickDay, null);
+  out.chestCounted = raw.chestCounted == null ? null : day(raw.chestCounted, null);
+  out.pickCounted = raw.pickCounted == null ? null : day(raw.pickCounted, null);
   out.stats = { ...base.stats };
   if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
   out.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} };
@@ -417,7 +421,7 @@ export function claimDailyBonus() {
 }
 
 /** Records a finished mini-game: best score per game, play count and XP. Mini-games never touch the balance. */
-/** XP for the first time each mini-game is played. Once per game, ever; reset progress does not give it again. */
+/** XP for the first time each mini-game is played. A progress reset clears the play counts, so it is paid again after one. */
 export const FIRST_PLAY_XP = 15;
 
 // The pick bonus of the last play, handed once to the result overlay that follows it (see takePickXp).
@@ -447,7 +451,7 @@ export function recordArcade(gameId, score, xp) {
   const pickBonus = gameId === dailyPickId(today()) && rollover(state).pickDay !== today() ? PICK_XP : 0;
   if (pickBonus) {
     state.pickDay = today();
-    state.stats.picks = (state.stats.picks || 0) + 1; // lifetime: days the pick bonus was claimed
+    if (state.pickCounted !== today()) state.stats.picks = (state.stats.picks || 0) + 1; // lifetime: days the pick bonus was claimed
   }
   const bonus = first ? FIRST_PLAY_XP : 0;
   const newBest = score > prev;
@@ -492,6 +496,9 @@ export function resetProgress() {
   state.history = [];
   state.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: state.arcade.xp || 0, lastPlayed: {} }; // the lifetime XP total survives a reset
   state.lastGame = null;
+  // The pick and the chest open again after a reset, and pay their XP again, but their day is not counted twice.
+  state.pickCounted = state.pickDay || state.pickCounted;
+  state.chestCounted = state.chestDay || state.chestCounted;
   state.pickDay = null;
   state.dailyBonusDay = null;
   state.challengeDay = null;
@@ -508,9 +515,11 @@ export function openChest() {
   if (!canOpenChest()) return 0;
   const xp = CHEST_MIN_XP + Math.floor(Math.random() * (CHEST_MAX_XP - CHEST_MIN_XP + 1));
   state.chestDay = today();
-  state.stats.chests += 1;
-  state.week.chests = (state.week.chests || 0) + 1; // this week's chests
-  state.stats.chestXp = (state.stats.chestXp || 0) + xp;
+  if (state.chestCounted !== today()) {
+    state.stats.chests += 1;
+    state.week.chests = (state.week.chests || 0) + 1; // this week's chests
+    state.stats.chestXp = (state.stats.chestXp || 0) + xp; // counted with the chest, so "XP a chest" stays a true average
+  }
   state.xp += xp;
   save();
   emit();

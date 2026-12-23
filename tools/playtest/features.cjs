@@ -1733,6 +1733,18 @@ const scenarios = {
     t.check('a reload does not repeat it', again.every((x) => !/^Level \d/.test(x)), JSON.stringify(again));
   },
 
+  async leveltoastreset(t) {
+    // Reset progress from level 5, then climb to level 2 again: the level-up toast shows again.
+    const page = await t.page({ seed: { xp: 400 } });
+    await open(page, t.base, '#/progress');
+    await page.locator('button', { hasText: 'Reset progress' }).first().click();
+    await page.locator('.modal button', { hasText: 'Reset progress' }).click();
+    await page.waitForTimeout(300);
+    await page.locator('button', { hasText: 'Claim 25 XP' }).click();
+    const seen = await toastsFor(page, 2500);
+    t.check('after a reset, reaching level 2 shows its toast again', seen.some((x) => /^Level 2 · Newcomer\. 75 XP to level 3\.$/.test(x)), JSON.stringify(seen));
+  },
+
   async recentach(t) {
     // main shows the three most recent unlocks, newest first, in a list under RECENT; with none, a line says so.
     const page = await t.page({ seed: { achievements: { 'first-round': 100, 'first-win': 300, 'big-hit': 200, 'time-1h': 50 } } });

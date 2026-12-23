@@ -155,6 +155,7 @@ export function startAchievements() {
   let level = store.levelFor(store.getState().xp);
   store.subscribe((_, remote) => {
     const now = store.levelFor(store.getState().xp);
+    if (now < level) level = now; // reset progress: each level is announced again on the way back up
     if (now > level) {
       level = now;
       // The toast also says how much XP the next level needs: "Level 3 · Regular. 75 XP to level 4."
