@@ -1,3 +1,7 @@
+## Art lane: Baccarat's and Dragon Tiger's bets are printed on the felt (2026-12-23)
+
+- The bet buttons under both tables are now cream-lined boxes on green felt, with Player, Tie and Banker lettered in their colors. The picked bet keeps its bright fill.
+
 ## Art lane: Sic Bo's bets are printed on the felt (2026-12-23)
 
 - The eight betting boxes were dark buttons under the table. They are now cream-lined boxes on green felt, like a real layout; your picked bet stays gold.
