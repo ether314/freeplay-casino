@@ -205,6 +205,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Whole-lobby runs
 
+- 2026-12-23, about 14:55 UTC, on `000461836`: 498 routes, no page errors, exit 0 under `SMOKE_STRICT=1`.
+
 - 2026-12-23, about 13:00 UTC (the store merge, before `77f4dd1c6`): 488 routes, no page errors, exit 0 under
   `SMOKE_STRICT=1`.
 
