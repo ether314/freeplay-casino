@@ -10,7 +10,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const time = h('strong', { class: 'mg-time', text: '' });
   const best = h('strong', { class: 'mg-best', text: '0' });
   const board = h('div', { class: 'mg-board' });
-  const overlay = h('div', { class: 'mg-overlay' });
+  const overlay = h('div', { class: 'mg-overlay', tabindex: '-1', role: 'group' });
   const stage = h('div', { class: 'mg-stage' }, board, overlay);
   const el = h(
     'section',
@@ -32,10 +32,17 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
         buttons.map((b) => h('button', { class: 'btn ' + (b.primary ? 'btn-primary' : 'btn-ghost'), text: b.label, onclick: b.onClick })),
       ),
     );
+    // the board under the card cannot be used, so it cannot be tabbed to either; focus that was on it moves to the card
+    // (not to a button: a key still being tapped must not start the next game)
+    const fromBoard = board.contains(document.activeElement);
+    overlay.setAttribute('aria-label', heading);
     overlay.hidden = false;
+    board.inert = true;
+    if (fromBoard) overlay.focus({ preventScroll: true });
   };
   const hide = () => {
     overlay.hidden = true;
+    board.inert = false;
   };
   return { el, board, stage, score, time, best, show, hide };
 }

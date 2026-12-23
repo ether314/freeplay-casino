@@ -1,6 +1,6 @@
 # Lane: features
 
-Usage figures: five-hour figure: not visible; weekly figure: not visible (checked 2026-11-24, this session has no usage display).
+Usage figures: five-hour figure: not visible; weekly figure: not visible (checked 2026-12-23, this session has no usage display).
 
 ## Goal
 
@@ -231,6 +231,10 @@ Each item is one cycle and names the check that proves it.
 
 ## Shipped
 
+- A covered mini-game board cannot be tabbed to (2026-12-23): the board is `inert` while the start or result card is up, so Tab does not walk into cells hidden under it, and focus that was on the board moves to the card, not to a button (a key still being tapped must not start the next game). The card is a named group. `features.cjs` `cardontop` checks it, including a Gem Dig round played from the keyboard.
+- One-step goals show no fraction (2026-12-23): the lobby card read "Play your first round. 0 of 1 round." (`features.cjs`: nextfraction).
+- Mini-games held sideways, and clear start cards (2026-12-23): at 844 by 390 and 667 by 375 the score boxes stand beside the board and each board is sized to the height left, so all nine fit; Whack-a-Gem's holes no longer paint over its start card (`isolation: isolate` on `.mg-board`). Gem Catch maps the finger into field units, so its basket stays under it at any scale. `features.cjs`: landscape, cardontop; `BREAK=layout` fails 13 checks, as it should.
+- The lane's checks run clean again (2026-12-23): `features.cjs` reads no-break spaces and hyphens as plain text and its weekly scenario no longer depends on the week; `progress-check.cjs` runs all 43 checks (it stopped after 33 without a `MutationObserver` stub); High Striker's tile blurb fits two lines on a phone.
 - Lifetime Lockpick games: "Lockpick: 12 games finished." on the Progress page, from `stats.lockpickGames` (`features.cjs`: lockpickgames)
 - Lifetime Quick Draw games: "Quick Draw: 9 games finished." on the Progress page, from `stats.reactionGames` (`features.cjs`: reactiongames)
 - Lifetime Gem Catch games: "Gem Catch: 20 games finished." on the Progress page, from `stats.catchGames` (`features.cjs`: catchgames)

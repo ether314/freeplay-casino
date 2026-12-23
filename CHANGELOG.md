@@ -1,3 +1,7 @@
+## Features lane: keyboard focus stays off a covered board (2026-12-23)
+
+- While a mini-game's start or result card is up, Tab no longer reaches the board hidden under it. When a round ends with focus on the board, focus moves to the card, so Tab goes on to "Play again".
+
 ## Art lane: Gear Train and Hailstone keep their dark board (2026-12-23)
 
 - After a deal, the board on Gear Train and Hailstone (and their Boost versions) turned a washed-out gray and its text was hard to read. It now stays dark.
