@@ -77,6 +77,11 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
+- [ ] **A screen reader hears a round's result.** The card is a plain group and only takes focus when focus was on the
+      board, so a pointer or timed round ends in silence. A polite live region in `frame.js`, outside the board. Check:
+      after a round ends it holds the heading and the words, and is empty again on the next start.
+- [ ] **A screen reader hears a lost life in Gem Catch** and the lives left. Check: the region says it after a miss.
+- [ ] **The Arcade page says when the next pick comes.** Check: the line under the pick names tomorrow.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -89,7 +94,6 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 - Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
   are on screen at 320 px.
-- The daily pick's Arcade line says when tomorrow's pick changes. Check: the line names the next midnight.
 
 ## Decisions
 
