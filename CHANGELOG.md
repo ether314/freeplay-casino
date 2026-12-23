@@ -1,3 +1,7 @@
+## Art lane: a rocket in Crash (2026-12-23)
+
+- A modeled rocket rides Crash's climb, flame and all, and goes up in a fireball when it crashes.
+
 ## Art lane: a puck on the Craps table (2026-12-23)
 
 - Craps has a modeled puck beside the dice: OFF on the come-out, turned to ON while a point is running.
