@@ -13,8 +13,12 @@
 .trk-runner.won { background: linear-gradient(#7be0a0, #2f9a5a); color: #0b2a18; }
 .trk-runner.lost { background: linear-gradient(#3a3340, #1b1620); color: #d0c8e0; }
 .trk-track { position: relative; height: 26px; border-radius: 13px; background: repeating-linear-gradient(90deg, #2a2040 0, #2a2040 calc(100% / 9 - 2px), #3a2f55 calc(100% / 9 - 2px), #3a2f55 calc(100% / 9)); border: 1px solid #6a5a8a; }
-.trk-mark { position: absolute; top: 3px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: url(../assets/pieces/ball-gold.webp) center / contain no-repeat; transition: left 0.35s ease-out; }
-.trk-mark.lead { box-shadow: 0 0 8px 2px rgba(123, 224, 160, 0.9); }
+/* each runner is its own lacquered figure (art lane, assets/pieces/run-*.webp), standing a little proud of the lane; the ones in front glow */
+.trk-mark { position: absolute; top: -3px; left: 0; width: 34px; height: 27px; background: center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6)); transition: left 0.35s ease-out; }
+.trk-mark[data-runner='0'] { background-image: url(../assets/pieces/run-turtle.webp); }
+.trk-mark[data-runner='1'] { background-image: url(../assets/pieces/run-fox.webp); }
+.trk-mark[data-runner='2'] { background-image: url(../assets/pieces/run-falcon.webp); }
+.trk-mark.lead { filter: drop-shadow(0 0 4px #7be0a0) drop-shadow(0 0 2px #7be0a0); }
 .trk-dist { font-style: normal; font-weight: 800; font-size: 14px; color: #fffdf6; text-align: center; }
 @media (orientation: landscape) and (max-height: 430px) {
   .trackpick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; justify-items: center; }

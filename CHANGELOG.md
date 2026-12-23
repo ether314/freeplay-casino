@@ -4,6 +4,31 @@
 - Gumdrop Falls says "Paid" for the whole return, so it no longer reads as profit.
 - The wallet holds whole hundredths: some slot pays had left fractions behind.
 
+## Art lane: Track Pick's runners (2026-12-23)
+
+- The turtle, fox and falcon are rendered figures on their lanes (they were three identical gold dots), and the lobby picture races the same three in place of marbles.
+
+## Art lane: a real city behind Stack Tower (2026-12-23)
+
+- The night skyline is rebuilt in Blender: three depths of buildings with window grids, water tanks and antennas, a cratered moon with its halo, stars and clouds, in place of one row of flat black blocks.
+
+## Art lane: a pump at Balloon Pump (2026-12-23)
+
+- Balloon Pump and its Boost have a rendered brass floor pump with a hose to the balloon's knot; its handle strokes as the pumps count up.
+
+## Art lane: Quick Draw's arcade button (2026-12-23)
+
+- Quick Draw's pad is a rendered arcade dome button with a chrome bezel: purple while waiting, red if too early, green to go, gold on a hit.
+
+## Features lane: room between the chip columns (2026-12-23)
+
+- On narrow phones the chip history and daily totals no longer run their columns together.
+- Gem Dig's start card says that a count includes the corners.
+
+## Art lane: the urn at Urn Draw (2026-12-23)
+
+- Urn Draw and its Boost show the urn the balls are drawn from: a rendered glass urn holding the game's three red, two blue and one gold.
+
 ## Features lane: today at a glance (2026-12-23)
 
 - The Progress page's Today card lists what you can still claim.

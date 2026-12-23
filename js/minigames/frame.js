@@ -126,7 +126,8 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   // what a screen reader is told: a round's result, and what a game says while it runs. The card alone is silent unless the
   // focus happens to move to it.
   const voice = h('p', { class: 'sr-only mg-voice', role: 'status' });
-  const say = (text) => { voice.textContent = text; };
+  // the same words again (a second bomb at the same score, "Show again") would not be announced: a trailing space makes them new
+  const say = (text) => { voice.textContent = text && voice.textContent === text ? `${text}\u00a0` : text; };
   const el = h(
     'section',
     { class: 'mg', 'aria-label': title },

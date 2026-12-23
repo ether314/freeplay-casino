@@ -37,3 +37,8 @@
 .urn-die.ball-blue b { background-image: url(../assets/pieces/ball-blue.webp); }
 .urn-die.ball-gold b { background-image: url(../assets/pieces/ball-gold.webp); }
 .urn-die.scoring { background: rgba(242, 199, 92, 0.32); border-color: #fff3c4; color: #fffdf6; }
+
+/* The urn the balls come from (art lane, assets/pieces/urn.webp): three red, two blue and one gold, as the game holds them. It draws with
+   replacement, so the urn stays full. */
+.urn-board::before { content: ''; display: block; width: 96px; height: 96px; margin: -10px auto 4px; background: url(../assets/pieces/urn.webp) center / contain no-repeat; filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.55)); }
+@media (max-height: 700px) { .urn-board::before { display: none; } } /* short screens keep the room for the Deal button */

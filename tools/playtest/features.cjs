@@ -2096,6 +2096,11 @@ const scenarios = {
     await finished(page, 8000);
     const heard = (await page.evaluate(() => window.__sfxLog)).map((e) => e.name);
     t.check('no round-start sound: the card only stepped aside', !heard.includes('chip') && heard.includes('chime'), JSON.stringify(heard));
+    const once = await page.locator('.mg-voice').textContent();
+    await page.locator('.mg-overlay button', { hasText: 'Show again' }).click();
+    const twice = await page.locator('.mg-voice').textContent();
+    t.check('a second showing is said too, as new words to a screen reader', /^Round \d+: /.test(once) && twice !== once && twice.trim() === once, JSON.stringify([once, twice]));
+    await finished(page, 8000);
     const lit = await page.evaluate(() => window.__lit);
     t.check('the missed gem lights with the card away', lit.some(([i, away]) => i === 0 && away), JSON.stringify(lit));
     const marks = await page.locator('.ge-pad').evaluateAll((els) => els.map((e) => ['answer', 'wrong'].filter((c) => e.classList.contains(c)).join('')));
@@ -2488,8 +2493,10 @@ const scenarios = {
     const page = await t.page();
     await open(page, t.base, '#/memory');
     await start(page);
-    const faces = await page.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src').split('/').pop().replace('.svg', '')));
-    const name = (i) => faces[i][0].toUpperCase() + faces[i].slice(1);
+    const faces = await page.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src').split('/').pop()));
+    // the symbol in a picture's file name: "coin-128.webp", "gem-diamond.webp", "sym-vegas-bell.webp", "bars-128.webp"
+    const sym = (f) => f.replace(/\.\w+$/, '').replace(/-128$/, '').replace(/^(gem|sym-vegas)-/, '').replace(/^bars$/, 'bar');
+    const name = (i) => sym(faces[i])[0].toUpperCase() + sym(faces[i]).slice(1);
     const other = faces.findIndex((f) => f !== faces[0]);
     const twin = faces.findIndex((f, i) => i && f === faces[0]);
     const card = (i) => page.locator('.gp-card').nth(i);
@@ -2600,7 +2607,7 @@ const scenarios = {
     t.check('the key is one line at 320 px', keyRows === 1, String(keyRows));
     t.check('a key names the marks', (await page.locator('.lp-key').isVisible()) && /▲ higher.*▼ lower.*✓ right/.test(key), key);
     const voice = await page.locator('.mg-voice').textContent();
-    t.check('the hints are said', voice === '5 5 5: first lower, second right, third higher.', voice);
+    t.check('the hints are said', voice.trim() === '5 5 5: first lower, second right, third higher.', voice);
     const fits = await page.evaluate(() => {
       const list = document.querySelector('.lp-history').getBoundingClientRect();
       return document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.lp-mark')].every((m) => { const r = m.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.height < 36 && list.width > 0; });
@@ -2641,6 +2648,28 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const tall = await page.locator('.arcade-first, .arcade-perfect, .arcade-share').evaluateAll((els) => els.filter((e) => e.offsetParent && e.getClientRects().length && e.getBoundingClientRect().height > 1.7 * parseFloat(getComputedStyle(e).fontSize) * 1.2).map((e) => e.textContent));
     t.check('every note is one line', (await page.locator('.arcade-first').count()) > 0 && tall.length === 0, JSON.stringify(tall));
+  },
+
+  async historygaps(t) {
+    // At 320 px the chip history's columns stay apart and the table needs no sideways scroll, with large amounts.
+    const rows = [['win', 'blackjack', 9999900, 12345600], ['bet', 'slots', 250000, 2345700], ['claim', null, 100000, 2595700]].map(([k, g, a, b], i) => ({ t: Date.now() - i * 1000, k, g, a, b }));
+    const page = await t.page({ seed: { history: rows } });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, t.base, '#/progress');
+    const measure = (sel) => page.locator(sel).evaluate((w) => {
+      const ink = (cell) => { const r = document.createRange(); r.selectNodeContents(cell); return r.getBoundingClientRect(); };
+      let least = 999;
+      for (const tr of w.querySelectorAll('tr')) {
+        const boxes = [...tr.children].map(ink);
+        for (let i = 1; i < boxes.length; i++) least = Math.min(least, boxes[i].left - boxes[i - 1].right);
+      }
+      return { least: Math.round(least), over: w.scrollWidth - w.clientWidth, rows: w.querySelectorAll('tbody tr').length };
+    });
+    const got = await measure('.pg-history');
+    t.check('chip history: columns stay 5 px apart or more, with no sideways scroll', got.rows === 3 && got.least >= 5 && got.over <= 0, JSON.stringify(got));
+    const days = await measure('.pg-days:has(tbody tr) >> nth=0');
+    if (process.env.SHOTS) await page.locator('.pg-days:has(tbody tr)').first().screenshot({ path: `${process.env.SHOTS}/days.png` });
+    t.check('daily totals: columns stay 4 px apart or more, with no sideways scroll', days.rows >= 1 && days.least >= 4 && days.over <= 0, JSON.stringify(days));
   },
 
   async echolead(t) {

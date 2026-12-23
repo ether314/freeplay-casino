@@ -468,17 +468,23 @@ def s_latticewalk():
     sphere(0.3, lacquer("#12a88a", 0.05), at(0, 0, 0.7))
 
 
-def s_urndraw():
-    studio(17, 8.0, (0, 0, 1.75))
+def urn_with_balls(y0=0.6):
+    """The glass urn on its brass foot with the game's six balls in it (three red, two blue, one gold); y0 is where it stands."""
     glass = mat("#eef6ff", 0.015, trans=1.0, ior=1.3)
     prof = [(0.0, 0.62), (0.9, 0.66), (1.55, 1.1), (1.8, 1.9), (1.66, 2.65), (1.25, 3.15), (1.15, 3.3), (1.4, 3.55),
             (1.34, 3.56), (1.08, 3.32), (1.18, 3.12), (1.58, 2.62), (1.72, 1.9), (1.48, 1.14), (0.88, 0.72), (0.0, 0.7)]
-    lathe(prof, glass, (0, 0.6, 0))
-    lathe([(0.0, 0.0), (1.25, 0.0), (1.3, 0.12), (0.75, 0.3), (0.55, 0.5), (0.95, 0.64), (0.0, 0.66)], brass(), (0, 0.6, 0))
-    ring(1.4, 0.07, brass(), (0, 0.6, 3.56))
+    lathe(prof, glass, (0, y0, 0))
+    lathe([(0.0, 0.0), (1.25, 0.0), (1.3, 0.12), (0.75, 0.3), (0.55, 0.5), (0.95, 0.64), (0.0, 0.66)], brass(), (0, y0, 0))
+    ring(1.4, 0.07, brass(), (0, y0, 3.56))
     red, blue, au = lacquer("#d01020", 0.04), lacquer("#1546d8", 0.04), gold(0.14)
-    for x, y, z, m in [(-0.72, 0.4, 1.34, red), (0.04, 0.0, 1.2, au), (0.74, 0.5, 1.36, blue), (-0.4, 1.1, 1.52, blue), (0.5, 1.2, 1.55, red), (0.05, 0.55, 2.02, red)]:
-        sphere(0.45, m, (x, y, z))
+    for x, y, z, m in [(-0.72, -0.2, 1.34, red), (0.04, -0.6, 1.2, au), (0.74, -0.1, 1.36, blue), (-0.4, 0.5, 1.52, blue), (0.5, 0.6, 1.55, red), (0.05, -0.05, 2.02, red)]:
+        sphere(0.45, m, (x, y0 + y, z))
+    return red, blue, au
+
+
+def s_urndraw():
+    studio(17, 8.0, (0, 0, 1.75))
+    red, blue, au = urn_with_balls()
     for x, m in [(-2.35, red), (0.0, au), (2.35, blue)]:
         sphere(0.55, m, (x, -1.45 if x == 0 else -0.9, 0.55))
 
@@ -761,18 +767,99 @@ def s_bracketpick():
         tube([(3.05 + sx * 0.82, 0, 2.15), (3.05 + sx * 1.35, 0, 2.0), (3.05 + sx * 1.22, 0, 1.45), (3.05 + sx * 0.66, 0, 1.35)], 0.075, g)
 
 
+def _eye(x, z, y, r=0.09):
+    sphere(r, lacquer("#0b0806", 0.03), (x, y, z))
+    sphere(r * 0.34, mat("#ffffff", 0.3, emit=2.2), (x + r * 0.3, y - r, z + r * 0.34))
+
+
+def run_turtle():
+    """Track Pick's turtle: a little lacquered figure heading along +x, standing near z = 0."""
+    skin = lacquer("#6fbf4a", 0.2)
+    shell, scute, rim = lacquer("#2f7a2c", 0.12), lacquer("#8a6a1e", 0.14), lacquer("#d9b84a", 0.18)
+    for x, y in ((-0.75, 0.35), (0.55, 0.35), (-0.62, -0.45), (0.68, -0.45)):
+        sphere(0.3, skin, (x, y, 0.3), (1.0, 0.9, 1.1))
+    sphere(1.0, shell, (-0.1, 0, 0.72), (1.18, 0.85, 0.86))
+    sphere(1.0, rim, (-0.1, 0, 0.58), (1.27, 0.92, 0.2))
+    for x, z, r in ((-0.12, 1.38, 0.3), (-0.72, 1.1, 0.25), (0.5, 1.1, 0.25), (-0.42, 0.78, 0.21), (0.2, 0.8, 0.22), (0.8, 0.76, 0.16), (-0.98, 0.74, 0.16)):
+        depth = 0.85 * math.sqrt(max(0.0, 1 - ((x + 0.1) / 1.18) ** 2 - ((z - 0.72) / 0.86) ** 2))
+        sphere(r, scute, (x, -depth + 0.03, z), (1.0, 0.3, 0.8))
+    sphere(0.3, skin, (1.18, -0.1, 0.72), (1.3, 0.9, 0.85))
+    sphere(0.44, skin, (1.52, -0.1, 0.98), (1.05, 0.9, 0.95))
+    _eye(1.68, 1.12, -0.5, 0.11)
+    tube([(1.62, -0.5, 0.86), (1.78, -0.45, 0.83), (1.94, -0.36, 0.88)], 0.02, mat("#1d4015", 0.5), smooth=True)
+    sphere(0.22, skin, (-1.4, 0, 0.56), (1.3, 0.7, 0.6))
+
+
+def run_fox():
+    """Track Pick's fox: a little lacquered figure heading along +x, standing near z = 0."""
+    fur, white, dark = lacquer("#e8701a", 0.24), lacquer("#fff6ea", 0.26), lacquer("#2c1a12", 0.22)
+    for x, lean, y in ((-0.7, -34, 0.25), (0.45, 30, 0.25), (-0.55, 22, -0.3), (0.62, -24, -0.3)):
+        a = math.radians(lean)
+        tube([(x, y, 0.85), (x + math.sin(a) * 0.62, y, 0.85 - math.cos(a) * 0.62)], 0.11, dark, smooth=False)
+    sphere(0.56, fur, (-0.05, 0, 0.98), (1.5, 0.8, 0.86))
+    sphere(0.36, white, (0.45, -0.22, 0.84), (1.15, 0.8, 0.9))
+    sphere(0.34, fur, (-1.18, 0.05, 1.3), (1.5, 0.75, 0.78), (0, 34, 0))
+    sphere(0.21, white, (-1.6, 0.0, 1.6), (1.35, 0.75, 0.8), (0, 38, 0))
+    sphere(0.44, fur, (0.98, -0.1, 1.42), (1.0, 0.85, 0.95))
+    sphere(0.24, white, (1.16, -0.34, 1.24), (1.35, 0.8, 0.75))
+    sphere(0.2, fur, (1.36, -0.2, 1.38), (1.7, 0.75, 0.7), (0, 12, 0))
+    sphere(0.09, dark, (1.72, -0.28, 1.36))
+    for x, y, tip in ((0.7, 0.1, -0.12), (1.08, -0.3, 0.06)):
+        prism([(-0.21, 0.0), (0.21, 0.0), (tip, 0.6)], 0.14, fur, (x, y, 1.72), (90, 0, 0), round_=0.04)
+        prism([(-0.1, 0.06), (0.1, 0.06), (tip * 0.75, 0.38)], 0.04, dark, (x, y - 0.1, 1.72), (90, 0, 0), round_=0.01)
+    _eye(1.14, 1.54, -0.5, 0.085)
+
+
+def run_falcon():
+    """Track Pick's falcon: a little lacquered figure heading along +x, standing near z = 0."""
+    back, wing, bar = lacquer("#a47c5c", 0.2), lacquer("#80604a", 0.18), lacquer("#d8b48a", 0.2)
+    breast, beak, hook = lacquer("#f2e2c4", 0.26), lacquer("#f2b21e", 0.14), lacquer("#3a3038", 0.16)
+    prism([(-1.0, 0.06), (-1.85, 0.3), (-1.92, -0.04), (-1.82, -0.34), (-0.95, -0.22)], 0.22, wing, (0, 0.05, 0.9), (90, 0, 0), round_=0.05)
+    far = [(0.35, 0.0), (0.0, 0.75), (-0.72, 1.28), (-0.62, 0.55), (-0.45, 0.0)]
+    prism(far, 0.1, back, (0.22, 0.55, 1.1), (90, 0, 0), round_=0.03)
+    sphere(0.56, back, (-0.1, 0, 0.92), (1.65, 0.75, 0.82), (0, -10, 0))
+    sphere(0.42, breast, (0.28, -0.2, 0.82), (1.45, 0.8, 0.82), (0, -12, 0))
+    for x, z in ((0.1, 0.72), (0.34, 0.66), (0.55, 0.8), (0.3, 0.88)):
+        sphere(0.035, wing, (x, -0.55, z), (1.6, 0.5, 0.8))
+    sphere(0.4, back, (0.9, -0.1, 1.38))
+    sphere(0.27, breast, (1.02, -0.3, 1.26), (1.0, 0.8, 0.9))
+    sphere(0.12, hook, (0.98, -0.45, 1.22), (0.6, 0.6, 1.7), (0, 20, 0))  # the falcon's dark moustache
+    prism([(0.0, 0.17), (0.3, 0.1), (0.46, -0.1), (0.36, -0.12), (0.26, -0.04), (0.0, -0.1)], 0.16, beak, (1.2, -0.12, 1.4), (90, 0, 0), round_=0.04)
+    prism([(0.3, 0.09), (0.46, -0.1), (0.36, -0.12)], 0.18, hook, (1.2, -0.13, 1.4), (90, 0, 0), round_=0.01)
+    _eye(1.06, 1.48, -0.46, 0.095)
+    near = [(0.42, 0.0), (0.28, 0.55), (-0.2, 1.12), (-1.12, 1.55), (-0.98, 1.16), (-1.2, 1.0), (-0.92, 0.78), (-1.06, 0.55), (-0.68, 0.34), (-0.6, -0.06), (0.0, -0.22)]
+    prism(near, 0.12, wing, (0.02, -0.5, 1.02), (90, 0, 0), round_=0.04)
+    for a, b in (((0.0, 0.3), (-0.88, 1.34)), ((-0.1, 0.12), (-0.94, 0.86)), ((-0.14, -0.04), (-0.82, 0.44))):
+        tube([(a[0] + 0.02, -0.59, a[1] + 1.02), (b[0] + 0.02, -0.59, b[1] + 1.02)], 0.032, bar, smooth=False)
+    for x in (0.05, 0.4):
+        tube([(x, -0.3, 0.5), (x - 0.12, -0.3, 0.3), (x + 0.1, -0.35, 0.22)], 0.05, beak, smooth=False)
+
+
+def grouped(build, loc, scale=1.0, rot=(0, 0, 0)):
+    """Builds a figure at the origin, then stands all of it at loc, scaled and turned as one."""
+    before = set(bpy.context.scene.collection.all_objects)
+    build()
+    hub = bpy.data.objects.new("hub", None)
+    bpy.context.scene.collection.objects.link(hub)
+    for o in bpy.context.scene.collection.all_objects:
+        if o not in before and o is not hub and o.parent is None:
+            o.parent = hub
+    return place(hub, loc, rot, (scale, scale, scale))
+
+
 def s_trackpick():
     studio(46, 10.0, (0, -0.1, 0.2))
     bed, rail = maple(), walnut()
     reach = (0.3, 0.55, 0.82)
-    colors = ("#7a3ae0", "#e01436")
     for i, f in enumerate(reach):
         y = 1.6 - i * 1.6
         box((8.4, 1.05, 0.2), bed, (0, y, 0.1), round_=0.04)
         for s in (-1, 1):
             box((8.4, 0.2, 0.42), rail, (0, y + s * 0.62, 0.21), round_=0.09)
         x = -3.7 + f * 6.6
-        sphere(0.46, gold(0.12) if i == 2 else lacquer(colors[i], 0.04), (x, y, 0.66))
+        # the turtle on the far lane, the fox in the middle, the falcon nearest; each figure's feet on the bed
+        build, size, lift = ((run_turtle, 0.66, 0.2), (run_fox, 0.68, 0.04), (run_falcon, 0.72, 0.62))[i]  # (the falcon is in the air)
+        grouped(build, (x, y, lift), size)
         cyl(0.24, 0.04, brass(), (-3.75, y, 0.22))
     black, white = lacquer("#121216", 0.25), lacquer("#f4f2ee", 0.25)
     for k in range(18):

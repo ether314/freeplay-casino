@@ -70,7 +70,7 @@ const STAGES = [
   ['.ftn-tray', 'css/fantanskin.css'], // Fan-Tan: porcelain buttons, a brass cup and the croupier's bamboo wand (css/fantanskin.css)
   ['.bg-card', 'css/bingoskin.css'], // Bingo: a lacquered ball for the call and glossy marker chips on called squares (css/bingoskin.css)
   ['.mbx-row', 'css/mailskin.css'], // Mailbox Mix: brass post-office doors, each with a colored envelope (css/mailskin.css)
-  ['.chuck .ck-picks, .sicbo .sb-bets', 'css/dicebetskin.css'], // Sic Bo and Chuck-a-luck: a rendered die on each number's button (css/dicebetskin.css)
+  ['.qd-pad', 'css/reactionskin.css'], ['.chuck .ck-picks, .sicbo .sb-bets', 'css/dicebetskin.css'], // Sic Bo and Chuck-a-luck: a rendered die on each number's button (css/dicebetskin.css)
   ['.wsc-board', 'css/scaleskin.css'], // Weighing Scale: a brass beam, post and hanging pans (css/scaleskin.css)
   ['.lad-rung', 'css/ladderskin.css'], // Ladder: rendered wooden rungs on brass rails (css/ladderskin.css)
   ['.vk-card', 'css/vaultskin.css'], // Vault Key: rendered vault doors, a gold key and a padlock (css/vaultskin.css)
