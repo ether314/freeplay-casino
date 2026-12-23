@@ -1,4 +1,4 @@
-// Captures the felt or board of nine table and card games in play (and Crash, Mines and Keno, which need scripted play; Plinko's card is a Blender render, tools/assets/game-covers.py), for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
+// Captures the felt or board of nine table and card games in play (and Crash and Mines, which need scripted play; the Plinko and Keno cards are Blender renders, tools/assets/game-covers.py), for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
 // stream (every crypto.getRandomValues draw comes from one fixed generator), so a capture is the same hand every time. The cards are composed into
 // covers by tools/assets/table-covers.py.
 //   node tools/assets/table-covers.cjs <out dir> [--only baccarat,roulette]     (needs Playwright with Chromium; about a minute)
@@ -18,10 +18,9 @@ const GAMES = {
   threecard: ['.tcp-felt', 4, true],
   roulette: ['.rl-top', 1, false],
   bridgehands: ['.bhd-board', 7, true],
-  // the three that need scripted play (SCRIPTS below)
+  // the two that need scripted play (SCRIPTS below)
   crash: ['.crash-screen', 4, false],
   mines: ['.mn-grid', 6, false],
-  keno: ['.kn-board', 5, false],
   wheel: ['.wheel-screen', 8, false],
   // the seven sin machines: the stage as it first opens (title plate, reel frame, the sin's own scenery), no spin
   ...Object.fromEntries(['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'].map((id, i) => [id, ['.stage', SIN_SEEDS[i], false]])),
@@ -52,13 +51,6 @@ const SCRIPTS = {
   wheel: async (page) => {
     await page.addStyleTag({ content: '.wheel-game .wheel-screen { padding-top: 18px !important; }' });
     await page.waitForTimeout(400);
-  },
-  keno: async (page) => {
-    await page.locator('.game button:has-text("Quick pick")').first().click();
-    await page.waitForTimeout(300);
-    await page.locator('.game button.btn-primary:has-text("Play")').first().click();
-    for (let k = 0; k < 80; k++) { if (/matched/i.test(await page.locator('.dice-message').innerText())) break; await page.waitForTimeout(150); }
-    await page.waitForTimeout(1800); // the burst of particles after the draw has faded
   },
 };
 const out = process.argv[2];

@@ -1,3 +1,7 @@
+## Art lane: Keno's lobby picture is rendered balls (2026-12-23)
+
+- It was a screenshot of the number grid. It is now a brass tray of glossy numbered balls, with three still falling.
+
 ## Art lane: a real Plinko board in the lobby (2026-12-23)
 
 - Plinko's lobby picture was a screenshot of the flat board. It is now a rendered one: a gold rim, chrome pegs, glossy balls mid-drop and raised enamel buckets.

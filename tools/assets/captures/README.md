@@ -33,7 +33,7 @@ Each table cover shows one seeded frame of its game. "Frame-only" means the audi
 | Plinko | `cover-plinko.webp` | a Blender render (`tools/assets/game-covers.py`), no capture |
 | Crash | `cover-crash.webp` | frame-only |
 | Mines | `cover-mines.webp` | changed (gem tiles, rebuilt 2026-12-16) |
-| Keno | `cover-keno.webp` | frame-only |
+| Keno | `cover-keno.webp` | a Blender render (`tools/assets/game-covers.py`), no capture |
 | Pride | `cover-pride.webp` | frame-only |
 | Greed | `cover-greed.webp` | frame-only |
 | Wrath | `cover-wrath.webp` | frame-only |
@@ -52,7 +52,7 @@ Reproducibility log: 2026-12-16, a third capture of Mines (a new browser run, `t
 
 | Generator | Covers | Input | Size | Re-render at 1020 px |
 |---|---|---|---|---|
-| `tools/assets/table-covers.py` | the 16 played-by-hand games (Baccarat, Dragon Tiger, Three Card, Roulette, Bridge Hands, Lucky Wheel, Crash, Mines, Keno, Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust) | a capture from `table-covers.cjs` (2x; Mines' 3x capture is 1140 px) | 510 by 312 | yes, from a 3x capture of the game; a new framing, so a resolution step only |
+| `tools/assets/table-covers.py` | the 15 played-by-hand games (Baccarat, Dragon Tiger, Three Card, Roulette, Bridge Hands, Lucky Wheel, Crash, Mines, Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust) | a capture from `table-covers.cjs` (2x; Mines' 3x capture is 1140 px) | 510 by 312 | yes, from a 3x capture of the game; a new framing, so a resolution step only |
 | `tools/assets/card-covers.py` | card-hand games | drawn | 510 by 312 | needs its own composition at 1020 |
 | `tools/assets/card-hands.py` | card hands, incl. Walk | drawn (no capture) | 510 by 312 | needs its own composition at 1020 |
 | `tools/assets/puzzle-covers.py` | puzzle games (the rest, about 90) | drawn | varies | needs its own composition |
