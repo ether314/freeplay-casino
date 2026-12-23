@@ -1353,12 +1353,40 @@ def s_reaction():
         sphere(0.085, mat("#ffe070", 0.2, emit=2.5 if i % 2 else 0.3), (1.99 * math.cos(a), 1.99 * math.sin(a), 0.36))
 
 
+def woven_bowl():
+    """The game's own basket (tools/assets/catch-pieces.py), at the scene's size: stakes, weavers passing outside one and inside the next, and a twisted gold rim."""
+    depth, stakes, rows = 1.3, 26, 7
+
+    def rad(t):
+        return 1.5 + 0.78 * math.sin(t * math.pi / 2) ** 0.8
+
+    stake = mat("#8a5410", 0.4, coat=0.6)
+    straws = [mat(c, 0.34, coat=0.6) for c in ("#dc9c2e", "#bc7c16", "#eab446")]
+    for k in range(stakes):
+        a = 2 * math.pi * (k + 0.5) / stakes
+        tube([(rad(t / 12) * math.cos(a), rad(t / 12) * math.sin(a), depth * t / 12) for t in range(13)], 0.045, stake, smooth=False)
+    for row in range(rows):
+        t = (row + 0.5) / rows
+        pts = []
+        for n in range(stakes * 10):
+            a = 2 * math.pi * n / (stakes * 10)
+            r = rad(t) + 0.062 * math.cos(a * stakes / 2 + row * math.pi)
+            pts.append((r * math.cos(a), r * math.sin(a), depth * t))
+        tube(pts, 0.083, straws[row % 3], cyclic=True, smooth=False)
+    lathe([(0.0, 0.06)] + [(rad(j / 8) - 0.02, max(0.06, depth * j / 8)) for j in range(9)], mat("#4a2606", 0.9, spec=0.1))
+    for phase in (0.0, math.pi):
+        pts = []
+        for n in range(720):
+            a = 2 * math.pi * n / 720
+            tw = a * 30 + phase
+            r = 2.28 + 0.052 * math.cos(tw)
+            pts.append((r * math.cos(a), r * math.sin(a), depth + 0.052 * math.sin(tw)))
+        tube(pts, 0.07, gold(0.24), cyclic=True, smooth=False)
+
+
 def s_catch():
     studio(16, 8.6, (0, 0, 2.05))
-    lathe([(0.0, 0.0), (1.25, 0.0), (1.9, 0.45), (2.25, 1.2), (2.34, 1.34), (2.16, 1.36), (1.8, 0.62), (1.18, 0.18), (0.0, 0.18)], gold(0.24))
-    ring(2.25, 0.11, brass(), (0, 0, 1.33))
-    for z, r in ((0.45, 1.93), (0.85, 2.12)):
-        ring(r, 0.05, brass(), (0, 0, z))
+    woven_bowl()
     rnd = random.Random(8)
     for x, y in ((-0.6, 0.65), (0.65, 0.6), (-1.15, -0.05), (1.15, 0.05), (0.0, -0.5)):  # the diamonds already caught, heaped
         brilliant(DIAMOND_SHADES, (x, y, 1.2 + rnd.uniform(0, 0.18)), (rnd.uniform(-44, -16), rnd.uniform(-24, 24), rnd.uniform(0, 45)), 0.62)

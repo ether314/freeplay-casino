@@ -1,3 +1,7 @@
+## Art lane: Gem Catch's lobby picture shows the woven basket (2026-12-23)
+
+- The lobby tile had a smooth gold bowl; it now shows the basket the game draws.
+
 ## Art lane: a woven basket and a real bomb in Gem Catch (2026-12-23)
 
 - The basket is now woven strand by strand with a twisted gold rim, where it was a dark flat tray.
