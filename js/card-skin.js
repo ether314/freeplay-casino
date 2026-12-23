@@ -34,10 +34,10 @@ const BACKS = ['.tcp-card.back', '.card > .card-inner > .back', '.pr-slot > .pr-
 // Dice are dressed by a script of their own (js/dice-skin.js), started once when the first die is drawn.
 const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top, .st-die, .sa-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die, .eos-die, .low-die, .lsp-die, .odd-die, .prd-die, .rng-die, .rsl-die, .shg-die, .nh-die, .rf-die, .hnt-cup, .prw-second, .yht-face, .sbx-die';
 let diceStarted = false;
-const COIN_SEL = '.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin';
+const COIN_SEL = '.coin3d, .cp-coin, .ft-coin, .lr-coin, .hrw-die, .rf-coin, .prw-coin';
 let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
 // the puzzle boards drawn in SVG, whose pieces get a rendered gloss (js/gloss-skin.js); their HTML tiles are in css/glossskin.css
-const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg, .gt-svg, .wjg-svg, .ldc-svg';
+const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg, .gt-svg, .ldc-svg';
 let glossStarted = false;
 const WIN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels'; // the small slots whose winning cells are marked (js/win-cells.js)
 let winStarted = false;
@@ -49,7 +49,7 @@ const STAGES = [
   ['.kn-board', 'css/kenoballs.css'],
   ['.wheel-game', 'css/wheelstage.css'],
   ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
-  ['.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin', 'css/coinskin.css'], // the in-game coins: rendered faces (css/coinskin.css)
+  ['.coin3d, .cp-coin, .ft-coin, .lr-coin, .hrw-die, .rf-coin, .prw-coin', 'css/coinskin.css'], // the in-game coins: rendered faces (css/coinskin.css)
   ['.wk-steps, .ew-track, .tb-balls', 'css/walkskin.css'], // the thin strips of Random Walk, Edge Walk and Two From the Bag: rendered slabs and balls (css/walkskin.css)
   ['.pk-card, .pc-coin', 'css/pickskin.css'], // Pick a Card and Pick a Coin: card backs, ivory faces and rendered coins (css/pickskin.css)
   ['.rps-hands', 'css/rpsskin.css'], // Rock Paper Scissors: a rendered stone, sheet of paper and scissors (css/rpsskin.css)

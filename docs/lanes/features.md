@@ -77,10 +77,10 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **The exported progress file leaves out last week's summary** (`lastWeek`), so a move to another browser drops the
-      line. Check: an export and import round trip keeps it.
-- [ ] **A timed round comes back from a hidden tab with a beat to get ready** (Whack-a-Gem, Gem Catch resume mid-action).
-      Check: after the tab returns, nothing moves for a moment and the card says so.
+- [ ] **High Striker's marker keeps running behind a dialog** (it has no pause hook, so the swing is wherever it is when
+      you return). Check: the marker stands still while covered.
+- [ ] **The mini-games' rules line says a round pauses** when you look away. Check: the line holds it.
+- [ ] **Stack Tower's result says how wide the last slab was** against the first. Check: the card names it.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -207,6 +207,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Whole-lobby runs
 
+- 2026-12-23, about 19:55 UTC, on `1c60a798a`: 500 routes, no page errors, exit 0 under `SMOKE_STRICT=1`.
+
 - 2026-12-23, about 17:50 UTC, on `a0464f118`: 500 routes, no page errors, exit 0 under `SMOKE_STRICT=1`.
 
 - 2026-12-23, about 15:45 UTC, the layout sweep on the 11 lane routes: `audit.cjs all` clean (layout, contrast, keyboard,
@@ -260,6 +262,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **A beat before a round resumes; last week in the export (2026-12-23).** Back from a hidden tab or a dialog, a round on
+  screen with something moving (an animation loop or a waiting timer) holds 900 ms under "Get ready…"; a still board
+  resumes at once. The progress file now carries `lastWeek` (the later week wins). Checks: `features.cjs` resumebeat,
+  lastweekfile.
 
 - **Said twice, heard twice (2026-12-23).** `say()` marks a repeated sentence as new, so a second "Show again" or a
   second bomb at the same score is announced. Checked at 320 px: Echo's longer best fits its box; the achievements list

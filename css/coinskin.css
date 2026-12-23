@@ -52,3 +52,15 @@ html body .prw-coin[data-cs] { width: 84px !important; height: 84px !important; 
 html body :is(.hrw-die.scoring, .prw-coin.win)[data-cs] { filter: drop-shadow(0 0 8px rgba(242, 199, 92, 0.95)); }
 html body .prw-coin.lose[data-cs] { filter: grayscale(0.7) brightness(0.7); }
 @media (orientation: landscape) and (max-height: 430px) { html body .prw-coin[data-cs] { width: 52px !important; height: 52px !important; } }
+
+/* Coin Pattern, First Tail, Longest Run and Roll and Flip draw their coins as inline gradients (art lane, 2026-12-23): the same rendered faces go over them,
+   told apart by the gradient's first color; a coin not yet flipped is the "?" coin. The letter stays in the page for screen readers. */
+html body :is(.cp-coin, .ft-coin, .lr-coin, .rf-coin):is([style*='#fff6c8'], [style*='#f3f3f7'], [style*='#f4f4f8'], [style*='#2a2740']) {
+  border: 0 !important; border-radius: 50% !important; box-shadow: none !important; font-size: 0 !important; text-shadow: none !important;
+  background: url('../assets/pieces/pick-coin.webp') center / contain no-repeat !important;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+html body :is(.cp-coin, .ft-coin, .lr-coin, .rf-coin)[style*='#fff6c8'] { background-image: url('../assets/coins/face-gold.webp') !important; }
+html body :is(.cp-coin, .ft-coin, .lr-coin, .rf-coin):is([style*='#f3f3f7'], [style*='#f4f4f8']) { background-image: url('../assets/coins/face-steel.webp') !important; }
+html body :is(.cp-coin, .ft-coin, .lr-coin, .rf-coin)[style*='#2a2740'] { opacity: 0.6; }
+

@@ -2384,6 +2384,7 @@ const scenarios = {
     await page.keyboard.press(`Digit${hole + 1}`);
     const held = await page.locator('.mg-score').textContent();
     await page.evaluate(() => document.getElementById('probe').remove());
+    await page.waitForSelector('.mg-ready', { state: 'hidden' }); // the round holds a beat after the dialog goes
     await page.waitForFunction(() => document.querySelector('.wg-hole img'), null, { timeout: 8000 });
     await page.keyboard.press(`Digit${(await up()) + 1}`);
     t.check('the key of the hole with the gem scores it, but not while a dialog is open', held === '0' && Number(await page.locator('.mg-score').textContent()) >= 10, `${held} then ${await page.locator('.mg-score').textContent()}`);
@@ -2670,6 +2671,45 @@ const scenarios = {
     const days = await measure('.pg-days:has(tbody tr) >> nth=0');
     if (process.env.SHOTS) await page.locator('.pg-days:has(tbody tr)').first().screenshot({ path: `${process.env.SHOTS}/days.png` });
     t.check('daily totals: columns stay 4 px apart or more, with no sideways scroll', days.rows >= 1 && days.least >= 4 && days.over <= 0, JSON.stringify(days));
+  },
+
+  async resumebeat(t) {
+    // Back from a dialog, a round with something moving holds still for a beat; a turn-based board does not wait.
+    const cover = (page) => page.evaluate(() => { const d = document.createElement('div'); d.className = 'modal-backdrop'; document.body.append(d); });
+    const uncover = (page) => page.evaluate(() => document.querySelector('.modal-backdrop').remove());
+    const page = await t.page();
+    await open(page, t.base, '#/whack');
+    await start(page);
+    await page.waitForTimeout(500);
+    await cover(page);
+    await page.waitForTimeout(100);
+    const held = await page.locator('.mg-time').textContent();
+    await uncover(page);
+    await page.waitForTimeout(500);
+    const beat = { shown: await page.locator('.mg-ready').isVisible(), time: await page.locator('.mg-time').textContent(), said: await page.locator('.mg-voice').textContent() };
+    t.check('a moving round waits a beat and says so', beat.shown && beat.time === held && beat.said === 'Get ready.', JSON.stringify([held, beat]));
+    await page.waitForFunction((was) => document.querySelector('.mg-time').textContent !== was, held, { timeout: 5000 });
+    t.check('then it runs on and the badge leaves', !(await page.locator('.mg-ready').isVisible()));
+    const pairs = await t.page();
+    await open(pairs, t.base, '#/memory');
+    await start(pairs);
+    await cover(pairs);
+    await uncover(pairs);
+    await pairs.waitForTimeout(100);
+    t.check('a still board does not wait', !(await pairs.locator('.mg-ready').isVisible()));
+  },
+
+  async lastweekfile(t) {
+    // The progress file carries last week's summary to another browser.
+    const past = { start: '2026-01-05', rounds: 12, games: 3, xp: 40 };
+    const from = await t.page({ seed: { lastWeek: past } });
+    await open(from, t.base, '#/progress');
+    const file = await from.evaluate(async () => (await import('/js/store.js')).exportProgress());
+    const to = await t.page();
+    await open(to, t.base, '#/progress');
+    await to.evaluate(async (f) => (await import('/js/store.js')).importProgress(f), file);
+    const got = (await state(to)).lastWeek;
+    t.check('the summary arrives with the file', JSON.stringify(got) === JSON.stringify(past), JSON.stringify(got));
   },
 
   async echolead(t) {
@@ -4727,7 +4767,7 @@ const scenarios = {
     await quick.waitForTimeout(4600); // longer than the longest wait for the green
     t.check('quick draw: no green behind a dialog', (await quick.locator('.qd-pad.go').count()) === 0);
     await uncover(quick);
-    await quick.waitForTimeout(100);
+    await quick.waitForSelector('.qd-label:has-text("Round 1 of 5")', { timeout: 4000 }).catch(() => {}); // after the get-ready beat
     t.check('quick draw: the round starts again', /Round 1 of 5/.test((await quick.locator('.qd-label').textContent()) || ''), await quick.locator('.qd-label').textContent());
 
     const echo = await t.page();

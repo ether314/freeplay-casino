@@ -5,6 +5,19 @@
 - Three Card Poker: if the Play bet is refused (a break started in another tab), the hand stays open instead of being folded.
 - Roulette leaves the keyboard in an open dialog when a spin ends.
 
+## Art lane: glass pitchers at Water Jugs (2026-12-23)
+
+- The 3-unit and 5-unit jugs are rendered glass pitchers, with spout and handle, and the water rises inside them.
+
+## Features lane: a moment to get ready (2026-12-23)
+
+- Coming back to a mini-game round shows "Get ready…" for a moment before it moves again.
+- An exported progress file now includes last week's summary.
+
+## Art lane: real coins in four more games (2026-12-23)
+
+- Coin Pattern, First Tail, Longest Run and Roll and Flip flip the rendered gold and silver coins, with a "?" coin before the flip (they were flat painted discs).
+
 ## Art lane: real card backs on the pick games (2026-12-23)
 
 - Ace First, Card Run, Pick a Color, Pick a Rank, Pick a Suit, Plus Three, Three Color and their Boosts showed blue striped placeholders; they now wear the casino's rendered card back and faces.

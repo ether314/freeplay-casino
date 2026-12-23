@@ -5,6 +5,10 @@
 .wjg-svg { display: block; width: 100%; height: auto; }
 .wjg-jug { fill: rgba(255, 255, 255, 0.06); stroke: rgba(255, 255, 255, 0.75); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .wjg-tick { stroke: rgba(255, 255, 255, 0.55); stroke-width: 2; }
+/* with the rendered pitchers in, the drawn outline steps aside; the water shows through the glass */
+.wjg-svg.has-art .wjg-jug { display: none; }
+.wjg-svg.has-art .wjg-water { opacity: 0.85; }
+.wjg-surface { opacity: 0.55; }
 .wjg-cap { fill: var(--text); font-family: var(--display); font-size: 13px; font-weight: 800; }
 .wjg-moves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
 .wjg-pill { min-height: 24px; padding: 3px 4px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); text-align: center; font-size: 11px; font-weight: 700; line-height: 1.2; color: var(--muted, #b9b2c9); }

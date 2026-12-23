@@ -1362,3 +1362,4 @@ Format: `date | lane | files | item unblocked | commit`
 2026-12-23, art lane changed `js/games/bracketpick.js` and `css/bracketpick.css` (games): the winners' slots carry `data-player`, and each entrant shows a rendered gem. No change to odds or money.
 2026-12-23, art lane changed `css/ropeslides.css` (games): the track is two rows (7-12 above 0-6) with a rendered rope or slide for each jump in the gap. CSS only.
 2026-12-23, art lane changed `js/games/presswin.js` and `css/presswin.css` (games): the coin and second token carry `data-face` and an `air` class, and show renders; the words stay in the DOM. No change to odds or money.
+2026-12-23, art lane changed `js/games/waterjugs.js` and `css/waterjugs.css` (games): rendered pitchers over the water, a surface line; the drawn outline shows only if the picture fails. No change to odds or money.

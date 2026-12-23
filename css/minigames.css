@@ -2044,3 +2044,6 @@ html body .mg .lp-row .lp-digit.right { border-color: #7cf2b0; box-shadow: 0 0 0
   body :is(.pg-history, .pg-days) .pg-table :is(th, td) + :is(th, td) { padding-left: 4px; }
   body .pg-days .pg-table { font-size: 0.7rem; } /* five money columns: the room the padding takes comes from the figures */
 }
+/* A round coming back from a hidden tab or a dialog holds still for a beat (js/minigames/frame.js). */
+.mg-ready { position: absolute; z-index: 3; top: 42%; left: 50%; transform: translate(-50%, -50%); margin: 0; padding: 10px 18px; border-radius: 999px; background: #2a1650; color: #fff3c4; border: 2px solid #ffd45e; font-weight: 800; white-space: nowrap; pointer-events: none; }
+.mg-ready[hidden] { display: none; }
