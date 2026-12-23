@@ -472,18 +472,82 @@ async function main() {
     JSON.stringify({ rounds: manyRounds.getState().roundsToday, betAfter500, lock: manyRounds.lockReason() && manyRounds.lockReason().kind }),
   );
 
-  // 24. Lifetime counters add up: wagered and won sum the bets and payouts, and biggestWin is the largest payout.
+  // 24. Lifetime counters add up: wagered and won sum the bets and payouts, and biggestWin is the most one round won.
   const lifeTotals = await loadModule(JSON.stringify({ ...base, xp: 0 }));
   lifeTotals.placeBet(100);
-  lifeTotals.placeBet(300);
   lifeTotals.payout(1000);
+  lifeTotals.finishRound();
+  lifeTotals.placeBet(300);
   lifeTotals.payout(250);
+  lifeTotals.finishRound();
   const lifetime = lifeTotals.getState().stats;
   check(
     'lifetime counters add up: wagered, won and the biggest win',
-    lifetime.wagered === 400 && lifetime.won === 1250 && lifetime.biggestWin === 1000,
-    JSON.stringify({ wagered: lifetime.wagered, won: lifetime.won, biggestWin: lifetime.biggestWin }),
+    lifetime.wagered === 400 && lifetime.won === 1250 && lifetime.biggestWin === 900 && lifetime.wins === 1,
+    JSON.stringify({ wagered: lifetime.wagered, won: lifetime.won, biggestWin: lifetime.biggestWin, wins: lifetime.wins }),
   );
+
+  // 24b. A push is not a win: the stake back unlocks neither Winner nor Big hit and counts no weekly payout; a return above
+  // the stake does. Two bets in one round are one stake; part of a stake back is not a win either.
+  const { ACHIEVEMENTS: winDefs } = await import(pathToFileURL(path.join(JS, 'features', 'achievements.js')).href);
+  const winMet = (s) => ['first-win', 'big-hit'].filter((id) => winDefs.find((a) => a.id === id).test(s)).join();
+  const tbl = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 100000 }));
+  const play = (bets, returns) => {
+    for (const bet of bets) tbl.placeBet(bet);
+    for (const ret of returns) tbl.payout(ret);
+    tbl.finishRound();
+    const s = tbl.getState();
+    return { met: winMet(s), wins: s.stats.wins, best: s.stats.biggestWin, week: s.week.payouts };
+  };
+  tbl.setCurrentGame('dice');
+  const push = play([5000], [5000]);
+  const doubled = play([2000, 2000], [4000]); // blackjack: doubled, then a push
+  const part = play([5000], [1000]);
+  const slots = play([1000], [400, 600]); // two payouts that only give the stake back
+  const float = play([100], [100.00000000000001]);
+  const winner = play([5000], [10000]);
+  const game = tbl.getState().games.dice;
+  check(
+    'a push or part of the stake back is not a win; a return above the stake is',
+    [push, doubled, part, slots, float].every((r) => r.met === '' && r.wins === 0 && r.best === 0 && r.week === 0) &&
+      winner.met === 'first-win,big-hit' && winner.wins === 1 && winner.best === 5000 && winner.week === 1 && game.biggest === 5000 && game.won === 21100.00000000000001,
+    JSON.stringify({ push, doubled, part, slots, float, winner, game }),
+  );
+
+  // 24c. Several rounds in flight (Plinko's balls) are each settled against their own stake, in whatever order they land.
+  const balls = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 100000 }));
+  for (const bet of [1000, 200, 500]) balls.placeBet(bet);
+  const land = (stake, ret) => {
+    if (ret > 0) balls.payout(ret);
+    balls.finishRound({ stake });
+    return `${balls.getState().stats.wins}/${balls.getState().stats.biggestWin}`;
+  };
+  const landed = [land(200, 600), land(500, 500), land(1000, 900)];
+  balls.placeBet(100);
+  balls.payout(150);
+  balls.finishRound();
+  const afterBalls = balls.getState().stats;
+  check(
+    'balls in flight are each settled against their own stake',
+    landed.join() === '1/400,1/400,1/400' && afterBalls.wins === 2 && afterBalls.biggestWin === 400,
+    JSON.stringify({ landed, wins: afterBalls.wins, best: afterBalls.biggestWin }),
+  );
+
+  // 24d. A round left unfinished on another screen is dropped by the next bet; one that finishes late still has its stake.
+  const left = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 100000 }));
+  left.setCurrentGame('scratch');
+  left.placeBet(5000); // left before the card was scratched
+  left.setCurrentGame('dice');
+  left.placeBet(100);
+  left.payout(200);
+  left.finishRound();
+  const dropped = left.getState().stats.wins;
+  left.placeBet(5000); // the screen is left during the animation, and the round finishes behind the lobby
+  left.setCurrentGame(null);
+  left.payout(5000);
+  left.finishRound();
+  const late = left.getState().stats.wins;
+  check('a round left unfinished is dropped by the next bet, and a late finish still has its stake', dropped === 1 && late === 1, JSON.stringify({ dropped, late }));
 
   // 25. The Add button: under the daily amount it adds the top-up at once, never at or above it, and it clears the broke lock.
   const lowPurse = await loadModule(JSON.stringify({ ...base, xp: 0, balance: 5000 }));

@@ -41,7 +41,8 @@ const fresh = () => ({
   quickAllowed: true, // master switch for Turbo and Auto spins; switching it back ON only applies tomorrow
   nextQuickAllowed: null,
   turbo: false,
-  stats: { wagered: 0, won: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0, gems: 0, pairs: 0, taps: 0, cracks: 0, crowns: 0, slabs: 0, perfects: 0, guesses: 0, echoRounds: 0, memoryGames: 0, catchGames: 0, reactionGames: 0, lockpickGames: 0 },
+  // won: every token paid back, stakes included. wins: rounds that paid more than they took. biggestWin: the most one won.
+  stats: { wagered: 0, won: 0, wins: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0, gems: 0, pairs: 0, taps: 0, cracks: 0, crowns: 0, slabs: 0, perfects: 0, guesses: 0, echoRounds: 0, memoryGames: 0, catchGames: 0, reactionGames: 0, lockpickGames: 0 },
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
@@ -160,6 +161,9 @@ const session = { wagered: 0, won: 0, rounds: 0, seconds: 0, lastRealityAt: 0, f
 // The XP at the start of this visit, so the lobby can say what this visit has added. A reload starts it again.
 let sessionStartXp = state.xp;
 let unsavedSeconds = 0;
+// The round in play: what placeBet has taken and payout has given back since the last round closed. It is not saved.
+// `left` is set on leaving the screen: a round that was never closed is dropped by the next bet.
+let pot = { stake: 0, back: 0, left: false };
 
 function save() {
   try {
@@ -211,6 +215,7 @@ function tally() {
 
 export function setCurrentGame(id) {
   currentGame = id || null;
+  pot.left = true;
 }
 
 export const canClaimDaily = () => rollover(state).claimedDay !== today();
@@ -255,6 +260,8 @@ export function lockReason() {
 /** Take a stake out of the balance. Returns false if it is not allowed. */
 export function placeBet(amount) {
   if (lockReason() || amount < MIN_BET || amount > state.balance) return false;
+  if (pot.left) pot = { stake: 0, back: 0, left: false };
+  pot.stake += amount;
   state.balance -= amount;
   state.stats.wagered += amount;
   session.wagered += amount;
@@ -268,27 +275,40 @@ export function placeBet(amount) {
   return true;
 }
 
+/** Tokens paid back: a win, a push or part of a stake. Whether the round was won is settled by finishRound. */
 export function payout(amount) {
   if (amount <= 0) return;
+  pot.back += amount;
   state.balance += amount;
   state.stats.won += amount;
-  state.stats.biggestWin = Math.max(state.stats.biggestWin, amount);
   rollover(state);
-  state.week.payouts += 1;
   session.won += amount;
   const g = tally();
-  if (g) {
-    g.won += amount;
-    g.biggest = Math.max(g.biggest, amount);
-  }
+  if (g) g.won += amount;
   log('win', amount);
   save();
   emit();
 }
 
-/** kind = { fast, auto }: lets "Your numbers" show how much of your play was on Turbo or Auto spins. */
+/** A round is won only when it paid back more than it took, so a push counts for nothing here: not for Winner or Big hit,
+ *  the biggest win, or the weekly payout challenges. `stake` is the closing round's own, when more than one is open. */
+function settle(stake = pot.stake) {
+  const profit = Math.round(pot.back - stake); // whole cents: a float's last digit must not turn a push into a win
+  pot.stake = Math.max(0, pot.stake - stake);
+  pot.back = 0;
+  if (profit <= 0) return;
+  state.stats.wins += 1;
+  state.stats.biggestWin = Math.max(state.stats.biggestWin, profit);
+  state.week.payouts += 1;
+  const g = tally();
+  if (g) g.biggest = Math.max(g.biggest, profit);
+}
+
+/** kind = { fast, auto }: lets "Your numbers" show how much of your play was on Turbo or Auto spins.
+ *  kind.stake: this round's stake, for a game with several rounds in flight at once (Plinko's balls). */
 export function finishRound(kind = {}) {
   rollover(state);
+  settle(kind.stake);
   state.roundsToday += 1;
   state.stats.rounds += 1;
   state.xp += 1; // one XP per round

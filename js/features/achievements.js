@@ -11,7 +11,7 @@ const variety = (st) => Object.values(st.games || {}).filter((g) => g.rounds > 0
 
 export const ACHIEVEMENTS = [
   { id: 'first-round', name: 'First round', text: 'Play your first round.', xp: 10, test: (st) => st.stats.rounds >= 1 },
-  { id: 'first-win', name: 'Winner', text: 'Win a round for the first time.', xp: 10, test: (st) => st.stats.won > 0 },
+  { id: 'first-win', name: 'Winner', text: 'Win a round for the first time.', xp: 10, test: (st) => st.stats.wins >= 1 },
   { id: 'big-hit', name: 'Big hit', text: 'Win ₿50.00 or more in one round.', xp: 30, test: (st) => st.stats.biggestWin >= 5000 },
   { id: 'high-roller', name: 'High roller', text: 'Wager ₿1,000.00 in total.', xp: 50, test: (st) => st.stats.wagered >= 100000 },
   { id: 'rounds-100', name: 'Regular', text: 'Play 100 rounds.', xp: 25, test: (st) => st.stats.rounds >= 100 },
@@ -52,7 +52,7 @@ export const ACHIEVEMENTS = [
 // fraction is only ever shown while the achievement is still locked.
 const PROGRESS = {
   'first-round': { goal: 1, value: (st) => st.stats.rounds, unit: 'round' },
-  'first-win': { goal: 1, value: (st) => (st.stats.won > 0 ? 1 : 0), unit: 'win' },
+  'first-win': { goal: 1, value: (st) => st.stats.wins || 0, unit: 'win' },
   'big-hit': { goal: 5000, value: (st) => st.stats.biggestWin, money: true },
   'high-roller': { goal: 100000, value: (st) => st.stats.wagered, money: true },
   'rounds-100': { goal: 100, value: (st) => st.stats.rounds, unit: 'rounds' },
