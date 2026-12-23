@@ -562,7 +562,11 @@ export function mount(root, ctx) {
   };
 
   const mascot = (cls) => h('img', { class: cls, src: 'assets/ui/mascot.svg', alt: '', draggable: 'false' });
+  // What the claim card offers. It is redrawn only when this changes, so a focused button keeps the focus.
+  const claimOffer = () => `${store.canClaimDaily()} ${store.canTopUp()}`;
+  let claimDrawn = '';
   function renderClaim() {
+    claimDrawn = claimOffer();
     // The Add button: under the daily amount the purse can take TOP_UP_COINS at any time, so it can go above ₿100.00.
     const add = store.canTopUp()
       ? [
@@ -609,6 +613,8 @@ export function mount(root, ctx) {
   renderFilters();
   renderTiles();
   renderClaim();
+  // Midnight, or a claim or a spend in another tab, changes the offer while the lobby is open.
+  const offClaim = store.subscribe(() => { if (claimOffer() !== claimDrawn) renderClaim(); });
   const progress = progressCard();
 
   // ---- The featured banner (light theme, 2026-12-13): a greeting and four games that cross-fade. It replaces the "Welcome to the House" card.
@@ -782,6 +788,7 @@ export function mount(root, ctx) {
       window.removeEventListener('scroll', rememberY);
       clearInterval(slideTimer);
       bannerSeen?.disconnect();
+      offClaim();
       progress.dispose();
     },
   };
