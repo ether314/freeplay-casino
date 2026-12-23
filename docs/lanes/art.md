@@ -17674,8 +17674,8 @@ Next renders (open, from the survey of the last twelve screens):
 RESULT 2026-12-23: the pick games' striped backs wear the rendered card back and faces (`js/card-skin.js` WHOLE and BACKS).
 
 Next renders (open, from a sweep of all 269 screens at 390 px):
-- Frog Pond's frog is an emoji: a rendered frog and lily pads. Check: its playtest, audit.
 - Dart Aim's board is flat color slices: a real bristle board with wire spider, numbers and a dart. Check: its playtest, the hit ring must stay where the math says.
-- Balance Beam and Weighing Scale: rendered brass scales (beam and pans still tilt).
+- Balance Beam and Weighing Scale already wear rendered brass (css/beamskin.css, scaleskin.css): no work.
 - Water Jugs: rendered glass jugs with water that rises.
-- Coin Pattern, Longest Run, First Tail: the "?" discs as the rendered "?" coin, H and T coins when flipped.
+- DONE 2026-12-23: the flat coins of Coin Pattern, First Tail, Longest Run and Roll and Flip are the rendered faces (css/coinskin.css).
+- Frog Pond already has a rendered frog and lily pads (css/frogpond.css, further down the file): no work.
