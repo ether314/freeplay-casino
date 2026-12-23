@@ -17663,5 +17663,5 @@ RESULT 2026-12-23: Quick Draw's pad is a render (`qd-domes.webp`, four states in
 
 Next renders (open):
 - DONE 2026-12-23: Balloon Pump's floor pump (`blp-pump.webp`, two frames; `.stroke` on the board for the handle), matching its lobby picture.
-- Stack Tower: the skyline behind the slabs is flat black shapes; render a dusk skyline backdrop. Check: its playtest, contrast on stack.
+- DONE 2026-12-23: Stack Tower's city (`tools/assets/stack-backdrop.py` rebuilt). Stage copies are now `bg-stack-box-990` (the 660 by 480 box) and `-874` (the 380 by 447 box), cwebp `-sharp_yuv -q 90`, 48 and 43 KB, 42.0 dB at the box (copies at the box's own width read 39 to 41 even at q95). The unused-on-screen wide copies are `-sharp_yuv -q 86`, 38 to 43 dB, as the old flat ones were.
 - Survey the screens not yet looked at (tilematch, fourdoors, ropeslides, latticewalk, hintshop, nextcard, presswin, twinwheels, scratchsix, sealedbid, bracketpick, trackpick) and list the flat ones here.

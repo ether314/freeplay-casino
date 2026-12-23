@@ -1356,3 +1356,4 @@ Format: `date | lane | files | item unblocked | commit`
 2026-12-23, art lane changed `css/urndraw.css` (games): a rendered glass urn (`assets/pieces/urn.webp`) above the three slots, CSS only.
 2026-12-23, art lane: Quick Draw (features) gets `css/reactionskin.css` (a rendered dome button), loaded by `js/card-skin.js`; `css/minigames.css` and the game script are unchanged.
 2026-12-23, art lane changed `js/games/balloonpump.js` (games): `setPumps` toggles a `.stroke` class on the board (the drawn pump's handle); `css/balloonpump.css` draws the pump. No change to odds or money.
+2026-12-23, art lane changed `css/scene.css` (ui): the Stack Tower stage names `bg-stack-box-990.webp` (1x) and `-874.webp` (2x); the 660 and 760 copies are removed. Picture only.
