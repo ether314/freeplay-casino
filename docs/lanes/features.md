@@ -77,9 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Whack-a-Gem's start card says the best score to beat.** Check: a seeded best reads.
-- [ ] **The level-up toast names the new title when the level changes it.** Check: crossing into a new title says it.
-- [ ] **The daily bonus toast says how many times the bonus has been claimed.** Check: a seeded count reads.
+- [ ] **Gem Catch's start card says the best score to beat.** Check: a seeded best reads.
+- [ ] **High Striker's start card says the best score to beat.** Check: a seeded best reads.
+- [ ] **Gem Dig's start card says how often all three gems were found.** Check: a seeded count reads.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -95,11 +95,6 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 - Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
   `audio.js` (needs a hook from the feel lane).
 - The daily pick's Arcade line says when tomorrow's pick changes. Check: the line names the next midnight.
-
-- Gem Dig's start card says how often all three gems were found. Check: a seeded count reads.
-- Quick Draw's early-tap line says how early it was. Check: an early tap reads the wait left.
-- Gem Catch's start card says the best score to beat. Check: a seeded best reads.
-- The Progress page's career row for a game links to its Arcade card. Check: the link's href.
 
 ## Decisions
 
@@ -260,6 +255,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **New title, bonus count, Whack's best (2026-12-23).** The level toast says when a level brings a new title, the daily
+  bonus toast how many have been claimed (`stats.bonuses`, from now on; `dailyClaims` counts the daily tokens, not this),
+  and Whack-a-Gem's start card the best to beat. Checks: `features.cjs` newtitle, bonuscount.
 
 - **Start cards name your records (2026-12-23).** Gem Echo's longest run and Lockpick's quickest crack on their start
   cards; the Arcade page invites a first game when nothing is played. Check: `features.cjs` startrecords.

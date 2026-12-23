@@ -2298,6 +2298,31 @@ const scenarios = {
     t.check('the Arcade page invites a first game', (await fresh.locator('.arcade-totals').textContent()) === 'No plays yet. Pick any card and have a go.');
   },
 
+  async newtitle(t) {
+    // A level that changes the title says so; the chip's toast is read from the page.
+    const page = await t.page({ seed: { xp: 99, arcade: { best: { whack: 70 }, plays: 1, counts: { whack: 1 } } } });
+    await open(page, t.base, '#/whack');
+    t.check('the start card names the best to beat', /Your best: 70 points\.$/.test(await overlayText(page)), await overlayText(page));
+    // a save of its own: a best on record would unlock achievements on load and pass level 3 before anyone looked
+    const near = await t.page({ seed: { xp: 99 } });
+    await open(near, t.base, '#/');
+    await watchRewards(near);
+    await near.locator('.pg-strip-bonus').click();
+    await near.waitForTimeout(400);
+    const seen = (await rewardsSeen(near)).toasts.join(' | ');
+    t.check('level 3 brings a new title and says so', /Level 3 · Regular, your new title\. /.test(seen), seen);
+  },
+
+  async bonuscount(t) {
+    const page = await t.page({ seed: { stats: { bonuses: 4 } } });
+    await open(page, t.base, '#/');
+    await watchRewards(page);
+    await page.locator('.pg-strip-bonus').click();
+    await page.waitForTimeout(200);
+    const said = (await rewardsSeen(page)).toasts.join(' | ');
+    t.check('the toast counts the bonuses claimed', /\+25 XP daily bonus · 5 claimed in all/.test(said), said);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

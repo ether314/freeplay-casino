@@ -153,7 +153,8 @@ export function mount(root, ctx) {
     ]);
   }
 
-  fr.show('Whack-a-Gem', 'Gems pop out of nine holes. Tap them before they hide. Bombs cost points, so watch for the black ones.', [{ label: 'Start', primary: true, onClick: start }]);
+  const toBeat = store.getState().arcade.best[ID];
+  fr.show('Whack-a-Gem', 'Gems pop out of nine holes. Tap them before they hide. Bombs cost points, so watch for the black ones.' + (toBeat ? ` Your best: ${toBeat} points.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

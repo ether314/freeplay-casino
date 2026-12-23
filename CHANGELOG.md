@@ -1,3 +1,9 @@
+## Features lane: new titles and counts (2026-12-23)
+
+- A level that gives you a new title says so.
+- The daily bonus says how many times you have claimed it.
+- Whack-a-Gem's start card shows your best.
+
 ## Features lane: the record to beat (2026-12-23)
 
 - Gem Echo and Lockpick name your record on their start cards.
