@@ -1,3 +1,7 @@
+## Art lane: lift doors at Elevator Stops (2026-12-23)
+
+- Elevator Stops' eight floors are brass lift doors. Where the lift stops, the doors open on a lit car.
+
 ## Art lane: lacquered disks at Tower Moves (2026-12-23)
 
 - Tower Moves' four disks are turned, lacquered wood.

@@ -65,6 +65,7 @@ const STAGES = [
   ['.trp-rope', 'css/ropeskin.css'], // Tightrope: the hemp rope and a gold ball (css/ropeskin.css)
   ['.sch-row', 'css/chairskin.css'], // Seating Chart: rendered velvet chairs (css/chairskin.css)
   ['.rkn-ropes', 'css/knotskin.css'], // Rope Knots: coils of dyed rope and a hemp knot (css/knotskin.css)
+  ['.elv-shaft', 'css/liftskin.css'], // Elevator Stops: brass lift doors, a lamp where a rider pressed, a lit car where it stops (css/liftskin.css)
   ['.wsc-board', 'css/scaleskin.css'], // Weighing Scale: a brass beam, post and hanging pans (css/scaleskin.css)
   ['.lad-rung', 'css/ladderskin.css'], // Ladder: rendered wooden rungs on brass rails (css/ladderskin.css)
   ['.vk-card', 'css/vaultskin.css'], // Vault Key: rendered vault doors, a gold key and a padlock (css/vaultskin.css)

@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1639,6 +1639,53 @@ def p_disk_2():
 
 def p_disk_3():
     disk("disk-3", "#ff7482", 10.0)
+
+
+# ---------------- Elevator Stops: a lift door in a brass frame, shut, shut with a rider's lamp, and open on a lit car
+def lift(name, state):
+    front(name, 2.0, 0.0, True)  # 2 units wide, 3.4 tall
+    bpy.context.scene.view_settings.exposure = 0.2
+    _cards()
+    opened = state == "open"
+    brass = G.gold(0.26)
+    G.box((2.0, 0.3, 3.4), brass, (0, 0.3, 0), round_=0.12)
+    plate = G.mat("#fff0c4", 0.35, emit=0.62) if opened else G.mat("#183a2d" if state == "hit" else "#1c1826", 0.55)
+    G.box((1.78, 0.14, 0.8), plate, (0, 0.14, 1.23), round_=0.06)  # the header: the floor number sits on it
+    G.box((1.78, 0.14, 0.98), plate, (0, 0.14, -1.14), round_=0.06)  # the sill: the riders' dots sit on it
+    G.box((1.78, 0.06, 1.42), G.mat("#c98f3e", 0.5, emit=0.18) if opened else G.mat("#0d0b12", 0.6), (0, 0.18, 0.09), round_=0.02)  # the car or the shaft
+    steel = G.textured(G.mat("#b9a888", 0.3, metal=0.9), 5.0, 0.12, stretch=(14, 14, 0.5), detail=5)
+    if opened:
+        light = bpy.data.lights.new("car", "AREA")  # warm light from the car's ceiling, falling down the back wall
+        light.size, light.energy, light.color = 0.9, 5, (1.0, 0.86, 0.6)
+        lamp = bpy.data.objects.new("car", light)
+        bpy.context.collection.objects.link(lamp)
+        lamp.location = (0, -0.45, 0.78)
+        lamp.rotation_euler = (math.radians(35), 0, 0)
+        for x in (-0.52, -0.17, 0.17, 0.52):
+            G.box((0.028, 0.04, 1.42), brass, (x, 0.13, 0.09), round_=0.008)  # the panelling's brass strips
+        G.box((1.5, 0.3, 0.2), G.mat("#4a2f1c", 0.35, coat=0.6), (0, 0.02, -0.55), round_=0.03)  # the car's floor
+        G.cyl(0.045, 1.5, brass, (0, 0.05, -0.12), (0, 90, 0), verts=24)  # the handrail
+        G.sphere(0.1, G.mat("#fffbe8", 0.4, emit=2.6), (0, 0.04, 0.7), scale=(2.8, 0.5, 0.5))  # the car's lamp
+        for x in (-0.82, 0.82):
+            G.box((0.14, 0.16, 1.44), steel, (x, -0.02, 0.09), round_=0.03)
+    else:
+        for x in (-0.445, 0.445):
+            G.box((0.87, 0.16, 1.44), steel, (x, -0.02, 0.09), round_=0.035)
+            G.box((0.5, 0.05, 1.05), steel, (x, -0.1, 0.09), round_=0.02)  # a raised panel on each leaf
+    if state == "hit":
+        G.sphere(0.11, G.mat("#62f0a8", 0.3, emit=2.2), (0, -0.05, 0.82))  # the call lamp over the door
+
+
+def p_floor_shut():
+    lift("floor-shut", "shut")
+
+
+def p_floor_hit():
+    lift("floor-hit", "hit")
+
+
+def p_floor_open():
+    lift("floor-open", "open")
 
 
 def main():
