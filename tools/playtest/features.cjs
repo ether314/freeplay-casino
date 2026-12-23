@@ -2914,6 +2914,30 @@ const scenarios = {
     }
   },
 
+  async reachable(t) {
+    // Every star and every arcade achievement can be earned: each game's top score comes from its own code, so a change to
+    // the scoring that put a goal out of reach fails here. Whack, Stack and Catch have no top score.
+    const page = await t.page();
+    await open(page, t.base, '#/');
+    const got = await page.evaluate(async () => {
+      const of = async (id) => import(`/js/minigames/${id}.js`);
+      const [memory, reaction, strike, echo, dig, lockpick] = await Promise.all(['memory', 'reaction', 'strike', 'echo', 'dig', 'lockpick'].map(of));
+      const { STARS } = await import('/js/features/medals.js');
+      const { ACHIEVEMENTS, groupOf, achievementProgress } = await import('/js/features/achievements.js');
+      // Quick Draw is bounded by the player: a 200 ms average is a fast human one
+      const top = { memory: memory.scoreFor(0), reaction: reaction.scoreFor(200), strike: strike.PERFECT, echo: echo.PERFECT, dig: dig.PERFECT, lockpick: lockpick.crackScore(1), whack: 1e9, stack: 1e9, catch: 1e9 };
+      const stars = Object.entries(STARS).filter(([id, s]) => !(s.length === 3 && s[0] < s[1] && s[1] < s[2] && s[2] <= top[id])).map(([id, s]) => `${id} ${s} over ${top[id]}`);
+      const ids = Object.keys(top);
+      const st = { stats: { dailyClaims: 0, chests: 0 }, games: {}, week: {}, xp: 0, arcade: { plays: 10, best: top, counts: Object.fromEntries(ids.map((id) => [id, 1])) } };
+      const arcade = ACHIEVEMENTS.filter((a) => groupOf(a.id) === 'Arcade');
+      const unmet = arcade.filter((a) => !a.test(st)).map((a) => a.id);
+      const short = arcade.filter((a) => { const p = achievementProgress(a.id, st); return p && p.value < p.goal; }).map((a) => a.id);
+      return { games: Object.keys(STARS).length, arcade: arcade.length, stars, unmet, short };
+    });
+    t.check('every game’s three stars are within its top score', got.games === 9 && got.stars.length === 0, got.stars.join('; '));
+    t.check('a save with every top score has earned every arcade achievement', got.arcade >= 15 && !got.unmet.length && !got.short.length, JSON.stringify(got));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
