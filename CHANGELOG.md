@@ -4,6 +4,10 @@
 - Ticking "Locked only" lists the achievements you are nearest to first.
 - The weekly section looks back on your last week: table rounds, mini-games and challenge XP.
 
+## Games lane: new game Shut the Box and Shut the Box Boost
+
+- Shut the Box and Shut the Box Boost: roll, then close tiles that add up to the roll; a mark-the-best-move switch shows the solver's choice.
+
 ## Features lane: a picture of your reactions (2026-12-23)
 
 - Quick Draw's result card shows your five times as bars, with the quickest picked out.

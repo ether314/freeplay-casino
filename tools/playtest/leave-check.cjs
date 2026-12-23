@@ -199,9 +199,9 @@ async function leaveAll(browser, base, id, seed, d) {
   return { verdict: 'OK', note: `seed ${seed} stake ${d.stake} finished ${d.finished ? d.end - START : 'n/a'} ${seen.join(' ')}` };
 }
 
-// Games this check cannot judge. Its model is one right outcome per round; in a hold-and-draw game leaving before the draw keeps the dealt hand, which a
-// player who holds and draws can beat or lose to. Each has its own playtest that leaves the game and checks what is paid.
-const OWN_CHECK = { videopoker: 'tools/playtest/videopoker.cjs', videopokerboost: 'tools/playtest/videopoker.cjs' };
+// Games this check cannot judge. Its model is one right outcome per round; in a hold-and-draw game leaving before the draw keeps the dealt hand, and in
+// Shut the Box leaving finishes the game by a fixed rule, and a player who chooses can beat or lose to either. Each has its own playtest that leaves the game and checks what is paid.
+const OWN_CHECK = { videopoker: 'tools/playtest/videopoker.cjs', videopokerboost: 'tools/playtest/videopoker.cjs', shutbox: 'tools/playtest/shutbox.cjs', shutboxboost: 'tools/playtest/shutbox.cjs' };
 
 async function check(browser, base, id) {
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };

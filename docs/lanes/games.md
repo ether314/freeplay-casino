@@ -30,10 +30,13 @@ Done when each new game plays in the lobby and its simulator output matches the 
   (run the whole list: it also checks the gap above each stage).
 - Shipped: Fan-Tan and Fan-Tan Boost (beads raked in fours; Fan, Tan, Kwok, Nim, Three, each exactly 96% or 102%; `tools/playtest/fantan.cjs`). Rejected from the
   old candidates: Casino War (Dragon Tiger is already that duel) and Limbo (Crash with an automatic cash-out).
-- Queue (next, in order; each with a simulator, a playtest and `leave-check`): (1) Faro: a bet on a rank, a pair of cards per turn, one card wins and one loses;
-  (2) Shut the Box: roll, close tiles that add to the roll, a solver states the return with best play; (3) Trente et Quarante: two rows of cards dealt past 30,
-  the row nearer 31 wins.
-- Vision: Yacht (hold and re-roll five dice on a category paytable, solved exactly), Boule (the nine-number casino wheel).
+- Shipped: Shut the Box and its Boost (exact solver in `shutbox-math.js`: 95.9968% and 101.9854% with best play; a switch marks the best move). Leaving finishes
+  the game by the largest-tile rule (93.2% and 99.1%); rejected: finishing with the best play (leaving would be a free solver). `tools/playtest/shutbox.cjs`
+  is its leave proof; `leave-check` reports it as OWN.
+- Dropped from the queue: Faro (deal until a chosen rank shows on one of two sides is Andar Bahar again).
+- Queue (next, in order; each with a simulator, a playtest and `leave-check`): (1) Trente et Quarante: two rows of cards dealt past 30, the row nearer 31
+  wins; (2) Yacht: hold and re-roll five dice on a category paytable, solved exactly; (3) Boule: the nine-number casino wheel.
+- Vision: none left beyond the queue; write five more when it empties.
 
 ## State on 2026-12-09
 
