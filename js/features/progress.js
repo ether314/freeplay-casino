@@ -8,6 +8,7 @@ import { WEEKLY_POOL, challengesFor, daysLeftInWeek, nextWeekStart, weekStart, w
 import { LEVEL_TITLES, levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
 import { bestNote } from './arcade.js';
+import { starsFor } from './medals.js';
 
 const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pairs', reaction: 'Quick Draw', catch: 'Gem Catch', echo: 'Gem Echo', strike: 'High Striker', lockpick: 'Lockpick', dig: 'Gem Dig' };
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
@@ -736,7 +737,9 @@ export function mount(root, ctx) {
             {},
             ARCADE_IDS.map((id) => {
               const best = st.arcade.best[id];
-              return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', { text: best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}` }), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
+              return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', {}, best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}`,
+                // drawn by the stylesheet, so the cell's text stays the best alone
+                best == null ? null : h('span', { class: `pg-stars pg-stars-${starsFor(id, best)}`, role: 'img', 'aria-label': `${starsFor(id, best)} of 3 stars` })), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));
             }),
           ),
         ),
