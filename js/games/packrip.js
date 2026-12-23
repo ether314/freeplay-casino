@@ -4,7 +4,7 @@
 // every tier, exact (js/games/packrip-math.js, proved in tools/simulate-packrip.mjs). The cards are a collection for show: they have
 // no value outside the game and nothing leaves it. With reduced motion on, the tear drag and the foil shimmer are skipped and the
 // cards just flip.
-import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
+import { h, fmt, sleep, toast, reducedMotion, modal, onSpace, isModalOpen } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -371,7 +371,7 @@ export function mount(root, ctx) {
     allBtn.hidden = false;
     binderBtn.hidden = true;
     message.textContent = `Card ${pending.idx + 1} of ${SLOTS}. Tap to flip. The rarest card comes last.`;
-    cardEl.focus({ preventScroll: true });
+    if (!isModalOpen()) cardEl.focus({ preventScroll: true }); // an open dialog (the reality check) keeps the keys
   }
 
   const BEAT = [0, 0, 0, 900, 1300, 1800]; // the pause before a card of this rarity turns over
