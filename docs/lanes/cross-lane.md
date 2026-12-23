@@ -1347,3 +1347,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-23, games lane (cross-lane, ui): css/app.css, for set 1925. In windows 481 px wide or more and 431 to 800 px tall the bet panel is tighter (48 px chips,
   8 px under the header), and the Coin Pusher, Gem Breaker, Gem Stack and Blackjack stages size to the window. fold-check at 533 by 768: 49 routes folded this morning,
   16 now, all of them the large slot machine stages (slots, the sins, gem3d, vaultrush, gumdropfalls), which need shorter machine art (set 490's request).
+- 2026-12-23, features lane (cross-lane, feel): js/fx.js, one line in the mini-game watcher: a result card with `data-peek` (Gem Echo's "Show again", `frame.peek()`) is skipped, so it plays no round-start sound and no second sparkles.
