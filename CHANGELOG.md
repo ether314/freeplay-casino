@@ -2,6 +2,11 @@
 
 - Holding Enter on a game's button no longer plays round after round. One press is one round, as it already was with Space and the slots.
 
+## Features lane: a line to beat (2026-12-23)
+
+- Stack Tower marks the height of your best tower.
+- Once today's chest and bonus are taken, the lobby says they return at midnight.
+
 ## Art lane: Baccarat's and Dragon Tiger's bets are printed on the felt (2026-12-23)
 
 - The bet buttons under both tables are now cream-lined boxes on green felt, with Player, Tie and Banker lettered in their colors. The picked bet keeps its bright fill.
@@ -35,6 +40,7 @@
 
 - The three dice now sit inside a brass wire cage on two uprights with a crank, on the game screen and in the lobby picture.
 - The screen behind it is now green felt. The old backdrop had faint painted dice, and one showed through the wires as a fourth die.
+- The six number boxes are printed on the same felt, like a real layout.
 
 ## Art lane: Gem Catch's lobby picture shows the woven basket (2026-12-23)
 

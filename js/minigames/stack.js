@@ -192,6 +192,13 @@ export function mount(root, ctx) {
     tower.append(base);
     place(base, (STAGE_W - BASE_W) / 2, BASE_W, 0);
     blocks.push({ el: base, left: (STAGE_W - BASE_W) / 2, width: BASE_W });
+    // a line at the top of the best tower, so there is something to climb past
+    const best = store.getState().arcade.best[ID] ?? 0;
+    if (best > 0) {
+      const line = h('span', { class: 'st-best', 'aria-hidden': 'true' }, h('b', { text: `Best ${best}` }));
+      line.style.bottom = (best + 1) * BLOCK_H + 'px';
+      tower.append(line);
+    }
     score = 0;
     perfects = 0;
     inRow = 0;
