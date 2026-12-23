@@ -9,6 +9,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { CELLS, PRESS_SETS, BOARDS, PAYS, WILD_PAYS, EFFECT, boardAfter, solve, returnFor } from './switchgrid-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -27,6 +28,7 @@ export function mountGrid(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   const tables = () => (risk === 'wild' ? wildPays : calmPays);
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let dead = false;
   let round = null; // { stake, ret, count, settled }
   const offSpace = onSpace(() => deal());
@@ -72,6 +74,7 @@ export function mountGrid(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   /** Pay the round once (when the solution ends, or when the player leaves mid-way). */
   function settle() {
     if (!round || round.settled) return;
+    owed.clear();
     round.settled = true;
     const { stake, ret } = round;
     if (ret > 0) store.payout(ret);
@@ -97,6 +100,7 @@ export function mountGrid(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const pays = tables();
     const ret = returnFor(stake, presses, pays);
     round = { stake, ret, count: sol.count, settled: false };
+    owed.set(() => settle()); // leaving, or closing the tab, pays it
     board.dataset.start = String(start);
     board.dataset.presses = String(sol.count);
     showBoard(start);
@@ -174,7 +178,7 @@ export function mountGrid(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     unmount() {
       dead = true;
       offSpace();
-      if (round && !round.settled) settle(); // leaving mid-solution never loses the round
+      owed.close(); // leaving mid-solution never loses the round
     },
   };
 }

@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { TILES, HANDS, PAYS, WILD_PAYS, classify, returnFor } from './dominochain-math.js';
 
@@ -34,6 +35,7 @@ export function mountDomino(root, ctx, { pays: calmPays, wild: wildPays, title, 
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   let slots = [ghostEl(), ghostEl(), ghostEl()];
   const row = h('div', { class: 'dm-row' }, slots);
@@ -85,6 +87,9 @@ export function mountDomino(root, ctx, { pays: calmPays, wild: wildPays, title, 
     show();
     const hand = shuffle(TILES.map((t, i) => i)).slice(0, 3).map((i) => TILES[i]);
     const result = classify(hand);
+    const pays = tables();
+    const ret = returnFor(stake, hand, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     const o = result.order;
     // which ends meet: in a chain or a ring tile i's bottom meets tile i+1's top (and the last bottom meets the first top in a ring)
     const joins = result.kind === 'ring' || result.kind === 'chain' ? { top: [false, true, true], bottom: [true, true, result.kind === 'ring'] } : { top: [false, false, false], bottom: [false, false, false] };
@@ -97,10 +102,7 @@ export function mountDomino(root, ctx, { pays: calmPays, wild: wildPays, title, 
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 220);
       if (dead) return;
     }
-    const pays = tables();
-    const ret = returnFor(stake, hand, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     row.classList.add('done', 'k-' + result.kind);
     const pay = pays[result.kind];
     if (ret === 0) {
@@ -152,5 +154,5 @@ export function mountDomino(root, ctx, { pays: calmPays, wild: wildPays, title, 
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

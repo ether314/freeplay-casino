@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { FLIPS, RETURN, longestRun, returnFor } from './longestrun-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FLIP_MS = 420;
@@ -31,6 +32,7 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => flip());
 
   const coins = Array.from({ length: FLIPS }, () => h('div', { class: 'lr-coin', style: BLANK, text: '?' }));
@@ -69,6 +71,13 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
     message.textContent = 'Flipping…';
     const heads = Array.from({ length: FLIPS }, () => randInt(2) === 1);
     coins.forEach((c) => c.replaceChildren());
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const run = longestRun(heads);
+    const ret = returnFor(stake, run, table);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < FLIPS; i++) {
       if (!reducedMotion()) {
         for (let t = 0; t < 4; t++) {
@@ -81,7 +90,6 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
       coins[i].textContent = heads[i] ? 'H' : 'T';
       sfx('flip');
     }
-    const run = longestRun(heads);
     // Light up the longest run so the result is easy to read.
     let best = 0;
     let at = 0;
@@ -95,9 +103,7 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
       } else cur = 0;
     });
     coins.forEach((c, i) => c.classList.toggle('lr-best', run > 0 && i >= at && i < at + best));
-    const ret = returnFor(stake, run, table);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = heads.map((x) => (x ? 'H' : 'T')).join(' ');
     if (ret === 0) {
       sfx('lose');
@@ -139,6 +145,7 @@ export function mountLongestRun(root, ctx, { table, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

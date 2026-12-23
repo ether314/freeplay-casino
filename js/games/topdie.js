@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { DICE, FACES, PICKS, MULTIPLES, highestOf, returnFor } from './topdie-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 380;
@@ -30,6 +31,7 @@ export function mountTopDie(root, ctx, { multiples, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = -1; // -1 = no face chosen yet
   const offSpace = onSpace(() => roll());
   const payOf = (k) => Number((multiples[k] - 1).toFixed(2));
@@ -91,6 +93,12 @@ export function mountTopDie(root, ctx, { multiples, title, subtitle, note }) {
 
     const rolls = Array.from({ length: DICE }, () => randInt(FACES) + 1);
     const top = highestOf(rolls);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const ret = returnFor(stake, chosen, top, multiples);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < DICE; i++) {
       if (!reducedMotion()) {
         for (let t = 0; t < 2; t++) {
@@ -105,10 +113,8 @@ export function mountTopDie(root, ctx, { multiples, title, subtitle, note }) {
       await sleep(ROLL_MS / 2);
     }
 
-    const ret = returnFor(stake, chosen, top, multiples);
     const won = ret > 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = rolls.join(' · ');
     if (!won) {
       sfx('lose');
@@ -145,6 +151,7 @@ export function mountTopDie(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

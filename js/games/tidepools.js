@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { COLUMNS, LEVELS, MAX_HEIGHT, OUTCOMES, BAND_LABELS, PAYS, WILD_PAYS, waterPerColumn, totalWater, bandOf, returnFor } from './tidepools-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -26,6 +27,7 @@ export function mount(root, ctx) {
 /** Shared by Tide Pools (96%) and its Boost (102%): the same columns and rain, bigger pays for 7 and for 8 or more units of water. */
 export function mountPools(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.tidepools.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -106,6 +108,8 @@ export function mountPools(root, ctx, { pays: calmPays, wild: wildPays, title, p
     bandsRow.querySelectorAll('.tp-band').forEach((b) => b.classList.remove('on'));
     slots.flat().forEach(clearSlot);
     const heights = Array.from({ length: COLUMNS }, () => randInt(LEVELS));
+    const ret = returnFor(stake, heights, tables());
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let c = 0; c < COLUMNS; c++) {
       for (let r = 0; r < heights[c]; r++) addBlock(slots[c][r]);
       if (!reducedMotion()) { sfx('card'); await sleep(store.turboOn() ? 30 : 90); if (dead) return; }
@@ -127,9 +131,7 @@ export function mountPools(root, ctx, { pays: calmPays, wild: wildPays, title, p
         }
       }
     }
-    const ret = returnFor(stake, heights, tables());
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     totalEl.textContent = water === 0 ? 'Dry row: no water' : `Water: ${water}`;
     bandsRow.querySelectorAll('.tp-band').forEach((b) => b.classList.toggle('on', Number(b.dataset.b) === bandIdx));
     board.classList.add('done');
@@ -185,5 +187,5 @@ export function mountPools(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

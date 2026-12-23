@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { CELLS, PRESSES, LISTS, COUNTS, PAYS, WILD_PAYS, run, returnFor } from './bitflip-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -32,6 +33,7 @@ export function mountFlip(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const cells = Array.from({ length: CELLS }, (_, i) => h('div', { class: 'bf-cell', 'data-cell': CELL_NAMES[i], 'aria-hidden': 'true', text: '○' }));
@@ -98,6 +100,9 @@ export function mountFlip(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     pills.forEach((p, i) => { p.className = 'bf-pill'; p.textContent = String(i + 1); delete p.dataset.cell; });
     const presses = Array.from({ length: PRESSES }, () => randInt(CELLS));
     const { states, mask, lit } = run(presses);
+    const pays = tables();
+    const ret = returnFor(stake, presses, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw(0);
     for (let i = 0; i < PRESSES; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 480);
@@ -114,10 +119,7 @@ export function mountFlip(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
     if (dead) return;
     draw(mask);
-    const pays = tables();
-    const ret = returnFor(stake, presses, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.presses = presses.join('');
     board.dataset.lit = String(lit);
@@ -175,5 +177,5 @@ export function mountFlip(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

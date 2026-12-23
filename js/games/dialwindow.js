@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SECTORS, WIDTHS, PAYS, inWindow, returnFor } from './dialwindow-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -26,6 +27,8 @@ export function mountDial(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | width | start | wait
   let round = null; // { stake, stop, width, start }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const sectors = Array.from({ length: SECTORS }, (_, i) => {
@@ -76,6 +79,7 @@ export function mountDial(root, ctx, { pays, title, pct }) {
     clearMarks();
     widths.forEach((c) => c.classList.remove('picked', 'won', 'lost'));
     round = { stake: bet, stop: randInt(SECTORS), width: -1, start: -1 };
+    owe(bet); // nothing is shown yet: leaving gives the stake back
     board.dataset.stop = String(round.stop);
     phase = 'width';
     message.className = 'dice-message';
@@ -105,6 +109,8 @@ export function mountDial(root, ctx, { pays, title, pct }) {
     board.dataset.width = String(WIDTHS[width]);
     board.dataset.start = String(s);
     sfx('click');
+    const ret = returnFor(stake, stop, s, width, pays);
+    owe(ret);
     // the pointer runs round the dial and slows to a stop on the stop sector
     const total = SECTORS * 2 + stop;
     for (let n = 0; n <= total; n++) {
@@ -116,9 +122,7 @@ export function mountDial(root, ctx, { pays, title, pct }) {
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 350);
     if (dead) return;
     const win = inWindow(stop, s, width);
-    const ret = returnFor(stake, stop, s, width, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.win = win ? '1' : '0';
     sectors[stop].classList.add(win ? 'won' : 'lost');
@@ -176,8 +180,8 @@ export function mountDial(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the pointer spins) returns the stake: nothing was decided
-      if (round && round.start < 0) { store.payout(round.stake); store.finishRound(); }
+      // leaving mid-round: the stake back before the pointer spins, its pay once it does
+      owed.close();
       round = null;
     },
   };

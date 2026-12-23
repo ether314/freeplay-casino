@@ -7,6 +7,7 @@ import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, allSameSuit, returnFor, suitOf } from './flushthree-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const RANK = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
@@ -32,6 +33,7 @@ export function mountFlushThree(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => deal());
 
   let slots = [ghost(), ghost(), ghost()];
@@ -73,16 +75,20 @@ export function mountFlushThree(root, ctx, { pay, title, subtitle, note }) {
     slots = [ghost(), ghost(), ghost()];
     show();
     const hand = shuffle(Array.from({ length: 52 }, (_, i) => i)).slice(0, 3);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = allSameSuit(hand[0], hand[1], hand[2]);
+    const ret = returnFor(stake, won, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < 3; i++) {
       slots[i] = cardEl(hand[i]);
       show();
       sfx('card');
       if (!reducedMotion() && i < 2) await sleep(DEAL_MS);
     }
-    const won = allSameSuit(hand[0], hand[1], hand[2]);
-    const ret = returnFor(stake, won, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -118,6 +124,7 @@ export function mountFlushThree(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

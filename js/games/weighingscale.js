@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { WEIGHTS, PLACEMENTS, BANDS, COUNTS, PAYS, WILD_PAYS, sidesOf, weighOf, bandOf, returnFor } from './weighingscale-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -29,6 +30,7 @@ export function mountScale(root, ctx, { pays: calmPays, wild: wildPays, title, p
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const leftPan = h('div', { class: 'wsc-pan l', 'data-side': 'L', 'aria-hidden': 'true' });
@@ -95,6 +97,9 @@ export function mountScale(root, ctx, { pays: calmPays, wild: wildPays, title, p
     clearScale();
     const id = Array.from({ length: WEIGHTS }, () => randInt(2)).reduce((acc, bit, i) => acc | (bit << i), 0);
     const sides = sidesOf(id);
+    const pays = tables();
+    const ret = returnFor(stake, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     let l = 0, r = 0;
     for (let i = 0; i < WEIGHTS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 230);
@@ -108,10 +113,7 @@ export function mountScale(root, ctx, { pays: calmPays, wild: wildPays, title, p
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 300);
     if (dead) return;
     const w = weighOf(id);
-    const pays = tables();
-    const ret = returnFor(stake, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.placement = String(id);
     board.dataset.sides = sides.join('');
@@ -171,5 +173,5 @@ export function mountScale(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

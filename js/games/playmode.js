@@ -53,7 +53,7 @@ const repeat = () => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s
  *   ready()         optional: false while a 3D scene is still loading
  * Returns { el, attach, press, busy, refresh, isAuto, finish, destroy }.
  */
-export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => true, keepLine = 'On average the machine still keeps about 7%.' }) {
+export function createPlayControls({ ctx, spin, spinBtn, getBet, ready = () => true, keepLine = 'The Paytable states how much the machine pays back on average.' }) {
   let run = null; // the active auto run
   let dead = false;
   let isBusy = false;

@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { FACES, PICKS, MULTIPLES, beatsHigh, returnFor } from './newhigh-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 420;
@@ -32,6 +33,7 @@ export function mountNewHigh(root, ctx, { multiples, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = null;
   const offSpace = onSpace(() => roll());
   const payOf = (k) => Number((multiples[k] - 1).toFixed(2));
@@ -93,6 +95,12 @@ export function mountNewHigh(root, ctx, { multiples, title, subtitle, note }) {
 
     const rolls = Array.from({ length: 4 }, () => randInt(FACES) + 1);
     const beats = beatsHigh(rolls);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const ret = returnFor(stake, chosen, beats, multiples);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < 4; i++) {
       if (!reducedMotion()) {
         for (let t = 0; t < 2; t++) {
@@ -107,10 +115,8 @@ export function mountNewHigh(root, ctx, { multiples, title, subtitle, note }) {
       await sleep(ROLL_MS / 2);
     }
 
-    const ret = returnFor(stake, chosen, beats, multiples);
     const won = ret > 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const top = Math.max(rolls[0], rolls[1], rolls[2]);
     const label = `${rolls[0]} · ${rolls[1]} · ${rolls[2]} (high ${top}), then ${rolls[3]}`;
     if (!won) {
@@ -148,6 +154,7 @@ export function mountNewHigh(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { HOURS, BOOKINGS, SLOTS, OUTCOMES, BAND_LABELS, PAYS, WILD_PAYS, busyByHour, roomsNeeded, assignRooms, bandOf, returnFor } from './roombooking-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -24,6 +25,7 @@ export function mount(root, ctx) {
 /** Shared by Room Booking (96%) and its Boost (102%): the same bookings and rooms, bigger pays for one room and for five. */
 export function mountBooking(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.roombooking.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -93,6 +95,8 @@ export function mountBooking(root, ctx, { pays: calmPays, wild: wildPays, title,
     bandsRow.querySelectorAll('.rb-band').forEach((b) => b.classList.remove('on'));
     bars.forEach((b, i) => { b.className = 'rb-bar empty'; b.style.transition = 'none'; b.style.top = i * ROW + 'px'; delete b.dataset.slot; delete b.dataset.room; });
     const ids = Array.from({ length: BOOKINGS }, () => randInt(SLOTS.length));
+    const ret = returnFor(stake, ids, tables());
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     // 1. the bookings arrive one at a time, each on its own row, at its hours
     for (let i = 0; i < BOOKINGS; i++) {
       const [a, e] = SLOTS[ids[i]];
@@ -114,9 +118,7 @@ export function mountBooking(root, ctx, { pays: calmPays, wild: wildPays, title,
     if (!reducedMotion()) { sfx('click'); await sleep(store.turboOn() ? 260 : 700); if (dead) return; }
     // 3. the busiest hours are marked: that is the number of rooms needed
     depthRow.querySelectorAll('span').forEach((s, t) => { s.textContent = String(busyHours[t]); s.classList.toggle('max', busyHours[t] === need); });
-    const ret = returnFor(stake, ids, tables());
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const bandIdx = bandOf(ids);
     totalEl.textContent = `Rooms needed: ${need}`;
     bandsRow.querySelectorAll('.rb-band').forEach((b) => b.classList.toggle('on', Number(b.dataset.b) === bandIdx));
@@ -172,5 +174,5 @@ export function mountBooking(root, ctx, { pays: calmPays, wild: wildPays, title,
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

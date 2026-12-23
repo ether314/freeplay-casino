@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { CELLS, OUTCOMES, MOVES, BAND_LABELS, PAYS, WILD_PAYS, symmetries, bandOf, returnFor } from './symmetrygrid-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -27,6 +28,7 @@ export function mount(root, ctx) {
 /** Shared by Symmetry Grid (96%) and its Boost (102%): the same grid and rule, a bigger pay for all eight symmetries. */
 export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_symmetrygrid = 'freeplay.symmetrygrid.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_symmetrygrid) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -55,7 +57,7 @@ export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title
   function pickRisk(id) {
     if (busy) return;
     risk = id;
-    try { localStorage.setItem(RISK_KEY, id); } catch { /* blocked storage: the choice is just not remembered */ }
+    try { localStorage.setItem(RISK_symmetrygrid, id); } catch { /* blocked storage: the choice is just not remembered */ }
     riskBtns.forEach((b) => b.setAttribute('aria-checked', b.dataset.risk === id ? 'true' : 'false'));
     sfx('chip');
     hintEl.textContent = hintText();
@@ -92,6 +94,8 @@ export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title
     moveEls.forEach((m) => m.classList.remove('yes', 'no', 'now'));
     cells.forEach((c) => { c.className = 'sg2-cell empty'; delete c.dataset.v; });
     const grid = Array.from({ length: CELLS }, () => randInt(2));
+    const ret = returnFor(stake, grid, tables());
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < CELLS; i++) {
       cells[i].className = 'sg2-cell ' + (grid[i] ? 'dark' : 'light');
       cells[i].dataset.v = String(grid[i]);
@@ -120,9 +124,7 @@ export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title
         if (dead) return;
       }
     }
-    const ret = returnFor(stake, grid, tables());
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const word = same.length === 0 ? 'No symmetry' : `${same.length} of 6 moves match`;
     noteEl.textContent = word;
     board.classList.add('done');
@@ -177,5 +179,5 @@ export function mountSymmetry(root, ctx, { pays: calmPays, wild: wildPays, title
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

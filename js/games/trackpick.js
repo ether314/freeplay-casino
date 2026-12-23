@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { OUTCOMES, RUNNERS, NAMES, SIZES, COUNTS, PAYS, raceOf, returnFor } from './trackpick-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -24,6 +25,8 @@ export function mountTrack(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | pick | wait
   let round = null; // { stake, n }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const runners = Array.from({ length: RUNNERS }, (_, k) => h('button', { class: 'trk-runner', 'data-runner': String(k), 'aria-label': `${NAMES[k]}, wheel of ${SIZES[k]}, wins ${COUNTS[k]} of 400, pays ${fmtX(pays[k])}`, disabled: true, onclick: () => pick(k) },
@@ -68,6 +71,7 @@ export function mountTrack(root, ctx, { pays, title, pct }) {
     ['outcome', 'pick', 'winner', 'win'].forEach((k) => delete board.dataset[k]);
     reset();
     round = { stake: bet, n: randInt(OUTCOMES) };
+    owe(bet); // nothing is shown yet: leaving gives the stake back
     board.dataset.outcome = String(round.n);
     phase = 'pick';
     message.className = 'dice-message';
@@ -84,6 +88,8 @@ export function mountTrack(root, ctx, { pays, title, pct }) {
     const r = raceOf(n);
     runners[k].classList.add('picked');
     board.dataset.pick = String(k);
+    const ret = returnFor(stake, n, k, pays);
+    owe(ret);
     for (let i = 0; i < RUNNERS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 450);
       if (dead) return;
@@ -94,10 +100,8 @@ export function mountTrack(root, ctx, { pays, title, pct }) {
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 350);
     if (dead) return;
     const win = r.winner === k;
-    const ret = returnFor(stake, n, k, pays);
     r.d.forEach((x, i) => { if (x === r.top) marks[i].classList.add('lead'); });
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.winner = String(r.winner);
     board.dataset.win = win ? '1' : '0';
@@ -156,8 +160,8 @@ export function mountTrack(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the choice) returns the stake: nothing was decided
-      if (round && phase === 'pick') { store.payout(round.stake); store.finishRound(); }
+      // leaving mid-round: the stake back before the choice, the race's pay once it is made
+      owed.close();
       round = null;
     },
   };

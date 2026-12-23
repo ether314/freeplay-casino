@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { POINTS, LINKS, SETS, PAIRS, COUNTS, SIZES, PAYS, WILD_PAYS, groupsOf, returnFor } from './linkup-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -35,6 +36,7 @@ export function mount(root, ctx) {
 /** Shared by Link Up (96%) and its Boost (102%): the same points and links, bigger pays at the two ends. */
 export function mountLink(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.linkup.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -113,6 +115,9 @@ export function mountLink(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     counter.textContent = 'Links: 0 of ' + LINKS;
     draw([]);
     const links = shuffle(PAIRS.map((_, i) => i)).slice(0, LINKS).sort((a, b) => a - b);
+    const pays = tables();
+    const ret = returnFor(stake, links, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const shown = [];
     for (let i = 0; i < LINKS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 230);
@@ -126,10 +131,7 @@ export function mountLink(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     if (dead) return;
     const groups = groupsOf(links);
     const size = groups[0].length;
-    const pays = tables();
-    const ret = returnFor(stake, links, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     draw(links, groups);
     board.classList.add('done');
     board.dataset.biggest = String(size);
@@ -187,5 +189,5 @@ export function mountLink(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

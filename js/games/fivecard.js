@@ -7,6 +7,7 @@ import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { classify, returnFor, RANK_LABEL, PAY, HAND } from './fivecard-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const SUITS = ['♠', '♥', '♦', '♣'];
@@ -31,6 +32,7 @@ export function mountFiveCardDeal(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => deal());
 
   const slots = [0, 1, 2, 3, 4].map(() => h('div', { class: 'hl-slot', style: 'width:64px;height:92px' }, h('div', { class: 'hl-card ghost', style: SIZE })));
@@ -69,15 +71,19 @@ export function mountFiveCardDeal(root, ctx, { pay, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Dealing…';
     const hand = shuffle(Array.from({ length: 52 }, (_, i) => i)).slice(0, 5);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const { key, name } = classify(hand);
+    const ret = returnFor(stake, key, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < 5; i++) {
       slots[i].replaceChildren(cardEl(hand[i]));
       sfx('card');
       await sleep(DEAL_MS);
     }
-    const { key, name } = classify(hand);
-    const ret = returnFor(stake, key, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (ret === 0) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -120,6 +126,7 @@ export function mountFiveCardDeal(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { ROPES, ENDS, PAIRINGS, RADIX, COUNTS, PAYS, WILD_PAYS, pairingOf, loopsOf, returnFor } from './ropeknots-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -31,6 +32,7 @@ export function mountKnots(root, ctx, { pays: calmPays, wild: wildPays, title, p
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const ropes = Array.from({ length: ROPES }, (_, i) => h('div', { class: 'rkn-rope', 'data-rope': String(i + 1), 'aria-hidden': 'true', style: `--rope:${ROPE_COLORS[i]}`, text: String(i + 1) }));
@@ -96,6 +98,9 @@ export function mountKnots(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const choices = RADIX.map((r) => randInt(r));
     const pair = pairingOf(choices);
     const { ties, loops } = loopsOf(pair);
+    const pays = tables();
+    const ret = returnFor(stake, choices, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < ties.length; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 520);
       if (dead) return;
@@ -118,10 +123,7 @@ export function mountKnots(root, ctx, { pays: calmPays, wild: wildPays, title, p
     counter.textContent = `Loops: ${turned}`;
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, choices, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.choices = choices.join(',');
     board.dataset.ties = ties.map(([x, y]) => `${x}-${y}`).join(' ');
@@ -179,5 +181,5 @@ export function mountKnots(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

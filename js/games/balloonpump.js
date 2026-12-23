@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { POPS, TARGETS, PAYS, wins, returnFor } from './balloonpump-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -24,6 +25,8 @@ export function mountPump(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | choose | wait
   let round = null; // { stake, pop }
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const balloon = h('div', { class: 'blp-balloon', 'aria-hidden': 'true' }, h('b', { text: '0' }));
@@ -70,6 +73,7 @@ export function mountPump(root, ctx, { pays, title, pct }) {
     targets.forEach((c) => c.classList.remove('picked', 'won', 'lost'));
     setPumps(0);
     round = { stake: bet, pop: 1 + randInt(POPS) };
+    owe(round.stake); // nothing is shown until a target is picked: leaving gives the stake back
     board.dataset.pop = String(round.pop);
     phase = 'choose';
     message.className = 'dice-message';
@@ -83,6 +87,8 @@ export function mountPump(root, ctx, { pays, title, pct }) {
     phase = 'wait';
     paint();
     const { stake, pop } = round;
+    const ret = returnFor(stake, pop, t, pays);
+    owe(ret); // the target is picked: leaving now pays what the balloon does
     const k = TARGETS[t];
     targets[t].classList.add('picked');
     const last = Math.min(pop, k);
@@ -97,9 +103,7 @@ export function mountPump(root, ctx, { pays, title, pct }) {
     else { balloon.classList.add('whole'); counter.textContent = `Whole after ${k} pumps (it would have popped on ${pop})`; }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 350);
     if (dead) return;
-    const ret = returnFor(stake, pop, t, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.target = String(k);
     board.dataset.pumps = String(last);
@@ -158,8 +162,9 @@ export function mountPump(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the choice) returns the stake: nothing was decided
-      if (round) { store.payout(round.stake); store.finishRound(); round = null; }
+      // the stake back before the choice, the drawn pay once it is made
+      owed.close();
+      round = null;
     },
   };
 }

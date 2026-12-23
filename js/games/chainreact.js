@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { CELLS, ROWS, CLEARED, COUNTS, PAYS, WILD_PAYS, collapse, returnFor } from './chainreact-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -31,6 +32,7 @@ export function mountChain(root, ctx, { pays: calmPays, wild: wildPays, title, p
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const rowEl = h('div', { class: 'crx-row' });
@@ -90,6 +92,9 @@ export function mountChain(root, ctx, { pays: calmPays, wild: wildPays, title, p
     ['row', 'cleared', 'left', 'pops'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Popped: –';
     const row = Array.from({ length: CELLS }, () => randInt(3));
+    const pays = tables();
+    const ret = returnFor(stake, row, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     drawRow([]);
     for (let i = 1; i <= CELLS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 85);
@@ -116,10 +121,7 @@ export function mountChain(root, ctx, { pays: calmPays, wild: wildPays, title, p
     if (!steps.length) drawRow(row);
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 220);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, row, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.row = row.map((x) => NAMES[x]).join('');
     board.dataset.cleared = String(cleared);
@@ -178,5 +180,5 @@ export function mountChain(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

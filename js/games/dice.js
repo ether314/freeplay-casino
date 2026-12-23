@@ -9,6 +9,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 
 export const RTP = 0.96;
 const CHIPS = [100, 500, 1000, 5000];
@@ -43,6 +44,7 @@ export function mount(root, ctx) {
   let chance = 50;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let alive = true;
 
   const track = buildTrack();
@@ -166,13 +168,17 @@ export function mount(root, ctx) {
     const r = randInt(100) + 1;
     // UI-V3-1 (cross-lane change for the games lane): the rolling number changes about 14 times while it animates, and each change is a polite announcement. aria-busy holds them back, so a screen reader reads the final number once.
     rollEl.setAttribute('aria-busy', 'true');
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = isWin(mode, chance, r);
+    const ret = won ? payoutFor(stake, chance, rtp) : 0;
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     await animateRoll(r);
     rollEl.removeAttribute('aria-busy');
 
-    const won = isWin(mode, chance, r);
-    const ret = won ? payoutFor(stake, chance, rtp) : 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     resultGlow(root, ret, stake);
 
     rollEl.classList.add(won ? 'win' : 'lose');
@@ -241,6 +247,7 @@ export function mount(root, ctx) {
 
   return {
     unmount() {
+      owed.close();
       alive = false;
       offSpace();
     },

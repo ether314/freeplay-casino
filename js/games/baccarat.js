@@ -6,6 +6,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { play, cardValue, total, RETURN, PUSH_RETURN } from './baccarat-rules.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -45,6 +46,7 @@ export function mountBaccarat(root, ctx, { returns, title, subtitle, note }) {
   let bet = 500;
   let zone = 'player';
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let road = [];
   const offSpace = onSpace(() => deal());
 
@@ -124,6 +126,12 @@ export function mountBaccarat(root, ctx, { returns, title, subtitle, note }) {
       ranks.push(r);
       return cardValue(r);
     });
+    const ret = res.winner === picked ? Math.round(stake * returns[picked]) : res.winner === 'tie' ? Math.round(stake * PUSH_RETURN) : 0;
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     const seen = { player: 0, banker: 0 };
     for (let k = 0; k < res.order.length; k++) {
       const who = res.order[k];
@@ -136,15 +144,12 @@ export function mountBaccarat(root, ctx, { returns, title, subtitle, note }) {
     }
 
     const winner = res.winner;
-    let ret = 0;
     let kind;
     let text;
     if (winner === picked) {
-      ret = Math.round(stake * returns[picked]);
       kind = 'win';
       text = picked === 'tie' ? `A tie ${payText('tie', returns)}. You win ${fmt(ret - stake)}.` : `${WORD[winner]} wins! You win ${fmt(ret - stake)}.`;
     } else if (winner === 'tie') {
-      ret = Math.round(stake * PUSH_RETURN);
       kind = 'push';
       text = `A tie. Your ${WORD[picked]} bet is returned.`;
     } else {
@@ -157,8 +162,7 @@ export function mountBaccarat(root, ctx, { returns, title, subtitle, note }) {
     else hands[winner].box.classList.add('win');
     zoneBtnFor[winner].classList.add('won');
 
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     road = [...road, winner].slice(-ROAD_LEN);
     renderRoad();
 
@@ -201,6 +205,7 @@ export function mountBaccarat(root, ctx, { returns, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

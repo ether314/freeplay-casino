@@ -8,6 +8,7 @@ import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { RANKS, SUITS, rankOf, suitOf } from './cardrun-math.js';
 import { PAY, colorOf, allSameColor, returnFor } from './threecolor-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const DRAW_MS = 700;
@@ -31,6 +32,7 @@ export function mountThreeColor(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => deal());
 
   const backEl = () => h('div', { class: 'pr-back', style: BACK });
@@ -87,16 +89,20 @@ export function mountThreeColor(root, ctx, { pay, title, subtitle, note }) {
     message.textContent = 'Dealing…';
     slots.forEach((s) => s.replaceChildren(backEl()));
     const cards = drawThree();
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const [a, b, c] = cards;
+    const ret = returnFor(stake, a, b, c, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < 3; i++) {
       if (!reducedMotion()) await sleep(DRAW_MS / 3);
       slots[i].replaceChildren(faceEl(cards[i]));
       sfx('flip');
     }
-    const [a, b, c] = cards;
     const won = allSameColor(a, b, c);
-    const ret = returnFor(stake, a, b, c, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = cards.map(nameOf).join(' · ');
     if (!won) {
       sfx('lose');
@@ -132,6 +138,7 @@ export function mountThreeColor(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, CARDS, returnFor } from './pickcard-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 
@@ -26,6 +27,7 @@ export function mountPickCard(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let pick = 0;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => play());
 
   const cardBtns = Array.from({ length: CARDS }, (_, i) =>
@@ -77,6 +79,13 @@ export function mountPickCard(root, ctx, { pay, title, subtitle, note }) {
     message.textContent = 'Shuffling…';
     const winner = randInt(CARDS);
     cardBtns.forEach((b) => (b.dataset.face = 'shuffle')); // the art lane's sheet (css/pickskin.css) draws each state
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = chosen === winner;
+    const ret = returnFor(stake, won, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         cardBtns.forEach((b) => (b.textContent = ['♠', '♥', '♦', '♣'][randInt(4)]));
@@ -85,10 +94,7 @@ export function mountPickCard(root, ctx, { pay, title, subtitle, note }) {
       }
     }
     cardBtns.forEach((b, i) => { b.textContent = i === winner ? '★' : '·'; b.dataset.face = i === winner ? 'win' : 'blank'; });
-    const won = chosen === winner;
-    const ret = returnFor(stake, won, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -124,6 +130,7 @@ export function mountPickCard(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

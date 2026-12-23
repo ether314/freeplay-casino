@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { COINS, PILES, DROPS, COUNTS, PAYS, WILD_PAYS, towersOf, play, returnFor } from './cointowers-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -30,6 +31,7 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const cols = Array.from({ length: PILES }, (_, i) => h('div', { class: 'cot-col', 'data-i': String(i), 'aria-hidden': 'true' }));
@@ -95,6 +97,9 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
     trail.textContent = 'Towers: –';
     const drop = Array.from({ length: COINS }, () => randInt(PILES));
     const { states, rounds } = play(drop);
+    const pays = tables();
+    const ret = returnFor(stake, drop, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const sizes = new Array(PILES).fill(0);
     draw(sizes);
     for (const p of drop) {
@@ -120,10 +125,7 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 260);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, drop, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.drop = drop.join('');
     board.dataset.rounds = String(rounds);
@@ -181,5 +183,5 @@ export function mountTowers(root, ctx, { pays: calmPays, wild: wildPays, title, 
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

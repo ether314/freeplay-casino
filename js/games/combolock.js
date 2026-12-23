@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { DIALS, DIGITS, CODES, HANDS, COUNTS, PAYS, WILD_PAYS, codeOf, matchesAt, handOf, returnFor } from './combolock-math.js';
 
@@ -28,6 +29,7 @@ export function mountLock(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   let dead = false;
   const guess = [1, 2, 3];
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const digitEls = guess.map((g, i) => h('output', { class: 'clk-digit', 'data-i': String(i), 'aria-label': `Dial ${i + 1}`, text: String(g) }));
   const stepBtn = (i, d) => h('button', { class: 'clk-step', 'data-i': String(i), 'data-d': String(d), 'aria-label': `Dial ${i + 1} ${d > 0 ? 'up' : 'down'}`, text: d > 0 ? '▲' : '▼', onclick: () => step(i, d) });
@@ -99,6 +101,8 @@ export function mountLock(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const id = randInt(CODES);
     const secret = codeOf(id);
     const mine = guess.slice();
+    const ret = returnFor(stake, mine, id, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < DIALS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 400);
       if (dead) return;
@@ -111,9 +115,7 @@ export function mountLock(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     if (dead) return;
     const hits = matchesAt(mine, secret);
     const hand = handOf(mine, secret);
-    const ret = returnFor(stake, mine, id, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.code = String(id);
     board.dataset.guess = mine.join('');
@@ -171,5 +173,5 @@ export function mountLock(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

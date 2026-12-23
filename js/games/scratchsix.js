@@ -1,6 +1,6 @@
 // Scratch Six: a card with six covered cells, each hiding a star, a moon or a sun. Press Deal, then scratch the cells one by one (tap each, or press Space for the next); four or more of the same symbol pay.
 // Return 96.0000% for Calm and for Wild, exact over all 729 cards (tools/simulate-scratchsix.mjs). Shared with the player-favored Boost (js/games/scratchsix-boost.js). The player picks Calm or Wild: two pay tables,
-// same return. Leaving before every cell is scratched returns the stake. Play money only.
+// same return. Leaving before any cell is scratched returns the stake; after the first, the card pays as drawn, so a losing card cannot be dropped. Play money only.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
 import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { CELLS, CARDS, HANDS, COUNTS, PAYS, WILD_PAYS, cardOf, handOf, scoringAt, returnFor } from './scratchsix-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -29,6 +30,8 @@ export function mountCard(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   let busy = false; // from Deal to the result
   let dead = false;
   let round = null; // { stake, id, cells, open: Set, table }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (!round && !busy) deal(); else if (round) { const i = round.cells.findIndex((_, k) => !round.open.has(k)); if (i >= 0) scratch(i); } });
 
   const tiles = Array.from({ length: CELLS }, (_, i) => h('button', { class: 'scx-cell covered', 'data-i': String(i), disabled: true, 'aria-label': `Cell ${i + 1}, covered`, onclick: () => scratch(i) }, h('b', { text: '' })));
@@ -81,6 +84,7 @@ export function mountCard(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     clearCells();
     const id = randInt(CARDS);
     round = { stake: bet, id, cells: cardOf(id), open: new Set(), table: tables(), settling: false };
+    owe(round.stake); // nothing is scratched yet: leaving gives the stake back
     board.dataset.card = String(id);
     board.dataset.open = '0';
     message.className = 'dice-message';
@@ -93,6 +97,7 @@ export function mountCard(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     if (!round || round.open.has(i) || round.settling || dead) return;
     const sym = round.cells[i];
     round.open.add(i);
+    if (round.open.size === 1) owe(returnFor(round.stake, round.id, round.table)); // a cell shows: from now on leaving pays the card
     const t = tiles[i];
     t.className = 'scx-cell s' + sym;
     t.querySelector('b').textContent = GLYPH[sym];
@@ -111,8 +116,7 @@ export function mountCard(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     for (const k of lit) tiles[k].classList.add('scoring');
     handEl.textContent = `Card: ${HANDS[hand]}`;
     const ret = returnFor(stake, id, table);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.cells = cells.join('');
     board.dataset.hand = String(hand);
@@ -173,8 +177,8 @@ export function mountCard(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     unmount() {
       dead = true;
       offSpace();
-      // leaving before every cell is scratched returns the stake: nothing was decided
-      if (round && !round.settling) { store.payout(round.stake); store.finishRound(); }
+      // the stake back if nothing was scratched; the card's pay once a cell shows
+      owed.close();
       round = null;
     },
   };

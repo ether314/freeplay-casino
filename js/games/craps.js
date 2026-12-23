@@ -6,6 +6,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { playRound, PASS_LINE_RETURN } from './craps-rules.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 420; // the dice tumble for this long
@@ -29,6 +30,7 @@ export function mountCraps(root, ctx, { payout, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => shoot());
 
   const dice = [dieEl(), dieEl()];
@@ -78,6 +80,13 @@ export function mountCraps(root, ctx, { payout, title, subtitle, note }) {
     message.textContent = 'Rolling…';
 
     const res = playRound(() => [randInt(6) + 1, randInt(6) + 1]);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = res.result === 'win';
+    const ret = won ? stake * payout : 0;
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < res.rolls.length; i++) {
       const [a, b] = res.rolls[i];
       const total = a + b;
@@ -98,10 +107,7 @@ export function mountCraps(root, ctx, { payout, title, subtitle, note }) {
       if (i < res.rolls.length - 1) await sleep(PAUSE_MS);
     }
 
-    const won = res.result === 'win';
-    const ret = won ? stake * payout : 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (won) {
       sfx('cashout');
       if (ret >= stake * 5) {
@@ -132,6 +138,7 @@ export function mountCraps(root, ctx, { payout, title, subtitle, note }) {
   setDice(1, 1);
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

@@ -7,6 +7,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SLOTS, ARRANGEMENTS, PAYS, WILD_PAYS, cycleLists, returnFor } from './cyclecount-math.js';
 import { needStyle } from '../style-on-demand.js';
@@ -32,6 +33,7 @@ export function mountCycles(root, ctx, { pays: calmPays, wild: wildPays, title, 
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const slotEls = Array.from({ length: SLOTS }, (_, i) => h('div', { class: 'cc-slot', 'aria-hidden': 'true' }, h('small', { text: String(i + 1) }), h('b', { class: 'cc-tile empty', text: '' })));
   const chains = h('div', { class: 'cc-chains', 'aria-hidden': 'true' });
@@ -83,6 +85,9 @@ export function mountCycles(root, ctx, { pays: calmPays, wild: wildPays, title, 
     chains.replaceChildren();
     slotEls.forEach((s) => { const t = s.querySelector('b'); t.className = 'cc-tile empty'; t.textContent = ''; delete t.dataset.v; });
     const tiles = shuffle([1, 2, 3, 4, 5]);
+    const pays = tables();
+    const ret = returnFor(stake, tiles, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < SLOTS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 200);
       if (dead) return;
@@ -96,10 +101,7 @@ export function mountCycles(root, ctx, { pays: calmPays, wild: wildPays, title, 
     if (dead) return;
     const lists = cycleLists(tiles);
     const n = lists.length;
-    const pays = tables();
-    const ret = returnFor(stake, tiles, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     // draw each cycle as a chain "1 → 3 → 2 → 1", and tint its tiles the same shade
     lists.forEach((cycle, k) => {
       chains.append(h('span', { class: `cc-chain k${k % 5}`, 'data-len': String(cycle.length), text: cycle.concat(cycle[0]).join(' → ') }));
@@ -156,5 +158,5 @@ export function mountCycles(root, ctx, { pays: calmPays, wild: wildPays, title, 
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

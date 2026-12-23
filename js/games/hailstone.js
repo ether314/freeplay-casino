@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { MAX_START, OUTCOMES, BAND_LABELS, PAYS, WILD_PAYS, path, bandOf, returnFor } from './hailstone-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -26,6 +27,7 @@ export function mount(root, ctx) {
 /** Shared by Hailstone (96%) and its Boost (102%): the same numbers and rule, bigger pays for 31 to 60 and for 61 or more steps. */
 export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.hailstone.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -98,6 +100,8 @@ export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     dot.setAttribute('opacity', '0');
     bandsRow.querySelectorAll('.hs-band').forEach((b) => b.classList.remove('on'));
     const start = 1 + randInt(MAX_START);
+    const ret = returnFor(stake, start, tables());
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     startEl.textContent = `Start: ${start}`;
     const p = path(start);
     const steps = p.length - 1;
@@ -120,9 +124,7 @@ export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       totalEl.textContent = `Step ${i}`;
       if (!reducedMotion() && i < steps) { if (per >= 90) sfx('click'); await sleep(per); if (dead) return; }
     }
-    const ret = returnFor(stake, start, tables());
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const bandIdx = bandOf(steps);
     totalEl.textContent = steps === 0 ? 'Already at 1: 0 steps' : `Reached 1 after ${steps} steps`;
     nowEl.textContent = `Highest: ${top}`;
@@ -180,5 +182,5 @@ export function mountHail(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

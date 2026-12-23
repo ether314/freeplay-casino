@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { FACES, TARGET, MULTIPLES, playRace, returnFor } from './dicerace-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 360;
@@ -31,6 +32,7 @@ export function mountDiceRace(root, ctx, { multiples, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = null; // 'you' or 'house'
   const offSpace = onSpace(() => race());
   const labelOf = (k) => (k === 'you' ? 'You win' : 'House wins');
@@ -105,6 +107,12 @@ export function mountDiceRace(root, ctx, { multiples, title, subtitle, note }) {
     reset();
 
     const result = playRace(() => randInt(FACES) + 1);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const ret = returnFor(stake, chosen, result.youWon, multiples);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (const step of result.steps) {
       if (!reducedMotion()) {
         for (let t = 0; t < 2; t++) {
@@ -123,9 +131,7 @@ export function mountDiceRace(root, ctx, { multiples, title, subtitle, note }) {
     }
 
     const winner = result.youWon ? 'you' : 'house';
-    const ret = returnFor(stake, chosen, result.youWon, multiples);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const word = winner === 'you' ? 'You' : 'The house';
     if (ret === 0) {
       sfx('lose');
@@ -163,6 +169,7 @@ export function mountDiceRace(root, ctx, { multiples, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

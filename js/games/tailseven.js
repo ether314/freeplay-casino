@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, tailsAndEven, returnFor } from './tailseven-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -28,6 +29,7 @@ export function mountTailsandEven(root, ctx, { pay, title, subtitle, note, hitLa
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => play());
 
   const coinEl = h('div', { class: 'coin3d', style: 'width:96px;height:96px' }, h('div', { class: 'coin-face front', style: 'font-size:40px', text: 'H' }), h('div', { class: 'coin-face back', style: 'font-size:40px', text: 'T' }));
@@ -69,6 +71,13 @@ export function mountTailsandEven(root, ctx, { pay, title, subtitle, note, hitLa
     const face = randInt(6) + 1;
     coinEl.style.transition = reducedMotion() ? 'none' : 'transform 700ms cubic-bezier(.2,.7,.2,1)';
     coinEl.style.transform = `rotateX(${4 * 360 + (heads ? 0 : 180)}deg)`;
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = tailsAndEven(heads, face);
+    const ret = returnFor(stake, won, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         dieEl.textContent = FACES[randInt(6)];
@@ -77,10 +86,7 @@ export function mountTailsandEven(root, ctx, { pay, title, subtitle, note, hitLa
       }
     }
     dieEl.textContent = FACES[face - 1];
-    const won = tailsAndEven(heads, face);
-    const ret = returnFor(stake, won, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = `${heads ? 'Heads' : 'Tails'} · ${face}`;
     if (!won) {
       sfx('lose');
@@ -116,6 +122,7 @@ export function mountTailsandEven(root, ctx, { pay, title, subtitle, note, hitLa
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

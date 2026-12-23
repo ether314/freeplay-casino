@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { SEQUENCES, PADS, OFFERED, COUNTS, PAYS, hopsOf, landingsOf, returnFor } from './frogpond-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -24,6 +25,8 @@ export function mountPond(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | pick | wait
   let round = null; // { stake, n }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const pads = Array.from({ length: PADS + 1 }, (_, k) => h('div', { class: 'frg-pad' + (k === 0 ? ' bank' : ''), 'data-pad': String(k), 'aria-hidden': 'true', text: k === 0 ? 'Bank' : String(k) }));
@@ -68,6 +71,7 @@ export function mountPond(root, ctx, { pays, title, pct }) {
     ['seq', 'pick', 'lands', 'win'].forEach((k) => delete board.dataset[k]);
     reset();
     round = { stake: bet, n: randInt(SEQUENCES) };
+    owe(bet); // nothing is shown yet: leaving gives the stake back
     board.dataset.seq = String(round.n);
     phase = 'pick';
     message.className = 'dice-message';
@@ -85,6 +89,8 @@ export function mountPond(root, ctx, { pays, title, pct }) {
     padBtns[i].classList.add('picked');
     pads[OFFERED[i]].classList.add('chosen');
     board.dataset.pick = String(OFFERED[i]);
+    const ret = returnFor(stake, n, i, pays);
+    owe(ret);
     for (const k of lands) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 330);
       if (dead) return;
@@ -95,9 +101,7 @@ export function mountPond(root, ctx, { pays, title, pct }) {
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 300);
     if (dead) return;
     const win = lands.includes(OFFERED[i]);
-    const ret = returnFor(stake, n, i, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.lands = lands.join(',');
     board.dataset.win = win ? '1' : '0';
@@ -156,8 +160,8 @@ export function mountPond(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the choice) returns the stake: nothing was decided
-      if (round && phase === 'pick') { store.payout(round.stake); store.finishRound(); }
+      // leaving mid-round: the stake back before the choice, the hops' pay once it is made
+      owed.close();
       round = null;
     },
   };

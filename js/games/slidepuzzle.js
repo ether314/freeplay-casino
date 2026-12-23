@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { POSITIONS, BAND_LABELS, COUNTS, PAYS, WILD_PAYS, allStates, slide, movesFor, solve, bandOf, returnFor } from './slidepuzzle-math.js';
 
 const CHIPS = [100, 500, 1000, 5000];
@@ -32,6 +33,7 @@ export function mount(root, ctx) {
 /** Shared by Slide Puzzle (96%) and its Boost (102%): the same board and rule, bigger pays at the two ends. */
 export function mountSlide(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.slidepuzzle.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -103,6 +105,9 @@ export function mountSlide(root, ctx, { pays: calmPays, wild: wildPays, title, p
     counter.textContent = 'Moves: 0';
     const states = allStates();
     const start = states[randInt(POSITIONS)];
+    const pays = tables();
+    const ret = returnFor(stake, start, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw([0, 0, 0, 0, 0, 0]);
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
     if (dead) return;
@@ -129,10 +134,7 @@ export function mountSlide(root, ctx, { pays: calmPays, wild: wildPays, title, p
     if (dead) return;
     draw(cur);
     const band = bandOf(need);
-    const pays = tables();
-    const ret = returnFor(stake, start, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.moves = String(made);
     board.setAttribute('aria-label', `Puzzle dealt ${start.map((t) => t || 'blank').join(', ')}. Solved in ${MOVE_LABEL(made)}.`);
@@ -187,5 +189,5 @@ export function mountSlide(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

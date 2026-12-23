@@ -7,6 +7,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { COLORS, LENGTH, ROWS, PAYS, WILD_PAYS, runs, runSpans, returnFor } from './colorruns-math.js';
 
@@ -32,6 +33,7 @@ export function mountRuns(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const gems = Array.from({ length: LENGTH }, () => h('div', { class: 'cr-gem empty', 'aria-hidden': 'true' }));
   const bars = h('div', { class: 'cr-bars', 'aria-hidden': 'true' }, Array.from({ length: LENGTH }, () => h('span', { class: 'cr-b' })));
@@ -83,6 +85,9 @@ export function mountRuns(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     bars.querySelectorAll('.cr-b').forEach((b) => (b.className = 'cr-b'));
     gems.forEach((g) => { g.className = 'cr-gem empty'; g.textContent = ''; delete g.dataset.c; });
     const row = Array.from({ length: LENGTH }, () => randInt(COLORS));
+    const pays = tables();
+    const ret = returnFor(stake, row, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < LENGTH; i++) {
       gems[i].className = 'cr-gem c' + row[i];
       gems[i].dataset.c = String(row[i]);
@@ -92,10 +97,7 @@ export function mountRuns(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       if (dead) return;
     }
     const n = runs(row);
-    const pays = tables();
-    const ret = returnFor(stake, row, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     // draw each run as a bar under its gems, alternating two shades so neighboring runs read as separate
     runSpans(row).forEach(([a, b], k) => { for (let i = a; i <= b; i++) bars.children[i].className = `cr-b on k${k % 2}` + (i === a ? ' first' : '') + (i === b ? ' last' : ''); });
     board.classList.add('done');
@@ -153,5 +155,5 @@ export function mountRuns(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

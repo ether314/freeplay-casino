@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PROFIT, returnFor } from './chuck-rules.js';
+import { owedRound } from './owed.js';
 
 export { PROFIT, returnFor };
 const CHIPS = [100, 500, 1000, 5000];
@@ -29,6 +30,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
   let bet = 500;
   let pick = 1;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
   const payLabel = (k) => `${Number(profit[k].toFixed(2))}:1`;
 
@@ -80,6 +82,13 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
     message.className = 'dice-message';
     message.textContent = 'Rolling…';
     const faces = [randInt(6) + 1, randInt(6) + 1, randInt(6) + 1];
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const matches = faces.filter((f) => f === pick).length;
+    const ret = returnFor(stake, matches, profit);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let i = 0; i < 8; i++) {
         diceEls.forEach((d) => (d.textContent = FACES[randInt(6)]));
@@ -88,10 +97,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
       }
     }
     faces.forEach((f, i) => (diceEls[i].textContent = FACES[f - 1]));
-    const matches = faces.filter((f) => f === pick).length;
-    const ret = returnFor(stake, matches, profit);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     resultGlow(root, ret, stake);
     if (matches === 0) {
       sfx('lose');
@@ -130,6 +136,7 @@ export function mountChuck(root, ctx, { profit, title, subtitle, hint }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

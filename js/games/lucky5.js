@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { STRIP, STOPS, REELS, ROWS, lines, linePay, lineReturn, spinProfit, PAY, BOOST_PAY } from './lucky5-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const SPIN_TICKS = 12;
@@ -21,6 +22,7 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 100;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => spin());
 
   // grid[row][reel] holds each cell element; rows are the three paylines.
@@ -66,6 +68,13 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
     message.className = 'dice-message';
     message.textContent = 'Spinning…';
     const stops = Array.from({ length: REELS }, () => randInt(STOPS));
+    const syms = lines(stops);
+    // each line pays its own bet; the round is decided, so leaving while the reels turn pays it (js/games/owed.js)
+    const ret = syms.reduce((sum, line) => { const p = linePay(line, pay); return p > 0 ? sum + lineReturn(stake, p) : sum; }, 0);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     if (!reducedMotion()) {
       for (let t = 0; t < SPIN_TICKS; t++) {
         paintSymbols(Array.from({ length: ROWS }, () => Array.from({ length: REELS }, () => STRIP[randInt(STOPS)])));
@@ -73,23 +82,19 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
         await sleep(TICK_MS);
       }
     }
-    const syms = lines(stops);
     paintSymbols(syms);
     sfx('spin');
 
-    // Each line pays its own bet; a winning line lights up its row.
-    let ret = 0;
+    // A winning line lights up its row.
     let winLines = 0;
     syms.forEach((line, r) => {
       const p = linePay(line, pay);
       if (p > 0) {
         winLines++;
-        ret += lineReturn(stake, p);
         line.forEach((_, i) => (grid[r][i].style.cssText = CELL + WIN_CELL));
       }
     });
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const profit = ret - wager; // net for the spin
     if (winLines === 0) {
       sfx('lose');
@@ -138,6 +143,7 @@ export function mountLucky5(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

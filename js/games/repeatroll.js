@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { FACES, COUNTS, MULTIPLES, returnFor } from './repeatroll-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const ROLL_MS = 380;
@@ -31,6 +32,7 @@ export function mountRepeatRoll(root, ctx, { multiples, title, subtitle, note })
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let pick = -1; // -1 = no count chosen yet
   const offSpace = onSpace(() => roll());
   const payOf = (k) => (multiples[k] - 1).toFixed(2).replace(/0$/, '');
@@ -99,6 +101,13 @@ export function mountRepeatRoll(root, ctx, { multiples, title, subtitle, note })
       rolls.push(face);
       if (rolls.indexOf(face) < i) repeatAt = i;
     }
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const count = rolls.length;
+    const ret = returnFor(stake, chosen, count, multiples);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < rolls.length; i++) {
       const face = rolls[i];
       const isRepeat = rolls.indexOf(face) < i;
@@ -115,11 +124,8 @@ export function mountRepeatRoll(root, ctx, { multiples, title, subtitle, note })
       await sleep(ROLL_MS / 2);
     }
 
-    const count = rolls.length;
     const won = count === chosen;
-    const ret = returnFor(stake, chosen, count, multiples);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = rolls.join(' · ');
     if (!won) {
       sfx('lose');
@@ -156,6 +162,7 @@ export function mountRepeatRoll(root, ctx, { multiples, title, subtitle, note })
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

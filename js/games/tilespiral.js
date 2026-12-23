@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { TILES, BOARDS, SPIRAL, COUNTS, PAYS, WILD_PAYS, spiralOf, ascentsAt, returnFor } from './tilespiral-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -29,6 +30,7 @@ export function mountSpiral(root, ctx, { pays: calmPays, wild: wildPays, title, 
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const cells = Array.from({ length: TILES }, (_, i) => h('div', { class: 'spl-cell empty', 'data-cell': String(i), 'aria-hidden': 'true' }, h('small', { text: '' }), h('b', { text: '' })));
@@ -90,6 +92,9 @@ export function mountSpiral(root, ctx, { pays: calmPays, wild: wildPays, title, 
     clearBoard();
     const tiles = Array.from({ length: TILES }, (_, i) => i + 1);
     for (let i = TILES - 1; i > 0; i--) { const j = randInt(i + 1); [tiles[i], tiles[j]] = [tiles[j], tiles[i]]; }
+    const pays = tables();
+    const ret = returnFor(stake, tiles, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < TILES; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 25 : 120);
       if (dead) return;
@@ -115,10 +120,7 @@ export function mountSpiral(root, ctx, { pays: calmPays, wild: wildPays, title, 
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 240);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, tiles, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     const k = up.length;
     board.dataset.board = tiles.join('');
@@ -177,5 +179,5 @@ export function mountSpiral(root, ctx, { pays: calmPays, wild: wildPays, title, 
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

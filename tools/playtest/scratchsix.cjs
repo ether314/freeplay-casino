@@ -1,5 +1,5 @@
 // Scratch Six playtest (games lane, 2026-12-16), about a minute: deals 8 times on each of Scratch Six and its Boost, on both the Calm and the Wild table, at 390 px, scratches the six cells in two orders and checks that the cells drawn are the
-// recorded card, that the cells lit gold are the math's, that nothing is paid before the last cell, that the wallet changed by exactly what the game's own math pays, the Paytable text, 44 px taps, that leaving with cells covered returns the stake,
+// recorded card, that the cells lit gold are the math's, that nothing is paid before the last cell, that the wallet changed by exactly what the game's own math pays, the Paytable text, 44 px taps, that leaving before any scratch returns the stake and leaving after one pays the card,
 // and Space plus reduced motion at 320 px.
 // Usage: node tools/playtest/scratchsix.cjs [screenshotDir]      (run from the repo root; needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
@@ -73,18 +73,22 @@ server.listen(0, '127.0.0.1', async () => {
       check(new RegExp('Long-run return is ' + v.pct + '%').test(ptx) && /729/.test(ptx) && /180 of 729/.test(ptx) && /Wild pays/.test(ptx), 'the Paytable states the ' + v.pct + '% return, both tables and the exact counts');
       await page.keyboard.press('Escape');
     }
-    // leaving with cells still covered returns the stake
-    await page.goto(base + '#/scratchsix', { waitUntil: 'load' });
-    await page.waitForSelector('.scx-board');
-    const before = await balance(page);
-    await page.getByRole('button', { name: 'Deal', exact: true }).click();
-    await page.waitForFunction(() => [...document.querySelectorAll('.scx-cell')].some((e) => !e.disabled), null, { timeout: 8000 });
-    await page.locator('.scx-cell[data-i="0"]').click();
-    await page.locator('.scx-cell[data-i="3"]').click();
-    await page.goto(base + '#/', { waitUntil: 'load' });
-    await page.waitForSelector('a.tile');
-    await page.waitForTimeout(600);
-    check((await balance(page)) === before, 'leaving with cells still covered returns the stake');
+    // leaving before any cell is scratched returns the stake; once a cell shows, leaving pays the card, so a losing card cannot be dropped
+    for (const scratches of [0, 2]) {
+      await page.goto(base + '#/scratchsix', { waitUntil: 'load' });
+      await page.waitForSelector('.scx-board');
+      await page.locator('.scx-riskbtn[data-risk="calm"]').click();
+      const before = await balance(page);
+      await page.getByRole('button', { name: 'Deal', exact: true }).click();
+      await page.waitForFunction(() => [...document.querySelectorAll('.scx-cell')].some((e) => !e.disabled), null, { timeout: 8000 });
+      const card = Number(await page.locator('.scx-board').getAttribute('data-card'));
+      for (let k = 0; k < scratches; k++) await page.locator(`.scx-cell[data-i="${k * 3}"]`).click();
+      await page.goto(base + '#/', { waitUntil: 'load' });
+      await page.waitForSelector('a.tile');
+      await page.waitForTimeout(600);
+      const want = scratches ? before - 500 + math.returnFor(500, card) : before;
+      check((await balance(page)) === want, scratches ? 'leaving after scratching pays the card as drawn' : 'leaving before any cell is scratched returns the stake');
+    }
     const rc = await browser.newContext({ viewport: { width: 320, height: 640 }, reducedMotion: 'reduce' });
     const rp = await rc.newPage();
     rp.on('pageerror', (e) => errors.push(String(e.message)));

@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { HEAPS, MAX_STICKS, POSITIONS, BAND_LABELS, COUNTS, PAYS, WILD_PAYS, nimSum, bestMove, returnFor } from './nimheaps-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -34,6 +35,7 @@ export function mount(root, ctx) {
 /** Shared by Nim Heaps (96%) and its Boost (102%): the same heaps and rule, bigger pays for the hardest winning moves. */
 export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.nimheaps.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -105,6 +107,9 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     ['heaps', 'move', 'after'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Nim-sum: –';
     const heaps = Array.from({ length: HEAPS }, () => 1 + randInt(MAX_STICKS));
+    const pays = tables();
+    const ret = returnFor(stake, heaps, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const shown = [0, 0, 0];
     draw(shown);
     for (let r = 0; r < HEAPS; r++) {
@@ -140,10 +145,7 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
     if (dead) return;
     const take = move ? move.take : 0;
-    const pays = tables();
-    const ret = returnFor(stake, heaps, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.move = move ? `${move.heap}:${move.take}` : 'lost';
     board.dataset.after = after.join(',');
@@ -199,5 +201,5 @@ export function mountNim(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

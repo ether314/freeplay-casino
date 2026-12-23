@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { GUESTS, RETURNS, COUNTS, PAYS, WILD_PAYS, rightAt, returnFor } from './hatcheck-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -29,6 +30,7 @@ export function mountHats(root, ctx, { pays: calmPays, wild: wildPays, title, pc
   let bet = 500;
   let busy = false;
   let dead = false;
+  const owed = owedRound();
   const offSpace = onSpace(() => deal());
 
   const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
@@ -92,6 +94,9 @@ export function mountHats(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     clearSeats();
     const order = Array.from({ length: GUESTS }, (_, i) => i);
     for (let i = GUESTS - 1; i > 0; i--) { const j = randInt(i + 1); [order[i], order[j]] = [order[j], order[i]]; }
+    const pays = tables();
+    const ret = returnFor(stake, order, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < GUESTS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 230);
       if (dead) return;
@@ -112,10 +117,7 @@ export function mountHats(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
     if (dead) return;
-    const pays = tables();
-    const ret = returnFor(stake, order, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     const k = at.length;
     board.dataset.hats = order.map((x) => LETTERS[x]).join('');
@@ -174,5 +176,5 @@ export function mountHats(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

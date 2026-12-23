@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { BARS, ORDERS, PAYS, WILD_PAYS, turns, returnFor } from './zigzag-math.js';
 
@@ -28,6 +29,7 @@ export function mountZigzag(root, ctx, { pays: calmPays, wild: wildPays, title, 
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const bars = Array.from({ length: BARS }, () => h('div', { class: 'zz-bar empty' }, h('b', { text: '' }), h('span', { class: 'zz-mark', 'aria-hidden': 'true', text: '' })));
   const board = h('div', { class: 'zz-board', role: 'img', 'aria-label': 'Six bars, not dealt yet' }, bars);
@@ -77,6 +79,9 @@ export function mountZigzag(root, ctx, { pays: calmPays, wild: wildPays, title, 
     board.classList.remove('done');
     bars.forEach((b) => { b.className = 'zz-bar empty'; b.style.removeProperty('--h'); b.querySelector('b').textContent = ''; b.querySelector('.zz-mark').textContent = ''; delete b.dataset.v; });
     const order = shuffle([1, 2, 3, 4, 5, 6]);
+    const pays = tables();
+    const ret = returnFor(stake, order, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (let i = 0; i < BARS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 60 : 160);
       if (dead) return;
@@ -89,10 +94,7 @@ export function mountZigzag(root, ctx, { pays: calmPays, wild: wildPays, title, 
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
     if (dead) return;
     const n = turns(order);
-    const pays = tables();
-    const ret = returnFor(stake, order, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     // mark the turning bars: a peak (higher than both neighbors) or a valley (lower than both)
     for (let i = 1; i < BARS - 1; i++) {
       const up = order[i] > order[i - 1], upNext = order[i + 1] > order[i];
@@ -152,5 +154,5 @@ export function mountZigzag(root, ctx, { pays: calmPays, wild: wildPays, title, 
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

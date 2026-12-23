@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { CARDS, DOORS, PRIZES, outcomeMultiple, returnFor } from './vaultkey-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 // Cards and doors are sized inline, because the tile styles in css/ belong to the other lanes.
@@ -46,6 +47,9 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
   let layout = [];
   let pick = -1;
   let stake = 0;
+  let dead = false;
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => deal());
 
   const cards = Array.from({ length: CARDS }, (_, i) => h('button', { class: 'vk-card', style: CARD_HIDDEN, 'aria-label': `Card ${i + 1}`, onclick: () => pickCard(i) }, '?'));
@@ -86,6 +90,7 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
     layout = permute(prizes);
     pick = -1;
     phase = 'cards';
+    owe(stake); // nothing is turned yet: leaving gives the stake back
     cards.forEach((c) => { c.textContent = '?'; c.setAttribute('style', CARD_HIDDEN); });
     doors.forEach((d) => { d.textContent = '?'; d.setAttribute('style', DOOR_OFF); });
     message.className = 'dice-message';
@@ -96,8 +101,7 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
   /** Settle the round at a returned multiple (0 for a lock). */
   function settle(multiple, text) {
     const ret = returnFor(stake, multiple);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (ret === 0) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -123,10 +127,13 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
     busy = true;
     pick = i;
     const found = i === keyAt;
+    // with the key found, leaving opens the first door: the doors are shuffled, so it is as good as any
+    owe(returnFor(stake, outcomeMultiple(keyAt, i, layout, 0)));
     cards[i].textContent = found ? 'KEY' : 'LOCK';
     cards[i].setAttribute('style', found ? CARD_KEY : CARD_LOCK);
     sfx('flip');
     if (!reducedMotion()) await sleep(250);
+    if (dead) return;
     if (!found) {
       // Show where the key was, then settle the loss.
       cards[keyAt].textContent = 'KEY';
@@ -145,13 +152,16 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
   async function pickDoor(j) {
     if (busy || phase !== 'doors') return;
     busy = true;
+    const multiple = outcomeMultiple(keyAt, pick, layout, j);
+    owe(returnFor(stake, multiple));
     sfx('flip');
     layout.forEach((m, k) => {
       doors[k].textContent = `${m}×`;
       doors[k].setAttribute('style', DOOR_SHOWN + (k === j ? 'box-shadow:inset 0 0 0 3px #e0b020;' : 'opacity:.6;'));
     });
     if (!reducedMotion()) await sleep(250);
-    settle(outcomeMultiple(keyAt, pick, layout, j), `Door ${j + 1} returns ${layout[j]}×.`);
+    if (dead) return;
+    settle(multiple, `Door ${j + 1} returns ${layout[j]}×.`);
   }
 
   paint();
@@ -170,7 +180,9 @@ export function mountVaultKey(root, ctx, { prizes, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       offSpace();
+      owed.close();
     },
   };
 }

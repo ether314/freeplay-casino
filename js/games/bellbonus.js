@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { STRIP, STOPS, PAY, returnFor, isBellTrigger } from './bellbonus-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const SPIN_TICKS = 12;
@@ -28,6 +29,7 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => spin());
 
   const reelCells = [0, 1, 2].map(() => h('div', { class: 'bb-reel', style: REEL }, symImg(null)));
@@ -62,8 +64,9 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
   }
 
   /** One spin of the reels: animates, then returns the three symbols. */
-  async function turn() {
-    const row = [randInt(STOPS), randInt(STOPS), randInt(STOPS)].map((s) => STRIP[s]);
+  const drawRow = () => [randInt(STOPS), randInt(STOPS), randInt(STOPS)].map((s) => STRIP[s]);
+
+  async function turn(row) {
     if (!reducedMotion()) {
       for (let t = 0; t < SPIN_TICKS; t++) {
         reelCells.forEach((cell) => cell.replaceChildren(symImg(STRIP[randInt(STOPS)])));
@@ -74,7 +77,6 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
     reelCells.forEach((cell, i) => cell.replaceChildren(symImg(row[i])));
     sfx('spin');
     await sleep(reducedMotion() ? 0 : 250);
-    return row;
   }
 
   async function spin() {
@@ -87,20 +89,24 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
     paint();
     message.className = 'dice-message';
     message.textContent = 'Spinning…';
-    let ret = 0;
-    const row = await turn();
-    ret += returnFor(stake, row, pays);
+    const row = drawRow();
+    const free = isBellTrigger(row) ? drawRow() : null; // three bells give one free spin
+    const ret = returnFor(stake, row, pays) + (free ? returnFor(stake, free, pays) : 0);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
+    await turn(row);
     let freeNote = '';
-    if (isBellTrigger(row)) {
+    if (free) {
       message.textContent = 'Three bells! Free spin…';
       sfx('bonus');
       await sleep(reducedMotion() ? 0 : 500);
-      const free = await turn();
-      ret += returnFor(stake, free, pays);
+      await turn(free);
       freeNote = ' Free spin included.';
     }
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     if (ret === 0) {
       sfx('lose');
       message.className = 'dice-message lose';
@@ -138,6 +144,7 @@ export function mountBellBonus(root, ctx, { pays, title, subtitle, hint }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

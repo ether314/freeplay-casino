@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { PEGS, PAIRS, OUTCOMES, LABELS, COUNTS, PAYS, WILD_PAYS, score, outcomeOf, returnFor } from './codebreaker-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -33,6 +34,7 @@ export function mount(root, ctx) {
 /** Shared by Code Breaker (96%) and its Boost (102%): the same code and scoring, bigger pays for three whites and a cracked code. */
 export function mountCode(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.codebreaker.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -114,6 +116,9 @@ export function mountCode(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     counter.textContent = 'Marks: –';
     const secret = Array.from({ length: PEGS }, () => randInt(4));
     const guess = Array.from({ length: PEGS }, () => randInt(4));
+    const pays = tables();
+    const ret = returnFor(stake, secret, guess, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const shownGuess = [null, null, null];
     draw([-1, -1, -1], shownGuess, { black: 0, white: 0 });
     for (let i = 0; i < PEGS; i++) {
@@ -145,10 +150,7 @@ export function mountCode(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 260);
     if (dead) return;
     const o = outcomeOf(sc);
-    const pays = tables();
-    const ret = returnFor(stake, secret, guess, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.secret = secret.map((c) => c + 1).join('');
     board.dataset.guess = guess.map((c) => c + 1).join('');
@@ -206,5 +208,5 @@ export function mountCode(root, ctx, { pays: calmPays, wild: wildPays, title, pc
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

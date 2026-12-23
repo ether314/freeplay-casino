@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PAY, RANKS, SUITS, rankOf, suitOf, isRun, returnFor } from './cardrun-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const DEAL_MS = 700;
@@ -37,6 +38,7 @@ export function mountCardRun(root, ctx, { pay, title, subtitle, note }) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => roll());
 
   const slots = [0, 1, 2].map(() => h('div', { class: 'cr-slot' }, backEl()));
@@ -85,15 +87,19 @@ export function mountCardRun(root, ctx, { pay, title, subtitle, note }) {
     message.textContent = 'Dealing…';
     slots.forEach((s) => s.replaceChildren(backEl()));
     const cards = dealCards();
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    const won = isRun(cards[0], cards[1], cards[2]);
+    const ret = returnFor(stake, won, pay);
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     for (let i = 0; i < 3; i++) {
       if (!reducedMotion()) await sleep(DEAL_MS / 3);
       slots[i].replaceChildren(faceEl(cards[i]));
       sfx('flip');
     }
-    const won = isRun(cards[0], cards[1], cards[2]);
-    const ret = returnFor(stake, won, pay);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const label = cards.map((c) => RANKS[rankOf(c)] + SUITS[suitOf(c)]).join(' · ');
     if (!won) {
       sfx('lose');
@@ -129,6 +135,7 @@ export function mountCardRun(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { PLACES, PAYS, DISTANCES, classOf, distanceOf, returnFor } from './treasuredig-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -24,6 +25,8 @@ export function mountDig(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | dig | wait
   let round = null; // { stake, treasure }
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const cells = Array.from({ length: PLACES }, (_, i) => h('button', { class: 'tdg-cell ' + classOf(i), 'data-cell': String(i), 'aria-label': `Square ${i + 1}, a hit pays ${fmtX(pays[classOf(i)][0])}`, disabled: true, onclick: () => dig(i) }, h('b', { text: fmtX(pays[classOf(i)][0]) }), h('small', { text: 'hit' })));
@@ -62,6 +65,7 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     ['treasure', 'dug', 'distance'].forEach((k) => delete board.dataset[k]);
     resetCells();
     round = { stake: bet, treasure: randInt(PLACES) };
+    owe(round.stake); // nothing is shown until a square is dug: leaving gives the stake back
     board.dataset.treasure = String(round.treasure);
     phase = 'dig';
     message.className = 'dice-message';
@@ -76,6 +80,8 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     paint();
     const { stake, treasure } = round;
     const d = distanceOf(i, treasure);
+    const ret = returnFor(stake, treasure, i, pays);
+    owe(ret); // dug: leaving now pays the square
     cells[i].classList.add('dug');
     sfx('click');
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 80 : 450);
@@ -87,9 +93,7 @@ export function mountDig(root, ctx, { pays, title, pct }) {
       c.querySelector('b').textContent = k === treasure ? '★' : String(dd);
       c.querySelector('small').textContent = k === treasure ? 'treasure' : dd === 1 ? 'near' : 'far';
     });
-    const ret = returnFor(stake, treasure, i, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.dug = String(i);
     board.dataset.distance = String(d);
@@ -149,8 +153,9 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the dig) returns the stake: nothing was decided
-      if (round) { store.payout(round.stake); store.finishRound(); round = null; }
+      // the stake back before the choice, the drawn pay once it is made
+      owed.close();
+      round = null;
     },
   };
 }

@@ -1,3 +1,12 @@
+## Games lane: leaving a game mid-round no longer loses your stake (2026-12-23)
+
+- Leaving a game (back to the lobby, or closing or reloading the tab) while a round is running now pays the round, or gives the stake back if the game is still
+  waiting for your choice and nothing shown changes what that choice is worth. It used to lose the stake in about 110 games. A page brought back with the Back
+  button can no longer pay the same round twice.
+- Plinko's buckets are readable on small phones. The NEW tag now marks only the newest games.
+- The Auto spins setup states each slot machine's real return (some said the machine keeps about 7%). Without WebGL, Vault Rush Boost now opens the boosted machine,
+  and the saloon win sound plays its coins again. Cheapest Route and Symmetry Grid remember your Calm or Wild choice.
+
 ## Art lane: lanterns, hand cards and more glossy tiles (2026-12-23)
 
 - Lantern Row hangs rendered paper lanterns, lit and dark. Bridge Hands deals the real card faces. The tiles on a dozen more games (Domino Links, Seating Chart, Hat Check, Mailbox Mix, Star Pair, Lattice Walk, Bracket Pick and others) and the beads of Bead String are now glossy. Pays and odds are unchanged.

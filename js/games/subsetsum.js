@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { NUMBERS, TARGET, DRAWS, BAND_LABELS, COUNTS, PAYS, WILD_PAYS, hits, bandOf, returnFor } from './subsetsum-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -23,6 +24,7 @@ export function mount(root, ctx) {
 /** Shared by Subset Sum (96%) and its Boost (102%): the same numbers and rule, bigger pays for many hits. */
 export function mountSubset(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.subsetsum.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -85,6 +87,9 @@ export function mountSubset(root, ctx, { pays: calmPays, wild: wildPays, title, 
     hitsEl.replaceChildren();
     counter.textContent = `Target ${TARGET}: –`;
     const nums = Array.from({ length: NUMBERS }, () => 1 + randInt(9));
+    const pays = tables();
+    const ret = returnFor(stake, nums, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let i = 0; i < NUMBERS; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 70 : 190);
       if (dead) return;
@@ -107,10 +112,7 @@ export function mountSubset(root, ctx, { pays: calmPays, wild: wildPays, title, 
     if (!found.length) hitsEl.append(h('span', { class: 'sb-hit none', text: 'no subset adds to ' + TARGET }));
     const k = found.length;
     const band = bandOf(k);
-    const pays = tables();
-    const ret = returnFor(stake, nums, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.nums = nums.join('');
     board.dataset.hits = found.map((p) => p.join('-')).join('|');
@@ -166,5 +168,5 @@ export function mountSubset(root, ctx, { pays: calmPays, wild: wildPays, title, 
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

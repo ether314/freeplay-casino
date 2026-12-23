@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { REGIONS, OUTCOMES, PAIRS, BAND_LABELS, PAYS, WILD_PAYS, colorMap, bandOf, returnFor } from './mapcolors-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -28,6 +29,7 @@ export function mount(root, ctx) {
 /** Shared by Map Colors (96%) and its Boost (102%): the same maps and colors, bigger pays for 1 or 6 colors and for 5 colors. */
 export function mountMap(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.mapcolors.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -105,6 +107,8 @@ export function mountMap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     edgeEls.forEach((e) => e.classList.remove('on'));
     nodeEls.forEach((g) => { g.setAttribute('class', 'mc-node'); delete g.dataset.color; });
     const map = randInt(OUTCOMES);
+    const ret = returnFor(stake, map, tables());
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     for (let k = 0; k < PAIRS.length; k++) {
       if ((map >> k) & 1) {
         edgeEls[k].classList.add('on');
@@ -125,9 +129,7 @@ export function mountMap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     }
     nodeEls.forEach((g, i) => { g.classList.add('c' + coloring[i]); g.dataset.color = String(coloring[i]); });
     if (!reducedMotion()) { sfx('chime'); await sleep(store.turboOn() ? 80 : 240); if (dead) return; }
-    const ret = returnFor(stake, map, tables());
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const bandIdx = bandOf(colors);
     totalEl.textContent = `${colors} color${colors === 1 ? '' : 's'} needed`;
     bandsRow.querySelectorAll('.mc-band').forEach((b) => b.classList.toggle('on', Number(b.dataset.b) === bandIdx));
@@ -184,5 +186,5 @@ export function mountMap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

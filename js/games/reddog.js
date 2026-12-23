@@ -8,6 +8,7 @@ import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { resolve, returnFor, SPREAD, SAME_RANK, BOOST_SPREAD, BOOST_SAME_RANK } from './reddog-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const SUITS = ['♠', '♥', '♦', '♣'];
@@ -24,6 +25,7 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   const offSpace = onSpace(() => deal());
 
   let slots = [ghost(), ghost(), ghost()];
@@ -68,6 +70,15 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
     const deck = shuffle(Array.from({ length: 52 }, (_, i) => i));
     const [c1, c2, c3] = deck;
     const first = resolve(c1, c2, -1, spread, same);
+    // A third card is drawn only when the first two can spread (not a same rank, not adjacent).
+    const third = first.kind !== 'same' && first.kind !== 'push';
+    const res = third ? resolve(c1, c2, c3, spread, same) : first;
+    const ret = returnFor(stake, res);
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
     const reveal = (i, c) => {
       slots[i] = cardEl(c);
       show();
@@ -78,18 +89,13 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
     reveal(1, c2);
     sfx('card');
     await sleep(CARD_MS);
-    // A third card is drawn only when the first two can spread (not a same rank, not adjacent).
-    let res = first;
-    if (first.kind !== 'same' && first.kind !== 'push') {
+    if (third) {
       await sleep(reducedMotion() ? 0 : 300);
       reveal(2, c3);
       sfx('card');
       await sleep(CARD_MS);
-      res = resolve(c1, c2, c3, spread, same);
     }
-    const ret = returnFor(stake, res);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     const name = { same: 'Same rank', push: 'Adjacent ranks, push', spread: 'Spread', lose: 'Outside the pair' }[res.kind];
     if (res.kind === 'push') {
       sfx('click');
@@ -137,6 +143,7 @@ export function mountRedDog(root, ctx, { spread, same, title, subtitle, note }) 
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

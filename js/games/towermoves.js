@@ -8,6 +8,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { DISKS, STATES, GOAL, BAND_LABELS, COUNTS, PAYS, WILD_PAYS, distance, solve, bandOf, returnFor } from './towermoves-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -35,6 +36,7 @@ export function mount(root, ctx) {
 /** Shared by Tower Moves (96%) and its Boost (102%): the same disks and rule, a bigger pay for a tower already built. */
 export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.towermoves.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -113,6 +115,9 @@ export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, p
     ['moves', 'start'].forEach((k) => delete board.dataset[k]);
     counter.textContent = 'Moves: 0';
     const state = [0, 0, 0, 0].map(() => randInt(3));
+    const pays = tables();
+    const ret = returnFor(stake, state, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     const placed = [-1, -1, -1, -1];
     draw(placed);
     for (let d = DISKS - 1; d >= 0; d--) { // the biggest disk first, so the stacks build bottom-up
@@ -142,10 +147,7 @@ export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, p
     if (dead) return;
     draw(cur);
     const band = bandOf(need);
-    const pays = tables();
-    const ret = returnFor(stake, state, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.moves = String(made);
     board.setAttribute('aria-label', `Disks on pegs ${state.map((p) => 'ABC'[p]).join(', ')}. Solved in ${made} move${made === 1 ? '' : 's'}.`);
@@ -200,5 +202,5 @@ export function mountTower(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

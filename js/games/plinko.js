@@ -13,6 +13,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { ROW_CHOICES, RISKS, multsFor, bucketFor, pathOf, multText } from './plinko-math.js';
+import { owedRound } from './owed.js';
 
 const MAX_BALLS = 30; // in flight at once
 const HOP_MS = 185; // one row at 16 rows; fewer rows put the pegs farther apart, and a hop takes longer by the square root of that
@@ -45,6 +46,8 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
   let lastLand = 0;
   let lastDrop = 0;
   const balls = [];
+  const owed = owedRound(); // the balls still falling (js/games/owed.js)
+  const payFalling = () => { for (const b of balls.splice(0)) land(b, false); };
   const halos = [];
   const G = { w: 0, h: 0, g: 0, gy: 0, pr: 0, br: 0, cx: 0, y0: 0, dpr: 1 }; // the board's measures, in CSS px
 
@@ -225,6 +228,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
       }
       if (e >= rows + 1) {
         balls.splice(k, 1);
+        if (!balls.length) owed.clear();
         land(b, true);
       }
     }
@@ -253,6 +257,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
     b.lean = (Math.random() - 0.5) * 0.3; // a little off the peg's middle, so two balls on one path do not hide each other
     b.lift = Array.from({ length: 5 }, () => 0.26 + Math.random() * 0.16);
     balls.push(b);
+    owed.set(payFalling); // leaving, or closing the tab, pays every ball in the air
     if (balls.length === 1) { message.className = 'dice-message plk-msg'; message.textContent = 'Dropping…'; }
     paint();
     run();
@@ -320,7 +325,7 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
       if (frame) cancelAnimationFrame(frame);
       watch?.disconnect();
       offSpace();
-      for (const b of balls.splice(0)) land(b, false); // a ball still falling is paid now
+      owed.close(); // a ball still falling is paid now
     },
   };
 }

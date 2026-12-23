@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { PLAYERS, MATCHES, OUTCOMES, NAMES, PAIRS, BAND_LABELS, COUNTS, PAYS, WILD_PAYS, winnersOf, winsOf, leadersOf, bandOf, returnFor } from './roundrobin-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -35,6 +36,7 @@ export function mount(root, ctx) {
 /** Shared by Round Robin (96%) and its Boost (102%): the same players and matches, bigger pays for the ties. */
 export function mountRobin(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.roundrobin.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -117,6 +119,9 @@ export function mountRobin(root, ctx, { pays: calmPays, wild: wildPays, title, p
     counter.textContent = 'Matches: 0 of ' + MATCHES;
     const bits = Array.from({ length: MATCHES }, () => randInt(2));
     const winners = winnersOf(bits);
+    const pays = tables();
+    const ret = returnFor(stake, bits, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     draw([]);
     for (let i = 0; i < MATCHES; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 90 : 230);
@@ -130,10 +135,7 @@ export function mountRobin(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const wins = winsOf(bits);
     const leaders = leadersOf(wins);
     const band = bandOf(wins);
-    const pays = tables();
-    const ret = returnFor(stake, bits, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     draw(winners, leaders);
     board.classList.add('done');
     board.dataset.results = winners.map((p) => NAMES[p]).join('');
@@ -190,5 +192,5 @@ export function mountRobin(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

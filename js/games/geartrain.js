@@ -7,6 +7,7 @@ import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
+import { owedRound } from './owed.js';
 import { TEETH, GEARS, OUTCOMES, BANDS, PAYS, WILD_PAYS, turnsFor, bandOf, returnFor } from './geartrain-math.js';
 import { needStyle } from '../style-on-demand.js';
 
@@ -41,6 +42,7 @@ export function mount(root, ctx) {
 /** Shared by Gear Train (96%) and its Boost (102%): the same gears and rule, a bigger top-band pay. */
 export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, pct }) {
   const { store } = ctx;
+  const owed = owedRound(); // the round in flight: paid when it ends, or on leaving the screen
   const RISK_KEY = 'freeplay.geartrain.risk.v1';
   let risk = 'calm'; // calm | wild: two pay tables with the same return, the player's choice
   try { if (localStorage.getItem(RISK_KEY) === 'wild') risk = 'wild'; } catch { /* blocked storage: not remembered */ }
@@ -141,6 +143,8 @@ export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const teeth = Array.from({ length: GEARS }, () => TEETH[randInt(TEETH.length)]);
     const turns = turnsFor(teeth);
     const band = bandOf(turns);
+    const ret = returnFor(stake, teeth, tables());
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
     drawGears(teeth);
     gearEls.forEach((e) => { e.body.style.transition = 'none'; });
     setAngle(teeth, 0);
@@ -163,9 +167,7 @@ export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, p
     } else {
       setAngle(teeth, turns * teeth[0]);
     }
-    const ret = returnFor(stake, teeth, tables());
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     turnsEl.textContent = `Home after ${turns} turn${turns === 1 ? '' : 's'}`;
     bandsRow.querySelectorAll('.gt-band').forEach((b) => b.classList.toggle('on', Number(b.dataset.b) === band));
     board.classList.add('done');
@@ -220,5 +222,5 @@ export function mountGears(root, ctx, { pays: calmPays, wild: wildPays, title, p
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }

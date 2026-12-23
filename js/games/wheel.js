@@ -7,6 +7,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { buildWheelArt } from '../wheelart.js';
+import { owedRound } from './owed.js';
 
 // chance in hundredths (sums to 100), multiplier on the stake (0 = lose). Sum of chance × multiplier = 102.
 export const SEGMENTS = [
@@ -49,6 +50,7 @@ export function mount(root, ctx) {
   const { store } = ctx;
   let bet = 500;
   let busy = false;
+  const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
   let angle = 0;
   const centre = centres();
   const offSpace = onSpace(() => spin());
@@ -99,12 +101,16 @@ export function mount(root, ctx) {
     angle += 360 * 5 + delta;
     spinBox.style.transform = `rotate(${angle}deg)`;
     sfx('spin');
-    if (!reducedMotion()) await sleep(SPIN_MS);
-
+    // the round is decided: leaving while it plays pays it (js/games/owed.js)
     const seg = SEGMENTS[idx];
     const ret = seg.mult ? Math.floor(stake * seg.mult) : 0;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.set(() => {
+      if (ret > 0) store.payout(ret);
+      store.finishRound();
+    });
+    if (!reducedMotion()) await sleep(SPIN_MS);
+
+    owed.pay();
     resultGlow(root, ret, stake);
     if (!ret) {
       sfx('lose');
@@ -142,6 +148,7 @@ export function mount(root, ctx) {
   );
   return {
     unmount() {
+      owed.close();
       offSpace();
     },
   };

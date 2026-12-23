@@ -8,6 +8,7 @@ import { randInt } from '../rng.js';
 import { MIN_BET } from '../store.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { ROWS, PATHS, BUCKETS, COUNTS, PAYS, bouncesOf, bucketOf, returnFor } from './bucketpick-math.js';
+import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
 const fmtX = (n) => '×' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -27,6 +28,8 @@ export function mountBuckets(root, ctx, { pays, title, pct }) {
   let dead = false;
   let phase = 'idle'; // idle | pick | wait
   let round = null; // { stake, path }
+  const owed = owedRound();
+  const owe = (ret) => owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
   const offSpace = onSpace(() => { if (phase === 'idle') deal(); });
 
   const pegs = [];
@@ -76,6 +79,7 @@ export function mountBuckets(root, ctx, { pays, title, pct }) {
     buckets.forEach((c) => c.classList.remove('picked', 'won', 'lost', 'landed'));
     place(0, 0);
     round = { stake: bet, path: randInt(PATHS) };
+    owe(bet); // nothing is shown yet: leaving gives the stake back
     board.dataset.path = String(round.path);
     phase = 'pick';
     message.className = 'dice-message';
@@ -92,6 +96,8 @@ export function mountBuckets(root, ctx, { pays, title, pct }) {
     buckets[b].classList.add('picked');
     board.dataset.bucket = String(b);
     const bounces = bouncesOf(path);
+    const ret = returnFor(stake, path, b, pays);
+    owe(ret);
     let rights = 0;
     for (let r = 0; r < ROWS; r++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 230);
@@ -106,12 +112,10 @@ export function mountBuckets(root, ctx, { pays, title, pct }) {
     ball.style.top = '150px';
     const landed = bucketOf(path);
     const win = landed === b;
-    const ret = returnFor(stake, path, b, pays);
     buckets[landed].classList.add('landed');
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
     if (dead) return;
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     board.classList.add('done');
     board.dataset.landed = String(landed);
     board.dataset.win = win ? '1' : '0';
@@ -169,8 +173,8 @@ export function mountBuckets(root, ctx, { pays, title, pct }) {
     unmount() {
       dead = true;
       offSpace();
-      // leaving mid-round (after Deal, before the choice) returns the stake: nothing was decided
-      if (round && phase === 'pick') { store.payout(round.stake); store.finishRound(); }
+      // leaving mid-round: the stake back before the choice, the ball's pay once it drops
+      owed.close();
       round = null;
     },
   };

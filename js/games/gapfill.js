@@ -6,6 +6,7 @@ import { coinShower, winBanner } from '../fx.js';
 import { sfx } from '../audio.js';
 import { shuffle } from '../rng.js';
 import { MIN_BET } from '../store.js';
+import { owedRound } from './owed.js';
 import { isQuietWin, quietLine } from './playmode.js';
 import { MAX, DRAWS, PAYS, WILD_PAYS, minGap, returnFor } from './gapfill-math.js';
 
@@ -28,6 +29,7 @@ export function mountGap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
   let busy = false;
   let dead = false;
   const offSpace = onSpace(() => deal());
+  const owed = owedRound();
 
   const cells = Array.from({ length: MAX }, (_, i) => h('div', { class: 'gf-cell', 'data-n': String(i + 1) }, h('b', { text: String(i + 1) })));
   const gaps = h('div', { class: 'gf-gaps', 'aria-hidden': 'true' });
@@ -80,6 +82,9 @@ export function mountGap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     gaps.replaceChildren();
     delete line.dataset.drawn;
     const drawn = shuffle(Array.from({ length: MAX }, (_, i) => i + 1)).slice(0, 3);
+    const pays = tables();
+    const ret = returnFor(stake, drawn, pays);
+    owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
     for (const n of drawn) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 150 : 380);
       if (dead) return;
@@ -90,10 +95,7 @@ export function mountGap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     if (dead) return;
     const sorted = [...drawn].sort((a, b) => a - b);
     const g = minGap(sorted);
-    const pays = tables();
-    const ret = returnFor(stake, sorted, pays);
-    if (ret > 0) store.payout(ret);
-    store.finishRound();
+    owed.pay();
     // label the two gaps; the smaller one is the one that pays
     const g1 = sorted[1] - sorted[0], g2 = sorted[2] - sorted[1];
     [[sorted[0], sorted[1], g1], [sorted[1], sorted[2], g2]].forEach(([a, b, w]) => {
@@ -150,5 +152,5 @@ export function mountGap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
       hintEl,
     ),
   );
-  return { unmount() { dead = true; offSpace(); } };
+  return { unmount() { dead = true; offSpace(); owed.close(); } };
 }
