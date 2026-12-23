@@ -17645,3 +17645,4 @@ RESULT 2026-12-23 (nim heaps): `match-0..2`, `match-lit`, `match-spent` (the `fl
 RESULT 2026-12-23 (tower moves): `disk-0..3` from the new `lathe()` helper (a profile spun round the vertical axis), one per size; `.tm-svg` now loads `css/glossskin.css`. Next renders: Elevator Stops' doors, Hat Check's hats.
 RESULT 2026-12-23 (elevator stops): `floor-shut/hit/open` pieces and `css/liftskin.css`; cover retaken. Next renders: Hat Check's hats, then another survey of the lobby pictures.
 RESULT 2026-12-23 (hat check): `hat-0..6` and `hat-empty` (lathe brim and crown) with `css/hatskin.css`; cover retaken. Next: another survey of the screens for flat pieces.
+RESULT 2026-12-23 (roulette dolly): `dolly.webp` (glass with `film_transparent_glass`, so the felt shows through) on `.spot.hit[data-key^='n:']::after` in `css/roulettestage.css`. Next: a survey of the other table games for a piece a real table has and ours lacks.

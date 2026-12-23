@@ -1,3 +1,7 @@
+## Art lane: the dolly on the winning roulette number (2026-12-23)
+
+- After a spin, a glass marker with a brass foot stands on the winning number, as a croupier sets it, until the next spin.
+
 ## Art lane: top hats at Hat Check (2026-12-23)
 
 - Hat Check's tiles hold felt top hats, one color per letter, over an ivory check ticket.

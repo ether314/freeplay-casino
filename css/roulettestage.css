@@ -66,3 +66,9 @@ html body .game.roulette .rt-grid {
     0 0 0 3px rgba(217, 178, 90, 0.55),
     0 20px 40px rgba(40, 16, 0, 0.35);
 }
+
+/* The dolly (art lane, 2026-12-23): the croupier's glass marker, rendered (assets/pieces/dolly.webp, tools/assets/game-pieces.py), stands on the
+   winning number until the next spin. It stands at the top left, clear of the figure and of the chip stack at the bottom right. */
+.spot.hit[data-key^='n:']::after { content: ''; position: absolute; left: 0; top: -10px; width: 23px; height: 35px; background: url('../assets/pieces/dolly.webp') center / contain no-repeat; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.55)); pointer-events: none; animation: dolly-set 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes dolly-set { from { transform: translateY(-22px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .spot.hit[data-key^='n:']::after { animation: none; } }
