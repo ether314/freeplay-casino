@@ -1,3 +1,8 @@
+## Features lane: what happens when you look away (2026-12-23)
+
+- The timed mini-games' rules say that switching away pauses the round.
+- Stack Tower's result says how wide your top slab was.
+
 ## Features lane: a moment to get ready (2026-12-23)
 
 - Coming back to a mini-game round shows "Get ready…" for a moment before it moves again.
