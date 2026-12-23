@@ -1920,6 +1920,76 @@ const scenarios = {
     t.check('the table challenge says what counts', /Every round you bet on counts/.test((await two.locator('.pg-counts').textContent()) || ''));
   },
 
+  async lockright(t) {
+    // A digit a guess found right is marked; changing it takes the mark off. With the dice at zero the code is 0 0 0.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0; });
+    await open(page, t.base, '#/lockpick');
+    await start(page);
+    const digits = page.locator('.lp-digit');
+    await digits.nth(0).selectOption('0');
+    await page.locator('.lp-try').click();
+    const marked = () => digits.evaluateAll((els) => els.map((e) => e.classList.contains('right')));
+    t.check('only the right digit is marked, and keeps its value', JSON.stringify(await marked()) === '[true,false,false]' && (await digits.nth(0).inputValue()) === '0' && (await digits.nth(0).getAttribute('aria-label')) === 'Digit 1, right', JSON.stringify(await marked()));
+    await digits.nth(0).selectOption('3');
+    t.check('changed, it loses the mark', JSON.stringify(await marked()) === '[false,false,false]');
+    await digits.nth(0).selectOption('0');
+    t.check('changed back, it has it again', JSON.stringify(await marked()) === '[true,false,false]');
+  },
+
+  async stackmarks(t) {
+    // The tenth slab wears its height. Each drop is pressed on the frame the slab lines up.
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    await start(page);
+    const marks = await page.evaluate(() => new Promise((done) => {
+      const began = performance.now();
+      let wait = 0;
+      const step = () => {
+        const moving = document.querySelector('.st-moving');
+        const under = moving && [...document.querySelectorAll('.st-block:not(.st-moving)')].at(-1);
+        if (wait > 0) wait -= 1;
+        else if (moving && under && Math.abs(parseFloat(moving.style.left) - parseFloat(under.style.left)) < 4) {
+          window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true }));
+          wait = 6;
+        }
+        const found = [...document.querySelectorAll('.st-mark')].map((e) => e.textContent);
+        if (found.length || performance.now() - began > 40000 || !moving) done(found);
+        else requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }));
+    t.check('the tenth slab is marked 10', JSON.stringify(marks) === '["10"]', JSON.stringify(marks));
+  },
+
+  async crownflash(t) {
+    // A caught crown turns the basket gold. With the dice pinned every drop is a crown near the left.
+    const run = async (seed) => {
+      const page = await t.page(seed ? { seed } : {});
+      await page.addInitScript(() => { Math.random = () => 0.2; });
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await open(page, t.base, '#/catch');
+      await start(page);
+      await page.evaluate(() => {
+        window.__gold = 0;
+        const basket = document.querySelector('.gc-basket');
+        new MutationObserver(() => { if (basket.classList.contains('gold')) window.__gold += 1; }).observe(basket, { attributes: true, attributeFilter: ['class'] });
+      });
+      await page.keyboard.down('ArrowLeft');
+      await page.waitForTimeout(400);
+      await page.keyboard.up('ArrowLeft');
+      await page.keyboard.down('ArrowRight');
+      await page.waitForTimeout(110);
+      await page.keyboard.up('ArrowRight');
+      await page.waitForFunction(() => Number(document.querySelector('.mg-score').textContent) >= 30, null, { timeout: 12000 }).catch(() => {});
+      return page.evaluate(() => ({ gold: window.__gold, score: Number(document.querySelector('.mg-score').textContent) }));
+    };
+    const plain = await run();
+    t.check('a caught crown flashes the basket', plain.score >= 30 && plain.gold > 0, JSON.stringify(plain));
+    const calm = await run({ settings: { reducedEffects: true } });
+    t.check('not with fewer flashes', calm.score >= 30 && calm.gold === 0, JSON.stringify(calm));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

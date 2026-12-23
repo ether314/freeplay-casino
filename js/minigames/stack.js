@@ -143,6 +143,12 @@ export function mount(root, ctx) {
     }
     score = blocks.length - 1;
     fr.score.textContent = String(score);
+    // every tenth slab wears its height, so a tall tower reads at a glance
+    if (score % 10 === 0) {
+      const mark = h('span', { class: 'st-mark', 'aria-hidden': 'true', text: String(score) });
+      mark.style.bottom = score * BLOCK_H + 'px';
+      tower.append(mark);
+    }
     camera();
     newMover();
   }
