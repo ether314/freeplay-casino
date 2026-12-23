@@ -2474,7 +2474,9 @@ body:has(.stage.machine-gem-rush) .modal.pm-modal .pm-summary.pm-summary-endless
 .stage.machine-gem-rush:has(.cabinet.star-win)::before { filter: hue-rotate(150deg) brightness(1.7) saturate(1.2); }
 .stage.machine-gem-rush:has(.cabinet.star-win.big-win)::before { filter: hue-rotate(150deg) brightness(2.1) saturate(1.2); }
 
-body:has(.stage.machine-gem-rush) .toast { top: 70px; bottom: auto; text-wrap: balance; }
+body:has(.stage.machine-gem-rush) .toast { text-wrap: balance; }
+/* on a phone the Gem Rush toasts sit under its game head, over the logo and reels: there they cover no button (SPIN stays clear) */
+@media (max-width: 560px) { body:has(.stage.machine-gem-rush) .live-region { top: calc(var(--toast-top, 125px) + 66px); } }
 
 .machine-gem-rush .cabinet.bare .pm-note:empty { display: none; }
 .machine-gem-rush .cabinet.bare .win-lines { font-size: 15px; margin-top: 8px; }

@@ -101,7 +101,8 @@ h1, h2, h3 { margin: 0; line-height: 1.1; }
 .link { background: none; border: 0; color: var(--gold2); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 @media (hover: hover) { .link:hover { color: #fff3c4; } } /* UI-L155-1: a text link (the Paytable button) brightens on hover */
 
-.live-region { display: contents; }
+/* the toasts stack in one column under the header (js/ui.js sets --toast-top to its height), clear of the bet controls; it takes no taps */
+.live-region { position: fixed; left: 0; right: 0; top: var(--toast-top, 72px); z-index: 90; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 16px; pointer-events: none; }
 
 .view:focus, .view h1:focus { outline: none; }
 
@@ -601,8 +602,9 @@ svg.wheel { position: relative; z-index: 1; width: 100%; height: 100%; display: 
 
   .filters, body .game-search { width: 100%; }
 }
-.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; pointer-events: none; padding: 10px 20px; border-radius: 99px; background: linear-gradient(180deg, #34161d, #140a0d); border: 1px solid rgba(227, 180, 94, 0.6); font-weight: 800; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: fadein 0.2s; }
+.toast { max-width: 100%; padding: 10px 20px; border-radius: 99px; background: linear-gradient(180deg, #34161d, #140a0d); border: 1px solid rgba(227, 180, 94, 0.6); font-weight: 800; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: fadein 0.2s; }
 .toast.out { opacity: 0; transition: opacity 0.4s; }
+@media (max-height: 460px) { .live-region { gap: 4px; } .toast { padding-top: 6px; padding-bottom: 6px; } } /* a phone held sideways: three still end above the chips */
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 760px) {
@@ -975,7 +977,7 @@ body .bac-zone-odds { text-wrap: balance; }
 
 @media (max-width: 480px) {
 
-  .toast { left: 16px; right: 16px; top: 128px; bottom: auto; transform: none; text-align: center; border-radius: 16px; white-space: normal; }
+  .toast { align-self: stretch; text-align: center; border-radius: 16px; white-space: normal; }
 }
 
 .mg .mg-overlay { background: rgba(14, 6, 28, 0.97); }

@@ -109,12 +109,15 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
 }
 
 // One polite live region, in the page from the start, so a screen reader announces each toast (section 109).
-// Its display is 'contents' (css/app.css), so the toasts are laid out as before.
+// It is also the column the toasts stack in (css/app.css), so two that arrive together never cover each other.
 const liveRegion = h('div', { class: 'live-region', role: 'status', 'aria-live': 'polite' });
 document.body.append(liveRegion);
 
 export function toast(msg) {
   const t = h('div', { class: 'toast', text: msg });
+  // the column starts just under the header, whose height varies (two rows on a phone and an upright tablet, one on a desktop)
+  const bar = document.querySelector('.topbar');
+  if (bar) liveRegion.style.setProperty('--toast-top', Math.ceil(bar.getBoundingClientRect().height) + 8 + 'px');
   liveRegion.append(t);
   setTimeout(() => t.classList.add('out'), 2200);
   setTimeout(() => t.remove(), 2700);
