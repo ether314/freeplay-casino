@@ -58,7 +58,7 @@ export function mount(root, ctx) {
     if (!running) return;
     const r = Math.random();
     const kind = r < 0.16 ? 'bomb' : r < 0.26 ? 'crown' : 'gem';
-    const el = h('div', { class: 'gc-item ' + kind }, kind === 'bomb' ? h('span', { class: 'wg-bomb', 'aria-hidden': 'true' }) : h('img', { src: kind === 'crown' ? 'assets/symbols/crown.svg' : 'assets/symbols/diamond.svg', alt: '', draggable: 'false' }));
+    const el = h('div', { class: 'gc-item ' + kind }, kind === 'bomb' ? h('span', { class: 'wg-bomb', 'aria-hidden': 'true' }) : h('img', { src: kind === 'crown' ? 'assets/symbols-3d/webp/crown-128.webp' : 'assets/pieces/gem-diamond.webp', alt: '', draggable: 'false' }));
     field.append(el);
     const x = Math.random() * (W - 28);
     const speed = Math.min(230, 90 + elapsed * 2.2) * (0.85 + Math.random() * 0.3);

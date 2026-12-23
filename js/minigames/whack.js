@@ -9,7 +9,7 @@ import { winSparkles } from '../fx.js';
 const ID = 'whack';
 const ROUND_MS = 30000;
 const PTS = { gem: 10, gold: 50, crown: 30, bomb: -15 };
-const ICON = { gem: 'assets/symbols/diamond.svg', gold: 'assets/symbols/diamond.svg', crown: 'assets/symbols/crown.svg' };
+const ICON = { gem: 'assets/pieces/gem-diamond.webp', gold: 'assets/pieces/gem-gold.webp', crown: 'assets/symbols-3d/webp/crown-128.webp' }; // the rendered gems (art lane)
 const GOLD_LIFE = 0.65; // a golden gem hides sooner than the others
 
 export function mount(root, ctx) {

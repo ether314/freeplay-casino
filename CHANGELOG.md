@@ -1,3 +1,7 @@
+## Art lane: faceted gems in the mini-games (2026-12-23)
+
+- Gem Catch, Whack-a-Gem, Gem Dig and Gem Pairs show a new rendered, faceted diamond in place of the flat drawing; Whack-a-Gem's golden gem is its own gold render instead of a tinted diamond. Gem Pairs' other seven symbols are the rendered ones too.
+
 ## Art lane: brass pins at Pachinko (2026-12-23)
 
 - Pachinko's pins are domed brass nail heads with a glint.
