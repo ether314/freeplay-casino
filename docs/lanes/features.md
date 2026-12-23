@@ -77,9 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Quick Draw's start card names your quickest single tap.** Check: a seeded stat shows the time.
-- [ ] **The chest's toast names how many chests this week.** Check: the second in a week says so.
-- [ ] **A "New today" mark beside a best set today** on the Progress table. Check: a seeded `bestOn` shows it.
+- [ ] **Gem Pairs shows the found pairs in a row under the grid.** Check: two matches show two symbols.
+- [ ] **The lobby strip says how many weekly challenges are done.** Check: a seeded week reads "1 of 3".
+- [ ] **The achievement the lobby names is the one closest to done.** Check: seeded progress picks it.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -94,11 +94,10 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
   are on screen at 320 px.
 - Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
   `audio.js` (needs a hook from the feel lane).
-- The lobby's strip says how many weekly challenges are done of three. Check: a seeded week reads "1 of 3".
-- Gem Pairs: the found pairs gather as a row of symbols under the grid. Check: two matches show two symbols.
-
-- The lobby card names the achievement closest to done, not the next in list order. Check: seeded progress picks it.
 - Gem Echo: a replay button on the result card shows the sequence that was missed. Check: the pads light in order.
+
+- Gem Catch's result names how many crowns were caught that round. Check: a round with a crown says so.
+- Stack Tower's result names the longest run of perfect drops. Check: two perfects in a row read "2 in a row".
 
 ## Decisions
 
@@ -252,6 +251,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Quickest tap, chest count, new today (2026-12-23).** Quick Draw's start card names your quickest tap ever
+  (`stats.quickest`, merged as the smaller of two); a chest toast says which of the week it was; the Progress table marks
+  a best set today. Checks: `features.cjs` quickesttap, chestweek, newtoday.
 
 - **Right digits, height marks, crown flash (2026-12-23).** Lockpick rings a digit found right; Stack Tower writes the
   height beside every tenth slab; a caught crown turns Gem Catch's basket gold (not with "Fewer flashes and shakes").

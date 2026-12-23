@@ -1,3 +1,9 @@
+## Features lane: your quickest tap and today's bests (2026-12-23)
+
+- Quick Draw's start card shows the quickest single tap you have ever made.
+- Opening a second or later chest in a week says which one it was.
+- The Progress page marks a best you set today.
+
 ## Features lane: small helps in three mini-games (2026-12-23)
 
 - Lockpick rings a digit in green once a guess shows it is right.
