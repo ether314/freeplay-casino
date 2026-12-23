@@ -83,12 +83,26 @@ const shareDone = (st) => (a) => {
   return p && p.value * 2 >= p.goal ? p.value / p.goal : 0;
 };
 
+// The day an older best was set ("yesterday", "Feb 20"), for under it in the bests table. Today's has its own mark.
+const setOn = (day) => {
+  if (!day || day === store.today()) return null;
+  const said = dayName(new Date(`${day}T12:00:00`));
+  return said === 'Yesterday' ? 'yesterday' : said;
+};
+
+/** "Today", "Yesterday", or the date ("Dec 3"), by the calendar day. */
+export function dayName(date, now = new Date()) {
+  if (date.toDateString() === now.toDateString()) return 'Today';
+  if (date.toDateString() === new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).toDateString()) return 'Yesterday';
+  return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+}
+
 export function dailyTotals(history) {
   const byDay = new Map();
   for (const e of history) {
     const d = new Date(e.t);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    const row = byDay.get(key) || { key, label: d.toLocaleDateString([], { month: 'short', day: 'numeric' }), wagered: 0, won: 0, topups: 0 };
+    const row = byDay.get(key) || { key, label: dayName(d), wagered: 0, won: 0, topups: 0 };
     if (e.k === 'bet') row.wagered += e.a;
     else if (e.k === 'win') row.won += e.a;
     else if (e.k === 'claim') row.topups += e.a;
@@ -718,7 +732,7 @@ export function mount(root, ctx) {
       return h(
         'tr',
         { hidden: !allHistory && i >= HISTORY_SHOWN },
-        h('td', { class: 'small muted', text: time.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) }),
+        h('td', { class: 'small muted', text: `${dayName(time)}, ${time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` }),
         h('td', { text: KIND[e.k] || e.k }),
         h('td', { text: game }),
         h('td', { class: 'num ' + (signed > 0 ? 'up' : signed < 0 ? 'down' : ''), text: fmtSigned(signed) }),
@@ -797,7 +811,7 @@ export function mount(root, ctx) {
             {},
             ARCADE_IDS.map((id) => {
               const best = st.arcade.best[id];
-              return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', {}, best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}`,
+              return h('tr', {}, h('td', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] })), h('td', { 'data-set': (best != null && setOn(st.arcade.bestOn?.[id])) || null }, best == null ? 'Not played' : `${best} ${ARCADE_UNIT[id]}${bestNote(id, best)}`,
                 // drawn by the stylesheet, so the cell's text stays the best alone
                 best == null ? null : h('span', { class: `pg-stars pg-stars-${starsFor(id, best)}`, role: 'img', 'aria-label': `${starsFor(id, best)} of 3 stars` }),
                 st.arcade.bestOn?.[id] === store.today() ? h('span', { class: 'pg-new-today', role: 'img', 'aria-label': 'New best today' }) : null), h('td', { class: 'num', text: String(st.arcade.counts?.[id] ?? 0) }));

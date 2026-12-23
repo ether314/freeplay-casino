@@ -34,9 +34,9 @@ Dialogs now hold the keyboard themselves (`js/ui.js`, see cross-lane).
 Later, same day: all 239 `placeBet` calls test for refusal and leave the function, and no function takes two stakes, so a
 refused bet strands no money; Yacht's digit keys now ignore an open dialog. Queue (existing games only), each with its check:
 (1) DONE: sideways phones and 320x568, no sideways scroll, every dialog's Close reachable (main buttons below the fold there are the recorded height limit, unchanged from the older tree);
-(2) every game during a break started in another tab: pressing the main button moves no money and leaves nothing stuck once the break ends;
+(2) DONE: `leave-check.cjs --break`, 499 routes, 481 HELD and 18 NOBET (the free arcade games);
 (3) DONE: only Blackjack and Three Card Poker take a second stake; both now keep the hand when it is refused;
-(4) 320 px: `text-widows.cjs`, `clip-scan.cjs --width 320`, no new finding on a game screen;
+(4) DONE: 320 px, nothing clipped; no widow on a game screen (whack, dig and lockpick have one each, logged for the features lane);
 (5) `audit.cjs contrast --dialogs` on the game routes: every Paytable passes.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).

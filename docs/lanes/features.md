@@ -89,9 +89,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- **Chip history says Today and Yesterday** instead of today's and yesterday's dates. Check: seeded rows across three days.
-- **Quick Draw's opening card names your best average in milliseconds**, not only points. Check: seeded best of 350 reads 250 ms.
-- **The Progress page's bests table says when each was set** ("today", "3 days ago"), from `arcade.bestOn`. Check: seeded dates.
 - **Stack Tower draws a faint line at your best height** during a round, so there is something to climb to. Check: the line
   sits at the best slab and is gone on a first play.
 - **The lobby strip says the chest and bonus return at midnight** once both are taken (today it just goes quiet). Check:
@@ -268,6 +265,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Days in words, bests with dates (2026-12-23).** Chip history and daily totals say Today and Yesterday; the bests
+  table says under an older best when it was set. The Quick Draw idea was already there (the best's milliseconds sit
+  above the board). Checks: `features.cjs` daynames, bestwhen.
 
 - **A round that passes your best says so (2026-12-23).** The Score box turns gold and reads "New best" (said once) in
   the six games whose score is a running total, and steps back if a bomb drops it under. Decided: no sound mid-round, so

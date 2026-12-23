@@ -2980,6 +2980,35 @@ const scenarios = {
     t.check('Gem Pairs, whose score counts down, never shows it', pairs.out[0][1] === false, JSON.stringify(pairs.out));
   },
 
+  async daynames(t) {
+    // Chip history and the daily totals say Today and Yesterday; older days keep their date. Noon on a fixed day, so no
+    // row can fall across midnight; the first of a month, so yesterday is in another month.
+    const now = new Date('2026-03-01T12:00:00');
+    const at = (d) => new Date(d).getTime();
+    const history = [['2026-02-20T09:00:00'], ['2026-02-28T23:50:00'], ['2026-03-01T00:05:00']].map(([d]) => ({ t: at(d), k: 'bet', g: 'dice', a: 500, b: 9500 }));
+    const page = await t.page({ seed: { history }, width: 320 });
+    await page.clock.install({ time: now });
+    await open(page, t.base, '#/progress');
+    const rows = await page.locator('.pg-history tbody tr td:first-child').allTextContents();
+    t.check('the history rows read Today, Yesterday and a date', rows.length === 3 && rows[0].startsWith('Today, ') && rows[1].startsWith('Yesterday, ') && rows[2].startsWith('Feb 20, '), JSON.stringify(rows));
+    const days = await page.locator('.pg-days tbody tr td:first-child').allTextContents();
+    t.check('the daily totals name the days the same way', JSON.stringify(days) === JSON.stringify(['Today', 'Yesterday', 'Feb 20']), JSON.stringify(days));
+    t.check('with no sideways scroll at 320', (await overflow(page)) <= 0);
+    if (process.env.SHOTS) await page.locator('.pg-history').screenshot({ path: `${process.env.SHOTS}/days.png` });
+  },
+
+  async bestwhen(t) {
+    // The bests table says under an older best when it was set; today's keeps its own mark, and an undated or unplayed one says nothing.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40, catch: 90, stack: 7, memory: 60 }, plays: 4, counts: { whack: 1, catch: 1, stack: 1, memory: 1 }, bestOn: { whack: '2026-03-01', catch: '2026-02-28', stack: '2026-02-20' } } }, width: 320 });
+    await page.clock.install({ time: new Date('2026-03-01T12:00:00') });
+    await open(page, t.base, '#/progress');
+    const got = await page.locator('.pg-bests tbody tr').evaluateAll((rows) => Object.fromEntries(rows.map((r) => [r.querySelector('a').getAttribute('href').slice(2), r.cells[1].dataset.set || ''])));
+    t.check('older bests are dated, today’s and the undated are not', got.catch === 'yesterday' && got.stack === 'Feb 20' && got.whack === '' && got.memory === '' && got.dig === '', JSON.stringify(got));
+    t.check('it is drawn under the best', /set /.test(await page.locator('.pg-bests tbody td[data-set]').first().evaluate((e) => getComputedStyle(e, '::after').content)));
+    t.check('with no sideways scroll at 320', (await overflow(page)) <= 0);
+    if (process.env.SHOTS) await page.locator('.pg-bests').screenshot({ path: `${process.env.SHOTS}/bestwhen.png` });
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
