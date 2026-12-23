@@ -1,3 +1,7 @@
+## Art lane: real rope at Rope Knots (2026-12-23)
+
+- Rope Knots' seven ends are coils of dyed rope with numbered brass tags, and each tied pair shows a hemp knot.
+
 ## Art lane: chairs at the Seating Chart (2026-12-23)
 
 - Seating Chart's ten seats are velvet chairs with gilt frames, one color per couple, each with an ivory place card. Couples side by side glow gold.
