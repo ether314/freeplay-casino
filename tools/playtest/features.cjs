@@ -557,6 +557,25 @@ const scenarios = {
     t.check('no page errors in any tab', errors.length === 0, errors.slice(0, 3).join(' | '));
   },
 
+  async midnight(t) {
+    // A tab left open past midnight rolls over on its own: the claims open again and Monday starts a new week.
+    const W = await weekly();
+    const sunday = new Date('2026-03-01T23:59:00'); // a Sunday, so the midnight also starts a week
+    const week = { start: W.weekStart(sunday), rounds: 200, payouts: 40, wagered: 500000, chests: 0, xpClaimed: 0, games: ['whack', 'stack', 'memory', 'reaction', 'catch'], plays: {}, claimed: [] };
+    const page = await t.page({ seed: { day: '2026-03-01', claimedDay: '2026-03-01', roundsToday: 12, stats: { days: 3 }, week } });
+    await page.clock.install({ time: sunday });
+    await open(page, t.base, '#/progress');
+    await page.locator('.pg-chest-open').click();
+    await page.locator('button', { hasText: 'Claim 25 XP' }).click();
+    const claims = () => page.locator('.pg-weekly-claim:not([disabled])').count();
+    t.check('before midnight the chest and bonus are taken and last week\'s challenges can be claimed', (await page.locator('.pg-chest-open').isDisabled()) && (await claims()) === 3, `${await claims()} open claims`);
+    await page.clock.runFor(2 * 60 * 1000);
+    t.check('after midnight the chest and the daily bonus are open again', !(await page.locator('.pg-chest-open').isDisabled()) && (await page.locator('button', { hasText: 'Claim 25 XP' }).count()) === 1);
+    t.check('after midnight the list shows the new week, with nothing to claim yet', (await claims()) === 0 && /0 table rounds/.test((await page.locator('.pg-week-line').textContent()) || ''), await page.locator('.pg-week-line').textContent());
+    const st = await state(page);
+    t.check('the new day is counted and saved', st.day === '2026-03-02' && st.stats.days === 4 && st.roundsToday === 0 && st.week.start === '2026-03-02', JSON.stringify({ day: st.day, days: st.stats.days, rounds: st.roundsToday, week: st.week.start }));
+  },
+
   async recent(t) {
     // Five unlocks with different times: the page lists the newest three, newest first.
     const page = await t.page({ seed: { achievements: { 'first-round': 1000, 'first-win': 5000, 'big-hit': 3000, 'high-roller': 4000, 'rounds-100': 2000 } } });

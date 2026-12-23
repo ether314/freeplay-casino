@@ -165,6 +165,7 @@ let unsavedSeconds = 0;
 // The round in play: what placeBet has taken and payout has given back since the last round closed. It is not saved.
 // `left` is set on leaving the screen: a round that was never closed is dropped by the next bet.
 let pot = { stake: 0, back: 0, left: false };
+let drawnDay = today(); // the day the screens were last drawn for (tickSecond redraws them when it changes)
 
 function save() {
   try {
@@ -365,8 +366,17 @@ export function startBreak(minutes) {
   emit();
 }
 
+/** js/main.js calls this once a second while the page is visible. */
 export function tickSecond() {
   if (sync()) emit(true); // a tab whose storage events were held back catches up here
+  // Midnight passed, or the computer slept through it, with this tab open: start the new day and redraw, so the claims open
+  // again. A tab nobody is looking at rolls over when it is next seen. (No midnight timer: it would drift through sleep.)
+  if (drawnDay !== today()) {
+    drawnDay = today();
+    rollover(state);
+    save();
+    emit();
+  }
   state.stats.seconds += 1;
   session.seconds += 1;
   if (++unsavedSeconds >= 15) {
