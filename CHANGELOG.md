@@ -1,3 +1,7 @@
+## Art lane: real card backs on the pick games (2026-12-23)
+
+- Ace First, Card Run, Pick a Color, Pick a Rank, Pick a Suit, Plus Three, Three Color and their Boosts showed blue striped placeholders; they now wear the casino's rendered card back and faces.
+
 ## Art lane: a real coin and die at Press Your Win (2026-12-23)
 
 - The two text ovals are now a rendered gold "H" coin, a silver "T" coin and the casino die showing the roll, with a flip and a tumble while they are in the air (not under reduced motion).

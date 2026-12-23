@@ -17671,3 +17671,11 @@ Next renders (open, from the survey of the last twelve screens):
 - DONE 2026-12-23: Bracket Pick's four gems (`gem-ruby`, `gem-diamond`, `gem-emerald`, `gem-gold`), in the buttons, the winners' slots and the lobby picture.
 - DONE 2026-12-23: Ropes and Slides' four jumps (`rsl-links.webp`, drawn for seven columns: squares 7-12 above 0-6). Its lobby picture already had a rope and a slide.
 - DONE 2026-12-23: Press Your Win's coin and die (`pick-coin-h`, `pick-coin-t`, the dice faces). The survey list is finished; next is a fresh look at more screens.
+RESULT 2026-12-23: the pick games' striped backs wear the rendered card back and faces (`js/card-skin.js` WHOLE and BACKS).
+
+Next renders (open, from a sweep of all 269 screens at 390 px):
+- Frog Pond's frog is an emoji: a rendered frog and lily pads. Check: its playtest, audit.
+- Dart Aim's board is flat color slices: a real bristle board with wire spider, numbers and a dart. Check: its playtest, the hit ring must stay where the math says.
+- Balance Beam and Weighing Scale: rendered brass scales (beam and pans still tilt).
+- Water Jugs: rendered glass jugs with water that rises.
+- Coin Pattern, Longest Run, First Tail: the "?" discs as the rendered "?" coin, H and T coins when flipped.
