@@ -17628,3 +17628,5 @@ RESULT 2026-12-23 (table rails): `tools/assets/table-rail.py` renders `assets/ta
 Next renders: (1) Sic Bo's glass dice dome, (2) a Craps ON/OFF puck, (3) a card shoe for Baccarat and Dragon Tiger, (4) retake the lobby pictures that show these tables (`cover-fresh.py`).
 
 RESULT 2026-12-23: Sic Bo's dice dome (tools/assets/dice-dome.py -> assets/table/dome-tray.webp, dome-glass.webp; css/feltskin.css): a path-traced stadium tray and glass vault, orthographic at the resting dice's 58 degrees. Checks: stage-skin --only felt, audit layout and contrast, fold and landscape checks on sicbo,sicboboost. Next renders: (1) a Craps ON/OFF puck, (2) a card shoe for Baccarat and Dragon Tiger, (3) retake the lobby pictures that show these tables. Usage figures: not visible.
+
+RESULT 2026-12-23: Craps puck (tools/assets/craps-puck.py -> assets/table/puck-off.webp, puck-on.webp; css/feltskin.css reads the roll log, no game code). stage-skin --only felt checks off,on,off. Next renders: (1) a card shoe for Baccarat and Dragon Tiger, (2) retake the lobby pictures that show these tables, (3) a chip rack or dealer's button for the card tables. Usage figures: not visible.

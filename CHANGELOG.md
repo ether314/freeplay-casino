@@ -4,6 +4,10 @@
 - Quick Draw says how many points more or fewer you made than last time.
 - Whack-a-Gem says how many golden gems you caught.
 
+## Art lane: a puck on the Craps table (2026-12-23)
+
+- Craps has a modeled puck beside the dice: OFF on the come-out, turned to ON while a point is running.
+
 ## Features lane: more from each round (2026-12-23)
 
 - After a wrong gem in Gem Echo, "Show again" plays the sequence once more.
