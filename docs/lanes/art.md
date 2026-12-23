@@ -17655,3 +17655,4 @@ RESULT 2026-12-23 (mailbox mix): `mbx-empty`, `mbx-0..5` with `css/mailskin.css`
 1. DONE 2026-12-23: dice on the Sic Bo and Chuck-a-luck number buttons (`css/dicebetskin.css`). `chuckaluck-result` had been failing since the faces became pictures; it now reads them.
 2. DONE 2026-12-23: Pachinko's brass pins (`pk-pin.webp`, drawn by `js/games/pachinko.js` into its pin sprite); cover retaken with balls falling.
 3. Roulette's betting cloth: a woven felt render under the printed cells. Check: the four roulette tests, contrast on roulette and rouletteboost.
+RESULT 2026-12-23: mini-game gems are renders (`gem-diamond.webp`, `gem-gold.webp`; `brilliant()` in game-pieces.py). Open: the Whack-a-Gem lobby picture still shows a mole; put the gem in the hole.

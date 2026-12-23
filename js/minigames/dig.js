@@ -62,7 +62,7 @@ export function mount(root, ctx) {
       found += 1;
       cells[i].classList.add('gd-found');
       // The gem itself, the same sprite Whack-a-Gem and Gem Pairs use (REVIEW: art lane, 2026-11-25).
-      cells[i].append(h('img', { class: 'gd-gem', src: 'assets/symbols/diamond.svg', alt: '', draggable: 'false' }));
+      cells[i].append(h('img', { class: 'gd-gem', src: 'assets/pieces/gem-diamond.webp', alt: '', draggable: 'false' }));
       heard = 'A gem. ';
       cells[i].setAttribute('aria-label', `${cellName(i)}: a gem`);
     } else {

@@ -1980,7 +1980,7 @@ body .view .arcade-page .arcade-now p.arcade-next {
 .arcade-ribbon.record { background: #c9f7da; color: #0b5a2d; }
 
 /* ---- Whack-a-Gem's golden gem: the same cut stone, turned gold, with a glow behind it ---- */
-.wg-item.gold img { filter: sepia(1) saturate(7) hue-rotate(-8deg) brightness(1.12) drop-shadow(0 0 8px #ffd54a) drop-shadow(0 0 3px #fff3b0); }
+.wg-item.gold img { filter: drop-shadow(0 0 8px #ffd54a) drop-shadow(0 0 3px #fff3b0); } /* the golden gem is its own render (assets/pieces/gem-gold.webp), so no tint is needed */
 .wg-pop.gold { color: #ffd54a; }
 
 /* ---- Stars beside a best on the Progress page's mini-game table ---- */

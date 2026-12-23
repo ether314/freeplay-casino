@@ -8,6 +8,9 @@ import { chipBurst, winSparkles } from '../fx.js';
 
 const ID = 'memory';
 const SYMBOLS = ['diamond', 'cherry', 'bell', 'coin', 'crown', 'seven', 'star', 'bar'];
+// each symbol's Blender render (art lane)
+const R3 = 'assets/symbols-3d/webp/';
+const PIC = { diamond: 'assets/pieces/gem-diamond.webp', cherry: 'assets/slotscenes/sym-vegas-cherry.webp', bell: 'assets/slotscenes/sym-vegas-bell.webp', coin: `${R3}coin-128.webp`, crown: `${R3}crown-128.webp`, seven: `${R3}seven-128.webp`, star: `${R3}star-128.webp`, bar: `${R3}bars-128.webp` };
 const IDEAL = 8; // attempts if every pair is found at once
 const top = 120; // score for the ideal run; each extra attempt costs 4
 
@@ -84,7 +87,7 @@ export function mount(root, ctx) {
         fr.say(`${name(a.sym)}: a pair.`);
         matched += 1; // the feel layer (js/fx.js) already chimes once per matched pair, so no cue here
         store.addLifetime('pairs', 1); // lifetime pairs matched over all rounds
-        found.append(h('img', { src: `assets/symbols/${a.sym}.svg`, alt: '', draggable: 'false' }));
+        found.append(h('img', { src: PIC[a.sym], alt: '', draggable: 'false' }));
         found.setAttribute('aria-label', `Pairs found: ${matched} of ${SYMBOLS.length}`);
         open = [];
         busy = false;
@@ -118,7 +121,7 @@ export function mount(root, ctx) {
     grid.replaceChildren();
     const deck = shuffle([...SYMBOLS, ...SYMBOLS]);
     cards = deck.map((sym) => {
-      const img = h('img', { src: `assets/symbols/${sym}.svg`, alt: '', draggable: 'false' });
+      const img = h('img', { src: PIC[sym], alt: '', draggable: 'false' });
       const el = h('button', { class: 'gp-card', 'aria-label': 'Hidden card', onclick: () => flip(c) }, h('span', { class: 'gp-back' }), h('span', { class: 'gp-front' }, img));
       const c = { sym, el, up: false, gone: false };
       return c;
@@ -182,5 +185,5 @@ export const art = () =>
     'div',
     { class: 'art art-memory' },
     h('div', { class: 'art-rays' }),
-    h('div', { class: 'gp-tile' }, h('span', { class: 'gp-t back' }), h('span', { class: 'gp-t front' }, h('img', { src: 'assets/symbols/diamond.svg', alt: '', draggable: 'false' })), h('span', { class: 'gp-t back' })),
+    h('div', { class: 'gp-tile' }, h('span', { class: 'gp-t back' }), h('span', { class: 'gp-t front' }, h('img', { src: PIC.diamond, alt: '', draggable: 'false' })), h('span', { class: 'gp-t back' })),
   );
