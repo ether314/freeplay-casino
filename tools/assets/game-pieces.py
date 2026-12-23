@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1054,6 +1054,60 @@ def p_pancake():
     for o in list(bpy.context.scene.collection.all_objects):
         if o.type == "MESH" and abs(o.location.z - 0.44) < 0.4 and not o.is_shadow_catcher:
             o.rotation_euler.x = math.radians(7)
+
+
+# ---------------- Water Jugs: a clear glass, drawn over each jug and its water (nearly clear in the middle, bright at the walls, rim and foot)
+def clear(color, strength, edge):
+    m = bpy.data.materials.new("glass-sheet")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    see, glow, mix, facing, ramp = (nt.nodes.new(t) for t in ("ShaderNodeBsdfTransparent", "ShaderNodeEmission", "ShaderNodeMixShader", "ShaderNodeLayerWeight", "ShaderNodeMapRange"))
+    glow.inputs["Color"].default_value = G.lin(color)
+    glow.inputs["Strength"].default_value = strength
+    facing.inputs["Blend"].default_value = 0.5
+    ramp.inputs["From Min"].default_value, ramp.inputs["From Max"].default_value = 0.35, 1.0
+    ramp.inputs["To Min"].default_value, ramp.inputs["To Max"].default_value = edge
+    nt.links.new(facing.outputs["Facing"], ramp.inputs["Value"])
+    nt.links.new(ramp.outputs["Result"], mix.inputs["Fac"])
+    nt.links.new(see.outputs[0], mix.inputs[1])
+    nt.links.new(glow.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    return m
+
+
+def p_jug_glass():
+    front("jug-glass", 2.1, 1.75, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    wall = G.cyl(1.0, 3.3, clear("#dceeff", 1.0, (0.04, 0.75)), (0, 0, 1.75), verts=96, round_=0)
+    for f in wall.data.polygons:
+        f.use_smooth = True
+    G.ring(1.0, 0.045, clear("#ffffff", 1.1, (0.8, 0.9)), (0, 0, 3.4))
+    G.cyl(1.0, 0.14, clear("#eaf4ff", 1.0, (0.45, 0.8)), (0, 0, 0.1), verts=96, round_=0.04)
+    for x, w, a in ((-0.66, 0.09, 0.5), (-0.46, 0.035, 0.35), (0.72, 0.05, 0.28)):
+        G.box((w, 0.02, 2.75), clear("#ffffff", 1.2, (a, a)), (x, -1.05, 1.75), round_=0.008)
+
+
+# ---------------- Tug of War: a three-strand hemp rope, and the red flag on it (its pole is the middle of the picture)
+def p_tug_rope():
+    front("tug-rope", 18.34, 0.5, True)
+    bpy.context.scene.view_settings.exposure = 0.55
+    hemp = G.textured(G.mat("#c49556", 0.85, spec=0.15), 9, 0.9, ("#a9793c", "#d9ae70"), (3, 1, 1), detail=8)
+    for k in range(3):
+        pts = []
+        for i in range(381):
+            x = -9.5 + i * 0.05
+            a = 2 * math.pi * (x / 1.25 + k / 3)
+            pts.append((x, 0.19 * math.cos(a), 0.5 + 0.19 * math.sin(a)))
+        G.tube(pts, 0.25, hemp, smooth=False)
+
+
+def p_tug_flag():
+    front("tug-flag", 3.0, 1.7, True)
+    bpy.context.scene.view_settings.exposure = 0.45
+    G.cyl(0.085, 3.0, G.gold(0.18), (0, 0, 1.6), verts=24)
+    G.sphere(0.17, G.gold(0.16), (0, 0, 3.15))
+    G.prism([(0.05, 3.0), (1.4, 2.55), (0.05, 1.95)], 0.1, G.mat("#d51f38", 0.4, coat=0.4, emit=0.08), (0, 0.05, 0), (90, 0, 0), round_=0.03)
 
 
 def main():

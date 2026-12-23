@@ -1,3 +1,7 @@
+## Art lane: glass jugs, a rope and a brass ladder (2026-12-23)
+
+- Water Jugs pours into clear glasses, Tug of War pulls a hemp rope with a red flag on it, and Ladder Climb runs on brass rails and rungs. Their lobby cards show them.
+
 ## Art lane: pancakes, a brass balance and brass pegs (2026-12-23)
 
 - Pancake Sort now stacks real-looking pancakes on a wooden board. Weighing Scale has a brass beam and two dishes hanging on chains. Tower Moves stands its disks on brass pegs in a wooden base. Their lobby cards show them.
