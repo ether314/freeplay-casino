@@ -33,9 +33,9 @@ Dialogs now hold the keyboard themselves (`js/ui.js`, see cross-lane).
 `simulate-slots.mjs` now enumerates every stop through the game's own `evaluate()` and fails off 99% (it could not fail before).
 Later, same day: all 239 `placeBet` calls test for refusal and leave the function, and no function takes two stakes, so a
 refused bet strands no money; Yacht's digit keys now ignore an open dialog. Queue (existing games only), each with its check:
-(1) sideways phones and 320x568: `tools/ui/landscape-check.cjs`, no sideways scroll, every dialog's Close reachable;
+(1) DONE: sideways phones and 320x568, no sideways scroll, every dialog's Close reachable (main buttons below the fold there are the recorded height limit, unchanged from the older tree);
 (2) every game during a break started in another tab: pressing the main button moves no money and leaves nothing stuck once the break ends;
-(3) refused second stakes (double, split, raise, go to war): the hand stays playable, played in the browser;
+(3) DONE: only Blackjack and Three Card Poker take a second stake; both now keep the hand when it is refused;
 (4) 320 px: `text-widows.cjs`, `clip-scan.cjs --width 320`, no new finding on a game screen;
 (5) `audit.cjs contrast --dialogs` on the game routes: every Paytable passes.
 
