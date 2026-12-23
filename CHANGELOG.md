@@ -1,3 +1,7 @@
+## Features lane: cards on a sideways phone (2026-12-23)
+
+- With the phone held sideways, Lockpick's opening card and Gem Echo's result no longer run off the bottom.
+
 ## Features lane: results fit small phones (2026-12-23)
 
 - On the narrowest phones, mini-game result cards no longer run off the bottom.

@@ -77,11 +77,10 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **A result card fits on a phone held sideways** (844 by 390, 667 by 375) in every game, as it now does at 320.
-      Check: `cardsfit` at those sizes.
-- [ ] **A start card fits at 320 by 568 with its longest words** (records on it). Check: seeded start cards measured.
-- [ ] **The Progress page's achievement badges say locked or unlocked** to a screen reader without the colour. Check: each
-      badge's name holds the state.
+- [ ] **The Arcade cards' "Set today" line and stars read well at 320** with long bests. Check: seeded screenshot, a fix or
+      a note.
+- [ ] **The Progress page's weekly cards fit at 320 with large wagered figures.** Check: seeded values, no sideways scroll.
+- [ ] **A reduced-motion player gets no "Get ready" fade or flash** (the badge is still). Check: computed animation none.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -263,6 +262,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Cards on a phone held sideways (2026-12-23).** The stage is at least 200 px there: Lockpick's start card ran 23 px
+  over, Gem Echo's result card 13. Start cards at 320 were fine. The achievement badges already say Locked or Unlocked
+  (queued item closed). Check: `features.cjs` cardsfit (320 by 568 and 667 by 375; `CARD_SIZES` sets others).
 
 - **Result cards fit the smallest phone (2026-12-23).** A real finished round of each game at 320 by 568: five cards ran
   10 to 38 px past their 356 px (the only fit check measured width, with made-up words). Under 368 px a result card is

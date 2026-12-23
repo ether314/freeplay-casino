@@ -2803,7 +2803,10 @@ const scenarios = {
   },
 
   async cardsfit(t) {
-    // A real finished round of every mini-game at 320 by 568: the whole result card shows without scrolling inside it.
+    // A real finished round of every mini-game: the whole card shows without scrolling inside it, at 320 by 568 and held sideways.
+    const sizes = process.env.CARD_SIZES ? JSON.parse(process.env.CARD_SIZES) : [[320, 568], [667, 375]];
+    // records on each, so the start cards carry their longest words
+    const bests = { dig: 90, lockpick: 80, strike: 120, echo: 140, memory: 100, stack: 30, reaction: 400, catch: 500, whack: 300 };
     const enter = async (page, sel) => page.locator(sel).press('Enter');
     const play = {
       dig: async (p) => { for (let i = 0; i < 25 && !(await p.locator('.gd-cell').nth(i).isDisabled()); i++) await p.locator('.gd-cell').nth(i).press('Enter'); },
@@ -2816,11 +2819,15 @@ const scenarios = {
       catch: async () => {},
       whack: async () => {},
     };
-    for (const [id, go] of Object.entries(play)) {
-      const page = await t.page({ seed: { arcade: { best: { [id]: 5 }, plays: 1, counts: { [id]: 1 }, recent: { [id]: [5] } } } });
-      await page.setViewportSize({ width: 320, height: 568 });
+    for (const [w, ht] of sizes) for (const [id, go] of Object.entries(play)) {
+      const page = await t.page({ seed: { arcade: { best: { [id]: bests[id] }, plays: 1, counts: { [id]: 1 }, recent: { [id]: [bests[id]] } }, stats: { digFull: 12, quickest: 150 } } });
+      await page.setViewportSize({ width: w, height: ht });
       await page.addInitScript((id) => { if (id === 'echo') Math.random = () => 0; }, id);
       await open(page, t.base, '#/' + id);
+      // the start card first, with the best it names
+      const opening = await page.locator('.mg-overlay').evaluate((o) => o.scrollHeight - o.clientHeight);
+      t.check(`${id} at ${w} by ${ht}: the whole start card shows`, opening <= 1, `${opening} px over`);
+      await page.mouse.move(0, 0);
       await start(page);
       await go(page);
       await finished(page, 45000);
@@ -2829,10 +2836,10 @@ const scenarios = {
         const used = shown.at(-1).getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
         return { over: o.scrollHeight - o.clientHeight, wide: document.documentElement.scrollWidth - innerWidth, spare: Math.round(o.clientHeight - used) };
       });
-      t.check(`${id}: the whole result card shows`, fit.over <= 1 && fit.wide <= 0, JSON.stringify(fit));
+      t.check(`${id} at ${w} by ${ht}: the whole result card shows`, fit.over <= 1 && fit.wide <= 0, JSON.stringify(fit));
       // today's pick adds a line to one game's card a day: there is room for it
-      t.check(`${id}: with room for the pick's line`, fit.spare >= 20, JSON.stringify(fit));
-      if (process.env.SHOTS) await page.locator('.mg-stage').screenshot({ path: `${process.env.SHOTS}/card-${id}.png` });
+      t.check(`${id} at ${w} by ${ht}: with room for the pick's line`, fit.spare >= 20, JSON.stringify(fit));
+      if (process.env.SHOTS) await page.locator('.mg-stage').screenshot({ path: `${process.env.SHOTS}/card-${id}-${w}.png` });
       await page.context().close();
     }
   },

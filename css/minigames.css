@@ -2055,3 +2055,8 @@ html body .mg .lp-row .lp-digit.right { border-color: #7cf2b0; box-shadow: 0 0 0
   body .mg .mg-overlay:has(.mg-standing) p { font-size: 0.85rem; line-height: 1.28; }
   body .mg .mg-overlay:has(.mg-standing) .mg-next { display: none; }
 }
+/* Held sideways the stage was as low as 170px: Lockpick's start card ran 23px past it and Gem Echo's three-button result
+   card 13px (features.cjs cardsfit). The screen beside the score column has room for 200. */
+@media (orientation: landscape) and (max-height: 430px) {
+  html body .mg .mg-stage { min-height: 200px; }
+}
