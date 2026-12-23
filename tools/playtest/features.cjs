@@ -1673,6 +1673,33 @@ const scenarios = {
     t.check('following it opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
   },
 
+  async continueroom(t) {
+    // A returning player's card: Continue is one whole button, at least 44 px tall, that no other link of the card covers or touches.
+    for (const [width, height] of [[320, 568], [360, 780], [390, 844], [844, 390], [768, 1024], [1280, 800]]) {
+      const page = await t.page({ seed: { lastGame: 'whack', arcade: { best: { whack: 140 }, plays: 3, counts: { whack: 3 } } } });
+      await page.setViewportSize({ width, height });
+      await open(page, t.base, '#/');
+      const r = await page.evaluate(() => {
+        const go = document.querySelector('.pg-continue');
+        const mine = [...go.getClientRects()];
+        const near = [];
+        for (const other of document.querySelectorAll('.pg-card a, .pg-card button')) {
+          if (other === go) continue;
+          for (const b of other.getClientRects()) {
+            // beside is fine; above or below needs a gap of 4 px, so a finger cannot land on the wrong one
+            if (mine.some((a) => a.left < b.right && a.right > b.left && a.top < b.bottom + 4 && a.bottom > b.top - 4)) near.push((other.textContent || '').slice(0, 24));
+          }
+        }
+        return { pieces: mine.length, height: Math.round(go.getBoundingClientRect().height), near };
+      });
+      t.check(`at ${width}x${height} Continue is one button, 44 px or more, clear of the other links`, r.pieces === 1 && r.height >= 44 && r.near.length === 0, JSON.stringify(r));
+      await page.context().close();
+    }
+    const fresh = await t.page({ phone: true });
+    await open(fresh, t.base, '#/');
+    t.check('a new player has no Continue box at all', (await fresh.locator('.pg-continue').evaluate((e) => e.getClientRects().length)) === 0);
+  },
+
   async weekglance(t) {
     // The line on the Progress page shows this week's counters; a new week shows zeros.
     const W = await weekly();

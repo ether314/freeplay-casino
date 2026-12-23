@@ -447,6 +447,14 @@
   margin-top: 6px;
   text-decoration: none;
 }
+/* Continue is a link: left inline, its padding ran under the button below it. The [hidden] rule in app.css still hides it. */
+.pg-card a.pg-continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 2px 10px 8px 0;
+}
 
 @media (max-width: 560px) {
   .pg-top {
