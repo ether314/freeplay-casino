@@ -23,8 +23,9 @@ export function mount(root, ctx) {
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   // The best with its average, as the Arcade table names it: "515 (about 85 ms)". The score is CEIL minus the average.
-  const bestText = (n) => (n > 0 ? `${n} (about ${CEIL - n} ms)` : String(n));
-  fr.best.textContent = bestText(store.getState().arcade.best[ID] ?? 0);
+  // The average goes on a second line of its own, or the value runs out of its box.
+  const showBest = (n) => fr.best.replaceChildren(String(n), ...(n > 0 ? [' ', h('small', { text: `(about ${CEIL - n} ms)` })] : []));
+  showBest(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = `1 of ${ROUNDS}`;
 
   const pad = h('button', { class: 'qd-pad', 'aria-label': 'Reaction pad', ...onPress(onTap) });
@@ -118,8 +119,8 @@ export function mount(root, ctx) {
     store.addLifetime('reactionGames', 1); // lifetime Quick Draw games finished
     cue.finish(score > 0);
     if (r.newBest && score > 0) cue.best();
-    fr.best.textContent = bestText(r.best);
-    setPad('idle', 'Done');
+    showBest(r.best);
+    setPad('idle', ''); // the result card sits over the pad, so a word left on it would show through
     const heading = !score ? `Under ${CEIL} ms scores` : r.newBest ? newBestHeading(r, score) : 'Quick Draw';
     const tip = score ? '' : ' Tap as soon as the pad turns green.';
     fr.show(heading, `Average ${Math.round(avg())} ms over ${ROUNDS} rounds: ${score} points and ${xp} XP.${tip}`, [

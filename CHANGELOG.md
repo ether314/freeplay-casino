@@ -1,3 +1,11 @@
+## Features lane: the mini-games join the light site and fit small phones (2026-12-23)
+
+- The mini-game title, score boxes and rules are light like the rest of the site; the board keeps its dark art.
+- Gem Catch and Stack Tower fit a narrow phone (gems could fall out of sight and cost a life), and Start brings the whole board onto the screen.
+- A long best value no longer runs out of its box; Lockpick's three dials share a row and the newest hint stays in view.
+- Gem Catch shows what happened: "+10" over the basket, a red flash and "-1 life" where a gem or bomb struck.
+- The result card shows your level bar and the next arcade goal, and nothing from the board shows through it. "Fewer flashes and shakes" now also stops the coins and glows over the view.
+
 ## Features lane: the mini-games respond to the press and wait for you (2026-12-23)
 
 - High Striker stopped its marker when your finger lifted, so a dead-center tap could score nothing. It now stops on the press, and so does Whack-a-Gem (two thumbs at once both count). Each High Striker swing starts at a different place, so it cannot be won by tapping on a beat without looking.

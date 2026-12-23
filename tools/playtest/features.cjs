@@ -2667,7 +2667,9 @@ const scenarios = {
     await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
     await page.waitForTimeout(START_GUARD);
     let taps = 0;
-    for (const began = Date.now(); Date.now() - began < 6000;) {
+    // a gem can be gone again before a busy machine taps it, so this goes on until one tap has scored
+    const scored = async () => Number(await page.locator('.mg-score').textContent()) > 0;
+    for (const began = Date.now(); Date.now() - began < 6000 || (Date.now() - began < 20000 && !(await scored()));) {
       const up = page.locator('.wg-hole.up');
       for (let i = 0, n = await up.count(); i < n; i++) await up.nth(i).tap({ timeout: 1500, force: true }).then(() => taps++).catch(() => {});
       await page.waitForTimeout(60);
@@ -2949,6 +2951,122 @@ const scenarios = {
       return { paid, seen };
     });
     t.check('a stale pick bonus is not shown on another game', stray.paid > 0 && !stray.seen, JSON.stringify(stray));
+  },
+
+  async mgnarrow(t) {
+    // On a narrow or short phone the whole board is on screen, and every value stays inside its box.
+    const inside = (page, sel) => page.evaluate((s) => {
+      const a = document.querySelector(s).getBoundingClientRect();
+      const b = document.querySelector('.mg-stage').getBoundingClientRect();
+      return { ok: a.left >= b.left - 0.5 && a.right <= b.right + 0.5, a: [Math.round(a.left), Math.round(a.right)], b: [Math.round(b.left), Math.round(b.right)] };
+    }, sel);
+    const best = { reaction: 415, lockpick: 80, catch: 1040, whack: 1250, echo: 204 };
+    for (const [w, h] of [[320, 640], [360, 640], [390, 844]]) {
+      const page = await t.page({ width: w, seed: { arcade: { best, plays: 5, counts: { reaction: 1, lockpick: 1, catch: 1, whack: 1, echo: 1 } } } });
+      await page.setViewportSize({ width: w, height: h });
+      const spill = () => page.$$eval('.mg-stat strong', (els) => els.filter((e) => e.offsetParent).filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+      for (const id of Object.keys(best)) {
+        await open(page, t.base, '#/' + id);
+        const before = await spill();
+        await start(page);
+        await page.waitForTimeout(150);
+        const after = await spill();
+        t.check(`${id} at ${w}: the stat values fit their boxes`, before.length === 0 && after.length === 0, JSON.stringify({ before, after }));
+      }
+      for (const [id, sel, foot] of [['catch', '.gc-field', '.gc-basket'], ['stack', '.st-board', '.st-board'], ['strike', '.hs-gauge', '.hs-gauge']]) {
+        await open(page, t.base, '#/' + id);
+        await start(page);
+        await page.waitForTimeout(150);
+        const fit = await inside(page, sel);
+        t.check(`${id} at ${w}: the board is inside the stage`, fit.ok, JSON.stringify(fit));
+        const low = await page.locator(foot).evaluate((e) => [Math.round(e.getBoundingClientRect().bottom), window.innerHeight]);
+        t.check(`${id} at ${w} by ${h}: Start leaves the foot of the board on screen`, low[0] <= low[1], JSON.stringify(low));
+        const top = await page.evaluate(() => ({ stage: document.querySelector('.mg-stage').getBoundingClientRect().top, header: document.querySelector('.topbar').getBoundingClientRect().bottom, scrolled: window.scrollY, height: document.querySelector('.topbar').offsetHeight }));
+        t.check(`${id} at ${w}: the stage top stays below the header`, top.stage >= top.header - 1, JSON.stringify(top));
+      }
+      // Start from a page scrolled past the board's top: the board comes back below the header
+      await open(page, t.base, '#/stack');
+      await page.evaluate(() => { window.scrollTo({ top: 300, behavior: 'instant' }); document.querySelector('.mg-overlay button').click(); });
+      t.check(`stack at ${w}: a scrolled page comes back to the board`, await page.evaluate(() => document.querySelector('.mg-stage').getBoundingClientRect().top >= document.querySelector('.topbar').getBoundingClientRect().bottom - 1));
+      await open(page, t.base, '#/catch');
+      await start(page);
+      await page.locator('.gc-field').dispatchEvent('pointerdown', { clientX: 2000, clientY: 0 });
+      const b = await inside(page, '.gc-basket');
+      t.check(`catch at ${w}: the basket cannot leave the stage`, b.ok, JSON.stringify(b));
+      await open(page, t.base, '#/lockpick');
+      await start(page);
+      const dials = await page.$$eval('.lp-digit', (els) => els.map((e) => { const cs = getComputedStyle(e); return [Math.round(e.getBoundingClientRect().top), e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)]; }));
+      t.check(`lockpick at ${w}: three dials on one row, each with room for its digit`, new Set(dials.map((d) => d[0])).size === 1 && dials.every((d) => d[1] >= 10), JSON.stringify(dials));
+    }
+  },
+
+  async mgcard(t) {
+    // The result card: nothing shows through it, it says where the player stands, and the newest hint is in view.
+    const page = await t.page();
+    await open(page, t.base, '#/lockpick');
+    t.check('the start card shows no level bar', (await page.locator('.mg-standing').count()) === 0);
+    await page.evaluate(() => { Math.random = () => 0.999; }); // the code is 999, so guesses of 0 never crack it
+    await start(page);
+    const guess = async () => {
+      for (let i = 0; i < 3; i++) await page.locator('.lp-digit').nth(i).selectOption('0');
+      await page.locator('.lp-try').click();
+    };
+    for (let g = 0; g < 7; g++) await guess();
+    const shown = await page.evaluate(() => {
+      const list = document.querySelector('.lp-history').getBoundingClientRect();
+      const last = document.querySelector('.lp-history li:last-child').getBoundingClientRect();
+      return last.top >= list.top - 1 && last.bottom <= list.bottom + 1;
+    });
+    t.check('lockpick: the newest hint is in view', shown);
+    for (let g = 0; g < 3; g++) await guess();
+    await finished(page, 5000);
+    t.check('lockpick: the count reads 0 when the guesses run out', (await page.locator('.mg-time').textContent()) === '0', await page.locator('.mg-time').textContent());
+    t.check('lockpick: the list does not show through the card', (await page.locator('.lp-history').evaluate((e) => getComputedStyle(e).visibility)) === 'hidden');
+    const bar = await page.evaluate(async () => {
+      const store = await import('/js/store.js');
+      const st = store.getState();
+      const level = store.levelFor(st.xp);
+      const want = ((st.xp - store.xpForLevel(level)) / (store.xpForLevel(level + 1) - store.xpForLevel(level))) * 100;
+      return { got: parseFloat(document.querySelector('.mg-overlay .mg-xp i')?.style.width), want, next: document.querySelector('.mg-overlay .mg-next')?.textContent || '' };
+    });
+    t.check('the result card shows the level bar and the next goal', Math.abs(bar.got - bar.want) <= 1 && /^Next: ./.test(bar.next), JSON.stringify(bar));
+
+    // the frame is light like the rest of the site; only the stage keeps its dark art
+    const light = await page.evaluate(() => ({ frame: document.querySelector('.mg').hasAttribute('data-isle'), stage: document.querySelector('.mg-stage').hasAttribute('data-isle'), ink: getComputedStyle(document.querySelector('.mg-head h2')).color }));
+    t.check('the title and stats sit on the light page, the stage stays dark', !light.frame && light.stage && light.ink === 'rgb(42, 22, 80)', JSON.stringify(light));
+
+    // Gem Catch says what happened: a catch, then a miss
+    const gc = await t.page();
+    await open(gc, t.base, '#/catch');
+    await gc.evaluate(() => { Math.random = () => 0.5; }); // gems, falling to the middle
+    await start(gc);
+    await gc.waitForSelector('.gc-pop.good', { timeout: 9000 }).catch(() => {});
+    t.check('catch: a caught gem shows +10', ((await gc.locator('.gc-pop.good').first().textContent().catch(() => '')) || '') === '+10');
+    await gc.locator('.gc-field').dispatchEvent('pointerdown', { clientX: -500, clientY: 0 }); // the basket to the left wall
+    // the flash lasts 350 ms, which a busy machine can miss, so it is recorded as it happens
+    await gc.evaluate(() => {
+      window.__hurt = null;
+      const field = document.querySelector('.gc-field');
+      new MutationObserver(() => { if (field.classList.contains('gc-hurt')) window.__hurt = field.querySelectorAll('.gc-pop.bad').length; }).observe(field, { attributes: true, attributeFilter: ['class'] });
+    });
+    const flashed = await gc.waitForFunction(() => window.__hurt !== null, null, { timeout: 9000 }).then(() => true, () => false);
+    t.check('catch: a lost life flashes the field and says so', flashed && (await gc.evaluate(() => window.__hurt)) >= 1);
+    await gc.waitForSelector('.gc-field:not(.gc-hurt)', { timeout: 2000 }).catch(() => {});
+    t.check('catch: the flash clears', (await gc.locator('.gc-field.gc-hurt').count()) === 0);
+
+    // "Fewer flashes and shakes" keeps the coins and glows off the view
+    for (const calm of [true, false]) {
+      const p = await t.page({ seed: { settings: { reducedEffects: calm } } });
+      await open(p, t.base, '#/memory');
+      await p.evaluate(() => {
+        window.__coins = [];
+        new MutationObserver(() => { const l = document.querySelector('.fx-chip-layer'); if (l) window.__coins.push(getComputedStyle(l).display); }).observe(document.body, { childList: true, subtree: true });
+      });
+      await start(p);
+      await solvePairs(p, false);
+      const seen = await p.evaluate(() => [...new Set(window.__coins)]);
+      t.check(calm ? 'calm: the coins are not shown' : 'without the setting the coins fly', seen.length === 1 && (seen[0] === 'none') === calm, JSON.stringify(seen));
+    }
   },
 
   async cardontop(t) {

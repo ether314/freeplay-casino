@@ -26,8 +26,12 @@ export function mount(root, ctx) {
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   // The best with its guesses, as the Arcade table names it: "80 (3 guesses)". A score is (11 - guesses) x 10.
-  const bestText = (n) => (n > 0 && n % 10 === 0 ? `${n} (${11 - n / 10} ${11 - n / 10 === 1 ? 'guess' : 'guesses'})` : String(n));
-  fr.best.textContent = bestText(store.getState().arcade.best[ID] ?? 0);
+  // The guesses go on a second line of their own, or the value runs out of its box.
+  const showBest = (n) => {
+    const by = n > 0 && n % 10 === 0 ? 11 - n / 10 : 0;
+    fr.best.replaceChildren(String(n), ...(by ? [' ', h('small', { text: `(${by} ${by === 1 ? 'guess' : 'guesses'})` })] : []));
+  };
+  showBest(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = '';
 
   const digits = Array.from({ length: DIGITS }, (_, i) => {
@@ -59,11 +63,12 @@ export function mount(root, ctx) {
     store.addLifetime('guesses', 1); // lifetime guesses made over all rounds
     const text = hints.map((hint, i) => `${['first', 'second', 'third'][i]} ${hint}`).join(', ');
     history.append(h('li', { text: `${g.join(' ')}: ${text}` }));
+    history.scrollTop = history.scrollHeight; // the newest hint is the one to read
+    fr.time.textContent = guessesLeft();
     if (hints.every((x) => x === 'right')) return end(true);
     cue.tap();
     if (guesses >= MAX_GUESSES) return end(false);
     status.textContent = `Guess ${guesses} of ${MAX_GUESSES}. ${MAX_GUESSES - guesses} left.`;
-    fr.time.textContent = guessesLeft();
   }
 
   function end(cracked) {
@@ -77,7 +82,7 @@ export function mount(root, ctx) {
     store.addLifetime('lockpickGames', 1); // lifetime Lockpick games finished
     cue.finish(cracked);
     if (r.newBest && points > 0) cue.best();
-    fr.best.textContent = bestText(r.best);
+    showBest(r.best);
     fr.score.textContent = `${points} of 100`;
     status.textContent = cracked ? `Cracked in ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}.` : `Out of guesses. The code was ${code.join(' ')}.`;
     fr.show(cracked ? 'Cracked' : 'Out of guesses', cracked ? `The code opened after ${guesses} ${guesses === 1 ? 'guess' : 'guesses'}: ${points} points and ${xp} XP.` : `The code was ${code.join(' ')}. No points this time, and ${xp} XP for playing.`, [
