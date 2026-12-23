@@ -68,6 +68,7 @@ const STAGES = [
   ['.elv-shaft', 'css/liftskin.css'], // Elevator Stops: brass lift doors, a lamp where a rider pressed, a lit car where it stops (css/liftskin.css)
   ['.hch-row', 'css/hatskin.css'], // Hat Check: a felt top hat per letter over an ivory check ticket (css/hatskin.css)
   ['.ftn-tray', 'css/fantanskin.css'], // Fan-Tan: porcelain buttons, a brass cup and the croupier's bamboo wand (css/fantanskin.css)
+  ['.bg-card', 'css/bingoskin.css'], // Bingo: a lacquered ball for the call and glossy marker chips on called squares (css/bingoskin.css)
   ['.wsc-board', 'css/scaleskin.css'], // Weighing Scale: a brass beam, post and hanging pans (css/scaleskin.css)
   ['.lad-rung', 'css/ladderskin.css'], // Ladder: rendered wooden rungs on brass rails (css/ladderskin.css)
   ['.vk-card', 'css/vaultskin.css'], // Vault Key: rendered vault doors, a gold key and a padlock (css/vaultskin.css)

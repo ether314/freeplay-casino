@@ -1,0 +1,6 @@
+/* Bingo (art lane, 2026-12-23): the caller's ball is a lacquered ball with a white face (assets/pieces/bingo-ball.webp) and a dabbed square carries
+   a glossy marker chip, amber for a called number and green for the free square (bingo-chip.webp, bingo-free.webp); tools/assets/game-pieces.py.
+   The figures stay live text over the pictures. js/card-skin.js loads this sheet when the card appears; the game's markup is unchanged. */
+html body .bg-ball { background: url('../assets/pieces/bingo-ball.webp') center / 100% 100% no-repeat; box-shadow: none; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.45)); font-size: 19px; color: #1b1230; }
+html body .bg-grid .bg-cell.marked, html body .bg-grid .bg-cell.marked:hover:not(:disabled) { background: url('../assets/pieces/bingo-chip.webp') center / 100% 100% no-repeat; border-color: transparent; box-shadow: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); color: #3a2000; }
+html body .bg-grid .bg-cell.free, html body .bg-grid .bg-cell.free:hover:not(:disabled) { background: url('../assets/pieces/bingo-free.webp') center / 100% 100% no-repeat; border-color: transparent; box-shadow: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5)); color: #05301f; }

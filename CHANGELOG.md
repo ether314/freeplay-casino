@@ -1,3 +1,7 @@
+## Art lane: a real ball and marker chips at Bingo (2026-12-23)
+
+- The called number shows on a lacquered ball, and dabbed squares carry glossy marker chips.
+
 ## Art lane: a real Fan-Tan table, and four photographed lobby tiles (2026-12-23)
 
 - Fan-Tan's heap is porcelain buttons, covered by a brass cup, with the croupier's bamboo wand on the cloth.

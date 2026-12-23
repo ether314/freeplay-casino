@@ -22,6 +22,13 @@ const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
 const NARROW = ['fantan', 'shutbox', 'yacht'];
 
 const PREP = {
+  bingo: async (page) => { // call balls until the card carries a spread of chips
+    for (let i = 0; i < 40 && await page.locator('.bg-cell.marked').count() < 9; i++) {
+      await page.getByRole('button', { name: 'Call', exact: true }).click({ timeout: 4000 });
+      await page.waitForTimeout(150);
+    }
+    await page.waitForTimeout(900);
+  },
   fantan: async (page) => { // the full heap of buttons beside the wand, before the count: a reload brings the dealt-out tray back
     await page.reload();
     await page.waitForSelector('.ftn-bead', { timeout: 8000 });
