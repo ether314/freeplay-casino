@@ -11,6 +11,9 @@
 //   --money      instead of leaving, play up to 60 rounds in one page and check each result line against the wallet: "You win X" must be the
 //                net gain, "Returned A of your B bet" must match both, "your stake comes back"/"push" must net 0, a loss line must net the
 //                stake. Verdicts MATCH, WRONG, UNREAD (no line it can read; look by hand), NOBET. Exit 1 on WRONG or ERROR.
+//   --break      instead of leaving, start a break with the game open: pressing its buttons must move no money (MOVED), and once the break is
+//                over the game must take a stake again (STUCK when only a fresh page can). Verdicts HELD, MOVED, STUCK, NOBET. Exit 1 on MOVED,
+//                STUCK or ERROR. Every route takes about 25 minutes.
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
 // LOST line on them by hand.
@@ -222,6 +225,33 @@ function claimed(line, stake) {
   return null;
 }
 
+// --break: during a break no press may move money, and the game must work again when the break ends.
+async function breakCheck(browser, base, id) {
+  const { ctx, page, errors } = await open(browser, base, id, 1, true);
+  const wallet = () => page.evaluate(() => ({ bal: window.__lc.balance(), staked: window.__lc.wagered() }));
+  const setBreak = (m) => page.evaluate(async (minutes) => { (await import('./js/store.js')).startBreak(minutes); }, m);
+  try {
+    await setBreak(30);
+    await page.waitForTimeout(100);
+    const before = await wallet();
+    await placeStake(page, id, 1);
+    const during = await wallet();
+    if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+    if (during.bal !== before.bal || during.staked !== before.staked) return { id, verdict: 'MOVED', note: `balance ${before.bal} to ${during.bal}, staked ${before.staked} to ${during.staked}` };
+    await setBreak(-1);
+    // the lock dialog only leads to the lobby, which would mount a fresh screen: taking it away instead keeps the same screen, the harder case
+    await page.evaluate(() => document.querySelectorAll('.modal-backdrop').forEach((d) => d.remove()));
+    await page.waitForTimeout(300);
+    const took = await placeStake(page, id, 1);
+    if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+    if (took) return { id, verdict: 'HELD' };
+  } finally { await ctx.close(); }
+  const fresh = await open(browser, base, id, 1, true);
+  try {
+    return (await placeStake(fresh.page, id, 1)) ? { id, verdict: 'STUCK', note: 'takes a stake on a fresh page, not after the break' } : { id, verdict: 'NOBET' };
+  } finally { await fresh.ctx.close(); }
+}
+
 async function moneyCheck(browser, base, id) {
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `multi-step: ${OWN_CHECK[id]} checks its payments` };
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
@@ -249,6 +279,7 @@ async function moneyCheck(browser, base, id) {
 
 async function check(browser, base, id) {
   if (opt.money) return moneyCheck(browser, base, id);
+  if (opt.break) return breakCheck(browser, base, id);
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
   // the finished rounds of one seed that paid something, then leaving at each point of each; null when the seed never pays
@@ -334,6 +365,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.MOVED || tally.STUCK ? 1 : 0;
   setImmediate(() => process.exit());
 });
