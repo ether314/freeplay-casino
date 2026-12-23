@@ -1599,6 +1599,63 @@ const scenarios = {
     t.check('another game gets its own first-play bonus', other.first === true && other.bonus === 15 && (await state(page)).xp === 60, JSON.stringify({ xp: (await state(page)).xp }));
   },
 
+  async realitycheck(t) {
+    // The reality check opens over a live round. A stray Enter or Space, or a tap already on its way, chooses nothing; Tab still
+    // reaches every choice; and a break chosen on a game route leaves the "on a break" lock open.
+    const due = () => page.evaluate(async () => {
+      const m = await import('/js/store.js');
+      for (let i = 0; i < 60; i++) m.tickSecond(); // one minute of play; the app's own one-second timer then opens the check
+    });
+    const shown = () => page.waitForSelector('.modal-backdrop .modal', { timeout: 5000 });
+    const open_ = () => page.locator('.modal-backdrop').count();
+    const brk = async () => (await state(page)).breakUntil || 0;
+    const focused = () => page.evaluate(() => (document.activeElement.textContent || '').trim());
+    const page = await t.page({ seed: { realityMinutes: 1 } });
+    await open(page, t.base, '#/stack');
+    await start(page);
+    await due();
+    await shown();
+    await page.keyboard.press('Space');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+    t.check('Space and Enter at the reality check choose nothing', (await brk()) === 0 && (await open_()) === 1, `breakUntil ${await brk()}, dialogs ${await open_()}`);
+    await page.waitForTimeout(600);
+    await page.keyboard.press('Shift+Tab');
+    t.check('Shift+Tab from the dialog reaches Keep playing, not the page behind', (await focused()) === 'Keep playing', await focused());
+    await page.keyboard.press('Tab');
+    t.check('Tab wraps to the first choice', (await focused()) === 'I am done for today', await focused());
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(300);
+    t.check('Tab to Keep playing, then Enter, carries on', (await brk()) === 0 && (await open_()) === 0, `breakUntil ${await brk()}, dialogs ${await open_()}`);
+
+    // a tap that lands the moment the check appears (the click is made inside the page, the instant the button exists)
+    await page.evaluate(async () => {
+      const m = await import('/js/store.js');
+      await new Promise((done) => {
+        const seen = new MutationObserver(() => {
+          const b = document.querySelector('.modal-actions button');
+          if (!b) return;
+          seen.disconnect();
+          b.click();
+          done();
+        });
+        seen.observe(document.body, { childList: true });
+        for (let i = 0; i < 60; i++) m.tickSecond();
+      });
+    });
+    await page.waitForTimeout(200);
+    t.check('a tap already on its way does not choose', (await brk()) === 0 && (await open_()) === 1, `breakUntil ${await brk()}, dialogs ${await open_()}`);
+
+    // the check was answered on a game route: the lock must stay after the route changes to the lobby
+    await page.waitForTimeout(700);
+    await page.locator('.modal-actions button', { hasText: 'Take 30 minutes' }).click({ timeout: 3000 });
+    await page.waitForTimeout(900);
+    const lock = await page.evaluate(() => ({ title: document.querySelector('.modal.lock h2')?.textContent || '', inside: !!document.activeElement.closest('.modal.lock'), hash: location.hash }));
+    t.check('a break chosen on a game route leaves its lock open, with focus in it', lock.title === 'You are on a break' && lock.inside && lock.hash === '#/' && (await brk()) > Date.now(), JSON.stringify(lock));
+  },
+
   async continuecard(t) {
     // The lobby card links to the mini-game played last, with its best; nothing shows before any play.
     const fresh = await t.page();
