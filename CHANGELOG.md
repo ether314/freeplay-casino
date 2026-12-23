@@ -1,3 +1,7 @@
+## Games lane: buttons stay on screen (2026-12-23)
+
+- On a 390 by 844 phone, 16 screens (Lucky Numbers and several Boost games with long names) now show their Deal, Spin or Draw button without scrolling.
+
 ## Features lane: your stars, and when (2026-12-23)
 
 - The Arcade page counts your stars out of 27, and each card says when its best was set.

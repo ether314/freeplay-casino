@@ -11,6 +11,9 @@ proofs, phone layout. The old goal (grow the library) is over.
 Every "Next: new game ..." line, every queue of new games and every Vision list of game ideas in this file is history and is not to be
 started, including Boule and anything half built (drop it; do not register it). `ship.cjs` refuses a new lobby id.
 
+Maintenance pass 1 (2026-12-23): simulate-all 237 (235 pass, 1 sampled, 1 no exact figure); leave-check both modes 267 routes, 0 lost (16 NOWIN, 19 NOBET,
+3 OWN); new-games.sh 109, two test bugs fixed (Fan-Tan, Respin Wheel); audit clean; fold-check at 390 by 844 had 16 screens, now 0.
+
 Queue (maintenance, in order):
 1. Return proofs: `node tools/simulate-all.mjs`; fix any FAIL or ERROR. Check: exits with 0 failures.
 2. Money safety: `node tools/playtest/leave-check.cjs`, then `--close`; fix any route that loses a stake. Check: both clean.

@@ -23,3 +23,6 @@
   .switchgrid .sg-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .switchgrid .bj-panel { gap: 6px; }
 }
+
+/* A 390 by 844 phone: tighter spacing keeps the action button on screen, the longer Boost heading included. */
+@media (max-width: 480px) and (min-height: 700px) and (max-height: 880px) { body .game.switchgrid > .game-head { margin-bottom: 4px; } body .game.switchgrid > .bj-panel { margin-top: 4px; gap: 8px; } body .game.switchgrid .bet-line { row-gap: 6px; } }
