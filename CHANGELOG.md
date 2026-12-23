@@ -3,6 +3,10 @@
 - Gem Catch's result says how many bombs hit the basket.
 - Whack-a-Gem's result says how many of the gems that came up you tapped.
 
+## Art lane: the Mines gem, bomb and blast (2026-12-23)
+
+- Mines now shows an emerald cut with real facets, a cast-iron bomb with a twisted fuse and sparks, and a rendered fireball in place of a flat octagon, a smooth ball and a cartoon star. Crash uses the same blast, and the lobby picture shows the new emeralds.
+
 ## Features lane: High Striker's ticks (2026-12-23)
 
 - High Striker no longer sometimes ticks twice extra as a swing starts.

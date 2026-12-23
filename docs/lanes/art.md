@@ -17681,3 +17681,5 @@ Next renders (open, from a sweep of all 269 screens at 390 px):
 - Frog Pond already has a rendered frog and lily pads (css/frogpond.css, further down the file): no work.
 RESULT 2026-12-23: Respin Wheel's face is `rsw-face.webp` inside `assets/wheel/rim.webp`.
 DONE 2026-12-23: Orbit Match's symbols are the rendered star, crown, emerald and ruby (css/orbitmatch.css).
+RESULT 2026-12-23: Mines' gem, bomb and burst re-rendered (tools/assets/mines-pieces.py: step-cut facets, cast iron, a volumetric fireball; the finisher feathers the shadow catcher's square edge); the cover rebuilt from a new capture. A volume needs thin soot (density about 10), or only the smoke's skin shows.
+

@@ -297,109 +297,264 @@ def shadow_catcher(z):
     p.is_shadow_catcher = True
 
 
-def gem(top):
-    """A brilliant: an octagonal table, eight kites and sixteen triangles on the crown, a pointed pavilion. Sits tip down on `top`."""
-    n = 8
-    R_g, R_t = 0.36, 0.19
-    R_s = R_g * math.cos(math.radians(22.5))
-    h_crown, h_pav = 0.12, 0.2
-    z_g = top + h_pav + 0.01
+def facet_mesh(name, verts, faces, mats, idx):
+    """Flat faces, each with its own material."""
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    for m in mats:
+        me.materials.append(m)
+    for p, i in zip(me.polygons, idx):
+        p.material_index = i
+        p.use_smooth = False
     bm = bmesh.new()
-    T = [bm.verts.new((R_t * math.cos(math.radians(45 * k)), R_t * math.sin(math.radians(45 * k)), z_g + h_crown)) for k in range(n)]
-    G = []
-    for i in range(2 * n):
-        a = math.radians(22.5 * i)
-        r = R_s if i % 2 == 0 else R_g
-        G.append(bm.verts.new((r * math.cos(a), r * math.sin(a), z_g)))
-    tip = bm.verts.new((0, 0, top + 0.01))
-    bm.faces.new(T)
-    for k in range(n):
-        kn = (k + 1) % n
-        bm.faces.new((T[k], G[2 * k], G[2 * k + 1]))
-        bm.faces.new((T[k], G[2 * k + 1], T[kn]))
-        bm.faces.new((T[kn], G[2 * k + 1], G[(2 * k + 2) % (2 * n)]))
-    for i in range(2 * n):
-        bm.faces.new((G[i], G[(i + 1) % (2 * n)], tip))
+    bm.from_mesh(me)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    me = bpy.data.meshes.new("gem")
     bm.to_mesh(me)
     bm.free()
-    ob = bpy.data.objects.new("gem", me)
+    ob = bpy.data.objects.new(name, me)
     bpy.context.collection.objects.link(ob)
-    for p in ob.data.polygons:
-        p.use_smooth = False
-    m = new_mat("emerald-stone")
-    bs = principled(m)
-    bs.inputs["Base Color"].default_value = (0.0, 0.46, 0.14, 1)
-    bs.inputs["Roughness"].default_value = 0.04
-    bs.inputs["Coat Weight"].default_value = 1.0
-    bs.inputs["Coat Roughness"].default_value = 0.02
-    bs.inputs["Specular IOR Level"].default_value = 1.0
-    bs.inputs["Subsurface Weight"].default_value = 0.2
-    bs.inputs["Subsurface Radius"].default_value = (0.05, 0.4, 0.1)
-    bs.inputs["Emission Color"].default_value = (0.02, 0.9, 0.3, 1)
-    bs.inputs["Emission Strength"].default_value = 0.06
-    ob.data.materials.append(m)
+    return ob
+
+
+def cut_stone(name, base, glow, rough=0.03):
+    m = new_mat(name)
+    b = principled(m)
+    b.inputs["Base Color"].default_value = (*base, 1)
+    b.inputs["Metallic"].default_value = 0.55
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Coat Weight"].default_value = 1.0
+    b.inputs["Coat Roughness"].default_value = 0.01
+    b.inputs["Emission Color"].default_value = (*base, 1)
+    b.inputs["Emission Strength"].default_value = glow
+    return m
+
+
+def card(loc, size, strength, color=(1.0, 0.98, 0.95)):
+    """A soft box the polished faces can see and the camera cannot."""
+    bpy.ops.object.light_add(type="AREA", location=loc)
+    li = bpy.context.object
+    li.data.energy = strength
+    li.data.size = size
+    li.data.color = color
+    li.rotation_euler = Vector((-loc[0], -loc[1], -loc[2] + 0.2)).to_track_quat("-Z", "Y").to_euler()
+
+
+def gem(top):
+    """An emerald cut seen from above: a clipped rectangle, three rows of step facets up to a flat table, and inside the table the facets of the pavilion
+    showing through. Every facet has its own tone, the way a cut stone throws light back unevenly."""
+    tones = [((0.55, 1.0, 0.68), 0.55), ((0.06, 0.62, 0.24), 0.16), ((0.0, 0.3, 0.11), 0.06), ((0.16, 0.85, 0.38), 0.3),
+             ((0.0, 0.17, 0.07), 0.02), ((0.01, 0.45, 0.18), 0.12), ((0.85, 1.0, 0.9), 0.9)]
+    mats = [cut_stone(f"em{i}", c, e) for i, (c, e) in enumerate(tones)]
+    hw, hh, cut = 0.29, 0.36, 0.12
+
+    def outline(k, z):  # k: 1 at the girdle, smaller toward the table
+        w, h, c = hw - (1 - k) * 0.3, hh - (1 - k) * 0.3, cut * (0.35 + 0.65 * k)
+        return [(-w + c, -h, z), (w - c, -h, z), (w, -h + c, z), (w, h - c, z), (w - c, h, z), (-w + c, h, z), (-w, h - c, z), (-w, -h + c, z)]
+
+    z0 = top + 0.02
+    rings = [outline(1.0, z0), outline(0.82, z0 + 0.075), outline(0.64, z0 + 0.12), outline(0.48, z0 + 0.14)]
+    verts = [v for ring_ in rings for v in ring_]
+    # sides 0..7: bottom, bottom right corner, right, top right corner, top, top left corner, left, bottom left corner
+    by_row = [(1, 3, 5, 0, 6, 0, 3, 2), (4, 1, 0, 3, 5, 1, 2, 5), (2, 5, 3, 1, 0, 3, 4, 1)]
+    faces, idx = [], []
+    for r in range(3):
+        for i in range(8):
+            j = (i + 1) % 8
+            faces.append((r * 8 + i, r * 8 + j, (r + 1) * 8 + j, (r + 1) * 8 + i))
+            idx.append(by_row[r][i])
+    # the table: a fan of pavilion facets meeting on a keel
+    k0, k1 = len(verts), len(verts) + 1
+    zt = z0 + 0.14
+    verts += [(0.0, -0.075, zt), (0.0, 0.075, zt)]
+    t = 24
+    for i, (keel, tone) in enumerate(zip((k0, k0, None, k1, k1, k1, None, k0), (2, 1, 5, 3, 4, 2, 0, 5))):
+        j = (i + 1) % 8
+        if i == 2:  # the long right side reaches both ends of the keel
+            faces += [(t + i, t + j, k0), (t + j, k1, k0)]
+            idx += [5, 1]
+        elif i == 6:
+            faces += [(t + i, t + j, k1), (t + j, k0, k1)]
+            idx += [3, 4]
+        else:
+            faces.append((t + i, t + j, keel))
+            idx.append(tone)
+    ob = facet_mesh("gem", verts, faces, mats, idx)
+    ob.rotation_euler = (math.radians(9), math.radians(-7), math.radians(-18))
+    # sparks of light on two corners
+    for sx, sy, r in ((-0.15, 0.2, 0.085), (0.2, -0.17, 0.05)):
+        st = poly_slab("glint", star_pts(4, r, r * 0.12, 45 - 45), 0.004, z0 + 0.2, emitter("glint", (1.0, 1.0, 0.95), 2.4), 0)
+        st.location = (sx, sy, 0)
+    card((-1.3, 0.9, 1.6), 0.7, 14)
+    card((1.2, -1.0, 1.2), 0.5, 7, (0.8, 1.0, 0.9))
+    return ob
+
+
+def tube(name, pts, radius, mat):
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    cu.resolution_u = 12
+    cu.bevel_depth = radius
+    cu.bevel_resolution = 4
+    cu.use_fill_caps = True
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(pts) - 1)
+    for q, v in zip(sp.points, pts):
+        q.co = (v[0], v[1], v[2], 1)
+    ob = bpy.data.objects.new(name, cu)
+    bpy.context.collection.objects.link(ob)
+    ob.data.materials.append(mat)
     return ob
 
 
 def bomb(top):
-    r = 0.255
-    c = Vector((-0.045, -0.05, top + r))
+    """A cast-iron ball with its pitted skin, a knurled brass collar, a fuse twisted from two cords and a spray of sparks at its end."""
+    r = 0.265
+    c = Vector((-0.06, -0.07, top + r))
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=96, ring_count=48, location=c)
     body = bpy.context.object
     bpy.ops.object.shade_smooth()
-    body.data.materials.append(enamel("iron", (0.012, 0.012, 0.018), 0.16))
+    iron = enamel("iron", (0.016, 0.017, 0.022), 0.24)
+    principled(iron).inputs["Metallic"].default_value = 0.65
+    principled(iron).inputs["Coat Weight"].default_value = 0.55
+    noise_bump(iron, 34.0, 0.22, detail=4.0)
+    body.data.materials.append(iron)
     d = Vector((0.55, 0.55, 0.62)).normalized()
-    cap_c = c + d * (r + 0.018)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.078, depth=0.07, vertices=48, location=cap_c)
-    cap = bpy.context.object
-    cap.rotation_euler = (0, math.acos(d.z), math.atan2(d.y, d.x))
-    bpy.ops.object.shade_smooth()
-    cap.data.materials.append(gold(0.9))
-    bv = cap.modifiers.new("bevel", "BEVEL")
-    bv.width = 0.012
-    bv.segments = 3
-    tip = cap_c + d * 0.035
-    # the fuse: a rope curling out of the cap toward the upper right
-    cu = bpy.data.curves.new("fuse", "CURVE")
-    cu.dimensions = "3D"
-    cu.resolution_u = 16
-    cu.bevel_depth = 0.014
-    cu.bevel_resolution = 4
-    sp = cu.splines.new("BEZIER")
-    sp.bezier_points.add(2)
-    p0, p1, p2 = sp.bezier_points
-    p0.co = tip
-    p0.handle_left = tip - d * 0.05
-    p0.handle_right = tip + Vector((0.07, 0.03, 0.06))
-    p1.co = tip + Vector((0.13, 0.12, 0.07))
-    p1.handle_left = p1.co + Vector((-0.06, 0.0, 0.0))
-    p1.handle_right = p1.co + Vector((0.05, 0.05, 0.0))
-    p2.co = tip + Vector((0.12, 0.27, 0.08))
-    p2.handle_left = p2.co + Vector((0.0, -0.06, 0.0))
-    p2.handle_right = p2.co + Vector((0.0, 0.04, 0.0))
-    fuse = bpy.data.objects.new("fuse", cu)
-    bpy.context.collection.objects.link(fuse)
-    rope = new_mat("rope")
-    b = principled(rope)
-    b.inputs["Base Color"].default_value = (0.5, 0.33, 0.14, 1)
-    b.inputs["Roughness"].default_value = 0.75
-    noise_bump(rope, 60.0, 0.4, aniso=(1, 1, 1))
-    fuse.data.materials.append(rope)
-    # the spark at its end: a hot core and a small star around it
-    end = p2.co
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.03, segments=24, ring_count=12, location=end + Vector((0, 0.01, 0.01)))
-    bpy.context.object.data.materials.append(emitter("spark", (1.0, 0.85, 0.35), 14.0))
-    st = poly_slab("spark-star", star_pts(7, 0.085, 0.032, 12), 0.006, end.z + 0.012, emitter("sparkstar", (1.0, 0.42, 0.05), 6.0), 0)
-    st.location = (end.x, end.y + 0.01, 0)
+    brass = gold(0.95)
+    for rad, depth, off in ((0.096, 0.05, 0.004), (0.074, 0.075, 0.04)):
+        bpy.ops.mesh.primitive_cylinder_add(radius=rad, depth=depth, vertices=48, location=c + d * (r + off))
+        cap = bpy.context.object
+        cap.rotation_euler = (0, math.acos(d.z), math.atan2(d.y, d.x))
+        bv = cap.modifiers.new("bevel", "BEVEL")
+        bv.width = 0.01
+        bv.segments = 3
+        cap.data.materials.append(brass)
+    side = d.cross(Vector((0, 0, 1))).normalized()
+    up = side.cross(d).normalized()
+    for k in range(18):  # the knurls round the collar
+        a = math.tau * k / 18
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.014, segments=12, ring_count=8, location=c + d * (r + 0.02) + (side * math.cos(a) + up * math.sin(a)) * 0.096)
+        bpy.context.object.data.materials.append(brass)
+    tip = c + d * (r + 0.078)
+    # the fuse: along a curve toward the upper right, two cords wound round each other
+    ctrl = [tip, tip + Vector((0.09, 0.05, 0.07)), tip + Vector((0.19, 0.15, 0.06)), tip + Vector((0.11, 0.24, 0.07))]
+
+    def bez(u):
+        a, b_, cc, dd = ctrl
+        return a * (1 - u) ** 3 + b_ * 3 * u * (1 - u) ** 2 + cc * 3 * u * u * (1 - u) + dd * u ** 3
+
+    for k, col in enumerate(((0.55, 0.36, 0.14), (0.34, 0.2, 0.07))):
+        cord = new_mat(f"cord{k}")
+        principled(cord).inputs["Base Color"].default_value = (*col, 1)
+        principled(cord).inputs["Roughness"].default_value = 0.7
+        noise_bump(cord, 70.0, 0.4)
+        pts = []
+        for i in range(90):
+            u = i / 89
+            tang = (bez(min(1, u + 0.01)) - bez(max(0, u - 0.01))).normalized()
+            n1 = tang.cross(Vector((0, 0, 1))).normalized()
+            n2 = n1.cross(tang).normalized()
+            a = u * math.tau * 7 + k * math.pi
+            pts.append(bez(u) + (n1 * math.cos(a) + n2 * math.sin(a)) * 0.009)
+        tube(f"fuse{k}", pts, 0.011, cord)
+    end = bez(1.0) + Vector((0, 0, 0.02))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.028, segments=24, ring_count=12, location=end)
+    bpy.context.object.data.materials.append(emitter("core", (1.0, 0.92, 0.6), 9.0))
+    rnd = __import__("random").Random(7)
+    hot, warm = emitter("spark-hot", (1.0, 0.82, 0.25), 3.0), emitter("spark-warm", (1.0, 0.4, 0.03), 2.2)
+    for k in range(34):
+        a = math.tau * k / 34 + rnd.uniform(-0.1, 0.1)
+        v = Vector((math.cos(a), math.sin(a), rnd.uniform(0.0, 0.35))).normalized()
+        r0, r1 = rnd.uniform(0.028, 0.05), rnd.uniform(0.07, 0.14 if k % 3 == 0 else 0.1)
+        tube(f"spark{k}", [end + v * r0, end + v * r1], 0.0038, hot if k % 2 else warm)
+    card((-1.1, 0.7, 1.5), 0.55, 22)
+    card((1.4, -0.8, 0.5), 0.4, 14, (1.0, 0.62, 0.35))
+    card((-0.2, -1.6, 0.7), 1.2, 9, (0.65, 0.7, 1.0))
     return body
 
 
+def fire_volume():
+    """A ball of fire as a volume: the distance from the middle, pushed about by noise, picks the color (white at the heart, then yellow, orange, red, soot)
+    and how thick it is."""
+    m = new_mat("fireball")
+    nt = m.node_tree
+    nt.nodes.remove(principled(m))
+    out = nt.nodes["Material Output"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    length = nt.nodes.new("ShaderNodeVectorMath")
+    length.operation = "LENGTH"
+    nt.links.new(tc.outputs["Object"], length.inputs[0])
+    field = length.outputs["Value"]
+    for scale, amp, detail in ((4.2, 1.05, 2.0), (12.0, 0.34, 4.0)):
+        nz = nt.nodes.new("ShaderNodeTexNoise")
+        nz.inputs["Scale"].default_value = scale
+        nz.inputs["Detail"].default_value = detail
+        nz.inputs["Roughness"].default_value = 0.55
+        nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+        sub = nt.nodes.new("ShaderNodeMath")
+        sub.operation = "MULTIPLY_ADD"
+        sub.inputs[1].default_value = amp
+        sub.inputs[2].default_value = -amp / 2
+        nt.links.new(nz.outputs["Fac"], sub.inputs[0])
+        add = nt.nodes.new("ShaderNodeMath")
+        add.operation = "ADD"
+        nt.links.new(field, add.inputs[0])
+        nt.links.new(sub.outputs["Value"], add.inputs[1])
+        field = add.outputs["Value"]
+    norm = nt.nodes.new("ShaderNodeMapRange")
+    norm.inputs["From Min"].default_value = 0.0
+    norm.inputs["From Max"].default_value = 0.44
+    nt.links.new(field, norm.inputs["Value"])
+
+    def ramp(stops):
+        n = nt.nodes.new("ShaderNodeValToRGB")
+        els = n.color_ramp.elements
+        while len(els) < len(stops):
+            els.new(0.5)
+        for el, (pos, col) in zip(els, stops):
+            el.position = pos
+            el.color = (*col, 1)
+        nt.links.new(norm.outputs["Result"], n.inputs["Fac"])
+        return n
+
+    color = ramp(((0.3, (1.0, 0.93, 0.5)), (0.52, (1.0, 0.6, 0.03)), (0.7, (1.0, 0.2, 0.003)), (0.84, (0.5, 0.025, 0.002)), (0.95, (0.05, 0.008, 0.004))))
+    power = ramp(((0.3, (26, 26, 26)), (0.55, (13, 13, 13)), (0.72, (9, 9, 9)), (0.86, (4.5, 4.5, 4.5)), (0.98, (0, 0, 0))))
+    thick = ramp(((0.45, (9, 9, 9)), (0.82, (11, 11, 11)), (0.99, (0, 0, 0))))
+    emit = nt.nodes.new("ShaderNodeEmission")
+    nt.links.new(color.outputs["Color"], emit.inputs["Color"])
+    nt.links.new(power.outputs["Color"], emit.inputs["Strength"])
+    soot = nt.nodes.new("ShaderNodeVolumeAbsorption")
+    soot.inputs["Color"].default_value = (0, 0, 0, 1)
+    nt.links.new(thick.outputs["Color"], soot.inputs["Density"])
+    both = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(emit.outputs["Emission"], both.inputs[0])
+    nt.links.new(soot.outputs["Volume"], both.inputs[1])
+    nt.links.new(both.outputs["Shader"], out.inputs["Volume"])
+    return m
+
+
 def burst():
-    poly_slab("fire-outer", star_pts(12, 0.47, 0.27, 5), 0.01, 0.0, molten(2.05, 2.0, False), 0.004, 2)
-    poly_slab("fire-mid", star_pts(12, 0.36, 0.2, 20), 0.01, 0.012, molten(2.7, 2.6, False), 0.004, 2)
-    poly_slab("fire-in", star_pts(8, 0.23, 0.13, 0), 0.01, 0.024, emitter("fire-i", (1.0, 0.78, 0.22), 1.7), 0.004, 2)
+    """The one that went off: a fireball, with embers flying out of it and bits of the casing."""
+    bpy.context.scene.cycles.volume_step_rate = 0.25
+    bpy.context.scene.cycles.volume_max_steps = 1024
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=0.5, location=(0, 0, 0))
+    bpy.context.object.data.materials.append(fire_volume())
+    rnd = __import__("random").Random(11)
+    hot, warm = emitter("ember-hot", (1.0, 0.78, 0.2), 2.4), emitter("ember-warm", (1.0, 0.3, 0.01), 1.8)
+    for k in range(46):
+        a = math.tau * k / 46 + rnd.uniform(-0.12, 0.12)
+        v = Vector((math.cos(a), math.sin(a), 0.0))
+        r1 = rnd.uniform(0.33, 0.485)
+        r0 = r1 - rnd.uniform(0.02, 0.09)
+        tube(f"ember{k}", [v * r0 + Vector((0, 0, 0.3)), v * r1 + Vector((0, 0, 0.3))], rnd.uniform(0.003, 0.007), hot if k % 3 else warm)
+    iron = enamel("shard", (0.02, 0.016, 0.016), 0.3)
+    for k in range(7):
+        a = math.tau * k / 7 + 0.4
+        rr = rnd.uniform(0.3, 0.42)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rnd.uniform(0.018, 0.032), location=(math.cos(a) * rr, math.sin(a) * rr, 0.42))
+        o = bpy.context.object
+        o.scale = (1.0, rnd.uniform(0.5, 0.8), 0.6)
+        o.rotation_euler = (rnd.random() * 3, rnd.random() * 3, a)
+        o.data.materials.append(iron)
 
 
 if KIND == "plates":
