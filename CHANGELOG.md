@@ -31,6 +31,7 @@
 
 - The three dice now sit inside a brass wire cage on two uprights with a crank, on the game screen and in the lobby picture.
 - The screen behind it is now green felt. The old backdrop had faint painted dice, and one showed through the wires as a fourth die.
+- The six number boxes are printed on the same felt, like a real layout.
 
 ## Art lane: Gem Catch's lobby picture shows the woven basket (2026-12-23)
 
