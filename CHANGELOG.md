@@ -2,6 +2,10 @@
 
 - The dominoes, number rows, chips, bars, lottery grid, compass points and orbit discs on fourteen more games (Domino Chain, Gap Fill, Zigzag, Balance Beam, Lucky Numbers, Compass Pick, Orbit Match and others) are now glossy. Pays and odds are unchanged.
 
+## Features lane: the arcade tiles line up again (2026-12-23)
+
+- High Striker's lobby blurb wrapped to a third line on a phone and stretched its row of tiles. It now reads "Arcade · five swings · points and XP only", like the other mini-games. The features lane's own check (541 checks) passes again: it now reads text with no-break spaces as plain spaces, and its weekly-challenge scenario no longer depends on the week it runs in.
+
 ## Art lane: lanterns, hand cards and more glossy tiles (2026-12-23)
 
 - Lantern Row hangs rendered paper lanterns, lit and dark. Bridge Hands deals the real card faces. The tiles on a dozen more games (Domino Links, Seating Chart, Hat Check, Mailbox Mix, Star Pair, Lattice Walk, Bracket Pick and others) and the beads of Bead String are now glossy. Pays and odds are unchanged.

@@ -25,6 +25,7 @@ const domStub = new Proxy(function () {}, {
   set: () => true,
 });
 globalThis.document = domStub;
+globalThis.MutationObserver = class { observe() {} disconnect() {} }; // ui.js watches disabled buttons as soon as it loads
 
 let loads = 0;
 // Each import is a fresh copy of store.js, which reads the save when it loads, as a page load does.
