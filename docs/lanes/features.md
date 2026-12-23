@@ -78,8 +78,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 `features.cjs` scenario or a `progress-check.cjs` check.
 
 - [ ] **A refused import says why** (not a save file, unreadable, too large) and changes nothing. Check: one file each.
-- [ ] **Every score achievement is within its game's best possible score**, so a later scoring change cannot make one
-      impossible unnoticed. Check: `progress-check.cjs` holds each goal against the game's maximum.
 - [ ] **Whole-lobby smoke (recurring, every few hours).** Check: no page errors; record the time and commit.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
@@ -262,6 +260,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **A guard for reachable goals (2026-12-23).** Every star and arcade achievement is held against its game's top score,
+  read from the game's own code; a control run with a 151 star on High Striker fails it. All reachable today. The weekly
+  picks were already covered by `progress-check.cjs`. Check: `features.cjs` reachable.
 
 - **Sweep about 22:45 UTC (2026-12-23), nothing to fix on this lane's screens.** Rotating mid-round (Catch, Stack, Whack,
   Striker), a 200-move save on a 4x slower CPU, 150% text, the pop-up over a result card, a round across midnight, a
