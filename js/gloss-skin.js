@@ -1,12 +1,16 @@
 // The puzzle boards' pieces in gloss (art lane, 2026-12-23). Their tiles, disks, sticks and nodes are flat SVG shapes in the game's own colors.
 // This lays a rendered lighting layer (assets/pieces/gloss-*.webp, made by tools/assets/game-pieces.py) over each shape, so it reads as a glossy
 // moulded piece and keeps its color. The games are not changed: the layer is an <image> placed right after the shape, under its number.
-// The HTML tiles of the same boards get theirs from css/glossskin.css.
+// The HTML tiles of the same boards get theirs from css/glossskin.css. Some shapes get a rendered object instead of a light: pancakes, and the
+// wooden boards and brass pegs under Tower Moves and Pancake Sort.
 const NS = 'http://www.w3.org/2000/svg';
 const RULES = [
   ['.sp-tile > rect, .lc-cell > rect, .ms-cell > rect, .cb-peg > rect, .tp-slot > .tp-block', 'gloss-tile'],
   ['.nh-stick', 'gloss-stick'],
-  ['.tm-disk > rect, .pk-cake > rect', 'gloss-bar'],
+  ['.tm-disk > rect', 'gloss-bar'],
+  ['.pk-cake > rect', 'pancake'],
+  ['.tm-svg > rect:first-of-type, .pk-svg > rect:first-of-type', 'rung-wood'],
+  ['.tm-svg > rect:not(:first-of-type)', 'rail-brass'],
   ['.lu-pt > circle, .mc-node > circle, .th-node > circle, .hp-node > circle, .rr-player > circle, .cb-mark, .bds-bead', 'gloss-disc'],
   ['.gt-gear > .gt-spin > path', 'gear'], // one layer per tooth count, turning with the gear; a gear rests with its mark back on top, so its light does too
 ];

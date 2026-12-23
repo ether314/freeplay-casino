@@ -1,3 +1,7 @@
+## Art lane: pancakes, a brass balance and brass pegs (2026-12-23)
+
+- Pancake Sort now stacks real-looking pancakes on a wooden board. Weighing Scale has a brass beam and two dishes hanging on chains. Tower Moves stands its disks on brass pegs in a wooden base. Their lobby cards show them.
+
 ## Art lane: brass rails in Marble Race (2026-12-23)
 
 - Marble Race's ramps are now polished brass rails with steel end caps, and its lobby card shows the marbles mid-race.

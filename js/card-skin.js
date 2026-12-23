@@ -56,6 +56,7 @@ const STAGES = [
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
   ['.sg-cell', 'css/switchskin.css'], // Switch Grid: rendered lamp buttons, lit and dark (css/switchskin.css)
   ['.pickthree .ck-num, .pickthreeboost .ck-num', 'css/ballskin.css'], // Pick Three of Ten: rendered lottery balls (css/ballskin.css)
+  ['.wsc-board', 'css/scaleskin.css'], // Weighing Scale: a brass beam, post and hanging pans (css/scaleskin.css)
   ['.lad-rung', 'css/ladderskin.css'], // Ladder: rendered wooden rungs on brass rails (css/ladderskin.css)
   ['.vk-card', 'css/vaultskin.css'], // Vault Key: rendered vault doors, a gold key and a padlock (css/vaultskin.css)
   ['.pb-box', 'css/pickboxskin.css'], // Pick a Box: rendered gift boxes, closed, full of coins and empty (css/pickboxskin.css)

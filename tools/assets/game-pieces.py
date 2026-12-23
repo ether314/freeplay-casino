@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1025,6 +1025,35 @@ def p_mb_rail():
         G.cyl(0.6, 0.9, G.steel(0.18), (x, 0, 1.0), (0, 90, 0), verts=48, round_=0.25)
     for x in (-6.0, 0.0, 6.0):
         G.cyl(0.59, 0.35, G.gold(0.16), (x, 0, 1.0), (0, 90, 0), verts=48, round_=0.05)
+
+
+# ---------------- Weighing Scale: a hanging brass pan (a shallow dish on two bead chains)
+def p_scale_pan():
+    front("scale-pan", 5.6, 1.515, True)
+    bpy.context.scene.view_settings.exposure = 0.8
+    brass = G.textured(G.mat("#d9a83e", 0.24, metal=1.0), 26, 0.02, stretch=(6, 1, 1))
+    dish = [(2.6 * math.cos(a), 0.92 - 0.82 * abs(math.sin(a)) ** 0.8) for a in (math.pi + i * math.pi / 24 for i in range(25))]
+    G.prism(dish, 0.6, brass, (0, 0.3, 0), (90, 0, 0), round_=0.08)
+    G.box((5.36, 0.72, 0.16), G.gold(0.18), (0, -0.02, 0.95), round_=0.07)
+    link = G.gold(0.2)
+    for side in (-1, 1):
+        for i in range(17):
+            t = i / 16
+            G.sphere(0.075 if i % 2 else 0.055, link, (side * 2.46 * (1 - t), -0.05, 1.04 + 1.9 * t))
+    G.ring(0.11, 0.045, link, (0, -0.05, 2.92), (90, 0, 0))
+
+
+# ---------------- Pancake Sort: one pancake seen a little from above, stretched by the game to each pancake's width
+def p_pancake():
+    front("pancake", 7.5, 0.52, True)
+    bpy.context.scene.view_settings.exposure = 0.5
+    dough = G.textured(G.mat("#f3cd7e", 0.55, spec=0.3), 9, 0.5, ("#e9b865", "#f8dc98"), (1, 1, 3), detail=6)
+    crust = G.textured(G.mat("#c47a26", 0.34, coat=0.5), 2.6, 0.35, ("#a9621a", "#dd9838"), (0.6, 1, 1), detail=7)
+    G.cyl(3.72, 0.72, dough, (0, 0, 0.44), verts=96, round_=0.34)
+    G.cyl(3.5, 0.16, crust, (0, 0, 0.8), verts=96, round_=0.08)
+    for o in list(bpy.context.scene.collection.all_objects):
+        if o.type == "MESH" and abs(o.location.z - 0.44) < 0.4 and not o.is_shadow_catcher:
+            o.rotation_euler.x = math.radians(7)
 
 
 def main():
