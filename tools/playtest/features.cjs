@@ -99,6 +99,8 @@ async function solvePairs(page, tap) {
   await finished(page, 6000);
 }
 
+const toastBoxes = (page) => page.evaluate(() => [...document.querySelectorAll('.toast')].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent.slice(0, 24), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; }));
+const apart = (list) => list.every((a, i) => list.slice(i + 1).every((b) => a.y + a.h <= b.y || b.y + b.h <= a.y || a.x + a.w <= b.x || b.x + b.w <= a.x));
 const ACH_NAME = { 'first-round': 'First round', 'first-win': 'Winner', 'big-hit': 'Big hit', 'high-roller': 'High roller', 'rounds-100': 'Regular' };
 // ---- scenarios: each gets t = { base, page(opts), check(name, ok, detail) } ------------------------
 const scenarios = {
@@ -1707,6 +1709,71 @@ const scenarios = {
     await page.waitForTimeout(300);
     const again = await toastsFor(page, 1500);
     t.check('a reload does not repeat it', again.every((x) => !/^Level \d/.test(x)), JSON.stringify(again));
+  },
+
+  async toaststack(t) {
+    // Toasts that arrive together stack in one column: none covers another, also after an older one has gone.
+    for (const [width, height] of [[390, 844], [1280, 800]]) {
+      const page = await t.page({ seed: { xp: 24 } });
+      await page.setViewportSize({ width, height });
+      await open(page, t.base, '#/dice');
+      await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+      await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
+      // the first round with 24 XP brings a level-up and at least one achievement at once
+      await page.waitForFunction(() => document.querySelectorAll('.toast').length >= 2, null, { timeout: 8000 }).catch(() => {});
+      const round = await toastBoxes(page);
+      t.check(`at ${width}px the toasts of one round do not cover each other`, round.length >= 2 && apart(round), JSON.stringify(round));
+      await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {});
+      await page.evaluate(async () => {
+        const ui = await import('/js/ui.js');
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        ui.toast('The first toast of a run');
+        await wait(600);
+        ui.toast('The second toast of a run');
+        await wait(2300); // the first has gone by now, the second is still up
+        ui.toast('A third, after the first has gone');
+      });
+      const late = await toastBoxes(page);
+      t.check(`at ${width}px a toast that follows a removed one does not cover the one still up`, late.length === 2 && apart(late), JSON.stringify(late));
+    }
+  },
+
+  async toastclear(t) {
+    // After a first round, three toasts at once (the most one round brings) stay off the bet controls, the main button and the header.
+    // At 320x568 there is no room for three between the header and the chips, so only the header buttons are asked about there.
+    for (const [width, height] of [[1280, 800], [844, 390], [390, 844], [320, 568], [768, 1024]]) {
+      for (const [route, main] of [['dice', 'Roll'], ['blackjack', 'Deal'], ['slots', 'SPIN']]) {
+        const page = await t.page();
+        await page.setViewportSize({ width, height });
+        await open(page, t.base, '#/' + route);
+        await page.locator('.chip.c500').first().click({ timeout: route === 'slots' ? 500 : 8000 }).catch(() => {});
+        await page.locator('button', { hasText: new RegExp('^\\s*' + main + '\\s*$', 'i') }).or(page.locator(route === 'slots' ? '.btn-spin' : '.none')).first().click({ timeout: 8000 });
+        await page.waitForTimeout(1200);
+        if (route === 'blackjack') { // the hand is over once the player stands (a natural settles by itself)
+          await page.locator('.bet-line button', { hasText: /^\s*Stand\s*$/i }).first().click({ timeout: 2000 }).catch(() => {});
+          await page.waitForTimeout(1800);
+        }
+        await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {}); // the round's own have gone
+        const hits = await page.evaluate(async () => {
+          const ui = await import('/js/ui.js');
+          ui.toast('Level 3 \u00b7 Regular. 40 XP to level 4.');
+          ui.toast('Achievement unlocked: First round (+10 XP)');
+          ui.toast('Achievement unlocked: Winner (+10 XP)');
+          await new Promise((r) => setTimeout(r, 250));
+          const toasts = [...document.querySelectorAll('.toast')].map((e) => e.getBoundingClientRect());
+          // on a phone Gem Rush's toasts sit under its game head, so the back link and Paytable are asked of that machine too
+          const gemPhone = !!document.querySelector('.machine-gem-rush') && innerWidth <= 560;
+          const bets = innerHeight > 600 || innerWidth > innerHeight ? ', .chips .chip, .bet-line button, .hud-cell.bet button, .btn-spin' : '';
+          const controls = [...document.querySelectorAll('.topbar a, .topbar button' + bets + (gemPhone ? ', .game-head a, .game-head button' : ''))];
+          return controls.filter((c) => {
+            const r = c.getBoundingClientRect();
+            return r.width && toasts.some((a) => a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top);
+          }).map((c) => (c.getAttribute('aria-label') || c.textContent || c.className).trim().slice(0, 20));
+        });
+        t.check(`${route} at ${width}x${height}: no toast covers a bet control, the main button or a header button`, hits.length === 0, hits.join(', '));
+        await page.context().close();
+      }
+    }
   },
 
   async recentach(t) {
