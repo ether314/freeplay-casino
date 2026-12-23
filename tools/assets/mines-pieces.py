@@ -28,6 +28,8 @@ KIND = opt("--kind", "plates")
 SCALE = float(opt("--scale", "2"))
 SAMPLES = int(opt("--samples", "192"))
 SS = int(opt("--ss", "2"))
+ONLY = opt("--only", "")          # one piece: gem, bomb or burst
+BARE = "--bare" in argv          # no shadow under it, for a game that lays the piece on its own ground (Whack and Catch use the bomb)
 os.makedirs(OUT, exist_ok=True)
 
 PX = SCALE * SS
@@ -567,6 +569,8 @@ if KIND == "plates":
 else:
     # the gem lies on the emerald plate and the bomb on the crimson one: the plate is in the scene so the glass and the iron see it, but the camera does not
     for name in ("gem", "bomb", "burst"):
+        if ONLY and name != ONLY:
+            continue
         fresh()
         if name == "burst":
             burst()
@@ -578,7 +582,8 @@ else:
                 gem(top)
             else:
                 bomb(top)
-            shadow_catcher(top)
+            if not BARE:
+                shadow_catcher(top)
         lights(0.1 if name == "bomb" else 0.26)
         camera_top(1.0)
         render(os.path.join(OUT, f"piece-{name}.png"))

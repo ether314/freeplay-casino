@@ -1,4 +1,4 @@
-// The rendered Whack-a-Gem pits and bomb: a rocky pit with a front lip the item rises from behind, and an iron bomb (css/whackskin.css, assets/whack/holes.webp and bomb.webp, made
+// The rendered Whack-a-Gem pits and bomb: a rocky pit with a front lip the item rises from behind, and an iron bomb (css/whackskin.css, assets/whack/holes.webp and assets/pieces/bomb.webp, made
 // by tools/assets/whack-pieces.py and whack-pieces-finish.py; art lane, 2026-12-15, queue item 27).
 //
 //   node tools/playtest/whack-skin.cjs                run it; exit 1 on any failure; about a minute
@@ -71,9 +71,9 @@ server.listen(0, async () => {
   if (holes.every(isLip)) ok('each hole draws the lip over itself (::after: the lip picture, the hole\'s width, z-index 2, no pointer events)'); else fail(`the lip is wrong: ${JSON.stringify(holes.slice(0, 1).map((c) => [c.aimg.slice(0, 60), c.apos, c.az, c.apos2, c.aev, c.aw, c.w]))}`);
   if (holes.every((c) => c.mound === 'none')) ok('the old shadow ellipse is hidden'); else fail('the shadow ellipse still shows');
   const box = holes[0];
-  const sheetOk = (file, max, label) => {
-    const u = Object.keys(page.hits).find((k) => k.endsWith('assets/whack/' + file));
-    const size = fs.statSync(path.join(ROOT, 'assets/whack', file)).size;
+  const sheetOk = (file, max, label, dir = 'assets/whack') => {
+    const u = Object.keys(page.hits).find((k) => k.endsWith(dir + '/' + file));
+    const size = fs.statSync(path.join(ROOT, dir, file)).size;
     if (!u) fail(`${file} was never fetched`); else if (page.hits[u] === 200 && size < max) ok(`the ${label} sheet answers 200 and weighs ${(size / 1024).toFixed(1)} KB`); else fail(`${file}: ${page.hits[u]}, ${size} bytes`);
   };
   sheetOk('holes.webp', 14336, 'pits');
@@ -109,7 +109,7 @@ server.listen(0, async () => {
       });
       if (/bomb\.webp/.test(b.img) && b.square && b.radius === '0px') ok('a bomb that is up paints bomb.webp on a square box'); else fail(`the bomb: ${JSON.stringify(b)}`);
       await page.waitForTimeout(300);
-      sheetOk('bomb.webp', 8192, 'bomb');
+      sheetOk('bomb.webp', 8192, 'bomb', 'assets/pieces');
       if (b.dot === '50%' && /wg-spark/.test(b.anim)) ok('the game\'s own blinking spark stays, as a round dot at the fuse tip'); else fail(`the spark: radius ${b.dot}, animation ${b.anim}`);
     }
   }

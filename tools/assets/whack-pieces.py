@@ -1,11 +1,11 @@
-# The Whack-a-Gem pit and bomb, rendered (art lane, 2026-12-15, queue item 27): a rocky pit seen from above and in front (a violet-grey stone rim round a dark floor) in two layers,
+# The Whack-a-Gem pit, rendered (art lane, 2026-12-15, queue item 27): a rocky pit seen from above and in front (a violet-grey stone rim round a dark floor) in two layers,
 # so an item can rise from inside it -- `hole-back` (rim and floor) is the hole's background and `hole-rim` (the front half of the rim alone) is drawn over the item, which then
-# comes up from behind the lip -- and an iron bomb with a brass cap and a fuse stub.
+# comes up from behind the lip. The bomb is the Mines one (tools/assets/mines-pieces.py), since 2026-12-23.
 #
-#   blender -b -P tools/assets/whack-pieces.py -- --out DIR --kind hole|bomb [--scale 2] [--samples 192] [--ss 2]
+#   blender -b -P tools/assets/whack-pieces.py -- --out DIR --kind hole [--scale 2] [--samples 192] [--ss 2]
 #
-# A hole is up to 112 CSS px square (the game's .wg-hole, 91 px at 390 px wide) and the picture fills it edge to edge; the bomb is drawn square too.
-# One PNG (RGBA) per picture: hole-back.png, hole-rim.png, bomb.png. tools/assets/whack-pieces-finish.py cuts the rim to its front half and writes assets/whack/holes.webp and bomb.webp.
+# A hole is up to 112 CSS px square (the game's .wg-hole, 91 px at 390 px wide) and the picture fills it edge to edge.
+# One PNG (RGBA) per picture: hole-back.png and hole-rim.png. tools/assets/whack-pieces-finish.py cuts the rim to its front half and writes assets/whack/holes.webp.
 import math
 import os
 import sys
@@ -226,40 +226,6 @@ def hole(layer):
         floor.hide_render = True
 
 
-def bomb():
-    mat = glossy("iron", (0.025, 0.025, 0.032), 0.36)
-    p = principled(mat)
-    p.inputs["Metallic"].default_value = 0.85
-    p.inputs["Coat Weight"].default_value = 0.4
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.38, segments=64, ring_count=32, location=(0, 0, 0))
-    ball = bpy.context.object
-    ball.data.materials.append(mat)
-    bpy.ops.object.shade_smooth()
-    # a brass cap on the sphere's upper right, facing out along its normal, with a curled fuse standing on it
-    ang = math.radians(38)
-    nx, nz = math.sin(ang), math.cos(ang)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.12, depth=0.13, vertices=48, location=(0.37 * nx, 0.0, 0.37 * nz))
-    cap = bpy.context.object
-    cap.rotation_euler = (0, ang, 0)
-    cap.data.materials.append(gold())
-    bpy.ops.object.shade_smooth()
-    bx, bz = 0.37 * nx + 0.06 * nx, 0.37 * nz + 0.06 * nz
-    cu = bpy.data.curves.new("fuse", "CURVE")
-    cu.dimensions = "3D"
-    cu.bevel_depth = 0.017
-    cu.bevel_resolution = 6
-    sp = cu.splines.new("BEZIER")
-    pts = [(0.0, 0.0), (0.02, 0.09), (0.09, 0.15), (0.17, 0.12)]
-    sp.bezier_points.add(len(pts) - 1)
-    for bp, (dx, dz) in zip(sp.bezier_points, pts):
-        bp.co = (bx + dx, 0.0, bz + dz)
-        bp.handle_left_type = bp.handle_right_type = "AUTO"
-    fuse = bpy.data.objects.new("fuse", cu)
-    bpy.context.collection.objects.link(fuse)
-    fuse.data.materials.append(glossy("fuse", (0.42, 0.27, 0.12), 0.6))
-
-
-
 fresh()
 if KIND == "hole":
     for layer in ("back", "rim"):
@@ -268,9 +234,3 @@ if KIND == "hole":
         lights(0.28)
         camera_tilt(50, 0.06)
         render(os.path.join(OUT, f"hole-{layer}.png"))
-else:
-    fresh()
-    bomb()
-    lights(0.3)
-    camera_tilt(18, 0.0)
-    render(os.path.join(OUT, "bomb.png"))

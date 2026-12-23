@@ -1,9 +1,9 @@
 /* Whack-a-Gem: the rendered pits and bomb (art lane, 2026-12-15, queue item 27). The holes were flat dark circles with a shadow ellipse. Now each is a rocky pit with a dark floor
    (assets/whack/holes.webp, 7.5 KB: the pit with its rim, and the rim's front lip alone) and the gem, crown or bomb comes up from behind the lip: the lip is the hole's ::after,
    drawn over the item. The game turns its item transitions off for everyone (css/minigames.css), so the rise is a 0.14 s animation of 27% of the item's height, the most that stays
-   behind the lip, and it is off under reduced effects. The bomb is a rendered iron ball with a brass cap and a fuse (bomb.webp, 3 KB) with the game's own blinking spark kept at the fuse tip.
+   behind the lip, and it is off under reduced effects. The bomb is the Mines one: cast iron, a knurled brass collar and a twisted fuse (assets/pieces/bomb.webp, 5 KB, shared with Gem Catch), with the game's own blinking spark kept at the fuse tip.
    Loaded on demand by js/card-skin.js when a .wg-grid is on the page. Only pictures and the animation change, never a size: the hole stays the game's square (its circle is the tap area),
-   so js/minigames/whack.js and css/minigames.css are untouched. The Catch game's bombs (.gc-item) share the class .wg-bomb and are not touched: every rule here starts at .wg-hole. */
+   so js/minigames/whack.js and css/minigames.css are untouched. The Catch game's bombs (.gc-item) share the class .wg-bomb and are drawn by css/catchskin.css: every rule here starts at .wg-hole. */
 html body .wg-hole {
   background: url('../assets/whack/holes.webp') 0% 0 / 200% 100% no-repeat !important;
   box-shadow: none !important;
@@ -23,12 +23,12 @@ html body .wg-hole.up .wg-item { animation: wgRise 0.14s ease-out; }
 html body .wg-hole .wg-bomb {
   width: 92%;
   border-radius: 0;
-  background: url('../assets/whack/bomb.webp') center / 100% 100% no-repeat;
+  background: url('../assets/pieces/bomb.webp') center / 100% 100% no-repeat;
   box-shadow: none;
 }
 html body .wg-hole .wg-bomb::after {
-  top: 0;
-  right: 2%;
+  top: 7%;
+  right: 16%;
   width: 14%;
   height: 14%;
   border-radius: 50%;

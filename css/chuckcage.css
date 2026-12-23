@@ -1,0 +1,9 @@
+/* Chuck-a-luck's cage (art lane, 2026-12-23): a brass wire barrel on two uprights with a crank, the three dice inside it (assets/pieces/chuck-cage-back.webp behind the dice and
+   chuck-cage-front.webp over them, made by tools/assets/chuck-cage.py). The dice had nothing to tumble in. Both layers hang on the .ck-dice row and scale with it, so a phone held
+   sideways, with its small dice, gets a small cage. No die, message or button moves, and the front wires pass only above and below the faces. Loaded on demand by js/card-skin.js. */
+html body .chuck .ck-dice { position: relative; isolation: isolate; }
+html body .chuck .ck-dice::before,
+html body .chuck .ck-dice::after { content: ''; position: absolute; inset: -13px -8px; pointer-events: none; background: url('../assets/pieces/chuck-cage-back.webp') center / 100% 100% no-repeat; z-index: -1; }
+html body .chuck .ck-dice::after { background-image: url('../assets/pieces/chuck-cage-front.webp'); z-index: 2; }
+/* held sideways the screen has 4 px of padding, so the cage stays inside it */
+@media (orientation: landscape) and (max-height: 430px) { html body .chuck .ck-dice::before, html body .chuck .ck-dice::after { inset: -4px -8px; } }
