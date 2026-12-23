@@ -77,9 +77,11 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **The Arcade table's sort buttons say which way they sort** to a screen reader. Check: the pressed button's name.
-- [ ] **Gem Dig's result names where the missed gems were** to a screen reader. Check: the region or the cells say it.
-- [ ] **The lobby strip's level bar names the XP to the next level.** Check: the bar's `aria-valuetext`.
+- [ ] **The sort arrows on the Arcade table are not read out.** `aria-sort` already says the direction, and the ▲ or ▼ in
+      the button's name is read as a shape. Check: the button's accessible name is the column alone.
+- [ ] **The Progress page's mini-game table has column headers a screen reader can follow.** Check: each `th` has a scope.
+- [ ] **A toast is not the only word on a claim:** focus stays on something sensible after claiming on the Progress page.
+      Check: after each claim the focus is on a control in the same card.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -261,6 +263,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Gem Dig by ear, the XP bar's words (2026-12-23).** A found gem is said and its cell named (it read as unchanged
+  before), missed gems are named at the end, and the lobby strip's bar says the XP to the next level. Checks:
+  `features.cjs` digvoice, levelwords.
 
 - **Playable by ear (2026-12-23).** A turned Gem Pairs card is named (it stayed "Hidden card" before), matches and misses
   are said; Gem Echo says each sequence in words; Quick Draw says wait and tap (the pad's fixed name hid its words);

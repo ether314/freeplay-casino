@@ -2547,6 +2547,28 @@ const scenarios = {
     t.check('it says wait, then the word to tap', /^Round 1 of 5\. Wait for green/.test(said[0] || '') && said.at(-1) === (await page.locator('.qd-label').textContent()), JSON.stringify(said));
   },
 
+  async digvoice(t) {
+    // A found gem is said and named, and at the end so is each gem that was missed. The gems are the first three cells.
+    const page = await t.page();
+    await page.addInitScript(() => { let i = 0; Math.random = () => (i++ % 3) / 25 + 0.001; });
+    await open(page, t.base, '#/dig');
+    await start(page);
+    const cell = (i) => page.locator('.gd-cell').nth(i);
+    await cell(0).click();
+    t.check('a found gem is said', /^A gem\. 11 digs left\./.test(await page.locator('.gd-status').textContent()), await page.locator('.gd-status').textContent());
+    t.check('its cell says so', / a gem$/.test(await cell(0).getAttribute('aria-label')), await cell(0).getAttribute('aria-label'));
+    for (let i = 3; i < 14; i++) await cell(i).click();
+    await finished(page, 6000);
+    t.check('a missed gem is named at the end', / a gem was here$/.test(await cell(1).getAttribute('aria-label')), await cell(1).getAttribute('aria-label'));
+  },
+
+  async levelwords(t) {
+    const page = await t.page({ seed: { xp: 130 } });
+    await open(page, t.base, '#/');
+    const words = await page.locator('.pg-strip-bar').getAttribute('aria-valuetext');
+    t.check('the lobby bar says the XP to the next level', words === '95 XP to level 4', words);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

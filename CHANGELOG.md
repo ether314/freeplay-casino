@@ -2,6 +2,11 @@
 
 - After a spin, a glass marker with a brass foot stands on the winning number, as a croupier sets it, until the next spin.
 
+## Features lane: Gem Dig by ear (2026-12-23)
+
+- With a screen reader, Gem Dig says when you find a gem and where the missed ones were.
+- The lobby's XP bar reads as the XP to your next level.
+
 ## Art lane: top hats at Hat Check (2026-12-23)
 
 - Hat Check's tiles hold felt top hats, one color per letter, over an ivory check ticket.
