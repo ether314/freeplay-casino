@@ -175,50 +175,90 @@ COLOURS = {
 }
 
 
-def gem_mat(name, base, glow, lit):
-    """Glossy faceted glass. Waiting: the colour darkened, no light of its own. Lit: the full colour and a strong inner glow."""
-    m = new_mat("gem-" + name + ("-lit" if lit else "-dim"))
+def facet_mat(name, color, emit):
+    """One facet's glass: partly mirrored and clear-coated, with its own share of light, so the cut reads however the lamps fall."""
+    m = new_mat(name)
     b = principled(m)
-    k = 1.0 if lit else 0.32
-    b.inputs["Base Color"].default_value = (base[0] * k, base[1] * k, base[2] * k, 1)
-    b.inputs["Roughness"].default_value = 0.04
-    b.inputs["Coat Weight"].default_value = 0.45
-    b.inputs["Coat Roughness"].default_value = 0.09
-    b.inputs["Specular IOR Level"].default_value = 0.5
-    b.inputs["Subsurface Weight"].default_value = 0.15 if lit else 0.05
-    b.inputs["Subsurface Radius"].default_value = (0.2, 0.2, 0.2)
-    b.inputs["Emission Color"].default_value = (*glow, 1)
-    b.inputs["Emission Strength"].default_value = 0.42 if lit else 0.02
+    b.inputs["Base Color"].default_value = (*color, 1)
+    b.inputs["Metallic"].default_value = 0.55
+    b.inputs["Roughness"].default_value = 0.05
+    b.inputs["Coat Weight"].default_value = 1.0
+    b.inputs["Coat Roughness"].default_value = 0.02
+    b.inputs["Emission Color"].default_value = (*color, 1)
+    b.inputs["Emission Strength"].default_value = emit
     return m
 
 
-def gem(mat, a=0.385, c=0.11):
-    """A step-cut gem on the pocket's floor: an octagon (square with its corners cut) that rises in a short vertical girdle, then two sloped tiers, to a flat table."""
-    rings = [(1.0, 0.0), (1.0, 0.012), (0.72, 0.057), (0.42, 0.102)]
-    z0 = 0.05
+def facet_mats(name, lit):
+    """Seven tones of a stone, from its flashing facet to its darkest. Waiting stones keep the same cut at a third of the color and almost no light."""
+    base, glow = COLOURS[name]
+    mix = lambda t: tuple(c + (g - c) * 0.5 + (1 - c - (g - c) * 0.5) * t for c, g in zip(base, glow))
+    deep = lambda t: tuple(c * t for c in base)
+    tones = [(mix(0.3), 0.5), (deep(1.0), 0.16), (deep(0.5), 0.05), (mix(0.08), 0.3), (deep(0.28), 0.02), (deep(0.75), 0.1), (mix(0.62), 0.75)]
+    out = []
+    for i, (c, e) in enumerate(tones):
+        if lit:
+            out.append(facet_mat(f"f{i}", c, e * 1.25 + 0.18))
+        else:
+            out.append(facet_mat(f"f{i}", tuple(v * 0.34 for v in c), e * 0.3))
+    return out
 
-    def octagon(scale, z):
-        aa, cc = a * scale, c * scale
-        pts = [(aa, -(aa - cc)), (aa, aa - cc), (aa - cc, aa), (-(aa - cc), aa), (-aa, aa - cc), (-aa, -(aa - cc)), (-(aa - cc), -aa), (aa - cc, -aa)]
-        return [(x, y, z0 + z) for x, y in pts]
 
+def faceted(name, verts, faces, mats, idx):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    for m in mats:
+        me.materials.append(m)
+    for p, i in zip(me.polygons, idx):
+        p.material_index = i
+        p.use_smooth = False
     bm = bmesh.new()
-    layers = [[bm.verts.new(p) for p in octagon(s, z)] for s, z in rings]
-    n = 8
-    for k in range(len(layers) - 1):
-        for i in range(n):
-            bm.faces.new((layers[k][i], layers[k][(i + 1) % n], layers[k + 1][(i + 1) % n], layers[k + 1][i]))
-    bm.faces.new(layers[-1])
+    bm.from_mesh(me)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    me = bpy.data.meshes.new("gem")
     bm.to_mesh(me)
     bm.free()
-    ob = bpy.data.objects.new("gem", me)
+    ob = bpy.data.objects.new(name, me)
     bpy.context.collection.objects.link(ob)
-    ob.data.materials.append(mat)
-    for p in ob.data.polygons:
-        p.use_smooth = False
     return ob
+
+
+def octagon(h, c, z):
+    """A square of half side h with its corners cut: bottom edge first, then anticlockwise."""
+    return [(-h + c, -h, z), (h - c, -h, z), (h, -h + c, z), (h, h - c, z), (h - c, h, z), (-h + c, h, z), (-h, h - c, z), (-h, -h + c, z)]
+
+
+def gem(mats, a=0.385, c=0.115):
+    """A square step cut: three tiers of facets climbing to the table, where the pavilion's facets show through as a star."""
+    steps = [(0.0, 0.052), (0.05, 0.098), (0.098, 0.124), (0.142, 0.136)]
+    verts = [v for inset, z in steps for v in octagon(a - inset, max(0.035, c - inset * 0.55), z)]
+    # sides 0..7: bottom, bottom right corner, right, top right corner, top, top left corner, left, bottom left corner; the light is up and to the left
+    by_row = [(4, 2, 5, 3, 0, 6, 3, 1), (2, 4, 1, 0, 3, 0, 5, 2), (5, 2, 3, 3, 1, 3, 1, 4)]
+    faces, idx = [], []
+    for r in range(3):
+        for i in range(8):
+            j = (i + 1) % 8
+            faces.append((r * 8 + i, r * 8 + j, (r + 1) * 8 + j, (r + 1) * 8 + i))
+            idx.append(by_row[r][i])
+    z = steps[-1][1]
+    half, cut = a - steps[-1][0], max(0.035, c - steps[-1][0] * 0.55)
+    rim = 24  # the table's edge: the last ring
+    mid = len(verts)
+    inner = octagon(half * 0.56, cut * 0.75, z)
+    verts += inner
+    centre = len(verts)
+    verts.append((0.0, 0.0, z))
+    for i in range(8):
+        j = (i + 1) % 8
+        faces += [(rim + i, rim + j, mid + i), (rim + j, mid + j, mid + i), (mid + i, mid + j, centre)]
+        idx += [(5, 1, 2, 1, 3, 5, 1, 2)[i], (2, 4, 5, 3, 0, 3, 4, 5)[i], (1, 2, 1, 5, 3, 0, 5, 4)[i]]
+    faceted("gem", verts, faces, mats, idx)
+
+
+def glint(x, y, r):
+    m = facet_mat("glint", (1.0, 1.0, 0.96), 2.4)
+    t = r * 0.11
+    pts = [(r, 0), (t, t), (0, r), (-t, t), (-r, 0), (-t, -t), (0, -r), (t, -t)]
+    faceted("glint", [(px + x, py + y, 0.19) for px, py in pts], [tuple(range(8))], [m], [0])
 
 
 def pad_body():
@@ -242,20 +282,22 @@ def pad_body():
     ew = pw - 0.006
     fl = poly_slab("floor", rounded_pts(ew, ew, max(R - BORDER * 0.7, 0.03) - 0.003, 10), 0.05, 0.0, floor)
     bevel(fl, 0.004, 2, 40)
-    # four gold claws gripping the corners of the gem
+    # four gold claws over the stone's cut corners
     for sx in (-1, 1):
         for sy in (-1, 1):
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.05, segments=32, ring_count=16, location=(sx * 0.352, sy * 0.352, 0.1))
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, segments=32, ring_count=16, location=(sx * 0.337, sy * 0.337, 0.11))
             cl = bpy.context.object
-            cl.scale = (1, 1, 0.8)
+            cl.scale = (0.078, 0.034, 0.036)
+            cl.rotation_euler = (0, 0, math.atan2(sy, sx))
             cl.data.materials.append(g)
             bpy.ops.object.shade_smooth()
 
 
 def build(name, lit):
-    base, glow = COLOURS[name]
     pad_body()
-    gem(gem_mat(name, base, glow, lit))
+    gem(facet_mats(name, lit))
+    glint(-0.17, 0.19, 0.11 if lit else 0.075)
+    glint(0.2, -0.2, 0.065 if lit else 0.04)
 
 
 for name in COLOURS:
