@@ -9,6 +9,7 @@ import * as cue from './cue.js';
 const ID = 'reaction';
 const ROUNDS = 5;
 const CEIL = 600;
+const FLOOR_MS = 100; // a tap this soon after the green was on its way before it: it counts as early
 
 export const scoreFor = (avgMs) => Math.max(0, Math.round(CEIL - avgMs));
 
@@ -16,7 +17,7 @@ export function mount(root, ctx) {
   const fr = frame({
     title: 'Quick Draw',
     timeLabel: 'Round',
-    rules: 'Wait for the green. Tap as soon as it shows. Tapping early restarts that round. Five rounds; a quick average scores higher. With the keyboard, Tab to the pad and press Enter.',
+    rules: 'Wait for the green. Tap as soon as it shows. Tapping early, or within a tenth of a second of the green, restarts that round. Five rounds; a quick average scores higher. With the keyboard, Tab to the pad and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
@@ -62,8 +63,9 @@ export function mount(root, ctx) {
 
   function onTap(e) {
     if (e && e.button) return;
-    if (phase === 'wait') {
+    if (phase === 'wait' || (phase === 'go' && performance.now() - goAt < FLOOR_MS)) {
       // Too early: restart this round.
+      phase = 'wait';
       timers.forEach(clearTimeout);
       timers = [];
       cue.lose();

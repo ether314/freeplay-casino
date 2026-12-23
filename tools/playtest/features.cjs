@@ -80,7 +80,7 @@ async function toastsFor(page, ms) {
 async function playQuickDraw(page) {
   for (let round = 0; round < 5; round++) {
     await page.waitForSelector('.qd-pad.go', { timeout: 8000 });
-    await page.waitForTimeout(40);
+    await page.waitForTimeout(150); // a tap under 100 ms counts as early
     await page.locator('.qd-pad').click({ force: true });
     await page.waitForTimeout(950);
   }
@@ -203,6 +203,20 @@ const scenarios = {
     await page.locator('.qd-pad').click({ force: true });
     await page.waitForTimeout(100);
     t.check('an early tap restarts the round', (await page.locator('.qd-pad.early').count()) === 1);
+    // A tap the instant the light turns green was on its way before it: the round starts again and is not timed.
+    await page.evaluate(() => {
+      const pad = document.querySelector('.qd-pad');
+      const seen = new MutationObserver(() => {
+        if (!pad.classList.contains('go')) return;
+        seen.disconnect();
+        pad.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        window.__anticipated = pad.className;
+      });
+      seen.observe(pad, { attributes: true, attributeFilter: ['class'] });
+    });
+    await page.waitForFunction(() => window.__anticipated, null, { polling: 100, timeout: 15000 });
+    const early = { pad: await page.evaluate(() => window.__anticipated), taps: (await state(page))?.stats.taps || 0 };
+    t.check('a tap the instant the light turns green counts as early, and is not timed', early.pad === 'qd-pad early' && early.taps === 0, JSON.stringify(early));
     await page.waitForTimeout(1000);
     await playQuickDraw(page);
     const text = await overlayText(page);
@@ -2579,6 +2593,7 @@ const scenarios = {
     await start(page);
     for (let round = 0; round < 5; round++) {
       await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 20000 });
+      await page.waitForTimeout(150);
       await page.locator('.qd-pad').click({ force: true });
       await page.waitForTimeout(250);
     }
@@ -2610,6 +2625,7 @@ const scenarios = {
     const label = () => page.locator('.qd-label').textContent();
     t.check('the first round is named on the pad', /^Round 1 of 5\. Wait for green/.test((await label()) || ''), await label());
     await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 15000 });
+    await page.waitForTimeout(150);
     await page.locator('.qd-pad').click({ force: true });
     await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(1200);
