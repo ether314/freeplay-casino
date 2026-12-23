@@ -26,6 +26,9 @@ const COLORS = [
   ['#ff8ad0', '#7a1f57'],
 ];
 const BEST_KEY = 'freeplay.gemstack.best';
+// the slabs are rendered stones (art lane, tools/assets/gem-bars.py), one over another in the order of COLORS; the drawn slab stays until the picture is in
+const SLABS = new Image();
+SLABS.src = 'assets/pieces/gem-slabs.webp';
 
 const readBest = () => {
   try {
@@ -60,6 +63,11 @@ function drawBlock(g, x, y, angle, c, alpha = 1) {
   g.shadowColor = 'rgba(0, 0, 0, 0.45)';
   g.shadowBlur = 10;
   g.shadowOffsetY = 5;
+  if (SLABS.complete && SLABS.naturalWidth) {
+    g.drawImage(SLABS, 0, COLORS.indexOf(c) * 90, 408, 90, -BLOCK_W / 2, -BLOCK_H / 2, BLOCK_W, BLOCK_H);
+    g.restore();
+    return;
+  }
   const grad = g.createLinearGradient(0, -BLOCK_H / 2, 0, BLOCK_H / 2);
   grad.addColorStop(0, c[0]);
   grad.addColorStop(1, c[1]);

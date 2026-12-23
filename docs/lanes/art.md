@@ -17682,4 +17682,5 @@ Next renders (open, from a sweep of all 269 screens at 390 px):
 RESULT 2026-12-23: Respin Wheel's face is `rsw-face.webp` inside `assets/wheel/rim.webp`.
 DONE 2026-12-23: Orbit Match's symbols are the rendered star, crown, emerald and ruby (css/orbitmatch.css).
 RESULT 2026-12-23: Mines' gem, bomb and burst re-rendered (tools/assets/mines-pieces.py: step-cut facets, cast iron, a volumetric fireball; the finisher feathers the shadow catcher's square edge); the cover rebuilt from a new capture. A volume needs thin soot (density about 10), or only the smoke's skin shows.
+RESULT 2026-12-23: Gem Stack's slabs and Gem Breaker's bricks and paddle are rendered (tools/assets/gem-bars.py); bg-gemstack re-rendered (real crescent, aurora curtains), its 720 and 1440 canvas pair written from the new master by hand (backdrop-ladders.py covers only the wide and phone tile copies). Mines, gem and brick pieces done; open: bg-breaker is still a flat striped sun.
 
