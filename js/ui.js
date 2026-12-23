@@ -103,7 +103,11 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
     document.addEventListener('keydown', onKey);
     window.addEventListener('hashchange', onHash);
     // preventScroll: focusing the button at the foot would scroll a tall dialog past its title
-    if (noDefault) box.tabIndex = -1;
+    if (noDefault) {
+      box.tabIndex = -1;
+      // with no button focused, a Space or Enter would go on to a game's own key handler behind the dialog: it stops here
+      box.addEventListener('keydown', (e) => { if (e.target === box && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); e.stopPropagation(); } });
+    }
     (noDefault ? box : box.querySelector('button'))?.focus({ preventScroll: true });
   });
 }
