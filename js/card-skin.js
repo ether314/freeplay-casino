@@ -36,7 +36,7 @@ let diceStarted = false;
 const COIN_SEL = '.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin';
 let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
 // the puzzle boards drawn in SVG, whose pieces get a rendered gloss (js/gloss-skin.js); their HTML tiles are in css/glossskin.css
-const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg';
+const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg, .gt-svg';
 let glossStarted = false;
 const WIN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels'; // the small slots whose winning cells are marked (js/win-cells.js)
 let winStarted = false;

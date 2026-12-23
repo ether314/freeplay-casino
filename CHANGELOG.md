@@ -1,3 +1,7 @@
+## Art lane: machined gears on Gear Train (2026-12-23)
+
+- Gear Train's three gears are now machined pieces with raised rims, in the same colors. Pays and odds are unchanged.
+
 ## Art lane: glossy dominoes, lottery grid, compass and more (2026-12-23)
 
 - The dominoes, number rows, chips, bars, lottery grid, compass points and orbit discs on fourteen more games (Domino Chain, Gap Fill, Zigzag, Balance Beam, Lucky Numbers, Compass Pick, Orbit Match and others) are now glossy. Pays and odds are unchanged.
