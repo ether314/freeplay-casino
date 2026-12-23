@@ -34,7 +34,12 @@ export function mount(root, ctx) {
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
-  fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
+  // the best with the longest run it holds, on a line of its own, as Lockpick names its guesses
+  const showBest = (n) => {
+    const run = longestRun(n);
+    fr.best.replaceChildren(bestLabel(n, PERFECT), ...(run ? [' ', h('small', { text: `(${run} ${run === 1 ? 'gem' : 'gems'})` })] : []));
+  };
+  showBest(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = `1 of ${ROUNDS}`;
   fr.score.textContent = `0 of ${PERFECT}`;
 
@@ -164,7 +169,7 @@ export function mount(root, ctx) {
     if (score === PERFECT) store.addLifetime('perfects', 1); // lifetime perfect games
     cue.finish(won);
     if (r.newBest && score > 0) cue.best();
-    fr.best.textContent = bestLabel(r.best, PERFECT);
+    showBest(r.best);
     status.textContent = won ? 'All eight rounds cleared.' : `Wrong gem in round ${round}.`;
     const heading = won ? (score === PERFECT ? 'Perfect echo' : 'All eight rounds') : r.newBest && score > 0 ? newBestHeading(r, score) : 'Game over';
     const run = longestRun(r.best);

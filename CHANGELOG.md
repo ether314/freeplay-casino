@@ -2,6 +2,12 @@
 
 - Urn Draw and its Boost show the urn the balls are drawn from: a rendered glass urn holding the game's three red, two blue and one gold.
 
+## Features lane: today at a glance (2026-12-23)
+
+- The Progress page's Today card lists what you can still claim.
+- Gem Echo's best says how many gems your longest run had.
+- The Arcade table's small notes no longer wrap on narrow phones.
+
 ## Art lane: gems on the Whack-a-Gem and Gem Catch tiles (2026-12-23)
 
 - The lobby pictures of Whack-a-Gem (it showed a mole) and Gem Catch (green pebbles) now show the faceted diamonds and gold gems the games drop.

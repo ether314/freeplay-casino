@@ -1023,9 +1023,9 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: {}, plays: 0, counts: {}, recent: {} } } });
     await open(page, t.base, '#/arcade');
     const perfect = async (id) => (await page.locator(`tr[data-id="${id}"] .arcade-perfect`).count()) ? (await page.locator(`tr[data-id="${id}"] .arcade-perfect`).textContent()).trim() : '';
-    t.check('High Striker shows its perfect score 150', (await perfect('strike')) === 'Perfect score 150', await perfect('strike'));
-    t.check('Gem Dig shows its perfect score 90', (await perfect('dig')) === 'Perfect score 90', await perfect('dig'));
-    t.check('Gem Echo shows its perfect score 204', (await perfect('echo')) === 'Perfect score 204', await perfect('echo'));
+    t.check('High Striker shows its perfect score 150', (await perfect('strike')) === 'Perfect: 150', await perfect('strike'));
+    t.check('Gem Dig shows its perfect score 90', (await perfect('dig')) === 'Perfect: 90', await perfect('dig'));
+    t.check('Gem Echo shows its perfect score 204', (await perfect('echo')) === 'Perfect: 204', await perfect('echo'));
     t.check('a game without a known top score shows none', (await perfect('whack')) === '', await perfect('whack'));
   },
 
@@ -1312,7 +1312,7 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { whack: 9 }, plays: 1, counts: { whack: 1 }, recent: {}, xp: 0 } } });
     await open(page, t.base, '#/arcade');
     const first = (id) => page.locator(`tr[data-id="${id}"] .arcade-first`);
-    t.check('an unplayed game says its first play pays 15 XP', ((await first('catch').textContent()) || '').trim() === 'First play: +15 XP', await first('catch').textContent().catch(() => 'missing'));
+    t.check('an unplayed game says its first play pays 15 XP', ((await first('catch').textContent()) || '').trim() === 'First: +15 XP', await first('catch').textContent().catch(() => 'missing'));
     t.check('a played game says nothing about a first play', (await first('whack').count()) === 0);
   },
 
@@ -1458,7 +1458,8 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { strike: 75 }, plays: 1, counts: { strike: 1 }, recent: {}, xp: 0 } } });
     await open(page, t.base, '#/arcade');
     const share = ((await page.locator('tr[data-id="strike"] .arcade-share').textContent()) || '').trim();
-    t.check('a best of 75 shows its share of the perfect 150', share === '75 of 150 (50%)', share);
+    t.check('a best of 75 shows its share of the perfect 150', share === '50% of 150', share);
+    t.check('a played row does not repeat the perfect score', (await page.locator('tr[data-id="strike"] .arcade-perfect').count()) === 0);
     t.check('a game with no best shows no share', (await page.locator('tr[data-id="catch"] .arcade-share').count()) === 0);
   },
 
@@ -2608,6 +2609,40 @@ const scenarios = {
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/lockmarks.png`, fullPage: true });
   },
 
+  async echobest(t) {
+    // The best names the longest run it holds: 30 points is four rounds cleared.
+    const page = await t.page({ seed: { arcade: { best: { echo: 30 }, plays: 1, counts: { echo: 1 } } } });
+    await open(page, t.base, '#/echo');
+    const best = (await page.locator('.mg-best').textContent()).trim();
+    t.check('the best names its run', best === '30 of 204 (4 gems)', best);
+    const none = await t.page();
+    await open(none, t.base, '#/echo');
+    t.check('no run is named with no best', (await none.locator('.mg-best').textContent()).trim() === '0 of 204');
+  },
+
+  async todayleft(t) {
+    // The Today card names what is still open, and the list shrinks with each claim.
+    const page = await t.page();
+    await open(page, t.base, '#/progress');
+    const left = () => page.locator('.pg-today-left').textContent();
+    t.check('everything is named at first', (await left()) === 'Still open: the chest, the bonus, the table challenge, the arcade pick.', await left());
+    await page.locator('button[data-k="chest"]').click();
+    await page.locator('button[data-k="bonus"]').click();
+    t.check('what is claimed drops off', (await left()) === 'Still open: the table challenge, the arcade pick.', await left());
+    const done = await t.page({ seed: { chestDay: today(), dailyBonusDay: today(), challengeDay: today(), pickDay: today() } });
+    await open(done, t.base, '#/progress');
+    t.check('with all claimed it says so', /^All done for today\./.test(await done.locator('.pg-today-left').textContent()), await done.locator('.pg-today-left').textContent());
+  },
+
+  async tablenotes(t) {
+    // At 320 px each note in the Arcade table's stacked rows stays on one line.
+    const page = await t.page({ seed: { arcade: { best: { echo: 204, strike: 150 }, plays: 2, counts: { echo: 1, strike: 1 } } } });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, t.base, '#/arcade');
+    const tall = await page.locator('.arcade-first, .arcade-perfect, .arcade-share').evaluateAll((els) => els.filter((e) => e.offsetParent && e.getClientRects().length && e.getBoundingClientRect().height > 1.7 * parseFloat(getComputedStyle(e).fontSize) * 1.2).map((e) => e.textContent));
+    t.check('every note is one line', (await page.locator('.arcade-first').count()) > 0 && tall.length === 0, JSON.stringify(tall));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
@@ -2725,7 +2760,7 @@ const scenarios = {
       t.check('best saved, XP and no token change', st.arcade.best.echo === 204 && st.xp > 0 && st.balance === 10000, JSON.stringify({ best: st.arcade.best.echo, xp: st.xp, balance: st.balance }));
       await page.reload({ waitUntil: 'load' });
       await page.waitForTimeout(400);
-      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '204 of 204');
+      t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === '204 of 204 (8 gems)');
     }
 
     // 2. A wrong tap ends the game at once, and the points so far are kept.
