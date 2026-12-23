@@ -93,6 +93,8 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 ## Decisions
 
+- 2026-12-23: a record that starts being kept today is worded "on record" rather than dated or backfilled. Rejected:
+  guessing old values from averages.
 - 2026-12-23: a result card keeps focus on the card, not on "Play again" after a moment (the queued item is dropped): the
   frame holds it there on purpose, so a key still being tapped in a game cannot start the next round.
 - 2026-12-23: the chest button does not show what the last chest paid (dropped): that amount is not saved, and the toast
@@ -255,6 +257,13 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Five fixes from a fresh review of the day's work (2026-12-23).** The "New today" mark shared its class with the Today
+  card, which wore it on every visit (now `pg-new-today`). Records kept only from today (`chestBest`, `quickest`,
+  `digFull`, `bonuses`) say "on record", and the chest and tap lines are left out where an older one must beat them.
+  "Show again" no longer reads as a new round to `js/fx.js` (cross-lane line). A progress reset no longer counts the
+  day's bonus twice (`bonusCounted`). The strip reads "Weekly 1 of 3". Checks: newtoday, biggestchest, bonuscount,
+  stripgoals, echoagain.
 
 - **A and D in Gem Catch (2026-12-23).** The basket also steers with A and D. Check: `features.cjs` catchad.
 

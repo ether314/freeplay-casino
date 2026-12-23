@@ -143,8 +143,11 @@ export function mount(root, ctx) {
 
   // No label until a round starts: the start screen's text sits over the pad, so a label there would show through it.
   setPad('idle', '');
-  const quickest = store.getState().stats.quickest;
-  fr.show('Quick Draw', 'Five rounds. Wait for the green, then tap as fast as you can.' + (quickest ? ` Your quickest tap: ${quickest} ms.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
+  // the quickest tap is kept from 2026-12-23: left out where the best score's average (600 minus it) was quicker than it
+  const { stats, arcade } = store.getState();
+  const best = arcade.best[ID] || 0;
+  const quickest = stats.quickest && (!best || stats.quickest <= 601 - best) ? stats.quickest : 0;
+  fr.show('Quick Draw', 'Five rounds. Wait for the green, then tap as fast as you can.' + (quickest ? ` Quickest tap on record: ${quickest} ms.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

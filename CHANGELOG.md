@@ -1,3 +1,10 @@
+## Features lane: fixes to today's additions (2026-12-23)
+
+- The Progress page's Today card no longer wears a "New today" mark.
+- Records that are only now being kept say "on record".
+- "Show again" in Gem Echo no longer plays the round-start sound.
+- A progress reset no longer counts the day's bonus twice.
+
 ## Features lane: A and D in Gem Catch (2026-12-23)
 
 - The basket also moves with the A and D keys.
