@@ -3,6 +3,7 @@
 //   2. Crash: an auto cash out at 2x wins when the crash point is exactly 2.00x.
 //   3. Three Card Poker: when the Play bet is refused (a break started in another tab), Play leaves the hand open instead of folding it.
 //   4. Roulette: a spin that ends while a dialog is open leaves the focus in the dialog.
+//   5. Any dialog: a focus() call on a button behind it is sent back, and of two stacked dialogs the top one holds.
 // Usage: node tools/playtest/money-edges.cjs   (run from the repo root; needs Playwright with Chromium; under a minute; exits 1 on a failure)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -81,6 +82,27 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(300);
       const inside = await page.evaluate(() => !!document.activeElement.closest('.modal-backdrop'));
       check(inside && !errors.length, 'roulette: the focus stays in the dialog when the spin ends');
+      await context.close();
+    }
+    { // 5. the dialog holds the focus whatever the screen behind it does
+      const { context, page, errors } = await open('dice');
+      const held = await page.evaluate(async () => {
+        const u = await import('./js/ui.js');
+        const behind = [...document.querySelectorAll('main .game button')].find((b) => b.textContent === 'Roll');
+        u.modal({ title: 'First', body: u.h('p', { text: 'one' }), actions: [{ label: 'OK', value: 1 }] });
+        behind.focus();
+        const one = !!document.activeElement.closest('.modal-backdrop');
+        u.modal({ title: 'Second', body: u.h('p', { text: 'two' }), actions: [{ label: 'Fine', value: 1 }] });
+        behind.focus();
+        const two = document.activeElement.textContent;
+        [...document.querySelectorAll('.modal button')].pop().click();
+        behind.focus();
+        const after = !!document.activeElement.closest('.modal-backdrop');
+        document.querySelector('.modal button').click();
+        behind.focus();
+        return { one, two, after, closed: document.activeElement === behind };
+      });
+      check(held.one && held.two === 'Fine' && held.after && held.closed && !errors.length, `dialogs keep the focus, the top one first, and let go when closed ${JSON.stringify(held)}`);
       await context.close();
     }
   } catch (e) {

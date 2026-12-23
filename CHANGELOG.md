@@ -1,3 +1,7 @@
+## Games lane: dialogs keep the keyboard (2026-12-23)
+
+- While a dialog is open (the reality check included), a game finishing behind it can no longer move the keyboard back to its own buttons.
+
 ## Art lane: real stones in Gem Stack and Gem Breaker, and a new night sky (2026-12-23)
 
 - The slabs and bricks are rendered cut stones in gold bezels, six colors, in place of plain gradient bars; Gem Breaker's paddle is a gold rod.
