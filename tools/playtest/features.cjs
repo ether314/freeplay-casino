@@ -2738,6 +2738,19 @@ const scenarios = {
     t.check('the result names the top slab\'s width, or none for an empty tower', score ? width >= 1 && width <= 100 : Number.isNaN(width), words);
   },
 
+  async strikeframe(t) {
+    // A first frame stamped before the swing was set up must not step the marker back over the middle and tick twice.
+    const page = await t.page();
+    await page.addInitScript(() => { const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (fn) => raf((now) => fn(window.__late ? now - 40 : now)); });
+    await open(page, t.base, '#/strike');
+    // the start is pinned just past the middle, on the way up
+    await page.evaluate(() => { window.__sfxLog = []; window.__late = true; Math.random = () => 0.005; });
+    await start(page);
+    await page.waitForTimeout(200);
+    const ticks = await page.evaluate(() => window.__sfxLog.filter((e) => e.name === 'tick').length);
+    t.check('no tick before the marker comes back to the middle', ticks === 0, String(ticks));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

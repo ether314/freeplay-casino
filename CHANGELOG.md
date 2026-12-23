@@ -1,3 +1,7 @@
+## Features lane: High Striker's ticks (2026-12-23)
+
+- High Striker no longer sometimes ticks twice extra as a swing starts.
+
 ## Features lane: what happens when you look away (2026-12-23)
 
 - The timed mini-games' rules say that switching away pauses the round.

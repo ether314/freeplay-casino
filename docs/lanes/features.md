@@ -263,6 +263,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **High Striker's two stray ticks (2026-12-23).** A first animation frame stamped earlier than the swing's start stepped
+  the marker back over the middle and forward again. `tick()` reads the clock itself now. Check: `features.cjs`
+  strikeframe (2 ticks without the fix, 0 with it).
+
 - **What switching away does; the tower's top slab (2026-12-23).** The five timed games' rules say the round waits (Quick
   Draw: starts over); Stack Tower's result names the top slab's width against the base. High Striker already paused (that
   queued item was wrong). `landscape` failed once the merged layout put the test's resting pointer on a Start button's
