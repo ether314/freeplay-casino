@@ -3444,9 +3444,14 @@ const scenarios = {
     await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
     await page.waitForTimeout(START_GUARD);
     await page.waitForTimeout(100);
-    await watchEarly(page);
+    // Before the green it shows as early, after it as a timed hit; a loaded machine can land either side.
+    await page.evaluate(() => {
+      window.__tapped = 0;
+      const pad = document.querySelector('.qd-pad');
+      new MutationObserver(() => { if (pad.matches('.early, .hit')) window.__tapped += 1; }).observe(pad, { attributes: true, attributeFilter: ['class'] });
+    });
     await page.locator('.qd-pad').tap({ force: true });
-    t.check('reaction: a tap registers', await sawEarly(page));
+    t.check('reaction: a tap registers', await page.waitForFunction(() => window.__tapped > 0, null, { timeout: 4000 }).then(() => true, () => false));
 
     await open(page, t.base, '#/catch');
     await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
