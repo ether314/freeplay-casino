@@ -2,6 +2,12 @@
 
 - Tightrope's walker is a gold ball on a hemp rope.
 
+## Features lane: small helps in three mini-games (2026-12-23)
+
+- Lockpick rings a digit in green once a guess shows it is right.
+- Stack Tower writes the height beside every tenth slab.
+- Catching a crown in Gem Catch turns the basket gold for a moment.
+
 ## Art lane: real cars in Parking Lot (2026-12-23)
 
 - Parking Lot parks rendered cars, seen from above in their own colors, on a dark asphalt street.

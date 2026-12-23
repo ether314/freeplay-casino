@@ -82,6 +82,12 @@ export function mount(root, ctx) {
     field.append(el);
     setTimeout(() => el.remove(), 650);
   }
+  let goldTimer = 0;
+  function flashGold() {
+    basket.classList.add('gold');
+    clearTimeout(goldTimer);
+    goldTimer = setTimeout(() => basket.classList.remove('gold'), 450);
+  }
   let hurtTimer = 0;
   function hurt(x, y) {
     note('-1 life', x, y, 'bad');
@@ -108,6 +114,7 @@ export function mount(root, ctx) {
       it.y += it.speed * dt;
       it.el.style.transform = `translate(${it.x}px, ${it.y}px)`;
       const caught = it.y + 26 >= BASKET_Y && it.y <= BASKET_Y + 26 && it.x + 28 > basketX && it.x < basketX + BASKET_W;
+      if (caught && it.kind === 'crown' && !store.getState().settings.reducedEffects) flashGold();
       if (caught) {
         if (it.kind === 'bomb') {
           lives -= 1; // the buzz is the feel layer's (js/fx.js watches the lives drop)

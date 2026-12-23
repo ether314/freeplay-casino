@@ -37,8 +37,15 @@ export function mount(root, ctx) {
   const digits = Array.from({ length: DIGITS }, (_, i) => {
     const sel = h('select', { class: 'lp-digit', 'aria-label': `Digit ${i + 1}` }, Array.from({ length: 10 }, (_, d) => h('option', { value: String(d), text: String(d) })));
     sel.value = '5';
+    sel.addEventListener('change', () => mark(sel, i));
     return sel;
   });
+  // A digit a guess found right keeps its mark while it shows that value; changing it takes the mark off.
+  function mark(sel, i) {
+    const right = sel.dataset.right === sel.value;
+    sel.classList.toggle('right', right);
+    sel.setAttribute('aria-label', `Digit ${i + 1}${right ? ', right' : ''}`);
+  }
   const tryBtn = h('button', { class: 'btn btn-primary lp-try', text: 'Try this code', onclick: guess });
   const status = h('p', { class: 'lp-status', 'aria-live': 'polite', text: '' });
   const history = h('ol', { class: 'lp-history', 'aria-label': 'Your guesses' });
@@ -64,6 +71,10 @@ export function mount(root, ctx) {
     const text = hints.map((hint, i) => `${['first', 'second', 'third'][i]} ${hint}`).join(', ');
     history.append(h('li', { text: `${g.join(' ')}: ${text}` }));
     history.scrollTop = history.scrollHeight; // the newest hint is the one to read
+    hints.forEach((hint, i) => {
+      if (hint === 'right') digits[i].dataset.right = digits[i].value;
+      mark(digits[i], i);
+    });
     fr.time.textContent = guessesLeft();
     if (hints.every((x) => x === 'right')) return end(true);
     cue.tap();
@@ -99,6 +110,10 @@ export function mount(root, ctx) {
     live = true;
     tryBtn.disabled = false;
     history.replaceChildren();
+    digits.forEach((sel, i) => {
+      delete sel.dataset.right;
+      mark(sel, i);
+    });
     digits.forEach((d) => (d.value = '5'));
     fr.hide();
     fr.score.textContent = '0 of 100';

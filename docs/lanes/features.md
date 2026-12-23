@@ -77,10 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Lockpick keeps a digit that was right:** after a guess it is marked and left in place. Check: after a guess the
-      right digit keeps its value and has the mark.
-- [ ] **Stack Tower marks every tenth slab** with its height, so a tall tower reads. Check: a ten-slab tower shows one.
-- [ ] **Gem Catch: a caught crown flashes the basket gold.** Check: a caught crown adds the class; not in calm mode.
+- [ ] **Quick Draw's start card names your quickest single tap.** Check: a seeded stat shows the time.
+- [ ] **The chest's toast names how many chests this week.** Check: the second in a week says so.
+- [ ] **A "New today" mark beside a best set today** on the Progress table. Check: a seeded `bestOn` shows it.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -93,14 +92,13 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 - Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
   are on screen at 320 px.
-- The chest on the lobby strip shows this week's chest count after opening. Check: the toast names it.
 - Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
   `audio.js` (needs a hook from the feel lane).
 - The lobby's strip says how many weekly challenges are done of three. Check: a seeded week reads "1 of 3".
-- Sound of a new best on the Progress page's table: a small "New" mark for a best set today. Check: seeded `bestOn`.
-
-- Quick Draw: the start card shows your quickest single tap ever. Check: a seeded stat shows the time.
 - Gem Pairs: the found pairs gather as a row of symbols under the grid. Check: two matches show two symbols.
+
+- The lobby card names the achievement closest to done, not the next in list order. Check: seeded progress picks it.
+- Gem Echo: a replay button on the result card shows the sequence that was missed. Check: the pads light in order.
 
 ## Decisions
 
@@ -254,6 +252,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Right digits, height marks, crown flash (2026-12-23).** Lockpick rings a digit found right; Stack Tower writes the
+  height beside every tenth slab; a caught crown turns Gem Catch's basket gold (not with "Fewer flashes and shakes").
+  Checks: `features.cjs` lockright, stackmarks, crownflash.
 
 - **Trophy shelf (2026-12-23).** The three unlocks that paid the most XP stand on a ledge in Trophies; the table challenge
   says which rounds count; Gem Dig's card names the digs to spare. Checks: `features.cjs` trophyshelf, digspare.
