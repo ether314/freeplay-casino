@@ -17,6 +17,7 @@ const SEED = 17;
 // the games whose board is not a dark panel marked data-isle: the arcade games (press Start, photograph the arena a moment later) and Scratch Card's grid
 const BOARD_OF = { scratch: '.sc-grid', echo: '.mg-board', strike: '.mg-board', lockpick: '.mg-stage', dig: '.mg-board' };
 const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
+const SLOW = { symmetrygrid: 7500 }; // its grid turns through six moves before it rests
 const PICK_FIRST = { newhigh: '.nh-pick' }; // the roll button stays off until a pick is made: without one the photo shows unrolled dice
 const out = process.argv[2];
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : IDS.concat(EXTRA);
@@ -50,7 +51,7 @@ server.listen(0, '127.0.0.1', async () => {
     } else {
       if (PICK_FIRST[id]) await page.locator(PICK_FIRST[id]).first().click({ timeout: 4000 }).catch(() => console.log(id, 'no pick button'));
       await page.locator(PICK_FIRST[id] ? '.game button.btn-primary.big' : '.game button.btn-primary').first().click({ timeout: 4000 }).catch(() => console.log(id, 'no primary button'));
-      await page.waitForTimeout(4600);
+      await page.waitForTimeout(SLOW[id] || 4600);
     }
     // the picture is the board alone: no win screen, no coins in the air, no page decoration behind the rounded corners
     await page.addStyleTag({ content: 'html, body, #app, .game, main { background: transparent !important; } body::before, body::after, #app::before, #app::after { display: none !important; }' });

@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 A = os.path.join(ROOT, 'tools', 'assets')
 FLOOR_DB, MOST_CHANGED, MOVING_MOST = 35.5, 0.003, 0.12
-MOVING = {'plinko', 'crash', 'mines', 'keno', 'pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'}
+MOVING = {'plinko', 'crash', 'mines', 'keno', 'pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust', 'roulette', 'strike'}
 
 
 def opt(name):
@@ -45,13 +45,16 @@ def main():
     os.makedirs(out, exist_ok=True)
     if '--compare-only' not in sys.argv:
         py = [sys.executable, '-I']
+        # the puzzle photos first: the steps after it make a few of the same ids another way, and must have the last word on them
+        run('node', os.path.join(A, 'puzzle-covers.cjs'), os.path.join(work, 'puzzle'))
+        run(*py, os.path.join(A, 'puzzle-covers.py'), '--src', os.path.join(work, 'puzzle'), '--out', out)
+        for p in glob.glob(os.path.join(out, 'cover-*.webp')):  # it also composes ids whose lobby card is a dice picture elsewhere
+            if not os.path.exists(os.path.join(ROOT, 'assets', 'tables', os.path.basename(p))):
+                os.remove(p)
         run('node', os.path.join(A, 'table-covers.cjs'), os.path.join(work, 'table'))
         run(*py, os.path.join(A, 'table-covers.py'), os.path.join(work, 'table'), '--out', out)
         run('node', os.path.join(A, 'card-covers.cjs'), os.path.join(work, 'card'))
         run(*py, os.path.join(A, 'card-covers.py'), os.path.join(work, 'card'), '--out', out)
-        # before card-hands, which draws a few of the same ids by hand and must have the last word on them
-        run('node', os.path.join(A, 'puzzle-covers.cjs'), os.path.join(work, 'puzzle'))
-        run(*py, os.path.join(A, 'puzzle-covers.py'), '--src', os.path.join(work, 'puzzle'), '--out', out)
         run('node', os.path.join(A, 'card-faces.cjs'), os.path.join(work, 'faces'))
         run(*py, os.path.join(A, 'card-hands.py'), '--src', os.path.join(work, 'faces'), '--out', out)
         run('node', os.path.join(A, 'blackjack-cover.cjs'), os.path.join(work, 'blackjack.png'))
