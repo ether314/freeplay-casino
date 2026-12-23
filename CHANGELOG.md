@@ -1,3 +1,14 @@
+## Features lane: records worth seeing (2026-12-23)
+
+- Stack Tower's start card names your tallest tower.
+- A Gem Pairs game with no miss is headed "Perfect pairs".
+- The Progress page names the biggest daily chest you have opened.
+
+## Features lane: your stars, and when (2026-12-23)
+
+- The Arcade page counts your stars out of 27, and each card says when its best was set.
+- High Striker says how close your best swing came.
+
 ## Art lane: a rocket in Crash (2026-12-23)
 
 - A modeled rocket rides Crash's climb, flame and all, and goes up in a fireball when it crashes.

@@ -29,6 +29,7 @@ server.listen(0, '127.0.0.1', async () => {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     fs.mkdirSync(outDir, { recursive: true });
     const done = () => page.waitForFunction(() => document.querySelector('.ftn-stage.done') && !document.querySelector('.ftn-go').disabled, null, { timeout: 15000 });
+    // also used by the leaving check below
     const pick = async (kind, number) => { await page.locator(`.ftn-kind[data-kind="${kind}"]`).click(); await page.locator(`.ftn-num[data-number="${number}"]`).click(); };
     for (const v of [{ route: 'fantan', pays: math.PAYS }, { route: 'fantanboost', pays: math.BOOST_PAYS }]) {
       await page.goto(base + 'reset-wallet', { waitUntil: 'load' });
@@ -76,6 +77,7 @@ server.listen(0, '127.0.0.1', async () => {
     for (let i = 0; i < 3; i++) {
       await page.goto(base + '#/fantan', { waitUntil: 'load' });
       await page.waitForSelector('.ftn-kind');
+      await pick('fan', 1); // the same address does not remount, so say which bet this is
       const before = await wallet(page);
       await page.getByRole('button', { name: 'Deal', exact: true }).click();
       await page.waitForTimeout(150);

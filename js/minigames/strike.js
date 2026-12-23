@@ -107,7 +107,9 @@ export function mount(root, ctx) {
     if (r.newBest && total > 0) cue.best();
     fr.best.textContent = bestLabel(r.best, PERFECT);
     status.textContent = 'All five swings done.';
-    fr.show(r.newBest && total > 0 ? newBestHeading(r, total) : 'Five swings done', `You scored ${total} points and earned ${xp} XP.`, [
+    const off = closest === null ? null : Math.round(closest);
+    const near = off === null ? '' : off === 0 ? ' Closest swing: dead middle.' : ` Closest swing: ${off} from the middle.`;
+    fr.show(r.newBest && total > 0 ? newBestHeading(r, total) : 'Five swings done', `You scored ${total} points and earned ${xp} XP.${near}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);
