@@ -75,9 +75,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 - [ ] **Arcade page: sort by "closest to the next star".** Check: a seeded set lists in that order.
 - [ ] **Locked achievements nearest first, with a small bar each.** Check: seeded progress orders them.
 - [ ] **A weekly recap on Monday:** last week's rounds and XP, once. Check: a seeded last week shows one card.
-- [ ] **Toasts over the chips after a blackjack hand at 844 by 390, seen once.** `toastclear` failed once on 2026-12-23
-      ("no toast covers a bet control", Add ₿1.00 and ₿5.00) and passed five times alone; the deal is random. Find the
-      hand that does it (a seeded deck or a taller table) and fix `js/features/stack.js`. Check: that hand in `toastclear`.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.

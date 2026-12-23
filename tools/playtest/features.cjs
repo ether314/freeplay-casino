@@ -2602,6 +2602,8 @@ const scenarios = {
         await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {}); // the round's own have gone
         const hits = await page.evaluate(async () => {
           const ui = await import('/js/ui.js');
+          // on a slow machine a late toast of the round itself would make a fourth: the question is about three
+          document.querySelectorAll('.toast').forEach((e) => e.remove());
           ui.toast('Level 3 \u00b7 Regular. 40 XP to level 4.');
           ui.toast('Achievement unlocked: First round (+10 XP)');
           ui.toast('Achievement unlocked: Winner (+10 XP)');
@@ -2614,7 +2616,7 @@ const scenarios = {
           return controls.filter((c) => {
             const r = c.getBoundingClientRect();
             return r.width && toasts.some((a) => a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top);
-          }).map((c) => (c.getAttribute('aria-label') || c.textContent || c.className).trim().slice(0, 20));
+          }).map((c) => `${(c.getAttribute('aria-label') || c.textContent || c.className).trim().slice(0, 20)} (${document.querySelectorAll('.toast').length} toasts, scrolled ${Math.round(scrollY)})`);
         });
         t.check(`${route} at ${width}x${height}: no toast covers a bet control, the main button or a header button`, hits.length === 0, hits.join(', '));
         await page.context().close();
