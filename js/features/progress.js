@@ -360,11 +360,16 @@ export function rewardStrip() {
     sfx('coin'); // the same sound as a claim on the Progress page
     toast(r.said(xp));
     if (!reducedMotion() && !store.getState().settings.reducedEffects) {
-      const pop = h('span', { class: 'pg-pop', 'aria-hidden': 'true', text: `+${xp} XP` });
-      pop.style.left = chipAt.left - stripAt.left + chipAt.width / 2 + 'px';
-      pop.style.top = chipAt.top - stripAt.top + 'px';
-      el.append(pop);
-      setTimeout(() => pop.remove(), 1000);
+      // a chest opens where its button was, and the XP rises out of it
+      const opens = r.cls === 'pg-strip-chest';
+      const place = (node, top) => {
+        node.style.left = chipAt.left - stripAt.left + chipAt.width / 2 + 'px';
+        node.style.top = top - stripAt.top + 'px';
+        el.append(node);
+        setTimeout(() => node.remove(), opens ? 1400 : 1000);
+      };
+      if (opens) place(h('span', { class: 'pg-chest-fx', 'aria-hidden': 'true' }, h('i', { class: 'glow' }), h('i', { class: 'base' }), h('i', { class: 'lid' })), chipAt.top + 12);
+      place(h('span', { class: 'pg-pop' + (opens ? ' late' : ''), 'aria-hidden': 'true', text: `+${xp} XP` }), chipAt.top - (opens ? 36 : 0));
     }
     // the button is gone: keep the keyboard in the strip, on the next reward or the Progress link
     if (hadFocus) (rewards.find((x) => !x.el.hidden)?.el || progressLink).focus({ preventScroll: true });

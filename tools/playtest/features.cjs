@@ -2099,7 +2099,7 @@ const scenarios = {
   async rewardstrip(t) {
     // The one-row strip under the hero: level and XP bar, and the links to Progress and Arcade, on the first screens at every
     // size (the card itself sits far below the games on short desktop windows).
-    for (const [width, height, tallest] of [[390, 844, 125], [1280, 800, 70], [1366, 768, 70], [844, 390, 70]]) {
+    for (const [width, height, tallest] of [[390, 844, 125], [1280, 800, 70], [1366, 768, 70], [844, 390, 54]]) {
       const page = await t.page({ seed: { xp: 1600, lastGame: 'whack' } }); // level 9, the longest title
       await page.setViewportSize({ width, height });
       await open(page, t.base, '#/');
@@ -2166,6 +2166,7 @@ const scenarios = {
       await watchRewards(page);
       await chip.tap();
       await page.waitForTimeout(100);
+      if (cls === 'chest') t.check('the chest opens where its button was', (await page.locator('.pg-strip .pg-chest-fx .lid').count()) === 1);
       const seen = await rewardsSeen(page);
       const pop = (seen.pops[0] || '').trim();
       const paid = Number((pop.match(/^\+(\d+) XP$/) || [])[1]);
@@ -2176,7 +2177,7 @@ const scenarios = {
     }
     t.check('the card under it says the chest is opened', ((await page.locator('.pg-chest-card').textContent()) || '').startsWith('Chest opened today'), await page.locator('.pg-chest-card').textContent());
     await page.waitForTimeout(1200);
-    t.check('the pop is gone after a second', (await page.locator('.pg-pop').count()) === 0);
+    t.check('the pop and the chest are gone soon after', (await page.locator('.pg-pop, .pg-chest-fx').count()) === 0);
     t.check('only the weekly link is left', JSON.stringify(await shown()) === JSON.stringify(['Weekly 3 ready']), JSON.stringify(await shown()));
 
     // by keyboard: the focus stays in the strip, on the next reward, then on the Progress link
@@ -2207,7 +2208,7 @@ const scenarios = {
       await page.locator('.pg-strip-chest').click();
       await page.waitForTimeout(150);
       const got = await rewardsSeen(page);
-      t.check(`with ${why} the chest is claimed with no pop`, got.pops.length === 0 && got.sound && got.toasts.some((x) => /chest held \d+ XP/.test(x)) && (await state(page)).chestDay === today(), JSON.stringify(got));
+      t.check(`with ${why} the chest is claimed with no pop and no opening chest`, got.pops.length === 0 && (await page.locator('.pg-chest-fx').count()) === 0 && got.sound && got.toasts.some((x) => /chest held \d+ XP/.test(x)) && (await state(page)).chestDay === today(), JSON.stringify(got));
     }
   },
 

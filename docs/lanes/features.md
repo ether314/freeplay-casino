@@ -72,13 +72,6 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Lobby strip leaves room for the games.** The strip pushed the first shelf card down (347 to 427 px at 844 by 390,
-      966 to 1098 px at 390 by 844) and its claim chips start below the first phone screen. Make it shorter on short
-      screens, or mount it after the "Jump to the games" button. Check: `features.cjs` rewardstrip, first shelf card inside
-      844 by 390.
-- [ ] **A chest that opens.** A claim on the lobby raises "+N XP" and a toast, but nothing opens. A short lid-open and
-      shake on the chest chip (none with reduced motion or "Fewer flashes and shakes"). Check: `features.cjs` stripclaims
-      sees the class for the moment, stripcalm does not.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -104,6 +97,9 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 ## Decisions
 
+- The lobby strip stays right under the hero on a phone held sideways (2026-12-23). At 390 px of height the first game card
+  starts at 347 px without the strip, so no strip height brings it onto the first screen; the strip was only thinned there
+  (54 px). Rejected: moving it below the shelves, which would hide the claims.
 - Lobby rewards (2026-12-23): a one-row strip under the hero at every size (level and XP bar, claim chips for what is ready,
   links to Progress and Arcade); the full card is compacted and stays where the ui lane put it. Rejected: moving the whole
   card back above the games (at 1280 by 800 it pushes the first tile below the fold, ui item 851), and keeping claims only on
@@ -240,6 +236,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **The daily chest opens (2026-12-23).** A claim on the lobby strip shakes a chest, lifts its lid and raises the XP out of
+  it; none of it with reduced motion or "Fewer flashes and shakes" (`features.cjs`: stripclaims, stripcalm).
 
 - **Save safety and rules, 2026-12-23.** A second or older tab takes the newer save before it writes, so it cannot undo a
   break or a Turbo and Auto off switch; a push or part return is not a win (`stats.wins`); days on the floor count the

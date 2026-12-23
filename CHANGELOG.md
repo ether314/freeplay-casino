@@ -1,3 +1,7 @@
+## Features lane: the daily chest opens (2026-12-23)
+
+- Claiming the chest under the lobby banner now opens it: a shake, the lid lifts and the XP rises out. Skipped with reduced motion or "Fewer flashes and shakes".
+
 ## Features lane: your save is safe across tabs, and the rules count what they say (2026-12-23)
 
 - Playing in two tabs, or going back to an old one, no longer overwrites your progress, balance, break or Turbo and Auto setting.
