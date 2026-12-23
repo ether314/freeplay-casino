@@ -9,7 +9,7 @@
 # temporary folder (table-covers, card-covers, puzzle-covers, card-hands, blackjack-cover) and compares it with the committed one. A picture is STALE when it
 # reads under 35.5 dB against the fresh one, or when more than 0.3% of its pixels differ by over 40 levels in a channel. Exit 1 on any.
 # The boards in MOVING are photographed mid-animation, so two photos of the same art differ (up to 22 dB and 6%, measured 2026-12-22): they are
-# listed as "moved" for a look by eye, and fail only past 12% of pixels (a redesign: the old roulette wheel read 25%). A small change to a
+# listed as "moved" for a look by eye (the idle roulette rotor, High Striker's needle and Blackjack's last dealt card among them), and fail only past 12% of pixels (a redesign: the old roulette wheel read 25%). A small change to a
 # moving board's art can therefore slip through.
 # --plant ID paints a patch over ID's fresh picture first, to see that the comparison notices; --keep DIR leaves the fresh pictures there, and
 # --compare-only compares what is already in it without taking the pictures again. About eight minutes. Needs Playwright, Pillow, numpy and cwebp.
@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 A = os.path.join(ROOT, 'tools', 'assets')
 FLOOR_DB, MOST_CHANGED, MOVING_MOST = 35.5, 0.003, 0.12
-MOVING = {'plinko', 'crash', 'mines', 'keno', 'pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust', 'roulette', 'strike'}
+MOVING = {'plinko', 'crash', 'mines', 'keno', 'pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust', 'roulette', 'strike', 'blackjack'}
 
 
 def opt(name):
