@@ -14,6 +14,11 @@ started, including Boule and anything half built (drop it; do not register it). 
 Maintenance pass 1 (2026-12-23): simulate-all 237 (235 pass, 1 sampled, 1 no exact figure); leave-check both modes 267 routes, 0 lost (16 NOWIN, 19 NOBET,
 3 OWN); new-games.sh 109, two test bugs fixed (Fan-Tan, Respin Wheel); audit clean; fold-check at 390 by 844 had 16 screens, now 0.
 
+Payout comparison (2026-12-23): 241 base games played with the same seeds on the code before the leave fix (3a6c46e98~1) and on main. Keno was the one
+payout it broke (counted the hits before the draw; paid nothing for about nine hours; fixed, with `tools/playtest/keno.cjs` now checking the money). Crash
+differs by click timing only and was not changed. Lesson: a payout must come from the drawn result, never from a set or counter the animation fills;
+and "both sides paid the same" (leave-check) says nothing about whether the amount is right.
+
 Queue (maintenance, in order):
 1. Return proofs: `node tools/simulate-all.mjs`; fix any FAIL or ERROR. Check: exits with 0 failures.
 2. Money safety: `node tools/playtest/leave-check.cjs`, then `--close`; fix any route that loses a stake. Check: both clean.
