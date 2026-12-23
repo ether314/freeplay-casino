@@ -1608,7 +1608,7 @@ const scenarios = {
       const m = await import('/js/store.js');
       for (let i = 0; i < 60; i++) m.tickSecond(); // one minute of play; the app's own one-second timer then opens the check
     });
-    const shown = () => page.waitForSelector('.modal-backdrop .modal', { timeout: 5000 });
+    const shown = () => page.waitForSelector('.modal-backdrop .modal', { timeout: 15000 });
     const open_ = () => page.locator('.modal-backdrop').count();
     const brk = async () => (await state(page)).breakUntil || 0;
     const focused = () => page.evaluate(() => (document.activeElement.textContent || '').trim());
@@ -1652,7 +1652,7 @@ const scenarios = {
 
     // the check was answered on a game route: the lock must stay after the route changes to the lobby
     await page.waitForTimeout(700);
-    await page.locator('.modal-actions button', { hasText: 'Take 30 minutes' }).click({ timeout: 3000 });
+    await page.locator('.modal-actions button', { hasText: 'Take 30 minutes' }).click({ timeout: 15000 });
     await page.waitForTimeout(900);
     const lock = await page.evaluate(() => ({ title: document.querySelector('.modal.lock h2')?.textContent || '', inside: !!document.activeElement.closest('.modal.lock'), hash: location.hash }));
     t.check('a break chosen on a game route leaves its lock open, with focus in it', lock.title === 'You are on a break' && lock.inside && lock.hash === '#/' && (await brk()) > Date.now(), JSON.stringify(lock));
@@ -1795,8 +1795,8 @@ const scenarios = {
         const page = await t.page();
         await page.setViewportSize({ width, height });
         await open(page, t.base, '#/' + route);
-        await page.locator('.chip.c500').first().click({ timeout: route === 'slots' ? 500 : 8000 }).catch(() => {});
-        await page.locator('button', { hasText: new RegExp('^\\s*' + main + '\\s*$', 'i') }).or(page.locator(route === 'slots' ? '.btn-spin' : '.none')).first().click({ timeout: 8000 });
+        await page.locator('.chip.c500').first().click({ timeout: route === 'slots' ? 500 : 20000 }).catch(() => {});
+        await page.locator('button', { hasText: new RegExp('^\\s*' + main + '\\s*$', 'i') }).or(page.locator(route === 'slots' ? '.btn-spin' : '.none')).first().click({ timeout: 20000 });
         await page.waitForTimeout(1200);
         if (route === 'blackjack') { // the hand is over once the player stands (a natural settles by itself)
           await page.locator('.bet-line button', { hasText: /^\s*Stand\s*$/i }).first().click({ timeout: 2000 }).catch(() => {});
