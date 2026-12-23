@@ -1,3 +1,7 @@
+## Art lane: glossy dominoes, lottery grid, compass and more (2026-12-23)
+
+- The dominoes, number rows, chips, bars, lottery grid, compass points and orbit discs on fourteen more games (Domino Chain, Gap Fill, Zigzag, Balance Beam, Lucky Numbers, Compass Pick, Orbit Match and others) are now glossy. Pays and odds are unchanged.
+
 ## Art lane: lanterns, hand cards and more glossy tiles (2026-12-23)
 
 - Lantern Row hangs rendered paper lanterns, lit and dark. Bridge Hands deals the real card faces. The tiles on a dozen more games (Domino Links, Seating Chart, Hat Check, Mailbox Mix, Star Pair, Lattice Walk, Bracket Pick and others) and the beads of Bead String are now glossy. Pays and odds are unchanged.

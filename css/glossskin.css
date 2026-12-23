@@ -22,3 +22,15 @@
 .brk-player::after, .rkn-rope::after, .rkn-loop::after { background-image: url(../assets/pieces/gloss-bar.webp); }
 /* Bracket Pick's names sit at the top of their buttons, where the highlight is: a fainter layer keeps them readable */
 .brk-player::after { opacity: 0.35; }
+
+/* the third batch: number rows, chips, bars, dominoes, the lottery grid and the compass */
+.gf-cell, .dm-tile, .lt-num, .lt-ball, .bb-chip, .cc-tile, .tg-tile, .cr-gem, .tf-tile, .lad-rung { position: relative; }
+.gf-cell::after, .dm-tile::after, .lt-num::after, .cr-gem::after, .cc-tile::after, .tg-tile::after, .tf-tile::after, .zz-bar::after,
+.cp2-dir::after, .gf-gap::after, .ob-slot::after, .lt-ball::after, .bb-chip::after, .lad-rung::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: url(../assets/pieces/gloss-tile.webp) center / 100% 100% no-repeat;
+}
+.cc-tile::after, .tg-tile::after, .tf-tile::after, .zz-bar::after { background-image: url(../assets/pieces/gloss-stick.webp); }
+.cp2-dir::after, .gf-gap::after, .ob-slot::after, .lt-ball::after, .bb-chip::after { inset: -2px; background-image: url(../assets/pieces/gloss-disc.webp); }
+.lad-rung::after { background-image: url(../assets/pieces/gloss-bar.webp); opacity: 0.35; }
+.lt-num::after { opacity: 0.45; }
