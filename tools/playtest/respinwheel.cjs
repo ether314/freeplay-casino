@@ -71,6 +71,7 @@ server.listen(0, '127.0.0.1', async () => {
     // leaving while the wheel turns pays the drawn round at once: the stake is never just lost
     await page.goto(base + '#/respinwheel', { waitUntil: 'load' });
     await page.waitForSelector('.rsw-board');
+    await page.locator('.rsw-riskbtn[data-risk="calm"]').click(); // the table is remembered, and the loop above ends on Wild
     const before = await balance(page);
     const rounds = () => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).stats.rounds || 0);
     const r0 = await rounds();
