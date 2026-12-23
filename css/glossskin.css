@@ -20,3 +20,5 @@
 }
 .lgc-tile::after, .dml-end::after, .sch-seat::after, .hch-guest::after, .mbx-guest::after, .elv-floor::after, .trp-cell::after { background-image: url(../assets/pieces/gloss-stick.webp); }
 .brk-player::after, .rkn-rope::after, .rkn-loop::after { background-image: url(../assets/pieces/gloss-bar.webp); }
+/* Bracket Pick's names sit at the top of their buttons, where the highlight is: a fainter layer keeps them readable */
+.brk-player::after { opacity: 0.35; }
