@@ -1,3 +1,7 @@
+## Art lane: a real goalkeeper for Penalty Shootout (2026-12-23)
+
+- The toy figure of egg shapes is replaced by a proportioned athlete: long-sleeved jersey, shorts, socks, boots, gloves with fingers, a face and hair, standing and diving. The lobby picture shows the new keeper.
+
 ## Art lane: Coin Pusher's coins (2026-12-23)
 
 - The coin is struck in relief: a raised lip, a dished field, a ring of beads and a faceted star, in place of a flat printed disc.
