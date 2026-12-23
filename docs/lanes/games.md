@@ -34,8 +34,11 @@ Done when each new game plays in the lobby and its simulator output matches the 
   the game by the largest-tile rule (93.2% and 99.1%); rejected: finishing with the best play (leaving would be a free solver). `tools/playtest/shutbox.cjs`
   is its leave proof; `leave-check` reports it as OWN.
 - Dropped from the queue: Faro (deal until a chosen rank shows on one of two sides is Andar Bahar again).
-- Queue (next, in order; each with a simulator, a playtest and `leave-check`): (1) Trente et Quarante: two rows of cards dealt past 30, the row nearer 31
-  wins; (2) Yacht: hold and re-roll five dice on a category paytable, solved exactly; (3) Boule: the nine-number casino wheel.
+- Shipped: Yacht and its Boost (three rolls with holds; 96.0352% and 102.0024% with best play, 93.8% and 100.4% keeping the biggest group; a switch marks
+  the best holds). Leaving pays the dice as they lie (`tools/playtest/yacht.cjs` proves it; `leave-check` reports OWN).
+- Queue (next, in order; each with a simulator, a playtest and `leave-check`): (1) Pig: roll and bank or roll again, a one loses the turn, the banked total
+  pays by band, solved exactly; (2) Ship, Captain and Crew: three rolls to set aside 6, 5, 4 and score the other two dice; (3) Boule: the nine-number casino
+  wheel; (4) Trente et Quarante.
 - Vision: none left beyond the queue; write five more when it empties.
 
 ## State on 2026-12-09

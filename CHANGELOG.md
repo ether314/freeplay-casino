@@ -1,3 +1,7 @@
+## Games lane: new game Yacht and Yacht Boost
+
+- Yacht and Yacht Boost: five dice, three rolls, hold what you like; a mark-the-best-holds switch shows the solver's choice.
+
 ## Games lane: new game Shut the Box and Shut the Box Boost
 
 - Shut the Box and Shut the Box Boost: roll, then close tiles that add up to the roll; a mark-the-best-move switch shows the solver's choice.
