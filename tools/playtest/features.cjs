@@ -324,6 +324,28 @@ const scenarios = {
     t.check('mini-games are not tallied as table games', !('whack' in ((await state(page)).games || {})));
   },
 
+  async plinkoballs(t) {
+    // Plinko closes each ball's round with that ball's stake: three balls in the air that each pay 1.4x are three wins of
+    // the 0.4x each one made, not two wins of the whole payout.
+    const page = await t.page();
+    await page.addInitScript(() => { // every draw is 31: five pegs to the right of 16, the 1.4x bucket at medium risk
+      const real = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = (buf) => { if (buf instanceof Uint32Array && buf.length === 1) { buf[0] = 31; return buf; } return real(buf); };
+    });
+    await open(page, t.base, '#/plinko');
+    const airborne = await page.evaluate(async (k) => {
+      for (let i = 0; i < 3; i++) {
+        document.querySelector('.plk-go').click();
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      return JSON.parse(localStorage.getItem(k)).stats.rounds;
+    }, KEY);
+    t.check('three balls are in the air at once', airborne === 0, `${airborne} already landed`);
+    await page.waitForFunction((k) => JSON.parse(localStorage.getItem(k)).stats.rounds === 3, KEY, { polling: 200, timeout: 40000 });
+    const st = await state(page);
+    t.check('each ball is a win of its own profit', st.stats.wins === 3 && st.stats.biggestWin === 200 && st.week.payouts === 3, JSON.stringify({ wins: st.stats.wins, biggest: st.stats.biggestWin, week: st.week.payouts, won: st.stats.won }));
+  },
+
   async daydigest(t) {
     // Seeded history across two local days. Today: two bets and no win. Yesterday: a bet, a win and a daily top-up.
     const noon = (daysAgo) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - daysAgo); return d.getTime(); };
