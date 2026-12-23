@@ -1,3 +1,7 @@
+## Art lane: matchsticks at Nim Heaps (2026-12-23)
+
+- Nim Heaps' sticks are matches with a head color for each heap. The winning move's matches catch fire, and a lost hand's are burnt out.
+
 ## Art lane: medallions on Map Colors and Link Up (2026-12-23)
 
 - Map Colors' regions and Link Up's points are the same enamel medallions as Round Robin's players, in each game's colors.

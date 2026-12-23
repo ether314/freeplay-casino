@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1510,6 +1510,76 @@ def p_mark_black():
 
 def p_mark_white():
     mark("mark-white", "#f2eee4", lambda: G.gold(0.2), 0.18)
+
+
+# ---------------- Nim Heaps: matchsticks, one head color per heap; the winning move's matches burn, a lost hand's are spent
+def flame(z, radius, height, color, strength, y=-0.5):
+    """A teardrop of light, fading to nothing at its edge (emission mixed with transparency by the angle of the surface)."""
+    m = bpy.data.materials.new("flame")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    out = nt.nodes["Material Output"]
+    see, glow, mix, edge = (nt.nodes.new(k) for k in ("ShaderNodeBsdfTransparent", "ShaderNodeEmission", "ShaderNodeMixShader", "ShaderNodeLayerWeight"))
+    curve = nt.nodes.new("ShaderNodeMath")
+    curve.operation, curve.inputs[1].default_value = "POWER", 0.55
+    edge.inputs["Blend"].default_value = 0.5
+    glow.inputs["Color"].default_value = G.lin(color)
+    glow.inputs["Strength"].default_value = strength
+    nt.links.new(edge.outputs["Facing"], curve.inputs[0])
+    nt.links.new(curve.outputs[0], mix.inputs["Fac"])
+    nt.links.new(glow.outputs[0], mix.inputs[1])
+    nt.links.new(see.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    o = G.sphere(radius, m, (0, y, z))
+    for v in o.data.vertices:
+        if v.co.z > 0:
+            u = min(1.0, v.co.z / radius)
+            v.co.x *= 1 - 0.9 * u ** 1.5
+            v.co.y *= 1 - 0.9 * u ** 1.5
+            v.co.z *= height
+    return o
+
+
+def match(name, head, state="new"):
+    front(name, 2.1, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.3
+    _cards()
+    wood = G.textured(G.mat("#e3bd84", 0.6, spec=0.3), 3.0, 0.35, ("#cfa263", "#efd0a0"), (6, 6, 0.6), detail=6)
+    top = -0.12 if state == "lit" else 1.12  # a lit match sits lower, to leave the flame its room
+    G.box((0.46, 0.46, top + 1.82), wood, (0, 0, (top - 1.82) / 2), round_=0.07)
+    if state == "spent":
+        char = G.textured(G.mat("#2c2322", 0.85, spec=0.25), 12, 1.0, ("#171213", "#453633"), detail=7)
+        G.box((0.47, 0.47, 0.75), char, (0, 0, top - 0.32), round_=0.1)
+        G.sphere(0.34, char, (0.07, 0, top + 0.14), scale=(1, 1, 1.22))  # the head, shrunk and bent
+        G.sphere(0.055, G.mat("#ff6a3d", 0.6, emit=2.0), (0.1, -0.3, top - 0.04))  # a last ember
+        return
+    G.sphere(0.45, G.mat(head, 0.3, coat=0.7, emit=0.45 if state == "lit" else 0.12), (0, 0, top + 0.12), scale=(1, 1, 1.38))
+    if state == "lit":
+        flame(top + 0.75, 0.64, 1.75, "#ff7a14", 1.5, -0.55)
+        flame(top + 0.66, 0.4, 1.7, "#ffd23c", 2.2, -0.75)
+        flame(top + 0.55, 0.2, 1.6, "#fff6d0", 2.6, -0.95)
+        flame(top + 0.35, 0.3, 0.8, "#5aa0ff", 0.8, -0.65)  # the blue at the flame's foot
+
+
+def p_match_0():
+    match("match-0", "#f5b42c")
+
+
+def p_match_1():
+    match("match-1", "#2fbf6f")
+
+
+def p_match_2():
+    match("match-2", "#3f8ff0")
+
+
+def p_match_lit():
+    match("match-lit", "#fff2cf", "lit")
+
+
+def p_match_spent():
+    match("match-spent", "#2a2020", "spent")
 
 
 def main():
