@@ -1,3 +1,8 @@
+## Features lane: results read aloud (2026-12-23)
+
+- With a screen reader, every mini-game round now announces its result, and Gem Catch each life you lose.
+- Once today's pick is claimed, the Arcade page says a new one comes at midnight.
+
 ## Features lane: fixes to today's additions (2026-12-23)
 
 - The Progress page's Today card no longer wears a "New today" mark.
