@@ -1,0 +1,12 @@
+/* Parking Lot (art lane, 2026-12-23): a parked car is a car seen from above, in its own color (assets/pieces/car-1..6.webp, from
+   tools/assets/game-pieces.py), on a dark asphalt street with painted bay lines. The car's number stays on its roof. */
+html body .pkl-street { background: #2b2933; border-color: rgba(255, 255, 255, 0.45); }
+html body .pkl-slot { border-width: 0 2px; border-radius: 3px; background-color: rgba(255, 255, 255, 0.03); }
+html body .pkl-slot.full { background: url('../assets/pieces/car-1.webp') center bottom 2px / auto 82% no-repeat; border-color: rgba(255, 255, 255, 0.25); }
+html body .pkl-slot.full[data-car='2'] { background-image: url('../assets/pieces/car-2.webp'); }
+html body .pkl-slot.full[data-car='3'] { background-image: url('../assets/pieces/car-3.webp'); }
+html body .pkl-slot.full[data-car='4'] { background-image: url('../assets/pieces/car-4.webp'); }
+html body .pkl-slot.full[data-car='5'] { background-image: url('../assets/pieces/car-5.webp'); }
+html body .pkl-slot.full[data-car='6'] { background-image: url('../assets/pieces/car-6.webp'); }
+html body .pkl-slot.full b { font-size: 17px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.8); margin-top: 24%; }
+html body .pkl-slot.full small { z-index: 1; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }

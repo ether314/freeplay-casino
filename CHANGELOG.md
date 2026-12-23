@@ -4,6 +4,10 @@
 - Stack Tower writes the height beside every tenth slab.
 - Catching a crown in Gem Catch turns the basket gold for a moment.
 
+## Art lane: real cars in Parking Lot (2026-12-23)
+
+- Parking Lot parks rendered cars, seen from above in their own colors, on a dark asphalt street.
+
 ## Features lane: a trophy shelf (2026-12-23)
 
 - The Progress page stands your three biggest achievements on a shelf.
