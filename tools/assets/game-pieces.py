@@ -22,6 +22,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "rps-rock": (216, 216), "rps-paper": (216, 216), "rps-scissors": (216, 216),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
+         "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
 
@@ -668,6 +669,109 @@ def gear(n):
 
 for _n in (4, 6, 8, 9, 10, 12):
     globals()["p_gear_%d" % _n] = lambda n=_n: gear(n)
+
+
+# ---------------- Pick a Box: a wrapped box, the same box open over a heap of coins, and open and empty (the game writes the prize over the bottom)
+def ribbon_strip(points, width, m, parent):
+    """A flat ribbon along `points` (x, z), `width` deep in y, smoothed with a Catmull-Rom spline."""
+    pts = [points[0]] + points + [points[-1]]
+    line = []
+    for i in range(1, len(pts) - 2):
+        for k in range(10):
+            t = k / 10
+            line.append(tuple(0.5 * (2 * pts[i][j] + (pts[i + 1][j] - pts[i - 1][j]) * t + (2 * pts[i - 1][j] - 5 * pts[i][j] + 4 * pts[i + 1][j] - pts[i + 2][j]) * t * t
+                                     + (3 * pts[i][j] - pts[i - 1][j] - 3 * pts[i + 1][j] + pts[i + 2][j]) * t ** 3) for j in (0, 1)))
+    line.append(points[-1])
+    verts, faces = [], []
+    for x, z in line:
+        verts += [(x, -width / 2, z), (x, width / 2, z)]
+    for i in range(len(line) - 1):
+        faces.append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1))
+    me = bpy.data.meshes.new("ribbon")
+    me.from_pydata(verts, [], faces)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    me.materials.append(m)
+    o = G.link(bpy.data.objects.new("ribbon", me))
+    o.modifiers.new("thick", "SOLIDIFY").thickness = 0.035
+    o.parent = parent
+    return o
+
+
+def giftbox(name, state):
+    front(name, 3.5, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.1
+    tilt, turn = G.link(bpy.data.objects.new("tilt", None)), G.link(bpy.data.objects.new("turn", None))
+    tilt.rotation_euler = (math.radians(25 if state == "closed" else 33), 0, 0)  # an open box is tipped further, to look into it
+    turn.rotation_euler = (0, 0, math.radians(28))
+    turn.parent = tilt
+
+    def put(o, parent=turn):
+        o.parent = parent
+        return o
+
+    red, deep = G.lacquer("#d8142c", 0.2), G.lacquer("#ac0c22", 0.22)
+    band = G.mat("#ffcc52", 0.3, metal=0.75, coat=0.5, emit=0.07)  # a little light of its own: pure gold read olive on the shaded sides
+    if state == "closed":
+        put(G.box((1.8, 1.8, 1.3), red, (0, 0, 0.65), round_=0.09))
+    else:
+        for size, loc in (((1.8, 0.1, 1.3), (0, -0.85, 0.65)), ((1.8, 0.1, 1.3), (0, 0.85, 0.65)), ((0.1, 1.8, 1.3), (-0.85, 0, 0.65)), ((0.1, 1.8, 1.3), (0.85, 0, 0.65))):
+            put(G.box(size, red, loc, round_=0.035))
+        lining = G.mat("#4a0a1c", 0.85, spec=0.1)
+        put(G.box((1.62, 1.62, 0.06), lining, (0, 0, 0.14), round_=0))
+        put(G.box((1.6, 0.02, 1.1), lining, (0, 0.79, 0.74), round_=0))
+        for sx in (-0.79, 0.79):
+            put(G.box((0.02, 1.6, 1.1), lining, (sx, 0, 0.74), round_=0))
+    for size, loc in (((0.3, 0.025, 1.3), (0, -0.905, 0.65)), ((0.025, 0.3, 1.3), (0.905, 0, 0.65)), ((0.025, 0.3, 1.3), (-0.905, 0, 0.65))):
+        put(G.box(size, band, loc, round_=0.008))
+
+    lid = G.link(bpy.data.objects.new("lid", None))
+    lid.parent = turn
+    put(G.box((1.98, 1.98, 0.34), deep, (0, 0, 0), round_=0.08), lid)
+    for size in ((0.32, 2.0, 0.03), (2.0, 0.32, 0.03)):
+        put(G.box(size, band, (0, 0, 0.175), round_=0.01), lid)
+    for sx, sy in ((0.995, 0), (-0.995, 0), (0, 0.995), (0, -0.995)):
+        put(G.box((0.02 if sx else 0.32, 0.02 if sy else 0.32, 0.34), band, (sx, sy, 0), round_=0.005), lid)
+    bow = G.link(bpy.data.objects.new("bow", None))
+    bow.parent = lid
+    bow.location = (0, 0, 0.19)
+    bow.rotation_euler = (0, 0, math.radians(-28))
+    for side in (-1, 1):
+        ribbon_strip([(0, 0.04), (side * 0.3, 0.42), (side * 0.66, 0.46), (side * 0.72, 0.2), (side * 0.42, 0.06), (0, 0.06)], 0.36, band, bow)
+        ribbon_strip([(0, 0.06), (side * 0.4, 0.09), (side * 0.66, 0.03), (side * 0.86, 0.05)], 0.22, band, bow)
+    put(G.sphere(0.17, band, (0, 0, 0.12), scale=(1, 1, 0.85)), bow)
+
+    if state == "closed":
+        lid.location = (0, 0, 1.38)
+    elif state == "win":
+        lid.location, lid.rotation_euler = (0.35, 1.0, 1.55), (math.radians(68), math.radians(14), math.radians(-6))
+        lid.scale = (0.72, 0.72, 0.72)
+        rnd = random.Random(11)
+        g = G.gold(0.17)
+        for _ in range(150):
+            x, y = rnd.uniform(-0.68, 0.68), rnd.uniform(-0.68, 0.68)
+            top = 1.55 - 0.6 * max(abs(x), abs(y))
+            put(G.cyl(0.2, 0.05, g, (x, y, rnd.uniform(max(0.3, top - 0.45), top)), (rnd.uniform(-40, 40), rnd.uniform(-40, 40), rnd.uniform(0, 180)), verts=32, round_=0.012))
+        for x, y, z, rx, ry in ((-0.3, -0.45, 1.34, 62, -12), (0.35, -0.3, 1.47, 54, 18), (0.02, 0.1, 1.66, 40, 0)):
+            put(G.coin(0.3, (x, y, z), (rx, ry, 0), "*"))
+        G.stone(0.17, "#18a8ff", (-0.62, -0.75, 1.25), (20, 30, 0))
+        for x, z, r in ((-1.25, 2.05, 0.2), (-0.7, 2.45, 0.12), (1.45, 0.95, 0.13)):
+            G.prism(G.star_points(r, r * 0.22, 4), 0.02, G.mat("#ffe9a0", 0.3, emit=3.0), (x, -0.8, z), (90, 0, 0), round_=0)
+    else:
+        lid.location, lid.rotation_euler = (1.0, 0.75, 0.95), (math.radians(16), math.radians(72), 0)
+        lid.scale = (0.78, 0.78, 0.78)
+
+
+def p_gift_closed():
+    giftbox("gift-closed", "closed")
+
+
+def p_gift_win():
+    giftbox("gift-win", "win")
+
+
+def p_gift_empty():
+    giftbox("gift-empty", "empty")
 
 
 def main():
