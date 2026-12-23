@@ -462,7 +462,8 @@
 .pg-card.pg-compact p.pg-xp { margin: 0; }
 .pg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .pg-actions > a { flex: 1 1 200px; min-width: 0; }
-.pg-card.pg-compact a.pg-continue { margin: 0; padding: 6px 12px; text-align: center; text-decoration: none; }
+.pg-actions > a.pg-continue { flex-grow: 1.4; }
+.pg-card.pg-compact a.pg-continue { margin: 0; padding: 6px 10px; text-align: center; text-decoration: none; font-size: 15px; letter-spacing: 0; }
 .pg-nowrap { white-space: nowrap; }
 .pg-card.pg-compact a.pg-pick { justify-content: center; margin: 0; padding: 6px 12px; text-align: center; text-decoration: none; text-wrap: balance; }
 .pg-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 4px; }
@@ -520,6 +521,9 @@
   25% { opacity: 1; transform: translate(-50%, -8px) scale(1.1); }
   75% { opacity: 1; }
   to { opacity: 0; transform: translate(-50%, -34px) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-strip .pg-bar i, .pg-compact .pg-bar i { transition: none; }
 }
 @media (max-width: 560px) {
   .pg-strip { padding: 8px 10px; }
