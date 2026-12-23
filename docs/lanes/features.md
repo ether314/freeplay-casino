@@ -77,11 +77,6 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Chip history can be narrowed to wins or bets** on the Progress page. Check: the choice filters the rows and keeps
-      focus.
-- [ ] **A mini-game's best large score is written with a thousands comma** on its card and HUD. Check: 12,340.
-- [ ] **A fresh review of this evening's changes** (self-read of `git diff b0336cdd6`), fixing what it turns up. Check: the
-      finding list, with a check per fix.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -263,6 +258,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Self-review of the evening's changes (2026-12-23).** Read the diff since the last one (pause beat, export merge,
+  result lines, labels): nothing to fix. The 200 px sideways stage also fits at 568 by 320 (cards and Start buttons). The
+  history filter already existed; thousands commas were not worth an item (both closed).
 
 - **One-line ribbons at 320 (2026-12-23).** "New best this week" broke over two lines on every Arcade card. The weekly
   cards read fine with large figures; the "Get ready" badge has no motion to remove (both queued items closed). Check:
