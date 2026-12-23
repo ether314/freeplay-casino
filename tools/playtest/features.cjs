@@ -1700,6 +1700,28 @@ const scenarios = {
     t.check('a new player has no Continue box at all', (await fresh.locator('.pg-continue').evaluate((e) => e.getClientRects().length)) === 0);
   },
 
+  async numberslinks(t) {
+    // "Your numbers" in the header links to Progress and Arcade, in view without scrolling, so neither page hangs on the card far
+    // down the lobby. A link closes the dialog and the new page keeps the focus; from that page itself it just closes it.
+    for (const [width, height] of [[390, 844], [1280, 800], [1366, 768], [844, 390], [320, 568]]) {
+      const page = await t.page();
+      await page.setViewportSize({ width, height });
+      await open(page, t.base, '#/');
+      for (const [href, again] of [['#/progress', false], ['#/arcade', false], ['#/arcade', true]]) {
+        await page.locator('.numbers-btn').click();
+        const link = page.locator(`.modal a[href="${href}"]`);
+        const box = (await link.count()) ? await link.boundingBox() : null;
+        t.check(`at ${width}x${height} the dialog shows a link to ${href}`, !!box && box.y >= 0 && box.y + box.height <= height && box.height >= 44, JSON.stringify(box));
+        if (!box) break;
+        await link.click();
+        await page.waitForTimeout(300);
+        const after = await page.evaluate(() => ({ hash: location.hash, dialogs: document.querySelectorAll('.modal-backdrop').length, onPage: !!document.activeElement.closest('#main'), focus: document.activeElement.tagName + ' ' + (document.activeElement.textContent || '').trim().slice(0, 20) }));
+        t.check(`at ${width}x${height} ${again ? 'on the arcade page its link just closes the dialog' : `${href} opens, the dialog closes and the page has the focus`}`, after.hash === href && after.dialogs === 0 && (again || after.onPage), JSON.stringify(after));
+      }
+      await page.context().close();
+    }
+  },
+
   async weekglance(t) {
     // The line on the Progress page shows this week's counters; a new week shows zeros.
     const W = await weekly();
