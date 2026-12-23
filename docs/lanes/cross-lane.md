@@ -1366,3 +1366,4 @@ Format: `date | lane | files | item unblocked | commit`
 2026-12-23, art lane changed `js/games/respinwheel.js` and `css/respinwheel.css` (games): a rendered wheel face and brass rim under and over the drawn wedges. No change to odds or money.
 2026-12-23, art lane changed `css/orbitmatch.css` (games): rendered symbols over the glyphs, which stay in the DOM. CSS only.
 2026-12-23, art lane changed `js/games/gemstack.js` and `js/games/gembreaker.js` (games): the slabs, bricks and paddle draw rendered pictures, with the old drawing as the fallback. Physics and scoring unchanged.
+- 2026-12-23, games lane: `js/ui.js` (UI lane) `modal()` sends focus back into the topmost dialog, so games no longer need an `isModalOpen()` guard before `focus()`. `tools/ui/audit.cjs keyboard` now walks radio groups with the arrow keys, as it already did tab lists (28 false lines on andarbahar and fantan).

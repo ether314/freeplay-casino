@@ -59,6 +59,7 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
     // the control that had focus when the dialog opened ("Your numbers", a Paytable link): focus goes back there on close
     const opener = document.activeElement;
     const close = (value) => {
+      document.removeEventListener('focusin', holdFocus); // before the focus goes back to the opener
       backdrop.remove();
       document.removeEventListener('keydown', onKey);
       window.removeEventListener('hashchange', onHash);
@@ -76,6 +77,15 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
       const inside = box.contains(document.activeElement) && document.activeElement !== box; // on the box itself, Tab starts at an end
       if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
+    };
+    // The other half of the trap: a screen behind the dialog that focuses one of its own buttons (a spin or a roll ending under the reality
+    // check) is sent back, so Enter cannot play on behind it. Only the topmost dialog holds, so stacked ones do not pull against each other.
+    let held = null; // the control inside the dialog that last had the focus
+    const holdFocus = (e) => {
+      if (!backdrop.isConnected) return document.removeEventListener('focusin', holdFocus);
+      if (backdrop.contains(e.target)) { held = e.target; return; }
+      if ([...document.querySelectorAll('.modal-backdrop')].pop() !== backdrop) return;
+      (held && held.isConnected && !held.disabled ? held : noDefault ? box : box.querySelector('button'))?.focus({ preventScroll: true });
     };
     // UI-W445-1: a route change (the phone's Back gesture, a link) closes the dialog, so it never stays over the next screen
     const onHash = () => close(undefined);
@@ -101,6 +111,7 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
     const backdrop = h('div', { class: 'modal-backdrop', onclick: (e) => e.target === backdrop && dismissible && close(undefined) }, box);
     document.body.append(backdrop);
     document.addEventListener('keydown', onKey);
+    document.addEventListener('focusin', holdFocus);
     window.addEventListener('hashchange', onHash);
     // preventScroll: focusing the button at the foot would scroll a tall dialog past its title
     if (noDefault) {
