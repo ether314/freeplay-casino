@@ -1,3 +1,7 @@
+## Art lane: real cars in Parking Lot (2026-12-23)
+
+- Parking Lot parks rendered cars, seen from above in their own colors, on a dark asphalt street.
+
 ## Art lane: struck coins (2026-12-23)
 
 - The coin games' coins are re-rendered: a gold H and a silver T with a reeded edge, a raised rim, beads and a grained field. Their lobby cards show the same coins.
