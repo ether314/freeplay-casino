@@ -27,6 +27,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const write = (p, t) => fs.writeFileSync(path.join(ROOT, p), t);
 const exists = (p) => fs.existsSync(path.join(ROOT, p));
 const die = (m) => { console.error('new-game: ' + m); process.exit(1); };
+die('refused: no new games (owner decision 2026-12-23, see CLAUDE.md "No new games"). Fix or polish an existing game instead.');
 
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];

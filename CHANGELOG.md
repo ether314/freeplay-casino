@@ -1,3 +1,7 @@
+## All lanes: no new games (2026-12-23)
+
+- Owner decision: the floor is complete. No lane adds a game or mini-game, and the ship check refuses a new lobby entry.
+
 ## Games lane: new game Yacht and Yacht Boost
 
 - Yacht and Yacht Boost: five dice, three rolls, hold what you like; a mark-the-best-holds switch shows the solver's choice.

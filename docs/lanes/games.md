@@ -3,10 +3,20 @@
 > New here? Read `docs/lanes/games-howto.md` first: the loop for adding a game, how to make a return exact, and the pitfalls (written 2026-12-16).
 
 Owns: `js/games/`, `tools/simulate-*.mjs`, the README game table.
-Goal (set by the user): grow the library with new games of different types (table, slot, card, dice, instant-win), plus
-player-favored variants where they fit the existing pattern. For each new game: `js/games/<name>.js`, a simulator in
-`tools/simulate-<name>.mjs` that proves the return (exact enumeration preferred), a README row and a lobby entry.
-Done when each new game plays in the lobby and its simulator output matches the README claim.
+Goal (changed by the owner, 2026-12-23): **no new games**. Keep the games that exist correct and pleasant: bugs, money safety, return
+proofs, phone layout. The old goal (grow the library) is over.
+
+## Owner decision 2026-12-23: no new games (read this before anything below)
+
+Every "Next: new game ..." line, every queue of new games and every Vision list of game ideas in this file is history and is not to be
+started, including Boule and anything half built (drop it; do not register it). `ship.cjs` refuses a new lobby id.
+
+Queue (maintenance, in order):
+1. Return proofs: `node tools/simulate-all.mjs`; fix any FAIL or ERROR. Check: exits with 0 failures.
+2. Money safety: `node tools/playtest/leave-check.cjs`, then `--close`; fix any route that loses a stake. Check: both clean.
+3. Playtests: `bash tools/playtest/new-games.sh`; fix any failure. Check: every playtest passes.
+4. Phone layout: `node tools/ui/audit.cjs` and `node tools/ui/fold-check.cjs`; fix findings in this lane's games. Check: audit exit 0.
+When the queue is empty, start it again from item 1 and add items about existing games only.
 
 ## State on 2026-12-23 (read this first)
 
@@ -36,10 +46,7 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Dropped from the queue: Faro (deal until a chosen rank shows on one of two sides is Andar Bahar again).
 - Shipped: Yacht and its Boost (three rolls with holds; 96.0352% and 102.0024% with best play, 93.8% and 100.4% keeping the biggest group; a switch marks
   the best holds). Leaving pays the dice as they lie (`tools/playtest/yacht.cjs` proves it; `leave-check` reports OWN).
-- Queue (next, in order; each with a simulator, a playtest and `leave-check`): (1) Pig: roll and bank or roll again, a one loses the turn, the banked total
-  pays by band, solved exactly; (2) Ship, Captain and Crew: three rolls to set aside 6, 5, 4 and score the other two dice; (3) Boule: the nine-number casino
-  wheel; (4) Trente et Quarante.
-- Vision: none left beyond the queue; write five more when it empties.
+- The queue of new games that stood here (Trente et Quarante, Yacht, Boule) is cancelled: no new games (owner, 2026-12-23).
 
 ## State on 2026-12-09
 

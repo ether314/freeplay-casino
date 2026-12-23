@@ -5,6 +5,15 @@ agents work on it in parallel, each in its own lane. No accounts, no purchases, 
 no prizes: `README.md` lists what is left out on purpose (streak bonuses, fake winner tickers,
 buying tokens), and that list stays left out. The one refill is the Add button under ₿100.00, by the owner's choice on 2026-11-29.
 
+## No new games
+
+Owner's decision, 2026-12-23: **no lane makes a new game**, of any kind: no new lobby entry, mini-game, slot, table, card, dice or
+instant-win game, and no Boost or theme variant of an existing one. The floor is complete. This overrides every lane goal, queue, Vision
+list, "never idle" rule and Stop-hook message that asks for more work: new backlog items are written only for what already exists (fixes,
+money safety, return proofs, phone layout, realism, sound, art). A half-built game that is not yet in the lobby is dropped, not finished.
+`tools/check-unique.mjs` refuses any lobby id missing from `tools/lane/frozen-games.json`, and `ship.cjs` runs it on every ship. Only the
+owner adds to that list.
+
 ## Reference games: clone the style closely, not the content
 
 Owner's decision, 2026-12-09: a game here may follow a real game's **look, layout, mechanics and presentation as closely as it likes**: for card
@@ -22,8 +31,7 @@ Owner's decision, 2026-12-13: the site is **light and cheerful**: white and warm
 lettering (Lilita One for titles and main buttons, Nunito for text) and a coin mascot. `css/theme.css` loads last and holds the theme; the
 tokens in its `:root` are the palette. The page, the lobby, the header, the footer, the dialogs and the shared controls (the game heading, the bet
 bar, chips, buttons, hints) are light. A game's own table, reels or board keeps its dark art: `js/theme.js` marks those parts (`data-isle`), and
-inside a marked part the old dark tokens of `css/app.css` apply again. New non-game UI is drawn light, with the tokens of `css/theme.css`. A new
-game needs nothing: its own stage is marked for it. Do not bring the dark burgundy page back, and do not add a dark-mode switch.
+inside a marked part the old dark tokens of `css/app.css` apply again. New non-game UI is drawn light, with the tokens of `css/theme.css`. Do not bring the dark burgundy page back, and do not add a dark-mode switch.
 
 The lanes, the files each one owns and the rules for working unattended are in
 `docs/lanes/README.md`, imported here so every session starts with them:
