@@ -2482,6 +2482,69 @@ const scenarios = {
     t.check('a claimed pick names midnight', /Bonus claimed today\. A new pick comes at midnight\./.test(line), line);
   },
 
+  async pairsvoice(t) {
+    // A turned card is named, a miss and a match are said, and a card turned back is hidden again.
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await start(page);
+    const faces = await page.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src').split('/').pop().replace('.svg', '')));
+    const name = (i) => faces[i][0].toUpperCase() + faces[i].slice(1);
+    const other = faces.findIndex((f) => f !== faces[0]);
+    const twin = faces.findIndex((f, i) => i && f === faces[0]);
+    const card = (i) => page.locator('.gp-card').nth(i);
+    await card(0).click();
+    t.check('a turned card is named', (await card(0).getAttribute('aria-label')) === name(0), await card(0).getAttribute('aria-label'));
+    await card(other).click();
+    await page.waitForTimeout(950);
+    const miss = await page.locator('.mg-voice').textContent();
+    t.check('a miss is said and both are hidden again', miss === `No match: ${name(0)} and ${name(other)}.` && (await card(0).getAttribute('aria-label')) === 'Hidden card', miss);
+    await card(0).click();
+    await card(twin).click();
+    await page.waitForTimeout(600);
+    const hit = await page.locator('.mg-voice').textContent();
+    t.check('a match is said and the cards say so', hit === `${name(0)}: a pair.` && (await card(twin).getAttribute('aria-label')) === `${name(0)}, matched`, hit);
+  },
+
+  async whackvoice(t) {
+    // A bomb and the last ten seconds are said. With the dice pinned high every pop is a bomb.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.9; });
+    await open(page, t.base, '#/whack');
+    await start(page);
+    await page.waitForFunction(() => document.querySelector('.wg-hole .wg-bomb'), null, { timeout: 8000 });
+    await page.evaluate(() => [...document.querySelectorAll('.wg-hole')].find((h) => h.querySelector('.wg-bomb')).dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 })));
+    const bomb = await page.locator('.mg-voice').textContent();
+    t.check('a bomb is said with the score', bomb === 'Bomb. Score 0.', bomb);
+    await page.waitForFunction(() => document.querySelector('.mg-voice').textContent === 'Ten seconds left.', null, { timeout: 30000 }).catch(() => {});
+    const left = parseFloat(await page.locator('.mg-time').textContent());
+    t.check('the last ten seconds are said', (await page.locator('.mg-voice').textContent()) === 'Ten seconds left.' && left <= 10.1 && left > 7, String(left));
+  },
+
+  async playvoice(t) {
+    // Gem Echo says the sequence in words; Quick Draw says when to wait and when to tap.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.3; }); // gem 2 every round
+    await open(page, t.base, '#/echo');
+    await start(page);
+    const voice = () => page.locator('.mg-voice').textContent();
+    t.check('the first gem is named', (await voice()) === 'Round 1: emerald.', await voice());
+    await page.waitForFunction(() => /your turn/.test(document.querySelector('.ge-status').textContent), null, { timeout: 8000 });
+    await page.locator('.ge-pad').nth(1).click();
+    await page.waitForFunction(() => /^Round 2:/.test(document.querySelector('.mg-voice').textContent), null, { timeout: 8000 });
+    t.check('the next round names both', (await voice()) === 'Round 2: emerald, emerald.', await voice());
+    await open(page, t.base, '#/reaction');
+    await page.evaluate(() => {
+      window.__said = [];
+      const v = document.querySelector('.mg-voice');
+      new MutationObserver(() => window.__said.push(v.textContent)).observe(v, { childList: true, characterData: true, subtree: true });
+    });
+    await start(page);
+    await page.waitForSelector('.qd-pad.go', { timeout: 10000 });
+    await page.waitForTimeout(150);
+    const said = await page.evaluate(() => window.__said.filter(Boolean));
+    t.check('it says wait, then the word to tap', /^Round 1 of 5\. Wait for green/.test(said[0] || '') && said.at(-1) === (await page.locator('.qd-label').textContent()), JSON.stringify(said));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

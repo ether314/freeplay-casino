@@ -77,9 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **A screen reader hears the time running out** in Whack-a-Gem (ten seconds left). Check: the region says it once.
-- [ ] **A screen reader hears a bomb and what it cost** in Whack-a-Gem. Check: the region says it on a bomb.
-- [ ] **Gem Pairs says a match or a miss** with the card names. Check: the region names the pair.
+- [ ] **The Arcade table's sort buttons say which way they sort** to a screen reader. Check: the pressed button's name.
+- [ ] **Gem Dig's result names where the missed gems were** to a screen reader. Check: the region or the cells say it.
+- [ ] **The lobby strip's level bar names the XP to the next level.** Check: the bar's `aria-valuetext`.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -261,6 +261,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Playable by ear (2026-12-23).** A turned Gem Pairs card is named (it stayed "Hidden card" before), matches and misses
+  are said; Gem Echo says each sequence in words; Quick Draw says wait and tap (the pad's fixed name hid its words);
+  Whack-a-Gem says a bomb and the last ten seconds. Checks: `features.cjs` pairsvoice, playvoice, whackvoice.
 
 - **Results said aloud (2026-12-23).** `frame.js` has a polite live region outside the board: a round's heading and words,
   and `fr.say()` for what happens while it runs (Gem Catch's lost lives). The Arcade page says a new pick comes at

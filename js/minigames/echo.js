@@ -65,8 +65,12 @@ export function mount(root, ctx) {
     status.textContent = `Round ${round} of ${ROUNDS}: watch`;
     fr.time.textContent = `${round} of ${ROUNDS}`;
     fr.score.textContent = `${score} of ${PERFECT}`;
+    fr.say(sequenceText());
     later(() => showFrom(0), LEAD_MS);
   }
+
+  // The sequence in words, for a screen reader: the lights and notes alone do not name a gem.
+  const sequenceText = () => `Round ${round}: ${seq.map((i) => COLOURS[i]).join(', ')}.`;
 
   function showFrom(i) {
     if (phase !== 'show') return;
@@ -128,6 +132,7 @@ export function mount(root, ctx) {
     pads.forEach((p) => p.classList.remove('on', 'answer', 'wrong'));
     const said = status.textContent;
     status.textContent = 'The sequence, once more.';
+    fr.say(sequenceText());
     const step = (i) => {
       if (i >= seq.length) {
         marks.forEach((m, k) => m.length && pads[k].classList.add(...m));

@@ -45,6 +45,7 @@ export function mount(root, ctx) {
   function setPad(state, text) {
     pad.className = 'qd-pad ' + state;
     label.textContent = text;
+    fr.say(text); // the pad's own name stays "Reaction pad", so its words are said from the game's voice
   }
 
   function startRound() {

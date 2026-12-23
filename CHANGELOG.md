@@ -1,3 +1,9 @@
+## Features lane: playable by ear (2026-12-23)
+
+- With a screen reader, Gem Pairs names each card you turn and says whether it matched.
+- Gem Echo says each sequence in words, and Quick Draw says when to tap.
+- Whack-a-Gem announces a bomb and the last ten seconds.
+
 ## Features lane: results read aloud (2026-12-23)
 
 - With a screen reader, every mini-game round now announces its result, and Gem Catch each life you lose.

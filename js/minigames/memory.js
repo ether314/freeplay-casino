@@ -24,6 +24,8 @@ export function scoreFor(attempts) {
   return Math.max(0, top - 4 * Math.max(0, attempts - IDEAL));
 }
 
+const name = (sym) => sym[0].toUpperCase() + sym.slice(1);
+
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Pairs',
@@ -64,6 +66,7 @@ export function mount(root, ctx) {
     }
     c.up = true;
     c.el.classList.add('up');
+    c.el.setAttribute('aria-label', name(c.sym)); // a turned card is named: its picture alone says nothing to a screen reader
     open.push(c);
     if (open.length < 2) return;
     attempts += 1;
@@ -77,6 +80,8 @@ export function mount(root, ctx) {
         a.el.classList.add('match');
         b.el.classList.add('match');
         winSparkles(a.el, 8); // a found pair sparkles on its card (item 209; the sparkles stay off with reduced motion)
+        for (const c of [a, b]) c.el.setAttribute('aria-label', `${name(c.sym)}, matched`);
+        fr.say(`${name(a.sym)}: a pair.`);
         matched += 1; // the feel layer (js/fx.js) already chimes once per matched pair, so no cue here
         store.addLifetime('pairs', 1); // lifetime pairs matched over all rounds
         found.append(h('img', { src: `assets/symbols/${a.sym}.svg`, alt: '', draggable: 'false' }));
@@ -90,6 +95,8 @@ export function mount(root, ctx) {
       later(() => {
         cue.miss();
         a.up = b.up = false;
+        fr.say(`No match: ${name(a.sym)} and ${name(b.sym)}.`);
+        for (const c of [a, b]) c.el.setAttribute('aria-label', 'Hidden card');
         a.el.classList.remove('up');
         b.el.classList.remove('up');
         open = [];
