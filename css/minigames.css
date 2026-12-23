@@ -1977,3 +1977,8 @@ body .view .arcade-page .arcade-now p.arcade-next {
 @media (max-width: 367px) {
   .mg .mg-overlay:has(.qd-bars) .mg-next { display: none; }
 }
+
+/* ---- The Arcade page's order button ---- */
+.arcade-order { margin: 0 0 10px; }
+.arcade-near { min-height: 44px; }
+.arcade-near[aria-pressed='true'] { background: var(--kit-tint); border-color: var(--accent); color: var(--accent-ink); }

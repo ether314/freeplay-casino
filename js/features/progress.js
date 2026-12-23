@@ -172,6 +172,11 @@ function weeklySection() {
   const weekXp = w.xpClaimed || 0;
   const weekXpLine = h('p', { class: 'pg-week-xp small', text: weekXp ? `${weekXp} XP claimed from weekly challenges this week.` : '' });
   const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} ${w.payouts === 1 ? 'round' : 'rounds'} won.` });
+  const past = store.getState().lastWeek;
+  const count = (n, what) => `${n.toLocaleString('en-US')} ${n === 1 ? what : what + 's'}`;
+  const lastLine = past
+    ? h('p', { class: 'pg-last-week small', text: `${past.start === weekStart(new Date(Date.now() - 7 * 864e5)) ? 'Last week' : 'Your last week here'}: ${count(past.rounds, 'table round')}, ${count(past.games, 'mini-game')}, ${past.xp} XP from challenges.` })
+    : null;
   const weekGames = (w.games || []).length;
   const weekGamesLine = h('p', { class: 'pg-week-games small', text: weekGames ? `${weekGames} ${weekGames === 1 ? 'mini-game' : 'mini-games'} played this week.` : '' });
   return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges", 'data-card': '' },
@@ -179,7 +184,7 @@ function weeklySection() {
     h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
     h('p', { class: 'muted small pg-days-left', text: daysLeftLabel(daysLeftInWeek()) }),
     h('ul', { class: 'pg-weekly-list' }, rows),
-    h('div', { class: 'pg-week-facts muted' }, glance, weekXpLine, weekGamesLine, resetLine));
+    h('div', { class: 'pg-week-facts muted' }, glance, weekXpLine, weekGamesLine, lastLine, resetLine));
 }
 
 /** The balance after each of the newest moves, oldest first, drawn as one line with its ends and range in words. */
@@ -573,6 +578,9 @@ export function mount(root, ctx) {
       );
     });
     const achs = h('ul', { class: 'pg-achs', id: 'pg-achs' }, badges);
+    // With "Locked only" ticked the nearest goals come first; otherwise the list keeps its own order.
+    const share = new Map(ACHIEVEMENTS.map((a, i) => { const p = st.achievements[a.id] ? null : achievementProgress(a.id, st); return [badges[i], p ? p.value / p.goal : 0]; }));
+    const nearest = [...badges].sort((a, b) => share.get(b) - share.get(a));
     const more = h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-achievements', 'aria-controls': 'pg-achs', onclick: () => { allAchievements = !allAchievements; show(); } });
     const box = (kind, cls, label) => {
       const input = h('input', { type: 'checkbox', class: cls, 'data-k': kind, onchange: () => { only = input.checked ? kind : null; if (only) allAchievements = true; show(); } });
@@ -585,6 +593,7 @@ export function mount(root, ctx) {
       lockedBox.input.checked = only === 'locked';
       unlockedBox.input.checked = only === 'unlocked';
       badges.forEach((li) => { li.hidden = (only === 'locked' && li.classList.contains('on')) || (only === 'unlocked' && !li.classList.contains('on')); });
+      achs.append(...(only === 'locked' ? nearest : badges));
       achs.hidden = !allAchievements;
       more.setAttribute('aria-expanded', String(allAchievements));
       more.textContent = allAchievements ? 'Show fewer' : `Show all ${ACHIEVEMENTS.length} achievements`;

@@ -28,6 +28,9 @@ next one in the same turn. Keep moving forward; do not stop between sections.
 
 Start of every session: read this file, run `git status` and `git log --oneline -5`, then take the top open item.
 
+Also run `node tools/playtest/progress-check.cjs` before every ship, whatever changed: it loads the lane's modules in
+Node, and on 2026-12-23 an import of `js/fx.js` from `frame.js` broke it unnoticed for two ships.
+
 The lane's own check is `node tools/playtest/features.cjs` (16 scenarios, 72 checks, about 35 seconds). Run it before
 every ship that touches `js/store.js`, `js/features/` or `js/minigames/`, and add a scenario for each new feature.
 `BREAK=best node tools/playtest/features.cjs` must fail: it proves the check still notices a broken store.
@@ -72,9 +75,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Arcade page: sort by "closest to the next star".** Check: a seeded set lists in that order.
-- [ ] **Locked achievements nearest first, with a small bar each.** Check: seeded progress orders them.
-- [ ] **A weekly recap on Monday:** last week's rounds and XP, once. Check: a seeded last week shows one card.
+- [ ] **Gem Dig's result names the digs to spare** when every gem is found. Check: a seeded field shows the count.
+- [ ] **The daily challenge card says which games count.** Check: each pool entry names them.
+- [ ] **A trophy shelf at the top of Progress:** the three biggest unlocks drawn large. Check: seeded unlocks show three.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -90,10 +93,12 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 - The chest on the lobby strip shows this week's chest count after opening. Check: the toast names it.
 - Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
   `audio.js` (needs a hook from the feel lane).
-- A shareable-looking "trophy shelf" at the top of Progress: the three rarest unlocks drawn large. Check: seeded unlocks
-  show three.
-- Gem Dig's result names the digs to spare when all gems are found. Check: a seeded field shows the count.
-- The daily challenge card says which games count toward it. Check: each pool entry names them.
+- Gem Catch: a crown drop flashes the basket gold. Check: a caught crown adds the class.
+- Lockpick: a digit that was right stays locked in for the next guess. Check: after a guess the right digit keeps its value
+  and is marked.
+- The lobby's strip says how many weekly challenges are done of three. Check: a seeded week reads "1 of 3".
+- Sound of a new best on the Progress page's table: a small "New" mark for a best set today. Check: seeded `bestOn`.
+- Stack Tower: the camera shows the height reached as a ruler mark every ten slabs. Check: a ten-slab tower shows one.
 
 ## Decisions
 
@@ -245,6 +250,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Nearest goals first and last week (2026-12-23).** The Arcade page can list the games closest to a star first; "Locked
+  only" lists achievements nearest first; the Progress page looks back on the last week played (`lastWeek`). The store
+  check loads again (`frame.js` takes the effects only when it throws coins). Checks: `features.cjs` nearstar, lockednear,
+  lastweek.
 
 - **Round pictures (2026-12-23).** Quick Draw's card draws the five times as bars, the quickest marked; a code cracked
   first try says so; Gem Pairs' start card names your best in attempts. Checks: `features.cjs` reaction, firstguess,

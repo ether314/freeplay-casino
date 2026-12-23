@@ -1,3 +1,9 @@
+## Features lane: what is nearest, and last week (2026-12-23)
+
+- The Arcade page has a "Closest to a star first" button.
+- Ticking "Locked only" lists the achievements you are nearest to first.
+- The weekly section looks back on your last week: table rounds, mini-games and challenge XP.
+
 ## Features lane: a picture of your reactions (2026-12-23)
 
 - Quick Draw's result card shows your five times as bars, with the quickest picked out.

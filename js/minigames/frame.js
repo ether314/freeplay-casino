@@ -2,7 +2,6 @@
 import { h, isModalOpen } from '../ui.js';
 import * as store from '../store.js';
 import { STARS, nextStarAt, starsFor } from '../features/medals.js';
-import { chipBurst } from '../fx.js';
 import { ACHIEVEMENTS, achievementProgress, nextInGroup } from '../features/achievements.js';
 
 // A tap this soon after Start is the second half of a double tap, not a move.
@@ -166,7 +165,8 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const show = (heading, text, buttons, { fromBoard, extra } = {}) => {
     // coins fly once, on the result of the round that earned the third star (Gem Pairs throws its own on every clear)
     const thirdStar = played && starsBefore < 3 && starsFor(id, store.getState().arcade.best[id]) === 3;
-    if (thirdStar && id !== 'memory' && !store.getState().settings.reducedEffects) chipBurst(stage, 14);
+    // (the effects are loaded when needed: this module is also read by the Node checks, which have no page for them)
+    if (thirdStar && id !== 'memory' && !store.getState().settings.reducedEffects) import('../fx.js').then((fx) => fx.chipBurst(stage, 14));
     const pick = store.takePickXp(); // a pick play's bonus, shown once on its result
     overlay.replaceChildren(
       h('h3', { text: heading }),
