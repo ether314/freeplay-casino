@@ -181,6 +181,27 @@ function weeklySection() {
     h('div', { class: 'pg-week-facts muted' }, glance, weekXpLine, weekGamesLine, resetLine));
 }
 
+/** The balance after each of the newest moves, oldest first, drawn as one line with its ends and range in words. */
+export function balanceLine(history) {
+  if (history.length < 2) return null;
+  const values = history.slice(0, 40).map((e) => e.b).reverse(); // `history` is newest first
+  const [lo, hi] = [Math.min(...values), Math.max(...values)];
+  const x = (i) => 4 + (i * 292) / (values.length - 1);
+  const y = (v) => (hi === lo ? 32 : 60 - ((v - lo) * 56) / (hi - lo));
+  const part = (name, attrs) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  };
+  const svg = part('svg', { class: 'pg-line', viewBox: '0 0 300 64', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  svg.append(
+    part('polyline', { points: values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ') }),
+    // the newest balance: a dot drawn as a zero-length line, so stretching the picture keeps it round
+    part('path', { class: 'pg-line-now', d: `M${x(values.length - 1)} ${y(values.at(-1)).toFixed(1)}h0` }),
+  );
+  return h('figure', { class: 'pg-balance' }, svg, h('figcaption', { class: 'muted small', text: `Balance over the last ${values.length} moves: ${fmt(values[0])} to ${fmt(values.at(-1))}. Lowest ${fmt(lo)}, highest ${fmt(hi)}.` }));
+}
+
 /** One row per local day: bets, wins, net and top-ups. Empty until there is some history. */
 function dayTable(days) {
   if (!days.length) return null;
@@ -722,6 +743,7 @@ export function mount(root, ctx) {
       ...career(st).filter(Boolean),
       heads.history,
       h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept; the newest 40 are listed, newest first.` : 'Your bets and wins will be listed here.' }),
+      balanceLine([...store.getHistory()]) || '',
       dayTable(days) || '',
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length

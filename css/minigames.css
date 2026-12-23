@@ -1394,9 +1394,20 @@ html body .mg .lp-row .lp-digit {
   box-shadow: 0 0 0 9px #2a1608;
 }
 .gd-empty {
-  background: radial-gradient(circle at 50% 40%, #4a3320, #241608 75%) !important;
-  opacity: 0.7;
+  background: radial-gradient(circle at 50% 40%, #3b2918, #1c1006 75%) !important;
+  border-color: rgba(255, 226, 138, 0.12);
 }
+/* how many gems touch a dug cell */
+.gd-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffe28a;
+  font: 400 22px/1 var(--fun);
+  pointer-events: none;
+}
+.gd-hint-none { color: #b9a58a; }
 .gd-found {
   background: radial-gradient(circle at 35% 30%, #c9ffe0, #22d283 60%, #0d7a48) !important;
   box-shadow: 0 0 14px #22d283;
@@ -1907,3 +1918,10 @@ body .view .arcade-page a.arcade-play-pick {
 body .view .arcade-page .arcade-now p.arcade-next {
   margin-top: 16px; /* its link has a 52px tap box that reaches 14px above the line */
 }
+
+/* ---- The balance line above the chip history ---- */
+.pg-balance { margin: 0 0 14px; }
+.pg-line { display: block; width: 100%; height: 72px; overflow: visible; }
+.pg-line polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pg-line .pg-line-now { stroke: var(--accent-ink); stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pg-balance figcaption { margin-top: 6px; text-wrap: pretty; }

@@ -1,3 +1,8 @@
+## Features lane: Gem Dig hints and a balance line (2026-12-23)
+
+- Gem Dig: every empty cell you dig now shows how many gems touch it, so you can work out where they are.
+- The Progress page draws your balance over the last moves as a line above the chip history.
+
 ## Features lane: smoother mini-games (2026-12-23)
 
 - Gem Echo shows "watch" for a moment before the first gem lights.

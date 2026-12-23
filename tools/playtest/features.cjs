@@ -1641,6 +1641,40 @@ const scenarios = {
     t.check('nine different games do not', !((await state(page))?.achievements || {})['variety-10']);
   },
 
+  async dighints(t) {
+    // Every empty cell dug shows how many gems touch it, checked against where the gems turn out to be.
+    const page = await t.page();
+    await open(page, t.base, '#/dig');
+    await start(page);
+    for (let i = 0; i < 25; i++) {
+      if (await page.locator('.mg-overlay:not([hidden]) h3').count()) break;
+      await page.locator('.gd-cell').nth(i).click({ force: true, timeout: 2000 }).catch(() => {});
+    }
+    await finished(page, 6000);
+    const cells = await page.locator('.gd-cell').evaluateAll((els) => els.map((e) => ({ gem: e.matches('.gd-found, .gd-missed'), empty: e.matches('.gd-empty'), hint: e.querySelector('.gd-hint')?.textContent ?? null, label: e.getAttribute('aria-label') })));
+    const near = (i) => cells.filter((c, j) => c.gem && j !== i && Math.abs(Math.floor(j / 5) - Math.floor(i / 5)) <= 1 && Math.abs((j % 5) - (i % 5)) <= 1).length;
+    const empties = cells.map((c, i) => ({ ...c, i })).filter((c) => c.empty);
+    t.check('each dug empty cell shows the gems that touch it, and says so', empties.length > 0 && empties.every((c) => c.hint === String(near(c.i)) && new RegExp(`empty, ${near(c.i)} gems? touch`).test(c.label)), JSON.stringify(empties.slice(0, 3)));
+    await page.locator('.mg-overlay button', { hasText: 'Play again' }).click();
+    await page.waitForTimeout(300);
+    t.check('a new field starts with no numbers', (await page.locator('.gd-hint').count()) === 0 && (await page.locator('.gd-cell').first().getAttribute('aria-label')) === 'Cell 1, 1');
+  },
+
+  async balanceline(t) {
+    // The line above the chip history has a point for each of the newest moves and says its ends and range.
+    const now = Date.now();
+    const history = [10000, 9500, 10490, 9990].map((b, i) => ({ t: now - 4000 + i * 1000, k: i % 2 ? 'bet' : 'win', g: 'dice', a: 500, b }));
+    const page = await t.page({ seed: { history } });
+    await open(page, t.base, '#/progress');
+    const points = ((await page.locator('.pg-line polyline').getAttribute('points').catch(() => '')) || '').trim().split(' ').map((p) => p.split(',').map(Number));
+    t.check('one point per move, oldest at the left, a higher balance higher up', points.length === 4 && points.every((p, i) => !i || p[0] > points[i - 1][0]) && points[2][1] < points[0][1] && points[1][1] > points[0][1], JSON.stringify(points));
+    const words = (await page.locator('.pg-balance figcaption').textContent().catch(() => '')) || '';
+    t.check('its words name the ends and the range', words === 'Balance over the last 4 moves: ₿100.00 to ₿99.90. Lowest ₿95.00, highest ₿104.90.', words);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('with no history there is no line', (await fresh.locator('.pg-balance').count()) === 0);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

@@ -1094,6 +1094,12 @@ async function main() {
   }
   check('Stack Tower: no slab speed steps over the perfect window at 60 frames a second', steppedOver.length === 0, steppedOver.join(', '));
 
+  // Gem Dig's hints: gems at the top left corner, the middle and the cell right of the middle of the classic field.
+  const hintField = digField.FIELDS.classic;
+  const hintGems = new Set([0, 12, 13]);
+  const touching = [1, 6, 7, 4, 24, 12, 18].map((i) => digField.gemsTouching(hintField, hintGems, i));
+  check('Gem Dig: a cell counts the gems on its sides and corners, not itself, and not across an edge', JSON.stringify(touching) === JSON.stringify([1, 2, 2, 0, 0, 1, 2]), JSON.stringify(touching));
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }

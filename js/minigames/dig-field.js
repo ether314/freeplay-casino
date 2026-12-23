@@ -23,3 +23,10 @@ export function placeGemsIn(field, rand = Math.random) {
   while (gems.size < field.gems) gems.add(Math.floor(rand() * cells));
   return gems;
 }
+
+/** How many of the gems are in the cells around cell `i`, sides and corners (the cell itself is not counted). */
+export function gemsTouching(field, gems, i) {
+  const at = (c) => [Math.floor(c / field.size), c % field.size];
+  const [row, col] = at(i);
+  return [...gems].filter((g) => g !== i && Math.abs(at(g)[0] - row) <= 1 && Math.abs(at(g)[1] - col) <= 1).length;
+}

@@ -72,9 +72,10 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Dig warm and cold hints.** An empty cell shows how many gems touch it, so digging is a skill. Check:
-      `progress-check.cjs` counts the neighbors; `features.cjs` sees the numbers on a played field.
-- [ ] **Balance line above the chip history.** An SVG line with one point per listed move. Check: `features.cjs`.
+- [ ] **Achievement cards say when they were unlocked.** Check: a seeded timestamp shows as a date on its card.
+- [ ] **Each mini-game's result card names the next star and what it takes.** Check: a seeded result shows the score of
+      the next star.
+- [ ] **A "so far this visit" line on the lobby card:** rounds, mini-games and XP. Check: play two rounds, the line counts them.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -85,17 +86,16 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- A "session so far" line on the lobby card: rounds, mini-games and XP earned this visit. Check: play two rounds, the line
-  counts them.
-- Achievement cards say when they were unlocked. Check: a seeded timestamp shows as a date on its card.
-- Each mini-game's result card names the next star and what it takes. Check: a seeded result shows the score of the next
-  star.
 - Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
   are on screen at 320 px.
 - High Striker shows the best hit as a line on the tower. Check: a seeded best draws the line at its height.
+- Gem Echo's best sequence length on its result card. Check: a seeded best shows the length.
+- The arcade page marks the games with a new best this week. Check: a seeded best from this week shows the mark.
 
 ## Decisions
 
+- Gem Dig's empty cells show how many gems touch them (2026-12-23), so a round is deduction, not luck. A full field gets
+  easier to clear; points and XP are unchanged. Rejected: warm and cold colors alone, which colorblind players cannot read.
 - The lobby strip stays right under the hero on a phone held sideways (2026-12-23). At 390 px of height the first game card
   starts at 347 px without the strip, so no strip height brings it onto the first screen; the strip was only thinned there
   (54 px). Rejected: moving it below the shelves, which would hide the claims.
@@ -238,6 +238,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Gem Dig hints and a balance line (2026-12-23).** Each dug empty cell shows the gems touching it (`gemsTouching`); the
+  chip history has a line of the balance over its newest 40 moves (`balanceLine`). Checks: `features.cjs` dighints,
+  balanceline; `progress-check.cjs` (neighbors).
 
 - **Mini-game play fixes (2026-12-23).** Gem Echo waits a beat on "watch"; Gem Pairs keeps a card tapped while a wrong
   pair shows; Gem Catch's basket follows a mouse out of the field; Stack Tower's perfect window widens with the slab's

@@ -1,11 +1,11 @@
-// Gem Dig: three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell costs nothing but
-// one of your twelve digs. The round ends when the digs run out or the three gems are found; the gems left are then shown.
+// Gem Dig: three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell shows how many
+// gems touch it, at the cost of one of your twelve digs. The round ends when the digs run out or the three gems are found; the gems left are then shown.
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame, bestLabel } from './frame.js';
 import * as cue from './cue.js';
-import { FIELDS, FIELD_NAME, digScore, fieldPerfect, placeGemsIn } from './dig-field.js';
+import { FIELDS, FIELD_NAME, digScore, fieldPerfect, gemsTouching, placeGemsIn } from './dig-field.js';
 
 const ID = 'dig';
 // The field's size, gems and digs come from dig-field.js (the classic field is on screen; the hard field waits for the audit).
@@ -30,7 +30,7 @@ export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Dig',
     timeLabel: 'Digs left',
-    rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell costs nothing but one of your twelve digs. With the keyboard, Tab to a cell and press Enter.',
+    rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell shows how many gems touch it, sides and corners. You have twelve digs. With the keyboard, Tab to a cell and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
@@ -38,8 +38,8 @@ export function mount(root, ctx) {
   fr.time.textContent = '';
 
   const status = h('p', { class: 'gd-status', 'aria-live': 'polite', text: '' });
-  const cells = Array.from({ length: CELLS }, (_, i) =>
-    h('button', { class: 'gd-cell', 'aria-label': `Cell ${Math.floor(i / SIZE) + 1}, ${(i % SIZE) + 1}`, onclick: () => dig(i) }));
+  const cellName = (i) => `Cell ${Math.floor(i / SIZE) + 1}, ${(i % SIZE) + 1}`;
+  const cells = Array.from({ length: CELLS }, (_, i) => h('button', { class: 'gd-cell', 'aria-label': cellName(i), onclick: () => dig(i) }));
   fr.board.append(status, h('div', { class: 'gd-grid' }, cells));
 
   let gems = new Set();
@@ -55,6 +55,7 @@ export function mount(root, ctx) {
     const fromBoard = fr.board.contains(document.activeElement); // noted before the cell is disabled and drops focus
     cells[i].disabled = true;
     digs += 1;
+    let heard = ''; // what this dig showed, said before the counts
     if (gems.has(i)) {
       found += 1;
       cells[i].classList.add('gd-found');
@@ -62,10 +63,14 @@ export function mount(root, ctx) {
       cells[i].append(h('img', { class: 'gd-gem', src: 'assets/symbols/diamond.svg', alt: '', draggable: 'false' }));
     } else {
       cells[i].classList.add('gd-empty');
+      const near = gemsTouching(FIELD, gems, i);
+      cells[i].append(h('span', { class: near ? 'gd-hint' : 'gd-hint gd-hint-none', 'aria-hidden': 'true', text: String(near) }));
+      heard = `${near} ${near === 1 ? 'gem touches' : 'gems touch'} that cell. `;
+      cells[i].setAttribute('aria-label', `${cellName(i)}: empty, ${near} ${near === 1 ? 'gem touches' : 'gems touch'} it`);
       cue.miss();
     }
     fr.score.textContent = `${digScore(found)} of ${PERFECT}`;
-    status.textContent = `${DIGS - digs} ${DIGS - digs === 1 ? 'dig' : 'digs'} left. ${GEMS - found} ${GEMS - found === 1 ? 'gem' : 'gems'} to find.`;
+    status.textContent = `${heard}${DIGS - digs} ${DIGS - digs === 1 ? 'dig' : 'digs'} left. ${GEMS - found} ${GEMS - found === 1 ? 'gem' : 'gems'} to find.`;
     fr.time.textContent = digsLeft();
     if (found === GEMS || digs === DIGS) end(fromBoard);
   }
@@ -105,9 +110,11 @@ export function mount(root, ctx) {
     digs = 0;
     found = 0;
     live = true;
-    cells.forEach((c) => {
+    cells.forEach((c, i) => {
       c.disabled = false;
       c.className = 'gd-cell';
+      c.replaceChildren();
+      c.setAttribute('aria-label', cellName(i));
     });
     fr.hide();
     fr.score.textContent = `0 of ${PERFECT}`;
@@ -117,7 +124,7 @@ export function mount(root, ctx) {
 
   status.textContent = `${DIGS} digs. ${GEMS} gems hidden in the field.`;
   fr.time.textContent = digsLeft();
-  fr.show('Gem Dig', 'Dig the field for three hidden gems. You have twelve digs. Empty cells cost nothing but a dig.', [{ label: 'Start', primary: true, onClick: start }]);
+  fr.show('Gem Dig', 'Dig for three hidden gems with twelve digs. An empty cell shows how many gems touch it.', [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {
