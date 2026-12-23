@@ -23,6 +23,10 @@ All playtests (2026-12-23): the 280 outside new-games.sh ran. Three games-lane c
 lottery-result and chuckaluck-result expected old text). Still failing and not this lane's: 3 features mini-game checks (cross-lane.md), 19 that failed the
 same way before the leave fix (art, feel and UI checks such as dice-counts, blackjack-double), long sweeps over the 280 s limit, and tools that need arguments.
 
+Next (start here): a money check for the games whose playtest never compares the amount (Keno's gap). `tools/playtest/money-check.cjs`: play seeded rounds
+on every route and fail when the result line's figure differs from the wallet's change; list the routes that never pay in 200 rounds for a hand look.
+Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
+
 Queue (maintenance, in order):
 1. Return proofs: `node tools/simulate-all.mjs`; fix any FAIL or ERROR. Check: exits with 0 failures.
 2. Money safety: `node tools/playtest/leave-check.cjs`, then `--close`; fix any route that loses a stake. Check: both clean.
