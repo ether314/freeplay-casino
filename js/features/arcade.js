@@ -176,6 +176,18 @@ export function mount(root) {
   });
   const tbody = h('tbody', {}, rows);
   const cards = h('ul', { class: 'arcade-cards' }, ARCADE_GAMES.map((g) => card(g, st, false)));
+  // The cards in their own order, or the games closest to their next star first: the share of the way there the best has
+  // come. A game never played has come none of it, and one with all three stars goes last.
+  const listed = [...cards.children];
+  const near = (g) => {
+    const next = nextStarAt(g.id, st.arcade.best[g.id]);
+    return next === null ? -1 : (st.arcade.best[g.id] ?? 0) / next;
+  };
+  const nearBtn = h('button', { class: 'btn btn-ghost arcade-near', 'aria-pressed': 'false', text: 'Closest to a star first', onclick: () => {
+    const on = nearBtn.getAttribute('aria-pressed') !== 'true';
+    nearBtn.setAttribute('aria-pressed', String(on));
+    cards.append(...(on ? ARCADE_GAMES.map((g, i) => ({ li: listed[i], at: near(g) })).sort((a, b) => b.at - a.at).map((x) => x.li) : listed));
+  } });
   // The pick's ribbon sits on its card, beside "New" when the game has not been played.
   function paintRibbon(id) {
     const a = cards.querySelector(`a[data-id="${id}"]`);
@@ -277,6 +289,7 @@ export function mount(root) {
       st.lastGame
         ? h('p', { class: 'arcade-continue' }, h('a', { href: '#/' + st.lastGame, text: `Continue: ${ARCADE_GAMES.find((g) => g.id === st.lastGame)?.name ?? st.lastGame} · best ${st.arcade.best[st.lastGame] ?? 0}` }))
         : null),
+    h('p', { class: 'arcade-order' }, nearBtn),
     cards,
     h('h2', { class: 'pg-h3', text: 'Your arcade numbers' }),
     h('div', { class: 'arcade-stats' },

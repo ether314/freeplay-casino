@@ -2,6 +2,12 @@
 
 - Yacht and Yacht Boost: five dice, three rolls, hold what you like; a mark-the-best-holds switch shows the solver's choice.
 
+## Features lane: what is nearest, and last week (2026-12-23)
+
+- The Arcade page has a "Closest to a star first" button.
+- Ticking "Locked only" lists the achievements you are nearest to first.
+- The weekly section looks back on your last week: table rounds, mini-games and challenge XP.
+
 ## Games lane: new game Shut the Box and Shut the Box Boost
 
 - Shut the Box and Shut the Box Boost: roll, then close tiles that add up to the roll; a mark-the-best-move switch shows the solver's choice.

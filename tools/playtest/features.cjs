@@ -1855,6 +1855,45 @@ const scenarios = {
     t.check('a new player is told of no best', !/Your best/.test(await overlayText(fresh)));
   },
 
+  async nearstar(t) {
+    // One press puts the games closest to their next star first; another puts the cards back.
+    const page = await t.page({ seed: { arcade: { best: { whack: 95, stack: 6, memory: 120, dig: 30 }, plays: 4, counts: { whack: 1, stack: 1, memory: 1, dig: 1 } } } });
+    await open(page, t.base, '#/arcade');
+    const order = () => page.locator('.arcade-card').evaluateAll((els) => els.map((e) => e.dataset.id));
+    const before = await order();
+    await page.locator('.arcade-near').click();
+    const after = await order();
+    t.check('nearest first, a finished game last', JSON.stringify(after.slice(0, 3)) === JSON.stringify(['whack', 'stack', 'dig']) && after.at(-1) === 'memory', JSON.stringify(after));
+    await page.locator('.arcade-near').click();
+    t.check('a second press restores the order', JSON.stringify(await order()) === JSON.stringify(before), JSON.stringify(await order()));
+  },
+
+  async lockednear(t) {
+    // With "Locked only" ticked, the goal nearest to done is listed first.
+    const page = await t.page({ seed: { stats: { rounds: 90 } } });
+    await open(page, t.base, '#/progress');
+    await page.locator('.pg-locked-box').check();
+    const first = () => page.locator('.pg-achs .pg-ach:visible strong').first().textContent();
+    const shares = await page.locator('.pg-achs .pg-ach:visible').evaluateAll((els) => els.map((e) => { const i = e.querySelector('[role="progressbar"]'); return i ? Number(i.getAttribute('aria-valuenow')) / Number(i.getAttribute('aria-valuemax')) : 0; }));
+    t.check('locked goals run from nearest to furthest', shares.length > 5 && shares.every((v, i) => !i || v <= shares[i - 1] + 1e-9) && shares[0] >= 0.89, JSON.stringify({ first: await first(), shares: shares.slice(0, 6) }));
+    await page.locator('.pg-locked-box').uncheck();
+    t.check('unticked, the list is in its own order again', (await first()) === 'First round', await first());
+  },
+
+  async lastweek(t) {
+    // A week that ended with play is looked back on; a new player sees no such line.
+    const page = await t.page({ seed: { week: { start: '2020-01-06', rounds: 42, payouts: 3, wagered: 100, games: ['whack', 'dig'], xpClaimed: 80, claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    const line = (await page.locator('.pg-last-week').textContent().catch(() => '')) || '';
+    t.check('the ended week is named with its counts', line.replace(/\u00a0/g, ' ') === 'Your last week here: 42 table rounds, 2 mini-games, 80 XP from challenges.', line);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('it is still there after a reload', (await page.locator('.pg-last-week').count()) === 1);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player sees no last week', (await fresh.locator('.pg-last-week').count()) === 0);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
