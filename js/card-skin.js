@@ -31,7 +31,7 @@ const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
 // the stages the games draw on, each with the sheet that dresses it: the table felt and the card rows (css/feltskin.css), Roulette's walnut stage (css/roulettestage.css), Keno's lottery balls (css/kenoballs.css), Lucky Wheel's stage (css/wheelstage.css), and the small slots'
 // reel boxes (css/slotskin.css), and every slot page's win screen (css/slotwin.css). A sheet loads once, when the first of its stages appears.
 // Dice are dressed by a script of their own (js/dice-skin.js), started once when the first die is drawn.
-const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top, .st-die, .sa-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die, .eos-die, .low-die, .lsp-die, .odd-die, .prd-die, .rng-die, .rsl-die, .shg-die, .nh-die, .rf-die, .hnt-cup, .prw-second';
+const DICE_SEL = '.craps-die, .ck-die, .td-die, .rr-die, .dr-die, .dc-die, .dhd-die, .cpn-die, .rdl-top, .st-die, .sa-die, .rdc-die, .mir-die, .sed-die, .gap-die, .spd-die, .dfd-die, .dor-die, .eos-die, .low-die, .lsp-die, .odd-die, .prd-die, .rng-die, .rsl-die, .shg-die, .nh-die, .rf-die, .hnt-cup, .prw-second, .yht-face, .sbx-die';
 let diceStarted = false;
 const COIN_SEL = '.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin';
 let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
@@ -67,6 +67,7 @@ const STAGES = [
   ['.lad-rung', 'css/ladderskin.css'], // Ladder: rendered wooden rungs on brass rails (css/ladderskin.css)
   ['.vk-card', 'css/vaultskin.css'], // Vault Key: rendered vault doors, a gold key and a padlock (css/vaultskin.css)
   ['.pb-box', 'css/pickboxskin.css'], // Pick a Box: rendered gift boxes, closed, full of coins and empty (css/pickboxskin.css)
+  ['.sbx-tiles', 'css/shutboxskin.css'], // Shut the Box's flip tiles: maple blocks on brass pins (css/shutboxskin.css, assets/pieces/shutbox-tiles.webp)
   ['.mn-grid', 'css/minesskin.css'], // the tiles of Mines and Mines Boost: rendered gold-framed tiles, a cut emerald, a lit bomb and a fireball (css/minesskin.css)
   ['.cot-cols', 'css/cointowersskin.css'], // the coins of Coin Towers and Coin Towers Boost: a rendered brushed-gold coin (css/cointowersskin.css)
   ['.ds-dials', 'css/dialspreadskin.css'], // the dials and keys of Dial Spread and Dial Spread Boost: brass-bezeled dials and capped keys (css/dialspreadskin.css)
@@ -164,6 +165,7 @@ function scan(root) {
     import('./sym-skin.js').then((m) => m.startSymSkin());
   }
   const here = (sel) => (root.matches(sel) ? [root] : []).concat([...root.querySelectorAll(sel)]);
+  for (const view of here('.crash-view')) import('./crash-skin.js').then((m) => m.dressRocket(view)); // the rocket on Crash's climb
   for (const [card, rk, st] of FACES) {
     for (const el of here(card)) {
       const r = el.querySelector(rk);

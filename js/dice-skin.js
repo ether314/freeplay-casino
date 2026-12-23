@@ -17,6 +17,7 @@ const num = (s) => { const n = parseInt(s, 10); return n >= 1 && n <= 6 ? n : 0;
 const TILES = ['dhd-die', 'cpn-die', 'rdc-die', 'mir-die', 'sed-die', 'gap-die', 'spd-die', 'dfd-die', 'dor-die', 'eos-die', 'low-die', 'lsp-die', 'odd-die', 'prd-die', 'rng-die', 'rsl-die', 'shg-die'];
 const FAMILIES = [
   ['.craps-die', 'red', (el) => Math.min(6, el.querySelectorAll('.pip.on').length)],
+  ['.yht-face, .sbx-die', 'ivory', (el) => Math.min(6, el.querySelectorAll('i.on').length)],   // Yacht and Shut the Box draw their pips as lit dots
   ['.ck-die.has-face', 'ivory', (el) => num(el.getAttribute('data-face'))],
   ['.td-die, .st-die, .sa-die, .nh-die, .rf-die', 'ivory', (el) => num(el.textContent)],   // Sum to Ten and Six Again draw a digit in a square the same way
   ['.rr-die, .dr-die, .dc-die', 'green', (el) => num(el.textContent)],   // Repeat Roll, Dice Race and Dice Climb roll the green set (2026-12-15): three games that are about a run of rolls, not one throw

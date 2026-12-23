@@ -89,6 +89,7 @@ export function mount(root, ctx) {
     goldTimer = setTimeout(() => basket.classList.remove('gold'), 450);
   }
   let hurtTimer = 0;
+  let roundCrowns = 0; // crowns caught this round, named on the result
   function hurt(x, y) {
     note('-1 life', x, y, 'bad');
     field.classList.add('gc-hurt');
@@ -123,7 +124,10 @@ export function mount(root, ctx) {
         } else {
           score += PTS[it.kind];
           note(`+${PTS[it.kind]}`, basketX + 18, BASKET_Y - 34, 'good');
-          if (it.kind === 'crown') store.addLifetime('crowns', 1); // lifetime crowns caught over all rounds
+          if (it.kind === 'crown') {
+            store.addLifetime('crowns', 1); // lifetime crowns caught over all rounds
+            roundCrowns += 1;
+          }
         }
         removeItem(it, it.kind === 'bomb' ? 150 : 0);
         hud();
@@ -154,6 +158,7 @@ export function mount(root, ctx) {
 
   function start() {
     if (!ctx.ensurePlayable()) return;
+    roundCrowns = 0;
     items.forEach((it) => it.el.remove());
     items = [];
     field.querySelectorAll('.gc-pop, .gc-item').forEach((el) => el.remove());
@@ -189,7 +194,8 @@ export function mount(root, ctx) {
     lives = 0;
     drawLives();
     const heading = r.newBest && s > 0 ? newBestHeading(r, s) : 'Out of lives';
-    fr.show(heading, `You caught ${s} points and earned ${xp} XP.`, [
+    const crowns = roundCrowns ? ` ${roundCrowns} ${roundCrowns === 1 ? 'crown' : 'crowns'} among them.` : '';
+    fr.show(heading, `You caught ${s} points and earned ${xp} XP.${crowns}`, [
       { label: 'Play again', primary: true, onClick: start },
       { label: 'Lobby', onClick: () => (location.hash = '#/') },
     ]);

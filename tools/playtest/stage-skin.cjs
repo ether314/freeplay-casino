@@ -8,7 +8,9 @@
 //
 // It proves, on the real pages:
 //   - FELT: each table game (`.felt`) and each card game that draws a `.hl-row` loads css/feltskin.css, and its felt paints the fiber tile
-//     (assets/felt-fibers.webp came back 200) under the gold piping; a `.hl-row` inside a `.felt` is left to the felt.
+//     (assets/felt-fibers.webp came back 200) inside the modeled rail (assets/table/rail.webp, rail-craps.webp on Craps); a `.hl-row` inside a `.felt` is left to the felt. Sic Bo's dice sit in the rendered
+//     dome (assets/table/dome-tray.webp behind them, dome-glass.webp over them, no pointer events). Craps' puck turns with the point.
+//   - CRASH: js/crash-skin.js puts the rendered rocket on the climb (ready, flying, crashed).
 //   - CRAPS LEGEND: the Craps and Craps Boost felts print "PASS LINE · 7 OR 11 WINS" on the top edge, behind the contents (the roll log lands on the bottom edge); Baccarat, Dragon Tiger and Sic Bo print none (no room: measured).
 //   - THREE CARD POKER LEGEND: its felt (base and Boost, 320, 390 and 1280 px, and after a deal) prints "DEALER NEEDS QUEEN HIGH" along the bottom edge, behind the contents, 8 px or more clear of the lowest thing on the felt.
 //   - SLOT STAGE: each of the nine small slots (and a Boost) loads css/slotskin.css and css/slotwin.css and wears its own theme (`--sk-theme`: vegas,
@@ -124,18 +126,83 @@ server.listen(0, async () => {
       const el = document.querySelector('.felt') || document.querySelector('.hl-row');
       if (!el) return null;
       const s = getComputedStyle(el);
-      return { cls: el.className, img: s.backgroundImage, shadow: s.boxShadow };
+      return { cls: el.className, img: s.backgroundImage, rail: s.borderImageSource };
     });
     if (!r) fail(`${route}: neither a .felt nor a .hl-row on the page`);
     else {
       if (!r.img.includes('felt-fibers.webp')) fail(`${route}: ${r.cls} does not paint the fiber tile (${r.img.slice(0, 80)})`);
-      if (!r.shadow.includes('rgba(255, 214, 120')) fail(`${route}: ${r.cls} has no gold piping (${r.shadow.slice(0, 80)})`);
+      const rail = route.startsWith('craps') ? 'table/rail-craps.webp' : 'table/rail.webp';
+      if (!r.rail.includes(rail)) fail(`${route}: ${r.cls} does not wear the modeled rail ${rail} (${r.rail.slice(0, 80)})`);
+      else if (page.hits[`/assets/${rail}`] !== 200) fail(`${route}: assets/${rail} came back ${page.hits[`/assets/${rail}`]}`);
     }
     if (page.hits['/assets/felt-fibers.webp'] !== 200) fail(`${route}: assets/felt-fibers.webp came back ${page.hits['/assets/felt-fibers.webp']}`);
+    // Sic Bo's dice sit in the rendered dome: the tray behind them, the glass over them, and neither takes a tap
+    if (route === 'sicbo') {
+      const d = await page.evaluate(() => ['::before', '::after'].map((p) => { const s = getComputedStyle(document.querySelector('.sb-dice'), p); return { img: s.backgroundImage, pe: s.pointerEvents }; }));
+      for (const [i, name] of ['dome-tray', 'dome-glass'].entries()) {
+        if (!d[i].img.includes(`table/${name}.webp`)) fail(`${route}: the dice have no ${name} (${d[i].img.slice(0, 80)})`);
+        else if (d[i].pe !== 'none') fail(`${route}: ${name} takes taps`);
+        else if (page.hits[`/assets/table/${name}.webp`] !== 200) fail(`${route}: assets/table/${name}.webp came back ${page.hits[`/assets/table/${name}.webp`]}`);
+      }
+    }
     if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
     await page.close();
   }
   ok(`felt: ${FELT_GAMES.length + ROW_GAMES.length} routes checked`);
+
+  // Shut the Box's flip tiles are rendered maple (css/shutboxskin.css)
+  for (const route of ['shutbox', 'shutboxboost']) {
+    const page = await open(route);
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.sbx-tile')).backgroundImage.includes('shutbox-tiles.webp'), null, { timeout: 5000 }).catch(() => fail(`${route}: the tiles have no rendered wood`));
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/shutbox-tiles.webp'] !== 200) fail(`${route}: assets/pieces/shutbox-tiles.webp came back ${page.hits['/assets/pieces/shutbox-tiles.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('shut the box: the tiles are rendered wood');
+
+  // Crash's rocket (js/crash-skin.js, css/crashskin.css): on the pad at rest, flying once the line has points, the fireball when the graph is
+  // marked crashed. The line and the mark are written by hand, so the check does not wait for a round.
+  for (const route of ['crash', 'crashboost']) {
+    const page = await open(route);
+    await page.waitForSelector('.crash-rocket[data-state]', { timeout: 5000 }).catch(() => {});
+    const seen = await page.evaluate(async () => {
+      const r = document.querySelector('.crash-rocket');
+      const svg = document.querySelector('.crash-graph');
+      if (!r || !svg) return 'no rocket';
+      const next = () => new Promise((ok) => setTimeout(ok, 50));
+      const out = [r.dataset.state];
+      svg.querySelector('.line').setAttribute('d', 'M0 160L150 90L300 20'); await next(); out.push(r.dataset.state);
+      svg.classList.add('crashed'); await next(); out.push(r.dataset.state);
+      return out.join(',');
+    });
+    if (seen !== 'ready,flying,crashed') fail(`${route}: the rocket went ${seen}, expected ready,flying,crashed`);
+    await page.waitForTimeout(300);
+    for (const path of ['/assets/pieces/rocket.webp', '/assets/pieces/flame.webp', '/assets/mines/pieces.webp']) if (page.hits[path] !== 200) fail(`${route}: ${path.slice(1)} came back ${page.hits[path]}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('crash: the rocket waits, flies and blows up with the graph');
+
+  // Craps' puck: OFF at rest, ON while the log holds a point step and no win or lose step, OFF again once the round is decided. The log steps are
+  // written by hand here, so the check does not wait for a throw to set a point.
+  for (const route of ['craps', 'crapsboost']) {
+    const page = await open(route);
+    const faces = await page.evaluate(() => {
+      const f = document.querySelector('.craps-felt'), log = f.querySelector('.craps-log');
+      const face = () => (getComputedStyle(f, '::after').backgroundImage.match(/table\/puck-(on|off)\.webp/) || [])[1] || 'none';
+      const step = (kind) => log.append(Object.assign(document.createElement('span'), { className: `craps-step ${kind}`, textContent: kind }));
+      const seen = [face()];
+      step('point'); seen.push(face());
+      step('win'); seen.push(face());
+      return seen.join(',');
+    });
+    await page.waitForTimeout(400);
+    if (faces !== 'off,on,off') fail(`${route}: the puck went ${faces}, expected off,on,off`);
+    for (const name of ['puck-off', 'puck-on']) if (page.hits[`/assets/table/${name}.webp`] !== 200) fail(`${route}: assets/table/${name}.webp came back ${page.hits[`/assets/table/${name}.webp`]}`);
+    await page.close();
+  }
+  ok('felt: the Craps puck is OFF, ON for a point, OFF after');
 
   // Craps prints its one bet along the TOP edge, behind the dice, the status line and the roll log (the bottom edge is where the log lands: the first version sat there
   // and collided). The other felts keep the label off (it says BLACKJACK PAYS 3 TO 2).
@@ -145,20 +212,14 @@ server.listen(0, async () => {
       const f = document.querySelector('.craps-felt');
       if (!f) return null;
       const b = getComputedStyle(f, '::before');
-      const wl = getComputedStyle(f, '::after');
       const fb = f.getBoundingClientRect();
-      return { content: b.content, top: b.top, z: b.zIndex, iso: getComputedStyle(f).isolation, dice: document.querySelector('.craps-dice').getBoundingClientRect().top - fb.top,
-        wall: { img: wl.backgroundImage, h: wl.height, z: wl.zIndex, w: wl.width, pos: wl.position, border: getComputedStyle(f).borderTopWidth } };
+      return { content: b.content, top: b.top, z: b.zIndex, iso: getComputedStyle(f).isolation, dice: document.querySelector('.craps-dice').getBoundingClientRect().top - fb.top };
     });
     if (!r) fail(`${route}: no .craps-felt`);
     else {
       if (!r.content.includes('PASS LINE')) fail(`${route}: the felt prints no pass line (${r.content})`);
       if (r.top !== '4px' || r.z !== '-1' || r.iso !== 'isolate') fail(`${route}: the legend is not on the back wall behind the contents (${r.top}, z ${r.z}, ${r.iso})`);
       if (r.dice < 26) fail(`${route}: the dice start ${r.dice} px down, too near the legend`);
-      // the back wall: one rendered tile repeated along the top edge, behind the label (z -2 against -1), ending where the dice begin
-      if (!r.wall.img.includes('craps/wall.webp') || r.wall.pos !== 'absolute' || r.wall.z !== '-2') fail(`${route}: no back wall of pyramid rubber behind the legend (${r.wall.img.slice(0, 60)}, ${r.wall.pos}, z ${r.wall.z})`);
-      if (r.wall.h !== '22px') fail(`${route}: the back wall is ${r.wall.h} tall, not the 22 px that ends where the dice begin`);
-      if (parseFloat(r.wall.h) + parseFloat(r.wall.border) > r.dice) fail(`${route}: the back wall (${r.wall.h} under a ${r.wall.border} rail) runs into the dice, which start ${r.dice} px down`);
     }
     await page.close();
   }

@@ -125,6 +125,14 @@ export function playedText(n) {
   return !n ? 'not played yet' : n === 1 ? 'played once' : `played ${n} times`;
 }
 
+// "Set today" or "Set Dec 3" for a best whose day is on record (bests from before 2026-12-23 carry none).
+const setOn = (day) => {
+  if (!day) return null;
+  if (day === store.today()) return 'Set today';
+  const [y, m, d] = day.split('-').map(Number);
+  return `Set ${new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+};
+
 /** One game's card: its cover, best and stars. The whole card is the link to the game. */
 function card(g, st, isPick) {
   const best = st.arcade.best[g.id];
@@ -143,7 +151,8 @@ function card(g, st, isPick) {
     h('strong', { class: 'arcade-card-name', text: g.name }),
     h('span', { class: 'arcade-stars', role: 'img', 'aria-label': `${stars} of 3 stars` }, [0, 1, 2].map((i) => h('i', { class: i < stars ? 'on' : '', text: '★' }))),
     h('span', { class: 'arcade-card-best', text: best == null ? 'Not played' : `Best: ${best} ${g.unit}` }),
-    h('span', { class: 'arcade-card-next', text: next == null ? 'All three stars' : `Next star at ${next}` })));
+    h('span', { class: 'arcade-card-next', text: next == null ? 'All three stars' : `Next star at ${next}` }),
+    best != null && st.arcade.bestOn?.[g.id] ? h('span', { class: 'arcade-card-when', text: setOn(st.arcade.bestOn[g.id]) }) : null));
 }
 
 export function mount(root) {
@@ -159,7 +168,7 @@ export function mount(root) {
   // Bests add up: the points-scoring bests summed (slabs are left out). Nothing when no such game has a best.
   const bestSum = ARCADE_GAMES.filter((g) => g.unit === 'points' && st.arcade.best[g.id] != null).reduce((sum, g) => sum + st.arcade.best[g.id], 0);
   const bestsText = bestSum > 0 ? `Bests add up to ${bestSum.toLocaleString('en-US')} points.` : '';
-  const totalsText = totalPlays === 0 ? 'No plays yet.' : `${totalPlays} ${totalPlays === 1 ? 'play' : 'plays'}${topPoints > 0 ? ` · best ${topPoints.toLocaleString('en-US')} points` : ''}`;
+  const totalsText = totalPlays === 0 ? 'No plays yet. Pick any card and have a go.' : `${totalPlays} ${totalPlays === 1 ? 'play' : 'plays'}${topPoints > 0 ? ` · best ${topPoints.toLocaleString('en-US')} points` : ''}`;
   const byId = {};
   const rows = ARCADE_GAMES.map((g) => {
     const best = st.arcade.best[g.id];
@@ -300,6 +309,7 @@ export function mount(root) {
       h('p', { class: 'arcade-latest muted small', text: arcadeLatestText(st) }),
       playedToday,
       h('p', { class: 'arcade-totals', text: totalsText }),
+      h('p', { class: 'arcade-star-total muted small', text: `${ARCADE_GAMES.reduce((n, g) => n + starsFor(g.id, st.arcade.best[g.id]), 0)} of ${ARCADE_GAMES.length * 3} stars earned.` }),
       h('p', { class: 'arcade-bests muted small', text: bestsText }),
       h('p', { class: 'arcade-xp muted small', text: `Mini-games have paid ${st.arcade.xp || 0} XP.` }),
       h('p', { class: 'arcade-firsts muted small', text: firstsText }),

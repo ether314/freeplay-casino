@@ -2,6 +2,72 @@
 
 - The dice boxes and the face buttons of Face Pick and the Two to Five Faces games show the top of the ivory casino die: black dimpled pips and rounded edges, in place of the old bead dice and text symbols.
 
+## Features lane: new titles and counts (2026-12-23)
+
+- A level that gives you a new title says so.
+- The daily bonus says how many times you have claimed it.
+- Whack-a-Gem's start card shows your best.
+
+## Features lane: the record to beat (2026-12-23)
+
+- Gem Echo and Lockpick name your record on their start cards.
+
+## Art lane: casino dice for Yacht and Shut the Box, wooden flip tiles (2026-12-23)
+
+- Yacht and Shut the Box roll the casino's ivory dice.
+- Shut the Box's tiles are maple blocks on brass pins.
+
+## Features lane: records worth seeing (2026-12-23)
+
+- Stack Tower's start card names your tallest tower.
+- A Gem Pairs game with no miss is headed "Perfect pairs".
+- The Progress page names the biggest daily chest you have opened.
+
+## Features lane: your stars, and when (2026-12-23)
+
+- The Arcade page counts your stars out of 27, and each card says when its best was set.
+- High Striker says how close your best swing came.
+
+## Art lane: a rocket in Crash (2026-12-23)
+
+- A modeled rocket rides Crash's climb, flame and all, and goes up in a fireball when it crashes.
+
+## Features lane: how the round went (2026-12-23)
+
+- Lockpick says how many guesses you had to spare.
+- Quick Draw says how many points more or fewer you made than last time.
+- Whack-a-Gem says how many golden gems you caught.
+
+## Art lane: a puck on the Craps table (2026-12-23)
+
+- Craps has a modeled puck beside the dice: OFF on the come-out, turned to ON while a point is running.
+
+## Features lane: more from each round (2026-12-23)
+
+- After a wrong gem in Gem Echo, "Show again" plays the sequence once more.
+- Gem Catch says how many crowns you caught, and Stack Tower your longest run of perfect drops.
+
+## Art lane: Sic Bo's dice dome (2026-12-23)
+
+- Sic Bo's three dice sit in a modeled brass tray under a glass cover, and it jolts when they roll.
+
+## Features lane: what you have found, and where the week stands (2026-12-23)
+
+- Gem Pairs lines up the pairs you have found under the grid.
+- The lobby's strip shows how many of the week's challenges are done.
+- "Next:" names the achievement you are closest to, once one is more than half done.
+
+## Art lane: modeled table rails (2026-12-23)
+
+- The felt tables and card slabs have path-traced rails: padded leather, stitches, brass piping and lacquered mahogany.
+- Craps has a modeled back wall of rubber pyramids.
+
+## Features lane: your quickest tap and today's bests (2026-12-23)
+
+- Quick Draw's start card shows the quickest single tap you have ever made.
+- Opening a second or later chest in a week says which one it was.
+- The Progress page marks a best you set today.
+
 ## Art lane: a real rope in Tightrope (2026-12-23)
 
 - Tightrope's walker is a gold ball on a hemp rope.

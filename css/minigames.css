@@ -1814,7 +1814,8 @@ body .view .pg-page .btn.btn-danger:hover {
   font-weight: 700;
   font-size: 0.85rem;
 }
-.arcade-card-next {
+.arcade-card-next,
+.arcade-card-when {
   color: var(--ink2, #5d4f80);
   font-size: 0.75rem;
 }
@@ -1935,6 +1936,12 @@ body .view .arcade-page .arcade-now p.arcade-next {
 @media (max-width: 367px) {
   .mg .mg-overlay { gap: 6px; padding: 12px; }
   .mg .mg-actions { margin-top: 0; }
+  /* three buttons (Gem Echo's card): the two quieter ones share a row, so none drops below the card */
+  .mg .mg-actions:has(> :nth-child(3)) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .mg .mg-actions:has(> :nth-child(3)) > .btn-primary { grid-column: 1 / -1; justify-self: center; }
+  .mg .mg-actions:has(> :nth-child(3)) > .btn-ghost { padding-inline: 6px; white-space: nowrap; min-height: 44px; }
+  /* and that card drops the next-achievement line, which the lobby and Progress carry too */
+  .mg .mg-overlay:has(.mg-actions > :nth-child(3)) .mg-next { display: none; }
 }
 
 /* ---- Marks of a best: the High Striker gauge's line, and the Arcade card's ribbon ---- */
@@ -1994,3 +2001,10 @@ html body .mg .lp-row .lp-digit.right { border-color: #7cf2b0; box-shadow: 0 0 0
 .st-mark { position: absolute; left: 6px; z-index: 2; padding: 1px 7px; border-radius: 99px; background: rgba(14, 6, 28, 0.85); color: #ffe28a; font: 800 0.75rem/1.4 var(--ui); pointer-events: none; }
 /* ---- Gem Catch: a caught crown turns the basket gold for a moment ---- */
 .gc-basket.gold { filter: brightness(1.35) drop-shadow(0 0 10px #ffd54a); }
+
+/* a best set today, on the Progress page's mini-game table (drawn here, so the cell's text stays the best alone) */
+.pg-today::after { content: 'New today'; display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 99px; background: #c9f7da; color: #0b5a2d; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+
+/* ---- Gem Pairs: the pairs found so far, in a row under the grid (it keeps its height while empty) ---- */
+.gp-found { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 28px; margin-top: 8px; }
+.gp-found img { width: 28px; height: 28px; object-fit: contain; }

@@ -119,6 +119,29 @@ export function mount(root, ctx) {
     }
   }
 
+  // From the card of a broken round: it steps aside while the whole sequence plays once more, the answer marks put away
+  // and put back after. Nothing is scored and no gem takes a tap.
+  function showAgain() {
+    const back = fr.peek();
+    const marks = pads.map((p) => ['on', 'answer', 'wrong'].filter((c) => p.classList.contains(c)));
+    pads.forEach((p) => p.classList.remove('on', 'answer', 'wrong'));
+    const said = status.textContent;
+    status.textContent = 'The sequence, once more.';
+    const step = (i) => {
+      if (i >= seq.length) {
+        marks.forEach((m, k) => m.length && pads[k].classList.add(...m));
+        status.textContent = said;
+        return back();
+      }
+      pads[seq[i]].classList.add('on');
+      later(() => {
+        pads[seq[i]].classList.remove('on');
+        later(() => step(i + 1), i + 1 < seq.length ? GAP_MS : LEAD_MS);
+      }, SHOW_MS);
+    };
+    later(() => step(0), LEAD_MS);
+  }
+
   function end(won, tapped) {
     phase = 'done';
     showing = false;
@@ -143,6 +166,7 @@ export function mount(root, ctx) {
     const card = () =>
       fr.show(heading, text, [
         { label: 'Play again', primary: true, onClick: start },
+        ...(won ? [] : [{ label: 'Show again', onClick: showAgain }]),
         { label: 'Lobby', onClick: () => (location.hash = '#/') },
       ]);
     if (won) card();
@@ -161,7 +185,8 @@ export function mount(root, ctx) {
     startRound();
   }
 
-  fr.show('Gem Echo', 'Watch the gems light up, then tap them back in the same order. Each round adds one gem.', [{ label: 'Start', primary: true, onClick: start }]);
+  const held = longestRun(store.getState().arcade.best[ID] || 0);
+  fr.show('Gem Echo', 'Watch the gems light up, then tap them back in the same order. Each round adds one gem.' + (held ? ` Your longest run: ${held} ${held === 1 ? 'gem' : 'gems'}.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

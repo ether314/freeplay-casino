@@ -42,7 +42,7 @@ const fresh = () => ({
   nextQuickAllowed: null,
   turbo: false,
   // won: every token paid back, stakes included. wins: rounds that paid more than they took. biggestWin: the most one won.
-  stats: { wagered: 0, won: 0, wins: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0, gems: 0, pairs: 0, taps: 0, cracks: 0, crowns: 0, slabs: 0, perfects: 0, guesses: 0, echoRounds: 0, memoryGames: 0, catchGames: 0, reactionGames: 0, lockpickGames: 0 },
+  stats: { wagered: 0, won: 0, wins: 0, rounds: 0, seconds: 0, biggestWin: 0, fastRounds: 0, autoRounds: 0, dailyClaims: 0, chests: 0, chestXp: 0, picks: 0, days: 0, gems: 0, pairs: 0, taps: 0, cracks: 0, crowns: 0, slabs: 0, perfects: 0, guesses: 0, echoRounds: 0, memoryGames: 0, catchGames: 0, reactionGames: 0, lockpickGames: 0, quickest: 0, chestBest: 0, bonuses: 0 },
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
@@ -443,6 +443,7 @@ export const canClaimDailyBonus = () => state.dailyBonusDay !== today();
 export function claimDailyBonus() {
   if (!canClaimDailyBonus()) return 0;
   state.dailyBonusDay = today();
+  state.stats.bonuses = (state.stats.bonuses || 0) + 1; // XP bonuses claimed in all
   state.xp += DAILY_BONUS_XP;
   save();
   emit();
@@ -465,6 +466,14 @@ export function takePickXp() {
 /** Adds to a lifetime counter in stats (gems found on Gem Dig, pairs matched in Gem Pairs). Kept across a progress reset. */
 export function addLifetime(key, n) {
   state.stats[key] = (state.stats[key] || 0) + n;
+  save();
+  emit();
+}
+
+/** Keeps the quickest timed tap ever made on Quick Draw, in whole milliseconds. */
+export function noteTap(ms) {
+  if (state.stats.quickest && ms >= state.stats.quickest) return;
+  state.stats.quickest = Math.round(ms);
   save();
   emit();
 }
@@ -551,6 +560,7 @@ export function openChest() {
     state.stats.chests += 1;
     state.week.chests = (state.week.chests || 0) + 1; // this week's chests
     state.stats.chestXp = (state.stats.chestXp || 0) + xp; // counted with the chest, so "XP a chest" stays a true average
+    state.stats.chestBest = Math.max(state.stats.chestBest || 0, xp); // the biggest chest so far
   }
   state.xp += xp;
   save();
@@ -653,7 +663,11 @@ export function importProgress(raw) {
   state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
   state.chestDay = [state.chestDay, clean.chestDay].filter(Boolean).sort().pop() || null;
   state.pickDay = [state.pickDay, clean.pickDay].filter(Boolean).sort().pop() || null;
-  for (const k of Object.keys(state.stats)) state.stats[k] = Math.max(state.stats[k] || 0, (clean.stats && clean.stats[k]) || 0);
+  for (const k of Object.keys(state.stats)) {
+    const [here, theirs] = [state.stats[k] || 0, (clean.stats && clean.stats[k]) || 0];
+    // every total keeps the larger; the quickest tap keeps the smaller of the two that exist
+    state.stats[k] = k === 'quickest' && here && theirs ? Math.min(here, theirs) : Math.max(here, theirs);
+  }
   if (clean.week.start && clean.week.start === state.week.start) {
     for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
     state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];

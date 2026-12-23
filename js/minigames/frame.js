@@ -212,7 +212,17 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     const first = board.matches('[tabindex]') ? board : board.querySelector('button:not(:disabled), select, [tabindex="0"]');
     (first || board).focus({ preventScroll: true });
   };
-  return { el, board, stage, score, time, best, show, hide, clock, later: clock.later, dispose };
+  // The result card steps aside so the board can show something (it stays unusable), then comes back as it was, with the
+  // focus where it had been. Returns the call that brings it back.
+  const peek = () => {
+    const held = overlay.contains(document.activeElement) ? document.activeElement : null;
+    overlay.hidden = true;
+    return () => {
+      overlay.hidden = false;
+      held?.focus({ preventScroll: true });
+    };
+  };
+  return { el, board, stage, score, time, best, show, hide, peek, clock, later: clock.later, dispose };
 }
 
 /** The best label in a game's header: "120" when there is no known perfect, "120 of 150" when there is. */
