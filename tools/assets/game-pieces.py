@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1686,6 +1686,58 @@ def p_floor_hit():
 
 def p_floor_open():
     lift("floor-open", "open")
+
+
+# ---------------- Hat Check: a felt top hat per color, tipped a little toward us, with a silk band
+def tophat(name, color):
+    front(name, 2.16, 0.62, True)
+    bpy.context.scene.view_settings.exposure = 0.3
+    _cards()
+    felt = G.textured(G.mat(color, 0.72, spec=0.25, coat=0.15), 42, 0.25, detail=6)
+    band = G.mat("#1d1726", 0.28, coat=0.9)
+    parts = [
+        lathe([(0.02, 0.0), (0.9, 0.0), (1.0, 0.04), (1.02, 0.11), (0.97, 0.15), (0.9, 0.11), (0.66, 0.1), (0.02, 0.1)], felt),  # the brim, its edge rolled up
+        lathe([(0.64, 0.08), (0.6, 0.35), (0.62, 0.85), (0.68, 1.2), (0.66, 1.3), (0.55, 1.34), (0.02, 1.36)], felt),  # the crown, flaring to the top
+        lathe([(0.655, 0.14), (0.648, 0.17), (0.627, 0.42), (0.617, 0.43)], band),
+        G.box((0.2, 0.06, 0.2), G.gold(0.2), (0, -0.665, 0.28), round_=0.02),  # the buckle
+    ]
+    pivot = bpy.data.objects.new("pivot", None)
+    bpy.context.collection.objects.link(pivot)
+    for o in parts:
+        o.parent = pivot
+    pivot.rotation_euler = (math.radians(13), 0, 0)
+
+
+def p_hat_0():
+    tophat("hat-0", "#ee5f86")
+
+
+def p_hat_1():
+    tophat("hat-1", "#f59a2e")
+
+
+def p_hat_2():
+    tophat("hat-2", "#e8c92a")
+
+
+def p_hat_3():
+    tophat("hat-3", "#66c23c")
+
+
+def p_hat_4():
+    tophat("hat-4", "#17b396")
+
+
+def p_hat_5():
+    tophat("hat-5", "#3d7ef0")
+
+
+def p_hat_6():
+    tophat("hat-6", "#9a5ce0")
+
+
+def p_hat_empty():
+    tophat("hat-empty", "#2a2533")
 
 
 def main():

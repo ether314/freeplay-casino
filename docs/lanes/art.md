@@ -17644,3 +17644,4 @@ RESULT 2026-12-23 (map colors, link up): five more medallions (`medal-f/g/h/w/n`
 RESULT 2026-12-23 (nim heaps): `match-0..2`, `match-lit`, `match-spent` (the `flame()` helper: emission fading by surface angle) through `js/gloss-skin.js`; `.nh-svg` now loads `css/glossskin.css`. Next renders: Tower Moves' rings and brass pegs, Elevator Stops' doors.
 RESULT 2026-12-23 (tower moves): `disk-0..3` from the new `lathe()` helper (a profile spun round the vertical axis), one per size; `.tm-svg` now loads `css/glossskin.css`. Next renders: Elevator Stops' doors, Hat Check's hats.
 RESULT 2026-12-23 (elevator stops): `floor-shut/hit/open` pieces and `css/liftskin.css`; cover retaken. Next renders: Hat Check's hats, then another survey of the lobby pictures.
+RESULT 2026-12-23 (hat check): `hat-0..6` and `hat-empty` (lathe brim and crown) with `css/hatskin.css`; cover retaken. Next: another survey of the screens for flat pieces.
