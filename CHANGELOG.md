@@ -1,3 +1,7 @@
+## Features lane: taps on phones only play (2026-12-23)
+
+- On a phone, fast taps in the mini-games no longer zoom the page, and holding a finger on a board no longer selects text.
+
 ## Features lane: a warning when nothing is being saved (2026-12-23)
 
 - If your browser blocks or refuses saving, the lobby and the Progress page now say your progress will not be kept.

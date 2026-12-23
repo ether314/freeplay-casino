@@ -2891,6 +2891,29 @@ const scenarios = {
     t.check('after a write succeeds the notice is gone', await strip.isHidden());
   },
 
+  async touchboards(t) {
+    // On a touch phone no mini-game stage zooms on a double tap, no board selects text on a long press, and no picture on
+    // one can be dragged off.
+    for (const id of ['dig', 'lockpick', 'strike', 'echo', 'memory', 'stack', 'reaction', 'catch', 'whack']) {
+      const page = await t.page({ width: 390 });
+      await open(page, t.base, '#/' + id);
+      await page.waitForSelector('.mg-board');
+      const bad = await page.evaluate(() => {
+        const calm = (el) => { for (let e = el; e; e = e.parentElement) if (['none', 'manipulation'].includes(getComputedStyle(e).touchAction)) return true; return false; };
+        const stage = document.querySelector('.mg-stage');
+        const out = [];
+        for (const el of [stage, ...stage.querySelectorAll('*')]) {
+          if (!calm(el)) out.push('zooms: ' + el.className);
+          if (el.closest('.mg-board') && !el.closest('select') && getComputedStyle(el).userSelect !== 'none') /* a dropdown's text cannot be selected */ out.push('selects: ' + el.className);
+          if (el.tagName === 'IMG' && el.draggable && getComputedStyle(el).pointerEvents !== 'none') out.push('drags: ' + el.getAttribute('src'));
+        }
+        return out;
+      });
+      t.check(`${id}: a finger on the stage only plays`, bad.length === 0, bad.slice(0, 4).join(', '));
+      await page.context().close();
+    }
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
