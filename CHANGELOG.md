@@ -7,6 +7,10 @@
 - The timed mini-games' rules say that switching away pauses the round.
 - Stack Tower's result says how wide your top slab was.
 
+## Art lane: Orbit Match's pieces (2026-12-23)
+
+- The typed symbols on the discs are now a rendered gold star, crown, emerald and ruby.
+
 ## Art lane: Respin Wheel is a real wheel (2026-12-23)
 
 - A rendered lacquered face with brass spokes and pegs, inside the Money Wheel's brass rim, in place of a flat pie. The wedge it lands on still lights.

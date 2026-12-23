@@ -1364,3 +1364,4 @@ Format: `date | lane | files | item unblocked | commit`
 2026-12-23, art lane changed `js/games/presswin.js` and `css/presswin.css` (games): the coin and second token carry `data-face` and an `air` class, and show renders; the words stay in the DOM. No change to odds or money.
 2026-12-23, art lane changed `js/games/waterjugs.js` and `css/waterjugs.css` (games): rendered pitchers over the water, a surface line; the drawn outline shows only if the picture fails. No change to odds or money.
 2026-12-23, art lane changed `js/games/respinwheel.js` and `css/respinwheel.css` (games): a rendered wheel face and brass rim under and over the drawn wedges. No change to odds or money.
+2026-12-23, art lane changed `css/orbitmatch.css` (games): rendered symbols over the glyphs, which stay in the DOM. CSS only.

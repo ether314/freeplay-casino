@@ -17680,4 +17680,4 @@ Next renders (open, from a sweep of all 269 screens at 390 px):
 - DONE 2026-12-23: the flat coins of Coin Pattern, First Tail, Longest Run and Roll and Flip are the rendered faces (css/coinskin.css).
 - Frog Pond already has a rendered frog and lily pads (css/frogpond.css, further down the file): no work.
 RESULT 2026-12-23: Respin Wheel's face is `rsw-face.webp` inside `assets/wheel/rim.webp`.
-Next renders (open): Orbit Match's symbols are typed glyphs (dot, diamond, crown, star) on flat discs; use the rendered gems, crown and star.
+DONE 2026-12-23: Orbit Match's symbols are the rendered star, crown, emerald and ruby (css/orbitmatch.css).
