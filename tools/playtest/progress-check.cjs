@@ -141,13 +141,13 @@ async function main() {
     JSON.stringify({ balance: 5000, xp: 120, stats: { rounds: 9 }, arcade: { best: { whack: 300 }, plays: 4 } }),
   );
   check(
-    'an older save keeps its progress and gets zeros for new counters',
+    'an older save keeps its progress, gets zeros for new counters and counts the day it is on',
     older.balance === 5000 &&
       older.xp === 120 &&
       older.arcade.best.whack === 300 &&
       older.arcade.plays === 4 &&
       older.stats.rounds === 9 &&
-      older.stats.days === 0 &&
+      older.stats.days === 1 &&
       older.arcade.xp === 0,
     JSON.stringify({ balance: older.balance, xp: older.xp, best: older.arcade.best, days: older.stats.days }),
   );
@@ -677,6 +677,8 @@ async function main() {
   const newFloor = await loadModule(undefined);
   const day1 = newFloor.getState().stats.days;
   const stale = await load(JSON.stringify({ ...base, day: YESTERDAY, stats: { ...base.stats, days: 0 } }));
+  // A save written today by code that did not count the first day: the floor has been open on one day, not none.
+  const sameDay = (await load(JSON.stringify({ ...base, day: TODAY, stats: { ...base.stats, days: 0, rounds: 3 } }))).stats.days;
   newFloor.claimDailyBonus(); // writes the save
   const walk = [day1];
   const met = [weekOnFloor.test(newFloor.getState())];
@@ -688,8 +690,8 @@ async function main() {
   }
   check(
     'days on the floor counts the first day: 1 to 7 over seven days, and Week on the floor is met on the seventh',
-    day1 === 1 && stale.stats.days === 2 && walk.join() === '1,2,3,4,5,6,7' && met.join() === 'false,false,false,false,false,false,true',
-    JSON.stringify({ day1, stale: stale.stats.days, walk, met }),
+    day1 === 1 && sameDay === 1 && stale.stats.days === 2 && walk.join() === '1,2,3,4,5,6,7' && met.join() === 'false,false,false,false,false,false,true',
+    JSON.stringify({ day1, sameDay, stale: stale.stats.days, walk, met }),
   );
 
   // 30. A new week clears this week's counters and claimed challenges, and keeps the lifetime stats and the arcade bests.

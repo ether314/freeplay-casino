@@ -152,7 +152,11 @@ function load() {
     if (!raw) return rollover(started());
     const parsed = JSON.parse(raw);
     // A save that is not an object (a number, a string, null) is treated as no save.
-    return rollover(isObj(parsed) ? sanitize(parsed, base) : started());
+    if (!isObj(parsed)) return rollover(started());
+    const saved = sanitize(parsed, base);
+    // A saved floor has been open on one day at least: a save from before the count began on the first day says 0.
+    saved.stats.days = Math.max(1, saved.stats.days);
+    return rollover(saved);
   } catch {
     // Truncated or unreadable JSON: start fresh, as before. Storage being blocked lands here too.
     return started();
