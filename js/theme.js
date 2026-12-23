@@ -10,7 +10,7 @@
 
 // The shared controls and text that css/theme.css restyles for the light page.
 const KIT = [
-  '.lobby', '.game', '.pg-page', '.pm-page',
+  '.lobby', '.game', '.pg-page', '.pm-page', '.mg', '.mg-head', '.mg-hud', '.mg-rules',
   '.game-head', '.bj-panel', '.hint', '.honest', '.muted', '.small', '.label', '.link', '.btn', '.back',
   '.chips', '.chip', '.bet-line', '.bet-amount', '.dice-message', '.ck-pays', '.pm-tools', '.pm-note',
   '.sr', '.sr-only', 'h1', 'h2', 'h3', '[hidden]', 'script', 'style', 'br', 'hr',
@@ -18,7 +18,7 @@ const KIT = [
 ].join(',');
 
 // Where marking happens: the direct children of these. Anything deeper belongs to an island or to the kit.
-const HOSTS = 'main.view, main.view > section.game, main.view > section.game > .bj-panel, main.view > section.game > .game-head, .modal > .modal-body';
+const HOSTS = 'main.view, main.view > section.game, main.view > section.game > .bj-panel, main.view > section.game > .game-head, main.view > section.mg, .modal > .modal-body';
 
 const alphaOf = (color) => {
   const m = /rgba?\(([^)]+)\)/.exec(color);
