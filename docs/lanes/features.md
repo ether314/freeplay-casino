@@ -72,9 +72,6 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Save safety and rules.** A second tab overwrites the whole save, including a break and the Turbo/Auto off switch;
-      a push counts as a win; days on the floor start at 0; three achievements are practically out of reach; import drops
-      fields; no rollover past midnight; reset farming.
 - [ ] **Lobby strip leaves room for the games.** The strip pushed the first shelf card down (347 to 427 px at 844 by 390,
       966 to 1098 px at 390 by 844) and its claim chips start below the first phone screen. Make it shorter on short
       screens, or mount it after the "Jump to the games" button. Check: `features.cjs` rewardstrip, first shelf card inside
@@ -243,6 +240,12 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Save safety and rules, 2026-12-23.** A second or older tab takes the newer save before it writes, so it cannot undo a
+  break or a Turbo and Auto off switch; a push or part return is not a win (`stats.wins`); days on the floor count the
+  first day; Lightning, Flawless pairs and Dead center are reachable; import keeps mini-game XP, last-played days and pick;
+  a tab left open past midnight rolls over; a chest or pick counts once a day across resets. Checks: `progress-check.cjs`
+  (49) and `features.cjs` multitab, midnight, leveltoastreset.
 
 - **The audit's screens, 2026-12-23.** Mini-games act on the press, wait behind dialogs and hidden tabs, show answers
   before the result card and keep keyboard focus; they sit on the light page, fit 320 px phones and show the level bar and
