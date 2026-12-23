@@ -2,6 +2,7 @@
 import { h, isModalOpen } from '../ui.js';
 import * as store from '../store.js';
 import { STARS, nextStarAt, starsFor } from '../features/medals.js';
+import { chipBurst } from '../fx.js';
 import { ACHIEVEMENTS, achievementProgress, nextInGroup } from '../features/achievements.js';
 
 // A tap this soon after Start is the second half of a double tap, not a move.
@@ -86,7 +87,7 @@ export const onPress = (act) => ({
 });
 
 // After a round, the result card shows where the player stands: the level bar and the next arcade goal.
-function standing(id) {
+function standing(id, starsBefore) {
   const st = store.getState();
   // how the best score now stands in stars, and the score the next one takes
   const got = starsFor(id, st.arcade.best[id]);
@@ -94,7 +95,7 @@ function standing(id) {
   const stars = STARS[id]
     ? h('p', { class: 'mg-stars small' },
         h('span', { class: 'mg-star-row', 'aria-hidden': 'true' }, [1, 2, 3].map((n) => h('i', { class: n <= got ? 'on' : '', text: '\u2605' }))),
-        atNext === null ? 'All 3 stars.' : `${got} of 3 stars. Next at ${atNext} ${id === 'stack' ? 'slabs' : 'points'}.`)
+        atNext === null ? (starsBefore < 3 ? 'Third star! All 3 stars.' : 'All 3 stars.') : `${got} of 3 stars. Next at ${atNext} ${id === 'stack' ? 'slabs' : 'points'}.`)
     : null;
   const level = store.levelFor(st.xp);
   const from = store.xpForLevel(level);
@@ -145,6 +146,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   };
 
   let played = false; // a round has started, so the next card is a result
+  let starsBefore = 0; // the stars the best score had when that round started
 
   // A held Enter or Space must not press the board over and over.
   board.addEventListener('keydown', (e) => {
@@ -162,12 +164,15 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   stage.addEventListener('click', guard, true);
 
   const show = (heading, text, buttons, { fromBoard } = {}) => {
+    // coins fly once, on the result of the round that earned the third star (Gem Pairs throws its own on every clear)
+    const thirdStar = played && starsBefore < 3 && starsFor(id, store.getState().arcade.best[id]) === 3;
+    if (thirdStar && id !== 'memory' && !store.getState().settings.reducedEffects) chipBurst(stage, 14);
     const pick = store.takePickXp(); // a pick play's bonus, shown once on its result
     overlay.replaceChildren(
       h('h3', { text: heading }),
       h('p', { text }),
       ...(pick ? [h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` })] : []),
-      ...(played ? [standing(id)] : []),
+      ...(played ? [standing(id, starsBefore)] : []),
       h(
         'div',
         { class: 'mg-actions' },
@@ -199,6 +204,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     overlay.hidden = true;
     board.inert = false;
     played = true;
+    starsBefore = starsFor(id, store.getState().arcade.best[id]);
     guardUntil = performance.now() + GUARD_MS;
     bringIntoView();
     if (!fromCard) return;

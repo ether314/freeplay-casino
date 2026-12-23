@@ -72,10 +72,12 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Whack-a-Gem's golden gem:** now and then one worth more that is gone sooner. Check: a seeded round shows one and
-      scores it.
-- [ ] **A third star is celebrated once** (`chipBurst`, off with reduced motion). Check: the burst on earning it, not after.
-- [ ] **Today's pick on the lobby card names your best and next star.** Check: a seeded best shows both.
+- [ ] **Stars beside each best on the Progress page's Arcade table.** Check: seeded bests show their stars.
+- [ ] **Stack Tower names a perfect run as it grows** ("3 in a row"). Check: two perfect drops show the line.
+- [ ] **Gem Catch's fast gems carry a trail,** so the hard ones can be read. Check: a fast gem has the class.
+- [ ] **Toasts over the chips after a blackjack hand at 844 by 390, seen once.** `toastclear` failed once on 2026-12-23
+      ("no toast covers a bet control", Add ₿1.00 and ₿5.00) and passed five times alone; the deal is random. Find the
+      hand that does it (a seeded deck or a taller table) and fix `js/features/stack.js`. Check: that hand in `toastclear`.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -88,12 +90,16 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 - Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
   are on screen at 320 px.
-- A mini-game medal row on the Progress page's Arcade table: the stars beside each best. Check: seeded bests show them.
-- Gem Catch speeds a gem up with a trail so the hard ones can be read. Check: a fast gem carries the class.
-- Stack Tower's perfect run is named as it grows ("3 in a row"). Check: two seeded perfect drops show the line.
+- Lockpick marks a code cracked in one guess as a feat on its result. Check: a seeded code and a first guess show the line.
+- Gem Pairs shows the best run's attempts on its start card. Check: a seeded best shows the number.
+- The chest on the lobby strip shows this week's chest count after opening. Check: the toast names it.
+- Quick Draw draws its five taps as bars on the result card. Check: five bars, the quickest marked.
+- A weekly recap on Monday: last week's rounds and XP, once. Check: a seeded last week shows one card.
 
 ## Decisions
 
+- The pick's standing (best and next star) is on the Arcade page's pick line, not the lobby card (2026-12-23): the card is
+  held to 380 px on a phone. Rejected: putting it behind the card's "More", where no one would see it.
 - High Striker's line marks the best swing of the game in play, not a saved best (2026-12-23): a swing has no saved
   record, and the arcade best is a total of five. Rejected: a new saved field for one line.
 - Gem Dig's empty cells show how many gems touch them (2026-12-23), so a round is deduction, not luck. A full field gets
@@ -240,6 +246,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Golden gem and third star (2026-12-23).** Whack-a-Gem's rare golden gem is worth 50 and hides sooner; the round that
+  earns a third star says so and throws coins (not with reduced motion or "Fewer flashes and shakes"); the Arcade page's
+  pick line names your best and next star. Checks: `features.cjs` goldgem, thirdstar, dailypick.
 
 - **Marks of a best (2026-12-23).** High Striker keeps a line at this game's best swing; Gem Echo's card names the longest
   run; Arcade cards flag a best set this week (`arcade.bestOn`, saved, imported and reset with the bests). Checks:

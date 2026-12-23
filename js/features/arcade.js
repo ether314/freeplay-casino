@@ -198,7 +198,10 @@ export function mount(root) {
     const link = byId[id].querySelector('td a');
     if (pickTag.previousSibling !== link) link.after(pickTag);
     paintRibbon(id);
-    pickText.textContent = `Today's pick: ${ARCADE_GAMES.find((g) => g.id === id).name}. ${s.pickDay === day ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`;
+    const best = s.arcade.best[id];
+    const next = nextStarAt(id, best);
+    const standing = best == null ? '' : ` Your best is ${best}: ${next === null ? 'all three stars.' : `next star at ${next}.`}`;
+    pickText.textContent = `Today's pick: ${ARCADE_GAMES.find((g) => g.id === id).name}. ${s.pickDay === day ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}${standing}`;
     pickPlay.href = '#/' + id;
     picksCount.textContent = `${s.stats.picks || 0} ${(s.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.`;
     playedToday.textContent = gamesTodayLine(s.arcade.lastPlayed, day);

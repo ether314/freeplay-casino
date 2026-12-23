@@ -15,10 +15,21 @@ const IDS = 'newhigh ladder pickthree switchgrid geartrain cheapestroute symmetr
 const EXTRA = 'twobag scratch bingo marbles penalty gemswap pachinko pickbox overunder rising alldiff bothbig eitherbig justonebig loneone allsame rps plus3 edgewalk subsetsum dialspread gapfill luckyseven walk echo strike lockpick dig bitflip tileflip'.split(' ');
 const SEED = 17;
 // the games whose board is not a dark panel marked data-isle: the arcade games (press Start, photograph the arena a moment later) and Scratch Card's grid
-const BOARD_OF = { vaultkey: '.cover-wrap', scratch: '.sc-grid', echo: '.mg-board', strike: '.mg-board', lockpick: '.mg-stage', dig: '.mg-board' };
+const BOARD_OF = { compasspick: '.cover-wrap', vaultkey: '.cover-wrap', scratch: '.sc-grid', echo: '.mg-board', strike: '.mg-board', lockpick: '.mg-stage', dig: '.mg-board' };
 const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
 // games whose picture takes some play first. Vault Key: cards are tried until one holds the key (the doors light up), then both rows are wrapped into one box
 const PREP = {
+  compasspick: async (page) => { // the brass rim sits outside the dial, so it is photographed in a box with room for it
+    await page.evaluate(() => {
+      const dial = document.querySelector('.cp2-compass'), wrap = document.createElement('div');
+      wrap.className = 'cover-wrap';
+      wrap.style.cssText = 'width:max-content;margin:0 auto;padding:22px;border-radius:26px;background:#1d1230';
+      dial.before(wrap);
+      wrap.append(dial);
+      dial.style.margin = '0';
+    });
+    await page.waitForTimeout(400);
+  },
   marbles: async (page) => { // back a marble and start, caught while they are still on the rails
     await page.locator('.mb-picks button').first().click({ timeout: 4000 });
     await page.locator('.game .gs-actions button').first().click({ timeout: 4000 });
