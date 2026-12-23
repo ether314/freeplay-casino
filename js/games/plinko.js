@@ -117,8 +117,12 @@ export function mountPlinko(root, ctx, { variant, title, subtitle, note }) {
     // On a phone held sideways (css/plinko.css sets --plk-wide there) the board is as wide as it can be and its rows move closer together to fit the
     // screen's height: with one pitch for both directions the board was 270 px wide, a bucket 16 px and its label 7 px. `sq` is the rows' pitch over
     // the columns', 1 everywhere else.
-    const wide = getComputedStyle(boardBox).getPropertyValue('--plk-wide').trim() === '1';
-    const sq = wide ? Math.min(1, Math.max(0.55, (window.innerHeight - 110) / (w * 0.94))) : 1;
+    const style = getComputedStyle(boardBox);
+    const wide = style.getPropertyValue('--plk-wide').trim() === '1';
+    // A small phone held upright (css/plinko.css sets --plk-max-h there) keeps the board's full width, so the buckets stay wide enough for their
+    // labels, and moves the rows closer until the board is that tall. At 140 px wide a 16-row bucket was 4.6 px and "10.4" spilled over three of them.
+    const maxH = parseFloat(style.getPropertyValue('--plk-max-h')) || 0;
+    const sq = wide ? Math.min(1, Math.max(0.55, (window.innerHeight - 110) / (w * 0.94))) : maxH ? Math.min(1, Math.max(0.45, maxH / (w * 0.94))) : 1;
     const hgt = Math.round(w * 0.94 * sq);
     const g = Math.min(w / (rows + 2.2), hgt / sq / (rows + 1.15));
     const gy = g * sq;
