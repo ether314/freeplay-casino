@@ -8,6 +8,9 @@
 // UNFINISHED (the round never finished, so only a refund would prove it safe and it did not refund), ERROR.
 // Usage: node tools/playtest/leave-check.cjs [--ids a,b] [--jobs 4] [--seeds 16] [--boosts] [--close] [--report FILE]
 //   --close      leave by reloading the tab instead of going to the lobby, as a closed or reloaded tab does
+//   --money      instead of leaving, play up to 60 rounds in one page and check each result line against the wallet: "You win X" must be the
+//                net gain, "Returned A of your B bet" must match both, "your stake comes back"/"push" must net 0, a loss line must net the
+//                stake. Verdicts MATCH, WRONG, UNREAD (no line it can read; look by hand), NOBET. Exit 1 on WRONG or ERROR.
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
 // LOST line on them by hand.
@@ -100,7 +103,7 @@ async function placeStake(page, id, seed) {
       p.click();
       return true;
     }, seed);
-    if (clicked && (await until(page, () => window.__lc.wagered() > 0, 1500, 10))) return true;
+    if (clicked && (await until(page, () => window.__lc.wagered() > (window.__w0 || 0), 1500, 10))) return true;
     // a game may need a choice or a number first: chips, Quick pick, a board spot or one of the choice buttons
     await page.evaluate(({ attempt, id }) => {
       const root = document.querySelector('main .game') || document.querySelector('main');
@@ -125,7 +128,7 @@ const rounds = (page) => page.evaluate(() => window.__lc.rounds());
 async function step(page, want, ms, safe = false) {
   const t = Date.now();
   for (;;) {
-    if ((await rounds(page)) > 0) return { done: true };
+    if (await page.evaluate(() => window.__lc.rounds() > (window.__r0 || 0))) return { done: true };
     if (Date.now() - t > 900) {
       const r = await page.evaluate(({ want, safe }) => {
         const L = window.__lc;
@@ -203,7 +206,47 @@ async function leaveAll(browser, base, id, seed, d) {
 // Shut the Box and Yacht leaving settles by a fixed rule, and a player who chooses can beat or lose to any of them. Each has its own playtest that leaves the game and checks what is paid.
 const OWN_CHECK = { videopoker: 'tools/playtest/videopoker.cjs', videopokerboost: 'tools/playtest/videopoker.cjs', shutbox: 'tools/playtest/shutbox.cjs', shutboxboost: 'tools/playtest/shutbox.cjs', yacht: 'tools/playtest/yacht.cjs', yachtboost: 'tools/playtest/yacht.cjs' };
 
+// --money: what the result line says must be what the wallet did. Returns null for a line it cannot read.
+function claimed(line, stake) {
+  const money = (t) => Math.round(Number(t.replace(/,/g, '')) * 100);
+  let m;
+  if ((m = line.match(/Returned ₿([\d,.]+) of your ₿([\d,.]+) bet/))) return { net: money(m[1]) - money(m[2].replace(/\.$/, '')), stake: money(m[2].replace(/\.$/, '')) };
+  if ((m = line.match(/You win ₿([\d,]+\.\d\d)/i))) return { net: money(m[1]) };
+  if ((m = line.match(/You get ₿([\d,]+\.\d\d) back/i))) return { net: money(m[1]) - stake };
+  if ((m = line.match(/\+₿([\d,]+\.\d\d)/))) return { net: money(m[1]) };
+  if ((m = line.match(/You lose ₿([\d,]+\.\d\d)/i))) return { net: -money(m[1]) };
+  if (/stake (comes )?back|\bpush\b/i.test(line)) return { net: 0 };
+  if (/\bno (win|prize|match)\b|not this time|nothing this time|dealer wins|you bust|you lose\b|^crashed at/i.test(line)) return { net: -stake };
+  return null;
+}
+
+async function moneyCheck(browser, base, id) {
+  if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `multi-step: ${OWN_CHECK[id]} checks its payments` };
+  const { ctx, page, errors } = await open(browser, base, id, 1, true);
+  let read = 0, paying = 0, unread = 0, sample = '';
+  const t0 = Date.now();
+  try {
+    for (let seed = 1; seed <= 60 && paying < 3 && Date.now() - t0 < 150000; seed++) {
+      await page.evaluate(() => { window.__r0 = window.__lc.rounds(); window.__w0 = window.__lc.wagered(); window.__b0 = window.__lc.balance(); });
+      if (!(await placeStake(page, id, seed))) { if (seed === 1) return { id, verdict: 'NOBET' }; break; }
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) { await sleep(20); const r = await step(page, null, 8000, true); if (r.done) finished = true; else if (r.timeout) break; }
+      if (!finished) return { id, verdict: 'ERROR', note: `seed ${seed}: the round did not finish` };
+      await sleep(120);
+      const d = await page.evaluate(() => ({ stake: window.__lc.wagered() - window.__w0, net: window.__lc.balance() - window.__b0, line: [...document.querySelectorAll('main .game [class*="message"], main .game [class*="-msg"], main [role="status"]')].map((e) => e.textContent.trim()).filter(Boolean)[0] || '' }));
+      if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+      if (d.net + d.stake > 0) paying++;
+      const c = claimed(d.line, d.stake);
+      if (!c) { unread++; sample = d.line; continue; }
+      read++;
+      if (c.net !== d.net || (c.stake !== undefined && c.stake !== d.stake)) return { id, verdict: 'WRONG', note: `seed ${seed}: staked ${d.stake}, wallet ${d.net}, the line says ${c.net} ("${d.line.slice(0, 100)}")` };
+    }
+    return { id, verdict: read && unread <= read ? 'MATCH' : 'UNREAD', note: `${read} read, ${paying} paying${unread ? `, ${unread} unread, e.g. "${sample.slice(0, 70)}"` : ''}` };
+  } finally { await ctx.close(); }
+}
+
 async function check(browser, base, id) {
+  if (opt.money) return moneyCheck(browser, base, id);
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
   for (let seed = 1; seed <= SEEDS; seed++) {
@@ -240,7 +283,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForSelector('a.tile', { timeout: 15000 });
     ids = await page.$$eval('a.tile', (els) => [...new Set(els.map((e) => (e.getAttribute('href') || '').replace(/^#\//, '')).filter(Boolean))]);
     await b.close();
-    if (!opt.boosts) ids = ids.filter((id) => !(id.endsWith('boost') && ids.includes(id.slice(0, -5))));
+    if (!opt.boosts && !opt.money) ids = ids.filter((id) => !(id.endsWith('boost') && ids.includes(id.slice(0, -5))));
   }
   const queue = [...ids];
   const results = [];
@@ -266,6 +309,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG ? 1 : 0;
   setImmediate(() => process.exit());
 });

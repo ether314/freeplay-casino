@@ -25,6 +25,9 @@ Read this first when you take a new game. It is the short version of what the la
 - **Per-choice games** (stay or switch, which square, how many pumps): set each choice's pay to `0.96 x outcomes / winning outcomes`; check it is an exact hundredth (Balloon Pump works only for the six targets whose 24 - k divides 2304; that is why its menu is those six).
 
 ## Pitfalls that cost time
+- **Never compute a payout from something the animation fills** (Keno paid nothing for nine hours on 2026-12-23: matches counted from `hits` before the draw
+  was shown). Count from the drawn result. `node tools/playtest/late-payout-check.cjs` catches it; `leave-check.cjs --money` compares each result line with the
+  wallet.
 - A typed apostrophe inside a single-quoted JS string breaks the file (`node --check` shows it): reword without apostrophes.
 - Do not set `dataset.band` or `dataset.isle` on a board: `js/theme.js` overwrites them. Use `rank`, `route`, `final`.
 - **Leaving mid-round must never lose the stake** (2026-12-23: 111 of 261 routes did, by `await`ing an animation and then `if (dead) return;` before paying). Use `js/games/owed.js`: once the stake is taken and the result drawn, before the first `await`, `owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); })`; call `owed.pay()` where you would have paid; in `unmount` call `owed.close()` (it also pays on `pagehide`, for a closed or reloaded tab). A decision still open: pay what the neutral choice would (stand, keep, the dealt hand), cash-out games their current cash-out; refund the stake only if nothing is revealed and every choice has the same return. Never pay more than playing could.

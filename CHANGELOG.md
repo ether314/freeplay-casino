@@ -2,6 +2,10 @@
 
 - The lobby pictures of Whack-a-Gem (it showed a mole) and Gem Catch (green pebbles) now show the faceted diamonds and gold gems the games drop.
 
+## Games lane: Roulette says what you gained (2026-12-23)
+
+- Roulette's win line and big-win banner state the net gain, as every other game does. They had stated the total returned, stake included.
+
 ## Art lane: faceted gems in the mini-games (2026-12-23)
 
 - Gem Catch, Whack-a-Gem, Gem Dig and Gem Pairs show a new rendered, faceted diamond in place of the flat drawing; Whack-a-Gem's golden gem is its own gold render instead of a tinted diamond. Gem Pairs' other seven symbols are the rendered ones too.

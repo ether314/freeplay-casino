@@ -249,10 +249,10 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     resultEl.removeAttribute('aria-busy');
     addHistory(n);
     const profit = ret - stake;
-    msgEl.textContent = ret === 0 ? `${n} ${colorOf(n)}. No win this time.` : profit > 0 ? `${n} ${colorOf(n)}. You win ${fmt(ret)}.` : `${n} ${colorOf(n)}. You get ${fmt(ret)} back.`;
+    msgEl.textContent = ret === 0 ? `${n} ${colorOf(n)}. No win this time.` : profit > 0 ? `${n} ${colorOf(n)}. You win ${fmt(profit)}.` : `${n} ${colorOf(n)}. You get ${fmt(ret)} back.`;
     if (ret >= stake * 10) {
       coinShower(120);
-      winBanner('BIG WIN', ret);
+      winBanner('BIG WIN', profit);
     }
     bets.clear();
     placedLog.length = 0;
