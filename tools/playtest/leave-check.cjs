@@ -46,7 +46,8 @@ const HELPERS = () => {
   const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
   const NAMES = /^(deal|roll|spin|flip|play|draw|walk|start race|start|race|bet|rip pack|rip|ride|launch|drop a coin|drop a ball|drop|climb|call|buy card|shoot|throw|reveal|pull|go)\b/i;
   const root = () => document.querySelector('main .game') || document.querySelector('main');
-  const TOOL = /^(½|2×|clear|max|min|paytable|auto|turbo|add|\+|−|-|stop|repeat last|rules|binder|sound|mute)\b/i;
+  // a lone +, − or - is a stepper; a signed number ("+3") is a choice, as on Random Walk
+  const TOOL = /^(½|2×|clear|max|min|paytable|auto|turbo|add|\+(?!\d)|−(?!\d)|-(?!\d)|stop|repeat last|rules|binder|sound|mute)\b/i;
   window.__lc = {
     primary() {
       const bs = [...root().querySelectorAll('button')].filter(vis);

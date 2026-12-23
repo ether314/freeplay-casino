@@ -1,0 +1,91 @@
+// Four money edges found by the 2026-12-23 review of the older decision games, each played in the browser:
+//   1. Random Walk: reloading mid-walk pays the walk already drawn (the stake is not just lost).
+//   2. Crash: an auto cash out at 2x wins when the crash point is exactly 2.00x.
+//   3. Three Card Poker: when the Play bet is refused (a break started in another tab), Play leaves the hand open instead of folding it.
+//   4. Roulette: a spin that ends while a dialog is open leaves the focus in the dialog.
+// Usage: node tools/playtest/money-edges.cjs   (run from the repo root; needs Playwright with Chromium; under a minute; exits 1 on a failure)
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..', '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); res.end(d); });
+});
+server.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  const fails = [];
+  const check = (ok, m) => { console.log((ok ? 'ok   ' : 'FAIL ') + m); if (!ok) fails.push(m); };
+  const wallet = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).balance);
+  async function open(id, { balance = 100000, draw = null, reduced = false } = {}) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+    await context.addInitScript(({ balance, draw }) => {
+      if (!sessionStorage.getItem('edges')) { localStorage.setItem('freeplay.v1', JSON.stringify({ balance })); sessionStorage.setItem('edges', '1'); }
+      // every draw returns this 32-bit number
+      if (draw !== null) Crypto.prototype.getRandomValues = function (a) { new Uint32Array(a.buffer, a.byteOffset, a.byteLength / 4).fill(draw); return a; };
+    }, { balance, draw });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(base + '#/' + id, { waitUntil: 'load' });
+    await page.waitForSelector('main .game');
+    await page.waitForTimeout(500);
+    return { context, page, errors };
+  }
+  try {
+    { // 1. every step draws +1 (an odd number), so the walk ends at +7, and picking +1 loses; an even draw ends at -7. Either way the round must be counted.
+      const { context, page, errors } = await open('walk', { draw: 1 });
+      await page.getByRole('button', { name: 'Walk ends at +1' }).click();
+      await page.getByRole('button', { name: 'Walk', exact: true }).click();
+      await page.waitForTimeout(150);
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForTimeout(500);
+      const rounds = await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).stats.rounds || 0);
+      check(rounds === 1 && !errors.length, `walk: a reload mid-walk settles the round (rounds counted: ${rounds})`);
+      await context.close();
+    }
+    { // 2. u = 520000000 / 1e9 gives 0.96 / 0.48 = 2.00
+      const { context, page, errors } = await open('crash', { draw: 520000000 });
+      await page.getByRole('button', { name: '2×', exact: true }).first().click();
+      const before = await wallet(page);
+      await page.getByRole('button', { name: /^(Start|Bet|Launch|Place)/ }).first().click();
+      await page.waitForFunction(() => /Cashed out|Crashed/.test(document.querySelector('.crash-message').textContent), null, { timeout: 20000 });
+      const said = await page.locator('.crash-message').textContent();
+      const net = (await wallet(page)) - before;
+      check(net === 500 && !errors.length, `crash: auto 2x at a 2.00x crash point wins (net ${net}, "${said}")`);
+      await context.close();
+    }
+    { // 3. a break started in a second tab refuses the Play bet in the first
+      const { context, page, errors } = await open('threecard', { reduced: true });
+      await page.getByRole('button', { name: 'Deal', exact: true }).click();
+      await page.waitForSelector('button:has-text("Fold")');
+      const other = await context.newPage();
+      await other.goto(base + '#/', { waitUntil: 'load' });
+      await other.evaluate(async () => (await import('./js/store.js')).startBreak(30));
+      await page.waitForTimeout(400);
+      await page.evaluate(() => [...document.querySelectorAll('main .game button')].find((b) => b.textContent === 'Play').click());
+      await page.waitForTimeout(600);
+      const msg = await page.locator('main .dice-message').first().textContent();
+      check(!/You folded/.test(msg) && !errors.length, `three card: a refused Play bet keeps the hand ("${msg.slice(0, 60)}")`);
+      await context.close();
+    }
+    { // 4. open a dialog while the wheel turns, after spinning by keyboard
+      const { context, page, errors } = await open('roulette');
+      await page.locator('.chip.c500, .rl-chip').first().click();
+      await page.locator('[data-key="red"], .rl-spot, .rl-bet').first().click();
+      await page.getByRole('button', { name: 'Spin', exact: true }).focus();
+      await page.keyboard.press('Enter');
+      await page.evaluate(async () => { const u = await import('./js/ui.js'); u.modal({ title: 'Edge check', body: u.h('p', { text: 'open' }), actions: [{ label: 'OK', value: 1 }] }); });
+      await page.waitForFunction(() => document.querySelector('.rl-result').textContent !== '—' && !document.querySelector('.rl-result').hasAttribute('aria-busy'), null, { timeout: 30000 });
+      await page.waitForTimeout(300);
+      const inside = await page.evaluate(() => !!document.activeElement.closest('.modal-backdrop'));
+      check(inside && !errors.length, 'roulette: the focus stays in the dialog when the spin ends');
+      await context.close();
+    }
+  } catch (e) {
+    check(false, e.message.split('\n')[0]);
+  } finally { await browser.close(); server.close(); }
+  console.log(fails.length ? `${fails.length} failure(s)` : 'all edges hold');
+  process.exit(fails.length ? 1 : 0);
+});

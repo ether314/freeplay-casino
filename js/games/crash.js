@@ -163,9 +163,10 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
   function tick() {
     if (!round) return;
     const m = climbMult();
+    // An auto cash out pays exactly its target. It is valid whenever the crash point is at or above that target, so it is tested
+    // before the crash: a tie wins, and so does a target passed during a slow frame.
+    if (autoPassed(m)) return cashOut('auto');
     if (m >= round.crash) return crashNow();
-    // An auto cash out pays exactly its target. It is valid whenever the crash point is at or above that target.
-    if (auto && m >= auto && round.crash >= auto) return cashOut('auto');
     multEl.textContent = fmtX(m);
     profitEl.textContent = '+' + fmt(Math.floor(round.stake * m) - round.stake);
     drawGraph(Math.max(m, 2));
@@ -174,10 +175,13 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
     round.raf = requestAnimationFrame(tick);
   }
 
+  const autoPassed = (m) => auto > 0 && round.crash >= auto && m >= auto;
+
   /** Settles the round at the player's chosen multiplier, or at the crash point when the player is too late. */
   function cashOut(why) {
     if (!round || round.cashedAt) return;
     const m = climbMult();
+    if (autoPassed(m)) why = 'auto'; // the target was reached first, however late this runs
     if (why !== 'auto' && m >= round.crash) return crashNow();
     const paidAt = why === 'auto' ? auto : m;
     round.cashedAt = paidAt;

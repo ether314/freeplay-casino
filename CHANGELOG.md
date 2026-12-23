@@ -1,3 +1,10 @@
+## Games lane: four money edges (2026-12-23)
+
+- Random Walk (and its Boost) no longer loses the stake if the page is reloaded or closed mid-walk.
+- Crash: an auto cash out now wins when the round crashes exactly at your target, as the stated return counts it.
+- Three Card Poker: if the Play bet is refused (a break started in another tab), the hand stays open instead of being folded.
+- Roulette leaves the keyboard in an open dialog when a spin ends.
+
 ## Art lane: real card backs on the pick games (2026-12-23)
 
 - Ace First, Card Run, Pick a Color, Pick a Rank, Pick a Suit, Plus Three, Three Color and their Boosts showed blue striped placeholders; they now wear the casino's rendered card back and faces.

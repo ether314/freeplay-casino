@@ -1,5 +1,5 @@
 // European roulette (single zero). Straight-up pays 35:1, dozens/columns 2:1, even-money 1:1.
-import { h, s, fmt, sleep, toast, reducedMotion, CURRENCY } from '../ui.js';
+import { h, s, fmt, sleep, toast, reducedMotion, CURRENCY, isModalOpen } from '../ui.js';
 import { coinShower, winBanner, resultGlow } from '../fx.js';
 import { createWheel3D } from '../wheel3d.js';
 import { webglAvailable } from '../three-kit.js';
@@ -259,7 +259,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
     busy = false;
     refresh();
     // UI-L243-1: Repeat last is the next keyboard step after a round; focus it when the spin took focus away
-    if (hadFocus && !rebetBtn.disabled) rebetBtn.focus({ preventScroll: true });
+    if (hadFocus && !rebetBtn.disabled && !isModalOpen()) rebetBtn.focus({ preventScroll: true });
   }
 
   root.append(
