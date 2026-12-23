@@ -1,3 +1,7 @@
+## Art lane: ceramic blocks at Code Breaker (2026-12-23)
+
+- Code Breaker's colors are glazed ceramic blocks, and its black and white marks are domed pegs with metal rims.
+
 ## Art lane: pearl beads at Bead String (2026-12-23)
 
 - Bead String's beads are glazed pink and aqua pearls on a gold cord.

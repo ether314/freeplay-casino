@@ -14,7 +14,10 @@ const RULES = [
   ['.wjg-jug', 'jug-glass'],
   ['.ldc-rail', 'rail-brass'],
   ['.ldc-rung', 'mb-rail'],
-  ['.lu-pt > circle, .mc-node > circle, .th-node > circle, .hp-node > circle, .cb-mark, .bds-bead.empty', 'gloss-disc'],
+  ['.lu-pt > circle, .mc-node > circle, .th-node > circle, .hp-node > circle, .bds-bead.empty', 'gloss-disc'],
+  ['.cb-peg > rect', 'cbtile'], // Code Breaker: glazed blocks by color, and domed pegs for the marks
+  ['.cb-mark.black', 'mark-black'],
+  ['.cb-mark.white', 'mark-white'],
   ['.bds-bead.b0', 'pearl-a'], // Bead String: pearly beads, pink and aqua
   ['.bds-bead.b1', 'pearl-b'],
   ['.rr-player > circle', 'medal'], // Round Robin's players: an enamel medallion each, gold for a leader
@@ -26,7 +29,12 @@ const set = (el, name, value) => { if (el.getAttribute(name) !== value) el.setAt
 
 /** The picture and the box of a shape's layer. A gear's outline is a path: its box is the circle through its tooth tips (geartrain.js). */
 function fit(shape, name) {
-  if (name.startsWith('pearl')) { // over the bead's outline too
+  if (name === 'cbtile') {
+    const g = shape.parentNode;
+    const [x, y, w, h] = box(shape);
+    return [`tile-${g.classList.contains('hidden') ? 'hid' : g.dataset.color}`, [x - 1.5, y - 1.5, w + 3, h + 3]];
+  }
+  if (name.startsWith('pearl') || name.startsWith('mark-')) { // over the shape's outline too
     const [x, y, w, h] = box(shape);
     return [name, [x - 1.5, y - 1.5, w + 3, h + 3]];
   }
