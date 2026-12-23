@@ -77,11 +77,6 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **The sort arrows on the Arcade table are not read out.** `aria-sort` already says the direction, and the ▲ or ▼ in
-      the button's name is read as a shape. Check: the button's accessible name is the column alone.
-- [ ] **The Progress page's mini-game table has column headers a screen reader can follow.** Check: each `th` has a scope.
-- [ ] **A toast is not the only word on a claim:** focus stays on something sensible after claiming on the Progress page.
-      Check: after each claim the focus is on a control in the same card.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -263,6 +258,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Tables a screen reader can follow (2026-12-23).** Every header cell on the Arcade and Progress tables is a column
+  header (`scope="col"`), and the sort arrow is hidden from the button's name (`aria-sort` says the direction). The
+  queued focus-after-a-claim item was already handled: a spent button hands focus to its card. Check: `features.cjs`
+  tableheads.
 
 - **Gem Dig by ear, the XP bar's words (2026-12-23).** A found gem is said and its cell named (it read as unchanged
   before), missed gems are named at the end, and the lobby strip's bar says the XP to the next level. Checks:

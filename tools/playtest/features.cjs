@@ -2569,6 +2569,21 @@ const scenarios = {
     t.check('the lobby bar says the XP to the next level', words === '95 XP to level 4', words);
   },
 
+  async tableheads(t) {
+    // Every column header says it is one, and a sorted column's button is named by the column alone.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40 }, plays: 1, counts: { whack: 1 } }, history: [{ t: 1, k: 'claim', g: null, a: 100, b: 100 }] } });
+    for (const route of ['#/arcade', '#/progress']) {
+      await open(page, t.base, route);
+      const heads = await page.locator('.pg-table th').evaluateAll((els) => [els.length, els.filter((e) => e.scope !== 'col').length]);
+      t.check(`${route}: every header is a column header`, heads[0] > 3 && heads[1] === 0, JSON.stringify(heads));
+    }
+    await open(page, t.base, '#/arcade');
+    const best = page.locator('button.arcade-sort[data-key="best"]');
+    await best.click();
+    const shown = await best.textContent();
+    t.check('the sorted column shows an arrow and is named without it', /^Best [▲▼]$/.test(shown) && (await page.getByRole('button', { name: 'Best', exact: true }).count()) === 1, shown);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

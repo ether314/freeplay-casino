@@ -238,7 +238,7 @@ export function balanceLine(history) {
 /** One row per local day: bets, wins, net and top-ups. Empty until there is some history. */
 function dayTable(days) {
   if (!days.length) return null;
-  const head = h('tr', {}, h('th', { text: 'Day' }), h('th', { class: 'num', text: 'Wagered' }), h('th', { class: 'num', text: 'Won' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Tokens added' }));
+  const head = h('tr', {}, h('th', { scope: 'col', text: 'Day' }), h('th', { scope: 'col', class: 'num', text: 'Wagered' }), h('th', { scope: 'col', class: 'num', text: 'Won' }), h('th', { scope: 'col', class: 'num', text: 'Net' }), h('th', { scope: 'col', class: 'num', text: 'Tokens added' }));
   const rows = days.map((d) => {
     const cls = 'num ' + (d.net > 0 ? 'up' : d.net < 0 ? 'down' : '');
     return h('tr', {}, h('td', { text: d.label }), h('td', { class: 'num', text: fmt(d.wagered) }), h('td', { class: 'num', text: fmt(d.won) }), h('td', { class: cls, text: fmtSigned(d.net) }), h('td', { class: 'num', text: fmt(d.topups) }));
@@ -774,7 +774,7 @@ export function mount(root, ctx) {
       ...trophies(st, heads.trophies).filter(Boolean),
       heads.games,
       gameRows.length
-        ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Rounds' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Biggest win' }))), h('tbody', {}, gameRows)))
+        ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'Game' }), h('th', { scope: 'col', class: 'num', text: 'Rounds' }), h('th', { scope: 'col', class: 'num', text: 'Net' }), h('th', { scope: 'col', class: 'num', text: 'Biggest win' }))), h('tbody', {}, gameRows)))
         : h('p', { class: 'muted', text: 'No rounds yet. The games you play most will be listed here.' }),
       h('h2', { class: 'pg-h3', text: `Arcade bests\u00a0· ${st.arcade.plays} plays` }),
       h(
@@ -783,7 +783,7 @@ export function mount(root, ctx) {
         h(
           'table',
           { class: 'pg-table' },
-          h('thead', {}, h('tr', {}, h('th', { text: 'Mini-game' }), h('th', { text: 'Best' }), h('th', { class: 'num', text: 'Plays' }))),
+          h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'Mini-game' }), h('th', { scope: 'col', text: 'Best' }), h('th', { scope: 'col', class: 'num', text: 'Plays' }))),
           h(
             'tbody',
             {},
@@ -805,7 +805,7 @@ export function mount(root, ctx) {
       dayTable(days) || '',
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
-        ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))
+        ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'When' }), h('th', { scope: 'col', text: 'Move' }), h('th', { scope: 'col', text: 'Where' }), h('th', { scope: 'col', text: 'Amount' }), h('th', { scope: 'col', text: 'Balance after' }))), h('tbody', {}, rows)))
         : h('p', { class: 'muted', text: filter === 'all' ? 'No chips have moved yet. Your first bet will show up here.' : 'No moves of this kind yet.' }),
       history.length > HISTORY_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-history', 'aria-expanded': String(allHistory), text: allHistory ? 'Show fewer' : `Show all ${history.length} moves`, onclick: () => { allHistory = !allHistory; render(); } }) : '',
       heads.settings,

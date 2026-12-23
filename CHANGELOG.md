@@ -1,3 +1,7 @@
+## Features lane: tables read cleanly (2026-12-23)
+
+- With a screen reader, the Arcade and Progress tables name their columns, and sort arrows are no longer read as shapes.
+
 ## Features lane: Gem Dig by ear (2026-12-23)
 
 - With a screen reader, Gem Dig says when you find a gem and where the missed ones were.
