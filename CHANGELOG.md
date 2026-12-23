@@ -1,3 +1,7 @@
+## Art lane: studs and a lacquered ball in Plinko (2026-12-23)
+
+- Plinko and its Boost version now have rendered pegs and a glossy red ball that cast shadows on the board, and a shine on the slots and recent results. The layout and colors are unchanged.
+
 ## Features lane: the mini-games respond to the press and wait for you (2026-12-23)
 
 - High Striker stopped its marker when your finger lifted, so a dead-center tap could score nothing. It now stops on the press, and so does Whack-a-Gem (two thumbs at once both count). Each High Striker swing starts at a different place, so it cannot be won by tapping on a beat without looking.
