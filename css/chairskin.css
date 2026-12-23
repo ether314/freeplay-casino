@@ -1,0 +1,16 @@
+/* Seating Chart (art lane, 2026-12-23): each seat is a velvet chair with a gilt frame (assets/pieces/chair-1.webp to chair-5.webp, one per couple, and
+   chair-empty.webp; tools/assets/game-pieces.py). The guest's label sits on an ivory place card on the chair's back, so it reads on every color.
+   js/card-skin.js loads this sheet when the row of seats appears; the game's markup is unchanged. */
+html body .sch-row { gap: 1px; }
+html body .sch-row .sch-seat {
+  display: grid; grid-template-rows: 62% 38%; place-items: center; border: 0; border-radius: 0; box-shadow: none; outline: 0;
+  background: linear-gradient(#fff6e2, #fff6e2) 50% 26% / 78% 23% no-repeat, url('../assets/pieces/chair-empty.webp') center / contain no-repeat;
+}
+html body .sch-row .sch-seat.empty { background: url('../assets/pieces/chair-empty.webp') center / contain no-repeat; opacity: 0.85; }
+html body .sch-row .sch-seat.c0 { background-image: linear-gradient(#fff6e2, #fff6e2), url('../assets/pieces/chair-1.webp'); }
+html body .sch-row .sch-seat.c1 { background-image: linear-gradient(#fff6e2, #fff6e2), url('../assets/pieces/chair-2.webp'); }
+html body .sch-row .sch-seat.c2 { background-image: linear-gradient(#fff6e2, #fff6e2), url('../assets/pieces/chair-3.webp'); }
+html body .sch-row .sch-seat.c3 { background-image: linear-gradient(#fff6e2, #fff6e2), url('../assets/pieces/chair-4.webp'); }
+html body .sch-row .sch-seat.c4 { background-image: linear-gradient(#fff6e2, #fff6e2), url('../assets/pieces/chair-5.webp'); }
+/* a couple side by side: both chairs glow gold */
+html body .sch-row .sch-seat.pair { outline: 0; box-shadow: none; filter: drop-shadow(0 0 2px #ffe08a) drop-shadow(0 0 6px rgba(242, 199, 92, 0.95)); }

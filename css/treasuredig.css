@@ -29,3 +29,6 @@
 .tdg-cell.tdg-cell.far { --p: 33.333%; color: #d9d3ea; }
 .tdg-cell.tdg-cell.near { --p: 100%; }
 .tdg-cell.tdg-cell.hit { background: url(../assets/pieces/tile-lit.webp) center / 100% 100% no-repeat; color: #1b1230; text-shadow: none; }
+
+/* A 390 by 844 phone: tighter spacing keeps the action button on screen, the longer Boost heading included. */
+@media (max-width: 480px) and (min-height: 700px) and (max-height: 880px) { body .game.treasuredig > .game-head { margin-bottom: 4px; } body .game.treasuredig > .bj-panel { margin-top: 4px; gap: 8px; } body .game.treasuredig .bet-line { row-gap: 6px; } }

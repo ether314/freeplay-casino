@@ -23,3 +23,6 @@
   .latincheck .lc-risk { grid-column: 1; grid-row: 5; margin: 0; }
   .latincheck .bj-panel { gap: 6px; }
 }
+
+/* A 390 by 844 phone: tighter spacing keeps the action button on screen, the longer Boost heading included. */
+@media (max-width: 480px) and (min-height: 700px) and (max-height: 880px) { body .game.latincheck > .game-head { margin-bottom: 4px; } body .game.latincheck > .bj-panel { margin-top: 4px; gap: 8px; } body .game.latincheck .bet-line { row-gap: 6px; } }
