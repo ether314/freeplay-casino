@@ -1,3 +1,10 @@
+## Features lane: "Your numbers" shows today first and folds the long lists (2026-12-23)
+
+- A Today card holds the daily chest, bonus, table challenge and arcade pick, says how many are done, and links to the pick. Buttons jump to Trophies, Games, History and Settings.
+- Achievements show the three nearest with progress bars and medals; the full list and the older chip history open on request.
+- The level box shows the titles ahead, with new ones at levels 15, 20, 30 and 40. Mini-game totals moved off the chest card to a tile for each game you play.
+- A button you have used reads as used, Reset is red enough to read, Import works from the keyboard, and the page keeps your filter, ticks and focus when it redraws.
+
 ## Features lane: the mini-games join the light site and fit small phones (2026-12-23)
 
 - The mini-game title, score boxes and rules are light like the rest of the site; the board keeps its dark art.
