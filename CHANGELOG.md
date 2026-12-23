@@ -1,3 +1,7 @@
+## Art lane: brass rims on Ring Echo and Compass Pick (2026-12-23)
+
+- Ring Echo's wheel and Compass Pick's dial sit in the Money Wheel's rendered brass rim with its lamps and hub, and the compass has a rendered red needle.
+
 ## Art lane: a brass balance beam and Bucket Pick's studs (2026-12-23)
 
 - Balance Beam has a brass beam, column and dishes, and Bucket Pick drops its ball through rendered studs.
