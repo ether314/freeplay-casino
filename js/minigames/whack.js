@@ -83,6 +83,7 @@ export function mount(root, ctx) {
   }
 
   let roundGold = 0; // golden gems caught this round, named on the result
+  let warned = false; // the ten-second line is said once a round
   function hit(i) {
     if (!running || fr.clock.paused) return;
     const x = holes[i];
@@ -91,6 +92,7 @@ export function mount(root, ctx) {
     const pts = PTS[kind];
     score = Math.max(0, score + pts);
     if (kind === 'bomb') cue.lose(); // a gem or a crown is sounded by the feel layer, from the score
+    if (kind === 'bomb') fr.say(`Bomb. Score ${score}.`);
     popText(x.hole, (pts > 0 ? '+' : '') + pts, kind);
     if (kind === 'gold') roundGold += 1;
     if (kind === 'gold' && !store.getState().settings.reducedEffects) winSparkles(x.hole, 10); // off with reduced motion too
@@ -113,7 +115,11 @@ export function mount(root, ctx) {
   function update() {
     const left = Math.max(0, endAt - Date.now());
     fr.time.textContent = (left / 1000).toFixed(1) + 's';
-    if (left <= 0) finish();
+    if (left <= 0) return finish();
+    if (left <= 10000 && !warned) {
+      warned = true;
+      fr.say('Ten seconds left.');
+    }
   }
 
   function start() {
@@ -122,6 +128,7 @@ export function mount(root, ctx) {
     holes.forEach(clearHole);
     score = 0;
     roundGold = 0;
+    warned = false;
     fr.score.textContent = '0';
     fr.hide();
     endAt = Date.now() + ROUND_MS;

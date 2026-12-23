@@ -2,6 +2,12 @@
 
 - Hat Check's tiles hold felt top hats, one color per letter, over an ivory check ticket.
 
+## Features lane: playable by ear (2026-12-23)
+
+- With a screen reader, Gem Pairs names each card you turn and says whether it matched.
+- Gem Echo says each sequence in words, and Quick Draw says when to tap.
+- Whack-a-Gem announces a bomb and the last ten seconds.
+
 ## Art lane: lift doors at Elevator Stops (2026-12-23)
 
 - Elevator Stops' eight floors are brass lift doors. Where the lift stops, the doors open on a lit car.
