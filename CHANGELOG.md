@@ -1,3 +1,9 @@
+## Games lane: win lines and whole hundredths (2026-12-23)
+
+- Dragon Tiger Boost's win line now states what you won (1.13 to 1), not your stake. Payments were correct.
+- Gumdrop Falls says "Paid" for the whole return, so it no longer reads as profit.
+- The wallet holds whole hundredths: some slot pays had left fractions behind.
+
 ## Features lane: today at a glance (2026-12-23)
 
 - The Progress page's Today card lists what you can still claim.
