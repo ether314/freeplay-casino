@@ -1,3 +1,7 @@
+## Art lane: Chuck-a-Luck has its cage (2026-12-23)
+
+- The three dice now sit inside a brass wire cage on two uprights with a crank, on the game screen and in the lobby picture.
+
 ## Art lane: Gem Catch's lobby picture shows the woven basket (2026-12-23)
 
 - The lobby tile had a smooth gold bowl; it now shows the basket the game draws.

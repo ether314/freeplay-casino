@@ -74,7 +74,7 @@ GAMES = {
     'sicbo': ('#5a2a86', '#12051f', 30, '#2a0f45', '#e8b830',
               [('ivory', 4, 1, 0.31, 0.57, 140, -12), ('ivory', 5, 0, 0.69, 0.57, 140, 12), ('ivory', 6, 2, 0.50, 0.44, 150, 4)], None),
     'chuckaluck': ('#b9741c', '#2b1604', 30, '#6a3a0c', '#ffd873',
-                   [('ivory', 5, 0, 0.27, 0.58, 150, -10), ('ivory', 3, 1, 0.5, 0.5, 156, 5), ('ivory', 6, 2, 0.73, 0.58, 150, 11)], None),
+                   [('ivory', 5, 0, 0.27, 0.58, 150, -10), ('ivory', 3, 1, 0.5, 0.5, 156, 5), ('ivory', 6, 2, 0.73, 0.58, 150, 11)], 'cage'),
     'dice': ('#6a3fc0', '#150a38', 28, '#2c1766', '#e8b830', [('ivory', 4, 0, 0.5, 0.52, 190, 6)], 'slider'),
     'twodice': ('#5a35b0', '#130830', 28, '#2c1766', '#e8b830',
                 [('ivory', 5, 2, 0.36, 0.55, 172, -9), ('ivory', 3, 1, 0.64, 0.52, 172, 9)], None),
@@ -212,8 +212,13 @@ def build(key):
         for i in range(14):
             x = W * 0.08 + i * (W * 0.84 / 13)
             d.ellipse((x - 5, H * 0.9 - 5, x + 5, H * 0.9 + 5), fill=(255, 240, 150, 200))
+    if extra == 'cage':   # Chuck-a-luck's brass cage (tools/assets/chuck-cage.py): its far side behind the dice, its near wires over them
+        cage = [Image.open(os.path.join(ROOT, 'assets', 'pieces', f'chuck-cage-{n}.webp')).convert('RGBA').resize((640, 233), Image.LANCZOS) for n in ('back', 'front')]
+        im.alpha_composite(cage[0], (W // 2 - 320, 138))
     for color, face, row, fx, fy, size, tilt in sorted(dice, key=lambda t: t[4]):
         put_die(im, color, face, row, W * fx, H * (fy + SEAT - 0.02 * (len(dice) <= 3)), size * (1.2 if len(dice) <= 3 else 1.0), tilt)
+    if extra == 'cage':
+        im.alpha_composite(cage[1], (W // 2 - 320, 138))
     full = im.convert('RGB')
     if MASTER_DIR:   # --master DIR: the 680 by 416 composition, before the shrink, for the render check (not shipped)
         full.save(os.path.join(MASTER_DIR, f'master-{key}.png'))
