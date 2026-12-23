@@ -14,6 +14,9 @@
 //   --break      instead of leaving, start a break with the game open: pressing its buttons must move no money (MOVED), and once the break is
 //                over the game must take a stake again (STUCK when only a fresh page can). Verdicts HELD, MOVED, STUCK, NOBET. Exit 1 on MOVED,
 //                STUCK or ERROR. Every route takes about 25 minutes.
+//   --double     instead of leaving, press every button twice at once (a phone double tap) and compare with single presses of the same seeded
+//                round: TWICE when it takes more stakes, OVERPAY when it ends richer for the same stake, DIFF (read by hand: a second Hit is a
+//                second card) for any other difference, else SAME. Exit 1 on TWICE, OVERPAY or ERROR.
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
 // LOST line on them by hand.
@@ -96,17 +99,18 @@ async function until(page, fn, ms, step = 20) {
 }
 
 /** Make the primary button usable and click it: true once the stake has left the wallet. */
-async function placeStake(page, id, seed) {
+async function placeStake(page, id, seed, twice = false) {
   for (let attempt = 0; attempt < 8; attempt++) {
-    const clicked = await page.evaluate((s) => {
+    const clicked = await page.evaluate(({ s, twice }) => {
       const p = window.__lc.primary();
       if (!p || p.disabled) return false;
       window.__seed(s * 7919 + 17); // not the page's load seed, or a Quick pick and its draw would replay each other
       window.__primary = p;
       window.__label = p.textContent.trim();
       p.click();
+      if (twice) p.click();
       return true;
-    }, seed);
+    }, { s: seed, twice });
     if (clicked && (await until(page, () => window.__lc.wagered() > (window.__w0 || 0), 1500, 10))) return true;
     // a game may need a choice or a number first: chips, Quick pick, a board spot or one of the choice buttons
     await page.evaluate(({ attempt, id }) => {
@@ -129,12 +133,12 @@ async function placeStake(page, id, seed) {
 const rounds = (page) => page.evaluate(() => window.__lc.rounds());
 
 /** The next decision the game offers: waits until the round is over (returns done) or, when nothing happens for a moment, clicks an offered choice (returns its index). */
-async function step(page, want, ms, safe = false) {
+async function step(page, want, ms, safe = false, twice = false) {
   const t = Date.now();
   for (;;) {
     if (await page.evaluate(() => window.__lc.rounds() > (window.__r0 || 0))) return { done: true };
     if (Date.now() - t > 900) {
-      const r = await page.evaluate(({ want, safe }) => {
+      const r = await page.evaluate(({ want, safe, twice }) => {
         const L = window.__lc;
         const p = window.__primary && window.__primary.isConnected ? window.__primary : L.primary();
         const c = L.candidates(p);
@@ -144,8 +148,9 @@ async function step(page, want, ms, safe = false) {
         if (i == null) { i = safe ? list.findIndex((b) => /^(stand|cash out|take|keep|collect|stay|hold|bank|stop here|reveal all)\b/i.test(b.textContent.trim())) : 0; if (i < 0) i = 0; }
         i = Math.min(i, list.length - 1);
         list[i].click();
+        if (twice) list[i].click();
         return { i };
-      }, { want, safe });
+      }, { want, safe, twice });
       if (r) return r;
     }
     if (Date.now() - t > ms) return { timeout: true };
@@ -252,6 +257,34 @@ async function breakCheck(browser, base, id) {
   } finally { await fresh.ctx.close(); }
 }
 
+// --double: the same seeded round pressed once and pressed twice, both with motion on.
+async function doubleCheck(browser, base, id) {
+  const play = async (twice) => {
+    const { ctx, page, errors } = await open(browser, base, id, 1, false);
+    try {
+      if (!(await placeStake(page, id, 1, twice))) return { nobet: true, errors };
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) {
+        await sleep(30);
+        const r = await step(page, null, 15000, false, twice);
+        if (r.done) finished = true; else if (r.timeout) break;
+      }
+      await sleep(2500); // a second round or a second payment would land by now
+      return { finished, errors, ...(await page.evaluate(() => ({ end: window.__lc.balance(), staked: window.__lc.wagered(), rounds: window.__lc.rounds() }))) };
+    } finally { await ctx.close(); }
+  };
+  const one = await play(false);
+  if (one.nobet) return { id, verdict: 'NOBET' };
+  const two = await play(true);
+  const errors = [...one.errors, ...two.errors];
+  if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+  const note = `once: staked ${one.staked} rounds ${one.rounds} ends ${one.end}; twice: staked ${two.staked} rounds ${two.rounds} ends ${two.end}`;
+  if (two.staked > one.staked || two.rounds > one.rounds) return { id, verdict: 'TWICE', note };
+  if (two.staked === one.staked && two.end > one.end) return { id, verdict: 'OVERPAY', note };
+  if (two.staked !== one.staked || two.end !== one.end || two.finished !== one.finished) return { id, verdict: 'DIFF', note };
+  return { id, verdict: 'SAME' };
+}
+
 async function moneyCheck(browser, base, id) {
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `multi-step: ${OWN_CHECK[id]} checks its payments` };
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
@@ -280,6 +313,7 @@ async function moneyCheck(browser, base, id) {
 async function check(browser, base, id) {
   if (opt.money) return moneyCheck(browser, base, id);
   if (opt.break) return breakCheck(browser, base, id);
+  if (opt.double) return doubleCheck(browser, base, id);
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
   // the finished rounds of one seed that paid something, then leaving at each point of each; null when the seed never pays
@@ -365,6 +399,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.MOVED || tally.STUCK ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY ? 1 : 0;
   setImmediate(() => process.exit());
 });
