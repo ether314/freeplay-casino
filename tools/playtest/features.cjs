@@ -2209,6 +2209,34 @@ const scenarios = {
     t.check('the golden gems are counted', got >= 50 && !!m && Number(m[2]) * 50 === Number(m[1]), text + ' | ' + got);
   },
 
+  async cardwhen(t) {
+    // A card says the day its best was set, when that is on record; the page counts the stars earned.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40, lockpick: 90, stack: 6 }, plays: 3, counts: { whack: 1, lockpick: 1, stack: 1 }, bestOn: { whack: today(), lockpick: '2020-03-09' } } } });
+    await open(page, t.base, '#/arcade');
+    const when = (id) => page.locator(`.arcade-card[data-id="${id}"] .arcade-card-when`).allTextContents();
+    t.check('today and an older day read, a best with no day says nothing', (await when('whack'))[0] === 'Set today' && (await when('lockpick'))[0] === 'Set Mar 9' && (await when('stack')).length === 0, JSON.stringify([await when('whack'), await when('lockpick'), await when('stack')]));
+    const total = await page.locator('.arcade-star-total').textContent();
+    t.check('the stars are counted over all nine', total === '6 of 27 stars earned.', total);
+  },
+
+  async strikeclose(t) {
+    // High Striker's card names the closest of the five swings. Each stop is read from the gauge itself.
+    const page = await t.page();
+    await open(page, t.base, '#/strike');
+    await start(page);
+    const stops = [];
+    for (let i = 0; i < 5; i++) {
+      await page.waitForFunction(() => document.querySelector('.hs-gauge').dataset.live === '1', null, { timeout: 6000 });
+      await page.waitForTimeout(150 + i * 90);
+      await page.locator('.hs-gauge').dispatchEvent('pointerdown', { button: 0, isPrimary: true });
+      stops.push(Number(await page.locator('.hs-gauge').getAttribute('data-pos')));
+    }
+    await finished(page, 8000);
+    const off = Math.round(Math.min(...stops.map((s) => Math.abs(s - 50))));
+    const text = await overlayText(page);
+    t.check('the closest swing is named', text.endsWith(off === 0 ? 'Closest swing: dead middle.' : `Closest swing: ${off} from the middle.`), text + ' | ' + JSON.stringify(stops));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

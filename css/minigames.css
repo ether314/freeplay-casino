@@ -1814,7 +1814,8 @@ body .view .pg-page .btn.btn-danger:hover {
   font-weight: 700;
   font-size: 0.85rem;
 }
-.arcade-card-next {
+.arcade-card-next,
+.arcade-card-when {
   color: var(--ink2, #5d4f80);
   font-size: 0.75rem;
 }

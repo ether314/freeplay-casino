@@ -77,9 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **A result names the stars still to go across all nine games.** Check: seeded bests total correctly.
-- [ ] **High Striker's card names the hardest swing ever beside this one.** Check: a seeded best reads on the card.
-- [ ] **The Arcade card shows the day each best was set.** Check: seeded `bestOn` reads on the card.
+- [ ] **Stack Tower's start card names the tallest tower.** Check: a seeded best reads "12 slabs".
+- [ ] **A perfect game of Gem Pairs gets its own heading.** Check: eight matching picks read it.
+- [ ] **The Progress page's chest row names the biggest chest ever opened.** Check: a seeded value reads.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -94,10 +94,11 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
   are on screen at 320 px.
 - Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
   `audio.js` (needs a hook from the feel lane).
-- Stack Tower's start card names the tallest tower ever. Check: a seeded best reads "12 slabs".
-- Gem Pairs: a perfect game (eight attempts) gets its own heading. Check: eight matching picks read it.
-- The Progress page's chest row shows the biggest chest ever opened. Check: a seeded value reads.
 - The daily pick's Arcade line says when tomorrow's pick changes. Check: the line names the next midnight.
+
+- The Arcade table's empty state invites a first game. Check: a new player sees the line.
+- Echo's start card names the longest run on record. Check: a seeded best reads "N gems".
+- Lockpick's start card says the fewest guesses ever. Check: a seeded best reads.
 
 ## Decisions
 
@@ -207,6 +208,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Whole-lobby runs
 
+- 2026-12-23, about 15:45 UTC, the layout sweep on the 11 lane routes: `audit.cjs all` clean (layout, contrast, keyboard,
+  arcade HUD), `text-overlap` 0 pairs at 320 and 390 px (560 and 523 boxes), `focus-contrast` 0 of 128 under 3:1.
+  Nothing to fix.
+
 - 2026-12-23, about 14:55 UTC, on `000461836`: 498 routes, no page errors, exit 0 under `SMOKE_STRICT=1`.
 
 - 2026-12-23, about 13:00 UTC (the store merge, before `77f4dd1c6`): 488 routes, no page errors, exit 0 under
@@ -254,6 +259,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Star total, set dates, closest swing (2026-12-23).** The Arcade page counts the stars earned of 27 and each card says
+  when its best was set (where on record); High Striker's card names the closest of the five swings. The queued "stars
+  still to go on a result" went to the Arcade page instead: the result card is full at 320 px. Checks: `features.cjs`
+  cardwhen, strikeclose.
 
 - **Spare guesses, the change since last time, golden gems (2026-12-23).** Lockpick's card says how many guesses were
   left, Quick Draw's how its points compare with the last round, Whack-a-Gem's how many golden gems were among the score.
