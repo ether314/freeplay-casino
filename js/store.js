@@ -313,6 +313,7 @@ export function placeBet(amount) {
 
 /** Tokens paid back: a win, a push or part of a stake. Whether the round was won is settled by finishRound. */
 export function payout(amount) {
+  amount = Math.round(amount); // whole hundredths: line and bonus pays can be fractions of one
   if (frozen || amount <= 0) return;
   pot.back += amount;
   state.balance += amount;

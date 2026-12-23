@@ -23,8 +23,11 @@ All playtests (2026-12-23): the 280 outside new-games.sh ran. Three games-lane c
 lottery-result and chuckaluck-result expected old text). Still failing and not this lane's: 3 features mini-game checks (cross-lane.md), 19 that failed the
 same way before the leave fix (art, feel and UI checks such as dice-counts, blackjack-double), long sweeps over the 280 s limit, and tools that need arguments.
 
-Next (start here): a money check for the games whose playtest never compares the amount (Keno's gap). `tools/playtest/money-check.cjs`: play seeded rounds
-on every route and fail when the result line's figure differs from the wallet's change; list the routes that never pay in 200 rounds for a hand look.
+Money check (2026-12-23, `leave-check.cjs --money`, 499 routes): 458 lines matched the wallet at first run; fixed Dragon Tiger Boost's win line (it stated the
+stake), Roulette and Gumdrop Falls (they stated the whole return as a win) and fractional payouts in 4 slots (`store.payout` rounds). The 8 UNREAD are loss
+lines without a figure. Text and dialog checks over every route: all clean after two widowed last lines (Frog Pond, Shut the Box). Next: act on the independent money review of
+the older decision games, then start the maintenance queue again from item 1.
+
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
 Queue (maintenance, in order):

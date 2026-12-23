@@ -3,6 +3,32 @@
 - Coming back to a mini-game round shows "Get ready…" for a moment before it moves again.
 - An exported progress file now includes last week's summary.
 
+## Art lane: real card backs on the pick games (2026-12-23)
+
+- Ace First, Card Run, Pick a Color, Pick a Rank, Pick a Suit, Plus Three, Three Color and their Boosts showed blue striped placeholders; they now wear the casino's rendered card back and faces.
+
+## Art lane: a real coin and die at Press Your Win (2026-12-23)
+
+- The two text ovals are now a rendered gold "H" coin, a silver "T" coin and the casino die showing the roll, with a flip and a tumble while they are in the air (not under reduced motion).
+
+## Art lane: ropes and slides you can see (2026-12-23)
+
+- Ropes and Slides and its Boost put the four jumps on the board as rendered hemp ropes and red slides, between a row of squares 7 to 12 and a row of 0 to 6 above the start.
+
+## Art lane: Bracket Pick's gems (2026-12-23)
+
+- Ruby, Sky, Moss and Sun each have their own rendered gem, on their buttons, in the winners' slots and on the lobby picture.
+
+## Games lane: win lines and whole hundredths (2026-12-23)
+
+- Dragon Tiger Boost's win line now states what you won (1.13 to 1), not your stake. Payments were correct.
+- Gumdrop Falls says "Paid" for the whole return, so it no longer reads as profit.
+- The wallet holds whole hundredths: some slot pays had left fractions behind.
+
+## Art lane: Track Pick's runners (2026-12-23)
+
+- The turtle, fox and falcon are rendered figures on their lanes (they were three identical gold dots), and the lobby picture races the same three in place of marbles.
+
 ## Art lane: a real city behind Stack Tower (2026-12-23)
 
 - The night skyline is rebuilt in Blender: three depths of buildings with window grids, water tanks and antennas, a cratered moon with its halo, stars and clouds, in place of one row of flat black blocks.

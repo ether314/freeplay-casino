@@ -60,7 +60,7 @@ export function mountBracket(root, ctx, { pays, title, pct }) {
     chipRow.querySelectorAll('button').forEach((b) => (b.disabled = busy));
     players.forEach((c) => (c.disabled = phase !== 'pick'));
   }
-  const reset = () => { [s1, s2, champ].forEach((e) => { e.textContent = '?'; e.classList.remove('on'); }); players.forEach((c) => c.classList.remove('picked', 'won', 'lost', 'out')); };
+  const reset = () => { [s1, s2, champ].forEach((e) => { e.textContent = '?'; e.classList.remove('on'); delete e.dataset.player; }); players.forEach((c) => c.classList.remove('picked', 'won', 'lost', 'out')); };
 
   function deal() {
     if (busy || dead || phase !== 'idle') return;
@@ -94,18 +94,18 @@ export function mountBracket(root, ctx, { pays, title, pct }) {
     const pause = () => sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 420);
     await pause();
     if (dead) return;
-    s1.textContent = NAMES[r.m1]; s1.classList.add('on'); players[r.m1 === 0 ? 1 : 0].classList.add('out');
+    s1.textContent = NAMES[r.m1]; s1.dataset.player = String(r.m1); s1.classList.add('on'); players[r.m1 === 0 ? 1 : 0].classList.add('out');
     message.textContent = `Match 1: ${NAMES[r.m1]} beats ${NAMES[r.m1 === 0 ? 1 : 0]}.`;
     sfx('click');
     await pause();
     if (dead) return;
-    s2.textContent = NAMES[r.m2]; s2.classList.add('on'); players[r.m2 === 2 ? 3 : 2].classList.add('out');
+    s2.textContent = NAMES[r.m2]; s2.dataset.player = String(r.m2); s2.classList.add('on'); players[r.m2 === 2 ? 3 : 2].classList.add('out');
     message.textContent = `Match 2: ${NAMES[r.m2]} beats ${NAMES[r.m2 === 2 ? 3 : 2]}.`;
     sfx('click');
     await pause();
     if (dead) return;
     const win = r.champion === k;
-    champ.textContent = NAMES[r.champion]; champ.classList.add('on');
+    champ.textContent = NAMES[r.champion]; champ.dataset.player = String(r.champion); champ.classList.add('on');
     owed.pay();
     board.classList.add('done');
     board.dataset.champion = String(r.champion);

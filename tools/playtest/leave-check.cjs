@@ -214,6 +214,7 @@ function claimed(line, stake) {
   if ((m = line.match(/You win ₿([\d,]+\.\d\d)/i))) return { net: money(m[1]) };
   if ((m = line.match(/You get ₿([\d,]+\.\d\d) back/i))) return { net: money(m[1]) - stake };
   if ((m = line.match(/\+₿([\d,]+\.\d\d)/))) return { net: money(m[1]) };
+  if ((m = line.match(/^Paid ₿([\d,]+\.\d\d)/))) return { net: money(m[1]) - stake }; // a slot's win meter: the whole return
   if ((m = line.match(/You lose ₿([\d,]+\.\d\d)/i))) return { net: -money(m[1]) };
   if (/stake (comes )?back|\bpush\b/i.test(line)) return { net: 0 };
   if (/\bno (win|prize|match)\b|not this time|nothing this time|dealer wins|you bust|you lose\b|^crashed at/i.test(line)) return { net: -stake };

@@ -31,3 +31,13 @@
   .bracketpick .dice-message { font-size: 13px; line-height: 1.25; padding: 4px 8px; }
   .bracketpick .chips .chip { width: 40px; height: 40px; font-size: 12px; }
 }
+
+/* Each entrant has its gem (art lane, assets/pieces/gem-*.webp): a ruby for Ruby, a sky-blue diamond for Sky, an emerald for Moss, a gold stone for Sun. It sits at
+   the left of the button, and goes with the name into the winners' slots. */
+.brk-player { position: relative; padding-left: 30px; }
+.brk-player::before { content: ''; position: absolute; left: 5px; top: 50%; width: 28px; height: 28px; margin-top: -14px; background: center / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)); }
+.brk-slot[data-player]::before { content: ''; width: 20px; height: 20px; margin-right: 5px; background: center / contain no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55)); }
+.brk-player[data-player='0']::before, .brk-slot[data-player='0']::before { background-image: url(../assets/pieces/gem-ruby.webp); }
+.brk-player[data-player='1']::before, .brk-slot[data-player='1']::before { background-image: url(../assets/pieces/gem-diamond.webp); }
+.brk-player[data-player='2']::before, .brk-slot[data-player='2']::before { background-image: url(../assets/pieces/gem-emerald.webp); }
+.brk-player[data-player='3']::before, .brk-slot[data-player='3']::before { background-image: url(../assets/pieces/gem-gold.webp); }

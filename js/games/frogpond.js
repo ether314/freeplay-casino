@@ -36,7 +36,7 @@ export function mountPond(root, ctx, { pays, title, pct }) {
   const strip = h('div', { class: 'frg-strip', 'aria-hidden': 'true' }, pads, frog);
   const padBtns = OFFERED.map((k, i) => h('button', { class: 'frg-bet', 'data-pad': String(k), 'data-i': String(i), disabled: true, 'aria-label': `Pad ${k}: landed on in ${COUNTS[i]} of 16, pays ${fmtX(pays[i])}`, onclick: () => pick(i) },
     h('span', { class: 'frg-name', text: `Pad ${k}` }), h('b', { text: fmtX(pays[i]) }), h('small', { text: `${COUNTS[i]} in 16` })));
-  const board = h('div', { class: 'frg-board', role: 'group', 'aria-label': 'A frog, eight lily pads and five bets' }, strip, h('div', { class: 'frg-bets' }, padBtns), h('p', { class: 'frg-note', text: 'No bets on pads 3, 4 and 5: their odds do not make a whole-cent pay.' }));
+  const board = h('div', { class: 'frg-board', role: 'group', 'aria-label': 'A frog, eight lily pads and five bets' }, strip, h('div', { class: 'frg-bets' }, padBtns), h('p', { class: 'frg-note', text: 'Pads 3, 4 and 5 take no bets: their odds would pay part of a\u00a0cent.' }));
   const message = h('div', { class: 'dice-message', text: 'Set your stake and press Deal. Then choose a pad the frog will land on.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
   const dealBtn = h('button', { class: 'btn btn-primary big', text: 'Deal', onclick: () => deal() });

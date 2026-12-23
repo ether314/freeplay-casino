@@ -25,8 +25,9 @@ const FACES = [
   ['.bhd-card:not(.empty)', 'b', 'span'],
 ];
 // a card whose whole text is a rank and a suit ("K♥"): the pick games' cards and Let It Ride's
-const WHOLE = ['.lr-card', '.pr-card[style*="width:76px"]'];
-const BACKS = ['.tcp-card.back', '.card > .card-inner > .back'];
+const WHOLE = ['.lr-card', '.pr-card[style*="width:76px"]', '.af-card', '.cr-card'];
+// (`.pr-back` only inside a pick game's slot: Pack Rip has its own `.pr-back`)
+const BACKS = ['.tcp-card.back', '.card > .card-inner > .back', '.pr-slot > .pr-back', '.af-back', '.cr-back'];
 
 // the stages the games draw on, each with the sheet that dresses it: the table felt and the card rows (css/feltskin.css), Roulette's walnut stage (css/roulettestage.css), Keno's lottery balls (css/kenoballs.css), Lucky Wheel's stage (css/wheelstage.css), and the small slots'
 // reel boxes (css/slotskin.css), and every slot page's win screen (css/slotwin.css). A sheet loads once, when the first of its stages appears.
