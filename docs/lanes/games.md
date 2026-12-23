@@ -28,7 +28,12 @@ Done when each new game plays in the lobby and its simulator output matches the 
   95.92 (as written) and Boost 102.02, 102.03, 101.97 (README updated); simulate-all now reports such rows as SAMPLED on the simulator's own tolerance.
 - Bet bar below the fold at 533 by 768: 49 routes to 16 (the large slot stages, left for the art lane). Check: `node tools/ui/fold-check.cjs --width 533 --height 768`
   (run the whole list: it also checks the gap above each stage).
-- Queue (next, in order): (1) next Vision game (candidates: Casino War, Fan-Tan, Limbo).
+- Shipped: Fan-Tan and Fan-Tan Boost (beads raked in fours; Fan, Tan, Kwok, Nim, Three, each exactly 96% or 102%; `tools/playtest/fantan.cjs`). Rejected from the
+  old candidates: Casino War (Dragon Tiger is already that duel) and Limbo (Crash with an automatic cash-out).
+- Queue (next, in order; each with a simulator, a playtest and `leave-check`): (1) Faro: a bet on a rank, a pair of cards per turn, one card wins and one loses;
+  (2) Shut the Box: roll, close tiles that add to the roll, a solver states the return with best play; (3) Trente et Quarante: two rows of cards dealt past 30,
+  the row nearer 31 wins.
+- Vision: Yacht (hold and re-roll five dice on a category paytable, solved exactly), Boule (the nine-number casino wheel).
 
 ## State on 2026-12-09
 

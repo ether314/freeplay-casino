@@ -4,6 +4,10 @@
 - Cracking Lockpick's code on the first guess is now called out.
 - Gem Pairs tells you your best (fewest attempts) before you start.
 
+## Games lane: new game Fan-Tan and Fan-Tan Boost
+
+- Fan-Tan and Fan-Tan Boost: beads under a brass bowl, raked away in fours; five kinds of bet, with a board that shows which numbers win, push or lose.
+
 ## Features lane: easier to read at a glance (2026-12-23)
 
 - The Progress page shows the stars beside each mini-game best.
