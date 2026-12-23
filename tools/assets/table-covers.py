@@ -26,7 +26,6 @@ GAMES = {
     'bridgehands': ('#fbe45a', '#7a5a00', 26, 470, (0.0, 0.0, 1.0, 1.0)),
     # the four that are not felts, from scripted play: Plinko's board with six balls in flight (its lower part, where the rows are widest), Crash's plot mid-climb
     # (the caption "Climbing... cash out any time" is cut), Mines' board with six safe cells open, Keno's board after a draw (picks, hits and misses; no banner)
-    'plinko': ('#19c3d6', '#032a33', 26, 430, (0.0, 0.2, 1.0, 1.0)),
     'crash': ('#ff4f8b', '#3a0618', 26, 520, (0.0, 0.0, 1.0, 0.9)),
     'mines': ('#2ecf7a', '#04301a', 26, 330, (0.0, 0.0, 1.0, 1.0)),
     # Lucky Wheel: the walnut stage with the wheel and its brass pointer (the message line under the wheel is cut)

@@ -1,4 +1,4 @@
-// Captures the felt or board of nine table and card games in play (and Plinko, Crash, Mines and Keno, which need scripted play), for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
+// Captures the felt or board of nine table and card games in play (and Crash, Mines and Keno, which need scripted play; Plinko's card is a Blender render, tools/assets/game-covers.py), for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
 // stream (every crypto.getRandomValues draw comes from one fixed generator), so a capture is the same hand every time. The cards are composed into
 // covers by tools/assets/table-covers.py.
 //   node tools/assets/table-covers.cjs <out dir> [--only baccarat,roulette]     (needs Playwright with Chromium; about a minute)
@@ -18,8 +18,7 @@ const GAMES = {
   threecard: ['.tcp-felt', 4, true],
   roulette: ['.rl-top', 1, false],
   bridgehands: ['.bhd-board', 7, true],
-  // the four that need scripted play (SCRIPTS below)
-  plinko: ['.plk-board', 3, false],
+  // the three that need scripted play (SCRIPTS below)
   crash: ['.crash-screen', 4, false],
   mines: ['.mn-grid', 6, false],
   keno: ['.kn-board', 5, false],
@@ -35,12 +34,6 @@ const sinSpin = async (page) => {
 };
 const SCRIPTS = {
   pride: sinSpin, greed: sinSpin, wrath: sinSpin, envy: sinSpin, sloth: sinSpin, gluttony: sinSpin, lust: sinSpin,
-  // six balls dropped 260 ms apart, captured while they are still falling and have lit the pegs they struck
-  plinko: async (page) => {
-    const b = page.locator('.game button.btn-primary').first();
-    for (let i = 0; i < 6; i++) { await b.click().catch(() => {}); await page.waitForTimeout(260); }
-    await page.waitForTimeout(500);
-  },
   // the climb, captured at 2.6x and before it crashes (seed 4 climbs past 3x)
   crash: async (page) => {
     await page.locator('.game button.btn-primary:has-text("Bet")').first().click();

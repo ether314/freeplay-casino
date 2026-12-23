@@ -1,3 +1,7 @@
+## Art lane: a real Plinko board in the lobby (2026-12-23)
+
+- Plinko's lobby picture was a screenshot of the flat board. It is now a rendered one: a gold rim, chrome pegs, glossy balls mid-drop and raised enamel buckets.
+
 ## Features lane: a line to beat (2026-12-23)
 
 - Stack Tower marks the height of your best tower.

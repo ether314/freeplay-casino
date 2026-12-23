@@ -23,6 +23,7 @@ COLORS = {
     "dartaim": ("#c0303a", "#30060a"), "frogpond": ("#5bb83a", "#0d2a08"), "sealedbid": ("#8a3a5a", "#2a0a18"), "lottery": ("#3a5ad0", "#0a1240"),
     # the race and the free-play games
     "horses": ("#2e9a4a", "#06240f"), "gemstack": ("#5a4ac8", "#120c38"), "gembreaker": ("#8a3ab8", "#220a34"), "reaction": ("#6a52c8", "#160c3a"),
+    "plinko": ("#19c3d6", "#032a33"),
     "catch": ("#3a5ab8", "#0c1238"), "stack": ("#b0508a", "#2a0c2c"), "whack": ("#7a4ac0", "#1a0c34"), "memory": ("#b0405a", "#2c0a16"),
 }
 
@@ -1466,6 +1467,32 @@ def s_memory():
         p.use_smooth = False
     for x, y, r in ((-0.85, 1.0, 0.2), (0.9, -0.55, 0.15)):
         prism(star_points(r, r * 0.22, 4), 0.02, mat("#fff6d0", 0.3, emit=3.0), (x, y, 0.45), round_=0)
+
+
+def s_plinko():
+    """The Plinko board as an object: a navy lacquered panel in a gold rim, chrome studs, three red balls on their way down and enamel buckets, red at the
+    edges to yellow in the middle as the game's own row is."""
+    studio(12, 8.9, (0, 0, 2.4))
+    box((6.5, 0.36, 4.55), lacquer("#0e1c3c", 0.22), (0, 0.25, 2.42), round_=0.2)
+    tube([(x, 0.02, 2.42 + y) for x, y in rounded_rect(6.5, 4.55, 0.24)], 0.085, gold(0.16), cyclic=True, smooth=False)
+    chrome = steel(0.08)
+    dx, dz, top = 0.52, 0.385, 4.22
+    for r in range(8):
+        n = 3 + r
+        for i in range(n):
+            sphere(0.092, chrome, ((i - (n - 1) / 2) * dx, -0.02, top - r * dz))
+    heat = ("#f0143c", "#ff4a1e", "#ff7a14", "#ffa40c", "#ffc80a", "#ffe21a")
+    for i in range(11):
+        box((0.5, 0.34, 0.42), lacquer(heat[5 - abs(i - 5)], 0.12), ((i - 5) * 0.545, -0.06, 0.66), round_=0.11)
+    red = lacquer("#e80f36", 0.08)
+    trail = mat("#ff5a72", 0.5, emit=1.1)
+    # (where each ball is, and the way it came)
+    for x, z, fx, fz in ((0.02, 4.5, 0.0, 1.0), (0.82, 2.85, -0.7, 0.72), (-1.35, 1.17, 0.45, 0.9)):
+        sphere(0.215, red, (x, -0.32, z))
+        for k, rad in enumerate((0.07, 0.05, 0.032)):
+            d = 0.34 + k * 0.17
+            if z + fz * d < 4.66:
+                sphere(rad, trail, (x + fx * d, -0.3, z + fz * d))
 
 
 def main():
