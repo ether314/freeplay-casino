@@ -1617,10 +1617,13 @@ const scenarios = {
     await start(page);
     await due();
     await shown();
+    const slabs = () => page.locator('.st-block').count();
+    const before = await slabs();
     await page.keyboard.press('Space');
     await page.keyboard.press('Enter');
     await page.waitForTimeout(200);
     t.check('Space and Enter at the reality check choose nothing', (await brk()) === 0 && (await open_()) === 1, `breakUntil ${await brk()}, dialogs ${await open_()}`);
+    t.check('nor do they reach the game behind it (no slab drops)', (await slabs()) === before && (await page.locator('.mg-overlay:not([hidden])').count()) === 0, `slabs ${before} then ${await slabs()}`);
     await page.waitForTimeout(600);
     await page.keyboard.press('Shift+Tab');
     t.check('Shift+Tab from the dialog reaches Keep playing, not the page behind', (await focused()) === 'Keep playing', await focused());
