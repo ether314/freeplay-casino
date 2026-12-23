@@ -1880,3 +1880,14 @@ body .view .pg-page .btn.btn-danger:hover {
     background: #fff6d6;
   }
 }
+/* The pick button is a full button here: undo the negative margins app.css gave the old small one, which now overlap "Try next". */
+body .view .arcade-page a.arcade-play-pick {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: 4px;
+  padding-block: 10px;
+}
+body .view .arcade-page .arcade-now p.arcade-next {
+  margin-top: 16px; /* its link has a 52px tap box that reaches 14px above the line */
+}
