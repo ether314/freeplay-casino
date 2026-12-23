@@ -153,6 +153,9 @@ export function startAchievements() {
   ready = true;
   // A change from another tab was swept there. Sweeping it here too would write from a tab that only needs to redraw.
   store.subscribe((_, remote) => { if (!remote) sweep(); });
+  // Time on the floor grows without a store change (the once-a-second count redraws nothing), so it is looked at on its own.
+  const looking = setInterval(sweep, 10000);
+  looking?.unref?.(); // the Node checks must be able to finish
   // A level-up toast, once per level reached. Loading the page never toasts: it starts from the level already reached.
   let level = store.levelFor(store.getState().xp);
   store.subscribe((_, remote) => {

@@ -12,6 +12,7 @@ const COLOURS = ['ruby', 'emerald', 'topaz', 'amethyst'];
 const SHOW_MS = 450; // how long each gem stays lit while the sequence plays
 const GAP_MS = 150; // the gap between two gems
 const TAP_MS = 160; // how long a tapped gem stays lit
+const LEAD_MS = 600; // "watch" is up for a beat before the first gem lights
 const REVEAL_MS = 1300; // after a wrong tap, how long the right gem is shown before the result card
 
 /** The most a perfect game can score: round k has k gems, each worth k. */
@@ -56,7 +57,7 @@ export function mount(root, ctx) {
     status.textContent = `Round ${round} of ${ROUNDS}: watch`;
     fr.time.textContent = `${round} of ${ROUNDS}`;
     fr.score.textContent = `${score} of ${PERFECT}`;
-    showFrom(0);
+    later(() => showFrom(0), LEAD_MS);
   }
 
   function showFrom(i) {

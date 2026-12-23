@@ -47,13 +47,18 @@ export function mount(root, ctx) {
   let matched = 0;
   let attempts = 0;
   let busy = false;
+  let waiting = null; // a card tapped while a pair was still being looked at: it turns when the pair is done
   let running = false;
   let timers = [];
 
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
   function flip(c) {
-    if (!running || busy || c.up || c.gone) return;
+    if (!running || c.up || c.gone) return;
+    if (busy) {
+      waiting = c;
+      return;
+    }
     c.up = true;
     c.el.classList.add('up');
     open.push(c);
@@ -74,6 +79,7 @@ export function mount(root, ctx) {
         open = [];
         busy = false;
         if (matched === SYMBOLS.length) finish();
+        else turnWaiting();
       }, 380);
     } else {
       later(() => {
@@ -83,8 +89,15 @@ export function mount(root, ctx) {
         b.el.classList.remove('up');
         open = [];
         busy = false;
+        turnWaiting();
       }, 800);
     }
+  }
+
+  function turnWaiting() {
+    const c = waiting;
+    waiting = null;
+    if (c) flip(c);
   }
 
   function deal() {
@@ -100,6 +113,7 @@ export function mount(root, ctx) {
     });
     grid.replaceChildren(...cards.map((c) => c.el));
     open = [];
+    waiting = null;
     matched = 0;
     attempts = 0;
     fr.time.textContent = attemptsText(0);

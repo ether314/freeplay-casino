@@ -1080,6 +1080,20 @@ async function main() {
     JSON.stringify({ sent: [lifeSent.guesses, lifeSent.echoRounds], reloaded: [lifeReloaded.guesses, lifeReloaded.echoRounds], receiver: [lifeRecv.guesses, lifeRecv.echoRounds] }),
   );
 
+  const stack = await import(pathToFileURL(path.join(JS, 'minigames', 'stack.js')).href);
+  // Every height's slab, moving at 60 frames a second from anywhere, is inside the perfect window on at least one frame as
+  // it passes the spot.
+  const steppedOver = [];
+  for (let score = 0; score <= 60; score++) {
+    const speed = stack.slabSpeed(score);
+    const step = speed / 60;
+    for (let phase = 0; phase < 1; phase += 0.05) {
+      const nearest = Math.min(...Array.from({ length: 80 }, (_, k) => Math.abs((phase + k) * step - 100)));
+      if (nearest > stack.perfectWindow(speed)) { steppedOver.push(score); break; }
+    }
+  }
+  check('Stack Tower: no slab speed steps over the perfect window at 60 frames a second', steppedOver.length === 0, steppedOver.join(', '));
+
   console.log(`\n${count - failed} of ${count} checks passed.`);
   process.exitCode = failed ? 1 : 0;
 }

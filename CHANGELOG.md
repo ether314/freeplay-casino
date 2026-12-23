@@ -1,3 +1,11 @@
+## Features lane: smoother mini-games (2026-12-23)
+
+- Gem Echo shows "watch" for a moment before the first gem lights.
+- Gem Pairs no longer drops a tap made while a wrong pair is still showing: that card turns next.
+- Gem Catch's basket reaches the edge when the mouse leaves the field quickly.
+- Stack Tower: a perfect drop is still possible on fast, high slabs.
+- The time-on-the-floor achievements unlock even while you only look around.
+
 ## Features lane: the daily chest opens (2026-12-23)
 
 - Claiming the chest under the lobby banner now opens it: a shake, the lid lifts and the XP rises out. Skipped with reduced motion or "Fewer flashes and shakes".

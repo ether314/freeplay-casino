@@ -72,6 +72,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
+- [ ] **Gem Dig warm and cold hints.** An empty cell shows how many gems touch it, so digging is a skill. Check:
+      `progress-check.cjs` counts the neighbors; `features.cjs` sees the numbers on a played field.
+- [ ] **Balance line above the chip history.** An SVG line with one point per listed move. Check: `features.cjs`.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -82,18 +85,14 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- Gem Dig warm and cold hints: an empty cell shows how many gems touch it, so digging is a skill. Check: a seeded field
-  shows the right neighbor counts.
-- Gem Echo's lead-in: the first gem lights 1 ms after Start; show "Watch" for a beat first. Check: no pad lights in the
-  first 500 ms.
-- Gem Pairs keeps a tap made during the 0.8 s mismatch hold instead of dropping it. Check: a tap at 350 ms flips its
-  card when the hold ends.
-- Stack Tower's 5 px perfect window may be stepped over above about 19 slabs at 60 fps (read from the code, not tested).
-  Check: a 60 fps simulation hits the window on every slab.
-- Time-played achievements unlock only at the next store change (`tickSecond` does not emit). Check: an idle tab earns one.
-- A balance sparkline above the chip history. Check: an SVG line with one point per shown move.
-- Gem Catch: a mouse that leaves the field fast can leave the basket short of the edge. Check: a move far outside puts the
-  basket at the edge.
+- A "session so far" line on the lobby card: rounds, mini-games and XP earned this visit. Check: play two rounds, the line
+  counts them.
+- Achievement cards say when they were unlocked. Check: a seeded timestamp shows as a date on its card.
+- Each mini-game's result card names the next star and what it takes. Check: a seeded result shows the score of the next
+  star.
+- Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
+  are on screen at 320 px.
+- High Striker shows the best hit as a line on the tower. Check: a seeded best draws the line at its height.
 
 ## Decisions
 
@@ -194,6 +193,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Whole-lobby runs
 
+- 2026-12-23, about 13:00 UTC (the store merge, before `77f4dd1c6`): 488 routes, no page errors, exit 0 under
+  `SMOKE_STRICT=1`.
+
 - 2026-11-25, 02:10 UTC, the layout sweep again after the lane's commits since ce35277b (the perfect-games, slabs, crowns and codes counters, the title face, the Gem Dig gem, the Lockpick value, the High Striker band): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (678 and 627 text boxes); the Progress page alone at 390 px, 0 overlaps (237 boxes). Observation, not changed: the Progress page is now 7,865 px tall at 390 px wide, about nine phone screens of counters. Whether it should be split or grouped is the owner's call.
 
 - 2026-11-25, the layout sweep for this lane (after the Progress page and Quick Draw changes from other sessions): `text-overlap` at 320 and 390 px on the 11 lane routes, 0 overlaps (674 and 623 text boxes). `name-check` and `title-check` 0 mismatches. `text-widows`: no one-word last line on any lane route (the lobby has 94, the ui lane's). `dialog-widows` 0 one-word last lines (292 dialogs). `fold-check`: no lane route below the fold (the five cross-lane routes are listed under Decisions). `focus-return` 292 dialogs, all back on their opener. `picture-gap` 0 gaps under 10 px. The sweep found nothing to fix on this lane's screens.
@@ -236,6 +238,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Mini-game play fixes (2026-12-23).** Gem Echo waits a beat on "watch"; Gem Pairs keeps a card tapped while a wrong
+  pair shows; Gem Catch's basket follows a mouse out of the field; Stack Tower's perfect window widens with the slab's
+  speed (`perfectWindow`); time achievements unlock on an idle tab. Checks: `features.cjs` echolead, pairsqueued,
+  catchedge, timeachieve; `progress-check.cjs` (Stack).
 
 - **The daily chest opens (2026-12-23).** A claim on the lobby strip shakes a chest, lifts its lid and raises the XP out of
   it; none of it with reduced motion or "Fewer flashes and shakes" (`features.cjs`: stripclaims, stripcalm).

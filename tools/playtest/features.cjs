@@ -1641,6 +1641,65 @@ const scenarios = {
     t.check('nine different games do not', !((await state(page))?.achievements || {})['variety-10']);
   },
 
+  async echolead(t) {
+    // "Watch" is up for a beat before the first gem lights.
+    const page = await t.page();
+    await open(page, t.base, '#/echo');
+    await page.evaluate(() => {
+      let began = 0;
+      window.__lead = null;
+      document.addEventListener('click', (e) => { if (e.target.closest('.mg-overlay button')) began ||= performance.now(); }, true);
+      new MutationObserver((muts) => {
+        if (window.__lead === null && muts.some((m) => m.target.classList.contains('on'))) window.__lead = performance.now() - began;
+      }).observe(document.querySelector('.ge-grid'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
+    await start(page);
+    await page.waitForFunction(() => window.__lead !== null, null, { timeout: 10000 }).catch(() => {});
+    const lead = await page.evaluate(() => window.__lead);
+    t.check('no gem lights in the first half second', lead >= 500, `${Math.round(lead)} ms`);
+  },
+
+  async pairsqueued(t) {
+    // A card tapped while a wrong pair is still showing is not lost: it turns when the pair has gone back.
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await start(page);
+    await page.waitForTimeout(200);
+    const faces = await page.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
+    const b = faces.findIndex((f) => f !== faces[0]);
+    const c = faces.findIndex((_, i) => i !== 0 && i !== b);
+    await page.evaluate(([x, y, z]) => { const cards = document.querySelectorAll('.gp-card'); cards[x].click(); cards[y].click(); setTimeout(() => cards[z].click(), 200); }, [0, b, c]);
+    await page.waitForTimeout(400);
+    const up = () => page.locator('.gp-card').evaluateAll((els) => els.flatMap((e, i) => (e.classList.contains('up') ? [i] : [])));
+    t.check('during the look at a wrong pair only that pair is up', JSON.stringify(await up()) === JSON.stringify([0, b].sort((m, n) => m - n)), JSON.stringify(await up()));
+    await page.waitForFunction((z) => document.querySelectorAll('.gp-card.up').length === 1 && document.querySelectorAll('.gp-card')[z].classList.contains('up'), c, { timeout: 5000 }).catch(() => {});
+    t.check('then the tapped card turns by itself', JSON.stringify(await up()) === JSON.stringify([c]), JSON.stringify(await up()));
+  },
+
+  async catchedge(t) {
+    // A mouse that leaves the field in one jump still takes the basket to that edge.
+    const page = await t.page();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page, t.base, '#/catch');
+    await start(page);
+    const field = page.locator('.gc-basket').locator('..');
+    await field.scrollIntoViewIfNeeded();
+    const box = await field.boundingBox();
+    const y = box.y + box.height - 20;
+    await page.mouse.move(box.x + box.width / 2, y);
+    await page.mouse.move(Math.max(0, box.x - 150), y);
+    const at = () => page.locator('.gc-basket').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41);
+    t.check('leaving to the left puts the basket at the left edge', (await at()) === 0, String(await at()));
+  },
+
+  async timeachieve(t) {
+    // An hour on the floor unlocks while the player only looks on: nothing else changes in the save.
+    const page = await t.page({ seed: { stats: { seconds: 3598 } } });
+    await open(page, t.base, '#/progress');
+    const got = await page.waitForFunction((k) => !!JSON.parse(localStorage.getItem(k) || '{}').achievements?.['time-1h'], KEY, { timeout: 30000, polling: 500 }).then(() => true, () => false);
+    t.check('the time achievement unlocks on an idle tab', got);
+  },
+
   async echo(t) {
     // Records, inside the page, every gem that lights during a sequence (pads lit while the status says "watch"). A
     // MutationObserver sees each change, so two gems of the same colour in a row are never merged, however slow the test is.
