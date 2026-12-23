@@ -17649,3 +17649,9 @@ RESULT 2026-12-23 (roulette dolly): `dolly.webp` (glass with `film_transparent_g
 RESULT 2026-12-23 (fan-tan): `bead-a/b`, `cup`, `wand` with `css/fantanskin.css`; covers for fantan, andarbahar, shutbox and yacht through puzzle-covers (`NARROW` captures the three at a phone width). Every lobby tile now shows a photograph or render. Next: survey the other core tables (bingo, horses, lucky wheel, coin pusher, pachinko, scratch, hi-lo, plinko).
 RESULT 2026-12-23 (bingo): `bingo-ball`, `bingo-chip`, `bingo-free` with `css/bingoskin.css`; cover retaken with chips down. Coin Pusher already uses rendered coins, shelf and plate; its sparse look is the game's empty shelf, not the art. Next: Pachinko's pegs and balls, then Plinko.
 RESULT 2026-12-23 (mailbox mix): `mbx-empty`, `mbx-0..5` with `css/mailskin.css`; cover retaken. The core tables have been surveyed; the pieces left flat are small symbol strips in puzzle games already carrying the gloss skin.
+
+### Next renders (open, 2026-12-23)
+
+1. Sic Bo and Chuck-a-luck: a small rendered die on each 1 to 6 bet button, beside the figure. Check: `tools/playtest` for both games, audit and contrast on the four routes.
+2. Pachinko: brass pins from a render in place of the drawn gradient circles. Check: the Pachinko test, a before and after crop at 390 px.
+3. Roulette's betting cloth: a woven felt render under the printed cells. Check: the four roulette tests, contrast on roulette and rouletteboost.
