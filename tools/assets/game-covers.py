@@ -747,7 +747,8 @@ def s_bracketpick():
     for i, y in enumerate(ys):
         m = gold(0.22) if i == 1 else maple()
         box((1.7, 0.72, 0.3), m, (-3.1, y, 0.37), round_=0.1)
-        sphere(0.17, lacquer(["#d41420", "#1c50d0", "#10904a", "#7a3ab8"][i], 0.08), (-3.55, y, 0.56))
+        # the game's four entrants, top to bottom as its bracket lists them: Ruby, Sky, Moss, Sun
+        brilliant((RUBY_SHADES, DIAMOND_SHADES, EMERALD_SHADES, GOLD_SHADES)[i], (-3.55, y, 0.93), (-24, 0, 16), 0.34)
 
     def rail(pts):
         tube([(x, y, 0.3) for x, y in pts], 0.065, b, smooth=False)
@@ -1245,6 +1246,8 @@ def brilliant(shades, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0):
 
 
 DIAMOND_SHADES = (("#eaf8ff", 0.45), ("#bfe6ff", 0.3), ("#5fb8ff", 0.35), ("#ffffff", 0.9), ("#8fd0ff", 0.12), ("#3c8fe0", 0.25))
+RUBY_SHADES = (("#ffd0d8", 0.35), ("#ff6a7a", 0.25), ("#e0102a", 0.35), ("#ffeef0", 0.7), ("#ff3450", 0.12), ("#a40020", 0.2))
+EMERALD_SHADES = (("#d8ffe2", 0.35), ("#6fe890", 0.25), ("#0ea848", 0.35), ("#f0fff4", 0.7), ("#2ec862", 0.12), ("#067030", 0.2))
 GOLD_SHADES = (("#fff4c4", 0.45), ("#ffd04a", 0.3), ("#f09a10", 0.3), ("#fffbe8", 0.9), ("#ffc02a", 0.12), ("#c8760a", 0.2))
 
 

@@ -17668,6 +17668,6 @@ Next renders (open):
 RESULT 2026-12-23: Track Pick's runners are renders (`run-turtle/fox/falcon.webp`; `run_turtle()` and friends in game-covers.py, shared with the lobby picture).
 
 Next renders (open, from the survey of the last twelve screens):
-- Bracket Pick: a gem beside each entrant in its own color (Ruby red, Moss green, Sky blue, Sun gold), cut with `brilliant()`. Check: its playtest, audit, a crop at 390 px.
+- DONE 2026-12-23: Bracket Pick's four gems (`gem-ruby`, `gem-diamond`, `gem-emerald`, `gem-gold`), in the buttons, the winners' slots and the lobby picture.
 - Ropes and Slides: the jump squares (3 to 8, 5 to 10, 7 to 2, 11 to 4) get a small rendered rope or slide. Check: its playtest, audit at 320.
 - Press Your Win: look at the coin and die reveal mid-round; render them there if they are flat.

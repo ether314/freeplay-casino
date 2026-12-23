@@ -1,3 +1,7 @@
+## Art lane: Bracket Pick's gems (2026-12-23)
+
+- Ruby, Sky, Moss and Sun each have their own rendered gem, on their buttons, in the winners' slots and on the lobby picture.
+
 ## Art lane: Track Pick's runners (2026-12-23)
 
 - The turtle, fox and falcon are rendered figures on their lanes (they were three identical gold dots), and the lobby picture races the same three in place of marbles.
