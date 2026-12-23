@@ -18,7 +18,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from PIL.PngImagePlugin import PngInfo
 
 MASTERS = [os.path.join("assets", "track", n) for n in ("bg-track-1400.png", "bg-track-2800.png")]
@@ -30,6 +30,7 @@ TOP = 0.17       # shade at the very top edge
 TOP_SPAN = 0.36  # fraction of the height the top shade reaches down
 LIFT = 0.05      # lift at the very bottom edge
 LIFT_SPAN = 0.30
+SOFTEN = 5.5     # blur of the grass, in pixels of the 2800 master (about three quarters of a CSS pixel of the widest lane)
 
 
 def smooth(t):
@@ -67,6 +68,10 @@ def apply(path):
     a = np.asarray(im.convert("RGB")).astype(float)
     h, w = a.shape[:2]
     m = turf_mask(a)
+    # The blades of the 2026-12-23 render are finer than a lane pixel and would make each copy ten times heavier for nothing seen: soften the grass alone, so the
+    # rail, the posts and the paint stay sharp.
+    soft = np.asarray(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.GaussianBlur(SOFTEN * w / 2800))).astype(float)
+    a = a + (soft - a) * np.clip(m, 0, 1)[:, :, None]
     f = 1.0 + (factor(w, h) - 1.0) * m
     out = np.clip(a * f[:, :, None], 0, 255)
     # a little extra saturation in the lit bands keeps the stripes from reading as grey

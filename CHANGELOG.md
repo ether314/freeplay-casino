@@ -1,3 +1,7 @@
+## Art lane: Horse Race has a real course (2026-12-23)
+
+- The lanes were flat green stripes. They are now grass mown in bands, with a white running rail on posts, a winning post, and the start and finish painted on the turf.
+
 ## Art lane: Chuck-a-Luck has its cage (2026-12-23)
 
 - The three dice now sit inside a brass wire cage on two uprights with a crank, on the game screen and in the lobby picture.
