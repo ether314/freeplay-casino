@@ -19,6 +19,13 @@ const BOARD_OF = { compasspick: '.cover-wrap', vaultkey: '.cover-wrap', scratch:
 const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
 // games whose picture takes some play first. Vault Key: cards are tried until one holds the key (the doors light up), then both rows are wrapped into one box
 const PREP = {
+  nimheaps: async (page) => { // full heaps, so the picture shows plenty of matches
+    for (let i = 0; i < 14 && await page.locator('.nh-stick').count() < 12; i++) {
+      await page.locator('.game button.btn-primary.big').first().click({ timeout: 4000 });
+      await page.waitForFunction(() => !document.querySelector('.game button.btn-primary.big').disabled, null, { timeout: 15000 });
+      await page.waitForTimeout(500);
+    }
+  },
   codebreaker: async (page) => { // a hand that shows at least three of the four blocks
     for (let i = 0; i < 12 && await page.evaluate(() => new Set([...document.querySelectorAll('.cb-peg')].map((g) => g.dataset.color)).size < 3); i++) {
       await page.locator('.game button.btn-primary.big').first().click({ timeout: 4000 });

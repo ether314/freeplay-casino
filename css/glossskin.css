@@ -40,3 +40,9 @@
 
 /* Bead String: the beads hang on a gold cord (js/gloss-skin.js draws the beads) */
 html body .bds-ring { stroke: #b9954c; stroke-width: 2.5; }
+
+/* Nim Heaps: the matches are renders (js/gloss-skin.js); the flat sticks under them go unpainted */
+html body .nh-stick, html body .nh-stick.take { fill-opacity: 0; stroke: none; }
+
+/* Tower Moves: the disks are renders (js/gloss-skin.js); the flat bars under them keep only their outline */
+html body .tm-disk rect { fill-opacity: 0; }

@@ -4,6 +4,18 @@
 - Gem Echo says each sequence in words, and Quick Draw says when to tap.
 - Whack-a-Gem announces a bomb and the last ten seconds.
 
+## Art lane: lift doors at Elevator Stops (2026-12-23)
+
+- Elevator Stops' eight floors are brass lift doors. Where the lift stops, the doors open on a lit car.
+
+## Art lane: lacquered disks at Tower Moves (2026-12-23)
+
+- Tower Moves' four disks are turned, lacquered wood.
+
+## Art lane: matchsticks at Nim Heaps (2026-12-23)
+
+- Nim Heaps' sticks are matches with a head color for each heap. The winning move's matches catch fire, and a lost hand's are burnt out.
+
 ## Features lane: results read aloud (2026-12-23)
 
 - With a screen reader, every mini-game round now announces its result, and Gem Catch each life you lose.
