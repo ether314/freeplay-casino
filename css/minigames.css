@@ -2086,3 +2086,7 @@ body .mg .mg-stat.mg-ahead span { color: #6b4500; font-weight: 800; white-space:
 body .mg .mg-stat.mg-ahead strong { color: #4a2f00; }
 /* When an older best was set, under it (drawn here, so the cell's text stays the best alone). */
 body .pg-bests td[data-set]::after { content: 'set ' attr(data-set); display: block; font-size: 0.75rem; color: var(--ink2, #5d4f80); }
+/* "Yesterday," is wider than a date: with large amounts it pushed the history 1px past a 320px screen. */
+@media (max-width: 360px) {
+  body .pg-history .pg-table td:first-child { font-size: 0.7rem; }
+}
