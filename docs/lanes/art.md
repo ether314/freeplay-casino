@@ -17659,3 +17659,9 @@ RESULT 2026-12-23: mini-game gems are renders (`gem-diamond.webp`, `gem-gold.web
 RESULT 2026-12-23: Whack-a-Gem and Gem Catch covers re-rendered with the game's brilliants (now `brilliant()` in game-covers.py, shared with game-pieces.py); mole gone.
 RESULT 2026-12-23: the Urn Draw urn is a render (`urn.webp`; `urn_with_balls()` in game-covers.py, shared by the lobby picture), above the slots, hidden on screens under 700 px tall. Item 3 (roulette felt): no work needed, the cloth already sits on `felt-fibers.webp`.
 Open: `tools/playtest/hero-turn.cjs` fails on a clean main ("no hero canvas"): it reads the lobby's 3D gem card, gone since 2026-12-13, like the five checks retired on 2026-12-15.
+RESULT 2026-12-23: Quick Draw's pad is a render (`qd-domes.webp`, four states in one picture; `css/reactionskin.css`).
+
+Next renders (open):
+- DONE 2026-12-23: Balloon Pump's floor pump (`blp-pump.webp`, two frames; `.stroke` on the board for the handle), matching its lobby picture.
+- Stack Tower: the skyline behind the slabs is flat black shapes; render a dusk skyline backdrop. Check: its playtest, contrast on stack.
+- Survey the screens not yet looked at (tilematch, fourdoors, ropeslides, latticewalk, hintshop, nextcard, presswin, twinwheels, scratchsix, sealedbid, bracketpick, trackpick) and list the flat ones here.
