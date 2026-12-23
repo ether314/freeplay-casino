@@ -4,6 +4,7 @@
 //   3. Three Card Poker: when the Play bet is refused (a break started in another tab), Play leaves the hand open instead of folding it.
 //   4. Roulette: a spin that ends while a dialog is open leaves the focus in the dialog.
 //   5. Any dialog: a focus() call on a button behind it is sent back, and of two stacked dialogs the top one holds.
+//   6. Yacht: a digit key pressed after a click on a dialog's text (which leaves the focus on the page) holds no die behind it.
 // Usage: node tools/playtest/money-edges.cjs   (run from the repo root; needs Playwright with Chromium; under a minute; exits 1 on a failure)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -103,6 +104,20 @@ server.listen(0, '127.0.0.1', async () => {
         return { one, two, after, closed: document.activeElement === behind };
       });
       check(held.one && held.two === 'Fine' && held.after && held.closed && !errors.length, `dialogs keep the focus, the top one first, and let go when closed ${JSON.stringify(held)}`);
+      await context.close();
+    }
+    { // 6. a click on dialog text moves the focus to the page: the digits must still be the dialog's
+      const { context, page, errors } = await open('yacht', { reduced: true });
+      await page.getByRole('button', { name: /^Roll/ }).first().click();
+      await page.waitForFunction(() => { const d = document.querySelector('.yht-die'); return d && !d.disabled; }, null, { timeout: 10000 });
+      await page.evaluate(async () => { const u = await import('./js/ui.js'); u.modal({ title: 'Edge check', body: u.h('p', { class: 'edge-text', text: 'tap me' }), actions: [{ label: 'OK', value: 1 }] }); });
+      await page.click('.edge-text');
+      await page.keyboard.press('1');
+      const held = await page.evaluate(() => document.querySelector('.yht-die').getAttribute('aria-pressed'));
+      await page.evaluate(() => document.querySelector('.modal button').click());
+      await page.keyboard.press('1');
+      const after = await page.evaluate(() => document.querySelector('.yht-die').getAttribute('aria-pressed'));
+      check(held === 'false' && after === 'true' && !errors.length, `yacht: a digit holds no die behind a dialog (held ${held}, after closing ${after})`);
       await context.close();
     }
   } catch (e) {

@@ -3,6 +3,10 @@
 - The basket is now woven strand by strand with a twisted gold rim, where it was a dark flat tray.
 - Gem Catch's bombs were a shaded circle with an orange chip. They, and Whack-a-Gem's, are now the Mines bomb: cast iron, brass collar, twisted fuse.
 
+## Games lane: Yacht keys and dialogs (2026-12-23)
+
+- In Yacht, pressing 1 to 5 while a dialog is open no longer holds a die behind it.
+
 ## Art lane: Gem Echo's stones are properly cut (2026-12-23)
 
 - The four pads were nearly flat squares of color. Each is now a step-cut gem with visible facets, held by gold claws, and it flashes brighter when lit.

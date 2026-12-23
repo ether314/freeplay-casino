@@ -31,7 +31,13 @@ edges, all fixed (`tools/playtest/money-edges.cjs`). Random Walk had slipped pas
 fold 0). Two tabs playing at once lose no stake or payout. leave-check now searches for a paying round, so no staking game is left NOWIN (15 were).
 Dialogs now hold the keyboard themselves (`js/ui.js`, see cross-lane).
 `simulate-slots.mjs` now enumerates every stop through the game's own `evaluate()` and fails off 99% (it could not fail before).
-Next: the queue again from item 1 after other lanes' changes.
+Later, same day: all 239 `placeBet` calls test for refusal and leave the function, and no function takes two stakes, so a
+refused bet strands no money; Yacht's digit keys now ignore an open dialog. Queue (existing games only), each with its check:
+(1) sideways phones and 320x568: `tools/ui/landscape-check.cjs`, no sideways scroll, every dialog's Close reachable;
+(2) every game during a break started in another tab: pressing the main button moves no money and leaves nothing stuck once the break ends;
+(3) refused second stakes (double, split, raise, go to war): the hand stays playable, played in the browser;
+(4) 320 px: `text-widows.cjs`, `clip-scan.cjs --width 320`, no new finding on a game screen;
+(5) `audit.cjs contrast --dialogs` on the game routes: every Paytable passes.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
