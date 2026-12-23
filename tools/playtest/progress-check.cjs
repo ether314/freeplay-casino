@@ -573,6 +573,28 @@ async function main() {
     JSON.stringify({ days: dayState.stats.days, roundsToday: dayState.roundsToday, rounds: dayState.stats.rounds, day: dayState.day }),
   );
 
+  // 29b. Days on the floor counts the first day too: no save reads 1, a save from yesterday that still says 0 reads 2, and
+  // the seventh day, not the eighth, meets Week on the floor.
+  const { ACHIEVEMENTS: defs } = await import(pathToFileURL(path.join(JS, 'features', 'achievements.js')).href);
+  const weekOnFloor = defs.find((a) => a.id === 'days-7');
+  const newFloor = await loadModule(undefined);
+  const day1 = newFloor.getState().stats.days;
+  const stale = await load(JSON.stringify({ ...base, day: YESTERDAY, stats: { ...base.stats, days: 0 } }));
+  newFloor.claimDailyBonus(); // writes the save
+  const walk = [day1];
+  const met = [weekOnFloor.test(newFloor.getState())];
+  for (let d = 2; d <= 7; d++) {
+    const s = await load(JSON.stringify({ ...JSON.parse(mem.get(KEY)), day: YESTERDAY })); // the next day's page load
+    walk.push(s.stats.days);
+    met.push(weekOnFloor.test(s));
+    mem.set(KEY, JSON.stringify(s));
+  }
+  check(
+    'days on the floor counts the first day: 1 to 7 over seven days, and Week on the floor is met on the seventh',
+    day1 === 1 && stale.stats.days === 2 && walk.join() === '1,2,3,4,5,6,7' && met.join() === 'false,false,false,false,false,false,true',
+    JSON.stringify({ day1, stale: stale.stats.days, walk, met }),
+  );
+
   // 30. A new week clears this week's counters and claimed challenges, and keeps the lifetime stats and the arcade bests.
   const newWeek = await loadModule(
     JSON.stringify({

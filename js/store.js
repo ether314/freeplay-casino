@@ -62,7 +62,7 @@ function rollover(s) {
   if (s.day !== today()) {
     s.day = today();
     s.roundsToday = 0;
-    s.stats.days = (s.stats.days || 0) + 1; // days on the floor: each new local day the floor is opened
+    s.stats.days = Math.max(1, s.stats.days || 0) + 1; // days on the floor: each new local day, the first one included
     if (s.nextQuickAllowed != null) {
       s.quickAllowed = s.nextQuickAllowed;
       s.nextQuickAllowed = null;
@@ -134,17 +134,22 @@ let seen = null;
 
 function load() {
   const base = fresh();
+  // A new floor has been opened on one day already, today. (fresh() itself says 0, the default for a save without the count.)
+  const started = () => {
+    base.stats.days = 1;
+    return base;
+  };
   let raw;
   try {
     raw = localStorage.getItem(KEY);
     seen = raw;
-    if (!raw) return rollover(base);
+    if (!raw) return rollover(started());
     const parsed = JSON.parse(raw);
     // A save that is not an object (a number, a string, null) is treated as no save.
-    return rollover(isObj(parsed) ? sanitize(parsed, base) : base);
+    return rollover(isObj(parsed) ? sanitize(parsed, base) : started());
   } catch {
     // Truncated or unreadable JSON: start fresh, as before. Storage being blocked lands here too.
-    return base;
+    return started();
   }
 }
 
