@@ -1,3 +1,7 @@
+## Art lane: Gem Breaker plays in front of a sunset sea (2026-12-23)
+
+- The flat striped disc is replaced by a rendered sunset: clouds, a setting sun and water that carries its reflection.
+
 ## Art lane: real stones in Gem Stack and Gem Breaker, and a new night sky (2026-12-23)
 
 - The slabs and bricks are rendered cut stones in gold bezels, six colors, in place of plain gradient bars; Gem Breaker's paddle is a gold rod.
