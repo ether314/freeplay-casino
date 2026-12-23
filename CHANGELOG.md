@@ -3,6 +3,10 @@
 - On narrow phones the chip history and daily totals no longer run their columns together.
 - Gem Dig's start card says that a count includes the corners.
 
+## Art lane: the urn at Urn Draw (2026-12-23)
+
+- Urn Draw and its Boost show the urn the balls are drawn from: a rendered glass urn holding the game's three red, two blue and one gold.
+
 ## Features lane: today at a glance (2026-12-23)
 
 - The Progress page's Today card lists what you can still claim.

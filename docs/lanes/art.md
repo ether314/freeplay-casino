@@ -17657,3 +17657,5 @@ RESULT 2026-12-23 (mailbox mix): `mbx-empty`, `mbx-0..5` with `css/mailskin.css`
 3. Roulette's betting cloth: a woven felt render under the printed cells. Check: the four roulette tests, contrast on roulette and rouletteboost.
 RESULT 2026-12-23: mini-game gems are renders (`gem-diamond.webp`, `gem-gold.webp`; `brilliant()` in game-pieces.py). Open: the Whack-a-Gem lobby picture still shows a mole; put the gem in the hole.
 RESULT 2026-12-23: Whack-a-Gem and Gem Catch covers re-rendered with the game's brilliants (now `brilliant()` in game-covers.py, shared with game-pieces.py); mole gone.
+RESULT 2026-12-23: the Urn Draw urn is a render (`urn.webp`; `urn_with_balls()` in game-covers.py, shared by the lobby picture), above the slots, hidden on screens under 700 px tall. Item 3 (roulette felt): no work needed, the cloth already sits on `felt-fibers.webp`.
+Open: `tools/playtest/hero-turn.cjs` fails on a clean main ("no hero canvas"): it reads the lobby's 3D gem card, gone since 2026-12-13, like the five checks retired on 2026-12-15.

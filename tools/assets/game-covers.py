@@ -468,17 +468,23 @@ def s_latticewalk():
     sphere(0.3, lacquer("#12a88a", 0.05), at(0, 0, 0.7))
 
 
-def s_urndraw():
-    studio(17, 8.0, (0, 0, 1.75))
+def urn_with_balls(y0=0.6):
+    """The glass urn on its brass foot with the game's six balls in it (three red, two blue, one gold); y0 is where it stands."""
     glass = mat("#eef6ff", 0.015, trans=1.0, ior=1.3)
     prof = [(0.0, 0.62), (0.9, 0.66), (1.55, 1.1), (1.8, 1.9), (1.66, 2.65), (1.25, 3.15), (1.15, 3.3), (1.4, 3.55),
             (1.34, 3.56), (1.08, 3.32), (1.18, 3.12), (1.58, 2.62), (1.72, 1.9), (1.48, 1.14), (0.88, 0.72), (0.0, 0.7)]
-    lathe(prof, glass, (0, 0.6, 0))
-    lathe([(0.0, 0.0), (1.25, 0.0), (1.3, 0.12), (0.75, 0.3), (0.55, 0.5), (0.95, 0.64), (0.0, 0.66)], brass(), (0, 0.6, 0))
-    ring(1.4, 0.07, brass(), (0, 0.6, 3.56))
+    lathe(prof, glass, (0, y0, 0))
+    lathe([(0.0, 0.0), (1.25, 0.0), (1.3, 0.12), (0.75, 0.3), (0.55, 0.5), (0.95, 0.64), (0.0, 0.66)], brass(), (0, y0, 0))
+    ring(1.4, 0.07, brass(), (0, y0, 3.56))
     red, blue, au = lacquer("#d01020", 0.04), lacquer("#1546d8", 0.04), gold(0.14)
-    for x, y, z, m in [(-0.72, 0.4, 1.34, red), (0.04, 0.0, 1.2, au), (0.74, 0.5, 1.36, blue), (-0.4, 1.1, 1.52, blue), (0.5, 1.2, 1.55, red), (0.05, 0.55, 2.02, red)]:
-        sphere(0.45, m, (x, y, z))
+    for x, y, z, m in [(-0.72, -0.2, 1.34, red), (0.04, -0.6, 1.2, au), (0.74, -0.1, 1.36, blue), (-0.4, 0.5, 1.52, blue), (0.5, 0.6, 1.55, red), (0.05, -0.05, 2.02, red)]:
+        sphere(0.45, m, (x, y0 + y, z))
+    return red, blue, au
+
+
+def s_urndraw():
+    studio(17, 8.0, (0, 0, 1.75))
+    red, blue, au = urn_with_balls()
     for x, m in [(-2.35, red), (0.0, au), (2.35, blue)]:
         sphere(0.55, m, (x, -1.45 if x == 0 else -0.9, 0.55))
 
