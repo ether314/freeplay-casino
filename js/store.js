@@ -128,11 +128,16 @@ function sanitize(raw, base) {
   return out;
 }
 
+// Every tab of this browser shares one save. `seen` is the text this tab last read or wrote: when the stored text differs,
+// another tab has saved since, and this tab takes that copy (sync) before it writes anything.
+let seen = null;
+
 function load() {
   const base = fresh();
   let raw;
   try {
     raw = localStorage.getItem(KEY);
+    seen = raw;
     if (!raw) return rollover(base);
     const parsed = JSON.parse(raw);
     // A save that is not an object (a number, a string, null) is treated as no save.
@@ -153,13 +158,29 @@ let unsavedSeconds = 0;
 
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    const text = JSON.stringify(state);
+    localStorage.setItem(KEY, text);
+    seen = text;
   } catch {
     /* private mode etc.: keep playing in memory */
   }
 }
-function emit() {
-  listeners.forEach((fn) => fn(state));
+/** Another tab saved since this one last did: take its copy. Returns true when it did. A stored text that is not a save is left alone. */
+function sync() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw || raw === seen || !isObj(JSON.parse(raw))) return false;
+  } catch {
+    return false;
+  }
+  const xp = state.xp;
+  state = load();
+  sessionStartXp = Math.max(0, sessionStartXp + state.xp - xp); // XP made in another tab is not this visit's
+  return true;
+}
+/** `remote` is true when the change came from another tab: a listener may redraw then, and must not write. */
+function emit(remote = false) {
+  listeners.forEach((fn) => fn(state, remote));
 }
 function log(k, a) {
   state.history.push({ t: Date.now(), k, g: currentGame, a, b: state.balance });
@@ -170,6 +191,7 @@ export const getState = () => rollover(state);
 export const getSession = () => ({ ...session, net: session.won - session.wagered });
 /** XP added since this page loaded (never negative: a reset starts the count again). */
 export const sessionXp = () => Math.max(0, state.xp - sessionStartXp);
+/** Calls fn(state, remote) on every change; `remote` marks a change made in another tab (see emit). */
 export function subscribe(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
@@ -318,6 +340,7 @@ export function startBreak(minutes) {
 }
 
 export function tickSecond() {
+  if (sync()) emit(true); // a tab whose storage events were held back catches up here
   state.stats.seconds += 1;
   session.seconds += 1;
   if (++unsavedSeconds >= 15) {
@@ -563,4 +586,12 @@ export const getGameStats = () =>
     .map(([id, g]) => ({ id, rounds: g.rounds || 0, wagered: g.wagered || 0, won: g.won || 0, biggest: g.biggest || 0 }))
     .sort((a, b) => b.rounds - a.rounds || b.wagered - a.wagered);
 
-window.addEventListener('pagehide', save);
+window.addEventListener('pagehide', () => {
+  if (!sync()) save(); // a tab left open from before never writes over a newer save
+});
+window.addEventListener('storage', (e) => {
+  if (e.key === KEY && sync()) emit(true);
+});
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && sync()) emit(true); // back from the back/forward cache
+});

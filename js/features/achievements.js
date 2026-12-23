@@ -149,15 +149,16 @@ function sweep() {
 export function startAchievements() {
   sweep();
   ready = true;
-  store.subscribe(sweep);
+  // A change from another tab was swept there. Sweeping it here too would write from a tab that only needs to redraw.
+  store.subscribe((_, remote) => { if (!remote) sweep(); });
   // A level-up toast, once per level reached. Loading the page never toasts: it starts from the level already reached.
   let level = store.levelFor(store.getState().xp);
-  store.subscribe(() => {
+  store.subscribe((_, remote) => {
     const now = store.levelFor(store.getState().xp);
     if (now > level) {
       level = now;
       // The toast also says how much XP the next level needs: "Level 3 · Regular. 75 XP to level 4."
-      if (!store.getState().settings.quietToasts) toast(`Level ${now} · ${levelTitle(now)}. ${store.xpForLevel(now + 1) - store.getState().xp} XP to level ${now + 1}.`);
+      if (!remote && !store.getState().settings.quietToasts) toast(`Level ${now} · ${levelTitle(now)}. ${store.xpForLevel(now + 1) - store.getState().xp} XP to level ${now + 1}.`);
     }
   });
 }

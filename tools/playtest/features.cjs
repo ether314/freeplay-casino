@@ -495,6 +495,66 @@ const scenarios = {
     t.check('export is named with today\'s date', name === `freeplay-progress-${today}.json`, name);
   },
 
+  async multitab(t) {
+    // Tabs of one browser share one save. A tab left open from before takes the newer copy and never writes its own over it.
+    const errors = [];
+    const tab = async (ctx, hash) => {
+      const p = await ctx.newPage();
+      p.on('pageerror', (e) => errors.push(e.message));
+      await open(p, t.base, hash);
+      return p;
+    };
+    const shut = async (p) => { await p.goto('about:blank'); await p.close(); }; // leaving fires pagehide, as closing the tab does
+    const roll = async (p) => {
+      await p.locator('.chip.c500').first().click({ timeout: 3000 }).catch(() => {});
+      await p.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 3000 }).catch(() => {});
+      await p.waitForTimeout(1500);
+    };
+    const use = (p, fn) => p.evaluate(`import('/js/store.js').then((m) => { ${fn} })`);
+    const load = async () => (await t.page()).context(); // a context of its own, so one case cannot leak into the next
+
+    // 1. The newer tab plays, then closes first and the old tab second: the newer progress is still there.
+    let ctx = await load();
+    const old = await tab(ctx, '#/');
+    let newer = await tab(ctx, '#/dice');
+    for (let i = 0; i < 3; i++) await roll(newer);
+    const made = await state(newer);
+    t.check('the newer tab has rounds, XP and history to lose', made.stats.rounds === 3 && made.xp > 0 && made.history.length >= 3, JSON.stringify({ r: made.stats.rounds, xp: made.xp }));
+    const shown = await old.locator('.bal-num').textContent();
+    t.check('the old tab redraws its balance without a click', Math.round(parseFloat(shown.replace(/[^\d.]/g, '')) * 100) === made.balance, `${shown} vs ${made.balance}`);
+    await shut(newer);
+    await shut(old);
+    let after = await state(await tab(ctx, '#/'));
+    t.check('closing the newer tab, then the old one, keeps rounds, balance, XP, history and achievements',
+      after.stats.rounds === 3 && after.balance === made.balance && after.xp === made.xp && after.history.length === made.history.length && !!after.achievements['first-round'],
+      JSON.stringify({ rounds: after.stats.rounds, balance: after.balance, xp: after.xp, history: after.history.length, a: Object.keys(after.achievements) }));
+
+    // 2. A break and the chest taken in one tab hold in the old one, which shows the lock screen when it rolls.
+    ctx = await load();
+    const b = await tab(ctx, '#/dice');
+    const a = await tab(ctx, '#/');
+    await use(a, 'm.openChest(); m.startBreak("day");');
+    const taken = await state(a);
+    await shut(a);
+    await roll(b);
+    t.check('the old tab shows the break screen instead of rolling', (await b.locator('.modal.lock').count()) === 1 && /on a break/.test((await b.locator('.modal.lock').textContent()) || ''));
+    await shut(b);
+    after = await state(await tab(ctx, '#/'));
+    t.check('the break, the chest day and its XP are still saved', after.breakUntil === taken.breakUntil && after.breakUntil > Date.now() && after.chestDay === today() && after.xp === taken.xp && after.stats.rounds === 0,
+      JSON.stringify({ brk: after.breakUntil, want: taken.breakUntil, chest: after.chestDay, xp: after.xp, wantXp: taken.xp, rounds: after.stats.rounds }));
+
+    // 3. Turbo and Auto switched off in one tab stay off after a roll in the old one.
+    ctx = await load();
+    const c = await tab(ctx, '#/dice');
+    const d = await tab(ctx, '#/');
+    await use(d, 'm.setQuickAllowed(false);');
+    await shut(d);
+    await roll(c);
+    const quick = await state(c);
+    t.check('a roll in the old tab leaves Turbo and Auto off', quick.quickAllowed === false && quick.stats.rounds === 1, JSON.stringify({ q: quick.quickAllowed, rounds: quick.stats.rounds }));
+    t.check('no page errors in any tab', errors.length === 0, errors.slice(0, 3).join(' | '));
+  },
+
   async recent(t) {
     // Five unlocks with different times: the page lists the newest three, newest first.
     const page = await t.page({ seed: { achievements: { 'first-round': 1000, 'first-win': 5000, 'big-hit': 3000, 'high-roller': 4000, 'rounds-100': 2000 } } });
