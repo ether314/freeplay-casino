@@ -1,3 +1,8 @@
+## Features lane: room between the chip columns (2026-12-23)
+
+- On narrow phones the chip history and daily totals no longer run their columns together.
+- Gem Dig's start card says that a count includes the corners.
+
 ## Features lane: today at a glance (2026-12-23)
 
 - The Progress page's Today card lists what you can still claim.

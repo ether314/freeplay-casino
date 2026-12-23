@@ -2643,6 +2643,28 @@ const scenarios = {
     t.check('every note is one line', (await page.locator('.arcade-first').count()) > 0 && tall.length === 0, JSON.stringify(tall));
   },
 
+  async historygaps(t) {
+    // At 320 px the chip history's columns stay apart and the table needs no sideways scroll, with large amounts.
+    const rows = [['win', 'blackjack', 9999900, 12345600], ['bet', 'slots', 250000, 2345700], ['claim', null, 100000, 2595700]].map(([k, g, a, b], i) => ({ t: Date.now() - i * 1000, k, g, a, b }));
+    const page = await t.page({ seed: { history: rows } });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, t.base, '#/progress');
+    const measure = (sel) => page.locator(sel).evaluate((w) => {
+      const ink = (cell) => { const r = document.createRange(); r.selectNodeContents(cell); return r.getBoundingClientRect(); };
+      let least = 999;
+      for (const tr of w.querySelectorAll('tr')) {
+        const boxes = [...tr.children].map(ink);
+        for (let i = 1; i < boxes.length; i++) least = Math.min(least, boxes[i].left - boxes[i - 1].right);
+      }
+      return { least: Math.round(least), over: w.scrollWidth - w.clientWidth, rows: w.querySelectorAll('tbody tr').length };
+    });
+    const got = await measure('.pg-history');
+    t.check('chip history: columns stay 5 px apart or more, with no sideways scroll', got.rows === 3 && got.least >= 5 && got.over <= 0, JSON.stringify(got));
+    const days = await measure('.pg-days:has(tbody tr) >> nth=0');
+    if (process.env.SHOTS) await page.locator('.pg-days:has(tbody tr)').first().screenshot({ path: `${process.env.SHOTS}/days.png` });
+    t.check('daily totals: columns stay 4 px apart or more, with no sideways scroll', days.rows >= 1 && days.least >= 4 && days.over <= 0, JSON.stringify(days));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

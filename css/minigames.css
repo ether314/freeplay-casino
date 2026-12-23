@@ -2039,3 +2039,8 @@ html body .mg .lp-row .lp-digit.right { border-color: #7cf2b0; box-shadow: 0 0 0
 /* ---- Gem Pairs: the pairs found so far, in a row under the grid (it keeps its height while empty) ---- */
 .gp-found { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 28px; margin-top: 8px; }
 .gp-found img { width: 28px; height: 28px; object-fit: contain; }
+/* The chip tables on the narrowest phones: app.css leaves 1px of padding, and "Move" ran into "Where", amount into amount. */
+@media (max-width: 360px) {
+  body :is(.pg-history, .pg-days) .pg-table :is(th, td) + :is(th, td) { padding-left: 4px; }
+  body .pg-days .pg-table { font-size: 0.7rem; } /* five money columns: the room the padding takes comes from the figures */
+}
