@@ -2064,3 +2064,16 @@ html body .mg .lp-row .lp-digit.right { border-color: #7cf2b0; box-shadow: 0 0 0
 @media (max-width: 367px) {
   .arcade-ribbons .arcade-ribbon { font-size: 0.6rem; padding-inline: 5px; letter-spacing: 0; white-space: nowrap; }
 }
+/* The browser is refusing to save: said on the lobby strip and the Progress page. */
+body .pg-unsaved {
+  flex: 1 0 100%;
+  margin: 0 0 4px;
+  padding: 8px 12px;
+  border: 2px solid #e0a100;
+  border-radius: 10px;
+  background: #fff3d1;
+  color: #4a2f00;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+body .pg-unsaved[hidden] { display: none; }

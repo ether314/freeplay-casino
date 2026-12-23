@@ -1,3 +1,11 @@
+## Features lane: a warning when nothing is being saved (2026-12-23)
+
+- If your browser blocks or refuses saving, the lobby and the Progress page now say your progress will not be kept.
+
+## Art lane: lobby pictures caught up with the games (2026-12-23)
+
+- Eighteen lobby pictures retaken. Orbit Match, Longest Run and Water Jugs now show their new symbols, coins and pitchers. The others mostly take a new background color.
+
 ## Games lane: dialogs keep the keyboard (2026-12-23)
 
 - While a dialog is open (the reality check included), a game finishing behind it can no longer move the keyboard back to its own buttons.
