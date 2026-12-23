@@ -75,6 +75,9 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 - [ ] **Stars beside each best on the Progress page's Arcade table.** Check: seeded bests show their stars.
 - [ ] **Stack Tower names a perfect run as it grows** ("3 in a row"). Check: two perfect drops show the line.
 - [ ] **Gem Catch's fast gems carry a trail,** so the hard ones can be read. Check: a fast gem has the class.
+- [ ] **Toasts over the chips after a blackjack hand at 844 by 390, seen once.** `toastclear` failed once on 2026-12-23
+      ("no toast covers a bet control", Add ₿1.00 and ₿5.00) and passed five times alone; the deal is random. Find the
+      hand that does it (a seeded deck or a taller table) and fix `js/features/stack.js`. Check: that hand in `toastclear`.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
