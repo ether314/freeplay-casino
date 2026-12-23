@@ -3,6 +3,14 @@
 - Chip history now says Today and Yesterday.
 - "Your numbers" shows when each older mini-game best was set.
 
+## Art lane: Sic Bo's bets are printed on the felt (2026-12-23)
+
+- The eight betting boxes were dark buttons under the table. They are now cream-lined boxes on green felt, like a real layout; your picked bet stays gold.
+
+## Art lane: the roulette layout is printed on the cloth (2026-12-23)
+
+- The number boxes were flat buttons. The felt's weave now shows through their red, black and green paint, with cream lines like a printed layout.
+
 ## Features lane: see your best fall (2026-12-23)
 
 - In six mini-games the score box turns gold and says "New best" the moment a round passes your best.
@@ -18,6 +26,7 @@
 ## Art lane: Chuck-a-Luck has its cage (2026-12-23)
 
 - The three dice now sit inside a brass wire cage on two uprights with a crank, on the game screen and in the lobby picture.
+- The screen behind it is now green felt. The old backdrop had faint painted dice, and one showed through the wires as a fourth die.
 
 ## Art lane: Gem Catch's lobby picture shows the woven basket (2026-12-23)
 

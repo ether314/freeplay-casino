@@ -7,3 +7,12 @@ html body .chuck .ck-dice::after { content: ''; position: absolute; inset: -13px
 html body .chuck .ck-dice::after { background-image: url('../assets/pieces/chuck-cage-front.webp'); z-index: 2; }
 /* held sideways the screen has 4 px of padding, so the cage stays inside it */
 @media (orientation: landscape) and (max-height: 430px) { html body .chuck .ck-dice::before, html body .chuck .ck-dice::after { inset: -4px -8px; } }
+/* the screen is a felt table here: the shared dice backdrop (bg-dice) has faint dice painted into it, and one showed through the wires as a fourth die */
+html body .game.chuck .ck-screen {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 34%, rgba(255, 246, 196, 0.09), rgba(255, 246, 196, 0) 72%),
+    radial-gradient(ellipse 85% 85% at 50% 48%, rgba(0, 0, 0, 0) 54%, rgba(0, 0, 0, 0.5) 100%),
+    url('../assets/felt-fibers.webp') 0 0 / 128px 128px repeat,
+    radial-gradient(ellipse at 50% 30%, #0e6a45, #094a30 58%, #04281c);
+  background-blend-mode: normal, normal, overlay, normal;
+}
