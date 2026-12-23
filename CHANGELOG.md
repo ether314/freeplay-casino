@@ -1,3 +1,8 @@
+## Art lane: medallions at Round Robin (2026-12-23)
+
+- Round Robin's five players are enamel medallions with beaded gilt rims; a leader turns gold.
+- Player A's win count now shows: it was drawn above the top of the picture.
+
 ## Art lane: real rope at Rope Knots (2026-12-23)
 
 - Rope Knots' seven ends are coils of dyed rope with numbered brass tags, and each tied pair shows a hemp knot.
