@@ -77,6 +77,11 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
+- [ ] **A finger on a mini-game board never scrolls or zooms the page** (Gem Catch drag, fast taps in Whack, Stack and
+      Quick Draw). Check: the computed `touch-action` on every board.
+- [ ] **A long press on a board selects no text and drags no picture** in any mini-game. Check: computed `user-select`,
+      and no draggable image.
+- [ ] **A refused import says why** (not a save file, unreadable, too large) and changes nothing. Check: one file each.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -258,6 +263,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **A browser that will not save says so (2026-12-23).** With site data blocked or storage full, play went on and was
+  lost on reload with no word. `store.isUnsaved()` (a probe at load, then every write) puts a notice on the lobby strip and
+  the Progress page. Whole-lobby smoke 22:04 UTC on `831b1013b`: 500 entries, no page errors. Check: `features.cjs` unsaved.
 
 - **Self-review of the evening's changes (2026-12-23).** Read the diff since the last one (pause beat, export merge,
   result lines, labels): nothing to fix. The 200 px sideways stage also fits at 568 by 320 (cards and Start buttons). The

@@ -1,3 +1,7 @@
+## Features lane: a warning when nothing is being saved (2026-12-23)
+
+- If your browser blocks or refuses saving, the lobby and the Progress page now say your progress will not be kept.
+
 ## Art lane: real stones in Gem Stack and Gem Breaker, and a new night sky (2026-12-23)
 
 - The slabs and bricks are rendered cut stones in gold bezels, six colors, in place of plain gradient bars; Gem Breaker's paddle is a gold rod.

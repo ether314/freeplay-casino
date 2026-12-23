@@ -147,8 +147,12 @@ function sanitize(raw, base) {
 }
 
 // Every tab of this browser shares one save. `seen` is the text this tab last read or wrote: when the stored text differs,
-// another tab has saved since, and this tab takes that copy (sync) before it writes anything.
+// another tab has saved since, and this tab takes that copy (sync): on the storage event, once a second, on coming back,
+// and before it saves as it closes.
 let seen = null;
+// The browser refused the last write (blocked site data, full storage): progress lives only in this page.
+let unsaved = false;
+export const isUnsaved = () => unsaved;
 
 function load() {
   const base = fresh();
@@ -200,9 +204,17 @@ function save() {
     const text = JSON.stringify(state);
     localStorage.setItem(KEY, text);
     seen = text;
+    unsaved = false;
   } catch {
-    /* private mode etc.: keep playing in memory */
+    unsaved = true; // keep playing in memory, and say so
   }
+}
+// Said from the start, before anything has been saved.
+try {
+  localStorage.setItem(KEY + '.probe', '1');
+  localStorage.removeItem(KEY + '.probe');
+} catch {
+  unsaved = true;
 }
 // The save as the screens show it, in one key order: all but the time played, which another tab saves every 15 seconds.
 const shown = (s) => JSON.stringify(s, (k, v) => (k === 'seconds' ? 0 : isObj(v) ? Object.fromEntries(Object.entries(v).sort()) : v));
