@@ -1769,6 +1769,10 @@ const scenarios = {
     t.check('a money goal shows in money', /15\.00 of .*50\.00/.test(big), big);
     const nope = await meta('Night shift');
     t.check('time goals show in minutes', /of 600 minutes/.test(nope), nope);
+    const rising = await meta('Rising');
+    t.check('a level goal reads "level 1 of 5"', /\blevel 1 of 5\b/.test(rising), rising);
+    const sampler = await page.locator('.pg-ach').filter({ has: page.locator('strong', { hasText: /^Sampler$/ }) }).textContent();
+    t.check('Sampler names its four games', ['Whack-a-Gem', 'Stack Tower', 'Gem Pairs', 'Quick Draw'].every((n) => (sampler || '').includes(n)) && !/all four/.test(sampler || ''), sampler);
 
     const met = await t.page({ seed: { stats: { rounds: 100 } } });
     await open(met, t.base, '#/progress');
@@ -1900,19 +1904,21 @@ const scenarios = {
   },
 
   async arcadeach(t) {
-    // Two mini-game achievements at their goal: High Striker 150 (Dead center), Lockpick 80 (Safecracker). One point short does not unlock.
-    const at = await t.page({ seed: { arcade: { best: { strike: 150, lockpick: 80 }, plays: 2, counts: { strike: 1, lockpick: 1 } } } });
+    // Three mini-game achievements at their goal: High Striker 140 (Dead center), Lockpick 80 (Safecracker), Quick Draw 350, a
+    // 250 ms average (Lightning). One point short does not unlock.
+    const at = await t.page({ seed: { arcade: { best: { strike: 140, lockpick: 80, reaction: 350 }, plays: 3, counts: { strike: 1, lockpick: 1, reaction: 1 } } } });
     await open(at, t.base, '#/');
     const got = (await state(at)).achievements || {};
-    t.check('a perfect High Striker unlocks Dead center', !!got['strike-150'], JSON.stringify(Object.keys(got)));
+    t.check('140 in High Striker unlocks Dead center', !!got['strike-150'], JSON.stringify(Object.keys(got)));
     t.check('three guesses in Lockpick unlock Safecracker', !!got['lockpick-80'], JSON.stringify(Object.keys(got)));
-    const short = await t.page({ seed: { arcade: { best: { strike: 149, lockpick: 70 }, plays: 2, counts: { strike: 1, lockpick: 1 } } } });
+    t.check('350 in Quick Draw unlocks Lightning', !!got['reaction-500'], JSON.stringify(Object.keys(got)));
+    const short = await t.page({ seed: { arcade: { best: { strike: 139, lockpick: 70, reaction: 349 }, plays: 3, counts: { strike: 1, lockpick: 1, reaction: 1 } } } });
     await open(short, t.base, '#/');
     const not = (await state(short)).achievements || {};
-    t.check('one point short unlocks neither', !not['strike-150'] && !not['lockpick-80'], JSON.stringify(Object.keys(not)));
+    t.check('one point short unlocks none of them', !not['strike-150'] && !not['lockpick-80'] && !not['reaction-500'], JSON.stringify(Object.keys(not)));
     await open(short, t.base, '#/progress');
     const text = (await short.locator('.pg-achs').textContent()) || '';
-    t.check('the Progress page shows the fraction for Dead center', text.includes('149 of 150 points'), text.slice(0, 120));
+    t.check('the Progress page shows the fractions for Dead center and Lightning', text.includes('139 of 140 points') && text.includes('349 of 350 points'), text.slice(0, 120));
   },
 
   async pickregular(t) {
@@ -2052,7 +2058,7 @@ const scenarios = {
   },
 
   async achievements3(t) {
-    // Weekly sweep (three weekly challenges claimed this week), Flawless pairs (Gem Pairs 120) and Lucky day (chest and pick on one day).
+    // Weekly sweep (three weekly challenges claimed this week), Flawless pairs (Gem Pairs 108) and Lucky day (chest and pick on one day).
     const W = await weekly();
     const start = W.weekStart();
     const two = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25', 'payouts5'] } } });
@@ -2062,13 +2068,13 @@ const scenarios = {
     const three = await t.page({ seed: { week: { start, rounds: 0, payouts: 0, wagered: 0, games: [], claimed: ['rounds25', 'payouts5', 'arcade5'] } } });
     await open(three, t.base, '#/');
     t.check('three weekly claims in one week unlock Weekly sweep', !!((await state(three)).achievements || {})['weekly-3']);
-    const memOk = await t.page({ seed: { arcade: { best: { memory: 120 }, plays: 1, counts: { memory: 1 } } } });
+    const memOk = await t.page({ seed: { arcade: { best: { memory: 108 }, plays: 1, counts: { memory: 1 } } } });
     await open(memOk, t.base, '#/');
-    t.check('a perfect Gem Pairs unlocks Flawless pairs', !!((await state(memOk)).achievements || {})['memory-120']);
-    const memShort = await t.page({ seed: { arcade: { best: { memory: 116 }, plays: 1, counts: { memory: 1 } } } });
+    t.check('108 in Gem Pairs (11 attempts) unlocks Flawless pairs', !!((await state(memOk)).achievements || {})['memory-120']);
+    const memShort = await t.page({ seed: { arcade: { best: { memory: 104 }, plays: 1, counts: { memory: 1 } } } });
     await open(memShort, t.base, '#/progress');
     const memState = await state(memShort);
-    t.check('116 in Gem Pairs does not, and shows 116 of 120 points', !(memState.achievements || {})['memory-120'] && ((await memShort.locator('.pg-achs').textContent()) || '').includes('116 of 120 points'));
+    t.check('104 in Gem Pairs does not, and shows 104 of 108 points', !(memState.achievements || {})['memory-120'] && ((await memShort.locator('.pg-achs').textContent()) || '').includes('104 of 108 points'));
     const sameDay = await t.page({ seed: { chestDay: '2026-01-05', pickDay: '2026-01-05' } });
     await open(sameDay, t.base, '#/');
     t.check('a chest and a pick on the same day unlock Lucky day', !!((await state(sameDay)).achievements || {})['lucky-day']);

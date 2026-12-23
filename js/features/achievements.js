@@ -27,18 +27,19 @@ export const ACHIEVEMENTS = [
   { id: 'whack-100', name: 'Gem hunter', text: 'Score 100 or more in Whack-a-Gem.', xp: 60, test: (st) => (st.arcade.best.whack ?? 0) >= 100 },
   { id: 'stack-10', name: 'Steady hand', text: 'Stack 10 slabs in Stack Tower.', xp: 25, test: (st) => (st.arcade.best.stack ?? 0) >= 10 },
   { id: 'match-100', name: 'Sharp eyes', text: 'Score 100 or more in Gem Pairs.', xp: 40, test: (st) => (st.arcade.best.memory ?? 0) >= 100 },
-  { id: 'reaction-500', name: 'Lightning', text: 'Score 500 or more in Quick Draw (about 100 ms average).', xp: 40, test: (st) => (st.arcade.best.reaction ?? 0) >= 500 },
-  { id: 'sampler', name: 'Sampler', text: 'Play all four mini-games at least once.', xp: 50, test: (st) => ['whack', 'stack', 'memory', 'reaction'].every((id) => st.arcade.best[id] != null) },
+  // The ids carry their first thresholds (500, 150, 120), which almost nobody could reach by playing. The ids stay, so unlocks stay.
+  { id: 'reaction-500', name: 'Lightning', text: 'Score 350 or more in Quick Draw (a 250 ms average).', xp: 40, test: (st) => (st.arcade.best.reaction ?? 0) >= 350 },
+  { id: 'sampler', name: 'Sampler', text: 'Play Whack-a-Gem, Stack Tower, Gem Pairs and Quick Draw at least once.', xp: 50, test: (st) => ['whack', 'stack', 'memory', 'reaction'].every((id) => st.arcade.best[id] != null) },
   { id: 'catch-150', name: 'Steady basket', text: 'Score 150 or more in Gem Catch.', xp: 40, test: (st) => (st.arcade.best.catch ?? 0) >= 150 },
   { id: 'chests-10', name: 'Chest keeper', text: 'Open ten daily chests.', xp: 50, test: (st) => (st.stats.chests || 0) >= 10 },
   { id: 'variety-10', name: 'Well traveled', text: 'Play ten different games.', xp: 50, test: (st) => variety(st) >= 10 },
   { id: 'quick-study', name: 'Quick study', text: 'Play five different mini-games.', xp: 20, test: (st) => minigameVariety(st) >= 5 },
   { id: 'stack-25', name: 'Skyscraper', text: 'Stack 25 slabs in Stack Tower.', xp: 60, test: (st) => (st.arcade.best.stack ?? 0) >= 25 },
-  { id: 'strike-150', name: 'Dead center', text: 'Score 150 in High Striker (a perfect game).', xp: 40, test: (st) => (st.arcade.best.strike ?? 0) >= 150 },
+  { id: 'strike-150', name: 'Dead center', text: 'Score 140 or more in High Striker.', xp: 40, test: (st) => (st.arcade.best.strike ?? 0) >= 140 },
   { id: 'echo-204', name: 'Perfect memory', text: 'Score 204 in Gem Echo (a perfect game).', xp: 40, test: (st) => (st.arcade.best.echo ?? 0) >= 204 },
   { id: 'dig-90', name: 'Gem finder', text: 'Score 90 in Gem Dig (all three gems).', xp: 40, test: (st) => (st.arcade.best.dig ?? 0) >= 90 },
   { id: 'weekly-3', name: 'Weekly sweep', text: 'Claim all three weekly challenges in one week.', xp: 50, test: (st) => (st.week?.claimed || []).length >= 3 },
-  { id: 'memory-120', name: 'Flawless pairs', text: 'Score 120 in Gem Pairs (eight attempts, no misses).', xp: 50, test: (st) => (st.arcade.best.memory ?? 0) >= 120 },
+  { id: 'memory-120', name: 'Flawless pairs', text: 'Score 108 or more in Gem Pairs (11 attempts or fewer).', xp: 50, test: (st) => (st.arcade.best.memory ?? 0) >= 108 },
   { id: 'lucky-day', name: 'Lucky day', text: "Open today's chest and claim today's pick on the same day.", xp: 25, test: (st) => !!st.pickDay && st.pickDay === st.chestDay },
   { id: 'chest-week', name: 'Chest week', text: 'Open five daily chests in one week.', xp: 30, test: (st) => (st.week?.chests || 0) >= 5 },
   { id: 'days-7', name: 'Week on the floor', text: 'Open the floor on seven different days.', xp: 25, test: (st) => (st.stats.days || 0) >= 7 },
@@ -61,25 +62,25 @@ const PROGRESS = {
   'time-10h': { goal: 600, value: (st) => Math.floor(st.stats.seconds / 60), unit: 'minutes' },
   'daily-3': { goal: 3, value: (st) => st.stats.dailyClaims, unit: 'days' },
   'daily-30': { goal: 30, value: (st) => st.stats.dailyClaims, unit: 'days' },
-  'level-5': { goal: 5, value: (st) => lvl(st), unit: 'level' },
-  'level-10': { goal: 10, value: (st) => lvl(st), unit: 'level' },
+  'level-5': { goal: 5, value: (st) => lvl(st), unit: 'level', unitFirst: true }, // "level 1 of 5", not "1 of 5 level"
+  'level-10': { goal: 10, value: (st) => lvl(st), unit: 'level', unitFirst: true },
   'arcade-10': { goal: 10, value: (st) => st.arcade.plays, unit: 'games' },
   'whack-30': { goal: 30, value: (st) => st.arcade.best.whack ?? 0, unit: 'points' },
   'whack-100': { goal: 100, value: (st) => st.arcade.best.whack ?? 0, unit: 'points' },
   'stack-10': { goal: 10, value: (st) => st.arcade.best.stack ?? 0, unit: 'slabs' },
   'stack-25': { goal: 25, value: (st) => st.arcade.best.stack ?? 0, unit: 'slabs' },
-  'strike-150': { goal: 150, value: (st) => st.arcade.best.strike ?? 0, unit: 'points' },
+  'strike-150': { goal: 140, value: (st) => st.arcade.best.strike ?? 0, unit: 'points' },
   'lockpick-80': { goal: 80, value: (st) => st.arcade.best.lockpick ?? 0, unit: 'points' },
   'pick-7': { goal: 7, value: (st) => st.stats.picks || 0, unit: 'days' },
   'days-7': { goal: 7, value: (st) => st.stats.days || 0, unit: 'days' },
   'days-30': { goal: 30, value: (st) => st.stats.days || 0, unit: 'days' },
   'chest-week': { goal: 5, value: (st) => st.week?.chests || 0, unit: 'chests' },
   'weekly-3': { goal: 3, value: (st) => (st.week?.claimed || []).length, unit: 'challenges' },
-  'memory-120': { goal: 120, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
+  'memory-120': { goal: 108, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
   'echo-204': { goal: 204, value: (st) => st.arcade.best.echo ?? 0, unit: 'points' },
   'dig-90': { goal: 90, value: (st) => st.arcade.best.dig ?? 0, unit: 'points' },
   'match-100': { goal: 100, value: (st) => st.arcade.best.memory ?? 0, unit: 'points' },
-  'reaction-500': { goal: 500, value: (st) => st.arcade.best.reaction ?? 0, unit: 'points' },
+  'reaction-500': { goal: 350, value: (st) => st.arcade.best.reaction ?? 0, unit: 'points' },
   'catch-150': { goal: 150, value: (st) => st.arcade.best.catch ?? 0, unit: 'points' },
   'variety-10': { goal: 10, value: (st) => variety(st), unit: 'games' },
   'quick-study': { goal: 5, value: (st) => minigameVariety(st), unit: 'mini-games' },
@@ -94,7 +95,8 @@ export function achievementProgress(id, st) {
   if (!p || p.goal <= 1) return null;
   const value = Math.min(p.value(st) || 0, p.goal);
   const show = (n) => (p.money ? fmt(n) : n.toLocaleString('en-US'));
-  return { value, goal: p.goal, text: p.money ? `${show(value)} of ${show(p.goal)}` : `${show(value)} of ${show(p.goal)} ${p.unit}` };
+  const count = `${show(value)} of ${show(p.goal)}`;
+  return { value, goal: p.goal, text: p.money ? count : p.unitFirst ? `${p.unit} ${count}` : `${count} ${p.unit}` };
 }
 
 export const achievementCount = () => ACHIEVEMENTS.filter((a) => store.hasAchievement(a.id)).length;
