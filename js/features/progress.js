@@ -170,7 +170,7 @@ function weeklySection() {
   const resetLine = h('p', { class: 'pg-week-reset small', text: resetText(nextWeekStart()) });
   const weekXp = w.xpClaimed || 0;
   const weekXpLine = h('p', { class: 'pg-week-xp small', text: weekXp ? `${weekXp} XP claimed from weekly challenges this week.` : '' });
-  const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} payouts.` });
+  const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} ${w.payouts === 1 ? 'round' : 'rounds'} won.` });
   const weekGames = (w.games || []).length;
   const weekGamesLine = h('p', { class: 'pg-week-games small', text: weekGames ? `${weekGames} ${weekGames === 1 ? 'mini-game' : 'mini-games'} played this week.` : '' });
   return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges", 'data-card': '' },
@@ -179,6 +179,27 @@ function weeklySection() {
     h('p', { class: 'muted small pg-days-left', text: daysLeftLabel(daysLeftInWeek()) }),
     h('ul', { class: 'pg-weekly-list' }, rows),
     h('div', { class: 'pg-week-facts muted' }, glance, weekXpLine, weekGamesLine, resetLine));
+}
+
+/** The balance after each of the newest moves, oldest first, drawn as one line with its ends and range in words. */
+export function balanceLine(history) {
+  if (history.length < 2) return null;
+  const values = history.slice(0, 40).map((e) => e.b).reverse(); // `history` is newest first
+  const [lo, hi] = [Math.min(...values), Math.max(...values)];
+  const x = (i) => 4 + (i * 292) / (values.length - 1);
+  const y = (v) => (hi === lo ? 32 : 60 - ((v - lo) * 56) / (hi - lo));
+  const part = (name, attrs) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  };
+  const svg = part('svg', { class: 'pg-line', viewBox: '0 0 300 64', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  svg.append(
+    part('polyline', { points: values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ') }),
+    // the newest balance: a dot drawn as a zero-length line, so stretching the picture keeps it round
+    part('path', { class: 'pg-line-now', d: `M${x(values.length - 1)} ${y(values.at(-1)).toFixed(1)}h0` }),
+  );
+  return h('figure', { class: 'pg-balance' }, svg, h('figcaption', { class: 'muted small', text: `Balance over the last ${values.length} moves: ${fmt(values[0])} to ${fmt(values.at(-1))}. Lowest ${fmt(lo)}, highest ${fmt(hi)}.` }));
 }
 
 /** One row per local day: bets, wins, net and top-ups. Empty until there is some history. */
@@ -296,10 +317,12 @@ export function progressCard() {
     latestLine.textContent = newestDef ? `Latest: ${newestDef.name}.` : '';
     latestLine.hidden = !newestDef;
     const xpNow = store.sessionXp();
-    const rounds = store.getSession().rounds;
-    // Mini-games add XP but no table rounds, so a visit of only those names the XP alone.
-    recap.textContent = rounds || !xpNow ? `This visit: +${xpNow} XP, ${rounds} ${rounds === 1 ? 'round' : 'rounds'}` : `This visit: +${xpNow} XP`;
-    recap.hidden = !rounds && !xpNow;
+    const { rounds, minis } = store.getSession();
+    // Table rounds and mini-games are counted apart. A visit with XP but neither (a claim) names the XP alone.
+    const count = (n, what) => `${n} ${n === 1 ? what : what + 's'}`;
+    const played = [rounds || !xpNow ? count(rounds, 'round') : null, minis ? count(minis, 'mini-game') : null];
+    recap.textContent = `This visit: ${[`+${xpNow} XP`, ...played.filter(Boolean)].join(', ')}`;
+    recap.hidden = !rounds && !minis && !xpNow;
     const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     const nextFraction = next ? achievementProgress(next.id, st) : null;
     nextLine.textContent = (next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.').replace(/ (\S+)$/, '\u00a0$1');
@@ -360,11 +383,16 @@ export function rewardStrip() {
     sfx('coin'); // the same sound as a claim on the Progress page
     toast(r.said(xp));
     if (!reducedMotion() && !store.getState().settings.reducedEffects) {
-      const pop = h('span', { class: 'pg-pop', 'aria-hidden': 'true', text: `+${xp} XP` });
-      pop.style.left = chipAt.left - stripAt.left + chipAt.width / 2 + 'px';
-      pop.style.top = chipAt.top - stripAt.top + 'px';
-      el.append(pop);
-      setTimeout(() => pop.remove(), 1000);
+      // a chest opens where its button was, and the XP rises out of it
+      const opens = r.cls === 'pg-strip-chest';
+      const place = (node, top) => {
+        node.style.left = chipAt.left - stripAt.left + chipAt.width / 2 + 'px';
+        node.style.top = top - stripAt.top + 'px';
+        el.append(node);
+        setTimeout(() => node.remove(), opens ? 1400 : 1000);
+      };
+      if (opens) place(h('span', { class: 'pg-chest-fx', 'aria-hidden': 'true' }, h('i', { class: 'glow' }), h('i', { class: 'base' }), h('i', { class: 'lid' })), chipAt.top + 12);
+      place(h('span', { class: 'pg-pop' + (opens ? ' late' : ''), 'aria-hidden': 'true', text: `+${xp} XP` }), chipAt.top - (opens ? 36 : 0));
     }
     // the button is gone: keep the keyboard in the strip, on the next reward or the Progress link
     if (hadFocus) (rewards.find((x) => !x.el.hidden)?.el || progressLink).focus({ preventScroll: true });
@@ -677,7 +705,13 @@ export function mount(root, ctx) {
       } })),
     );
 
-    const active = page.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+    // A redraw replaces every control, so the one holding keyboard focus is found again: by its data-k, or for a link by
+    // what it is and reads.
+    const held = page.contains(document.activeElement) ? document.activeElement : null;
+    const nameOf = (el) => el.dataset.k || `${el.tagName} ${el.getAttribute('href')} ${el.textContent}`;
+    const alike = (name) => [...page.querySelectorAll('a[href], button, input')].filter((el) => nameOf(el) === name);
+    const active = held && nameOf(held);
+    const nth = held ? Math.max(0, alike(active).indexOf(held)) : 0;
     page.replaceChildren(
       h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
       h('header', { class: 'pg-head' }, h('h1', { text: 'Your numbers' /* UI-W426-2 (cross-lane, features lane): the page opens with its H1; styling kept in minigames.css */ }), h('p', { class: 'muted', text: 'XP, level and achievements never add tokens and never cash out.' })),
@@ -711,6 +745,7 @@ export function mount(root, ctx) {
       ...career(st).filter(Boolean),
       heads.history,
       h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept; the newest 40 are listed, newest first.` : 'Your bets and wins will be listed here.' }),
+      balanceLine([...store.getHistory()]) || '',
       dayTable(days) || '',
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
@@ -729,7 +764,7 @@ export function mount(root, ctx) {
     );
     // A re-render replaced the control that had focus: its new copy takes it. A button that is now spent hands it to its card.
     if (active) {
-      const again = page.querySelector(`[data-k="${active}"]`);
+      const again = alike(active)[nth];
       const target = again && again.disabled ? again.closest('[data-card]') : again;
       if (target) {
         if (target !== again) target.setAttribute('tabindex', '-1');

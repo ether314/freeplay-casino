@@ -1065,9 +1065,12 @@ function openNumbers() {
   const realitySel = h('select', { 'aria-label': 'Reality check interval' }, [10, 20, 30, 60].map((m) => h('option', { value: m, text: m + ' minutes', selected: m === st.realityMinutes })));
 
   // Master switch for Turbo and Auto spins: OFF works at once, ON only takes effect tomorrow.
+  // A press does what the button reads, not what the save says now: another tab may have turned them off since it was
+  // painted, and a press on "Turn off" must never schedule them back on.
+  let shownOn = false;
   const quickState = h('strong', {});
   const quickBtn = h('button', { class: 'btn btn-ghost', onclick: () => {
-    if (store.quickAllowed()) {
+    if (shownOn) {
       store.setQuickAllowed(false);
       toast('Turbo and Auto spins are off');
     } else {
@@ -1077,7 +1080,7 @@ function openNumbers() {
     paintQuick();
   } });
   const paintQuick = () => {
-    const on = store.quickAllowed();
+    const on = (shownOn = store.quickAllowed());
     const waiting = store.getState().nextQuickAllowed === true;
     quickState.textContent = on ? 'On' : waiting ? 'Off, comes back tomorrow' : 'Off';
     quickBtn.textContent = on ? 'Turn off' : waiting ? 'Waiting for tomorrow' : 'Turn on (from tomorrow)';
@@ -1113,6 +1116,8 @@ function openNumbers() {
     } }))),
   );
   modal({ title: 'Your numbers', body, className: 'wide', actions: [{ label: 'Close', value: true, primary: true }] });
+  // The switch follows a change made elsewhere (another tab, or midnight) while the dialog is open.
+  const off = store.subscribe(() => (quickBtn.isConnected ? paintQuick() : off()));
 }
 
 // ---- reality check ------------------------------------------------------------------------------

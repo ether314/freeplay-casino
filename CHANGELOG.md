@@ -1,3 +1,40 @@
+## Features lane: marks of your best (2026-12-23)
+
+- High Striker leaves a line on the gauge where your best swing of the game stopped.
+- Gem Echo's result card names the longest sequence you have repeated.
+- The Arcade page flags the games where you set a new best this week.
+
+## Features lane: stars on every mini-game result (2026-12-23)
+
+- A mini-game's result card shows how many of three stars your best score has, and the score the next one takes.
+- The lobby card's "This visit" line now counts the mini-games you played.
+- On very narrow phones a long result card no longer cuts off its Lobby button.
+
+## Features lane: Gem Dig hints and a balance line (2026-12-23)
+
+- Gem Dig: every empty cell you dig now shows how many gems touch it, so you can work out where they are.
+- The Progress page draws your balance over the last moves as a line above the chip history.
+
+## Features lane: smoother mini-games (2026-12-23)
+
+- Gem Echo shows "watch" for a moment before the first gem lights.
+- Gem Pairs no longer drops a tap made while a wrong pair is still showing: that card turns next.
+- Gem Catch's basket reaches the edge when the mouse leaves the field quickly.
+- Stack Tower: a perfect drop is still possible on fast, high slabs.
+- The time-on-the-floor achievements unlock even while you only look around.
+
+## Features lane: the daily chest opens (2026-12-23)
+
+- Claiming the chest under the lobby banner now opens it: a shake, the lid lifts and the XP rises out. Skipped with reduced motion or "Fewer flashes and shakes".
+
+## Features lane: your save is safe across tabs, and the rules count what they say (2026-12-23)
+
+- Playing in two tabs, or going back to an old one, no longer overwrites your progress, balance, break or Turbo and Auto setting.
+- A push, or getting only part of your stake back, no longer counts as a win for Winner, Big hit, biggest win or the weekly challenges, which now read "Win 5 rounds".
+- Lightning, Flawless pairs and Dead center are now reachable (a Quick Draw score of 350, a Gem Pairs score of 108, a High Striker score of 140), and a tap within a tenth of a second of the green counts as early.
+- Days on the floor counts your first day. A tab left open past midnight starts the new day on its own, and an imported progress file keeps your mini-game XP, last-played days and pick.
+- After Reset progress, level-up messages show again, and the chest or pick count once a day toward achievements.
+
 ## Games lane: new game Andar Bahar and Andar Bahar Boost
 
 Andar Bahar and its Boost: bet on the side or on the number of cards to the joker's match. Every bet's return is exact in the simulator.

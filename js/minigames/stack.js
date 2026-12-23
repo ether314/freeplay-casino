@@ -11,6 +11,11 @@ const VIEW_H = 380;
 const BLOCK_H = 26;
 const BASE_W = 180;
 const PERFECT_PX = 2.5;
+/** How fast the slab slides, in px a second, at a height of `score` slabs. */
+export const slabSpeed = (score) => Math.min(420, 140 + score * 9);
+/** How far off a drop may be and still be perfect: never less than half of what the slab moves between two frames at 60 a
+ * second, so a fast slab cannot step over the window. */
+export const perfectWindow = (speed) => Math.max(PERFECT_PX, speed / 120);
 
 export function mount(root, ctx) {
   const fr = frame({
@@ -74,7 +79,7 @@ export function mount(root, ctx) {
     if (!running) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    const speed = Math.min(420, 140 + score * 9);
+    const speed = slabSpeed(score);
     mover.x += mover.dir * speed * dt;
     if (mover.x <= 0) {
       mover.x = 0;
@@ -105,7 +110,8 @@ export function mount(root, ctx) {
       return;
     }
 
-    const perfect = Math.abs(mover.x - top.left) < PERFECT_PX && Math.abs(mEnd - topEnd) < PERFECT_PX;
+    const off = perfectWindow(slabSpeed(score));
+    const perfect = Math.abs(mover.x - top.left) <= off && Math.abs(mEnd - topEnd) <= off;
     if (!perfect) {
       if (mover.x < top.left) chip(mover.x, top.left - mover.x, bottom);
       if (mEnd > topEnd) chip(topEnd, mEnd - topEnd, bottom);

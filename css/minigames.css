@@ -99,7 +99,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center; /* a card that cannot hold everything starts at its top and scrolls: nothing is cut off */
+  overflow-y: auto;
   gap: 10px;
   padding: 20px;
   text-align: center;
@@ -617,8 +618,24 @@ body:has(.mg.calm) #main.fx-lose,
   75% { opacity: 1; }
   to { opacity: 0; transform: translate(-50%, -34px) scale(1); }
 }
+.pg-pop.late { animation-delay: 0.4s; animation-fill-mode: both; }
+/* The daily chest on the strip: it shakes, the lid lifts and light comes out. Built from three boxes; never made with reduced motion. */
+.pg-chest-fx { position: absolute; z-index: 2; width: 64px; height: 50px; margin: -25px 0 0 -32px; filter: drop-shadow(0 4px 6px rgba(60, 30, 20, 0.4)); pointer-events: none; animation: pg-chest-shake 0.45s ease-in-out, pg-chest-go 1.4s ease-in forwards; }
+.pg-chest-fx i { position: absolute; display: block; }
+.pg-chest-fx .base { left: 0; right: 0; bottom: 0; height: 32px; border-radius: 4px 4px 9px 9px; background: linear-gradient(#c17a34, #7d4316); box-shadow: inset 0 0 0 3px #ffd24a; }
+.pg-chest-fx .lid { left: 0; right: 0; top: 0; height: 21px; border-radius: 24px 24px 3px 3px; background: linear-gradient(#e29a48, #a35d22); box-shadow: inset 0 0 0 3px #ffd24a; transform-origin: 0 100%; animation: pg-chest-lid 0.3s 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) forwards; }
+.pg-chest-fx .glow { left: -8px; right: -8px; bottom: 20px; height: 30px; z-index: 1; border-radius: 50%; background: radial-gradient(closest-side, #fff3a0, rgba(255, 196, 40, 0)); opacity: 0; animation: pg-chest-glow 0.35s 0.5s ease-out forwards; }
+.pg-chest-fx .base::after { content: ''; position: absolute; left: 50%; top: 4px; width: 10px; height: 13px; margin-left: -5px; border-radius: 3px; background: #ffd24a; }
+@keyframes pg-chest-shake { 20% { rotate: -9deg; } 45% { rotate: 8deg; } 70% { rotate: -6deg; } }
+@keyframes pg-chest-lid { to { transform: translateY(-13px) rotate(-22deg); } }
+@keyframes pg-chest-glow { to { opacity: 1; } }
+@keyframes pg-chest-go { 75% { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .pg-strip .pg-bar i, .pg-compact .pg-bar i { transition: none; }
+}
+/* A phone held sideways has little height: the strip takes as little of it as its 44px targets allow. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .pg-strip { margin-bottom: 8px; padding-block: 3px; }
 }
 @media (max-width: 560px) {
   .pg-strip { padding: 8px 10px; }
@@ -1378,9 +1395,20 @@ html body .mg .lp-row .lp-digit {
   box-shadow: 0 0 0 9px #2a1608;
 }
 .gd-empty {
-  background: radial-gradient(circle at 50% 40%, #4a3320, #241608 75%) !important;
-  opacity: 0.7;
+  background: radial-gradient(circle at 50% 40%, #3b2918, #1c1006 75%) !important;
+  border-color: rgba(255, 226, 138, 0.12);
 }
+/* how many gems touch a dug cell */
+.gd-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffe28a;
+  font: 400 22px/1 var(--fun);
+  pointer-events: none;
+}
+.gd-hint-none { color: #b9a58a; }
 .gd-found {
   background: radial-gradient(circle at 35% 30%, #c9ffe0, #22d283 60%, #0d7a48) !important;
   box-shadow: 0 0 14px #22d283;
@@ -1435,7 +1463,7 @@ html body .mg .lp-row .lp-digit {
   body .mg > .mg-hud:has(.mg-time:empty) { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 6px 0 0; }
   body .mg > .mg-stage { grid-column: 2; grid-row: 1 / 4; align-self: start; }
   body .mg > .mg-rules { grid-column: 1 / -1; grid-row: 4; }
-  body .mg .mg-next { display: none; }
+  body .mg .mg-next, body .mg .mg-stars { display: none; }
   body .mg .mg-board { padding: 6px; }
   body .mg .wg-grid { width: min(100%, calc(100vh - 96px)); width: min(100%, calc(100dvh - 96px)); }
   body .mg .gp-grid { width: min(100%, 212px); }
@@ -1891,3 +1919,24 @@ body .view .arcade-page a.arcade-play-pick {
 body .view .arcade-page .arcade-now p.arcade-next {
   margin-top: 16px; /* its link has a 52px tap box that reaches 14px above the line */
 }
+
+/* ---- The balance line above the chip history ---- */
+.pg-balance { margin: 0 0 14px; }
+.pg-line { display: block; width: 100%; height: 72px; overflow: visible; }
+.pg-line polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pg-line .pg-line-now { stroke: var(--accent-ink); stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pg-balance figcaption { margin-top: 6px; text-wrap: pretty; }
+
+/* ---- The result card: how the best score stands in stars ---- */
+.mg .mg-stars { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 8px; margin: 0; }
+.mg-star-row i { font-style: normal; font-size: 1.15rem; line-height: 1; color: rgba(255, 255, 255, 0.28); }
+.mg-star-row i.on { color: #ffc933; }
+/* on the narrowest phones the card is 356 px tall: closer lines keep both buttons on it */
+@media (max-width: 367px) {
+  .mg .mg-overlay { gap: 6px; padding: 12px; }
+  .mg .mg-actions { margin-top: 0; }
+}
+
+/* ---- Marks of a best: the High Striker gauge's line, and the Arcade card's ribbon ---- */
+.hs-best { position: absolute; z-index: 1; left: -18%; right: -18%; height: 0; border-top: 3px dashed #fff; transform: translateY(50%); pointer-events: none; }
+.arcade-ribbon.record { background: #c9f7da; color: #0b5a2d; }

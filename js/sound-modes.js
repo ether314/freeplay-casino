@@ -115,9 +115,9 @@ export function startSoundModes() {
   });
   // a new level: the level-up flourish, after any win fanfare that comes with it (the toast is js/features/achievements.js's)
   let level = levelFor(getState().xp);
-  subscribe(() => {
+  subscribe((_, remote) => {
     const now = levelFor(getState().xp);
-    if (now > level) setTimeout(() => sfx('levelup'), 2600);
+    if (now > level && !remote) setTimeout(() => sfx('levelup'), 2600); // a level reached in another tab sounds there
     level = now;
   });
   onSfx((name, arg) => {
