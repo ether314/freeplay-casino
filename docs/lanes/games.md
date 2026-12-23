@@ -25,8 +25,9 @@ same way before the leave fix (art, feel and UI checks such as dice-counts, blac
 
 Money check (2026-12-23, `leave-check.cjs --money`, 499 routes): 458 lines matched the wallet at first run; fixed Dragon Tiger Boost's win line (it stated the
 stake), Roulette and Gumdrop Falls (they stated the whole return as a win) and fractional payouts in 4 slots (`store.payout` rounds). The 8 UNREAD are loss
-lines without a figure. Text and dialog checks over every route: all clean after two widowed last lines (Frog Pond, Shut the Box). Next: act on the independent money review of
-the older decision games, then start the maintenance queue again from item 1.
+lines without a figure. Text and dialog checks over every route: all clean after two widowed last lines (Frog Pond, Shut the Box). The independent review of the older decision games found four
+edges, all fixed (`tools/playtest/money-edges.cjs`). Random Walk had slipped past leave-check as NOBET: its "+1" choices were read as stepper buttons
+(fixed; the other 18 NOBET routes take no stake). Next: the maintenance queue again from item 1.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
