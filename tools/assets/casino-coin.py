@@ -35,7 +35,7 @@ ONLY = int(opt("--only", "0"))
 ROUGH = float(opt("--rough", "1.6"))   # a multiplier on the metals' roughness
 KEY = float(opt("--key", "120"))       # the key light's power
 SKY = float(opt("--sky", "1.4"))       # the studio gradient's strength
-INK = float(opt("--ink", "0.12" if opt("--pose", "all") == "face" else "1.0"))  # the letter's tone on the in-game face
+INK = float(opt("--ink", "0.11"))       # the letter's and the stars' tone against the field
 os.makedirs(OUT, exist_ok=True)
 
 R = 1.0          # the coin's radius: 1 unit is 12 mm, so a 24 mm coin
@@ -44,7 +44,7 @@ LIP = 0.9        # radius of the raised lip's centre line
 GLYPH = {"gold": "H", "steel": "T"}
 METAL = {
     "gold": ((1.0, 0.70, 0.22, 1), 0.20),
-    "steel": ((0.42, 0.86, 0.98, 1), 0.24),
+    "steel": ((0.74, 0.82, 0.87, 1), 0.22),  # silver, a little cool
 }
 
 
@@ -101,6 +101,24 @@ def build_coin(kind):
         lip.name = "lip"
         lip.scale.z = 0.75
         parts.append(lip)
+    # struck detail inside the lip: a ring of beads, a fine inner ring and a star each side of the letter
+    for i in range(60):
+        an = 2 * math.pi * (i + 0.5) / 60
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=0.03, location=(0.8 * math.cos(an), 0.8 * math.sin(an), H / 2))
+        bead = bpy.context.object
+        bead.name = "bead"
+        parts.append(bead)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.7, minor_radius=0.014, major_segments=96, minor_segments=10, location=(0, 0, H / 2))
+    inner = bpy.context.object
+    inner.name = "inner"
+    parts.append(inner)
+    for side in (-1, 1):
+        pts = [(side * 0.52 + 0.08 * (1 if k % 2 == 0 else 0.45) * math.sin(math.pi * k / 5), 0.08 * (1 if k % 2 == 0 else 0.45) * math.cos(math.pi * k / 5), H / 2 + 0.022) for k in range(10)]
+        me = bpy.data.meshes.new("star")
+        me.from_pydata(pts + [(x, y, H / 2 - 0.002) for x, y, _ in pts], [], [list(range(10))[::-1]] + [(k, (k + 1) % 10, (k + 1) % 10 + 10, k + 10) for k in range(10)])
+        star = bpy.data.objects.new("glyph-star", me)
+        bpy.context.collection.objects.link(star)
+        parts.append(star)
     # the letter, embossed on the top face (a text object, extruded and beveled, then made a mesh)
     bpy.ops.object.text_add(location=(0, 0, H / 2 - 0.004))
     t = bpy.context.object
@@ -122,8 +140,18 @@ def build_coin(kind):
         bpy.ops.object.shade_smooth()
         o.data.materials.clear()
         glyph_part = o.name.startswith("glyph")
-        # the in-game face is read at 40 to 100 px: there the letter is toned dark, or only its edges show against the face
-        o.data.materials.append(mat_metal(kind, 0.8 if glyph_part else 1.0, INK if glyph_part else 1.0))
+        # a card is small: the letter and the stars are toned dark, or only their edges show against the field
+        m = mat_metal(kind, 0.8 if glyph_part else 1.0, INK if glyph_part else 1.0)
+        if o.name.startswith("disc"):  # the struck field: a fine grain that breaks up the reflection
+            nt = m.node_tree
+            noise, bump, tc = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeBump"), nt.nodes.new("ShaderNodeTexCoord")
+            noise.inputs["Scale"].default_value = 60
+            bump.inputs["Strength"].default_value = 0.12
+            bump.inputs["Distance"].default_value = 0.02
+            nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+            nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+            nt.links.new(bump.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+        o.data.materials.append(m)
     holder = bpy.data.objects.new("coin", None)
     bpy.context.collection.objects.link(holder)
     for o in parts:
@@ -250,16 +278,7 @@ def main():
             cam = bpy.context.scene.camera
             cam.data.type = "PERSP"
             bpy.data.objects["catcher"].hide_render = False
-            if pose == "face":
-                # straight on and flat, no shadow: the picture the game's own coins wear (css/coinskin.css, assets/coins/face-<kind>.webp)
-                bpy.data.objects["catcher"].hide_render = True
-                cam.data.type = "ORTHO"
-                cam.data.ortho_scale = 2 * R * 1.03
-                coin.rotation_euler = Euler((0, 0, 0))   # the letter stands upright
-                coin.location = (0, 0, H / 2)
-                cam.location = (0, 0, 12.0)
-                cam.rotation_euler = Euler((0, 0, 0))
-            elif pose == "flat":
+            if pose == "flat":
                 coin.rotation_euler = Euler((0, 0, math.radians(-14)))
                 coin.location = (0, 0, H / 2)
                 aim(52, dist=9.0)
@@ -281,7 +300,7 @@ def main():
                     cc = build_coin(kind)
                     cc.name = f"extra-{i}"
                     cc.location = (0.06 * math.sin(i * 2.1), 0.05 * math.cos(i * 1.7), H / 2 + i * (H + 0.004))
-                    cc.rotation_euler = Euler((0, 0, math.radians(37 * i - 10)))
+                    cc.rotation_euler = Euler((0, 0, math.radians(37 * i - 10 if i < 3 else -9)))  # the top coin's letter reads upright
                     stack.append(cc)
                 aim(40, dist=11.0, target=(0, 0, 0.45))
             path = os.path.join(OUT, f"{pose}-{kind}.png")

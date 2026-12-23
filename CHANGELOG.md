@@ -1,3 +1,7 @@
+## Art lane: struck coins (2026-12-23)
+
+- The coin games' coins are re-rendered: a gold H and a silver T with a reeded edge, a raised rim, beads and a grained field. Their lobby cards show the same coins.
+
 ## Art lane: brass rims on Ring Echo and Compass Pick (2026-12-23)
 
 - Ring Echo's wheel and Compass Pick's dial sit in the Money Wheel's rendered brass rim with its lamps and hub, and the compass has a rendered red needle.
