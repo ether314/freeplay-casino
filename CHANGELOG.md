@@ -1,3 +1,7 @@
+## Games lane: Roulette says what you gained (2026-12-23)
+
+- Roulette's win line and big-win banner state the net gain, as every other game does. They had stated the total returned, stake included.
+
 ## Art lane: brass pins at Pachinko (2026-12-23)
 
 - Pachinko's pins are domed brass nail heads with a glint.
