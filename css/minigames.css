@@ -2096,3 +2096,6 @@ body .pg-bests td[data-set]::after { content: 'set ' attr(data-set); display: bl
 /* Under the lobby strip once today's chest and bonus are taken. */
 body .pg-strip .pg-strip-later { flex: 1 0 100%; margin: 0; color: var(--ink2, #5d4f80); }
 body .pg-strip .pg-strip-later[hidden] { display: none; }
+/* "That beats 90, your best since Feb 20." Left off the smallest cards, which are full. */
+body .mg .mg-overlay .mg-beat { color: #ffe28a; }
+@media (max-width: 367px), (orientation: landscape) and (max-height: 430px) { body .mg .mg-overlay .mg-beat { display: none; } }

@@ -2,6 +2,19 @@
 
 - Holding Enter on a game's button no longer plays round after round. One press is one round, as it already was with Space and the slots.
 
+## Art lane: Keno's lobby picture is rendered balls (2026-12-23)
+
+- It was a screenshot of the number grid. It is now a brass tray of glossy numbered balls, with three still falling.
+
+## Features lane: what you saved, what you beat (2026-12-23)
+
+- Exporting progress now says what went into the file.
+- Beating a mini-game best that had stood for a while says since when.
+
+## Art lane: a real Plinko board in the lobby (2026-12-23)
+
+- Plinko's lobby picture was a screenshot of the flat board. It is now a rendered one: a gold rim, chrome pegs, glossy balls mid-drop and raised enamel buckets.
+
 ## Features lane: a line to beat (2026-12-23)
 
 - Stack Tower marks the height of your best tower.

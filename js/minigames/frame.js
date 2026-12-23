@@ -123,6 +123,16 @@ function standing(id, starsBefore) {
 // counts down, Quick Draw is an average and Lockpick scores only at the end.
 const CHASED = ['whack', 'stack', 'catch', 'echo', 'strike', 'dig'];
 
+/** For a round that beat a best from an earlier day: "That beats 90, your best since Feb 20." Otherwise null. */
+function beatLine(before, now) {
+  if (!(before.best > 0 && now > before.best) || !before.on || before.on === store.today()) return null;
+  const day = new Date(`${before.on}T12:00:00`);
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const since = day.toDateString() === yesterday.toDateString() ? 'yesterday' : day.toLocaleDateString([], { month: 'short', day: 'numeric' });
+  return `That beats ${before.best.toLocaleString('en-US')}, your best since ${since}.`;
+}
+
 /** Builds the frame. The game draws into `board`; `show()` puts a message over the stage. */
 export function frame({ title, rules, timeLabel = 'Time' }) {
   const id = location.hash.replace(/^#\//, ''); // the game this frame is for, as its route names it
@@ -198,6 +208,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
 
   let played = false; // a round has started, so the next card is a result
   let starsBefore = 0; // the stars the best score had when that round started
+  let bestBefore = { best: 0, on: null }; // and the best itself, with the day it was set
 
   // A held Enter or Space must not press the board over and over.
   board.addEventListener('keydown', (e) => {
@@ -220,9 +231,11 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     // (the effects are loaded when needed: this module is also read by the Node checks, which have no page for them)
     if (thirdStar && id !== 'memory' && !store.getState().settings.reducedEffects) import('../fx.js').then((fx) => fx.chipBurst(stage, 14));
     const pick = store.takePickXp(); // a pick play's bonus, shown once on its result
+    const beat = played ? beatLine(bestBefore, store.getState().arcade.best[id]) : null;
     overlay.replaceChildren(
       h('h3', { text: heading }),
       h('p', { text }),
+      ...(beat ? [h('p', { class: 'mg-beat small', text: beat })] : []),
       ...(extra ? [extra] : []), // a game's own picture of the round, under its words
       ...(pick ? [h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` })] : []),
       ...(played ? [standing(id, starsBefore)] : []),
@@ -240,7 +253,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     overlay.hidden = false;
     board.inert = true;
     if (onBoard) overlay.focus({ preventScroll: true });
-    if (played) say(`${heading}. ${text}`); // not the start card: it is read where it stands
+    if (played) say(`${heading}. ${text}${beat ? ` ${beat}` : ''}`); // not the start card: it is read where it stands
   };
   // On a small phone the foot of the board (the basket, the base slab) can start below the screen, or its top under the
   // header, and a game field takes the swipe that would scroll to it. So the page moves just enough to show the board,
@@ -260,7 +273,8 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     say('');
     played = true;
     starsBefore = starsFor(id, store.getState().arcade.best[id]);
-    toBeat = CHASED.includes(id) ? store.getState().arcade.best[id] ?? 0 : 0;
+    bestBefore = { best: store.getState().arcade.best[id] ?? 0, on: store.getState().arcade.bestOn?.[id] ?? null };
+    toBeat = CHASED.includes(id) ? bestBefore.best : 0;
     passed.textContent = '';
     lead(false);
     guardUntil = performance.now() + GUARD_MS;
