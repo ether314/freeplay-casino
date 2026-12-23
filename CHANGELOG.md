@@ -7,6 +7,21 @@
 - The timed mini-games' rules say that switching away pauses the round.
 - Stack Tower's result says how wide your top slab was.
 
+## Art lane: Respin Wheel is a real wheel (2026-12-23)
+
+- A rendered lacquered face with brass spokes and pegs, inside the Money Wheel's brass rim, in place of a flat pie. The wedge it lands on still lights.
+
+## Games lane: four money edges (2026-12-23)
+
+- Random Walk (and its Boost) no longer loses the stake if the page is reloaded or closed mid-walk.
+- Crash: an auto cash out now wins when the round crashes exactly at your target, as the stated return counts it.
+- Three Card Poker: if the Play bet is refused (a break started in another tab), the hand stays open instead of being folded.
+- Roulette leaves the keyboard in an open dialog when a spin ends.
+
+## Art lane: glass pitchers at Water Jugs (2026-12-23)
+
+- The 3-unit and 5-unit jugs are rendered glass pitchers, with spout and handle, and the water rises inside them.
+
 ## Features lane: a moment to get ready (2026-12-23)
 
 - Coming back to a mini-game round shows "Get ready…" for a moment before it moves again.

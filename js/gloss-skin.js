@@ -11,7 +11,6 @@ const RULES = [
   ['.pk-cake > rect', 'pancake'],
   ['.tm-svg > rect:first-of-type, .pk-svg > rect:first-of-type', 'rung-wood'],
   ['.tm-svg > rect:not(:first-of-type)', 'rail-brass'],
-  ['.wjg-jug', 'jug-glass'],
   ['.ldc-rail', 'rail-brass'],
   ['.ldc-rung', 'mb-rail'],
   ['.th-node > circle, .hp-node > circle, .bds-bead.empty', 'gloss-disc'],
@@ -70,7 +69,6 @@ function box(el) {
     const [x1, y1, x2, y2] = [n('x1'), n('y1'), n('x2'), n('y2')];
     return x1 === x2 ? [x1 - 3.5, Math.min(y1, y2) - 3, 7, Math.abs(y2 - y1) + 6] : [Math.min(x1, x2) - 3, y1 - 4, Math.abs(x2 - x1) + 6, 8];
   }
-  if (el.tagName === 'path') { const b = el.getBBox(); return [b.x - 2, b.y - 3, b.width + 4, b.height + 5]; } // a jug's outline
   return [n('x'), n('y'), n('width'), n('height')];
 }
 

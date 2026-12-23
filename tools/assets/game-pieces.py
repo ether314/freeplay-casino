@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "dolly": (96, 144), "bead-a": (60, 60), "bead-b": (60, 60), "cup": (480, 320), "wand": (408, 36), "bingo-ball": (276, 276), "bingo-chip": (144, 144), "bingo-free": (144, 144), "mbx-empty": (114, 194), "mbx-0": (114, 194), "mbx-1": (114, 194), "mbx-2": (114, 194), "mbx-3": (114, 194), "mbx-4": (114, 194), "mbx-5": (114, 194), "pk-pin": (48, 48), "urn": (208, 208), "rsl-links": (840, 104), "gem-ruby": (80, 80), "gem-emerald": (80, 80), "run-turtle": (112, 88), "run-fox": (112, 88), "run-falcon": (112, 88), "blp-pump": (520, 240), "qd-domes": (1536, 384), "gem-diamond": (144, 144), "gem-gold": (144, 144), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "dolly": (96, 144), "bead-a": (60, 60), "bead-b": (60, 60), "cup": (480, 320), "wand": (408, 36), "bingo-ball": (276, 276), "bingo-chip": (144, 144), "bingo-free": (144, 144), "mbx-empty": (114, 194), "mbx-0": (114, 194), "mbx-1": (114, 194), "mbx-2": (114, 194), "mbx-3": (114, 194), "mbx-4": (114, 194), "mbx-5": (114, 194), "pk-pin": (48, 48), "urn": (208, 208), "rsl-links": (840, 104), "rsw-face": (528, 528), "jug-3": (288, 234), "jug-5": (288, 354), "gem-ruby": (80, 80), "gem-emerald": (80, 80), "run-turtle": (112, 88), "run-fox": (112, 88), "run-falcon": (112, 88), "blp-pump": (520, 240), "qd-domes": (1536, 384), "gem-diamond": (144, 144), "gem-gold": (144, 144), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192), "pick-coin-h": (252, 252), "pick-coin-t": (252, 252)}
 
@@ -1074,38 +1074,6 @@ def p_pancake():
             o.rotation_euler.x = math.radians(7)
 
 
-# ---------------- Water Jugs: a clear glass, drawn over each jug and its water (nearly clear in the middle, bright at the walls, rim and foot)
-def clear(color, strength, edge):
-    m = bpy.data.materials.new("glass-sheet")
-    m.use_nodes = True
-    nt = m.node_tree
-    nt.nodes.remove(nt.nodes["Principled BSDF"])
-    see, glow, mix, facing, ramp = (nt.nodes.new(t) for t in ("ShaderNodeBsdfTransparent", "ShaderNodeEmission", "ShaderNodeMixShader", "ShaderNodeLayerWeight", "ShaderNodeMapRange"))
-    glow.inputs["Color"].default_value = G.lin(color)
-    glow.inputs["Strength"].default_value = strength
-    facing.inputs["Blend"].default_value = 0.5
-    ramp.inputs["From Min"].default_value, ramp.inputs["From Max"].default_value = 0.35, 1.0
-    ramp.inputs["To Min"].default_value, ramp.inputs["To Max"].default_value = edge
-    nt.links.new(facing.outputs["Facing"], ramp.inputs["Value"])
-    nt.links.new(ramp.outputs["Result"], mix.inputs["Fac"])
-    nt.links.new(see.outputs[0], mix.inputs[1])
-    nt.links.new(glow.outputs[0], mix.inputs[2])
-    nt.links.new(mix.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
-    return m
-
-
-def p_jug_glass():
-    front("jug-glass", 2.1, 1.75, True)
-    bpy.context.scene.view_settings.exposure = 0.0
-    wall = G.cyl(1.0, 3.3, clear("#dceeff", 1.0, (0.04, 0.75)), (0, 0, 1.75), verts=96, round_=0)
-    for f in wall.data.polygons:
-        f.use_smooth = True
-    G.ring(1.0, 0.045, clear("#ffffff", 1.1, (0.8, 0.9)), (0, 0, 3.4))
-    G.cyl(1.0, 0.14, clear("#eaf4ff", 1.0, (0.45, 0.8)), (0, 0, 0.1), verts=96, round_=0.04)
-    for x, w, a in ((-0.66, 0.09, 0.5), (-0.46, 0.035, 0.35), (0.72, 0.05, 0.28)):
-        G.box((w, 0.02, 2.75), clear("#ffffff", 1.2, (a, a)), (x, -1.05, 1.75), round_=0.008)
-
-
 # ---------------- Tug of War: a three-strand hemp rope, and the red flag on it (its pole is the middle of the picture)
 def p_tug_rope():
     front("tug-rope", 18.34, 0.5, True)
@@ -2077,6 +2045,53 @@ def p_rsl_links():
     slide(1.06, 1.06, 0.17)  # 11 down to 4
     rope(0.0, -2.0)          # 3 up to 8
     rope(2.0, 0.0)           # 5 up to 10
+
+
+# ---------------- Water Jugs: the two glass pitchers the water rises in, drawn to the game's own scale (one unit here is 20 of its picture's 140-tall box:
+# the inside is 3.2 wide and the capacity line stands `cap` above the floor). Clear glass over a see-through background, so the water shows through
+def _jug(name, cap):
+    top, bottom = cap + 0.65, -0.25
+    front(name, 4.8, (top + bottom) / 2, True)
+    bpy.context.scene.cycles.film_transparent_glass = True
+    bpy.context.scene.view_settings.exposure = 0.25
+    _cards()
+    glass = G.mat("#eef8ff", 0.02, trans=1.0, ior=1.22)
+    edge = G.mat("#dff2ff", 0.05, metal=0.55, emit=0.22)
+    r, h = 1.64, cap + 0.28
+    G.lathe([(0.0, 0.0), (r - 0.14, 0.0), (r, 0.14), (r, h - 0.06), (r + 0.07, h), (r - 0.03, h + 0.03), (r - 0.1, h - 0.08), (r - 0.1, 0.26), (r - 0.22, 0.17), (0.0, 0.17)], glass)
+    G.ring(r + 0.01, 0.045, edge, (0, 0, h + 0.01))
+    G.ring(r - 0.07, 0.035, edge, (0, 0, 0.06))
+    G.tube([(r - 0.04, 0, h - 0.3), (r + 0.46, 0, h - 0.42), (r + 0.58, 0, h * 0.55), (r + 0.42, 0, 0.62), (r - 0.04, 0, 0.46)], 0.12, glass, smooth=True)
+    G.tube([(r + 0.0, -0.04, h - 0.22), (r + 0.49, -0.12, h - 0.36), (r + 0.63, -0.12, h * 0.55)], 0.022, edge, smooth=True)
+    G.prism([(-r + 0.12, h - 0.02), (-r - 0.34, h + 0.2), (-r - 0.02, h - 0.34)], 0.7, glass, (0, 0.35, 0), (90, 0, 0), round_=0.04)
+    G.tube([(-r + 0.05, -0.36, h + 0.0), (-r - 0.33, -0.36, h + 0.2), (-r - 0.01, -0.36, h - 0.33)], 0.026, edge, smooth=False)
+    for x in (-r + 0.2, r - 0.34):  # the two long glints down the sides
+        G.tube([(x, -r * 0.93, 0.45), (x, -r * 0.93, h - 0.45)], 0.022 if x < 0 else 0.013, G.mat("#ffffff", 0.3, emit=0.7), smooth=False)
+
+
+def p_jug_3():
+    _jug("jug-3", 3)
+
+
+def p_jug_5():
+    _jug("jug-5", 5)
+
+
+# ---------------- Respin Wheel: its face of twelve lacquered wedges, to the game's own order (twelve from the top, clockwise; the fourth and tenth are respins)
+def p_rsw_face():
+    front("rsw-face", 2.0, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.05
+    _cards()
+    dark, light, green = G.lacquer("#3f2476", 0.16), G.lacquer("#6239a8", 0.16), G.lacquer("#127a3e", 0.16)
+    brass = G.gold(0.2)
+    for k in range(12):
+        a0, a1 = math.pi / 2 - k * math.pi / 6, math.pi / 2 - (k + 1) * math.pi / 6  # x to the right, z up: clockwise from the top
+        pts = [(0.0, 0.0)] + [(math.cos(a0 + (a1 - a0) * j / 16) * 0.99, math.sin(a0 + (a1 - a0) * j / 16) * 0.99) for j in range(17)]
+        G.prism(pts, 0.05, green if k in (3, 9) else (light if k % 2 else dark), (0, 0.0, 0), (90, 0, 0), round_=0.012)
+        c, sn = math.cos(a0), math.sin(a0)
+        G.tube([(c * 0.08, -0.065, sn * 0.08), (c * 0.97, -0.065, sn * 0.97)], 0.011, brass, smooth=False)
+        G.sphere(0.034, brass, (c * 0.93, -0.085, sn * 0.93))
+    G.ring(0.975, 0.02, brass, (0, -0.045, 0), (90, 0, 0))
 
 
 def main():
