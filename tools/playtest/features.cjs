@@ -27,6 +27,22 @@ const MINIGAMES = ['whack', 'stack', 'memory', 'reaction', 'catch'];
 // XP per achievement id (kept in step with js/features/achievements.js; a mismatch fails the level check above).
 const ACH_XP = { 'first-round': 10, 'first-win': 10, 'big-hit': 30, 'high-roller': 50, 'rounds-100': 25, 'rounds-1000': 100, 'time-1h': 25, 'time-10h': 100, 'daily-3': 15, 'daily-30': 75, 'level-5': 40, 'level-10': 100, 'arcade-10': 30, 'whack-30': 25, 'whack-100': 60, 'stack-10': 25, 'stack-25': 60, 'match-100': 40, 'reaction-500': 40, 'catch-150': 40, sampler: 50, 'variety-10': 50, 'chests-10': 50 };
 const pad = (n) => String(n).padStart(2, '0');
+// The app glues some words with no-break spaces and hyphens, so no line starts with a dot or ends on one word (the UI
+// lane's widow fixes). These checks are about wording, so the text they read through a locator has them as plain ones.
+const plain = (s) => (typeof s === 'string' ? s.replace(/\u00a0/g, ' ').replace(/\u2011/g, '-') : s);
+function plainText(page) {
+  const proto = Object.getPrototypeOf(page.locator('html'));
+  if (proto.plainTextReads) return;
+  proto.plainTextReads = true;
+  for (const name of ['textContent', 'innerText']) {
+    const read = proto[name];
+    proto[name] = async function (...args) { return plain(await read.apply(this, args)); };
+  }
+  for (const name of ['allTextContents', 'allInnerTexts']) {
+    const read = proto[name];
+    proto[name] = async function (...args) { return (await read.apply(this, args)).map(plain); };
+  }
+}
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 
 // ---- helpers ------------------------------------------------------------------------------------
@@ -546,7 +562,8 @@ const scenarios = {
   async weeklyready(t) {
     // Met weekly challenges that are not claimed yet show on the lobby card; none shows nothing.
     const W = await weekly();
-    const huge = { start: W.weekStart(), rounds: 1000, payouts: 1000, wagered: 10000000, claimed: [] };
+    // Every goal in the pool is met, including the mini-game one, so the three this week's calendar picks are all ready.
+    const huge = { start: W.weekStart(), rounds: 1000, payouts: 1000, wagered: 10000000, games: ['whack', 'stack', 'memory', 'reaction', 'catch'], claimed: [] };
     const page = await t.page({ seed: { week: huge } });
     await open(page, t.base, '#/');
     const text = (await page.locator('.pg-ready').textContent()) || '';
@@ -2715,6 +2732,7 @@ server.listen(0, '127.0.0.1', async () => {
               });
             }
             const page = await ctx.newPage();
+            plainText(page);
             page.on('pageerror', (e) => errors.push(e.message));
             return page;
           },
