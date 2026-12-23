@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -911,6 +911,36 @@ def p_vk_lock():
     for sx in (-1, 1):
         for sz in (-1, 1):
             G.sphere(0.05, G.steel(0.2), (sx * 0.5, -0.24, 0.82 + sz * 0.36))
+
+
+# ---------------- lottery balls with a white face for the game's number (Pick Three of Ten)
+def lotto(name, color):
+    front(name, 2.08, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    m = G.mat(color, 0.1, coat=1.0, spec=0.7)
+    nt = m.node_tree
+    tc, xyz, cut, mix = (nt.nodes.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeSeparateXYZ", "ShaderNodeMath", "ShaderNodeMixRGB"))
+    cut.operation = "LESS_THAN"
+    cut.inputs[1].default_value = -0.77  # the cap facing the camera
+    mix.inputs["Color1"].default_value, mix.inputs["Color2"].default_value = G.lin(color), G.lin("#fbf8f0")
+    nt.links.new(tc.outputs["Object"], xyz.inputs[0])
+    nt.links.new(xyz.outputs["Y"], cut.inputs[0])
+    nt.links.new(cut.outputs[0], mix.inputs["Fac"])
+    nt.links.new(mix.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    G.sphere(1.0, m, (0, 0, 1.0))
+    G.ring(0.64, 0.02, G.gold(0.2), (0, -0.775, 1.0), (90, 0, 0))
+
+
+def p_lotto_white():
+    lotto("lotto-white", "#d9d2e8")
+
+
+def p_lotto_gold():
+    lotto("lotto-gold", "#f0a814")
+
+
+def p_lotto_red():
+    lotto("lotto-red", "#c81430")
 
 
 def main():

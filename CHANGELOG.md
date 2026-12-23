@@ -1,3 +1,7 @@
+## Art lane: lottery balls in Pick Three of Ten (2026-12-23)
+
+- Pick Three of Ten and its Boost version now use glossy lottery balls: ivory on the keypad, gold when picked, red for the three drawn. The lobby card shows a real draw.
+
 ## Art lane: steel vaults in Vault Key (2026-12-23)
 
 - Vault Key and its Boost version now have real vault doors: steel with a brass wheel, glowing when you have the key, and swinging open on gold bars. The four cards wear the casino's card back and turn up a gold key or a padlock. The lobby card shows them.

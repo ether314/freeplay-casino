@@ -19,6 +19,11 @@ const BOARD_OF = { vaultkey: '.cover-wrap', scratch: '.sc-grid', echo: '.mg-boar
 const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
 // games whose picture takes some play first. Vault Key: cards are tried until one holds the key (the doors light up), then both rows are wrapped into one box
 const PREP = {
+  pickthree: async (page) => { // the draw needs three numbers first
+    for (const n of [1, 4, 7]) await page.locator('.ck-num').nth(n).click({ timeout: 4000 });
+    await page.locator('.game button.btn-primary.big').first().click({ timeout: 4000 });
+    await page.waitForTimeout(3500);
+  },
   vaultkey: async (page) => {
     for (let i = 0; i < 12; i++) {
       await page.locator('.vk-card').first().click({ timeout: 4000 });
