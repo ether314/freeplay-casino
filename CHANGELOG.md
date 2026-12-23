@@ -1,3 +1,7 @@
+## Art lane: top hats at Hat Check (2026-12-23)
+
+- Hat Check's tiles hold felt top hats, one color per letter, over an ivory check ticket.
+
 ## Art lane: lift doors at Elevator Stops (2026-12-23)
 
 - Elevator Stops' eight floors are brass lift doors. Where the lift stops, the doors open on a lit car.
