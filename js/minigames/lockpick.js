@@ -17,6 +17,10 @@ export const crackScore = (guesses) => (11 - guesses) * 10;
 /** The hint for one digit: is the real digit higher than the guess, lower, or right? */
 export const hintFor = (real, guess) => (real > guess ? 'higher' : real < guess ? 'lower' : 'right');
 
+// Each past guess is three small tiles, a digit and a mark; the key under the status says what the marks mean.
+const MARKS = { higher: '▲', lower: '▼', right: '✓' };
+const markTile = (hint, digit) => h('span', { class: 'lp-mark ' + hint }, digit === null ? MARKS[hint] : `${digit}\u2009${MARKS[hint]}`);
+
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Lockpick',
@@ -49,7 +53,8 @@ export function mount(root, ctx) {
   const tryBtn = h('button', { class: 'btn btn-primary lp-try', text: 'Try this code', onclick: guess });
   const status = h('p', { class: 'lp-status', 'aria-live': 'polite', text: '' });
   const history = h('ol', { class: 'lp-history', 'aria-label': 'Your guesses' });
-  fr.board.append(h('div', { class: 'lp-row' }, digits, tryBtn), status, history);
+  const key = h('p', { class: 'lp-key', 'aria-hidden': 'true', hidden: true }, Object.entries({ higher: 'higher', lower: 'lower', right: 'right' }).map(([hint, words]) => h('span', {}, markTile(hint, null), ` ${words}`)));
+  fr.board.append(h('div', { class: 'lp-row' }, digits, tryBtn), status, key, history);
 
   let code = [];
   let guesses = 0;
@@ -69,7 +74,9 @@ export function mount(root, ctx) {
     guesses += 1;
     store.addLifetime('guesses', 1); // lifetime guesses made over all rounds
     const text = hints.map((hint, i) => `${['first', 'second', 'third'][i]} ${hint}`).join(', ');
-    history.append(h('li', { text: `${g.join(' ')}: ${text}` }));
+    const line = `${g.join(' ')}: ${text}`;
+    history.append(h('li', {}, h('span', { class: 'lp-marks', 'aria-hidden': 'true' }, hints.map((hint, i) => markTile(hint, g[i]))), h('span', { class: 'sr-only', text: line })));
+    key.hidden = false;
     history.scrollTop = history.scrollHeight; // the newest hint is the one to read
     hints.forEach((hint, i) => {
       if (hint === 'right') digits[i].dataset.right = digits[i].value;
@@ -80,6 +87,7 @@ export function mount(root, ctx) {
     cue.tap();
     if (guesses >= MAX_GUESSES) return end(false);
     status.textContent = `Guess ${guesses} of ${MAX_GUESSES}. ${MAX_GUESSES - guesses} left.`;
+    fr.say(`${line}.`);
   }
 
   function end(cracked) {
@@ -112,6 +120,7 @@ export function mount(root, ctx) {
     live = true;
     tryBtn.disabled = false;
     history.replaceChildren();
+    key.hidden = true;
     digits.forEach((sel, i) => {
       delete sel.dataset.right;
       mark(sel, i);

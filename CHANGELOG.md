@@ -2,6 +2,11 @@
 
 - Roulette's win line and big-win banner state the net gain, as every other game does. They had stated the total returned, stake included.
 
+## Features lane: Lockpick guesses at a glance (2026-12-23)
+
+- Each past guess in Lockpick shows three tiles with ▲ (higher), ▼ (lower) or ✓ (right), with a key above.
+- With a screen reader, the hints are now read after each guess.
+
 ## Art lane: brass pins at Pachinko (2026-12-23)
 
 - Pachinko's pins are domed brass nail heads with a glint.
