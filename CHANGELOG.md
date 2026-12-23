@@ -1,6 +1,6 @@
-## Art lane: the same casino die everywhere (2026-12-23)
+## Art lane: casino dice on the face buttons (2026-12-23)
 
-- The dice boxes and the face buttons of Face Pick and the Two to Five Faces games show the top of the ivory casino die: black dimpled pips and rounded edges, in place of the old bead dice and text symbols.
+- The face buttons of Face Pick and the Two to Five Faces games show the top of the ivory casino die, with dimpled pips, in place of text symbols.
 
 ## Features lane: new titles and counts (2026-12-23)
 
