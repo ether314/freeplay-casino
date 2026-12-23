@@ -1354,3 +1354,4 @@ Format: `date | lane | files | item unblocked | commit`
 2026-12-23, art lane changed `js/games/pachinko.js` (games): the pin sprite draws the rendered brass pin (`assets/pieces/pk-pin.webp`), with the old stud until it loads. Physics unchanged.
 2026-12-23, art lane changed `js/minigames/{catch,whack,dig,memory}.js` and `css/minigames.css` (features): picture sources now point at rendered gems and symbols, and the golden gem's tint filter is gone. In `tools/playtest/memoryburst.cjs` the finish check now accepts the "Perfect pairs" heading (it failed on main).
 2026-12-23, art lane changed `css/urndraw.css` (games): a rendered glass urn (`assets/pieces/urn.webp`) above the three slots, CSS only.
+2026-12-23, art lane: Quick Draw (features) gets `css/reactionskin.css` (a rendered dome button), loaded by `js/card-skin.js`; `css/minigames.css` and the game script are unchanged.
