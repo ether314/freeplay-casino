@@ -1,3 +1,8 @@
+## Features lane: the mini-games fit a phone held sideways, and the start cards are clear (2026-12-23)
+
+- Held sideways, the bottom of Whack-a-Gem, Gem Pairs, Gem Catch, High Striker and Gem Dig sat below the screen during play; the Gem Catch basket could not be seen. The score boxes now stand beside the board, and each board is sized to the height left, so all nine games fit at 844 by 390 and 667 by 375. Gem Catch's basket still follows the finger exactly.
+- Whack-a-Gem's rocky holes were painted over its start card, hiding part of the instructions. Every board now stays under its start and result cards.
+
 ## Features lane: the arcade tiles line up again (2026-12-23)
 
 - High Striker's lobby blurb wrapped to a third line on a phone and stretched its row of tiles. It now reads "Arcade · five swings · points and XP only", like the other mini-games. The features lane's own check (541 checks) passes again: it now reads text with no-break spaces as plain spaces, and its weekly-challenge scenario no longer depends on the week it runs in.

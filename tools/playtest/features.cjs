@@ -7,6 +7,8 @@
 //        FEATURE_JOBS=6    scenarios at once (default 6)
 //        BREAK=best        self-test: serve js/store.js with "save the best score" removed. The run must then FAIL,
 //                          which proves these checks notice a broken store.
+//        BREAK=layout      self-test: serve css/minigames.css without the landscape block and the board's own
+//                          stacking layer. ONLY=landscape,cardontop must then FAIL.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -2678,6 +2680,51 @@ const scenarios = {
     t.check('Progress renders with storage blocked', (await page.locator('.pg-page').count()) === 1);
   },
 
+  async landscape(t) {
+    // A phone held sideways: every board's controls are on screen during play, at 44 px or more, with no sideways scroll.
+    const controls = { whack: '.wg-hole', stack: '.st-board', memory: '.gp-card', reaction: '.qd-pad', catch: '.gc-field', echo: '.ge-pad', strike: '.hs-gauge', lockpick: '.lp-digit, .lp-row button', dig: '.gd-cell' };
+    for (const [w, ht] of [[844, 390], [667, 375]]) {
+      const page = await t.page({ width: w });
+      await page.setViewportSize({ width: w, height: ht });
+      for (const [id, sel] of Object.entries(controls)) {
+        await open(page, t.base, '#/' + id);
+        await start(page);
+        await page.waitForTimeout(150);
+        const boxes = await page.locator(sel).evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), Math.round(r.left), Math.round(r.right), Math.round(Math.min(r.width, r.height))]; }));
+        const off = boxes.filter(([top, bottom, left, right]) => top < 0 || bottom > ht + 1 || left < 0 || right > w + 1);
+        t.check(`${id} at ${w} by ${ht}: every control is on screen`, boxes.length > 0 && off.length === 0, JSON.stringify({ count: boxes.length, off: off.slice(0, 3) }));
+        t.check(`${id} at ${w} by ${ht}: controls are 44 px or more`, boxes.every((b) => b[4] >= 44), JSON.stringify(boxes.map((b) => b[4]).slice(0, 4)));
+        const over = await overflow(page);
+        t.check(`${id} at ${w} by ${ht}: no sideways scroll`, over <= 0, `overflow ${over}px`);
+      }
+    }
+  },
+
+  async cardontop(t) {
+    // The start card covers the board: nothing a board draws (the whack holes' rims) may paint over it.
+    const page = await t.page();
+    for (const id of ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig']) {
+      await open(page, t.base, '#/' + id);
+      await page.waitForSelector('.mg-overlay:not([hidden])');
+      await page.waitForTimeout(300); // the skins load with the board
+      // hit testing follows paint order, so let every board layer be hit and see what is on top of the card
+      await page.addStyleTag({ content: '.mg-board, .mg-board *, .mg-board *::before, .mg-board *::after { pointer-events: auto !important; }' });
+      const stray = await page.locator('.mg-overlay').evaluate((o) => {
+        const r = o.getBoundingClientRect();
+        const found = [];
+        for (let i = 1; i < 12; i++) for (let j = 1; j < 12; j++) {
+          const x = r.left + (r.width * i) / 12;
+          const y = r.top + (r.height * j) / 12;
+          if (y < 0 || y > innerHeight) continue;
+          const el = document.elementFromPoint(x, y);
+          if (el && !o.contains(el)) found.push(el.className || el.tagName);
+        }
+        return [...new Set(found)];
+      });
+      t.check(`${id}: nothing from the board paints over the start card`, stray.length === 0, JSON.stringify(stray.slice(0, 4)));
+    }
+  },
+
   async phonewidth(t) {
     const page = await t.page({ phone: true, seed: { history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 500, b: 9500 }], arcade: { best: { whack: 42 }, plays: 1, counts: { whack: 1 } }, games: { dice: { rounds: 120, wagered: 1234500, won: 1200000, biggest: 250000 }, europeanroulette: { rounds: 40, wagered: 400000, won: 380000, biggest: 90000 } } } });
     for (const hash of ['#/progress', '#/arcade', ...MINIGAMES.map((id) => '#/' + id)]) {
@@ -2729,6 +2776,12 @@ server.listen(0, '127.0.0.1', async () => {
                 let body = fs.readFileSync(path.join(ROOT, 'js', 'store.js'), 'utf8');
                 if (BREAK === 'best') body = body.replace('state.arcade.best[gameId] = Math.max(prev, score);', '');
                 await route.fulfill({ contentType: 'text/javascript', body });
+              });
+            }
+            if (BREAK === 'layout') {
+              await ctx.route('**/css/minigames.css', async (route) => {
+                const css = fs.readFileSync(path.join(ROOT, 'css', 'minigames.css'), 'utf8');
+                await route.fulfill({ contentType: 'text/css', body: css.replace(/\/\* Phone held sideways[\s\S]*$/, '').replace(/\n\s*isolation: isolate;[^\n]*/, '') });
               });
             }
             const page = await ctx.newPage();
