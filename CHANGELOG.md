@@ -1,3 +1,7 @@
+## Art lane: Sic Bo's dice dome (2026-12-23)
+
+- Sic Bo's three dice sit in a modeled brass tray under a glass cover, and it jolts when they roll.
+
 ## Art lane: modeled table rails (2026-12-23)
 
 - The felt tables and card slabs have path-traced rails: padded leather, stitches, brass piping and lacquered mahogany.

@@ -132,3 +132,23 @@ html body .tcp-felt::before {
    aside while that line has text (found by tools/playtest/stage-skin.cjs after a deal: they overlapped by 10 px at 390 px). A browser without :has() prints no legend at all. */
 html body .tcp-felt:has(.tcp-hint:not(:empty))::before { content: none; }
 @supports not selector(:has(a)) { html body .tcp-felt::before { content: none; } }
+
+/* ---- Sic Bo's dice dome (2026-12-23; tools/assets/dice-dome.py). The three dice sit in a path-traced tray under a glass cover: the tray is painted
+   behind the dice and the glass's reflections over them, both as pieces of the dice row, sized by it, so every breakpoint's die size carries its own
+   dome. Decoration only: no pointer events, nothing to read. ---- */
+html body .sb-felt .sb-dice { position: relative; isolation: isolate; width: max-content; justify-self: center; margin: 2px 0 26px; }
+html body .sb-felt .sb-dice::before,
+html body .sb-felt .sb-dice::after {
+  content: '';
+  position: absolute;
+  inset: -8.3% -5.9% -39% -5.9%;
+  background: url('../assets/table/dome-tray.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+html body .sb-felt .sb-dice::before { z-index: -1; }
+html body .sb-felt .sb-dice::after { z-index: 2; background-image: url('../assets/table/dome-glass.webp'); }
+/* the shaker: tray, dice and glass jolt together while the dice tumble inside */
+@media (prefers-reduced-motion: no-preference) {
+  html body .sb-felt .sb-dice:has(.rolling) { animation: domeShake 0.42s ease-in-out; }
+}
+@keyframes domeShake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-4px, 1px) rotate(-0.6deg); } 40% { transform: translate(4px, -2px) rotate(0.6deg); } 60% { transform: translate(-3px, -1px); } 80% { transform: translate(2px, 1px); } }
