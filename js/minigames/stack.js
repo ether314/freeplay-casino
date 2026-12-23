@@ -220,7 +220,8 @@ export function mount(root, ctx) {
   fr.stage.addEventListener('pointerdown', onPointer);
   window.addEventListener('keydown', onKey);
 
-  fr.show('Stack Tower', 'Drop each slab on the one below and keep the tower lined up. Press, tap or Space to drop.', [{ label: 'Start', primary: true, onClick: start }]);
+  const tall = store.getState().arcade.best[ID];
+  fr.show('Stack Tower', 'Drop each slab on the one below and keep the tower lined up. Press, tap or Space to drop.' + (tall ? ` Your tallest tower: ${tall} ${tall === 1 ? 'slab' : 'slabs'}.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

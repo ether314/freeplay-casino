@@ -509,6 +509,7 @@ export function mount(root, ctx) {
           h('span', { class: 'pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('span', { class: 'pg-chest-last', text: lastChestLine(st.chestDay) }),
           h('span', { class: 'pg-chest-xp', text: chestsOpened || st.stats.chestXp ? chestXpText(st.stats.chestXp || 0, chestsOpened) : '' }),
+          st.stats.chestBest ? h('span', { class: 'pg-chest-best', text: `The biggest held ${st.stats.chestBest} XP.` }) : null,
         ),
       ),
       h(

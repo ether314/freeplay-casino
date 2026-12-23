@@ -1,3 +1,9 @@
+## Features lane: records worth seeing (2026-12-23)
+
+- Stack Tower's start card names your tallest tower.
+- A Gem Pairs game with no miss is headed "Perfect pairs".
+- The Progress page names the biggest daily chest you have opened.
+
 ## Features lane: your stars, and when (2026-12-23)
 
 - The Arcade page counts your stars out of 27, and each card says when its best was set.

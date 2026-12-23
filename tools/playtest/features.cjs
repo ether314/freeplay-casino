@@ -2237,6 +2237,46 @@ const scenarios = {
     t.check('the closest swing is named', text.endsWith(off === 0 ? 'Closest swing: dead middle.' : `Closest swing: ${off} from the middle.`), text + ' | ' + JSON.stringify(stops));
   },
 
+  async tallest(t) {
+    const page = await t.page({ seed: { arcade: { best: { stack: 12 }, plays: 1, counts: { stack: 1 } } } });
+    await open(page, t.base, '#/stack');
+    t.check('the start card names the tallest tower', /Your tallest tower: 12 slabs\.$/.test(await overlayText(page)), await overlayText(page));
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/stack');
+    t.check('a new player is told of no tower', !/tallest/.test(await overlayText(fresh)));
+  },
+
+  async perfectpairs(t) {
+    // Eight attempts, all matching: the card says it was perfect.
+    const page = await t.page();
+    await open(page, t.base, '#/memory');
+    await start(page);
+    const faces = await page.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
+    for (const src of new Set(faces)) {
+      for (const i of faces.flatMap((f, i) => (f === src ? [i] : []))) await page.locator('.gp-card').nth(i).click();
+      await page.waitForTimeout(500);
+    }
+    await finished(page, 8000);
+    const heading = await page.locator('.mg-overlay h3').textContent();
+    t.check('eight matching picks are a perfect game', heading === 'Perfect pairs' && /in 8 attempts/.test(await overlayText(page)), heading);
+  },
+
+  async biggestchest(t) {
+    // The chest row names the biggest chest, kept as chests are opened.
+    const page = await t.page({ seed: { stats: { chests: 3, chestXp: 60, chestBest: 200 } } });
+    await open(page, t.base, '#/progress');
+    const line = () => page.locator('.pg-chest-best').textContent();
+    t.check('the biggest chest reads', (await line()) === 'The biggest held 200 XP.', await line());
+    await page.locator('.pg-chest-open').click();
+    t.check('a smaller chest leaves it', (await line()) === 'The biggest held 200 XP.', await line());
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('before the first chest there is no such line', (await fresh.locator('.pg-chest-best').count()) === 0);
+    await fresh.locator('.pg-chest-open').click();
+    const xp = (await state(fresh)).stats.chestBest;
+    t.check('the first chest is the biggest so far', xp > 0 && (await fresh.locator('.pg-chest-best').textContent()) === `The biggest held ${xp} XP.`, String(xp));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

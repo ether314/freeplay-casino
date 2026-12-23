@@ -77,9 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Stack Tower's start card names the tallest tower.** Check: a seeded best reads "12 slabs".
-- [ ] **A perfect game of Gem Pairs gets its own heading.** Check: eight matching picks read it.
-- [ ] **The Progress page's chest row names the biggest chest ever opened.** Check: a seeded value reads.
+- [ ] **Gem Echo's start card names the longest run on record.** Check: a seeded best reads "N gems".
+- [ ] **Lockpick's start card says the fewest guesses so far.** Check: a seeded best reads.
+- [ ] **The Arcade table invites a first game when nothing is played.** Check: a new player sees the line.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -96,9 +96,10 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
   `audio.js` (needs a hook from the feel lane).
 - The daily pick's Arcade line says when tomorrow's pick changes. Check: the line names the next midnight.
 
-- The Arcade table's empty state invites a first game. Check: a new player sees the line.
-- Echo's start card names the longest run on record. Check: a seeded best reads "N gems".
-- Lockpick's start card says the fewest guesses ever. Check: a seeded best reads.
+- Whack-a-Gem's start card says the best score to beat. Check: a seeded best reads.
+- Gem Dig's start card says how often all three gems were found. Check: a seeded count reads.
+- The daily bonus toast says how many days the bonus has been claimed. Check: a seeded count reads.
+- The level-up toast names the new title when the level changes it. Check: crossing into a new title says it.
 
 ## Decisions
 
@@ -259,6 +260,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Tallest tower, perfect pairs, biggest chest (2026-12-23).** Stack Tower's start card names the best tower, a Gem
+  Pairs clear with no miss is headed "Perfect pairs", and the chest row names the biggest chest (`stats.chestBest`, from
+  now on). Checks: `features.cjs` tallest, perfectpairs, biggestchest.
 
 - **Star total, set dates, closest swing (2026-12-23).** The Arcade page counts the stars earned of 27 and each card says
   when its best was set (where on record); High Striker's card names the closest of the five swings. The queued "stars
