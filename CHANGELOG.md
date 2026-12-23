@@ -1,3 +1,8 @@
+## Art lane: real stones in Gem Stack and Gem Breaker, and a new night sky (2026-12-23)
+
+- The slabs and bricks are rendered cut stones in gold bezels, six colors, in place of plain gradient bars; Gem Breaker's paddle is a gold rod.
+- Gem Stack's sky is re-rendered: the moon is a cratered ball lit from one side (the old one had a black disc stuck over it), and the two flat ribbons are aurora curtains.
+
 ## Art lane: the Mines gem, bomb and blast (2026-12-23)
 
 - Mines now shows an emerald cut with real facets, a cast-iron bomb with a twisted fuse and sparks, and a rendered fireball in place of a flat octagon, a smooth ball and a cartoon star. Crash uses the same blast, and the lobby picture shows the new emeralds.
