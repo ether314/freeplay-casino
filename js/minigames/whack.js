@@ -1,19 +1,21 @@
-// Whack-a-Gem: nine holes, 30 seconds. Gems pop up for +10, crowns for +30, bombs cost 15.
+// Whack-a-Gem: nine holes, 30 seconds. Gems pop up for +10, crowns for +30, a rare golden gem for +50, bombs cost 15.
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
 import { frame, newBestHeading, onPress } from './frame.js';
 import * as cue from './cue.js';
+import { winSparkles } from '../fx.js';
 
 const ID = 'whack';
 const ROUND_MS = 30000;
-const PTS = { gem: 10, crown: 30, bomb: -15 };
-const ICON = { gem: 'assets/symbols/diamond.svg', crown: 'assets/symbols/crown.svg' };
+const PTS = { gem: 10, gold: 50, crown: 30, bomb: -15 };
+const ICON = { gem: 'assets/symbols/diamond.svg', gold: 'assets/symbols/diamond.svg', crown: 'assets/symbols/crown.svg' };
+const GOLD_LIFE = 0.65; // a golden gem hides sooner than the others
 
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Whack-a-Gem',
-    rules: 'Tap a gem while it is up: +10. A crown is worth +30. Bombs cost 15. Misses are free. You have 30 seconds. With the keyboard, Tab to a hole and press Enter.',
+    rules: 'Tap a gem while it is up: +10. A crown is worth +30, and a rare golden gem +50, but it hides sooner. Bombs cost 15. Misses are free. You have 30 seconds. With the keyboard, Tab to a hole and press Enter.',
   });
   fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
@@ -39,7 +41,7 @@ export function mount(root, ctx) {
 
   const kindAt = () => {
     const r = Math.random();
-    return r < 0.66 ? 'gem' : r < 0.84 ? 'crown' : 'bomb';
+    return r < 0.6 ? 'gem' : r < 0.66 ? 'gold' : r < 0.84 ? 'crown' : 'bomb';
   };
 
   function clearHole(x) {
@@ -56,7 +58,7 @@ export function mount(root, ctx) {
     const x = free[Math.floor(Math.random() * free.length)];
     const kind = kindAt();
     const elapsed = ROUND_MS - (endAt - Date.now());
-    const life = Math.max(550, 950 - (elapsed / ROUND_MS) * 400);
+    const life = Math.max(550, 950 - (elapsed / ROUND_MS) * 400) * (kind === 'gold' ? GOLD_LIFE : 1);
     x.kind = kind;
     x.item.className = 'wg-item ' + kind;
     x.item.replaceChildren(kind === 'bomb' ? h('span', { class: 'wg-bomb', 'aria-hidden': 'true' }) : h('img', { src: ICON[kind], alt: '', draggable: 'false' }));
@@ -89,6 +91,7 @@ export function mount(root, ctx) {
     score = Math.max(0, score + pts);
     if (kind === 'bomb') cue.lose(); // a gem or a crown is sounded by the feel layer, from the score
     popText(x.hole, (pts > 0 ? '+' : '') + pts, kind);
+    if (kind === 'gold' && !store.getState().settings.reducedEffects) winSparkles(x.hole, 10); // off with reduced motion too
     clearHole(x);
     fr.score.textContent = String(score);
   }

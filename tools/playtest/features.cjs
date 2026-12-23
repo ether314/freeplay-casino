@@ -1750,6 +1750,35 @@ const scenarios = {
     t.check('a new best records today, a score of nothing does not', on.stack === today() && !('memory' in on), JSON.stringify(on));
   },
 
+  async goldgem(t) {
+    // The rare golden gem: with the dice pinned to its band it shows, and a tap scores 50.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.62; });
+    await open(page, t.base, '#/whack');
+    await start(page);
+    const gold = page.locator('.wg-hole.up:has(.wg-item.gold)').first();
+    await gold.waitFor({ timeout: 5000 }).catch(() => {});
+    t.check('a golden gem shows', (await gold.count()) === 1);
+    await gold.dispatchEvent('pointerdown', { button: 0, isPrimary: true }).catch(() => {});
+    t.check('and is worth 50', (await page.locator('.mg-score').textContent()) === '50', await page.locator('.mg-score').textContent());
+  },
+
+  async thirdstar(t) {
+    // The round that earns a third star says so; the next perfect round does not say it again.
+    const page = await t.page({ seed: { arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } } } });
+    await open(page, t.base, '#/memory');
+    await start(page);
+    await page.waitForTimeout(200);
+    await solvePairs(page, false);
+    const first = ((await page.locator('.mg-stars').textContent()) || '').trim();
+    t.check('the card that earns it says so', /Third star! All 3 stars\./.test(first), first);
+    await page.locator('.mg-overlay button', { hasText: 'Play again' }).click();
+    await page.waitForTimeout(600);
+    await solvePairs(page, false);
+    const again = ((await page.locator('.mg-stars').textContent()) || '').trim();
+    t.check('the next one only counts them', /All 3 stars\./.test(again) && !/Third star/.test(again), again);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
@@ -2635,6 +2664,7 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const arcadeLine = (await page.locator('.arcade-pick').textContent()) || '';
     t.check('the Arcade page says the bonus is claimed too', arcadeLine.includes('Bonus claimed today.'), arcadeLine);
+    t.check('and how the pick\'s best stands', /Your best is 5: next star at \d+\./.test(arcadeLine), arcadeLine);
     await open(page, t.base, '#/progress');
     const progLine = (await page.locator('.pg-pick-line').textContent()) || '';
     t.check('the Progress page daily block says the bonus is claimed', progLine.includes('Today\'s pick:') && progLine.includes('Bonus claimed today.'), progLine);

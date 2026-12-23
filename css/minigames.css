@@ -1940,3 +1940,7 @@ body .view .arcade-page .arcade-now p.arcade-next {
 /* ---- Marks of a best: the High Striker gauge's line, and the Arcade card's ribbon ---- */
 .hs-best { position: absolute; z-index: 1; left: -18%; right: -18%; height: 0; border-top: 3px dashed #fff; transform: translateY(50%); pointer-events: none; }
 .arcade-ribbon.record { background: #c9f7da; color: #0b5a2d; }
+
+/* ---- Whack-a-Gem's golden gem: the same cut stone, turned gold, with a glow behind it ---- */
+.wg-item.gold img { filter: sepia(1) saturate(7) hue-rotate(-8deg) brightness(1.12) drop-shadow(0 0 8px #ffd54a) drop-shadow(0 0 3px #fff3b0); }
+.wg-pop.gold { color: #ffd54a; }

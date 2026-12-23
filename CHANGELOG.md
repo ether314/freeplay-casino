@@ -1,3 +1,9 @@
+## Features lane: a golden gem and a third-star moment (2026-12-23)
+
+- Whack-a-Gem now and then pops up a golden gem: worth 50, but gone sooner.
+- The round that earns a game's third star says "Third star!" and throws a few coins.
+- The Arcade page's "Today's pick" line shows your best in that game and the next star.
+
 ## Features lane: marks of your best (2026-12-23)
 
 - High Striker leaves a line on the gauge where your best swing of the game stopped.
