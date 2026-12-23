@@ -2070,6 +2070,85 @@ const scenarios = {
     t.check('the card names the goal 90 of 100 done', /^Next: .+90 of 100/.test(line), line);
   },
 
+  async echoagain(t) {
+    // A broken round offers to play the sequence once more; the card steps aside and comes back as it was.
+    // with a best on record the card also names the longest run: the fullest this card gets
+    const page = await t.page({ seed: { arcade: { best: { echo: 120 }, plays: 1, counts: { echo: 1 } } } });
+    await page.addInitScript(() => { Math.random = () => 0; });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await open(page, t.base, '#/echo');
+    await start(page);
+    await page.waitForFunction(() => /your turn/.test(document.querySelector('.ge-status').textContent), null, { timeout: 8000 });
+    await page.locator('.ge-pad').nth(1).click();
+    await finished(page, 8000);
+    const before = await overlayText(page);
+    const room = await page.locator('.mg-overlay').evaluate((e) => ({ over: e.scrollHeight - e.clientHeight, buttons: [...e.querySelectorAll('button')].map((b) => Math.round(b.getBoundingClientRect().height)) }));
+    const spill = await page.locator('.mg-overlay button').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent));
+    t.check('no label runs over its button', spill.length === 0, JSON.stringify(spill));
+    t.check('at 320 px all three buttons are on the card, each 44 px or more', room.over <= 0 && room.buttons.length === 3 && room.buttons.every((v) => v >= 44), JSON.stringify(room));
+    await page.evaluate(() => {
+      window.__lit = [];
+      document.querySelectorAll('.ge-pad').forEach((p, i) => new MutationObserver(() => { if (p.classList.contains('on')) window.__lit.push([i, document.querySelector('.mg-overlay').hidden]); }).observe(p, { attributes: true, attributeFilter: ['class'] }));
+    });
+    await page.locator('.mg-overlay button', { hasText: 'Show again' }).click();
+    await finished(page, 8000);
+    const lit = await page.evaluate(() => window.__lit);
+    t.check('the missed gem lights with the card away', lit.some(([i, away]) => i === 0 && away), JSON.stringify(lit));
+    const marks = await page.locator('.ge-pad').evaluateAll((els) => els.map((e) => ['answer', 'wrong'].filter((c) => e.classList.contains(c)).join('')));
+    t.check('the card and the marks come back as they were', (await overlayText(page)) === before && JSON.stringify(marks) === '["answer","wrong","",""]', JSON.stringify(marks));
+  },
+
+  async catchcrowns(t) {
+    // The result counts the crowns caught. With the dice pinned every drop is a crown near the left.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.2; });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page, t.base, '#/catch');
+    await start(page);
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForTimeout(400);
+    await page.keyboard.up('ArrowLeft');
+    await page.keyboard.down('ArrowRight');
+    await page.waitForTimeout(110);
+    await page.keyboard.up('ArrowRight');
+    await page.waitForFunction(() => Number(document.querySelector('.mg-score').textContent) >= 30, null, { timeout: 12000 }).catch(() => {});
+    await page.keyboard.down('ArrowRight');
+    await finished(page, 30000);
+    await page.keyboard.up('ArrowRight');
+    const text = await overlayText(page);
+    const m = text.match(/caught (\d+) points.* (\d+) crowns? among them\./);
+    t.check('the crowns are counted', !!m && Number(m[2]) * 30 === Number(m[1]), text);
+  },
+
+  async stackbestrun(t) {
+    // Two perfect drops, then drops well off until the tower falls: the card names the run of two.
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    await start(page);
+    await page.evaluate(() => new Promise((done) => {
+      const began = performance.now();
+      let wait = 0;
+      let drops = 0;
+      const step = () => {
+        const moving = document.querySelector('.st-moving');
+        if (!moving || performance.now() - began > 40000) return done();
+        const under = [...document.querySelectorAll('.st-block:not(.st-moving):not(.st-chip)')].at(-1);
+        const off = Math.abs(parseFloat(moving.style.left) - parseFloat(under.style.left));
+        if (wait > 0) wait -= 1;
+        else if (drops < 2 ? off <= 2.4 : off > 55) {
+          window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true }));
+          drops += 1;
+          wait = 6;
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }));
+    await finished(page, 8000);
+    const text = await overlayText(page);
+    t.check('the card names the run of two', /Longest perfect run: 2 in a row\.$/.test(text), text);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

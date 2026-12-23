@@ -1,3 +1,8 @@
+## Features lane: more from each round (2026-12-23)
+
+- After a wrong gem in Gem Echo, "Show again" plays the sequence once more.
+- Gem Catch says how many crowns you caught, and Stack Tower your longest run of perfect drops.
+
 ## Features lane: what you have found, and where the week stands (2026-12-23)
 
 - Gem Pairs lines up the pairs you have found under the grid.

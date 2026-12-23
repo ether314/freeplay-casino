@@ -1935,6 +1935,12 @@ body .view .arcade-page .arcade-now p.arcade-next {
 @media (max-width: 367px) {
   .mg .mg-overlay { gap: 6px; padding: 12px; }
   .mg .mg-actions { margin-top: 0; }
+  /* three buttons (Gem Echo's card): the two quieter ones share a row, so none drops below the card */
+  .mg .mg-actions:has(> :nth-child(3)) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .mg .mg-actions:has(> :nth-child(3)) > .btn-primary { grid-column: 1 / -1; justify-self: center; }
+  .mg .mg-actions:has(> :nth-child(3)) > .btn-ghost { padding-inline: 6px; white-space: nowrap; min-height: 44px; }
+  /* and that card drops the next-achievement line, which the lobby and Progress carry too */
+  .mg .mg-overlay:has(.mg-actions > :nth-child(3)) .mg-next { display: none; }
 }
 
 /* ---- Marks of a best: the High Striker gauge's line, and the Arcade card's ribbon ---- */
