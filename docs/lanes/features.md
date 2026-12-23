@@ -77,10 +77,11 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Arrow keys move between Gem Dig's cells and Gem Pairs' cards.** Check: arrows move focus through the grid.
-- [ ] **High Striker's marker ticks as it passes the middle** (sound on). Check: a swing asks for the tick.
-- [ ] **A short phone vibration on a bomb or a wrong gem**, where the phone allows it and effects are not reduced. Check:
-      `navigator.vibrate` is asked for on a bomb, and not with fewer flashes and shakes.
+- [ ] **Gem Catch can be steered with A and D as well as the arrows.** Check: holding D moves the basket right.
+- [ ] **A result card moves focus to "Play again" after a short moment**, so Enter starts the next round. Check: it takes
+      focus after the guard time, and a held key from the round does not start one.
+- [ ] **The Progress page's chest, bonus and challenge buttons say what they paid** on the button after a claim. Check:
+      the text reads the XP.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -254,6 +255,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Arrows, the middle tick, a buzz (2026-12-23).** Arrow keys walk Gem Dig's cells and Gem Pairs' cards (`arrowGrid()`),
+  a dug cell hands the focus on; High Striker ticks as the marker passes the middle (sound on); a bomb or a wrong gem
+  shakes the phone (`cue.lose`), not with reduced motion or fewer shakes. Checks: `features.cjs` gridarrows, middletick,
+  bombbuzz.
 
 - **Records on start cards, gem notes, number keys (2026-12-23).** Gem Catch, High Striker and Gem Dig start cards name
   the record (`stats.digFull` from now on). Each Gem Echo gem has its own note (the existing `chime` effect takes a step,

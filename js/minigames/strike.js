@@ -47,8 +47,10 @@ export function mount(root, ctx) {
   const position = (now) => 50 + 50 * Math.sin((2 * Math.PI * (now - t0)) / period);
   function tick(now) {
     if (!live) return;
+    const was = pos;
     pos = position(now);
     marker.style.bottom = `${pos}%`;
+    if ((was - 50) * (pos - 50) < 0) cue.miss(); // a tick as the marker passes the middle, for the ear (sound on)
     raf = requestAnimationFrame(tick);
   }
 

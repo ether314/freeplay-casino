@@ -1,3 +1,9 @@
+## Features lane: arrows, a tick and a buzz (2026-12-23)
+
+- Arrow keys move around Gem Dig and Gem Pairs.
+- High Striker ticks each time the marker passes the middle.
+- On a phone that can, a bomb or a wrong gem gives a short shake.
+
 ## Features lane: hear the gems, play them by number (2026-12-23)
 
 - Each gem in Gem Echo has its own note, so you can remember a sequence by ear.
