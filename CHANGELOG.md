@@ -2,6 +2,10 @@
 
 - Pachinko's pins are domed brass nail heads with a glint.
 
+## Features lane: tables read cleanly (2026-12-23)
+
+- With a screen reader, the Arcade and Progress tables name their columns, and sort arrows are no longer read as shapes.
+
 ## Art lane: dice on the Sic Bo and Chuck-a-luck buttons (2026-12-23)
 
 - Each 1 to 6 bet button shows its die face beside the number.

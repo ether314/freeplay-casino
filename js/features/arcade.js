@@ -250,8 +250,8 @@ export function mount(root) {
   // The This week heading carries the week's total plays: "This week (4)".
   const weekTotal = Object.values(st.week?.plays || {}).reduce((sum, n) => sum + (n || 0), 0);
   const plainLabel = { name: 'Game', best: 'Best', plays: 'Plays', week: `This week (${weekTotal})` };
-  const headCell = (key, label, cls) => h('th', { class: cls, 'data-sort': key }, h('button', { class: 'arcade-sort', 'data-key': key, text: label, onclick: () => applySort(key) }));
-  const thead = h('thead', {}, h('tr', {}, headCell('name', 'Game', ''), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), headCell('week', plainLabel.week, 'num'), h('th', { class: 'num', text: 'Last five' })));
+  const headCell = (key, label, cls) => h('th', { scope: 'col', class: cls, 'data-sort': key }, h('button', { class: 'arcade-sort', 'data-key': key, text: label, onclick: () => applySort(key) }));
+  const thead = h('thead', {}, h('tr', {}, headCell('name', 'Game', ''), headCell('best', 'Best', 'num'), headCell('plays', 'Plays', 'num'), headCell('week', plainLabel.week, 'num'), h('th', { scope: 'col', class: 'num', text: 'Last five' })));
 
   // Sorting: the chosen column and direction are kept in the store, so they survive a reload.
   // Clicking the same column again reverses it; a new column starts from the highest first.
@@ -265,7 +265,8 @@ export function mount(root) {
       const on = th.dataset.sort === sort.key;
       th.setAttribute('aria-sort', on ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none');
       const label = plainLabel[th.dataset.sort];
-      th.querySelector('button').textContent = on ? `${label} ${sort.dir === 'asc' ? '▲' : '▼'}` : label;
+      // the arrow is for the eye: aria-sort tells a screen reader the direction, and the button keeps the column's name
+      th.querySelector('button').replaceChildren(...(on ? [`${label} `, h('span', { 'aria-hidden': 'true', text: sort.dir === 'asc' ? '▲' : '▼' })] : [label]));
     });
   }
   // Default order: clears the sort and puts the rows back in list order.
