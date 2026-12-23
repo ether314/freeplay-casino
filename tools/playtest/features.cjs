@@ -520,8 +520,10 @@ const scenarios = {
     for (let i = 0; i < 3; i++) await roll(newer);
     const made = await state(newer);
     t.check('the newer tab has rounds, XP and history to lose', made.stats.rounds === 3 && made.xp > 0 && made.history.length >= 3, JSON.stringify({ r: made.stats.rounds, xp: made.xp }));
-    const shown = await old.locator('.bal-num').textContent();
-    t.check('the old tab redraws its balance without a click', Math.round(parseFloat(shown.replace(/[^\d.]/g, '')) * 100) === made.balance, `${shown} vs ${made.balance}`);
+    // the wallet counts up to its figure, so wait for it to arrive (on a timer: a tab behind another gets few animation frames)
+    await old.bringToFront();
+    const redrawn = await old.waitForFunction((want) => Math.round(parseFloat((document.querySelector('.bal-num')?.textContent || '').replace(/[^\d.]/g, '')) * 100) === want, made.balance, { polling: 200, timeout: 6000 }).then(() => true, () => false);
+    t.check('the old tab redraws its balance without a click', redrawn, `${await old.locator('.bal-num').textContent()} vs ${made.balance}`);
     await shut(newer);
     await shut(old);
     let after = await state(await tab(ctx, '#/'));
