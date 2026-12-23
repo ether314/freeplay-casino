@@ -1846,3 +1846,17 @@ export const artAndarBahar = () => {
   out.push(el('text', { x: 100, y: 146, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: GOLD }, 'JOKER'));
   return frame('andarbahar', ...out);
 };
+
+export const artFanTan = () => {
+  // a heap of beads on red felt, a brass bowl lifted above it
+  const out = [];
+  out.push(el('ellipse', { cx: 100, cy: 108, rx: 78, ry: 36, fill: '#8c1f2c', stroke: GOLD, 'stroke-width': 3 }));
+  for (let i = 0; i < 24; i++) {
+    const r = Math.sqrt((i + 0.6) / 24);
+    out.push(el('circle', { cx: (100 + 58 * r * Math.cos(i * 2.39996)).toFixed(1), cy: (108 + 24 * r * Math.sin(i * 2.39996)).toFixed(1), r: 6, fill: '#f6efdd', stroke: '#9c8a60', 'stroke-width': 1.5 }));
+  }
+  out.push(el('path', { d: 'M52 62 C52 22 148 22 148 62 C148 74 52 74 52 62 Z', fill: '#c8942c', stroke: '#ffe9a8', 'stroke-width': 3 }));
+  out.push(el('circle', { cx: 100, cy: 31, r: 9, fill: '#ffd447', stroke: '#8a5f16', 'stroke-width': 2 }));
+  out.push(el('text', { x: 100, y: 62, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: '#3b2606' }, '1 2 3 4'));
+  return frame('fantan', ...out);
+};

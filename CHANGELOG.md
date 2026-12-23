@@ -1,3 +1,7 @@
+## Games lane: new game Fan-Tan and Fan-Tan Boost
+
+- Fan-Tan and Fan-Tan Boost: beads under a brass bowl, raked away in fours; five kinds of bet, with a board that shows which numbers win, push or lose.
+
 ## Features lane: a golden gem and a third-star moment (2026-12-23)
 
 - Whack-a-Gem now and then pops up a golden gem: worth 50, but gone sooner.
