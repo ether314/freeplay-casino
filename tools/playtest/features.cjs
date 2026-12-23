@@ -1975,12 +1975,10 @@ const scenarios = {
         const basket = document.querySelector('.gc-basket');
         new MutationObserver(() => { if (basket.classList.contains('gold')) window.__gold += 1; }).observe(basket, { attributes: true, attributeFilter: ['class'] });
       });
-      await page.keyboard.down('ArrowLeft');
-      await page.waitForTimeout(400);
-      await page.keyboard.up('ArrowLeft');
-      await page.keyboard.down('ArrowRight');
-      await page.waitForTimeout(110);
-      await page.keyboard.up('ArrowRight');
+      // The pointer puts the basket under the drops (every one falls at x = 54 of 300 with this dice), however slow the machine:
+      // a key held for a set time moves it further when the release is late.
+      const box = await page.locator('.gc-field').boundingBox();
+      await page.mouse.move(box.x + (68 / 300) * box.width, box.y + box.height - 20);
       await page.waitForFunction(() => Number(document.querySelector('.mg-score').textContent) >= 30, null, { timeout: 12000 }).catch(() => {});
       return page.evaluate(() => ({ gold: window.__gold, score: Number(document.querySelector('.mg-score').textContent) }));
     };
@@ -3324,9 +3322,18 @@ const scenarios = {
         await page.locator('.chip.c500').first().click({ timeout: route === 'slots' ? 500 : 20000 }).catch(() => {});
         await page.locator('button', { hasText: new RegExp('^\\s*' + main + '\\s*$', 'i') }).or(page.locator(route === 'slots' ? '.btn-spin' : '.none')).first().click({ timeout: 20000 });
         await page.waitForTimeout(1200);
-        if (route === 'blackjack') { // the hand is over once the player stands (a natural settles by itself)
-          await page.locator('.bet-line button', { hasText: /^\s*Stand\s*$/i }).first().click({ timeout: 2000 }).catch(() => {});
-          await page.waitForTimeout(1800);
+        if (route === 'blackjack') { // the hand is over once the player stands (a natural settles by itself): a busy machine
+          // deals slowly, so the hand is played until Deal is offered again rather than for a set time
+          const offered = () => page.evaluate(() => [...document.querySelectorAll('.bet-line button')].filter((b) => b.offsetParent && !b.disabled).map((b) => b.textContent.trim()));
+          let labels = [];
+          for (let k = 0; k < 100 && !labels.some((x) => /^Deal$/i.test(x)); k++) {
+            const go = labels.find((x) => /^Stand$/i.test(x));
+            if (go) await page.locator('.bet-line button', { hasText: go }).first().click({ timeout: 2000 }).catch(() => {});
+            await page.waitForTimeout(200);
+            labels = await offered();
+          }
+          t.check(`blackjack at ${width}x${height}: the hand is over before the toasts are asked about`, labels.some((x) => /^Deal$/i.test(x)), JSON.stringify(labels));
+          await page.waitForTimeout(600);
         }
         await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {}); // the round's own have gone
         const hits = await page.evaluate(async () => {

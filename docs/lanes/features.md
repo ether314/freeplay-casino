@@ -259,6 +259,12 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Two load-flaky checks (2026-12-23).** Full runs failed on `toastclear` (blackjack at 844x390) and `crownflash`.
+  Replaying the hand 60 times: toasts covered Hit and Stand only while the hand was still open (the check gave Stand two
+  seconds and went on), never once it had ended. The check now plays the hand out. `crownflash` held keys for set times;
+  it puts the basket with the pointer. Seen for the ui lane: three toasts at once during an open hand on a landscape
+  phone would sit over Hit and Stand (no round brings three mid-hand by itself).
+
 - **Tables a screen reader can follow (2026-12-23).** Every header cell on the Arcade and Progress tables is a column
   header (`scope="col"`), and the sort arrow is hidden from the button's name (`aria-sort` says the direction). The
   queued focus-after-a-claim item was already handled: a spent button hands focus to its card. Check: `features.cjs`
