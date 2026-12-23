@@ -105,6 +105,7 @@ export function mount(root, ctx) {
   return {
     unmount() {
       live = false;
+      fr.dispose();
     },
   };
 }

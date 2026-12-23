@@ -12,6 +12,7 @@ const COLOURS = ['ruby', 'emerald', 'topaz', 'amethyst'];
 const SHOW_MS = 450; // how long each gem stays lit while the sequence plays
 const GAP_MS = 150; // the gap between two gems
 const TAP_MS = 160; // how long a tapped gem stays lit
+const REVEAL_MS = 1300; // after a wrong tap, how long the right gem is shown before the result card
 
 /** The most a perfect game can score: round k has k gems, each worth k. */
 export const PERFECT = Array.from({ length: ROUNDS }, (_, i) => (i + 1) * (i + 1)).reduce((a, b) => a + b, 0);
@@ -37,18 +38,21 @@ export function mount(root, ctx) {
   let pos = 0;
   let score = 0;
   let phase = 'idle'; // idle | show | input | done
+  let replay = false; // a pause broke into the sequence, so it plays again from the start
   let timers = [];
-  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const later = (fn, ms) => timers.push(fr.later(fn, ms));
   const clearTimers = () => {
-    timers.forEach(clearTimeout);
+    timers.forEach(fr.clock.cancel);
     timers = [];
   };
+  let showing = false; // the sequence is on its way (not the wait for the next round)
 
   function startRound() {
     round += 1;
     seq.push(Math.floor(Math.random() * COLOURS.length));
     pos = 0;
     phase = 'show';
+    showing = true;
     status.textContent = `Round ${round} of ${ROUNDS}: watch`;
     fr.time.textContent = `${round} of ${ROUNDS}`;
     fr.score.textContent = `${score} of ${PERFECT}`;
@@ -59,6 +63,7 @@ export function mount(root, ctx) {
     if (phase !== 'show') return;
     if (i >= seq.length) {
       phase = 'input';
+      showing = false;
       status.textContent = `Round ${round}: your turn. Tap the gems back in order.`;
       return;
     }
@@ -69,13 +74,27 @@ export function mount(root, ctx) {
     }, SHOW_MS);
   }
 
+  fr.clock.onPause(() => {
+    if (!showing) return;
+    showing = false;
+    replay = true;
+    clearTimers();
+    pads.forEach((p) => p.classList.remove('on'));
+  });
+  fr.clock.onResume(() => {
+    if (!replay) return;
+    replay = false;
+    showing = true;
+    later(() => showFrom(0), 500);
+  });
+
   function press(i) {
-    if (phase !== 'input') return;
+    if (phase !== 'input' || fr.clock.paused) return;
     pads[i].classList.add('on');
     later(() => pads[i].classList.remove('on'), TAP_MS);
     if (i !== seq[pos]) {
       cue.lose();
-      return end(false);
+      return end(false, i);
     }
     score += round;
     cue.tap();
@@ -91,10 +110,16 @@ export function mount(root, ctx) {
     }
   }
 
-  function end(won) {
+  function end(won, tapped) {
     phase = 'done';
+    showing = false;
     clearTimers();
     pads.forEach((p) => p.classList.remove('on'));
+    if (!won) {
+      // show what was wanted: the right gem lit and ringed, the one tapped crossed out
+      pads[seq[pos]].classList.add('on', 'answer');
+      pads[tapped].classList.add('wrong');
+    }
     const xp = 10 + Math.min(40, Math.floor(score / 10));
     const r = store.recordArcade(ID, score, xp);
     if (score === PERFECT) store.addLifetime('perfects', 1); // lifetime perfect games
@@ -104,15 +129,20 @@ export function mount(root, ctx) {
     status.textContent = won ? 'All eight rounds cleared.' : `Wrong gem in round ${round}.`;
     const heading = won ? (score === PERFECT ? 'Perfect echo' : 'All eight rounds') : r.newBest && score > 0 ? newBestHeading(r, score) : 'Game over';
     const text = won ? `You finished all ${ROUNDS} rounds: ${score} points and ${xp} XP.` : `You reached round ${round} of ${ROUNDS}: ${score} points and ${xp} XP.`;
-    fr.show(heading, text, [
-      { label: 'Play again', primary: true, onClick: start },
-      { label: 'Lobby', onClick: () => (location.hash = '#/') },
-    ]);
+    const card = () =>
+      fr.show(heading, text, [
+        { label: 'Play again', primary: true, onClick: start },
+        { label: 'Lobby', onClick: () => (location.hash = '#/') },
+      ]);
+    if (won) card();
+    else later(card, REVEAL_MS);
   }
 
   function start() {
     if (!ctx.ensurePlayable()) return;
     clearTimers();
+    // only the marks that are there: taking a class off a pad that lacks it still reports the pad as changed
+    pads.filter((p) => p.matches('.answer, .wrong')).forEach((p) => p.classList.remove('on', 'answer', 'wrong'));
     seq = [];
     round = 0;
     score = 0;
@@ -125,7 +155,7 @@ export function mount(root, ctx) {
   return {
     unmount() {
       phase = 'done';
-      clearTimers();
+      fr.dispose();
     },
   };
 }

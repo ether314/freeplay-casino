@@ -59,7 +59,19 @@ async function plainGames(n) {
 }
 const state = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY);
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-const start = (page) => page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+// The board ignores a pointer for 300 ms after Start (a double tap must not spend a turn), so these wait it out.
+const START_GUARD = 320;
+const start = async (page) => {
+  await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+  await page.waitForTimeout(START_GUARD);
+};
+// The pad says "too early" for 700 ms only, which a busy machine can miss, so this records it from the start.
+const watchEarly = (page) => page.evaluate(() => {
+  window.__early = 0;
+  const pad = document.querySelector('.qd-pad');
+  new MutationObserver(() => { if (pad.classList.contains('early')) window.__early += 1; }).observe(pad, { attributes: true, attributeFilter: ['class'] });
+});
+const sawEarly = (page) => page.waitForFunction(() => window.__early > 0, null, { timeout: 4000 }).then(() => true, () => false);
 const finished = (page, timeout) => page.waitForSelector('.mg-overlay:not([hidden]) h3', { timeout });
 const overlayText = async (page) => (await page.locator('.mg-overlay p').first().textContent()) || '';
 async function open(page, base, hash) { await page.goto(base + hash, { waitUntil: 'load' }); await page.waitForTimeout(400); }
@@ -80,7 +92,7 @@ async function toastsFor(page, ms) {
 async function playQuickDraw(page) {
   for (let round = 0; round < 5; round++) {
     await page.waitForSelector('.qd-pad.go', { timeout: 8000 });
-    await page.waitForTimeout(40);
+    await page.waitForTimeout(150);
     await page.locator('.qd-pad').click({ force: true });
     await page.waitForTimeout(950);
   }
@@ -123,7 +135,7 @@ const scenarios = {
       const up = page.locator('.wg-hole.up');
       for (let i = 0, n = await up.count(); i < n; i++) await up.nth(i).click({ timeout: 300, force: true }).catch(() => {});
       await page.waitForTimeout(80);
-      if (await page.locator('.mg-overlay:not([hidden]) h3', { hasText: /Time!|New best/ }).count()) break;
+      if (await page.locator('.mg-overlay:not([hidden]) h3', { hasText: /Time!|New best|First score/ }).count()) break;
     }
     const text = await overlayText(page);
     const score = Number((text.match(/scored (\d+)/) || [])[1] ?? -1);
@@ -178,9 +190,9 @@ const scenarios = {
     await open(page, t.base, '#/reaction');
     await start(page);
     await page.waitForTimeout(150);
+    await watchEarly(page);
     await page.locator('.qd-pad').click({ force: true });
-    await page.waitForTimeout(100);
-    t.check('an early tap restarts the round', (await page.locator('.qd-pad.early').count()) === 1);
+    t.check('an early tap restarts the round', await sawEarly(page));
     await page.waitForTimeout(1000);
     await playQuickDraw(page);
     const text = await overlayText(page);
@@ -189,7 +201,8 @@ const scenarios = {
     t.check('best saved and counted once', typeof st.arcade.best.reaction === 'number' && st.arcade.counts.reaction === 1, JSON.stringify(st.arcade));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === `${st.arcade.best.reaction} (about ${600 - st.arcade.best.reaction} ms)`);
+    const best = st.arcade.best.reaction; // 0 on a machine too busy to tap within 600 ms
+    t.check('best survives a reload', (await page.locator('.mg-best').textContent()) === (best ? `${best} (about ${600 - best} ms)` : '0'));
   },
 
   async catch(t) {
@@ -1316,7 +1329,7 @@ const scenarios = {
     const page = await t.page();
     await open(page, t.base, '#/echo');
     await record(page);
-    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(page);
     const sequence = [];
     let perfect = true;
     let from = 0; // the first gem lights as soon as Start is clicked, so round 1 counts from zero
@@ -1351,7 +1364,7 @@ const scenarios = {
     const wrong = await t.page();
     await open(wrong, t.base, '#/echo');
     await record(wrong);
-    await wrong.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(wrong);
     const first = await watchRound(wrong, 0);
     t.check('round 1 shows one gem', first.length === 1, JSON.stringify(first));
     await wrong.locator('.ge-pad').nth((first[0] + 1) % 4).click({ force: true });
@@ -1375,7 +1388,7 @@ const scenarios = {
 
     // 2. A real game: five swings, each tapped at a different moment. The gauge records where each one stopped, and the
     //    points must match the scoring function at that position, swing by swing.
-    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(page);
     t.check('the Time stat names swing 1 of 5 once the game starts', ((await page.locator('.mg-time').textContent()) || '').trim() === '1 of 5', await page.locator('.mg-time').textContent());
     t.check('the Score stat names the target: 0 of 150', ((await page.locator('.mg-score').textContent()) || '').trim() === '0 of 150', await page.locator('.mg-score').textContent());
     let total = 0;
@@ -1411,7 +1424,7 @@ const scenarios = {
     // Solves the code by halving, using only the hints the game gives. Each digit's range narrows on every guess.
     const page = await t.page();
     await open(page, t.base, '#/lockpick');
-    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(page);
     const lo = [0, 0, 0];
     const hi = [9, 9, 9];
     let solved = false;
@@ -1448,7 +1461,7 @@ const scenarios = {
     // Ten guesses that are all the same and wrong end the game with no points (a lucky 0-0-0 code would end it earlier, which is fine).
     const out = await t.page();
     await open(out, t.base, '#/lockpick');
-    await out.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(out);
     let tries = 0;
     for (; tries < 10; tries++) {
       if (await out.locator('.mg-overlay:not([hidden]) h3').count()) break;
@@ -1510,7 +1523,7 @@ const scenarios = {
     const page = await t.page();
     await open(page, t.base, '#/memory');
     await page.evaluate(() => { window.__sfxLog = []; });
-    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(page);
     await page.waitForTimeout(200);
     await solvePairs(page, false);
     // Achievement toasts also chime, but they come after the finish, so only the chimes before the first win are the pairs.
@@ -1524,12 +1537,30 @@ const scenarios = {
     const early = await t.page();
     await open(early, t.base, '#/reaction');
     await early.evaluate(() => { window.__sfxLog = []; });
-    await early.locator('.mg-overlay button', { hasText: 'Start' }).click();
-    await early.waitForTimeout(150);
+    await start(early);
     await early.locator('.qd-pad').click({ force: true });
     await early.waitForTimeout(120);
     const reaction = (await early.evaluate(() => window.__sfxLog)).map((e) => e.name);
-    t.check('reaction: an early tap plays the life-lost sound', reaction.includes('bust'), JSON.stringify(reaction));
+    t.check('reaction: an early tap plays the life-lost sound, once', reaction.filter((n) => n === 'bust').length === 1, JSON.stringify(reaction));
+
+    // A cracked code plays the win sound and never the lose sound, whatever the old best was.
+    const lock = await t.page({ seed: { arcade: { best: { lockpick: 100 }, plays: 1, counts: { lockpick: 1 } } } });
+    await open(lock, t.base, '#/lockpick');
+    await start(lock);
+    await lock.evaluate(() => { window.__sfxLog = []; });
+    const lo = [0, 0, 0];
+    const hi = [9, 9, 9];
+    for (let g = 0; g < 10 && !(await lock.locator('.mg-overlay:not([hidden]) h3').count()); g++) {
+      const guess = lo.map((l, i) => Math.floor((l + hi[i]) / 2));
+      for (let i = 0; i < 3; i++) await lock.locator('.lp-digit').nth(i).selectOption(String(guess[i]));
+      await lock.locator('.lp-try').click();
+      const hints = [...((await lock.locator('.lp-history li').last().textContent()) || '').matchAll(/(higher|lower|right)/g)].map((m) => m[1]);
+      hints.forEach((h, i) => { if (h === 'higher') lo[i] = guess[i] + 1; else if (h === 'lower') hi[i] = guess[i] - 1; else lo[i] = hi[i] = guess[i]; });
+    }
+    await finished(lock, 6000);
+    await lock.waitForTimeout(200);
+    const crack = (await lock.evaluate(() => window.__sfxLog)).map((e) => e.name);
+    t.check('lockpick: a cracked code plays one win sound and no lose sound', crack.filter((n) => n === 'win').length === 1 && !crack.includes('lose'), JSON.stringify(crack));
 
     const echo = await t.page();
     await open(echo, t.base, '#/echo');
@@ -1541,11 +1572,11 @@ const scenarios = {
       new MutationObserver((ms) => { for (const m of ms) if (m.target.classList.contains('on') && /watch/.test(status())) window.__lit.push(+m.target.dataset.i); })
         .observe(document.querySelector('.ge-grid'), { subtree: true, attributes: true, attributeFilter: ['class'] });
     });
-    await echo.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(echo);
     await echo.waitForSelector('.ge-status:has-text("your turn")', { timeout: 6000 });
     const shown = await echo.evaluate(() => window.__lit[0]);
     await echo.locator('.ge-pad').nth((shown + 1) % 4).click({ force: true });
-    await echo.waitForTimeout(120);
+    await finished(echo, 4000);
     const after = (await echo.evaluate(() => window.__sfxLog)).map((e) => e.name);
     const echoHeading = (await echo.locator('.mg-overlay h3').textContent()) || '';
     t.check('echo: a wrong tap plays the life-lost sound and ends the game', after.includes('bust') && echoHeading === 'Game over', JSON.stringify({ after, echoHeading }));
@@ -1704,7 +1735,7 @@ const scenarios = {
     // gem it found, and never take more than twelve digs. The check does not look at where the gems are.
     const page = await t.page();
     await open(page, t.base, '#/dig');
-    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(page);
     for (let i = 0; i < 25; i++) {
       if (await page.locator('.mg-overlay:not([hidden]) h3').count()) break;
       if (await page.locator('.gd-cell').nth(i).isDisabled()) continue;
@@ -2197,7 +2228,7 @@ const scenarios = {
     // The Gem Pairs board shows the attempts so far: one wrong pair turned over is "1 attempt".
     const page = await t.page();
     await open(page, t.base, '#/memory');
-    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(page);
     const srcs = await page.locator('.gp-card .gp-front img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('src')));
     const other = srcs.findIndex((s) => s !== srcs[0]);
     t.check('the board has a card that differs from the first', other > 0, JSON.stringify(srcs.slice(0, 4)));
@@ -2226,7 +2257,7 @@ const scenarios = {
     const page = await t.page();
     await page.clock.setFixedTime(when);
     await open(page, t.base, '#/memory');
-    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(page);
     await solvePairs(page, false);
     await page.waitForFunction(
       () => {
@@ -2265,6 +2296,7 @@ const scenarios = {
     await start(page);
     for (let round = 0; round < 5; round++) {
       await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 20000 });
+      await page.waitForTimeout(150);
       await page.locator('.qd-pad').click({ force: true });
       await page.waitForTimeout(250);
     }
@@ -2296,6 +2328,7 @@ const scenarios = {
     const label = () => page.locator('.qd-label').textContent();
     t.check('the first round is named on the pad', /^Round 1 of 5\. Wait for green/.test((await label()) || ''), await label());
     await page.waitForFunction(() => /TAP/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 15000 });
+    await page.waitForTimeout(150);
     await page.locator('.qd-pad').click({ force: true });
     await page.waitForFunction(() => /ms/.test(document.querySelector('.qd-label')?.textContent || ''), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(1200);
@@ -2326,7 +2359,7 @@ const scenarios = {
     const page = await t.page({ seed: { arcade: { best: { lockpick: 80 }, plays: 1, counts: { lockpick: 1 } } } });
     await open(page, t.base, '#/lockpick');
     t.check('a best of 80 reads "80 (3 guesses)" before any play', ((await page.locator('.mg-best').textContent()) || '').trim() === '80 (3 guesses)', await page.locator('.mg-best').textContent());
-    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(page);
     t.check('the Score stat names the top: 0 of 100 at the start', ((await page.locator('.mg-score').textContent()) || '').trim() === '0 of 100', await page.locator('.mg-score').textContent());
   },
 
@@ -2385,14 +2418,14 @@ const scenarios = {
     const dig = await t.page();
     await open(dig, t.base, '#/dig');
     t.check('the dig game starts with 12 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '12', await dig.locator('.mg-time').textContent());
-    await dig.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(dig);
     t.check('the Score stat names the target: 0 of 90', ((await dig.locator('.mg-score').textContent()) || '').trim() === '0 of 90', await dig.locator('.mg-score').textContent());
     await dig.locator('.gd-cell:not([disabled])').first().click();
     await dig.waitForTimeout(150);
     t.check('after one dig the Time stat reads 11 digs left', ((await dig.locator('.mg-time').textContent()) || '').trim() === '11', await dig.locator('.mg-time').textContent());
     const lock = await t.page();
     await open(lock, t.base, '#/lockpick');
-    await lock.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(lock);
     await lock.locator('.lp-try').click();
     await lock.waitForTimeout(150);
     t.check('after one guess the Time stat reads 9 under Guesses', ((await lock.locator('.mg-time').textContent()) || '').trim() === '9', await lock.locator('.mg-time').textContent());
@@ -2476,7 +2509,7 @@ const scenarios = {
     const page = await t.page();
     await open(page, t.base, '#/stack');
     t.check('a new game reads 0 perfect', ((await page.locator('.mg-time').textContent()) || '').trim() === '0 perfect', await page.locator('.mg-time').textContent());
-    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await start(page);
     for (let i = 0; i < 6; i++) {
       await page.locator('.mg-stage').click({ position: { x: 150, y: 200 }, force: true });
       await page.waitForTimeout(350);
@@ -2632,10 +2665,11 @@ const scenarios = {
     const page = await t.page({ phone: true, touch: true });
     await open(page, t.base, '#/whack');
     await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
+    await page.waitForTimeout(START_GUARD);
     let taps = 0;
     for (const began = Date.now(); Date.now() - began < 6000;) {
       const up = page.locator('.wg-hole.up');
-      for (let i = 0, n = await up.count(); i < n; i++) await up.nth(i).tap({ timeout: 300, force: true }).then(() => taps++).catch(() => {});
+      for (let i = 0, n = await up.count(); i < n; i++) await up.nth(i).tap({ timeout: 1500, force: true }).then(() => taps++).catch(() => {});
       await page.waitForTimeout(60);
     }
     // The score can trail the last tap by a frame when many pages run at once, so wait briefly for it.
@@ -2644,6 +2678,7 @@ const scenarios = {
 
     await open(page, t.base, '#/stack');
     await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
+    await page.waitForTimeout(START_GUARD);
     await page.waitForTimeout(200);
     const board = await page.locator('.st-board').boundingBox();
     await page.touchscreen.tap(board.x + board.width / 2, board.y + board.height / 2);
@@ -2652,19 +2687,22 @@ const scenarios = {
 
     await open(page, t.base, '#/memory');
     await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
+    await page.waitForTimeout(START_GUARD);
     await page.waitForTimeout(200);
     await solvePairs(page, true);
     t.check('memory: taps finish a game', /in 8 attempts/.test(await overlayText(page)));
 
     await open(page, t.base, '#/reaction');
     await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
+    await page.waitForTimeout(START_GUARD);
     await page.waitForTimeout(100);
+    await watchEarly(page);
     await page.locator('.qd-pad').tap({ force: true });
-    await page.waitForTimeout(100);
-    t.check('reaction: a tap registers', (await page.locator('.qd-pad.early').count()) === 1);
+    t.check('reaction: a tap registers', await sawEarly(page));
 
     await open(page, t.base, '#/catch');
     await page.locator('.mg-overlay button', { hasText: 'Start' }).tap();
+    await page.waitForTimeout(START_GUARD);
     await page.waitForTimeout(150);
     const field = await page.locator('.gc-field').boundingBox();
     const was = await page.locator('.gc-basket').evaluate((e) => e.style.transform);
@@ -2703,6 +2741,214 @@ const scenarios = {
         t.check(`${id} at ${w} by ${ht}: no sideways scroll`, over <= 0, `overflow ${over}px`);
       }
     }
+  },
+
+  async mgpress(t) {
+    // The mini-games act on the press, not the release, and a press cannot be timed without looking.
+    const strike = await t.page();
+    await open(strike, t.base, '#/strike');
+    await start(strike);
+    const box = await strike.locator('.hs-gauge').boundingBox();
+    await strike.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await strike.mouse.down();
+    t.check('strike: the marker stops while the button is still down', (await strike.locator('.hs-gauge').getAttribute('data-live')) === '0');
+    const at = await strike.locator('.hs-gauge').getAttribute('data-pos');
+    await strike.waitForTimeout(300);
+    await strike.mouse.up();
+    t.check('strike: releasing later changes nothing', (await strike.locator('.hs-gauge').getAttribute('data-pos')) === at);
+    t.check('a first play is headed without a margin', await (async () => {
+      for (let i = 0; i < 4; i++) {
+        await strike.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 6000 });
+        await strike.locator('.hs-gauge').click({ force: true });
+      }
+      await finished(strike, 6000);
+      return !/[+]/.test((await strike.locator('.mg-overlay h3').textContent()) || '');
+    })(), await strike.locator('.mg-overlay h3').textContent());
+
+    // With the random start pinned a quarter of a period in, the marker starts at the top: tapping at once is no longer 30 points.
+    const blind = await t.page();
+    await open(blind, t.base, '#/strike');
+    // Start and read the marker in one step: a quarter period in, it is at the top
+    const pos = await blind.evaluate(() => {
+      Math.random = () => 0.25;
+      document.querySelector('.mg-overlay button').click();
+      return parseFloat(document.querySelector('.hs-marker').style.bottom);
+    });
+    t.check('strike: a swing does not start in the middle', pos > 65, String(pos));
+
+    // Whack: a touch counts without waiting for a click, so two thumbs both count.
+    const whack = await t.page();
+    await open(whack, t.base, '#/whack');
+    await whack.evaluate(() => { Math.random = () => 0.1; });
+    await start(whack);
+    await whack.locator('.wg-hole.up').first().dispatchEvent('pointerdown', { button: 0 });
+    t.check('whack: the press alone scores', Number(await whack.locator('.mg-score').textContent()) > 0, await whack.locator('.mg-score').textContent());
+
+    // Quick Draw: nothing is scored before a tap, and a tap in the same instant as the green is a guess.
+    const quick = await t.page();
+    await open(quick, t.base, '#/reaction');
+    await start(quick);
+    t.check('quick draw: the score is 0 before any tap', ((await quick.locator('.mg-score').textContent()) || '') === '0', await quick.locator('.mg-score').textContent());
+    await watchEarly(quick);
+    await quick.evaluate(() => {
+      const pad = document.querySelector('.qd-pad');
+      new MutationObserver((_, o) => {
+        if (!pad.classList.contains('go')) return;
+        o.disconnect();
+        pad.dispatchEvent(new PointerEvent('pointerdown', { button: 0, bubbles: true }));
+      }).observe(pad, { attributes: true, attributeFilter: ['class'] });
+    });
+    const early = await quick.waitForFunction(() => window.__early > 0, null, { timeout: 8000 }).then(() => true, () => false);
+    t.check('quick draw: under 100 ms is too early', early && !(await state(quick))?.stats?.taps);
+  },
+
+  async mgpause(t) {
+    // A round waits while a dialog is over it or the tab is hidden.
+    const cover = (page) => page.evaluate(() => { const d = document.createElement('div'); d.className = 'modal-backdrop'; document.body.append(d); });
+    const uncover = (page) => page.evaluate(() => document.querySelector('.modal-backdrop').remove());
+    const hide = (page, hidden) => page.evaluate((v) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => v }); document.dispatchEvent(new Event('visibilitychange')); }, hidden);
+    const read = (page) => page.evaluate(() => JSON.stringify({ time: document.querySelector('.mg-time').textContent, items: [...document.querySelectorAll('.gc-item')].map((e) => e.style.transform), up: document.querySelectorAll('.wg-hole.up').length }));
+
+    for (const [id, away, back] of [['catch', cover, uncover], ['whack', (p) => hide(p, true), (p) => hide(p, false)]]) {
+      const page = await t.page();
+      await open(page, t.base, '#/' + id);
+      await start(page);
+      await page.waitForTimeout(700);
+      await away(page);
+      await page.waitForTimeout(100);
+      const before = await read(page);
+      await page.waitForTimeout(2500);
+      const during = await read(page);
+      t.check(`${id}: nothing moves while the player is away`, during === before, `${before} -> ${during}`);
+      await back(page);
+      let after = during;
+      for (const until = Date.now() + 4000; after === during && Date.now() < until;) {
+        await page.waitForTimeout(100);
+        after = await read(page);
+      }
+      t.check(`${id}: the round carries on after`, after !== during, after);
+    }
+
+    const quick = await t.page();
+    await open(quick, t.base, '#/reaction');
+    await start(quick);
+    await cover(quick);
+    await quick.waitForTimeout(4600); // longer than the longest wait for the green
+    t.check('quick draw: no green behind a dialog', (await quick.locator('.qd-pad.go').count()) === 0);
+    await uncover(quick);
+    await quick.waitForTimeout(100);
+    t.check('quick draw: the round starts again', /Round 1 of 5/.test((await quick.locator('.qd-label').textContent()) || ''), await quick.locator('.qd-label').textContent());
+
+    const echo = await t.page();
+    await open(echo, t.base, '#/echo');
+    // Start and the dialog in one step, so the sequence is still being shown however busy the machine is
+    await echo.evaluate(() => {
+      document.querySelector('.mg-overlay button').click();
+      const d = document.createElement('div');
+      d.className = 'modal-backdrop';
+      document.body.append(d);
+    });
+    await echo.waitForTimeout(1500);
+    t.check('echo: the sequence stops behind a dialog', (await echo.locator('.ge-pad.on').count()) === 0 && !/your turn/.test((await echo.locator('.ge-status').textContent()) || ''));
+    await echo.evaluate(() => {
+      window.__relit = 0;
+      new MutationObserver((ms) => { window.__relit += ms.filter((m) => m.target.classList.contains('on')).length; })
+        .observe(document.querySelector('.ge-grid'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
+    await uncover(echo);
+    await echo.waitForSelector('.ge-status:has-text("your turn")', { timeout: 6000 }).catch(() => {});
+    t.check('echo: the sequence plays again', (await echo.evaluate(() => window.__relit)) === 1, String(await echo.evaluate(() => window.__relit)));
+
+    const basket = await t.page();
+    await open(basket, t.base, '#/catch');
+    await start(basket);
+    await basket.keyboard.down('ArrowRight');
+    await basket.waitForTimeout(100);
+    await basket.evaluate(() => window.dispatchEvent(new Event('blur')));
+    const held = await basket.locator('.gc-basket').evaluate((e) => e.style.transform);
+    await basket.waitForTimeout(300);
+    t.check('catch: a window that loses focus lets go of the arrow key', (await basket.locator('.gc-basket').evaluate((e) => e.style.transform)) === held, held);
+    await basket.keyboard.up('ArrowRight');
+  },
+
+  async mgreveal(t) {
+    // The answer is seen before the result card covers it.
+    const dig = await t.page();
+    await open(dig, t.base, '#/dig');
+    await start(dig);
+    for (let i = 0; i < 25; i++) {
+      const cell = dig.locator('.gd-cell').nth(i);
+      if (await cell.isDisabled()) break;
+      await cell.focus();
+      await dig.keyboard.press('Enter');
+    }
+    const plays = (await state(dig)).arcade.counts.dig;
+    await dig.waitForTimeout(350);
+    t.check('dig: the field is still in view after the last dig', (await dig.locator('.mg-overlay:not([hidden])').count()) === 0);
+    t.check('dig: the score is recorded at once', plays === 1, String(plays));
+    await finished(dig, 4000);
+    t.check('dig: the keyboard lands on the result card', await dig.evaluate(() => document.activeElement?.classList.contains('mg-overlay')));
+
+    const echo = await t.page();
+    await open(echo, t.base, '#/echo');
+    await echo.evaluate(() => { Math.random = () => 0; }); // the first gem is the ruby
+    await start(echo);
+    await echo.waitForSelector('.ge-status:has-text("your turn")', { timeout: 6000 });
+    await echo.locator('.ge-pad').nth(2).click();
+    await echo.waitForTimeout(400);
+    t.check('echo: after a wrong tap the right gem is shown', (await echo.locator('.ge-ruby.answer').count()) === 1 && (await echo.locator('.ge-topaz.wrong').count()) === 1 && (await echo.locator('.mg-overlay:not([hidden])').count()) === 0);
+    await finished(echo, 4000);
+    await echo.locator('.mg-overlay button', { hasText: 'Play again' }).click();
+    t.check('echo: the marks are gone in the next game', (await echo.locator('.ge-pad.answer, .ge-pad.wrong').count()) === 0);
+  },
+
+  async mgfocus(t) {
+    // Start by keyboard carries on to the board; a held key does not press it again; a double tap on Start spends no turn.
+    for (const id of ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig']) {
+      const page = await t.page();
+      await open(page, t.base, '#/' + id);
+      await page.locator('.mg-overlay button', { hasText: 'Start' }).focus();
+      await page.keyboard.press('Enter');
+      t.check(`${id}: Enter on Start puts focus on the board`, await page.evaluate(() => !!document.activeElement?.closest('.mg-board')), await page.evaluate(() => document.activeElement?.className));
+      if (id === 'lockpick') {
+        await page.locator('.lp-try').focus();
+        await page.keyboard.down('Enter');
+        await page.keyboard.down('Enter');
+        await page.keyboard.up('Enter');
+        t.check('lockpick: a held Enter guesses once', (await page.locator('.lp-history li').count()) === 1, String(await page.locator('.lp-history li').count()));
+      }
+    }
+    const dig = await t.page();
+    await open(dig, t.base, '#/dig');
+    // in one step, so both halves of the double tap land within the guard however busy the machine is
+    await dig.evaluate(() => {
+      // made before Start is handled, as a second tap already on its way would be
+      const down = new PointerEvent('pointerdown', { button: 0, bubbles: true });
+      const click = new MouseEvent('click', { detail: 1, bubbles: true, cancelable: true });
+      document.querySelector('.mg-overlay button').click();
+      const cell = document.querySelectorAll('.gd-cell')[7];
+      cell.dispatchEvent(down);
+      cell.dispatchEvent(click);
+    });
+    t.check('dig: the second half of a double tap digs nothing', ((await dig.locator('.mg-time').textContent()) || '') === '12', await dig.locator('.mg-time').textContent());
+
+    // A pick bonus whose card never showed is not carried to the next game's start card.
+    const page = await t.page();
+    await open(page, t.base, '#/dig');
+    const stray = await page.evaluate(async () => {
+      const store = await import('/js/store.js');
+      const { dailyPickId } = await import('/js/features/pick.js');
+      const { frame } = await import('/js/minigames/frame.js');
+      const d = new Date();
+      const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const paid = store.recordArcade(dailyPickId(day), 1, 1).pick;
+      const fr = frame({ title: 'x', rules: 'x' });
+      fr.show('x', 'x', []);
+      const seen = !!fr.el.querySelector('.mg-pick');
+      fr.dispose();
+      return { paid, seen };
+    });
+    t.check('a stale pick bonus is not shown on another game', stray.paid > 0 && !stray.seen, JSON.stringify(stray));
   },
 
   async cardontop(t) {

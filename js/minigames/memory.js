@@ -139,6 +139,7 @@ export function mount(root, ctx) {
     unmount() {
       running = false;
       timers.forEach(clearTimeout);
+      fr.dispose();
     },
   };
 }

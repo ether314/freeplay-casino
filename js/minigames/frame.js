@@ -1,11 +1,91 @@
 // Shared layout for the arcade mini-games: header, score line, a stage, and an overlay for start and results.
-import { h } from '../ui.js';
+import { h, isModalOpen } from '../ui.js';
 import { takePickXp } from '../store.js';
+
+// A tap this soon after Start is the second half of a double tap, not a move.
+const GUARD_MS = 300;
+
+// Timeouts that wait while the player cannot see the round: a hidden tab, or a dialog over the page. Each waiting job
+// keeps the time it had left. A game with its own animation loop or clock hooks onPause and onResume.
+function pausableClock() {
+  const jobs = new Map(); // id -> { fn, left, at, handle }
+  const pausers = [];
+  const resumers = [];
+  let seq = 0;
+  let paused = false;
+  const arm = (id) => {
+    const job = jobs.get(id);
+    job.at = performance.now();
+    job.handle = setTimeout(() => {
+      jobs.delete(id);
+      job.fn();
+    }, job.left);
+  };
+  return {
+    later(fn, ms) {
+      const id = ++seq;
+      jobs.set(id, { fn, left: ms });
+      if (!paused) arm(id);
+      return id;
+    },
+    cancel(id) {
+      const job = jobs.get(id);
+      if (!job) return;
+      clearTimeout(job.handle);
+      jobs.delete(id);
+    },
+    clear() {
+      jobs.forEach((job) => clearTimeout(job.handle));
+      jobs.clear();
+    },
+    pause() {
+      if (paused) return;
+      paused = true;
+      const now = performance.now();
+      jobs.forEach((job) => {
+        clearTimeout(job.handle);
+        job.left = Math.max(0, job.left - (now - job.at));
+      });
+      pausers.forEach((fn) => fn());
+    },
+    resume() {
+      if (!paused) return;
+      paused = false;
+      [...jobs.keys()].forEach(arm);
+      resumers.forEach((fn) => fn());
+    },
+    get paused() {
+      return paused;
+    },
+    onPause: (fn) => pausers.push(fn),
+    onResume: (fn) => resumers.push(fn),
+  };
+}
 
 const stat = (label, val) => h('div', { class: 'mg-stat' }, h('span', { text: label }), val);
 
+/** Handlers for a control where the moment matters: it acts when the finger or the key goes down, not on release. A click
+ * with no pointer or key behind it (assistive technology) still acts. */
+export const onPress = (act) => ({
+  onpointerdown: (e) => {
+    if (!e.button) act(e);
+  },
+  onkeydown: (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    if (!e.repeat) act(e);
+  },
+  onkeyup: (e) => {
+    if (e.key === ' ') e.preventDefault();
+  },
+  onclick: (e) => {
+    if (e.detail === 0) act(e);
+  },
+});
+
 /** Builds the frame. The game draws into `board`; `show()` puts a message over the stage. */
 export function frame({ title, rules, timeLabel = 'Time' }) {
+  takePickXp(); // a pick bonus left over from a round whose card never showed belongs to that round, not to this one
   const score = h('strong', { class: 'mg-score', text: '0' });
   const time = h('strong', { class: 'mg-time', text: '' });
   const best = h('strong', { class: 'mg-best', text: '0' });
@@ -20,7 +100,35 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     stage,
     h('p', { class: 'mg-rules muted small', text: rules }),
   );
-  const show = (heading, text, buttons) => {
+  // A round waits while the tab is hidden or a dialog (the reality check, Your numbers, a paytable) is over the page.
+  const clock = pausableClock();
+  const checkAway = () => (document.hidden || isModalOpen() ? clock.pause() : clock.resume());
+  document.addEventListener('visibilitychange', checkAway);
+  const watcher = new MutationObserver(checkAway);
+  watcher.observe(document.body, { childList: true });
+  checkAway();
+  const dispose = () => {
+    document.removeEventListener('visibilitychange', checkAway);
+    watcher.disconnect();
+    clock.clear();
+  };
+
+  // A held Enter or Space must not press the board over and over.
+  board.addEventListener('keydown', (e) => {
+    if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
+  }, true);
+  // Right after Start, a pointer press is swallowed before any game sees it. The keyboard is not held back.
+  let guardUntil = 0;
+  const guard = (e) => {
+    // by the event's own time: a busy page may handle the second tap late, and it is still the second tap
+    if (e.timeStamp >= guardUntil || (e.type === 'click' && e.detail === 0)) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+  };
+  stage.addEventListener('pointerdown', guard, true);
+  stage.addEventListener('click', guard, true);
+
+  const show = (heading, text, buttons, { fromBoard } = {}) => {
     const pick = takePickXp(); // a pick play's bonus, shown once on its result
     overlay.replaceChildren(
       h('h3', { text: heading }),
@@ -34,23 +142,31 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     );
     // the board under the card cannot be used, so it cannot be tabbed to either; focus that was on it moves to the card
     // (not to a button: a key still being tapped must not start the next game)
-    const fromBoard = board.contains(document.activeElement);
+    // A game that disables its board before the card shows says where focus was (`fromBoard`).
+    const onBoard = board.contains(document.activeElement) || (!!fromBoard && document.activeElement === document.body);
     overlay.setAttribute('aria-label', heading);
     overlay.hidden = false;
     board.inert = true;
-    if (fromBoard) overlay.focus({ preventScroll: true });
+    if (onBoard) overlay.focus({ preventScroll: true });
   };
+  // Start was pressed on the card: focus goes on to the board's first control, so the keyboard carries straight on.
   const hide = () => {
+    const fromCard = overlay.contains(document.activeElement);
     overlay.hidden = true;
     board.inert = false;
+    guardUntil = performance.now() + GUARD_MS;
+    if (!fromCard) return;
+    const first = board.matches('[tabindex]') ? board : board.querySelector('button:not(:disabled), select, [tabindex="0"]');
+    (first || board).focus({ preventScroll: true });
   };
-  return { el, board, stage, score, time, best, show, hide };
+  return { el, board, stage, score, time, best, show, hide, clock, later: clock.later, dispose };
 }
 
 /** The best label in a game's header: "120" when there is no known perfect, "120 of 150" when there is. */
 export const bestLabel = (best, perfect) => (perfect ? `${best} of ${perfect}` : String(best));
 
-/** The heading after a new best: "New best, +12" when it beat the old best by 12. `r` is what recordArcade returned. */
-export const newBestHeading = (r, score) => `New best, +${score - r.previous}`;
+/** The heading after a new best: "New best, +12" when it beat the old best by 12, or "First score" on a first play, when
+ * there is nothing to beat. `r` is what recordArcade returned. */
+export const newBestHeading = (r, score) => (r.first ? 'First score' : `New best, +${score - r.previous}`);
 
 /** The line that names the daily pick's bonus on a result: " Today's pick: +10 XP." when this play paid it, else nothing. `r` is recordArcade's result. */

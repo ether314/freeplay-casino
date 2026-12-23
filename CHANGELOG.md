@@ -1,3 +1,11 @@
+## Features lane: the mini-games respond to the press and wait for you (2026-12-23)
+
+- High Striker stopped its marker when your finger lifted, so a dead-center tap could score nothing. It now stops on the press, and so does Whack-a-Gem (two thumbs at once both count). Each High Striker swing starts at a different place, so it cannot be won by tapping on a beat without looking.
+- A round waits while a dialog is open or the tab is hidden: lives, time and sequences no longer run out behind the reality check or "Your numbers".
+- After a wrong tap Gem Echo shows the right gem, and Gem Dig keeps the field up with the missed gems shown, before the result card.
+- With the keyboard, Start moves you straight to the board, and a held Enter presses once. A double tap on Start no longer spends your first turn.
+- Result and hit sounds play once (cracking a lock could play the lose sound). A first play is headed "First score" instead of "New best, +525"; Quick Draw shows 0 until your first tap, and counts a tap within 100 ms of the green as too early.
+
 ## Features lane: keyboard focus stays off a covered board (2026-12-23)
 
 - While a mini-game's start or result card is up, Tab no longer reaches the board hidden under it. When a round ends with focus on the board, focus moves to the card, so Tab goes on to "Play again".
