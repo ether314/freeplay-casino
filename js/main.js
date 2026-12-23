@@ -1074,10 +1074,14 @@ function openNumbers() {
   };
   paintQuick();
   const pace = se.seconds >= 120 ? (se.rounds / (se.seconds / 60)).toFixed(1) + ' rounds a minute' : '—';
+  // The Progress and Arcade pages were only linked from the lobby's progress card, far down the lobby. A link closes the dialog
+  // itself, so the new page keeps the focus (closing on the route change would hand it back to "Your numbers").
+  const pageLink = (href, text) => h('a', { class: 'btn btn-ghost', href, text, onclick: (e) => e.target.closest('.modal').querySelector('.modal-actions button').click() });
 
   const body = h(
     'div',
     { class: 'numbers' },
+    h('div', { class: 'setting wrap' }, pageLink('#/progress', 'Progress'), pageLink('#/arcade', 'Arcade')),
     h('table', {}, h('tbody', {}, row('Balance', fmt(st.balance)), row('This session', `${fmtSigned(se.net)}\u00a0· ${se.rounds}\u00a0rounds\u00a0· ${fmtDuration(se.seconds * 1000)}`), row('Pace this session', pace), row('Today', `${st.roundsToday} rounds`), row('All time wagered', fmt(st.stats.wagered)), row('All time paid back', fmt(st.stats.won)), row('All time net', fmtSigned(st.stats.won - st.stats.wagered)), row('Paid back per ₿1 wagered', returned), row('Rounds played', fmtNum(st.stats.rounds)), row('On Turbo or Auto spins', `${fmtNum(st.stats.fastRounds)} Turbo · ${fmtNum(st.stats.autoRounds)} Auto`), row('Time played', fmtDuration(st.stats.seconds * 1000)), row('Biggest single win', fmt(st.stats.biggestWin)))),
     h('p', { class: 'honest', text: 'Most games here pay back less than you put in, on average (slots about 99%, roulette 97.3%, blackjack about 99% at best). Short runs can look very different. Long runs do not. The three Player-favored games (Boost Dice, Coin Flip, Lucky Wheel) pay back 102% on average, so over time the house loses money on them. They are here for fun, and their numbers show up in your totals like any other game.' }),
     h('h3', { text: 'Your limits' }),
