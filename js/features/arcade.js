@@ -136,7 +136,7 @@ export function mount(root) {
   const rows = ARCADE_GAMES.map((g) => {
     const best = st.arcade.best[g.id];
     const tr = h('tr', { 'data-id': g.id, class: g.id === pick.id ? 'arcade-suggested' : null },
-      h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), g.id === dailyPickId(store.today()) ? h('span', { class: 'arcade-pick-tag', text: "Today's pick" }) : null, h('div', { class: 'muted small', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') })),
+      h('td', {}, h('a', { href: '#/' + g.id, text: g.name }), h('div', { class: 'muted small', text: g.blurb.replace(/ (\S+)$/, '\u00a0$1') })),
       h('td', { class: 'num' }, h('span', { text: best == null ? 'Not played' : `${best} ${g.unit}${bestNote(g.id, best)}` }), PERFECT_SCORE[g.id] ? h('div', { class: 'muted small arcade-perfect', text: `Perfect score ${PERFECT_SCORE[g.id]}` }) : null, PERFECT_SCORE[g.id] && best != null ? h('div', { class: 'muted small arcade-share', text: `${best} of ${PERFECT_SCORE[g.id]} (${Math.round((best / PERFECT_SCORE[g.id]) * 100)}%)` }) : null),
       h('td', { class: 'num' }, h('span', { text: String(counts[g.id] || 0) }), !(counts[g.id] > 0) ? h('div', { class: 'muted small arcade-first', text: `First play: +${store.FIRST_PLAY_XP} XP` }) : null, st.arcade.lastPlayed?.[g.id] ? h('div', { class: 'muted small arcade-last', text: lastPlayedLabel(st.arcade.lastPlayed[g.id]) }) : null, (st.week?.plays?.[g.id] || 0) > 0 ? h('div', { class: 'muted small arcade-week', text: `${st.week.plays[g.id]} this week` }) : null),
       h('td', { class: 'num', text: st.week?.plays?.[g.id] > 0 ? String(st.week.plays[g.id]) : '—' }),
@@ -147,6 +147,24 @@ export function mount(root) {
     return tr;
   });
   const tbody = h('tbody', {}, rows);
+  // Today's pick changes at midnight, and its bonus can be claimed in another tab: everything that names it follows the store.
+  const pickTag = h('span', { class: 'arcade-pick-tag', text: "Today's pick" });
+  const pickText = h('p', { class: 'arcade-pick' });
+  const pickPlay = h('a', { class: 'btn btn-ghost arcade-play-pick', text: "Play today's pick" });
+  const picksCount = h('p', { class: 'arcade-picks muted small' });
+  const playedToday = h('p', { class: 'arcade-today muted small' });
+  function paintPick() {
+    const s = store.getState();
+    const day = store.today();
+    const id = dailyPickId(day);
+    const link = byId[id].querySelector('td a');
+    if (pickTag.previousSibling !== link) link.after(pickTag);
+    pickText.textContent = `Today's pick: ${ARCADE_GAMES.find((g) => g.id === id).name}. ${s.pickDay === day ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`;
+    pickPlay.href = '#/' + id;
+    picksCount.textContent = `${s.stats.picks || 0} ${(s.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.`;
+    playedToday.textContent = gamesTodayLine(s.arcade.lastPlayed, day);
+  }
+  paintPick();
   // "9 mini-games", or "7 of 9 mini-games" while the unplayed filter is on.
   const rowCount = h('p', { class: 'arcade-count muted small', text: `${rows.length} mini-games` });
   function updateRowCount(filterOn) {
@@ -228,12 +246,12 @@ export function mount(root) {
       ' Only games I have not played yet'),
     rowCount,
     h('ol', { class: 'arcade-top' }, topBests(st.arcade.best).map((t) => h('li', {}, h('strong', { text: t.name }), h('span', { class: 'muted small', text: ` · ${t.best} ${t.unit}` })))),
-    h('p', { class: 'arcade-pick' }, `Today's pick: ${ARCADE_GAMES.find((g) => g.id === dailyPickId(store.today())).name}. ${st.pickDay === store.today() ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`),
-    h('a', { class: 'btn btn-ghost arcade-play-pick', href: '#/' + dailyPickId(store.today()), text: "Play today's pick" }),
-    h('p', { class: 'arcade-picks muted small', text: `${(st.stats.picks || 0)} ${(st.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.` }),
+    pickText,
+    pickPlay,
+    picksCount,
     h('p', { class: 'arcade-level muted small' }, h('a', { href: '#/progress', text: levelLine(st.xp) })),
     h('p', { class: 'arcade-chest muted small', text: `Daily chests pay ${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP.` }),
-    h('p', { class: 'arcade-today muted small', text: gamesTodayLine(st.arcade.lastPlayed, store.today()) }),
+    playedToday,
     h('p', { class: 'arcade-totals', text: totalsText }),
     h('p', { class: 'arcade-bests muted small', text: bestsText }),
     clear,
@@ -242,5 +260,5 @@ export function mount(root) {
     h('p', { class: 'arcade-firsts muted small', text: firstsText }),
     h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody))));
   renderSort();
-  return { unmount() {} };
+  return { unmount: store.subscribe(paintPick) };
 }

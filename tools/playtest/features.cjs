@@ -724,6 +724,64 @@ const scenarios = {
     t.check('after midnight the list shows the new week, with nothing to claim yet', (await claims()) === 0 && /0 table rounds/.test((await page.locator('.pg-week-line').textContent()) || ''), await page.locator('.pg-week-line').textContent());
     const st = await state(page);
     t.check('the new day is counted and saved', st.day === '2026-03-02' && st.stats.days === 4 && st.roundsToday === 0 && st.week.start === '2026-03-02', JSON.stringify({ day: st.day, days: st.stats.days, rounds: st.roundsToday, week: st.week.start }));
+
+    // The lobby's claim card: collected on Sunday, it offers Monday's tokens without a reload.
+    const lobby = await t.page({ seed: { day: '2026-03-01', claimedDay: '2026-03-01' } });
+    await lobby.clock.install({ time: sunday });
+    await open(lobby, t.base, '#/');
+    const card = () => lobby.locator('.claim').textContent();
+    t.check('before midnight the lobby says the daily tokens are collected', /Daily tokens collected/.test(await card()), await card());
+    await lobby.clock.fastForward(2 * 60 * 1000); // one tick past midnight; running every animation frame of two minutes takes minutes
+    t.check('after midnight the lobby offers the new day\'s tokens', (await lobby.locator('.claim button', { hasText: 'COLLECT' }).count()) === 1, await card());
+
+    // The Arcade page's pick moves on to Monday's game.
+    const P = await import(require('url').pathToFileURL(path.join(ROOT, 'js', 'features', 'pick.js')).href);
+    const [sun, mon] = [P.dailyPickId('2026-03-01'), P.dailyPickId('2026-03-02')];
+    const arcade = await t.page({ seed: { day: '2026-03-01', claimedDay: '2026-03-01', pickDay: '2026-03-01' } });
+    await arcade.clock.install({ time: sunday });
+    await open(arcade, t.base, '#/arcade');
+    const pick = () => arcade.evaluate(() => ({ href: document.querySelector('.arcade-play-pick').getAttribute('href'), tags: [...document.querySelectorAll('.arcade-pick-tag')].map((e) => e.closest('tr').dataset.id), line: document.querySelector('.arcade-pick').textContent }));
+    const before = await pick();
+    t.check('before midnight the Arcade page names Sunday\'s pick, claimed', before.href === '#/' + sun && before.tags.join() === sun && /Bonus claimed today/.test(before.line), JSON.stringify(before));
+    await arcade.clock.fastForward(2 * 60 * 1000); // one tick past midnight; running every animation frame of two minutes takes minutes
+    const after = await pick();
+    t.check('after midnight it names Monday\'s pick, open again', sun !== mon && after.href === '#/' + mon && after.tags.join() === mon && /Play it today/.test(after.line), JSON.stringify(after));
+  },
+
+  async otherclaims(t) {
+    // The lobby's claim card and the Arcade page's pick follow what another tab does, and the card is redrawn only when
+    // what it offers changes, so a focused button keeps the focus.
+    const errors = [];
+    const ctx = (await t.page()).context();
+    const writer = await newTab(t, ctx, 'css/app.css', errors);
+    const day = today();
+    await writeSave(writer, { balance: 10000, day, claimedDay: day });
+    const lobby = await newTab(t, ctx, '#/', errors);
+    const arcade = await newTab(t, ctx, '#/arcade', errors);
+    await lobby.bringToFront();
+    const add = lobby.locator('.claim button', { hasText: 'Add' });
+    const collect = lobby.locator('.claim button', { hasText: 'COLLECT' });
+    const shown = (locator, state = 'visible') => locator.waitFor({ state, timeout: 5000 }).then(() => true, () => false);
+    await writeSave(writer, { balance: 5000 });
+    const hasAdd = await shown(add);
+    t.check('a purse spent under the daily amount elsewhere brings the Add button', hasAdd);
+    if (hasAdd) {
+      await add.focus();
+      await writeSave(writer, { xp: 60 });
+      await lobby.waitForFunction(() => /Level 2/.test(document.querySelector('.pg-level')?.textContent || ''), null, { polling: 200, timeout: 5000 }).catch(() => {});
+      t.check('another change leaves the focused Add button alone', await lobby.evaluate(() => /^Add/.test(document.activeElement.textContent)), await lobby.evaluate(() => document.activeElement.tagName));
+    }
+    await writeSave(writer, { claimedDay: '2020-01-01' });
+    t.check('an open claim brings the COLLECT button', await shown(collect));
+    await arcade.evaluate("import('/js/store.js').then((m) => m.claimDaily())");
+    t.check('a claim made in another tab takes the button away', (await shown(collect, 'detached')) && /Daily tokens collected/.test((await lobby.locator('.claim').textContent()) || ''), await lobby.locator('.claim').textContent());
+
+    await arcade.bringToFront();
+    const picks = () => arcade.locator('.arcade-picks').textContent();
+    await writeSave(writer, { pickDay: day, stats: { picks: 4 } });
+    await arcade.waitForFunction(() => /Bonus claimed today/.test(document.querySelector('.arcade-pick')?.textContent || ''), null, { polling: 200, timeout: 5000 }).catch(() => {});
+    t.check('a pick claimed in another tab shows on the Arcade page', /Bonus claimed today/.test((await arcade.locator('.arcade-pick').textContent()) || '') && (await picks()) === '4 picks claimed.', `${await arcade.locator('.arcade-pick').textContent()} ${await picks()}`);
+    t.check('no page errors in any tab', errors.length === 0, errors.slice(0, 3).join(' | '));
   },
 
   async recent(t) {
