@@ -1,3 +1,8 @@
+## Features lane: a line to beat (2026-12-23)
+
+- Stack Tower marks the height of your best tower.
+- Once today's chest and bonus are taken, the lobby says they return at midnight.
+
 ## Features lane: days in words, bests with dates (2026-12-23)
 
 - Chip history now says Today and Yesterday.

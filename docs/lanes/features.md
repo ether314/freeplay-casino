@@ -89,11 +89,13 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- **Stack Tower draws a faint line at your best height** during a round, so there is something to climb to. Check: the line
-  sits at the best slab and is gone on a first play.
-- **The lobby strip says the chest and bonus return at midnight** once both are taken (today it just goes quiet). Check:
-  after both claims; hidden while either is open.
-
+- **The result card of a best says what it beat** ("was 90, set Feb 20"). Check: seeded best, one finished round.
+- **A first visit to the Arcade says which game to try** (today's pick, with its bonus) rather than a row of "Not played".
+  Check: an empty save names the pick.
+- **The Progress page's "Your games" list can be sorted** by rounds or biggest win, like the Arcade table. Check: order
+  changes and focus stays.
+- **An export says what it holds** in its toast ("120 XP, 8 achievements, 9 bests"). Check: the toast after a seeded export.
+- **The level-up toast names the new title when the level earns one.** Check: seeded XP just under a titled level.
 
 ## Decisions
 
@@ -265,6 +267,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Something to climb to, something to come back for (2026-12-23).** Stack Tower draws a dashed "Best N" line at the top
+  of your best tower; with the chest and bonus both taken the lobby strip says they return at midnight (rejected: leaving
+  it quiet). Checks: `features.cjs` stackline, stripLater.
 
 - **Days in words, bests with dates (2026-12-23).** Chip history and daily totals say Today and Yesterday; the bests
   table says under an older best when it was set. The Quick Draw idea was already there (the best's milliseconds sit

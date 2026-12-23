@@ -2090,3 +2090,9 @@ body .pg-bests td[data-set]::after { content: 'set ' attr(data-set); display: bl
 @media (max-width: 360px) {
   body .pg-history .pg-table td:first-child { font-size: 0.7rem; }
 }
+/* Stack Tower: the height of the best tower (stack.js). */
+.st-best { position: absolute; left: 0; right: 0; z-index: 2; border-top: 2px dashed rgba(255, 226, 138, 0.75); pointer-events: none; }
+.st-best b { position: absolute; right: 4px; bottom: 2px; padding: 0 7px; border-radius: 99px; background: rgba(14, 6, 28, 0.85); color: #ffe28a; font: 800 0.75rem/1.4 var(--ui); white-space: nowrap; }
+/* Under the lobby strip once today's chest and bonus are taken. */
+body .pg-strip .pg-strip-later { flex: 1 0 100%; margin: 0; color: var(--ink2, #5d4f80); }
+body .pg-strip .pg-strip-later[hidden] { display: none; }
