@@ -1,3 +1,7 @@
+## Art lane: glass pitchers at Water Jugs (2026-12-23)
+
+- The 3-unit and 5-unit jugs are rendered glass pitchers, with spout and handle, and the water rises inside them.
+
 ## Art lane: real coins in four more games (2026-12-23)
 
 - Coin Pattern, First Tail, Longest Run and Roll and Flip flip the rendered gold and silver coins, with a "?" coin before the flip (they were flat painted discs).

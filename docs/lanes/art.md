@@ -17674,8 +17674,8 @@ Next renders (open, from the survey of the last twelve screens):
 RESULT 2026-12-23: the pick games' striped backs wear the rendered card back and faces (`js/card-skin.js` WHOLE and BACKS).
 
 Next renders (open, from a sweep of all 269 screens at 390 px):
-- Dart Aim's board is flat color slices: a real bristle board with wire spider, numbers and a dart. Check: its playtest, the hit ring must stay where the math says.
+- Dart Aim already wears a rendered board and dart (`dartboard.webp`, `dart.webp`): no work.
 - Balance Beam and Weighing Scale already wear rendered brass (css/beamskin.css, scaleskin.css): no work.
-- Water Jugs: rendered glass jugs with water that rises.
+- DONE 2026-12-23: Water Jugs' pitchers (`jug-3.webp`, `jug-5.webp`), replacing the flat `jug-glass` gloss. Lesson: before rendering, grep card-skin.js STAGES and gloss-skin.js for the screen's classes, and look at the board at 2x: a small thumbnail reads a finished render as flat.
 - DONE 2026-12-23: the flat coins of Coin Pattern, First Tail, Longest Run and Roll and Flip are the rendered faces (css/coinskin.css).
 - Frog Pond already has a rendered frog and lily pads (css/frogpond.css, further down the file): no work.
