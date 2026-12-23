@@ -773,7 +773,7 @@ const WORLDS = {
   saloon: {
     spin(t) { run('honky', t, [60, 64, 67, 72, 67], 0.06, 0.15, 0.8); },
     stop(t, i = 0) { inst('honky', t, PENT[(i | 0) % 5] - 12, 0.2, 0.9); },
-    win(t, n = 1) { run('honky', t, [72, 74, 76, 79, 76, 81, 84].slice(0, 5 + Math.min(2, n | 0)), 0.06, 0.2, 0.9); SFX.coins?.(t + 0.3, 20); },
+    win(t, n = 1) { run('honky', t, [72, 74, 76, 79, 76, 81, 84].slice(0, 5 + Math.min(2, n | 0)), 0.06, 0.2, 0.9); A.SFX.coins?.(t + 0.3, 20); },
     lose(t) { run('tuba', t, [48, 46, 43], 0.18, 0.3, 0.5); },
   },
   cosmos: {
