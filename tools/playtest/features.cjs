@@ -2323,6 +2323,57 @@ const scenarios = {
     t.check('the toast counts the bonuses claimed', /\+25 XP daily bonus · 5 claimed in all/.test(said), said);
   },
 
+  async startbests(t) {
+    // Gem Catch and High Striker name the best to beat, Gem Dig how often all three gems were found; new players none.
+    const page = await t.page({ seed: { arcade: { best: { catch: 120, strike: 88 }, plays: 2, counts: { catch: 1, strike: 1 } }, stats: { digFull: 4 } } });
+    for (const [id, want] of [['catch', /Your best: 120 points\.$/], ['strike', /Your best: 88 points\.$/], ['dig', /All three found 4 times so far\.$/]]) {
+      await open(page, t.base, '#/' + id);
+      t.check(`${id} names the record`, want.test(await overlayText(page)), await overlayText(page));
+    }
+    const fresh = await t.page();
+    await fresh.addInitScript(() => { let i = 0; Math.random = () => (i++ % 3) / 25 + 0.001; });
+    for (const id of ['catch', 'strike', 'dig']) {
+      await open(fresh, t.base, '#/' + id);
+      t.check(`${id}: a new player is told of no record`, !/Your best|All three found/.test(await overlayText(fresh)));
+    }
+    // the dice pinned above: the gems are the first three cells, and finding them counts once
+    await start(fresh);
+    for (let i = 0; i < 3; i++) await fresh.locator('.gd-cell').nth(i).click();
+    await finished(fresh, 6000);
+    t.check('a field cleared of gems is counted', (await state(fresh)).stats.digFull === 1, String((await state(fresh)).stats.digFull));
+  },
+
+  async numberkeys(t) {
+    // Keys 1 to 4 play Gem Echo's gems, each with its own note; 1 to 9 tap Whack-a-Gem's holes. A dialog takes no key.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.3; }); // gem 2 (Echo); a plain gem in hole 3 (Whack)
+    await open(page, t.base, '#/echo');
+    await page.evaluate(() => { window.__sfxLog = []; });
+    await start(page);
+    const turn = (n) => page.waitForFunction((n) => new RegExp(`Round ${n}: your turn`).test(document.querySelector('.ge-status').textContent), n, { timeout: 12000 });
+    await turn(1);
+    await page.keyboard.press('Digit2');
+    await turn(2);
+    await page.keyboard.press('Numpad2');
+    await page.keyboard.press('Digit2');
+    await turn(3);
+    t.check('two rounds are cleared from the number keys', (await page.locator('.mg-score').textContent()).startsWith('5 of'), await page.locator('.mg-score').textContent());
+    const chimes = (await page.evaluate(() => window.__sfxLog)).filter((e) => e.name === 'chime').length;
+    t.check('each gem shown and played sounds its note', chimes >= 9, String(chimes)); // 1+2+3 shown, 1+2 played
+    await open(page, t.base, '#/whack');
+    await start(page);
+    const up = () => page.locator('.wg-hole').evaluateAll((els) => els.findIndex((e) => e.querySelector('img')));
+    await page.waitForFunction(() => document.querySelector('.wg-hole img'), null, { timeout: 8000 });
+    const hole = await up();
+    await page.evaluate(() => { const d = document.createElement('div'); d.id = 'probe'; d.className = 'modal-backdrop'; document.body.append(d); }); // what ui.js's dialogs are made of
+    await page.keyboard.press(`Digit${hole + 1}`);
+    const held = await page.locator('.mg-score').textContent();
+    await page.evaluate(() => document.getElementById('probe').remove());
+    await page.waitForFunction(() => document.querySelector('.wg-hole img'), null, { timeout: 8000 });
+    await page.keyboard.press(`Digit${(await up()) + 1}`);
+    t.check('the key of the hole with the gem scores it, but not while a dialog is open', held === '0' && Number(await page.locator('.mg-score').textContent()) >= 10, `${held} then ${await page.locator('.mg-score').textContent()}`);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

@@ -9,3 +9,7 @@ export const miss = () => sfx('tick'); // a small miss: a missed gem, a stray ta
 export const lose = () => sfx('bust'); // a life lost: a bomb, a wrong gem, an early tap
 export const finish = (ok) => sfx(ok ? 'win' : 'lose'); // the round is over
 export const best = () => sfx('bonus'); // a new personal best
+// Gem Echo's four gems each have their own note (C, E, G and the C above: the chime's pentatonic steps), so a sequence
+// can be remembered by ear as well as by colour.
+const GEM_NOTES = [0, 2, 3, 5];
+export const note = (gem) => sfx('chime', GEM_NOTES[gem]);

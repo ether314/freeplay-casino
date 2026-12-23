@@ -225,6 +225,25 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   return { el, board, stage, score, time, best, show, hide, peek, clock, later: clock.later, dispose };
 }
 
+/** Number keys for a game's board: `act(n)` gets 0 for the 1 key, and so on up to `count`. The number pad counts as it
+ *  is laid out (7 8 9 on top) when `pad` is set. Held keys, chords, typing in a field and open dialogs are left alone.
+ *  Returns the call that takes the keys away again. */
+export function numberKeys(count, act, { pad = false } = {}) {
+  const onKey = (e) => {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || isModalOpen() || e.target.closest?.('input, select, textarea')) return;
+    const m = /^(Digit|Numpad)([1-9])$/.exec(e.code);
+    if (!m) return;
+    let n = Number(m[2]) - 1;
+    if (pad && m[1] === 'Numpad') n = (2 - Math.floor(n / 3)) * 3 + (n % 3);
+    if (n < count) {
+      e.preventDefault();
+      act(n);
+    }
+  };
+  window.addEventListener('keydown', onKey);
+  return () => window.removeEventListener('keydown', onKey);
+}
+
 /** The best label in a game's header: "120" when there is no known perfect, "120 of 150" when there is. */
 export const bestLabel = (best, perfect) => (perfect ? `${best} of ${perfect}` : String(best));
 

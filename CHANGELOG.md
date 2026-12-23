@@ -2,6 +2,12 @@
 
 - Seating Chart's ten seats are velvet chairs with gilt frames, one color per couple, each with an ivory place card. Couples side by side glow gold.
 
+## Features lane: hear the gems, play them by number (2026-12-23)
+
+- Each gem in Gem Echo has its own note, so you can remember a sequence by ear.
+- With a keyboard, 1 to 4 play Gem Echo and 1 to 9 tap the holes in Whack-a-Gem.
+- Gem Catch, High Striker and Gem Dig show your record on their start cards.
+
 ## Art lane: casino dice on the face buttons (2026-12-23)
 
 - The face buttons of Face Pick and the Two to Five Faces games show the top of the ivory casino die, with dimpled pips, in place of text symbols.

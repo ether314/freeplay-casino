@@ -85,6 +85,7 @@ export function mount(root, ctx) {
     const xp = 10 + Math.min(40, Math.floor(points / 10));
     const r = store.recordArcade(ID, points, xp);
     if (points === PERFECT) store.addLifetime('perfects', 1); // lifetime perfect games
+    if (found === GEMS) store.addLifetime('digFull', 1); // fields with all their gems found
     store.addLifetime('gems', found); // lifetime gems found over all rounds
     fr.best.textContent = bestLabel(r.best, PERFECT);
     fr.score.textContent = `${points} of ${PERFECT}`;
@@ -126,7 +127,8 @@ export function mount(root, ctx) {
 
   status.textContent = `${DIGS} digs. ${GEMS} gems hidden in the field.`;
   fr.time.textContent = digsLeft();
-  fr.show('Gem Dig', 'Dig for three hidden gems with twelve digs. An empty cell shows how many gems touch it.', [{ label: 'Start', primary: true, onClick: start }]);
+  const full = store.getState().stats.digFull || 0;
+  fr.show('Gem Dig', 'Dig for three hidden gems with twelve digs. An empty cell shows how many gems touch it.' + (full ? ` All three found ${full === 1 ? 'once' : `${full} times`} so far.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

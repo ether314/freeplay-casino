@@ -129,7 +129,8 @@ export function mount(root, ctx) {
   }
 
   status.textContent = 'Five swings. Tap to stop the marker in the middle for the most points.';
-  fr.show('High Striker', 'The marker rises and falls up the gauge. Tap to stop it as near the middle as you can. Five swings.', [{ label: 'Start', primary: true, onClick: start }]);
+  const toBeat = store.getState().arcade.best[ID];
+  fr.show('High Striker', 'The marker rises and falls up the gauge. Tap to stop it as near the middle as you can. Five swings.' + (toBeat ? ` Your best: ${toBeat} points.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {
