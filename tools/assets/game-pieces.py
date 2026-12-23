@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "dolly": (96, 144), "bead-a": (60, 60), "bead-b": (60, 60), "cup": (480, 320), "wand": (408, 36), "bingo-ball": (276, 276), "bingo-chip": (144, 144), "bingo-free": (144, 144), "mbx-empty": (114, 194), "mbx-0": (114, 194), "mbx-1": (114, 194), "mbx-2": (114, 194), "mbx-3": (114, 194), "mbx-4": (114, 194), "mbx-5": (114, 194), "pk-pin": (48, 48), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "dolly": (96, 144), "bead-a": (60, 60), "bead-b": (60, 60), "cup": (480, 320), "wand": (408, 36), "bingo-ball": (276, 276), "bingo-chip": (144, 144), "bingo-free": (144, 144), "mbx-empty": (114, 194), "mbx-0": (114, 194), "mbx-1": (114, 194), "mbx-2": (114, 194), "mbx-3": (114, 194), "mbx-4": (114, 194), "mbx-5": (114, 194), "pk-pin": (48, 48), "gem-diamond": (144, 144), "gem-gold": (144, 144), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1906,6 +1906,22 @@ def p_pk_pin():
     o.rotation_euler = (math.radians(90), 0, 0)
     G.sphere(0.68, G.mat("#ffd978", 0.14, metal=1.0, emit=0.28), (0, -0.14, 0), scale=(1, 0.8, 1))
     G.sphere(0.17, G.mat("#ffffff", 0.3, emit=2.4), (-0.22, -0.66, 0.26), scale=(1.3, 0.4, 0.9))  # the glint, so a pin this small still shines
+
+
+# ---------------- the mini-games' gem (the cut itself is game-covers.py's brilliant(), which the lobby pictures use too)
+def brilliant(name, shades):
+    front(name, 2.16, -0.3, True)
+    bpy.context.scene.view_settings.exposure = 0.3
+    _cards()
+    G.brilliant(shades, rot=(12, 0, 8))
+
+
+def p_gem_diamond():
+    brilliant("gem-diamond", G.DIAMOND_SHADES)
+
+
+def p_gem_gold():
+    brilliant("gem-gold", G.GOLD_SHADES)
 
 
 def main():
