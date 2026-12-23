@@ -1,3 +1,8 @@
+## Features lane: days in words, bests with dates (2026-12-23)
+
+- Chip history now says Today and Yesterday.
+- "Your numbers" shows when each older mini-game best was set.
+
 ## Features lane: see your best fall (2026-12-23)
 
 - In six mini-games the score box turns gold and says "New best" the moment a round passes your best.
