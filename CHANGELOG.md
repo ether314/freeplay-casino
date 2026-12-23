@@ -1,3 +1,7 @@
+## Art lane: the same casino die everywhere (2026-12-23)
+
+- The dice boxes and the face buttons of Face Pick and the Two to Five Faces games show the top of the ivory casino die: black dimpled pips and rounded edges, in place of the old bead dice and text symbols.
+
 ## Art lane: a real rope in Tightrope (2026-12-23)
 
 - Tightrope's walker is a gold ball on a hemp rope.
