@@ -1,3 +1,9 @@
+## Features lane: the Arcade is a wall of game cards with stars (2026-12-23)
+
+- Each mini-game has a card with its picture, your best and one to three stars, with the next star's score. Today's pick and games you have not tried are marked.
+- Today's pick and "Try next" come first; the numbers and the sortable table moved below. On phones and tablets each table row is a small labeled card, so nothing scrolls sideways.
+- Links in sentences are underlined, and a game played once says "played once".
+
 ## Features lane: "Your numbers" shows today first and folds the long lists (2026-12-23)
 
 - A Today card holds the daily chest, bonus, table challenge and arcade pick, says how many are done, and links to the pick. Buttons jump to Trophies, Games, History and Settings.

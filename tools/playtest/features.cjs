@@ -448,7 +448,7 @@ const scenarios = {
     await page.locator('a[href="#/arcade"]').first().evaluate((el) => el.click());
     await page.waitForTimeout(300);
     t.check('the Arcade page renders at #/arcade', (await page.locator('.arcade-page').count()) === 1 && (await page.url()).endsWith('#/arcade'));
-    t.check('suggests the least-played game', /Try next: Gem Pairs \(played 0 times\)/.test((await page.locator('.arcade-next').textContent()) || ''), await page.locator('.arcade-next').textContent());
+    t.check('suggests the least-played game', /Try next: Gem Pairs \(not played yet\)/.test((await page.locator('.arcade-next').textContent()) || ''), await page.locator('.arcade-next').textContent());
     const rows = await page.locator('.pg-arcade tbody tr').evaluateAll((trs) => trs.map((tr) => ({ id: tr.dataset.id, best: tr.children[1].textContent.trim(), plays: tr.children[2].textContent.trim() })));
     const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
     t.check('whack shows its best and plays', byId.whack && byId.whack.best === '42 points' && byId.whack.plays === '5', JSON.stringify(byId.whack));
@@ -827,15 +827,15 @@ const scenarios = {
     const W = await weekly();
     const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: ['whack'], plays: { whack: 3 }, claimed: [] } } });
     await open(page, t.base, '#/arcade');
-    t.check('three plays this week show "3 this week"', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '3 this week', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
-    t.check('a game not played this week shows nothing', (await page.locator('tr[data-id="catch"] .arcade-week').count()) === 0);
+    t.check('three plays this week read "3" in the This week column', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '3', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
+    t.check('a game not played this week shows a dash', (await page.locator('tr[data-id="catch"] .arcade-week').textContent()).trim() === '—');
     await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 1, 10); });
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(300);
-    t.check('another play makes it 4', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '4 this week', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
+    t.check('another play makes it 4', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '4', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
     const fresh = await t.page({});
     await open(fresh, t.base, '#/arcade');
-    t.check('a new week shows no weekly counts', (await fresh.locator('.arcade-week').count()) === 0);
+    t.check('a new week shows no weekly counts', (await fresh.locator('.arcade-week').allTextContents()).every((x) => x.trim() === '—'));
   },
 
   async playpick(t) {
@@ -2616,6 +2616,34 @@ const scenarios = {
     await page.locator('button', { hasText: 'Import progress' }).focus();
     await page.keyboard.press('Enter');
     t.check('Import progress opens the file picker from the keyboard', await chooser);
+  },
+
+  async arcadecards(t) {
+    // The Arcade page: one h1, a card per game with its cover and stars, links that look like links, and no sideways scroll.
+    const page = await t.page({ width: 390, seed: { arcade: { plays: 3, best: { whack: 34, lockpick: 90 }, counts: { whack: 2, lockpick: 1 } } } });
+    await open(page, t.base, '#/arcade');
+    t.check('the page has one h1', (await page.locator('#view h1, .view h1').count()) === 1);
+    await page.waitForFunction(() => [...document.querySelectorAll('.arcade-card img')].every((i) => i.complete), null, { timeout: 15000 });
+    const loaded = await page.locator('.arcade-card img').evaluateAll((imgs) => imgs.filter((i) => i.naturalWidth > 0).length);
+    t.check('nine cards, each with its cover', (await page.locator('a.arcade-card').count()) === 9 && loaded === 9, `${loaded} covers`);
+    const first = await page.locator('a.arcade-card').first().evaluate((el) => el.getBoundingClientRect().bottom);
+    t.check('the first row of cards is on the first screen', first <= 844, String(first));
+    const stars = (id) => page.locator(`a.arcade-card[data-id="${id}"] .arcade-stars i.on`).count();
+    t.check('a best of 34 in Whack-a-Gem shows two stars, a Lockpick 90 three, an unplayed game none', (await stars('whack')) === 2 && (await stars('lockpick')) === 3 && (await stars('catch')) === 0, `${await stars('whack')}, ${await stars('lockpick')}, ${await stars('catch')}`);
+    const overlap = await page.locator('.pg-arcade tbody tr').evaluateAll((trs) => trs.filter((tr) => {
+      const text = tr.querySelector('td:first-child div').getBoundingClientRect();
+      return text.bottom > tr.children[1].getBoundingClientRect().top + 1;
+    }).length);
+    t.check('on a phone no description runs into its numbers', overlap === 0, `${overlap} rows`);
+    t.check('"Try next" says a once-played game was played once', !/played 1 times/.test(await page.locator('.arcade-page').textContent()));
+    const plain = await page.locator('.arcade-page :is(.arcade-next, .arcade-continue, .arcade-achs, .arcade-level) a').evaluateAll((as) => as.filter((a) => getComputedStyle(a).textDecorationLine !== 'underline').length);
+    t.check('the links in the page\'s sentences are underlined', plain === 0, String(plain));
+    for (const width of [320, 390, 600, 768, 900, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.waitForTimeout(150);
+      const wide = await page.evaluate(() => { const w = document.querySelector('.pg-arcade'); return { wrap: w.scrollWidth - w.clientWidth, page: document.documentElement.scrollWidth - innerWidth }; });
+      t.check(`at ${width}px neither the table nor the page scrolls sideways`, wide.wrap <= 0 && wide.page <= 0, JSON.stringify(wide));
+    }
   },
 
   async challenge(t) {

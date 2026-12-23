@@ -1598,3 +1598,201 @@ body .view .pg-page .btn.btn-danger:hover {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ---- Arcade page: today's strip, a card for each game, then the numbers ---- */
+.arcade-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 14px;
+}
+.arcade-now p {
+  margin: 6px 0;
+}
+.arcade-now .arcade-pick {
+  flex: 1 1 220px;
+}
+.arcade-now :is(.arcade-next, .arcade-continue) {
+  flex: 1 1 100%;
+}
+/* Links inside a sentence look like links. */
+.arcade-page :is(.arcade-next, .arcade-continue, .arcade-achs, .arcade-level) a {
+  color: var(--accent-ink, #5226d9);
+  text-decoration: underline;
+  font-weight: 700;
+}
+.arcade-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 700px) {
+  .arcade-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+.arcade-cards li {
+  display: grid;
+}
+.arcade-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 8px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1.5px solid var(--card-line, rgba(90, 60, 170, 0.16));
+  background: #fff;
+  box-shadow: var(--card-shadow, 0 2px 8px rgba(60, 30, 120, 0.12));
+  color: var(--ink, #2a1650);
+  text-decoration: none;
+}
+.arcade-card:hover {
+  border-color: #e0a000;
+}
+.arcade-card > :not(img, .arcade-ribbons) {
+  margin: 2px 10px 0;
+}
+.arcade-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 510 / 312;
+  object-fit: cover;
+}
+.arcade-ribbons {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.arcade-ribbon {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: #ffe37a;
+  color: #5a3b00;
+}
+.arcade-ribbon.new {
+  background: #fff;
+  color: #5226d9;
+}
+.arcade-card-name {
+  font-family: var(--fun);
+  font-weight: 400;
+  font-size: 1.05rem;
+}
+.arcade-stars i {
+  font-style: normal;
+  font-size: 1.15rem;
+  color: #d9d3e8;
+}
+.arcade-stars i.on {
+  color: #e8a400;
+}
+.arcade-card-best {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.arcade-card-next {
+  color: var(--ink2, #5d4f80);
+  font-size: 0.75rem;
+}
+.arcade-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  column-gap: 14px;
+}
+@media (min-width: 700px) {
+  .arcade-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.arcade-stats p {
+  margin: 4px 0;
+}
+.arcade-stats p:empty {
+  display: none;
+}
+.arcade-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.arcade-tools .btn {
+  min-height: 44px;
+  margin: 0;
+}
+
+/* Narrower than a full table: each game is a small card of labeled cells, and the headings become a row of sort buttons. */
+@media (max-width: 900px) {
+  .view .pg-arcade :is(table, thead, tbody) {
+    display: block;
+    width: 100%;
+  }
+  .view .pg-arcade thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    padding: 6px 10px;
+  }
+  .view .pg-arcade thead th {
+    display: block;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  .view .pg-arcade thead th:not([data-sort]) {
+    display: none;
+  }
+  .view .pg-arcade thead .arcade-sort {
+    display: inline-block;
+    width: auto !important;
+    min-height: 44px;
+    padding: 0 4px;
+    margin: 0;
+  }
+  .view .pg-arcade tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 8px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--card-line, rgba(90, 60, 170, 0.16));
+  }
+  .view .pg-arcade tbody tr[hidden] {
+    display: none;
+  }
+  body .view .pg-arcade tbody tr td {
+    display: block;
+    height: auto;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    background: none;
+  }
+  body .view .pg-arcade tbody tr td:is(:first-child, .pg-recent) {
+    grid-column: 1 / -1;
+  }
+  .view .pg-arcade tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink2, #5d4f80);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .view .pg-arcade tbody tr.arcade-suggested {
+    background: #fff6d6;
+  }
+}
