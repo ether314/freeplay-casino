@@ -4451,6 +4451,7 @@ const scenarios = {
             if (ob.left < sb.left - 0.5 || ob.right > sb.right + 0.5) bad.push(`overlay ${Math.round(ob.left)}-${Math.round(ob.right)} outside the stage ${Math.round(sb.left)}-${Math.round(sb.right)}`);
             for (const el of ov.querySelectorAll('h3, p, button')) {
               const r = el.getBoundingClientRect();
+              if (!el.getClientRects().length) continue; // the next goal is left off the narrowest cards
               if (r.right > ob.right + 0.5 || r.left < ob.left - 0.5) bad.push(`${el.tagName.toLowerCase()} "${(el.textContent || '').slice(0, 18)}" outside the overlay`);
             }
             if (document.documentElement.scrollWidth > window.innerWidth) bad.push('sideways scroll');
