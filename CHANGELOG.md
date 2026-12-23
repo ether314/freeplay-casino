@@ -1,3 +1,8 @@
+## Features lane: Gem Dig by ear (2026-12-23)
+
+- With a screen reader, Gem Dig says when you find a gem and where the missed ones were.
+- The lobby's XP bar reads as the XP to your next level.
+
 ## Features lane: playable by ear (2026-12-23)
 
 - With a screen reader, Gem Pairs names each card you turn and says whether it matched.
