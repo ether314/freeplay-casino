@@ -1,3 +1,7 @@
+## Art lane: Respin Wheel is a real wheel (2026-12-23)
+
+- A rendered lacquered face with brass spokes and pegs, inside the Money Wheel's brass rim, in place of a flat pie. The wedge it lands on still lights.
+
 ## Art lane: glass pitchers at Water Jugs (2026-12-23)
 
 - The 3-unit and 5-unit jugs are rendered glass pitchers, with spout and handle, and the water rises inside them.
