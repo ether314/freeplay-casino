@@ -2,6 +2,11 @@
 
 - Craps has a modeled puck beside the dice: OFF on the come-out, turned to ON while a point is running.
 
+## Features lane: more from each round (2026-12-23)
+
+- After a wrong gem in Gem Echo, "Show again" plays the sequence once more.
+- Gem Catch says how many crowns you caught, and Stack Tower your longest run of perfect drops.
+
 ## Art lane: Sic Bo's dice dome (2026-12-23)
 
 - Sic Bo's three dice sit in a modeled brass tray under a glass cover, and it jolts when they roll.

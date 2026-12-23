@@ -77,9 +77,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Catch's result names the crowns caught that round.** Check: a round with a crown says so.
-- [ ] **Stack Tower's result names the longest run of perfect drops.** Check: two perfects in a row read "2 in a row".
-- [ ] **Gem Echo: "Show me again" on the result card** replays the sequence that was missed. Check: the pads light in order.
+- [ ] **Lockpick's result says how many guesses were left.** Check: a first-guess crack says so.
+- [ ] **Quick Draw says how this round's average compares with the last one.** Check: a seeded recent score is compared.
+- [ ] **Whack-a-Gem's result counts the golden gems caught.** Check: a caught golden gem is named.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -94,10 +94,12 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
   are on screen at 320 px.
 - Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
   `audio.js` (needs a hook from the feel lane).
-- Lockpick's result says how many guesses were left, as Gem Dig does for digs. Check: a first-guess crack says so.
-- Quick Draw names how this round's average compares with the last round's. Check: a seeded recent score is compared.
-- Whack-a-Gem's result says how many golden gems were caught. Check: a caught golden gem is counted.
 - The Arcade card of a game shows the day its best was set. Check: seeded `bestOn` reads on the card.
+
+- A game's result names the stars still to go across all nine games. Check: seeded bests total correctly.
+- Gem Dig's card says how many gems have been dug up over all rounds, at each hundred. Check: a seeded count of 99 says
+  it on the next gem.
+- High Striker's card names the hardest swing ever beside this one. Check: a seeded best reads on the card.
 
 ## Decisions
 
@@ -254,6 +256,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Round recaps (2026-12-23).** Gem Catch counts the crowns, Stack Tower names the longest perfect run, and a broken
+  Gem Echo round can play its sequence again ("Show again": `frame.peek()` puts the card aside and brings it back). The
+  three-button card keeps every button on a 320 px phone. Checks: `features.cjs` catchcrowns, stackbestrun, echoagain.
 
 - **Found pairs, where the week stands, the nearest goal (2026-12-23).** Gem Pairs lines the found symbols up under the
   grid; the lobby strip says "Week 1 of 3" when nothing there waits to be claimed; "Next:" names a goal past half way
