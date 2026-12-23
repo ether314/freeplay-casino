@@ -485,7 +485,7 @@ body:has(.game.gumdropfalls) .modal.pm-modal .btn:hover:not(:disabled) { filter:
 @media (max-width: 480px) {
   body:has(.game.gumdropfalls) .modal.pm-modal { padding: 16px 14px 20px; }
   body:has(.game.gumdropfalls) .modal.pm-modal > h2 { font-size: 27px; -webkit-text-stroke-width: 6px; margin-bottom: 6px; }
-  body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { gap: 10px; }
+  body:has(.game.gumdropfalls) .modal.pm-modal .pm-setup { gap: 8px; }
   body:has(.game.gumdropfalls) .modal.pm-modal .pm-opt { min-width: 52px; padding: 6px 8px; font-size: 16px; }
   body:has(.game.gumdropfalls) .modal.pm-modal .pm-opts { gap: 6px; }
   body:has(.game.gumdropfalls) .modal.pm-modal .modal-actions { margin-top: 14px; }
