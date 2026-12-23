@@ -41,6 +41,7 @@ export function mount(root, ctx) {
   let mover = null;
   let score = 0;
   let perfects = 0; // perfect drops this game, shown in the Time stat
+  let inRow = 0; // perfect drops one after another: named on the board from the second, worth nothing extra
   let running = false;
   let raf = 0;
   let last = 0;
@@ -64,6 +65,13 @@ export function mount(root, ctx) {
     // Alternate the starting side so the slab always crosses the whole stage.
     mover = { el, width: top.width, x: score % 2 ? STAGE_W - top.width : 0, dir: score % 2 ? -1 : 1 };
     place(el, mover.x, mover.width, blocks.length);
+  }
+
+  function sayRun(text) {
+    fr.board.querySelectorAll('.st-run').forEach((el) => el.remove());
+    const el = h('p', { class: 'st-run', role: 'status', text });
+    fr.board.append(el);
+    fr.later(() => el.remove(), 1100);
   }
 
   function chip(left, width, bottom) {
@@ -126,8 +134,13 @@ export function mount(root, ctx) {
       cue.hit();
       perfects += 1;
       fr.time.textContent = `${perfects} perfect`;
+      inRow += 1;
+      if (inRow > 1) sayRun(`${inRow} in a row`);
     }
-    else cue.tap();
+    else {
+      inRow = 0;
+      cue.tap();
+    }
     score = blocks.length - 1;
     fr.score.textContent = String(score);
     camera();
@@ -171,6 +184,8 @@ export function mount(root, ctx) {
     blocks.push({ el: base, left: (STAGE_W - BASE_W) / 2, width: BASE_W });
     score = 0;
     perfects = 0;
+    inRow = 0;
+    fr.board.querySelectorAll('.st-run').forEach((el) => el.remove());
     fr.time.textContent = '0 perfect';
     fr.score.textContent = '0';
     fr.hide();

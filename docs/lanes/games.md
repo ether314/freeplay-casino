@@ -3,10 +3,20 @@
 > New here? Read `docs/lanes/games-howto.md` first: the loop for adding a game, how to make a return exact, and the pitfalls (written 2026-12-16).
 
 Owns: `js/games/`, `tools/simulate-*.mjs`, the README game table.
-Goal (set by the user): grow the library with new games of different types (table, slot, card, dice, instant-win), plus
-player-favored variants where they fit the existing pattern. For each new game: `js/games/<name>.js`, a simulator in
-`tools/simulate-<name>.mjs` that proves the return (exact enumeration preferred), a README row and a lobby entry.
-Done when each new game plays in the lobby and its simulator output matches the README claim.
+Goal (changed by the owner, 2026-12-23): **no new games**. Keep the games that exist correct and pleasant: bugs, money safety, return
+proofs, phone layout. The old goal (grow the library) is over.
+
+## Owner decision 2026-12-23: no new games (read this before anything below)
+
+Every "Next: new game ..." line, every queue of new games and every Vision list of game ideas in this file is history and is not to be
+started, including Boule and anything half built (drop it; do not register it). `ship.cjs` refuses a new lobby id.
+
+Queue (maintenance, in order):
+1. Return proofs: `node tools/simulate-all.mjs`; fix any FAIL or ERROR. Check: exits with 0 failures.
+2. Money safety: `node tools/playtest/leave-check.cjs`, then `--close`; fix any route that loses a stake. Check: both clean.
+3. Playtests: `bash tools/playtest/new-games.sh`; fix any failure. Check: every playtest passes.
+4. Phone layout: `node tools/ui/audit.cjs` and `node tools/ui/fold-check.cjs`; fix findings in this lane's games. Check: audit exit 0.
+When the queue is empty, start it again from item 1 and add items about existing games only.
 
 ## State on 2026-12-23 (read this first)
 
@@ -26,8 +36,17 @@ Done when each new game plays in the lobby and its simulator output matches the 
 - Done since: Gumdrop Falls' Auto spins card fits 390 by 844 (`811560477`). Regression pass: simulate-all 234 (232 pass, 1 no exact figure, 1 the Gumdrop
   Falls mismatch, now fixed), new-games.sh 106 of 106. The mismatch was a long sampled run compared with a short one: `--long` today gives base 96.03, 96.02,
   95.92 (as written) and Boost 102.02, 102.03, 101.97 (README updated); simulate-all now reports such rows as SAMPLED on the simulator's own tolerance.
-- Queue (next, in order): (1) bet bar below the fold at 533 by 768 on 36 routes (`cross-lane.md`); (2) next Vision game (candidates: Casino War, Fan-Tan,
-  Limbo).
+- Bet bar below the fold at 533 by 768: 49 routes to 16 (the large slot stages, left for the art lane). Check: `node tools/ui/fold-check.cjs --width 533 --height 768`
+  (run the whole list: it also checks the gap above each stage).
+- Shipped: Fan-Tan and Fan-Tan Boost (beads raked in fours; Fan, Tan, Kwok, Nim, Three, each exactly 96% or 102%; `tools/playtest/fantan.cjs`). Rejected from the
+  old candidates: Casino War (Dragon Tiger is already that duel) and Limbo (Crash with an automatic cash-out).
+- Shipped: Shut the Box and its Boost (exact solver in `shutbox-math.js`: 95.9968% and 101.9854% with best play; a switch marks the best move). Leaving finishes
+  the game by the largest-tile rule (93.2% and 99.1%); rejected: finishing with the best play (leaving would be a free solver). `tools/playtest/shutbox.cjs`
+  is its leave proof; `leave-check` reports it as OWN.
+- Dropped from the queue: Faro (deal until a chosen rank shows on one of two sides is Andar Bahar again).
+- Shipped: Yacht and its Boost (three rolls with holds; 96.0352% and 102.0024% with best play, 93.8% and 100.4% keeping the biggest group; a switch marks
+  the best holds). Leaving pays the dice as they lie (`tools/playtest/yacht.cjs` proves it; `leave-check` reports OWN).
+- The queue of new games that stood here (Trente et Quarante, Yacht, Boule) is cancelled: no new games (owner, 2026-12-23).
 
 ## State on 2026-12-09
 

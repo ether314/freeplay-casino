@@ -250,6 +250,9 @@ const scenarios = {
     await playQuickDraw(page);
     const text = await overlayText(page);
     t.check('five rounds give an average and points', /Average \d+ ms over 5 rounds: \d+ points/.test(text), text);
+    const bars = await page.locator('.qd-bars span').evaluateAll((els) => els.map((e) => ({ ms: Number(e.textContent), h: e.querySelector('i').getBoundingClientRect().height, quick: e.classList.contains('quick') })));
+    const least = Math.min(...bars.map((b) => b.ms));
+    t.check('the card draws the five times, the quickest marked', bars.length === 5 && bars.every((b) => b.quick === (b.ms === least)) && bars.every((a) => bars.every((b) => a.ms <= b.ms ? a.h <= b.h + 0.5 : true)), JSON.stringify(bars));
     const st = await state(page);
     t.check('best saved and counted once', typeof st.arcade.best.reaction === 'number' && st.arcade.counts.reaction === 1, JSON.stringify(st.arcade));
     await page.reload({ waitUntil: 'load' });
@@ -1750,6 +1753,147 @@ const scenarios = {
     t.check('a new best records today, a score of nothing does not', on.stack === today() && !('memory' in on), JSON.stringify(on));
   },
 
+  async goldgem(t) {
+    // The rare golden gem: with the dice pinned to its band it shows, and a tap scores 50.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0.62; });
+    await open(page, t.base, '#/whack');
+    await start(page);
+    const gold = page.locator('.wg-hole.up:has(.wg-item.gold)').first();
+    await gold.waitFor({ timeout: 5000 }).catch(() => {});
+    t.check('a golden gem shows', (await gold.count()) === 1);
+    await gold.dispatchEvent('pointerdown', { button: 0, isPrimary: true }).catch(() => {});
+    t.check('and is worth 50', (await page.locator('.mg-score').textContent()) === '50', await page.locator('.mg-score').textContent());
+  },
+
+  async thirdstar(t) {
+    // The round that earns a third star says so; the next perfect round does not say it again.
+    const page = await t.page({ seed: { arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } } } });
+    await open(page, t.base, '#/memory');
+    await start(page);
+    await page.waitForTimeout(200);
+    await solvePairs(page, false);
+    const first = ((await page.locator('.mg-stars').textContent()) || '').trim();
+    t.check('the card that earns it says so', /Third star! All 3 stars\./.test(first), first);
+    await page.locator('.mg-overlay button', { hasText: 'Play again' }).click();
+    await page.waitForTimeout(600);
+    await solvePairs(page, false);
+    const again = ((await page.locator('.mg-stars').textContent()) || '').trim();
+    t.check('the next one only counts them', /All 3 stars\./.test(again) && !/Third star/.test(again), again);
+  },
+
+  async progstars(t) {
+    // The Progress page's mini-game table shows each best's stars, and leaves its words as they were.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40, memory: 120 }, plays: 2, counts: { whack: 1, memory: 1 } } } });
+    await open(page, t.base, '#/progress');
+    const stars = await page.locator('.pg-bests .pg-stars').evaluateAll((els) => els.map((e) => [e.closest('tr').querySelector('a').getAttribute('href'), e.getAttribute('aria-label'), getComputedStyle(e, '::before').content]));
+    t.check('each played game has its stars', JSON.stringify(stars) === JSON.stringify([['#/whack', '2 of 3 stars', '"★★"'], ['#/memory', '3 of 3 stars', '"★★★"']]), JSON.stringify(stars));
+  },
+
+  async stackrun(t) {
+    // Two perfect drops one after another are named; the drop is pressed on the frame the slab lines up.
+    const page = await t.page();
+    await open(page, t.base, '#/stack');
+    await start(page);
+    const said = await page.evaluate(() => new Promise((done) => {
+      const lines = [];
+      new MutationObserver(() => { const e = document.querySelector('.st-run'); if (e && lines.at(-1) !== e.textContent) lines.push(e.textContent); }).observe(document.querySelector('.mg-board'), { childList: true, subtree: true });
+      const began = performance.now();
+      let wait = 0;
+      const step = () => {
+        const moving = document.querySelector('.st-moving');
+        const under = moving?.previousElementSibling;
+        if (wait > 0) wait -= 1;
+        else if (moving && under && Math.abs(parseFloat(moving.style.left) - parseFloat(under.style.left)) < 2.4) {
+          window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true }));
+          wait = 8;
+        }
+        if (lines.length >= 2 || performance.now() - began > 30000) done(lines);
+        else requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }));
+    t.check('the second and third perfect drops are counted in a row', JSON.stringify(said.slice(0, 2)) === JSON.stringify(['2 in a row', '3 in a row']), JSON.stringify(said));
+  },
+
+  async catchtrail(t) {
+    // A falling gem carries a trail that is longer the faster it falls.
+    const trail = async (r) => {
+      const page = await t.page();
+      await page.addInitScript((v) => { Math.random = () => v; }, r);
+      await open(page, t.base, '#/catch');
+      await start(page);
+      return page.locator('.gc-item').first().evaluate((e) => parseFloat(e.style.getPropertyValue('--trail')));
+    };
+    const [slow, fast] = [await trail(0.3), await trail(0.99)];
+    t.check('a faster gem has a longer trail', fast > slow, JSON.stringify({ slow, fast }));
+  },
+
+  async firstguess(t) {
+    // A code cracked with the first guess is named as such. With the dice at zero the code is 0 0 0.
+    const page = await t.page();
+    await page.addInitScript(() => { Math.random = () => 0; });
+    await open(page, t.base, '#/lockpick');
+    await start(page);
+    for (const d of await page.locator('.lp-digit').all()) await d.selectOption('0');
+    await page.locator('.lp-try').click();
+    await finished(page, 6000);
+    const heading = (await page.locator('.mg-overlay h3').textContent()) || '';
+    t.check('the card calls it a first-guess crack', heading === 'First-guess crack!', heading);
+    const text = await overlayText(page);
+    t.check('and says one guess, 100 points', /after 1 guess: 100 points/.test(text), text);
+  },
+
+  async pairsrecord(t) {
+    // Gem Pairs' start card names the best run in attempts; with no best it says nothing of one.
+    const page = await t.page({ seed: { arcade: { best: { memory: 112 }, plays: 1, counts: { memory: 1 } } } });
+    await open(page, t.base, '#/memory');
+    const text = await overlayText(page);
+    t.check('a best of 112 reads as 10 attempts', / Your best: 10 attempts\.$/.test(text), text);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/memory');
+    t.check('a new player is told of no best', !/Your best/.test(await overlayText(fresh)));
+  },
+
+  async nearstar(t) {
+    // One press puts the games closest to their next star first; another puts the cards back.
+    const page = await t.page({ seed: { arcade: { best: { whack: 95, stack: 6, memory: 120, dig: 30 }, plays: 4, counts: { whack: 1, stack: 1, memory: 1, dig: 1 } } } });
+    await open(page, t.base, '#/arcade');
+    const order = () => page.locator('.arcade-card').evaluateAll((els) => els.map((e) => e.dataset.id));
+    const before = await order();
+    await page.locator('.arcade-near').click();
+    const after = await order();
+    t.check('nearest first, a finished game last', JSON.stringify(after.slice(0, 3)) === JSON.stringify(['whack', 'stack', 'dig']) && after.at(-1) === 'memory', JSON.stringify(after));
+    await page.locator('.arcade-near').click();
+    t.check('a second press restores the order', JSON.stringify(await order()) === JSON.stringify(before), JSON.stringify(await order()));
+  },
+
+  async lockednear(t) {
+    // With "Locked only" ticked, the goal nearest to done is listed first.
+    const page = await t.page({ seed: { stats: { rounds: 90 } } });
+    await open(page, t.base, '#/progress');
+    await page.locator('.pg-locked-box').check();
+    const first = () => page.locator('.pg-achs .pg-ach:visible strong').first().textContent();
+    const shares = await page.locator('.pg-achs .pg-ach:visible').evaluateAll((els) => els.map((e) => { const i = e.querySelector('[role="progressbar"]'); return i ? Number(i.getAttribute('aria-valuenow')) / Number(i.getAttribute('aria-valuemax')) : 0; }));
+    t.check('locked goals run from nearest to furthest', shares.length > 5 && shares.every((v, i) => !i || v <= shares[i - 1] + 1e-9) && shares[0] >= 0.89, JSON.stringify({ first: await first(), shares: shares.slice(0, 6) }));
+    await page.locator('.pg-locked-box').uncheck();
+    t.check('unticked, the list is in its own order again', (await first()) === 'First round', await first());
+  },
+
+  async lastweek(t) {
+    // A week that ended with play is looked back on; a new player sees no such line.
+    const page = await t.page({ seed: { week: { start: '2020-01-06', rounds: 42, payouts: 3, wagered: 100, games: ['whack', 'dig'], xpClaimed: 80, claimed: [] } } });
+    await open(page, t.base, '#/progress');
+    const line = (await page.locator('.pg-last-week').textContent().catch(() => '')) || '';
+    t.check('the ended week is named with its counts', line.replace(/\u00a0/g, ' ') === 'Your last week here: 42 table rounds, 2 mini-games, 80 XP from challenges.', line);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(400);
+    t.check('it is still there after a reload', (await page.locator('.pg-last-week').count()) === 1);
+    const fresh = await t.page();
+    await open(fresh, t.base, '#/progress');
+    t.check('a new player sees no last week', (await fresh.locator('.pg-last-week').count()) === 0);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
@@ -2497,6 +2641,8 @@ const scenarios = {
         await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {}); // the round's own have gone
         const hits = await page.evaluate(async () => {
           const ui = await import('/js/ui.js');
+          // on a slow machine a late toast of the round itself would make a fourth: the question is about three
+          document.querySelectorAll('.toast').forEach((e) => e.remove());
           ui.toast('Level 3 \u00b7 Regular. 40 XP to level 4.');
           ui.toast('Achievement unlocked: First round (+10 XP)');
           ui.toast('Achievement unlocked: Winner (+10 XP)');
@@ -2509,7 +2655,7 @@ const scenarios = {
           return controls.filter((c) => {
             const r = c.getBoundingClientRect();
             return r.width && toasts.some((a) => a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top);
-          }).map((c) => (c.getAttribute('aria-label') || c.textContent || c.className).trim().slice(0, 20));
+          }).map((c) => `${(c.getAttribute('aria-label') || c.textContent || c.className).trim().slice(0, 20)} (${document.querySelectorAll('.toast').length} toasts, scrolled ${Math.round(scrollY)})`);
         });
         t.check(`${route} at ${width}x${height}: no toast covers a bet control, the main button or a header button`, hits.length === 0, hits.join(', '));
         await page.context().close();
@@ -2635,6 +2781,7 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const arcadeLine = (await page.locator('.arcade-pick').textContent()) || '';
     t.check('the Arcade page says the bonus is claimed too', arcadeLine.includes('Bonus claimed today.'), arcadeLine);
+    t.check('and how the pick\'s best stands', /Your best is 5: next star at \d+\./.test(arcadeLine), arcadeLine);
     await open(page, t.base, '#/progress');
     const progLine = (await page.locator('.pg-pick-line').textContent()) || '';
     t.check('the Progress page daily block says the bonus is claimed', progLine.includes('Today\'s pick:') && progLine.includes('Bonus claimed today.'), progLine);

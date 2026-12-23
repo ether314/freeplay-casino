@@ -98,3 +98,6 @@ body .art.art-ga-plinko { background: radial-gradient(circle at 50% 36%, #1f4257
   body .game.plinko .plk-bucket { margin: 0 0.5px; }
   body .game.plinko .plk-buckets.tight .plk-bucket { letter-spacing: -0.08em; }
 }
+
+/* A short, narrow window (533 by 768 and the like): the panel's two control groups sit side by side so the action button stays on screen. */
+@media (min-width: 481px) and (max-width: 900px) and (min-height: 431px) and (max-height: 800px) { body .game.plinko .plk-panel { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 8px; } body .game.plinko .plk-go, body .game.plinko .plk-msg { grid-column: 1 / -1; } }

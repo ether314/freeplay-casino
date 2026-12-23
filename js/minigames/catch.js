@@ -60,6 +60,7 @@ export function mount(root, ctx) {
     field.append(el);
     const x = Math.random() * (W - 28);
     const speed = Math.min(230, 90 + elapsed * 2.2) * (0.85 + Math.random() * 0.3);
+    el.style.setProperty('--trail', `${Math.round(Math.max(0, speed - 90) / 5)}px`); // the faster it falls, the longer its trail
     items.push({ el, x, y: -30, kind, speed });
     el.style.transform = `translate(${x}px, -30px)`;
     const gap = Math.max(380, 900 - elapsed * 9);

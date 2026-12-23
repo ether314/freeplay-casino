@@ -317,7 +317,7 @@ let lastLobbyY = 0;
 
 // The newest games, newest first. tools/lane/new-game.cjs register puts each new game at the front; add one here by hand otherwise. The order of the
 // games in js/main.js is not the order they were added (register inserts after a chosen game), so it cannot say which are newest.
-const NEWEST = ['andarbahar', 'videopoker', 'respinwheel', 'sealedbid', 'frogpond', 'dartaim', 'combolock', 'scratchsix', 'twinwheels', 'presswin', 'nextcard', 'hintshop', 'trackpick', 'bracketpick', 'bucketpick', 'dialwindow'];
+const NEWEST = ['yacht', 'shutbox', 'fantan', 'andarbahar', 'videopoker', 'respinwheel', 'sealedbid', 'frogpond', 'dartaim', 'combolock', 'scratchsix', 'twinwheels', 'presswin', 'nextcard', 'hintshop', 'trackpick'];
 
 export function mount(root, ctx) {
   const { store, games } = ctx;

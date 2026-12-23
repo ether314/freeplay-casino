@@ -5,6 +5,11 @@ listed below. Only edit your own lane's files, unless a change elsewhere is mini
 and you say so in the commit message, or the change is the one that unblocks one of
 your own items (see "Blocked items: resolve them yourself").
 
+## No new games (owner, 2026-12-23)
+
+No lane makes a new game or mini-game, and no variant of an existing one (see `CLAUDE.md` "No new games"). Where a rule below says to add
+backlog or Vision items, they are items about games and screens that already exist. `ship.cjs` refuses a new lobby id.
+
 ## Shared rules
 
 - Project: plain HTML, CSS and JavaScript, no build step, play money only.
@@ -74,7 +79,7 @@ take the next item, or the next Vision item (see "Never idle").
 A lane always has work, because its goal is never finished. Its notes hold two lists: the **queue** (concrete items, each with the check that will
 prove it) and the **Vision** list (ideas drawn from the lane goal that are not yet in the queue). When the queue has no unblocked item, do not wait,
 do not report and do not stop: take the first Vision item, move it to the queue with its check, and start it in the same turn. If the Vision list is
-empty, write at least five new ones from your lane goal first: look at the product as a player would, at a phone width and at a desktop width, and list
+empty, write at least five new ones from your lane goal first (never a new game): look at the product as a player would, at a phone width and at a desktop width, and list
 what would make it more stunning, beautiful, realistic or fun inside your lane's files. An item is concrete when it names the files it changes and
 the check that proves it, and when it ships something a player or the next agent can see. Person-only items go in `REVIEW.md` and never block anything
 else. The only stops are the off switch (`.claude/STOP`), the usage limit at 98%, and a background check you are waiting on.
@@ -164,7 +169,7 @@ when a turn ended, and the lane shipped nothing for hours. The rules below come 
   lines. In `CHANGELOG.md`, keep every lane's entries.
 - Ship after every commit. Small pushes merge cleanly; a branch that holds a day of work loses the
   race with `main` every time. Never hold commits locally while you wait for something.
-- A new game's lobby badge goes in the game's own entry in `GAMES` (`badge: 'NEW'` in `js/main.js`),
+- A lobby badge goes in the game's own entry in `GAMES` (`badge: '...'` in `js/main.js`),
   not in the `BADGE` map in `js/lobby.js`. That one long line conflicted on nearly every merge. In any
   shared list, add one entry per line at the end of your lane's own block.
 
@@ -302,11 +307,11 @@ of a few minutes.
 
 | Lane | Goal | Owns |
 |---|---|---|
-| games | New games of different types, each with a simulator that proves its return | `js/games/`, `tools/simulate-*.mjs`, the README game table |
-| features | Mini-games and platform features (achievements, level, daily bonus, chip history, settings) | `js/store.js`, `js/features/`, `js/minigames/`, `css/minigames.css` |
+| games | The existing games stay correct: bugs, money safety, return proofs, phone layout. **No new games** (owner, 2026-12-23) | `js/games/`, `tools/simulate-*.mjs`, the README game table |
+| features | The existing mini-games and platform features (achievements, level, daily bonus, chip history, settings). No new mini-games | `js/store.js`, `js/features/`, `js/minigames/`, `css/minigames.css` |
 | feel | Sound, music, animation, particles, win celebrations; mute and reduced-motion support | `js/audio.js`, `js/fx.js`, `css/motion.css`, `assets/audio/` |
 | ui | Stunning, realistic, pleasant UI; phone-width layout per REVIEW.md | `index.html`, `css/app.css`, `css/scene.css`, `css/play.css`, `js/ui.js`, `js/lobby.js` |
-| art | Blender models, GIMP-polished 2D art, backdrops, the girl illustrations | `tools/assets/`, `assets/3d/`, `assets/symbols/`, `assets/symbols-3d/`, `assets/girls/`, `assets/bg-*.svg`, `js/three-kit.js`, `js/hero3d.js`, `js/wheelart.js`, `js/backdrop.js`, `js/keeperart.js` |
+| art | Hyper-realistic Blender assets for the casino (owner, 2026-12-23: this lane's sole job), with their GIMP finishing | `tools/assets/`, `assets/3d/`, `assets/symbols/`, `assets/symbols-3d/`, `assets/girls/`, `assets/bg-*.svg`, `js/three-kit.js`, `js/hero3d.js`, `js/wheelart.js`, `js/backdrop.js`, `js/keeperart.js` |
 
 Shared tooling (`tools/playtest/`, `tools/lane/`, `tools/lane-keepalive.sh`) belongs to no lane. Any lane
 may improve it; keep the existing options working and say what changed in the commit message.

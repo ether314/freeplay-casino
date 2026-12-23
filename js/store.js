@@ -56,12 +56,18 @@ const fresh = () => ({
   chestCounted: null, // the day a progress reset took chestDay away: that day's chest is already in the counts
   pickCounted: null, // the same for pickDay
   week: freshWeek(), // this calendar week's counters for the weekly challenges, and the ids already claimed
+  lastWeek: null, // what the last week with any play came to (see rollover)
   games: {}, // lifetime tallies per game id: { rounds, wagered, won, biggest }. Lifetime stats, so reset progress keeps them.
   settings: { reducedEffects: false, quietToasts: false }, // mini-games: fewer flashes and shakes (the system reduce-motion setting is always honoured too)
 });
 
 function rollover(s) {
-  if (!s.week || s.week.start !== weekStart()) s.week = freshWeek();
+  if (!s.week || s.week.start !== weekStart()) {
+    // what the week just ended came to, for the Progress page to look back on; a week with no play leaves the one before
+    const w = s.week;
+    if (w?.start && (w.rounds > 0 || w.games?.length)) s.lastWeek = { start: w.start, rounds: w.rounds || 0, games: (w.games || []).length, xp: w.xpClaimed || 0 };
+    s.week = freshWeek();
+  }
   if (s.day !== today()) {
     s.day = today();
     s.roundsToday = 0;
@@ -127,6 +133,8 @@ function sanitize(raw, base) {
   out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
   const w = isObj(raw.week) ? raw.week : {};
   out.week = { start: day(w.start, null), chests: Math.floor(num(w.chests, 0, 0, 1e6)), xpClaimed: Math.floor(num(w.xpClaimed, 0, 0, 1e7)), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), games: Array.isArray(w.games) ? w.games.filter((x) => typeof x === 'string' && x.length < 40).slice(0, 20) : [], plays: isObj(w.plays) ? Object.fromEntries(Object.entries(w.plays).filter(([id, v]) => id.length < 40 && Number.isFinite(v) && v > 0).slice(0, 40).map(([id, v]) => [id, Math.floor(num(v, 0, 0, 1e7))])) : {}, claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
+  const l = raw.lastWeek;
+  out.lastWeek = isObj(l) && day(l.start, null) ? { start: day(l.start, null), rounds: Math.floor(num(l.rounds, 0, 0, 1e7)), games: Math.floor(num(l.games, 0, 0, 100)), xp: Math.floor(num(l.xp, 0, 0, 1e7)) } : null;
   out.games = {};
   if (isObj(raw.games)) {
     for (const [id, g] of Object.entries(raw.games)) {
@@ -518,6 +526,7 @@ export function resetProgress() {
   state.xp = 0;
   state.history = [];
   state.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: state.arcade.xp || 0, lastPlayed: {}, bestOn: {} }; // the lifetime XP total survives a reset
+  state.lastWeek = null;
   state.lastGame = null;
   // The pick and the chest open again after a reset, and pay their XP again, but their day is not counted twice.
   state.pickCounted = state.pickDay || state.pickCounted;

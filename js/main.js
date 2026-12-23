@@ -333,6 +333,12 @@ const GAMES = [
   { id: 'videopokerboost', name: 'Video Poker Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · hold and draw · 102% return', mod: lazy('./games/videopoker-boost.js'), art: gameArt.artVideoPoker },
   { id: 'andarbahar', name: 'Andar Bahar', cat: 'table', badge: 'NEW', blurb: 'Andar or Bahar · match the joker · 96% to 98% return', mod: lazy('./games/andarbahar.js'), art: gameArt.artAndarBahar },
   { id: 'andarbaharboost', name: 'Andar Bahar Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · richer pays · 102% return', mod: lazy('./games/andarbahar-boost.js'), art: gameArt.artAndarBahar },
+  { id: 'fantan', name: 'Fan-Tan', cat: 'table', badge: 'NEW', blurb: 'Count the beads off by fours · 96% return', mod: lazy('./games/fantan.js'), art: gameArt.artFanTan },
+  { id: 'fantanboost', name: 'Fan-Tan Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · richer pays · 102% return', mod: lazy('./games/fantan-boost.js'), art: gameArt.artFanTan },
+  { id: 'shutbox', name: 'Shut the Box', cat: 'table', badge: 'NEW', blurb: 'Close tiles that add to the roll · 96% with best play', mod: lazy('./games/shutbox.js'), art: gameArt.artShutBox },
+  { id: 'shutboxboost', name: 'Shut the Box Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · richer pays · 102% with best play', mod: lazy('./games/shutbox-boost.js'), art: gameArt.artShutBox },
+  { id: 'yacht', name: 'Yacht', cat: 'table', badge: 'NEW', blurb: 'Hold and re-roll five dice · 96% with best play', mod: lazy('./games/yacht.js'), art: gameArt.artYacht },
+  { id: 'yachtboost', name: 'Yacht Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · richer pays · 102% with best play', mod: lazy('./games/yacht-boost.js'), art: gameArt.artYacht },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -907,6 +913,12 @@ TRACK_FOR.videopoker = 'lounge';
 TRACK_FOR.videopokerboost = 'lounge';
 TRACK_FOR.andarbahar = 'lounge';
 TRACK_FOR.andarbaharboost = 'lounge';
+TRACK_FOR.fantan = 'lounge';
+TRACK_FOR.fantanboost = 'lounge';
+TRACK_FOR.shutbox = 'lounge';
+TRACK_FOR.shutboxboost = 'lounge';
+TRACK_FOR.yacht = 'lounge';
+TRACK_FOR.yachtboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';

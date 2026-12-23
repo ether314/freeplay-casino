@@ -1,5 +1,7 @@
 # Games lane: how to add a game (written 2026-12-16 from items 160 to 208)
 
+> **Do not add a game (owner, 2026-12-23: no new games).** The loop below is history. "Making a return exact" and "Pitfalls" still apply when fixing an existing game.
+
 Read this first when you take a new game. It is the short version of what the lane notes say in many places.
 
 ## The loop, in order

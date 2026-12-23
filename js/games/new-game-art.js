@@ -1846,3 +1846,47 @@ export const artAndarBahar = () => {
   out.push(el('text', { x: 100, y: 146, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: GOLD }, 'JOKER'));
   return frame('andarbahar', ...out);
 };
+
+export const artFanTan = () => {
+  // a heap of beads on red felt, a brass bowl lifted above it
+  const out = [];
+  out.push(el('ellipse', { cx: 100, cy: 108, rx: 78, ry: 36, fill: '#8c1f2c', stroke: GOLD, 'stroke-width': 3 }));
+  for (let i = 0; i < 24; i++) {
+    const r = Math.sqrt((i + 0.6) / 24);
+    out.push(el('circle', { cx: (100 + 58 * r * Math.cos(i * 2.39996)).toFixed(1), cy: (108 + 24 * r * Math.sin(i * 2.39996)).toFixed(1), r: 6, fill: '#f6efdd', stroke: '#9c8a60', 'stroke-width': 1.5 }));
+  }
+  out.push(el('path', { d: 'M52 62 C52 22 148 22 148 62 C148 74 52 74 52 62 Z', fill: '#c8942c', stroke: '#ffe9a8', 'stroke-width': 3 }));
+  out.push(el('circle', { cx: 100, cy: 31, r: 9, fill: '#ffd447', stroke: '#8a5f16', 'stroke-width': 2 }));
+  out.push(el('text', { x: 100, y: 62, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: '#3b2606' }, '1 2 3 4'));
+  return frame('fantan', ...out);
+};
+
+export const artShutBox = () => {
+  // a wooden box with its nine tiles, three of them flipped down, and two dice on the felt
+  const out = [];
+  out.push(el('rect', { x: 10, y: 34, width: 180, height: 112, rx: 14, fill: '#0f5a3c', stroke: '#8a5a2b', 'stroke-width': 8 }));
+  for (let t = 1; t <= 9; t++) {
+    const x = 20 + (t - 1) * 18, down = t === 3 || t === 6 || t === 7;
+    out.push(el('rect', { x, y: down ? 72 : 48, width: 15, height: down ? 14 : 38, rx: 3, fill: down ? '#7a5222' : '#ffe0a3', stroke: '#5a3c18', 'stroke-width': 1.5 }));
+    if (!down) out.push(el('text', { x: x + 7.5, y: 73, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#4a2a08' }, String(t)));
+  }
+  for (const [x, pips] of [[64, [[8, 8], [16, 16], [24, 24]]], [106, [[8, 8], [24, 8], [16, 16], [8, 24], [24, 24]]]]) {
+    out.push(el('rect', { x, y: 100, width: 32, height: 32, rx: 7, fill: '#fffdf6' }));
+    for (const [px, py] of pips) out.push(el('circle', { cx: x + px, cy: 100 + py, r: 3, fill: '#241a12' }));
+  }
+  return frame('shutbox', ...out);
+};
+
+export const artYacht = () => {
+  // five dice alike on a sea-blue table, under a little sail
+  const out = [];
+  out.push(el('path', { d: 'M100 14 L100 66 L62 66 Z', fill: '#fffdf6', stroke: GOLD, 'stroke-width': 2 }));
+  out.push(el('path', { d: 'M104 24 L104 66 L134 66 Z', fill: '#ffd447' }));
+  out.push(el('path', { d: 'M56 70 L144 70 L128 86 L72 86 Z', fill: '#8a5a2b', stroke: GOLD, 'stroke-width': 2 }));
+  for (let i = 0; i < 5; i++) {
+    const x = 12 + i * 36, y = i % 2 ? 108 : 98;
+    out.push(el('rect', { x, y, width: 32, height: 32, rx: 7, fill: '#fffdf6' }));
+    for (const [px, py] of [[8, 8], [24, 8], [16, 16], [8, 24], [24, 24]]) out.push(el('circle', { cx: x + px, cy: y + py, r: 3, fill: '#241a12' }));
+  }
+  return frame('yacht', ...out);
+};

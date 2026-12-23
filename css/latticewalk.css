@@ -26,3 +26,6 @@
   .latticewalk .bj-panel { gap: 4px; }
 }
 @media (max-width: 359px) { .lwk-cell { font-size: 16px; } }
+
+/* A short, narrow window (533 by 768 and the like): a smaller grid so the action button stays on screen. */
+@media (min-width: 481px) and (max-width: 900px) and (min-height: 431px) and (max-height: 800px) { body .game:is(.latticewalk, .latticewalkboost) .lwk-grid { max-width: 232px; } }

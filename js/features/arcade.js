@@ -176,6 +176,18 @@ export function mount(root) {
   });
   const tbody = h('tbody', {}, rows);
   const cards = h('ul', { class: 'arcade-cards' }, ARCADE_GAMES.map((g) => card(g, st, false)));
+  // The cards in their own order, or the games closest to their next star first: the share of the way there the best has
+  // come. A game never played has come none of it, and one with all three stars goes last.
+  const listed = [...cards.children];
+  const near = (g) => {
+    const next = nextStarAt(g.id, st.arcade.best[g.id]);
+    return next === null ? -1 : (st.arcade.best[g.id] ?? 0) / next;
+  };
+  const nearBtn = h('button', { class: 'btn btn-ghost arcade-near', 'aria-pressed': 'false', text: 'Closest to a star first', onclick: () => {
+    const on = nearBtn.getAttribute('aria-pressed') !== 'true';
+    nearBtn.setAttribute('aria-pressed', String(on));
+    cards.append(...(on ? ARCADE_GAMES.map((g, i) => ({ li: listed[i], at: near(g) })).sort((a, b) => b.at - a.at).map((x) => x.li) : listed));
+  } });
   // The pick's ribbon sits on its card, beside "New" when the game has not been played.
   function paintRibbon(id) {
     const a = cards.querySelector(`a[data-id="${id}"]`);
@@ -198,7 +210,10 @@ export function mount(root) {
     const link = byId[id].querySelector('td a');
     if (pickTag.previousSibling !== link) link.after(pickTag);
     paintRibbon(id);
-    pickText.textContent = `Today's pick: ${ARCADE_GAMES.find((g) => g.id === id).name}. ${s.pickDay === day ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}`;
+    const best = s.arcade.best[id];
+    const next = nextStarAt(id, best);
+    const standing = best == null ? '' : ` Your best is ${best}: ${next === null ? 'all three stars.' : `next star at ${next}.`}`;
+    pickText.textContent = `Today's pick: ${ARCADE_GAMES.find((g) => g.id === id).name}. ${s.pickDay === day ? 'Bonus claimed today.' : `Play it today for +${PICK_XP} XP, once.`}${standing}`;
     pickPlay.href = '#/' + id;
     picksCount.textContent = `${s.stats.picks || 0} ${(s.stats.picks || 0) === 1 ? 'pick' : 'picks'} claimed.`;
     playedToday.textContent = gamesTodayLine(s.arcade.lastPlayed, day);
@@ -274,6 +289,7 @@ export function mount(root) {
       st.lastGame
         ? h('p', { class: 'arcade-continue' }, h('a', { href: '#/' + st.lastGame, text: `Continue: ${ARCADE_GAMES.find((g) => g.id === st.lastGame)?.name ?? st.lastGame} · best ${st.arcade.best[st.lastGame] ?? 0}` }))
         : null),
+    h('p', { class: 'arcade-order' }, nearBtn),
     cards,
     h('h2', { class: 'pg-h3', text: 'Your arcade numbers' }),
     h('div', { class: 'arcade-stats' },

@@ -2,6 +2,46 @@
 
 - The coin games' coins are re-rendered: a gold H and a silver T with a reeded edge, a raised rim, beads and a grained field. Their lobby cards show the same coins.
 
+## All lanes: no new games (2026-12-23)
+
+- Owner decision: the floor is complete. No lane adds a game or mini-game, and the ship check refuses a new lobby entry.
+
+## Games lane: new game Yacht and Yacht Boost
+
+- Yacht and Yacht Boost: five dice, three rolls, hold what you like; a mark-the-best-holds switch shows the solver's choice.
+
+## Features lane: what is nearest, and last week (2026-12-23)
+
+- The Arcade page has a "Closest to a star first" button.
+- Ticking "Locked only" lists the achievements you are nearest to first.
+- The weekly section looks back on your last week: table rounds, mini-games and challenge XP.
+
+## Games lane: new game Shut the Box and Shut the Box Boost
+
+- Shut the Box and Shut the Box Boost: roll, then close tiles that add up to the roll; a mark-the-best-move switch shows the solver's choice.
+
+## Features lane: a picture of your reactions (2026-12-23)
+
+- Quick Draw's result card shows your five times as bars, with the quickest picked out.
+- Cracking Lockpick's code on the first guess is now called out.
+- Gem Pairs tells you your best (fewest attempts) before you start.
+
+## Games lane: new game Fan-Tan and Fan-Tan Boost
+
+- Fan-Tan and Fan-Tan Boost: beads under a brass bowl, raked away in fours; five kinds of bet, with a board that shows which numbers win, push or lose.
+
+## Features lane: easier to read at a glance (2026-12-23)
+
+- The Progress page shows the stars beside each mini-game best.
+- Stack Tower counts perfect drops made one after another. It is for bragging only: it pays nothing extra.
+- In Gem Catch, the faster something falls, the longer its trail.
+
+## Features lane: a golden gem and a third-star moment (2026-12-23)
+
+- Whack-a-Gem now and then pops up a golden gem: worth 50, but gone sooner.
+- The round that earns a game's third star says "Third star!" and throws a few coins.
+- The Arcade page's "Today's pick" line shows your best in that game and the next star.
+
 ## Art lane: brass rims on Ring Echo and Compass Pick (2026-12-23)
 
 - Ring Echo's wheel and Compass Pick's dial sit in the Money Wheel's rendered brass rim with its lamps and hub, and the compass has a rendered red needle.
@@ -84,6 +124,7 @@ Respin Wheel and its Boost: a wheel with two free respins, in Calm and Wild. 96.
 - The Auto spins setup states each slot machine's real return (some said the machine keeps about 7%). Without WebGL, Vault Rush Boost now opens the boosted machine,
   and the saloon win sound plays its coins again. Cheapest Route and Symmetry Grid remember your Calm or Wild choice.
 - Gumdrop Falls' Auto spins card fits a 390 by 844 phone again without scrolling.
+- In short windows (533 by 768, or a small laptop), the bet bar is tighter and more games keep their Deal button on screen.
 
 ## Art lane: a brass balance beam and Bucket Pick's studs (2026-12-23)
 
