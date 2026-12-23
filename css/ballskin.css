@@ -1,0 +1,5 @@
+/* Pick Three of Ten (art lane, 2026-12-23): rendered lottery balls (assets/pieces/lotto-*.webp, from tools/assets/game-pieces.py). The keypad's
+   numbers are ivory balls, a picked one turns gold, and the three drawn numbers come up on red balls. The game's own text is the number. */
+html body :is(.pickthree, .pickthreeboost) .ck-picks .ck-num { background: url('../assets/pieces/lotto-white.webp') center / contain no-repeat !important; border: 0 !important; box-shadow: none !important; color: #1b1230 !important; text-shadow: none !important; }
+html body :is(.pickthree, .pickthreeboost) .ck-picks .ck-num.on { background-image: url('../assets/pieces/lotto-gold.webp') !important; filter: drop-shadow(0 0 7px rgba(255, 196, 50, 0.95)); }
+html body :is(.pickthree, .pickthreeboost) .ck-dice .ck-die { background: url('../assets/pieces/lotto-red.webp') center / contain no-repeat !important; border: 0 !important; border-radius: 50% !important; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4) !important; color: #1b1230 !important; font-size: 27px !important; font-weight: 800; text-shadow: none !important; }

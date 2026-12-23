@@ -1,0 +1,11 @@
+/* Ladder (art lane, 2026-12-23): each rung is a rendered walnut bar in brass collars on two brass rails, honey oak once climbed
+   (assets/pieces/rung-*.webp and rail-brass.webp, from tools/assets/game-pieces.py). The game's own .on class picks the face; its gold ring on a
+   climbed rung stays. */
+html body .lad-ladder { position: relative; }
+html body .lad-ladder::before, html body .lad-ladder::after { content: ''; position: absolute; top: -5px; bottom: -5px; width: 11px; background: url('../assets/pieces/rail-brass.webp') center / 100% 100% no-repeat; pointer-events: none; }
+html body .lad-ladder::before { left: 6px; }
+html body .lad-ladder::after { right: 6px; }
+html body .lad-rung { position: relative; z-index: 1; padding: 0 32px !important; border: 0 !important; border-radius: 12px !important; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35) !important; background: url('../assets/pieces/rung-wood.webp') center / 100% 100% no-repeat !important; color: #ffeccb !important; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
+html body .lad-rung * { color: inherit !important; }
+html body .lad-rung.on { background-image: url('../assets/pieces/rung-lit.webp') !important; color: #241000 !important; text-shadow: none; }
+html body .lad-rung::after { display: none; }

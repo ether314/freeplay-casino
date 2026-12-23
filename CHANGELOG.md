@@ -6,6 +6,32 @@
 - With the keyboard, Start moves you straight to the board, and a held Enter presses once. A double tap on Start no longer spends your first turn.
 - Result and hit sounds play once (cracking a lock could play the lose sound). A first play is headed "First score" instead of "New best, +525"; Quick Draw shows 0 until your first tap, and counts a tap within 100 ms of the green as too early.
 
+## Art lane: a real ladder in Ladder (2026-12-23)
+
+- Ladder and its Boost version now climb wooden rungs in brass collars on two brass rails: dark walnut while waiting, honey oak once climbed. The lobby card shows it two rungs up.
+
+## Art lane: lottery balls in Pick Three of Ten (2026-12-23)
+
+- Pick Three of Ten and its Boost version now use glossy lottery balls: ivory on the keypad, gold when picked, red for the three drawn. The lobby card shows a real draw.
+
+## Art lane: steel vaults in Vault Key (2026-12-23)
+
+- Vault Key and its Boost version now have real vault doors: steel with a brass wheel, glowing when you have the key, and swinging open on gold bars. The four cards wear the casino's card back and turn up a gold key or a padlock. The lobby card shows them.
+
+## Art lane: lamp buttons on Switch Grid (2026-12-23)
+
+- Switch Grid and its Boost version now light real lamp buttons: a domed glass in a brass frame that glows when lit and goes dark when pressed off. The lobby card shows them too.
+
+## Art lane: real gift boxes in Pick a Box (2026-12-23)
+
+- Pick a Box and its Boost version now use rendered gift boxes: wrapped with a bow while closed, then open over a heap of coins for a prize, or open and empty. The prize sits on a label at the foot of each box, and the lobby card shows the new boxes.
+
+## Art lane: readable coins and up-to-date lobby cards (2026-12-23)
+
+- The "H" and "T" on the rendered coins were so faint that heads and tails were hard to read, above all on small coins. Both letters are now dark and clear.
+- More than fifty puzzle and arcade cards in the lobby now show the game as it looks today: glossy pieces, lanterns, rendered dice and the new coins.
+- On Tightrope and Elevator Stops, the glint on the dim cells no longer looks like a stray mark beside the number.
+
 ## Features lane: keyboard focus stays off a covered board (2026-12-23)
 
 - While a mini-game's start or result card is up, Tab no longer reaches the board hidden under it. When a round ends with focus on the board, focus moves to the card, so Tab goes on to "Play again".
