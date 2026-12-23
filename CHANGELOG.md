@@ -1,3 +1,7 @@
+## Art lane: lobby pictures caught up with the games (2026-12-23)
+
+- Eighteen lobby pictures retaken. Orbit Match, Longest Run and Water Jugs now show their new symbols, coins and pitchers. The others mostly take a new background color.
+
 ## Art lane: a real goalkeeper for Penalty Shootout (2026-12-23)
 
 - The toy figure of egg shapes is replaced by a proportioned athlete: long-sleeved jersey, shorts, socks, boots, gloves with fingers, a face and hair, standing and diving. The lobby picture shows the new keeper.
