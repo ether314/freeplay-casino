@@ -1,3 +1,8 @@
+## Art lane: pearl beads at Bead String (2026-12-23)
+
+- Bead String's beads are glazed pink and aqua pearls on a gold cord.
+- The empty necklace now shows before your first deal.
+
 ## Art lane: medallions at Round Robin (2026-12-23)
 
 - Round Robin's five players are enamel medallions with beaded gilt rims; a leader turns gold.
