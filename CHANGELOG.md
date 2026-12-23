@@ -1,3 +1,7 @@
+## Games lane: Keno pays again (2026-12-23)
+
+- Keno and Keno Boost had paid nothing on matching numbers since the leave-a-game fix earlier today: the matches were counted before the draw. They are counted from the draw now.
+
 ## Art lane: real rope at Rope Knots (2026-12-23)
 
 - Rope Knots' seven ends are coils of dyed rope with numbered brass tags, and each tied pair shows a hemp knot.
