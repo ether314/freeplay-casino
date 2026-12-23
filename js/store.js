@@ -629,6 +629,7 @@ export function exportProgress() {
     challengeDay: s.challengeDay,
     chestDay: s.chestDay,
     week: s.week,
+    lastWeek: s.lastWeek, // the summary of the last week with any play
     stats: s.stats, // lifetime counters: rounds, days on the floor, picks, chests (a file never lowers them)
   };
 }
@@ -671,6 +672,10 @@ export function importProgress(raw) {
     // every total keeps the larger; the quickest tap keeps the smaller of the two that exist
     state.stats[k] = k === 'quickest' && here && theirs ? Math.min(here, theirs) : Math.max(here, theirs);
   }
+  // the later week's summary wins; for the same week, the larger counts
+  const [mine, theirs] = [state.lastWeek, clean.lastWeek];
+  if (theirs && (!mine || theirs.start > mine.start)) state.lastWeek = theirs;
+  else if (theirs && theirs.start === mine.start) state.lastWeek = { start: mine.start, rounds: Math.max(mine.rounds, theirs.rounds), games: Math.max(mine.games, theirs.games), xp: Math.max(mine.xp, theirs.xp) };
   if (clean.week.start && clean.week.start === state.week.start) {
     for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
     state.week.claimed = [...new Set([...state.week.claimed, ...clean.week.claimed])];

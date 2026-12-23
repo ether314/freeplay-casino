@@ -6,6 +6,8 @@ import { ACHIEVEMENTS, achievementProgress, nextInGroup } from '../features/achi
 
 // A tap this soon after Start is the second half of a double tap, not a move.
 const GUARD_MS = 300;
+// How long a round with something moving holds still after the player comes back to it.
+const READY_MS = 900;
 
 // Timeouts that wait while the player cannot see the round: a hidden tab, or a dialog over the page. Each waiting job
 // keeps the time it had left. A game with its own animation loop or clock hooks onPause and onResume.
@@ -58,6 +60,10 @@ function pausableClock() {
     },
     get paused() {
       return paused;
+    },
+    /** Whether anything would move on its own: an animation loop of the game's, or a timer still waiting. */
+    get moving() {
+      return pausers.length > 0 || jobs.size > 0;
     },
     onPause: (fn) => pausers.push(fn),
     onResume: (fn) => resumers.push(fn),
@@ -122,7 +128,8 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const best = h('strong', { class: 'mg-best', text: '0' });
   const board = h('div', { class: 'mg-board' });
   const overlay = h('div', { class: 'mg-overlay', tabindex: '-1', role: 'group' });
-  const stage = h('div', { class: 'mg-stage' }, board, overlay);
+  const ready = h('p', { class: 'mg-ready', 'aria-hidden': 'true', hidden: true, text: 'Get ready…' });
+  const stage = h('div', { class: 'mg-stage' }, board, overlay, ready);
   // what a screen reader is told: a round's result, and what a game says while it runs. The card alone is silent unless the
   // focus happens to move to it.
   const voice = h('p', { class: 'sr-only mg-voice', role: 'status' });
@@ -139,7 +146,26 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   );
   // A round waits while the tab is hidden or a dialog (the reality check, Your numbers, a paytable) is over the page.
   const clock = pausableClock();
-  const checkAway = () => (document.hidden || isModalOpen() ? clock.pause() : clock.resume());
+  let beat = 0;
+  const checkAway = () => {
+    if (document.hidden || isModalOpen()) {
+      clearTimeout(beat);
+      beat = 0;
+      ready.hidden = true;
+      clock.pause();
+      return;
+    }
+    if (!clock.paused || beat) return;
+    // a round on screen with something moving comes back after a beat, so the player is not caught mid-action
+    if (!(played && overlay.hidden && clock.moving)) return clock.resume();
+    ready.hidden = false;
+    say('Get ready.');
+    beat = setTimeout(() => {
+      beat = 0;
+      ready.hidden = true;
+      clock.resume();
+    }, READY_MS);
+  };
   document.addEventListener('visibilitychange', checkAway);
   const watcher = new MutationObserver(checkAway);
   watcher.observe(document.body, { childList: true });
@@ -147,6 +173,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const dispose = () => {
     document.removeEventListener('visibilitychange', checkAway);
     watcher.disconnect();
+    clearTimeout(beat);
     clock.clear();
   };
 

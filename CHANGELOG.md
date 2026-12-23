@@ -1,3 +1,8 @@
+## Features lane: a moment to get ready (2026-12-23)
+
+- Coming back to a mini-game round shows "Get ready…" for a moment before it moves again.
+- An exported progress file now includes last week's summary.
+
 ## Art lane: a real city behind Stack Tower (2026-12-23)
 
 - The night skyline is rebuilt in Blender: three depths of buildings with window grids, water tanks and antennas, a cratered moon with its halo, stars and clouds, in place of one row of flat black blocks.
