@@ -19,6 +19,13 @@ Done when each new game plays in the lobby and its simulator output matches the 
   choice's value has been shown, else it makes the neutral move (stand, keep, take, the dealt hand) and pays that; cash-out games cash out. Rejected: refunding
   every waiting round (Scratch Six would have let a player drop losing cards, about 166% return).
 - Branch and ship: `node tools/lane/ship.cjs --smoke <routes>` from the branch above.
+- Shipped 2026-12-23: the leave fix (`5476c8110`; the five-hour limit stopped the session during the ship, reset 12:10 UTC, and `main` had it; weekly and
+  five-hour figures: not visible). Then Respin Wheel, Video Poker and Andar Bahar with their Boosts (six routes, registered in the lobby).
+- `leave-check` reports Video Poker as OWN: a hold-and-draw round has no single right outcome for it to compare with. Leaving before Draw keeps the dealt
+  hand (or draws with the cards held); `tools/playtest/videopoker.cjs` proves it. Rejected: drawing all five on leaving (it throws away a dealt winner).
+- Queue (next, in order): (1) Gumdrop Falls' Auto spins card scrolls 7 px at 390 by 844 (`tools/playtest/gumdropfalls.cjs` fails on it, also before the
+  leave fix); (2) `node tools/simulate-all.mjs` and `bash tools/playtest/new-games.sh` regression pass (known: the Gumdrop Falls README mismatch);
+  (3) bet bar below the fold at 533 by 768 on 36 routes (`cross-lane.md`); (4) next Vision game (candidates: Casino War, Fan-Tan, Limbo).
 
 ## State on 2026-12-09
 

@@ -1795,3 +1795,54 @@ export const artSealedBid = () => {
   out.push(el('path', { d: 'M94 88 H106 M101 82 L107 88 L101 94', fill: 'none', stroke: '#7be0a0', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return frame('sealedbid', ...out);
 };
+
+export const artRespinWheel = () => {
+  // a twelve-sector wheel with two green respin sectors, a gold pointer and a green turning arrow
+  const out = [];
+  const cx = 92, cy = 82, r = 50;
+  const at = (a, k = r) => `${(cx + Math.cos(a) * k).toFixed(1)} ${(cy + Math.sin(a) * k).toFixed(1)}`;
+  for (let s = 0; s < 12; s++) {
+    const a0 = (s / 12) * Math.PI * 2 - Math.PI / 2, a1 = ((s + 1) / 12) * Math.PI * 2 - Math.PI / 2;
+    const fill = s === 3 || s === 9 ? '#3fae63' : s === 7 ? GOLD : s % 2 ? '#8a72c0' : '#6d5b92';
+    out.push(el('path', { d: `M${cx} ${cy} L${at(a0)} A${r} ${r} 0 0 1 ${at(a1)} Z`, fill, stroke: INK, 'stroke-width': 2 }));
+  }
+  out.push(el('circle', { cx, cy, r: 10, fill: '#fffdf6', stroke: INK, 'stroke-width': 3 }));
+  out.push(el('path', { d: `M${cx - 9} 20 L${cx + 9} 20 L${cx} 39 Z`, fill: GOLD, stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  out.push(el('path', { d: 'M160 112 a18 18 0 1 1 -2 -26', fill: 'none', stroke: '#6bd47a', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+  out.push(el('path', { d: 'M151 77 L164 86 L150 93 Z', fill: '#6bd47a', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+  return frame('respinwheel', ...out);
+};
+
+export const artVideoPoker = () => {
+  // a royal flush in spades, fanned, two of its cards raised with a HELD tag
+  const out = [];
+  ['10', 'J', 'Q', 'K', 'A'].forEach((rank, i) => {
+    const lift = i === 3 || i === 4;
+    const x = 12 + i * 36, y = lift ? 42 : 52;
+    out.push(el('rect', { x, y, width: 33, height: 56, rx: 6, fill: '#fffdf6', stroke: lift ? '#ffd447' : '#2a2040', 'stroke-width': lift ? 3.5 : 2 }));
+    out.push(el('text', { x: x + 16.5, y: y + 24, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: INK }, rank));
+    out.push(el('text', { x: x + 16.5, y: y + 47, 'text-anchor': 'middle', 'font-size': 19, fill: INK }, '\u2660'));
+    if (lift) {
+      out.push(el('rect', { x: x + 1, y: y + 62, width: 31, height: 14, rx: 4, fill: '#ffd447' }));
+      out.push(el('text', { x: x + 16.5, y: y + 72.5, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 800, fill: INK }, 'HELD'));
+    }
+  });
+  return frame('videopoker', ...out);
+};
+
+export const artAndarBahar = () => {
+  // the joker in the middle, a red Andar card and a blue Bahar card beside it, the match glowing gold
+  const out = [];
+  const card = (x, y, rank, suit, fill, edge, glow) => {
+    out.push(el('rect', { x, y, width: 42, height: 60, rx: 7, fill: '#fffdf6', stroke: glow ? '#ffd447' : edge, 'stroke-width': glow ? 4 : 2.5 }));
+    out.push(el('text', { x: x + 21, y: y + 27, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800, fill }, rank));
+    out.push(el('text', { x: x + 21, y: y + 50, 'text-anchor': 'middle', 'font-size': 20, fill }, suit));
+  };
+  out.push(el('text', { x: 45, y: 36, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#ff9aa2' }, 'ANDAR'));
+  out.push(el('text', { x: 155, y: 36, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#a9c4ff' }, 'BAHAR'));
+  card(24, 46, '5', '\u2660', INK, '#c1202f', false);
+  card(134, 46, '8', '\u2665', '#b3202a', '#2455c8', true);
+  card(79, 70, '8', '\u2663', INK, GOLD, true);
+  out.push(el('text', { x: 100, y: 146, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: GOLD }, 'JOKER'));
+  return frame('andarbahar', ...out);
+};

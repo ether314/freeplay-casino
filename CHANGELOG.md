@@ -6,6 +6,18 @@
 - Days on the floor counts your first day. A tab left open past midnight starts the new day on its own, and an imported progress file keeps your mini-game XP, last-played days and pick.
 - After Reset progress, level-up messages show again, and the chest or pick count once a day toward achievements.
 
+## Games lane: new game Andar Bahar and Andar Bahar Boost
+
+Andar Bahar and its Boost: bet on the side or on the number of cards to the joker's match. Every bet's return is exact in the simulator.
+
+## Games lane: new game Video Poker and Video Poker Boost
+
+Video Poker (Jacks or Better) and its Boost: deal five, hold, draw. 96.1472% and 102.0110% exact with the best holds, solved over every deal.
+
+## Games lane: new game Respin Wheel and Respin Wheel Boost
+
+Respin Wheel and its Boost: a wheel with two free respins, in Calm and Wild. 96.0000% and 102.0000% exact.
+
 ## Features lane: rewards on the lobby, and a reality check that waits for you (2026-12-23)
 
 - A strip under the lobby banner shows your level, an XP bar and links to Progress and Arcade. A ready daily chest, bonus or challenge can be claimed right there. Rewards are XP only.
@@ -34,6 +46,7 @@
 - Plinko's buckets are readable on small phones. The NEW tag now marks only the newest games.
 - The Auto spins setup states each slot machine's real return (some said the machine keeps about 7%). Without WebGL, Vault Rush Boost now opens the boosted machine,
   and the saloon win sound plays its coins again. Cheapest Route and Symmetry Grid remember your Calm or Wild choice.
+- Gumdrop Falls' Auto spins card fits a 390 by 844 phone again without scrolling.
 
 ## Art lane: a brass balance beam and Bucket Pick's studs (2026-12-23)
 

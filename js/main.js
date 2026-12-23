@@ -327,6 +327,12 @@ const GAMES = [
   { id: 'frogpondboost', name: 'Frog Pond Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · choose a pad a hopping frog will land on · pad 8 pays 16.32× · 102% return for every pad', mod: lazy('./games/frogpond-boost.js'), art: gameArt.artFrogPond },
   { id: 'sealedbid', name: 'Sealed Bid', cat: 'table', badge: 'NEW', blurb: 'The house seals a rank: bid 2, 3 or 5, higher wins and a tie returns your stake · a bid of 2 pays 4.76× · 96% return for every bid', mod: lazy('./games/sealedbid.js'), art: gameArt.artSealedBid },
   { id: 'sealedbidboost', name: 'Sealed Bid Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · bid against a sealed house rank · a tie returns your stake · a bid of 2 pays 5.12× · 102% return for every bid', mod: lazy('./games/sealedbid-boost.js'), art: gameArt.artSealedBid },
+  { id: 'respinwheel', name: 'Respin Wheel', cat: 'table', badge: 'NEW', blurb: 'Spin again on Respin · ten prizes · Calm or Wild · 96% return', mod: lazy('./games/respinwheel.js'), art: gameArt.artRespinWheel },
+  { id: 'respinwheelboost', name: 'Respin Wheel Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · a richer top prize · 102% return', mod: lazy('./games/respinwheel-boost.js'), art: gameArt.artRespinWheel },
+  { id: 'videopoker', name: 'Video Poker', cat: 'table', badge: 'NEW', blurb: 'Hold and draw · Jacks or Better · 96% return', mod: lazy('./games/videopoker.js'), art: gameArt.artVideoPoker },
+  { id: 'videopokerboost', name: 'Video Poker Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · hold and draw · 102% return', mod: lazy('./games/videopoker-boost.js'), art: gameArt.artVideoPoker },
+  { id: 'andarbahar', name: 'Andar Bahar', cat: 'table', badge: 'NEW', blurb: 'Andar or Bahar · match the joker · 96% to 98% return', mod: lazy('./games/andarbahar.js'), art: gameArt.artAndarBahar },
+  { id: 'andarbaharboost', name: 'Andar Bahar Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · richer pays · 102% return', mod: lazy('./games/andarbahar-boost.js'), art: gameArt.artAndarBahar },
   { id: 'hailstoneboost', name: 'Hailstone Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · the 3n+1 path to 1 · a long fall pays 4.31× · 102% return', mod: lazy('./games/hailstone-boost.js'), art: gameArt.artHailstone },
   { id: 'dialspread', name: 'Dial Spread', cat: 'table', badge: 'NEW', blurb: 'Three digit dials · tight or wide spreads pay · 96% return', mod: lazy('./games/dialspread.js'), art: gameArt.artDialSpread },
   { id: 'dialspreadboost', name: 'Dial Spread Boost', cat: 'bonus', badge: 'BOOSTED', blurb: 'Player-favored · three digit dials · three alike pays 26.7× · 102% return', mod: lazy('./games/dialspread-boost.js'), art: gameArt.artDialSpread },
@@ -895,6 +901,12 @@ TRACK_FOR.frogpond = 'lounge';
 TRACK_FOR.frogpondboost = 'lounge';
 TRACK_FOR.sealedbid = 'lounge';
 TRACK_FOR.sealedbidboost = 'lounge';
+TRACK_FOR.respinwheel = 'lounge';
+TRACK_FOR.respinwheelboost = 'lounge';
+TRACK_FOR.videopoker = 'lounge';
+TRACK_FOR.videopokerboost = 'lounge';
+TRACK_FOR.andarbahar = 'lounge';
+TRACK_FOR.andarbaharboost = 'lounge';
 TRACK_FOR.twinorsuit = 'lounge';
 TRACK_FOR.twinorsuitboost = 'lounge';
 TRACK_FOR.tripleheads = 'lounge';
