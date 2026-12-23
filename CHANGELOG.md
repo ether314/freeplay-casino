@@ -1,3 +1,7 @@
+## Art lane: ropes and slides you can see (2026-12-23)
+
+- Ropes and Slides and its Boost put the four jumps on the board as rendered hemp ropes and red slides, between a row of squares 7 to 12 and a row of 0 to 6 above the start.
+
 ## Art lane: Bracket Pick's gems (2026-12-23)
 
 - Ruby, Sky, Moss and Sun each have their own rendered gem, on their buttons, in the winners' slots and on the lobby picture.
