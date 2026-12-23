@@ -2852,6 +2852,16 @@ const scenarios = {
     t.check('the last five are said with their order', said === 'Newest first: 50, 90, 40. Average 60.' && (await link.textContent()) === '50 · 90 · 40 (avg 60)', said);
   },
 
+  async ribbonline(t) {
+    // At 320 px every card ribbon is one line inside its card.
+    const page = await t.page({ seed: { arcade: { best: { catch: 120, echo: 40 }, plays: 2, counts: { catch: 1, echo: 1 }, bestOn: { catch: today(), echo: today() } } } });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, t.base, '#/arcade');
+    const got = await page.locator('.arcade-ribbon').evaluateAll((els) => els.filter((e) => e.getClientRects().length).map((e) => { const r = e.getBoundingClientRect(); const c = e.closest('.arcade-card, tr').getBoundingClientRect(); return { text: e.textContent, one: r.height < 2 * parseFloat(getComputedStyle(e).fontSize) + 6, inside: r.left >= c.left - 0.5 && r.right <= c.right + 0.5 }; }));
+    const bad = got.filter((g) => !g.one || !g.inside);
+    t.check('every ribbon is one line inside its card', got.length >= 4 && bad.length === 0, JSON.stringify(bad.slice(0, 3)));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
