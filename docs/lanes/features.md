@@ -78,10 +78,9 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 `features.cjs` scenario or a `progress-check.cjs` check.
 
 - [ ] **A refused import says why** (not a save file, unreadable, too large) and changes nothing. Check: one file each.
-- [ ] **The sound button and "Your numbers" stay reachable during a mini-game on a phone held sideways.** Check: both in
-      the viewport at 667 by 375.
-- [ ] **A mini-game left open over midnight counts its round on the day it ends** (today's pick, weekly). Check: a
-      pretend clock across midnight.
+- [ ] **Every score achievement is within its game's best possible score**, so a later scoring change cannot make one
+      impossible unnoticed. Check: `progress-check.cjs` holds each goal against the game's maximum.
+- [ ] **Whole-lobby smoke (recurring, every few hours).** Check: no page errors; record the time and commit.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -263,6 +262,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Sweep about 22:45 UTC (2026-12-23), nothing to fix on this lane's screens.** Rotating mid-round (Catch, Stack, Whack,
+  Striker), a 200-move save on a 4x slower CPU, 150% text, the pop-up over a result card, a round across midnight, a
+  refused import (all closed). Text overlap 0 on 11 routes at 320 and 390; no clipped text; no crowded targets on these
+  screens. Eight weak focus rings belong to other lanes (see `cross-lane.md`).
 
 - **A finger on a board only plays (2026-12-23).** Eight boards let a double tap zoom and a long press select text (Gem
   Catch's drag was already right). One rule for the stage and board (two queued items closed). Check: `features.cjs`
