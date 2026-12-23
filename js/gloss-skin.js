@@ -1,12 +1,19 @@
 // The puzzle boards' pieces in gloss (art lane, 2026-12-23). Their tiles, disks, sticks and nodes are flat SVG shapes in the game's own colors.
 // This lays a rendered lighting layer (assets/pieces/gloss-*.webp, made by tools/assets/game-pieces.py) over each shape, so it reads as a glossy
 // moulded piece and keeps its color. The games are not changed: the layer is an <image> placed right after the shape, under its number.
-// The HTML tiles of the same boards get theirs from css/glossskin.css.
+// The HTML tiles of the same boards get theirs from css/glossskin.css. Some shapes get a rendered object instead of a light: pancakes, and the
+// wooden boards and brass pegs under Tower Moves and Pancake Sort.
 const NS = 'http://www.w3.org/2000/svg';
 const RULES = [
   ['.sp-tile > rect, .lc-cell > rect, .ms-cell > rect, .cb-peg > rect, .tp-slot > .tp-block', 'gloss-tile'],
   ['.nh-stick', 'gloss-stick'],
-  ['.tm-disk > rect, .pk-cake > rect', 'gloss-bar'],
+  ['.tm-disk > rect', 'gloss-bar'],
+  ['.pk-cake > rect', 'pancake'],
+  ['.tm-svg > rect:first-of-type, .pk-svg > rect:first-of-type', 'rung-wood'],
+  ['.tm-svg > rect:not(:first-of-type)', 'rail-brass'],
+  ['.wjg-jug', 'jug-glass'],
+  ['.ldc-rail', 'rail-brass'],
+  ['.ldc-rung', 'mb-rail'],
   ['.lu-pt > circle, .mc-node > circle, .th-node > circle, .hp-node > circle, .rr-player > circle, .cb-mark, .bds-bead', 'gloss-disc'],
   ['.gt-gear > .gt-spin > path', 'gear'], // one layer per tooth count, turning with the gear; a gear rests with its mark back on top, so its light does too
 ];
@@ -25,6 +32,11 @@ function fit(shape, name) {
 function box(el) {
   const n = (a) => Number(el.getAttribute(a)) || 0;
   if (el.tagName === 'circle') return [n('cx') - n('r'), n('cy') - n('r'), 2 * n('r'), 2 * n('r')];
+  if (el.tagName === 'line') { // a rail or a rung: the box along the line, as thick as a rendered bar reads
+    const [x1, y1, x2, y2] = [n('x1'), n('y1'), n('x2'), n('y2')];
+    return x1 === x2 ? [x1 - 3.5, Math.min(y1, y2) - 3, 7, Math.abs(y2 - y1) + 6] : [Math.min(x1, x2) - 3, y1 - 4, Math.abs(x2 - x1) + 6, 8];
+  }
+  if (el.tagName === 'path') { const b = el.getBBox(); return [b.x - 2, b.y - 3, b.width + 4, b.height + 5]; } // a jug's outline
   return [n('x'), n('y'), n('width'), n('height')];
 }
 

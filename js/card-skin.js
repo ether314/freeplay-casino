@@ -36,7 +36,7 @@ let diceStarted = false;
 const COIN_SEL = '.coin3d, .cp-coin, .ft-coin, .hrw-die, .rf-coin, .prw-coin';
 let coinStarted = false; // the coins' milled edge (js/coin-skin.js), started once when the first coin is drawn
 // the puzzle boards drawn in SVG, whose pieces get a rendered gloss (js/gloss-skin.js); their HTML tiles are in css/glossskin.css
-const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg, .gt-svg';
+const GLOSS_SEL = '.sp-svg, .lc-svg, .ms-svg, .cb-svg, .tp-svg, .nh-svg, .tm-svg, .pk-svg, .lu-svg, .mc-svg, .th-svg, .hp-svg, .rr-svg, .bds-svg, .gt-svg, .wjg-svg, .ldc-svg';
 let glossStarted = false;
 const WIN_SEL = '.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels'; // the small slots whose winning cells are marked (js/win-cells.js)
 let winStarted = false;
@@ -56,6 +56,8 @@ const STAGES = [
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
   ['.sg-cell', 'css/switchskin.css'], // Switch Grid: rendered lamp buttons, lit and dark (css/switchskin.css)
   ['.pickthree .ck-num, .pickthreeboost .ck-num', 'css/ballskin.css'], // Pick Three of Ten: rendered lottery balls (css/ballskin.css)
+  ['.tgw-track', 'css/tugskin.css'], // Tug of War: a rendered rope and flag (css/tugskin.css)
+  ['.wsc-board', 'css/scaleskin.css'], // Weighing Scale: a brass beam, post and hanging pans (css/scaleskin.css)
   ['.lad-rung', 'css/ladderskin.css'], // Ladder: rendered wooden rungs on brass rails (css/ladderskin.css)
   ['.vk-card', 'css/vaultskin.css'], // Vault Key: rendered vault doors, a gold key and a padlock (css/vaultskin.css)
   ['.pb-box', 'css/pickboxskin.css'], // Pick a Box: rendered gift boxes, closed, full of coins and empty (css/pickboxskin.css)

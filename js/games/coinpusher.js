@@ -20,6 +20,11 @@ const PLATE_MAX = W - 10; // back against the right wall
 const PLATE_SPEED = 0.9; // px per step
 const STEP = 1000 / 60;
 const MAX_COINS = 70; // oldest coins are taken away past this, so the shelf never jams for good
+// the rendered paddle and shelf (art lane, from tools/assets/game-pieces.py); the gradients below stand in until they load
+const piece = (name) => Object.assign(new Image(), { src: `assets/pieces/${name}.webp` });
+const PLATE_PIC = piece('pusher-plate');
+const SHELF_PIC = piece('pusher-shelf');
+const loaded = (img) => img.complete && img.naturalWidth > 0;
 
 export function mount(root) {
   let M = null;
@@ -224,26 +229,32 @@ export function mount(root) {
     g.globalAlpha = 1;
 
     // shelf
-    const sh = g.createLinearGradient(0, SHELF_Y, 0, SHELF_Y + SHELF_T);
-    sh.addColorStop(0, '#f7c948');
-    sh.addColorStop(1, '#8a5a00');
-    g.fillStyle = sh;
-    rrect(EDGE, SHELF_Y, W - EDGE, SHELF_T, 6);
-    g.fill();
-    g.fillStyle = 'rgba(255, 255, 255, 0.35)';
-    g.fillRect(EDGE + 6, SHELF_Y + 2, W - EDGE - 12, 3);
+    if (loaded(SHELF_PIC)) g.drawImage(SHELF_PIC, EDGE, SHELF_Y, W - EDGE, SHELF_T);
+    else {
+      const sh = g.createLinearGradient(0, SHELF_Y, 0, SHELF_Y + SHELF_T);
+      sh.addColorStop(0, '#f7c948');
+      sh.addColorStop(1, '#8a5a00');
+      g.fillStyle = sh;
+      rrect(EDGE, SHELF_Y, W - EDGE, SHELF_T, 6);
+      g.fill();
+      g.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      g.fillRect(EDGE + 6, SHELF_Y + 2, W - EDGE - 12, 3);
+    }
 
     // coins (drawn before the plate so the plate sits in front of them)
     for (const c of coins) drawCoin(c.position.x, c.position.y, c.angle, c.counted);
 
-    // plate: a chrome-look slab that sweeps along the shelf
-    const pg = g.createLinearGradient(plateX - PLATE_W / 2, 0, plateX + PLATE_W / 2, 0);
-    pg.addColorStop(0, '#ff8ad0');
-    pg.addColorStop(0.5, '#ffd0ee');
-    pg.addColorStop(1, '#ff4fa3');
-    g.fillStyle = pg;
-    rrect(plateX - PLATE_W / 2, SHELF_Y - PLATE_H, PLATE_W, PLATE_H, 4);
-    g.fill();
+    // plate: a chrome paddle that sweeps along the shelf
+    if (loaded(PLATE_PIC)) g.drawImage(PLATE_PIC, plateX - PLATE_W / 2, SHELF_Y - PLATE_H, PLATE_W, PLATE_H);
+    else {
+      const pg = g.createLinearGradient(plateX - PLATE_W / 2, 0, plateX + PLATE_W / 2, 0);
+      pg.addColorStop(0, '#ff8ad0');
+      pg.addColorStop(0.5, '#ffd0ee');
+      pg.addColorStop(1, '#ff4fa3');
+      g.fillStyle = pg;
+      rrect(plateX - PLATE_W / 2, SHELF_Y - PLATE_H, PLATE_W, PLATE_H, 4);
+      g.fill();
+    }
 
     // drop guide: where the next coin will fall
     if (ready && !reducedMotion()) {

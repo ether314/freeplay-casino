@@ -1,0 +1,4 @@
+/* Tug of War (art lane, 2026-12-23): the track is a rendered hemp rope over the game's blue-to-red field, and the marker a rendered red flag on a
+   gold pole (assets/pieces/tug-rope.webp and tug-flag.webp, from tools/assets/game-pieces.py). The game still moves the marker by its `left`. */
+html body .tgw-track { background: url('../assets/pieces/tug-rope.webp') center / 100% 100% no-repeat, linear-gradient(90deg, rgba(42, 95, 208, 0.75), rgba(255, 255, 255, 0.12) 50%, rgba(196, 40, 60, 0.75)) !important; }
+html body .tgw-flag { width: 26px; height: 30px; top: -15px; color: transparent !important; text-shadow: none !important; background: url('../assets/pieces/tug-flag.webp') center bottom / contain no-repeat; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); }

@@ -66,9 +66,27 @@ export function mount(root, ctx) {
     spawnTimer = fr.later(spawn, gap);
   }
 
-  function removeItem(it) {
-    it.el.remove();
+  // `linger` keeps a caught bomb on screen for a moment, so the hit is seen; it is out of play at once.
+  function removeItem(it, linger = 0) {
+    if (linger) setTimeout(() => it.el.remove(), linger);
+    else it.el.remove();
     items = items.filter((x) => x !== it);
+  }
+
+  // What happened, shown where it happened: "+10" over the basket, "-1 life" where the gem or the bomb struck.
+  function note(text, x, y, cls) {
+    const el = h('span', { class: 'gc-pop ' + cls, 'aria-hidden': 'true', text });
+    el.style.left = `${Math.max(2, Math.min(W - 70, x))}px`;
+    el.style.top = `${y}px`;
+    field.append(el);
+    setTimeout(() => el.remove(), 650);
+  }
+  let hurtTimer = 0;
+  function hurt(x, y) {
+    note('-1 life', x, y, 'bad');
+    field.classList.add('gc-hurt');
+    clearTimeout(hurtTimer);
+    hurtTimer = setTimeout(() => field.classList.remove('gc-hurt'), 350);
   }
 
   function hud() {
@@ -93,17 +111,20 @@ export function mount(root, ctx) {
         if (it.kind === 'bomb') {
           lives -= 1; // the buzz is the feel layer's (js/fx.js watches the lives drop)
           it.el.classList.add('hit');
+          hurt(basketX + 8, BASKET_Y - 34);
         } else {
           score += PTS[it.kind];
+          note(`+${PTS[it.kind]}`, basketX + 18, BASKET_Y - 34, 'good');
           if (it.kind === 'crown') store.addLifetime('crowns', 1); // lifetime crowns caught over all rounds
         }
-        removeItem(it);
+        removeItem(it, it.kind === 'bomb' ? 150 : 0);
         hud();
         if (lives <= 0) return finish();
       } else if (it.y > H) {
         if (it.kind !== 'bomb') {
           lives -= 1;
           cue.miss();
+          hurt(it.x, H - 40);
           hud();
           removeItem(it);
           if (lives <= 0) return finish();
@@ -127,6 +148,8 @@ export function mount(root, ctx) {
     if (!ctx.ensurePlayable()) return;
     items.forEach((it) => it.el.remove());
     items = [];
+    field.querySelectorAll('.gc-pop, .gc-item').forEach((el) => el.remove());
+    field.classList.remove('gc-hurt');
     fr.clock.clear();
     basketX = (W - BASKET_W) / 2;
     placeBasket();

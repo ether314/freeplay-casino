@@ -19,6 +19,11 @@ const BOARD_OF = { vaultkey: '.cover-wrap', scratch: '.sc-grid', echo: '.mg-boar
 const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
 // games whose picture takes some play first. Vault Key: cards are tried until one holds the key (the doors light up), then both rows are wrapped into one box
 const PREP = {
+  marbles: async (page) => { // back a marble and start, caught while they are still on the rails
+    await page.locator('.mb-picks button').first().click({ timeout: 4000 });
+    await page.locator('.game .gs-actions button').first().click({ timeout: 4000 });
+    await page.waitForTimeout(1500);
+  },
   ladder: async (page) => { // two rungs up, so the climbed oak and the waiting walnut both show
     for (let i = 0; i < 2; i++) {
       await page.getByRole('button', { name: /^climb$/i }).click({ timeout: 4000 }).catch(() => {});

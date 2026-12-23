@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -983,6 +983,131 @@ def p_plk_peg():
 
 def p_plk_ball():
     bead("plk-ball", "#ff0a37", 0.08, 0.16)
+
+
+# ---------------- Coin Pusher: the coin seen from above (tools/assets/pusher-coin-finish.py writes it), the chrome paddle and the brass shelf
+def p_pusher_coin():
+    front("pusher-coin", 2.06, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 1.3
+    G.coin(1.0, (0, 0, 1.0), (90, 0, 0), "*")
+    for m in bpy.data.materials:  # a star light enough to still read as gold at 30 px
+        col = m.node_tree and m.node_tree.nodes.get("Principled BSDF") and m.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
+        if col and all(abs(col.default_value[i] - G.lin("#8a5608")[i]) < 0.01 for i in range(3)):
+            col.default_value = G.lin("#c4861a")
+
+
+def p_pusher_plate():
+    front("pusher-plate", 1.0, 2.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    chrome = G.textured(G.mat("#d9deea", 0.16, metal=1.0), 30, 0.015, stretch=(1, 1, 8))
+    G.box((0.94, 0.5, 3.94), chrome, (0, 0, 2.0), round_=0.3)
+    G.box((0.22, 0.1, 3.0), G.mat("#c81f4e", 0.14, coat=1.0, emit=0.08), (0, -0.27, 2.0), round_=0.08)
+    for z in (0.3, 3.7):
+        G.sphere(0.17, G.gold(0.2), (0, -0.28, z), scale=(1, 0.5, 1))
+
+
+def p_pusher_shelf():
+    front("pusher-shelf", 13.34, 0.5, True)
+    bpy.context.scene.view_settings.exposure = 0.7
+    brass = G.textured(G.mat("#d8a53c", 0.26, metal=1.0), 24, 0.02, stretch=(10, 1, 1))
+    G.box((13.32, 0.6, 0.98), brass, (0, 0, 0.5), round_=0.2)
+    for x in (-6.2, -3.1, 0.0, 3.1, 6.2):
+        G.sphere(0.17, G.steel(0.2), (x, -0.32, 0.46), scale=(1, 0.45, 1))
+
+
+# ---------------- Marble Race's ramp: a polished brass rail with steel end caps, drawn along each ramp (250 by 12 canvas px)
+def p_mb_rail():
+    front("mb-rail", 25.0, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.9
+    brass = G.mat("#f0bc48", 0.2, metal=1.0, coat=0.4)
+    G.cyl(0.56, 24.2, brass, (0, 0, 1.0), (0, 90, 0), verts=48, round_=0.05)
+    for x in (-12.0, 12.0):
+        G.cyl(0.6, 0.9, G.steel(0.18), (x, 0, 1.0), (0, 90, 0), verts=48, round_=0.25)
+    for x in (-6.0, 0.0, 6.0):
+        G.cyl(0.59, 0.35, G.gold(0.16), (x, 0, 1.0), (0, 90, 0), verts=48, round_=0.05)
+
+
+# ---------------- Weighing Scale: a hanging brass pan (a shallow dish on two bead chains)
+def p_scale_pan():
+    front("scale-pan", 5.6, 1.515, True)
+    bpy.context.scene.view_settings.exposure = 0.8
+    brass = G.textured(G.mat("#d9a83e", 0.24, metal=1.0), 26, 0.02, stretch=(6, 1, 1))
+    dish = [(2.6 * math.cos(a), 0.92 - 0.82 * abs(math.sin(a)) ** 0.8) for a in (math.pi + i * math.pi / 24 for i in range(25))]
+    G.prism(dish, 0.6, brass, (0, 0.3, 0), (90, 0, 0), round_=0.08)
+    G.box((5.36, 0.72, 0.16), G.gold(0.18), (0, -0.02, 0.95), round_=0.07)
+    link = G.gold(0.2)
+    for side in (-1, 1):
+        for i in range(17):
+            t = i / 16
+            G.sphere(0.075 if i % 2 else 0.055, link, (side * 2.46 * (1 - t), -0.05, 1.04 + 1.9 * t))
+    G.ring(0.11, 0.045, link, (0, -0.05, 2.92), (90, 0, 0))
+
+
+# ---------------- Pancake Sort: one pancake seen a little from above, stretched by the game to each pancake's width
+def p_pancake():
+    front("pancake", 7.5, 0.52, True)
+    bpy.context.scene.view_settings.exposure = 0.5
+    dough = G.textured(G.mat("#f3cd7e", 0.55, spec=0.3), 9, 0.5, ("#e9b865", "#f8dc98"), (1, 1, 3), detail=6)
+    crust = G.textured(G.mat("#c47a26", 0.34, coat=0.5), 2.6, 0.35, ("#a9621a", "#dd9838"), (0.6, 1, 1), detail=7)
+    G.cyl(3.72, 0.72, dough, (0, 0, 0.44), verts=96, round_=0.34)
+    G.cyl(3.5, 0.16, crust, (0, 0, 0.8), verts=96, round_=0.08)
+    for o in list(bpy.context.scene.collection.all_objects):
+        if o.type == "MESH" and abs(o.location.z - 0.44) < 0.4 and not o.is_shadow_catcher:
+            o.rotation_euler.x = math.radians(7)
+
+
+# ---------------- Water Jugs: a clear glass, drawn over each jug and its water (nearly clear in the middle, bright at the walls, rim and foot)
+def clear(color, strength, edge):
+    m = bpy.data.materials.new("glass-sheet")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    see, glow, mix, facing, ramp = (nt.nodes.new(t) for t in ("ShaderNodeBsdfTransparent", "ShaderNodeEmission", "ShaderNodeMixShader", "ShaderNodeLayerWeight", "ShaderNodeMapRange"))
+    glow.inputs["Color"].default_value = G.lin(color)
+    glow.inputs["Strength"].default_value = strength
+    facing.inputs["Blend"].default_value = 0.5
+    ramp.inputs["From Min"].default_value, ramp.inputs["From Max"].default_value = 0.35, 1.0
+    ramp.inputs["To Min"].default_value, ramp.inputs["To Max"].default_value = edge
+    nt.links.new(facing.outputs["Facing"], ramp.inputs["Value"])
+    nt.links.new(ramp.outputs["Result"], mix.inputs["Fac"])
+    nt.links.new(see.outputs[0], mix.inputs[1])
+    nt.links.new(glow.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    return m
+
+
+def p_jug_glass():
+    front("jug-glass", 2.1, 1.75, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    wall = G.cyl(1.0, 3.3, clear("#dceeff", 1.0, (0.04, 0.75)), (0, 0, 1.75), verts=96, round_=0)
+    for f in wall.data.polygons:
+        f.use_smooth = True
+    G.ring(1.0, 0.045, clear("#ffffff", 1.1, (0.8, 0.9)), (0, 0, 3.4))
+    G.cyl(1.0, 0.14, clear("#eaf4ff", 1.0, (0.45, 0.8)), (0, 0, 0.1), verts=96, round_=0.04)
+    for x, w, a in ((-0.66, 0.09, 0.5), (-0.46, 0.035, 0.35), (0.72, 0.05, 0.28)):
+        G.box((w, 0.02, 2.75), clear("#ffffff", 1.2, (a, a)), (x, -1.05, 1.75), round_=0.008)
+
+
+# ---------------- Tug of War: a three-strand hemp rope, and the red flag on it (its pole is the middle of the picture)
+def p_tug_rope():
+    front("tug-rope", 18.34, 0.5, True)
+    bpy.context.scene.view_settings.exposure = 0.55
+    hemp = G.textured(G.mat("#c49556", 0.85, spec=0.15), 9, 0.9, ("#a9793c", "#d9ae70"), (3, 1, 1), detail=8)
+    for k in range(3):
+        pts = []
+        for i in range(381):
+            x = -9.5 + i * 0.05
+            a = 2 * math.pi * (x / 1.25 + k / 3)
+            pts.append((x, 0.19 * math.cos(a), 0.5 + 0.19 * math.sin(a)))
+        G.tube(pts, 0.25, hemp, smooth=False)
+
+
+def p_tug_flag():
+    front("tug-flag", 3.0, 1.7, True)
+    bpy.context.scene.view_settings.exposure = 0.45
+    G.cyl(0.085, 3.0, G.gold(0.18), (0, 0, 1.6), verts=24)
+    G.sphere(0.17, G.gold(0.16), (0, 0, 3.15))
+    G.prism([(0.05, 3.0), (1.4, 2.55), (0.05, 1.95)], 0.1, G.mat("#d51f38", 0.4, coat=0.4, emit=0.08), (0, 0.05, 0), (90, 0, 0), round_=0.03)
 
 
 def main():

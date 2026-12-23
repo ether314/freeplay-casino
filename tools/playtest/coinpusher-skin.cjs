@@ -1,5 +1,5 @@
 // The rendered Coin Pusher coin: a top-down gold coin with a milled rim and a raised star, turned to each coin's angle (js/ball-sprite.js spriteCanvas(), assets/coinpusher/coin.webp,
-// made by `tools/assets/cointower-coin.py --elev 90 --square 1 --name coin-top` and tools/assets/pusher-coin-finish.py; art lane, 2026-12-15, queue item 31).
+// made by `tools/assets/game-pieces.py --only pusher-coin` and tools/assets/pusher-coin-finish.py; art lane, 2026-12-15, queue item 31).
 //
 //   node tools/playtest/coinpusher-skin.cjs                run it; exit 1 on any failure; about 20 seconds
 //   CONTROL=1 node tools/playtest/coinpusher-skin.cjs      blocks the picture, so the game paints its own gradient coins; the check must FAIL
