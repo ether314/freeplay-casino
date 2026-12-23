@@ -1962,3 +1962,18 @@ body .view .arcade-page .arcade-now p.arcade-next {
 /* ---- Gem Catch: a trail above a falling thing, longer the faster it falls ---- */
 .gc-item::before { content: ''; position: absolute; left: 35%; right: 35%; bottom: 80%; height: var(--trail, 0px); border-radius: 99px; background: linear-gradient(to top, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); pointer-events: none; }
 .mg.calm .gc-item::before { display: none; }
+
+/* ---- Quick Draw's result: the five times as bars ---- */
+.qd-bars { display: flex; align-items: flex-end; justify-content: center; gap: 8px; flex: none; }
+.qd-bars span { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 30px; }
+.qd-bars i { display: block; width: 16px; border-radius: 4px 4px 2px 2px; background: #a98bff; }
+.qd-bars small { color: #e9dcff; font-size: 0.75rem; line-height: 1.1; }
+.qd-bars .quick i { background: #7cf2b0; }
+.qd-bars .quick small { color: #7cf2b0; font-weight: 800; }
+@media (orientation: landscape) and (max-height: 500px) {
+  body .mg .qd-bars { display: none; }
+}
+/* the narrowest card has no room for both the bars and the next goal */
+@media (max-width: 367px) {
+  .mg .mg-overlay:has(.qd-bars) .mg-next { display: none; }
+}

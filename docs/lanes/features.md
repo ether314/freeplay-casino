@@ -72,12 +72,9 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **Gem Pairs shows the best run's attempts on its start card.** Check: a seeded best shows the number.
-- [ ] **Quick Draw draws its five taps as bars on the result card.** Check: five bars, the quickest marked.
-- [ ] **Lockpick names a first-guess crack as a feat.** Check: a seeded code and a first guess show the line.
-- [ ] **Toasts over the chips after a blackjack hand at 844 by 390, seen once.** `toastclear` failed once on 2026-12-23
-      ("no toast covers a bet control", Add ₿1.00 and ₿5.00) and passed five times alone; the deal is random. Find the
-      hand that does it (a seeded deck or a taller table) and fix `js/features/stack.js`. Check: that hand in `toastclear`.
+- [ ] **Arcade page: sort by "closest to the next star".** Check: a seeded set lists in that order.
+- [ ] **Locked achievements nearest first, with a small bar each.** Check: seeded progress orders them.
+- [ ] **A weekly recap on Monday:** last week's rounds and XP, once. Check: a seeded last week shows one card.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -91,11 +88,12 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 - Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
   are on screen at 320 px.
 - The chest on the lobby strip shows this week's chest count after opening. Check: the toast names it.
-- A weekly recap on Monday: last week's rounds and XP, once. Check: a seeded last week shows one card.
 - Gem Echo's gems sound a different note each, so the order can be heard. Check: four distinct tones are asked of
   `audio.js` (needs a hook from the feel lane).
-- Arcade page: a sort by "closest to the next star". Check: a seeded set lists in that order.
-- Achievements page: the nearest locked ones first, with a small bar each. Check: seeded progress orders them.
+- A shareable-looking "trophy shelf" at the top of Progress: the three rarest unlocks drawn large. Check: seeded unlocks
+  show three.
+- Gem Dig's result names the digs to spare when all gems are found. Check: a seeded field shows the count.
+- The daily challenge card says which games count toward it. Check: each pool entry names them.
 
 ## Decisions
 
@@ -247,6 +245,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Round pictures (2026-12-23).** Quick Draw's card draws the five times as bars, the quickest marked; a code cracked
+  first try says so; Gem Pairs' start card names your best in attempts. Checks: `features.cjs` reaction, firstguess,
+  pairsrecord.
 
 - **Stars, runs and trails (2026-12-23).** The Progress table shows each best's stars; Stack Tower names perfect drops in
   a row (no reward for them); falling things in Gem Catch trail longer the faster they are. Checks: `features.cjs`

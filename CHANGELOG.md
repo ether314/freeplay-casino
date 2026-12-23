@@ -2,6 +2,12 @@
 
 - Shut the Box and Shut the Box Boost: roll, then close tiles that add up to the roll; a mark-the-best-move switch shows the solver's choice.
 
+## Features lane: a picture of your reactions (2026-12-23)
+
+- Quick Draw's result card shows your five times as bars, with the quickest picked out.
+- Cracking Lockpick's code on the first guess is now called out.
+- Gem Pairs tells you your best (fewest attempts) before you start.
+
 ## Games lane: new game Fan-Tan and Fan-Tan Boost
 
 - Fan-Tan and Fan-Tan Boost: beads under a brass bowl, raked away in fours; five kinds of bet, with a board that shows which numbers win, push or lose.

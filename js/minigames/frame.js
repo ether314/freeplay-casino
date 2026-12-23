@@ -163,7 +163,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   stage.addEventListener('pointerdown', guard, true);
   stage.addEventListener('click', guard, true);
 
-  const show = (heading, text, buttons, { fromBoard } = {}) => {
+  const show = (heading, text, buttons, { fromBoard, extra } = {}) => {
     // coins fly once, on the result of the round that earned the third star (Gem Pairs throws its own on every clear)
     const thirdStar = played && starsBefore < 3 && starsFor(id, store.getState().arcade.best[id]) === 3;
     if (thirdStar && id !== 'memory' && !store.getState().settings.reducedEffects) chipBurst(stage, 14);
@@ -171,6 +171,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     overlay.replaceChildren(
       h('h3', { text: heading }),
       h('p', { text }),
+      ...(extra ? [extra] : []), // a game's own picture of the round, under its words
       ...(pick ? [h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` })] : []),
       ...(played ? [standing(id, starsBefore)] : []),
       h(
