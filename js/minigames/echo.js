@@ -185,7 +185,8 @@ export function mount(root, ctx) {
     startRound();
   }
 
-  fr.show('Gem Echo', 'Watch the gems light up, then tap them back in the same order. Each round adds one gem.', [{ label: 'Start', primary: true, onClick: start }]);
+  const held = longestRun(store.getState().arcade.best[ID] || 0);
+  fr.show('Gem Echo', 'Watch the gems light up, then tap them back in the same order. Each round adds one gem.' + (held ? ` Your longest run: ${held} ${held === 1 ? 'gem' : 'gems'}.` : ''), [{ label: 'Start', primary: true, onClick: start }]);
 
   return {
     unmount() {

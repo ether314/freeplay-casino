@@ -2277,6 +2277,22 @@ const scenarios = {
     t.check('the first chest is the biggest so far', xp > 0 && (await fresh.locator('.pg-chest-best').textContent()) === `The biggest held ${xp} XP.`, String(xp));
   },
 
+  async startrecords(t) {
+    // Gem Echo and Lockpick name the record to beat; a new player is told of none, and the Arcade page invites them.
+    const page = await t.page({ seed: { arcade: { best: { echo: 55, lockpick: 80 }, plays: 2, counts: { echo: 1, lockpick: 1 } } } });
+    await open(page, t.base, '#/echo');
+    t.check('Gem Echo names the longest run', /Your longest run: 5 gems\.$/.test(await overlayText(page)), await overlayText(page));
+    await open(page, t.base, '#/lockpick');
+    t.check('Lockpick names the quickest crack', /Your quickest crack: 3 guesses\.$/.test(await overlayText(page)), await overlayText(page));
+    const fresh = await t.page();
+    for (const id of ['echo', 'lockpick']) {
+      await open(fresh, t.base, '#/' + id);
+      t.check(`${id}: a new player is told of no record`, !/Your (longest|quickest)/.test(await overlayText(fresh)));
+    }
+    await open(fresh, t.base, '#/arcade');
+    t.check('the Arcade page invites a first game', (await fresh.locator('.arcade-totals').textContent()) === 'No plays yet. Pick any card and have a go.');
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

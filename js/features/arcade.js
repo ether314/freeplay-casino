@@ -168,7 +168,7 @@ export function mount(root) {
   // Bests add up: the points-scoring bests summed (slabs are left out). Nothing when no such game has a best.
   const bestSum = ARCADE_GAMES.filter((g) => g.unit === 'points' && st.arcade.best[g.id] != null).reduce((sum, g) => sum + st.arcade.best[g.id], 0);
   const bestsText = bestSum > 0 ? `Bests add up to ${bestSum.toLocaleString('en-US')} points.` : '';
-  const totalsText = totalPlays === 0 ? 'No plays yet.' : `${totalPlays} ${totalPlays === 1 ? 'play' : 'plays'}${topPoints > 0 ? ` · best ${topPoints.toLocaleString('en-US')} points` : ''}`;
+  const totalsText = totalPlays === 0 ? 'No plays yet. Pick any card and have a go.' : `${totalPlays} ${totalPlays === 1 ? 'play' : 'plays'}${topPoints > 0 ? ` · best ${topPoints.toLocaleString('en-US')} points` : ''}`;
   const byId = {};
   const rows = ARCADE_GAMES.map((g) => {
     const best = st.arcade.best[g.id];

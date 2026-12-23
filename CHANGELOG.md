@@ -1,3 +1,7 @@
+## Features lane: the record to beat (2026-12-23)
+
+- Gem Echo and Lockpick name your record on their start cards.
+
 ## Features lane: records worth seeing (2026-12-23)
 
 - Stack Tower's start card names your tallest tower.
