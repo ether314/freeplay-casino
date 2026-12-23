@@ -1,3 +1,7 @@
+## Art lane: a real city behind Stack Tower (2026-12-23)
+
+- The night skyline is rebuilt in Blender: three depths of buildings with window grids, water tanks and antennas, a cratered moon with its halo, stars and clouds, in place of one row of flat black blocks.
+
 ## Art lane: a pump at Balloon Pump (2026-12-23)
 
 - Balloon Pump and its Boost have a rendered brass floor pump with a hose to the balloon's knot; its handle strokes as the pumps count up.
