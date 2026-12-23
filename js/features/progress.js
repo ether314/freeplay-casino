@@ -436,9 +436,11 @@ export function rewardStrip() {
   // With none of the week's three waiting to be claimed, how many are done: nothing to press, only where the week stands.
   const goals = h('a', { class: 'pg-strip-link pg-strip-goals', href: '#/progress', onclick: () => sfx('click') });
   const claims = h('div', { class: 'pg-strip-claims' }, rewards.map((r) => r.el), weekly);
+  const notSaved = h('p', { class: 'pg-unsaved', hidden: true, text: 'This browser is not saving: progress ends when you reload or close the page.' });
   const el = h(
     'section',
     { class: 'pg-strip', 'aria-label': 'Rewards' },
+    notSaved,
     h('div', { class: 'pg-strip-level' }, name, bar),
     h('div', { class: 'pg-strip-links' }, progressLink, link('#/arcade', 'Arcade'), goals),
     claims,
@@ -446,6 +448,7 @@ export function rewardStrip() {
   function render() {
     const st = store.getState();
     const lb = levelBar(st.xp);
+    notSaved.hidden = !store.isUnsaved();
     name.textContent = `Level ${lb.level}\u00a0· ${levelTitle(lb.level)}`;
     fill.style.width = lb.pct + '%';
     bar.setAttribute('aria-label', `XP toward level ${lb.level + 1}`);
@@ -770,6 +773,9 @@ export function mount(root, ctx) {
     page.replaceChildren(
       h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
       h('header', { class: 'pg-head' }, h('h1', { text: 'Your numbers' /* UI-W426-2 (cross-lane, features lane): the page opens with its H1; styling kept in minigames.css */ }), h('p', { class: 'muted', text: 'XP, level and achievements never add tokens and never cash out.' })),
+      store.isUnsaved()
+        ? h('p', { class: 'pg-unsaved', text: 'This browser is not saving your progress, so it lasts only until you reload or close the page. Blocked site data or full storage can do this. Export progress, under Settings, keeps a copy.' })
+        : '',
       jump,
       h('div', { class: 'pg-top' }, today, levelBox(st)),
       weeklySection(),

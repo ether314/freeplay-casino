@@ -30,7 +30,8 @@ edges, all fixed (`tools/playtest/money-edges.cjs`). Random Walk had slipped pas
 (fixed; the other 18 NOBET routes take no stake). Second pass of the queue: all clean (simulate-all, leave-check both modes and the Back check, 109 playtests, audit,
 fold 0). Two tabs playing at once lose no stake or payout. leave-check now searches for a paying round, so no staking game is left NOWIN (15 were).
 Dialogs now hold the keyboard themselves (`js/ui.js`, see cross-lane).
-Next: (1) an exact-figure README row for `simulate-slots.mjs` (NOFIGURE); (2) the queue again from item 1 after other lanes' changes.
+`simulate-slots.mjs` now enumerates every stop through the game's own `evaluate()` and fails off 99% (it could not fail before).
+Next: the queue again from item 1 after other lanes' changes.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 

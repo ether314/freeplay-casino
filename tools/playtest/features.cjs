@@ -2862,6 +2862,35 @@ const scenarios = {
     t.check('every ribbon is one line inside its card', got.length >= 4 && bad.length === 0, JSON.stringify(bad.slice(0, 3)));
   },
 
+  async unsaved(t) {
+    // A browser that refuses to write says so on the lobby strip and the Progress page; a normal one says nothing.
+    const plain = await t.page();
+    await open(plain, t.base, '#/');
+    t.check('a browser that saves shows no notice', (await plain.locator('.pg-unsaved:visible').count()) === 0);
+    await plain.context().close();
+    const page = await t.page();
+    await page.addInitScript(() => {
+      const set = Storage.prototype.setItem;
+      window.allowSaving = () => { Storage.prototype.setItem = set; };
+      Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+    });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, t.base, '#/');
+    const strip = page.locator('.pg-strip .pg-unsaved');
+    t.check('the lobby strip says progress is not being saved', await strip.isVisible() && /not saving/.test(await strip.textContent()));
+    t.check('with no sideways scroll at 320', (await overflow(page)) <= 0);
+    if (process.env.SHOTS) await page.locator('.pg-strip').screenshot({ path: `${process.env.SHOTS}/unsaved-strip.png` });
+    await open(page, t.base, '#/progress');
+    t.check('the Progress page says it too', /not saving your progress/.test(await page.locator('.pg-page .pg-unsaved').textContent()));
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/unsaved-page.png` });
+    // once a write goes through, the notice goes
+    await page.evaluate(() => window.allowSaving());
+    await open(page, t.base, '#/');
+    await page.locator('.pg-strip-bonus').click();
+    await page.waitForFunction(() => document.querySelector('.pg-strip .pg-unsaved').hidden, null, { timeout: 3000 }).catch(() => {});
+    t.check('after a write succeeds the notice is gone', await strip.isHidden());
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

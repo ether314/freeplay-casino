@@ -2,6 +2,10 @@
 
 - The four pads were nearly flat squares of color. Each is now a step-cut gem with visible facets, held by gold claws, and it flashes brighter when lit.
 
+## Features lane: a warning when nothing is being saved (2026-12-23)
+
+- If your browser blocks or refuses saving, the lobby and the Progress page now say your progress will not be kept.
+
 ## Art lane: lobby pictures caught up with the games (2026-12-23)
 
 - Eighteen lobby pictures retaken. Orbit Match, Longest Run and Water Jugs now show their new symbols, coins and pitchers. The others mostly take a new background color.
