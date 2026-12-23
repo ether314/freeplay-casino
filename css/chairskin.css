@@ -14,3 +14,4 @@ html body .sch-row .sch-seat.c3 { background-image: linear-gradient(#fff6e2, #ff
 html body .sch-row .sch-seat.c4 { background-image: linear-gradient(#fff6e2, #fff6e2), url('../assets/pieces/chair-5.webp'); }
 /* a couple side by side: both chairs glow gold */
 html body .sch-row .sch-seat.pair { outline: 0; box-shadow: none; filter: drop-shadow(0 0 2px #ffe08a) drop-shadow(0 0 6px rgba(242, 199, 92, 0.95)); }
+html body .sch-row .sch-seat::after { content: none; }  /* the chair is its own render: no flat gloss over it (css/glossskin.css) */

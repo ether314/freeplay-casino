@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1286,6 +1286,85 @@ def p_chair_5():
 
 def p_chair_empty():
     chair("chair-empty", "#3a3444", lit=False)
+
+
+# ---------------- Rope Knots: a coil of dyed rope for each numbered end, and an overhand knot in hemp for a tied pair
+def twisted(path, strand, offset, pitch, m):
+    """Three strands laid around `path` (a list of points, about 0.04 units apart)."""
+    from mathutils import Vector
+    pts = [Vector(q) for q in path]
+    lanes, s = ([], [], []), 0.0
+    for i, q in enumerate(pts):
+        if i:
+            s += (q - pts[i - 1]).length
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        n = t.cross(Vector((0, 1, 0)))
+        n = (n if n.length > 1e-3 else t.cross(Vector((1, 0, 0)))).normalized()
+        b = t.cross(n)
+        for k in range(3):
+            a = 2 * math.pi * (s / pitch + k / 3)
+            lanes[k].append(tuple(q + offset * (math.cos(a) * n + math.sin(a) * b)))
+    for lane in lanes:
+        G.tube(lane, strand, m, smooth=False)
+
+
+def coil(name, color):
+    front(name, 3.0, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.4
+    dyed = G.textured(G.mat(color, 0.8, spec=0.2), 12, 0.7, detail=7)
+    path = []
+    for i in range(801):  # two turns and a bit, winding outwards, each lying a hair over the last
+        u = i / 800
+        a, r = math.pi / 2 - u * 2.25 * 2 * math.pi, 0.66 + 0.6 * u
+        path.append((r * math.cos(a), -0.12 * u, r * math.sin(a)))
+    twisted(path, 0.085, 0.07, 0.5, dyed)
+    G.cyl(0.6, 0.14, G.mat("#fff3da", 0.4, coat=0.5), (0, 0.05, 0), (90, 0, 0), verts=64, round_=0.04)  # the tag the number sits on
+    G.ring(0.6, 0.045, G.gold(0.2), (0, -0.04, 0), (90, 0, 0))
+
+
+def p_coil_1():
+    coil("coil-1", "#e8b43c")
+
+
+def p_coil_2():
+    coil("coil-2", "#35b877")
+
+
+def p_coil_3():
+    coil("coil-3", "#4d8fe8")
+
+
+def p_coil_4():
+    coil("coil-4", "#e8525f")
+
+
+def p_coil_5():
+    coil("coil-5", "#b564b8")
+
+
+def p_coil_6():
+    coil("coil-6", "#ee8c4a")
+
+
+def p_coil_7():
+    coil("coil-7", "#4cbcb0")
+
+
+def p_rope_knot():
+    front("rope-knot", 14.4, -0.33, True)
+    bpy.context.scene.view_settings.exposure = 0.5
+    hemp = G.textured(G.mat("#c49556", 0.85, spec=0.15), 9, 0.9, ("#a9793c", "#d9ae70"), (1, 1, 1), detail=8)
+
+    def knot(t):  # a trefoil, cut at its foot, so it is an overhand knot with two tails
+        return (math.sin(t) + 2 * math.sin(2 * t), -0.85 * math.sin(3 * t), math.cos(t) - 2 * math.cos(2 * t))
+
+    t0, t1 = math.pi + 0.12, 3 * math.pi - 0.12
+    loop = [knot(t0 + (t1 - t0) * i / 500) for i in range(501)]
+    head, tail = loop[0], loop[-1]
+    ease = lambda u: u * u * (3 - 2 * u)  # noqa: E731
+    left = [(-7.2 + (head[0] + 7.2) * i / 180, head[1] * ease(i / 180), -2.6 + (head[2] + 2.6) * ease(i / 180)) for i in range(180)]
+    right = [(tail[0] + (7.2 - tail[0]) * i / 180, tail[1] * (1 - ease(i / 180)), tail[2] + (-2.6 - tail[2]) * ease(i / 180)) for i in range(1, 181)]
+    twisted(left + loop + right, 0.34, 0.27, 1.6, hemp)
 
 
 def main():

@@ -9,6 +9,10 @@
 
 - The basket also moves with the A and D keys.
 
+## Art lane: real rope at Rope Knots (2026-12-23)
+
+- Rope Knots' seven ends are coils of dyed rope with numbered brass tags, and each tied pair shows a hemp knot.
+
 ## Features lane: arrows, a tick and a buzz (2026-12-23)
 
 - Arrow keys move around Gem Dig and Gem Pairs.
