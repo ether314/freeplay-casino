@@ -1894,6 +1894,32 @@ const scenarios = {
     t.check('a new player sees no last week', (await fresh.locator('.pg-last-week').count()) === 0);
   },
 
+  async digspare(t) {
+    // With every gem found early the card says how many digs were left. With the dice at zero and a counter the gems are
+    // the first three cells.
+    const page = await t.page();
+    await page.addInitScript(() => { let i = 0; Math.random = () => (i++ % 3) / 25 + 0.001; });
+    await open(page, t.base, '#/dig');
+    await start(page);
+    for (let i = 0; i < 3; i++) await page.locator('.gd-cell').nth(i).click();
+    await finished(page, 6000);
+    const text = await overlayText(page);
+    t.check('three gems in three digs leaves nine', / in 3 digs: 90 points and \d+ XP\. 9 digs to spare\.$/.test(text), text);
+  },
+
+  async trophyshelf(t) {
+    // The three unlocks that paid the most XP stand on a shelf; with fewer than three there is no shelf.
+    const page = await t.page({ seed: { achievements: { 'first-round': 400, 'first-win': 300, 'rounds-1000': 100, 'time-10h': 200 } } });
+    await open(page, t.base, '#/progress');
+    const names = await page.locator('.pg-shelf strong').allTextContents();
+    const xp = (await page.locator('.pg-shelf li span.small').allTextContents()).map((s) => parseInt(s.slice(1), 10));
+    t.check('three trophies, the biggest first', names.length === 3 && xp.every((v, i) => !i || v <= xp[i - 1]) && names.includes('Night shift'), JSON.stringify({ names, xp }));
+    const two = await t.page({ seed: { achievements: { 'first-round': 400, 'first-win': 300 } } });
+    await open(two, t.base, '#/progress');
+    t.check('two unlocks make no shelf', (await two.locator('.pg-shelf').count()) === 0);
+    t.check('the table challenge says what counts', /Every round you bet on counts/.test((await two.locator('.pg-counts').textContent()) || ''));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

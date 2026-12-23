@@ -506,6 +506,7 @@ export function mount(root, ctx) {
         { class: 'pg-row', 'data-card': '' },
         h('h3', { text: 'Table challenge' }),
         h('p', { text: challengeLine() }),
+        h('p', { class: 'muted small pg-counts', text: 'Every round you bet on counts. Mini-games and free games do not.' }),
         meter(c.done ? c.goal : Math.min(c.rounds, c.goal), c.goal, "Today's table challenge"),
         h('button', {
           class: 'btn btn-primary',
@@ -564,6 +565,7 @@ export function mount(root, ctx) {
       .sort((x, y) => (y.p ? y.p.value / y.p.goal : 0) - (x.p ? x.p.value / x.p.goal : 0) || x.i - y.i)
       .slice(0, 3);
     const medal = (a, on) => h('span', { class: `pg-medal ${on ? medalFor(a.xp) : 'locked'}`, 'aria-hidden': 'true' });
+    const shelf = ACHIEVEMENTS.filter((a) => st.achievements[a.id]).sort((a, b) => b.xp - a.xp || st.achievements[b.id] - st.achievements[a.id]).slice(0, 3);
     const badges = ACHIEVEMENTS.map((a) => {
       const when = st.achievements[a.id];
       const p = when ? null : achievementProgress(a.id, st);
@@ -613,6 +615,10 @@ export function mount(root, ctx) {
         h('span', { class: 'pg-ach-week', text: achievementsWeekLine(st.achievements) }),
         h('span', { class: 'pg-ach-week-xp', text: achievementsWeekXpLine(st.achievements) }),
       ),
+      // the three unlocks that paid the most XP (the newer first among equals), once there are three
+      shelf.length === 3
+        ? h('ul', { class: 'pg-shelf', 'aria-label': 'Your biggest trophies' }, shelf.map((a) => h('li', {}, medal(a, true), h('strong', { text: a.name }), h('span', { class: 'muted small', text: `+${a.xp} XP` }))))
+        : null,
       h(
         'div',
         { class: 'pg-recent' },

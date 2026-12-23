@@ -2,6 +2,12 @@
 
 - Parking Lot parks rendered cars, seen from above in their own colors, on a dark asphalt street.
 
+## Features lane: a trophy shelf (2026-12-23)
+
+- The Progress page stands your three biggest achievements on a shelf.
+- The table challenge says what counts: every round you bet on, but not mini-games or free games.
+- Gem Dig tells you how many digs you had to spare when you find all three gems.
+
 ## Art lane: struck coins (2026-12-23)
 
 - The coin games' coins are re-rendered: a gold H and a silver T with a reeded edge, a raised rim, beads and a grained field. Their lobby cards show the same coins.
