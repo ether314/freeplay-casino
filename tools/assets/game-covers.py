@@ -1115,6 +1115,52 @@ def octagon(w, h, c):
     return [(-w / 2 + c, -h / 2), (w / 2 - c, -h / 2), (w / 2, -h / 2 + c), (w / 2, h / 2 - c), (w / 2 - c, h / 2), (-w / 2 + c, h / 2), (-w / 2, h / 2 - c), (-w / 2, -h / 2 + c)]
 
 
+def brilliant(shades, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0):
+    """A brilliant cut: table on top, point below, every facet flat and tinted from shades ((color, glow), the table's first) so each flashes alone.
+    At scale 1 it is 2.04 wide, its table 0.48 above the girdle and its point 1.12 below."""
+    mats = [mat(c, 0.04, metal=0.85, coat=1.0, emit=e) for c, e in shades]
+    n = 8
+
+    def circle(r, z, shift):
+        return [(r * math.cos(2 * math.pi * (i + shift) / n), r * math.sin(2 * math.pi * (i + shift) / n), z) for i in range(n)]
+
+    levels = [circle(0.56, 0.48, 0.5), circle(0.83, 0.27, 0.0), circle(1.02, 0.0, 0.5), circle(1.02, -0.08, 0.5), circle(0.56, -0.62, 0.0)]
+    verts = [v for level in levels for v in level] + [(0, 0, -1.12)]
+    faces = [tuple(range(n))]
+    for lv in range(len(levels) - 1):
+        a, b = lv * n, (lv + 1) * n
+        for i in range(n):
+            j = (i + 1) % n
+            if lv == 2:  # the girdle's thin band
+                faces.append((a + i, a + j, b + j, b + i))
+                continue
+            k = i if lv == 1 else j  # the vertex below that sits between a + i and a + j
+            faces.append((a + i, a + j, b + k))
+            faces.append((a + i, b + k, b + (k - 1) % n))
+    apex = len(verts) - 1
+    last = (len(levels) - 1) * n
+    faces.extend((last + i, last + (i + 1) % n, apex) for i in range(n))
+    me = bpy.data.meshes.new("brilliant")
+    me.from_pydata(verts, [], faces)
+    for m in mats:
+        me.materials.append(m)
+    for i, poly in enumerate(me.polygons):
+        poly.material_index = 0 if i == 0 else 1 + (i * 7 + i // 3) % (len(mats) - 1)
+        poly.use_smooth = False
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("brilliant", me)
+    bpy.context.collection.objects.link(o)
+    return place(o, loc, rot, (scale, scale, scale))
+
+
+DIAMOND_SHADES = (("#eaf8ff", 0.45), ("#bfe6ff", 0.3), ("#5fb8ff", 0.35), ("#ffffff", 0.9), ("#8fd0ff", 0.12), ("#3c8fe0", 0.25))
+GOLD_SHADES = (("#fff4c4", 0.45), ("#ffd04a", 0.3), ("#f09a10", 0.3), ("#fffbe8", 0.9), ("#ffc02a", 0.12), ("#c8760a", 0.2))
+
+
 def stone(r, color, loc, rot=(0, 0, 0), squash=(1, 1, 1)):
     m = mat(color, 0.02, coat=1.0, trans=0.35, ior=1.7, emit=0.1, spec=0.9)
     bm = bmesh.new()
@@ -1175,12 +1221,12 @@ def s_catch():
     for z, r in ((0.45, 1.93), (0.85, 2.12)):
         ring(r, 0.05, brass(), (0, 0, z))
     rnd = random.Random(8)
-    for x, y in ((-1.1, 0.0), (0.0, -0.5), (1.1, 0.1), (-0.4, 0.6), (0.6, 0.6), (-0.6, -0.4)):
-        stone(0.55, "#0cb060", (x, y, 0.95 + rnd.uniform(0, 0.25)), (rnd.uniform(0, 90), rnd.uniform(0, 90), 0), (1, 1, 0.85))
-    for x, z, r in ((-1.55, 3.0, 0.5), (0.35, 3.5, 0.5), (1.75, 2.6, 0.42)):
-        stone(r, "#0cc068", (x, 0, z), (rnd.uniform(0, 90), rnd.uniform(0, 90), 20))
+    for x, y in ((-0.6, 0.65), (0.65, 0.6), (-1.15, -0.05), (1.15, 0.05), (0.0, -0.5)):  # the diamonds already caught, heaped
+        brilliant(DIAMOND_SHADES, (x, y, 1.2 + rnd.uniform(0, 0.18)), (rnd.uniform(-44, -16), rnd.uniform(-24, 24), rnd.uniform(0, 45)), 0.62)
+    for x, z, r, shades in ((-1.55, 3.0, 0.58, DIAMOND_SHADES), (0.35, 3.45, 0.62, GOLD_SHADES), (1.75, 2.65, 0.5, DIAMOND_SHADES)):  # and three still falling
+        brilliant(shades, (x, 0, z), (-12, rnd.uniform(-16, 16), rnd.uniform(0, 45)), r)
         for dx in (-0.22, 0.2):
-            tube([(x + dx, 0.2, z + r + 0.15), (x + dx, 0.2, z + r + 0.7)], 0.022, mat("#cfffe4", 0.4, emit=1.0), smooth=False)
+            tube([(x + dx, 0.2, z + r * 0.6 + 0.15), (x + dx, 0.2, z + r * 0.6 + 0.7)], 0.022, mat("#dff2ff", 0.4, emit=1.0), smooth=False)
 
 
 def s_stack():
@@ -1208,16 +1254,10 @@ def s_whack():
     for x, y in spots:
         cyl(0.92, 0.03, hole, (x, y, 0.505), round_=0).scale = (1, 0.8, 1)
         ring(0.93, 0.085, brass(), (x, y, 0.52)).scale = (1, 0.8, 1)
-    x, y = spots[3]
-    fur = textured(mat("#8a5630", 0.75, spec=0.25), 40, 0.5, ("#7a4a28", "#9c6a40"))
-    lathe([(0.0, 1.9), (0.3, 1.84), (0.52, 1.66), (0.64, 1.35), (0.68, 0.9), (0.72, 0.4), (0.0, 0.4)], fur, (x, y, 0.1), angle=60)
-    sphere(0.3, mat("#e8c49a", 0.7), (x, y - 0.55, 1.45), (1.2, 0.7, 0.85))
-    sphere(0.14, lacquer("#f06a80", 0.15), (x, y - 0.76, 1.6))
-    for s in (-1, 1):
-        sphere(0.1, lacquer("#0a0806", 0.02), (x + s * 0.24, y - 0.6, 1.84))
-        sphere(0.13, fur, (x + s * 0.5, y - 0.1, 1.85))
-        box((0.1, 0.05, 0.17), ivory(), (x + s * 0.058, y - 0.73, 1.29), round_=0.02)
-        sphere(0.17, mat("#e8a890", 0.6), (x + s * 0.55, y - 0.6, 0.62), (1.1, 1.0, 0.65))
+    # the gems that pop up: a diamond standing out of the front right hole, a smaller gold one just rising from the front left
+    # (tipped away from the camera so each shows its profile, not just its table)
+    brilliant(DIAMOND_SHADES, (spots[3][0], spots[3][1], 1.56), (-26, 8, 12), 0.86)
+    brilliant(GOLD_SHADES, (spots[2][0], spots[2][1], 1.04), (-28, -10, -14), 0.66)
     # the mallet, raised
     wood = maple()
     tube([(-0.2, -0.3, 1.5), (-2.4, -0.9, 2.5)], 0.14, wood, smooth=False)

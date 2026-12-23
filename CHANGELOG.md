@@ -1,3 +1,7 @@
+## Art lane: gems on the Whack-a-Gem and Gem Catch tiles (2026-12-23)
+
+- The lobby pictures of Whack-a-Gem (it showed a mole) and Gem Catch (green pebbles) now show the faceted diamonds and gold gems the games drop.
+
 ## Art lane: faceted gems in the mini-games (2026-12-23)
 
 - Gem Catch, Whack-a-Gem, Gem Dig and Gem Pairs show a new rendered, faceted diamond in place of the flat drawing; Whack-a-Gem's golden gem is its own gold render instead of a tinted diamond. Gem Pairs' other seven symbols are the rendered ones too.

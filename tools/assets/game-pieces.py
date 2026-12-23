@@ -1908,57 +1908,20 @@ def p_pk_pin():
     G.sphere(0.17, G.mat("#ffffff", 0.3, emit=2.4), (-0.22, -0.66, 0.26), scale=(1.3, 0.4, 0.9))  # the glint, so a pin this small still shines
 
 
-# ---------------- the mini-games' gem: a brilliant cut seen from the side, table on top and point below, every facet flat so each one flashes alone
+# ---------------- the mini-games' gem (the cut itself is game-covers.py's brilliant(), which the lobby pictures use too)
 def brilliant(name, shades):
     front(name, 2.16, -0.3, True)
     bpy.context.scene.view_settings.exposure = 0.3
     _cards()
-    mats = [G.mat(c, 0.04, metal=0.85, coat=1.0, emit=e) for c, e in shades]
-    n = 8
-
-    def ring(r, z, shift):
-        return [(r * math.cos(2 * math.pi * (i + shift) / n), r * math.sin(2 * math.pi * (i + shift) / n), z) for i in range(n)]
-
-    levels = [ring(0.56, 0.48, 0.5), ring(0.83, 0.27, 0.0), ring(1.02, 0.0, 0.5), ring(1.02, -0.08, 0.5), ring(0.56, -0.62, 0.0)]
-    verts = [v for level in levels for v in level] + [(0, 0, -1.12)]
-    faces = [tuple(range(n))]
-    for lv in range(len(levels) - 1):
-        a, b = lv * n, (lv + 1) * n
-        for i in range(n):
-            j = (i + 1) % n
-            if lv == 2:  # the girdle's thin band
-                faces.append((a + i, a + j, b + j, b + i))
-                continue
-            k = i if lv == 1 else j  # the vertex below that sits between a + i and a + j
-            faces.append((a + i, a + j, b + k))
-            faces.append((a + i, b + k, b + (k - 1) % n))
-    apex = len(verts) - 1
-    last = (len(levels) - 1) * n
-    faces.extend((last + i, last + (i + 1) % n, apex) for i in range(n))
-    me = bpy.data.meshes.new("brilliant")
-    me.from_pydata(verts, [], faces)
-    for m in mats:
-        me.materials.append(m)
-    for i, poly in enumerate(me.polygons):
-        poly.material_index = 0 if i == 0 else 1 + (i * 7 + i // 3) % (len(mats) - 1)
-        poly.use_smooth = False
-    me.validate()
-    bm = bmesh.new()
-    bm.from_mesh(me)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(me)
-    bm.free()
-    o = bpy.data.objects.new("brilliant", me)
-    bpy.context.collection.objects.link(o)
-    o.rotation_euler = (math.radians(12), 0, math.radians(8))
+    G.brilliant(shades, rot=(12, 0, 8))
 
 
 def p_gem_diamond():
-    brilliant("gem-diamond", [("#eaf8ff", 0.45), ("#bfe6ff", 0.3), ("#5fb8ff", 0.35), ("#ffffff", 0.9), ("#8fd0ff", 0.12), ("#3c8fe0", 0.25)])
+    brilliant("gem-diamond", G.DIAMOND_SHADES)
 
 
 def p_gem_gold():
-    brilliant("gem-gold", [("#fff4c4", 0.45), ("#ffd04a", 0.3), ("#f09a10", 0.3), ("#fffbe8", 0.9), ("#ffc02a", 0.12), ("#c8760a", 0.2)])
+    brilliant("gem-gold", G.GOLD_SHADES)
 
 
 def main():
