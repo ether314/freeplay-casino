@@ -10,6 +10,26 @@ Video Poker (Jacks or Better) and its Boost: deal five, hold, draw. 96.1472% and
 
 Respin Wheel and its Boost: a wheel with two free respins, in Calm and Wild. 96.0000% and 102.0000% exact.
 
+## Features lane: rewards on the lobby, and a reality check that waits for you (2026-12-23)
+
+- A strip under the lobby banner shows your level, an XP bar and links to Progress and Arcade. A ready daily chest, bonus or challenge can be claimed right there. Rewards are XP only.
+- The "Your progress" card is much shorter, with the other lines behind "More", and new players no longer see rows of zeros. Its Continue button is whole again.
+- The reality check no longer picks a choice for you, and a break chosen during a game keeps its lock screen open.
+- Messages that arrive together stack under the header instead of covering each other or the bet buttons. "Your numbers" links to Progress and Arcade.
+
+## Features lane: the Arcade is a wall of game cards with stars (2026-12-23)
+
+- Each mini-game has a card with its picture, your best and one to three stars, with the next star's score. Today's pick and games you have not tried are marked.
+- Today's pick and "Try next" come first; the numbers and the sortable table moved below. On phones and tablets each table row is a small labeled card, so nothing scrolls sideways.
+- Links in sentences are underlined, and a game played once says "played once".
+
+## Features lane: "Your numbers" shows today first and folds the long lists (2026-12-23)
+
+- A Today card holds the daily chest, bonus, table challenge and arcade pick, says how many are done, and links to the pick. Buttons jump to Trophies, Games, History and Settings.
+- Achievements show the three nearest with progress bars and medals; the full list and the older chip history open on request.
+- The level box shows the titles ahead, with new ones at levels 15, 20, 30 and 40. Mini-game totals moved off the chest card to a tile for each game you play.
+- A button you have used reads as used, Reset is red enough to read, Import works from the keyboard, and the page keeps your filter, ticks and focus when it redraws.
+
 ## Games lane: leaving a game mid-round no longer loses your stake (2026-12-23)
 
 - Leaving a game (back to the lobby, or closing or reloading the tab) while a round is running now pays the round, or gives the stake back if the game is still

@@ -477,7 +477,6 @@ body:has(.mg.calm) #main.fx-lose,
   border-radius: 14px;
   background: rgba(20, 10, 40, 0.55);
   border: 1px dashed rgba(255, 226, 138, 0.25);
-  opacity: 0.6;
 }
 .pg-ach.on {
   opacity: 1;
@@ -542,6 +541,90 @@ body:has(.mg.calm) #main.fx-lose,
   display: inline-block;
   margin-top: 6px;
   text-decoration: none;
+}
+/* Continue is a link: left inline, its padding ran under the button below it. The [hidden] rule in app.css still hides it. */
+.pg-card a.pg-continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 2px 10px 8px 0;
+}
+
+/* The compact card: the level and its bar, the two things to do, three counts, the next goal, and the rest behind "More". */
+.pg-barrow { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; margin: 6px 0; }
+.pg-barrow .pg-bar { flex: 1 1 140px; margin: 0; }
+.pg-card.pg-compact p.pg-xp { margin: 0; }
+.pg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.pg-actions > a { flex: 1 1 200px; min-width: 0; }
+.pg-actions > a.pg-continue { flex-grow: 1.4; }
+.pg-card.pg-compact a.pg-continue { margin: 0; padding: 6px 10px; text-align: center; text-decoration: none; font-size: 15px; letter-spacing: 0; }
+.pg-nowrap { white-space: nowrap; }
+.pg-card.pg-compact a.pg-pick { justify-content: center; margin: 0; padding: 6px 12px; text-align: center; text-decoration: none; text-wrap: balance; }
+.pg-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 4px; }
+.pg-card.pg-compact p.pg-stat { margin: 0; padding: 4px 10px; border-radius: 99px; background: var(--kit-tint); color: var(--ink); font: 700 13px/1.4 var(--ui); }
+.pg-card.pg-compact p.pg-next { margin: 0 0 10px; }
+/* "More" sits in the row of counts, and takes a row of its own once it is open. */
+.pg-more[open] { flex-basis: 100%; }
+.pg-more summary { min-height: 44px; display: flex; align-items: center; gap: 8px; width: max-content; padding: 0 10px; cursor: pointer; color: var(--accent-ink); font-weight: 800; }
+.pg-more summary::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.pg-more[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.pg-more summary::-webkit-details-marker { display: none; }
+.pg-more summary:focus-visible { outline: 3px solid #4a22c8; outline-offset: 2px; border-radius: 8px; }
+.pg-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.pg-card.pg-compact a.pg-open { width: auto; margin: 0; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 359px) { .pg-card.pg-compact a.pg-open { padding-left: 10px; padding-right: 10px; } }
+/* Two columns where there is room (css/app.css lays the lobby's card out as two equal ones from 900 px). */
+@media (min-width: 900px) {
+  .lobby > .pg-card.pg-compact { grid-template-areas: 'top top' 'bar bar' 'actions stats' 'next links'; }
+  .lobby > .pg-compact > .pg-card-top { grid-area: top; }
+  .lobby > .pg-compact > .pg-barrow { grid-area: bar; }
+  .lobby > .pg-compact > .pg-actions { grid-area: actions; }
+  .lobby > .pg-compact > .pg-stats { grid-area: stats; align-self: center; margin: 0; }
+  .lobby > .pg-card.pg-compact > p.pg-next { grid-area: next; align-self: center; margin: 0; }
+  .lobby > .pg-compact > .pg-links { grid-area: links; justify-content: flex-end; }
+}
+
+/* ---- The lobby's reward strip: one row under the hero (two or three on a phone) ---- */
+.pg-strip {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 18px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1.5px solid var(--card-line);
+  box-shadow: var(--card-shadow);
+}
+.pg-strip-level { flex: 1 1 130px; min-width: 0; max-width: 340px; }
+.pg-strip-name { display: block; color: var(--accent-ink); font: 400 16px/1.25 var(--fun); }
+.pg-strip .pg-strip-bar { height: 8px; margin: 5px 0 0; }
+.pg-strip-links { display: flex; gap: 6px; }
+.pg-strip-link { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 99px; background: var(--kit-tint); color: var(--accent-ink); font: 800 14px/1 var(--ui); text-decoration: none; }
+.pg-strip-link:focus-visible { outline: 3px solid #4a22c8; outline-offset: 2px; }
+.pg-strip-claims { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.pg-strip .pg-chip { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 80px; min-height: 44px; padding: 3px 12px; letter-spacing: 0; text-align: center; text-decoration: none; }
+.pg-chip-what { font: 700 12px/1.25 var(--ui); }
+.pg-chip-do { font: 400 15px/1.2 var(--fun); }
+/* The reward just taken rises from where its button was. Not made at all with reduced motion or "Fewer flashes and shakes". */
+.pg-pop { position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%, 0); padding: 4px 10px; border-radius: 99px; background: var(--accent); color: #fff; font: 400 18px/1.3 var(--fun); white-space: nowrap; animation: pg-rise 0.95s ease-out forwards; }
+@keyframes pg-rise {
+  from { opacity: 0; transform: translate(-50%, 8px) scale(0.8); }
+  25% { opacity: 1; transform: translate(-50%, -8px) scale(1.1); }
+  75% { opacity: 1; }
+  to { opacity: 0; transform: translate(-50%, -34px) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-strip .pg-bar i, .pg-compact .pg-bar i { transition: none; }
+}
+@media (max-width: 560px) {
+  .pg-strip { padding: 8px 10px; }
+  .pg-strip-claims { flex: 1 0 100%; margin: 0; }
+  .pg-strip .pg-chip { flex: 1 1 0; min-width: 70px; padding: 3px 4px; }
+  .pg-strip-link { padding: 0 10px; }
 }
 
 @media (max-width: 560px) {
@@ -1368,4 +1451,443 @@ html body .mg .lp-row .lp-digit {
 @media (orientation: landscape) and (max-height: 340px) and (min-width: 520px) {
   body .mg .st-board,
   body .mg .gc-field { transform: scale(0.64); margin-bottom: -137px; }
+}
+
+/* ---- Progress page: the Today card, medals, bars and totals (light page) ---- */
+.pg-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.pg-jump .btn {
+  min-height: 44px;
+  padding: 6px 14px;
+}
+.pg-today > h2 {
+  margin: 0;
+}
+.pg-today-count {
+  font-weight: 800;
+}
+.pg-daily .pg-row {
+  border-top: 1px solid var(--card-line, rgba(90, 60, 170, 0.16));
+  padding-top: 10px;
+  margin-top: 10px;
+}
+/* Each row of the Today card: what it is on the left, its button on the right. */
+.pg-daily .pg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: center;
+}
+.pg-row > * {
+  grid-column: 1 / -1;
+}
+.pg-row > :is(h3, h3 + p) {
+  grid-column: 1;
+}
+.pg-row > :is(button, a.pg-play) {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.pg-row h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.pg-row p {
+  margin: 4px 0;
+}
+.pg-chest-facts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  margin-top: 6px;
+}
+.pg-play {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.pg-meter {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 4px 0;
+  border-radius: 999px;
+  background: #ece5ff;
+  overflow: hidden;
+}
+.pg-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffc928, #ff5fa2);
+}
+.pg-next-title {
+  margin: 8px 0 4px;
+  font-weight: 800;
+}
+.pg-road {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.pg-road li {
+  padding: 6px 0;
+  border-radius: 10px;
+  background: #f3efff;
+  color: var(--ink2, #5d4f80);
+  font-size: 0.75rem;
+}
+.pg-road li.reached {
+  background: #fff0bd;
+  color: var(--ink, #2a1650);
+}
+.pg-road b {
+  display: block;
+  font-size: 0.95rem;
+}
+.pg-week-facts p,
+.pg-ach-facts {
+  margin: 4px 0;
+}
+.pg-ach-facts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+}
+.pg-h4 {
+  margin: 14px 0 8px;
+  font-size: 1rem;
+  color: var(--ink, #2a1650);
+}
+.pg-almost,
+.pg-career {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.pg-near,
+.pg-career li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  align-content: start;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--card-line, rgba(90, 60, 170, 0.16));
+  background: #fff;
+}
+.pg-near .pg-medal {
+  grid-row: span 3;
+}
+.pg-near > :not(.pg-medal) {
+  grid-column: 2;
+}
+.pg-career li {
+  align-items: start;
+}
+.pg-career li[hidden] {
+  display: none;
+}
+.pg-career img {
+  border-radius: 10px;
+  object-fit: cover;
+}
+.pg-career p {
+  margin: 2px 0;
+}
+.pg-career a {
+  font-weight: 800;
+  color: var(--accent-ink, #5226d9);
+  display: inline-block;
+  min-height: 24px;
+}
+.pg-medal {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.55), 0 1px 3px rgba(40, 20, 80, 0.3);
+}
+.pg-medal.bronze { background: linear-gradient(160deg, #f0b27a, #a8602a); }
+.pg-medal.silver { background: linear-gradient(160deg, #f4f6fb, #9aa3b8); }
+.pg-medal.gold { background: linear-gradient(160deg, #ffe58a, #d99a00); }
+.pg-medal.locked { background: #d9d3e8; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.6); }
+.pg-ach:not(.on) strong {
+  color: var(--ink2, #5d4f80);
+}
+.pg-ach-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 16px;
+  margin-bottom: 10px;
+}
+.pg-ach-tools .pg-locked-only {
+  min-height: 44px;
+  margin: 0;
+}
+.pg-more {
+  min-height: 44px;
+  margin: 6px 0;
+}
+.pg-page .pg-table td.num {
+  white-space: nowrap;
+}
+/* A spent button must not look like a live one. */
+body .view .pg-page .btn.btn-primary:disabled {
+  background: #efecf7;
+  border-color: #d9d2ee;
+  color: #5d4f80;
+  box-shadow: none;
+  text-shadow: none;
+  filter: none;
+  opacity: 1;
+}
+/* Reset is the one destructive button: a red that reads on white (it was pale pink, made for the old dark page). */
+body .view .pg-page .btn.btn-danger,
+body .view .pg-page .btn.btn-danger:hover {
+  color: #a8261a;
+  border-color: #d4574a;
+}
+body .view .pg-page .btn.btn-danger:hover {
+  background: #fdecea;
+}
+/* Level and Today sit side by side from tablet width; each is as tall as its own content. */
+.pg-top > * {
+  align-self: start;
+}
+@media (min-width: 761px) {
+  .pg-weekly-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pg-weekly-row {
+    align-content: start;
+  }
+}
+@media (max-width: 359px) {
+  .pg-road {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- Arcade page: today's strip, a card for each game, then the numbers ---- */
+.arcade-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 14px;
+}
+.arcade-now p {
+  margin: 6px 0;
+}
+.arcade-now .arcade-pick {
+  flex: 1 1 220px;
+}
+.arcade-now :is(.arcade-next, .arcade-continue) {
+  flex: 1 1 100%;
+}
+/* Links inside a sentence look like links. */
+.arcade-page :is(.arcade-next, .arcade-continue, .arcade-achs, .arcade-level) a {
+  color: var(--accent-ink, #5226d9);
+  text-decoration: underline;
+  font-weight: 700;
+}
+.arcade-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 700px) {
+  .arcade-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+.arcade-cards li {
+  display: grid;
+}
+.arcade-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 8px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1.5px solid var(--card-line, rgba(90, 60, 170, 0.16));
+  background: #fff;
+  box-shadow: var(--card-shadow, 0 2px 8px rgba(60, 30, 120, 0.12));
+  color: var(--ink, #2a1650);
+  text-decoration: none;
+}
+.arcade-card:hover {
+  border-color: #e0a000;
+}
+.arcade-card > :not(img, .arcade-ribbons) {
+  margin: 2px 10px 0;
+}
+.arcade-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 510 / 312;
+  object-fit: cover;
+}
+.arcade-ribbons {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.arcade-ribbon {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: #ffe37a;
+  color: #5a3b00;
+}
+.arcade-ribbon.new {
+  background: #fff;
+  color: #5226d9;
+}
+.arcade-card-name {
+  font-family: var(--fun);
+  font-weight: 400;
+  font-size: 1.05rem;
+}
+.arcade-stars i {
+  font-style: normal;
+  font-size: 1.15rem;
+  color: #d9d3e8;
+}
+.arcade-stars i.on {
+  color: #e8a400;
+}
+.arcade-card-best {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.arcade-card-next {
+  color: var(--ink2, #5d4f80);
+  font-size: 0.75rem;
+}
+.arcade-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  column-gap: 14px;
+}
+@media (min-width: 700px) {
+  .arcade-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.arcade-stats p {
+  margin: 4px 0;
+}
+.arcade-stats p:empty {
+  display: none;
+}
+.arcade-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.arcade-tools .btn {
+  min-height: 44px;
+  margin: 0;
+}
+
+/* Narrower than a full table: each game is a small card of labeled cells, and the headings become a row of sort buttons. */
+@media (max-width: 900px) {
+  .view .pg-arcade :is(table, thead, tbody) {
+    display: block;
+    width: 100%;
+  }
+  .view .pg-arcade thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    padding: 6px 10px;
+  }
+  .view .pg-arcade thead th {
+    display: block;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  .view .pg-arcade thead th:not([data-sort]) {
+    display: none;
+  }
+  .view .pg-arcade thead .arcade-sort {
+    display: inline-block;
+    width: auto !important;
+    min-height: 44px;
+    padding: 0 4px;
+    margin: 0;
+  }
+  .view .pg-arcade tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 8px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--card-line, rgba(90, 60, 170, 0.16));
+  }
+  .view .pg-arcade tbody tr[hidden] {
+    display: none;
+  }
+  body .view .pg-arcade tbody tr td {
+    display: block;
+    height: auto;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    background: none;
+  }
+  body .view .pg-arcade tbody tr td:is(:first-child, .pg-recent) {
+    grid-column: 1 / -1;
+  }
+  .view .pg-arcade tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink2, #5d4f80);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .view .pg-arcade tbody tr.arcade-suggested {
+    background: #fff6d6;
+  }
+}
+/* The pick button is a full button here: undo the negative margins app.css gave the old small one, which now overlap "Try next". */
+body .view .arcade-page a.arcade-play-pick {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: 4px;
+  padding-block: 10px;
+}
+body .view .arcade-page .arcade-now p.arcade-next {
+  margin-top: 16px; /* its link has a 52px tap box that reaches 14px above the line */
 }

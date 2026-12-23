@@ -1,10 +1,11 @@
-// The Progress page (#/progress) and the small progress card in the lobby: level, daily bonus, achievements,
+// The Progress page (#/progress), and the reward strip and small progress card in the lobby: level, daily bonus, achievements,
 // chip history and settings. Everything here is local and play money: XP and points never become tokens.
 import * as store from '../store.js';
-import { h, fmt, fmtSigned, modal, toast } from '../ui.js';
+import { h, fmt, fmtSigned, modal, reducedMotion, toast } from '../ui.js';
+import { sfx } from '../audio.js';
 import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts } from './achievements.js';
 import { WEEKLY_POOL, challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
-import { levelTitle } from './levels.js';
+import { LEVEL_TITLES, levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
 import { bestNote } from './arcade.js';
 
@@ -12,6 +13,21 @@ const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pa
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points', dig: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
+// The game that earns each arcade achievement, so the "Next" line can offer a way to go and play it.
+const PLAYS_AT = { 'whack-30': 'whack', 'whack-100': 'whack', 'stack-10': 'stack', 'stack-25': 'stack', 'match-100': 'memory', 'memory-120': 'memory', 'reaction-500': 'reaction', 'catch-150': 'catch', 'strike-150': 'strike', 'echo-204': 'echo', 'dig-90': 'dig', 'lockpick-80': 'lockpick' };
+const HISTORY_SHOWN = 8; // history rows shown until "Show all"
+const count = (n, one, many = one + 's') => `${n || 0} ${(n || 0) === 1 ? one : many}`;
+// The lifetime counters of each mini-game, each on its own line. A line at zero stays in the page but hidden.
+const CAREER = {
+  stack: [['pg-stack-slabs', 'slabs', (n) => `${count(n, 'slab')} stacked.`]],
+  memory: [['pg-memory-games', 'memoryGames', (n) => `${count(n, 'game')} finished.`], ['pg-memory-pairs', 'pairs', (n) => `${count(n, 'pair')} found.`]],
+  reaction: [['pg-reaction-games', 'reactionGames', (n) => `${count(n, 'game')} finished.`], ['pg-reaction-taps', 'taps', (n) => `${count(n, 'tap')}.`]],
+  catch: [['pg-catch-games', 'catchGames', (n) => `${count(n, 'game')} finished.`], ['pg-catch-crowns', 'crowns', (n) => `${count(n, 'crown')} caught.`]],
+  echo: [['pg-echo-rounds', 'echoRounds', (n) => `${count(n, 'round')} cleared.`]],
+  lockpick: [['pg-lockpick-games', 'lockpickGames', (n) => `${count(n, 'game')} finished.`], ['pg-guesses', 'guesses', (n) => `${count(n, 'guess', 'guesses')} made.`], ['pg-lockpick-cracks', 'cracks', (n) => `${count(n, 'code')} cracked.`]],
+  dig: [['pg-dig-gems', 'gems', (n) => `${count(n, 'gem')} found.`]],
+};
+const medalFor = (xp) => (xp >= 50 ? 'gold' : xp >= 25 ? 'silver' : 'bronze');
 
 
 const levelBar = (xp) => {
@@ -24,10 +40,18 @@ const levelBar = (xp) => {
 
 /** Totals per local day from the chip ledger: bets, wins, net (wins minus bets) and daily top-ups. Newest day first.
  *  Top-ups are not part of net: they are play money added by the daily tokens, not something won at a table. */
-/** Today's arcade pick and whether its bonus is in, for the daily bonus block. */
+/** Today's arcade pick and whether its bonus is in, for the Today card. The game's name is a link to it. */
 function pickLine(st) {
   const day = store.today();
-  return `Today's pick: ${GAME_NAMES[dailyPickId(day)]}. ${st.pickDay === day ? 'Bonus claimed today.' : `Play it for +${PICK_XP} XP, once.`}`;
+  const id = dailyPickId(day);
+  return h('p', { class: 'pg-pick-line' }, "Today's pick: ", h('a', { href: '#/' + id, text: GAME_NAMES[id] }), `. ${st.pickDay === day ? 'Bonus claimed today.' : `Play it for +${PICK_XP} XP, once.`}`);
+}
+
+/** A bar for a counted goal. */
+function meter(value, goal, label) {
+  const bar = h('i');
+  bar.style.width = `${goal > 0 ? Math.min(100, Math.round((value / goal) * 100)) : 0}%`;
+  return h('span', { class: 'pg-meter', role: 'progressbar', 'aria-label': label, 'aria-valuemin': '0', 'aria-valuenow': String(value), 'aria-valuemax': String(goal) }, bar);
 }
 
 /** The newest unlocked achievements, newest first: [{ def, when }]. Pure: takes the saved unlock times. */
@@ -127,6 +151,7 @@ function weeklySection() {
     const p = store.weeklyProgress(c);
     const button = h('button', {
       class: 'btn btn-primary pg-weekly-claim',
+      'data-k': 'weekly-' + c.id,
       text: p.claimed ? 'Claimed' : p.done ? `Claim ${c.xp} XP` : `Claim ${c.xp} XP when met`,
       disabled: !p.done || p.claimed,
       onclick: () => {
@@ -137,6 +162,7 @@ function weeklySection() {
     return h('li', { class: 'pg-weekly-row' + (p.claimed ? ' on' : ''), 'data-id': c.id },
       h('strong', { text: c.text.replace(/ (\S+)$/, '\u00a0$1') }),
       h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week\u00a0· ${c.xp} XP` }),
+      meter(Math.min(p.value, p.goal), p.goal, c.text),
       c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
       button);
   });
@@ -147,15 +173,12 @@ function weeklySection() {
   const glance = h('p', { class: 'pg-week-line small', text: `This week so far: ${w.rounds} table rounds, ${fmt(w.wagered)} wagered, ${w.payouts} payouts.` });
   const weekGames = (w.games || []).length;
   const weekGamesLine = h('p', { class: 'pg-week-games small', text: weekGames ? `${weekGames} ${weekGames === 1 ? 'mini-game' : 'mini-games'} played this week.` : '' });
-  return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges" },
-    glance,
-    weekXpLine,
-    resetLine,
-    weekGamesLine,
+  return h('section', { class: 'pg-weekly', 'aria-label': "This week's challenges", 'data-card': '' },
     h('h2', { class: 'pg-h3', text: "This week's challenges" }),
     h('p', { class: 'muted small', text: 'Three a week, the same for everyone on the same week. Missing a week costs nothing, and each one pays its XP once.' }),
     h('p', { class: 'muted small pg-days-left', text: daysLeftLabel(daysLeftInWeek()) }),
-    h('ul', { class: 'pg-weekly-list' }, rows));
+    h('ul', { class: 'pg-weekly-list' }, rows),
+    h('div', { class: 'pg-week-facts muted' }, glance, weekXpLine, weekGamesLine, resetLine));
 }
 
 /** One row per local day: bets, wins, net and top-ups. Empty until there is some history. */
@@ -225,19 +248,21 @@ export function xpToNext(xp) {
 export function progressCard() {
   const levelEl = h('strong', { class: 'pg-level' });
   const bar = h('i');
-  const line = h('p', { class: 'muted small' });
-  const floorLine = h('p', { class: 'muted small pg-floor' });
-  const triedLine = h('p', { class: 'muted small pg-tried' });
-  const latestLine = h('p', { class: 'muted small pg-latest' });
-  const recap = h('p', { class: 'pg-recap small' });
+  const xpLine = h('p', { class: 'muted small pg-xp' });
+  const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
+  const pickLink = h('a', { class: 'btn btn-ghost pg-pick small', href: '#/' });
+  // Three chips, one sentence each. A count of zero is hidden (or, for achievements, worded as what there is to earn).
+  const achievedLine = h('p', { class: 'pg-stat pg-achieved' });
+  const triedLine = h('p', { class: 'pg-stat pg-tried' });
+  const floorLine = h('p', { class: 'pg-stat pg-floor' });
   const nextLine = h('p', { class: 'pg-next small' });
-  const xpLine = h('p', { class: 'muted small' });
   const readyLine = h('p', { class: 'pg-ready small' });
   const weekXpLine = h('p', { class: 'muted small pg-week-xp' });
   const mostLine = h('p', { class: 'pg-most small' });
   const chestLine = h('p', { class: 'pg-chest-card small' });
-  const continueLink = h('a', { class: 'btn btn-primary pg-continue', href: '#/' });
-  const pickLink = h('a', { class: 'pg-pick small', href: '#/' });
+  const bonusLine = h('p', { class: 'muted small pg-bonus-line' });
+  const latestLine = h('p', { class: 'muted small pg-latest' });
+  const recap = h('p', { class: 'pg-recap small' });
   const render = () => {
     const st = store.getState();
     const lb = levelBar(st.xp);
@@ -247,23 +272,35 @@ export function progressCard() {
     const ready = readyWeekly(st.week);
     readyLine.textContent = ready ? `${ready} weekly challenge${ready > 1 ? 's' : ''} ready to claim` : '';
     readyLine.hidden = !ready;
-    weekXpLine.textContent = `This week: +${weekClaimedXp(st.week)} XP from challenges.`;
+    const weekXp = weekClaimedXp(st.week);
+    weekXpLine.textContent = `This week: +${weekXp} XP from challenges.`;
+    weekXpLine.hidden = !weekXp;
     const top = mostPlayed(st.arcade.counts);
     mostLine.textContent = top ? `Most played: ${GAME_NAMES[top] || top}\u00a0· ${st.arcade.counts[top]} ${st.arcade.counts[top] === 1 ? 'play' : 'plays'}` : '';
     mostLine.hidden = !top;
     const range = `${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP`;
     const chestsWeek = st.week.chests || 0;
     chestLine.textContent = (store.canOpenChest() ? `Chest waiting: ${range}` : `Chest opened today (${range})`) + (chestsWeek ? `\u00a0· ${chestsWeek} this week` : '');
-    const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
-    line.textContent = `${achievementCount()} of ${ACHIEVEMENTS.length} achievements\u00a0· ${dailyLine()}`;
-    floorLine.textContent = daysLine(st.stats.days || 0);
+    bonusLine.textContent = dailyLine();
+    const got = achievementCount();
+    achievedLine.textContent = got ? `${got} of ${ACHIEVEMENTS.length} achievements` : `${ACHIEVEMENTS.length} achievements to earn`;
+    const days = st.stats.days || 0;
+    floorLine.textContent = daysLine(days);
+    floorLine.hidden = !days;
     const tried = ARCADE_IDS.filter((id) => (st.arcade.counts?.[id] || 0) > 0).length;
     triedLine.textContent = `${tried} of ${ARCADE_IDS.length} mini-games tried`;
+    triedLine.hidden = !tried;
     // The newest unlock of any group, or nothing before the first one.
     const newest = Object.entries(st.achievements || {}).sort((a, b) => b[1] - a[1])[0];
     const newestDef = newest ? ACHIEVEMENTS.find((a) => a.id === newest[0]) : null;
     latestLine.textContent = newestDef ? `Latest: ${newestDef.name}.` : '';
-    recap.textContent = `This visit: +${store.sessionXp()} XP, ${store.getSession().rounds} ${store.getSession().rounds === 1 ? 'round' : 'rounds'}`;
+    latestLine.hidden = !newestDef;
+    const xpNow = store.sessionXp();
+    const rounds = store.getSession().rounds;
+    // Mini-games add XP but no table rounds, so a visit of only those names the XP alone.
+    recap.textContent = rounds || !xpNow ? `This visit: +${xpNow} XP, ${rounds} ${rounds === 1 ? 'round' : 'rounds'}` : `This visit: +${xpNow} XP`;
+    recap.hidden = !rounds && !xpNow;
+    const next = ACHIEVEMENTS.find((a) => !store.hasAchievement(a.id));
     const nextFraction = next ? achievementProgress(next.id, st) : null;
     nextLine.textContent = (next ? `Next: ${next.name}. ${next.text}${nextFraction ? ` ${nextFraction.text}.` : ''}` : 'Every achievement is unlocked.').replace(/ (\S+)$/, '\u00a0$1');
     const pickId = dailyPickId(store.today());
@@ -273,32 +310,93 @@ export function progressCard() {
     continueLink.hidden = !last;
     if (last) {
       continueLink.href = '#/' + last;
-      continueLink.textContent = `Continue: ${GAME_NAMES[last] || last}\u00a0· best ${st.arcade.best[last] ?? 0}`;
+      // one span holds the whole label (the link is a flex box, which would drop the spaces between parts), and the name has
+      // its own inside it, so that it never breaks at a hyphen ("Whack-a-Gem"). The text reads the same.
+      continueLink.replaceChildren(h('span', {}, 'Continue: ', h('span', { class: 'pg-nowrap', text: GAME_NAMES[last] || last }), `\u00a0· best ${st.arcade.best[last] ?? 0}`));
     }
   };
   const off = store.subscribe(render);
   render();
   const el = h(
     'section',
-    { class: 'pg-card', 'aria-label': 'Your progress' },
+    { class: 'pg-card pg-compact', 'aria-label': 'Your progress' },
     h('div', { class: 'pg-card-top' }, h('span', { class: 'pg-eyebrow', text: 'YOUR PROGRESS' }), levelEl),
-    h('div', { class: 'pg-bar', role: 'presentation' }, bar),
-    xpLine,
-    readyLine,
-    weekXpLine,
-    mostLine,
-    chestLine,
-    line,
-    floorLine,
-    triedLine,
-    latestLine,
-    recap,
+    h('div', { class: 'pg-barrow' }, h('div', { class: 'pg-bar', role: 'presentation' }, bar), xpLine),
+    h('div', { class: 'pg-actions' }, continueLink, pickLink),
+    h('div', { class: 'pg-stats' }, achievedLine, triedLine, floorLine,
+      h('details', { class: 'pg-more' }, h('summary', { text: 'More' }), readyLine, weekXpLine, mostLine, chestLine, bonusLine, latestLine, recap)),
     nextLine,
-    pickLink,
-    continueLink,
-    h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Achievements, chip history and settings' }),
-    h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade: every mini‑game and what to try next' }), // UI-L159-1 (cross-lane, ui lane): a non-breaking hyphen keeps "mini-game" on one line at 390 px
+    h('div', { class: 'pg-links' },
+      h('a', { class: 'btn btn-ghost pg-open', href: '#/progress', text: 'Progress and settings' }),
+      h('a', { class: 'btn btn-ghost pg-open', href: '#/arcade', text: 'Arcade' })),
   );
+  return { el, dispose: off };
+}
+
+/** A one-row reward strip for the lobby, under the hero at every size: the level and its XP bar, links to Progress and Arcade,
+ *  and a button for each reward that is ready now (the daily chest, the daily bonus, today's finished challenge). Finished
+ *  weekly challenges link to the Progress page, where they are claimed. XP only. Returns { el, dispose } like progressCard().
+ *  It uses neither .pg-card nor .pg-open, which the lobby's own layout and order checks look for. */
+export function rewardStrip() {
+  const name = h('strong', { class: 'pg-strip-name' });
+  const fill = h('i');
+  const bar = h('div', { class: 'pg-bar pg-strip-bar', role: 'progressbar', 'aria-valuemin': '0' }, fill);
+  const link = (href, text) => h('a', { class: 'pg-strip-link', href, text, onclick: () => sfx('click') });
+  const progressLink = link('#/progress', 'Progress');
+  const chip = (what, value) => [h('span', { class: 'pg-chip-what', text: what }), ' ', h('span', { class: 'pg-chip-do', text: value })];
+  // One entry per reward that is claimed here: what it says, when it is ready, how to take it, and the toast after.
+  const rewards = [
+    { cls: 'pg-strip-chest', what: 'Chest', value: 'Open', label: 'Chest: open today\u2019s chest', ready: () => store.canOpenChest(), take: () => store.openChest(), said: (xp) => `The chest held ${xp} XP` },
+    { cls: 'pg-strip-bonus', what: 'Bonus', value: `+${store.DAILY_BONUS_XP} XP`, label: `Bonus +${store.DAILY_BONUS_XP} XP: claim the daily bonus`, ready: () => store.canClaimDailyBonus(), take: () => store.claimDailyBonus(), said: (xp) => `+${xp} XP daily bonus` },
+    { cls: 'pg-strip-challenge', what: 'Challenge', value: `+${store.CHALLENGE_XP} XP`, label: `Challenge +${store.CHALLENGE_XP} XP: claim today\u2019s challenge`, ready: () => store.challenge().ready, take: () => store.claimChallenge(), said: (xp) => `+${xp} XP for today's challenge` },
+  ];
+  const take = (r) => {
+    // read before claiming: the claim re-renders the strip at once and hides this button
+    const chipAt = r.el.getBoundingClientRect();
+    const stripAt = el.getBoundingClientRect();
+    const hadFocus = document.activeElement === r.el;
+    const xp = r.take();
+    if (!xp) return render(); // taken meanwhile (another day, another tab): just redraw
+    sfx('coin'); // the same sound as a claim on the Progress page
+    toast(r.said(xp));
+    if (!reducedMotion() && !store.getState().settings.reducedEffects) {
+      const pop = h('span', { class: 'pg-pop', 'aria-hidden': 'true', text: `+${xp} XP` });
+      pop.style.left = chipAt.left - stripAt.left + chipAt.width / 2 + 'px';
+      pop.style.top = chipAt.top - stripAt.top + 'px';
+      el.append(pop);
+      setTimeout(() => pop.remove(), 1000);
+    }
+    // the button is gone: keep the keyboard in the strip, on the next reward or the Progress link
+    if (hadFocus) (rewards.find((x) => !x.el.hidden)?.el || progressLink).focus({ preventScroll: true });
+  };
+  for (const r of rewards) r.el = h('button', { class: `btn btn-primary pg-chip ${r.cls}`, type: 'button', 'aria-label': r.label, onclick: () => take(r) }, chip(r.what, r.value));
+  const weeklyCount = h('span', { class: 'pg-chip-do' });
+  const weekly = h('a', { class: 'btn btn-ghost pg-chip pg-strip-weekly', href: '#/progress', onclick: () => sfx('click') }, h('span', { class: 'pg-chip-what', text: 'Weekly' }), ' ', weeklyCount);
+  const claims = h('div', { class: 'pg-strip-claims' }, rewards.map((r) => r.el), weekly);
+  const el = h(
+    'section',
+    { class: 'pg-strip', 'aria-label': 'Rewards' },
+    h('div', { class: 'pg-strip-level' }, name, bar),
+    h('div', { class: 'pg-strip-links' }, progressLink, link('#/arcade', 'Arcade')),
+    claims,
+  );
+  function render() {
+    const st = store.getState();
+    const lb = levelBar(st.xp);
+    name.textContent = `Level ${lb.level}\u00a0· ${levelTitle(lb.level)}`;
+    fill.style.width = lb.pct + '%';
+    bar.setAttribute('aria-label', `XP toward level ${lb.level + 1}`);
+    bar.setAttribute('aria-valuemax', lb.need);
+    bar.setAttribute('aria-valuenow', lb.now);
+    for (const r of rewards) r.el.hidden = !r.ready();
+    const ready = readyWeekly(st.week);
+    weekly.hidden = !ready;
+    weeklyCount.textContent = `${ready} ready`;
+    weekly.setAttribute('aria-label', `Weekly ${ready} ready: claim on the Progress page`);
+    claims.hidden = !ready && rewards.every((r) => r.el.hidden);
+  }
+  const off = store.subscribe(render);
+  render();
   return { el, dispose: off };
 }
 
@@ -306,53 +404,234 @@ export function progressCard() {
 export function mount(root, ctx) {
   const page = h('section', { class: 'pg-page' });
   root.append(page);
+  // What the player has chosen on this page outlives its re-renders: the history filter, the two achievement boxes and
+  // the two "Show all" lists.
   let filter = 'all'; // chip history filter: all | bet | win | claim
+  let only = null; // achievements shown: null (all) | 'locked' | 'unlocked'
+  let allAchievements = false;
+  let allHistory = false;
 
-  function render() {
-    const st = store.getState();
-    const lb = levelBar(st.xp);
-    const history = store.getHistory().filter((e) => filter === 'all' || e.k === filter).slice(0, 40);
-    const days = dailyTotals(store.getHistory());
-    const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Daily tokens']].map(([id, label]) =>
-      h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; render(); } }),
+  /** The Today card: the four things that come back each day. XP only; a missed day costs nothing. */
+  function todayCard(st) {
+    const day = store.today();
+    const c = store.challenge();
+    const bonusOpen = store.canClaimDailyBonus();
+    const chestOpen = store.canOpenChest();
+    const done = [!bonusOpen, !chestOpen, c.done, st.pickDay === day].filter(Boolean).length;
+    const pickId = dailyPickId(day);
+    const chestsOpened = st.stats.chests || 0;
+    return h(
+      'div',
+      { class: 'pg-daily pg-today', 'data-card': '' },
+      h('h2', { class: 'pg-eyebrow', text: 'TODAY' }),
+      h('p', { class: 'pg-today-count', text: `${done} of 4 done` }),
+      h(
+        'div',
+        { class: 'pg-row pg-chest', 'data-card': '' },
+        h('h3', { text: 'Daily chest' }),
+        h('p', { text: chestOpen ? 'A chest is waiting: open it for a random 10 to 50 XP.' : 'Opened today. The next chest is tomorrow.' }),
+        h('button', {
+          class: 'btn btn-primary pg-chest-open',
+          'data-k': 'chest',
+          text: chestOpen ? 'Open the chest' : 'Opened today',
+          disabled: !chestOpen,
+          onclick: () => {
+            const xp = store.openChest();
+            if (xp) toast(`The chest held ${xp} XP`);
+          },
+        }),
+        h(
+          'div',
+          { class: 'pg-chest-facts muted small' },
+          h('span', { text: 'XP only, once a day. It never adds to your balance.' }),
+          h('span', { class: 'pg-chests-opened', hidden: !chestsOpened, text: chestsLine(chestsOpened) }),
+          h('span', { class: 'pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
+          h('span', { class: 'pg-chest-last', text: lastChestLine(st.chestDay) }),
+          h('span', { class: 'pg-chest-xp', text: chestsOpened || st.stats.chestXp ? chestXpText(st.stats.chestXp || 0, chestsOpened) : '' }),
+        ),
+      ),
+      h(
+        'div',
+        { class: 'pg-row', 'data-card': '' },
+        h('h3', { text: 'Daily bonus' }),
+        h('p', { text: dailyLine() }),
+        h('button', {
+          class: 'btn btn-primary',
+          'data-k': 'bonus',
+          text: bonusOpen ? 'Claim 25 XP' : 'Claimed today',
+          disabled: !bonusOpen,
+          onclick: () => {
+            const xp = store.claimDailyBonus();
+            if (xp) toast(`+${xp} XP daily bonus`);
+          },
+        }),
+        h('p', { class: 'muted small', text: 'The daily bonus is XP. Your balance still tops up once a day, as before.' }),
+      ),
+      h(
+        'div',
+        { class: 'pg-row', 'data-card': '' },
+        h('h3', { text: 'Table challenge' }),
+        h('p', { text: challengeLine() }),
+        meter(c.done ? c.goal : Math.min(c.rounds, c.goal), c.goal, "Today's table challenge"),
+        h('button', {
+          class: 'btn btn-primary',
+          'data-k': 'challenge',
+          text: c.done ? 'Done today' : `Claim ${store.CHALLENGE_XP} XP`,
+          disabled: !c.ready,
+          onclick: () => {
+            const xp = store.claimChallenge();
+            if (xp) toast(`+${xp} XP for today's challenge`);
+          },
+        }),
+        h('p', { class: 'muted small', text: `Play ${store.CHALLENGE_ROUNDS} table rounds in one day (mini-games do not count). Once a day, for XP.` }),
+      ),
+      h(
+        'div',
+        { class: 'pg-row', 'data-card': '' },
+        h('h3', { text: 'Arcade pick' }),
+        pickLine(st),
+        st.pickDay === day ? null : h('a', { class: 'btn btn-ghost pg-play', 'data-k': 'pick', href: '#/' + pickId, text: `Play ${GAME_NAMES[pickId]}` }),
+        h('p', { class: 'muted small pg-picks-claimed', text: picksLine(st.stats.picks || 0) }),
+      ),
     );
-    const claimBtn = h('button', {
-      class: 'btn btn-primary',
-      text: store.canClaimDailyBonus() ? 'Claim 25 XP' : 'Claimed today',
-      disabled: !store.canClaimDailyBonus(),
-      onclick: () => {
-        const xp = store.claimDailyBonus();
-        if (xp) toast(`+${xp} XP daily bonus`);
-      },
-    });
+  }
 
-    // The list is built once per render; the checkbox above hides the unlocked rows in place.
-    const achs = h('ul', { class: 'pg-achs' });
-    // Two boxes filter the list in place: Locked only and Unlocked only (ticking one unticks the other).
-    const applyAchFilter = () => achs.querySelectorAll('.pg-ach').forEach((li) => {
-      li.hidden = (lockedBox.checked && li.classList.contains('on')) || (unlockedBox.checked && !li.classList.contains('on'));
-    });
-    const lockedBox = h('input', { type: 'checkbox', class: 'pg-locked-box', onchange: () => { if (lockedBox.checked) unlockedBox.checked = false; applyAchFilter(); } });
-    const unlockedBox = h('input', { type: 'checkbox', class: 'pg-unlocked-box', onchange: () => { if (unlockedBox.checked) lockedBox.checked = false; applyAchFilter(); } });
+  /** The level box: where the player stands, and the titles ahead. */
+  function levelBox(st) {
+    const lb = levelBar(st.xp);
+    const at = LEVEL_TITLES.reduce((found, [from], i) => (lb.level >= from ? i : found), 0);
+    const first = Math.max(0, Math.min(at - 1, LEVEL_TITLES.length - 5));
+    const ahead = LEVEL_TITLES[at + 1];
+    const bar = h('i');
+    bar.style.width = `${lb.pct}%`;
+    return h(
+      'div',
+      { class: 'pg-level-box' },
+      h('span', { class: 'pg-eyebrow', text: 'LEVEL' }),
+      h('strong', { class: 'pg-big', text: String(lb.level) }),
+      h('p', { class: 'pg-title', text: levelTitle(lb.level) }),
+      h('div', { class: 'pg-bar' }, bar),
+      h('p', { class: 'muted small', text: `${lb.now} of ${lb.need} XP to level ${lb.level + 1}\u00a0· ${st.xp} XP total` }),
+      h('p', { class: 'small pg-next-title', text: ahead ? `${ahead[1]} at level ${ahead[0]}` : 'You hold the highest title.' }),
+      h(
+        'ol',
+        { class: 'pg-road', 'aria-label': 'Level titles' },
+        LEVEL_TITLES.slice(first, first + 5).map(([from, name]) => h('li', { class: lb.level >= from ? 'reached' : '' }, h('b', { text: String(from) }), h('span', { text: name }))),
+      ),
+      h('p', { class: 'muted small pg-days', text: daysLine(st.stats.days || 0) }),
+    );
+  }
+
+  /** The achievements: the three nearest, then the whole list behind "Show all". */
+  function trophies(st, heading) {
+    const locked = ACHIEVEMENTS.filter((a) => !st.achievements[a.id]);
+    const near = locked
+      .map((a, i) => ({ a, i, p: achievementProgress(a.id, st) }))
+      .sort((x, y) => (y.p ? y.p.value / y.p.goal : 0) - (x.p ? x.p.value / x.p.goal : 0) || x.i - y.i)
+      .slice(0, 3);
+    const medal = (a, on) => h('span', { class: `pg-medal ${on ? medalFor(a.xp) : 'locked'}`, 'aria-hidden': 'true' });
     const badges = ACHIEVEMENTS.map((a) => {
       const when = st.achievements[a.id];
+      const p = when ? null : achievementProgress(a.id, st);
       return h(
         'li',
         { class: 'pg-ach' + (when ? ' on' : '') },
+        medal(a, !!when),
         h('strong', { text: a.name }),
         h('span', { class: 'muted small', text: a.text.replace(/ (\S+)$/, '\u00a0$1') }),
-        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()}\u00a0· +${a.xp} XP` : (() => { const pr = achievementProgress(a.id, st); return pr ? `Locked\u00a0· ${pr.text}\u00a0· ${a.xp} XP` : `Locked\u00a0· ${a.xp} XP`; })() }),
+        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()}\u00a0· +${a.xp} XP` : p ? `Locked\u00a0· ${p.text}\u00a0· ${a.xp} XP` : `Locked\u00a0· ${a.xp} XP` }),
+        p ? meter(p.value, p.goal, a.name) : null,
       );
     });
-    achs.append(...badges);
+    const achs = h('ul', { class: 'pg-achs', id: 'pg-achs' }, badges);
+    const more = h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-achievements', 'aria-controls': 'pg-achs', onclick: () => { allAchievements = !allAchievements; show(); } });
+    const box = (kind, cls, label) => {
+      const input = h('input', { type: 'checkbox', class: cls, 'data-k': kind, onchange: () => { only = input.checked ? kind : null; if (only) allAchievements = true; show(); } });
+      return { input, label: h('label', { class: 'pg-locked-only' }, input, h('span', { text: ` ${label}` })) };
+    };
+    const lockedBox = box('locked', 'pg-locked-box', 'Locked only');
+    const unlockedBox = box('unlocked', 'pg-unlocked-box', 'Unlocked only');
+    // The list is built once per render; the boxes and the button change what shows in place.
+    function show() {
+      lockedBox.input.checked = only === 'locked';
+      unlockedBox.input.checked = only === 'unlocked';
+      badges.forEach((li) => { li.hidden = (only === 'locked' && li.classList.contains('on')) || (only === 'unlocked' && !li.classList.contains('on')); });
+      achs.hidden = !allAchievements;
+      more.setAttribute('aria-expanded', String(allAchievements));
+      more.textContent = allAchievements ? 'Show fewer' : `Show all ${ACHIEVEMENTS.length} achievements`;
+    }
+    show();
+    const recent = recentAchievements(st.achievements);
+    const next = nextAchievement(st.achievements);
+    return [
+      heading,
+      nextHint(next),
+      next && PLAYS_AT[next.id] ? h('p', { class: 'small pg-next-play' }, h('a', { href: '#/' + PLAYS_AT[next.id], text: `Play ${GAME_NAMES[PLAYS_AT[next.id]]}` })) : null,
+      h('p', { class: 'muted small pg-ach-groups', text: groupCounts(st.achievements).map((g) => `${g.name} ${g.got} of ${g.total}`).join('\u00a0· ') }),
+      h(
+        'p',
+        { class: 'muted small pg-ach-facts' },
+        h('span', { class: 'pg-ach-xp', text: `${achievementXp(st.achievements)} XP from achievements` }),
+        h('span', { class: 'pg-ach-week', text: achievementsWeekLine(st.achievements) }),
+        h('span', { class: 'pg-ach-week-xp', text: achievementsWeekXpLine(st.achievements) }),
+      ),
+      h(
+        'div',
+        { class: 'pg-recent' },
+        h('span', { class: 'pg-eyebrow', text: 'RECENT' }),
+        recent.length
+          ? h('ul', { class: 'pg-recent-list' }, recent.map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${new Date(when).toLocaleDateString()}` }))))
+          : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
+      ),
+      near.length ? h('h3', { class: 'pg-h4', text: 'Almost there' }) : null,
+      near.length
+        ? h('ul', { class: 'pg-almost' }, near.map(({ a, p }) => h('li', { class: 'pg-near' }, medal(a, false), h('strong', { text: a.name }), h('span', { class: 'muted small', text: p ? p.text : a.text }), p ? meter(p.value, p.goal, a.name) : null)))
+        : null,
+      h('div', { class: 'pg-ach-tools' }, lockedBox.label, unlockedBox.label, more),
+      achs,
+    ];
+  }
 
-    const rows = history.map((e) => {
+  /** The mini-games' lifetime counters, one tile for each game played. */
+  function career(st) {
+    return [
+      h('h3', { class: 'pg-h4', text: 'Mini-game totals' }),
+      h('p', { class: 'muted small pg-perfects', text: `Perfect games: ${st.stats.perfects || 0}.` }),
+      ARCADE_IDS.some((id) => st.arcade.counts?.[id] || (CAREER[id] || []).some(([, key]) => st.stats[key])) ? null : h('p', { class: 'muted small', text: 'Each game you play gets its totals here.' }),
+      h(
+        'ul',
+        { class: 'pg-career' },
+        ARCADE_IDS.map((id) => {
+          const plays = st.arcade.counts?.[id] || 0;
+          const lines = (CAREER[id] || []).map(([cls, key, text]) =>
+            h('p', { class: `muted small ${cls}`, hidden: !st.stats[key] }, h('span', { class: 'sr-only', text: `${GAME_NAMES[id]}: ` }), text(st.stats[key] || 0)));
+          const none = !plays && !(CAREER[id] || []).some(([, key]) => st.stats[key]);
+          return h(
+            'li',
+            { 'data-id': id, hidden: none },
+            h('img', { src: `assets/tables/cover-${id}.webp`, alt: '', loading: 'lazy', width: '64', height: '64' }),
+            h('div', {}, h('a', { href: '#/' + id, text: GAME_NAMES[id] }), h('p', { class: 'muted small', text: count(plays, 'play') }), lines),
+          );
+        }),
+      ),
+    ];
+  }
+
+  function render() {
+    const st = store.getState();
+    const history = store.getHistory().filter((e) => filter === 'all' || e.k === filter).slice(0, 40);
+    const days = dailyTotals(store.getHistory());
+    const filterBtns = [['all', 'All'], ['bet', 'Bets'], ['win', 'Wins'], ['claim', 'Daily tokens']].map(([id, label]) =>
+      h('button', { class: 'btn btn-ghost pg-filter' + (filter === id ? ' on' : ''), 'data-k': 'filter-' + id, 'aria-pressed': filter === id ? 'true' : 'false', text: label, onclick: () => { filter = id; render(); } }),
+    );
+
+    const rows = history.map((e, i) => {
       const game = e.g ? (ctx.games.find((g) => g.id === e.g)?.name ?? GAME_NAMES[e.g] ?? e.g) : 'Lobby';
       const signed = e.k === 'bet' ? -e.a : e.a;
       const time = new Date(e.t);
       return h(
         'tr',
-        {},
+        { hidden: !allHistory && i >= HISTORY_SHOWN },
         h('td', { class: 'small muted', text: time.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) }),
         h('td', { text: KIND[e.k] || e.k }),
         h('td', { text: game }),
@@ -361,7 +640,7 @@ export function mount(root, ctx) {
       );
     });
 
-    const quiet = h('input', { type: 'checkbox', checked: !!st.settings.quietToasts, onchange: (e) => store.setSetting('quietToasts', e.target.checked) });
+    const quiet = h('input', { type: 'checkbox', 'data-k': 'quiet', checked: !!st.settings.quietToasts, onchange: (e) => store.setSetting('quietToasts', e.target.checked) });
     // The ten most played games, with lifetime totals for each.
     const gameRows = store.getGameStats().slice(0, 10).map((g) => {
       const net = g.won - g.wagered;
@@ -375,86 +654,38 @@ export function mount(root, ctx) {
       );
     });
 
-    const calm = h('input', { type: 'checkbox', checked: !!st.settings.reducedEffects, onchange: (e) => store.setSetting('reducedEffects', e.target.checked) });
+    const calm = h('input', { type: 'checkbox', 'data-k': 'calm', checked: !!st.settings.reducedEffects, onchange: (e) => store.setSetting('reducedEffects', e.target.checked) });
+    const importInput = h('input', { type: 'file', accept: 'application/json,.json', 'aria-label': 'Import a progress file', hidden: true, onchange: importProgressFile });
 
+    const heads = {
+      trophies: h('h2', { class: 'pg-h3', text: `Achievements\u00a0· ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
+      games: h('h2', { class: 'pg-h3', text: 'Your games' }),
+      history: h('h2', { class: 'pg-h3', text: 'Chip history' }),
+      settings: h('h2', { class: 'pg-h3', text: 'Settings' }),
+    };
+    const today = todayCard(st);
+    const targets = { Today: today, Trophies: heads.trophies, Games: heads.games, History: heads.history, Settings: heads.settings };
+    // These scroll rather than link: the address's # names the screen the app is on.
+    const jump = h(
+      'nav',
+      { class: 'pg-jump', 'aria-label': 'Jump to a part of this page' },
+      Object.entries(targets).map(([label, el]) => h('button', { class: 'btn btn-ghost', 'data-k': 'jump-' + label, text: label, onclick: () => {
+        el.style.scrollMarginTop = `${(document.querySelector('.topbar')?.offsetHeight || 0) + 8}px`;
+        el.setAttribute('tabindex', '-1');
+        el.scrollIntoView({ block: 'start' });
+        el.focus({ preventScroll: true });
+      } })),
+    );
+
+    const active = page.contains(document.activeElement) ? document.activeElement.dataset.k : null;
     page.replaceChildren(
       h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }),
       h('header', { class: 'pg-head' }, h('h1', { text: 'Your numbers' /* UI-W426-2 (cross-lane, features lane): the page opens with its H1; styling kept in minigames.css */ }), h('p', { class: 'muted', text: 'XP, level and achievements never add tokens and never cash out.' })),
-      h(
-        'div',
-        { class: 'pg-top' },
-        h('div', { class: 'pg-level-box' }, h('span', { class: 'pg-eyebrow', text: 'LEVEL' }), h('strong', { class: 'pg-big', text: String(lb.level) }), h('p', { class: 'pg-title', text: levelTitle(lb.level) }), h('div', { class: 'pg-bar' }, h('i', { style: `width:${lb.pct}%` })), h('p', { class: 'muted small', text: `${lb.now} of ${lb.need} XP to level ${lb.level + 1}\u00a0· ${st.xp} XP total` })),
-        h(
-          'div',
-          { class: 'pg-daily' },
-          h('span', { class: 'pg-eyebrow', text: 'TODAY\u2019S CHALLENGE' }),
-          h('p', { text: challengeLine() }),
-          h('button', {
-            class: 'btn btn-primary',
-            text: `Claim ${store.CHALLENGE_XP} XP`,
-            disabled: !store.challenge().ready,
-            onclick: () => {
-              const xp = store.claimChallenge();
-              if (xp) toast(`+${xp} XP for today's challenge`);
-            },
-          }),
-          h('p', { class: 'muted small', text: `Play ${store.CHALLENGE_ROUNDS} table rounds in one day (mini-games do not count). Once a day, for XP.` }),
-        ),
-        h(
-          'div',
-          { class: 'pg-daily pg-chest' },
-          h('span', { class: 'pg-eyebrow', text: 'DAILY CHEST' }),
-          h('p', { text: store.canOpenChest() ? 'A chest is waiting: open it for a random 10 to 50 XP.' : 'Opened today. The next chest is tomorrow.' }),
-          h('button', {
-            class: 'btn btn-primary pg-chest-open',
-            text: store.canOpenChest() ? 'Open the chest' : 'Opened today',
-            disabled: !store.canOpenChest(),
-            onclick: () => {
-              const xp = store.openChest();
-              if (xp) toast(`The chest held ${xp} XP`);
-            },
-          }),
-          h('p', { class: 'muted small', text: 'XP only, once a day. It never adds to your balance.' }),
-          h('p', { class: 'muted small pg-chests-opened', text: chestsLine(st.stats.chests || 0) }),
-          h('p', { class: 'muted small pg-echo-rounds', text: `Gem Echo: ${st.stats.echoRounds || 0} ${(st.stats.echoRounds || 0) === 1 ? 'round' : 'rounds'} cleared.` }),
-          h('p', { class: 'muted small pg-guesses', text: `Lockpick: ${st.stats.guesses || 0} ${(st.stats.guesses || 0) === 1 ? 'guess' : 'guesses'} made.` }),
-          h('p', { class: 'muted small pg-perfects', text: `Perfect games: ${st.stats.perfects || 0}.` }),
-          h('p', { class: 'muted small pg-stack-slabs', text: `Stack Tower: ${st.stats.slabs || 0} ${(st.stats.slabs || 0) === 1 ? 'slab' : 'slabs'} stacked.` }),
-          h('p', { class: 'muted small pg-catch-crowns', text: `Gem Catch: ${st.stats.crowns || 0} ${(st.stats.crowns || 0) === 1 ? 'crown' : 'crowns'} caught.` }),
-          h('p', { class: 'muted small pg-lockpick-cracks', text: `Lockpick: ${st.stats.cracks || 0} ${(st.stats.cracks || 0) === 1 ? 'code' : 'codes'} cracked.` }),
-          h('p', { class: 'muted small pg-reaction-taps', text: `Quick Draw: ${st.stats.taps || 0} ${(st.stats.taps || 0) === 1 ? 'tap' : 'taps'}.` }),
-          h('p', { class: 'muted small pg-lockpick-games', text: `Lockpick: ${st.stats.lockpickGames || 0} ${(st.stats.lockpickGames || 0) === 1 ? 'game' : 'games'} finished.` }),
-          h('p', { class: 'muted small pg-reaction-games', text: `Quick Draw: ${st.stats.reactionGames || 0} ${(st.stats.reactionGames || 0) === 1 ? 'game' : 'games'} finished.` }),
-          h('p', { class: 'muted small pg-catch-games', text: `Gem Catch: ${st.stats.catchGames || 0} ${(st.stats.catchGames || 0) === 1 ? 'game' : 'games'} finished.` }),
-          h('p', { class: 'muted small pg-memory-games', text: `Gem Pairs: ${st.stats.memoryGames || 0} ${(st.stats.memoryGames || 0) === 1 ? 'game' : 'games'} finished.` }),
-          h('p', { class: 'muted small pg-memory-pairs', text: `Gem Pairs: ${st.stats.pairs || 0} ${(st.stats.pairs || 0) === 1 ? 'pair' : 'pairs'} found.` }),
-          h('p', { class: 'muted small pg-dig-gems', text: `Gem Dig: ${st.stats.gems || 0} ${(st.stats.gems || 0) === 1 ? 'gem' : 'gems'} found.` }),
-          h('p', { class: 'muted small pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
-          h('p', { class: 'muted small pg-chest-last', text: lastChestLine(st.chestDay) }),
-          h('p', { class: 'muted small pg-chest-xp', text: chestXpText(st.stats.chestXp || 0, st.stats.chests || 0) }),
-          h('p', { class: 'muted small pg-days', text: daysLine(st.stats.days || 0) }),
-        ),
-        h('div', { class: 'pg-daily' }, h('span', { class: 'pg-eyebrow', text: 'DAILY BONUS' }), h('p', { text: dailyLine() }), claimBtn, h('p', { class: 'muted small', text: 'The daily bonus is XP. Your balance still tops up once a day, as before.' }), h('p', { class: 'muted small pg-pick-line', text: pickLine(st) }), h('p', { class: 'muted small pg-picks-claimed', text: picksLine(st.stats.picks || 0) })),
-      ),
+      jump,
+      h('div', { class: 'pg-top' }, today, levelBox(st)),
       weeklySection(),
-      nextHint(st),
-      h('h2', { class: 'pg-h3', text: `Achievements\u00a0· ${achievementCount()} of ${ACHIEVEMENTS.length}` }),
-      h('p', { class: 'muted small pg-ach-groups', text: groupCounts(st.achievements).map((g) => `${g.name} ${g.got} of ${g.total}`).join('\u00a0· ') }),
-      h('p', { class: 'muted small pg-ach-xp', text: `${achievementXp(st.achievements)} XP from achievements` }),
-      h('p', { class: 'muted small pg-ach-week', text: achievementsWeekLine(st.achievements) }),
-      h('p', { class: 'muted small pg-ach-week-xp', text: achievementsWeekXpLine(st.achievements) }),
-      h(
-        'div',
-        { class: 'pg-recent' },
-        h('span', { class: 'pg-eyebrow', text: 'RECENT' }),
-        recentAchievements(st.achievements).length
-          ? h('ul', { class: 'pg-recent-list' }, recentAchievements(st.achievements).map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${new Date(when).toLocaleDateString()}` }))))
-          : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
-      ),
-      h('label', { class: 'pg-locked-only' }, lockedBox, h('span', { text: ' Locked only' })),
-      h('label', { class: 'pg-locked-only' }, unlockedBox, h('span', { text: ' Unlocked only' })),
-      achs,
-      h('h2', { class: 'pg-h3', text: 'Your games' }),
+      ...trophies(st, heads.trophies).filter(Boolean),
+      heads.games,
       gameRows.length
         ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'Game' }), h('th', { class: 'num', text: 'Rounds' }), h('th', { class: 'num', text: 'Net' }), h('th', { class: 'num', text: 'Biggest win' }))), h('tbody', {}, gameRows)))
         : h('p', { class: 'muted', text: 'No rounds yet. The games you play most will be listed here.' }),
@@ -477,26 +708,37 @@ export function mount(root, ctx) {
         ),
       ),
       h('p', { class: 'muted small pg-bests-total', text: arcadeAllPlaysLine(st.arcade.counts) }),
-      h('h2', { class: 'pg-h3', text: 'Chip history' }),
-      h('p', { class: 'muted small', text: `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser, newest first. Shows up to 40.` }),
+      ...career(st).filter(Boolean),
+      heads.history,
+      h('p', { class: 'muted small', text: st.history.length ? `The last ${Math.min(store.HISTORY_MAX, st.history.length)} moves on this browser are kept; the newest 40 are listed, newest first.` : 'Your bets and wins will be listed here.' }),
       dayTable(days) || '',
       h('div', { class: 'pg-filters' }, filterBtns),
       history.length
         ? h('div', { class: 'pg-table-wrap pg-history' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { text: 'When' }), h('th', { text: 'Move' }), h('th', { text: 'Where' }), h('th', { text: 'Amount' }), h('th', { text: 'Balance after' }))), h('tbody', {}, rows)))
         : h('p', { class: 'muted', text: filter === 'all' ? 'No chips have moved yet. Your first bet will show up here.' : 'No moves of this kind yet.' }),
-      h('h2', { class: 'pg-h3', text: 'Settings' }),
+      history.length > HISTORY_SHOWN ? h('button', { class: 'btn btn-ghost pg-more', 'data-k': 'all-history', 'aria-expanded': String(allHistory), text: allHistory ? 'Show fewer' : `Show all ${history.length} moves`, onclick: () => { allHistory = !allHistory; render(); } }) : '',
+      heads.settings,
       h('label', { class: 'pg-setting' }, calm, h('span', { text: 'Fewer flashes and shakes in mini-games (your system reduce-motion setting is always respected)' })),
       h('label', { class: 'pg-setting' }, quiet, h('span', { text: 'Quiet achievement pop-ups (they are still recorded, and their XP still counts)' })),
       h('div', { class: 'pg-setting pg-transfer' },
-        h('button', { class: 'btn btn-ghost', text: 'Export progress', onclick: exportProgressFile }),
-        h('label', { class: 'btn btn-ghost pg-import' }, 'Import progress', h('input', { type: 'file', accept: 'application/json,.json', 'aria-label': 'Import a progress file', hidden: true, onchange: importProgressFile })),
+        h('button', { class: 'btn btn-ghost', 'data-k': 'export', text: 'Export progress', onclick: exportProgressFile }),
+        h('button', { class: 'btn btn-ghost pg-import', 'data-k': 'import', text: 'Import progress', onclick: () => importInput.click() }),
+        importInput,
         h('span', { class: 'muted small', text: 'Save your XP, achievements, bests, history and challenges to a file, or restore them from one. A file never changes your balance, limits or breaks.' })),
-      h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost btn-danger', text: 'Reset progress…', onclick: confirmReset }) /* UI-L188-1: the one destructive button on the page is marked (cross-lane, ui lane) */, h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
+      h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost btn-danger', 'data-k': 'reset', text: 'Reset progress…', onclick: confirmReset }) /* UI-L188-1: the one destructive button on the page is marked (cross-lane, ui lane) */, h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
     );
+    // A re-render replaced the control that had focus: its new copy takes it. A button that is now spent hands it to its card.
+    if (active) {
+      const again = page.querySelector(`[data-k="${active}"]`);
+      const target = again && again.disabled ? again.closest('[data-card]') : again;
+      if (target) {
+        if (target !== again) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    }
   }
 
-  function nextHint(st) {
-    const a = nextAchievement(st.achievements);
+  function nextHint(a) {
     return h(
       'p',
       { class: 'pg-next muted small' },

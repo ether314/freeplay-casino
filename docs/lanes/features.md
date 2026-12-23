@@ -68,27 +68,20 @@ specifics:
 
 Each item is one cycle and names the check that proves it.
 
-From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent checked every finding; 66 of 67 held). Being
-built now in five sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
+From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent checked every finding; 66 of 67 held). Built in
+sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
 - [ ] **Save safety and rules.** A second tab overwrites the whole save, including a break and the Turbo/Auto off switch;
       a push counts as a win; days on the floor start at 0; three achievements are practically out of reach; import drops
       fields; no rollover past midnight; reset farming.
-- [ ] **Mini-games: input and timing.** High Striker stops on release; rounds run while hidden or under a dialog; two
-      thumbs cancel each other in Whack; answers are covered at once; Start drops keyboard focus; doubled sounds; a double
-      tap spends a turn; the pick line can leak to another game; Striker can be won blind; confusing score copy.
-- [ ] **Mini-games: phones and the light theme.** Fields clipped at 320 to 375 px; Best runs out of its box; Lockpick
-      history and dials; play area below the fold; no catch or miss feedback; the dark title and stats on the light site;
-      text under the result card; reduced effects still throws coins; XP bar and next goal on results.
-- [ ] **Progress page.** The Daily chest card holds every lifetime counter; disabled buttons look live; any tap loses the
-      filter and focus; 9,700 px on a phone; Reset button 1.6:1; locked cards 2.8:1; amounts wrap; loose lines; a Today card;
-      medals and progress bars; level titles past 10.
-- [ ] **Arcade page.** A cabinet of game cards with cover art and stars above the table; the table fits tablets and phones;
-      a heading and a Today block; visible links; "played 1 times".
-- [ ] **Lobby and toasts.** A stray Enter at the reality check closes the floor until midnight; toasts cover each other and
-      the bet buttons; Continue is overlapped; progress and arcade pages are thousands of pixels down; claim rewards in
-      place; the card is a wall of text.
+- [ ] **Lobby strip leaves room for the games.** The strip pushed the first shelf card down (347 to 427 px at 844 by 390,
+      966 to 1098 px at 390 by 844) and its claim chips start below the first phone screen. Make it shorter on short
+      screens, or mount it after the "Jump to the games" button. Check: `features.cjs` rewardstrip, first shelf card inside
+      844 by 390.
+- [ ] **A chest that opens.** A claim on the lobby raises "+N XP" and a toast, but nothing opens. A short lid-open and
+      shake on the chest chip (none with reduced motion or "Fewer flashes and shakes"). Check: `features.cjs` stripclaims
+      sees the class for the moment, stripcalm does not.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -250,6 +243,13 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **The audit's screens, 2026-12-23.** Mini-games act on the press, wait behind dialogs and hidden tabs, show answers
+  before the result card and keep keyboard focus; they sit on the light page, fit 320 px phones and show the level bar and
+  next goal on results. "Your numbers" opens on a Today card with folding lists. The Arcade is a card per game with stars
+  (`js/features/medals.js`) over a table that becomes labeled cards on narrow screens. The lobby has a reward strip and a
+  compact progress card; the reality check chooses nothing by accident and toasts stack under the header. Checks: the new
+  `features.cjs` scenarios (mg*, pgtoday, arcadecards, rewardstrip, stripclaims, compactcard, realitycheck, toast*).
 
 - A covered mini-game board cannot be tabbed to (2026-12-23): the board is `inert` while the start or result card is up, so Tab does not walk into cells hidden under it, and focus that was on the board moves to the card, not to a button (a key still being tapped must not start the next game). The card is a named group. `features.cjs` `cardontop` checks it, including a Gem Dig round played from the keyboard.
 - One-step goals show no fraction (2026-12-23): the lobby card read "Play your first round. 0 of 1 round." (`features.cjs`: nextfraction).

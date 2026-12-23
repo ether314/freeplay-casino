@@ -111,6 +111,23 @@ async function solvePairs(page, tap) {
   await finished(page, 6000);
 }
 
+// Records every "+N XP" pop and toast from now on (both leave after a second or three, sooner than a loaded machine may look).
+const watchRewards = (page) => page.evaluate(() => {
+  window.__sfxLog = [];
+  window.__pops = [];
+  window.__toasts = [];
+  window.__rewardWatch?.disconnect();
+  window.__rewardWatch = new MutationObserver((records) => {
+    for (const r of records) for (const n of r.addedNodes) {
+      if (n.classList?.contains('pg-pop')) window.__pops.push(n.textContent);
+      if (n.classList?.contains('toast')) window.__toasts.push(n.textContent.replace(/\u00a0/g, ' '));
+    }
+  });
+  window.__rewardWatch.observe(document.body, { childList: true, subtree: true });
+});
+const rewardsSeen = (page) => page.evaluate(() => ({ pops: window.__pops, toasts: window.__toasts, sound: window.__sfxLog.some((e) => e.name === 'coin') }));
+const toastBoxes = (page) => page.evaluate(() => [...document.querySelectorAll('.toast')].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent.slice(0, 24), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; }));
+const apart = (list) => list.every((a, i) => list.slice(i + 1).every((b) => a.y + a.h <= b.y || b.y + b.h <= a.y || a.x + a.w <= b.x || b.x + b.w <= a.x));
 const ACH_NAME = { 'first-round': 'First round', 'first-win': 'Winner', 'big-hit': 'Big hit', 'high-roller': 'High roller', 'rounds-100': 'Regular' };
 // ---- scenarios: each gets t = { base, page(opts), check(name, ok, detail) } ------------------------
 const scenarios = {
@@ -448,7 +465,7 @@ const scenarios = {
     await page.locator('a[href="#/arcade"]').first().evaluate((el) => el.click());
     await page.waitForTimeout(300);
     t.check('the Arcade page renders at #/arcade', (await page.locator('.arcade-page').count()) === 1 && (await page.url()).endsWith('#/arcade'));
-    t.check('suggests the least-played game', /Try next: Gem Pairs \(played 0 times\)/.test((await page.locator('.arcade-next').textContent()) || ''), await page.locator('.arcade-next').textContent());
+    t.check('suggests the least-played game', /Try next: Gem Pairs \(not played yet\)/.test((await page.locator('.arcade-next').textContent()) || ''), await page.locator('.arcade-next').textContent());
     const rows = await page.locator('.pg-arcade tbody tr').evaluateAll((trs) => trs.map((tr) => ({ id: tr.dataset.id, best: tr.children[1].textContent.trim(), plays: tr.children[2].textContent.trim() })));
     const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
     t.check('whack shows its best and plays', byId.whack && byId.whack.best === '42 points' && byId.whack.plays === '5', JSON.stringify(byId.whack));
@@ -585,7 +602,7 @@ const scenarios = {
     t.check('three met challenges show "3 weekly challenges ready to claim"', text.trim() === '3 weekly challenges ready to claim', text);
     const none = await t.page({});
     await open(none, t.base, '#/');
-    t.check('with none ready, the line is hidden', !(await none.locator('.pg-ready').isVisible()));
+    t.check('with none ready, the line is hidden', await none.locator('.pg-ready').evaluate((e) => e.hidden));
   },
 
   async unplayed(t) {
@@ -640,7 +657,7 @@ const scenarios = {
     t.check('whack with 9 plays shows "Most played: Whack-a-Gem · 9 plays"', (await page.locator('.pg-most').textContent()).trim() === 'Most played: Whack-a-Gem · 9 plays', await page.locator('.pg-most').textContent());
     const none = await t.page({});
     await open(none, t.base, '#/');
-    t.check('with no plays the line is hidden', !(await none.locator('.pg-most').isVisible()));
+    t.check('with no plays the line is hidden', await none.locator('.pg-most').evaluate((e) => e.hidden));
   },
 
   async achxp(t) {
@@ -827,15 +844,15 @@ const scenarios = {
     const W = await weekly();
     const page = await t.page({ seed: { week: { start: W.weekStart(), rounds: 0, payouts: 0, wagered: 0, games: ['whack'], plays: { whack: 3 }, claimed: [] } } });
     await open(page, t.base, '#/arcade');
-    t.check('three plays this week show "3 this week"', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '3 this week', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
-    t.check('a game not played this week shows nothing', (await page.locator('tr[data-id="catch"] .arcade-week').count()) === 0);
+    t.check('three plays this week read "3" in the This week column', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '3', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
+    t.check('a game not played this week shows a dash', (await page.locator('tr[data-id="catch"] .arcade-week').textContent()).trim() === '—');
     await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('whack', 1, 10); });
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(300);
-    t.check('another play makes it 4', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '4 this week', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
+    t.check('another play makes it 4', (await page.locator('tr[data-id="whack"] .arcade-week').textContent()).trim() === '4', await page.locator('tr[data-id="whack"] .arcade-week').textContent());
     const fresh = await t.page({});
     await open(fresh, t.base, '#/arcade');
-    t.check('a new week shows no weekly counts', (await fresh.locator('.arcade-week').count()) === 0);
+    t.check('a new week shows no weekly counts', (await fresh.locator('.arcade-week').allTextContents()).every((x) => x.trim() === '—'));
   },
 
   async playpick(t) {
@@ -1630,6 +1647,66 @@ const scenarios = {
     t.check('another game gets its own first-play bonus', other.first === true && other.bonus === 15 && (await state(page)).xp === 60, JSON.stringify({ xp: (await state(page)).xp }));
   },
 
+  async realitycheck(t) {
+    // The reality check opens over a live round. A stray Enter or Space, or a tap already on its way, chooses nothing; Tab still
+    // reaches every choice; and a break chosen on a game route leaves the "on a break" lock open.
+    const due = () => page.evaluate(async () => {
+      const m = await import('/js/store.js');
+      for (let i = 0; i < 60; i++) m.tickSecond(); // one minute of play; the app's own one-second timer then opens the check
+    });
+    const shown = () => page.waitForSelector('.modal-backdrop .modal', { timeout: 15000 });
+    const open_ = () => page.locator('.modal-backdrop').count();
+    const brk = async () => (await state(page)).breakUntil || 0;
+    const focused = () => page.evaluate(() => (document.activeElement.textContent || '').trim());
+    const page = await t.page({ seed: { realityMinutes: 1 } });
+    await open(page, t.base, '#/stack');
+    await start(page);
+    await due();
+    await shown();
+    const slabs = () => page.locator('.st-block').count();
+    const before = await slabs();
+    await page.keyboard.press('Space');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+    t.check('Space and Enter at the reality check choose nothing', (await brk()) === 0 && (await open_()) === 1, `breakUntil ${await brk()}, dialogs ${await open_()}`);
+    t.check('nor do they reach the game behind it (no slab drops)', (await slabs()) === before && (await page.locator('.mg-overlay:not([hidden])').count()) === 0, `slabs ${before} then ${await slabs()}`);
+    await page.waitForTimeout(600);
+    await page.keyboard.press('Shift+Tab');
+    t.check('Shift+Tab from the dialog reaches Keep playing, not the page behind', (await focused()) === 'Keep playing', await focused());
+    await page.keyboard.press('Tab');
+    t.check('Tab wraps to the first choice', (await focused()) === 'I am done for today', await focused());
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(300);
+    t.check('Tab to Keep playing, then Enter, carries on', (await brk()) === 0 && (await open_()) === 0, `breakUntil ${await brk()}, dialogs ${await open_()}`);
+
+    // a tap that lands the moment the check appears (the click is made inside the page, the instant the button exists)
+    await page.evaluate(async () => {
+      const m = await import('/js/store.js');
+      await new Promise((done) => {
+        const seen = new MutationObserver(() => {
+          const b = document.querySelector('.modal-actions button');
+          if (!b) return;
+          seen.disconnect();
+          b.click();
+          done();
+        });
+        seen.observe(document.body, { childList: true });
+        for (let i = 0; i < 60; i++) m.tickSecond();
+      });
+    });
+    await page.waitForTimeout(200);
+    t.check('a tap already on its way does not choose', (await brk()) === 0 && (await open_()) === 1, `breakUntil ${await brk()}, dialogs ${await open_()}`);
+
+    // the check was answered on a game route: the lock must stay after the route changes to the lobby
+    await page.waitForTimeout(700);
+    await page.locator('.modal-actions button', { hasText: 'Take 30 minutes' }).click({ timeout: 15000 });
+    await page.waitForTimeout(900);
+    const lock = await page.evaluate(() => ({ title: document.querySelector('.modal.lock h2')?.textContent || '', inside: !!document.activeElement.closest('.modal.lock'), hash: location.hash }));
+    t.check('a break chosen on a game route leaves its lock open, with focus in it', lock.title === 'You are on a break' && lock.inside && lock.hash === '#/' && (await brk()) > Date.now(), JSON.stringify(lock));
+  },
+
   async continuecard(t) {
     // The lobby card links to the mini-game played last, with its best; nothing shows before any play.
     const fresh = await t.page();
@@ -1643,6 +1720,197 @@ const scenarios = {
     await link.click();
     await page.waitForTimeout(300);
     t.check('following it opens the game', (await page.locator('.mg-overlay button', { hasText: 'Start' }).count()) === 1);
+  },
+
+  async continueroom(t) {
+    // A returning player's card: Continue is one whole button, at least 44 px tall, that no other link of the card covers or touches.
+    for (const [width, height] of [[320, 568], [360, 780], [390, 844], [844, 390], [768, 1024], [1280, 800]]) {
+      const page = await t.page({ seed: { lastGame: 'whack', arcade: { best: { whack: 140 }, plays: 3, counts: { whack: 3 } } } });
+      await page.setViewportSize({ width, height });
+      await open(page, t.base, '#/');
+      const r = await page.evaluate(() => {
+        const go = document.querySelector('.pg-continue');
+        const mine = [...go.getClientRects()];
+        const near = [];
+        for (const other of document.querySelectorAll('.pg-card a, .pg-card button')) {
+          if (other === go) continue;
+          for (const b of other.getClientRects()) {
+            // beside is fine; above or below needs a gap of 4 px, so a finger cannot land on the wrong one
+            if (mine.some((a) => a.left < b.right && a.right > b.left && a.top < b.bottom + 4 && a.bottom > b.top - 4)) near.push((other.textContent || '').slice(0, 24));
+          }
+        }
+        return { pieces: mine.length, height: Math.round(go.getBoundingClientRect().height), near };
+      });
+      t.check(`at ${width}x${height} Continue is one button, 44 px or more, clear of the other links`, r.pieces === 1 && r.height >= 44 && r.near.length === 0, JSON.stringify(r));
+      await page.context().close();
+    }
+    const fresh = await t.page({ phone: true });
+    await open(fresh, t.base, '#/');
+    t.check('a new player has no Continue box at all', (await fresh.locator('.pg-continue').evaluate((e) => e.getClientRects().length)) === 0);
+  },
+
+  async numberslinks(t) {
+    // "Your numbers" in the header links to Progress and Arcade, in view without scrolling, so neither page hangs on the card far
+    // down the lobby. A link closes the dialog and the new page keeps the focus; from that page itself it just closes it.
+    for (const [width, height] of [[390, 844], [1280, 800], [1366, 768], [844, 390], [320, 568]]) {
+      const page = await t.page();
+      await page.setViewportSize({ width, height });
+      await open(page, t.base, '#/');
+      for (const [href, again] of [['#/progress', false], ['#/arcade', false], ['#/arcade', true]]) {
+        await page.locator('.numbers-btn').click();
+        const link = page.locator(`.modal a[href="${href}"]`);
+        const box = (await link.count()) ? await link.boundingBox() : null;
+        t.check(`at ${width}x${height} the dialog shows a link to ${href}`, !!box && box.y >= 0 && box.y + box.height <= height && box.height >= 44, JSON.stringify(box));
+        if (!box) break;
+        await link.click();
+        await page.waitForTimeout(300);
+        const after = await page.evaluate(() => ({ hash: location.hash, dialogs: document.querySelectorAll('.modal-backdrop').length, onPage: !!document.activeElement.closest('#main'), focus: document.activeElement.tagName + ' ' + (document.activeElement.textContent || '').trim().slice(0, 20) }));
+        t.check(`at ${width}x${height} ${again ? 'on the arcade page its link just closes the dialog' : `${href} opens, the dialog closes and the page has the focus`}`, after.hash === href && after.dialogs === 0 && (again || after.onPage), JSON.stringify(after));
+      }
+      await page.context().close();
+    }
+  },
+
+  async rewardstrip(t) {
+    // The one-row strip under the hero: level and XP bar, and the links to Progress and Arcade, on the first screens at every
+    // size (the card itself sits far below the games on short desktop windows).
+    for (const [width, height, tallest] of [[390, 844, 125], [1280, 800, 70], [1366, 768, 70], [844, 390, 70]]) {
+      const page = await t.page({ seed: { xp: 1600, lastGame: 'whack' } }); // level 9, the longest title
+      await page.setViewportSize({ width, height });
+      await open(page, t.base, '#/');
+      const r = await page.evaluate(() => {
+        const strip = document.querySelector('.pg-strip');
+        if (!strip) return null;
+        const tiles = document.querySelector('#game-tiles');
+        const head = document.querySelector('.section-head').getBoundingClientRect().top;
+        const links = ['#/progress', '#/arcade'].map((href) => {
+          const a = strip.querySelector(`a[href="${href}"]`);
+          const b = a?.getBoundingClientRect();
+          return !!b && !!(a.compareDocumentPosition(tiles) & Node.DOCUMENT_POSITION_FOLLOWING) && b.height >= 44 && b.width >= 44 && b.top < head;
+        });
+        const bar = strip.querySelector('[role="progressbar"]');
+        return {
+          afterHero: strip.previousElementSibling?.classList.contains('hero'),
+          h: Math.round(strip.getBoundingClientRect().height),
+          level: strip.querySelector('.pg-strip-name').textContent,
+          bar: bar ? [bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemax'), bar.querySelector('i').style.width] : null,
+          links,
+          classes: strip.matches('.pg-card, .pg-open') || !!strip.querySelector('.pg-card, .pg-open'),
+          game: Math.round(document.querySelector('.shelf-card, a.tile').getBoundingClientRect().top + scrollY),
+        };
+      });
+      t.check(`at ${width}x${height} the strip is right under the hero`, !!r && r.afterHero, JSON.stringify(r));
+      if (!r) break;
+      const xp = await page.evaluate(async () => (await import('/js/store.js')).getState().xp); // 1600, plus what unlocks on arrival
+      t.check(`at ${width}x${height} it names the level and fills its bar`, plain(r.level) === 'Level 9 · Table veteran' && JSON.stringify(r.bar) === JSON.stringify([String(xp - 1600), '425', Math.round(((xp - 1600) / 425) * 100) + '%']), JSON.stringify({ xp, ...r }));
+      t.check(`at ${width}x${height} its links to Progress and Arcade are above All games and first in the page`, r.links.every(Boolean), JSON.stringify(r));
+      t.check(`at ${width}x${height} it is ${tallest} px tall or less`, r.h <= tallest, `${r.h} px`);
+      t.check(`at ${width}x${height} it uses neither .pg-card nor .pg-open`, !r.classes);
+      if (width === 1280) t.check('at 1280x800 a game is still on the first screen', r.game < 800, `first game at ${r.game}`);
+      await page.context().close();
+    }
+    // every reward ready at once, on the narrowest phone: nothing overlaps and nothing runs off the side
+    const W = await weekly();
+    const page = await t.page({ seed: { xp: 1600, roundsToday: 12, day: today(), week: { start: W.weekStart(), rounds: 1000, payouts: 1000, wagered: 10000000, games: ['whack', 'stack', 'memory', 'reaction', 'catch'], claimed: [] } } });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await open(page, t.base, '#/');
+    const boxes = await page.evaluate(() => [...document.querySelectorAll('.pg-strip-name, .pg-strip-bar, .pg-strip a, .pg-strip button')].filter((e) => e.getClientRects().length).map((e) => { const b = e.getBoundingClientRect(); return { text: e.textContent.trim().slice(0, 20), x: b.left, y: b.top, w: b.width, h: b.height, inside: b.left >= 0 && b.right <= document.documentElement.clientWidth && e.scrollWidth <= e.clientWidth + 1 }; }));
+    t.check('at 320 the strip holds the level, two links and four rewards', boxes.length === 8, String(boxes.length));
+    t.check('at 320 nothing in the strip overlaps, is cut or leaves the screen', apart(boxes) && boxes.every((b) => b.inside) && (await overflow(page)) <= 0, JSON.stringify(boxes.filter((b) => !b.inside)));
+  },
+
+  async stripclaims(t) {
+    // A reward that is ready is claimed on the lobby: the XP is added, a "+N XP" rises, the button goes and the page stays.
+    const W = await weekly();
+    const seed = { xp: 40, roundsToday: 12, day: today(), week: { start: W.weekStart(), rounds: 1000, payouts: 1000, wagered: 10000000, games: ['whack', 'stack', 'memory', 'reaction', 'catch'], claimed: [] } };
+    const page = await t.page({ seed, phone: true, touch: true });
+    await open(page, t.base, '#/');
+    const shown = () => page.locator('.pg-strip .pg-chip:visible').evaluateAll((els) => els.map((e) => e.textContent.replace(/\u00a0/g, ' ')));
+    t.check('the strip offers what is ready', JSON.stringify(await shown()) === JSON.stringify(['Chest Open', 'Bonus +25 XP', 'Challenge +30 XP', 'Weekly 3 ready']), JSON.stringify(await shown()));
+    t.check('finished weekly challenges link to the Progress page', (await page.locator('.pg-strip-weekly').getAttribute('href').catch(() => null)) === '#/progress');
+    // XP the claim itself added: the change, less what any achievement unlocked by it paid
+    const xpNow = () => page.evaluate(async (k) => {
+      const { ACHIEVEMENTS } = await import('/js/features/achievements.js');
+      const st = JSON.parse(localStorage.getItem(k));
+      return st.xp - ACHIEVEMENTS.filter((a) => (st.achievements || {})[a.id]).reduce((sum, a) => sum + a.xp, 0);
+    }, KEY);
+    for (const [cls, name, saved, lo, hi] of [['chest', 'the chest', 'chestDay', 10, 50], ['bonus', 'the daily bonus', 'dailyBonusDay', 25, 25], ['challenge', 'the challenge', 'challengeDay', 30, 30]]) {
+      const chip = page.locator('.pg-strip-' + cls);
+      if (!(await chip.count())) { t.check(`${name} can be claimed on the lobby`, false, 'no button'); continue; }
+      const before = await xpNow();
+      await watchRewards(page);
+      await chip.tap();
+      await page.waitForTimeout(100);
+      const seen = await rewardsSeen(page);
+      const pop = (seen.pops[0] || '').trim();
+      const paid = Number((pop.match(/^\+(\d+) XP$/) || [])[1]);
+      const st = await state(page);
+      t.check(`${name}: the XP the pop names is added once`, paid >= lo && paid <= hi && (await xpNow()) - before === paid, JSON.stringify({ pop, added: (await xpNow()) - before }));
+      t.check(`${name}: saved as taken today, and the button goes`, st[saved] === today() && !(await chip.isVisible()), JSON.stringify({ day: st[saved] }));
+      t.check(`${name}: a toast and the claim sound say so, on the same page with no money moved`, seen.toasts.some((x) => x.includes(`${paid} XP`)) && seen.sound && st.balance === 10000 && (await page.evaluate(() => location.hash)) === '#/', JSON.stringify({ ...seen, balance: st.balance }));
+    }
+    t.check('the card under it says the chest is opened', ((await page.locator('.pg-chest-card').textContent()) || '').startsWith('Chest opened today'), await page.locator('.pg-chest-card').textContent());
+    await page.waitForTimeout(1200);
+    t.check('the pop is gone after a second', (await page.locator('.pg-pop').count()) === 0);
+    t.check('only the weekly link is left', JSON.stringify(await shown()) === JSON.stringify(['Weekly 3 ready']), JSON.stringify(await shown()));
+
+    // by keyboard: the focus stays in the strip, on the next reward, then on the Progress link
+    const keys = await t.page();
+    await open(keys, t.base, '#/');
+    const focused = () => keys.evaluate(() => (document.activeElement.closest('.pg-strip') ? document.activeElement.textContent.trim() : 'outside: ' + document.activeElement.tagName));
+    if (await keys.locator('.pg-strip-chest').count()) {
+      await keys.locator('.pg-strip-chest').focus();
+      await keys.keyboard.press('Enter');
+      t.check('after a claim by keyboard the focus is on the next reward', (await focused()) === 'Bonus +25 XP', await focused());
+      await keys.keyboard.press('Enter');
+      t.check('after the last one it is on the Progress link', (await focused()) === 'Progress', await focused());
+    } else t.check('after a claim by keyboard the focus stays in the strip', false, 'no button');
+
+    const done = await t.page({ seed: { chestDay: today(), dailyBonusDay: today(), challengeDay: today(), roundsToday: 12, day: today() } });
+    await open(done, t.base, '#/');
+    t.check('with everything taken the strip offers nothing', (await done.locator('.pg-strip').count()) === 1 && (await done.locator('.pg-strip .pg-chip:visible').count()) === 0 && !(await done.locator('.pg-strip-claims').isVisible()));
+  },
+
+  async stripcalm(t) {
+    // No rising "+N XP" with reduced motion, or with "Fewer flashes and shakes"; the claim, its toast and its sound stay.
+    for (const [why, seed, media] of [['reduced motion', null, 'reduce'], ['fewer flashes', { settings: { reducedEffects: true } }, 'no-preference']]) {
+      const page = await t.page(seed ? { seed } : {});
+      await page.emulateMedia({ reducedMotion: media });
+      await open(page, t.base, '#/');
+      if (!(await page.locator('.pg-strip-chest').count())) { t.check(`with ${why} the chest is claimed with no pop`, false, 'no button'); continue; }
+      await watchRewards(page);
+      await page.locator('.pg-strip-chest').click();
+      await page.waitForTimeout(150);
+      const got = await rewardsSeen(page);
+      t.check(`with ${why} the chest is claimed with no pop`, got.pops.length === 0 && got.sound && got.toasts.some((x) => /chest held \d+ XP/.test(x)) && (await state(page)).chestDay === today(), JSON.stringify(got));
+    }
+  },
+
+  async compactcard(t) {
+    // The card is a short summary: header and bar, what to do, three counts, the next goal, and the rest behind "More".
+    const page = await t.page({ seed: { xp: 130, lastGame: 'whack', stats: { days: 12 }, achievements: { 'first-round': 1700000000000, 'whack-30': 1700000100000 }, arcade: { best: { whack: 140 }, plays: 3, counts: { whack: 3 } } } });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, t.base, '#/');
+    const h = () => page.locator('.pg-card').evaluate((e) => Math.round(e.getBoundingClientRect().height));
+    t.check('at 390 a returning player\'s card is 380 px tall or less', (await h()) <= 380, `${await h()} px`);
+    const more = page.locator('.pg-card details.pg-more');
+    t.check('the other lines wait behind "More", closed', (await more.count()) === 1 && !(await more.evaluate((e) => e.open)) && !(await page.locator('.pg-chest-card').isVisible()));
+    t.check('the Continue button keeps the game\'s name on one line', (await page.locator('.pg-continue .pg-nowrap').evaluate((e) => e.getClientRects().length).catch(() => 0)) === 1);
+    if (await more.count()) {
+      await page.locator('.pg-more summary').click();
+      const lines = ['.pg-chest-card', '.pg-most', '.pg-latest'];
+      const open_ = await Promise.all(lines.map((c) => page.locator(c).isVisible()));
+      t.check('"More" shows the chest, most played and latest lines', open_.every(Boolean), JSON.stringify(open_));
+    }
+    for (const [width, height] of [[320, 568], [390, 844]]) {
+      const fresh = await t.page();
+      await fresh.setViewportSize({ width, height });
+      await open(fresh, t.base, '#/');
+      if (await fresh.locator('.pg-more summary').count()) await fresh.locator('.pg-more summary').click();
+      const text = await fresh.locator('.pg-card').innerText();
+      t.check(`at ${width} a new player's card, opened, shows no empty count`, !/\+0\b|\b0 (of|days|rounds|XP)\b/.test(text), text.replace(/\n/g, ' | '));
+      t.check(`at ${width} it says what there is to earn`, /\d+ achievements to earn/.test(text), text.replace(/\n/g, ' | '));
+    }
   },
 
   async weekglance(t) {
@@ -1681,6 +1949,71 @@ const scenarios = {
     await page.waitForTimeout(300);
     const again = await toastsFor(page, 1500);
     t.check('a reload does not repeat it', again.every((x) => !/^Level \d/.test(x)), JSON.stringify(again));
+  },
+
+  async toaststack(t) {
+    // Toasts that arrive together stack in one column: none covers another, also after an older one has gone.
+    for (const [width, height] of [[390, 844], [1280, 800]]) {
+      const page = await t.page({ seed: { xp: 24 } });
+      await page.setViewportSize({ width, height });
+      await open(page, t.base, '#/dice');
+      await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+      await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
+      // the first round with 24 XP brings a level-up and at least one achievement at once
+      await page.waitForFunction(() => document.querySelectorAll('.toast').length >= 2, null, { timeout: 8000 }).catch(() => {});
+      const round = await toastBoxes(page);
+      t.check(`at ${width}px the toasts of one round do not cover each other`, round.length >= 2 && apart(round), JSON.stringify(round));
+      await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {});
+      await page.evaluate(async () => {
+        const ui = await import('/js/ui.js');
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        ui.toast('The first toast of a run');
+        await wait(600);
+        ui.toast('The second toast of a run');
+        await wait(2300); // the first has gone by now, the second is still up
+        ui.toast('A third, after the first has gone');
+      });
+      const late = await toastBoxes(page);
+      t.check(`at ${width}px a toast that follows a removed one does not cover the one still up`, late.length === 2 && apart(late), JSON.stringify(late));
+    }
+  },
+
+  async toastclear(t) {
+    // After a first round, three toasts at once (the most one round brings) stay off the bet controls, the main button and the header.
+    // At 320x568 there is no room for three between the header and the chips, so only the header buttons are asked about there.
+    for (const [width, height] of [[1280, 800], [844, 390], [390, 844], [320, 568], [768, 1024]]) {
+      for (const [route, main] of [['dice', 'Roll'], ['blackjack', 'Deal'], ['slots', 'SPIN']]) {
+        const page = await t.page();
+        await page.setViewportSize({ width, height });
+        await open(page, t.base, '#/' + route);
+        await page.locator('.chip.c500').first().click({ timeout: route === 'slots' ? 500 : 20000 }).catch(() => {});
+        await page.locator('button', { hasText: new RegExp('^\\s*' + main + '\\s*$', 'i') }).or(page.locator(route === 'slots' ? '.btn-spin' : '.none')).first().click({ timeout: 20000 });
+        await page.waitForTimeout(1200);
+        if (route === 'blackjack') { // the hand is over once the player stands (a natural settles by itself)
+          await page.locator('.bet-line button', { hasText: /^\s*Stand\s*$/i }).first().click({ timeout: 2000 }).catch(() => {});
+          await page.waitForTimeout(1800);
+        }
+        await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {}); // the round's own have gone
+        const hits = await page.evaluate(async () => {
+          const ui = await import('/js/ui.js');
+          ui.toast('Level 3 \u00b7 Regular. 40 XP to level 4.');
+          ui.toast('Achievement unlocked: First round (+10 XP)');
+          ui.toast('Achievement unlocked: Winner (+10 XP)');
+          await new Promise((r) => setTimeout(r, 250));
+          const toasts = [...document.querySelectorAll('.toast')].map((e) => e.getBoundingClientRect());
+          // on a phone Gem Rush's toasts sit under its game head, so the back link and Paytable are asked of that machine too
+          const gemPhone = !!document.querySelector('.machine-gem-rush') && innerWidth <= 560;
+          const bets = innerHeight > 600 || innerWidth > innerHeight ? ', .chips .chip, .bet-line button, .hud-cell.bet button, .btn-spin' : '';
+          const controls = [...document.querySelectorAll('.topbar a, .topbar button' + bets + (gemPhone ? ', .game-head a, .game-head button' : ''))];
+          return controls.filter((c) => {
+            const r = c.getBoundingClientRect();
+            return r.width && toasts.some((a) => a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top);
+          }).map((c) => (c.getAttribute('aria-label') || c.textContent || c.className).trim().slice(0, 20));
+        });
+        t.check(`${route} at ${width}x${height}: no toast covers a bet control, the main button or a header button`, hits.length === 0, hits.join(', '));
+        await page.context().close();
+      }
+    }
   },
 
   async recentach(t) {
@@ -2584,6 +2917,68 @@ const scenarios = {
     t.check('stays claimed after a reload', await page.locator('button', { hasText: 'Claimed today' }).isDisabled());
   },
 
+  async pgtoday(t) {
+    // The Progress page: a Today card, the long lists folded until asked for, and focus that survives a re-render.
+    const page = await t.page({ seed: { xp: 127, roundsToday: 10, day: today(), claimedDay: today(), history: Array.from({ length: 20 }, (_, i) => ({ t: Date.now() - i * 1000, k: 'bet', a: 100, g: 'dice', b: 9000 })) } });
+    await open(page, t.base, '#/progress');
+    t.check('the Today card counts its four rows', /^\d of 4 done$/.test(((await page.locator('.pg-today-count').textContent()) || '').trim()));
+    const shownRows = () => page.locator('.pg-history tbody tr:visible').count();
+    const before = await shownRows();
+    await page.locator('button', { hasText: 'Show all 20 moves' }).click();
+    t.check('history opens from 8 rows to all 20', before === 8 && (await shownRows()) === 20, `${before} then ${await shownRows()}`);
+    t.check('the achievement list starts folded', !(await page.locator('.pg-achs').isVisible()));
+    await page.locator('.pg-ach-tools .pg-more').click();
+    t.check('"Show all" opens the achievement list', await page.locator('.pg-achs').isVisible());
+    await page.locator('.pg-filter', { hasText: 'Bets' }).click();
+    const focused = () => page.evaluate(() => document.activeElement?.dataset?.k || document.activeElement?.tagName);
+    t.check('a re-render keeps focus on the filter that was pressed', (await focused()) === 'filter-bet', await focused());
+    t.check('and leaves the achievement list open', await page.locator('.pg-achs').isVisible());
+    await page.locator('.pg-locked-box').check();
+    await page.locator('.pg-filter', { hasText: 'All' }).click();
+    t.check('"Locked only" stays ticked across a re-render', await page.locator('.pg-locked-box').isChecked());
+    await page.locator('.pg-today button', { hasText: 'Claim 30 XP' }).click();
+    await page.waitForTimeout(200);
+    const where = await page.evaluate(() => [document.activeElement?.closest('.pg-row')?.querySelector('h3')?.textContent || document.activeElement?.tagName]);
+    t.check('a claimed button hands focus to its row', where[0] === 'Table challenge', String(where[0]));
+    const fill = await page.locator('.pg-today button', { hasText: 'Done today' }).evaluate((b) => getComputedStyle(b).backgroundImage);
+    t.check('a spent button is flat, not gold', fill === 'none', fill);
+    await page.locator('.pg-jump button', { hasText: 'Settings' }).click();
+    const settings = await page.evaluate(() => { const h2 = [...document.querySelectorAll('.pg-page h2')].find((x) => x.textContent === 'Settings'); const r = h2.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, vh: innerHeight, hash: location.hash }; });
+    t.check('a jump button scrolls to its part and keeps the address', settings.top >= 0 && settings.bottom <= settings.vh && settings.hash === '#/progress', JSON.stringify(settings));
+    const chooser = page.waitForEvent('filechooser', { timeout: 3000 }).then(() => true, () => false);
+    await page.locator('button', { hasText: 'Import progress' }).focus();
+    await page.keyboard.press('Enter');
+    t.check('Import progress opens the file picker from the keyboard', await chooser);
+  },
+
+  async arcadecards(t) {
+    // The Arcade page: one h1, a card per game with its cover and stars, links that look like links, and no sideways scroll.
+    const page = await t.page({ width: 390, seed: { arcade: { plays: 3, best: { whack: 34, lockpick: 90 }, counts: { whack: 2, lockpick: 1 } } } });
+    await open(page, t.base, '#/arcade');
+    t.check('the page has one h1', (await page.locator('#view h1, .view h1').count()) === 1);
+    await page.waitForFunction(() => [...document.querySelectorAll('.arcade-card img')].every((i) => i.complete), null, { timeout: 15000 });
+    const loaded = await page.locator('.arcade-card img').evaluateAll((imgs) => imgs.filter((i) => i.naturalWidth > 0).length);
+    t.check('nine cards, each with its cover', (await page.locator('a.arcade-card').count()) === 9 && loaded === 9, `${loaded} covers`);
+    const first = await page.locator('a.arcade-card').first().evaluate((el) => el.getBoundingClientRect().bottom);
+    t.check('the first row of cards is on the first screen', first <= 844, String(first));
+    const stars = (id) => page.locator(`a.arcade-card[data-id="${id}"] .arcade-stars i.on`).count();
+    t.check('a best of 34 in Whack-a-Gem shows two stars, a Lockpick 90 three, an unplayed game none', (await stars('whack')) === 2 && (await stars('lockpick')) === 3 && (await stars('catch')) === 0, `${await stars('whack')}, ${await stars('lockpick')}, ${await stars('catch')}`);
+    const overlap = await page.locator('.pg-arcade tbody tr').evaluateAll((trs) => trs.filter((tr) => {
+      const text = tr.querySelector('td:first-child div').getBoundingClientRect();
+      return text.bottom > tr.children[1].getBoundingClientRect().top + 1;
+    }).length);
+    t.check('on a phone no description runs into its numbers', overlap === 0, `${overlap} rows`);
+    t.check('"Try next" says a once-played game was played once', !/played 1 times/.test(await page.locator('.arcade-page').textContent()));
+    const plain = await page.locator('.arcade-page :is(.arcade-next, .arcade-continue, .arcade-achs, .arcade-level) a').evaluateAll((as) => as.filter((a) => getComputedStyle(a).textDecorationLine !== 'underline').length);
+    t.check('the links in the page\'s sentences are underlined', plain === 0, String(plain));
+    for (const width of [320, 390, 600, 768, 900, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.waitForTimeout(150);
+      const wide = await page.evaluate(() => { const w = document.querySelector('.pg-arcade'); return { wrap: w.scrollWidth - w.clientWidth, page: document.documentElement.scrollWidth - innerWidth }; });
+      t.check(`at ${width}px neither the table nor the page scrolls sideways`, wide.wrap <= 0 && wide.page <= 0, JSON.stringify(wide));
+    }
+  },
+
   async challenge(t) {
     const seed = (rounds) => ({ day: today(), claimedDay: today(), roundsToday: rounds, xp: 0 });
     let page = await t.page({ seed: seed(9) });
@@ -2598,7 +2993,7 @@ const scenarios = {
     t.check('claim leaves the tokens alone', st.balance === 10000, String(st.balance));
     await page.reload({ waitUntil: 'load' });
     await page.waitForTimeout(400);
-    t.check('stays claimed after a reload', await page.locator('button', { hasText: 'Claim 30 XP' }).isDisabled());
+    t.check('stays claimed after a reload, and says so', await page.locator('.pg-today button', { hasText: 'Done today' }).isDisabled());
   },
 
   async achievements(t) {
