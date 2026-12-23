@@ -22,6 +22,13 @@ const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
 const NARROW = ['fantan', 'shutbox', 'yacht'];
 
 const PREP = {
+  pachinko: async (page) => { // a handful of balls on their way down through the pins
+    for (let i = 0; i < 7; i++) {
+      await page.locator('.game button.btn-primary.big').first().click({ timeout: 4000 }).catch(() => {});
+      await page.waitForTimeout(260);
+    }
+    await page.waitForTimeout(350);
+  },
   bingo: async (page) => { // call balls until the card carries a spread of chips
     for (let i = 0; i < 40 && await page.locator('.bg-cell.marked').count() < 9; i++) {
       await page.getByRole('button', { name: 'Call', exact: true }).click({ timeout: 4000 });

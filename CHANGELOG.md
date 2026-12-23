@@ -1,3 +1,7 @@
+## Art lane: brass pins at Pachinko (2026-12-23)
+
+- Pachinko's pins are domed brass nail heads with a glint.
+
 ## Features lane: tables read cleanly (2026-12-23)
 
 - With a screen reader, the Arcade and Progress tables name their columns, and sort arrows are no longer read as shapes.

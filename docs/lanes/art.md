@@ -17653,5 +17653,5 @@ RESULT 2026-12-23 (mailbox mix): `mbx-empty`, `mbx-0..5` with `css/mailskin.css`
 ### Next renders (open, 2026-12-23)
 
 1. DONE 2026-12-23: dice on the Sic Bo and Chuck-a-luck number buttons (`css/dicebetskin.css`). `chuckaluck-result` had been failing since the faces became pictures; it now reads them.
-2. Pachinko: brass pins from a render in place of the drawn gradient circles. Check: the Pachinko test, a before and after crop at 390 px.
+2. DONE 2026-12-23: Pachinko's brass pins (`pk-pin.webp`, drawn by `js/games/pachinko.js` into its pin sprite); cover retaken with balls falling.
 3. Roulette's betting cloth: a woven felt render under the printed cells. Check: the four roulette tests, contrast on roulette and rouletteboost.
