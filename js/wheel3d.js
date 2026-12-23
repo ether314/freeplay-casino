@@ -1,4 +1,4 @@
-// A real 3D roulette wheel (Three.js), modeled in Blender (tools/assets/roulette-model.py): a lacquered mahogany bowl with brass trim and chrome
+// A real 3D roulette wheel (Three.js), modeled in Blender (tools/assets/roulette-model.py): a lacquered mahogany bowl with brass trim and brass
 // diamonds, a rotor with numbered pockets between chrome frets, a burl veneer cone and a brass turret, and a ball that spirals in and bounces into
 // the pocket. assets/roulette/wheel.json holds the lathe profiles (with Blender's baked shading per point) and the sizes of the repeated parts, so
 // the meshes are built here and no model file is downloaded. The lobby tile is a render of the same model.
@@ -74,6 +74,37 @@ function turnedGeometry(THREE, part, atlas) {
   }
   geo.setAttribute('color', new THREE.BufferAttribute(shade, 3));
   return geo;
+}
+
+/**
+ * A deflector: a sphere pressed into a diamond seen from above (|x|/a + |z|/c = 1), domed to height b, so the two long faces meet in a rounded ridge
+ * that holds a highlight from any side. (An eight-faced solid mirrored one dark part of the room on each face and read as a gray sliver.)
+ */
+function diamondGeometry(THREE, a, b, c) {
+  const geo = new THREE.SphereGeometry(1, 48, 20);
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i);
+    const z = p.getZ(i);
+    const flat = Math.hypot(x, z);
+    const k = flat > 1e-6 ? flat / (Math.abs(x) + Math.abs(z)) : 0;
+    p.setXYZ(i, x * k * a, p.getY(i) * b, z * k * c);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** A round soft shadow, dark in the middle and gone at the edge (stretched by the plane it is laid on). */
+function softSpot(THREE) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 64;
+  const g = cv.getContext('2d');
+  const fade = g.createRadialGradient(32, 32, 8, 32, 32, 32);
+  fade.addColorStop(0, 'rgba(0, 0, 0, 0.62)');
+  fade.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  g.fillStyle = fade;
+  g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(cv);
 }
 
 /** order: the pocket sequence around the wheel; reds: Set of red numbers. */
@@ -172,14 +203,21 @@ export async function createWheel3D(container, { order, reds }) {
     o.position.set(Math.sin(a) * POCKET_R, (F.y0 + F.y1) / 2, -Math.cos(a) * POCKET_R);
     o.rotation.set(0, -a, 0);
   }, wheel);
-  // eight chrome diamonds stand on the sloped track, turned along it and up it by turns: the ball clips them on its way in
+  // eight brass diamonds stand on the sloped track, turned along it and up it by turns: the ball clips them on its way in
   const D = shape.deflectors;
-  repeat(new THREE.OctahedronGeometry(1, 0).scale(D.long / 2, D.h, D.short / 2), chrome, 8, (o, k) => {
+  const turnOn = (o, k, lift) => {
     const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
-    o.position.set(Math.sin(a) * D.r, D.y, -Math.cos(a) * D.r);
+    o.position.set(Math.sin(a) * D.r, D.y + lift, -Math.cos(a) * D.r);
     if (k % 2) o.rotation.set(0, Math.PI / 2 - a, D.tilt, 'YXZ');
     else o.rotation.set(D.tilt, -a, 0, 'YXZ');
-  }, scene);
+  };
+  const gold = metal(BRASS, 0.24, false);
+  gold.envMapIntensity = 1.7;
+  gold.emissive.setRGB(0.07, 0.042, 0.012); // no side of a diamond goes black against the dark wood
+  repeat(diamondGeometry(THREE, D.long / 2, D.h * 1.15, D.short * 0.62), gold, 8, (o, k) => turnOn(o, k, -0.012), scene);
+  // the shadow each one throws on the lacquer, so it sits on the wood and does not float over it
+  const seat = new THREE.MeshBasicMaterial({ map: softSpot(THREE), transparent: true, depthWrite: false });
+  repeat(new THREE.PlaneGeometry(D.long * 1.5, D.short * 2.3).rotateX(-Math.PI / 2), seat, 8, (o, k) => turnOn(o, k, -D.h * 0.55), scene);
   const A = shape.arms;
   const barGeo = new THREE.CylinderGeometry(A.thick, A.thick, A.r1 - A.r0, 16).rotateX(Math.PI / 2);
   const knobGeo = new THREE.SphereGeometry(A.knob, 24, 16);
