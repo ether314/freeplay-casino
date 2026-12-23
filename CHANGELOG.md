@@ -3,6 +3,32 @@
 - With a screen reader, every mini-game round now announces its result, and Gem Catch each life you lose.
 - Once today's pick is claimed, the Arcade page says a new one comes at midnight.
 
+## Art lane: medallions on Map Colors and Link Up (2026-12-23)
+
+- Map Colors' regions and Link Up's points are the same enamel medallions as Round Robin's players, in each game's colors.
+
+## Art lane: ceramic blocks at Code Breaker (2026-12-23)
+
+- Code Breaker's colors are glazed ceramic blocks, and its black and white marks are domed pegs with metal rims.
+
+## Art lane: pearl beads at Bead String (2026-12-23)
+
+- Bead String's beads are glazed pink and aqua pearls on a gold cord.
+- The empty necklace now shows before your first deal.
+
+## Art lane: medallions at Round Robin (2026-12-23)
+
+- Round Robin's five players are enamel medallions with beaded gilt rims; a leader turns gold.
+- Player A's win count now shows: it was drawn above the top of the picture.
+
+## Games lane: dialogs keep the keys (2026-12-23)
+
+- Shut the Box (and its Boost) and Pack Rip no longer move the keyboard to the table while the reality check or another dialog is open. Before, Enter could play on behind it.
+
+## Games lane: Keno pays again (2026-12-23)
+
+- Keno and Keno Boost had paid nothing on matching numbers since the leave-a-game fix earlier today: the matches were counted before the draw. They are counted from the draw now.
+
 ## Features lane: fixes to today's additions (2026-12-23)
 
 - The Progress page's Today card no longer wears a "New today" mark.

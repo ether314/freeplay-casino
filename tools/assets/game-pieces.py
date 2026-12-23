@@ -23,7 +23,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
          **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
-         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
+         "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "jug-glass": (180, 300), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
@@ -1365,6 +1365,151 @@ def p_rope_knot():
     left = [(-7.2 + (head[0] + 7.2) * i / 180, head[1] * ease(i / 180), -2.6 + (head[2] + 2.6) * ease(i / 180)) for i in range(180)]
     right = [(tail[0] + (7.2 - tail[0]) * i / 180, tail[1] * (1 - ease(i / 180)), tail[2] + (-2.6 - tail[2]) * ease(i / 180)) for i in range(1, 181)]
     twisted(left + loop + right, 0.34, 0.27, 1.6, hemp)
+
+
+# ---------------- Round Robin: an enamel medallion with a gilt rim for each player, and a gold one for the leader
+def medal(name, enamel, lead=False):
+    front(name, 2.02, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.32
+
+    def card(loc, wd, ht, strength, tint):  # a light the gilt and enamel mirror and the camera never sees
+        o = G.box((wd, 0.02, ht), G.mat(tint, 1.0, emit=strength), loc, round_=0)
+        o.rotation_euler = (-math.atan2(loc[2], -loc[1]), 0, math.atan2(loc[0], -loc[1]))
+        o.visible_camera = o.visible_shadow = o.visible_diffuse = False
+
+    card((-4.0, -6.0, 4.0), 4.0, 2.5, 1.7, "#ffffff")
+    card((5.0, -6.0, -3.5), 3.0, 1.2, 1.0, "#ffeacb")
+    card((-2.3, -8.0, 2.7), 1.7, 1.1, 2.2, "#ffffff")  # near the camera: the glint on the dome
+    gilt = G.gold(0.2)
+    face = G.mat("#ffd96a", 0.22, metal=0.55, coat=1.0, emit=0.16) if lead else G.mat(enamel, 0.1, coat=1.0, emit=0.12)
+    G.ring(0.9, 0.1, gilt, (0, 0, 0), (90, 0, 0))
+    G.sphere(0.84, face, (0, 0.08, 0), scale=(1, 0.27, 1))  # the gently domed face
+    for i in range(32):  # a ring of beads inside the rim
+        t = 2 * math.pi * i / 32
+        G.sphere(0.045, gilt, (0.75 * math.cos(t), -0.07, 0.75 * math.sin(t)))
+    if lead:
+        G.ring(0.63, 0.028, G.mat("#fff6da", 0.2, emit=0.9), (0, -0.1, 0), (90, 0, 0))
+
+
+def p_medal_a():
+    medal("medal-a", "#ffcd55")
+
+
+def p_medal_b():
+    medal("medal-b", "#4fd892")
+
+
+def p_medal_c():
+    medal("medal-c", "#62a6ff")
+
+
+def p_medal_d():
+    medal("medal-d", "#ff6c7c")
+
+
+def p_medal_e():
+    medal("medal-e", "#b183ff")
+
+
+def p_medal_lead():
+    medal("medal-lead", "#f2c75c", True)
+
+
+def p_medal_f():  # the extra colors for Map Colors and Link Up: orange, teal, lime, ivory and a dark one for "no color yet"
+    medal("medal-f", "#ff9a5e")
+
+
+def p_medal_g():
+    medal("medal-g", "#45c7b8")
+
+
+def p_medal_h():
+    medal("medal-h", "#a5e06a")
+
+
+def p_medal_w():
+    medal("medal-w", "#f4eee0")
+
+
+def p_medal_n():
+    medal("medal-n", "#443466")
+
+
+# ---------------- Bead String: a pearly bead with a soft swirl, pink or aqua, seen face-on
+def pearl(name, light, deep):
+    front(name, 2.04, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.3
+
+    def card(loc, wd, ht, strength, tint):  # a light the glaze mirrors and the camera never sees
+        o = G.box((wd, 0.02, ht), G.mat(tint, 1.0, emit=strength), loc, round_=0)
+        o.rotation_euler = (-math.atan2(loc[2], -loc[1]), 0, math.atan2(loc[0], -loc[1]))
+        o.visible_camera = o.visible_shadow = o.visible_diffuse = False
+
+    card((-3.6, -5.0, 3.6), 2.4, 1.6, 2.6, "#ffffff")
+    card((4.6, -3.0, -3.2), 3.2, 1.0, 1.4, "#fff0d8")
+    glaze = G.textured(G.mat(light, 0.12, coat=1.0, metal=0.18, emit=0.07), 1.6, 0.05, (deep, light), (1, 2.6, 1), detail=3)
+    G.sphere(1.0, glaze, (0, 0, 0))
+
+
+def p_pearl_a():
+    pearl("pearl-a", "#ffc4cf", "#f58ba2")
+
+
+def p_pearl_b():
+    pearl("pearl-b", "#a9ecf6", "#4fbfd6")
+
+
+# ---------------- Code Breaker: a glazed ceramic block for each color (and one for a hidden peg), and a domed peg for each mark
+def _cards():  # lights the glaze mirrors and the camera never sees
+    for loc, wd, ht, strength, tint in (((-3.6, -5.0, 3.6), 3.0, 1.6, 2.2, "#ffffff"), ((4.6, -3.0, -3.2), 3.2, 1.0, 1.3, "#fff0d8"), ((-2.0, -8.0, 2.4), 1.4, 0.9, 1.4, "#ffffff")):
+        o = G.box((wd, 0.02, ht), G.mat(tint, 1.0, emit=strength), loc, round_=0)
+        o.rotation_euler = (-math.atan2(loc[2], -loc[1]), 0, math.atan2(loc[0], -loc[1]))
+        o.visible_camera = o.visible_shadow = o.visible_diffuse = False
+
+
+def block(name, color, emit=0.12):
+    front(name, 2.02, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.12
+    _cards()
+    glaze = G.textured(G.mat(color, 0.14, coat=1.0, emit=emit), 9, 0.06, detail=4)
+    G.box((2.0, 0.7, 2.0), glaze, (0, 0.2, 0), round_=0.34, seg=8)
+    G.box((1.56, 0.2, 1.56), glaze, (0, -0.16, 0), round_=0.24, seg=8)  # the raised face the number sits on
+
+
+def p_tile_1():
+    block("tile-1", "#ff7d8a")
+
+
+def p_tile_2():
+    block("tile-2", "#74b0ff")
+
+
+def p_tile_3():
+    block("tile-3", "#69da98")
+
+
+def p_tile_4():
+    block("tile-4", "#ffcf58")
+
+
+def p_tile_hid():
+    block("tile-hid", "#4a3d70", 0.03)
+
+
+def mark(name, color, rim, emit):
+    front(name, 2.04, 0.0, True)
+    bpy.context.scene.view_settings.exposure = 0.15
+    _cards()
+    G.ring(0.84, 0.16, rim(), (0, 0, 0), (90, 0, 0))  # made here: front() starts a fresh scene
+    G.sphere(0.8, G.mat(color, 0.08, coat=1.0, emit=emit), (0, 0.1, 0), scale=(1, 0.55, 1))
+
+
+def p_mark_black():
+    mark("mark-black", "#14111c", lambda: G.steel(0.2), 0.0)
+
+
+def p_mark_white():
+    mark("mark-white", "#f2eee4", lambda: G.gold(0.2), 0.18)
 
 
 def main():

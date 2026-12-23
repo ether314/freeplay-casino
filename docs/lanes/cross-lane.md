@@ -1348,3 +1348,5 @@ Format: `date | lane | files | item unblocked | commit`
   8 px under the header), and the Coin Pusher, Gem Breaker, Gem Stack and Blackjack stages size to the window. fold-check at 533 by 768: 49 routes folded this morning,
   16 now, all of them the large slot machine stages (slots, the sins, gem3d, vaultrush, gumdropfalls), which need shorter machine art (set 490's request).
 - 2026-12-23, features lane (cross-lane, feel): js/fx.js, one line in the mini-game watcher: a result card with `data-peek` (Gem Echo's "Show again", `frame.peek()`) is skipped, so it plays no round-start sound and no second sparkles.
+- 2026-12-23 art lane, `js/games/roundrobin.js`: player A's win label sat above the viewBox and never showed; it now sits beside A's disc, and the other labels moved 4 units out (games lane file).
+- 2026-12-23 art lane, `js/games/beadstring.js`: the empty necklace is now drawn at mount; the board was blank before the first deal though its label named twelve empty beads (games lane file).

@@ -19,6 +19,13 @@ const BOARD_OF = { compasspick: '.cover-wrap', vaultkey: '.cover-wrap', scratch:
 const ARCADE = ['echo', 'strike', 'lockpick', 'dig'];
 // games whose picture takes some play first. Vault Key: cards are tried until one holds the key (the doors light up), then both rows are wrapped into one box
 const PREP = {
+  codebreaker: async (page) => { // a hand that shows at least three of the four blocks
+    for (let i = 0; i < 12 && await page.evaluate(() => new Set([...document.querySelectorAll('.cb-peg')].map((g) => g.dataset.color)).size < 3); i++) {
+      await page.locator('.game button.btn-primary.big').first().click({ timeout: 4000 });
+      await page.waitForFunction(() => !document.querySelector('.game button.btn-primary.big').disabled, null, { timeout: 12000 });
+      await page.waitForTimeout(500);
+    }
+  },
   tightrope: async (page) => { // a round that stays on, so the ball shows on the rope
     for (let i = 0; i < 10 && await page.locator('.trp-cell.fell').count(); i++) {
       await page.locator('.game button.btn-primary.big').first().click({ timeout: 4000 });
