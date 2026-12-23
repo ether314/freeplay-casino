@@ -2414,10 +2414,12 @@ const scenarios = {
     const page = await t.page();
     await open(page, t.base, '#/strike');
     await page.evaluate(() => { window.__sfxLog = []; });
+    const began = await page.evaluate(() => performance.now());
     await start(page);
     await page.waitForTimeout(2100);
-    const ticks = await page.evaluate(() => window.__sfxLog.filter((e) => e.name === 'tick').length);
-    t.check('the middle is ticked, once a pass', ticks >= 2 && ticks <= 4, String(ticks));
+    // the first swing takes 1.6 s there and back, so it passes the middle once every 0.8 s, however long the wait ran
+    const seen = await page.evaluate((began) => ({ ticks: window.__sfxLog.filter((e) => e.name === 'tick').length, ms: performance.now() - began }), began);
+    t.check('the middle is ticked, once a pass', seen.ticks >= 2 && seen.ticks <= Math.floor(seen.ms / 800) + 1, JSON.stringify(seen));
   },
 
   async bombbuzz(t) {
