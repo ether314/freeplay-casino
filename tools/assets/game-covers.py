@@ -1269,6 +1269,54 @@ def s_gemstack():
         prism(star_points(r, r * 0.22, 4), 0.04, mat("#fff6d0", 0.3, emit=3.0), (x, -0.4, z), (90, 0, 0), round_=0)
 
 
+def step_cut(loc, w, h, color):
+    """The game's own brick (tools/assets/gem-bars.py): a long emerald cut facing the camera in a gold bezel, `w` by `h`, every facet its own tone."""
+    base = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+    pale = lambda t: "#" + "".join("%02x" % int(c + (255 - c) * t) for c in base)
+    deep = lambda t: "#" + "".join("%02x" % int(c * t) for c in base)
+    mats = [mat(c, 0.04, metal=0.6, coat=1.0, emit=e) for c, e in
+            ((pale(0.6), 0.5), (color, 0.22), (deep(0.7), 0.1), (pale(0.25), 0.34), (deep(0.5), 0.05), (deep(0.85), 0.16), (pale(0.85), 0.8))]
+    hw, hh = w / 2, h / 2
+
+    def clipped(wx, hz, c, y):
+        return [(-wx + c, y, -hz), (wx - c, y, -hz), (wx, y, -hz + c), (wx, y, hz - c), (wx - c, y, hz), (-wx + c, y, hz), (-wx, y, hz - c), (-wx, y, -hz + c)]
+
+    steps = ((0.0, 0.0), (0.2, -0.17), (0.38, -0.25), (0.53, -0.28))  # inward and forward, as shares of the half height
+    verts = [v for inset, out in steps for v in clipped(hw - inset * hh, hh - inset * hh, max(0.05, hh * (0.4 - inset * 0.3)), out * hh)]
+    by_row = ((4, 2, 5, 3, 0, 6, 3, 1), (2, 4, 1, 0, 3, 0, 5, 2), (5, 2, 3, 3, 1, 3, 1, 4))
+    faces, idx = [], []
+    for r in range(3):
+        for i in range(8):
+            j = (i + 1) % 8
+            faces.append((r * 8 + i, r * 8 + j, (r + 1) * 8 + j, (r + 1) * 8 + i))
+            idx.append(by_row[r][i])
+    tw, th, zt = hw - 0.53 * hh, hh * 0.47, -0.28 * hh
+    n, start = 3, len(verts)
+    xs = [-tw + 2 * tw * i / n for i in range(n + 1)]
+    verts += [(x, zt, -th) for x in xs] + [(x, zt, th) for x in xs] + [((xs[i] + xs[i + 1]) / 2, zt, 0.0) for i in range(n)]
+    for i in range(n):
+        bl, br, tl, tr, m = start + i, start + i + 1, start + n + 1 + i, start + n + 2 + i, start + 2 * (n + 1) + i
+        faces += [(bl, br, m), (br, tr, m), (tr, tl, m), (tl, bl, m)]
+        idx += [(5, 1)[i % 2], (2, 4)[i % 2], (3, 0)[i % 2], (1, 3)[i % 2]]
+    me = bpy.data.meshes.new("stepcut")
+    me.from_pydata(verts, [], faces)
+    for m in mats:
+        me.materials.append(m)
+    for poly, k in zip(me.polygons, idx):
+        poly.material_index = k
+        poly.use_smooth = False
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new("stepcut", me)
+    bpy.context.collection.objects.link(o)
+    place(o, loc, (0, 0, 0), (1, 1, 1))
+    rim = clipped(hw + 0.035, hh + 0.035, hh * 0.4 + 0.018, 0.0)
+    tube([(loc[0] + x, loc[1] - 0.01, loc[2] + z) for x, _, z in rim], 0.036, gold(0.16), cyclic=True, smooth=False)
+
+
 def s_gembreaker():
     studio(12, 8.8, (0, 0, 2.2))
     colors = ("#e82038", "#f4b414", "#14b050")
@@ -1278,7 +1326,7 @@ def s_gembreaker():
             if (r, c) in gaps:
                 continue
             x, z = (c - 2) * 1.28, 3.95 - r * 0.6
-            box((1.16, 0.55, 0.48), lacquer(colors[r], 0.07), (x, 0.3, z), round_=0.12)
+            step_cut((x, 0.1, z), 1.16, 0.52, colors[r])
     rnd = random.Random(4)
     for _ in range(9):  # the brick just hit, in pieces
         box((rnd.uniform(0.1, 0.24),) * 3, lacquer("#f4b414", 0.1), (2.56 + rnd.uniform(-0.5, 0.45), rnd.uniform(-0.2, 0.3), 2.75 + rnd.uniform(-0.45, 0.35)),
@@ -1288,7 +1336,8 @@ def s_gembreaker():
         sphere(0.2 - k * 0.07, mat("#ffffff", 0.3, emit=1.2), (1.7 - dx * 1.2, -0.05, 1.9 - dz * 1.1))
     cyl(0.24, 2.2, gold(0.18), (0.4, -0.1, 0.45), (0, 90, 0), round_=0.08)
     for s in (-1, 1):
-        cyl(0.27, 0.34, lacquer("#e82038", 0.1), (0.4 + s * 1.22, -0.1, 0.45), (0, 90, 0), round_=0.12)
+        cyl(0.27, 0.34, gold(0.12), (0.4 + s * 1.22, -0.1, 0.45), (0, 90, 0), round_=0.12)
+        stone(0.15, "#e82038", (0.4 + s * 1.22, -0.36, 0.45))
 
 
 def s_reaction():
