@@ -99,6 +99,28 @@ async function solvePairs(page, tap) {
   await finished(page, 6000);
 }
 
+// Another tab of a context's browser: it shares the save. `init` runs in that tab only, before the app loads.
+async function newTab(t, ctx, hash, errors, init) {
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => errors.push(e.message));
+  if (init) await p.addInitScript(init);
+  await open(p, t.base, hash);
+  return p;
+}
+// A tab the browser holds back: no storage event and no once-a-second tick reaches the app.
+const HELD = () => {
+  const add = window.addEventListener.bind(window);
+  window.addEventListener = (type, ...rest) => { if (type !== 'storage') add(type, ...rest); };
+  const every = window.setInterval.bind(window);
+  window.setInterval = (fn, ms, ...rest) => (ms === 1000 ? 0 : every(fn, ms, ...rest));
+};
+// Writes fields over the save from a tab that does not run the app (a stylesheet is on the same origin).
+const writeSave = (writer, fields) => writer.evaluate(([k, f]) => {
+  const s = JSON.parse(localStorage.getItem(k) || '{}');
+  for (const [key, v] of Object.entries(f)) s[key] = v && typeof v === 'object' && !Array.isArray(v) ? { ...s[key], ...v } : v;
+  localStorage.setItem(k, JSON.stringify(s));
+}, [KEY, fields]);
+
 const ACH_NAME = { 'first-round': 'First round', 'first-win': 'Winner', 'big-hit': 'Big hit', 'high-roller': 'High roller', 'rounds-100': 'Regular' };
 // ---- scenarios: each gets t = { base, page(opts), check(name, ok, detail) } ------------------------
 const scenarios = {
@@ -559,6 +581,42 @@ const scenarios = {
     await roll(c);
     const quick = await state(c);
     t.check('a roll in the old tab leaves Turbo and Auto off', quick.quickAllowed === false && quick.stats.rounds === 1, JSON.stringify({ q: quick.quickAllowed, rounds: quick.stats.rounds }));
+    t.check('no page errors in any tab', errors.length === 0, errors.slice(0, 3).join(' | '));
+  },
+
+  async staleoff(t) {
+    // "Your numbers" left open in one tab: a press on "Turn off" never schedules Turbo and Auto back on, whatever another
+    // tab saved since the dialog was painted.
+    const errors = [];
+    const numbers = async (p) => { await p.bringToFront(); await p.locator('.numbers-btn').click(); await p.locator('.modal .numbers').waitFor(); };
+    const quick = (p) => p.locator('.modal button[aria-label$="Turbo and Auto spins"]');
+    const saved = async (p) => { const s = await state(p); return JSON.stringify({ on: s?.quickAllowed, next: s?.nextQuickAllowed }); };
+    const OFF = JSON.stringify({ on: false, next: null });
+
+    // 1. The dialog open in the other tab is repainted.
+    let ctx = (await t.page()).context();
+    let a = await newTab(t, ctx, '#/dice', errors);
+    let b = await newTab(t, ctx, '#/dice', errors);
+    await numbers(b);
+    await numbers(a);
+    await quick(a).click();
+    await b.bringToFront();
+    await b.waitForFunction(() => /Turn on \(from tomorrow\)/.test(document.querySelector('.modal .numbers')?.textContent || ''), null, { polling: 200, timeout: 5000 }).catch(() => {});
+    t.check('the dialog open in the other tab shows them off', (await quick(b).textContent()) === 'Turn on (from tomorrow)', await quick(b).textContent());
+
+    // 2. A dialog that still reads "Turn off": a held-back tab took the newer save as it was hidden, and drew nothing.
+    ctx = (await t.page()).context();
+    a = await newTab(t, ctx, '#/dice', errors);
+    b = await newTab(t, ctx, '#/dice', errors, HELD);
+    await numbers(b);
+    await numbers(a);
+    await quick(a).click();
+    await b.bringToFront();
+    await b.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+    t.check('the held-back dialog still reads Turn off, with them off in the save', (await quick(b).textContent()) === 'Turn off' && (await saved(b)) === OFF, `${await quick(b).textContent()} ${await saved(b)}`);
+    await quick(b).click();
+    const toasts = await b.locator('.toast').allTextContents();
+    t.check('its Turn off leaves them off, with nothing scheduled for tomorrow', (await saved(b)) === OFF && toasts.includes('Turbo and Auto spins are off'), `${await saved(b)} ${JSON.stringify(toasts)}`);
     t.check('no page errors in any tab', errors.length === 0, errors.slice(0, 3).join(' | '));
   },
 
