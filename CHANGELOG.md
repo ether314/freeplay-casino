@@ -1,3 +1,7 @@
+## Art lane: real metal in Coin Pusher (2026-12-23)
+
+- Coin Pusher's coins are newly rendered with a milled rim and a clear star, the pink bar is now a chrome paddle, and the shelf is a brass rail with rivets.
+
 ## Art lane: studs and a lacquered ball in Plinko (2026-12-23)
 
 - Plinko and its Boost version now have rendered pegs and a glossy red ball that cast shadows on the board, and a shine on the slots and recent results. The layout and colors are unchanged.
