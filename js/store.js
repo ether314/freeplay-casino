@@ -46,7 +46,7 @@ const fresh = () => ({
   xp: 0,
   achievements: {}, // id -> unlock time; achievements are never removed
   history: [], // chip ledger, oldest first: { t, k: 'bet' | 'win' | 'claim', g: game id, a: amount, b: balance after }
-  arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} }, // best score, play count, the last five scores, lifetime mini-game XP, and the day each game was last played
+  arcade: { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {}, bestOn: {} }, // best score, play count, the last five scores, lifetime mini-game XP, the day each game was last played and the day its best was set
   arcadeSort: null, // the Arcade table's sort: { key: 'best' | 'plays', dir: 'asc' | 'desc' }, or null for the list order
   dailyBonusDay: null, // the day the XP daily bonus was last claimed
   challengeDay: null, // the day today's challenge was claimed
@@ -103,11 +103,13 @@ function sanitize(raw, base) {
   out.pickCounted = raw.pickCounted == null ? null : day(raw.pickCounted, null);
   out.stats = { ...base.stats };
   if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
-  out.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {} };
+  out.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {}, bestOn: {} };
   if (isObj(raw.arcade)) out.arcade.xp = Math.floor(num(raw.arcade.xp, 0, 0, 1e9));
   if (isObj(raw.arcade)) {
     out.arcade.plays = Math.floor(num(raw.arcade.plays, 0, 0));
-    if (isObj(raw.arcade.lastPlayed)) for (const [id, v] of Object.entries(raw.arcade.lastPlayed)) if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && id.length < 40) out.arcade.lastPlayed[id] = v;
+    for (const key of ['lastPlayed', 'bestOn']) {
+      if (isObj(raw.arcade[key])) for (const [id, v] of Object.entries(raw.arcade[key])) if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && id.length < 40) out.arcade[key][id] = v;
+    }
     if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0);
     if (isObj(raw.arcade.counts)) for (const [id, v] of Object.entries(raw.arcade.counts)) out.arcade.counts[id] = Math.floor(num(v, 0, 0));
     if (isObj(raw.arcade.recent)) for (const [id, list] of Object.entries(raw.arcade.recent)) {
@@ -475,6 +477,7 @@ export function recordArcade(gameId, score, xp) {
   const bonus = first ? FIRST_PLAY_XP : 0;
   const newBest = score > prev;
   state.arcade.best[gameId] = Math.max(prev, score);
+  if (newBest && score > 0) state.arcade.bestOn = { ...(state.arcade.bestOn || {}), [gameId]: today() };
   state.arcade.plays += 1;
   session.minis += 1;
   state.arcade.counts = { ...(state.arcade.counts || {}), [gameId]: ((state.arcade.counts || {})[gameId] || 0) + 1 };
@@ -514,7 +517,7 @@ export function resetProgress() {
   sessionStartXp = 0;
   state.xp = 0;
   state.history = [];
-  state.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: state.arcade.xp || 0, lastPlayed: {} }; // the lifetime XP total survives a reset
+  state.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: state.arcade.xp || 0, lastPlayed: {}, bestOn: {} }; // the lifetime XP total survives a reset
   state.lastGame = null;
   // The pick and the chest open again after a reset, and pay their XP again, but their day is not counted twice.
   state.pickCounted = state.pickDay || state.pickCounted;
@@ -624,7 +627,11 @@ export function importProgress(raw) {
   for (const [id, t] of Object.entries(clean.achievements)) {
     state.achievements[id] = state.achievements[id] ? Math.min(state.achievements[id], t) : t;
   }
-  for (const id of Object.keys(clean.arcade.best)) state.arcade.best[id] = Math.max(state.arcade.best[id] || 0, clean.arcade.best[id]);
+  for (const id of Object.keys(clean.arcade.best)) {
+    // the day a best was set goes with the best that is kept
+    if (clean.arcade.best[id] > (state.arcade.best[id] || 0)) (state.arcade.bestOn ||= {})[id] = clean.arcade.bestOn[id];
+    state.arcade.best[id] = Math.max(state.arcade.best[id] || 0, clean.arcade.best[id]);
+  }
   for (const id of Object.keys(clean.arcade.recent)) if (!state.arcade.recent[id]) state.arcade.recent[id] = clean.arcade.recent[id];
   for (const id of Object.keys(clean.arcade.counts)) state.arcade.counts[id] = Math.max(state.arcade.counts[id] || 0, clean.arcade.counts[id]);
   state.arcade.plays = Math.max(state.arcade.plays, clean.arcade.plays);

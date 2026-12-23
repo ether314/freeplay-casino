@@ -1700,6 +1700,56 @@ const scenarios = {
     t.check('short of the top it names the next star', /2 of 3 stars\. Next at 120 points\./.test(two) && (await low.locator('.mg-star-row i.on').count()) === 2, two);
   },
 
+  async strikemark(t) {
+    // The gauge keeps a line where this game's best swing stopped.
+    const page = await t.page();
+    await open(page, t.base, '#/strike');
+    t.check('no line before a swing', !(await page.locator('.hs-best').isVisible()));
+    await start(page);
+    const stops = [];
+    for (let i = 0; i < 3; i++) {
+      await page.waitForFunction(() => document.querySelector('.hs-gauge').dataset.live === '1', null, { timeout: 8000 });
+      await page.waitForTimeout(150 + i * 130);
+      await page.locator('.hs-gauge').dispatchEvent('pointerdown', { button: 0, isPrimary: true });
+      await page.waitForFunction(() => document.querySelector('.hs-gauge').dataset.live === '0', null, { timeout: 4000 }).catch(() => {});
+      stops.push(Number(await page.locator('.hs-gauge').getAttribute('data-pos')));
+    }
+    const closest = stops.reduce((a, b) => (Math.abs(b - 50) < Math.abs(a - 50) ? b : a));
+    const at = await page.locator('.hs-best').evaluate((e) => parseFloat(e.style.bottom));
+    t.check('the line is at the stop closest to the middle', (await page.locator('.hs-best').isVisible()) && at === closest, JSON.stringify({ stops, at }));
+  },
+
+  async echolongest(t) {
+    // A broken round's card names the longest sequence repeated in full, read from the best score.
+    const page = await t.page();
+    await open(page, t.base, '#/echo');
+    const runs = await page.evaluate(async () => { const m = await import('/js/minigames/echo.js'); return [0, 1, 4, 5, 13, 14, 60, 204].map(m.longestRun); });
+    t.check('rounds cleared are read back from a score', JSON.stringify(runs) === JSON.stringify([0, 1, 1, 2, 2, 3, 5, 8]), JSON.stringify(runs));
+    const seeded = await t.page({ seed: { arcade: { best: { echo: 60 }, plays: 1, counts: { echo: 1 } } } });
+    await open(seeded, t.base, '#/echo');
+    await start(seeded);
+    await seeded.waitForFunction(() => /your turn/i.test(document.querySelector('.ge-status').textContent), null, { timeout: 15000 });
+    // four pads cannot all be the first gem: tap until one is wrong
+    for (let i = 0; i < 4 && !(await seeded.locator('.mg-overlay:not([hidden]) h3').count()); i++) {
+      if (/your turn/i.test(await seeded.locator('.ge-status').textContent())) await seeded.locator('.ge-pad').nth(i).click({ force: true });
+      await seeded.waitForTimeout(1900);
+    }
+    await finished(seeded, 8000);
+    const text = await overlayText(seeded);
+    t.check('the result names the longest run so far', /Longest run so far: 5 gems\./.test(text), text);
+  },
+
+  async weekbest(t) {
+    // A card whose best was set this week says so; an older best does not. A new best records its day.
+    const page = await t.page({ seed: { arcade: { best: { whack: 40, stack: 12 }, plays: 2, counts: { whack: 1, stack: 1 }, bestOn: { whack: today(), stack: '2020-01-06' } } } });
+    await open(page, t.base, '#/arcade');
+    const marked = () => page.locator('.arcade-card:has(.arcade-ribbon.record)').evaluateAll((els) => els.map((e) => e.dataset.id));
+    t.check('only the best set this week is marked', JSON.stringify(await marked()) === JSON.stringify(['whack']), JSON.stringify(await marked()));
+    await page.evaluate(async () => { const m = await import('/js/store.js'); m.recordArcade('stack', 30, 5); m.recordArcade('memory', 0, 5); });
+    const on = (await state(page)).arcade.bestOn;
+    t.check('a new best records today, a score of nothing does not', on.stack === today() && !('memory' in on), JSON.stringify(on));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

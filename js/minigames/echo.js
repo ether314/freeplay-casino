@@ -18,6 +18,14 @@ const REVEAL_MS = 1300; // after a wrong tap, how long the right gem is shown be
 /** The most a perfect game can score: round k has k gems, each worth k. */
 export const PERFECT = Array.from({ length: ROUNDS }, (_, i) => (i + 1) * (i + 1)).reduce((a, b) => a + b, 0);
 
+/** How many gems the longest sequence repeated in full had, read from a best score: rounds 1 to k cleared are worth
+ * 1 + 4 + ... + k * k, and a broken round adds less than the next square. */
+export function longestRun(best) {
+  let k = 0;
+  for (let sum = 1; k < ROUNDS && best >= sum; sum += (k + 1) * (k + 1)) k += 1;
+  return k;
+}
+
 export function mount(root, ctx) {
   const fr = frame({
     title: 'Gem Echo',
@@ -129,7 +137,9 @@ export function mount(root, ctx) {
     fr.best.textContent = bestLabel(r.best, PERFECT);
     status.textContent = won ? 'All eight rounds cleared.' : `Wrong gem in round ${round}.`;
     const heading = won ? (score === PERFECT ? 'Perfect echo' : 'All eight rounds') : r.newBest && score > 0 ? newBestHeading(r, score) : 'Game over';
-    const text = won ? `You finished all ${ROUNDS} rounds: ${score} points and ${xp} XP.` : `You reached round ${round} of ${ROUNDS}: ${score} points and ${xp} XP.`;
+    const run = longestRun(r.best);
+    const longest = !won && run ? ` Longest run so far: ${run} ${run === 1 ? 'gem' : 'gems'}.` : '';
+    const text = won ? `You finished all ${ROUNDS} rounds: ${score} points and ${xp} XP.` : `You reached round ${round} of ${ROUNDS}: ${score} points and ${xp} XP.${longest}`;
     const card = () =>
       fr.show(heading, text, [
         { label: 'Play again', primary: true, onClick: start },

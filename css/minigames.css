@@ -1936,3 +1936,7 @@ body .view .arcade-page .arcade-now p.arcade-next {
   .mg .mg-overlay { gap: 6px; padding: 12px; }
   .mg .mg-actions { margin-top: 0; }
 }
+
+/* ---- Marks of a best: the High Striker gauge's line, and the Arcade card's ribbon ---- */
+.hs-best { position: absolute; z-index: 1; left: -18%; right: -18%; height: 0; border-top: 3px dashed #fff; transform: translateY(50%); pointer-events: none; }
+.arcade-ribbon.record { background: #c9f7da; color: #0b5a2d; }

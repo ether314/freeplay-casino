@@ -72,9 +72,10 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **High Striker shows the best hit as a line on the tower.** Check: a seeded best draws the line at its height.
-- [ ] **Gem Echo's result card names the longest sequence repeated.** Check: a seeded best shows the length.
-- [ ] **The arcade page marks the games with a new best this week.** Check: a seeded best from this week shows the mark.
+- [ ] **Whack-a-Gem's golden gem:** now and then one worth more that is gone sooner. Check: a seeded round shows one and
+      scores it.
+- [ ] **A third star is celebrated once** (`chipBurst`, off with reduced motion). Check: the burst on earning it, not after.
+- [ ] **Today's pick on the lobby card names your best and next star.** Check: a seeded best shows both.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -87,14 +88,14 @@ Ideas from the lane goal, not yet queued. Each names the check that would prove 
 
 - Lockpick's past guesses stay readable as a list with a key to the marks. Check: after two guesses both rows and the key
   are on screen at 320 px.
-- Whack-a-Gem's board gets a golden gem now and then, worth more and gone sooner. Check: a seeded round shows one and
-  scores it.
-- Today's pick has a one-line reason to beat: your best and the next star on the lobby card. Check: a seeded best shows both.
-- A confetti moment when a third star is earned (`chipBurst`, off with reduced motion). Check: the burst on the third star
-  only, once.
+- A mini-game medal row on the Progress page's Arcade table: the stars beside each best. Check: seeded bests show them.
+- Gem Catch speeds a gem up with a trail so the hard ones can be read. Check: a fast gem carries the class.
+- Stack Tower's perfect run is named as it grows ("3 in a row"). Check: two seeded perfect drops show the line.
 
 ## Decisions
 
+- High Striker's line marks the best swing of the game in play, not a saved best (2026-12-23): a swing has no saved
+  record, and the arcade best is a total of five. Rejected: a new saved field for one line.
 - Gem Dig's empty cells show how many gems touch them (2026-12-23), so a round is deduction, not luck. A full field gets
   easier to clear; points and XP are unchanged. Rejected: warm and cold colors alone, which colorblind players cannot read.
 - The lobby strip stays right under the hero on a phone held sideways (2026-12-23). At 390 px of height the first game card
@@ -239,6 +240,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **Marks of a best (2026-12-23).** High Striker keeps a line at this game's best swing; Gem Echo's card names the longest
+  run; Arcade cards flag a best set this week (`arcade.bestOn`, saved, imported and reset with the bests). Checks:
+  `features.cjs` strikemark, echolongest, weekbest.
 
 - **Stars on the result card (2026-12-23).** Every mini-game's result says its stars and the score for the next one; the
   card fits all nine stages at 320 px. The "This visit" line counts mini-games. The unlock date on achievement cards was

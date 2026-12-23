@@ -1,3 +1,9 @@
+## Features lane: marks of your best (2026-12-23)
+
+- High Striker leaves a line on the gauge where your best swing of the game stopped.
+- Gem Echo's result card names the longest sequence you have repeated.
+- The Arcade page flags the games where you set a new best this week.
+
 ## Features lane: stars on every mini-game result (2026-12-23)
 
 - A mini-game's result card shows how many of three stars your best score has, and the score the next one takes.

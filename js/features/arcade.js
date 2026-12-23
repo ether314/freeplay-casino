@@ -9,6 +9,7 @@ import { PERFECT as STRIKE_PERFECT } from '../minigames/strike.js';
 import { PERFECT as ECHO_PERFECT } from '../minigames/echo.js';
 import { PERFECT as DIG_PERFECT } from '../minigames/dig.js';
 import { nextStarAt, starsFor } from './medals.js';
+import { weekStart } from './weekly.js';
 
 /** The top score for the games where it is known, taken from the games' own PERFECT constants. */
 export const PERFECT_SCORE = { strike: STRIKE_PERFECT, echo: ECHO_PERFECT, dig: DIG_PERFECT };
@@ -130,12 +131,14 @@ function card(g, st, isPick) {
   const stars = starsFor(g.id, best);
   const next = nextStarAt(g.id, best);
   const fresh = !((st.arcade.counts || {})[g.id] > 0);
+  const thisWeek = !fresh && st.arcade.bestOn?.[g.id] >= weekStart(); // a best set since Monday
   return h('li', {}, h('a', { class: 'arcade-card', href: '#/' + g.id, 'data-id': g.id },
     h('img', { src: `assets/tables/cover-${g.id}.webp`, alt: '', width: '510', height: '312', decoding: 'async' }),
-    isPick || fresh
+    isPick || fresh || thisWeek
       ? h('span', { class: 'arcade-ribbons' },
         isPick ? h('span', { class: 'arcade-ribbon pick', text: "Today's pick" }) : null,
-        fresh ? h('span', { class: 'arcade-ribbon new', text: `New +${store.FIRST_PLAY_XP} XP` }) : null)
+        fresh ? h('span', { class: 'arcade-ribbon new', text: `New +${store.FIRST_PLAY_XP} XP` }) : null,
+        thisWeek ? h('span', { class: 'arcade-ribbon record', text: 'New best this week' }) : null)
       : null,
     h('strong', { class: 'arcade-card-name', text: g.name }),
     h('span', { class: 'arcade-stars', role: 'img', 'aria-label': `${stars} of 3 stars` }, [0, 1, 2].map((i) => h('i', { class: i < stars ? 'on' : '', text: '★' }))),

@@ -27,7 +27,9 @@ export function mount(root, ctx) {
   fr.time.textContent = `1 of ${SWINGS}`;
 
   const marker = h('div', { class: 'hs-marker', 'aria-hidden': 'true' });
-  const gauge = h('button', { class: 'hs-gauge', 'aria-label': 'Stop the marker', 'data-live': '0', ...onPress(stop) }, h('span', { class: 'hs-sweet', 'aria-hidden': 'true' }), marker);
+  const mark = h('span', { class: 'hs-best', 'aria-hidden': 'true', hidden: true }); // this game's best swing so far
+  let closest = null; // how far from the middle that swing stopped
+  const gauge = h('button', { class: 'hs-gauge', 'aria-label': 'Stop the marker', 'data-live': '0', ...onPress(stop) }, h('span', { class: 'hs-sweet', 'aria-hidden': 'true' }), mark, marker);
   const status = h('p', { class: 'hs-status', 'aria-live': 'polite', text: '' });
   fr.board.append(status, h('div', { class: 'hs-wrap' }, gauge));
 
@@ -77,6 +79,11 @@ export function mount(root, ctx) {
     gauge.dataset.live = '0';
     gauge.dataset.pos = String(at);
     marker.style.bottom = `${at}%`;
+    if (closest === null || Math.abs(at - 50) < closest) {
+      closest = Math.abs(at - 50);
+      mark.style.bottom = `${at}%`;
+      mark.hidden = false;
+    }
     fr.score.textContent = `${total} of ${PERFECT}`;
     status.textContent = `Stopped at ${at}: ${points} points.`;
     fr.later(() => (swing === SWINGS ? finish() : next()), 900);
@@ -112,6 +119,8 @@ export function mount(root, ctx) {
     cancelAnimationFrame(raf);
     swing = 0;
     total = 0;
+    closest = null;
+    mark.hidden = true;
     fr.hide();
     fr.score.textContent = `0 of ${PERFECT}`;
     next();
