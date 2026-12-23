@@ -2488,8 +2488,10 @@ const scenarios = {
     const page = await t.page();
     await open(page, t.base, '#/memory');
     await start(page);
-    const faces = await page.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src').split('/').pop().replace('.svg', '')));
-    const name = (i) => faces[i][0].toUpperCase() + faces[i].slice(1);
+    const faces = await page.locator('.gp-card img').evaluateAll((els) => els.map((e) => e.getAttribute('src').split('/').pop()));
+    // the symbol in a picture's file name: "coin-128.webp", "gem-diamond.webp", "sym-vegas-bell.webp", "bars-128.webp"
+    const sym = (f) => f.replace(/\.\w+$/, '').replace(/-128$/, '').replace(/^(gem|sym-vegas)-/, '').replace(/^bars$/, 'bar');
+    const name = (i) => sym(faces[i])[0].toUpperCase() + sym(faces[i]).slice(1);
     const other = faces.findIndex((f) => f !== faces[0]);
     const twin = faces.findIndex((f, i) => i && f === faces[0]);
     const card = (i) => page.locator('.gp-card').nth(i);
