@@ -261,6 +261,23 @@ async function main() {
     JSON.stringify({ ok: result.ok, xp: merged.xp, stats: merged.stats, plays: merged.arcade.plays, games: merged.games, balance: merged.balance }),
   );
 
+  // 12b. A file carries the mini-game XP total, the days each game was last played and today's pick. Its XP is not counted as
+  // earned this visit, and an unlock time of 0 or nothing neither re-locks an achievement nor adds one.
+  const from = await loadModule(JSON.stringify({ ...base, xp: 200, pickDay: TODAY, arcade: { ...base.arcade, xp: 80, lastPlayed: { whack: TODAY, stack: YESTERDAY } } }));
+  const file = JSON.parse(JSON.stringify(from.exportProgress()));
+  const into = await loadModule(undefined);
+  into.importProgress(file);
+  const taken = into.getState();
+  const own = await loadModule(JSON.stringify({ ...base, xp: 30, achievements: { 'first-round': 1000 }, arcade: { ...base.arcade, xp: 90, lastPlayed: { stack: TODAY } } }));
+  own.importProgress({ ...file, achievements: { 'first-round': null, 'first-win': 0, 'big-hit': -5 } });
+  const mixed = own.getState();
+  check(
+    'an import keeps the mini-game XP, last-played days and pick, adds nothing to this visit, and ignores unlock times of 0',
+    taken.arcade.xp === 80 && taken.arcade.lastPlayed.whack === TODAY && taken.arcade.lastPlayed.stack === YESTERDAY && taken.pickDay === TODAY && taken.xp === 200 && into.sessionXp() === 0 &&
+      mixed.arcade.xp === 90 && mixed.arcade.lastPlayed.stack === TODAY && own.sessionXp() === 0 && JSON.stringify(mixed.achievements) === '{"first-round":1000}' && own.unlockAchievement('first-round', 10) === false,
+    JSON.stringify({ xp: taken.arcade.xp, lastPlayed: taken.arcade.lastPlayed, pick: taken.pickDay, visit: into.sessionXp(), mixed: mixed.arcade, achievements: mixed.achievements }),
+  );
+
   // 13. A reset starts the floor again, and keeps the balance, the lifetime tallies and the achievements.
   const reset = await loadModule(
     JSON.stringify({

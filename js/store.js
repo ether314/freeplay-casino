@@ -114,7 +114,8 @@ function sanitize(raw, base) {
   out.settings = { ...base.settings };
   if (isObj(raw.settings)) for (const k of Object.keys(base.settings)) out.settings[k] = flag(raw.settings[k], base.settings[k]);
   out.achievements = {};
-  if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) out.achievements[id] = num(t, 0, 0);
+  // An unlock time of 0 or less (or junk) is no unlock: kept, it would read as locked and pay its XP again.
+  if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) if (num(t, 0, 0) > 0) out.achievements[id] = t;
   // Only well-formed ledger entries; the newest HISTORY_MAX are kept, however many were saved.
   const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
   out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
@@ -559,6 +560,7 @@ export function exportProgress() {
     arcade: s.arcade,
     games: s.games,
     history: s.history,
+    pickDay: s.pickDay,
     dailyBonusDay: s.dailyBonusDay,
     challengeDay: s.challengeDay,
     chestDay: s.chestDay,
@@ -575,7 +577,11 @@ export function importProgress(raw) {
   }
   const clean = sanitize(raw, fresh()); // only the progress fields below are read from the file
   rollover(state);
+  const xpBefore = state.xp;
   state.xp = Math.max(state.xp, clean.xp);
+  sessionStartXp += state.xp - xpBefore; // XP brought in by a file was not earned this visit
+  state.arcade.xp = Math.max(state.arcade.xp || 0, clean.arcade.xp);
+  for (const [id, d] of Object.entries(clean.arcade.lastPlayed)) if (!(state.arcade.lastPlayed[id] >= d)) state.arcade.lastPlayed[id] = d;
   for (const [id, t] of Object.entries(clean.achievements)) {
     state.achievements[id] = state.achievements[id] ? Math.min(state.achievements[id], t) : t;
   }
@@ -591,6 +597,7 @@ export function importProgress(raw) {
   state.dailyBonusDay = [state.dailyBonusDay, clean.dailyBonusDay].filter(Boolean).sort().pop() || null;
   state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
   state.chestDay = [state.chestDay, clean.chestDay].filter(Boolean).sort().pop() || null;
+  state.pickDay = [state.pickDay, clean.pickDay].filter(Boolean).sort().pop() || null;
   for (const k of Object.keys(state.stats)) state.stats[k] = Math.max(state.stats[k] || 0, (clean.stats && clean.stats[k]) || 0);
   if (clean.week.start && clean.week.start === state.week.start) {
     for (const k of ['rounds', 'payouts', 'wagered']) state.week[k] = Math.max(state.week[k], clean.week[k]);
