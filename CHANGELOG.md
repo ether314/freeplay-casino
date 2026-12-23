@@ -3,6 +3,10 @@
 - The basket is now woven strand by strand with a twisted gold rim, where it was a dark flat tray.
 - Gem Catch's bombs were a shaded circle with an orange chip. They, and Whack-a-Gem's, are now the Mines bomb: cast iron, brass collar, twisted fuse.
 
+## Features lane: taps on phones only play (2026-12-23)
+
+- On a phone, fast taps in the mini-games no longer zoom the page, and holding a finger on a board no longer selects text.
+
 ## Games lane: Yacht keys and dialogs (2026-12-23)
 
 - In Yacht, pressing 1 to 5 while a dialog is open no longer holds a die behind it.

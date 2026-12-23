@@ -77,11 +77,11 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **A finger on a mini-game board never scrolls or zooms the page** (Gem Catch drag, fast taps in Whack, Stack and
-      Quick Draw). Check: the computed `touch-action` on every board.
-- [ ] **A long press on a board selects no text and drags no picture** in any mini-game. Check: computed `user-select`,
-      and no draggable image.
 - [ ] **A refused import says why** (not a save file, unreadable, too large) and changes nothing. Check: one file each.
+- [ ] **The sound button and "Your numbers" stay reachable during a mini-game on a phone held sideways.** Check: both in
+      the viewport at 667 by 375.
+- [ ] **A mini-game left open over midnight counts its round on the day it ends** (today's pick, weekly). Check: a
+      pretend clock across midnight.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
       `arcade-hud.cjs`. Record the result under Whole-lobby runs. No screen change without a finding.
@@ -263,6 +263,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **A finger on a board only plays (2026-12-23).** Eight boards let a double tap zoom and a long press select text (Gem
+  Catch's drag was already right). One rule for the stage and board (two queued items closed). Check: `features.cjs`
+  touchboards. Person-only: try the taps on a real iPhone.
 
 - **A browser that will not save says so (2026-12-23).** With site data blocked or storage full, play went on and was
   lost on reload with no word. `store.isUnsaved()` (a probe at load, then every write) puts a notice on the lobby strip and

@@ -2077,3 +2077,6 @@ body .pg-unsaved {
   font-weight: 700;
 }
 body .pg-unsaved[hidden] { display: none; }
+/* Fast taps on a stage are not a double-tap zoom, and a finger held on a board selects nothing and opens no menu. */
+.mg-stage { touch-action: manipulation; }
+body .mg .mg-board { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
