@@ -2,6 +2,10 @@
 
 - The number boxes were flat buttons. The felt's weave now shows through their red, black and green paint, with cream lines like a printed layout.
 
+## Features lane: see your best fall (2026-12-23)
+
+- In six mini-games the score box turns gold and says "New best" the moment a round passes your best.
+
 ## Art lane: the roulette wheel's diamonds are solid brass (2026-12-23)
 
 - The eight diamonds on the bowl showed as faint gray slivers. They are now raised brass, each with its shadow on the wood.

@@ -119,6 +119,10 @@ function standing(id, starsBefore) {
   );
 }
 
+// The games whose score is a running total, so passing the best can be said while the round is still going. Gem Pairs
+// counts down, Quick Draw is an average and Lockpick scores only at the end.
+const CHASED = ['whack', 'stack', 'catch', 'echo', 'strike', 'dig'];
+
 /** Builds the frame. The game draws into `board`; `show()` puts a message over the stage. */
 export function frame({ title, rules, timeLabel = 'Time' }) {
   const id = location.hash.replace(/^#\//, ''); // the game this frame is for, as its route names it
@@ -135,14 +139,29 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const voice = h('p', { class: 'sr-only mg-voice', role: 'status' });
   // the same words again (a second bomb at the same score, "Show again") would not be announced: a trailing space makes them new
   const say = (text) => { voice.textContent = text && voice.textContent === text ? `${text}\u00a0` : text; };
+  // While this round's score is above the saved best, the Score box says so (and once, aloud). It steps back if the score
+  // drops under the best again (a bomb in Whack-a-Gem).
+  const scoreStat = stat('Score', score);
+  const passed = h('p', { class: 'sr-only mg-passed', role: 'status' });
+  let toBeat = 0;
+  const lead = (on) => {
+    scoreStat.classList.toggle('mg-ahead', on);
+    scoreStat.querySelector('span').textContent = on ? 'New best' : 'Score';
+  };
+  new MutationObserver(() => {
+    const on = toBeat > 0 && parseInt(score.textContent, 10) > toBeat;
+    lead(on);
+    if (on && !passed.textContent) passed.textContent = 'Past your best.';
+  }).observe(score, { childList: true, characterData: true, subtree: true });
   const el = h(
     'section',
     { class: 'mg', 'aria-label': title },
     h('header', { class: 'mg-head' }, h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }), h('h2', { text: title, role: 'heading', 'aria-level': '1' })),
-    h('div', { class: 'mg-hud' }, stat('Score', score), stat(timeLabel, time), stat('Best', best)),
+    h('div', { class: 'mg-hud' }, scoreStat, stat(timeLabel, time), stat('Best', best)),
     stage,
     h('p', { class: 'mg-rules muted small', text: rules }),
     voice,
+    passed,
   );
   // A round waits while the tab is hidden or a dialog (the reality check, Your numbers, a paytable) is over the page.
   const clock = pausableClock();
@@ -241,6 +260,9 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     say('');
     played = true;
     starsBefore = starsFor(id, store.getState().arcade.best[id]);
+    toBeat = CHASED.includes(id) ? store.getState().arcade.best[id] ?? 0 : 0;
+    passed.textContent = '';
+    lead(false);
     guardUntil = performance.now() + GUARD_MS;
     bringIntoView();
     if (!fromCard) return;
