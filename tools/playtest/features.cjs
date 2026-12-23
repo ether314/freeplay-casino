@@ -2384,6 +2384,7 @@ const scenarios = {
     await page.keyboard.press(`Digit${hole + 1}`);
     const held = await page.locator('.mg-score').textContent();
     await page.evaluate(() => document.getElementById('probe').remove());
+    await page.waitForSelector('.mg-ready', { state: 'hidden' }); // the round holds a beat after the dialog goes
     await page.waitForFunction(() => document.querySelector('.wg-hole img'), null, { timeout: 8000 });
     await page.keyboard.press(`Digit${(await up()) + 1}`);
     t.check('the key of the hole with the gem scores it, but not while a dialog is open', held === '0' && Number(await page.locator('.mg-score').textContent()) >= 10, `${held} then ${await page.locator('.mg-score').textContent()}`);
