@@ -51,8 +51,11 @@ export function s(tag, attrs = {}, ...kids) {
 export const isModalOpen = () => !!document.querySelector('.modal-backdrop');
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function modal({ title, body, actions = [{ label: 'OK', value: true, primary: true }], dismissible = true, className = '' }) {
+// noDefault (the reality check): no button is chosen for the player. The dialog itself takes the focus, so a stray Enter or Space
+// presses nothing, and the buttons ignore clicks for the first 600 ms, so a tap already on its way cannot choose either.
+export function modal({ title, body, actions = [{ label: 'OK', value: true, primary: true }], dismissible = true, className = '', noDefault = false }) {
   return new Promise((resolve) => {
+    const openedAt = performance.now();
     // the control that had focus when the dialog opened ("Your numbers", a Paytable link): focus goes back there on close
     const opener = document.activeElement;
     const close = (value) => {
@@ -70,7 +73,7 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
       if (!list.length) return;
       const first = list[0];
       const last = list[list.length - 1];
-      const inside = box.contains(document.activeElement);
+      const inside = box.contains(document.activeElement) && document.activeElement !== box; // on the box itself, Tab starts at an end
       if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
     };
@@ -84,7 +87,7 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
         h('button', {
           class: 'btn ' + (a.primary ? 'btn-primary' : a.subtle ? 'btn-subtle' : 'btn-ghost'),
           text: a.label,
-          onclick: () => close(a.value),
+          onclick: () => { if (!noDefault || performance.now() - openedAt >= 600) close(a.value); },
         }),
       ),
     );
@@ -100,7 +103,8 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
     document.addEventListener('keydown', onKey);
     window.addEventListener('hashchange', onHash);
     // preventScroll: focusing the button at the foot would scroll a tall dialog past its title
-  box.querySelector('button')?.focus({ preventScroll: true });
+    if (noDefault) box.tabIndex = -1;
+    (noDefault ? box : box.querySelector('button'))?.focus({ preventScroll: true });
   });
 }
 

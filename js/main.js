@@ -1110,6 +1110,7 @@ async function reality() {
   const choice = await modal({
     title: `${st.realityMinutes} minutes of play`,
     dismissible: false,
+    noDefault: true, // the check can open in the middle of a key run or a tap: none of those may choose
     body: h('div', {}, h('p', { text: `This session: ${fmtSigned(se.net)}over ${se.rounds} rounds.` }), h('p', { class: 'muted', text: 'Is this still how you want to spend the next while?' })),
     actions: [
       { label: 'I am done for today', value: 'day', primary: true },
@@ -1120,7 +1121,8 @@ async function reality() {
   duck(false);
   if (choice === 'day' || choice === 30) {
     store.startBreak(choice);
-    location.hash = '#/';
+    // leave the game first and let the route run: a hash change after the lock opens would close it and take its focus
+    if (location.hash !== '#/') await new Promise((done) => { window.addEventListener('hashchange', done, { once: true }); location.hash = '#/'; });
     showLock(store.lockReason());
   }
   realityOpen = false;
