@@ -1,3 +1,8 @@
+## Features lane: Lockpick guesses at a glance (2026-12-23)
+
+- Each past guess in Lockpick shows three tiles with ▲ (higher), ▼ (lower) or ✓ (right), with a key above.
+- With a screen reader, the hints are now read after each guess.
+
 ## Features lane: tables read cleanly (2026-12-23)
 
 - With a screen reader, the Arcade and Progress tables name their columns, and sort arrows are no longer read as shapes.

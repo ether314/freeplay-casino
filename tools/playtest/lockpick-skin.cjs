@@ -61,6 +61,7 @@ server.listen(0, async () => {
   const isPicture = (c) => /dials\.webp/.test(c.img) && !/gradient/.test(c.img) && /^200%/.test(c.size) && c.appearance === 'none';
 
   const page = await open(390);
+  await page.evaluate(() => document.activeElement.blur()); // Start hands the focus to the first dial, which shows its focus picture
   const dials = await readDials(page);
   if (dials.length !== 3) fail(`${dials.length} dials, expected 3`);
   else if (dials.every((c) => isPicture(c) && near(pos(c.posx), 0, 0.03))) ok('three dials, each painting dials.webp (200% wide, no gradient, no native arrow) at its idle picture');
