@@ -38,6 +38,8 @@ function measureFn() {
   const OVERLAY = '.toast, .bw, .sr, .sr-only, .visually-hidden';
   const visibleChain = (el) => {
     if (el.closest(OVERLAY)) return false;
+    // a closed <details> keeps boxes for the content it does not draw: only its summary is on screen
+    if (el.closest('details:not([open])') && !el.closest('summary')) return false;
     for (let e = el; e && e !== document.body; e = e.parentElement) {
       const s = getComputedStyle(e);
       if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) < 0.05) return false;
