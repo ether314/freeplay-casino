@@ -21,7 +21,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "drum": (168, 138), "drum-hit": (168, 138), "drum-miss": (168, 138), "dial": (600, 600),
          "rps-rock": (216, 216), "rps-paper": (216, 216), "rps-scissors": (216, 216),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
-         "lantern-lit": (78, 117), "lantern-dark": (78, 117),
+         **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192)}
 
 
@@ -58,9 +58,9 @@ if "--web" in sys.argv:
     os.makedirs(out, exist_ok=True)
     for name in wanted():
         dst = os.path.join(out, name + ".webp")
-        if name.startswith("gloss-"):
+        if name.startswith(("gloss-", "gear-")):
             relight(os.path.join(src, name + ".png"))
-        subprocess.run(["cwebp", "-q", "90", "-alpha_q", "100", "-sharp_yuv", "-m", "6", "-quiet", os.path.join(src, name + ("-layer.png" if name.startswith("gloss-") else ".png")), "-o", dst], check=True)
+        subprocess.run(["cwebp", "-q", "90", "-alpha_q", "100", "-sharp_yuv", "-m", "6", "-quiet", os.path.join(src, name + ("-layer.png" if name.startswith(("gloss-", "gear-")) else ".png")), "-o", dst], check=True)
         print(name + ".webp", os.path.getsize(dst), "bytes")
     sys.exit(0)
 
@@ -647,6 +647,27 @@ def p_lantern_lit():
 
 def p_lantern_dark():
     lantern("lantern-dark", False)
+
+
+def gear(n):
+    """A machined gear in grey, on the outline Gear Train draws (js/games/geartrain.js, gearPath): the lighting layer of one tooth count."""
+    r, step = n * 4.2, 2 * math.pi / n
+    ro, ri = r + 6, r - 1
+    front("gear-%d" % n, 2.0, 1.0, True)
+    bpy.context.scene.view_settings.exposure = 0.0
+    pts = []
+    for i in range(n):
+        a = i * step - math.pi / 2
+        for da, rr in ((-0.3, ri), (-0.2, ro), (0.2, ro), (0.3, ri)):  # y points down in the page, up here
+            pts.append((math.cos(a + da * step * 1.6) * rr / ro, -math.sin(a + da * step * 1.6) * rr / ro))
+    m = G.mat("#7d7d7d", 0.24, coat=0.5)
+    G.prism(pts, 0.18, m, (0, 0, 1.0), (90, 0, 0), round_=0.07)  # the face sits at y = -0.18, toward the camera
+    G.ring(0.68 * r / ro, 0.05, m, (0, -0.18, 1.0), (90, 0, 0))
+    G.cyl(0.55 * r / ro, 0.12, m, (0, -0.19, 1.0), (90, 0, 0), round_=0.055)
+
+
+for _n in (4, 6, 8, 9, 10, 12):
+    globals()["p_gear_%d" % _n] = lambda n=_n: gear(n)
 
 
 def main():

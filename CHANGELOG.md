@@ -2,6 +2,14 @@
 
 - While a mini-game's start or result card is up, Tab no longer reaches the board hidden under it. When a round ends with focus on the board, focus moves to the card, so Tab goes on to "Play again".
 
+## Art lane: Gear Train and Hailstone keep their dark board (2026-12-23)
+
+- After a deal, the board on Gear Train and Hailstone (and their Boost versions) turned a washed-out gray and its text was hard to read. It now stays dark.
+
+## Art lane: machined gears on Gear Train (2026-12-23)
+
+- Gear Train's three gears are now machined pieces with raised rims, in the same colors. Pays and odds are unchanged.
+
 ## Features lane: the "Next" line says it once (2026-12-23)
 
 - The lobby card read "Play your first round. 0 of 1 round." One-step goals now show no fraction; counts such as "₿9.00 of ₿50.00" or "0 of 10 games" stay.

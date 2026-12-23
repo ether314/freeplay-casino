@@ -8,10 +8,19 @@ const RULES = [
   ['.nh-stick', 'gloss-stick'],
   ['.tm-disk > rect, .pk-cake > rect', 'gloss-bar'],
   ['.lu-pt > circle, .mc-node > circle, .th-node > circle, .hp-node > circle, .rr-player > circle, .cb-mark, .bds-bead', 'gloss-disc'],
+  ['.gt-gear > .gt-spin > path', 'gear'], // one layer per tooth count, turning with the gear; a gear rests with its mark back on top, so its light does too
 ];
 const layers = new Set();
 
 const set = (el, name, value) => { if (el.getAttribute(name) !== value) el.setAttribute(name, value); };
+
+/** The picture and the box of a shape's layer. A gear's outline is a path: its box is the circle through its tooth tips (geartrain.js). */
+function fit(shape, name) {
+  if (name !== 'gear') return [name, box(shape)];
+  const teeth = Number(shape.closest('.gt-gear').dataset.teeth);
+  const r = teeth * 4.2 + 6;
+  return [`gear-${teeth}`, [-r, -r, 2 * r, 2 * r]];
+}
 
 function box(el) {
   const n = (a) => Number(el.getAttribute(a)) || 0;
@@ -22,17 +31,17 @@ function box(el) {
 function dress() {
   for (const [selector, name] of RULES) {
     for (const shape of document.querySelectorAll(selector)) {
+      const [picture, [x, y, w, h]] = fit(shape, name);
       let layer = shape.glossLayer;
       if (!layer || layer.previousSibling !== shape) {
         if (layer) layer.remove();
         layer = document.createElementNS(NS, 'image');
-        for (const [a, v] of [['class', 'gl-skin'], ['href', `assets/pieces/${name}.webp`], ['preserveAspectRatio', 'none'], ['aria-hidden', 'true'], ['pointer-events', 'none']]) layer.setAttribute(a, v);
+        for (const [a, v] of [['class', 'gl-skin'], ['href', `assets/pieces/${picture}.webp`], ['preserveAspectRatio', 'none'], ['aria-hidden', 'true'], ['pointer-events', 'none']]) layer.setAttribute(a, v);
         shape.after(layer);
         shape.glossLayer = layer;
         layer.glossShape = shape;
         layers.add(layer);
       }
-      const [x, y, w, h] = box(shape);
       set(layer, 'x', String(x));
       set(layer, 'y', String(y));
       set(layer, 'width', String(w));
