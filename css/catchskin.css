@@ -8,3 +8,26 @@ html body .gc-field .gc-basket {
   box-shadow: none;
   filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.5));
 }
+
+/* The bombs are the rendered one Mines and Whack-a-Gem use (assets/pieces/bomb.webp), in place of a shaded circle with an orange chip for a spark. Drawn a little past the
+   28 px item, since the fuse takes a third of the picture; the game decides a hit by the item's own numbers, so nothing about the play changes. */
+html body .gc-field .gc-item.bomb .wg-bomb {
+  width: 36px;
+  flex: none;
+  border-radius: 0;
+  background: url('../assets/pieces/bomb.webp') center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+}
+html body .gc-field .gc-item .wg-bomb::after {
+  top: 9%;
+  right: 18%;
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+  background: #ffd66b;
+  box-shadow: 0 0 5px 2px #ff9a2a;
+}
+/* fetched with the field, so the first bomb is not a blank */
+html body .gc-field .gc-basket::after { content: ''; position: absolute; width: 1px; height: 1px; opacity: 0; background: url('../assets/pieces/bomb.webp') 0 0 / 1px 1px; }
+

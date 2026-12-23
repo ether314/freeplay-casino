@@ -1,3 +1,8 @@
+## Art lane: a woven basket and a real bomb in Gem Catch (2026-12-23)
+
+- The basket is now woven strand by strand with a twisted gold rim, where it was a dark flat tray.
+- Gem Catch's bombs were a shaded circle with an orange chip. They, and Whack-a-Gem's, are now the Mines bomb: cast iron, brass collar, twisted fuse.
+
 ## Art lane: Gem Echo's stones are properly cut (2026-12-23)
 
 - The four pads were nearly flat squares of color. Each is now a step-cut gem with visible facets, held by gold claws, and it flashes brighter when lit.

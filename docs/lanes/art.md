@@ -17687,4 +17687,5 @@ RESULT 2026-12-23: Coin Pusher's coin re-struck (game-pieces.py p_pusher_coin). 
 RESULT 2026-12-23: Penalty's keeper rebuilt (tools/assets/penalty-keeper.py: tapered limbs fused per garment by voxel remesh; joints per pose in POSES). Its cover was retaken with puzzle-covers.cjs; a cover's background color follows the game's position in puzzle-covers.py IDS.
 RESULT 2026-12-23: cover-fresh.py found 18 stale tiles (3 real board changes; the rest color shifts from four ids inserted mid-list in puzzle-covers.py IDS, c13e4c27e). Retaken from the script's output. New ids go at the end of IDS.
 RESULT 2026-12-23: Gem Echo's pads recut (per-facet tones, as in gem-bars.py); sheet 39 KB of its 40 KB budget. gemecho-skin.cjs expected all pads dark after a wrong tap, but the game deliberately leaves the answer lit since the features lane's Show again change: the check now asserts that state exactly.
+RESULT 2026-12-23: Gem Catch's basket modelled as a real weave (catch-pieces.py); one bomb for Catch and Whack at assets/pieces/bomb.webp (mines-pieces.py --only bomb --bare, mines-pieces-finish.py --bare-bomb).
 
