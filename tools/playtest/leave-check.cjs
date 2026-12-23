@@ -23,7 +23,7 @@ const opt = {};
 for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
 const JOBS = Math.max(1, Number(opt.jobs || 4));
 const SEEDS = Math.max(1, Number(opt.seeds || 16));
-const START = 100000; // hundredths: a wallet large enough that no bet is refused
+const START = 100000000; // hundredths: a wallet large enough that no bet is refused, the long search included
 
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -251,7 +251,8 @@ async function check(browser, base, id) {
   if (opt.money) return moneyCheck(browser, base, id);
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
-  for (let seed = 1; seed <= SEEDS; seed++) {
+  // the finished rounds of one seed that paid something, then leaving at each point of each; null when the seed never pays
+  const attempt = async (seed) => {
     const rounds = [];
     for (const safe of [false, true]) {
       const d = await finishedRun(browser, base, id, seed, safe);
@@ -263,16 +264,38 @@ async function check(browser, base, id) {
       if (!rounds.some((r) => r.decisions.join() === d.decisions.join())) rounds.push(d);
       if (!d.decisions.length) break; // nothing to choose: the two strategies are the same round
     }
-    if (!rounds.length) continue;
     let ok = null;
     for (const d of rounds) {
       const r = await leaveAll(browser, base, id, seed, d);
       if (r.verdict !== 'OK') return { id, ...r };
       ok = r;
     }
-    return { id, ...ok };
+    return ok && { id, ...ok };
+  };
+  for (let seed = 1; seed <= SEEDS; seed++) {
+    const r = await attempt(seed);
+    if (r) return r;
   }
-  return { id, verdict: 'NOWIN', note: `${tried} losing rounds` };
+  // rare payers: play on in one page (each round reseeds, so a seed found here pays the same in a fresh one), then test that seed
+  const seed = await findPayingSeed(browser, base, id);
+  if (seed) { const r = await attempt(seed); if (r) return r; }
+  return { id, verdict: 'NOWIN', note: `${tried} losing rounds and no paying seed up to 1500` };
+}
+
+async function findPayingSeed(browser, base, id) {
+  const { ctx, page } = await open(browser, base, id, 1, true);
+  const t0 = Date.now();
+  try {
+    for (let seed = SEEDS + 1; seed <= 1500 && Date.now() - t0 < 100000; seed++) {
+      await page.evaluate(() => { window.__r0 = window.__lc.rounds(); window.__w0 = window.__lc.wagered(); window.__b0 = window.__lc.balance(); });
+      if (!(await placeStake(page, id, seed))) return 0;
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) { await sleep(10); const r = await step(page, null, 8000, true); if (r.done) finished = true; else if (r.timeout) break; }
+      if (!finished) return 0;
+      if (await page.evaluate(() => window.__lc.balance() - window.__b0 + (window.__lc.wagered() - window.__w0) > 0)) return seed;
+    }
+    return 0;
+  } finally { await ctx.close(); }
 }
 
 server.listen(0, '127.0.0.1', async () => {

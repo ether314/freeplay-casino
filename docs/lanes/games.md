@@ -27,7 +27,10 @@ Money check (2026-12-23, `leave-check.cjs --money`, 499 routes): 458 lines match
 stake), Roulette and Gumdrop Falls (they stated the whole return as a win) and fractional payouts in 4 slots (`store.payout` rounds). The 8 UNREAD are loss
 lines without a figure. Text and dialog checks over every route: all clean after two widowed last lines (Frog Pond, Shut the Box). The independent review of the older decision games found four
 edges, all fixed (`tools/playtest/money-edges.cjs`). Random Walk had slipped past leave-check as NOBET: its "+1" choices were read as stepper buttons
-(fixed; the other 18 NOBET routes take no stake). Next: the maintenance queue again from item 1.
+(fixed; the other 18 NOBET routes take no stake). Second pass of the queue: all clean (simulate-all, leave-check both modes and the Back check, 109 playtests, audit,
+fold 0). Two tabs playing at once lose no stake or payout. leave-check now searches for a paying round, so no staking game is left NOWIN (15 were).
+Next, if anything: (1) a focus trap in `js/ui.js` modal() so no screen can take the keys from an open dialog; (2) an exact-figure README row for
+`simulate-slots.mjs` (NOFIGURE); (3) the queue again from item 1 after other lanes' changes.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
