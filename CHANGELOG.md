@@ -2,6 +2,10 @@
 
 - Raised tiles in gold frames, cut emeralds in the opened ones and a mine with its fuse lit, in place of a screenshot of the flat grid.
 
+## Art lane: Twin Wheels get lamps and a brass pointer (2026-12-24)
+
+- The red and blue wheels have lit rims and the brass-and-ruby pointer of the Lucky Wheel, in place of plain yellow triangles.
+
 ## Art lane: Lucky Wheel's lobby picture is a rendered wheel (2026-12-24)
 
 - The Lucky Wheel card shows a brass-rimmed prize wheel with lamps, drawn with the game's real five slices, in place of a screenshot.
