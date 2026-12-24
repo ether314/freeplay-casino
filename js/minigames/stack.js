@@ -215,7 +215,7 @@ export function mount(root, ctx) {
 
   // Taps on the stage drop the slab, except taps on the overlay buttons.
   const onPointer = (e) => {
-    if (e.target.closest('.mg-overlay')) return;
+    if (e.button || e.target.closest('.mg-overlay')) return; // a right or middle click is not a drop, as on the other boards
     drop();
   };
   const onKey = (e) => {

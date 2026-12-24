@@ -75,6 +75,7 @@ const STAGES = [
   ['.tf-board, .scx-board, .tdg-board, .sp-board, .bf-grid, .lwk-cell', 'css/tileartskin.css'], // rendered pieces on six tile games (css/tileartskin.css)
   ['.cp-board, .pfl-board, .crx-tile, .mr-tile, .dml-end', 'css/shapegemskin.css'], // cut stones for the shape pieces of five tile games (css/shapegemskin.css)
   ['.dm-row, .md-row, .dice-track', 'css/plaqueskin.css'], // ivory dominoes, casino plaques, Dice Roll's brass rail (css/plaqueskin.css)
+  ['.game, .mg, .pg-page, .pg-strip, .claim, .toast', 'css/toast-art.css'], // the pictures on reward pop-ups, fetched before any round
   ['.vp-held', 'css/vpheldskin.css'], // Video Poker's HELD nameplate (css/vpheldskin.css)
   ['.hnt-cup', 'css/hintskin.css'], // Hint Shop: a leather dice cup with a gold coin, lifted off the die at the reveal (css/hintskin.css, assets/hintshop/)
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
@@ -98,7 +99,7 @@ const STAGES = [
   ['.clk-step', 'css/combokeyskin.css'], // Combo Lock's dial keys (css/combokeyskin.css)
   ['.dwn-sector', 'css/sectorskin.css'], // Dial Window's sector discs (css/sectorskin.css)
   ['.mm-cell', 'css/mirrorskin.css'], // Mirror Maze's rendered mirrors (css/mirrorskin.css)
-  ['.dice-mode, .cp-pick, .dc-pick, .dr-pick, .ew-pick, .ft-pick, .lr-choice, .nh-pick, .rf-pick, .rr-pick, .sa-pick, .st-pick, .tb-pick, .td-pick, .wk-pick', 'css/pickplaqueskin.css'], // the dice and coin games' bet choices (css/pickplaqueskin.css)
+  ['.hl-call, .crash-auto, .dice-mode, .cp-pick, .dc-pick, .dr-pick, .ew-pick, .ft-pick, .lr-choice, .nh-pick, .rf-pick, .rr-pick, .sa-pick, .st-pick, .tb-pick, .td-pick, .wk-pick', 'css/pickplaqueskin.css'], // the dice and coin games' bet choices (css/pickplaqueskin.css)
   ['.frg-strip', 'css/frogpondskin.css'], // Frog Pond's frog and pads (css/frogpondskin.css)
   ['.tf-tile, .pfl-tile, button.sp-tile', 'css/fliptileskin.css'], // Tile Flip's, Pair Flip's and Star Pair's tiles (css/fliptileskin.css)
   ['.pkl-street', 'css/lotskin.css'], // Parking Lot: rendered cars from above (css/lotskin.css)
