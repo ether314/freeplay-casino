@@ -1,5 +1,6 @@
-// Checks that a game event plays its own effect, not the button click: a lost round plays 'lose', a dice throw one 'dice', coins that
-// land 'coin' (one by one, or once when they land in a blur) and the Press Your Win toss 'flip'. First it reads every file in js/games
+// Checks that a game event plays its own effect, not the button click: a lost round plays one 'lose', a dice throw one 'dice', coins that
+// land 'coin' (one by one, or once when they land in a blur) and the Press Your Win toss 'flip'. With reduced motion the throw and the
+// toss are silent, so the result's effect plays alone. First it reads every file in js/games
 // (tightrope.js, another session's, is left out), then it plays sample routes and reads window.__sfxLog.
 // Usage: node tools/playtest/game-event-sounds.cjs      (about a minute; run from anywhere, needs Playwright with Chromium)
 const http = require('http');
@@ -88,12 +89,26 @@ server.listen(0, '127.0.0.1', async () => {
       await context.close();
     }
 
-    // one dice effect for each throw, however many dice it has
+    // a Nim Heaps lost position plays 'lose' at the reveal and not again with the result
+    {
+      const { page, context } = await open('nimheaps', 'reduce');
+      let r, move;
+      for (let i = 0; i < 60; i++) {
+        r = await round(page);
+        move = await page.evaluate(() => document.querySelector('#main [data-move]')?.dataset.move);
+        if (move === 'lost') break;
+      }
+      check(move === 'lost', 'nimheaps: no lost position in 60 deals');
+      check(move !== 'lost' || count(r.log, 'lose') === 1, `nimheaps: a lost position logged ${r.log.join(',')}`);
+      await context.close();
+    }
+
+    // one dice effect for each throw, however many dice it has; none with reduced motion
     for (const route of ['diceorder', 'rundice', 'ropeslides']) {
       for (const motion of ['no-preference', 'reduce']) {
         const { page, context } = await open(route, motion);
         const { log } = await round(page);
-        check(count(log, 'dice') === 1, `${route} (${motion}): a throw logged ${log.join(',')}`);
+        check(count(log, 'dice') === (motion === 'reduce' ? 0 : 1), `${route} (${motion}): a throw logged ${log.join(',')}`);
         await context.close();
       }
     }
@@ -109,10 +124,12 @@ server.listen(0, '127.0.0.1', async () => {
       }
     }
 
-    const { page, context } = await open('presswin', 'no-preference');
-    const { log } = await round(page, '.prw-choice');
-    check(count(log, 'flip') === 1, `presswin: the toss logged ${log.join(',')}`);
-    await context.close();
+    for (const motion of ['no-preference', 'reduce']) {
+      const { page, context } = await open('presswin', motion);
+      const { log } = await round(page, '.prw-choice');
+      check(count(log, 'flip') === (motion === 'reduce' ? 0 : 1), `presswin (${motion}): the toss logged ${log.join(',')}`);
+      await context.close();
+    }
   } catch (e) {
     failures.push('fatal: ' + e.message);
   } finally {

@@ -101,9 +101,10 @@ export function mountSlides(root, ctx, { pays: calmPays, wild: wildPays, title, 
     const pays = tables();
     const ret = returnFor(stake, id, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); }); // drawn: leaving before the reveal ends still settles it
-    sfx('dice'); // one throw, one effect: a cup per die would pile up over itself
+    if (!reducedMotion() && !store.turboOn()) sfx('dice'); // one per throw; in a blur the result's effect plays alone
     for (let i = 0; i < DICE; i++) {
-      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
+      // the first die waits out the throw effect, so a slide's effect does not land on it
+      await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : i === 0 ? 900 : 300);
       if (dead) return;
       show(i, dice[i]);
       const leg = i === 0 ? route(dice).first : route(dice).second;
@@ -112,7 +113,7 @@ export function mountSlides(root, ctx, { pays: calmPays, wild: wildPays, title, 
         await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
         if (dead) return;
         setToken(leg.to);
-        sfx('tier', 1);
+        if (!reducedMotion() && !store.turboOn()) sfx('tier', 1);
       }
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
