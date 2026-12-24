@@ -10,6 +10,10 @@
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
 
+## Art lane: rendered tiles for Tile Match (2026-12-24)
+
+- Tile Match's tiles are now ivory with a domed circle or a square block in red, blue, green or gold.
+
 ## Art lane: a crown for Video Poker's big wins (2026-12-24)
 
 - Four of a kind, a straight flush and a royal flush at Video Poker now crown the win banner with a jeweled crown.
