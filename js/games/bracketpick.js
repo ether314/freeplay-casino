@@ -115,7 +115,7 @@ export function mountBracket(root, ctx, { pays, title, pct }) {
     const payText = win ? 'Pays ' + fmtX(pays[k]) : 'No prize';
     const line = `The final: ${NAMES[r.champion]} is the champion${win ? ', your player' : ', not ' + NAMES[k]}`;
     if (!win) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

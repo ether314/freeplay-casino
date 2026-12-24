@@ -97,11 +97,11 @@ export function mountDiff(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const pays = tables();
     const ret = returnFor(stake, id, pays);
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
+    if (!reducedMotion() && !store.turboOn()) sfx('dice'); // one per throw; in a blur the result's effect plays alone
     for (let i = 0; i < DICE; i++) {
       await sleep(reducedMotion() ? 0 : store.turboOn() ? 40 : 300);
       if (dead) return;
       show(i, dice[i]);
-      sfx('click');
     }
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 100 : 320);
     if (dead) return;
@@ -123,7 +123,7 @@ export function mountDiff(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     const line = HANDS[hand];
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

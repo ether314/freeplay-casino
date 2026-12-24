@@ -102,7 +102,7 @@ export function mountDig(root, ctx, { pays, title, pct }) {
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     const line = ['Exact', 'Hot, one away', 'Warm', 'Cold'][d] + ': the hidden number was ' + (hidden + 1);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

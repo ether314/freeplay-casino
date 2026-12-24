@@ -110,7 +110,7 @@ export function mountDuo(root, ctx, { prizes: calmPrizes, wild, title, pct }) {
       message.className = 'dice-message lose';
       message.textContent = `${line}. A blank prize pays nothing.`;
     } else if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

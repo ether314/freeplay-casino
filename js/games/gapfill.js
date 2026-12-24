@@ -107,7 +107,7 @@ export function mountGap(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     const pay = pays[g];
     const text = `${sorted.join(', ')}: gaps ${g1} and ${g2}, smallest gap ${g}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${text}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

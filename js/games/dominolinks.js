@@ -139,7 +139,7 @@ export function mountLinks(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const line = k === 0 ? 'No links' : `${k} link${k === 1 ? '' : 's'}, longest chain ${o.chain}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${payText}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

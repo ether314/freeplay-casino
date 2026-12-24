@@ -115,7 +115,7 @@ export function mountDials(root, ctx, { pays: calmPays, wild: wildPays, title, p
     const pay = pays[r];
     const line = `${digits.join(' ')}: spread ${r}`;
     if (ret < stake) {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. ${pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay)}. ${quietLine(ret, stake)}.`;
     } else if (isQuietWin(ret, stake)) {

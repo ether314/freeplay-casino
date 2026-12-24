@@ -101,7 +101,7 @@ export function mountBid(root, ctx, { pays, title, pct }) {
     board.setAttribute('aria-label', `You bid ${BIDS[i]}, the house had ${houseOf(n)}: ${res === 'win' ? 'a win' : res === 'tie' ? 'a tie, stake returned' : 'no win'}.`);
     const line = `You bid ${BIDS[i]}, the house had ${houseOf(n)}`;
     if (res === 'lose') {
-      sfx('click');
+      sfx('lose');
       message.className = 'dice-message lose';
       message.textContent = `${line}. No prize. ${quietLine(ret, stake)}.`;
     } else if (res === 'tie') {
