@@ -89,6 +89,7 @@ const STAGES = [
   ['.br-slots', 'css/seedcardskin.css'], // Bracket's seed plaques (css/seedcardskin.css)
   ['button[class*="-riskbtn"]', 'css/riskskin.css'], // the Calm/Wild toggles (css/riskskin.css)
   ['.mb-picks', 'css/marbleskin.css'], // Marble Race's glass marbles (css/marbleskin.css)
+  ['.game:not(.chuck):not(.chuckboost) .ck-picks > .ck-num', 'css/numbtnskin.css'], // the dice-face and total buttons (css/numbtnskin.css)
   ['.pkl-street', 'css/lotskin.css'], // Parking Lot: rendered cars from above (css/lotskin.css)
   ['.trp-rope', 'css/ropeskin.css'], // Tightrope: the hemp rope and a gold ball (css/ropeskin.css)
   ['.sch-row', 'css/chairskin.css'], // Seating Chart: rendered velvet chairs (css/chairskin.css)
