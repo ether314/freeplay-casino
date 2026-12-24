@@ -320,7 +320,8 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     // (not to a button: a key still being tapped must not start the next game)
     // A game that disables its board before the card shows says where focus was (`fromBoard`).
     const onBoard = board.contains(document.activeElement) || (!!fromBoard && document.activeElement === document.body);
-    overlay.setAttribute('aria-label', heading);
+    // a result card takes focus from the board and is read by its name, then the voice says the heading: not both the same
+    overlay.setAttribute('aria-label', played ? 'Round result' : heading);
     overlay.hidden = false;
     board.inert = true;
     for (const part of overlay.children) cardSize?.observe(part);
