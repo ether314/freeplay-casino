@@ -3860,6 +3860,54 @@ const scenarios = {
     t.check('each button and link says which one it is', clash.length === 0, JSON.stringify(clash.slice(0, 6)));
   },
 
+  async firstvisit(t) {
+    // A new visitor is offered nothing that does nothing, and is not told a goal is nearly met when it is barely begun.
+    const page = await t.page({ seed: {}, width: 390 });
+    await open(page, t.base, '#/arcade');
+    const shown = (sel) => page.locator(sel).isVisible();
+    t.check('no "Clear recent scores" with no scores, no "Default order" before a sort', !(await shown('.arcade-clear')) && !(await shown('.arcade-default')));
+    await page.locator('.arcade-sort[data-key="best"]').click();
+    t.check('a sort brings "Default order"', await shown('.arcade-default'));
+    await page.locator('.arcade-default').click();
+    t.check('which goes again once used, leaving focus on the first heading', !(await shown('.arcade-default')) && (await page.evaluate(() => document.activeElement?.dataset.key)) === 'name');
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-almost');
+    const text = (await page.locator('.pg-page').textContent()) || '';
+    t.check('the goals list says closest, not almost', /Closest to unlocking/.test(text) && !/Almost there/.test(text));
+  },
+
+  async replayleak(t) {
+    // Forty rounds of "Play again" in one visit: no elements or listeners pile up.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/lockpick');
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Performance.enable');
+    const measure = async () => {
+      await page.waitForTimeout(3200); // pop-ups and coins have gone
+      for (let i = 0; i < 2; i++) { await cdp.send('HeapProfiler.collectGarbage'); await page.waitForTimeout(200); }
+      const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((x) => [x.name, x.value]));
+      return { nodes: m.Nodes, listeners: m.JSEventListeners };
+    };
+    // a round is ten guesses at most, pressed from inside the page so forty of them take seconds
+    const rounds = (n) => page.evaluate(async (n) => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (let r = 0; r < n; r++) {
+        const card = document.querySelector('.mg-overlay');
+        card.querySelector('.btn-primary').click();
+        for (let i = 0; i < 12 && card.hidden; i++) { document.querySelector('.lp-try').click(); await wait(20); }
+        for (let i = 0; i < 100 && card.hidden; i++) await wait(20);
+        await wait(720); // the card takes no press for a moment after a round
+      }
+      return JSON.parse(localStorage.getItem('freeplay.v1')).arcade.counts.lockpick;
+    }, n);
+    await rounds(5);
+    const a = await measure();
+    const played = await rounds(40);
+    const b = await measure();
+    t.check('forty more rounds were played', played === 45, String(played));
+    t.check('and they keep nothing behind', b.nodes - a.nodes < 600 && b.listeners - a.listeners < 10, JSON.stringify({ before: a, after: b }));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

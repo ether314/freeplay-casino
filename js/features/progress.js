@@ -713,7 +713,7 @@ export function mount(root, ctx) {
           ? h('ul', { class: 'pg-recent-list' }, recent.map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${unlockedOn(when)}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
-      near.length ? h('h3', { class: 'pg-h4', text: 'Almost there' }) : null,
+      near.length ? h('h3', { class: 'pg-h4', text: 'Closest to unlocking' }) : null,
       near.length
         ? h('ul', { class: 'pg-almost' }, near.map(({ a, p }) => h('li', { class: 'pg-near' }, medal(a, false), h('strong', { text: a.name }), h('span', { class: 'muted small', text: p ? p.text : a.text }), p ? meter(p.value, p.goal, a.name) : null)))
         : null,

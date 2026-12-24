@@ -88,9 +88,13 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- A new visitor who opens Arcade or Progress first sees no empty table, dash or zero that reads as a fault. Check: `firstvisit`.
+- The daily chest, bonus and table challenge cannot be taken twice by pressing in two tabs at once. Check: `twotabclaim`.
+- With the clock set back a day after claiming, nothing on Today can be claimed again. Check: `dayback`.
+- An achievement unlocked while its filter is chosen moves to the right list without a reload. Check: `livefilter`.
+- A file exported on one day and imported on the next keeps today's claims of the day it is imported, not the file's. Check: `staleimport`.
+- Each mini-game's rules line matches what the game does: the number of holes, swings, guesses and digs. Check: `rulesnumbers`.
 
-- Forty rounds of Play again in one visit pile up no elements or listeners. Check: `replayleak`.
+
 
 
 
@@ -267,6 +271,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **A first visit (2026-12-24).** "Clear recent scores" and "Default order" showed with nothing to clear or reorder; each
+  shows only when it has something to do. "Almost there" headed goals 10% done; it says "Closest to unlocking". Forty
+  replays in a visit keep nothing behind. Checks: `firstvisit`, `replayleak`.
+  Whole-lobby smoke 2026-12-24 04:45 UTC on `94341b015`: 500 routes, no errors.
 - **Break, out-of-tokens and reality-check dialogs (2026-12-24).** All three had a dark box in the middle of a white
   dialog (`js/theme.js` took the unclassed body for a game board; the body is now `kit`). The reality check read
   "₿0.00over 0 rounds". The break screen's one button sat above its own message; it is under it now (cross-lane, `ui.js`
