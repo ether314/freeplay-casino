@@ -17832,6 +17832,9 @@ Found by scanning all 502 routes for large inline drawings and symbol characters
 TAKEN bold-lovelace (2026-12-24): items 1 to 3.
 
 TAKEN session 1 (2026-12-24): Tile Match's eight tiles (glossy 3D shapes on ivory).
+
+RESULT 2026-12-24 (bold-lovelace, round 3): item 1 shipped: card rows stay inside the rail at 14 screen sizes (css/feltskin.css; check: tools/playtest/card-rail.cjs, which also fails on a card drawn under 40 px). No main action button moved at 844x390, 667x375, 320x568 or 375x667. It also lifts css/app.css's 0.45 card scale at 340 px and narrower (cross-lane, ui).
+
 DONE session 1: Tile Match's tiles (tools/assets/tmt-tiles.py, css/tilematchskin.css; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): rendered lobby covers for Coin Flip, Respin Wheel and Video Poker (game-covers.py).
