@@ -10,6 +10,10 @@
 
 - Daily totals show the last seven days, with a button for the rest.
 
+## Art lane: real pails for Bucket Pick (2026-12-24)
+
+- Bucket Pick's buckets are enamel pails with brass rims: gilt where the ball lands, green for a win.
+
 ## Art lane: a lit winning line at Video Poker (2026-12-24)
 
 - The winning hand on the pay table now glows like a lamp behind the glass, with three slow pulses (still with reduced motion).

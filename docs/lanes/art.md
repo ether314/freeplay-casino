@@ -17881,3 +17881,4 @@ RESULT 2026-12-24 (bold-lovelace, round 3): item 5 shipped: the winning `.vp-pay
 DONE session 1: the gem covers (mines, catch, whack, bracketpick; horses shows no gems). glass() in game-covers.py is the stone for any cover: a mirror-metal cut read flat, plain glass read pale, a glow read plastic; its own reflected-ray studio is what works.
 
 TAKEN session 1 (2026-12-24): Bucket Pick's five buckets as rendered enamel pails.
+DONE session 1: Bucket Pick's pails (tools/assets/pails.py, css/pailskin.css; check: stage-skin --only felt).
