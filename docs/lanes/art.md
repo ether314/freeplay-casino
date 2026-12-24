@@ -17926,7 +17926,6 @@ TAKEN galileo (2026-12-24): retaking the 11 lobby covers cover-fresh.py reports 
 3. TAKEN bold-lovelace: a coin by each move in the chip history. Check: progress-check.cjs, audit.cjs --ids progress, screenshot at 390.
 RESULT: shipped. css/chestskin.css; the row carries data-kind (one attribute in js/features/progress.js, see cross-lane.md). On phones the coin sits above the word: beside it, "When" and "Where" wrapped.
 - RESULT galileo (2026-12-24): the 11 stale covers retaken; `cover-fresh.py` reports none stale. Run it after any board re-skin, and copy `<keep>/covers/cover-<id>.webp` into `assets/tables/`.
-- OPEN (art): the seven sin slots' lobby covers are framed screenshots (`table-covers.py`). Render a scene each from the sin's own symbols and backdrop. Same checks.
 
 TAKEN galileo (2026-12-24): rendered lobby covers for Star Pair, Pairing Up, Two Bag, Edge Walk, Walk and Rock Paper Scissors (flagship-covers.py).
 
@@ -17937,3 +17936,11 @@ SMOKE session 1 (2026-12-24 08:50 UTC): whole lobby, strict, with the toggle pla
 TAKEN session 1 (2026-12-24): Marble Race's marbles as rendered glass cat's eyes (pick buttons and race).
 
 - RESULT galileo (2026-12-24): the six drawn covers are rendered (`flagship-covers.py` `PIECE_SCENES`); `card-hands.py` and `card-covers.py` are gone.
+
+TAKEN galileo (2026-12-24): rendered lobby covers for the seven sin slots (flagship-covers.py).
+
+- RESULT galileo (2026-12-24): the seven sin covers are rendered (`flagship-covers.py` `SIN_SCENES`). `table-covers.py` and `.cjs` are gone; `save_cover` lives in `game-covers.py`.
+- OPEN (art): the seven sin machines' backdrops (`assets/bg-sin-*.webp`) are plain gradients with a few lines. Render each as a lit Blender set in its own color
+  (the `sin_stage` look of the covers), readable behind the reels at 390 px. Check: the backdrop capture at 390 and 1280 px, art-checks, smoke the seven routes.
+- OPEN (art): the sin reel symbols (`assets/sins/*.svg`) are flat vector next to the rendered covers. Render the same nine as 3D pieces from the cover scenes,
+  with their win glows. Check: symbols tell apart at reel size at 390 px, art-checks, smoke the seven routes (a small change in `js/games/sins.js` for the paths).

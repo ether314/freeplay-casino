@@ -2,6 +2,10 @@
 
 On a desktop or tablet, the row where you pick a die face, a door, a hand or a horse sat in a dark bar as wide as the whole page. It is now as wide as the board above it, in 20 or so games.
 
+## Art lane: rendered lobby covers for the seven sin machines (2026-12-24)
+
+- Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust showed a small screenshot of their reels on the lobby card. Each now shows its own symbol as a solid piece among gold coins: a crowned mirror, a spilling coin bag, a fire over glowing coals, a jeweled eye, a snail, an apple and a rose.
+
 ## Art lane: six more rendered lobby covers (2026-12-24)
 
 - Star Pair, Pairing Up, Two From the Bag, Edge Walk, Random Walk and Rock Paper Scissors (and their Boosts) had flat drawings on their lobby cards. They now show solid pieces: lacquered tiles with gold stars, linked medallions, a velvet bag with its balls, a tile track with a gold marble, a zig-zag of balls, and a stone, a sheet of paper and scissors.
