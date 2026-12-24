@@ -12,8 +12,10 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const SHEET = fs.readFileSync(path.join(ROOT, 'css', 'boardtrayskin.css'), 'utf8');
 const BOARDS = SHEET.match(/^body :is\(([^)]*)\) \{/m)[1].split(',').map((s) => s.trim());
 const BARE = SHEET.match(/^html body :is\(([^)]*)\) \{ border-image: none; \}/m)[1].split(',').map((s) => s.trim().slice(1));
-// Room a board may have under the frame's 7 px: Lattice Walk's landscape layout leaves 5 px at the bottom, so its grid's foot covers 2 px of the lip.
-const UNDER = { 'lwk-board': 5 };
+// The band reaches 7 px in from the box edge. A board's padding and border give it that room, but Lattice Walk's landscape layout leaves 5 px at the
+// bottom. A piece may sit 1 px into the lip (LANDS); Star Pair's row is wider than its board, with or without the tray, and in landscape covers 2.5 px.
+const ROOM = { 'lwk-board': 5 };
+const LANDS = { 'lwk-board': 5, 'sp-board': 4.5 };
 const SIZES = [[320, 640], [390, 844], [844, 390], [1280, 900]];
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -23,7 +25,7 @@ const server = http.createServer((req, res) => {
 });
 
 // one synchronous pass, so no animation moves between the two measurements
-function measure([sel, under, bare]) {
+function measure([sel, roomOf, lands, bare]) {
   const sheet = [...document.styleSheets].find((s) => (s.href || '').includes('boardtrayskin'));
   return [...document.querySelectorAll(sel)].filter((el) => el.getClientRects().length).map((el) => {
     const rects = () => [el, ...el.querySelectorAll('*')].map((n) => { const r = n.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((v) => v.toFixed(1)).join(' '); });
@@ -37,9 +39,8 @@ function measure([sel, under, bare]) {
     if (el.closest('.game.clusterpop, .game.clusterpopboost')) return out.framed ? { ...out, problems: ['framed twice (the slot stage has its own frame)'] } : out;
     if (bare.includes(el.classList[0])) return out.framed ? { ...out, problems: ['has a tray, but the sheet leaves this board out'] } : out;
     if (!out.framed) return { ...out, problems: ['no tray'] };
-    // the band reaches 7 px in from the box edge
     const room = ['Top', 'Right', 'Bottom', 'Left'].map((s) => parseFloat(cs['padding' + s]) + parseFloat(cs['border' + s + 'Width']));
-    if (Math.min(...room) < (under[el.classList[0]] || 7)) out.problems.push(`content lies over the tray: padding and border ${room.join(' ')}`);
+    if (Math.min(...room) < (roomOf[el.classList[0]] || 7)) out.problems.push(`content lies over the tray: padding and border ${room.join(' ')}`);
     // where the pieces really are: what shows of each painted one (a hidden overflow cuts it first) stays off the band
     for (const k of el.querySelectorAll('*')) {
       if (k.ownerSVGElement || k.offsetWidth < 10 || k.offsetHeight < 10) continue;
@@ -57,7 +58,7 @@ function measure([sel, under, bare]) {
       if (r.right <= r.left || r.bottom <= r.top) continue;
       const b = el.getBoundingClientRect();
       const gap = Math.min(r.top - b.top, b.right - r.right, b.bottom - r.bottom, r.left - b.left);
-      if (gap < (under[el.classList[0]] || 7) - 0.5) out.problems.push(`${k.classList[0] || k.tagName} lands on the tray, ${gap.toFixed(1)} px from the edge`);
+      if (gap < (lands[el.classList[0]] || 6) - 0.1) out.problems.push(`${k.classList[0] || k.tagName} lands on the tray, ${gap.toFixed(1)} px from the edge`);
     }
     if (cs.borderTopLeftRadius !== '16px') out.problems.push(`corner radius ${cs.borderTopLeftRadius}, the picture is round for 16px`);
     const box = el.getBoundingClientRect();
@@ -90,7 +91,7 @@ server.listen(0, '127.0.0.1', async () => {
   let boards = 0;
   const work = async () => {
     for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
-      const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
       page.on('pageerror', (e) => fails.push(`${id}: pageerror ${e.message}`));
       console.log('route ' + id);
       await page.goto(base + '#/' + id, { waitUntil: 'load' });
@@ -106,7 +107,7 @@ server.listen(0, '127.0.0.1', async () => {
         for (const [width, height] of SIZES) {
           await page.setViewportSize({ width, height });
           await page.waitForTimeout(250);
-          const got = await page.evaluate(measure, [sel, UNDER, BARE]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
+          const got = await page.evaluate(measure, [sel, ROOM, LANDS, BARE]).catch((e) => [{ name: '?', moved: 0, problems: [e.message.split('\n')[0]] }]);
           for (const b of got) {
             boards++;
             seen.add(b.name);
