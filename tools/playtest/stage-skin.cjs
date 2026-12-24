@@ -1079,7 +1079,10 @@ server.listen(0, async () => {
       for (const id of [base, base + 'boost']) {
         const card = page.locator(`a.tile[href="#/${id}"]`).first();
         if (!(await card.count())) { if (id === base) fail(`lobby: ${id} has no card`); continue; } // a game with no Boost has no second card
-        if (!(await card.isVisible())) continue; // a tile the lobby does not draw has no cover to read; scrolling to it waits forever
+        if (!(await card.isVisible())) { // a tile the lobby does not draw has no cover to read; scrolling to it waits forever
+          if (id === base) fail(`lobby: ${id} is not drawn, so it has no cover to read`); else console.log(`note ${id} is not drawn in the lobby`);
+          continue;
+        }
         await card.scrollIntoViewIfNeeded();
         await page.waitForFunction((i) => { const a = document.querySelector(`a.tile[href="#/${i}"]`); const m = a && a.querySelector('.art-coin-cover img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {});
         const r = await card.evaluate((a) => { const i = a.querySelector('.art-coin-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
@@ -1104,7 +1107,10 @@ server.listen(0, async () => {
       for (const id of SINS.includes(base) ? [base] : [base, base + 'boost']) {
         const card = page.locator(`a.tile[href="#/${id}"]`).first();
         if (!(await card.count())) { if (id === base) fail(`lobby: ${id} has no card`); continue; } // a game with no Boost has no second card
-        if (!(await card.isVisible())) continue; // a tile the lobby does not draw has no cover to read; scrolling to it waits forever
+        if (!(await card.isVisible())) { // a tile the lobby does not draw has no cover to read; scrolling to it waits forever
+          if (id === base) fail(`lobby: ${id} is not drawn, so it has no cover to read`); else console.log(`note ${id} is not drawn in the lobby`);
+          continue;
+        }
         await card.scrollIntoViewIfNeeded();
         await page.waitForFunction((i) => { const a = document.querySelector(`a.tile[href="#/${i}"]`); const m = a && a.querySelector('.art-table-cover img'); return m && m.complete; }, id, { timeout: 6000 }).catch(() => {}); // the first card with this link is the one measured below (a shelf card comes before the tile)
         const r = await card.evaluate((a) => { const i = a.querySelector('.art-table-cover img'); return i ? { src: i.getAttribute('src'), w: i.naturalWidth, cls: a.querySelector('.art').className } : null; });
