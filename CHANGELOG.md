@@ -2,13 +2,25 @@
 
 - After a mini-game round, the next goal named is one you can earn in that game.
 
+## Games lane: Ring Echo fits a narrow phone (2026-12-24)
+
+On a 320 px phone, Ring Echo and Ring Echo Boost could slide sideways once the ring had turned. The ring now stays inside the screen.
+
 ## Features lane: less scrolling on Your numbers (2026-12-24)
 
 - On a phone, mini-game totals sit two to a row, and the Today card drops each explanation once you have claimed it.
 
+## Art lane: suit tiles for Pick a Suit (2026-12-24)
+
+- Pick a Suit's choices are porcelain tiles with enamel suits; the one you pick turns gold.
+
 ## Features lane: a shorter Your numbers (2026-12-24)
 
 - Daily totals show the last seven days, with a button for the rest.
+
+## Art lane: the daily chest's shadow and lid (2026-12-24)
+
+- The chest no longer sits in a grey box: its shadow fades to a soft pool, and the open lid is no longer cut off at the top.
 
 ## Art lane: real pails for Bucket Pick (2026-12-24)
 
