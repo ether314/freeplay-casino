@@ -23,7 +23,7 @@ async function spinUntilAnticipates(page, leaveAtOnce) {
 
 async function run(browser, base, report, leave) {
   const page = await newPage(browser, report);
-  await page.goto(`${base}#/gem3d`, { waitUntil: 'load' });
+  await page.goto(`${base}#/slots`, { waitUntil: 'load' }); // the flat Gem Rush (js/games/slots.js); gem3d has its own spin
   await page.waitForTimeout(1000);
   const t0 = await spinUntilAnticipates(page, leave);
   if (t0 === null) throw new Error('no anticipating spin in 60 tries');
