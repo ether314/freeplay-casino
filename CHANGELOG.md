@@ -1,3 +1,7 @@
+## Features lane: back to Arcade (2026-12-24)
+
+- A mini-game you open from Arcade now takes you back to Arcade, not the lobby.
+
 ## Features lane: a shorter Arcade page on phones (2026-12-24)
 
 - On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
@@ -52,6 +56,11 @@
 ## Art lane: Let It Ride on a felt table (2026-12-24)
 
 - Let It Ride's cards lie on the green felt inside the padded leather rail.
+
+## Art lane: brighter bombs and a clearer Gem Rush win meter (2026-12-24)
+
+- The bombs in Mines, Whack-a-Gem and Gem Catch are rendered with a rim light, so the black iron stands out from dark tiles.
+- Gem Rush's WIN amount sits in a dark meter window with a thin gold edge, so the gold digits are easy to read after a win.
 
 ## Art lane: Lucky Numbers draws real balls (2026-12-24)
 

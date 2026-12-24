@@ -17768,4 +17768,7 @@ TAKEN session 1 (2026-12-24): Video Poker's pay table bezel (.vp-pays).
 DONE session 1: video poker bezel (tools/assets/vp-bezel.py, css/vpskin.css; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): a rendered bingo cage beside the Bingo card (wide screens).
+RESULT 2026-12-24: draws-check is green again. Mines bomb re-rendered with two rim cards (tools/assets/mines-pieces.py --rim), blast framed inside its tile; Gem Rush WIN meter got a dark window. draws-check scores picture pieces against the pixels beside them (old bombs 1.8 to 2.0:1, new 3.3 to 3.8, a darkened control 1.5 to 1.7). LESSON: read a check's exit code before shipping; `;` let a ship run past a failing one.
+FOUND 2026-12-24, open: tools/playtest/gem-rush-machine.cjs (18 FAIL: tune name "The Wire", big-win crest, Paytable tints) and gem-rush-tile-crest.cjs (3 lobby links match `a[href="#/slots"]`) fail the same on the build before this change. Next: sort which are stale checks and which are lost art, and fix each.
+TAKEN galileo (2026-12-24): the coin mascot Sunny and the header mark (assets/ui) as Blender renders; also note: draws-check, Lucky Numbers balls and the Mines bomb are done.
 DONE session 1: bingo cage (tools/assets/bingo-cage.py, css/bingocageskin.css, from 1100 px; check: stage-skin --only felt).

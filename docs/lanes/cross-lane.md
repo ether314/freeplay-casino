@@ -1391,3 +1391,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art lane -> ui lane: removed 34 `.art.art-<game>` image-set lines from css/scene.css (never rendered: js/slot-covers.js covers those games) and their 414 images. Any lane: tile-sweep.cjs and the tile-sweep steps of art-checks.sh are gone with them.
 - 2026-12-24, art lane -> games lane: js/games/hintshop.js sets data-face on the cup at the reveal (and clears it on reset), and preloads that picture. Unblocks the art lane's Hint Shop cup (css/hintskin.css).
 - 2026-12-24, art lane -> games lane: js/games/letitride.js's `.lr-table` also takes `felt lr-felt` (styles in css/feltskin.css). Unblocks the art lane's table stage item.
+- 2026-12-24, art lane -> ui lane: css/scene.css adds `.machine-gem-rush .hud-cell.win::before` (a dark meter window, z-index -1 in an isolated cell). Unblocks the art lane's draws-check fix.

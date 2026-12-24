@@ -4010,6 +4010,26 @@ const scenarios = {
     t.check('on a desktop there is no button and the table is there', !(await fold.isVisible()) && (await rows()));
   },
 
+  async backtoarcade(t) {
+    // Opened from Arcade, a mini-game leads back to Arcade, by its top link and by its result card; else to the lobby.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/arcade');
+    await page.locator('a[href="#/strike"]').first().click();
+    await page.waitForSelector('.mg-back');
+    t.check('the top link names Arcade', (await page.locator('.mg-back').textContent()) === '← Arcade' && (await page.locator('.mg-back').getAttribute('href')) === '#/arcade');
+    await start(page);
+    for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
+    await finished(page, 15000);
+    await page.waitForTimeout(800);
+    await page.locator('.mg-actions button', { hasText: 'Arcade' }).click();
+    t.check('and so does the result card', (await page.waitForSelector('.arcade-page').then(() => true)) && (await page.evaluate(() => location.hash)) === '#/arcade');
+    await page.evaluate(() => { location.hash = '#/'; });
+    await page.waitForSelector('a.tile[href="#/strike"]');
+    await page.evaluate(() => { location.hash = '#/strike'; });
+    await page.waitForSelector('.mg-back');
+    t.check('from the lobby it says Lobby', (await page.locator('.mg-back').textContent()) === '← Lobby');
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
