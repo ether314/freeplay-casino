@@ -4,7 +4,6 @@
 .mn-readout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
 .mn-mult { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--gold2); font-variant-numeric: tabular-nums; }
 .mn-profit { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--green); font-variant-numeric: tabular-nums; }
-.mn-profit.lose { color: #ff9ea8; }
 .mn-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: min(380px, 92vw); padding: 12px; border-radius: 20px; background: linear-gradient(180deg, #2a1a6a, #120a33); border: 2px solid rgba(247, 201, 72, 0.4); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45); }
 .mn-cell { aspect-ratio: 1; border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, 0.14); background: linear-gradient(180deg, #6a4fb3, #3b2a7a); color: var(--gold2); display: grid; place-items: center; font-size: 22px; box-shadow: 0 4px 0 #1a0f4a, inset 0 2px 0 rgba(255, 255, 255, 0.18); transition: transform 0.1s, filter 0.1s; }
 .mn-grid.live .mn-cell:not(:disabled):hover { filter: brightness(1.25); transform: translateY(-2px); }

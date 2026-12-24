@@ -18,6 +18,8 @@
 .dice-message { min-height: 22px; text-align: center; font-weight: 800; font-size: 16px; }
 .dice-message.win { color: var(--green); }
 .dice-message.lose { color: #ff9ea8; }
+/* The Mines Profit card (.mn-profit, js/games/mines.js) takes the same loss tone after a mine. Kept here, not in css/mines.css, which casino-mines-dock edits. */
+.mn-profit.lose { color: #ff9ea8; }
 
 .dice-panel { width: min(640px, 100%); display: grid; gap: 14px; }
 .dice-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
