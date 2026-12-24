@@ -77,7 +77,9 @@ press made. It catches a game that pays on the current bet instead of the staked
 (30) DONE: `leave-check --keys` hammers Space, Enter, digits, letters and arrows while a round is open. All 499 routes: no second stake from
 one round; 468 pay the same. The rest are read by hand and are right: Crash, Hi-Lo, Mines, Ladder and Coin Streak take keys as decisions,
 Plinko drops more balls (each its own stake), and Pack Rip waits behind a card dialog the keys opened (the pack is paid on leaving).
-Next: (31) the screen after a round at 320 px, in Calm and Wild: nothing runs off the side or is cut (the audit checks screens before a deal).
+(31) DONE: `leave-check --narrow` plays a round on a 320 px phone and looks at what is left. It found Ring Echo (and Boost) scrolling
+sideways once the ring had turned (fixed in `css/ringecho.css`: the ring clips its segments); then 481 routes and all 170 Wild routes fit.
+Next: (32) a second and third round in the same visit on every route: the screen resets, one stake per round, the wallet matches each result.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
