@@ -17998,3 +17998,5 @@ TAKEN session 1 (2026-12-24): Whack-a-Gem's holes, as brass-rimmed velvet wells 
   capture at 390 px, art-checks, smoke scratch.
 - OPEN (art): Gumdrop Falls' win splash (`assets/gumdropfalls/splash.svg`, `css/gumdropfalls.css`) is flat: render the syrup splash. Check: a forced win capture,
   art-checks, smoke gumdropfalls.
+
+TAKEN galileo (2026-12-24): the Scratch card's gift box and Gumdrop Falls' win splash as rendered pictures.
