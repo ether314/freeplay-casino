@@ -2,6 +2,18 @@
 
 On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their main button partly off the bottom of the screen. All of them now fit.
 
+## Art lane: lacquer plaques for the dice and coin games' choices (2026-12-24)
+
+- The bet choices of the dice, coin and walk games are violet lacquer plaques in gold rims; the chosen one stays gold.
+
+## Art lane: Star Pair's tiles (2026-12-24)
+
+- Star Pair's face-down tiles wear the jeweled back, and turn up ivory, or gilt with a star.
+
+## Art lane: a real sisal board for Dart Aim (2026-12-24)
+
+- Dart Aim's board is a tournament board of red, green, black and cream bristle with a steel wire spider.
+
 ## Art lane: the seven sin machines have rendered stages (2026-12-24)
 
 - Behind the reels of Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust was a flat gradient with a few lines. Each now has a theater set in its own color: a sunburst wall, velvet drapes and a gold-fringed valance, and the machine's symbol on a gilded pedestal at each side.
