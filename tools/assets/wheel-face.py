@@ -1,10 +1,13 @@
 # The Lucky Wheel's face: lacquered slices at the game's own odds (art lane, 2026-12-24).
 # The slices are read from js/games/wheel.js (SEGMENTS), so their spans and colors cannot drift from the odds. The brass dividers are not in the picture:
 # js/wheelart.js draws them as gold lines and rendered pins on the slice edges, so they stay crisp at any size. The picture is seen from straight
-# above, lit by one overhead light and an even world, so every light is placed evenly around the axis: it turns with the wheel, so no highlight
-# can point the wrong way after a spin. js/wheelart.js lays it under the live labels; the drawn SVG slices stay as the fallback.
+# above and turns with the wheel, so everything that lights it is a function of the radius alone: no highlight can point the wrong way after a spin.
+# The paint is emitted at its own color (dark at the hub, the SEGMENTS color at 0.6 of the radius, a little lighter at the lip, like the drawn
+# gradient in js/wheelart.js), so flat lacquer matches SEGMENTS exactly. A clear gloss on top reflects only the sky away from straight up: the flat
+# face picks up no white veil, and the two raised moldings (a collar round the hub, a bead inside the lip) catch ring highlights.
+# js/wheelart.js lays it under the live labels; the drawn SVG slices stay as the fallback.
 #
-#   blender -b -P tools/assets/wheel-face.py -- --out /path/face.png [--samples 64] [--size 768]
+#   blender -b -P tools/assets/wheel-face.py -- --out /path/face.png [--samples 32] [--size 1360]
 #   python3 -I tools/assets/wheel-face.py --finish /path/face.png     (writes assets/wheel/face.webp, 680 px: the 340 CSS px wheel at 2x)
 #
 # The picture is a 200 unit box like the SVG viewBox: the slices reach 84 units (the lip, js/wheelart.js SLICE_R), and outside that the
@@ -49,51 +52,127 @@ def read_segments():
 import bmesh  # noqa: E402
 import bpy  # noqa: E402
 
-SIZE = int(opt("--size", "768"))
-SAMPLES = int(opt("--samples", "64"))
+SIZE = int(opt("--size", "1360"))
+SAMPLES = int(opt("--samples", "32"))
 OUT = opt("--out", os.path.join(ROOT, "face.png"))
 SEG_ROWS = read_segments()
 if sum(c for c, _ in SEG_ROWS) != 100:
     raise SystemExit("SEGMENTS chances do not sum to 100")
 
 
-def srgb(hex_color):
-    """Blender's node colors are linear: convert a #rrggbb sRGB value."""
+def linear(rgb):
+    """Blender's node colors are linear: convert 0..255 sRGB channels."""
     out = []
-    for i in (1, 3, 5):
-        v = int(hex_color[i:i + 2], 16) / 255.0
+    for c in rgb:
+        v = c / 255.0
         out.append(v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4)
     return (out[0], out[1], out[2], 1.0)
 
 
+def shade(hex_color, k):
+    """js/wheelart.js shade(): k in -1..0 goes toward black, 0..1 toward white."""
+    ch = [int(hex_color[i:i + 2], 16) for i in (1, 3, 5)]
+    return [c * (1 + k) if k < 0 else c + (255 - c) * k for c in ch]
+
+
 def to_blender(deg):
-    """SVG angle (degrees from 12 o'clock, clockwise) to a point on the unit circle at SLICE_R, in Blender's frame (y up)."""
+    """SVG angle (degrees from 12 o'clock, clockwise) to a direction in Blender's frame (y up)."""
     a = math.radians(deg - 90)
     return math.cos(a), -math.sin(a)  # the image's top edge is +Y in the top view
 
 
+def ramp(tree, stops):
+    """A color ramp node with the given (position, rgba) stops."""
+    node = tree.nodes.new("ShaderNodeValToRGB")
+    els = node.color_ramp.elements
+    while len(els) < len(stops):
+        els.new(0.5)
+    for el, (pos, col) in zip(els, stops):
+        el.position = pos
+        el.color = col
+    return node
+
+
 def lacquer(name, color):
+    """Paint emitted at its own color, shaded by the radius, under a clear gloss."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    bsdf = m.node_tree.nodes["Principled BSDF"]
-    bsdf.inputs["Base Color"].default_value = srgb(color)
-    bsdf.inputs["Roughness"].default_value = 0.16
-    bsdf.inputs["Specular IOR Level"].default_value = 0.35
-    bsdf.inputs["Coat Weight"].default_value = 0.6
-    bsdf.inputs["Coat Roughness"].default_value = 0.04
+    tree = m.node_tree
+    tree.nodes.remove(tree.nodes["Principled BSDF"])
+    geo = tree.nodes.new("ShaderNodeNewGeometry")
+    flat = tree.nodes.new("ShaderNodeVectorMath")
+    flat.operation = "MULTIPLY"
+    flat.inputs[1].default_value = (1.0 / SLICE_R, 1.0 / SLICE_R, 0.0)
+    radius = tree.nodes.new("ShaderNodeVectorMath")
+    radius.operation = "LENGTH"
+    paint = ramp(tree, [(0.0, linear(shade(color, -0.5))), (0.6, linear(shade(color, 0.0))), (1.0, linear(shade(color, 0.18)))])
+    # a soft contact shadow where each molding meets the flat face, so the two read as raised
+    dist = tree.nodes.new("ShaderNodeVectorMath")
+    dist.operation = "LENGTH"
+    tree.links.new(geo.outputs["Position"], dist.inputs[0])
+    lit, dim = (1.0, 1.0, 1.0, 1.0), (0.45, 0.45, 0.45, 1.0)
+    stops = [(0.0, lit)]
+    for center, half in MOLDINGS:
+        for edge in (center - half, center + half):
+            stops += [(edge - 0.022, lit), (edge, dim), (edge + 0.022, lit)]
+    shadow = ramp(tree, stops)
+    tree.links.new(dist.outputs["Value"], shadow.inputs["Fac"])
+    paint_lit = tree.nodes.new("ShaderNodeVectorMath")
+    paint_lit.operation = "MULTIPLY"
+    emit = tree.nodes.new("ShaderNodeEmission")
+    gloss = tree.nodes.new("ShaderNodeBsdfAnisotropic")
+    gloss.inputs["Color"].default_value = (0.06, 0.06, 0.06, 1.0)
+    gloss.inputs["Roughness"].default_value = 0.17
+    add = tree.nodes.new("ShaderNodeAddShader")
+    tree.links.new(geo.outputs["Position"], flat.inputs[0])
+    tree.links.new(flat.outputs[0], radius.inputs[0])
+    tree.links.new(radius.outputs["Value"], paint.inputs["Fac"])
+    tree.links.new(paint.outputs["Color"], paint_lit.inputs[0])
+    tree.links.new(shadow.outputs["Color"], paint_lit.inputs[1])
+    tree.links.new(paint_lit.outputs[0], emit.inputs["Color"])
+    tree.links.new(emit.outputs[0], add.inputs[0])
+    tree.links.new(gloss.outputs[0], add.inputs[1])
+    tree.links.new(add.outputs[0], tree.nodes["Material Output"].inputs["Surface"])
     return m
 
 
-def flat_mesh(name, polys, z):
-    """One mesh of planar polygons (lists of (x, y)) at height z, normals up."""
-    me = bpy.data.meshes.new(name)
+def bump(r, center, half, height):
+    """A rounded ring molding: a raised cosine across center +- half."""
+    d = (r - center) / half
+    return height * 0.5 * (1 + math.cos(math.pi * d)) if abs(d) < 1 else 0.0
+
+
+MOLDINGS = ((0.232, 0.04), (0.782, 0.036))  # (center radius, half width): the hub collar and the bead inside the lip
+
+
+def height(r):
+    return sum(bump(r, center, half, 0.017) for center, half in MOLDINGS)
+
+
+def face_mesh(wedges, rings=420):
+    """One domed disc: neighbouring wedges share their edge vertices, so there is no seam and no overlapping face at any edge.
+    `wedges` is a list of (start, span) in degrees; face material i belongs to wedge i."""
+    cols = []  # (angle, wedge index of the faces that start here)
+    for i, (start, span) in enumerate(wedges):
+        steps = max(2, int(math.ceil(span / 0.75)))
+        cols += [(start + span * k / steps, i) for k in range(steps)]
+    me = bpy.data.meshes.new("Face")
     bm = bmesh.new()
-    for poly in polys:
-        # counter-clockwise seen from above (+Z), so every face's normal points up; recalc is not used, because on a flat
-        # mesh it may pick the downward side, which renders a wedge black
-        area = sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1] for i in range(len(poly)))
-        pts = poly if area >= 0 else list(reversed(poly))
-        bm.faces.new([bm.verts.new((x, y, z)) for x, y in pts])
+    hub = bm.verts.new((0.0, 0.0, height(0.0)))
+    grid = []
+    for deg, _ in cols:
+        x, y = to_blender(deg)
+        grid.append([bm.verts.new((x * r, y * r, height(r))) for r in (SLICE_R * j / rings for j in range(1, rings + 1))])
+    for c, (_, mat) in enumerate(cols):
+        a, b = grid[c], grid[(c + 1) % len(cols)]
+        # b is clockwise of a seen from above, so this winding is counter-clockwise and the normal points up
+        for verts in [(hub, b[0], a[0])] + [(a[j], b[j], b[j + 1], a[j + 1]) for j in range(rings - 1)]:
+            f = bm.faces.new(verts)
+            f.material_index = mat
+            f.smooth = True
+    bm.normal_update()
+    if sum(f.normal.z for f in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=list(bm.faces))
     bm.to_mesh(me)
     bm.free()
     me.update()
@@ -113,19 +192,22 @@ scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.view_settings.view_transform = "Standard"
 
-# an even world and one overhead panel: both are symmetric about the axis
+# the sky the gloss reflects, by height above the face (1 is straight up). Black overhead, so flat lacquer keeps its color; a bright band
+# and a dim one lower down, which the slopes of the moldings pick up as rings. Symmetric about the axis.
 world = bpy.data.worlds.new("World")
 world.use_nodes = True
-bg = world.node_tree.nodes["Background"]
-bg.inputs["Color"].default_value = (0.9, 0.88, 0.84, 1.0)
-bg.inputs["Strength"].default_value = 0.7
+tree = world.node_tree
+bg = tree.nodes["Background"]
+coord = tree.nodes.new("ShaderNodeTexCoord")
+split = tree.nodes.new("ShaderNodeSeparateXYZ")
+black = (0.0, 0.0, 0.0, 1.0)
+sky = ramp(tree, [(0.1, black), (0.45, (0.12, 0.1, 0.08, 1.0)), (0.66, (0.015, 0.012, 0.01, 1.0)),
+                  (0.78, (1.0, 0.95, 0.85, 1.0)), (0.86, (1.0, 0.95, 0.85, 1.0)), (0.94, black)])
+tree.links.new(coord.outputs["Generated"], split.inputs[0])
+tree.links.new(split.outputs["Z"], sky.inputs["Fac"])
+tree.links.new(sky.outputs["Color"], bg.inputs["Color"])
+bg.inputs["Strength"].default_value = 7.0
 scene.world = world
-light = bpy.data.lights.new("Overhead", "AREA")
-light.energy = 30.0
-light.size = 2.4
-light_obj = bpy.data.objects.new("Overhead", light)
-light_obj.location = (0, 0, 4)
-bpy.context.collection.objects.link(light_obj)
 
 cam = bpy.data.cameras.new("Cam")
 cam.type = "ORTHO"
@@ -135,23 +217,21 @@ cam_obj.location = (0, 0, 5)
 bpy.context.collection.objects.link(cam_obj)
 scene.camera = cam_obj
 
-# slices: a fan of triangles per wedge, at the chance's own share of the turn
+# slices at each chance's own share of the turn
 start = 0.0
-edges = []
-for i, (chance, color) in enumerate(SEG_ROWS):
+wedges = []
+colors = []
+for chance, color in SEG_ROWS:
     span = chance / 100.0 * 360.0
     if span <= 0:
         continue
-    steps = max(2, int(math.ceil(span / 2.0)))
-    # each wedge runs 0.6 degrees into the next, so no sub-pixel seam shows as a dark line; the gold edge lines in js/wheelart.js cover the overlap
-    over = span + 0.6
-    arc = [to_blender(start + over * k / steps) for k in range(steps + 1)]
-    poly = [(0.0, 0.0)] + [(x * SLICE_R, y * SLICE_R) for x, y in arc]
-    obj = bpy.data.objects.new("Slice%d" % i, flat_mesh("Slice%d" % i, [poly], 0.0))
-    obj.data.materials.append(lacquer("Lacquer%d" % i, color))
-    bpy.context.collection.objects.link(obj)
-    edges.append(start)
+    wedges.append((start, span))
+    colors.append(color)
     start += span
+me = face_mesh(wedges)
+for i, color in enumerate(colors):
+    me.materials.append(lacquer("Lacquer%d" % i, color))
+bpy.context.collection.objects.link(bpy.data.objects.new("Face", me))
 
 scene.render.filepath = os.path.abspath(OUT)
 bpy.ops.render.render(write_still=True)

@@ -24,6 +24,18 @@ const shade = (hex, k) => {
 };
 const stop = (offset, color, opacity = 1) => el('stop', { offset, 'stop-color': color, 'stop-opacity': opacity });
 
+// A rendered layer over its drawn stand-in. It stays hidden until it has loaded, and a picture that fails is taken out: Chromium would
+// otherwise paint its broken-image icon over the whole box, hiding the drawn parts underneath.
+const picture = (href, onLoad) => {
+  const img = el('image', { href, x: 0, y: 0, width: 200, height: 200, visibility: 'hidden' });
+  img.addEventListener('load', () => {
+    img.removeAttribute('visibility');
+    onLoad();
+  }, { once: true });
+  img.addEventListener('error', () => img.remove(), { once: true });
+  return img;
+};
+
 const SLICE_R = 84; // the slices stop here; the rim and groove fill the rest of the 100-unit disc
 const BULBS = 24;
 
@@ -69,11 +81,10 @@ export function buildWheelArt(segments) {
     start = end;
   });
   // the lacquer face (tools/assets/wheel-face.py): slices at the same odds, painted with a coat of lacquer. It lies over the drawn slices, which come
-  // away once it has loaded; if it fails, the drawn slices stay. The gold lines on the edges stay either way, so the dividers never depend on the picture.
-  const face = el('image', { href: 'assets/wheel/face.webp', x: 0, y: 0, width: 200, height: 200 });
-  face.addEventListener('load', () => {
+  // away once it has loaded; if it fails, the picture comes away instead and the drawn slices stay. The gold lines on the edges stay either way, so the dividers never depend on the picture.
+  const face = picture('assets/wheel/face.webp', () => {
     for (const n of drawnSlices) n.remove();
-  }, { once: true });
+  });
   svg.append(face);
   const seams = el('g', { fill: 'none', stroke: '#f1d37e', 'stroke-width': 0.7, 'stroke-linecap': 'round' });
   let seam = 0;
@@ -167,11 +178,10 @@ export function buildWheelArt(segments) {
     const [x, y] = point(93.2, (i / BULBS) * 360);
     bloom.append(el('circle', { cx: num(x), cy: num(y), r: 4.2, fill: '#fff1c0' }));
   }
-  const render = el('image', { href: 'assets/wheel/rim.webp', x: 0, y: 0, width: 200, height: 200 });
-  render.addEventListener('load', () => {
+  const render = picture('assets/wheel/rim.webp', () => {
     for (const n of [...drawn, ...hub]) n.remove();
     render.after(bloom);
-  }, { once: true });
+  });
   svg.append(render);
   return { svg };
 }
