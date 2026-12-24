@@ -14,7 +14,7 @@ const outDir = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'tightro
 const balance = (page) => page.evaluate(() => { const r = localStorage.getItem('freeplay.v1'); return r ? JSON.parse(r).balance : 10000; });
 const stateOf = (page) => page.evaluate(() => {
   const b = document.querySelector('.trp-board');
-  return { list: Number(b.dataset.list), flips: b.dataset.flips, path: b.dataset.path, fell: Number(b.dataset.fell), side: b.dataset.side, chips: [...document.querySelectorAll('.trp-step')].map((e) => e.dataset.step).join(''), here: [...document.querySelectorAll('.trp-cell.here')].map((e) => Number(e.dataset.pos)), fellCell: document.querySelectorAll('.trp-cell.fell').length, counter: document.querySelector('.trp-count').textContent };
+  return { list: Number(b.dataset.list), flips: b.dataset.flips, path: b.dataset.path, fell: Number(b.dataset.fell), side: b.dataset.side, chips: [...document.querySelectorAll('.trp-step')].map((e) => e.dataset.step).join(''), here: [...document.querySelectorAll('.trp-cell.here')].map((e) => Number(e.dataset.pos)), fellCell: document.querySelectorAll('.trp-cell.fell').length, walker: Number(document.querySelector('.trp-walker').dataset.pos), walkerFell: document.querySelector('.trp-walker').classList.contains('fell'), counter: document.querySelector('.trp-count').textContent };
 });
 const done = (page) => page.waitForFunction(() => document.querySelector('.trp-board.done') && !document.querySelector('.btn-primary.big').disabled, null, { timeout: 12000 });
 server.listen(0, '127.0.0.1', async () => {
@@ -50,6 +50,7 @@ server.listen(0, '127.0.0.1', async () => {
         if (r.flips !== flips || r.chips !== flips) throw new Error(`list ${r.list}: flips ${r.flips} / chips ${r.chips}, the math says ${flips}`);
         if (r.path !== w.path.join(',') || r.fell !== w.fell || r.side !== (w.side || '')) throw new Error(`list ${r.list}: path ${r.path} fell ${r.fell} ${r.side}, the math says ${w.path} fell ${w.fell} ${w.side}`);
         if (r.here.join() !== String(w.path[w.path.length - 1]) || r.fellCell !== (w.fell ? 1 : 0)) throw new Error(`the marker is at ${r.here} (fell cells ${r.fellCell}), the path ends at ${w.path[w.path.length - 1]}`);
+        if (r.walker !== w.path[w.path.length - 1] || r.walkerFell !== (w.fell !== 0)) throw new Error(`the walker is at ${r.walker} (fell ${r.walkerFell}), the path ends at ${w.path[w.path.length - 1]}`);
         if (w.fell && w.fell % 2 === 0) throw new Error('fell on an even step');
         const band = math.bandOf(w);
         if (band < 0 || band > 6) throw new Error('bad band');
