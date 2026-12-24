@@ -1,5 +1,5 @@
 // Checks the puzzle boards' walnut-and-brass tray (css/boardtrayskin.css): the picture exists, the sheet names exactly the boards that
-// css/scene.css names for its violet light, and js/card-skin.js loads the sheet. Exit 1 on any finding.
+// css/scene.css names for its violet light, and js/card-skin.js loads the sheet for exactly those boards. Exit 1 on any finding.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,11 +29,18 @@ const pic = 'assets/pieces/board-tray.webp';
 if (!existsSync(join(ROOT, pic)) || statSync(join(ROOT, pic)).size < 500) problems.push(`${pic}: missing or too small`);
 if (!/url\('\.\.\/assets\/pieces\/board-tray\.webp'\)/.test(read('css/boardtrayskin.css'))) problems.push('css/boardtrayskin.css: the picture is not referenced');
 
-const loader = read('js/card-skin.js');
-if (!loader.includes("'css/boardtrayskin.css'")) problems.push('js/card-skin.js: css/boardtrayskin.css is not loaded');
+const entry = read('js/card-skin.js').match(/\[\s*'([^']*)',\s*'css\/boardtrayskin\.css'\s*\]/);
+if (!entry) problems.push('js/card-skin.js: css/boardtrayskin.css is not loaded');
+else if (sceneList) {
+  const a = new Set(sceneList);
+  const b = new Set(entry[1].split(',').map((s) => s.trim()).filter(Boolean));
+  const missing = [...a].filter((x) => !b.has(x));
+  const extra = [...b].filter((x) => !a.has(x));
+  if (missing.length || extra.length) problems.push(`js/card-skin.js list differs: missing ${missing.join(' ') || '-'}; extra ${extra.join(' ') || '-'}`);
+}
 
 if (problems.length) {
   console.log(problems.map((p) => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`boardtray ok: ${trayList.length} boards, picture and loader present`);
+console.log(`boardtray ok: ${trayList.length} boards, picture present, loader list matches`);
