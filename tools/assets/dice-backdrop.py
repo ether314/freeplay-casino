@@ -97,13 +97,14 @@ floor = bpy.context.active_object
 floor.name = 'floor'
 floor.data.materials.append(velvet)
 
-gold = material('gold', (1.0, 0.76, 0.30, 1.0), roughness=0.2, metallic=1.0)
-leather = grain(material('leather', (0.075, 0.018, 0.10, 1.0), roughness=0.34), 4.5, 0.28, 0.08)
-thread = material('thread', (0.95, 0.72, 0.36, 1.0), roughness=0.55)
-oval('bead', 7.45, 4.62, 0.14, 0.14, gold)
+gold = material('gold', (0.72, 0.53, 0.22, 1.0), roughness=0.5, metallic=1.0)
+leather = grain(material('leather', (0.075, 0.018, 0.10, 1.0), roughness=0.55), 4.5, 0.28, 0.08)
+thread = material('thread', (0.34, 0.25, 0.14, 1.0), roughness=0.85)
+oval('bead', 7.45, 4.62, 0.14, 0.2, gold)
 oval('rail', 8.15, 5.32, 0.30, 0.62, leather, squash=0.82)
-oval('outer-bead', 8.86, 6.03, 0.14, 0.14, gold)
-# stitches along the top of the rail, spaced by arc length
+oval('outer-bead', 8.86, 6.03, 0.14, 0.2, gold)
+# stitches along the top of the rail, spaced by arc length. The brass is satin and the thread muted on purpose: bright hairlines shimmered when
+# a browser shrank the picture to a lobby tile (tools/playtest/tile-sweep.cjs, 36 dB)
 pts = [(8.15 * math.cos(k / 2000 * math.tau), 5.32 * math.sin(k / 2000 * math.tau)) for k in range(2001)]
 lengths = [0.0]
 for k in range(1, 2001):
@@ -116,7 +117,7 @@ for i in range(count):
     (x0, y0), (x1, y1) = pts[k], pts[k + 1]
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(x0, y0, 0.30 + 0.62 * 0.82), segments=12, ring_count=8)
     st = bpy.context.active_object
-    st.scale = (0.13, 0.04, 0.035)
+    st.scale = (0.15, 0.055, 0.02)
     st.rotation_euler = (0.0, 0.0, math.atan2(y1 - y0, x1 - x0))
     st.data.materials.append(thread)
 
