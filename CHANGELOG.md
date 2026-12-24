@@ -3,9 +3,17 @@
 - With a six-figure bet, Dice and Boost Dice no longer scroll sideways on a narrow phone: the payout and profit figures shrink to fit.
 - The Wheel moves Spin to a second row instead of pushing its bet off the screen.
 
+## Features lane: quieter on the battery (2026-12-24)
+
+- A screen left alone now does almost no work in the background.
+
 ## Art lane: Mines' lobby picture is a rendered board (2026-12-23)
 
 - Raised tiles in gold frames, cut emeralds in the opened ones and a mine with its fuse lit, in place of a screenshot of the flat grid.
+
+## Art lane: Twin Wheels get lamps and a brass pointer (2026-12-24)
+
+- The red and blue wheels have lit rims and the brass-and-ruby pointer of the Lucky Wheel, in place of plain yellow triangles.
 
 ## Art lane: Lucky Wheel's lobby picture is a rendered wheel (2026-12-24)
 
