@@ -3320,8 +3320,19 @@ body .game.cheapestroute .cr-tag, body .game.cheapestroutes .cr-tag { color: #f3
 
 /* Games item 38: on a wide screen a picker row (dice faces, doors, hands, horses) is a dark island as wide as the whole column, three times the board it belongs to. Hold it to the board's width and round it. Upright phones and short landscape screens are unchanged. */
 @media (min-width: 700px) and (min-height: 500px) {
-  body .game > :is(.ck-picks, .dp-faces, .dice-modes, .dr-picks, .dr-dice, .hr-picks, .hl-row, .tdr-choices, .fdr-choices, .rps-hands, .lr-choices, .wk-picks, .wk-steps)[data-isle] { box-sizing: border-box; width: min(520px, 100%); margin-left: auto !important; margin-right: auto !important; align-self: center; border-radius: 14px; }
+  body .game > :is(.ck-picks, .dp-faces, .dice-modes, .dr-picks, .dr-dice, .hr-picks, .hl-row, .tdr-choices, .fdr-choices, .rps-hands, .lr-choices, .wk-board, .dc-picks, .dc-dice, .st-picks, .st-dice, .st-total, .dr-race, .nh-picks, .nh-dice, .rf-picks, .rf-table, .tb-picks, .tb-balls, .sa-picks, .sa-dice, .ew-picks, .ew-track, .rr-picks, .rr-dice, .td-picks, .td-dice, .ft-picks, .ft-coins, .cp-picks, .cp-coins, .pr-ranks, .pr-table)[data-isle] { box-sizing: border-box; width: min(520px, 100%); margin-left: auto !important; margin-right: auto !important; align-self: center; border-radius: 14px; }
   body .game > .hr-picks[data-isle] { width: min(560px, 100%); }
-  /* Random Walk's "Ends at" line has no class on its wrapper */
-  body .game:is(.walk, .walkboost) > div:not([class])[data-isle] { box-sizing: border-box; width: min(520px, 100%); margin-left: auto; margin-right: auto; border-radius: 14px; }
+}
+/* Random Walk's three rows share one board (js/games/walk.js). */
+body .game .wk-board { border-radius: 14px; }
+@media (min-height: 500px) { body .game .wk-board { padding: 2px 8px 8px; } }
+/* A picker row and the dice, coins or cards under it each got a dark backing of their own (js/theme.js), stacked with notched edges. Join each pair into one board; the 14 px between them becomes padding, so nothing moves. Short screens lay these games out side by side and are unchanged. */
+@media (min-height: 500px) {
+  body .game > :is(.dc-picks, .st-picks, .st-dice, .dr-picks, .dr-race, .nh-picks, .rf-picks, .tb-picks, .sa-picks, .ew-picks, .rr-picks, .td-picks, .ft-picks, .cp-picks, .pr-ranks)[data-isle='bare']:has(+ :is(.dc-dice, .st-dice, .st-total, .dr-race, .dr-dice, .nh-dice, .rf-table, .tb-balls, .sa-dice, .ew-track, .rr-dice, .td-dice, .ft-coins, .cp-coins, .pr-table)[data-isle='bare']) { margin-bottom: 0 !important; padding-bottom: 7px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  body .game > :is(.dc-picks, .st-picks, .st-dice, .dr-picks, .dr-race, .nh-picks, .rf-picks, .tb-picks, .sa-picks, .ew-picks, .rr-picks, .td-picks, .ft-picks, .cp-picks, .pr-ranks)[data-isle='bare'] + :is(.dc-dice, .st-dice, .st-total, .dr-race, .dr-dice, .nh-dice, .rf-table, .tb-balls, .sa-dice, .ew-track, .rr-dice, .td-dice, .ft-coins, .cp-coins, .pr-table)[data-isle='bare'] { margin-top: 0 !important; padding-top: 7px; border-top-left-radius: 0; border-top-right-radius: 0; }
+}
+body .game > .dr-race[data-isle] { box-sizing: border-box; width: min(520px, 100%); max-width: none !important; align-self: center; }
+/* Games item 41: on a phone held sideways these games' main button sat 2 to 5 px below the screen. */
+@media (orientation: landscape) and (max-height: 400px) {
+  body .game:is(.pickrank, .pickrankboost, .picksuit, .picksuitboost, .firsttail, .firsttailboost, .repeatroll, .repeatrollboost) > :is(.pr-ranks, .pr-table, .ft-picks, .ft-coins, .rr-picks, .rr-dice) { margin-top: 6px !important; margin-bottom: 6px !important; }
 }

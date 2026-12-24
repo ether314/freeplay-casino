@@ -64,7 +64,7 @@ html body .pg-daily .pg-row:has([data-k='challenge']) > h3::before { background-
 html body .pg-daily .pg-row:has(.pg-picks-claimed) > h3::before { background-image: url(../assets/chest/task-arcade.webp); }
 
 /* Chip history: a coin by each move (gold for a win, silver for a bet, the pouch for daily tokens). js/features/progress.js marks the row with its kind. */
-html body .pg-history tr[data-kind] td:nth-child(2) { white-space: nowrap; }
+@media (min-width: 601px) { html body .pg-history tr[data-kind] td:nth-child(2) { white-space: nowrap; } } /* on a phone "Daily tokens" wraps */
 html body .pg-history tr[data-kind] td:nth-child(2)::before { content: ''; display: inline-block; width: 18px; height: 18px; margin-right: 5px; vertical-align: -4px; background: url(../assets/bullion/coin-silver.webp) center / contain no-repeat; }
 html body .pg-history tr[data-kind='win'] td:nth-child(2)::before { background-image: url(../assets/bullion/coin-gold.webp); }
 html body .pg-history tr[data-kind='claim'] td:nth-child(2)::before { background-image: url(../assets/chest/pouch.webp); }

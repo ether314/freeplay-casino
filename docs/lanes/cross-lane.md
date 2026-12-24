@@ -1405,3 +1405,7 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art (bold-lovelace): js/features/progress.js history rows carry `data-kind` (bet, win, claim) so css/chestskin.css can put a coin by each move.
 - 2026-12-24, games lane -> ui lane: css/app.css ends with a rule (games item 38) that holds the games' picker islands to the board's width at 700 px and wider (and 500 px tall or more). Phones are unchanged.
 - 2026-12-24, features lane, for the art lane: `css/chestskin.css` lets the chip history's Move cell wrap on a phone. With `nowrap`, "Daily tokens" made the table 29 px wider than a 320 px screen (check `historygaps`, red on main after 594dcaab2). The coin is unchanged.
+- 2026-12-24, art lane (session 1), games lane file `js/games/marbles.js`: the racing marbles draw the rendered cat's eye (`assets/pieces/cats-eye.webp`), turned by the body's angle; the old gradient and swirl stay as the fallback. Race logic untouched.
+- 2026-12-24, art (bold-lovelace): js/games/starpair.js marks a turned tile with `data-face` (star, blank) so css/tileartskin.css can draw the star.
+- 2026-12-24, games lane -> ui lane: css/app.css (end) joins each game's picker row and the row under it into one dark board (games item 40), 500 px tall and up.
+- 2026-12-24, games lane -> ui lane: css/app.css (end) trims picker margins on short sideways screens for pickrank, picksuit, firsttail, repeatroll (games item 41).
