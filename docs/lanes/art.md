@@ -17781,3 +17781,5 @@ DONE session 1: Keno blower (tools/assets/keno-blower.py, css/kenoblowerskin.css
 
 TAKEN session 1 (2026-12-24): the stickman's stick and dice bowl on the craps felt (wide screens).
 DONE session 1: craps stick and dice bowl (tools/assets/craps-props.py, css/crapspropskin.css, from 1240 px; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): the card shoe and discard tray inside the wide card rows (.hl-row games, wide screens).
