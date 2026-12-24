@@ -6,6 +6,10 @@
 
 After the fifth card, focus moves to Rip another. Before, it fell to the top of the page.
 
+## Art lane: real mirrors in Mirror Maze (2026-12-24)
+
+- The mirrors are rendered silvered glass in brass frames, and glow when the beam strikes them.
+
 ## Art lane: lacquer tabs on Symmetry Grid (2026-12-24)
 
 - The six symmetry tiles are dark lacquer tabs in gold rims, lit like a lamp when the grid has that symmetry.

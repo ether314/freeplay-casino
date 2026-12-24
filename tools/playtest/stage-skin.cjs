@@ -608,6 +608,23 @@ server.listen(0, async () => {
   }
   ok('dialwindow: the sector discs');
 
+  // Mirror Maze's mirrors are rendered glass over the game's strokes, the way each one leans (css/mirrorskin.css)
+  {
+    const page = await open('mirrormaze', 390, 844);
+    await page.click('.game button.chip');
+    let got = [];
+    for (let round = 0; round < 4 && !got.length; round++) {
+      await page.locator('.game button.btn-primary').filter({ hasText: 'Deal' }).first().click().catch(() => {});
+      await page.waitForFunction(() => document.querySelector('.mm-board.done'), null, { timeout: 9000 }).catch(() => {});
+      got = await page.evaluate(() => [...document.querySelectorAll('.mm-cell.has')].map((g) => { const i = g.querySelector('.mm-glass'), l = g.querySelector('.mm-mirror'); return [!!i && i.getAttribute('href').includes(g.dataset.v === '1' ? 'slash' : 'back'), !!l && getComputedStyle(l).stroke === 'rgba(0, 0, 0, 0)', g.querySelectorAll('.mm-glass').length]; }));
+    }
+    if (!got.length || got.some((g) => !g[0] || !g[1] || g[2] !== 1)) fail(`mirrormaze: a mirror is not the render (${JSON.stringify(got)})`);
+    for (const n of ['mirror-slash', 'mirror-back']) if (page.hits[`/assets/pieces/${n}.webp`] && page.hits[`/assets/pieces/${n}.webp`] !== 200) fail(`mirrormaze: ${n}.webp came back ${page.hits[`/assets/pieces/${n}.webp`]}`);
+    if (page.errs.length) fail(`mirrormaze: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('mirrormaze: the rendered mirrors');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

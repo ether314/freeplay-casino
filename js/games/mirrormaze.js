@@ -98,11 +98,13 @@ export function mountMaze(root, ctx, { pays: calmPays, wild: wildPays, title, pc
 
   function drawMirror(i, m) {
     const g = cellEls[i];
-    g.querySelector('.mm-mirror')?.remove();
+    g.querySelectorAll('.mm-mirror, .mm-glass').forEach((e) => e.remove());
     g.dataset.v = String(m);
     g.classList.toggle('has', m !== 0);
     if (m === SLASH) g.append(svg('line', { x1: '20', y1: String(CELL - 20), x2: String(CELL - 20), y2: '20', class: 'mm-mirror' }));
     if (m === BACKSLASH) g.append(svg('line', { x1: '20', y1: '20', x2: String(CELL - 20), y2: String(CELL - 20), class: 'mm-mirror' }));
+    // the rendered mirror over the stroke (art lane, tools/assets/maze-mirrors.py); css/mirrorskin.css hides the stroke once it is there
+    if (m) g.append(svg('image', { href: `assets/pieces/mirror-${m === SLASH ? 'slash' : 'back'}.webp`, width: String(CELL), height: String(CELL), class: 'mm-glass' }));
   }
 
   async function deal() {
@@ -119,7 +121,7 @@ export function mountMaze(root, ctx, { pays: calmPays, wild: wildPays, title, pc
     totalEl.textContent = '';
     beam.setAttribute('points', '');
     bandsRow.querySelectorAll('.mm-band').forEach((b) => b.classList.remove('on'));
-    cellEls.forEach((g) => { g.querySelector('.mm-mirror')?.remove(); g.classList.remove('has', 'hit'); g.dataset.v = ''; g.classList.add('blank'); });
+    cellEls.forEach((g) => { g.querySelectorAll('.mm-mirror, .mm-glass').forEach((e) => e.remove()); g.classList.remove('has', 'hit'); g.dataset.v = ''; g.classList.add('blank'); });
     const grid = Array.from({ length: CELLS }, () => randInt(3));
     const ret = returnFor(stake, grid, tables());
     owed.set(() => { if (ret > 0) store.payout(ret); store.finishRound(); });
