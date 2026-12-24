@@ -88,6 +88,15 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- Your numbers opened with a locked storage (private window that throws on write) says so once, at the top, not per
+  press. Check: extend `fullstore` to the daily claims and the weekly buttons.
+- "Show all" buttons keep focus on themselves after the redraw they cause. Check: `showfocus`, all three.
+- The lobby's Chest and Bonus buttons say what they paid to a screen reader when pressed there. Check: `stripsaid`.
+- A mini-game left while its Start still says "Getting the pictures…" leaves no timer behind and opens cleanly the
+  next time. Check: `leaveearly`, with a held picture.
+- Arcade's records table at 320 px with 200% text keeps every cell readable without sideways scroll. Check:
+  `arcadebig`.
+
 
 
 
@@ -263,6 +272,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Seen once, not reproduced (2026-12-24 ~11:30 UTC):** `cardsfit` reported that Quick Draw's round fetched
+  `qd-domes.webp`, which the game preloads. It passed alone twice and the same half passed twice more. The check now
+  prints each such request's starter and time; read those before changing anything.
 - **A result card no longer repeats its heading to a screen reader (2026-12-24).** The card takes the focus and was named
   by its heading, which the voice then said again; a result card is now named "Round result". Check: `resultvoice`.
 - **Two more behaviors proved (2026-12-24).** Weekly claims made in one tab cannot be taken again in another

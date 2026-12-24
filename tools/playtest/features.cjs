@@ -191,10 +191,15 @@ async function cardsAt(t, size) {
     await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled; }, null, { timeout: 15000 });
     const asked = [];
     page.on('request', (r) => asked.push(new URL(r.url()).pathname));
+    const began = await page.evaluate(() => Math.round(performance.now()));
     await start(page);
     await go(page);
     await finished(page, 45000);
-    if (ht > w) t.check(`${id}: the round asks the network for nothing`, asked.length === 0, [...new Set(asked)].slice(0, 6).join(', '));
+    if (ht > w) {
+      // on a failure: who asked for it and when, against the press of Start
+      const why = asked.length ? await page.evaluate((paths) => JSON.stringify(performance.getEntriesByType('resource').filter((e) => paths.includes(new URL(e.name).pathname)).map((e) => [e.initiatorType, Math.round(e.startTime), Math.round(e.responseEnd), e.transferSize])), asked) : '';
+      t.check(`${id}: the round asks the network for nothing`, asked.length === 0, `${[...new Set(asked)].slice(0, 6).join(', ')} started ${began} ${why}`);
+    }
     const fit = await page.locator('.mg-overlay').evaluate((o) => {
       const shown = [...o.children].filter((c) => c.getClientRects().length);
       const used = shown.at(-1).getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
