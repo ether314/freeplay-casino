@@ -17846,3 +17846,4 @@ TAKEN session 1 (2026-12-24): face-on dice for Double Pick's and Triple Pick's f
 DONE session 1: face-on dice (tools/assets/face-dice.py, css/facepickskin.css; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): Ropes and Slides' board squares (inlaid walnut) and a pawn for the current square.
+DONE session 1: Ropes and Slides' squares and pawn (tools/assets/rsl-board.py, css/ropeslidesskin.css; check: stage-skin --only felt).

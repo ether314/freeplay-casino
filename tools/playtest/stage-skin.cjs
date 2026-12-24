@@ -325,6 +325,25 @@ server.listen(0, async () => {
   }
   ok('face picker: six face-on dice');
 
+  // Ropes and Slides' squares are walnut renders and a glass pawn stands on the current one (css/ropeslidesskin.css)
+  {
+    const page = await open('ropeslides', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/ropeslidesskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('ropeslides: css/ropeslidesskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForSelector('.rsl-sq.tok', { timeout: 8000 }).catch(() => fail('ropeslides: no square is marked'));
+    const got = await page.evaluate(() => ({
+      plain: [...document.querySelectorAll('.rsl-sq')].every((e) => getComputedStyle(e).backgroundImage.includes('pieces/rsl-tiles.webp')),
+      pawn: getComputedStyle(document.querySelector('.rsl-sq.tok'), '::after').backgroundImage.includes('pieces/rsl-pawn.webp'),
+    }));
+    if (!got.plain || !got.pawn) fail(`ropeslides: squares ${got.plain}, pawn ${got.pawn}`);
+    await page.waitForTimeout(300);
+    for (const f of ['rsl-tiles', 'rsl-pawn']) if (page.hits[`/assets/pieces/${f}.webp`] !== 200) fail(`ropeslides: assets/pieces/${f}.webp came back ${page.hits[`/assets/pieces/${f}.webp`]}`);
+    if (page.errs.length) fail(`ropeslides: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('ropeslides: walnut squares and the pawn');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

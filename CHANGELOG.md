@@ -2,6 +2,10 @@
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
 
+## Art lane: a walnut board and glass pawn for Ropes and Slides (2026-12-24)
+
+- The squares are inlaid walnut, and a red glass pawn stands on the square you reach.
+
 ## Art lane: real dice on the face buttons (2026-12-24)
 
 - Double Pick and Triple Pick show six rendered dice, face on, to choose from.
