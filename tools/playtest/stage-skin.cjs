@@ -312,6 +312,19 @@ server.listen(0, async () => {
   }
   ok('lobby: the chest button reads clear of its picture');
 
+  // Double Pick's and Triple Pick's face buttons show the face-on dice renders (css/facepickskin.css)
+  for (const route of ['doublepick', 'triplepick']) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/facepickskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/facepickskin.css did not load`));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.dp-face')].map((e) => { const s = getComputedStyle(e, '::before'); return s.backgroundImage.includes('pieces/face-dice.webp') ? s.backgroundPositionX : 'none'; }).join(' '));
+    if (got !== '0% 20% 40% 60% 80% 100%') fail(`${route}: the face buttons show ${got}`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/face-dice.webp'] !== 200) fail(`${route}: assets/pieces/face-dice.webp came back ${page.hits['/assets/pieces/face-dice.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('face picker: six face-on dice');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

@@ -2,6 +2,10 @@
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
 
+## Art lane: real dice on the face buttons (2026-12-24)
+
+- Double Pick and Triple Pick show six rendered dice, face on, to choose from.
+
 ## Art lane: the Chest button reads clearly again (2026-12-24)
 
 - The little chest picture no longer covers the word "Open" on the lobby's Chest button.

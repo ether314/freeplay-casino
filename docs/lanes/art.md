@@ -17842,3 +17842,5 @@ DONE session 1: covers for Coin Flip, Video Poker and Respin Wheel (game-covers.
 FIXED session 1 (2026-12-24): bold-lovelace, the lobby Chest button's picture covered "Open" (.pg-strip .pg-chip outranked the sheet); css/chestskin.css now pads .pg-chip.pg-strip-chest. Check: stage-skin --only felt.
 
 TAKEN session 1 (2026-12-24): face-on dice for Double Pick's and Triple Pick's face buttons.
+TAKEN session 1 (2026-12-24): face-on dice for Double Pick's and Triple Pick's face buttons.
+DONE session 1: face-on dice (tools/assets/face-dice.py, css/facepickskin.css; check: stage-skin --only felt).
