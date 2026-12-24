@@ -16,6 +16,7 @@ const RULES = [
   ['.ldc-rail', 'rail-brass'],
   ['.ldc-rung', 'mb-rail'],
   ['.bds-bead.empty', 'gloss-disc'],
+  ['.th-edge, .hp-edge, .pu-link', 'wire'], // the lines between the coins: a highlight along each makes round wire of it
   ['.th-node > circle, .hp-node > circle', 'node'], // Tree Height's and Heap Swaps' keys: struck coins (tools/assets/node-coins.py)
   ['.pu-node.job > rect', 'plaque'], // Pairing Up's jobs: square plates, silver, or gold when paired
   ['.pu-node.person > circle', 'medal'], // Pairing Up's people: the same medallions as Round Robin's players
@@ -86,6 +87,26 @@ function fit(shape, name) {
   return [`gear-${teeth}-${metal}`, [-r, -r, 2 * r, 2 * r]];
 }
 
+/** The highlight along a line: a thinner stroke a little above it, so the line reads as round wire. Its color follows the line's (css/glossskin.css). */
+function wire(shape) {
+  let layer = shape.glossLayer;
+  if (!layer || layer.previousSibling !== shape) {
+    if (layer) layer.remove();
+    layer = document.createElementNS(NS, 'line');
+    for (const [a, v] of [['aria-hidden', 'true'], ['pointer-events', 'none']]) layer.setAttribute(a, v);
+    shape.after(layer);
+    shape.glossLayer = layer;
+    layer.glossShape = shape;
+    layers.add(layer);
+  }
+  const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map((a) => Number(shape.getAttribute(a)) || 0);
+  const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+  let [nx, ny] = [(y1 - y2) / len, (x2 - x1) / len];
+  if (ny > 0) [nx, ny] = [-nx, -ny]; // toward the light, above the line
+  set(layer, 'class', shape.classList.contains('on') ? 'gl-skin gl-wire on' : 'gl-skin gl-wire');
+  for (const [a, v] of [['x1', x1 + nx * 0.8], ['y1', y1 + ny * 0.8], ['x2', x2 + nx * 0.8], ['y2', y2 + ny * 0.8]]) set(layer, a, v.toFixed(2));
+}
+
 function box(el) {
   const n = (a) => Number(el.getAttribute(a)) || 0;
   if (el.tagName === 'circle') return [n('cx') - n('r'), n('cy') - n('r'), 2 * n('r'), 2 * n('r')];
@@ -99,6 +120,7 @@ function box(el) {
 function dress() {
   for (const [selector, name] of RULES) {
     for (const shape of document.querySelectorAll(selector)) {
+      if (name === 'wire') { wire(shape); continue; }
       const [picture, [x, y, w, h]] = fit(shape, name);
       let layer = shape.glossLayer;
       if (!layer || layer.previousSibling !== shape) {
