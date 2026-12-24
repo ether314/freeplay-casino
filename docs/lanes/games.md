@@ -947,4 +947,6 @@ Dice plays one round, listeners 28 -> 29, intervals 2 -> 2.
 
 (58) DONE (V1): `--space --all`: 247 games dealt on Space; Blackjack did not (no key at all), now it does. Roulette is the one left: its
 bet clears after a spin, so Space has nothing to spin.
-Next: (59) = V3: two tabs on the same multi-decision game.
+(59) DONE (V3), no fault: `money-edges` now opens Blackjack, Video Poker and Let It Ride in two tabs with a round open in each; both
+rounds count and the wallet equals start - staked + returned.
+Next: (60) = V4: text at 200% (a low-vision player): is the main button reachable and nothing cut off?

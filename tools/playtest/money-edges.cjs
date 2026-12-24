@@ -152,6 +152,27 @@ server.listen(0, '127.0.0.1', async () => {
       check(/^This game did not\sload$/.test(said) && back, `a refused game file says so and loads on retry ("${said}", loaded ${back})`);
       await context.close();
     }
+    // two tabs on the same game, each with a round open at once: both stakes and both returns are in the one wallet at the end
+    for (const [id, start, finish] of [['blackjack', 'Deal', 'Stand'], ['videopoker', 'Deal', 'Draw'], ['letitride', 'Deal', 'Ride']]) {
+      const { context, page, errors } = await open(id, { reduced: true });
+      const other = await context.newPage();
+      other.on('pageerror', (e) => errors.push(e.message));
+      await other.goto(base + '#/' + id, { waitUntil: 'load' });
+      await other.waitForSelector('main .game');
+      await other.waitForTimeout(500);
+      const press = async (tab, name) => {
+        await tab.waitForFunction((n) => [...document.querySelectorAll('main .game button')].some((b) => b.textContent.trim() === n && !b.disabled && b.offsetParent), name, { timeout: 15000 }).catch(() => {});
+        await tab.evaluate((n) => [...document.querySelectorAll('main .game button')].find((b) => b.textContent.trim() === n && !b.disabled && b.offsetParent)?.click(), name);
+        await tab.waitForTimeout(400);
+      };
+      const stats = () => page.evaluate(() => { const s = JSON.parse(localStorage.getItem('freeplay.v1')); return { balance: s.balance, rounds: s.stats.rounds || 0, wagered: s.stats.wagered || 0, won: s.stats.won || 0 }; });
+      for (const tab of [page, other]) { await tab.evaluate(() => document.querySelector('main .game .chip:not([disabled])')?.click()); await press(tab, start); }
+      for (const tab of [page, other]) for (let n = 0; n < 4 && (await stats()).rounds < (tab === page ? 1 : 2); n++) await press(tab, finish);
+      await page.waitForTimeout(2500);
+      const a = await stats();
+      check(a.rounds === 2 && a.wagered > 0 && a.balance === 100000 - a.wagered + a.won && !errors.length, `${id}: rounds in two tabs at once both count (rounds ${a.rounds}, staked ${a.wagered}, returned ${a.won}, wallet ${a.balance})`);
+      await context.close();
+    }
   } catch (e) {
     check(false, e.message.split('\n')[0]);
   } finally { await browser.close(); server.close(); }
