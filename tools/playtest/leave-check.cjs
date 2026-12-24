@@ -42,7 +42,7 @@ const JOBS = Math.max(1, Number(opt.jobs || 4));
 const SEEDS = Math.max(1, Number(opt.seeds || 16));
 const START = 100000000; // hundredths: a wallet large enough that no bet is refused, the long search included
 // games whose rounds add several wins (cascades): --table cannot hold one round to one value of their table
-const SUMS = new Set(['clusterpop', 'gumdropfalls']);
+const SUMS = new Set(['clusterpop', 'gumdropfalls', 'lucky5']);
 
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -422,20 +422,28 @@ async function listedCheck(browser, base, id) {
         try { m = await import(`./js/games/${name}-math.js`); } catch { return null; }
         const out = [];
         const walk = (x) => { if (typeof x === 'number') out.push(x); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
-        // Multiplier Duo pays a prize times a multiplier
+        // Multiplier Duo pays a prize times a multiplier; Ring Echo pays the landing slot plus half of each neighbor
         if (name === 'multiplierduo') {
           const t = wild ? m[prefix.slice(0, -1)] : { prizes: m[`${prefix}PRIZES`], mults: m.MULTS };
           for (const p of t.prizes) for (const x of t.mults) out.push(p * x);
           return { key: `${prefix}prizes × mults`, values: [...new Set(out)], toOne: false };
         }
+        if (name === 'ringecho') {
+          const t = m[`${prefix}VALUES`];
+          return { key: `${prefix}VALUES with echoes`, values: t.map((_, i) => m.multipleAt(i, t)), toOne: false };
+        }
         const key = (wild ? ['PAYS', 'VALUES'] : ['PAYS', 'PAY', 'MULTIPLES', 'MULTIPLE', 'VALUES', 'PRIZES']).map((n) => prefix + n).find((k) => m[k] !== undefined);
         if (!key) return null;
         walk(m[key]);
+        // Nudge also pays pairs, a star in Star Double doubles the line, and a Dragon Tiger tie returns half
+        if (name === 'nudge') walk(m[key.replace('PAY', 'PAIR')]);
+        if (name === 'stardouble') out.push(...out.map((v) => v * 2));
+        const also = name === 'dragontiger' ? [0.5] : [];
         // tables not named PAYS are written either as what comes back or as "N to 1": both readings count
-        return out.length ? { key, values: out, toOne: !key.endsWith('PAYS') } : null;
+        return out.length ? { key, values: out, toOne: !key.endsWith('PAYS'), also } : null;
       }, { name: id.replace(/boost$/, ''), prefix, wild: opt.wild });
       if (!found) return { id, verdict: 'NOTABLE' };
-      const values = found.toOne ? found.values.flatMap((v) => [v, v + 1]) : found.values;
+      const values = [...(found.toOne ? found.values.flatMap((v) => [v, v + 1]) : found.values), ...(found.also || [])];
       const off = rounds.find((r) => !values.some((v) => Math.abs(r.back - Math.round(r.stake * v)) <= 1));
       return off
         ? { id, verdict: 'OFFTABLE', note: `seed ${off.seed}: staked ${off.stake}, got ${off.back}; ${found.key} is ${found.values.join(' ')}` }
