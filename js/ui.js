@@ -164,13 +164,14 @@ export function countUp(el, to, ms = 700) {
 export const sleep = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? Math.min(ms, 60) : ms));
 
 /**
- * sleep for a game's own deal: once the player has left the route that started it, the promise never resolves, so the
- * deal's remaining effects (a flip, a result sound, a coin shower) do not play on the next screen. The round itself is
- * paid by owedRound's unmount, so nothing is lost by stopping here.
+ * sleep for a game's own deal: `live()` is checked when the timer fires, and once it returns false (the game's mount was
+ * unmounted) the promise never resolves, so the deal's remaining effects (a flip, a result sound, a coin shower) do not
+ * play on the next screen, even if the player comes back to the same route before the timer fires. The game passes a
+ * mount-level flag, not the route, for that reason. The round itself is paid by owedRound's unmount, so nothing is lost
+ * by stopping here.
  */
-export const sleepHere = (ms) => new Promise((r) => {
-  const at = location.hash;
-  setTimeout(() => { if (location.hash === at) r(); }, reducedMotion() ? Math.min(ms, 60) : ms);
+export const sleepHere = (ms, live) => new Promise((r) => {
+  setTimeout(() => { if (live()) r(); }, reducedMotion() ? Math.min(ms, 60) : ms);
 });
 
 /**

@@ -41,6 +41,7 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false; // set by unmount: a deal still turning cards must not play its effects on a later screen
   const offSpace = onSpace(() => deal());
 
   const slots = [0, 1, 2].map(() => h('div', { class: 'af-slot' }, backEl()));
@@ -97,7 +98,7 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
     // Turn cards one at a time and stop at the first ace.
     let turned = 0;
     for (let i = 0; i < SHOW; i++) {
-      if (!reducedMotion()) await sleepHere(FLIP_MS);
+      if (!reducedMotion()) await sleepHere(FLIP_MS, () => !dead);
       slots[i].replaceChildren(faceEl(cards[i]));
       sfx('flip');
       turned = i + 1;
@@ -141,6 +142,7 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

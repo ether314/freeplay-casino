@@ -51,6 +51,7 @@ export function mount(root, ctx) {
   let bet = 500;
   let busy = false;
   const owed = owedRound(); // what a round in flight still owes (js/games/owed.js)
+  let dead = false; // set by unmount: a deal still animating must not play its effects on a later screen
   let angle = 0;
   const centre = centres();
   const offSpace = onSpace(() => spin());
@@ -108,7 +109,7 @@ export function mount(root, ctx) {
       if (ret > 0) store.payout(ret);
       store.finishRound();
     });
-    if (!reducedMotion()) await sleepHere(SPIN_MS);
+    if (!reducedMotion()) await sleepHere(SPIN_MS, () => !dead);
 
     owed.pay();
     resultGlow(root, ret, stake);
@@ -148,6 +149,7 @@ export function mount(root, ctx) {
   );
   return {
     unmount() {
+      dead = true;
       owed.close();
       offSpace();
     },

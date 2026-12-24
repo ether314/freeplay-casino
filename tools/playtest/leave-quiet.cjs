@@ -1,6 +1,7 @@
 // Checks that a deal left mid-animation plays no more effects or coin showers on the next screen (js/ui.js sleepHere, used by
 // js/games/acefirst.js and js/games/wheel.js). A control stays and must hear the deal's own sounds; each leave run changes route
-// at once after the deal click and must hear none of them afterwards. Free play, so nothing is paid.
+// at once after the deal click and must hear none of them afterwards; a return to the same route inside the deal's length is
+// checked too, since the old deal must not resume on the returned screen. Free play, so nothing is paid.
 // Usage: node tools/playtest/leave-quiet.cjs   (from anywhere; needs Playwright with Chromium)
 const { chromium } = require('playwright');
 const { serve, newPage, namesSince, now } = require('./_leave-common.cjs');
@@ -10,7 +11,9 @@ const ROUTES = [
   { route: 'wheel', deal: 'Spin' },
 ];
 
-async function run(browser, base, report, { route, deal }, leave) {
+// mode: 'stay' (control: the deal plays out), 'leave' (route changes at once), 'return' (route changes at once, then the
+// player comes back to the same route within the deal's length; nothing of the old deal may sound after the return)
+async function run(browser, base, report, { route, deal }, mode) {
   const page = await newPage(browser, report);
   await page.goto(`${base}#/${route}`, { waitUntil: 'load' });
   await page.waitForTimeout(800);
@@ -18,9 +21,15 @@ async function run(browser, base, report, { route, deal }, leave) {
   if ((await button.count()) === 0) throw new Error(`no ${deal} button on #/${route}`);
   const t0 = await now(page);
   await button.click();
-  if (leave) await page.evaluate(() => { location.hash = '#/'; });
+  if (mode !== 'stay') await page.evaluate(() => { location.hash = '#/'; });
+  let t1 = t0;
+  if (mode === 'return') {
+    await page.waitForTimeout(1000);
+    await page.evaluate((r) => { location.hash = `#/${r}`; }, route);
+    t1 = await now(page);
+  }
   await page.waitForTimeout(5500); // longer than the wheel's spin (4200 ms), so a control hears its whole result
-  const names = await namesSince(page, t0);
+  const names = await namesSince(page, t1);
   await page.close();
   return names.filter((n) => DEAL_SOUNDS.includes(n));
 }
@@ -33,10 +42,11 @@ async function run(browser, base, report, { route, deal }, leave) {
   let ok = false;
   try {
     for (const r of ROUTES) {
-      const stayed = await run(browser, base, report, r, false);
-      const left = await run(browser, base, report, r, true);
-      report.routes[r.route] = { control: stayed, left };
-      if (stayed.length === 0 || left.length > 0) report.routes[r.route].bad = true;
+      const stayed = await run(browser, base, report, r, 'stay');
+      const left = await run(browser, base, report, r, 'leave');
+      const back = await run(browser, base, report, r, 'return');
+      report.routes[r.route] = { control: stayed, left, returned: back };
+      if (stayed.length === 0 || left.length > 0 || back.length > 0) report.routes[r.route].bad = true;
     }
     ok = !Object.values(report.routes).some((x) => x.bad) && report.errors.length === 0;
   } catch (e) {
