@@ -10,10 +10,11 @@
 .plk-pair { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .plk-amount { display: flex; align-items: stretch; height: 48px; /* 44 px keys inside the 2 px frame */ border-radius: 6px; background: linear-gradient(180deg, #ffe680 0%, #d99000 100%); padding: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
 .plk-amount .plk-cur { display: grid; place-items: center; width: 30px; border-radius: 4px 0 0 4px; background: var(--plk-bg); color: var(--plk-gold); font-weight: 800; font-size: 15px; }
-.plk-stage .plk-amount-input { flex: 1; min-width: 0; height: auto; border: 0; border-radius: 0 4px 4px 0; margin: 0; padding: 0 8px 0 2px; background: var(--plk-bg); color: #fff; font: 700 15px/1 var(--body, system-ui, sans-serif); font-variant-numeric: tabular-nums; box-shadow: none; }
-.plk-stage .plk-key { width: 46px; min-width: 44px; border: 0; border-radius: 0; margin: 0; padding: 0; background: transparent; color: var(--plk-gold); font: 700 14px/1 var(--body, system-ui, sans-serif); cursor: pointer; }
-.plk-stage .plk-key + .plk-key { box-shadow: -2px 0 0 -0.5px var(--plk-bg); }
-.plk-stage .plk-key:hover:not(:disabled) { background: #557086; }
+.plk-stage .plk-amount-input { flex: 1; min-width: 0; height: auto; border: 0; border-radius: 0; margin: 0; padding: 0 8px 0 2px; background: var(--plk-bg); color: #fff; font: 700 15px/1 var(--body, system-ui, sans-serif); font-variant-numeric: tabular-nums; box-shadow: none; }
+.plk-stage .plk-key { width: 46px; min-width: 44px; border: 0; border-radius: 0; margin: 0; padding: 0; background: var(--plk-bg); color: var(--plk-gold); /* dark under the gold text: on the gold frame itself it read 1.1:1 */ font: 700 14px/1 var(--body, system-ui, sans-serif); cursor: pointer; }
+.plk-stage .plk-key + .plk-key { box-shadow: inset 2px 0 0 var(--plk-line); }
+.plk-stage .plk-key:last-child { border-radius: 0 4px 4px 0; }
+.plk-stage .plk-key:hover:not(:disabled) { background: var(--plk-line); }
 .plk-stage .plk-key:disabled { opacity: 0.45; cursor: default; }
 .plk-stage .plk-select { height: 44px; width: 100%; border: 2px solid #b8862b; border-radius: 6px; margin: 0; padding: 0 34px 0 10px; background: var(--plk-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.4 1.2 6 5.8l4.6-4.6' fill='none' stroke='%23b1bad3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px; color: #fff; font: 700 15px/1 var(--body, system-ui, sans-serif); -webkit-appearance: none; appearance: none; cursor: pointer; }
 .plk-stage .plk-select:hover:not(:disabled) { border-color: var(--plk-gold); }

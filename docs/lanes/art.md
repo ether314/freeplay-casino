@@ -4370,6 +4370,7 @@ Every generator in `tools/assets/` and the files it writes. Regenerating is dete
 | `check-boards.cjs` | Playwright | Nothing: lists the routes whose game boards (the dice and card spots, reel rows, grids, stages) sit on a bare page with no picture behind them; a soft note in `check-all.cjs` (`--strict` exits 1 when any is bare; `--dir=<copy>` runs it on an older commit) |
 | `check-3d-flat.cjs` | Playwright | Nothing: it reports `preserve-3d` elements that something flattened, on every route (exit code 1 if any) |
 | `render-svg.cjs` | Playwright | A PNG preview of any SVG (`node tools/assets/render-svg.cjs <w> <h> <out-dir> <file.svg>...`) |
+| `plinko_board.py` | Python (Pillow; `python3 -I tools/assets/plinko_board.py`) | `assets/pieces/plk-felt.webp` (Plinko's board; the brass rim is a CSS ring in `css/plinko.css`), `plk-peg-brass.webp` (the pegs, drawn by `js/games/plinko.js`) and `plk-bucket.webp` (a grey plate that `css/plinko.css` multiplies by each bucket's color). Plinko and Plinko Boost. |
 
 Runtime art modules (not generated, they draw at load): `js/wheelart.js` (the Lucky Wheel face, from the game's own `SEGMENTS`),
 `js/keeperart.js` (the Penalty keeper), `js/backdrop.js` (`paintBackdrop`, which draws an SVG as a canvas game's background),
@@ -18092,3 +18093,5 @@ Not looked at yet: a button scan showed no art on .cp-color (Cluster Pop), .pr-t
 - OPEN (art): run `tools/playtest/cover-fresh.py` (8 minutes) and retake any stale lobby cover. Check: it exits 0.
 
 TAKEN galileo (2026-12-24): rendered brass spokes and pins on the Lucky Wheel face (js/wheelart.js, assets/wheel/spoke.webp).
+
+RESULT hive (casino-plinko-board, 2026-12-24): Plinko's board is rendered (`tools/assets/plinko_board.py`), its Bet button is gold, and the amount keys are gold on dark inside the gold frame. Check: `node tools/playtest/plinko-look.cjs`, `check-contrast.cjs plinko plinkoboost`.
