@@ -6,6 +6,7 @@
 //   5. Any dialog: a focus() call on a button behind it is sent back, and of two stacked dialogs the top one holds.
 //   6. Yacht: a digit key pressed after a click on a dialog's text (which leaves the focus on the page) holds no die behind it.
 //   7. Holding Enter on the main button plays one round, not one per key repeat.
+//   8. A game whose file fails to load says so and offers a retry that works, instead of a blank screen.
 // Usage: node tools/playtest/money-edges.cjs   (run from the repo root; needs Playwright with Chromium; under a minute; exits 1 on a failure)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -134,6 +135,21 @@ server.listen(0, '127.0.0.1', async () => {
       await page.waitForTimeout(800);
       const again = await count();
       check(held === 1 && again === 2 && !errors.length, `${id}: a held Enter plays one round (${held}), a new press another (${again})`);
+      await context.close();
+    }
+    { // 8. the game's file is refused once
+      const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await context.newPage();
+      await page.goto(base, { waitUntil: 'load' });
+      await page.waitForSelector('a.tile');
+      let down = true;
+      await page.route('**/js/games/dice.js', (r) => (down ? r.abort() : r.continue()));
+      await page.evaluate(() => { location.hash = '#/dice'; });
+      const said = await page.locator('main .load-failed h1').textContent({ timeout: 8000 }).catch(() => '');
+      down = false;
+      await page.getByRole('button', { name: 'Try again' }).click({ timeout: 4000 }).catch(() => {});
+      const back = await page.getByRole('button', { name: 'Roll', exact: true }).waitFor({ timeout: 8000 }).then(() => true, () => false);
+      check(/^This game did not\sload$/.test(said) && back, `a refused game file says so and loads on retry ("${said}", loaded ${back})`);
       await context.close();
     }
   } catch (e) {

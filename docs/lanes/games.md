@@ -47,7 +47,7 @@ Items after that: (11) DONE: `touch-action: manipulation` on game and dialog but
 Blackjack's message can read off-center for one frame as the 3D table lays out; not worth a change.
 (14) DONE: `tools/playtest/tour-check.cjs` visits every route in one page: no listener or interval left behind, keys on the lobby stake nothing, no
 error (a planted leak is found). Next: (15) every game's result is announced to a screen reader (a live region changes to the outcome);
-(16) a game module that fails to load says so and moves no money.
+(16) DONE: a game whose file fails to load showed a blank screen; it now says so with Try again (`money-edges.cjs` case 8).
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 

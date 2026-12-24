@@ -1,3 +1,7 @@
+## Games lane: a game that fails to load says so (2026-12-24)
+
+- If a game cannot be downloaded (a dropped connection), the screen now says so, with Try again and a way back, instead of staying blank.
+
 ## Games lane: big bets on small phones (2026-12-24)
 
 - With a six-figure bet, Dice and Boost Dice no longer scroll sideways on a narrow phone: the payout and profit figures shrink to fit.
