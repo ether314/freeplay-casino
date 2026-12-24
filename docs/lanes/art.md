@@ -18067,5 +18067,7 @@ DONE session 1: the step pills (css/lampskin.css).
   A winning cell pulses to about 140 device px on a phone: the 144 copy reads 37.7 to 38.9 dB there (bar 39, the sins' 128 reads 37.8 to 41.8), 42 dB at 121 px.
 - OPEN (art): Ring Echo's Boost and calm faces share plain ivory and gold wedges; render a felt or enamel wedge texture for the ring (`css/dialskin.css`). Check: contrast audit on both routes, a spin at 390 px.
 
+TAKEN session 1 (2026-12-24): High-Low's Higher and Lower buttons and Crash's auto cash-out chips as lacquer plaques.
+
 TAKEN galileo (2026-12-24): Mirror Maze's mirrors and the girls' scatter glints.
 - RESULT galileo (2026-12-24): the scatter's four specks are two readable glints. Mirror Maze's mirrors were already rendered (261ea1ec5, another session), so that item was dropped.
