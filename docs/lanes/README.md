@@ -82,7 +82,7 @@ do not report and do not stop: take the first Vision item, move it to the queue 
 empty, write at least five new ones from your lane goal first (never a new game): look at the product as a player would, at a phone width and at a desktop width, and list
 what would make it more stunning, beautiful, realistic or fun inside your lane's files. An item is concrete when it names the files it changes and
 the check that proves it, and when it ships something a player or the next agent can see. Person-only items go in `REVIEW.md` and never block anything
-else. The only stops are the off switch (`.claude/STOP`), the usage limit at 98%, and a background check you are waiting on.
+else. The only stops are the off switch (`.claude/STOP`), the usage limit at 98%, a background check you are waiting on, and the Stop hook releasing a session that is waiting on a person (see "The Stop hook").
 
 ### Keep moving: merge at every section
 
@@ -285,8 +285,12 @@ of a few minutes.
   turn, it tells the session to keep working and take the next backlog item. It never touches interactive sessions on a
   person's own machine, and it has no clock or date in it.
 - If an item is blocked, resolve the block yourself (see "Blocked items: resolve them yourself") and take the next item meanwhile. A lane never
-  idles: with no unblocked item left, take the first Vision item (see "Never idle"). The hook blocks each time the turn tries to end, and has no
-  count or cap, because a lane always has work.
+  idles: with no unblocked item left, take the first Vision item (see "Never idle"). The hook has no limit on a session that is working, because
+  a lane always has work.
+- A session that only talks is released. After two re-prompts in a row in which it called no tool, the hook lets the turn end: it is waiting on
+  a person, and more prompts only spend usage (these sessions set `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` to 5000, so Claude Code's own cap does not
+  stop the loop). The count is kept in `.git/lane-idle`, a new turn starts it again, and `node tools/lane/keepalive-test.cjs` proves it (owner,
+  2026-12-24).
 - Off switch: `touch .claude/STOP` (delete the file to run again). Each session has its own checkout, so commit the file
   to stop every lane.
 - A usage limit at 98% (weekly or five-hour) is the other stop. The hook checks for the pause file `.claude/USAGE-PAUSE` after the off
