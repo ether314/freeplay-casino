@@ -164,6 +164,16 @@ export function countUp(el, to, ms = 700) {
 export const sleep = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? Math.min(ms, 60) : ms));
 
 /**
+ * sleep for a game's own deal: once the player has left the route that started it, the promise never resolves, so the
+ * deal's remaining effects (a flip, a result sound, a coin shower) do not play on the next screen. The round itself is
+ * paid by owedRound's unmount, so nothing is lost by stopping here.
+ */
+export const sleepHere = (ms) => new Promise((r) => {
+  const at = location.hash;
+  setTimeout(() => { if (location.hash === at) r(); }, reducedMotion() ? Math.min(ms, 60) : ms);
+});
+
+/**
  * Space bar as the main action of a game screen. Ignored while a button, field or link has focus (so those keep
  * their own Space behaviour), and while a dialog is open. Returns a function that removes the listener.
  */

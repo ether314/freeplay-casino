@@ -1,6 +1,6 @@
 // Ace First: turn cards over until the first ace. None or one card before it pays 3:1, two cards before it pays 4.33:1;
 // three cards with no ace lose. Return 96.00%, exact over all C(52,4) placements (tools/simulate-acefirst.mjs).
-import { h, fmt, sleep, toast, reducedMotion, onSpace } from '../ui.js';
+import { h, fmt, sleepHere, toast, reducedMotion, onSpace } from '../ui.js';
 import { coinShower } from '../fx.js';
 import { sfx } from '../audio.js';
 import { randInt } from '../rng.js';
@@ -97,7 +97,7 @@ export function mountAceFirst(root, ctx, { pay, title, subtitle, note }) {
     // Turn cards one at a time and stop at the first ace.
     let turned = 0;
     for (let i = 0; i < SHOW; i++) {
-      if (!reducedMotion()) await sleep(FLIP_MS);
+      if (!reducedMotion()) await sleepHere(FLIP_MS);
       slots[i].replaceChildren(faceEl(cards[i]));
       sfx('flip');
       turned = i + 1;
