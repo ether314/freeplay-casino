@@ -3490,6 +3490,15 @@ const scenarios = {
     t.check('a filter starts again at its newest 40', (await shown()) === 40 && (await older.textContent()) === 'Show 40 older moves', String(await shown()));
   },
 
+  async lastweekclock(t) {
+    // Just after midnight on the Monday after the clocks go forward, the week before is still "Last week".
+    const page = await t.page({ zone: 'Europe/London', seed: { lastWeek: { start: '2026-03-23', rounds: 12, games: 1, xp: 30 }, week: { start: '2026-03-30', claimed: [] } } });
+    await page.clock.install({ time: new Date('2026-03-29T23:30:00Z') }); // Monday 00:30 in London, summer time
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-last-week').textContent().catch(() => '')) || '').trim();
+    t.check('the week before is named last week', /^Last week: 12 /.test(line), line);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
@@ -5862,7 +5871,7 @@ server.listen(0, '127.0.0.1', async () => {
           scratch,
           check: (label, ok, detail = '') => checks.push(ok ? `PASS ${label}` : `FAIL ${label}${detail ? ' :: ' + detail : ''}`),
           page: async (o = {}) => {
-            const ctx = await browser.newContext({ viewport: o.width ? { width: o.width, height: 844 } : o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, isMobile: !!o.touch });
+            const ctx = await browser.newContext({ viewport: o.width ? { width: o.width, height: 844 } : o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, ...(o.zone ? { timezoneId: o.zone } : {}), isMobile: !!o.touch });
             contexts.push(ctx);
             if (o.seed || o.rawSeed) {
               await ctx.addInitScript(([k, s, raw]) => { // seed once, before the app loads; later loads keep what the app saved

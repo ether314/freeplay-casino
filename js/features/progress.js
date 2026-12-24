@@ -180,6 +180,13 @@ function achievementsWeekLine(unlocked) {
   return n ? `${n} unlocked this week.` : '';
 }
 
+/** The Monday of the week before this one. By calendar days: 7 × 24 hours is a week off by an hour after a clock change. */
+function lastWeekStart() {
+  const d = new Date();
+  d.setDate(d.getDate() - 7);
+  return weekStart(d);
+}
+
 function daysLeftLabel(n) {
   return n === 1 ? 'Last day to finish this week’s challenges.' : `${n} days left to finish this week’s challenges.`;
 }
@@ -218,7 +225,7 @@ function weeklySection() {
   const past = store.getState().lastWeek;
   const count = (n, what) => `${n.toLocaleString('en-US')} ${n === 1 ? what : what + 's'}`;
   const lastLine = past
-    ? h('p', { class: 'pg-last-week small', text: `${past.start === weekStart(new Date(Date.now() - 7 * 864e5)) ? 'Last week' : 'Your last week here'}: ${count(past.rounds, 'table round')}, ${count(past.games, 'mini-game')}, ${past.xp} XP from challenges.` })
+    ? h('p', { class: 'pg-last-week small', text: `${past.start === lastWeekStart() ? 'Last week' : 'Your last week here'}: ${count(past.rounds, 'table round')}, ${count(past.games, 'mini-game')}, ${past.xp} XP from challenges.` })
     : null;
   const weekGames = (w.games || []).length;
   const weekGamesLine = h('p', { class: 'pg-week-games small', text: weekGames ? `${weekGames} ${weekGames === 1 ? 'mini-game' : 'mini-games'} played this week.` : '' });

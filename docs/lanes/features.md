@@ -261,6 +261,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **"Last week" after the clocks change (2026-12-24).** It subtracted 7 × 24 hours, so for an hour after midnight on the
+  Monday following spring forward the summary read "Your last week here". Now calendar days. Check: `lastweekclock`
+  (the other week and day helpers were already calendar based).
 - **Older chip moves (2026-12-24).** 200 moves were kept and only 40 could be seen. "Show 40 older moves" now reaches all
   of them. Check: `historyolder`. Also checked, nothing to fix: hammering Start and Play again, Back then Forward
   mid-round (`hammered`).
