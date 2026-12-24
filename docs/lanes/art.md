@@ -17936,3 +17936,4 @@ DONE session 1: the risk toggles (rank-tiles.py's toggle-plaques, css/riskskin.c
 SMOKE session 1 (2026-12-24 08:50 UTC): whole lobby, strict, with the toggle plaques: every route clean (492 in the run; the 8 cut off by its 590 s limit replayed clean). Give the full run more than 10 minutes next time.
 
 TAKEN session 1 (2026-12-24): Marble Race's marbles as rendered glass cat's eyes (pick buttons and race).
+DONE session 1: Marble Race's glass marbles (tools/assets/cats-eye.py, css/marbleskin.css, a few lines in js/games/marbles.js; check: stage-skin --only felt).

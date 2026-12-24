@@ -1404,3 +1404,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, games lane -> ui lane: css/app.css loses the UI-O1168-1 rule that gave Cycle Count's title a whole row; the header's return now has its own row everywhere, so the rule only stacked it. Upright (320, 360, 390) and sideways measured.
 - 2026-12-24, art (bold-lovelace): js/features/progress.js history rows carry `data-kind` (bet, win, claim) so css/chestskin.css can put a coin by each move.
 - 2026-12-24, games lane -> ui lane: css/app.css ends with a rule (games item 38) that holds the games' picker islands to the board's width at 700 px and wider (and 500 px tall or more). Phones are unchanged.
+- 2026-12-24, art lane (session 1), games lane file `js/games/marbles.js`: the racing marbles draw the rendered cat's eye (`assets/pieces/cats-eye.webp`), turned by the body's angle; the old gradient and swirl stay as the fallback. Race logic untouched.

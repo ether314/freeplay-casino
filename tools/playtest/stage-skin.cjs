@@ -442,6 +442,19 @@ server.listen(0, async () => {
   }
   ok('colorruns, headsrow, combolock: the risk toggles');
 
+  // Marble Race's five pick buttons and its racing marbles are the rendered glass cat's eyes (css/marbleskin.css, assets/pieces/cats-eye.webp)
+  {
+    const page = await open('marbles', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/marbleskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('marbles: css/marbleskin.css did not load'));
+    const state = await page.evaluate(() => [...document.querySelectorAll('.mb-pick')].map((e) => { const s = getComputedStyle(e); return s.backgroundImage.includes('pieces/cats-eye.webp') && s.backgroundPositionX; }));
+    if (state.join() !== '0px,25%,50%,75%,100%') fail(`marbles: the picks read ${state.join()}`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/cats-eye.webp'] !== 200) fail(`marbles: assets/pieces/cats-eye.webp came back ${page.hits['/assets/pieces/cats-eye.webp']}`);
+    if (page.errs.length) fail(`marbles: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('marbles: the glass marbles');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

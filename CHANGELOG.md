@@ -2,6 +2,10 @@
 
 On a desktop or tablet, the row where you pick a die face, a door, a hand or a horse sat in a dark bar as wide as the whole page. It is now as wide as the board above it, in 20 or so games.
 
+## Art lane: glass marbles for Marble Race (2026-12-24)
+
+- The five marbles are glass cat's eyes, on the pick buttons and on the rails, where they spin as they roll.
+
 ## Games lane: Elevator Stops says elevator (2026-12-24)
 
 Elevator Stops and its Boost called the elevator a "lift" in their messages and rules.
