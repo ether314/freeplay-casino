@@ -1524,6 +1524,19 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!tileSA && tileSA.includes('hue-rotate'), `Gem Rush Boost's lobby tile is warm (filter: ${tileSA})`);
     const tileBaseSA = await lobbyPage.evaluate(() => { const img = document.querySelector('.art:not(.art-boost) img[src*="tile-gem-rush"]'); return img ? getComputedStyle(img).filter : null; });
     check(!!tileBaseSA && !tileBaseSA.includes('hue-rotate'), `the base Gem Rush tile keeps its gold (filter: ${tileBaseSA})`);
+    // the flagship tiles draw their rendered covers (tools/assets/flagship-covers.py): filling the art box, sharp at its size, nothing laid over them
+    const covers = await lobbyPage.evaluate(async () => {
+      const out = [];
+      for (const [id, name] of [['slots', 'tile-gem-rush-cover'], ['gem3d', 'tile-gem3d-cover'], ['vaultrush', 'tile-vault-cover'], ['slotsboost', 'tile-gem-rush-cover'], ['vaultboost', 'tile-vault-cover']]) {
+        const tile = document.querySelector(`a.tile[href="#/${id}"]`); tile?.scrollIntoView({ block: 'center' });
+        for (let k = 0; k < 50 && !tile?.querySelector('.art img')?.naturalWidth; k++) await new Promise((r) => setTimeout(r, 100));
+        const art = tile?.querySelector('.art'); const img = art?.querySelector('img');
+        const box = art?.getBoundingClientRect(); const pic = img?.getBoundingClientRect();
+        out.push({ id, ok: !!img && img.currentSrc.includes(name) && img.naturalWidth >= Math.round(box.width * devicePixelRatio) && Math.abs(pic.width - box.width) < 1.5 && Math.abs(pic.height - box.height) < 1.5 && getComputedStyle(art, '::before').content === 'none' });
+      }
+      return out;
+    });
+    check(covers.every((c) => c.ok), `the flagship tiles draw their covers, edge to edge and sharp (${covers.filter((c) => !c.ok).map((c) => c.id).join(', ') || 'all five'})`);
     // BQ (round-fifty-five item BQ): Boost's lobby tile shimmers (its own copper keyframes; the filter moves between two reads), and holds still under reduced motion with its hue turn
     const shimmerBQ = await lobbyPage.evaluate(() => { const i = document.querySelector('.art-boost img[src*="tile-gem-rush"]'); return i ? getComputedStyle(i).animationName : null; });
     const bqF1 = await lobbyPage.evaluate(() => getComputedStyle(document.querySelector('.art-boost img[src*="tile-gem-rush"]')).filter);

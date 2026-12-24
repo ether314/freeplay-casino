@@ -6,6 +6,12 @@
 
 - Color Runs deals real-looking stones: a round ruby, a triangular sapphire and a square emerald in gold.
 
+## Art lane: rendered covers for Gem Rush, Gem Rush 3D and Vault Rush (2026-12-24)
+
+- The three flagship slots have full 3D covers in the lobby: a crown on a hoard of gold coins and cut stones, a slot window with three real reel
+  drums, and a vault door standing open on stacked gold bars. Their Boosts wear the same pictures.
+- The small winged crest in the corner of the Gem Rush tiles is gone, and about 1.2 MB of pictures nothing draws any more were removed.
+
 ## Art lane: a walnut board and glass pawn for Ropes and Slides (2026-12-24)
 
 - The squares are inlaid walnut, and a red glass pawn stands on the square you reach.
