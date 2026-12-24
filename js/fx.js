@@ -84,9 +84,9 @@ const picture = (src) => {
   return img;
 };
 const coinImg = picture('assets/bullion/coin-gold.webp'); // the header's coin too, so it is already loaded
-// the silver coin, the bar and the banner's hoard are only for wins: fetched at the first bet, not with the page
+// the silver coin, the bar and the banner's hoard are only for wins: fetched at the first bet (or as a mini-game opens), not with the page
 let winArt = null;
-function loadWinArt() {
+export function loadWinArt() {
   winArt ||= { silver: picture('assets/bullion/coin-silver.webp'), bar: picture('assets/bullion/bar.webp'), hoard: picture('assets/bullion/hoard.webp') };
   return winArt;
 }
