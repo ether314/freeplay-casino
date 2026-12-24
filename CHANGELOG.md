@@ -2,6 +2,10 @@
 
 Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.
 
+## Art lane: cut stones on Cluster Pop and Pair Flip (2026-12-24)
+
+- The shapes are now rendered jewels in gold settings: ruby, sapphire, emerald, topaz, amethyst and aquamarine.
+
 ## Games lane: one board where there were stacked dark strips (2026-12-24)
 
 In about 30 games the pick buttons and the dice, coins or cards under them each sat on a dark strip of their own, with notched edges. They now share one board. Let It Ride and Edge Walk also center their note under the board.

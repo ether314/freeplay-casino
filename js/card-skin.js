@@ -73,6 +73,7 @@ const STAGES = [
   ['.pg-strip-chest, .pg-chest, .pg-road, .pg-weekly-list, .claim .btn-ghost, .modal.lock', 'css/chestskin.css'], // the daily chest, the rank coins, the weekly rosettes and the Add button's pouch (css/chestskin.css)
   ['.mg, .arcade-stars', 'css/starskin.css'], // the arcade's stars, struck in gold and pewter (css/starskin.css)
   ['.tf-board, .scx-board, .tdg-board, .sp-board', 'css/tileartskin.css'], // rendered pieces on four tile games (css/tileartskin.css)
+  ['.cp-board, .pfl-board', 'css/shapegemskin.css'], // cut stones for the shape pieces of Cluster Pop and Pair Flip (css/shapegemskin.css)
   ['.vp-held', 'css/vpheldskin.css'], // Video Poker's HELD nameplate (css/vpheldskin.css)
   ['.hnt-cup', 'css/hintskin.css'], // Hint Shop: a leather dice cup with a gold coin, lifted off the die at the reveal (css/hintskin.css, assets/hintshop/)
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
