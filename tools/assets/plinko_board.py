@@ -1,4 +1,4 @@
-# Plinko's board as rendered pictures (art lane, 2026-12-24): a felt backdrop with a brass rim, a brass peg stud and a bucket plate. The
+# Plinko's board as rendered pictures (art lane, 2026-12-24): a felt backdrop (its brass rim is CSS), a brass peg stud and a bucket plate. The
 # pictures replace the flat navy board and the white dots; the ball, the paths and every payout stay as js/games/plinko.js draws them.
 # The bucket plate is grey: css/plinko.css multiplies it by each bucket's own colour, so the yellow-to-red row keeps its colours.
 #
@@ -25,8 +25,9 @@ def lerp(a, b, t):
     return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(len(a)))
 
 
-def felt(size=512):
-    """The board's felt: deep blue-green, lit a little from the top, darker at the edges, with a fine weave and a brass rim."""
+def felt(size=1240):
+    """The board's felt: deep blue-green, lit a little from the top, darker at the edges, with a fine weave. The brass rim is drawn in
+    css/plinko.css (a fixed-width ring), so the picture stays undistorted when the board is stretched to its box."""
     rnd = random.Random(20261224)
     img = Image.new("RGB", (size, size))
     px = img.load()
@@ -39,22 +40,7 @@ def felt(size=512):
             glow = max(0.0, 1.0 - math.hypot((x - c) / c, (y - c * 0.25) / c) * 1.6) * 14
             weave = rnd.uniform(-2.2, 2.2)
             px[x, y] = tuple(max(0, min(255, int(base[i] + glow + weave))) for i in range(3))
-    # the brass rim: a rounded frame of three tones, stroked (not filled) so the felt shows inside it
-    big = Image.new("RGBA", (size * SS, size * SS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(big)
-    r = 40 * SS
-    m = 6 * SS
-    d.rounded_rectangle((0, 0, size * SS - 1, size * SS - 1), radius=r, outline=(150, 104, 36, 255), width=m)
-    d.rounded_rectangle((m // 2, m // 2, size * SS - 1 - m // 2, size * SS - 1 - m // 2), radius=r, outline=(255, 219, 120, 255), width=m // 2)
-    d.rounded_rectangle((m, m, size * SS - 1 - m, size * SS - 1 - m), radius=r - m, outline=(196, 140, 48, 255), width=m // 3)
-    rim = big.resize((size, size), Image.LANCZOS)
-    out = img.convert("RGBA")
-    out.alpha_composite(rim)
-    # the board's corners stay round over the page
-    mask = Image.new("L", (size * SS, size * SS), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size * SS - 1, size * SS - 1), radius=r, fill=255)
-    out.putalpha(mask.resize((size, size), Image.LANCZOS))
-    return out
+    return img
 
 
 def peg(size=48):
@@ -86,7 +72,7 @@ def peg(size=48):
     return img.resize((size, size), Image.LANCZOS)
 
 
-def bucket(w=160, h=120):
+def bucket(w=160, h=160):
     """A grey slot plate with a lit lip, a rounded body and a shadowed floor. The page multiplies it by the bucket's colour."""
     s_w, s_h = w * SS, h * SS
     img = Image.new("RGBA", (s_w, s_h), (0, 0, 0, 0))
