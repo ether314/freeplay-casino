@@ -3,6 +3,10 @@
 - Plinko and Plinko Boost have a felt board with a brass rim, brass pegs and shaded buckets, a gold Bet button and gold trim on the controls. Ball paths and payouts are unchanged.
 - Not checked: a real phone or a real GPU, and the screen at 2x beyond the sharpness guard's quick run.
 
+## Games lane: the reality check waits for a Crash round (2026-12-24)
+
+- In Crash and Crash Boost, a reality check that falls due while the multiplier is climbing now opens when the round ends, so it no longer covers Cash out.
+
 ## Art lane: rendered lobby covers for thirty tiles (2026-12-24)
 
 - Yacht, Shut the Box, Fan-Tan, Andar Bahar and the dice, coin, number, graph and machine puzzle tiles now show large rendered pieces on a felt in place of a small picture of each game's panel.
