@@ -1,0 +1,82 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci-tests:
+    name: ci-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Every script under js/ parses
+        run: |
+          set -o pipefail
+          find js -name '*.js' -print0 | xargs -0 -n1 -P"$(nproc)" node --check
+
+      # node --check reads one file at a time, and the smoke test cannot see a game whose import fails (the page shows "This
+      # game did not load" and logs nothing). This links every module without running it: each imported file and name must exist.
+      - name: Every import under js/ resolves
+        run: |
+          node --experimental-vm-modules --no-warnings --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import vm from 'node:vm';
+          const files = fs.readdirSync('js', { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => path.resolve('js', f));
+          const context = vm.createContext({});
+          const modules = new Map();
+          const load = (file) => {
+            if (!modules.has(file)) modules.set(file, new vm.SourceTextModule(fs.readFileSync(file, 'utf8'), { identifier: file, context }));
+            return modules.get(file);
+          };
+          // games fetched on demand are named in a string, so check those files exist too
+          for (const file of files) {
+            for (const [, spec] of fs.readFileSync(file, 'utf8').matchAll(/\b(?:import|lazy)\(\s*'(\.[^']*)'/g)) {
+              load(path.resolve(path.dirname(file), spec));
+            }
+          }
+          const root = new vm.SourceTextModule(files.map((f) => `import ${JSON.stringify(f)};`).join('\n'), { context });
+          await root.link((spec, from) => load(path.resolve(path.dirname(from.identifier), spec)));
+          console.log(`${files.length} modules link`);
+          EOF
+
+      - name: Lobby list and pay-table rules
+        run: |
+          node tools/check-unique.mjs
+          node tools/check-args.mjs
+
+      - name: Game rules, blurbs, free play and music tracks
+        run: |
+          for check in bingo blurbs freeplay lottery penalty swap tracks; do
+            echo "== check-$check"
+            node "tools/check-$check.mjs"
+          done
+
+      - name: Lane tooling tests
+        run: |
+          node tools/lane/keepalive-test.cjs
+          node tools/lane/usage-pause-test.cjs
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install -g playwright@1.62.1
+          playwright install --with-deps chromium
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+
+      - name: Browser smoke test (lobby and ten games)
+        env:
+          GAMES: dice,slots,keno,blackjack,roulette,baccarat,plinko,crash,mines,wheel
+          SMOKE_STRICT: '1'
+          SMOKE_JOBS: '4'
+        run: node tools/playtest/smoke.cjs

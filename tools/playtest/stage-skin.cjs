@@ -625,6 +625,17 @@ server.listen(0, async () => {
   }
   ok('mirrormaze: the rendered mirrors');
 
+  // High-Low's calls and Crash's auto cash-out chips are lacquer plaques; the chosen cash-out stays gold (css/pickplaqueskin.css)
+  for (const [route, sel] of [['hilo', '.hl-call'], ['crash', '.crash-auto']]) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/pickplaqueskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/pickplaqueskin.css did not load`));
+    const got = await page.evaluate((s) => [...document.querySelectorAll(s)].map((e) => [e.getAttribute('aria-pressed') === 'true', getComputedStyle(e).borderImageSource.includes('choice-violet')]), sel);
+    if (!got.length || got.some(([on, plaque]) => on === plaque)) fail(`${route}: a choice is flat, or the chosen one lost its gold (${JSON.stringify(got)})`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('hilo, crash: the choice plaques');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

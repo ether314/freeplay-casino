@@ -1432,3 +1432,6 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, games lane -> ui lane: js/ui.js focus helper (UI-L243-1) also covers controls hidden for a round, falling back to the game's main button (games item 49).
 - 2026-12-24, art: cross-lane change for the games lane: js/games/mirrormaze.js adds an svg image (class mm-glass, the rendered mirror) over each mirror stroke, and removes both together.
 - 2026-12-24, art lane (bold-lovelace) in `js/fx.js` (feel lane): `toastArt()` names each reward pop-up's picture (`.toast-art.ta-*`, replacing `.toast-medal`); `css/toast-art.css` draws it.
+
+
+- 2026-12-24, art lane (galileo) in `js/games/girls.js` (games lane): a winning cell takes its `-win` picture (`winPictures`, `winSrcset`, as `js/games/sins.js` does).

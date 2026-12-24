@@ -1,3 +1,15 @@
+## Features lane: Stack Tower ignores a right click (2026-12-24)
+
+- In Stack Tower, only the main mouse button drops a slab, as in the other mini-games.
+
+## Features lane: from Your games to its moves (2026-12-24)
+
+- Tap a table's number of rounds under Your games to see its moves in the chip history.
+
+## Art lane: plaques for High-Low and Crash choices (2026-12-24)
+
+- High-Low's Higher and Lower buttons and Crash's auto cash-out chips are violet lacquer plaques.
+
 ## Features lane: chip history by table (2026-12-24)
 
 - Your numbers can show the chip history of one table at a time, with the new "Where" picker.
@@ -17,6 +29,10 @@ After the fifth card, focus moves to Rip another. Before, it fell to the top of 
 ## Art lane: lacquer tabs on Symmetry Grid (2026-12-24)
 
 - The six symmetry tiles are dark lacquer tabs in gold rims, lit like a lamp when the grid has that symmetry.
+
+## Art lane: Pretty Girls winners light up (2026-12-24)
+
+- A winning symbol on the Pretty Girls machine now shows its medallion lit, with lamps around the rim and a few glints. The explorer's hat no longer shows a dark gap under its brim or hair through its crown.
 
 ## Games lane: keyboard players keep their place in Hi-Lo and Scratch (2026-12-24)
 

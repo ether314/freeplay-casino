@@ -6,3 +6,5 @@ html body .game:not(.dragontiger, .dragontigerboost) .dice-mode:not(.on) { backg
 /* Mines marks its starting count with aria-pressed alone until a tap: that plaque gets a gold ring (its text stays light, so it still reads where
    the bet bar covers part of the row at first load). */
 html body .game .dice-mode[aria-pressed="true"]:not(.on) { border-radius: 10px; box-shadow: 0 0 0 2px #ffd24a, 0 0 10px rgba(255, 196, 31, 0.7); }
+/* High-Low's two calls and Crash's auto cash-out chips are the same plaques; the chosen cash-out keeps its gold. */
+html body .game .hl-call, html body .game .crash-auto:not([aria-pressed='true']) { background: none; border-color: transparent; box-shadow: none; border-image: url('../assets/pieces/choice-violet.webp') 36 fill / 11px / 0 stretch; color: #fffdf6; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }

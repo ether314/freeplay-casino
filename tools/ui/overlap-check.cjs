@@ -62,58 +62,18 @@ const ids = process.argv.includes('--ids')
 // printed as "known", not as a finding: keno and kenoboost (set 1570), mines and minesboost (set 1571), roulette and rouletteboost (set 1572).
 // A pair not in this list is a finding, and so is a known pair that moves.
 const KNOWN_OVERLAPS = {
-  // set 1635: the Dial Window ring of 12 round 44 px sectors on a 250 px dial. Each sector is tested by its square box, and a sector
-  // and the next one round the ring sit 32 by 33 px apart, so their boxes overlap by 12 by 12 px while the round buttons do not touch.
-  // The ring cannot hold 44 px squares with no corner overlap on a 250 px dial (that needs a radius near 120 px). Same at both bars.
-  '1024x1366': {
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-  },
-  '1366x1024': {
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-  },
-  // set 1639: the same Dial Window corner pairs on the phone bars 360 by 800 and 375 by 667 (measured with and without the
-  // band zoom: the zoom scales both sides, so the count does not move). Not a new limit: the ring is the same 250 px dial.
   '360x800': {
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     // set 1655: the Roulette dock family at 360 by 800: the bet dock covers the lower number rows at rest (the board is scroll-reachable; the same family as 320 by 568).
     roulette: ['Bet on 0 | Clear', 'Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
     rouletteboost: ['Bet on 0 | Clear', 'Bet on 0 | Repeat last', 'Bet on 0 | Spin'],
   },
   '375x667': {
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     // set 1655: the Roulette dock family at 375 by 667: the bet dock covers the lower number rows at rest (the board is scroll-reachable; the same family as 320 by 568).
     roulette: ['Bet on 0 | Chip ₿1.00', 'Bet on 0 | Chip ₿5.00', 'Bet on 0 | Chip ₿10.00', 'Bet on 0 | Chip ₿50.00', 'Bet on 0 | Undo', 'Bet on 0 | Clear', 'Bet on 3, red | Undo', 'Bet on 3, red | Clear', 'Bet on 3, red | Spin', 'Bet on 2, black | Undo', 'Bet on 2, black | Repeat last', 'Bet on 2, black | Spin', 'Bet on 1, red | Repeat last', 'Bet on 6, black | Spin', 'Bet on 5, red | Repeat last', 'Bet on 5, red | Spin', 'Bet on 4, black | Repeat last', 'Bet on 1–18 | Clear'],
     rouletteboost: ['Bet on 0 | Chip ₿1.00', 'Bet on 0 | Chip ₿5.00', 'Bet on 0 | Chip ₿10.00', 'Bet on 0 | Chip ₿50.00', 'Bet on 3, red | Undo', 'Bet on 3, red | Clear', 'Bet on 2, black | Undo', 'Bet on 6, black | Spin', 'Bet on 5, red | Repeat last', 'Bet on 5, red | Spin', 'Bet on 4, black | Repeat last', 'Bet on 9, red | Spin', 'Bet on 8, black | Repeat last', 'Bet on 8, black | Spin', 'Bet on 7, red | Repeat last', 'Bet on 1–18 | Clear'],
   },
   // set 1406: the sticky bet docks at 412 by 915 (set 1392, the same accepted families as 390 by 844 and 568 by 320)
-  '768x1024': {
-    // set 1657: the Dial Window corner pairs at 768 by 1024 (the same 250 px ring as every bar, not a new limit).
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-  },
-  '1280x800': {
-    // set 1658: the Dial Window corner pairs at 1280 by 800 (the same 250 px ring as every bar, not a new limit).
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-  },
-  '844x390': {
-    // set 1658: the Dial Window corner pairs at 844 by 390 (the same 250 px ring as every bar, not a new limit).
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-  },
-  '1024x768': {
-    // set 1657: the Dial Window corner pairs (the same 250 px ring as every bar, not a new limit).
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-  },
   '412x915': {
-    // set 1656: the Dial Window corner pairs at 412 by 915 (the same 250 px ring as every phone bar, not a new limit).
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     mines: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
     minesboost: ['3 mines | Add ₿1.00', '5 mines | Add ₿5.00', '5 mines | Add ₿10.00', '10 mines | Add ₿50.00'],
     keno: ['73 | Halve bet', '74 | Halve bet', '74 | Double bet', '75 | Double bet', '76 | Play', '77 | Play', '80 | Halve bet'],
@@ -134,8 +94,6 @@ const KNOWN_OVERLAPS = {
     roulette: ['Bet on 33, black | Spin', 'Bet on 36, red | Spin', 'Bet on 33, black | Spin', 'Bet on 36, red | Spin', 'Bet on 15, black | Undo', 'Bet on 18, red | Undo', 'Bet on 18, red | Clear', 'Bet on 21, red | Clear', 'Bet on 24, black | Clear', 'Bet on 24, black | Repeat last', 'Bet on 27, red | Repeat last', 'Bet on 30, red | Repeat last'],
     // set 1658: the landscape-phone dock families at 667 by 375 (measured on the final tree). Roulette's bet rows and Keno's Add row sit under the
     // sticky dock (the same families as the 320 and 375 portrait keys); the Dial Window corners are the same ring as every bar.
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     rouletteboost: ['Bet on 15, black | Undo', 'Bet on 18, red | Undo', 'Bet on 18, red | Clear', 'Bet on 21, red | Clear', 'Bet on 24, black | Clear', 'Bet on 24, black | Repeat last', 'Bet on 27, red | Repeat last', 'Bet on 30, red | Repeat last', 'Bet on 33, black | Spin', 'Bet on 36, red | Spin', 'Bet on 33, black | Spin', 'Bet on 36, red | Spin'],
   },
   // set 1683: at 568 by 320 the Pack Rip set row (one row, 44 px chips, top of the stage) sits 5 px into the pack's Rip button box, under the centre chips; the chips are on top (z-index 4) and the button's visible area is the card.
@@ -166,8 +124,6 @@ const KNOWN_OVERLAPS = {
   // set 1652: at 320 by 640 the Dial Window corner pairs (the same ring geometry as 320 by 568) and the Pack Rip label pair
   // (set 1644, the same label at 320 by 568). Roulette's dock family is listed below with its reason.
   '320x640': {
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     packrip: ['Rip open the Sprout Pack for ₿1.00 | Rip pack'],
     // set 1653: roulette's 0 row sits under the 198 px sticky dock at 320 by 640 (the board is 724 px; the 0 cell is reached by scrolling).
     // The same family as the 320 by 568 key. The Clear pair and the two 3 px slivers are the same dock edge, measured at 1.0 zoom
@@ -179,8 +135,6 @@ const KNOWN_OVERLAPS = {
   // matched by its label and the count is not part of it: see the note in docs/lanes/ui.md
   '320x568': {
     // set 1647: the Dial Window corner pairs at 320 by 568 (the ring geometry, not a new limit).
-    dialwindow: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
-    dialwindowboost: ['Sector 2 | Sector 3', 'Sector 5 | Sector 6', 'Sector 8 | Sector 9', 'Sector 11 | Sector 12'],
     packrip: ['Rip open the Sprout Pack for ₿1.00 | Rip pack', 'Rip open the Sprout Pack for ₿1.00 | Binder 0/81'],
     mines: ['Cell 11 | Add ₿1.00', 'Cell 12 | Add ₿1.00', 'Cell 12 | Add ₿5.00', 'Cell 13 | Add ₿5.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Add ₿1.00', 'Cell 17 | Add ₿1.00', 'Cell 17 | Add ₿5.00', 'Cell 17 | Halve bet', 'Cell 18 | Add ₿5.00', 'Cell 18 | Add ₿10.00', 'Cell 18 | Halve bet', 'Cell 18 | Double bet', 'Cell 19 | Add ₿10.00', 'Cell 19 | Add ₿50.00', 'Cell 19 | Double bet', 'Cell 19 | Clear', 'Cell 20 | Add ₿50.00', 'Cell 20 | Clear', 'Cell 21 | Start', 'Cell 22 | Halve bet', 'Cell 22 | Start', 'Cell 23 | Halve bet', 'Cell 23 | Double bet', 'Cell 23 | Start', 'Cell 24 | Double bet', 'Cell 24 | Clear', 'Cell 24 | Start', 'Cell 25 | Clear', 'Cell 25 | Start'],
     minesboost: ['Cell 11 | Add ₿1.00', 'Cell 12 | Add ₿1.00', 'Cell 12 | Add ₿5.00', 'Cell 13 | Add ₿5.00', 'Cell 13 | Add ₿10.00', 'Cell 14 | Add ₿10.00', 'Cell 14 | Add ₿50.00', 'Cell 15 | Add ₿50.00', 'Cell 16 | Add ₿1.00', 'Cell 17 | Add ₿1.00', 'Cell 17 | Add ₿5.00', 'Cell 17 | Halve bet', 'Cell 18 | Add ₿5.00', 'Cell 18 | Add ₿10.00', 'Cell 18 | Halve bet', 'Cell 18 | Double bet', 'Cell 19 | Add ₿10.00', 'Cell 19 | Add ₿50.00', 'Cell 19 | Double bet', 'Cell 19 | Clear', 'Cell 20 | Add ₿50.00', 'Cell 20 | Clear', 'Cell 21 | Start', 'Cell 22 | Halve bet', 'Cell 22 | Start', 'Cell 23 | Halve bet', 'Cell 23 | Double bet', 'Cell 23 | Start', 'Cell 24 | Double bet', 'Cell 24 | Clear', 'Cell 24 | Start', 'Cell 25 | Clear', 'Cell 25 | Start'],
@@ -217,6 +171,9 @@ const MEASURE = () => {
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
       const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
       const oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+      // two round controls (border-radius 50%: a tap outside the circle misses) overlap only if the circles do, not their square boxes
+      const circle = (e, r) => getComputedStyle(e).borderRadius === '50%' && Math.abs(r.width - r.height) < 1;
+      if (circle(a, ra) && circle(b, rb) && Math.hypot((ra.left + ra.right - rb.left - rb.right) / 2, (ra.top + ra.bottom - rb.top - rb.bottom) / 2) >= (ra.width + rb.width) / 2 - 0.5) continue;
       if (ox > 2 && oy > 2) { pairs.push(`${label(a)} | ${label(b)} (${Math.round(ox)} by ${Math.round(oy)} px)`); parentsOut.push([where(a), where(b)]); }
     }
   }
