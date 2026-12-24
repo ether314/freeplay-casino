@@ -18038,3 +18038,5 @@ DONE session 1: the horse picks (tools/assets/horse-picks.py, css/horsepickskin.
 TAKEN session 1 (2026-12-24): Combo Lock's dial up and down buttons as brass keys.
 
 - RESULT galileo (2026-12-24): the Pretty Girls symbols are rendered busts (`tools/assets/girls-symbols.py`, `assets/girls/3d`, about 108 KB on a phone). Reel check 30/30 cells, sprite ratio in band (new `girls` route), art gate passes.
+
+TAKEN galileo (2026-12-24): Ring Echo's wheel face (brass dividers, pins, the rendered crystal; css/dialskin.css).
