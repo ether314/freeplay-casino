@@ -260,6 +260,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **The features check, faster and steadier (2026-12-24).** It now names its 15 slowest scenarios (stderr). Full run 344 to
+  311 s: `midnight` jumps one tick instead of replaying two minutes of frames, `toastclear` runs its sizes side by side
+  (108 to 33 s), the card checks are two scenarios. `dighints` plays again when luck leaves no empty cell (it failed one
+  full run; 15 of 15 alone). Self-review of the night's code: nothing to fix. Keep a full run under 500 s.
+
 - **Your games sorts; the week names what is untried (2026-12-24).** The ten highest by rounds, net or biggest win; the
   five-games challenge lists the games still untried; unlocks from today and yesterday say so. Dropped as already there:
   the daily challenge's count, Gem Dig's record on its card. Whole-lobby smoke 2026-12-23 23:59 UTC on `407f2a43a`: 500

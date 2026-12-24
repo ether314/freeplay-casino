@@ -152,6 +152,48 @@ const writeSave = (writer, fields) => writer.evaluate(([k, f]) => {
 
 const ACH_NAME = { 'first-round': 'First round', 'first-win': 'Winner', 'big-hit': 'Big hit', 'high-roller': 'High roller', 'rounds-100': 'Regular' };
 // ---- scenarios: each gets t = { base, page(opts), check(name, ok, detail) } ------------------------
+async function cardsAt(t, size) {
+  // A real finished round of every mini-game: the whole card shows without scrolling inside it, at 320 by 568 and held sideways.
+  const sizes = process.env.CARD_SIZES ? JSON.parse(process.env.CARD_SIZES) : [size];
+  // records on each, so the start cards carry their longest words
+  const bests = { dig: 90, lockpick: 80, strike: 120, echo: 140, memory: 100, stack: 30, reaction: 400, catch: 500, whack: 300 };
+  const enter = async (page, sel) => page.locator(sel).press('Enter');
+  const play = {
+    dig: async (p) => { for (let i = 0; i < 25 && !(await p.locator('.gd-cell').nth(i).isDisabled()); i++) await p.locator('.gd-cell').nth(i).press('Enter'); },
+    lockpick: async (p) => { for (let i = 0; i < 10 && !(await p.locator('.lp-try').isDisabled()); i++) await enter(p, '.lp-try'); },
+    strike: async (p) => { for (let i = 0; i < 5; i++) { await p.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 6000 }); await enter(p, '.hs-gauge'); } },
+    echo: async (p) => { await p.waitForFunction(() => /your turn/.test(document.querySelector('.ge-status').textContent), null, { timeout: 8000 }); await p.locator('.ge-pad').nth(1).click(); },
+    memory: async (p) => solvePairs(p, false),
+    stack: async (p) => { for (let i = 0; i < 60 && !(await p.locator('.mg-overlay:not([hidden])').count()); i++) { await p.keyboard.press('Space'); await p.waitForTimeout(500); } },
+    reaction: async (p) => { for (let i = 0; i < 5; i++) { await p.waitForSelector('.qd-pad.go', { timeout: 12000 }); await p.waitForTimeout(120); await enter(p, '.qd-pad'); } },
+    catch: async () => {},
+    whack: async () => {},
+  };
+  for (const [w, ht] of sizes) for (const [id, go] of Object.entries(play)) {
+    const page = await t.page({ seed: { arcade: { best: { [id]: bests[id] }, plays: 1, counts: { [id]: 1 }, recent: { [id]: [bests[id]] } }, stats: { digFull: 12, quickest: 150 } } });
+    await page.setViewportSize({ width: w, height: ht });
+    await page.addInitScript((id) => { if (id === 'echo') Math.random = () => 0; }, id);
+    await open(page, t.base, '#/' + id);
+    // the start card first, with the best it names
+    const opening = await page.locator('.mg-overlay').evaluate((o) => o.scrollHeight - o.clientHeight);
+    t.check(`${id} at ${w} by ${ht}: the whole start card shows`, opening <= 1, `${opening} px over`);
+    await page.mouse.move(0, 0);
+    await start(page);
+    await go(page);
+    await finished(page, 45000);
+    const fit = await page.locator('.mg-overlay').evaluate((o) => {
+      const shown = [...o.children].filter((c) => c.getClientRects().length);
+      const used = shown.at(-1).getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
+      return { over: o.scrollHeight - o.clientHeight, wide: document.documentElement.scrollWidth - innerWidth, spare: Math.round(o.clientHeight - used) };
+    });
+    t.check(`${id} at ${w} by ${ht}: the whole result card shows`, fit.over <= 1 && fit.wide <= 0, JSON.stringify(fit));
+    // today's pick adds a line to one game's card a day: there is room for it
+    t.check(`${id} at ${w} by ${ht}: with room for the pick's line`, fit.spare >= 20, JSON.stringify(fit));
+    if (process.env.SHOTS) await page.locator('.mg-stage').screenshot({ path: `${process.env.SHOTS}/card-${id}-${w}.png` });
+    await page.context().close();
+  }
+}
+
 const scenarios = {
   async lobby(t) {
     const page = await t.page();
@@ -788,7 +830,7 @@ const scenarios = {
     await page.locator('button', { hasText: 'Claim 25 XP' }).click();
     const claims = () => page.locator('.pg-weekly-claim:not([disabled])').count();
     t.check('before midnight the chest and bonus are taken and last week\'s challenges can be claimed', (await page.locator('.pg-chest-open').isDisabled()) && (await claims()) === 3, `${await claims()} open claims`);
-    await page.clock.runFor(2 * 60 * 1000);
+    await page.clock.fastForward(2 * 60 * 1000); // one tick past midnight
     t.check('after midnight the chest and the daily bonus are open again', !(await page.locator('.pg-chest-open').isDisabled()) && (await page.locator('button', { hasText: 'Claim 25 XP' }).count()) === 1);
     t.check('after midnight the list shows the new week, with nothing to claim yet', (await claims()) === 0 && /0 table rounds/.test((await page.locator('.pg-week-line').textContent()) || ''), await page.locator('.pg-week-line').textContent());
     const st = await state(page);
@@ -1650,12 +1692,20 @@ const scenarios = {
     const page = await t.page();
     await open(page, t.base, '#/dig');
     await start(page);
-    for (let i = 0; i < 25; i++) {
-      if (await page.locator('.mg-overlay:not([hidden]) h3').count()) break;
-      await page.locator('.gd-cell').nth(i).click({ force: true, timeout: 2000 }).catch(() => {});
+    // all three gems can be the first three cells dug (about 1 in 2,300), leaving nothing to read: then another round
+    let cells = [];
+    for (let round = 0; round < 3 && !cells.some((c) => c.empty); round++) {
+      if (round) {
+        await page.locator('.mg-overlay button', { hasText: 'Play again' }).click();
+        await page.waitForTimeout(START_GUARD);
+      }
+      for (let i = 0; i < 25; i++) {
+        if (await page.locator('.mg-overlay:not([hidden]) h3').count()) break;
+        await page.locator('.gd-cell').nth(i).click({ force: true, timeout: 2000 }).catch(() => {});
+      }
+      await finished(page, 6000);
+      cells = await page.locator('.gd-cell').evaluateAll((els) => els.map((e) => ({ gem: e.matches('.gd-found, .gd-missed'), empty: e.matches('.gd-empty'), hint: e.querySelector('.gd-hint')?.textContent ?? null, label: e.getAttribute('aria-label') })));
     }
-    await finished(page, 6000);
-    const cells = await page.locator('.gd-cell').evaluateAll((els) => els.map((e) => ({ gem: e.matches('.gd-found, .gd-missed'), empty: e.matches('.gd-empty'), hint: e.querySelector('.gd-hint')?.textContent ?? null, label: e.getAttribute('aria-label') })));
     const near = (i) => cells.filter((c, j) => c.gem && j !== i && Math.abs(Math.floor(j / 5) - Math.floor(i / 5)) <= 1 && Math.abs((j % 5) - (i % 5)) <= 1).length;
     const empties = cells.map((c, i) => ({ ...c, i })).filter((c) => c.empty);
     t.check('each dug empty cell shows the gems that touch it, and says so', empties.length > 0 && empties.every((c) => c.hint === String(near(c.i)) && new RegExp(`empty, ${near(c.i)} gems? touch`).test(c.label)), JSON.stringify(empties.slice(0, 3)));
@@ -2802,47 +2852,9 @@ const scenarios = {
     }
   },
 
-  async cardsfit(t) {
-    // A real finished round of every mini-game: the whole card shows without scrolling inside it, at 320 by 568 and held sideways.
-    const sizes = process.env.CARD_SIZES ? JSON.parse(process.env.CARD_SIZES) : [[320, 568], [667, 375]];
-    // records on each, so the start cards carry their longest words
-    const bests = { dig: 90, lockpick: 80, strike: 120, echo: 140, memory: 100, stack: 30, reaction: 400, catch: 500, whack: 300 };
-    const enter = async (page, sel) => page.locator(sel).press('Enter');
-    const play = {
-      dig: async (p) => { for (let i = 0; i < 25 && !(await p.locator('.gd-cell').nth(i).isDisabled()); i++) await p.locator('.gd-cell').nth(i).press('Enter'); },
-      lockpick: async (p) => { for (let i = 0; i < 10 && !(await p.locator('.lp-try').isDisabled()); i++) await enter(p, '.lp-try'); },
-      strike: async (p) => { for (let i = 0; i < 5; i++) { await p.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 6000 }); await enter(p, '.hs-gauge'); } },
-      echo: async (p) => { await p.waitForFunction(() => /your turn/.test(document.querySelector('.ge-status').textContent), null, { timeout: 8000 }); await p.locator('.ge-pad').nth(1).click(); },
-      memory: async (p) => solvePairs(p, false),
-      stack: async (p) => { for (let i = 0; i < 60 && !(await p.locator('.mg-overlay:not([hidden])').count()); i++) { await p.keyboard.press('Space'); await p.waitForTimeout(500); } },
-      reaction: async (p) => { for (let i = 0; i < 5; i++) { await p.waitForSelector('.qd-pad.go', { timeout: 12000 }); await p.waitForTimeout(120); await enter(p, '.qd-pad'); } },
-      catch: async () => {},
-      whack: async () => {},
-    };
-    for (const [w, ht] of sizes) for (const [id, go] of Object.entries(play)) {
-      const page = await t.page({ seed: { arcade: { best: { [id]: bests[id] }, plays: 1, counts: { [id]: 1 }, recent: { [id]: [bests[id]] } }, stats: { digFull: 12, quickest: 150 } } });
-      await page.setViewportSize({ width: w, height: ht });
-      await page.addInitScript((id) => { if (id === 'echo') Math.random = () => 0; }, id);
-      await open(page, t.base, '#/' + id);
-      // the start card first, with the best it names
-      const opening = await page.locator('.mg-overlay').evaluate((o) => o.scrollHeight - o.clientHeight);
-      t.check(`${id} at ${w} by ${ht}: the whole start card shows`, opening <= 1, `${opening} px over`);
-      await page.mouse.move(0, 0);
-      await start(page);
-      await go(page);
-      await finished(page, 45000);
-      const fit = await page.locator('.mg-overlay').evaluate((o) => {
-        const shown = [...o.children].filter((c) => c.getClientRects().length);
-        const used = shown.at(-1).getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
-        return { over: o.scrollHeight - o.clientHeight, wide: document.documentElement.scrollWidth - innerWidth, spare: Math.round(o.clientHeight - used) };
-      });
-      t.check(`${id} at ${w} by ${ht}: the whole result card shows`, fit.over <= 1 && fit.wide <= 0, JSON.stringify(fit));
-      // today's pick adds a line to one game's card a day: there is room for it
-      t.check(`${id} at ${w} by ${ht}: with room for the pick's line`, fit.spare >= 20, JSON.stringify(fit));
-      if (process.env.SHOTS) await page.locator('.mg-stage').screenshot({ path: `${process.env.SHOTS}/card-${id}-${w}.png` });
-      await page.context().close();
-    }
-  },
+  async cardsfit(t) { await cardsAt(t, [320, 568]); },
+  async cardsfitside(t) { await cardsAt(t, [667, 375]); },
+
 
   async recentsaid(t) {
     const page = await t.page({ seed: { arcade: { best: { catch: 90 }, plays: 3, counts: { catch: 3 }, recent: { catch: [40, 90, 50] } } } });
@@ -3861,7 +3873,8 @@ const scenarios = {
   async toastclear(t) {
     // After a first round, three toasts at once (the most one round brings) stay off the bet controls, the main button and the header.
     // At 320x568 there is no room for three between the header and the chips, so only the header buttons are asked about there.
-    for (const [width, height] of [[1280, 800], [844, 390], [390, 844], [320, 568], [768, 1024]]) {
+    // the five sizes run side by side, mostly waiting; each on its own pages
+    await Promise.all([[1280, 800], [844, 390], [390, 844], [320, 568], [768, 1024]].map(async ([width, height]) => {
       for (const [route, main] of [['dice', 'Roll'], ['blackjack', 'Deal'], ['slots', 'SPIN']]) {
         const page = await t.page();
         await page.setViewportSize({ width, height });
@@ -3904,7 +3917,7 @@ const scenarios = {
         t.check(`${route} at ${width}x${height}: no toast covers a bet control, the main button or a header button`, hits.length === 0, hits.join(', '));
         await page.context().close();
       }
-    }
+    }));
   },
 
   async leveltoastreset(t) {
@@ -5487,6 +5500,7 @@ server.listen(0, '127.0.0.1', async () => {
     if (twice.length) throw new Error(`scenario names used twice: ${twice.join(', ')}`);
     const names = Object.keys(scenarios).filter((n) => !ONLY.length || ONLY.includes(n));
     const queue = [...names];
+    const took = []; // [seconds, scenario]: the slowest are named at the end, so the run stays inside ten minutes
     const worker = async () => {
       while (queue.length) {
         const name = queue.shift();
@@ -5528,6 +5542,7 @@ server.listen(0, '127.0.0.1', async () => {
             return page;
           },
         };
+        const began = Date.now();
         try {
           await scenarios[name](t);
         } catch (e) {
@@ -5537,9 +5552,12 @@ server.listen(0, '127.0.0.1', async () => {
         await Promise.all(contexts.map((c) => c.close().catch(() => {})));
         failed += checks.filter((c) => c.startsWith('FAIL')).length;
         report[name] = checks;
+        took.push([Math.round((Date.now() - began) / 1000), name]);
       }
     };
     await Promise.all(Array.from({ length: Math.min(JOBS, queue.length) }, worker));
+    const total = took.reduce((sum, [s]) => sum + s, 0);
+    console.error(`${took.length} scenarios, ${total} s of scenario time; slowest: ${took.sort((a, b) => b[0] - a[0]).slice(0, 15).map(([s, n]) => `${n} ${s}s`).join(', ')}`);
   } catch (e) {
     report.fatal = e.message;
     failed += 1;
