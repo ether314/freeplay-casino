@@ -88,8 +88,13 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- Your numbers opened with a locked storage (private window that throws on write) says so once, at the top, not per
-  press. Check: extend `fullstore` to the daily claims and the weekly buttons.
+- The chip history's "Where" picker also narrows the totals by day, so a table's week reads at a glance. Check: extend
+  `historygame`.
+- Arcade's cards say when a game was last played. Check: `lastplayed`, against a seeded date.
+- An import made in another tab while a round runs keeps the round's result. Check: `importmidround`.
+- The achievements list can be searched by name once all 35 are shown. Check: `achsearch`, keyboard and 320 px.
+
+
 
 
 
@@ -266,6 +271,21 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **From "Your games" to its moves (2026-12-24).** A table's rounds figure is now a button that shows that table in the
+  chip history, with the picker focused. Only for tables with moves kept, when there is more than one place. Check:
+  `historygame`. Rejected: another column or a second line per row, too much for 320 px.
+- **Chip history by table (2026-12-24).** A "Where" picker beside All, Bets, Wins and Daily tokens shows one table's
+  moves (or the lobby's). It appears once two places have moves, lists only those, and keeps its choice like the other
+  filters. Check: `historygame`. Rejected: a second row of buttons (up to a hundred tables).
+- **Unlock notices at large text (2026-12-24).** They end above Play again and Lobby and pass taps through (`toastbig`).
+  Already worked.
+- **Ranks back in one row (2026-12-24).** The first large-text rules split the five ranks over two rows at 390 and 768 px
+  and laid the score boxes sideways on a phone held sideways. Both fixed the same hour; `shapes` measures them across
+  widths. Lesson: a new layout rule is measured at every width, not only where it was wanted.
+- **Large text, more places (2026-12-24).** Start puts the board on screen in all nine (`bigstart`), the reset and break
+  dialogs hold their words (`spilldialogs`), and no card is cut sideways (`bigsideways`). All already worked.
+- **A browser that refuses to save, while claiming (2026-12-24).** Chest, bonus and weekly claims all count for the visit,
+  with one note on the page and no errors (`fullclaims`). Already worked.
 - **Narrow cards and large text (2026-12-24).** At 320 px the Today rows squeezed a sentence to five words a line beside
   its button: the button now goes under the status. At 200% text, headings, achievement names, a level rank, an Arcade
   card name and the mini-game score boxes ran out of their boxes: the column counts now drop as text grows, and stacked

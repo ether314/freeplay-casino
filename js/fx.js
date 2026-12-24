@@ -649,6 +649,8 @@ new MutationObserver((records) => {
     for (const node of r.addedNodes) {
       if (node.nodeType !== 1 || !node.classList?.contains('toast')) continue;
       if (!/^Achievement unlocked/.test(node.textContent || '')) continue;
+      const xp = Number(/\+(\d+) XP/.exec(node.textContent)?.[1] || 0); // the medal the progress page gives this achievement (css/chestskin.css)
+      node.classList.add('toast-medal', ...(xp >= 50 ? ['gold'] : xp >= 25 ? ['silver'] : []));
       // achievements that unlock together chime once: each toast still sparkles
       if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', 4);
       lastUnlockChimeAt = performance.now();

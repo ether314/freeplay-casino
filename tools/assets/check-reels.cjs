@@ -171,10 +171,10 @@ server.listen(0, '127.0.0.1', async () => {
       const spinningRest = await page.evaluate(() => document.querySelectorAll('.reel.spinning').length);
       const after = await readBalance();
       const wrong = [];
-      // a winning cell shows its symbol's glow: Seven Sins' `<dir>/<name>-win-192.webp`, and Gem Rush's `<name>-halo-288.webp`. A glow is the same symbol,
+      // a winning cell shows its symbol's glow: Seven Sins' `<dir>/<name>-win-192.webp`, Pretty Girls the same, and Gem Rush's `<name>-halo-288.webp`. A glow is the same symbol,
       // so it matches its base file
       const baseOf = (src) => src
-        .replace(/(\/sins\/3d\/[a-z]+)-win-192\.webp$/, '$1-192.webp')
+        .replace(/(\/(?:sins|girls)\/3d\/[a-z]+)-win-192\.webp$/, '$1-192.webp')
         .replace(/\/seven-halo-288\.webp$/, '/seven-gem-288.webp') // the Lucky 7's glow is the resting picture seven-gem (the Gem Rush map)
         .replace(/-halo-288\.webp$/, '-288.webp');
       landed.forEach((col, r) => col.forEach((src, row) => { if (baseOf(src) !== exp.srcs[r][row]) wrong.push(`reel ${r + 1} row ${row + 1}: showed ${src}, expected ${exp.srcs[r][row]}`); }));

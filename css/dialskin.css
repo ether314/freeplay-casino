@@ -9,3 +9,17 @@ html body .cp2-compass { border-color: transparent; margin-top: 10px; margin-bot
 html body .cp2-compass::before { content: ''; position: absolute; inset: -16px; pointer-events: none; background: url('../assets/wheel/rim.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5)); }
 html body .cp2-hub { width: 42px; height: 42px; margin: -21px 0 0 -21px; background: url('../assets/wheel/rim.webp') center / 573% 573% no-repeat; }
 html body .cp2-needle i { width: 18px; margin-left: -9px; border-radius: 0; clip-path: none; box-shadow: none; background: url('../assets/pieces/compass-needle.webp') center bottom / 100% 100% no-repeat; filter: drop-shadow(1px 3px 3px rgba(0, 0, 0, 0.55)); }
+
+/* Ring Echo's face (art lane, 2026-12-24): brass dividers between the twelve stops, a brass pin at each, a soft shade toward the rim. They turn with the ring.
+   The crystal over it is the Lucky Wheel's rendered glass (assets/wheel/glass.webp); it belongs to the stage, so its reflections stay put while the ring turns. */
+html body .rg-ring::before { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(120, 70, 0, 0) 58%, rgba(120, 70, 0, 0.16) 82%, rgba(120, 70, 0, 0) 86%); }
+/* one divider on each boundary, its pin at the outer end */
+html body .rg-ring .rg-seg::before { content: ''; position: absolute; left: calc(50% - 4px); bottom: 50%; width: 8px; height: 41%; transform-origin: 50% 100%; transform: rotate(15deg); pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 6px, #fff6c4 0 1px, #d9a638 2px 3px, rgba(70, 40, 0, 0.55) 3.8px, rgba(0, 0, 0, 0) 4.2px),
+    linear-gradient(180deg, #a9741f, #f3d27a 55%, #a9741f) center / 2px 100% no-repeat; }
+html body .rg-stage::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 248px; height: 248px; transform: translateX(-50%); pointer-events: none; z-index: 1; background: url('../assets/wheel/glass.webp') center / 100% 100% no-repeat; }
+@media (max-width: 360px) { html body .rg-stage::after { width: 216px; height: 216px; } }
+@media (orientation: landscape) and (max-height: 430px) { html body .ringecho .rg-stage::after { width: 196px; height: 196px; } }
+

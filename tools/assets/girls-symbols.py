@@ -4,16 +4,19 @@
 #   blender -b -P tools/assets/girls-symbols.py -- --out DIR [--only mage,queen] [--samples 64] [--width 768]     (renders DIR/<name>.png, transparent)
 #   python3 -I tools/assets/girls-symbols.py --finish DIR [--sheet OUT.png]     (writes assets/girls/3d/<name>-<width>.webp)
 #
-# The widths are the ones js/games/girls.js lists in its srcset. All medallions share one framing, so they are the same size on the reel.
+# The widths are the ones js/games/girls.js lists in its srcsets. All medallions share one framing, so they are the same size on the reel.
 import importlib.util
 import math
 import os
+import tempfile
+import subprocess
 import sys
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.path.join(HERE, "..", "..", "assets", "girls", "3d")
 WIDTHS = (64, 96, 128, 192, 256, 384)
+WIN_WIDTHS = (64, 96, 144, 192, 256, 384)   # a winning cell pulses to about 140 device px on a phone, over a 128 copy
 NAMES = ("archer", "astronaut", "chef", "explorer", "mage", "musician", "painter", "queen", "star")
 
 
@@ -22,15 +25,21 @@ def finish(src):
 
     os.makedirs(OUTDIR, exist_ok=True)
     sheet = []
-    for name in NAMES:
+    for name in NAMES + tuple(f"{n}-win" for n in NAMES):
         path = os.path.join(src, name + ".png")
         if not os.path.exists(path):
             continue
         im = Image.open(path).convert("RGBA")
         sheet.append(im.resize((300, 300), Image.LANCZOS))
-        for w in WIDTHS:
-            im.convert("RGBa").resize((w, w), Image.LANCZOS).convert("RGBA").save(
-                os.path.join(OUTDIR, f"{name}-{w}.webp"), "WEBP", quality=88, alpha_quality=100, method=6, use_sharp_yuv=True)
+        for w in WIN_WIDTHS if name.endswith("-win") else WIDTHS:
+            out = im.convert("RGBa").resize((w, w), Image.LANCZOS).convert("RGBA")
+            dst = os.path.join(OUTDIR, f"{name}-{w}.webp")
+            if not name.endswith("-win"):
+                out.save(dst, "WEBP", quality=88, alpha_quality=100, method=6, use_sharp_yuv=True)
+            else:  # near-lossless, as the sins' win glows: saved lossy, a soft light reads under the bar (tools/playtest/win-psnr.py)
+                with tempfile.TemporaryDirectory() as d:
+                    out.save(os.path.join(d, "w.png"))
+                    subprocess.run(["cwebp", "-quiet", "-m", "6", "-near_lossless", "40", os.path.join(d, "w.png"), "-o", dst], check=True)
     if "--sheet" in argv:
         cols = 5
         page = Image.new("RGBA", (cols * 300, (len(sheet) + cols - 1) // cols * 300), (42, 26, 82, 255))
@@ -395,13 +404,13 @@ def explorer(skin):
     arc([(0.0, -0.37, -0.6), (0.02, -0.41, -0.72), (0.08, -0.38, -0.84)], [0.075, 0.05, 0.008], red)
     hair(mat("#c89530", 0.28, coat=0.4), bob=True, fringe=-1)
     felt = mat("#b9854a", 0.65)
-    crown = F.lathe("hat", F.rounded([(0.0, 0.92), (0.2, 0.94), (0.33, 0.88), (0.4, 0.74), (0.44, 0.56)], steps=10), felt, seg=96)
-    brim = F.lathe("brim", F.rounded([(0.4, 0.585), (0.6, 0.555), (0.76, 0.575), (0.815, 0.6), (0.8, 0.62), (0.6, 0.59), (0.4, 0.61)], steps=10), felt, seg=96)
+    crown = F.lathe("hat", F.rounded([(0.0, 0.95), (0.23, 0.97), (0.38, 0.9), (0.455, 0.74), (0.475, 0.56)], steps=10), felt, seg=96)
+    brim = F.lathe("brim", F.rounded([(0.2, 0.585), (0.4, 0.585), (0.6, 0.555), (0.76, 0.575), (0.815, 0.6), (0.8, 0.62), (0.6, 0.59), (0.4, 0.61), (0.2, 0.61)], steps=10), felt, seg=96)
     for o in (crown, brim):
         smooth(o)
         o.location = (0, 0.04, -0.045)
         o.rotation_euler = (math.radians(-7), 0, 0)
-    F.ring((0, 0.035, 0.605), 0.432, 0.038, mat("#7c2f26", 0.45), rot=(math.radians(-7), 0, 0))
+    F.ring((0, 0.035, 0.605), 0.47, 0.04, mat("#7c2f26", 0.45), rot=(math.radians(-7), 0, 0))
 
 
 def mage(skin):
@@ -497,7 +506,20 @@ def star(skin):
         star_solid((x, 0.05, z), r, r * 0.22, 0.02, mat("#fff4c4", 0.3, emit=3.0), spin=0.0)
 
 
-def build(name):
+def lit():
+    """The winning medallion: a brighter field, marquee lamps around the rim and a few glints."""
+    b = bpy.data.materials["field"].node_tree.nodes["Principled BSDF"]
+    b.inputs["Emission Strength"].default_value = 0.85
+    lamp = mat("#ffd66a", 0.3, emit=1.7)
+    for k in range(20):
+        a = 2 * math.pi * (k + 0.5) / 20
+        ball((1.02 * math.cos(a), 0.34, 1.02 * math.sin(a)), (0.05, 0.05, 0.05), lamp, seg=24)
+    for x, z, r in ((-0.72, 0.62, 0.15), (0.76, 0.56, 0.11), (0.7, -0.68, 0.13)):
+        for spin in (0.0, math.pi / 4):
+            star_solid((x, -0.45, z), r if not spin else r * 0.5, r * 0.1, 0.01, mat("#fffbe8", 0.3, emit=6.0), spin=spin)
+
+
+def build(name, win=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     F.studio((0, 0, 0.0), 2.3, lens=110, pitch=3)
     sc = bpy.context.scene
@@ -506,16 +528,20 @@ def build(name):
     F.area((3.0, -2.4, 0.4), 2.5, 28, (0.85, 0.9, 1.0), target=(0, 0, 0))
     F.area((2.0, -0.4, 2.2), 0.8, 35, (1.0, 0.86, 0.95), target=(0, 0, 0.3))
     globals()[name](skin_material())
+    if win:
+        lit()
     sc.render.film_transparent = True
     sc.render.image_settings.color_mode = "RGBA"
     sc.render.resolution_x = sc.render.resolution_y = int(opt("--width", "768"))
     sc.cycles.samples = int(opt("--samples", "64"))
     sc.cycles.filter_width = 1.2
     sc.cycles.transparent_max_bounces = 8
-    sc.render.filepath = os.path.join(opt("--out", "/tmp/girls"), name + ".png")
+    sc.render.filepath = os.path.join(opt("--out", "/tmp/girls"), name + ("-win" if win else "") + ".png")
     bpy.ops.render.render(write_still=True)
     print("wrote", sc.render.filepath)
 
 
 for wanted in (opt("--only").split(",") if "--only" in argv else NAMES):
     build(wanted)
+    if "--win" in argv:
+        build(wanted, win=True)
