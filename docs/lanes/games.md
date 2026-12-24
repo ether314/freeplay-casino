@@ -63,6 +63,11 @@ proof works from a table.
 (23) DONE, another way: `check-args` also fails on a table a function takes and never reads, and on a shared screen that reads the base table
 (Five Card's celebration did). `--listed` already runs each boost's real pay code, so the table proofs stay as math.
 Next: (24) run `--money`, `--listed`, `--double` and `--break` again after other lanes' changes to shared screens.
+(25) DONE: nothing here had ever played the Wild tables. `leave-check --wild` does, and `--table` holds each paying round to the pay table
+for that route and mode (20 seeded rounds each). Calm: 408 ON, 0 OFF, 61 with no table it can read, 6 whose rounds add several wins, 18 with
+no bet, 6 with no win. Wild: all 170 Wild routes ON (the four for Multiplier Duo and Ring Echo after it learned their format); result lines
+there match the money (only Multiplier Duo's two are unread). It catches a Calm table paid in Wild and the old Red Five bug when planted.
+Next: (26) `--break`, `--double` and leaving mid-round with `--wild`, so the stake rules are proved on the Wild tables too.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 

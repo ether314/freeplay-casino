@@ -2734,7 +2734,13 @@ const scenarios = {
     await page.setViewportSize({ width: 320, height: 568 });
     await open(page, t.base, '#/progress');
     const measure = (sel) => page.locator(sel).evaluate((w) => {
-      const ink = (cell) => { const r = document.createRange(); r.selectNodeContents(cell); return r.getBoundingClientRect(); };
+      // the text itself: a link's padded box reaches into the cell's padding without moving a letter
+      const ink = (cell) => {
+        const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+        const boxes = [];
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) { const r = document.createRange(); r.selectNodeContents(n); boxes.push(...r.getClientRects()); }
+        return boxes.length ? { left: Math.min(...boxes.map((b) => b.left)), right: Math.max(...boxes.map((b) => b.right)) } : cell.getBoundingClientRect();
+      };
       let least = 999;
       for (const tr of w.querySelectorAll('tr')) {
         const boxes = [...tr.children].map(ink);
@@ -4133,6 +4139,19 @@ const scenarios = {
     await list.first().click({ timeout: 5000 });
     await page.waitForFunction((to) => location.hash === to, got[0]?.to, { timeout: 5000 });
     t.check('and a link opens its game', true);
+  },
+
+  async gamelinks(t) {
+    // Chip history and the closest goals lead to the games they name.
+    const page = await t.page({ seed: { history: [{ t: Date.now() - 1000, k: 'claim', a: 10000, b: 10000 }, { t: Date.now(), k: 'bet', g: 'dice', a: 100, b: 9900 }], arcade: { best: { whack: 25 }, plays: 1, counts: { whack: 1 } } }, width: 390 });
+    await open(page, t.base, '#/progress');
+    const where = await page.locator('.pg-history tbody tr td:nth-child(3)').evaluateAll((tds) => tds.map((td) => ({ text: td.textContent, to: td.querySelector('a')?.getAttribute('href') || null, tall: Math.round(td.querySelector('a')?.getBoundingClientRect().height || 0) })));
+    t.check('a bet names its game as a link; a top-up stays words', where.length === 2 && where[0].to === '#/dice' && where[0].tall >= 24 && where[1].to === null && where[1].text === 'Lobby', JSON.stringify(where));
+    const near = page.locator('.pg-near', { has: page.locator('strong', { hasText: 'Quick hands' }) });
+    t.check('a close goal that one game earns has its Play link', (await near.locator('a').getAttribute('href')) === '#/whack');
+    await page.locator('.pg-history tbody a').first().click();
+    await page.waitForFunction(() => location.hash === '#/dice', null, { timeout: 5000 });
+    t.check('and the history link opens the table', true);
   },
 
   async echolead(t) {
