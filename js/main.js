@@ -1292,8 +1292,8 @@ function route(moveFocus = false) {
   if (moveFocus) {
     // back from a game: focus its tile in the lobby, so the next Tab goes on through the games (UI-V13-4)
     const back = !game && previousGame && view.querySelector(`a.tile[href="#/${previousGame}"], a.arcade-card[href="#/${previousGame}"]`);
-    // an Arcade card can be far down a short screen: it is brought into sight, where the focus ring can be seen
-    if (back) { back.focus({ preventScroll: true }); if (back.classList.contains('arcade-card')) back.scrollIntoView({ block: 'nearest' }); return; }
+    // an Arcade card can be far down a short screen: it is brought to the middle, clear of the edges, with its focus ring
+    if (back) { back.focus({ preventScroll: true }); if (back.classList.contains('arcade-card')) back.scrollIntoView({ block: 'center' }); return; }
     const target = view.querySelector('h1') || view;
     if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
     target.focus({ preventScroll: true });
