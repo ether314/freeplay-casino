@@ -3758,6 +3758,103 @@ const scenarios = {
     t.check('the round stays for the visit and the page says nothing is saved', best === scored && /not saving/.test(notice) && !/Not played/.test(row), JSON.stringify({ scored, best, notice: notice.slice(0, 40), row }));
   },
 
+  async breakarcade(t) {
+    // A break closes the whole floor: every free mini-game says so at Start and plays nothing. Your numbers stays open.
+    const page = await t.page({ seed: { breakUntil: Date.now() + 3600000 } });
+    await open(page, t.base, '#/');
+    await page.locator('.modal button', { hasText: 'Back to lobby' }).click();
+    const open_ = [];
+    for (const game of ['whack', 'memory', 'stack', 'dig', 'catch', 'echo', 'strike', 'reaction', 'lockpick']) {
+      await page.evaluate((g) => { location.hash = `#/${g}`; }, game);
+      await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+      const said = ((await page.locator('.modal').textContent({ timeout: 3000 }).catch(() => '')) || '');
+      if (!/on a break/.test(said) || !(await page.locator('.mg-overlay:not([hidden])').count())) open_.push(game);
+      await page.locator('.modal button', { hasText: 'Back to lobby' }).click({ timeout: 3000 }).catch(() => {});
+      await page.waitForFunction(() => location.hash === '#/' && !document.querySelector('.modal'));
+    }
+    t.check('all nine mini-games are closed during a break', open_.length === 0, open_.join(', '));
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-page');
+    t.check('and Your numbers stays open', (await page.locator('.modal').count()) === 0 && (await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).arcade?.plays || 0)) === 0);
+  },
+
+  async lightdialogs(t) {
+    // The break, out-of-tokens and reality-check dialogs are light like the rest of the site: no dark box inside, and the
+    // session line reads as words.
+    const dark = (page) => page.evaluate(() => [...document.querySelectorAll('.modal [data-isle]')].map((e) => e.tagName));
+    for (const [name, seed] of [['break', { breakUntil: Date.now() + 1800000 }], ['out of tokens', { balance: 0 }], ['reality check', {}]]) {
+      const page = await t.page({ seed, width: 390 });
+      await open(page, t.base, '#/dice');
+      if (name === 'out of tokens') await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click();
+      if (name === 'reality check') await page.evaluate(async () => { const s = await import('/js/store.js'); for (let i = 0; i < 1201; i++) s.tickSecond(); });
+      await page.waitForSelector('.modal', { timeout: 6000 });
+      await page.waitForTimeout(500);
+      t.check(`the ${name} dialog has no dark box in it`, (await dark(page)).length === 0, (await dark(page)).join(', '));
+      const under = await page.evaluate(() => { const b = document.querySelector('.modal-actions button').getBoundingClientRect(); const m = document.querySelector('.modal-body').getBoundingClientRect(); return Math.round(b.top - m.bottom); });
+      t.check(`the ${name} dialog’s buttons come after its words`, under >= 0, `${under} px`);
+      if (name === 'reality check') {
+        const line = (await page.locator('.modal p').first().textContent()) || '';
+        t.check('the session line has its space', /^This session: [+−]?₿[\d.,]+ over \d+ rounds?\.$/.test(line.replace(/\u00a0/g, ' ')), line);
+      }
+      if (process.env.SHOTS) await page.locator('.modal').screenshot({ path: `${process.env.SHOTS}/light-${name.replace(/ /g, '-')}.png` });
+      await page.context().close();
+    }
+  },
+
+  async realityround(t) {
+    // A reality check that comes up mid-round holds the round; keys meant for the game choose nothing; the round then ends
+    // and is recorded once.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/strike');
+    await start(page);
+    const swing = async (n) => { for (let i = 0; i < n; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); } };
+    await swing(2);
+    await page.evaluate(async () => { const s = await import('/js/store.js'); for (let i = 0; i < 1201; i++) s.tickSecond(); });
+    await page.waitForSelector('.modal', { timeout: 5000 });
+    const at = (await page.locator('.mg-time').textContent()) || '';
+    for (let i = 0; i < 4; i++) { await page.keyboard.press('Enter'); await page.keyboard.press('Space'); await page.waitForTimeout(200); }
+    t.check('the dialog stays and the round waits', (await page.locator('.modal').count()) === 1 && (await page.locator('.mg-time').textContent()) === at, `${at} then ${await page.locator('.mg-time').textContent()}`);
+    await page.locator('.modal button', { hasText: 'Keep playing' }).click();
+    await swing(3);
+    await finished(page, 15000);
+    const plays = await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).arcade.counts.strike);
+    t.check('the round finishes and counts once', plays === 1, String(plays));
+  },
+
+  async resetround(t) {
+    // Progress reset in another tab while a round runs here: the round counts, and the old totals stay gone.
+    const page = await t.page({ seed: { xp: 700, arcade: { best: { strike: 140, memory: 100 }, plays: 9, counts: { strike: 9 } } } });
+    await open(page, t.base, '#/strike');
+    await start(page);
+    const swing = async (n) => { for (let i = 0; i < n; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); } };
+    await swing(2);
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/progress');
+    await other.locator('button', { hasText: 'Reset progress' }).first().click();
+    await other.locator('.modal button', { hasText: 'Reset progress' }).click();
+    await other.waitForTimeout(400);
+    await page.bringToFront();
+    await swing(3);
+    await finished(page, 15000);
+    await page.waitForTimeout(1200);
+    const got = await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('freeplay.v1')); return { xp: s.xp, plays: s.arcade.counts.strike, memory: s.arcade.best.memory || 0, strike: s.arcade.best.strike || 0 }; });
+    t.check('one play since the reset, and none of the old bests or XP', got.plays === 1 && got.memory === 0 && got.strike < 140 && got.xp < 200, JSON.stringify(got));
+  },
+
+  async buttonnames(t) {
+    // Read on its own, as in a screen reader's list of buttons, no two buttons on Your numbers that do different things
+    // share a name.
+    const page = await t.page({ seed: { xp: 900, history: [{ t: Date.UTC(2026, 2, 2), k: 'bet', g: 'dice', a: 100, b: 9900 }] } });
+    await open(page, t.base, '#/progress');
+    await page.waitForTimeout(400);
+    const names = await page.evaluate(() => [...document.querySelectorAll('.view button, .view a[href]')].filter((e) => e.getClientRects().length).map((e) => {
+      const described = (e.getAttribute('aria-describedby') || '').split(' ').map((id) => document.getElementById(id)?.textContent || '').join(' ').trim();
+      return { name: (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' '), to: e.getAttribute('href') || e.dataset.k || e.className, described };
+    }));
+    const clash = names.filter((a, i) => !a.name || names.some((b, j) => j !== i && b.name === a.name && b.described === a.described && !(a.to === b.to && a.to.startsWith('#'))));
+    t.check('each button and link says which one it is', clash.length === 0, JSON.stringify(clash.slice(0, 6)));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

@@ -196,10 +196,12 @@ function weeklySection() {
   const fmtValue = (c, v) => (c.key === 'wagered' ? fmt(v) : String(v));
   const rows = challengesFor(start).map((c) => {
     const p = store.weeklyProgress(c);
+    const label = p.claimed ? 'Claimed' : p.done ? `Claim ${c.xp} XP` : `Claim ${c.xp} XP when met`;
     const button = h('button', {
       class: 'btn btn-primary pg-weekly-claim',
       'data-k': 'weekly-' + c.id,
-      text: p.claimed ? 'Claimed' : p.done ? `Claim ${c.xp} XP` : `Claim ${c.xp} XP when met`,
+      text: label,
+      'aria-label': `${label}: ${c.text}`, // two challenges can pay the same XP: a list of buttons must still tell them apart
       disabled: !p.done || p.claimed,
       onclick: () => {
         const xp = store.claimWeekly(c);

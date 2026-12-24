@@ -89,10 +89,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
 - A new visitor who opens Arcade or Progress first sees no empty table, dash or zero that reads as a fault. Check: `firstvisit`.
-- A round finished just after a reality-check dialog opens is still recorded and the dialog keeps focus. Check: `realityround`.
-- "Take a break" locks the tables and leaves mini-games and Progress usable, and each says so. Check: `breakarcade`.
-- A second tab's Reset progress while a mini-game round runs here does not bring the old totals back. Check: `resetround`.
-- Every button on Progress has a name that says what it does when read on its own. Check: `buttonnames`.
 
 - Forty rounds of Play again in one visit pile up no elements or listeners. Check: `replayleak`.
 
@@ -271,6 +267,12 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Break, out-of-tokens and reality-check dialogs (2026-12-24).** All three had a dark box in the middle of a white
+  dialog (`js/theme.js` took the unclassed body for a game board; the body is now `kit`). The reality check read
+  "₿0.00over 0 rounds". The break screen's one button sat above its own message; it is under it now (cross-lane, `ui.js`
+  and `app.css`). Weekly claim buttons are named after their challenge. Checks: `lightdialogs`, `buttonnames`.
+  A break closes the mini-games too, by the design rule below (`breakarcade`); a reality check mid-round holds it
+  (`realityround`); a reset in another tab does not come back (`resetround`).
 - **More probes, nothing to fix (2026-12-24).** German, Arabic, Japanese and Finnish dates at 320, a filter redraw with a
   full save (47 to 96 ms at a quarter speed), and a round with storage full. Checks: `locales`, `redraw`, `fullstore`.
   Whole-lobby smoke 2026-12-24 03:42 UTC on `57070b27f`: 500 routes, no errors.

@@ -1,3 +1,9 @@
+## Features lane: break and reality-check screens (2026-12-24)
+
+- The "on a break", "out of tokens" and reality-check boxes are light like the rest of the site, with no dark patch behind the words.
+- The reality check's session line has its missing space, and says "1 round" for one.
+- On the break screen, "Back to lobby" comes after the message.
+
 ## Art lane: gold bullion and silver coins (2026-12-23)
 
 - New rendered art: struck gold and silver coins, a stamped gold bar, coin stacks and a treasure hoard (our own designs).
