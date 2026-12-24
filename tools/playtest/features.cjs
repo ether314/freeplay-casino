@@ -3207,6 +3207,25 @@ const scenarios = {
     t.check('three idle seconds ask for few frames and there is no hidden particle layer', got.frames < 45 && got.dust === 0, JSON.stringify(got));
   },
 
+  async badimport(t) {
+    // A file that is not a progress export says why, in plain words, and the save is left exactly as it was.
+    const page = await t.page({ seed: { xp: 120, achievements: { 'first-round': 5 } }, width: 320 });
+    await open(page, t.base, '#/progress');
+    const saved = () => page.evaluate(() => { const s = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); return JSON.stringify([s.xp, s.achievements, s.arcade?.best]); });
+    const before = await saved();
+    for (const [name, text, says] of [
+      ['notes.json', 'hello, not a save', /could not be read/],
+      ['other.json', '{"format":"something","xp":999999}', /not a Freeplay progress export/],
+      ['huge.json', `{"pad":"${'x'.repeat(1100000)}"}`, /too large/],
+    ]) {
+      await page.evaluate(() => document.querySelectorAll('.toast').forEach((e) => e.remove()));
+      await page.locator('input[aria-label="Import a progress file"]').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(text) });
+      await page.waitForSelector('.toast', { timeout: 5000 });
+      const said = await page.locator('.toast').first().textContent();
+      t.check(`${name}: says why and that nothing changed`, says.test(said) && /Nothing changed\./.test(said) && !/JSON/.test(said) && (await saved()) === before, said);
+    }
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

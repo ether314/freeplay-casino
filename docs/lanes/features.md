@@ -77,7 +77,6 @@ From the 2026-12-23 audit of the lane (seven read-only reviewers; a second agent
 sections, each on its own branch, then reviewed and merged one at a time. Each item's check is a
 `features.cjs` scenario or a `progress-check.cjs` check.
 
-- [ ] **A refused import says why** (not a save file, unreadable, too large) and changes nothing. Check: one file each.
 - [ ] **Whole-lobby smoke (recurring, every few hours).** Check: no page errors; record the time and commit.
 - [ ] **Layout sweep for this lane's screens (recurring).** `tools/ui/audit.cjs` (layout, contrast, keyboard) on the lane's
       routes, `tools/playtest/text-overlap.cjs --width=320` and `--width=390`, `tools/ui/focus-contrast.cjs --ids`,
@@ -88,6 +87,12 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 ## Vision
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
+
+- A mini-game's result is read out by a screen reader (a live region holds the score). Check: `announced`.
+- With WCAG 1.4.12 text spacing, nothing on Progress, Arcade or a result card is clipped at 320. Check: `textspacing`.
+- In forced-colors mode, stars, progress bars and mini-game boards still tell their states apart. Check: `forced`.
+- Each of the nine mini-games can be started and finished with the keyboard alone. Check: `keysonly`.
+- A chest or bonus claimed, then the clock set back a day, is not offered again. Check: `clockback`.
 
 ## Decisions
 
@@ -260,6 +265,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **A refused import says why (2026-12-24).** Plain words for an unreadable file, another kind of file and one over 1 MB
+  (which is no longer read into memory), each ending "Nothing changed." Check: `badimport`.
 - **Whole-lobby smoke, 2026-12-24 01:18 UTC on 2aba1750f:** 500 entries, no page errors (about 20 minutes: run it in the background).
 - **Idle work (2026-12-24, cross-lane: `js/fx.js`, `js/main.js`).** An idle page spent about 40 ms of every second in the
   main thread: the gold-dust canvas the light theme hides was still painted each frame, and the Sound button's meter ran

@@ -1,3 +1,7 @@
+## Features lane: clearer import errors (2026-12-24)
+
+- Choosing the wrong file in Import now says what is wrong in plain words, and that nothing changed.
+
 ## Features lane: quieter on the battery (2026-12-24)
 
 - A screen left alone now does almost no work in the background.
