@@ -17940,3 +17940,4 @@ SMOKE session 1 (2026-12-24 08:50 UTC): whole lobby, strict, with the toggle pla
 TAKEN session 1 (2026-12-24): Marble Race's marbles as rendered glass cat's eyes (pick buttons and race).
 
 - RESULT galileo (2026-12-24): the six drawn covers are rendered (`flagship-covers.py` `PIECE_SCENES`); `card-hands.py` and `card-covers.py` are gone.
+5. TAKEN bold-lovelace: the text-character pieces in Tile Flip, Scratch Six, Treasure Dig and Star Pair as rendered pieces (a new moon and sun). Check: their playtests and screenshots at 390.
