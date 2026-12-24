@@ -2,6 +2,10 @@
 
 On a desktop or tablet, the row where you pick a die face, a door, a hand or a horse sat in a dark bar as wide as the whole page. It is now as wide as the board above it, in 20 or so games.
 
+## Art lane: rendered pieces on four tile games (2026-12-24)
+
+- Tile Flip, Scratch Six, Treasure Dig and Star Pair show a struck gold star, sun and blue-silver moon, the crown, emerald and coin, and an open treasure chest where they showed text characters.
+
 ## Art lane: six more rendered lobby covers (2026-12-24)
 
 - Star Pair, Pairing Up, Two From the Bag, Edge Walk, Random Walk and Rock Paper Scissors (and their Boosts) had flat drawings on their lobby cards. They now show solid pieces: lacquered tiles with gold stars, linked medallions, a velvet bag with its balls, a tile track with a gold marble, a zig-zag of balls, and a stone, a sheet of paper and scissors.

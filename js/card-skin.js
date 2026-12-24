@@ -72,6 +72,7 @@ const STAGES = [
   ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg, .bds-svg, .nh-svg, .tm-svg, .crx-tile, .lgc-tile, .spl-cell, .dml-end, .sch-seat, .hch-guest, .mbx-guest, .elv-floor, .wsc-pan, .trp-cell, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .rkn-rope, .gf-cells, .cp2-compass, .ob-stage, .dm-row, .lt-grid, .lad-ladder, .bb-pan, .cc-tile, .tg-tile, .zz-bar, .cr-gem, .tf-tile, .pu-svg', 'css/glossskin.css'],
   ['.pg-strip-chest, .pg-chest, .pg-road, .pg-weekly-list, .claim .btn-ghost, .modal.lock', 'css/chestskin.css'], // the daily chest, the rank coins, the weekly rosettes and the Add button's pouch (css/chestskin.css)
   ['.mg, .arcade-stars', 'css/starskin.css'], // the arcade's stars, struck in gold and pewter (css/starskin.css)
+  ['.tf-board, .scx-board, .tdg-board, .sp-board', 'css/tileartskin.css'], // rendered pieces on four tile games (css/tileartskin.css)
   ['.vp-held', 'css/vpheldskin.css'], // Video Poker's HELD nameplate (css/vpheldskin.css)
   ['.hnt-cup', 'css/hintskin.css'], // Hint Shop: a leather dice cup with a gold coin, lifted off the die at the reveal (css/hintskin.css, assets/hintshop/)
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)

@@ -17941,3 +17941,4 @@ TAKEN session 1 (2026-12-24): Marble Race's marbles as rendered glass cat's eyes
 
 - RESULT galileo (2026-12-24): the six drawn covers are rendered (`flagship-covers.py` `PIECE_SCENES`); `card-hands.py` and `card-covers.py` are gone.
 5. TAKEN bold-lovelace: the text-character pieces in Tile Flip, Scratch Six, Treasure Dig and Star Pair as rendered pieces (a new moon and sun). Check: their playtests and screenshots at 390.
+RESULT (item 5): shipped. css/tileartskin.css; tools/assets/stars.py also renders sym-star, sym-sun, sym-moon. Star Pair's tile carries data-face (cross-lane.md). Tests treasuredig, tileflip, scratchsix and audit.cjs on the five routes exit 0. The paytable rows still name pieces with characters.
