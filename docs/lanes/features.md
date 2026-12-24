@@ -260,6 +260,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **A result card names this game's own goal (2026-12-24).** Gem Catch, Dig, Echo, High Striker and Lockpick all ended on
+  "Next: Gem hunter… in Whack-a-Gem", the first locked arcade achievement in list order. The card now takes this game's
+  goal first (`PLAYS_AT`, now exported by `achievements.js`), then falls back as before. Check: `ownnext`.
 - **Shorter on a phone (2026-12-24).** Mini-game totals sit two to a row from 360 to 480 px (32 px picture, lines
   running under it). On the Today card each rule is said once and goes when its claim is done; the table challenge said
   its rule twice, and the bonus note ended "as before". Checks: `careergrid`, `todayshort`.
