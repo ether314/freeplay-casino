@@ -88,7 +88,16 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- Your numbers with 200 history entries and every "Show all" open redraws in under 150 ms. Check: extend `redraw`.
+- A round started in one tab while the other holds a claim: every claim button reflects the newest state within a
+  second in both. Check: extend `twotabclaim` to the chest, the daily bonus and the weekly rows.
+- A progress file with 200 history entries and every field at its largest imports and shows without overflow at 320 px.
+  Check: `bigfile`.
+- Screen readers hear a result once: the `status` text after a round is not repeated by the card's own label. Check:
+  extend `resultvoice` to count announcements per round in all nine.
+- With "Quiet achievement pop-ups" on, a table round's unlock is still findable: Your numbers' "Recent" lists it first.
+  Check: `quietrecent`.
+- A break that ends while the page is open reopens the mini-games without a reload. Check: `breakends`.
+
 
 
 
@@ -263,6 +272,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Your numbers stays quick fully expanded (2026-12-24).** All 200 moves and every achievement listed: a redraw stays
+  under 150 ms (about 40 to 50 ms when measured). Guard added to `redraw`.
 - **The features check can run in two halves (2026-12-24).** `FEATURE_PART=1/2` then `2/2`: 342 scenarios, each once,
   195 s and 244 s. Use it when one run nears the ten-minute command limit.
 - **A late skin moves nothing under the start card (2026-12-24).** All nine held: the stage, the Start button and the
