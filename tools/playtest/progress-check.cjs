@@ -619,14 +619,14 @@ async function main() {
   );
 
   // 26b. A new break never shortens the one running. The clock is faked, so both sides of midnight can be tried at any hour.
-  const RealDate = Date;
+  const SystemDate = Date;
   const clockAt = (h, m) => {
-    const d = new RealDate();
+    const d = new SystemDate();
     d.setHours(h, m, 0, 0);
     return d.getTime();
   };
   let clock = clockAt(10, 0);
-  globalThis.Date = class extends RealDate {
+  globalThis.Date = class extends SystemDate {
     constructor(...args) {
       super(...(args.length ? args : [clock]));
     }
@@ -679,7 +679,7 @@ async function main() {
       JSON.stringify({ over, saved, theirs }),
     );
   } finally {
-    globalThis.Date = RealDate;
+    globalThis.Date = SystemDate;
   }
 
   // 27. The daily coins top the balance up to DAILY_COINS once a day, and never take a larger balance down.
