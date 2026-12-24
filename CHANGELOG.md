@@ -3,6 +3,11 @@
 - **Fixed a pay bug.** Red Five Boost showed 4.4 to 1 for four red cards but paid 4 to 1, so it returned 96% instead of its stated 102%. It now pays 4.4 to 1. Rounds already played are not adjusted.
 - Hi-Lo, Roulette and Blackjack say what their ordinary wins pay.
 
+## Features lane: large text in mini-games (2026-12-24)
+
+- With very large text, a mini-game's board grows so that "Start" and "Play again" are always in view.
+- In high-contrast mode, the board no longer shows through the words on a mini-game's card.
+
 ## Games lane: pays you can read (2026-12-24)
 
 - Lucky Five and Lucky Five Boost now show their pay table: they paid without ever saying what.
@@ -12,6 +17,11 @@
 ## Features lane: older chip moves (2026-12-24)
 
 - Your chip history now goes back as far as it is kept: "Show 40 older moves" under the list, up to 200.
+
+## Art lane: a real carnival booth for Whack-a-Gem and High Striker (2026-12-24)
+
+- The stall behind Whack-a-Gem and High Striker (and the Whack lobby card) now has a sagging striped awning with a scalloped, gold-trimmed edge,
+  bulbs in brass sockets, a velvet curtain, two turned wooden posts and a plank counter with a brass rail, in place of flat color blocks.
 
 ## Features lane: mini-game pictures ready (2026-12-24)
 

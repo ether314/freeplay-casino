@@ -88,6 +88,13 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- Forty rounds of Play again in one visit pile up no elements or listeners. Check: `replayleak`.
+- In German, Arabic and Japanese locales, dates and times on Progress fit and nothing reads "Invalid". Check: `locales`.
+- With a full save, a filter press on Progress redraws in under 100 ms on a 4x slower processor. Check: `redraw`.
+- A mini-game round finished while storage is full keeps its best for the visit and says it is not saved. Check: `fullstore`.
+
+
+
 
 
 ## Decisions
@@ -261,6 +268,19 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Large text and high contrast on the cards (2026-12-24).** At 200% text the Start button sat below an inner scroll;
+  the board now grows to hold a card that does not fit (`frame.js` `fitCard`, nothing changes when it fits). In forced
+  colors the card's gradient dimming vanished and the board showed through the words; it is solid there now. Checks:
+  `bigtext`, `forced`.
+- **More probes, nothing to fix (2026-12-24).** Reduce-motion stillness, Tab order, turning the phone mid-round, Sound
+  off, and the save after 600 rounds. Checks: `stillness`, `taborder`, `rotate`, `muted`, `savesize`.
+- **OPEN, intermittent: `toaststack` at 1280 (2026-12-24 02:4x).** In two full runs in a row no two pop-ups were up
+  together after the Dice round (`[]`, the second time within 20 s); it passes alone (6 of 6) and passed the next two
+  full runs. No app code had changed. The check now prints rounds, XP, unlocks and pop-ups when it fails: read those
+  before changing anything.
+- **Probes with nothing to fix (2026-12-24).** Pop-ups over the result card (one at a time, clear of the buttons), wider
+  spacing with everything shown, Gem Pairs card names, the reset dialog's focus, and a round ending while hidden. Checks:
+  `mgtoast`, `textspacingopen`, `cardnames`, `resetfocus`, `hiddenfinish`.
 - **"Last week" after the clocks change (2026-12-24).** It subtracted 7 × 24 hours, so for an hour after midnight on the
   Monday following spring forward the summary read "Your last week here". Now calendar days. Check: `lastweekclock`
   (the other week and day helpers were already calendar based).
