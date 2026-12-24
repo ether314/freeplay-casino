@@ -88,6 +88,11 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- "Unlocked only" with nothing unlocked, and any history filter with nothing to show, says so in words. Check: `emptyfilter`.
+- A locked achievement in the full list links to the game that earns it. Check: `achplay`.
+- Far down Your numbers on a phone, one press returns to the section buttons. Check: `totop`.
+- Chip history says which day a move was made once it is not today's. Check: `historydays`.
+
 
 
 
@@ -267,6 +272,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Back to Arcade (2026-12-24).** A mini-game opened from Arcade says "Arcade" on its top link and result card and goes
+  there; from anywhere else it is still "Lobby". Done in `frame.js`, which renames the games' "Lobby" button. Check:
+  `backtoarcade`.
 - **Arcade is half as long on a phone (2026-12-24).** The table (plays, last five, this week) waits under "Show the full
   table" below 560 px and stays as left for the visit; 4,342 px of page became 2,369. Rejected: dropping the table on
   phones, which would lose the last-five scores and the filter. `tools/ui/arcfilter.cjs` opens it first. Check:
