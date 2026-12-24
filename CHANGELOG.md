@@ -1,6 +1,57 @@
+## Features lane: no blank boards on a slow connection (2026-12-24)
+
+- A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
+
+## Art lane: the Chest button reads clearly again (2026-12-24)
+
+- The little chest picture no longer covers the word "Open" on the lobby's Chest button.
+
+## Features lane: your place in the Arcade (2026-12-24)
+
+- Coming back to Arcade from a game, you land on that game's card.
+
+## Art lane: rendered lobby cards for Coin Flip, Video Poker and Respin Wheel (2026-12-24)
+
+- Their cards in the lobby (and the Boost ones) are now renders: a tossed gold coin, a held royal flush and the twelve-sector wheel.
+
 ## Features lane: from your history back to the game (2026-12-24)
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
+
+## Art lane: the Gem Rush big-win gems stay clear of the words (2026-12-24)
+
+- On a Gem Rush big win the three gems above the card had slid down over the win's title. They sit above it again.
+- With reduced motion on, the ornament on any slot's big-win card now appears without popping in.
+
+## Art lane: rendered tiles for Tile Match (2026-12-24)
+
+- Tile Match's tiles are now ivory with a domed circle or a square block in red, blue, green or gold.
+
+## Art lane: a crown for Video Poker's big wins (2026-12-24)
+
+- Four of a kind, a straight flush and a royal flush at Video Poker now crown the win banner with a jeweled crown.
+
+## Art lane: rosettes for the weekly challenges (2026-12-24)
+
+- Each weekly challenge wears a prize rosette in its own color: purple for wagering, blue for mini-games, green for table rounds, red for wins.
+
+## Art lane: the croupier's chips on the roulette table (2026-12-24)
+
+- On a wide screen, stacks of clay chips and a walnut rake sit at the end of the roulette stage.
+
+## Art lane: a jeweled crown rendered for the app icon (2026-12-24)
+
+- The browser tab, home-screen and install icons are a 3D render of the crown, with a velvet cap, cut stones and beaded gold, in place of the flat
+  drawing.
+
+## Art lane: a coin pouch on the Add button (2026-12-24)
+
+- The Add button, on the lobby's daily card and in the out-of-tokens dialog, shows a velvet coin pouch spilling gold.
+
+## Art lane: cards face down and a brass HELD plate (2026-12-24)
+
+- Card tables show the red card backs in the places a card has yet to be dealt to, in place of empty outlines.
+- Video Poker marks a held card with a brass nameplate in place of the yellow tag.
 
 ## Features lane: quiet unlocks and weekly links (2026-12-24)
 
@@ -37,6 +88,11 @@
 
 - On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
 
+## Art lane: Sunny the coin is modeled in 3D (2026-12-24)
+
+- The mascot in the lobby banner, the daily-tokens card and the header is now a rendered gold coin with a reeded edge, glossy eyes and white gloves,
+  the same character as before.
+
 ## Art lane: a brass bingo cage (2026-12-24)
 
 - On a wide screen, a rendered brass ball cage on a walnut base stands beside the Bingo card.
@@ -69,6 +125,7 @@
 ## Art lane: a dealing shoe and discard tray on the card tables (2026-12-24)
 
 - On a wide screen, High-Low, Three Card Poker, Let It Ride and Dragon Tiger have a rendered card shoe and discard tray on the cloth.
+- The other card games that deal along a wide felt row (Red Dog, Five Card, Ace Hunt and more) have the same shoe and tray.
 
 ## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
 

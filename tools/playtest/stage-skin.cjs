@@ -187,6 +187,15 @@ server.listen(0, async () => {
       await page.close();
     }
   }
+  // the wide card rows carry the same pair; Video Poker's narrow row does not
+  for (const [route, want] of [['reddog', true], ['acehunt', true], ['videopoker', false]]) {
+    const page = await open(route);
+    await page.waitForFunction(() => document.querySelector('link[href="css/shoeskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/shoeskin.css did not load`));
+    const has = await page.evaluate(() => getComputedStyle(document.querySelector('.game .hl-row'), '::after').backgroundImage.includes('table/card-shoe.webp'));
+    if (has !== want) fail(`${route}: the card row's shoe is ${has ? 'shown' : 'missing'}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
   ok('card tables: the dealing shoe and discard tray');
 
   // Andar Bahar lies on the same cloth and rendered rail as the other card tables (css/feltskin.css)
@@ -255,6 +264,53 @@ server.listen(0, async () => {
     await page.close();
   }
   ok('craps: the stick and the dice bowl');
+
+  // The croupier's chips sit at the end of a wide roulette stage, and not on a phone (css/chipstackskin.css)
+  for (const [w, h, want] of [[1280, 800, true], [390, 844, false]]) {
+    const page = await open('roulette', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/chipstackskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('roulette: css/chipstackskin.css did not load'));
+    const has = await page.evaluate(() => getComputedStyle(document.querySelector('.rl-top'), '::after').backgroundImage.includes('table/chip-stacks.webp'));
+    if (has !== want) fail(`roulette at ${w}: the chip stacks are ${has ? 'shown' : 'missing'}`);
+    if (want) {
+      await page.waitForTimeout(300);
+      if (page.hits['/assets/table/chip-stacks.webp'] !== 200) fail(`roulette: assets/table/chip-stacks.webp came back ${page.hits['/assets/table/chip-stacks.webp']}`);
+    }
+    if (page.errs.length) fail(`roulette: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('roulette: the chip stacks');
+
+  // Tile Match's dealt tiles wear the render picked by their face (css/tilematchskin.css)
+  {
+    const page = await open('tilematch', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/tilematchskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('tilematch: css/tilematchskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForFunction(() => document.querySelectorAll('.tmt-die[data-face]').length === 4, null, { timeout: 8000 }).catch(() => fail('tilematch: four tiles were not dealt'));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.tmt-die[data-face]')].filter((e) => !getComputedStyle(e).backgroundImage.includes('pieces/tmt-tiles.webp')).length);
+    if (bad) fail(`tilematch: ${bad} dealt tiles without the render`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/tmt-tiles.webp'] !== 200) fail(`tilematch: assets/pieces/tmt-tiles.webp came back ${page.hits['/assets/pieces/tmt-tiles.webp']}`);
+    if (page.errs.length) fail(`tilematch: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('tilematch: the rendered tiles');
+
+  // The lobby's Chest button keeps its words clear of the little chest picture (css/chestskin.css)
+  for (const [w, h] of [[1280, 800], [320, 640]]) {
+    const page = await open('', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/chestskin.css"]')?.sheet, null, { timeout: 8000 }).catch(() => fail('lobby: css/chestskin.css did not load'));
+    const gap = await page.evaluate(() => {
+      const b = document.querySelector('.pg-strip-chest'); if (!b) return null;
+      const s = getComputedStyle(b, '::before'); const end = parseFloat(s.left) + parseFloat(s.width);
+      const range = document.createRange(); range.selectNodeContents(b);
+      return Math.min(...[...range.getClientRects()].filter((r) => r.width > 4).map((r) => r.left)) - b.getBoundingClientRect().left - end;
+    });
+    if (gap === null || gap < 0) fail(`lobby at ${w}: the chest picture covers the button's words (${gap})`);
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('lobby: the chest button reads clear of its picture');
 
   // The progress page's achievement medals are renders (css/medalskin.css)
   {

@@ -1,0 +1,9 @@
+/* Video Poker's HELD mark and big-win crown (art lane, 2026-12-24): a struck brass nameplate (tools/assets/held-plaque.py) in place of the flat yellow tag. The word stays in
+   the page for tests; js/card-skin.js loads this once the game is on screen. */
+html body .videopoker .vp-card .vp-held { width: min(54px, var(--vp-w)); aspect-ratio: 174 / 66; padding: 0; border-radius: 0; font-size: 0; background: url(../assets/table/vp-held.webp) center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55)); }
+
+/* A big win at Video Poker (four of a kind or better) crowns the banner: the app icon's jeweled crown (tools/assets/crown-banner.py), above the title and
+   its ribbon (::before is the ribbon, css/app.css; ::after is free here). */
+html body:has(.game.videopoker) .bw:not(.gem-tier) .bw-inner::after { content: ''; position: absolute; left: 50%; bottom: 100%; width: clamp(120px, 34vw, 180px); aspect-ratio: 360 / 305; translate: -50% 4px; z-index: 1; pointer-events: none; background: url(../assets/videopoker/crown.webp) center / contain no-repeat; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45)); animation: bwpop 0.8s cubic-bezier(0.2, 1.6, 0.4, 1) 0.15s backwards; }
+@media (max-height: 480px) { html body:has(.game.videopoker) .bw:not(.gem-tier) .bw-inner::after { width: 84px; } }
+@media (prefers-reduced-motion: reduce) { html body:has(.game.videopoker) .bw:not(.gem-tier) .bw-inner::after { animation: none; } }

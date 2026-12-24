@@ -11,3 +11,13 @@
 }
 /* Three Card Poker's cloth is narrower than the others below 1280 px: its dealer's panel would run under the shoe */
 @media (min-width: 1240px) and (max-width: 1279px) { html body .game .felt.tcp-felt::after { content: none; } }
+
+/* The same pair on the wide card rows (.hl-row, the card games drawn without a .felt). Heads or Red's and Video Poker's rows are too narrow for them. */
+@media (min-width: 1240px) and (min-height: 600px) {
+  html body .game:not(.headsred, .headsredboost, .videopoker, .videopokerboost) .hl-row:not(.felt .hl-row) { position: relative; }
+  html body .game:not(.headsred, .headsredboost, .videopoker, .videopokerboost) .hl-row:not(.felt .hl-row)::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: url('../assets/table/card-shoe.webp') right 6px center / auto min(120px, 100%) no-repeat,
+      url('../assets/table/discard-tray.webp') left 14px center / auto min(88px, 74%) no-repeat;
+  }
+}

@@ -564,10 +564,14 @@ to Grand master.
 - **Every day:** a chest (10 to 50 XP), a 25 XP bonus and a 30 XP challenge (play ten table rounds). Nothing builds up over
   consecutive days, so there is no streak to lose.
 - **Every week:** three challenges, chosen by the week, each claimed once.
-- **Achievements:** 35, earned once and kept. The Arcade page holds each mini-game's best, stars and recent scores.
+- **Achievements:** 35, earned once and kept. A locked one that a mini-game earns links to that game.
+- **Arcade:** each mini-game's best, stars and recent scores. On a phone the full table waits under a button. A mini-game
+  opened from Arcade leads back to it.
 - **Your numbers:** lifetime stakes and pays, your games (sortable), mini-game bests, the last 200 chip moves, and settings.
   Export saves XP, achievements, bests, history and challenges to a file; a file never changes your balance, limits or
-  breaks. Reset progress clears XP and bests but keeps achievements, balance, limits and breaks.
+  breaks. Reset progress clears XP and bests but keeps achievements, balance, limits and breaks, and offers to export first.
+
+A break closes the whole floor, the free mini-games included; Your numbers stays open.
 
 Everything is kept in this browser only. If it refuses to save (blocked site data, full storage), the lobby says so.
 
@@ -601,8 +605,8 @@ The 3D assets in `assets/3d/` and the sprites in `assets/symbols-3d/` are built 
 - **The coin** (`tools/assets/coin.py`) is built with `pip install bpy`, then `python tools/assets/coin.py`. Its raised ₿ is set in
   Inter ExtraBold (SIL Open Font License 1.1, licence in `assets/fonts/INTER-OFL.txt`): install the `fonts-inter` package or set
   `COIN_FONT` to the font file. The reel sprite is then re-rendered with `python tools/assets/sprite.py assets/3d/coin-gold.glb assets/symbols-3d/coin.png`.
-- **Plain-Python generators** (no Blender needed): `girls.py` the character busts and the scatter star, `coinfaces.py` the Coin Flip faces and `icons.py` the app
-  icon. Every generator and the files it writes are listed in `docs/lanes/art.md`.
+- **Plain-Python generators** (no Blender needed): `girls.py` the character busts and the scatter star, and `coinfaces.py` the Coin Flip faces. Every generator
+  and the files it writes are listed in `docs/lanes/art.md`. The app icon is a Blender render (`tools/assets/crown-icon.py`).
 - **Guards for the art:** `node tools/assets/check-all.cjs --quick` (about 3 minutes; the full run is about 20) checks that every referenced asset exists and loads, that no CSS 3D flip has been flattened by a filter, that the lobby
   hero is never cut off by its card, that the 3D and flat reels land on the symbols the game's own math says, that no raster image is drawn soft on a 2x screen, and that all text has at least 4.5:1 contrast against what is behind it. Each guard is a script in `tools/assets/` and is
   run with Playwright and Chromium. Two more tools report rather than fix: `node tools/assets/weight.cjs` (each route's cold gzipped first-load weight, with `--budget` limits) and

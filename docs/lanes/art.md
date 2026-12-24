@@ -17786,3 +17786,57 @@ TAKEN session 1 (2026-12-24): the stickman's stick and dice bowl on the craps fe
 DONE session 1: craps stick and dice bowl (tools/assets/craps-props.py, css/crapspropskin.css, from 1240 px; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): the card shoe and discard tray inside the wide card rows (.hl-row games, wide screens).
+
+QUEUE CLOSED 2026-12-24 (bold-lovelace): items 1 and 2 of "Asset queue (bold-lovelace session)" were already rendered when surveyed; item 3 (the survey) found and shipped Let It Ride's community cards, Gear Train's gears, Hint Shop's cup, Lattice Walk, Tide Pools, the daily chest and the rank coins.
+
+## Asset queue (bold-lovelace, round 2, 2026-12-24)
+
+1. Video Poker: the rendered card backs where the table shows empty outlines, and a struck brass HELD plaque for .vp-held. Check: videopoker.cjs, card-skin.cjs, 390 px screenshots.
+2. Other card tables whose .hl-card.ghost slots are always dealt: the same backs (survey each first). Check: card-skin.cjs, screenshots.
+3. The Add button's refill: a rendered coin pouch. Check: a 390 px screenshot with the balance under 100.00.
+4. Weekly challenge cards: a rendered rosette for each kind. Check: progress-check.cjs, a screenshot.
+5. Video Poker's big wins (royal flush, straight flush, four of a kind): a rendered crown on the win banner. Check: a forced hand's screenshot.
+
+TAKEN bold-lovelace (2026-12-24): items 1 and 2 (Video Poker's and the card rows' backs, the HELD plaque).
+
+RESULT 2026-12-24 (bold-lovelace): queue items 1 and 2 shipped: card backs in every `.hl-card.ghost` place and Video Poker's HELD nameplate (tools/assets/held-plaque.py, css/vpheldskin.css). Open (seen, not fixed): in the .hl-row card games at 390 px the cards overlap the felt's rail top and bottom; it needs more padding in css/feltskin.css without pushing Deal below a sideways phone's screen (landscape-check.cjs).
+
+DONE session 1: shoe and tray in the wide card rows (css/shoeskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): croupier chip stacks and rake on the roulette stage (wide screens).
+RESULT 2026-12-24 (galileo): Sunny is rendered (tools/assets/mascot.py; --mark for the header; --finish encodes near-lossless, 42 dB or better). A phone loads 47 KB (330 px copy), a desktop 2x screen 105 KB. The favicon and app icons are still the flat drawing.
+TAKEN galileo (2026-12-24): the app icons (the crown: favicon, home-screen and install icons) as a Blender render.
+
+RESULT 2026-12-24 (bold-lovelace): queue item 3 shipped: a velvet coin pouch (tools/assets/coin-pouch.py) on the Add button, lobby card and out-of-tokens dialog.
+TAKEN bold-lovelace (2026-12-24): item 4, the weekly challenge rosettes.
+
+RESULT 2026-12-24 (bold-lovelace): queue item 4 shipped: four prize rosettes (tools/assets/rosette.py) on the weekly challenge rows, by `data-id` in css/chestskin.css (no change to js/features/).
+TAKEN bold-lovelace (2026-12-24): item 5, the crown on Video Poker's big wins.
+
+RESULT 2026-12-24 (galileo): the app icons are tools/assets/crown-icon.py (render, then --finish). Full color PNG: 256 colors banded the background. favicon.png is 9 KB; icon-512 is 257 KB and only fetched on install.
+
+DONE session 1: roulette chip stacks and rake (tools/assets/chip-stacks.py, css/chipstackskin.css, from 1240 px; check: stage-skin --only felt).
+
+RESULT 2026-12-24 (bold-lovelace): queue item 5 shipped: the app icon's crown (tools/assets/crown-banner.py on crown-icon.py's render) above Video Poker's big-win banner (css/vpheldskin.css). Round 2's queue is done.
+
+## Asset queue (bold-lovelace, round 3, 2026-12-24)
+
+Found by scanning all 502 routes for large inline drawings and symbol characters, then viewing the boards after one round.
+
+1. Card rows at phone widths: the cards overlap the felt's rail top and bottom. Check: a script that measures card boxes against the felt's inner box at 390 and 320 px; landscape-check.cjs no worse.
+2. Double Pick and Triple Pick (and their Boosts): rendered die faces on the face picker in place of the outline characters. Check: 390 px screenshots, the games' tests.
+3. Tree Height, Heap Swaps and Pairing Up: the plain discs as struck gold and silver coins. Check: screenshots after one round.
+4. "Your numbers": a rendered picture for the daily bonus, table challenge and arcade pick rows, beside the chest. Check: progress-check.cjs, a screenshot.
+5. Video Poker: survey the paytable after a win; if the winning hand isn't lit like a machine's glass panel, make it so. Check: videopoker.cjs, a screenshot.
+
+TAKEN bold-lovelace (2026-12-24): items 1 to 3.
+
+TAKEN session 1 (2026-12-24): Tile Match's eight tiles (glossy 3D shapes on ivory).
+DONE session 1: Tile Match's tiles (tools/assets/tmt-tiles.py, css/tilematchskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): rendered lobby covers for Coin Flip, Respin Wheel and Video Poker (game-covers.py).
+RESULT 2026-12-24 (galileo): the two Gem Rush checks FOUND open are green (gem-rush-machine 356, gem-rush-tile-crest 2). 16 of the 18 were superseded designs (light Paytable, slot win worlds, a fixed-height win strip, three links per game); their assertions now say what the pages do today. Two were real: an older css/scene.css transform on `.bw.gem-tier .bw-inner::after` added to css/slotwin.css's ornament and laid it over the title, and its reduced-motion rule lost on specificity. Both fixed in tools/assets/slot-themes.py; the check fails on the old sheet.
+TAKEN galileo (2026-12-24): rendered lobby covers for the three flagship slots, Gem Rush, Gem Rush 3D and Vault Rush, with their Boosts (tools/assets/flagship-covers.py).
+
+DONE session 1: covers for Coin Flip, Video Poker and Respin Wheel (game-covers.py s_coinflip/s_videopoker/s_respinwheel; art-checks --quick passes). The only lobby card left without a render is Pretty Girls (drawn keepers, left alone).
+FIXED session 1 (2026-12-24): bold-lovelace, the lobby Chest button's picture covered "Open" (.pg-strip .pg-chip outranked the sheet); css/chestskin.css now pads .pg-chip.pg-strip-chest. Check: stage-skin --only felt.

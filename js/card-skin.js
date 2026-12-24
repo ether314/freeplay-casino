@@ -30,7 +30,7 @@ const WHOLE = ['.lr-card', '.lr-community', '.pr-card[style*="width:76px"]', '.a
 // Let It Ride writes "·" or "?" into a card that is face down: that card takes the back
 const DOWN = '.lr-card, .lr-community';
 // (`.pr-back` only inside a pick game's slot: Pack Rip has its own `.pr-back`)
-const BACKS = ['.tcp-card.back', '.card > .card-inner > .back', '.pr-slot > .pr-back', '.af-back', '.cr-back'];
+const BACKS = ['.game .hl-card.ghost', '.tcp-card.back', '.card > .card-inner > .back', '.pr-slot > .pr-back', '.af-back', '.cr-back'];
 
 // the stages the games draw on, each with the sheet that dresses it: the table felt and the card rows (css/feltskin.css), Roulette's walnut stage (css/roulettestage.css), Keno's lottery balls (css/kenoballs.css), Lucky Wheel's stage (css/wheelstage.css), and the small slots'
 // reel boxes (css/slotskin.css), and every slot page's win screen (css/slotwin.css). A sheet loads once, when the first of its stages appears.
@@ -52,10 +52,12 @@ const STAGES = [
   ['.kn-board', 'css/kenoballs.css'],
   ['.pg-medal', 'css/medalskin.css'], // the progress page's achievement medals (css/medalskin.css, assets/pieces/pg-medals.webp)
   ['.craps-felt', 'css/crapspropskin.css'], // the stickman's stick and dice bowl on a wide craps felt (css/crapspropskin.css)
+  ['.rl-top', 'css/chipstackskin.css'], // the croupier's chip stacks on a wide roulette stage (css/chipstackskin.css)
+  ['.tmt-board', 'css/tilematchskin.css'], // Tile Match's rendered tiles (css/tilematchskin.css)
   ['.kn-screen', 'css/kenoblowerskin.css'], // the ball blower beside the Keno board on a wide screen (css/kenoblowerskin.css)
   ['.bg-card', 'css/bingocageskin.css'], // the brass bingo cage beside the card on a wide screen (css/bingocageskin.css)
   ['.vp-pays', 'css/vpskin.css'], // video poker's pay table sits in a machine bezel (css/vpskin.css, assets/table/vp-bezel.webp)
-  ['.hl-felt, .tcp-felt, .lr-felt, .dt-felt', 'css/shoeskin.css'], // the dealing shoe and discard tray on wide card tables (css/shoeskin.css)
+  ['.hl-felt, .tcp-felt, .lr-felt, .dt-felt, .hl-row', 'css/shoeskin.css'], // the dealing shoe and discard tray on wide card tables (css/shoeskin.css)
   ['.lt-grid', 'css/lotteryskin.css'], // Lucky Numbers' number grid is lottery balls (css/lotteryskin.css)
   ['.wheel-game', 'css/wheelstage.css'],
   ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],
@@ -64,7 +66,8 @@ const STAGES = [
   ['.pk-card, .pc-coin', 'css/pickskin.css'], // Pick a Card and Pick a Coin: card backs, ivory faces and rendered coins (css/pickskin.css)
   ['.rps-hands', 'css/rpsskin.css'], // Rock Paper Scissors: a rendered stone, sheet of paper and scissors (css/rpsskin.css)
   ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg, .bds-svg, .nh-svg, .tm-svg, .crx-tile, .lgc-tile, .spl-cell, .dml-end, .sch-seat, .hch-guest, .mbx-guest, .elv-floor, .wsc-pan, .trp-cell, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .rkn-rope, .gf-cells, .cp2-compass, .ob-stage, .dm-row, .lt-grid, .lad-ladder, .bb-pan, .cc-tile, .tg-tile, .zz-bar, .cr-gem, .tf-tile', 'css/glossskin.css'],
-  ['.pg-strip-chest, .pg-chest, .pg-road', 'css/chestskin.css'], // the daily chest and the rank coins (css/chestskin.css)
+  ['.pg-strip-chest, .pg-chest, .pg-road, .pg-weekly-list, .claim .btn-ghost, .modal.lock', 'css/chestskin.css'], // the daily chest, the rank coins, the weekly rosettes and the Add button's pouch (css/chestskin.css)
+  ['.vp-held', 'css/vpheldskin.css'], // Video Poker's HELD nameplate (css/vpheldskin.css)
   ['.hnt-cup', 'css/hintskin.css'], // Hint Shop: a leather dice cup with a gold coin, lifted off the die at the reveal (css/hintskin.css, assets/hintshop/)
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
   ['.sg-cell', 'css/switchskin.css'], // Switch Grid: rendered lamp buttons, lit and dark (css/switchskin.css)

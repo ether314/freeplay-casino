@@ -2,7 +2,7 @@
    js/card-skin.js loads this once one of them is on screen. */
 
 /* The lobby strip: a small shut chest on the button, and in place of the drawn boxes a chest that shakes, then stands open on its gold. */
-html body .pg-strip-chest { position: relative; }
+html body .pg-chip.pg-strip-chest { position: relative; padding-left: 46px; } /* room for the chest beside the words: without it the picture sat on "Open". Two classes, to beat .pg-strip .pg-chip */
 html body .pg-strip-chest::before { content: ''; position: absolute; left: 6px; top: 50%; width: 36px; height: 30px; margin-top: -15px; background: url(../assets/chest/chest-closed.webp) center / contain no-repeat; pointer-events: none; }
 html body .pg-strip-chest::after { content: ''; position: absolute; width: 0; height: 0; background-image: url(../assets/chest/chest-open.webp); } /* fetched before the press */
 html body .pg-chest-fx.pg-chest-fx { width: 132px; height: 110px; margin: -68px 0 0 -66px; }
@@ -34,4 +34,24 @@ html body .pg-road li[data-rank='40']::before { background-image: url(../assets/
 @media (prefers-reduced-motion: reduce) {
   html body .pg-chest-fx.pg-chest-fx .base { animation: none; opacity: 0; }
   html body .pg-chest-fx.pg-chest-fx .lid { animation: none; opacity: 1; }
+}
+
+/* The Add button, on the daily card and the out-of-tokens dialog: the coin pouch (tools/assets/coin-pouch.py). */
+html body .claim .btn-ghost, html body .lock .modal-actions .btn-primary:first-child:not(:only-child) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+html body .claim .btn-ghost::before, html body .lock .modal-actions .btn-primary:first-child:not(:only-child)::before { content: ''; flex: none; width: 49px; height: 42px; margin-block: -6px; background: url(../assets/chest/pouch.webp) center / contain no-repeat; }
+
+/* Weekly challenges: a prize rosette for each kind of challenge (tools/assets/rosette.py), in the row's top corner beside its title and count. */
+html body .pg-weekly-row { position: relative; }
+html body .pg-weekly-row::after { content: ''; position: absolute; top: 8px; right: 8px; width: 42px; height: 56px; background: center / contain no-repeat; pointer-events: none; }
+html body .pg-weekly-row > strong, html body .pg-weekly-row > strong + span { padding-right: 46px; }
+html body .pg-weekly-row[data-id^="rounds"]::after { background-image: url(../assets/chest/rosette-rounds.webp); }
+html body .pg-weekly-row[data-id^="payouts"]::after { background-image: url(../assets/chest/rosette-payouts.webp); }
+html body .pg-weekly-row[data-id^="wager"]::after { background-image: url(../assets/chest/rosette-wagered.webp); }
+html body .pg-weekly-row[data-id^="arcade"]::after { background-image: url(../assets/chest/rosette-games.webp); }
+/* Three narrow cards side by side (css/minigames.css): the rosette is pinned over each card's top corner, so the title and count keep the full width. */
+@media (min-width: 761px) {
+  html body .pg-weekly-list { padding-top: 18px; }
+  html body .pg-weekly-row { padding-top: 30px; }
+  html body .pg-weekly-row::after { top: -26px; right: 10px; }
+  html body .pg-weekly-row > strong, html body .pg-weekly-row > strong + span { padding-right: 0; }
 }

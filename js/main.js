@@ -1255,7 +1255,7 @@ app.append(
   h(
     'header',
     { class: 'topbar' },
-    h('a', { class: 'brand', href: '#/' }, h('img', { class: 'brand-mark', src: 'assets/ui/mark.svg', alt: '', width: '40', height: '40', draggable: 'false' }), h('span', { class: 'brand-name' }, ...[...'Freeplay'].map((c, i) => h('span', { class: 'bl bl' + i, text: c })))), // light theme, 2026-12-13 (cross-lane change for the art lane): the coin mark and one colour per letter; the name still reads "Freeplay"
+    h('a', { class: 'brand', href: '#/' }, h('img', { class: 'brand-mark', src: 'assets/ui/mark.webp', alt: '', width: '40', height: '40', draggable: 'false' }), h('span', { class: 'brand-name' }, ...[...'Freeplay'].map((c, i) => h('span', { class: 'bl bl' + i, text: c })))), // light theme, 2026-12-13 (cross-lane change for the art lane): the coin mark and one colour per letter; the name still reads "Freeplay"
     h('div', { class: 'pills' }, h('div', { class: 'pill coin' }, h('img', { class: 'coin-ico', src: 'assets/bullion/coin-gold.webp', alt: '', draggable: 'false' }), h('span', { class: 'sr-only', text: 'Balance ' }), balEl), h('div', { class: 'pill', id: 'net' }, netEl)), // UI-V68-1 (cross-lane change for the features lane: the balance pill has a spoken name; one line)
     soundControl(),
     h('button', { class: 'icon-btn numbers-btn', text: 'Your numbers', onclick: openNumbers }),
@@ -1291,8 +1291,9 @@ function route(moveFocus = false) {
   // on the first load focus stays where it is, so the first Tab reaches the skip link (section UI-V4-3); a route change moves it
   if (moveFocus) {
     // back from a game: focus its tile in the lobby, so the next Tab goes on through the games (UI-V13-4)
-    const back = !game && previousGame && view.querySelector(`a.tile[href="#/${previousGame}"]`);
-    if (back) { back.focus({ preventScroll: true }); return; }
+    const back = !game && previousGame && view.querySelector(`a.tile[href="#/${previousGame}"], a.arcade-card[href="#/${previousGame}"]`);
+    // an Arcade card can be far down a short screen: it is brought into sight, where the focus ring can be seen
+    if (back) { back.focus({ preventScroll: true }); if (back.classList.contains('arcade-card')) back.scrollIntoView({ block: 'nearest' }); return; }
     const target = view.querySelector('h1') || view;
     if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
     target.focus({ preventScroll: true });
