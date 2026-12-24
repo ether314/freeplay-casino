@@ -17901,3 +17901,10 @@ RESULT 2026-12-24 (bold-lovelace, round 4): item 2 shipped: css/lampskin.css (lo
 DONE session 1: Pick a Suit's tiles (tools/assets/suit-tiles.py, css/suittileskin.css; check: stage-skin --only felt). suit-tiles.py's pip() builds any suit as a solid for later pieces.
 
 TAKEN session 1 (2026-12-24): the Pick a Rank and Pick a Color buttons (porcelain tiles, lacquer plaques). Next after that: Bracket's flat cards, then a fresh flat scan.
+
+RESULT 2026-12-24 (bold-lovelace, round 4): item 1 shipped: the three boards' edges are silver and gold wire (a highlight line from js/gloss-skin.js, colors in css/glossskin.css). Round 4's queue is done.
+
+DONE session 1: Pick a Rank's tiles and Pick a Color's plaques (tools/assets/rank-tiles.py, css/ranktileskin.css). suit-tiles.py's stage() and slab() make any further tile or plaque.
+
+TAKEN session 1 (2026-12-24): Bracket's eight seed plaques.
+DONE session 1: Bracket's seed plaques (rank-tiles.py's card shape, css/seedcardskin.css).

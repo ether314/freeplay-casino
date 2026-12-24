@@ -1,0 +1,9 @@
+/* Pick a Rank's and Pick a Color's buttons (art lane, 2026-12-24; assets/pieces/rank-tiles.webp and color-plaques.webp,
+   tools/assets/rank-tiles.py): the rank printed on a porcelain tile that turns gilt once chosen; the color's name on a black or red lacquer
+   plaque that lifts in a gold glow once chosen, keeping its color. Loaded on demand by js/card-skin.js. */
+html body .game:is(.pickrank, .pickrankboost) .pr-rank { border: 0; border-radius: 9px; background: url('../assets/pieces/rank-tiles.webp') 0 0 / 200% 100% no-repeat; color: #24164a; text-shadow: 0 1px 0 #fff; box-shadow: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45)); }
+html body .game:is(.pickrank, .pickrankboost) .pr-rank[aria-pressed='true'] { background-position: 100% 0; color: #3a2000; text-shadow: 0 1px 0 #fff3c4; transform: translateY(-3px); box-shadow: none; filter: drop-shadow(0 0 4px rgba(247, 201, 72, 0.9)) drop-shadow(0 5px 4px rgba(0, 0, 0, 0.45)); }
+html body .game:is(.pickcolor, .pickcolorboost) .pr-rank { min-width: 132px; min-height: 54px; border: 0; border-radius: 12px; background: url('../assets/pieces/color-plaques.webp') 0 0 / 200% 100% no-repeat; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); box-shadow: none; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45)); }
+html body .game:is(.pickcolor, .pickcolorboost) .pr-rank:nth-child(2) { background-position: 100% 0; }
+html body .game:is(.pickcolor, .pickcolorboost) .pr-rank[aria-pressed='true'] { transform: translateY(-3px); box-shadow: none; filter: drop-shadow(0 0 3px #ffd75e) drop-shadow(0 0 6px #ffd75e) drop-shadow(0 5px 4px rgba(0, 0, 0, 0.45)); }
+@media (max-height: 420px) { html body .game:is(.pickcolor, .pickcolorboost) .pr-rank { min-height: 44px; } } /* a phone held sideways: Deal stays on screen */

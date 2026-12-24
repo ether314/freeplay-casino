@@ -69,7 +69,7 @@ const STAGES = [
   ['.wk-steps, .ew-track, .tb-balls, .lwk-grid', 'css/walkskin.css'], // the thin strips of Random Walk, Edge Walk and Two From the Bag, and Lattice Walk's grid: rendered slabs and balls (css/walkskin.css)
   ['.pk-card, .pc-coin', 'css/pickskin.css'], // Pick a Card and Pick a Coin: card backs, ivory faces and rendered coins (css/pickskin.css)
   ['.rps-hands', 'css/rpsskin.css'], // Rock Paper Scissors: a rendered stone, sheet of paper and scissors (css/rpsskin.css)
-  ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg, .bds-svg, .nh-svg, .tm-svg, .crx-tile, .lgc-tile, .spl-cell, .dml-end, .sch-seat, .hch-guest, .mbx-guest, .elv-floor, .wsc-pan, .trp-cell, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .rkn-rope, .gf-cells, .cp2-compass, .ob-stage, .dm-row, .lt-grid, .lad-ladder, .bb-pan, .cc-tile, .tg-tile, .zz-bar, .cr-gem, .tf-tile', 'css/glossskin.css'],
+  ['.cr-cell, .sg2-cell, .rb-track, .ss-tile, .sb-tile, .bf-cell, .pkl-street, .th-svg, .hp-svg, .bds-svg, .nh-svg, .tm-svg, .crx-tile, .lgc-tile, .spl-cell, .dml-end, .sch-seat, .hch-guest, .mbx-guest, .elv-floor, .wsc-pan, .trp-cell, button.sp-tile, .lwk-cell, .brk-player, .tgw-card, .rkn-rope, .gf-cells, .cp2-compass, .ob-stage, .dm-row, .lt-grid, .lad-ladder, .bb-pan, .cc-tile, .tg-tile, .zz-bar, .cr-gem, .tf-tile, .pu-svg', 'css/glossskin.css'],
   ['.pg-strip-chest, .pg-chest, .pg-road, .pg-weekly-list, .claim .btn-ghost, .modal.lock', 'css/chestskin.css'], // the daily chest, the rank coins, the weekly rosettes and the Add button's pouch (css/chestskin.css)
   ['.vp-held', 'css/vpheldskin.css'], // Video Poker's HELD nameplate (css/vpheldskin.css)
   ['.hnt-cup', 'css/hintskin.css'], // Hint Shop: a leather dice cup with a gold coin, lifted off the die at the reveal (css/hintskin.css, assets/hintshop/)
@@ -83,6 +83,8 @@ const STAGES = [
   ['.bkt-peg', 'css/pegskin.css'], // Bucket Pick: Plinko's studs (css/pegskin.css)
   ['.bkt-buckets', 'css/pailskin.css'], // Bucket Pick's pails (css/pailskin.css)
   ['.game.picksuit .pr-ranks, .game.picksuitboost .pr-ranks', 'css/suittileskin.css'], // Pick a Suit's tiles (css/suittileskin.css)
+  ['.game.pickrank .pr-ranks, .game.pickrankboost .pr-ranks, .game.pickcolor .pr-ranks, .game.pickcolorboost .pr-ranks', 'css/ranktileskin.css'], // css/ranktileskin.css
+  ['.br-slots', 'css/seedcardskin.css'], // Bracket's seed plaques (css/seedcardskin.css)
   ['.pkl-street', 'css/lotskin.css'], // Parking Lot: rendered cars from above (css/lotskin.css)
   ['.trp-rope', 'css/ropeskin.css'], // Tightrope: the hemp rope and a gold ball (css/ropeskin.css)
   ['.sch-row', 'css/chairskin.css'], // Seating Chart: rendered velvet chairs (css/chairskin.css)

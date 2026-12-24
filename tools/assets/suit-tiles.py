@@ -130,7 +130,8 @@ def lamp(loc, energy, size, color=(1, 1, 1)):
     o.rotation_euler = (-Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 
 
-def render(suit, gilt, png):
+def stage(res_x, res_y, ortho):
+    """An empty lit scene looking down on a tile, `ortho` units tall."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
@@ -138,21 +139,15 @@ def render(suit, gilt, png):
     sc.cycles.samples = SAMPLES
     sc.cycles.use_denoising = False
     sc.cycles.sample_clamp_indirect = 8
-    sc.render.resolution_x, sc.render.resolution_y = 256, 288
+    sc.render.resolution_x, sc.render.resolution_y = res_x, res_y
     sc.render.film_transparent = True
     sc.render.image_settings.file_format = 'PNG'
     sc.render.image_settings.color_mode = 'RGBA'
     sc.view_settings.view_transform = 'Standard'
-    gold = mat('gold', '#f0c25a', 0.22, 1.0)
-    face = mat('gilt-face', '#ffd368', 0.34, 0.75, 0.6) if gilt else mat('porcelain', '#f6eedc', 0.2, 0.0, 1.0)
-    slab('rim', 2.16, 2.44, 0.34, -0.42, -0.06, 0.09, gold)
-    slab('face', 1.92, 2.2, 0.24, -0.2, 0.0, 0.05, face)
-    red = suit in ('heart', 'diamond')
-    pip(suit, mat('enamel', '#c4101f' if red else '#14121c', 0.14, 0.0, 1.0))
     cam = bpy.data.cameras.new('cam')
     cam.type = 'ORTHO'
     cam.sensor_fit = 'VERTICAL'
-    cam.ortho_scale = 2.62
+    cam.ortho_scale = ortho
     co = bpy.data.objects.new('cam', cam)
     bpy.context.collection.objects.link(co)
     elev = math.radians(74)
@@ -168,6 +163,17 @@ def render(suit, gilt, png):
     bg.inputs['Strength'].default_value = 0.76
     lamp((-2.4, 2.2, 3.0), 120, 0.9, (1.0, 0.97, 0.92))
     lamp((2.6, -0.6, 2.0), 22, 1.6, (0.86, 0.9, 1.0))
+    return sc
+
+
+def render(suit, gilt, png):
+    sc = stage(256, 288, 2.62)
+    gold = mat('gold', '#f0c25a', 0.22, 1.0)
+    face = mat('gilt-face', '#ffd368', 0.34, 0.75, 0.6) if gilt else mat('porcelain', '#f6eedc', 0.2, 0.0, 1.0)
+    slab('rim', 2.16, 2.44, 0.34, -0.42, -0.06, 0.09, gold)
+    slab('face', 1.92, 2.2, 0.24, -0.2, 0.0, 0.05, face)
+    red = suit in ('heart', 'diamond')
+    pip(suit, mat('enamel', '#c4101f' if red else '#14121c', 0.14, 0.0, 1.0))
     sc.render.filepath = png
     bpy.ops.render.render(write_still=True)
 
@@ -190,4 +196,5 @@ def main():
     print('WROTE', dst, os.path.getsize(dst))
 
 
-main()
+if __name__ == '__main__':
+    main()
