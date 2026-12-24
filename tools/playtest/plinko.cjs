@@ -1,7 +1,7 @@
 // Plays Plinko and Plinko Boost: each round sets a risk, a row count and a one-token stake, drops a ball and waits for it to land. 12 rounds
 // per route, reports messages and errors (a round whose ball does not land, or a bucket row that does not match the rows, is an error). Usage: node tools/playtest/plinko.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {
