@@ -69,4 +69,7 @@ html body .pg-history tr[data-kind] td:nth-child(2)::before { content: ''; displ
 html body .pg-history tr[data-kind='win'] td:nth-child(2)::before { background-image: url(../assets/bullion/coin-gold.webp); }
 html body .pg-history tr[data-kind='claim'] td:nth-child(2)::before { background-image: url(../assets/chest/pouch.webp); }
 /* a phone's columns have no room beside the word, so the coin sits over it */
-@media (max-width: 600px) { html body .pg-history tr[data-kind] td:nth-child(2)::before { display: block; width: 16px; height: 16px; margin: 0 0 1px 2px; } }
+@media (max-width: 600px) {
+  html body .pg-history tr[data-kind] td:nth-child(2) { white-space: normal; } /* "Daily tokens" on one line pushed the table past a 320 px screen */
+  html body .pg-history tr[data-kind] td:nth-child(2)::before { display: block; width: 16px; height: 16px; margin: 0 0 1px 2px; }
+}
