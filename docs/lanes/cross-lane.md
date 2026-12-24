@@ -1392,3 +1392,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art lane -> games lane: js/games/hintshop.js sets data-face on the cup at the reveal (and clears it on reset), and preloads that picture. Unblocks the art lane's Hint Shop cup (css/hintskin.css).
 - 2026-12-24, art lane -> games lane: js/games/letitride.js's `.lr-table` also takes `felt lr-felt` (styles in css/feltskin.css). Unblocks the art lane's table stage item.
 - 2026-12-24, art lane -> ui lane: css/scene.css adds `.machine-gem-rush .hud-cell.win::before` (a dark meter window, z-index -1 in an isolated cell). Unblocks the art lane's draws-check fix.
+- 2026-12-24, art lane -> ui lane: js/lobby.js and js/main.js load assets/ui/mascot*.webp and mark.webp (the two SVGs are removed). Unblocks the art lane's mascot render.

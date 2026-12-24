@@ -2,6 +2,11 @@
 
 - On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
 
+## Art lane: Sunny the coin is modeled in 3D (2026-12-24)
+
+- The mascot in the lobby banner, the daily-tokens card and the header is now a rendered gold coin with a reeded edge, glossy eyes and white gloves,
+  the same character as before.
+
 ## Features lane: saving before a reset (2026-12-24)
 
 - "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.
