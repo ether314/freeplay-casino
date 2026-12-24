@@ -3749,12 +3749,13 @@ const scenarios = {
     await start(page);
     for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
     await finished(page, 15000);
-    const best = (await page.locator('.mg-best').textContent()) || '';
+    const scored = parseInt((await page.locator('.mg-score').textContent()) || '', 10); // a swing can miss: 0 is a score
+    const best = parseInt((await page.locator('.mg-best').textContent()) || '', 10);
     await page.evaluate(() => { location.hash = '#/progress'; });
     await page.waitForSelector('.pg-page');
     const notice = ((await page.locator('.pg-unsaved').textContent().catch(() => '')) || '').trim();
-    const row = ((await page.locator('.pg-arcade tr[data-id="strike"]').textContent().catch(() => '')) || '').trim();
-    t.check('the best stays for the visit and the page says nothing is saved', !/^0\b/.test(best) && /not saving/.test(notice) && !/Not played/.test(row), JSON.stringify({ best, notice: notice.slice(0, 40), row }));
+    const row = (await page.locator('.pg-bests tbody tr', { hasText: 'High Striker' }).textContent()) || '';
+    t.check('the round stays for the visit and the page says nothing is saved', best === scored && /not saving/.test(notice) && !/Not played/.test(row), JSON.stringify({ scored, best, notice: notice.slice(0, 40), row }));
   },
 
   async echolead(t) {
@@ -4466,14 +4467,29 @@ const scenarios = {
       await page.setViewportSize({ width, height });
       await open(page, t.base, '#/dice');
       await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
+      // every pop-up is noted as it comes and goes, from before the roll: looking afterwards can miss them on a busy machine.
+      // The two are measured 300 ms after they are first up together, while both still are.
+      await page.evaluate(() => {
+        window.__popups = [];
+        window.__round = null;
+        let measuring = false;
+        const t0 = performance.now();
+        const note = (sign, n) => { if (n.classList?.contains('toast')) window.__popups.push(`${sign}${Math.round(performance.now() - t0)} ${n.textContent.slice(0, 20)}`); };
+        new MutationObserver((muts) => {
+          for (const m of muts) { m.addedNodes.forEach((n) => note('+', n)); m.removedNodes.forEach((n) => note('-', n)); }
+          if (measuring || window.__round || document.querySelectorAll('.toast').length < 2) return;
+          measuring = true;
+          setTimeout(() => {
+            const list = [...document.querySelectorAll('.toast')].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent.slice(0, 24), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; });
+            if (list.length >= 2) window.__round = list;
+            measuring = false;
+          }, 300);
+        }).observe(document.body, { childList: true, subtree: true });
+      });
       await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
       // the first round with 24 XP brings a level-up and at least one achievement at once
-      // read in the same step as they are seen: on a busy machine they can be gone by the next one
-      const round = await page.waitForFunction(() => {
-        const list = [...document.querySelectorAll('.toast')].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent.slice(0, 24), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; });
-        return list.length >= 2 && list;
-      }, null, { timeout: 20000 }).then((h) => h.jsonValue(), () => []);
-      const why = round.length >= 2 ? '' : await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); return JSON.stringify({ rounds: s.stats?.rounds, xp: s.xp, unlocked: Object.keys(s.achievements || {}), toasts: [...document.querySelectorAll('.toast')].map((e) => e.textContent.slice(0, 40)), roll: document.querySelector('.bet-line button')?.textContent, hash: location.hash, hidden: document.hidden }); });
+      const round = await page.waitForFunction(() => window.__round, null, { timeout: 20000, polling: 100 }).then((h) => h.jsonValue(), () => []);
+      const why = round.length >= 2 ? '' : ` pop-ups: ${await page.evaluate(() => window.__popups.join(' | '))}`;
       t.check(`at ${width}px the toasts of one round do not cover each other`, round.length >= 2 && apart(round), JSON.stringify(round) + why);
       await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {});
       await page.evaluate(async () => {
