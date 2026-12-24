@@ -4507,6 +4507,26 @@ const scenarios = {
     t.check('nothing piles up from the first lap to the third', last.nodes - first.nodes <= 20 && last.listeners - first.listeners <= 4 && last.timers <= first.timers, JSON.stringify(laps));
   },
 
+  async lateart(t) {
+    // Pictures that arrive late move no button on the lobby, Your numbers or Arcade: a finger must not land elsewhere.
+    for (const route of ['', 'progress', 'arcade']) {
+      const page = await t.page({ seed: { balance: 5000, history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 500, b: 5000 }] }, width: 390 });
+      let release;
+      const gate = new Promise((r) => { release = r; });
+      await page.route((u) => /\/assets\/(chest|bullion|tables)\//.test(u.pathname), async (to) => { await gate; to.continue().catch(() => {}); });
+      await page.goto(`${t.base.replace(/\/$/, '')}/#/${route}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(1500);
+      const read = () => page.evaluate(() => [...document.querySelectorAll('.view button, .view a.btn, .view .arcade-card')].filter((e) => e.getClientRects().length).slice(0, 16).map((e) => Math.round(e.getBoundingClientRect().top + scrollY)));
+      const before = await read();
+      release();
+      await page.waitForTimeout(1500);
+      const after = await read();
+      const moved = before.map((v, i) => (after[i] ?? NaN) - v).filter((d) => !(Math.abs(d) <= 2));
+      t.check(`${route || 'lobby'}: nothing moves when the pictures arrive`, before.length > 3 && moved.length === 0, JSON.stringify({ buttons: before.length, moved }));
+      await page.context().close();
+    }
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

@@ -261,6 +261,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Buttons stay put while art arrives (2026-12-24).** `css/chestskin.css`, loaded on demand, pushed "Open the chest"
+  down 130 px on a slow connection, and the claim buttons under it up to 215 px. It now loads with the page (cross-lane,
+  `index.html`). Check: `lateart`.
 - **Leaving games mid-round leaves nothing behind (2026-12-24).** All nine, three laps: elements, listeners and timers
   stay flat. Guard: `navleak`. (The 60 frames a second seen on Arcade afterwards are the header's sound bars while music
   plays, as designed.)

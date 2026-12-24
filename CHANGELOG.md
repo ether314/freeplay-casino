@@ -1,3 +1,7 @@
+## Features lane: buttons stay put on a slow connection (2026-12-24)
+
+- On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
+
 ## Features lane: Your numbers keeps your view (2026-12-24)
 
 - Your filters and sorting on Your numbers are still set when you come back from a game.
