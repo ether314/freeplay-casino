@@ -916,4 +916,6 @@ with a generic margin rule pushed about 100 other games off by 2 to 4 px: the fu
 (44) DONE, no fault: Boost games carry the base game's class, so `.xxxboost` selectors are unused duplicates; rules naming `.chuckaluck`,
 `.sixsymbols`, `.gemhd`, `.greed` never match, but those games fit sideways (568x320 too) and their contrast audit is clean.
 (45) DONE, no change: `--narrow` 481 FITS + 18 NOBET; `--meddle` 467 LOCKED, 13 SAME, 18 NOBET, 1 DIFF (crashboost cash-out timing, as before).
-Next: (46) upright small phones (375x667): is the main button on the first screen (`landscape-check --viewports 375x667`)?
+(46) DONE, no change: at 375x667 only Keno's Play is below the first screen (with its Boost), which UI-W336 decided (a pinned bar
+covered the board).
+Next: (47) run every `simulate-*.mjs` and the return/name/title/dialog text checks again (running).
