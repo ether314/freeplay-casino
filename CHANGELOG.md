@@ -2,6 +2,10 @@
 
 - A progress file now carries today's table-challenge count and your last mini-game.
 
+## Art lane: pictures for the daily tasks (2026-12-24)
+
+- On "Your numbers", the daily bonus, table challenge and arcade pick each have their own picture: a gift box, a die on a chip stack and a joystick.
+
 ## Art lane: coins and plates on the puzzle boards (2026-12-24)
 
 - Tree Height's and Heap Swaps' numbers sit on struck coins: silver, electrum for the one just added or compared, gold on the winning path.
