@@ -1,5 +1,5 @@
 // Horse Race and Horse Race Boost stage: after a race, exactly one lane carries the gold rosette and it sits on the winning lane;
-// every lane has a checkered finish post (its ::after paints in the lane's box); six lanes; no horse runs past its lane's right edge.
+// every lane keeps the base finish strip (bg-track webp) and paints no second finish post; six lanes; no horse runs past its lane's right edge.
 // Opens both routes at 390 and 1280 px and exits 1 on any failure. Usage: node tools/playtest/horse-stage.cjs (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -35,12 +35,13 @@ server.listen(0, '127.0.0.1', async () => {
           const onWinner = await page.locator('.hr-lane.winner .hr-rosette').count();
           if (winners !== 1) failures.push(`${tag}: ${winners} winning lanes, want 1`);
           if (rosettes !== 1 || onWinner !== 1) failures.push(`${tag}: ${rosettes} rosettes, ${onWinner} on the winning lane, want 1 and 1`);
-          const post = await page.evaluate(() => {
+          const strip = await page.evaluate(() => {
             const lane = document.querySelector('.hr-track .hr-lane');
             const cs = getComputedStyle(lane, '::after');
-            return { content: cs.content, width: cs.width };
+            return { bg: getComputedStyle(lane).backgroundImage, after: cs.content };
           });
-          if (post.content === 'none' || post.content === 'normal' || post.width !== '8px') failures.push(`${tag}: finish post missing (${post.content}, ${post.width})`);
+          if (!strip.bg.includes('bg-track-')) failures.push(`${tag}: base finish strip (bg-track webp) missing from the lane`);
+          if (strip.after !== 'none' && strip.after !== 'normal') failures.push(`${tag}: a second finish post is painted over the base strip (${strip.after})`);
           const overrun = await page.evaluate(() => [...document.querySelectorAll('.hr-track .hr-lane')].filter((l) => {
             const lr = l.getBoundingClientRect();
             const hr = l.querySelector('.hr-horse')?.getBoundingClientRect();
