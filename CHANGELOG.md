@@ -1,3 +1,9 @@
+## Features lane: sort your games (2026-12-24)
+
+- "Your games" can be ordered by rounds, net or biggest win.
+- The five-games weekly challenge names the mini-games you haven't tried this week.
+- Achievements unlocked today or yesterday say so.
+
 ## Features lane: what you saved, what you beat (2026-12-23)
 
 - Exporting progress now says what went into the file.

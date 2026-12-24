@@ -2099,3 +2099,6 @@ body .pg-strip .pg-strip-later[hidden] { display: none; }
 /* "That beats 90, your best since Feb 20." Left off the smallest cards, which are full. */
 body .mg .mg-overlay .mg-beat { color: #ffe28a; }
 @media (max-width: 367px), (orientation: landscape) and (max-height: 430px) { body .mg .mg-overlay .mg-beat { display: none; } }
+/* The sortable headings of "Your games" are a finger's height. */
+body .pg-games thead .arcade-sort { min-height: 44px; }
+@media (max-width: 360px) { body .pg-games thead .arcade-sort { font-size: 0.75rem; } }

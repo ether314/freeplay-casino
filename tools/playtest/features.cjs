@@ -3078,6 +3078,57 @@ const scenarios = {
     }
   },
 
+  async weekleft(t) {
+    // The five-games week challenge names the games still untried, only while it is unmet and some are played; unlocks
+    // from today and yesterday say so in words.
+    const now = await t.page();
+    await open(now, t.base, '#/progress');
+    const day = await now.evaluate(async () => {
+      const W = await import('/js/features/weekly.js');
+      for (let i = 0; i < 20; i++) {
+        const d = new Date(2026, 2, 4 + 7 * i, 12);
+        if (W.challengesFor(W.weekStart(d)).some((c) => c.id === 'arcade5')) return { time: d.getTime(), start: W.weekStart(d) };
+      }
+      return null;
+    });
+    await now.context().close();
+    const all = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    for (const [games, shown] of [[['whack', 'stack'], true], [[], false], [all.slice(0, 5), false]]) {
+      const page = await t.page({ seed: { week: { start: day.start, rounds: 0, payouts: 0, wagered: 0, games, claimed: [] }, achievements: { 'first-round': day.time - 1000, 'first-win': day.time - 864e5, 'arcade-10': day.time - 30 * 864e5 }, settings: { quietToasts: true } }, width: 320 });
+      await page.clock.install({ time: day.time });
+      await open(page, t.base, '#/progress');
+      const left = page.locator('.pg-week-left');
+      const text = (await left.count()) ? await left.textContent() : null;
+      t.check(`${games.length} played: ${shown ? 'the other seven are named' : 'no list'}`, shown ? text === 'Still to try: Gem Pairs, Quick Draw, Gem Catch, Gem Echo, High Striker, Lockpick, Gem Dig' : text === null, String(text));
+      if (shown) {
+        const dates = await page.locator('.pg-ach-meta').allTextContents();
+        t.check('unlocks say today and yesterday, older ones their date', dates.some((x) => x.startsWith('Unlocked today')) && dates.some((x) => x.startsWith('Unlocked yesterday')) && dates.some((x) => /^Unlocked \d/.test(x)), JSON.stringify(dates.filter((x) => x.startsWith('Unlocked'))));
+        t.check('with no sideways scroll at 320', (await overflow(page)) <= 0);
+      }
+      await page.context().close();
+    }
+  },
+
+  async gamesort(t) {
+    // "Your games" lists the ten highest by rounds, net or biggest win, keeping the keyboard on the heading pressed.
+    const games = Object.fromEntries(['dice', 'slots', 'roulette', 'keno', 'wheel', 'mines', 'plinko', 'blackjack', 'baccarat', 'sicbo', 'coinflip'].map((id, i) => [id, { rounds: 20 - i, wagered: 10000, won: 5000 + i * 1000, biggest: id === 'coinflip' ? 90000 : 1000 + i }]));
+    const page = await t.page({ seed: { games }, width: 320 });
+    await open(page, t.base, '#/progress');
+    const names = () => page.locator('.pg-games tbody a').evaluateAll((els) => els.map((e) => e.getAttribute('href').slice(2)));
+    const first = await names();
+    t.check('by rounds to start: ten rows, the least played left out', first.length === 10 && first[0] === 'dice' && !first.includes('coinflip'), first.join(','));
+    await page.locator('[data-k="games-biggest"]').focus();
+    await page.keyboard.press('Enter');
+    const big = await names();
+    const focused = await page.evaluate(() => document.activeElement?.dataset.k);
+    t.check('by biggest win: the big one comes first and focus stays on the heading', big[0] === 'coinflip' && focused === 'games-biggest', `${big.join(',')} ${focused}`);
+    t.check('the sorted column says so', (await page.locator('.pg-games th[aria-sort="descending"]').textContent()).startsWith('Biggest win'));
+    await page.locator('[data-k="games-net"]').click();
+    t.check('by net: the best net first', (await names())[0] === 'coinflip' && (await names())[1] === 'sicbo', (await names()).join(','));
+    t.check('with no sideways scroll at 320', (await overflow(page)) <= 0 && (await page.locator('.pg-games').evaluate((w) => w.scrollWidth - w.clientWidth)) <= 0);
+    if (process.env.SHOTS) await page.locator('.pg-games').screenshot({ path: `${process.env.SHOTS}/gamesort.png` });
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
