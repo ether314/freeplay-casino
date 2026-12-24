@@ -2,7 +2,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel, newBestHeading, arrowGrid } from './frame.js';
+import { frame, bestLabel, newBestHeading, arrowGrid, preload } from './frame.js';
 import * as cue from './cue.js';
 import { chipBurst, winSparkles } from '../fx.js';
 
@@ -30,6 +30,7 @@ export function scoreFor(attempts) {
 const name = (sym) => sym[0].toUpperCase() + sym.slice(1);
 
 export function mount(root, ctx) {
+  preload([...Object.values(PIC), 'assets/gempairs/plates.webp']);
   const fr = frame({
     title: 'Gem Pairs',
     timeLabel: 'Attempts',

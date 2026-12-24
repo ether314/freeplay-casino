@@ -94,6 +94,7 @@ const day = (v, d) => {
 };
 // Upper limits no real player reaches: past them a save was damaged, and the screens would print 1e+300 or Invalid Date.
 const TOTAL_MAX = 1e12;
+const SCORE_MAX = 999999; // no mini-game reaches a million, and the Best box holds six digits
 const TIME_MAX = 4102444800000; // the year 2100 in milliseconds
 const KINDS = new Set(['bet', 'win', 'claim']);
 
@@ -126,10 +127,10 @@ function sanitize(raw, base) {
     for (const key of ['lastPlayed', 'bestOn']) {
       if (isObj(raw.arcade[key])) for (const [id, v] of Object.entries(raw.arcade[key])) if (day(v, null) && id.length < 40) out.arcade[key][id] = v;
     }
-    if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0, TOTAL_MAX);
+    if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0, SCORE_MAX);
     if (isObj(raw.arcade.counts)) for (const [id, v] of Object.entries(raw.arcade.counts)) out.arcade.counts[id] = Math.floor(num(v, 0, 0, TOTAL_MAX));
     if (isObj(raw.arcade.recent)) for (const [id, list] of Object.entries(raw.arcade.recent)) {
-      if (Array.isArray(list)) out.arcade.recent[id] = list.map((v) => num(v, null, 0, TOTAL_MAX)).filter((v) => v !== null).slice(-5);
+      if (Array.isArray(list)) out.arcade.recent[id] = list.map((v) => num(v, null, 0, SCORE_MAX)).filter((v) => v !== null).slice(-5);
     }
   }
   out.arcadeSort = isObj(raw.arcadeSort) && ['best', 'plays', 'name', 'week'].includes(raw.arcadeSort.key) && ['asc', 'desc'].includes(raw.arcadeSort.dir) ? { key: raw.arcadeSort.key, dir: raw.arcadeSort.dir } : null;

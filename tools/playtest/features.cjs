@@ -178,9 +178,14 @@ async function cardsAt(t, size) {
     const opening = await page.locator('.mg-overlay').evaluate((o) => o.scrollHeight - o.clientHeight);
     t.check(`${id} at ${w} by ${ht}: the whole start card shows`, opening <= 1, `${opening} px over`);
     await page.mouse.move(0, 0);
+    // what the round asks the network for: a dropped connection mid-round would lose it
+    await page.waitForLoadState('networkidle').catch(() => {});
+    const asked = [];
+    page.on('request', (r) => asked.push(new URL(r.url()).pathname));
     await start(page);
     await go(page);
     await finished(page, 45000);
+    if (ht > w) t.check(`${id}: the round asks the network for nothing`, asked.length === 0, [...new Set(asked)].slice(0, 6).join(', '));
     const fit = await page.locator('.mg-overlay').evaluate((o) => {
       const shown = [...o.children].filter((c) => c.getClientRects().length);
       const used = shown.at(-1).getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
@@ -193,6 +198,22 @@ async function cardsAt(t, size) {
     await page.context().close();
   }
 }
+
+// Words cut off by their own box, or past the screen's edge, on the open screen.
+const clippedWords = (page) => page.evaluate(() => {
+  const bad = [];
+  const scroller = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowX)) return true; return false; };
+  for (const e of document.querySelectorAll('.view *')) {
+    if (e.closest('.sr-only, .sr, [aria-hidden="true"]') || !e.getClientRects().length) continue;
+    if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    const cs = getComputedStyle(e);
+    const cut = (cs.overflowX !== 'visible' && !/(auto|scroll)/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (cs.overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 2);
+    const range = document.createRange(); range.selectNodeContents(e);
+    const out = !scroller(e) && [...range.getClientRects()].some((r) => r.right > innerWidth + 1 || r.left < -1);
+    if (cut || out) bad.push(`${e.className || e.tagName}: ${e.textContent.trim().slice(0, 30)}`);
+  }
+  return { bad: [...new Set(bad)].slice(0, 8), wide: document.documentElement.scrollWidth - innerWidth };
+});
 
 const scenarios = {
   async lobby(t) {
@@ -3230,20 +3251,7 @@ const scenarios = {
     // WCAG 1.4.12: with wider letter, word, line and paragraph spacing at 320 px, no words are cut off or spill sideways.
     const page = await t.page({ seed: { xp: 900, achievements: { 'first-round': 5 }, arcade: { best: { catch: 130, whack: 40, memory: 100, stack: 12 }, plays: 4, counts: { catch: 1, whack: 1, memory: 1, stack: 1 } }, history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 100, b: 9900 }] }, width: 320 });
     const widen = () => page.addStyleTag({ content: '* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; } p { margin-bottom: 2em !important; }' });
-    const look = () => page.evaluate(() => {
-      const bad = [];
-      const scroller = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowX)) return true; return false; };
-      for (const e of document.querySelectorAll('.view *')) {
-        if (e.closest('.sr-only, .sr, [aria-hidden="true"]') || !e.getClientRects().length) continue;
-        if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
-        const cs = getComputedStyle(e);
-        const cut = (cs.overflowX !== 'visible' && !/(auto|scroll)/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (cs.overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 2);
-        const range = document.createRange(); range.selectNodeContents(e);
-        const out = !scroller(e) && [...range.getClientRects()].some((r) => r.right > innerWidth + 1 || r.left < -1);
-        if (cut || out) bad.push(`${e.className || e.tagName}: ${e.textContent.trim().slice(0, 30)}`);
-      }
-      return { bad: [...new Set(bad)].slice(0, 8), wide: document.documentElement.scrollWidth - innerWidth };
-    });
+    const look = () => clippedWords(page);
     for (const route of ['progress', 'arcade', 'whack', 'stack', 'lockpick', 'memory', 'catch', 'strike', 'echo', 'reaction', 'dig']) {
       await open(page, t.base, '#/' + route);
       await widen();
@@ -3411,6 +3419,20 @@ const scenarios = {
     await other.locator('input[data-k="calm"]').uncheck();
     await game.waitForTimeout(400);
     t.check('the open game takes the setting, on and off again', !before && after && !(await calm()), JSON.stringify({ before, after }));
+  },
+
+  async bignumbers(t) {
+    // The largest totals a save can hold stay inside their boxes at 320 px: Progress, Arcade, the lobby and a start card.
+    const n = 999999999999;
+    const seed = { xp: n, balance: n, stats: { wagered: n, won: n, wins: n, rounds: n, seconds: n, biggestWin: n, chests: n, chestXp: n, chestBest: n, picks: n, days: n, gems: n, pairs: n, taps: n, perfects: n, bonuses: n }, arcade: { best: { memory: 999999, stack: 999999, catch: 999999 }, plays: n, counts: { memory: n, stack: n, catch: n }, recent: { memory: [999999, 999999, 999999, 999999, 999999] }, xp: 999999999 }, games: { dice: { rounds: n, wagered: n, won: 0, biggest: n }, slots: { rounds: n, wagered: 0, won: n, biggest: n } }, history: [{ t: Date.UTC(2026, 2, 2, 10), k: 'bet', g: 'dice', a: n, b: n }, { t: Date.UTC(2026, 2, 2, 11), k: 'win', g: 'dice', a: n, b: n }] };
+    const page = await t.page({ seed, width: 320 });
+    for (const route of ['', 'progress', 'arcade', 'memory', 'stack']) {
+      await open(page, t.base, '#/' + route);
+      await page.waitForTimeout(600);
+      const got = await clippedWords(page);
+      t.check(`${route || 'lobby'}: huge totals stay inside their boxes`, got.bad.length === 0 && got.wide <= 0, JSON.stringify(got));
+      if (process.env.SHOTS && (got.bad.length || got.wide > 0)) await page.screenshot({ path: `${process.env.SHOTS}/big-${route || 'lobby'}.png`, fullPage: true });
+    }
   },
 
   async echolead(t) {

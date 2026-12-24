@@ -1,3 +1,7 @@
+## Features lane: mini-game pictures ready (2026-12-24)
+
+- Gems, slabs and cards are ready when a mini-game opens, so none appears blank in the middle of a round on a slow connection.
+
 ## Features lane: settings reach open games (2026-12-24)
 
 - Turning on "fewer flashes and shakes" in another tab now applies to a mini-game that is already open.
