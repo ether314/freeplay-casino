@@ -4023,7 +4023,7 @@ const scenarios = {
     const page = await t.page({ seed: {} });
     await open(page, t.base, '#/arcade');
     await page.locator('a[href="#/strike"]').first().click();
-    await page.waitForSelector('.mg-back');
+    await page.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     t.check('the top link names Arcade', (await page.locator('.mg-back').textContent()) === '← Arcade' && (await page.locator('.mg-back').getAttribute('href')) === '#/arcade');
     await start(page);
     for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
@@ -4034,7 +4034,7 @@ const scenarios = {
     await page.evaluate(() => { location.hash = '#/'; });
     await page.waitForSelector('a.tile[href="#/strike"]');
     await page.evaluate(() => { location.hash = '#/strike'; });
-    await page.waitForSelector('.mg-back');
+    await page.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     t.check('from the lobby it says Lobby', (await page.locator('.mg-back').textContent()) === '← Lobby');
   },
 
@@ -4164,7 +4164,7 @@ const scenarios = {
     const page = await t.page({ seed: {}, width: 390 });
     await open(page, t.base, '#/arcade');
     await page.locator('a.arcade-card[href="#/dig"]').click(); // the last card, far down a phone
-    await page.waitForSelector('.mg-back');
+    await page.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     await page.locator('.mg-back').click();
     await page.waitForSelector('.arcade-page');
     await page.waitForTimeout(300);
@@ -4175,7 +4175,7 @@ const scenarios = {
     await still.emulateMedia({ reducedMotion: 'reduce' });
     await open(still, t.base, '#/arcade');
     await still.locator('a.arcade-card[href="#/dig"]').click();
-    await still.waitForSelector('.mg-back');
+    await still.waitForSelector('.mg-stage'); // not .mg-back: Arcade's own back link has that class
     await still.locator('.mg-back').click();
     await still.waitForSelector('.arcade-page');
     await still.waitForTimeout(300);
@@ -4505,6 +4505,26 @@ const scenarios = {
     }
     const [first, , last] = laps;
     t.check('nothing piles up from the first lap to the third', last.nodes - first.nodes <= 20 && last.listeners - first.listeners <= 4 && last.timers <= first.timers, JSON.stringify(laps));
+  },
+
+  async lateart(t) {
+    // Pictures that arrive late move no button on the lobby, Your numbers or Arcade: a finger must not land elsewhere.
+    for (const route of ['', 'progress', 'arcade']) {
+      const page = await t.page({ seed: { balance: 5000, history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 500, b: 5000 }] }, width: 390 });
+      let release;
+      const gate = new Promise((r) => { release = r; });
+      await page.route((u) => /\/assets\/(chest|bullion|tables)\//.test(u.pathname), async (to) => { await gate; to.continue().catch(() => {}); });
+      await page.goto(`${t.base.replace(/\/$/, '')}/#/${route}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(1500);
+      const read = () => page.evaluate(() => [...document.querySelectorAll('.view button, .view a.btn, .view .arcade-card')].filter((e) => e.getClientRects().length).slice(0, 16).map((e) => Math.round(e.getBoundingClientRect().top + scrollY)));
+      const before = await read();
+      release();
+      await page.waitForTimeout(1500);
+      const after = await read();
+      const moved = before.map((v, i) => (after[i] ?? NaN) - v).filter((d) => !(Math.abs(d) <= 2));
+      t.check(`${route || 'lobby'}: nothing moves when the pictures arrive`, before.length > 3 && moved.length === 0, JSON.stringify({ buttons: before.length, moved }));
+      await page.context().close();
+    }
   },
 
   async echolead(t) {

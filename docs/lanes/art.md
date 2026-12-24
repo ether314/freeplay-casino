@@ -17975,6 +17975,9 @@ DONE session 1: Frog Pond (tools/assets/frog-pond.py, css/frogpondskin.css). The
 
 TAKEN session 1 (2026-12-24): the face-down tile backs of Tile Flip and Pair Flip.
 DONE session 1: the flip tiles (tools/assets/flip-tiles.py, css/fliptileskin.css).
+9. DONE bold-lovelace (2026-12-24): Tile Flip's paytable pieces; and a bug found on the way (cross-lane.md): at 360 px and narrower, 207 of 210 paytables hid their row names.
+RESULT: shipped. A scan of every paytable at 320 and 360 px finds 0 hidden names and 0 overflow; tileflip.cjs, audit and contrast --dialogs exit 0.
+
 
 
 - RESULT galileo (2026-12-24): the sin reels draw 3D pieces (`sins-symbols.py`, `assets/sins/3d`, about 112 KB a machine on a phone). Reel check 15/15 on all seven; sprite ratios in band; win copies 44 dB.
@@ -17996,6 +17999,13 @@ TAKEN session 1 (2026-12-24): Whack-a-Gem's holes, as brass-rimmed velvet wells 
   all at 42 dB or better; contrast audit clean on the seven; art gate passes. The 1200 px PNG masters had no reader and are gone.
 
 TAKEN galileo (2026-12-24): the Scratch card's gift box and Gumdrop Falls' win splash as rendered pictures.
+
+DONE session 1: Whack-a-Gem's brass wells (tools/assets/whack-pieces.py).
+
+TAKEN session 1 (2026-12-24): the racing lanes of Dice Race and Track Pick (rim, walnut lane, rods).
+DONE session 1: the racing lanes (tools/assets/race-lanes.py, css/racelaneskin.css).
+10. TAKEN bold-lovelace (2026-12-24): Dice Roll and Boost Dice: a rendered brass rail and a gold pointer that rides to the roll.
+
 - RESULT galileo (2026-12-24): the splash is rendered (`tools/assets/syrup-splash.py`, 19 KB). The gift box item was wrong as written: Pick a Box already drew
   rendered boxes (`css/pickboxskin.css`) and Scratch cards have no gift box; only the drawn fallback in `css/scratch.css` was left, now the rendered one.
 - OPEN (art): look at every route at 390 px in one contact sheet and list the art still drawn flat, one item each. Check: the sheet in the scratchpad, the list here.
