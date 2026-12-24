@@ -35,7 +35,7 @@ html body .felt {
 }
 
 /* ---- The card games that draw their cards on a purple slab: the slab becomes the same felt, in the same rail ---- */
-html body .hl-row:not(.felt .hl-row) {
+html body :is(.hl-row:not(.felt .hl-row), .lr-table) {
   background:
     radial-gradient(ellipse 70% 120% at 50% 0%, rgba(255, 246, 196, 0.07), rgba(255, 246, 196, 0) 72%),
     radial-gradient(ellipse 90% 100% at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.46) 100%),
@@ -69,7 +69,7 @@ html body .felt:not(.is3d) {
 /* Craps' rail carries the back wall too: rows of rubber pyramids where the dice are thrown. At these sizes the wall ends above the
    pass line legend and the dice. */
 html body .felt.craps-felt:not(.is3d) { border-image: url('../assets/table/rail-craps.webp') 192 / 36px / 10px round; }
-html body .hl-row:not(.felt .hl-row) {
+html body :is(.hl-row:not(.felt .hl-row), .lr-table) {
   border-image: url('../assets/table/rail.webp') 192 / 22px / 9px round; /* thinner than the felt's: a card nearly fills this slab, and the nearest title is 10 px above it */
   box-shadow:
     inset 0 12px 22px rgba(0, 0, 0, 0.42),
@@ -78,8 +78,12 @@ html body .hl-row:not(.felt .hl-row) {
 @media (max-width: 480px) {
   html body .felt:not(.is3d) { border-image-width: 34px; border-image-outset: 8px; }
   html body .felt.craps-felt:not(.is3d) { border-image-width: 30px; border-image-outset: 8px; }
-  html body .hl-row:not(.felt .hl-row) { border-image-width: 22px; }
+  html body :is(.hl-row:not(.felt .hl-row), .lr-table) { border-image-width: 22px; }
 }
+
+/* Let It Ride's two card groups lie on one cloth (2026-12-24): the padding keeps the rail off the cards, the margin keeps it off the line above */
+html body .lr-table { padding: 16px 12px; margin: 10px 0 14px !important; }
+@media (orientation: landscape) and (max-height: 430px) { html body .lr-table { padding: 6px 8px; margin: 2px 0 6px !important; } }
 
 /* The spot a card lands on: a shallow dish pressed into the felt instead of a second green picture */
 html body .hl-slot:not(.felt .hl-slot) {
@@ -90,7 +94,7 @@ html body .hl-slot:not(.felt .hl-slot) {
 /* A phone held sideways has almost no height: the rows sit 2 px from their neighbors, so the rail's outer rings would run behind the text below */
 @media (orientation: landscape) and (max-height: 430px) {
   html body .felt:not(.is3d), html body .felt.craps-felt:not(.is3d) { border-image-width: 28px; border-image-outset: 4px; }
-  html body .hl-row:not(.felt .hl-row) {
+  html body :is(.hl-row:not(.felt .hl-row), .lr-table) {
     border-image-width: 16px;
     border-image-outset: 2px;
     box-shadow:

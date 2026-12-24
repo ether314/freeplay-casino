@@ -1,3 +1,7 @@
+## Art lane: Let It Ride on a felt table (2026-12-24)
+
+- Let It Ride's cards lie on the green felt inside the padded leather rail.
+
 ## Art lane: a walnut dice box for Shut the Box and Yacht (2026-12-24)
 
 - Shut the Box and Yacht play in a walnut box with a brass bead and screwed brass corner plates.
