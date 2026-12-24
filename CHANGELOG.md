@@ -2,6 +2,10 @@
 
 - On a phone, mini-game totals sit two to a row, and the Today card drops each explanation once you have claimed it.
 
+## Art lane: suit tiles for Pick a Suit (2026-12-24)
+
+- Pick a Suit's choices are porcelain tiles with enamel suits; the one you pick turns gold.
+
 ## Features lane: a shorter Your numbers (2026-12-24)
 
 - Daily totals show the last seven days, with a button for the rest.

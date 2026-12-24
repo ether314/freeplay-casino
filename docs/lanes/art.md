@@ -17884,3 +17884,4 @@ TAKEN session 1 (2026-12-24): Bucket Pick's five buckets as rendered enamel pail
 DONE session 1: Bucket Pick's pails (tools/assets/pails.py, css/pailskin.css; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): Pick a Suit's four suit buttons as rendered porcelain tiles.
+DONE session 1: Pick a Suit's tiles (tools/assets/suit-tiles.py, css/suittileskin.css; check: stage-skin --only felt). suit-tiles.py's pip() builds any suit as a solid for later pieces.
