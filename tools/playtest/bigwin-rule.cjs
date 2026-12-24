@@ -68,7 +68,7 @@ function measure(pngPath, box) {
       const r = el.getBoundingClientRect();
       return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };
     });
-    if (!tbox || tbox.w < 4) { failed.push(`${VW}px (no title: .bw-title is not in the DOM)`); await context.close(); continue; }
+    if (!tbox || tbox.w < 4) { const cls = await page.evaluate(() => (document.querySelector(".bw") || {}).className || "no .bw"); failed.push(`${VW}px (no title: .bw-title is not in the DOM; .bw class: ${cls})`); console.log(failed[failed.length - 1]); await context.close(); continue; }
     await page.addStyleTag({ content: '.bw-title{color:transparent!important;background:none!important;-webkit-text-stroke:0!important;filter:none!important;animation:none!important}' });
     await page.waitForTimeout(100);
     const tpath = path.join(os.tmpdir(), `bigwin-title-${VW}.png`);
