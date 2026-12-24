@@ -11,6 +11,8 @@ import { RTP, CELLS, MINE_CHOICES, multAfter } from './mines-math.js';
 import { owedRound } from './owed.js';
 
 const CHIPS = [100, 500, 1000, 5000];
+// rounded down, so the multiple on screen is never more than what is paid
+const times = (m) => (Math.floor(m * 100 + 1e-9) / 100).toFixed(2) + '×';
 
 /** Places `mines` mines at random: returns a Set of cell indices. */
 export function placeMines(mines) {
@@ -91,7 +93,7 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
     grid.classList.toggle('live', live);
     const k = game ? game.picked.size : 0;
     const m = game ? multAfter(k, mines, rtp) : 1;
-    multEl.textContent = m.toFixed(2) + '×';
+    multEl.textContent = times(m);
     profitEl.textContent = '+' + fmt(Math.round((game ? game.stake : bet) * m) - (game ? game.stake : bet));
     tiles.forEach((t, i) => {
       t.disabled = !live || (game && game.picked.has(i));
@@ -178,11 +180,11 @@ export function mountMines(root, ctx, { rtp, title, subtitle, note }) {
     if (isQuietWin(ret, stake)) {
       sfx('click');
       message.className = 'dice-message';
-      message.textContent = `${m.toFixed(2)}×. ${quietLine(ret, stake)}.`;
+      message.textContent = `${times(m)}. ${quietLine(ret, stake)}.`;
     } else {
       sfx('cashout');
       message.className = 'dice-message win';
-      message.textContent = `Cashed out at ${m.toFixed(2)}×. You win ${fmt(ret - stake)}!`;
+      message.textContent = `Cashed out at ${times(m)}. You win ${fmt(ret - stake)}!`;
       if (ret >= stake * 10) {
         coinShower(80);
         if (ret >= 10 * stake) winBanner('MINES', ret - stake);

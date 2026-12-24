@@ -1,3 +1,9 @@
+## Games lane: pays you can read (2026-12-24)
+
+- Lucky Five and Lucky Five Boost now show their pay table: they paid without ever saying what.
+- Dragon Tiger says a win pays 1 to 1.
+- Mines, Hi-Lo and Ladder round the multiple on screen down, so it is never more than what is paid (some showed 1.25× and paid 1.246×). The pays are unchanged.
+
 ## Features lane: older chip moves (2026-12-24)
 
 - Your chip history now goes back as far as it is kept: "Show 40 older moves" under the list, up to 200.
@@ -25,6 +31,11 @@
 ## Features lane: high-contrast mode (2026-12-24)
 
 - With Windows high contrast on, stars, progress bars and the chosen filter can be told apart again.
+
+## Art lane: a real dice tray behind the dice games (2026-12-24)
+
+- The picture behind the dice games is a velvet tray with a padded, stitched leather rail and satin brass, in place of a thin ring.
+- The three dice painted into the old picture are gone: they sat behind the games' own dice and could read as part of a throw.
 
 ## Features lane: clearer import errors (2026-12-24)
 
