@@ -69,7 +69,8 @@ function measure(pngPath, box) {
       return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };
     });
     if (!tbox || tbox.w < 4) { const cls = await page.evaluate(() => (document.querySelector(".bw") || {}).className || "no .bw"); failed.push(`${VW}px (no title: .bw-title is not in the DOM; .bw class: ${cls})`); console.log(failed[failed.length - 1]); await context.close(); continue; }
-    await page.addStyleTag({ content: '.bw-title{color:transparent!important;background:none!important;-webkit-text-stroke:0!important;filter:none!important;animation:none!important}' });
+    // the amount's gold glow (text-shadow, drop-shadow) is hidden too, so only the trim's gold is left in the title's box
+    await page.addStyleTag({ content: '.bw-title{color:transparent!important;background:none!important;-webkit-text-stroke:0!important;filter:none!important;animation:none!important}.bw-amount,.bw-amount *{text-shadow:none!important;filter:none!important}.bw.gem-tier .bw-amount{filter:none!important}' });
     await page.waitForTimeout(100);
     const tpath = path.join(os.tmpdir(), `bigwin-title-${VW}.png`);
     fs.writeFileSync(tpath, await page.screenshot({ fullPage: false }));
