@@ -3336,3 +3336,19 @@ body .game > .dr-race[data-isle] { box-sizing: border-box; width: min(520px, 100
 @media (orientation: landscape) and (max-height: 400px) {
   body .game:is(.pickrank, .pickrankboost, .picksuit, .picksuitboost, .firsttail, .firsttailboost, .repeatroll, .repeatrollboost) > :is(.pr-ranks, .pr-table, .ft-picks, .ft-coins, .rr-picks, .rr-dice) { margin-top: 6px !important; margin-bottom: 6px !important; }
 }
+/* Games item 43: on a small phone held sideways (667 by 375, 844 by 390) the main button of some 60 games was cut off by the edge. Tighter margins round the message and the pay labels, and for the two-column games with a tall bet panel a slightly smaller panel. */
+@media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) {
+  body .game:is(.aceorking, .aceorkingboost, .bothblack, .bothblackboost, .bothhigh, .bothhighboost, .bothlow, .bothlowboost, .doubleace, .doubleaceboost, .faces, .facesboost, .luckyseven, .luckysevenboost, .nudge, .nudgeboost, .over14, .over14boost, .pairparity, .pairparityboost, .pickcolor, .pickcolorboost, .reddog, .reddogboost, .samecolor, .samecolorboost, .samesuit, .samesuitboost, .starpair, .starpairboost, .thirteen, .thirteenboost, .topcard, .topcardboost, .twin, .twinboost, .twinorsuit, .twinorsuitboost, .tworeel, .tworeelboost) > .dice-message { margin-top: 4px !important; }
+  body .game:is(.aceorking, .aceorkingboost, .bothblack, .bothblackboost, .bothhigh, .bothhighboost, .bothlow, .bothlowboost, .doubleace, .doubleaceboost, .faces, .facesboost, .luckyseven, .luckysevenboost, .nudge, .nudgeboost, .over14, .over14boost, .pairparity, .pairparityboost, .pickcolor, .pickcolorboost, .reddog, .reddogboost, .samecolor, .samecolorboost, .samesuit, .samesuitboost, .starpair, .starpairboost, .thirteen, .thirteenboost, .topcard, .topcardboost, .twin, .twinboost, .twinorsuit, .twinorsuitboost, .tworeel, .tworeelboost) > .ck-pays { margin-top: 4px !important; margin-bottom: 6px !important; }
+  body .game:is(.acehunt, .acehuntboost) > .dice-message { margin-top: 4px !important; }
+  body .game:is(.acefirst, .acefirstboost, .acehunt, .acehuntboost) > .ck-pays { margin-top: 4px !important; margin-bottom: 6px !important; }
+  body .game:is(.acefirst, .acefirstboost) > .af-table { margin-top: 12px !important; margin-bottom: 12px !important; }
+  body .game.chuck > .game-head { margin-bottom: 8px !important; }
+  body .game:is(.reddog, .reddogboost) > .ck-pays { zoom: 0.72; }
+  body .game.bingo .bg-toggle { zoom: 0.9; }
+  body .game:is(.clusterpop, .clusterpopboost, .chainreact, .chainreactboost, .nimheaps, .nimheapsboost, .threedoors, .threedoorsboost) .bj-panel > .chips { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost, .chainreact, .chainreactboost, .nimheaps, .nimheapsboost, .threedoors, .threedoorsboost) .bet-line { zoom: 0.9; row-gap: 2px; }
+  body .game:is(.clusterpop, .clusterpopboost, .chainreact, .chainreactboost, .nimheaps, .nimheapsboost, .threedoors, .threedoorsboost) .bet-line > .btn.big { padding-top: 6px; padding-bottom: 6px; line-height: 1.2; }
+  body .game:is(.clusterpop, .clusterpopboost) .cp-colors { zoom: 0.8; }
+  body .game:is(.clusterpop, .clusterpopboost) .dice-message { zoom: 0.8; }
+}
