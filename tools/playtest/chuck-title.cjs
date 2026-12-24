@@ -2,7 +2,7 @@
 // and every odds pill on the screen must keep its text on one line. Measures real line boxes with Range rects.
 // Usage: node tools/playtest/chuck-title.cjs   (needs Playwright with Chromium)
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
 const server = http.createServer((req, res) => {
