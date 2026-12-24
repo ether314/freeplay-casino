@@ -43,6 +43,8 @@
 //                the next one starts (DEALS; DEAF when it does not; NOCLAIM where no key is promised)
 //   --grow       play 24 rounds and count the page's elements after the 8th and the 24th: a game must not keep adding them (STEADY;
 //                GROWS with more than 40 new ones)
+//   --slow       answer every picture, style sheet and late script 1.5 s late, deal the moment the button is there, and finish the
+//                round: one stake, one round, no page error (SOLID)
 //   --wild       with any of the above: switch the game to its Wild pay table first (NOWILD where there is none)
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
@@ -641,6 +643,38 @@ async function growCheck(browser, base, id) {
   } finally { await ctx.close(); }
 }
 
+// --slow: on a poor connection a player deals before the screen has finished arriving.
+async function slowCheck(browser, base, id) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.addInitScript(INIT, { seed: 1, start: START });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  try {
+    let lazy = false; // the page itself arrives at full speed; what a game fetches once it opens is late
+    await page.route('**/*', async (route) => { if (lazy && /\.(png|webp|jpg|svg|css|js|woff2|mp3|ogg)(\?|$)/.test(route.request().url())) await sleep(1500); await route.continue().catch(() => {}); });
+    await page.goto(base + '#/', { waitUntil: 'load' });
+    await page.waitForSelector('a.tile', { timeout: 15000 });
+    lazy = true;
+    await page.evaluate((r) => { location.hash = '#/' + r; }, id);
+    await page.waitForSelector('main .game', { timeout: 15000 });
+    await page.evaluate(HELPERS);
+    if (!(await placeStake(page, id, 1))) return { id, verdict: 'NOBET' };
+    let done = false;
+    for (let n = 0; n < 40; n++) {
+      await sleep(30);
+      const r = await step(page, n < 3 ? null : 99, 20000, false);
+      if (r.done) done = true;
+      if (r.done || r.timeout) break;
+    }
+    await sleep(2500); // the late files land on a finished round
+    if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+    if (!done) return { id, verdict: 'STUCK', note: 'the round did not finish' };
+    const n = await page.evaluate(() => window.__lc.rounds());
+    return n === 1 ? { id, verdict: 'SOLID' } : { id, verdict: 'TWICE', note: `${n} rounds` };
+  } finally { await ctx.close(); }
+}
+
 async function moneyCheck(browser, base, id) {
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `multi-step: ${OWN_CHECK[id]} checks its payments` };
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
@@ -773,6 +807,7 @@ async function check(browser, base, id) {
   if (opt.focus) return focusCheck(browser, base, id);
   if (opt.space) return spaceCheck(browser, base, id);
   if (opt.grow) return growCheck(browser, base, id);
+  if (opt.slow) return slowCheck(browser, base, id);
   if (opt.money) return moneyCheck(browser, base, id);
   if (opt.listed) return listedCheck(browser, base, id);
   if (opt.break) return breakCheck(browser, base, id);
