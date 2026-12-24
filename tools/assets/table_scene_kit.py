@@ -47,7 +47,9 @@ def finish(src, keys, folder, sheet=None):
         path = os.path.join(src, key + ".png")
         if not os.path.exists(path):
             continue
-        im = Image.open(path).convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.8, 45, 2))
+        # this Blender build has no denoiser: a 3px median mixed into the oversized render takes the speckle out and keeps the edges
+        im = Image.open(path).convert("RGB")
+        im = Image.blend(im, im.filter(ImageFilter.MedianFilter(3)), 0.65).resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(0.8, 45, 2))
         data = encode(im)
         with open(os.path.join(ROOT, folder, f"cover-{key}.webp"), "wb") as f:
             f.write(data)
@@ -226,7 +228,7 @@ class Kit:
         warm = ("#ffd27a", "#ffb04a", "#fff0c4")
         for i in range(12):
             x = -7.0 + i * 1.27 + self.rnd.uniform(-0.35, 0.35)
-            G.sphere(self.rnd.uniform(0.09, 0.17), self.glow_mat(warm[i % 3], self.rnd.uniform(1.6, 3.5)), (x, 5.8, self.rnd.uniform(0.35, 2.0)))
+            G.sphere(self.rnd.uniform(0.13, 0.22), self.glow_mat(warm[i % 3], self.rnd.uniform(1.1, 2.4)), (x, 5.8, self.rnd.uniform(0.35, 2.0)))
 
     def camera(self, width=9.8, pitch=37.0, target=(0, 0.3, 0.85), focus=None, fstop=0.14):
         bpy, V = self.bpy, self.Vector
@@ -503,6 +505,25 @@ class Kit:
         holder.location = (x, y, z)
         holder.rotation_euler = (math.radians(lean), 0, math.radians(yaw))
         return holder
+
+    def clear_glass(self, tint="#e8f4ff"):
+        """Thin glass without refraction: see-through in the middle, a sheen toward its edges. Real transmission is too noisy at these samples."""
+        m = self.bpy.data.materials.new("clear")
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.remove(nt.nodes["Principled BSDF"])
+        through = nt.nodes.new("ShaderNodeBsdfTransparent")
+        shine = nt.nodes.new("ShaderNodeBsdfGlossy")
+        shine.inputs["Color"].default_value = self.G.lin(tint)
+        shine.inputs["Roughness"].default_value = 0.05
+        weight = nt.nodes.new("ShaderNodeLayerWeight")
+        weight.inputs["Blend"].default_value = 0.22
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(weight.outputs["Facing"], mix.inputs["Fac"])
+        nt.links.new(through.outputs[0], mix.inputs[1])
+        nt.links.new(shine.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+        return m
 
     def nope(self, x, y, z, r=0.75):
         """The red "not this" ring and slash, facing the camera."""

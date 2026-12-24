@@ -50,7 +50,6 @@ def craps(K):
         G.cyl(0.33, 0.62, G.lacquer("#0e4a2a", 0.45), (i * 0.62, 2.85, 0.33), (0, 0, 45), verts=4, round_=0.02, r2=0.02)
     K.die(3, -1.5, -0.6, 2.0, 24, "red")
     K.die(4, 0.95, 0.1, 2.0, -20, "red", z=1.9, tip=(16, -20))
-    K.trail([(3.9, 1.5, 3.1), (2.8, 0.9, 2.9), (1.8, 0.4, 2.5)], 0.11)
     G.cyl(0.95, 0.26, G.lacquer("#f6f2ea", 0.2), (3.0, -0.55, 0.13), round_=0.05)
     G.ring(0.72, 0.05, G.lacquer("#111116", 0.3), (3.0, -0.55, 0.27))
     G.text("ON", 0.66, G.lacquer("#111116", 0.3), (3.0, -0.55, 0.3), depth=0.02)
@@ -65,7 +64,7 @@ def sicbo(K):
     G.ring(2.42, 0.11, G.gold(0.16), (0, 0, 0.38))
     for v, x, y, yaw in ((4, -1.2, 0.0, 18), (5, 0.15, -0.65, -8), (6, 1.25, 0.25, -24)):
         K.die(v, x, y, 1.3, yaw, z=1.08)
-    glass = G.mat("#dceeff", 0.02, trans=1.0, ior=1.18)
+    glass = K.clear_glass()
     R = 1.75
     dome = [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a))) for a in range(0, 91, 6)]
     G.lathe(dome + [(0.001, R - 0.03)], glass, (3.25, 1.3, 0.75), (0, 40, 0))
