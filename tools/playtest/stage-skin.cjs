@@ -469,6 +469,23 @@ server.listen(0, async () => {
   }
   ok('twodice, twofaces: the number plaques');
 
+  // The pick games' option buttons are lacquer plaques (css/choiceskin.css), each state its own color
+  {
+    const page = await open('balloonpump', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/choiceskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('balloonpump: css/choiceskin.css did not load'));
+    const src = () => page.evaluate(() => [...document.querySelectorAll('.blp-target')].map((e) => getComputedStyle(e).borderImageSource.match(/choice-([a-z]+)\.webp/)?.[1] ?? 'none'));
+    let got = await src();
+    if (got.length !== 6 || got.some((c) => c !== 'violet')) fail(`balloonpump: the idle plaques read ${got}`);
+    await page.locator('.blp-target').first().evaluate((e) => e.classList.add('picked', 'won'));
+    got = await src();
+    if (got[0] !== 'green') fail(`balloonpump: a winning pick reads ${got[0]}`);
+    await page.waitForTimeout(300);
+    for (const n of ['violet', 'green']) if (page.hits[`/assets/pieces/choice-${n}.webp`] !== 200) fail(`balloonpump: choice-${n}.webp came back ${page.hits[`/assets/pieces/choice-${n}.webp`]}`);
+    if (page.errs.length) fail(`balloonpump: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('balloonpump: the option plaques');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

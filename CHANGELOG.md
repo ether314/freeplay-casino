@@ -6,6 +6,10 @@
 
 Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.
 
+## Art lane: lacquer plaques for the option buttons (2026-12-24)
+
+- The choices in Balloon Pump, Dart Aim, Dial Window, Frog Pond, Hint Shop, Next Card, Press or Bank, Sealed Bid, Track Pick and Twin Wheels are lacquer plaques in gold rims, green for a win.
+
 ## Art lane: jewels and lamps on five more tile games (2026-12-24)
 
 - Chain React, Mirror Run and Domino Links show each letter over its cut stone.

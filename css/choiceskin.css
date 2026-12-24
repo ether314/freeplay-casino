@@ -1,0 +1,10 @@
+/* The option buttons of the pick games are lacquer plaques in gold rims (art lane, 2026-12-24; assets/pieces/choice-*.webp,
+   tools/assets/rank-tiles.py): violet while waiting, the pick ringed in teal, green for a win, iron for a loss, gilt for a tie. Stretched with
+   border-image, so the corners stay round at any size. Loaded on demand by js/card-skin.js. */
+html body .game :is(.blp-target, .dta-aim, .dwn-width, .frg-bet, .hnt-hint, .hnt-face, .nxc-call, .prw-choice, .sbd-bid, .trk-runner, .twn-bet) { background: none; border-color: transparent; box-shadow: none; border-image: url('../assets/pieces/choice-violet.webp') 36 fill / 11px / 0 stretch; color: #fffdf6; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }
+html body .game :is(.blp-target, .dta-aim, .dwn-width, .frg-bet, .hnt-hint, .hnt-face, .nxc-call, .prw-choice, .sbd-bid, .trk-runner, .twn-bet).picked { border-image-source: url('../assets/pieces/choice-violet.webp'); filter: drop-shadow(0 0 3px #7fd0c4) drop-shadow(0 0 4px #7fd0c4); }
+html body .game :is(.blp-target, .dta-aim, .dwn-width, .frg-bet, .hnt-face, .nxc-call, .prw-choice, .sbd-bid, .trk-runner, .twn-bet).lost { border-image-source: url('../assets/pieces/choice-iron.webp'); color: #d9d2e8; }
+html body .game :is(.blp-target, .dta-aim, .dwn-width, .frg-bet, .hnt-face, .nxc-call, .prw-choice, .sbd-bid, .trk-runner, .twn-bet).won { border-image-source: url('../assets/pieces/choice-green.webp'); color: #06210f; text-shadow: 0 1px 0 rgba(230, 255, 238, 0.6); }
+html body .game .sbd-bid.tied { border-image-source: url('../assets/pieces/choice-gilt.webp'); color: #3a2000; text-shadow: 0 1px 0 #fff3c4; }
+html body .game :is(.hnt-face, .nxc-call, .prw-choice).off { border-image-source: url('../assets/pieces/choice-iron.webp'); }
+html body .game .trk-runner { border-image-width: 8px; padding-top: 6px; padding-bottom: 4px; } /* the runner's name sits under the rim, not on it */

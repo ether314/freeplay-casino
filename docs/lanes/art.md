@@ -17967,3 +17967,8 @@ RESULT: shipped. The three games wrap their shape in `<i class="gs">` (cross-lan
 
 
 TAKEN galileo (2026-12-24): the sin machines' reel symbols, halos and seals as rendered 3D pieces (assets/sins/3d, tools/assets/sins-symbols.py).
+
+DONE session 1: the option buttons (rank-tiles.py's nine(), css/choiceskin.css). For any further button: add its class to that sheet and to card-skin's selector.
+
+TAKEN session 1 (2026-12-24): Frog Pond's frog, lily pads and bank.
+8. TAKEN bold-lovelace (2026-12-24): Domino Chain tiles as rendered ivory dominoes and Multiplier Duo panels as rendered plaques.
