@@ -1675,6 +1675,14 @@ html body .mg .lp-row .lp-digit {
   display: inline-block;
   min-height: 24px;
 }
+/* a phone fits the cards two to a row once the picture is small and the lines run on under it */
+@media (min-width: 360px) and (max-width: 480px) {
+  body .pg-page .pg-career { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  body .pg-page .pg-career li { display: flow-root; padding: 10px; }
+  body .pg-page .pg-career li[hidden] { display: none; }
+  body .pg-page .pg-career img { float: left; width: 32px; height: 32px; margin: 0 6px 4px 0; border-radius: 8px; }
+  body .pg-page .pg-career a { font-size: 0.875rem; }
+}
 .pg-medal {
   display: inline-block;
   width: 28px;
