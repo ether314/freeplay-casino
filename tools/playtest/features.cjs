@@ -2734,7 +2734,13 @@ const scenarios = {
     await page.setViewportSize({ width: 320, height: 568 });
     await open(page, t.base, '#/progress');
     const measure = (sel) => page.locator(sel).evaluate((w) => {
-      const ink = (cell) => { const r = document.createRange(); r.selectNodeContents(cell); return r.getBoundingClientRect(); };
+      // the text itself: a link's padded box reaches into the cell's padding without moving a letter
+      const ink = (cell) => {
+        const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+        const boxes = [];
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) { const r = document.createRange(); r.selectNodeContents(n); boxes.push(...r.getClientRects()); }
+        return boxes.length ? { left: Math.min(...boxes.map((b) => b.left)), right: Math.max(...boxes.map((b) => b.right)) } : cell.getBoundingClientRect();
+      };
       let least = 999;
       for (const tr of w.querySelectorAll('tr')) {
         const boxes = [...tr.children].map(ink);

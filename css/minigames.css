@@ -2114,7 +2114,7 @@ body .pg-games thead .arcade-sort { min-height: 44px; }
 /* "Play Gem Pairs" under the next achievement is a link: it looked like a line of text. */
 body .pg-page .pg-next-play a, body .pg-page .pg-ach-play { color: #5226d9; font-weight: 800; text-decoration: underline; display: inline-block; min-height: 24px; }
 body .pg-page .pg-week-left a { color: #5226d9; font-weight: 700; text-decoration: underline; display: inline-block; padding: 8px 0; } /* 24 px and more to press */
-body .pg-page .pg-history td a { color: #5226d9; font-weight: 700; display: inline-block; min-height: 24px; padding: 4px 0; }
+body .pg-page .pg-history td a { color: #5226d9; } /* its press room comes from the table links' rule (css/app.css) */
 body .pg-page .pg-ach-play { align-self: flex-start; padding: 10px 0; } /* a finger's height, at the card's foot */
 /* "Your arcade numbers": each fact on its own small card, so a dozen lines read as a board and not as a paragraph. */
 body .pg-page .arcade-stats { gap: 8px; align-items: stretch; }
