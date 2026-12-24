@@ -1,3 +1,7 @@
+## Games lane: Pack Rip plays through by keyboard (2026-12-24)
+
+After the fifth card, focus moves to Rip another. Before, it fell to the top of the page.
+
 ## Games lane: keyboard players keep their place in Hi-Lo and Scratch (2026-12-24)
 
 After a round started with Enter, focus is back on Deal or Buy card. Before, it fell to the top of the page, because these games hide the button during a round.
