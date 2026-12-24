@@ -2,6 +2,10 @@
 
 - Tap a table's number of rounds under Your games to see its moves in the chip history.
 
+## Art lane: a lacquered face on Ring Echo's wheel (2026-12-24)
+
+- The wheel's face is now rendered ivory and gold lacquer with raised brass spokes, pins and a hub ring, on the game and on its lobby card.
+
 ## Features lane: chip history by table (2026-12-24)
 
 - Your numbers can show the chip history of one table at a time, with the new "Where" picker.
