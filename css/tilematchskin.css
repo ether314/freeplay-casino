@@ -1,0 +1,22 @@
+/* Tile Match's tiles, rendered (art lane, 2026-12-24; assets/pieces/tmt-tiles.webp, tools/assets/tmt-tiles.py): ivory tiles with a domed circle or
+   a square block in red, blue, green or gold. The sheet is four colors across and circle above square, picked by the tile's data-face
+   (color * 2 + shape). The game's glyph stays in the page, unseen; its words stay on the tile. Loaded on demand by js/card-skin.js. */
+html body .game .tmt-die[data-face] {
+  background: url('../assets/pieces/tmt-tiles.webp') no-repeat 0 0 / 400% 200%;
+  border: 0; /* a border would show a sliver of the next cell of the sheet */
+  box-shadow: none;
+  justify-content: flex-end;
+  padding: 0 0 12%;
+  position: relative;
+}
+html body .game .tmt-die[data-face] b { position: absolute; visibility: hidden; }
+html body .game .tmt-die[data-face] small { color: #2a1c3f; font-weight: 800; width: min-content; line-height: 1; text-align: center; } /* two lines: the color, then the shape */
+@media (max-width: 340px) { html body .game .tmt-die[data-face] { padding-bottom: 14%; } }
+html body .game .tmt-die[data-face="1"] { background-position: 0 100%; }
+html body .game .tmt-die[data-face="2"] { background-position: 33.333% 0; }
+html body .game .tmt-die[data-face="3"] { background-position: 33.333% 100%; }
+html body .game .tmt-die[data-face="4"] { background-position: 66.667% 0; }
+html body .game .tmt-die[data-face="5"] { background-position: 66.667% 100%; }
+html body .game .tmt-die[data-face="6"] { background-position: 100% 0; }
+html body .game .tmt-die[data-face="7"] { background-position: 100% 100%; }
+html body .game .tmt-die[data-face].scoring { filter: drop-shadow(0 0 3px #ffd766) drop-shadow(0 0 9px rgba(242, 199, 92, 0.9)); }

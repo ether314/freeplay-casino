@@ -17,7 +17,7 @@ def opt(name, default):
     return argv[argv.index(name) + 1] if name in argv else default
 
 
-if "--finish" in argv:
+if __name__ == "__main__" and "--finish" in argv:
     import numpy as np
     from PIL import Image, ImageDraw, ImageFilter
 
@@ -86,7 +86,8 @@ from mathutils import Vector
 OUT = opt("--out", "/tmp/crown")
 SAMPLES = int(opt("--samples", "256"))
 SIZE = int(opt("--size", "1024"))
-os.makedirs(OUT, exist_ok=True)
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
 
 R = 1.5            # the crown's radius
 VALLEY = 0.78      # the wall's height between the points
@@ -327,10 +328,11 @@ def studio():
     ob.rotation_euler = (target - ob.location).to_track_quat("-Z", "Y").to_euler()
 
 
-for o in list(bpy.data.objects):
-    bpy.data.objects.remove(o, do_unlink=True)
-studio()
-build()
-bpy.context.scene.render.filepath = os.path.join(OUT, "crown.png")
-bpy.ops.render.render(write_still=True)
-print("wrote", bpy.context.scene.render.filepath)
+if __name__ == "__main__":  # tools/assets/flagship-covers.py loads this file for build(), material() and the crown's parts
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    studio()
+    build()
+    bpy.context.scene.render.filepath = os.path.join(OUT, "crown.png")
+    bpy.ops.render.render(write_still=True)
+    print("wrote", bpy.context.scene.render.filepath)

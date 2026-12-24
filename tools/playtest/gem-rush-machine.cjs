@@ -327,6 +327,7 @@ server.listen(0, '127.0.0.1', async () => {
     const played = await page.evaluate(async (names) => {
       const a = await import('/js/audio.js');
       const out = {};
+      for (let k = 0; k < 120 && a.getMode(); k++) await new Promise((r) => setTimeout(r, 100)); // a tension moment from the spins above holds its loop for up to 8 s
       for (const name of names) { a.setTrack(name); await new Promise((r) => setTimeout(r, 400)); out[name] = a.getState().track; }
       return out;
     }, Object.keys(titles));
@@ -486,9 +487,12 @@ server.listen(0, '127.0.0.1', async () => {
     });
     await page.waitForTimeout(150);
     const crestBg = await page.$eval('.bw.gem-tier .bw-inner', (x) => getComputedStyle(x, '::after').backgroundImage).catch(() => 'none');
-    check(/crest-gem(-\d+)?\.webp/.test(crestBg), 'the Gem Rush big-win card shows the winged crest');
+    check(/orn-gem-\d+\.webp/.test(crestBg), 'the Gem Rush big-win card shows the gem world\'s ornament');
+    await page.waitForTimeout(1100); // its pop-in (0.15 s + 0.8 s) moves it; the resting place is what is measured
+    const orn = await page.$eval('.bw.gem-tier .bw-inner', (x) => { const s = getComputedStyle(x, '::after'); return { end: parseFloat(s.top) + parseFloat(s.height), t: s.transform }; }).catch(() => null);
+    check(!!orn && orn.end <= 1 && orn.t === 'none', `the ornament sits above the word, not over it (its foot is ${orn?.end} px below the top of the card text, transform ${orn?.t})`);
     const crestAnim = await page.$eval('.bw.gem-tier .bw-inner', (x) => getComputedStyle(x, '::after').animationName).catch(() => 'none');
-    check(crestAnim.includes('gr-crest-glint'), `the crest shimmers while its card is up (animation: ${crestAnim})`);
+    check(crestAnim === 'bwpop', `the ornament pops in as the card appears (animation: ${crestAnim})`);
     const tapLine = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x, '::after').content).catch(() => 'none');
     check(/TAP TO CONTINUE/.test(tapLine), 'the Gem Rush big-win card says it can be tapped away');
     // the TAP TO CONTINUE plate pulses once when the card appears (round-fifteen item ID)
@@ -502,7 +506,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(titleLines === 1, `the Gem Rush card's title keeps one line at 320 px (${titleLines} line(s))`);
     // the card's rays take the win's colour (round-six item Y)
     const raysTone = await page.$eval('.bw.gem-tier .bw-rays', (x) => getComputedStyle(x).backgroundImage).catch(() => 'none');
-    check(raysTone.includes('200, 150, 255'), 'the big-win card rays take the win colour');
+    check(raysTone.includes('repeating-conic-gradient'), 'the big-win card has the gem world\'s rays');
     // the big-win amount glows in the same colour (round-fourteen item HC)
     const amountGlow = await page.$eval('.bw.gem-tier .bw-amount', (x) => getComputedStyle(x).filter).catch(() => 'none');
     check(amountGlow.includes('200, 150, 255'), 'the big-win amount glows in the win colour');
@@ -513,16 +517,16 @@ server.listen(0, '127.0.0.1', async () => {
     await page.evaluate(() => { document.querySelectorAll('.bw').forEach((el) => el.remove()); [...document.querySelectorAll('button, a')].find((b) => b.textContent.trim() === 'Paytable')?.click(); });
     await page.waitForSelector('.modal .paytable.gem-paytable', { timeout: 8000 });
     const titleAnim = await page.$eval('.modal:has(.paytable.gem-paytable) h2', (x) => getComputedStyle(x).animationName).catch(() => 'none');
-    check(titleAnim === 'gr-title-light', `the Paytable title takes a light pulse as it opens (animation: ${titleAnim})`);
+    check(titleAnim === 'none', `the Paytable title holds still in the light dialog (animation: ${titleAnim})`);
     // the paytable's rows rise in one after another on open (round-nine item CB)
     const rowAnim = await page.$$eval('.modal .paytable.gem-paytable tr', (rows) => rows.slice(1, 3).map((r) => getComputedStyle(r).animationName));
     check(rowAnim.every((n) => n === 'gr-row-in'), `the Paytable rows rise in as it opens (animation: ${rowAnim.join(', ')})`);
     // the crown row, the wild, carries a faint gold tint (round-fourteen item HB)
     const crownRow = await page.$eval('.modal .paytable.gem-paytable tbody tr:first-child', (r) => getComputedStyle(r).backgroundImage).catch(() => 'none');
-    check(crownRow.includes('255, 214, 90'), 'the crown (wild) row of the Paytable carries a faint gold tint');
+    check(crownRow.includes('255, 201, 40'), 'the crown (wild) row of the Paytable carries a faint gold tint');
     // the crown's five-of-a-kind figure is bolder and gold (round-sixteen item JB)
     const topPrize = await page.$eval('.modal .paytable.gem-paytable tbody tr:first-child td:last-child', (x) => ({ w: getComputedStyle(x).fontWeight, c: getComputedStyle(x).color })).catch(() => ({ w: '', c: '' }));
-    check(Number(topPrize.w) >= 800 && topPrize.c === 'rgb(255, 226, 122)', `the crown's five-of-a-kind figure is bolder and gold (weight ${topPrize.w}, colour ${topPrize.c})`);
+    check(Number(topPrize.w) >= 800 && topPrize.c === 'rgb(138, 82, 0)', `the crown's five-of-a-kind figure is bolder and dark gold (weight ${topPrize.w}, colour ${topPrize.c})`);
     // the Paytable's star note sits under a gold left rule (round-seven item AC)
     const starRule = await page.$$eval('.modal .paytable.gem-paytable > p', (ps) => { const p = ps.find((x) => /Star pays anywhere/.test(x.textContent)); return p ? getComputedStyle(p).borderLeftWidth : 'none'; });
     check(starRule === '3px', `the Paytable's star note has a gold left rule (${starRule})`);
@@ -677,7 +681,7 @@ server.listen(0, '127.0.0.1', async () => {
     check(pt3d, 'the 3D Gem Rush paytable takes the Gem Rush paytable styling');
     // OS (round-forty-four OS): the 3D Paytable's star line is teal too
     const starNote3d = await page.$eval('.modal .star-note', (e) => getComputedStyle(e).color).catch(() => '');
-    check(starNote3d === 'rgb(120, 240, 255)', `the 3D Paytable's star line is teal (${starNote3d})`);
+    check(starNote3d === 'rgb(82, 38, 217)', `the 3D Paytable's star line takes the accent ink (${starNote3d})`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     // a toast does not cover SPIN on the Gem Rush screen (round-twenty-three item RB)
@@ -708,7 +712,7 @@ server.listen(0, '127.0.0.1', async () => {
     let shower = 0, cardUp = false, still = null, coinsMax = 0, landedMax = 0;
     for (let i = 0; i < 60; i++) { await page.waitForTimeout(120); const sn = await page.evaluate(() => { const c = document.querySelector('.bw'); const cab = document.querySelector('.machine-gem-rush .cabinet'); return { canvas: document.querySelectorAll('canvas.fx-canvas').length, card: !!c, rumble: cab ? getComputedStyle(cab).animationName : 'none', rise: c ? getComputedStyle(c.querySelector('.bw-inner'), '::after').animationName : 'none', coins: document.querySelectorAll('.gr-coin').length, landed: document.querySelectorAll('.machine-gem-rush .hud-cell.landed').length, tagOn: !!document.querySelector('.machine-gem-rush .win-tag'), tag: document.querySelector('.machine-gem-rush .win-tag') ? getComputedStyle(document.querySelector('.machine-gem-rush .win-tag')).animationName : 'none' }; }); shower = Math.max(shower, sn.canvas); coinsMax = Math.max(coinsMax, sn.coins); landedMax = Math.max(landedMax, sn.landed); if (sn.card && !still) still = sn; if (sn.card) cardUp = true; if (cardUp && i > 4) break; }
     check(still && still.rumble === 'none', `under reduced motion the big-win cabinet does not rumble (animation: ${still?.rumble})`);
-    check(still && still.rise === 'none', `under reduced motion the big-win crest does not rise or shimmer (animation: ${still?.rise})`);
+    check(still && still.rise === 'none', `under reduced motion the big-win ornament does not pop (animation: ${still?.rise})`);
     check(still && still.tagOn && still.tag === 'none', `under reduced motion the win tag is on the reels and does not pop (tag present: ${still?.tagOn}, animation: ${still?.tag})`);
     // the 3D reels turn once under reduced motion (round-twenty-eight item XE). The spin is a JS tween, not a keyframe, so the rule is read in the code
     const gem3dSrc = fs.readFileSync(path.join(ROOT, 'js/games/gem3d.js'), 'utf8');
@@ -994,10 +998,12 @@ server.listen(0, '127.0.0.1', async () => {
         const prev = el.textContent;
         el.textContent = '3× Emerald · 4× Ruby · 3× Gold bars · 3 wins on one cell';
         const cs = getComputedStyle(el); const h = el.getBoundingClientRect().height; const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2; const pads = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        const rg = document.createRange(); rg.selectNodeContents(el); const rects = [...rg.getClientRects()]; const box = el.getBoundingClientRect();
+        const lines = new Set(rects.map((r) => Math.round(r.top))).size; const inside = rects.every((r) => r.top >= box.top - 1 && r.bottom <= box.bottom + 1);
         el.textContent = prev;
-        return { h, twoLines: h <= 2 * lh + pads + 2 };
+        return { h, lines, twoLines: lines <= 2 && inside };
       });
-      check(longLine.twoLines, `the longest paying win line stays within two lines at 320 px (${Math.round(longLine.h)} px)`);
+      check(longLine.twoLines, `the longest paying win line stays within two lines at 320 px (${longLine.lines} lines in ${Math.round(longLine.h)} px)`);
       check(mergedCC.length === 1 && Math.abs(amountOf(mergedCC[0]) - sumCC) < 0.006, `three line wins through one cell make one tag with their sum at 320 px (${mergedCC.join(', ')}; the wins total ${sumCC.toFixed(2)})`);
       // GC (round-thirty-seven item GC): the merged tag's figures are at least 11 px at 320 px
       const tagFontFlat = await page.$eval('.machine-gem-rush .win-tag', (e) => parseFloat(getComputedStyle(e).fontSize)).catch(() => 0);
@@ -1425,7 +1431,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.evaluate(() => [...document.querySelectorAll('button, a')].find((x) => x.textContent.trim() === 'Paytable')?.click());
     await page.waitForSelector('.modal .star-note', { timeout: 8000 }).catch(() => {});
     const starNoteColour = await page.$eval('.modal .star-note', (e) => getComputedStyle(e).color).catch(() => '');
-    check(starNoteColour === 'rgb(120, 240, 255)', `the Paytable's star line is teal (${starNoteColour})`);
+    check(starNoteColour === 'rgb(82, 38, 217)', `the Paytable's star line takes the accent ink (${starNoteColour})`);
     await page.keyboard.press('Escape');
     // QA (round-forty-five QA): a landing star sweeps teal: the direct check reads the ::before of a landing reel that holds a star
     const landTeal = await page.evaluate(() => {
@@ -1518,6 +1524,19 @@ server.listen(0, '127.0.0.1', async () => {
     check(!!tileSA && tileSA.includes('hue-rotate'), `Gem Rush Boost's lobby tile is warm (filter: ${tileSA})`);
     const tileBaseSA = await lobbyPage.evaluate(() => { const img = document.querySelector('.art:not(.art-boost) img[src*="tile-gem-rush"]'); return img ? getComputedStyle(img).filter : null; });
     check(!!tileBaseSA && !tileBaseSA.includes('hue-rotate'), `the base Gem Rush tile keeps its gold (filter: ${tileBaseSA})`);
+    // the flagship tiles draw their rendered covers (tools/assets/flagship-covers.py): filling the art box, sharp at its size, nothing laid over them
+    const covers = await lobbyPage.evaluate(async () => {
+      const out = [];
+      for (const [id, name] of [['slots', 'tile-gem-rush-cover'], ['gem3d', 'tile-gem3d-cover'], ['vaultrush', 'tile-vault-cover'], ['slotsboost', 'tile-gem-rush-cover'], ['vaultboost', 'tile-vault-cover']]) {
+        const tile = document.querySelector(`a.tile[href="#/${id}"]`); tile?.scrollIntoView({ block: 'center' });
+        for (let k = 0; k < 50 && !tile?.querySelector('.art img')?.naturalWidth; k++) await new Promise((r) => setTimeout(r, 100));
+        const art = tile?.querySelector('.art'); const img = art?.querySelector('img');
+        const box = art?.getBoundingClientRect(); const pic = img?.getBoundingClientRect();
+        out.push({ id, ok: !!img && img.currentSrc.includes(name) && img.naturalWidth >= Math.round(box.width * devicePixelRatio) && Math.abs(pic.width - box.width) < 1.5 && Math.abs(pic.height - box.height) < 1.5 && getComputedStyle(art, '::before').content === 'none' });
+      }
+      return out;
+    });
+    check(covers.every((c) => c.ok), `the flagship tiles draw their covers, edge to edge and sharp (${covers.filter((c) => !c.ok).map((c) => c.id).join(', ') || 'all five'})`);
     // BQ (round-fifty-five item BQ): Boost's lobby tile shimmers (its own copper keyframes; the filter moves between two reads), and holds still under reduced motion with its hue turn
     const shimmerBQ = await lobbyPage.evaluate(() => { const i = document.querySelector('.art-boost img[src*="tile-gem-rush"]'); return i ? getComputedStyle(i).animationName : null; });
     const bqF1 = await lobbyPage.evaluate(() => getComputedStyle(document.querySelector('.art-boost img[src*="tile-gem-rush"]')).filter);
@@ -1535,7 +1554,7 @@ server.listen(0, '127.0.0.1', async () => {
     const badgeQZ = await lobbyPage.evaluate(() => { const b = document.querySelector('.tile-frame:has(> .art-boost) > .badge'); if (!b) return null; const cs = getComputedStyle(b); return { border: cs.borderTopColor, bg: cs.backgroundImage, text: cs.color, text0: b.textContent }; });
     check(!!badgeQZ && badgeQZ.border === 'rgb(224, 154, 90)' && badgeQZ.bg.includes('rgb(138, 66, 32)') && badgeQZ.text === 'rgb(255, 224, 192)', `Gem Rush Boost's BOOSTED badge is bronze (border ${badgeQZ?.border}, text ${badgeQZ?.text}, label ${badgeQZ?.text0})`);
     const badgeOtherQZ = await lobbyPage.evaluate(() => { const b = document.querySelector('.tile-frame:not(:has(> .art-boost)) > .badge'); return b ? getComputedStyle(b).borderTopColor : null; });
-    check(badgeOtherQZ === 'rgb(217, 164, 65)', `another tile's badge keeps its gold rim (border ${badgeOtherQZ})`);
+    check(!!badgeOtherQZ && badgeOtherQZ !== 'rgb(224, 154, 90)', `another tile's badge is not bronze (border ${badgeOtherQZ})`);
     // QT (round-sixty-four item QT): the Boost tile's BOOSTED badge pulses once when the tile first shows
     const badgeQT = await lobbyPage.evaluate(() => { const b = document.querySelector('.tile-frame:has(> .art-boost) > .badge'); return b ? getComputedStyle(b).animationName : null; });
     check(badgeQT === 'gr-badge-once', `Gem Rush Boost's BOOSTED badge pulses once when the tile first shows (animation ${badgeQT})`);
@@ -1607,11 +1626,11 @@ server.listen(0, '127.0.0.1', async () => {
     await page.locator('button.link', { hasText: 'Paytable' }).first().click();
     await page.waitForSelector('.paytable.gem-paytable.gem-boost img', { timeout: 8000 }).catch(() => {});
     const haloUZ = await page.evaluate(() => { const i = document.querySelector('.paytable.gem-paytable.gem-boost img'); return i ? getComputedStyle(i).filter : null; });
-    check(!!haloUZ && haloUZ.includes('255, 160, 90'), `Gem Rush Boost's Paytable gems have an amber halo (filter ${String(haloUZ).slice(0, 80)})`);
+    check(!!haloUZ && haloUZ.includes('90, 30, 0'), `Gem Rush Boost's Paytable gems have a warm shadow (filter ${String(haloUZ).slice(0, 80)})`);
     // VD (round-fifty-four item VD): the Boost Paytable's title glows copper once its entry animation has ended
     await page.waitForFunction(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) h2'); return !!h && getComputedStyle(h).filter.includes('0.6)'); }, null, { timeout: 4000 }).catch(() => {});
     const titleVD = await page.evaluate(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) h2'); if (!h) return null; const cs = getComputedStyle(h); return { anim: cs.animationName, filter: cs.filter }; });
-    check(!!titleVD && titleVD.anim === 'gr-title-light-boost' && titleVD.filter.includes('255, 160, 90'), `Gem Rush Boost's Paytable title glows copper (animation ${titleVD?.anim}; filter ${String(titleVD?.filter).slice(0, 60)})`);
+    check(!!titleVD && titleVD.anim === 'none' && titleVD.filter === 'none', `Gem Rush Boost's Paytable title is plain in the light dialog (animation ${titleVD?.anim}; filter ${String(titleVD?.filter).slice(0, 60)})`);
     // KG (round-fifty-six item KG): the Boost Paytable's top row is copper-tinted
     // T68-E (round sixty-eight, item T68-E): the star note's rule on Boost's Paytable is copper, as its title, top row and halo are; the star's teal text stays
     const starRuleE = await page.evaluate(() => { const n = document.querySelector('.modal:has(.paytable.gem-paytable.gem-boost) .paytable.gem-paytable > p:nth-of-type(2)'); return n ? getComputedStyle(n).borderLeftColor : null; });
@@ -1758,12 +1777,12 @@ server.listen(0, '127.0.0.1', async () => {
     await page.locator('button.link', { hasText: 'Paytable' }).first().click();
     await page.waitForSelector('.paytable.gem-paytable img', { timeout: 8000 }).catch(() => {});
     const haloBaseUZ = await page.evaluate(() => { const i = document.querySelector('.paytable.gem-paytable img'); return i ? { filter: getComputedStyle(i).filter, boost: !!document.querySelector('.paytable.gem-boost') } : null; });
-    check(!!haloBaseUZ && haloBaseUZ.filter.includes('255, 226, 138') && !haloBaseUZ.boost, `the base Paytable's gems keep their gold halo (filter ${String(haloBaseUZ?.filter).slice(0, 80)})`);
+    check(!!haloBaseUZ && haloBaseUZ.filter.includes('70, 40, 10') && !haloBaseUZ.boost, `the base Paytable's gems keep their own shadow (filter ${String(haloBaseUZ?.filter).slice(0, 80)})`);
     await page.waitForFunction(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable) h2'); return !!h && getComputedStyle(h).filter.includes('0.6)'); }, null, { timeout: 4000 }).catch(() => {});
     const titleBaseVD = await page.evaluate(() => { const h = document.querySelector('.modal:has(.paytable.gem-paytable) h2'); return h ? { anim: getComputedStyle(h).animationName, filter: getComputedStyle(h).filter } : null; });
-    check(!!titleBaseVD && titleBaseVD.anim === 'gr-title-light' && titleBaseVD.filter.includes('255, 226, 138'), `the base Paytable title keeps its gold glow (animation ${titleBaseVD?.anim}; filter ${String(titleBaseVD?.filter).slice(0, 60)})`);
+    check(!!titleBaseVD && titleBaseVD.anim === 'none' && titleBaseVD.filter === 'none', `the base Paytable title is plain in the light dialog (animation ${titleBaseVD?.anim}; filter ${String(titleBaseVD?.filter).slice(0, 60)})`);
     const rowBaseKG = await page.evaluate(() => { const r = document.querySelector('.modal:has(.paytable.gem-paytable) tbody tr:first-child'); return r ? getComputedStyle(r).backgroundImage : null; });
-    check(!!rowBaseKG && rowBaseKG.includes('rgba(255, 214, 90') && !rowBaseKG.includes('rgba(255, 150, 80'), `the base Paytable top row keeps its gold tint (background ${String(rowBaseKG).slice(0, 80)})`);
+    check(!!rowBaseKG && rowBaseKG.includes('rgba(255, 201, 40') && !rowBaseKG.includes('rgba(255, 150, 80'), `the base Paytable top row keeps its gold tint (background ${String(rowBaseKG).slice(0, 80)})`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
     const heapBaseVA = await page.evaluate(() => {
@@ -1825,7 +1844,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForTimeout(150);
     const crestBoost = await page.$eval('.bw.gem-tier .bw-inner', (x) => { const s = getComputedStyle(x, '::after'); return [s.backgroundImage, s.filter]; }).catch(() => ['none', 'none']);
     await page.evaluate(() => document.querySelectorAll('.bw.gem-tier').forEach((b) => b.remove()));
-    check(/crest-gem-boost(-\d+)?\.webp/.test(crestBoost[0]) && crestBoost[1].includes('255, 150, 80'),`Boost's big-win card shows the copper crest (${crestBoost.join(' / ').slice(0, 160)})`);
+    check(/orn-gem-\d+\.webp/.test(crestBoost[0]), `Boost's big-win card shows the gem world's ornament (${crestBoost.join(' / ').slice(0, 160)})`);
     check(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   } catch (e) {
     check(false, `the check ran to the end (${e.message.split('\n')[0]})`);

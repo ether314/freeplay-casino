@@ -487,7 +487,8 @@ def pbr(name, color=(0.8, 0.8, 0.8), image=None, tint=None, metallic=0.0, rough=
     return m
 
 
-def tile_picture(rotor_png, out_png):
+def dressed_wheel(rotor_png):
+    """The finished wheel with its ball in pocket 17, lacquered, in a fresh scene (tools/assets/flagship-covers.py uses it too)."""
     s = reset()
     lathes, rotor, bowl = wheel_objects()
     wood_png = os.path.join(OUT, 'bowl.webp')
@@ -516,6 +517,11 @@ def tile_picture(rotor_png, out_png):
         p.use_smooth = True
     ball.data.materials.append(pbr('ball', color=(0.92, 0.89, 0.80), rough=0.16, coat=1.0))
     studio(camera=False)
+    return s
+
+
+def tile_picture(rotor_png, out_png):
+    s = dressed_wheel(rotor_png)
     bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, -0.455))
     floor = bpy.context.object
     floor.is_shadow_catcher = True
@@ -580,4 +586,5 @@ def main():
         print('wrote', TILE, os.path.getsize(TILE), 'bytes')
 
 
-main()
+if __name__ == '__main__':
+    main()

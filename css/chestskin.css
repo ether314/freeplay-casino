@@ -2,7 +2,7 @@
    js/card-skin.js loads this once one of them is on screen. */
 
 /* The lobby strip: a small shut chest on the button, and in place of the drawn boxes a chest that shakes, then stands open on its gold. */
-html body .pg-strip-chest { position: relative; }
+html body .pg-chip.pg-strip-chest { position: relative; padding-left: 46px; } /* room for the chest beside the words: without it the picture sat on "Open". Two classes, to beat .pg-strip .pg-chip */
 html body .pg-strip-chest::before { content: ''; position: absolute; left: 6px; top: 50%; width: 36px; height: 30px; margin-top: -15px; background: url(../assets/chest/chest-closed.webp) center / contain no-repeat; pointer-events: none; }
 html body .pg-strip-chest::after { content: ''; position: absolute; width: 0; height: 0; background-image: url(../assets/chest/chest-open.webp); } /* fetched before the press */
 html body .pg-chest-fx.pg-chest-fx { width: 132px; height: 110px; margin: -68px 0 0 -66px; }

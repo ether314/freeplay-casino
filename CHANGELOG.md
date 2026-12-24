@@ -1,3 +1,45 @@
+## Features lane: a restored export keeps today's progress (2026-12-24)
+
+- A progress file now carries today's table-challenge count and your last mini-game.
+
+## Features lane: easier reading on wide screens (2026-12-24)
+
+- Long notes on Arcade and Your numbers wrap sooner on a wide screen.
+
+## Features lane: no blank boards on a slow connection (2026-12-24)
+
+- A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
+
+## Art lane: rendered covers for Roulette, Plinko and Crash (2026-12-24)
+
+- The lobby cards for European Roulette and Crash (and their Boosts) were screenshots in a gold frame, and Plinko's was a small board on flat rays. All are now full rendered scenes: the game's own roulette wheel on green felt with stacked chips, a peg board with balls falling into its pockets, and a rocket climbing its curve through a night sky (`tools/assets/flagship-covers.py`; 11 to 34 KB each).
+
+## Art lane: real-looking loose gems (2026-12-24)
+
+- The diamond, gold, ruby and emerald in Gem Catch, Gem Dig, Gem Pairs, Whack-a-Gem and Bracket Pick now sparkle like cut stones.
+
+## Art lane: cut gems for Color Runs (2026-12-24)
+
+- Color Runs deals real-looking stones: a round ruby, a triangular sapphire and a square emerald in gold.
+
+## Art lane: rendered covers for Gem Rush, Gem Rush 3D and Vault Rush (2026-12-24)
+
+- The three flagship slots have full 3D covers in the lobby: a crown on a hoard of gold coins and cut stones, a slot window with three real reel
+  drums, and a vault door standing open on stacked gold bars. Their Boosts wear the same pictures.
+- The small winged crest in the corner of the Gem Rush tiles is gone, and about 1.2 MB of pictures nothing draws any more were removed.
+
+## Art lane: a walnut board and glass pawn for Ropes and Slides (2026-12-24)
+
+- The squares are inlaid walnut, and a red glass pawn stands on the square you reach.
+
+## Art lane: real dice on the face buttons (2026-12-24)
+
+- Double Pick and Triple Pick show six rendered dice, face on, to choose from.
+
+## Art lane: the Chest button reads clearly again (2026-12-24)
+
+- The little chest picture no longer covers the word "Open" on the lobby's Chest button.
+
 ## Features lane: your place in the Arcade (2026-12-24)
 
 - Coming back to Arcade from a game, you land on that game's card.
@@ -7,9 +49,22 @@
 - In the card games, dealt cards no longer lie across the wooden rail, on phones, sideways phones or desktop.
 - On the smallest phones, cards that were drawn 29 px wide are now full size (five-card rows a little under).
 
+## Art lane: rendered lobby cards for Coin Flip, Video Poker and Respin Wheel (2026-12-24)
+
+- Their cards in the lobby (and the Boost ones) are now renders: a tossed gold coin, a held royal flush and the twelve-sector wheel.
+
 ## Features lane: from your history back to the game (2026-12-24)
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
+
+## Art lane: the Gem Rush big-win gems stay clear of the words (2026-12-24)
+
+- On a Gem Rush big win the three gems above the card had slid down over the win's title. They sit above it again.
+- With reduced motion on, the ornament on any slot's big-win card now appears without popping in.
+
+## Art lane: rendered tiles for Tile Match (2026-12-24)
+
+- Tile Match's tiles are now ivory with a domed circle or a square block in red, blue, green or gold.
 
 ## Art lane: a crown for Video Poker's big wins (2026-12-24)
 

@@ -27,6 +27,10 @@
 //   --table      with --listed: each paying round must be a value of the table this route and mode should pay: PAYS, BOOST_PAYS,
 //                WILD_PAYS or BOOST_WILD_PAYS, else PAY, MULTIPLES, MULTIPLE, VALUES or PRIZES with the same prefixes (ONTABLE,
 //                OFFTABLE, NOTABLE where the game has no such table, SUMS where a round adds several wins). Exit 1 on OFFTABLE.
+//   --switch     instead of leaving, keep flipping the Calm/Wild switch while a round is open: the choice must not move (SWITCHED) and
+//                the round must pay what it pays left alone (DIFF). Exit 1 on either. NOWILD where there is no switch.
+//   --meddle     instead of leaving, keep pressing the chips, ½, 2×, Clear, the choices and any slider or number box while a round is
+//                open: the round must stake and pay what it does left alone (DIFF, read by hand where a choice is a decision of the round).
 //   --wild       with any of the above: switch the game to its Wild pay table first (NOWILD where there is none)
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
@@ -341,6 +345,91 @@ async function doubleCheck(browser, base, id) {
   return { id, verdict: 'SAME' };
 }
 
+// --switch: the same seeded round left alone, and with the player pressing the other pay table over and over until it ends.
+async function switchCheck(browser, base, id) {
+  const play = async (flip) => {
+    const { ctx, page, errors } = await open(browser, base, id, 1, false);
+    try {
+      if (!(await page.evaluate(() => !!document.querySelector('main .game [data-risk="wild"]')))) return { nowild: true };
+      if (!(await placeStake(page, id, 1))) return { nobet: true, errors };
+      if (flip) await page.evaluate(() => {
+        window.__switched = 0;
+        setInterval(() => {
+          const other = document.querySelector('main .game [data-risk][aria-checked="false"]');
+          if (!other) return;
+          const open = window.__lc.rounds() === 0;
+          other.click();
+          if (open && other.getAttribute('aria-checked') === 'true') window.__switched++;
+        }, 25);
+      });
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) {
+        await sleep(30);
+        const r = await step(page, null, 15000, false);
+        if (r.done) finished = true; else if (r.timeout) break;
+      }
+      await sleep(1500);
+      return { finished, errors, ...(await page.evaluate(() => ({ end: window.__lc.balance(), staked: window.__lc.wagered(), switched: window.__switched || 0 }))) };
+    } finally { await ctx.close(); }
+  };
+  const still = await play(false);
+  if (still.nowild) return { id, verdict: 'NOWILD' };
+  if (still.nobet) return { id, verdict: 'NOBET' };
+  const moved = await play(true);
+  const errors = [...still.errors, ...moved.errors];
+  if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+  const note = `left alone: staked ${still.staked} ends ${still.end} finished ${still.finished}; switching: staked ${moved.staked} ends ${moved.end} finished ${moved.finished}, changed ${moved.switched} times mid-round`;
+  if (moved.switched) return { id, verdict: 'SWITCHED', note };
+  if (still.staked !== moved.staked || still.end !== moved.end || still.finished !== moved.finished) return { id, verdict: 'DIFF', note };
+  return { id, verdict: 'SAME' };
+}
+
+// --meddle: the same seeded round left alone, and with the player changing the bet and the choices until it ends.
+async function meddleCheck(browser, base, id) {
+  const play = async (meddle) => {
+    const { ctx, page, errors } = await open(browser, base, id, 1, false);
+    try {
+      if (!(await placeStake(page, id, 1))) return { nobet: true, errors };
+      if (meddle) await page.evaluate(() => {
+        window.__meddled = 0;
+        window.__touched = new Set();
+        let n = 0;
+        setInterval(() => {
+          if (window.__lc.rounds() !== 0) return;
+          const root = document.querySelector('main .game') || document.querySelector('main');
+          const list = [...root.querySelectorAll('button, input, select')].filter((e) => !e.disabled && e !== window.__primary && window.__lc.visible(e)
+            && (e.matches('input[type=range], input[type=number], select, .chip, [role=radio][aria-checked=false], [aria-pressed]')
+              || /^(½|2×|clear|max)/i.test(e.textContent.trim()))
+            && !/auto|turbo|sound|mute|paytable|rules|binder/i.test(e.textContent + ' ' + (e.getAttribute('aria-label') || '')));
+          if (!list.length) return;
+          const e = list[n++ % list.length];
+          window.__meddled++;
+          window.__touched.add((e.textContent.trim() || e.getAttribute('aria-label') || e.tagName).slice(0, 20));
+          if (e.tagName === 'INPUT') { e.value = String(e.value === e.max ? e.min : e.max || Number(e.value) + 1); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }
+          else if (e.tagName === 'SELECT') { e.selectedIndex = (e.selectedIndex + 1) % e.options.length; e.dispatchEvent(new Event('change', { bubbles: true })); }
+          else e.click();
+        }, 25);
+      });
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) {
+        await sleep(30);
+        const r = await step(page, null, 15000, false);
+        if (r.done) finished = true; else if (r.timeout) break;
+      }
+      await sleep(1500);
+      return { finished, errors, ...(await page.evaluate(() => ({ end: window.__lc.balance(), staked: window.__lc.wagered(), meddled: window.__meddled || 0, touched: [...(window.__touched || [])].slice(0, 8).join(' | ') }))) };
+    } finally { await ctx.close(); }
+  };
+  const still = await play(false);
+  if (still.nobet) return { id, verdict: 'NOBET' };
+  const moved = await play(true);
+  const errors = [...still.errors, ...moved.errors];
+  if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+  const note = `left alone: staked ${still.staked} ends ${still.end} finished ${still.finished}; meddled: staked ${moved.staked} ends ${moved.end} finished ${moved.finished}, ${moved.meddled} presses (${moved.touched})`;
+  if (still.staked !== moved.staked || still.end !== moved.end || still.finished !== moved.finished) return { id, verdict: 'DIFF', note };
+  return { id, verdict: moved.meddled ? 'SAME' : 'LOCKED' };
+}
+
 async function moneyCheck(browser, base, id) {
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `multi-step: ${OWN_CHECK[id]} checks its payments` };
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
@@ -474,6 +563,8 @@ async function check(browser, base, id) {
   if (opt.break) return breakCheck(browser, base, id);
   if (opt.double) return doubleCheck(browser, base, id);
   if (opt.rotate) return rotateCheck(browser, base, id);
+  if (opt.switch) return switchCheck(browser, base, id);
+  if (opt.meddle) return meddleCheck(browser, base, id);
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
   // the finished rounds of one seed that paid something, then leaving at each point of each; null when the seed never pays
@@ -559,6 +650,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || (opt.rotate && tally.DIFF) ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.OVERSTATED || tally.UNSTATED || tally.OFFTABLE || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || tally.SWITCHED || ((opt.rotate || opt.switch || opt.meddle) && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });

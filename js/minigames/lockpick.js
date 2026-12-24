@@ -4,7 +4,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame } from './frame.js';
+import { frame, preload } from './frame.js';
 import * as cue from './cue.js';
 import { resultGlow, chipBurst } from '../fx.js';
 
@@ -22,6 +22,7 @@ const MARKS = { higher: '▲', lower: '▼', right: '✓' };
 const markTile = (hint, digit) => h('span', { class: 'lp-mark ' + hint }, digit === null ? MARKS[hint] : `${digit}\u2009${MARKS[hint]}`);
 
 export function mount(root, ctx) {
+  preload(['assets/lockpick/dials.webp']);
   const fr = frame({
     title: 'Lockpick',
     timeLabel: 'Guesses',

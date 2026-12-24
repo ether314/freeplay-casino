@@ -280,6 +280,86 @@ server.listen(0, async () => {
   }
   ok('roulette: the chip stacks');
 
+  // Tile Match's dealt tiles wear the render picked by their face (css/tilematchskin.css)
+  {
+    const page = await open('tilematch', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/tilematchskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('tilematch: css/tilematchskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForFunction(() => document.querySelectorAll('.tmt-die[data-face]').length === 4, null, { timeout: 8000 }).catch(() => fail('tilematch: four tiles were not dealt'));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.tmt-die[data-face]')].filter((e) => !getComputedStyle(e).backgroundImage.includes('pieces/tmt-tiles.webp')).length);
+    if (bad) fail(`tilematch: ${bad} dealt tiles without the render`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/tmt-tiles.webp'] !== 200) fail(`tilematch: assets/pieces/tmt-tiles.webp came back ${page.hits['/assets/pieces/tmt-tiles.webp']}`);
+    if (page.errs.length) fail(`tilematch: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('tilematch: the rendered tiles');
+
+  // The lobby's Chest button keeps its words clear of the little chest picture (css/chestskin.css)
+  for (const [w, h] of [[1280, 800], [320, 640]]) {
+    const page = await open('', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/chestskin.css"]')?.sheet, null, { timeout: 8000 }).catch(() => fail('lobby: css/chestskin.css did not load'));
+    const gap = await page.evaluate(() => {
+      const b = document.querySelector('.pg-strip-chest'); if (!b) return null;
+      const s = getComputedStyle(b, '::before'); const end = parseFloat(s.left) + parseFloat(s.width);
+      const range = document.createRange(); range.selectNodeContents(b);
+      return Math.min(...[...range.getClientRects()].filter((r) => r.width > 4).map((r) => r.left)) - b.getBoundingClientRect().left - end;
+    });
+    if (gap === null || gap < 0) fail(`lobby at ${w}: the chest picture covers the button's words (${gap})`);
+    if (page.errs.length) fail(`lobby: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('lobby: the chest button reads clear of its picture');
+
+  // Double Pick's and Triple Pick's face buttons show the face-on dice renders (css/facepickskin.css)
+  for (const route of ['doublepick', 'triplepick']) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/facepickskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/facepickskin.css did not load`));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.dp-face')].map((e) => { const s = getComputedStyle(e, '::before'); return s.backgroundImage.includes('pieces/face-dice.webp') ? s.backgroundPositionX : 'none'; }).join(' '));
+    if (got !== '0px 20% 40% 60% 80% 100%') fail(`${route}: the face buttons show ${got}`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/face-dice.webp'] !== 200) fail(`${route}: assets/pieces/face-dice.webp came back ${page.hits['/assets/pieces/face-dice.webp']}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('face picker: six face-on dice');
+
+  // Ropes and Slides' squares are walnut renders and a glass pawn stands on the current one (css/ropeslidesskin.css)
+  {
+    const page = await open('ropeslides', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/ropeslidesskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('ropeslides: css/ropeslidesskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForSelector('.rsl-sq.tok', { timeout: 8000 }).catch(() => fail('ropeslides: no square is marked'));
+    const got = await page.evaluate(() => ({
+      plain: [...document.querySelectorAll('.rsl-sq')].every((e) => getComputedStyle(e).backgroundImage.includes('pieces/rsl-tiles.webp')),
+      pawn: getComputedStyle(document.querySelector('.rsl-sq.tok'), '::after').backgroundImage.includes('pieces/rsl-pawn.webp'),
+    }));
+    if (!got.plain || !got.pawn) fail(`ropeslides: squares ${got.plain}, pawn ${got.pawn}`);
+    await page.waitForTimeout(300);
+    for (const f of ['rsl-tiles', 'rsl-pawn']) if (page.hits[`/assets/pieces/${f}.webp`] !== 200) fail(`ropeslides: assets/pieces/${f}.webp came back ${page.hits[`/assets/pieces/${f}.webp`]}`);
+    if (page.errs.length) fail(`ropeslides: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('ropeslides: walnut squares and the pawn');
+
+  // Color Runs' dealt gems are the cut-stone renders, each color its own cut (css/gemcutskin.css)
+  {
+    const page = await open('colorruns', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/gemcutskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('colorruns: css/gemcutskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForFunction(() => document.querySelectorAll('.cr-gem[data-c]').length === 7, null, { timeout: 8000 }).catch(() => fail('colorruns: seven gems were not dealt'));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.cr-gem[data-c]')].filter((e) => { const s = getComputedStyle(e); return !s.backgroundImage.includes('pieces/cut-gems.webp') || s.backgroundPositionX !== ['0px', '50%', '100%'][+e.dataset.c]; }).length);
+    if (bad) fail(`colorruns: ${bad} gems show the wrong stone`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/cut-gems.webp'] !== 200) fail(`colorruns: assets/pieces/cut-gems.webp came back ${page.hits['/assets/pieces/cut-gems.webp']}`);
+    if (page.errs.length) fail(`colorruns: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('colorruns: the cut gems');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

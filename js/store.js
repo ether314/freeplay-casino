@@ -654,6 +654,9 @@ export function exportProgress() {
     week: s.week,
     lastWeek: s.lastWeek, // the summary of the last week with any play
     stats: s.stats, // lifetime counters: rounds, days on the floor, picks, chests (a file never lowers them)
+    day: s.day, // with the count below: today's table challenge goes on where it was
+    roundsToday: s.roundsToday,
+    lastGame: s.lastGame,
   };
 }
 
@@ -687,6 +690,9 @@ export function importProgress(raw) {
     for (const k of Object.keys(g)) here[k] = Math.max(here[k] || 0, g[k]);
   }
   if (state.history.length === 0) state.history = clean.history;
+  // rounds played today count towards today's challenge; a file from another day says nothing about today
+  if (clean.day === today()) state.roundsToday = Math.max(state.roundsToday, clean.roundsToday);
+  state.lastGame ||= clean.lastGame;
   state.dailyBonusDay = [state.dailyBonusDay, clean.dailyBonusDay].filter(Boolean).sort().pop() || null;
   state.challengeDay = [state.challengeDay, clean.challengeDay].filter(Boolean).sort().pop() || null;
   state.chestDay = [state.chestDay, clean.chestDay].filter(Boolean).sort().pop() || null;

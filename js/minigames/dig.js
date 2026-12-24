@@ -27,7 +27,7 @@ export function placeGems(rand = Math.random) {
 }
 
 export function mount(root, ctx) {
-  preload(['assets/pieces/gem-diamond.webp', 'assets/gemdig/diamond.webp']);
+  preload(['assets/pieces/gem-diamond.webp', 'assets/gemdig/diamond.webp', 'assets/gemdig/plates.webp']);
   const fr = frame({
     title: 'Gem Dig',
     timeLabel: 'Digs left',

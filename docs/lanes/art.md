@@ -17834,3 +17834,34 @@ TAKEN bold-lovelace (2026-12-24): items 1 to 3.
 TAKEN session 1 (2026-12-24): Tile Match's eight tiles (glossy 3D shapes on ivory).
 
 RESULT 2026-12-24 (bold-lovelace, round 3): item 1 shipped: card rows stay inside the rail at 14 screen sizes (css/feltskin.css; check: tools/playtest/card-rail.cjs, which also fails on a card drawn under 40 px). No main action button moved at 844x390, 667x375, 320x568 or 375x667. It also lifts css/app.css's 0.45 card scale at 340 px and narrower (cross-lane, ui).
+
+DONE session 1: Tile Match's tiles (tools/assets/tmt-tiles.py, css/tilematchskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): rendered lobby covers for Coin Flip, Respin Wheel and Video Poker (game-covers.py).
+RESULT 2026-12-24 (galileo): the two Gem Rush checks FOUND open are green (gem-rush-machine 356, gem-rush-tile-crest 2). 16 of the 18 were superseded designs (light Paytable, slot win worlds, a fixed-height win strip, three links per game); their assertions now say what the pages do today. Two were real: an older css/scene.css transform on `.bw.gem-tier .bw-inner::after` added to css/slotwin.css's ornament and laid it over the title, and its reduced-motion rule lost on specificity. Both fixed in tools/assets/slot-themes.py; the check fails on the old sheet.
+TAKEN galileo (2026-12-24): rendered lobby covers for the three flagship slots, Gem Rush, Gem Rush 3D and Vault Rush, with their Boosts (tools/assets/flagship-covers.py).
+
+DONE session 1: covers for Coin Flip, Video Poker and Respin Wheel (game-covers.py s_coinflip/s_videopoker/s_respinwheel; art-checks --quick passes). The only lobby card left without a render is Pretty Girls (drawn keepers, left alone).
+FIXED session 1 (2026-12-24): bold-lovelace, the lobby Chest button's picture covered "Open" (.pg-strip .pg-chip outranked the sheet); css/chestskin.css now pads .pg-chip.pg-strip-chest. Check: stage-skin --only felt.
+
+TAKEN session 1 (2026-12-24): face-on dice for Double Pick's and Triple Pick's face buttons.
+TAKEN session 1 (2026-12-24): face-on dice for Double Pick's and Triple Pick's face buttons.
+DONE session 1: face-on dice (tools/assets/face-dice.py, css/facepickskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): Ropes and Slides' board squares (inlaid walnut) and a pawn for the current square.
+DONE session 1: Ropes and Slides' squares and pawn (tools/assets/rsl-board.py, css/ropeslidesskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): Color Runs' three cut gems (round ruby, trillion sapphire, square emerald).
+RESULT 2026-12-24 (galileo): the flagship covers shipped (tools/assets/flagship-covers.py, js/lobby.js flagCover; 8 to 38 KB each). Decision: the tile crest is retired, as the cover carries the crown (rejected: keeping it over the render, where it read as a small fan). With it went the dead winged big-win crest rules (slotwin.css replaced that card on 2026-12-14), the crest and old tile images, their generators and the three scripts that only measured them; gem-rush-machine now checks the covers.
+TAKEN galileo (2026-12-24): rendered lobby covers for European Roulette, Plinko and Crash, with their Boosts (more scenes in tools/assets/flagship-covers.py).
+
+DONE session 1: Color Runs' cut gems (tools/assets/cut-gems.py, css/gemcutskin.css; check: stage-skin --only felt). The foil dish behind each stone is what gives the sparkle: reuse it for new gems.
+
+TAKEN session 1 (2026-12-24): the four gem sprites (gem-diamond/gold/ruby/emerald) re-rendered with real refraction.
+DONE session 1: the four gem sprites are path-traced (tools/assets/gems-refract.py; same names, sizes and boxes). game-pieces.py's brilliant() sprites are superseded: do not re-run p_gem_diamond/p_gem_gold over them.
+
+TAKEN session 1 (2026-12-24): the lobby covers that show loose gems (mines, catch, whack, bracketpick, horses) with refracting stones.
+- RESULT galileo (2026-12-24): Roulette, Plinko and Crash covers are rendered scenes in `assets/tables/` (`flagship-covers.py`, `TABLE_SCENES`), out of `table-covers.py` / `game-covers.py`. `tile-states.cjs` hover check read `.mini-wheel`, which no lobby tile has (it threw); it reads the tile's picture now. Note for the next agent: a table game's lobby art is `assets/tables/cover-<id>.webp` through `js/slot-covers.js` `dressLobbyCards`; the `art*` functions in `js/lobby.js` for those ids are never drawn.
+- OPEN (art, cleanup): `assets/machine/roulette-wheel*` (about 170 KB for the largest) is drawn only by the never-used `.mini-wheel-3d` rules in `css/scene.css`. Remove the images, those rules (ui file, cross-lane), `tools/assets/roulette-wheel-copies.py`, `roulette-model.py` `tile_picture` and their entries in `machine-webp.py` and `near-lossless.json`. Check: `ref-check.cjs`, `art-checks.sh --quick`, smoke `roulette`.
+
+TAKEN galileo (2026-12-24): rendered lobby covers for Baccarat, Dragon Tiger and Three Card Poker, with their Boosts (cards and chips on felt, tools/assets/flagship-covers.py).
