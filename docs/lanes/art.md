@@ -17997,10 +17997,6 @@ TAKEN session 1 (2026-12-24): Whack-a-Gem's holes, as brass-rimmed velvet wells 
 
 - RESULT galileo (2026-12-24): the sin stages are rendered (`tools/assets/sin-backdrop.py`: render `hd`, then `--clean`, then `sin-backdrop-webp.py --write`); 45 to 65 KB a size,
   all at 42 dB or better; contrast audit clean on the seven; art gate passes. The 1200 px PNG masters had no reader and are gone.
-- OPEN (art): the Scratch card's gift box (`assets/symbols/giftbox.svg`, `css/scratch.css`) is a flat drawing: render it in Blender. Check: the scratch board
-  capture at 390 px, art-checks, smoke scratch.
-- OPEN (art): Gumdrop Falls' win splash (`assets/gumdropfalls/splash.svg`, `css/gumdropfalls.css`) is flat: render the syrup splash. Check: a forced win capture,
-  art-checks, smoke gumdropfalls.
 
 TAKEN galileo (2026-12-24): the Scratch card's gift box and Gumdrop Falls' win splash as rendered pictures.
 
@@ -18011,3 +18007,15 @@ DONE session 1: the racing lanes (tools/assets/race-lanes.py, css/racelaneskin.c
 10. TAKEN bold-lovelace (2026-12-24): Dice Roll and Boost Dice: a rendered brass rail and a gold pointer that rides to the roll.
 RESULT (item 10): shipped. game-pieces.py `--only dice-rail,dice-pointer`; css/plaqueskin.css; js/games/dice.js sets --roll (cross-lane.md). audit on dice,boostdice exit 0.
 DONE bold-lovelace (2026-12-24): Video Poker and its Boost: the five cards sat on the felt's wooden rim at 700 px and up (app.css caps card rows at 520px; cards need 536). Fixed in css/videopoker.css; a scan of all 54 card rows at 1280 px found only these two.
+
+
+
+- RESULT galileo (2026-12-24): the splash is rendered (`tools/assets/syrup-splash.py`, 19 KB). The gift box item was wrong as written: Pick a Box already drew
+  rendered boxes (`css/pickboxskin.css`) and Scratch cards have no gift box; only the drawn fallback in `css/scratch.css` was left, now the rendered one.
+- OPEN (art): look at every route at 390 px in one contact sheet and list the art still drawn flat, one item each. Check: the sheet in the scratchpad, the list here.
+
+
+TAKEN galileo (2026-12-24): the dead assets/machine/roulette-wheel* cleanup, and a survey of every route for art still drawn flat.
+
+
+TAKEN session 1 (2026-12-24): the unlit result-band boxes (.cr-band, .gt-band and the rest), as lacquer tabs under the lamp skin.

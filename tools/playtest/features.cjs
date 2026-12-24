@@ -3754,6 +3754,23 @@ const scenarios = {
       return times.map(Math.round).sort((a, b) => a - b);
     });
     t.check('a filter press redraws in under 100 ms', ms[0] < 100, `${ms.join(', ')} ms`);
+
+    // and with every "Show all" open (the achievements, the days, the longest history list)
+    await page.locator('[data-k="all-achievements"]').click();
+    await page.locator('[data-k="all-history"]').click();
+    for (let i = 0; i < 5 && (await page.locator('.pg-older').count()); i++) await page.locator('.pg-older').click();
+    const open_ = await page.evaluate(async () => {
+      const times = [];
+      // a sort press redraws the page and keeps the list as long as it was (a filter press starts it again)
+      for (const key of ['net', 'biggest', 'rounds', 'net', 'biggest', 'rounds']) {
+        const t0 = performance.now();
+        document.querySelector(`[data-k="games-${key}"]`).click();
+        document.body.offsetHeight;
+        times.push(performance.now() - t0);
+      }
+      return { times: times.map(Math.round).sort((a, b) => a - b), rows: document.querySelectorAll('.pg-history tbody tr:not([hidden])').length };
+    });
+    t.check('and in under 150 ms with everything shown, all 200 moves listed', open_.times[0] < 150 && open_.rows === 200, `${open_.times.join(', ')} ms, ${open_.rows} rows`);
   },
 
   async fullstore(t) {
