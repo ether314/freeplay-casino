@@ -7,7 +7,7 @@
 //   - the picture's colors are the game's own, on the game's own odds: in the middle of every SEGMENTS wedge, at 0.6 of the slice radius (where
 //     the face's hub-to-edge shade is neutral), the pixel is within 20 (RGB distance) of that wedge's color in js/games/wheel.js (read from the
 //     file, so a changed table fails until the face is rebuilt), and the face is darker toward the hub;
-//   - there is no seam: just either side of every slice edge the pixel is one of the two neighbouring colors or a blend of them;
+//   - there is no seam: on and just either side of every slice edge, no pixel is darker than both neighbouring wedges;
 //   - NEGATIVE: with the pictures absent (face.webp and rim.webp answer 404), both failed <image> elements are gone, so no broken-image icon
 //     covers the wheel, and the drawn wedges stay and are visible, so the wheel still shows its odds.
 // Exit 1 on any failure. About half a minute.
@@ -93,7 +93,7 @@ server.listen(0, async () => {
         inner.push(sample(start + span / 2, 0.45));
         // either side of the wedge's leading edge, between the moldings
         for (const at of [0.45, 0.6, 0.75]) {
-          for (const off of [-0.6, -0.3, -0.15, 0, 0.15, 0.3, 0.6]) edges.push({ i, at, off, p: sample(start + off, at), flat: sample(start + span / 2, at) });
+          for (const off of [-0.6, -0.3, -0.15, 0, 0.15, 0.3, 0.6]) edges.push({ i, at, off, p: sample(start + off, at) });
         }
         start += span;
       }
@@ -120,14 +120,10 @@ server.listen(0, async () => {
       if (d > 20) bad.push(`wedge ${i} (${segments[i].chance}%) is ${d.toFixed(0)} from its color, at [${p.slice(0, 3)}]`);
       if (sum(pixels.inner[i]) >= sum(p)) bad.push(`wedge ${i} is not darker toward the hub: [${pixels.inner[i].slice(0, 3)}] inside [${p.slice(0, 3)}]`);
     });
-    // how far a pixel lies from the straight blend of the two colors that meet at the edge
-    const offBlend = (p, a, b) => {
-      const ab = [0, 1, 2].map((k) => b[k] - a[k]);
-      const len = ab.reduce((n, v) => n + v * v, 0);
-      const t = len ? Math.max(0, Math.min(1, [0, 1, 2].reduce((n, k) => n + (p[k] - a[k]) * ab[k], 0) / len)) : 0;
-      return Math.hypot(...[0, 1, 2].map((k) => p[k] - a[k] - t * ab[k]));
-    };
-    const seamBad = pixels.edges.filter((e) => e.p[3] < 250 || offBlend(e.p, e.a, e.b) > 30);
+    // a seam is a pixel darker than both colors that meet at the edge. Brightness, not color, because the picture's lossy color channels
+    // blur the two hues into each other over a pixel or two (under the gold line).
+    const luma = (p) => 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2];
+    const seamBad = pixels.edges.filter((e) => e.p[3] < 250 || luma(e.p) < Math.min(luma(e.a), luma(e.b)) - 15);
     if (seamBad.length) bad.push(`${seamBad.length} seam pixel(s), first: edge of wedge ${seamBad[0].i} at ${seamBad[0].off} deg, radius ${seamBad[0].at}: [${seamBad[0].p.slice(0, 3)}]`);
     if (bad.length) fail(`wheel face: ${bad.join('; ')}`);
     else ok(`wheel face: picture ${pixels.w} px, ${segments.length} wedges in their SEGMENTS colors, no seams, drawn wedges gone, ${dom.seams} edge lines`);
