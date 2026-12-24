@@ -176,7 +176,7 @@ export function mountTiles(root, ctx, { pays: calmPays, wild: wildPays, title, p
   }
 
   function showPaytable() {
-    const rows = SYMBOLS.map((_, s) => h('tr', {}, h('td', { text: `${GLYPH[s]} ${WORD[s]}` }), h('td', { text: fmtX(calmPays[s]) }), h('td', { text: wildPays[s] === 0 ? 'Nothing' : fmtX(wildPays[s]) }), h('td', { text: '6 in 56 (10.71%)' })));
+    const rows = SYMBOLS.map((_, s) => h('tr', {}, h('td', {}, h('i', { class: 'tf-sym s' + s, text: GLYPH[s] }), ` ${WORD[s]}`), h('td', { text: fmtX(calmPays[s]) }), h('td', { text: wildPays[s] === 0 ? 'Nothing' : fmtX(wildPays[s]) }), h('td', { text: '6 in 56 (10.71%)' })));
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },

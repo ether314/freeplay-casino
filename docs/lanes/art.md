@@ -17975,6 +17975,9 @@ DONE session 1: Frog Pond (tools/assets/frog-pond.py, css/frogpondskin.css). The
 
 TAKEN session 1 (2026-12-24): the face-down tile backs of Tile Flip and Pair Flip.
 DONE session 1: the flip tiles (tools/assets/flip-tiles.py, css/fliptileskin.css).
+9. DONE bold-lovelace (2026-12-24): Tile Flip's paytable pieces; and a bug found on the way (cross-lane.md): at 360 px and narrower, 207 of 210 paytables hid their row names.
+RESULT: shipped. A scan of every paytable at 320 and 360 px finds 0 hidden names and 0 overflow; tileflip.cjs, audit and contrast --dialogs exit 0.
+
 
 
 - RESULT galileo (2026-12-24): the sin reels draw 3D pieces (`sins-symbols.py`, `assets/sins/3d`, about 112 KB a machine on a phone). Reel check 15/15 on all seven; sprite ratios in band; win copies 44 dB.
