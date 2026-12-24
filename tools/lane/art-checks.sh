@@ -160,27 +160,6 @@ code=$?
 rm -rf "$dice_tmp"
 printf '%-22s exit %s  %s\n' "dice-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
 [ "$code" -eq 0 ] || { printf '%s\n' "$out" | tail -4; }
-# table-covers (queue 214 item 1, informational): the shipped Mines table cover against a rebuild of its committed capture (tools/assets/captures/mines.png), built in a temp directory and read with the same-resampler check at 170 by 104 css at DPR 2 and 3. It exits 0 and gates nothing.
-mines_tmp=$(mktemp -d)
-out=$(python3 -I - "$mines_tmp" <<'PYEOF' 2>&1
-import importlib.util, subprocess, sys, os
-from PIL import Image
-tmp = sys.argv[1]
-spec = importlib.util.spec_from_file_location('tc', 'tools/assets/table-covers.py')
-tc = importlib.util.module_from_spec(spec); spec.loader.exec_module(tc)
-ref = os.path.join(tmp, 'mines-ref.png')
-tc.build('mines', Image.open('tools/assets/captures/mines.png').convert('RGB')).save(ref)
-vals = []
-for d in ('2', '3'):
-    o = subprocess.run([sys.executable, '-I', 'tools/playtest/lanczos-render-check.py', 'assets/tables/cover-mines.webp', ref, '170', '104', d], capture_output=True, text=True).stdout
-    vals.append(o.rsplit(': ', 1)[-1].strip())
-print('RESULT table-covers (informational): Mines at 170 by 104 css, DPR 2 ' + vals[0] + ', DPR 3 ' + vals[1])
-PYEOF
-)
-code=$?
-rm -rf "$mines_tmp"
-printf '%-22s exit %s  %s\n' "table-covers" "$code" "$(printf '%s\n' "$out" | grep -E '^RESULT' | tail -1 | cut -c1-150)"
-[ "$code" -eq 0 ] || { printf '%s\n' "$out" | tail -4; }
 # first-paint-covers (queue 218 item 1, informational): each first-paint table cover (Roulette, Plinko, Walk) read against its own decoded file after a sharp-YUV re-encode (the round trip). The floor is 40 dB; it gates nothing.
 fp_tmp=$(mktemp -d)
 out=$(python3 -I - "$fp_tmp" <<'PYEOF' 2>&1
@@ -188,7 +167,7 @@ import subprocess, sys, os
 from PIL import Image
 tmp = sys.argv[1]
 res = []
-for g in ('roulette', 'plinko', 'walk'):
+for g in ('roulette', 'plinko', 'walk', 'mines'):
     dec = os.path.join(tmp, g + '.png'); enc = os.path.join(tmp, g + '.webp')
     Image.open('assets/tables/cover-%s.webp' % g).convert('RGB').save(dec)
     subprocess.run(['cwebp', '-q', '92', '-sharp_yuv', '-m', '6', '-quiet', dec, '-o', enc], check=True)

@@ -23,7 +23,7 @@ COLORS = {
     "dartaim": ("#c0303a", "#30060a"), "frogpond": ("#5bb83a", "#0d2a08"), "sealedbid": ("#8a3a5a", "#2a0a18"), "lottery": ("#3a5ad0", "#0a1240"),
     # the race and the free-play games
     "horses": ("#2e9a4a", "#06240f"), "gemstack": ("#5a4ac8", "#120c38"), "gembreaker": ("#8a3ab8", "#220a34"), "reaction": ("#6a52c8", "#160c3a"),
-    "plinko": ("#19c3d6", "#032a33"), "keno": ("#c9822a", "#2e1502"),
+    "plinko": ("#19c3d6", "#032a33"), "keno": ("#c9822a", "#2e1502"), "mines": ("#1f9e58", "#043018"), "wheel": ("#c4971c", "#2c1d02"),
     "catch": ("#3a5ab8", "#0c1238"), "stack": ("#b0508a", "#2a0c2c"), "whack": ("#7a4ac0", "#1a0c34"), "memory": ("#b0405a", "#2c0a16"),
 }
 
@@ -1524,6 +1524,74 @@ def s_keno():
     for x, z in ((-1.75, 3.2), (0.28, 3.62), (1.95, 2.75)):
         for dx in (-0.24, 0.24):
             tube([(x + dx, 0.2, z + 0.62), (x + dx, 0.2, z + 0.92)], 0.02, streak, smooth=False)
+
+
+def s_mines():
+    """The Mines grid as an object: violet tiles in gold frames on a dark tray, emeralds standing in the opened ones and one mine with its fuse lit."""
+    studio(46, 7.9, (0, -0.15, 0.3))
+    box((5.55, 5.55, 0.24), lacquer("#1a0d34", 0.25), (0, 0, 0.12), round_=0.2)
+    tube([(x, y, 0.25) for x, y in rounded_rect(5.55, 5.55, 0.24)], 0.07, gold(0.16), cyclic=True, smooth=False)
+    violet, pit, frame = lacquer("#6c3fd8", 0.12), mat("#06351f", 0.5, coat=0.4), gold(0.22)
+    greens = (("#c8ffe0", 0.3), ("#3fe08a", 0.28), ("#0f9a52", 0.35), ("#ffffff", 0.6), ("#6cf0a8", 0.14), ("#077a40", 0.25))
+    gems, mine = {(2, 4), (1, 3), (3, 3), (2, 1), (0, 1)}, (3, 1)
+    for i in range(5):
+        for j in range(5):
+            x, y = (i - 2) * 1.04, (j - 2) * 1.04
+            shut = (i, j) not in gems and (i, j) != mine
+            box((0.9, 0.9, 0.34 if shut else 0.08), violet if shut else pit, (x, y, 0.41 if shut else 0.27), round_=0.13 if shut else 0.03)
+            tube([(x + a, y + b, 0.3) for a, b in rounded_rect(0.95, 0.95, 0.14)], 0.032, frame, cyclic=True, smooth=False)
+    for i, j in gems:
+        brilliant(greens, ((i - 2) * 1.04, (j - 2) * 1.04, 0.74), (-34, 0, 12 * (i - j)), 0.5)
+    x, y = (mine[0] - 2) * 1.04, (mine[1] - 2) * 1.04
+    sphere(0.43, mat("#15141c", 0.3, metal=0.75), (x, y, 0.72))
+    cyl(0.15, 0.17, brass(), (x, y - 0.02, 1.16), round_=0.03)
+    tube([(x, y - 0.02, 1.22), (x + 0.12, y - 0.04, 1.46), (x + 0.36, y - 0.08, 1.52)], 0.032, mat("#d8b878", 0.8), smooth=True)
+    spark = mat("#ffd23a", 0.3, emit=4.0)
+    prism(star_points(0.24, 0.07, 8), 0.02, spark, (x + 0.38, y - 0.1, 1.54), (60, 0, 0), round_=0)
+    sphere(0.075, mat("#fff6d0", 0.3, emit=5.0), (x + 0.38, y - 0.12, 1.55))
+
+
+def s_wheel():
+    """Lucky Wheel as the object it is: the five slices at the game's real odds (js/games/wheel.js SEGMENTS, turned so the pointer rests on 2.2x), a brass rim with lamps and pins, on a walnut stand."""
+    studio(9, 9.9, (0, 0, 3.12))
+    R, zc = 2.4, 3.05
+    holder = link(bpy.data.objects.new("wheel", None))
+    b, g = brass(), gold(0.16)
+
+    def at(r, deg, z=0.0):  # deg runs clockwise from the top, as the game draws it
+        return (r * math.sin(math.radians(deg)), r * math.cos(math.radians(deg)), z)
+
+    start = -324.0
+    for chance, label, color in ((45, "0×", "#2a1648"), (40, "1.25×", "#129a66"), (10, "2.2×", "#6c2fd8"), (4, "4.5×", "#e8930c"), (1, "12×", "#f0368a")):
+        span = chance * 3.6
+        steps = max(2, int(span / 3))
+        pts = [(0, 0)] + [at(R, start + span * j / steps)[:2] for j in range(steps + 1)]
+        prism(pts, 0.24, lacquer(color, 0.14), round_=0.008).parent = holder
+        tube([(0, 0, 0.25), at(R, start, 0.25)], 0.026, g, smooth=False).parent = holder
+        mid = start + span / 2
+        if chance >= 4:
+            turn = (90 - mid + 180) % 360 - 180
+            turn = turn + 180 if turn > 90 else turn + 180 if turn < -90 else turn
+            if chance == 10:
+                turn = 0.0
+            r, size = (1.45, 0.62) if chance >= 40 else (1.66, 0.4) if chance == 10 else (1.72, 0.27)
+            text(label, size, mat("#fff6da", 0.35, emit=0.25), at(r, mid, 0.265), (0, 0, turn), depth=0.012).parent = holder
+        start += span
+    ring(R + 0.12, 0.19, b, (0, 0, 0.16)).parent = holder
+    ring(R - 0.04, 0.035, g, (0, 0, 0.27)).parent = holder
+    on, dim = mat("#fff2c0", 0.3, emit=3.2), mat("#ffc454", 0.3, emit=0.9)
+    for k in range(24):
+        sphere(0.072, on if k % 2 == 0 else dim, at(R + 0.12, k * 15 + 7.5, 0.36)).parent = holder
+        sphere(0.04, steel(0.12), at(R - 0.17, k * 15, 0.31)).parent = holder
+    lathe([(0.0, 0.22), (0.56, 0.24), (0.56, 0.32), (0.42, 0.38), (0.3, 0.36), (0.22, 0.5), (0.1, 0.58), (0.0, 0.6)], g, (0, 0, 0)).parent = holder
+    ring(0.46, 0.05, b, (0, 0, 0.36)).parent = holder
+    holder.location = (0, 0, zc)
+    holder.rotation_euler = (math.radians(90), 0, 0)
+    box((0.5, 0.3, zc), walnut(), (0, 0.3, zc / 2), round_=0.08)
+    lathe([(0.0, 0), (1.55, 0), (1.62, 0.16), (1.2, 0.3), (0.55, 0.42), (0.0, 0.45)], walnut(), (0, 0.2, 0))
+    ring(1.42, 0.05, b, (0, 0.2, 0.22))
+    prism([(-0.3, 0.42), (0.3, 0.42), (0.0, -0.3)], 0.14, g, (0, -0.42, zc + R + 0.08), (90, 0, 0), round_=0.04)
+    sphere(0.14, lacquer("#d8102c", 0.05), (0, -0.6, zc + R + 0.3))
 
 
 def main():

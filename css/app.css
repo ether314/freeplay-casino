@@ -3303,3 +3303,7 @@ body .game > .dice-message:not(:where([data-isle] *)) { padding: 6px 14px; borde
 body .game.coinpusher > .dice-message { margin-bottom: 4px; }
 /* UI-1962-1: the START and END tags on the Cheapest Route board were 9 px dark text at 0.75 opacity on the dark board, so a player could not read them. They are light and 11 px now; the tags stay aria-hidden. */
 body .game.cheapestroute .cr-tag, body .game.cheapestroutes .cr-tag { color: #f3e8cf; opacity: 0.9; font-size: 11px; }
+
+/* Quick taps on Deal or Roll are play, not a request to zoom (iOS Safari zooms on a double tap otherwise); pinch zoom still works.
+   :where() keeps this weaker than any rule that asks for more, such as the arcade pads' touch-action: none. */
+:where(.game, .modal) button { touch-action: manipulation; }

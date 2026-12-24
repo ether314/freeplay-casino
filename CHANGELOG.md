@@ -2,6 +2,23 @@
 
 - A screen left alone now does almost no work in the background.
 
+## Art lane: Mines' lobby picture is a rendered board (2026-12-23)
+
+- Raised tiles in gold frames, cut emeralds in the opened ones and a mine with its fuse lit, in place of a screenshot of the flat grid.
+
+## Art lane: Lucky Wheel's lobby picture is a rendered wheel (2026-12-24)
+
+- The Lucky Wheel card shows a brass-rimmed prize wheel with lamps, drawn with the game's real five slices, in place of a screenshot.
+
+## Art lane: roulette bets are chips on the cloth (2026-12-24)
+
+- A bet on the roulette layout now shows as a rendered chip with its amount, in the color of the biggest chip it covers, instead of a gold tag.
+- The Gem Breaker lobby picture and backdrop are sharper on several screen sizes.
+
+## Games lane: no zoom on quick taps (2026-12-24)
+
+- Tapping Deal or Roll quickly on an iPhone no longer zooms the page. Pinch to zoom still works.
+
 ## Features lane: a lighter lobby (2026-12-24)
 
 - Going back to the lobby again and again no longer uses more and more memory.

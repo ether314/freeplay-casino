@@ -17,6 +17,8 @@
 //   --double     instead of leaving, press every button twice at once (a phone double tap) and compare with single presses of the same seeded
 //                round: TWICE when it takes more stakes, OVERPAY when it ends richer for the same stake, DIFF (read by hand: a second Hit is a
 //                second card) for any other difference, else SAME. Exit 1 on TWICE, OVERPAY or ERROR.
+//   --rotate     instead of leaving, turn the phone sideways and back and switch away and back in the middle of the round (390x844), and
+//                compare with the same seeded round left alone: DIFF when the stake or the end balance differs. Exit 1 on DIFF or ERROR.
 //   no --ids   every route in the lobby (a Boost route is skipped when its base route is listed: they share a screen; --boosts keeps them)
 // Exit 1 when any route is LOST or ERROR. Physics games that draw with Math.random (pachinko, marbles, plinko) are not seeded: read a
 // LOST line on them by hand.
@@ -257,6 +259,44 @@ async function breakCheck(browser, base, id) {
   } finally { await fresh.ctx.close(); }
 }
 
+// --rotate: the same seeded round left alone and disturbed (turned sideways, hidden, shown, turned back), both on a phone with motion on.
+async function rotateCheck(browser, base, id) {
+  const play = async (disturb) => {
+    const { ctx, page, errors } = await open(browser, base, id, 1, false);
+    const hide = (state) => page.evaluate((v) => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => v }); Object.defineProperty(document, 'hidden', { configurable: true, get: () => v === 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); }, state);
+    const shake = async () => {
+      await page.setViewportSize({ width: 844, height: 390 });
+      await sleep(120);
+      await hide('hidden');
+      await sleep(200);
+      await hide('visible');
+      await page.setViewportSize({ width: 390, height: 844 });
+    };
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      if (!(await placeStake(page, id, 1))) return { nobet: true, errors };
+      if (disturb) await shake();
+      let finished = false;
+      for (let n = 0; n < 40 && !finished; n++) {
+        await sleep(30);
+        const r = await step(page, null, 15000);
+        if (r.done) finished = true; else if (r.timeout) break;
+        else if (disturb) await shake();
+      }
+      await sleep(600);
+      return { finished, errors, ...(await page.evaluate(() => ({ end: window.__lc.balance(), staked: window.__lc.wagered() }))) };
+    } finally { await ctx.close(); }
+  };
+  const still = await play(false);
+  if (still.nobet) return { id, verdict: 'NOBET' };
+  const moved = await play(true);
+  const errors = [...still.errors, ...moved.errors];
+  if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
+  const note = `left alone: staked ${still.staked} ends ${still.end} finished ${still.finished}; disturbed: staked ${moved.staked} ends ${moved.end} finished ${moved.finished}`;
+  if (still.staked !== moved.staked || still.end !== moved.end || still.finished !== moved.finished) return { id, verdict: 'DIFF', note };
+  return { id, verdict: 'SAME' };
+}
+
 // --double: the same seeded round pressed once and pressed twice, both with motion on.
 async function doubleCheck(browser, base, id) {
   const play = async (twice) => {
@@ -314,6 +354,7 @@ async function check(browser, base, id) {
   if (opt.money) return moneyCheck(browser, base, id);
   if (opt.break) return breakCheck(browser, base, id);
   if (opt.double) return doubleCheck(browser, base, id);
+  if (opt.rotate) return rotateCheck(browser, base, id);
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `leaving is proved by ${OWN_CHECK[id]}` };
   let tried = 0;
   // the finished rounds of one seed that paid something, then leaving at each point of each; null when the seed never pays
@@ -399,6 +440,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || (opt.rotate && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });
