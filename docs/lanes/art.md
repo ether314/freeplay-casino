@@ -17944,3 +17944,5 @@ TAKEN session 1 (2026-12-24): Marble Race's marbles as rendered glass cat's eyes
 RESULT (item 5): shipped. css/tileartskin.css; tools/assets/stars.py also renders sym-star, sym-sun, sym-moon. Star Pair's tile carries data-face (cross-lane.md). Tests treasuredig, tileflip, scratchsix and audit.cjs on the five routes exit 0. The paytable rows still name pieces with characters.
 
 DONE session 1: Marble Race's glass marbles (tools/assets/cats-eye.py, css/marbleskin.css, a few lines in js/games/marbles.js; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): the dice-face and total buttons of Chuck-a-Luck, the face-count games and Two Dice Total as lacquer plaques.
