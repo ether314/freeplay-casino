@@ -18023,3 +18023,4 @@ DONE session 1: the result-band tabs (css/lampskin.css).
 
 TAKEN session 1 (2026-12-24): the mode toggles (.dice-mode: Heads/Tails, Roll under/over, mines count, suit buttons) onto the lacquer plaques, except Dragon Tiger's felt boxes.
 11. TAKEN bold-lovelace (2026-12-24): frame spill: no card, die or tile lies on a rendered frame at 320, 390, 768 and 1280 px (new scan tools/ui/frame-spill.cjs; video poker was the first case). Check: the scan exits 0.
+RESULT (item 11): shipped. tools/ui/frame-spill.cjs is clean on every route at 320, 390, 768 and 1280 px (180 frames); with the Video Poker fix removed it reports 18 to 21 px, so it sees the fault.
