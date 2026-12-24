@@ -3340,7 +3340,10 @@ body .game > .dr-race[data-isle] { box-sizing: border-box; width: min(520px, 100
 @media (orientation: landscape) and (min-height: 331px) and (max-height: 400px) {
   body .game:is(.aceorking, .aceorkingboost, .bothblack, .bothblackboost, .bothhigh, .bothhighboost, .bothlow, .bothlowboost, .doubleace, .doubleaceboost, .faces, .facesboost, .luckyseven, .luckysevenboost, .nudge, .nudgeboost, .over14, .over14boost, .pairparity, .pairparityboost, .pickcolor, .pickcolorboost, .reddog, .reddogboost, .samecolor, .samecolorboost, .samesuit, .samesuitboost, .starpair, .starpairboost, .thirteen, .thirteenboost, .topcard, .topcardboost, .twin, .twinboost, .twinorsuit, .twinorsuitboost, .tworeel, .tworeelboost) > .dice-message { margin-top: 4px !important; }
   body .game:is(.aceorking, .aceorkingboost, .bothblack, .bothblackboost, .bothhigh, .bothhighboost, .bothlow, .bothlowboost, .doubleace, .doubleaceboost, .faces, .facesboost, .luckyseven, .luckysevenboost, .nudge, .nudgeboost, .over14, .over14boost, .pairparity, .pairparityboost, .pickcolor, .pickcolorboost, .reddog, .reddogboost, .samecolor, .samecolorboost, .samesuit, .samesuitboost, .starpair, .starpairboost, .thirteen, .thirteenboost, .topcard, .topcardboost, .twin, .twinboost, .twinorsuit, .twinorsuitboost, .tworeel, .tworeelboost) > .ck-pays { margin-top: 4px !important; margin-bottom: 6px !important; }
-  html body .game.game:is(.chuckaluck, .chuckaluckboost) > :is(.ck-picks, .ck-pays) { margin-top: 0 !important; margin-bottom: 0 !important; }
+  body .game:is(.acehunt, .acehuntboost) > .dice-message { margin-top: 4px !important; }
+  body .game:is(.acefirst, .acefirstboost, .acehunt, .acehuntboost) > .ck-pays { margin-top: 4px !important; margin-bottom: 6px !important; }
+  body .game:is(.acefirst, .acefirstboost) > .af-table { margin-top: 12px !important; margin-bottom: 12px !important; }
+  body .game.chuck > .game-head { margin-bottom: 8px !important; }
   body .game:is(.reddog, .reddogboost) > .ck-pays { zoom: 0.72; }
   body .game.bingo .bg-toggle { zoom: 0.9; }
   body .game:is(.clusterpop, .clusterpopboost, .chainreact, .chainreactboost, .nimheaps, .nimheapsboost, .threedoors, .threedoorsboost) .bj-panel > .chips { zoom: 0.8; }
