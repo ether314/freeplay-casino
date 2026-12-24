@@ -6,6 +6,10 @@
 
 - Each weekly challenge wears a prize rosette in its own color: purple for wagering, blue for mini-games, green for table rounds, red for wins.
 
+## Art lane: the croupier's chips on the roulette table (2026-12-24)
+
+- On a wide screen, stacks of clay chips and a walnut rake sit at the end of the roulette stage.
+
 ## Art lane: a jeweled crown rendered for the app icon (2026-12-24)
 
 - The browser tab, home-screen and install icons are a 3D render of the crown, with a velvet cap, cut stones and beaded gold, in place of the flat
