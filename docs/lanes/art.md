@@ -18073,3 +18073,9 @@ TAKEN galileo (2026-12-24): Mirror Maze's mirrors and the girls' scatter glints.
 - RESULT galileo (2026-12-24): the scatter's four specks are two readable glints. Mirror Maze's mirrors were already rendered (261ea1ec5, another session), so that item was dropped.
 
 TAKEN galileo (2026-12-24): a rendered enamel face for Ring Echo's wheel (assets/wheel/ring-face.webp, tools/assets/ring-face.py).
+
+DONE session 1: the High-Low and Crash choices (css/pickplaqueskin.css).
+
+SESSION 1 CLOSED 2026-12-24 (the owner: "wrap up and end once done"). Everything session 1 claimed is done and on main (two TAKEN lines above are repeats).
+Its off switch (.claude/STOP) is in its own checkout only, not committed, and its hourly resume task is turned off; no other session or lane is stopped.
+Not looked at yet: a button scan showed no art on .cp-color (Cluster Pop), .pr-tier (Pack Rip), .gdf-opt and .gdf-step (Gumdrop Falls), .ftn-kind (Fan-Tan) and .trp-step (Tightrope).
