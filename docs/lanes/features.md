@@ -88,10 +88,12 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- "Unlocked only" with nothing unlocked, and any history filter with nothing to show, says so in words. Check: `emptyfilter`.
-- A locked achievement in the full list links to the game that earns it. Check: `achplay`.
-- Far down Your numbers on a phone, one press returns to the section buttons. Check: `totop`.
-- Chip history says which day a move was made once it is not today's. Check: `historydays`.
+- At 320 wide, every button the lane added or moved today keeps 44 px of height and nothing overlaps. Check: `narrowlane`.
+- The Arcade page's "Closest to a star first" order also orders the folded table, or says it only orders the cards. Check: `nearorder`.
+- A mini-game's card names the achievement a round has just unlocked, so it is not lost when pop-ups are quiet. Check: `quietunlock`.
+- The daily "0 of 4 done" block says when all four are done, and what comes back tomorrow. Check: `alldone`.
+- Chip history can be read by day: a heading or a day's total for each date shown. Check: `historytotals`.
+
 
 
 
@@ -272,6 +274,12 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Back to the top of Your numbers (2026-12-24).** A button at the foot of the page returns to the section buttons and
+  focuses the first. Rejected: a floating button, which would lie over claim buttons and table rows on a phone. Check:
+  `totop`.
+- **Achievement list (2026-12-24).** A locked achievement that a mini-game earns links to it; "Unlocked only" with nothing
+  unlocked says so instead of leaving a gap. History already said "No moves of this kind yet" and dates older moves
+  (`historydays` needed nothing). Checks: `achplay`, `emptyfilter`.
 - **Back to Arcade (2026-12-24).** A mini-game opened from Arcade says "Arcade" on its top link and result card and goes
   there; from anywhere else it is still "Lobby". Done in `frame.js`, which renames the games' "Lobby" button. Check:
   `backtoarcade`.
