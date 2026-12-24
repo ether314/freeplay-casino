@@ -57,7 +57,10 @@ function measure(pngPath, box) {
     if (!box || box.w < 4) { failed.push(`${VW}px (no banner: the amount is not in the DOM)`); await context.close(); continue; }
     const dev = { x: box.x * DPR, y: box.y * DPR, w: box.w * DPR, h: box.h * DPR };
     const pngPath = path.join(os.tmpdir(), `bigwin-rule-${VW}.png`);
-    fs.writeFileSync(pngPath, await page.screenshot({ fullPage: false }));
+    const shot = await page.screenshot({ fullPage: false });
+    fs.writeFileSync(pngPath, shot);
+    const imgW = shot.readUInt32BE(16) / DPR, imgH = shot.readUInt32BE(20) / DPR;
+    console.log(`${ROUTE} ${VW}px screenshot ${imgW}x${imgH} css px, amount box top ${box.y} bottom ${box.y + box.h}`);
     // the title's own fill is gold, so the title is hidden for a second shot (its box keeps its layout); the gold rows inside its box are the trim's
     const tbox = await page.evaluate(() => {
       const el = document.querySelector('.bw-title');
