@@ -50,6 +50,7 @@ const STAGES = [
   ['.felt, .hl-row', 'css/feltskin.css'],
   ['.rl-top', 'css/roulettestage.css'],
   ['.kn-board', 'css/kenoballs.css'],
+  ['.pg-medal', 'css/medalskin.css'], // the progress page's achievement medals (css/medalskin.css, assets/pieces/pg-medals.webp)
   ['.lt-grid', 'css/lotteryskin.css'], // Lucky Numbers' number grid is lottery balls (css/lotteryskin.css)
   ['.wheel-game', 'css/wheelstage.css'],
   ['.tr-reels, .ww-reels, .bb-reels, .sd-reels, .tw-reels, .cs-reels, .lk-grid, .cp-board', 'css/slotskin.css'],

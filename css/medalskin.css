@@ -1,0 +1,6 @@
+/* The achievement medals (art lane, 2026-12-24; assets/pieces/pg-medals.webp, tools/assets/pg-medals.py): struck bronze, silver and gold with a
+   laurel and a star, and a pewter one with a padlock while locked. Loaded on demand by js/card-skin.js. */
+html body .pg-medal:is(.bronze, .silver, .gold, .locked) { width: 44px; height: 44px; border-radius: 50%; background: url('../assets/pieces/pg-medals.webp') 0 0 / 400% 100% no-repeat; box-shadow: 0 2px 4px rgba(40, 20, 80, 0.35); }
+html body .pg-medal.pg-medal.silver { background-position: 33.3333% 0; }
+html body .pg-medal.pg-medal.gold { background-position: 66.6667% 0; }
+html body .pg-medal.pg-medal.locked { background-position: 100% 0; }

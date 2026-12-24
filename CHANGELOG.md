@@ -13,6 +13,10 @@
 
 - The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
 
+## Art lane: struck medals for achievements (2026-12-24)
+
+- The progress page's achievement medals are rendered bronze, silver and gold with a laurel and a star; locked ones are pewter with a padlock.
+
 ## Art lane: Let It Ride on a felt table (2026-12-24)
 
 - Let It Ride's cards lie on the green felt inside the padded leather rail.
