@@ -1,3 +1,27 @@
+## Games lane: tidier picker rows on wide screens (2026-12-24)
+
+On a desktop or tablet, the row where you pick a die face, a door, a hand or a horse sat in a dark bar as wide as the whole page. It is now as wide as the board above it, in 20 or so games.
+
+## Games lane: Elevator Stops says elevator (2026-12-24)
+
+Elevator Stops and its Boost called the elevator a "lift" in their messages and rules.
+
+## Art lane: eleven lobby photos retaken (2026-12-24)
+
+- The lobby cards of Color Runs, Double Pick, Triple Pick, Pick Three, Echo, Exactly Two, Heap Swaps, Tree Height, Lockpick, High Striker and Vault Key showed the boards as they looked before their newer art. They are photographed again.
+
+## Art lane: coins in the chip history (2026-12-24)
+
+- Each move in the chip history has its coin: gold for a win, silver for a bet, the pouch for daily tokens.
+
+## Games lane: Horse Race keeps its finish; Baccarat's Road uncovered (2026-12-24)
+
+Horse Race (and Boost) put every horse back on the start line the moment it named the winner. They now stay where they finished, the winning lane lit, until the next race. In Baccarat (and Boost) the table's rail covered half of the Road's beads on every screen size; the Road now sits below it, and "pays 0.95 to 1" fits on one line on a phone.
+
+## Art lane: a jeweler's tray behind Gem Pairs (2026-12-24)
+
+- The bare velvet behind the cards now holds gold and silver coins, a gold bar and cut gems, placed where the cards leave room.
+
 ## Games lane: Cycle Count's header on a phone (2026-12-24)
 
 Cycle Count and Cycle Count Boost stacked the back link, title and Paytable on separate lines on a phone, pushing the board down. They now share one row, like every other game.
@@ -9,6 +33,10 @@ Cycle Count and Cycle Count Boost stacked the back link, title and Paytable on s
 ## Games lane: American spelling (2026-12-24)
 
 Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now use American spelling in what you read ("center", "toward", "color").
+
+## Art lane: struck coins on Gem Rush's bet meter (2026-12-24)
+
+- The stack beside TOTAL BET is now one, three or five struck gold coins with reeded edges and the coin sign, not plain tan discs.
 
 ## Art lane: seed plaques for Bracket (2026-12-24)
 
@@ -45,6 +73,10 @@ On a 320 px phone, Ring Echo and Ring Echo Boost could slide sideways once the r
 ## Features lane: a shorter Your numbers (2026-12-24)
 
 - Daily totals show the last seven days, with a button for the rest.
+
+## Art lane: every card game's lobby card is a rendered table (2026-12-24)
+
+- The lobby cards of 35 card games (Hi-Lo, Red Dog, Let It Ride, Bridge Hands, Twin, Flush Three and the rest, with their Boosts) were flat drawings or screenshots. Each is now rendered: the game's own cards standing on felt with stacked chips, and its arrows, suit marks or betting circles as solid pieces (`tools/assets/flagship-covers.py`, `CARD_COVERS`; 25 KB at most each).
 
 ## Art lane: the daily chest's shadow and lid (2026-12-24)
 

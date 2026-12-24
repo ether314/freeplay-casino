@@ -37,8 +37,8 @@ Reproducibility log: 2026-12-16, a third capture of Mines (a new browser run, `t
 | Generator | Covers | Input | Size | Re-render at 1020 px |
 |---|---|---|---|---|
 | `tools/assets/table-covers.py` | the 13 played-by-hand games (Baccarat, Dragon Tiger, Three Card, Roulette, Bridge Hands, Crash, Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust) | a capture from `table-covers.cjs` (2x; Mines' 3x capture is 1140 px) | 510 by 312 | yes, from a 3x capture of the game; a new framing, so a resolution step only |
-| `tools/assets/card-covers.py` | card-hand games | drawn | 510 by 312 | needs its own composition at 1020 |
-| `tools/assets/card-hands.py` | card hands, incl. Walk | drawn (no capture) | 510 by 312 | needs its own composition at 1020 |
+| `tools/assets/flagship-covers.py` | card-hand games and the classic tables | Blender render | 510 by 312 | render at `--width 1020` or more |
+| `tools/assets/card-hands.py` | Star Pair, Pairing Up, Two Bag, Edge Walk, Walk, Rock Paper Scissors | drawn (no capture) | 510 by 312 | needs its own composition at 1020 |
 | `tools/assets/puzzle-covers.py` | puzzle games (the rest, about 90) | drawn | varies | needs its own composition |
 
 The Blackjack cover is not in this folder: it is `assets/blackjack/cover-blackjack.webp`, from `tools/assets/blackjack-cover.py` and `.cjs` (another generator, 510 px).
