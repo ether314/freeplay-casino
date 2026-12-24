@@ -2,6 +2,10 @@
 
 - Your filters and sorting on Your numbers are still set when you come back from a game.
 
+## Art lane: a real frog for Frog Pond (2026-12-24)
+
+- Frog Pond has a red-eyed tree frog, veined lily pads that turn gold where it lands, and a mossy stump for the bank.
+
 ## Games lane: main button stays on a sideways phone (2026-12-24)
 
 Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.
