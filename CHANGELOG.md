@@ -2,6 +2,11 @@
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
 
+## Art lane: the Gem Rush big-win gems stay clear of the words (2026-12-24)
+
+- On a Gem Rush big win the three gems above the card had slid down over the win's title. They sit above it again.
+- With reduced motion on, the ornament on any slot's big-win card now appears without popping in.
+
 ## Art lane: a jeweled crown rendered for the app icon (2026-12-24)
 
 - The browser tab, home-screen and install icons are a 3D render of the crown, with a velvet cap, cut stones and beaded gold, in place of the flat
