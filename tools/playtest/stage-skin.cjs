@@ -80,7 +80,8 @@ function frameProblems(r, theme) {
 }
 const failures = [];
 const fail = (m) => { failures.push(m); console.log('FAIL ' + m); };
-const ok = (m) => console.log('ok   ' + m);
+const T0 = Date.now(); // each line says when its check finished, so a slow section shows in the log
+const ok = (m) => console.log(`ok   ${m} [${Math.round((Date.now() - T0) / 1000)} s]`);
 
 server.listen(0, async () => {
   const port = server.address().port;
