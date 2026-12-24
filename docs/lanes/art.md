@@ -17910,3 +17910,4 @@ TAKEN session 1 (2026-12-24): Bracket's eight seed plaques.
 DONE session 1: Bracket's seed plaques (rank-tiles.py's card shape, css/seedcardskin.css).
 
 TAKEN session 1 (2026-12-24): the Calm/Wild risk toggles on every game that has them (rendered lacquer plaques).
+DONE session 1: the risk toggles (rank-tiles.py's toggle-plaques, css/riskskin.css, matches any button class containing -riskbtn).

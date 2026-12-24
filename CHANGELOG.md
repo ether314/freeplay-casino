@@ -2,6 +2,10 @@
 
 Cycle Count and Cycle Count Boost stacked the back link, title and Paytable on separate lines on a phone, pushing the board down. They now share one row, like every other game.
 
+## Art lane: lacquer plaques for the Calm and Wild switches (2026-12-24)
+
+- On every game with a Calm or Wild pay table, the two choices are lacquer plaques in gold rims; the chosen one is gold.
+
 ## Games lane: American spelling (2026-12-24)
 
 Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now use American spelling in what you read ("center", "toward", "color").

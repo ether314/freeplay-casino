@@ -85,6 +85,7 @@ const STAGES = [
   ['.game.picksuit .pr-ranks, .game.picksuitboost .pr-ranks', 'css/suittileskin.css'], // Pick a Suit's tiles (css/suittileskin.css)
   ['.game.pickrank .pr-ranks, .game.pickrankboost .pr-ranks, .game.pickcolor .pr-ranks, .game.pickcolorboost .pr-ranks', 'css/ranktileskin.css'], // css/ranktileskin.css
   ['.br-slots', 'css/seedcardskin.css'], // Bracket's seed plaques (css/seedcardskin.css)
+  ['button[class*="-riskbtn"]', 'css/riskskin.css'], // the Calm/Wild toggles (css/riskskin.css)
   ['.pkl-street', 'css/lotskin.css'], // Parking Lot: rendered cars from above (css/lotskin.css)
   ['.trp-rope', 'css/ropeskin.css'], // Tightrope: the hemp rope and a gold ball (css/ropeskin.css)
   ['.sch-row', 'css/chairskin.css'], // Seating Chart: rendered velvet chairs (css/chairskin.css)
