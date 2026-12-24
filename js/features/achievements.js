@@ -171,8 +171,10 @@ export function startAchievements() {
       if (!remote && !store.getState().settings.quietToasts) {
         const title = levelTitle(now);
         const newTitle = title !== levelTitle(now - 1);
-        toast(`Level ${now} · ${title}${newTitle ? ', your new title' : ''}. ${store.xpForLevel(now + 1) - store.getState().xp} XP to level ${now + 1}.`);
-        levelReveal(now, title, newTitle, reducedMotion() || !!store.getState().settings.reducedEffects); // the coin reveal; quiet toasts get none
+        const nextXp = store.xpForLevel(now + 1) - store.getState().xp;
+        // the coin card takes the level toast's place (its layer sits over the card's slot); the toast stays when no card shows
+        const shown = levelReveal(now, title, newTitle, reducedMotion() || !!store.getState().settings.reducedEffects, nextXp); // quiet toasts get none
+        if (!shown) toast(`Level ${now} · ${title}${newTitle ? ', your new title' : ''}. ${nextXp} XP to level ${now + 1}.`);
       }
     }
   });

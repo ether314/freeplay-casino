@@ -678,9 +678,12 @@ new MutationObserver((records) => {
 // ---- level-up reveal: the coin of the rank reached, light rays and a confetti shower, for a few seconds under the header.
 // It takes no taps except its close button (Escape also closes it), and it waits out a big win banner rather than stack on it.
 // Calm (reduced motion or reduced effects) keeps the card and drops the motion. One chime, shared with the achievement
-// chime so the two never play together. The caller sends nothing for quiet toasts or for a level set by another tab. ----
-export function levelReveal(level, title, newTitle, calm = false) {
-  if (document.querySelector('.bw') || (lastBigAt > 0 && performance.now() - lastBigAt < 2500)) return; // lastBigAt starts at 0: no banner yet
+// chime so the two never play together. The caller sends nothing for quiet toasts or for a level set by another tab.
+// It returns false when it shows nothing (a big win banner, or a game screen open: its controls stay clear), so the
+// caller falls back to the level toast; when it shows, the card carries the XP line that the toast would have. ----
+export function levelReveal(level, title, newTitle, calm = false, nextXp = null) {
+  if (document.querySelector('.bw') || (lastBigAt > 0 && performance.now() - lastBigAt < 2500)) return false; // lastBigAt starts at 0: no banner yet
+  if (document.querySelector('.game-head')) return false; // a game screen: the card would cover its bet controls, so the toast carries it
   document.querySelector('.lvl-reveal')?.remove();
   const close = h('button', { class: 'lvl-close', type: 'button', 'aria-label': 'Close', text: '×' });
   const card = h('div', { class: calm ? 'lvl-reveal calm' : 'lvl-reveal' },
@@ -689,7 +692,8 @@ export function levelReveal(level, title, newTitle, calm = false) {
     h('div', { class: 'lvl-text' },
       h('div', { class: 'lvl-kicker', text: newTitle ? 'New title' : 'Level up' }),
       h('div', { class: 'lvl-level', text: `Level ${level}` }),
-      newTitle ? h('div', { class: 'lvl-title', text: title }) : null),
+      newTitle ? h('div', { class: 'lvl-title', text: title }) : null,
+      Number.isFinite(nextXp) ? h('div', { class: 'lvl-next', text: `${nextXp} XP to level ${level + 1}` }) : null),
     close);
   let timer = 0;
   const onKey = (e) => { if (e.key === 'Escape') dismiss(); };
@@ -706,6 +710,7 @@ export function levelReveal(level, title, newTitle, calm = false) {
   if (performance.now() - lastUnlockChimeAt > 800) sfx('chime', newTitle ? 6 : 4); // one effect: the achievement chime waits for this one
   lastUnlockChimeAt = performance.now();
   timer = setTimeout(dismiss, newTitle ? 4200 : 3000);
+  return true;
 }
 
 // ---- navigation sounds on the lobby and the progress page: a soft tick on hover over a tile, a click on a tile or a page
