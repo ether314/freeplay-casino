@@ -21,11 +21,8 @@ GAMES = {
     'baccarat': ('#1c9a78', '#03261d', 26, 560, (0.03, 0.04, 0.97, 0.83)),
     'dragontiger': ('#d04a30', '#2e0805', 26, 560, (0.03, 0.04, 0.97, 0.83)),
     'threecard': ('#8a45b4', '#1a0a2c', 26, 470, (0.03, 0.04, 0.97, 0.81)),
-    'roulette': ('#d4a02e', '#2a1604', 30, 400, (0.0, 0.0, 0.43, 1.0)),
     # Bridge Hands: the whole board (five cards, the suit tally and its shape line); no result line is inside it
     'bridgehands': ('#fbe45a', '#7a5a00', 26, 470, (0.0, 0.0, 1.0, 1.0)),
-    # the one that is not a felt, from scripted play: Crash's plot mid-climb (the caption "Climbing... cash out any time" is cut)
-    'crash': ('#ff4f8b', '#3a0618', 26, 520, (0.0, 0.0, 1.0, 0.9)),
     # the seven sin machines: the title plate and the gold reel frame with the sin's scenery at the sides (the tagline, Turbo and Auto spins and the
     # balance bar with its Spin button are cut); the sunburst takes each sin's own color (js/lobby.js SIN_TILE), a little brighter
     'pride': ('#8a6ae8', '#1c1446', 26, 500, (0.07, 0.0, 0.93, 0.71)),

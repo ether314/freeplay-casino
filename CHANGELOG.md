@@ -14,6 +14,10 @@
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
 
+## Art lane: rendered covers for Roulette, Plinko and Crash (2026-12-24)
+
+- The lobby cards for European Roulette and Crash (and their Boosts) were screenshots in a gold frame, and Plinko's was a small board on flat rays. All are now full rendered scenes: the game's own roulette wheel on green felt with stacked chips, a peg board with balls falling into its pockets, and a rocket climbing its curve through a night sky (`tools/assets/flagship-covers.py`; 11 to 34 KB each).
+
 ## Art lane: real-looking loose gems (2026-12-24)
 
 - The diamond, gold, ruby and emerald in Gem Catch, Gem Dig, Gem Pairs, Whack-a-Gem and Bracket Pick now sparkle like cut stones.
@@ -43,6 +47,11 @@
 ## Features lane: your place in the Arcade (2026-12-24)
 
 - Coming back to Arcade from a game, you land on that game's card.
+
+## Art lane: cards sit inside the table's rail (2026-12-24)
+
+- In the card games, dealt cards no longer lie across the wooden rail, on phones, sideways phones or desktop.
+- On the smallest phones, cards that were drawn 29 px wide are now full size (five-card rows a little under).
 
 ## Art lane: rendered lobby cards for Coin Flip, Video Poker and Respin Wheel (2026-12-24)
 
