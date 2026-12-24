@@ -1,8 +1,8 @@
 // The puzzle boards' pieces in gloss (art lane, 2026-12-23). Their tiles, disks, sticks and nodes are flat SVG shapes in the game's own colors.
 // This lays a rendered lighting layer (assets/pieces/gloss-*.webp, made by tools/assets/game-pieces.py) over each shape, so it reads as a glossy
 // moulded piece and keeps its color. The games are not changed: the layer is an <image> placed right after the shape, under its number.
-// The HTML tiles of the same boards get theirs from css/glossskin.css. Some shapes get a rendered object instead of a light: pancakes, and the
-// wooden boards and brass pegs under Tower Moves and Pancake Sort.
+// The HTML tiles of the same boards get theirs from css/glossskin.css. Some shapes get a rendered object instead of a light: pancakes, the
+// wooden boards and brass pegs under Tower Moves and Pancake Sort, and Gear Train's gold, silver and copper gears.
 const NS = 'http://www.w3.org/2000/svg';
 const RULES = [
   ['.sp-tile > rect, .lc-cell > rect, .ms-cell > rect, .cb-peg > rect, .tp-slot > .tp-block', 'gloss-tile'],
@@ -22,9 +22,19 @@ const RULES = [
   ['.bds-bead.b0', 'pearl-a'], // Bead String: pearly beads, pink and aqua
   ['.bds-bead.b1', 'pearl-b'],
   ['.rr-player > circle', 'medal'], // Round Robin's players: an enamel medallion each, gold for a leader
-  ['.gt-gear > .gt-spin > path', 'gear'], // one layer per tooth count, turning with the gear; a gear rests with its mark back on top, so its light does too
+  ['.gt-gear > .gt-spin > path', 'gear'], // a metal gear per tooth count, turning with the gear; a gear rests with its mark back on top, so its light does too
 ];
 const layers = new Set();
+const METALS = ['gold', 'silver', 'copper']; // Gear Train's three gears, left to right
+const arrived = new Set(); // gear pictures that have loaded once
+
+/** A metal gear covers the flat one and its two dark circles (the mark and the number stay). Until its picture is in, the drawn gear shows. */
+function wearGear(shape) {
+  const spin = shape.parentNode;
+  for (const el of [shape, ...[...spin.querySelectorAll(':scope > circle')].slice(0, 2)]) el.style.visibility = 'hidden';
+  const text = spin.querySelector('text');
+  if (text) Object.assign(text.style, { paintOrder: 'stroke', stroke: 'rgba(0, 0, 0, 0.7)', strokeWidth: '3px' });
+}
 
 const set = (el, name, value) => { if (el.getAttribute(name) !== value) el.setAttribute(name, value); };
 
@@ -57,9 +67,11 @@ function fit(shape, name) {
     return [`medal-${medalOf(g)}`, [x - 2, y - 2, w + 4, h + 4]];
   }
   if (name !== 'gear') return [name, box(shape)];
-  const teeth = Number(shape.closest('.gt-gear').dataset.teeth);
+  const gear = shape.closest('.gt-gear');
+  const teeth = Number(gear.dataset.teeth);
+  const metal = METALS[[...gear.parentNode.querySelectorAll('.gt-gear')].indexOf(gear)] || METALS[0];
   const r = teeth * 4.2 + 6;
-  return [`gear-${teeth}`, [-r, -r, 2 * r, 2 * r]];
+  return [`gear-${teeth}-${metal}`, [-r, -r, 2 * r, 2 * r]];
 }
 
 function box(el) {
@@ -81,6 +93,10 @@ function dress() {
         if (layer) layer.remove();
         layer = document.createElementNS(NS, 'image');
         for (const [a, v] of [['class', 'gl-skin'], ['href', `assets/pieces/${picture}.webp`], ['preserveAspectRatio', 'none'], ['aria-hidden', 'true'], ['pointer-events', 'none']]) layer.setAttribute(a, v);
+        if (name === 'gear') {
+          if (arrived.has(picture)) wearGear(shape);
+          layer.addEventListener('load', () => { arrived.add(picture); wearGear(shape); });
+        }
         shape.after(layer);
         shape.glossLayer = layer;
         layer.glossShape = shape;

@@ -1,3 +1,7 @@
+## Art lane: a walnut dice box for Shut the Box and Yacht (2026-12-24)
+
+- Shut the Box and Yacht play in a walnut box with a brass bead and screwed brass corner plates.
+
 ## Art lane: Card Pair deals drawn playing cards (2026-12-24)
 
 - Card Pair's five cards wear the casino's drawn faces, with a true "1" card; a scoring pair keeps its gold ring.
@@ -10,6 +14,10 @@
 
 - Red Dog and Red Dog Boost now list what gaps of 4 to 11 pay; only gaps 1 to 3 were shown.
 - Let It Ride Boost lists all its pays instead of pointing at "the usual table".
+
+## Art lane: metal gears (2026-12-24)
+
+- Gear Train and its Boost turn rendered gold, silver and copper gears, struck like coins with a ring of beads and a dark hub for the tooth count.
 
 ## Art lane: 5 MB of unused pictures removed (2026-12-24)
 
