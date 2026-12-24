@@ -179,7 +179,7 @@ def mailboxmix(G):
 
 def waterjugs(G):
     """The five-unit jug pouring into the three-unit one."""
-    G.studio(14, 9.4, (0, 0, 2.35))
+    G.studio(14, 10.0, (0, 0, 2.4))
     pad(G, 9.0, 3.0, "#24145a")
     water = G.mat("#1ca8f8", 0.03, coat=1.0, trans=0.35, ior=1.33, emit=0.3)
 
@@ -229,7 +229,7 @@ def weighingscale(G):
 
 def tugofwar(G):
     """Red and Blue hauling on the rope, the flag already over to Red's side."""
-    G.studio(20, 9.8, (0, 0, 1.75))
+    G.studio(20, 10.9, (0, 0, 1.75))
     pad(G, 9.6, 3.6, "#2a5a14")
     G.box((0.16, 3.2, 0.05), G.mat("#ffffff", 0.4, emit=0.4), (0, 0, 0.22), round_=0)
     for x, color, lean in ((-4.0, "#e8203c", -22), (-2.55, "#e8203c", -18), (2.55, "#1868e8", 18), (4.0, "#1868e8", 22)):
@@ -351,7 +351,7 @@ def towermoves(G):
 
 def pancakesort(G):
     """A stack of pancakes out of order, the spatula sliding in to flip the top of it."""
-    G.studio(20, 9.2, (0, 0, 1.8))
+    G.studio(20, 10.2, (0, -0.2, 1.55))
     G.lathe([(0.0, 0.0), (2.7, 0.0), (3.35, 0.24), (3.22, 0.3), (2.6, 0.14), (0.0, 0.14)], G.lacquer("#f4f8ff", 0.1), (-0.7, 0, 0.0))
     G.ring(3.3, 0.06, G.gold(0.2), (-0.7, 0, 0.28))
     crust = G.textured(G.mat("#d88a28", 0.45, coat=0.3), 6, 0.2, ("#b8661a", "#eaa038"))
