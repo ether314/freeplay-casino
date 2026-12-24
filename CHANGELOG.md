@@ -2,6 +2,10 @@
 
 - Daily totals show the last seven days, with a button for the rest.
 
+## Art lane: a lit winning line at Video Poker (2026-12-24)
+
+- The winning hand on the pay table now glows like a lamp behind the glass, with three slow pulses (still with reduced motion).
+
 ## Features lane: a restored export keeps today's progress (2026-12-24)
 
 - A progress file now carries today's table-challenge count and your last mini-game.
