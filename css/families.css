@@ -31,10 +31,12 @@
 /* The numbers and puzzles tiles: the rendered light lilac tile (tools/assets/family_puzzles.py) on the tiles of Stack Sort's rows that
    are not sorted yet. A row that is sorted keeps its green (css/stacksort.css), and the other numbers games keep their colour codes and
    win tints (Mirror Run, Chain Reaction, Subset Sum and Tangle paint their tiles as their own states, so the picture would hide them).
-   Only the picture changes: the gloss over a tile (css/glossskin.css, on ::after), its size and its states stay. A picture, not a motion,
-   so reduced motion has nothing to switch off. */
+   Only the picture changes: the gloss over a tile (css/glossskin.css, on ::after), its size and its states stay. The tiles are not square
+   (about 24 to 35 px wide, 22 to 31 px tall), so the picture covers the tile and keeps its proportions; the edges crop, never stretch.
+   A picture, not a motion, so reduced motion has nothing to switch off. */
 [data-family='numbers'] [data-isle]:not([data-band]) .ss-row:not(.sorted) .ss-tile:not(.empty) {
   background-image: var(--fam-tile);
-  background-size: 100% 100%;
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
 }
