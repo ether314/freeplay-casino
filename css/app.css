@@ -3310,3 +3310,10 @@ body .game.cheapestroute .cr-tag, body .game.cheapestroutes .cr-tag { color: #f3
 
 /* A game whose code did not arrive (js/main.js, lazy): the message and its two ways on, centered. */
 .load-failed { text-align: center; }
+
+/* Lucky Five's pay table (js/games/lucky5.js): one row per symbol, under the Spin button. */
+.game:is(.lucky5, .lucky5boost) > table { width: 100%; max-width: 360px; margin: 12px auto 0; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: center; }
+.game:is(.lucky5, .lucky5boost) > table caption { padding-bottom: 4px; font-weight: 800; font-size: 14px; }
+.game:is(.lucky5, .lucky5boost) > table thead th { font-size: 12px; }
+.game:is(.lucky5, .lucky5boost) > table th, .game:is(.lucky5, .lucky5boost) > table td { padding: 3px 4px; border-bottom: 1px solid rgba(120, 90, 150, .18); }
+.game:is(.lucky5, .lucky5boost) > table tbody th img { display: block; margin: 0 auto; width: 28px !important; height: 28px !important; }

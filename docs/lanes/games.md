@@ -48,6 +48,9 @@ Blackjack's message can read off-center for one frame as the 3D table lays out; 
 (14) DONE: `tools/playtest/tour-check.cjs` visits every route in one page: no listener or interval left behind, keys on the lobby stake nothing, no
 error (a planted leak is found). (15) DONE: every game's result is in a live region (`--money` reports SILENT; Roulette was the only one);
 (16) DONE: a game whose file fails to load showed a blank screen; it now says so with Try again (`money-edges.cjs` case 8).
+(17) DONE: `leave-check --listed` compares each pay with the numbers on screen. Found: Mines, Hi-Lo and Ladder rounded the shown multiple up (now
+down); Lucky Five had no pay table (added); Dragon Tiger did not state its win pay. The rest of the UNLISTED rows are sums of lines or cascades.
+Decision: round the text down, never change a payout. Next: (18) every staked game states what it pays before the first bet (a check, not a look).
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
