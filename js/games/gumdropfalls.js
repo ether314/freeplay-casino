@@ -1008,7 +1008,7 @@ export function mountGumdrop(root, ctx, { boost, title, pct }) {
     owed = 0;
     open = false;
     if (amount > 0) store.payout(amount);
-    store.finishRound({});
+    store.finishRound({ fast: store.turboOn(), auto: controls.isAuto() });
   };
   // a page brought back from the back/forward cache after that would finish the show and pay it again, so it is loaded fresh
   let stale = false;
