@@ -1,3 +1,7 @@
+## Games lane: no zoom on quick taps (2026-12-24)
+
+- Tapping Deal or Roll quickly on an iPhone no longer zooms the page. Pinch to zoom still works.
+
 ## Games lane: Frog Pond's labels (2026-12-24)
 
 - The "8 in 16" line on Frog Pond's bet buttons is larger and easier to read.
