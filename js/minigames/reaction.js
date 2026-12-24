@@ -4,7 +4,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, newBestHeading, onPress } from './frame.js';
+import { frame, newBestHeading, onPress, preload } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'reaction';
@@ -15,6 +15,7 @@ const FLOOR_MS = 100; // faster than this is a guess, not a reaction
 export const scoreFor = (avgMs) => Math.max(0, Math.round(CEIL - avgMs));
 
 export function mount(root, ctx) {
+  preload(['assets/pieces/qd-domes.webp']);
   const fr = frame({
     title: 'Quick Draw',
     timeLabel: 'Round',

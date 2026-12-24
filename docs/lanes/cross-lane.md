@@ -1397,3 +1397,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, features lane (back to Arcade): `js/main.js` focuses the Arcade card of the game just left, as it does the lobby tile, and scrolls it into sight. Check `arcadefocus`.
 - 2026-12-24, art lane -> ui lane: js/lobby.js and js/main.js load assets/ui/mascot*.webp and mark.webp (the two SVGs are removed). Unblocks the art lane's mascot render.
 - 2026-12-24, art lane -> ui lane: index.html's tab icon is assets/favicon.png and the manifest drops the SVG entry (favicon.svg, icon-maskable.svg and tools/assets/icons.py are removed). Unblocks the art lane's icon render.
+- 2026-12-24, features lane, for the art lane: each mini-game names its skin stylesheet's pictures in `preload(...)` (`js/minigames/<game>.js`) so Start can wait for them. A new picture in a `css/*skin.css` of a mini-game needs adding there; check `slowskins`.

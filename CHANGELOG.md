@@ -1,3 +1,7 @@
+## Features lane: no blank boards on a slow connection (2026-12-24)
+
+- A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
+
 ## Features lane: your place in the Arcade (2026-12-24)
 
 - Coming back to Arcade from a game, you land on that game's card.

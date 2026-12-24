@@ -3,7 +3,7 @@
 // A wrong tap ends the game. Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel, newBestHeading, numberKeys } from './frame.js';
+import { frame, bestLabel, newBestHeading, numberKeys, preload } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'echo';
@@ -27,6 +27,7 @@ export function longestRun(best) {
 }
 
 export function mount(root, ctx) {
+  preload(['assets/gemecho/plates.webp']);
   const fr = frame({
     title: 'Gem Echo',
     timeLabel: 'Round',
