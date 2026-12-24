@@ -1407,3 +1407,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art lane (session 1), games lane file `js/games/marbles.js`: the racing marbles draw the rendered cat's eye (`assets/pieces/cats-eye.webp`), turned by the body's angle; the old gradient and swirl stay as the fallback. Race logic untouched.
 - 2026-12-24, art (bold-lovelace): js/games/starpair.js marks a turned tile with `data-face` (star, blank) so css/tileartskin.css can draw the star.
 - 2026-12-24, games lane -> ui lane: css/app.css (end) joins each game's picker row and the row under it into one dark board (games item 40), 500 px tall and up.
+- 2026-12-24, games lane -> ui lane: css/app.css (end) trims picker margins on short sideways screens for pickrank, picksuit, firsttail, repeatroll (games item 41).

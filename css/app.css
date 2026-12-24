@@ -3332,3 +3332,7 @@ body .game .wk-board { border-radius: 14px; }
   body .game > :is(.dc-picks, .st-picks, .st-dice, .dr-picks, .dr-race, .nh-picks, .rf-picks, .tb-picks, .sa-picks, .ew-picks, .rr-picks, .td-picks, .ft-picks, .cp-picks, .pr-ranks)[data-isle='bare'] + :is(.dc-dice, .st-dice, .st-total, .dr-race, .dr-dice, .nh-dice, .rf-table, .tb-balls, .sa-dice, .ew-track, .rr-dice, .td-dice, .ft-coins, .cp-coins, .pr-table)[data-isle='bare'] { margin-top: 0 !important; padding-top: 7px; border-top-left-radius: 0; border-top-right-radius: 0; }
 }
 body .game > .dr-race[data-isle] { box-sizing: border-box; width: min(520px, 100%); max-width: none !important; align-self: center; }
+/* Games item 41: on a phone held sideways these games' main button sat 2 to 5 px below the screen. */
+@media (orientation: landscape) and (max-height: 400px) {
+  body .game:is(.pickrank, .pickrankboost, .picksuit, .picksuitboost, .firsttail, .firsttailboost, .repeatroll, .repeatrollboost) > :is(.pr-ranks, .pr-table, .ft-picks, .ft-coins, .rr-picks, .rr-dice) { margin-top: 6px !important; margin-bottom: 6px !important; }
+}

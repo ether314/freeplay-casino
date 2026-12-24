@@ -95,8 +95,8 @@ stays until the next race. Baccarat's table rail covered the Road beads; fixed i
 18 NOBET, 6 OWN.
 (40) DONE: stacked dark strips joined into one board in about 30 games (Random Walk got a `.wk-board` wrapper); audit, fold and Walk's
 sideways check clean.
-Next: (41) on a phone held sideways the main button of pickrank, picksuit (4 px), firsttail (2 px) and repeatroll (5 px) sits below the
-screen (`landscape-check --ids`); (42) run `--narrow`, `--meddle` and the word scan again.
+(41) DONE: main button on screen sideways for pickrank, picksuit, firsttail, repeatroll and Boosts.
+Next: (42) run `landscape-check` over every route (in the background, it takes over 5 minutes), then `--narrow` and `--meddle` again.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
