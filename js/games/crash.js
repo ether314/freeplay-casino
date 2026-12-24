@@ -15,6 +15,7 @@ import { RTP, drawCrashPoint } from './crash-math.js';
 const CHIPS = [100, 500, 1000, 5000];
 const AUTO_CHOICES = [0, 1.5, 2, 5, 10];
 const GROWTH = 0.3; // multiplier = e^(GROWTH × seconds): 2× in about 2.3 s, 100× in about 15 s
+const MILESTONES = [2, 5, 10, 25, 50, 100]; // the multipliers a flight ticks at
 const MAX_SECONDS = 60;
 
 /** Multiplier after t seconds of climb (not yet capped). */
@@ -146,7 +147,7 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
     if (!store.placeBet(bet)) return toast('Not enough crypto tokens for that bet.');
 
     const crash = drawCrashPoint(randInt(1e9) / 1e9, rtp);
-    round = { stake: bet, crash, startedAt: performance.now(), cashedAt: null, cashMult: 0, raf: 0 };
+    round = { stake: bet, crash, startedAt: performance.now(), cashedAt: null, cashMult: 0, passed: 0, raf: 0 };
     multEl.classList.remove('crashed', 'won');
     multEl.textContent = '1.00×';
     resetGraph();
@@ -170,8 +171,9 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
     multEl.textContent = fmtX(m);
     profitEl.textContent = '+' + fmt(Math.floor(round.stake * m) - round.stake);
     drawGraph(Math.max(m, 2));
-    // a soft tick every 0.4 s while the multiplier climbs (sound only, so it is fine with reduced motion)
-    if (performance.now() - (round.lastTick || 0) > 400) { round.lastTick = performance.now(); sfx('tick'); }
+    // a soft tick when the multiplier passes a milestone, one for however many a slow frame jumps (sound only, so it is fine with reduced motion)
+    const passed = MILESTONES.filter((x) => m >= x).length;
+    if (passed > round.passed) { round.passed = passed; sfx('tick'); }
     round.raf = requestAnimationFrame(tick);
   }
 
