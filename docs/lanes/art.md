@@ -17972,3 +17972,4 @@ DONE session 1: the option buttons (rank-tiles.py's nine(), css/choiceskin.css).
 
 TAKEN session 1 (2026-12-24): Frog Pond's frog, lily pads and bank.
 8. TAKEN bold-lovelace (2026-12-24): Domino Chain tiles as rendered ivory dominoes and Multiplier Duo panels as rendered plaques.
+RESULT (item 8): shipped. game-pieces.py `--only domino,domino-pip,plaque-*`; css/plaqueskin.css (also both Boosts). dominochain.cjs, multiplierduo.cjs, audit and contrast on the four routes exit 0.

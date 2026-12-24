@@ -2,6 +2,10 @@
 
 - Your filters and sorting on Your numbers are still set when you come back from a game.
 
+## Art lane: ivory dominoes and casino plaques (2026-12-24)
+
+- Domino Chain's tiles are ivory with a brass spinner and drilled pips; Multiplier Duo's cards are enamel plaques with a gold inlay, gold for a win and rose for a big multiplier.
+
 ## Games lane: main button stays on a sideways phone (2026-12-24)
 
 Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.

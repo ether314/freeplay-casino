@@ -1,0 +1,13 @@
+/* Domino Chain's tiles and Multiplier Duo's two cards as renders (art lane, 2026-12-24): ivory dominoes with a brass spinner and drilled pips,
+   and casino plaques with a gold wire inlay (tools/assets/game-pieces.py). The games' own classes and data-state pick the picture; the pips stay
+   in the game's 3 by 3 grid and the plaques' words stay text. Loaded by js/card-skin.js. */
+@media (forced-colors: none) {
+  html body .dm-tile:not(.ghost) { background: url(../assets/pieces/domino.webp) center / 100% 100% no-repeat; }
+  html body .dm-bar { background: transparent; }
+  html body .dm-half i.on { background: url(../assets/pieces/domino-pip.webp) center / contain no-repeat; transform: scale(1.18); }
+
+  html body .md-card[data-state='up'] { background: url(../assets/pieces/plaque-gold.webp) center / 100% 100% no-repeat; }
+  html body .md-card[data-state='blank'] { background: url(../assets/pieces/plaque-pewter.webp) center / 100% 100% no-repeat; color: #2c2438; }
+  html body .md-card[data-state='big'] { background: url(../assets/pieces/plaque-rose.webp) center / 100% 100% no-repeat; }
+  html body .md-card:not([data-state='down']):not([data-state='up']):not([data-state='blank']):not([data-state='big']) { background: url(../assets/pieces/plaque-ivory.webp) center / 100% 100% no-repeat; }
+}
