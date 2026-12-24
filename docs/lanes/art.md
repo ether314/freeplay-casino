@@ -17988,3 +17988,4 @@ TAKEN galileo (2026-12-24): the sin machines' reel symbols, halos and seals as r
 TAKEN galileo (2026-12-24): the seven sin machines' backdrops as rendered sets (assets/bg-sin-*.webp).
 
 TAKEN session 1 (2026-12-24): Dart Aim's board, as a sisal tournament board (dartboard.webp).
+DONE session 1: the sisal dartboard (tools/assets/sisal-board.py; p_dartboard is gone from game-pieces.py).
