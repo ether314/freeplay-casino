@@ -1379,3 +1379,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art lane -> games lane: css/twinwheels.css draws the wheels' pointer as assets/wheel/pointer.webp (decoration only). Unblocks the art lane's wheel-finish item.
 - 2026-12-24, games lane: `css/app.css` (UI lane) lets the Wheel's bet line wrap at 560 px and under (`nowrap` pushed a six-figure bet off a 320 px screen).
 - 2026-12-24, art lane -> ui lane: css/scene.css's three bg-vault image-set lists rewritten by tools/assets/backdrop-ladders.py for the re-rendered vault door (ten copies, five old ones removed). Unblocks the art lane's vault door item.
+- 2026-12-24, art lane -> ui lane: css/scene.css's bg-dice image-set lists (stage, wide tile, phone tile) rewritten by tools/assets/backdrop-ladders.py for the new tray. Unblocks the art lane's dice tray item.

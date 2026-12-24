@@ -2,6 +2,11 @@
 
 - With Windows high contrast on, stars, progress bars and the chosen filter can be told apart again.
 
+## Art lane: a real dice tray behind the dice games (2026-12-24)
+
+- The picture behind the dice games is a velvet tray with a padded, stitched leather rail and satin brass, in place of a thin ring.
+- The three dice painted into the old picture are gone: they sat behind the games' own dice and could read as part of a throw.
+
 ## Features lane: clearer import errors (2026-12-24)
 
 - Choosing the wrong file in Import now says what is wrong in plain words, and that nothing changed.
