@@ -70,6 +70,18 @@ function pausableClock() {
   };
 }
 
+// Pictures a round will need, asked for when its game opens: the first gem must not appear blank, or not at all on a
+// dropped connection. They are held, so the browser keeps them for the round.
+const held = new Map();
+export function preload(sources) {
+  for (const src of sources) {
+    if (held.has(src)) continue;
+    const img = new Image();
+    img.src = src;
+    held.set(src, img);
+  }
+}
+
 const stat = (label, val) => h('div', { class: 'mg-stat' }, h('span', { text: label }), val);
 
 /** Handlers for a control where the moment matters: it acts when the finger or the key goes down, not on release. A click
@@ -199,7 +211,12 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const watcher = new MutationObserver(checkAway);
   watcher.observe(document.body, { childList: true });
   checkAway();
+  // "Fewer flashes and shakes" (Your numbers, or another tab) applies to the game that is open, not only to the next one.
+  const calm = () => el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
+  calm();
+  const offCalm = store.subscribe(calm);
   const dispose = () => {
+    offCalm();
     document.removeEventListener('visibilitychange', checkAway);
     watcher.disconnect();
     clearTimeout(beat);

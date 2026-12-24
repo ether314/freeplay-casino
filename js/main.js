@@ -33,7 +33,16 @@ const lazy = (url) => ({
   mount(root, ctx) {
     let inst = null;
     let gone = false;
-    import(url).then((m) => { if (!gone) inst = m.mount(root, ctx); });
+    // a dropped connection left the screen blank; a reload also clears the browser's memory of the failed file
+    import(url).then((m) => { if (!gone) inst = m.mount(root, ctx); }, () => {
+      if (gone) return;
+      root.replaceChildren(h('section', { class: 'game load-failed' },
+        h('h1', { tabindex: '-1', text: 'This game did not load' }),
+        h('p', { text: 'Check your connection and try again. Nothing was staked.' }),
+        h('div', { class: 'bet-line' },
+          h('button', { class: 'btn btn-primary big', type: 'button', text: 'Try again', onclick: () => location.reload() }),
+          h('a', { class: 'btn btn-ghost', href: '#/', text: 'Back to the lobby' }))));
+    });
     return { unmount() { gone = true; inst?.unmount?.(); } };
   },
 });

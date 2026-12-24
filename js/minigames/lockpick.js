@@ -27,7 +27,6 @@ export function mount(root, ctx) {
     timeLabel: 'Guesses',
     rules: 'Crack the three-digit code in ten guesses or fewer. After each guess, every digit says whether the real one is higher, lower or right. A quick crack scores the most. With the keyboard, Tab to a digit and use the arrow keys, then Tab to Try and press Enter.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   // The best with its guesses, as the Arcade table names it: "80 (3 guesses)". A score is (11 - guesses) x 10.
   // The guesses go on a second line of their own, or the value runs out of its box.

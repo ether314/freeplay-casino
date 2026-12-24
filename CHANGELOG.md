@@ -1,3 +1,27 @@
+## Features lane: older chip moves (2026-12-24)
+
+- Your chip history now goes back as far as it is kept: "Show 40 older moves" under the list, up to 200.
+
+## Features lane: mini-game pictures ready (2026-12-24)
+
+- Gems, slabs and cards are ready when a mini-game opens, so none appears blank in the middle of a round on a slow connection.
+
+## Games lane: Roulette results for screen readers (2026-12-24)
+
+- A screen reader now announces the number and what you won after a Roulette spin.
+
+## Features lane: settings reach open games (2026-12-24)
+
+- Turning on "fewer flashes and shakes" in another tab now applies to a mini-game that is already open.
+
+## Features lane: damaged saves (2026-12-24)
+
+- A damaged or hand-edited save no longer shows "Invalid Date", "1e+300" or "undefined" on your numbers.
+
+## Games lane: a game that fails to load says so (2026-12-24)
+
+- If a game cannot be downloaded (a dropped connection), the screen now says so, with Try again and a way back, instead of staying blank.
+
 ## Features lane: high-contrast mode (2026-12-24)
 
 - With Windows high contrast on, stars, progress bars and the chosen filter can be told apart again.

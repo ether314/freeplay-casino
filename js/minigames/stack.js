@@ -2,7 +2,7 @@
 // A perfect drop keeps its full width. Miss the tower completely and it ends. Points and XP only.
 import * as store from '../store.js';
 import { h, isModalOpen } from '../ui.js';
-import { frame, newBestHeading } from './frame.js';
+import { frame, newBestHeading, preload } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'stack';
@@ -18,12 +18,12 @@ export const slabSpeed = (score) => Math.min(420, 140 + score * 9);
 export const perfectWindow = (speed) => Math.max(PERFECT_PX, speed / 120);
 
 export function mount(root, ctx) {
+  preload(['gold', 'pink', 'cyan'].map((c) => `assets/stack/slab-${c}.webp`));
   const fr = frame({
     title: 'Stack Tower',
     timeLabel: 'Perfect',
     rules: 'Tap, click or press Space to drop each slab onto the one below. The overhang falls away. A perfect drop keeps its full width. Miss the tower completely and it ends. Switch away and the round waits for you.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
 
   const tower = h('div', { class: 'st-tower' });

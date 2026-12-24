@@ -86,7 +86,16 @@ function rollover(s) {
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const num = (v, d, lo = 0, hi = Infinity) => (typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi ? v : d);
 const flag = (v, d) => (typeof v === 'boolean' ? v : d);
-const day = (v, d) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : d);
+/** A real calendar date as YYYY-MM-DD: "9999-99-99" has the shape and is no day. */
+const day = (v, d) => {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return d;
+  const t = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(t.getTime()) && t.toISOString().startsWith(v) ? v : d;
+};
+// Upper limits no real player reaches: past them a save was damaged, and the screens would print 1e+300 or Invalid Date.
+const TOTAL_MAX = 1e12;
+const SCORE_MAX = 999999; // no mini-game reaches a million, and the Best box holds six digits
+const TIME_MAX = 4102444800000; // the year 2100 in milliseconds
 const KINDS = new Set(['bet', 'win', 'claim']);
 
 function sanitize(raw, base) {
@@ -110,18 +119,18 @@ function sanitize(raw, base) {
   out.bonusCounted = raw.bonusCounted == null ? null : day(raw.bonusCounted, null);
   out.pickCounted = raw.pickCounted == null ? null : day(raw.pickCounted, null);
   out.stats = { ...base.stats };
-  if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0);
+  if (isObj(raw.stats)) for (const k of Object.keys(base.stats)) out.stats[k] = num(raw.stats[k], base.stats[k], 0, TOTAL_MAX);
   out.arcade = { best: {}, plays: 0, counts: {}, recent: {}, xp: 0, lastPlayed: {}, bestOn: {} };
   if (isObj(raw.arcade)) out.arcade.xp = Math.floor(num(raw.arcade.xp, 0, 0, 1e9));
   if (isObj(raw.arcade)) {
-    out.arcade.plays = Math.floor(num(raw.arcade.plays, 0, 0));
+    out.arcade.plays = Math.floor(num(raw.arcade.plays, 0, 0, TOTAL_MAX));
     for (const key of ['lastPlayed', 'bestOn']) {
-      if (isObj(raw.arcade[key])) for (const [id, v] of Object.entries(raw.arcade[key])) if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && id.length < 40) out.arcade[key][id] = v;
+      if (isObj(raw.arcade[key])) for (const [id, v] of Object.entries(raw.arcade[key])) if (day(v, null) && id.length < 40) out.arcade[key][id] = v;
     }
-    if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0);
-    if (isObj(raw.arcade.counts)) for (const [id, v] of Object.entries(raw.arcade.counts)) out.arcade.counts[id] = Math.floor(num(v, 0, 0));
+    if (isObj(raw.arcade.best)) for (const [id, v] of Object.entries(raw.arcade.best)) out.arcade.best[id] = num(v, 0, 0, SCORE_MAX);
+    if (isObj(raw.arcade.counts)) for (const [id, v] of Object.entries(raw.arcade.counts)) out.arcade.counts[id] = Math.floor(num(v, 0, 0, TOTAL_MAX));
     if (isObj(raw.arcade.recent)) for (const [id, list] of Object.entries(raw.arcade.recent)) {
-      if (Array.isArray(list)) out.arcade.recent[id] = list.map((v) => num(v, null, 0)).filter((v) => v !== null).slice(-5);
+      if (Array.isArray(list)) out.arcade.recent[id] = list.map((v) => num(v, null, 0, SCORE_MAX)).filter((v) => v !== null).slice(-5);
     }
   }
   out.arcadeSort = isObj(raw.arcadeSort) && ['best', 'plays', 'name', 'week'].includes(raw.arcadeSort.key) && ['asc', 'desc'].includes(raw.arcadeSort.dir) ? { key: raw.arcadeSort.key, dir: raw.arcadeSort.dir } : null;
@@ -129,9 +138,10 @@ function sanitize(raw, base) {
   if (isObj(raw.settings)) for (const k of Object.keys(base.settings)) out.settings[k] = flag(raw.settings[k], base.settings[k]);
   out.achievements = {};
   // An unlock time of 0 or less (or junk) is no unlock: kept, it would read as locked and pay its XP again.
-  if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) if (num(t, 0, 0) > 0) out.achievements[id] = t;
+  // A time that is no date stays an unlock (dropped, it would pay its XP again): it counts as unlocked now.
+  if (isObj(raw.achievements)) for (const [id, t] of Object.entries(raw.achievements)) if (num(t, 0, 0) > 0) out.achievements[id] = num(t, Date.now(), 0, TIME_MAX);
   // Only well-formed ledger entries; the newest HISTORY_MAX are kept, however many were saved.
-  const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
+  const ledger = Array.isArray(raw.history) ? raw.history.filter((e) => isObj(e) && num(e.t, null, 0, TIME_MAX) !== null && KINDS.has(e.k) && num(e.a, null, 0) !== null) : [];
   out.history = ledger.slice(-HISTORY_MAX).map((e) => ({ t: e.t, k: e.k, g: typeof e.g === 'string' ? e.g : null, a: e.a, b: num(e.b, 0, 0) }));
   const w = isObj(raw.week) ? raw.week : {};
   out.week = { start: day(w.start, null), chests: Math.floor(num(w.chests, 0, 0, 1e6)), xpClaimed: Math.floor(num(w.xpClaimed, 0, 0, 1e7)), rounds: Math.floor(num(w.rounds, 0, 0, 1e7)), payouts: Math.floor(num(w.payouts, 0, 0, 1e7)), wagered: Math.floor(num(w.wagered, 0, 0, 1e12)), games: Array.isArray(w.games) ? w.games.filter((x) => typeof x === 'string' && x.length < 40).slice(0, 20) : [], plays: isObj(w.plays) ? Object.fromEntries(Object.entries(w.plays).filter(([id, v]) => id.length < 40 && Number.isFinite(v) && v > 0).slice(0, 40).map(([id, v]) => [id, Math.floor(num(v, 0, 0, 1e7))])) : {}, claimed: Array.isArray(w.claimed) ? w.claimed.filter((x) => typeof x === 'string').slice(0, 20) : [] };
@@ -140,7 +150,7 @@ function sanitize(raw, base) {
   out.games = {};
   if (isObj(raw.games)) {
     for (const [id, g] of Object.entries(raw.games)) {
-      if (isObj(g)) out.games[id] = { rounds: num(g.rounds, 0, 0), wagered: num(g.wagered, 0, 0), won: num(g.won, 0, 0), biggest: num(g.biggest, 0, 0) };
+      if (isObj(g)) out.games[id] = { rounds: num(g.rounds, 0, 0, TOTAL_MAX), wagered: num(g.wagered, 0, 0, TOTAL_MAX), won: num(g.won, 0, 0, TOTAL_MAX), biggest: num(g.biggest, 0, 0, TOTAL_MAX) };
     }
   }
   return out;

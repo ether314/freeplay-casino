@@ -20,7 +20,6 @@ export function mount(root, ctx) {
     timeLabel: 'Round',
     rules: 'Wait for the green. Tap as soon as it shows. Tapping early, or within a tenth of a second of the green, restarts that round. Five rounds; a quick average scores higher. With the keyboard, Tab to the pad and press Enter. Switch away and the round you are on starts over.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   // The best with its average, as the Arcade table names it: "515 (about 85 ms)". The score is CEIL minus the average.
   // The average goes on a second line of its own, or the value runs out of its box.

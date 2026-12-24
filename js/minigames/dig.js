@@ -3,7 +3,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, bestLabel, arrowGrid } from './frame.js';
+import { frame, bestLabel, arrowGrid, preload } from './frame.js';
 import * as cue from './cue.js';
 import { FIELDS, FIELD_NAME, digScore, fieldPerfect, gemsTouching, placeGemsIn } from './dig-field.js';
 
@@ -27,12 +27,12 @@ export function placeGems(rand = Math.random) {
 }
 
 export function mount(root, ctx) {
+  preload(['assets/pieces/gem-diamond.webp', 'assets/gemdig/diamond.webp']);
   const fr = frame({
     title: 'Gem Dig',
     timeLabel: 'Digs left',
     rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell shows how many gems touch it, sides and corners. You have twelve digs. With the keyboard, the arrow keys move between cells; Tab to a cell and press Enter.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
   fr.time.textContent = '';

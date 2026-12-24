@@ -3,7 +3,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, newBestHeading } from './frame.js';
+import { frame, newBestHeading, preload } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'catch';
@@ -18,12 +18,12 @@ const PTS = { gem: 10, crown: 30 };
 export const scoreFor = (points) => Math.max(0, points);
 
 export function mount(root, ctx) {
+  preload(['assets/pieces/gem-diamond.webp', 'assets/symbols-3d/webp/crown-128.webp']);
   const fr = frame({
     title: 'Gem Catch',
     timeLabel: 'Lives',
     rules: 'Move the basket with the mouse, a touch drag, the arrow keys or A and D. Catch gems (+10) and crowns (+30). A missed gem or a bomb costs a life. Three lives. Switch away and the round waits for you.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = '';

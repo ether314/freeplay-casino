@@ -88,11 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- A damaged saved game of any shape never breaks a screen. Check: `fuzzsave`.
-- Very large totals (XP, rounds, wagered, plays) keep Progress, Arcade and the lobby strip inside their boxes at 320. Check: `bignumbers`.
-- Settings changed on one screen show at once on an open mini-game in another tab. Check: `tabsettings`.
-- Export from one browser, Import into a fresh one, then Export again gives the same progress. Check: `roundtrip`.
-- A mini-game opened offline after one visit still plays (nothing is fetched mid-round). Check: `midfetch`.
 
 
 ## Decisions
@@ -266,6 +261,24 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **"Last week" after the clocks change (2026-12-24).** It subtracted 7 × 24 hours, so for an hour after midnight on the
+  Monday following spring forward the summary read "Your last week here". Now calendar days. Check: `lastweekclock`
+  (the other week and day helpers were already calendar based).
+- **Older chip moves (2026-12-24).** 200 moves were kept and only 40 could be seen. "Show 40 older moves" now reaches all
+  of them. Check: `historyolder`. Also checked, nothing to fix: hammering Start and Play again, Back then Forward
+  mid-round (`hammered`).
+- **Round pictures load when the game opens (2026-12-24).** Gem Dig, Gem Pairs, Stack Tower, Gem Catch and Whack-a-Gem
+  fetched a picture the first time it appeared mid-round. `preload()` in `frame.js`. Check: the card checks record each
+  round's requests (none, nine games).
+- **Huge totals (2026-12-24).** Twelve-digit totals stay inside their boxes at 320; only an impossible score overflowed a
+  Best box, so stored scores are capped at 999,999. Check: `bignumbers`.
+- **"Fewer flashes and shakes" reaches the open game (2026-12-24).** Each mini-game read it once on opening; the shared
+  frame now follows it, so a change in another tab applies at once. Nine copies became one. Check: `tabsettings`.
+- **Export and import round trip (2026-12-24).** A full save exported, imported into a new browser and exported again is
+  the same field by field (time played aside); nothing to fix. Check: `roundtrip`.
+- **Damaged saves (2026-12-24).** Five kinds of damaged data on four screens: no page error, but far-future times printed
+  "Invalid Date", absurd totals "1e+300" and impossible days "undefined 99". `sanitize` now bounds totals (1e12) and
+  times (year 2100; an unlock keeps its achievement) and takes only real calendar days. Check: `fuzzsave`.
 - **Play by keyboard (2026-12-24).** One move by key in Gem Echo, Gem Pairs, Gem Catch and Whack-a-Gem (the other five are
   driven by key in the card checks); all act, nothing to fix. Check: `keysonly`. `clockback` dropped: refusing a claim
   dated later than today would lock out anyone whose clock was once set ahead, to stop cosmetic XP in their own browser.

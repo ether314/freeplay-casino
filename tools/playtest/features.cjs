@@ -178,9 +178,14 @@ async function cardsAt(t, size) {
     const opening = await page.locator('.mg-overlay').evaluate((o) => o.scrollHeight - o.clientHeight);
     t.check(`${id} at ${w} by ${ht}: the whole start card shows`, opening <= 1, `${opening} px over`);
     await page.mouse.move(0, 0);
+    // what the round asks the network for: a dropped connection mid-round would lose it
+    await page.waitForLoadState('networkidle').catch(() => {});
+    const asked = [];
+    page.on('request', (r) => asked.push(new URL(r.url()).pathname));
     await start(page);
     await go(page);
     await finished(page, 45000);
+    if (ht > w) t.check(`${id}: the round asks the network for nothing`, asked.length === 0, [...new Set(asked)].slice(0, 6).join(', '));
     const fit = await page.locator('.mg-overlay').evaluate((o) => {
       const shown = [...o.children].filter((c) => c.getClientRects().length);
       const used = shown.at(-1).getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
@@ -193,6 +198,22 @@ async function cardsAt(t, size) {
     await page.context().close();
   }
 }
+
+// Words cut off by their own box, or past the screen's edge, on the open screen.
+const clippedWords = (page) => page.evaluate(() => {
+  const bad = [];
+  const scroller = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowX)) return true; return false; };
+  for (const e of document.querySelectorAll('.view *')) {
+    if (e.closest('.sr-only, .sr, [aria-hidden="true"]') || !e.getClientRects().length) continue;
+    if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    const cs = getComputedStyle(e);
+    const cut = (cs.overflowX !== 'visible' && !/(auto|scroll)/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (cs.overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 2);
+    const range = document.createRange(); range.selectNodeContents(e);
+    const out = !scroller(e) && [...range.getClientRects()].some((r) => r.right > innerWidth + 1 || r.left < -1);
+    if (cut || out) bad.push(`${e.className || e.tagName}: ${e.textContent.trim().slice(0, 30)}`);
+  }
+  return { bad: [...new Set(bad)].slice(0, 8), wide: document.documentElement.scrollWidth - innerWidth };
+});
 
 const scenarios = {
   async lobby(t) {
@@ -3230,20 +3251,7 @@ const scenarios = {
     // WCAG 1.4.12: with wider letter, word, line and paragraph spacing at 320 px, no words are cut off or spill sideways.
     const page = await t.page({ seed: { xp: 900, achievements: { 'first-round': 5 }, arcade: { best: { catch: 130, whack: 40, memory: 100, stack: 12 }, plays: 4, counts: { catch: 1, whack: 1, memory: 1, stack: 1 } }, history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 100, b: 9900 }] }, width: 320 });
     const widen = () => page.addStyleTag({ content: '* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; } p { margin-bottom: 2em !important; }' });
-    const look = () => page.evaluate(() => {
-      const bad = [];
-      const scroller = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowX)) return true; return false; };
-      for (const e of document.querySelectorAll('.view *')) {
-        if (e.closest('.sr-only, .sr, [aria-hidden="true"]') || !e.getClientRects().length) continue;
-        if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
-        const cs = getComputedStyle(e);
-        const cut = (cs.overflowX !== 'visible' && !/(auto|scroll)/.test(cs.overflowX) && e.scrollWidth > e.clientWidth + 1) || (cs.overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 2);
-        const range = document.createRange(); range.selectNodeContents(e);
-        const out = !scroller(e) && [...range.getClientRects()].some((r) => r.right > innerWidth + 1 || r.left < -1);
-        if (cut || out) bad.push(`${e.className || e.tagName}: ${e.textContent.trim().slice(0, 30)}`);
-      }
-      return { bad: [...new Set(bad)].slice(0, 8), wide: document.documentElement.scrollWidth - innerWidth };
-    });
+    const look = () => clippedWords(page);
     for (const route of ['progress', 'arcade', 'whack', 'stack', 'lockpick', 'memory', 'catch', 'strike', 'echo', 'reaction', 'dig']) {
       await open(page, t.base, '#/' + route);
       await widen();
@@ -3331,6 +3339,164 @@ const scenarios = {
       scored = !/^0\b/.test((await page.locator('.mg-score').textContent()) || '0');
     }
     t.check('whack: Enter on a gem scores', scored, await page.locator('.mg-score').textContent());
+  },
+
+  async fuzzsave(t) {
+    // Saved data that is damaged in any of these ways still opens every screen of the lane, with no error and no junk on it.
+    const huge = 1e20;
+    const day = '2026-03-02';
+    const cases = {
+      'far-future times': { achievements: { 'first-round': huge, 'first-win': huge }, history: [{ t: huge, k: 'bet', g: 'dice', a: 100, b: 100 }] },
+      'huge numbers': { xp: 1e300, balance: 1e300, stats: { rounds: 1e300, wagered: 1e300, days: 1e300, quickest: huge, picks: 1e300 }, arcade: { best: { memory: 1e300, stack: huge }, plays: 1e300, counts: { memory: 1e300 }, recent: { memory: [huge, huge] }, xp: huge }, games: { dice: { rounds: huge, wagered: huge, won: 1e300, biggest: huge } } },
+      'wrong kinds': { xp: 'lots', stats: [], arcade: { best: [], counts: 'x', recent: { memory: 'x' } }, achievements: 7, history: { a: 1 }, week: [], lastWeek: 'x', games: 'x', settings: 'x', arcadeSort: 'x' },
+      'odd entries': { achievements: { nope: 5, 'first-round': '5' }, history: [null, 7, {}, { t: 1, k: 'bet' }, { t: 1, k: 'bet', g: '__proto__', a: -1e300, b: -5 }, { t: 0, k: 'win', g: 'x'.repeat(5000), a: 0.5, b: 'x' }], arcade: { best: { nope: 3, constructor: 9 }, counts: { nope: 2 }, lastPlayed: { memory: '9999-99-99' }, bestOn: { memory: '0000-00-00' } }, games: { nope: { rounds: 3 }, constructor: { rounds: 1 } }, week: { start: day, games: ['nope', 'constructor'], claimed: ['nope'], plays: { constructor: 3 } }, lastGame: 'nope' },
+      'impossible days': { dailyBonusDay: '9999-99-99', chestDay: '2026-13-45', challengeDay: '', pickDay: 5, day: '9999-99-99', claimedDay: 'x', week: { start: '9999-99-99' }, lastWeek: { start: '9999-99-99', rounds: 1 }, arcade: { best: { memory: 90 }, bestOn: { memory: '9999-99-99' }, lastPlayed: { memory: '2026-02-31' } } },
+    };
+    for (const [name, seed] of Object.entries(cases)) {
+      const page = await t.page({ seed, width: 320 });
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      for (const route of ['', 'progress', 'arcade', 'memory']) {
+        await open(page, t.base, '#/' + route);
+        await page.waitForTimeout(400);
+        if (route === 'progress') for (const b of await page.locator('.view button[aria-expanded="false"], .view .pg-show-all').all()) await b.click({ timeout: 1000 }).catch(() => {});
+        const junk = await page.evaluate(() => (document.querySelector('.view')?.innerText.match(/.{0,30}(Invalid Date|NaN|undefined|\[object|Infinity|e\+\d+).{0,20}/g) || []).slice(0, 3));
+        t.check(`${name}, ${route || 'lobby'}: no junk on the screen`, junk.length === 0, JSON.stringify(junk));
+      }
+      t.check(`${name}: no page error`, errors.length === 0, errors.slice(0, 2).join(' | '));
+      await page.context().close();
+    }
+  },
+
+  async roundtrip(t) {
+    // A full save exported, imported into a new browser and exported again is the same progress, field by field.
+    const day = '2026-03-02';
+    const seed = {
+      xp: 640, roundsToday: 0, lastGame: 'memory', pickDay: day, dailyBonusDay: day, challengeDay: day, chestDay: day,
+      achievements: { 'first-round': 1000, 'first-win': 2000 },
+      stats: { wagered: 5200, won: 4500, wins: 18, rounds: 52, seconds: 900, biggestWin: 700, chests: 3, chestXp: 90, chestBest: 47, picks: 4, days: 6, gems: 9, pairs: 16, perfects: 1, quickest: 210, bonuses: 2 },
+      arcade: { best: { memory: 100, reaction: 320, stack: 12 }, plays: 8, counts: { memory: 4, reaction: 3, stack: 1 }, recent: { memory: [80, 100], reaction: [300, 320] }, xp: 170, lastPlayed: { memory: day }, bestOn: { memory: day, stack: '2026-02-20' } },
+      games: { dice: { rounds: 12, wagered: 1200, won: 900, biggest: 300 }, slots: { rounds: 40, wagered: 4000, won: 3600, biggest: 700 } },
+      history: [{ t: Date.UTC(2026, 2, 1, 10), k: 'bet', g: 'dice', a: 100, b: 9900 }, { t: Date.UTC(2026, 2, 2, 10), k: 'win', g: 'dice', a: 250, b: 10150 }],
+      week: { start: day, rounds: 8, payouts: 3, wagered: 800, chests: 1, xpClaimed: 40, games: ['memory', 'stack'], plays: { memory: 2 }, claimed: ['rounds'] },
+      lastWeek: { start: '2026-02-23', rounds: 40, games: 3, xp: 120 },
+    };
+    const save = async (page) => {
+      const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Export progress' }).click()]);
+      return fs.readFileSync(await dl.path(), 'utf8');
+    };
+    const from = await t.page({ seed });
+    await open(from, t.base, '#/progress');
+    const first = await save(from);
+    const to = await t.page({ seed: {} });
+    await open(to, t.base, '#/progress');
+    await to.locator('input[type=file]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(first) });
+    await to.waitForTimeout(500);
+    const second = await save(to);
+    const [a, b] = [JSON.parse(first), JSON.parse(second)];
+    const sorted = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort()) : x));
+    const differs = [];
+    for (const key of Object.keys(a)) {
+      if (key === 'exportedAt') continue;
+      if (a[key] && typeof a[key] === 'object' && !Array.isArray(a[key])) {
+        for (const k of new Set([...Object.keys(a[key]), ...Object.keys(b[key] || {})])) if (!(key === 'stats' && k === 'seconds') && sorted(a[key][k]) !== sorted(b[key]?.[k])) differs.push(`${key}.${k}: ${sorted(a[key][k])} became ${sorted(b[key]?.[k])}`);
+      } else if (sorted(a[key]) !== sorted(b[key])) differs.push(`${key}: ${sorted(a[key])} became ${sorted(b[key])}`);
+    }
+    t.check('export, import into a new browser, export: the same progress', differs.length === 0, differs.slice(0, 8).join('; '));
+  },
+
+  async tabsettings(t) {
+    // "Fewer flashes and shakes" ticked in another tab reaches the mini-game already open.
+    const game = await t.page({ seed: {} });
+    await open(game, t.base, '#/whack');
+    const calm = () => game.locator('.mg').evaluate((e) => e.classList.contains('calm'));
+    const before = await calm();
+    const other = await game.context().newPage();
+    await open(other, t.base, '#/progress');
+    await other.locator('input[data-k="calm"]').check();
+    await game.waitForTimeout(400);
+    const after = await calm();
+    await other.locator('input[data-k="calm"]').uncheck();
+    await game.waitForTimeout(400);
+    t.check('the open game takes the setting, on and off again', !before && after && !(await calm()), JSON.stringify({ before, after }));
+  },
+
+  async bignumbers(t) {
+    // The largest totals a save can hold stay inside their boxes at 320 px: Progress, Arcade, the lobby and a start card.
+    const n = 999999999999;
+    const seed = { xp: n, balance: n, stats: { wagered: n, won: n, wins: n, rounds: n, seconds: n, biggestWin: n, chests: n, chestXp: n, chestBest: n, picks: n, days: n, gems: n, pairs: n, taps: n, perfects: n, bonuses: n }, arcade: { best: { memory: 999999, stack: 999999, catch: 999999 }, plays: n, counts: { memory: n, stack: n, catch: n }, recent: { memory: [999999, 999999, 999999, 999999, 999999] }, xp: 999999999 }, games: { dice: { rounds: n, wagered: n, won: 0, biggest: n }, slots: { rounds: n, wagered: 0, won: n, biggest: n } }, history: [{ t: Date.UTC(2026, 2, 2, 10), k: 'bet', g: 'dice', a: n, b: n }, { t: Date.UTC(2026, 2, 2, 11), k: 'win', g: 'dice', a: n, b: n }] };
+    const page = await t.page({ seed, width: 320 });
+    for (const route of ['', 'progress', 'arcade', 'memory', 'stack']) {
+      await open(page, t.base, '#/' + route);
+      await page.waitForTimeout(600);
+      const got = await clippedWords(page);
+      t.check(`${route || 'lobby'}: huge totals stay inside their boxes`, got.bad.length === 0 && got.wide <= 0, JSON.stringify(got));
+      if (process.env.SHOTS && (got.bad.length || got.wide > 0)) await page.screenshot({ path: `${process.env.SHOTS}/big-${route || 'lobby'}.png`, fullPage: true });
+    }
+  },
+
+  async hammered(t) {
+    // Start and Play again pressed over and over, and Back then Forward mid-round, record one play for each round finished
+    // and none for a round left.
+    const plays = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1') || '{}').arcade?.counts?.strike || 0);
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/');
+    await page.evaluate(() => { location.hash = '#/strike'; });
+    await page.waitForSelector('.mg-overlay .btn-primary');
+    const hammer = () => page.evaluate(() => { const b = document.querySelector('.mg-overlay .btn-primary'); for (let i = 0; i < 6; i++) b.click(); });
+    const swing = async (n) => { for (let i = 0; i < n; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); } };
+    await hammer();
+    await page.waitForTimeout(START_GUARD);
+    await swing(2);
+    await page.goBack();
+    await page.waitForTimeout(300);
+    await page.goForward();
+    await page.waitForSelector('.mg-overlay .btn-primary');
+    await page.waitForTimeout(2500);
+    t.check('leaving mid-round records nothing, and the game is back at its start card', (await plays(page)) === 0 && (await page.locator('.hs-gauge[data-live="1"]').count()) === 0, String(await plays(page)));
+    await hammer();
+    await page.waitForTimeout(START_GUARD);
+    await swing(5);
+    await finished(page, 15000);
+    t.check('one round after six presses of Start records one play', (await plays(page)) === 1, String(await plays(page)));
+    await page.waitForTimeout(START_GUARD);
+    await hammer();
+    await page.waitForTimeout(START_GUARD);
+    t.check('six presses of Play again start one round', (await plays(page)) === 1 && (await page.locator('.mg-time').textContent()).startsWith('1 '), await page.locator('.mg-time').textContent());
+    await swing(5);
+    await finished(page, 15000);
+    t.check('and it records one more play', (await plays(page)) === 2, String(await plays(page)));
+  },
+
+  async historyolder(t) {
+    // All 200 kept moves can be reached: 8, then 40, then 40 more at a time; Show fewer goes back to the start.
+    const history = Array.from({ length: 200 }, (_, i) => ({ t: Date.UTC(2026, 2, 1) + i * 60000, k: i % 2 ? 'win' : 'bet', g: 'dice', a: 100, b: 9000 + i }));
+    const page = await t.page({ seed: { history }, width: 320 });
+    await open(page, t.base, '#/progress');
+    const shown = () => page.locator('.pg-history tbody tr:not([hidden])').count();
+    const more = page.locator('[data-k="all-history"]');
+    const older = page.locator('.pg-older');
+    t.check('8 rows, and no older button yet', (await shown()) === 8 && (await older.count()) === 0 && (await more.textContent()) === 'Show the newest 40', await more.textContent());
+    await more.click();
+    t.check('then 40, with 40 older on offer', (await shown()) === 40 && (await older.textContent()) === 'Show 40 older moves', String(await shown()));
+    for (let i = 0; i < 4; i++) { await older.press('Enter'); await page.waitForTimeout(50); }
+    t.check('four presses reach all 200, and the button goes', (await shown()) === 200 && (await older.count()) === 0, String(await shown()));
+    t.check('focus stays by the list', await page.evaluate(() => document.activeElement?.dataset?.k === 'all-history'));
+    await more.click();
+    await more.click();
+    t.check('Show fewer goes back to the start', (await shown()) === 40 && (await older.count()) === 1, String(await shown()));
+    await older.click();
+    await page.locator('[data-k="filter-win"]').click();
+    t.check('a filter starts again at its newest 40', (await shown()) === 40 && (await older.textContent()) === 'Show 40 older moves', String(await shown()));
+  },
+
+  async lastweekclock(t) {
+    // Just after midnight on the Monday after the clocks go forward, the week before is still "Last week".
+    const page = await t.page({ zone: 'Europe/London', seed: { lastWeek: { start: '2026-03-23', rounds: 12, games: 1, xp: 30 }, week: { start: '2026-03-30', claimed: [] } } });
+    await page.clock.install({ time: new Date('2026-03-29T23:30:00Z') }); // Monday 00:30 in London, summer time
+    await open(page, t.base, '#/progress');
+    const line = ((await page.locator('.pg-last-week').textContent().catch(() => '')) || '').trim();
+    t.check('the week before is named last week', /^Last week: 12 /.test(line), line);
   },
 
   async echolead(t) {
@@ -5705,7 +5871,7 @@ server.listen(0, '127.0.0.1', async () => {
           scratch,
           check: (label, ok, detail = '') => checks.push(ok ? `PASS ${label}` : `FAIL ${label}${detail ? ' :: ' + detail : ''}`),
           page: async (o = {}) => {
-            const ctx = await browser.newContext({ viewport: o.width ? { width: o.width, height: 844 } : o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, isMobile: !!o.touch });
+            const ctx = await browser.newContext({ viewport: o.width ? { width: o.width, height: 844 } : o.phone ? { width: 390, height: 844 } : { width: 1280, height: 900 }, hasTouch: !!o.touch, ...(o.zone ? { timezoneId: o.zone } : {}), isMobile: !!o.touch });
             contexts.push(ctx);
             if (o.seed || o.rawSeed) {
               await ctx.addInitScript(([k, s, raw]) => { // seed once, before the app loads; later loads keep what the app saved
