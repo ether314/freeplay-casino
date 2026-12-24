@@ -13,6 +13,7 @@
 # moving board's art can therefore slip through.
 # --plant ID paints a patch over ID's fresh picture first, to see that the comparison notices; --keep DIR leaves the fresh pictures there, and
 # --compare-only compares what is already in it without taking the pictures again. About eight minutes. Needs Playwright, Pillow, numpy and cwebp.
+import ast
 import glob
 import math
 import os
@@ -27,6 +28,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 A = os.path.join(ROOT, 'tools', 'assets')
 FLOOR_DB, MOST_CHANGED, MOVING_MOST = 35.5, 0.003, 0.12
 MOVING = {'pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust', 'strike', 'blackjack', 'switchgrid', 'marbles'}
+
+
+def rendered():
+    """The ids whose lobby picture is a Blender render (tools/assets/flagship-covers.py): puzzle-covers still photographs a few of them."""
+    src = open(os.path.join(A, 'flagship-covers.py'), encoding='utf-8').read()
+    cards = next(n for n in ast.parse(src).body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'CARD_COVERS')
+    return set(ast.literal_eval(cards.value)) | {'roulette', 'plinko', 'crash', 'baccarat', 'dragontiger', 'threecard'}
 
 
 def opt(name):
@@ -58,10 +66,13 @@ def main():
         run(*py, os.path.join(A, 'blackjack-cover.py'), os.path.join(work, 'blackjack.png'), '--out', out)
 
     stale, moved, seen = [], [], 0
+    blender = rendered()
     plant = opt('--plant')
     for path in sorted(glob.glob(os.path.join(out, 'cover-*.webp'))):
         name = os.path.basename(path)
         ident = name[len('cover-'):-len('.webp')]
+        if ident in blender:
+            continue
         committed = os.path.join(ROOT, 'assets', 'blackjack' if ident == 'blackjack' else 'tables', name)
         seen += 1
         if not os.path.exists(committed):
