@@ -18021,7 +18021,7 @@ DONE session 1: the result-band tabs (css/lampskin.css).
 
 TAKEN session 1 (2026-12-24): the mode toggles (.dice-mode: Heads/Tails, Roll under/over, mines count, suit buttons) onto the lacquer plaques, except Dragon Tiger's felt boxes.
 11. TAKEN bold-lovelace (2026-12-24): frame spill: no card, die or tile lies on a rendered frame at 320, 390, 768 and 1280 px (new scan tools/ui/frame-spill.cjs; video poker was the first case). Check: the scan exits 0.
-
+RESULT (item 11): shipped. tools/ui/frame-spill.cjs is clean on every route at 320, 390, 768 and 1280 px (180 frames); with the Video Poker fix removed it reports 18 to 21 px, so it sees the fault.
 - RESULT galileo (2026-12-24): the old lobby wheel is gone (five pictures, about 920 KB in the repo, its copies script, the tile render in `roulette-model.py` and the dead `.mini-wheel` rules). ref-check and art gate pass.
 
 TAKEN galileo (2026-12-24): the Pretty Girls reel symbols as rendered 3D busts (assets/girls/3d, tools/assets/girls-symbols.py).
@@ -18044,3 +18044,4 @@ TAKEN galileo (2026-12-24): Ring Echo's wheel face (brass dividers, pins, the re
 DONE session 1: the Combo Lock keys (tools/assets/combo-keys.py, css/combokeyskin.css).
 
 TAKEN session 1 (2026-12-24): Dial Window's twelve sector buttons as enamel discs in brass bezels.
+12. TAKEN bold-lovelace (2026-12-24): a struck gold laurel medal on the "Achievement unlocked" pop-ups.

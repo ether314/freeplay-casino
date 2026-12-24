@@ -1,3 +1,7 @@
+## Games lane: keyboard players keep their place in Hi-Lo and Scratch (2026-12-24)
+
+After a round started with Enter, focus is back on Deal or Buy card. Before, it fell to the top of the page, because these games hide the button during a round.
+
 ## Features lane: small phones and large text (2026-12-24)
 
 - On the narrowest phones, the daily rows on Your numbers are easier to read.
