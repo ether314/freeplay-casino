@@ -915,4 +915,5 @@ with a generic margin rule pushed about 100 other games off by 2 to 4 px: the fu
 (about 8 minutes, in the background) after any generic spacing rule.
 (44) DONE, no fault: Boost games carry the base game's class, so `.xxxboost` selectors are unused duplicates; rules naming `.chuckaluck`,
 `.sixsymbols`, `.gemhd`, `.greed` never match, but those games fit sideways (568x320 too) and their contrast audit is clean.
-Next: (45) `--narrow` and `--meddle` over every route again (running).
+(45) DONE, no change: `--narrow` 481 FITS + 18 NOBET; `--meddle` 467 LOCKED, 13 SAME, 18 NOBET, 1 DIFF (crashboost cash-out timing, as before).
+Next: (46) upright small phones (375x667): is the main button on the first screen (`landscape-check --viewports 375x667`)?
