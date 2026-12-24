@@ -2,6 +2,10 @@
 
 - On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
 
+## Art lane: Video Poker's cards stay on the felt (2026-12-24)
+
+- On tablets and desktops the five cards covered the table's wooden rim. The table is now wide enough, and lines up with the pay board.
+
 ## Art lane: a brass rail for Dice Roll (2026-12-24)
 
 - Dice Roll and Boost Dice show their 1 to 100 track as a brass rail, and a gold pointer with a ruby rides to the roll.
