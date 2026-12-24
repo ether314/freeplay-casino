@@ -2,6 +2,10 @@
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
 
+## Art lane: the croupier's chips on the roulette table (2026-12-24)
+
+- On a wide screen, stacks of clay chips and a walnut rake sit at the end of the roulette stage.
+
 ## Features lane: quiet unlocks and weekly links (2026-12-24)
 
 - With achievement pop-ups turned off, a mini-game's result card still names what you unlocked.

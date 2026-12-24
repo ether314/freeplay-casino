@@ -52,6 +52,7 @@ const STAGES = [
   ['.kn-board', 'css/kenoballs.css'],
   ['.pg-medal', 'css/medalskin.css'], // the progress page's achievement medals (css/medalskin.css, assets/pieces/pg-medals.webp)
   ['.craps-felt', 'css/crapspropskin.css'], // the stickman's stick and dice bowl on a wide craps felt (css/crapspropskin.css)
+  ['.rl-top', 'css/chipstackskin.css'], // the croupier's chip stacks on a wide roulette stage (css/chipstackskin.css)
   ['.kn-screen', 'css/kenoblowerskin.css'], // the ball blower beside the Keno board on a wide screen (css/kenoblowerskin.css)
   ['.bg-card', 'css/bingocageskin.css'], // the brass bingo cage beside the card on a wide screen (css/bingocageskin.css)
   ['.vp-pays', 'css/vpskin.css'], // video poker's pay table sits in a machine bezel (css/vpskin.css, assets/table/vp-bezel.webp)

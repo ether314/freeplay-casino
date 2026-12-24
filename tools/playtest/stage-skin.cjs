@@ -265,6 +265,21 @@ server.listen(0, async () => {
   }
   ok('craps: the stick and the dice bowl');
 
+  // The croupier's chips sit at the end of a wide roulette stage, and not on a phone (css/chipstackskin.css)
+  for (const [w, h, want] of [[1280, 800, true], [390, 844, false]]) {
+    const page = await open('roulette', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/chipstackskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('roulette: css/chipstackskin.css did not load'));
+    const has = await page.evaluate(() => getComputedStyle(document.querySelector('.rl-top'), '::after').backgroundImage.includes('table/chip-stacks.webp'));
+    if (has !== want) fail(`roulette at ${w}: the chip stacks are ${has ? 'shown' : 'missing'}`);
+    if (want) {
+      await page.waitForTimeout(300);
+      if (page.hits['/assets/table/chip-stacks.webp'] !== 200) fail(`roulette: assets/table/chip-stacks.webp came back ${page.hits['/assets/table/chip-stacks.webp']}`);
+    }
+    if (page.errs.length) fail(`roulette: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('roulette: the chip stacks');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

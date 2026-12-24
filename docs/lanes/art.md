@@ -17802,3 +17802,4 @@ TAKEN bold-lovelace (2026-12-24): items 1 and 2 (Video Poker's and the card rows
 DONE session 1: shoe and tray in the wide card rows (css/shoeskin.css; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): croupier chip stacks and rake on the roulette stage (wide screens).
+DONE session 1: roulette chip stacks and rake (tools/assets/chip-stacks.py, css/chipstackskin.css, from 1240 px; check: stage-skin --only felt).
