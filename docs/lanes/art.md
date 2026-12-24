@@ -17717,3 +17717,11 @@ RESULT 2026-12-24: bg-whack is a modeled booth (tools/assets/whack-backdrop.py; 
 - Load: +8 KB a page (coin picture 1.4 to 10.7 KB), lobby +55 KB. weight.cjs: blackjack, dice and slots are over budget on unchanged main (1501, 810, 804 KB against 1270, 570, 770); not caused here, still open.
 - Usage figures: not visible.
 
+
+## Asset queue (bold-lovelace session, 2026-12-24)
+
+Puzzle and instant-game pieces only (session "1" has the table stages and dealer props). Others rendered the Gem Breaker and Gem Stack stones, the Shut the Box tiles and the Fan-Tan beads meanwhile: check before starting an item.
+
+1. Dice faces on the face-picker buttons (facepick, two to five faces, double and triple pick): rendered dice, not text glyphs. Check: smoke those routes, a 390 px screenshot of each.
+2. Card backs and boxes still drawn flat (pickrank, picksuit, pickcolor, cardrun, acefirst, pickcard): the Blackjack table's card look. Check: the same.
+3. Survey every non-Boost route at 390 px for flat art left beside rendered art; add what is found here, or end the queue.
