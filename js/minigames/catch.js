@@ -3,7 +3,7 @@
 // Points and XP only. Nothing here touches the dollar-token balance.
 import * as store from '../store.js';
 import { h } from '../ui.js';
-import { frame, newBestHeading } from './frame.js';
+import { frame, newBestHeading, preload } from './frame.js';
 import * as cue from './cue.js';
 
 const ID = 'catch';
@@ -18,6 +18,7 @@ const PTS = { gem: 10, crown: 30 };
 export const scoreFor = (points) => Math.max(0, points);
 
 export function mount(root, ctx) {
+  preload(['assets/pieces/gem-diamond.webp', 'assets/symbols-3d/webp/crown-128.webp']);
   const fr = frame({
     title: 'Gem Catch',
     timeLabel: 'Lives',

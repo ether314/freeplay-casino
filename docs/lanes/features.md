@@ -88,8 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- Very large totals (XP, rounds, wagered, plays) keep Progress, Arcade and the lobby strip inside their boxes at 320. Check: `bignumbers`.
-- A mini-game opened offline after one visit still plays (nothing is fetched mid-round). Check: `midfetch`.
 
 
 ## Decisions
@@ -263,6 +261,17 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **"Last week" after the clocks change (2026-12-24).** It subtracted 7 × 24 hours, so for an hour after midnight on the
+  Monday following spring forward the summary read "Your last week here". Now calendar days. Check: `lastweekclock`
+  (the other week and day helpers were already calendar based).
+- **Older chip moves (2026-12-24).** 200 moves were kept and only 40 could be seen. "Show 40 older moves" now reaches all
+  of them. Check: `historyolder`. Also checked, nothing to fix: hammering Start and Play again, Back then Forward
+  mid-round (`hammered`).
+- **Round pictures load when the game opens (2026-12-24).** Gem Dig, Gem Pairs, Stack Tower, Gem Catch and Whack-a-Gem
+  fetched a picture the first time it appeared mid-round. `preload()` in `frame.js`. Check: the card checks record each
+  round's requests (none, nine games).
+- **Huge totals (2026-12-24).** Twelve-digit totals stay inside their boxes at 320; only an impossible score overflowed a
+  Best box, so stored scores are capped at 999,999. Check: `bignumbers`.
 - **"Fewer flashes and shakes" reaches the open game (2026-12-24).** Each mini-game read it once on opening; the shared
   frame now follows it, so a change in another tab applies at once. Nine copies became one. Check: `tabsettings`.
 - **Export and import round trip (2026-12-24).** A full save exported, imported into a new browser and exported again is

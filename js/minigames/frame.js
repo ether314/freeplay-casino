@@ -70,6 +70,18 @@ function pausableClock() {
   };
 }
 
+// Pictures a round will need, asked for when its game opens: the first gem must not appear blank, or not at all on a
+// dropped connection. They are held, so the browser keeps them for the round.
+const held = new Map();
+export function preload(sources) {
+  for (const src of sources) {
+    if (held.has(src)) continue;
+    const img = new Image();
+    img.src = src;
+    held.set(src, img);
+  }
+}
+
 const stat = (label, val) => h('div', { class: 'mg-stat' }, h('span', { text: label }), val);
 
 /** Handlers for a control where the moment matters: it acts when the finger or the key goes down, not on release. A click
