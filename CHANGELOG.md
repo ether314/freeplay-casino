@@ -2,6 +2,37 @@
 
 - Raised tiles in gold frames, cut emeralds in the opened ones and a mine with its fuse lit, in place of a screenshot of the flat grid.
 
+## Games lane: no zoom on quick taps (2026-12-24)
+
+- Tapping Deal or Roll quickly on an iPhone no longer zooms the page. Pinch to zoom still works.
+
+## Features lane: a lighter lobby (2026-12-24)
+
+- Going back to the lobby again and again no longer uses more and more memory.
+
+## Features lane: tidier numbers (2026-12-24)
+
+- The Arcade page's numbers are laid out as cards.
+- Small fixes on "Your numbers": nothing said twice, recent unlocks say today, and the link to a game looks like a link.
+
+## Games lane: Frog Pond's labels (2026-12-24)
+
+- The "8 in 16" line on Frog Pond's bet buttons is larger and easier to read.
+
+## Games lane: Chuck-a-Luck on a small phone (2026-12-24)
+
+- On a 320 px phone, Chuck-a-Luck's six number buttons are 44 px wide again, a comfortable tap target.
+
+## Features lane: sort your games (2026-12-24)
+
+- "Your games" can be ordered by rounds, net or biggest win.
+- The five-games weekly challenge names the mini-games you haven't tried this week.
+- Achievements unlocked today or yesterday say so.
+
+## Games lane: one press, one round (2026-12-23)
+
+- Holding Enter on a game's button no longer plays round after round. One press is one round, as it already was with Space and the slots.
+
 ## Art lane: Keno's lobby picture is rendered balls (2026-12-23)
 
 - It was a screenshot of the number grid. It is now a brass tray of glossy numbered balls, with three still falling.

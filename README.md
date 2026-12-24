@@ -530,7 +530,9 @@ supplied; no picture, sound, name or number was taken from that game.
 ## Free play
 
 Not every game here is for money. The lobby's "Free play" filter holds arcade games with no tokens. They do not stake or pay
-anything, so there is no return to measure, and their rounds are not counted in Your numbers.
+anything, so there is no return to measure, and their rounds are not counted as table rounds in Your numbers. The nine
+mini-games with points (Whack-a-Gem, Stack Tower, Gem Pairs, Quick Draw, Gem Catch, Gem Echo, High Striker, Lockpick and
+Gem Dig) keep your best and your plays there and earn XP (see "Levels, achievements and Your numbers").
 
 - **Gem Stack:** stack gem blocks on a tower with real physics. Your best height is kept in this browser.
 - **Coin Pusher:** tap the shelf to drop coins; a plate sweeps back and forth and pushes them off the front edge. The number
@@ -552,6 +554,22 @@ The lobby's **Jump back in** row lists the last four games you opened on this de
 
 Their physics come from [Matter.js](https://brm.io/matter-js/) 0.20.0 (MIT), self-hosted in `assets/vendor/matter/` with its
 licence and loaded only when one of these games opens.
+
+## Levels, achievements and Your numbers
+
+XP and levels are for show: they never add tokens and never cash out. A settled table round gives 1 XP, and mini-games
+give more (15 extra the first time each is played, 10 extra on the day's picked game). Levels carry titles, from Newcomer
+to Grand master.
+
+- **Every day:** a chest (10 to 50 XP), a 25 XP bonus and a 30 XP challenge (play ten table rounds). Nothing builds up over
+  consecutive days, so there is no streak to lose.
+- **Every week:** three challenges, chosen by the week, each claimed once.
+- **Achievements:** 35, earned once and kept. The Arcade page holds each mini-game's best, stars and recent scores.
+- **Your numbers:** lifetime stakes and pays, your games (sortable), mini-game bests, the last 200 chip moves, and settings.
+  Export saves XP, achievements, bests, history and challenges to a file; a file never changes your balance, limits or
+  breaks. Reset progress clears XP and bests but keeps achievements, balance, limits and breaks.
+
+Everything is kept in this browser only. If it refuses to save (blocked site data, full storage), the lobby says so.
 
 ## Look and feel
 

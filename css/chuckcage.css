@@ -22,5 +22,7 @@ html body .game.chuck .ck-picks { box-sizing: border-box; padding: 6px; border-r
   background-blend-mode: normal, overlay, normal;
   box-shadow: inset 0 0 0 1px rgba(10, 4, 2, 0.7), 0 0 0 1px rgba(255, 214, 120, 0.45), 0 8px 16px rgba(20, 8, 0, 0.35); }
 html body .game.chuck .ck-picks .ck-num { border-radius: 6px; }
+/* the strip's side padding cost each number 2 px on a 320 px phone, under the 44 px tap target */
+@media (max-width: 340px) { html body .game.chuck .ck-picks { padding-left: 2px; padding-right: 2px; } }
 html body .game.chuck .ck-picks .ck-num:not(.on):not([aria-pressed='true']) { border: 1.5px solid rgba(247, 232, 186, 0.78); background: rgba(0, 0, 0, 0.16); }
 html body .game.chuck .ck-picks .label { color: #fffaea; opacity: 1; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }

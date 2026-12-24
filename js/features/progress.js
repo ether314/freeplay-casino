@@ -90,6 +90,13 @@ const setOn = (day) => {
   return said === 'Yesterday' ? 'yesterday' : said;
 };
 
+// When an achievement was unlocked: "today", "yesterday", else the full date (they can be years old).
+const unlockedOn = (when) => {
+  const day = new Date(when);
+  const said = dayName(day);
+  return said === 'Today' || said === 'Yesterday' ? said.toLowerCase() : day.toLocaleDateString();
+};
+
 /** "Today", "Yesterday", or the date ("Dec 3"), by the calendar day. */
 export function dayName(date, now = new Date()) {
   if (date.toDateString() === now.toDateString()) return 'Today';
@@ -161,7 +168,8 @@ export function resetText(day) {
 
 function achievementsWeekXpLine(unlocked) {
   const xp = achievementXpSince(unlocked, weekStart());
-  return xp ? `${xp} XP from achievements this week.` : '';
+  // when all of it came this week, the total beside it has already said the number
+  return xp && xp !== achievementXp(unlocked) ? `${xp} XP from achievements this week.` : '';
 }
 
 function achievementsWeekLine(unlocked) {
@@ -193,6 +201,10 @@ function weeklySection() {
       h('span', { class: 'muted small', text: `${fmtValue(c, Math.min(p.value, p.goal))} of ${fmtValue(c, p.goal)} this week\u00a0· ${c.xp} XP` }),
       meter(Math.min(p.value, p.goal), p.goal, c.text),
       c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
+      // once some are played and more are needed, the ones still untried this week
+      c.key === 'games' && !p.done && (store.getState().week.games || []).length
+        ? h('span', { class: 'muted small pg-week-left', text: `Still to try: ${ARCADE_IDS.filter((id) => !store.getState().week.games.includes(id)).map((id) => GAME_NAMES[id]).join(', ')}` })
+        : null,
       button);
   });
   const w = store.getState().week;
@@ -497,6 +509,7 @@ export function mount(root, ctx) {
   // What the player has chosen on this page outlives its re-renders: the history filter, the two achievement boxes and
   // the two "Show all" lists.
   let filter = 'all'; // chip history filter: all | bet | win | claim
+  let gameSort = 'rounds'; // which figure orders "Your games": rounds | net | biggest (highest first)
   let only = null; // achievements shown: null (all) | 'locked' | 'unlocked'
   let allAchievements = false;
   let allHistory = false;
@@ -635,7 +648,7 @@ export function mount(root, ctx) {
         medal(a, !!when),
         h('strong', { text: a.name }),
         h('span', { class: 'muted small', text: a.text.replace(/ (\S+)$/, '\u00a0$1') }),
-        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${new Date(when).toLocaleDateString()}\u00a0· +${a.xp} XP` : p ? `Locked\u00a0· ${p.text}\u00a0· ${a.xp} XP` : `Locked\u00a0· ${a.xp} XP` }),
+        h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${unlockedOn(when)}\u00a0· +${a.xp} XP` : p ? `Locked\u00a0· ${p.text}\u00a0· ${a.xp} XP` : `Locked\u00a0· ${a.xp} XP` }),
         p ? meter(p.value, p.goal, a.name) : null,
       );
     });
@@ -684,7 +697,7 @@ export function mount(root, ctx) {
         { class: 'pg-recent' },
         h('span', { class: 'pg-eyebrow', text: 'RECENT' }),
         recent.length
-          ? h('ul', { class: 'pg-recent-list' }, recent.map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${new Date(when).toLocaleDateString()}` }))))
+          ? h('ul', { class: 'pg-recent-list' }, recent.map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${unlockedOn(when)}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
       near.length ? h('h3', { class: 'pg-h4', text: 'Almost there' }) : null,
@@ -746,7 +759,11 @@ export function mount(root, ctx) {
 
     const quiet = h('input', { type: 'checkbox', 'data-k': 'quiet', checked: !!st.settings.quietToasts, onchange: (e) => store.setSetting('quietToasts', e.target.checked) });
     // The ten most played games, with lifetime totals for each.
-    const gameRows = store.getGameStats().slice(0, 10).map((g) => {
+    const figure = { rounds: (g) => g.rounds, net: (g) => g.won - g.wagered, biggest: (g) => g.biggest }[gameSort];
+    // the ten highest by the chosen figure (the list arrives most played first, which settles ties)
+    const sortHead = (key, label) => h('th', { scope: 'col', class: 'num', 'aria-sort': gameSort === key ? 'descending' : 'none' },
+      h('button', { class: 'arcade-sort', 'data-k': 'games-' + key, onclick: () => { gameSort = key; render(); } }, label, gameSort === key ? h('span', { 'aria-hidden': 'true', text: ' ▼' }) : null));
+    const gameRows = store.getGameStats().sort((a, b) => figure(b) - figure(a)).slice(0, 10).map((g) => {
       const net = g.won - g.wagered;
       return h(
         'tr',
@@ -800,7 +817,7 @@ export function mount(root, ctx) {
       ...trophies(st, heads.trophies).filter(Boolean),
       heads.games,
       gameRows.length
-        ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'Game' }), h('th', { scope: 'col', class: 'num', text: 'Rounds' }), h('th', { scope: 'col', class: 'num', text: 'Net' }), h('th', { scope: 'col', class: 'num', text: 'Biggest win' }))), h('tbody', {}, gameRows)))
+        ? h('div', { class: 'pg-table-wrap pg-games' }, h('table', { class: 'pg-table' }, h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'Game' }), sortHead('rounds', 'Rounds'), sortHead('net', 'Net'), sortHead('biggest', 'Biggest win'))), h('tbody', {}, gameRows)))
         : h('p', { class: 'muted', text: 'No rounds yet. The games you play most will be listed here.' }),
       h('h2', { class: 'pg-h3', text: `Arcade bests\u00a0· ${st.arcade.plays} plays` }),
       h(

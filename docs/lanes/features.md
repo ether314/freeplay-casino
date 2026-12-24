@@ -89,13 +89,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- **The Progress page's "Your games" list can be sorted** by rounds or biggest win, like the Arcade table. Check: order
-  changes and focus stays.
-- **The weekly card says which mini-games are still unplayed** this week, beside those played. Check: seeded week.
-- **A quiet player can see recent unlocks**: the Progress page marks achievements earned today. Check: seeded unlock times.
-- **The daily challenge line says how far along it is** ("2 of 5 rounds"). Check: seeded partial progress.
-- **Gem Dig's opening card says how many times all three were found** next to the best. Check: seeded record.
-
 ## Decisions
 
 - 2026-12-23: a record that starts being kept today is worded "on record" rather than dated or backfilled. Rejected:
@@ -266,6 +259,27 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   coinpusher, pickthree, acehunt, suithunt, topcard, aceorking. Smoke finds no action button on those screens.
 
 ## Shipped
+
+- **The lobby leaked on every visit (2026-12-24, cross-lane: `js/lobby.js`).** A heap measure over repeated routes found
+  about 7,400 elements and 53 listeners kept per lobby visit (1.1 million elements after some 150); every other screen was
+  flat. `unmount()` now removes its media-query, key and window listeners and both observers. Check: `lobbyleak`.
+
+- **A desktop look (2026-12-24).** Both pages at 1280 with a lived-in save: the achievements XP was printed twice, the
+  Recent list still wrote full dates, "Play Gem Pairs" did not look like a link, and "Your arcade numbers" was a wall of
+  gray lines, now a card each (two columns on a phone). Checks: `features.cjs` achsummary, arcadetiles.
+
+- **The README describes progress (2026-12-24).** A short section on XP, the daily and weekly claims, achievements, Your
+  numbers, export and reset; and the Free play paragraph no longer says the nine mini-games go unrecorded.
+
+- **The features check, faster and steadier (2026-12-24).** It now names its 15 slowest scenarios (stderr). Full run 344 to
+  311 s: `midnight` jumps one tick instead of replaying two minutes of frames, `toastclear` runs its sizes side by side
+  (108 to 33 s), the card checks are two scenarios. `dighints` plays again when luck leaves no empty cell (it failed one
+  full run; 15 of 15 alone). Self-review of the night's code: nothing to fix. Keep a full run under 500 s.
+
+- **Your games sorts; the week names what is untried (2026-12-24).** The ten highest by rounds, net or biggest win; the
+  five-games challenge lists the games still untried; unlocks from today and yesterday say so. Dropped as already there:
+  the daily challenge's count, Gem Dig's record on its card. Whole-lobby smoke 2026-12-23 23:59 UTC on `407f2a43a`: 500
+  entries, no page errors. Checks: `features.cjs` gamesort, weekleft.
 
 - **What you saved, what you beat (2026-12-23).** The export toast counts its XP, achievements and bests; a round that
   beats an older best says since when it stood (left off the smallest cards). Dropped as already there: the level-up title
