@@ -18036,3 +18036,4 @@ TAKEN session 1 (2026-12-24): Horse Race's pick buttons as enamel discs in brass
 DONE session 1: the horse picks (tools/assets/horse-picks.py, css/horsepickskin.css).
 
 TAKEN session 1 (2026-12-24): Combo Lock's dial up and down buttons as brass keys.
+DONE session 1: the Combo Lock keys (tools/assets/combo-keys.py, css/combokeyskin.css).

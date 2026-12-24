@@ -579,6 +579,22 @@ server.listen(0, async () => {
   }
   ok('horses: the pick discs');
 
+  // Combo Lock's dial buttons are brass keys, an up and a down (css/combokeyskin.css), and they still turn the dials
+  {
+    const page = await open('combolock', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/combokeyskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('combolock: css/combokeyskin.css did not load'));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.clk-step')].map((e) => { const s = getComputedStyle(e); return [s.backgroundImage.includes('combo-keys'), s.backgroundPositionX, e.dataset.d]; }));
+    if (got.length !== 6 || got.some((g) => !g[0] || parseInt(g[1], 10) !== (g[2] === '1' ? 0 : 100))) fail(`combolock: a dial button shows the wrong key (${JSON.stringify(got)})`);
+    const before = await page.textContent('.clk-digit');
+    await page.click('.clk-step[data-i="0"][data-d="1"]');
+    if ((await page.textContent('.clk-digit')) === before) fail('combolock: the up key did not turn the dial');
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/combo-keys.webp'] !== 200) fail(`combolock: combo-keys.webp came back ${page.hits['/assets/pieces/combo-keys.webp']}`);
+    if (page.errs.length) fail(`combolock: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('combolock: the brass dial keys');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

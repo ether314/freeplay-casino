@@ -2,6 +2,10 @@
 
 - With large text on a small phone, Arcade's records and number cards no longer print over each other or get cut off.
 
+## Art lane: brass keys on Combo Lock's dials (2026-12-24)
+
+- The up and down buttons are rendered brass keys with faceted gold arrows.
+
 ## Features lane: a result is said once (2026-12-24)
 
 - Screen readers no longer hear a mini-game result's heading twice.
