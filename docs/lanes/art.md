@@ -18072,7 +18072,6 @@ Ideas not started and not rechecked: Random Walk's "?" tiles as rendered tiles; 
 
 - RESULT galileo (2026-12-24): Pretty Girls win copies (`girls-symbols.py --win`, 54 files, fetched only on a win) and the explorer's hat. Reels 30/30, forced win at 390 and 1280 clean.
   A winning cell pulses to about 140 device px on a phone: the 144 copy reads 37.7 to 38.9 dB there (bar 39, the sins' 128 reads 37.8 to 41.8), 42 dB at 121 px.
-- OPEN (art): Ring Echo's Boost and calm faces share plain ivory and gold wedges; render a felt or enamel wedge texture for the ring (`css/dialskin.css`). Check: contrast audit on both routes, a spin at 390 px.
 
 TAKEN session 1 (2026-12-24): High-Low's Higher and Lower buttons and Crash's auto cash-out chips as lacquer plaques.
 
@@ -18086,3 +18085,10 @@ DONE session 1: the High-Low and Crash choices (css/pickplaqueskin.css).
 SESSION 1 CLOSED 2026-12-24 (the owner: "wrap up and end once done"). Everything session 1 claimed is done and on main (two TAKEN lines above are repeats).
 Its off switch (.claude/STOP) is in its own checkout only, not committed, and its hourly resume task is turned off; no other session or lane is stopped.
 Not looked at yet: a button scan showed no art on .cp-color (Cluster Pop), .pr-tier (Pack Rip), .gdf-opt and .gdf-step (Gumdrop Falls), .ftn-kind (Fan-Tan) and .trp-step (Tightrope).
+
+- RESULT galileo (2026-12-24): Ring Echo's face is `tools/assets/ring-face.py` (31 KB), lit evenly around the axis because it turns; its cover is retaken. Contrast and playtest pass.
+- OPEN (art): Lucky Wheel's face is flat color slices; render a lacquer face with the slices at the `SEGMENTS` odds, as `ring-face.py` does. Check: its playtest, contrast audit, a spin at 390 px, its cover.
+- OPEN (art): the sins' win copies read 37.8 to 41.8 dB at 140 device px (a phone's pulsing cell); give them a 144 copy, as the girls'. Check: `win-psnr.py 140`, `check-reels.cjs --flat`.
+- OPEN (art): run `tools/playtest/cover-fresh.py` (8 minutes) and retake any stale lobby cover. Check: it exits 0.
+
+TAKEN galileo (2026-12-24): rendered brass spokes and pins on the Lucky Wheel face (js/wheelart.js, assets/wheel/spoke.webp).
