@@ -17766,3 +17766,5 @@ DONE session 1: Fan-Tan on red felt and rail (css/feltskin.css; check: stage-ski
 
 TAKEN session 1 (2026-12-24): Video Poker's pay table bezel (.vp-pays).
 DONE session 1: video poker bezel (tools/assets/vp-bezel.py, css/vpskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): a rendered bingo cage beside the Bingo card (wide screens).
