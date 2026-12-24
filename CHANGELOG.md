@@ -2,6 +2,10 @@
 
 - A damaged or hand-edited save no longer shows "Invalid Date", "1e+300" or "undefined" on your numbers.
 
+## Games lane: a game that fails to load says so (2026-12-24)
+
+- If a game cannot be downloaded (a dropped connection), the screen now says so, with Try again and a way back, instead of staying blank.
+
 ## Features lane: high-contrast mode (2026-12-24)
 
 - With Windows high contrast on, stars, progress bars and the chosen filter can be told apart again.
@@ -14,6 +18,10 @@
 
 - With a six-figure bet, Dice and Boost Dice no longer scroll sideways on a narrow phone: the payout and profit figures shrink to fit.
 - The Wheel moves Spin to a second row instead of pushing its bet off the screen.
+
+## Art lane: a real vault door (2026-12-24)
+
+- The picture behind Lockpick, Vault Rush and Vault Key is a modeled vault door: machined steel in a brass frame, locking bars, hex bolts, a six-handled wheel, a marked combination dial and hinges, in place of a plain black disc.
 
 ## Features lane: quieter on the battery (2026-12-24)
 

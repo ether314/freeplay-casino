@@ -3307,3 +3307,6 @@ body .game.cheapestroute .cr-tag, body .game.cheapestroutes .cr-tag { color: #f3
 /* Quick taps on Deal or Roll are play, not a request to zoom (iOS Safari zooms on a double tap otherwise); pinch zoom still works.
    :where() keeps this weaker than any rule that asks for more, such as the arcade pads' touch-action: none. */
 :where(.game, .modal) button { touch-action: manipulation; }
+
+/* A game whose code did not arrive (js/main.js, lazy): the message and its two ways on, centered. */
+.load-failed { text-align: center; }

@@ -1378,3 +1378,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art lane -> games lane: js/games/roulette.js refresh() sets data-chip and a `long` class on each bet marker (display only) so css/roulettestage.css can draw it as a chip. Unblocks the art lane's chip-on-the-cloth item.
 - 2026-12-24, art lane -> games lane: css/twinwheels.css draws the wheels' pointer as assets/wheel/pointer.webp (decoration only). Unblocks the art lane's wheel-finish item.
 - 2026-12-24, games lane: `css/app.css` (UI lane) lets the Wheel's bet line wrap at 560 px and under (`nowrap` pushed a six-figure bet off a 320 px screen).
+- 2026-12-24, art lane -> ui lane: css/scene.css's three bg-vault image-set lists rewritten by tools/assets/backdrop-ladders.py for the re-rendered vault door (ten copies, five old ones removed). Unblocks the art lane's vault door item.
+- 2026-12-24, games lane: `js/main.js` `lazy()` shows a "did not load" screen when a game's import fails (`.load-failed` in `css/app.css`); it was a blank page.
