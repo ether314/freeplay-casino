@@ -88,10 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- On a phone, Your numbers is still long: Mini-game totals is nine tall cards. Two to a row at 390 px if every line
-  still fits. Check: `careergrid`, with the longest lines each game can print, at 320 and 390.
-- The Today card on Your numbers leads with four long explanations. Once a claim is done, its small print can go. Check:
-  `todayshort`.
 
 ## Decisions
 
@@ -264,6 +260,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Shorter on a phone (2026-12-24).** Mini-game totals sit two to a row from 360 to 480 px (32 px picture, lines
+  running under it). On the Today card each rule is said once and goes when its claim is done; the table challenge said
+  its rule twice, and the bonus note ended "as before". Checks: `careergrid`, `todayshort`.
 - **Daily totals fold to a week (2026-12-24).** With a well-used profile, Your numbers on a phone was 7,900 px, 27 of them
   rows of daily totals above the chip history. Seven days show, newest first, with "Show all N days". Check: `dayfold`.
   Looked at and left: Mini-game totals pictures (lazy-loaded, not missing), console and requests during a round of each
