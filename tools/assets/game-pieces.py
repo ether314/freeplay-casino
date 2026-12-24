@@ -25,6 +25,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
          "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "dolly": (96, 144), "bead-a": (60, 60), "bead-b": (60, 60), "cup": (480, 320), "wand": (408, 36), "bingo-ball": (276, 276), "bingo-chip": (144, 144), "bingo-free": (144, 144), "mbx-empty": (114, 194), "mbx-0": (114, 194), "mbx-1": (114, 194), "mbx-2": (114, 194), "mbx-3": (114, 194), "mbx-4": (114, 194), "mbx-5": (114, 194), "pk-pin": (48, 48), "urn": (208, 208), "rsl-links": (840, 104), "rsw-face": (528, 528), "jug-3": (288, 234), "jug-5": (288, 354), "gem-ruby": (80, 80), "gem-emerald": (80, 80), "run-turtle": (112, 88), "run-fox": (112, 88), "run-falcon": (112, 88), "blp-pump": (520, 240), "qd-domes": (1536, 384), "gem-diamond": (144, 144), "gem-gold": (144, 144), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
+         "domino": (222, 438), "domino-pip": (48, 48), **{"plaque-" + n: (360, 450) for n in ("ivory", "gold", "rose", "pewter")},
          "pick-coin": (252, 252), "pick-coin-star": (252, 252), "pick-coin-blank": (252, 252), "pick-star": (192, 192), "pick-coin-h": (252, 252), "pick-coin-t": (252, 252)}
 
 
@@ -341,6 +342,58 @@ def p_tile_lit():
 
 def p_tile_back():
     tile("tile-back", "#5c43a4")
+
+
+# ---------------- Domino Chain: an ivory tile with its groove and brass spinner, and one drilled pip; the game's own grid places the pips
+def p_domino():
+    front("domino", 1.48, 1.46, True)
+    bpy.context.scene.view_settings.exposure = 0.22
+    ivory = G.textured(G.mat("#f8eed4", 0.24, coat=0.7, emit=0.1), 2.0, 0.012, detail=4)
+    G.box((1.47, 0.4, 2.91), ivory, (0, 0.22, 1.46), round_=0.2)
+    G.box((1.22, 0.05, 0.05), G.mat("#5c5040", 0.5), (0, 0.03, 1.46), round_=0.02)
+    G.sphere(0.1, G.gold(0.2), (0, 0.01, 1.46), scale=(1, 0.55, 1))
+
+
+def p_domino_pip():
+    front("domino-pip", 1.0, 1.0, True)
+    G.sphere(0.48, G.mat("#0b0716", 0.2, coat=0.7, spec=0.25), (0, 0, 1.0), scale=(1, 0.42, 1))
+
+
+# ---------------- Multiplier Duo: casino plaques (the big-money chips), enamel with a gold wire inlay; the game writes the words
+def rounded_rect(hw, hh, r, zc, y):
+    pts = []
+    for cx, cz, a0 in ((hw - r, hh - r, 0), (r - hw, hh - r, 90), (r - hw, r - hh, 180), (hw - r, r - hh, 270)):
+        pts += [(cx + r * math.cos(math.radians(a0 + k * 10)), y, zc + cz + r * math.sin(math.radians(a0 + k * 10))) for k in range(10)]
+    return pts
+
+
+def plaque(name, color, rough, metal, wire, emit):
+    front(name, 2.4, 1.5, True)
+    bpy.context.scene.view_settings.exposure = 0.2
+    body = G.textured(G.mat(color, rough, metal=metal, coat=0.6, emit=emit), 2.0, 0.012, detail=4)
+    G.box((2.39, 0.4, 2.99), body, (0, 0.22, 1.5), round_=0.2)
+    inlay = G.gold(0.2) if wire == "gold" else G.steel(0.22)
+    G.tube(rounded_rect(1.04, 1.34, 0.18, 1.5, 0.0), 0.034, inlay, cyclic=True, smooth=False)
+    G.tube(rounded_rect(0.95, 1.25, 0.11, 1.5, 0.01), 0.012, inlay, cyclic=True, smooth=False)
+    for z in (2.43, 0.57):
+        for x, k in ((0.0, 1.0), (-0.22, 0.55), (0.22, 0.55)):
+            G.prism([(0.1 * k, 0), (0, 0.1 * k), (-0.1 * k, 0), (0, -0.1 * k)], 0.06, inlay, (x, 0.0, z), (90, 0, 0), round_=0.012)
+
+
+def p_plaque_ivory():
+    plaque("plaque-ivory", "#f8efd8", 0.24, 0.0, "gold", 0.1)
+
+
+def p_plaque_gold():
+    plaque("plaque-gold", "#ffd96e", 0.36, 0.55, "gold", 0.28)
+
+
+def p_plaque_rose():
+    plaque("plaque-rose", "#ff9cc8", 0.26, 0.0, "gold", 0.16)
+
+
+def p_plaque_pewter():
+    plaque("plaque-pewter", "#c3bfcc", 0.34, 0.3, "steel", 0.08)
 
 
 # ---------------- Twin Wheels: a wheel of n equal sectors, numbered so each number reads upright under the pointer at the top

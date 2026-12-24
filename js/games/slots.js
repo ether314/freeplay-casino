@@ -346,8 +346,11 @@ export function mount(root, ctx) {
   // the sins keep their own symbols and look.
   const gemRush = title === 'GEM RUSH' || title === 'GEM RUSH BOOST';
   const sinIndex = typeof ctx.sinIndex === 'number' ? ctx.sinIndex : null; // set by a sin's machine (js/games/sins.js)
+  // a machine may bring its own pictures (js/games/sins.js): ctx.picture(file, alt, sym, small) makes the <img>, ctx.winSrcset(sym) its winning copy
   const img = gemRush
     ? (name) => spriteImg(GEM_SPRITES[name] ?? name, labels[name] || name, name)
+    : ctx.picture
+    ? (name) => ctx.picture(files[name] ?? name, labels[name] || name, name)
     : (name) => h('img', { src: `${dir}/${files[name] ?? name}.svg`, alt: labels[name] || name, draggable: 'false', 'data-sym': name });
   const heading = ctx.heading ?? (title === 'GEM RUSH' ? 'Gem Rush' : 'Gem Rush Boost');
   const { store } = ctx;
@@ -481,7 +484,10 @@ export function mount(root, ctx) {
           for (const [reel, row] of w.cells) {
             const cell = rl.cell(reel, row);
             const picture = winPictures[cell?.dataset.sym];
-            if (picture) {
+            if (picture && ctx.winSrcset) {
+              cell.srcset = ctx.winSrcset(cell.dataset.sym);
+              cell.src = picture;
+            } else if (picture) {
               cell.removeAttribute('srcset');
               cell.src = picture;
               // sixty-third queue, item 1 (art lane): a win picture takes a srcset of its own. The 128 copy only for the four halos that have one
@@ -587,7 +593,7 @@ export function mount(root, ctx) {
 
   function showPaytable() {
     const rows = ['crown', 'diamond', 'seven', 'bar', 'bell', 'grape', 'lemon', 'cherry'].map((n) =>
-      h('tr', {}, h('td', {}, gemRush && n === 'crown' ? payCrown() : gemRush ? spriteImg(GEM_SPRITES[n] ?? n, labels[n] || n, n, true) : img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
+      h('tr', {}, h('td', {}, gemRush && n === 'crown' ? payCrown() : gemRush ? spriteImg(GEM_SPRITES[n] ?? n, labels[n] || n, n, true) : ctx.picture ? ctx.picture(files[n] ?? n, labels[n] || n, n, true) : img(n)), h('td', { text: labels[n] + (n === WILD ? ' (wild)' : '') }), ...[3, 4, 5].map((k) => h('td', { text: '×' + pay[n][k] }))),
     );
     modal({
       title: `${heading} paytable`,
@@ -596,8 +602,8 @@ export function mount(root, ctx) {
         'div',
         { class: gemRush ? 'paytable gem-paytable' + (title === 'GEM RUSH BOOST' ? ' gem-boost' : '') : 'paytable' }, // the Gem Rush gems get a gold halo (css/scene.css), as the lit reels have; Boost's halo is amber (gem-boost, art lane round-fifty-three UZ)
         h('table', {}, h('thead', {}, h('tr', {}, h('th'), h('th', { text: 'Symbol' }), h('th', { text: '3' }), h('th', { text: '4' }), h('th', { text: '5' }))), h('tbody', {}, rows)),
-        h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The Crown is wild and replaces every symbol except the Star.` }),
-        h('p', { class: 'muted star-note', text: `Star pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${scatterPay[3]}, 4 → ×${scatterPay[4]}, 5 → ×${scatterPay[5]}.` }),
+        h('p', { class: 'muted', text: `Values multiply the line bet (your bet ÷ ${LINES}). Lines pay from the left. The ${labels.crown || 'Crown'} is wild and replaces every symbol except the ${labels.star || 'Star'}.` }),
+        h('p', { class: 'muted star-note', text: `${labels.star || 'Star'} pays anywhere on the reels, as a multiple of your whole bet: 3 → ×${scatterPay[3]}, 4 → ×${scatterPay[4]}, 5 → ×${scatterPay[5]}.` }),
         h('p', { class: 'honest', text: pay === PAYTABLE
           ? 'Long-run return is 99%: on average the machine keeps about ₿1 of every ₿100 wagered. Any single session swings far from that, and the more you play, the closer you get to it.'
           : pay === GEM_PAYTABLE
