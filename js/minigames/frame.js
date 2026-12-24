@@ -73,6 +73,7 @@ function pausableClock() {
 // Pictures a round will need, asked for when its game opens: the first gem must not appear blank, or not at all on a
 // dropped connection. They are held, so the browser keeps them for the round.
 const held = new Map();
+const PICTURE_WAIT_MS = 12000; // after this Start opens anyway: a picture that never comes must not close the game
 export function preload(sources) {
   for (const src of sources) {
     if (held.has(src)) continue;
@@ -162,6 +163,29 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const overlay = h('div', { class: 'mg-overlay', tabindex: '-1', role: 'group' });
   const ready = h('p', { class: 'mg-ready', 'aria-hidden': 'true', hidden: true, text: 'Get ready…' });
   const stage = h('div', { class: 'mg-stage' }, board, overlay, ready);
+  // Start waits for the board's pictures: on a slow connection a round would otherwise run on a blank board and be lost.
+  const holdForPictures = (button) => {
+    if (!button || typeof Image !== 'function') return;
+    const urls = new Set(held.keys()); // what preload() asked for, and below what the board already shows
+    for (const part of [board, ...board.querySelectorAll('*')]) {
+      if (part.tagName === 'IMG' && part.getAttribute('src')) urls.add(part.src);
+      for (const pseudo of [null, '::before', '::after']) {
+        for (const found of getComputedStyle(part, pseudo).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(found[1]);
+      }
+    }
+    const waiting = [...urls].map((url) => Object.assign(new Image(), { src: url })).filter((img) => !img.complete);
+    if (!waiting.length) return;
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Getting the pictures…';
+    const open = () => {
+      clearTimeout(cap);
+      button.disabled = false;
+      button.textContent = label;
+    };
+    const cap = setTimeout(open, PICTURE_WAIT_MS);
+    Promise.all(waiting.map((img) => img.decode().catch(() => {}))).then(open); // a picture that fails does not hold the game
+  };
   // With large text a card can be taller than the board, and its button is then out of sight below an inner scroll. The
   // board grows to hold it instead; a card that fits changes nothing.
   const fitCard = () => {
@@ -292,6 +316,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     overlay.hidden = false;
     board.inert = true;
     for (const part of overlay.children) cardSize?.observe(part);
+    if (!played) holdForPictures(overlay.querySelector('.mg-actions .btn-primary'));
     if (onBoard) overlay.focus({ preventScroll: true });
     if (played) say(`${heading}. ${text}${beat ? ` ${beat}` : ''}${unlocked ? ` ${unlocked}` : ''}`); // not the start card: it is read where it stands
   };

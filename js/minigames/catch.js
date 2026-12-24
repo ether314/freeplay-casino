@@ -18,7 +18,7 @@ const PTS = { gem: 10, crown: 30 };
 export const scoreFor = (points) => Math.max(0, points);
 
 export function mount(root, ctx) {
-  preload(['assets/pieces/gem-diamond.webp', 'assets/symbols-3d/webp/crown-128.webp']);
+  preload(['assets/pieces/gem-diamond.webp', 'assets/symbols-3d/webp/crown-128.webp', 'assets/pieces/bomb.webp', 'assets/catch/basket.webp']);
   const fr = frame({
     title: 'Gem Catch',
     timeLabel: 'Lives',

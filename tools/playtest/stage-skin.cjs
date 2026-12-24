@@ -265,6 +265,37 @@ server.listen(0, async () => {
   }
   ok('craps: the stick and the dice bowl');
 
+  // The croupier's chips sit at the end of a wide roulette stage, and not on a phone (css/chipstackskin.css)
+  for (const [w, h, want] of [[1280, 800, true], [390, 844, false]]) {
+    const page = await open('roulette', w, h);
+    await page.waitForFunction(() => document.querySelector('link[href="css/chipstackskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('roulette: css/chipstackskin.css did not load'));
+    const has = await page.evaluate(() => getComputedStyle(document.querySelector('.rl-top'), '::after').backgroundImage.includes('table/chip-stacks.webp'));
+    if (has !== want) fail(`roulette at ${w}: the chip stacks are ${has ? 'shown' : 'missing'}`);
+    if (want) {
+      await page.waitForTimeout(300);
+      if (page.hits['/assets/table/chip-stacks.webp'] !== 200) fail(`roulette: assets/table/chip-stacks.webp came back ${page.hits['/assets/table/chip-stacks.webp']}`);
+    }
+    if (page.errs.length) fail(`roulette: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('roulette: the chip stacks');
+
+  // Tile Match's dealt tiles wear the render picked by their face (css/tilematchskin.css)
+  {
+    const page = await open('tilematch', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/tilematchskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('tilematch: css/tilematchskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForFunction(() => document.querySelectorAll('.tmt-die[data-face]').length === 4, null, { timeout: 8000 }).catch(() => fail('tilematch: four tiles were not dealt'));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.tmt-die[data-face]')].filter((e) => !getComputedStyle(e).backgroundImage.includes('pieces/tmt-tiles.webp')).length);
+    if (bad) fail(`tilematch: ${bad} dealt tiles without the render`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/tmt-tiles.webp'] !== 200) fail(`tilematch: assets/pieces/tmt-tiles.webp came back ${page.hits['/assets/pieces/tmt-tiles.webp']}`);
+    if (page.errs.length) fail(`tilematch: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('tilematch: the rendered tiles');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

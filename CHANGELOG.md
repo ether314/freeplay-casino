@@ -1,3 +1,11 @@
+## Features lane: no blank boards on a slow connection (2026-12-24)
+
+- A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
+
+## Features lane: your place in the Arcade (2026-12-24)
+
+- Coming back to Arcade from a game, you land on that game's card.
+
 ## Features lane: from your history back to the game (2026-12-24)
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
@@ -6,6 +14,22 @@
 
 - On a Gem Rush big win the three gems above the card had slid down over the win's title. They sit above it again.
 - With reduced motion on, the ornament on any slot's big-win card now appears without popping in.
+
+## Art lane: rendered tiles for Tile Match (2026-12-24)
+
+- Tile Match's tiles are now ivory with a domed circle or a square block in red, blue, green or gold.
+
+## Art lane: a crown for Video Poker's big wins (2026-12-24)
+
+- Four of a kind, a straight flush and a royal flush at Video Poker now crown the win banner with a jeweled crown.
+
+## Art lane: rosettes for the weekly challenges (2026-12-24)
+
+- Each weekly challenge wears a prize rosette in its own color: purple for wagering, blue for mini-games, green for table rounds, red for wins.
+
+## Art lane: the croupier's chips on the roulette table (2026-12-24)
+
+- On a wide screen, stacks of clay chips and a walnut rake sit at the end of the roulette stage.
 
 ## Art lane: a jeweled crown rendered for the app icon (2026-12-24)
 

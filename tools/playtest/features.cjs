@@ -4154,6 +4154,78 @@ const scenarios = {
     t.check('and the history link opens the table', true);
   },
 
+  async arcadefocus(t) {
+    // Back on Arcade from a game, the focus is on that game's card, and the card is in sight.
+    const page = await t.page({ seed: {}, width: 390 });
+    await open(page, t.base, '#/arcade');
+    await page.locator('a.arcade-card[href="#/dig"]').click(); // the last card, far down a phone
+    await page.waitForSelector('.mg-back');
+    await page.locator('.mg-back').click();
+    await page.waitForSelector('.arcade-page');
+    await page.waitForTimeout(300);
+    const got = await page.evaluate(() => { const e = document.activeElement; const r = e.getBoundingClientRect(); return { id: e.dataset.id || e.tagName, seen: r.top >= 0 && r.bottom <= innerHeight }; });
+    t.check('focus is on the card of the game just left, on screen', got.id === 'dig' && got.seen, JSON.stringify(got));
+  },
+
+  async slowskins(t) {
+    // Each picture a game's skin draws its board with holds Start on its own, so none is left for the round to wait for.
+    const skin = { whack: 'whack', catch: 'catch', stack: 'stack', memory: 'gempairs', echo: 'gemecho', lockpick: 'lockpick', strike: 'strike', reaction: 'reaction', dig: 'gemdig' };
+    for (const [game, sheet] of Object.entries(skin)) {
+      const css = await (await fetch(`${t.base.replace(/\/$/, '')}/css/${sheet}skin.css`)).text();
+      const files = [...new Set([...css.matchAll(/url\(['"]?\.\.\/([^'")]+)/g)].map((m) => m[1]))];
+      const open_ = [];
+      for (const file of files) {
+        const page = await t.page({ seed: {} });
+        let release;
+        const gate = new Promise((r) => { release = r; });
+        await page.route((u) => u.pathname.endsWith(`/${file}`), async (route) => { await gate; route.continue().catch(() => {}); });
+        await page.goto(`${t.base.replace(/\/$/, '')}/#/${game}`, { waitUntil: 'domcontentloaded' });
+        const button = page.locator('.mg-overlay .btn-primary');
+        await button.waitFor();
+        await page.waitForTimeout(400);
+        if (!(await button.isDisabled())) open_.push(file);
+        release();
+        await page.context().close();
+      }
+      t.check(`${game}: Start waits for each of its ${files.length} board pictures`, files.length > 0 && open_.length === 0, open_.join(' '));
+    }
+  },
+
+  async slowpics(t) {
+    // With the pictures slow to arrive, Start waits for them; a picture that fails does not hold it.
+    for (const game of ['whack', 'memory', 'echo', 'catch', 'stack']) {
+      const page = await t.page({ seed: {}, width: 390 });
+      let release;
+      const gate = new Promise((r) => { release = r; });
+      await page.route(/\.(webp|png|jpg|svg)(\?.*)?$/, async (route) => { await gate; route.continue().catch(() => {}); });
+      await page.goto(`${t.base.replace(/\/$/, '')}/#/${game}`, { waitUntil: 'domcontentloaded' });
+      const button = page.locator('.mg-overlay .btn-primary');
+      await button.waitFor();
+      await page.waitForTimeout(700);
+      const held = { off: await button.isDisabled(), says: await button.textContent() };
+      t.check(`${game}: Start waits while the pictures load`, held.off && /pictures/.test(held.says), JSON.stringify(held));
+      release();
+      await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled && b.textContent === 'Start'; }, null, { timeout: 8000 });
+      const bare = await page.evaluate(async () => {
+        const urls = [];
+        for (const e of document.querySelectorAll('.mg-board, .mg-board *')) {
+          if (e.tagName === 'IMG' && e.getAttribute('src')) urls.push(e.src);
+          for (const p of [null, '::before', '::after']) for (const m of getComputedStyle(e, p).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.push(m[1]);
+        }
+        // downloaded is what matters (with requests intercepted the browser's cache is off, so a second Image may still be loading)
+        const got = performance.getEntriesByType('resource').filter((e) => e.responseEnd > 0).map((e) => e.name);
+        return [...new Set(urls)].filter((u) => !u.startsWith('data:') && !got.includes(u));
+      });
+      t.check(`${game}: and opens with the board’s pictures in`, bare.length === 0, bare.slice(0, 3).join(' '));
+      await page.context().close();
+    }
+    const page = await t.page({ seed: {} });
+    await page.route(/gem-diamond\.webp/, (route) => route.abort());
+    await page.goto(`${t.base.replace(/\/$/, '')}/#/whack`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled && b.textContent === 'Start'; }, null, { timeout: 8000 });
+    t.check('a picture that cannot be had does not hold Start', true);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

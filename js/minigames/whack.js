@@ -13,7 +13,7 @@ const ICON = { gem: 'assets/pieces/gem-diamond.webp', gold: 'assets/pieces/gem-g
 const GOLD_LIFE = 0.65; // a golden gem hides sooner than the others
 
 export function mount(root, ctx) {
-  preload([...Object.values(ICON), 'assets/pieces/bomb.webp']);
+  preload([...Object.values(ICON), 'assets/pieces/bomb.webp', 'assets/whack/holes.webp']);
   const fr = frame({
     title: 'Whack-a-Gem',
     rules: 'Tap a gem while it is up: +10. A crown is worth +30, and a rare golden gem +50, but it hides sooner. Bombs cost 15. Misses are free. You have 30 seconds. With the keyboard, keys 1 to 9 tap the holes row by row (a number pad works as it is laid out), or Tab to a hole and press Enter. Switch away and the round waits for you.',

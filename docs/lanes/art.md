@@ -17809,5 +17809,30 @@ TAKEN galileo (2026-12-24): the app icons (the crown: favicon, home-screen and i
 
 RESULT 2026-12-24 (bold-lovelace): queue item 3 shipped: a velvet coin pouch (tools/assets/coin-pouch.py) on the Add button, lobby card and out-of-tokens dialog.
 TAKEN bold-lovelace (2026-12-24): item 4, the weekly challenge rosettes.
+
+RESULT 2026-12-24 (bold-lovelace): queue item 4 shipped: four prize rosettes (tools/assets/rosette.py) on the weekly challenge rows, by `data-id` in css/chestskin.css (no change to js/features/).
+TAKEN bold-lovelace (2026-12-24): item 5, the crown on Video Poker's big wins.
+
 RESULT 2026-12-24 (galileo): the app icons are tools/assets/crown-icon.py (render, then --finish). Full color PNG: 256 colors banded the background. favicon.png is 9 KB; icon-512 is 257 KB and only fetched on install.
+
+DONE session 1: roulette chip stacks and rake (tools/assets/chip-stacks.py, css/chipstackskin.css, from 1240 px; check: stage-skin --only felt).
+
+RESULT 2026-12-24 (bold-lovelace): queue item 5 shipped: the app icon's crown (tools/assets/crown-banner.py on crown-icon.py's render) above Video Poker's big-win banner (css/vpheldskin.css). Round 2's queue is done.
+
+## Asset queue (bold-lovelace, round 3, 2026-12-24)
+
+Found by scanning all 502 routes for large inline drawings and symbol characters, then viewing the boards after one round.
+
+1. Card rows at phone widths: the cards overlap the felt's rail top and bottom. Check: a script that measures card boxes against the felt's inner box at 390 and 320 px; landscape-check.cjs no worse.
+2. Double Pick and Triple Pick (and their Boosts): rendered die faces on the face picker in place of the outline characters. Check: 390 px screenshots, the games' tests.
+3. Tree Height, Heap Swaps and Pairing Up: the plain discs as struck gold and silver coins. Check: screenshots after one round.
+4. "Your numbers": a rendered picture for the daily bonus, table challenge and arcade pick rows, beside the chest. Check: progress-check.cjs, a screenshot.
+5. Video Poker: survey the paytable after a win; if the winning hand isn't lit like a machine's glass panel, make it so. Check: videopoker.cjs, a screenshot.
+
+TAKEN bold-lovelace (2026-12-24): items 1 to 3.
+
+TAKEN session 1 (2026-12-24): Tile Match's eight tiles (glossy 3D shapes on ivory).
+DONE session 1: Tile Match's tiles (tools/assets/tmt-tiles.py, css/tilematchskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): rendered lobby covers for Coin Flip, Respin Wheel and Video Poker (game-covers.py).
 RESULT 2026-12-24 (galileo): the two Gem Rush checks FOUND open are green (gem-rush-machine 356, gem-rush-tile-crest 2). 16 of the 18 were superseded designs (light Paytable, slot win worlds, a fixed-height win strip, three links per game); their assertions now say what the pages do today. Two were real: an older css/scene.css transform on `.bw.gem-tier .bw-inner::after` added to css/slotwin.css's ornament and laid it over the title, and its reduced-motion rule lost on specificity. Both fixed in tools/assets/slot-themes.py; the check fails on the old sheet.
