@@ -88,7 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- In forced-colors mode, stars, progress bars and mini-game boards still tell their states apart. Check: `forced`.
 - Each of the nine mini-games can be started and finished with the keyboard alone. Check: `keysonly`.
 - A chest or bonus claimed, then the clock set back a day, is not offered again. Check: `clockback`.
 
@@ -263,6 +262,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **High-contrast (forced colors) mode (2026-12-24).** Earned and unearned stars looked the same (an unplayed game showed
+  three), progress bars lost their fill, and the chosen history filter and the sort toggle did not stand out. Unearned
+  stars are now outlines; bars and chosen states use system colors. Check: `forced`.
 - **Wider text spacing (2026-12-24).** With WCAG 1.4.12 spacing at 320 nothing on Progress, Arcade or the nine start
   screens is cut off; nothing to fix (control: a clipped label fails it). Check: `textspacing`. The announced-result item
   was already done (`.mg-voice`), so it is dropped.

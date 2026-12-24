@@ -3254,6 +3254,37 @@ const scenarios = {
     }
   },
 
+  async forced(t) {
+    // High-contrast mode: an unearned star is an outline, an earned one stays solid, and a bar's fill still shows.
+    const page = await t.page({ seed: { xp: 900, history: [{ t: Date.now(), k: 'bet', g: 'dice', a: 100, b: 9900 }], arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } } } });
+    await page.emulateMedia({ forcedColors: 'active' });
+    await open(page, t.base, '#/arcade');
+    const stars = await page.locator('.arcade-stars').evaluateAll((els) => els.map((e) => [...e.querySelectorAll('i')].map((i) => (getComputedStyle(i, '::before').content.includes('\u2606') && getComputedStyle(i).visibility === 'hidden' ? 'outline' : 'solid'))));
+    t.check('unearned stars are outlines and earned ones solid', stars.some((r) => r.join() === 'solid,solid,outline') && stars.some((r) => r.join() === 'outline,outline,outline'), JSON.stringify(stars.slice(0, 3)));
+    await open(page, t.base, '#/progress');
+    const bars = await page.evaluate(() => [...document.querySelectorAll('.pg-bar, .pg-meter')].filter((b) => b.getClientRects().length).map((b) => {
+      const fill = b.querySelector('i');
+      return { fill: getComputedStyle(fill).backgroundColor, page: getComputedStyle(document.body).backgroundColor, edge: getComputedStyle(b).borderTopWidth, tall: b.getBoundingClientRect().height };
+    }));
+    t.check('each bar has an edge and a fill unlike the page', bars.length >= 2 && bars.every((b) => b.fill !== b.page && b.fill !== 'rgba(0, 0, 0, 0)' && b.edge === '1px' && b.tall >= 3), JSON.stringify(bars.slice(0, 3)));
+    const differs = (on, off) => page.evaluate(([a, b]) => {
+      const bg = (sel) => { const e = document.querySelector(sel); return e ? getComputedStyle(e).backgroundColor : null; };
+      return { on: bg(a), off: bg(b) };
+    }, [on, off]);
+    const filter = await differs('.pg-filter[aria-pressed="true"]', '.pg-filter[aria-pressed="false"]');
+    const road = await differs('.pg-road li.reached', '.pg-road li:not(.reached)');
+    t.check('the chosen filter and the levels reached stand apart', filter.on !== filter.off && road.on !== road.off, JSON.stringify({ filter, road }));
+    const words = await page.locator('.pg-stars').first().evaluate((e) => getComputedStyle(e, '::after').content);
+    t.check('the table stars show the unearned ones as outlines', words.includes('\u2606'), words);
+    await open(page, t.base, '#/arcade');
+    const toggle = () => page.locator('.arcade-near').evaluate((e) => getComputedStyle(e).backgroundColor);
+    const before = await toggle();
+    await page.locator('.arcade-near').click();
+    await page.mouse.move(0, 0);
+    t.check('the sort toggle shows when it is on', (await toggle()) !== before, `${before} ${await toggle()}`);
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/forced-prog.png`, fullPage: true });
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
