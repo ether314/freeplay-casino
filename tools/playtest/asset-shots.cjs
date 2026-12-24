@@ -12,7 +12,7 @@ const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'screenshots');
 // The lane's asset families (the picture folders below), found from the files, so a new asset is picked up without a list here. A family is a file's name
 // without its extension and without the art's variant suffixes (-288, -halo, -seal, -win, -burst), so a family's 288 px copy and its glow share its screenshot.
-const ROOTS = ['assets/3d', 'assets/machine', 'assets/girls', 'assets/symbols', 'assets/symbols-3d', 'assets/sins'];
+const ROOTS = ['assets/3d', 'assets/machine', 'assets/girls/3d', 'assets/symbols', 'assets/symbols-3d', 'assets/sins'];
 const SUFFIX = /-(288|halo|seal|win|burst)$/;
 function familyNames() {
   const names = new Set();
