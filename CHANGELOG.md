@@ -1,6 +1,26 @@
+## Games lane: main button stays on a sideways phone (2026-12-24)
+
+Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.
+
+## Games lane: one board where there were stacked dark strips (2026-12-24)
+
+In about 30 games the pick buttons and the dice, coins or cards under them each sat on a dark strip of their own, with notched edges. They now share one board. Let It Ride and Edge Walk also center their note under the board.
+
 ## Games lane: tidier picker rows on wide screens (2026-12-24)
 
 On a desktop or tablet, the row where you pick a die face, a door, a hand or a horse sat in a dark bar as wide as the whole page. It is now as wide as the board above it, in 20 or so games.
+
+## Art lane: lacquer plaques for the dice and total buttons (2026-12-24)
+
+- The number and dice-face choices in Two Dice Total and the face-count games are black lacquer plaques that turn gold when chosen.
+
+## Art lane: glass marbles for Marble Race (2026-12-24)
+
+- The five marbles are glass cat's eyes, on the pick buttons and on the rails, where they spin as they roll.
+
+## Art lane: rendered pieces on four tile games (2026-12-24)
+
+- Tile Flip, Scratch Six, Treasure Dig and Star Pair show a struck gold star, sun and blue-silver moon, the crown, emerald and coin, and an open treasure chest where they showed text characters.
 
 ## Art lane: rendered lobby covers for the seven sin machines (2026-12-24)
 
@@ -13,6 +33,11 @@ On a desktop or tablet, the row where you pick a die face, a door, a hand or a h
 ## Games lane: Elevator Stops says elevator (2026-12-24)
 
 Elevator Stops and its Boost called the elevator a "lift" in their messages and rules.
+
+## Art lane: struck stars in the arcade (2026-12-24)
+
+- The three stars on the Arcade page and on a mini-game's result card are ridged gold when earned and dull pewter when not.
+- Fix: on a 320 px phone the chip history no longer scrolls sideways ("Daily tokens" wraps again).
 
 ## Art lane: eleven lobby photos retaken (2026-12-24)
 

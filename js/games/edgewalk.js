@@ -42,7 +42,7 @@ export function mountEdgeWalk(root, ctx, { multiples, title, subtitle, note }) {
     cells.push({ p, el: h('div', { class: 'ew-cell', style: p === UP_EDGE || p === DOWN_EDGE ? EDGE : CELL, text: label(p), 'aria-label': `Position ${label(p)}` }) });
   }
   const track = h('div', { class: 'ew-track', style: 'display:flex;gap:4px;justify-content:center;flex-wrap:nowrap;margin:14px 0' }, cells.map((c) => c.el));
-  const flipText = h('div', { class: 'muted small', text: 'Start at 0' });
+  const flipText = h('div', { class: 'muted small', style: 'text-align:center', text: 'Start at 0' });
   const pickBtns = PICKS.map((k) => h('button', { class: 'btn btn-ghost ew-pick', type: 'button', 'aria-pressed': 'false', 'aria-label': LABEL[k], text: `${LABEL[k]} · returns ${multiples[k]}×`, onclick: () => choose(k) }));
   const message = h('div', { class: 'dice-message', text: 'Pick the edge the walk reaches first, set your stake, then walk.' });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
