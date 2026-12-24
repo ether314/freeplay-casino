@@ -1414,3 +1414,6 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, features lane: the phone wrap fix in `css/chestskin.css` is withdrawn; the art lane's own (`nowrap` from 601 px only) does the same.
 - 2026-12-24, games lane -> ui lane: css/app.css (end, games item 43) tightens margins and panels on 331-400 px tall sideways screens. Note: rules elsewhere in app.css that target `.chuckaluck` never match (that game's class is `chuck`).
 - 2026-12-24, art (bold-lovelace): css/app.css, the 360 px paytable rule now hides only a first column that holds a picture (it hid row names in 207 of 210 paytables); js/games/tileflip.js wraps the paytable symbol in `<i class="tf-sym">`.
+
+
+- 2026-12-24, art lane (galileo) in `js/games/slots.js` and `js/games/sins.js` (games lane): a machine may pass `ctx.picture` and `ctx.winSrcset`, which the sins use for their rendered symbols (`assets/sins/3d`); the Paytable names the machine's own wild and scatter.

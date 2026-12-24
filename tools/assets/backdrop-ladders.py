@@ -41,17 +41,17 @@ MARGIN = 1.12
 STEPS = [1, 1.25, 1.5, 2, 2.5, 3, 4]
 # the widths a copy may have: a spread from 320 up, plus the widths the old 1x and 2x files had (so an existing file is reused where it fits)
 AVAIL = [320, 480, 640, 720, 800, 960, 1000, 1100, 1200, 1280, 1400, 1440, 1500, 1600, 1920, 2000, 2200, 2400, 2560, 2800, 3000]
-# families whose ladder another pass fixed by hand (queue 137 to 142 of the art lane, the Sins stages): explicit rungs and, for Pride, sharp-YUV colour (`cwebp -sharp_yuv`, since Pillow's lossy encoder reads 40.7 dB at best at its 1247 px box).
+# families whose ladder another pass fixed by hand (queue 137 to 142 of the art lane, the Sins stages): explicit rungs and sharp-YUV colour (`cwebp -sharp_yuv`, since Pillow's lossy encoder reads 40.7 dB at best at its 1247 px box).
 # Their rungs steps are about 1.16 so every density's copy stays under 1.5 times the narrowest draw (968 px at 1024x667); the planner below leaves them as they are and only writes and checks them.
 _SIN_RUNGS = [(1, 1247), (1.16, 1440), (1.35, 1680), (1.57, 1950), (1.82, 2260), (2, 2400)]
 OVERRIDES = {
     'sin-pride': {'sharp': True, 'rules': {'html .stage.sin-pride': (1247, _SIN_RUNGS)}},
-    'sin-gluttony': {'rules': {'html .stage.sin-gluttony': (1247, _SIN_RUNGS)}},
-    'sin-greed': {'rules': {'html .stage.sin-greed': (1247, _SIN_RUNGS)}},
-    'sin-wrath': {'rules': {'html .stage.sin-wrath': (1247, _SIN_RUNGS)}},
-    'sin-envy': {'rules': {'html .stage.sin-envy': (1247, _SIN_RUNGS)}},
-    'sin-sloth': {'rules': {'html .stage.sin-sloth': (1247, _SIN_RUNGS)}},
-    'sin-lust': {'rules': {'html .stage.sin-lust': (1247, _SIN_RUNGS)}},
+    'sin-gluttony': {'sharp': True, 'rules': {'html .stage.sin-gluttony': (1247, _SIN_RUNGS)}},
+    'sin-greed': {'sharp': True, 'rules': {'html .stage.sin-greed': (1247, _SIN_RUNGS)}},
+    'sin-wrath': {'sharp': True, 'rules': {'html .stage.sin-wrath': (1247, _SIN_RUNGS)}},
+    'sin-envy': {'sharp': True, 'rules': {'html .stage.sin-envy': (1247, _SIN_RUNGS)}},
+    'sin-sloth': {'sharp': True, 'rules': {'html .stage.sin-sloth': (1247, _SIN_RUNGS)}},
+    'sin-lust': {'sharp': True, 'rules': {'html .stage.sin-lust': (1247, _SIN_RUNGS)}},
 }
 # the Horse Race lane (queue 573 item 172, closing item 137): `.hr-track .hr-lane` is a 14 to 1 strip (the 2800 by 200 master; the aspect is height over width) stretched to the lane with `0 0 / 100% 100%`, so it is not `cover` and the probe skips it; the lane is 528 by 38 CSS px at every window from 600 px up and 260 to 366 px wide below that (measured on horses and horsesboost at ten window widths), so one ladder is read at 528 px. `tools/playtest/track-lane-width.cjs` fails if a lane grows past 528.5 px
 OVERRIDES['track'] = {'master': 'assets/track/bg-track-2800.png', 'aspect': 1 / 14, 'rules': {'.hr-track .hr-lane': (528, [(1, 640), (1.25, 800), (1.5, 960), (2, 1280), (2.5, 1600), (3, 1920), (4, 2400)])}}

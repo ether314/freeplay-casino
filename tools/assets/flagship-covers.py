@@ -137,6 +137,7 @@ WIDTH = int(opt("--width", "900"))
 os.makedirs(OUT, exist_ok=True)
 rnd = random.Random(7)
 GLINTS = []  # (world point, size as a share of the width, alpha): the finish step draws a four-point star there
+SYMBOL = False  # tools/assets/sins-symbols.py sets this: the sin scenes then build their piece alone, for a reel symbol
 
 
 def area(loc, size, energy, color, target=(0, 0, 0.8)):
@@ -1305,7 +1306,10 @@ def sin_stage(inner, outer, ray, coins=True, aim=1.08):
     """The sin covers' shared set: a sunburst in the machine's colour, a dark polished floor and a few coins at the sides."""
     gold = material("gold", (1.0, 0.66, 0.14), 0.22, metal=1.0)
     bright = material("bright", (1.0, 0.76, 0.26), 0.12, metal=1.0)
-    studio((0, 0, aim), 5.3, lens=80, pitch=12, dof=(0, -0.6, 1.0))
+    studio((0, 0, aim), 5.3, lens=80, pitch=12, dof=None if SYMBOL else (0, -0.6, 1.0))
+    if SYMBOL:  # the lamps only: no wall, floor or coins
+        sin_lamps()
+        return gold, bright
     backdrop(3.4, inner, outer, ray, centre=(0, 1.2))
     floor = material("floor", tuple(c * 0.12 for c in inner), 0.26)
     floor.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.22
@@ -1317,9 +1321,13 @@ def sin_stage(inner, outer, ray, coins=True, aim=1.08):
             for i in range(n):
                 put_coin(master, Vector((x + rnd.uniform(-0.03, 0.03), y, 0.045 + i * 0.078)), euler(0, 0, rnd.uniform(0, 6.3)))
         drop(master)
+    sin_lamps()
+    return gold, bright
+
+
+def sin_lamps():
     for loc, size, energy, colour, aim_z in (((-3.5, -4.0, 4.5), 2.5, 260, (1.0, 0.93, 0.82), 1.0), ((4.0, -3.0, 2.0), 2.0, 90, (0.8, 0.86, 1.0), 1.0), ((1.5, 2.5, 3.5), 1.5, 220, (1.0, 0.85, 0.6), 1.2)):
         area(loc, size, energy, colour, (0, 0, aim_z)).data.shape = "DISK"
-    return gold, bright
 
 
 def tube(name, points, radii, mat, seg=24):
@@ -1440,7 +1448,10 @@ def scene_greed():
         for z in (1.1, 0.748):
             box((x, -0.962 - (z - 0.924) * 0.08, z), (0.046, 0.02, 0.1), ink, bevel=0.005)
     master = coin_master(gold, bright, r=0.26)
-    for i in range(120):  # spilled out in a heap in front
+    if SYMBOL:
+        for x, y, z in ((-0.85, -1.0, 0.06), (-0.62, -1.18, 0.05), (-0.95, -0.95, 0.14), (0.78, -1.05, 0.06), (0.98, -0.9, 0.05)):
+            put_coin(master, Vector((x, y, z)), euler(rnd.uniform(-0.1, 0.1), rnd.uniform(-0.1, 0.1), rnd.uniform(0, 6.3)))
+    for i in range(0 if SYMBOL else 120):  # spilled out in a heap in front
         x, y = rnd.gauss(0, 0.85), -1.15 + rnd.gauss(0, 0.2)
         put_coin(master, Vector((x, y, 0.05 + max(0.0, 0.22 - abs(x) * 0.14) * rnd.random())), euler(rnd.uniform(-0.35, 0.35), rnd.uniform(-0.35, 0.35), rnd.uniform(0, 6.3)))
     for i in range(14):
@@ -1759,7 +1770,7 @@ def scene_lust():
         for i in range(17):
             u = i / 16
             half = 0.36 * math.sin(math.pi * u) ** 0.8 * (1 + 0.07 * (i % 2))
-            spine = axis * (0.35 + u * reach) + Vector((0, 0, -0.06 + 0.1 * math.sin(u * math.pi)))
+            spine = axis * (0.35 + u * reach * (0.68 if SYMBOL else 1.0)) + Vector((0, 0, -0.06 + 0.1 * math.sin(u * math.pi)))
             for k in range(5):
                 w = (k - 2) / 2
                 verts.append(spine + side * (w * half) + Vector((0, 0, abs(w) * half * 0.35)))
@@ -1778,20 +1789,21 @@ def scene_lust():
     GLINTS.extend([((0.85, -0.7, 1.85), 0.016, 200), ((-1.0, -0.6, 1.3), 0.010, 180)])
 
 
-for o in list(bpy.data.objects):
-    bpy.data.objects.remove(o, do_unlink=True)
-{"gemrush": scene_gemrush, "gem3d": scene_gem3d, "vault": scene_vault, "roulette": scene_roulette, "plinko": scene_plinko, "crash": scene_crash,
- "baccarat": scene_baccarat, "dragontiger": scene_dragontiger, "threecard": scene_threecard,
- "starpair": scene_starpair, "pairingup": scene_pairingup, "twobag": scene_twobag, "edgewalk": scene_edgewalk, "walk": scene_walk, "rps": scene_rps,
- "pride": scene_pride, "greed": scene_greed, "wrath": scene_wrath, "envy": scene_envy, "sloth": scene_sloth, "gluttony": scene_gluttony, "lust": scene_lust,
- **{k: (lambda key=k: scene_hand(key)) for k in CARD_COVERS}}[SCENE]()
-bpy.context.view_layer.update()
-glints = []
-for p, r, a in GLINTS:
-    v = world_to_camera_view(bpy.context.scene, bpy.context.scene.camera, Vector(p))
-    glints.append([round(v.x, 4), round(1 - v.y, 4), r, a])
-with open(os.path.join(OUT, SCENE + ".json"), "w") as f:
-    json.dump(glints, f)
-bpy.context.scene.render.filepath = os.path.join(OUT, SCENE + ".png")
-bpy.ops.render.render(write_still=True)
-print("wrote", bpy.context.scene.render.filepath)
+if __name__ == "__main__":  # else it was loaded for its scenes (tools/assets/sins-symbols.py)
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    {"gemrush": scene_gemrush, "gem3d": scene_gem3d, "vault": scene_vault, "roulette": scene_roulette, "plinko": scene_plinko, "crash": scene_crash,
+     "baccarat": scene_baccarat, "dragontiger": scene_dragontiger, "threecard": scene_threecard,
+     "starpair": scene_starpair, "pairingup": scene_pairingup, "twobag": scene_twobag, "edgewalk": scene_edgewalk, "walk": scene_walk, "rps": scene_rps,
+     "pride": scene_pride, "greed": scene_greed, "wrath": scene_wrath, "envy": scene_envy, "sloth": scene_sloth, "gluttony": scene_gluttony, "lust": scene_lust,
+     **{k: (lambda key=k: scene_hand(key)) for k in CARD_COVERS}}[SCENE]()
+    bpy.context.view_layer.update()
+    glints = []
+    for p, r, a in GLINTS:
+        v = world_to_camera_view(bpy.context.scene, bpy.context.scene.camera, Vector(p))
+        glints.append([round(v.x, 4), round(1 - v.y, 4), r, a])
+    with open(os.path.join(OUT, SCENE + ".json"), "w") as f:
+        json.dump(glints, f)
+    bpy.context.scene.render.filepath = os.path.join(OUT, SCENE + ".png")
+    bpy.ops.render.render(write_still=True)
+    print("wrote", bpy.context.scene.render.filepath)

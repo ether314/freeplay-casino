@@ -1,7 +1,7 @@
 # The pieces drawn inside the games, rendered head on in the studio of tools/assets/game-covers.py (art lane, 2026-12-22): boards, doors, balloons,
 # balls, tiles, wheels, horses, foil, drums, a dial, a frog, coins and the hands of Rock Paper Scissors (SIZES lists every one).
 #
-#   blender -b -P tools/assets/game-pieces.py -- --out DIR [--only dartboard,dart] [--samples 96]     (renders DIR/<name>.png, transparent)
+#   blender -b -P tools/assets/game-pieces.py -- --out DIR [--only dart] [--samples 96]     (renders DIR/<name>.png, transparent)
 #   python3 -I tools/assets/game-pieces.py --web DIR [--only a,b]                                      (writes assets/pieces/<name>.webp)
 import math
 import os
@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
 # name: (width, height) in pixels, three device pixels to a CSS pixel of the box it fills
-SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435), "door-empty": (300, 435), "door-prize": (300, 435),
+SIZES = {"dart": (300, 300), "door-closed": (300, 435), "door-empty": (300, 435), "door-prize": (300, 435),
          "balloon-red": (312, 360), "balloon-gold": (312, 360), "balloon-popped": (312, 360),
          "ball-red": (168, 168), "ball-blue": (168, 168), "ball-gold": (168, 168), "tile": (192, 240), "tile-lit": (192, 240), "tile-back": (192, 240),
          "wheel-red": (384, 384), "wheel-blue": (384, 384), **{"horse-%d" % i: (276, 204) for i in range(1, 7)},
@@ -122,38 +122,7 @@ def gold_bar(B, loc, width, tilt=24, yaw=0):
     return e
 
 
-# ---------------- the dartboard: the game's own rings (radius 30, 58 and 86 of a 200 box) and twelve wedges, 20 box units to a unit
-def p_dartboard():
-    front("dartboard", 10.0, 5.0)
-    zc = 5.0
-    sisal = lambda c: G.textured(G.mat(c, 0.92, spec=0.15), 30, 0.8, detail=8)  # noqa: E731
-    G.cyl(4.96, 0.5, sisal("#0e0a12"), (0, 0.35, zc), (90, 0, 0), round_=0.12)
-    G.ring(4.9, 0.075, G.steel(0.3), (0, 0.08, zc), (90, 0, 0))
-
-    def sector(r0, r1, n, color):
-        def arc(r, order):
-            out = []
-            for j in order:
-                a = math.radians(n * 30 - 90 + 30 * j / 10)  # the game's angle: clockwise on the screen from the top
-                out.append((r * math.cos(a), -r * math.sin(a)))
-            return out
-
-        pts = arc(r1, range(11)) + (arc(r0, range(10, -1, -1)) if r0 else [(0.0, 0.0)])
-        G.prism(pts, 0.06, sisal(color), (0, 0.1, zc), (90, 0, 0), round_=0)
-
-    for n in range(12):
-        odd = n % 2
-        sector(0, 1.5, n, "#f0684a" if odd else "#c8281c")
-        sector(1.5, 2.9, n, "#4a8cf0" if odd else "#1c54c0")
-        sector(2.9, 4.3, n, "#8a6ac0" if odd else "#4c3478")
-    wire = G.steel(0.14)
-    for r in (1.5, 2.9, 4.3):
-        G.ring(r, 0.028, wire, (0, 0.0, zc), (90, 0, 0))
-    for n in range(12):
-        a = math.radians(n * 30 - 90)
-        G.tube([(0, 0.0, zc), (4.3 * math.cos(a), 0.0, zc - 4.3 * math.sin(a))], 0.022, wire, smooth=False)
-        a = math.radians(n * 30 - 75)
-        G.sphere(0.12, G.gold(0.2), (4.6 * math.cos(a), 0.05, zc - 4.6 * math.sin(a)))
+# the dartboard is tools/assets/sisal-board.py
 
 
 def p_dart():

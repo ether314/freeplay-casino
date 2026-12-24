@@ -17958,10 +17958,6 @@ TAKEN session 1 (2026-12-24): the purple option buttons (Balloon Pump, Dart Aim,
 TAKEN galileo (2026-12-24): rendered lobby covers for the seven sin slots (flagship-covers.py).
 
 - RESULT galileo (2026-12-24): the seven sin covers are rendered (`flagship-covers.py` `SIN_SCENES`). `table-covers.py` and `.cjs` are gone; `save_cover` lives in `game-covers.py`.
-- OPEN (art): the seven sin machines' backdrops (`assets/bg-sin-*.webp`) are plain gradients with a few lines. Render each as a lit Blender set in its own color
-  (the `sin_stage` look of the covers), readable behind the reels at 390 px. Check: the backdrop capture at 390 and 1280 px, art-checks, smoke the seven routes.
-- OPEN (art): the sin reel symbols (`assets/sins/*.svg`) are flat vector next to the rendered covers. Render the same nine as 3D pieces from the cover scenes,
-  with their win glows. Check: symbols tell apart at reel size at 390 px, art-checks, smoke the seven routes (a small change in `js/games/sins.js` for the paths).
 7. TAKEN bold-lovelace (claimed and done in one pass, no other claim on these): jewels on Chain React, Mirror Run, Domino Links; lamps on Bit Flip; the star on Lattice Walk.
 RESULT: shipped. The three games wrap their shape in `<i class="gs">` (cross-lane.md); their five tests and audit.cjs on eight routes exit 0.
 
@@ -17981,3 +17977,29 @@ TAKEN session 1 (2026-12-24): the face-down tile backs of Tile Flip and Pair Fli
 DONE session 1: the flip tiles (tools/assets/flip-tiles.py, css/fliptileskin.css).
 9. DONE bold-lovelace (2026-12-24): Tile Flip's paytable pieces; and a bug found on the way (cross-lane.md): at 360 px and narrower, 207 of 210 paytables hid their row names.
 RESULT: shipped. A scan of every paytable at 320 and 360 px finds 0 hidden names and 0 overflow; tileflip.cjs, audit and contrast --dialogs exit 0.
+
+
+
+- RESULT galileo (2026-12-24): the sin reels draw 3D pieces (`sins-symbols.py`, `assets/sins/3d`, about 112 KB a machine on a phone). Reel check 15/15 on all seven; sprite ratios in band; win copies 44 dB.
+
+TAKEN galileo (2026-12-24): the seven sin machines' backdrops as rendered sets (assets/bg-sin-*.webp).
+
+TAKEN session 1 (2026-12-24): Dart Aim's board, as a sisal tournament board (dartboard.webp).
+DONE session 1: the sisal dartboard (tools/assets/sisal-board.py; p_dartboard is gone from game-pieces.py).
+
+TAKEN session 1 (2026-12-24): Star Pair's tiles (the jeweled back, and square faces).
+DONE session 1: Star Pair's tiles (flip-faces.webp).
+
+TAKEN session 1 (2026-12-24): the bet-choice buttons of the dice, coin and walk games (.dc-pick, .cp-pick and the rest), onto the lacquer plaques.
+DONE session 1: the dice, coin and walk games' choices (css/pickplaqueskin.css).
+
+TAKEN session 1 (2026-12-24): Whack-a-Gem's holes, as brass-rimmed velvet wells (assets/whack/holes.webp).
+
+- RESULT galileo (2026-12-24): the sin stages are rendered (`tools/assets/sin-backdrop.py`: render `hd`, then `--clean`, then `sin-backdrop-webp.py --write`); 45 to 65 KB a size,
+  all at 42 dB or better; contrast audit clean on the seven; art gate passes. The 1200 px PNG masters had no reader and are gone.
+- OPEN (art): the Scratch card's gift box (`assets/symbols/giftbox.svg`, `css/scratch.css`) is a flat drawing: render it in Blender. Check: the scratch board
+  capture at 390 px, art-checks, smoke scratch.
+- OPEN (art): Gumdrop Falls' win splash (`assets/gumdropfalls/splash.svg`, `css/gumdropfalls.css`) is flat: render the syrup splash. Check: a forced win capture,
+  art-checks, smoke gumdropfalls.
+
+TAKEN galileo (2026-12-24): the Scratch card's gift box and Gumdrop Falls' win splash as rendered pictures.

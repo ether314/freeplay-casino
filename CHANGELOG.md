@@ -7,6 +7,22 @@ On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their ma
 - On phones 360 px wide or narrower, paytables hid their first column even when it held words, so payouts had no hand names. Only picture columns hide now.
 - Tile Flip's paytable shows the same rendered pieces as its board.
 
+## Art lane: lacquer plaques for the dice and coin games' choices (2026-12-24)
+
+- The bet choices of the dice, coin and walk games are violet lacquer plaques in gold rims; the chosen one stays gold.
+
+## Art lane: Star Pair's tiles (2026-12-24)
+
+- Star Pair's face-down tiles wear the jeweled back, and turn up ivory, or gilt with a star.
+
+## Art lane: a real sisal board for Dart Aim (2026-12-24)
+
+- Dart Aim's board is a tournament board of red, green, black and cream bristle with a steel wire spider.
+
+## Art lane: the seven sin machines have rendered stages (2026-12-24)
+
+- Behind the reels of Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust was a flat gradient with a few lines. Each now has a theater set in its own color: a sunburst wall, velvet drapes and a gold-fringed valance, and the machine's symbol on a gilded pedestal at each side.
+
 ## Art lane: jeweled tile backs for Tile Flip and Pair Flip (2026-12-24)
 
 - The face-down tiles are violet lacquer inlaid with a gold sunburst round a ruby; Tile Flip turns up ivory, and gilt for the tiles that count.
@@ -35,6 +51,11 @@ Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the 
 
 - Chain React, Mirror Run and Domino Links show each letter over its cut stone.
 - Bit Flip's bits are lamps that light; Lattice Walk's winning stones carry a struck star.
+
+## Art lane: the seven sin machines' reel symbols are 3D (2026-12-24)
+
+- The reels of Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust showed flat drawings. All 21 pictures are now solid pieces rendered in Blender: the mirror, coin bag, flame, eye, snail, apple and rose, each machine's glowing halo (wild) and gold-rimmed seal (scatter), and a win glow for each sin.
+- The Paytable of those machines and of the girls' machine now names their own wild and scatter instead of "Crown" and "Star".
 
 ## Art lane: cut stones on Cluster Pop and Pair Flip (2026-12-24)
 

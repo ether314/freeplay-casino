@@ -1,0 +1,3 @@
+/* The bet choices of the dice, coin and walk games wear the lacquer plaques (art lane, 2026-12-24; assets/pieces/choice-violet.webp,
+   tools/assets/rank-tiles.py): violet in a gold rim while waiting; the chosen one keeps the game's gold. Loaded on demand by js/card-skin.js. */
+html body .game .btn.btn-ghost:is(.cp-pick, .dc-pick, .dr-pick, .ew-pick, .ft-pick, .lr-choice, .nh-pick, .rf-pick, .rr-pick, .sa-pick, .st-pick, .tb-pick, .td-pick, .wk-pick):not(.btn-primary) { background: none; border-color: transparent; box-shadow: none; border-image: url('../assets/pieces/choice-violet.webp') 36 fill / 11px / 0 stretch; color: #fffdf6; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75); }
