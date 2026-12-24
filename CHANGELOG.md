@@ -1,3 +1,7 @@
+## Features lane: a lighter lobby (2026-12-24)
+
+- Going back to the lobby again and again no longer uses more and more memory.
+
 ## Features lane: tidier numbers (2026-12-24)
 
 - The Arcade page's numbers are laid out as cards.

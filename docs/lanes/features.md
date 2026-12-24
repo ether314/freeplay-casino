@@ -260,6 +260,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **The lobby leaked on every visit (2026-12-24, cross-lane: `js/lobby.js`).** A heap measure over repeated routes found
+  about 7,400 elements and 53 listeners kept per lobby visit (1.1 million elements after some 150); every other screen was
+  flat. `unmount()` now removes its media-query, key and window listeners and both observers. Check: `lobbyleak`.
+
 - **A desktop look (2026-12-24).** Both pages at 1280 with a lived-in save: the achievements XP was printed twice, the
   Recent list still wrote full dates, "Play Gem Pairs" did not look like a link, and "Your arcade numbers" was a wall of
   gray lines, now a card each (two columns on a phone). Checks: `features.cjs` achsummary, arcadetiles.

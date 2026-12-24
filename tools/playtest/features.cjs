@@ -3169,6 +3169,28 @@ const scenarios = {
     }
   },
 
+  async lobbyleak(t) {
+    // Going to the lobby and back frees the lobby: no elements or listeners pile up, with no pointer or key used.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/');
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Performance.enable');
+    const measure = async () => {
+      for (let i = 0; i < 2; i++) { await cdp.send('HeapProfiler.collectGarbage'); await page.waitForTimeout(200); }
+      const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((x) => [x.name, x.value]));
+      return { nodes: m.Nodes, listeners: m.JSEventListeners };
+    };
+    const cycle = async () => {
+      for (const hash of ['#/dice', '#/']) { await page.evaluate((h) => { location.hash = h; }, hash); await page.waitForTimeout(250); }
+    };
+    await cycle();
+    await cycle();
+    const a = await measure();
+    for (let i = 0; i < 6; i++) await cycle();
+    const b = await measure();
+    t.check('six lobby visits keep nothing behind', b.nodes - a.nodes < 1500 && b.listeners - a.listeners < 20, JSON.stringify({ before: a, after: b }));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
