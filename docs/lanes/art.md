@@ -18011,7 +18011,6 @@ DONE bold-lovelace (2026-12-24): Video Poker and its Boost: the five cards sat o
 
 - RESULT galileo (2026-12-24): the splash is rendered (`tools/assets/syrup-splash.py`, 19 KB). The gift box item was wrong as written: Pick a Box already drew
   rendered boxes (`css/pickboxskin.css`) and Scratch cards have no gift box; only the drawn fallback in `css/scratch.css` was left, now the rendered one.
-- OPEN (art): look at every route at 390 px in one contact sheet and list the art still drawn flat, one item each. Check: the sheet in the scratchpad, the list here.
 
 
 TAKEN galileo (2026-12-24): the dead assets/machine/roulette-wheel* cleanup, and a survey of every route for art still drawn flat.
@@ -18024,3 +18023,10 @@ TAKEN session 1 (2026-12-24): the mode toggles (.dice-mode: Heads/Tails, Roll un
 11. TAKEN bold-lovelace (2026-12-24): frame spill: no card, die or tile lies on a rendered frame at 320, 390, 768 and 1280 px (new scan tools/ui/frame-spill.cjs; video poker was the first case). Check: the scan exits 0.
 
 - RESULT galileo (2026-12-24): the old lobby wheel is gone (five pictures, about 920 KB in the repo, its copies script, the tile render in `roulette-model.py` and the dead `.mini-wheel` rules). ref-check and art gate pass.
+
+TAKEN galileo (2026-12-24): the Pretty Girls reel symbols as rendered 3D busts (assets/girls/3d, tools/assets/girls-symbols.py).
+- RESULT galileo (2026-12-24): survey of all 268 non-Boost routes at 390 px. The one large flat set left is the Pretty Girls reels. Small and already renders:
+  Crash's rocket, the race runners, the horses. Coin Pusher's empty shelf and the painted skies behind Gem Stack and Gem Breaker are weaker than the rest.
+- OPEN (art): Gem Stack and Gem Breaker skies are flat paintings; render them. Check: stage captures at 390 px, backdrop-ladders, contrast.
+- OPEN (art): Coin Pusher's shelf reads as an empty dark box before coins drop; a rendered tray and walls. Check: captures, its playtest.
+
