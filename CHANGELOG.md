@@ -2,6 +2,10 @@
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
 
+## Art lane: rosettes for the weekly challenges (2026-12-24)
+
+- Each weekly challenge wears a prize rosette in its own color: purple for wagering, blue for mini-games, green for table rounds, red for wins.
+
 ## Art lane: a coin pouch on the Add button (2026-12-24)
 
 - The Add button, on the lobby's daily card and in the out-of-tokens dialog, shows a velvet coin pouch spilling gold.

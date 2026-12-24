@@ -17809,3 +17809,6 @@ TAKEN galileo (2026-12-24): the app icons (the crown: favicon, home-screen and i
 
 RESULT 2026-12-24 (bold-lovelace): queue item 3 shipped: a velvet coin pouch (tools/assets/coin-pouch.py) on the Add button, lobby card and out-of-tokens dialog.
 TAKEN bold-lovelace (2026-12-24): item 4, the weekly challenge rosettes.
+
+RESULT 2026-12-24 (bold-lovelace): queue item 4 shipped: four prize rosettes (tools/assets/rosette.py) on the weekly challenge rows, by `data-id` in css/chestskin.css (no change to js/features/).
+TAKEN bold-lovelace (2026-12-24): item 5, the crown on Video Poker's big wins.
