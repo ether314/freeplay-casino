@@ -18012,3 +18012,5 @@ RESULT (item 10): shipped. game-pieces.py `--only dice-rail,dice-pointer`; css/p
   rendered boxes (`css/pickboxskin.css`) and Scratch cards have no gift box; only the drawn fallback in `css/scratch.css` was left, now the rendered one.
 - OPEN (art): look at every route at 390 px in one contact sheet and list the art still drawn flat, one item each. Check: the sheet in the scratchpad, the list here.
 
+
+TAKEN galileo (2026-12-24): the dead assets/machine/roulette-wheel* cleanup, and a survey of every route for art still drawn flat.
