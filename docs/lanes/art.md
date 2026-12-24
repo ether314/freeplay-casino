@@ -17945,5 +17945,8 @@ RESULT (item 5): shipped. css/tileartskin.css; tools/assets/stars.py also render
 
 DONE session 1: Marble Race's glass marbles (tools/assets/cats-eye.py, css/marbleskin.css, a few lines in js/games/marbles.js; check: stage-skin --only felt).
 
+TAKEN session 1 (2026-12-24): the dice-face and total buttons of Chuck-a-Luck, the face-count games and Two Dice Total as lacquer plaques.
+6. TAKEN bold-lovelace: Cluster Pop's and Pair Flip's shape pieces (characters) as cut stones: a rhombus, a star and a cross join cut-gems.py's three. Check: clusterpop.cjs, pairflip tests, screenshots at 390.
+
 TAKEN session 1 (2026-12-24): the dice-face and total buttons of the face-count games and Two Dice Total as lacquer plaques.
 DONE session 1: the number buttons (rank-tiles.py's pick-squares, css/numbtnskin.css). Chuck-a-Luck's printed felt boxes are left as they are (decided: they are the felt layout).

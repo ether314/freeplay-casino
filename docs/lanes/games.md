@@ -91,7 +91,12 @@ stays until the next race. Baccarat's table rail covered the Road beads; fixed i
 (37) DONE: the same look at 1280 px: results agree with pictures.
 (38) DONE, found by (37): picker rows were dark bars 900 px and wider around a 520 px board; held to the board's width at 700 px up
 (end of `css/app.css`, cross-lane note). Slot marquees and Keno's pay strip stay wide by design.
-Next: (39) run `--narrow`, `--meddle` and the word scan again after other lanes' changes to shared screens.
+(39) DONE: after other lanes' changes to the store and dialogs, `money-edges.cjs` holds and `leave-check --boosts` is 499 routes: 475 OK,
+18 NOBET, 6 OWN.
+(40) DONE: stacked dark strips joined into one board in about 30 games (Random Walk got a `.wk-board` wrapper); audit, fold and Walk's
+sideways check clean.
+(41) DONE: main button on screen sideways for pickrank, picksuit, firsttail, repeatroll and Boosts.
+Next: (42) run `landscape-check` over every route (in the background, it takes over 5 minutes), then `--narrow` and `--meddle` again.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 

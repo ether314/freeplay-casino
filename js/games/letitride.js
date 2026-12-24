@@ -46,7 +46,7 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
   const player = Array.from({ length: 3 }, (_, i) => h('div', { class: 'lr-card', style: BLANK, text: '·', 'aria-label': `Your card ${i + 1}` }));
   const community = Array.from({ length: 2 }, (_, i) => h('div', { class: 'lr-community', style: BLANK, text: '?', 'aria-label': `Community card ${i + 1}` }));
   const message = h('div', { class: 'dice-message', text: 'Set your bet, then deal. Three equal bets go out, one for each stake.' });
-  const hint = h('div', { class: 'muted small', text: '' });
+  const hint = h('div', { class: 'muted small', style: 'text-align:center', text: '' });
   const rideBtn = h('button', { class: 'btn btn-primary lr-choice', type: 'button', text: 'Ride', disabled: true, onclick: () => decide(true) });
   const withdrawBtn = h('button', { class: 'btn btn-ghost lr-choice', type: 'button', text: 'Withdraw', disabled: true, onclick: () => decide(false) });
   const betEl = h('span', { class: 'bet-amount', text: fmt(bet) });
