@@ -18070,3 +18070,4 @@ DONE session 1: the step pills (css/lampskin.css).
 - OPEN (art): Ring Echo's Boost and calm faces share plain ivory and gold wedges; render a felt or enamel wedge texture for the ring (`css/dialskin.css`). Check: contrast audit on both routes, a spin at 390 px.
 
 TAKEN session 1 (2026-12-24): High-Low's Higher and Lower buttons and Crash's auto cash-out chips as lacquer plaques.
+DONE session 1: the High-Low and Crash choices (css/pickplaqueskin.css).
