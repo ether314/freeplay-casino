@@ -18031,3 +18031,5 @@ TAKEN galileo (2026-12-24): the Pretty Girls reel symbols as rendered 3D busts (
 - OPEN (art): Coin Pusher's shelf reads as an empty dark box before coins drop; a rendered tray and walls. Check: captures, its playtest.
 
 DONE session 1: the mode toggles (css/pickplaqueskin.css).
+
+TAKEN session 1 (2026-12-24): Horse Race's pick buttons as enamel discs in brass bezels.
