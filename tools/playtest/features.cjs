@@ -4109,8 +4109,11 @@ const scenarios = {
       t.check(`${game}: the round waits while the dialog is open`, a === b && a.endsWith('|true'), `${a.slice(0, 90)} then ${b.slice(0, 90)}`);
       await page.locator('.modal button', { hasText: 'Close' }).click();
       if (game === 'stack') await page.locator('.mg-board').click();
-      await page.waitForTimeout(2500);
-      const c = await snap();
+      let c = await snap();
+      for (let i = 0; i < 40 && c === b; i++) { // the "Get ready" beat, then movement: slower on a busy machine
+        await page.waitForTimeout(250);
+        c = await snap();
+      }
       t.check(`${game}: and carries on once it is closed`, c !== b, `${b.slice(0, 90)} then ${c.slice(0, 90)}`);
       await page.context().close();
     }
@@ -4315,6 +4318,29 @@ const scenarios = {
     await other.locator('input[type=file]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(old)) });
     await other.waitForTimeout(800);
     t.check('rounds from another day do not count today', (await state(other)).roundsToday === 0, String((await state(other)).roundsToday));
+  },
+
+  async dayfold(t) {
+    // The daily totals show the newest seven days; a button shows the rest and puts them away again.
+    const noon = (ago) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ago); return d.getTime(); };
+    const history = Array.from({ length: 20 }, (_, i) => ({ t: noon(19 - i), k: 'bet', g: 'dice', a: 500, b: 10000 }));
+    const page = await t.page({ seed: { history }, width: 390 });
+    await open(page, t.base, '#/progress');
+    const rows = () => page.locator('.pg-days tbody tr').count();
+    const button = page.locator('button[data-k="all-days"]');
+    const first = await page.locator('.pg-days tbody tr td').first().textContent();
+    t.check('seven days show, newest first', (await rows()) === 7 && first === 'Today', `${await rows()} ${first}`);
+    t.check('the button says how many there are', (await button.textContent()) === 'Show all 20 days', await button.textContent());
+    await button.focus();
+    await page.keyboard.press('Enter');
+    t.check('all twenty show', (await rows()) === 20, String(await rows()));
+    const kept = await page.evaluate(() => document.activeElement?.dataset.k);
+    t.check('focus stays on the button', kept === 'all-days', String(kept));
+    await page.keyboard.press('Enter');
+    t.check('and they fold again', (await rows()) === 7 && (await button.getAttribute('aria-expanded')) === 'false', String(await rows()));
+    const short = await t.page({ seed: { history: history.slice(-7) } });
+    await open(short, t.base, '#/progress');
+    t.check('with seven days or fewer there is no button', (await short.locator('button[data-k="all-days"]').count()) === 0 && (await short.locator('.pg-days tbody tr').count()) === 7);
   },
 
   async echolead(t) {
