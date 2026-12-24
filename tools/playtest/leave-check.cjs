@@ -601,7 +601,7 @@ async function spaceCheck(browser, base, id) {
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
   try {
     const claim = await page.evaluate(() => (document.querySelector('main .game')?.innerText.match(/\bSpace( key)? (to )?(deals?|spins?|rolls?|flips?|rips?|launch\w*|plays?|draws?|walks?|drops?|starts?)\b|\bwith Space\b|\(Space\)/i) || [null])[0]);
-    if (!claim) return { id, verdict: 'NOCLAIM' };
+    if (!claim && !opt.all) return { id, verdict: 'NOCLAIM' }; // --all: try the key on every game
     if (!(await placeStake(page, id, 1))) return { id, verdict: 'NOBET' };
     for (let n = 0; n < 40; n++) {
       await sleep(30);
@@ -657,7 +657,7 @@ async function slowCheck(browser, base, id) {
     await page.waitForSelector('a.tile', { timeout: 15000 });
     lazy = true;
     await page.evaluate((r) => { location.hash = '#/' + r; }, id);
-    await page.waitForSelector('main .game', { timeout: 15000 });
+    await page.waitForSelector('main .game, main .mg', { timeout: 15000 });
     await page.evaluate(HELPERS);
     if (!(await placeStake(page, id, 1))) return { id, verdict: 'NOBET' };
     let done = false;

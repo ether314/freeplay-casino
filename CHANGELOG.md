@@ -2,9 +2,17 @@
 
 - Yacht, Shut the Box, Fan-Tan, Andar Bahar and the dice, coin, number, graph and machine puzzle tiles now show large rendered pieces on a felt in place of a small picture of each game's panel.
 
+## Games lane: Space deals in Blackjack (2026-12-24)
+
+Blackjack and Blackjack Boost were the only dealing games without the Space key. Space deals a hand; it never hits, stands or doubles.
+
 ## Features lane: Stack Tower ignores a right click (2026-12-24)
 
 - In Stack Tower, only the main mouse button drops a slab, as in the other mini-games.
+
+## Art lane: brass spokes on the Lucky Wheel (2026-12-24)
+
+- The wheel's slice edges now carry rendered brass spokes, each with a pin at the rim, in place of a thin painted line.
 
 ## Features lane: from Your games to its moves (2026-12-24)
 

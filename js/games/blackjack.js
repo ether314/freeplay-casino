@@ -1,6 +1,6 @@
 // Blackjack: 6 decks, dealer stands on all 17s, blackjack pays 3:2, double on any two cards.
 // (No split, insurance or surrender yet.)
-import { h, fmt, sleep, toast, CURRENCY } from '../ui.js';
+import { h, fmt, sleep, toast, CURRENCY, onSpace } from '../ui.js';
 import { coinShower, resultGlow, spinning } from '../fx.js';
 import { sfx } from '../audio.js';
 import { createBlackjackScene } from '../bj3d.js';
@@ -327,13 +327,16 @@ export function mountBlackjack(root, ctx, { natural, title, subtitle, note }) {
       table,
       betPanel,
       playPanel,
-      h('p', { class: 'hint', text: note }),
+      h('p', { class: 'hint', text: `${note} Space deals.` }),
     ),
   );
   showControls();
+  // Space deals, as it does everywhere else on the floor; it never hits, stands or doubles
+  const offSpace = onSpace(() => { if (phase === 'bet') deal(); });
 
   return {
     unmount() {
+      offSpace();
       alive = false;
       owed.close(); // a hand still on the table is stood and paid
       scene?.dispose();
