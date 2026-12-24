@@ -6,6 +6,11 @@
 
 - A progress file now carries today's table-challenge count and your last mini-game.
 
+## Art lane: coins and plates on the puzzle boards (2026-12-24)
+
+- Tree Height's and Heap Swaps' numbers sit on struck coins: silver, electrum for the one just added or compared, gold on the winning path.
+- Pairing Up's people are enamel medallions and its jobs silver plates; both turn gold when paired.
+
 ## Features lane: easier reading on wide screens (2026-12-24)
 
 - Long notes on Arcade and Your numbers wrap sooner on a wide screen.
