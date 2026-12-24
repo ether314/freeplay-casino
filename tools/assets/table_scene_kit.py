@@ -360,7 +360,7 @@ class Kit:
             G.box((r * 0.24, r * 0.14, 0.21), G.ivory(), (x + r * 0.9 * math.cos(a), y + r * 0.9 * math.sin(a), z + 0.1), (0, 0, math.degrees(a) + 90), round_=0.02)
         G.cyl(r * 0.64, 0.02, G.ivory() if not label else G.lacquer(_shade(color, 0.7)), (x, y, z + 0.21), round_=0)
         if label:
-            G.text(label, r * 0.9, G.lacquer(ink, 0.3), (x, y, z + 0.235), depth=0.015)
+            G.text(label, r * 1.15, G.lacquer(ink, 0.3), (x, y, z + 0.235), depth=0.015)
 
     def chips(self, x, y, n, color="#1650c8", r=0.55):
         for i in range(n):

@@ -453,14 +453,14 @@ def facepick(K):
 
 def faces(K, held, color):
     """One die, and the faces the player holds: a chip each, lit ones in play."""
-    K.die(held[-1], -2.35, -0.15, 2.3, 20, color)
+    K.die(held[-1], -2.75, -0.15, 2.15, 20, color)
     n = 6
     for i in range(n):
-        x, y = 0.55 + (i % 3) * 1.45, -1.0 + (i // 3) * 1.6
+        x, y = 0.15 + (i % 3) * 1.72, -1.1 + (i // 3) * 1.85
         if i + 1 in held:
-            K.token(str(i + 1), x, y, 0.64, "#d8980c", "#2a1400")
+            K.token(str(i + 1), x, y, 0.82, "#d8980c", "#ffffff")
         else:
-            K.token(str(i + 1), x, y, 0.64, "#2a2a34", "#8a8a98")
+            K.token(str(i + 1), x, y, 0.82, "#2a2a34", "#6a6a78")
 
 
 def twofaces(K):
