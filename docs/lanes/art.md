@@ -17918,3 +17918,5 @@ TAKEN session 1 (2026-12-24): the Calm/Wild risk toggles on every game that has 
 TAKEN galileo (2026-12-24): that widens to every card-hand cover drawn by card-covers.py and card-hands.py (not tiles, links, balls, track, walk, rps).
 - RESULT galileo (2026-12-24): all 35 card-hand covers are rendered tables (`flagship-covers.py` `CARD_COVERS`: felt, cards, marks, touch). A new hand is one line there, then `card-faces.cjs <out>/faces`, a blender run per id and `--finish`. `card-covers.cjs` is gone; `card-hands.py` draws only the six non-card pictures. Matt marks: a glossy one under the key light reads washed out on the left.
 
+
+TAKEN galileo (2026-12-24): retaking the 11 lobby covers cover-fresh.py reports stale (colorruns, doublepick, echo, exactlytwo, heapswaps, lockpick, pickthree, strike, treeheight, triplepick, vaultkey).
