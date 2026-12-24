@@ -5,6 +5,9 @@
 #   blender -b -P tools/assets/ring-face.py -- --out face.png [--samples 96]
 #   python3 -I tools/assets/ring-face.py --finish face.png     (writes assets/wheel/ring-face.webp, 496 px: the 248 CSS px ring at 2x)
 #
+#   ... -- --spoke --out spoke.png, then --finish spoke.png --spoke     (writes assets/wheel/spoke.webp: one divider and its pin, pointing to 12 o'clock
+#       from the center of the picture, which js/wheelart.js turns to each slice edge of the Lucky Wheel)
+#
 # The wedges sit where the game puts them (js/games/ringecho.js): the first is centered at 12 o'clock and they run clockwise, 30 degrees each, ivory first.
 import math
 import os
@@ -16,7 +19,10 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "asse
 if "--finish" in argv:
     from PIL import Image
 
-    Image.open(argv[argv.index("--finish") + 1]).convert("RGBA").resize((496, 496), Image.LANCZOS).save(OUT, "WEBP", quality=90, alpha_quality=100, method=6, use_sharp_yuv=True)
+    spoke = "--spoke" in argv
+    size = (400, 400) if spoke else (496, 496)
+    dst = os.path.join(os.path.dirname(OUT), "spoke.webp") if spoke else OUT
+    Image.open(argv[argv.index("--finish") + 1]).convert("RGBA").convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA").save(dst, "WEBP", quality=90, alpha_quality=100, method=6, use_sharp_yuv=True)
     sys.exit(0)
 
 import bmesh
@@ -154,12 +160,17 @@ sc = bpy.context.scene
 ivory = mat("ivory", "#f6ecce", rough=0.3, coat=0.5, grain=0.035)
 amber = mat("amber", "#e3c176", rough=0.3, coat=0.5, grain=0.07)
 brass = mat("brass", "#d9a53c", rough=0.22, metal=1.0)
-for k in range(12):
+spoke_only = "--spoke" in argv
+for k in range(0 if spoke_only else 12):
     wedge(k, ivory if k % 2 == 0 else amber)
-for k in range(12):
+for k in range(0 if spoke_only else 12):
     divider(15 + 30 * k, brass)
     pin(15 + 30 * k, 0.795, brass)
-lathe([(0.262, 0.0), (0.272, 0.028), (0.292, 0.034), (0.312, 0.028), (0.322, 0.002)], brass)
+if spoke_only:   # the Lucky Wheel's: flat, a little finer, its pin just inside the rim picture
+    divider(0, brass, half=0.015, height=0.03)
+    pin(0, 0.805, brass)
+else:
+    lathe([(0.262, 0.0), (0.272, 0.028), (0.292, 0.034), (0.312, 0.028), (0.322, 0.002)], brass)
 
 world = bpy.data.worlds.new("w")
 sc.world = world
@@ -174,6 +185,14 @@ for k in range(8):
     ob = bpy.data.objects.new(f"ring{k}", light)
     ob.location = at(45 * k, 1.5, 0.9)
     ob.rotation_euler = (-ob.location).to_track_quat("-Z", "Y").to_euler()
+    sc.collection.objects.link(ob)
+
+if spoke_only:   # a lone bar reads round only with a light straight above (also the same at every turn) and less fill
+    bg.inputs["Strength"].default_value = 0.3
+    top = bpy.data.lights.new("top", "AREA")
+    top.size, top.energy, top.color = 0.9, 16.0, (1.0, 0.95, 0.84)
+    ob = bpy.data.objects.new("top", top)
+    ob.location = (0, 0, 1.6)
     sc.collection.objects.link(ob)
 
 cam = bpy.data.cameras.new("cam")

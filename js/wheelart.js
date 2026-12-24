@@ -1,5 +1,5 @@
 // The Lucky Wheel's face, drawn from the same SEGMENTS table the game spins on, so the picture cannot drift from the odds.
-// Layers, back to front: the slices (a shade from the hub to the edge, gold dividers), the labels (outlined, so they read on
+// Layers, back to front: the slices (a shade from the hub to the edge, gold dividers), rendered brass spokes on their edges, the labels (outlined, so they read on
 // any slice, and set along the radius on thin slices so they stay inside them), and over them a rendered brass rim with lamps
 // and a hub cap (a drawn rim and hub stand in until it loads). It turns with the wheel, so it carries no highlight that
 // would have to stay put.
@@ -65,6 +65,18 @@ export function buildWheelArt(segments) {
   });
   // the lip where the slices meet the groove
   svg.append(el('circle', { cx: 100, cy: 100, r: SLICE_R, fill: 'none', stroke: 'rgba(0,0,0,0.35)', 'stroke-width': 3 }), el('circle', { cx: 100, cy: 100, r: 86.5, fill: 'none', stroke: '#5a3a0c', 'stroke-width': 1.2 }));
+
+  // a rendered brass spoke and pin on each slice edge (tools/assets/ring-face.py --spoke), turned there from the same table as the slices. An edge that sits
+  // closer than 8 degrees after another is left to the drawn gold line, or the two pins would pile up (the 12x sliver is 3.6 degrees wide).
+  let edge = 0;
+  let last = null;
+  for (const { span } of spans) {
+    if (last === null || (edge - last >= 8 && 360 - edge >= 8)) {
+      svg.append(el('image', { href: 'assets/wheel/spoke.webp', x: 0, y: 0, width: 200, height: 200, transform: `rotate(${num(edge)} 100 100)` }));
+      last = edge;
+    }
+    edge += span;
+  }
 
   // labels: tangential on wide slices, along the radius on thin ones, and a thin sliver's label sits nearer the hub where
   // it cannot run into its neighbours' labels

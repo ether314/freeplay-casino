@@ -2,6 +2,10 @@
 
 - In Stack Tower, only the main mouse button drops a slab, as in the other mini-games.
 
+## Art lane: brass spokes on the Lucky Wheel (2026-12-24)
+
+- The wheel's slice edges now carry rendered brass spokes, each with a pin at the rim, in place of a thin painted line.
+
 ## Features lane: from Your games to its moves (2026-12-24)
 
 - Tap a table's number of rounds under Your games to see its moves in the chip history.
