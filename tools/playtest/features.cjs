@@ -3333,6 +3333,33 @@ const scenarios = {
     t.check('whack: Enter on a gem scores', scored, await page.locator('.mg-score').textContent());
   },
 
+  async fuzzsave(t) {
+    // Saved data that is damaged in any of these ways still opens every screen of the lane, with no error and no junk on it.
+    const huge = 1e20;
+    const day = '2026-03-02';
+    const cases = {
+      'far-future times': { achievements: { 'first-round': huge, 'first-win': huge }, history: [{ t: huge, k: 'bet', g: 'dice', a: 100, b: 100 }] },
+      'huge numbers': { xp: 1e300, balance: 1e300, stats: { rounds: 1e300, wagered: 1e300, days: 1e300, quickest: huge, picks: 1e300 }, arcade: { best: { memory: 1e300, stack: huge }, plays: 1e300, counts: { memory: 1e300 }, recent: { memory: [huge, huge] }, xp: huge }, games: { dice: { rounds: huge, wagered: huge, won: 1e300, biggest: huge } } },
+      'wrong kinds': { xp: 'lots', stats: [], arcade: { best: [], counts: 'x', recent: { memory: 'x' } }, achievements: 7, history: { a: 1 }, week: [], lastWeek: 'x', games: 'x', settings: 'x', arcadeSort: 'x' },
+      'odd entries': { achievements: { nope: 5, 'first-round': '5' }, history: [null, 7, {}, { t: 1, k: 'bet' }, { t: 1, k: 'bet', g: '__proto__', a: -1e300, b: -5 }, { t: 0, k: 'win', g: 'x'.repeat(5000), a: 0.5, b: 'x' }], arcade: { best: { nope: 3, constructor: 9 }, counts: { nope: 2 }, lastPlayed: { memory: '9999-99-99' }, bestOn: { memory: '0000-00-00' } }, games: { nope: { rounds: 3 }, constructor: { rounds: 1 } }, week: { start: day, games: ['nope', 'constructor'], claimed: ['nope'], plays: { constructor: 3 } }, lastGame: 'nope' },
+      'impossible days': { dailyBonusDay: '9999-99-99', chestDay: '2026-13-45', challengeDay: '', pickDay: 5, day: '9999-99-99', claimedDay: 'x', week: { start: '9999-99-99' }, lastWeek: { start: '9999-99-99', rounds: 1 }, arcade: { best: { memory: 90 }, bestOn: { memory: '9999-99-99' }, lastPlayed: { memory: '2026-02-31' } } },
+    };
+    for (const [name, seed] of Object.entries(cases)) {
+      const page = await t.page({ seed, width: 320 });
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      for (const route of ['', 'progress', 'arcade', 'memory']) {
+        await open(page, t.base, '#/' + route);
+        await page.waitForTimeout(400);
+        if (route === 'progress') for (const b of await page.locator('.view button[aria-expanded="false"], .view .pg-show-all').all()) await b.click({ timeout: 1000 }).catch(() => {});
+        const junk = await page.evaluate(() => (document.querySelector('.view')?.innerText.match(/.{0,30}(Invalid Date|NaN|undefined|\[object|Infinity|e\+\d+).{0,20}/g) || []).slice(0, 3));
+        t.check(`${name}, ${route || 'lobby'}: no junk on the screen`, junk.length === 0, JSON.stringify(junk));
+      }
+      t.check(`${name}: no page error`, errors.length === 0, errors.slice(0, 2).join(' | '));
+      await page.context().close();
+    }
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

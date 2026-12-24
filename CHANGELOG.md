@@ -1,3 +1,7 @@
+## Features lane: damaged saves (2026-12-24)
+
+- A damaged or hand-edited save no longer shows "Invalid Date", "1e+300" or "undefined" on your numbers.
+
 ## Features lane: high-contrast mode (2026-12-24)
 
 - With Windows high contrast on, stars, progress bars and the chosen filter can be told apart again.
