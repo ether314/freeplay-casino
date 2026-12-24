@@ -17786,3 +17786,5 @@ TAKEN session 1 (2026-12-24): the stickman's stick and dice bowl on the craps fe
 DONE session 1: craps stick and dice bowl (tools/assets/craps-props.py, css/crapspropskin.css, from 1240 px; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): the card shoe and discard tray inside the wide card rows (.hl-row games, wide screens).
+
+QUEUE CLOSED 2026-12-24 (bold-lovelace): items 1 and 2 of "Asset queue (bold-lovelace session)" were already rendered when surveyed; item 3 (the survey) found and shipped Let It Ride's community cards, Gear Train's gears, Hint Shop's cup, Lattice Walk, Tide Pools, the daily chest and the rank coins.
