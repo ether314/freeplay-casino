@@ -2,6 +2,11 @@
 
 - Coming back to Arcade from a game, you land on that game's card.
 
+## Art lane: cards sit inside the table's rail (2026-12-24)
+
+- In the card games, dealt cards no longer lie across the wooden rail, on phones, sideways phones or desktop.
+- On the smallest phones, cards that were drawn 29 px wide are now full size (five-card rows a little under).
+
 ## Features lane: from your history back to the game (2026-12-24)
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.

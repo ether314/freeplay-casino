@@ -1397,3 +1397,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, features lane (back to Arcade): `js/main.js` focuses the Arcade card of the game just left, as it does the lobby tile, and scrolls it into sight. Check `arcadefocus`.
 - 2026-12-24, art lane -> ui lane: js/lobby.js and js/main.js load assets/ui/mascot*.webp and mark.webp (the two SVGs are removed). Unblocks the art lane's mascot render.
 - 2026-12-24, art lane -> ui lane: index.html's tab icon is assets/favicon.png and the manifest drops the SVG entry (favicon.svg, icon-maskable.svg and tools/assets/icons.py are removed). Unblocks the art lane's icon render.
+- 2026-12-24, art lane (bold-lovelace), for the ui lane: css/feltskin.css now overrides css/app.css's `.hl-row[style*="nowrap"]` rule at 340 px and narrower (54 px slots, cards at `scale(0.45)`: 29 px wide). Unblocks round 3 item 1; check `node tools/playtest/card-rail.cjs`. The app.css rule can be removed.
