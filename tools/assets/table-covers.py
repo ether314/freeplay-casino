@@ -18,9 +18,6 @@ OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else os.path.
 # id: (inner, outer, rays, the width of the felt on the 680 px canvas, the crop of the capture as fractions (x0, y0, x1, y1))
 GAMES = {
     # the crops leave out the leather rail (the cover draws its own gold frame) and the game's result line ("You win ..."): a cover shows the table, not a win
-    'baccarat': ('#1c9a78', '#03261d', 26, 560, (0.03, 0.04, 0.97, 0.83)),
-    'dragontiger': ('#d04a30', '#2e0805', 26, 560, (0.03, 0.04, 0.97, 0.83)),
-    'threecard': ('#8a45b4', '#1a0a2c', 26, 470, (0.03, 0.04, 0.97, 0.81)),
     # Bridge Hands: the whole board (five cards, the suit tally and its shape line); no result line is inside it
     'bridgehands': ('#fbe45a', '#7a5a00', 26, 470, (0.0, 0.0, 1.0, 1.0)),
     # the seven sin machines: the title plate and the gold reel frame with the sin's scenery at the sides (the tagline, Turbo and Auto spins and the
