@@ -1,6 +1,6 @@
 /* Horse Race: six lanes, the horses, the picker and the winning lane. Loaded after chuckaluck.css. */
 .hr-screen { width: min(560px, 100%); margin: 0 auto; display: grid; gap: 12px; }
-.hr-track { display: grid; gap: 8px; padding: 14px; border-radius: 18px; background: linear-gradient(180deg, #2a1a6a, #120a33); border: 2px solid rgba(247, 201, 72, 0.35); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45); }
+.hr-track { display: grid; gap: 8px; padding: 14px; border-radius: 18px; background: repeating-linear-gradient(90deg, #ffe28c 0 3px, transparent 3px 9px) 0 2px / 100% 6px no-repeat, linear-gradient(180deg, #5a2fb0 0 12px, transparent 12px) 0 0 / 100% 100% no-repeat, linear-gradient(180deg, #2a1a6a, #120a33); border: 2px solid rgba(247, 201, 72, 0.35); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45); }
 .hr-lane { position: relative; height: 38px; border-radius: 10px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 24px, transparent 24px 48px), rgba(0, 0, 0, 0.35); overflow: hidden; }
 .hr-lane.mine { box-shadow: inset 0 0 0 2px var(--gold2); }
 .hr-lane.winner { box-shadow: inset 0 0 0 3px #9dffb0, 0 0 14px rgba(34, 210, 131, 0.6); }
@@ -12,3 +12,12 @@
 .art-horses { background: radial-gradient(circle at 50% 42%, #3a8a4a, #0c2a14 72%); }
 .art-horses .hr-tile { position: relative; z-index: 2; display: grid; gap: 6px; width: 150px; padding: 10px; border-radius: 14px; background: rgba(0, 0, 0, 0.35); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); }
 .art-horses .hr-tile span { display: block; height: 16px; border-radius: 8px; }
+/* Race stage (2026-12-24): a grandstand roof with lit windows along the top padding, a checkered finish post at the right end of every lane, and a gold rosette on the winning lane (js/games/horses.js adds it). Lane sizes and horse offsets are unchanged. */
+.hr-lane::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 8px; z-index: 0; background: repeating-conic-gradient(#fffdf6 0 25%, #1b1230 0 50%) 0 0 / 8px 8px; pointer-events: none; }
+.hr-lane .hr-horse { z-index: 1; }
+.hr-lane .hr-rosette { position: absolute; right: 2px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; z-index: 2; pointer-events: none; background: radial-gradient(circle at 35% 30%, #fff6c2 0, #ffd24a 45%, #b8860b 100%); box-shadow: 0 0 0 2px #7a4a12, 0 2px 4px rgba(0, 0, 0, 0.5); animation: hr-rosette-in 320ms ease-out; }
+.hr-lane .hr-rosette::before, .hr-lane .hr-rosette::after { content: ''; position: absolute; bottom: -6px; width: 6px; height: 8px; background: #d6336c; }
+.hr-lane .hr-rosette::before { left: 3px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+.hr-lane .hr-rosette::after { right: 3px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+@keyframes hr-rosette-in { from { transform: scale(0.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hr-lane .hr-rosette { animation: none; } }
