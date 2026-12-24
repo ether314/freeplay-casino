@@ -26,7 +26,7 @@ Each table cover shows one seeded frame of its game. "Frame-only" means the audi
 | Gluttony | `cover-gluttony.webp` | frame-only (coins mid-spin in a fresh capture; the shipped cover has none) |
 | Lust | `cover-lust.webp` | frame-only |
 
-Walk (`cover-walk.webp`) is not in this table: its cover is a drawn illustration from `tools/assets/card-hands.py`, not a capture of the game, so it has no capture to audit.
+Walk (`cover-walk.webp`) is not in this table: its cover is a Blender render (`tools/assets/flagship-covers.py`), so it has no capture to audit.
 
 Reproducibility log: 2026-12-16, a third capture of Mines (a new browser run, `table-covers.cjs` into an empty directory) is DIFFER to `mines.png` by `cmp`.
 
@@ -38,7 +38,6 @@ Reproducibility log: 2026-12-16, a third capture of Mines (a new browser run, `t
 |---|---|---|---|---|
 | `tools/assets/table-covers.py` | the 13 played-by-hand games (Baccarat, Dragon Tiger, Three Card, Roulette, Bridge Hands, Crash, Pride, Greed, Wrath, Envy, Sloth, Gluttony, Lust) | a capture from `table-covers.cjs` (2x; Mines' 3x capture is 1140 px) | 510 by 312 | yes, from a 3x capture of the game; a new framing, so a resolution step only |
 | `tools/assets/flagship-covers.py` | card-hand games and the classic tables | Blender render | 510 by 312 | render at `--width 1020` or more |
-| `tools/assets/card-hands.py` | Star Pair, Pairing Up, Two Bag, Edge Walk, Walk, Rock Paper Scissors | drawn (no capture) | 510 by 312 | needs its own composition at 1020 |
 | `tools/assets/puzzle-covers.py` | puzzle games (the rest, about 90) | drawn | varies | needs its own composition |
 
 The Blackjack cover is not in this folder: it is `assets/blackjack/cover-blackjack.webp`, from `tools/assets/blackjack-cover.py` and `.cjs` (another generator, 510 px).

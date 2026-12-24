@@ -2,7 +2,8 @@
 #   roulette the game's own wheel (tools/assets/roulette-model.py) on a felt layout with stacked chips (tools/assets/casino-chips.py)
 #   plinko   a peg board with glossy balls falling into its pockets
 #   crash    a rocket climbing its curve through a night sky
-#   baccarat, dragontiger, threecard   the game's own cards (tools/assets/card-faces.cjs) and chips on a felt
+#   baccarat, dragontiger, threecard and CARD_COVERS   the game's own cards (tools/assets/card-faces.cjs) and chips on a felt
+#   PIECE_SCENES   Star Pair, Pairing Up, Two Bag, Edge Walk, Walk and Rock Paper Scissors as solid pieces
 #   gemrush  the brand crown on a hoard of struck gold coins with cut stones, on violet velvet
 #   gem3d    a slot window with three real reel drums carrying the game's own rendered symbols
 #   vault    a steel vault door standing open on stacked bullion
@@ -44,7 +45,8 @@ CARD_COVERS = {
     "samecolor": ("#2a5fb5", "Ah 6h", "", ""), "suithunt": ("#1f8a4d", "Kd", "♠♥♦♣", ""), "letitride": ("#1d7a46", "Ks Jh Jc", "", "ride"),
     "hilo": ("#1c8a6e", "10c 4d", "▲▼", ""), "bridgehands": ("#1e2c66", "Ks Qh Jd 10h 5c", "", "suits"),
 }
-TABLE_SCENES = ("roulette", "plinko", "crash", "baccarat", "dragontiger", "threecard") + tuple(CARD_COVERS)  # one file each, where js/slot-covers.js TABLE_COVERS looks for it
+PIECE_SCENES = ("starpair", "pairingup", "twobag", "edgewalk", "walk", "rps")  # solid pieces on a felt
+TABLE_SCENES = ("roulette", "plinko", "crash", "baccarat", "dragontiger", "threecard") + PIECE_SCENES + tuple(CARD_COVERS)  # one file each, where js/slot-covers.js TABLE_COVERS looks for it
 SIZES = (200, 400, 600)
 ASPECT = 600 / 368
 ORDERS = (("diamond", "ruby", "crown", "seven", "emerald", "star", "amethyst", "bars"),
@@ -120,7 +122,7 @@ if "--finish" in argv:
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Vector, noise
 
 _spec = importlib.util.spec_from_file_location("crown_icon", os.path.join(HERE, "crown-icon.py"))
 crown = importlib.util.module_from_spec(_spec)
@@ -1120,10 +1122,189 @@ def scene_hand(key):
     GLINTS.extend([((-2.95, -0.45, 1.0), 0.012, 180), ((2.95, -0.45, 1.0), 0.012, 180)])
 
 
+def star_piece(loc, major, mat, depth=0.16):
+    pts = [((major if i % 2 == 0 else major * 0.44) * math.sin(i * math.pi / 5), (major if i % 2 == 0 else major * 0.44) * math.cos(i * math.pi / 5)) for i in range(10)]
+    verts = [(x, y, depth) for x, y in pts] + [(x, y, 0.0) for x, y in pts]
+    faces = [tuple(range(9, -1, -1)), tuple(range(10, 20))] + [(i, (i + 1) % 10, (i + 1) % 10 + 10, i + 10) for i in range(10)]
+    me = bpy.data.meshes.new("star")
+    me.from_pydata(verts, [], faces)
+    me.materials.append(mat)
+    ob = bpy.data.objects.new("star", me)
+    bpy.context.collection.objects.link(ob)
+    bev = ob.modifiers.new("b", "BEVEL")
+    bev.width = 0.035
+    ob.location = loc
+    return ob
+
+
+def rod(a, b, radius, mat):
+    a, b = Vector(a), Vector(b)
+    ob = cylinder((a + b) / 2, radius, (b - a).length, mat, bevel=0.0, verts=24)
+    ob.rotation_euler = (b - a).to_track_quat("Z", "Y").to_euler()
+    return ob
+
+
+def matt(name, colour, rough=0.8):
+    m = material(name, colour, rough)
+    m.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.05
+    return m
+
+
+def pieces(felt, frame_w, target=(0, 0, 0.3), pitch=50):
+    felt_table(felt)
+    table_light()
+    camera(target, frame_w, 70, pitch, dof=target, fstop=0.45)
+
+
+def scene_starpair():
+    violet = material("violet", (0.11, 0.035, 0.42), 0.5, coat=0.12)
+    ivory = material("ivory", (0.78, 0.7, 0.5), 0.4)
+    gold = material("gold", (1.0, 0.66, 0.16), 0.24, metal=1.0)
+    mark = matt("mark", (0.85, 0.78, 0.55))
+    turned = {(0, 1), (1, 3)}
+    for row in range(2):
+        for col in range(5):
+            x, y = (col - 2) * 1.2, 0.68 - row * 1.36
+            if (row, col) in turned:
+                box((x, y, 0.3), (1.04, 1.16, 0.24), ivory, bevel=0.1)
+                star_piece((x, y, 0.42), 0.43, gold)
+            else:
+                box((x, y, 0.13), (1.04, 1.16, 0.24), violet, bevel=0.1)
+                lettering("?", (x, y, 0.262), 0.72, mark)
+    pieces("#8a6212", 6.5, (0, 0, 0.2), 50)
+    GLINTS.extend([((-1.2, 0.85, 0.62), 0.022, 230), ((1.2, -0.5, 0.62), 0.018, 210)])
+
+
+def scene_pairingup():
+    gold = material("gold", (1.0, 0.66, 0.16), 0.22, metal=1.0)
+    silver = material("silver", (0.82, 0.84, 0.9), 0.22, metal=1.0)
+    cord = material("cord", (1.0, 0.72, 0.25), 0.3, metal=1.0, emit=0.15)
+    ink = matt("ink", (0.04, 0.018, 0.002))
+    navy = matt("navy", (0.008, 0.012, 0.05))
+    ys = (1.38, 0.46, -0.46, -1.38)
+    for i, (glyph, metal) in enumerate(list(zip("ABCD", [gold] * 4)) + list(zip("1234", [silver] * 4))):
+        x, y = (-2.3 if i < 4 else 2.3), ys[i % 4]
+        cylinder((x, y, 0.14), 0.42, 0.28, metal, bevel=0.06)
+        ring((x, y, 0.282), 0.33, 0.028, metal)
+        lettering(glyph, (x, y, 0.29), 0.46, ink if metal is gold else navy)
+    for a, b, z in ((0, 1, 0.1), (1, 0, 0.19), (2, 3, 0.1), (3, 2, 0.19)):
+        rod((-2.0, ys[a], z), (2.0, ys[b], z), 0.05, cord)
+    pieces("#12508f", 6.6, (0, -0.02, 0.2), 54)
+    GLINTS.extend([((-2.45, 1.55, 0.35), 0.018, 220), ((2.45, -0.3, 0.35), 0.012, 190)])
+
+
+def scene_twobag():
+    velvet = matt("velvet", (0.055, 0.008, 0.13), 0.95)
+    velvet.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.6
+    velvet.node_tree.nodes["Principled BSDF"].inputs["Sheen Tint"].default_value = (0.5, 0.25, 0.9, 1)
+    gold = material("gold", (1.0, 0.66, 0.16), 0.25, metal=1.0)
+    red = material("red", (0.6, 0.008, 0.028), 0.08, coat=1.0)
+    white = material("white", (0.8, 0.78, 0.7), 0.1, coat=1.0)
+    bag = lathe("bag", [(0.0, 0.0), (0.95, 0.02), (1.3, 0.3), (1.34, 0.72), (1.1, 1.22), (0.66, 1.55), (0.42, 1.72), (0.5, 1.9), (0.74, 2.18), (0.66, 2.22), (0.36, 1.92), (0.0, 1.82)], velvet, seg=144)
+    for v in bag.data.vertices:  # folds gathered at the neck
+        a = math.atan2(v.co.y, v.co.x)
+        gather = math.exp(-((v.co.z - 1.75) / 0.55) ** 2)
+        k = 1 + 0.13 * gather * math.sin(11 * a) + 0.025 * math.sin(5 * a + v.co.z * 4)
+        v.co.x, v.co.y = v.co.x * k, v.co.y * k
+    bag.location = (0, 0.75, 0)
+    ring((0, 0.75, 1.72), 0.45, 0.05, gold)
+    for side in (-1, 1):
+        rod((side * 0.1, 0.3, 1.72), (side * 0.55, -0.35, 1.05), 0.032, gold)
+        sphere((side * 0.55, -0.36, 1.02), 0.09, gold)
+    for x, y, mat in ((-2.55, -0.1, red), (-1.55, -0.85, white), (-0.48, -1.15, white), (0.62, -1.12, red), (1.68, -0.8, white), (2.62, 0.0, white)):
+        sphere((x, y, 0.46), 0.46, mat)
+    pieces("#8a1f34", 7.0, (0, -0.02, 0.8), 34)
+    GLINTS.extend([((-2.7, -0.4, 0.8), 0.018, 230), ((0.5, -1.45, 0.8), 0.016, 220), ((1.55, -1.1, 0.8), 0.010, 190)])
+
+
+def scene_edgewalk():
+    gold = material("gold", (1.0, 0.66, 0.16), 0.2, metal=1.0)
+    blue = material("blue", (0.015, 0.035, 0.2), 0.5, coat=0.1)
+    red = material("red", (0.55, 0.008, 0.025), 0.45, coat=0.1)
+    goal = material("goal", (0.9, 0.55, 0.05), 0.45, coat=0.1)
+    cream = matt("cream", (0.85, 0.8, 0.62))
+    ink = matt("ink", (0.04, 0.018, 0.002))
+    for i, label in enumerate(("-4", "-3", "-2", "-1", "0", "+1", "+2")):
+        x = (i - 3) * 1.0
+        box((x, 0, 0.17), (0.92, 1.8, 0.34), red if i == 0 else goal if i == 6 else blue, bevel=0.09)
+        lettering(label, (x, -0.38, 0.343), 0.5, ink if i == 6 else cream)
+    sphere((1.0, 0.36, 0.82), 0.48, gold)
+    pieces("#154a8c", 7.6, (0, 0, 0.35), 44)
+    GLINTS.extend([((0.82, 0.05, 1.15), 0.024, 235), ((3.0, -0.8, 0.4), 0.012, 190)])
+
+
+def scene_walk():
+    gold = material("gold", (1.0, 0.66, 0.16), 0.18, metal=1.0)
+    silver = material("silver", (0.85, 0.87, 0.92), 0.16, metal=1.0)
+    line = matt("line", (0.16, 0.36, 0.09))
+    for y in (-1.2, 0.0, 1.2):
+        box((0, y, 0.003), (7.4, 0.03, 0.004), line, bevel=0)
+    for x in (-2.55, -0.85, 0.85, 2.55):
+        box((x, 0, 0.003), (0.03, 2.9, 0.004), line, bevel=0)
+    spots = [(-2.55, -0.62, 0.45), (-0.85, 0.58, 0.34), (0.85, -0.62, 0.34), (2.55, 0.58, 0.45)]
+    for a, b in zip(spots, spots[1:]):
+        rod(a, b, 0.09, gold)
+    for i, v in enumerate(spots):
+        end = i in (0, 3)
+        sphere(v, 0.45 if end else 0.34, gold if end else silver)
+    pieces("#2d6b22", 7.0, (0, -0.02, 0.3), 52)
+    GLINTS.extend([((2.4, 0.3, 0.85), 0.024, 235), ((-2.7, -0.9, 0.8), 0.016, 210), ((-0.95, 0.4, 0.65), 0.010, 180)])
+
+
+def scene_rps():
+    stone = matt("stone", (0.17, 0.165, 0.17), 0.85)
+    nt = stone.node_tree
+    grain, bump = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeBump")
+    grain.inputs["Scale"].default_value = 7.0
+    grain.inputs["Detail"].default_value = 8.0
+    coords = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(coords.outputs["Object"], grain.inputs["Vector"])
+    bump.inputs["Strength"].default_value = 0.8
+    bump.inputs["Distance"].default_value = 0.12
+    nt.links.new(grain.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=1.0, location=(-2.3, 0, 0.62))
+    rock = bpy.context.object
+    for v in rock.data.vertices:  # broad lumps, then a few flatter faces as a broken stone has
+        p = v.co.copy()
+        v.co *= 1 + 0.3 * noise.noise(p * 1.4) + 0.1 * noise.noise(p * 3.6) + 0.025 * noise.noise(p * 11)
+        for n, depth in ((Vector((0.5, -0.6, 0.62)), 0.82), (Vector((-0.7, -0.35, 0.6)), 0.86), (Vector((0.1, 0.55, 0.83)), 0.8)):
+            over = v.co.dot(n.normalized()) - depth
+            if over > 0:
+                v.co -= n.normalized() * over * 0.85
+    rock.scale = (1.02, 0.9, 0.74)
+    link(rock, stone, smooth=True, angle=32)
+    paper = matt("paper", (0.82, 0.81, 0.76), 0.7)
+    blue = matt("rule", (0.1, 0.24, 0.6))
+    sheet = box((0, 0, 0.04), (1.6, 2.1, 0.04), paper, bevel=0.012, rot=(0, 0, 0.07))
+    for k in range(7):
+        y = 0.62 - k * 0.24
+        box((-y * 0.07, y, 0.063), (1.25, 0.035, 0.002), blue, bevel=0, rot=(0, 0, 0.07))
+    chrome = material("chrome", (0.86, 0.88, 0.94), 0.14, metal=1.0)
+    red = material("handle", (0.6, 0.008, 0.025), 0.2, coat=1.0)
+    cx = 2.3
+    for side in (-1, 1):
+        lean = side * math.radians(19)
+        c, sn = math.cos(lean), math.sin(lean)
+        turn = lambda x, y: (cx + x * c - y * sn, x * sn + y * c, 0.0)
+        outline = [(-0.13, -0.15), (0.13, -0.15), (0.11, 0.85), (0.02 * -side, 1.3), (-0.11, 0.85)]
+        n = len(outline)
+        z = 0.14 + 0.05 * side
+        verts = [Vector(turn(x, y)) + Vector((0, 0, z + 0.05)) for x, y in outline] + [Vector(turn(x, y)) + Vector((0, 0, z)) for x, y in outline]
+        faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]
+        mesh("blade", verts, faces, chrome, smooth=False)
+        rod(Vector(turn(0, -0.1)) + Vector((0, 0, z)), Vector(turn(0, -0.62)) + Vector((0, 0, z)), 0.085, red)
+        ring(Vector(turn(0, -0.98)) + Vector((0, 0, z)), 0.32, 0.1, red)
+    cylinder((cx, 0, 0.26), 0.09, 0.08, chrome, bevel=0.02)
+    pieces("#8f3f12", 7.0, (0, -0.03, 0.3), 56)
+    GLINTS.extend([((2.3, 0.0, 0.32), 0.022, 230), ((2.0, 1.1, 0.25), 0.014, 200)])
+
+
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 {"gemrush": scene_gemrush, "gem3d": scene_gem3d, "vault": scene_vault, "roulette": scene_roulette, "plinko": scene_plinko, "crash": scene_crash,
  "baccarat": scene_baccarat, "dragontiger": scene_dragontiger, "threecard": scene_threecard,
+ "starpair": scene_starpair, "pairingup": scene_pairingup, "twobag": scene_twobag, "edgewalk": scene_edgewalk, "walk": scene_walk, "rps": scene_rps,
  **{k: (lambda key=k: scene_hand(key)) for k in CARD_COVERS}}[SCENE]()
 bpy.context.view_layer.update()
 glints = []
