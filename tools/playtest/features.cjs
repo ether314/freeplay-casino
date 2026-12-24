@@ -180,6 +180,11 @@ async function cardsAt(t, size) {
     await page.mouse.move(0, 0);
     // what the round asks the network for: a dropped connection mid-round would lose it
     await page.waitForLoadState('networkidle').catch(() => {});
+    if (ht > w) {
+      // only a perfect round or a new star throws the coins, so look for them rather than wait for such a round
+      const have = await page.evaluate(() => ['coin-silver', 'bar', 'hoard'].filter((n) => performance.getEntriesByType('resource').some((e) => e.name.endsWith(`/bullion/${n}.webp`))));
+      t.check(`${id}: the coins a great round throws are there before it starts`, have.length === 3, have.join(', '));
+    }
     const asked = [];
     page.on('request', (r) => asked.push(new URL(r.url()).pathname));
     await start(page);

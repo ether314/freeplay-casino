@@ -273,6 +273,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
   and `app.css`). Weekly claim buttons are named after their challenge. Checks: `lightdialogs`, `buttonnames`.
   A break closes the mini-games too, by the design rule below (`breakarcade`); a reality check mid-round holds it
   (`realityround`); a reset in another tab does not come back (`resetround`).
+- **Coins are there before a great round (2026-12-24).** A perfect Gem Pairs game, a cracked lock or a third star fetched
+  the silver coin, bar and hoard pictures at the moment of the burst. Every mini-game asks for them as it opens now
+  (`cardsfit` looks for them; it caught this once, on a lucky perfect game).
 - **More probes, nothing to fix (2026-12-24).** German, Arabic, Japanese and Finnish dates at 320, a filter redraw with a
   full save (47 to 96 ms at a quarter speed), and a round with storage full. Checks: `locales`, `redraw`, `fullstore`.
   Whole-lobby smoke 2026-12-24 03:42 UTC on `57070b27f`: 500 routes, no errors.
