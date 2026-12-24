@@ -1423,6 +1423,7 @@ Format: `date | lane | files | item unblocked | commit`
 
 
 - 2026-12-24, art lane (galileo): `css/gumdropfalls.css` (splash picture) and `css/scratch.css` (Pick a Box fallback picture) point at rendered files; one url each.
+- 2026-12-24, art: seen while skinning the toggles, for the ui or games lane: at 390x844 Mines' mine-count row is half under the sticky bet bar at first load, and mines.js marks the starting count with aria-pressed only (no .on).
 - 2026-12-24, art lane (galileo) in `js/lobby.js` and `css/app.css` (ui lane): removed the never-drawn `.mini-wheel` element and its rules; the roulette tile is the rendered cover.
 - 2026-12-24, art lane (galileo) in `js/games/girls.js` (games lane), `js/lobby.js` (ui lane) and `css/girls.css`: the machine and its tile draw the rendered busts.
 - 2026-12-24, note for the games lane from the art lane: on the girls and sin machines three of the two lowest symbols pay 0 (`PAYTABLE`, the Paytable shows "×0"), while the tagline says "Match 3 or more".

@@ -1926,7 +1926,7 @@ body .view .pg-page .btn.btn-danger:hover {
   }
   .view .pg-arcade tbody tr {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(max(5em, (100% - 17px) / 3), 100%), 1fr)); /* three, and fewer at large text */
     gap: 2px 8px;
     padding: 8px 10px;
     border-top: 1px solid var(--card-line, rgba(90, 60, 170, 0.16));
@@ -1945,6 +1945,9 @@ body .view .pg-page .btn.btn-danger:hover {
   }
   body .view .pg-arcade tbody tr td:is(:first-child, .pg-recent) {
     grid-column: 1 / -1;
+  }
+  body .view .pg-arcade tbody tr td.num {
+    white-space: normal; /* over `.pg-page .pg-table td.num`, which keeps the wide table's figures on one line */
   }
   .view .pg-arcade tbody td[data-label]::before {
     content: attr(data-label);
@@ -2129,7 +2132,7 @@ body .pg-page .arcade-stats { gap: 8px; align-items: stretch; }
 body .pg-page .arcade-stats p { margin: 0; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--card-line, rgba(90, 60, 170, 0.16)); box-shadow: var(--card-shadow, 0 2px 0 rgba(90, 60, 170, 0.08)); display: flex; align-items: center; color: var(--ink, #2a1656); }
 body .pg-page .arcade-stats p:empty { display: none; }
 @media (max-width: 699px) {
-  body .pg-page .arcade-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body .pg-page .arcade-stats { grid-template-columns: repeat(auto-fit, minmax(min(max(8em, (100% - 9px) / 2), 100%), 1fr)); } /* two on a phone, one at large text */
   body .pg-page .arcade-stats p { padding: 8px 9px; }
 }
 /* High-contrast (forced colors) mode drops our colors: stars then differ by shape, and bars keep a visible fill. */

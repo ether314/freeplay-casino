@@ -18029,4 +18029,12 @@ TAKEN galileo (2026-12-24): the Pretty Girls reel symbols as rendered 3D busts (
   Crash's rocket, the race runners, the horses. Coin Pusher's empty shelf and the painted skies behind Gem Stack and Gem Breaker are weaker than the rest.
 - OPEN (art): Gem Stack and Gem Breaker skies are flat paintings; render them. Check: stage captures at 390 px, backdrop-ladders, contrast.
 - OPEN (art): Coin Pusher's shelf reads as an empty dark box before coins drop; a rendered tray and walls. Check: captures, its playtest.
+
+DONE session 1: the mode toggles (css/pickplaqueskin.css).
+
+TAKEN session 1 (2026-12-24): Horse Race's pick buttons as enamel discs in brass bezels.
+DONE session 1: the horse picks (tools/assets/horse-picks.py, css/horsepickskin.css).
+
+TAKEN session 1 (2026-12-24): Combo Lock's dial up and down buttons as brass keys.
+
 - RESULT galileo (2026-12-24): the Pretty Girls symbols are rendered busts (`tools/assets/girls-symbols.py`, `assets/girls/3d`, about 108 KB on a phone). Reel check 30/30 cells, sprite ratio in band (new `girls` route), art gate passes.

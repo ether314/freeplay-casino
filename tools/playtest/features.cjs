@@ -191,10 +191,15 @@ async function cardsAt(t, size) {
     await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled; }, null, { timeout: 15000 });
     const asked = [];
     page.on('request', (r) => asked.push(new URL(r.url()).pathname));
+    const began = await page.evaluate(() => Math.round(performance.now()));
     await start(page);
     await go(page);
     await finished(page, 45000);
-    if (ht > w) t.check(`${id}: the round asks the network for nothing`, asked.length === 0, [...new Set(asked)].slice(0, 6).join(', '));
+    if (ht > w) {
+      // on a failure: who asked for it and when, against the press of Start
+      const why = asked.length ? await page.evaluate((paths) => JSON.stringify(performance.getEntriesByType('resource').filter((e) => paths.includes(new URL(e.name).pathname)).map((e) => [e.initiatorType, Math.round(e.startTime), Math.round(e.responseEnd), e.transferSize])), asked) : '';
+      t.check(`${id}: the round asks the network for nothing`, asked.length === 0, `${[...new Set(asked)].slice(0, 6).join(', ')} started ${began} ${why}`);
+    }
     const fit = await page.locator('.mg-overlay').evaluate((o) => {
       const shown = [...o.children].filter((c) => c.getClientRects().length);
       const used = shown.at(-1).getBoundingClientRect().bottom - shown[0].getBoundingClientRect().top;
@@ -2557,6 +2562,11 @@ const scenarios = {
     await page.keyboard.up('ArrowLeft');
     const said = await voice();
     t.check('the result is said: the heading and the words', /^(First score|Out of lives|New best, \+\d+)\. You caught \d+ points and earned \d+ XP\./.test(said), said);
+    const card = await page.locator('.mg-overlay').getAttribute('aria-label');
+    t.check('and the card, which takes the focus, does not say the heading again', card === 'Round result' && !said.includes(card), card);
+    // one announcement, from one place: no other live region on the page holds the same sentence
+    const others = await page.evaluate((x) => [...document.querySelectorAll('[aria-live], [role="status"], [role="alert"]')].filter((e) => !e.classList.contains('mg-voice') && e.textContent.trim() && x.includes(e.textContent.trim())).map((e) => e.className + ': ' + e.textContent), said);
+    t.check('and no other live region repeats it', others.length === 0, JSON.stringify(others));
     await page.locator('.mg-overlay button', { hasText: 'Play again' }).click();
     t.check('a new round starts with silence', (await voice()) === '');
   },
@@ -4586,6 +4596,185 @@ const scenarios = {
       }
       t.check(`${game}: Start waits for every skin it loads`, added.length >= 1 && loose.length === 0, JSON.stringify({ added, loose }));
     }
+  },
+
+  async breakends(t) {
+    // A break that runs out while the page is open lets the mini-games start again, with no reload.
+    const now = new Date('2026-03-04T12:00:00');
+    const page = await t.page({ seed: { day: '2026-03-04', claimedDay: '2026-03-04', breakUntil: now.getTime() + 60000 } });
+    await page.clock.install({ time: now });
+    await page.goto(t.base.replace(/\/$/, '') + '/#/whack', { waitUntil: 'load' });
+    await page.clock.runFor(1000);
+    const shut = page.locator('.modal.lock');
+    if (!(await shut.count())) await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    t.check('closed while the break runs', /on a break/.test(await shut.textContent()) && /Back in/.test(await shut.textContent()), await shut.textContent());
+    await page.clock.runFor(70000);
+    t.check('the dialog says when it is over', /You can play again now/.test(await shut.textContent()), await shut.textContent());
+    await page.locator('.modal button', { hasText: 'Back to lobby' }).click();
+    await page.clock.runFor(1000);
+    await page.evaluate(() => { location.hash = '#/whack'; });
+    await page.clock.runFor(1500);
+    await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+    await page.clock.runFor(1500);
+    t.check('and the game starts', (await page.locator('.modal').count()) === 0 && (await page.locator('.mg-overlay').isHidden()) && parseFloat(await page.locator('.mg-time').textContent()) > 0, await page.locator('.mg-time').textContent());
+  },
+
+  async quietrecent(t) {
+    // With pop-ups quiet, a table round's unlock is still findable: Your numbers lists it under Recent.
+    const page = await t.page({ seed: { balance: 5000, settings: { quietToasts: true } } });
+    await rollDice(page, t.base);
+    await page.waitForTimeout(1500);
+    t.check('no pop-up names it', (await page.locator('.toast', { hasText: 'Achievement unlocked' }).count()) === 0);
+    await open(page, t.base, '#/progress');
+    const recent = await page.locator('.pg-recent-list li strong').allTextContents();
+    t.check('Recent lists what the round unlocked', recent.length >= 1 && recent.some((x) => /First/i.test(x)), JSON.stringify(recent));
+  },
+
+  async bigfile(t) {
+    // The fullest file there could be, numbers at their largest, loads on a small phone and nothing runs off the screen.
+    const huge = 9e15;
+    const ids = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const each = (v) => Object.fromEntries(ids.map((id) => [id, v]));
+    const now = Date.now();
+    const file = {
+      format: 'freeplay-progress', version: 1, xp: huge,
+      arcade: { best: each(huge), plays: huge, counts: each(huge), recent: each([huge, huge, huge, huge, huge]), xp: huge },
+      games: Object.fromEntries(['dice', 'slots', 'blackjack', 'roulette', 'crash', 'hilo'].map((g) => [g, { rounds: huge, wagered: huge, won: 0, biggest: huge }])),
+      history: Array.from({ length: 200 }, (_, i) => ({ t: now - (200 - i) * 3600000, k: i % 3 ? 'bet' : 'win', g: 'blackjack', a: huge, b: huge })),
+      stats: Object.fromEntries(['rounds', 'wagered', 'won', 'wins', 'days', 'seconds', 'biggestWin', 'chests', 'chestXp', 'picks', 'dailyClaims', 'slabs', 'memoryGames', 'pairs', 'reactionGames', 'taps', 'catchGames', 'crowns', 'echoRounds', 'lockpickGames', 'guesses', 'cracks', 'gems', 'perfects'].map((k) => [k, huge])),
+    };
+    const page = await t.page({ seed: {}, width: 320 });
+    await open(page, t.base, '#/progress');
+    const marker = await page.evaluate(async () => (await import('/js/store.js')).exportProgress().format);
+    file.format = marker;
+    await page.locator('input[type=file]').setInputFiles({ name: 'big.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
+    await page.waitForTimeout(1200);
+    for (const route of ['progress', 'arcade']) {
+      await open(page, t.base, '#/' + route);
+      for (const key of ['all-achievements', 'all-history', 'all-days']) {
+        const b = page.locator(`[data-k="${key}"]`);
+        if (await b.count()) await b.click();
+      }
+      if (route === 'arcade') await page.locator('.arcade-fold').click();
+      await page.waitForTimeout(500);
+      const got = await page.evaluate(() => ({
+        loaded: JSON.parse(localStorage.getItem('freeplay.v1')).history.length,
+        over: document.documentElement.scrollWidth - innerWidth,
+        odd: (document.querySelector('.view').innerText.match(/NaN|undefined|Infinity|\d+e\+\d+/g) || []).slice(0, 5),
+      }));
+      t.check(`${route}: loaded, no sideways scroll, no NaN or exponent on screen`, got.loaded === 200 && got.over <= 0 && got.odd.length === 0, JSON.stringify(got));
+    }
+  },
+
+  async twotabweekly(t) {
+    // The same for the weekly claims: claimed in one tab, an already open second tab cannot take them again.
+    const W = await weekly();
+    const huge = { start: W.weekStart(), rounds: 1000, payouts: 1000, wagered: 10000000, games: ['whack', 'stack', 'memory', 'reaction', 'catch'], claimed: [] };
+    const page = await t.page({ seed: { week: huge } });
+    await open(page, t.base, '#/progress');
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/progress');
+    const keys = await page.locator('.pg-weekly-claim:enabled').evaluateAll((els) => els.map((e) => e.dataset.k));
+    for (const k of keys) await page.locator(`[data-k="${k}"]`).click();
+    const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')));
+    const xp = (await read()).xp;
+    await other.bringToFront();
+    await other.waitForTimeout(400);
+    const shown = await other.locator('.pg-weekly-claim').evaluateAll((els) => els.map((e) => ({ off: e.disabled, text: e.textContent })));
+    for (const k of keys) await other.locator(`[data-k="${k}"]`).click({ force: true, timeout: 2000 }).catch(() => {});
+    await other.waitForTimeout(300);
+    const after = await read();
+    t.check('all three were claimed once', keys.length === 3 && after.week.claimed.length === 3 && after.xp === xp, JSON.stringify({ keys, claimed: after.week.claimed, xp: after.xp, want: xp }));
+    t.check('and the second tab shows them as claimed', shown.length === 3 && shown.every((b) => b.off && b.text === 'Claimed'), JSON.stringify(shown));
+  },
+
+  async showfocus(t) {
+    // "Show all" keeps the keyboard's focus on its button through the redraw, and "Show fewer", which takes the rows out
+    // from above it, leaves the button where the eye is: not far down the page under what moved up.
+    const history = Array.from({ length: 200 }, (_, i) => ({ t: Date.now() - (200 - i) * 86400000 / 12, k: 'bet', g: 'dice', a: 100, b: 9000 + i }));
+    for (const width of [390, 1280]) {
+      const page = await t.page({ seed: { history }, width });
+      await open(page, t.base, '#/progress');
+      const at = () => page.evaluate(() => { const a = document.activeElement; const r = a.getBoundingClientRect(); return { k: a.dataset.k || a.tagName, top: Math.round(r.top), seen: r.bottom > 0 && r.top < innerHeight }; });
+      for (const key of ['all-achievements', 'all-history', 'all-days']) {
+        const b = page.locator(`[data-k="${key}"]`);
+        await b.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(300);
+        const open_ = await at();
+        await b.focus(); // brings it back into view, as tabbing to it would
+        const before = await at();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(300);
+        const shut = await at();
+        t.check(`${width} ${key}: focus stays on it, and "Show fewer" leaves it in view`, open_.k === key && shut.k === key && shut.seen, JSON.stringify({ open_, before, shut }));
+      }
+      await page.context().close();
+    }
+  },
+
+  async stripsaid(t) {
+    // Taken from the lobby by keyboard, the chest and the bonus say what they paid, and the focus moves on.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/');
+    for (const [cls, words] of [['pg-strip-chest', /chest held \d+ XP/], ['pg-strip-bonus', /bonus|\+25 XP/i]]) {
+      await page.evaluate(() => document.querySelectorAll('.live-region .toast').forEach((e) => e.remove())); // only this press's words
+      await page.locator(`.${cls}`).focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(500);
+      const got = await page.evaluate(() => ({ said: [...document.querySelectorAll('.live-region .toast')].map((e) => e.textContent).join(' | '), role: document.querySelector('.live-region').getAttribute('role'), focus: document.activeElement === document.body ? 'lost' : document.activeElement.className }));
+      t.check(`${cls}: what it paid is said, and focus stays in the strip`, words.test(got.said) && got.role === 'status' && /pg-(chip|strip)/.test(got.focus), JSON.stringify(got));
+    }
+  },
+
+  async leaveearly(t) {
+    // Left while Start still says "Getting the pictures…", a mini-game opens cleanly next time and nothing fails.
+    const page = await t.page({ seed: {} });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    let release;
+    const gate = new Promise((r) => { release = r; });
+    await page.route((u) => u.pathname.endsWith('/css/gemdigskin.css'), async (to) => { await gate; to.continue().catch(() => {}); });
+    await page.goto(t.base.replace(/\/$/, '') + '/#/dig', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.mg-overlay .btn-primary:disabled');
+    await page.evaluate(() => { location.hash = '#/'; });
+    await page.waitForSelector('a.tile[href="#/dig"]');
+    release();
+    await page.waitForTimeout(800);
+    await page.evaluate(() => { location.hash = '#/dig'; });
+    await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled; }, null, { timeout: 8000 });
+    t.check('it opens with one board and a ready Start', (await page.locator('.mg-overlay').count()) === 1 && (await page.locator('.mg-overlay .btn-primary').textContent()) === 'Start' && errors.length === 0, errors.join(' '));
+    await start(page);
+    t.check('and the round starts', (await page.locator('.mg-overlay').isHidden()) && errors.length === 0, errors.join(' '));
+  },
+
+  async arcadebig(t) {
+    // Arcade with its records unfolded, on the narrowest phone at 200% text: all of it readable, nothing sideways.
+    const ids = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const each = (v) => Object.fromEntries(ids.map((id) => [id, v]));
+    const page = await t.page({ seed: { arcade: { best: each(123456), plays: 9999, counts: each(1111), recent: each([123456, 100000, 99999, 88888, 77777]), bestOn: each('2026-02-20') } }, width: 320 });
+    await open(page, t.base, '#/arcade');
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.locator('.arcade-fold').click();
+    await page.waitForTimeout(600);
+    const got = await clippedWords(page);
+    const rows = await page.locator('tr[data-id]').count();
+    // and nothing runs out of its own box: a value printed over its neighbor, or a word past its card, scrolls no page
+    const spill = await page.evaluate(() => [...document.querySelectorAll('.pg-arcade td, .pg-arcade td a, .arcade-stats p, .arcade-stats p a')].filter((e) => e.getClientRects().length).map((e) => {
+      // the letters themselves: a link's tap padding may reach past its cell
+      const nodes = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      const text = [];
+      for (let n = nodes.nextNode(); n; n = nodes.nextNode()) {
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        text.push(...range.getClientRects());
+      }
+      const box = (e.closest('td, p') || e).getBoundingClientRect();
+      const out = Math.round(Math.max(0, ...text.map((r) => r.right - box.right)));
+      return out > 1 ? `${e.textContent.slice(0, 24)} +${out}` : '';
+    }).filter(Boolean).slice(0, 6));
+    t.check('records at 320 and 200%: nothing cut off, sideways or out of its box', rows >= 9 && got.bad.length === 0 && got.wide <= 0 && spill.length === 0, JSON.stringify({ rows, ...got, spill }));
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/arcadebig.png`, fullPage: true });
   },
 
   async echolead(t) {
