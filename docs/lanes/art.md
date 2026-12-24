@@ -17991,3 +17991,4 @@ TAKEN session 1 (2026-12-24): Dart Aim's board, as a sisal tournament board (dar
 DONE session 1: the sisal dartboard (tools/assets/sisal-board.py; p_dartboard is gone from game-pieces.py).
 
 TAKEN session 1 (2026-12-24): Star Pair's tiles (the jeweled back, and square faces).
+DONE session 1: Star Pair's tiles (flip-faces.webp).

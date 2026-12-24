@@ -500,17 +500,17 @@ server.listen(0, async () => {
   ok('frogpond: the frog and pads');
 
   // The flip games' tiles are renders (css/fliptileskin.css): a jeweled back face down, with the "?" out of sight
-  for (const [route, sel, file] of [['tileflip', '.tf-tile', 'flip-tiles'], ['pairflip', '.pfl-tile', 'flip-back']]) {
+  for (const [route, sel, file] of [['tileflip', '.tf-tile', 'flip-tiles'], ['pairflip', '.pfl-tile', 'flip-back'], ['starpair', 'button.sp-tile', 'flip-back']]) {
     const page = await open(route, 390, 844);
     await page.waitForFunction(() => document.querySelector('link[href="css/fliptileskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/fliptileskin.css did not load`));
-    const got = await page.evaluate(([s, f]) => [...document.querySelectorAll(s)].filter((e) => !getComputedStyle(e).backgroundImage.includes(`pieces/${f}.webp`) || getComputedStyle(e.firstElementChild).fontSize !== '0px').length, [sel, file]);
+    const got = await page.evaluate(([s, f]) => [...document.querySelectorAll(s)].filter((e) => !getComputedStyle(e).backgroundImage.includes(`pieces/${f}.webp`) || getComputedStyle(e.firstElementChild || e).fontSize !== '0px').length, [sel, file]);
     if (got) fail(`${route}: ${got} face-down tiles are not the render`);
     await page.waitForTimeout(300);
     if (page.hits[`/assets/pieces/${file}.webp`] !== 200) fail(`${route}: ${file}.webp came back ${page.hits[`/assets/pieces/${file}.webp`]}`);
     if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
     await page.close();
   }
-  ok('tileflip, pairflip: the tile backs');
+  ok('tileflip, pairflip, starpair: the tile backs');
 
   // The progress page's achievement medals are renders (css/medalskin.css)
   {

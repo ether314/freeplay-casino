@@ -2,7 +2,8 @@
 # lacquer back inlaid with a gold sunburst round a ruby, and Tile Flip's ivory and gilt faces to match. css/fliptileskin.css.
 #
 #   blender -b --python tools/assets/flip-tiles.py -- [--samples 160] [--out assets/pieces]
-# Writes flip-tiles.webp (480 x 200: back, ivory face, gilt face across) and flip-back.webp (160 x 160, the back for square tiles), transparent.
+# Writes flip-tiles.webp (480 x 200: back, ivory face, gilt face across), flip-back.webp (160 x 160, the back for square tiles) and flip-faces.webp
+# (320 x 160: square ivory and gilt), transparent.
 # The tile builder and its light come from suit-tiles.py. Blender 4.0 (apt), Cycles on the CPU; needs python3-pil.
 import importlib.util
 import math
@@ -71,23 +72,29 @@ def main():
     tmp = os.environ.get('TMPDIR', '/tmp')
     pngs = []
     for name, build, res, ortho in (('back', lambda: back(2.16, 2.66), (320, 400), 2.76), ('face', lambda: face(2.16, 2.66, False), (320, 400), 2.76),
-                                    ('gilt', lambda: face(2.16, 2.66, True), (320, 400), 2.76), ('square', lambda: back(2.44, 2.44), (320, 320), 2.53)):
+                                    ('gilt', lambda: face(2.16, 2.66, True), (320, 400), 2.76), ('square', lambda: back(2.44, 2.44), (320, 320), 2.53),
+                                    ('square-face', lambda: face(2.44, 2.44, False), (320, 320), 2.53), ('square-gilt', lambda: face(2.44, 2.44, True), (320, 320), 2.53)):
         sc = st.stage(res[0], res[1], ortho)
         build()
         sc.render.filepath = os.path.join(tmp, 'flip-%s.png' % name)
         bpy.ops.render.render(write_still=True)
         pngs.append(sc.render.filepath)
-    tall, square = os.path.join(OUT, 'flip-tiles.webp'), os.path.join(OUT, 'flip-back.webp')
+    tall, square, faces = (os.path.join(OUT, n) for n in ('flip-tiles.webp', 'flip-back.webp', 'flip-faces.webp'))
     finish = ('import sys\nfrom PIL import Image\n'
               'load = lambda p, s: Image.open(p).convert("RGBa").resize(s, Image.LANCZOS).convert("RGBA")\n'
               'W = Image.new("RGBA", (480, 200), (0, 0, 0, 0))\n'
               'for i, p in enumerate(sys.argv[3:6]):\n'
               '    W.alpha_composite(load(p, (160, 200)), (i * 160, 0))\n'
               'W.save(sys.argv[1], "WEBP", quality=90, alpha_quality=95, method=6)\n'
-              'load(sys.argv[6], (160, 160)).save(sys.argv[2], "WEBP", quality=90, alpha_quality=95, method=6)\n')
-    subprocess.check_call(['/usr/bin/python3', '-I', '-c', finish, tall, square] + pngs)
+              'load(sys.argv[6], (160, 160)).save(sys.argv[2], "WEBP", quality=90, alpha_quality=95, method=6)\n'
+              'W = Image.new("RGBA", (320, 160), (0, 0, 0, 0))\n'
+              'for i, p in enumerate(sys.argv[7:9]):\n'
+              '    W.alpha_composite(load(p, (160, 160)), (i * 160, 0))\n'
+              'W.save(sys.argv[9], "WEBP", quality=90, alpha_quality=95, method=6)\n')
+    subprocess.check_call(['/usr/bin/python3', '-I', '-c', finish, tall, square] + pngs + [faces])
     print('WROTE', tall, os.path.getsize(tall))
     print('WROTE', square, os.path.getsize(square))
+    print('WROTE', faces, os.path.getsize(faces))
 
 
 main()

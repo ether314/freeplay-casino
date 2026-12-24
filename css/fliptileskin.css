@@ -8,3 +8,9 @@ html body .game .tf-tile:not(.up) .tf-face { font-size: 0; }
 html body .game .tf-tile::after { content: none; }
 html body .game .pfl-tile:not(.up) { background: url('../assets/pieces/flip-back.webp') center / 100% 100% no-repeat; }
 html body .game .pfl-tile:not(.up) b { font-size: 0; }
+/* Star Pair's tiles wear the same pieces; the game styles them inline, state by state, so these rules need !important. */
+html body .game .sp-tile:not([data-face]) { background: url('../assets/pieces/flip-back.webp') center / 100% 100% no-repeat !important; box-shadow: none !important; font-size: 0 !important; }
+html body .game .sp-tile[data-face='blank'] { background: url('../assets/pieces/flip-faces.webp') 0 0 / 200% 100% no-repeat !important; box-shadow: none !important; }
+html body .game .sp-tile[data-face='star'] { background: url('../assets/pieces/sym-star.webp') center / 72% auto no-repeat, url('../assets/pieces/flip-faces.webp') 100% 0 / 200% 100% no-repeat !important; box-shadow: none !important; }
+html body .game button.sp-tile::after { content: none; }
+html body .game button.sp-tile { opacity: 1 !important; } /* a picked tile is shown by its face, so no tile needs fading */
