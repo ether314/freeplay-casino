@@ -17844,3 +17844,5 @@ FIXED session 1 (2026-12-24): bold-lovelace, the lobby Chest button's picture co
 TAKEN session 1 (2026-12-24): face-on dice for Double Pick's and Triple Pick's face buttons.
 TAKEN session 1 (2026-12-24): face-on dice for Double Pick's and Triple Pick's face buttons.
 DONE session 1: face-on dice (tools/assets/face-dice.py, css/facepickskin.css; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): Ropes and Slides' board squares (inlaid walnut) and a pawn for the current square.
