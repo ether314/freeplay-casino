@@ -17774,3 +17774,6 @@ TAKEN galileo (2026-12-24): the coin mascot Sunny and the header mark (assets/ui
 DONE session 1: bingo cage (tools/assets/bingo-cage.py, css/bingocageskin.css, from 1100 px; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): a brass ball rail under Lucky Numbers' draw (.lt-draw).
+DONE session 1: lottery ball rail (tools/assets/lotto-rail.py, css/lotteryskin.css, from 376 px wide; check: stage-skin --only felt).
+
+TAKEN session 1 (2026-12-24): a rendered ball blower beside the Keno board (wide screens).

@@ -16,6 +16,10 @@
 
 - A mini-game you open from Arcade now takes you back to Arcade, not the lobby.
 
+## Art lane: a brass rail for the drawn balls (2026-12-24)
+
+- Lucky Numbers' drawn balls rest between two polished brass rails.
+
 ## Features lane: a shorter Arcade page on phones (2026-12-24)
 
 - On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
