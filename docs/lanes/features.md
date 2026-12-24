@@ -260,6 +260,7 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Whole-lobby smoke, 2026-12-24 01:18 UTC on 2aba1750f:** 500 entries, no page errors (about 20 minutes: run it in the background).
 - **Idle work (2026-12-24, cross-lane: `js/fx.js`, `js/main.js`).** An idle page spent about 40 ms of every second in the
   main thread: the gold-dust canvas the light theme hides was still painted each frame, and the Sound button's meter ran
   through silence. Now 3 ms. Checks: `idlework`, `tools/playtest/eqbars.cjs`.
