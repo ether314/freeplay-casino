@@ -1,10 +1,11 @@
-// Gem Breaker pauses behind a dialog. The round keeps its ball and its lives while "Your numbers" (or any dialog) is over the page:
-// the ball must not move and no life may be lost behind it. The check launches a round, waits until the ball is in flight, opens
-// "Your numbers", and samples the play area and the lives for 1.5 s. The picture and the lives must stand still. It then closes the
-// dialog and checks the ball moves again.
+// Gem Breaker pauses behind a dialog and behind a hidden tab. The round keeps its ball and its lives while "Your numbers" (or any dialog)
+// is over the page, or while the tab is hidden: the ball must not move and no life may be lost behind it. The check launches a round,
+// waits until the ball is in flight, opens "Your numbers", and samples the play area and the lives. The picture and the lives must stand
+// still. It then closes the dialog and checks the ball waits its short beat (still at about 300 ms) and moves again after it (about 1.3 s).
+// Last, it hides the tab (document.hidden stubbed to true) and checks the round stands still, then that it moves again once the tab shows.
 //
 // Usage: node tools/playtest/gembreaker-pause.cjs     (run from the repo root; needs Playwright with Chromium; about ten seconds)
-//        Exit 0 when the round holds still under the dialog and moves again after it closes. Exit 1 otherwise.
+//        Exit 0 when the round holds still under the dialog and the hidden tab, and waits its beat before it moves again. Exit 1 otherwise.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -55,12 +56,37 @@ server.listen(0, '127.0.0.1', async () => {
     if (underA !== underB) throw new Error('the ball moved while a dialog was over the round');
     if (hudUnderA !== hudUnderB) throw new Error('the score or a life changed while a dialog was over the round');
 
+    // The beat: after the dialog closes the ball waits about 700 ms before it moves. Sample inside the beat, then after it.
     await page.getByRole('button', { name: 'Close', exact: true }).first().click();
     await page.waitForSelector('.modal-backdrop', { state: 'detached' });
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(300);
+    const beatA = await picture();
+    if (beatA !== underB) throw new Error('the ball moved during the beat after the dialog closed');
+    await page.waitForTimeout(1000);
     const afterClose = await picture();
-    console.log(`after the dialog closes: picture ${afterClose !== underB ? 'moves again' : 'STILL'}`);
+    console.log(`after the dialog closes: beat ${beatA === underB ? 'holds' : 'MOVED EARLY'}, picture ${afterClose !== underB ? 'moves again' : 'STILL'}`);
     if (afterClose === underB) throw new Error('the ball did not move again after the dialog closed');
+
+    // The hidden tab: stub document.hidden, the round must stand still, then move again once the tab shows.
+    const hiddenStart = await hud();
+    await page.evaluate(() => Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }));
+    await page.waitForTimeout(300);
+    const hiddenA = await picture();
+    await page.waitForTimeout(1000);
+    const hiddenB = await picture();
+    const hudHidden = await hud();
+    console.log(`hidden tab: picture ${hiddenA === hiddenB ? 'still' : 'MOVED'}, lives and score ${hudHidden === hiddenStart ? 'same' : 'CHANGED'}`);
+    if (hiddenA !== hiddenB) throw new Error('the ball moved while the tab was hidden');
+    if (hudHidden !== hiddenStart) throw new Error('the score or a life changed while the tab was hidden');
+
+    await page.evaluate(() => { delete document.hidden; });
+    await page.waitForTimeout(300);
+    const shownA = await picture();
+    if (shownA !== hiddenB) throw new Error('the ball moved during the beat after the tab showed again');
+    await page.waitForTimeout(1000);
+    const shownB = await picture();
+    console.log(`tab shown again: beat ${shownA === hiddenB ? 'holds' : 'MOVED EARLY'}, picture ${shownB !== hiddenB ? 'moves again' : 'STILL'}`);
+    if (shownB === hiddenB) throw new Error('the ball did not move again after the tab showed');
 
     if (errors.length) throw new Error(`page errors: ${errors.slice(0, 2).join('; ')}`);
     ok = true;
