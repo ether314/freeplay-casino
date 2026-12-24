@@ -15,6 +15,10 @@ After a round started with Enter, focus is back on Deal or Buy card. Before, it 
 
 - With large text on a small phone, Arcade's records and number cards no longer print over each other or get cut off.
 
+## Art lane: enamel discs on Dial Window's sectors (2026-12-24)
+
+- The twelve sectors are rendered enamel discs in brass bezels: violet waiting, gold as the light runs, green or iron at the end.
+
 ## Art lane: brass keys on Combo Lock's dials (2026-12-24)
 
 - The up and down buttons are rendered brass keys with faceted gold arrows.
