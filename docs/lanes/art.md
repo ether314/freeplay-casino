@@ -17904,3 +17904,4 @@ TAKEN session 1 (2026-12-24): the Pick a Rank and Pick a Color buttons (porcelai
 DONE session 1: Pick a Rank's tiles and Pick a Color's plaques (tools/assets/rank-tiles.py, css/ranktileskin.css). suit-tiles.py's stage() and slab() make any further tile or plaque.
 
 TAKEN session 1 (2026-12-24): Bracket's eight seed plaques.
+DONE session 1: Bracket's seed plaques (rank-tiles.py's card shape, css/seedcardskin.css).

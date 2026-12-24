@@ -2,6 +2,10 @@
 
 Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now use American spelling in what you read ("center", "toward", "color").
 
+## Art lane: seed plaques for Bracket (2026-12-24)
+
+- Bracket's drawn seeds are porcelain plaques: gold for the top seed, blue for the second.
+
 ## Features lane: "Next" goals match the game you played (2026-12-24)
 
 - After a mini-game round, the next goal named is one you can earn in that game.
