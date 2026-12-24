@@ -17869,7 +17869,8 @@ TAKEN galileo (2026-12-24): rendered lobby covers for Baccarat, Dragon Tiger and
 RESULT 2026-12-24 (bold-lovelace, round 3): item 2 needed nothing (Double Pick's and Triple Pick's picker dice are already rendered by css/facepickskin.css; the scan caught them before the sheet loaded). Item 3 shipped: tools/assets/node-coins.py, rules in js/gloss-skin.js.
 TAKEN bold-lovelace (2026-12-24): items 4 and 5 (the daily task pictures, Video Poker's paytable).
 - RESULT galileo (2026-12-24): Baccarat, Dragon Tiger and Three Card covers are rendered tables (`flagship-covers.py` `card()`, `chip_stacks()`, `felt_table()`; faces from `card-faces.cjs` into `<out>/faces`). Note: the lobby badge covers the top left of a tile, so put no lettering there.
-- OPEN (art): the other card-table covers are still flat pictures (Bridge Hands a framed screenshot; Hi-Lo, Red Dog, Let It Ride a leather tray from `card-hands.py`). Render them the same way. Check: tiles seen in the lobby, `ref-check.cjs`, `art-checks.sh --quick`, smoke.
 
 TAKEN galileo (2026-12-24): rendered lobby covers for Hi-Lo, Red Dog, Let It Ride and Bridge Hands, with their Boosts (tools/assets/flagship-covers.py).
 TAKEN galileo (2026-12-24): that widens to every card-hand cover drawn by card-covers.py and card-hands.py (not tiles, links, balls, track, walk, rps).
+- RESULT galileo (2026-12-24): all 35 card-hand covers are rendered tables (`flagship-covers.py` `CARD_COVERS`: felt, cards, marks, touch). A new hand is one line there, then `card-faces.cjs <out>/faces`, a blender run per id and `--finish`. `card-covers.cjs` is gone; `card-hands.py` draws only the six non-card pictures. Matt marks: a glossy one under the key light reads washed out on the left.
+

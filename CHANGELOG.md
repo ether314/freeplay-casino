@@ -2,6 +2,10 @@
 
 - Daily totals show the last seven days, with a button for the rest.
 
+## Art lane: every card game's lobby card is a rendered table (2026-12-24)
+
+- The lobby cards of 35 card games (Hi-Lo, Red Dog, Let It Ride, Bridge Hands, Twin, Flush Three and the rest, with their Boosts) were flat drawings or screenshots. Each is now rendered: the game's own cards standing on felt with stacked chips, and its arrows, suit marks or betting circles as solid pieces (`tools/assets/flagship-covers.py`, `CARD_COVERS`; 25 KB at most each).
+
 ## Features lane: a restored export keeps today's progress (2026-12-24)
 
 - A progress file now carries today's table-challenge count and your last mini-game.
