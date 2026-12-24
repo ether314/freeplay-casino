@@ -1,0 +1,8 @@
+/* Frog Pond's frog, lily pads and bank are renders (art lane, 2026-12-24; assets/pieces/frog.webp and lilypads.webp, tools/assets/frog-pond.py): a
+   red-eyed tree frog, veined pads (gilt where it lands, ringed teal where you bet) and a mossy stump. The frog keeps the game's 34 px box, drawn a
+   little larger. Loaded on demand by js/card-skin.js. */
+html body .game .frg-strip .frg-pad { height: 30px; border: 0; border-radius: 0; background: url('../assets/pieces/lilypads.webp') 0 0 / 300% 100% no-repeat; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 3px rgba(0, 0, 0, 0.6); box-shadow: none; }
+html body .game .frg-strip .frg-pad.landed { background-position: 50% 0; color: #2a1800; text-shadow: 0 1px 0 rgba(255, 248, 214, 0.9); }
+html body .game .frg-strip .frg-pad.bank { background-position: 100% 0; color: #2a1800; text-shadow: 0 1px 0 rgba(255, 240, 208, 0.9); }
+html body .game .frg-strip .frg-pad.chosen { box-shadow: none; filter: drop-shadow(0 0 2px #7fd0c4) drop-shadow(0 0 3px #7fd0c4); }
+html body .game .frg-frog { font-size: 0; background: url('../assets/pieces/frog.webp') center / contain no-repeat; scale: 1.25; transform-origin: 50% 100%; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45)); }

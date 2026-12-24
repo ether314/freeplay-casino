@@ -74,6 +74,7 @@ const STAGES = [
   ['.mg, .arcade-stars', 'css/starskin.css'], // the arcade's stars, struck in gold and pewter (css/starskin.css)
   ['.tf-board, .scx-board, .tdg-board, .sp-board, .bf-grid, .lwk-cell', 'css/tileartskin.css'], // rendered pieces on six tile games (css/tileartskin.css)
   ['.cp-board, .pfl-board, .crx-tile, .mr-tile, .dml-end', 'css/shapegemskin.css'], // cut stones for the shape pieces of five tile games (css/shapegemskin.css)
+  ['.dm-row, .md-row', 'css/plaqueskin.css'], // ivory dominoes and casino plaques (css/plaqueskin.css)
   ['.vp-held', 'css/vpheldskin.css'], // Video Poker's HELD nameplate (css/vpheldskin.css)
   ['.hnt-cup', 'css/hintskin.css'], // Hint Shop: a leather dice cup with a gold coin, lifted off the die at the reveal (css/hintskin.css, assets/hintshop/)
   ['.lnt-lamp', 'css/lanternskin.css'], // Lantern Row: rendered paper lanterns, lit and dark (css/lanternskin.css)
@@ -92,6 +93,8 @@ const STAGES = [
   ['.mb-picks', 'css/marbleskin.css'], // Marble Race's glass marbles (css/marbleskin.css)
   ['.game:not(.chuck):not(.chuckboost) .ck-picks > .ck-num', 'css/numbtnskin.css'], // the dice-face and total buttons (css/numbtnskin.css)
   ['.blp-target, .dta-aim, .dwn-width, .frg-bet, .hnt-hint, .nxc-call, .prw-choice, .sbd-bid, .trk-runner, .twn-bet', 'css/choiceskin.css'], // css/choiceskin.css
+  ['.frg-strip', 'css/frogpondskin.css'], // Frog Pond's frog and pads (css/frogpondskin.css)
+  ['.tf-tile, .pfl-tile', 'css/fliptileskin.css'], // Tile Flip's and Pair Flip's tiles (css/fliptileskin.css)
   ['.pkl-street', 'css/lotskin.css'], // Parking Lot: rendered cars from above (css/lotskin.css)
   ['.trp-rope', 'css/ropeskin.css'], // Tightrope: the hemp rope and a gold ball (css/ropeskin.css)
   ['.sch-row', 'css/chairskin.css'], // Seating Chart: rendered velvet chairs (css/chairskin.css)

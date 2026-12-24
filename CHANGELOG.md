@@ -2,9 +2,25 @@
 
 On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their main button partly off the bottom of the screen. All of them now fit.
 
+## Art lane: a real sisal board for Dart Aim (2026-12-24)
+
+- Dart Aim's board is a tournament board of red, green, black and cream bristle with a steel wire spider.
+
+## Art lane: jeweled tile backs for Tile Flip and Pair Flip (2026-12-24)
+
+- The face-down tiles are violet lacquer inlaid with a gold sunburst round a ruby; Tile Flip turns up ivory, and gilt for the tiles that count.
+
 ## Features lane: Your numbers keeps your view (2026-12-24)
 
 - Your filters and sorting on Your numbers are still set when you come back from a game.
+
+## Art lane: ivory dominoes and casino plaques (2026-12-24)
+
+- Domino Chain's tiles are ivory with a brass spinner and drilled pips; Multiplier Duo's cards are enamel plaques with a gold inlay, gold for a win and rose for a big multiplier.
+
+## Art lane: a real frog for Frog Pond (2026-12-24)
+
+- Frog Pond has a red-eyed tree frog, veined lily pads that turn gold where it lands, and a mossy stump for the bank.
 
 ## Games lane: main button stays on a sideways phone (2026-12-24)
 
@@ -18,6 +34,11 @@ Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the 
 
 - Chain React, Mirror Run and Domino Links show each letter over its cut stone.
 - Bit Flip's bits are lamps that light; Lattice Walk's winning stones carry a struck star.
+
+## Art lane: the seven sin machines' reel symbols are 3D (2026-12-24)
+
+- The reels of Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust showed flat drawings. All 21 pictures are now solid pieces rendered in Blender: the mirror, coin bag, flame, eye, snail, apple and rose, each machine's glowing halo (wild) and gold-rimmed seal (scatter), and a win glow for each sin.
+- The Paytable of those machines and of the girls' machine now names their own wild and scatter instead of "Crown" and "Star".
 
 ## Art lane: cut stones on Cluster Pop and Pair Flip (2026-12-24)
 

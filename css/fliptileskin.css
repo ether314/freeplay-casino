@@ -1,0 +1,10 @@
+/* The flip games' tiles are renders (art lane, 2026-12-24; assets/pieces/flip-tiles.webp and flip-back.webp, tools/assets/flip-tiles.py): face down,
+   a violet lacquer back inlaid with a gold sunburst round a ruby (the "?" stays in the page, drawn at size 0; each tile's label says it is face
+   down); Tile Flip turns up ivory, and gilt when it counts. Loaded on demand by js/card-skin.js. */
+html body .game .tf-tile { background: url('../assets/pieces/flip-tiles.webp') 0 0 / 300% 100% no-repeat; box-shadow: none; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.4)); }
+html body .game .tf-tile.up { background-position: 50% 0; }
+html body .game .tf-tile.hit { background-position: 100% 0; filter: drop-shadow(0 0 5px rgba(255, 240, 180, 0.95)) drop-shadow(0 0 9px rgba(255, 210, 100, 0.85)); }
+html body .game .tf-tile:not(.up) .tf-face { font-size: 0; }
+html body .game .tf-tile::after { content: none; }
+html body .game .pfl-tile:not(.up) { background: url('../assets/pieces/flip-back.webp') center / 100% 100% no-repeat; }
+html body .game .pfl-tile:not(.up) b { font-size: 0; }

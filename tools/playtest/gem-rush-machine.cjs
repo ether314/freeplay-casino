@@ -374,7 +374,7 @@ server.listen(0, '127.0.0.1', async () => {
     await page.waitForFunction(() => !document.querySelector('.btn-spin')?.disabled && !/Spinning/.test(document.querySelector('.win-lines')?.textContent || ''), null, { timeout: 30000 });
     const prideWin = await page.$$eval('.strip img.win', (imgs) => imgs.map((i) => ({ anim: getComputedStyle(i).animationName, src: i.getAttribute('src') || '' })));
     check(prideWin.length > 0 && prideWin.every((c) => c.anim.includes('winpop')), `Pride's winning sevens carry the shared win glow (${prideWin.length} cells)`);
-    check(prideWin.length > 0 && prideWin.every((c) => c.src.includes('sins/win/pride-win')), 'Pride\'s winning sevens show the sin\'s own win glow (sins/win/pride-win)');
+    check(prideWin.length > 0 && prideWin.every((c) => c.src.includes('sins/3d/pride-win')), 'Pride\'s winning sevens show the sin\'s own win glow (sins/3d/pride-win)');
 
     // 5. the phone stage: at 390 px the tall crystal backdrop (stage-gem-portrait) replaces the landscape one
     await page.goto(base + '#/slots', { waitUntil: 'load' });

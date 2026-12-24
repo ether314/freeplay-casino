@@ -486,6 +486,32 @@ server.listen(0, async () => {
   }
   ok('balloonpump: the option plaques');
 
+  // Frog Pond's frog, lily pads and bank are renders (css/frogpondskin.css)
+  {
+    const page = await open('frogpond', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/frogpondskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('frogpond: css/frogpondskin.css did not load'));
+    const got = await page.evaluate(() => [getComputedStyle(document.querySelector('.frg-frog')).backgroundImage.includes('pieces/frog.webp'), ...[...document.querySelectorAll('.frg-pad')].map((e) => getComputedStyle(e).backgroundImage.includes('pieces/lilypads.webp'))]);
+    if (got.length !== 10 || got.includes(false)) fail(`frogpond: the frog and pads read ${got}`);
+    await page.waitForTimeout(300);
+    for (const n of ['frog', 'lilypads']) if (page.hits[`/assets/pieces/${n}.webp`] !== 200) fail(`frogpond: ${n}.webp came back ${page.hits[`/assets/pieces/${n}.webp`]}`);
+    if (page.errs.length) fail(`frogpond: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('frogpond: the frog and pads');
+
+  // The flip games' tiles are renders (css/fliptileskin.css): a jeweled back face down, with the "?" out of sight
+  for (const [route, sel, file] of [['tileflip', '.tf-tile', 'flip-tiles'], ['pairflip', '.pfl-tile', 'flip-back']]) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/fliptileskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/fliptileskin.css did not load`));
+    const got = await page.evaluate(([s, f]) => [...document.querySelectorAll(s)].filter((e) => !getComputedStyle(e).backgroundImage.includes(`pieces/${f}.webp`) || getComputedStyle(e.firstElementChild).fontSize !== '0px').length, [sel, file]);
+    if (got) fail(`${route}: ${got} face-down tiles are not the render`);
+    await page.waitForTimeout(300);
+    if (page.hits[`/assets/pieces/${file}.webp`] !== 200) fail(`${route}: ${file}.webp came back ${page.hits[`/assets/pieces/${file}.webp`]}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('tileflip, pairflip: the tile backs');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
