@@ -925,4 +925,5 @@ chatty; 18 free mini-games take no stake.
 in `js/ui.js`. 478 KEPT; roulette needs chips again and packrip waits on its card dialog, so neither is driven this way. Whole-lobby
 smoke and `money-edges` pass.
 (50) DONE: Roulette moves focus to Repeat last after a spin (fine); Pack Rip dropped it after the fifth card, now on Rip another.
-Next: (51) dialogs opened from inside a game (pack card viewer, set picker): does Escape give focus back to what opened them?
+(51) DONE, no fault: Pack Rip's Paytable and card viewer give focus back to their opener on Escape.
+Next: (52) `audit.cjs all` (layout, contrast, keyboard) over every screen (running).
