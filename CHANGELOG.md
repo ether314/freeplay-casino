@@ -1,3 +1,13 @@
+## Features lane: saving before a reset (2026-12-24)
+
+- "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.
+- Importing a file that holds nothing new says so.
+
+## Features lane: a first visit to Arcade and Your numbers (2026-12-24)
+
+- Arcade offers "Clear recent scores" and "Default order" only when there is something to clear or reorder.
+- The list of goals you are nearest to is called "Closest to unlocking", not "Almost there".
+
 ## Features lane: break and reality-check screens (2026-12-24)
 
 - The "on a break", "out of tokens" and reality-check boxes are light like the rest of the site, with no dark patch behind the words.

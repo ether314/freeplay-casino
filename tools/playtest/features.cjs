@@ -3860,6 +3860,134 @@ const scenarios = {
     t.check('each button and link says which one it is', clash.length === 0, JSON.stringify(clash.slice(0, 6)));
   },
 
+  async firstvisit(t) {
+    // A new visitor is offered nothing that does nothing, and is not told a goal is nearly met when it is barely begun.
+    const page = await t.page({ seed: {}, width: 390 });
+    await open(page, t.base, '#/arcade');
+    const shown = (sel) => page.locator(sel).isVisible();
+    t.check('no "Clear recent scores" with no scores, no "Default order" before a sort', !(await shown('.arcade-clear')) && !(await shown('.arcade-default')));
+    await page.locator('.arcade-sort[data-key="best"]').click();
+    t.check('a sort brings "Default order"', await shown('.arcade-default'));
+    await page.locator('.arcade-default').click();
+    t.check('which goes again once used, leaving focus on the first heading', !(await shown('.arcade-default')) && (await page.evaluate(() => document.activeElement?.dataset.key)) === 'name');
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-almost');
+    const text = (await page.locator('.pg-page').textContent()) || '';
+    t.check('the goals list says closest, not almost', /Closest to unlocking/.test(text) && !/Almost there/.test(text));
+  },
+
+  async replayleak(t) {
+    // Forty rounds of "Play again" in one visit: no elements or listeners pile up.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/lockpick');
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Performance.enable');
+    const measure = async () => {
+      await page.waitForTimeout(3200); // pop-ups and coins have gone
+      for (let i = 0; i < 2; i++) { await cdp.send('HeapProfiler.collectGarbage'); await page.waitForTimeout(200); }
+      const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((x) => [x.name, x.value]));
+      return { nodes: m.Nodes, listeners: m.JSEventListeners };
+    };
+    // a round is ten guesses at most, pressed from inside the page so forty of them take seconds
+    const rounds = (n) => page.evaluate(async (n) => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (let r = 0; r < n; r++) {
+        const card = document.querySelector('.mg-overlay');
+        card.querySelector('.btn-primary').click();
+        for (let i = 0; i < 12 && card.hidden; i++) { document.querySelector('.lp-try').click(); await wait(20); }
+        for (let i = 0; i < 100 && card.hidden; i++) await wait(20);
+        await wait(720); // the card takes no press for a moment after a round
+      }
+      return JSON.parse(localStorage.getItem('freeplay.v1')).arcade.counts.lockpick;
+    }, n);
+    await rounds(5);
+    const a = await measure();
+    const played = await rounds(40);
+    const b = await measure();
+    t.check('forty more rounds were played', played === 45, String(played));
+    t.check('and they keep nothing behind', b.nodes - a.nodes < 600 && b.listeners - a.listeners < 10, JSON.stringify({ before: a, after: b }));
+  },
+
+  async twotabclaim(t) {
+    // Today's chest and XP bonus, taken in one tab, cannot be taken again from a second tab that was already open.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/progress');
+    await page.locator('.pg-chest-open').click();
+    await page.locator('button', { hasText: 'Claim 25 XP' }).click();
+    const xp = await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).xp);
+    await other.bringToFront();
+    await other.waitForTimeout(300);
+    for (const b of [other.locator('.pg-chest-open'), other.locator('button', { hasText: /Claim 25 XP|Claimed/ }).first()]) await b.click({ force: true, timeout: 2000 }).catch(() => {});
+    await other.waitForTimeout(400);
+    const after = await other.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')));
+    t.check('the second tab adds nothing', after.xp === xp && after.stats.chests === 1 && after.stats.bonuses === 1, JSON.stringify({ xp: after.xp, want: xp, chests: after.stats.chests, bonuses: after.stats.bonuses }));
+    t.check('and offers neither again', await other.locator('.pg-chest-open').isDisabled());
+  },
+
+  async livefilter(t) {
+    // An achievement unlocked in another tab while "Locked only" is chosen leaves that list at once.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    await page.getByLabel('Locked only', { exact: true }).check();
+    const listed = () => page.locator('.pg-achs .pg-ach', { has: page.locator('strong', { hasText: /^First round$/ }) }).isVisible();
+    const before = await listed();
+    const other = await page.context().newPage();
+    await open(other, t.base, '#/dice');
+    await other.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click();
+    await other.waitForFunction(() => JSON.parse(localStorage.getItem('freeplay.v1') || '{}').achievements?.['first-round'], null, { timeout: 8000 });
+    await page.bringToFront();
+    await page.waitForTimeout(600);
+    t.check('it leaves the locked list without a reload, and the filter stays chosen', before && !(await listed()) && (await page.getByLabel('Locked only', { exact: true }).isChecked()), JSON.stringify({ before, after: await listed() }));
+  },
+
+  async staleimport(t) {
+    // A file saved yesterday does not use up today's claims; one saved after today's claims keeps them used.
+    const stamp = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const today = stamp(new Date());
+    const yesterday = stamp(new Date(Date.now() - 864e5));
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/progress');
+    const got = await page.evaluate(async ([today, yesterday]) => {
+      const s = await import('/js/store.js');
+      const file = (day) => ({ ...s.exportProgress(), chestDay: day, dailyBonusDay: day, challengeDay: day, pickDay: day });
+      const read = () => [s.canOpenChest(), s.canClaimDailyBonus()];
+      s.importProgress(file(yesterday));
+      const old = read();
+      s.importProgress(file(today));
+      return { old, fresh: read() };
+    }, [today, yesterday]);
+    t.check('yesterday’s file leaves today’s claims open', got.old[0] && got.old[1], JSON.stringify(got));
+    t.check('today’s file, taken after claiming elsewhere, leaves them used', !got.fresh[0] && !got.fresh[1], JSON.stringify(got));
+  },
+
+  async resetexport(t) {
+    // The Reset dialog can save a file first and asks again; that file brings the progress back after a reset, and a file
+    // with nothing new says so.
+    const page = await t.page({ seed: { xp: 700, arcade: { best: { strike: 140 }, plays: 3, counts: { strike: 3 } }, achievements: { 'first-round': 1000 } } });
+    await open(page, t.base, '#/progress');
+    const xp = () => page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).xp);
+    const had = await xp(); // the seeded XP and what its own achievements add as the page opens
+    await page.locator('button', { hasText: 'Reset progress' }).first().click();
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.modal button', { hasText: 'Export first' }).click()]);
+    const file = await download.path();
+    await page.waitForSelector('.modal');
+    t.check('the dialog asks again after the file is saved, and nothing is reset yet', (await page.locator('.modal').count()) === 1 && had >= 700 && (await xp()) === had);
+    await page.locator('.modal button', { hasText: 'Reset progress' }).click();
+    t.check('then Reset resets', (await xp()) === 0, String(await xp()));
+    const bring = async () => {
+      const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.locator('button', { hasText: 'Import progress' }).click()]);
+      await chooser.setFiles(file);
+      await page.waitForTimeout(500);
+      return (await page.locator('.toast').last().textContent().catch(() => '')) || '';
+    };
+    const first = await bring();
+    t.check('the file brings the XP and best back', (await xp()) === had && /Progress restored/.test(first) && (await page.evaluate(() => JSON.parse(localStorage.getItem('freeplay.v1')).arcade.best.strike)) === 140, first);
+    const again = await bring();
+    t.check('the same file again says there was nothing new', /Nothing new in that file/.test(again), again);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
