@@ -3,7 +3,7 @@
 
 Usage: python3 tools/playtest/win-psnr.py <device_px> <file> [<file> ...]
   <file> is a copy's file name as the browser drew it, e.g. star-burst-288.webp, crown-halo-192.webp,
-  or a sin's win copy, e.g. envy-win-256.webp (its master is assets/sins/3d/envy-win-384.webp).
+  or a sin's or a Pretty Girl's win copy, e.g. envy-win-256.webp (its master is assets/sins/3d/envy-win-384.webp).
 The method is the one the art lane uses (docs/lanes/art.md): copy and master, both premultiplied (RGBa),
 Lanczos-resized to the drawn device size, composited over (30, 20, 40), compared as RGB.
 Prints one line per file. Exits 1 if any copy is under 39 dB (the bar); a master against itself is 99 dB.
@@ -19,6 +19,12 @@ from PIL import Image
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 SYMBOLS = os.path.join(ROOT, 'assets', 'symbols-3d', 'webp')
 SINS = os.path.join(ROOT, 'assets', 'sins', '3d')
+GIRLS = os.path.join(ROOT, 'assets', 'girls', '3d')
+
+
+def win_dir(stem):
+    # a sin's or a Pretty Girl's win copy: whichever folder holds its 384 master
+    return next((d for d in (SINS, GIRLS) if os.path.exists(os.path.join(d, stem + '-384.webp'))), None)
 BG = (30, 20, 40, 255)
 BAR = 39.0
 # Accepted limits: copies under the bar that the art lane has decided to keep, each with its reason
@@ -63,16 +69,17 @@ def master_for(name):
             return png
     base = re.sub(r'-\d+\.webp$', '.webp', name)
     sin = re.match(r'^([a-z]+-win)-\d+\.webp$', name)  # a sin's glow: its largest width is the master
-    if sin and os.path.exists(os.path.join(SINS, sin.group(1) + '-384.webp')):
-        return os.path.join(SINS, sin.group(1) + '-384.webp')
+    if sin and win_dir(sin.group(1)):
+        return os.path.join(win_dir(sin.group(1)), sin.group(1) + '-384.webp')
     if os.path.exists(os.path.join(SYMBOLS, base)):
         return os.path.join(SYMBOLS, base)
     return find_asset(base) or os.path.join(SYMBOLS, base)
 
 
 def copy_for(name):
-    if re.match(r'^[a-z]+-win-\d+\.webp$', name):
-        return os.path.join(SINS, name)
+    win = re.match(r'^([a-z]+-win)-\d+\.webp$', name)
+    if win:
+        return os.path.join(win_dir(win.group(1)) or SINS, name)
     if os.path.exists(os.path.join(SYMBOLS, name)):
         return os.path.join(SYMBOLS, name)
     return find_asset(name) or os.path.join(SYMBOLS, name)

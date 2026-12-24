@@ -18050,7 +18050,9 @@ DONE session 1: the Dial Window sectors (tools/assets/sector-discs.py, css/secto
   The two open items above it in the last survey were already done: the Gem Stack and Breaker skies were re-rendered on 2026-12-23, and the pusher reads well with coins on it.
   A second survey with 54 puzzle boards dealt found them all rendered except the mirrors below.
 - OPEN (art): Mirror Maze's mirrors are flat white strokes; render a silvered strip in a brass frame. Check: a dealt board at 390 px, art-checks, its playtest.
-- OPEN (art): the Pretty Girls winning cell has only the shared glow; render a win copy per bust (her medallion lit from behind), as the sins have. Check: a forced win at 390 px, `win-psnr.py`, art-checks.
-- OPEN (art): the explorer's hat shows a dark gap under its brim at full size (`tools/assets/girls-symbols.py`, `explorer`). Check: the sheet, `check-reels.cjs --flat`.
 
 TAKEN galileo (2026-12-24): Pretty Girls win copies and the explorer's hat.
+- RESULT galileo (2026-12-24): Pretty Girls win copies (`girls-symbols.py --win`, 54 files, fetched only on a win) and the explorer's hat. Reels 30/30, forced win at 390 and 1280 clean.
+  A winning cell pulses to about 140 device px on a phone: the 144 copy reads 37.7 to 38.9 dB there (bar 39, the sins' 128 reads 37.8 to 41.8), 42 dB at 121 px.
+- OPEN (art): the scatter star's medallion has tiny flat glint stars that read as specks at 64 px; drop or enlarge them (`girls-symbols.py`, `star`). Check: the sheet at 64 px.
+- OPEN (art): Ring Echo's Boost and calm faces share plain ivory and gold wedges; render a felt or enamel wedge texture for the ring (`css/dialskin.css`). Check: contrast audit on both routes, a spin at 390 px.

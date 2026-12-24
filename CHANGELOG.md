@@ -2,6 +2,10 @@
 
 After the fifth card, focus moves to Rip another. Before, it fell to the top of the page.
 
+## Art lane: Pretty Girls winners light up (2026-12-24)
+
+- A winning symbol on the Pretty Girls machine now shows its medallion lit, with lamps around the rim and a few glints. The explorer's hat no longer shows a dark gap under its brim or hair through its crown.
+
 ## Games lane: keyboard players keep their place in Hi-Lo and Scratch (2026-12-24)
 
 After a round started with Enter, focus is back on Deal or Buy card. Before, it fell to the top of the page, because these games hide the button during a round.

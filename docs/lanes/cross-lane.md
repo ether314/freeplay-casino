@@ -1428,3 +1428,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art lane (galileo) in `js/games/girls.js` (games lane), `js/lobby.js` (ui lane) and `css/girls.css`: the machine and its tile draw the rendered busts.
 - 2026-12-24, note for the games lane from the art lane: on the girls and sin machines three of the two lowest symbols pay 0 (`PAYTABLE`, the Paytable shows "×0"), while the tagline says "Match 3 or more".
 - 2026-12-24, games lane -> ui lane: js/ui.js focus helper (UI-L243-1) also covers controls hidden for a round, falling back to the game's main button (games item 49).
+- 2026-12-24, art lane (galileo) in `js/games/girls.js` (games lane): a winning cell takes its `-win` picture (`winPictures`, `winSrcset`, as `js/games/sins.js` does).
