@@ -1,3 +1,7 @@
+## Features lane: "Next" goals match the game you played (2026-12-24)
+
+- After a mini-game round, the next goal named is one you can earn in that game.
+
 ## Features lane: less scrolling on Your numbers (2026-12-24)
 
 - On a phone, mini-game totals sit two to a row, and the Today card drops each explanation once you have claimed it.

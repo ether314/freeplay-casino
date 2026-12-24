@@ -2,7 +2,7 @@
 import { h, isModalOpen } from '../ui.js';
 import * as store from '../store.js';
 import { STARS, nextStarAt, starsFor } from '../features/medals.js';
-import { ACHIEVEMENTS, achievementProgress, nextInGroup } from '../features/achievements.js';
+import { ACHIEVEMENTS, PLAYS_AT, achievementProgress, nextInGroup } from '../features/achievements.js';
 
 // A tap this soon after Start is the second half of a double tap, not a move.
 const GUARD_MS = 300;
@@ -120,7 +120,9 @@ function standing(id, starsBefore) {
   const to = store.xpForLevel(level + 1);
   const bar = h('i');
   bar.style.width = `${Math.min(100, Math.round(((st.xp - from) / (to - from)) * 100))}%`;
-  const next = nextInGroup(st.achievements, 'Arcade') ?? ACHIEVEMENTS.find((a) => !st.achievements[a.id]);
+  // this game's own goal first; once it has none left, the next in the arcade, then any
+  const next = ACHIEVEMENTS.find((a) => PLAYS_AT[a.id] === id && !st.achievements[a.id])
+    ?? nextInGroup(st.achievements, 'Arcade') ?? ACHIEVEMENTS.find((a) => !st.achievements[a.id]);
   const fraction = next ? achievementProgress(next.id, st) : null;
   return h(
     'div',

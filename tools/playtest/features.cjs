@@ -4387,6 +4387,26 @@ const scenarios = {
     t.check('the chest keeps its tally', /1 chest opened/.test(await page.locator('.pg-chest-facts').innerText()));
   },
 
+  async ownnext(t) {
+    // A result card's "Next" is this game's own goal; only a game with none left names another.
+    const end = async (game, achievements) => {
+      const page = await t.page({ seed: { achievements } });
+      await open(page, t.base, `#/${game}`);
+      await page.evaluate(() => { Math.random = () => 0.999; });
+      await start(page);
+      for (let g = 0; g < 10; g++) {
+        for (let i = 0; i < 3; i++) await page.locator('.lp-digit').nth(i).selectOption('0');
+        await page.locator('.lp-try').click();
+      }
+      await finished(page, 5000);
+      return (await page.locator('.mg-next').textContent()) || '';
+    };
+    const own = await end('lockpick', {});
+    t.check('lockpick names a lockpick goal', /Lockpick/.test(own) && !/Whack/.test(own), own);
+    const other = await end('lockpick', { 'lockpick-80': 1 });
+    t.check('with none left it names the next in the arcade', /^Next: ./.test(other) && !/Lockpick/.test(other), other);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
