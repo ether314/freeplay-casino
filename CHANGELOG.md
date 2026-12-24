@@ -43,9 +43,9 @@ After a round started with Enter, focus is back on Deal or Buy card. Before, it 
 - On the narrowest phones, the daily rows on Your numbers are easier to read.
 - With large text, words no longer run out of their boxes on Your numbers, Arcade and the mini-games.
 
-## Art lane: medals on achievement pop-ups (2026-12-24)
+## Art lane: pictures on reward pop-ups (2026-12-24)
 
-- The "Achievement unlocked" pop-up now shows that achievement's struck medal (bronze, silver or gold), the same one the progress page gives it.
+- Reward pop-ups now show the reward: the achievement's medal, your rank coin on a level-up, a rosette for a challenge, the chest, a gift box for the daily bonus and a coin pouch for added tokens.
 
 ## Features lane: Arcade records at large text (2026-12-24)
 
