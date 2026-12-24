@@ -1,6 +1,6 @@
 // Plinko, as online casinos stage it: a dark felt board with a rim and a pyramid of brass pegs (8 to 16 rows, three pegs in the first), red balls
 // that bounce down it, and a row of buckets under the last row coloured from yellow in the middle to red at the edges. A panel beside the board (under it on
-// a phone) holds the bet amount with its ½ and 2× keys, the risk, the rows and a green Bet button. Each press of Bet drops one more ball, so
+// a phone) holds the bet amount with its ½ and 2× keys, the risk, the rows and a gold Bet button. Each press of Bet drops one more ball, so
 // several can be falling at once; the last four results stack up at the board's right side.
 //
 // Each ball's result is drawn when it is dropped: `rows` random bits, one per peg (1 is right), and the bucket is the number of set bits, so
