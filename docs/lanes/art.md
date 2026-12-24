@@ -17747,3 +17747,5 @@ RESULT 2026-12-24: Lucky Numbers' picks and draw use the lotto ball renders (css
 RESULT 2026-12-24 (session 1): both art sessions had put Let It Ride on felt; the .lr-felt version (the other session's) stays and session 1's .lr-table rules are removed.
 
 RESULT 2026-12-24 (session 1): Lucky Numbers' grid is balls too (css/lotteryskin.css; picks and draw stay css/ballskin.css). The art sessions have twice built the same piece at once: before starting one, write `TAKEN <session> <route>` here and ship that line first.
+
+TAKEN session 1 (2026-12-24): the achievement medals on the progress page (.pg-medal).
