@@ -29,6 +29,8 @@ const domStub = new Proxy(function () {}, {
 globalThis.document = domStub;
 globalThis.MutationObserver = class { observe() {} disconnect() {} };
 globalThis.Image = class { addEventListener() {} };
+globalThis.addEventListener = () => {};
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 
 const lobby = await import(js('lobby.js'));
 const packrip = await import(js('games/packrip.js'));
