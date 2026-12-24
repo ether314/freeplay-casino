@@ -108,7 +108,7 @@ export function mount(root) {
       streak++;
       goalsEl.textContent = String(goals);
       goal.classList.add('goal-scored');
-      // a goal throws a coin burst from the goal; a streak of three or a new best throws a bigger one, with sparkles
+      // every goal glows and sparkles (resultGlow); a streak of three or a new best throws a bigger coin burst, with extra sparks
       const big = streak >= 3 || streak > best;
       resultGlow(stage, 2, 1);
       chipBurst(stage, big ? 18 : 10);

@@ -30,7 +30,7 @@ server.listen(0, '127.0.0.1', async () => {
       document.addEventListener('DOMContentLoaded', () => {
         new MutationObserver((muts) => {
           for (const m of muts) for (const n of m.addedNodes || []) {
-            if (n.nodeType === 1 && /fx-(chip|sparkle)-layer/.test(n.className)) window.__fx.push(n.className);
+            if (n.nodeType === 1 && /fx-(chip|sparkle)-layer/.test(n.className)) window.__fx.push({ kind: n.className, chips: n.querySelectorAll('.fx-chip').length });
           }
         }).observe(document.documentElement, { childList: true, subtree: true });
       });
@@ -68,12 +68,17 @@ server.listen(0, '127.0.0.1', async () => {
       }
       await page.waitForTimeout(700);
       const m = await msg();
-      const fx = (await page.evaluate(() => window.__fx.length)) - fxBefore;
-      report.runs.push({ text: m.text, cls: m.cls, fx });
+      const fxRun = await page.evaluate((from) => window.__fx.slice(from), fxBefore);
+      const fx = fxRun.length;
+      const chipCounts = fxRun.filter((f) => /fx-chip-layer/.test(f.kind)).map((f) => f.chips);
+      report.runs.push({ text: m.text, cls: m.cls, fx, chipCounts });
       if (/New best/.test(m.text)) {
         newBest = { ...m, fx };
         if (!m.cls.includes('win')) throw new Error('a new best was not styled as a win');
-        if (fx < 2) throw new Error(`a new best threw ${fx} fx layers, want the sparkles and the coin burst`);
+        // landing sparkles are in the count too, so the proof is the new-best coin burst: one chip layer of 14 coins
+        if (!chipCounts.includes(14)) throw new Error(`a new best threw no 14-coin burst (chip layers: ${JSON.stringify(chipCounts)})`);
+        const mainCls = await page.evaluate(() => document.getElementById('main').className);
+        if (mainCls.includes('fx-lose')) throw new Error('a new best dimmed the view as a loss');
       } else {
         if (m.cls.includes('win')) throw new Error(`a run without a new best was styled as a win: "${m.text}"`);
         if (fx) throw new Error(`a run without a new best threw ${fx} fx layers`);

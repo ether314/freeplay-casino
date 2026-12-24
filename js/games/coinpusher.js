@@ -113,7 +113,16 @@ export function mount(root) {
     if (now - dropRun.at > DROP_WINDOW_MS) dropRun = { n: 0, at: now, shown: false };
     dropRun.n += got;
     dropRun.at = now;
-    if (dropRun.n < BIG_DROP || dropRun.shown || now - lastCelebrateAt < CELEBRATE_GAP_MS) return;
+    if (dropRun.n >= BIG_DROP && dropRun.shown) {
+      // the run's plaque is still up: it keeps the running count, with no second burst
+      if (plaque.classList.contains('show')) {
+        plaque.textContent = `${dropRun.n} coins!`;
+        clearTimeout(plaqueTimer);
+        plaqueTimer = setTimeout(() => plaque.classList.remove('show'), 1200);
+      }
+      return;
+    }
+    if (dropRun.n < BIG_DROP || now - lastCelebrateAt < CELEBRATE_GAP_MS) return;
     dropRun.shown = true;
     lastCelebrateAt = now;
     chipBurst(tray, 12);

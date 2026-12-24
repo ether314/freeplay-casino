@@ -4,7 +4,7 @@
 // Physics: Matter.js 0.20.0 (MIT), self-hosted in assets/vendor/matter/ and loaded the first time this screen opens.
 import { h, onSpace, reducedMotion } from '../ui.js';
 import { sfx } from '../audio.js';
-import { resultGlow, chipBurst, winSparkles } from '../fx.js';
+import { resultGlow, chipBurst } from '../fx.js';
 import { loadMatter } from '../physics.js';
 import { paintBackdrop } from '../backdrop.js';
 
@@ -199,18 +199,19 @@ export function mount(root) {
     dropBtn.disabled = true;
     againBtn.hidden = false;
     shake = 14;
-    sfx('bust');
     const newBest = score > best;
+    // a new best glows the view as a win before the bust sound, so the sound's loss pulse does not dim it
+    if (newBest) resultGlow(root, 2, 1);
+    sfx('bust');
     if (newBest) {
       best = score;
       writeBest(best);
       bestEl.textContent = 'Best ' + best;
     }
     if (newBest) {
-      // a new best is a win: the message reads as one, and the play area sparkles and throws coins
+      // a new best is a win: the message reads as one, and the tower throws coins (resultGlow adds the sparkles)
       message.className = 'dice-message win';
       message.textContent = `New best at ${score}! The tower fell, but the record stands.`;
-      winSparkles(canvas, 16);
       chipBurst(canvas, 14);
     } else {
       message.className = 'dice-message lose';
