@@ -2,6 +2,10 @@
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
 
+## Art lane: a coin pouch on the Add button (2026-12-24)
+
+- The Add button, on the lobby's daily card and in the out-of-tokens dialog, shows a velvet coin pouch spilling gold.
+
 ## Art lane: cards face down and a brass HELD plate (2026-12-24)
 
 - Card tables show the red card backs in the places a card has yet to be dealt to, in place of empty outlines.
