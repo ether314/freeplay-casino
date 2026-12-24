@@ -88,15 +88,16 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- `frame.js` `SKINS` and the mini-game rows of `js/card-skin.js` `STAGES` must agree. Check: `skinsmap` reads both files
-  and fails on a mini-game sheet named in one and not the other.
-- A mini-game opened on a slow connection shows its skin's art without the board resizing under the start card. Check:
-  extend `slowsheet` to compare the board's box before and after the sheet arrives, all nine.
-- Result cards at 667 by 375 (a small phone held sideways) are whole, as at 844 by 390. Check: add the size to
-  `cardsfitside` if it is not there.
-- The features check takes 443 s of the 600 s allowed. Split it so a run can take half the scenarios, keeping one
-  command for all. Check: `FEATURE_PART=1/2` and `2/2` together run every name once.
-- Your numbers with 200 history entries and every "Show all" open redraws in under 150 ms. Check: extend `redraw`.
+- A round started in one tab while the other holds a claim: every claim button reflects the newest state within a
+  second in both. Check: extend `twotabclaim` to the chest, the daily bonus and the weekly rows.
+- A progress file with 200 history entries and every field at its largest imports and shows without overflow at 320 px.
+  Check: `bigfile`.
+- Screen readers hear a result once: the `status` text after a round is not repeated by the card's own label. Check:
+  extend `resultvoice` to count announcements per round in all nine.
+- With "Quiet achievement pop-ups" on, a table round's unlock is still findable: Your numbers' "Recent" lists it first.
+  Check: `quietrecent`.
+- A break that ends while the page is open reopens the mini-games without a reload. Check: `breakends`.
+
 
 
 
@@ -271,6 +272,15 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Your numbers stays quick fully expanded (2026-12-24).** All 200 moves and every achievement listed: a redraw stays
+  under 150 ms (about 40 to 50 ms when measured). Guard added to `redraw`.
+- **The features check can run in two halves (2026-12-24).** `FEATURE_PART=1/2` then `2/2`: 342 scenarios, each once,
+  195 s and 244 s. Use it when one run nears the ten-minute command limit.
+- **A late skin moves nothing under the start card (2026-12-24).** All nine held: the stage, the Start button and the
+  title stay where they were when the sheet lands. `slowsheet` now covers all nine.
+- **A check that the two skin lists agree (2026-12-24).** `skinsmap` holds back each skin sheet a mini-game loads, one at
+  a time, and Start must stay shut (`starskin.css` excepted: result-card stars only). Result cards at 667 by 375 were
+  already covered by `cardsfitside`.
 - **Buttons stay put while art arrives (2026-12-24).** `css/chestskin.css`, loaded on demand, pushed "Open the chest"
   down 130 px on a slow connection, and the claim buttons under it up to 215 px. It now loads with the page (cross-lane,
   `index.html`). Check: `lateart`. Whole-lobby smoke 2026-12-24 10:44 UTC on `55121d719`: 500 routes, no errors.

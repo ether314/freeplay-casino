@@ -1418,3 +1418,6 @@ Format: `date | lane | files | item unblocked | commit`
 
 
 - 2026-12-24, art lane (galileo) in `js/games/slots.js` and `js/games/sins.js` (games lane): a machine may pass `ctx.picture` and `ctx.winSrcset`, which the sins use for their rendered symbols (`assets/sins/3d`); the Paytable names the machine's own wild and scatter.
+- 2026-12-24, art (bold-lovelace): js/games/dice.js also sets --roll on the track wrapper, so css/plaqueskin.css can ride a rendered pointer to the result.
+
+- 2026-12-24, art lane (galileo): `css/gumdropfalls.css` (splash picture) and `css/scratch.css` (Pick a Box fallback picture) point at rendered files; one url each.

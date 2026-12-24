@@ -12,7 +12,7 @@
 .sc-grid:not(.live) .sc-foil { display: none; }
 .sc-cell:hover .sc-foil:not(.gone) { filter: brightness(1.08); }
 /* Pick a Box (art lane, cross-lane change 2026-11-28): a closed box shows a wrapped gift; an opened one keeps the cream square and its prize. */
-.pb-box:not([data-open='1']) { background: #3a2390 url('../assets/symbols/giftbox.svg') center / 86% no-repeat; }
+.pb-box:not([data-open='1']) { background: #3a2390 url('../assets/pieces/gift-closed.webp') center / 100% 100% no-repeat; }
 .pb-box:not([data-open='1']) .sc-symbol { font-size: 0; }
 .pb-box:not([data-open='1']):disabled { opacity: 0.9; }
 .pb-box:not([data-open='1']):not(:disabled):hover { filter: brightness(1.1); }

@@ -1,10 +1,12 @@
 // Plays the features lane for real in a headless browser: the five mini-games to the end, the Progress page, the daily
 // bonus and challenge, achievements, level, settings, reset, touch input, blocked storage and phone width.
-// Each scenario runs in its own browser context, several at once. The whole run takes about a minute and a half.
+// Each scenario runs in its own browser context, several at once. The whole run takes about seven and a half minutes.
 //
 // Usage: node tools/playtest/features.cjs              run everything; exit 1 if any check fails
 //        ONLY=whack,progress node tools/playtest/features.cjs    run only these scenarios
 //        FEATURE_JOBS=6    scenarios at once (default 6)
+//        FEATURE_PART=1/2  only the first of two halves (every second name); 2/2 is the other. For when the whole run no
+//                          longer fits one command's time limit: the parts together run every scenario once.
 //        BREAK=best        self-test: serve js/store.js with "save the best score" removed. The run must then FAIL,
 //                          which proves these checks notice a broken store.
 //        BREAK=layout      self-test: serve css/minigames.css without the landscape block and the board's own
@@ -3752,6 +3754,23 @@ const scenarios = {
       return times.map(Math.round).sort((a, b) => a - b);
     });
     t.check('a filter press redraws in under 100 ms', ms[0] < 100, `${ms.join(', ')} ms`);
+
+    // and with every "Show all" open (the achievements, the days, the longest history list)
+    await page.locator('[data-k="all-achievements"]').click();
+    await page.locator('[data-k="all-history"]').click();
+    for (let i = 0; i < 5 && (await page.locator('.pg-older').count()); i++) await page.locator('.pg-older').click();
+    const open_ = await page.evaluate(async () => {
+      const times = [];
+      // a sort press redraws the page and keeps the list as long as it was (a filter press starts it again)
+      for (const key of ['net', 'biggest', 'rounds', 'net', 'biggest', 'rounds']) {
+        const t0 = performance.now();
+        document.querySelector(`[data-k="games-${key}"]`).click();
+        document.body.offsetHeight;
+        times.push(performance.now() - t0);
+      }
+      return { times: times.map(Math.round).sort((a, b) => a - b), rows: document.querySelectorAll('.pg-history tbody tr:not([hidden])').length };
+    });
+    t.check('and in under 150 ms with everything shown, all 200 moves listed', open_.times[0] < 150 && open_.rows === 200, `${open_.times.join(', ')} ms, ${open_.rows} rows`);
   },
 
   async fullstore(t) {
@@ -4456,8 +4475,8 @@ const scenarios = {
 
   async slowsheet(t) {
     // A game's skin stylesheet that is slow to arrive holds Start too: the board must not change its look mid-round.
-    for (const [game, sheet, part] of [['strike', 'strikeskin', '.hs-gauge'], ['reaction', 'reactionskin', '.qd-pad'], ['dig', 'gemdigskin', '.gd-cell']]) {
-      const page = await t.page({ seed: {} });
+    for (const [game, sheet, part] of [['strike', 'strikeskin', '.hs-gauge'], ['reaction', 'reactionskin', '.qd-pad'], ['dig', 'gemdigskin', '.gd-cell'], ['whack', 'whackskin', '.wg-hole'], ['memory', 'gempairsskin', '.gp-card'], ['echo', 'gemechoskin', '.ge-pad'], ['lockpick', 'lockpickskin', '.lp-digit'], ['catch', 'catchskin', '.gc-basket'], ['stack', 'stackskin', '.st-block']]) {
+      const page = await t.page({ seed: {}, width: 390 });
       let release;
       const gate = new Promise((r) => { release = r; });
       await page.route((u) => u.pathname.endsWith(`/css/${sheet}.css`), async (route) => { await gate; route.continue().catch(() => {}); });
@@ -4466,9 +4485,20 @@ const scenarios = {
       await button.waitFor();
       await page.waitForTimeout(700);
       t.check(`${game}: Start waits for the skin`, await button.isDisabled(), await button.textContent());
+      const boxes = () => page.evaluate(() => ['.mg-stage', '.mg-overlay .btn-primary', '.mg-head'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)]; }).flat());
+      const bare = await boxes();
       release();
       await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled && b.textContent === 'Start'; }, null, { timeout: 8000 });
-      const skinned = await page.evaluate(([name, sel]) => [...document.styleSheets].some((s) => s.href?.endsWith(`/css/${name}.css`)) && getComputedStyle(document.querySelector(sel)).backgroundImage, [sheet, part]);
+      await page.waitForTimeout(300);
+      const dressed = await boxes();
+      // the button holds its place under the finger: nothing above it may grow or shrink as the skin lands
+      t.check(`${game}: and nothing under the start card moves`, dressed.every((v, i) => Math.abs(v - bare[i]) <= 2), JSON.stringify({ bare, dressed }));
+      const skinned = await page.evaluate(([name, sel]) => {
+        if (![...document.styleSheets].some((x) => x.href?.endsWith(`/css/${name}.css`))) return 'sheet not there';
+        const part = document.querySelector(sel);
+        if (!part) return 'url( none on the board before the round'; // the tower is built as the round starts
+        return [null, '::before', '::after'].map((p) => { const cs = getComputedStyle(part, p); return cs.backgroundImage + ' ' + cs.borderImageSource; }).join(' ');
+      }, [sheet, part]);
       t.check(`${game}: and opens with it on`, /url\(/.test(String(skinned)), String(skinned).slice(0, 120));
       await page.context().close();
     }
@@ -4524,6 +4554,37 @@ const scenarios = {
       const moved = before.map((v, i) => (after[i] ?? NaN) - v).filter((d) => !(Math.abs(d) <= 2));
       t.check(`${route || 'lobby'}: nothing moves when the pictures arrive`, before.length > 3 && moved.length === 0, JSON.stringify({ buttons: before.length, moved }));
       await page.context().close();
+    }
+  },
+
+  async skinsmap(t) {
+    // Every skin stylesheet a mini-game loads is one its Start waits for (frame.js SKINS against js/card-skin.js): held
+    // back one at a time, each must hold Start.
+    for (const game of ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig']) {
+      const base = t.base.replace(/\/$/, '');
+      const look = await t.page({ seed: {} });
+      await open(look, t.base, '#/' + game);
+      await look.waitForTimeout(600);
+      // those the page adds as it goes: the ones index.html links are there before any screen
+      const linked = await (await fetch(`${base}/index.html`)).text();
+      const added = (await look.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href')))).filter((h) => /skin\.css$/.test(h) && !linked.includes(`href="${h}"`)
+        && h !== 'css/starskin.css'); // the stars of the result card, pictures inside it: nothing on the board
+      await look.context().close();
+      const loose = [];
+      for (const sheet of added) {
+        const page = await t.page({ seed: {} });
+        let release;
+        const gate = new Promise((r) => { release = r; });
+        await page.route((u) => u.pathname.endsWith(`/${sheet}`), async (to) => { await gate; to.continue().catch(() => {}); });
+        await page.goto(`${base}/#/${game}`, { waitUntil: 'domcontentloaded' });
+        const button = page.locator('.mg-overlay .btn-primary');
+        await button.waitFor();
+        await page.waitForTimeout(400);
+        if (!(await button.isDisabled())) loose.push(sheet);
+        release();
+        await page.context().close();
+      }
+      t.check(`${game}: Start waits for every skin it loads`, added.length >= 1 && loose.length === 0, JSON.stringify({ added, loose }));
     }
   },
 
@@ -6903,7 +6964,9 @@ server.listen(0, '127.0.0.1', async () => {
     const declared = [...fs.readFileSync(__filename, 'utf8').matchAll(/^  async ([A-Za-z0-9_]+)\(t\)/gm)].map((m) => m[1]);
     const twice = declared.filter((n, k) => declared.indexOf(n) !== k);
     if (twice.length) throw new Error(`scenario names used twice: ${twice.join(', ')}`);
-    const names = Object.keys(scenarios).filter((n) => !ONLY.length || ONLY.includes(n));
+    const [part, parts] = (process.env.FEATURE_PART || '1/1').split('/').map(Number);
+    if (!(part >= 1 && part <= parts)) throw new Error(`FEATURE_PART must read like 1/2, not ${process.env.FEATURE_PART}`);
+    const names = Object.keys(scenarios).filter((n) => !ONLY.length || ONLY.includes(n)).filter((_, i) => i % parts === part - 1);
     const queue = [...names];
     const took = []; // [seconds, scenario]: the slowest are named at the end, so the run stays inside ten minutes
     const worker = async () => {

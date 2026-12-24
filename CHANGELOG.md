@@ -2,6 +2,10 @@
 
 - On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
 
+## Art lane: a brass rail for Dice Roll (2026-12-24)
+
+- Dice Roll and Boost Dice show their 1 to 100 track as a brass rail, and a gold pointer with a ruby rides to the roll.
+
 ## Art lane: racing lanes for Dice Race and Track Pick (2026-12-24)
 
 - The lanes are walnut with a brass rim and step marks; Dice Race's progress runs as gold and violet lacquer rods.
@@ -18,6 +22,11 @@ On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their ma
 ## Art lane: brass wells for Whack-a-Gem (2026-12-24)
 
 - Whack-a-Gem's holes are polished brass rings, riveted, round velvet-lined pits, as on its lobby cover.
+
+## Art lane: rendered syrup on Gumdrop Falls' big win (2026-12-24)
+
+- The pink splash at each end of the big-win amount is now glossy, rounded syrup rendered in Blender instead of a flat drawing.
+- Pick a Box no longer flashes a drawn gift box before the rendered ones arrive.
 
 ## Art lane: lacquer plaques for the dice and coin games' choices (2026-12-24)
 
