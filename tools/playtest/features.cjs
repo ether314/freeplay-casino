@@ -3866,6 +3866,7 @@ const scenarios = {
     await open(page, t.base, '#/arcade');
     const shown = (sel) => page.locator(sel).isVisible();
     t.check('no "Clear recent scores" with no scores, no "Default order" before a sort', !(await shown('.arcade-clear')) && !(await shown('.arcade-default')));
+    await page.locator('.arcade-fold').click(); // the table, with its sorting, is folded on a phone
     await page.locator('.arcade-sort[data-key="best"]').click();
     t.check('a sort brings "Default order"', await shown('.arcade-default'));
     await page.locator('.arcade-default').click();
