@@ -1935,15 +1935,6 @@ html .hl-calls { margin-top: 12px; }
 /* queue 411 items 2 and 3 (art lane, cross-lane change for the ui lane): on a phone held sideways at 1x the reel is 245 device px, and the 384 copy drew 1.57 times it. The 320 copy reads 45.8 dB there (the 384 reads 46.0), so a sideways 1x phone takes it. At 1.25 the reel is 306 px, and the 512 copy drew 1.67 times it; the 320 copy takes that too (44.9 dB at 306 px). Portrait phones keep the 384, and 1.5 and up keep the 512. */
 @media (max-height: 500px) and (max-resolution: 1.4dppx) { .art.art-slots.art-machine { background-image: url('../assets/machine/reel-velvet-320.webp'); } }
 
-.mini-wheel.mini-wheel-3d { width: 180px; height: 180px; background: url('../assets/machine/roulette-wheel.webp') center / contain no-repeat; border: 0; box-shadow: none; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5)); }
-.mini-wheel.mini-wheel-3d::after { display: none; }
-/* queue 407 item 6 (art lane, 2026-12-04): the tile is 180 device px at 1x, so 1x takes the 192 copy (lossless, 44 dB; the 576 was 3.2 times the box); 2x keeps the 576 copy (parked, see the art notes) */
-/* queue 410 item 2 (art lane, cross-lane change for the ui lane): the 180 CSS px tile is 194 device px at 1.08 and 225 at 1.25, and the 192 copy upscales there (40.7, 38.1 and 35.7 dB at 194, 225 and 267 px). From 1.08 up the 576 copy reads 45.1, 44.0 and 42.9 dB across that band. */
-@media (max-resolution: 1.07dppx) { .mini-wheel.mini-wheel-3d { background-image: url('../assets/machine/roulette-wheel-192.webp'); } }
-/* queue 411 item 3 (art lane, cross-lane change for the ui lane): from 1.07 to 1.4 device pixels the 180 CSS px wheel is 194 to 252 device px, and the 576 copy drew up to 2.56 times that (225 px at 1.25: 44.0 dB). The lossless 256 copy is a downscale there, 51.6, 48.2 and 44.7 dB at 194, 225 and 252, and weighs 46 KB against the 576's 51 KB. Lossy 256 reads 35 dB, so it is not used. 1.5 and up keep the 576 copy. */
-@media (min-resolution: 1.07dppx) and (max-resolution: 1.49dppx) { .mini-wheel.mini-wheel-3d { background-image: url('../assets/machine/roulette-wheel-256.webp'); } }
-/* queue 582 item 3 (art lane, cross-lane change for the ui lane): from 1.5 to 2.99 device pixels the 270 to 540 px wheel takes the lossless 384 copy: the 576 copy drew 360 px at 1.6 times (41.2 dB), the 384 copy reads 54.4 at 270 px and 48.2 at 360. The 256 copy reads 43.3 at 270 (1.49 and below, the rule above). Above 2.99 the 576 copy stays (no copy reads 41 dB at 3x: 40.2 at 3x for the 384 copy, 39.6 for the 576). */
-@media (min-resolution: 1.5dppx) and (max-resolution: 2.99dppx) { .mini-wheel.mini-wheel-3d { background-image: url('../assets/machine/roulette-wheel-384.webp'); } }
 
 /* Blackjack tile: each card is the 3D card picture (tools/assets/blackjack-cards.py, assets/machine/blackjack-card.webp), which holds the card's body and its soft shadow in an 18 px margin (22 px below). The rank and suit stay text on top; the flat CSS shadow is off so the picture's shadow is the only one. */
 .art.art-bj .mini-card.mini-3d { background: none; box-shadow: none; }
@@ -1992,7 +1983,7 @@ html .hl-calls { margin-top: 12px; }
 
 .tile-frame { container-type: inline-size; }
 /* the Horse Race stack and the roulette wheels fill the picture already, and no badge sits on them: they keep their place */
-@container (max-width: 300px) { .art:not(.art-horses):not(:has(.mini-wheel)) { padding-top: 20px; } }
+@container (max-width: 300px) { .art:not(.art-horses) { padding-top: 20px; } }
 
 @container (max-width: 300px) {
   .art img.sym { max-width: 29cqi; }

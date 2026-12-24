@@ -139,13 +139,13 @@ export const artColourPair = () => h('div', { 'aria-hidden': 'true', class: 'art
 // the games lane's entries use the American spelling (main.js: art: lobby.artColorPair); same picture (section 116 fix)
 export const artColorPair = artColourPair;
 export const artRPS = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'rps-row' }, ['✊', '✋', '✌️'].map((e) => h('span', { class: 'rps-hand', 'aria-hidden': 'true', text: e }))));
-export const artCrash = () => h('div', { 'aria-hidden': 'true', class: 'art art-crash' }, h('div', { class: 'art-rays' }), s('svg', { class: 'crash-art', viewBox: '0 0 120 90', 'aria-hidden': 'true' }, s('path', { d: 'M4 84 C40 80 60 70 74 44 S100 10 116 6', fill: 'none', stroke: '#ffe28a', 'stroke-width': 4, 'stroke-linecap': 'round' })), h('span', { class: 'bubble b2 crash-x', text: '×3.42' }));
+export const artCrash = () => flagCover('tile-crash-cover', 'art-rocket');
 export const artBoostDice = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), die('l', 6), die('r', 4));
 export const artCoinFlip = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'c'));
 export const artWheel = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), s('svg', { class: 'wheel-art', viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('path', { d: 'M50 50 L50 6 A44 44 0 0 1 88 28 Z', fill: '#1fa874' }), s('path', { d: 'M50 50 L88 28 A44 44 0 0 1 88 72 Z', fill: '#7b3fe4' }), s('path', { d: 'M50 50 L88 72 A44 44 0 0 1 50 94 Z', fill: '#f0a516' }), s('path', { d: 'M50 50 L50 94 A44 44 0 0 1 12 72 Z', fill: '#2a1648' }), s('path', { d: 'M50 50 L12 72 A44 44 0 0 1 50 6 Z', fill: '#ff4fa3' }), s('circle', { cx: 50, cy: 50, r: 7, fill: '#d9b25a' })));
 export const artHilo = () => h('div', { 'aria-hidden': 'true', class: 'art art-hilo' }, h('div', { class: 'art-rays' }), h('div', { class: 'hl-card tile-card c1' }, h('span', { class: 'hl-r', text: 'Q' }), h('span', { class: 'hl-s', text: '♥' })), h('div', { class: 'hl-card tile-card c2' }, h('span', { class: 'hl-r', text: '7' }), h('span', { class: 'hl-s', text: '♠' })));
 export const artScratch = () => h('div', { 'aria-hidden': 'true', class: 'art art-scratch' }, h('div', { class: 'art-rays' }), h('div', { class: 'sc-tile' }, sym('star', ''), sym('bell', ''), sym('seven', ''), sym('diamond', ''), sym('crown', ''), sym('coin', '')));
-export const artPlinko = () => h('div', { 'aria-hidden': 'true', class: 'art art-plinko' }, h('div', { class: 'art-rays' }), h('div', { class: 'pl-tile' }, s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, [0, 1, 2].flatMap((r) => Array.from({ length: r + 2 }, (_, c) => s('circle', { cx: 50 + (c - (r + 1) / 2) * 18, cy: 18 + r * 16, r: 3.2, fill: '#ffe28a' })))), sym('coin', 'c')));
+export const artPlinko = () => flagCover('tile-plinko-cover', 'art-pegs');
 export const artMines = () => h('div', { 'aria-hidden': 'true', class: 'art art-mines' }, h('div', { class: 'art-rays' }), h('div', { class: 'mn-tile' }, Array.from({ length: 25 }, (_, i) => h('span', { class: 'mn-t' + ([0, 2, 8, 11, 17, 23].includes(i) ? ' gem' : [4, 15].includes(i) ? ' bomb' : '') }))));
 export const artKeno = () => h('div', { 'aria-hidden': 'true', class: 'art art-keno' }, h('div', { class: 'art-rays' }), h('div', { class: 'kn-tile' }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => h('span', { class: 'kn-t' + (n % 4 === 0 ? ' on' : '') }))));
 // The seven sin tiles: the sin's own symbol large, with a star and a halo on either side, on that sin's colours.
@@ -283,7 +283,7 @@ export const artCoinMatch3 = () => h('div', { 'aria-hidden': 'true', class: 'art
 export const artExactlyTwo = () => h('div', { 'aria-hidden': 'true', class: 'art art-bonus' }, h('div', { class: 'art-rays' }), sym('coin', 'l'), sym('coin', 'c'), sym('coin', 'r')); // three coins (art lane, 2026-11-24)
 export const artLowThree = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 1), die('c', 2), die('r', 4)); // three dice, total 7 or less (art lane, 2026-11-24)
 export const artDiceRun = () => h('div', { 'aria-hidden': 'true', class: 'art art-dice' }, h('div', { class: 'art-rays' }), die('l', 3), die('c', 4), die('r', 5)); // three dice in a row (art lane, 2026-11-24)
-export const artRoulette = () => h('div', { 'aria-hidden': 'true', class: 'art art-rl' }, h('div', { class: 'art-rays' }), h('div', { class: 'mini-wheel mini-wheel-3d' }));
+export const artRoulette = () => flagCover('tile-roulette-cover', 'art-wheel');
 
 // "Jump back in": the last few games opened on this device. It is a convenience kept in this browser only.
 const RECENT_KEY = 'freeplay.recent';
