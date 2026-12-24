@@ -75,7 +75,8 @@ const STAGES = [
   ['.mg, .arcade-stars', 'css/starskin.css'], // the arcade's stars, struck in gold and pewter (css/starskin.css)
   ['.tf-board, .scx-board, .tdg-board, .sp-board, .bf-grid, .lwk-cell', 'css/tileartskin.css'], // rendered pieces on six tile games (css/tileartskin.css)
   ['.cp-board, .pfl-board, .crx-tile, .mr-tile, .dml-end', 'css/shapegemskin.css'], // cut stones for the shape pieces of five tile games (css/shapegemskin.css)
-  ['.dm-row, .md-row, .dice-track', 'css/plaqueskin.css'], // ivory dominoes, casino plaques, Dice Roll's brass rail (css/plaqueskin.css)
+  ['.dm-row, .md-row, .dice-track, .dml-row', 'css/plaqueskin.css'], // ivory dominoes, casino plaques, Dice Roll's brass rail, Domino Links' ivory dominoes (css/plaqueskin.css)
+  ['.ftn-board, .ftn-kinds, .anb-picks', 'css/betboardskin.css'], // Fan-Tan's and Andar Bahar's bet boards: felt with lacquer plaque cells (css/betboardskin.css)
   ['.game, .mg, .pg-page, .pg-strip, .claim, .toast', 'css/toast-art.css'], // the pictures on reward pop-ups, fetched before any round
   ['.vp-held', 'css/vpheldskin.css'], // Video Poker's HELD nameplate (css/vpheldskin.css)
   ['.hnt-cup', 'css/hintskin.css'], // Hint Shop: a leather dice cup with a gold coin, lifted off the die at the reveal (css/hintskin.css, assets/hintshop/)

@@ -23,3 +23,15 @@
   }
   @media (prefers-reduced-motion: no-preference) { html body .dice-track-wrap::after { transition: left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); } }
 }
+/* Domino Links: the dominoes that have a value are ivory tiles from the same render as Domino Chain's (assets/pieces/domino.webp). The picture is
+   drawn vertical and turned to lie across the domino, filling its box; the colored ends sit over it, a little see-through, so the tile shows through
+   and the end colors stay as they are. The box's height is set here (46 px, 34 px in the short landscape layout, the ends' own height) so the
+   picture can be sized to it. Empty dominoes keep the flat look. */
+@media (forced-colors: none) {
+  html body .dml-domino:not(.empty) { position: relative; isolation: isolate; container-type: size; height: 46px; background: none; }
+  html body .dml-domino:not(.empty)::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); background: url(../assets/pieces/domino.webp) center / 100% 100% no-repeat; }
+  html body .dml-domino:not(.empty) .dml-end.c0 { background-color: rgba(255, 179, 192, 0.86); }
+  html body .dml-domino:not(.empty) .dml-end.c1 { background-color: rgba(143, 217, 230, 0.86); }
+  html body .dml-domino:not(.empty) .dml-end.c2 { background-color: rgba(184, 230, 160, 0.86); }
+}
+@media (orientation: landscape) and (max-height: 430px) { html body .dominolinks .dml-domino:not(.empty) { height: 34px; } }

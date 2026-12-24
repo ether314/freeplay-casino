@@ -1,0 +1,33 @@
+/* Fan-Tan's and Andar Bahar's bet boards as a felt layout with lacquer plaque cells (art lane, 2026-12-24): the boards are green baize under a
+   brass rim, and each bet cell is an ivory plaque from assets/pieces/plaque-ivory.webp, the lose cell a pewter one (plaque-pewter.webp) and a hit or
+   a checked cell a gold one (plaque-gold.webp). The win and push cells keep a colored band along their foot (green and blue), so the win, push, lose,
+   hit and checked states stay distinct. The markup, the odds and the game code are unchanged. Loaded by js/card-skin.js when a bet board appears. */
+@media (forced-colors: none) {
+  html body .ftn-board, html body .ftn-kinds, html body .anb-picks {
+    background: radial-gradient(ellipse at 50% 30%, #2f7a55, #1f5c3f 62%, #123a28);
+    border: 3px solid #b07c22;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.3);
+  }
+  /* the cell: a plaque picture, with the role's band along its foot (--band; none where a cell has no role) */
+  html body .ftn-num, html body .ftn-kind, html body .anb-bet {
+    background: linear-gradient(var(--band, transparent), var(--band, transparent)) left bottom / 100% 6px no-repeat, url(../assets/pieces/plaque-ivory.webp) center / cover no-repeat;
+    border-color: #a88a52;
+    color: #241a4a;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 3px rgba(0, 0, 0, 0.35);
+  }
+  html body .ftn-num[data-role='W'] { --band: #3f9e5c; }
+  html body .ftn-num[data-role='P'] { --band: #3f6fd0; }
+  html body .ftn-num[data-role='L'] { --band: #8e8576; background-image: linear-gradient(var(--band), var(--band)), url(../assets/pieces/plaque-pewter.webp); }
+  html body .ftn-num[aria-checked='true'], html body .ftn-kind[aria-checked='true'], html body .anb-bet[aria-checked='true'] {
+    box-shadow: 0 0 0 3px #c8901a, 0 2px 3px rgba(0, 0, 0, 0.35);
+  }
+  html body .ftn-num.hit, html body .ftn-kind[aria-checked='true'], html body .anb-bet[aria-checked='true'] {
+    background: linear-gradient(180deg, rgba(255, 240, 180, 0.35), rgba(255, 240, 180, 0)), url(../assets/pieces/plaque-gold.webp) center / cover no-repeat;
+    border-color: #c8901a;
+    color: #241a4a;
+  }
+  html body .ftn-num.hit { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 10px rgba(255, 214, 71, 0.8); }
+  html body .anb-side[data-bet='andar'] { --band: #c9566a; }
+  html body .anb-side[data-bet='bahar'] { --band: #4f7ad6; }
+}
