@@ -49,7 +49,7 @@ async function look() {
   const sheen = getComputedStyle(view, '::after');
   return {
     family: view.dataset.family || null,
-    felt: felt ? getComputedStyle(felt).backgroundImage : null,
+    felt,
     back,
     sheenName: sheen.animationName,
     sheenContent: sheen.content,
