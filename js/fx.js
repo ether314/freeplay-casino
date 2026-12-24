@@ -3,6 +3,7 @@
 import { h, fmt, countUp, reducedMotion } from './ui.js';
 import { sfx, setTrack, onSfx, duckMusicFor } from './audio.js';
 import { subscribe, getSession } from './store.js';
+import { familyOf } from './families.js';
 
 // ---- ambient floating gold dust behind everything ----
 let ambientOn = false;
@@ -276,8 +277,11 @@ export function winBanner(title, amount, tone = null, sub = null) {
     el.classList.add('out');
     setTimeout(() => el.remove(), 500);
   };
-  const el = h('div', { class: sub ? 'bw star-card' : 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('img', { class: 'bw-hoard', src: 'assets/bullion/hoard.webp', alt: '', 'aria-hidden': 'true' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
+  // On an arcade route the win picture is the star medal and the rays take the family's colour (assets/family/, css/families.css)
+  const arcade = familyOf(location.hash.replace(/^#\//, '')) === 'arcade';
+  const el = h('div', { class: sub ? 'bw star-card' : 'bw', onclick: close }, h('div', { class: 'bw-rays' }), h('div', { class: 'bw-glow' }), h('img', { class: 'bw-hoard', src: arcade ? 'assets/family/arcade-prize.webp' : 'assets/bullion/hoard.webp', alt: '', 'aria-hidden': 'true' }), h('div', { class: 'bw-inner' }, h('div', { class: 'bw-title', text: title }), amt, ...(sub ? [h('div', { class: 'bw-sub', text: sub })] : [])));
   document.body.append(el);
+  if (arcade) el.classList.add('bw-arcade');
   if (tone) el.style.setProperty('--tone', tone); // the rays take a colour (art lane, round-six item Y; css/scene.css, .bw.gem-tier)
   if (!reducedMotion()) {
     document.body.classList.add('shake');
