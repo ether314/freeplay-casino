@@ -6,6 +6,11 @@
 
 - Their lobby cards (and the Boosts') were small screenshots in a gold frame. Each is now a rendered table: the game's own cards standing on felt with stacked chips and printed lettering (`tools/assets/flagship-covers.py`; 19 to 23 KB each).
 
+## Art lane: coins and plates on the puzzle boards (2026-12-24)
+
+- Tree Height's and Heap Swaps' numbers sit on struck coins: silver, electrum for the one just added or compared, gold on the winning path.
+- Pairing Up's people are enamel medallions and its jobs silver plates; both turn gold when paired.
+
 ## Features lane: easier reading on wide screens (2026-12-24)
 
 - Long notes on Arcade and Your numbers wrap sooner on a wide screen.

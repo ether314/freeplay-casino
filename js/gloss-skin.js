@@ -15,7 +15,10 @@ const RULES = [
   ['.tm-svg > rect:not(:first-of-type)', 'rail-brass'],
   ['.ldc-rail', 'rail-brass'],
   ['.ldc-rung', 'mb-rail'],
-  ['.th-node > circle, .hp-node > circle, .bds-bead.empty', 'gloss-disc'],
+  ['.bds-bead.empty', 'gloss-disc'],
+  ['.th-node > circle, .hp-node > circle', 'node'], // Tree Height's and Heap Swaps' keys: struck coins (tools/assets/node-coins.py)
+  ['.pu-node.job > rect', 'plaque'], // Pairing Up's jobs: square plates, silver, or gold when paired
+  ['.pu-node.person > circle', 'medal'], // Pairing Up's people: the same medallions as Round Robin's players
   ['.lu-pt > circle, .mc-node > circle', 'medal'], // Link Up's points and Map Colors' regions, by their color
   ['.cb-peg > rect', 'cbtile'], // Code Breaker: glazed blocks by color, and domed pegs for the marks
   ['.cb-mark.black', 'mark-black'],
@@ -43,6 +46,7 @@ const set = (el, name, value) => { if (el.getAttribute(name) !== value) el.setAt
 /** Which medallion a disc's group takes: a Round Robin player (or its leader), a Map Colors color number, or a Link Up group (none, the biggest, the rest). */
 function medalOf(g) {
   if (g.classList.contains('rr-player')) return g.classList.contains('lead') ? 'lead' : g.dataset.player.toLowerCase();
+  if (g.classList.contains('pu-node')) return g.classList.contains('lit') ? 'lead' : g.dataset.person.toLowerCase();
   if (g.classList.contains('mc-node')) return g.dataset.color === undefined ? 'n' : 'agefch'[Number(g.dataset.color)] || 'n';
   return g.dataset.g === '' ? 'w' : Number(g.dataset.g) === 0 ? 'a' : 'dcbef'[(Number(g.dataset.g) - 1) % 5];
 }
@@ -67,6 +71,12 @@ function fit(shape, name) {
     const g = shape.parentNode;
     const [x, y, w, h] = box(shape);
     return [`medal-${medalOf(g)}`, [x - 2, y - 2, w + 4, h + 4]];
+  }
+  if (name === 'node' || name === 'plaque') { // the metal follows the fill the game's own styles give the shape: plain, just added or compared, or on the winning path
+    const [r, , b] = (getComputedStyle(shape).fill.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
+    const metal = r - b > 120 ? 'gold' : r - b > 40 ? (name === 'node' ? 'electrum' : 'gold') : 'silver';
+    const [x, y, w, h] = box(shape);
+    return [`${name}-${metal}`, [x - 2, y - 2, w + 4, h + 4]];
   }
   if (name !== 'gear') return [name, box(shape)];
   const gear = shape.closest('.gt-gear');
