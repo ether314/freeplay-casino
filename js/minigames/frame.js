@@ -199,7 +199,12 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const watcher = new MutationObserver(checkAway);
   watcher.observe(document.body, { childList: true });
   checkAway();
+  // "Fewer flashes and shakes" (Your numbers, or another tab) applies to the game that is open, not only to the next one.
+  const calm = () => el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
+  calm();
+  const offCalm = store.subscribe(calm);
   const dispose = () => {
+    offCalm();
     document.removeEventListener('visibilitychange', checkAway);
     watcher.disconnect();
     clearTimeout(beat);

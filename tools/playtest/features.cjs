@@ -3333,6 +3333,86 @@ const scenarios = {
     t.check('whack: Enter on a gem scores', scored, await page.locator('.mg-score').textContent());
   },
 
+  async fuzzsave(t) {
+    // Saved data that is damaged in any of these ways still opens every screen of the lane, with no error and no junk on it.
+    const huge = 1e20;
+    const day = '2026-03-02';
+    const cases = {
+      'far-future times': { achievements: { 'first-round': huge, 'first-win': huge }, history: [{ t: huge, k: 'bet', g: 'dice', a: 100, b: 100 }] },
+      'huge numbers': { xp: 1e300, balance: 1e300, stats: { rounds: 1e300, wagered: 1e300, days: 1e300, quickest: huge, picks: 1e300 }, arcade: { best: { memory: 1e300, stack: huge }, plays: 1e300, counts: { memory: 1e300 }, recent: { memory: [huge, huge] }, xp: huge }, games: { dice: { rounds: huge, wagered: huge, won: 1e300, biggest: huge } } },
+      'wrong kinds': { xp: 'lots', stats: [], arcade: { best: [], counts: 'x', recent: { memory: 'x' } }, achievements: 7, history: { a: 1 }, week: [], lastWeek: 'x', games: 'x', settings: 'x', arcadeSort: 'x' },
+      'odd entries': { achievements: { nope: 5, 'first-round': '5' }, history: [null, 7, {}, { t: 1, k: 'bet' }, { t: 1, k: 'bet', g: '__proto__', a: -1e300, b: -5 }, { t: 0, k: 'win', g: 'x'.repeat(5000), a: 0.5, b: 'x' }], arcade: { best: { nope: 3, constructor: 9 }, counts: { nope: 2 }, lastPlayed: { memory: '9999-99-99' }, bestOn: { memory: '0000-00-00' } }, games: { nope: { rounds: 3 }, constructor: { rounds: 1 } }, week: { start: day, games: ['nope', 'constructor'], claimed: ['nope'], plays: { constructor: 3 } }, lastGame: 'nope' },
+      'impossible days': { dailyBonusDay: '9999-99-99', chestDay: '2026-13-45', challengeDay: '', pickDay: 5, day: '9999-99-99', claimedDay: 'x', week: { start: '9999-99-99' }, lastWeek: { start: '9999-99-99', rounds: 1 }, arcade: { best: { memory: 90 }, bestOn: { memory: '9999-99-99' }, lastPlayed: { memory: '2026-02-31' } } },
+    };
+    for (const [name, seed] of Object.entries(cases)) {
+      const page = await t.page({ seed, width: 320 });
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      for (const route of ['', 'progress', 'arcade', 'memory']) {
+        await open(page, t.base, '#/' + route);
+        await page.waitForTimeout(400);
+        if (route === 'progress') for (const b of await page.locator('.view button[aria-expanded="false"], .view .pg-show-all').all()) await b.click({ timeout: 1000 }).catch(() => {});
+        const junk = await page.evaluate(() => (document.querySelector('.view')?.innerText.match(/.{0,30}(Invalid Date|NaN|undefined|\[object|Infinity|e\+\d+).{0,20}/g) || []).slice(0, 3));
+        t.check(`${name}, ${route || 'lobby'}: no junk on the screen`, junk.length === 0, JSON.stringify(junk));
+      }
+      t.check(`${name}: no page error`, errors.length === 0, errors.slice(0, 2).join(' | '));
+      await page.context().close();
+    }
+  },
+
+  async roundtrip(t) {
+    // A full save exported, imported into a new browser and exported again is the same progress, field by field.
+    const day = '2026-03-02';
+    const seed = {
+      xp: 640, roundsToday: 0, lastGame: 'memory', pickDay: day, dailyBonusDay: day, challengeDay: day, chestDay: day,
+      achievements: { 'first-round': 1000, 'first-win': 2000 },
+      stats: { wagered: 5200, won: 4500, wins: 18, rounds: 52, seconds: 900, biggestWin: 700, chests: 3, chestXp: 90, chestBest: 47, picks: 4, days: 6, gems: 9, pairs: 16, perfects: 1, quickest: 210, bonuses: 2 },
+      arcade: { best: { memory: 100, reaction: 320, stack: 12 }, plays: 8, counts: { memory: 4, reaction: 3, stack: 1 }, recent: { memory: [80, 100], reaction: [300, 320] }, xp: 170, lastPlayed: { memory: day }, bestOn: { memory: day, stack: '2026-02-20' } },
+      games: { dice: { rounds: 12, wagered: 1200, won: 900, biggest: 300 }, slots: { rounds: 40, wagered: 4000, won: 3600, biggest: 700 } },
+      history: [{ t: Date.UTC(2026, 2, 1, 10), k: 'bet', g: 'dice', a: 100, b: 9900 }, { t: Date.UTC(2026, 2, 2, 10), k: 'win', g: 'dice', a: 250, b: 10150 }],
+      week: { start: day, rounds: 8, payouts: 3, wagered: 800, chests: 1, xpClaimed: 40, games: ['memory', 'stack'], plays: { memory: 2 }, claimed: ['rounds'] },
+      lastWeek: { start: '2026-02-23', rounds: 40, games: 3, xp: 120 },
+    };
+    const save = async (page) => {
+      const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Export progress' }).click()]);
+      return fs.readFileSync(await dl.path(), 'utf8');
+    };
+    const from = await t.page({ seed });
+    await open(from, t.base, '#/progress');
+    const first = await save(from);
+    const to = await t.page({ seed: {} });
+    await open(to, t.base, '#/progress');
+    await to.locator('input[type=file]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(first) });
+    await to.waitForTimeout(500);
+    const second = await save(to);
+    const [a, b] = [JSON.parse(first), JSON.parse(second)];
+    const sorted = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort()) : x));
+    const differs = [];
+    for (const key of Object.keys(a)) {
+      if (key === 'exportedAt') continue;
+      if (a[key] && typeof a[key] === 'object' && !Array.isArray(a[key])) {
+        for (const k of new Set([...Object.keys(a[key]), ...Object.keys(b[key] || {})])) if (!(key === 'stats' && k === 'seconds') && sorted(a[key][k]) !== sorted(b[key]?.[k])) differs.push(`${key}.${k}: ${sorted(a[key][k])} became ${sorted(b[key]?.[k])}`);
+      } else if (sorted(a[key]) !== sorted(b[key])) differs.push(`${key}: ${sorted(a[key])} became ${sorted(b[key])}`);
+    }
+    t.check('export, import into a new browser, export: the same progress', differs.length === 0, differs.slice(0, 8).join('; '));
+  },
+
+  async tabsettings(t) {
+    // "Fewer flashes and shakes" ticked in another tab reaches the mini-game already open.
+    const game = await t.page({ seed: {} });
+    await open(game, t.base, '#/whack');
+    const calm = () => game.locator('.mg').evaluate((e) => e.classList.contains('calm'));
+    const before = await calm();
+    const other = await game.context().newPage();
+    await open(other, t.base, '#/progress');
+    await other.locator('input[data-k="calm"]').check();
+    await game.waitForTimeout(400);
+    const after = await calm();
+    await other.locator('input[data-k="calm"]').uncheck();
+    await game.waitForTimeout(400);
+    t.check('the open game takes the setting, on and off again', !before && after && !(await calm()), JSON.stringify({ before, after }));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

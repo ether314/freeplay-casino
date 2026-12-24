@@ -23,7 +23,6 @@ export function mount(root, ctx) {
     timeLabel: 'Lives',
     rules: 'Move the basket with the mouse, a touch drag, the arrow keys or A and D. Catch gems (+10) and crowns (+30). A missed gem or a bomb costs a life. Three lives. Switch away and the round waits for you.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = String(store.getState().arcade.best[ID] ?? 0);
   fr.time.textContent = '';
