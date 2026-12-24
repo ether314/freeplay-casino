@@ -344,6 +344,22 @@ server.listen(0, async () => {
   }
   ok('ropeslides: walnut squares and the pawn');
 
+  // Color Runs' dealt gems are the cut-stone renders, each color its own cut (css/gemcutskin.css)
+  {
+    const page = await open('colorruns', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/gemcutskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('colorruns: css/gemcutskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForFunction(() => document.querySelectorAll('.cr-gem[data-c]').length === 7, null, { timeout: 8000 }).catch(() => fail('colorruns: seven gems were not dealt'));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.cr-gem[data-c]')].filter((e) => { const s = getComputedStyle(e); return !s.backgroundImage.includes('pieces/cut-gems.webp') || s.backgroundPositionX !== ['0px', '50%', '100%'][+e.dataset.c]; }).length);
+    if (bad) fail(`colorruns: ${bad} gems show the wrong stone`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/cut-gems.webp'] !== 200) fail(`colorruns: assets/pieces/cut-gems.webp came back ${page.hits['/assets/pieces/cut-gems.webp']}`);
+    if (page.errs.length) fail(`colorruns: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('colorruns: the cut gems');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

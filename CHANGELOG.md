@@ -2,6 +2,10 @@
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
 
+## Art lane: cut gems for Color Runs (2026-12-24)
+
+- Color Runs deals real-looking stones: a round ruby, a triangular sapphire and a square emerald in gold.
+
 ## Art lane: a walnut board and glass pawn for Ropes and Slides (2026-12-24)
 
 - The squares are inlaid walnut, and a red glass pawn stands on the square you reach.
