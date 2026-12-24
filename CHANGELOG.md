@@ -2,6 +2,10 @@
 
 - On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
 
+## Art lane: enamel discs for Horse Race's picks (2026-12-24)
+
+- The six pick buttons are rendered enamel discs in brass bezels, in each horse's colour; the one you back shows its whole face.
+
 ## Art lane: lacquer plaques for the mode toggles (2026-12-24)
 
 - Heads or Tails, Roll under or over, the mines count, Over or Under and the suit buttons are violet lacquer plaques; the chosen one stays gold, and Mines' starting count wears a gold ring.

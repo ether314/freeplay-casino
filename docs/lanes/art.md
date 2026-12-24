@@ -18033,3 +18033,4 @@ TAKEN galileo (2026-12-24): the Pretty Girls reel symbols as rendered 3D busts (
 DONE session 1: the mode toggles (css/pickplaqueskin.css).
 
 TAKEN session 1 (2026-12-24): Horse Race's pick buttons as enamel discs in brass bezels.
+DONE session 1: the horse picks (tools/assets/horse-picks.py, css/horsepickskin.css).
