@@ -10,10 +10,18 @@
 
 - Card Pair's five cards wear the casino's drawn faces, with a true "1" card; a scoring pair keeps its gold ring.
 
+## Art lane: a crystal cave behind Gem Catch (2026-12-24)
+
+- Gem Catch is played in a crystal cave: rock walls, stalactites, a stone floor and glowing crystals, in place of two flat light beams.
+
 ## Games lane: every pay on the screen (2026-12-24)
 
 - Red Dog and Red Dog Boost now list what gaps of 4 to 11 pay; only gaps 1 to 3 were shown.
 - Let It Ride Boost lists all its pays instead of pointing at "the usual table".
+
+## Art lane: metal gears (2026-12-24)
+
+- Gear Train and its Boost turn rendered gold, silver and copper gears, struck like coins with a ring of beads and a dark hub for the tooth count.
 
 ## Art lane: 5 MB of unused pictures removed (2026-12-24)
 
