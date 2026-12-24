@@ -1,3 +1,7 @@
+## Features lane: from Your games to its moves (2026-12-24)
+
+- Tap a table's number of rounds under Your games to see its moves in the chip history.
+
 ## Features lane: chip history by table (2026-12-24)
 
 - Your numbers can show the chip history of one table at a time, with the new "Where" picker.

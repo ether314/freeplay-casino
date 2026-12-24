@@ -753,6 +753,17 @@ export function mount(root, ctx) {
     ];
   }
 
+  // "Your games" to the history: one table's moves, with the picker in view and holding the focus.
+  function showPlace(id) {
+    place = id;
+    filter = 'all';
+    listed = HISTORY_PAGE;
+    render();
+    const pick = page.querySelector('[data-k="where"]');
+    pick.scrollIntoView({ block: 'center' });
+    pick.focus({ preventScroll: true });
+  }
+
   function render() {
     const st = store.getState();
     const placeName = (id) => (id === 'lobby' ? 'Lobby' : (ctx.games.find((g) => g.id === id)?.name ?? GAME_NAMES[id] ?? id));
@@ -794,11 +805,13 @@ export function mount(root, ctx) {
       h('button', { class: 'arcade-sort', 'data-k': 'games-' + key, onclick: () => { gameSort = key; render(); } }, label, gameSort === key ? h('span', { 'aria-hidden': 'true', text: ' ▼' }) : null));
     const gameRows = store.getGameStats().sort((a, b) => figure(b) - figure(a)).slice(0, 10).map((g) => {
       const net = g.won - g.wagered;
+      // with moves kept from this table and others, its rounds figure shows them in the chip history
+      const moves = places.length > 1 && places.includes(g.id);
       return h(
         'tr',
         {},
         h('td', {}, h('a', { href: '#/' + g.id, text: ctx.games.find((x) => x.id === g.id)?.name ?? g.id })),
-        h('td', { class: 'num', text: String(g.rounds) }),
+        h('td', { class: 'num' }, moves ? h('button', { class: 'pg-moves', 'data-k': 'moves-' + g.id, text: String(g.rounds), 'aria-label': `${g.rounds} ${g.rounds === 1 ? 'round' : 'rounds'}: show ${placeName(g.id)} in the chip history`, onclick: () => showPlace(g.id) }) : String(g.rounds)),
         h('td', { class: 'num ' + (net > 0 ? 'up' : net < 0 ? 'down' : ''), text: fmtSigned(net) }),
         h('td', { class: 'num', text: fmt(g.biggest) }),
       );

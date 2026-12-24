@@ -889,6 +889,8 @@ body:has(.mg.calm) #main.fx-lose,
   flex-wrap: wrap;
   margin: 8px 0 10px;
 }
+/* a figure in "Your games" that shows that table's moves */
+body .pg-page .pg-table .pg-moves { min-width: 44px; min-height: 44px; margin-block: -10px; padding: 0; border: 0; background: none; color: #5226d9; font: inherit; font-weight: 800; text-align: right; text-decoration: underline; cursor: pointer; }
 /* "Where": the history of one table */
 .pg-where { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; font-weight: 800; }
 .pg-where-pick { min-height: 44px; min-width: 0; max-width: 100%; padding: 0 12px; border-radius: 14px; border: 1px solid var(--card-line, rgba(90, 60, 170, 0.22)); background: #fff; color: var(--ink, #2a1656); font: inherit; font-weight: 700; }

@@ -3989,6 +3989,15 @@ const scenarios = {
     t.check('and Everywhere brings the list back', (await rows()).length > 30);
     const fit = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, tall: Math.round(document.querySelector('.pg-where-pick').getBoundingClientRect().height) }));
     t.check('it fits a small phone and a finger', fit.over <= 0 && fit.tall >= 44, JSON.stringify(fit));
+    // from "Your games", a table's rounds figure brings up its moves
+    const played = await t.page({ seed: { history, games: { dice: { rounds: 1, wagered: 101, won: 102, biggest: 102 }, slots: { rounds: 61, wagered: 6000, won: 0, biggest: 0 } } }, width: 320 });
+    await open(played, t.base, '#/progress');
+    const link = played.getByRole('button', { name: /^1 round: show .* in the chip history$/ });
+    await link.focus();
+    await played.keyboard.press('Enter');
+    await played.waitForTimeout(300);
+    const got = await played.evaluate(() => { const a = document.activeElement; const r = a.getBoundingClientRect(); return { k: a.dataset.k, value: a.value, seen: r.top >= 0 && r.bottom <= innerHeight, rows: document.querySelectorAll('.pg-history tbody tr').length, over: document.documentElement.scrollWidth - innerWidth }; });
+    t.check('a rounds figure in "Your games" shows that table in the history', got.k === 'where' && got.value === 'dice' && got.seen && got.rows === 2 && got.over <= 0, JSON.stringify(got));
     const one = await t.page({ seed: { history: [at(1, 'bet', 'dice')] } });
     await open(one, t.base, '#/progress');
     t.check('with one place, there is nothing to pick', (await one.getByLabel('Where').count()) === 0);
