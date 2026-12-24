@@ -1,3 +1,7 @@
+## Features lane: buttons stay put on a slow connection (2026-12-24)
+
+- On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
+
 ## Games lane: Deal stays on screen on a small sideways phone (2026-12-24)
 
 On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their main button partly off the bottom of the screen. All of them now fit.
