@@ -252,7 +252,7 @@ def sixcount(K):
 
 def doubles(K):
     """A matching pair, ringed as one."""
-    pair(K, 4, 4, -0.35, 2.3, ("ivory", "red"), 0.0, 3.5)
+    pair(K, 4, 4, -0.35, 2.2, ("ivory", "red"), 0.0, 3.9)
     for z in (0.95, 1.65):
         K.bar((-0.45, -0.3, z), (0.45, -0.3, z), 0.16)
     K.star(0, 0.8, 3.05, 0.75)
@@ -267,10 +267,9 @@ def lowdice(K):
 
 def smalldoubles(K):
     """Small doubles only: a pair of twos, and the three faces that count."""
-    pair(K, 2, 2, -0.6, 1.9, ("ivory", "red"), -1.45, 2.4)
+    pair(K, 2, 2, -0.6, 1.8, ("ivory", "red"), -1.85, 2.2)
     for i, n in enumerate("123"):
-        K.token(n, 1.45 + i * 1.2, 0.15 + i * 0.28, 0.58, "#7a1ab0")
-    K.plaque("=", -1.45, 1.55, 1.2, 1.0, "#ffd04a")
+        K.plaque(n, 1.1 + i * 1.3, -0.25 + i * 0.25, 1.0, 1.35, "#ffd04a")
 
 
 def nosix(K):
@@ -283,8 +282,8 @@ def nosix(K):
 def sevenoreleven(K):
     """A seven on the felt, and the two totals that pay."""
     pair(K, 3, 4, -0.85, 1.95, ("ivory", "red"), 0.0, 2.55)
-    K.plaque("7", -2.75, 1.15, 1.6, 1.5, "#ffd04a")
-    K.plaque("11", 2.75, 1.15, 1.9, 1.5, "#ffd04a")
+    K.plaque("7", -3.45, 0.2, 1.6, 1.7, "#ffd04a")
+    K.plaque("11", 3.45, 0.2, 1.8, 1.7, "#ffd04a")
 
 
 def dicerun(K):
@@ -309,7 +308,8 @@ def rollingdie(K):
     for i in range(-3, 4):
         for j in range(-1, 2):
             G.box((1.14, 1.14, 0.08), G.lacquer("#5a1a46" if (i + j) % 2 else "#7a2a60", 0.4), (i * 1.18 - 0.6, j * 1.18, 0.04), round_=0.03)
-    K.trail([(-4.0, -1.18, 0.2), (-2.96, -1.0, 0.25), (-2.96, 0.0, 0.3), (-1.78, 0.05, 0.35), (-0.9, 0.0, 0.5)], 0.14)
+    for n, (i, j) in enumerate(((-3, -1), (-2, -1), (-2, 0), (-1, 0))):  # the squares it has rolled over, the latest brightest
+        G.box((1.0, 1.0, 0.04), K.glow_mat("#ffc040", 0.35 + 0.4 * n), (i * 1.18 - 0.6, j * 1.18, 0.1), round_=0.02)
     K.die(4, -0.55, -0.1, 2.1, 30, "red", z=1.75, tip=(-10, 18))
     K.plaque("21", 3.2, 0.2, 1.9, 1.7, "#ffd04a")
 
