@@ -3,6 +3,10 @@
 - The Arcade page's numbers are laid out as cards.
 - Small fixes on "Your numbers": nothing said twice, recent unlocks say today, and the link to a game looks like a link.
 
+## Games lane: Frog Pond's labels (2026-12-24)
+
+- The "8 in 16" line on Frog Pond's bet buttons is larger and easier to read.
+
 ## Games lane: Chuck-a-Luck on a small phone (2026-12-24)
 
 - On a 320 px phone, Chuck-a-Luck's six number buttons are 44 px wide again, a comfortable tap target.
