@@ -88,7 +88,10 @@ columns that split one set of outcomes add up to it (10 more are separate bets, 
 stays until the next race. Baccarat's table rail covered the Road beads; fixed in `css/baccarat.css`. Audit clean, fold check 0.
 (36) DONE: result screens of 32 more games looked at (animated ones first): every picture agrees with its result line; Elevator Stops said
 "lift" (fixed).
-Next: (37) the same look at 1280 px wide, where layouts differ.
+(37) DONE: the same look at 1280 px: results agree with pictures.
+(38) DONE, found by (37): picker rows were dark bars 900 px and wider around a 520 px board; held to the board's width at 700 px up
+(end of `css/app.css`, cross-lane note). Slot marquees and Keno's pay strip stay wide by design.
+Next: (39) run `--narrow`, `--meddle` and the word scan again after other lanes' changes to shared screens.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
