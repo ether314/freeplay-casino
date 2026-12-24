@@ -15,6 +15,8 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const HEADERS = Object.fromEntries(JSON.parse(read('firebase.json')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
+// the table backdrop of a family: bg-<family>.webp, except the wheels family, whose own backdrop is css/families/wheels.css's (family_wheels.py)
+const ownBackdrop = (family) => (family === 'wheels' ? 'families/wheels/backdrop.webp' : `bg-${family}.webp`);
 const FAMILY_NAMES = ['cards', 'dice', 'wheels', 'slots', 'arcade', 'numbers'];
 const TOKENS = ['--gold', '--gold2', '--gold3', '--line', '--panel', '--gold-text', '--display', '--isle-bg'];
 
@@ -73,9 +75,9 @@ async function look({ id, theme, tokens }) {
     view.dataset.family = family;
     const art = (v) => (v.match(/url\([^)]*\)/g) || []).join();
     parts.forEach((el, i) => {
-      const ours = on[i].includes('/assets/family/');
+      const ours = on[i].includes('/assets/family/') || on[i].includes('/assets/families/');
       if (ours) cloth++;
-      if (ours ? off[i] !== 'none' || !on[i].includes(`bg-${family}.webp`) : art(on[i]) !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
+      if (ours ? off[i] !== 'none' || !on[i].includes(ownBackdrop(family)) : art(on[i]) !== art(off[i])) out.push(`the family changed the art of ${name(el)}`);
     });
   }
   return { out: out.slice(0, 3), isles: isles.length, cloth };
