@@ -360,6 +360,24 @@ server.listen(0, async () => {
   }
   ok('colorruns: the cut gems');
 
+  // Bucket Pick's buckets are the pail renders (css/pailskin.css): purple waiting, gilt where the ball lands
+  {
+    const page = await open('bucketpick', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/pailskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('bucketpick: css/pailskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForTimeout(600);
+    await page.locator('.bkt-bucket').nth(2).click();
+    await page.waitForFunction(() => document.querySelector('.bkt-bucket.landed'), null, { timeout: 8000 }).catch(() => fail('bucketpick: the ball did not land'));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.bkt-bucket')].filter((e) => !getComputedStyle(e).backgroundImage.includes('pieces/pails.webp') || (e.classList.contains('landed') && !e.classList.contains('won') && getComputedStyle(e).backgroundPositionX !== '33.3333%')).length);
+    if (bad) fail(`bucketpick: ${bad} buckets show the wrong pail`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/pails.webp'] !== 200) fail(`bucketpick: assets/pieces/pails.webp came back ${page.hits['/assets/pieces/pails.webp']}`);
+    if (page.errs.length) fail(`bucketpick: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('bucketpick: the pails');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

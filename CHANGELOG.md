@@ -2,6 +2,10 @@
 
 - Daily totals show the last seven days, with a button for the rest.
 
+## Art lane: real pails for Bucket Pick (2026-12-24)
+
+- Bucket Pick's buckets are enamel pails with brass rims: gilt where the ball lands, green for a win.
+
 ## Features lane: a restored export keeps today's progress (2026-12-24)
 
 - A progress file now carries today's table-challenge count and your last mini-game.
