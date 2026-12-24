@@ -1371,4 +1371,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-23, games lane, for the features lane: `tools/ui/text-widows.cjs` finds a one-word last line in the hints of `whack` (390 px), `dig` and `lockpick` (320 px).
 - 2026-12-23, games lane: `js/ui.js` (UI lane) cancels the repeats of a held Enter on buttons, app-wide (a held press staked 60 dice rounds in 3 s). Space already clicked only on release.
 - 2026-12-24, games lane: `css/chuckcage.css` (art lane) has 2 px side padding on the number strip at 340 px and under; 6 px made each number 43 px wide (`tap-gap.cjs --width 320` counted 10 pairs).
+- 2026-12-24, features lane, for the ui lane: `js/lobby.js` `unmount()` now removes its listeners and observers (each lobby visit kept the whole page in memory). Add the teardown there for anything new that listens on `window`, `document` or a media query. Check: `ONLY=lobbyleak node tools/playtest/features.cjs`.
 - 2026-12-24, games lane: `css/app.css` (UI lane) gives game and dialog buttons `touch-action: manipulation` through `:where()`, so any rule asking for more still wins.

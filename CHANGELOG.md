@@ -2,6 +2,15 @@
 
 - Tapping Deal or Roll quickly on an iPhone no longer zooms the page. Pinch to zoom still works.
 
+## Features lane: a lighter lobby (2026-12-24)
+
+- Going back to the lobby again and again no longer uses more and more memory.
+
+## Features lane: tidier numbers (2026-12-24)
+
+- The Arcade page's numbers are laid out as cards.
+- Small fixes on "Your numbers": nothing said twice, recent unlocks say today, and the link to a game looks like a link.
+
 ## Games lane: Frog Pond's labels (2026-12-24)
 
 - The "8 in 16" line on Frog Pond's bet buttons is larger and easier to read.

@@ -3141,6 +3141,56 @@ const scenarios = {
     if (process.env.SHOTS) await page.locator('.pg-games').screenshot({ path: `${process.env.SHOTS}/gamesort.png` });
   },
 
+  async achsummary(t) {
+    // When every achievement XP came this week the number is said once; the recent list says today; the play link looks like one.
+    const page = await t.page({ seed: { achievements: { 'first-round': Date.now() - 1000, 'first-win': Date.now() - 900 }, stats: { rounds: 1, wins: 1 }, arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } }, settings: { quietToasts: true } } });
+    await open(page, t.base, '#/progress');
+    const facts = ((await page.locator('.pg-ach-facts').textContent()) || '').trim();
+    t.check('the XP from achievements is said once', (facts.match(/ XP from achievements/g) || []).length === 1, facts);
+    const recent = await page.locator('.pg-recent-list li span').allTextContents();
+    t.check('recent unlocks say today', recent.length >= 2 && recent.every((x) => /today$/.test(x)), JSON.stringify(recent));
+    const link = page.locator('.pg-next-play a');
+    t.check('the next achievement’s game is an underlined link', (await link.count()) === 1 && (await link.evaluate((e) => getComputedStyle(e).textDecorationLine)) === 'underline');
+  },
+
+  async arcadetiles(t) {
+    // The arcade numbers sit as cards that keep their words inside them, at a phone and a desktop width.
+    for (const width of [320, 1280]) {
+      const page = await t.page({ seed: { arcade: { best: { catch: 130, whack: 40 }, plays: 8, counts: { catch: 4, whack: 4 }, xp: 170 }, stats: { picks: 3 } }, width });
+      await open(page, t.base, '#/arcade');
+      const got = await page.locator('.arcade-stats').evaluate((s) => {
+        const cards = [...s.querySelectorAll('p')].filter((p) => p.getClientRects().length);
+        const out = cards.filter((p) => p.scrollWidth > p.clientWidth + 1).map((p) => p.textContent.slice(0, 30));
+        return { cards: cards.length, carded: cards.every((p) => parseFloat(getComputedStyle(p).borderTopLeftRadius) >= 10), out, wide: document.documentElement.scrollWidth - innerWidth };
+      });
+      t.check(`at ${width}: each number is a card with its words inside`, got.cards >= 9 && got.carded && !got.out.length && got.wide <= 0, JSON.stringify(got));
+      if (process.env.SHOTS) await page.locator('.arcade-stats').screenshot({ path: `${process.env.SHOTS}/tiles-${width}.png` });
+      await page.context().close();
+    }
+  },
+
+  async lobbyleak(t) {
+    // Going to the lobby and back frees the lobby: no elements or listeners pile up, with no pointer or key used.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/');
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Performance.enable');
+    const measure = async () => {
+      for (let i = 0; i < 2; i++) { await cdp.send('HeapProfiler.collectGarbage'); await page.waitForTimeout(200); }
+      const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((x) => [x.name, x.value]));
+      return { nodes: m.Nodes, listeners: m.JSEventListeners };
+    };
+    const cycle = async () => {
+      for (const hash of ['#/dice', '#/']) { await page.evaluate((h) => { location.hash = h; }, hash); await page.waitForTimeout(250); }
+    };
+    await cycle();
+    await cycle();
+    const a = await measure();
+    for (let i = 0; i < 6; i++) await cycle();
+    const b = await measure();
+    t.check('six lobby visits keep nothing behind', b.nodes - a.nodes < 1500 && b.listeners - a.listeners < 20, JSON.stringify({ before: a, after: b }));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
