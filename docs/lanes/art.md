@@ -17888,3 +17888,10 @@ Open for any art session, seen in round 3's screenshots, not claimed: (a) the li
 DONE session 1: Bucket Pick's pails (tools/assets/pails.py, css/pailskin.css; check: stage-skin --only felt).
 
 TAKEN session 1 (2026-12-24): Pick a Suit's four suit buttons as rendered porcelain tiles.
+
+## Asset queue (bold-lovelace, round 4, 2026-12-24)
+
+1. The lines between the coins on Tree Height, Heap Swaps and Pairing Up are flat strokes: drawn as silver wire, gold when lit. Check: those three tests and screenshots.
+2. Winning rows on the other pay tables: find the flat-block ones and light them as Video Poker's is. Check: screenshots at 390 px, the games' tests.
+
+TAKEN bold-lovelace (2026-12-24): round 4 items 1 and 2.
