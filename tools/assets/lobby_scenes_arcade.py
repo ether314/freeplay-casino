@@ -54,7 +54,7 @@ def penalty(G):
 
 def strike(G):
     """The high striker: the puck flying up its board toward the brass bell, and the mallet that sent it."""
-    G.studio(10, 10.0, (0, 0, 2.6))
+    G.studio(10, 10.5, (0, 0, 2.75))
     pad(G, 9.0, 3.2, "#5a1a8a")
     x = -1.9
     G.box((1.9, 0.4, 4.0), G.walnut(), (x, 0.3, 2.2), round_=0.14)
@@ -149,7 +149,7 @@ def pachinko(G):
 
 def marbles(G):
     """Glass marbles racing down the zig-zag of wooden ramps to the checkered line."""
-    G.studio(14, 9.4, (0, 0, 2.3))
+    G.studio(14, 10.2, (0, 0, 2.55))
     wood, brass = G.maple(), G.brass()
     runs = (((-4.3, 4.55), (2.6, 3.55)), ((4.3, 3.05), (-2.6, 1.9)), ((-4.3, 1.5), (2.3, 0.5)))
     for (ax, az), (bx, bz) in runs:
@@ -162,7 +162,7 @@ def marbles(G):
         (ax, az), (bx, bz) = runs[run]
         x, z = ax + (bx - ax) * t, az + (bz - az) * t + 0.17 + r
         G.sphere(r, G.mat(color, 0.02, coat=1.0, emit=0.12), (x, -0.2, z))
-        G.tube([(x - r * 0.6, -0.2 - r * 0.8, z - r * 0.15), (x, -0.2 - r * 1.02, z + r * 0.12), (x + r * 0.6, -0.2 - r * 0.8, z - r * 0.02)], r * 0.09, G.lacquer("#ffffff", 0.1))
+        G.sphere(r * 0.16, G.lacquer("#ffffff", 0.05), (x - r * 0.38, -0.2 - r * 0.85, z + r * 0.38))
 
     roll(0, 0.14, "#e8203c")
     roll(0, 0.62, "#1878f0")
@@ -244,7 +244,7 @@ def pickbox(G):
 
 def ringecho(G):
     """The twelve-part ring: the landed segment lifted in gold, its two neighbors echoing it."""
-    G.studio(52, 9.4, (0, -0.05, 0.35))
+    G.studio(52, 10.0, (0, -0.1, 0.35))
     G.cyl(3.55, 0.35, G.walnut(), (0, 0, 0.18), round_=0.1)
     G.ring(3.5, 0.11, G.gold(0.2), (0, 0, 0.37))
     values = ("0.1", "0", "0.3", "0", "0.6", "0", "0.3", "0", "0.1", "0", "4.36", "0")
@@ -264,7 +264,7 @@ def ringecho(G):
 
 def compasspick(G):
     """The brass compass with its eight points and the two-colored needle swinging."""
-    G.studio(52, 9.0, (0, -0.1, 0.45))
+    G.studio(52, 10.0, (0, -0.15, 0.4))
     G.cyl(3.45, 0.55, G.gold(0.2), (0, 0, 0.28), round_=0.18)
     G.cyl(3.0, 0.1, G.lacquer("#fff4dc", 0.3), (0, 0, 0.57))
     G.ring(3.05, 0.14, G.brass(), (0, 0, 0.62))
@@ -329,7 +329,7 @@ def colorruns(G):
 
 def orbitmatch(G):
     """Two rings of symbols, one inside the other, with the matching pair lined up under gold."""
-    G.studio(56, 9.0, (0, -0.15, 0.4))
+    G.studio(56, 10.4, (0, -0.15, 0.35))
     G.cyl(3.55, 0.3, G.lacquer("#141040", 0.2), (0, 0, 0.15), round_=0.1)
     for R in (3.5, 2.05):
         G.ring(R, 0.08, G.gold(0.2), (0, 0, 0.32))
