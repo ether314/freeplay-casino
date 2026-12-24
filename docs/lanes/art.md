@@ -17858,3 +17858,4 @@ TAKEN session 1 (2026-12-24): the four gem sprites (gem-diamond/gold/ruby/emeral
 DONE session 1: the four gem sprites are path-traced (tools/assets/gems-refract.py; same names, sizes and boxes). game-pieces.py's brilliant() sprites are superseded: do not re-run p_gem_diamond/p_gem_gold over them.
 
 TAKEN session 1 (2026-12-24): the lobby covers that show loose gems (mines, catch, whack, bracketpick, horses) with refracting stones.
+DONE session 1: the gem covers (mines, catch, whack, bracketpick; horses shows no gems). glass() in game-covers.py is the stone for any cover: a mirror-metal cut read flat, plain glass read pale, a glow read plastic; its own reflected-ray studio is what works.
