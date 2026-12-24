@@ -2,6 +2,10 @@
 
 On a 320 px phone, Ring Echo and Ring Echo Boost could slide sideways once the ring had turned. The ring now stays inside the screen.
 
+## Art lane: tiles and plaques for Pick a Rank and Pick a Color (2026-12-24)
+
+- Ranks are printed on porcelain tiles that turn gold when chosen; Black and Red are lacquer plaques with gold rims.
+
 ## Features lane: less scrolling on Your numbers (2026-12-24)
 
 - On a phone, mini-game totals sit two to a row, and the Today card drops each explanation once you have claimed it.

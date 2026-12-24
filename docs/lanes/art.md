@@ -17899,3 +17899,4 @@ TAKEN bold-lovelace (2026-12-24): round 4 items 1 and 2.
 DONE session 1: Pick a Suit's tiles (tools/assets/suit-tiles.py, css/suittileskin.css; check: stage-skin --only felt). suit-tiles.py's pip() builds any suit as a solid for later pieces.
 
 TAKEN session 1 (2026-12-24): the Pick a Rank and Pick a Color buttons (porcelain tiles, lacquer plaques). Next after that: Bracket's flat cards, then a fresh flat scan.
+DONE session 1: Pick a Rank's tiles and Pick a Color's plaques (tools/assets/rank-tiles.py, css/ranktileskin.css). suit-tiles.py's stage() and slab() make any further tile or plaque.

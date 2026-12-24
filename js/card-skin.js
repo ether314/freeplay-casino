@@ -82,6 +82,7 @@ const STAGES = [
   ['.bkt-peg', 'css/pegskin.css'], // Bucket Pick: Plinko's studs (css/pegskin.css)
   ['.bkt-buckets', 'css/pailskin.css'], // Bucket Pick's pails (css/pailskin.css)
   ['.game.picksuit .pr-ranks, .game.picksuitboost .pr-ranks', 'css/suittileskin.css'], // Pick a Suit's tiles (css/suittileskin.css)
+  ['.game.pickrank .pr-ranks, .game.pickrankboost .pr-ranks, .game.pickcolor .pr-ranks, .game.pickcolorboost .pr-ranks', 'css/ranktileskin.css'], // css/ranktileskin.css
   ['.pkl-street', 'css/lotskin.css'], // Parking Lot: rendered cars from above (css/lotskin.css)
   ['.trp-rope', 'css/ropeskin.css'], // Tightrope: the hemp rope and a gold ball (css/ropeskin.css)
   ['.sch-row', 'css/chairskin.css'], // Seating Chart: rendered velvet chairs (css/chairskin.css)

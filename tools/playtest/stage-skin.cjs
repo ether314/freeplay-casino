@@ -393,6 +393,22 @@ server.listen(0, async () => {
   }
   ok('picksuit: the suit tiles');
 
+  // Pick a Rank's buttons are blank porcelain tiles and Pick a Color's are lacquer plaques (css/ranktileskin.css); the chosen rank turns gilt
+  for (const [route, sheet] of [['pickrank', 'rank-tiles'], ['pickcolor', 'color-plaques']]) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/ranktileskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/ranktileskin.css did not load`));
+    await page.locator('.pr-rank').nth(1).click();
+    const bad = await page.evaluate((name) => [...document.querySelectorAll('.pr-rank')].filter((e) => !getComputedStyle(e).backgroundImage.includes(`pieces/${name}.webp`)).length, sheet);
+    if (bad) fail(`${route}: ${bad} buttons are not the render`);
+    const x = await page.locator('.pr-rank').nth(1).evaluate((e) => getComputedStyle(e).backgroundPositionX);
+    if (x !== '100%') fail(`${route}: the second button reads ${x}, not its own cell`);
+    await page.waitForTimeout(300);
+    if (page.hits[`/assets/pieces/${sheet}.webp`] !== 200) fail(`${route}: assets/pieces/${sheet}.webp came back ${page.hits[`/assets/pieces/${sheet}.webp`]}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('pickrank, pickcolor: the tiles and plaques');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');
