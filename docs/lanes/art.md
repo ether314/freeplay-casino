@@ -18018,3 +18018,5 @@ TAKEN galileo (2026-12-24): the dead assets/machine/roulette-wheel* cleanup, and
 
 TAKEN session 1 (2026-12-24): the unlit result-band boxes (.cr-band, .gt-band and the rest), as lacquer tabs under the lamp skin.
 DONE session 1: the result-band tabs (css/lampskin.css).
+
+TAKEN session 1 (2026-12-24): the mode toggles (.dice-mode: Heads/Tails, Roll under/over, mines count, suit buttons) onto the lacquer plaques, except Dragon Tiger's felt boxes.
