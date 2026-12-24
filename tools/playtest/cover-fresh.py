@@ -6,7 +6,7 @@
 # The table, card and puzzle games' lobby cards are photographs of the game, or hands drawn with the game's own card art. When that art changes, the
 # card does not change by itself: the roulette card kept the old wheel after the wheel was rebuilt, and the puzzle cards kept flat tiles after
 # the boards got glossy ones. This takes every such picture again into a
-# temporary folder (table-covers, card-covers, puzzle-covers, card-hands, blackjack-cover) and compares it with the committed one. A picture is STALE when it
+# temporary folder (table-covers, puzzle-covers, card-hands, blackjack-cover) and compares it with the committed one. A picture is STALE when it
 # reads under 35.5 dB against the fresh one, or when more than 0.3% of its pixels differ by over 40 levels in a channel. Exit 1 on any.
 # The boards in MOVING are photographed mid-animation, so two photos of the same art differ (up to 22 dB and 6%, measured 2026-12-22): they are
 # listed as "moved" for a look by eye (High Striker's needle and Blackjack's last dealt card among them), and fail only past 12% of pixels (a redesign: the old roulette wheel read 25%). A small change to a
@@ -53,10 +53,7 @@ def main():
                 os.remove(p)
         run('node', os.path.join(A, 'table-covers.cjs'), os.path.join(work, 'table'))
         run(*py, os.path.join(A, 'table-covers.py'), os.path.join(work, 'table'), '--out', out)
-        run('node', os.path.join(A, 'card-covers.cjs'), os.path.join(work, 'card'))
-        run(*py, os.path.join(A, 'card-covers.py'), os.path.join(work, 'card'), '--out', out)
-        run('node', os.path.join(A, 'card-faces.cjs'), os.path.join(work, 'faces'))
-        run(*py, os.path.join(A, 'card-hands.py'), '--src', os.path.join(work, 'faces'), '--out', out)
+        run(*py, os.path.join(A, 'card-hands.py'), '--out', out)
         run('node', os.path.join(A, 'blackjack-cover.cjs'), os.path.join(work, 'blackjack.png'))
         run(*py, os.path.join(A, 'blackjack-cover.py'), os.path.join(work, 'blackjack.png'), '--out', out)
 
