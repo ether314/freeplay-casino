@@ -260,6 +260,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **The README describes progress (2026-12-24).** A short section on XP, the daily and weekly claims, achievements, Your
+  numbers, export and reset; and the Free play paragraph no longer says the nine mini-games go unrecorded.
+
 - **The features check, faster and steadier (2026-12-24).** It now names its 15 slowest scenarios (stderr). Full run 344 to
   311 s: `midnight` jumps one tick instead of replaying two minutes of frames, `toastclear` runs its sizes side by side
   (108 to 33 s), the card checks are two scenarios. `dighints` plays again when luck leaves no empty cell (it failed one
