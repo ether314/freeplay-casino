@@ -43,8 +43,14 @@ async function held(page, read, settle, hold) {
 
 async function arcade(page, id) {
   const read = () => page.locator('.mg').evaluate((el) => el.outerHTML);
-  await page.locator('.mg-overlay button', { hasText: 'Start' }).click({ timeout: 10000 });
-  await due(page);
+  const start = page.locator('.mg-overlay button', { hasText: 'Start' });
+  await start.click({ trial: true, timeout: 10000 }); // waits until it can be pressed
+  // Start and the minute of play in one step: the check looks once a second, and Gem Echo's sequence is over in little more.
+  await start.evaluate(async (button) => {
+    const m = await import('/js/store.js');
+    button.click();
+    for (let i = 0; i < 60; i++) m.tickSecond();
+  });
   await dialogUp(page);
   // longer than a whole Quick Draw wait; the settle lets short flashes clear
   const { before, after } = await held(page, read, 1200, 6000);
