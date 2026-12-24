@@ -1,4 +1,4 @@
-/* The shape pieces of Cluster Pop and Pair Flip as cut stones in gold (art lane, tools/assets/cut-gems.py). The shapes are the games' color-blind cue and
+/* The shape pieces of Cluster Pop, Pair Flip and three tile boards as cut stones in gold (art lane, tools/assets/cut-gems.py). The shapes are the games' color-blind cue and
    stay as they are. The characters stay in the page for screen readers and tests. Forced-colors mode keeps them. */
 @media (forced-colors: none) {
   /* Cluster Pop: each stone covers the flat shape pressed into its forge tile (css/slotskin.css) */
@@ -19,4 +19,13 @@
   html body .pfl-tile.up:is(.s3, .s4, .s5) b { background-image: url(../assets/pieces/cut-gems-more.webp); }
   html body .pfl-tile.up.s4 b { background-position: 100% 0; }
   html body .pfl-tile.up.s5 b { background-position: 50% 0; }
+
+  /* Chain React, Mirror Run and Domino Links: the letter over its stone */
+  html body :is(.crx-tile, .mr-tile, .dml-end):has(> i.gs) { flex-direction: column; justify-content: center; gap: 1px; line-height: 1; }
+  html body :is(.crx-tile, .mr-tile, .dml-end) > i.gs {
+    display: block; width: 76%; max-width: 30px; aspect-ratio: 1; overflow: hidden; font-style: normal; font-size: 0; color: transparent; text-shadow: none;
+    background: url(../assets/pieces/cut-gems.webp) 0 0 / 300% 100% no-repeat;
+  }
+  html body :is(.crx-tile.s1, .mr-tile.s1, .dml-end.c1) > i.gs { background-position: 50% 0; }
+  html body :is(.crx-tile.s2, .mr-tile.s2, .dml-end.c2) > i.gs { background-position: 100% 0; }
 }

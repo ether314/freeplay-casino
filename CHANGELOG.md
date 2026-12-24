@@ -6,6 +6,11 @@
 
 Pick a Rank, Pick a Suit, First Tail and Repeat Roll (and their Boosts) had the Deal, Flip or Roll button a few pixels below the screen on a phone held sideways.
 
+## Art lane: jewels and lamps on five more tile games (2026-12-24)
+
+- Chain React, Mirror Run and Domino Links show each letter over its cut stone.
+- Bit Flip's bits are lamps that light; Lattice Walk's winning stones carry a struck star.
+
 ## Art lane: cut stones on Cluster Pop and Pair Flip (2026-12-24)
 
 - The shapes are now rendered jewels in gold settings: ruby, sapphire, emerald, topaz, amethyst and aquamarine.

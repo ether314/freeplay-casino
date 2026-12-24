@@ -1409,4 +1409,6 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art (bold-lovelace): js/games/starpair.js marks a turned tile with `data-face` (star, blank) so css/tileartskin.css can draw the star.
 - 2026-12-24, games lane -> ui lane: css/app.css (end) joins each game's picker row and the row under it into one dark board (games item 40), 500 px tall and up.
 - 2026-12-24, games lane -> ui lane: css/app.css (end) trims picker margins on short sideways screens for pickrank, picksuit, firsttail, repeatroll (games item 41).
+- 2026-12-24, art (bold-lovelace): chainreact.js, mirrorrun.js and dominolinks.js wrap the shape character in `<i class="gs">` so css/shapegemskin.css can draw a cut stone; textContent is unchanged.
+
 - 2026-12-24, features lane: the phone wrap fix in `css/chestskin.css` is withdrawn; the art lane's own (`nowrap` from 601 px only) does the same.
