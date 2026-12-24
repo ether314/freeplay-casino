@@ -96,7 +96,7 @@ export function mountFiveCardDeal(root, ctx, { pay, title, subtitle, note }) {
       sfx('win');
       message.className = 'dice-message win';
       message.textContent = `${name}! You win ${fmt(ret - stake)}.`;
-      if (PAY[key] >= 40) {
+      if (pay[key] >= 40) {
         coinShower(90);
         if (ret >= 10 * stake) winBanner(key === 'STRAIGHT_FLUSH' ? 'STRAIGHT FLUSH' : 'BIG HAND', ret - stake);
       }
