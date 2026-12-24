@@ -1,3 +1,8 @@
+## Features lane: large text in mini-games (2026-12-24)
+
+- With very large text, a mini-game's board grows so that "Start" and "Play again" are always in view.
+- In high-contrast mode, the board no longer shows through the words on a mini-game's card.
+
 ## Games lane: pays you can read (2026-12-24)
 
 - Lucky Five and Lucky Five Boost now show their pay table: they paid without ever saying what.

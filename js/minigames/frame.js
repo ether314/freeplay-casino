@@ -156,6 +156,14 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const overlay = h('div', { class: 'mg-overlay', tabindex: '-1', role: 'group' });
   const ready = h('p', { class: 'mg-ready', 'aria-hidden': 'true', hidden: true, text: 'Get ready…' });
   const stage = h('div', { class: 'mg-stage' }, board, overlay, ready);
+  // With large text a card can be taller than the board, and its button is then out of sight below an inner scroll. The
+  // board grows to hold it instead; a card that fits changes nothing.
+  const fitCard = () => {
+    stage.style.minHeight = '';
+    if (!overlay.hidden && overlay.scrollHeight > overlay.clientHeight + 1) stage.style.minHeight = `${overlay.scrollHeight + stage.offsetHeight - stage.clientHeight}px`;
+  };
+  const cardSize = typeof ResizeObserver === 'function' ? new ResizeObserver(() => requestAnimationFrame(fitCard)) : null;
+  cardSize?.observe(overlay);
   // what a screen reader is told: a round's result, and what a game says while it runs. The card alone is silent unless the
   // focus happens to move to it.
   const voice = h('p', { class: 'sr-only mg-voice', role: 'status' });
@@ -216,6 +224,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   calm();
   const offCalm = store.subscribe(calm);
   const dispose = () => {
+    cardSize?.disconnect();
     offCalm();
     document.removeEventListener('visibilitychange', checkAway);
     watcher.disconnect();
@@ -269,6 +278,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     overlay.setAttribute('aria-label', heading);
     overlay.hidden = false;
     board.inert = true;
+    for (const part of overlay.children) cardSize?.observe(part);
     if (onBoard) overlay.focus({ preventScroll: true });
     if (played) say(`${heading}. ${text}${beat ? ` ${beat}` : ''}`); // not the start card: it is read where it stands
   };
@@ -286,6 +296,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const hide = () => {
     const fromCard = overlay.contains(document.activeElement);
     overlay.hidden = true;
+    stage.style.minHeight = ''; // at once: a game measures its board as the round starts
     board.inert = false;
     say('');
     played = true;

@@ -88,7 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- With the browser's text size at 200% at 390, the lane's screens lose no words and do not scroll sideways. Check: `bigtext`.
 - Forty rounds of Play again in one visit pile up no elements or listeners. Check: `replayleak`.
 - In German, Arabic and Japanese locales, dates and times on Progress fit and nothing reads "Invalid". Check: `locales`.
 - With a full save, a filter press on Progress redraws in under 100 ms on a 4x slower processor. Check: `redraw`.
@@ -269,6 +268,10 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Large text and high contrast on the cards (2026-12-24).** At 200% text the Start button sat below an inner scroll;
+  the board now grows to hold a card that does not fit (`frame.js` `fitCard`, nothing changes when it fits). In forced
+  colors the card's gradient dimming vanished and the board showed through the words; it is solid there now. Checks:
+  `bigtext`, `forced`.
 - **More probes, nothing to fix (2026-12-24).** Reduce-motion stillness, Tab order, turning the phone mid-round, Sound
   off, and the save after 600 rounds. Checks: `stillness`, `taborder`, `rotate`, `muted`, `savesize`.
 - **OPEN, intermittent: `toaststack` at 1280 (2026-12-24 02:4x).** In two full runs in a row no two pop-ups were up

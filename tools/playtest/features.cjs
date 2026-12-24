@@ -3290,6 +3290,9 @@ const scenarios = {
     await page.locator('.arcade-near').click();
     await page.mouse.move(0, 0);
     t.check('the sort toggle shows when it is on', (await toggle()) !== before, `${before} ${await toggle()}`);
+    await open(page, t.base, '#/whack');
+    const card = await page.locator('.mg-overlay').evaluate((o) => getComputedStyle(o).backgroundColor);
+    t.check('a game’s card is solid: the board does not show through it', /^rgb\(/.test(card), card);
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/forced-prog.png`, fullPage: true });
   },
 
@@ -3680,6 +3683,26 @@ const scenarios = {
       return { history: JSON.parse(text).history.length, kb: Math.round(text.length / 1024) };
     });
     t.check('history stays at 200 and the save stays small', got.history === 200 && got.kb < 100, JSON.stringify(got));
+  },
+
+  async bigtext(t) {
+    // The browser's text size at 200% (WCAG 1.4.4) on a 390 px phone: words are not cut off and nothing scrolls sideways.
+    const page = await t.page({ seed: { xp: 900, achievements: { 'first-round': 5 }, arcade: { best: { catch: 130, whack: 40, memory: 100, stack: 12 }, plays: 4, counts: { catch: 1, whack: 1, memory: 1, stack: 1 } }, history: [{ t: Date.UTC(2026, 2, 2, 10), k: 'bet', g: 'dice', a: 100, b: 9900 }] }, width: 390 });
+    for (const route of ['progress', 'arcade', 'whack', 'stack', 'lockpick', 'memory', 'catch', 'strike', 'echo', 'reaction', 'dig']) {
+      await open(page, t.base, '#/' + route);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      await page.waitForTimeout(500);
+      const got = await clippedWords(page);
+      t.check(`${route}: text at 200% is all there`, got.bad.length === 0 && got.wide <= 0, JSON.stringify(got));
+      if (await page.locator('.mg-overlay:not([hidden])').count()) {
+        const hidden = await page.locator('.mg-overlay').evaluate((o) => o.scrollHeight - o.clientHeight);
+        t.check(`${route}: the whole start card shows at 200%, with no inner scroll`, hidden <= 1, `${hidden} px out of sight`);
+        await page.locator('.mg-overlay button', { hasText: 'Start' }).click();
+        const tall = await page.locator('.mg-stage').evaluate((s) => s.style.minHeight);
+        t.check(`${route}: once playing, the board is its own size again`, tall === '', tall);
+      }
+      if (process.env.SHOTS && (got.bad.length || got.wide > 0)) await page.screenshot({ path: `${process.env.SHOTS}/bt-${route}.png` });
+    }
   },
 
   async echolead(t) {
