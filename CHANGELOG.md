@@ -2,6 +2,10 @@
 
 - In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
 
+## Art lane: a crown for Video Poker's big wins (2026-12-24)
+
+- Four of a kind, a straight flush and a royal flush at Video Poker now crown the win banner with a jeweled crown.
+
 ## Art lane: rosettes for the weekly challenges (2026-12-24)
 
 - Each weekly challenge wears a prize rosette in its own color: purple for wagering, blue for mini-games, green for table rounds, red for wins.
