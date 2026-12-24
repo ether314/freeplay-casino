@@ -18,6 +18,10 @@ On a phone held sideways (667 by 375 or 844 by 390), about 65 games had their ma
 
 - Dart Aim's board is a tournament board of red, green, black and cream bristle with a steel wire spider.
 
+## Art lane: the seven sin machines have rendered stages (2026-12-24)
+
+- Behind the reels of Pride, Greed, Wrath, Envy, Sloth, Gluttony and Lust was a flat gradient with a few lines. Each now has a theater set in its own color: a sunburst wall, velvet drapes and a gold-fringed valance, and the machine's symbol on a gilded pedestal at each side.
+
 ## Art lane: jeweled tile backs for Tile Flip and Pair Flip (2026-12-24)
 
 - The face-down tiles are violet lacquer inlaid with a gold sunburst round a ruby; Tile Flip turns up ivory, and gilt for the tiles that count.
