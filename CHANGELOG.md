@@ -1,3 +1,7 @@
+## Games lane: American spelling (2026-12-24)
+
+Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now use American spelling in what you read ("center", "toward", "color").
+
 ## Games lane: Ring Echo fits a narrow phone (2026-12-24)
 
 On a 320 px phone, Ring Echo and Ring Echo Boost could slide sideways once the ring had turned. The ring now stays inside the screen.

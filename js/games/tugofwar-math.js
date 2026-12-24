@@ -5,7 +5,7 @@
 export const ROUNDS = 4;
 export const SETS = 1679616;
 /** The eleven bands of the flag's distance from the middle as text. */
-export const BANDS = ['Dead centre', '1 away', '2 away', '3 away', '4 away', '5 away', '6 to 7 away', '8 to 9 away', '10 to 11 away', '12 to 13 away', '14 or more away'];
+export const BANDS = ['Dead center', '1 away', '2 away', '3 away', '4 away', '5 away', '6 to 7 away', '8 to 9 away', '10 to 11 away', '12 to 13 away', '14 or more away'];
 
 /** Sets by band, counted in tools/simulate-tugofwar.mjs. */
 export const COUNTS = [135954, 266576, 251176, 227376, 197626, 164768, 232192, 124352, 54576, 19030, 5990];
