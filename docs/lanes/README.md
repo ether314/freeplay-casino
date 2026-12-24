@@ -229,6 +229,8 @@ of a few minutes.
   control that Tab never reaches, and any focused control with no outline (about two minutes; run it in the background).
 - `node tools/ui/return-text.cjs` compares each game screen's header return ("102% return") with the return its note states, at the header's own precision, on every route. `--paytable` does the same with each game's Paytable dialog, and `--lobby` with each lobby tile's "N% return". It exits 1 on a mismatch; a fix is a copy change in the game's file, named in the commit.
 - `node tools/ui/fold-check.cjs` opens every route at 390 by 844 px and prints each game whose main action button ends below the fold, and each stage whose gap above it is outside 8 to 24 px. `node tools/ui/title-sizes.cjs` counts the game titles' font sizes per width (at most two per width).
+- `node tools/ui/frame-spill.cjs [--widths N,N] [--ids a,b]` plays a round on each route and exits 1 when a card, die or tile reaches more than half way into a rendered frame
+  (a `border-image`: wood rim, brass rail). About five minutes a width, so give it one width per foreground run.
 - `node tools/ui/focus-return.cjs` opens "Your numbers" and each Paytable at 390 px, closes each with Escape, and checks that focus is back on the control that opened it. It exits 1 on any.
 - `node tools/ui/name-check.cjs` checks that every game screen's heading and Paytable title name the game its lobby tile names. It exits 1 on a mismatch.
 - `node tools/ui/small-text.cjs [--below 11]` counts the visible text under that size at 390 px on every route, and names the classes and sizes that account for it. It is a measurement and exits 0.

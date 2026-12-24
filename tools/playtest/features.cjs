@@ -4777,6 +4777,60 @@ const scenarios = {
     if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/arcadebig.png`, fullPage: true });
   },
 
+  async spill(t) {
+    // On the narrowest phone, at normal and at 200% text, no word leaves the box it sits in: on the lobby strip, Your
+    // numbers, Arcade and the nine games, with a full save and each game's top score. Sideways scroll alone misses this.
+    const best = { whack: 300, stack: 30, memory: 120, reaction: 400, catch: 500, echo: 204, strike: 150, lockpick: 100, dig: 90 };
+    const ids = Object.keys(best);
+    const each = (v) => Object.fromEntries(ids.map((id) => [id, v]));
+    const now = Date.now();
+    const seed = {
+      xp: 123456, balance: 5000, achievements: { 'first-round': now },
+      arcade: { best, plays: 9999, counts: each(1111), recent: Object.fromEntries(ids.map((id) => [id, Array(5).fill(best[id])])), bestOn: each('2026-02-20'), xp: 99999 },
+      games: Object.fromEntries(['dice', 'slots', 'blackjack', 'roulette', 'crash', 'hilo'].map((g) => [g, { rounds: 123456, wagered: 98765432, won: 87654321, biggest: 1234567 }])),
+      history: Array.from({ length: 200 }, (_, i) => ({ t: now - (200 - i) * 3600000, k: ['bet', 'win', 'claim'][i % 3], g: 'blackjack', a: 1234567, b: 98765432 })),
+      stats: { rounds: 123456, wagered: 98765432, won: 87654321, biggestWin: 1234567 },
+    };
+    for (const zoom of [100, 200]) {
+      const bad = [];
+      for (const route of ['', 'progress', 'arcade', ...ids]) {
+        const page = await t.page({ seed, width: 320 });
+        await open(page, t.base, '#/' + route);
+        if (zoom > 100) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+        for (const key of ['all-achievements', 'all-days']) if (await page.locator(`[data-k="${key}"]`).count()) await page.locator(`[data-k="${key}"]`).click();
+        if (route === 'arcade' && (await page.locator('.arcade-fold').isVisible())) await page.locator('.arcade-fold').click();
+        await page.waitForTimeout(500);
+        const found = await page.evaluate((lobby) => {
+          const scope = document.querySelector(lobby ? '.pg-strip' : '.view');
+          const out = [];
+          const walk = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            const el = n.parentElement;
+            if (!n.textContent.trim() || el.closest('.sr-only, [aria-hidden="true"], [hidden]') || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue;
+            let box = el; // the nearest ancestor that is a block of its own
+            while (box !== scope && /^inline$|contents/.test(getComputedStyle(box).display)) box = box.parentElement;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            const own = box.getBoundingClientRect();
+            if (own.width <= 2) continue;
+            const card = box.parentElement.closest('li, td, .pg-row, .pg-card, p, button, a')?.getBoundingClientRect();
+            const over = Math.max(0, ...[...range.getClientRects()].map((r) => Math.max(r.right - own.right, own.left - r.left, card ? r.right - card.right : 0)));
+            if (over > 2) out.push(`${String(box.className || box.tagName).slice(0, 24)} "${n.textContent.trim().slice(0, 20)}" +${Math.round(over)}`);
+          }
+          return [...new Set(out)].slice(0, 3);
+        }, route === '');
+        if (found.length) bad.push([route || 'lobby', found]);
+        if (ids.includes(route)) {
+          // the score boxes: label over value at normal size, one line each only when large text stacks them
+          const way = await page.locator('.mg-stat:visible').first().evaluate((e) => getComputedStyle(e).flexDirection);
+          if (way !== (zoom > 100 ? 'row' : 'column')) bad.push([route, `score boxes lie ${way}`]);
+        }
+        await page.context().close();
+      }
+      t.check(`at ${zoom}% text on a 320 px phone every word stays in its box`, bad.length === 0, JSON.stringify(bad));
+    }
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

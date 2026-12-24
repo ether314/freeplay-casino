@@ -18021,7 +18021,7 @@ DONE session 1: the result-band tabs (css/lampskin.css).
 
 TAKEN session 1 (2026-12-24): the mode toggles (.dice-mode: Heads/Tails, Roll under/over, mines count, suit buttons) onto the lacquer plaques, except Dragon Tiger's felt boxes.
 11. TAKEN bold-lovelace (2026-12-24): frame spill: no card, die or tile lies on a rendered frame at 320, 390, 768 and 1280 px (new scan tools/ui/frame-spill.cjs; video poker was the first case). Check: the scan exits 0.
-
+RESULT (item 11): shipped. tools/ui/frame-spill.cjs is clean on every route at 320, 390, 768 and 1280 px (180 frames); with the Video Poker fix removed it reports 18 to 21 px, so it sees the fault.
 - RESULT galileo (2026-12-24): the old lobby wheel is gone (five pictures, about 920 KB in the repo, its copies script, the tile render in `roulette-model.py` and the dead `.mini-wheel` rules). ref-check and art gate pass.
 
 TAKEN galileo (2026-12-24): the Pretty Girls reel symbols as rendered 3D busts (assets/girls/3d, tools/assets/girls-symbols.py).
@@ -18038,6 +18038,14 @@ TAKEN session 1 (2026-12-24): Combo Lock's dial up and down buttons as brass key
 - RESULT galileo (2026-12-24): the Pretty Girls symbols are rendered busts (`tools/assets/girls-symbols.py`, `assets/girls/3d`, about 108 KB on a phone). Reel check 30/30 cells, sprite ratio in band (new `girls` route), art gate passes.
 
 TAKEN galileo (2026-12-24): Ring Echo's wheel face (brass dividers, pins, the rendered crystal; css/dialskin.css).
+
+DONE session 1: the Combo Lock keys (tools/assets/combo-keys.py, css/combokeyskin.css).
+
+TAKEN session 1 (2026-12-24): Dial Window's twelve sector buttons as enamel discs in brass bezels.
+12. TAKEN bold-lovelace (2026-12-24): a struck gold laurel medal on the "Achievement unlocked" pop-ups.
+
+DONE session 1: the Dial Window sectors (tools/assets/sector-discs.py, css/sectorskin.css).
+
 - RESULT galileo (2026-12-24): Ring Echo's face dressed (`css/dialskin.css`); playtest, contrast on both ring games, ref-check and art gate pass.
   The two open items above it in the last survey were already done: the Gem Stack and Breaker skies were re-rendered on 2026-12-23, and the pusher reads well with coins on it.
   A second survey with 54 puzzle boards dealt found them all rendered except the mirrors below.

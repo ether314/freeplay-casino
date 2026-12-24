@@ -1,6 +1,23 @@
+## Games lane: keyboard players keep their place in Hi-Lo and Scratch (2026-12-24)
+
+After a round started with Enter, focus is back on Deal or Buy card. Before, it fell to the top of the page, because these games hide the button during a round.
+
+## Features lane: small phones and large text (2026-12-24)
+
+- On the narrowest phones, the daily rows on Your numbers are easier to read.
+- With large text, words no longer run out of their boxes on Your numbers, Arcade and the mini-games.
+
 ## Features lane: Arcade records at large text (2026-12-24)
 
 - With large text on a small phone, Arcade's records and number cards no longer print over each other or get cut off.
+
+## Art lane: enamel discs on Dial Window's sectors (2026-12-24)
+
+- The twelve sectors are rendered enamel discs in brass bezels: violet waiting, gold as the light runs, green or iron at the end.
+
+## Art lane: brass keys on Combo Lock's dials (2026-12-24)
+
+- The up and down buttons are rendered brass keys with faceted gold arrows.
 
 ## Art lane: Ring Echo's wheel looks like a wheel (2026-12-24)
 
