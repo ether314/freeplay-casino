@@ -17971,4 +17971,6 @@ TAKEN galileo (2026-12-24): the sin machines' reel symbols, halos and seals as r
 DONE session 1: the option buttons (rank-tiles.py's nine(), css/choiceskin.css). For any further button: add its class to that sheet and to card-skin's selector.
 
 TAKEN session 1 (2026-12-24): Frog Pond's frog, lily pads and bank.
+8. TAKEN bold-lovelace (2026-12-24): Domino Chain tiles as rendered ivory dominoes and Multiplier Duo panels as rendered plaques.
+
 DONE session 1: Frog Pond (tools/assets/frog-pond.py, css/frogpondskin.css). The frog's build (joined spheres, voxel remesh) is a quick way to make any animal mascot.

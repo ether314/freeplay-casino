@@ -4474,6 +4474,39 @@ const scenarios = {
     }
   },
 
+  async navleak(t) {
+    // Every mini-game left mid-round, three times over: no elements, listeners or timers stay behind.
+    const page = await t.page({ seed: {} });
+    await page.addInitScript(() => {
+      const live = new Set();
+      window.__live = live;
+      const set = window.setInterval.bind(window);
+      const clear = window.clearInterval.bind(window);
+      window.setInterval = (...a) => { const id = set(...a); live.add(id); return id; };
+      window.clearInterval = (id) => { live.delete(id); clear(id); };
+    });
+    await open(page, t.base, '#/arcade');
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Performance.enable');
+    await cdp.send('HeapProfiler.enable');
+    const laps = [];
+    for (let lap = 0; lap < 3; lap++) {
+      for (const game of ['whack', 'catch', 'stack', 'strike', 'memory', 'echo', 'dig', 'lockpick', 'reaction']) {
+        await page.evaluate((h) => { location.hash = h; }, '#/' + game);
+        await start(page);
+        await page.waitForTimeout(300);
+      }
+      await page.evaluate(() => { location.hash = '#/arcade'; });
+      await page.waitForTimeout(2500); // pop-ups go
+      await cdp.send('HeapProfiler.collectGarbage');
+      await cdp.send('HeapProfiler.collectGarbage');
+      const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map((x) => [x.name, x.value]));
+      laps.push({ nodes: m.Nodes, listeners: m.JSEventListeners, timers: await page.evaluate(() => window.__live.size) });
+    }
+    const [first, , last] = laps;
+    t.check('nothing piles up from the first lap to the third', last.nodes - first.nodes <= 20 && last.listeners - first.listeners <= 4 && last.timers <= first.timers, JSON.stringify(laps));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
