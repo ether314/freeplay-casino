@@ -4421,6 +4421,37 @@ const scenarios = {
     t.check('nor does the export message', new RegExp(`\\b${real} achievement`).test(said), `${real}: ${said}`);
   },
 
+  async filterkept(t) {
+    // What was chosen on Your numbers is still chosen after going to a game and back.
+    const now = Date.now();
+    const history = Array.from({ length: 30 }, (_, i) => ({ t: now - (30 - i) * 86400000 / 2, k: i % 2 ? 'win' : 'bet', g: 'dice', a: 500, b: 10000 }));
+    const page = await t.page({ seed: { history, games: { dice: { rounds: 30, wagered: 7500, won: 7500, biggest: 500 } } } });
+    await open(page, t.base, '#/progress');
+    await page.locator('[data-k="filter-win"]').click();
+    await page.locator('[data-k="games-net"]').click();
+    await page.getByLabel('Locked only', { exact: true }).check();
+    await page.locator('[data-k="all-days"]').click();
+    const read = () => page.evaluate(() => ({
+      filter: document.querySelector('.pg-filter.on')?.dataset.k,
+      sort: document.querySelector('[data-k="games-net"]')?.closest('th').getAttribute('aria-sort'),
+      locked: document.querySelector('input[data-k="locked"]')?.checked,
+      days: document.querySelectorAll('.pg-days tbody tr').length,
+    }));
+    const before = await read();
+    await page.locator('.pg-history tbody a').first().click();
+    await page.waitForSelector('.pg-page', { state: 'detached' });
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-page');
+    await page.waitForTimeout(300);
+    const after = await read();
+    t.check('the choices were made', before.filter === 'filter-win' && before.sort === 'descending' && before.locked && before.days > 7, JSON.stringify(before));
+    t.check('and are still made on the way back', JSON.stringify(after) === JSON.stringify(before), JSON.stringify(after));
+    await page.reload();
+    await page.waitForSelector('.pg-page');
+    const fresh = await read();
+    t.check('a reload starts afresh', fresh.filter === 'filter-all' && !fresh.locked && fresh.days === 7, JSON.stringify(fresh));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

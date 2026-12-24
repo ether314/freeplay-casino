@@ -1,3 +1,7 @@
+## Features lane: Your numbers keeps your view (2026-12-24)
+
+- Your filters and sorting on Your numbers are still set when you come back from a game.
+
 ## Games lane: Elevator Stops says elevator (2026-12-24)
 
 Elevator Stops and its Boost called the elevator a "lift" in their messages and rules.
