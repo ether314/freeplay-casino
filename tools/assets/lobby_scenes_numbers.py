@@ -11,7 +11,7 @@ def stacksort(G):
     pad(G, 8.9, 3.0, "#5a3a10")
     for x in (-3.95, -2.25):
         G.box((0.16, 0.7, 3.7), G.brass(), (x, 0, 2.05), round_=0.06)
-    for i, n in enumerate((5, 4, 6)):
+    for i, n in enumerate((6, 5, 4)):
         tile(G, n, (-3.1, 0, 0.78 + i * 1.12), 1.5, 1.05, "#f3ead2")
     for i, n in enumerate((1, 2, 3)):
         tile(G, n, (-0.35 + i * 1.6, 0, 1.15), 1.42, 1.85, "#3fd08a")

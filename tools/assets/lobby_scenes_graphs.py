@@ -83,12 +83,12 @@ def treeheight(G):
 def heapswaps(G):
     """A min-heap of stacked blocks, and the two being swapped to put the smaller one on top."""
     G.studio(12, 9.0, (0, 0, 2.15))
-    rows = (((0.0, 3),), ((-1.75, 1), (1.75, 2)), ((-2.85, 5), (-0.95, 6), (0.95, 4), (2.85, 7)))
+    rows = (((0.0, 2),), ((-1.75, 4), (1.75, 1)), ((-2.85, 5), (-0.95, 6), (0.95, 7), (2.85, 3)))
     heights = (3.6, 2.1, 0.6)
     for level, row in enumerate(rows):
         for x, n in row:
             z = heights[level]
-            color = "#ffc83a" if (level, n) in ((0, 3), (1, 1)) else "#8a6ae8"
+            color = "#ffc83a" if (level, n) in ((0, 2), (1, 1)) else "#8a6ae8"
             G.box((1.45, 0.8, 1.1), G.lacquer(color, 0.12), (x, 0, z), round_=0.18)
             G.text(str(n), 0.76, G.lacquer("#1c0c30" if color == "#ffc83a" else "#ffffff"), (x, -0.42, z), (90, 0, 0), depth=0.03)
     for x, z in ((-1.75, 2.1), (1.75, 2.1)):
@@ -98,8 +98,8 @@ def heapswaps(G):
     for x, z in ((0.95, 0.6), (2.85, 0.6)):
         rod(G, (1.75, 0.2, 2.1), (x, 0.2, z), 0.1, G.brass())
     green = G.mat("#3ce884", 0.2, coat=1.0, emit=0.55)
-    arrow(G, (-2.55, -0.45, 2.65), (-0.85, -0.45, 3.95), 0.12, green, via=((-2.15, -0.45, 3.75),))
-    arrow(G, (-0.25, -0.55, 3.0), (-1.05, -0.55, 2.3), 0.12, green, via=((-0.4, -0.55, 2.35),))
+    arrow(G, (2.55, -0.45, 2.65), (0.85, -0.45, 3.95), 0.12, green, via=((2.15, -0.45, 3.75),))
+    arrow(G, (0.25, -0.55, 3.0), (1.05, -0.55, 2.3), 0.12, green, via=((0.4, -0.55, 2.35),))
 
 
 def mirrormaze(G):
