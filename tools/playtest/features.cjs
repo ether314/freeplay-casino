@@ -3499,6 +3499,189 @@ const scenarios = {
     t.check('the week before is named last week', /^Last week: 12 /.test(line), line);
   },
 
+  async mgtoast(t) {
+    // A new player's first round unlocks several things at once: no pop-up lands on the result card's buttons.
+    for (const [width, height] of [[390, 844], [320, 568], [667, 375]]) {
+      const page = await t.page({ seed: {} });
+      await page.setViewportSize({ width, height });
+      await open(page, t.base, '#/strike');
+      await start(page);
+      for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
+      await finished(page, 15000);
+      let worst = [];
+      let most = 0;
+      for (let k = 0; k < 8; k++) {
+        const got = await page.evaluate(() => {
+          const toasts = [...document.querySelectorAll('.toast')].map((e) => e.getBoundingClientRect());
+          const hit = [...document.querySelectorAll('.mg-overlay button')].filter((b) => {
+            const r = b.getBoundingClientRect();
+            return r.width && toasts.some((a) => a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top);
+          }).map((b) => `${b.textContent.trim()} under ${toasts.length} pop-ups`);
+          return { hit, n: toasts.length };
+        });
+        most = Math.max(most, got.n);
+        if (got.hit.length) worst = got.hit;
+        if (process.env.SHOTS && got.hit.length) await page.screenshot({ path: `${process.env.SHOTS}/toast-${width}.png` });
+        await page.waitForTimeout(500);
+      }
+      t.check(`at ${width}x${height}: pop-ups (${most} at most) leave Play again and Lobby free`, most > 0 && worst.length === 0, `${worst.join(', ')} most=${most}`);
+      await page.context().close();
+    }
+  },
+
+  async textspacingopen(t) {
+    // Everything shown (every achievement, every move), with WCAG 1.4.12 spacing at 320: still nothing cut off.
+    const history = Array.from({ length: 60 }, (_, i) => ({ t: Date.UTC(2026, 2, 1) + i * 60000, k: i % 2 ? 'win' : 'bet', g: 'rouletteboost', a: 2500, b: 9000 + i }));
+    const page = await t.page({ seed: { xp: 900, history, games: { rouletteboost: { rounds: 30, wagered: 75000, won: 70000, biggest: 9000 } }, achievements: { 'first-round': 5 } }, width: 320 });
+    await open(page, t.base, '#/progress');
+    await page.locator('.pg-ach-tools .pg-more').click();
+    await page.locator('[data-k="all-history"]').click();
+    await page.addStyleTag({ content: '* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; } p { margin-bottom: 2em !important; }' });
+    await page.waitForTimeout(400);
+    const got = await clippedWords(page);
+    t.check('all of it shown: nothing cut off with wider text spacing', got.bad.length === 0 && got.wide <= 0, JSON.stringify(got));
+  },
+
+  async cardnames(t) {
+    // Gem Pairs by ear: a hidden card is only "Hidden card"; a turned one is named by its picture.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/memory');
+    await start(page);
+    const names = () => page.locator('.gp-card').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
+    const hidden = await names();
+    await page.locator('.gp-card').nth(0).press('Enter');
+    const turned = (await names())[0];
+    t.check('hidden cards give nothing away and a turned card says what it is', hidden.every((n) => /^Hidden card/.test(n)) && !/^Hidden/.test(turned) && turned.length > 2, JSON.stringify({ hidden: hidden.slice(0, 2), turned }));
+  },
+
+  async resetfocus(t) {
+    // The Reset progress dialog takes the focus, and Keep it hands it back to the button that opened it.
+    const page = await t.page({ seed: { xp: 50 } });
+    await open(page, t.base, '#/progress');
+    const button = page.locator('button', { hasText: 'Reset progress' }).first();
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('.modal');
+    await page.waitForTimeout(200);
+    t.check('focus moves into the dialog', await page.evaluate(() => !!document.activeElement.closest('.modal')));
+    await page.locator('.modal button', { hasText: 'Keep it' }).press('Enter');
+    await page.waitForTimeout(300);
+    t.check('and back to Reset progress', await page.evaluate(() => /Reset progress/.test(document.activeElement.textContent) && !document.activeElement.closest('.modal')), await page.evaluate(() => document.activeElement.tagName + ' ' + document.activeElement.textContent.slice(0, 40)));
+  },
+
+  async hiddenfinish(t) {
+    // The tab is hidden as the last swing lands: the round is recorded once, hidden or back.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/strike');
+    await start(page);
+    const hide = (hidden) => page.evaluate((h) => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => h });
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (h ? 'hidden' : 'visible') });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, hidden);
+    for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); }
+    await hide(true);
+    await page.waitForTimeout(3000);
+    await hide(false);
+    await finished(page, 15000);
+    await page.waitForTimeout(800);
+    const got = await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('freeplay.v1')); return { plays: s.arcade.counts.strike, recent: s.arcade.recent.strike?.length }; });
+    t.check('one round, one play, one score', got.plays === 1 && got.recent === 1, JSON.stringify(got));
+  },
+
+  async stillness(t) {
+    // With reduce-motion set, nothing on the lane's screens is still animating a moment after it opens.
+    const page = await t.page({ seed: { xp: 900, achievements: { 'first-round': 5 }, arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } } } });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const route of ['progress', 'arcade', 'whack', 'stack', 'lockpick', 'memory', 'catch', 'strike', 'echo', 'reaction', 'dig']) {
+      await open(page, t.base, '#/' + route);
+      await page.waitForTimeout(1200);
+      const moving = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').map((a) => `${a.animationName || a.transitionProperty || 'script'} on ${a.effect?.target?.className || a.effect?.target?.tagName}`).slice(0, 5));
+      t.check(`${route}: nothing keeps moving`, moving.length === 0, moving.join(', '));
+    }
+  },
+
+  async taborder(t) {
+    // Tab goes down the page, and only jumps back up to start the next column.
+    const page = await t.page({ seed: { xp: 900, history: [{ t: Date.UTC(2026, 2, 2), k: 'bet', g: 'dice', a: 100, b: 9900 }], arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } } } });
+    for (const route of ['progress', 'arcade']) {
+      await open(page, t.base, '#/' + route);
+      await page.waitForTimeout(600);
+      await page.locator('.view .mg-back').first().focus();
+      const stops = [];
+      for (let i = 0; i < 80; i++) {
+        await page.keyboard.press('Tab');
+        const at = await page.evaluate(() => {
+          const e = document.activeElement;
+          if (!e || !e.closest('.view')) return null;
+          const r = e.getBoundingClientRect();
+          return { x: Math.round(r.left), y: Math.round(r.top + scrollY), bottom: Math.round(r.bottom + scrollY), name: (e.getAttribute('aria-label') || e.textContent || e.tagName).trim().slice(0, 24) };
+        });
+        if (!at) break;
+        stops.push(at);
+      }
+      const back = stops.slice(1).map((b, i) => [stops[i], b]).filter(([a, b]) => b.bottom < a.y - 8 && b.x < a.x + 100).map(([a, b]) => `${a.name} (${a.x},${a.y}) then ${b.name} (${b.x},${b.y})`);
+      t.check(`${route}: ${stops.length} stops in reading order`, stops.length > 8 && back.length === 0, back.slice(0, 3).join('; '));
+    }
+  },
+
+  async rotate(t) {
+    // The phone turned twice in the middle of a round: the board stays inside the screen and the round finishes.
+    const page = await t.page({ seed: {}, width: 390, touch: true });
+    await open(page, t.base, '#/strike');
+    await start(page);
+    const swing = async (n) => { for (let i = 0; i < n; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); } };
+    const inside = () => page.evaluate(() => { const r = document.querySelector('.mg-board').getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), w: innerWidth, wide: document.documentElement.scrollWidth - innerWidth, h: Math.round(r.height) }; });
+    const ok = (b) => b.left >= 0 && b.right <= b.w && b.wide <= 0 && b.h >= 150;
+    await swing(2);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.waitForTimeout(400);
+    const side = await inside();
+    await swing(1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(400);
+    const upright = await inside();
+    await swing(2);
+    await finished(page, 15000);
+    t.check('the board stays on screen sideways and upright', ok(side) && ok(upright), JSON.stringify({ side, upright }));
+    t.check('and the round ran to its fifth swing', /^5 /.test((await page.locator('.mg-time').textContent()) || ''), await page.locator('.mg-time').textContent());
+  },
+
+  async muted(t) {
+    // Sound off means no sound source is ever started: by a mini-game round, the chest or the daily bonus.
+    const page = await t.page({ seed: {} });
+    await page.addInitScript(() => {
+      localStorage.setItem('freeplay.audio', JSON.stringify({ v: 2, music: false, fx: false, vol: 0.7 }));
+      window.__started = 0;
+      for (const C of [window.OscillatorNode, window.AudioBufferSourceNode]) {
+        const start = C.prototype.start;
+        C.prototype.start = function (...a) { window.__started++; return start.apply(this, a); };
+      }
+    });
+    await open(page, t.base, '#/progress');
+    await page.locator('.pg-chest-open').click();
+    await page.locator('button', { hasText: 'Claim 25 XP' }).click();
+    await open(page, t.base, '#/strike');
+    await start(page);
+    for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').click(); }
+    await finished(page, 15000);
+    await page.waitForTimeout(1500);
+    t.check('no sound source started', (await page.evaluate(() => window.__started)) === 0, String(await page.evaluate(() => window.__started)));
+  },
+
+  async savesize(t) {
+    // Six hundred rounds later the history is still 200 moves and the save under 100 KB.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/dice');
+    const got = await page.evaluate(async () => {
+      const s = await import('/js/store.js');
+      for (let i = 0; i < 600; i++) { s.placeBet(10); s.payout(10); s.finishRound({}); if (i % 3 === 0) s.recordArcade('catch', 50 + (i % 90), 5); }
+      const text = localStorage.getItem('freeplay.v1');
+      return { history: JSON.parse(text).history.length, kb: Math.round(text.length / 1024) };
+    });
+    t.check('history stays at 200 and the save stays small', got.history === 200 && got.kb < 100, JSON.stringify(got));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
@@ -4210,9 +4393,13 @@ const scenarios = {
       await page.locator('.chip.c500').first().click({ timeout: 5000 }).catch(() => {});
       await page.locator('button', { hasText: /^\s*Roll\s*$/i }).first().click({ timeout: 5000 });
       // the first round with 24 XP brings a level-up and at least one achievement at once
-      await page.waitForFunction(() => document.querySelectorAll('.toast').length >= 2, null, { timeout: 8000 }).catch(() => {});
-      const round = await toastBoxes(page);
-      t.check(`at ${width}px the toasts of one round do not cover each other`, round.length >= 2 && apart(round), JSON.stringify(round));
+      // read in the same step as they are seen: on a busy machine they can be gone by the next one
+      const round = await page.waitForFunction(() => {
+        const list = [...document.querySelectorAll('.toast')].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent.slice(0, 24), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; });
+        return list.length >= 2 && list;
+      }, null, { timeout: 20000 }).then((h) => h.jsonValue(), () => []);
+      const why = round.length >= 2 ? '' : await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('freeplay.v1') || '{}'); return JSON.stringify({ rounds: s.stats?.rounds, xp: s.xp, unlocked: Object.keys(s.achievements || {}), toasts: [...document.querySelectorAll('.toast')].map((e) => e.textContent.slice(0, 40)), roll: document.querySelector('.bet-line button')?.textContent, hash: location.hash, hidden: document.hidden }); });
+      t.check(`at ${width}px the toasts of one round do not cover each other`, round.length >= 2 && apart(round), JSON.stringify(round) + why);
       await page.waitForFunction(() => !document.querySelector('.toast'), null, { timeout: 8000 }).catch(() => {});
       await page.evaluate(async () => {
         const ui = await import('/js/ui.js');

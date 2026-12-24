@@ -25,7 +25,7 @@ export function mount(root, ctx) {
     pay: PAY,
     title: 'Dragon Tiger',
     subtitle: 'Higher card wins · 96% return',
-    note: 'One card to each side; the higher card wins. Equal ranks are a tie: half your stake comes back. The return is 96.15% on average.',
+    note: 'One card to each side; the higher card wins and pays 1 to 1. Equal ranks are a tie: half your stake comes back. The return is 96.15% on average.',
   });
 }
 

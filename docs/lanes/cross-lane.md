@@ -1381,4 +1381,5 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art lane -> ui lane: css/scene.css's three bg-vault image-set lists rewritten by tools/assets/backdrop-ladders.py for the re-rendered vault door (ten copies, five old ones removed). Unblocks the art lane's vault door item.
 - 2026-12-24, games lane: `js/main.js` `lazy()` shows a "did not load" screen when a game's import fails (`.load-failed` in `css/app.css`); it was a blank page.
 - 2026-12-24, art lane -> ui lane: css/scene.css's bg-dice image-set lists (stage, wide tile, phone tile) rewritten by tools/assets/backdrop-ladders.py for the new tray. Unblocks the art lane's dice tray item.
+- 2026-12-24, games lane: `css/app.css` styles Lucky Five's new pay table (`.game:is(.lucky5, .lucky5boost) > table`); the table has no class so `js/theme.js` keeps it light.
 - 2026-12-24, art lane -> ui lane: css/scene.css's bg-whack and bg-whack-strike image-set lists rewritten for the new booth (the card's 1.25x to 2.5x picks moved up a size). Unblocks the art lane's Whack backdrop item.
