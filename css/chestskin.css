@@ -55,3 +55,10 @@ html body .pg-weekly-row[data-id^="arcade"]::after { background-image: url(../as
   html body .pg-weekly-row::after { top: -26px; right: 10px; }
   html body .pg-weekly-row > strong, html body .pg-weekly-row > strong + span { padding-right: 0; }
 }
+
+/* The other daily tasks (tools/assets/task-icons.py): a picture beside each heading, as the chest has its own above. The rows carry no id of their own, so
+   each is told by what it holds. */
+html body .pg-daily .pg-row:has([data-k='bonus']) > h3, html body .pg-daily .pg-row:has([data-k='challenge']) > h3, html body .pg-daily .pg-row:has(.pg-picks-claimed) > h3 { display: flex; align-items: center; gap: 8px; }
+html body .pg-daily .pg-row:has([data-k='bonus']) > h3::before, html body .pg-daily .pg-row:has([data-k='challenge']) > h3::before, html body .pg-daily .pg-row:has(.pg-picks-claimed) > h3::before { content: ''; flex: none; width: 40px; height: 40px; margin-block: -4px; background: url(../assets/chest/task-bonus.webp) center / contain no-repeat; }
+html body .pg-daily .pg-row:has([data-k='challenge']) > h3::before { background-image: url(../assets/chest/task-table.webp); }
+html body .pg-daily .pg-row:has(.pg-picks-claimed) > h3::before { background-image: url(../assets/chest/task-arcade.webp); }

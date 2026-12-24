@@ -1,3 +1,24 @@
+## Features lane: a shorter Your numbers (2026-12-24)
+
+- Daily totals show the last seven days, with a button for the rest.
+
+## Features lane: a restored export keeps today's progress (2026-12-24)
+
+- A progress file now carries today's table-challenge count and your last mini-game.
+
+## Art lane: pictures for the daily tasks (2026-12-24)
+
+- On "Your numbers", the daily bonus, table challenge and arcade pick each have their own picture: a gift box, a die on a chip stack and a joystick.
+
+## Art lane: rendered covers for Baccarat, Dragon Tiger and Three Card Poker (2026-12-24)
+
+- Their lobby cards (and the Boosts') were small screenshots in a gold frame. Each is now a rendered table: the game's own cards standing on felt with stacked chips and printed lettering (`tools/assets/flagship-covers.py`; 19 to 23 KB each).
+
+## Art lane: coins and plates on the puzzle boards (2026-12-24)
+
+- Tree Height's and Heap Swaps' numbers sit on struck coins: silver, electrum for the one just added or compared, gold on the winning path.
+- Pairing Up's people are enamel medallions and its jobs silver plates; both turn gold when paired.
+
 ## Features lane: easier reading on wide screens (2026-12-24)
 
 - Long notes on Arcade and Your numbers wrap sooner on a wide screen.
@@ -5,6 +26,10 @@
 ## Features lane: no blank boards on a slow connection (2026-12-24)
 
 - A mini-game's "Start" waits for its pictures, so a slow connection no longer means playing a round you cannot see.
+
+## Art lane: rendered covers for Roulette, Plinko and Crash (2026-12-24)
+
+- The lobby cards for European Roulette and Crash (and their Boosts) were screenshots in a gold frame, and Plinko's was a small board on flat rays. All are now full rendered scenes: the game's own roulette wheel on green felt with stacked chips, a peg board with balls falling into its pockets, and a rocket climbing its curve through a night sky (`tools/assets/flagship-covers.py`; 11 to 34 KB each).
 
 ## Art lane: real-looking loose gems (2026-12-24)
 
@@ -35,6 +60,11 @@
 ## Features lane: your place in the Arcade (2026-12-24)
 
 - Coming back to Arcade from a game, you land on that game's card.
+
+## Art lane: cards sit inside the table's rail (2026-12-24)
+
+- In the card games, dealt cards no longer lie across the wooden rail, on phones, sideways phones or desktop.
+- On the smallest phones, cards that were drawn 29 px wide are now full size (five-card rows a little under).
 
 ## Art lane: rendered lobby cards for Coin Flip, Video Poker and Respin Wheel (2026-12-24)
 

@@ -74,11 +74,24 @@ html body .hl-row:not(.felt .hl-row) {
   box-shadow:
     inset 0 12px 22px rgba(0, 0, 0, 0.42),
     0 22px 28px -12px rgba(30, 10, 40, 0.55);
+  padding: 14px; /* the rail reaches 13 px inside the box: without this the cards lay across it (tools/playtest/card-rail.cjs) */
 }
 @media (max-width: 480px) {
   html body .felt:not(.is3d) { border-image-width: 34px; border-image-outset: 8px; }
   html body .felt.craps-felt:not(.is3d) { border-image-width: 30px; border-image-outset: 8px; }
-  html body .hl-row:not(.felt .hl-row) { border-image-width: 22px; }
+  /* a phone: a slimmer rail that sits further out at the sides, into the page's 16 px gutter, so five cards still fit between its inner edges */
+  html body .hl-row:not(.felt .hl-row) { border-image-width: 18px; border-image-outset: 9px 13px; padding: 10px; border-radius: 4px; }
+  html body .hl-row[style*="nowrap"]:not(.felt .hl-row) { padding-inline: 4px; }
+}
+@media (max-width: 340px) {
+  /* css/app.css draws these cards at 0.45 (29 px wide, unreadable). Three or four cards fit at full size; five are drawn at 0.8 */
+  html body .hl-row[style*="nowrap"]:not(.felt .hl-row) { padding-inline: 2px; }
+  html body .hl-row[style*="nowrap"]:not(.felt .hl-row) .hl-slot { width: auto !important; }
+  html body .hl-row[style*="nowrap"]:not(.felt .hl-row) .hl-card { transform: none; }
+  html body .hl-row[style*="nowrap"]:not(.felt .hl-row):has(> :nth-child(5)) .hl-slot:nth-child(n) { zoom: 0.8; }
+}
+@media (max-width: 340px) and (max-height: 600px) { /* Five Card's whole screen is already at 0.75 here (css/app.css): its slots need no second shrink */
+  html body .game:is(.fivecard, .fivecardboost) .hl-row[style*="nowrap"]:not(.felt .hl-row):has(> :nth-child(5)) .hl-slot:nth-child(n) { zoom: 1; }
 }
 
 /* ---- Andar Bahar's cloth (2026-12-24). It was a plain green box with a flat gold border; it now lies on the same woven felt in the same rendered rail
@@ -120,13 +133,28 @@ html body .hl-slot:not(.felt .hl-slot) {
   box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 236, 170, 0.18);
 }
 
+/* The smallest and shortest phones: Deal is already at or past the first screen there, so the rail moves outward in place of adding felt */
+@media (max-width: 340px), (max-width: 480px) and (max-height: 700px) {
+  html body .hl-row:not(.felt .hl-row) { border-image-width: 9px; border-image-outset: 10px; padding-block: 0; border-radius: 2px; box-shadow: 0 0 0 4px #06301f, inset 0 8px 16px rgba(0, 0, 0, 0.4); }
+}
+/* Five 64 px cards and their gaps are 344 px: between these widths that is more than the row holds, so the slots and their cards are drawn smaller */
+@media (min-width: 341px) and (max-width: 389px) {
+  html body .hl-row[style*="nowrap"]:not(.felt .hl-row):has(> :nth-child(5)) .hl-slot:nth-child(n) { zoom: 0.92; }
+}
+@media (min-width: 341px) and (max-width: 365px) {
+  html body .hl-row[style*="nowrap"]:not(.felt .hl-row):has(> :nth-child(5)) .hl-slot:nth-child(n) { zoom: 0.85; }
+}
+
 /* A phone held sideways has almost no height: the rows sit 2 px from their neighbors, so the rail's outer rings would run behind the text below */
 @media (orientation: landscape) and (max-height: 430px) {
   html body .felt:not(.is3d), html body .felt.craps-felt:not(.is3d) { border-image-width: 28px; border-image-outset: 4px; }
   html body .hl-row:not(.felt .hl-row) {
-    border-image-width: 16px;
-    border-image-outset: 2px;
+    border-image-width: 4px;
+    border-image-outset: 4px;
+    padding-block: 0; /* no height to spare: a hairline frame that stays outside the cards, so Deal does not move down */
+    border-radius: 2px;
     box-shadow:
+      0 0 0 2px #06301f,
       inset 0 8px 16px rgba(0, 0, 0, 0.4);
   }
 }

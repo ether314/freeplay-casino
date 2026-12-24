@@ -1,7 +1,7 @@
-// Captures the felt or board of nine table and card games in play (and Crash, which needs scripted play; the Plinko, Keno and Mines cards are Blender renders, tools/assets/game-covers.py), for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
+// Captures the felt or board of the table and card games in play (the Roulette, Crash, Plinko, Baccarat, Dragon Tiger and Three Card covers are Blender renders, tools/assets/flagship-covers.py; Keno's and Mines' tools/assets/game-covers.py), for their lobby cards (art lane, 2026-12-14). Each game is played once with a seeded random
 // stream (every crypto.getRandomValues draw comes from one fixed generator), so a capture is the same hand every time. The cards are composed into
 // covers by tools/assets/table-covers.py.
-//   node tools/assets/table-covers.cjs <out dir> [--only baccarat,roulette]     (needs Playwright with Chromium; about a minute)
+//   node tools/assets/table-covers.cjs <out dir> [--only bridgehands,pride]     (needs Playwright with Chromium; about a minute)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -13,13 +13,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const SIN_SEEDS = [1, 2, 3, 4, 5, 6, 7];
 // id: [the element to capture, the seed, whether to press the primary button once first]
 const GAMES = {
-  baccarat: ['.bac-felt', 11, true],
-  dragontiger: ['.dt-felt', 5, true],
-  threecard: ['.tcp-felt', 4, true],
-  roulette: ['.rl-top', 1, false],
   bridgehands: ['.bhd-board', 7, true],
-  // the one that needs scripted play (SCRIPTS below)
-  crash: ['.crash-screen', 4, false],
   // the seven sin machines: the stage as it first opens (title plate, reel frame, the sin's own scenery), no spin
   ...Object.fromEntries(['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'].map((id, i) => [id, ['.stage', SIN_SEEDS[i], false]])),
 };
@@ -31,11 +25,6 @@ const sinSpin = async (page) => {
 };
 const SCRIPTS = {
   pride: sinSpin, greed: sinSpin, wrath: sinSpin, envy: sinSpin, sloth: sinSpin, gluttony: sinSpin, lust: sinSpin,
-  // the climb, captured at 2.6x and before it crashes (seed 4 climbs past 3x)
-  crash: async (page) => {
-    await page.locator('.game button.btn-primary:has-text("Bet")').first().click();
-    for (let k = 0; k < 200; k++) { if (parseFloat(await page.locator('.crash-mult').innerText()) >= 2.6) break; await page.waitForTimeout(40); }
-  },
   // six safe cells opened in a spread (seed 6 hides no mine under them); the round is left open, never cashed out
 };
 const out = process.argv[2];
