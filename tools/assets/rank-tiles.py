@@ -2,7 +2,7 @@
 # gilt square tile that the rank is printed on, and wide lacquer plaques (black and red) under the color's name. css/ranktileskin.css.
 #
 #   blender -b --python tools/assets/rank-tiles.py -- [--samples 128] [--out assets/pieces]
-# Writes seed-cards.webp (288 x 128: ivory, gilt, blue; Bracket's slots, css/seedcardskin.css), rank-tiles.webp (256 x 128: ivory, gilt) and color-plaques.webp (512 x 112: black, red), transparent.
+# Writes toggle-plaques.webp (512 x 112: black, gilt; the Calm/Wild toggles, css/riskskin.css), seed-cards.webp (288 x 128: ivory, gilt, blue; Bracket's slots, css/seedcardskin.css), rank-tiles.webp (256 x 128: ivory, gilt) and color-plaques.webp (512 x 112: black, red), transparent.
 import importlib.util
 import os
 import subprocess
@@ -59,3 +59,4 @@ os.makedirs(T.OUT, exist_ok=True)
 sheet('rank-tiles', ('ivory', 'gilt'), 'square')
 sheet('color-plaques', ('black', 'red'), 'wide')
 sheet('seed-cards', ('ivory', 'gilt', 'blue'), 'card')
+sheet('toggle-plaques', ('black', 'gilt'), 'wide')
