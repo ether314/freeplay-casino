@@ -1,7 +1,7 @@
 // The puzzle boards' tray (css/boardtrayskin.css) must move nothing. On every route with one of its boards, at two phone widths, a landscape band and a
 // desktop, this measures the board and everything in it with the sheet on and off, and checks that the frame lies inside the board's padding, matches
 // its rounded corners and is not cut off by a parent or the page edge.
-// Usage: node tools/playtest/boardtray.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=4 sets how many run at once)
+// Usage: node tools/playtest/boardtray.cjs     (needs Playwright with Chromium; GAMES=a,b limits the routes, JOBS=6 sets how many run at once)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -67,6 +67,7 @@ server.listen(0, '127.0.0.1', async () => {
     for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
       const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
       page.on('pageerror', (e) => fails.push(`${id}: pageerror ${e.message}`));
+      console.log('route ' + id);
       await page.goto(base + '#/' + id, { waitUntil: 'load' });
       await page.waitForTimeout(500);
       if (await page.locator(sel).count()) {
@@ -88,7 +89,7 @@ server.listen(0, '127.0.0.1', async () => {
       await page.close();
     }
   };
-  await Promise.all(Array.from({ length: Number(process.env.JOBS) || 4 }, work));
+  await Promise.all(Array.from({ length: Number(process.env.JOBS) || 6 }, work));
   await browser.close();
   server.close();
   for (const f of fails) console.log('FAIL ' + f);
