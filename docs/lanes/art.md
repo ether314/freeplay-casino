@@ -17867,3 +17867,4 @@ TAKEN session 1 (2026-12-24): the lobby covers that show loose gems (mines, catc
 TAKEN galileo (2026-12-24): rendered lobby covers for Baccarat, Dragon Tiger and Three Card Poker, with their Boosts (cards and chips on felt, tools/assets/flagship-covers.py).
 
 RESULT 2026-12-24 (bold-lovelace, round 3): item 2 needed nothing (Double Pick's and Triple Pick's picker dice are already rendered by css/facepickskin.css; the scan caught them before the sheet loaded). Item 3 shipped: tools/assets/node-coins.py, rules in js/gloss-skin.js.
+TAKEN bold-lovelace (2026-12-24): items 4 and 5 (the daily task pictures, Video Poker's paytable).
