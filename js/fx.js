@@ -680,7 +680,7 @@ new MutationObserver((records) => {
 // Calm (reduced motion or reduced effects) keeps the card and drops the motion. One chime, shared with the achievement
 // chime so the two never play together. The caller sends nothing for quiet toasts or for a level set by another tab. ----
 export function levelReveal(level, title, newTitle, calm = false) {
-  if (document.querySelector('.bw') || performance.now() - lastBigAt < 2500) return;
+  if (document.querySelector('.bw') || (lastBigAt > 0 && performance.now() - lastBigAt < 2500)) return; // lastBigAt starts at 0: no banner yet
   document.querySelector('.lvl-reveal')?.remove();
   const close = h('button', { class: 'lvl-close', type: 'button', 'aria-label': 'Close', text: '×' });
   const card = h('div', { class: calm ? 'lvl-reveal calm' : 'lvl-reveal' },
