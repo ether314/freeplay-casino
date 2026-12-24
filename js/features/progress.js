@@ -215,7 +215,7 @@ function weeklySection() {
       c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
       // once some are played and more are needed, the ones still untried this week
       c.key === 'games' && !p.done && (store.getState().week.games || []).length
-        ? h('span', { class: 'muted small pg-week-left', text: `Still to try: ${ARCADE_IDS.filter((id) => !store.getState().week.games.includes(id)).map((id) => GAME_NAMES[id]).join(', ')}` })
+        ? h('span', { class: 'muted small pg-week-left' }, 'Still to try: ', ARCADE_IDS.filter((id) => !store.getState().week.games.includes(id)).flatMap((id, i) => [i ? ', ' : null, h('a', { href: '#/' + id, text: GAME_NAMES[id] })]))
         : null,
       button);
   });

@@ -88,11 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- At 320 wide, every button the lane added or moved today keeps 44 px of height and nothing overlaps. Check: `narrowlane`.
-- The Arcade page's "Closest to a star first" order also orders the folded table, or says it only orders the cards. Check: `nearorder`.
-- A mini-game's card names the achievement a round has just unlocked, so it is not lost when pop-ups are quiet. Check: `quietunlock`.
-- The daily "0 of 4 done" block says when all four are done, and what comes back tomorrow. Check: `alldone`.
-- Chip history can be read by day: a heading or a day's total for each date shown. Check: `historytotals`.
 
 
 
@@ -274,6 +269,11 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Quiet unlocks, and games still to try (2026-12-24).** With achievement pop-ups quiet, a mini-game's result card
+  names what the round unlocked. The weekly "Still to try" games are links. "Your numbers" opened mid-round already
+  holds the round. Dropped, already there: a line for all four of Today done, per-day chip totals. Dropped: a 320 px
+  check of its own (the audit does it), and reordering the folded table (the button sits above the cards it orders).
+  Checks: `quietunlock`, `weeklylinks`, `numbersmidround`.
 - **Back to the top of Your numbers (2026-12-24).** A button at the foot of the page returns to the section buttons and
   focuses the first. Rejected: a floating button, which would lie over claim buttons and table rows on a phone. Check:
   `totop`.
