@@ -18057,3 +18057,5 @@ TAKEN galileo (2026-12-24): Pretty Girls win copies and the explorer's hat.
 
 TAKEN session 1 (2026-12-24): Symmetry Grid's symmetry tiles (.sg2-move) as lacquer tabs.
 DONE session 1: the symmetry tiles (css/lampskin.css).
+
+TAKEN session 1 (2026-12-24): Mirror Maze's mirrors (the OPEN item above): silvered strips in brass frames.
