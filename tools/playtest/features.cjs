@@ -185,6 +185,8 @@ async function cardsAt(t, size) {
       const have = await page.evaluate(() => ['coin-silver', 'bar', 'hoard'].filter((n) => performance.getEntriesByType('resource').some((e) => e.name.endsWith(`/bullion/${n}.webp`))));
       t.check(`${id}: the coins a great round throws are there before it starts`, have.length === 3, have.join(', '));
     }
+    // the round begins at Start, which opens once the game's skin and pictures are in
+    await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled; }, null, { timeout: 15000 });
     const asked = [];
     page.on('request', (r) => asked.push(new URL(r.url()).pathname));
     await start(page);
@@ -4419,6 +4421,57 @@ const scenarios = {
     await page.waitForSelector('.toast');
     const said = await page.locator('.toast', { hasText: 'saved to a file' }).textContent();
     t.check('nor does the export message', new RegExp(`\\b${real} achievement`).test(said), `${real}: ${said}`);
+  },
+
+  async filterkept(t) {
+    // What was chosen on Your numbers is still chosen after going to a game and back.
+    const now = Date.now();
+    const history = Array.from({ length: 30 }, (_, i) => ({ t: now - (30 - i) * 86400000 / 2, k: i % 2 ? 'win' : 'bet', g: 'dice', a: 500, b: 10000 }));
+    const page = await t.page({ seed: { history, games: { dice: { rounds: 30, wagered: 7500, won: 7500, biggest: 500 } } } });
+    await open(page, t.base, '#/progress');
+    await page.locator('[data-k="filter-win"]').click();
+    await page.locator('[data-k="games-net"]').click();
+    await page.getByLabel('Locked only', { exact: true }).check();
+    await page.locator('[data-k="all-days"]').click();
+    const read = () => page.evaluate(() => ({
+      filter: document.querySelector('.pg-filter.on')?.dataset.k,
+      sort: document.querySelector('[data-k="games-net"]')?.closest('th').getAttribute('aria-sort'),
+      locked: document.querySelector('input[data-k="locked"]')?.checked,
+      days: document.querySelectorAll('.pg-days tbody tr').length,
+    }));
+    const before = await read();
+    await page.locator('.pg-history tbody a').first().click();
+    await page.waitForSelector('.pg-page', { state: 'detached' });
+    await page.evaluate(() => { location.hash = '#/progress'; });
+    await page.waitForSelector('.pg-page');
+    await page.waitForTimeout(300);
+    const after = await read();
+    t.check('the choices were made', before.filter === 'filter-win' && before.sort === 'descending' && before.locked && before.days > 7, JSON.stringify(before));
+    t.check('and are still made on the way back', JSON.stringify(after) === JSON.stringify(before), JSON.stringify(after));
+    await page.reload();
+    await page.waitForSelector('.pg-page');
+    const fresh = await read();
+    t.check('a reload starts afresh', fresh.filter === 'filter-all' && !fresh.locked && fresh.days === 7, JSON.stringify(fresh));
+  },
+
+  async slowsheet(t) {
+    // A game's skin stylesheet that is slow to arrive holds Start too: the board must not change its look mid-round.
+    for (const [game, sheet, part] of [['strike', 'strikeskin', '.hs-gauge'], ['reaction', 'reactionskin', '.qd-pad'], ['dig', 'gemdigskin', '.gd-cell']]) {
+      const page = await t.page({ seed: {} });
+      let release;
+      const gate = new Promise((r) => { release = r; });
+      await page.route((u) => u.pathname.endsWith(`/css/${sheet}.css`), async (route) => { await gate; route.continue().catch(() => {}); });
+      await page.goto(`${t.base.replace(/\/$/, '')}/#/${game}`, { waitUntil: 'domcontentloaded' });
+      const button = page.locator('.mg-overlay .btn-primary');
+      await button.waitFor();
+      await page.waitForTimeout(700);
+      t.check(`${game}: Start waits for the skin`, await button.isDisabled(), await button.textContent());
+      release();
+      await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled && b.textContent === 'Start'; }, null, { timeout: 8000 });
+      const skinned = await page.evaluate(([name, sel]) => [...document.styleSheets].some((s) => s.href?.endsWith(`/css/${name}.css`)) && getComputedStyle(document.querySelector(sel)).backgroundImage, [sheet, part]);
+      t.check(`${game}: and opens with it on`, /url\(/.test(String(skinned)), String(skinned).slice(0, 120));
+      await page.context().close();
+    }
   },
 
   async echolead(t) {

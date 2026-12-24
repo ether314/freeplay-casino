@@ -17964,3 +17964,6 @@ TAKEN galileo (2026-12-24): rendered lobby covers for the seven sin slots (flags
   with their win glows. Check: symbols tell apart at reel size at 390 px, art-checks, smoke the seven routes (a small change in `js/games/sins.js` for the paths).
 7. TAKEN bold-lovelace (claimed and done in one pass, no other claim on these): jewels on Chain React, Mirror Run, Domino Links; lamps on Bit Flip; the star on Lattice Walk.
 RESULT: shipped. The three games wrap their shape in `<i class="gs">` (cross-lane.md); their five tests and audit.cjs on eight routes exit 0.
+
+
+TAKEN galileo (2026-12-24): the sin machines' reel symbols, halos and seals as rendered 3D pieces (assets/sins/3d, tools/assets/sins-symbols.py).
