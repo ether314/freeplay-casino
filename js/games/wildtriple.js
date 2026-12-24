@@ -92,7 +92,7 @@ export function mountWildTriple(root, ctx, { pays, title, subtitle, hint }) {
     sfx('spin');
     await sleep(reducedMotion() ? 0 : 250);
     owed.pay();
-    const profit = profitFor(row);
+    const profit = profitFor(row, pays);
     if (ret === 0) {
       sfx('lose');
       message.className = 'dice-message lose';

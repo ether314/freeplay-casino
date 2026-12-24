@@ -57,6 +57,9 @@ screen does not list, and point every proof with its own formula at the game's f
 (20) DONE: `--listed --rounds 40` on all 233 boosts. No further pay bug; Red Dog's gaps 4 to 11 were unlisted (added). The other rows are sums.
 Proofs that compute from tables are left as math: the game code is checked by `--listed`. (21) DONE: the base already lists its pays in the hint;
 the Boost does now too.
+(22) DONE: `tools/check-args.mjs` (run by `ship.cjs`) fails on a pay table passed to a function that does not take it, or left out of a boosted
+game's call. Both mistakes are found when planted. Next: (23) exact return of each boost computed through the game's own pay function, where the
+proof works from a table.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
