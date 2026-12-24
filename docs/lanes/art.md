@@ -17749,3 +17749,7 @@ RESULT 2026-12-24 (session 1): both art sessions had put Let It Ride on felt; th
 RESULT 2026-12-24 (session 1): Lucky Numbers' grid is balls too (css/lotteryskin.css; picks and draw stay css/ballskin.css). The art sessions have twice built the same piece at once: before starting one, write `TAKEN <session> <route>` here and ship that line first.
 
 TAKEN session 1 (2026-12-24): the achievement medals on the progress page (.pg-medal).
+
+RESULT 2026-12-24 (bold-lovelace): shipped Let It Ride's community cards, metal gears (tools/assets/gear-metal.py), Hint Shop's leather cup (tools/assets/hint-cup.py), Lattice Walk slabs, Tide Pools stone and water (tools/assets/tide-pieces.py).
+
+TAKEN bold-lovelace (2026-12-24): the daily chest (.pg-chest, .pg-chest-fx) and the level rank coins on the progress page (not .pg-medal).
