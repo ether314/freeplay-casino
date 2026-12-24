@@ -17840,3 +17840,5 @@ TAKEN galileo (2026-12-24): rendered lobby covers for the three flagship slots, 
 
 DONE session 1: covers for Coin Flip, Video Poker and Respin Wheel (game-covers.py s_coinflip/s_videopoker/s_respinwheel; art-checks --quick passes). The only lobby card left without a render is Pretty Girls (drawn keepers, left alone).
 FIXED session 1 (2026-12-24): bold-lovelace, the lobby Chest button's picture covered "Open" (.pg-strip .pg-chip outranked the sheet); css/chestskin.css now pads .pg-chip.pg-strip-chest. Check: stage-skin --only felt.
+
+TAKEN session 1 (2026-12-24): face-on dice for Double Pick's and Triple Pick's face buttons.
