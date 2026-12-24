@@ -74,7 +74,10 @@ from Wild, the choice never moved and the round paid the same. It reports SWITCH
 (29) DONE: `leave-check --meddle` presses the chips, ½, 2×, Clear, the choices and any slider while a round is open. All 499 routes:
 467 keep every such control locked, 13 take presses and pay the same, 18 have no bet, and Crash Boost differs by its cash-out timing with no
 press made. It catches a game that pays on the current bet instead of the staked one when planted.
-Next: (30) keyboard shortcuts pressed mid-round (Space, Enter, digits, arrows): no second stake and no second round.
+(30) DONE: `leave-check --keys` hammers Space, Enter, digits, letters and arrows while a round is open. All 499 routes: no second stake from
+one round; 468 pay the same. The rest are read by hand and are right: Crash, Hi-Lo, Mines, Ladder and Coin Streak take keys as decisions,
+Plinko drops more balls (each its own stake), and Pack Rip waits behind a card dialog the keys opened (the pack is paid on leaving).
+Next: (31) the screen after a round at 320 px, in Calm and Wild: nothing runs off the side or is cut (the audit checks screens before a deal).
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
