@@ -18042,3 +18042,5 @@ TAKEN session 1 (2026-12-24): Combo Lock's dial up and down buttons as brass key
 TAKEN galileo (2026-12-24): Ring Echo's wheel face (brass dividers, pins, the rendered crystal; css/dialskin.css).
 
 DONE session 1: the Combo Lock keys (tools/assets/combo-keys.py, css/combokeyskin.css).
+
+TAKEN session 1 (2026-12-24): Dial Window's twelve sector buttons as enamel discs in brass bezels.
