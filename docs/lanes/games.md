@@ -42,6 +42,12 @@ Next items: (6) DONE: a held Enter staked round after round (60 dice rounds from
 (7) DONE: `leave-check.cjs --double`, 249 routes the same or paid once, 18 NOBET; Crash can differ by a few hundredths (it pays by the moment), never twice;
 (8) DONE: `--money` on every route, 467 MATCH, no error; (9) DONE: `tap-gap.cjs` at 320 px found Chuck-a-Luck's numbers 43 px wide, now 44;
 (10) DONE: Frog Pond's 9 px odds line is 11 px. Kept: Plinko's 7 px slot labels (17 slots of about 17 px each; larger text clips) and the 10 px captions elsewhere.
+Items after that: (11) DONE: `touch-action: manipulation` on game and dialog buttons; (12) DONE: `leave-check.cjs --rotate`, every route the same
+(Crash cashes out when hidden, on purpose); (13) DONE: huge balance and bet at 320 px: Dice payout/profit fit their boxes, the Wheel's bet line wraps.
+Blackjack's message can read off-center for one frame as the 3D table lays out; not worth a change.
+(14) DONE: `tools/playtest/tour-check.cjs` visits every route in one page: no listener or interval left behind, keys on the lobby stake nothing, no
+error (a planted leak is found). Next: (15) every game's result is announced to a screen reader (a live region changes to the outcome);
+(16) a game module that fails to load says so and moves no money.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 
