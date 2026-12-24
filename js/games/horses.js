@@ -90,6 +90,7 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
       l.horse.style.transition = 'none';
       l.horse.style.left = '4px';
       l.lane.classList.remove('winner');
+      l.lane.querySelectorAll('.hr-rosette').forEach((r) => r.remove());
     });
     void track.offsetWidth; // the reset is laid out before the run, or the horses would slide from the old finish
     // each horse runs to its own finish; the winner is decided before the race starts
@@ -112,6 +113,7 @@ export function mountHorses(root, ctx, { multiple, title, subtitle, note }) {
     owed.pay();
     resultGlow(root, ret, stake);
     lanes.forEach((l, i) => l.lane.classList.toggle('winner', i === winner));
+    lanes[winner].lane.append(h('span', { class: 'hr-rosette', 'aria-hidden': 'true' })); // the winning lane's rosette (css/horses.css)
     if (!won) {
       sfx('lose');
       message.className = 'dice-message lose';
