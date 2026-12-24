@@ -2,6 +2,11 @@
 
 Elevator Stops and its Boost called the elevator a "lift" in their messages and rules.
 
+## Art lane: struck stars in the arcade (2026-12-24)
+
+- The three stars on the Arcade page and on a mini-game's result card are ridged gold when earned and dull pewter when not.
+- Fix: on a 320 px phone the chip history no longer scrolls sideways ("Daily tokens" wraps again).
+
 ## Art lane: coins in the chip history (2026-12-24)
 
 - Each move in the chip history has its coin: gold for a win, silver for a bet, the pouch for daily tokens.

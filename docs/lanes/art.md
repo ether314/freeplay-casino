@@ -17925,3 +17925,5 @@ TAKEN galileo (2026-12-24): that widens to every card-hand cover drawn by card-c
 TAKEN galileo (2026-12-24): retaking the 11 lobby covers cover-fresh.py reports stale (colorruns, doublepick, echo, exactlytwo, heapswaps, lockpick, pickthree, strike, treeheight, triplepick, vaultkey).
 3. TAKEN bold-lovelace: a coin by each move in the chip history. Check: progress-check.cjs, audit.cjs --ids progress, screenshot at 390.
 RESULT: shipped. css/chestskin.css; the row carries data-kind (one attribute in js/features/progress.js, see cross-lane.md). On phones the coin sits above the word: beside it, "When" and "Where" wrapped.
+4. TAKEN bold-lovelace: the arcade's stars are text characters: render a struck gold star and a pewter one. Check: features.cjs, audit.cjs --ids arcade,strike, screenshots.
+RESULT: shipped. tools/assets/stars.py writes the pictures and css/starskin.css (inline data: pictures, so a round still asks the network for nothing). The <i> keeps its own box: a fixed smaller box failed the clipped-text checks. Same pass fixed item 3: its nowrap made the history 29 px wider than a 320 px screen (features.cjs historygaps).
