@@ -4,14 +4,54 @@
 - The reality check's session line has its missing space, and says "1 round" for one.
 - On the break screen, "Back to lobby" comes after the message.
 
+## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
+
+- The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
+
+## Art lane: Let It Ride on a felt table (2026-12-24)
+
+- Let It Ride's cards lie on the green felt inside the padded leather rail.
+
+## Art lane: Lucky Numbers draws real balls (2026-12-24)
+
+- Lucky Numbers' six picks and six drawn balls are the rendered lottery balls, ivory when drawn and gold when picked or matched, in place of flat
+  shaded circles.
+
+## Art lane: a walnut dice box for Shut the Box and Yacht (2026-12-24)
+
+- Shut the Box and Yacht play in a walnut box with a brass bead and screwed brass corner plates.
+
+## Art lane: Lattice Walk and Tide Pools (2026-12-24)
+
+- Lattice Walk's grid is slate tiles, with ivory marble along the walk and a gold tile on the exit.
+- Tide Pools and its Boost show sandstone blocks and rippled water in place of flat squares, and the lobby card is retaken.
+
+## Art lane: Hint Shop's dice cup (2026-12-24)
+
+- Hint Shop's plain box is now a rendered leather dice cup with a gold coin on its front; a bought hint sits beside it, and the reveal lifts
+  the cup off the die. On a phone held sideways the cup no longer disappears once a hint is bought.
+
+## Art lane: Let It Ride is played on a table (2026-12-24)
+
+- Let It Ride and Let It Ride Boost deal onto green felt with a wooden rail, the pay rule printed on the cloth and a box around the two community cards,
+  in place of a plain dark panel.
+
 ## Art lane: Card Pair deals drawn playing cards (2026-12-24)
 
 - Card Pair's five cards wear the casino's drawn faces, with a true "1" card; a scoring pair keeps its gold ring.
+
+## Art lane: a crystal cave behind Gem Catch (2026-12-24)
+
+- Gem Catch is played in a crystal cave: rock walls, stalactites, a stone floor and glowing crystals, in place of two flat light beams.
 
 ## Games lane: every pay on the screen (2026-12-24)
 
 - Red Dog and Red Dog Boost now list what gaps of 4 to 11 pay; only gaps 1 to 3 were shown.
 - Let It Ride Boost lists all its pays instead of pointing at "the usual table".
+
+## Art lane: metal gears (2026-12-24)
+
+- Gear Train and its Boost turn rendered gold, silver and copper gears, struck like coins with a ring of beads and a dark hub for the tooth count.
 
 ## Art lane: 5 MB of unused pictures removed (2026-12-24)
 

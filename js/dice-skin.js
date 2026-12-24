@@ -21,8 +21,7 @@ const FAMILIES = [
   ['.ck-die.has-face', 'ivory', (el) => num(el.getAttribute('data-face'))],
   ['.td-die, .st-die, .sa-die, .nh-die, .rf-die', 'ivory', (el) => num(el.textContent)],   // Sum to Ten and Six Again draw a digit in a square the same way
   ['.rr-die, .dr-die, .dc-die', 'green', (el) => num(el.textContent)],   // Repeat Roll, Dice Race and Dice Climb roll the green set (2026-12-15): three games that are about a run of rolls, not one throw
-  // Hint Shop's cup is a die only once it is lifted, and Press Your Win's second throw only when it is a die: null takes the mark off again
-  ['.hnt-cup', 'ivory', (el) => (el.classList.contains('lifted') ? num(el.textContent) || null : null)],
+  // Press Your Win's second throw is a die only when it shows one: null takes the mark off again (Hint Shop's lifted cup has its die in its own picture, css/hintskin.css)
   ['.prw-second', 'ivory', (el) => num(el.textContent) || null],
   ['.rdl-top', 'red', (el) => num(el.textContent)],   // Rolling Die: the big digit of a roll card is the top face of that roll
   [TILES.map((c) => `.${c}:not(.empty)`).join(', '), 'ivory', (el) => { const m = /(?:^|\s)f([1-6])(?:\s|$)/.exec(el.className); return m ? +m[1] : 0; }],

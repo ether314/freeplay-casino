@@ -60,7 +60,7 @@ export function mountHint(root, ctx, { pays, title, pct }) {
     hintBtns.forEach((c) => (c.disabled = phase !== 'hint'));
     faceBtns.forEach((c, f) => { c.disabled = phase !== 'guess' || !open.includes(f); c.classList.toggle('off', phase === 'guess' && !open.includes(f)); });
   }
-  const reset = () => { cup.textContent = '?'; cup.className = 'hnt-cup'; [...hintBtns, ...faceBtns].forEach((c) => c.classList.remove('picked', 'won', 'lost', 'off')); };
+  const reset = () => { cup.textContent = '?'; cup.className = 'hnt-cup'; delete cup.dataset.face; [...hintBtns, ...faceBtns].forEach((c) => c.classList.remove('picked', 'won', 'lost', 'off')); };
 
   function deal() {
     if (busy || dead || phase !== 'idle') return;
@@ -106,10 +106,12 @@ export function mountHint(root, ctx, { pays, title, pct }) {
     board.dataset.guess = String(g);
     const ret = returnFor(stake, face, hint, g, pays);
     owe(ret);
+    new Image().src = `assets/hintshop/cup-lifted-${face + 1}.webp`; // the reveal's picture, fetched during the pause
     await sleep(reducedMotion() ? 0 : store.turboOn() ? 30 : 500);
     if (dead) return;
     const win = g === face;
     cup.textContent = String(face + 1);
+    cup.dataset.face = String(face + 1);
     cup.classList.add('lifted');
     owed.pay();
     board.classList.add('done');

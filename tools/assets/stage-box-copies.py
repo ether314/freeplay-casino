@@ -55,8 +55,9 @@ def main():
         wide = cover_crop(im, PHONE_W, phone_h).resize((WIDE_2X, wide_h), Image.LANCZOS)
         for img, width in ((desk, desk_w), (wide, WIDE_2X)):
             out = os.path.join("assets", f"bg-{name}-box-{width}.webp")
-            # the 2x copy is encoded at 95: the whack 2x copy reads 41.98 dB at 90 and 44.38 at 95
-            encode_sharp(img, out, 95 if width == WIDE_2X else 90)
+            # the 2x copy is encoded at 95: the whack 2x copy reads 41.98 dB at 90 and 44.38 at 95. The catch cave is soft-focus
+            # rock: 42.1 dB at 90 (47 KB), and 95 would nearly double it
+            encode_sharp(img, out, 95 if width == WIDE_2X and name != "catch" else 90)
             print(f"{os.path.basename(out)}: {os.path.getsize(out)} bytes ({img.size[0]} by {img.size[1]}) from {master}")
     return 0
 
