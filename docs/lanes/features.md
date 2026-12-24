@@ -88,8 +88,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- The features check takes 443 s of the 600 s allowed. Split it so a run can take half the scenarios, keeping one
-  command for all. Check: `FEATURE_PART=1/2` and `2/2` together run every name once.
 - Your numbers with 200 history entries and every "Show all" open redraws in under 150 ms. Check: extend `redraw`.
 
 
@@ -265,6 +263,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **The features check can run in two halves (2026-12-24).** `FEATURE_PART=1/2` then `2/2`: 342 scenarios, each once,
+  195 s and 244 s. Use it when one run nears the ten-minute command limit.
 - **A late skin moves nothing under the start card (2026-12-24).** All nine held: the stage, the Start button and the
   title stay where they were when the sheet lands. `slowsheet` now covers all nine.
 - **A check that the two skin lists agree (2026-12-24).** `skinsmap` holds back each skin sheet a mini-game loads, one at

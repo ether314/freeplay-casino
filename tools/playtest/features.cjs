@@ -1,10 +1,12 @@
 // Plays the features lane for real in a headless browser: the five mini-games to the end, the Progress page, the daily
 // bonus and challenge, achievements, level, settings, reset, touch input, blocked storage and phone width.
-// Each scenario runs in its own browser context, several at once. The whole run takes about a minute and a half.
+// Each scenario runs in its own browser context, several at once. The whole run takes about seven and a half minutes.
 //
 // Usage: node tools/playtest/features.cjs              run everything; exit 1 if any check fails
 //        ONLY=whack,progress node tools/playtest/features.cjs    run only these scenarios
 //        FEATURE_JOBS=6    scenarios at once (default 6)
+//        FEATURE_PART=1/2  only the first of two halves (every second name); 2/2 is the other. For when the whole run no
+//                          longer fits one command's time limit: the parts together run every scenario once.
 //        BREAK=best        self-test: serve js/store.js with "save the best score" removed. The run must then FAIL,
 //                          which proves these checks notice a broken store.
 //        BREAK=layout      self-test: serve css/minigames.css without the landscape block and the board's own
@@ -6945,7 +6947,9 @@ server.listen(0, '127.0.0.1', async () => {
     const declared = [...fs.readFileSync(__filename, 'utf8').matchAll(/^  async ([A-Za-z0-9_]+)\(t\)/gm)].map((m) => m[1]);
     const twice = declared.filter((n, k) => declared.indexOf(n) !== k);
     if (twice.length) throw new Error(`scenario names used twice: ${twice.join(', ')}`);
-    const names = Object.keys(scenarios).filter((n) => !ONLY.length || ONLY.includes(n));
+    const [part, parts] = (process.env.FEATURE_PART || '1/1').split('/').map(Number);
+    if (!(part >= 1 && part <= parts)) throw new Error(`FEATURE_PART must read like 1/2, not ${process.env.FEATURE_PART}`);
+    const names = Object.keys(scenarios).filter((n) => !ONLY.length || ONLY.includes(n)).filter((_, i) => i % parts === part - 1);
     const queue = [...names];
     const took = []; // [seconds, scenario]: the slowest are named at the end, so the run stays inside ten minutes
     const worker = async () => {
