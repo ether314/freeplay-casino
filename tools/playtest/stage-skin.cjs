@@ -542,7 +542,7 @@ server.listen(0, async () => {
   ok('dicerace, trackpick: the racing lanes');
 
   // The puzzle games' unlit result boxes are lacquer tabs under the lamp skin (css/lampskin.css)
-  for (const [route, sel] of [['geartrain', '.gt-band'], ['roombooking', '.rb-band']]) {
+  for (const [route, sel] of [['geartrain', '.gt-band'], ['roombooking', '.rb-band'], ['symmetrygrid', '.sg2-move:not(.yes)']]) {
     const page = await open(route, 390, 844);
     await page.waitForFunction(() => document.querySelector('link[href="css/lampskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/lampskin.css did not load`));
     const got = await page.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => !e.classList.contains('on') && !getComputedStyle(e).borderImageSource.includes('choice-iron')).length, sel);
@@ -550,7 +550,7 @@ server.listen(0, async () => {
     if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
     await page.close();
   }
-  ok('geartrain, roombooking: the result tabs');
+  ok('geartrain, roombooking, symmetrygrid: the result tabs');
 
   // The mode toggles are lacquer plaques, and one reads as chosen from the first paint (css/pickplaqueskin.css)
   for (const route of ['coinflip', 'mines']) {

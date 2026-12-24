@@ -2,6 +2,10 @@
 
 After the fifth card, focus moves to Rip another. Before, it fell to the top of the page.
 
+## Art lane: lacquer tabs on Symmetry Grid (2026-12-24)
+
+- The six symmetry tiles are dark lacquer tabs in gold rims, lit like a lamp when the grid has that symmetry.
+
 ## Games lane: keyboard players keep their place in Hi-Lo and Scratch (2026-12-24)
 
 After a round started with Enter, focus is back on Deal or Buy card. Before, it fell to the top of the page, because these games hide the button during a round.
