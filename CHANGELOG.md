@@ -1,3 +1,7 @@
+## Art lane: a walnut dice box for Shut the Box and Yacht (2026-12-24)
+
+- Shut the Box and Yacht play in a walnut box with a brass bead and screwed brass corner plates.
+
 ## Art lane: Card Pair deals drawn playing cards (2026-12-24)
 
 - Card Pair's five cards wear the casino's drawn faces, with a true "1" card; a scoring pair keeps its gold ring.

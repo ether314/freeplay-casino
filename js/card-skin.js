@@ -80,6 +80,7 @@ const STAGES = [
   ['.lad-rung', 'css/ladderskin.css'], // Ladder: rendered wooden rungs on brass rails (css/ladderskin.css)
   ['.vk-card', 'css/vaultskin.css'], // Vault Key: rendered vault doors, a gold key and a padlock (css/vaultskin.css)
   ['.pb-box', 'css/pickboxskin.css'], // Pick a Box: rendered gift boxes, closed, full of coins and empty (css/pickboxskin.css)
+  ['.sbx-stage, .yht-stage', 'css/diceboxskin.css'], // the walnut dice box (css/diceboxskin.css, assets/table/dicebox.webp)
   ['.sbx-tiles', 'css/shutboxskin.css'], // Shut the Box's flip tiles: maple blocks on brass pins (css/shutboxskin.css, assets/pieces/shutbox-tiles.webp)
   ['.mn-grid', 'css/minesskin.css'], // the tiles of Mines and Mines Boost: rendered gold-framed tiles, a cut emerald, a lit bomb and a fireball (css/minesskin.css)
   ['.cot-cols', 'css/cointowersskin.css'], // the coins of Coin Towers and Coin Towers Boost: a rendered brushed-gold coin (css/cointowersskin.css)

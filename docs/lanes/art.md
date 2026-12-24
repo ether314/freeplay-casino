@@ -17729,3 +17729,4 @@ Puzzle and instant-game pieces only (session "1" has the table stages and dealer
 ## Table stages and dealer props (session "1")
 
 RESULT 2026-12-24: Card Pair's cards use js/card-art.js (rank 1 added) through js/card-skin.js, which now redraws when text is written into a card's children. Check: the card-skin, cardpair and letitride-result tests. Next: wooden box frames for Shut the Box and Yacht, then scan the table routes for flat pieces. Usage figures: not visible.
+RESULT 2026-12-24: the walnut dice box (tools/assets/dice-box.py, reuses table-rail.py's sweep; css/diceboxskin.css) frames Shut the Box and Yacht; check: stage-skin --only felt. Next: scan the table routes for flat pieces at 390 px, leaving the other session's queue alone.
