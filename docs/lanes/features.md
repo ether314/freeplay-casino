@@ -269,6 +269,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Game names lead to games (2026-12-24).** The chip history's "Where" and the "Closest to unlocking" goals link to
+  their games, like the other lists on the page. Check: `gamelinks`.
 - **Quiet unlocks, and games still to try (2026-12-24).** With achievement pop-ups quiet, a mini-game's result card
   names what the round unlocked. The weekly "Still to try" games are links. "Your numbers" opened mid-round already
   holds the round. Dropped, already there: a line for all four of Today done, per-day chip totals. Dropped: a 320 px

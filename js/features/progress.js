@@ -719,7 +719,7 @@ export function mount(root, ctx) {
       ),
       near.length ? h('h3', { class: 'pg-h4', text: 'Closest to unlocking' }) : null,
       near.length
-        ? h('ul', { class: 'pg-almost' }, near.map(({ a, p }) => h('li', { class: 'pg-near' }, medal(a, false), h('strong', { text: a.name }), h('span', { class: 'muted small', text: p ? p.text : a.text }), p ? meter(p.value, p.goal, a.name) : null)))
+        ? h('ul', { class: 'pg-almost' }, near.map(({ a, p }) => h('li', { class: 'pg-near' }, medal(a, false), h('strong', { text: a.name }), h('span', { class: 'muted small', text: p ? p.text : a.text }), p ? meter(p.value, p.goal, a.name) : null, PLAYS_AT[a.id] ? h('a', { class: 'pg-ach-play small', href: '#/' + PLAYS_AT[a.id], text: `Play ${GAME_NAMES[PLAYS_AT[a.id]]}` }) : null)))
         : null,
       h('div', { class: 'pg-ach-tools' }, lockedBox.label, unlockedBox.label, more),
       achs,
@@ -771,7 +771,8 @@ export function mount(root, ctx) {
         { hidden: !allHistory && i >= HISTORY_SHOWN },
         h('td', { class: 'small muted', text: `${dayName(time)}, ${time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` }),
         h('td', { text: KIND[e.k] || e.k }),
-        h('td', { text: game }),
+        // a game still on the floor is a link back to it; "Lobby" and anything gone stay words
+        h('td', {}, e.g && ctx.games.some((g) => g.id === e.g) ? h('a', { href: '#/' + e.g, text: game }) : game),
         h('td', { class: 'num ' + (signed > 0 ? 'up' : signed < 0 ? 'down' : ''), text: fmtSigned(signed) }),
         h('td', { class: 'num', text: fmt(e.b) }),
       );
