@@ -4343,6 +4343,70 @@ const scenarios = {
     t.check('with seven days or fewer there is no button', (await short.locator('button[data-k="all-days"]').count()) === 0 && (await short.locator('.pg-days tbody tr').count()) === 7);
   },
 
+  async careergrid(t) {
+    // Mini-game totals sit two to a row on a phone, with every line inside its card; narrow and wide screens too.
+    const ids = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const many = Object.fromEntries(['slabs', 'memoryGames', 'pairs', 'reactionGames', 'taps', 'catchGames', 'crowns', 'echoRounds', 'lockpickGames', 'guesses', 'cracks', 'gems'].map((k) => [k, 999999]));
+    const seed = { stats: many, arcade: { best: {}, plays: 9999, counts: Object.fromEntries(ids.map((id) => [id, 9999])) } };
+    for (const [width, columns] of [[320, 1], [360, 2], [390, 2], [480, 2], [1280, 3]]) {
+      const page = await t.page({ seed, width });
+      await open(page, t.base, '#/progress');
+      await page.locator('.pg-career').scrollIntoViewIfNeeded();
+      const got = await page.evaluate(() => {
+        const cards = [...document.querySelectorAll('.pg-career li:not([hidden])')];
+        const tops = cards.map((c) => Math.round(c.getBoundingClientRect().top));
+        const spill = cards.filter((c) => {
+          const box = c.getBoundingClientRect();
+          return [...c.querySelectorAll('a, p:not([hidden]), img')].some((e) => {
+            const range = document.createRange(); range.selectNodeContents(e);
+            return [...(e.tagName === 'IMG' ? [e.getBoundingClientRect()] : range.getClientRects())].some((r) => r.width > 1 && (r.left < box.left - 1 || r.right > box.right + 1 || r.bottom > box.bottom + 1));
+          });
+        }).map((c) => c.dataset.id);
+        const under = cards.filter((c) => c.querySelector('a').getBoundingClientRect().top >= c.querySelector('img').getBoundingClientRect().bottom - 4).map((c) => c.dataset.id);
+        return { under, cards: cards.length, columns: tops.filter((y) => y === tops[0]).length, spill, split: cards.filter((c) => c.querySelector('a').getClientRects().length > 1 || c.querySelector('a').getBoundingClientRect().height > 30).map((c) => c.dataset.id), tall: Math.round(document.querySelector('.pg-career').getBoundingClientRect().height), over: document.documentElement.scrollWidth - innerWidth };
+      });
+      t.check(`${width}: ${columns} to a row, nothing outside its card, no name broken`, got.cards === 9 && got.columns === columns && !got.spill.length && !got.split.length && !got.under.length && got.over <= 0, JSON.stringify(got));
+      if (process.env.SHOTS) await page.locator('.pg-career').screenshot({ path: `${process.env.SHOTS}/career-${width}.png` });
+    }
+  },
+
+  async todayshort(t) {
+    // Each rule on the Today card is said once, and goes when its claim is done.
+    const page = await t.page({ seed: { roundsToday: 12 }, width: 390 });
+    await open(page, t.base, '#/progress');
+    const rules = () => page.locator('.pg-rule:visible').allTextContents();
+    const open_ = await rules();
+    const counted = await page.evaluate(() => (document.querySelector('.view').innerText.match(/mini-games and free games do not|mini-games do not count/gi) || []).length);
+    t.check('three rules while three claims are open, the table one said once', open_.length === 3 && counted === 1, JSON.stringify({ counted, open_ }));
+    await page.locator('.pg-chest-open').click();
+    await page.locator('button[data-k="bonus"]').click();
+    await page.locator('button[data-k="challenge"]').click();
+    await page.waitForTimeout(400);
+    const done = await rules();
+    t.check('and none once all three are claimed', done.length === 0, JSON.stringify(done));
+    t.check('the chest keeps its tally', /1 chest opened/.test(await page.locator('.pg-chest-facts').innerText()));
+  },
+
+  async ownnext(t) {
+    // A result card's "Next" is this game's own goal; only a game with none left names another.
+    const end = async (game, achievements) => {
+      const page = await t.page({ seed: { achievements } });
+      await open(page, t.base, `#/${game}`);
+      await page.evaluate(() => { Math.random = () => 0.999; });
+      await start(page);
+      for (let g = 0; g < 10; g++) {
+        for (let i = 0; i < 3; i++) await page.locator('.lp-digit').nth(i).selectOption('0');
+        await page.locator('.lp-try').click();
+      }
+      await finished(page, 5000);
+      return (await page.locator('.mg-next').textContent()) || '';
+    };
+    const own = await end('lockpick', {});
+    t.check('lockpick names a lockpick goal', /Lockpick/.test(own) && !/Whack/.test(own), own);
+    const other = await end('lockpick', { 'lockpick-80': 1 });
+    t.check('with none left it names the next in the arcade', /^Next: ./.test(other) && !/Lockpick/.test(other), other);
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

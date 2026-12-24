@@ -3,7 +3,7 @@
 import * as store from '../store.js';
 import { h, fmt, fmtSigned, modal, reducedMotion, toast } from '../ui.js';
 import { sfx } from '../audio.js';
-import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts } from './achievements.js';
+import { ACHIEVEMENTS, achievementCount, achievementProgress, groupCounts, PLAYS_AT } from './achievements.js';
 import { WEEKLY_POOL, challengesFor, daysLeftInWeek, nextWeekStart, weekStart, weekValue } from './weekly.js';
 import { LEVEL_TITLES, levelTitle } from './levels.js';
 import { dailyPickId, PICK_XP } from './pick.js';
@@ -16,8 +16,6 @@ const GAME_NAMES = { whack: 'Whack-a-Gem', stack: 'Stack Tower', memory: 'Gem Pa
 const ARCADE_IDS = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
 const ARCADE_UNIT = { whack: 'points', stack: 'slabs', memory: 'points', reaction: 'points', catch: 'points', echo: 'points', strike: 'points', lockpick: 'points', dig: 'points' };
 const KIND = { bet: 'Bet', win: 'Won', claim: 'Daily tokens' };
-// The game that earns each arcade achievement, so the "Next" line can offer a way to go and play it.
-const PLAYS_AT = { 'whack-30': 'whack', 'whack-100': 'whack', 'stack-10': 'stack', 'stack-25': 'stack', 'match-100': 'memory', 'memory-120': 'memory', 'reaction-500': 'reaction', 'catch-150': 'catch', 'strike-150': 'strike', 'echo-204': 'echo', 'dig-90': 'dig', 'lockpick-80': 'lockpick' };
 const HISTORY_SHOWN = 8; // history rows shown until "Show all"
 const HISTORY_PAGE = 40; // rows "Show all" opens, and how many each "Show older" adds
 const count = (n, one, many = one + 's') => `${n || 0} ${(n || 0) === 1 ? one : many}`;
@@ -563,7 +561,7 @@ export function mount(root, ctx) {
         h(
           'div',
           { class: 'pg-chest-facts muted small' },
-          h('span', { text: 'XP only, once a day. It never adds to your balance.' }),
+          h('span', { class: 'pg-rule', hidden: !chestOpen, text: 'XP only, once a day. It never adds to your balance.' }),
           h('span', { class: 'pg-chests-opened', hidden: !chestsOpened, text: chestsLine(chestsOpened) }),
           h('span', { class: 'pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('span', { class: 'pg-chest-last', text: lastChestLine(st.chestDay) }),
@@ -587,14 +585,14 @@ export function mount(root, ctx) {
             if (xp) toast(bonusSaid(xp));
           },
         }),
-        h('p', { class: 'muted small', text: 'The daily bonus is XP. Your balance still tops up once a day, as before.' }),
+        h('p', { class: 'muted small pg-rule', hidden: !bonusOpen, text: 'This bonus is XP, not tokens. Daily tokens are collected in the lobby.' }),
       ),
       h(
         'div',
         { class: 'pg-row', 'data-card': '' },
         h('h3', { text: 'Table challenge' }),
         h('p', { text: challengeLine() }),
-        h('p', { class: 'muted small pg-counts', text: 'Every round you bet on counts. Mini-games and free games do not.' }),
+        h('p', { class: 'muted small pg-rule pg-counts', hidden: c.done, text: 'Every round you bet on counts; mini-games and free games do not. Once a day, for XP.' }),
         meter(c.done ? c.goal : Math.min(c.rounds, c.goal), c.goal, "Today's table challenge"),
         h('button', {
           class: 'btn btn-primary',
@@ -606,7 +604,6 @@ export function mount(root, ctx) {
             if (xp) toast(`+${xp} XP for today's challenge`);
           },
         }),
-        h('p', { class: 'muted small', text: `Play ${store.CHALLENGE_ROUNDS} table rounds in one day (mini-games do not count). Once a day, for XP.` }),
       ),
       h(
         'div',

@@ -74,7 +74,19 @@ from Wild, the choice never moved and the round paid the same. It reports SWITCH
 (29) DONE: `leave-check --meddle` presses the chips, ½, 2×, Clear, the choices and any slider while a round is open. All 499 routes:
 467 keep every such control locked, 13 take presses and pay the same, 18 have no bet, and Crash Boost differs by its cash-out timing with no
 press made. It catches a game that pays on the current bet instead of the staked one when planted.
-Next: (30) keyboard shortcuts pressed mid-round (Space, Enter, digits, arrows): no second stake and no second round.
+(30) DONE: `leave-check --keys` hammers Space, Enter, digits, letters and arrows while a round is open. All 499 routes: no second stake from
+one round; 468 pay the same. The rest are read by hand and are right: Crash, Hi-Lo, Mines, Ladder and Coin Streak take keys as decisions,
+Plinko drops more balls (each its own stake), and Pack Rip waits behind a card dialog the keys opened (the pack is paid on leaving).
+(31) DONE: `leave-check --narrow` plays a round on a 320 px phone and looks at what is left. It found Ring Echo (and Boost) scrolling
+sideways once the ring had turned (fixed in `css/ringecho.css`: the ring clips its segments); then 481 routes and all 170 Wild routes fit.
+(32) DONE, changed: `--money` already plays many rounds in one page, so this checked the odds counts in every Paytable instead: the 160
+columns that split one set of outcomes add up to it (10 more are separate bets, which need not).
+(33) DONE: what the player reads is American spelling (every screen, label and Paytable scanned; five games changed).
+(34) DONE: of 490 game headers at 390 px only Cycle Count and its Boost stacked onto four lines; an old rule in `css/app.css` did it
+(removed, cross-lane note). Both now match the rest.
+(35) DONE, from looking at result screens: Horse Race erased its own finish (every horse back at the start as the winner was named); it now
+stays until the next race. Baccarat's table rail covered the Road beads; fixed in `css/baccarat.css`. Audit clean, fold check 0.
+Next: (36) look at the result screen of every other game family for a picture that disagrees with its result line.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
 

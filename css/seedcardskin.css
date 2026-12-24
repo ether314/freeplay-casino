@@ -1,0 +1,5 @@
+/* Bracket's slots are porcelain seed plaques (art lane, 2026-12-24; assets/pieces/seed-cards.webp, tools/assets/rank-tiles.py): ivory, gilt for the
+   first seed and blue enamel for the second, each in a gold rim. An empty slot keeps its dashed outline. Loaded on demand by js/card-skin.js. */
+html body .game .br-slot:not(.empty) { border: 0; border-radius: 7px; background: url('../assets/pieces/seed-cards.webp') 0 0 / 300% 100% no-repeat; box-shadow: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45)); }
+html body .game .br-slot.top.s1 { background-position: 50% 0; filter: drop-shadow(0 0 6px rgba(255, 220, 120, 0.9)); }
+html body .game .br-slot.top.s2 { background-position: 100% 0; filter: drop-shadow(0 0 6px rgba(127, 184, 245, 0.9)); }

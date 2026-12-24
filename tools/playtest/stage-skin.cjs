@@ -360,6 +360,71 @@ server.listen(0, async () => {
   }
   ok('colorruns: the cut gems');
 
+  // Bucket Pick's buckets are the pail renders (css/pailskin.css): purple waiting, gilt where the ball lands
+  {
+    const page = await open('bucketpick', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/pailskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('bucketpick: css/pailskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForTimeout(600);
+    await page.locator('.bkt-bucket').nth(2).click();
+    await page.waitForFunction(() => document.querySelector('.bkt-bucket.landed'), null, { timeout: 8000 }).catch(() => fail('bucketpick: the ball did not land'));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.bkt-bucket')].filter((e) => !getComputedStyle(e).backgroundImage.includes('pieces/pails.webp') || (e.classList.contains('landed') && !e.classList.contains('won') && getComputedStyle(e).backgroundPositionX !== '33.3333%')).length);
+    if (bad) fail(`bucketpick: ${bad} buckets show the wrong pail`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/pails.webp'] !== 200) fail(`bucketpick: assets/pieces/pails.webp came back ${page.hits['/assets/pieces/pails.webp']}`);
+    if (page.errs.length) fail(`bucketpick: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('bucketpick: the pails');
+
+  // Pick a Suit's four buttons are the porcelain tile renders (css/suittileskin.css); the chosen one is gilt
+  {
+    const page = await open('picksuit', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/suittileskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('picksuit: css/suittileskin.css did not load'));
+    await page.locator('.pr-rank').nth(1).click();
+    const state = await page.evaluate(() => [...document.querySelectorAll('.pr-rank')].map((e) => { const s = getComputedStyle(e); return [s.backgroundImage.includes('pieces/suit-tiles.webp'), s.backgroundPositionX, s.backgroundPositionY]; }));
+    const want = [['0px', '0px'], ['33.3333%', '100%'], ['66.6667%', '0px'], ['100%', '0px']];
+    if (state.length !== 4 || state.some(([img, x, y], i) => !img || x !== want[i][0] || y !== want[i][1])) fail(`picksuit: tiles read ${JSON.stringify(state)}`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/suit-tiles.webp'] !== 200) fail(`picksuit: assets/pieces/suit-tiles.webp came back ${page.hits['/assets/pieces/suit-tiles.webp']}`);
+    if (page.errs.length) fail(`picksuit: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('picksuit: the suit tiles');
+
+  // Pick a Rank's buttons are blank porcelain tiles and Pick a Color's are lacquer plaques (css/ranktileskin.css); the chosen rank turns gilt
+  for (const [route, sheet] of [['pickrank', 'rank-tiles'], ['pickcolor', 'color-plaques']]) {
+    const page = await open(route, 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/ranktileskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail(`${route}: css/ranktileskin.css did not load`));
+    await page.locator('.pr-rank').nth(1).click();
+    const bad = await page.evaluate((name) => [...document.querySelectorAll('.pr-rank')].filter((e) => !getComputedStyle(e).backgroundImage.includes(`pieces/${name}.webp`)).length, sheet);
+    if (bad) fail(`${route}: ${bad} buttons are not the render`);
+    const x = await page.locator('.pr-rank').nth(1).evaluate((e) => getComputedStyle(e).backgroundPositionX);
+    if (x !== '100%') fail(`${route}: the second button reads ${x}, not its own cell`);
+    await page.waitForTimeout(300);
+    if (page.hits[`/assets/pieces/${sheet}.webp`] !== 200) fail(`${route}: assets/pieces/${sheet}.webp came back ${page.hits[`/assets/pieces/${sheet}.webp`]}`);
+    if (page.errs.length) fail(`${route}: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('pickrank, pickcolor: the tiles and plaques');
+
+  // Bracket's drawn slots are the seed plaques (css/seedcardskin.css): gilt for seed 1, blue for seed 2
+  {
+    const page = await open('bracket', 390, 844);
+    await page.waitForFunction(() => document.querySelector('link[href="css/seedcardskin.css"]')?.sheet, null, { timeout: 5000 }).catch(() => fail('bracket: css/seedcardskin.css did not load'));
+    await page.locator('.game button.chip').first().click();
+    await page.locator('.game button:has-text("Deal")').first().click();
+    await page.waitForFunction(() => document.querySelectorAll('.br-slot:not(.empty)').length === 8, null, { timeout: 9000 }).catch(() => fail('bracket: the eight slots were not drawn'));
+    const bad = await page.evaluate(() => [...document.querySelectorAll('.br-slot:not(.empty)')].filter((e) => { const s = getComputedStyle(e); const want = e.dataset.seed === '1' ? '50%' : e.dataset.seed === '2' ? '100%' : '0px'; return !s.backgroundImage.includes('pieces/seed-cards.webp') || s.backgroundPositionX !== want; }).length);
+    if (bad) fail(`bracket: ${bad} slots show the wrong plaque`);
+    await page.waitForTimeout(300);
+    if (page.hits['/assets/pieces/seed-cards.webp'] !== 200) fail(`bracket: assets/pieces/seed-cards.webp came back ${page.hits['/assets/pieces/seed-cards.webp']}`);
+    if (page.errs.length) fail(`bracket: page error ${page.errs[0]}`);
+    await page.close();
+  }
+  ok('bracket: the seed plaques');
+
   // The progress page's achievement medals are renders (css/medalskin.css)
   {
     const page = await open('progress');

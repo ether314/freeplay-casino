@@ -163,7 +163,7 @@ export function mountLatin(root, ctx, { pays: calmPays, wild: wildPays, title, p
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
-        h('p', { class: 'muted', text: 'A three by three grid: each of the nine cells holds the symbol 1, 2 or 3 (also a shape and a colour), drawn on its own, all 19,683 grids equally likely. A row or a column is complete when its three cells hold all three symbols, once each. There are three rows and three columns, six lines; the number of complete lines pays, as a multiple of your stake with the stake back inside it.' }),
+        h('p', { class: 'muted', text: 'A three by three grid: each of the nine cells holds the symbol 1, 2 or 3 (also a shape and a color), drawn on its own, all 19,683 grids equally likely. A row or a column is complete when its three cells hold all three symbols, once each. There are three rows and three columns, six lines; the number of complete lines pays, as a multiple of your stake with the stake back inside it.' }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Complete lines' }), h('th', { text: 'Calm pays' }), h('th', { text: 'Wild pays' }), h('th', { text: 'Grids' }))), h('tbody', {}, rows)),
         h('p', { class: 'muted small', text: 'Exactly five complete lines cannot happen: if five are complete, so is the sixth. Six is a Latin square: 12 grids in 19,683. Calm and Wild have the same return; Wild pays nothing for none or one complete line.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 19,683 equally likely grids. Any single session swings far from that.` })),

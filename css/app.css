@@ -1799,9 +1799,6 @@ body .kn-cell.pick:hover:not(:disabled) { background: linear-gradient(180deg, #9
 @media (orientation: landscape) and (max-height: 330px) { body .game:is(.hilo, .hiloboost) .chips .chip, body .game:is(.hilo, .hiloboost) .dice-bet-tools .btn { min-height: 59px !important; height: 59px !important; } }
 /* UI-O1166-1: the progress page's daily chest on a phone held upright (390 by 844). The Open the chest button (the main action) ends at 861 px; a tighter card top and status-line margins bring it on screen. Check: the button's bottom at or under 844 px at 390 by 844 (set 1191 item 2 probe). */
 @media (max-width: 560px) and (max-height: 900px) { body .pg-page .pg-daily.pg-chest { padding-top: 8px; } body .pg-page .pg-daily.pg-chest > p { margin: 2px 0; } }
-/* UI-O1168-1: Cycle Count Boost's game title wrapped to three lines at 390 by 844 (its title box was 181 px wide beside the back link and status). On this route (section class game cyclecount, shared by the plain and Boost screens) the status text wraps to its own row, so the title takes a full row. Check: the title is two lines or fewer at 390 by 844 and 320 by 568 (set 1196 item 1). */
-body section.game.cyclecount .game-head { flex-wrap: wrap; }
-body section.game.cyclecount .game-head h1 { flex-basis: 100%; }
 
 /* UI-O1208-1: Hi-Lo at 568 by 320 (a phone held sideways, the shortest landscape screen): the call block above Deal takes 6 px less top margin, so Deal ends above the 320 px bottom edge. */
 @media (orientation: landscape) and (max-height: 330px) {

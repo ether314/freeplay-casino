@@ -1,3 +1,51 @@
+## Games lane: Horse Race keeps its finish; Baccarat's Road uncovered (2026-12-24)
+
+Horse Race (and Boost) put every horse back on the start line the moment it named the winner. They now stay where they finished, the winning lane lit, until the next race. In Baccarat (and Boost) the table's rail covered half of the Road's beads on every screen size; the Road now sits below it, and "pays 0.95 to 1" fits on one line on a phone.
+
+## Games lane: Cycle Count's header on a phone (2026-12-24)
+
+Cycle Count and Cycle Count Boost stacked the back link, title and Paytable on separate lines on a phone, pushing the board down. They now share one row, like every other game.
+
+## Games lane: American spelling (2026-12-24)
+
+Tug of War, Code Breaker, Latin Check, Symmetry Grid and Penalty Shootout now use American spelling in what you read ("center", "toward", "color").
+
+## Art lane: struck coins on Gem Rush's bet meter (2026-12-24)
+
+- The stack beside TOTAL BET is now one, three or five struck gold coins with reeded edges and the coin sign, not plain tan discs.
+
+## Art lane: seed plaques for Bracket (2026-12-24)
+
+- Bracket's drawn seeds are porcelain plaques: gold for the top seed, blue for the second.
+
+## Features lane: "Next" goals match the game you played (2026-12-24)
+
+- After a mini-game round, the next goal named is one you can earn in that game.
+
+## Art lane: wire between the coins (2026-12-24)
+
+- On Tree Height, Heap Swaps and Pairing Up the lines are round wire, silver, turning gold where lit.
+
+## Games lane: Ring Echo fits a narrow phone (2026-12-24)
+
+On a 320 px phone, Ring Echo and Ring Echo Boost could slide sideways once the ring had turned. The ring now stays inside the screen.
+
+## Art lane: tiles and plaques for Pick a Rank and Pick a Color (2026-12-24)
+
+- Ranks are printed on porcelain tiles that turn gold when chosen; Black and Red are lacquer plaques with gold rims.
+
+## Features lane: less scrolling on Your numbers (2026-12-24)
+
+- On a phone, mini-game totals sit two to a row, and the Today card drops each explanation once you have claimed it.
+
+## Art lane: lit payout boxes (2026-12-24)
+
+- Cheapest Route, Gear Train, Hailstone, Map Colors, Mirror Maze, Room Booking, Tide Pools, Shut the Box and Yacht light the box that has paid like a lamp, not as a flat gold block.
+
+## Art lane: suit tiles for Pick a Suit (2026-12-24)
+
+- Pick a Suit's choices are porcelain tiles with enamel suits; the one you pick turns gold.
+
 ## Features lane: a shorter Your numbers (2026-12-24)
 
 - Daily totals show the last seven days, with a button for the rest.
@@ -6,9 +54,25 @@
 
 - The lobby cards of 35 card games (Hi-Lo, Red Dog, Let It Ride, Bridge Hands, Twin, Flush Three and the rest, with their Boosts) were flat drawings or screenshots. Each is now rendered: the game's own cards standing on felt with stacked chips, and its arrows, suit marks or betting circles as solid pieces (`tools/assets/flagship-covers.py`, `CARD_COVERS`; 25 KB at most each).
 
+## Art lane: the daily chest's shadow and lid (2026-12-24)
+
+- The chest no longer sits in a grey box: its shadow fades to a soft pool, and the open lid is no longer cut off at the top.
+
+## Art lane: real pails for Bucket Pick (2026-12-24)
+
+- Bucket Pick's buckets are enamel pails with brass rims: gilt where the ball lands, green for a win.
+
+## Art lane: a lit winning line at Video Poker (2026-12-24)
+
+- The winning hand on the pay table now glows like a lamp behind the glass, with three slow pulses (still with reduced motion).
+
 ## Features lane: a restored export keeps today's progress (2026-12-24)
 
 - A progress file now carries today's table-challenge count and your last mini-game.
+
+## Art lane: pictures for the daily tasks (2026-12-24)
+
+- On "Your numbers", the daily bonus, table challenge and arcade pick each have their own picture: a gift box, a die on a chip stack and a joystick.
 
 ## Art lane: rendered covers for Baccarat, Dragon Tiger and Three Card Poker (2026-12-24)
 
@@ -22,6 +86,10 @@
 ## Features lane: easier reading on wide screens (2026-12-24)
 
 - Long notes on Arcade and Your numbers wrap sooner on a wide screen.
+
+## Art lane: cut stones on the gem covers (2026-12-24)
+
+- The lobby pictures for Mines, Gem Catch, Whack-a-Gem and Bracket Pick show faceted, sparkling stones.
 
 ## Features lane: no blank boards on a slow connection (2026-12-24)
 

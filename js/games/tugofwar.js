@@ -1,4 +1,4 @@
-// Tug of War: Red and Blue each roll a die in each of four rounds, one round at a time, and the flag moves by Red's roll minus Blue's (towards Red when positive). After four rounds how far the
+// Tug of War: Red and Blue each roll a die in each of four rounds, one round at a time, and the flag moves by Red's roll minus Blue's (toward Red when positive). After four rounds how far the
 // flag is from the middle pays; a flag dragged 14 or more steps away is the rare result. Return 96.0000%, exact over all 1,679,616 sets of rolls (tools/simulate-tugofwar.mjs). Shared with the
 // player-favored Boost (js/games/tugofwar-boost.js). The player picks Calm or Wild: two pay tables, same return.
 import { h, fmt, sleep, toast, reducedMotion, modal, onSpace } from '../ui.js';
@@ -124,12 +124,12 @@ export function mountTug(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     board.dataset.flag = g.flag.join(',');
     board.dataset.end = String(g.end);
     board.dataset.list = String(id);
-    board.setAttribute('aria-label', `Rounds ${rounds.map(([r, b]) => `Red ${r}, Blue ${b}`).join('; ')}. The flag ends ${dist === 0 ? 'in the middle' : dist + ' steps towards ' + (g.end > 0 ? 'Red' : 'Blue')}.`);
+    board.setAttribute('aria-label', `Rounds ${rounds.map(([r, b]) => `Red ${r}, Blue ${b}`).join('; ')}. The flag ends ${dist === 0 ? 'in the middle' : dist + ' steps toward ' + (g.end > 0 ? 'Red' : 'Blue')}.`);
     sumEl.textContent = `Flag: ${g.end > 0 ? '+' : ''}${g.end}`;
     counter.textContent = `Distance from the middle: ${dist}`;
     const band = bandOf(g.end);
     const pay = pays[band];
-    const line = dist === 0 ? 'The flag ends dead centre' : `The flag ends ${dist} towards ${g.end > 0 ? 'Red' : 'Blue'}`;
+    const line = dist === 0 ? 'The flag ends dead center' : `The flag ends ${dist} toward ${g.end > 0 ? 'Red' : 'Blue'}`;
     const payText = pay === 0 ? 'Pays nothing' : 'Pays ' + fmtX(pay);
     if (ret < stake) {
       sfx('click');
@@ -157,15 +157,15 @@ export function mountTug(root, ctx, { pays: calmPays, wild: wildPays, title, pct
     modal({
       title: `${title} paytable`,
       body: h('div', { class: 'paytable' },
-        h('p', { class: 'muted', text: 'Red and Blue each roll one die in each of four rounds: all 1,679,616 sets of eight rolls are equally likely. In a round the flag moves by Red\'s roll minus Blue\'s, towards Red when it is positive and towards Blue when it is negative. After four rounds the flag can be anywhere from 20 steps towards Blue to 20 towards Red. How far it is from the middle pays, as a multiple of your stake with the stake back inside it.' }),
+        h('p', { class: 'muted', text: 'Red and Blue each roll one die in each of four rounds: all 1,679,616 sets of eight rolls are equally likely. In a round the flag moves by Red\'s roll minus Blue\'s, toward Red when it is positive and toward Blue when it is negative. After four rounds the flag can be anywhere from 20 steps toward Blue to 20 toward Red. How far it is from the middle pays, as a multiple of your stake with the stake back inside it.' }),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Flag is' }), h('th', { text: 'Calm pays' }), h('th', { text: 'Wild pays' }), h('th', { text: 'Sets' }))), h('tbody', {}, rows)),
-        h('p', { class: 'muted small', text: 'Calm and Wild have the same return; Wild pays nothing when the flag ends dead centre.' }),
+        h('p', { class: 'muted small', text: 'Calm and Wild have the same return; Wild pays nothing when the flag ends dead center.' }),
         h('p', { class: 'honest', text: `Long-run return is ${pct}%: on average ₿${pct} comes back for every ₿100 wagered, exact over all 1,679,616 equally likely sets of rolls. Any single session swings far from that.` })),
       actions: [{ label: 'Close', value: true, primary: true }],
     });
   }
 
-  const hintText = () => `Red and Blue roll a die each round and the flag moves by the difference; how far it ends from the middle pays. ${risk === 'wild' ? 'Wild: a dead-centre flag pays nothing, 14 or more away pays ' + fmtX(tables()[10]) + '.' : 'Calm: dead centre pays ' + fmtX(tables()[0]) + ', 14 or more away pays ' + fmtX(tables()[10]) + '.'} A ${pct}% return either way; Space deals.`;
+  const hintText = () => `Red and Blue roll a die each round and the flag moves by the difference; how far it ends from the middle pays. ${risk === 'wild' ? 'Wild: a dead-center flag pays nothing, 14 or more away pays ' + fmtX(tables()[10]) + '.' : 'Calm: dead center pays ' + fmtX(tables()[0]) + ', 14 or more away pays ' + fmtX(tables()[10]) + '.'} A ${pct}% return either way; Space deals.`;
   const hintEl = h('p', { class: 'hint', text: hintText() });
   paint();
   root.append(
