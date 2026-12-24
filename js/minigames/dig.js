@@ -32,7 +32,6 @@ export function mount(root, ctx) {
     timeLabel: 'Digs left',
     rules: 'Three gems are hidden in a 5 × 5 field. Dig a cell: a gem scores 30 points, and an empty cell shows how many gems touch it, sides and corners. You have twelve digs. With the keyboard, the arrow keys move between cells; Tab to a cell and press Enter.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, PERFECT);
   fr.time.textContent = '';

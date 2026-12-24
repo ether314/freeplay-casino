@@ -3397,6 +3397,22 @@ const scenarios = {
     t.check('export, import into a new browser, export: the same progress', differs.length === 0, differs.slice(0, 8).join('; '));
   },
 
+  async tabsettings(t) {
+    // "Fewer flashes and shakes" ticked in another tab reaches the mini-game already open.
+    const game = await t.page({ seed: {} });
+    await open(game, t.base, '#/whack');
+    const calm = () => game.locator('.mg').evaluate((e) => e.classList.contains('calm'));
+    const before = await calm();
+    const other = await game.context().newPage();
+    await open(other, t.base, '#/progress');
+    await other.locator('input[data-k="calm"]').check();
+    await game.waitForTimeout(400);
+    const after = await calm();
+    await other.locator('input[data-k="calm"]').uncheck();
+    await game.waitForTimeout(400);
+    t.check('the open game takes the setting, on and off again', !before && after && !(await calm()), JSON.stringify({ before, after }));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

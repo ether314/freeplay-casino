@@ -1,3 +1,7 @@
+## Features lane: settings reach open games (2026-12-24)
+
+- Turning on "fewer flashes and shakes" in another tab now applies to a mini-game that is already open.
+
 ## Features lane: damaged saves (2026-12-24)
 
 - A damaged or hand-edited save no longer shows "Invalid Date", "1e+300" or "undefined" on your numbers.

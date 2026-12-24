@@ -23,7 +23,6 @@ export function mount(root, ctx) {
     timeLabel: 'Perfect',
     rules: 'Tap, click or press Space to drop each slab onto the one below. The overhang falls away. A perfect drop keeps its full width. Miss the tower completely and it ends. Switch away and the round waits for you.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
 
   const tower = h('div', { class: 'st-tower' });

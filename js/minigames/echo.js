@@ -32,7 +32,6 @@ export function mount(root, ctx) {
     timeLabel: 'Round',
     rules: 'Watch the gems light up, then tap them back in the same order. Each round adds one gem. Every gem you get right scores its round number. A wrong tap ends the game; eight rounds finish it. With the keyboard, keys 1 to 4 play the gems, or Tab to a gem and press Enter.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   // the best with the longest run it holds, on a line of its own, as Lockpick names its guesses
   const showBest = (n) => {

@@ -35,7 +35,6 @@ export function mount(root, ctx) {
     timeLabel: 'Attempts',
     rules: 'Find the eight matching pairs. Each attempt costs a little, so fewer attempts score more. The top score is 120. With the keyboard, Tab to a card, move with the arrow keys and press Enter.',
   });
-  fr.el.classList.toggle('calm', !!store.getState().settings.reducedEffects);
   root.append(fr.el);
   fr.best.textContent = bestLabel(store.getState().arcade.best[ID] ?? 0, top);
   fr.time.textContent = '';

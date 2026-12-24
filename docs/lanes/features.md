@@ -89,7 +89,6 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
 - Very large totals (XP, rounds, wagered, plays) keep Progress, Arcade and the lobby strip inside their boxes at 320. Check: `bignumbers`.
-- Settings changed on one screen show at once on an open mini-game in another tab. Check: `tabsettings`.
 - A mini-game opened offline after one visit still plays (nothing is fetched mid-round). Check: `midfetch`.
 
 
@@ -264,6 +263,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **"Fewer flashes and shakes" reaches the open game (2026-12-24).** Each mini-game read it once on opening; the shared
+  frame now follows it, so a change in another tab applies at once. Nine copies became one. Check: `tabsettings`.
 - **Export and import round trip (2026-12-24).** A full save exported, imported into a new browser and exported again is
   the same field by field (time played aside); nothing to fix. Check: `roundtrip`.
 - **Damaged saves (2026-12-24).** Five kinds of damaged data on four screens: no page error, but far-future times printed
