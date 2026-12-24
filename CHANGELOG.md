@@ -2,6 +2,10 @@
 
 - On a slow connection, the buttons on the lobby and Your numbers no longer jump as their pictures arrive.
 
+## Art lane: Pretty Girls in 3D (2026-12-24)
+
+- The heroines on the Pretty Girls reels and lobby tile were flat drawings. Each is now a rendered collectible bust, with her own hat or gear, in a gold-rimmed medallion of her color; the scatter is a faceted gold star.
+
 ## Art lane: Video Poker's cards stay on the felt (2026-12-24)
 
 - On tablets and desktops the five cards covered the table's wooden rim. The table is now wide enough, and lines up with the pay board.

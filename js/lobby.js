@@ -164,8 +164,9 @@ export const artSin = (id) => () => {
   return h('div', { 'aria-hidden': 'true', class: 'art art-sin sin-' + id, style: `--sin-a:${a};--sin-b:${b}` }, h('div', { class: 'art-rays' }), sinImg('star', 'sin-side l'), sinImg(file, 'sin-main'), sinImg('halo', 'sin-side r'));
 };
 export const artGirls = () => {
-  const gImg = (n, cls) => h('img', { class: 'sym ' + cls, src: `assets/girls/${n}.svg`, alt: '', draggable: 'false' });
-  return h('div', { 'aria-hidden': 'true', class: 'art art-girls' }, h('div', { class: 'art-rays' }), gImg('mage', 'girl-side l'), gImg('queen', 'girl-main'), gImg('painter', 'girl-side r'));
+  // the reels' own rendered busts (tools/assets/girls-symbols.py)
+  const gImg = (n, cls, sizes) => h('img', { class: 'sym ' + cls, srcset: [128, 192, 256, 384].map((w) => `assets/girls/3d/${n}-${w}.webp ${w}w`).join(', '), sizes, src: `assets/girls/3d/${n}-256.webp`, alt: '', draggable: 'false' });
+  return h('div', { 'aria-hidden': 'true', class: 'art art-girls' }, h('div', { class: 'art-rays' }), gImg('mage', 'girl-side l', '(max-width: 720px) 48px, 66px'), gImg('queen', 'girl-main', '(max-width: 720px) 66px, 88px'), gImg('painter', 'girl-side r', '(max-width: 720px) 48px, 66px'));
 };
 export const artDragonTiger = () => h('div', { 'aria-hidden': 'true', class: 'art art-dragontiger' }, h('div', { class: 'art-rays' }), h('div', { class: 'dt-tile' }, h('div', { class: 'dt-mini red tilt-l', text: 'Q' }), h('div', { class: 'dt-mini tilt-r', text: 'K' })));
 export const artChuck = () => h('div', { 'aria-hidden': 'true', class: 'art art-chuck' }, h('div', { class: 'art-rays' }), h('div', { class: 'ck-tile' }, h('div', { class: 'ck-mini tilt-l', text: '⚄' }), h('div', { class: 'ck-mini', text: '⚂' }), h('div', { class: 'ck-mini tilt-r', text: '⚅' })));
