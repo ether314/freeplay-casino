@@ -18062,10 +18062,16 @@ DONE session 1: Mirror Maze's mirrors (tools/assets/maze-mirrors.py, css/mirrors
 
 TAKEN session 1 (2026-12-24): the step and rider pills of Bracket, Elevator Stops, Water Jugs and Bit Flip as lacquer tabs.
 DONE session 1: the step pills (css/lampskin.css).
+CHECKED 2026-12-24 (bold-lovelace): the gem-rush FOUND item above is closed. gem-rush-machine.cjs passes every line; gem-rush-tile-crest.cjs no longer exists. No art was lost.
+RESULT (item 12, extended): the other reward pop-ups carry pictures too. tools/assets/toast-art.py (was toast-medals.py) packs 16 pictures into css/toast-art.css, loaded with a game screen; the medals left css/chestskin.css.
+
+WRAPPED UP (bold-lovelace, 2026-12-24): the owner asked to "wrap up and end once done". Shipped: queue items 1 to 12; nothing is claimed or half done.
+Last checks: features.cjs 357 of 358 scenarios in one parallel run; the one left (toaststack) stopped on a click timeout and passed four times alone.
+Ideas not started and not rechecked: Random Walk's "?" tiles as rendered tiles; the Bingo ball "I24" reads like "124" (a font choice, games lane).
+
 
 - RESULT galileo (2026-12-24): Pretty Girls win copies (`girls-symbols.py --win`, 54 files, fetched only on a win) and the explorer's hat. Reels 30/30, forced win at 390 and 1280 clean.
   A winning cell pulses to about 140 device px on a phone: the 144 copy reads 37.7 to 38.9 dB there (bar 39, the sins' 128 reads 37.8 to 41.8), 42 dB at 121 px.
-- OPEN (art): Ring Echo's Boost and calm faces share plain ivory and gold wedges; render a felt or enamel wedge texture for the ring (`css/dialskin.css`). Check: contrast audit on both routes, a spin at 390 px.
 
 TAKEN session 1 (2026-12-24): High-Low's Higher and Lower buttons and Crash's auto cash-out chips as lacquer plaques.
 
@@ -18079,3 +18085,11 @@ DONE session 1: the High-Low and Crash choices (css/pickplaqueskin.css).
 SESSION 1 CLOSED 2026-12-24 (the owner: "wrap up and end once done"). Everything session 1 claimed is done and on main (two TAKEN lines above are repeats).
 Its off switch (.claude/STOP) is in its own checkout only, not committed, and its hourly resume task is turned off; no other session or lane is stopped.
 Not looked at yet: a button scan showed no art on .cp-color (Cluster Pop), .pr-tier (Pack Rip), .gdf-opt and .gdf-step (Gumdrop Falls), .ftn-kind (Fan-Tan) and .trp-step (Tightrope).
+
+- RESULT galileo (2026-12-24): Ring Echo's face is `tools/assets/ring-face.py` (31 KB), lit evenly around the axis because it turns; its cover is retaken. Contrast and playtest pass.
+- OPEN (art): the sins' win copies read 37.8 to 41.8 dB at 140 device px (a phone's pulsing cell); give them a 144 copy, as the girls'. Check: `win-psnr.py 140`, `check-reels.cjs --flat`.
+- OPEN (art): run `tools/playtest/cover-fresh.py` (8 minutes) and retake any stale lobby cover. Check: it exits 0.
+
+TAKEN galileo (2026-12-24): rendered brass spokes and pins on the Lucky Wheel face (js/wheelart.js, assets/wheel/spoke.webp).
+- RESULT galileo (2026-12-24): Lucky Wheel spokes (`assets/wheel/spoke.webp`, 1.6 KB, turned in `js/wheelart.js` from the odds table). The four wheel playtests and contrast pass.
+- OPEN (art): a full `tools/assets/sprite-ratio.cjs` run prints 16 new out-of-band rows (it exits 1); find them, then fix each or park it with its reason. Check: it exits 0.

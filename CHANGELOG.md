@@ -6,6 +6,10 @@
 
 - In Stack Tower, only the main mouse button drops a slab, as in the other mini-games.
 
+## Art lane: brass spokes on the Lucky Wheel (2026-12-24)
+
+- The wheel's slice edges now carry rendered brass spokes, each with a pin at the rim, in place of a thin painted line.
+
 ## Features lane: from Your games to its moves (2026-12-24)
 
 - Tap a table's number of rounds under Your games to see its moves in the chip history.
@@ -13,6 +17,10 @@
 ## Art lane: plaques for High-Low and Crash choices (2026-12-24)
 
 - High-Low's Higher and Lower buttons and Crash's auto cash-out chips are violet lacquer plaques.
+
+## Art lane: a lacquered face on Ring Echo's wheel (2026-12-24)
+
+- The wheel's face is now rendered ivory and gold lacquer with raised brass spokes, pins and a hub ring, on the game and on its lobby card.
 
 ## Features lane: chip history by table (2026-12-24)
 
@@ -47,9 +55,9 @@ After a round started with Enter, focus is back on Deal or Buy card. Before, it 
 - On the narrowest phones, the daily rows on Your numbers are easier to read.
 - With large text, words no longer run out of their boxes on Your numbers, Arcade and the mini-games.
 
-## Art lane: medals on achievement pop-ups (2026-12-24)
+## Art lane: pictures on reward pop-ups (2026-12-24)
 
-- The "Achievement unlocked" pop-up now shows that achievement's struck medal (bronze, silver or gold), the same one the progress page gives it.
+- Reward pop-ups now show the reward: the achievement's medal, your rank coin on a level-up, a rosette for a challenge, the chest, a gift box for the daily bonus and a coin pouch for added tokens.
 
 ## Features lane: Arcade records at large text (2026-12-24)
 

@@ -929,4 +929,11 @@ smoke and `money-edges` pass.
 (52) DONE: `audit.cjs all` over every screen: layout, contrast, keyboard, header, odds, arcade HUD 0; the only findings were Dial Window
 sector pairs, round 44 px buttons whose square boxes overlap (0 of 3,984 points inside a circle hit anything else). `overlap-check.cjs`
 now treats two round controls as circles.
-Next: (53) read each family's "How it works" note against its math once (words that promise something the code does not do).
+(53) DONE, no fault: `leave-check --space` (new): all 223 games that promise a Space key start a round on it; Video Poker's keys 1-5 and
+the arrow keys of Andar Bahar and Fan-Tan work.
+(54) DONE, no fault: `hop-check.cjs` (new) opens all 499 routes in one tab: no page error, a key on the lobby stakes nothing, one Space on
+Dice plays one round, listeners 28 -> 29, intervals 2 -> 2.
+(55) DONE, no fault: `leave-check --grow` (new): 249 games keep a steady element count from round 8 to round 24.
+(56) DONE, no fault: play goes on with storage blocked or full (11 screens, no page error); `rng.js` uses rejection sampling and
+`Math.random` only moves pictures and the free physics mini-games.
+Next: (57) slow connection: press Deal the moment the button is there, while art, styles and tables still load (`leave-check --slow`).
