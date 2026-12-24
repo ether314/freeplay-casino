@@ -7,6 +7,15 @@
 - The browser tab, home-screen and install icons are a 3D render of the crown, with a velvet cap, cut stones and beaded gold, in place of the flat
   drawing.
 
+## Art lane: a coin pouch on the Add button (2026-12-24)
+
+- The Add button, on the lobby's daily card and in the out-of-tokens dialog, shows a velvet coin pouch spilling gold.
+
+## Art lane: cards face down and a brass HELD plate (2026-12-24)
+
+- Card tables show the red card backs in the places a card has yet to be dealt to, in place of empty outlines.
+- Video Poker marks a held card with a brass nameplate in place of the yellow tag.
+
 ## Features lane: quiet unlocks and weekly links (2026-12-24)
 
 - With achievement pop-ups turned off, a mini-game's result card still names what you unlocked.

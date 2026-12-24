@@ -35,3 +35,7 @@ html body .pg-road li[data-rank='40']::before { background-image: url(../assets/
   html body .pg-chest-fx.pg-chest-fx .base { animation: none; opacity: 0; }
   html body .pg-chest-fx.pg-chest-fx .lid { animation: none; opacity: 1; }
 }
+
+/* The Add button, on the daily card and the out-of-tokens dialog: the coin pouch (tools/assets/coin-pouch.py). */
+html body .claim .btn-ghost, html body .lock .modal-actions .btn-primary:first-child:not(:only-child) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+html body .claim .btn-ghost::before, html body .lock .modal-actions .btn-primary:first-child:not(:only-child)::before { content: ''; flex: none; width: 49px; height: 42px; margin-block: -6px; background: url(../assets/chest/pouch.webp) center / contain no-repeat; }
