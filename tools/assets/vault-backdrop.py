@@ -61,6 +61,7 @@ bronze = material('bronze', (0.55, 0.36, 0.14, 1.0), roughness=0.34, metallic=1.
 chrome = material('chrome', (0.62, 0.63, 0.66, 1.0), roughness=0.18, metallic=1.0)
 ink = material('ink', (0.012, 0.01, 0.009, 1.0), roughness=0.4)
 satin = material('satin', (0.78, 0.76, 0.72, 1.0), roughness=0.5, metallic=0.55)
+iron = material('iron', (0.15, 0.155, 0.17, 1.0), roughness=0.38, metallic=1.0)
 glint = material('glint', (1.0, 0.86, 0.6, 1.0), roughness=0.3, emission=(1.0, 0.72, 0.36, 1.0), strength=1.4)
 
 
@@ -76,8 +77,8 @@ def brushed(name, colour, low, high):
     length.operation = 'LENGTH'
     run = nd.new('ShaderNodeCombineXYZ')
     noise = nd.new('ShaderNodeTexNoise')
-    noise.inputs['Scale'].default_value = 26.0
-    noise.inputs['Detail'].default_value = 2.0
+    noise.inputs['Scale'].default_value = 7.0
+    noise.inputs['Detail'].default_value = 0.0
     fade = nd.new('ShaderNodeMapRange')
     fade.inputs['From Min'].default_value = 0.35
     fade.inputs['From Max'].default_value = 0.65
@@ -94,8 +95,8 @@ def brushed(name, colour, low, high):
     return m
 
 
-steel = brushed('steel', (0.30, 0.31, 0.33, 1.0), 0.24, 0.46)
-steel_dark = brushed('steel_dark', (0.15, 0.155, 0.17, 1.0), 0.3, 0.5)
+steel = brushed('steel', (0.30, 0.31, 0.33, 1.0), 0.3, 0.4)
+steel_dark = brushed('steel_dark', (0.15, 0.155, 0.17, 1.0), 0.34, 0.44)
 
 
 def mesh(name, verts, faces, mat_, loc, smooth_angle=35):
@@ -220,7 +221,7 @@ for z in (2.3, -2.3):
     strap = bpy.context.active_object
     strap.scale = (2.2, 0.24, 0.62)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    strap.data.materials.append(steel_dark)
+    strap.data.materials.append(iron)
     b = strap.modifiers.new('bevel', 'BEVEL')
     b.width = 0.1
     b.segments = 3

@@ -3,6 +3,10 @@
 - With a six-figure bet, Dice and Boost Dice no longer scroll sideways on a narrow phone: the payout and profit figures shrink to fit.
 - The Wheel moves Spin to a second row instead of pushing its bet off the screen.
 
+## Art lane: a real vault door (2026-12-24)
+
+- The picture behind Lockpick, Vault Rush and Vault Key is a modeled vault door: machined steel in a brass frame, locking bars, hex bolts, a six-handled wheel, a marked combination dial and hinges, in place of a plain black disc.
+
 ## Features lane: quieter on the battery (2026-12-24)
 
 - A screen left alone now does almost no work in the background.
