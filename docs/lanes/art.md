@@ -17870,3 +17870,6 @@ RESULT 2026-12-24 (bold-lovelace, round 3): item 2 needed nothing (Double Pick's
 TAKEN bold-lovelace (2026-12-24): items 4 and 5 (the daily task pictures, Video Poker's paytable).
 
 RESULT 2026-12-24 (bold-lovelace, round 3): item 4 shipped: tools/assets/task-icons.py, rules in css/chestskin.css (no change to js/features/).
+
+- RESULT galileo (2026-12-24): Baccarat, Dragon Tiger and Three Card covers are rendered tables (`flagship-covers.py` `card()`, `chip_stacks()`, `felt_table()`; faces from `card-faces.cjs` into `<out>/faces`). Note: the lobby badge covers the top left of a tile, so put no lettering there.
+- OPEN (art): the other card-table covers are still flat pictures (Bridge Hands a framed screenshot; Hi-Lo, Red Dog, Let It Ride a leather tray from `card-hands.py`). Render them the same way. Check: tiles seen in the lobby, `ref-check.cjs`, `art-checks.sh --quick`, smoke.

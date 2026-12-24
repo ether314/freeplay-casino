@@ -8,9 +8,9 @@ Each table cover shows one seeded frame of its game. "Frame-only" means the audi
 
 | Game | Cover | Audit |
 |---|---|---|
-| Baccarat | `cover-baccarat.webp` | frame-only |
-| Dragon Tiger | `cover-dragontiger.webp` | frame-only |
-| Three Card | `cover-threecard.webp` | frame-only |
+| Baccarat | `cover-baccarat.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Dragon Tiger | `cover-dragontiger.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
+| Three Card | `cover-threecard.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
 | Roulette | `cover-roulette.webp` | a Blender render (`tools/assets/flagship-covers.py`, 2026-12-24), no capture |
 | Bridge Hands | `cover-bridgehands.webp` | frame-only |
 | Lucky Wheel | `cover-wheel.webp` | a Blender render (2026-12-24), no longer a screenshot |
