@@ -10,7 +10,8 @@
 //   --close      leave by reloading the tab instead of going to the lobby, as a closed or reloaded tab does
 //   --money      instead of leaving, play up to 60 rounds in one page and check each result line against the wallet: "You win X" must be the
 //                net gain, "Returned A of your B bet" must match both, "your stake comes back"/"push" must net 0, a loss line must net the
-//                stake. Verdicts MATCH, WRONG, UNREAD (no line it can read; look by hand), NOBET. Exit 1 on WRONG or ERROR.
+//                stake. Verdicts MATCH, WRONG, UNREAD (no line it can read; look by hand), SILENT (the result line is not in a live region, so a
+//                screen reader never hears it), NOBET. Exit 1 on WRONG, SILENT or ERROR.
 //   --break      instead of leaving, start a break with the game open: pressing its buttons must move no money (MOVED), and once the break is
 //                over the game must take a stake again (STUCK when only a fresh page can). Verdicts HELD, MOVED, STUCK, NOBET. Exit 1 on MOVED,
 //                STUCK or ERROR. Every route takes about 25 minutes.
@@ -328,7 +329,7 @@ async function doubleCheck(browser, base, id) {
 async function moneyCheck(browser, base, id) {
   if (OWN_CHECK[id]) return { id, verdict: 'OWN', note: `multi-step: ${OWN_CHECK[id]} checks its payments` };
   const { ctx, page, errors } = await open(browser, base, id, 1, true);
-  let read = 0, paying = 0, unread = 0, sample = '';
+  let read = 0, paying = 0, unread = 0, silent = 0, sample = '';
   const t0 = Date.now();
   try {
     for (let seed = 1; seed <= 60 && paying < 3 && Date.now() - t0 < 150000; seed++) {
@@ -338,15 +339,16 @@ async function moneyCheck(browser, base, id) {
       for (let n = 0; n < 40 && !finished; n++) { await sleep(20); const r = await step(page, null, 8000, true); if (r.done) finished = true; else if (r.timeout) break; }
       if (!finished) return { id, verdict: 'ERROR', note: `seed ${seed}: the round did not finish` };
       await sleep(120);
-      const d = await page.evaluate(() => ({ stake: window.__lc.wagered() - window.__w0, net: window.__lc.balance() - window.__b0, line: [...document.querySelectorAll('main .game [class*="message"], main .game [class*="-msg"], main [role="status"]')].map((e) => e.textContent.trim()).filter(Boolean)[0] || '' }));
+      const d = await page.evaluate(() => ({ stake: window.__lc.wagered() - window.__w0, net: window.__lc.balance() - window.__b0, ...(() => { const el = [...document.querySelectorAll('main .game [class*="message"], main .game [class*="-msg"], main [role="status"]')].find((e) => e.textContent.trim()); return { line: el ? el.textContent.trim() : '', said: !!el?.closest('[aria-live]:not([aria-live="off"]), [role="status"], [role="alert"]') }; })() }));
       if (errors.length) return { id, verdict: 'ERROR', note: errors[0].slice(0, 160) };
       if (d.net + d.stake > 0) paying++;
+      if (!d.said) silent++; // the line a screen reader is never told about
       const c = claimed(d.line, d.stake);
       if (!c) { unread++; sample = d.line; continue; }
       read++;
       if (c.net !== d.net || (c.stake !== undefined && c.stake !== d.stake)) return { id, verdict: 'WRONG', note: `seed ${seed}: staked ${d.stake}, wallet ${d.net}, the line says ${c.net} ("${d.line.slice(0, 100)}")` };
     }
-    return { id, verdict: read && unread <= read ? 'MATCH' : 'UNREAD', note: `${read} read, ${paying} paying${unread ? `, ${unread} unread, e.g. "${sample.slice(0, 70)}"` : ''}` };
+    return { id, verdict: silent ? 'SILENT' : read && unread <= read ? 'MATCH' : 'UNREAD', note: `${silent ? `${silent} result lines outside a live region; ` : ''}${read} read, ${paying} paying${unread ? `, ${unread} unread, e.g. "${sample.slice(0, 70)}"` : ''}` };
   } finally { await ctx.close(); }
 }
 
@@ -440,6 +442,6 @@ server.listen(0, '127.0.0.1', async () => {
   log('DONE');
   server.close();
   server.closeAllConnections?.();
-  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || (opt.rotate && tally.DIFF) ? 1 : 0;
+  process.exitCode = tally.LOST || tally.ERROR || tally.WRONG || tally.SILENT || tally.MOVED || tally.STUCK || tally.TWICE || tally.OVERPAY || (opt.rotate && tally.DIFF) ? 1 : 0;
   setImmediate(() => process.exit());
 });

@@ -2,6 +2,10 @@
 
 - Gems, slabs and cards are ready when a mini-game opens, so none appears blank in the middle of a round on a slow connection.
 
+## Games lane: Roulette results for screen readers (2026-12-24)
+
+- A screen reader now announces the number and what you won after a Roulette spin.
+
 ## Features lane: settings reach open games (2026-12-24)
 
 - Turning on "fewer flashes and shakes" in another tab now applies to a mini-game that is already open.
