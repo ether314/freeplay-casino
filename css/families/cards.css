@@ -19,7 +19,7 @@ html body [data-family='cards'] .felt:not(.is3d) {
 }
 
 /* The card back: the family's own (emerald, a gold frame, a medallion). card-skin.js sets the back as a custom property; this takes over the picture. */
-html body [data-family='cards'] .cs-back { background-image: url('../../assets/families/cards/back.webp') !important; }
+html body [data-family='cards'] .cs-back:not(.ghost) { background-image: url('../../assets/families/cards/back.webp') !important; }
 
 /* The win moment: when a round pays, four gold suits rise once over the table, for the same 0.9 s as the result glow (css/motion.css, .fx-win).
    Only for a real win: the glow class is set by fx.js on a return above the stake. Reduced motion: no sheen at all. */
