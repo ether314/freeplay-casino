@@ -68,7 +68,7 @@ def grain(m, scale, strength, distance):
     nt.links.new(bump.outputs['Normal'], nt.nodes['Principled BSDF'].inputs['Normal'])
 
 
-grain(rock, 1.7, 0.45, 0.35)
+grain(rock, 1.7, 0.3, 0.35)
 grain(floor_rock, 2.6, 0.5, 0.2)
 
 
@@ -110,7 +110,7 @@ def surface(name, nu, nv, at, mat):
 # the back wall: broad ledges from stretched noise, flat shaded so the faces catch the light like broken stone
 def wall(u, v):
     x, z = -12.0 + 24.0 * u, -8.0 + 16.0 * v
-    return (x, 4.6 + 1.25 * noise.fractal(Vector((x * 0.34, z * 0.55, 0.0)), 0.9, 2.1, 4), z)
+    return (x, 4.6 + 1.0 * noise.fractal(Vector((x * 0.34, z * 0.55, 0.0)), 0.9, 2.1, 4), z)
 
 
 surface('wall', 260, 170, wall, rock)
@@ -292,6 +292,10 @@ bpy.ops.object.camera_add(location=(0.0, -29.17, 0.0), rotation=(math.radians(90
 cam = bpy.context.active_object
 cam.data.lens = 70.0
 cam.data.sensor_width = 36.0
+# focus on the crystals in front: the far wall goes soft, so falling gems stand out and the copies stay small
+cam.data.dof.use_dof = True
+cam.data.dof.focus_distance = 29.3
+cam.data.dof.aperture_fstop = 0.085
 scene.camera = cam
 
 scene.render.filepath = OUT
