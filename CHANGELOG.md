@@ -1,3 +1,8 @@
+## Games lane: big bets on small phones (2026-12-24)
+
+- With a six-figure bet, Dice and Boost Dice no longer scroll sideways on a narrow phone: the payout and profit figures shrink to fit.
+- The Wheel moves Spin to a second row instead of pushing its bet off the screen.
+
 ## Art lane: Mines' lobby picture is a rendered board (2026-12-23)
 
 - Raised tiles in gold frames, cut emeralds in the opened ones and a mine with its fuse lit, in place of a screenshot of the flat grid.

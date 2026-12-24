@@ -117,6 +117,7 @@ export function mount(root, ctx) {
     chanceEl.textContent = fmtPct(chance);
     payoutEl.textContent = fmt(payoutFor(bet, chance, rtp));
     profitEl.textContent = '+' + fmt(payoutFor(bet, chance, rtp) - bet);
+    for (const el of [payoutEl, profitEl]) el.style.setProperty('--n', el.textContent.length); // css/dice.css fits a long figure to its box
     targetEl.textContent = mode === 'under' ? `Win if the roll is ${chance} or less` : `Win if the roll is above ${100 - chance}`;
     track.zone.setAttribute('x', mode === 'under' ? 0 : 100 - chance);
     track.zone.setAttribute('width', chance);
