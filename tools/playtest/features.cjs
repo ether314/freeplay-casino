@@ -3589,6 +3589,99 @@ const scenarios = {
     t.check('one round, one play, one score', got.plays === 1 && got.recent === 1, JSON.stringify(got));
   },
 
+  async stillness(t) {
+    // With reduce-motion set, nothing on the lane's screens is still animating a moment after it opens.
+    const page = await t.page({ seed: { xp: 900, achievements: { 'first-round': 5 }, arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } } } });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const route of ['progress', 'arcade', 'whack', 'stack', 'lockpick', 'memory', 'catch', 'strike', 'echo', 'reaction', 'dig']) {
+      await open(page, t.base, '#/' + route);
+      await page.waitForTimeout(1200);
+      const moving = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').map((a) => `${a.animationName || a.transitionProperty || 'script'} on ${a.effect?.target?.className || a.effect?.target?.tagName}`).slice(0, 5));
+      t.check(`${route}: nothing keeps moving`, moving.length === 0, moving.join(', '));
+    }
+  },
+
+  async taborder(t) {
+    // Tab goes down the page, and only jumps back up to start the next column.
+    const page = await t.page({ seed: { xp: 900, history: [{ t: Date.UTC(2026, 2, 2), k: 'bet', g: 'dice', a: 100, b: 9900 }], arcade: { best: { memory: 100 }, plays: 1, counts: { memory: 1 } } } });
+    for (const route of ['progress', 'arcade']) {
+      await open(page, t.base, '#/' + route);
+      await page.waitForTimeout(600);
+      await page.locator('.view .mg-back').first().focus();
+      const stops = [];
+      for (let i = 0; i < 80; i++) {
+        await page.keyboard.press('Tab');
+        const at = await page.evaluate(() => {
+          const e = document.activeElement;
+          if (!e || !e.closest('.view')) return null;
+          const r = e.getBoundingClientRect();
+          return { x: Math.round(r.left), y: Math.round(r.top + scrollY), bottom: Math.round(r.bottom + scrollY), name: (e.getAttribute('aria-label') || e.textContent || e.tagName).trim().slice(0, 24) };
+        });
+        if (!at) break;
+        stops.push(at);
+      }
+      const back = stops.slice(1).map((b, i) => [stops[i], b]).filter(([a, b]) => b.bottom < a.y - 8 && b.x < a.x + 100).map(([a, b]) => `${a.name} (${a.x},${a.y}) then ${b.name} (${b.x},${b.y})`);
+      t.check(`${route}: ${stops.length} stops in reading order`, stops.length > 8 && back.length === 0, back.slice(0, 3).join('; '));
+    }
+  },
+
+  async rotate(t) {
+    // The phone turned twice in the middle of a round: the board stays inside the screen and the round finishes.
+    const page = await t.page({ seed: {}, width: 390, touch: true });
+    await open(page, t.base, '#/strike');
+    await start(page);
+    const swing = async (n) => { for (let i = 0; i < n; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').press('Enter'); } };
+    const inside = () => page.evaluate(() => { const r = document.querySelector('.mg-board').getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), w: innerWidth, wide: document.documentElement.scrollWidth - innerWidth, h: Math.round(r.height) }; });
+    const ok = (b) => b.left >= 0 && b.right <= b.w && b.wide <= 0 && b.h >= 150;
+    await swing(2);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.waitForTimeout(400);
+    const side = await inside();
+    await swing(1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(400);
+    const upright = await inside();
+    await swing(2);
+    await finished(page, 15000);
+    t.check('the board stays on screen sideways and upright', ok(side) && ok(upright), JSON.stringify({ side, upright }));
+    t.check('and the round ran to its fifth swing', /^5 /.test((await page.locator('.mg-time').textContent()) || ''), await page.locator('.mg-time').textContent());
+  },
+
+  async muted(t) {
+    // Sound off means no sound source is ever started: by a mini-game round, the chest or the daily bonus.
+    const page = await t.page({ seed: {} });
+    await page.addInitScript(() => {
+      localStorage.setItem('freeplay.audio', JSON.stringify({ v: 2, music: false, fx: false, vol: 0.7 }));
+      window.__started = 0;
+      for (const C of [window.OscillatorNode, window.AudioBufferSourceNode]) {
+        const start = C.prototype.start;
+        C.prototype.start = function (...a) { window.__started++; return start.apply(this, a); };
+      }
+    });
+    await open(page, t.base, '#/progress');
+    await page.locator('.pg-chest-open').click();
+    await page.locator('button', { hasText: 'Claim 25 XP' }).click();
+    await open(page, t.base, '#/strike');
+    await start(page);
+    for (let i = 0; i < 5; i++) { await page.waitForSelector('.hs-gauge[data-live="1"]', { timeout: 8000 }); await page.locator('.hs-gauge').click(); }
+    await finished(page, 15000);
+    await page.waitForTimeout(1500);
+    t.check('no sound source started', (await page.evaluate(() => window.__started)) === 0, String(await page.evaluate(() => window.__started)));
+  },
+
+  async savesize(t) {
+    // Six hundred rounds later the history is still 200 moves and the save under 100 KB.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/dice');
+    const got = await page.evaluate(async () => {
+      const s = await import('/js/store.js');
+      for (let i = 0; i < 600; i++) { s.placeBet(10); s.payout(10); s.finishRound({}); if (i % 3 === 0) s.recordArcade('catch', 50 + (i % 90), 5); }
+      const text = localStorage.getItem('freeplay.v1');
+      return { history: JSON.parse(text).history.length, kb: Math.round(text.length / 1024) };
+    });
+    t.check('history stays at 200 and the save stays small', got.history === 200 && got.kb < 100, JSON.stringify(got));
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();

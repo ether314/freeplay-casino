@@ -88,11 +88,12 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
-- With reduce-motion set, nothing on Progress, Arcade or a mini-game card keeps animating. Check: `stillness`.
-- Tab order on Progress and Arcade follows the order on screen at 1280. Check: `taborder`.
-- Turning the phone mid-round keeps the board whole and the round running. Check: `rotate`.
-- With Sound off, no mini-game or progress action plays a sound. Check: `muted`.
-- After hundreds of rounds the save stays small and the history capped. Check: `savesize`.
+- With the browser's text size at 200% at 390, the lane's screens lose no words and do not scroll sideways. Check: `bigtext`.
+- Forty rounds of Play again in one visit pile up no elements or listeners. Check: `replayleak`.
+- In German, Arabic and Japanese locales, dates and times on Progress fit and nothing reads "Invalid". Check: `locales`.
+- With a full save, a filter press on Progress redraws in under 100 ms on a 4x slower processor. Check: `redraw`.
+- A mini-game round finished while storage is full keeps its best for the visit and says it is not saved. Check: `fullstore`.
+
 
 
 
@@ -268,6 +269,8 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **More probes, nothing to fix (2026-12-24).** Reduce-motion stillness, Tab order, turning the phone mid-round, Sound
+  off, and the save after 600 rounds. Checks: `stillness`, `taborder`, `rotate`, `muted`, `savesize`.
 - **OPEN, intermittent: `toaststack` at 1280 (2026-12-24 02:4x).** In two full runs in a row no two pop-ups were up
   together after the Dice round (`[]`, the second time within 20 s); it passes alone (6 of 6) and passed the next two
   full runs. No app code had changed. The check now prints rounds, XP, unlocks and pop-ups when it fails: read those
