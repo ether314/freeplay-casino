@@ -88,6 +88,10 @@ sections, each on its own branch, then reviewed and merged one at a time. Each i
 
 Ideas from the lane goal, not yet queued. Each names the check that would prove it.
 
+- With pictures arriving 3 s late, a mini-game started at once still shows something to hit. Check: `slowpics`.
+- The features check runs in under 320 s. Check: its own "seconds" line.
+- At 1920 wide, Arcade and Your numbers use the width without lines too long to read. Check: `wide`.
+
 
 
 
@@ -269,6 +273,9 @@ Nothing is blocked. Items that wait on a person go in `REVIEW.md`.
 
 ## Shipped
 
+- **Focus back on the Arcade card (2026-12-24).** Coming back from a game focuses its card and brings it into sight
+  (cross-lane, `js/main.js`). README's section on levels and Your numbers tells of the day's changes, read against the
+  page. Check: `arcadefocus`.
 - **Game names lead to games (2026-12-24).** The chip history's "Where" and the "Closest to unlocking" goals link to
   their games, like the other lists on the page. Check: `gamelinks`.
 - **Quiet unlocks, and games still to try (2026-12-24).** With achievement pop-ups quiet, a mini-game's result card
