@@ -197,7 +197,7 @@ export function mountLetItRide(root, ctx, { table, title, subtitle, note }) {
       'section',
       { class: 'game letitride' },
       h('div', { class: 'game-head' }, h('a', { class: 'back', href: '#/', text: '← Lobby' }), h('h1', { text: title }), h('span', { class: 'muted small', text: subtitle })),
-      h('div', { class: 'lr-table', style: 'display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0' }, [
+      h('div', { class: 'felt lr-table lr-felt', style: 'display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0' }, [
         h('div', { class: 'lr-hand', style: 'display:flex;gap:8px;justify-content:center' }, player),
         h('div', { class: 'lr-community-row', style: 'display:flex;gap:8px;justify-content:center' }, community),
       ]),

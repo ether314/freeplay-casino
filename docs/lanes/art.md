@@ -17740,3 +17740,5 @@ RESULT 2026-12-24: removed the 34 unrendered tile rules, 414 images (5.3 MB), 25
 RESULT 2026-12-24: bg-catch is a modeled cave with soft focus on the far wall (tools/assets/catch-backdrop.py; `preview` renders a quick look). The stage loads 28 KB at 1x, 47 KB at 2x. LESSON: fine rock detail tripled the 2x copy; depth of field fixed size and readability together. Next open: Quick Draw's stage backdrop (mostly behind the pad), then survey the remaining stage backdrops at 390 px for flat shapes.
 
 RESULT 2026-12-24 (session 1): Let It Ride's cards on the felt (css/feltskin.css); Lucky Numbers uses Keno's rendered balls (css/lotteryskin.css). TAKEN by session 1: lottery, the table games and dealer props; please leave them out of the other queue's survey. Next: the lottery's draw tray as a rendered brass chute.
+
+RESULT 2026-12-24: Let It Ride uses the shared felt. audit, contrast, landscape-check and its two game checks clean. LESSON: a taller table pushed Deal below a sideways phone's screen; run tools/ui/landscape-check.cjs when a stage grows. Survey of 12 table games found the other classic tables already on felt.
