@@ -94,7 +94,7 @@ const STAGES = [
   ['.game:not(.chuck):not(.chuckboost) .ck-picks > .ck-num', 'css/numbtnskin.css'], // the dice-face and total buttons (css/numbtnskin.css)
   ['.blp-target, .dta-aim, .dwn-width, .frg-bet, .hnt-hint, .nxc-call, .prw-choice, .sbd-bid, .trk-runner, .twn-bet', 'css/choiceskin.css'], // css/choiceskin.css
   ['.dr-race, .trk-track', 'css/racelaneskin.css'], // the racing lanes of Dice Race and Track Pick (css/racelaneskin.css)
-  ['.cp-pick, .dc-pick, .dr-pick, .ew-pick, .ft-pick, .lr-choice, .nh-pick, .rf-pick, .rr-pick, .sa-pick, .st-pick, .tb-pick, .td-pick, .wk-pick', 'css/pickplaqueskin.css'], // the dice and coin games' bet choices (css/pickplaqueskin.css)
+  ['.dice-mode, .cp-pick, .dc-pick, .dr-pick, .ew-pick, .ft-pick, .lr-choice, .nh-pick, .rf-pick, .rr-pick, .sa-pick, .st-pick, .tb-pick, .td-pick, .wk-pick', 'css/pickplaqueskin.css'], // the dice and coin games' bet choices (css/pickplaqueskin.css)
   ['.frg-strip', 'css/frogpondskin.css'], // Frog Pond's frog and pads (css/frogpondskin.css)
   ['.tf-tile, .pfl-tile, button.sp-tile', 'css/fliptileskin.css'], // Tile Flip's, Pair Flip's and Star Pair's tiles (css/fliptileskin.css)
   ['.pkl-street', 'css/lotskin.css'], // Parking Lot: rendered cars from above (css/lotskin.css)

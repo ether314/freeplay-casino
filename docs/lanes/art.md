@@ -18020,3 +18020,4 @@ TAKEN session 1 (2026-12-24): the unlit result-band boxes (.cr-band, .gt-band an
 DONE session 1: the result-band tabs (css/lampskin.css).
 
 TAKEN session 1 (2026-12-24): the mode toggles (.dice-mode: Heads/Tails, Roll under/over, mines count, suit buttons) onto the lacquer plaques, except Dragon Tiger's felt boxes.
+DONE session 1: the mode toggles (css/pickplaqueskin.css).

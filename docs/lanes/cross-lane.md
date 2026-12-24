@@ -1421,3 +1421,4 @@ Format: `date | lane | files | item unblocked | commit`
 - 2026-12-24, art (bold-lovelace): js/games/dice.js also sets --roll on the track wrapper, so css/plaqueskin.css can ride a rendered pointer to the result.
 
 - 2026-12-24, art lane (galileo): `css/gumdropfalls.css` (splash picture) and `css/scratch.css` (Pick a Box fallback picture) point at rendered files; one url each.
+- 2026-12-24, art: seen while skinning the toggles, for the ui or games lane: at 390x844 Mines' mine-count row is half under the sticky bet bar at first load, and mines.js marks the starting count with aria-pressed only (no .on).
