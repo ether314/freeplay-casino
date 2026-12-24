@@ -933,4 +933,7 @@ now treats two round controls as circles.
 the arrow keys of Andar Bahar and Fan-Tan work.
 (54) DONE, no fault: `hop-check.cjs` (new) opens all 499 routes in one tab: no page error, a key on the lobby stakes nothing, one Space on
 Dice plays one round, listeners 28 -> 29, intervals 2 -> 2.
-Next: (55) many rounds of one game: does the page keep adding elements (`leave-check --grow`)?
+(55) DONE, no fault: `leave-check --grow` (new): 249 games keep a steady element count from round 8 to round 24.
+(56) DONE, no fault: play goes on with storage blocked or full (11 screens, no page error); `rng.js` uses rejection sampling and
+`Math.random` only moves pictures and the free physics mini-games.
+Next: (57) slow connection: press Deal the moment the button is there, while art, styles and tables still load (`leave-check --slow`).
