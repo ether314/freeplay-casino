@@ -14,7 +14,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
 const HEADERS = Object.fromEntries(JSON.parse(read('firebase.json')).hosting.headers.filter((b) => b.source === '**').flatMap((b) => b.headers.map((h) => [h.key, h.value])));
 const PICTURES = ['felt', 'back', 'chip', 'suits'].map((n) => `assets/families/cards/${n}.webp`);
-const CARD_ROUTES = ['blackjack', 'baccarat'];
+const CARD_ROUTES = ['blackjack', 'baccarat']; // blackjack's table is a 3D picture (.felt.is3d) and keeps its own; baccarat's flat felt takes the family's cloth
 const OTHER_ROUTE = 'craps';
 
 const problems = [];
@@ -47,9 +47,11 @@ async function look() {
   const back = getComputedStyle(probe).backgroundImage;
   probe.remove();
   const sheen = getComputedStyle(view, '::after');
+  const picture = [...view.querySelectorAll('.felt.is3d')].map((el) => getComputedStyle(el).backgroundImage).find((bg) => bg.includes('cards/felt.webp')) || null;
   return {
     family: view.dataset.family || null,
     felt,
+    picture,
     back,
     sheenName: sheen.animationName,
     sheenContent: sheen.content,
@@ -77,7 +79,8 @@ server.listen(0, '127.0.0.1', async () => {
         await open(page, id);
         const r = await page.evaluate(look);
         if (r.family !== 'cards') fail(`${id} at ${width}px: main.view says family ${r.family}, expected cards`);
-        if (!r.felt || !r.felt.includes('cards/felt.webp')) fail(`${id} at ${width}px: the table cloth is not the family's felt: ${String(r.felt).slice(0, 120)}`);
+        if (id === 'baccarat' && (!r.felt || !r.felt.includes('cards/felt.webp'))) fail(`${id} at ${width}px: the table cloth is not the family's felt: ${String(r.felt).slice(0, 120)}`);
+        if (id === 'blackjack' && r.picture) fail(`${id} at ${width}px: the 3D table took the family's cloth: ${String(r.picture).slice(0, 120)}`);
         if (!r.back.includes('cards/back.webp')) fail(`${id} at ${width}px: a card back is not the family's back: ${r.back}`);
         if (r.sheenName !== 'none') fail(`${id} at ${width}px: the win sheen runs with no win (animation ${r.sheenName})`);
         await page.evaluate(() => document.querySelector('main.view').classList.add('fx-win'));
@@ -102,11 +105,11 @@ server.listen(0, '127.0.0.1', async () => {
     const calm = await browser.newPage({ viewport: { width: 390, height: 800 }, reducedMotion: 'reduce' });
     await calm.goto(base + '#/', { waitUntil: 'load' });
     await calm.waitForSelector('a.tile', { timeout: 15000 });
-    await open(calm, 'blackjack');
+    await open(calm, 'baccarat');
     await calm.evaluate(() => document.querySelector('main.view').classList.add('fx-win'));
     const still = await calm.evaluate(look);
-    if (still.sheenName !== 'none') fail(`blackjack under reduced motion: the win sheen still runs (${still.sheenName})`);
-    if (!still.felt || !still.felt.includes('cards/felt.webp')) fail(`blackjack under reduced motion: the cloth lost the family felt: ${String(still.felt).slice(0, 120)}`);
+    if (still.sheenName !== 'none') fail(`baccarat under reduced motion: the win sheen still runs (${still.sheenName})`);
+    if (!still.felt || !still.felt.includes('cards/felt.webp')) fail(`baccarat under reduced motion: the cloth lost the family felt: ${String(still.felt).slice(0, 120)}`);
     await calm.close();
   } catch (e) {
     fail(String(e.stack || e).split('\n').slice(0, 3).join(' '));
