@@ -1,3 +1,7 @@
+## Features lane: chip history by table (2026-12-24)
+
+- Your numbers can show the chip history of one table at a time, with the new "Where" picker.
+
 ## Games lane: Pack Rip plays through by keyboard (2026-12-24)
 
 After the fifth card, focus moves to Rip another. Before, it fell to the top of the page.
