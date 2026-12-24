@@ -1,3 +1,7 @@
+## Features lane: less scrolling on Your numbers (2026-12-24)
+
+- On a phone, mini-game totals sit two to a row, and the Today card drops each explanation once you have claimed it.
+
 ## Features lane: a shorter Your numbers (2026-12-24)
 
 - Daily totals show the last seven days, with a button for the rest.
