@@ -15,6 +15,10 @@
 
 - On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
 
+## Art lane: a brass bingo cage (2026-12-24)
+
+- On a wide screen, a rendered brass ball cage on a walnut base stands beside the Bingo card.
+
 ## Features lane: saving before a reset (2026-12-24)
 
 - "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.
