@@ -82,7 +82,7 @@ export function mountRoulette(root, ctx, { totals, title, subtitle, note, cls = 
       .catch((err) => console.error('3D wheel failed', err));
   }
   const resultEl = h('div', { class: 'rl-result', text: '—' });
-  const msgEl = h('div', { class: 'rl-msg', text: 'Place your chips, then spin.' });
+  const msgEl = h('div', { class: 'rl-msg', role: 'status', text: 'Place your chips, then spin.' }); // a screen reader hears the number and the result
   const historyEl = h('div', { class: 'rl-history', role: 'group', 'aria-label': 'Recent results' }); // UI-V98-1 (cross-lane change for the games lane): the history strip is named
   const totalEl = h('span', { class: 'bet-amount', text: '0', 'aria-live': 'polite' }); // UI-V418-1 (cross-lane change for the games lane): the total is announced once per change, as dice's bet is (UI-V9-1)
   const spinBtn = h('button', { class: 'btn btn-primary big', text: 'Spin', onclick: () => spin() });
