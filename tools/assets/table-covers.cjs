@@ -20,7 +20,6 @@ const GAMES = {
   bridgehands: ['.bhd-board', 7, true],
   // the one that needs scripted play (SCRIPTS below)
   crash: ['.crash-screen', 4, false],
-  wheel: ['.wheel-screen', 8, false],
   // the seven sin machines: the stage as it first opens (title plate, reel frame, the sin's own scenery), no spin
   ...Object.fromEntries(['pride', 'greed', 'wrath', 'envy', 'sloth', 'gluttony', 'lust'].map((id, i) => [id, ['.stage', SIN_SEEDS[i], false]])),
 };
@@ -38,12 +37,6 @@ const SCRIPTS = {
     for (let k = 0; k < 200; k++) { if (parseFloat(await page.locator('.crash-mult').innerText()) >= 2.6) break; await page.waitForTimeout(40); }
   },
   // six safe cells opened in a spread (seed 6 hides no mine under them); the round is left open, never cashed out
-  // Lucky Wheel: the walnut stage with the wheel and its brass pointer, idle. The pointer pokes 12 px above the panel and an element capture would cut it, so the panel
-  // gets a little top padding for the shot (a capture only: the game's layout is untouched).
-  wheel: async (page) => {
-    await page.addStyleTag({ content: '.wheel-game .wheel-screen { padding-top: 18px !important; }' });
-    await page.waitForTimeout(400);
-  },
 };
 const out = process.argv[2];
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : Object.keys(GAMES);

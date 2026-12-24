@@ -2,6 +2,10 @@
 
 - Raised tiles in gold frames, cut emeralds in the opened ones and a mine with its fuse lit, in place of a screenshot of the flat grid.
 
+## Art lane: Lucky Wheel's lobby picture is a rendered wheel (2026-12-24)
+
+- The Lucky Wheel card shows a brass-rimmed prize wheel with lamps, drawn with the game's real five slices, in place of a screenshot.
+
 ## Art lane: roulette bets are chips on the cloth (2026-12-24)
 
 - A bet on the roulette layout now shows as a rendered chip with its amount, in the color of the biggest chip it covers, instead of a gold tag.
