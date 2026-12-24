@@ -4688,6 +4688,95 @@ const scenarios = {
     t.check('and the second tab shows them as claimed', shown.length === 3 && shown.every((b) => b.off && b.text === 'Claimed'), JSON.stringify(shown));
   },
 
+  async showfocus(t) {
+    // "Show all" keeps the keyboard's focus on its button through the redraw, and "Show fewer", which takes the rows out
+    // from above it, leaves the button where the eye is: not far down the page under what moved up.
+    const history = Array.from({ length: 200 }, (_, i) => ({ t: Date.now() - (200 - i) * 86400000 / 12, k: 'bet', g: 'dice', a: 100, b: 9000 + i }));
+    for (const width of [390, 1280]) {
+      const page = await t.page({ seed: { history }, width });
+      await open(page, t.base, '#/progress');
+      const at = () => page.evaluate(() => { const a = document.activeElement; const r = a.getBoundingClientRect(); return { k: a.dataset.k || a.tagName, top: Math.round(r.top), seen: r.bottom > 0 && r.top < innerHeight }; });
+      for (const key of ['all-achievements', 'all-history', 'all-days']) {
+        const b = page.locator(`[data-k="${key}"]`);
+        await b.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(300);
+        const open_ = await at();
+        await b.focus(); // brings it back into view, as tabbing to it would
+        const before = await at();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(300);
+        const shut = await at();
+        t.check(`${width} ${key}: focus stays on it, and "Show fewer" leaves it in view`, open_.k === key && shut.k === key && shut.seen, JSON.stringify({ open_, before, shut }));
+      }
+      await page.context().close();
+    }
+  },
+
+  async stripsaid(t) {
+    // Taken from the lobby by keyboard, the chest and the bonus say what they paid, and the focus moves on.
+    const page = await t.page({ seed: {} });
+    await open(page, t.base, '#/');
+    for (const [cls, words] of [['pg-strip-chest', /chest held \d+ XP/], ['pg-strip-bonus', /bonus|\+25 XP/i]]) {
+      await page.evaluate(() => document.querySelectorAll('.live-region .toast').forEach((e) => e.remove())); // only this press's words
+      await page.locator(`.${cls}`).focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(500);
+      const got = await page.evaluate(() => ({ said: [...document.querySelectorAll('.live-region .toast')].map((e) => e.textContent).join(' | '), role: document.querySelector('.live-region').getAttribute('role'), focus: document.activeElement === document.body ? 'lost' : document.activeElement.className }));
+      t.check(`${cls}: what it paid is said, and focus stays in the strip`, words.test(got.said) && got.role === 'status' && /pg-(chip|strip)/.test(got.focus), JSON.stringify(got));
+    }
+  },
+
+  async leaveearly(t) {
+    // Left while Start still says "Getting the pictures…", a mini-game opens cleanly next time and nothing fails.
+    const page = await t.page({ seed: {} });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    let release;
+    const gate = new Promise((r) => { release = r; });
+    await page.route((u) => u.pathname.endsWith('/css/gemdigskin.css'), async (to) => { await gate; to.continue().catch(() => {}); });
+    await page.goto(t.base.replace(/\/$/, '') + '/#/dig', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.mg-overlay .btn-primary:disabled');
+    await page.evaluate(() => { location.hash = '#/'; });
+    await page.waitForSelector('a.tile[href="#/dig"]');
+    release();
+    await page.waitForTimeout(800);
+    await page.evaluate(() => { location.hash = '#/dig'; });
+    await page.waitForFunction(() => { const b = document.querySelector('.mg-overlay .btn-primary'); return b && !b.disabled; }, null, { timeout: 8000 });
+    t.check('it opens with one board and a ready Start', (await page.locator('.mg-overlay').count()) === 1 && (await page.locator('.mg-overlay .btn-primary').textContent()) === 'Start' && errors.length === 0, errors.join(' '));
+    await start(page);
+    t.check('and the round starts', (await page.locator('.mg-overlay').isHidden()) && errors.length === 0, errors.join(' '));
+  },
+
+  async arcadebig(t) {
+    // Arcade with its records unfolded, on the narrowest phone at 200% text: all of it readable, nothing sideways.
+    const ids = ['whack', 'stack', 'memory', 'reaction', 'catch', 'echo', 'strike', 'lockpick', 'dig'];
+    const each = (v) => Object.fromEntries(ids.map((id) => [id, v]));
+    const page = await t.page({ seed: { arcade: { best: each(123456), plays: 9999, counts: each(1111), recent: each([123456, 100000, 99999, 88888, 77777]), bestOn: each('2026-02-20') } }, width: 320 });
+    await open(page, t.base, '#/arcade');
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.locator('.arcade-fold').click();
+    await page.waitForTimeout(600);
+    const got = await clippedWords(page);
+    const rows = await page.locator('tr[data-id]').count();
+    // and nothing runs out of its own box: a value printed over its neighbor, or a word past its card, scrolls no page
+    const spill = await page.evaluate(() => [...document.querySelectorAll('.pg-arcade td, .pg-arcade td a, .arcade-stats p, .arcade-stats p a')].filter((e) => e.getClientRects().length).map((e) => {
+      // the letters themselves: a link's tap padding may reach past its cell
+      const nodes = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      const text = [];
+      for (let n = nodes.nextNode(); n; n = nodes.nextNode()) {
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        text.push(...range.getClientRects());
+      }
+      const box = (e.closest('td, p') || e).getBoundingClientRect();
+      const out = Math.round(Math.max(0, ...text.map((r) => r.right - box.right)));
+      return out > 1 ? `${e.textContent.slice(0, 24)} +${out}` : '';
+    }).filter(Boolean).slice(0, 6));
+    t.check('records at 320 and 200%: nothing cut off, sideways or out of its box', rows >= 9 && got.bad.length === 0 && got.wide <= 0 && spill.length === 0, JSON.stringify({ rows, ...got, spill }));
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/arcadebig.png`, fullPage: true });
+  },
+
   async echolead(t) {
     // "Watch" is up for a beat before the first gem lights.
     const page = await t.page();
