@@ -139,7 +139,7 @@ def cheapestroute(G):
         for c in range(3):
             x, y = (c - 1) * 1.88, (1 - r) * 1.8
             slab(G, tolls[r][c], (x, y, 0.5), 1.6, "#ffd24a" if (r, c) in route else "#f3ead2", size=0.95)
-    spots = [((c - 1) * 1.88, (1 - r) * 1.8 - 0.55, 0.82) for r, c in route]
+    spots = [((c - 1) * 1.88 - 0.55, (1 - r) * 1.8 - 0.5, 0.82) for r, c in route]  # each tile's near left corner, clear of its number
     red = glow(G, "#ff2a40", 0.5)
     for a, b in zip(spots, spots[1:]):
         rod(G, a, b, 0.12, red)
@@ -176,7 +176,7 @@ def dominolinks(G):
             x, z = s * (2.35 - 1.3 * t), 2.74 + t
             G.ring(0.28, 0.09, gold, (x, -0.45, z), (turn, -s * 38, 0))
     for x in (-3.1, 0.0, 3.1):
-        G.cyl(0.55, 0.3 if x else 1.6, G.walnut(), (x, 0.1, 0.36 if x else 1.0), round_=0.08)
+        G.cyl(0.45, 0.85 if x else 2.1, G.walnut(), (x, 0.1, 0.6 if x else 1.22), round_=0.08)
 
 
 def lantern(G, x, z, color, lit, k=1.0):
@@ -298,7 +298,7 @@ def ladderclimb(G):
 
 def beadstring(G):
     """A necklace of twelve two-colored beads in a repeating pattern."""
-    G.studio(48, 9.2, (0, -0.2, 0.5))
+    G.studio(48, 10.2, (0, -0.2, 0.5))
     G.cyl(4.0, 0.2, G.textured(G.mat("#0c2c3a", 0.9, spec=0.1), 40, 0.25), (0, 0, 0.1), verts=96, round_=0.06)
     G.ring(3.95, 0.09, G.gold(0.2), (0, 0, 0.22))
     R = 2.85
@@ -307,7 +307,7 @@ def beadstring(G):
     for i in range(12):
         a = math.radians(90 + i * 30)
         G.sphere(0.68, teal if i % 4 == 0 else pink, (R * math.cos(a), R * math.sin(a), 0.86))
-    mark(G, "star", (0, 0.1, 1.0), 2.1, G.gold(0.2), depth=0.3)
+    G.prism(G.star_points(1.3, 0.58), 0.35, G.gold(0.2), (0, 0, 0.2), round_=0.08)
 
 
 SCENES = {
