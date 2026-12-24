@@ -17926,3 +17926,5 @@ TAKEN galileo (2026-12-24): retaking the 11 lobby covers cover-fresh.py reports 
 3. TAKEN bold-lovelace: a coin by each move in the chip history. Check: progress-check.cjs, audit.cjs --ids progress, screenshot at 390.
 RESULT: shipped. css/chestskin.css; the row carries data-kind (one attribute in js/features/progress.js, see cross-lane.md). On phones the coin sits above the word: beside it, "When" and "Where" wrapped.
 - RESULT galileo (2026-12-24): the 11 stale covers retaken; `cover-fresh.py` reports none stale. Run it after any board re-skin, and copy `<keep>/covers/cover-<id>.webp` into `assets/tables/`.
+- OPEN (art): the six lobby covers that are still flat drawings (`card-hands.py`: Star Pair, Pairing Up, Two Bag, Edge Walk, Walk, Rock Paper Scissors). Render them as solid pieces in `flagship-covers.py`, drop them from `card-hands.py`. Check: tiles seen in the lobby, `ref-check.cjs`, `art-checks.sh --quick`, smoke.
+- OPEN (art): the seven sin slots' lobby covers are framed screenshots (`table-covers.py`). Render a scene each from the sin's own symbols and backdrop. Same checks.
