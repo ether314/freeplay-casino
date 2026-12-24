@@ -563,7 +563,7 @@ export function mount(root, ctx) {
         h(
           'div',
           { class: 'pg-chest-facts muted small' },
-          h('span', { text: 'XP only, once a day. It never adds to your balance.' }),
+          h('span', { class: 'pg-rule', hidden: !chestOpen, text: 'XP only, once a day. It never adds to your balance.' }),
           h('span', { class: 'pg-chests-opened', hidden: !chestsOpened, text: chestsLine(chestsOpened) }),
           h('span', { class: 'pg-chests-week', text: chestsWeekLine(st.week.chests || 0) }),
           h('span', { class: 'pg-chest-last', text: lastChestLine(st.chestDay) }),
@@ -587,14 +587,14 @@ export function mount(root, ctx) {
             if (xp) toast(bonusSaid(xp));
           },
         }),
-        h('p', { class: 'muted small', text: 'The daily bonus is XP. Your balance still tops up once a day, as before.' }),
+        h('p', { class: 'muted small pg-rule', hidden: !bonusOpen, text: 'This bonus is XP, not tokens. Daily tokens are collected in the lobby.' }),
       ),
       h(
         'div',
         { class: 'pg-row', 'data-card': '' },
         h('h3', { text: 'Table challenge' }),
         h('p', { text: challengeLine() }),
-        h('p', { class: 'muted small pg-counts', text: 'Every round you bet on counts. Mini-games and free games do not.' }),
+        h('p', { class: 'muted small pg-rule pg-counts', hidden: c.done, text: 'Every round you bet on counts; mini-games and free games do not. Once a day, for XP.' }),
         meter(c.done ? c.goal : Math.min(c.rounds, c.goal), c.goal, "Today's table challenge"),
         h('button', {
           class: 'btn btn-primary',
@@ -606,7 +606,6 @@ export function mount(root, ctx) {
             if (xp) toast(`+${xp} XP for today's challenge`);
           },
         }),
-        h('p', { class: 'muted small', text: `Play ${store.CHALLENGE_ROUNDS} table rounds in one day (mini-games do not count). Once a day, for XP.` }),
       ),
       h(
         'div',
