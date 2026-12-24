@@ -235,6 +235,9 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
     paintButtons();
     if (!alive) return;
     setBet(Math.min(bet, Math.floor(store.getState().balance / 100) * 100));
+    // A reality check held during the climb opens now. It hands the focus back to where it was, so that is Bet, not the hidden Cash out.
+    if (store.realityDue() && (document.activeElement === cashBtn || document.activeElement === document.body)) startBtn.focus({ preventScroll: true });
+    ctx.roundSettled?.();
   }
 
   function record(crash) {
@@ -276,6 +279,7 @@ export function mountCrash(root, ctx, { rtp, title, subtitle, note }) {
   );
 
   return {
+    live: () => !!round, // js/main.js holds the reality check while this is true
     unmount() {
       alive = false;
       document.removeEventListener('visibilitychange', onHide);
