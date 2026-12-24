@@ -1,3 +1,7 @@
+## Games lane: Chuck-a-Luck on a small phone (2026-12-24)
+
+- On a 320 px phone, Chuck-a-Luck's six number buttons are 44 px wide again, a comfortable tap target.
+
 ## Features lane: sort your games (2026-12-24)
 
 - "Your games" can be ordered by rounds, net or biggest win.

@@ -40,7 +40,7 @@ refused bet strands no money; Yacht's digit keys now ignore an open dialog. Queu
 (5) DONE: 1452 dialogs, contrast clean.
 Next items: (6) DONE: a held Enter staked round after round (60 dice rounds from one press); blocked in `js/ui.js`, `money-edges.cjs` case 7;
 (7) DONE: `leave-check.cjs --double`, 249 routes the same or paid once, 18 NOBET; Crash can differ by a few hundredths (it pays by the moment), never twice;
-(8) console errors over long play: `leave-check.cjs --money` on every route again, no ERROR or WRONG; (9) `tap-gap.cjs` at 320 px on game screens;
+(8) DONE: `--money` on every route, 467 MATCH, no error; (9) DONE: `tap-gap.cjs` at 320 px found Chuck-a-Luck's numbers 43 px wide, now 44;
 (10) `small-text.cjs --below 11` on game screens.
 
 Shipping note: never `git add -u` over a merge without `git grep -nE "^(<<<<<<< |>>>>>>> )"` first (a playtest went to main with markers on 2026-12-23).
