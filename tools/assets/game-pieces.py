@@ -21,7 +21,7 @@ SIZES = {"dartboard": (600, 600), "dart": (300, 300), "door-closed": (300, 435),
          "drum": (168, 138), "drum-hit": (168, 138), "drum-miss": (168, 138), "dial": (600, 600),
          "rps-rock": (216, 216), "rps-paper": (216, 216), "rps-scissors": (216, 216),
          "gloss-tile": (192, 192), "gloss-disc": (128, 128), "gloss-bar": (360, 96), "gloss-stick": (96, 168),
-         **{"gear-%d" % n: (240, 240) for n in (4, 6, 8, 9, 10, 12)}, "lantern-lit": (78, 117), "lantern-dark": (78, 117),
+         "lantern-lit": (78, 117), "lantern-dark": (78, 117),
          "gift-closed": (300, 300), "gift-win": (300, 300), "gift-empty": (300, 300),
          "lamp-lit": (150, 150), "lamp-off": (150, 150), "plk-peg": (48, 48), "plk-ball": (96, 96), "pusher-coin": (192, 192), "pusher-plate": (48, 192), "pusher-shelf": (960, 72), "mb-rail": (750, 36), "scale-pan": (510, 276), "pancake": (660, 90), "tug-rope": (990, 54), "tug-flag": (90, 102), "compass-needle": (72, 288), "coin-face-gold": (384, 384), "coin-face-silver": (384, 384), "chair-1": (96, 144), "chair-2": (96, 144), "chair-3": (96, 144), "chair-4": (96, 144), "chair-5": (96, 144), "chair-empty": (96, 144), "coil-1": (96, 96), "coil-2": (96, 96), "coil-3": (96, 96), "coil-4": (96, 96), "coil-5": (96, 96), "coil-6": (96, 96), "coil-7": (96, 96), "rope-knot": (156, 66), "medal-a": (96, 96), "medal-b": (96, 96), "medal-c": (96, 96), "medal-d": (96, 96), "medal-e": (96, 96), "medal-lead": (96, 96), "medal-f": (96, 96), "medal-g": (96, 96), "medal-h": (96, 96), "medal-w": (96, 96), "medal-n": (96, 96), "pearl-a": (96, 96), "pearl-b": (96, 96), "tile-1": (168, 168), "tile-2": (168, 168), "tile-3": (168, 168), "tile-4": (168, 168), "tile-hid": (168, 168), "mark-black": (72, 72), "mark-white": (72, 72), "match-0": (78, 138), "match-1": (78, 138), "match-2": (78, 138), "match-lit": (78, 138), "match-spent": (78, 138), "disk-0": (128, 76), "disk-1": (192, 76), "disk-2": (256, 76), "disk-3": (320, 76), "floor-shut": (114, 194), "floor-hit": (114, 194), "floor-open": (114, 194), "hat-0": (144, 120), "hat-1": (144, 120), "hat-2": (144, 120), "hat-3": (144, 120), "hat-4": (144, 120), "hat-5": (144, 120), "hat-6": (144, 120), "hat-empty": (144, 120), "dolly": (96, 144), "bead-a": (60, 60), "bead-b": (60, 60), "cup": (480, 320), "wand": (408, 36), "bingo-ball": (276, 276), "bingo-chip": (144, 144), "bingo-free": (144, 144), "mbx-empty": (114, 194), "mbx-0": (114, 194), "mbx-1": (114, 194), "mbx-2": (114, 194), "mbx-3": (114, 194), "mbx-4": (114, 194), "mbx-5": (114, 194), "pk-pin": (48, 48), "urn": (208, 208), "rsl-links": (840, 104), "rsw-face": (528, 528), "jug-3": (288, 234), "jug-5": (288, 354), "gem-ruby": (80, 80), "gem-emerald": (80, 80), "run-turtle": (112, 88), "run-fox": (112, 88), "run-falcon": (112, 88), "blp-pump": (520, 240), "qd-domes": (1536, 384), "gem-diamond": (144, 144), "gem-gold": (144, 144), "car-1": (132, 220), "car-2": (132, 220), "car-3": (132, 220), "car-4": (132, 220), "car-5": (132, 220), "car-6": (132, 220), "rung-wood": (1020, 138), "rung-lit": (1020, 138), "rail-brass": (36, 720), "lotto-white": (168, 168), "lotto-gold": (168, 168), "lotto-red": (216, 216),
          "vault-off": (264, 312), "vault-on": (264, 312), "vault-open": (264, 312), "vk-key": (204, 276), "vk-lock": (204, 276),
@@ -61,9 +61,9 @@ if "--web" in sys.argv:
     os.makedirs(out, exist_ok=True)
     for name in wanted():
         dst = os.path.join(out, name + ".webp")
-        if name.startswith(("gloss-", "gear-")):
+        if name.startswith("gloss-"):
             relight(os.path.join(src, name + ".png"))
-        subprocess.run(["cwebp", "-q", "90", "-alpha_q", "100", "-sharp_yuv", "-m", "6", "-quiet", os.path.join(src, name + ("-layer.png" if name.startswith(("gloss-", "gear-")) else ".png")), "-o", dst], check=True)
+        subprocess.run(["cwebp", "-q", "90", "-alpha_q", "100", "-sharp_yuv", "-m", "6", "-quiet", os.path.join(src, name + ("-layer.png" if name.startswith("gloss-") else ".png")), "-o", dst], check=True)
         print(name + ".webp", os.path.getsize(dst), "bytes")
     sys.exit(0)
 
@@ -693,27 +693,6 @@ def p_lantern_lit():
 
 def p_lantern_dark():
     lantern("lantern-dark", False)
-
-
-def gear(n):
-    """A machined gear in grey, on the outline Gear Train draws (js/games/geartrain.js, gearPath): the lighting layer of one tooth count."""
-    r, step = n * 4.2, 2 * math.pi / n
-    ro, ri = r + 6, r - 1
-    front("gear-%d" % n, 2.0, 1.0, True)
-    bpy.context.scene.view_settings.exposure = 0.0
-    pts = []
-    for i in range(n):
-        a = i * step - math.pi / 2
-        for da, rr in ((-0.3, ri), (-0.2, ro), (0.2, ro), (0.3, ri)):  # y points down in the page, up here
-            pts.append((math.cos(a + da * step * 1.6) * rr / ro, -math.sin(a + da * step * 1.6) * rr / ro))
-    m = G.mat("#7d7d7d", 0.24, coat=0.5)
-    G.prism(pts, 0.18, m, (0, 0, 1.0), (90, 0, 0), round_=0.07)  # the face sits at y = -0.18, toward the camera
-    G.ring(0.68 * r / ro, 0.05, m, (0, -0.18, 1.0), (90, 0, 0))
-    G.cyl(0.55 * r / ro, 0.12, m, (0, -0.19, 1.0), (90, 0, 0), round_=0.055)
-
-
-for _n in (4, 6, 8, 9, 10, 12):
-    globals()["p_gear_%d" % _n] = lambda n=_n: gear(n)
 
 
 # ---------------- Pick a Box: a wrapped box, the same box open over a heap of coins, and open and empty (the game writes the prize over the bottom)

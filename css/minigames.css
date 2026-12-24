@@ -1523,6 +1523,8 @@ html body .mg .lp-row .lp-digit {
   min-height: 44px;
   padding: 6px 14px;
 }
+.pg-totop { display: flex; justify-content: center; margin: 18px 0 0; }
+.pg-totop .btn { min-height: 44px; }
 .pg-today > h2 {
   margin: 0;
 }
@@ -1878,6 +1880,13 @@ body .view .pg-page .btn.btn-danger:hover {
   margin: 0;
 }
 
+/* On a phone the table mostly says again what the cards say, at twice the page's length: it waits under a button. */
+.view .arcade-fold { display: none; }
+@media (max-width: 560px) {
+  .view .arcade-fold { display: inline-flex; align-items: center; min-height: 44px; margin: 8px 0; }
+  .view .arcade-full:not(.open) { display: none; }
+}
+
 /* Narrower than a full table: each game is a small card of labeled cells, and the headings become a row of sort buttons. */
 @media (max-width: 900px) {
   .view .pg-arcade :is(table, thead, tbody) {
@@ -2103,7 +2112,10 @@ body .mg .mg-overlay .mg-beat { color: #ffe28a; }
 body .pg-games thead .arcade-sort { min-height: 44px; }
 @media (max-width: 360px) { body .pg-games thead .arcade-sort { font-size: 0.75rem; } }
 /* "Play Gem Pairs" under the next achievement is a link: it looked like a line of text. */
-body .pg-page .pg-next-play a { color: #5226d9; font-weight: 800; text-decoration: underline; display: inline-block; min-height: 24px; }
+body .pg-page .pg-next-play a, body .pg-page .pg-ach-play { color: #5226d9; font-weight: 800; text-decoration: underline; display: inline-block; min-height: 24px; }
+body .pg-page .pg-week-left a { color: #5226d9; font-weight: 700; text-decoration: underline; display: inline-block; padding: 8px 0; } /* 24 px and more to press */
+body .pg-page .pg-history td a { color: #5226d9; } /* its press room comes from the table links' rule (css/app.css) */
+body .pg-page .pg-ach-play { align-self: flex-start; padding: 10px 0; } /* a finger's height, at the card's foot */
 /* "Your arcade numbers": each fact on its own small card, so a dozen lines read as a board and not as a paragraph. */
 body .pg-page .arcade-stats { gap: 8px; align-items: stretch; }
 body .pg-page .arcade-stats p { margin: 0; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--card-line, rgba(90, 60, 170, 0.16)); box-shadow: var(--card-shadow, 0 2px 0 rgba(90, 60, 170, 0.08)); display: flex; align-items: center; color: var(--ink, #2a1656); }
@@ -2126,3 +2138,5 @@ body .pg-page .arcade-stats p:empty { display: none; }
   body .pg-page .pg-road li.reached * { color: HighlightText !important; }
   .pg-bar i, .pg-meter i, .mg-xp i { forced-color-adjust: none !important; background: Highlight !important; } /* over the themed gradients */
 }
+
+.pg-ach-none:empty { display: none; }

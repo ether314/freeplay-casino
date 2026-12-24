@@ -196,10 +196,12 @@ function weeklySection() {
   const fmtValue = (c, v) => (c.key === 'wagered' ? fmt(v) : String(v));
   const rows = challengesFor(start).map((c) => {
     const p = store.weeklyProgress(c);
+    const label = p.claimed ? 'Claimed' : p.done ? `Claim ${c.xp} XP` : `Claim ${c.xp} XP when met`;
     const button = h('button', {
       class: 'btn btn-primary pg-weekly-claim',
       'data-k': 'weekly-' + c.id,
-      text: p.claimed ? 'Claimed' : p.done ? `Claim ${c.xp} XP` : `Claim ${c.xp} XP when met`,
+      text: label,
+      'aria-label': `${label}: ${c.text}`, // two challenges can pay the same XP: a list of buttons must still tell them apart
       disabled: !p.done || p.claimed,
       onclick: () => {
         const xp = store.claimWeekly(c);
@@ -213,7 +215,7 @@ function weeklySection() {
       c.key === 'games' ? h('span', { class: 'muted small pg-week-played', text: `Played: ${(store.getState().week.games || []).map((id) => GAME_NAMES[id] || id).join(', ') || 'none yet'}` }) : null,
       // once some are played and more are needed, the ones still untried this week
       c.key === 'games' && !p.done && (store.getState().week.games || []).length
-        ? h('span', { class: 'muted small pg-week-left', text: `Still to try: ${ARCADE_IDS.filter((id) => !store.getState().week.games.includes(id)).map((id) => GAME_NAMES[id]).join(', ')}` })
+        ? h('span', { class: 'muted small pg-week-left' }, 'Still to try: ', ARCADE_IDS.filter((id) => !store.getState().week.games.includes(id)).flatMap((id, i) => [i ? ', ' : null, h('a', { href: '#/' + id, text: GAME_NAMES[id] })]))
         : null,
       button);
   });
@@ -661,9 +663,12 @@ export function mount(root, ctx) {
         h('span', { class: 'muted small', text: a.text.replace(/ (\S+)$/, '\u00a0$1') }),
         h('span', { class: 'pg-ach-meta small', text: when ? `Unlocked ${unlockedOn(when)}\u00a0· +${a.xp} XP` : p ? `Locked\u00a0· ${p.text}\u00a0· ${a.xp} XP` : `Locked\u00a0· ${a.xp} XP` }),
         p ? meter(p.value, p.goal, a.name) : null,
+        // a locked one that a mini-game earns leads to that game
+        !when && PLAYS_AT[a.id] ? h('a', { class: 'pg-ach-play small', href: '#/' + PLAYS_AT[a.id], text: `Play ${GAME_NAMES[PLAYS_AT[a.id]]}` }) : null,
       );
     });
     const achs = h('ul', { class: 'pg-achs', id: 'pg-achs' }, badges);
+    const none = h('p', { class: 'muted small pg-ach-none', role: 'status' }); // what a filter that leaves nothing says
     // With "Locked only" ticked the nearest goals come first; otherwise the list keeps its own order.
     const share = new Map(ACHIEVEMENTS.map((a, i) => { const p = st.achievements[a.id] ? null : achievementProgress(a.id, st); return [badges[i], p ? p.value / p.goal : 0]; }));
     const nearest = [...badges].sort((a, b) => share.get(b) - share.get(a));
@@ -681,6 +686,7 @@ export function mount(root, ctx) {
       badges.forEach((li) => { li.hidden = (only === 'locked' && li.classList.contains('on')) || (only === 'unlocked' && !li.classList.contains('on')); });
       achs.append(...(only === 'locked' ? nearest : badges));
       achs.hidden = !allAchievements;
+      none.textContent = badges.some((li) => !li.hidden) ? '' : only === 'locked' ? 'Every achievement is unlocked.' : 'Nothing unlocked yet. Play a round to get your first.';
       more.setAttribute('aria-expanded', String(allAchievements));
       more.textContent = allAchievements ? 'Show fewer' : `Show all ${ACHIEVEMENTS.length} achievements`;
     }
@@ -711,12 +717,13 @@ export function mount(root, ctx) {
           ? h('ul', { class: 'pg-recent-list' }, recent.map(({ def, when }) => h('li', {}, h('strong', { text: def.name }), h('span', { class: 'muted small', text: `\u00a0· ${unlockedOn(when)}` }))))
           : h('p', { class: 'muted small', text: 'No achievements yet. Play a round to get your first.' }),
       ),
-      near.length ? h('h3', { class: 'pg-h4', text: 'Almost there' }) : null,
+      near.length ? h('h3', { class: 'pg-h4', text: 'Closest to unlocking' }) : null,
       near.length
-        ? h('ul', { class: 'pg-almost' }, near.map(({ a, p }) => h('li', { class: 'pg-near' }, medal(a, false), h('strong', { text: a.name }), h('span', { class: 'muted small', text: p ? p.text : a.text }), p ? meter(p.value, p.goal, a.name) : null)))
+        ? h('ul', { class: 'pg-almost' }, near.map(({ a, p }) => h('li', { class: 'pg-near' }, medal(a, false), h('strong', { text: a.name }), h('span', { class: 'muted small', text: p ? p.text : a.text }), p ? meter(p.value, p.goal, a.name) : null, PLAYS_AT[a.id] ? h('a', { class: 'pg-ach-play small', href: '#/' + PLAYS_AT[a.id], text: `Play ${GAME_NAMES[PLAYS_AT[a.id]]}` }) : null)))
         : null,
       h('div', { class: 'pg-ach-tools' }, lockedBox.label, unlockedBox.label, more),
       achs,
+      none,
     ];
   }
 
@@ -764,7 +771,8 @@ export function mount(root, ctx) {
         { hidden: !allHistory && i >= HISTORY_SHOWN },
         h('td', { class: 'small muted', text: `${dayName(time)}, ${time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` }),
         h('td', { text: KIND[e.k] || e.k }),
-        h('td', { text: game }),
+        // a game still on the floor is a link back to it; "Lobby" and anything gone stay words
+        h('td', {}, e.g && ctx.games.some((g) => g.id === e.g) ? h('a', { href: '#/' + e.g, text: game }) : game),
         h('td', { class: 'num ' + (signed > 0 ? 'up' : signed < 0 ? 'down' : ''), text: fmtSigned(signed) }),
         h('td', { class: 'num', text: fmt(e.b) }),
       );
@@ -879,6 +887,12 @@ export function mount(root, ctx) {
         importInput,
         h('span', { class: 'muted small', text: 'Save your XP, achievements, bests, history and challenges to a file, or restore them from one. A file never changes your balance, limits or breaks.' })),
       h('div', { class: 'pg-setting' }, h('button', { class: 'btn btn-ghost btn-danger', 'data-k': 'reset', text: 'Reset progress…', onclick: confirmReset }) /* UI-L188-1: the one destructive button on the page is marked (cross-lane, ui lane) */, h('span', { class: 'muted small', text: 'Clears XP, level, chip history, arcade bests and today’s bonus. Keeps your balance, limits, breaks, lifetime stats and achievements.' })),
+      // on a phone the page is many screens long: one press goes back to the section buttons (a floating button would
+      // lie over the claim buttons and the table rows)
+      h('p', { class: 'pg-totop' }, h('button', { class: 'btn btn-ghost', 'data-k': 'to-top', text: 'Back to the top', onclick: () => {
+        window.scrollTo(0, 0);
+        page.querySelector('.pg-jump button')?.focus({ preventScroll: true });
+      } })),
     );
     // A re-render replaced the control that had focus: its new copy takes it. A button that is now spent hands it to its card.
     if (active) {
@@ -929,18 +943,23 @@ export function mount(root, ctx) {
     }
     const r = store.importProgress(raw);
     if (!r.ok) return refused(r.reason);
-    toast(`Progress restored: ${r.xp} XP, ${r.achievements} achievements`);
+    toast(r.changed ? `Progress restored: ${r.xp} XP, ${r.achievements} achievements` : 'Nothing new in that file: this browser already has all of it.');
   }
 
   async function confirmReset() {
-    const choice = await modal({
-      title: 'Reset progress?',
-      body: h('p', { text: 'This clears your XP and level, chip history, arcade bests and the daily bonus day. Achievements stay. Your balance, limits and breaks are not touched.' }),
-      actions: [
-        { label: 'Keep it', value: false, subtle: true },
-        { label: 'Reset progress', value: true, primary: true },
-      ],
-    });
+    let choice;
+    do {
+      choice = await modal({
+        title: 'Reset progress?',
+        body: h('p', { text: 'This clears your XP and level, chip history, arcade bests and the daily bonus day. Achievements stay. Your balance, limits and breaks are not touched. A file saved first can bring it all back.' }),
+        actions: [
+          { label: 'Keep it', value: false, subtle: true },
+          { label: 'Export first', value: 'export' },
+          { label: 'Reset progress', value: true, primary: true },
+        ],
+      });
+      if (choice === 'export') exportProgressFile(); // then ask again: the export is not the answer
+    } while (choice === 'export');
     if (choice) {
       store.resetProgress();
       toast('Progress reset');

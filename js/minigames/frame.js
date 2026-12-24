@@ -146,9 +146,15 @@ function beatLine(before, now) {
 }
 
 /** Builds the frame. The game draws into `board`; `show()` puts a message over the stage. */
+// The screen a mini-game was opened from, so its way back goes there: Arcade, or else the lobby.
+let cameFrom = '';
+if (typeof window !== 'undefined') window.addEventListener('hashchange', (e) => { cameFrom = new URL(e.oldURL).hash; });
+
 export function frame({ title, rules, timeLabel = 'Time' }) {
+  const fromArcade = cameFrom === '#/arcade';
   const id = location.hash.replace(/^#\//, ''); // the game this frame is for, as its route names it
   store.takePickXp(); // a pick bonus left over from a round whose card never showed belongs to that round, not to this one
+  import('../fx.js').then((fx) => fx.loadWinArt()); // a perfect round or a third star throws coins: have them before it ends
   const score = h('strong', { class: 'mg-score', text: '0' });
   const time = h('strong', { class: 'mg-time', text: '' });
   const best = h('strong', { class: 'mg-best', text: '0' });
@@ -186,7 +192,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
   const el = h(
     'section',
     { class: 'mg', 'aria-label': title },
-    h('header', { class: 'mg-head' }, h('a', { class: 'mg-back', href: '#/', text: '← Lobby' }), h('h2', { text: title, role: 'heading', 'aria-level': '1' })),
+    h('header', { class: 'mg-head' }, h('a', { class: 'mg-back', href: fromArcade ? '#/arcade' : '#/', text: fromArcade ? '← Arcade' : '← Lobby' }), h('h2', { text: title, role: 'heading', 'aria-level': '1' })),
     h('div', { class: 'mg-hud' }, scoreStat, stat(timeLabel, time), stat('Best', best)),
     stage,
     h('p', { class: 'mg-rules muted small', text: rules }),
@@ -234,6 +240,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
 
   let played = false; // a round has started, so the next card is a result
   let starsBefore = 0; // the stars the best score had when that round started
+  let hadBefore = new Set(); // the achievements unlocked by then
   let bestBefore = { best: 0, on: null }; // and the best itself, with the day it was set
 
   // A held Enter or Space must not press the board over and over.
@@ -258,17 +265,23 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     if (thirdStar && id !== 'memory' && !store.getState().settings.reducedEffects) import('../fx.js').then((fx) => fx.chipBurst(stage, 14));
     const pick = store.takePickXp(); // a pick play's bonus, shown once on its result
     const beat = played ? beatLine(bestBefore, store.getState().arcade.best[id]) : null;
+    // with pop-ups quiet, the card is the only place a new achievement is named
+    const earned = played && store.getState().settings.quietToasts ? ACHIEVEMENTS.filter((a) => store.getState().achievements[a.id] && !hadBefore.has(a.id)) : [];
+    const unlocked = earned.length ? `Unlocked: ${earned.map((a) => `${a.name} (+${a.xp} XP)`).join(', ')}.` : '';
     overlay.replaceChildren(
       h('h3', { text: heading }),
       h('p', { text }),
       ...(beat ? [h('p', { class: 'mg-beat small', text: beat })] : []),
       ...(extra ? [extra] : []), // a game's own picture of the round, under its words
       ...(pick ? [h('p', { class: 'mg-pick muted small', text: `Today's pick: +${pick} XP.` })] : []),
+      ...(unlocked ? [h('p', { class: 'mg-unlocked small', text: unlocked })] : []),
       ...(played ? [standing(id, starsBefore)] : []),
       h(
         'div',
         { class: 'mg-actions' },
-        buttons.map((b) => h('button', { class: 'btn ' + (b.primary ? 'btn-primary' : 'btn-ghost'), text: b.label, onclick: b.onClick })),
+        // every game's card names the lobby as the way out; opened from Arcade, that button leads back there
+        buttons.map((b) => (fromArcade && b.label === 'Lobby' ? { label: 'Arcade', onClick: () => (location.hash = '#/arcade') } : b))
+          .map((b) => h('button', { class: 'btn ' + (b.primary ? 'btn-primary' : 'btn-ghost'), text: b.label, onclick: b.onClick })),
       ),
     );
     // the board under the card cannot be used, so it cannot be tabbed to either; focus that was on it moves to the card
@@ -280,7 +293,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     board.inert = true;
     for (const part of overlay.children) cardSize?.observe(part);
     if (onBoard) overlay.focus({ preventScroll: true });
-    if (played) say(`${heading}. ${text}${beat ? ` ${beat}` : ''}`); // not the start card: it is read where it stands
+    if (played) say(`${heading}. ${text}${beat ? ` ${beat}` : ''}${unlocked ? ` ${unlocked}` : ''}`); // not the start card: it is read where it stands
   };
   // On a small phone the foot of the board (the basket, the base slab) can start below the screen, or its top under the
   // header, and a game field takes the swipe that would scroll to it. So the page moves just enough to show the board,
@@ -301,6 +314,7 @@ export function frame({ title, rules, timeLabel = 'Time' }) {
     say('');
     played = true;
     starsBefore = starsFor(id, store.getState().arcade.best[id]);
+    hadBefore = new Set(Object.keys(store.getState().achievements));
     bestBefore = { best: store.getState().arcade.best[id] ?? 0, on: store.getState().arcade.bestOn?.[id] ?? null };
     toBeat = CHASED.includes(id) ? bestBefore.best : 0;
     passed.textContent = '';

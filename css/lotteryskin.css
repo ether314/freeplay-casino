@@ -1,0 +1,25 @@
+/* Lucky Numbers' number grid is lottery balls too (art lane, 2026-12-24): the same renders css/ballskin.css puts on the picks and the draw
+   (assets/pieces/lotto-*.webp). Ivory until picked, gold when picked, red when drawn but not yours; a match stays gold with a green glow. The number
+   stays real text over the ball. Loaded on demand by js/card-skin.js. Sizes are unchanged: the ball is drawn as tall as its cell and centered in it. */
+html body .game.lottery .lt-num,
+html body .game.lottery .lt-num:hover:not(:disabled) { position: relative; isolation: isolate; background: transparent; border-color: transparent; border-radius: 50%; color: #1b1230; font-weight: 800; text-shadow: none; box-shadow: none; }
+html body .game.lottery .lt-num::before {
+  content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; height: calc(100% + 4px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background: url('../assets/pieces/lotto-white.webp') center / contain no-repeat; box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45); pointer-events: none;
+}
+html body .game.lottery .lt-num::after { content: none; }
+html body .game.lottery .lt-num:hover:not(:disabled) { filter: brightness(1.08); }
+html body .game.lottery .lt-num:disabled { opacity: 0.6; }  /* dimmed, still a ball */
+html body .game.lottery .lt-num.drawn:disabled { opacity: 1; }
+html body .game.lottery .lt-num.drawn::before { background-image: url('../assets/pieces/lotto-red.webp'); }
+html body .game.lottery .lt-num.on::before { background-image: url('../assets/pieces/lotto-gold.webp'); box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 196, 50, 0.9); }
+html body .game.lottery .lt-num.on.drawn::before { box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45), 0 0 0 3px #2fe0a0, 0 0 16px rgba(47, 224, 160, 0.9); }
+
+/* The drawn balls rest on a brass rail (assets/table/lotto-rail*.webp, tools/assets/lotto-rail.py): the whole rail under them and the front rod over
+   them, so each ball sits between the rods. Only where the six balls make one row. */
+@media (min-width: 376px) and (min-height: 500px) {
+  html body .game.lottery .lt-draw-wrap { gap: 4px; }
+  html body .game.lottery .lt-draw { position: relative; width: 100%; flex-wrap: nowrap; padding-bottom: 8px; min-height: 60px; background: url('../assets/table/lotto-rail.webp') center bottom -4px / 100% 44px no-repeat; }
+  html body .game.lottery .lt-draw::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 44px; z-index: 2; pointer-events: none; background: url('../assets/table/lotto-rail-front.webp') center bottom / 100% 44px no-repeat; }
+}
+@media (min-width: 376px) and (max-width: 480px) and (min-height: 500px) { html body .game.lottery .lt-draw { min-height: 54px; } }

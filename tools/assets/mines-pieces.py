@@ -29,6 +29,7 @@ SCALE = float(opt("--scale", "2"))
 SAMPLES = int(opt("--samples", "192"))
 SS = int(opt("--ss", "2"))
 ONLY = opt("--only", "")          # one piece: gem, bomb or burst
+RIM = float(opt("--rim", "55"))   # the bomb's rim cards, in watts
 BARE = "--bare" in argv          # no shadow under it, for a game that lays the piece on its own ground (Whack and Catch use the bomb)
 os.makedirs(OUT, exist_ok=True)
 
@@ -471,6 +472,9 @@ def bomb(top):
     card((-1.1, 0.7, 1.5), 0.55, 22)
     card((1.4, -0.8, 0.5), 0.4, 14, (1.0, 0.62, 0.35))
     card((-0.2, -1.6, 0.7), 1.2, 9, (0.65, 0.7, 1.0))
+    # two rim cards level with the ball: each draws a bright crescent along the iron's edge, so the black ball stands off its dark tile (draws-check.cjs, 3:1)
+    card((-1.15, 0.5, c.z + 0.02), 0.6, RIM, (0.8, 0.86, 1.0))
+    card((1.1, -0.7, c.z - 0.04), 0.6, RIM * 0.85, (1.0, 0.72, 0.5))
     return body
 
 
@@ -585,5 +589,5 @@ else:
             if not BARE:
                 shadow_catcher(top)
         lights(0.1 if name == "bomb" else 0.26)
-        camera_top(1.0)
+        camera_top(1.14 if name == "burst" else 1.0)  # the blast stays inside the gold frame, on the charred cushion it stands out against
         render(os.path.join(OUT, f"piece-{name}.png"))

@@ -12,6 +12,9 @@ import { nextStarAt, starsFor } from './medals.js';
 import { weekStart } from './weekly.js';
 
 /** The top score for the games where it is known, taken from the games' own PERFECT constants. */
+// On a phone the table is folded under a button; it stays as the player left it for the visit.
+let tableOpen = false;
+
 export const PERFECT_SCORE = { strike: STRIKE_PERFECT, echo: ECHO_PERFECT, dig: DIG_PERFECT };
 
 export const ARCADE_GAMES = [
@@ -251,8 +254,13 @@ export function mount(root) {
         if (cell) cell.textContent = 'No scores yet';
       });
       toast('Recent scores cleared');
+      clear.hidden = true;
+      thead.querySelector('button').focus({ preventScroll: true }); // the button that had the focus is gone
     },
   });
+  // neither button is offered while it has nothing to do
+  clear.hidden = !ARCADE_GAMES.some((g) => st.arcade.recent?.[g.id]?.length);
+  const inOrder = h('button', { class: 'btn btn-ghost arcade-default', text: 'Default order', onclick: () => { clearSort(); thead.querySelector('button').focus({ preventScroll: true }); } });
   // The This week heading carries the week's total plays: "This week (4)".
   const weekTotal = Object.values(st.week?.plays || {}).reduce((sum, n) => sum + (n || 0), 0);
   const plainLabel = { name: 'Game', best: 'Best', plays: 'Plays', week: `This week (${weekTotal})` };
@@ -263,6 +271,7 @@ export function mount(root) {
   // Clicking the same column again reverses it; a new column starts from the highest first.
   function renderSort() {
     const sort = store.getState().arcadeSort;
+    inOrder.hidden = !sort;
     if (!sort) return;
     const st2 = store.getState();
     const entries = ARCADE_GAMES.map((g) => ({ id: g.id, name: g.name, best: st2.arcade.best[g.id] ?? null, plays: st2.arcade.counts?.[g.id] || 0, week: st2.week?.plays?.[g.id] || 0 }));
@@ -278,6 +287,7 @@ export function mount(root) {
   // Default order: clears the sort and puts the rows back in list order.
   function clearSort() {
     store.setArcadeSort(null);
+    inOrder.hidden = true;
     tbody.replaceChildren(...ARCADE_GAMES.map((g) => byId[g.id]));
     thead.querySelectorAll('th[data-sort]').forEach((th) => {
       th.setAttribute('aria-sort', 'none');
@@ -293,6 +303,19 @@ export function mount(root) {
     renderSort();
   }
 
+  const foldText = () => (tableOpen ? 'Hide the full table' : 'Show the full table');
+  const fold = h('button', {
+    class: 'btn btn-ghost arcade-fold',
+    'aria-controls': 'arcade-full',
+    'aria-expanded': String(tableOpen),
+    text: foldText(),
+    onclick: () => {
+      tableOpen = !tableOpen;
+      document.getElementById('arcade-full').classList.toggle('open', tableOpen);
+      fold.setAttribute('aria-expanded', String(tableOpen));
+      fold.textContent = foldText();
+    },
+  });
   const day = store.today();
   const top = topBests(st.arcade.best);
   root.append(h('section', { class: 'pg-page arcade-page' },
@@ -324,6 +347,8 @@ export function mount(root) {
       h('p', { class: 'arcade-chest muted small', text: `Daily chests pay ${store.CHEST_MIN_XP} to ${store.CHEST_MAX_XP} XP.` })),
     top.length ? h('h3', { class: 'pg-h4', text: 'Your highest bests' }) : null,
     h('ol', { class: 'arcade-top' }, top.map((t) => h('li', {}, h('strong', { text: t.name }), h('span', { class: 'muted small', text: ` · ${t.best} ${t.unit}` })))),
+    fold,
+    h('div', { class: 'arcade-full' + (tableOpen ? ' open' : ''), id: 'arcade-full' },
     h('div', { class: 'arcade-tools' },
       h('label', { class: 'arcade-filter' },
         h('input', {
@@ -335,10 +360,10 @@ export function mount(root) {
           },
         }),
         ' Only games I have not played yet'),
-      h('button', { class: 'btn btn-ghost arcade-default', text: 'Default order', onclick: clearSort }),
+      inOrder,
       clear),
     rowCount,
-    h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody))));
+    h('div', { class: 'pg-table-wrap pg-arcade' }, h('table', { class: 'pg-table' }, thead, tbody)))));
   renderSort();
   return { unmount: store.subscribe(paintPick) };
 }

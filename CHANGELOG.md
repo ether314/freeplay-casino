@@ -1,7 +1,142 @@
+## Features lane: from your history back to the game (2026-12-24)
+
+- In chip history, the game's name is a link to it, and so is "Play" under a goal you are close to.
+
+## Features lane: quiet unlocks and weekly links (2026-12-24)
+
+- With achievement pop-ups turned off, a mini-game's result card still names what you unlocked.
+- In the weekly challenge, each mini-game still to try is a link to it.
+
+## Art lane: the stickman's stick and dice bowl on the craps table (2026-12-24)
+
+- On a wide screen, a rattan stick and a walnut bowl of spare red dice lie on the craps felt.
+
+## Features lane: back to the top (2026-12-24)
+
+- "Your numbers" has a "Back to the top" button at its foot.
+
+## Art lane: a glass ball blower for Keno (2026-12-24)
+
+- On a wide screen, a rendered ball blower (glass globe, chrome and black lacquer) stands beside the Keno board.
+- Keno's status line no longer paints over the Play button on desktop.
+
+## Features lane: achievements that lead somewhere (2026-12-24)
+
+- Each locked mini-game achievement has a "Play" link to its game.
+- "Unlocked only" with nothing unlocked says so.
+
+## Features lane: back to Arcade (2026-12-24)
+
+- A mini-game you open from Arcade now takes you back to Arcade, not the lobby.
+
+## Art lane: a brass rail for the drawn balls (2026-12-24)
+
+- Lucky Numbers' drawn balls rest between two polished brass rails.
+
+## Features lane: a shorter Arcade page on phones (2026-12-24)
+
+- On a phone, Arcade's detailed table waits under a "Show the full table" button, so the page is about half as long.
+
+## Art lane: a brass bingo cage (2026-12-24)
+
+- On a wide screen, a rendered brass ball cage on a walnut base stands beside the Bingo card.
+
+## Features lane: saving before a reset (2026-12-24)
+
+- "Reset progress" now offers "Export first": it saves your progress to a file and asks again, so a reset can be undone.
+- Importing a file that holds nothing new says so.
+
+## Art lane: a machine screen for Video Poker (2026-12-24)
+
+- Video Poker's pay table sits behind a rendered black, chrome and brass bezel, like the glass of a real machine.
+
+## Art lane: Andar Bahar on a real table (2026-12-24)
+
+- Andar Bahar's cards lie on woven felt in the padded leather and mahogany rail.
+- Fan-Tan's beads lie on red woven felt in the same rail.
+
+## Features lane: a first visit to Arcade and Your numbers (2026-12-24)
+
+- Arcade offers "Clear recent scores" and "Default order" only when there is something to clear or reorder.
+- The list of goals you are nearest to is called "Closest to unlocking", not "Almost there".
+
+## Features lane: break and reality-check screens (2026-12-24)
+
+- The "on a break", "out of tokens" and reality-check boxes are light like the rest of the site, with no dark patch behind the words.
+- The reality check's session line has its missing space, and says "1 round" for one.
+- On the break screen, "Back to lobby" comes after the message.
+
+## Art lane: a dealing shoe and discard tray on the card tables (2026-12-24)
+
+- On a wide screen, High-Low, Three Card Poker, Let It Ride and Dragon Tiger have a rendered card shoe and discard tray on the cloth.
+
+## Art lane: Lucky Numbers' number grid is lottery balls (2026-12-24)
+
+- The 49 numbers are rendered balls like the draw: gold when picked, red when drawn but not yours, a green ring on a match.
+
+## Playing cards show again on the hosted site (2026-12-24)
+
+- Video Poker, and every other game that uses the drawn cards, showed empty outlines where the cards should be on the hosted and Docker builds:
+  the security policy refused the card pictures. `firebase.json` and `nginx.conf` now allow them, and the smoke test serves pages under the
+  same headers, so a blocked picture fails a ship.
+
+## Art lane: struck medals for achievements (2026-12-24)
+
+- The progress page's achievement medals are rendered bronze, silver and gold with a laurel and a star; locked ones are pewter with a padlock.
+
+## Art lane: Let It Ride on a felt table (2026-12-24)
+
+- Let It Ride's cards lie on the green felt inside the padded leather rail.
+
+## Art lane: brighter bombs and a clearer Gem Rush win meter (2026-12-24)
+
+- The bombs in Mines, Whack-a-Gem and Gem Catch are rendered with a rim light, so the black iron stands out from dark tiles.
+- Gem Rush's WIN amount sits in a dark meter window with a thin gold edge, so the gold digits are easy to read after a win.
+
+## Art lane: Lucky Numbers draws real balls (2026-12-24)
+
+- Lucky Numbers' six picks and six drawn balls are the rendered lottery balls, ivory when drawn and gold when picked or matched, in place of flat
+  shaded circles.
+
+## Art lane: a walnut dice box for Shut the Box and Yacht (2026-12-24)
+
+- Shut the Box and Yacht play in a walnut box with a brass bead and screwed brass corner plates.
+
+## Art lane: Lattice Walk and Tide Pools (2026-12-24)
+
+- Lattice Walk's grid is slate tiles, with ivory marble along the walk and a gold tile on the exit.
+- Tide Pools and its Boost show sandstone blocks and rippled water in place of flat squares, and the lobby card is retaken.
+
+## Art lane: Hint Shop's dice cup (2026-12-24)
+
+- Hint Shop's plain box is now a rendered leather dice cup with a gold coin on its front; a bought hint sits beside it, and the reveal lifts
+  the cup off the die. On a phone held sideways the cup no longer disappears once a hint is bought.
+
+## Art lane: Let It Ride is played on a table (2026-12-24)
+
+- Let It Ride and Let It Ride Boost deal onto green felt with a wooden rail, the pay rule printed on the cloth and a box around the two community cards,
+  in place of a plain dark panel.
+
+## Art lane: Card Pair deals drawn playing cards (2026-12-24)
+
+- Card Pair's five cards wear the casino's drawn faces, with a true "1" card; a scoring pair keeps its gold ring.
+
+## Art lane: a crystal cave behind Gem Catch (2026-12-24)
+
+- Gem Catch is played in a crystal cave: rock walls, stalactites, a stone floor and glowing crystals, in place of two flat light beams.
+
 ## Games lane: every pay on the screen (2026-12-24)
 
 - Red Dog and Red Dog Boost now list what gaps of 4 to 11 pay; only gaps 1 to 3 were shown.
 - Let It Ride Boost lists all its pays instead of pointing at "the usual table".
+
+## Art lane: metal gears (2026-12-24)
+
+- Gear Train and its Boost turn rendered gold, silver and copper gears, struck like coins with a ring of beads and a dark hub for the tooth count.
+
+## Art lane: 5 MB of unused pictures removed (2026-12-24)
+
+- 414 old lobby card pictures that no screen showed are gone from the site. Nothing looks different.
 
 ## Art lane: gold bullion and silver coins (2026-12-23)
 
@@ -36,7 +171,7 @@
 
 ## Art lane: a real carnival booth for Whack-a-Gem and High Striker (2026-12-24)
 
-- The stall behind Whack-a-Gem and High Striker (and the Whack lobby card) now has a sagging striped awning with a scalloped, gold-trimmed edge,
+- The stall behind Whack-a-Gem and High Striker now has a sagging striped awning with a scalloped, gold-trimmed edge,
   bulbs in brass sockets, a velvet curtain, two turned wooden posts and a plank counter with a brass rail, in place of flat color blocks.
 
 ## Features lane: mini-game pictures ready (2026-12-24)
@@ -101,7 +236,7 @@
 ## Art lane: roulette bets are chips on the cloth (2026-12-24)
 
 - A bet on the roulette layout now shows as a rendered chip with its amount, in the color of the biggest chip it covers, instead of a gold tag.
-- The Gem Breaker lobby picture and backdrop are sharper on several screen sizes.
+- The Gem Breaker backdrop is a little sharper on standard-density screens. (Correction, 2026-12-24: its lobby card is a separate rendered cover and did not change.)
 
 ## Games lane: no zoom on quick taps (2026-12-24)
 

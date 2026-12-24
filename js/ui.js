@@ -106,7 +106,8 @@ export function modal({ title, body, actions = [{ label: 'OK', value: true, prim
       'div',
       { class: 'modal ' + className, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
       h('h2', { text: title }),
-      ...(actions.length === 1 ? [footer, bodyEl] : [bodyEl, footer]),
+      // the break screen's one button is not a Close: it goes under what it follows from (css/app.css)
+      ...(actions.length === 1 && className !== 'lock' ? [footer, bodyEl] : [bodyEl, footer]),
     );
     const backdrop = h('div', { class: 'modal-backdrop', onclick: (e) => e.target === backdrop && dismissible && close(undefined) }, box);
     document.body.append(backdrop);

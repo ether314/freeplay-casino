@@ -59,6 +59,28 @@ server.listen(0, '127.0.0.1', async () => {
   // the background behind an element's text: its text is made transparent and the middle of the box is averaged
   const background = (el, tmp) => middle(el, tmp, 'text-hidden');
 
+  // a picture piece (transparent text, painted by a background image) has no text colour to score: its own pixels are scored against the colour showing
+  // round it (WCAG 1.4.11 compares a graphic with what is adjacent; what lies under an opaque piece is never seen). Painted pixels are those that change
+  // when the piece is hidden; the rest of its box is the surround. The ratio reported is the one the best quarter of the painted pixels reach, so at
+  // least a quarter of the piece stands 3:1 apart. A bomb darkened to a quarter of its brightness fails (tried 2026-12-24).
+  async function picture(el, tmp) {
+    const shot = async (name) => { const file = path.join(tmp, `${name}-${Math.random().toString(36).slice(2)}.png`); await el.screenshot({ path: file, animations: 'disabled' }); const txt = execFileSync('convert', [file, '-depth', '8', 'txt:-'], { encoding: 'utf8', maxBuffer: 1 << 26 }); fs.unlinkSync(file); return txt.split('\n').map((l) => l.match(/^\d+,\d+: \((\d+),(\d+),(\d+)/)).filter(Boolean).map((m) => [+m[1], +m[2], +m[3]]); };
+    const on = await shot('on');
+    await el.evaluate((e) => { e.dataset.prevVis = e.style.opacity; e.style.opacity = '0'; });
+    const off = await shot('off');
+    await el.evaluate((e) => { e.style.opacity = e.dataset.prevVis; });
+    const mask = on.map((p, i) => !!off[i] && p.some((c, k) => Math.abs(c - off[i][k]) > 12));
+    const painted = on.filter((p, i) => mask[i]);
+    // adjacent: the unpainted pixels within 6 px (3 CSS px at the check's 2x) of a painted one
+    const side = Math.round(Math.sqrt(on.length));
+    const near = (i) => { const x = i % side, y = Math.floor(i / side); for (let dy = -6; dy <= 6; dy += 2) for (let dx = -6; dx <= 6; dx += 2) if (x + dx >= 0 && x + dx < side && mask[(y + dy) * side + x + dx]) return true; return false; };
+    const around = on.filter((p, i) => !mask[i] && near(i));
+    if (!painted.length || !around.length) return { ratio: 1, bg: [0, 0, 0] };
+    const bg = [0, 1, 2].map((k) => around.reduce((s, q) => s + q[k], 0) / around.length);
+    const rs = painted.map((p) => ratio(p, bg)).sort((a, b) => b - a);
+    return { ratio: rs[Math.floor(rs.length / 4)], bg };
+  }
+
   // every element matching `sel` on the page, measured: { label, text colour, background, ratio }
   async function measure(page, sel, tmp) {
     const rows = [];
@@ -72,6 +94,11 @@ server.listen(0, '127.0.0.1', async () => {
       if (hidden) { covered++; coverers.add(hidden); continue; }
       const info = await el.evaluate((e) => { const s = getComputedStyle(e); return { text: s.color, size: parseFloat(s.fontSize), weight: +s.fontWeight, glyphs: (e.textContent || '').trim(), label: (e.textContent || '').trim() + ' ' + e.className }; });
       const fg0 = parseCss(info.text);
+      if (fg0 && fg0.a === 0 && await el.evaluate((e) => getComputedStyle(e).backgroundImage !== 'none')) {
+        const pic = await picture(el, tmp);
+        rows.push({ label: info.label.trim().slice(0, 60), ratio: pic.ratio, need: 3, fg: 'picture', bg: pic.bg, size: 0, alpha: 1 });
+        continue;
+      }
       const bg = await background(el, tmp);
       if (!fg0 || !bg) continue;
       // a faded element (a disabled button is half transparent) shows its text and its background over the panel behind it
